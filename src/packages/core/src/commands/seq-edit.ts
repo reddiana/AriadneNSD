@@ -203,42 +203,6 @@ export function sliceSeq(seq: Seq, lo: number, hi: number, withExact: boolean): 
   return { blocks: seq.blocks.slice(lo, hi + 1), folds };
 }
 
-/**
- * Reorders the blocks: `order[i]` is the old index of the block that goes to index `i`.
- * Each region keeps the same blocks; their new places must still be contiguous.
- */
-export function permute(seq: Seq, order: ReadonlyArray<number>): Seq {
-  const blocks = order.map((oldIndex) => {
-    const block = seq.blocks[oldIndex];
-    if (block === undefined) {
-      throw new Error(`No block at index ${String(oldIndex)}`);
-    }
-    return block;
-  });
-  const newIndex = new Map<number, number>(order.map((oldIndex, index) => [oldIndex, index]));
-  const folds = seq.folds.map((fold) => {
-    const range = foldRange(seq, fold);
-    if (range === null) {
-      return fold;
-    }
-    const places: number[] = [];
-    for (let i = range[0]; i <= range[1]; i += 1) {
-      const place = newIndex.get(i);
-      if (place === undefined) {
-        throw new Error('permute: order is not a permutation');
-      }
-      places.push(place);
-    }
-    const min = Math.min(...places);
-    const max = Math.max(...places);
-    if (max - min + 1 !== places.length) {
-      throw new Error(`permute: fold ${fold.id} would not be contiguous`);
-    }
-    return { ...fold, first: idAt(blocks, min), last: idAt(blocks, max) };
-  });
-  return cleanFolds({ blocks, folds });
-}
-
 /** Puts one empty block into a sequence left with no blocks (invariant 2). */
 export function fillEmpty(seq: Seq, ids: IdGenerator): Seq {
   return seq.blocks.length > 0 ? seq : { blocks: [emptyBlock(ids)], folds: [] };
@@ -252,28 +216,4 @@ export function emptyBlock(ids: IdGenerator): Block {
 /** A sequence of one new empty block. */
 export function emptySeq(ids: IdGenerator): Seq {
   return { blocks: [emptyBlock(ids)], folds: [] };
-}
-
-/**
- * Shrinks the fold regions that cross an end of `lo..hi` (hold some of its blocks and some
- * outside) so they no longer hold any of it, as if those blocks had left (rule F). Moving such a
- * range then leaves every region either holding the whole range, inside it, or apart from it.
- */
-export function shrinkCrossing(seq: Seq, lo: number, hi: number): Seq {
-  const folds = seq.folds.map((fold) => {
-    const range = foldRange(seq, fold);
-    if (range === null) {
-      return fold;
-    }
-    const [a, b] = range;
-    if (a < lo && lo <= b && b < hi) {
-      return { ...fold, last: idAt(seq.blocks, lo - 1) };
-    }
-    if (lo < a && a <= hi && hi < b) {
-      return { ...fold, first: idAt(seq.blocks, hi + 1) };
-    }
-    return fold;
-  });
-  const changed = folds.some((fold, i) => fold !== seq.folds[i]);
-  return changed ? cleanFolds({ ...seq, folds }) : seq;
 }

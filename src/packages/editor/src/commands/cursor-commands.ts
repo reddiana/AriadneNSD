@@ -8,21 +8,10 @@ import type { Caret } from '../state/editor-state';
 import { zoomRange } from '../state/editor-state';
 import { extendBy, targetOf } from '../state/selection';
 import { always, spec } from './spec';
-import type { Id, View } from '@ariadne-nsd/core';
-import { move, moveBranch, moveDiagram } from '@ariadne-nsd/core';
-import type { DocIndex } from '../model/doc-index';
+import { move, moveBranch, moveDiagram, moveTo } from '@ariadne-nsd/core';
+import { moveStep } from '../model/tree-place';
 import type { CommandContext } from './command-helpers';
 import { branchOfSelection, fieldOfSelection } from './command-helpers';
-
-/**
- * The fold regions that are not drawn: the unfolded ones while the name bands are off. Moving
- * blocks treats them as not there (UX FM1).
- */
-function hiddenFolds(index: DocIndex, view: View): ReadonlySet<Id> {
-  return new Set(
-    view.bands ? [] : [...index.folds.keys()].filter((id) => !view.folded.includes(id)),
-  );
-}
 
 export function cursorCommands(ctx: CommandContext) {
   const { deps, session, index, content, blockField } = ctx;
@@ -63,13 +52,26 @@ export function cursorCommands(ctx: CommandContext) {
           return;
         }
         const target = targetOf(selection);
-        if (target !== null) {
-          const hidden = hiddenFolds(index(), state.doc.view);
-          session.commit(
-            move(content(), { target, direction, hiddenFolds: hidden, ids: session.ids() }),
-            keep,
-          );
+        if (target === null) {
+          return;
         }
+        if (direction === 'left' || direction === 'right') {
+          session.commit(move(content(), { target, direction }), keep);
+          return;
+        }
+        // Up and down: one step found in the container tree (ADR-0054).
+        const step = moveStep(session.tree(), target, direction);
+        if ('reason' in step) {
+          session.refuse({ code: step.reason });
+          return;
+        }
+        const moved = moveTo(content(), {
+          target,
+          ...step.place,
+          besideEmpty: true,
+          ids: session.ids(),
+        });
+        session.commit(moved, keep);
       },
       menu: { menu: 'edit', group: 4, order },
       context: ['blocks', 'branchLabel', 'head', 'fold'],

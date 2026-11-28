@@ -129,6 +129,12 @@ AriadneNSD로 그린 NS 차트입니다. 왼쪽 쐐기가 있는 칸은 탈출 �
 	- 접힌 줄은 그 분기의 블록 대신 들어간 블록 하나(`~` + 분기 id), 접힌 칸은 접기 영역의 id를 가진 블록 하나입니다.
 	- 펴진 접기 영역(이름 띠를 켰을 때)과 펴 보인 호출 블록은 안의 블록을 본문으로 가진 반복 블록처럼 들어갑니다. 그래서 띠는 반복 블록의 조건 칸처럼 한 칸이고, 그 안으로 `↓`로 들어갑니다.
 	- 만든 블록마다 무엇을 대신하는지(접힌 줄, 접기 영역, 펴 보인 블록)를 기록해 둡니다. 이동 키는 선택을 보이는 나무의 선택으로 바꾼 뒤 규칙([[02-interaction-rules#키보드로 이동하고 삽입하기]])대로 움직이고, 그 결과를 모델의 선택으로 되돌립니다(`navigation/shown-selection.ts`). 접힌 줄은 그 분기의 블록 전체, 접힌 칸과 이름 띠는 그 접기 영역(`fold`)이 됩니다.
+- **위 · 아래 이동**(`edit.move.up` · `down`)은 컨테이너 트리에서 한 걸음의 목적지를 구해(`model/tree-place.ts`의 `moveStep`) `core`의 `moveTo`로 실행합니다([[02-interaction-rules#이동]]). 옮기는 블록을 포함하는 가장 가까운 "보이는" 컨테이너 안에서 차례로 판정합니다.
+	1. 옆 항목이 있으면 그것을 지납니다. 블록 하나, 또는 보이는 접기 영역 전체입니다.
+	2. 보이는 접기 영역의 끝이면 블록 순서는 그대로 두고 그 영역의 밖으로 나옵니다.
+	3. 반복 블록의 본문이나 분기의 끝이면 그 블록의 바로 위 · 아래로 나옵니다.
+	4. 다이어그램 본문의 끝이면 거절합니다(`atTop` · `atBottom`).
+	- 목적지의 `inside`로 보이는 컨테이너를 지정하므로, 보이지 않는 접기 영역은 옮기는 블록이 그 영역의 블록 사이에 있는 동안만 포함합니다([[ux-decisions#FM1. 이름 띠를 끈 접기 영역에서의 이동|FM1]]).
 - 이 함수들은 DOM을 쓰지 않고 `Doc`만 받습니다. 그래서 Node에서 단위 테스트를 합니다 → [[02-test-architecture]]
 
 ### 2.3 명령 뒤의 선택
@@ -301,7 +307,7 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 
 | 조작 규칙 | 구현하는 곳 |
 | --- | --- |
-| 요소와 컨테이너(T1 ~ T4) | 컨테이너 트리(`model/container-tree.ts`, 2.2). 방향키와 클릭은 그 뷰인 보이는 나무(`model/shown-index.ts`). 이동 명령은 `core`의 `move`(접기 영역의 경로와 인자 `hiddenFolds`), 드롭은 `input/drop.ts`의 접기 영역 · 펴 보인 호출 블록 판정(3.2), 접기 · 펴기의 대상은 `commands/fold-commands.ts`의 `foldTargets` |
+| 요소와 컨테이너(T1 ~ T4) | 컨테이너 트리(`model/container-tree.ts`, 2.2). 방향키와 클릭은 그 뷰인 보이는 나무(`model/shown-index.ts`). 위 · 아래 이동은 `model/tree-place.ts`의 `moveStep`, 드롭은 `input/drop.ts`의 접기 영역 · 펴 보인 호출 블록 판정(3.2), 접기 · 펴기의 대상은 `commands/fold-commands.ts`의 `foldTargets` |
 | 명령마다 받는 대상(표 1 · 표 2), C1 | 명령마다의 `when` · `run`(5장). 상위 컨테이너를 찾는 곳: `foldTargets`(접기 · 펴기, 접기 영역 풀기), `unwrapHolder`(풀기), `branchOfSelection`(분기 명령). 선택을 `core`의 `Target`으로 바꾸는 곳: `state/selection.ts`의 `targetOf` |
 | 삽입 위치, C2 | 키보드: `targetOf`와 `side`, `headStart`(헤더), `currentDiagram`(선택 없음), `intoMissingDefault`(빈 default 칸), `runInsertBranch`(분기 라벨). 드롭: `input/drop.ts`의 `findDrop`이 `DropAction`을 만들고 `commands/drop-command.ts`의 `runDrop`이 실행한다 |
 | 블록 종류 | `model/doc-index.ts`의 `childSeqs` · `isControl` · `isBranching`, `commands/command-helpers.ts`의 `blockKinds` · `wrapKinds`, `core`의 `newBlock` · `makeWrapper`와 종류별 분기 |

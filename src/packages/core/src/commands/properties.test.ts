@@ -13,6 +13,7 @@ import { editText } from './edit-text';
 import { extractMethod } from './extract';
 import { insertBlock } from './insert';
 import { move, moveBranch } from './move';
+import { moveTo } from './move-to';
 import { createContent } from './new-document';
 import { deepFreeze } from './test-support';
 import { indexContent, updateSeq } from './tree';
@@ -29,7 +30,7 @@ type Op = {
   readonly other: number;
   readonly kind: (typeof kinds)[number];
   readonly side: (typeof sides)[number];
-  readonly direction: 'up' | 'down' | 'left' | 'right';
+  readonly direction: 'left' | 'right';
   readonly useFold: boolean;
 };
 
@@ -40,6 +41,9 @@ const opNames = [
   'delete',
   'edit',
   'move',
+  'move',
+  'moveTo',
+  'moveTo',
   'wrap',
   'unwrap',
   'paste',
@@ -60,7 +64,7 @@ const opArbitrary: fc.Arbitrary<Op> = fc.record({
   other: fc.nat(1000),
   kind: fc.constantFrom(...kinds),
   side: fc.constantFrom(...sides),
-  direction: fc.constantFrom('up', 'down', 'left', 'right'),
+  direction: fc.constantFrom('left', 'right'),
   useFold: fc.boolean(),
 });
 
@@ -121,6 +125,16 @@ function apply(content: Content, op: Op): Result {
     }
     case 'move':
       return move(content, { target, direction: op.direction });
+    case 'moveTo': {
+      const index = indexContent(content);
+      const blocks = [...index.blocks.values()];
+      const to = blocks[op.other % blocks.length];
+      const folds = to === undefined ? [] : (index.seqs.get(to.owner)?.seq.folds ?? []);
+      const fold = folds[op.pick % Math.max(folds.length, 1)]?.id;
+      const outside = fold === undefined ? {} : { outsideFold: fold };
+      const how = op.useFold ? { inside: fold ?? null } : outside;
+      return moveTo(content, { target, to: to?.block.id ?? '', side: op.side, ...how });
+    }
     case 'wrap':
       return wrap(content, { target, kind: op.kind });
     case 'unwrap':

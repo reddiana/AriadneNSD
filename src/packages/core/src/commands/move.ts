@@ -1,43 +1,20 @@
-import type { Arm, Branch, Content, Id, Seq } from '../model/types';
-import { done, fail, failWith, idsFor, isReason, resolveTarget } from './common';
-import {
-  cleanFolds,
-  fillEmpty,
-  foldRange,
-  insertAt,
-  permute,
-  replaceRange,
-  shrinkCrossing,
-  sliceSeq,
-} from './seq-edit';
-import { indexContent, replaceBlock, updateSeq } from './tree';
+import type { Arm, Branch, Content, Id } from '../model/types';
+import { done, fail, failWith, isReason, resolveTarget } from './common';
+import { indexContent, replaceBlock } from './tree';
 import type { ContentIndex } from './tree';
-import type { Result, Target, WithIds } from './types';
+import type { Result, Target } from './types';
 
 /** Arguments of `move`. */
-export type MoveArgs = WithIds & {
+export type MoveArgs = {
   readonly target: Target;
-  readonly direction: 'up' | 'down' | 'left' | 'right';
-  /**
-   * The fold regions that are not drawn (unfolded ones while the name bands are off). Moving up
-   * and down treats them as not there (UX FM1).
-   */
-  readonly hiddenFolds?: ReadonlySet<Id>;
+  readonly direction: 'left' | 'right';
 };
 
 /**
- * Moves the target (R-EDIT-11, R-EDIT-03; interaction rules "이동", UX Q6).
- * - Up · down: the blocks trade places with the block above or below. At the end of a sequence
- *   they leave the control block holding them and go right before or after it; they never enter
- *   a neighbouring control block. At the top or bottom of a diagram the move is refused.
- *   Fold regions act like the control blocks here: blocks at the end of a region first step out
- *   of it, and a region next to the blocks is jumped over whole.
- *   Hidden regions (`hiddenFolds`) take no step of their own: stepping out of them and trading
- *   places happen at once, and the blocks trade places with one block of a hidden region next to
- *   them, joining it while they are between its blocks: they never end up at its far edge.
- * - Left · right: moves the branch holding the blocks (the nearest If, Case or parallel block),
- *   see `moveBranch`.
- * Touched: the moved blocks (or the moved branch).
+ * Moves the target sideways (R-EDIT-11, R-EDIT-03; interaction rules "이동", UX Q6): the branch
+ * holding the blocks (the nearest If, Case or parallel block) moves, see `moveBranch`. Moving up
+ * and down is a place of the editor's container tree put through `moveTo` (ADR-0054).
+ * Touched: the moved branch.
  */
 export function move(content: Content, args: MoveArgs): Result {
   if (args.target.kind === 'diagramEnd') {
@@ -48,175 +25,10 @@ export function move(content: Content, args: MoveArgs): Result {
   if (isReason(range)) {
     return failWith(range);
   }
-  if (args.direction === 'left' || args.direction === 'right') {
-    const branch = enclosingBranch(index, range.owner);
-    return branch === null
-      ? fail('notInBranch')
-      : moveBranch(content, { branch, direction: args.direction });
-  }
-
-  const down = args.direction === 'down';
-  const { owner, lo, hi } = range;
-  const hidden = args.hiddenFolds ?? new Set<Id>();
-  let seq = shrinkCrossing(range.seq, lo, hi);
-  const moved = seq.blocks.slice(lo, hi + 1).map((block) => block.id);
-
-  for (let exit = stepOutOfFold(seq, lo, hi, down); exit !== null;) {
-    // Leaving a drawn region is a step of its own; leaving a hidden one is not seen.
-    if (!hidden.has(exit.fold)) {
-      const left = exit.seq;
-      return done(
-        updateSeq(content, owner, () => left),
-        moved,
-      );
-    }
-    seq = exit.seq;
-    exit = stepOutOfFold(seq, lo, hi, down);
-  }
-
-  const atEnd = down ? hi === seq.blocks.length - 1 : lo === 0;
-  if (!atEnd) {
-    const swapped = swapWithNeighbour(seq, lo, hi, down, hidden);
-    return done(
-      updateSeq(content, owner, () => stepOutOfHidden(swapped, moved, down, hidden)),
-      moved,
-    );
-  }
-
-  const holder = index.seqs.get(owner)?.holder ?? null;
-  const holderEntry = holder === null ? undefined : index.blocks.get(holder);
-  if (holderEntry === undefined) {
-    return fail(down ? 'atBottom' : 'atTop');
-  }
-  const ids = idsFor(content, args);
-  const leaving = sliceSeq(seq, lo, hi, true);
-  const rest = fillEmpty(replaceRange(seq, lo, hi, { blocks: [], folds: [] }), ids);
-  const inner = updateSeq(content, owner, () => rest);
-  const next = updateSeq(inner, holderEntry.owner, (parent) => {
-    const at = parent.blocks.findIndex((block) => block.id === holderEntry.block.id);
-    return down
-      ? insertAt(parent, at + 1, leaving, 'after', hidden)
-      : insertAt(parent, at, leaving, 'before', hidden);
-  });
-  return done(next, moved);
-}
-
-/**
- * If the blocks sit at the moving end of a fold region that also holds other blocks, they step
- * out of the innermost such region. Returns the new sequence and that region, or `null` if there
- * is none.
- */
-function stepOutOfFold(
-  seq: Seq,
-  lo: number,
-  hi: number,
-  down: boolean,
-): { readonly seq: Seq; readonly fold: Id } | null {
-  let best: { id: Id; size: number } | null = null;
-  for (const fold of seq.folds) {
-    const range = foldRange(seq, fold);
-    if (range === null) {
-      continue;
-    }
-    const [a, b] = range;
-    const holds = a <= lo && hi <= b && !(a === lo && b === hi);
-    const atMovingEnd = down ? b === hi : a === lo;
-    if (holds && atMovingEnd && (best === null || b - a < best.size)) {
-      best = { id: fold.id, size: b - a };
-    }
-  }
-  if (best === null) {
-    return null;
-  }
-  const stepped = best.id;
-  const edge = down ? seq.blocks[lo - 1] : seq.blocks[hi + 1];
-  if (edge === undefined) {
-    throw new Error('stepOutOfFold: a region holding more than the range has no block beyond it');
-  }
-  const folds = seq.folds.map((fold) => {
-    if (fold.id !== stepped) {
-      return fold;
-    }
-    return down ? { ...fold, last: edge.id } : { ...fold, first: edge.id };
-  });
-  return { seq: cleanFolds({ ...seq, folds }), fold: stepped };
-}
-
-/**
- * After trading places: the moved blocks leave the hidden regions whose moving end they reached.
- */
-function stepOutOfHidden(
-  seq: Seq,
-  moved: ReadonlyArray<Id>,
-  down: boolean,
-  hidden: ReadonlySet<Id>,
-): Seq {
-  const lo = seq.blocks.findIndex((block) => block.id === moved[0]);
-  const hi = lo + moved.length - 1;
-  let result = seq;
-  for (let exit = stepOutOfFold(result, lo, hi, down); exit !== null && hidden.has(exit.fold);) {
-    result = exit.seq;
-    exit = stepOutOfFold(result, lo, hi, down);
-  }
-  return result;
-}
-
-/**
- * Swaps `lo..hi` with the next item in the moving direction: the neighbouring block, or the whole
- * outermost drawn fold region that starts (ends) there. A hidden region going on past that item
- * takes the moved blocks in.
- */
-function swapWithNeighbour(
-  seq: Seq,
-  lo: number,
-  hi: number,
-  down: boolean,
-  hidden: ReadonlySet<Id>,
-): Seq {
-  const near = down ? hi + 1 : lo - 1;
-  let far = near;
-  for (const fold of seq.folds) {
-    const range = foldRange(seq, fold);
-    if (range === null || hidden.has(fold.id)) {
-      continue;
-    }
-    const [a, b] = range;
-    if (down && a === near) {
-      far = Math.max(far, b);
-    }
-    if (!down && b === near) {
-      far = Math.min(far, a);
-    }
-  }
-  const indices = seq.blocks.map((_, i) => i);
-  const order = down
-    ? [
-        ...indices.slice(0, lo),
-        ...indices.slice(near, far + 1),
-        ...indices.slice(lo, hi + 1),
-        ...indices.slice(far + 1),
-      ]
-    : [
-        ...indices.slice(0, far),
-        ...indices.slice(lo, hi + 1),
-        ...indices.slice(far, near + 1),
-        ...indices.slice(hi + 1),
-      ];
-  // Hidden regions that take the moved blocks in: they start (end) at the neighbour and go on
-  // past the item traded with. Their ends are block ids, so they stay as written and now hold the
-  // moved blocks between them.
-  const taking = seq.folds.filter((fold) => {
-    const range = hidden.has(fold.id) ? foldRange(seq, fold) : null;
-    return (
-      range !== null &&
-      (down ? range[0] === near && range[1] > far : range[1] === near && range[0] < far)
-    );
-  });
-  const others = { ...seq, folds: seq.folds.filter((fold) => !taking.includes(fold)) };
-  const swapped = permute(others, order);
-  return taking.length === 0
-    ? swapped
-    : cleanFolds({ ...swapped, folds: [...swapped.folds, ...taking] });
+  const branch = enclosingBranch(index, range.owner);
+  return branch === null
+    ? fail('notInBranch')
+    : moveBranch(content, { branch, direction: args.direction });
 }
 
 /** The branch (If, Case or parallel) nearest around the sequence owned by `owner`, or `null`. */
