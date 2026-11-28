@@ -8,7 +8,7 @@ import { branch, contentOf, ifBlock, proc, testEngine, whileBlock } from '../eng
 import type { TestEngine } from '../engine-test-support';
 import { indexDoc } from '../model/doc-index';
 import { selectBlock, selectFold, selectRange, selectedBlocks } from '../state/selection';
-import { isFoldableSeq } from './fold-commands';
+import { isFoldableSeq } from '../model/tree-targets';
 
 const select = (engine: TestEngine, id: string): void => {
   engine.select(selectBlock(indexDoc(engine.content()), id));

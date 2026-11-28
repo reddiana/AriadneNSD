@@ -1,48 +1,7 @@
 import type { Arm, Branch, Content, Id } from '../model/types';
-import { done, fail, failWith, isReason, resolveTarget } from './common';
+import { done, fail } from './common';
 import { indexContent, replaceBlock } from './tree';
-import type { ContentIndex } from './tree';
-import type { Result, Target } from './types';
-
-/** Arguments of `move`. */
-export type MoveArgs = {
-  readonly target: Target;
-  readonly direction: 'left' | 'right';
-};
-
-/**
- * Moves the target sideways (R-EDIT-11, R-EDIT-03; interaction rules "이동", UX Q6): the branch
- * holding the blocks (the nearest If, Case or parallel block) moves, see `moveBranch`. Moving up
- * and down is a place of the editor's container tree put through `moveTo` (ADR-0054).
- * Touched: the moved branch.
- */
-export function move(content: Content, args: MoveArgs): Result {
-  if (args.target.kind === 'diagramEnd') {
-    return fail('wrongKind');
-  }
-  const index = indexContent(content);
-  const range = resolveTarget(index, args.target);
-  if (isReason(range)) {
-    return failWith(range);
-  }
-  const branch = enclosingBranch(index, range.owner);
-  return branch === null
-    ? fail('notInBranch')
-    : moveBranch(content, { branch, direction: args.direction });
-}
-
-/** The branch (If, Case or parallel) nearest around the sequence owned by `owner`, or `null`. */
-function enclosingBranch(index: ContentIndex, owner: Id): Id | null {
-  let current: Id | null = owner;
-  while (current !== null) {
-    if (index.branches.has(current)) {
-      return current;
-    }
-    const holder: Id | null = index.seqs.get(current)?.holder ?? null;
-    current = holder === null ? null : (index.blocks.get(holder)?.owner ?? null);
-  }
-  return null;
-}
+import type { Result } from './types';
 
 /** Arguments of `moveBranch`. */
 export type MoveBranchArgs = {

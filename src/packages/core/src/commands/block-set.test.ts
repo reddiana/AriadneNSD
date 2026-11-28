@@ -6,7 +6,7 @@ import { deleteBranch, insertBranch } from './branch';
 import { copy, paste } from './clipboard';
 import { editText } from './edit-text';
 import { insertBlock } from './insert';
-import { move, moveBranch } from './move';
+import { moveBranch } from './move';
 import {
   blockOf,
   branch,
@@ -144,11 +144,6 @@ describe('parallel branches', () => {
     expect(right.touched).toEqual(['r1']);
     expectRefused(moveBranch, content, { branch: 'r1', direction: 'left' }, 'atLeftmost');
     expectRefused(moveBranch, content, { branch: 'r3', direction: 'right' }, 'atRightmost');
-    const fromBlock = runOk(move, content, {
-      target: { kind: 'blocks', first: 'b4', last: 'b4' },
-      direction: 'left',
-    });
-    expect(branchIds(fromBlock.content, 'b1')).toEqual(['r1', 'r3', 'r2']);
   });
 
   it('T-1535 · R-BLK-13 (UX PB1): a parallel branch has no label to edit, but the block has a text', () => {

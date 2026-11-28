@@ -8,8 +8,9 @@ import type { Caret } from '../state/editor-state';
 import { zoomRange } from '../state/editor-state';
 import { extendBy, targetOf } from '../state/selection';
 import { always, spec } from './spec';
-import { move, moveBranch, moveDiagram, moveTo } from '@ariadne-nsd/core';
+import { moveBranch, moveDiagram, moveTo } from '@ariadne-nsd/core';
 import { moveStep } from '../model/tree-place';
+import { branchOf, chainOf } from '../model/tree-targets';
 import type { CommandContext } from './command-helpers';
 import { branchOfSelection, fieldOfSelection } from './command-helpers';
 
@@ -45,18 +46,18 @@ export function cursorCommands(ctx: CommandContext) {
           );
           return;
         }
-        if (selection?.kind === 'branchLabel') {
-          if (direction === 'left' || direction === 'right') {
-            session.commit(moveBranch(content(), { branch: selection.branch, direction }), keep);
+        if (direction === 'left' || direction === 'right') {
+          // Sideways it is the branch that moves, going up to the nearest one (table 2).
+          const branch = branchOf(chainOf(session.tree(), selection));
+          if (branch === null) {
+            session.refuse({ code: 'notInBranch' });
+            return;
           }
+          session.commit(moveBranch(content(), { branch, direction }), keep);
           return;
         }
         const target = targetOf(selection);
         if (target === null) {
-          return;
-        }
-        if (direction === 'left' || direction === 'right') {
-          session.commit(move(content(), { target, direction }), keep);
           return;
         }
         // Up and down: one step found in the container tree (ADR-0054).
@@ -107,7 +108,7 @@ export function cursorCommands(ctx: CommandContext) {
   const branchLabelSpec = spec('edit.branchLabel', {
     edits: true,
     when: (state) => {
-      const branch = branchOfSelection(index(), state.selection);
+      const branch = branchOfSelection(session.tree(), index(), state.selection);
       if ('reason' in branch) {
         return branch.reason;
       }
@@ -115,7 +116,7 @@ export function cursorCommands(ctx: CommandContext) {
       return 'reason' in found ? found.reason : true;
     },
     run: (state) => {
-      const branch = branchOfSelection(index(), state.selection);
+      const branch = branchOfSelection(session.tree(), index(), state.selection);
       if ('value' in branch) {
         session.startEditing({ kind: 'branchLabel', branch: branch.value }, 'selectAll');
       }

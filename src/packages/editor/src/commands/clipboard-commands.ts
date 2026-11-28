@@ -13,6 +13,7 @@ import type { CommandSpec, ToolbarPlace } from '../contracts';
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import { branchTarget, indexDoc } from '../model/doc-index';
+import { regionBlocks } from '../model/tree-targets';
 import type { After } from '../session/session';
 import type { Selection } from '../state/selection';
 import {
@@ -23,7 +24,6 @@ import {
   selectedBlocks,
   targetOf,
 } from '../state/selection';
-import { regionPlace } from './fold-commands';
 import { spec } from './spec';
 import type { CallTextContext, Clip, Content, Diagram, Id, Side, Target } from '@ariadne-nsd/core';
 import { copy, cut, deleteBlocks, deleteBranch, paste, pasteDiagram } from '@ariadne-nsd/core';
@@ -79,13 +79,7 @@ export function clipboardCommands(ctx: CommandContext) {
     if (selection?.kind !== 'fold' || foldPath(selection).length === 0) {
       return targetOf(selection);
     }
-    const place = regionPlace(index(), selection.fold, foldPath(selection));
-    const blocks = place === null ? undefined : index().seqs.get(place.owner)?.seq.blocks;
-    const from = place === null ? undefined : blocks?.[place.lo];
-    const to = place === null ? undefined : blocks?.[place.hi];
-    return from === undefined || to === undefined
-      ? null
-      : { kind: 'blocks', first: from.id, last: to.id };
+    return regionBlocks(session.tree(), selection.fold, foldPath(selection));
   };
 
   const copySpec = spec('edit.copy', {

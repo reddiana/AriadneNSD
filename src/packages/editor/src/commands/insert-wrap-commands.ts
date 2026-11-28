@@ -1,12 +1,12 @@
 // The insert, wrap, unwrap and inline commands.
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
-import { branchTarget, indexDoc, isControl, seqOfBlock } from '../model/doc-index';
+import { branchTarget, indexDoc, isOpenable } from '../model/doc-index';
+import { chainOf, unwrapBlockOf } from '../model/tree-targets';
 import type { Selection } from '../state/selection';
 import { foldPath, selectedBlocks, targetOf } from '../state/selection';
-import { isOpenable } from './fold-commands';
 import { spec } from './spec';
-import type { BlockKind, Id, NewBlockKind, Side, Target, View } from '@ariadne-nsd/core';
+import type { Block, BlockKind, Id, NewBlockKind, Side, Target, View } from '@ariadne-nsd/core';
 import {
   foldedAfterInline,
   hasOwnSite,
@@ -22,7 +22,6 @@ import {
   blockKinds,
   wrapKinds,
   kindNames,
-  unwrapHolder,
   selectTouched,
   currentDiagram,
   headStart,
@@ -143,93 +142,61 @@ export function insertWrapCommands(ctx: CommandContext) {
 
   const unwrapSpec = spec('block.unwrap', {
     edits: true,
-    // Greyed out when nothing would come off: same checks as core's `unwrap`, read from the index.
+    // Greyed out when nothing would come off: same checks as core's `unwrap`.
     when: (state) => {
-      if (state.selection?.kind === 'head') {
+      const selection = state.selection;
+      if (selection?.kind === 'head') {
         return 'reason.notOnHead';
       }
-      if (unwrapHolder(index(), state.selection) !== null) {
-        return true;
+      const found = unwrapBlockOf(chainOf(session.tree(), selection));
+      if (found !== null) {
+        return found.node.block?.kind !== 'call' || isOpenable(index(), found.node.ref)
+          ? true
+          : 'reason.notCallable';
       }
-      if (state.selection?.kind === 'fold' && foldPath(state.selection).length === 0) {
-        return index().folds.has(state.selection.fold)
+      if (selection?.kind === 'fold' && foldPath(selection).length === 0) {
+        return index().folds.has(selection.fold)
           ? 'reason.noControlBlock'
           : 'reason.nothingSelected';
       }
-      if (state.selection?.kind !== 'blocks') {
-        return 'reason.nothingSelected';
-      }
-      const ix = index();
-      const selected = selectedBlocks(ix, state.selection);
-      const [first] = selected;
-      if (first === undefined) {
-        return 'reason.nothingSelected';
-      }
-      const firstBlock = ix.blocks.get(first)?.block;
-      if (selected.length === 1 && firstBlock?.kind === 'call') {
-        return isOpenable(ix, first) ? true : 'reason.notCallable';
-      }
-      if (selected.length === 1 && firstBlock !== undefined && isControl(firstBlock)) {
-        return true;
-      }
-      return seqOfBlock(ix, first).holder === null ? 'reason.noControlBlock' : true;
+      return selection?.kind === 'blocks' && selectedBlocks(index(), selection).length > 0
+        ? 'reason.noControlBlock'
+        : 'reason.nothingSelected';
     },
     run: (state) => {
-      const ix = index();
-      const outer = unwrapHolder(ix, state.selection);
-      if (outer !== null) {
-        runUnwrapHolder(outer, state.selection);
+      const found = unwrapBlockOf(chainOf(session.tree(), state.selection));
+      const block = found?.node.block ?? null;
+      if (found === null || block === null) {
         return;
       }
-      const target = targetOf(state.selection);
-      if (target === null) {
+      if (block.kind === 'call') {
+        runInline(block.id, state.doc.view);
         return;
       }
-      const selected = selectedBlocks(ix, state.selection);
-      const [only] = selected;
-      const onlyBlock = only === undefined ? undefined : ix.blocks.get(only)?.block;
-      if (selected.length === 1 && onlyBlock?.kind === 'call') {
-        runInline(onlyBlock.id, state.doc.view);
-        return;
-      }
-      const isWhole = selected.length === 1 && onlyBlock !== undefined && isControl(onlyBlock);
-      // Which block goes: the selected control block, or the nearest one holding the selection.
-      const holder = only === undefined ? null : seqOfBlock(ix, only).holder;
-      const removed = isWhole
-        ? onlyBlock
-        : holder === null
-          ? undefined
-          : ix.blocks.get(holder)?.block;
-      const isApplied = session.commit(unwrap(content(), { target, ids: session.ids() }), (ok) => ({
-        selection: isWhole ? selectTouched(ok.content, ok.touched) : state.selection,
-      }));
-      if (isApplied && removed !== undefined) {
-        session.notify(unwrappedNotice(removed.kind));
-      }
+      runUnwrap(block, state.selection, found.role === 'selected');
     },
     menu: { menu: 'diagram', group: 2, order: 10 },
     context: ['blocks', 'branchLabel', 'fold', 'missingDefault'],
   });
 
   /**
-   * Takes off the control block `holder` around a selection that is not a block range (UX Q8). A
-   * fold region comes out with its blocks and stays selected; a branch label or the empty default
-   * cell goes with the block, so what came out is selected instead.
+   * Takes off a control block: the selected one, or the nearest one around the selection (UX Q8).
+   * Blocks and a fold region inside it stay selected; the selected block itself, a branch label
+   * and the empty default cell go with it, so what came out is selected instead.
    */
-  const runUnwrapHolder = (holder: Id, selection: Selection | null): void => {
-    const removed = index().blocks.get(holder)?.block;
+  const runUnwrap = (block: Block, selection: Selection | null, isSelected: boolean): void => {
     const result = unwrap(content(), {
-      target: { kind: 'blocks', first: holder, last: holder },
+      target: { kind: 'blocks', first: block.id, last: block.id },
       ids: session.ids(),
     });
-    const isApplied = session.commit(result, (ok) => ({
-      selection:
-        selection?.kind === 'fold' && indexDoc(ok.content).folds.has(selection.fold)
-          ? selection
-          : selectTouched(ok.content, ok.touched),
-    }));
-    if (isApplied && removed !== undefined) {
-      session.notify(unwrappedNotice(removed.kind));
+    const isApplied = session.commit(result, (ok) => {
+      const isKept =
+        (!isSelected && selection?.kind === 'blocks') ||
+        (selection?.kind === 'fold' && indexDoc(ok.content).folds.has(selection.fold));
+      return { selection: isKept ? selection : selectTouched(ok.content, ok.touched) };
+    });
+    if (isApplied) {
+      session.notify(unwrappedNotice(block.kind));
     }
   };
 

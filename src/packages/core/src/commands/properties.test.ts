@@ -12,7 +12,7 @@ import { deleteBlocks } from './delete';
 import { editText } from './edit-text';
 import { extractMethod } from './extract';
 import { insertBlock } from './insert';
-import { move, moveBranch } from './move';
+import { moveBranch } from './move';
 import { moveTo } from './move-to';
 import { createContent } from './new-document';
 import { deepFreeze } from './test-support';
@@ -30,7 +30,6 @@ type Op = {
   readonly other: number;
   readonly kind: (typeof kinds)[number];
   readonly side: (typeof sides)[number];
-  readonly direction: 'left' | 'right';
   readonly useFold: boolean;
 };
 
@@ -40,8 +39,6 @@ const opNames = [
   'insert',
   'delete',
   'edit',
-  'move',
-  'move',
   'moveTo',
   'moveTo',
   'wrap',
@@ -64,7 +61,6 @@ const opArbitrary: fc.Arbitrary<Op> = fc.record({
   other: fc.nat(1000),
   kind: fc.constantFrom(...kinds),
   side: fc.constantFrom(...sides),
-  direction: fc.constantFrom('left', 'right'),
   useFold: fc.boolean(),
 });
 
@@ -123,8 +119,6 @@ function apply(content: Content, op: Op): Result {
       const node = op.useFold ? branch : target.kind === 'blocks' ? target.first : branch;
       return editText(content, { node, text: `t${String(op.other)}` });
     }
-    case 'move':
-      return move(content, { target, direction: op.direction });
     case 'moveTo': {
       const index = indexContent(content);
       const blocks = [...index.blocks.values()];

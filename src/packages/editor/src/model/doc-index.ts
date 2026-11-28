@@ -107,6 +107,16 @@ export function isControl(block: Block): boolean {
   return childSeqs(block).length > 0;
 }
 
+/** Whether a call block can be opened in place: it calls a Method of this document (R-EDIT-15). */
+export function isOpenable(index: DocIndex, block: Id): boolean {
+  const call = index.blocks.get(block)?.block;
+  return (
+    call?.kind === 'call' &&
+    call.target.kind === 'local' &&
+    index.diagrams.get(call.target.diagram)?.head?.kind === 'method'
+  );
+}
+
 /** Whether a block is an empty block: a process block with no text (01-model 1.4). */
 export function isEmptyBlock(block: Block): boolean {
   return block.kind === 'process' && block.text === '';
