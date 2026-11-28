@@ -52,22 +52,22 @@ describe('copy, cut and paste', () => {
     if (!copied.ok) {
       throw new Error('copy failed');
     }
-    const result = runOk(paste, content, { target: range('b4'), side: 'after', clip: copied.clip });
+    const result = runOk(paste, content, { to: 'b4', side: 'after', clip: copied.clip });
     expect(idsIn(result.content, 'd1')).toEqual(['b1', 'b2', 'b4', 'b5']);
     expect(idsIn(result.content, 'b5')).toEqual(['b6']);
     expect(blockOf(result.content, 'b6')).toEqual(proc('b6', 'b3'));
     expect(result.touched).toEqual(['b5']);
   });
 
-  it('T-1603 · M87 F4: paste with outsideFolds stays outside the fold regions starting there', () => {
+  it('T-1603 · M87 F4: paste at a place inside no region stays outside the fold regions starting there', () => {
     const clip = seq([proc('x')]);
-    const joined = runOk(paste, content, { target: range('b1'), side: 'before', clip });
+    const joined = runOk(paste, content, { to: 'b1', side: 'before', clip });
     expect(foldsIn(joined.content, 'd1')).toEqual(['f1:b5-b2', 'f2:b5-b4']);
     const outside = runOk(paste, content, {
-      target: range('b1'),
+      to: 'b1',
       side: 'before',
       clip,
-      outsideFolds: true,
+      inside: null,
     });
     expect(idsIn(outside.content, 'd1')).toEqual(['b5', 'b1', 'b2', 'b4']);
     expect(foldsIn(outside.content, 'd1')).toEqual(['f1:b1-b2', 'f2:b1-b4']);
@@ -79,7 +79,7 @@ describe('copy, cut and paste', () => {
       throw new Error('copy failed');
     }
     const result = runOk(paste, content, {
-      target: range('b1'),
+      to: 'b1',
       side: 'before',
       clip: copied.clip,
     });
@@ -92,7 +92,7 @@ describe('copy, cut and paste', () => {
       ifBlock('b1', branch('r1', [empty('b2')]), branch('r2', [proc('b3')])),
     ]);
     const result = runOk(paste, target, {
-      target: range('b2'),
+      to: 'b2',
       side: 'after',
       clip: seq([proc('x1', 'a'), proc('x2', 'b')]),
     });
@@ -111,7 +111,7 @@ describe('copy, cut and paste', () => {
       },
     ]);
     const result = runOk(paste, contentOf([proc('b1')]), {
-      target: range('b1'),
+      to: 'b1',
       side: 'after',
       clip,
     });
@@ -122,18 +122,8 @@ describe('copy, cut and paste', () => {
   });
 
   it('T-0094 · R-EDIT-10: paste refuses an empty clip and a missing target', () => {
-    expectRefused(
-      paste,
-      content,
-      { target: range('b1'), side: 'after', clip: seq([]) },
-      'emptyClip',
-    );
-    expectRefused(
-      paste,
-      content,
-      { target: range('b9'), side: 'after', clip: seq([proc('x')]) },
-      'notFound',
-    );
+    expectRefused(paste, content, { to: 'b1', side: 'after', clip: seq([]) }, 'emptyClip');
+    expectRefused(paste, content, { to: 'b9', side: 'after', clip: seq([proc('x')]) }, 'notFound');
   });
 
   it('T-0095 · R-EDIT-10: cut gives the clip and deletes the blocks', () => {

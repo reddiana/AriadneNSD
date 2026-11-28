@@ -23,9 +23,9 @@ export function branchCommands(ctx: CommandContext) {
   const branchInsertSpec = (side: Side, id: string, order: number): CommandSpec =>
     spec(id, {
       edits: true,
-      when: (state) => appliesIf(branchOfSelection(index(), state.selection)),
+      when: (state) => appliesIf(branchOfSelection(session.tree(), index(), state.selection)),
       run: (state) => {
-        const branch = branchOfSelection(index(), state.selection);
+        const branch = branchOfSelection(session.tree(), index(), state.selection);
         if ('value' in branch) {
           runInsertBranch(branch.value, side);
         }
@@ -36,9 +36,9 @@ export function branchCommands(ctx: CommandContext) {
 
   const branchDeleteSpec = spec('branch.delete', {
     edits: true,
-    when: (state) => appliesIf(branchOfSelection(index(), state.selection)),
+    when: (state) => appliesIf(branchOfSelection(session.tree(), index(), state.selection)),
     run: (state) => {
-      const branch = branchOfSelection(index(), state.selection);
+      const branch = branchOfSelection(session.tree(), index(), state.selection);
       const place = 'value' in branch ? index().branches.get(branch.value) : undefined;
       if (place === undefined) {
         return;

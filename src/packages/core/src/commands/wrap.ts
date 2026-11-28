@@ -24,9 +24,6 @@ export function wrap(content: Content, args: WrapArgs): Result {
   if (args.kind === 'process' || args.kind === 'exit') {
     return fail('cannotWrapWithProcess');
   }
-  if (args.target.kind === 'diagramEnd') {
-    return fail('wrongKind');
-  }
   const range = resolveTarget(indexContent(content), args.target);
   if (isReason(range)) {
     return failWith(range);
@@ -96,9 +93,6 @@ export type UnwrapArgs = WithIds & {
  * Touched: the blocks that came out (or the empty block left in their place).
  */
 export function unwrap(content: Content, args: UnwrapArgs): Result {
-  if (args.target.kind === 'diagramEnd') {
-    return fail('wrongKind');
-  }
   const index = indexContent(content);
   const range = resolveTarget(index, args.target);
   if (isReason(range)) {

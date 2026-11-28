@@ -301,9 +301,10 @@ async function invisible(): Promise<void> {
     { x: (box?.x ?? 0) + 5, y: (box?.y ?? 0) + 3 },
     { kind: 'new', blockKind: 'process' },
     null,
+    drop.session.tree(),
   );
   expect(found?.action).toMatchObject({ kind: 'insert', to: id('f1'), side: 'before' });
-  expect(found?.action).not.toHaveProperty('outsideFold');
+  expect(found?.action).not.toHaveProperty('inside');
   // Removing the region still works there, and says which one.
   const removed = bandless();
   await perform(removed, select.block('f1'), 'fold.remove');

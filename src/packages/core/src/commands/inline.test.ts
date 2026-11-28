@@ -222,7 +222,7 @@ describe('calls by a written name (R-BLK-08)', () => {
 
   it('T-1082: named call: inserts a call block calling a written name, one line and trimmed', () => {
     const result = runOk(insertNamedCall, content, {
-      target: { kind: 'blocks', first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'after',
       name: ' printf\n',
     });
@@ -282,7 +282,7 @@ describe('pasting call blocks with the names of their Methods', () => {
       diagram('d5', method('merge(xs)'), [proc('b2')]),
     );
     const result = runOk(paste, other, {
-      target: { kind: 'blocks', first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'after',
       clip,
       names,
@@ -298,7 +298,7 @@ describe('pasting call blocks with the names of their Methods', () => {
       diagram('d2', method('split'), [proc('b2')]),
     );
     const result = runOk(paste, other, {
-      target: { kind: 'blocks', first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'after',
       clip,
       names,

@@ -21,8 +21,6 @@ import {
   seq,
 } from './test-support';
 
-const blocks = { kind: 'blocks' } as const;
-
 /** Main (d1) calls nothing yet; sort (d2) receives `a, lo, hi`; reset (d3) receives nothing. */
 const program = (...body: ReadonlyArray<Block>) => programOf(seq(body));
 
@@ -133,7 +131,7 @@ describe('insertCall', () => {
   it('T-0079 · R-BLK-07: inserts a call block with the parameters as its arguments', () => {
     const content = program(proc('b1'), proc('b2'));
     const result = runOk(insertCall, content, {
-      target: { ...blocks, first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'after',
       diagram: 'd2',
     });
@@ -145,7 +143,7 @@ describe('insertCall', () => {
   it('T-0080 · R-BLK-07: a Method that receives nothing gets empty arguments', () => {
     const content = program(proc('b1'));
     const result = runOk(insertCall, content, {
-      target: { ...blocks, first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'before',
       diagram: 'd3',
     });
@@ -156,26 +154,27 @@ describe('insertCall', () => {
   it('T-0081: interaction rules 2: takes the place of an empty block', () => {
     const content = program(empty('b1'));
     const result = runOk(insertCall, content, {
-      target: { ...blocks, first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'after',
       diagram: 'd3',
     });
     expect(idsIn(result.content, 'd1')).toEqual(['b92']);
   });
 
-  it('T-0082 · UX MD1: joins a fold region at its end, and goes to the diagram end with no selection', () => {
+  it('T-0082 · UX MD1: joins a fold region at its end; with `inside: null` it stays outside, as at the diagram end', () => {
     const folded = programOf(
       seq([proc('b1'), proc('b2')], [{ id: 'f1', first: 'b1', last: 'b2' }]),
     );
     const joined = runOk(insertCall, folded, {
-      target: { ...blocks, first: 'b2', last: 'b2' },
+      to: 'b2',
       side: 'after',
       diagram: 'd3',
     });
     expect(foldsIn(joined.content, 'd1')).toEqual(['f1:b1-b92']);
     const atEnd = runOk(insertCall, folded, {
-      target: { kind: 'diagramEnd', diagram: 'd1' },
-      side: 'before',
+      to: 'b2',
+      side: 'after',
+      inside: null,
       diagram: 'd3',
     });
     expect(idsIn(atEnd.content, 'd1')).toEqual(['b1', 'b2', 'b92']);
@@ -185,7 +184,7 @@ describe('insertCall', () => {
   it('T-0083 · R-BLK-07: a Method may call itself', () => {
     const content = program(proc('b1'));
     const result = runOk(insertCall, content, {
-      target: { ...blocks, first: 'b90', last: 'b90' },
+      to: 'b90',
       side: 'after',
       diagram: 'd2',
     });
@@ -194,15 +193,10 @@ describe('insertCall', () => {
 
   it('T-0084 · R-BLK-07: only a Method can be called', () => {
     const content = program(proc('b1'));
-    const at = { target: { ...blocks, first: 'b1', last: 'b1' }, side: 'after' } as const;
+    const at = { to: 'b1', side: 'after' } as const;
     expectRefused(insertCall, content, { ...at, diagram: 'd1' }, 'wrongKind');
     expectRefused(insertCall, content, { ...at, diagram: 'd9' }, 'notFound');
-    expectRefused(
-      insertCall,
-      content,
-      { target: { ...blocks, first: 'b9', last: 'b9' }, side: 'after', diagram: 'd2' },
-      'notFound',
-    );
+    expectRefused(insertCall, content, { to: 'b9', side: 'after', diagram: 'd2' }, 'notFound');
   });
 });
 
@@ -210,7 +204,7 @@ describe('newMethodAndCall', () => {
   it('T-0085 · R-BLK-07: makes a new Method and calls it from the selection, in one step', () => {
     const content = program(proc('b1'));
     const result = runOk(newMethodAndCall, content, {
-      target: { ...blocks, first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'after',
     });
     expect(diagramIds(result.content)).toEqual(['d1', 'd2', 'd3', 'd4']);
@@ -228,7 +222,7 @@ describe('newMethodAndCall', () => {
       diagram('d2', method('b'), [proc('b2')]),
     );
     const result = runOk(newMethodAndCall, content, {
-      target: { ...blocks, first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'after',
       after: 'd1',
     });
@@ -238,7 +232,7 @@ describe('newMethodAndCall', () => {
   it('T-0086 · R-BLK-07: the written name becomes the header, its parameters the arguments', () => {
     const content = program(empty('b1'));
     const result = runOk(newMethodAndCall, content, {
-      target: { ...blocks, first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'after',
       text: 'scan(port)',
     });
@@ -250,7 +244,7 @@ describe('newMethodAndCall', () => {
   it('T-0087: invariant 7: in a new document the call fills the blank diagram, which stays', () => {
     const content = contentOf([empty('b1')]);
     const result = runOk(newMethodAndCall, content, {
-      target: { ...blocks, first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'after',
     });
     expect(diagramIds(result.content)).toEqual(['d1', 'd2']);
@@ -259,16 +253,11 @@ describe('newMethodAndCall', () => {
 
   it('T-0088 · R-BLK-11: refuses an empty or clashing name, and an unknown target', () => {
     const content = program(proc('b1'));
-    const at = { target: { ...blocks, first: 'b1', last: 'b1' }, side: 'after' } as const;
+    const at = { to: 'b1', side: 'after' } as const;
     expectRefused(newMethodAndCall, content, { ...at, text: '(x)' }, 'emptyHeadName');
     expectRefused(newMethodAndCall, content, { ...at, text: 'Main' }, 'duplicateHeadName');
     expectRefused(newMethodAndCall, content, { ...at, text: 'sort()' }, 'duplicateHeadName');
-    expectRefused(
-      newMethodAndCall,
-      content,
-      { target: { ...blocks, first: 'b9', last: 'b9' }, side: 'after' },
-      'notFound',
-    );
+    expectRefused(newMethodAndCall, content, { to: 'b9', side: 'after' }, 'notFound');
   });
 });
 

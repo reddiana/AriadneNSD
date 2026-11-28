@@ -15,23 +15,9 @@ export type Range = {
   readonly seq: Seq;
   readonly lo: number;
   readonly hi: number;
-  /** Whether blocks inserted at the ends join fold regions ending there (UX MD1). */
-  readonly join: boolean;
-  /**
-   * A fold region the inserted blocks stay outside of, with the regions inside it, when they go
-   * at its edge; regions around it still join (a drop on a region's edge, interaction rules 7).
-   */
-  readonly keepOut?: Id;
-  /**
-   * The place as one value (ADR-0054): the innermost fold region that takes the inserted blocks
-   * in; the regions around it take them in too, the regions inside it and next to it do not.
-   * `null`: no region at whose edge the blocks go takes them in. Regions the blocks go between
-   * the blocks of hold them either way. Used instead of `keepOut`.
-   */
-  readonly inside?: Id | null;
 };
 
-/** Resolves a target, or returns why it cannot be used. `diagramEnd` resolves to the last block. */
+/** Resolves a target, or returns why it cannot be used. */
 export function resolveTarget(index: ContentIndex, target: Target): Range | Reason {
   switch (target.kind) {
     case 'blocks': {
@@ -49,7 +35,6 @@ export function resolveTarget(index: ContentIndex, target: Target): Range | Reas
         seq,
         lo: Math.min(first.index, last.index),
         hi: Math.max(first.index, last.index),
-        join: true,
       };
     }
     case 'fold': {
@@ -63,15 +48,7 @@ export function resolveTarget(index: ContentIndex, target: Target): Range | Reas
       if (range === null) {
         return { code: 'notFound', node: target.fold };
       }
-      return { owner, seq, lo: range[0], hi: range[1], join: false };
-    }
-    case 'diagramEnd': {
-      const diagram = index.diagrams.get(target.diagram);
-      if (diagram === undefined) {
-        return { code: 'notFound', node: target.diagram };
-      }
-      const last = diagram.body.blocks.length - 1;
-      return { owner: diagram.id, seq: diagram.body, lo: last, hi: last, join: false };
+      return { owner, seq, lo: range[0], hi: range[1] };
     }
   }
 }
@@ -90,7 +67,7 @@ export function isReason(value: object): value is Reason {
   return 'code' in value;
 }
 
-/** Whether the range is one empty block, which a new block replaces (interaction rules 2). */
+/** Whether the range is one empty block. */
 export function isSingleEmpty(range: Range): boolean {
   const block = range.seq.blocks[range.lo];
   return range.lo === range.hi && block !== undefined && isEmptyBlock(block);

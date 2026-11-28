@@ -1,6 +1,6 @@
 import type { Block, Content, Id, Seq } from '../model/types';
 import { done, fail, failWith, idsFor, isReason, resolveTarget, unchanged } from './common';
-import { barredFolds, keepingOut, putBlocks } from './insert';
+import { barredFolds, putBlocks } from './insert';
 import { fillEmpty, moveWithin, replaceRange, sliceSeq } from './seq-edit';
 import { childSeqs, indexContent, isEmptyBlock, updateSeq } from './tree';
 import type { Result, Side, Target, WithIds } from './types';
@@ -12,13 +12,9 @@ export type MoveToArgs = WithIds & {
   /** The block to put them next to. When it is a sequence's only empty block, they replace it. */
   readonly to: Id;
   readonly side: Side;
-  /** The blocks go outside the fold regions that end next to `to` (see `InsertBlockArgs`). */
-  readonly outsideFolds?: boolean;
-  /** A fold region the blocks stay outside of at its edge (see `InsertBlockArgs`). */
-  readonly outsideFold?: Id;
   /**
-   * The place as one value (ADR-0054, `Range.inside`), used instead of the two above. With it,
-   * blocks put next to where they are still move when the regions holding them change.
+   * The fold regions that take the blocks in (`Place.inside`). With it, blocks put next to where
+   * they are still move when the regions holding them change.
    */
   readonly inside?: Id | null;
   /** An empty block at `to` stays and the blocks go next to it (the move keys). */
@@ -34,9 +30,6 @@ export type MoveToArgs = WithIds & {
  * refused with `intoItself`. Touched: the moved blocks.
  */
 export function moveTo(content: Content, args: MoveToArgs): Result {
-  if (args.target.kind === 'diagramEnd') {
-    return fail('wrongKind');
-  }
   const index = indexContent(content);
   const range = resolveTarget(index, args.target);
   if (isReason(range)) {
@@ -56,12 +49,11 @@ export function moveTo(content: Content, args: MoveToArgs): Result {
     if (isInRange || (args.inside === undefined && (isRightBefore || isRightAfter))) {
       return unchanged(content, movedIds);
     }
-    const destinationRange = { owner: range.owner, seq: range.seq, lo: at, hi: at, join: true };
     const next = moveWithin(range.seq, range.lo, range.hi, {
       at,
       side: args.side,
       replaces: args.besideEmpty !== true && isEmptyBlock(destination.block),
-      barred: barredFolds(range.seq, keepingOut(destinationRange, args)),
+      barred: barredFolds(range.seq, args.inside),
     });
     return isSameSeq(range.seq, next)
       ? unchanged(content, movedIds)
@@ -78,16 +70,11 @@ export function moveTo(content: Content, args: MoveToArgs): Result {
   const removed = updateSeq(content, range.owner, (seq) =>
     fillEmpty(replaceRange(seq, range.lo, range.hi, { blocks: [], folds: [] }), ids),
   );
-  const place = resolveTarget(indexContent(removed), {
-    kind: 'blocks',
-    first: args.to,
-    last: args.to,
-  });
-  if (isReason(place)) {
+  const entry = indexContent(removed).blocks.get(args.to);
+  if (entry === undefined) {
     throw new Error(`moveTo: the destination ${args.to} was lost`);
   }
-  const at = keepingOut(place, args);
-  return done(putBlocks(removed, at, args.side, clip, args.besideEmpty !== true), movedIds);
+  return done(putBlocks(removed, entry, args, clip), movedIds);
 }
 
 /** Whether two sequences have the same blocks in the same order and the same fold regions. */

@@ -74,12 +74,6 @@ describe('deleteBlocks', () => {
       { target: { kind: 'blocks', first: 'b2', last: 'b2' } },
       'notFound',
     );
-    expectRefused(
-      deleteBlocks,
-      contentOf([proc('b1')]),
-      { target: { kind: 'diagramEnd', diagram: 'd1' } },
-      'wrongKind',
-    );
   });
 
   it('T-0101 · R-EDIT-01: an empty block among others can be deleted', () => {

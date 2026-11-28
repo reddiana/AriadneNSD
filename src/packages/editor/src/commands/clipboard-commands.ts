@@ -13,6 +13,8 @@ import type { CommandSpec, ToolbarPlace } from '../contracts';
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import { branchTarget, indexDoc } from '../model/doc-index';
+import { spotOf } from '../model/tree-place';
+import { regionBlocks } from '../model/tree-targets';
 import type { After } from '../session/session';
 import type { Selection } from '../state/selection';
 import {
@@ -23,7 +25,6 @@ import {
   selectedBlocks,
   targetOf,
 } from '../state/selection';
-import { regionPlace } from './fold-commands';
 import { spec } from './spec';
 import type { CallTextContext, Clip, Content, Diagram, Id, Side, Target } from '@ariadne-nsd/core';
 import { copy, cut, deleteBlocks, deleteBranch, paste, pasteDiagram } from '@ariadne-nsd/core';
@@ -33,7 +34,6 @@ import {
   afterHead,
   currentDiagram,
   emptyOfNewBranch,
-  headStart,
   selectionAfterDelete,
   selectTouched,
 } from './command-helpers';
@@ -79,13 +79,7 @@ export function clipboardCommands(ctx: CommandContext) {
     if (selection?.kind !== 'fold' || foldPath(selection).length === 0) {
       return targetOf(selection);
     }
-    const place = regionPlace(index(), selection.fold, foldPath(selection));
-    const blocks = place === null ? undefined : index().seqs.get(place.owner)?.seq.blocks;
-    const from = place === null ? undefined : blocks?.[place.lo];
-    const to = place === null ? undefined : blocks?.[place.hi];
-    return from === undefined || to === undefined
-      ? null
-      : { kind: 'blocks', first: from.id, last: to.id };
+    return regionBlocks(session.tree(), selection.fold, foldPath(selection));
   };
 
   const copySpec = spec('edit.copy', {
@@ -236,49 +230,38 @@ export function clipboardCommands(ctx: CommandContext) {
       );
       return;
     }
-    if (selection?.kind === 'branchLabel') {
-      // A new branch beside the label takes the blocks (UX BL2).
-      runInsertBranch(selection.branch, side, (made, branch, ids) =>
-        paste(made, { target: emptyOfNewBranch(made, branch), side: 'after', clip, names, ids }),
-      );
-      return;
-    }
-    if (selection?.kind === 'missingDefault') {
-      intoMissingDefault(
-        selection.block,
-        (made, empty, ids) =>
+    // With nothing selected the blocks go at the end of the current diagram, as inserted blocks
+    // do (UX PS1).
+    const current = selection === null ? currentDiagram(index(), state) : null;
+    const spot = spotOf(session.tree(), selection, side, current);
+    switch (spot.kind) {
+      case 'newBranch':
+        // A new branch beside the label takes the blocks (UX BL2).
+        runInsertBranch(spot.branch, side, (made, branch, ids) =>
           paste(made, {
-            target: { kind: 'blocks', first: empty, last: empty },
-            side,
+            to: emptyOfNewBranch(made, branch),
+            side: 'after',
             clip,
             names,
             ids,
           }),
-        after,
-      );
-      return;
-    }
-    if (selection?.kind === 'head') {
-      if (side === 'before') {
-        session.notify('reason.cannotPasteOnHead', 'warn');
+        );
         return;
-      }
-      // Below a header is the very start of its body (M87 F4).
-      const start = headStart(index(), selection.diagram);
-      if (start !== null) {
-        session.commit(paste(content(), { ...start, clip, names, ids: session.ids() }), after);
-      }
-      return;
+      case 'defaultCell':
+        intoMissingDefault(
+          spot.block,
+          (made, empty, ids) => paste(made, { to: empty, side, clip, names, ids }),
+          after,
+        );
+        return;
+      case 'nowhere':
+        if (spot.reason === 'aboveHead') {
+          session.notify('reason.cannotPasteOnHead', 'warn');
+        }
+        return;
+      case 'place':
+        session.commit(paste(content(), { ...spot.place, clip, names, ids: session.ids() }), after);
     }
-    // With nothing selected the blocks go at the end of the current diagram, as inserted blocks
-    // do (UX PS1).
-    const current = selection === null ? currentDiagram(index(), state) : null;
-    const target: Target | null =
-      current === null ? targetOf(selection) : { kind: 'diagramEnd', diagram: current };
-    if (target === null) {
-      return;
-    }
-    session.commit(paste(content(), { target, side, clip, names, ids: session.ids() }), after);
   };
 
   const runPaste = async (side: Side): Promise<void> => {

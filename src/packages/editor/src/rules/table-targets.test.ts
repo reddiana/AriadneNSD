@@ -6,8 +6,8 @@ import type { Content, Seq } from '@ariadne-nsd/core';
 import { describe, expect, it } from 'vitest';
 
 import { clipFromJson, diagramFromJson } from '../clipboard/clip-format';
-import { foldTargets, regionToRemove } from '../commands/fold-commands';
-import { unwrapHolder } from '../commands/command-helpers';
+import { regionToRemove } from '../commands/fold-commands';
+import { chainOf as linksOf, foldTargets, unwrapBlockOf } from '../model/tree-targets';
 import { arm, branch, caseBlock, contentOf, ifBlock, proc } from '../engine-test-support';
 import { testEngine, whileBlock } from '../engine-test-support';
 import type { TestEngine } from '../engine-test-support';
@@ -85,7 +85,7 @@ function nestedEngine(): TestEngine {
 
 /** What folding could act on, nearest first: each target's entries (a call: its path). */
 function chain(engine: TestEngine, selection: Selection | null): ReadonlyArray<string> {
-  return foldTargets(engine.session.index(), engine.session.state.doc.view, selection).map((t) =>
+  return foldTargets(engine.session.tree(), engine.session.index(), selection).map((t) =>
     t.items
       .map((item) => (item.kind === 'call' ? `open ${item.path.join('/')}` : item.entry))
       .join('+'),
@@ -100,13 +100,14 @@ const chainOf = (selector: Selector): ReadonlyArray<string> => {
 /** The control block "unwrap" takes off for a selection that is not a block range. */
 const holderOf = (selector: Selector): string | null => {
   const engine = nestedEngine();
-  return unwrapHolder(engine.session.index(), selector(engine));
+  const found = unwrapBlockOf(linksOf(engine.session.tree(), selector(engine)));
+  return found?.node.ref ?? null;
 };
 
 /** The region "remove" acts on, or why none. */
 const regionOf = (selector: Selector): unknown => {
   const engine = nestedEngine();
-  return regionToRemove(engine.session.index(), selector(engine));
+  return regionToRemove(engine.session.tree(), engine.session.index(), selector(engine));
 };
 
 /** The nearest control block of a block range: unwrap takes it off, leaving this. */

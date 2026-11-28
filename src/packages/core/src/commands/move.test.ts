@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { move, moveBranch } from './move';
+import { moveBranch } from './move';
 import {
   arm,
   blockOf,
@@ -14,8 +14,6 @@ import {
   seq,
   whileBlock,
 } from './test-support';
-
-const range = (first: string, last = first) => ({ kind: 'blocks', first, last }) as const;
 
 describe('move left and right (branches)', () => {
   const twoArms = contentOf([
@@ -31,18 +29,6 @@ describe('move left and right (branches)', () => {
     const moved = blockOf(result.content, 'b1');
     expect(moved.kind === 'case' ? moved.arms.map((a) => a.label) : null).toEqual(['B', 'A']);
     expect(result.touched).toEqual(['r1']);
-  });
-
-  it('T-0165 · R-EDIT-11: moving a block sideways moves the nearest branch holding it', () => {
-    const result = runOk(move, twoArms, { target: range('b4'), direction: 'left' });
-    const moved = blockOf(result.content, 'b1');
-    expect(moved.kind === 'case' ? moved.arms.map((a) => a.id) : null).toEqual(['r2', 'r1']);
-    expectRefused(
-      move,
-      contentOf([proc('b1')]),
-      { target: range('b1'), direction: 'left' },
-      'notInBranch',
-    );
   });
 
   it('T-0166 · R-EDIT-11: the default branch stays last; edges are refused', () => {

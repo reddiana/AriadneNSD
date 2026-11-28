@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 
 import { runDrop } from '../commands/drop-command';
 import { contentOf, proc, testEngine, whileBlock } from '../engine-test-support';
+import { containerTreeOf } from '../model/container-tree';
 import { indexDoc } from '../model/doc-index';
 import type { DragSource } from './drop';
 import { betweenBand, findDrop, foldInsideEndGap, foldOutsideGap } from './drop';
@@ -57,7 +58,7 @@ function placesOf(doc: Doc) {
     return box;
   };
   const drop = (point: { x: number; y: number }, source: DragSource) =>
-    findDrop(result, index, point, source, null);
+    findDrop(result, index, point, source, null, containerTreeOf(doc));
   return { result, boxOf, drop };
 }
 
@@ -87,7 +88,8 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
           to: 'p0',
           side: 'before',
           blockKind,
-          outsideFold: 'f',
+          inside: null,
+          besideEmpty: true,
         });
         expect(got?.mark).toEqual(line);
         expect(got?.wraps).toBeNull();
@@ -118,7 +120,8 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
           to: 'p2',
           side: 'after',
           blockKind: 'if',
-          outsideFold: 'f',
+          inside: null,
+          besideEmpty: true,
         });
         expect(got?.mark).toEqual(line);
       }
@@ -150,7 +153,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
     const f2 = boxOf('f2');
     expect(bottomOf(f2)).toBe(bottomOf(f1) - geometry['size.nest-inset']);
     const outer = drop({ x: middleX(f1), y: bottomOf(f1) - 1 }, newProcess);
-    expect(outer?.action).toMatchObject({ to: 'p2', side: 'after', outsideFold: 'f1' });
+    expect(outer?.action).toMatchObject({ to: 'p2', side: 'after', inside: null });
     expect(outer?.mark).toEqual({
       kind: 'line',
       x: f1.x,
@@ -159,10 +162,11 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
     });
     // Beside the inner frame (in the outer one's inset) only the outer band holds the point.
     expect(drop({ x: f1.x + 1, y: bottomOf(f2) - 1 }, newProcess)?.action).toMatchObject({
-      outsideFold: 'f1',
+      inside: null,
+      besideEmpty: true,
     });
     const inner = drop({ x: middleX(f2), y: bottomOf(f2) - 1 }, newProcess);
-    expect(inner?.action).toMatchObject({ to: 'p2', side: 'after', outsideFold: 'f2' });
+    expect(inner?.action).toMatchObject({ to: 'p2', side: 'after', inside: 'f1' });
     expect(inner?.mark).toEqual({
       kind: 'line',
       x: f2.x,
@@ -178,7 +182,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
     expect(folds).toEqual([`f1:p0-${String(added)}`, 'f2:p1-p2']);
     // On the inner region's name band: before it, still inside the outer one.
     const onBand = drop({ x: middleX(f2), y: f2.y + band / 2 }, newProcess);
-    expect(onBand?.action).toMatchObject({ to: 'p1', side: 'before', outsideFold: 'f2' });
+    expect(onBand?.action).toMatchObject({ to: 'p1', side: 'before', inside: 'f1' });
     if (onBand !== null) {
       const before = afterDrop(nested, onBand.action);
       expect(before.folds).toEqual(['f1:p0-p2', 'f2:p1-p2']);
@@ -197,7 +201,8 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
       to: 'p0',
       side: 'before',
       blockKind: 'if',
-      outsideFold: 'f',
+      inside: null,
+      besideEmpty: true,
     });
     expect(upper?.mark).toEqual({
       kind: 'line',
@@ -211,7 +216,8 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
       target: { kind: 'blocks', first: 'pa', last: 'pa' },
       to: 'p2',
       side: 'after',
-      outsideFold: 'f',
+      inside: null,
+      besideEmpty: true,
     });
     expect(lower?.mark).toEqual({
       kind: 'line',
@@ -271,6 +277,8 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
       to: 'p2',
       side: 'after',
       blockKind: 'process',
+      inside: 'f',
+      besideEmpty: true,
     });
     expect(onLast?.mark).toEqual(line);
     const moved = drop({ x: middleX(p2), y: bottomOf(p2) - betweenBand - 1 }, dragging('pa'));
@@ -325,7 +333,8 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
       kind: 'move',
       to: 'p0',
       side: 'before',
-      outsideFold: 'f',
+      inside: null,
+      besideEmpty: true,
     });
     const held = headed([proc('pa'), whileBlock('w1', [proc('p0'), proc('p1')])], []);
     const loop = held.diagrams[0]?.body.blocks[1];
@@ -343,7 +352,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
     const g = inLoop.boxOf('g');
     expect(inLoop.drop({ x: middleX(g), y: g.y + band / 2 }, dragging('w1'))).toBeNull();
     expect(inLoop.drop({ x: middleX(g), y: g.y + band / 2 }, dragging('pa'))?.action).toMatchObject(
-      { to: 'p0', side: 'before', outsideFold: 'g' },
+      { to: 'p0', side: 'before', inside: null },
     );
   });
   it('T-1593: the band above the bottom band means the inside end: after the last block, inside, never wrapping', () => {
@@ -359,7 +368,14 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
     for (const blockKind of ['process', 'if', 'while', 'case', 'parallel'] as const) {
       for (const y of [bottom - 2 * betweenBand, bottom - betweenBand - 1, bottom - betweenBand]) {
         const got = drop({ x: middleX(f), y }, { kind: 'new', blockKind });
-        expect(got?.action).toEqual({ kind: 'insert', to: 'p2', side: 'after', blockKind });
+        expect(got?.action).toEqual({
+          kind: 'insert',
+          to: 'p2',
+          side: 'after',
+          inside: 'f',
+          besideEmpty: true,
+          blockKind,
+        });
         expect(got?.mark).toEqual(line);
         expect(got?.wraps).toBeNull();
       }
@@ -367,7 +383,8 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
     // Its neighbours: the last block above, the outside below.
     expect(drop({ x: middleX(f), y: bottom - 2 * betweenBand - 1 }, newIf)?.wraps).toBe('if');
     expect(drop({ x: middleX(f), y: bottom - betweenBand + 1 }, newIf)?.action).toMatchObject({
-      outsideFold: 'f',
+      inside: null,
+      besideEmpty: true,
     });
     const moved = drop({ x: middleX(f), y: bottom - 12 }, dragging('pa'));
     expect(moved?.action).toEqual({
@@ -375,6 +392,8 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
       target: { kind: 'blocks', first: 'pa', last: 'pa' },
       to: 'p2',
       side: 'after',
+      inside: 'f',
+      besideEmpty: true,
     });
     expect(moved?.mark).toEqual(line);
     const made = drop({ x: middleX(f), y: bottom - 12 }, newIf);
@@ -396,7 +415,14 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
     const i2 = boxOf('i2');
     expect(bottomOf(i2)).toBe(bottomOf(f));
     const got = drop({ x: middleX(i2), y: bottomOf(f) - 12 }, newProcess);
-    expect(got?.action).toEqual({ kind: 'insert', to: 'w1', side: 'after', blockKind: 'process' });
+    expect(got?.action).toEqual({
+      kind: 'insert',
+      to: 'w1',
+      side: 'after',
+      inside: 'f',
+      blockKind: 'process',
+      besideEmpty: true,
+    });
     expect(got?.mark).toEqual({
       kind: 'line',
       x: f.x + edge,
@@ -423,7 +449,8 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
       to: 'p2',
       side: 'after',
       blockKind: 'process',
-      outsideFold: 'f2',
+      inside: 'f1',
+      besideEmpty: true,
     });
     expect(outer?.mark).toEqual({
       kind: 'line',
@@ -442,6 +469,8 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
       to: 'p2',
       side: 'after',
       blockKind: 'process',
+      inside: 'f2',
+      besideEmpty: true,
     });
     expect(inner?.mark).toEqual({
       kind: 'line',

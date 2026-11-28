@@ -17,9 +17,6 @@ export type DeleteBlocksArgs = WithIds & {
  * before running this (03-editor 2.3).
  */
 export function deleteBlocks(content: Content, args: DeleteBlocksArgs): Result {
-  if (args.target.kind === 'diagramEnd') {
-    return fail('wrongKind');
-  }
   const range = resolveTarget(indexContent(content), args.target);
   if (isReason(range)) {
     return failWith(range);

@@ -280,9 +280,11 @@ type Reason = { code: ReasonCode; node?: Id };       // node: 이유가 가리�
 type Note = { kind: 'checkCondition'; node: Id };  // 성공한 뒤 editor가 알릴 것
 type Target =                                        // 명령이 적용되는 곳. editor가 선택을 이것으로 변환해 전달한다
   | { kind: 'blocks'; first: Id; last: Id }          // 한 줄 안의 연속 범위 (순서는 아무래도 됨). 줄은 따로 적지 않고 블록에서 찾는다
-  | { kind: 'fold'; fold: Id }                       // 접기 영역 전체. 그 곁에 삽입한 블록은 영역 밖 (4.3)
-  | { kind: 'diagramEnd'; diagram: Id };             // 선택한 것이 없을 때: 그 다이어그램의 끝에 삽입
+  | { kind: 'fold'; fold: Id };                      // 접기 영역 전체
+type Place = { to: Id; side: 'after' | 'before'; inside?: Id | null };  // 블록을 놓는 위치 (4.3)
 ```
+
+삽입 · 붙여넣기 명령(`insertBlock` · `paste` · `insertCall` · `insertNamedCall` · `newMethodAndCall`)은 놓는 곳을 `Target`이 아니라 위치(`Place`)로 받습니다. `moveTo`는 옮길 대상을 `Target`으로, 놓는 곳을 위치로 받습니다. 선택에서 위치를 정하는 것은 `editor`입니다([[03-editor#3.5 조작 규칙의 표를 구현하는 곳]]). `to`가 빈 블록이면 새 블록이 그 자리를 대신하고(처리 블록 삽입은 내용을 바꾸지 않음), `besideEmpty`이면 빈 블록을 남기고 그 곁에 놓습니다.
 
 - **바꿀 것이 없으면** `ok: true`에 받은 `content`를 그대로(같은 객체) 반환합니다(예: 빈 블록에 처리 블록 삽입, 같은 텍스트로 편집). `editor`는 같은 객체이면 undo 스택에 넣지 않습니다.
 - `ReasonCode`는 `notFound` · `wrongKind` · `notContiguous` · `unsupported` · `atTop` · `atBottom` · `atLeftmost` · `atRightmost` · `defaultBranchFixed` · `lastArm` · `lastParallelBranches`(병렬 처리의 분기가 둘뿐) · `ifBranchesFixed` · `emptyLabel` · `defaultLabelFixed` · `cannotWrapWithProcess` · `noControlBlock` · `notConvertible` · `emptyClip` · `intoItself`(끌어 놓은 블록을 그 안쪽에 놓음) · `noHead`(헤더가 없는 다이어그램의 이름을 편집함) · `emptyHeadName` · `duplicateHeadName`(헤더의 이름이 비거나 다른 헤더와 겹침) · `methodHasCallers`(호출하는 호출 블록이 있는 Method를 Event로 바꿈) · `lastDiagram`(하나뿐인 다이어그램을 삭제함) · `foldExists`(같은 범위의 접기 영역이 이미 있음) · `foldsCross`(접기 영역이 다른 접기 영역의 끝에 걸침) · `notCallable`(같은 문서의 Method를 부르지 않는 호출 블록을 펴 보거나 풂) · `emptyCallName`(적은 호출 이름을 비움) · `recursiveMethod`(자기를 호출하는 Method를 풀어 넣고 지움) · `noCallers`(호출하는 곳이 없는 Method를 풀어 넣고 지움) 등입니다. `askConvertIfToCase`는 If에 분기를 삽입하면 돌아오는 거절입니다. `editor`는 If에서 `insertBranch`를 부르지 않고 묻지 않은 채 `convertIfToCase`로 바꾼 뒤 분기를 삽입합니다([[ux-decisions#MD4. If ↔ Case는 묻지 않는다|MD4]]).
@@ -304,7 +306,7 @@ type Target =                                        // 명령이 적용되는 �
 | | 삭제 | 줄이 비게 되면 빈 블록 하나를 남긴다 |
 | | 복사 · 잘라내기 | 복사(`copy`)는 내용을 바꾸지 않으므로 명령이 아니라, 범위의 블록(과 범위 안의 접기 영역)을 클립으로 반환하는 함수다. 잘라내기(`cut`)는 삭제의 결과에 그 클립을 더해 반환한다 |
 | | 텍스트 편집 | 블록의 `text`, 호출 블록의 `args` · `result`, 헤더, 분기 라벨, 접기 영역 이름. If의 분기 라벨을 비우면 `label`을 지워 기본 라벨("참" · "거짓")로 돌아간다. Case의 분기 라벨은 비울 수 없고(`emptyLabel`), default의 라벨은 편집하지 않는다(`defaultLabelFixed`) |
-| | 좌우 이동 (`move`) | [[02-interaction-rules#이동\|이동]]. 왼쪽 · 오른쪽은 선택한 블록을 담은 분기를 옮긴다. 위 · 아래 이동은 `core`의 명령이 따로 없고, `editor`가 놓을 위치를 정해 `moveTo`로 실행한다 → [[03-editor#2.2 이동]] |
+| | 좌우 이동 | [[02-interaction-rules#이동\|이동]]. 왼쪽 · 오른쪽으로 옮기는 것은 분기이고, 어느 분기인지는 `editor`가 정해 `moveBranch`를 실행한다(아래 "분기"). 위 · 아래 이동도 `core`의 명령이 따로 없고, `editor`가 놓을 위치를 정해 `moveTo`로 실행한다 → [[03-editor#2.2 이동]] |
 | | 위치를 지정해 이동 (`moveTo`: 드래그 앤 드롭, 위 · 아래 이동 키) | 블록을 문서의 아무 블록 곁으로 옮긴다. id는 그대로이고 이웃 제어 블록 안으로도 들어간다. 빈 줄에는 빈 블록을 남기고, 놓은 곳이 빈 블록이면 그것을 바꾼다. `besideEmpty`이면 빈 블록을 남기고 그 곁에 놓는다. 제자리에 놓으면(`inside`를 지정했으면 속하는 접기 영역까지 같으면) 바뀌는 것이 없고, 자기 안쪽에 놓으면 `intoItself`로 거절한다 |
 | | 붙여넣기 | [[02-interaction-rules#붙여넣기]]. 새 id를 받는다. 클립이 Method의 이름(`names`)을 가지고 있으면 호출 블록은 이 문서에서 이름이 같은 Method를 호출하고, 없으면 그 이름의 `named`가 된다. 이름이 없으면 id가 같은 Method를 호출하고, 없으면 빈 이름의 `named`(불변식 6) |
 | | 다이어그램 붙여넣기 (`pasteDiagram`) | 복사한 다이어그램을 새 다이어그램으로 넣는다. `after`의 다이어그램이 같은 종류면 그 바로 뒤, 아니면 그 종류의 맨 뒤다. 헤더의 이름이 중복되면 이름 뒤에 번호를 붙인다(`sort 2`, 괄호 안은 그대로). 자기를 호출하던 호출 블록은 새 다이어그램을 호출하고, 다른 호출은 붙여넣기와 같다 → [[ux-decisions#HC1. 헤더에서 복사하면 다이어그램\|HC1]] |
@@ -312,7 +314,7 @@ type Target =                                        // 명령이 적용되는 �
 | | 풀기 (제어 블록) | 내용이 있는 분기를 순서대로 이어 붙인다 |
 | | 풀기 (호출 블록, `inlineCall`) | Method의 블록을 새 id로 깊은 복사해 그 위치에 인라인한다. 이 자리의 접기 영역(`via`가 `[]`)은 보통 접기 영역이 되고(Method의 접기 영역과 걸치거나 같은 범위면 버린다. 그 자리가 Method의 접기 영역을 이미 복사했으면(`ownRegions`, [[0047-copy-method-folds-at-first-open\|ADR-0047]]) Method의 접기 영역은 들어오지 않고 이 자리의 것만 들어온다), 더 안쪽 경로의 것은 그 안쪽 호출 블록의 사본에 한 단계 짧은 `via`로 옮긴다. 같은 문서의 Method를 호출하지 않으면(`named`) `notCallable`. `touched`는 들어온 블록들이고, 원래 id → 사본 id의 표(`renamed`)도 반환한다(`editor`가 뷰 상태를 옮기는 데 쓴다) |
 | | Method 풀어 넣고 지우기 (`inlineMethod`) | Method를 호출하는 `local` 호출 블록마다 문서 순서로 `inlineCall`을 하고(자리마다 `ownRegions`를 따로 묻는다) 그 Method 다이어그램을 지운다. undo 한 단계([[01-requirements#^r-edit\|R-EDIT-27]]). 다이어그램이 없으면 `notFound`, Method가 아니면 `wrongKind`, 그 Method 안에 자기를 호출하는 호출 블록이 있으면 `recursiveMethod`(서로 호출하는 Method는 거절하지 않음), 호출하는 호출 블록이 없으면 `noCallers`. `touched`는 자리마다 들어온 블록들(문서 순서)이고, 자리마다 바뀐 호출 블록 · 들어온 블록 · `renamed`의 목록(`sites`)도 반환한다(`editor`가 자리마다 뷰 상태를 옮기고 선택을 고르는 데 쓴다) |
-| | 새 Method로 빼기 (`extractMethod`) | 한 줄에 이어진 블록(또는 접기 영역 하나)이 새 Method의 본문이 되고, 그 위치에 그 Method를 호출하는 `local` 호출 블록 하나가 남는다(인자 · 결과는 빈 채, 이름에 괄호가 있으면 인자를 채움). 새 Method는 뺀 Method 바로 뒤, Event나 헤더 없는 다이어그램에서 뺐으면 Method의 맨 뒤에 놓인다([[ux-decisions#XM1. 새 Method의 자리\|XM1]]). 이름은 `Method n`, 접기 영역 하나를 뺐으면 그 이름(새 이름이 될 수 있을 때)이고 그 접기 영역은 없어진다. 범위 안의 접기 영역은 따라가고, 범위를 품은 것은 호출 블록을 품으며(규칙 F), 범위의 경계에 걸친 것은 없애고 그 수(`removedFolds`)를 반환한다. 안의 호출 블록은 호출하던 대상을 그대로 호출한다(재귀 포함). `touched`는 새 다이어그램, 호출 블록. `diagramEnd`는 `wrongKind` |
+| | 새 Method로 빼기 (`extractMethod`) | 한 줄에 이어진 블록(또는 접기 영역 하나)이 새 Method의 본문이 되고, 그 위치에 그 Method를 호출하는 `local` 호출 블록 하나가 남는다(인자 · 결과는 빈 채, 이름에 괄호가 있으면 인자를 채움). 새 Method는 뺀 Method 바로 뒤, Event나 헤더 없는 다이어그램에서 뺐으면 Method의 맨 뒤에 놓인다([[ux-decisions#XM1. 새 Method의 자리\|XM1]]). 이름은 `Method n`, 접기 영역 하나를 뺐으면 그 이름(새 이름이 될 수 있을 때)이고 그 접기 영역은 없어진다. 범위 안의 접기 영역은 따라가고, 범위를 품은 것은 호출 블록을 품으며(규칙 F), 범위의 경계에 걸친 것은 없애고 그 수(`removedFolds`)를 반환한다. 안의 호출 블록은 호출하던 대상을 그대로 호출한다(재귀 포함). `touched`는 새 다이어그램, 호출 블록 |
 | 분기 | 분기 삽입 · 삭제 · 맞바꾸기 | [[02-interaction-rules#Case 블록]], [[02-interaction-rules#이동]], [[02-interaction-rules#분기 라벨 선택]]. 병렬 처리의 새 분기는 라벨 없이 빈 블록 하나를 담고, 분기가 둘뿐이면 삭제하지 않는다(`lastParallelBranches`). default가 아닌 분기는 하나까지 줄인다. default는 삭제하지 않고 항상 맨 오른쪽(배열의 맨 뒤)에 있다("default 오른쪽에 분기 삽입"은 default 바로 왼쪽에 삽입). 새 분기는 빈 블록 하나를 담고, 그 Case에서 아직 쓰지 않은 가장 작은 양의 정수를 라벨로 받는다 |
 | | default 분기 달기 (`addDefaultBranch`) | default가 없는 Case에 빈 default 분기를 단다([[ux-decisions#CD1. default가 없는 Case\|CD1]]). 렌더링해 둔 빈 default 칸에 텍스트를 적거나 삽입하면 `editor`가 그 편집과 함께 undo 한 단계로 실행한다 |
 | | If 분기 맞바꾸기 | 분기의 id는 블록을 따라가고, 라벨은 제자리(참 · 거짓 슬롯)에 남는다. 조건은 바꾸지 않고 `checkCondition`으로 알린다 |
@@ -354,11 +356,11 @@ type Target =                                        // 명령이 적용되는 �
 이동 · 감싸기 · 풀기 때의 접기 영역:
 
 - **이동(`moveTo`: 드래그 앤 드롭과 이동 키) · 잘라내기 · 붙여넣기:** 범위 안에 온전히 든 접기 영역은 블록과 함께 갑니다. 같은 줄 안의 `moveTo`는 빼고 넣는 두 단계로 나누지 않고 한 번에 계산합니다(`moveWithin`). 빼기만 한 중간 상태에서 두 접기 영역의 범위가 같아지면, 결과에서는 서로 다를 영역 하나가 사라지기 때문입니다(불변식 5).
-- **삽입 위치(`moveTo`의 인자):** 놓는 곳은 블록 `to`와 방향 `side`입니다. 그 가장자리에서 블록을 받는 접기 영역은 `inside`(놓인 블록을 포함하는 가장 안쪽 접기 영역) 하나로 지정합니다. `inside`와 그것을 포함하는 영역은 함께 넓어지고, 그 안쪽 · 옆의 영역은 넓어지지 않으며, `null`이면 어느 영역도 넓어지지 않습니다. 놓은 자리가 어떤 영역의 블록 사이면 `inside`와 관계없이 그 영역이 포함합니다 → [[0054-command-target-resolution|ADR-0054]]. 삽입 명령과 드롭은 같은 것을 `outsideFolds` · `outsideFold`로 지정합니다.
+- **놓는 위치(`Place`: 삽입 · 붙여넣기 · `moveTo`):** 블록 `to`와 방향 `side`, 그리고 그 가장자리에서 블록을 받는 접기 영역 `inside`(놓인 블록을 포함하는 가장 안쪽 접기 영역)입니다. `inside`와 그것을 포함하는 영역은 함께 넓어지고, 그 안쪽 · 옆의 영역은 넓어지지 않으며, `null`이면 어느 영역도 넓어지지 않습니다. 생략하면 `to`를 포함하는 영역이 그대로 포함합니다. 놓은 자리가 어떤 영역의 블록 사이면 `inside`와 관계없이 그 영역이 포함합니다 → [[0054-command-target-resolution|ADR-0054]]
 - **감싸기:** 범위 안의 접기 영역은 블록과 함께 새 제어 블록 안으로 들어갑니다. 범위와 똑같은 접기 영역은 밖에 남아, 이제 새 제어 블록 하나를 묶습니다.
 - **풀기:** 안의 접기 영역은 블록과 함께 밖으로 나옵니다.
 
-범위의 **바로 앞이나 바로 뒤**에 삽입한 블록은 **선택한 것을 따릅니다**. 영역 안의 블록을 선택해 삽입했으면 영역에 묶고(중첩된 영역이면 그 블록을 담은 영역 모두), 영역 전체(이름 띠, 접힌 칸)를 선택해 삽입했으면 묶지 않습니다. 삽입 명령은 선택을 인자로 받아 `first` · `last`를 갱신합니다. → [[ux-decisions#MD1. 접기 영역의 끝에 넣은 블록|MD1]]
+범위의 **바로 앞이나 바로 뒤**에 삽입한 블록은 **선택한 것을 따릅니다**. 영역 안의 블록을 선택해 삽입했으면 영역에 묶고(중첩된 영역이면 그 블록을 담은 영역 모두), 영역 전체(이름 띠, 접힌 칸)를 선택해 삽입했으면 묶지 않습니다. `editor`가 선택에서 위치의 `inside`를 정하고, 영역 전체를 선택했으면 그 영역을 포함하는 영역이 됩니다([[ux-decisions#TG1. 겹친 접기 영역의 곁은 키와 드롭이 같다|TG1]]). → [[ux-decisions#MD1. 접기 영역의 끝에 넣은 블록|MD1]]
 
 ### 4.4 텍스트 편집과 undo
 

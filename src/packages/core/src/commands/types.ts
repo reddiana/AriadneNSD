@@ -107,17 +107,26 @@ export type Note = {
  * - `blocks`: a contiguous range in one sequence (ADR-0008). `first` and `last` may come in
  *   either order and may be the same block.
  * - `fold`: a whole fold region (its name band or folded box). Acts on the blocks of the region,
- *   but blocks inserted next to it stay outside the region (UX MD1).
- * - `diagramEnd`: nothing is selected; insert at the end of this diagram (interaction rules
- *   "블록 아이콘으로 삽입 · 감싸기").
+ *   blocks put next to it are placed by the editor (`Place`).
  */
 export type Target =
   | { readonly kind: 'blocks'; readonly first: Id; readonly last: Id }
-  | { readonly kind: 'fold'; readonly fold: Id }
-  | { readonly kind: 'diagramEnd'; readonly diagram: Id };
+  | { readonly kind: 'fold'; readonly fold: Id };
 
-/** Where to insert relative to the target. */
+/** Which side of a block blocks are put, or a branch is inserted. */
 export type Side = 'after' | 'before';
+
+/**
+ * Where blocks are put (ADR-0054, interaction rules "삽입 위치"): next to block `to`. `inside` is
+ * the innermost fold region that takes them in at its edge, with the regions around it; the
+ * regions inside it and next to it do not. `null`: no region does. Left out, they are held as
+ * `to` is. A region they go between the blocks of holds them either way.
+ */
+export type Place = {
+  readonly to: Id;
+  readonly side: Side;
+  readonly inside?: Id | null;
+};
 
 /** The block kinds `insertBlock` can make. Call blocks are inserted with `insertCall`. */
 export type NewBlockKind =

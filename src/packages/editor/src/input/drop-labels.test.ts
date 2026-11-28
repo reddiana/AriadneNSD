@@ -56,7 +56,7 @@ function onLabel(
   const drawn = drawnOf(engine);
   const box = labelBox(drawn, branchId);
   const point = { x: box.x + box.width / 2, y: box.y + (dy ?? box.height / 2) };
-  return findDrop(drawn, engine.session.index(), point, source, null);
+  return findDrop(drawn, engine.session.index(), point, source, null, engine.session.tree());
 }
 
 function dropOnLabel(engine: TestEngine, branchId: string, source: DragSource): void {
@@ -172,6 +172,7 @@ describe('a drop on a branch label (UX BL5)', () => {
       { x: head.x + head.width / 2, y: head.y + 12 },
       newBlock('while'),
       null,
+      engine.session.tree(),
     );
     expect(whole?.action).toMatchObject({
       kind: 'wrap',

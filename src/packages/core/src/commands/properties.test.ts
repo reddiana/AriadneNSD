@@ -12,12 +12,12 @@ import { deleteBlocks } from './delete';
 import { editText } from './edit-text';
 import { extractMethod } from './extract';
 import { insertBlock } from './insert';
-import { move, moveBranch } from './move';
+import { moveBranch } from './move';
 import { moveTo } from './move-to';
 import { createContent } from './new-document';
 import { deepFreeze } from './test-support';
 import { indexContent, updateSeq } from './tree';
-import type { Result, Target } from './types';
+import type { Place, Result, Target } from './types';
 import { unwrap, wrap } from './wrap';
 
 const kinds = ['process', 'if', 'case', 'while', 'doWhile', 'for'] as const;
@@ -30,7 +30,6 @@ type Op = {
   readonly other: number;
   readonly kind: (typeof kinds)[number];
   readonly side: (typeof sides)[number];
-  readonly direction: 'left' | 'right';
   readonly useFold: boolean;
 };
 
@@ -40,8 +39,6 @@ const opNames = [
   'insert',
   'delete',
   'edit',
-  'move',
-  'move',
   'moveTo',
   'moveTo',
   'wrap',
@@ -64,7 +61,6 @@ const opArbitrary: fc.Arbitrary<Op> = fc.record({
   other: fc.nat(1000),
   kind: fc.constantFrom(...kinds),
   side: fc.constantFrom(...sides),
-  direction: fc.constantFrom('left', 'right'),
   useFold: fc.boolean(),
 });
 
@@ -111,28 +107,63 @@ function addFold(content: Content, op: Op): Result {
     : { ok: false, reason: { code: 'notContiguous' } };
 }
 
+/**
+ * A place beside a picked target, a fold region included. `inside` is left out, `null`, or one of
+ * the fold regions of that sequence.
+ */
+function placeOf(content: Content, target: Target, op: Op, pick = op.pick): Place {
+  const index = indexContent(content);
+  const after = op.side === 'after';
+  let to: string;
+  if (target.kind === 'blocks') {
+    to = after ? target.last : target.first;
+  } else {
+    const owner = index.folds.get(target.fold) ?? '';
+    const mark = index.seqs.get(owner)?.seq.folds.find((fold) => fold.id === target.fold);
+    to = (after ? mark?.last : mark?.first) ?? '';
+  }
+  const owner = index.blocks.get(to)?.owner ?? '';
+  const folds = index.seqs.get(owner)?.seq.folds ?? [];
+  const choice = (pick + op.other) % (folds.length + 2);
+  if (choice === folds.length) {
+    return { to, side: op.side };
+  }
+  return { to, side: op.side, inside: folds[choice]?.id ?? null };
+}
+
+/** For an insert or a paste beside a fold region, how its place says `inside`; else `null`. */
+function shapeOf(content: Content, op: Op): string | null {
+  if (op.name !== 'insert' && op.name !== 'paste') {
+    return null;
+  }
+  const pick = op.name === 'paste' ? op.other : op.pick;
+  const target = pickTarget(content, op, pick);
+  if (target.kind !== 'fold') {
+    return null;
+  }
+  const { inside } = placeOf(content, target, op, pick);
+  return inside === undefined ? 'fold omitted' : inside === null ? 'fold null' : 'fold region';
+}
+
 function apply(content: Content, op: Op): Result {
   const target = pickTarget(content, op);
   const branch = pickBranch(content, op.pick);
   switch (op.name) {
     case 'insert':
-      return insertBlock(content, { target, side: op.side, kind: op.kind });
+      return insertBlock(content, { ...placeOf(content, target, op), kind: op.kind });
     case 'delete':
       return deleteBlocks(content, { target });
     case 'edit': {
       const node = op.useFold ? branch : target.kind === 'blocks' ? target.first : branch;
       return editText(content, { node, text: `t${String(op.other)}` });
     }
-    case 'move':
-      return move(content, { target, direction: op.direction });
     case 'moveTo': {
       const index = indexContent(content);
       const blocks = [...index.blocks.values()];
       const to = blocks[op.other % blocks.length];
       const folds = to === undefined ? [] : (index.seqs.get(to.owner)?.seq.folds ?? []);
       const fold = folds[op.pick % Math.max(folds.length, 1)]?.id;
-      const outside = fold === undefined ? {} : { outsideFold: fold };
-      const how = op.useFold ? { inside: fold ?? null } : outside;
+      const how = op.useFold ? { inside: fold ?? null } : {};
       return moveTo(content, { target, to: to?.block.id ?? '', side: op.side, ...how });
     }
     case 'wrap':
@@ -144,11 +175,8 @@ function apply(content: Content, op: Op): Result {
       if (!copied.ok) {
         return copied;
       }
-      return paste(content, {
-        target: pickTarget(content, op, op.other),
-        side: op.side,
-        clip: copied.clip,
-      });
+      const at = placeOf(content, pickTarget(content, op, op.other), op, op.other);
+      return paste(content, { ...at, clip: copied.clip });
     }
     case 'cut':
       return cut(content, { target });
@@ -177,6 +205,7 @@ function apply(content: Content, op: Op): Result {
 describe('commands, property-based', () => {
   it('T-0171 · QA-01: any sequence of commands keeps the invariants and never changes its input', () => {
     const succeeded = new Map<string, number>();
+    const shapes = new Map<string, number>();
     fc.assert(
       fc.property(fc.array(opArbitrary, { minLength: 20, maxLength: 60 }), (ops) => {
         let content = deepFreeze(createContent());
@@ -190,6 +219,10 @@ describe('commands, property-based', () => {
             continue;
           }
           succeeded.set(op.name, (succeeded.get(op.name) ?? 0) + 1);
+          const shape = shapeOf(content, op);
+          if (shape !== null) {
+            shapes.set(shape, (shapes.get(shape) ?? 0) + 1);
+          }
           expect(checkInvariants(result.content)).toEqual([]);
           // Redo: the same command on the same content gives the same content.
           expect(apply(content, op)).toEqual(result);
@@ -205,6 +238,10 @@ describe('commands, property-based', () => {
       }),
       { numRuns: 300 },
     );
+    // Inserts and pastes beside a fold region succeed with every shape of `inside`.
+    for (const shape of ['fold omitted', 'fold null', 'fold region']) {
+      expect(shapes.get(shape) ?? 0, shape).toBeGreaterThan(5);
+    }
     // The generated operations must really exercise every command, not only fail.
     for (const name of new Set(opNames)) {
       expect(succeeded.get(name) ?? 0, name).toBeGreaterThan(50);
@@ -218,8 +255,9 @@ describe('commands, property-based', () => {
         let content = createContent();
         for (const kind of list) {
           const ids = createIdGenerator(content, ['b50', 'r50']);
+          const body = content.diagrams[0]?.body.blocks;
           const result = insertBlock(content, {
-            target: { kind: 'diagramEnd', diagram: 'd1' },
+            to: body?.at(-1)?.id ?? '',
             side: 'after',
             kind,
             ids,

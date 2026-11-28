@@ -8,15 +8,16 @@ import {
   branchesOf,
   indexDoc,
   isBranching,
-  isEmptyBlock,
   placeOf,
   seqOfBlock,
 } from '../model/doc-index';
+import type { ContainerTree } from '../model/container-tree';
+import { branchOf, chainOf } from '../model/tree-targets';
 import { drawnDiagrams } from '../navigation/navigate';
 import type { After, ClipboardPort, EditorSession } from '../session/session';
 import type { EditField, EditorState } from '../state/editor-state';
 import type { Selection } from '../state/selection';
-import { diagramOf, foldPath, selectBlock, selectRange, selectedBlocks } from '../state/selection';
+import { diagramOf, selectBlock, selectRange, selectedBlocks } from '../state/selection';
 import type { Applies } from './spec';
 import type {
   Content,
@@ -114,30 +115,6 @@ export function isKeyArg(args: unknown): boolean {
   return typeof args === 'object' && args !== null && 'fromKey' in args && args.fromKey === true;
 }
 
-/** Where blocks go next to a target: the side, and whether they stay outside fold regions. */
-export type Placement = {
-  readonly target: Target;
-  readonly side: Side;
-  readonly outsideFolds: boolean;
-};
-
-/**
- * Where "insert below" and "paste below" put blocks when a diagram's header is selected (M87 F4):
- * at the very start of its body, outside the fold regions starting there, as a drop on the
- * header's inner bottom band does (UX DE1). An empty first block takes their place. `null` when
- * the diagram is gone.
- */
-export function headStart(index: DocIndex, diagram: Id): Placement | null {
-  const first = index.diagrams.get(diagram)?.body.blocks[0];
-  if (first === undefined) {
-    return null;
-  }
-  const target = { kind: 'blocks', first: first.id, last: first.id } as const;
-  return isEmptyBlock(first)
-    ? { target, side: 'after', outsideFolds: false }
-    : { target, side: 'before', outsideFolds: true };
-}
-
 /** Something found, or why not. */
 export type Found<T> = { readonly value: T } | { readonly reason: EditorMessage };
 
@@ -151,57 +128,28 @@ export function oneBlock(index: DocIndex, selection: Selection | null): Found<Id
   return ids.length === 1 ? { value: only } : { reason: 'reason.selectOneBlock' };
 }
 
-/** The branch holding a block, nearest first, or `null`. */
-export function branchAround(index: DocIndex, block: Id): Id | null {
-  for (let id: Id | null = block; id !== null;) {
-    const seq = seqOfBlock(index, id);
-    if (seq.branch !== null) {
-      return seq.branch;
-    }
-    id = seq.holder;
-  }
-  return null;
-}
-
 /** The branch a branch command acts on: the selected label, or the branch around the blocks. */
-export function branchOfSelection(index: DocIndex, selection: Selection | null): Found<Id> {
+export function branchOfSelection(
+  tree: ContainerTree,
+  index: DocIndex,
+  selection: Selection | null,
+): Found<Id> {
   if (selection?.kind === 'branchLabel') {
     return index.branches.has(selection.branch)
       ? { value: selection.branch }
       : { reason: 'reason.notFound' };
   }
-  const [first] = selectedBlocks(index, selection);
-  if (first === undefined) {
+  if (selectedBlocks(index, selection).length === 0) {
     return { reason: 'reason.selectBranchLabel' };
   }
-  const branch = branchAround(index, first);
+  const branch = branchOf(chainOf(tree, selection));
   return branch === null ? { reason: 'reason.selectInBranch' } : { value: branch };
 }
 
-/**
- * The control block unwrap takes off when what is selected is not a block range (UX Q8): the If or
- * Case of a branch label or of the empty default cell, or the block holding a fold region. `null`
- * for other selections, for a region at the top of a diagram and for one seen in an opened call
- * block, which cannot be edited there.
- */
-export function unwrapHolder(index: DocIndex, selection: Selection | null): Id | null {
-  if (selection?.kind === 'branchLabel') {
-    return index.branches.get(selection.branch)?.block.id ?? null;
-  }
-  if (selection?.kind === 'missingDefault') {
-    return selection.block;
-  }
-  if (selection?.kind !== 'fold' || foldPath(selection).length > 0) {
-    return null;
-  }
-  const owner = index.folds.get(selection.fold);
-  return owner === undefined ? null : (index.seqs.get(owner)?.holder ?? null);
-}
-
-/** The empty block of a branch just made, as the target of what fills it (UX BL2, BL3). */
-export function emptyOfNewBranch(content: Content, branch: Id): Target {
+/** The empty block of a branch just made: what fills the branch takes its place (UX BL2, BL3). */
+export function emptyOfNewBranch(content: Content, branch: Id): Id {
   const [empty] = indexDoc(content).branches.get(branch)?.branch.body.blocks ?? [];
-  return { kind: 'blocks', first: empty?.id ?? '', last: empty?.id ?? '' };
+  return empty?.id ?? '';
 }
 
 /** After deleting the branch at `place`: the label next to it is selected, or nothing. */

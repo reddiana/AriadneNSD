@@ -5,7 +5,8 @@ import { indexDoc } from '../model/doc-index';
 import type { After } from '../session/session';
 import type { EditorState } from '../state/editor-state';
 import type { Selection } from '../state/selection';
-import { diagramOf, selectBlock, targetOf } from '../state/selection';
+import { spotOf } from '../model/tree-place';
+import { diagramOf, selectBlock } from '../state/selection';
 import type { Applies } from './spec';
 import { spec } from './spec';
 import type {
@@ -15,8 +16,8 @@ import type {
   IdGenerator,
   Result,
   Side,
-  Target,
   View,
+  Place,
 } from '@ariadne-nsd/core';
 import {
   foldedAfterInline,
@@ -39,7 +40,6 @@ import {
   appliesIf,
   selectTouched,
   currentDiagram,
-  headStart,
   methodsOf,
   afterHead,
   emptyOfNewBranch,
@@ -110,22 +110,19 @@ export function callCommands(ctx: CommandContext) {
       return;
     }
     const { method, isNamed } = picked;
-    // Below a selected header the call goes at the very start of its body (M87 F4).
-    const start = selection?.kind === 'head' ? headStart(index(), selection.diagram) : null;
     // A new Method goes after the diagram holding the selection (UX NP1).
     const beside = diagramOf(index(), selection);
     const op = (
       made: Content,
-      target: Target,
+      place: Place & { readonly besideEmpty?: boolean },
       ids: IdGenerator,
-      place: { readonly side: Side; readonly outsideFolds?: boolean } = { side },
     ): Result => {
       if (isNamed) {
-        return insertNamedCall(made, { target, ...place, name: '', ids });
+        return insertNamedCall(made, { ...place, name: '', ids });
       }
       return method === null
-        ? newMethodAndCall(made, { target, ...place, after: beside, ids })
-        : insertCall(made, { target, ...place, diagram: method.id, ids });
+        ? newMethodAndCall(made, { ...place, after: beside, ids })
+        : insertCall(made, { ...place, diagram: method.id, ids });
     };
     const after = (ok: {
       readonly content: Content;
@@ -143,37 +140,33 @@ export function callCommands(ctx: CommandContext) {
         ? { selection: null }
         : afterCall(method, second ?? first, ok.content);
     };
-    if (selection?.kind === 'branchLabel') {
-      // A new branch beside the label takes the call block (UX BL3). Its label opens, unless
-      // a name comes first: that of the new Method, or the written one.
-      runInsertBranch(
-        selection.branch,
-        side,
-        (made, branch, ids) => op(made, emptyOfNewBranch(made, branch), ids),
-        method === null || isNamed ? after : undefined,
-      );
-      return;
+    const current =
+      selection === null ? currentDiagram(index(), { ...session.state, selection }) : null;
+    const spot = spotOf(session.tree(), selection, side, current);
+    switch (spot.kind) {
+      case 'newBranch':
+        // A new branch beside the label takes the call block (UX BL3). Its label opens, unless
+        // a name comes first: that of the new Method, or the written one.
+        runInsertBranch(
+          spot.branch,
+          side,
+          (made, branch, ids) => op(made, { to: emptyOfNewBranch(made, branch), side }, ids),
+          method === null || isNamed ? after : undefined,
+        );
+        return;
+      case 'defaultCell':
+        intoMissingDefault(
+          spot.block,
+          (made, empty, ids) => op(made, { to: empty, side }, ids),
+          after,
+        );
+        return;
+      case 'nowhere':
+        session.notify('reason.nothingSelected', 'warn');
+        return;
+      case 'place':
+        session.commit(op(content(), spot.place, session.ids()), after);
     }
-    if (selection?.kind === 'missingDefault') {
-      intoMissingDefault(
-        selection.block,
-        (made, empty, ids) => op(made, { kind: 'blocks', first: empty, last: empty }, ids),
-        after,
-      );
-      return;
-    }
-    if (start !== null) {
-      session.commit(op(content(), start.target, session.ids(), start), after);
-      return;
-    }
-    const diagram = currentDiagram(index(), { ...session.state, selection });
-    const target: Target | null =
-      targetOf(selection) ?? (diagram === null ? null : { kind: 'diagramEnd', diagram });
-    if (target === null) {
-      session.notify('reason.nothingSelected', 'warn');
-      return;
-    }
-    session.commit(op(content(), target, session.ids()), after);
   };
 
   const insertCallSpecs: ReadonlyArray<CommandSpec> = [

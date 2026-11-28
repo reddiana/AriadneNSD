@@ -99,14 +99,28 @@ describe('drop place (03-editor 3.2)', () => {
     const p1 = boxOf('p1');
     const on = { x: middle(p1).x, y: p1.y + p1.height / 2 };
     expect(p1.height).toBeGreaterThanOrEqual(24);
-    const asIf = findDrop(result, index, on, { kind: 'new', blockKind: 'if' }, null);
+    const asIf = findDrop(
+      result,
+      index,
+      on,
+      { kind: 'new', blockKind: 'if' },
+      null,
+      containerTreeOf(docOf(content)),
+    );
     expect(asIf?.action).toEqual({
       kind: 'wrap',
       target: { kind: 'blocks', first: 'p1', last: 'p1' },
       blockKind: 'if',
     });
     expect(asIf?.wraps).toBe('if');
-    const asProcess = findDrop(result, index, on, { kind: 'new', blockKind: 'process' }, null);
+    const asProcess = findDrop(
+      result,
+      index,
+      on,
+      { kind: 'new', blockKind: 'process' },
+      null,
+      containerTreeOf(docOf(content)),
+    );
     expect(asProcess?.action).toMatchObject({ kind: 'insert', to: 'p1', blockKind: 'process' });
   });
 
@@ -119,6 +133,7 @@ describe('drop place (03-editor 3.2)', () => {
       middle(p1),
       { kind: 'new', blockKind: 'while' },
       selection,
+      containerTreeOf(docOf(content)),
     );
     expect(drop?.action).toEqual({
       kind: 'wrap',
@@ -140,6 +155,7 @@ describe('drop place (03-editor 3.2)', () => {
       { x: middle(p3).x, y: p3.y + 2 },
       source,
       selectBlock(index, 'p1'),
+      containerTreeOf(docOf(content)),
     );
     expect(drop?.action).toEqual({ kind: 'move', target: source.target, to: 'p3', side: 'before' });
     expect(drop?.mark).toMatchObject({ kind: 'line', y: p3.y });
@@ -152,6 +168,7 @@ describe('drop place (03-editor 3.2)', () => {
       middle(boxOf('e1')),
       { kind: 'new', blockKind: 'for' },
       null,
+      containerTreeOf(docOf(content)),
     );
     expect(drop?.action).toEqual({ kind: 'insert', to: 'e1', side: 'after', blockKind: 'for' });
     expect(drop?.mark.kind).toBe('outline');
@@ -160,13 +177,22 @@ describe('drop place (03-editor 3.2)', () => {
       target: { kind: 'blocks' as const, first: 'b1', last: 'b1' },
       blocks: ['b1'],
     };
-    expect(findDrop(result, index, middle(boxOf('p2')), source, null)).toBeNull();
+    expect(
+      findDrop(result, index, middle(boxOf('p2')), source, null, containerTreeOf(docOf(content))),
+    ).toBeNull();
   });
 
   it('T-0240 · UX CD1: a drop on the empty default cell makes the default branch', () => {
     const cell = result.regions.find((r) => r.kind === 'missingDefault');
     const point = cell === undefined ? { x: -1, y: -1 } : middle(cell.box);
-    const drop = findDrop(result, index, point, { kind: 'new', blockKind: 'process' }, null);
+    const drop = findDrop(
+      result,
+      index,
+      point,
+      { kind: 'new', blockKind: 'process' },
+      null,
+      containerTreeOf(docOf(content)),
+    );
     expect(drop?.action).toMatchObject({ kind: 'intoMissingDefault', caseBlock: 'k1' });
   });
 });
@@ -207,6 +233,7 @@ describe('diagram headers (R-BLK-10, R-BLK-11)', () => {
       middle(head),
       { kind: 'new', blockKind: 'process' },
       null,
+      containerTreeOf(docOf(headed)),
     );
     expect(drop).toBeNull();
   });

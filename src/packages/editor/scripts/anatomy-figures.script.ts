@@ -30,6 +30,7 @@ import { it } from 'vitest';
 import type { OverlayInput } from '../src/dom/overlay';
 import { overlayContent } from '../src/dom/overlay';
 import { findDrop } from '../src/input/drop';
+import { containerTreeOf } from '../src/model/container-tree';
 import { indexDoc } from '../src/model/doc-index';
 import { selectBlock } from '../src/state/selection';
 
@@ -1146,7 +1147,14 @@ function editLayerFigure(f: Figure): void {
       const box = result.boxes.get('b2');
       if (box === undefined) throw new Error('no b2');
       const point = { x: box.x + 20, y: box.y + 3 };
-      const drop = findDrop(result, indexDoc(doc.content), point, newProcess, null);
+      const drop = findDrop(
+        result,
+        indexDoc(doc.content),
+        point,
+        newProcess,
+        null,
+        containerTreeOf(doc),
+      );
       if (drop?.mark.kind !== 'line') throw new Error('no drop line');
       return { drop };
     },
@@ -1163,7 +1171,14 @@ function editLayerFigure(f: Figure): void {
       const box = result.boxes.get('b2');
       if (box === undefined) throw new Error('no b2');
       const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
-      const drop = findDrop(result, indexDoc(doc.content), point, newProcess, null);
+      const drop = findDrop(
+        result,
+        indexDoc(doc.content),
+        point,
+        newProcess,
+        null,
+        containerTreeOf(doc),
+      );
       if (drop?.mark.kind !== 'outline') throw new Error('no drop outline');
       return { drop };
     },
