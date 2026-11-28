@@ -124,6 +124,67 @@ export function insertAt(
   return cleanFolds({ blocks, folds: [...folds, ...insert.folds] });
 }
 
+/** Where `moveWithin` puts the blocks: next to the block at index `at`, outside the moved ones. */
+export type WithinPlace = {
+  readonly at: number;
+  readonly side: 'after' | 'before';
+  /** The block at `at` is empty and the moved blocks take its place. */
+  readonly replaces: boolean;
+  /** The fold regions that do not take the blocks in at their edge. */
+  readonly barred: ReadonlySet<Id>;
+};
+
+/**
+ * Moves the blocks `lo..hi` elsewhere in their sequence. Computed in one step from the regions
+ * as they are: taking the blocks out first could leave two regions with the same range, and one
+ * of them would be lost although the result keeps them apart (invariant 5).
+ * As in taking out and putting back (rule F): a region inside the range goes along. Any other
+ * keeps its remaining blocks, and holds the moved ones when they go between those, when it held
+ * the empty block they replace, or when they go at its edge and it is not barred.
+ */
+export function moveWithin(seq: Seq, lo: number, hi: number, place: WithinPlace): Seq {
+  const isMoved = (index: number): boolean => lo <= index && index <= hi;
+  const all = seq.blocks.map((_, index) => index);
+  const moved = all.filter(isMoved);
+  const rest = all.filter((index) => !isMoved(index));
+  const found = rest.indexOf(place.at);
+  const to = place.side === 'after' && !place.replaces ? found + 1 : found;
+  // Old indices in their new order.
+  const order = [...rest.slice(0, to), ...moved, ...rest.slice(place.replaces ? to + 1 : to)];
+  const blocks = order.flatMap((old) => seq.blocks.slice(old, old + 1));
+  const newIndex = new Map(order.map((old, now) => [old, now]));
+  // A replaced block has no new index.
+  const placesOf = (olds: ReadonlyArray<number>): number[] =>
+    olds.flatMap((old) => newIndex.get(old) ?? []);
+  const staying: FoldMark[] = [];
+  const along: FoldMark[] = [];
+  for (const fold of seq.folds) {
+    const range = foldRange(seq, fold);
+    if (range === null) {
+      continue;
+    }
+    const [a, b] = range;
+    if (lo <= a && b <= hi) {
+      along.push(fold);
+      continue;
+    }
+    const kept = all.slice(a, b + 1).filter((old) => !isMoved(old));
+    const heldReplaced = place.replaces && kept.includes(place.at);
+    const takesAtEdge =
+      !place.replaces &&
+      !place.barred.has(fold.id) &&
+      kept.at(place.side === 'after' ? -1 : 0) === place.at;
+    const places = placesOf(heldReplaced || takesAtEdge ? [...kept, ...moved] : kept);
+    if (places.length > 0) {
+      const first = idAt(blocks, Math.min(...places));
+      const last = idAt(blocks, Math.max(...places));
+      staying.push({ ...fold, first, last });
+    }
+  }
+  // The regions that go along come last, as when put back: of two equal ones the other stays.
+  return cleanFolds({ blocks, folds: [...staying, ...along] });
+}
+
 /**
  * The blocks `lo..hi` as their own sequence, with the regions that lie inside the range.
  * A region whose range is exactly `lo..hi` is included only when `withExact` is true.
@@ -142,42 +203,6 @@ export function sliceSeq(seq: Seq, lo: number, hi: number, withExact: boolean): 
   return { blocks: seq.blocks.slice(lo, hi + 1), folds };
 }
 
-/**
- * Reorders the blocks: `order[i]` is the old index of the block that goes to index `i`.
- * Each region keeps the same blocks; their new places must still be contiguous.
- */
-export function permute(seq: Seq, order: ReadonlyArray<number>): Seq {
-  const blocks = order.map((oldIndex) => {
-    const block = seq.blocks[oldIndex];
-    if (block === undefined) {
-      throw new Error(`No block at index ${String(oldIndex)}`);
-    }
-    return block;
-  });
-  const newIndex = new Map<number, number>(order.map((oldIndex, index) => [oldIndex, index]));
-  const folds = seq.folds.map((fold) => {
-    const range = foldRange(seq, fold);
-    if (range === null) {
-      return fold;
-    }
-    const places: number[] = [];
-    for (let i = range[0]; i <= range[1]; i += 1) {
-      const place = newIndex.get(i);
-      if (place === undefined) {
-        throw new Error('permute: order is not a permutation');
-      }
-      places.push(place);
-    }
-    const min = Math.min(...places);
-    const max = Math.max(...places);
-    if (max - min + 1 !== places.length) {
-      throw new Error(`permute: fold ${fold.id} would not be contiguous`);
-    }
-    return { ...fold, first: idAt(blocks, min), last: idAt(blocks, max) };
-  });
-  return cleanFolds({ blocks, folds });
-}
-
 /** Puts one empty block into a sequence left with no blocks (invariant 2). */
 export function fillEmpty(seq: Seq, ids: IdGenerator): Seq {
   return seq.blocks.length > 0 ? seq : { blocks: [emptyBlock(ids)], folds: [] };
@@ -191,28 +216,4 @@ export function emptyBlock(ids: IdGenerator): Block {
 /** A sequence of one new empty block. */
 export function emptySeq(ids: IdGenerator): Seq {
   return { blocks: [emptyBlock(ids)], folds: [] };
-}
-
-/**
- * Shrinks the fold regions that cross an end of `lo..hi` (hold some of its blocks and some
- * outside) so they no longer hold any of it, as if those blocks had left (rule F). Moving such a
- * range then leaves every region either holding the whole range, inside it, or apart from it.
- */
-export function shrinkCrossing(seq: Seq, lo: number, hi: number): Seq {
-  const folds = seq.folds.map((fold) => {
-    const range = foldRange(seq, fold);
-    if (range === null) {
-      return fold;
-    }
-    const [a, b] = range;
-    if (a < lo && lo <= b && b < hi) {
-      return { ...fold, last: idAt(seq.blocks, lo - 1) };
-    }
-    if (lo < a && a <= hi && hi < b) {
-      return { ...fold, first: idAt(seq.blocks, hi + 1) };
-    }
-    return fold;
-  });
-  const changed = folds.some((fold, i) => fold !== seq.folds[i]);
-  return changed ? cleanFolds({ ...seq, folds }) : seq;
 }

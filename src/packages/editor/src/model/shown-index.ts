@@ -1,29 +1,13 @@
 // What the diagram shows, as a tree the selection and navigation rules can walk (03-editor 2.2):
-// folded things count as one, opened call blocks show their Method's blocks in place. It is
-// built from the same shown structure the layout draws (core `shownItems`), as a content of its
-// own whose ids are the screen ids, and every made-up node says what it stands for.
-import type {
-  Block,
-  Branch,
-  Call,
-  Content,
-  Doc,
-  Id,
-  Path,
-  Seq,
-  ShownAt,
-  ShownItem,
-} from '@ariadne-nsd/core';
-import {
-  insideCall,
-  isFoldedAt,
-  pathSeparator,
-  screenId,
-  shownItems,
-  shownView,
-  topLevel,
-} from '@ariadne-nsd/core';
+// folded things count as one, opened call blocks show their Method's blocks in place. It is a
+// view of the container tree, as a content of its own whose ids are the screen ids, and every
+// made-up node says what it stands for: regions that are not drawn are passed over, a folded
+// thing becomes one block, a drawn region and an opened call block a block with a body.
+import type { Block, Branch, Content, Doc, Id, Path, Seq } from '@ariadne-nsd/core';
+import { pathSeparator } from '@ariadne-nsd/core';
 
+import type { ContainerNode, ContainerTree } from './container-tree';
+import { bodiesOf, ownerOf } from './container-tree';
 import type { DocIndex } from './doc-index';
 import { indexDoc } from './doc-index';
 
@@ -64,111 +48,90 @@ export function screenIdIn(path: Path, id: Id): Id {
   return path.length === 0 ? id : [...path, id].join(pathSeparator);
 }
 
-/** Builds the shown tree of a document. */
-export function shownIndexOf(doc: Doc): ShownIndex {
-  const view = shownView(doc.view);
+/** The shown tree of the document a container tree was built from. */
+export function shownIndexOf(tree: ContainerTree): ShownIndex {
   const meanings = new Map<Id, ShownMeaning>();
   const hiddenBy = new Map<Id, Id>();
   const opened = new Set<Id>();
-  const diagrams = new Map(doc.content.diagrams.map((diagram) => [diagram.id, diagram]));
-  const calls = new Map<Id, Call>();
-  const collect = (seq: Seq): void => {
-    for (const block of seq.blocks) {
-      if (block.kind === 'call') {
-        calls.set(block.id, block);
-      }
-      for (const inner of innerOf(block)) {
-        collect(inner.seq);
-      }
-    }
-  };
-  for (const diagram of doc.content.diagrams) {
-    collect(diagram.body);
-  }
 
-  const pathOf = (at: ShownAt): Path =>
-    at.prefix === '' ? [] : at.prefix.slice(0, -pathSeparator.length).split(pathSeparator);
-
-  const hide = (block: Block, at: ShownAt, by: Id): void => {
-    hiddenBy.set(screenId(at.prefix, block.id), by);
-    for (const inner of innerOf(block)) {
+  const hide = (block: Block, node: ContainerNode, by: Id): void => {
+    hiddenBy.set(screenIdIn(node.path, block.id), by);
+    for (const inner of bodiesOf(block)) {
       for (const child of inner.seq.blocks) {
-        hide(child, at, by);
+        hide(child, node, by);
       }
     }
   };
 
-  const body = (owner: Id, seq: Seq, at: ShownAt): Seq => {
-    if (isFoldedAt(view.folded, at.prefix, owner)) {
-      const id = rowId(screenId(at.prefix, owner));
-      meanings.set(id, { kind: 'row', owner, path: pathOf(at) });
-      for (const block of seq.blocks) {
-        hide(block, at, id);
-      }
-      return { blocks: [{ id, kind: 'process', text: '' }], folds: [] };
+  /** The body of a loop block or branch: its items, or one row when it is folded. */
+  const body = (owner: ContainerNode): Seq => {
+    if (!owner.isFolded) {
+      return { blocks: items(owner.items), folds: [] };
     }
-    return convertSeq(seq, at);
+    const id = rowId(owner.id);
+    meanings.set(id, { kind: 'row', owner: owner.ref, path: owner.path });
+    for (const block of owner.seq?.blocks ?? []) {
+      hide(block, owner, id);
+    }
+    return { blocks: [{ id, kind: 'process', text: '' }], folds: [] };
   };
 
-  const convertSeq = (seq: Seq, at: ShownAt): Seq => ({
-    blocks: convertItems(shownItems(seq, at, view), at),
-    folds: [],
-  });
-
-  const convertItems = (items: ReadonlyArray<ShownItem>, at: ShownAt): Block[] =>
-    items.map((item) => {
-      if (item.kind === 'block') {
-        return convertBlock(item.block, at);
+  const items = (nodes: ReadonlyArray<ContainerNode>): Block[] =>
+    nodes.flatMap((node): Block[] => {
+      if (node.kind !== 'fold') {
+        return [blockOf(node)];
       }
-      const fold = item.fold;
-      meanings.set(fold.screenId, {
+      if (!node.isShown) {
+        return items(node.items);
+      }
+      meanings.set(node.id, {
         kind: 'fold',
-        fold: fold.id,
-        path: pathOf(at),
-        isSite: fold.site !== null,
+        fold: node.ref,
+        path: node.path,
+        isSite: node.isSite,
       });
-      if (fold.isFolded) {
-        for (const block of fold.blocks) {
-          hide(block, at, fold.screenId);
-        }
-        return { id: fold.screenId, kind: 'process', text: '' };
+      if (!node.isFolded) {
+        return [
+          { id: node.id, kind: 'while', text: '', body: { blocks: items(node.items), folds: [] } },
+        ];
       }
-      // A frame: its band is selectable like a header above the blocks it holds.
-      return {
-        id: fold.screenId,
-        kind: 'while',
-        text: '',
-        body: { blocks: convertItems(item.items, at), folds: [] },
-      };
+      for (const block of ownerOf(node)?.seq?.blocks.slice(node.lo, node.hi + 1) ?? []) {
+        hide(block, node, node.id);
+      }
+      return [{ id: node.id, kind: 'process', text: '' }];
     });
 
-  const convertBlock = (block: Block, at: ShownAt): Block => {
-    const id = screenId(at.prefix, block.id);
-    if (at.prefix !== '') {
-      meanings.set(id, { kind: 'peek', id: block.id, path: pathOf(at) });
+  const blockOf = (node: ContainerNode): Block => {
+    const block = node.block;
+    if (block === null) {
+      throw new Error(`shownIndexOf: ${node.id} is not a block`);
     }
-    const branch = <B extends Branch>(old: B): B => {
-      const branchId = screenId(at.prefix, old.id);
-      if (at.prefix !== '') {
-        meanings.set(branchId, { kind: 'peek', id: old.id, path: pathOf(at) });
+    const id = node.id;
+    if (node.isReadOnly) {
+      meanings.set(id, { kind: 'peek', id: block.id, path: node.path });
+    }
+    const branch = <B extends Branch>(old: B, at: number): B => {
+      const made = node.items[at];
+      if (made === undefined) {
+        throw new Error(`shownIndexOf: ${id} has no branch ${String(at)}`);
       }
-      return { ...old, id: branchId, body: body(old.id, old.body, at) };
+      if (made.isReadOnly) {
+        meanings.set(made.id, { kind: 'peek', id: old.id, path: made.path });
+      }
+      return { ...old, id: made.id, body: body(made) };
     };
     switch (block.kind) {
       case 'process':
       case 'exit':
         return { ...block, id };
-      case 'call': {
-        const inside = openedAt(block, id, at);
-        if (inside === null) {
+      case 'call':
+        if (!node.isOpened) {
           return { ...block, id };
         }
         opened.add(id);
-        // An opened call block holds the Method's blocks, like a loop its body.
-        return { id, kind: 'while', text: '', body: convertSeq(inside.body, inside.at) };
-      }
+        return { id, kind: 'while', text: '', body: { blocks: items(node.items), folds: [] } };
       case 'if':
-        return { ...block, id, yes: branch(block.yes), no: branch(block.no) };
+        return { ...block, id, yes: branch(block.yes, 0), no: branch(block.no, 1) };
       case 'parallel':
         return { ...block, id, branches: block.branches.map(branch) };
       case 'case':
@@ -176,64 +139,22 @@ export function shownIndexOf(doc: Doc): ShownIndex {
           ...block,
           id,
           arms: block.arms.map(branch),
-          otherwise: block.otherwise === null ? null : branch(block.otherwise),
+          otherwise: block.otherwise === null ? null : branch(block.otherwise, block.arms.length),
         };
       case 'while':
       case 'doWhile':
       case 'for':
       case 'endless':
-        return { ...block, id, body: body(block.id, block.body, at) };
+        return { ...block, id, body: body(node) };
     }
-  };
-
-  const openedAt = (
-    block: Call,
-    id: Id,
-    at: ShownAt,
-  ): { readonly at: ShownAt; readonly body: Seq } | null => {
-    if (!view.opened.has(id) || block.target.kind !== 'local') {
-      return null;
-    }
-    const method = diagrams.get(block.target.diagram);
-    const outermost = at.site === null ? block : calls.get(at.site.call);
-    if (method?.head?.kind !== 'method' || outermost === undefined) {
-      return null;
-    }
-    return { at: insideCall(at, block, id, method, outermost), body: method.body };
   };
 
   const content: Content = {
-    settings: doc.content.settings,
-    diagrams: doc.content.diagrams.map((diagram) => ({
+    settings: tree.doc.content.settings,
+    diagrams: tree.doc.content.diagrams.map((diagram, at) => ({
       ...diagram,
-      body: convertSeq(diagram.body, topLevel),
+      body: { blocks: items(tree.diagrams[at]?.items ?? []), folds: [] },
     })),
   };
-  return { doc, index: indexDoc(content), meanings, hiddenBy, opened };
-}
-
-/** The sequences inside a block with their owners. */
-function innerOf(block: Block): ReadonlyArray<{ readonly owner: Id; readonly seq: Seq }> {
-  switch (block.kind) {
-    case 'process':
-    case 'exit':
-    case 'call':
-      return [];
-    case 'parallel':
-      return block.branches.map((branch) => ({ owner: branch.id, seq: branch.body }));
-    case 'if':
-      return [
-        { owner: block.yes.id, seq: block.yes.body },
-        { owner: block.no.id, seq: block.no.body },
-      ];
-    case 'case':
-      return [...block.arms, ...(block.otherwise === null ? [] : [block.otherwise])].map(
-        (branch) => ({ owner: branch.id, seq: branch.body }),
-      );
-    case 'while':
-    case 'doWhile':
-    case 'for':
-    case 'endless':
-      return [{ owner: block.id, seq: block.body }];
-  }
+  return { doc: tree.doc, index: indexDoc(content), meanings, hiddenBy, opened };
 }

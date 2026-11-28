@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { overlayContent, selectionBox } from '../dom/overlay';
 import { branch, contentOf, ifBlock, proc } from '../engine-test-support';
 import { indexDoc } from '../model/doc-index';
+import { containerTreeOf } from '../model/container-tree';
 import { shownIndexOf } from '../model/shown-index';
 import { selectFold } from '../state/selection';
 import { hitTest, selectionOfHit } from './hit-test';
@@ -55,7 +56,7 @@ describe('hitting folded things and opened calls (03-editor 3.1)', () => {
   it('T-1110: hit: the fold triangle beats the band; the band selects the region, a row the branch', () => {
     const doc = docWith({ folded: ['r1'] });
     const result = layout(doc);
-    const shown = shownIndexOf(doc);
+    const shown = shownIndexOf(containerTreeOf(doc));
     const real = indexDoc(doc.content);
     const toggle = result.regions.find((region) => region.kind === 'toggle');
     expect(toggle).toBeDefined();
@@ -92,7 +93,7 @@ describe('hitting folded things and opened calls (03-editor 3.1)', () => {
   it('T-1111: hit: a block shown in an opened call is selected as shown; the band selects the call', () => {
     const doc = docWith({ opened: [['c1']] });
     const result = layout(doc);
-    const shown = shownIndexOf(doc);
+    const shown = shownIndexOf(containerTreeOf(doc));
     const real = indexDoc(doc.content);
     const inner = result.boxes.get('c1/p6');
     const hit = hitTest(result, shown.index, middle(inner ?? { x: 0, y: 0, width: 0, height: 0 }));
@@ -133,7 +134,7 @@ describe('hitting folded things and opened calls (03-editor 3.1)', () => {
       view: { folded: [], opened: [['c1']], bands: true, resultSymbol: '←' },
     };
     const result = layout(doc);
-    const shown = shownIndexOf(doc);
+    const shown = shownIndexOf(containerTreeOf(doc));
     const real = indexDoc(doc.content);
     const label = result.regions.find(
       (region) => region.kind === 'branchLabel' && region.branchId === 'c1/r9',

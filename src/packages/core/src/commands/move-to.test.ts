@@ -98,6 +98,88 @@ describe('moveTo (drag and drop)', () => {
     expect(foldsIn(afterF1.content, 'd1')).toEqual(['f1:b2-b3', 'f2:b3-b3']);
   });
 
+  it('T-1900 · ADR-0054: blocks moved within a sequence keep the fold regions the result keeps apart', () => {
+    // f1 = b1..b3 with f2 = b1 inside it. b2 and b3 go before f2, outside it: a drop on the name
+    // band of f2 (UX DF1). Taken out first, f1 would be b1 alone like f2, and one would be lost.
+    const outer = { id: 'f1', first: 'b1', last: 'b3' };
+    const inner = { id: 'f2', first: 'b1', last: 'b1' };
+    for (const folds of [
+      [outer, inner],
+      [inner, outer],
+    ]) {
+      const before = contentOf(seq([proc('b1'), proc('b2'), proc('b3')], folds));
+      for (const how of [{ outsideFold: 'f2' }, { inside: 'f1' }]) {
+        const result = runOk(moveTo, before, {
+          target: range('b2', 'b3'),
+          to: 'b1',
+          side: 'before',
+          ...how,
+        });
+        expect(idsIn(result.content, 'd1')).toEqual(['b2', 'b3', 'b1']);
+        expect([...foldsIn(result.content, 'd1')].sort()).toEqual(['f1:b2-b1', 'f2:b1-b1']);
+      }
+    }
+  });
+
+  it('T-1901 · ADR-0054: of two regions the result makes equal, one goes; a region that did not take the blocks in is not stretched', () => {
+    // b2 leaves f2 = b1..b2 and goes before f1 = b1, outside it and f2: both end up b1 alone.
+    const before = contentOf(
+      seq(
+        [proc('b1'), proc('b2'), proc('b3')],
+        [
+          { id: 'f1', first: 'b1', last: 'b1' },
+          { id: 'f2', first: 'b1', last: 'b2' },
+        ],
+      ),
+    );
+    const result = runOk(moveTo, before, {
+      target: range('b2'),
+      to: 'b1',
+      side: 'before',
+      outsideFold: 'f2',
+    });
+    expect(idsIn(result.content, 'd1')).toEqual(['b2', 'b1', 'b3']);
+    expect(foldsIn(result.content, 'd1')).toEqual(['f1:b1-b1']);
+  });
+
+  it('T-1902 · ADR-0054: with the place as one value, blocks next to where they are can leave or enter a region, and an empty block can stay', () => {
+    const before = contentOf(
+      seq([proc('b1'), proc('b2'), empty('b3')], [{ id: 'f1', first: 'b1', last: 'b2' }]),
+    );
+    // Out of the region without changing the order.
+    const out = runOk(moveTo, before, {
+      target: range('b2'),
+      to: 'b1',
+      side: 'after',
+      inside: null,
+    });
+    expect(foldsIn(out.content, 'd1')).toEqual(['f1:b1-b1']);
+    // And back in.
+    const back = runOk(moveTo, out.content, {
+      target: range('b2'),
+      to: 'b1',
+      side: 'after',
+      inside: 'f1',
+    });
+    expect(foldsIn(back.content, 'd1')).toEqual(['f1:b1-b2']);
+    // The same place again changes nothing.
+    const same = runOk(moveTo, back.content, {
+      target: range('b2'),
+      to: 'b1',
+      side: 'after',
+      inside: 'f1',
+    });
+    expect(same.content).toBe(back.content);
+    const beside = runOk(moveTo, before, {
+      target: range('b1'),
+      to: 'b3',
+      side: 'after',
+      inside: null,
+      besideEmpty: true,
+    });
+    expect(idsIn(beside.content, 'd1')).toEqual(['b2', 'b3', 'b1']);
+  });
+
   it('T-0155 · R-EDIT-09: refuses to drop blocks inside themselves', () => {
     expectRefused(moveTo, content, { target: range('b3'), to: 'b4', side: 'after' }, 'intoItself');
     expectRefused(moveTo, content, { target: range('b1'), to: 'b99', side: 'after' }, 'notFound');

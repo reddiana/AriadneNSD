@@ -17,7 +17,7 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 377 | - | 429 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 383 | - | 435 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 226 | - | 262 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 68 | - | 137 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
@@ -25,7 +25,7 @@ status: 생성됨
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 29 | - | 29 |
-| 합계 | 87 | 288 | 1149 | 5 | 1529 |
+| 합계 | 87 | 288 | 1155 | 5 | 1535 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 27개, 테스트 429개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 29개, 테스트 435개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -421,7 +421,7 @@ extractMethod(새 Method로 빼기). Vitest · 테스트 13개.
 
 ### [단위] `packages/core/src/commands/move-to.test.ts`
 
-moveTo(드래그 앤 드롭). Vitest · 테스트 7개.
+moveTo(드래그 앤 드롭). Vitest · 테스트 10개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -431,28 +431,19 @@ moveTo(드래그 앤 드롭). Vitest · 테스트 7개.
 | T-0154 | 제자리에 드롭한 블록은 아무것도 바꾸지 않는다 | [[01-requirements#^r-edit\|R-EDIT-09]] |
 | T-1501 | 조작 규칙 7: 본문 끝에 드롭한 블록들은 거기서 끝나는 접기 영역 밖에 놓인다 | - |
 | T-1584 | 조작 규칙 7: 접기 영역의 가장자리에 드롭한 블록들은 그 밖에, 둘러싼 접기 영역들 안에 남는다 | - |
+| T-1900 | ADR-0054: blocks moved within a sequence keep the fold regions the result keeps apart | - |
+| T-1901 | ADR-0054: of two regions the result makes equal, one goes; a region that did not take the blocks in is not stretched | - |
+| T-1902 | ADR-0054: with the place as one value, blocks next to where they are can leave or enter a region, and an empty block can stay | - |
 | T-0155 | 블록을 자기 안에 드롭하기는 거절한다 | [[01-requirements#^r-edit\|R-EDIT-09]] |
 
 ^t-packages-core-src-commands-move-to-test-ts
 
 ### [단위] `packages/core/src/commands/move.test.ts`
 
-이름 띠를 끈 채 위아래로 이동(UX FM1) · 위아래로 이동 · 좌우로 이동(분기). Vitest · 테스트 16개. 파일 전체가 확인하는 것: [[ux-decisions|UX FM1]].
+move left and right (branches). Vitest · 테스트 4개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-1638 | 숨긴 영역에서 나오는 것과 자리 바꾸기가 한 번에 일어난다 | [[ux-decisions\|UX FM1]] |
-| T-1639 | 블록은 숨긴 영역의 블록과 한 번에 하나씩 자리를 바꾸고, 영역 안에 있는 것은 그 블록들 사이에 있는 동안뿐이다 | [[ux-decisions\|UX FM1]] |
-| T-1640 | 중첩된 숨긴 영역은 한 번에 벗어나고, 그려진 접힌 영역은 통째로 건너뛴다 | [[ux-decisions\|UX FM1]] |
-| T-1641 | 다이어그램의 끝에서는 달라지는 것이 보이지 않으므로 이동을 거절하고, 제어 블록의 끝에서는 블록이 바로 밖으로 나간다 | [[ux-decisions\|UX FM1]] |
-| T-0156 | 블록이 아래나 위의 블록과 위치를 바꾼다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
-| T-0157 | 블록은 제어 블록을 건너뛰고 그 안으로 들어가지 않는다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
-| T-0158 | 줄의 끝에서는 블록이 그것을 담은 제어 블록 밖으로 나간다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
-| T-0159 | 다이어그램의 맨 위나 맨 아래에서는 이동을 거절한다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
-| T-0160 | 01-model 4.3: 접기 영역의 끝에 있는 블록은 먼저 그 밖으로 나간다 | - |
-| T-0161 | 01-model 4.3: 블록은 옆의 접기 영역 전체를 건너뛴다 | - |
-| T-0162 | 01-model 4.3: 접기 영역 전체는 이름째 이동하고, 그것을 둘러싼 영역은 양 끝을 지킨다 | - |
-| T-0163 | 01-model 4.3: 제어 블록 밖으로 나가는 블록은 그 제어 블록을 담은 영역에 남는다 | - |
 | T-0164 | Case의 분기가 라벨째 옆 분기와 위치를 바꾼다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
 | T-0165 | 블록을 옆으로 이동하면 그것을 담은 가장 가까운 분기가 이동한다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
 | T-0166 | default 분기는 항상 맨 끝이고, 양 끝을 넘는 것은 거절한다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
@@ -751,6 +742,39 @@ id. Vitest · 테스트 5개.
 | T-1431 | fold undo: 실행 취소 뒤에 접으면 다시 실행할 것이 비워진다 | - |
 
 ^t-packages-editor-src-commands-fold-commands-test-ts
+
+### [단위] `packages/editor/src/model/container-tree.test.ts`
+
+container tree (ADR-0054). Vitest · 테스트 2개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-1903 | ADR-0054: every container is a node holding its blocks and fold regions, and an opened call block holds its Method read only | - |
+| T-1904 | ADR-0054 · T4: an unfolded fold region is still a node while the name bands are off, marked as not drawn | - |
+
+^t-packages-editor-src-model-container-tree-test-ts
+
+### [단위] `packages/editor/src/model/tree-place.test.ts`
+
+The move keys up and down (R-EDIT-11, interaction rules "이동", UX Q6 · FM1). Vitest · 테스트 13개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-11]], [[ux-decisions|UX Q6]], [[ux-decisions|UX FM1]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-1638 | 숨긴 영역에서 나오는 것과 자리 바꾸기가 한 번에 일어난다 | [[ux-decisions\|UX FM1]] |
+| T-1639 | 블록은 숨긴 영역의 블록과 한 번에 하나씩 자리를 바꾸고, 영역 안에 있는 것은 그 블록들 사이에 있는 동안뿐이다 | [[ux-decisions\|UX FM1]] |
+| T-1640 | 중첩된 숨긴 영역은 한 번에 벗어나고, 그려진 접힌 영역은 통째로 건너뛴다 | [[ux-decisions\|UX FM1]] |
+| T-1641 | 다이어그램의 끝에서는 달라지는 것이 보이지 않으므로 이동을 거절하고, 제어 블록의 끝에서는 블록이 바로 밖으로 나간다 | [[ux-decisions\|UX FM1]] |
+| T-0156 | 블록이 아래나 위의 블록과 위치를 바꾼다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
+| T-0157 | 블록은 제어 블록을 건너뛰고 그 안으로 들어가지 않는다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
+| T-0158 | 줄의 끝에서는 블록이 그것을 담은 제어 블록 밖으로 나간다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
+| T-0159 | 다이어그램의 맨 위나 맨 아래에서는 이동을 거절한다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
+| T-0160 | 01-model 4.3: 접기 영역의 끝에 있는 블록은 먼저 그 밖으로 나간다 | - |
+| T-0161 | 01-model 4.3: 블록은 옆의 접기 영역 전체를 건너뛴다 | - |
+| T-0162 | 01-model 4.3: 접기 영역 전체는 이름째 이동하고, 그것을 둘러싼 영역은 양 끝을 지킨다 | - |
+| T-0163 | 01-model 4.3: 제어 블록 밖으로 나가는 블록은 그 제어 블록을 담은 영역에 남는다 | - |
+| T-1905 | ADR-0054: moving a block hidden in a folded fold region keeps the fold regions apart | - |
+
+^t-packages-editor-src-model-tree-place-test-ts
 
 ## 3. 키 · 마우스 · 선택
 

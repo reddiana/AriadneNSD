@@ -95,7 +95,7 @@ export function insertNamedCall(content: Content, args: InsertNamedCallArgs): Re
     siteFolds: [],
   };
   const side = args.target.kind === 'diagramEnd' ? 'after' : args.side;
-  const next = putBlocks(content, keepingOut(range, args.outsideFolds), side, {
+  const next = putBlocks(content, keepingOut(range, args), side, {
     blocks: [block],
     folds: [],
   });
@@ -205,7 +205,7 @@ export function insertCall(content: Content, args: InsertCallArgs): Result {
   const ids = idsFor(content, args);
   const block = newCall(ids.next('block'), method.id, paramsOf(method));
   const side = args.target.kind === 'diagramEnd' ? 'after' : args.side;
-  const next = putBlocks(content, keepingOut(range, args.outsideFolds), side, {
+  const next = putBlocks(content, keepingOut(range, args), side, {
     blocks: [block],
     folds: [],
   });
@@ -249,7 +249,7 @@ export function newMethodAndCall(content: Content, args: NewMethodAndCallArgs): 
   const block = newCall(ids.next('block'), made.diagram, paramsOf(method));
   // The new diagram does not hold the target's sequence, so the range still names it.
   const side = args.target.kind === 'diagramEnd' ? 'after' : args.side;
-  const next = putBlocks(made.content, keepingOut(range, args.outsideFolds), side, {
+  const next = putBlocks(made.content, keepingOut(range, args), side, {
     blocks: [block],
     folds: [],
   });

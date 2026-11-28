@@ -22,6 +22,13 @@ export type Range = {
    * at its edge; regions around it still join (a drop on a region's edge, interaction rules 7).
    */
   readonly keepOut?: Id;
+  /**
+   * The place as one value (ADR-0054): the innermost fold region that takes the inserted blocks
+   * in; the regions around it take them in too, the regions inside it and next to it do not.
+   * `null`: no region at whose edge the blocks go takes them in. Regions the blocks go between
+   * the blocks of hold them either way. Used instead of `keepOut`.
+   */
+  readonly inside?: Id | null;
 };
 
 /** Resolves a target, or returns why it cannot be used. `diagramEnd` resolves to the last block. */

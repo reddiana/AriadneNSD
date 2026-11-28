@@ -1,8 +1,8 @@
-import type { Block, Content, Id } from '../model/types';
+import type { Block, Content, Id, Seq } from '../model/types';
 import { done, fail, failWith, idsFor, isReason, resolveTarget, unchanged } from './common';
-import { keepingOut, putBlocks } from './insert';
-import { fillEmpty, replaceRange, sliceSeq } from './seq-edit';
-import { childSeqs, indexContent, updateSeq } from './tree';
+import { barredFolds, keepingOut, putBlocks } from './insert';
+import { fillEmpty, moveWithin, replaceRange, sliceSeq } from './seq-edit';
+import { childSeqs, indexContent, isEmptyBlock, updateSeq } from './tree';
 import type { Result, Side, Target, WithIds } from './types';
 
 /** Arguments of `moveTo`. */
@@ -16,6 +16,13 @@ export type MoveToArgs = WithIds & {
   readonly outsideFolds?: boolean;
   /** A fold region the blocks stay outside of at its edge (see `InsertBlockArgs`). */
   readonly outsideFold?: Id;
+  /**
+   * The place as one value (ADR-0054, `Range.inside`), used instead of the two above. With it,
+   * blocks put next to where they are still move when the regions holding them change.
+   */
+  readonly inside?: Id | null;
+  /** An empty block at `to` stays and the blocks go next to it (the move keys). */
+  readonly besideEmpty?: boolean;
 };
 
 /**
@@ -46,9 +53,22 @@ export function moveTo(content: Content, args: MoveToArgs): Result {
     const isInRange = at >= range.lo && at <= range.hi;
     const isRightBefore = args.side === 'before' && at === range.hi + 1;
     const isRightAfter = args.side === 'after' && at === range.lo - 1;
-    if (isInRange || isRightBefore || isRightAfter) {
+    if (isInRange || (args.inside === undefined && (isRightBefore || isRightAfter))) {
       return unchanged(content, movedIds);
     }
+    const destinationRange = { owner: range.owner, seq: range.seq, lo: at, hi: at, join: true };
+    const next = moveWithin(range.seq, range.lo, range.hi, {
+      at,
+      side: args.side,
+      replaces: args.besideEmpty !== true && isEmptyBlock(destination.block),
+      barred: barredFolds(range.seq, keepingOut(destinationRange, args)),
+    });
+    return isSameSeq(range.seq, next)
+      ? unchanged(content, movedIds)
+      : done(
+          updateSeq(content, range.owner, () => next),
+          movedIds,
+        );
   }
   if (moved.some((block) => holds(block, args.to))) {
     return fail('intoItself', args.to);
@@ -66,8 +86,18 @@ export function moveTo(content: Content, args: MoveToArgs): Result {
   if (isReason(place)) {
     throw new Error(`moveTo: the destination ${args.to} was lost`);
   }
-  const at = keepingOut(place, args.outsideFolds, args.outsideFold);
-  return done(putBlocks(removed, at, args.side, clip), movedIds);
+  const at = keepingOut(place, args);
+  return done(putBlocks(removed, at, args.side, clip, args.besideEmpty !== true), movedIds);
+}
+
+/** Whether two sequences have the same blocks in the same order and the same fold regions. */
+function isSameSeq(a: Seq, b: Seq): boolean {
+  const key = (seq: Seq): string =>
+    [
+      seq.blocks.map((block) => block.id).join(' '),
+      ...seq.folds.map((fold) => `${fold.id}:${fold.first}-${fold.last}`).sort(),
+    ].join('|');
+  return key(a) === key(b);
 }
 
 /** Whether `id` is a block somewhere inside `block` (not `block` itself). */
