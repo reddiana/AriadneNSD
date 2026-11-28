@@ -249,7 +249,7 @@ function bodyEndOf(
  * A drop before the first or after the last block of a diagram body, whatever kind the block
  * is. The line is drawn on the body's top (the header's bottom) or the diagram's bottom. An empty
  * body takes the drop in its empty block, as a drop on any empty block does. The blocks do not
- * join a fold region ending there, as with an insert at the diagram's end (`diagramEnd`).
+ * join a fold region ending there, as with an insert at the diagram's end.
  */
 function dropAtBodyEnd(
   layout: LayoutResult,
