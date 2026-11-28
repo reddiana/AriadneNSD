@@ -5,7 +5,7 @@
 //   pnpm --filter @ariadne-nsd/editor example-flowcharts
 import { writeFile } from 'node:fs/promises';
 
-import { assembleSvgFile, callText, renderDoc } from '@ariadne-nsd/core';
+import { assembleSvgFile, callText, childSeqs, renderDoc } from '@ariadne-nsd/core';
 import type { Block, CallTextContext, Diagram, Doc, Seq } from '@ariadne-nsd/core';
 import { blockFont } from '@ariadne-nsd/fonts';
 import { createNodeSubsetter, readFontFile } from '@ariadne-nsd/fonts/node';
@@ -897,27 +897,8 @@ function countBlocks(seq: Seq): number {
   let count = 0;
   for (const block of seq.blocks) {
     count += 1;
-    switch (block.kind) {
-      case 'if':
-        count += countBlocks(block.yes.body) + countBlocks(block.no.body);
-        break;
-      case 'case':
-        for (const arm of block.arms) count += countBlocks(arm.body);
-        if (block.otherwise !== null) count += countBlocks(block.otherwise.body);
-        break;
-      case 'parallel':
-        for (const branch of block.branches) count += countBlocks(branch.body);
-        break;
-      case 'while':
-      case 'doWhile':
-      case 'for':
-      case 'endless':
-        count += countBlocks(block.body);
-        break;
-      case 'process':
-      case 'exit':
-      case 'call':
-        break;
+    for (const child of childSeqs(block)) {
+      count += countBlocks(child.seq);
     }
   }
   return count;

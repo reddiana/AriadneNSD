@@ -3,11 +3,11 @@
 // view of the container tree, as a content of its own whose ids are the screen ids, and every
 // made-up node says what it stands for: regions that are not drawn are passed over, a folded
 // thing becomes one block, a drawn region and an opened call block a block with a body.
-import type { Block, Branch, Content, Doc, Id, Path, Seq } from '@ariadne-nsd/core';
-import { pathSeparator } from '@ariadne-nsd/core';
+import type { Block, Content, Doc, Id, Path, Seq } from '@ariadne-nsd/core';
+import { childSeqs, pathSeparator, withChildSeqs } from '@ariadne-nsd/core';
 
 import type { ContainerNode, ContainerTree } from './container-tree';
-import { bodiesOf, ownerOf } from './container-tree';
+import { ownerOf } from './container-tree';
 import type { DocIndex } from './doc-index';
 import { indexDoc } from './doc-index';
 
@@ -56,7 +56,7 @@ export function shownIndexOf(tree: ContainerTree): ShownIndex {
 
   const hide = (block: Block, node: ContainerNode, by: Id): void => {
     hiddenBy.set(screenIdIn(node.path, block.id), by);
-    for (const inner of bodiesOf(block)) {
+    for (const inner of childSeqs(block)) {
       for (const child of inner.seq.blocks) {
         hide(child, node, by);
       }
@@ -110,43 +110,30 @@ export function shownIndexOf(tree: ContainerTree): ShownIndex {
     if (node.isReadOnly) {
       meanings.set(id, { kind: 'peek', id: block.id, path: node.path });
     }
-    const branch = <B extends Branch>(old: B, at: number): B => {
+    if (block.kind === 'call') {
+      if (!node.isOpened) {
+        return { ...block, id };
+      }
+      opened.add(id);
+      // An opened call block holds the Method's blocks, like a loop its body.
+      return { id, kind: 'while', text: '', body: { blocks: items(node.items), folds: [] } };
+    }
+    let at = 0;
+    const shown = withChildSeqs(block, (child) => {
+      if (child.branch === null) {
+        return { seq: body(node) };
+      }
       const made = node.items[at];
+      at += 1;
       if (made === undefined) {
-        throw new Error(`shownIndexOf: ${id} has no branch ${String(at)}`);
+        throw new Error(`shownIndexOf: ${id} has no branch ${String(at - 1)}`);
       }
       if (made.isReadOnly) {
-        meanings.set(made.id, { kind: 'peek', id: old.id, path: made.path });
+        meanings.set(made.id, { kind: 'peek', id: child.owner, path: made.path });
       }
-      return { ...old, id: made.id, body: body(made) };
-    };
-    switch (block.kind) {
-      case 'process':
-      case 'exit':
-        return { ...block, id };
-      case 'call':
-        if (!node.isOpened) {
-          return { ...block, id };
-        }
-        opened.add(id);
-        return { id, kind: 'while', text: '', body: { blocks: items(node.items), folds: [] } };
-      case 'if':
-        return { ...block, id, yes: branch(block.yes, 0), no: branch(block.no, 1) };
-      case 'parallel':
-        return { ...block, id, branches: block.branches.map(branch) };
-      case 'case':
-        return {
-          ...block,
-          id,
-          arms: block.arms.map(branch),
-          otherwise: block.otherwise === null ? null : branch(block.otherwise, block.arms.length),
-        };
-      case 'while':
-      case 'doWhile':
-      case 'for':
-      case 'endless':
-        return { ...block, id, body: body(node) };
-    }
+      return { id: made.id, seq: body(made) };
+    });
+    return { ...shown, id };
   };
 
   const content: Content = {

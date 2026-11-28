@@ -3,6 +3,7 @@
 import type { Block, CallTextContext, Clip, Diagram, Id, Seq } from '@ariadne-nsd/core';
 import {
   callText,
+  childSeqs,
   contentIds,
   createDoc,
   drawingMessage,
@@ -204,27 +205,10 @@ function methodStubs(
 /** The ids of the Methods the call blocks of a sequence call, inner ones included. */
 function calledMethods(seq: Seq): Id[] {
   return seq.blocks.flatMap((block): Id[] => {
-    switch (block.kind) {
-      case 'process':
-      case 'exit':
-        return [];
-      case 'call':
-        return block.target.kind === 'local' ? [block.target.diagram] : [];
-      case 'parallel':
-        return block.branches.flatMap((branch) => calledMethods(branch.body));
-      case 'if':
-        return [...calledMethods(block.yes.body), ...calledMethods(block.no.body)];
-      case 'case':
-        return [
-          ...block.arms.flatMap((arm) => calledMethods(arm.body)),
-          ...(block.otherwise === null ? [] : calledMethods(block.otherwise.body)),
-        ];
-      case 'while':
-      case 'doWhile':
-      case 'for':
-      case 'endless':
-        return calledMethods(block.body);
+    if (block.kind === 'call') {
+      return block.target.kind === 'local' ? [block.target.diagram] : [];
     }
+    return childSeqs(block).flatMap((child) => calledMethods(child.seq));
   });
 }
 

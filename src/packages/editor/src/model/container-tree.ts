@@ -17,6 +17,7 @@ import type {
   ShownItem,
 } from '@ariadne-nsd/core';
 import {
+  childSeqs,
   insideCall,
   isFoldedAt,
   pathSeparator,
@@ -91,7 +92,7 @@ export function containerTreeOf(doc: Doc): ContainerTree {
       if (block.kind === 'call') {
         calls.set(block.id, block);
       }
-      for (const inner of bodiesOf(block)) {
+      for (const inner of childSeqs(block)) {
         collect(inner.seq);
       }
     }
@@ -170,34 +171,20 @@ export function containerTreeOf(doc: Doc): ContainerTree {
       fill(node, inside.body, inside.at);
       return node;
     }
-    switch (block.kind) {
-      case 'process':
-      case 'exit':
-      case 'call':
-        return node;
-      case 'while':
-      case 'doWhile':
-      case 'for':
-      case 'endless':
-        node.seq = block.body;
-        node.isFolded = isFoldedAt(view.folded, at.prefix, block.id);
-        fill(node, block.body, at);
-        return node;
-      case 'if':
-      case 'case':
-      case 'parallel':
-        for (const inner of bodiesOf(block)) {
-          const branch = make(node, at, {
-            kind: 'branch',
-            ref: inner.owner,
-            seq: inner.seq,
-            isFolded: isFoldedAt(view.folded, at.prefix, inner.owner),
-          });
-          fill(branch, inner.seq, at);
-          node.items.push(branch);
-        }
-        return node;
+    for (const inner of childSeqs(block)) {
+      const isFolded = isFoldedAt(view.folded, at.prefix, inner.owner);
+      if (inner.branch === null) {
+        // A loop block owns its body itself.
+        node.seq = inner.seq;
+        node.isFolded = isFolded;
+        fill(node, inner.seq, at);
+        continue;
+      }
+      const branch = make(node, at, { kind: 'branch', ref: inner.owner, seq: inner.seq, isFolded });
+      fill(branch, inner.seq, at);
+      node.items.push(branch);
     }
+    return node;
   };
 
   const openedAt = (
@@ -222,33 +209,6 @@ export function containerTreeOf(doc: Doc): ContainerTree {
     return node;
   });
   return { doc, diagrams: roots, nodes };
-}
-
-/** The sequences inside a block with their owners, left to right. */
-export function bodiesOf(block: Block): ReadonlyArray<{ readonly owner: Id; readonly seq: Seq }> {
-  switch (block.kind) {
-    case 'process':
-    case 'exit':
-    case 'call':
-      return [];
-    case 'parallel':
-      return block.branches.map((branch) => ({ owner: branch.id, seq: branch.body }));
-    case 'if':
-      return [
-        { owner: block.yes.id, seq: block.yes.body },
-        { owner: block.no.id, seq: block.no.body },
-      ];
-    case 'case':
-      return [...block.arms, ...(block.otherwise === null ? [] : [block.otherwise])].map(
-        (branch) => ({ owner: branch.id, seq: branch.body }),
-      );
-    case 'while':
-    case 'doWhile':
-    case 'for':
-      return [{ owner: block.id, seq: block.body }];
-    case 'endless':
-      return [{ owner: block.id, seq: block.body }];
-  }
 }
 
 /** The node owning the sequence a block or fold region lies in: the nearest one that is not a region. */

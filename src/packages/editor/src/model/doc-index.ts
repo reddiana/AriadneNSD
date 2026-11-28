@@ -5,14 +5,21 @@ import type {
   Arm,
   Block,
   Branch,
-  Case,
+  BranchingBlock,
   Content,
   Diagram,
   Id,
-  If,
-  Parallel,
   Seq,
   Target,
+} from '@ariadne-nsd/core';
+import { childSeqs, isBranching } from '@ariadne-nsd/core';
+
+// What a block holds is read through core's table of block kinds (ADR-0055).
+export {
+  childSeqs,
+  isBranching,
+  isControlBlock as isControl,
+  isEmptyBlock,
 } from '@ariadne-nsd/core';
 
 /** Where a block sits. */
@@ -38,7 +45,7 @@ export type SeqPlace = {
 /** One branch of an If, a Case or a parallel block, in drawn order (columns from the left). */
 export type BranchPlace = {
   readonly branch: Branch | Arm;
-  readonly block: If | Case | Parallel;
+  readonly block: BranchingBlock;
   /**
    * The column from the left: If true 0, false 1; Case arms, then the default; a parallel
    * block's branches in order.
@@ -60,51 +67,9 @@ export type DocIndex = {
   readonly siteFolds: ReadonlyMap<Id, Id>;
 };
 
-/** One sequence directly inside a block, left to right. */
-export type ChildSeq = { readonly owner: Id; readonly seq: Seq; readonly branch: Id | null };
-
 /** The branches of an If, Case or parallel block in drawn order. A Case's default comes last. */
-export function branchesOf(block: If | Case | Parallel): ReadonlyArray<Branch | Arm> {
-  if (block.kind === 'if') {
-    return [block.yes, block.no];
-  }
-  if (block.kind === 'parallel') {
-    return block.branches;
-  }
-  return block.otherwise === null ? block.arms : [...block.arms, block.otherwise];
-}
-
-/** The sequences directly inside a block, left to right. */
-export function childSeqs(block: Block): ReadonlyArray<ChildSeq> {
-  switch (block.kind) {
-    case 'process':
-    case 'exit':
-    case 'call':
-      return [];
-    case 'if':
-    case 'case':
-    case 'parallel':
-      return branchesOf(block).map((branch) => ({
-        owner: branch.id,
-        seq: branch.body,
-        branch: branch.id,
-      }));
-    case 'while':
-    case 'doWhile':
-    case 'for':
-    case 'endless':
-      return [{ owner: block.id, seq: block.body, branch: null }];
-  }
-}
-
-/** Whether a block has branches side by side (If, Case, parallel). */
-export function isBranching(block: Block): block is If | Case | Parallel {
-  return block.kind === 'if' || block.kind === 'case' || block.kind === 'parallel';
-}
-
-/** Whether a block holds other blocks. */
-export function isControl(block: Block): boolean {
-  return childSeqs(block).length > 0;
+export function branchesOf(block: BranchingBlock): ReadonlyArray<Branch | Arm> {
+  return childSeqs(block).flatMap((child) => (child.branch === null ? [] : [child.branch]));
 }
 
 /** Whether a call block can be opened in place: it calls a Method of this document (R-EDIT-15). */
@@ -115,11 +80,6 @@ export function isOpenable(index: DocIndex, block: Id): boolean {
     call.target.kind === 'local' &&
     index.diagrams.get(call.target.diagram)?.head?.kind === 'method'
   );
-}
-
-/** Whether a block is an empty block: a process block with no text (01-model 1.4). */
-export function isEmptyBlock(block: Block): boolean {
-  return block.kind === 'process' && block.text === '';
 }
 
 /** Builds the lookup tables for a content in one walk. */
@@ -143,15 +103,13 @@ export function indexDoc(content: Content): DocIndex {
           siteFolds.set(fold.id, block.id);
         }
       }
-      if (isBranching(block)) {
-        branchesOf(block).forEach((item, column) => {
-          const isDefault = block.kind === 'case' && item === block.otherwise;
-          branches.set(item.id, { branch: item, block, column, isDefault });
-        });
-      }
-      for (const child of childSeqs(block)) {
-        visit(child.seq, child.owner, block.id, child.branch, diagram);
-      }
+      childSeqs(block).forEach((child, column) => {
+        if (child.branch !== null && isBranching(block)) {
+          const isDefault = child.slot === 'otherwise';
+          branches.set(child.owner, { branch: child.branch, block, column, isDefault });
+        }
+        visit(child.seq, child.owner, block.id, child.branch?.id ?? null, diagram);
+      });
     });
   };
 

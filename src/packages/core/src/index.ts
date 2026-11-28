@@ -46,8 +46,11 @@ export type {
 export {
   blockDescriptors,
   childSeqs,
+  hasText,
   isBranching,
+  isControlBlock,
   isEmptyBlock,
+  newBlockKinds,
   withChildSeqs,
 } from './model/block-kinds';
 export type { IdGenerator, IdKind } from './model/id';
