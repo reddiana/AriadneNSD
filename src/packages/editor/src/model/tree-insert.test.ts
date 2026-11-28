@@ -108,6 +108,74 @@ describe('beside a fold region is outside it and inside the ones around it (T1)'
   });
 });
 
+describe('a fold region of one empty block is not an empty block (T1)', () => {
+  // f1 is the empty block e1 alone, between p0 and p2.
+  const body = seq([proc('p0'), empty('e1'), proc('p2')], [region('f1', 'e1')]);
+  const outside = (content: Content): void => {
+    const ids = idsOf(content);
+    expect(ids).toHaveLength(4);
+    expect(ids.indexOf('e1')).toBe(1);
+    expect(foldsOf(content)).toEqual(['f1:e1-e1']);
+  };
+
+  it('T-2010 · UX TG1: with such a region selected, a control block, a pasted block and a process block go outside it and the empty block stays', async () => {
+    for (const command of ['block.insert.while', 'block.insert.process']) {
+      const engine = testEngine(documentOf(body));
+      engine.select(selectFold('f1', []));
+      engine.run(command);
+      outside(engine.content());
+    }
+    const pasted = testEngine(documentOf(body));
+    pasted.select(selectBlock(pasted.session.index(), 'p0'));
+    pasted.run('edit.copy');
+    await pasted.settle();
+    pasted.select(selectFold('f1', []));
+    pasted.run('edit.paste');
+    await pasted.settle();
+    outside(pasted.content());
+  });
+
+  it('T-2011 · UX DF1: a drop on the edge of a region that is, begins or ends with an empty block goes beside it, not in its place', () => {
+    const longer = seq([...body.blocks, proc('p3')], body.folds);
+    const sources = [
+      { kind: 'new', blockKind: 'while' },
+      { kind: 'new', blockKind: 'process' },
+      { kind: 'blocks', target: { kind: 'blocks', first: 'p3', last: 'p3' }, blocks: ['p3'] },
+    ] as const;
+    // The lines drawn: over the name band (before), in the bottom band (after, outside) and in
+    // the band above it (the region's inside end).
+    const edges = [
+      { name: 'before', y: (top: number) => top + 3 },
+      { name: 'after', y: (_: number, bottom: number) => bottom - betweenBand / 2 },
+      { name: 'inside', y: (_: number, bottom: number) => bottom - betweenBand - 4 },
+    ];
+    for (const source of sources) {
+      for (const edge of edges) {
+        const engine = testEngine(documentOf(longer));
+        const drawn = layout(engine.session.state.doc);
+        const box = drawn.boxes.get('f1') ?? { x: 0, y: 0, width: 0, height: 0 };
+        const drop = findDrop(
+          drawn,
+          engine.session.index(),
+          { x: box.x + box.width / 2, y: edge.y(box.y, box.y + box.height) },
+          source,
+          null,
+          engine.session.tree(),
+        );
+        expect(drop?.mark.kind, edge.name).toBe('line');
+        if (drop !== null) {
+          expect(runDrop(engine.session, drop.action), `${edge.name} ${source.kind}`).toBe(true);
+        }
+        // The empty block is still there, in the region.
+        expect(idsOf(engine.content()), `${edge.name} ${source.kind}`).toContain('e1');
+        const [fold] = foldsOf(engine.content());
+        expect(fold?.startsWith('f1:e1-'), `${edge.name} ${fold ?? ''}`).toBe(true);
+        expect(fold === 'f1:e1-e1', `${edge.name} ${fold ?? ''}`).toBe(edge.name !== 'inside');
+      }
+    }
+  });
+});
+
 describe('a region that is not drawn (T4)', () => {
   it('T-2007 · UX TG2: a block inserted next to its end block is held as that block is; a block moved past that end leaves it', () => {
     const engine = testEngine(

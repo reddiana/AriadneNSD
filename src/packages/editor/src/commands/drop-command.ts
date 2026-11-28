@@ -144,6 +144,7 @@ function runAction(session: EditorSession, action: DropAction, content: Content)
           to: action.to,
           side: action.side,
           ...(action.inside === undefined ? {} : { inside: action.inside }),
+          besideEmpty: action.besideEmpty === true,
           kind: action.blockKind,
           ids: session.ids(),
         }),
@@ -163,6 +164,7 @@ function runAction(session: EditorSession, action: DropAction, content: Content)
           ...(action.inside === undefined || isDroppedBack(session.index(), action)
             ? {}
             : { inside: action.inside }),
+          besideEmpty: action.besideEmpty === true,
           ids: session.ids(),
         }),
         // A dragged fold region stays selected as a region (M87 F2).

@@ -92,7 +92,9 @@ describe('the notice says what folded unless it is what was selected (UX FD13)',
         {
           id: 'd2',
           head: { kind: 'method', text: 'm' },
-          body: seq([ifBlock('i', branch('r1', [proc('b2'), proc('b3')]), branch('r2', []))]),
+          body: seq([
+            ifBlock('i', branch('r1', [proc('b2'), proc('b3')]), branch('r2', [proc('b4')])),
+          ]),
         },
       ]),
     );

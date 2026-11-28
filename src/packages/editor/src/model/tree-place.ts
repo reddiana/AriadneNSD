@@ -13,8 +13,9 @@ import { ownerOf, regionsOn, shownParent } from './container-tree';
 export type Place = CorePlace & { readonly inside: Id | null };
 
 /**
- * A place to put new or pasted blocks. `besideEmpty`: an empty block at `to` stays (it is the
- * edge of more than one selected block; only a lone empty block gives up its place).
+ * A place to put new or pasted blocks. `besideEmpty`: an empty block at `to` stays. Only an empty
+ * block that is itself what is selected gives up its place, not one at the edge of a selected
+ * fold region or of more than one selected block.
  */
 export type Insertion = Place & { readonly besideEmpty: boolean };
 
@@ -32,8 +33,12 @@ function regionOf(container: ContainerNode | null): Id | null {
 export function placeBeside(tree: ContainerTree, target: Target, side: Side): Insertion | null {
   const first = tree.nodes.get(target.kind === 'fold' ? target.fold : target.first);
   const last = tree.nodes.get(target.kind === 'fold' ? target.fold : target.last);
-  const blocks = first === undefined ? undefined : ownerOf(first)?.seq?.blocks;
+  const owner = first === undefined ? null : ownerOf(first);
+  const blocks = owner?.seq?.blocks;
   if (first === undefined || last === undefined || blocks === undefined) {
+    return null;
+  }
+  if (ownerOf(last) !== owner) {
     return null;
   }
   const lo = Math.min(first.lo, last.lo);
@@ -43,7 +48,12 @@ export function placeBeside(tree: ContainerTree, target: Target, side: Side): In
   const near = first.lo <= last.lo === (side === 'before') ? first : last;
   return edge === undefined
     ? null
-    : { to: edge.id, side, inside: regionOf(near.parent), besideEmpty: lo !== hi };
+    : {
+        to: edge.id,
+        side,
+        inside: regionOf(near.parent),
+        besideEmpty: target.kind === 'fold' || lo !== hi,
+      };
 }
 
 /** The very start of a diagram body, in no fold region (UX HD1): an empty first block goes. */

@@ -107,10 +107,42 @@ function addFold(content: Content, op: Op): Result {
     : { ok: false, reason: { code: 'notContiguous' } };
 }
 
-/** A place beside a picked block, in no fold region at its edge when the op says so. */
-function placeOf(target: Target, op: Op): Place {
-  const to = target.kind === 'blocks' ? (op.side === 'after' ? target.last : target.first) : '';
-  return op.useFold ? { to, side: op.side, inside: null } : { to, side: op.side };
+/**
+ * A place beside a picked target, a fold region included. `inside` is left out, `null`, or one of
+ * the fold regions of that sequence.
+ */
+function placeOf(content: Content, target: Target, op: Op, pick = op.pick): Place {
+  const index = indexContent(content);
+  const after = op.side === 'after';
+  let to = '';
+  if (target.kind === 'blocks') {
+    to = after ? target.last : target.first;
+  } else {
+    const owner = index.folds.get(target.fold) ?? '';
+    const mark = index.seqs.get(owner)?.seq.folds.find((fold) => fold.id === target.fold);
+    to = (after ? mark?.last : mark?.first) ?? '';
+  }
+  const owner = index.blocks.get(to)?.owner ?? '';
+  const folds = index.seqs.get(owner)?.seq.folds ?? [];
+  const choice = (pick + op.other) % (folds.length + 2);
+  if (choice === folds.length) {
+    return { to, side: op.side };
+  }
+  return { to, side: op.side, inside: folds[choice]?.id ?? null };
+}
+
+/** For an insert or a paste beside a fold region, how its place says `inside`; else `null`. */
+function shapeOf(content: Content, op: Op): string | null {
+  if (op.name !== 'insert' && op.name !== 'paste') {
+    return null;
+  }
+  const pick = op.name === 'paste' ? op.other : op.pick;
+  const target = pickTarget(content, op, pick);
+  if (target.kind !== 'fold') {
+    return null;
+  }
+  const { inside } = placeOf(content, target, op, pick);
+  return inside === undefined ? 'fold omitted' : inside === null ? 'fold null' : 'fold region';
 }
 
 function apply(content: Content, op: Op): Result {
@@ -118,7 +150,7 @@ function apply(content: Content, op: Op): Result {
   const branch = pickBranch(content, op.pick);
   switch (op.name) {
     case 'insert':
-      return insertBlock(content, { ...placeOf(target, op), kind: op.kind });
+      return insertBlock(content, { ...placeOf(content, target, op), kind: op.kind });
     case 'delete':
       return deleteBlocks(content, { target });
     case 'edit': {
@@ -143,7 +175,7 @@ function apply(content: Content, op: Op): Result {
       if (!copied.ok) {
         return copied;
       }
-      const at = placeOf(pickTarget(content, op, op.other), op);
+      const at = placeOf(content, pickTarget(content, op, op.other), op, op.other);
       return paste(content, { ...at, clip: copied.clip });
     }
     case 'cut':
@@ -173,6 +205,7 @@ function apply(content: Content, op: Op): Result {
 describe('commands, property-based', () => {
   it('T-0171 · QA-01: any sequence of commands keeps the invariants and never changes its input', () => {
     const succeeded = new Map<string, number>();
+    const shapes = new Map<string, number>();
     fc.assert(
       fc.property(fc.array(opArbitrary, { minLength: 20, maxLength: 60 }), (ops) => {
         let content = deepFreeze(createContent());
@@ -186,6 +219,10 @@ describe('commands, property-based', () => {
             continue;
           }
           succeeded.set(op.name, (succeeded.get(op.name) ?? 0) + 1);
+          const shape = shapeOf(content, op);
+          if (shape !== null) {
+            shapes.set(shape, (shapes.get(shape) ?? 0) + 1);
+          }
           expect(checkInvariants(result.content)).toEqual([]);
           // Redo: the same command on the same content gives the same content.
           expect(apply(content, op)).toEqual(result);
@@ -201,6 +238,10 @@ describe('commands, property-based', () => {
       }),
       { numRuns: 300 },
     );
+    // Inserts and pastes beside a fold region succeed with every shape of `inside`.
+    for (const shape of ['fold omitted', 'fold null', 'fold region']) {
+      expect(shapes.get(shape) ?? 0, shape).toBeGreaterThan(5);
+    }
     // The generated operations must really exercise every command, not only fail.
     for (const name of new Set(opNames)) {
       expect(succeeded.get(name) ?? 0, name).toBeGreaterThan(50);

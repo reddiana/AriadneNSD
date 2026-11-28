@@ -54,12 +54,23 @@ export type DragSource =
 
 /** What a drop does. Each is one command, so one undo step. */
 export type DropAction =
-  /** Insert a new block at a place (core `Place`); on an empty block it takes its place. */
-  | ({ readonly kind: 'insert'; readonly blockKind: NewBlockKind } & Place)
+  /**
+   * Insert a new block at a place (core `Place`). An empty block at `to` gives up its place,
+   * unless `besideEmpty`: the drop is beside it, on the edge of a fold region.
+   */
+  | ({
+      readonly kind: 'insert';
+      readonly blockKind: NewBlockKind;
+      readonly besideEmpty?: boolean;
+    } & Place)
   /** Wrap blocks in a new control block. */
   | { readonly kind: 'wrap'; readonly target: Target; readonly blockKind: WrapKind }
-  /** Move the dragged blocks next to `to`; on an empty block they take its place. */
-  | ({ readonly kind: 'move'; readonly target: Target } & Place)
+  /** Move the dragged blocks to a place, as `insert` puts a new one. */
+  | ({
+      readonly kind: 'move';
+      readonly target: Target;
+      readonly besideEmpty?: boolean;
+    } & Place)
   /**
    * Make a branch beside `branch` (an If becomes a Case) and put the new or dragged blocks in it
    * (UX BL5), as an insert or a paste on its label does.
@@ -435,7 +446,7 @@ function dropAtFoldEdge(
   if (beside === null) {
     return null;
   }
-  const { to, inside } = beside;
+  const { to, inside, besideEmpty } = beside;
   if (source.kind === 'blocks' && ancestorsOf(index, to).some((a) => source.blocks.includes(a))) {
     return null;
   }
@@ -445,8 +456,8 @@ function dropAtFoldEdge(
   return {
     action:
       source.kind === 'new'
-        ? { kind: 'insert', to, side, inside, blockKind: source.blockKind }
-        : { kind: 'move', target: source.target, to, side, inside },
+        ? { kind: 'insert', to, side, inside, besideEmpty, blockKind: source.blockKind }
+        : { kind: 'move', target: source.target, to, side, inside, besideEmpty },
     mark: {
       kind: 'line',
       x: box.x,
@@ -463,7 +474,7 @@ function dropAtFoldEdge(
  * border, as after its last block (M86 N2).
  */
 function dropAtInsideEnd(to: Id, fold: Id, box: Box, source: DragSource): Drop {
-  const place = { to, side: 'after', inside: fold } as const;
+  const place = { to, side: 'after', inside: fold, besideEmpty: true } as const;
   return {
     action:
       source.kind === 'new'

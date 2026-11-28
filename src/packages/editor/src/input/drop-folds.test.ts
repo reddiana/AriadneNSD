@@ -89,6 +89,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
           side: 'before',
           blockKind,
           inside: null,
+          besideEmpty: true,
         });
         expect(got?.mark).toEqual(line);
         expect(got?.wraps).toBeNull();
@@ -120,6 +121,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
           side: 'after',
           blockKind: 'if',
           inside: null,
+          besideEmpty: true,
         });
         expect(got?.mark).toEqual(line);
       }
@@ -161,6 +163,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
     // Beside the inner frame (in the outer one's inset) only the outer band holds the point.
     expect(drop({ x: f1.x + 1, y: bottomOf(f2) - 1 }, newProcess)?.action).toMatchObject({
       inside: null,
+      besideEmpty: true,
     });
     const inner = drop({ x: middleX(f2), y: bottomOf(f2) - 1 }, newProcess);
     expect(inner?.action).toMatchObject({ to: 'p2', side: 'after', inside: 'f1' });
@@ -199,6 +202,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
       side: 'before',
       blockKind: 'if',
       inside: null,
+      besideEmpty: true,
     });
     expect(upper?.mark).toEqual({
       kind: 'line',
@@ -213,6 +217,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
       to: 'p2',
       side: 'after',
       inside: null,
+      besideEmpty: true,
     });
     expect(lower?.mark).toEqual({
       kind: 'line',
@@ -273,6 +278,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
       side: 'after',
       blockKind: 'process',
       inside: 'f',
+      besideEmpty: true,
     });
     expect(onLast?.mark).toEqual(line);
     const moved = drop({ x: middleX(p2), y: bottomOf(p2) - betweenBand - 1 }, dragging('pa'));
@@ -328,6 +334,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
       to: 'p0',
       side: 'before',
       inside: null,
+      besideEmpty: true,
     });
     const held = headed([proc('pa'), whileBlock('w1', [proc('p0'), proc('p1')])], []);
     const loop = held.diagrams[0]?.body.blocks[1];
@@ -366,6 +373,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
           to: 'p2',
           side: 'after',
           inside: 'f',
+          besideEmpty: true,
           blockKind,
         });
         expect(got?.mark).toEqual(line);
@@ -376,6 +384,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
     expect(drop({ x: middleX(f), y: bottom - 2 * betweenBand - 1 }, newIf)?.wraps).toBe('if');
     expect(drop({ x: middleX(f), y: bottom - betweenBand + 1 }, newIf)?.action).toMatchObject({
       inside: null,
+      besideEmpty: true,
     });
     const moved = drop({ x: middleX(f), y: bottom - 12 }, dragging('pa'));
     expect(moved?.action).toEqual({
@@ -384,6 +393,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
       to: 'p2',
       side: 'after',
       inside: 'f',
+      besideEmpty: true,
     });
     expect(moved?.mark).toEqual(line);
     const made = drop({ x: middleX(f), y: bottom - 12 }, newIf);
@@ -411,6 +421,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
       side: 'after',
       inside: 'f',
       blockKind: 'process',
+      besideEmpty: true,
     });
     expect(got?.mark).toEqual({
       kind: 'line',
@@ -439,6 +450,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
       side: 'after',
       blockKind: 'process',
       inside: 'f1',
+      besideEmpty: true,
     });
     expect(outer?.mark).toEqual({
       kind: 'line',
@@ -458,6 +470,7 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
       side: 'after',
       blockKind: 'process',
       inside: 'f2',
+      besideEmpty: true,
     });
     expect(inner?.mark).toEqual({
       kind: 'line',

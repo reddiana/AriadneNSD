@@ -17,7 +17,7 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 393 | - | 445 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 396 | - | 448 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 226 | - | 262 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 68 | - | 137 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
@@ -25,7 +25,7 @@ status: 생성됨
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 29 | - | 29 |
-| 합계 | 87 | 288 | 1165 | 5 | 1545 |
+| 합계 | 87 | 288 | 1168 | 5 | 1548 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 31개, 테스트 445개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 31개, 테스트 448개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -223,7 +223,7 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 | T-0079 | 매개변수를 인자로 담은 호출 블록을 삽입한다 | [[01-requirements#^r-blk\|R-BLK-07]] |
 | T-0080 | 아무것도 받지 않는 Method는 빈 인자를 받는다 | [[01-requirements#^r-blk\|R-BLK-07]] |
 | T-0081 | 조작 규칙 2: 빈 블록의 위치를 차지한다 | - |
-| T-0082 | 접기 영역에는 그 끝에서 이어 붙고, 선택이 없으면 다이어그램의 끝으로 간다 | [[ux-decisions\|UX MD1]] |
+| T-0082 | joins a fold region at its end; with `inside: null` it stays outside, as at the diagram end | [[ux-decisions\|UX MD1]] |
 | T-0083 | Method는 자기 자신을 호출할 수 있다 | [[01-requirements#^r-blk\|R-BLK-07]] |
 | T-0084 | Method만 호출할 수 있다 | [[01-requirements#^r-blk\|R-BLK-07]] |
 | T-0085 | 선택한 것에서 새 Method를 만들고 호출하기를 한 번에 | [[01-requirements#^r-blk\|R-BLK-07]] |
@@ -397,18 +397,19 @@ extractMethod(새 Method로 빼기). Vitest · 테스트 13개.
 
 ### [단위] `packages/core/src/commands/insert.test.ts`
 
-블록 삽입(insertBlock). Vitest · 테스트 14개.
+블록 삽입(insertBlock). Vitest · 테스트 15개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0138 | 선택한 블록 뒤에 처리 블록을 삽입한다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
-| T-0139 | 선택 앞에, 범위면 범위의 끝 뒤에 삽입한다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
+| T-0139 | inserts before or after the block of the place | [[01-requirements#^r-edit\|R-EDIT-01]] |
 | T-0140 | R-BLK-01..06: 새 제어 블록은 텍스트가 비어 있고 안의 블록도 비어 있다 | - |
 | T-0141 | 빈 블록 위에 삽입한 제어 블록은 그 위치를 차지한다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
 | T-0142 | 빈 블록 위의 처리 블록은 아무것도 바꾸지 않는다(편집기가 그 블록을 연다) | [[01-requirements#^r-edit\|R-EDIT-01]] |
 | T-0143 | besideEmpty이면 처리 블록이 빈 블록 옆에 간다 | [[ux-decisions\|UX KP2]] |
+| T-2012 | ADR-0054: with besideEmpty a control block and a pasted block go next to the empty block too | - |
 | T-0144 | 분기의 블록을 선택했으면 그 분기 안에 삽입한다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
-| T-0145 | 선택한 것이 없으면 다이어그램의 끝에 삽입한다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
+| T-0145 | inserts at the end of a diagram body, in no fold region (the place when nothing is selected) | [[01-requirements#^r-edit\|R-EDIT-01]] |
 | T-0146 | 01-model 4.3 (UX MD1): 안의 블록을 선택했을 때 접기의 끝에 삽입한 블록은 접기에 든다 | - |
 | T-1500 | 조작 규칙 7: 본문 끝에 드롭한 블록은 거기서 끝나는 접기 영역 밖에 놓인다 | - |
 | T-1583 | 조작 규칙 7: 접기 영역의 가장자리에 드롭한 블록은 그 밖에, 둘러싼 접기 영역들 안에 남는다 | - |
@@ -754,13 +755,15 @@ container tree (ADR-0054). Vitest · 테스트 2개.
 
 ### [단위] `packages/editor/src/model/tree-insert.test.ts`
 
-Where inserted and pasted blocks go (interaction rules "삽입 위치", C2, T1, T4). Vitest · 테스트 6개.
+Where inserted and pasted blocks go (interaction rules "삽입 위치", C2, T1, T4). Vitest · 테스트 8개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0147 | 01-model 4.3 (UX MD1): 선택한 접기 전체의 옆에 삽입한 블록은 밖에 남는다 | - |
 | T-2005 | with a region selected whose end a region around it shares, the keys insert and paste inside that one, as a drop does | [[ux-decisions\|UX TG1]] |
 | T-2006 | above a region whose start a region around it shares, the block is inside that one | [[ux-decisions\|UX TG1]] |
+| T-2010 | with such a region selected, a control block, a pasted block and a process block go outside it and the empty block stays | [[ux-decisions\|UX TG1]] |
+| T-2011 | a drop on the edge of a region that is, begins or ends with an empty block goes beside it, not in its place | [[ux-decisions\|UX DF1]] |
 | T-2007 | a block inserted next to its end block is held as that block is; a block moved past that end leaves it | [[ux-decisions\|UX TG2]] |
 | T-2008 | each selection and side gives one place, a new branch, the default cell, or none | - |
 | T-2009 | blocks dropped right where they are stay there, even at the inside end of the region before them | - |

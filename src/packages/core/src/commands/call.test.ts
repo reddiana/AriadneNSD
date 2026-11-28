@@ -161,7 +161,7 @@ describe('insertCall', () => {
     expect(idsIn(result.content, 'd1')).toEqual(['b92']);
   });
 
-  it('T-0082 · UX MD1: joins a fold region at its end, and goes to the diagram end with no selection', () => {
+  it('T-0082 · UX MD1: joins a fold region at its end; with `inside: null` it stays outside, as at the diagram end', () => {
     const folded = programOf(
       seq([proc('b1'), proc('b2')], [{ id: 'f1', first: 'b1', last: 'b2' }]),
     );

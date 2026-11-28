@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { createIdGenerator } from '../model/id';
+import { paste } from './clipboard';
 import { insertBlock } from './insert';
 import {
   blockOf,
@@ -29,7 +30,7 @@ describe('insertBlock', () => {
     expect(blockOf(result.content, 'b3')).toEqual({ id: 'b3', kind: 'process', text: '' });
   });
 
-  it('T-0139 · R-EDIT-01: inserts before the selection, and after the end of a range', () => {
+  it('T-0139 · R-EDIT-01: inserts before or after the block of the place', () => {
     const content = contentOf([proc('b1'), proc('b2'), proc('b3')]);
     const before = runOk(insertBlock, content, {
       to: 'b2',
@@ -103,6 +104,16 @@ describe('insertBlock', () => {
     expect(idsIn(before.content, 'd1')).toEqual(['b2', 'b1']);
   });
 
+  it('T-2012 · ADR-0054: with besideEmpty a control block and a pasted block go next to the empty block too', () => {
+    const content = contentOf([empty('b1')]);
+    const at = { to: 'b1', side: 'after', besideEmpty: true } as const;
+    const control = runOk(insertBlock, content, { ...at, kind: 'while' });
+    expect(idsIn(control.content, 'd1')).toEqual(['b1', 'b2']);
+    const clip = { blocks: [proc('x')], folds: [] };
+    const pasted = runOk(paste, content, { ...at, clip });
+    expect(idsIn(pasted.content, 'd1')).toEqual(['b1', 'b2']);
+  });
+
   it('T-0144 · R-EDIT-01: inserts inside a branch when a block of the branch is selected', () => {
     const content = contentOf([
       ifBlock('b1', branch('r1', [proc('b2')]), branch('r2', [proc('b3')])),
@@ -116,7 +127,7 @@ describe('insertBlock', () => {
     expect(idsIn(result.content, 'd1')).toEqual(['b1']);
   });
 
-  it('T-0145 · R-EDIT-01: with nothing selected, inserts at the end of the diagram', () => {
+  it('T-0145 · R-EDIT-01: inserts at the end of a diagram body, in no fold region (the place when nothing is selected)', () => {
     const content = contentOf([proc('b1')]);
     const result = runOk(insertBlock, content, {
       to: 'b1',
