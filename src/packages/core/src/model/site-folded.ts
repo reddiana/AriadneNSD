@@ -7,6 +7,7 @@
 // copied into `Call.siteFolds`, and from then on the Method's regions are not drawn there.
 // Older versions read these entries as ids that do not exist, which the view state allows.
 import { mapCalls } from '../commands/tree';
+import { childSeqs } from './block-kinds';
 import type { IdGenerator } from './id';
 import { contentIds, createIdGenerator } from './id';
 import type {
@@ -75,26 +76,7 @@ function controlFoldableIds(seq: Seq): Id[] {
 
 /** The sequences directly inside a block, left to right. */
 export function innerSeqs(block: Block): ReadonlyArray<Seq> {
-  switch (block.kind) {
-    case 'process':
-    case 'exit':
-    case 'call':
-      return [];
-    case 'if':
-      return [block.yes.body, block.no.body];
-    case 'parallel':
-      return block.branches.map((branch) => branch.body);
-    case 'case':
-      return [
-        ...block.arms.map((arm) => arm.body),
-        ...(block.otherwise === null ? [] : [block.otherwise.body]),
-      ];
-    case 'while':
-    case 'doWhile':
-    case 'for':
-    case 'endless':
-      return [block.body];
-  }
+  return childSeqs(block).map((child) => child.seq);
 }
 
 /**
@@ -112,46 +94,18 @@ export function* seqFoldableIds(seq: Seq, withSiteFolds: boolean): Generator<Id>
 }
 
 function* blockFoldableIds(block: Block, withSiteFolds: boolean): Generator<Id> {
-  switch (block.kind) {
-    case 'process':
-    case 'exit':
-      return;
-    case 'parallel':
-      for (const branch of block.branches) {
-        yield branch.id;
-        yield* seqFoldableIds(branch.body, withSiteFolds);
+  if (block.kind === 'call') {
+    if (withSiteFolds) {
+      for (const fold of block.siteFolds) {
+        yield fold.id;
       }
-      return;
-    case 'if':
-      yield block.yes.id;
-      yield* seqFoldableIds(block.yes.body, withSiteFolds);
-      yield block.no.id;
-      yield* seqFoldableIds(block.no.body, withSiteFolds);
-      return;
-    case 'case':
-      for (const arm of block.arms) {
-        yield arm.id;
-        yield* seqFoldableIds(arm.body, withSiteFolds);
-      }
-      if (block.otherwise !== null) {
-        yield block.otherwise.id;
-        yield* seqFoldableIds(block.otherwise.body, withSiteFolds);
-      }
-      return;
-    case 'while':
-    case 'doWhile':
-    case 'for':
-    case 'endless':
-      yield block.id;
-      yield* seqFoldableIds(block.body, withSiteFolds);
-      return;
-    case 'call':
-      if (withSiteFolds) {
-        for (const fold of block.siteFolds) {
-          yield fold.id;
-        }
-      }
-      return;
+    }
+    return;
+  }
+  // What folds is what owns a sequence: a branch, or a loop block for its body.
+  for (const child of childSeqs(block)) {
+    yield child.owner;
+    yield* seqFoldableIds(child.seq, withSiteFolds);
   }
 }
 

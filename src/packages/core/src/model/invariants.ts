@@ -1,4 +1,5 @@
 // The invariants of a document (01-model 3). Checked after every command and after reading a file.
+import { childSeqs, isEmptyBlock, shapeProblem } from './block-kinds';
 import type { Block, Content, Diagram, Id, Seq } from './types';
 
 /** One broken invariant. `invariant` is its number in 01-model 3. */
@@ -54,64 +55,31 @@ export function checkInvariants(content: Content): ReadonlyArray<Violation> {
 
   const checkBlock = (block: Block): void => {
     note(block.id);
-    switch (block.kind) {
-      case 'process':
-      case 'exit':
-        return;
-      case 'if':
-        // 4. An If has two branches. The type says so; a file may not.
-        if (!isObject(block.yes) || !isObject(block.no)) {
-          report(4, `If ${block.id} does not have two branches`, block.id);
-          return;
-        }
-        note(block.yes.id);
-        checkSeq(block.yes.body, block.yes.id);
-        note(block.no.id);
-        checkSeq(block.no.body, block.no.id);
-        return;
-      case 'case':
-        // 4. A Case has at least one branch, counting the default.
-        if (block.arms.length === 0 && block.otherwise === null) {
-          report(4, `Case ${block.id} has no branch`, block.id);
-        }
-        for (const arm of block.arms) {
-          note(arm.id);
-          checkSeq(arm.body, arm.id);
-        }
-        if (block.otherwise !== null) {
-          note(block.otherwise.id);
-          checkSeq(block.otherwise.body, block.otherwise.id);
-        }
-        return;
-      case 'while':
-      case 'doWhile':
-      case 'for':
-      case 'endless':
-        checkSeq(block.body, block.id);
-        return;
-      case 'parallel':
-        // 4. A parallel block has at least one branch (editing keeps two, UX PB1).
-        if (block.branches.length === 0) {
-          report(4, `parallel ${block.id} has no branch`, block.id);
-        }
-        for (const branch of block.branches) {
-          note(branch.id);
-          checkSeq(branch.body, branch.id);
-        }
-        return;
-      case 'call':
-        for (const fold of block.siteFolds) {
-          note(fold.id);
-        }
-        // 6. A local call names an existing Method.
-        if (block.target.kind === 'local' && !methods.has(block.target.diagram)) {
-          report(
-            6,
-            `call ${block.id} names ${block.target.diagram}, which is not a Method here`,
-            block.id,
-          );
-        }
-        return;
+    // 4. A branching block has the branches its kind needs. The types say so; a file may not.
+    const problem = shapeProblem(block);
+    if (problem !== null) {
+      report(4, problem, block.id);
+      return;
+    }
+    if (block.kind === 'call') {
+      for (const fold of block.siteFolds) {
+        note(fold.id);
+      }
+      // 6. A local call names an existing Method.
+      if (block.target.kind === 'local' && !methods.has(block.target.diagram)) {
+        report(
+          6,
+          `call ${block.id} names ${block.target.diagram}, which is not a Method here`,
+          block.id,
+        );
+      }
+      return;
+    }
+    for (const child of childSeqs(block)) {
+      if (child.branch !== null) {
+        note(child.branch.id);
+      }
+      checkSeq(child.seq, child.owner);
     }
   };
 
@@ -144,8 +112,8 @@ function isBlank(diagram: Diagram): boolean {
   return (
     diagram.head === null &&
     diagram.body.blocks.length === 1 &&
-    only?.kind === 'process' &&
-    only.text === ''
+    only !== undefined &&
+    isEmptyBlock(only)
   );
 }
 
@@ -180,8 +148,4 @@ function checkFolds(
     }
     ranges.push({ id: fold.id, a, b });
   }
-}
-
-function isObject(value: unknown): boolean {
-  return typeof value === 'object' && value !== null;
 }

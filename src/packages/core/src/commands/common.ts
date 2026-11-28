@@ -1,9 +1,9 @@
 // Helpers shared by the commands: resolving a target, making blocks, finishing a result.
+import { createBlock } from '../model/block-kinds';
 import { createIdGenerator } from '../model/id';
 import type { IdGenerator } from '../model/id';
-import type { Arm, Block, Content, Id, Seq } from '../model/types';
+import type { Block, Content, Id, Seq } from '../model/types';
 import { foldRange } from './seq-edit';
-import { emptySeq } from './seq-edit';
 import { isEmptyBlock } from './tree';
 import type { ContentIndex } from './tree';
 import type { FailResult, NewBlockKind, Note, OkResult, Reason, Target, WithIds } from './types';
@@ -126,58 +126,10 @@ function dropBlankDiagrams(content: Content): Content {
 /**
  * A new block of the given kind with empty text. Its inner sequences are one empty block each;
  * a new Case has two branches and a default (interaction rules "Case 블록"), a new parallel block
- * two empty branches (UX PB1).
+ * two empty branches (UX PB1): the kind's row of the table says how (`blockDescriptors`).
  */
 export function newBlock(kind: NewBlockKind, ids: IdGenerator): Block {
-  const id = ids.next('block');
-  switch (kind) {
-    case 'process':
-    case 'exit':
-      return { id, kind, text: '' };
-    case 'if':
-      return {
-        id,
-        kind,
-        text: '',
-        yes: { id: ids.next('branch'), body: emptySeq(ids) },
-        no: { id: ids.next('branch'), body: emptySeq(ids) },
-      };
-    case 'case':
-      return {
-        id,
-        kind,
-        text: '',
-        arms: [
-          { id: ids.next('branch'), label: '1', body: emptySeq(ids) },
-          { id: ids.next('branch'), label: '2', body: emptySeq(ids) },
-        ],
-        otherwise: { id: ids.next('branch'), body: emptySeq(ids) },
-      };
-    case 'while':
-    case 'doWhile':
-    case 'for':
-      return { id, kind, text: '', body: emptySeq(ids) };
-    case 'endless':
-      return { id, kind, body: emptySeq(ids) };
-    case 'parallel':
-      return {
-        id,
-        kind,
-        text: '',
-        branches: [
-          { id: ids.next('branch'), body: emptySeq(ids) },
-          { id: ids.next('branch'), body: emptySeq(ids) },
-        ],
-      };
-  }
+  return createBlock(kind, ids);
 }
 
-/** A label for a new Case branch: the smallest positive number not used as a label yet. */
-export function freshArmLabel(arms: ReadonlyArray<Arm>): string {
-  const used = new Set(arms.map((arm) => arm.label));
-  let n = 1;
-  while (used.has(String(n))) {
-    n += 1;
-  }
-  return String(n);
-}
+export { freshArmLabel } from '../model/block-kinds';

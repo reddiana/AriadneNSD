@@ -2,18 +2,9 @@
 // "새 Method로 빼기". The blocks are copied in with new ids and the Method stays. Inlining a
 // Method at every call and deleting it ("Method 풀어 넣고 지우기") does this at each call site.
 import { placeSiteFolds } from '../layout/shown';
+import { withChildSeqs } from '../model/block-kinds';
 import type { IdGenerator } from '../model/id';
-import type {
-  Arm,
-  Block,
-  Branch,
-  Call,
-  Content,
-  FoldMark,
-  Id,
-  Seq,
-  SiteFold,
-} from '../model/types';
+import type { Block, Call, Content, FoldMark, Id, Seq, SiteFold } from '../model/types';
 import { done, fail, idsFor } from './common';
 import { deleteDiagram } from './diagram';
 import { foldRange, replaceRange } from './seq-edit';
@@ -152,34 +143,18 @@ function copySeq(copier: Copier, seq: Seq): Seq {
 function copyBlock(copier: Copier, block: Block): Block {
   const id = copier.ids.next('block');
   copier.renamed.set(block.id, id);
-  const branch = <B extends Branch | Arm>(old: B): B => {
-    const copy = copier.ids.next('branch');
-    copier.renamed.set(old.id, copy);
-    return { ...old, id: copy, body: copySeq(copier, old.body) };
-  };
-  switch (block.kind) {
-    case 'process':
-    case 'exit':
-      return { ...block, id };
-    case 'if':
-      return { ...block, id, yes: branch(block.yes), no: branch(block.no) };
-    case 'parallel':
-      return { ...block, id, branches: block.branches.map(branch) };
-    case 'case':
-      return {
-        ...block,
-        id,
-        arms: block.arms.map(branch),
-        otherwise: block.otherwise === null ? null : branch(block.otherwise),
-      };
-    case 'while':
-    case 'doWhile':
-    case 'for':
-    case 'endless':
-      return { ...block, id, body: copySeq(copier, block.body) };
-    case 'call':
-      return { ...block, id, siteFolds: siteFoldsOf(copier, block) };
+  if (block.kind === 'call') {
+    return { ...block, id, siteFolds: siteFoldsOf(copier, block) };
   }
+  const copied = withChildSeqs(block, (child) => {
+    if (child.branch === null) {
+      return { seq: copySeq(copier, child.seq) };
+    }
+    const copy = copier.ids.next('branch');
+    copier.renamed.set(child.branch.id, copy);
+    return { id: copy, seq: copySeq(copier, child.seq) };
+  });
+  return { ...copied, id };
 }
 
 /**
