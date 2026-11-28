@@ -286,10 +286,10 @@ AriadneNSD는 하나의 편집기를 여러 배포 대상에 제공합니다. �
 
 - **아키텍처:** 블록은 판별 유니온(`kind`)이다. 종류마다의 사실(분류, 텍스트, 분기의 규칙, 새 블록의 모양)과 블록 안의 줄을 읽는 접근자를 `core`의 블록 종류 기술자 하나에 두고, 편집 명령과 `editor`는 종류를 구분하지 않고 그것을 읽는다. 모양과 형식은 모듈마다 TypeScript의 완전성 검사(exhaustiveness check)를 받는 `switch` 하나로 둔다. 명령은 `CommandRegistry`로 셸에 자동으로 나타난다 → [[0055-block-kind-descriptor|ADR-0055]], [[01-model#1.4 블록]], [[0033-command-list-for-shells|ADR-0033]]
 - **테스트:** 컴파일러의 완전성 검사(`never`), 로직이 종류를 분류하지 않는다는 규칙 검사, 조작 규칙의 블록 종류 표와 기술자의 대조, 종류의 목록에서 생성하는 QA-01의 무작위 명령열과 파일 형식의 왕복, QA-05의 옛 파일 테스트. **실행할 때:** 모든 커밋
-- **테스트 ID:** 테스트가 아닌 검사: TypeScript의 완전성 검사 (`pnpm typecheck`)
+- **테스트 ID:** [[99-test-list#^t-packages-core-src-model-block-kinds-test-ts|T-2200]], [[99-test-list#^t-packages-core-src-model-block-kinds-test-ts|T-2201]], [[99-test-list#^t-packages-core-src-model-block-kinds-test-ts|T-2202]], [[99-test-list#^t-packages-core-src-model-block-kinds-test-ts|T-2203]], [[99-test-list#^t-packages-editor-src-rules-table-kinds-descriptor-test-ts|T-2204]], [[99-test-list#^t-packages-editor-src-rules-table-kinds-descriptor-test-ts|T-2205]], [[99-test-list#^t-packages-editor-src-rules-table-kinds-descriptor-test-ts|T-2206]], [[99-test-list#^t-packages-editor-src-rules-table-kinds-descriptor-test-ts|T-2207]]. 테스트가 아닌 검사: TypeScript의 완전성 검사 (`pnpm typecheck`)
 
 > [!info] 미완성: 응답 측정을 아직 충족하지 않는다
-> 지금의 코드는 블록 종류를 `core`와 `editor`의 여러 곳에서 구분합니다(편집 명령과 `editor`의 로직 파일 24개, 123줄). 기술자로 옮기는 것은 [[0055-block-kind-descriptor|ADR-0055]]의 구현이고, 규칙 검사와 표 대조 테스트, 종류의 목록에서 생성하는 테스트도 그때 추가합니다. 근거와 수치는 [[block-kind-descriptor-spike]]에 있습니다.
+> `core`의 편집 명령과 `editor`의 구조 순회는 블록 종류 기술자를 읽습니다. `editor`의 사실 조회와 문구에는 종류를 구분하는 곳이 남아 있습니다(로직 파일 10개, 19줄). 남은 것을 옮기고 규칙 검사를 `pnpm check`에 추가하는 것은 [[0055-block-kind-descriptor|ADR-0055]]의 남은 구현입니다. 표 대조 테스트와 종류의 목록에서 생성하는 테스트는 있습니다. 근거와 수치는 [[block-kind-descriptor-spike]]에 있습니다.
 
 ### QA-13 화면 언어 추가
 

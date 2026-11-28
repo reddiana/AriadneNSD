@@ -17,15 +17,15 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 396 | - | 448 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 400 | - | 452 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 226 | - | 262 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 68 | - | 137 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
-| [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 29 | - | 29 |
-| 합계 | 87 | 288 | 1168 | 5 | 1548 |
+| [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 33 | - | 33 |
+| 합계 | 87 | 288 | 1176 | 5 | 1556 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 31개, 테스트 448개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 32개, 테스트 452개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -493,6 +493,19 @@ move left and right (branches). Vitest · 테스트 3개.
 | T-0184 | 담은 제어 블록이 없을 때와, 이 문서의 것을 부르지 않는 호출 블록에서는 거절한다 | [[01-requirements#^r-edit\|R-EDIT-07]], [[01-requirements#^r-edit\|R-EDIT-08]] |
 
 ^t-packages-core-src-commands-wrap-test-ts
+
+### [단위] `packages/core/src/model/block-kinds.test.ts`
+
+Tests made from the table of block kinds (ADR-0055). Vitest · 테스트 4개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2200 | the table lists the kinds of the model, the call block among them | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2201 | a new block keeps the invariants: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2202 | a block is written to the file and read back the same: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2203 | a block is laid out and drawn: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+
+^t-packages-core-src-model-block-kinds-test-ts
 
 ### [단위] `packages/core/src/model/id.test.ts`
 
@@ -2840,7 +2853,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ## 9. 문서와 코드의 정합성
 
-코드와 문서에 함께 기록된 값을 하나씩 견줍니다: 명세의 형식 버전, 단축키 문서의 키, 시각 디자인의 색 토큰, 기술 스택의 라이브러리, 조작 규칙의 공통 규칙에 있는 표(칸마다 편집기의 동작과 대조). 문서 속 예제(doctest)와 스키마는 "파일" 영역에 있습니다 → [[07-coding-guide#13. 문서와 코드의 정합성]]. 파일 8개, 테스트 29개.
+코드와 문서에 함께 기록된 값을 하나씩 견줍니다: 명세의 형식 버전, 단축키 문서의 키, 시각 디자인의 색 토큰, 기술 스택의 라이브러리, 조작 규칙의 공통 규칙에 있는 표(칸마다 편집기의 동작과 대조). 문서 속 예제(doctest)와 스키마는 "파일" 영역에 있습니다 → [[07-coding-guide#13. 문서와 코드의 정합성]]. 파일 9개, 테스트 33개.
 
 ### [단위] `packages/core/node/docs-agree.test.ts`
 
@@ -2907,6 +2920,19 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ^t-packages-editor-src-rules-table-fields-test-ts
 
+### [단위] `packages/editor/src/rules/table-kinds-descriptor.test.ts`
+
+The table of block kinds of the interaction rules ("블록 종류") against core's table of block kinds (ADR-0055). Vitest · 테스트 4개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2204 | every kind of the descriptor is in one row of the table | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2205 | the group, text and branch rule of a row are the descriptor: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2206 | wrapping, the insert and unwrapping follow from the group and text: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2207 | a new block holds one empty block in each line, the wrapped blocks in the first: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+
+^t-packages-editor-src-rules-table-kinds-descriptor-test-ts
+
 ### [단위] `packages/editor/src/rules/table-matrix.test.ts`
 
 조작 규칙의 명령 × 대상 매트릭스("명령 × 대상 매트릭스")를 칸마다 편집기와 대조합니다. Vitest · 테스트 2개.
@@ -2953,7 +2979,6 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | [[03-quality-attribute-scenarios#1. 목록\|QA-06]] | 인수 테스트: [[01-requirements#^at\|AT-08]] |
 | [[03-quality-attribute-scenarios#1. 목록\|QA-10]] | 파일: `packages/editor/src/create-editor.test.ts`<br>검사: 의존 방향 검사 dependency-cruiser (`pnpm deps`) |
 | [[03-quality-attribute-scenarios#1. 목록\|QA-11]] | 없음 |
-| [[03-quality-attribute-scenarios#1. 목록\|QA-12]] | 검사: TypeScript의 완전성 검사 (`pnpm typecheck`) |
 | [[03-quality-attribute-scenarios#1. 목록\|QA-14]] | 검사: `core` · `fonts`의 `tsconfig`에 `dom`이 없음 (`pnpm typecheck`) |
 | [[03-quality-attribute-scenarios#1. 목록\|QA-15]] | 인수 테스트: [[01-requirements#^at\|AT-04]] |
 | [[03-quality-attribute-scenarios#1. 목록\|QA-17]] | 인수 테스트: [[01-requirements#^at\|AT-07]] |

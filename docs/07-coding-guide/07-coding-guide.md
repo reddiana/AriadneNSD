@@ -134,6 +134,7 @@ Prettier가 손대지 않는 것(`.prettierignore`): Markdown(`*.md`, 저장소�
 - `core`에는 클래스를 두지 않고 타입과 함수로 씁니다. 상태를 가진 것(`editor`의 세션, 셸의 저장소)은 클래스나 클로저로 둡니다.
 - `type`을 기본으로 씁니다. 셸이 구현하는 계약(`DocumentStore` 등 → [[03-editor#6. 셸과의 연결]])은 `interface`로 씁니다.
 - 유니온은 `kind` 필드로 구분합니다(`kind: 'if'`). `switch`로 다루고 `default`를 두지 않아 완전성 검사가 동작하게 합니다.
+- **블록 종류는 기술자의 표와 접근자로 다룹니다**(`core`의 `model/block-kinds` → [[01-model#1.4 블록]]). 안의 줄은 `childSeqs` · `withChildSeqs`로 순회하고, 분류 · 텍스트 · 분기의 규칙은 표의 값을 읽습니다. 종류마다 `switch`를 두는 곳은 기술자와 모양(`layout` · `render` · `export`) · 파일 형식 · 복사한 텍스트의 형식 모듈입니다. 모양과 형식의 모듈에서도 종류의 비교는 완전성 검사를 받는 `switch`나 `Record`로 둡니다. 그 밖의 코드는 고유 기능이 있는 종류(`call` · `if` · `case` · `process`) 하나와만 비교합니다 → [[0055-block-kind-descriptor|ADR-0055]]
 
 ## 5. 오류 처리
 
