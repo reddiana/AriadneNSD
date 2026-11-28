@@ -17,7 +17,7 @@ import { moveTo } from './move-to';
 import { createContent } from './new-document';
 import { deepFreeze } from './test-support';
 import { indexContent, updateSeq } from './tree';
-import type { Result, Target } from './types';
+import type { Place, Result, Target } from './types';
 import { unwrap, wrap } from './wrap';
 
 const kinds = ['process', 'if', 'case', 'while', 'doWhile', 'for'] as const;
@@ -107,12 +107,18 @@ function addFold(content: Content, op: Op): Result {
     : { ok: false, reason: { code: 'notContiguous' } };
 }
 
+/** A place beside a picked block, in no fold region at its edge when the op says so. */
+function placeOf(target: Target, op: Op): Place {
+  const to = target.kind === 'blocks' ? (op.side === 'after' ? target.last : target.first) : '';
+  return op.useFold ? { to, side: op.side, inside: null } : { to, side: op.side };
+}
+
 function apply(content: Content, op: Op): Result {
   const target = pickTarget(content, op);
   const branch = pickBranch(content, op.pick);
   switch (op.name) {
     case 'insert':
-      return insertBlock(content, { target, side: op.side, kind: op.kind });
+      return insertBlock(content, { ...placeOf(target, op), kind: op.kind });
     case 'delete':
       return deleteBlocks(content, { target });
     case 'edit': {
@@ -125,8 +131,7 @@ function apply(content: Content, op: Op): Result {
       const to = blocks[op.other % blocks.length];
       const folds = to === undefined ? [] : (index.seqs.get(to.owner)?.seq.folds ?? []);
       const fold = folds[op.pick % Math.max(folds.length, 1)]?.id;
-      const outside = fold === undefined ? {} : { outsideFold: fold };
-      const how = op.useFold ? { inside: fold ?? null } : outside;
+      const how = op.useFold ? { inside: fold ?? null } : {};
       return moveTo(content, { target, to: to?.block.id ?? '', side: op.side, ...how });
     }
     case 'wrap':
@@ -138,11 +143,8 @@ function apply(content: Content, op: Op): Result {
       if (!copied.ok) {
         return copied;
       }
-      return paste(content, {
-        target: pickTarget(content, op, op.other),
-        side: op.side,
-        clip: copied.clip,
-      });
+      const at = placeOf(pickTarget(content, op, op.other), op);
+      return paste(content, { ...at, clip: copied.clip });
     }
     case 'cut':
       return cut(content, { target });
@@ -212,8 +214,9 @@ describe('commands, property-based', () => {
         let content = createContent();
         for (const kind of list) {
           const ids = createIdGenerator(content, ['b50', 'r50']);
+          const body = content.diagrams[0]?.body.blocks;
           const result = insertBlock(content, {
-            target: { kind: 'diagramEnd', diagram: 'd1' },
+            to: body?.at(-1)?.id ?? '',
             side: 'after',
             kind,
             ids,

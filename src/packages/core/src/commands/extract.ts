@@ -34,13 +34,9 @@ export type ExtractResult = (OkResult & { readonly removedFolds: number }) | Fai
  * - Fold regions inside the range go with the blocks. A region holding the whole range then
  *   holds the call block (rule F). A region crossing an end of the range is removed.
  * - Call blocks inside keep calling what they called, the source Method included (recursion).
- * - `diagramEnd` is refused (`wrongKind`): there is nothing selected to extract.
  * Touched: the new diagram, then the call block.
  */
 export function extractMethod(content: Content, args: ExtractMethodArgs): ExtractResult {
-  if (args.target.kind === 'diagramEnd') {
-    return fail('wrongKind');
-  }
   const index = indexContent(content);
   const range = resolveTarget(index, args.target);
   if (isReason(range)) {

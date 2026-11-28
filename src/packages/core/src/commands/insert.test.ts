@@ -16,13 +16,11 @@ import {
   seq,
 } from './test-support';
 
-const blocks = { kind: 'blocks' } as const;
-
 describe('insertBlock', () => {
   it('T-0138 · R-EDIT-01: inserts a process block after the selected block', () => {
     const content = contentOf([proc('b1'), proc('b2')]);
     const result = runOk(insertBlock, content, {
-      target: { ...blocks, first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'after',
       kind: 'process',
     });
@@ -34,13 +32,13 @@ describe('insertBlock', () => {
   it('T-0139 · R-EDIT-01: inserts before the selection, and after the end of a range', () => {
     const content = contentOf([proc('b1'), proc('b2'), proc('b3')]);
     const before = runOk(insertBlock, content, {
-      target: { ...blocks, first: 'b3', last: 'b2' },
+      to: 'b2',
       side: 'before',
       kind: 'process',
     });
     expect(idsIn(before.content, 'd1')).toEqual(['b1', 'b4', 'b2', 'b3']);
     const after = runOk(insertBlock, content, {
-      target: { ...blocks, first: 'b1', last: 'b2' },
+      to: 'b2',
       side: 'after',
       kind: 'process',
     });
@@ -49,7 +47,7 @@ describe('insertBlock', () => {
 
   it('T-0140: R-BLK-01..06: a new control block has empty text and empty inner blocks', () => {
     const content = contentOf([proc('b1')]);
-    const at = { target: { ...blocks, first: 'b1', last: 'b1' }, side: 'after' } as const;
+    const at = { to: 'b1', side: 'after' } as const;
     const ifResult = runOk(insertBlock, content, { ...at, kind: 'if' });
     expect(blockOf(ifResult.content, 'b2')).toEqual({
       id: 'b2',
@@ -76,7 +74,7 @@ describe('insertBlock', () => {
   it('T-0141 · R-EDIT-01: a control block inserted on an empty block takes its place', () => {
     const content = contentOf([proc('b1'), empty('b2')]);
     const result = runOk(insertBlock, content, {
-      target: { ...blocks, first: 'b2', last: 'b2' },
+      to: 'b2',
       side: 'before',
       kind: 'while',
     });
@@ -87,7 +85,7 @@ describe('insertBlock', () => {
   it('T-0142 · R-EDIT-01: a process block on an empty block changes nothing (the editor opens it)', () => {
     const content = contentOf([empty('b1')]);
     const result = runOk(insertBlock, content, {
-      target: { ...blocks, first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'after',
       kind: 'process',
     });
@@ -97,7 +95,7 @@ describe('insertBlock', () => {
 
   it('T-0143 · UX KP2: with besideEmpty a process block goes next to the empty block', () => {
     const content = contentOf([empty('b1')]);
-    const at = { target: { ...blocks, first: 'b1', last: 'b1' }, kind: 'process' } as const;
+    const at = { to: 'b1', kind: 'process' } as const;
     const after = runOk(insertBlock, content, { ...at, side: 'after', besideEmpty: true });
     expect(idsIn(after.content, 'd1')).toEqual(['b1', 'b2']);
     expect(after.touched).toEqual(['b2']);
@@ -110,7 +108,7 @@ describe('insertBlock', () => {
       ifBlock('b1', branch('r1', [proc('b2')]), branch('r2', [proc('b3')])),
     ]);
     const result = runOk(insertBlock, content, {
-      target: { ...blocks, first: 'b3', last: 'b3' },
+      to: 'b3',
       side: 'after',
       kind: 'process',
     });
@@ -121,8 +119,9 @@ describe('insertBlock', () => {
   it('T-0145 · R-EDIT-01: with nothing selected, inserts at the end of the diagram', () => {
     const content = contentOf([proc('b1')]);
     const result = runOk(insertBlock, content, {
-      target: { kind: 'diagramEnd', diagram: 'd1' },
+      to: 'b1',
       side: 'after',
+      inside: null,
       kind: 'if',
     });
     expect(idsIn(result.content, 'd1')).toEqual(['b1', 'b2']);
@@ -133,30 +132,17 @@ describe('insertBlock', () => {
       seq([proc('b1'), proc('b2'), proc('b3')], [{ id: 'f1', first: 'b1', last: 'b2' }]),
     );
     const after = runOk(insertBlock, content, {
-      target: { ...blocks, first: 'b2', last: 'b2' },
+      to: 'b2',
       side: 'after',
       kind: 'process',
     });
     expect(foldsIn(after.content, 'd1')).toEqual(['f1:b1-b4']);
     const before = runOk(insertBlock, content, {
-      target: { ...blocks, first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'before',
       kind: 'process',
     });
     expect(foldsIn(before.content, 'd1')).toEqual(['f1:b4-b2']);
-  });
-
-  it('T-0147: 01-model 4.3 (UX MD1): a block inserted next to a whole selected fold stays outside', () => {
-    const content = contentOf(
-      seq([proc('b1'), proc('b2'), proc('b3')], [{ id: 'f1', first: 'b1', last: 'b2' }]),
-    );
-    const result = runOk(insertBlock, content, {
-      target: { kind: 'fold', fold: 'f1' },
-      side: 'after',
-      kind: 'process',
-    });
-    expect(idsIn(result.content, 'd1')).toEqual(['b1', 'b2', 'b4', 'b3']);
-    expect(foldsIn(result.content, 'd1')).toEqual(['f1:b1-b2']);
   });
 
   it('T-1500: interaction rules 7: a block dropped at a body end stays outside the folds ending there', () => {
@@ -164,18 +150,18 @@ describe('insertBlock', () => {
       seq([proc('b1'), proc('b2')], [{ id: 'f1', first: 'b1', last: 'b2' }]),
     );
     const atEnd = runOk(insertBlock, content, {
-      target: { ...blocks, first: 'b2', last: 'b2' },
+      to: 'b2',
       side: 'after',
       kind: 'process',
-      outsideFolds: true,
+      inside: null,
     });
     expect(idsIn(atEnd.content, 'd1')).toEqual(['b1', 'b2', 'b3']);
     expect(foldsIn(atEnd.content, 'd1')).toEqual(['f1:b1-b2']);
     const atStart = runOk(insertBlock, content, {
-      target: { ...blocks, first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'before',
       kind: 'if',
-      outsideFolds: true,
+      inside: null,
     });
     expect(idsIn(atStart.content, 'd1')[1]).toBe('b1');
     expect(foldsIn(atStart.content, 'd1')).toEqual(['f1:b1-b2']);
@@ -194,26 +180,26 @@ describe('insertBlock', () => {
       ),
     );
     const afterF2 = runOk(insertBlock, content, {
-      target: { ...blocks, first: 'b3', last: 'b3' },
+      to: 'b3',
       side: 'after',
       kind: 'process',
-      outsideFold: 'f2',
+      inside: 'f1',
     });
     expect(idsIn(afterF2.content, 'd1')).toEqual(['b1', 'b2', 'b3', 'b4']);
     expect(foldsIn(afterF2.content, 'd1')).toEqual(['f1:b1-b4', 'f2:b2-b3', 'f3:b3-b3']);
     const beforeF2 = runOk(insertBlock, content, {
-      target: { ...blocks, first: 'b2', last: 'b2' },
+      to: 'b2',
       side: 'before',
       kind: 'process',
-      outsideFold: 'f2',
+      inside: 'f1',
     });
     expect(idsIn(beforeF2.content, 'd1')).toEqual(['b1', 'b4', 'b2', 'b3']);
     expect(foldsIn(beforeF2.content, 'd1')).toEqual(['f1:b1-b3', 'f2:b2-b3', 'f3:b3-b3']);
     const beforeF1 = runOk(insertBlock, content, {
-      target: { ...blocks, first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'before',
       kind: 'process',
-      outsideFold: 'f1',
+      inside: null,
     });
     expect(idsIn(beforeF1.content, 'd1')).toEqual(['b4', 'b1', 'b2', 'b3']);
     expect(foldsIn(beforeF1.content, 'd1')).toEqual(['f1:b1-b3', 'f2:b2-b3', 'f3:b3-b3']);
@@ -224,7 +210,7 @@ describe('insertBlock', () => {
       seq([proc('b1'), proc('b2')], [{ id: 'f1', first: 'b1', last: 'b2' }]),
     );
     const result = runOk(insertBlock, content, {
-      target: { ...blocks, first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'after',
       kind: 'process',
     });
@@ -236,7 +222,7 @@ describe('insertBlock', () => {
     const content = contentOf([proc('b1')]);
     const ids = createIdGenerator(content, ['b2', 'b3']);
     const result = runOk(insertBlock, content, {
-      target: { ...blocks, first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'after',
       kind: 'process',
       ids,
@@ -244,26 +230,14 @@ describe('insertBlock', () => {
     expect(result.touched).toEqual(['b4']);
   });
 
-  it('T-0150 · R-EDIT-01: refuses a target that is not there or not contiguous', () => {
+  it('T-0150 · R-EDIT-01: refuses a place next to a block that is not there', () => {
     const content = contentOf([
       ifBlock('b1', branch('r1', [proc('b2')]), branch('r2', [proc('b3')])),
     ]);
     expectRefused(
       insertBlock,
       content,
-      { target: { ...blocks, first: 'b9', last: 'b9' }, side: 'after', kind: 'process' },
-      'notFound',
-    );
-    expectRefused(
-      insertBlock,
-      content,
-      { target: { ...blocks, first: 'b2', last: 'b3' }, side: 'after', kind: 'process' },
-      'notContiguous',
-    );
-    expectRefused(
-      insertBlock,
-      content,
-      { target: { kind: 'fold', fold: 'f9' }, side: 'after', kind: 'process' },
+      { to: 'b9', side: 'after', kind: 'process' },
       'notFound',
     );
   });

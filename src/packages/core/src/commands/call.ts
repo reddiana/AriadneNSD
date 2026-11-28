@@ -3,9 +3,9 @@ import { headName, headParams } from '../model/head';
 import type { Call, Content, Diagram, Id } from '../model/types';
 import { done, fail, failWith, idsFor, isReason, resolveTarget, unchanged } from './common';
 import { addDiagram, calls, checkHeadName, filledArgs } from './diagram';
-import { keepingOut, putBlocks } from './insert';
+import { putBlocks } from './insert';
 import { indexContent, mapCalls, replaceBlock } from './tree';
-import type { FailResult, Result, Side, Target, WithIds } from './types';
+import type { FailResult, Place, Result, Target, WithIds } from './types';
 
 /** Arguments of `editCall`. A field left out stays as it is. */
 export type EditCallArgs = {
@@ -66,14 +66,13 @@ export function editCall(content: Content, args: EditCallArgs): Result {
 }
 
 /** Arguments of `insertNamedCall`. */
-export type InsertNamedCallArgs = WithIds & {
-  readonly target: Target;
-  readonly side: Side;
-  /** The name to call, as written. Usually empty: the editor opens the name field at once. */
-  readonly name: string;
-  /** The call block goes outside the fold regions starting or ending there (see `InsertBlockArgs`). */
-  readonly outsideFolds?: boolean;
-};
+export type InsertNamedCallArgs = WithIds &
+  Place & {
+    /** The name to call, as written. Usually empty: the editor opens the name field at once. */
+    readonly name: string;
+    /** As in `InsertBlockArgs`. */
+    readonly besideEmpty?: boolean;
+  };
 
 /**
  * Inserts a call block that calls something by a written name: a library function, or a
@@ -81,9 +80,9 @@ export type InsertNamedCallArgs = WithIds & {
  * `insertBlock`. Touched: the new call block.
  */
 export function insertNamedCall(content: Content, args: InsertNamedCallArgs): Result {
-  const range = resolveTarget(indexContent(content), args.target);
-  if (isReason(range)) {
-    return failWith(range);
+  const entry = indexContent(content).blocks.get(args.to);
+  if (entry === undefined) {
+    return fail('notFound', args.to);
   }
   const ids = idsFor(content, args);
   const block: Call = {
@@ -94,11 +93,7 @@ export function insertNamedCall(content: Content, args: InsertNamedCallArgs): Re
     result: '',
     siteFolds: [],
   };
-  const side = args.target.kind === 'diagramEnd' ? 'after' : args.side;
-  const next = putBlocks(content, keepingOut(range, args), side, {
-    blocks: [block],
-    folds: [],
-  });
+  const next = putBlocks(content, entry, args, { blocks: [block], folds: [] });
   return done(next, [block.id]);
 }
 
@@ -177,14 +172,13 @@ export function setCallTarget(content: Content, args: SetCallTargetArgs): Result
 }
 
 /** Arguments of `insertCall`. */
-export type InsertCallArgs = WithIds & {
-  readonly target: Target;
-  readonly side: Side;
-  /** The Method to call: a diagram of this document with a Method header. */
-  readonly diagram: Id;
-  /** The call block goes outside the fold regions starting or ending there (see `InsertBlockArgs`). */
-  readonly outsideFolds?: boolean;
-};
+export type InsertCallArgs = WithIds &
+  Place & {
+    /** The Method to call: a diagram of this document with a Method header. */
+    readonly diagram: Id;
+    /** As in `InsertBlockArgs`. */
+    readonly besideEmpty?: boolean;
+  };
 
 /**
  * Inserts a call block calling a Method of this document after (or before) the target, or in
@@ -198,31 +192,26 @@ export function insertCall(content: Content, args: InsertCallArgs): Result {
   if ('ok' in method) {
     return method;
   }
-  const range = resolveTarget(index, args.target);
-  if (isReason(range)) {
-    return failWith(range);
+  const entry = index.blocks.get(args.to);
+  if (entry === undefined) {
+    return fail('notFound', args.to);
   }
   const ids = idsFor(content, args);
   const block = newCall(ids.next('block'), method.id, paramsOf(method));
-  const side = args.target.kind === 'diagramEnd' ? 'after' : args.side;
-  const next = putBlocks(content, keepingOut(range, args), side, {
-    blocks: [block],
-    folds: [],
-  });
+  const next = putBlocks(content, entry, args, { blocks: [block], folds: [] });
   return done(next, [block.id]);
 }
 
 /** Arguments of `newMethodAndCall`. */
-export type NewMethodAndCallArgs = WithIds & {
-  readonly target: Target;
-  readonly side: Side;
-  /** The header text of the new Method. Left out, it gets the default name ("Method 1" …). */
-  readonly text?: string;
-  /** The diagram holding the selection, or `null` when nothing is selected (see `newDiagram`). */
-  readonly after?: Id | null;
-  /** The call block goes outside the fold regions starting or ending there (see `InsertBlockArgs`). */
-  readonly outsideFolds?: boolean;
-};
+export type NewMethodAndCallArgs = WithIds &
+  Place & {
+    /** The header text of the new Method. Left out, it gets the default name ("Method 1" …). */
+    readonly text?: string;
+    /** The diagram holding the selection, or `null` when nothing is selected (see `newDiagram`). */
+    readonly after?: Id | null;
+    /** As in `InsertBlockArgs`. */
+    readonly besideEmpty?: boolean;
+  };
 
 /**
  * Makes a new empty Method and inserts a call block calling it, in one undo step ("새 Method를
@@ -232,9 +221,9 @@ export type NewMethodAndCallArgs = WithIds & {
  * new call block.
  */
 export function newMethodAndCall(content: Content, args: NewMethodAndCallArgs): Result {
-  const range = resolveTarget(indexContent(content), args.target);
-  if (isReason(range)) {
-    return failWith(range);
+  const entry = indexContent(content).blocks.get(args.to);
+  if (entry === undefined) {
+    return fail('notFound', args.to);
   }
   const text = args.text ?? null;
   if (text !== null) {
@@ -247,12 +236,8 @@ export function newMethodAndCall(content: Content, args: NewMethodAndCallArgs): 
   const made = addDiagram(content, 'method', text, ids, args.after ?? null);
   const method = made.content.diagrams.find((d) => d.id === made.diagram);
   const block = newCall(ids.next('block'), made.diagram, paramsOf(method));
-  // The new diagram does not hold the target's sequence, so the range still names it.
-  const side = args.target.kind === 'diagramEnd' ? 'after' : args.side;
-  const next = putBlocks(made.content, keepingOut(range, args), side, {
-    blocks: [block],
-    folds: [],
-  });
+  // The new diagram does not hold the sequence of `to`, so its entry still names it.
+  const next = putBlocks(made.content, entry, args, { blocks: [block], folds: [] });
   return done(next, [made.diagram, block.id]);
 }
 

@@ -129,7 +129,7 @@ describe('unwrap', () => {
 
   it('T-0183 · R-EDIT-07: a control block with only empty inside leaves an empty block if nothing else is left', () => {
     const inserted = runOk(insertBlock, contentOf([empty('b1')]), {
-      target: range('b1'),
+      to: 'b1',
       side: 'after',
       kind: 'if',
     });

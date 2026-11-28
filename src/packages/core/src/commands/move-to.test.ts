@@ -63,7 +63,7 @@ describe('moveTo (drag and drop)', () => {
       target: range('b1'),
       to: 'b3',
       side: 'after',
-      outsideFolds: true,
+      inside: null,
     });
     expect(idsIn(toEnd.content, 'd1')).toEqual(['b2', 'b3', 'b1']);
     expect(foldsIn(toEnd.content, 'd1')).toEqual(['f1:b2-b3']);
@@ -85,7 +85,7 @@ describe('moveTo (drag and drop)', () => {
       target: range('b1'),
       to: 'b3',
       side: 'after',
-      outsideFold: 'f2',
+      inside: 'f1',
     });
     expect(idsIn(afterF2.content, 'd1')).toEqual(['b2', 'b3', 'b1']);
     expect(foldsIn(afterF2.content, 'd1')).toEqual(['f1:b2-b1', 'f2:b3-b3']);
@@ -93,7 +93,7 @@ describe('moveTo (drag and drop)', () => {
       target: range('b1'),
       to: 'b3',
       side: 'after',
-      outsideFold: 'f1',
+      inside: null,
     });
     expect(foldsIn(afterF1.content, 'd1')).toEqual(['f1:b2-b3', 'f2:b3-b3']);
   });
@@ -108,16 +108,14 @@ describe('moveTo (drag and drop)', () => {
       [inner, outer],
     ]) {
       const before = contentOf(seq([proc('b1'), proc('b2'), proc('b3')], folds));
-      for (const how of [{ outsideFold: 'f2' }, { inside: 'f1' }]) {
-        const result = runOk(moveTo, before, {
-          target: range('b2', 'b3'),
-          to: 'b1',
-          side: 'before',
-          ...how,
-        });
-        expect(idsIn(result.content, 'd1')).toEqual(['b2', 'b3', 'b1']);
-        expect([...foldsIn(result.content, 'd1')].sort()).toEqual(['f1:b2-b1', 'f2:b1-b1']);
-      }
+      const result = runOk(moveTo, before, {
+        target: range('b2', 'b3'),
+        to: 'b1',
+        side: 'before',
+        inside: 'f1',
+      });
+      expect(idsIn(result.content, 'd1')).toEqual(['b2', 'b3', 'b1']);
+      expect([...foldsIn(result.content, 'd1')].sort()).toEqual(['f1:b2-b1', 'f2:b1-b1']);
     }
   });
 
@@ -136,7 +134,7 @@ describe('moveTo (drag and drop)', () => {
       target: range('b2'),
       to: 'b1',
       side: 'before',
-      outsideFold: 'f2',
+      inside: null,
     });
     expect(idsIn(result.content, 'd1')).toEqual(['b2', 'b1', 'b3']);
     expect(foldsIn(result.content, 'd1')).toEqual(['f1:b1-b1']);

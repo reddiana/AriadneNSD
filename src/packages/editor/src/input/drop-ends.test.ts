@@ -18,6 +18,7 @@ import {
   testEngine,
   whileBlock,
 } from '../engine-test-support';
+import { containerTreeOf } from '../model/container-tree';
 import { indexDoc } from '../model/doc-index';
 import type { DragSource } from './drop';
 import { betweenBand, bodyEndBand, findDrop, foldOutsideGap } from './drop';
@@ -82,7 +83,7 @@ function placesOf(doc: Doc) {
   const { body, head } = d1;
   const bottom = body.y + body.height;
   const drop = (point: { x: number; y: number }, source: DragSource) =>
-    findDrop(result, index, point, source, null);
+    findDrop(result, index, point, source, null, containerTreeOf(doc));
   return { result, index, body, head, bottom, drop };
 }
 
@@ -100,7 +101,7 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
             to: 'x',
             side: 'after',
             blockKind: 'if',
-            outsideFolds: true,
+            inside: null,
           });
           expect(asNew?.mark).toEqual(line);
           expect(asNew?.wraps).toBeNull();
@@ -115,7 +116,7 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
         target: { kind: 'blocks', first: 'p0', last: 'p0' },
         to: 'x',
         side: 'after',
-        outsideFolds: true,
+        inside: null,
       });
     },
   );
@@ -133,7 +134,7 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
           to: 'x',
           side: 'before',
           blockKind: 'process',
-          outsideFolds: true,
+          inside: null,
         });
         expect(asNew?.mark).toEqual(line);
       }
@@ -174,7 +175,7 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
       target: { kind: 'blocks', first: 'p1', last: 'p1' },
       to: 'p0',
       side: 'before',
-      outsideFolds: true,
+      inside: null,
     });
   });
 
@@ -214,8 +215,8 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
         { x: body.x + 10, y: (head?.y ?? 0) + (head?.height ?? 0) - 2 },
         newProcess,
       );
-      expect(atEnd?.action).toMatchObject({ to: 'p2', side: 'after', outsideFolds: true });
-      expect(atStart?.action).toMatchObject({ to: 'p0', side: 'before', outsideFolds: true });
+      expect(atEnd?.action).toMatchObject({ to: 'p2', side: 'after', inside: null });
+      expect(atStart?.action).toMatchObject({ to: 'p0', side: 'before', inside: null });
       const engine = testEngine(content);
       if (atEnd !== null && atStart !== null) {
         runDrop(engine.session, atEnd.action);
@@ -254,7 +255,9 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
         expect(overlaps).toBe(false);
       }
       const last = index.seqs.get(diagram.id)?.seq.blocks.at(-1)?.id;
-      expect(findDrop(result, index, point, newProcess, null)?.action).toMatchObject({ to: last });
+      expect(
+        findDrop(result, index, point, newProcess, null, containerTreeOf(docWith(many)))?.action,
+      ).toMatchObject({ to: last });
     }
   });
 
@@ -267,7 +270,7 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
       to: 'c1',
       side: 'after',
       blockKind: 'process',
-      outsideFolds: true,
+      inside: null,
     });
   });
 });
@@ -292,7 +295,7 @@ describe('dropping on an opened call block (interaction rules 7, M87 F3)', () =>
       throw new Error('no opened call');
     }
     const drop = (point: { x: number; y: number }, source: DragSource) =>
-      findDrop(result, index, point, source, null);
+      findDrop(result, index, point, source, null, containerTreeOf(doc));
     return { doc, box, shown, band, drop };
   }
 

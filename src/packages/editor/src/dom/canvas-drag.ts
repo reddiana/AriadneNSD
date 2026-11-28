@@ -206,6 +206,7 @@ export class CanvasDrag {
           this.host.toDrawing(clientX, clientY),
           drag.source,
           state.selection,
+          session.tree(),
         )
       : null;
     canvas.classList.toggle('ans-cannot-drop', drag.drop === null);

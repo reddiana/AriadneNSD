@@ -11,9 +11,10 @@ import {
 } from '@ariadne-nsd/core';
 
 import type { DragSource, DropAction } from '../input/drop';
+import type { DocIndex } from '../model/doc-index';
 import { indexDoc, placeOf } from '../model/doc-index';
 import type { After, EditorSession } from '../session/session';
-import { selectBlock, selectFold, selectRange } from '../state/selection';
+import { foldBlocks, selectBlock, selectFold, selectRange } from '../state/selection';
 import { emptyOfNewBranch } from './command-helpers';
 
 /** The dropped or new blocks become the selection; a new block opens its text field. */
@@ -49,10 +50,28 @@ function afterFoldDrop(fold: Id) {
 
 /** What a source does when it lands on block `to` (`side` of it). */
 function land(content: Content, source: DragSource, to: Id, ids: IdGenerator): Result {
-  const target = { kind: 'blocks', first: to, last: to } as const;
   return source.kind === 'new'
-    ? insertBlock(content, { target, side: 'after', kind: source.blockKind, ids })
+    ? insertBlock(content, { to, side: 'after', kind: source.blockKind, ids })
     : moveTo(content, { target: source.target, to, side: 'after', ids });
+}
+
+/**
+ * Whether a move drops blocks right where they are: next to the block just before or after them.
+ * Nothing changes then, whatever regions the place names (interaction rules 7).
+ */
+function isDroppedBack(index: DocIndex, action: Extract<DropAction, { kind: 'move' }>): boolean {
+  const { target } = action;
+  const ids = target.kind === 'fold' ? foldBlocks(index, target.fold) : [target.first, target.last];
+  const ends = ids.flatMap((id) => index.blocks.get(id) ?? []);
+  const to = index.blocks.get(action.to);
+  const [first] = ends;
+  if (to === undefined || first === undefined || to.owner !== first.owner) {
+    return false;
+  }
+  const at = ends.map((place) => place.index);
+  return action.side === 'before'
+    ? to.index === Math.max(...at) + 1
+    : to.index === Math.min(...at) - 1;
 }
 
 /**
@@ -86,9 +105,9 @@ function intoNewBranch(
   const { source } = action;
   // A process block is the empty block of the new branch.
   const filled: Result =
-    source.kind === 'new' && source.blockKind === 'process' && empty.kind === 'blocks'
-      ? { ok: true, content: made.content, touched: [empty.first] }
-      : land(made.content, source, empty.kind === 'blocks' ? empty.first : '', ids);
+    source.kind === 'new' && source.blockKind === 'process'
+      ? { ok: true, content: made.content, touched: [empty] }
+      : land(made.content, source, empty, ids);
   const isApplied = session.commit(
     filled,
     source.kind === 'blocks' && source.target.kind === 'fold'
@@ -122,12 +141,11 @@ function runAction(session: EditorSession, action: DropAction, content: Content)
     case 'insert':
       return session.commit(
         insertBlock(content, {
-          target: { kind: 'blocks', first: action.to, last: action.to },
+          to: action.to,
           side: action.side,
+          ...(action.inside === undefined ? {} : { inside: action.inside }),
           kind: action.blockKind,
           ids: session.ids(),
-          outsideFolds: action.outsideFolds === true,
-          ...(action.outsideFold === undefined ? {} : { outsideFold: action.outsideFold }),
         }),
         afterDrop(true),
       );
@@ -142,9 +160,10 @@ function runAction(session: EditorSession, action: DropAction, content: Content)
           target: action.target,
           to: action.to,
           side: action.side,
+          ...(action.inside === undefined || isDroppedBack(session.index(), action)
+            ? {}
+            : { inside: action.inside }),
           ids: session.ids(),
-          outsideFolds: action.outsideFolds === true,
-          ...(action.outsideFold === undefined ? {} : { outsideFold: action.outsideFold }),
         }),
         // A dragged fold region stays selected as a region (M87 F2).
         action.target.kind === 'fold' ? afterFoldDrop(action.target.fold) : afterDrop(false),

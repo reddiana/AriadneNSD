@@ -15,10 +15,10 @@ import type {
 import { done, fail, failWith, idsFor, isReason, resolveTarget } from './common';
 import { insertDiagramAt } from './diagram';
 import { deleteBlocks } from './delete';
-import { keepingOut, putBlocks } from './insert';
+import { putBlocks } from './insert';
 import { foldRange, sliceSeq } from './seq-edit';
 import { indexContent } from './tree';
-import type { Clip, FailResult, OkResult, Result, Side, Target, WithIds } from './types';
+import type { Clip, FailResult, OkResult, Place, Result, Target, WithIds } from './types';
 
 /** Arguments of `copy` and `cut`. */
 export type CopyArgs = WithIds & {
@@ -37,9 +37,6 @@ export type CutResult = (OkResult & { readonly clip: Clip }) | FailResult;
  * on the clipboard (03-editor 3.3).
  */
 export function copy(content: Content, args: CopyArgs): CopyResult {
-  if (args.target.kind === 'diagramEnd') {
-    return fail('wrongKind');
-  }
   const range = resolveTarget(indexContent(content), args.target);
   if (isReason(range)) {
     return failWith(range);
@@ -58,22 +55,21 @@ export function cut(content: Content, args: CopyArgs): CutResult {
 }
 
 /** Arguments of `paste`. */
-export type PasteArgs = WithIds & {
-  readonly target: Target;
-  readonly side: Side;
-  readonly clip: Clip;
+export type PasteArgs = WithIds &
+  Place & {
+    readonly clip: Clip;
+    /** As in `InsertBlockArgs`. */
+    readonly besideEmpty?: boolean;
   /**
    * The names of the Methods the copied call blocks called, by Method id, as the clip remembers
    * them (03-editor 3.3). With them a call block calls the Method of that name here, or loses
    * its target keeping the name; without them it calls the Method with the same id.
    */
   readonly names?: ReadonlyMap<Id, string>;
-  /** The blocks go outside the fold regions starting or ending there (see `InsertBlockArgs`). */
-  readonly outsideFolds?: boolean;
-};
+  };
 
 /**
- * Pastes copied blocks after (or before) the target, or in place of an empty block
+ * Pastes copied blocks at a place, or in place of the empty block there
  * (R-EDIT-10, interaction rules "붙여넣기"). Every pasted node gets a new id, and fold regions in
  * the clip are mapped to the new ids (01-model 1.7). A call block whose Method is not in this
  * document loses its target, keeping the name it showed (`names`). Touched: the pasted blocks.
@@ -82,15 +78,13 @@ export function paste(content: Content, args: PasteArgs): Result {
   if (args.clip.blocks.length === 0) {
     return fail('emptyClip');
   }
-  const index = indexContent(content);
-  const range = resolveTarget(index, args.target);
-  if (isReason(range)) {
-    return failWith(range);
+  const entry = indexContent(content).blocks.get(args.to);
+  if (entry === undefined) {
+    return fail('notFound', args.to);
   }
   const methods = methodsOf(content, args.names);
   const fresh = renewSeq(args.clip, idsFor(content, args), methods);
-  const side = args.target.kind === 'diagramEnd' ? 'after' : args.side;
-  const next = putBlocks(content, keepingOut(range, args), side, fresh);
+  const next = putBlocks(content, entry, args, fresh);
   return done(
     next,
     fresh.blocks.map((block) => block.id),

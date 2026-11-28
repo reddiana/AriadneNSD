@@ -11,6 +11,7 @@ superseded-by:
 # ADR-0054: 명령의 대상과 삽입 위치는 editor의 컨테이너 트리에서 한 번에 정한다
 
 > [!NOTE] 이후 변경
+> - 2026-11-28: 대상 해석(`model/tree-targets`)과 삽입 위치(`model/tree-place`의 `spotOf` · `placeBeside`)를 구현했다. core의 삽입 · 붙여넣기 · `moveTo`는 위치 `{ to, side, inside }` 하나를 받는다. `inside`를 생략하면 `to`와 같은 컨테이너다(블록 곁의 위치를 core가 다시 계산하지 않게 한 기본값). `Range.join` · `keepOut`, `outsideFolds` · `outsideFold`, `Target`의 `diagramEnd`, core `move`는 없다. 드롭의 결과(`DropAction`)도 같은 위치를 담는다. 남은 것은 드롭의 구역 판정과 명령의 표다. "지금의 동작은 바꾸지 않는다" 뒤에 남겨 둔 U10은 드롭처럼 정했고 U11은 그대로다 → [[ux-decisions#TG1. 겹친 접기 영역의 곁은 키와 드롭이 같다|TG1]], [[ux-decisions#TG2. 이름 띠를 끈 영역의 끝에서 삽입과 이동은 지금대로|TG2]], [[2026-11-29-03-stage1-bundles-1-4-5]]
 > - 2026-11-28: 이전의 앞 세 단계(core의 위치, 컨테이너 트리와 보이는 나무, 위 · 아래 이동)를 구현했다. 컨테이너 트리는 `model/container-tree`, 이동의 한 걸음은 `model/tree-place`에 있고, core `move`는 좌우 이동만 한다. core의 위치는 `moveTo`의 `inside`이고, 삽입 명령과 드롭은 아직 `outsideFolds` · `outsideFold`를 쓴다(삽입 · 드롭을 옮길 때 제거). 선택의 사슬, 삽입 위치, 드롭, 명령의 표는 남았다 → [[container-tree-spike#6. 단계와 순서]], [[2026-11-29-01-stage1-bundles-1-3]]
 
 ## 배경

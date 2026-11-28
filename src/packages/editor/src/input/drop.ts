@@ -2,19 +2,20 @@
 import type {
   Box,
   DiagramLayout,
-  FoldMark,
   Id,
   LayoutResult,
   NewBlockKind,
-  Seq,
+  Place,
   Side,
   Target,
   WrapKind,
 } from '@ariadne-nsd/core';
-import { foldRange, geometry } from '@ariadne-nsd/core';
+import { geometry } from '@ariadne-nsd/core';
 
+import type { ContainerTree } from '../model/container-tree';
 import type { DocIndex } from '../model/doc-index';
 import { ancestorsOf, branchTarget, isEmptyBlock } from '../model/doc-index';
+import { placeBeside } from '../model/tree-place';
 import type { Selection } from '../state/selection';
 import { selectedBlocks, targetOf } from '../state/selection';
 import type { Hit, Point } from './hit-test';
@@ -53,30 +54,12 @@ export type DragSource =
 
 /** What a drop does. Each is one command, so one undo step. */
 export type DropAction =
-  /**
-   * Insert a new block next to `to`; on an empty block it takes its place. `outsideFolds`: at
-   * the very start or end of a diagram body, it does not join a fold region ending there.
-   * `outsideFold`: next to that fold region, outside it (and the regions inside it).
-   */
-  | {
-      readonly kind: 'insert';
-      readonly to: Id;
-      readonly side: Side;
-      readonly blockKind: NewBlockKind;
-      readonly outsideFolds?: boolean;
-      readonly outsideFold?: Id;
-    }
+  /** Insert a new block at a place (core `Place`); on an empty block it takes its place. */
+  | ({ readonly kind: 'insert'; readonly blockKind: NewBlockKind } & Place)
   /** Wrap blocks in a new control block. */
   | { readonly kind: 'wrap'; readonly target: Target; readonly blockKind: WrapKind }
   /** Move the dragged blocks next to `to`; on an empty block they take its place. */
-  | {
-      readonly kind: 'move';
-      readonly target: Target;
-      readonly to: Id;
-      readonly side: Side;
-      readonly outsideFolds?: boolean;
-      readonly outsideFold?: Id;
-    }
+  | ({ readonly kind: 'move'; readonly target: Target } & Place)
   /**
    * Make a branch beside `branch` (an If becomes a Case) and put the new or dragged blocks in it
    * (UX BL5), as an insert or a paste on its label does.
@@ -113,6 +96,7 @@ export function findDrop(
   point: Point,
   source: DragSource,
   selection: Selection | null,
+  tree: ContainerTree,
 ): Drop | null {
   const hit = hitTest(layout, index, point);
   const atEnd = bodyEndOf(layout, hit, point);
@@ -126,7 +110,7 @@ export function findDrop(
   }
   const atFold = foldEdgeOf(layout, index, hit, point);
   if (atFold !== null) {
-    return dropAtFoldEdge(index, atFold, source);
+    return dropAtFoldEdge(tree, index, atFold, source);
   }
   const atCall = openedCallOf(layout, index, point);
   if (atCall !== null) {
@@ -297,8 +281,8 @@ function dropAtBodyEnd(
   return {
     action:
       source.kind === 'new'
-        ? { kind: 'insert', to: block.id, side, blockKind: source.blockKind, outsideFolds: true }
-        : { kind: 'move', target: source.target, to: block.id, side, outsideFolds: true },
+        ? { kind: 'insert', to: block.id, side, inside: null, blockKind: source.blockKind }
+        : { kind: 'move', target: source.target, to: block.id, side, inside: null },
     mark: {
       kind: 'line',
       x: body.x,
@@ -436,30 +420,33 @@ function foldEdgeOf(
 }
 
 /**
- * A drop before or after a fold region, outside it: next to its first or last block, without
- * joining it or the regions inside it; regions around it still take the blocks in. The line is
- * drawn just outside its border (M86 N2). Dragged blocks at that edge (or holding it) stay put.
+ * A drop before or after a fold region, outside it: the place beside it, as the keys name it
+ * (UX DF1). The line is drawn just outside its border (M86 N2). Dragged blocks at that edge (or
+ * holding it) stay put.
  */
-function dropAtFoldEdge(index: DocIndex, edge: FoldEdge, source: DragSource): Drop | null {
-  const owner = index.folds.get(edge.fold);
-  const seq = owner === undefined ? undefined : index.seqs.get(owner)?.seq;
-  const mark = seq?.folds.find((fold) => fold.id === edge.fold);
-  if (seq === undefined || mark === undefined) {
+function dropAtFoldEdge(
+  tree: ContainerTree,
+  index: DocIndex,
+  edge: FoldEdge,
+  source: DragSource,
+): Drop | null {
+  const { side, box, fold } = edge;
+  const beside = placeBeside(tree, { kind: 'fold', fold }, side);
+  if (beside === null) {
     return null;
   }
-  const { side, box, fold } = edge;
-  const to = side === 'before' ? mark.first : mark.last;
+  const { to, inside } = beside;
   if (source.kind === 'blocks' && ancestorsOf(index, to).some((a) => source.blocks.includes(a))) {
     return null;
   }
   if (edge.isInside === true) {
-    return dropAtInsideEnd(seq, mark, box, source);
+    return dropAtInsideEnd(to, fold, box, source);
   }
   return {
     action:
       source.kind === 'new'
-        ? { kind: 'insert', to, side, blockKind: source.blockKind, outsideFold: fold }
-        : { kind: 'move', target: source.target, to, side, outsideFold: fold },
+        ? { kind: 'insert', to, side, inside, blockKind: source.blockKind }
+        : { kind: 'move', target: source.target, to, side, inside },
     mark: {
       kind: 'line',
       x: box.x,
@@ -471,19 +458,17 @@ function dropAtFoldEdge(index: DocIndex, edge: FoldEdge, source: DragSource): Dr
 }
 
 /**
- * A drop at the inside end of an open fold region (M86 N3): after its last block, joining it and
- * the regions around it but not the regions inside it ending there, never wrapping. The line is
- * drawn inside its border, as after its last block (M86 N2).
+ * A drop at the inside end of an open fold region (M86 N3): after its last block, inside it, so
+ * not in the regions inside it that end there, never wrapping. The line is drawn inside its
+ * border, as after its last block (M86 N2).
  */
-function dropAtInsideEnd(seq: Seq, fold: FoldMark, box: Box, source: DragSource): Drop {
-  const to = fold.last;
-  const within = innerFoldAtEnd(seq, fold);
-  const keepOut = within === null ? {} : { outsideFold: within };
+function dropAtInsideEnd(to: Id, fold: Id, box: Box, source: DragSource): Drop {
+  const place = { to, side: 'after', inside: fold } as const;
   return {
     action:
       source.kind === 'new'
-        ? { kind: 'insert', to, side: 'after', blockKind: source.blockKind, ...keepOut }
-        : { kind: 'move', target: source.target, to, side: 'after', ...keepOut },
+        ? { kind: 'insert', ...place, blockKind: source.blockKind }
+        : { kind: 'move', target: source.target, ...place },
     mark: {
       kind: 'line',
       x: box.x + foldEdge,
@@ -492,27 +477,6 @@ function dropAtInsideEnd(seq: Seq, fold: FoldMark, box: Box, source: DragSource)
     },
     wraps: null,
   };
-}
-
-/** The outermost fold region inside `fold` (not `fold` itself) that ends where it ends. */
-function innerFoldAtEnd(seq: Seq, fold: FoldMark): Id | null {
-  const range = foldRange(seq, fold);
-  if (range === null) {
-    return null;
-  }
-  let outer: { readonly id: Id; readonly first: number } | null = null;
-  for (const other of seq.folds) {
-    const r = other.id === fold.id ? null : foldRange(seq, other);
-    if (
-      r !== null &&
-      r[1] === range[1] &&
-      r[0] >= range[0] &&
-      (outer === null || r[0] < outer.first)
-    ) {
-      outer = { id: other.id, first: r[0] };
-    }
-  }
-  return outer?.id ?? null;
 }
 
 /** An opened (peeked) call block of the model: its whole box and its band. */

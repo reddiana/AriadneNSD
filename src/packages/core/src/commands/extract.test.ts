@@ -157,12 +157,6 @@ describe('extractMethod', () => {
     const content = contentOf([
       ifBlock('b1', branch('r1', [proc('b2')]), branch('r2', [proc('b3')])),
     ]);
-    expectRefused(
-      extractMethod,
-      content,
-      { target: { kind: 'diagramEnd', diagram: 'd1' } },
-      'wrongKind',
-    );
     expectRefused(extractMethod, content, { target: blocks('b2', 'b3') }, 'notContiguous');
     expectRefused(extractMethod, content, { target: blocks('b9') }, 'notFound');
   });

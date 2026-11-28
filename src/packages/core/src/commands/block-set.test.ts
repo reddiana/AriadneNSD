@@ -44,7 +44,7 @@ describe('inserting and wrapping', () => {
 
   it('T-1526 · R-BLK-15 (UX EL1): a new endless loop has no text and one empty block in its body', () => {
     const result = runOk(insertBlock, content, {
-      target: { kind: 'blocks', first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'after',
       kind: 'endless',
     });
@@ -55,14 +55,14 @@ describe('inserting and wrapping', () => {
 
   it('T-1527 · R-BLK-12 (UX XB1): a new exit block has empty text and takes the place of an empty block', () => {
     const result = runOk(insertBlock, content, {
-      target: { kind: 'blocks', first: 'b2', last: 'b2' },
+      to: 'b2',
       side: 'before',
       kind: 'exit',
     });
     expect(blockOf(result.content, 'b3')).toEqual({ id: 'b3', kind: 'exit', text: '' });
     expect(result.touched).toEqual(['b3']);
     const onEmpty = runOk(insertBlock, contentOf([empty('b1')]), {
-      target: { kind: 'blocks', first: 'b1', last: 'b1' },
+      to: 'b1',
       side: 'after',
       kind: 'exit',
     });
@@ -71,7 +71,7 @@ describe('inserting and wrapping', () => {
 
   it('T-1528 · R-BLK-13 (UX PB1): a new parallel block has empty text and two empty branches', () => {
     const result = runOk(insertBlock, content, {
-      target: { kind: 'blocks', first: 'b2', last: 'b2' },
+      to: 'b2',
       side: 'after',
       kind: 'parallel',
     });
@@ -172,7 +172,7 @@ describe('texts and copies', () => {
       throw new Error(clip.reason.code);
     }
     const result = runOk(paste, content, {
-      target: { kind: 'blocks', first: 'b3', last: 'b3' },
+      to: 'b3',
       side: 'after',
       clip: clip.clip,
     });

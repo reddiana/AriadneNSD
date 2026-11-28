@@ -40,7 +40,14 @@ function dropAt(
   kind: NewBlockKind = 'process',
 ): boolean {
   const drawn = layout(engine.session.state.doc);
-  const drop = findDrop(drawn, engine.session.index(), at(drawn), newBlock(kind), null);
+  const drop = findDrop(
+    drawn,
+    engine.session.index(),
+    at(drawn),
+    newBlock(kind),
+    null,
+    engine.session.tree(),
+  );
   if (drop === null) {
     return false;
   }

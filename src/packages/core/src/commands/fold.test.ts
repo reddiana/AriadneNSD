@@ -63,12 +63,6 @@ describe('makeFold (R-EDIT-14)', () => {
   });
 
   it('T-1072: fold: only a range of blocks becomes a region', () => {
-    expectRefused(
-      makeFold,
-      content,
-      { target: { kind: 'diagramEnd', diagram: 'd1' } },
-      'wrongKind',
-    );
     expectRefused(makeFold, content, { target: blocks({ first: 'b1', last: 'x' }) }, 'notFound');
   });
 });

@@ -2,11 +2,12 @@
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import { branchTarget, indexDoc, isOpenable } from '../model/doc-index';
+import { spotOf } from '../model/tree-place';
 import { chainOf, unwrapBlockOf } from '../model/tree-targets';
 import type { Selection } from '../state/selection';
 import { foldPath, selectedBlocks, targetOf } from '../state/selection';
 import { spec } from './spec';
-import type { Block, BlockKind, Id, NewBlockKind, Side, Target, View } from '@ariadne-nsd/core';
+import type { Block, BlockKind, Id, NewBlockKind, Side, View } from '@ariadne-nsd/core';
 import {
   foldedAfterInline,
   hasOwnSite,
@@ -24,7 +25,6 @@ import {
   kindNames,
   selectTouched,
   currentDiagram,
-  headStart,
   emptyOfNewBranch,
 } from './command-helpers';
 
@@ -36,55 +36,45 @@ export function insertWrapCommands(ctx: CommandContext) {
 
   const runInsert = (kind: NewBlockKind, side: Side): void => {
     const state = session.state;
-    const selection = state.selection;
-    if (selection?.kind === 'branchLabel') {
-      // A new branch beside the label. A process block is its empty block; any other block
-      // takes that block's place (UX BL3).
-      runInsertBranch(
-        selection.branch,
-        side,
-        kind === 'process'
-          ? undefined
-          : (made, branch, ids) => {
-              const target = emptyOfNewBranch(made, branch);
-              return insertBlock(made, { target, side: 'after', kind, ids });
-            },
-      );
-      return;
-    }
-    if (selection?.kind === 'missingDefault') {
-      intoMissingDefault(
-        selection.block,
-        (made, empty, ids) =>
-          insertBlock(made, {
-            target: { kind: 'blocks', first: empty, last: empty },
-            side,
-            kind,
-            ids,
-          }),
-        afterInsert,
-      );
-      return;
-    }
-    if (selection?.kind === 'head') {
-      const start = headStart(index(), selection.diagram);
-      if (start !== null) {
-        session.commit(insertBlock(content(), { ...start, kind, ids: session.ids() }), afterInsert);
+    const current = state.selection === null ? currentDiagram(index(), state) : null;
+    const spot = spotOf(session.tree(), state.selection, side, current);
+    switch (spot.kind) {
+      case 'newBranch':
+        // A process block is the empty block of the new branch. Any other block takes that
+        // block's place (UX BL3).
+        runInsertBranch(
+          spot.branch,
+          side,
+          kind === 'process'
+            ? undefined
+            : (made, branch, ids) =>
+                insertBlock(made, {
+                  to: emptyOfNewBranch(made, branch),
+                  side: 'after',
+                  kind,
+                  ids,
+                }),
+        );
+        return;
+      case 'defaultCell':
+        intoMissingDefault(
+          spot.block,
+          (made, empty, ids) => insertBlock(made, { to: empty, side, kind, ids }),
+          afterInsert,
+        );
+        return;
+      case 'nowhere':
+        session.notify('reason.nothingSelected', 'warn');
+        return;
+      case 'place': {
+        // o / O put a new block even next to an empty one (UX KP2); a control block fills it.
+        const besideEmpty = spot.place.besideEmpty || (spot.isBeside && kind === 'process');
+        session.commit(
+          insertBlock(content(), { ...spot.place, besideEmpty, kind, ids: session.ids() }),
+          afterInsert,
+        );
       }
-      return;
     }
-    const diagram = currentDiagram(index(), state);
-    const target: Target | null =
-      targetOf(selection) ?? (diagram === null ? null : { kind: 'diagramEnd', diagram });
-    if (target === null) {
-      session.notify('reason.nothingSelected', 'warn');
-      return;
-    }
-    // o / O put a new block even next to an empty one (UX KP2); a control block fills it.
-    session.commit(
-      insertBlock(content(), { target, side, kind, ids: session.ids(), besideEmpty: true }),
-      afterInsert,
-    );
   };
 
   const insertSpecs = blockKinds.flatMap((kind, order) => [

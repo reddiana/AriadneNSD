@@ -124,6 +124,7 @@ export type {
   NewBlockKind,
   Note,
   OkResult,
+  Place,
   Reason,
   ReasonCode,
   Result,

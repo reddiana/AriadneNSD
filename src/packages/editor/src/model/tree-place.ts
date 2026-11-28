@@ -1,17 +1,118 @@
 // Places in the container tree (ADR-0054). A place is "between two items of a container"; said to
-// core it is a block, a side, and the innermost fold region that takes the blocks in (`inside`).
-// Here: the one step of the move command up and down, run with core `moveTo`.
-import type { Id, Side, Target } from '@ariadne-nsd/core';
+// core it is a block, a side, and the innermost fold region that takes the blocks in (`inside`,
+// core `Place`). Here: where inserted and pasted blocks go (interaction rules "삽입 위치", C2),
+// and the one step of the move command up and down. The keys and a drop name places this way.
+import type { Id, Place as CorePlace, Side, Target } from '@ariadne-nsd/core';
 
+import type { Selection } from '../state/selection';
+import { targetOf } from '../state/selection';
 import type { ContainerNode, ContainerTree } from './container-tree';
 import { ownerOf, regionsOn, shownParent } from './container-tree';
 
-/** A place as core takes it: next to block `to`, held by fold region `inside` (and those around it). */
-export type Place = { readonly to: Id; readonly side: Side; readonly inside: Id | null };
+/** A place with its fold region always said. */
+export type Place = CorePlace & { readonly inside: Id | null };
+
+/**
+ * A place to put new or pasted blocks. `besideEmpty`: an empty block at `to` stays (it is the
+ * edge of more than one selected block; only a lone empty block gives up its place).
+ */
+export type Insertion = Place & { readonly besideEmpty: boolean };
 
 /** The fold region a container stands for in core, `null` for a sequence's owner. */
 function regionOf(container: ContainerNode | null): Id | null {
   return container?.kind === 'fold' ? container.ref : null;
+}
+
+/**
+ * Beside a block range or a fold region, in the container holding it (T1): beside a block that is
+ * the container the block lies in, drawn or not (UX MD1); beside a region it is the container
+ * around the region, so a region around it that ends at the same edge takes the blocks in
+ * (UX DF1).
+ */
+export function placeBeside(tree: ContainerTree, target: Target, side: Side): Insertion | null {
+  const first = tree.nodes.get(target.kind === 'fold' ? target.fold : target.first);
+  const last = tree.nodes.get(target.kind === 'fold' ? target.fold : target.last);
+  const blocks = first === undefined ? undefined : ownerOf(first)?.seq?.blocks;
+  if (first === undefined || last === undefined || blocks === undefined) {
+    return null;
+  }
+  const lo = Math.min(first.lo, last.lo);
+  const hi = Math.max(first.hi, last.hi);
+  const edge = blocks[side === 'after' ? hi : lo];
+  // The node at that edge: the region itself, or the first or last block of the range.
+  const near = first.lo <= last.lo === (side === 'before') ? first : last;
+  return edge === undefined
+    ? null
+    : { to: edge.id, side, inside: regionOf(near.parent), besideEmpty: lo !== hi };
+}
+
+/** The very start of a diagram body, in no fold region (UX HD1): an empty first block goes. */
+export function placeAtStart(tree: ContainerTree, diagram: Id): Insertion | null {
+  const first = tree.nodes.get(diagram)?.seq?.blocks[0];
+  if (first === undefined) {
+    return null;
+  }
+  const isEmpty = first.kind === 'process' && first.text === '';
+  return { to: first.id, side: isEmpty ? 'after' : 'before', inside: null, besideEmpty: false };
+}
+
+/** The very end of a diagram body, in no fold region (UX PS1). */
+export function placeAtEnd(tree: ContainerTree, diagram: Id): Insertion | null {
+  const last = tree.nodes.get(diagram)?.seq?.blocks.at(-1);
+  return last === undefined
+    ? null
+    : { to: last.id, side: 'after', inside: null, besideEmpty: false };
+}
+
+/** Where inserting or pasting on a selection puts the blocks: one row of the table each. */
+export type Spot =
+  | {
+      readonly kind: 'place';
+      readonly place: Insertion;
+      /**
+       * Next to what is selected, or at the end: a new process block goes beside an empty block
+       * there instead of writing in it (UX KP2). Not so below a header, whose body it fills.
+       */
+      readonly isBeside: boolean;
+    }
+  /** A new branch beside the selected label takes the blocks (UX BL2, BL3). */
+  | { readonly kind: 'newBranch'; readonly branch: Id }
+  /** The default branch the empty default cell stands for is made, and takes them (UX CD1). */
+  | { readonly kind: 'defaultCell'; readonly block: Id }
+  /** There is no place: above a header, or nothing to put them next to. */
+  | { readonly kind: 'nowhere'; readonly reason: 'aboveHead' | 'nothing' };
+
+/**
+ * The table of places to insert at (interaction rules "삽입 위치"): the selected element and the
+ * side give the place. With nothing selected it is the end of `current`, the diagram used last.
+ * Blocks shown inside an opened call block cannot be edited (C5).
+ */
+export function spotOf(
+  tree: ContainerTree,
+  selection: Selection | null,
+  side: Side,
+  current: Id | null,
+): Spot {
+  const at = (place: Insertion | null, isBeside: boolean): Spot =>
+    place === null ? { kind: 'nowhere', reason: 'nothing' } : { kind: 'place', place, isBeside };
+  switch (selection?.kind) {
+    case undefined:
+      return at(current === null ? null : placeAtEnd(tree, current), true);
+    case 'branchLabel':
+      return { kind: 'newBranch', branch: selection.branch };
+    case 'missingDefault':
+      return { kind: 'defaultCell', block: selection.block };
+    case 'head':
+      return side === 'before'
+        ? { kind: 'nowhere', reason: 'aboveHead' }
+        : at(placeAtStart(tree, selection.diagram), false);
+    case 'blocks':
+    case 'fold':
+    case 'peek': {
+      const target = targetOf(selection);
+      return at(target === null ? null : placeBeside(tree, target, side), true);
+    }
+  }
 }
 
 /** One step of the move command: where the target goes, or why it cannot move. */
@@ -29,9 +130,6 @@ export type MoveStep =
  * which follows from naming the drawn container as `inside`.
  */
 export function moveStep(tree: ContainerTree, target: Target, direction: 'up' | 'down'): MoveStep {
-  if (target.kind === 'diagramEnd') {
-    return { reason: 'notFound' };
-  }
   const a = tree.nodes.get(target.kind === 'fold' ? target.fold : target.first);
   const b = tree.nodes.get(target.kind === 'fold' ? target.fold : target.last);
   const owner = a === undefined ? null : ownerOf(a);
