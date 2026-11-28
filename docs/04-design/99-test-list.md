@@ -17,7 +17,7 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 373 | - | 425 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 376 | - | 428 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 226 | - | 262 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 68 | - | 137 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
@@ -25,7 +25,7 @@ status: 생성됨
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 29 | - | 29 |
-| 합계 | 87 | 288 | 1145 | 5 | 1525 |
+| 합계 | 87 | 288 | 1148 | 5 | 1528 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 27개, 테스트 425개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 27개, 테스트 428개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -420,7 +420,7 @@ extractMethod(새 Method로 빼기). Vitest · 테스트 13개.
 
 ### [단위] `packages/core/src/commands/move-to.test.ts`
 
-moveTo(드래그 앤 드롭). Vitest · 테스트 7개.
+moveTo(드래그 앤 드롭). Vitest · 테스트 10개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -430,6 +430,9 @@ moveTo(드래그 앤 드롭). Vitest · 테스트 7개.
 | T-0154 | 제자리에 드롭한 블록은 아무것도 바꾸지 않는다 | [[01-requirements#^r-edit\|R-EDIT-09]] |
 | T-1501 | 조작 규칙 7: 본문 끝에 드롭한 블록들은 거기서 끝나는 접기 영역 밖에 놓인다 | - |
 | T-1584 | 조작 규칙 7: 접기 영역의 가장자리에 드롭한 블록들은 그 밖에, 둘러싼 접기 영역들 안에 남는다 | - |
+| T-1900 | ADR-0054: blocks moved within a sequence keep the fold regions the result keeps apart | - |
+| T-1901 | ADR-0054: of two regions the result makes equal, one goes; a region that did not take the blocks in is not stretched | - |
+| T-1902 | ADR-0054: with the place as one value, blocks next to where they are can leave or enter a region, and an empty block can stay | - |
 | T-0155 | 블록을 자기 안에 드롭하기는 거절한다 | [[01-requirements#^r-edit\|R-EDIT-09]] |
 
 ^t-packages-core-src-commands-move-to-test-ts

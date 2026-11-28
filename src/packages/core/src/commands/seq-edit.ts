@@ -124,6 +124,67 @@ export function insertAt(
   return cleanFolds({ blocks, folds: [...folds, ...insert.folds] });
 }
 
+/** Where `moveWithin` puts the blocks: next to the block at index `at`, outside the moved ones. */
+export type WithinPlace = {
+  readonly at: number;
+  readonly side: 'after' | 'before';
+  /** The block at `at` is empty and the moved blocks take its place. */
+  readonly replaces: boolean;
+  /** The fold regions that do not take the blocks in at their edge. */
+  readonly barred: ReadonlySet<Id>;
+};
+
+/**
+ * Moves the blocks `lo..hi` elsewhere in their sequence. Computed in one step from the regions
+ * as they are: taking the blocks out first could leave two regions with the same range, and one
+ * of them would be lost although the result keeps them apart (invariant 5).
+ * As in taking out and putting back (rule F): a region inside the range goes along. Any other
+ * keeps its remaining blocks, and holds the moved ones when they go between those, when it held
+ * the empty block they replace, or when they go at its edge and it is not barred.
+ */
+export function moveWithin(seq: Seq, lo: number, hi: number, place: WithinPlace): Seq {
+  const isMoved = (index: number): boolean => lo <= index && index <= hi;
+  const all = seq.blocks.map((_, index) => index);
+  const moved = all.filter(isMoved);
+  const rest = all.filter((index) => !isMoved(index));
+  const found = rest.indexOf(place.at);
+  const to = place.side === 'after' && !place.replaces ? found + 1 : found;
+  // Old indices in their new order.
+  const order = [...rest.slice(0, to), ...moved, ...rest.slice(place.replaces ? to + 1 : to)];
+  const blocks = order.flatMap((old) => seq.blocks.slice(old, old + 1));
+  const newIndex = new Map(order.map((old, now) => [old, now]));
+  // A replaced block has no new index.
+  const placesOf = (olds: ReadonlyArray<number>): number[] =>
+    olds.flatMap((old) => newIndex.get(old) ?? []);
+  const staying: FoldMark[] = [];
+  const along: FoldMark[] = [];
+  for (const fold of seq.folds) {
+    const range = foldRange(seq, fold);
+    if (range === null) {
+      continue;
+    }
+    const [a, b] = range;
+    if (lo <= a && b <= hi) {
+      along.push(fold);
+      continue;
+    }
+    const kept = all.slice(a, b + 1).filter((old) => !isMoved(old));
+    const heldReplaced = place.replaces && kept.includes(place.at);
+    const takesAtEdge =
+      !place.replaces &&
+      !place.barred.has(fold.id) &&
+      kept.at(place.side === 'after' ? -1 : 0) === place.at;
+    const places = placesOf(heldReplaced || takesAtEdge ? [...kept, ...moved] : kept);
+    if (places.length > 0) {
+      const first = idAt(blocks, Math.min(...places));
+      const last = idAt(blocks, Math.max(...places));
+      staying.push({ ...fold, first, last });
+    }
+  }
+  // The regions that go along come last, as when put back: of two equal ones the other stays.
+  return cleanFolds({ blocks, folds: [...staying, ...along] });
+}
+
 /**
  * The blocks `lo..hi` as their own sequence, with the regions that lie inside the range.
  * A region whose range is exactly `lo..hi` is included only when `withExact` is true.

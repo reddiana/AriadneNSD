@@ -90,7 +90,7 @@ export function paste(content: Content, args: PasteArgs): Result {
   const methods = methodsOf(content, args.names);
   const fresh = renewSeq(args.clip, idsFor(content, args), methods);
   const side = args.target.kind === 'diagramEnd' ? 'after' : args.side;
-  const next = putBlocks(content, keepingOut(range, args.outsideFolds), side, fresh);
+  const next = putBlocks(content, keepingOut(range, args), side, fresh);
   return done(
     next,
     fresh.blocks.map((block) => block.id),

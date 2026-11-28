@@ -1,4 +1,4 @@
-import type { Content, Id, Seq } from '../model/types';
+import type { Content, FoldMark, Id, Seq } from '../model/types';
 import {
   done,
   failWith,
@@ -57,7 +57,7 @@ export function insertBlock(content: Content, args: InsertBlockArgs): Result {
   const block = newBlock(args.kind, ids);
   // With nothing selected the block always goes at the very end.
   const side = args.target.kind === 'diagramEnd' ? 'after' : args.side;
-  const place = keepingOut(range, args.outsideFolds, args.outsideFold);
+  const place = keepingOut(range, args);
   const next = putBlocks(content, place, side, { blocks: [block], folds: [] }, !isBeside);
   return done(next, [block.id]);
 }
@@ -78,36 +78,60 @@ export function putBlocks(
     if (fillsEmpty && isSingleEmpty(range)) {
       return replaceRange(seq, range.lo, range.hi, insert);
     }
-    const join = range.join ? side : 'none';
-    const except = range.keepOut === undefined ? new Set<Id>() : foldsWithin(seq, range.keepOut);
-    return side === 'after'
-      ? insertAt(seq, range.hi + 1, insert, join, except)
-      : insertAt(seq, range.lo, insert, join, except);
+    const index = side === 'after' ? range.hi + 1 : range.lo;
+    return insertAt(seq, index, insert, side, barredFolds(seq, range));
   });
 }
 
-/** A range with the fold options of an insert or a move: outside all folds, or outside one. */
-export function keepingOut(range: Range, outsideFolds?: boolean, outsideFold?: Id): Range {
-  if (outsideFolds === true) {
+/** Where blocks go besides the block and side: which fold regions take them in at an edge. */
+export type FoldPlace = {
+  readonly outsideFolds?: boolean | undefined;
+  readonly outsideFold?: Id | undefined;
+  readonly inside?: Id | null | undefined;
+};
+
+/**
+ * A range with the fold options of an insert or a move: the place as one value (`inside`, which
+ * wins over the others), outside all folds, or outside one.
+ */
+export function keepingOut(range: Range, place: FoldPlace): Range {
+  if (place.inside !== undefined) {
+    return { ...range, join: true, inside: place.inside };
+  }
+  if (place.outsideFolds === true) {
     return { ...range, join: false };
   }
-  return outsideFold === undefined ? range : { ...range, keepOut: outsideFold };
+  return place.outsideFold === undefined ? range : { ...range, keepOut: place.outsideFold };
 }
 
-/** The fold region `fold` of a sequence and the regions inside it (their ids). */
-function foldsWithin(seq: Seq, fold: Id): ReadonlySet<Id> {
-  const mark = seq.folds.find((f) => f.id === fold);
-  const range = mark === undefined ? null : foldRange(seq, mark);
-  if (range === null) {
-    return new Set([fold]);
+/** The fold regions of `seq` that do not take in blocks put at their edge next to `range`. */
+export function barredFolds(seq: Seq, range: Range): ReadonlySet<Id> {
+  const idsOf = (folds: ReadonlyArray<FoldMark>): ReadonlySet<Id> =>
+    new Set(folds.map((fold) => fold.id));
+  if (!range.join) {
+    return idsOf(seq.folds);
   }
-  const [lo, hi] = range;
-  return new Set(
-    seq.folds
-      .filter((f) => {
-        const r = foldRange(seq, f);
-        return r !== null && lo <= r[0] && r[1] <= hi;
-      })
-      .map((f) => f.id),
-  );
+  if (range.inside !== undefined) {
+    const held = range.inside === null ? null : rangeOfFold(seq, range.inside);
+    return idsOf(seq.folds.filter((fold) => !covers(foldRange(seq, fold), held)));
+  }
+  if (range.keepOut === undefined) {
+    return new Set();
+  }
+  const kept = rangeOfFold(seq, range.keepOut);
+  return kept === null
+    ? new Set([range.keepOut])
+    : idsOf(seq.folds.filter((fold) => covers(kept, foldRange(seq, fold))));
+}
+
+type IndexRange = readonly [number, number];
+
+function rangeOfFold(seq: Seq, id: Id): IndexRange | null {
+  const mark = seq.folds.find((fold) => fold.id === id);
+  return mark === undefined ? null : foldRange(seq, mark);
+}
+
+/** Whether the index range `outer` holds the whole of `inner`. */
+function covers(outer: IndexRange | null, inner: IndexRange | null): boolean {
+  return outer !== null && inner !== null && outer[0] <= inner[0] && inner[1] <= outer[1];
 }
