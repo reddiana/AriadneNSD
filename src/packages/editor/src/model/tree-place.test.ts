@@ -225,3 +225,26 @@ describe('move up and down', () => {
     expect(foldsIn(result.content, 'd1')).toEqual(['f1:b1-b4']);
   });
 });
+
+describe('move up and down in a state only undo leaves', () => {
+  it('T-1905 · ADR-0054: moving a block hidden in a folded fold region keeps the fold regions apart', () => {
+    // f1 = b1..b3 holds f2 = b2..b3, folded. b3 is a loop whose body ends with b5. Undo can
+    // leave b5 selected while f2 is folded; widening only f2 would cross f1.
+    const content = contentOf(
+      seq(
+        [proc('b1'), proc('b2'), whileBlock('b3', [proc('b4'), proc('b5')])],
+        [
+          { id: 'f1', first: 'b1', last: 'b3' },
+          { id: 'f2', first: 'b2', last: 'b3' },
+        ],
+      ),
+    );
+    const out = moved(
+      content,
+      { target: range('b5'), direction: 'down' },
+      { bands: false, folded: ['f2'] },
+    );
+    expect(idsIn(out.content, 'd1')).toEqual(['b1', 'b2', 'b3', 'b5']);
+    expect(foldsIn(out.content, 'd1')).toEqual(['f1:b1-b5', 'f2:b2-b5']);
+  });
+});

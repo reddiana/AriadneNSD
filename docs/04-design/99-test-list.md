@@ -17,7 +17,7 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 382 | - | 434 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 383 | - | 435 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 226 | - | 262 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 68 | - | 137 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
@@ -25,7 +25,7 @@ status: 생성됨
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 29 | - | 29 |
-| 합계 | 87 | 288 | 1154 | 5 | 1534 |
+| 합계 | 87 | 288 | 1155 | 5 | 1535 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 29개, 테스트 434개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 29개, 테스트 435개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -756,7 +756,7 @@ container tree (ADR-0054). Vitest · 테스트 2개.
 
 ### [단위] `packages/editor/src/model/tree-place.test.ts`
 
-The move keys up and down (R-EDIT-11, interaction rules "이동", UX Q6 · FM1). Vitest · 테스트 12개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-11]], [[ux-decisions|UX Q6]], [[ux-decisions|UX FM1]].
+The move keys up and down (R-EDIT-11, interaction rules "이동", UX Q6 · FM1). Vitest · 테스트 13개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-11]], [[ux-decisions|UX Q6]], [[ux-decisions|UX FM1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -772,6 +772,7 @@ The move keys up and down (R-EDIT-11, interaction rules "이동", UX Q6 · FM1).
 | T-0161 | 01-model 4.3: 블록은 옆의 접기 영역 전체를 건너뛴다 | - |
 | T-0162 | 01-model 4.3: 접기 영역 전체는 이름째 이동하고, 그것을 둘러싼 영역은 양 끝을 지킨다 | - |
 | T-0163 | 01-model 4.3: 제어 블록 밖으로 나가는 블록은 그 제어 블록을 담은 영역에 남는다 | - |
+| T-1905 | ADR-0054: moving a block hidden in a folded fold region keeps the fold regions apart | - |
 
 ^t-packages-editor-src-model-tree-place-test-ts
 

@@ -10,6 +10,9 @@ superseded-by:
 
 # ADR-0054: 명령의 대상과 삽입 위치는 editor의 컨테이너 트리에서 한 번에 정한다
 
+> [!NOTE] 이후 변경
+> - 2026-11-28: 이전의 앞 세 단계(core의 위치, 컨테이너 트리와 보이는 나무, 위 · 아래 이동)를 구현했다. 컨테이너 트리는 `model/container-tree`, 이동의 한 걸음은 `model/tree-place`에 있고, core `move`는 좌우 이동만 한다. core의 위치는 `moveTo`의 `inside`이고, 삽입 명령과 드롭은 아직 `outsideFolds` · `outsideFold`를 쓴다(삽입 · 드롭을 옮길 때 제거). 선택의 사슬, 삽입 위치, 드롭, 명령의 표는 남았다 → [[container-tree-spike#6. 단계와 순서]], [[2026-11-29-01-stage1-bundles-1-3]]
+
 ## 배경
 
 조작 규칙은 명령의 동작을 요소와 컨테이너의 규칙 T1 ~ T4, 모든 명령의 규칙 C1 ~ C5, 명령마다 받는 대상과 삽입 위치의 표로 추상화했다([[02-interaction-rules#공통 규칙]], [[ux-decisions#CR2. 공통 규칙에 컨테이너 · 블록 종류 · 필드 · 받는 대상 · 삽입 위치의 표|CR2]]). 아키텍처는 조작 규칙의 개념 하나에 구성 요소 하나를 대응시키는 것을 방침으로 한다([[01-architecture#4.6 조작 규칙과 구성 요소의 대응]]). 조작 규칙 전체와 설계 · 코드를 함께 검토한 결과([[interaction-abstraction-review]]):
