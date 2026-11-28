@@ -14,6 +14,7 @@ import {
   whileBlock,
 } from '../engine-test-support';
 import { indexDoc } from '../model/doc-index';
+import { containerTreeOf } from '../model/container-tree';
 import { shownIndexOf } from '../model/shown-index';
 import { selectBlock, selectRange } from '../state/selection';
 import { findDrop, zoneOf } from './drop';
@@ -183,7 +184,9 @@ describe('diagram headers (R-BLK-10, R-BLK-11)', () => {
     const hit = hitTest(headedLayout, headedIndex, middle(head));
     expect(hit).toMatchObject({ kind: 'diagramHead', diagram: 'd1' });
     expect(
-      hit === null ? null : selectionOfHit(shownIndexOf(docOf(headed)), headedIndex, hit),
+      hit === null
+        ? null
+        : selectionOfHit(shownIndexOf(containerTreeOf(docOf(headed))), headedIndex, hit),
     ).toEqual({
       kind: 'head',
       diagram: 'd1',

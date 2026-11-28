@@ -17,7 +17,7 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 376 | - | 428 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 378 | - | 430 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 226 | - | 262 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 68 | - | 137 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
@@ -25,7 +25,7 @@ status: 생성됨
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 29 | - | 29 |
-| 합계 | 87 | 288 | 1148 | 5 | 1528 |
+| 합계 | 87 | 288 | 1150 | 5 | 1530 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 27개, 테스트 428개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 28개, 테스트 430개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -750,6 +750,17 @@ id. Vitest · 테스트 5개.
 | T-1431 | fold undo: 실행 취소 뒤에 접으면 다시 실행할 것이 비워진다 | - |
 
 ^t-packages-editor-src-commands-fold-commands-test-ts
+
+### [단위] `packages/editor/src/model/container-tree.test.ts`
+
+container tree (ADR-0054). Vitest · 테스트 2개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-1903 | ADR-0054: every container is a node holding its blocks and fold regions, and an opened call block holds its Method read only | - |
+| T-1904 | ADR-0054 · T4: an unfolded fold region is still a node while the name bands are off, marked as not drawn | - |
+
+^t-packages-editor-src-model-container-tree-test-ts
 
 ## 3. 키 · 마우스 · 선택
 

@@ -121,7 +121,11 @@ AriadneNSD로 그린 NS 차트입니다. 왼쪽 쐐기가 있는 칸은 탈출 �
 
 ### 2.2 이동
 
-- 키보드 이동(`h` `j` `k` `l`, 방향키, `Ctrl`+방향키, `gg` `G`, `[[` `]]`)은 **화면에 보이는 것**으로 계산합니다. `editor`는 문서와 뷰 상태에서 **보이는 나무**(`src/packages/editor/src/model/shown-index.ts`)를 만듭니다. 레이아웃이 렌더링하는 구조([[02-layout#1.6 테두리가 있는 것]]의 "보이는 구조")와 같은 것을 내용(`Content`) 타입으로 다시 기술한 것이고, id는 화면 id입니다.
+- **컨테이너 트리**(`src/packages/editor/src/model/container-tree.ts`): 조작 규칙의 [[02-interaction-rules#요소와 컨테이너|요소와 컨테이너]]를 구조 하나로 표현한 것입니다(→ [[0054-command-target-resolution|ADR-0054]]). `editor`가 문서(내용과 뷰 상태)에서 만들고, 레이아웃이 렌더링하는 구조([[02-layout#1.6 테두리가 있는 것]]의 "보이는 구조")와 같은 `core`의 `shownItems`를 씁니다.
+	- 노드는 다이어그램, 블록, 분기, 접기 영역입니다. 반복 블록 · 분기 · 다이어그램 · 펴 보인 호출 블록은 줄을 가진 노드이고, 접기 영역은 그 줄 안에 중첩된 노드입니다.
+	- 노드는 화면 id와 모델의 id, 호출 경로, 줄 안의 범위를 가지고, 보이는지(`isShown`), 접혔는지(`isFolded`), 읽기 전용인지(`isReadOnly`)를 표시합니다.
+	- 이름 띠를 끈 상태의 펴진 접기 영역도 노드이고 `isShown`이 `false`입니다. 이 영역을 보는 명령(접기, 접기 영역 풀기)과 없는 것으로 다루는 조작(방향키, 이동)이 같은 트리를 읽습니다(T4).
+- 키보드 이동(`h` `j` `k` `l`, 방향키, `Ctrl`+방향키, `gg` `G`, `[[` `]]`)은 **화면에 보이는 것**으로 계산합니다. 그것이 **보이는 나무**(`model/shown-index.ts`)이고, 컨테이너 트리의 뷰입니다. 보이는 구조를 내용(`Content`) 타입으로 다시 기술한 것이고, id는 화면 id입니다. `isShown`이 `false`인 접기 영역은 건너뛰어 안의 블록을 그 위치에 둡니다.
 	- 접힌 줄은 그 분기의 블록 대신 들어간 블록 하나(`~` + 분기 id), 접힌 칸은 접기 영역의 id를 가진 블록 하나입니다.
 	- 펴진 접기 영역(이름 띠를 켰을 때)과 펴 보인 호출 블록은 안의 블록을 본문으로 가진 반복 블록처럼 들어갑니다. 그래서 띠는 반복 블록의 조건 칸처럼 한 칸이고, 그 안으로 `↓`로 들어갑니다.
 	- 만든 블록마다 무엇을 대신하는지(접힌 줄, 접기 영역, 펴 보인 블록)를 기록해 둡니다. 이동 키는 선택을 보이는 나무의 선택으로 바꾼 뒤 규칙([[02-interaction-rules#키보드로 이동하고 삽입하기]])대로 움직이고, 그 결과를 모델의 선택으로 되돌립니다(`navigation/shown-selection.ts`). 접힌 줄은 그 분기의 블록 전체, 접힌 칸과 이름 띠는 그 접기 영역(`fold`)이 됩니다.
@@ -182,7 +186,7 @@ type Extracted = { call: Id; count: number };        // 그 위치에 남은 호
 | `history(direction)` | 실행 취소 · 다시 하기. 스냅숏의 내용과 뷰 상태로 돌아갑니다 |
 | `load(doc, options)` | 문서를 전체 교체합니다. undo를 비우고 선택은 옵션의 값으로 둡니다 |
 | `notify(message, level?)` · `refuse(reason)` · `ask(question, choices)` | 상태 표시줄의 알림, 명령이 거절한 이유, 버튼이 달린 물음 |
-| `index()` · `shown()` | 모델의 색인과 보이는 나무(2.2)를 계산합니다. 문서가 바뀔 때까지 재사용합니다 |
+| `index()` · `tree()` · `shown()` | 모델의 색인, 컨테이너 트리, 보이는 나무(2.2)를 계산합니다. 문서가 바뀔 때까지 재사용합니다 |
 
 세션의 부분 둘은 따로 된 모듈이고, 상태는 세션이 보유하며 부분은 세션을 통해 읽고 씁니다: 인라인 에디터의 텍스트 흐름(`TextEditing`, `session/text-editing.ts`: 칸을 열 때의 텍스트, 호출 블록의 칸 사이 이동, 닫을 때의 텍스트 편집 명령 하나 → 3.4)과 다이어그램 영역의 키 읽기(`KeyReader`, `session/key-reader.ts`: 두 키 대기, 키 힌트, 범위 선택 키, `Esc`, 상태 표시줄의 물음에 답하는 키 → 4장). 호출 블록의 칸과 이름을 내용의 색인에서 읽는 것은 `session/call-names.ts`입니다.
 
@@ -297,7 +301,7 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 
 | 조작 규칙 | 구현하는 곳 |
 | --- | --- |
-| 요소와 컨테이너(T1 ~ T4) | 방향키와 클릭은 보이는 나무(`model/shown-index.ts`, 2.2). 이동 명령은 `core`의 `move`(접기 영역의 경로와 인자 `hiddenFolds`), 드롭은 `input/drop.ts`의 접기 영역 · 펴 보인 호출 블록 판정(3.2), 접기 · 펴기의 대상은 `commands/fold-commands.ts`의 `foldTargets` |
+| 요소와 컨테이너(T1 ~ T4) | 컨테이너 트리(`model/container-tree.ts`, 2.2). 방향키와 클릭은 그 뷰인 보이는 나무(`model/shown-index.ts`). 이동 명령은 `core`의 `move`(접기 영역의 경로와 인자 `hiddenFolds`), 드롭은 `input/drop.ts`의 접기 영역 · 펴 보인 호출 블록 판정(3.2), 접기 · 펴기의 대상은 `commands/fold-commands.ts`의 `foldTargets` |
 | 명령마다 받는 대상(표 1 · 표 2), C1 | 명령마다의 `when` · `run`(5장). 상위 컨테이너를 찾는 곳: `foldTargets`(접기 · 펴기, 접기 영역 풀기), `unwrapHolder`(풀기), `branchOfSelection`(분기 명령). 선택을 `core`의 `Target`으로 바꾸는 곳: `state/selection.ts`의 `targetOf` |
 | 삽입 위치, C2 | 키보드: `targetOf`와 `side`, `headStart`(헤더), `currentDiagram`(선택 없음), `intoMissingDefault`(빈 default 칸), `runInsertBranch`(분기 라벨). 드롭: `input/drop.ts`의 `findDrop`이 `DropAction`을 만들고 `commands/drop-command.ts`의 `runDrop`이 실행한다 |
 | 블록 종류 | `model/doc-index.ts`의 `childSeqs` · `isControl` · `isBranching`, `commands/command-helpers.ts`의 `blockKinds` · `wrapKinds`, `core`의 `newBlock` · `makeWrapper`와 종류별 분기 |

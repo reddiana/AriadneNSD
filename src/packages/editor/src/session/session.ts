@@ -37,6 +37,8 @@ import { message } from '../i18n/messages';
 import type { KeyBinding } from '../input/keys';
 import type { DocIndex } from '../model/doc-index';
 import { indexDoc, isEmptyBlock } from '../model/doc-index';
+import type { ContainerTree } from '../model/container-tree';
+import { containerTreeOf } from '../model/container-tree';
 import type { ShownIndex } from '../model/shown-index';
 import { shownIndexOf } from '../model/shown-index';
 import type { CallPart, Caret, EditField, EditorState, Extracted } from '../state/editor-state';
@@ -120,6 +122,7 @@ export class EditorSession {
   private current: EditorState;
   private rendered: Rendering;
   private indexed: DocIndex;
+  private treeCache: ContainerTree | null = null;
   private shownCache: ShownIndex | null = null;
   private saved: Doc | null;
   private keptSettings: KeptSettings;
@@ -189,6 +192,18 @@ export class EditorSession {
     return this.indexed;
   }
 
+  /** The container tree of the document now (ADR-0054, 03-editor 2.2). */
+  tree(): ContainerTree {
+    return this.treeOf(this.current.doc);
+  }
+
+  private treeOf(doc: Doc): ContainerTree {
+    if (this.treeCache?.doc !== doc) {
+      this.treeCache = containerTreeOf(doc);
+    }
+    return this.treeCache;
+  }
+
   /**
    * What the diagram shows now, as a tree of screen ids: folded things count as one, opened call
    * blocks hold their Method's blocks (03-editor 2.2).
@@ -199,7 +214,7 @@ export class EditorSession {
 
   private shownOf(doc: Doc): ShownIndex {
     if (this.shownCache?.doc !== doc) {
-      this.shownCache = shownIndexOf(doc);
+      this.shownCache = shownIndexOf(this.treeOf(doc));
     }
     return this.shownCache;
   }
