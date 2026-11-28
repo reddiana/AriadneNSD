@@ -2,7 +2,7 @@
 title: "ADR-0055: 블록 종류의 사실은 core의 기술자 표 하나에 둔다"
 tags:
   - adr
-status: 승인
+status: 승인(위임)
 date: 2026-11-29
 supersedes:
 superseded-by:
