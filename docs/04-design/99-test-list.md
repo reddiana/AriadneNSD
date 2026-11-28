@@ -17,7 +17,7 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 378 | - | 430 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 382 | - | 434 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 226 | - | 262 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 68 | - | 137 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
@@ -25,7 +25,7 @@ status: 생성됨
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 29 | - | 29 |
-| 합계 | 87 | 288 | 1150 | 5 | 1530 |
+| 합계 | 87 | 288 | 1154 | 5 | 1534 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 29개, 테스트 430개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 29개, 테스트 434개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -277,7 +277,7 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 
 ### [단위] `packages/core/src/commands/diagram.test.ts`
 
-헤더와 다이어그램의 명령(editHead · setHead · newDiagram · deleteDiagram · moveDiagram · setSettings · defaultHeadName). Vitest · 테스트 33개.
+헤더와 다이어그램의 명령(editHead · setHead · newDiagram · deleteDiagram · moveDiagram · setSettings · defaultHeadName) · 빈 괄호는 받는 것이 없다(R-BLK-07, UX CB18). Vitest · 테스트 34개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-07]], [[ux-decisions|UX CB18]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -314,6 +314,7 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 | T-0130 | 헤더의 모양을 바꾼다 | [[01-requirements#^r-lay\|R-LAY-10]] |
 | T-0131 | 01-model 4: 같은 설정이면 내용은 그대로다 | - |
 | T-0132 | "Event n"이나 "Method n"이고, n은 쓰이지 않은 가장 작은 수다 | [[01-requirements#^r-blk\|R-BLK-10]] |
+| T-1800 | 괄호 안을 비우면 인자를 지우고, 아무것도 채우지 않는다 | [[ux-decisions\|UX CB18]] |
 
 ^t-packages-core-src-commands-diagram-test-ts
 
@@ -647,7 +648,7 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/commands/editor-commands.test.ts`
 
-명령을 쓸 수 있는지와 거절(03-editor 5, 02-interaction-rules). Vitest · 테스트 56개. 파일 전체가 확인하는 것: [[ux-decisions|UX BL2]], [[ux-decisions|UX HC1]], [[ux-decisions|UX PS1]], [[ux-decisions|UX Q8]], [[01-requirements#^r-web|R-WEB-11]], [[ux-decisions|UX JP1]], [[ux-decisions|UX BL3]], [[ux-decisions|UX UN3]].
+명령을 쓸 수 있는지와 거절(03-editor 5, 02-interaction-rules). Vitest · 테스트 57개. 파일 전체가 확인하는 것: [[ux-decisions|UX BL2]], [[ux-decisions|UX HC1]], [[ux-decisions|UX PS1]], [[ux-decisions|UX Q8]], [[01-requirements#^r-web|R-WEB-11]], [[ux-decisions|UX JP1]], [[ux-decisions|UX BL3]], [[ux-decisions|UX UN3]], [[ux-decisions|UX CB18]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -707,15 +708,18 @@ id. Vitest · 테스트 5개.
 | T-1664 | 이름이 중복되어 거절된 헤더 이름도 다시 입력하면 같은 단계에 합쳐진다 | [[ux-decisions\|UX UN3]] |
 | T-1665 | 만든 것이 없으면 합쳐지지 않는다: 남아 있던 빈 블록의 텍스트는 따로 한 단계다 | [[ux-decisions\|UX UN3]] |
 | T-1666 | 나중에 다시 편집한 것은 따로 한 단계다 | [[ux-decisions\|UX UN3]] |
+| T-1801 | 삽입하면 결과 필드만 열린다 | [[ux-decisions\|UX CB18]] |
 
 ^t-packages-editor-src-commands-editor-commands-test-ts
 
 ### [단위] `packages/editor/src/commands/fold-commands.test.ts`
 
-접기 명령과 접힌 것을 지나가는 이동 (조작 규칙 4, R-EDIT-13, R-EDIT-14, R-EDIT-23, R-FMT-11). Vitest · 테스트 20개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-13]], [[01-requirements#^r-edit|R-EDIT-14]], [[01-requirements#^r-edit|R-EDIT-23]], [[01-requirements#^r-fmt|R-FMT-11]], [[ux-decisions|UX Q9]].
+접기 명령과 접힌 것을 지나가는 이동 (조작 규칙 4, R-EDIT-13, R-EDIT-14, R-EDIT-23, R-FMT-11). Vitest · 테스트 22개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-13]], [[01-requirements#^r-edit|R-EDIT-14]], [[01-requirements#^r-edit|R-EDIT-23]], [[01-requirements#^r-fmt|R-FMT-11]], [[ux-decisions|UX Q9]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
+| T-1802 | 선택한 것에 적용하면 알림은 접었다고만 말한다 | - |
+| T-1803 | 상위에 적용하면 접은 분기 · 반복 · 접기 영역을 알림이 말한다 | - |
 | T-1097 | fold: If에서 f는 접을 수 있는 분기를 접고, 다시 누르면 편다 | - |
 | T-1098 | fold: 분기 안의 블록에서 접으면 그 분기를 접고 접힌 줄을 선택한다 | - |
 | T-1099 | fold: 단순한 블록 하나뿐인 본문은 접지 않고, 제어 블록 하나뿐인 본문은 접는다 | - |
