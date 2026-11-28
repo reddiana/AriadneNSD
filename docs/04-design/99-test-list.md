@@ -17,7 +17,7 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 383 | - | 435 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 393 | - | 445 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 226 | - | 262 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 68 | - | 137 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
@@ -25,7 +25,7 @@ status: 생성됨
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 29 | - | 29 |
-| 합계 | 87 | 288 | 1155 | 5 | 1535 |
+| 합계 | 87 | 288 | 1165 | 5 | 1545 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 29개, 테스트 435개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 31개, 테스트 445개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -248,7 +248,7 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 | --- | --- | :---: |
 | T-0089 | 복사는 하위 트리 전체와 범위 안의 접기 영역을 가져간다 | [[01-requirements#^r-edit\|R-EDIT-10]] |
 | T-0090 | 붙여넣기는 새 id의 사본을 선택한 블록 뒤에 둔다 | [[01-requirements#^r-edit\|R-EDIT-10]] |
-| T-1603 | M87 F4: outsideFolds로 붙여넣으면 그 자리에서 시작하는 접기 영역들 밖에 남는다 | - |
+| T-1603 | M87 F4: paste at a place inside no region stays outside the fold regions starting there | - |
 | T-0091 | 01-model 1.7: 붙여넣은 접기 영역은 새 id로 바뀐다 | - |
 | T-0092 | 빈 블록에 붙여넣으면 그 위치를 차지한다 | [[01-requirements#^r-edit\|R-EDIT-10]] |
 | T-0093 | 01-model 3.6: 이 문서에 없는 Method를 호출하는 블록을 붙여 넣으면 이름 호출이 된다 | - |
@@ -397,7 +397,7 @@ extractMethod(새 Method로 빼기). Vitest · 테스트 13개.
 
 ### [단위] `packages/core/src/commands/insert.test.ts`
 
-블록 삽입(insertBlock). Vitest · 테스트 15개.
+블록 삽입(insertBlock). Vitest · 테스트 14개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -410,12 +410,11 @@ extractMethod(새 Method로 빼기). Vitest · 테스트 13개.
 | T-0144 | 분기의 블록을 선택했으면 그 분기 안에 삽입한다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
 | T-0145 | 선택한 것이 없으면 다이어그램의 끝에 삽입한다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
 | T-0146 | 01-model 4.3 (UX MD1): 안의 블록을 선택했을 때 접기의 끝에 삽입한 블록은 접기에 든다 | - |
-| T-0147 | 01-model 4.3 (UX MD1): 선택한 접기 전체의 옆에 삽입한 블록은 밖에 남는다 | - |
 | T-1500 | 조작 규칙 7: 본문 끝에 드롭한 블록은 거기서 끝나는 접기 영역 밖에 놓인다 | - |
 | T-1583 | 조작 규칙 7: 접기 영역의 가장자리에 드롭한 블록은 그 밖에, 둘러싼 접기 영역들 안에 남는다 | - |
 | T-0148 | 01-model 4.3: 접기의 양 끝 사이에 삽입한 블록은 그 안에 든다 | - |
 | T-0149 | 01-model 1.7: 새 id는 주어진 생성기에서 온다 | - |
-| T-0150 | 없거나 이어지지 않은 대상은 거절한다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
+| T-0150 | refuses a place next to a block that is not there | [[01-requirements#^r-edit\|R-EDIT-01]] |
 
 ^t-packages-core-src-commands-insert-test-ts
 
@@ -440,12 +439,11 @@ moveTo(드래그 앤 드롭). Vitest · 테스트 10개.
 
 ### [단위] `packages/core/src/commands/move.test.ts`
 
-move left and right (branches). Vitest · 테스트 4개.
+move left and right (branches). Vitest · 테스트 3개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0164 | Case의 분기가 라벨째 옆 분기와 위치를 바꾼다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
-| T-0165 | 블록을 옆으로 이동하면 그것을 담은 가장 가까운 분기가 이동한다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
 | T-0166 | default 분기는 항상 맨 끝이고, 양 끝을 넘는 것은 거절한다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
 | T-0167 | If의 분기를 맞바꾸면 블록이 바뀌고, 라벨은 제자리에 있으며, 조건에 그 사실을 기록한다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
 
@@ -754,6 +752,21 @@ container tree (ADR-0054). Vitest · 테스트 2개.
 
 ^t-packages-editor-src-model-container-tree-test-ts
 
+### [단위] `packages/editor/src/model/tree-insert.test.ts`
+
+Where inserted and pasted blocks go (interaction rules "삽입 위치", C2, T1, T4). Vitest · 테스트 6개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-0147 | 01-model 4.3 (UX MD1): 선택한 접기 전체의 옆에 삽입한 블록은 밖에 남는다 | - |
+| T-2005 | with a region selected whose end a region around it shares, the keys insert and paste inside that one, as a drop does | [[ux-decisions\|UX TG1]] |
+| T-2006 | above a region whose start a region around it shares, the block is inside that one | [[ux-decisions\|UX TG1]] |
+| T-2007 | a block inserted next to its end block is held as that block is; a block moved past that end leaves it | [[ux-decisions\|UX TG2]] |
+| T-2008 | each selection and side gives one place, a new branch, the default cell, or none | - |
+| T-2009 | blocks dropped right where they are stay there, even at the inside end of the region before them | - |
+
+^t-packages-editor-src-model-tree-insert-test-ts
+
 ### [단위] `packages/editor/src/model/tree-place.test.ts`
 
 The move keys up and down (R-EDIT-11, interaction rules "이동", UX Q6 · FM1). Vitest · 테스트 13개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-11]], [[ux-decisions|UX Q6]], [[ux-decisions|UX FM1]].
@@ -775,6 +788,21 @@ The move keys up and down (R-EDIT-11, interaction rules "이동", UX Q6 · FM1).
 | T-1905 | ADR-0054: moving a block hidden in a folded fold region keeps the fold regions apart | - |
 
 ^t-packages-editor-src-model-tree-place-test-ts
+
+### [단위] `packages/editor/src/model/tree-targets.test.ts`
+
+What the commands act on, found in the container tree (ADR-0054, interaction rules "명령마다 받는 대상"). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[ux-decisions|UX FD13]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2000 | on a loop whose body is all one region, the region around the loop goes, not the one inside it | [[01-requirements#^r-edit\|R-EDIT-14]] |
+| T-2001 | on the label of a branch that is all one region, the region around the branch goes | [[01-requirements#^r-edit\|R-EDIT-14]] |
+| T-2002 | a branch label inside an opened call block folds that branch and just says so | [[ux-decisions\|UX FD13]] |
+| T-0165 | 블록을 옆으로 이동하면 그것을 담은 가장 가까운 분기가 이동한다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
+| T-2003 | from a fold region it goes up to the branch around it too | [[01-requirements#^r-edit\|R-EDIT-11]] |
+| T-2004 | of two regions of a call site with the same blocks only the drawn one folds | [[01-requirements#^r-edit\|R-EDIT-16]] |
+
+^t-packages-editor-src-model-tree-targets-test-ts
 
 ## 3. 키 · 마우스 · 선택
 

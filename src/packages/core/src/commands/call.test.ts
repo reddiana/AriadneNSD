@@ -21,8 +21,6 @@ import {
   seq,
 } from './test-support';
 
-const blocks = { kind: 'blocks' } as const;
-
 /** Main (d1) calls nothing yet; sort (d2) receives `a, lo, hi`; reset (d3) receives nothing. */
 const program = (...body: ReadonlyArray<Block>) => programOf(seq(body));
 
@@ -198,12 +196,7 @@ describe('insertCall', () => {
     const at = { to: 'b1', side: 'after' } as const;
     expectRefused(insertCall, content, { ...at, diagram: 'd1' }, 'wrongKind');
     expectRefused(insertCall, content, { ...at, diagram: 'd9' }, 'notFound');
-    expectRefused(
-      insertCall,
-      content,
-      { to: 'b9', side: 'after', diagram: 'd2' },
-      'notFound',
-    );
+    expectRefused(insertCall, content, { to: 'b9', side: 'after', diagram: 'd2' }, 'notFound');
   });
 });
 
@@ -264,12 +257,7 @@ describe('newMethodAndCall', () => {
     expectRefused(newMethodAndCall, content, { ...at, text: '(x)' }, 'emptyHeadName');
     expectRefused(newMethodAndCall, content, { ...at, text: 'Main' }, 'duplicateHeadName');
     expectRefused(newMethodAndCall, content, { ...at, text: 'sort()' }, 'duplicateHeadName');
-    expectRefused(
-      newMethodAndCall,
-      content,
-      { to: 'b9', side: 'after' },
-      'notFound',
-    );
+    expectRefused(newMethodAndCall, content, { to: 'b9', side: 'after' }, 'notFound');
   });
 });
 

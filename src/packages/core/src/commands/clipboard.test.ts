@@ -122,18 +122,8 @@ describe('copy, cut and paste', () => {
   });
 
   it('T-0094 · R-EDIT-10: paste refuses an empty clip and a missing target', () => {
-    expectRefused(
-      paste,
-      content,
-      { to: 'b1', side: 'after', clip: seq([]) },
-      'emptyClip',
-    );
-    expectRefused(
-      paste,
-      content,
-      { to: 'b9', side: 'after', clip: seq([proc('x')]) },
-      'notFound',
-    );
+    expectRefused(paste, content, { to: 'b1', side: 'after', clip: seq([]) }, 'emptyClip');
+    expectRefused(paste, content, { to: 'b9', side: 'after', clip: seq([proc('x')]) }, 'notFound');
   });
 
   it('T-0095 · R-EDIT-10: cut gives the clip and deletes the blocks', () => {

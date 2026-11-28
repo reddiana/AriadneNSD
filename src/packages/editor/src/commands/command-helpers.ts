@@ -8,7 +8,6 @@ import {
   branchesOf,
   indexDoc,
   isBranching,
-  isEmptyBlock,
   placeOf,
   seqOfBlock,
 } from '../model/doc-index';

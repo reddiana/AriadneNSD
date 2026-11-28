@@ -65,7 +65,7 @@ function isDroppedBack(index: DocIndex, action: Extract<DropAction, { kind: 'mov
   const ends = ids.flatMap((id) => index.blocks.get(id) ?? []);
   const to = index.blocks.get(action.to);
   const [first] = ends;
-  if (to === undefined || first === undefined || to.owner !== first.owner) {
+  if (to === undefined || to.owner !== first?.owner) {
     return false;
   }
   const at = ends.map((place) => place.index);

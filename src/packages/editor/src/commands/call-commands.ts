@@ -16,7 +16,6 @@ import type {
   IdGenerator,
   Result,
   Side,
-  Target,
   View,
   Place,
 } from '@ariadne-nsd/core';

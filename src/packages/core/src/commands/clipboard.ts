@@ -60,12 +60,12 @@ export type PasteArgs = WithIds &
     readonly clip: Clip;
     /** As in `InsertBlockArgs`. */
     readonly besideEmpty?: boolean;
-  /**
-   * The names of the Methods the copied call blocks called, by Method id, as the clip remembers
-   * them (03-editor 3.3). With them a call block calls the Method of that name here, or loses
-   * its target keeping the name; without them it calls the Method with the same id.
-   */
-  readonly names?: ReadonlyMap<Id, string>;
+    /**
+     * The names of the Methods the copied call blocks called, by Method id, as the clip remembers
+     * them (03-editor 3.3). With them a call block calls the Method of that name here, or loses
+     * its target keeping the name; without them it calls the Method with the same id.
+     */
+    readonly names?: ReadonlyMap<Id, string>;
   };
 
 /**

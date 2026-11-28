@@ -1,11 +1,11 @@
 // Commands on call blocks (01-model 1.5, 4.1 "호출", interaction rules "호출 블록").
 import { headName, headParams } from '../model/head';
 import type { Call, Content, Diagram, Id } from '../model/types';
-import { done, fail, failWith, idsFor, isReason, resolveTarget, unchanged } from './common';
+import { done, fail, failWith, idsFor, unchanged } from './common';
 import { addDiagram, calls, checkHeadName, filledArgs } from './diagram';
 import { putBlocks } from './insert';
 import { indexContent, mapCalls, replaceBlock } from './tree';
-import type { FailResult, Place, Result, Target, WithIds } from './types';
+import type { FailResult, Place, Result, WithIds } from './types';
 
 /** Arguments of `editCall`. A field left out stays as it is. */
 export type EditCallArgs = {

@@ -58,7 +58,7 @@ describe('beside a fold region is outside it and inside the ones around it (T1)'
     seq([proc('pa'), proc('p1'), proc('pz')], [region('f1', 'pa', 'p1'), region('f2', 'p1')]),
   );
 
-  it('T-2005 · UX U10: with a region selected whose end a region around it shares, the keys insert and paste inside that one, as a drop does', async () => {
+  it('T-2005 · UX TG1: with a region selected whose end a region around it shares, the keys insert and paste inside that one, as a drop does', async () => {
     const wanted = (made: Id): ReadonlyArray<string> => [`f1:pa-${made}`, 'f2:p1-p1'];
 
     const keys = testEngine(nested);
@@ -95,7 +95,7 @@ describe('beside a fold region is outside it and inside the ones around it (T1)'
     expect(regionsOf(dropped)).toEqual(wanted(idsOf(dropped.content())[2] ?? ''));
   });
 
-  it('T-2006 · UX U10: above a region whose start a region around it shares, the block is inside that one', () => {
+  it('T-2006 · UX TG1: above a region whose start a region around it shares, the block is inside that one', () => {
     const engine = testEngine(
       documentOf(
         seq([proc('pa'), proc('p1'), proc('pz')], [region('f1', 'p1', 'pz'), region('f2', 'p1')]),
@@ -109,7 +109,7 @@ describe('beside a fold region is outside it and inside the ones around it (T1)'
 });
 
 describe('a region that is not drawn (T4)', () => {
-  it('T-2007 · UX U11: a block inserted next to its end block is held as that block is; a block moved past that end leaves it', () => {
+  it('T-2007 · UX TG2: a block inserted next to its end block is held as that block is; a block moved past that end leaves it', () => {
     const engine = testEngine(
       documentOf(seq([proc('b1'), proc('b2'), proc('b3')], [region('f1', 'b1', 'b2')])),
     );

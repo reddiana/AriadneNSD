@@ -234,11 +234,6 @@ describe('insertBlock', () => {
     const content = contentOf([
       ifBlock('b1', branch('r1', [proc('b2')]), branch('r2', [proc('b3')])),
     ]);
-    expectRefused(
-      insertBlock,
-      content,
-      { to: 'b9', side: 'after', kind: 'process' },
-      'notFound',
-    );
+    expectRefused(insertBlock, content, { to: 'b9', side: 'after', kind: 'process' }, 'notFound');
   });
 });
