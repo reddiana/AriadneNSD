@@ -114,7 +114,7 @@ function addFold(content: Content, op: Op): Result {
 function placeOf(content: Content, target: Target, op: Op, pick = op.pick): Place {
   const index = indexContent(content);
   const after = op.side === 'after';
-  let to = '';
+  let to: string;
   if (target.kind === 'blocks') {
     to = after ? target.last : target.first;
   } else {
