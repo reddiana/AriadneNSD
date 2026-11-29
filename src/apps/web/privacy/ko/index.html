@@ -4,7 +4,128 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>개인정보 처리방침 – AriadneNSD</title>
-    <link rel="stylesheet" href="../style.css" />
+    <style>
+      /* The privacy page (06-web 5.3): one column of text, the same colors as the user guide.
+         System fonts only, so the page asks no other server for anything. */
+      :root {
+        --bg: #ffffff;
+        --fg: #1b2129;
+        --muted: #5b6573;
+        --line: #d9dee6;
+        --soft: #f3f5f8;
+        --accent: #2c55c9;
+        --sans: 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+        --mono: ui-monospace, Consolas, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #15181d;
+          --fg: #e3e7ee;
+          --muted: #9aa4b2;
+          --line: #2e343d;
+          --soft: #1d2128;
+          --accent: #7d9bf0;
+          color-scheme: dark;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font: 15.5px/1.7 var(--sans);
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding-block: 28px 64px;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 24px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .top .brand {
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--fg);
+      }
+      a {
+        color: var(--accent);
+      }
+      .top a {
+        color: inherit;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.3;
+        margin: 28px 0 4px;
+      }
+      h2 {
+        font-size: 19px;
+        line-height: 1.4;
+        margin: 36px 0 8px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .date,
+      .note {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .summary {
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px 18px;
+      }
+      .summary ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+      code {
+        font: 0.9em var(--mono);
+        background: var(--soft);
+        padding: 1px 4px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 24px 0 6px;
+      }
+      .tbl {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        font-size: 14px;
+        line-height: 1.55;
+        min-width: 560px;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 6px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--soft);
+      }
+      /* The right to object stands apart from the other rights (Art. 21(4) GDPR). */
+      .objection {
+        border-left: 3px solid var(--accent);
+        padding: 4px 0 4px 14px;
+      }
+    </style>
     <link rel="alternate" hreflang="en" href="../" />
     <link rel="alternate" hreflang="de" href="../de/" />
   </head>

@@ -60,9 +60,9 @@ function guideForAi(): Plugin {
 
 /**
  * The privacy page (06-web 5.3): static pages kept as they are, at /privacy/ (English),
- * /privacy/de/ (German, the one that counts) and /privacy/ko/ (Korean), with their stylesheet.
- * The source folder has the same layout as the site, so a page opened from the repository shows
- * as on the site. The dev server answers the same addresses.
+ * /privacy/de/ (German, the one that counts) and /privacy/ko/ (Korean). Each carries its style,
+ * so a page opened from the repository shows as on the site. The dev server answers the same
+ * addresses.
  */
 const privacyPages = [
   { fileName: 'privacy/index.html', path: '/' },
@@ -71,17 +71,11 @@ const privacyPages = [
 ] as const;
 
 function privacy(): Plugin {
-  const style = here('privacy/style.css');
   return {
     name: 'ariadne-nsd-privacy',
     configureServer(server) {
       server.middlewares.use('/privacy', (request, response, next) => {
         const path = (request.url ?? '/').split('?')[0];
-        if (path === '/style.css') {
-          response.setHeader('Content-Type', 'text/css; charset=utf-8');
-          response.end(readFileSync(style));
-          return;
-        }
         const page = privacyPages.find((entry) => entry.path === path);
         if (page === undefined) {
           next();
@@ -99,11 +93,6 @@ function privacy(): Plugin {
           source: readFileSync(here(page.fileName), 'utf8'),
         });
       }
-      this.emitFile({
-        type: 'asset',
-        fileName: 'privacy/style.css',
-        source: readFileSync(style, 'utf8'),
-      });
     },
   };
 }

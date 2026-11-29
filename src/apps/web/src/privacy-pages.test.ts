@@ -5,7 +5,6 @@ import { describe, expect, it } from 'vitest';
 import privacyDe from '../privacy/de/index.html?raw';
 import privacyEn from '../privacy/index.html?raw';
 import privacyKo from '../privacy/ko/index.html?raw';
-import privacyStyle from '../privacy/style.css?raw';
 import { privacyUrl } from './app';
 
 const pages = [
@@ -66,11 +65,16 @@ describe('privacy pages', () => {
   });
 
   it('T-2464: the pages ask no other server for anything and carry no analytics beacon', () => {
-    expect(privacyStyle).not.toMatch(/url\(|@import/);
+    const styles = pages.map((page) => /<style>([\s\S]*?)<\/style>/.exec(page.html)?.[1]);
+    // Each page carries the same style, so it shows the same opened from the repository.
+    expect(styles[0]).toBeDefined();
+    expect(styles[1]).toBe(styles[0]);
+    expect(styles[2]).toBe(styles[0]);
+    expect(styles[0]).not.toMatch(/url\(|@import/);
     for (const page of pages) {
       expect(page.html).not.toMatch(/<script/i);
       expect(page.html).not.toMatch(/<(img|iframe|link)[^>]+(src|href)="https?:/i);
-      expect(page.html).toContain('<link rel="stylesheet" href="');
+      expect(page.html).not.toMatch(/<link rel="stylesheet"/);
     }
   });
 
