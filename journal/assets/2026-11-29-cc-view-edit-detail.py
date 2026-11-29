@@ -118,6 +118,8 @@ edge('C-28', [(480, 260), (480, 390)])
 # C-12 leaves the shell further left so C-30 can rise without crossing it.
 edge('C-12', [(710, 670), (710, 615), (830, 615), (830, 450)])
 edge('C-30', [(750, 670), (750, 625), (1070, 625), (1070, 580)])
+# Input → session: double-click editing and committing the inline editor skip the registry.
+edge('C-31', [(250, 200), (250, 170), (590, 170), (590, 200)])
 
 ET.indent(tree, space='  ')
 tree.write(out, encoding='unicode')
