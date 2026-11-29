@@ -128,7 +128,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 본체가 �
 	- 치울 것: worktree 폴더 `agy-stage2-3-4` · 브랜치 `agy/stage2-2-3-4`(권한 검사로 막혀 메인테이너가 지움), 폴더 `.claude/worktrees/agy-stage3-4-tests`(git 등록은 뺐으나 긴 경로로 폴더가 남음), [[outbox#확인해 주세요]]의 2026-11-28 저녁 남은 셋
 - [ ] 메인테이너: M87(조작 원칙 열 개 · F3 ~ F8)을 사이트 https://ariadnensd.com/ 에서 확인(F2는 확인함, Pages 배포 뒤) → [[outbox#확인해 주세요]]의 세션 08 항목. 분신은 마침(기록 [[2026-11-28-08-ux-principles]])
 - [ ] 메인테이너: 사이트 https://ariadnensd.com/ 에서 블록 셋 · 독일어(브라우저 언어 또는 설정) · 드롭 표시를 써 보고 [[outbox#확인해 주세요]]의 2026-11-28 항목 확인
-- [ ] 독일어권 홍보 전에: Datenschutz 페이지(분신 datenschutz-page, 이름 · report@, 주소 없음) → 그 독일어를 agy로 검토 → Mastodon 첫 글. 앱 · 홍보 초안의 독일어는 agy 검토를 반영함
+- [ ] ★ 다음 본체가 이어 갈 것(2026-11-30 새벽, 메인테이너가 PC를 끄게 함): 분신 [Datenschutz 페이지](#local_75c4f105-4608-4604-a523-014b02067452)(브랜치 `claude/datenschutz-page-309c7b`, 이름 · report@, 주소 없음, 검사 실패를 고치던 중 커밋하고 멈춤)의 보고 → 그 독일어를 agy로 검토 → merge → 마무리(번역 6건 `pnpm test-list:strict`, 앱이 바뀌어 판 올리기, push). 그 뒤 Mastodon 첫 글. 앱 · 홍보 초안의 독일어는 agy 검토를 반영함 → [[2026-11-29-31-hub-german-promo]]
 - [ ] 새 분신 후보: 사용법 세 언어(`src/apps/manual/pages/ref-*.html`)에 "수업에서 쓰기" 꼭지(Referenz의 Claude-Skill 뒤, [[promotion#교사]]의 안 그대로)
 - [ ] 메인테이너: Edge(와 쓰는 다른 브라우저 · 폰)에서 `https://ariadnensd.com/?nocount`를 한 번 열기 → [[06-web#5.2 방문 수]]
 - [ ] 메인테이너: report@를 받는 Gmail에서 개인 Gmail로 자동 전달을 켜고 시험 메일 → Claude가 예약 작업(https://claude.ai/code/routines/trig_01J1zeLEEXPSFnWbga9aaxei)의 실행 기록 확인 → [[2026-11-22-04-gallery-spa-geeknews-mail]]
