@@ -8,8 +8,6 @@ supersedes:
 superseded-by:
 ---
 
-# ADR-0007: 모델 직렬화 형식 JSON
-
 > [!NOTE] 이후 변경
 > - 2026-11-28: 문서 설정 `locale`의 값에 `"de"`(독일어)가 더해졌다(형식 버전은 그대로). 그 전의 앱은 이 값을 지원하지 않는 언어로 보고 받은 값을 보존한다 → [[0041-drawing-locale-in-document|ADR-0041]], [[01-file-format#3.3 노드별 필드]]
 > - 2026-11-28: 블록의 `kind`에 `endless` · `exit` · `parallel`이 더해졌다(형식 버전은 그대로 1). 새 블록이 든 파일은 그 전의 앱에서 깨진 파일이다 → [[0052-endless-exit-parallel-blocks|ADR-0052]], [[01-file-format#3.3 노드별 필드]]

@@ -8,8 +8,6 @@ supersedes:
 superseded-by:
 ---
 
-# ADR-0038: 빌드는 Vite(웹) · esbuild(Obsidian), 시험은 Vitest · fast-check · Playwright, 코드 검사는 ESLint + Prettier로 하고, 시험 파일은 소스 옆에 둔다
-
 > [!NOTE] 이후 변경
 > - 2026-11-01: 코드의 뼈대를 만들며 버전을 정했다: TypeScript 6.0.3(7은 typescript-eslint가 아직 받지 않음), Node 24 이상(CI도 24), pnpm 12.16.1, Vite 8, Vitest 5, Playwright 1.64, ESLint 10. `editor`의 화면 테스트에는 가짜 DOM으로 happy-dom, React 컴포넌트에는 `@testing-library/react`를 더했다. CI는 웹의 첫 내려받기 크기 예산(540 KB)도 본다 → [[01-architecture#9.2 개발 도구]], [[02-test-architecture#5. 도구와 CI]], [[07-coding-guide#1. 도구가 강제하는 것]]
 > - 2026-11-01 (세션 04): 테스트 아키텍처(유형 · 테스트 더블 · 추적)를 [[02-test-architecture#1. 테스트 아키텍처]]에 적었다. 테스트 목록 [[99-test-list]]은 스크립트(`src/scripts/test-list.mjs`)가 테스트 이름에서 만들고 `pnpm check`가 낡으면 실패한다. Playwright로 휴대폰 흉내(화면 · 터치)와 CPU · 망 감속(Chrome DevTools Protocol)도 쓴다

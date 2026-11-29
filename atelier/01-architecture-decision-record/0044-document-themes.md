@@ -8,8 +8,6 @@ supersedes:
 superseded-by:
 ---
 
-# ADR-0044: 문서에는 테마의 이름만 적고, 테마는 종이의 종류를 가진다
-
 ## 배경
 
 테마([[01-requirements#^r-lay|R-LAY-08]])는 그림의 색 묶음이고, 문서마다 골라 파일에 저장한다. 고대비 화면([[01-requirements#^r-nfr|R-NFR-07]])도 그림 쪽은 테마 하나(고대비)로 한다 → [[ux-decisions#TM1. 테마는 넷 (밝은 · 어두운 · 고대비 · 흑백 인쇄)|TM1]], [[ux-decisions#TM5. 고대비는 화면 색과 테마로 나눈다|TM5]]

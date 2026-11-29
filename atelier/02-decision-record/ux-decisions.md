@@ -8,8 +8,6 @@ tags:
 updated: 2026-11-29
 ---
 
-# UX 결정 모음
-
 > [!abstract] 이 문서는
 > 조작과 화면의 **작은 결정**을 물음 하나에 한 항목씩 모은 곳입니다. 무엇을 골랐고 왜인지, 처음의 추천과 달라졌으면 그 까닭을 적습니다. 큰 결정은 ADR([[atelier/01-architecture-decision-record/README|목록]])과 DR([[atelier/02-decision-record/README|목록]])에 있습니다 → [[dr-0012-decisions-in-atelier|DR-0012]]
 > - **지금의 규칙**은 `docs/`의 [[02-interaction-rules]](조작), [[08-keymap]](키), [[09-visual-design]](모습)에 있습니다. 이 문서는 규칙을 다시 적지 않습니다.

@@ -4,8 +4,6 @@ tags:
   - session
 ---
 
-# 2026-11-28 미뤄 둔 정리와 표 · 코드의 차이
-
 본체가 연 분신. BL3 · BL4 · UN3를 구현할 때 미룬 설계 문서 정리와, [[2026-11-28-20-interaction-table-tests|표 대조 테스트]]가 찾은 표 · 코드의 차이 넷을 처리했다. 브랜치 `claude/interesting-bun-c7f0f9`(worktree `mockup-u3-u6-1d8628`).
 
 ## 흐름

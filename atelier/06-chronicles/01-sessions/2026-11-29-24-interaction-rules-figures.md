@@ -4,8 +4,6 @@ tags:
   - session
 ---
 
-# 2026-11-29 조작 규칙 문서의 그림
-
 분신 세션의 기록. 본체는 `local_533778a8-ae18-48ad-b87c-07da5d99bfef`, 브랜치는 `claude/block-figures-e32f0a`. 모델은 Fable 5.2(effort 중간), 그림 스크립트와 실행은 Sonnet 에이전트.
 
 ## 흐름

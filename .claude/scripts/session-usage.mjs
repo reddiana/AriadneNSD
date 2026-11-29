@@ -120,8 +120,6 @@ tags:
 updated: ${keys.at(-1)}
 ---
 
-# 토큰과 세션 시간
-
 (← [[atelier/06-chronicles/01-sessions/README|세션 기록]])
 
 AriadneNSD를 만들면서 쓴 토큰과 세션 시간의 누적입니다. 마무리와 매듭 때 \`node .claude/scripts/session-usage.mjs\`가 Claude Code의 로컬 대화 기록에서 집계해 이 문서를 다시 만듭니다. 손으로 고치지 않습니다.

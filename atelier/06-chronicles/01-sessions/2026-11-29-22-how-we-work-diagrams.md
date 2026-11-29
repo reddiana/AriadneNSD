@@ -4,8 +4,6 @@ tags:
   - session
 ---
 
-# 2026-11-29 일하는 방식의 그림: 관계 · 매듭 · 마무리
-
 분신 세션의 기록. 본체는 `local_128252be-7657-421e-bf97-88f7f66dca91`, 브랜치는 `claude/how-we-work-svg-8d0d1e`.
 
 ## 흐름

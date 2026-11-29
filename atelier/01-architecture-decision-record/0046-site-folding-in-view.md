@@ -8,8 +8,6 @@ supersedes:
 superseded-by:
 ---
 
-# ADR-0046: 펴 보인 호출 블록의 접힘은 경로마다 view.folded에 경로를 앞에 붙여 저장한다
-
 > [!NOTE] 이후 변경
 > - 2026-11-21: 펴 보인 곳에서 접고 펴는 것(경로를 앞에 붙인 `view.folded`의 항목을 넣고 빼는 것)과 펴 보기도 실행 취소의 대상이 되었다 → [[0048-folding-is-undoable|ADR-0048]]
 > - 2026-11-21: 처음 펼 때 Method의 접기 영역도 그 자리의 접기 영역(`siteFolds`)으로 복사하고, 그 뒤로 그 자리에는 Method의 접기 영역을 그리지 않는다. `b4/`는 "복사함"의 표시도 되고, Method에 접기 영역이 있으면 파일에 언제나 적는다. 경로 뒤의 항목(`b4/r3`)은 분기 · 반복 블록만 남는다 → [[0047-copy-method-folds-at-first-open|ADR-0047]], [[ux-decisions#CB14. 펴 보인 곳의 접기 영역은 처음 펼 때 복사한다|CB14]]

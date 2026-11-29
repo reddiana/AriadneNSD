@@ -4,8 +4,6 @@ tags:
   - session
 ---
 
-# 2026-11-29 분신: 3단계 구현 3-1 (세션과 텍스트 흐름)
-
 본체가 연 분신의 기록. 메인테이너: "3-1 합시다." [[0056-field-table-and-commit-defaults|ADR-0056]]의 구현 묶음 3-1([[field-and-commit-spike#9. 단계와 순서]])을 구현했다. 브랜치 `claude/stage3-1-session-text-flow-ed9b91`.
 
 ## 한 것

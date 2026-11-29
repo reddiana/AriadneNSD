@@ -4,8 +4,6 @@ tags:
   - session
 ---
 
-# 2026-11-27 스킬을 Anthropic Directory에 낼 준비, claude.ai에서 써 보기, 링크는 한 번만
-
 ## 흐름
 
 1. **공식 배포.** 메인테이너: "우리 스킬을 공식적으로 배포할만 한가요?" → 에이전트가 공식 문서를 조사. 받는 곳은 Anthropic Directory 하나(claude.ai/directory/manage › 새로 제출 › Plugin bundle, 유료 플랜, 사람이 심사, 새 판마다 안전 검사). `claude-plugins-official`은 제출을 받지 않고, community 저장소는 폼으로 받는 읽기 전용 사본. 기준: `claude plugin validate --strict`(`--profile directory`), 이름 · 설명 · author · version · license · homepage, README가 실행 · 전송하는 것을 모두 설명, 읽을 수 있는 소스, 데이터를 모으면 개인정보 정책, 확인된 지원 연락처, SKILL.md 500줄 · 설명 1,024자 이하. 우리 상태를 표로 대 보고, 구멍은 아이콘 · README · claude.ai에서 써 보지 않음

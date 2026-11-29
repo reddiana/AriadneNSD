@@ -4,8 +4,6 @@ tags:
   - session
 ---
 
-# 2026-11-29 삭제 뒤 선택의 결함 둘
-
 분신 세션의 기록. 본체는 `local_533778a8-ae18-48ad-b87c-07da5d99bfef`, 브랜치는 `claude/delete-selection-ca595b`. 모델은 Sonnet 5.5.
 
 ## 흐름

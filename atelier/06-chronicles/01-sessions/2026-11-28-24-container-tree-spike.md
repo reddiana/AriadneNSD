@@ -4,8 +4,6 @@ tags:
   - session
 ---
 
-# 2026-11-28 1단계 스파이크: 컨테이너 트리
-
 본체가 연 분신(Fable). [[2026-11-28-17-interaction-abstraction-review|추상화 검토]]의 1단계와 1′(컨테이너 트리, 대상 해석, 삽입 위치, 이동 명령을 `moveTo`로)을 실제 코드로 확인하고 [[0054-command-target-resolution|ADR-0054]]를 그 결과로 다듬었다. 코드 브랜치 `claude/spike-container-tree-ca300b`(worktree `spike-container-tree-ca300b`, merge하지 않음), 문서 브랜치 `claude/spike-container-tree-docs`(merge함). 결과는 [[container-tree-spike]]에 있다.
 
 ## 흐름

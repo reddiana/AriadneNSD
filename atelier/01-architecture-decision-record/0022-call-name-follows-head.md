@@ -8,8 +8,6 @@ supersedes:
 superseded-by:
 ---
 
-# ADR-0022: 호출 블록의 이름은 Method의 머리를 따른다
-
 > [!NOTE] 이후 변경
 > - 2026-11-28: 괄호 안이 빈 헤더(`reset()`)도 받는 것이 없는 Method로 본다. 아래의 "괄호가 없으면 … 받는 것이 없다"에 빈 괄호가 더해졌다. 호출 블록에 보이는 `()`는 그대로다 → [[ux-decisions#CB18. 빈 괄호의 Method는 받는 것이 없다|CB18]]
 > - 2026-11-21: 다른 문서의 Method 호출을 철회하고, Method를 잃은 호출 블록(`lost`)과 다른 문서의 Method(`external`)를 이름을 적는 호출 블록(`named`)으로 합쳤다. Method가 없어지면 호출 블록은 보이던 이름을 적은 호출 블록이 되어 실선이고 편집할 수 있으며, "Method 만들기"로 다시 잇는다. 위의 2026-10-17 "다른 문서의 Method를 부르면"은 지금 해당하지 않는다 → [[0049-call-without-method-is-named|ADR-0049]], [[requirement-changes#^r-withdrawn|R-BLK-09]], [[01-requirements#^r-edit|R-EDIT-26]]

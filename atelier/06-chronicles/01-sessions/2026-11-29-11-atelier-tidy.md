@@ -4,8 +4,6 @@ tags:
   - session
 ---
 
-# 2026-11-29 분신: atelier 정리
-
 본체가 연 분신의 기록. 브랜치 `claude/atelier-tidy-603197`(worktree `mockup-u3-u6-1d8628`). 코드는 바꾸지 않았다.
 
 ## 과제

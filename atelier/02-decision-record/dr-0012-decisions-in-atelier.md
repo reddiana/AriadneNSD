@@ -8,8 +8,6 @@ supersedes:
 superseded-by:
 ---
 
-# DR-0012: 결정의 원본은 모두 atelier/에 두고, 작은 UX 결정은 UX 결정 모음 하나에 모은다
-
 ## 배경
 
 2026-10-17에 결정 기록을 ADR과 DR로 나눴다([[dr-0001-split-decision-records|DR-0001]]). 그때 옮긴 것은 ADR 가운데 아키텍처가 아닌 열 개였다. `docs/02-ux-design/05-ux-decisions`(조작과 화면의 작은 결정 Q1~Q23)는 ADR이 아니라 그 범위 밖이었고, 같은 날 CLAUDE.md에 "조작과 화면의 작은 결정은 DR이 아니라 05-ux-decisions에 둔다"고 적었다. 작은 결정이 많아 하나마다 DR 파일을 두기 무겁고, 열린 물음을 방문자가 `docs/`에서 보게 하려는 까닭이었다.

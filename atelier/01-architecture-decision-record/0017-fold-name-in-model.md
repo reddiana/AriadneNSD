@@ -8,8 +8,6 @@ supersedes:
 superseded-by:
 ---
 
-# ADR-0017: 접는 범위의 이름은 모델에 저장한다
-
 > [!NOTE] 이후 변경
 > - 2026-11-28: 접기 영역의 곁에 삽입 · 붙여넣기를 할 때 그 영역을 포함하는 영역은 끝이 같아도 블록을 받는다(드롭과 같음). `core`는 선택이 아니라 위치(`to` · `side` · `inside`)를 받는다 → [[ux-decisions#TG1. 겹친 접기 영역의 곁은 키와 드롭이 같다|TG1]], [[0054-command-target-resolution|ADR-0054]]
 > - 2026-11-28: 위 · 아래 이동의 접기 영역 규칙은 `core`의 `move`가 아니라 `editor`의 컨테이너 트리가 정하고 `core`의 `moveTo`가 실행한다. 같은 줄 안의 이동은 접기 영역을 한 번에 계산한다 → [[0054-command-target-resolution|ADR-0054]], [[01-model#4.3 규칙 F: 접기 영역의 범위가 시퀀스 밖으로 나갈 때]]

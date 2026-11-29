@@ -8,8 +8,6 @@ supersedes:
 superseded-by:
 ---
 
-# DR-NNNN: 결정 제목
-
 > [!NOTE] 이후 변경
 > - YYYY-MM-DD: 무엇이 달라졌는지 한 줄 → 링크
 

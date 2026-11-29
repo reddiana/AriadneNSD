@@ -8,8 +8,6 @@ supersedes:
 superseded-by:
 ---
 
-# ADR-0003: 구현 언어 TypeScript
-
 > [!NOTE] 이후 변경
 > - 2026-11-29: 블록 종류는 종류마다의 `switch`의 완전성 검사에 의존하지 않고 `core`의 블록 종류 표와 접근자로 다룬다. `switch`는 표의 모듈과 모양 · 형식 · 아이콘 모듈에만 두고, 경계는 타입 정보를 쓰는 ESLint 규칙 `block-kind-compare`가 검사한다([[03-quality-attribute-scenarios#QA-12 블록 종류 추가|QA-12]]) → [[0055-block-kind-descriptor|ADR-0055]]
 > - 2026-10-25: IDE 플러그인이 대상이 되어(2026-10-14) IntelliJ 셸의 호스트 쪽은 TypeScript 밖일 수 있다(웹뷰 안의 편집기는 그대로 TypeScript) → [[01-requirements#2.7 IDE 플러그인 (나중에)]], [[0036-code-layout|ADR-0036]]

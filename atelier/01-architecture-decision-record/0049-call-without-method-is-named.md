@@ -8,8 +8,6 @@ supersedes:
 superseded-by:
 ---
 
-# ADR-0049: Method가 없는 호출 블록은 이름 호출 하나로
-
 ## 배경
 
 호출 블록이 호출하는 것(`CallTarget`)은 넷이었다([[01-model#1.5 호출 블록]]의 그때 모습).

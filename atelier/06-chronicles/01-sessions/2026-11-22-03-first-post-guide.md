@@ -5,8 +5,6 @@ tags:
 date: 2026-11-22
 ---
 
-# 2026-11-22 처음 올리는 사람의 안내, 갤러리로 가는 링크
-
 "GeekNews, Hacker News, Reddit에 뭘 올려본 적이 한 번도 없어요. 그리고 알고리즘에 관심있는 프로그래머라면 https://www.geeksforgeeks.org/ 에 모여있지 않을까요?"로 시작했다.
 
 ## 논의 흐름

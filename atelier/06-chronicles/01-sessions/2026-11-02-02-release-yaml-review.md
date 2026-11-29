@@ -5,8 +5,6 @@ tags:
 date: 2026-11-02
 ---
 
-# 2026-11-02 GitHub Releases에 v0.1.0, inbox: nschart 코드 블록과 yaml
-
 메인테이너: "1. GitHub Releases에 v0.1.0 해주세요 2. inbox 검토해주세요."
 
 ## GitHub Releases v0.1.0

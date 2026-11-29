@@ -4,8 +4,6 @@ tags:
   - session
 ---
 
-# 2026-11-28 조작 변경 여덟의 구현
-
 본체가 연 분신. 대원칙 검토에서 정한 조작 변경 여덟(DF4 · FM1 · PH1 · PS1 · WH1 · UN2 · HC1 · BL2)을 구현. 브랜치 `claude/suspicious-zhukovsky-27e407`.
 
 ## 흐름

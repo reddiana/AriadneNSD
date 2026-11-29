@@ -8,8 +8,6 @@ supersedes:
 superseded-by:
 ---
 
-# DR-0019: 번들 글꼴의 이름은 AriadneNSD Mono로 한다
-
 ## 배경
 
 기본 블록 글꼴은 D2Coding이다([[0034-default-block-font|ADR-0034]]). 앱은 한자를 빼고 문자를 추린 판을 번들하고, 저장 파일에는 그 그림에 쓰인 문자만 남긴 서브셋을 넣는다([[0026-bundled-font-metrics|ADR-0026]], [[0039-woff-subset-font|ADR-0039]]). OFL 1.1의 3항은 고친 글꼴(서브셋 · 형식 변환 포함)에 예약 글꼴 이름(Reserved Font Name) "D2Coding"을 쓰지 못하게 한다. 그래서 MVP 개발(2026-11-01)에서 Claude가 이름을 `AriadneNSD Block`으로 지었다.
