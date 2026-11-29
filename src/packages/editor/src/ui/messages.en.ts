@@ -58,10 +58,9 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.6.6 makes text entry and selection after creating and unwrapping blocks more predictable.\n' +
-    '- Text you type right after creating a block is one undo step with creating it, so a single Undo takes back both\n' +
-    '- Unwrapping a control block that holds nothing selects the next block instead of leaving nothing selected\n' +
-    '- Dropping next to an empty block, and making a folding region on a collapsed branch inside an expanded call block, now work as expected',
+    '0.6.7 fixes two problems with what happens after Delete and Cut.\n' +
+    '- Deleting or cutting a block next to a collapsed folding region now selects the region, not a hidden block inside it\n' +
+    '- When Delete or Cut takes the last of a diagram without a header, it no longer fails with "Something went wrong" or leaves nothing selected; the diagram beside it is selected',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',

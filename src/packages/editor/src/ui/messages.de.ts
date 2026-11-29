@@ -60,10 +60,9 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.6.6 macht Texteingabe und Auswahl beim Erstellen und Auflösen von Blöcken berechenbarer.\n' +
-    '- Text, den Sie direkt nach dem Erstellen eines Blocks eingeben, bildet mit dem Erstellen einen einzigen Rückgängig-Schritt; ein Rückgängig macht beides rückgängig\n' +
-    '- Wird ein leerer Steuerblock aufgelöst, wird der nächste Block ausgewählt, statt nichts auszuwählen\n' +
-    '- Ablegen neben einem leeren Block und das Anlegen eines Faltbereichs in einem eingeklappten Zweig innerhalb eines aufgeklappten Aufrufblocks funktionieren jetzt wie erwartet',
+    '0.6.7 behebt zwei Fehler beim Löschen und Ausschneiden.\n' +
+    '- Wird ein Block neben einem eingeklappten Faltbereich gelöscht oder ausgeschnitten, wird jetzt der Faltbereich ausgewählt und kein verborgener Block darin\n' +
+    '- Verschwindet beim Löschen oder Ausschneiden ein Diagramm ohne Kopf, schlägt das nicht mehr mit „Etwas ist schiefgegangen“ fehl und die Auswahl geht nicht verloren; das benachbarte Diagramm wird ausgewählt',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',
