@@ -15,6 +15,7 @@ tags:
 3. 꼭지 안에 넣을 기능은 독일어 사용법(`src/apps/manual/pages/ref-de.html`), 예제 · 갤러리 소스에서 확인: PNG · SVG · PDF 내보내기(PDF는 A4로 나눔), 인쇄, 흑백 인쇄 테마, 공유 링크의 보기 모드("편집"은 사본), 브라우저 언어가 독일어면 독일어 화면, 블록 텍스트의 언어(Python · Java), AI에게 그려 달라고 하기. 터치는 시험하지 않아 꼭지에 넣지 않음.
 4. [[promotion]]의 "교사" 절에 채널마다 올리는 법(표) · 독일어권 차례 · 경쟁 도구가 알려진 길을, 새 절에 "초안 6: 독일어권 교사"(Mastodon 스레드 두 글, Bluesky, 운영자에게 보내는 메일)와 "사용법 꼭지 안: 수업에서 쓰기 (Im Unterricht)"를 적음.
 5. 메인테이너에게 고르는 창으로 물음. 네 가지 모두 답을 받음(아래).
+6. 본체가 effort를 high로 올려 첫 턴의 결론을 다시 확인함(`f3d2d12`). 꼭지 안의 메뉴 이름 · 예제 이름은 화면 문구(`messages.de.ts`)와 맞았고, 브라우저 언어를 따르는 것도 코드(`screenLocale`)로 확인함. 고친 것: bildung.social은 가입 사유가 필수(서버 API)라 사유 초안을 더함, 자기소개의 남성형 "Softwareentwickler"를 성 없는 "Ich entwickle Software"로(메인테이너가 고름), 언어 설정의 경로를 "Datei › Einstellungen… › Sprache der Oberfläche"로, 글자 수를 셈(Mastodon 434 · 420 / 500, Bluesky 238 / 300).
 
 ## 결정 (2026-11-29, 메인테이너)
 
