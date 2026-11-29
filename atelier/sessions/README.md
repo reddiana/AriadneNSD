@@ -121,3 +121,4 @@ updated: 2026-10-25
 - [[2026-11-29-11-atelier-tidy|2026-11-29 atelier 정리: backlog의 끝난 항목, spikes/ 폴더, status 줄이기]]
 - [[2026-11-29-12-sketchbook-by-topic|2026-11-29 sketchbook을 주제별 분야로]]
 - [[2026-11-29-13-stage3-3-rest-commands|2026-11-29 3단계 구현 3-3: 나머지 명령의 after · UW1]]
+- [[2026-11-29-14-architecture-doc-refresh|2026-11-29 아키텍처 문서의 도식화 · 현행화와 3-4 문서 몫]]
