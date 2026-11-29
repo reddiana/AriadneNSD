@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1154" height="696" viewBox="0 0 1154 696">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="5d15fa9638d1dc999d7e535d57ac49a4423d5e893ee37bfff20ab8b353aeeca5"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="c5984ccf05637261f8a6d74553df6112ba19c3975720eb3bd996a41db7b30bbc"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 1,
@@ -176,7 +176,7 @@
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
-<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">life_step(grid)</tspan></text>
 <path d="M24 64 L1130 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="1106" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -206,7 +206,7 @@
 <text x="717" y="304" font-size="13" fill="#151a22" xml:space="preserve">nxt[r][c] = 0    # stirbt an Vereinsamung oder Überbevölkerung</text>
 <rect x="24" y="316" width="1106" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="336" font-size="13" fill="#151a22" xml:space="preserve">return nxt</text>
-<text x="24" y="404" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="404" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="421" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">live_neighbors(grid, r, c)</tspan></text>
 <path d="M24 432 L699 432" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="432" width="675" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>

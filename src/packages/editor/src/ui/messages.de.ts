@@ -35,7 +35,7 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'status.nothingSelected': 'Nichts ausgewählt',
   'status.readOnly': 'Nur ansehen',
   'status.readOnly.otherTab': 'Nur ansehen · wird in einem anderen Tab bearbeitet',
-  'status.readOnly.otherTab.hint': 'Schließen Sie diesen Tab, um hier zu bearbeiten.',
+  'status.readOnly.otherTab.hint': 'Schließen Sie den anderen Tab, um hier zu bearbeiten.',
   'status.unsaved': 'Nicht gespeichert',
   'palette.label': 'Befehlspalette',
   'palette.placeholder': 'Befehlsnamen eingeben',
@@ -92,7 +92,7 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'examples.menuLead':
     'Ein Beispiel öffnet sich als neues Dokument. Dieses Dokument wird geschlossen; ein aus einer Datei geöffnetes Dokument stellen Sie wieder her, indem Sie die Datei erneut öffnen.',
   'examples.blankWelcome': 'Mit einem leeren Dokument beginnen',
-  'examples.blankWelcomeWhat': 'Wird nicht mehr gefragt',
+  'examples.blankWelcomeWhat': 'Danach wird nicht mehr gefragt',
   'examples.blank': 'Leeres Dokument',
   'examples.blankWhat': 'Neues Dokument',
   'examples.openFile': 'Datei öffnen…',

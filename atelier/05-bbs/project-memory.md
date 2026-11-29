@@ -108,6 +108,7 @@ updated: 2026-11-29
 | `atelier/` 문서 배치 다시: 번호 붙은 폴더(`01-architecture-decision-record` ~ `06-chronicles`, 사이트는 `bbs` · `chronicles`), `status` → `project-memory`, 홍보 문서 공개 | 메인테이너 (2026-11-29, Obsidian에서 직접 옮김) → [[2026-11-29-25-atelier-layout]] | 사이트에 있음(옛 주소는 열리지 않음) | `fe11d7b` |
 | 사이트: 스키마 문서 클래스 다이어그램의 Syntax error(결함), `check-mermaid.mjs`가 Chromium에서 그려 검사, 문서 breadcrumb의 Home은 `/about/ko`로 | 메인테이너 (2026-11-29, 로컬 사이트에서 확인) → [[2026-11-29-27-model-schema-mermaid]] | main에 merge, push 전 | `a92fae1` `54915de` `fd93230` |
 | 독일어 알림의 블록 이름을 툴바와 같게(Verzweigung · Fallauswahl · -Schleife) | 메인테이너 (2026-11-29) | main에 있음, push 전 | `bbf15e3` |
+| 독일어 오역 · 용어 고침(agy 검토 12건), 그림 머리글 라벨 · 기본 이름이 문서 언어를 따름(Ereignis · Methode) | 메인테이너 (2026-11-29), [[ux-decisions\|DL3]] → [[2026-11-29-30-de-wording-fix]] | main에 merge, push 전(판 올리기 대상, 번역 6건 남음) | `da49dd1` |
 | 독일어권 교사 홍보: Mastodon 먼저, Fediverse는 ihr/du, INFOS 2027은 하지 않음, 초안 6, 사용법 꼭지 안 "수업에서 쓰기 (Im Unterricht)" 승인 | 메인테이너 (2026-11-29) → [[2026-11-29-29-de-teacher-promo]], [[promotion#교사]] | main에 merge, push 전 | `afa1171` `7f37b0e` `f3d2d12` `10748f7` |
 
 ## 긴 작업 대기열
@@ -116,7 +117,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 본체가 �
 
 | 세션 | 할 일 | 대상 커밋 | 상태 | 순서 · 조건 |
 | --- | --- | --- | --- | --- |
-| de-wording-fix | manual-shots → 전체 check → e2e | `f5a79b7` 뒤 캡처 커밋 | 허락 | shots를 먼저 커밋한 뒤 그 커밋에서 |
+| datenschutz-page | 사이트 빌드(`site/self-host-assets.mjs`: 글꼴 136개 · Mermaid, 외부 CDN 없음) → 전체 check → e2e | `c48c246` → `188c429` | 끝(빌드 통과 · check 통과(deps 고침) · e2e 86 + T-0525 재시도 통과) | e2e 워커 1(밤사이). 로컬 서버(앱 `/privacy/de/` · 도움말 메뉴, 사이트 `/about`)는 홍월님이 돌아온 뒤 |
 
 ## 이번과 다음 세션에 할 것
 
@@ -128,7 +129,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 본체가 �
 	- 치울 것: worktree 폴더 `agy-stage2-3-4` · 브랜치 `agy/stage2-2-3-4`(권한 검사로 막혀 메인테이너가 지움), 폴더 `.claude/worktrees/agy-stage3-4-tests`(git 등록은 뺐으나 긴 경로로 폴더가 남음), [[outbox#확인해 주세요]]의 2026-11-28 저녁 남은 셋
 - [ ] 메인테이너: M87(조작 원칙 열 개 · F3 ~ F8)을 사이트 https://ariadnensd.com/ 에서 확인(F2는 확인함, Pages 배포 뒤) → [[outbox#확인해 주세요]]의 세션 08 항목. 분신은 마침(기록 [[2026-11-28-08-ux-principles]])
 - [ ] 메인테이너: 사이트 https://ariadnensd.com/ 에서 블록 셋 · 독일어(브라우저 언어 또는 설정) · 드롭 표시를 써 보고 [[outbox#확인해 주세요]]의 2026-11-28 항목 확인
-- [ ] 독일어 검증: 독일어를 아는 사람이 없어 agy(Gemini 4 Carbon)가 검토함(요청 `20261129-232749`, 답이 옴 → 본체가 읽고 고칠 것을 정함). 홍보 초안 6과 꼭지 안의 독일어는 다음 요청으로
+- [ ] ★ 다음 본체가 이어 갈 것(2026-11-30 새벽, 메인테이너가 PC를 끄게 함): 분신 [Datenschutz 페이지](#local_75c4f105-4608-4604-a523-014b02067452)(브랜치 `claude/datenschutz-page-309c7b`, 이름 · report@, 주소 없음, 모두 커밋됨 `c48c246`, 분신이 홍월님 답을 기다림: 링크 자리 · 2단계 인증 · Gmail 필터)의 보고 → 그 독일어를 agy로 검토(요청 `20261130-010000`을 써 둠, 홍월님이 agy에서 `/handoff`) → merge → 마무리(번역 6건 `pnpm test-list:strict`, 앱이 바뀌어 판 올리기, push). 그 뒤 Mastodon 첫 글. 앱 · 홍보 초안의 독일어는 agy 검토를 반영함 → [[2026-11-29-31-hub-german-promo]]
 - [ ] 새 분신 후보: 사용법 세 언어(`src/apps/manual/pages/ref-*.html`)에 "수업에서 쓰기" 꼭지(Referenz의 Claude-Skill 뒤, [[promotion#교사]]의 안 그대로)
 - [ ] 메인테이너: Edge(와 쓰는 다른 브라우저 · 폰)에서 `https://ariadnensd.com/?nocount`를 한 번 열기 → [[06-web#5.2 방문 수]]
 - [ ] 메인테이너: report@를 받는 Gmail에서 개인 Gmail로 자동 전달을 켜고 시험 메일 → Claude가 예약 작업(https://claude.ai/code/routines/trig_01J1zeLEEXPSFnWbga9aaxei)의 실행 기록 확인 → [[2026-11-22-04-gallery-spa-geeknews-mail]]

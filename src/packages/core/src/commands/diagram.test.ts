@@ -361,6 +361,16 @@ describe('defaultHeadName', () => {
     expect(defaultHeadName(content, 'event')).toBe('Event 3');
     expect(defaultHeadName(content, 'method')).toBe('Method 1');
   });
+
+  it('T-2442 · R-NFR-04: is in the drawing language of the document: German says Ereignis and Methode', () => {
+    const named = contentWith(diagram('d1', event('Ereignis 1'), [proc('b1')]));
+    const inGerman = { ...named, settings: { ...named.settings, locale: 'de' as const } };
+    expect(defaultHeadName(inGerman, 'event')).toBe('Ereignis 2');
+    expect(defaultHeadName(inGerman, 'method')).toBe('Methode 1');
+    const inKorean = { ...named, settings: { ...named.settings, locale: 'ko' as const } };
+    expect(defaultHeadName(inKorean, 'event')).toBe('Event 1');
+    expect(defaultHeadName(inKorean, 'method')).toBe('Method 1');
+  });
 });
 
 describe('empty parentheses receive nothing (R-BLK-07, UX CB18)', () => {

@@ -427,7 +427,7 @@ function deRaft(): ReadonlyArray<DiagramSpec> {
                 'if',
                 'Commit-Index des Leaders > meiner?',
                 [
-                  'Meinen Commit-Index erhöhen\n(auf den kleineren Wert von Commit-Index\ndes Leaders und meinem letzten Index)',
+                  'Meinen Commit-Index erhöhen\n(auf den kleineren Wert aus dem Commit-Index\ndes Leaders und meinem letzten Index)',
                   apply,
                 ],
                 [''],

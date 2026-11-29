@@ -88,6 +88,18 @@ describe('folded branches and loop bodies (R-EDIT-13)', () => {
     expect(nodeOf(result, 'loop', 'b1').head.height).toBeGreaterThan(0);
   });
 
+  it('T-2440 · R-NFR-04: fold: a folded row of one block is worded in the singular', () => {
+    const folded = (locale: 'en' | 'ko' | 'de', blocks: Block[]): string => {
+      const loop = whileBlock('b1', 'i < n', blocks);
+      const doc = inLocale(withView(docOf(loop), { folded: ['b1'] }), locale);
+      return nodeOf(layout(doc), 'foldedSeq', 'b1').text;
+    };
+    expect(folded('en', [process('b2', 'a')])).toBe('1 block');
+    expect(folded('ko', [process('b2', 'a')])).toBe('블록 1개');
+    expect(folded('de', [process('b2', 'a')])).toBe('1 Block');
+    expect(folded('de', [process('b2', 'a'), process('b3', 'b')])).toBe('2 Blöcke');
+  });
+
   it('T-1115: fold: ids the view names that are gone are ignored', () => {
     const plain = layout(docOf(twoBranches));
     const stale = layout(withView(docOf(twoBranches), { folded: ['r9', 'f9'], opened: [['b9']] }));
@@ -160,6 +172,19 @@ describe('fold regions (R-EDIT-14, R-EDIT-23)', () => {
     const words = { locale: 'ko', resultSymbol: '←', diagrams: new Map() } as const;
     expect(defaultFoldName(words, [process('b1', 'a\nb')])).toBe('a');
     expect(defaultFoldName(words, [process('b1', ''), process('b2')])).toBe('(빈 블록) 외 1개');
+  });
+
+  it('T-2441 · R-NFR-04: fold: the default name counts one other block in the singular', () => {
+    const name = (locale: 'en' | 'ko' | 'de', count: number): string => {
+      const words = { locale, resultSymbol: '←', diagrams: new Map() } as const;
+      const held = [process('b1', 'a'), process('b2', 'b'), process('b3', 'c')];
+      return defaultFoldName(words, held.slice(0, count));
+    };
+    expect(name('de', 1)).toBe('a');
+    expect(name('de', 2)).toBe('a und 1 weiterer');
+    expect(name('de', 3)).toBe('a und 2 weitere');
+    expect(name('en', 2)).toBe('a and 1 more');
+    expect(name('ko', 2)).toBe('a 외 1개');
   });
 
   it('T-1121: fold: the frame and the cell are drawn with the fold colors; a default name is slanted', () => {

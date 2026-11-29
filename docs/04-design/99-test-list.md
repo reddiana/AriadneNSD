@@ -17,15 +17,15 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 439 | - | 492 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 440 | - | 493 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 236 | - | 272 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 47 | 83 | - | 153 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
-| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
+| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 174 | - | 176 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 87 | 290 | 1247 | 5 | 1629 |
+| 합계 | 87 | 290 | 1251 | 5 | 1633 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 36개, 테스트 492개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 36개, 테스트 493개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -288,7 +288,7 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 
 ### [단위] `packages/core/src/commands/diagram.test.ts`
 
-헤더와 다이어그램의 명령(editHead · setHead · newDiagram · deleteDiagram · moveDiagram · setSettings · defaultHeadName) · 빈 괄호는 받는 것이 없다(R-BLK-07, UX CB18). Vitest · 테스트 34개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-07]], [[ux-decisions|UX CB18]].
+헤더와 다이어그램의 명령(editHead · setHead · newDiagram · deleteDiagram · moveDiagram · setSettings · defaultHeadName) · 빈 괄호는 받는 것이 없다(R-BLK-07, UX CB18). Vitest · 테스트 35개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-07]], [[ux-decisions|UX CB18]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -325,6 +325,7 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 | T-0130 | 헤더의 모양을 바꾼다 | [[01-requirements#^r-lay\|R-LAY-10]] |
 | T-0131 | 01-model 4: 같은 설정이면 내용은 그대로다 | - |
 | T-0132 | "Event n"이나 "Method n"이고, n은 쓰이지 않은 가장 작은 수다 | [[01-requirements#^r-blk\|R-BLK-10]] |
+| T-2442 | is in the drawing language of the document: German says Ereignis and Methode | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-1800 | 괄호 안을 비우면 인자를 지우고, 아무것도 채우지 않는다 | [[ux-decisions\|UX CB18]] |
 
 ^t-packages-core-src-commands-diagram-test-ts
@@ -2590,7 +2591,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ## 7. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 16개, 테스트 173개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 16개, 테스트 176개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -2632,18 +2633,20 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ### [단위] `packages/core/src/layout/fold-layout.test.ts`
 
-접힌 것, 접기 영역, 펴 보인 호출 블록의 레이아웃과 렌더링 (02-layout 1.6). Vitest · 테스트 25개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-13]], [[01-requirements#^r-edit|R-EDIT-14]], [[01-requirements#^r-edit|R-EDIT-23]], [[01-requirements#^r-edit|R-EDIT-15]], [[01-requirements#^r-edit|R-EDIT-16]], [[ux-decisions|UX NF1]], [[03-quality-attribute-scenarios#1. 목록|QA-07]].
+접힌 것, 접기 영역, 펴 보인 호출 블록의 레이아웃과 렌더링 (02-layout 1.6). Vitest · 테스트 27개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-13]], [[01-requirements#^r-edit|R-EDIT-14]], [[01-requirements#^r-edit|R-EDIT-23]], [[01-requirements#^r-edit|R-EDIT-15]], [[01-requirements#^r-edit|R-EDIT-16]], [[ux-decisions|UX NF1]], [[03-quality-attribute-scenarios#1. 목록|QA-07]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-1113 | fold: 접힌 분기는 "블록 n개" 한 줄이고, 그 안의 블록은 그 줄의 상자를 받는다 | - |
 | T-1114 | fold: 접힌 줄은 그림 문구의 언어로 표시하고, 제어 블록 안의 블록까지 센다 | - |
+| T-2440 | fold: a folded row of one block is worded in the singular | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-1115 | fold: 뷰 상태가 가리키는 없는 id는 무시한다 | - |
 | T-1116 | fold: 접힌 접기 영역은 기본 이름이 든 한 칸이고, 그 안의 블록은 그 칸의 상자를 받는다 | - |
 | T-1117 | fold: 이름 띠를 켠 펴진 접기 영역은 맨 위에 띠가 있고, 그 안의 블록 뒤에 렌더링한다 | - |
 | T-1118 | fold: 테두리 안의 테두리는 양옆과 아래로 들어가고, 이어진 테두리 사이에는 틈이 있다 | - |
 | T-1119 | fold: 이름 띠를 끄면 펴진 접기 영역은 없는 것과 똑같이 렌더링한다 | - |
 | T-1120 | fold: 기본 이름은 첫 블록의 첫 줄이고, 텍스트가 없으면 "(빈 블록)"이다 | - |
+| T-2441 | fold: the default name counts one other block in the singular | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-1121 | fold: 테두리와 접힌 칸은 접기 영역의 색으로 그리고, 기본 이름은 기울여 쓴다 | - |
 | T-1174 | 펼친 접기 영역은 이름 띠 아래의 구조선을 렌더링한다 | [[defects#BUG-16\|BUG-16]] |
 | T-1122 | peek: 펴 보인 호출 블록은 띠 아래에 Method의 블록을 자기 id 뒤의 화면 id로 보인다 | - |
@@ -2666,7 +2669,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ### [단위] `packages/core/src/layout/layout.test.ts`
 
-레이아웃: 블록 · 짧은 분기 · 클릭 영역 · 헤더(02-layout 1.5) · 여러 다이어그램(02-layout 1.7) · 속성 · 크기. 속성 기반 (fast-check) · 테스트 37개. 파일 전체가 확인하는 것: [[ux-decisions|UX SB1]].
+레이아웃: 블록 · 짧은 분기 · 클릭 영역 · 헤더(02-layout 1.5) · 여러 다이어그램(02-layout 1.7) · 속성 · 크기. 속성 기반 (fast-check) · 테스트 38개. 파일 전체가 확인하는 것: [[ux-decisions|UX SB1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2697,6 +2700,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | T-0463 | 모양이 있는 헤더는 모자(16px) + 텍스트 + 2·pad-y 높이이고, 본문 위에 있다 | - |
 | T-0464 | 모양이 있는 헤더의 폭은 적어도 텍스트 + 2·pad-x + 24px다 | - |
 | T-0465 | "제목처럼" 헤더는 16 + 18 + 6 = 40px 높이이고 여백이 없다 | - |
+| T-2443 | the label over a header like a title is in the drawing language | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-0466 | 헤더 없는 다이어그램은 헤더 노드가 없고 블록에서 클릭된다 | - |
 | T-0467 | 02-layout 1.1: 헤더는 그 위 어디서나 클릭된다 | - |
 | T-0468 | Method를 Event 오른쪽에 88px 떨어뜨려 둔다 | - |

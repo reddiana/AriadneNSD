@@ -172,6 +172,8 @@ export type LayoutNode =
       readonly kind: 'diagramHead';
       readonly id: Id;
       readonly headKind: 'event' | 'method';
+      /** The kind in the drawing language, drawn over a header like a title. */
+      readonly label: string;
       readonly style: 'shape' | 'title';
       readonly box: Box;
       readonly text: PlacedText;

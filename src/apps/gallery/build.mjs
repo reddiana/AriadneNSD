@@ -69,10 +69,10 @@ const text = {
   de: {
     title: 'Algorithmengalerie',
     description: (n) =>
-      `${n} Algorithmen, von der binären Suche bis Raft, als Struktogramme (Nassi-Shneiderman-Diagramme) gezeichnet. Öffnen Sie jeden davon im Editor AriadneNSD und ändern Sie ihn.`,
+      `${n} Algorithmen, von der binären Suche bis Raft, als Struktogramme (Nassi-Shneiderman-Diagramme) gezeichnet. Öffnen Sie einen beliebigen davon im Editor AriadneNSD und passen Sie ihn an.`,
     lead: (n) =>
-      `${n} Algorithmen, von der binären Suche bis Raft, als Struktogramme (Nassi-Shneiderman-Diagramme) gezeichnet. Öffnen Sie jeden davon im Editor und ändern Sie ihn.`,
-    category: { classic: 'Klassiker', hard: 'Die schweren', fun: 'Zum Spaß' },
+      `${n} Algorithmen, von der binären Suche bis Raft, als Struktogramme (Nassi-Shneiderman-Diagramme) gezeichnet. Öffnen Sie einen beliebigen davon im Editor und passen Sie ihn an.`,
+    category: { classic: 'Klassiker', hard: 'Anspruchsvoll', fun: 'Zum Spaß' },
     listLabel: 'Algorithmen',
     pick: 'Algorithmus',
     keys: '↑ ↓ zum Blättern',

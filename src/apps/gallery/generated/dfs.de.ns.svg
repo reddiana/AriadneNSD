@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="478" height="524" viewBox="0 0 478 524">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="1f7f946dcf8d6f1af9db7b8fd3068de6fb83a33edd1c8d307b69dc3b01cb2f64"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="29b9a0da59f07b49d06dfd889965335333721d36b395548879140eb6f67ded7b"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 1,
@@ -138,7 +138,7 @@
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
-<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs_all(graph)</tspan></text>
 <path d="M24 64 L454 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="430" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -159,7 +159,7 @@
 <path d="M387.5 196.5 L396.5 187.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
 <rect x="24" y="208" width="430" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="228" font-size="13" fill="#151a22" xml:space="preserve">return order[::-1]    # bei einem DAG eine topologische Ordnung</text>
-<text x="24" y="296" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="296" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="313" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs(graph, u)</tspan></text>
 <path d="M24 324 L350 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="324" width="326" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>

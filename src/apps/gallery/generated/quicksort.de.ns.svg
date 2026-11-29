@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="540" height="424" viewBox="0 0 540 424">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="b0ab181b0b701b43e3a07e584278fc02046869e51bbbe8f04cfff61a4f6884e6"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="a98418169329be3593a85bf3bc58f3b88b01e190fc97013a793c1e01eb4d2f43"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 1,
@@ -161,7 +161,7 @@
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
-<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">quicksort(a, lo, hi)</tspan></text>
 <path d="M24 64 L267 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="243" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -184,7 +184,7 @@
 <rect x="215" y="112" width="52" height="96" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <circle cx="241" cy="160" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
 <path d="M236.5 164.5 L245.5 155.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<text x="311" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="311" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="311" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">partition(a, lo, hi)</tspan></text>
 <path d="M311 64 L516 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="311" y="64" width="205" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>

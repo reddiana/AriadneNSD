@@ -62,7 +62,7 @@ NS 차트를 읽는 사람이 알고 싶은 것은 조건과 처리입니다. �
 | Method 헤더 | 폭 전체에 걸친 낮은 아치 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#ebe7f4;border:1px solid #8888;vertical-align:-0.1em"></span> `block.call` ("호출하는 것과 호출되는 것"이라 같은 색) |
 
 - **빈 분기:** If · Case의 분기에 빈 블록 하나만 있으면 칸 가운데에 `∅`를 `text.muted`로 표시합니다. 저장되는 그림에도 들어가고, 텍스트를 입력하면 사라집니다. 기호는 도형(path)으로 그립니다(2장). 반복의 빈 본문에는 넣지 않습니다. → [[01-requirements#^r-lay|R-LAY-09]], [[ux-decisions#E1. 빈 갈래의 기호|E1]]
-- **헤더 모양 "제목처럼":** 문서 설정에서 헤더 모양을 "제목처럼"으로 선택하면 Event 모자와 Method 아치를 그리지 않습니다. 이름을 굵게 쓰고, 그 위에 흐린 작은 텍스트 `Event` · `Method` 라벨을, 아래에 가는 줄 하나를 둡니다. 배경은 칠하지 않습니다(종이 그대로). 헤더는 여전히 블록이라 선택하고 편집할 수 있습니다. 타이포그래피는 4.2절, 치수는 5장에 있습니다. 문서 설정의 위치는 [[01-model]]의 `settings.headStyle`입니다. → [[01-requirements#^r-lay|R-LAY-10]], [[ux-decisions#H1. 머리 모양 제목처럼|H1]]
+- **헤더 모양 "제목처럼":** 문서 설정에서 헤더 모양을 "제목처럼"으로 선택하면 Event 모자와 Method 아치를 그리지 않습니다. 이름을 굵게 쓰고, 그 위에 흐린 작은 텍스트 `Event` · `Method` 라벨(그림 문구의 언어를 따름. 독일어는 `Ereignis` · `Methode` → [[ux-decisions#DL3. 독일어의 머리글 라벨과 새 헤더의 기본 이름|DL3]])을, 아래에 가는 줄 하나를 둡니다. 배경은 칠하지 않습니다(종이 그대로). 헤더는 여전히 블록이라 선택하고 편집할 수 있습니다. 타이포그래피는 4.2절, 치수는 5장에 있습니다. 문서 설정의 위치는 [[01-model]]의 `settings.headStyle`입니다. → [[01-requirements#^r-lay|R-LAY-10]], [[ux-decisions#H1. 머리 모양 제목처럼|H1]]
 
   > [!example] 헤더 모양 설정: "모자 · 아치"(왼쪽)와 "제목처럼"(오른쪽)
   > 같은 퀵소트입니다. 이 문서의 다른 그림은 모두 "제목처럼"으로 그렸습니다. 새 문서의 기본값과 고르는 법은 [[03-block-rules#헤더 모양]]에 있습니다.
