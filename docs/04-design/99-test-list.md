@@ -1277,11 +1277,11 @@ What comes after a command (interaction rules C3 and C4, ADR-0056). Vitest · �
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2408 | ADR-0056: with nothing said it selects what the command touched; `created` opens its field, and a kind without a text is only selected | - |
-| T-2409 | ADR-0056: `keep` leaves the selection, and selects what was touched when the selection goes with the change | - |
-| T-2410 | ADR-0056: after another undo step is made while the field is open, the text is a step of its own; with none it joins the step that opened the field | - |
-| T-2411 | the name typed after changing a call to a written name is one step with the change; one undo brings the Method back | [[ux-decisions\|UX UN4]] |
-| T-2412 | ADR-0056: closing the field of the empty default cell keeps a selection moved elsewhere | - |
+| T-2408 | with nothing said it selects what the command touched; `created` opens its field, and a kind without a text is only selected | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
+| T-2409 | `keep` leaves the selection, and selects what was touched when the selection goes with the change | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
+| T-2410 | after another undo step is made while the field is open, the text is a step of its own; with none it joins the step that opened the field | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
+| T-2411 | the name typed after changing a call to a written name is one step with the change; one undo brings the Method back | [[03-quality-attribute-scenarios#1. 목록\|QA-22]], [[ux-decisions\|UX UN4]] |
+| T-2412 | closing the field of the empty default cell keeps a selection moved elsewhere | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
 
 ^t-packages-editor-src-session-after-test-ts
 

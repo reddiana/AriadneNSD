@@ -66,6 +66,15 @@ const mapped = docRows.map(({ row, cell }) => ({
 }));
 const cases: ReadonlyArray<CellCase & { field: FieldName | null; caret: Caret | null }> = mapped;
 
+/**
+ * The rows with a field whose cell opens nothing: an If has no branch made by itself, and the
+ * empty default cell is only selected. Any other row with a field names a caret.
+ */
+const openNothing: ReadonlyArray<string> = [
+  'If의 분기 라벨 · 라벨',
+  '빈 default 칸 · 입력한 텍스트',
+];
+
 /** The cells that name a field and a caret: the ones the table of values can be held to. */
 const stated = withNames(cases.filter((c) => c.field !== null && c.caret !== null));
 
@@ -82,6 +91,9 @@ describe('the table of text fields, column "새로 만든 직후", and `fieldRul
     for (const c of cases.filter((row) => row.field === null)) {
       expect(c.caret, c.row).toBeNull();
     }
+    // A cell gone blank or "선택만 한다" by mistake would drop its row from T-2422.
+    const silent = cases.filter((row) => row.field !== null && row.caret === null);
+    expect(silent.map((row) => row.row).sort()).toEqual([...openNothing].sort());
   });
 
   it.each(stated)('T-2422: the caret of a field right after it is made: $name', (c) => {
