@@ -17,7 +17,7 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 414 | - | 467 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 417 | - | 470 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 231 | - | 267 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 69 | - | 138 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
@@ -25,7 +25,7 @@ status: 생성됨
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 37 | - | 37 |
-| 합계 | 87 | 289 | 1200 | 5 | 1581 |
+| 합계 | 87 | 289 | 1203 | 5 | 1584 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 33개, 테스트 467개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 33개, 테스트 470개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -497,7 +497,7 @@ move left and right (branches). Vitest · 테스트 3개.
 
 ### [단위] `packages/core/src/model/block-kinds.test.ts`
 
-Tests made from the table of block kinds (ADR-0055). Vitest · 테스트 4개.
+Tests made from the table of block kinds (ADR-0055). Vitest · 테스트 7개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -505,6 +505,9 @@ Tests made from the table of block kinds (ADR-0055). Vitest · 테스트 4개.
 | T-2201 | a new block keeps the invariants: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-2202 | a block is written to the file and read back the same: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-2203 | a block is laid out and drawn: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2311 | a call block keeps the invariants, round-trips and is drawn | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2312 | a block with non-empty text is written to the file and read back the same: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2313 | changing one branch with withChildSeqs keeps unchanged sibling branches shared | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-core-src-model-block-kinds-test-ts
 

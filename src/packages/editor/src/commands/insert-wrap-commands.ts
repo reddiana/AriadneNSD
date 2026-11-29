@@ -1,20 +1,20 @@
 // The insert, wrap, unwrap and inline commands.
 import { blockKindUi } from '../block-kind-ui';
-import type { BlockCommandTitleKey, EditorMessage } from '../i18n/messages';
+import type { BlockCommandTitleKey } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import { indexDoc, isOpenable } from '../model/doc-index';
 import { spotKinds, spotOf } from '../model/tree-place';
 import type { Selection } from '../state/selection';
 import { applies, blocksOf, rows, take } from './command-table';
 import { spec } from './spec';
-import type { Block, BlockKind, Id, NewBlockKind, Side, View } from '@ariadne-nsd/core';
+import type { ControlBlock, Id, NewBlockKind, Side, View } from '@ariadne-nsd/core';
 import {
   foldedAfterInline,
   hasOwnSite,
   headName,
   inlineCall,
   insertBlock,
-  isControlKind,
+  isControlBlock,
   sitePrefix,
   unwrap,
   wrap,
@@ -124,6 +124,9 @@ export function insertWrapCommands(ctx: CommandContext) {
         runInline(block.id, state.doc.view);
         return;
       }
+      if (!isControlBlock(block)) {
+        return;
+      }
       runUnwrap(block, state.selection, found.isSelected);
     },
     menu: { menu: 'diagram', group: 2, order: 10 },
@@ -134,7 +137,11 @@ export function insertWrapCommands(ctx: CommandContext) {
    * Blocks and a fold region inside it stay selected; the selected block itself, a branch label
    * and the empty default cell go with it, so what came out is selected instead.
    */
-  const runUnwrap = (block: Block, selection: Selection | null, isSelected: boolean): void => {
+  const runUnwrap = (
+    block: ControlBlock,
+    selection: Selection | null,
+    isSelected: boolean,
+  ): void => {
     const result = unwrap(content(), {
       target: { kind: 'blocks', first: block.id, last: block.id },
       ids: session.ids(),
@@ -146,7 +153,7 @@ export function insertWrapCommands(ctx: CommandContext) {
       return { selection: isKept ? selection : selectTouched(ok.content, ok.touched) };
     });
     if (isApplied) {
-      session.notify(unwrappedNotice(block.kind));
+      session.notify(`notice.unwrapped.${block.kind}`);
     }
   };
 
@@ -189,9 +196,4 @@ export function insertWrapCommands(ctx: CommandContext) {
   };
 
   return { insertSpecs, wrapSpecs, unwrapSpec };
-}
-
-/** The notice after unwrapping a block of this kind: each control kind has its own words. */
-function unwrappedNotice(kind: BlockKind): EditorMessage {
-  return isControlKind(kind) ? `notice.unwrapped.${kind}` : 'notice.unwrapped.while';
 }
