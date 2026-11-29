@@ -19,13 +19,13 @@ status: 생성됨
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 439 | - | 492 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 236 | - | 272 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 71 | - | 140 |
-| [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 47 | 72 | - | 142 |
+| [[#5. 파일\|파일]] | 18 | 169 | 254 | - | 441 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 87 | 289 | 1235 | 5 | 1616 |
+| 합계 | 87 | 290 | 1246 | 5 | 1628 |
 
 ## 읽는 법
 
@@ -1354,7 +1354,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 20개, 테스트 140개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 20개, 테스트 142개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1426,7 +1426,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [통합] `packages/editor/src/ui/editor-app.test.tsx`
 
-메뉴 바 · 툴바의 블록 아이콘 · 툴바의 감싸기 드롭다운 · 명령 팔레트 · 상태 표시줄 · 키 힌트 · 모달 · 캔버스 자리 · 컨텍스트 메뉴 · 셸의 대화상자와 알림 · 피커(조작 규칙 "호출 블록") · 대화상자 모달 · 확대 · 축소 버튼(M76 Z1) · 화면 언어(R-NFR-04). Vitest + happy-dom · 테스트 46개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
+메뉴 바 · 툴바의 블록 아이콘 · 툴바의 감싸기 드롭다운 · 명령 팔레트 · 상태 표시줄 · 키 힌트 · 모달 · 캔버스 자리 · 컨텍스트 메뉴 · 셸의 대화상자와 알림 · 피커(조작 규칙 "호출 블록") · 대화상자 모달 · 확대 · 축소 버튼(M76 Z1) · 화면 언어(R-NFR-04). Vitest + happy-dom · 테스트 47개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1436,6 +1436,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-0295 | 저장하지 않은 동안 파일 이름에 ●를 보인다 | [[ux-decisions\|UX W3]] |
 | T-0296 | 메뉴의 이름을 화면 언어로 보인다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-1491 | 도움말 › 알고리즘 갤러리는 사용법 바로 아래에 있고, 화면 언어의 갤러리를 연다 | [[ux-decisions\|UX GL2]] |
+| T-2469 | Help › Privacy Policy, between What’s New and About, opens the page the shell gives, and is missing without one | - |
 | T-1172 | 도움말 › AI에게 그려 달라고 하기는 알고리즘 갤러리 바로 다음에 있고, 화면 언어의 사용법에서 AI 꼭지를 연다 | [[ux-decisions\|UX LG7]] |
 | T-0297 | 클릭은 뒤에 삽입하고, `Shift`+클릭은 앞에, `Ctrl`+클릭은 감싼다. 처리 블록은 감쌀 수 없다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
 | T-0298 | 4px를 넘게 움직인 누름은 클릭 대신 드래그로 엔진에 전달한다 | [[01-requirements#^r-edit\|R-EDIT-09]] |
@@ -1481,7 +1482,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [단위] `apps/gallery/build.test.ts`
 
-알고리즘 갤러리의 빌드 (M70). Vitest · 테스트 5개.
+알고리즘 갤러리의 빌드 (M70). Vitest · 테스트 6개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1490,6 +1491,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-1632 | 페이지 스크립트가 갤러리 스크립트보다 먼저 다이어그램의 선을 맞춘다 (crisp-lines.js) | - |
 | T-1490 | 페이지는 서로, 그리고 앱과 그 언어의 사용법으로 링크한다 | - |
 | T-1563 | 독일어 페이지는 다른 두 페이지와 독일어 사용법으로 링크하고, 그 페이지들도 독일어 페이지로 링크한다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
+| T-2470 | the footer of each page links the privacy policy of its language (06-web 5.3) | - |
 
 ^t-apps-gallery-build-test-ts
 
@@ -1678,7 +1680,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 42개, 테스트 431개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 43개, 테스트 441개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2152,6 +2154,25 @@ File System Access(06-web 1). Vitest · 테스트 13개.
 | T-1008 | dispose하면 듣기를 멈춘다 | - |
 
 ^t-apps-web-src-print-print-view-test-ts
+
+### [단위] `apps/web/src/privacy-pages.test.ts`
+
+The privacy policy (06-web 5.3). Vitest · 테스트 10개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2461 | the three pages have the same sections in the same order, and one on their own country’s law | - |
+| T-2462 | each page names its language, links the other two and the editor, and says the German text counts | - |
+| T-2463 | the controller is the operator’s name and report@ariadnensd.com, no other address | - |
+| T-2464 | the pages ask no other server for anything and carry no analytics beacon | - |
+| T-2465 | the three pages carry the same date | - |
+| T-2460 | Help › Privacy Policy opens the page in the screen language | [[01-requirements#^r-nfr\|R-NFR-04]] |
+| T-2466 | the user guide links the page in its own language | - |
+| T-2467 | the documentation site links the page in its footer and loads it for real | - |
+| T-2468 | the documentation site takes no font, style or script from another server | - |
+| T-2471 | the app, the user guide and the gallery load nothing from another server but the analytics beacon | - |
+
+^t-apps-web-src-privacy-pages-test-ts
 
 ### [단위] `apps/web/src/shell/appearance.test.ts`
 
