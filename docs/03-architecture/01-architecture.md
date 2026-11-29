@@ -5,7 +5,7 @@ aliases:
 tags:
   - architecture
 status: 초안
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 # 아키텍처 개요
@@ -13,7 +13,9 @@ updated: 2026-11-27
 현재 아키텍처를 한눈에 보여 주는 문서입니다. 각 결정의 근거는 ADR에 있고, 세부 설계는 설계 문서에 있습니다. → [[docs/README|문서 색인]]
 
 > [!info] 이 버전은
-> 초안입니다. 여러 다이어그램, Event와 Method, 호출 블록, Case, 접기 영역, 저장되는 뷰 상태, 다국어, 글꼴 번들을 담고 있습니다.
+> 초안입니다. 여러 다이어그램, Event와 Method, 호출 블록, Case, 접기 영역, 저장되는 뷰 상태, 다국어, 글꼴 번들을 담고 있습니다. 조작 규칙의 추상화(컨테이너 트리 · 블록 종류 기술자 · 필드의 표와 `commit`의 기본 규칙 → [[0054-command-target-resolution|ADR-0054]] ~ [[0056-field-table-and-commit-defaults|ADR-0056]])까지 반영했습니다.
+>
+> 그림 목록: 시스템 컨텍스트(2장), C&C 뷰 둘(3.1 · 3.2), 코드 배치(4장), 패키지 의존 · `core` 안의 모듈 · `editor` 안의 모듈(4.1), 셸과의 인터페이스(4.2), 문서 모델(4.4), 조작 규칙과 구성 요소(4.6), 흐름 여섯(5장: 편집 · 저장 · 깨진 파일 열기 · 저장 실패 · 초기화 장애 · 렌더링과 내보내기)
 
 > [!note] 용어와 표기
 > - 이 문서와 ADR, 설계 문서는 **SW 엔지니어의 용어**로 씁니다. 블록 · 분기 · 헤더 · 접기 영역 같은 **도메인 용어**는 [[06-glossary|용어집]]을 따르고, 처음 나올 때 코드의 식별자(`Seq`, `FoldMark` …, [[01-model]])를 붙입니다.
@@ -84,7 +86,7 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 > 이 장의 다이어그램은 지금 있는 앱인 **웹**만 다룹니다. Obsidian 플러그인과 데스크톱은 아직 만들지 않았고, 만들 때 그 앱의 다이어그램을 더합니다.
 > Claude skill은 셸이 아니라 이 장에 없습니다 → [[07-claude-skill]]
 
-웹 앱이 브라우저 탭 하나에서 실행될 때, 어떤 컴포넌트가 활성 상태이고 컴포넌트끼리 어떤 방식으로 통신하는지를 보여 주는 C&C 뷰(Component & Connector View)입니다. 웹 셸을 기준으로 그렸습니다. 다른 셸(Obsidian · 데스크톱)에서는 웹 셸 모듈과 외부(회색) 상자만 바뀌고, 셸과 `editor` 사이의 커넥터(C-11 · C-12 · C-15)는 같습니다.
+웹 앱이 브라우저 탭 하나에서 실행될 때, 어떤 컴포넌트가 활성 상태이고 컴포넌트끼리 어떤 방식으로 통신하는지를 보여 주는 C&C 뷰(Component & Connector View)입니다. 웹 셸을 기준으로 그렸습니다. 다른 셸(Obsidian · 데스크톱)에서는 웹 셸 모듈과 외부(회색) 상자만 바뀌고, 셸과 `editor` 사이의 커넥터(C-11 · C-12 · C-15 · C-27)는 같습니다.
 
 실행 중의 모습이라, 외부와 통신하는 셸을 외부에 가까운 아래쪽에 둡니다. 의존의 방향은 4.1의 그림을 보세요.
 
@@ -93,7 +95,7 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 ![[cc-view-web-overview.drawio.svg]]
 
 - `editor`가 사용자의 입력을 받아 `core`의 순수 함수를 호출하고, `core`는 문자 폭과 서브셋을 `fonts`에 조회합니다. 모두 같은 스레드의 함수 호출입니다.
-- 웹 셸이 `editor`를 생성하고 문서를 전달합니다. `editor`는 문서의 상태를 셸에 알립니다.
+- 웹 셸이 `editor`를 생성하고 문서를 전달합니다(C-27). `editor`는 문서의 상태를 셸에 알립니다(C-11). 저장은 `editor`가 서브셋을 `fonts`에 직접 받아 만들고(C-14), 내보내기(PDF)는 웹 셸이 `core`의 페이지 나누기를 부릅니다(C-30).
 - 브라우저 저장소와 정적 호스팅에 접근하는 것은 셸과 `fonts`뿐이고, 모두 기다리는 비동기 호출입니다. 사용자 설정(C-19, localStorage)만 동기입니다.
 
 ### 3.2 자세히
@@ -102,11 +104,12 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 
 문서 하나를 편집하는 동안 브라우저 탭 안에서 일어나는 일 전체입니다. 가운데 줄의 `editor`가 편집을 이끌고, 오른쪽의 `core` · `fonts`가 계산을 담당하며, 아래의 웹 셸이 외부와의 연동을 담당합니다. 이 구조의 특징은 다음과 같습니다.
 
-- **입력은 단일 경로로 모입니다.** 키보드 · 마우스와 메뉴 · 툴바 · 커맨드 팔레트가 모두 같은 명령 id로 명령 레지스트리를 거쳐 세션에 전달됩니다(C-02 ~ C-04). 명령 레지스트리를 거치지 않는 입력은 둘입니다: 더블클릭 편집과 문서 설정 창은 세션을 직접 호출합니다(드롭은 명령 하나로 레지스트리를 거칩니다) → [[03-editor#3. 입력에서 명령까지]]
+- **입력은 단일 경로로 모입니다.** 키보드 · 마우스와 메뉴 · 툴바 · 커맨드 팔레트가 모두 같은 명령 id로 명령 레지스트리를 거쳐 세션에 전달됩니다(C-02 ~ C-04). 명령은 대상과 삽입 위치를 대상 해석(컨테이너 트리 · 명령의 표)에서 한 번에 구합니다(C-28 → 4.6). 명령 레지스트리를 거치지 않는 입력은 둘입니다: 더블클릭 편집(C-31)과 문서 설정 창(C-32)은 세션을 직접 호출합니다(드롭은 명령 하나로 레지스트리를 거칩니다) → [[03-editor#3. 입력에서 명령까지]]
 - **상태는 세션 한곳에 있고, 계산은 순수 함수가 합니다.** 세션이 문서 · undo 스택 · 선택을 보유하고 `core`의 편집 명령 · 레이아웃 · 렌더러를 호출합니다(C-05 · C-07 · C-09).
 - **편집은 한 스레드에서 동기로 처리됩니다.** 세션이 편집 명령 바로 뒤에 레이아웃과 렌더링 결과를 생성하고, 캔버스 뷰는 알림(C-06)을 받아 다음 프레임에 그 렌더링 결과를 DOM에 반영하기만 합니다(C-10). 이 경로의 소요 시간이 곧 편집 반응 시간입니다(→ 3.5).
 - **외부와의 I/O는 경계에 모입니다.** 파일 · 브라우저 저장소 · 네트워크에 접근하는 것은 웹 셸 모듈과 서브세팅뿐이고, 사용자 설정(C-19)을 빼면 모두 비동기입니다.
-- **셸을 교체할 수 있습니다.** `editor`와 셸 사이의 커넥터는 C-11 · C-12 · C-15 셋뿐이어서, 다른 셸도 이 세 커넥터만 구현하면 연동됩니다.
+- **셸을 교체할 수 있습니다.** `editor`와 셸 사이의 커넥터는 C-11 · C-12 · C-15 · C-27 넷뿐이어서, 다른 셸도 이 네 커넥터만 구현하면 연동됩니다.
+- **저장은 화면의 렌더링 결과를 다시 씁니다.** 저장(C-12)은 세션이 편집 때 만든 렌더링 결과를 받아, 글자를 외곽선으로 쓸 때만 렌더러로 다시 출력하고(C-29) 서브셋 글꼴(C-14)과 함께 파일 형식에 조립시킵니다(C-13). 레이아웃을 다시 하지 않으므로 화면과 파일이 같습니다(→ 5.2).
 - **저장이 실패해도 편집한 내용이 남습니다.** 로컬 백업(C-18)은 파일 저장(C-16)과 다른 경로로 IndexedDB에 별도로 저장됩니다.
 - **무거운 자원은 필요할 때 받습니다.** 글꼴 슬라이스 · 서브세팅 wasm · 저장용 TTF는 처음 쓰는 순간에 정적 호스팅에서 가져옵니다(C-23 ~ C-25).
 
@@ -116,7 +119,7 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 
 | 컴포넌트 | 유형 | 코드 | 생명주기 | 하는 일 |
 | --- | --- | --- | --- | --- |
-| 웹 셸 | 수동 · 조립 | `apps/web/src/shell/web-shell.ts`와 그 부분(`status.ts` · `opening.ts` · `shell-commands.ts` …) | 항상 | `editor`를 생성하고 문서를 전달, 셸 명령(새로 · 열기 · 내보내기), 알림. 부분들은 함께 쓰는 상태(`ShellContext`)로 이어진다 → [[06-web#10. 모듈과 시작 순서]] |
+| 웹 셸 | 수동 · 조립 | `apps/web/src/shell/web-shell.ts`와 그 부분(`status.ts` · `opening.ts` · `shell-commands.ts` …), 내보내기(`files/export-command.ts` · `export-png.ts` · `export-pdf.ts`), 인쇄(`print/print-view.ts`) | 항상 | `editor`를 생성하고 문서를 전달, 셸 명령(새로 · 열기 · 내보내기 · 인쇄), 알림. 부분들은 함께 쓰는 상태(`ShellContext`)로 이어진다 → [[06-web#10. 모듈과 시작 순서]]. 내보내기의 흐름은 5.6 |
 | 타이머 | 능동 | `apps/web/src/shell/timers.ts` | 편집한 뒤 | 자동 저장(2초 뒤), 로컬 백업(0.5초 안의 편집을 한 번에) |
 | 공유 링크 | 능동 | `apps/web/src/files/share-link.ts`, `main.tsx` | 시작할 때 · `hashchange` | fragment를 디코딩해 문서로 엶 |
 | 탭 잠금 | 능동 | `apps/web/src/shell/tab-lock.ts` | 문서를 열 때 | 같은 문서를 연 탭이 있으면 나중 탭은 보기만 |
@@ -125,11 +128,13 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 | 저장 글꼴 로더 | 수동 | `apps/web/src/fonts/save-font.ts` | 처음 저장 · PDF | 서브셋을 떠낼 TTF를 받음 |
 | 입력 | 능동 | `packages/editor/src/dom/canvas-input.ts` · `canvas-drag.ts` · `inline-editor.ts`, `session/key-reader.ts`, `input/` | 항상 | DOM 이벤트 → 키맵 → 명령 id. 캔버스 뷰의 부분으로, 이벤트를 옮기기만 하고 정하는 것은 명령 레지스트리 · 세션을 거침 → [[03-editor#1. 화면 구성]] |
 | 주변 UI | 수동 | `packages/editor/src/ui/` (React) | 항상 | 메뉴 · 툴바 · 모달 · 상태 표시줄 |
-| 명령 레지스트리 | 수동 | `packages/editor/src/commands/` | 항상 | id로 실행. 셸 명령도 같은 목록 → [[0033-command-list-for-shells\|ADR-0033]] |
-| 세션 | 수동 · 상태 | `packages/editor/src/session/` | 문서 하나 | 지금 문서, undo 스택, 선택. 문서가 바뀌면 레이아웃과 렌더링 결과를 생성해 보유함(`renderDoc`) |
+| 명령 레지스트리 | 수동 | `packages/editor/src/commands/` (`registry.ts`와 명령 파일들) | 항상 | id로 실행: 읽기 전용 · `when`을 검사하고 명령을 부른다. 셸 명령도 같은 목록 → [[0033-command-list-for-shells\|ADR-0033]] |
+| 대상 해석 | 순수 함수 | `packages/editor/src/model/` (`container-tree.ts` · `tree-targets.ts` · `tree-place.ts`), `commands/command-table.ts` | 호출될 때 | 문서(내용과 뷰 상태)의 컨테이너 트리, 선택의 사슬, 명령의 표, 삽입 위치(`Place`). DOM 없이 Node에서 테스트한다. 트리는 세션이 문서마다 한 번 만들어 둔다 → 4.6, [[0054-command-target-resolution\|ADR-0054]] |
+| 세션 | 수동 · 상태 | `packages/editor/src/session/` | 문서 하나 | 지금 문서, undo 스택, 선택, 인라인 에디터. 명령의 결과를 `commit`으로 받아 불변식을 검사하고 레이아웃과 렌더링 결과를 생성해 보유함(`renderDoc`). 명령 뒤의 선택(`after.ts`)과 텍스트 필드(`fields.ts`)의 규칙도 여기 → [[0056-field-table-and-commit-defaults\|ADR-0056]] |
 | 캔버스 뷰 | 수동 | `packages/editor/src/dom/canvas-view.ts`, `overlay.ts` | 바뀔 때마다 | 세션이 생성한 렌더링 결과를 다음 프레임에 DOM에 넣고, 레이아웃 결과로 선택 오버레이를 렌더링함. |
-| 저장 | 수동 | `packages/editor/src/save/` | 저장 · 백업 | 저장할 SVG 텍스트를 만듦 |
+| 저장 | 수동 | `packages/editor/src/save/` | 저장 · 백업 · 내보내기 | 세션의 렌더링 결과와 서브셋 글꼴로 저장할 SVG 텍스트(`serializeDocument`), 모델 없는 그림 SVG(`serializeImage`), 백업용 모델 JSON(`snapshotDocument`)을 만듦 |
 | 편집 명령 · 레이아웃 · 렌더러 · 파일 형식 | 순수 함수 | `packages/core/src/commands` · `layout` · `render` · `format` | 호출될 때 | 문서 → 새 문서, 위치, SVG, 직렬화 → 4.1의 표 |
+| 내보내기 (core) | 순수 함수 | `packages/core/src/export/` (`paginate`), `packages/core/pdf/` (`writePdf`, 따로 된 진입점) | PDF · 인쇄 때 | 레이아웃 결과를 종이의 쪽으로 나누고, 씬을 PDF 바이트로 씀 → [[0045-export-pipeline\|ADR-0045]] |
 | advance 폭 테이블 | 순수 함수 | `packages/fonts` | 호출될 때 | 문자마다의 폭 |
 | 서브세팅 | 순수 함수 (wasm) | `packages/fonts/browser` | 처음 저장 때 받음 | 쓰인 문자만 남긴 글꼴 |
 
@@ -148,9 +153,9 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 | C-09 | 함수 호출 | 세션 → 렌더러 | `renderDoc` 안에서 씬 빌드 + SVG 출력(`buildScene` · `toSvg`) | 동기 |
 | C-10 | 함수 호출 | 캔버스 뷰 → DOM | 렌더링 결과가 바뀌었으면 문서 레이어의 바뀐 요소만 고치고(`DocumentLayer`, 처음과 짝지을 수 없을 때는 전체 교체), 오버레이를 렌더링함 | 다음 프레임(`requestAnimationFrame`)에 동기 |
 | C-11 | 알림 | 세션 → 웹 셸 | `EditorHandle`: 이름 · 저장 안 됨 · 읽기 전용 | 동기 콜백 |
-| C-12 | 함수 호출 | 웹 셸 → 저장 | 저장 텍스트와 스냅숏 받기(자동 저장 · 백업) | 비동기(처음엔 글꼴을 기다림) |
-| C-13 | 함수 호출 | 저장 → 파일 형식 | `serialize(문서, 뷰 상태)` | 동기 |
-| C-14 | 함수 호출 | 파일 형식 → 서브세팅 | 쓰인 문자의 서브셋 글꼴 | 동기(wasm을 받은 뒤) |
+| C-12 | 함수 호출 | 웹 셸 → 저장 | `EditorHandle`의 저장 텍스트 · 그림 SVG · 스냅숏 받기(저장 · 자동 저장 · 내보내기 · 백업) | 비동기(처음엔 글꼴을 기다림) |
+| C-13 | 함수 호출 | 저장 → 파일 형식 | `assembleSvgFile`: 모델 JSON + 그림 + 서브셋 글꼴을 SVG 하나로 조립(그림 SVG는 `assembleImageSvg`) | 동기 |
+| C-14 | 함수 호출 | 저장 → 서브세팅 | `subsetToWoff`: 쓰인 문자의 서브셋 글꼴. 서브세터와 TTF는 셸이 `SaveFonts`로 처음 저장할 때 넘겨 줌 | 동기(wasm을 받은 뒤) |
 | C-15 | 함수 호출 | 세션 → 파일 어댑터 | `DocumentStore`: 열기 · 저장 · 다른 이름으로 | 비동기 |
 | C-16 | 비동기 호출 | 파일 어댑터 → 로컬 파일 | File System Access(Chromium), 그 밖엔 내려받기 | Promise |
 | C-17 | 비동기 호출 | 파일 어댑터 → IndexedDB | 브라우저 문서 읽기 · 쓰기 | Promise |
@@ -163,6 +168,12 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 | C-24 | 비동기 호출 | 서브세팅 → 정적 호스팅 | 서브세팅 wasm | HTTP, 처음 저장 때 |
 | C-25 | 비동기 호출 | 저장 글꼴 로더 → 정적 호스팅 | 서브셋을 떠낼 TTF | HTTP, 처음 저장 · PDF 때 |
 | C-26 | 비동기 호출 | 주변 UI → 시스템 클립보드 | 복사(공유 링크, 오류 내용) | Promise |
+| C-27 | 함수 호출 | 웹 셸 → 세션 | `EditorHandle`: 문서 바꾸기(`open`), 읽기 전용, 지금의 렌더링 결과(`rendering`) | 동기 |
+| C-28 | 함수 호출 | 명령 레지스트리 → 대상 해석 | 명령이 선택의 사슬과 명령의 표로 대상을, 위치 함수로 `Place`를 구함 | 동기 |
+| C-29 | 함수 호출 | 저장 → 렌더러 | `savedDrawing(렌더링 결과, 외곽선)`: 글자를 외곽선으로 쓸 때만 씬을 다시 출력하고, 아니면 화면의 SVG를 그대로 | 동기 |
+| C-30 | 함수 호출 | 웹 셸 → 내보내기 (core) | PDF · 인쇄: `paginate(레이아웃 결과, 종이)`, `writePdf(씬, 쪽, 외곽선)` | 동기(PDF 코드는 처음 쓸 때 받음) |
+| C-31 | 함수 호출 | 입력 → 세션 | 명령 레지스트리를 거치지 않는 편집: 더블클릭으로 인라인 에디터를 열고, 인라인 에디터의 텍스트를 확정함(필드의 표의 `writeField` → `commit`) | 동기 |
+| C-32 | 함수 호출 | 주변 UI → 세션 | 명령 레지스트리를 거치지 않는 편집: 문서 설정 창이 고친 설정을 문서에 넣음(`setDocumentSetting` → `commit`, 뷰 상태인 결과 기호는 `setView`) | 동기 |
 
 ### 3.5 스레드
 
@@ -177,11 +188,12 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 | 품질 속성 시나리오 | 경유하는 커넥터 | 이 그림에서 보이는 것 |
 | --- | --- | --- |
 | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]] 편집 반응 시간 | C-01 → C-10 | 모두 메인 스레드의 동기 호출. 이 커넥터로 나눈 측정 구간과 예산은 [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]]에 있다 |
-| [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]] 결정적 저장 출력 | C-12 → C-14 | 저장의 길에서 상태를 가진 컴포넌트는 세션뿐이고, 나머지는 순수 함수(초록) |
+| [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]] 결정적 저장 출력 | C-12 → C-13 · C-14 · C-29 | 저장의 길에서 상태를 가진 컴포넌트는 세션뿐이고, 나머지는 순수 함수(초록) |
 | [[03-quality-attribute-scenarios#QA-17 저장 실패\|QA-17]] 저장 실패 | C-16의 실패, C-18 | 파일 쓰기가 실패해도 로컬 백업은 다른 커넥터로 따로 남는다 |
 | [[03-quality-attribute-scenarios#QA-18 모바일 시작 시간\|QA-18]] 모바일 시작 시간 | C-23 · C-24 · C-25 | HTTP는 필요할 때만. 시작에 꼭 필요한 것은 앱 번들과 글꼴 슬라이스 0 |
 | [[03-quality-attribute-scenarios#QA-19 초기화 장애 시 빈 화면 방지\|QA-19]] 초기화 장애 시 빈 화면 방지 | C-18 | IndexedDB가 3초 안에 답하지 않으면 메모리로 계속한다 |
-| [[03-quality-attribute-scenarios#QA-10 셸 확장성\|QA-10]] 셸 확장성 | C-11 · C-12 · C-15 | 셸이 바뀌어도 `editor` 쪽 커넥터는 이 셋뿐 |
+| [[03-quality-attribute-scenarios#QA-10 셸 확장성\|QA-10]] 셸 확장성 | C-11 · C-12 · C-15 · C-27 | 셸이 바뀌어도 `editor` 쪽 커넥터는 이 넷뿐 |
+| [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)\|QA-22]] 조작 규칙의 변경 | C-02 ~ C-04, C-28 | 어느 입력이든 명령 레지스트리와 대상 해석 한 곳을 지난다(→ 4.6) |
 
 ## 4. 구성 요소
 
@@ -196,30 +208,40 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 
 `apps` · `packages`라는 폴더 이름은 JavaScript 모노레포의 관례입니다. 이 장의 `packages/…` · `apps/…`는 `src/`에서 본 경로입니다.
 
-```text
-AriadneNSD/
-├─ src/                      코드 (pnpm 워크스페이스의 루트)
-│  ├─ package.json, pnpm-workspace.yaml, tsconfig.base.json
-│  ├─ packages/              함께 쓰는 라이브러리
-│  │  ├─ fonts/              번들 글꼴, advance 폭 테이블, 서브세팅, 글리프 외곽선 읽기
-│  │  ├─ core/               모델 · 명령 · 텍스트 · 레이아웃 · 렌더러 · 파일 형식 (DOM 없음)
-│  │  │  ├─ src/             model/ commands/ text/ layout/ render/ format/ export/ (테스트는 소스 옆 *.test.ts)
-│  │  │  ├─ pdf/             PDF 작성기의 따로 된 진입점 @ariadne-nsd/core/pdf (쓸 때 로드함 → ADR-0045)
-│  │  │  └─ golden/          골든 파일 (저장되는 SVG의 기대값)
-│  │  └─ editor/             화면 편집기 (주변 UI만 React → ADR-0010)
-│  ├─ apps/                  배포하는 프로그램 (셸)
-│  │  ├─ web/                웹 (Google Drive 연동도 여기, e2e/에 브라우저 테스트)
-│  │  ├─ obsidian/           Obsidian 플러그인 (manifest.json의 원본)
-│  │  └─ desktop/            데스크톱
-│  └─ skills/ariadne-nsd/    Claude skill (셸이 아님, plugin/ 아래가 설치되는 폴더)
-├─ manifest.json, versions.json   Obsidian이 저장소 맨 위에서 읽는 사본
-├─ .claude-plugin/          Claude Code 플러그인 마켓플레이스 (marketplace.json)
-├─ docs/ atelier/ journal/ til/   글
-├─ site/                     문서 사이트 빌드
-└─ .github/workflows/        CI
+```mermaid
+flowchart LR
+    repo["AriadneNSD/<br/>저장소"]
+    src["src/<br/>코드, pnpm 워크스페이스의 루트"]
+    pkgs["packages/<br/>함께 쓰는 라이브러리"]
+    apps["apps/<br/>배포하는 프로그램"]
+    skill["skills/ariadne-nsd/<br/>Claude skill (셸이 아님)"]
+    fonts["fonts/<br/>번들 글꼴 · advance 폭 테이블<br/>서브세팅 · 글리프 외곽선"]
+    core["core/<br/>모델 · 명령 · 텍스트 · 레이아웃<br/>렌더러 · 파일 형식 · 내보내기 (DOM 없음)"]
+    editor["editor/<br/>화면 편집기 (주변 UI만 React)"]
+    web["web/<br/>웹 셸 (Google Drive 연동도 여기)"]
+    manual["manual/<br/>사용법 페이지"]
+    gallery["gallery/<br/>알고리즘 갤러리 페이지"]
+    obsidian["obsidian/<br/>Obsidian 플러그인 (계획)"]
+    desktop["desktop/<br/>데스크톱 (계획)"]
+    docs["docs/ · atelier/ · journal/ · til/<br/>글"]
+    site["site/<br/>문서 사이트 빌드"]
+    ci[".github/workflows/<br/>CI · 배포"]
+    market[".claude-plugin/<br/>플러그인 마켓플레이스"]
+    repo --> src & docs & site & ci & market
+    src --> pkgs & apps & skill
+    pkgs --> fonts & core & editor
+    apps --> web & manual & gallery & obsidian & desktop
+    classDef plan stroke-dasharray: 5 4,color:#6b7280
+    class obsidian,desktop plan
 ```
 
-`core`는 패키지 하나이고, 아래 표의 모듈은 `core` 패키지 안의 폴더입니다(저장소에서는 `src/packages/core/src/model/` …). 나중의 대상(Confluence, IDE 플러그인)은 만들 때 `apps/` 아래에 폴더를 더합니다. 테스트 파일과 골든 파일의 위치는 [[02-test-architecture]], 빌드 도구는 [[0038-build-and-test-tools|ADR-0038]]에 있습니다.
+범례: 화살표는 "폴더 안에 있다"(부모 → 자식)입니다. 점선 상자는 아직 없는 폴더(계획)입니다. Obsidian 플러그인의 `manifest.json` · `versions.json`은 Obsidian이 저장소 맨 위에서 읽으므로 그 사본을 저장소 맨 위에 둡니다.
+
+- `core` 안: `src/`의 모듈 폴더(아래 4.1의 표), PDF 작성기의 따로 된 진입점 `pdf/`(`@ariadne-nsd/core/pdf`, 쓸 때 로드함 → [[0045-export-pipeline|ADR-0045]]), 골든 파일 `golden/`(저장되는 SVG의 기대값), 모델 JSON의 스키마 `schema/`, 파일을 읽는 Node 전용 테스트(골든 파일 등) `node/`. 테스트는 소스 옆의 `*.test.ts`.
+- `fonts` 안: 순수 함수 `src/`, 브라우저에서 wasm을 받는 서브세터 `browser/`, 파일에서 글꼴을 읽는 Node용 `node/`, 글꼴 파일과 화면 글꼴 슬라이스 `assets/`.
+- `apps/manual` · `apps/gallery`는 셸이 아니라 사이트에 올리는 정적 페이지(`/manual/` · `/gallery/`)를 만드는 빌드 스크립트입니다. 다른 패키지를 import하지 않고, 웹 앱의 스크립트가 만들어 둔 그림 · 키 표(`generated/`)를 읽습니다.
+
+`core`는 패키지 하나이고, 4.1 표의 모듈은 `core` 패키지 안의 폴더입니다(저장소에서는 `src/packages/core/src/model/` …). 나중의 대상(Obsidian, 데스크톱, Confluence, IDE 플러그인)은 만들 때 `apps/` 아래에 폴더를 더합니다. 테스트 파일과 골든 파일의 위치는 [[02-test-architecture]], 빌드 도구는 [[0038-build-and-test-tools|ADR-0038]]에 있습니다.
 
 ### 4.1 패키지 의존
 
@@ -229,23 +251,80 @@ classDiagram
     class fonts["packages/fonts"]
     class core["packages/core"]
     class editor["packages/editor"]
-    class obsidian["apps/obsidian"]
-    class desktop["apps/desktop"]
+    class obsidian["apps/obsidian (계획)"]
+    class desktop["apps/desktop (계획)"]
     class web["apps/web"]
+    class skill["skills/ariadne-nsd"]
     <<package>> fonts
     <<package>> core
     <<package>> editor
     <<package>> obsidian
     <<package>> desktop
     <<package>> web
+    <<package>> skill
     core ..> fonts : «use»
     editor ..> core : «use»
+    editor ..> fonts : «use»
     obsidian ..> editor : «use»
     desktop ..> editor : «use»
     web ..> editor : «use»
+    web ..> core : «use»
+    skill ..> core : «use»
+    skill ..> fonts : «use»
+    skill ..> web : «use» 공유 링크 모듈만
 ```
 
-UML 패키지 다이어그램입니다. 점선 열린 화살표(`..>`)는 **의존**(«use»: 화살표 꼬리 쪽이 머리 쪽을 import한다)입니다. 아래의 `packages/*`는 라이브러리, 위의 `apps/*`는 그것을 가져다 쓰는 프로그램입니다.
+UML 패키지 다이어그램입니다. 점선 열린 화살표(`..>`)는 **의존**(«use»: 화살표 꼬리 쪽이 머리 쪽을 import한다)입니다. 아래의 `packages/*`는 라이브러리, 위의 `apps/*`는 그것을 가져다 쓰는 프로그램입니다. "(계획)"은 아직 없는 패키지입니다. `editor ..> fonts`는 저장할 때의 서브셋 · 글리프 외곽선과 화면 글꼴의 이름, `web ..> core`는 내보내기 · 인쇄(쪽 나누기 · PDF), 브라우저 문서, 셸의 문구 같은 셸의 일입니다. `apps/manual` · `apps/gallery`는 다른 패키지를 import하지 않아 그리지 않았습니다(4장).
+
+**`core` 안의 모듈.** 테스트를 뺀 소스의 import를 모듈(폴더) 단위로 모은 것입니다(2026-11-29).
+
+```mermaid
+flowchart BT
+    i18n["i18n<br/>그림의 고정 문구"]
+    model["model<br/>타입 · 불변식 · 블록 종류 기술자"]
+    text["text<br/>텍스트 폭 · 구문 강조"]
+    commands["commands<br/>편집 명령"]
+    layout["layout<br/>레이아웃"]
+    render["render<br/>씬 · SVG · renderDoc"]
+    format["format<br/>직렬화 · 파싱 · 조립"]
+    export["export<br/>쪽 나누기"]
+    model --> i18n
+    text --> model
+    layout --> model & text & i18n
+    commands --> model
+    commands --> layout
+    render --> layout & model & text & i18n
+    format --> model & text & i18n
+    export --> layout & render
+    model -.->|"역방향 1곳"| commands
+    linkStyle 16 stroke:#c0392b,stroke-width:2px
+```
+
+범례: 화살표는 import(꼬리 → 머리), 아래가 기반입니다. 붉은 점선은 다른 화살표와 방향이 거꾸로인 import입니다: `model/site-folded.ts`가 `commands/tree`의 `mapCalls`를 가져와 폴더 단위로는 `model`과 `commands`가 서로를 import합니다(파일 단위의 순환은 아님 → 4.3 미완성). `index.ts`는 모든 모듈을 다시 내보내므로 그리지 않았습니다.
+
+**`editor` 안의 모듈.** 같은 방법으로 모은 것이고, 많은 곳이 쓰는 `i18n` · `clipboard` · `examples` · `gallery`와 진입점(`create-editor.ts` · `index.ts`)은 그리지 않았습니다.
+
+```mermaid
+flowchart TB
+    dom["dom<br/>캔버스 뷰 · 입력 · 인라인 에디터"]
+    ui["ui<br/>주변 UI (React)"]
+    commands["commands<br/>명령 레지스트리 · 명령 · 명령의 표"]
+    input["input<br/>키맵 · 드롭의 구역"]
+    session["session<br/>세션 · commit · after · fields"]
+    navigation["navigation<br/>방향키 이동"]
+    model["model<br/>컨테이너 트리 · 대상 · 위치"]
+    state["state<br/>EditorState · 선택"]
+    save["save<br/>저장 텍스트"]
+    dom --> commands & input & session & navigation & model & state
+    ui --> state
+    commands --> session & navigation & input & model & state
+    input --> navigation & model & state
+    session --> input & model & state
+    navigation --> model & state
+    model <-.->|"서로 import"| state
+```
+
+범례: 화살표는 import(꼬리 → 머리)입니다. 점선 양방향은 서로를 import하는 두 모듈입니다(`model`은 선택의 타입을, `state`는 문서의 색인을 씁니다). `save`는 진입점만 부릅니다.
 
 | 패키지 / 모듈 | 책임 | 설계 문서 |
 | --- | --- | --- |
@@ -328,7 +407,7 @@ UML 컴포넌트 · 인터페이스 그림입니다(Mermaid에 컴포넌트 다�
 - `editor`는 **렌더링 백엔드 인터페이스 하나**를 통해서만 화면에 렌더링한다. 지금의 구현체는 렌더러가 만든 SVG 문자열을 DOM에 그대로 삽입한다([[0030-swappable-drawing|ADR-0030]]). 히트 테스트(클릭한 곳이 어느 블록인가)와 선택 오버레이의 위치는 DOM을 조회하지 않고 레이아웃 결과(블록 id → bounding box 맵)로 계산한다. 그래서 화면 렌더링을 UI 프레임워크로 바꾸더라도 백엔드 구현체 하나만 교체한다.
 - `editor`는 문서에 대한 상태를 파일 밖에 영속하지 않는다. 파일 밖에 영속하는 것은 사용자 설정(화면 언어, 자동 저장, 키 힌트 등 → [[05-screen-layout|화면 배치]]의 환경 설정)뿐이다(웹 셸은 그 밖에 로컬 백업 · 최근 파일을 브라우저에 둔다 → [[06-web#2. 로컬 백업과 자동 저장]]).
 
-> [!info] 미완성: `core` 안 모듈 폴더(model · commands · text · layout · render · format · i18n) 사이의 방향. 정하면 이 절에 기록하고 `src/.dependency-cruiser.cjs`에 규칙으로 더한다.
+> [!info] 미완성: `core` 안 모듈 폴더(model · commands · text · layout · render · format · export · i18n) 사이의 방향. 지금의 방향은 4.1의 "`core` 안의 모듈" 그림이고, `model` → `commands`의 역방향 import 하나(`model/site-folded.ts`)로 두 폴더가 서로를 import한다. 파일 단위의 순환은 아니라서 `no-circular`가 막지 않는다. 정하면 이 절에 기록하고 `src/.dependency-cruiser.cjs`에 규칙으로 더한다.
 
 ### 4.4 문서 모델
 
@@ -349,7 +428,7 @@ classDiagram
     class Head["Head (헤더)"]
     Head : kind event | method
     Head : text
-    class Seq["Seq (줄)"]
+    class Seq["Seq (시퀀스)"]
     class FoldMark["FoldMark (접기 영역)"]
     FoldMark : name?
     class Block["Block (블록)"]
@@ -395,10 +474,10 @@ UML 클래스 다이어그램입니다. 채운 마름모(`*--`)는 **합성**(�
 
 - **문서**(`Doc`)는 다이어그램의 목록과 문서 설정을 갖는다. 다이어그램은 적어도 하나 있다.
 - **다이어그램**(`Diagram`)은 헤더(`Head`)와 본문(`Seq`)을 갖는다. 헤더가 Event이면 이벤트 핸들러, Method이면 호출할 수 있는 서브루틴이다. → [[0021-event-and-method|ADR-0021]]
-- **줄**(`Seq`)은 블록의 순서 있는 목록이다. 비지 않는다(빈 분기는 빈 처리 블록 하나로 채운다).
-- **제어 블록**은 줄을 하나 이상 합성한다: While · Do-While · For · 무한 반복은 본문 하나, If는 분기 둘, Case는 분기 여럿과 default, 병렬 처리는 라벨 없는 분기 여럿. 탈출은 처리 블록처럼 텍스트 하나다 → [[0052-endless-exit-parallel-blocks|ADR-0052]]
+- **시퀀스**(`Seq`)는 블록의 순서 있는 목록이다. 비지 않는다(빈 분기는 빈 처리 블록 하나로 채운다).
+- **제어 블록**은 시퀀스를 하나 이상 합성한다: While · Do-While · For · 무한 반복은 본문 하나, If는 분기 둘, Case는 분기 여럿과 default, 병렬 처리는 라벨 없는 분기 여럿. 탈출은 처리 블록처럼 텍스트 하나다 → [[0052-endless-exit-parallel-blocks|ADR-0052]]
 - **호출 블록**(`Call`)은 호출 대상 Method를 **id로 참조**한다. 이름 문자열을 복사해 갖지 않는다. 한 문서 안에서 헤더의 이름은 유일하다([[02-interaction-rules#Event 헤더]]). 그래서 헤더의 이름을 바꾸면 호출 블록의 표시가 모두 따라 바뀐다. 문서에 없는 것을 호출하는 호출 블록은 id 대신 이름을 적고, 참조하던 Method가 없어지면 마지막으로 보이던 이름을 입력한 호출 블록이 된다. → [[0022-call-name-follows-head|ADR-0022]], [[0049-call-without-method-is-named|ADR-0049]]
-- **접기 영역**(`FoldMark`)은 한 줄 안의 연속된 블록 범위에 이름을 붙인 마커다. 중첩될 수 있다. 블록을 감싸는 컨테이너 노드가 아니라 줄에 붙은 주석(annotation)이라, 블록 트리는 접기 영역과 무관하게 같다. → [[0017-fold-name-in-model|ADR-0017]]
+- **접기 영역**(`FoldMark`)은 한 시퀀스 안의 연속된 블록 범위에 이름을 붙인 마커다. 중첩될 수 있다. 블록을 감싸는 컨테이너 노드가 아니라 시퀀스에 붙은 주석(annotation)이라, 블록 트리는 접기 영역과 무관하게 같다. → [[0017-fold-name-in-model|ADR-0017]]
 - 블록과 다이어그램, 접기 영역은 모두 **안정 id**(문서가 바뀌어도 유지되는 식별자)를 갖는다. 선택, 접힘, 호출 대상은 모두 id로 참조한다.
 
 ### 4.5 내용과 뷰 상태
@@ -420,23 +499,52 @@ UML 클래스 다이어그램입니다. 채운 마름모(`*--`)는 **합성**(�
 
 조작 규칙([[02-interaction-rules#공통 규칙]])의 개념 하나에 구성 요소 하나를 대응시킵니다. 규칙이 개념 하나로 정의된 곳은 그것을 구현하는 요소도 하나여야 규칙을 바꿀 때 수정하는 곳이 한 곳이 됩니다(→ [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)|QA-22]]). 조작 규칙의 표(요소와 컨테이너, 블록 종류, 텍스트 필드, 명령마다 받는 대상, 삽입 위치, 명령 × 대상 매트릭스)가 명세이고, 동작을 바꿀 때는 규칙의 표를 먼저 고친 뒤 코드를 표에 맞춥니다.
 
+아래 그림은 키 하나 · 메뉴 하나 · 드롭 하나가 어떤 구성 요소를 거쳐 문서를 바꾸는지와, 그 구성 요소마다 맡은 조작 규칙의 개념입니다.
+
+```mermaid
+flowchart TB
+    IN["<b>입력</b><br/>키맵 — 키보드<br/>드롭의 구역 — 드롭도 명령 하나<br/>인라인 에디터"]
+    UI["<b>주변 UI (React)</b><br/>메뉴 · 툴바 · 커맨드 팔레트"]
+    REG["<b>명령 레지스트리</b><br/>원칙 ③ 명령은 하나<br/>C5 읽기 전용 · when"]
+    TGT["<b>대상 해석</b><br/>컨테이너 트리 — T1 ~ T4<br/>선택의 사슬 — C1 · 표 1<br/>명령의 표 — 표 2<br/>위치 Place — C2"]
+    SES["<b>세션</b><br/>commit — C3 · C4<br/>필드의 표 — 텍스트 필드"]
+    CORE["<b>편집 명령</b> (core)<br/>원칙 ① 유효한 구조만<br/>블록 종류 기술자 — 블록 종류의 표"]
+    REN["<b>렌더러</b><br/>원칙 ② 보이는 그대로 저장"]
+    IN -->|"C-02"| REG
+    UI -->|"C-03"| REG
+    REG -->|"C-28"| TGT
+    REG -->|"C-04"| SES
+    SES -->|"C-05"| CORE
+    SES -->|"C-09"| REN
+    SES -.->|"C-06 만든 직후 인라인 에디터 열기"| IN
+    IN -->|"C-31 더블클릭 · 텍스트 확정"| SES
+    UI -->|"C-32 문서 설정 창"| SES
+```
+
+범례: 상자 하나가 C&C 뷰(3.2)의 컴포넌트 하나이고, 굵은 글자는 컴포넌트의 이름, 그 아래는 컴포넌트 안의 모듈과 그것이 맡은 조작 규칙의 개념("모듈 — 개념")입니다. 실선 화살표는 호출, 점선은 알림, 선 위의 C-02 … 는 3.4의 커넥터입니다. 명령은 명령의 표로 대상을, 위치 함수로 `Place`를 구한 뒤 `core`의 편집 명령을 부르고, 그 결과를 세션의 `commit`에 넘깁니다(→ 5.1). 인라인 에디터에서 확정한 텍스트와 더블클릭 편집은 레지스트리를 거치지 않고 세션을 직접 부릅니다(C-31). 문서 설정 창도 그렇습니다(C-32).
+
+C&C 뷰에 상자가 따로 없는 것이 셋입니다. C&C 뷰는 실행 중에 따로 동작하며 커넥터로 통신하는 단위만 그리기 때문입니다.
+
+- 필드의 표(`session/fields`)와 `commit`의 기본 규칙(`session/after`)은 세션 안의 모듈입니다. 세션의 상태(선택 · 인라인 에디터 · undo)를 다루고, 세션 밖과 따로 통신하지 않습니다.
+- 인라인 에디터(`dom/inline-editor`)는 입력 컴포넌트의 한 부분입니다(3.3).
+- 블록 종류 기술자(`core/model/block-kinds`)는 편집 명령 · 레이아웃 · 파일 형식이 함께 읽는 값의 표입니다. 키 글자와 툴바의 종류는 `editor`의 `block-kind-ui`가 이 표에서 만듭니다.
+
 | 조작 규칙의 개념 | 구성 요소 | 대응 |
 | --- | --- | --- |
 | 명령은 하나, 진입점은 여럿(원칙 ③) | 명령 레지스트리 | 요소 하나. 드롭도 명령 하나로 거친다. 더블클릭 편집과 문서 설정 창은 거치지 않는다(3.2) |
 | 편집 명령은 유효한 구조만 만든다(원칙 ①) | `core`의 편집 명령과 불변식 검사 | 요소 하나 |
 | 화면에 보이는 그대로 저장한다(원칙 ②) | 화면과 파일이 같은 렌더러, 문서에 든 뷰 상태(4.5) | 요소 하나 |
 | 방향키는 그림에 보이는 순서로 이동한다 | 보이는 나무(컨테이너 트리의 뷰)와 이동 함수([[03-editor#2.2 이동]]) | 요소 하나 |
-| C4 실행 취소 단위 | 세션(`commit` · `setView`) | 요소 하나 |
+| C4 실행 취소 단위 | 세션(`commit` · `setView`). 명령이 연 인라인 에디터에 입력한 텍스트를 그 명령의 단계에 합치는 것도 세션의 규칙 하나(`Editing.joins`)이고, 명령은 합칠지를 전달하지 않는다 | 요소 하나 |
 | C5 읽기 전용 | 명령 레지스트리의 검사 | 요소 하나 |
 | 요소와 컨테이너(T1 ~ T4) | `editor`의 컨테이너 트리([[03-editor#2.2 이동]]). 방향키 · 클릭(그 뷰인 보이는 나무), 이동, 삽입 위치, 명령의 대상이 이 트리를 읽는다. 드롭도 포인터의 구역을 "어느 요소의 앞 · 뒤 · 위"로 정한 뒤 같은 트리에서 위치를 구한다 | 요소 하나 |
 | C1 대상 결정과 명령마다 받는 대상 | 선택의 사슬 하나(표 1)와 명령의 표 하나(표 2: 명령마다 한 줄이 받는 대상, 상위로 올라가서 받는 대상, 거절하는 이유를 가진다). 명령의 대상, `when`, 컨텍스트 메뉴에 보일 요소, "어디에 적용했는지"의 알림이 그 줄에서 나온다. 접기 · 펴기는 대상을 대신하는 규칙이 있어 대상 함수를 따로 가진다 | 요소 하나 |
 | C2 삽입 위치 | 위치의 타입 하나(`core`의 `Place`), 선택하거나 가리킨 요소와 방향에서 위치를 정하는 함수 하나, 그 위치에 넣는 함수 하나. 키보드(삽입 · 붙여넣기)와 드롭이 같은 함수를 쓰고, 이동도 같은 타입을 만든다 | 요소 하나 |
-| C3 명령 후 선택 | 세션의 `commit`이 받는 명령마다의 `after` | 명령마다 |
-| 블록 종류의 표 | `core`의 블록 종류 기술자(`model/block-kinds`: 종류의 표와 블록 안의 줄을 읽는 접근자)와 텍스트 칸 위치(`blockTextPlace`), `editor`의 키 · 툴바 표(`block-kind-ui`). 삽입 · 감싸기 명령, 키 바인딩, 툴바, 사실 조회, 종류별 카탈로그 키가 이 표에서 나온다 | 요소 하나 |
-| 텍스트 필드의 표 | `core`의 편집 명령과 `editor`의 인라인 에디터 | 필드마다 |
+| C3 명령 후 선택 | `commit`의 기본 규칙(인자가 없으면 명령이 만들거나 바꾼 요소를 선택한다)과 `editor`의 `session/after`(`After`의 타입, `created` · `keep`, `touchedSelection`). 명령은 규칙과 다를 때만 `After`를 전달한다. 삭제 뒤의 선택은 `afterDelete` 하나 | 요소 하나 |
+| 블록 종류의 표 | `core`의 블록 종류 기술자(`model/block-kinds`: 종류의 표와 블록 안의 시퀀스를 읽는 접근자)와 텍스트 칸 위치(`blockTextPlace`), `editor`의 키 · 툴바 표(`block-kind-ui`). 삽입 · 감싸기 명령, 키 바인딩, 툴바, 사실 조회, 종류별 카탈로그 키가 이 표에서 나온다 | 요소 하나 |
+| 텍스트 필드의 표 | `editor`의 `session/fields`: 값의 표(`fieldRules`)와 접근자(`fieldOfSelection` · `createdField` · `fieldText` · `writeField`). 비웠을 때의 규칙은 `core`의 편집 명령에 있고 `writeField`가 호출한다 | 요소 하나 |
 
-> [!info] 미완성: 조작마다 · 명령마다 구현된 개념
-> 표의 아래 줄 가운데 텍스트 필드와 명령 후 선택은 아직 구성 요소 하나가 아닙니다. `editor`의 필드의 모듈과 `commit`의 기본 규칙으로(→ [[0056-field-table-and-commit-defaults|ADR-0056]]) 하나씩 맞춥니다. 요소와 컨테이너, C1, C2는 컨테이너 트리 · 선택의 사슬 · 명령의 표 · 위치의 타입으로(→ [[0054-command-target-resolution|ADR-0054]]), 블록 종류의 표는 블록 종류 기술자와 키 · 툴바 표로 맞췄습니다(→ [[0055-block-kind-descriptor|ADR-0055]]). 구현하는 곳의 지금 위치는 [[03-editor#3.5 조작 규칙의 표를 구현하는 곳]], 근거와 남은 일은 [[interaction-abstraction-review]]와 [[backlog#조작 규칙과 설계의 추상화]]에 있습니다.
+조작 규칙의 개념은 모두 구성 요소 하나로 구현되었습니다. 요소와 컨테이너, C1, C2는 컨테이너 트리 · 선택의 사슬 · 명령의 표 · 위치의 타입으로(→ [[0054-command-target-resolution|ADR-0054]]), 블록 종류의 표는 블록 종류 기술자와 키 · 툴바 표로(→ [[0055-block-kind-descriptor|ADR-0055]]), 텍스트 필드와 C3 · C4는 `editor`의 필드의 모듈과 `commit`의 기본 규칙으로 맞췄습니다(→ [[0056-field-table-and-commit-defaults|ADR-0056]]). 구현하는 곳은 [[03-editor#3.5 조작 규칙의 표를 구현하는 곳]], 근거와 남은 일은 [[interaction-abstraction-review]]와 [[backlog#조작 규칙과 설계의 추상화]]에 있습니다.
 
 ## 5. 주요 흐름
 
@@ -445,24 +553,41 @@ UML 클래스 다이어그램입니다. 채운 마름모(`*--`)는 **합성**(�
 ```mermaid
 sequenceDiagram
     actor U as 사용자
-    participant E as editor
+    participant I as 입력 (dom · input)
+    participant S as 세션
+    participant G as 명령 레지스트리
+    participant T as 대상 해석
     participant M as core/편집 명령
-    participant L as core/레이아웃
-    participant R as core/렌더러
-    U->>+E: 키 입력 · 클릭
-    E->>+M: command(내용, 인자) (예: 감싸기)
-    M->>M: 불변식 검사
-    M-->>-E: { ok, 새 내용, touched }
-    E->>E: 앞의 내용을 undo 스택에 push
-    E->>+L: layout(문서, 뷰 상태)
-    L->>L: 텍스트 폭을 advance 폭 테이블로 계산
-    L-->>-E: 다이어그램 위치, 블록 id → bounding box
-    E->>+R: render(레이아웃 결과, 테마)
-    R-->>-E: SVG
-    E->>E: 오버레이 레이어(선택 · 드래그 표시)를 화면 색으로 렌더링
-    E-->>-U: 화면 갱신
+    participant D as core/renderDoc
+    participant V as 캔버스 뷰
+    U->>+I: 키 입력 (예: 감싸기)
+    I->>+S: handleKey: 키맵 → 명령 id
+    S->>+G: run(id, 인자)
+    G->>G: 읽기 전용 · when 검사
+    G->>+T: 선택의 사슬 · 명령의 표 · 위치
+    T-->>-G: 대상, Place
+    G->>+M: 명령(내용, 대상, Place)
+    M-->>-G: { ok, 새 내용, touched }
+    G->>+S: commit(결과, After는 다를 때만)
+    S->>S: 불변식 검사, 앞의 문서를 undo 스택에 push
+    S->>+D: renderDoc(문서)
+    D->>D: layout(텍스트 폭은 advance 폭 테이블) → buildScene → toSvg
+    D-->>-S: 렌더링 결과: 레이아웃 · 씬 · SVG · 쓰인 문자
+    S->>S: 선택: After, 없으면 touched (C3)
+    S-)V: C-06 상태가 바뀜 (다음 프레임 예약)
+    S-->>-G: 받음
+    G-->>-S: 끝
+    S-->>-I: 끝
+    I-->>-U: 끝
+    Note over V: 다음 프레임 (requestAnimationFrame)
+    activate V
+    V->>V: 문서 레이어의 바뀐 요소만 고침, 오버레이(선택 · 드래그 표시)를 화면 색으로
+    V-->>U: 화면 갱신
+    deactivate V
 ```
 
+- 명령이 거절되면(읽기 전용, `when`이 거짓, 명령의 사전 조건) 문서는 그대로이고 상태 표시줄에 까닭을 알린다.
+- 레이아웃과 렌더링은 `commit` 안에서 동기로 한 번 한다. 캔버스 뷰는 다음 프레임에 그 결과를 DOM에 반영하기만 한다(→ 3.5). 명령이 연 인라인 에디터에 입력한 텍스트는 그 명령의 실행 취소 단계에 합친다(C4, `Editing.joins` → 4.6).
 - 문서는 불변 객체다. 명령은 "문서를 받아 새 문서를 반환하는 순수 함수"이고, undo는 앞의 문서(스냅숏)로 돌아가는 것이다. 바뀌지 않은 하위 트리는 앞의 문서와 공유한다(구조적 공유, structural sharing). → [[0029-immutable-document-undo|ADR-0029]]
 - 접고 펴기 같은 뷰 명령은 편집 명령과 불변식 검사를 거치지 않고 세션이 뷰 상태만 바꾼다. 뷰 상태가 달라지면 그것도 undo 한 단계다(→ [[0048-folding-is-undoable|ADR-0048]], 4.5).
 - 선택 하이라이트처럼 편집 중에만 보이는 표시는 렌더러가 렌더링하지 않는다. `editor`가 렌더러의 SVG 위에 오버레이 레이어로 따로 렌더링한다. 그래서 화면의 렌더링 결과와 저장되는 렌더링 결과가 같은 렌더러에서 나온다.
@@ -472,24 +597,32 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant E as editor
-    participant F as core/파일 형식
-    participant L as core/레이아웃
+    actor U as 사용자
+    participant E as editor (세션)
+    participant W as editor/save
+    participant X as 셸 (SaveFonts)
     participant R as core/렌더러
     participant T as fonts/서브세팅
+    participant F as core/파일 형식
     participant S as 셸 (DocumentStore)
-    E->>+F: serialize(문서, 뷰 상태)
-    F->>+L: layout
-    L-->>-F: bounding box
-    F->>+R: render(문서의 테마)
-    R-->>-F: SVG 그림 요소, 쓰인 문자의 집합
-    F->>+T: subset(문자 집합)
-    T-->>-F: 서브셋 글꼴
-    F->>F: 모델 JSON + 서브셋 글꼴 + 그림 요소를 SVG 하나로 조립
-    F-->>-E: SVG 문자열
-    E->>+S: write(SVG 문자열)
+    U->>+E: 저장 (Ctrl+S)
+    E->>+W: serializeDocument(문서, 렌더링 결과)
+    W->>+X: 처음 한 번: 서브세터 · TTF
+    X-->>-W: wasm과 TTF를 받아 둠
+    W->>+R: C-29 savedDrawing(렌더링 결과, 외곽선?)
+    R-->>-W: 그림 SVG, 쓰인 문자의 집합
+    W->>+T: C-14 subsetToWoff(TTF, 문자 집합)
+    T-->>-W: 서브셋 글꼴 (WOFF)
+    W->>+F: C-13 assembleSvgFile(문서, 그림, 글꼴)
+    F->>F: 모델 JSON + 서브셋 글꼴 + 그림을 SVG 하나로 조립
+    F-->>-W: SVG 문자열
+    W-->>-E: SVG 문자열
+    E->>+S: C-15 write(SVG 문자열)
     S-->>-E: 완료
+    E-->>-U: "저장 안 됨" 표시가 꺼짐
 ```
+
+- **저장은 레이아웃을 다시 하지 않는다.** 편집할 때 세션이 만든 렌더링 결과(5.1)를 그대로 쓴다. 문서 설정 "글자를 외곽선으로"([[01-requirements#^r-fmt|R-FMT-10]])일 때만 렌더러가 같은 씬을 외곽선으로 다시 출력한다.
 
 - **저장되는 렌더링 결과의 색은 문서의 테마다.** 편집 화면이 어두워도 같다. 화면의 문서 레이어도 같은 테마로 렌더링하므로 화면용과 저장용은 같은 렌더링 결과다. `editor`가 렌더링하는 오버레이 레이어는 종이 위에 렌더링하므로 화면 색이 아니라 테마의 종류(밝음 · 어두움)에 맞는 편집 색을 쓴다([[0044-document-themes|ADR-0044]]). 화면 색을 따르는 것은 종이 바깥의 편집 화면뿐이다. → [[01-requirements#^r-fmt|R-FMT-08]], [[04-visual-design#2. 레이어와 출력]]
 - 편집기가 렌더링 결과에 표시하는 고정 문구("참", "거짓", "블록 n개")는 **문서 설정의 그림 문구의 언어**(`settings.locale`)로 표시한다. 화면과 저장 파일 · PNG가 같고, 저장하는 사람의 화면 언어와 상관없다. 메뉴 · 알림만 화면 언어를 따른다 → [[01-requirements#^r-nfr|R-NFR-04]], [[0041-drawing-locale-in-document|ADR-0041]]
@@ -580,6 +713,76 @@ sequenceDiagram
 - 시작 단계는 페이지에 표시(`data-boot-step`)되고, 어떤 경우든 15초 안에 편집 화면이나 이유가 보입니다 → [[06-web#7. 웹에서의 화면]]
 - "시작"은 웹 셸 모듈의 진입점이라 3장의 그림에는 따로 그리지 않았습니다
 
+### 5.6 렌더링과 내보내기
+
+화면 · 저장 파일 · 그림 SVG · PNG · PDF · 인쇄가 모두 세션이 보유한 렌더링 결과 하나에서 나옵니다. 그래서 어디로 내보내도 화면과 같은 그림입니다(→ [[0018-save-as-shown|ADR-0018]], [[0045-export-pipeline|ADR-0045]], [[01-requirements#^r-exp|R-EXP-01 ~ 03]]).
+
+```mermaid
+flowchart TB
+    doc["Doc<br/>내용 + 뷰 상태"]
+    subgraph rd["렌더링 결과 (renderDoc, 세션이 보유)"]
+        direction LR
+        lay["layout<br/>블록 id → 위치"]
+        scene["buildScene<br/>씬: 사각형 · 선 · 텍스트"]
+        svg["toSvg<br/>SVG 문자열"]
+    end
+    screen["화면<br/>문서 레이어 (C-10)"]
+    saved["savedDrawing<br/>외곽선이면 씬을 다시 출력"]
+    file["저장 파일 .ns · .ns.svg<br/>+ 모델 JSON + 서브셋 글꼴"]
+    image["그림 SVG<br/>모델 없음 (R-EXP-02)"]
+    png["PNG<br/>저장 파일을 canvas에 그림"]
+    pages["paginate<br/>레이아웃 → 쪽"]
+    pdf["PDF<br/>writePdf: 씬 · 쪽 · 글리프 외곽선"]
+    print["인쇄<br/>쪽마다 SVG, 브라우저 인쇄 창"]
+    doc --> lay --> scene --> svg
+    svg --> screen
+    scene --> saved
+    svg --> saved
+    saved --> file
+    saved --> image
+    file --> png
+    lay --> pages
+    pages --> pdf
+    scene --> pdf
+    pages --> print
+    svg --> print
+    classDef core fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
+    classDef out fill:#e1e4e9,stroke:#5d6676,color:#1d2330
+    class lay,scene,svg,saved,pages,pdf core
+    class screen,file,image,png,print out
+```
+
+범례: 화살표는 데이터가 흐르는 방향(만드는 쪽 → 쓰는 쪽)입니다. 초록은 `core`의 순수 함수, 회색은 결과물입니다. 쓰인 문자의 집합(서브셋을 고르는 입력)은 `svg`와 함께 렌더링 결과에 들어 있습니다.
+
+내보내기는 웹 셸의 명령이고(3.3의 웹 셸), 저장과 같은 `EditorHandle`로 렌더링 결과를 받습니다. PDF를 고르는 흐름입니다.
+
+```mermaid
+sequenceDiagram
+    actor U as 사용자
+    participant W as 웹 셸 (내보내기)
+    participant E as editor (EditorHandle)
+    participant X as 저장 글꼴 로더
+    participant P as core/내보내기
+    participant F as 로컬 파일
+    U->>+W: 내보내기 → PDF
+    W->>+X: TTF (처음 한 번 받아 둠)
+    X-->>-W: TTF
+    W->>W: PDF 코드를 처음 쓸 때 받음 (import)
+    W->>+E: C-27 rendering()
+    E-->>-W: 렌더링 결과 (레이아웃 · 씬)
+    W->>+P: C-30 paginate(레이아웃, 브라우저 언어의 종이)
+    P-->>-W: 쪽
+    W->>+P: C-30 writePdf(씬, 쪽, 글리프 외곽선)
+    P-->>-W: PDF 바이트
+    W->>+F: 저장 대화상자 또는 내려받기
+    F-->>-W: 완료
+    W-->>-U: 완료 알림
+```
+
+- PNG는 저장 파일(서브셋 글꼴이 든 SVG, C-12)을 브라우저의 canvas에 그려 배율만큼 키운 것이고, 그림 SVG는 저장 파일에서 모델만 뺀 것이다(`serializeImage`).
+- 인쇄는 PDF와 같은 쪽 나누기를 쓰고, 화면의 SVG를 쪽마다 잘라 `@media print`로 보인다. 글꼴은 화면 글꼴 그대로다 → [[06-web#1.6 인쇄]]
+- 쪽 나누기의 규칙은 [[02-layout#5. 인쇄와 PDF의 페이지]]에 있다.
+
 ## 6. 공통 관심사
 
 | 관심사 | 방침 |
@@ -626,7 +829,7 @@ sequenceDiagram
 > 남은 위험: Firefox와 Safari는 확인하지 못했습니다. → [[0026-bundled-font-metrics|ADR-0026]]
 
 > [!warning] 서브셋 글꼴의 크기
-> 저장되는 그림마다 쓰인 문자의 서브셋 글꼴이 들어갑니다. D2Coding으로 측정하면(2026-10-25) 영어만이면 10 KB, 한글 300자면 51 KB, 800자면 114 KB(압축하지 않은 TTF)이고, woff2로 압축하면 그 절반쯤입니다. 웹 버전은 처음 열 때 화면 글꼴의 슬라이스 0(라틴 · 기호, woff2 24 KB)을 받고 다른 슬라이스(한글 등)는 그 문자가 화면에 나올 때 받으며([[0040-screen-font-slices|ADR-0040]]), 처음 저장할 때 서브세팅 라이브러리(wasm, 667 KB)와 서브셋을 떠낼 TTF(1.34 MB)를 받습니다(2026-11-01 빌드 → [[06-web#5. 배포]]).
+> 저장되는 그림마다 쓰인 문자의 서브셋 글꼴이 들어갑니다. 번들 글꼴로 측정하면(2026-11-01, [[02-layout#2.2 서브셋 글꼴의 크기]]) 압축하지 않은 TTF로 영어만이면 9.6 KB, 한글 300자면 51 KB, 800자면 118 KB이고, 저장 파일에 넣는 WOFF는 그 절반쯤(800자 61 KB)입니다. 웹 버전은 처음 열 때 화면 글꼴의 슬라이스 0(라틴 · 기호, woff2 24 KB)을 받고 다른 슬라이스(한글 등)는 그 문자가 화면에 나올 때 받으며([[0040-screen-font-slices|ADR-0040]]), 처음 저장할 때 서브세팅 라이브러리(wasm, 667 KB)와 서브셋을 떠낼 TTF(1.34 MB)를 받습니다(2026-11-01 빌드 → [[06-web#5. 배포]]).
 > 대응: 서브셋을 WOFF로 압축해 포함한다(TTF의 절반쯤, 압축 라이브러리의 버전을 고정) → [[0039-woff-subset-font|ADR-0039]], [[02-layout#2.2 서브셋 글꼴의 크기]]
 
 > [!warning] Obsidian 플러그인에 wasm과 글꼴을 포함하기
@@ -649,7 +852,7 @@ sequenceDiagram
 | ID | 민감점 | 관련 결정 | 영향받는 시나리오 | 메커니즘 |
 | --- | --- | --- | --- | --- |
 | S-01 | 폭 계산의 올림 규칙 | [[0026-bundled-font-metrics\|ADR-0026]], [[0037-two-pass-full-layout\|ADR-0037]] | [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]], [[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실\|QA-04]] | advance 폭의 합을 정수 px로 올리는 규칙 한 줄이 바뀌면 모든 다이어그램의 좌표, 곧 저장 파일의 바이트가 바뀐다. 골든 파일이 이것을 지킨다 |
-| S-02 | 서브셋 글꼴에 든 문자 수 | [[0026-bundled-font-metrics\|ADR-0026]], [[0039-woff-subset-font\|ADR-0039]] | [[03-quality-attribute-scenarios#QA-09 파일과 번들의 크기 (제안)\|QA-09]], [[03-quality-attribute-scenarios#QA-06 렌더링 이식성\|QA-06]] | 파일 크기가 쓰인 문자 수에 비례한다. 한글 800자면 압축 전 114 KB(위 콜아웃) |
+| S-02 | 서브셋 글꼴에 든 문자 수 | [[0026-bundled-font-metrics\|ADR-0026]], [[0039-woff-subset-font\|ADR-0039]] | [[03-quality-attribute-scenarios#QA-09 파일과 번들의 크기 (제안)\|QA-09]], [[03-quality-attribute-scenarios#QA-06 렌더링 이식성\|QA-06]] | 파일 크기가 쓰인 문자 수에 비례한다. 한글 800자면 압축 전 118 KB, WOFF 61 KB(위 콜아웃) |
 | S-03 | 문서 레이어에 렌더링 결과를 반영하기 | [[0030-swappable-drawing\|ADR-0030]], [[0037-two-pass-full-layout\|ADR-0037]] | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]] | 바뀐 요소만 고치지만(C-10), 문서의 높이가 바뀌거나 밀린 블록의 좌표를 고치면 브라우저가 SVG의 글자를 모두 다시 배치해 블록 수에 비례한다. CPU 4배 감속에서 넣기 · 지우기 · 감싸기 · 붙여넣기 · 실행 취소의 응답 시간 대부분이 여기서 든다(QA-07의 측정 구간) |
 | S-04 | 저장소 열기의 시간 제한(3초) | [[06-web#2. 로컬 백업과 자동 저장]] | [[03-quality-attribute-scenarios#QA-19 초기화 장애 시 빈 화면 방지\|QA-19]], [[03-quality-attribute-scenarios#QA-17 저장 실패\|QA-17]] | 짧으면 느린 기기에서 로컬 백업 없이 메모리로 시작하고, 길면 시작 화면이 길어진다 |
 | S-05 | 공유 링크의 한도(8 KB 경고, 1 MB, 풀 때 16 MB) | [[0043-share-link-in-fragment\|ADR-0043]] | [[03-quality-attribute-scenarios#QA-21 비신뢰 공유 링크 입력 처리\|QA-21]] | 한도가 크면 꾸민 링크가 메모리를 쓰고, 작으면 큰 다이어그램을 링크로 나누지 못한다 |
@@ -725,11 +928,11 @@ sequenceDiagram
 | 품질 목표 | 시나리오 | 결정 |
 | --- | --- | --- |
 | 1. 정합성 | [[03-quality-attribute-scenarios#QA-01 편집 명령과 불변식\|QA-01]], [[03-quality-attribute-scenarios#QA-02 깨진 파일 열기\|QA-02]] | [[0004-structure-editor\|ADR-0004]], [[0008-contiguous-selection\|ADR-0008]], [[0022-call-name-follows-head\|ADR-0022]], [[0029-immutable-document-undo\|ADR-0029]] |
-| 2. 호환성 · 결정성 | [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]], [[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실\|QA-04]], [[03-quality-attribute-scenarios#QA-05 하위 호환성\|QA-05]] | [[0005-model-embedded-svg\|ADR-0005]], [[0007-json-serialization\|ADR-0007]], [[0017-fold-name-in-model\|ADR-0017]], [[0018-save-as-shown\|ADR-0018]], [[0026-bundled-font-metrics\|ADR-0026]], [[0035-model-namespace-and-v0\|ADR-0035]], [[0037-two-pass-full-layout\|ADR-0037]], [[0041-drawing-locale-in-document\|ADR-0041]], [[0042-text-kind-keeps-block-font\|ADR-0042]] |
+| 2. 호환성 · 결정성 | [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]], [[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실\|QA-04]], [[03-quality-attribute-scenarios#QA-05 하위 호환성\|QA-05]] | [[0005-model-embedded-svg\|ADR-0005]], [[0007-json-serialization\|ADR-0007]], [[0017-fold-name-in-model\|ADR-0017]], [[0018-save-as-shown\|ADR-0018]], [[0026-bundled-font-metrics\|ADR-0026]], [[0035-model-namespace-and-v0\|ADR-0035]], [[0037-two-pass-full-layout\|ADR-0037]], [[0041-drawing-locale-in-document\|ADR-0041]], [[0042-text-kind-keeps-block-font\|ADR-0042]], [[0046-site-folding-in-view\|ADR-0046]], [[0047-copy-method-folds-at-first-open\|ADR-0047]] |
 | 3. 이식성 | [[03-quality-attribute-scenarios#QA-06 렌더링 이식성\|QA-06]] | [[0005-model-embedded-svg\|ADR-0005]], [[0018-save-as-shown\|ADR-0018]], [[0026-bundled-font-metrics\|ADR-0026]], [[0034-default-block-font\|ADR-0034]], [[0039-woff-subset-font\|ADR-0039]], [[0044-document-themes\|ADR-0044]], [[0045-export-pipeline\|ADR-0045]] |
 | 4. 테스트 가능성 | [[03-quality-attribute-scenarios#QA-14 DOM 독립 테스트 용이성\|QA-14]] | [[0030-swappable-drawing\|ADR-0030]], [[0036-code-layout\|ADR-0036]], [[0038-build-and-test-tools\|ADR-0038]], [[dr-0022-test-ids\|DR-0022]] |
-| 5. 성능 | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-08 여는 시간 (제안)\|QA-08]], [[03-quality-attribute-scenarios#QA-09 파일과 번들의 크기 (제안)\|QA-09]], [[03-quality-attribute-scenarios#QA-18 모바일 시작 시간\|QA-18]] | [[0029-immutable-document-undo\|ADR-0029]], [[0037-two-pass-full-layout\|ADR-0037]], [[0039-woff-subset-font\|ADR-0039]], [[0040-screen-font-slices\|ADR-0040]] |
-| 6. 변경 용이성 | [[03-quality-attribute-scenarios#QA-10 셸 확장성\|QA-10]], [[03-quality-attribute-scenarios#QA-11 렌더링 백엔드 교체 용이성\|QA-11]], [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]], [[03-quality-attribute-scenarios#QA-13 화면 언어 추가\|QA-13]] | [[0002-three-targets-shared-core\|ADR-0002]], [[0003-typescript\|ADR-0003]], [[0030-swappable-drawing\|ADR-0030]], [[0031-shell-interfaces\|ADR-0031]], [[0033-command-list-for-shells\|ADR-0033]], [[0036-code-layout\|ADR-0036]] |
+| 5. 성능 | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-08 여는 시간 (제안)\|QA-08]], [[03-quality-attribute-scenarios#QA-09 파일과 번들의 크기 (제안)\|QA-09]], [[03-quality-attribute-scenarios#QA-18 모바일 시작 시간\|QA-18]] | [[0029-immutable-document-undo\|ADR-0029]], [[0037-two-pass-full-layout\|ADR-0037]], [[0039-woff-subset-font\|ADR-0039]], [[0040-screen-font-slices\|ADR-0040]], [[0053-lazy-screen-language-catalogs\|ADR-0053]] |
+| 6. 변경 용이성 | [[03-quality-attribute-scenarios#QA-10 셸 확장성\|QA-10]], [[03-quality-attribute-scenarios#QA-11 렌더링 백엔드 교체 용이성\|QA-11]], [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]], [[03-quality-attribute-scenarios#QA-13 화면 언어 추가\|QA-13]], [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)\|QA-22]] | [[0002-three-targets-shared-core\|ADR-0002]], [[0003-typescript\|ADR-0003]], [[0030-swappable-drawing\|ADR-0030]], [[0031-shell-interfaces\|ADR-0031]], [[0033-command-list-for-shells\|ADR-0033]], [[0036-code-layout\|ADR-0036]], [[0052-endless-exit-parallel-blocks\|ADR-0052]], [[0053-lazy-screen-language-catalogs\|ADR-0053]], [[0054-command-target-resolution\|ADR-0054]], [[0055-block-kind-descriptor\|ADR-0055]], [[0056-field-table-and-commit-defaults\|ADR-0056]] |
 
 ### 10.2 추적
 
@@ -772,15 +975,26 @@ sequenceDiagram
 | [[0043-share-link-in-fragment\|ADR-0043]] | [[03-quality-attribute-scenarios#QA-21 비신뢰 공유 링크 입력 처리\|QA-21]] |  |
 | [[0044-document-themes\|ADR-0044]] | [[03-quality-attribute-scenarios#QA-06 렌더링 이식성\|QA-06]] |  |
 | [[0045-export-pipeline\|ADR-0045]] | [[03-quality-attribute-scenarios#QA-06 렌더링 이식성\|QA-06]] | 내보내기도 화면과 같은 장면에서 |
+| [[0046-site-folding-in-view\|ADR-0046]] | [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]], [[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실\|QA-04]] |  |
+| [[0047-copy-method-folds-at-first-open\|ADR-0047]] | [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]], [[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실\|QA-04]] |  |
+| [[0048-folding-is-undoable\|ADR-0048]] | 없음 | 기능의 결정(접기의 실행 취소) |
+| [[0049-call-without-method-is-named\|ADR-0049]] | 없음 | 기능의 결정(Method 없는 호출 블록) |
+| [[0050-claude-skill-bundle-and-distribution\|ADR-0050]] | 없음 | 배포의 결정(Claude skill) |
+| [[0051-cloudflare-web-analytics\|ADR-0051]] | 없음 | 운영의 결정(방문 세기) |
+| [[0052-endless-exit-parallel-blocks\|ADR-0052]] | [[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실\|QA-04]], [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]] |  |
+| [[0053-lazy-screen-language-catalogs\|ADR-0053]] | [[03-quality-attribute-scenarios#QA-09 파일과 번들의 크기 (제안)\|QA-09]], [[03-quality-attribute-scenarios#QA-13 화면 언어 추가\|QA-13]] |  |
+| [[0054-command-target-resolution\|ADR-0054]] | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)\|QA-22]] | 컨테이너 트리 · 대상 해석 · 삽입 위치 |
+| [[0055-block-kind-descriptor\|ADR-0055]] | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]] | 블록 종류 기술자 |
+| [[0056-field-table-and-commit-defaults\|ADR-0056]] | [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)\|QA-22]] | 필드의 표 · `commit`의 기본 규칙 |
 
 | 패키지 | 지키는 시나리오 |
 | --- | --- |
 | `packages/fonts` | [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]], [[03-quality-attribute-scenarios#QA-06 렌더링 이식성\|QA-06]], [[03-quality-attribute-scenarios#QA-09 파일과 번들의 크기 (제안)\|QA-09]], [[03-quality-attribute-scenarios#QA-18 모바일 시작 시간\|QA-18]] |
 | `packages/core` | [[03-quality-attribute-scenarios#QA-01 편집 명령과 불변식\|QA-01]], [[03-quality-attribute-scenarios#QA-02 깨진 파일 열기\|QA-02]], [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]], [[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실\|QA-04]], [[03-quality-attribute-scenarios#QA-05 하위 호환성\|QA-05]], [[03-quality-attribute-scenarios#QA-06 렌더링 이식성\|QA-06]], [[03-quality-attribute-scenarios#QA-11 렌더링 백엔드 교체 용이성\|QA-11]], [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]], [[03-quality-attribute-scenarios#QA-13 화면 언어 추가\|QA-13]], [[03-quality-attribute-scenarios#QA-14 DOM 독립 테스트 용이성\|QA-14]] |
-| `packages/editor` | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-10 셸 확장성\|QA-10]], [[03-quality-attribute-scenarios#QA-13 화면 언어 추가\|QA-13]], [[03-quality-attribute-scenarios#QA-15 키보드 접근성\|QA-15]], [[03-quality-attribute-scenarios#QA-17 저장 실패\|QA-17]] |
+| `packages/editor` | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-10 셸 확장성\|QA-10]], [[03-quality-attribute-scenarios#QA-13 화면 언어 추가\|QA-13]], [[03-quality-attribute-scenarios#QA-15 키보드 접근성\|QA-15]], [[03-quality-attribute-scenarios#QA-17 저장 실패\|QA-17]], [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)\|QA-22]] |
 | `apps/web` | [[03-quality-attribute-scenarios#QA-08 여는 시간 (제안)\|QA-08]], [[03-quality-attribute-scenarios#QA-17 저장 실패\|QA-17]], [[03-quality-attribute-scenarios#QA-18 모바일 시작 시간\|QA-18]], [[03-quality-attribute-scenarios#QA-19 초기화 장애 시 빈 화면 방지\|QA-19]], [[03-quality-attribute-scenarios#QA-20 모바일 사용성\|QA-20]], [[03-quality-attribute-scenarios#QA-21 비신뢰 공유 링크 입력 처리\|QA-21]] |
 
-점검한 결과(2026-11-17):
+점검한 결과(2026-11-17, ADR-0046 ~ 0056을 더한 2026-11-29에 다시 봄):
 
 - 결정이 가리키지 않는 시나리오: [[03-quality-attribute-scenarios#QA-16 고대비|QA-16]] · [[03-quality-attribute-scenarios#QA-19 초기화 장애 시 빈 화면 방지|QA-19]] · [[03-quality-attribute-scenarios#QA-20 모바일 사용성|QA-20]]은 ADR이 없고, 설계 문서([[04-visual-design]], [[06-web]], [[05-screen-layout|화면 배치]])와 UX 결정만 있다. [[03-quality-attribute-scenarios#QA-08 여는 시간 (제안)|QA-08]]은 전용 결정 없이 열기의 흐름(5.2)에 기댄다. [[03-quality-attribute-scenarios#QA-15 키보드 접근성|QA-15]]의 키 표는 ADR이 아니라 DR이다([[dr-0009-vim-keys|DR-0009]]).
 - 시나리오를 가리키지 않는 결정: [[0001-record-architecture-decisions|ADR-0001]](일하는 방식), [[0016-fold-state-outside-file|ADR-0016]](대체됨), [[0021-event-and-method|ADR-0021]] · [[0032-token-highlighting|ADR-0032]](기능의 결정). 품질 속성이 아니라 기능 요구사항에서 나온 결정이라 빈 곳으로 보지 않는다.

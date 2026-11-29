@@ -82,13 +82,13 @@ type EditorState = {
 };
 
 type Selection =
-  | { kind: 'blocks'; seq: SeqRef; anchor: Id; focus: Id }   // 같은 줄 안의 연속 범위 → ADR-0008
+  | { kind: 'blocks'; seq: SeqRef; anchor: Id; focus: Id }   // 같은 시퀀스 안의 연속 범위 → ADR-0008
   | { kind: 'head'; diagram: Id }
   | { kind: 'branchLabel'; branch: Id }                      // 분기 라벨 (If · Case), 병렬 처리의 분기 칸 전체 → 조작 규칙 "분기 라벨 선택"
   | { kind: 'fold'; fold: Id; path?: Path }                  // 접기 영역 전체 (이름 띠나 접힌 칸). 펴 보인 호출 블록 안이면 그 경로
   | { kind: 'missingDefault'; block: Id }                    // default가 없는 Case에 그려 둔 빈 default 칸 (UX CD1)
-  | { kind: 'peek'; path: Path; anchor: Id; focus: Id; branch?: Id }; // 펴 보인 호출 블록 안의 블록들: 경로와 Method의 한 줄 안의 범위. `branch`는 If · Case `anchor`의 분기 라벨을 선택한 것
-type SeqRef = { owner: Id; slot: string };                   // 그 줄을 가진 노드(다이어그램 · 블록 · 분기)와 자리
+  | { kind: 'peek'; path: Path; anchor: Id; focus: Id; branch?: Id }; // 펴 보인 호출 블록 안의 블록들: 경로와 Method의 한 시퀀스 안의 범위. `branch`는 If · Case `anchor`의 분기 라벨을 선택한 것
+type SeqRef = { owner: Id; slot: string };                   // 그 시퀀스를 가진 노드(다이어그램 · 블록 · 분기)와 자리
 ```
 
 - `missingDefault`를 선택하고 텍스트를 적거나 블록을 삽입하면, `editor`가 `addDefaultBranch`와 그 편집을 undo 한 단계로 실행합니다 → [[01-model#4.1 내용을 바꾸는 명령]], [[ux-decisions#CD1. default가 없는 Case|CD1]]
@@ -101,29 +101,29 @@ type SeqRef = { owner: Id; slot: string };                   // 그 줄을 가�
 
 ### 2.1 범위를 넓히기 (자동 확장)
 
-`Shift`+클릭과 `Shift`+`↑` `↓`는 다른 함수를 씁니다. 둘 다 결과는 한 줄에 이어진 범위입니다 → [[0008-contiguous-selection|ADR-0008]], [[02-interaction-rules#여러 블록 선택]]
+`Shift`+클릭과 `Shift`+`↑` `↓`는 다른 함수를 씁니다. 둘 다 결과는 한 시퀀스에 이어진 범위입니다 → [[0008-contiguous-selection|ADR-0008]], [[02-interaction-rules#여러 블록 선택]]
 
-- `Shift`+클릭은 `extendTo`입니다. 두 블록의 조상을 견주어 둘을 함께 담는 가장 가까운 줄까지 범위를 넓힙니다(깊이가 달라도 됩니다).
-- `Shift`+`↑` `↓`(와 범위 선택의 `j` `k`)는 `extendBy`입니다. 지금 줄 안에서 범위의 끝을 한 블록 옮기고, 줄의 끝이면 넓히지 않고 "같은 부모 안에서만 영역을 넓힐 수 있습니다."를 알립니다.
+- `Shift`+클릭은 `extendTo`입니다. 두 블록의 조상을 견주어 둘을 함께 담는 가장 가까운 시퀀스까지 범위를 넓힙니다(깊이가 달라도 됩니다).
+- `Shift`+`↑` `↓`(와 범위 선택의 `j` `k`)는 `extendBy`입니다. 지금 시퀀스 안에서 범위의 끝을 한 블록 옮기고, 시퀀스의 끝이면 넓히지 않고 "같은 부모 안에서만 영역을 넓힐 수 있습니다."를 알립니다.
 
 1. 처음 선택한 블록 `a`와 새로 가리킨 블록 `b`의 조상 목록(자기부터 다이어그램까지, 블록과 줄이 번갈아)을 구합니다.
-2. 두 목록이 처음 엇갈리는 곳 바로 위의 **같은 줄**을 찾습니다.
-3. 그 줄 안에서 `a` 쪽 조상과 `b` 쪽 조상이 범위의 두 끝입니다(`anchor`, `focus`).
+2. 두 목록이 처음 엇갈리는 곳 바로 위의 **같은 시퀀스**를 찾습니다.
+3. 그 시퀀스 안에서 `a` 쪽 조상과 `b` 쪽 조상이 범위의 두 끝입니다(`anchor`, `focus`).
 4. 둘이 다른 다이어그램이면 넓히지 않고 `b`만 선택합니다.
 
-`extendTo`의 흐름입니다(`editor/src/state/selection.ts`). 조상 목록은 자기부터 바깥으로 가므로, `a` 쪽 조상을 안에서부터 차례로 보며 같은 줄(`owner`)에 든 `b` 쪽 조상을 처음 찾은 곳이 가장 가까운 줄입니다.
+`extendTo`의 흐름입니다(`editor/src/state/selection.ts`). 조상 목록은 자기부터 바깥으로 가므로, `a` 쪽 조상을 안에서부터 차례로 보며 같은 시퀀스(`owner`)에 든 `b` 쪽 조상을 처음 찾은 곳이 가장 가까운 시퀀스입니다.
 
 ![[extend-to.ns.svg]]
 
 AriadneNSD로 그린 NS 차트입니다. 왼쪽 쐐기가 있는 칸은 탈출 블록(여기서는 `return`), `∅`는 빈 분기입니다. 파일을 AriadneNSD에서 열면 편집할 수 있습니다.
 
-접기 영역은 줄에 붙은 표시라(→ [[0017-fold-name-in-model|ADR-0017]]) 조상 목록에 들어가지 않습니다. 접힌 접기 영역 안을 가리키면 그 접힌 칸 전체가 끝이 됩니다.
+접기 영역은 시퀀스에 붙은 표시라(→ [[0017-fold-name-in-model|ADR-0017]]) 조상 목록에 들어가지 않습니다. 접힌 접기 영역 안을 가리키면 그 접힌 칸 전체가 끝이 됩니다.
 
 ### 2.2 이동
 
 - **컨테이너 트리**(`src/packages/editor/src/model/container-tree.ts`): 조작 규칙의 [[02-interaction-rules#요소와 컨테이너|요소와 컨테이너]]를 구조 하나로 표현한 것입니다(→ [[0054-command-target-resolution|ADR-0054]]). `editor`가 문서(내용과 뷰 상태)에서 만들고, 레이아웃이 렌더링하는 구조([[02-layout#1.6 테두리가 있는 것]]의 "보이는 구조")와 같은 `core`의 `shownItems`를 씁니다.
-	- 노드는 다이어그램, 블록, 분기, 접기 영역입니다. 반복 블록 · 분기 · 다이어그램 · 펴 보인 호출 블록은 줄을 가진 노드이고, 접기 영역은 그 줄 안에 중첩된 노드입니다.
-	- 노드는 화면 id와 모델의 id, 호출 경로, 줄 안의 범위를 가지고, 보이는지(`isShown`), 접혔는지(`isFolded`), 읽기 전용인지(`isReadOnly`)를 표시합니다.
+	- 노드는 다이어그램, 블록, 분기, 접기 영역입니다. 반복 블록 · 분기 · 다이어그램 · 펴 보인 호출 블록은 시퀀스를 가진 노드이고, 접기 영역은 그 시퀀스 안에 중첩된 노드입니다.
+	- 노드는 화면 id와 모델의 id, 호출 경로, 시퀀스 안의 범위를 가지고, 보이는지(`isShown`), 접혔는지(`isFolded`), 읽기 전용인지(`isReadOnly`)를 표시합니다.
 	- 이름 띠를 끈 상태의 펴진 접기 영역도 노드이고 `isShown`이 `false`입니다. 이 영역을 보는 명령(접기, 접기 영역 풀기)과 없는 것으로 다루는 조작(방향키, 이동)이 같은 트리를 읽습니다(T4).
 - 키보드 이동(`h` `j` `k` `l`, 방향키, `Ctrl`+방향키, `gg` `G`, `[[` `]]`)은 **화면에 보이는 것**으로 계산합니다. 그것이 **보이는 나무**(`model/shown-index.ts`)이고, 컨테이너 트리의 뷰입니다. 보이는 구조를 내용(`Content`) 타입으로 다시 기술한 것이고, id는 화면 id입니다. `isShown`이 `false`인 접기 영역은 건너뛰어 안의 블록을 그 위치에 둡니다.
 	- 접힌 줄은 그 분기의 블록 대신 들어간 블록 하나(`~` + 분기 id), 접힌 칸은 접기 영역의 id를 가진 블록 하나입니다.
@@ -139,14 +139,14 @@ AriadneNSD로 그린 NS 차트입니다. 왼쪽 쐐기가 있는 칸은 탈출 �
 
 ### 2.3 명령 뒤의 선택
 
-편집 명령은 `touched`(새로 생기거나 바뀐 노드의 id)를 반환합니다 → [[01-model#4. 편집 명령]]. `editor`는 명령의 종류와 `touched`로 다음 선택을 정합니다. 규칙은 [[02-interaction-rules#키보드로 이동하고 삽입하기]]에 있습니다.
+편집 명령은 `touched`(새로 생기거나 바뀐 노드의 id, 순서에 의미가 있음)를 반환합니다 → [[01-model#4. 편집 명령]]. `commit(result)`는 인자가 없으면 `touched`를 선택합니다(`session/after.ts`의 `touchedSelection`). 같은 시퀀스의 블록들은 범위 하나, 분기는 그 라벨, 헤더가 있는 다이어그램은 그 헤더(없으면 첫 블록), 접기 영역은 영역 전체입니다. `touched`가 비면 선택은 그대로입니다. 명령은 규칙과 다를 때만 `After`를 전달합니다: `created`(만든 것을 선택하고 그 필드를 엶), `keep`(선택을 유지하고, 선택한 것이 없어졌으면 `touched`), 삭제 뒤의 선택(`afterDelete`), 뷰 상태(`{ view }`). 규칙은 [[02-interaction-rules#키보드로 이동하고 삽입하기]]에 있습니다.
 
 | 명령 | 다음 선택 |
 | --- | --- |
-| 삽입 · 붙여넣기 · 감싸기 · 이동 | `touched`(삽입한 것, 감싼 새 블록, 이동한 것) |
+| 삽입 · 붙여넣기 · 감싸기 · 이동 | `touched`(삽입한 것, 감싼 새 블록, 이동한 것). 이동은 `keep` |
 | 분기 라벨에서의 삽입 · 붙여넣기 | 새 분기의 라벨(칸을 엶. 병렬 처리는 선택만). 이름을 먼저 입력해야 하는 호출은 그 호출 블록 · 새 Method의 이름 칸 → [[ux-decisions#BL3. 분기 라벨에서 처리가 아닌 블록 삽입\|BL3]] |
-| 삭제 · 잘라내기 | 삭제한 범위의 다음 블록 → 앞 블록 → 담고 있던 블록 (삭제 **전**에 계산해 둔다) |
-| 풀기 | 남은 안의 블록들. 안쪽에서 풀었으면 선택한 것 그대로(접기 영역도 그대로). 분기 라벨 · 빈 default 칸에서 풀었으면 남은 안의 블록들 |
+| 삭제 · 잘라내기 · 분기 삭제 · 다이어그램 삭제 | `afterDelete`: 삭제한 범위의 다음 블록 → 앞 블록 → 담고 있던 블록, 분기는 옆 분기의 라벨, 다이어그램은 다음 다이어그램의 헤더 (삭제 **전**의 문서로 계산하는 함수를 명령이 전달한다) |
+| 풀기 | 남은 안의 블록들. 안쪽에서 풀었으면 선택한 것 그대로(`keep`, 접기 영역도 그대로). 선택한 것이 풀면서 없어졌으면(분기 라벨 · 빈 default 칸, 빈 분기의 빈 블록) 나온 블록들. 나온 블록이 없으면 `afterDelete`(다음 블록 → 앞 블록, 그 시퀀스의 하나뿐인 블록이면 그 위치에 생긴 빈 블록) → [[ux-decisions#UW1. 풀고 나온 블록이 없으면 다음 블록을 선택한다\|UW1]] |
 | Method 풀어 넣고 지우기 | 들어온 블록들: 호출 블록에서 했으면 그 자리의 것, Method 헤더에서 했으면 문서 순서로 첫 자리의 것(`sites`) → [[ux-decisions#CB16. Method 풀어 넣고 지우기\|CB16]] |
 | 새 Method로 빼기 | 새 Method의 헤더(이름 칸을 엶). 이름 칸을 닫으면 그 위치에 남은 호출 블록(`touched`의 둘째) → [[ux-decisions#XM2. 빼고 난 뒤의 선택과 화면\|XM2]] |
 | 실행 취소 · 다시 하기 | 선택한 것이 남아 있으면 그대로, 없으면 `null` |
@@ -164,7 +164,7 @@ type Editing = {
   call?: { args: string; result: string; name?: string };  // 호출 블록의 칸들에 지금까지 입력한 것. 닫을 때 editCall 한 번으로 기록
   isRejected?: boolean;             // 이름이 중복되어 다시 연 칸. Esc는 편집 전의 이름으로 되돌림
   extracted?: Extracted;            // 새 Method로 빼기가 연 이름 칸. 이름을 빼기의 undo 단계에 합침
-  joinsLast?: true;                 // 만든 직후 연 칸. 입력한 텍스트를 만들기의 undo 단계에 합침
+  joins?: Doc;                      // 명령이 연 칸. 그 명령 전의 문서(= 칸이 열린 동안 undo 스택의 맨 위). 입력한 텍스트를 그 명령의 undo 단계에 합침
 };
 type EditField =
   | { kind: 'block'; block: Id }                     // 처리 블록의 텍스트, 제어 블록의 조건
@@ -184,8 +184,8 @@ type Extracted = { call: Id; count: number };        // 그 위치에 남은 호
 
 | 메서드 | 하는 일 |
 | --- | --- |
-| `commit(result, after, isAmend?)` | 편집 명령의 결과를 반영합니다. `ok: false`면 이유를 알리고, 성공하면 `apply`합니다. 결과의 `note`(If를 Case로 바꿨다는 알림, 조건을 확인하라는 알림)도 처리합니다 |
-| `apply(content, after, isAmend?)` | 내용을 undo 한 단계로 바꿉니다. `isAmend`이면 새 단계를 추가하지 않고 앞 단계에 합칩니다. 내용이 바뀌었으면 먼저 불변식을 검사하고(3장), 다음 선택 · 뷰 상태와 인라인 에디터(`After`)를 적용합니다 |
+| `commit(result, after = {}, isAmend?)` | 편집 명령의 결과를 반영합니다. `ok: false`면 이유를 알리고, 성공하면 `After`(생략하면 `touched`를 선택, 2.3)를 정한 뒤 `apply`합니다. `after`는 `ok` 결과를 받는 함수일 수도 있습니다. 결과의 `note`(If를 Case로 바꿨다는 알림, 조건을 확인하라는 알림)도 처리합니다 |
+| `apply(content, after, isAmend?)` | 내용을 undo 한 단계로 바꿉니다. `isAmend`이면 새 단계를 추가하지 않고 앞 단계에 합칩니다. 내용이 바뀌었으면 먼저 불변식을 검사하고(3장), 다음 선택 · 뷰 상태와 인라인 에디터(`After`)를 적용합니다. 인라인 에디터를 열 때 내용이 바뀌었으면 그 명령의 undo 단계를 `Editing.joins`로 기억시킵니다(3.4) |
 | `setView(view, selection?)` | 뷰 상태만 바꿉니다. 접힘 · 펴 보기(`folded` · `opened`), 이름 띠(`bands`), 결과 기호 가운데 하나라도 값으로 달라지면 undo 한 단계를 만들고 redo를 비웁니다. 읽기 전용이면 단계도 dirty도 없습니다 |
 | `select(selection)` | 선택을 바꿉니다. 없어진 id를 가리키는 선택은 버립니다(`validSelection`) |
 | `handleKey(stroke)` | 다이어그램 영역의 키 하나를 읽습니다. 처리했는지를 반환합니다(4장) |
@@ -195,9 +195,9 @@ type Extracted = { call: Id; count: number };        // 그 위치에 남은 호
 | `notify(message, level?)` · `refuse(reason)` · `ask(question, choices)` | 상태 표시줄의 알림, 명령이 거절한 이유, 버튼이 달린 물음 |
 | `index()` · `tree()` · `shown()` | 모델의 색인, 컨테이너 트리, 보이는 나무(2.2)를 계산합니다. 문서가 바뀔 때까지 재사용합니다 |
 
-세션의 부분 둘은 따로 된 모듈이고, 상태는 세션이 보유하며 부분은 세션을 통해 읽고 씁니다: 인라인 에디터의 텍스트 흐름(`TextEditing`, `session/text-editing.ts`: 칸을 열 때의 텍스트, 호출 블록의 칸 사이 이동, 닫을 때의 텍스트 편집 명령 하나 → 3.4)과 다이어그램 영역의 키 읽기(`KeyReader`, `session/key-reader.ts`: 두 키 대기, 키 힌트, 범위 선택 키, `Esc`, 상태 표시줄의 물음에 답하는 키 → 4장). 호출 블록의 칸과 이름을 내용의 색인에서 읽는 것은 `session/call-names.ts`입니다.
+세션의 부분 둘은 따로 된 모듈이고, 상태는 세션이 보유하며 부분은 세션을 통해 읽고 씁니다: 인라인 에디터의 텍스트 흐름(`TextEditing`, `session/text-editing.ts`: 칸을 열 때의 텍스트, 호출 블록의 칸 사이 이동, 닫을 때의 텍스트 편집 명령 하나 → 3.4)과 다이어그램 영역의 키 읽기(`KeyReader`, `session/key-reader.ts`: 두 키 대기, 키 힌트, 범위 선택 키, `Esc`, 상태 표시줄의 물음에 답하는 키 → 4장). 호출 블록의 칸과 이름을 내용의 색인에서 읽는 것은 `session/call-names.ts`입니다. 그 밖에 모듈 둘이 규칙을 한 곳에 둡니다: 필드의 표와 접근자(`session/fields.ts`, 3.4 · 3.5)와 명령이 끝난 뒤의 처리(`session/after.ts`: `After`의 타입, `created` · `keep`, `touchedSelection`, 2.3).
 
-세션을 만드는 옵션(`SessionOptions`)은 클립보드, 타이머, 키 힌트를 보일지, 로그, 키 표, 시간 측정기입니다. 문서를 받을 때의 옵션(`LoadOptions`)은 파일에서 읽어 보유할 설정 값(`kept`), 처음 선택, 저장 안 됨 여부, 읽기 전용 여부입니다. 명령이 끝난 뒤의 처리(`After`)는 다음 선택, 함께 바꿀 뷰 상태, 바로 열 인라인 에디터입니다.
+세션을 만드는 옵션(`SessionOptions`)은 클립보드, 타이머, 키 힌트를 보일지, 로그, 키 표, 시간 측정기입니다. 문서를 받을 때의 옵션(`LoadOptions`)은 파일에서 읽어 보유할 설정 값(`kept`), 처음 선택, 저장 안 됨 여부, 읽기 전용 여부입니다. 명령이 끝난 뒤의 처리(`After`)는 다음 선택, 함께 바꿀 뷰 상태, 바로 열 인라인 에디터, 새 Method로 빼기의 이름 칸(`extracted`)입니다. 어느 부분도 생략하면 규칙을 따릅니다.
 
 ## 3. 입력에서 명령까지
 
@@ -294,17 +294,18 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 ### 3.4 텍스트 편집
 
 - 인라인 에디터는 `<textarea>` 하나를 다시 씁니다. 편집할 상자의 위치(`LayoutResult`)에 배율을 곱해 놓고, 블록 글꼴과 같은 글꼴 · 크기로 둡니다.
-- 칸을 열고 닫을 때까지가 명령 하나입니다. 닫을 때 세션이 텍스트 편집 명령을 한 번 실행합니다(명령 목록의 `run`을 거치지 않습니다). 처음과 같으면 실행하지 않습니다 → [[01-model#4.4 텍스트 편집과 undo]]
+- 칸을 열고 닫을 때까지가 명령 하나입니다. 닫을 때 세션이 텍스트 편집 명령을 한 번 실행합니다(명령 목록의 `run`을 거치지 않습니다). 어느 명령인지는 필드의 모듈의 `writeField`가 정하고(블록의 텍스트 · 분기 라벨 · 접기 영역의 이름은 `editText`, 헤더는 `editHead`, 호출 블록은 `editCall`, 빈 default 칸은 `andThen`으로 default 분기를 만든 뒤 `editText`), 처음과 같으면 실행하지 않습니다 → [[01-model#4.4 텍스트 편집과 undo]]
+- 필드의 사실은 `session/fields.ts` 하나에 있습니다. 값의 표 `fieldRules`(필드마다 만든 직후의 커서 위치와 빈 칸의 문구)와 접근자 다섯입니다: `fieldOfSelection` · `blockField`(선택에서 필드), `createdField`(만든 것의 필드와 커서), `fieldText`(여는 텍스트 또는 거절 사유), `writeField`. 필드의 종류로 분기하는 코드는 이 모듈과 인라인 에디터의 상자 위치(`dom/overlay`)뿐입니다.
 - 비울 수 없는 칸을 비우면 기본 텍스트로 되돌리고 닫습니다. 헤더의 이름이 중복될 때만 칸을 다시 엽니다 → [[02-interaction-rules#텍스트 편집]]. 다시 연 칸은 테두리를 `edit.error`로 그리고(→ [[04-visual-design#7.1 상태 표]]), 그 칸의 `Esc`만 편집 전의 이름으로 되돌리고 닫습니다.
-- 만든 직후에 여는 칸은 `After.edit`에 `joinsLast: true`를 줍니다(블록의 텍스트 · 조건, 분기의 라벨, 헤더의 이름, 호출 블록의 칸, 접기 영역의 이름). 세션은 그 명령이 내용을 바꾼 때만 `Editing.joinsLast`를 켜고, 닫을 때의 텍스트 편집 명령을 `commit`의 `isAmend`로 반영해 만들기와 실행 취소 한 단계로 만듭니다. `Tab`으로 호출 블록의 칸을 바꾸거나 중복되는 이름으로 다시 연 칸도 유지합니다. 내용을 바꾸지 않은 삽입(헤더 아래의 빈 첫 블록에서 처리 삽입) 뒤의 입력은 합치면 앞의 다른 단계에 붙으므로 따로 한 단계입니다. 빈 default 칸(`missingDefault`)은 칸을 닫을 때 default 분기와 텍스트를 한 번에 반영합니다 → [[02-interaction-rules#6. 실행 취소]], [[ux-decisions#UN3. 만든 직후 입력한 텍스트는 만들기와 한 단계|UN3]]
-- 새 Method로 빼기가 연 이름 칸(`Editing.extracted`)은 닫을 때의 `editHead`를 빼기의 실행 취소 단계에 합칩니다(새 단계를 추가하지 않음). 그래서 빼기와 이름이 실행 취소 한 단계입니다. 칸을 닫으면(`Enter` · `Esc` · 다른 곳 클릭) 남은 호출 블록을 선택하고, 중복되는 이름이면 다른 헤더처럼 칸을 다시 엽니다 → [[02-interaction-rules#새 Method로 빼기와 새 다이어그램]]
+- 만든 직후 칸을 여는 명령은 `After`에 `created`를 줄 뿐이고 합칠지를 전달하지 않습니다(`createdField`가 필드와 커서를 정함. 필드가 없는 것은 선택만 함). 세션은 그 명령이 내용을 바꾼 때만 칸을 열면서 그 명령의 undo 단계를 `Editing.joins`에 기억시킵니다. 닫을 때 그 단계가 undo 스택의 맨 위일 때만 텍스트 편집 명령을 `commit`의 `isAmend`로 반영해 명령과 한 단계로 만듭니다. 칸이 열려 있는 동안 다른 단계가 생겼으면 합치지 않고 따로 한 단계입니다. `Tab`으로 호출 블록의 칸을 바꾸거나 중복되는 이름으로 다시 연 칸도 `joins`를 유지합니다. 내용을 바꾸지 않은 삽입(헤더 아래의 빈 첫 블록에서 처리 삽입) 뒤의 입력은 합칠 단계가 없어 따로 한 단계입니다. 호출 대상을 "이름을 입력해 호출하기"로 바꾼 뒤 입력한 이름도 같은 규칙으로 그 바꾸기와 한 단계입니다. 빈 default 칸(`missingDefault`)은 칸을 닫을 때 default 분기와 텍스트를 한 번에 반영합니다 → [[02-interaction-rules#6. 실행 취소]], [[ux-decisions#UN3. 만든 직후 입력한 텍스트는 만들기와 한 단계|UN3]], [[ux-decisions#UN4. 명령이 연 인라인 에디터의 입력은 그 명령과 한 단계|UN4]]
+- 새 Method로 빼기가 연 이름 칸(`Editing.extracted`)도 같은 `joins` 규칙으로 닫을 때의 `editHead`를 빼기의 실행 취소 단계에 합칩니다(새 단계를 추가하지 않음). 그래서 빼기와 이름이 실행 취소 한 단계입니다. 칸을 닫으면(`Enter` · `Esc` · 다른 곳 클릭) 남은 호출 블록을 선택하고, 중복되는 이름이면 다른 헤더처럼 칸을 다시 엽니다 → [[02-interaction-rules#새 Method로 빼기와 새 다이어그램]]
 - 호출 블록의 칸(인자 · 결과)도 같은 `<textarea>`를 씁니다. 위치는 세로 이중선의 안쪽이고, 빈 칸에는 칸의 이름("인자" · "결과")을 흐리게 보입니다. `Tab`으로 칸을 바꾸면 적은 것을 기억해 두고, 닫을 때 두 칸을 `editCall` 한 번으로 실행합니다. 그래서 두 칸을 고쳐도 실행 취소 한 단계입니다 → [[02-interaction-rules#호출 블록]]
 - 한글 입력(IME) 조합 중의 `Enter`(`isComposing`)는 편집 완료로 보지 않습니다.
 - 편집하는 중에도 처리하는 키가 넷 있습니다: `Ctrl`+`S`(저장), `Ctrl`+`Shift`+`S`(다른 이름으로 저장), `Ctrl`+`Shift`+`P` · `F1`(커맨드 팔레트). 문자를 넣지 않는 키라서, 다른 곳을 클릭한 것처럼 편집을 완료한 뒤 그 명령을 실행합니다. IME 조합 중에는 듣지 않습니다. 그 밖의 키는 인라인 에디터가 받습니다(4장) → [[03-keymap]]
 
 ### 3.5 조작 규칙의 표를 구현하는 곳
 
-조작 규칙의 공통 규칙([[02-interaction-rules#공통 규칙]])마다 그것을 구현하는 코드의 위치입니다. 조작 규칙의 개념 하나에 요소 하나를 대응시키는 것이 방침이고(→ [[01-architecture#4.6 조작 규칙과 구성 요소의 대응]]), 아래 표에서 구현하는 곳이 여럿인 줄은 아직 그렇지 않은 곳입니다.
+조작 규칙의 공통 규칙([[02-interaction-rules#공통 규칙]])마다 그것을 구현하는 코드의 위치입니다. 조작 규칙의 개념 하나에 요소 하나를 대응시키는 것이 방침입니다(→ [[01-architecture#4.6 조작 규칙과 구성 요소의 대응]]).
 
 공통 규칙의 표 가운데 요소와 컨테이너, 블록 종류, 텍스트 필드, 명령마다 받는 대상의 표 1 · 2, 삽입 위치, 명령 × 대상 매트릭스는 테스트(`editor`의 `rules/table-*.test.ts`)가 조작 규칙의 문서에서 읽어 편집기의 동작과 대조합니다. 칸마다 테스트 하나가 그 칸의 문구와 동작을 함께 확인하므로, 칸이 바뀌면 그 테스트가 실패하고 행이나 열이 바뀌면 표의 모양을 확인하는 테스트가 실패합니다. 표의 칸을 고칠 때는 테스트에 적은 문구와 기대 동작을 함께 고칩니다.
 
@@ -314,9 +315,9 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 | 명령마다 받는 대상(표 1 · 표 2), C1 | 표 1은 `model/tree-targets.ts`의 `chainOf` 하나(선택한 것과 그것을 포함하는 컨테이너를 가까운 것부터, 펴 보인 곳도 같음). 표 2는 `commands/command-table.ts`의 `rows`다: 명령마다 한 줄이 선택한 것일 때 받는 대상(`takes`), 상위로 올라가서 받는 대상(`up`, 올라가지 않는 명령은 빈 목록), 거절하는 이유(`refusal`)를 가진다. `takenBy`가 사슬에서 그 줄의 대상을 구하고, 대상이 선택한 것 자체인지(`isSelected`)를 함께 반환한다. 명령의 `when`(`applies`)과 컨텍스트 메뉴에 보일 선택의 종류(`contextOf` → 5장)가 같은 줄에서 나온다. 복사 · 잘라내기 · 삭제 · 이동 · 감싸기 · 풀기 · 접기 영역 만들기 · 접기 영역 풀기 · 새 Method로 빼기가 이 표에서 대상을 구한다. 접기 · 펴기는 무엇이 무엇을 대신해 접히는지의 규칙이 있어 `foldTargets`가 대상을 구하고, 표의 줄은 거절하는 이유와 컨텍스트 메뉴에 쓴다. "어디에 적용했는지"의 알림(C1)은 대상이 선택한 것이 아닐 때 낸다: 접기 · 펴기는 `FoldTarget.isSelected`, 좌우 이동은 `isSelected`. 분기 삽입 · 삭제의 대상은 `branchOf` |
 | 삽입 위치, C2 | `model/tree-place.ts`의 `spotOf` 하나가 선택과 방향에서 위치(`Insertion`), 새 분기, 빈 default 칸, 거절 가운데 하나를 반환한다. 그 결과에 넣는 것은 `commands/command-helpers.ts`의 `putAt` 하나다: 위치에 넣거나, `runInsertBranch`로 새 분기를 · `intoMissingDefault`로 default 분기를 만들고 그 안에 넣는 것까지 실행 취소 한 단계로 반영한다. 삽입 · 붙여넣기 · 호출 블록 삽입 · 드롭이 `spotOf`와 `putAt`을 함께 쓴다. 드롭은 포인터의 구역(`zoneAt`)이 정한 요소로 같은 `spotOf`를 호출하고(3.2), 드래그하는 블록의 바로 앞뒤이며 화면에 보이는 컨테이너가 같으면 바꾸지 않는다(`isSamePlace`). 삽입 명령의 `when`과 컨텍스트 메뉴에 보일 선택의 종류(`spotKinds`)도 이 표에서 나온다 |
 | 블록 종류 | `core`의 블록 종류 기술자(`model/block-kinds`, → [[01-model#1.4 블록]])와 텍스트 칸 위치(`layout/text-place.ts`의 `blockTextPlace`), `editor`의 키 · 툴바 표(`block-kind-ui.ts`). 색인 · 컨테이너 트리 · 보이는 나무 · 복사한 텍스트의 호출 Method 나열은 `childSeqs` · `withChildSeqs`를 읽고, 텍스트 · 라벨 · 제어 블록 판정은 `hasText` · `hasUnlabeledBranches` · `isControlKind`를 읽는다. 삽입 · 감싸기 명령, 키 바인딩(`input/keys.ts`), 툴바, 드래그 레이블과 종류별 카탈로그 키(`notice.unwrapped.<종류>` · `reason.tooFewBranches.<종류>` · `command.block.*.<종류>`)는 기술자의 타입과 `block-kind-ui.ts`에서 나온다 |
-| 텍스트 필드 | `EditField`(2.4), `session/text-editing.ts`의 `fieldText`(편집할 수 있는지), `core`의 편집 명령(비웠을 때의 처리), `session/call-names.ts`의 `callParts`(호출 블록의 필드 순서), 명령마다의 `After.edit`(만든 직후 여는 필드) |
-| C3 명령 후 선택 | `commit(result, after)`의 `after`(2.3). 함께 쓰는 함수: `selectTouched` · `selectionAfterDelete` · `afterBranchDelete` · `afterHead` · `afterInsert` |
-| C4 실행 취소 단위 | 세션의 `commit` · `apply` · `setView`(2.5). 앞 단계에 합치는 것: 만든 직후 연 칸의 `Editing.joinsLast`(3.4)와 `extracted`(뺀 Method의 이름) |
+| 텍스트 필드 | `session/fields.ts`: 값의 표 `fieldRules`(만든 직후의 커서 위치, 빈 칸의 문구), `fieldOfSelection` · `blockField`(선택에서 필드), `createdField`(만든 직후 여는 필드), `fieldText`(편집할 수 있는지와 여는 텍스트), `writeField`(닫을 때 실행할 명령). `EditField`(2.4), `core`의 편집 명령(비웠을 때의 처리), `session/call-names.ts`의 `callParts`(호출 블록의 필드 순서) |
+| C3 명령 후 선택 | `commit(result)`의 기본 규칙과 `session/after.ts`(`After`, `created` · `keep`, `touchedSelection`)(2.3). 삭제 뒤의 선택은 `commands/command-helpers.ts`의 `afterDelete` 하나 |
+| C4 실행 취소 단위 | 세션의 `commit` · `apply` · `setView`(2.5). 명령이 연 칸의 텍스트를 그 명령의 단계에 합치는 것은 `Editing.joins` 하나(3.4. 새 Method로 빼기의 이름도 같음). 명령 안에서 `core` 명령 둘을 이을 때는 `core`의 `andThen`으로 합성해 `commit`을 한 번 부름 |
 | C5 읽기 전용 | `commands/spec.ts`의 `spec()`(`edits` · `onPeek`)과 명령 목록의 읽기 전용 검사(6.4) |
 | 명령은 하나, 진입점은 여럿 | 명령 목록의 `run(id, args)`(3장). 드롭도 명령 `edit.drop`으로 거친다. 더블클릭 편집 · 문서 설정 창은 거치지 않는다 |
 
@@ -567,7 +568,7 @@ type ToolbarBlockKind = 'process' | 'if' | 'case' | 'while' | 'for' | 'doWhile';
 - 읽기 · 쓰기는 비동기(`Promise`)입니다. 파일 · 네트워크 · 권한 묻기가 끼기 때문입니다. 설정 읽기는 시작할 때 다 읽어 두어 동기입니다(렌더링해야 할 때 기다리지 않게).
 - 오류는 던지지 않고 값(`WriteResult`, `null`)으로 반환합니다. 사용자가 저장 창을 닫은 것(`cancelled`)은 오류가 아닙니다.
 - 설정의 범위가 둘입니다: `user`(환경 설정, `SettingsStore`)와 `document`(문서 설정, 모델의 `settings`와 뷰 상태의 결과 기호) → [[ux-decisions#W5. 설정|W5]]
-- 문서 설정의 결과 기호(`document.resultSymbol`, 모델의 `view.resultSymbol`)는 뷰 상태입니다. `setDocumentSetting`이 세션의 `setView`로 바꾸므로 실행 취소 스택에 저장하지 않고, 다른 뷰 상태처럼 저장 안 됨(`dirty`)을 켭니다. 읽기 전용이면 다른 문서 설정처럼 거절합니다.
+- 문서 설정의 결과 기호(`document.resultSymbol`, 모델의 `view.resultSymbol`)는 뷰 상태입니다. `setDocumentSetting`이 세션의 `setView`로 바꾸므로 한 번이 실행 취소 한 단계이고(→ [[ux-decisions#AR2. 결과 기호도 실행 취소의 대상|AR2]]), 다른 뷰 상태처럼 저장 안 됨(`dirty`)을 켭니다. 읽기 전용이면 다른 문서 설정처럼 거절합니다.
 - 문서 설정의 블록 텍스트의 언어(`document.textKind`, 모델의 `settings.textKind`)는 문서 설정 목록의 맨 위입니다. 값은 `core`의 `textKinds` 목록이고, 렌더러만 이 값을 읽습니다(구문 강조 → [[02-layout#3.1 구문 강조]]). 새 문서는 언제나 `'plain'`입니다 → [[ux-decisions#TK2. 문서 설정의 자리와 이름|TK2]]
 - 문서 설정의 그림 문구의 언어(`document.locale`, 모델의 `settings.locale`)는 렌더링 결과에 표시하는 고정 문구("참" · "거짓" 등)의 언어입니다. 레이아웃 · 렌더러 · 텍스트로 복사가 이 값을 읽고, 화면 언어(`ui.locale`)는 메뉴 · 알림에만 씁니다. 새 문서(`text: null`)와 예제는 지금의 화면 언어로 시작하고, `locale`이 없는 파일과 로컬 백업은 지금의 화면 언어로 엽니다. 이 값은 사용자 설정에 기억하지 않습니다 → [[0041-drawing-locale-in-document|ADR-0041]]
 - 문서 설정의 텍스트를 외곽선으로 저장(`document.textOutlines`, 모델의 `settings.textOutlines`, 기본은 끔)을 켜면 `serialize()` · `serializeImage()`가 렌더링 결과의 텍스트를 번들 글꼴의 외곽선(path)으로 직렬화합니다. 화면은 그대로 텍스트로 그리고, 외곽선을 읽는 코드(글리프 읽기)는 그때 처음 로드합니다. 내용에 드는 설정이라 undo 대상입니다 → [[01-file-format#4. 그림 부분]], [[0045-export-pipeline|ADR-0045]]
