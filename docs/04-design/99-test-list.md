@@ -17,7 +17,7 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 425 | - | 478 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 426 | - | 479 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 236 | - | 272 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 69 | - | 138 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
@@ -25,7 +25,7 @@ status: 생성됨
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 37 | - | 37 |
-| 합계 | 87 | 289 | 1216 | 5 | 1597 |
+| 합계 | 87 | 289 | 1217 | 5 | 1598 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 35개, 테스트 478개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 35개, 테스트 479개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -789,7 +789,7 @@ The table of commands (interaction rules "명령마다 받는 대상", C1; ADR-0
 
 ### [단위] `packages/editor/src/commands/unwrap-selection.test.ts`
 
-What is selected after unwrapping a control block (interaction rules C3, "풀기"; UX UW1). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[ux-decisions|UX UW1]].
+What is selected after unwrapping a control block (interaction rules C3, "풀기"; UX UW1). Vitest · 테스트 8개. 파일 전체가 확인하는 것: [[ux-decisions|UX UW1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -800,6 +800,7 @@ What is selected after unwrapping a control block (interaction rules C3, "풀기
 | T-2417 | from a branch label of a block with only empty branches, the next block is selected | - |
 | T-2418 | the only block of its sequence selects the empty block that takes its place | - |
 | T-2419 | one undo brings the loop back | - |
+| T-2420 | from the empty block of an empty branch, what came out is selected | - |
 
 ^t-packages-editor-src-commands-unwrap-selection-test-ts
 

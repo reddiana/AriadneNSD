@@ -92,3 +92,12 @@ describe('what is selected when unwrapping leaves nothing (UX UW1)', () => {
     expect(bodyIds(engine)).toEqual(['a', 'w', 'b']);
   });
 });
+
+describe('what is selected when the selected empty branch goes and another branch comes out', () => {
+  it('T-2420: from the empty block of an empty branch, what came out is selected', () => {
+    const block = ifBlock('i', branch('y', [empty('e')]), branch('n', [proc('b')]));
+    const engine = unwrapped([block, proc('z')], 'e');
+    expect(bodyIds(engine)).toEqual(['b', 'z']);
+    expect(selected(engine)).toEqual(['b']);
+  });
+});
