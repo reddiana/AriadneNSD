@@ -11,7 +11,7 @@ superseded-by:
 # ADR-0055: 블록 종류의 사실은 core의 기술자 표 하나에 둔다
 
 > [!NOTE] 이후 변경
-> - 2026-11-29: 이해를 돕는 그림 셋(결정 전에 흩어진 사실, 기술자의 표와 읽는 곳, 새 종류를 추가할 때 고치는 곳)을 배경 · 결정 · 결과 곁에 더했다. 본문의 글은 그대로다(메인테이너가 정함).
+> - 2026-11-29: 이해를 돕는 그림 셋(결정 전에 흩어진 사실, 기술자의 표와 읽는 곳, 새 종류를 추가할 때 고치는 곳)을 배경 · 결정 · 결과 곁에, 견주어 볼 수 있게 같은 틀의 그림을 대안 A ~ D마다 더했다. 본문의 글은 그대로다(메인테이너가 정함).
 > - 2026-11-29: 이전의 core(2-1)와 `editor`의 구조 순회(2-2)를 구현했다. 표는 `core`의 `model/block-kinds`에 있고, 표와 기술자의 대조(T-2204 ~ T-2207)와 종류의 목록에서 생성하는 테스트(T-2200 ~ T-2203, T-0171)가 있다. 분기 삭제의 거절 사유 코드는 종류별 키로 바꾸기(2-4) 전이라 `lastArm` · `lastParallelBranches` 그대로이고, 표에서 파생한 종류를 키로 하는 `Record`로 고른다. `editor`의 사실 조회 · 키와 툴바의 표 · 문구 키 · 규칙 검사(2-3 ~ 2-5)는 남았다 → [[2026-11-29-05-stage2-impl-2-1-2]]
 > - 2026-11-29: 아래 "미결정" 넷을 정했다(Claude가 정함, 메인테이너 위임, 확인받지 않음). 조작 규칙의 표 아래에 파생되는 열의 문단을 추가한다. 텍스트의 역할 이름은 이 기술자에 둔다(3단계는 블록의 텍스트를 필드 하나로 다룬다). 호출 블록의 키 글자는 `editor`의 키 · 툴바 표에 넣지 않는다. 경계의 검사는 타입 정보를 쓰는 lint 규칙으로 한다(프로토타입으로 확인: 모양의 모듈을 포함하고 지금의 위반은 0건). 근거와 규칙의 정의 → [[block-kind-descriptor-spike#11. 미결정 넷의 결정]]
 > - 2026-11-29: 3단계(텍스트 필드의 표, 명령 뒤의 선택, 실행 취소 묶음)의 구조를 [[0056-field-table-and-commit-defaults|ADR-0056]](승인)으로 정했다. 필드의 사실은 `editor`의 모듈에 두고, 블록의 텍스트에 관해서는 이 기술자의 `hasText`만 읽는다
@@ -67,12 +67,51 @@ flowchart LR
 
 지금의 구조에 "로직 파일에서 종류를 분류하는 `if`를 금지한다"는 검사만 추가한다.
 
+그림 A. 대안 A: 종류마다의 `switch`를 그대로 두고, 로직의 `if`를 검사로 막는다.
+
+```mermaid
+flowchart TB
+  K(["새 블록 종류"])
+  SW["switch 15곳 (core 11 · editor 4)<br/>로직 파일 20여 개"]
+  CHK["검사: 로직의 if 금지"]
+  K --> SW
+  CHK -.-> SW
+  class SW bad
+  class CHK aside
+  classDef good fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
+  classDef bad fill:#fde8e8,stroke:#b3261e,color:#1d2330
+  classDef same fill:#e1e4e9,stroke:#5d6676,color:#1d2330
+  classDef aside fill:#ffffff,stroke:#5d6676,stroke-dasharray: 5 4,color:#1d2330
+```
+
+범례(이 절의 대안 그림 공통): 초록 상자는 사실 하나가 한 곳에 있는 곳, 붉은 상자는 같은 규칙을 여러 곳에 두거나 결정 기준에 어긋나는 곳, 회색 상자는 지금 그대로인 곳, 흰 점선 상자는 코드가 아닌 확인 · 생성이다. 실선 화살표는 호출 · 읽기, 점선 화살표는 확인 · 생성이다.
+
 - 장점: 구조를 바꾸지 않는다. 컴파일러와 검사가 수정할 곳을 모두 검출한다.
 - 단점: 수정할 곳의 수는 그대로다. 같은 사실을 15곳에 기술하고, 새 종류마다 로직 파일 20여 개를 수정한다. 조작 규칙의 표와 대응하는 요소가 없다.
 
 ### 대안 B: 기술자의 표와 구조 접근자
 
 `core`의 `model/`에 종류를 키로 하는 표(기술자)를 두고, 그 옆에 모델 타입의 줄을 읽고 교체하는 함수 한 쌍을 둔다. 명령과 `editor`의 로직은 종류를 구분하지 않고 이것을 읽는다. 종류마다 절차가 다른 표현(모양, 파일 형식, 텍스트 형식)은 모듈마다 완전성 검사를 받는 `switch` 하나로 둔다.
+
+그림 B. 대안 B: 사실은 기술자의 표 한 줄, 표현은 모듈마다 `switch` 하나.
+
+```mermaid
+flowchart TB
+  K(["새 블록 종류"])
+  T["기술자의 표 한 줄<br/>접근자 childSeqs · withChildSeqs"]
+  R["모양 · 파일 형식 · 텍스트 형식<br/>모듈마다 switch 하나"]
+  L["명령 · editor의 로직<br/>표를 읽음, 고치지 않음"]
+  K --> T
+  K --> R
+  L --> T
+  class T good
+  class R same
+  class L same
+  classDef good fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
+  classDef bad fill:#fde8e8,stroke:#b3261e,color:#1d2330
+  classDef same fill:#e1e4e9,stroke:#5d6676,color:#1d2330
+  classDef aside fill:#ffffff,stroke:#5d6676,stroke-dasharray: 5 4,color:#1d2330
+```
 
 - 장점: 표의 열과 기술자의 속성이 대응한다. 블록 셋을 다시 추가한다고 할 때 수정할 파일이 48개에서 23개가 되고 로직 파일은 0개다. 변환한 코드에 새 종류 하나를 실제로 추가했을 때 수정한 소스 파일은 16개였고 로직 파일은 없었다. 종류의 목록과 유니온 타입이 표에서 파생되어 손으로 기술한 목록이 없어진다. 스파이크에서 기존 구현과 결과가 같음을 확인했다.
 - 단점: 리팩터링이다(새 코드 약 590줄, 제거 약 1,030줄). 표의 타입 선언이 `switch`보다 읽기 어렵다. 지금의 속성으로 표현되지 않는 새 변형은 속성과 그것을 읽는 코드를 함께 추가해야 한다. 읽기만 하는 순회가 1.2 ~ 1.6배 느려진다(명령 하나에 약 0.05ms, 블록 500개).
@@ -81,12 +120,52 @@ flowchart LR
 
 종류마다 폴더 하나에 모델 · 규칙 · 모양 · 형식을 두고 레지스트리에 등록한다(플러그인 방식).
 
+그림 C. 대안 C: 종류마다 폴더 하나를 레지스트리에 등록한다.
+
+```mermaid
+flowchart TB
+  K(["새 블록 종류"])
+  M["종류의 폴더 하나<br/>모델 · 규칙 · 모양 · 형식"]
+  REG["레지스트리"]
+  X["모든 종류에 걸친 변경<br/>여백 · 접힘 · 테두리"]
+  K --> M
+  M --> REG
+  X --> M
+  class M good
+  class REG same
+  class X bad
+  classDef good fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
+  classDef bad fill:#fde8e8,stroke:#b3261e,color:#1d2330
+  classDef same fill:#e1e4e9,stroke:#5d6676,color:#1d2330
+  classDef aside fill:#ffffff,stroke:#5d6676,stroke-dasharray: 5 4,color:#1d2330
+```
+
 - 장점: 새 종류가 폴더 하나다.
 - 단점: `core`가 기능의 층(`model` · `commands` · `layout` · `render` · `format`)으로 나뉜 구조와 직교한다. 레이아웃은 두 단계의 순수 함수이고 종류들이 측정 · 배치의 도우미를 공유하므로([[0037-two-pass-full-layout|ADR-0037]]), 모든 종류에 적용되는 변경(여백, 접힘, 테두리)이 종류의 수만큼의 파일을 수정하게 된다. 지금까지의 변경은 종류의 추가(한 번, 셋)보다 그런 변경이 훨씬 많았다. 종류는 열 개의 닫힌 집합이고 실행 중에 추가하지 않는다.
 
 ### 대안 D: 종류의 스키마에서 타입 · 형식 · 순회를 생성
 
 종류마다 필드의 스키마를 선언하고, 모델 타입 · JSON의 쓰기와 읽기 · 순회를 거기서 만든다.
+
+그림 D. 대안 D: 종류의 스키마에서 타입 · 형식 · 순회를 생성한다.
+
+```mermaid
+flowchart TB
+  S["종류마다 필드의 스키마"]
+  GEN["생성"]
+  OUT["모델 타입 (매핑 타입)<br/>JSON 쓰기 · 읽기 · 순회"]
+  F["파일 형식: 공개한 약속<br/>종류마다 다른 검증 · 오류 문구"]
+  S -.-> GEN
+  GEN -.-> OUT
+  F --> OUT
+  class S good
+  class GEN aside
+  class OUT,F bad
+  classDef good fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
+  classDef bad fill:#fde8e8,stroke:#b3261e,color:#1d2330
+  classDef same fill:#e1e4e9,stroke:#5d6676,color:#1d2330
+  classDef aside fill:#ffffff,stroke:#5d6676,stroke-dasharray: 5 4,color:#1d2330
+```
 
 - 장점: 파일 형식까지 선언 하나로 줄어든다.
 - 단점: 파일 형식은 공개한 약속이고([[01-file-format]]), 읽기의 검증과 오류 문구는 종류마다 다르며 사용자와 AI에게 그대로 보인다. 모델 타입이 매핑 타입이 되어 읽기 어렵고 필드의 주석을 잃는다. 지금의 문제(명령과 `editor`의 종류별 분기)보다 큰 변경이다.

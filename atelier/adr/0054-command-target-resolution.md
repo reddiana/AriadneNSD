@@ -11,7 +11,7 @@ superseded-by:
 # ADR-0054: 명령의 대상과 삽입 위치는 editor의 컨테이너 트리에서 한 번에 정한다
 
 > [!NOTE] 이후 변경
-> - 2026-11-29: 이해를 돕는 그림 셋(결정 전의 구조, 컨테이너 트리의 예, 명령이 대상과 위치를 정하는 흐름)을 배경과 결정 곁에 더했다. 본문의 글은 그대로다(메인테이너가 정함). 그림은 구현을 마친 지금의 이름으로 그렸다.
+> - 2026-11-29: 이해를 돕는 그림 셋(결정 전의 구조, 컨테이너 트리의 예, 명령이 대상과 위치를 정하는 흐름)을 배경과 결정 곁에, 견주어 볼 수 있게 같은 틀의 그림을 대안 A ~ D마다 더했다. 본문의 글은 그대로다(메인테이너가 정함). 그림은 구현을 마친 지금의 이름으로 그렸다.
 > - 2026-11-29: 남은 두 묶음(드롭, 명령의 표)을 구현해 이전을 마쳤다. 드롭은 포인터의 구역(`DropZone`: 어느 요소의 앞 · 뒤 · 위)을 정한 뒤 키보드와 같은 삽입 위치의 표(`spotOf`)에서 위치를 구하고, 명령 `edit.drop`으로 명령 목록을 거친다. 그 위치에 넣는 것은 삽입 · 붙여넣기 · 드롭이 함께 쓰는 `putAt` 하나다. 명령의 표는 `commands/command-table.ts`의 `rows`다: 표 2를 명령마다 한 줄(받는 대상 `takes`, 올라가서 받는 대상 `up`, 거절하는 이유 `refusal`)로 옮겼고, 명령의 대상 · `when` · 컨텍스트 메뉴에 보일 선택의 종류 · "어디에 적용했는지"의 알림이 그 줄에서 나온다. 아래 "미결정"의 두 타입은 묶음을 시작할 때의 스파이크로 정했다 → [[container-tree-spike#8. 묶음 1-6의 스파이크: 드롭의 구역과 실행]], [[container-tree-spike#9. 묶음 1-7의 스파이크: 명령의 표]]. 대안 C(명령의 표에서 조작 규칙의 매트릭스를 생성)는 하지 않았고, 문서의 표 2 · 매트릭스와 코드의 표가 같다는 것은 표 대조 테스트가 확인한다. "지금의 동작은 바꾸지 않는다"에서 벗어난 곳은 표를 따른 것이다 → [[ux-decisions#TG5. 끄는 블록의 바로 곁에 놓아도 보이는 접기 영역의 안팎이 다르면 옮긴다|TG5]], [[ux-decisions#TG6. 컨텍스트 메뉴의 항목은 명령 × 대상 매트릭스에서 나온다|TG6]], [[ux-decisions#TG7. 좌우 이동은 어느 분기를 옮겼는지 알리고, 빈 default 칸에서는 그 Case를 포함하는 분기를 옮긴다|TG7]], [[2026-11-29-04-stage1-bundles-1-6-7]]
 > - 2026-11-28: 대상 해석(`model/tree-targets`)과 삽입 위치(`model/tree-place`의 `spotOf` · `placeBeside`)를 구현했다. core의 삽입 · 붙여넣기 · `moveTo`는 위치 `{ to, side, inside }` 하나를 받는다. `inside`를 생략하면 `to`와 같은 컨테이너다(블록 곁의 위치를 core가 다시 계산하지 않게 한 기본값). `Range.join` · `keepOut`, `outsideFolds` · `outsideFold`, `Target`의 `diagramEnd`, core `move`는 없다. 드롭의 결과(`DropAction`)도 같은 위치를 담는다. 남은 것은 드롭의 구역 판정과 명령의 표다. "지금의 동작은 바꾸지 않는다" 뒤에 남겨 둔 U10은 드롭처럼 정했고 U11은 그대로다 → [[ux-decisions#TG1. 겹친 접기 영역의 곁은 키와 드롭이 같다|TG1]], [[ux-decisions#TG2. 이름 띠를 끈 영역의 끝에서 삽입과 이동은 지금대로|TG2]], [[2026-11-29-03-stage1-bundles-1-4-5]]
 > - 2026-11-28: 이전의 앞 세 단계(core의 위치, 컨테이너 트리와 보이는 나무, 위 · 아래 이동)를 구현했다. 컨테이너 트리는 `model/container-tree`, 이동의 한 걸음은 `model/tree-place`에 있고, core `move`는 좌우 이동만 한다. core의 위치는 `moveTo`의 `inside`이고, 삽입 명령과 드롭은 아직 `outsideFolds` · `outsideFold`를 쓴다(삽입 · 드롭을 옮길 때 제거). 선택의 사슬, 삽입 위치, 드롭, 명령의 표는 남았다 → [[container-tree-spike#6. 단계와 순서]], [[2026-11-29-01-stage1-bundles-1-3]]
@@ -58,6 +58,28 @@ flowchart TB
 
 ### 대안 A: 구조는 그대로, 규칙의 표를 테스트로 대조
 
+그림 A. 대안 A: 규칙은 명령마다 그대로, 테스트가 표와 대조한다.
+
+```mermaid
+flowchart TB
+  RULE["조작 규칙의 표 (docs)"]
+  TEST["표 대조 테스트<br/>T-1700 ~ T-1721"]
+  CMD["editor: 명령마다<br/>C1 · C2 · T4를 각자 구현"]
+  CORE["core: 안 · 밖 표현 다섯<br/>hiddenFolds"]
+  RULE -.-> TEST
+  TEST -.-> CMD
+  CMD --> CORE
+  class TEST aside
+  class CMD bad
+  class CORE,RULE same
+  classDef good fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
+  classDef bad fill:#fde8e8,stroke:#b3261e,color:#1d2330
+  classDef same fill:#e1e4e9,stroke:#5d6676,color:#1d2330
+  classDef aside fill:#ffffff,stroke:#5d6676,stroke-dasharray: 5 4,color:#1d2330
+```
+
+범례(이 절의 대안 그림 공통): 초록 상자는 규칙 하나에 코드의 요소 하나인 곳, 붉은 상자는 같은 규칙을 여러 곳에 두거나 결정 기준에 어긋나는 곳, 회색 상자는 지금 그대로인 곳, 흰 점선 상자는 코드가 아닌 확인 · 생성이다. 실선 화살표는 호출 · 읽기, 점선 화살표는 확인 · 생성이다.
+
 - 장점: 비용이 작다. 규칙의 표와 앱이 달라지면 테스트가 검출한다. 이미 있다(T-1700 ~ T-1721).
 - 단점: 수정할 곳의 수는 그대로다. C1 · C2는 계속 명령마다 구현된다.
 
@@ -68,6 +90,22 @@ flowchart TB
 1. **컨테이너 트리:** 노드는 다이어그램, 블록, 분기, 접기 영역이다. 노드는 모델의 id, 화면 id, 호출 경로, 줄 안의 범위, 보이는지(`isShown`), 접혔는지, 읽기 전용인지를 가진다. 보이지 않는 접기 영역(이름 띠를 끈 펴진 영역)도 노드다. 방향키의 보이는 나무는 이 트리의 뷰가 된다.
 2. **선택의 사슬(C1, 표 1):** 선택한 것과 그것을 포함하는 컨테이너를 가까운 것부터 반환하는 함수 하나. 명령은 받는 대상의 종류와 상위로 올라가는지(표 2)를 기술하고, 사슬에서 첫 대상을 가져온다. 펴 보인 호출 블록 안에서도 같은 함수다.
 3. **위치의 타입(C2):** 컨테이너와 그 안의 순서. core에는 `{ to, side, inside }`(어느 블록의 어느 쪽, 그 블록을 받는 가장 안쪽 접기 영역)로 전달한다. 키보드(요소 + 방향), 드롭(히트 + 구역), 이동(한 걸음의 목적지)이 같은 타입을 만든다.
+
+그림 B. 대안 B: 규칙의 개념이 `editor`의 요소 하나씩이 되고, core는 위치 하나를 받는다.
+
+```mermaid
+flowchart TB
+  CMD["editor: 명령<br/>표의 한 줄로 대상 · 위치를 받음"]
+  TREE["editor model/<br/>컨테이너 트리 · 선택의 사슬<br/>위치 · isShown (T4)"]
+  CORE["core: 위치 { to, side, inside } 하나"]
+  CMD --> TREE
+  CMD --> CORE
+  class CMD,TREE,CORE good
+  classDef good fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
+  classDef bad fill:#fde8e8,stroke:#b3261e,color:#1d2330
+  classDef same fill:#e1e4e9,stroke:#5d6676,color:#1d2330
+  classDef aside fill:#ffffff,stroke:#5d6676,stroke-dasharray: 5 4,color:#1d2330
+```
 
 - 장점: 규칙의 표 하나에 코드의 요소 하나가 대응한다. 상위 컨테이너 찾기 4개가 1개, 펴 보인 곳을 위한 사본이 0, T4의 구현이 1개(`isShown`), core의 안 · 밖 표현 다섯이 하나가 된다.
 - 단점: 명령 묶음 여섯과 드롭을 이전하는 리팩터링이다. 접기 영역이 얽힌 경우에서 동작이 바뀔 위험이 있다.
@@ -82,10 +120,43 @@ flowchart TB
 
 ### 대안 C: 명령의 표에서 조작 규칙의 매트릭스를 생성
 
+그림 C. 대안 C: 코드의 명령의 표에서 문서의 매트릭스를 생성한다(대안 B 위에서).
+
+```mermaid
+flowchart TB
+  TAB["editor: 명령의 표 (코드)"]
+  GEN["생성 스크립트<br/>문서 형식의 약속"]
+  RULE["조작 규칙의 매트릭스 (docs)"]
+  TAB -.-> GEN
+  GEN -.-> RULE
+  class TAB good
+  class GEN aside
+  class RULE same
+  classDef good fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
+  classDef bad fill:#fde8e8,stroke:#b3261e,color:#1d2330
+  classDef same fill:#e1e4e9,stroke:#5d6676,color:#1d2330
+  classDef aside fill:#ffffff,stroke:#5d6676,stroke-dasharray: 5 4,color:#1d2330
+```
+
 - 장점: 문서와 코드의 원본이 하나다.
 - 단점: 생성 스크립트와 문서 형식의 약속이 필요하다. 규칙을 먼저 기술하고 코드를 맞추는 순서와 반대다. B를 마친 뒤 다시 검토한다.
 
 ### 대안 D: C1 · T4를 core로 옮기고 `Target`을 확장
+
+그림 D. 대안 D: C1 · T4를 core로 옮기고 `Target`을 확장한다.
+
+```mermaid
+flowchart TB
+  CMD["editor: 명령"]
+  CORE["core: C1 · T4 · 확장한 Target<br/>선택 · 펴 보기 · 이름 띠<br/>빈 default 칸을 앎"]
+  CMD --> CORE
+  class CMD same
+  class CORE bad
+  classDef good fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
+  classDef bad fill:#fde8e8,stroke:#b3261e,color:#1d2330
+  classDef same fill:#e1e4e9,stroke:#5d6676,color:#1d2330
+  classDef aside fill:#ffffff,stroke:#5d6676,stroke-dasharray: 5 4,color:#1d2330
+```
 
 - 장점: `core`의 단위 테스트만으로 검증된다.
 - 단점: 선택, 펴 보기, 이름 띠, 빈 default 칸은 화면의 개념이라 의존 규칙에 어긋난다. 지금의 `hiddenFolds`가 그 예다.
