@@ -5,6 +5,7 @@ import { blockTextPlace } from '@ariadne-nsd/core';
 
 import { formatMessage } from '../i18n/messages';
 import { strokeOf } from '../input/keys';
+import { fieldName, fieldRules } from '../session/fields';
 import type { EditorSession } from '../session/session';
 import type { Editing, EditField } from '../state/editor-state';
 import { fieldBox } from './overlay';
@@ -106,16 +107,8 @@ export class InlineEditor {
 
   /** A call block's field says which one it is while empty: "Arguments", "Result". */
   private placeholderOf(field: EditField): string {
-    if (field.kind !== 'call') {
-      return '';
-    }
-    const key =
-      field.part === 'args'
-        ? 'field.callArgs'
-        : field.part === 'name'
-          ? 'field.callName'
-          : 'field.callResult';
-    return formatMessage(this.host.locale(), key);
+    const key = fieldRules[fieldName(field)].placeholder;
+    return key === null ? '' : formatMessage(this.host.locale(), key);
   }
 
   /** Whether the field's text is drawn centered, as the layout places it; other text starts at the left. */

@@ -14,18 +14,16 @@ import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import { branchTarget, indexDoc } from '../model/doc-index';
 import { pasteKinds, spotOf } from '../model/tree-place';
-import type { After } from '../session/session';
 import type { EditorState } from '../state/editor-state';
 import { diagramOf, selectBlock } from '../state/selection';
 import type { Row, Taken } from './command-table';
 import { applies, blockIdsOf, blocksOf, rows, take } from './command-table';
 import { always, spec } from './spec';
-import type { CallTextContext, Clip, Content, Diagram, Id, Side } from '@ariadne-nsd/core';
+import type { CallTextContext, Clip, Diagram, Id, Side } from '@ariadne-nsd/core';
 import { copy, cut, deleteBlocks, deleteBranch, paste, pasteDiagram } from '@ariadne-nsd/core';
 import type { CommandContext } from './command-helpers';
 import {
   afterBranchDelete,
-  afterHead,
   currentDiagram,
   selectionAfterDelete,
   selectTouched,
@@ -194,22 +192,12 @@ export function clipboardCommands(ctx: CommandContext) {
       session.notify('reason.readOnly', 'warn');
       return;
     }
-    const after = (ok: {
-      readonly content: Content;
-      readonly touched: ReadonlyArray<Id>;
-    }): After => ({
-      selection: selectTouched(ok.content, ok.touched),
-    });
     const selection = state.selection;
     if (diagram !== null) {
       // A copied diagram comes back as a new one, whatever is selected (UX HC1).
       const beside = diagramOf(index(), selection);
       session.commit(
         pasteDiagram(content(), { diagram, after: beside, names, ids: session.ids() }),
-        (ok) => {
-          const [made] = ok.touched;
-          return made === undefined ? { selection } : afterHead(made, false);
-        },
       );
       return;
     }
@@ -224,7 +212,7 @@ export function clipboardCommands(ctx: CommandContext) {
       return;
     }
     // Beside a branch label a new branch takes the blocks, and its label opens (UX BL2).
-    putAt(spot, side, (made, place, ids) => paste(made, { ...place, clip, names, ids }), after);
+    putAt(spot, side, (made, place, ids) => paste(made, { ...place, clip, names, ids }));
   };
 
   const runPaste = async (side: Side): Promise<void> => {

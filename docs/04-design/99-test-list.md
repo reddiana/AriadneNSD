@@ -17,15 +17,15 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 417 | - | 470 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 231 | - | 267 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 418 | - | 471 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 236 | - | 272 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 69 | - | 138 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 37 | - | 37 |
-| 합계 | 87 | 289 | 1203 | 5 | 1584 |
+| 합계 | 87 | 289 | 1209 | 5 | 1590 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 33개, 테스트 470개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 34개, 테스트 471개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -159,6 +159,16 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 | T-0556 | `[` · `]`의 키 힌트 제목, 그리고 다른 키에는 없음 | - |
 
 ^t-packages-editor-src-session-engine-test-ts
+
+### [단위] `packages/core/src/commands/and-then.test.ts`
+
+Two commands as one (ADR-0056). Vitest · 테스트 1개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2407 | ADR-0056: runs the second command on what the first made; a refusal of either is the result, and the caller picks whose touched ids it carries | - |
+
+^t-packages-core-src-commands-and-then-test-ts
 
 ### [단위] `packages/core/src/commands/block-set.test.ts`
 
@@ -849,7 +859,7 @@ What the commands act on, found in the container tree (ADR-0054, interaction rul
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[03-keymap]], [[02-interaction-rules]]. 파일 19개, 테스트 267개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[03-keymap]], [[02-interaction-rules]]. 파일 20개, 테스트 272개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1243,6 +1253,20 @@ What the commands act on, found in the container tree (ADR-0054, interaction rul
 | T-0799 | 분기 라벨에서 `Ctrl`+`→`는 If · Case 블록에서 출발하지 않고 그 If · Case의 다음 분기로 간다 | [[defects#BUG-12\|BUG-12]] |
 
 ^t-packages-editor-src-navigation-navigate-test-ts
+
+### [단위] `packages/editor/src/session/after.test.ts`
+
+What comes after a command (interaction rules C3 and C4, ADR-0056). Vitest · 테스트 5개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2408 | ADR-0056: with nothing said it selects what the command touched; `created` opens its field, and a kind without a text is only selected | - |
+| T-2409 | ADR-0056: `keep` leaves the selection, and selects what was touched when the selection goes with the change | - |
+| T-2410 | ADR-0056: after another undo step is made while the field is open, the text is a step of its own; with none it joins the step that opened the field | - |
+| T-2411 | the name typed after changing a call to a written name is one step with the change; one undo brings the Method back | [[ux-decisions\|UX UN4]] |
+| T-2412 | ADR-0056: closing the field of the empty default cell keeps a selection moved elsewhere | - |
+
+^t-packages-editor-src-session-after-test-ts
 
 ### [단위] `packages/editor/src/state/selection.test.ts`
 

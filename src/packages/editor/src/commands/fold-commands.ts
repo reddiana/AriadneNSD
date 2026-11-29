@@ -305,7 +305,6 @@ export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
       edit: {
         field: { kind: 'fold', fold: made, ...(path.length === 0 ? {} : { path }) },
         caret: 'selectAll',
-        joinsLast: true,
       },
     };
   };

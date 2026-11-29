@@ -3,13 +3,14 @@ import type { CommandSpec } from '../contracts';
 import { message } from '../i18n/messages';
 import { indexDoc } from '../model/doc-index';
 import { drawnDiagrams } from '../navigation/navigate';
+import { created } from '../session/session';
 import type { Selection } from '../state/selection';
 import { diagramOf, selectBlock } from '../state/selection';
 import { always, commandTitle, spec } from './spec';
 import type { HeadKind, Id, Target } from '@ariadne-nsd/core';
 import { deleteDiagram, extractMethod, newDiagram, setHead } from '@ariadne-nsd/core';
 import type { Found, CommandContext } from './command-helpers';
-import { isKeyArg, appliesIf, headAction, afterHead } from './command-helpers';
+import { isKeyArg, appliesIf, headAction } from './command-helpers';
 import { blocksOf, rows, take } from './command-table';
 
 export function methodCommands(ctx: CommandContext) {
@@ -41,7 +42,7 @@ export function methodCommands(ctx: CommandContext) {
         const { diagram } = action.value;
         // A new header opens its name for typing, the default name selected (R-BLK-10).
         const isNew = action.value.kind === 'add';
-        session.commit(setHead(content(), { diagram, kind }), () => afterHead(diagram, isNew));
+        session.commit(setHead(content(), { diagram, kind }), isNew ? created : {});
       },
       menu: { menu: 'diagram', group: 5, order },
       context: ['blocks', 'head'],
@@ -81,7 +82,8 @@ export function methodCommands(ctx: CommandContext) {
     const count = made.body.blocks.length;
     const isApplied = session.commit(result, () => ({
       selection: { kind: 'head', diagram },
-      edit: { field: { kind: 'head', diagram }, caret: 'selectAll', extracted: { call, count } },
+      edit: { field: { kind: 'head', diagram }, caret: 'selectAll' },
+      extracted: { call, count },
     }));
     if (isApplied) {
       const key = result.removedFolds > 0 ? 'notice.extractedFoldsRemoved' : 'notice.extracted';
@@ -112,9 +114,7 @@ export function methodCommands(ctx: CommandContext) {
     if (chosen === 0) {
       runExtract();
     } else {
-      session.commit(setHead(content(), { diagram, kind: 'method' }), () =>
-        afterHead(diagram, true),
-      );
+      session.commit(setHead(content(), { diagram, kind: 'method' }), created);
     }
   };
 
@@ -162,10 +162,7 @@ export function methodCommands(ctx: CommandContext) {
       run: (state) => {
         // After the diagram holding the selection (UX NP1).
         const after = diagramOf(index(), state.selection);
-        session.commit(newDiagram(content(), { kind, after, ids: session.ids() }), (ok) => {
-          const [diagram] = ok.touched;
-          return diagram === undefined ? { selection: null } : afterHead(diagram, true);
-        });
+        session.commit(newDiagram(content(), { kind, after, ids: session.ids() }), created);
       },
       menu: { menu: 'diagram', group: 6, order },
     });

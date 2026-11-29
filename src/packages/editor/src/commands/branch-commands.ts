@@ -1,6 +1,7 @@
 // The branch commands.
 import type { CommandSpec } from '../contracts';
 import { indexDoc } from '../model/doc-index';
+import { created } from '../session/session';
 import type { EditorState } from '../state/editor-state';
 import { selectBlock } from '../state/selection';
 import type { Applies } from './spec';
@@ -77,19 +78,7 @@ export function branchCommands(ctx: CommandContext) {
       if (block === null) {
         return;
       }
-      session.commit(convertIfToCase(content(), { block, ids: session.ids() }), (ok) => {
-        const [made] = ok.touched;
-        return made === undefined
-          ? { selection: selectBlock(indexDoc(ok.content), block) }
-          : {
-              selection: { kind: 'branchLabel', branch: made },
-              edit: {
-                field: { kind: 'branchLabel', branch: made },
-                caret: 'selectAll',
-                joinsLast: true,
-              },
-            };
-      });
+      session.commit(convertIfToCase(content(), { block, ids: session.ids() }), created);
     },
   });
 

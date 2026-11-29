@@ -1,0 +1,306 @@
+// The text fields (interaction rules "텍스트 필드"): which field a selection opens, what a field
+// opens with or why it cannot be edited, where the caret starts on something just made, and the
+// one text edit that closing a field runs. The table and the functions here are the only code
+// that tells the kinds of field apart, besides the box the inline editor covers (`dom/overlay`).
+import type { Content, Id, IdGenerator, Result } from '@ariadne-nsd/core';
+import {
+  addDefaultBranch,
+  andThen,
+  editCall,
+  editHead,
+  editText,
+  hasText,
+  hasUnlabeledBranches,
+} from '@ariadne-nsd/core';
+
+import type { EditorMessage, MessageKey } from '../i18n/messages';
+import type { DocIndex } from '../model/doc-index';
+import type { CallPart, Caret, EditField, Editing } from '../state/editor-state';
+import type { Selection } from '../state/selection';
+import { foldPath, selectedBlocks } from '../state/selection';
+import type { Opening } from './after';
+import { callParts } from './call-names';
+
+/** A row of the table of fields: a kind of field, a call block's fields one by one. */
+export type FieldName = Exclude<EditField['kind'], 'call'> | `call.${CallPart}`;
+
+/** What the rules' table says of a field without looking at the document. */
+export type FieldRule = {
+  /**
+   * Where the caret starts when the field opens on something just made ("새로 만든 직후"):
+   * `selectAll` where a default name shows, so typing replaces it.
+   */
+  readonly created: Caret;
+  /** The word shown while the field is empty, if it has one. */
+  readonly placeholder: MessageKey | null;
+};
+
+/**
+ * The table of fields, a row for each field of the interaction rules' table "텍스트 필드". What
+ * emptying a field does ("비우면") is the rule of the core command that writes it (`writeField`).
+ */
+export const fieldRules = {
+  // A block's text, condition or band text.
+  block: { created: 'end', placeholder: null },
+  // A new branch's label shows a default, like a new header's and a new region's name.
+  branchLabel: { created: 'selectAll', placeholder: null },
+  missingDefault: { created: 'end', placeholder: null },
+  head: { created: 'selectAll', placeholder: null },
+  fold: { created: 'selectAll', placeholder: null },
+  // A call's arguments start as the Method's parameters, to be changed where they differ.
+  'call.args': { created: 'end', placeholder: 'field.callArgs' },
+  'call.result': { created: 'end', placeholder: 'field.callResult' },
+  'call.name': { created: 'selectAll', placeholder: 'field.callName' },
+} as const satisfies Readonly<Record<FieldName, FieldRule>>;
+
+/** The row of a field. */
+export function fieldName(field: EditField): FieldName {
+  return field.kind === 'call' ? `call.${field.part}` : field.kind;
+}
+
+/** What the fields read from the session: the lookup tables and the texts as drawn. */
+export type FieldHost = {
+  index(): DocIndex;
+  /** A branch label as drawn: the user's label, or the fixed word. */
+  labelText(branch: string): string;
+  /** A fold region's name as drawn: its own name, or the default name. */
+  foldName(fold: Id): string;
+};
+
+/** A field, or why there is none. */
+export type FoundField = { readonly value: EditField } | { readonly reason: EditorMessage };
+
+/** The field of a block: its text, or a call block's field `part` (its first one by default). */
+export function blockField(index: DocIndex, id: Id, part?: CallPart): EditField {
+  const block = index.blocks.get(id)?.block;
+  if (block?.kind !== 'call') {
+    return { kind: 'block', block: id };
+  }
+  return { kind: 'call', block: id, part: part ?? callParts(index, block)[0] ?? 'result' };
+}
+
+/**
+ * The field the text edit commands open for the selection, or why there is none (the rules'
+ * table, "요소" and "필드"): a block's text, a call block's first field, a branch's label, a
+ * header's name, a fold region's name, the empty default cell.
+ */
+export function fieldOfSelection(index: DocIndex, selection: Selection | null): FoundField {
+  if (selection === null) {
+    return { reason: 'reason.nothingSelected' };
+  }
+  switch (selection.kind) {
+    case 'blocks': {
+      const ids = selectedBlocks(index, selection);
+      const [only] = ids;
+      if (only === undefined) {
+        return { reason: 'reason.nothingSelected' };
+      }
+      return ids.length === 1
+        ? { value: blockField(index, only) }
+        : { reason: 'reason.selectOneBlock' };
+    }
+    case 'branchLabel':
+      return { value: { kind: 'branchLabel', branch: selection.branch } };
+    case 'missingDefault':
+      return { value: { kind: 'missingDefault', block: selection.block } };
+    case 'head':
+      return { value: { kind: 'head', diagram: selection.diagram } };
+    case 'fold':
+      return {
+        value: {
+          kind: 'fold',
+          fold: selection.fold,
+          ...(selection.path === undefined ? {} : { path: selection.path }),
+        },
+      };
+    case 'peek':
+      return { reason: 'reason.peekReadOnly' };
+  }
+}
+
+/**
+ * The field that opens on what was just made and is now selected, with its caret (the rules'
+ * table, "새로 만든 직후"). `null` when it has no field to write: it is only selected (an endless
+ * loop, a branch without a label of its own).
+ */
+export function createdField(index: DocIndex, selection: Selection | null): Opening | null {
+  const field = madeField(index, selection);
+  return field === null ? null : { field, caret: fieldRules[fieldName(field)].created };
+}
+
+function madeField(index: DocIndex, selection: Selection | null): EditField | null {
+  if (selection === null) {
+    return null;
+  }
+  switch (selection.kind) {
+    case 'blocks': {
+      // The first block of what was put there.
+      const block = index.blocks.get(selection.anchor)?.block;
+      if (block === undefined) {
+        return null;
+      }
+      if (block.kind === 'call') {
+        // A call by a written name is named first (R-BLK-08); another call opens its first field.
+        return blockField(index, block.id, block.target.kind === 'named' ? 'name' : undefined);
+      }
+      return hasText(block) ? { kind: 'block', block: block.id } : null;
+    }
+    case 'branchLabel': {
+      const place = index.branches.get(selection.branch);
+      return place === undefined || place.isDefault || hasUnlabeledBranches(place.block)
+        ? null
+        : { kind: 'branchLabel', branch: selection.branch };
+    }
+    case 'head':
+      return { kind: 'head', diagram: selection.diagram };
+    case 'fold':
+      return {
+        kind: 'fold',
+        fold: selection.fold,
+        ...(selection.path === undefined ? {} : { path: selection.path }),
+      };
+    case 'missingDefault':
+    case 'peek':
+      return null;
+  }
+}
+
+/** The text a field opens with, or why it cannot be edited (the rules' table, "편집"). */
+export function fieldText(
+  host: FieldHost,
+  field: EditField,
+): { readonly text: string } | { readonly reason: EditorMessage } {
+  const index = host.index();
+  switch (field.kind) {
+    case 'block': {
+      const block = index.blocks.get(field.block)?.block;
+      if (block === undefined) {
+        return { reason: 'reason.notFound' };
+      }
+      if (block.kind === 'call') {
+        return { reason: 'reason.unsupported' };
+      }
+      // A kind without a text says so in its own words (UX EL1).
+      return hasText(block) ? { text: block.text } : { reason: `reason.noText.${block.kind}` };
+    }
+    case 'branchLabel': {
+      const place = index.branches.get(field.branch);
+      if (place === undefined) {
+        return { reason: 'reason.notFound' };
+      }
+      if (place.isDefault) {
+        return { reason: 'reason.defaultLabelFixed' };
+      }
+      if (hasUnlabeledBranches(place.block)) {
+        // Such branches have no label; the text is edited on the block (M84 B1).
+        return { reason: `reason.branchHasNoLabel.${place.block.kind}` };
+      }
+      return { text: host.labelText(field.branch) };
+    }
+    case 'missingDefault':
+      return index.blocks.has(field.block) ? { text: '' } : { reason: 'reason.notFound' };
+    case 'head': {
+      const diagram = index.diagrams.get(field.diagram);
+      if (diagram === undefined) {
+        return { reason: 'reason.notFound' };
+      }
+      return diagram.head === null ? { reason: 'reason.noHead' } : { text: diagram.head.text };
+    }
+    case 'call': {
+      const block = index.blocks.get(field.block)?.block;
+      if (block === undefined) {
+        return { reason: 'reason.notFound' };
+      }
+      if (block.kind !== 'call') {
+        return { reason: 'reason.wrongKind' };
+      }
+      if (field.part === 'name') {
+        return block.target.kind === 'named'
+          ? { text: block.target.name }
+          : { reason: 'reason.wrongKind' };
+      }
+      return { text: field.part === 'args' ? block.args : block.result };
+    }
+    case 'fold': {
+      const isSite = index.siteFolds.has(field.fold);
+      if (!index.folds.has(field.fold) && !isSite) {
+        return { reason: 'reason.notFound' };
+      }
+      // A region of the Method seen in an opened call is the Method's (R-EDIT-16).
+      if (foldPath(field).length > 0 && !isSite) {
+        return { reason: 'reason.methodFoldHere' };
+      }
+      return { text: host.foldName(field.fold) };
+    }
+  }
+}
+
+/** The texts of a call block's fields. */
+export type CallTexts = {
+  readonly args: string;
+  readonly result: string;
+  readonly name?: string;
+};
+
+/** The fields with one of them set to `text`. */
+export function withPart(call: CallTexts, part: CallPart, text: string): CallTexts {
+  switch (part) {
+    case 'args':
+      return { ...call, args: text };
+    case 'result':
+      return { ...call, result: text };
+    case 'name':
+      return { ...call, name: text };
+  }
+}
+
+/** One field of the fields. */
+export function partOf(call: CallTexts, part: CallPart): string {
+  switch (part) {
+    case 'args':
+      return call.args;
+    case 'result':
+      return call.result;
+    case 'name':
+      return call.name ?? '';
+  }
+}
+
+/**
+ * The one text edit that closing a field runs (01-model 4.4), or `null` when the text is as it
+ * opened: no command, so no undo step. What an empty text becomes is the command's rule (the
+ * rules' table, "비우면"): kept, the default back, or refused so the text before stays.
+ */
+export function writeField(
+  content: Content,
+  editing: Editing,
+  text: string,
+  ids: () => IdGenerator,
+): Result | null {
+  const field = editing.field;
+  if (field.kind === 'call') {
+    // All fields in one command: one undo step. The same texts change nothing (UX MD2).
+    const call = withPart(editing.call ?? { args: '', result: '' }, field.part, text);
+    return editCall(content, { block: field.block, ...call });
+  }
+  if (text === editing.initial) {
+    return null;
+  }
+  switch (field.kind) {
+    case 'block':
+      return editText(content, { node: field.block, text });
+    case 'branchLabel':
+      return editText(content, { node: field.branch, text });
+    case 'fold':
+      // An empty name brings the default name back (UX Q4); the region keeps no name.
+      return editText(content, { node: field.fold, text });
+    case 'missingDefault':
+      // Typing into the empty default cell makes the default branch: one undo step (UX CD1).
+      return andThen(addDefaultBranch(content, { block: field.block, ids: ids() }), (made) => {
+        const [, empty] = made.touched;
+        return empty === undefined ? made : editText(made.content, { node: empty, text });
+      });
+    case 'head':
+      return editHead(content, { diagram: field.diagram, text });
+  }
+}
