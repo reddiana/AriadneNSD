@@ -103,7 +103,8 @@ export default tseslint.config(
       '**/test-setup.ts',
       '**/testing.ts',
       '**/testing/**',
-      '**/rules/**',
+      // The fixtures and expected values of the table tests of the interaction rules.
+      'packages/editor/src/rules/**',
       '**/legacy/**',
       '**/scripts/**',
       '**/e2e/**',
