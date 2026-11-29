@@ -254,7 +254,7 @@ The requirements, design docs, decision records and session logs are all public 
 
 | 곳 | 계정 · 가입 | 홍보 글 | 말 · 알맞은 형식 | 메모 |
 | --- | --- | --- | --- | --- |
-| Mastodon [bildung.social](https://bildung.social/about) + `#FediLZ` | 가입은 관리자 승인제(사용자 약 3,400명, 독일어). 승인까지 걸리는 시간은 확인 못 함. 다른 서버(mastodon.social 등)의 계정으로도 `#FediLZ`를 달 수 있음 | 서버 규칙 6개(민감 미디어 표시, 차별 · 폭력 · 괴롭힘 · 불법 · 허위 정보 금지)에 자기 홍보 금지는 없음 | 독일어, 500자. 새 사람은 `#neuhier`로 자기소개하고 프로필을 채운 뒤 다른 교사를 팔로우하며 대화함([안내](https://alwaysbeta.de/2024/12/15/online-vernetzung-fuer-lehrkraefte/)). 그림에는 대체 텍스트 | `#FediLZ`(Fediverse-Lehrerzimmer)는 교사가 도구 팁 · 자료를 나누는 해시태그([bpb](https://www.bpb.de/lernen/digitale-bildung/werkstatt/576352/das-fediverse-als-raum-politischer-bildung/)). 교사 계정 61개의 [스타터팩 "Bildung"](https://fedidevs.com/s/MTIw/)(만든 사람 @ralfa@bildung.social)에 정보 교사 계정이 여럿 있음. Struktogramm 편집기 struktog를 만든 @openpatch도 `#FediLZ #informatik`로 글을 씀 |
+| Mastodon [bildung.social](https://bildung.social/about) + `#FediLZ` | 가입은 관리자 승인제이고 가입 사유를 꼭 적어야 함(사용자 약 3,400명, 독일어. 2026-11-29 서버 API로 확인). 사유는 [[#초안 6: 독일어권 교사]]의 Mastodon 절. 승인까지 걸리는 시간은 확인 못 함. 다른 서버(mastodon.social 등)의 계정으로도 `#FediLZ`를 달 수 있음 | 서버 규칙 6개(민감 미디어 표시, 차별 · 폭력 · 괴롭힘 · 불법 · 허위 정보 금지)에 자기 홍보 금지는 없음 | 독일어, 500자. 새 사람은 `#neuhier`로 자기소개하고 프로필을 채운 뒤 다른 교사를 팔로우하며 대화함([안내](https://alwaysbeta.de/2024/12/15/online-vernetzung-fuer-lehrkraefte/)). 그림에는 대체 텍스트 | `#FediLZ`(Fediverse-Lehrerzimmer)는 교사가 도구 팁 · 자료를 나누는 해시태그([bpb](https://www.bpb.de/lernen/digitale-bildung/werkstatt/576352/das-fediverse-als-raum-politischer-bildung/)). 교사 계정 61개의 [스타터팩 "Bildung"](https://fedidevs.com/s/MTIw/)(만든 사람 @ralfa@bildung.social)에 정보 교사 계정이 여럿 있음. Struktogramm 편집기 struktog를 만든 @openpatch도 `#FediLZ #informatik`로 글을 씀 |
 | Bluesky `#twlz` | 가입 자유 | 규칙 없음 | 독일어, 300자 | `#twlz`는 Twitter 시절의 "Twitterlehrerzimmer". 독일 교사용 스타터팩 · 피드는 찾지 못했고, 교사가 얼마나 활발한지 확인 못 함. 앱에서 `twlz` · `Informatik`으로 먼저 찾아봄 |
 | 대학 정보교육과의 메일링 리스트: [FAU Erlangen](https://www.ddi.tf.fau.de/schule/mailingliste-fuer-informatiklehrkraefte) · [RWTH Aachen Lehrerforum](https://lists.rwth-aachen.de/mailman3/lists/lehrerforum.lists.rwth-aachen.de) · TUM(바이에른, [ILTB](https://www.edu.sot.tum.de/fileadmin/w00bed/ddi/ILTB24/DDI-TUM_ILTB.pdf)) | 구독은 열려 있음. 누가 글을 쓸 수 있는지는 확인 못 함(FAU 페이지는 봇 차단) | 대개 대학이 연수 · 자료 소식을 보내는 뉴스레터. 바깥 도구의 소개는 운영자에게 먼저 물음 | 독일어 메일, 존칭(Sie). 짧게 | 직접 올리지 않고 운영자에게 "한 줄 소개해 줄 수 있나"를 묻는 메일 → [[#초안 6: 독일어권 교사]] |
 | GI의 학교 정보교육 분과 [FA IBS](https://fa-ibs.gi.de/)와 [주별 모임](https://fa-ibs.gi.de/fachausschuss/landesfachgruppen) | 회원이 아니어도 [연락 양식](https://fa-ibs.gi.de/kontakt) · 각 모임의 대표 메일 | 받는지 확인 못 함. PDF 뉴스레터를 내는 모임이 있음(예: [작센 IBiSax](https://fg-ibisax.gi.de/fileadmin/FG/IBISATH/user_upload/News_25November.pdf)) | 독일어 메일, 존칭 | 바이에른 BIL(fg-bil.de, Abitur에 Struktogramm이 나옴) · 바덴뷔르템베르크 ILL-BW(ill-bw.de) · NRW IBN(fg-ibn.gi.de)부터. 뉴스레터에 한 줄을 부탁 |
@@ -349,13 +349,19 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 ### Mastodon (bildung.social, `#FediLZ`)
 
-글 두 개를 스레드로 잇는다. 첫 글은 그림 없이 짧게, 둘째 글(첫 글에 답글)에 그림 한 장.
+글 두 개를 스레드로 잇는다. 첫 글은 그림 없이 짧게, 둘째 글(첫 글에 답글)에 그림 한 장. 서버의 글자 제한은 500자(링크는 길이와 상관없이 23자로 셈)이고, 첫 글 434자 · 둘째 글 420자(2026-11-29 셈). 자기소개는 성이 드러나는 직업 이름(Softwareentwickler · -in) 대신 동사로 씀(2026-11-29, 메인테이너가 고름).
+
+**가입 사유** (가입 양식의 사유 칸)
+
+| 적을 글 | 한국어 대역 |
+| --- | --- |
+| Ich entwickle Software in Korea und habe einen kostenlosen Struktogramm-Editor für den Informatikunterricht gebaut. Ich möchte mich mit Informatiklehrkräften austauschen und Rückmeldungen dazu sammeln. | 저는 한국에서 소프트웨어를 만들고, 정보 수업에 쓸 무료 Struktogramm 편집기를 만들었습니다. 정보 교사들과 이야기를 나누고 의견을 받고 싶습니다. |
 
 **첫 글** (약 430자)
 
 | 올릴 글 | 한국어 대역 |
 | --- | --- |
-| Hallo #FediLZ, ich bin #neuhier. Ich bin Softwareentwickler in Korea und habe AriadneNSD gebaut: einen kostenlosen Struktogramm-Editor (DIN 66261) im Browser. Ohne Installation, ohne Anmeldung, und die Diagramme werden nicht hochgeladen. | 안녕하세요 #FediLZ, 처음 왔습니다(#neuhier). 저는 한국의 소프트웨어 개발자이고 AriadneNSD를 만들었습니다. 브라우저에서 쓰는 무료 Struktogramm 편집기(DIN 66261)입니다. 설치도 가입도 없고, 다이어그램은 업로드되지 않습니다. |
+| Hallo #FediLZ, ich bin #neuhier. Ich entwickle Software in Korea und habe AriadneNSD gebaut: einen kostenlosen Struktogramm-Editor (DIN 66261) im Browser. Ohne Installation, ohne Anmeldung, und die Diagramme werden nicht hochgeladen. | 안녕하세요 #FediLZ, 처음 왔습니다(#neuhier). 저는 한국에서 소프트웨어를 만들고, AriadneNSD를 만들었습니다. 브라우저에서 쓰는 무료 Struktogramm 편집기(DIN 66261)입니다. 설치도 가입도 없고, 다이어그램은 업로드되지 않습니다. |
 | https://ariadnensd.com/ | |
 | Die deutschen Texte hat eine KI übersetzt. Was klingt falsch oder ungewohnt? Und könntet ihr so etwas im Unterricht brauchen? | 독일어 문구는 AI가 옮겼습니다. 틀리거나 어색한 곳이 있나요? 그리고 수업에서 쓸 만할까요? |
 | #Informatik #Struktogramm #InformatikUnterricht | |
@@ -373,7 +379,7 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 ### Bluesky (`#twlz`)
 
-(300자 안. Mastodon 첫 글을 줄임)
+(300자 안, 238자. Mastodon 첫 글을 줄임)
 
 | 올릴 글 | 한국어 대역 |
 | --- | --- |
@@ -389,7 +395,7 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | 보낼 글 | 한국어 대역 |
 | --- | --- |
 | Sehr geehrte Damen und Herren, | 안녕하십니까. |
-| ich bin Softwareentwickler in Korea und habe AriadneNSD entwickelt, einen kostenlosen Struktogramm-Editor nach DIN 66261, der vollständig im Browser läuft: https://ariadnensd.com/ | 저는 한국의 소프트웨어 개발자이고, 브라우저에서만 도는 무료 Struktogramm 편집기(DIN 66261) AriadneNSD를 만들었습니다. |
+| ich entwickle Software in Korea und habe AriadneNSD gebaut, einen kostenlosen Struktogramm-Editor nach DIN 66261, der vollständig im Browser läuft: https://ariadnensd.com/ | 저는 한국에서 소프트웨어를 만들고, 브라우저에서만 도는 무료 Struktogramm 편집기(DIN 66261) AriadneNSD를 만들었습니다. |
 | – keine Installation und keine Anmeldung<br>– die Diagramme bleiben auf dem eigenen Rechner (kein Upload)<br>– Export als PNG und PDF für Arbeitsblätter, Freigabelinks für Schülerinnen und Schüler<br>– Open Source (Apache-2.0) | – 설치 · 가입 없음<br>– 다이어그램은 자기 컴퓨터에 남음(업로드 없음)<br>– 학습지용 PNG · PDF 내보내기, 학생에게 보낼 공유 링크<br>– 오픈 소스(Apache-2.0) |
 | Wäre ein kurzer Hinweis in Ihrer Liste möglich, mit der Bitte um Rückmeldung? Die deutschen Texte wurden mit einer KI übersetzt; für Hinweise auf Fehler bin ich besonders dankbar. | 귀 리스트에 의견을 청하는 짧은 소개를 실어 주실 수 있을까요? 독일어 문구는 AI로 옮겼기 때문에, 틀린 곳을 알려 주시면 특히 고맙겠습니다. |
 | Mit freundlichen Grüßen<br>(이름) | 감사합니다. (이름) |
@@ -401,7 +407,7 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | 사용법에 넣을 글 | 한국어 대역 |
 | --- | --- |
 | **Im Unterricht** | **수업에서 쓰기** |
-| AriadneNSD ist kostenlos und läuft ohne Installation und ohne Anmeldung im Browser, also auch auf Schulrechnern, auf denen Sie nichts installieren dürfen. Diagramme werden nicht hochgeladen: Sie bleiben in Dateien auf dem Computer oder in diesem Browser. Ist der Browser auf Deutsch eingestellt, erscheint die App auf Deutsch; sonst wählen Sie die Sprache unter Datei › Einstellungen. | AriadneNSD는 무료이고 설치 · 가입 없이 브라우저에서 돕니다. 그래서 프로그램을 설치할 수 없는 학교 컴퓨터에서도 씁니다. 다이어그램은 업로드되지 않고 컴퓨터의 파일이나 이 브라우저에 남습니다. 브라우저가 독일어면 앱도 독일어로 열리고, 아니면 파일 › 환경 설정에서 언어를 고릅니다. |
+| AriadneNSD ist kostenlos und läuft ohne Installation und ohne Anmeldung im Browser, also auch auf Schulrechnern, auf denen Sie nichts installieren dürfen. Diagramme werden nicht hochgeladen: Sie bleiben in Dateien auf dem Computer oder in diesem Browser. Ist der Browser auf Deutsch eingestellt, erscheint die App auf Deutsch; sonst wählen Sie sie unter Datei › Einstellungen… › Sprache der Oberfläche. | AriadneNSD는 무료이고 설치 · 가입 없이 브라우저에서 돕니다. 그래서 프로그램을 설치할 수 없는 학교 컴퓨터에서도 씁니다. 다이어그램은 업로드되지 않고 컴퓨터의 파일이나 이 브라우저에 남습니다. 브라우저가 독일어면 앱도 독일어로 열리고, 아니면 파일 › 환경 설정… › 화면 언어에서 고릅니다. |
 | **Arbeitsblätter:** Datei › Exportieren ▸ PNG fügt sich in Textverarbeitung und Präsentation ein; PDF teilt ein großes Diagramm auf A4-Seiten auf. Für Kopien in Schwarzweiß wählen Sie Diagramm › Dokumenteinstellungen › Design › Schwarzweißdruck. Für eine Lückenaufgabe schreiben Sie in die Blöcke, die die Klasse ausfüllen soll, nur „……“. | **학습지:** 파일 › 내보내기 ▸ PNG는 워드 · 발표 자료에 넣고, PDF는 큰 다이어그램을 A4 쪽으로 나눕니다. 흑백 복사용은 다이어그램 › 문서 설정 › 테마 › 흑백 인쇄. 빈칸 채우기 문제는 학생이 채울 블록에 "……"만 적습니다. |
 | **An die Klasse weitergeben:** Datei › Freigabelink kopieren, und den Link in die Lernplattform oder den Klassenchat stellen. Wer ihn öffnet, sieht das Diagramm im Ansichtsmodus; „Bearbeiten“ macht daraus ein eigenes Dokument, Ihr Original bleibt unverändert. Das Diagramm steckt im Link selbst, nichts wird hochgeladen. | **학생에게 보내기:** 파일 › 공유 링크 복사 뒤 링크를 학습 플랫폼이나 반 채팅방에 올립니다. 연 사람은 보기 모드로 보고, "편집"을 누르면 자기 문서가 되어 원본은 바뀌지 않습니다. 다이어그램이 링크 안에 있어 아무것도 업로드되지 않습니다. |
 | **Abgaben:** Schülerinnen und Schüler speichern ihr Diagramm als `.ns.svg` und geben die Datei ab. Sie ist ein Bild, das jeder Browser anzeigt; in AriadneNSD geöffnet, lässt sie sich weiter bearbeiten. Oder sie schicken einen Freigabelink. | **과제 받기:** 학생은 다이어그램을 `.ns.svg`로 저장해 그 파일을 냅니다. 어느 브라우저에서나 그림으로 보이고, AriadneNSD로 열면 다시 편집됩니다. 공유 링크로 내도 됩니다. |
