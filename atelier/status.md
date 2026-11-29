@@ -103,7 +103,8 @@ updated: 2026-11-29
 | 아뜰리에 구성: records · archive · spikes로 옮김 | M94 4안, 메인테이너 (2026-11-29) | 사이트에 있음 | `bfae750` |
 | ADR-0054 ~ 0056 설명 그림 21개, 승인 ADR에 그림 더하는 예외 | 메인테이너 (2026-11-29) | 사이트에 있음 | `14cc86f` |
 | 사이트의 아뜰리에 목록 차례를 직접 지정(일하는 방식 → 현재 상태 → records → ADR → DR → Backlog → 스케치북 → spikes → Inbox → Outbox → 세션 기록 → archive) | 메인테이너 (2026-11-29, 끌어서 정함) | 로컬 사이트에 있음 (push 전) | `58ae041` |
-| spikes · records · archive에 README(스파이크 · 기록 · 아카이브), README가 있는 폴더는 Quartz의 자동 목록 대신 README의 목록(세션 기록은 달별) | 메인테이너 (2026-11-29) | 로컬 사이트에 있음 (push 전) | `d723b37` `d2b480c` |
+| spikes · records · archive에 README(스파이크 · 기록 · 아카이브), README가 있는 폴더는 Quartz의 자동 목록 대신 README의 목록(세션 기록은 달별) | 메인테이너 (2026-11-29) | 로컬 사이트에 있음 (push 전) | `d723b37` `e964788` `c978d04` |
+| ADR-0056 그림 2를 NS 차트로(`.ns.svg`) | M95 2번, 메인테이너 (2026-11-29) | main에 merge함 (push 전) | `ce9105f` |
 
 ## 긴 작업 대기열
 
