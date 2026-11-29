@@ -85,21 +85,26 @@
       </tr>
       <tr>
         <td>While-Schleife</td>
-        <td>Prüft zuerst die Bedingung und wiederholt dann</td>
+        <td>
+          Prüft zuerst die Bedingung und wiederholt, solange sie gilt (kopfgesteuerte Schleife)
+        </td>
         <td><kbd>w</kbd></td>
       </tr>
       <tr>
         <td>For-Schleife</td>
         <td>
-          Wiederholt eine festgelegte Anzahl von Malen (sieht aus wie die While-Schleife; der Text
-          in der Bedingungszelle unterscheidet sie). Nicht in der Symbolleiste: Verwenden Sie Tasten
-          oder Menüs
+          Wiederholt eine festgelegte Anzahl von Malen (Zählschleife; sieht aus wie die
+          While-Schleife; der Text in der Bedingungszelle unterscheidet sie). Nicht in der
+          Symbolleiste: Verwenden Sie Tasten oder Menüs
         </td>
         <td><kbd>f</kbd></td>
       </tr>
       <tr>
         <td>Do-While-Schleife</td>
-        <td>Läuft einmal durch und prüft dann die Bedingung</td>
+        <td>
+          Läuft mindestens einmal durch und wiederholt, solange die Bedingung gilt (fußgesteuerte
+          Schleife)
+        </td>
         <td><kbd>d</kbd></td>
       </tr>
       <tr>
@@ -313,7 +318,7 @@
       <tr>
         <td>Löschen (ohne zu kopieren)</td>
         <td><kbd>x</kbd></td>
-        <td><kbd>Delete</kbd>, <kbd>Backspace</kbd></td>
+        <td><kbd>Del</kbd>, <kbd>Backspace</kbd></td>
       </tr>
     </table>
   </div>
@@ -323,12 +328,12 @@
   <h2>Umschließen, Umschließung aufheben, Zweige einfügen</h2>
   <p>
     Umschließen setzt die ausgewählten Blöcke in einen neuen Kontrollblock (in den ja-Zweig einer
-    Verzweigung, in den ersten Zweig einer Fallauswahl). Die Umschließung aufheben entfernt die
-    Hülle und behält, was darin steht. Die Zweige einer Fallauswahl fügen Sie wie Blöcke ein und
-    löschen sie ebenso, während ihre Beschriftung ausgewählt ist. Der sonst-Zweig steht immer ganz
-    rechts. Die Zweige einer Parallelverarbeitung nehmen dieselben Tasten an, wenn der Zweig
-    ausgewählt ist, und es bleiben immer mindestens zwei. Beim Umschließen mit einer
-    Parallelverarbeitung kommt die Auswahl in ihren ersten Zweig.
+    Verzweigung, in den ersten Zweig einer Fallauswahl). „Umschließung aufheben“ entfernt die Hülle
+    und behält, was darin steht. Die Zweige einer Fallauswahl fügen Sie wie Blöcke ein und löschen
+    sie ebenso, während ihre Beschriftung ausgewählt ist. Der sonst-Zweig steht immer ganz rechts.
+    Die Zweige einer Parallelverarbeitung nehmen dieselben Tasten an, wenn der Zweig ausgewählt ist,
+    und es bleiben immer mindestens zwei. Beim Umschließen mit einer Parallelverarbeitung kommt die
+    Auswahl in ihren ersten Zweig.
   </p>
   <div class="pair">
     <figure>
@@ -374,7 +379,7 @@
       <tr>
         <td>Zweig löschen (Beschriftung ausgewählt)</td>
         <td><kbd>x</kbd></td>
-        <td><kbd>Delete</kbd></td>
+        <td><kbd>Del</kbd></td>
       </tr>
       <tr>
         <td>Zweigbeschriftung bearbeiten (von überall im Zweig)</td>
@@ -459,13 +464,13 @@
   <p>
     Ein Dokument kann mehrere Diagramme enthalten. Mit einem Kopf wird ein Diagramm zu einem
     <b>Ereignis</b> (etwas, das von außen angestoßen wird, etwa durch einen Interrupt oder einen
-    Timer) oder zu einer <b>Methode</b> (etwas, das ein Aufruf aufruft). Die Anordnung ist
+    Timer) oder zu einer <b>Methode</b> (die über einen Aufruf ausgeführt wird). Die Anordnung ist
     automatisch: Ereignisse links, Methoden rechts. Der Name eines Aufrufs folgt dem Methodenkopf;
     jeder Aufruf hat eigene Argumente und ein eigenes Ergebnis.
   </p>
   <p>
     Wählen Sie Blöcke und drücken Sie <kbd>m</kbd>: Sie werden zu einer <b>neuen Methode</b>, und an
-    ihrer Stelle bleibt ein Aufruf zurück, der sie aufruft. Geben Sie den Namen der neuen Methode
+    ihrer Stelle bleibt ein Aufruf der neuen Methode zurück. Geben Sie den Namen der neuen Methode
     ein und drücken Sie <kbd>Enter</kbd>, um zu diesem Aufruf zurückzukehren. In einem Diagramm ohne
     Kopf zeigt <kbd>m</kbd> eine kleine Liste, in der Sie „In neue Methode extrahieren“ oder
     „Methodenkopf hinzufügen“ wählen. Ein einziges Rückgängig stellt die Blöcke wieder her.
@@ -474,21 +479,21 @@
     Wählen Sie einen Aufruf und drücken Sie <kbd>f</kbd>: Die Blöcke der Methode werden
     <b>an Ort und Stelle angezeigt</b> (mit violettem Rahmen und Streifen). Nur die Ansicht ändert
     sich; die angezeigten Blöcke lassen sich daher auswählen und kopieren, aber nicht bearbeiten.
-    Beim ersten Öffnen übernimmt die Anzeige, was in der Methode eingeklappt ist; danach lässt
+    Beim ersten Öffnen übernimmt die Anzeige, was in der Methode eingeklappt ist; danach lässt das
     Einklappen eines Faltbereichs, eines Zweigs oder eines Schleifenrumpfs hier die Methode und
-    andere Aufrufe unverändert, und Einklappen in der Methode lässt diesen Aufruf unverändert.
+    andere Aufrufe unverändert, und das Einklappen in der Methode lässt diesen Aufruf unverändert.
     Wählen Sie angezeigte Blöcke und drücken Sie <kbd>zf</kbd> für einen Faltbereich nur an diesem
     Aufruf. <kbd>ds</kbd> (Umschließung aufheben) ersetzt den Aufruf durch eine Kopie der Blöcke der
     Methode (das Gegenteil von Extrahieren). Um eine Funktion aufzurufen, die das Dokument nicht
-    enthält, wählen Sie in der Liste „Mit geschriebenem Namen aufrufen“ und geben ihren Namen ein.
-    Um sie später zu zeichnen, drücken Sie <kbd>gd</kbd> auf diesem Aufruf (oder „Methode
-    erstellen“): Eine Methode mit diesem Namen wird erstellt, jeder Aufruf mit diesem Namen ruft sie
-    auf, und die Auswahl springt zu ihrem Kopf. Wird eine Methode gelöscht, behalten die Aufrufe,
-    die sie aufgerufen haben, ihren Namen als Aufruf mit geschriebenem Namen. Um eine Methode ganz
-    aufzulösen, wählen Sie auf einem Aufruf oder auf ihrem Kopf „Methode einsetzen und löschen“ (im
-    Kontextmenü oder im Menü Diagramm): Jeder Aufruf, der sie aufruft, wird zu einer Kopie ihrer
-    Blöcke, die Methode wird gelöscht, und ein einziges Rückgängig nimmt alles zurück. Eine Methode,
-    die sich selbst aufruft, lässt sich so nicht einsetzen.
+    enthält, wählen Sie in der Liste „Mit frei eingegebenem Namen aufrufen“ und geben ihren Namen
+    ein. Um sie später zu zeichnen, drücken Sie <kbd>gd</kbd> auf diesem Aufruf (oder „Methode
+    erstellen“): Eine Methode mit diesem Namen wird erstellt, alle Aufrufe mit diesem Namen
+    verweisen dann auf sie, und die Auswahl springt zu ihrem Kopf. Wird eine Methode gelöscht,
+    behalten ihre bisherigen Aufrufe deren Namen und werden zu Aufrufen mit frei eingegebenem Namen.
+    Um eine Methode ganz aufzulösen, wählen Sie auf einem Aufruf oder auf ihrem Kopf „Methode
+    einsetzen und löschen“ (im Kontextmenü oder im Menü Diagramm): Jeder ihrer Aufrufe wird durch
+    eine Kopie ihrer Blöcke ersetzt, die Methode wird gelöscht, und ein einziges Rückgängig nimmt
+    alles zurück. Eine Methode, die sich selbst aufruft, lässt sich so nicht einsetzen.
   </p>
   <div class="pair">
     <figure>
@@ -533,7 +538,7 @@
       </tr>
       <tr>
         <td>
-          Die aufgerufene Methode ändern („Mit geschriebenem Namen aufrufen“ steht ebenfalls in
+          Die aufgerufene Methode ändern („Mit frei eingegebenem Namen aufrufen“ steht ebenfalls in
           dieser Liste)
         </td>
         <td></td>
@@ -542,13 +547,13 @@
       <tr>
         <td>
           Zur aufgerufenen Methode (von einem angezeigten Block zu seinem eigenen Block; bei einem
-          Aufruf mit geschriebenem Namen wird die Methode erstellt)
+          Aufruf mit frei eingegebenem Namen wird die Methode erstellt)
         </td>
         <td><kbd>gd</kbd></td>
         <td>Das Menü Diagramm, das Kontextmenü</td>
       </tr>
       <tr>
-        <td>Methode erstellen (bei einem Aufruf mit geschriebenem Namen)</td>
+        <td>Methode erstellen (bei einem Aufruf mit frei eingegebenem Namen)</td>
         <td><kbd>gd</kbd></td>
         <td>Das Menü Diagramm, das Kontextmenü</td>
       </tr>
@@ -583,12 +588,12 @@
       <tr>
         <td>Diagramm löschen</td>
         <td></td>
-        <td><kbd>Shift</kbd>+<kbd>Delete</kbd></td>
+        <td><kbd>Shift</kbd>+<kbd>Del</kbd></td>
       </tr>
     </table>
   </div>
   <p class="tip">
-    Die Form des Kopfes („Wie ein Titel“ oder „Hut · Bogen“) wählen Sie unter Diagramm ›
+    Die Form des Kopfes („Als Überschrift“ oder „Hut · Bogen“) wählen Sie unter Diagramm ›
     Dokumenteinstellungen. Die zuletzt gewählte Form wird gespeichert. „Sprache der gezeichneten
     Beschriftungen“ an derselben Stelle ist die Sprache der Wörter, die der Editor zeichnet (ja ·
     nein einer Verzweigung, „⋯ n Blöcke“). Sie gilt je Dokument und wird in der Datei gespeichert,
@@ -623,8 +628,8 @@
   <p class="tip">
     Menüs und Symbolleiste folgen dem hellen oder dunklen Modus Ihres Computers. Verlangt Ihr
     Computer mehr Kontrast (Kontrastdesigns unter Windows, „Kontrast erhöhen“ unter macOS), wechseln
-    sie zu kontrastreichen Farben. Das Design des Dokuments ändert das nicht: Wählen Sie für die
-    Zeichnung Hoher Kontrast.
+    sie zu kontrastreichen Farben. Das Design des Dokuments ändert sich dadurch nicht: Wählen Sie
+    für die Zeichnung „Hoher Kontrast“.
   </p>
 </section>
 
@@ -667,7 +672,8 @@
   <p>
     AriadneNSD läuft im Browser, ohne Server. Ihre Dateien bleiben auf Ihrem Computer oder, wenn Sie
     sie dort speichern, in diesem Browser. Eine gespeicherte <code>.ns.svg</code> ist selbst ein
-    Bild, wird also überall angezeigt, und wenn Sie sie wieder öffnen, können Sie weiter bearbeiten.
+    Bild, wird also überall angezeigt, und wenn Sie sie wieder öffnen, können Sie sie
+    weiterbearbeiten.
   </p>
   <div class="wide">
     <img
@@ -702,7 +708,7 @@
       <kbd>Ctrl</kbd>+<kbd>S</kbd> sowie das automatische Speichern schreiben dorthin, in jedem
       Browser. Die Liste zeigt Name, Änderungszeit und Größe, das neueste zuerst: Öffnen
       (Doppelklick oder <kbd>Enter</kbd>), „Umbenennen…“, „In Datei exportieren“ und „Löschen“
-      (<kbd>Delete</kbd>, mit Rückfrage). Speichern unter… verschiebt ein Dokument in eine Datei.
+      (<kbd>Del</kbd>, mit Rückfrage). Speichern unter… verschiebt ein Dokument in eine Datei.
     </li>
     <li>
       <b>Eine Kopie aufbewahren:</b> Dokumente in diesem Browser gibt es nur in diesem Browser. Wenn
@@ -739,7 +745,7 @@
       <b>Text als Pfade:</b> Diagramm › Dokumenteinstellungen › Text als Pfade speichern. Das
       gespeicherte Bild zeichnet seinen Text als Formen, sodass jedes Programm dieselben Glyphen
       zeigt, auch wo in Dateien eingebettete Schriften nicht verwendet werden. Der Text bleibt im
-      Dokument, Sie können ihn also weiter bearbeiten; die Datei wird größer.
+      Dokument, Sie können ihn also weiterbearbeiten; die Datei wird größer.
     </li>
     <li>
       <b>Ein mit einem anderen Werkzeug geändertes Bild:</b> Wurde die Zeichnung in einer Datei in
