@@ -26,8 +26,8 @@
 //   Quartz의 analytics 설정에는 Cloudflare가 없다(2026-11-23). 실제 사이트(ariadnensd.com)에서만 불러온다.
 //   주소에 `?nocount`가 있으면 그 브라우저는 세지 않고(localStorage), `?count`로 되돌린다
 // - 폴더 페이지(Quartz v4.5.2 FolderContent.tsx)의 자동 목록. 폴더에 README 본문이 있고 하위 항목이
-//   10개를 넘으면 "N items" 문구와 목록(PageList)을 그리지 않는다. 그런 폴더는 README가 분류한 목록을 가진다
-//   (adr · decisions · sessions · til). README가 없거나 10개 이하면 그대로(2026-11-29, 메인테이너)
+//   있으면 개수와 상관없이 "N items" 문구와 목록(PageList)을 그리지 않는다. 그런 폴더는 README가 목록을 가진다.
+//   README가 없는 폴더는 그대로(2026-11-29, 메인테이너)
 //
 // 고칠 글이 없으면(Quartz를 올려 소스가 달라졌으면) 멈춘다. 그때 이 패치가 아직 필요한지 다시 본다.
 import fs from "node:fs"
@@ -113,8 +113,8 @@ const patches = [
       "          </div>\n" +
       "        </div>\n",
     to:
-      "        {/* AriadneNSD: a folder with a README body and more than 10 items lists them in the README, not here */}\n" +
-      "        {!((tree as Root).children.length > 0 && allPagesInFolder.length > 10) && (\n" +
+      "        {/* AriadneNSD: a folder with a README body lists its items in the README, not here */}\n" +
+      "        {!((tree as Root).children.length > 0) && (\n" +
       '        <div class="page-listing">\n' +
       "          {options.showFolderCount && (\n" +
       "            <p>\n" +
