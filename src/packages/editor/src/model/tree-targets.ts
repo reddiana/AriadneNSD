@@ -1,9 +1,10 @@
 // What a command acts on, found in the container tree (ADR-0054, interaction rules "명령마다 받는
 // 대상", C1). Table 1 is one function: the selected thing and the containers around it, nearest
-// first (`chainOf`). A command says which links it takes (table 2) and takes the first. Inside an
+// first (`chainOf`). Table 2, which links each command takes, is `commands/command-table`; the
+// command takes the first one. What folds in whose place is here (`foldTargets`). Inside an
 // opened call block the same walk runs on the nodes drawn there, so there is no second copy for
 // call sites.
-import type { Id, Path, Seq, Target } from '@ariadne-nsd/core';
+import type { Id, Path, Seq } from '@ariadne-nsd/core';
 
 import type { Selection } from '../state/selection';
 import { foldPath, selectBlock, selectFold, selectRange } from '../state/selection';
@@ -21,7 +22,8 @@ export type Role = 'selected' | 'standsFor' | 'around';
 
 /**
  * One link of the chain of a selection (table 1).
- * - `range`: the selected blocks, `lo..hi` of the sequence `owner` owns.
+ * - `range`: the selected blocks, `lo..hi` of the sequence `owner` owns, seen through the opened
+ *   call path `path` (`[]` outside opened call blocks).
  * - `block`: a block: the only selected one, the Case of the empty default cell, or one holding
  *   the selection.
  * - `region`: a fold region: the selected one, or one holding the selection.
@@ -35,6 +37,7 @@ export type Link =
       readonly owner: ContainerNode;
       readonly lo: number;
       readonly hi: number;
+      readonly path: Path;
     }
   | {
       readonly kind: 'block' | 'region' | 'body' | 'call' | 'diagram';
@@ -160,7 +163,7 @@ export function chainOf(tree: ContainerTree, selection: Selection | null): Reado
       const lo = Math.min(a.lo, b.lo);
       const hi = Math.max(a.hi, b.hi);
       return [
-        { kind: 'range', owner, lo, hi },
+        { kind: 'range', owner, lo, hi, path },
         ...(a === b ? [{ kind: 'block', node: a, role: 'selected' } as const] : []),
         ...containersAround(owner, lo, hi),
       ];
@@ -169,29 +172,9 @@ export function chainOf(tree: ContainerTree, selection: Selection | null): Reado
 }
 
 /**
- * The block unwrap takes off (table 2, "풀기": a control block or a call block, going up): the
- * first one in the chain. Blocks shown inside an opened call block cannot be edited there (C5).
- */
-export function unwrapBlockOf(
-  chain: ReadonlyArray<Link>,
-): { readonly node: ContainerNode; readonly role: Role } | null {
-  for (const link of chain) {
-    if (
-      link.kind === 'block' &&
-      !link.node.isReadOnly &&
-      link.node.block !== null &&
-      (link.node.block.kind === 'call' || isControl(link.node.block))
-    ) {
-      return link;
-    }
-  }
-  return null;
-}
-
-/**
- * The branch a branch command acts on, and a move to the left or right: the selected label's, or
- * the nearest around the selection. Branches shown inside an opened call block cannot be edited
- * there, so they do not count (C5).
+ * The branch a branch command acts on (inserting or deleting a branch, editing its label): the
+ * selected label's, or the nearest around the selection. Branches shown inside an opened call
+ * block cannot be edited there, so they do not count (C5).
  */
 export function branchOf(chain: ReadonlyArray<Link>): Id | null {
   for (const link of chain) {
@@ -200,31 +183,6 @@ export function branchOf(chain: ReadonlyArray<Link>): Id | null {
     }
   }
   return null;
-}
-
-/**
- * The fold region "접기 영역 풀기" acts on (table 2: a fold region, going up): the selected one,
- * or the smallest one holding the selection. Inside an opened call block only the regions of that
- * call site are drawn there (ADR-0047).
- */
-export function regionOf(chain: ReadonlyArray<Link>): ContainerNode | null {
-  for (const link of chain) {
-    if (link.kind === 'region' && (!link.node.isReadOnly || link.node.isSite)) {
-      return link.node;
-    }
-  }
-  return null;
-}
-
-/** The blocks of the fold region `fold` drawn at the call path `path`, as a target. */
-export function regionBlocks(tree: ContainerTree, fold: Id, path: Path): Target | null {
-  const region = tree.nodes.get(screenIdIn(path, fold));
-  const blocks = region === undefined ? undefined : ownerOf(region)?.seq?.blocks;
-  const first = region === undefined ? undefined : blocks?.[region.lo];
-  const last = region === undefined ? undefined : blocks?.[region.hi];
-  return first === undefined || last === undefined
-    ? null
-    : { kind: 'blocks', first: first.id, last: last.id };
 }
 
 // What folds (table 2, "접기 · 펴기": the inside of a control block, a branch, a fold region, a

@@ -232,6 +232,8 @@ export const english = {
   'notice.unfoldedBranch': 'Unfolded the branch “{label}”.',
   'notice.foldedParallelBranch': 'Folded a branch of the parallel block.',
   'notice.unfoldedParallelBranch': 'Unfolded a branch of the parallel block.',
+  'notice.movedBranch': 'Moved the branch “{label}”.',
+  'notice.movedParallelBranch': 'Moved a branch of the parallel block.',
   'notice.foldedInside': 'Folded the inside of the {kind} block.',
   'notice.unfoldedInside': 'Unfolded the inside of the {kind} block.',
   'notice.foldedEndless': 'Folded the inside of the endless loop.',

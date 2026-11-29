@@ -13,34 +13,29 @@ import type { CommandSpec, ToolbarPlace } from '../contracts';
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import { branchTarget, indexDoc } from '../model/doc-index';
-import { spotOf } from '../model/tree-place';
-import { regionBlocks } from '../model/tree-targets';
+import { pasteKinds, spotOf } from '../model/tree-place';
 import type { After } from '../session/session';
-import type { Selection } from '../state/selection';
-import {
-  diagramOf,
-  foldPath,
-  peekBlocks,
-  selectBlock,
-  selectedBlocks,
-  targetOf,
-} from '../state/selection';
-import { spec } from './spec';
-import type { CallTextContext, Clip, Content, Diagram, Id, Side, Target } from '@ariadne-nsd/core';
+import type { EditorState } from '../state/editor-state';
+import { diagramOf, selectBlock } from '../state/selection';
+import type { Row, Taken } from './command-table';
+import { applies, blockIdsOf, blocksOf, rows, take } from './command-table';
+import { always, spec } from './spec';
+import type { CallTextContext, Clip, Content, Diagram, Id, Side } from '@ariadne-nsd/core';
 import { copy, cut, deleteBlocks, deleteBranch, paste, pasteDiagram } from '@ariadne-nsd/core';
 import type { CommandContext } from './command-helpers';
 import {
   afterBranchDelete,
   afterHead,
   currentDiagram,
-  emptyOfNewBranch,
   selectionAfterDelete,
   selectTouched,
 } from './command-helpers';
 
 export function clipboardCommands(ctx: CommandContext) {
-  const { deps, session, index, content, intoMissingDefault, blocksOnly, pasting } = ctx;
-  const { runInsertBranch } = ctx;
+  const { deps, session, index, content, putAt, pasting } = ctx;
+  /** What a row of the table of commands takes for the selection now, or why nothing (C1). */
+  const taken = (row: Row, state: EditorState): Taken | { readonly reason: EditorMessage } =>
+    take(row, session.tree(), state.selection);
 
   // Clipboard and delete.
   /** How copied blocks are drawn as text: as in the diagram. */
@@ -64,40 +59,25 @@ export function clipboardCommands(ctx: CommandContext) {
       'notice.copiedDiagram',
     );
 
-  /** What copy takes: blocks shown in an opened call, a region shown there, or the selection. */
-  const copyTarget = (selection: Selection | null): Target | null => {
-    const peeked = peekBlocks(index(), selection);
-    const [first] = peeked;
-    const last = peeked.at(-1);
-    if (first !== undefined && last !== undefined) {
-      return { kind: 'blocks', first, last };
-    }
-    // A branch label: the blocks of the branch (M87 F7).
-    if (selection?.kind === 'branchLabel') {
-      return branchTarget(index(), selection.branch);
-    }
-    if (selection?.kind !== 'fold' || foldPath(selection).length === 0) {
-      return targetOf(selection);
-    }
-    return regionBlocks(session.tree(), selection.fold, foldPath(selection));
-  };
-
   const copySpec = spec('edit.copy', {
     edits: false,
-    // Blocks shown in an opened call are copied as the Method has them (R-EDIT-15).
-    when: (state) =>
-      state.selection?.kind === 'peek' || state.selection?.kind === 'head'
-        ? true
-        : blocksOnly('reason.nothingToCopy')(state),
+    // A header is its diagram (UX HC1), a branch label the blocks of its branch (M87 F7), and
+    // blocks shown in an opened call block are copied as the Method has them (R-EDIT-15).
+    row: rows.copy,
+    when: (state) => applies(rows.copy, session.tree(), state.selection),
     run: async (state) => {
-      if (state.selection?.kind === 'head') {
-        const diagram = index().diagrams.get(state.selection.diagram);
+      const found = taken(rows.copy, state);
+      if ('reason' in found) {
+        return;
+      }
+      if (found.link.kind === 'diagram') {
+        const diagram = index().diagrams.get(found.link.node.ref);
         if (diagram !== undefined) {
           await writeDiagram(diagram);
         }
         return;
       }
-      const target = copyTarget(state.selection);
+      const target = blocksOf(found.link);
       if (target === null) {
         session.notify('reason.nothingToCopy', 'warn');
         return;
@@ -111,7 +91,6 @@ export function clipboardCommands(ctx: CommandContext) {
     },
     menu: { menu: 'edit', group: 2, order: 2 },
     toolbar: { group: 3, order: 2, icon: 'edit.copy' },
-    context: ['blocks', 'fold', 'peek', 'branchLabel', 'head'],
   });
 
   /**
@@ -142,18 +121,23 @@ export function clipboardCommands(ctx: CommandContext) {
 
   const cutSpec = spec('edit.cut', {
     edits: true,
-    when: blocksOnly('reason.nothingToCut'),
+    row: rows.cut,
+    when: (state) => applies(rows.cut, session.tree(), state.selection),
     run: async (state) => {
-      if (state.selection?.kind === 'branchLabel') {
-        await cutBranch(state.selection.branch);
+      const found = taken(rows.cut, state);
+      if ('reason' in found) {
         return;
       }
-      const target = targetOf(state.selection);
+      // A branch label: its blocks are copied and the branch is deleted (M87 F7).
+      if (found.link.kind === 'body') {
+        await cutBranch(found.link.node.ref);
+        return;
+      }
+      const target = blocksOf(found.link);
       if (target === null) {
         return;
       }
-      const ix = index();
-      const next = selectionAfterDelete(ix, selectedBlocks(ix, state.selection));
+      const next = selectionAfterDelete(index(), blockIdsOf(found.link));
       const result = cut(content(), { target, ids: session.ids() });
       if (!result.ok) {
         session.refuse(result.reason);
@@ -171,7 +155,6 @@ export function clipboardCommands(ctx: CommandContext) {
     },
     menu: { menu: 'edit', group: 2, order: 1 },
     toolbar: { group: 3, order: 1, icon: 'edit.cut' },
-    context: ['blocks', 'fold', 'branchLabel'],
   });
 
   // A paste reads the system clipboard asynchronously. Saving waits for it, so Ctrl+V then
@@ -234,34 +217,14 @@ export function clipboardCommands(ctx: CommandContext) {
     // do (UX PS1).
     const current = selection === null ? currentDiagram(index(), state) : null;
     const spot = spotOf(session.tree(), selection, side, current);
-    switch (spot.kind) {
-      case 'newBranch':
-        // A new branch beside the label takes the blocks (UX BL2).
-        runInsertBranch(spot.branch, side, (made, branch, ids) =>
-          paste(made, {
-            to: emptyOfNewBranch(made, branch),
-            side: 'after',
-            clip,
-            names,
-            ids,
-          }),
-        );
-        return;
-      case 'defaultCell':
-        intoMissingDefault(
-          spot.block,
-          (made, empty, ids) => paste(made, { to: empty, side, clip, names, ids }),
-          after,
-        );
-        return;
-      case 'nowhere':
-        if (spot.reason === 'aboveHead') {
-          session.notify('reason.cannotPasteOnHead', 'warn');
-        }
-        return;
-      case 'place':
-        session.commit(paste(content(), { ...spot.place, clip, names, ids: session.ids() }), after);
+    if (spot.kind === 'nowhere') {
+      if (spot.reason === 'aboveHead') {
+        session.notify('reason.cannotPasteOnHead', 'warn');
+      }
+      return;
     }
+    // Beside a branch label a new branch takes the blocks, and its label opens (UX BL2).
+    putAt(spot, side, (made, place, ids) => paste(made, { ...place, clip, names, ids }), after);
   };
 
   const runPaste = async (side: Side): Promise<void> => {
@@ -279,39 +242,41 @@ export function clipboardCommands(ctx: CommandContext) {
   const pasteSpec = (side: Side, id: string, order: number, toolbar?: ToolbarPlace): CommandSpec =>
     spec(id, {
       edits: true,
-      // What the clipboard holds decides the rest: above a header only a diagram can go.
-      when: (state) => (state.selection?.kind === 'peek' ? 'reason.peekReadOnly' : true),
+      // What the clipboard holds decides the rest: above a header only a diagram can go. Inside
+      // an opened call block nothing is pasted (C5, `spec`).
+      when: always,
       run: async () => {
         await runPaste(side);
       },
       menu: { menu: 'edit', group: 2, order },
       ...(toolbar === undefined ? {} : { toolbar }),
-      context: ['blocks', 'missingDefault', 'branchLabel', 'head'],
+      context: pasteKinds,
     });
 
   const deleteSpec = spec('edit.delete', {
     edits: true,
     // On a header, Delete removes the header (03-keymap); on a branch label, the branch, as the
     // keys do (interaction rules "분기 라벨 선택").
-    when: (state) =>
-      state.selection?.kind === 'head' || state.selection?.kind === 'branchLabel'
-        ? true
-        : blocksOnly('reason.noDefaultToDelete')(state),
+    row: rows.delete,
+    when: (state) => applies(rows.delete, session.tree(), state.selection),
     run: (state) => {
-      if (state.selection?.kind === 'head') {
+      const found = taken(rows.delete, state);
+      if ('reason' in found) {
+        return;
+      }
+      if (found.link.kind === 'diagram') {
         session.runCommand('diagram.removeHead');
         return;
       }
-      if (state.selection?.kind === 'branchLabel') {
+      if (found.link.kind === 'body') {
         session.runCommand('branch.delete');
         return;
       }
-      const target = targetOf(state.selection);
+      const target = blocksOf(found.link);
       if (target === null) {
         return;
       }
-      const ix = index();
-      const next = selectionAfterDelete(ix, selectedBlocks(ix, state.selection));
+      const next = selectionAfterDelete(index(), blockIdsOf(found.link));
       session.commit(deleteBlocks(content(), { target, ids: session.ids() }), (ok) => ({
         selection:
           next !== null
@@ -320,7 +285,6 @@ export function clipboardCommands(ctx: CommandContext) {
       }));
     },
     menu: { menu: 'edit', group: 2, order: 5 },
-    context: ['blocks', 'fold'],
   });
 
   return { cutSpec, copySpec, pasteSpec, deleteSpec };

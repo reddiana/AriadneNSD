@@ -11,6 +11,7 @@ superseded-by:
 # ADR-0033: editor가 제공 인터페이스 CommandRegistry · SettingsSchema를 노출하고, 셸은 그것을 호스트의 확장 지점에 등록한다
 
 > [!NOTE] 이후 변경
+> - 2026-11-29: `CommandSpec`에 `isHidden`이 생겼다. 인자를 주는 제스처로만 실행되는 명령(드롭의 `edit.drop`)은 `list`에 나오지 않고 `run`으로만 실행된다. 컨텍스트 메뉴에 보일 선택의 종류(`context`)는 조작 규칙의 표에서 만든다 → [[0054-command-target-resolution|ADR-0054]], [[ux-decisions#TG6. 컨텍스트 메뉴의 항목은 명령 × 대상 매트릭스에서 나온다|TG6]], [[03-editor#5. 명령 목록과 메뉴]]
 > - 2026-11-21: 웹 셸이 파일 메뉴에 "붙여넣은 JSON으로 열기…"(`file.openPasted`)를 더한다. `editor`의 모달(`Dialog`)은 넷째 버튼을 흐리게 하고(`isSecondDisabled`) 입력 칸을 여러 줄로(`isMultiline`) 할 수 있다 → [[ux-decisions#JP3. 메뉴로 여는 길|JP3]], [[03-editor#6. 셸과의 연결]]
 > - 2026-11-03: `EditorHandle`에 답이 셋인 물음 `choose`가 생겼다(셸이 저장하지 않은 새 문서를 두고 다른 문서를 열 때 저장 · 버리고 열기 · 취소를 묻는다) → [[ux-decisions#US1. 저장하지 않은 새 문서를 두고 다른 문서를 열 때|US1]], [[03-editor#6. 셸과의 연결]]
 > - 2026-11-03: 설정 스키마의 항목(`SettingSpec`)에 흐린 한 줄 설명(`hint`)이 생겼다. 첫 쓰임은 문서 설정의 "그림 문구의 언어"다 → [[0041-drawing-locale-in-document|ADR-0041]], [[03-editor#6. 셸과의 연결]]

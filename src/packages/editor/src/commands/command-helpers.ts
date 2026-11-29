@@ -3,15 +3,10 @@
 import type { PastedDocumentPort, PickerItem, WriteResult } from '../contracts';
 import type { EditorMessage } from '../i18n/messages';
 import type { BranchPlace, DocIndex } from '../model/doc-index';
-import {
-  branchTarget,
-  branchesOf,
-  indexDoc,
-  isBranching,
-  placeOf,
-  seqOfBlock,
-} from '../model/doc-index';
+import { branchesOf, indexDoc, isBranching, placeOf, seqOfBlock } from '../model/doc-index';
 import type { ContainerTree } from '../model/container-tree';
+import type { PutSpot } from '../model/tree-place';
+import { spotOf } from '../model/tree-place';
 import { branchOf, chainOf } from '../model/tree-targets';
 import { drawnDiagrams } from '../navigation/navigate';
 import type { After, ClipboardPort, EditorSession } from '../session/session';
@@ -26,9 +21,10 @@ import type {
   Id,
   IdGenerator,
   NewBlockKind,
+  OkResult,
+  Place,
   Result,
   Side,
-  Target,
   WrapKind,
 } from '@ariadne-nsd/core';
 import { addDefaultBranch, convertIfToCase, insertBranch } from '@ariadne-nsd/core';
@@ -285,31 +281,6 @@ export function headAction(
   return { reason: kind === 'method' ? 'reason.hasHead' : 'reason.eventNotExtracted' };
 }
 
-/**
- * What "새 Method로 빼기" takes: selected blocks, a fold region, or the blocks of a branch whose
- * label is selected (R-EDIT-19, UX BL4).
- */
-export function extractTarget(index: DocIndex, selection: Selection | null): Found<Target> {
-  if (selection === null) {
-    return { reason: 'reason.nothingSelected' };
-  }
-  switch (selection.kind) {
-    case 'blocks':
-      return { value: { kind: 'blocks', first: selection.anchor, last: selection.focus } };
-    case 'fold':
-      return { value: { kind: 'fold', fold: selection.fold } };
-    case 'peek':
-      return { reason: 'reason.peekReadOnly' };
-    case 'branchLabel': {
-      const target = branchTarget(index, selection.branch);
-      return target === null ? { reason: 'reason.notFound' } : { value: target };
-    }
-    case 'missingDefault':
-    case 'head':
-      return { reason: 'reason.selectBlocksToExtract' };
-  }
-}
-
 /** The Methods of the document in drawn order: the list a call block's target is chosen from. */
 export function methodsOf(index: DocIndex): ReadonlyArray<Diagram> {
   return drawnDiagrams(index).flatMap((id) => {
@@ -328,6 +299,16 @@ export function afterHead(diagram: Id, isEditing: boolean): After {
     : { selection: { kind: 'head', diagram } };
 }
 
+/**
+ * Puts blocks at a place of a content: a new block, a call block, pasted blocks, dragged blocks.
+ * Without `besideEmpty` an empty block at the place gives up its place.
+ */
+export type PutOp = (
+  content: Content,
+  place: Place & { readonly besideEmpty?: boolean },
+  ids: IdGenerator,
+) => Result;
+
 /** What every command group shares: the dependencies and the closures several groups use. */
 export type CommandContext = {
   readonly deps: CommandDeps;
@@ -339,7 +320,7 @@ export type CommandContext = {
     caseBlock: Id,
     op: (made: Content, empty: Id, ids: IdGenerator) => Result,
     after: Parameters<EditorSession['commit']>[1],
-  ) => void;
+  ) => boolean;
   readonly afterInsert: (result: {
     readonly content: Content;
     readonly touched: ReadonlyArray<Id>;
@@ -356,8 +337,24 @@ export type CommandContext = {
     side: Side,
     fill?: (made: Content, branch: Id, ids: IdGenerator) => Result,
     afterFill?: (ok: { readonly content: Content; readonly touched: ReadonlyArray<Id> }) => After,
-  ) => void;
-  readonly blocksOnly: (onEmptyCell: EditorMessage) => (state: EditorState) => Applies;
+  ) => boolean;
+  /**
+   * Puts blocks at a spot of the insertion table (interaction rules "삽입 위치", C2), in one undo
+   * step: at the place; into a new branch made beside a branch label (`side` of it); into the
+   * default branch made for the empty default cell. Inserting, pasting and dropping share it.
+   * `afterInBranch` says what comes after putting them into the new branch instead of opening
+   * its label. Returns whether the document took the change.
+   */
+  readonly putAt: (
+    spot: PutSpot,
+    side: Side,
+    op: PutOp,
+    after: (ok: OkResult) => After,
+    afterInBranch?: (ok: {
+      readonly content: Content;
+      readonly touched: ReadonlyArray<Id>;
+    }) => After,
+  ) => boolean;
   /** The paste in flight: saving waits for it. */
   readonly pasting: { pending: Promise<void> };
 };
@@ -374,17 +371,16 @@ export function commandContext(deps: CommandDeps): CommandContext {
     caseBlock: Id,
     op: (made: Content, empty: Id, ids: IdGenerator) => Result,
     after: Parameters<EditorSession['commit']>[1],
-  ): void => {
+  ): boolean => {
+    // One generator for both steps, so the second never reuses an id of the first.
     const ids = session.ids();
     const made = addDefaultBranch(content(), { block: caseBlock, ids });
     if (!made.ok) {
       session.refuse(made.reason);
-      return;
+      return false;
     }
     const empty = made.touched[1];
-    if (empty !== undefined) {
-      session.commit(op(made.content, empty, ids), after);
-    }
+    return empty !== undefined && session.commit(op(made.content, empty, ids), after);
   };
 
   const afterInsert = (result: {
@@ -409,11 +405,14 @@ export function commandContext(deps: CommandDeps): CommandContext {
   const insertWhen =
     (side: Side) =>
     (state: EditorState): Applies => {
-      if (state.selection?.kind === 'head') {
-        // Below a header is the start of its body (M87 F4); above it there is nothing.
-        return side === 'after' ? true : 'reason.notOnHead';
+      // Where the table of places has a spot. Below a header is the start of its body
+      // (M87 F4); above it there is nothing.
+      const current = state.selection === null ? currentDiagram(index(), state) : null;
+      const spot = spotOf(session.tree(), state.selection, side, current);
+      if (spot.kind !== 'nowhere') {
+        return true;
       }
-      return true;
+      return spot.reason === 'aboveHead' ? 'reason.notOnHead' : 'reason.nothingSelected';
     };
 
   const runInsertBranch: CommandContext['runInsertBranch'] = (branch, side, fill, afterFill) => {
@@ -460,7 +459,7 @@ export function commandContext(deps: CommandDeps): CommandContext {
       if (isConverted) {
         session.notify('notice.convertedIfToCase');
       }
-      return;
+      return isConverted;
     }
     const result = filled(insertBranch(content(), { branch, side, ids }));
     const isApplied = session.commit(result, (ok) => {
@@ -473,30 +472,30 @@ export function commandContext(deps: CommandDeps): CommandContext {
     if (isApplied && place?.isDefault === true && side === 'after') {
       session.notify('notice.defaultStaysLast');
     }
+    return isApplied;
   };
 
-  /**
-   * Commands that act on selected blocks, also the blocks of a branch whose label is selected
-   * (M87 F7). `onEmptyCell` is why one does not work on the empty default cell.
-   */
-  const blocksOnly =
-    (onEmptyCell: EditorMessage) =>
-    (state: EditorState): Applies => {
-      const selection = state.selection;
-      if (selection?.kind === 'branchLabel') {
-        return true;
-      }
-      if (selection?.kind === 'head') {
-        return 'reason.notOnHead';
-      }
-      if (selection?.kind === 'missingDefault') {
-        return onEmptyCell;
-      }
-      // A folded thing moves, goes and is copied whole (interaction rules "접기 · 펼치기").
-      return selection?.kind === 'blocks' || selection?.kind === 'fold'
-        ? true
-        : 'reason.nothingSelected';
-    };
+  const putAt: CommandContext['putAt'] = (spot, side, op, after, afterInBranch) => {
+    switch (spot.kind) {
+      case 'place':
+        return session.commit(op(content(), spot.place, session.ids()), after);
+      case 'newBranch':
+        // What is put takes the place of the new branch's empty block.
+        return runInsertBranch(
+          spot.branch,
+          side,
+          (made, branch, ids) =>
+            op(made, { to: emptyOfNewBranch(made, branch), side: 'after' }, ids),
+          afterInBranch,
+        );
+      case 'defaultCell':
+        return intoMissingDefault(
+          spot.block,
+          (made, empty, ids) => op(made, { to: empty, side: 'after' }, ids),
+          after,
+        );
+    }
+  };
 
   return {
     deps,
@@ -508,7 +507,7 @@ export function commandContext(deps: CommandDeps): CommandContext {
     afterInsert,
     insertWhen,
     runInsertBranch,
-    blocksOnly,
+    putAt,
     pasting: { pending: Promise.resolve() },
   };
 }

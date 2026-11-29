@@ -18,6 +18,7 @@ import { containerTreeOf } from '../model/container-tree';
 import { shownIndexOf } from '../model/shown-index';
 import { selectBlock, selectRange } from '../state/selection';
 import { findDrop, zoneOf } from './drop';
+import { insertDrop, placeAt, putDrop } from './drop-test-support';
 import { fieldBox, selectionBox } from '../dom/overlay';
 import { hitTest, selectionOfHit } from './hit-test';
 
@@ -121,7 +122,11 @@ describe('drop place (03-editor 3.2)', () => {
       null,
       containerTreeOf(docOf(content)),
     );
-    expect(asProcess?.action).toMatchObject({ kind: 'insert', to: 'p1', blockKind: 'process' });
+    expect(asProcess?.action).toMatchObject({
+      kind: 'put',
+      source: { kind: 'new', blockKind: 'process' },
+      spot: { kind: 'place', place: { to: 'p1' } },
+    });
   });
 
   it('T-0237 · R-EDIT-09: on one of the selected blocks the whole selection is wrapped', () => {
@@ -157,7 +162,7 @@ describe('drop place (03-editor 3.2)', () => {
       selectBlock(index, 'p1'),
       containerTreeOf(docOf(content)),
     );
-    expect(drop?.action).toEqual({ kind: 'move', target: source.target, to: 'p3', side: 'before' });
+    expect(drop?.action).toEqual(putDrop(source, placeAt('p3', 'before')));
     expect(drop?.mark).toMatchObject({ kind: 'line', y: p3.y });
   });
 
@@ -170,7 +175,7 @@ describe('drop place (03-editor 3.2)', () => {
       null,
       containerTreeOf(docOf(content)),
     );
-    expect(drop?.action).toEqual({ kind: 'insert', to: 'e1', side: 'after', blockKind: 'for' });
+    expect(drop?.action).toEqual(insertDrop('for', placeAt('e1', 'after')));
     expect(drop?.mark.kind).toBe('outline');
     const source = {
       kind: 'blocks' as const,
@@ -193,7 +198,10 @@ describe('drop place (03-editor 3.2)', () => {
       null,
       containerTreeOf(docOf(content)),
     );
-    expect(drop?.action).toMatchObject({ kind: 'intoMissingDefault', caseBlock: 'k1' });
+    expect(drop?.action).toMatchObject({
+      kind: 'put',
+      spot: { kind: 'defaultCell', block: 'k1' },
+    });
   });
 });
 

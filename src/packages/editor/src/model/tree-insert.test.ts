@@ -87,7 +87,9 @@ describe('beside a fold region is outside it and inside the ones around it (T1)'
       null,
       dropped.session.tree(),
     );
-    expect(drop?.action).toMatchObject({ to: 'p1', side: 'after', inside: 'f1' });
+    expect(drop?.action).toMatchObject({
+      spot: { place: { to: 'p1', side: 'after', inside: 'f1' } },
+    });
     if (drop !== null) {
       runDrop(dropped.session, drop.action);
     }
@@ -233,19 +235,182 @@ describe('the table of places (C2)', () => {
     });
   });
 
-  it('T-2009: blocks dropped right where they are stay there, even at the inside end of the region before them', () => {
-    const engine = testEngine(
-      documentOf(seq([proc('b1'), proc('b2'), proc('b3')], [region('f1', 'b1', 'b2')])),
-    );
+  /** `b1`, `b2` in the region `f1`, then `b3`. */
+  const beforeRegion = documentOf(
+    seq([proc('b1'), proc('b2'), proc('b3')], [region('f1', 'b1', 'b2')]),
+  );
+  const dragged = (id: Id) =>
+    ({ kind: 'blocks', target: { kind: 'blocks', first: id, last: id }, blocks: [id] }) as const;
+
+  it('T-2009: blocks dropped right where they are, in the drawn container they are in, stay there', () => {
+    const engine = testEngine(beforeRegion);
     const before = engine.content();
+    // After the region, outside it: where `b3` is.
+    const beside = placeBeside(engine.session.tree(), { kind: 'fold', fold: 'f1' }, 'after');
+    expect(beside).toEqual({ to: 'b2', side: 'after', inside: null, besideEmpty: true });
     const isRun = runDrop(engine.session, {
-      kind: 'move',
-      target: { kind: 'blocks', first: 'b3', last: 'b3' },
-      to: 'b2',
-      side: 'after',
-      inside: 'f1',
+      kind: 'put',
+      source: dragged('b3'),
+      spot: { kind: 'place', place: { to: 'b2', side: 'after', inside: null, besideEmpty: true } },
     });
     expect(isRun).toBe(false);
     expect(engine.content()).toBe(before);
+    // Inside the region, after its first block: where `b2` is.
+    expect(
+      runDrop(engine.session, {
+        kind: 'put',
+        source: dragged('b2'),
+        spot: {
+          kind: 'place',
+          place: { to: 'b1', side: 'after', inside: 'f1', besideEmpty: false },
+        },
+      }),
+    ).toBe(false);
+    expect(engine.session.state.undo).toHaveLength(0);
+  });
+
+  it('T-2210 · UX TG5: a block dropped on the empty block right before it takes its place, as on the empty block right after it', () => {
+    const drop = (blocks: ReadonlyArray<Block>, block: Id, on: Id) => {
+      const engine = testEngine(documentOf(seq(blocks)));
+      const drawn = layout(engine.session.state.doc);
+      const box = drawn.boxes.get(on) ?? { x: 0, y: 0, width: 0, height: 0 };
+      const found = findDrop(
+        drawn,
+        engine.session.index(),
+        { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+        dragged(block),
+        null,
+        engine.session.tree(),
+      );
+      // The outline says the empty block is replaced.
+      expect(found?.mark.kind, on).toBe('outline');
+      const isRun = found === null ? false : runDrop(engine.session, found.action);
+      return { isRun, ids: idsOf(engine.content()), undo: engine.session.state.undo.length };
+    };
+    expect(drop([empty('e1'), proc('b2')], 'b2', 'e1')).toEqual({
+      isRun: true,
+      ids: ['b2'],
+      undo: 1,
+    });
+    expect(drop([proc('b1'), empty('e2')], 'b1', 'e2')).toEqual({
+      isRun: true,
+      ids: ['b1'],
+      undo: 1,
+    });
+    // With a block between them too.
+    expect(drop([empty('e1'), proc('b2'), proc('b3')], 'b3', 'e1')).toEqual({
+      isRun: true,
+      ids: ['b3', 'b2'],
+      undo: 1,
+    });
+  });
+
+  it('T-2107: a drop before or after an element names the place the keys name with that element selected (C2)', () => {
+    // `b1`, the region `f1` over `b2`..`b3` holding the region `f2` over `b3`, then `b4`.
+    const content = documentOf(
+      seq(
+        [proc('b1'), proc('b2'), proc('b3'), proc('b4')],
+        [region('f1', 'b2', 'b3'), region('f2', 'b3')],
+      ),
+    );
+    const engine = testEngine(content);
+    const drawn = layout(engine.session.state.doc);
+    const index = engine.session.index();
+    const tree = engine.session.tree();
+    const source = { kind: 'new', blockKind: 'exit' } as const;
+    const spotAt = (x: number, y: number) =>
+      findDrop(drawn, index, { x, y }, source, null, tree)?.action;
+    const keys = (selection: Parameters<typeof spotOf>[1], side: Side) => {
+      const spot = spotOf(tree, selection, side, null);
+      return spot.kind === 'place' ? { kind: 'place', place: spot.place } : spot;
+    };
+    for (const id of ['b1', 'b2', 'b4']) {
+      const box = drawn.boxes.get(id) ?? { x: 0, y: 0, width: 0, height: 0 };
+      const middle = box.x + box.width / 2;
+      expect(spotAt(middle, box.y + 2), `above ${id}`).toEqual({
+        kind: 'put',
+        source,
+        spot: keys(selectBlock(index, id), 'before'),
+      });
+      expect(spotAt(middle, box.y + box.height - 2), `below ${id}`).toEqual({
+        kind: 'put',
+        source,
+        spot: keys(selectBlock(index, id), 'after'),
+      });
+    }
+    for (const fold of ['f1', 'f2']) {
+      const box = drawn.boxes.get(fold) ?? { x: 0, y: 0, width: 0, height: 0 };
+      const middle = box.x + box.width / 2;
+      // Its name band is before it, the bottom band inside its box after it: both outside (T1).
+      // The very bottom edge is the region's own border, not the box of a region inside it.
+      expect(spotAt(middle, box.y + 3), `before ${fold}`).toEqual({
+        kind: 'put',
+        source,
+        spot: keys(selectFold(fold, []), 'before'),
+      });
+      expect(spotAt(middle, box.y + box.height - 1), `after ${fold}`).toEqual({
+        kind: 'put',
+        source,
+        spot: keys(selectFold(fold, []), 'after'),
+      });
+    }
+  });
+
+  it('T-2100 · UX TG5: a block right after a drawn fold region, dropped at its inside end, goes into the region', () => {
+    const engine = testEngine(beforeRegion);
+    const isRun = runDrop(engine.session, {
+      kind: 'put',
+      source: dragged('b3'),
+      spot: { kind: 'place', place: { to: 'b2', side: 'after', inside: 'f1', besideEmpty: true } },
+    });
+    expect(isRun).toBe(true);
+    expect(idsOf(engine.content())).toEqual(['b1', 'b2', 'b3']);
+    expect(regionsOf(engine)).toEqual(['f1:b1-b3']);
+    expect(engine.session.state.undo).toHaveLength(1);
+    expect(engine.session.state.selection).toMatchObject({ anchor: 'b3', focus: 'b3' });
+  });
+
+  it('T-2101 · UX TG5: the last block of a drawn fold region, dropped before the block after the region, leaves the region', () => {
+    const engine = testEngine(beforeRegion);
+    const isRun = runDrop(engine.session, {
+      kind: 'put',
+      source: dragged('b2'),
+      spot: {
+        kind: 'place',
+        place: { to: 'b3', side: 'before', inside: null, besideEmpty: false },
+      },
+    });
+    expect(isRun).toBe(true);
+    expect(idsOf(engine.content())).toEqual(['b1', 'b2', 'b3']);
+    expect(regionsOf(engine)).toEqual(['f1:b1-b1']);
+  });
+
+  it('T-2102 · UX TG5: with the name bands off the region is not drawn, so the same drops change nothing (T4)', () => {
+    const engine = testEngine(beforeRegion);
+    engine.session.setView({ ...engine.session.state.doc.view, bands: false });
+    const before = engine.content();
+    const steps = engine.session.state.undo.length;
+    expect(
+      runDrop(engine.session, {
+        kind: 'put',
+        source: dragged('b3'),
+        spot: {
+          kind: 'place',
+          place: { to: 'b2', side: 'after', inside: 'f1', besideEmpty: false },
+        },
+      }),
+    ).toBe(false);
+    expect(
+      runDrop(engine.session, {
+        kind: 'put',
+        source: dragged('b2'),
+        spot: {
+          kind: 'place',
+          place: { to: 'b3', side: 'before', inside: null, besideEmpty: false },
+        },
+      }),
+    ).toBe(false);
+    expect(engine.content()).toBe(before);
+    expect(engine.session.state.undo).toHaveLength(steps);
   });
 });

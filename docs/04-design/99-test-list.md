@@ -17,15 +17,15 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 400 | - | 452 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 226 | - | 262 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 414 | - | 466 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 230 | - | 266 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 68 | - | 137 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
-| [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 33 | - | 33 |
-| 합계 | 87 | 288 | 1176 | 5 | 1556 |
+| [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 37 | - | 37 |
+| 합계 | 87 | 288 | 1198 | 5 | 1578 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 32개, 테스트 452개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 33개, 테스트 466개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -658,6 +658,24 @@ id. Vitest · 테스트 5개.
 
 ^t-packages-editor-src-commands-call-commands-test-ts
 
+### [단위] `packages/editor/src/commands/command-table.test.ts`
+
+The table of commands (interaction rules "명령마다 받는 대상", C1; ADR-0054). Vitest · 테스트 9개. 파일 전체가 확인하는 것: [[ux-decisions|UX TG7]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2112 | a row that does not go up takes the selected thing only; one that goes up takes the nearest | - |
+| T-2116 | the kinds of selection a row can apply to follow from what it takes and goes up to | - |
+| T-2113 | from a block inside a branch the branch moves and the status bar names it; from its label it says nothing | [[ux-decisions\|UX TG7]] |
+| T-2117 | a branch of a parallel block has no label to name; the note of a swapped If stays | [[ux-decisions\|UX TG7]] |
+| T-2118 | outside a branch the move to the side is not available, and says why | [[ux-decisions\|UX TG7]] |
+| T-2114 | from the empty default cell the branch holding its Case moves; a Case in no branch refuses | [[ux-decisions\|UX TG7]] |
+| T-2115 | copy takes the blocks of the branch, and a fold region made there holds them | [[ux-decisions\|UX TG7]] |
+| T-2208 | interaction rules 4: a fold region made on a folded branch shown inside an opened call block opens the branch, so the region shows and its name opens | - |
+| T-2209 | a fold region of the Method named inside an opened call block is not removed there | [[01-requirements#^r-edit\|R-EDIT-16]] |
+
+^t-packages-editor-src-commands-command-table-test-ts
+
 ### [단위] `packages/editor/src/commands/editor-commands.test.ts`
 
 명령을 쓸 수 있는지와 거절(03-editor 5, 02-interaction-rules). Vitest · 테스트 57개. 파일 전체가 확인하는 것: [[ux-decisions|UX BL2]], [[ux-decisions|UX HC1]], [[ux-decisions|UX PS1]], [[ux-decisions|UX Q8]], [[01-requirements#^r-web|R-WEB-11]], [[ux-decisions|UX JP1]], [[ux-decisions|UX BL3]], [[ux-decisions|UX UN3]], [[ux-decisions|UX CB18]].
@@ -768,7 +786,7 @@ container tree (ADR-0054). Vitest · 테스트 2개.
 
 ### [단위] `packages/editor/src/model/tree-insert.test.ts`
 
-Where inserted and pasted blocks go (interaction rules "삽입 위치", C2, T1, T4). Vitest · 테스트 8개.
+Where inserted and pasted blocks go (interaction rules "삽입 위치", C2, T1, T4). Vitest · 테스트 13개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -779,7 +797,12 @@ Where inserted and pasted blocks go (interaction rules "삽입 위치", C2, T1, 
 | T-2011 | a drop on the edge of a region that is, begins or ends with an empty block goes beside it, not in its place | [[ux-decisions\|UX DF1]] |
 | T-2007 | a block inserted next to its end block is held as that block is; a block moved past that end leaves it | [[ux-decisions\|UX TG2]] |
 | T-2008 | each selection and side gives one place, a new branch, the default cell, or none | - |
-| T-2009 | blocks dropped right where they are stay there, even at the inside end of the region before them | - |
+| T-2009 | blocks dropped right where they are, in the drawn container they are in, stay there | - |
+| T-2210 | a block dropped on the empty block right before it takes its place, as on the empty block right after it | [[ux-decisions\|UX TG5]] |
+| T-2107 | a drop before or after an element names the place the keys name with that element selected (C2) | - |
+| T-2100 | a block right after a drawn fold region, dropped at its inside end, goes into the region | [[ux-decisions\|UX TG5]] |
+| T-2101 | the last block of a drawn fold region, dropped before the block after the region, leaves the region | [[ux-decisions\|UX TG5]] |
+| T-2102 | with the name bands off the region is not drawn, so the same drops change nothing (T4) | [[ux-decisions\|UX TG5]] |
 
 ^t-packages-editor-src-model-tree-insert-test-ts
 
@@ -822,7 +845,7 @@ What the commands act on, found in the container tree (ADR-0054, interaction rul
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[03-keymap]], [[02-interaction-rules]]. 파일 19개, 테스트 262개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[03-keymap]], [[02-interaction-rules]]. 파일 19개, 테스트 266개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -889,7 +912,7 @@ What the commands act on, found in the container tree (ADR-0054, interaction rul
 
 ### [단위] `packages/editor/src/commands/drop-command.test.ts`
 
-드롭 실행(03-editor 3.2). Vitest · 테스트 11개.
+드롭 실행(03-editor 3.2). Vitest · 테스트 14개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -904,6 +927,9 @@ What the commands act on, found in the container tree (ADR-0054, interaction rul
 | T-0583 | 빈 default 칸에 드롭한 새 블록은 default 분기를 만들고 새 블록을 연다 | [[ux-decisions\|UX CD1]] |
 | T-0584 | 빈 default 칸에 드롭한 블록은 새 default로 이동해 선택되고, 편집되지는 않는다 | [[ux-decisions\|UX CD1]] |
 | T-0585 | 이미 default가 있는 Case는 빈 default 칸으로 드롭을 거절하고 아무것도 바꾸지 않는다 | - |
+| T-2103 | the drop command runs from the registry, and no list of commands shows it | - |
+| T-2104 | a drop acts where the pointer is, also while blocks shown inside an opened call block are selected | - |
+| T-2105 | a fold region dragged onto the missing default goes into the new default and stays selected as a region | [[ux-decisions\|UX DF2]] |
 
 ^t-packages-editor-src-commands-drop-command-test-ts
 
@@ -1119,7 +1145,7 @@ What the commands act on, found in the container tree (ADR-0054, interaction rul
 
 ### [단위] `packages/editor/src/input/drop-labels.test.ts`
 
-분기 라벨 위의 드롭은 그 분기에 대한 드롭이다(조작 규칙 7, UX BL5). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[ux-decisions|UX BL5]].
+분기 라벨 위의 드롭은 그 분기에 대한 드롭이다(조작 규칙 7, UX BL5). Vitest · 테스트 8개. 파일 전체가 확인하는 것: [[ux-decisions|UX BL5]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1130,6 +1156,7 @@ What the commands act on, found in the container tree (ADR-0054, interaction rul
 | T-1859 | default 옆에서는 새 분기가 그 왼쪽에 생기고, 그렇게 알린다 | - |
 | T-1860 | 병렬 처리 블록에는 새 분기가 생기고, 위쪽 띠는 여전히 그 블록 앞을 뜻한다 | - |
 | T-1861 | If의 머리는 여전히 전체를 감싸며, 자기 분기 옆에는 둘 수 없다 | - |
+| T-2106 | a Case, or a block holding it, is not dropped on its own empty default cell | - |
 
 ^t-packages-editor-src-input-drop-labels-test-ts
 
@@ -2853,7 +2880,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ## 9. 문서와 코드의 정합성
 
-코드와 문서에 함께 기록된 값을 하나씩 견줍니다: 명세의 형식 버전, 단축키 문서의 키, 시각 디자인의 색 토큰, 기술 스택의 라이브러리, 조작 규칙의 공통 규칙에 있는 표(칸마다 편집기의 동작과 대조). 문서 속 예제(doctest)와 스키마는 "파일" 영역에 있습니다 → [[07-coding-guide#13. 문서와 코드의 정합성]]. 파일 9개, 테스트 33개.
+코드와 문서에 함께 기록된 값을 하나씩 견줍니다: 명세의 형식 버전, 단축키 문서의 키, 시각 디자인의 색 토큰, 기술 스택의 라이브러리, 조작 규칙의 공통 규칙에 있는 표(칸마다 편집기의 동작과 대조). 문서 속 예제(doctest)와 스키마는 "파일" 영역에 있습니다 → [[07-coding-guide#13. 문서와 코드의 정합성]]. 파일 9개, 테스트 37개.
 
 ### [단위] `packages/core/node/docs-agree.test.ts`
 
@@ -2935,12 +2962,14 @@ The table of block kinds of the interaction rules ("블록 종류") against core
 
 ### [단위] `packages/editor/src/rules/table-matrix.test.ts`
 
-조작 규칙의 명령 × 대상 매트릭스("명령 × 대상 매트릭스")를 칸마다 편집기와 대조합니다. Vitest · 테스트 2개.
+조작 규칙의 명령 × 대상 매트릭스("명령 × 대상 매트릭스")를 칸마다 편집기와 대조합니다. Vitest · 테스트 4개. 파일 전체가 확인하는 것: [[ux-decisions|UX TG6]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-1700 | 매트릭스는 테스트하는 행과 열을 갖는다 | - |
 | T-1701 | 매트릭스의 칸: $name | - |
+| T-2110 | every row of the matrix has its commands here | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
+| T-2111 | the commands of a cell that is not refused are in the context menu: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-22]], [[ux-decisions\|UX TG6]] |
 
 ^t-packages-editor-src-rules-table-matrix-test-ts
 
@@ -2957,7 +2986,7 @@ The table of block kinds of the interaction rules ("블록 종류") against core
 
 ### [단위] `packages/editor/src/rules/table-targets.test.ts`
 
-조작 규칙의 명령 대상 표 둘("명령마다 받는 대상")을 편집기와 대조합니다. Vitest · 테스트 5개.
+조작 규칙의 명령 대상 표 둘("명령마다 받는 대상")을 편집기와 대조합니다. Vitest · 테스트 7개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2965,6 +2994,8 @@ The table of block kinds of the interaction rules ("블록 종류") against core
 | T-1711 | 표 1의 행: $name | - |
 | T-1712 | 명령 대상 표 2는 테스트하는 행과 열을 갖는다 | - |
 | T-1713 | 표 2의 칸: $name | - |
+| T-2119 | every row of table 2 that takes a target has a row in the code | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
+| T-2120 | the row of table 2 in the code: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
 | T-1721 | 빈 default 칸에서 영역 제거는 그것을 둘러싼 영역으로 올라간다 | - |
 
 ^t-packages-editor-src-rules-table-targets-test-ts
@@ -2982,6 +3013,5 @@ The table of block kinds of the interaction rules ("블록 종류") against core
 | [[03-quality-attribute-scenarios#1. 목록\|QA-14]] | 검사: `core` · `fonts`의 `tsconfig`에 `dom`이 없음 (`pnpm typecheck`) |
 | [[03-quality-attribute-scenarios#1. 목록\|QA-15]] | 인수 테스트: [[01-requirements#^at\|AT-04]] |
 | [[03-quality-attribute-scenarios#1. 목록\|QA-17]] | 인수 테스트: [[01-requirements#^at\|AT-07]] |
-| [[03-quality-attribute-scenarios#1. 목록\|QA-22]] | 없음 |
 | [[defects#BUG-06\|BUG-06]] | 없음 |
 | [[defects#BUG-19\|BUG-19]] | 없음 |

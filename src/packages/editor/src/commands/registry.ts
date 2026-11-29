@@ -66,7 +66,8 @@ export function createRegistry(options: RegistryOptions): EditorRegistry {
   };
 
   return {
-    list: () => [...specs.values()],
+    // A hidden command runs only from its gesture (a drop): no list shows it.
+    list: () => [...specs.values()].filter((spec) => spec.isHidden !== true),
     has: (id) => specs.has(id),
     context: options.context,
     changed,

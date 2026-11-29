@@ -170,7 +170,14 @@ describe('overlayContent: what the edit layer draws', () => {
     const dropping = overlayOf(content, {
       hover: 'b2',
       drop: {
-        action: { kind: 'insert', to: 'b1', side: 'after', blockKind: 'if' },
+        action: {
+          kind: 'put',
+          source: { kind: 'new', blockKind: 'if' },
+          spot: {
+            kind: 'place',
+            place: { to: 'b1', side: 'after', inside: null, besideEmpty: false },
+          },
+        },
         mark: { kind: 'outline', box: boxOf(layout, 'b1') },
         wraps: null,
       },
@@ -192,7 +199,14 @@ describe('overlayContent: what the edit layer draws', () => {
   it('T-0652: a drop between blocks is a 4px line on a white halo, with arrowheads 7px past both edges', () => {
     const { svg } = overlayOf(contentOf([proc('b1')]), {
       drop: {
-        action: { kind: 'insert', to: 'b1', side: 'after', blockKind: 'if' },
+        action: {
+          kind: 'put',
+          source: { kind: 'new', blockKind: 'if' },
+          spot: {
+            kind: 'place',
+            place: { to: 'b1', side: 'after', inside: null, besideEmpty: false },
+          },
+        },
         mark: { kind: 'line', x: 10, y: 20, width: 100 },
         wraps: null,
       },
@@ -238,7 +252,14 @@ describe('overlayContent: what the edit layer draws', () => {
       selection,
       isDragging: true,
       drop: {
-        action: { kind: 'insert', to: 'b1', side: 'after', blockKind: 'if' },
+        action: {
+          kind: 'put',
+          source: { kind: 'new', blockKind: 'if' },
+          spot: {
+            kind: 'place',
+            place: { to: 'b1', side: 'after', inside: null, besideEmpty: false },
+          },
+        },
         mark: { kind: 'line', x: 0, y: boxOf(layout, 'b1').height, width: 100 },
         wraps: null,
       },
@@ -249,7 +270,14 @@ describe('overlayContent: what the edit layer draws', () => {
 
   it('T-1581: on dark paper the drop place is orange #f08a4b with a halo of the paper color', () => {
     const drop = (kind: 'line' | 'outline'): OverlayInput['drop'] => ({
-      action: { kind: 'insert', to: 'b1', side: 'after', blockKind: 'if' },
+      action: {
+        kind: 'put',
+        source: { kind: 'new', blockKind: 'if' },
+        spot: {
+          kind: 'place',
+          place: { to: 'b1', side: 'after', inside: null, besideEmpty: false },
+        },
+      },
       mark:
         kind === 'line'
           ? { kind: 'line', x: 10, y: 20, width: 100 }

@@ -52,6 +52,7 @@ const areas = [
       'packages/editor/src/session/engine.test.ts',
       'packages/editor/src/commands/editor-commands.test.ts',
       'packages/editor/src/commands/fold-commands.test.ts',
+      'packages/editor/src/commands/command-table.test.ts',
       'packages/editor/src/model/',
       'packages/editor/src/commands/call-commands.test.ts',
       'packages/editor/src/commands/block-set.test.ts',

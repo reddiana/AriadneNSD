@@ -8,6 +8,7 @@ import { clipboardCommands } from './clipboard-commands';
 import { commandContext } from './command-helpers';
 import type { CommandDeps } from './command-helpers';
 import { cursorCommands } from './cursor-commands';
+import { dropCommands } from './drop-command';
 import { foldCommands } from './fold-commands';
 import { fileCommands } from './file-commands';
 import { insertWrapCommands } from './insert-wrap-commands';
@@ -30,6 +31,7 @@ export function editorCommands(deps: CommandDeps): ReadonlyArray<CommandSpec> {
   const { insertCallSpecs, setTargetSpec, makeMethodSpec, inlineMethodSpec, goToSpec } =
     callCommands(ctx);
   const { diagramSpecs } = methodCommands(ctx);
+  const { dropSpec } = dropCommands(ctx);
   const { fileSpecs } = fileCommands(ctx);
 
   return [
@@ -63,6 +65,7 @@ export function editorCommands(deps: CommandDeps): ReadonlyArray<CommandSpec> {
     makeMethodSpec,
     inlineMethodSpec,
     ...diagramSpecs,
+    dropSpec,
     ...selectionSpecs,
     zoomSpec('view.zoom.in', 1, (zoom) => zoom + zoomRange.step),
     zoomSpec('view.zoom.out', 2, (zoom) => zoom - zoomRange.step),
