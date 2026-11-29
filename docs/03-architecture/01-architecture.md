@@ -206,30 +206,40 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 
 `apps` · `packages`라는 폴더 이름은 JavaScript 모노레포의 관례입니다. 이 장의 `packages/…` · `apps/…`는 `src/`에서 본 경로입니다.
 
-```text
-AriadneNSD/
-├─ src/                      코드 (pnpm 워크스페이스의 루트)
-│  ├─ package.json, pnpm-workspace.yaml, tsconfig.base.json
-│  ├─ packages/              함께 쓰는 라이브러리
-│  │  ├─ fonts/              번들 글꼴, advance 폭 테이블, 서브세팅, 글리프 외곽선 읽기
-│  │  ├─ core/               모델 · 명령 · 텍스트 · 레이아웃 · 렌더러 · 파일 형식 (DOM 없음)
-│  │  │  ├─ src/             model/ commands/ text/ layout/ render/ format/ export/ (테스트는 소스 옆 *.test.ts)
-│  │  │  ├─ pdf/             PDF 작성기의 따로 된 진입점 @ariadne-nsd/core/pdf (쓸 때 로드함 → ADR-0045)
-│  │  │  └─ golden/          골든 파일 (저장되는 SVG의 기대값)
-│  │  └─ editor/             화면 편집기 (주변 UI만 React → ADR-0010)
-│  ├─ apps/                  배포하는 프로그램 (셸)
-│  │  ├─ web/                웹 (Google Drive 연동도 여기, e2e/에 브라우저 테스트)
-│  │  ├─ obsidian/           Obsidian 플러그인 (manifest.json의 원본)
-│  │  └─ desktop/            데스크톱
-│  └─ skills/ariadne-nsd/    Claude skill (셸이 아님, plugin/ 아래가 설치되는 폴더)
-├─ manifest.json, versions.json   Obsidian이 저장소 맨 위에서 읽는 사본
-├─ .claude-plugin/          Claude Code 플러그인 마켓플레이스 (marketplace.json)
-├─ docs/ atelier/ journal/ til/   글
-├─ site/                     문서 사이트 빌드
-└─ .github/workflows/        CI
+```mermaid
+flowchart LR
+    repo["AriadneNSD/<br/>저장소"]
+    src["src/<br/>코드, pnpm 워크스페이스의 루트"]
+    pkgs["packages/<br/>함께 쓰는 라이브러리"]
+    apps["apps/<br/>배포하는 프로그램"]
+    skill["skills/ariadne-nsd/<br/>Claude skill (셸이 아님)"]
+    fonts["fonts/<br/>번들 글꼴 · advance 폭 테이블<br/>서브세팅 · 글리프 외곽선"]
+    core["core/<br/>모델 · 명령 · 텍스트 · 레이아웃<br/>렌더러 · 파일 형식 · 내보내기 (DOM 없음)"]
+    editor["editor/<br/>화면 편집기 (주변 UI만 React)"]
+    web["web/<br/>웹 셸 (Google Drive 연동도 여기)"]
+    manual["manual/<br/>사용법 페이지"]
+    gallery["gallery/<br/>알고리즘 갤러리 페이지"]
+    obsidian["obsidian/<br/>Obsidian 플러그인 (계획)"]
+    desktop["desktop/<br/>데스크톱 (계획)"]
+    docs["docs/ · atelier/ · journal/ · til/<br/>글"]
+    site["site/<br/>문서 사이트 빌드"]
+    ci[".github/workflows/<br/>CI · 배포"]
+    market[".claude-plugin/<br/>플러그인 마켓플레이스"]
+    repo --> src & docs & site & ci & market
+    src --> pkgs & apps & skill
+    pkgs --> fonts & core & editor
+    apps --> web & manual & gallery & obsidian & desktop
+    classDef plan stroke-dasharray: 5 4,color:#6b7280
+    class obsidian,desktop plan
 ```
 
-`core`는 패키지 하나이고, 아래 표의 모듈은 `core` 패키지 안의 폴더입니다(저장소에서는 `src/packages/core/src/model/` …). 나중의 대상(Confluence, IDE 플러그인)은 만들 때 `apps/` 아래에 폴더를 더합니다. 테스트 파일과 골든 파일의 위치는 [[02-test-architecture]], 빌드 도구는 [[0038-build-and-test-tools|ADR-0038]]에 있습니다.
+범례: 화살표는 "폴더 안에 있다"(부모 → 자식)입니다. 점선 상자는 아직 없는 폴더(계획)입니다. Obsidian 플러그인의 `manifest.json` · `versions.json`은 Obsidian이 저장소 맨 위에서 읽으므로 그 사본을 저장소 맨 위에 둡니다.
+
+- `core` 안: `src/`의 모듈 폴더(아래 4.1의 표), PDF 작성기의 따로 된 진입점 `pdf/`(`@ariadne-nsd/core/pdf`, 쓸 때 로드함 → [[0045-export-pipeline|ADR-0045]]), 골든 파일 `golden/`(저장되는 SVG의 기대값), 모델 JSON의 스키마 `schema/`, 파일을 읽는 Node 전용 테스트(골든 파일 등) `node/`. 테스트는 소스 옆의 `*.test.ts`.
+- `fonts` 안: 순수 함수 `src/`, 브라우저에서 wasm을 받는 서브세터 `browser/`, 파일에서 글꼴을 읽는 Node용 `node/`, 글꼴 파일과 화면 글꼴 슬라이스 `assets/`.
+- `apps/manual` · `apps/gallery`는 셸이 아니라 사이트에 올리는 정적 페이지(`/manual/` · `/gallery/`)를 만드는 빌드 스크립트입니다. 다른 패키지를 import하지 않고, 웹 앱의 스크립트가 만들어 둔 그림 · 키 표(`generated/`)를 읽습니다.
+
+`core`는 패키지 하나이고, 4.1 표의 모듈은 `core` 패키지 안의 폴더입니다(저장소에서는 `src/packages/core/src/model/` …). 나중의 대상(Obsidian, 데스크톱, Confluence, IDE 플러그인)은 만들 때 `apps/` 아래에 폴더를 더합니다. 테스트 파일과 골든 파일의 위치는 [[02-test-architecture]], 빌드 도구는 [[0038-build-and-test-tools|ADR-0038]]에 있습니다.
 
 ### 4.1 패키지 의존
 
@@ -242,20 +252,77 @@ classDiagram
     class obsidian["apps/obsidian"]
     class desktop["apps/desktop"]
     class web["apps/web"]
+    class skill["skills/ariadne-nsd"]
     <<package>> fonts
     <<package>> core
     <<package>> editor
-    <<package>> obsidian
-    <<package>> desktop
+    <<package · 계획>> obsidian
+    <<package · 계획>> desktop
     <<package>> web
+    <<package>> skill
     core ..> fonts : «use»
     editor ..> core : «use»
+    editor ..> fonts : «use»
     obsidian ..> editor : «use»
     desktop ..> editor : «use»
     web ..> editor : «use»
+    web ..> core : «use»
+    skill ..> core : «use»
+    skill ..> fonts : «use»
+    skill ..> web : «use» 공유 링크 모듈만
 ```
 
-UML 패키지 다이어그램입니다. 점선 열린 화살표(`..>`)는 **의존**(«use»: 화살표 꼬리 쪽이 머리 쪽을 import한다)입니다. 아래의 `packages/*`는 라이브러리, 위의 `apps/*`는 그것을 가져다 쓰는 프로그램입니다.
+UML 패키지 다이어그램입니다. 점선 열린 화살표(`..>`)는 **의존**(«use»: 화살표 꼬리 쪽이 머리 쪽을 import한다)입니다. 아래의 `packages/*`는 라이브러리, 위의 `apps/*`는 그것을 가져다 쓰는 프로그램입니다. «계획»은 아직 없는 패키지입니다. `editor ..> fonts`는 저장할 때의 서브셋 · 글리프 외곽선과 화면 글꼴의 이름, `web ..> core`는 내보내기 · 인쇄(쪽 나누기 · PDF), 브라우저 문서, 셸의 문구 같은 셸의 일입니다. `apps/manual` · `apps/gallery`는 다른 패키지를 import하지 않아 그리지 않았습니다(4장).
+
+**`core` 안의 모듈.** 테스트를 뺀 소스의 import를 모듈(폴더) 단위로 모은 것입니다(2026-11-29).
+
+```mermaid
+flowchart BT
+    i18n["i18n<br/>그림의 고정 문구"]
+    model["model<br/>타입 · 불변식 · 블록 종류 기술자"]
+    text["text<br/>텍스트 폭 · 구문 강조"]
+    commands["commands<br/>편집 명령"]
+    layout["layout<br/>레이아웃"]
+    render["render<br/>씬 · SVG · renderDoc"]
+    format["format<br/>직렬화 · 파싱 · 조립"]
+    export["export<br/>쪽 나누기"]
+    model --> i18n
+    text --> model
+    layout --> model & text & i18n
+    commands --> model
+    commands --> layout
+    render --> layout & model & text & i18n
+    format --> model & text & i18n
+    export --> layout & render
+    model -.->|"역방향 1곳"| commands
+    linkStyle 16 stroke:#c0392b,stroke-width:2px
+```
+
+범례: 화살표는 import(꼬리 → 머리), 아래가 기반입니다. 붉은 점선은 다른 화살표와 방향이 거꾸로인 import입니다: `model/site-folded.ts`가 `commands/tree`의 `mapCalls`를 가져와 폴더 단위로는 `model`과 `commands`가 서로를 import합니다(파일 단위의 순환은 아님 → 4.3 미완성). `index.ts`는 모든 모듈을 다시 내보내므로 그리지 않았습니다.
+
+**`editor` 안의 모듈.** 같은 방법으로 모은 것이고, 많은 곳이 쓰는 `i18n` · `clipboard` · `examples` · `gallery`와 진입점(`create-editor.ts` · `index.ts`)은 그리지 않았습니다.
+
+```mermaid
+flowchart TB
+    dom["dom<br/>캔버스 뷰 · 입력 · 인라인 에디터"]
+    ui["ui<br/>주변 UI (React)"]
+    commands["commands<br/>명령 레지스트리 · 명령 · 명령의 표"]
+    input["input<br/>키맵 · 드롭의 구역"]
+    session["session<br/>세션 · commit · after · fields"]
+    navigation["navigation<br/>방향키 이동"]
+    model["model<br/>컨테이너 트리 · 대상 · 위치"]
+    state["state<br/>EditorState · 선택"]
+    save["save<br/>저장 텍스트"]
+    dom --> commands & input & session & navigation & model & state
+    ui --> state
+    commands --> session & navigation & input & model & state
+    input --> navigation & model & state
+    session --> input & model & state
+    navigation --> model & state
+    model <-.->|"서로 import"| state
+```
+
+범례: 화살표는 import(꼬리 → 머리)입니다. 점선 양방향은 서로를 import하는 두 모듈입니다(`model`은 선택의 타입을, `state`는 문서의 색인을 씁니다). `save`는 진입점만 부릅니다.
 
 | 패키지 / 모듈 | 책임 | 설계 문서 |
 | --- | --- | --- |
@@ -338,7 +405,7 @@ UML 컴포넌트 · 인터페이스 그림입니다(Mermaid에 컴포넌트 다�
 - `editor`는 **렌더링 백엔드 인터페이스 하나**를 통해서만 화면에 렌더링한다. 지금의 구현체는 렌더러가 만든 SVG 문자열을 DOM에 그대로 삽입한다([[0030-swappable-drawing|ADR-0030]]). 히트 테스트(클릭한 곳이 어느 블록인가)와 선택 오버레이의 위치는 DOM을 조회하지 않고 레이아웃 결과(블록 id → bounding box 맵)로 계산한다. 그래서 화면 렌더링을 UI 프레임워크로 바꾸더라도 백엔드 구현체 하나만 교체한다.
 - `editor`는 문서에 대한 상태를 파일 밖에 영속하지 않는다. 파일 밖에 영속하는 것은 사용자 설정(화면 언어, 자동 저장, 키 힌트 등 → [[05-screen-layout|화면 배치]]의 환경 설정)뿐이다(웹 셸은 그 밖에 로컬 백업 · 최근 파일을 브라우저에 둔다 → [[06-web#2. 로컬 백업과 자동 저장]]).
 
-> [!info] 미완성: `core` 안 모듈 폴더(model · commands · text · layout · render · format · i18n) 사이의 방향. 정하면 이 절에 기록하고 `src/.dependency-cruiser.cjs`에 규칙으로 더한다.
+> [!info] 미완성: `core` 안 모듈 폴더(model · commands · text · layout · render · format · export · i18n) 사이의 방향. 지금의 방향은 4.1의 "`core` 안의 모듈" 그림이고, `model` → `commands`의 역방향 import 하나(`model/site-folded.ts`)로 두 폴더가 서로를 import한다. 파일 단위의 순환은 아니라서 `no-circular`가 막지 않는다. 정하면 이 절에 기록하고 `src/.dependency-cruiser.cjs`에 규칙으로 더한다.
 
 ### 4.4 문서 모델
 
