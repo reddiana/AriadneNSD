@@ -17,7 +17,7 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 426 | - | 479 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 439 | - | 492 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 236 | - | 272 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 69 | - | 138 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
@@ -25,7 +25,7 @@ status: 생성됨
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 87 | 289 | 1220 | 5 | 1601 |
+| 합계 | 87 | 289 | 1233 | 5 | 1614 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 35개, 테스트 479개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 36개, 테스트 492개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -689,6 +689,28 @@ id. Vitest · 테스트 5개.
 | T-2209 | 펼친 호출 블록 안에서 이름이 같은 Method의 접기 영역은 그 자리에서 지워지지 않는다 | [[01-requirements#^r-edit\|R-EDIT-16]] |
 
 ^t-packages-editor-src-commands-command-table-test-ts
+
+### [단위] `packages/editor/src/commands/delete-selection.test.ts`
+
+What is selected after a delete or a cut (interaction rules C3) when what comes next is not drawn. Vitest · 테스트 13개. 파일 전체가 확인하는 것: [[defects#BUG-21|BUG-21]], [[defects#BUG-22|BUG-22]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2426 | a delete before a folded region selects the region | [[defects#BUG-21\|BUG-21]] |
+| T-2427 | a cut before a folded region selects the region | [[defects#BUG-21\|BUG-21]] |
+| T-2428 | the last block after a folded region selects the region | [[defects#BUG-21\|BUG-21]] |
+| T-2429 | of nested folded regions the outermost is selected | [[defects#BUG-21\|BUG-21]] |
+| T-2430 | a region left drawn open still selects the block in it | [[defects#BUG-21\|BUG-21]] |
+| T-2431 | unwrapping with nothing coming out selects the region next to it | [[defects#BUG-21\|BUG-21]] |
+| T-2432 | deleting a side diagram selects the region that starts the next one | [[defects#BUG-21\|BUG-21]] |
+| T-2433 | a delete removes the blank diagram instead of failing | [[defects#BUG-22\|BUG-22]] |
+| T-2434 | a cut removes the blank diagram instead of failing | [[defects#BUG-22\|BUG-22]] |
+| T-2435 | the header of the diagram beside it is selected | [[defects#BUG-22\|BUG-22]] |
+| T-2436 | without a header its first block is selected, the one before at the end | [[defects#BUG-22\|BUG-22]] |
+| T-2437 | unwrapping with nothing coming out removes the diagram too | [[defects#BUG-22\|BUG-22]] |
+| T-2438 | when the diagram goes, the one beside it is selected | [[defects#BUG-22\|BUG-22]] |
+
+^t-packages-editor-src-commands-delete-selection-test-ts
 
 ### [단위] `packages/editor/src/commands/editor-commands.test.ts`
 
@@ -3074,3 +3096,4 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | [[03-quality-attribute-scenarios#1. 목록\|QA-17]] | 인수 테스트: [[01-requirements#^at\|AT-07]] |
 | [[defects#BUG-06\|BUG-06]] | 없음 |
 | [[defects#BUG-19\|BUG-19]] | 없음 |
+| [[defects#BUG-20\|BUG-20]] | 없음 |

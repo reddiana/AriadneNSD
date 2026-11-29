@@ -171,7 +171,7 @@ export function methodCommands(ctx: CommandContext) {
       }
       const isApplied = session.commit(
         deleteDiagram(content(), { diagram }),
-        afterDelete(ix, { kind: 'diagram', diagram }),
+        afterDelete(ix, state.doc.view, { kind: 'diagram', diagram }),
       );
       if (isApplied) {
         session.notify('notice.diagramDeleted');

@@ -57,6 +57,7 @@ const areas = [
       'packages/editor/src/commands/call-commands.test.ts',
       'packages/editor/src/commands/block-set.test.ts',
       'packages/editor/src/commands/unwrap-selection.test.ts',
+      'packages/editor/src/commands/delete-selection.test.ts',
       'packages/editor/src/clipboard/',
       'apps/web/e2e/editing.spec.ts',
       'apps/web/e2e/folding.spec.ts',

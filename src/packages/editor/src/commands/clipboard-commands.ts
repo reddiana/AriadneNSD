@@ -107,7 +107,9 @@ export function clipboardCommands(ctx: CommandContext) {
       session.refuse(copied.reason);
       return;
     }
-    if (session.commit(deleted, afterDelete(ix, { kind: 'branch', place }))) {
+    if (
+      session.commit(deleted, afterDelete(ix, session.state.doc.view, { kind: 'branch', place }))
+    ) {
       await writeClip(copied.clip, message('notice.cut', { count: copied.clip.blocks.length }));
     }
   };
@@ -130,7 +132,10 @@ export function clipboardCommands(ctx: CommandContext) {
       if (target === null) {
         return;
       }
-      const after = afterDelete(index(), { kind: 'blocks', ids: blockIdsOf(found.link) });
+      const after = afterDelete(index(), state.doc.view, {
+        kind: 'blocks',
+        ids: blockIdsOf(found.link),
+      });
       const result = cut(content(), { target, ids: session.ids() });
       if (!result.ok) {
         session.refuse(result.reason);
@@ -256,7 +261,7 @@ export function clipboardCommands(ctx: CommandContext) {
       }
       session.commit(
         deleteBlocks(content(), { target, ids: session.ids() }),
-        afterDelete(index(), { kind: 'blocks', ids: blockIdsOf(found.link) }),
+        afterDelete(index(), state.doc.view, { kind: 'blocks', ids: blockIdsOf(found.link) }),
       );
     },
     menu: { menu: 'edit', group: 2, order: 5 },

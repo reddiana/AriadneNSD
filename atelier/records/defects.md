@@ -2,7 +2,7 @@
 title: 결함 목록
 tags:
   - plan
-updated: 2026-11-22
+updated: 2026-11-29
 ---
 
 # 결함 목록
@@ -36,6 +36,9 @@ updated: 2026-11-22
 | [[#BUG-17\|BUG-17]] | 2026-11-19 | 접힌 접기 영역의 펼침 삼각형(`▸`)이 이름보다 7px 위에 붙음 | 고침 |
 | [[#BUG-18\|BUG-18]] | 2026-11-21 | 같은 문서를 연 탭이 둘이면 나중 탭의 우상단에 "보기만 하는 중"만 보이고, 까닭과 편집으로 돌아갈 길을 알 수 없음 | 고침 |
 | [[#BUG-19\|BUG-19]] | 2026-11-21 | 110% 같은 배율에서 1px 구조선이 1px과 2px로 섞여 두꺼운 외곽선처럼 보임 | 고침 |
+| [[#BUG-20\|BUG-20]] | 2026-11-29 | 이름이 중복된 헤더가 든 파일을 열면 중복된 헤더에 표시도 알림도 없음 | 고치지 않음 |
+| [[#BUG-21\|BUG-21]] | 2026-11-29 | 접힌 접기 영역 곁의 블록을 삭제 · 잘라내면 그 영역 안의 보이지 않는 블록이 선택됨 | 고침 |
+| [[#BUG-22\|BUG-22]] | 2026-11-29 | 헤더 없는 다이어그램에 블록 하나와 빈 블록만 있을 때(다이어그램이 둘 이상) 그 블록을 삭제 · 잘라내면 "내부 오류"가 나고 아무것도 바뀌지 않음 | 고침 |
 
 ## BUG-01
 
@@ -182,3 +185,26 @@ updated: 2026-11-22
 - **원인:** 편집 화면은 저장 SVG를 CSS `scale`(배율)로 키우고 그 위에 `devicePixelRatio`가 곱해진다. 사각형은 `shape-rendering="crispEdges"`라 브라우저가 선의 양쪽 가장자리를 장치 픽셀로 반올림하는데, 1px 선이 110%에서는 1.1 장치 픽셀이라 놓인 자리에 따라 1px도 되고 2px도 된다(배율 1.1에서 가로선의 약 1/3이 2px)
 - **고친 곳:** 화면에서만, 크리스프 사각형과 가로세로로만 이은 채우지 않은 경로(Case 갈래 선, 호출 막대)의 `stroke-width`를 `max(1, round(굵기 × 배율)) / 배율`(배율 = 줌 × `devicePixelRatio`)로 바꿔 언제나 정수 장치 픽셀이 되게 함(`packages/editor/src/dom/crisp-lines.ts`, `canvas-view.ts`). 빗금과 곡선은 안티앨리어싱 그대로. 그림을 다시 그리거나 줌 · `devicePixelRatio`가 바뀌면 다시 맞춤. 저장하는 `.ns.svg`의 바이트는 그대로 → [[04-visual-design#9.2 배율과 출력]]. 커밋 70deffa
 - **회귀 테스트:** [[99-test-list#^t-packages-editor-src-dom-crisp-lines-test-ts|T-1480]], T-1481, T-1483 (단위, `packages/editor/src/dom/crisp-lines.test.ts`), T-1482 (단위, `packages/editor/src/dom/canvas-view.test.ts`)
+
+## BUG-20
+
+- **찾은 사람:** Claude(2026-11-29, 조작 규칙의 블록 설명 그림을 찍는 분신이 발견)
+- **증상의 자세한 모습:** [[02-interaction-rules#Event 헤더]]는 이름이 중복된 헤더가 든 파일(다른 도구나 손으로 수정한 파일)을 열면 "중복된 헤더에 표시를 붙여 이름이 중복된다고 알린다"고 하는데, 앱은 표시도 알림도 없이 엽니다. [[01-model]]과 [[03-editor]](오버레이 레이어의 "이름이 중복된 헤더의 표시")에도 표시가 있다고 적혀 있습니다. 메인테이너가 결함으로 기록하고 문서는 그대로 두기로 정했습니다(2026-11-29). 표시의 모양은 [[04-visual-design]]의 미결정입니다
+- **원인:** 표시와 알림을 구현하지 않음(코드로 확인, 앱에서 재현하지는 않음). 사유 코드 `duplicateHeadName`은 편집을 거절할 때만 쓰이고(`packages/core/src/commands/diagram.ts`, `packages/editor/src/session/text-editing.ts`), 오버레이(`packages/editor/src/dom/overlay.ts`)에는 중복된 헤더의 표시가 없습니다
+- **고친 곳:** 아직 고치지 않음. 구현하면 그림 `interaction-head-duplicate-file.png` 한 장을 `src/apps/web/doc-shots/interaction-blocks.spec.ts`(작성 시점에는 브랜치 `claude/block-figures-e32f0a`에 있음)로 더 찍어야 합니다
+- **회귀 테스트:** 없음. 아직 고치지 않음
+
+## BUG-21
+
+- **찾은 사람:** Claude(2026-11-29, 조작 규칙 추상화 3단계의 스파이크 → [[2026-11-29-06-stage3-field-and-commit-spike#스파이크가 드러낸 것]])
+- **증상의 자세한 모습:** 본문 `[A, B, C, D]`에서 `B` · `C`를 접기 영역으로 만들고(접힘) `A`를 삭제하면 접힌 칸이 아니라 그 안의 `B`가 선택됩니다. 화면에는 선택한 것이 보이지 않고, 삭제를 한 번 더 하면 보이지 않는 `B`가 삭제됩니다. 잘라내기, 영역 뒤의 블록 삭제, 첫 블록이 접힌 영역에 든 다이어그램 앞의 다이어그램 삭제도 같습니다
+- **원인:** 삭제한 뒤의 선택(`packages/editor/src/commands/command-helpers.ts`)이 모델의 시퀀스에서 다음 · 앞 블록을 구하고 접기 영역을 보지 않았습니다. 접힌 컨테이너는 블록 하나처럼 선택한다는 규칙(T2)에 어긋납니다
+- **고친 곳:** `afterDelete`가 삭제한 뒤의 문서로 컨테이너 트리를 만들어, 선택할 블록이 접힌 접기 영역 안에 있으면 가장 바깥의 접힌 영역을 선택합니다(`selectDrawn`). 삭제 · 잘라내기 · 다이어그램 삭제 · 풀기(나온 블록이 없을 때)에 함께 적용됩니다
+- **회귀 테스트:** [[99-test-list#^t-packages-editor-src-commands-delete-selection-test-ts|T-2426]], [[99-test-list#^t-packages-editor-src-commands-delete-selection-test-ts|T-2427]], [[99-test-list#^t-packages-editor-src-commands-delete-selection-test-ts|T-2428]], [[99-test-list#^t-packages-editor-src-commands-delete-selection-test-ts|T-2429]], [[99-test-list#^t-packages-editor-src-commands-delete-selection-test-ts|T-2430]], [[99-test-list#^t-packages-editor-src-commands-delete-selection-test-ts|T-2431]], [[99-test-list#^t-packages-editor-src-commands-delete-selection-test-ts|T-2432]] (단위, `packages/editor/src/commands/delete-selection.test.ts`)
+
+## BUG-22
+
+- **찾은 사람:** Claude(2026-11-29, 조작 규칙 추상화 1-7의 차등 테스트. 3단계의 차등 테스트에서도 같은 예외가 남)
+- **원인:** 남은 본문이 빈 블록 하나뿐이면 다이어그램이 제거되는데(불변식 7), 삭제한 뒤에 선택할 블록을 그 빈 블록으로 정해 두어 선택을 만들 때 예외(`No block …`)가 났습니다. 같은 까닭으로 본문이 빈 제어 블록과 빈 블록만 있는 다이어그램에서 풀기도 실패했습니다
+- **고친 곳:** `afterDelete`가 명령의 결과에 그 다이어그램이 없으면 옆 다이어그램(그려진 순서로 다음, 없으면 앞)의 헤더를, 헤더가 없으면 첫 블록을 선택합니다 → [[ux-decisions#DS1. 삭제로 다이어그램이 사라지면 옆 다이어그램을 선택한다|DS1]]. 예외 없이 선택만 없어지던 두 경우(하나뿐인 블록의 삭제, 하나뿐인 빈 제어 블록의 풀기)도 같습니다. 풀기는 나온 블록이 다이어그램과 함께 없어지면 "나온 블록이 없음"으로 봅니다(`insert-wrap-commands.ts`)
+- **회귀 테스트:** [[99-test-list#^t-packages-editor-src-commands-delete-selection-test-ts|T-2433]], [[99-test-list#^t-packages-editor-src-commands-delete-selection-test-ts|T-2434]], [[99-test-list#^t-packages-editor-src-commands-delete-selection-test-ts|T-2435]], [[99-test-list#^t-packages-editor-src-commands-delete-selection-test-ts|T-2436]], [[99-test-list#^t-packages-editor-src-commands-delete-selection-test-ts|T-2437]], [[99-test-list#^t-packages-editor-src-commands-delete-selection-test-ts|T-2438]] (단위, `packages/editor/src/commands/delete-selection.test.ts`)
