@@ -487,7 +487,11 @@ test('the parameters of a Method', async ({ page }) => {
     resetBlockIds();
     return model([
       { id: 'd1', body: [callBlock('d2', args, result)] },
-      { id: 'd2', head: { kind: 'method', text: head }, body: [proc('피벗을 정한다')] },
+      {
+        id: 'd2',
+        head: { kind: 'method', text: head },
+        body: [proc(head.startsWith('reset') ? '상태를 초기화한다' : '피벗을 정한다')],
+      },
     ]);
   };
   const shots: Shot[] = [];
