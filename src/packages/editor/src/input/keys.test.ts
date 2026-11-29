@@ -97,4 +97,22 @@ describe('reading keys (03-editor 4)', () => {
     expect(keysOf(keyBindings, 'edit.redo')).toEqual(['U', 'Ctrl+R', 'Ctrl+Y', 'Ctrl+Shift+Z']);
     expect(keysOf(keyBindings, 'select.clear')).toEqual(['Escape Escape']);
   });
+
+  it('T-2310 · QA-12: no two bindings in the key table share the same keys and context', () => {
+    const seen = new Set<string>();
+    const generalKeys = new Set<string>();
+    for (const binding of keyBindings) {
+      const mode = binding.mode ?? 'normal';
+      const contextKey = `${mode}:${binding.selection ?? '*'}:${binding.keys}`;
+      expect(seen.has(contextKey), contextKey).toBe(false);
+      seen.add(contextKey);
+      const modeKey = `${mode}:${binding.keys}`;
+      if (binding.selection === undefined) {
+        generalKeys.add(modeKey);
+      } else {
+        // A selection-specific binding must come before any general binding of the same key.
+        expect(generalKeys.has(modeKey), contextKey).toBe(false);
+      }
+    }
+  });
 });
