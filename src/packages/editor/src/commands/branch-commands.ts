@@ -9,13 +9,7 @@ import { spec } from './spec';
 import type { Id, Side } from '@ariadne-nsd/core';
 import { convertCaseToIf, convertIfToCase, deleteBranch } from '@ariadne-nsd/core';
 import type { CommandContext } from './command-helpers';
-import {
-  afterBranchDelete,
-  appliesIf,
-  blockArg,
-  branchOfSelection,
-  oneBlock,
-} from './command-helpers';
+import { afterDelete, appliesIf, blockArg, branchOfSelection, oneBlock } from './command-helpers';
 
 export function branchCommands(ctx: CommandContext) {
   const { session, index, content, runInsertBranch } = ctx;
@@ -46,7 +40,7 @@ export function branchCommands(ctx: CommandContext) {
       }
       session.commit(
         deleteBranch(content(), { branch: place.branch.id }),
-        afterBranchDelete(place),
+        afterDelete(index(), { kind: 'branch', place }),
       );
     },
     menu: { menu: 'diagram', group: 3, order: 3 },

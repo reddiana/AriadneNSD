@@ -114,36 +114,71 @@ export function emptyOfNewBranch(content: Content, branch: Id): Id {
   return empty?.id ?? '';
 }
 
-/** After deleting the branch at `place`: the label next to it is selected, or nothing. */
-export function afterBranchDelete(place: BranchPlace) {
-  return (ok: { readonly content: Content }): After => {
-    const after = indexDoc(ok.content).blocks.get(place.block.id)?.block;
-    if (after === undefined || !isBranching(after)) {
-      return { selection: null };
-    }
-    const branches = branchesOf(after);
-    const next = branches[place.column] ?? branches[place.column - 1];
-    return { selection: next === undefined ? null : { kind: 'branchLabel', branch: next.id } };
-  };
-}
-
 /** `true` when found, otherwise the reason: the `when` of a command. */
 export function appliesIf<T>(found: Found<T>): Applies {
   return 'value' in found ? true : found.reason;
 }
 
-/** Which block a selection's range ends at, for deleting: the next, the previous, the holder. */
-export function selectionAfterDelete(index: DocIndex, ids: ReadonlyArray<Id>): Id | null {
-  const [first] = ids;
-  const last = ids.at(-1);
-  if (first === undefined || last === undefined) {
-    return null;
+/** What a delete removes: blocks of one sequence, a branch, a diagram. */
+export type Deleted =
+  | { readonly kind: 'blocks'; readonly ids: ReadonlyArray<Id> }
+  | { readonly kind: 'branch'; readonly place: BranchPlace }
+  | { readonly kind: 'diagram'; readonly diagram: Id };
+
+/**
+ * What is selected after a delete (interaction rules C3): the next thing at the same level, the
+ * one before it, then what held them. Worked out on the document as it is before the command.
+ */
+export function afterDelete(index: DocIndex, deleted: Deleted): (ok: OkResult) => After {
+  switch (deleted.kind) {
+    case 'blocks': {
+      // The block after the range, the one before it, or what holds them.
+      const [first] = deleted.ids;
+      const last = deleted.ids.at(-1);
+      let next: Id | null = null;
+      if (first !== undefined && last !== undefined) {
+        const seq = seqOfBlock(index, first);
+        const found =
+          seq.seq.blocks[placeOf(index, last).index + 1] ??
+          seq.seq.blocks[placeOf(index, first).index - 1];
+        next = found?.id ?? seq.holder;
+      }
+      return (ok) => (next === null ? {} : { selection: selectBlock(indexDoc(ok.content), next) });
+    }
+    case 'branch': {
+      const { place } = deleted;
+      // The label next to the branch is selected, or nothing.
+      return (ok) => {
+        const after = indexDoc(ok.content).blocks.get(place.block.id)?.block;
+        if (after === undefined || !isBranching(after)) {
+          return { selection: null };
+        }
+        const branches = branchesOf(after);
+        const next = branches[place.column] ?? branches[place.column - 1];
+        return { selection: next === undefined ? null : { kind: 'branchLabel', branch: next.id } };
+      };
+    }
+    case 'diagram': {
+      // The side diagram after it in drawn order, or the one before it: its header, or its
+      // first block when it has none.
+      const order = drawnDiagrams(index);
+      const at = order.indexOf(deleted.diagram);
+      const next = order[at + 1] ?? order[at - 1] ?? null;
+      return (ok) => {
+        const there = next === null ? undefined : ok.content.diagrams.find((d) => d.id === next);
+        if (there === undefined) {
+          return { selection: null };
+        }
+        const first = there.body.blocks[0];
+        if (there.head !== null) {
+          return { selection: { kind: 'head', diagram: there.id } };
+        }
+        return {
+          selection: first === undefined ? null : selectBlock(indexDoc(ok.content), first.id),
+        };
+      };
+    }
   }
-  const seq = seqOfBlock(index, first);
-  const next =
-    seq.seq.blocks[placeOf(index, last).index + 1] ??
-    seq.seq.blocks[placeOf(index, first).index - 1];
-  return next?.id ?? seq.holder;
 }
 
 /** Selects the touched blocks of a result as one range, when they are blocks of one sequence. */

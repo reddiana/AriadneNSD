@@ -12,22 +12,17 @@ import {
 import type { CommandSpec, ToolbarPlace } from '../contracts';
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
-import { branchTarget, indexDoc } from '../model/doc-index';
+import { branchTarget } from '../model/doc-index';
 import { pasteKinds, spotOf } from '../model/tree-place';
 import type { EditorState } from '../state/editor-state';
-import { diagramOf, selectBlock } from '../state/selection';
+import { diagramOf } from '../state/selection';
 import type { Row, Taken } from './command-table';
 import { applies, blockIdsOf, blocksOf, rows, take } from './command-table';
 import { always, spec } from './spec';
 import type { CallTextContext, Clip, Diagram, Id, Side } from '@ariadne-nsd/core';
 import { copy, cut, deleteBlocks, deleteBranch, paste, pasteDiagram } from '@ariadne-nsd/core';
 import type { CommandContext } from './command-helpers';
-import {
-  afterBranchDelete,
-  currentDiagram,
-  selectionAfterDelete,
-  selectTouched,
-} from './command-helpers';
+import { afterDelete, currentDiagram } from './command-helpers';
 
 export function clipboardCommands(ctx: CommandContext) {
   const { deps, session, index, content, putAt, pasting } = ctx;
@@ -112,7 +107,7 @@ export function clipboardCommands(ctx: CommandContext) {
       session.refuse(copied.reason);
       return;
     }
-    if (session.commit(deleted, afterBranchDelete(place))) {
+    if (session.commit(deleted, afterDelete(ix, { kind: 'branch', place }))) {
       await writeClip(copied.clip, message('notice.cut', { count: copied.clip.blocks.length }));
     }
   };
@@ -135,18 +130,13 @@ export function clipboardCommands(ctx: CommandContext) {
       if (target === null) {
         return;
       }
-      const next = selectionAfterDelete(index(), blockIdsOf(found.link));
+      const after = afterDelete(index(), { kind: 'blocks', ids: blockIdsOf(found.link) });
       const result = cut(content(), { target, ids: session.ids() });
       if (!result.ok) {
         session.refuse(result.reason);
         return;
       }
-      const isApplied = session.commit(result, (ok) => ({
-        selection:
-          next !== null
-            ? selectBlock(indexDoc(ok.content), next)
-            : selectTouched(ok.content, ok.touched),
-      }));
+      const isApplied = session.commit(result, after);
       if (isApplied) {
         await writeClip(result.clip, message('notice.cut', { count: result.clip.blocks.length }));
       }
@@ -264,13 +254,10 @@ export function clipboardCommands(ctx: CommandContext) {
       if (target === null) {
         return;
       }
-      const next = selectionAfterDelete(index(), blockIdsOf(found.link));
-      session.commit(deleteBlocks(content(), { target, ids: session.ids() }), (ok) => ({
-        selection:
-          next !== null
-            ? selectBlock(indexDoc(ok.content), next)
-            : selectTouched(ok.content, ok.touched),
-      }));
+      session.commit(
+        deleteBlocks(content(), { target, ids: session.ids() }),
+        afterDelete(index(), { kind: 'blocks', ids: blockIdsOf(found.link) }),
+      );
     },
     menu: { menu: 'edit', group: 2, order: 5 },
   });

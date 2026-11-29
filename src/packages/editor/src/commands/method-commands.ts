@@ -2,7 +2,6 @@
 import type { CommandSpec } from '../contracts';
 import { message } from '../i18n/messages';
 import { indexDoc } from '../model/doc-index';
-import { drawnDiagrams } from '../navigation/navigate';
 import { created } from '../session/session';
 import type { Selection } from '../state/selection';
 import { diagramOf, selectBlock } from '../state/selection';
@@ -10,7 +9,7 @@ import { always, commandTitle, spec } from './spec';
 import type { HeadKind, Id, Target } from '@ariadne-nsd/core';
 import { deleteDiagram, extractMethod, newDiagram, setHead } from '@ariadne-nsd/core';
 import type { Found, CommandContext } from './command-helpers';
-import { isKeyArg, appliesIf, headAction } from './command-helpers';
+import { afterDelete, isKeyArg, appliesIf, headAction } from './command-helpers';
 import { blocksOf, rows, take } from './command-table';
 
 export function methodCommands(ctx: CommandContext) {
@@ -181,23 +180,10 @@ export function methodCommands(ctx: CommandContext) {
       if (diagram === null) {
         return;
       }
-      // Next, the side diagram after it in drawn order, or the one before (its header).
-      const order = drawnDiagrams(ix);
-      const at = order.indexOf(diagram);
-      const next = order[at + 1] ?? order[at - 1] ?? null;
-      const isApplied = session.commit(deleteDiagram(content(), { diagram }), (ok) => {
-        const there = next === null ? undefined : ok.content.diagrams.find((d) => d.id === next);
-        if (there === undefined) {
-          return { selection: null };
-        }
-        const first = there.body.blocks[0];
-        if (there.head !== null) {
-          return { selection: { kind: 'head', diagram: there.id } };
-        }
-        return {
-          selection: first === undefined ? null : selectBlock(indexDoc(ok.content), first.id),
-        };
-      });
+      const isApplied = session.commit(
+        deleteDiagram(content(), { diagram }),
+        afterDelete(ix, { kind: 'diagram', diagram }),
+      );
       if (isApplied) {
         session.notify('notice.diagramDeleted');
       }
