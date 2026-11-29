@@ -1,11 +1,12 @@
 // Where a drag would drop (03-editor 3.2, interaction rules 7). Pure: layout and document only.
+// In two steps, as the rules say it (C2): the pointer's zone names an element and a part of it
+// (before, after, on), then the table of places the keys use gives the place.
 import type {
   Box,
   DiagramLayout,
   Id,
   LayoutResult,
   NewBlockKind,
-  Place,
   Side,
   Target,
   WrapKind,
@@ -15,9 +16,10 @@ import { geometry } from '@ariadne-nsd/core';
 import type { ContainerTree } from '../model/container-tree';
 import type { DocIndex } from '../model/doc-index';
 import { ancestorsOf, branchTarget, isEmptyBlock } from '../model/doc-index';
-import { placeBeside } from '../model/tree-place';
+import type { PutSpot } from '../model/tree-place';
+import { placeInsideEnd, spotOf } from '../model/tree-place';
 import type { Selection } from '../state/selection';
-import { selectedBlocks, targetOf } from '../state/selection';
+import { selectBlock, selectFold, selectedBlocks, targetOf } from '../state/selection';
 import type { Hit, Point } from './hit-test';
 import { contains, hitTest } from './hit-test';
 
@@ -55,33 +57,12 @@ export type DragSource =
 /** What a drop does. Each is one command, so one undo step. */
 export type DropAction =
   /**
-   * Insert a new block at a place (core `Place`). An empty block at `to` gives up its place,
-   * unless `besideEmpty`: the drop is beside it, on the edge of a fold region.
+   * Put the new or dragged blocks at a spot of the table of places (interaction rules "삽입
+   * 위치"): a new block is inserted there, dragged blocks move there.
    */
-  | ({
-      readonly kind: 'insert';
-      readonly blockKind: NewBlockKind;
-      readonly besideEmpty?: boolean;
-    } & Place)
+  | { readonly kind: 'put'; readonly source: DragSource; readonly spot: PutSpot }
   /** Wrap blocks in a new control block. */
-  | { readonly kind: 'wrap'; readonly target: Target; readonly blockKind: WrapKind }
-  /** Move the dragged blocks to a place, as `insert` puts a new one. */
-  | ({
-      readonly kind: 'move';
-      readonly target: Target;
-      readonly besideEmpty?: boolean;
-    } & Place)
-  /**
-   * Make a branch beside `branch` (an If becomes a Case) and put the new or dragged blocks in it
-   * (UX BL5), as an insert or a paste on its label does.
-   */
-  | { readonly kind: 'intoNewBranch'; readonly branch: Id; readonly source: DragSource }
-  /** Make the missing default of a Case (UX CD1) and put the new or dragged blocks in it. */
-  | {
-      readonly kind: 'intoMissingDefault';
-      readonly caseBlock: Id;
-      readonly source: DragSource;
-    };
+  | { readonly kind: 'wrap'; readonly target: Target; readonly blockKind: WrapKind };
 
 /** How the overlay shows the drop place (visual design 7.1). */
 export type DropMark =
@@ -98,6 +79,33 @@ export type Drop = {
 };
 
 /**
+ * Where the pointer is, as the rules name it (interaction rules 7): an element, said as the
+ * selection a click on it makes, and which part of it.
+ * - `beside`: before or after the element. The table of places gives the place, as for the keys.
+ * - `on`: on the element. `near` is the half of it the pointer is in.
+ * - `bodyEnd`: right under a diagram, on no element: the end of its body, the place the keys use
+ *   with nothing selected.
+ * - `insideEnd`: the inside end of an open fold region, a place only a drop has (UX DF1).
+ */
+export type DropZone =
+  | { readonly kind: 'beside'; readonly element: Selection; readonly side: Side }
+  | { readonly kind: 'on'; readonly element: Selection; readonly near: Side }
+  | { readonly kind: 'bodyEnd'; readonly diagram: Id }
+  | { readonly kind: 'insideEnd'; readonly fold: Id };
+
+/** A zone with what its mark is drawn from. */
+export type Pointed = {
+  readonly zone: DropZone;
+  /** The box of the element: the block, the region, the call block, the cell, the diagram body. */
+  readonly box: Box;
+  /**
+   * How a line beside the element is drawn: on the edge of a block, just outside the border of a
+   * container (a fold region, an opened call block: T1), on the edge of a diagram's body.
+   */
+  readonly line: 'edge' | 'outside' | 'body';
+};
+
+/**
  * Finds what dropping at a point would do, or `null` where nothing can be dropped (outside the
  * diagrams, or inside the dragged blocks themselves).
  */
@@ -109,10 +117,21 @@ export function findDrop(
   selection: Selection | null,
   tree: ContainerTree,
 ): Drop | null {
+  const pointed = zoneAt(layout, index, point);
+  return pointed === null ? null : dropAt(layout, index, pointed, source, selection, tree);
+}
+
+/**
+ * The zone a point is in (interaction rules 7, the table of zones), or `null` where there is
+ * none: the rest of a header, a fold triangle, a folded row, the blocks shown inside an opened
+ * call block, outside the diagrams. The ends of a body and the edges of containers come before
+ * the block pointed at.
+ */
+export function zoneAt(layout: LayoutResult, index: DocIndex, point: Point): Pointed | null {
   const hit = hitTest(layout, index, point);
   const atEnd = bodyEndOf(layout, hit, point);
   if (atEnd !== null) {
-    return dropAtBodyEnd(layout, index, atEnd.diagram, atEnd.side, source);
+    return atEnd;
   }
   // Nothing is dropped on the rest of a diagram's header (blocks go into its body) or a fold
   // triangle.
@@ -121,21 +140,21 @@ export function findDrop(
   }
   const atFold = foldEdgeOf(layout, index, hit, point);
   if (atFold !== null) {
-    return dropAtFoldEdge(tree, index, atFold, source);
+    return atFold;
   }
-  const atCall = openedCallOf(layout, index, point);
-  if (atCall !== null) {
-    return dropAtOpenedCall(index, atCall, point, source);
+  const opened = openedCallOf(layout, index, point);
+  if (opened !== null) {
+    return openedCallZone(index, opened, point);
   }
   if (hit === null) {
     return null;
   }
-  // The empty default of a Case is made first (UX CD1), from its cell or its label.
+  // The empty default of a Case, from its cell or its label (UX CD1).
   if (hit.kind === 'missingDefault' || (hit.kind === 'branchLabel' && hit.branch === null)) {
     return {
-      action: { kind: 'intoMissingDefault', caseBlock: hit.block, source },
-      mark: { kind: 'outline', box: hit.box },
-      wraps: null,
+      zone: { kind: 'on', element: { kind: 'missingDefault', block: hit.block }, near: 'after' },
+      box: hit.box,
+      line: 'edge',
     };
   }
   const id = hit.block;
@@ -144,35 +163,145 @@ export function findDrop(
   if (place === undefined || box === undefined) {
     return null;
   }
-  if (source.kind === 'blocks' && ancestorsOf(index, id).some((a) => source.blocks.includes(a))) {
-    return null;
-  }
-  if (isEmptyBlock(place.block)) {
-    return {
-      action:
-        source.kind === 'new'
-          ? { kind: 'insert', to: id, side: 'after', blockKind: source.blockKind }
-          : { kind: 'move', target: source.target, to: id, side: 'after' },
-      mark: { kind: 'outline', box },
-      wraps: null,
-    };
-  }
-  const zone = zoneOf(box, point);
-  if (zone !== 'on') {
-    return between(layout, index, source, id, box, zone);
+  const element = selectBlock(index, id);
+  const near: Side = point.y < box.y + box.height / 2 ? 'before' : 'after';
+  // An empty block is "on" all over: what is dropped takes its place.
+  const part = isEmptyBlock(place.block) ? 'on' : zoneOf(box, point);
+  if (part !== 'on') {
+    return { zone: { kind: 'beside', element, side: part }, box, line: 'edge' };
   }
   // A branch label is its branch, as for the keys (interaction rules T1, UX BL5).
   if (hit.kind === 'branchLabel' && hit.branch !== null) {
-    return dropOnBranchLabel(layout, index, hit.branch, hit.box, source);
+    return {
+      zone: { kind: 'on', element: { kind: 'branchLabel', branch: hit.branch }, near },
+      box: hit.box,
+      line: 'edge',
+    };
   }
-  if (source.kind === 'blocks') {
-    const side = point.y < box.y + box.height / 2 ? 'before' : 'after';
-    return between(layout, index, source, id, box, side);
+  return { zone: { kind: 'on', element, near }, box, line: 'edge' };
+}
+
+/**
+ * What a drop in a zone does (interaction rules 7): before or after an element the table of
+ * places gives the spot, as for the keys (C2); on an element the table of "on" results does.
+ * Dragged blocks are not dropped on themselves or inside themselves.
+ */
+function dropAt(
+  layout: LayoutResult,
+  index: DocIndex,
+  pointed: Pointed,
+  source: DragSource,
+  selection: Selection | null,
+  tree: ContainerTree,
+): Drop | null {
+  const { zone } = pointed;
+  if (zone.kind === 'on') {
+    const wrapped = wrapOn(layout, index, pointed, zone.element, source, selection);
+    if (wrapped !== undefined) {
+      return wrapped;
+    }
+  }
+  const beside = besideOf(index, pointed, source);
+  const spot = spotAt(tree, beside.zone);
+  if (spot === null || isOnItself(index, spot, source)) {
+    return null;
+  }
+  return {
+    action: { kind: 'put', source, spot },
+    mark: markOf(layout, index, beside, spot),
+    wraps: null,
+  };
+}
+
+/**
+ * A drop on a block that goes beside it instead (interaction rules 7): dragged blocks go to the
+ * nearer side (they hold their own blocks, so they wrap nothing), a process or exit block goes
+ * below (it holds nothing, UX XB1). An empty block, a branch label and the empty default cell
+ * take what is dropped on them.
+ */
+function besideOf(index: DocIndex, pointed: Pointed, source: DragSource): Pointed {
+  const { zone } = pointed;
+  if (zone.kind !== 'on' || zone.element.kind !== 'blocks') {
+    return pointed;
+  }
+  const block = index.blocks.get(zone.element.anchor)?.block;
+  if (block === undefined || isEmptyBlock(block)) {
+    return pointed;
+  }
+  const side = source.kind === 'blocks' ? zone.near : 'after';
+  return { ...pointed, zone: { kind: 'beside', element: zone.element, side } };
+}
+
+/** The spot of a zone: a row of the table of places (C2), or the inside end only a drop has. */
+function spotAt(tree: ContainerTree, zone: DropZone): PutSpot | null {
+  if (zone.kind === 'insideEnd') {
+    const place = placeInsideEnd(tree, zone.fold);
+    return place === null ? null : { kind: 'place', place };
+  }
+  const spot =
+    zone.kind === 'bodyEnd'
+      ? spotOf(tree, null, 'after', zone.diagram)
+      : spotOf(tree, zone.element, zone.kind === 'beside' ? zone.side : 'after', null);
+  switch (spot.kind) {
+    case 'place':
+      return { kind: 'place', place: spot.place };
+    case 'newBranch':
+    case 'defaultCell':
+      return spot;
+    case 'nowhere':
+      return null;
+  }
+}
+
+/** Whether dragged blocks would go next to, or into, one of themselves or a block inside them. */
+function isOnItself(index: DocIndex, spot: PutSpot, source: DragSource): boolean {
+  if (source.kind !== 'blocks') {
+    return false;
+  }
+  const at =
+    spot.kind === 'place'
+      ? spot.place.to
+      : spot.kind === 'defaultCell'
+        ? spot.block
+        : index.branches.get(spot.branch)?.block.id;
+  return (
+    at === undefined ||
+    !index.blocks.has(at) ||
+    ancestorsOf(index, at).some((a) => source.blocks.includes(a))
+  );
+}
+
+/**
+ * A new control block dropped on a block or a branch label wraps (interaction rules 7): the
+ * blocks of the branch (UX BL5); the whole selection when the block is one of the selected ones;
+ * otherwise the block. `undefined`: this drop does not wrap.
+ */
+function wrapOn(
+  layout: LayoutResult,
+  index: DocIndex,
+  pointed: Pointed,
+  element: Selection,
+  source: DragSource,
+  selection: Selection | null,
+): Drop | null | undefined {
+  if (source.kind !== 'new' || source.blockKind === 'process' || source.blockKind === 'exit') {
+    return undefined;
   }
   const kind = source.blockKind;
-  // A process or exit block holds nothing, so it goes below instead of wrapping (UX XB1).
-  if (kind === 'process' || kind === 'exit') {
-    return between(layout, index, source, id, box, 'after');
+  if (element.kind === 'branchLabel') {
+    const target = branchTarget(index, element.branch);
+    const mark = labelMark(layout, pointed.box, element.branch);
+    return target === null
+      ? null
+      : { action: { kind: 'wrap', target, blockKind: kind }, mark, wraps: kind };
+  }
+  if (element.kind !== 'blocks') {
+    return undefined;
+  }
+  const id = element.anchor;
+  const block = index.blocks.get(id)?.block;
+  if (block === undefined || isEmptyBlock(block)) {
+    return undefined;
   }
   // On one of the selected blocks, the whole selection is wrapped (interaction rules 7).
   const selected = selectedBlocks(index, selection);
@@ -190,57 +319,107 @@ export function findDrop(
   }
   return {
     action: { kind: 'wrap', target: { kind: 'blocks', first: id, last: id }, blockKind: kind },
-    mark: { kind: 'outline', box },
+    mark: { kind: 'outline', box: pointed.box },
     wraps: kind,
   };
 }
 
-/**
- * A drop on a branch label (UX BL5): a control block icon wraps the blocks of the branch; a
- * process or exit icon, and dragged blocks, go into a new branch beside it. The outline is
- * drawn around the branch, its label and its blocks.
- */
-function dropOnBranchLabel(
-  layout: LayoutResult,
-  index: DocIndex,
-  branch: Id,
-  label: Box,
-  source: DragSource,
-): Drop | null {
+/** The outline of a drop on a branch label: around the branch, its label and its blocks. */
+function labelMark(layout: LayoutResult, label: Box, branch: Id): DropMark {
   const column = layout.boxes.get(branch);
-  const mark: DropMark = {
-    kind: 'outline',
-    box: union(column === undefined ? [label] : [label, column]),
-  };
-  if (source.kind === 'new' && source.blockKind !== 'process' && source.blockKind !== 'exit') {
-    const target = branchTarget(index, branch);
-    const kind = source.blockKind;
-    return target === null
-      ? null
-      : { action: { kind: 'wrap', target, blockKind: kind }, mark, wraps: kind };
+  return { kind: 'outline', box: union(column === undefined ? [label] : [label, column]) };
+}
+
+/**
+ * How a drop at a spot is shown (visual design 7.1): an outline where what is dropped takes the
+ * place of something (an empty block, a new branch, the empty default cell), otherwise a line
+ * where the blocks go.
+ */
+function markOf(layout: LayoutResult, index: DocIndex, pointed: Pointed, spot: PutSpot): DropMark {
+  const { zone, box } = pointed;
+  if (spot.kind === 'newBranch') {
+    return labelMark(layout, box, spot.branch);
   }
-  return { action: { kind: 'intoNewBranch', branch, source }, mark, wraps: null };
+  if (spot.kind === 'defaultCell') {
+    return { kind: 'outline', box };
+  }
+  const { to, besideEmpty } = spot.place;
+  const at = index.blocks.get(to)?.block;
+  if (!besideEmpty && at !== undefined && isEmptyBlock(at)) {
+    return { kind: 'outline', box: layout.boxes.get(to) ?? box };
+  }
+  if (zone.kind === 'insideEnd') {
+    return insideEndLine(box);
+  }
+  const side = zone.kind === 'beside' ? zone.side : 'after';
+  const edge = side === 'before' ? box.y : box.y + box.height;
+  switch (pointed.line) {
+    case 'body':
+      // After the header is the body's top; the end of the body its bottom.
+      return {
+        kind: 'line',
+        x: box.x,
+        y: zone.kind === 'bodyEnd' ? box.y + box.height : box.y,
+        width: box.width,
+      };
+    case 'outside':
+      return {
+        kind: 'line',
+        x: box.x,
+        y: side === 'before' ? edge - foldOutsideGap : edge + foldOutsideGap,
+        width: box.width,
+      };
+    case 'edge': {
+      // After the last block of an open fold region the blocks join it (UX MD1), so the line is
+      // drawn inside its border (M86 N2).
+      const frame = side === 'after' ? frameEndingAt(layout, index, to) : null;
+      return frame === null
+        ? { kind: 'line', x: box.x, y: edge, width: box.width }
+        : insideEndLine(frame);
+    }
+  }
+}
+
+/** The line of a drop at the inside end of a bordered fold region: inside its border (M86 N2). */
+function insideEndLine(frame: Box): DropMark {
+  return {
+    kind: 'line',
+    x: frame.x + foldEdge,
+    y: frame.y + frame.height - foldInsideEndGap,
+    width: frame.width - 2 * foldEdge,
+  };
 }
 
 /**
  * Whether a point means the very start or end of a diagram body (M75 P2): the bottom band of the
- * header inside it (`betweenBand`), or the band right under the diagram (`bodyEndBand`) where
- * nothing else is hit. A diagram without a header has only the end; its start is the first
- * block's top band, as before.
+ * header inside it (`betweenBand`), which is after the header, or the band right under the
+ * diagram (`bodyEndBand`) where nothing else is hit. A diagram without a header has only the end;
+ * its start is the first block's top band, as before. The line is drawn on the body's top (the
+ * header's bottom) or the diagram's bottom.
  */
-function bodyEndOf(
-  layout: LayoutResult,
-  hit: Hit | null,
-  point: Point,
-): { readonly diagram: DiagramLayout; readonly side: Side } | null {
+function bodyEndOf(layout: LayoutResult, hit: Hit | null, point: Point): Pointed | null {
   if (hit?.kind === 'diagramHead') {
     const diagram = layout.diagrams.find((d) => d.id === hit.diagram);
     const isLow = point.y >= hit.box.y + hit.box.height - betweenBand;
-    return diagram !== undefined && isLow ? { diagram, side: 'before' } : null;
+    return diagram !== undefined && isLow
+      ? {
+          zone: { kind: 'beside', element: { kind: 'head', diagram: diagram.id }, side: 'after' },
+          box: diagram.body,
+          line: 'body',
+        }
+      : null;
   }
   if (hit !== null) {
     return null;
   }
+  const under = diagramAbove(layout, point);
+  return under === null
+    ? null
+    : { zone: { kind: 'bodyEnd', diagram: under.id }, box: under.body, line: 'body' };
+}
+
+/** The diagram whose body ends right above the point, within `bodyEndBand`, or `null`. */
+function diagramAbove(layout: LayoutResult, point: Point): DiagramLayout | null {
   for (const diagram of layout.diagrams) {
     const { body } = diagram;
     const bottom = body.y + body.height;
@@ -250,58 +429,10 @@ function bodyEndOf(
       point.y > bottom &&
       point.y <= bottom + bodyEndBand
     ) {
-      return { diagram, side: 'after' };
+      return diagram;
     }
   }
   return null;
-}
-
-/**
- * A drop before the first or after the last block of a diagram body, whatever kind the block
- * is. The line is drawn on the body's top (the header's bottom) or the diagram's bottom. An empty
- * body takes the drop in its empty block, as a drop on any empty block does. The blocks do not
- * join a fold region ending there, as with an insert at the diagram's end.
- */
-function dropAtBodyEnd(
-  layout: LayoutResult,
-  index: DocIndex,
-  diagram: DiagramLayout,
-  side: Side,
-  source: DragSource,
-): Drop | null {
-  const blocks = index.seqs.get(diagram.id)?.seq.blocks ?? [];
-  const block = side === 'before' ? blocks[0] : blocks.at(-1);
-  if (block === undefined) {
-    return null;
-  }
-  // Dragged blocks already at that end stay where they are.
-  if (source.kind === 'blocks' && source.blocks.includes(block.id)) {
-    return null;
-  }
-  const { body } = diagram;
-  if (isEmptyBlock(block)) {
-    return {
-      action:
-        source.kind === 'new'
-          ? { kind: 'insert', to: block.id, side: 'after', blockKind: source.blockKind }
-          : { kind: 'move', target: source.target, to: block.id, side: 'after' },
-      mark: { kind: 'outline', box: layout.boxes.get(block.id) ?? body },
-      wraps: null,
-    };
-  }
-  return {
-    action:
-      source.kind === 'new'
-        ? { kind: 'insert', to: block.id, side, inside: null, blockKind: source.blockKind }
-        : { kind: 'move', target: source.target, to: block.id, side, inside: null },
-    mark: {
-      kind: 'line',
-      x: body.x,
-      y: side === 'before' ? body.y : body.y + body.height,
-      width: body.width,
-    },
-    wraps: null,
-  };
 }
 
 /** Which part of a block a point is in: the top band, the bottom band, or on the block. */
@@ -316,41 +447,6 @@ export function zoneOf(box: Box, point: Point): 'before' | 'after' | 'on' {
     return 'after';
   }
   return 'on';
-}
-
-function between(
-  layout: LayoutResult,
-  index: DocIndex,
-  source: DragSource,
-  to: Id,
-  box: Box,
-  side: Side,
-): Drop {
-  // After the last block of an open fold region the blocks join it (UX MD1), so the line is
-  // drawn inside its border (M86 N2).
-  const frame = side === 'after' ? frameEndingAt(layout, index, to) : null;
-  const mark: DropMark =
-    frame === null
-      ? {
-          kind: 'line',
-          x: box.x,
-          y: side === 'before' ? box.y : box.y + box.height,
-          width: box.width,
-        }
-      : {
-          kind: 'line',
-          x: frame.x + foldEdge,
-          y: frame.y + frame.height - foldInsideEndGap,
-          width: frame.width - 2 * foldEdge,
-        };
-  return {
-    action:
-      source.kind === 'new'
-        ? { kind: 'insert', to, side, blockKind: source.blockKind }
-        : { kind: 'move', target: source.target, to, side },
-    mark,
-    wraps: null,
-  };
 }
 
 /** The whole box of a fold region drawn with its border and name band, or `null`. */
@@ -377,36 +473,33 @@ function frameEndingAt(layout: LayoutResult, index: DocIndex, block: Id): Box | 
 
 const area = (box: Box): number => box.width * box.height;
 
-/** A drop next to a fold region, outside it: which region, its box, and which side. */
-type FoldEdge = {
-  readonly fold: Id;
-  readonly box: Box;
-  readonly side: Side;
-  /** At the region's inside end: after its last block, inside it (M86 N3). */
-  readonly isInside?: boolean;
-};
-
 /**
  * Whether a point means an edge of a fold region (M86 N1, N3): the name band of an open region
- * (before it, outside), the upper or lower half of a folded cell (before or after it, outside),
- * the bottom band inside an open region's box (after it, outside) or the band above that (after
- * its last block, inside it). Of the open regions whose box holds the point the innermost
- * answers. Regions without a name band are not drawn as regions, so they have no edge here.
+ * (before it), the upper or lower half of a folded cell (before or after it), the bottom band
+ * inside an open region's box (after it), or the band above that (its inside end). Beside a
+ * region is outside it (T1). Of the open regions whose box holds the point the innermost
+ * answers. Regions without a name band are not drawn as regions, so they have no edge here (T4),
+ * and the regions shown inside an opened call block are not the document's.
  */
 function foldEdgeOf(
   layout: LayoutResult,
   index: DocIndex,
   hit: Hit | null,
   point: Point,
-): FoldEdge | null {
+): Pointed | null {
+  const beside = (fold: Id, box: Box, side: Side): Pointed => ({
+    zone: { kind: 'beside', element: selectFold(fold, []), side },
+    box,
+    line: 'outside',
+  });
   if (hit?.kind === 'block' && index.folds.has(hit.block)) {
     const fold = hit.block;
     if (hit.isHead) {
       const box = layout.boxes.get(fold);
-      return box === undefined ? null : { fold, box, side: 'before' };
+      return box === undefined ? null : beside(fold, box, 'before');
     }
     const isUpper = point.y < hit.box.y + hit.box.height / 2;
-    return { fold, box: hit.box, side: isUpper ? 'before' : 'after' };
+    return beside(fold, hit.box, isUpper ? 'before' : 'after');
   }
   let inner: { readonly fold: Id; readonly box: Box } | null = null;
   for (const region of layout.regions) {
@@ -427,67 +520,9 @@ function foldEdgeOf(
     return null;
   }
   const isInside = point.y <= inner.box.y + inner.box.height - betweenBand;
-  return { ...inner, side: 'after', isInside };
-}
-
-/**
- * A drop before or after a fold region, outside it: the place beside it, as the keys name it
- * (UX DF1). The line is drawn just outside its border (M86 N2). Dragged blocks at that edge (or
- * holding it) stay put.
- */
-function dropAtFoldEdge(
-  tree: ContainerTree,
-  index: DocIndex,
-  edge: FoldEdge,
-  source: DragSource,
-): Drop | null {
-  const { side, box, fold } = edge;
-  const beside = placeBeside(tree, { kind: 'fold', fold }, side);
-  if (beside === null) {
-    return null;
-  }
-  const { to, inside, besideEmpty } = beside;
-  if (source.kind === 'blocks' && ancestorsOf(index, to).some((a) => source.blocks.includes(a))) {
-    return null;
-  }
-  if (edge.isInside === true) {
-    return dropAtInsideEnd(to, fold, box, source);
-  }
-  return {
-    action:
-      source.kind === 'new'
-        ? { kind: 'insert', to, side, inside, besideEmpty, blockKind: source.blockKind }
-        : { kind: 'move', target: source.target, to, side, inside, besideEmpty },
-    mark: {
-      kind: 'line',
-      x: box.x,
-      y: side === 'before' ? box.y - foldOutsideGap : box.y + box.height + foldOutsideGap,
-      width: box.width,
-    },
-    wraps: null,
-  };
-}
-
-/**
- * A drop at the inside end of an open fold region (M86 N3): after its last block, inside it, so
- * not in the regions inside it that end there, never wrapping. The line is drawn inside its
- * border, as after its last block (M86 N2).
- */
-function dropAtInsideEnd(to: Id, fold: Id, box: Box, source: DragSource): Drop {
-  const place = { to, side: 'after', inside: fold, besideEmpty: true } as const;
-  return {
-    action:
-      source.kind === 'new'
-        ? { kind: 'insert', ...place, blockKind: source.blockKind }
-        : { kind: 'move', target: source.target, ...place },
-    mark: {
-      kind: 'line',
-      x: box.x + foldEdge,
-      y: box.y + box.height - foldInsideEndGap,
-      width: box.width - 2 * foldEdge,
-    },
-    wraps: null,
-  };
+  return isInside
+    ? { zone: { kind: 'insideEnd', fold: inner.fold }, box: inner.box, line: 'outside' }
+    : beside(inner.fold, inner.box, 'after');
 }
 
 /** An opened (peeked) call block of the model: its whole box and its band. */
@@ -513,42 +548,21 @@ function openedCallOf(layout: LayoutResult, index: DocIndex, point: Point): Open
 }
 
 /**
- * A drop on an opened call block counts like one on an open fold region (M87 F3): its band puts
- * the blocks before the call block, the bottom band inside its box after it; the line is drawn
- * just outside its border. The blocks shown inside are the Method's: nothing is dropped there,
- * and nothing goes into the Method.
+ * The zone of a point on an opened call block, which counts like an open fold region (M87 F3):
+ * its band is before the call block, the bottom band inside its box after it, and the line is
+ * drawn just outside its border. The blocks shown inside are the Method's: nothing is dropped
+ * there, and nothing goes into the Method.
  */
-function dropAtOpenedCall(
-  index: DocIndex,
-  opened: OpenedCall,
-  point: Point,
-  source: DragSource,
-): Drop | null {
+function openedCallZone(index: DocIndex, opened: OpenedCall, point: Point): Pointed | null {
   const { call, box, band } = opened;
   const side: Side | null = contains(band, point)
     ? 'before'
     : point.y > box.y + box.height - betweenBand
       ? 'after'
       : null;
-  if (side === null) {
-    return null;
-  }
-  if (source.kind === 'blocks' && ancestorsOf(index, call).some((a) => source.blocks.includes(a))) {
-    return null;
-  }
-  return {
-    action:
-      source.kind === 'new'
-        ? { kind: 'insert', to: call, side, blockKind: source.blockKind }
-        : { kind: 'move', target: source.target, to: call, side },
-    mark: {
-      kind: 'line',
-      x: box.x,
-      y: side === 'before' ? box.y - foldOutsideGap : box.y + box.height + foldOutsideGap,
-      width: box.width,
-    },
-    wraps: null,
-  };
+  return side === null
+    ? null
+    : { zone: { kind: 'beside', element: selectBlock(index, call), side }, box, line: 'outside' };
 }
 
 /** The smallest box holding all the boxes. */

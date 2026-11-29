@@ -303,8 +303,13 @@ async function invisible(): Promise<void> {
     null,
     drop.session.tree(),
   );
-  expect(found?.action).toMatchObject({ kind: 'insert', to: id('f1'), side: 'before' });
-  expect(found?.action).not.toHaveProperty('inside');
+  expect(found?.action).toMatchObject({
+    kind: 'put',
+    source: { kind: 'new' },
+    spot: { kind: 'place', place: { to: id('f1'), side: 'before', besideEmpty: false } },
+  });
+  // The region around it holds the block, drawn or not.
+  expect(found?.action).toMatchObject({ spot: { place: { inside: id('F') } } });
   // Removing the region still works there, and says which one.
   const removed = bandless();
   await perform(removed, select.block('f1'), 'fold.remove');

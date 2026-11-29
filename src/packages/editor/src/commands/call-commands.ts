@@ -9,16 +9,7 @@ import { spotOf } from '../model/tree-place';
 import { diagramOf, selectBlock } from '../state/selection';
 import type { Applies } from './spec';
 import { spec } from './spec';
-import type {
-  Content,
-  Diagram,
-  Id,
-  IdGenerator,
-  Result,
-  Side,
-  View,
-  Place,
-} from '@ariadne-nsd/core';
+import type { Content, Diagram, Id, Side, View } from '@ariadne-nsd/core';
 import {
   foldedAfterInline,
   hasOwnSite,
@@ -34,7 +25,7 @@ import {
   setCallTarget,
   sitePrefix,
 } from '@ariadne-nsd/core';
-import type { Found, CommandContext } from './command-helpers';
+import type { Found, CommandContext, PutOp } from './command-helpers';
 import {
   oneBlock,
   appliesIf,
@@ -42,11 +33,10 @@ import {
   currentDiagram,
   methodsOf,
   afterHead,
-  emptyOfNewBranch,
 } from './command-helpers';
 
 export function callCommands(ctx: CommandContext) {
-  const { deps, session, index, content, intoMissingDefault, insertWhen, runInsertBranch } = ctx;
+  const { deps, session, index, content, insertWhen, putAt } = ctx;
 
   // Call blocks (R-BLK-07, interaction rules "호출 블록").
 
@@ -112,11 +102,7 @@ export function callCommands(ctx: CommandContext) {
     const { method, isNamed } = picked;
     // A new Method goes after the diagram holding the selection (UX NP1).
     const beside = diagramOf(index(), selection);
-    const op = (
-      made: Content,
-      place: Place & { readonly besideEmpty?: boolean },
-      ids: IdGenerator,
-    ): Result => {
+    const op: PutOp = (made, place, ids) => {
       if (isNamed) {
         return insertNamedCall(made, { ...place, name: '', ids });
       }
@@ -143,30 +129,13 @@ export function callCommands(ctx: CommandContext) {
     const current =
       selection === null ? currentDiagram(index(), { ...session.state, selection }) : null;
     const spot = spotOf(session.tree(), selection, side, current);
-    switch (spot.kind) {
-      case 'newBranch':
-        // A new branch beside the label takes the call block (UX BL3). Its label opens, unless
-        // a name comes first: that of the new Method, or the written one.
-        runInsertBranch(
-          spot.branch,
-          side,
-          (made, branch, ids) => op(made, { to: emptyOfNewBranch(made, branch), side }, ids),
-          method === null || isNamed ? after : undefined,
-        );
-        return;
-      case 'defaultCell':
-        intoMissingDefault(
-          spot.block,
-          (made, empty, ids) => op(made, { to: empty, side }, ids),
-          after,
-        );
-        return;
-      case 'nowhere':
-        session.notify('reason.nothingSelected', 'warn');
-        return;
-      case 'place':
-        session.commit(op(content(), spot.place, session.ids()), after);
+    if (spot.kind === 'nowhere') {
+      session.notify('reason.nothingSelected', 'warn');
+      return;
     }
+    // A new branch beside a label takes the call block (UX BL3). Its label opens, unless a name
+    // comes first: that of the new Method, or the written one.
+    putAt(spot, side, op, after, method === null || isNamed ? after : undefined);
   };
 
   const insertCallSpecs: ReadonlyArray<CommandSpec> = [

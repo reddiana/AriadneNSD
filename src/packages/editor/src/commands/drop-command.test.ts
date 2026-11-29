@@ -10,7 +10,8 @@ import {
   proc,
   testEngine,
 } from '../engine-test-support';
-import { runDrop } from './drop-command';
+import { call } from '../rules/rules-fixture';
+import { dropCommandId, runDrop } from './drop-command';
 
 const ids = (blocks: ReadonlyArray<{ readonly id: string }> | undefined): string[] =>
   (blocks ?? []).map((block) => block.id);
@@ -19,9 +20,16 @@ describe('runDrop', () => {
   it('T-0576 · R-EDIT-09: inserting a new block puts it next to the target, selects it and opens its text', () => {
     const engine = testEngine(contentOf([proc('b1'), proc('b2')]));
     const { session } = engine;
-    expect(runDrop(session, { kind: 'insert', to: 'b1', side: 'after', blockKind: 'while' })).toBe(
-      true,
-    );
+    expect(
+      runDrop(session, {
+        kind: 'put',
+        source: { kind: 'new', blockKind: 'while' },
+        spot: {
+          kind: 'place',
+          place: { to: 'b1', side: 'after', inside: null, besideEmpty: false },
+        },
+      }),
+    ).toBe(true);
     const blocks = engine.content().diagrams[0]?.body.blocks ?? [];
     expect(blocks).toHaveLength(3);
     const made = blocks[1];
@@ -40,7 +48,14 @@ describe('runDrop', () => {
 
   it('T-0577: inserting before a block puts the new block in front of it', () => {
     const engine = testEngine(contentOf([proc('b1')]));
-    runDrop(engine.session, { kind: 'insert', to: 'b1', side: 'before', blockKind: 'process' });
+    runDrop(engine.session, {
+      kind: 'put',
+      source: { kind: 'new', blockKind: 'process' },
+      spot: {
+        kind: 'place',
+        place: { to: 'b1', side: 'before', inside: null, besideEmpty: false },
+      },
+    });
     const blocks = engine.content().diagrams[0]?.body.blocks ?? [];
     expect(blocks.map((b) => b.kind)).toEqual(['process', 'process']);
     expect(blocks[1]?.id).toBe('b1');
@@ -69,10 +84,16 @@ describe('runDrop', () => {
     const { session } = engine;
     expect(
       runDrop(session, {
-        kind: 'move',
-        target: { kind: 'blocks', first: 'b1', last: 'b2' },
-        to: 'b4',
-        side: 'after',
+        kind: 'put',
+        source: {
+          kind: 'blocks',
+          target: { kind: 'blocks', first: 'b1', last: 'b2' },
+          blocks: ['b1', 'b2'],
+        },
+        spot: {
+          kind: 'place',
+          place: { to: 'b4', side: 'after', inside: null, besideEmpty: false },
+        },
       }),
     ).toBe(true);
     expect(ids(engine.content().diagrams[0]?.body.blocks)).toEqual(['b3', 'b4', 'b1', 'b2']);
@@ -87,10 +108,16 @@ describe('runDrop', () => {
     const before = engine.content();
     expect(
       runDrop(session, {
-        kind: 'move',
-        target: { kind: 'blocks', first: 'b1', last: 'b1' },
-        to: 'b2',
-        side: 'before',
+        kind: 'put',
+        source: {
+          kind: 'blocks',
+          target: { kind: 'blocks', first: 'b1', last: 'b1' },
+          blocks: ['b1'],
+        },
+        spot: {
+          kind: 'place',
+          place: { to: 'b2', side: 'before', inside: null, besideEmpty: false },
+        },
       }),
     ).toBe(false);
     expect(engine.content()).toBe(before);
@@ -112,10 +139,16 @@ describe('runDrop', () => {
     const before = engine.content();
     expect(
       runDrop(session, {
-        kind: 'move',
-        target: { kind: 'blocks', first: 'b2', last: 'b3' },
-        to: 'b1',
-        side: 'after',
+        kind: 'put',
+        source: {
+          kind: 'blocks',
+          target: { kind: 'blocks', first: 'b2', last: 'b3' },
+          blocks: ['b2', 'b3'],
+        },
+        spot: {
+          kind: 'place',
+          place: { to: 'b1', side: 'after', inside: null, besideEmpty: false },
+        },
       }),
     ).toBe(false);
     expect(engine.content()).toBe(before);
@@ -131,10 +164,16 @@ describe('runDrop', () => {
     const before = engine.content();
     expect(
       runDrop(session, {
-        kind: 'move',
-        target: { kind: 'blocks', first: 'i1', last: 'i1' },
-        to: 'p1',
-        side: 'after',
+        kind: 'put',
+        source: {
+          kind: 'blocks',
+          target: { kind: 'blocks', first: 'i1', last: 'i1' },
+          blocks: ['i1'],
+        },
+        spot: {
+          kind: 'place',
+          place: { to: 'p1', side: 'after', inside: null, besideEmpty: false },
+        },
       }),
     ).toBe(false);
     expect(engine.content()).toBe(before);
@@ -146,9 +185,16 @@ describe('runDrop', () => {
     const engine = testEngine(contentOf([proc('b1')]), { readOnly: true });
     const { session } = engine;
     const before = engine.content();
-    expect(runDrop(session, { kind: 'insert', to: 'b1', side: 'after', blockKind: 'if' })).toBe(
-      false,
-    );
+    expect(
+      runDrop(session, {
+        kind: 'put',
+        source: { kind: 'new', blockKind: 'if' },
+        spot: {
+          kind: 'place',
+          place: { to: 'b1', side: 'after', inside: null, besideEmpty: false },
+        },
+      }),
+    ).toBe(false);
     expect(engine.content()).toBe(before);
     expect(session.chrome().notice).toMatchObject({ message: 'reason.readOnly', level: 'warn' });
   });
@@ -162,9 +208,9 @@ describe('runDrop', () => {
     const { session } = engine;
     expect(
       runDrop(session, {
-        kind: 'intoMissingDefault',
-        caseBlock: 'c1',
+        kind: 'put',
         source: { kind: 'new', blockKind: 'for' },
+        spot: { kind: 'defaultCell', block: 'c1' },
       }),
     ).toBe(true);
     const made = engine.content().diagrams[0]?.body.blocks[0];
@@ -192,13 +238,13 @@ describe('runDrop', () => {
     const { session } = engine;
     expect(
       runDrop(session, {
-        kind: 'intoMissingDefault',
-        caseBlock: 'c1',
+        kind: 'put',
         source: {
           kind: 'blocks',
           target: { kind: 'blocks', first: 'b1', last: 'b1' },
           blocks: ['b1'],
         },
+        spot: { kind: 'defaultCell', block: 'c1' },
       }),
     ).toBe(true);
     const blocks = engine.content().diagrams[0]?.body.blocks ?? [];
@@ -218,12 +264,91 @@ describe('runDrop', () => {
     const before = engine.content();
     expect(
       runDrop(session, {
-        kind: 'intoMissingDefault',
-        caseBlock: 'c1',
+        kind: 'put',
         source: { kind: 'new', blockKind: 'process' },
+        spot: { kind: 'defaultCell', block: 'c1' },
       }),
     ).toBe(false);
     expect(engine.content()).toBe(before);
     expect(session.chrome().notice).toMatchObject({ message: 'reason.wrongKind', level: 'warn' });
+  });
+});
+
+describe('the drop is a command of the command list (03-editor 3, ADR-0054)', () => {
+  it('T-2103: the drop command runs from the registry, and no list of commands shows it', () => {
+    const engine = testEngine(contentOf([proc('b1')]));
+    expect(engine.registry.has(dropCommandId)).toBe(true);
+    expect(engine.registry.list().map((spec) => spec.id)).not.toContain(dropCommandId);
+    engine.run(dropCommandId, {
+      kind: 'put',
+      source: { kind: 'new', blockKind: 'exit' },
+      spot: {
+        kind: 'place',
+        place: { to: 'b1', side: 'before', inside: null, besideEmpty: false },
+      },
+    });
+    expect(ids(engine.content().diagrams[0]?.body.blocks)).toHaveLength(2);
+    // Without the place a pointer gives, it does nothing.
+    const before = engine.content();
+    engine.run(dropCommandId);
+    expect(engine.content()).toBe(before);
+  });
+
+  it('T-2104: a drop acts where the pointer is, also while blocks shown inside an opened call block are selected', () => {
+    const base = contentOf([proc('b1'), call('q', 'd2')], [proc('m1')]);
+    const engine = testEngine({
+      ...base,
+      diagrams: base.diagrams.map((diagram) =>
+        diagram.id === 'd2' ? { ...diagram, head: { kind: 'method', text: 'helper' } } : diagram,
+      ),
+    });
+    const { session } = engine;
+    session.setView({ ...session.state.doc.view, opened: [['q']] });
+    session.select({ kind: 'peek', path: ['q'], anchor: 'm1', focus: 'm1' });
+    expect(session.state.selection?.kind).toBe('peek');
+    expect(
+      runDrop(session, {
+        kind: 'put',
+        source: { kind: 'new', blockKind: 'while' },
+        spot: {
+          kind: 'place',
+          place: { to: 'b1', side: 'after', inside: null, besideEmpty: false },
+        },
+      }),
+    ).toBe(true);
+    expect(engine.content().diagrams[0]?.body.blocks.map((block) => block.kind)).toEqual([
+      'process',
+      'while',
+      'call',
+    ]);
+  });
+
+  it('T-2105 · UX DF2: a fold region dragged onto the missing default goes into the new default and stays selected as a region', () => {
+    const base = contentOf([
+      caseBlock('c1', [arm('a1', '1', [proc('p1')])], null),
+      proc('b1'),
+      proc('b2'),
+    ]);
+    const engine = testEngine({
+      ...base,
+      diagrams: base.diagrams.map((diagram) => ({
+        ...diagram,
+        body: { ...diagram.body, folds: [{ id: 'f1', first: 'b1', last: 'b2' }] },
+      })),
+    });
+    const { session } = engine;
+    expect(
+      runDrop(session, {
+        kind: 'put',
+        source: { kind: 'blocks', target: { kind: 'fold', fold: 'f1' }, blocks: ['b1', 'b2'] },
+        spot: { kind: 'defaultCell', block: 'c1' },
+      }),
+    ).toBe(true);
+    const made = engine.content().diagrams[0]?.body.blocks[0];
+    const otherwise = made?.kind === 'case' ? made.otherwise : null;
+    expect(ids(otherwise?.body.blocks)).toEqual(['b1', 'b2']);
+    expect(otherwise?.body.folds).toEqual([{ id: 'f1', first: 'b1', last: 'b2' }]);
+    expect(session.state.selection).toEqual({ kind: 'fold', fold: 'f1' });
+    expect(session.state.undo).toHaveLength(1);
   });
 });

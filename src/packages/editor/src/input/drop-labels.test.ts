@@ -13,6 +13,7 @@ import {
   ifBlock,
   proc,
   testEngine,
+  whileBlock,
 } from '../engine-test-support';
 import { bodyOf, id, outlineOf, rulesEngine } from '../rules/rules-fixture';
 import type { DragSource, Drop } from './drop';
@@ -156,9 +157,9 @@ describe('a drop on a branch label (UX BL5)', () => {
     expect(outlineOf(engine, 'p')).toBe('parallel(p)[pa | ∅ | pb]');
 
     expect(onLabel(rulesEngine(), id('p1r'), newBlock('process'), 2)?.action).toMatchObject({
-      kind: 'insert',
-      to: id('p'),
-      side: 'before',
+      kind: 'put',
+      source: { kind: 'new' },
+      spot: { kind: 'place', place: { to: id('p'), side: 'before' } },
     });
   });
 
@@ -179,5 +180,29 @@ describe('a drop on a branch label (UX BL5)', () => {
       target: { kind: 'blocks', first: id('c'), last: id('c') },
     });
     expect(onLabel(engine, id('ry'), blocksOf(id('c')))).toBeNull();
+  });
+});
+
+describe('the empty default cell of a dragged Case (interaction rules 7)', () => {
+  it('T-2106: a Case, or a block holding it, is not dropped on its own empty default cell', () => {
+    const engine = testEngine(
+      contentOf([
+        whileBlock('w1', [caseBlock('c1', [arm('a1', '1', [proc('p1')])], null)]),
+        proc('b1'),
+      ]),
+    );
+    const drawn = drawnOf(engine);
+    const cell = regionBox(drawn, (r) => r.kind === 'missingDefault' && r.blockId === 'c1');
+    const point = { x: cell.x + cell.width / 2, y: cell.y + cell.height / 2 };
+    const at = (source: DragSource): Drop | null =>
+      findDrop(drawn, engine.session.index(), point, source, null, engine.session.tree());
+    // The dragged blocks would go inside themselves.
+    expect(at(blocksOf('c1'))).toBeNull();
+    expect(at(blocksOf('w1'))).toBeNull();
+    expect(at(blocksOf('b1'))?.action).toEqual({
+      kind: 'put',
+      source: blocksOf('b1'),
+      spot: { kind: 'defaultCell', block: 'c1' },
+    });
   });
 });

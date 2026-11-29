@@ -26,6 +26,8 @@ export type SpecParts = {
   readonly inContext?: (state: EditorState) => boolean;
   readonly title?: Message | ((ctx: CommandContext) => Message);
   readonly checked?: (state: EditorState) => boolean;
+  /** No list of commands shows it (`CommandSpec.isHidden`). */
+  readonly isHidden?: true;
   /**
    * The command also works on blocks shown inside an opened call block (R-EDIT-15). Other
    * commands that change the document refuse there: those blocks are the Method's, and editing
@@ -59,6 +61,7 @@ export function spec(id: string, parts: SpecParts): CommandSpec {
     ...(parts.toolbar === undefined ? {} : { toolbar: parts.toolbar }),
     ...(parts.context === undefined ? {} : { context: parts.context }),
     ...(checked === undefined ? {} : { checked: (ctx: CommandContext) => checked(ctx.state) }),
+    ...(parts.isHidden === undefined ? {} : { isHidden: parts.isHidden }),
     ...(inContext === undefined
       ? {}
       : { inContext: (ctx: CommandContext) => inContext(ctx.state) }),

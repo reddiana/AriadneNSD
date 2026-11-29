@@ -152,6 +152,11 @@ export type CommandSpec = {
   inContext?(ctx: CommandContext): boolean;
   /** Whether it changes the document. Read-only documents refuse these (03-editor 6.4). */
   readonly edits: boolean;
+  /**
+   * Addition: the command runs only from a gesture that gives its arguments (a drop gives the
+   * place), so `list` leaves it out: no menu, palette or key table shows it. `run` runs it.
+   */
+  readonly isHidden?: true;
   /** Whether it applies now, or why not. */
   when(ctx: CommandContext): true | Message;
   run(ctx: CommandContext, args?: unknown): void | Promise<void>;
@@ -162,7 +167,7 @@ export type CommandSpec = {
 /** The command list (03-editor 6). */
 // eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- a contract the shell implements (coding guide 4)
 export interface CommandRegistry {
-  /** Every command, with the keys of the key table filled in. */
+  /** Every command a list can show (not the hidden ones), with the keys of the key table. */
   list(): ReadonlyArray<CommandSpec>;
   /** Runs a command. If it does not apply, the reason goes to the status bar. */
   run(id: string, args?: unknown): void;

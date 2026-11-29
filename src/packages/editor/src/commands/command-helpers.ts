@@ -12,6 +12,7 @@ import {
   seqOfBlock,
 } from '../model/doc-index';
 import type { ContainerTree } from '../model/container-tree';
+import type { PutSpot } from '../model/tree-place';
 import { branchOf, chainOf } from '../model/tree-targets';
 import { drawnDiagrams } from '../navigation/navigate';
 import type { After, ClipboardPort, EditorSession } from '../session/session';
@@ -26,6 +27,8 @@ import type {
   Id,
   IdGenerator,
   NewBlockKind,
+  OkResult,
+  Place,
   Result,
   Side,
   Target,
@@ -328,6 +331,16 @@ export function afterHead(diagram: Id, isEditing: boolean): After {
     : { selection: { kind: 'head', diagram } };
 }
 
+/**
+ * Puts blocks at a place of a content: a new block, a call block, pasted blocks, dragged blocks.
+ * Without `besideEmpty` an empty block at the place gives up its place.
+ */
+export type PutOp = (
+  content: Content,
+  place: Place & { readonly besideEmpty?: boolean },
+  ids: IdGenerator,
+) => Result;
+
 /** What every command group shares: the dependencies and the closures several groups use. */
 export type CommandContext = {
   readonly deps: CommandDeps;
@@ -339,7 +352,7 @@ export type CommandContext = {
     caseBlock: Id,
     op: (made: Content, empty: Id, ids: IdGenerator) => Result,
     after: Parameters<EditorSession['commit']>[1],
-  ) => void;
+  ) => boolean;
   readonly afterInsert: (result: {
     readonly content: Content;
     readonly touched: ReadonlyArray<Id>;
@@ -356,7 +369,24 @@ export type CommandContext = {
     side: Side,
     fill?: (made: Content, branch: Id, ids: IdGenerator) => Result,
     afterFill?: (ok: { readonly content: Content; readonly touched: ReadonlyArray<Id> }) => After,
-  ) => void;
+  ) => boolean;
+  /**
+   * Puts blocks at a spot of the insertion table (interaction rules "삽입 위치", C2), in one undo
+   * step: at the place; into a new branch made beside a branch label (`side` of it); into the
+   * default branch made for the empty default cell. Inserting, pasting and dropping share it.
+   * `afterInBranch` says what comes after putting them into the new branch instead of opening
+   * its label. Returns whether the document took the change.
+   */
+  readonly putAt: (
+    spot: PutSpot,
+    side: Side,
+    op: PutOp,
+    after: (ok: OkResult) => After,
+    afterInBranch?: (ok: {
+      readonly content: Content;
+      readonly touched: ReadonlyArray<Id>;
+    }) => After,
+  ) => boolean;
   readonly blocksOnly: (onEmptyCell: EditorMessage) => (state: EditorState) => Applies;
   /** The paste in flight: saving waits for it. */
   readonly pasting: { pending: Promise<void> };
@@ -374,17 +404,16 @@ export function commandContext(deps: CommandDeps): CommandContext {
     caseBlock: Id,
     op: (made: Content, empty: Id, ids: IdGenerator) => Result,
     after: Parameters<EditorSession['commit']>[1],
-  ): void => {
+  ): boolean => {
+    // One generator for both steps, so the second never reuses an id of the first.
     const ids = session.ids();
     const made = addDefaultBranch(content(), { block: caseBlock, ids });
     if (!made.ok) {
       session.refuse(made.reason);
-      return;
+      return false;
     }
     const empty = made.touched[1];
-    if (empty !== undefined) {
-      session.commit(op(made.content, empty, ids), after);
-    }
+    return empty !== undefined && session.commit(op(made.content, empty, ids), after);
   };
 
   const afterInsert = (result: {
@@ -460,7 +489,7 @@ export function commandContext(deps: CommandDeps): CommandContext {
       if (isConverted) {
         session.notify('notice.convertedIfToCase');
       }
-      return;
+      return isConverted;
     }
     const result = filled(insertBranch(content(), { branch, side, ids }));
     const isApplied = session.commit(result, (ok) => {
@@ -472,6 +501,29 @@ export function commandContext(deps: CommandDeps): CommandContext {
     });
     if (isApplied && place?.isDefault === true && side === 'after') {
       session.notify('notice.defaultStaysLast');
+    }
+    return isApplied;
+  };
+
+  const putAt: CommandContext['putAt'] = (spot, side, op, after, afterInBranch) => {
+    switch (spot.kind) {
+      case 'place':
+        return session.commit(op(content(), spot.place, session.ids()), after);
+      case 'newBranch':
+        // What is put takes the place of the new branch's empty block.
+        return runInsertBranch(
+          spot.branch,
+          side,
+          (made, branch, ids) =>
+            op(made, { to: emptyOfNewBranch(made, branch), side: 'after' }, ids),
+          afterInBranch,
+        );
+      case 'defaultCell':
+        return intoMissingDefault(
+          spot.block,
+          (made, empty, ids) => op(made, { to: empty, side: 'after' }, ids),
+          after,
+        );
     }
   };
 
@@ -508,6 +560,7 @@ export function commandContext(deps: CommandDeps): CommandContext {
     afterInsert,
     insertWhen,
     runInsertBranch,
+    putAt,
     blocksOnly,
     pasting: { pending: Promise.resolve() },
   };

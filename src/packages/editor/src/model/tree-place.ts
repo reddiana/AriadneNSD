@@ -74,6 +74,28 @@ export function placeAtEnd(tree: ContainerTree, diagram: Id): Insertion | null {
     : { to: last.id, side: 'after', inside: null, besideEmpty: false };
 }
 
+/**
+ * The inside end of a fold region: after its last block, in the region but in no region inside it
+ * that ends there. Only a drop names this place (UX DF1). An empty last block stays (UX TG4).
+ */
+export function placeInsideEnd(tree: ContainerTree, fold: Id): Insertion | null {
+  const region = tree.nodes.get(fold);
+  const last = region === undefined ? undefined : ownerOf(region)?.seq?.blocks[region.hi];
+  return last === undefined
+    ? null
+    : { to: last.id, side: 'after', inside: fold, besideEmpty: true };
+}
+
+/**
+ * Where blocks can be put: a place, a new branch beside a branch label that takes them (UX BL2,
+ * BL3), or the default branch the empty default cell stands for, made first (UX CD1). Inserting,
+ * pasting and dropping all end in one of these (C2).
+ */
+export type PutSpot =
+  | { readonly kind: 'place'; readonly place: Insertion }
+  | { readonly kind: 'newBranch'; readonly branch: Id }
+  | { readonly kind: 'defaultCell'; readonly block: Id };
+
 /** Where inserting or pasting on a selection puts the blocks: one row of the table each. */
 export type Spot =
   | {
@@ -85,10 +107,7 @@ export type Spot =
        */
       readonly isBeside: boolean;
     }
-  /** A new branch beside the selected label takes the blocks (UX BL2, BL3). */
-  | { readonly kind: 'newBranch'; readonly branch: Id }
-  /** The default branch the empty default cell stands for is made, and takes them (UX CD1). */
-  | { readonly kind: 'defaultCell'; readonly block: Id }
+  | Exclude<PutSpot, { kind: 'place' }>
   /** There is no place: above a header, or nothing to put them next to. */
   | { readonly kind: 'nowhere'; readonly reason: 'aboveHead' | 'nothing' };
 
@@ -125,6 +144,58 @@ export function spotOf(
   }
 }
 
+/**
+ * The nearest drawn region holding the blocks `lo..hi` and more; `null`: the sequence itself. A
+ * region that is exactly those blocks goes with them, so it is not around them.
+ */
+function drawnAround(
+  regions: ReadonlyArray<ContainerNode>,
+  lo: number,
+  hi: number,
+): ContainerNode | null {
+  let around: ContainerNode | null = null;
+  for (const region of regions) {
+    const holds = region.lo <= lo && hi <= region.hi && !(region.lo === lo && region.hi === hi);
+    if (
+      holds &&
+      region.isShown &&
+      (around === null || region.hi - region.lo < around.hi - around.lo)
+    ) {
+      around = region;
+    }
+  }
+  return around;
+}
+
+/**
+ * Whether a place is where the target already is (interaction rules 7): right before or after its
+ * blocks, in the drawn container they are in. Moving them there changes nothing. A region that is
+ * not drawn is as if it were not there (T4), so only drawn ones tell places with the same block
+ * order apart: beside the last block of a drawn region is inside it, beside the region is not.
+ */
+export function isSamePlace(tree: ContainerTree, target: Target, place: Place): boolean {
+  const a = tree.nodes.get(target.kind === 'fold' ? target.fold : target.first);
+  const b = tree.nodes.get(target.kind === 'fold' ? target.fold : target.last);
+  const to = tree.nodes.get(place.to);
+  const owner = a === undefined ? null : ownerOf(a);
+  if (a === undefined || b === undefined || to === undefined || owner === null) {
+    return false;
+  }
+  if (ownerOf(to) !== owner) {
+    return false;
+  }
+  const lo = Math.min(a.lo, b.lo);
+  const hi = Math.max(a.hi, b.hi);
+  const isBeside = place.side === 'before' ? to.lo === hi + 1 : to.lo === lo - 1;
+  if (!isBeside) {
+    return false;
+  }
+  const inside = place.inside === null ? undefined : tree.nodes.get(place.inside);
+  const drawn = inside === undefined || inside.isShown ? inside : shownParent(inside);
+  const container = drawn?.kind === 'fold' ? drawn : null;
+  return container === drawnAround(regionsOn(owner), lo, hi);
+}
+
 /** One step of the move command: where the target goes, or why it cannot move. */
 export type MoveStep =
   { readonly place: Place } | { readonly reason: 'atTop' | 'atBottom' | 'notFound' };
@@ -151,19 +222,7 @@ export function moveStep(tree: ContainerTree, target: Target, direction: 'up' | 
   const hi = Math.max(a.hi, b.hi);
   const down = direction === 'down';
   const regions = regionsOn(owner);
-
-  // The nearest drawn region holding the moved blocks and more; `null`: the sequence itself.
-  let around: ContainerNode | null = null;
-  for (const region of regions) {
-    const holds = region.lo <= lo && hi <= region.hi && !(region.lo === lo && region.hi === hi);
-    if (
-      holds &&
-      region.isShown &&
-      (around === null || region.hi - region.lo < around.hi - around.lo)
-    ) {
-      around = region;
-    }
-  }
+  const around = drawnAround(regions, lo, hi);
   const start = around?.lo ?? 0;
   const end = around?.hi ?? blocks.length - 1;
   const idAt = (index: number): Id => blocks[index]?.id ?? '';

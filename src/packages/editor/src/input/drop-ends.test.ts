@@ -22,6 +22,7 @@ import { containerTreeOf } from '../model/container-tree';
 import { indexDoc } from '../model/doc-index';
 import type { DragSource } from './drop';
 import { betweenBand, bodyEndBand, findDrop, foldOutsideGap } from './drop';
+import { insertDrop, placeAt, putDrop } from './drop-test-support';
 
 const loop = (id: string, kind: 'doWhile' | 'for', blocks: ReadonlyArray<Block>): Block => ({
   id,
@@ -96,28 +97,18 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
       for (const x of [body.x, body.x + 3, body.x + body.width / 2, body.x + body.width]) {
         for (const y of [bottom + 1, bottom + bodyEndBand]) {
           const asNew = drop({ x, y }, newIf);
-          expect(asNew?.action).toEqual({
-            kind: 'insert',
-            to: 'x',
-            side: 'after',
-            blockKind: 'if',
-            inside: null,
-          });
+          expect(asNew?.action).toEqual(insertDrop('if', placeAt('x', 'after')));
           expect(asNew?.mark).toEqual(line);
           expect(asNew?.wraps).toBeNull();
         }
       }
-      const moved = drop(
-        { x: body.x + body.width / 2, y: bottom + 6 },
-        { kind: 'blocks', target: { kind: 'blocks', first: 'p0', last: 'p0' }, blocks: ['p0'] },
-      );
-      expect(moved?.action).toEqual({
-        kind: 'move',
+      const dragged: DragSource = {
+        kind: 'blocks',
         target: { kind: 'blocks', first: 'p0', last: 'p0' },
-        to: 'x',
-        side: 'after',
-        inside: null,
-      });
+        blocks: ['p0'],
+      };
+      const moved = drop({ x: body.x + body.width / 2, y: bottom + 6 }, dragged);
+      expect(moved?.action).toEqual(putDrop(dragged, placeAt('x', 'after')));
     },
   );
 
@@ -129,13 +120,7 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
       const line = { kind: 'line', x: body.x, y: body.y, width: body.width };
       for (const y of [box.y + box.height - betweenBand, box.y + box.height - 1]) {
         const asNew = drop({ x: box.x + box.width / 2, y }, newProcess);
-        expect(asNew?.action).toEqual({
-          kind: 'insert',
-          to: 'x',
-          side: 'before',
-          blockKind: 'process',
-          inside: null,
-        });
+        expect(asNew?.action).toEqual(insertDrop('process', placeAt('x', 'before')));
         expect(asNew?.mark).toEqual(line);
       }
       // The rest of the header still takes nothing.
@@ -151,12 +136,9 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
     expect(drop({ x: body.x - 1, y: bottom + 6 }, newProcess)).toBeNull();
     expect(drop({ x: body.x + body.width + 1, y: bottom + 6 }, newProcess)).toBeNull();
     // On the diagram's bottom line itself the last block's own band answers, as before.
-    expect(drop({ x: body.x + 10, y: bottom }, newProcess)?.action).toEqual({
-      kind: 'insert',
-      to: 'p1',
-      side: 'after',
-      blockKind: 'process',
-    });
+    expect(drop({ x: body.x + 10, y: bottom }, newProcess)?.action).toEqual(
+      insertDrop('process', placeAt('p1', 'after')),
+    );
   });
 
   it('T-1505: dragged blocks already at that end are not dropped there; others move', () => {
@@ -170,13 +152,9 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
     const atStart = { x: body.x + 10, y: (head?.y ?? 0) + (head?.height ?? 0) - 2 };
     expect(drop(atEnd, dragging('p1', 'p1'))).toBeNull();
     expect(drop(atStart, dragging('p0', 'p1'))).toBeNull();
-    expect(drop(atStart, dragging('p1', 'p1'))?.action).toEqual({
-      kind: 'move',
-      target: { kind: 'blocks', first: 'p1', last: 'p1' },
-      to: 'p0',
-      side: 'before',
-      inside: null,
-    });
+    expect(drop(atStart, dragging('p1', 'p1'))?.action).toEqual(
+      putDrop(dragging('p1', 'p1'), placeAt('p0', 'before')),
+    );
   });
 
   it('T-1506: a diagram without a header has only the end band; an empty body takes the drop in its empty block', () => {
@@ -185,9 +163,9 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
     );
     const { body, bottom, drop } = placesOf(plain);
     expect(drop({ x: body.x + 10, y: bottom + 6 }, newIf)?.action).toMatchObject({
-      kind: 'insert',
-      to: 'p1',
-      side: 'after',
+      kind: 'put',
+      source: { kind: 'new' },
+      spot: { kind: 'place', place: { to: 'p1', side: 'after' } },
     });
     expect(drop({ x: body.x + 10, y: body.y - 2 }, newIf)).toBeNull();
 
@@ -195,7 +173,7 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
     const boxOfEmpty = blank.result.boxes.get('e1');
     for (const y of [blank.body.y - 2, blank.bottom + 6]) {
       const made = blank.drop({ x: blank.body.x + 10, y }, newIf);
-      expect(made?.action).toEqual({ kind: 'insert', to: 'e1', side: 'after', blockKind: 'if' });
+      expect(made?.action).toEqual(insertDrop('if', placeAt('e1', 'after')));
       expect(made?.mark).toEqual({ kind: 'outline', box: boxOfEmpty });
     }
   });
@@ -215,8 +193,12 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
         { x: body.x + 10, y: (head?.y ?? 0) + (head?.height ?? 0) - 2 },
         newProcess,
       );
-      expect(atEnd?.action).toMatchObject({ to: 'p2', side: 'after', inside: null });
-      expect(atStart?.action).toMatchObject({ to: 'p0', side: 'before', inside: null });
+      expect(atEnd?.action).toMatchObject({
+        spot: { place: { to: 'p2', side: 'after', inside: null } },
+      });
+      expect(atStart?.action).toMatchObject({
+        spot: { place: { to: 'p0', side: 'before', inside: null } },
+      });
       const engine = testEngine(content);
       if (atEnd !== null && atStart !== null) {
         runDrop(engine.session, atEnd.action);
@@ -257,7 +239,7 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
       const last = index.seqs.get(diagram.id)?.seq.blocks.at(-1)?.id;
       expect(
         findDrop(result, index, point, newProcess, null, containerTreeOf(docWith(many)))?.action,
-      ).toMatchObject({ to: last });
+      ).toMatchObject({ spot: { place: { to: last } } });
     }
   });
 
@@ -265,13 +247,9 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
     const doc = docWith(headed([proc('p0'), call('c1', 'd2')]), { opened: [['c1']] });
     const { body, bottom, result, drop } = placesOf(doc);
     expect(result.boxes.get('c1/m1')).toBeDefined();
-    expect(drop({ x: body.x + body.width / 2, y: bottom + 6 }, newProcess)?.action).toEqual({
-      kind: 'insert',
-      to: 'c1',
-      side: 'after',
-      blockKind: 'process',
-      inside: null,
-    });
+    expect(drop({ x: body.x + body.width / 2, y: bottom + 6 }, newProcess)?.action).toEqual(
+      insertDrop('process', placeAt('c1', 'after')),
+    );
   });
 });
 
@@ -304,7 +282,7 @@ describe('dropping on an opened call block (interaction rules 7, M87 F3)', () =>
     const x = band.x + band.width / 2;
     for (const blockKind of ['process', 'if'] as const) {
       const got = drop({ x, y: band.y + band.height / 2 }, { kind: 'new', blockKind });
-      expect(got?.action).toEqual({ kind: 'insert', to: 'c1', side: 'before', blockKind });
+      expect(got?.action).toEqual(insertDrop(blockKind, placeAt('c1', 'before')));
       expect(got?.mark).toEqual({
         kind: 'line',
         x: box.x,
@@ -315,7 +293,11 @@ describe('dropping on an opened call block (interaction rules 7, M87 F3)', () =>
     }
     const engine = testEngine(doc.content);
     const made = drop({ x, y: band.y + 2 }, dragging('pz'));
-    expect(made?.action).toMatchObject({ kind: 'move', to: 'c1', side: 'before' });
+    expect(made?.action).toMatchObject({
+      kind: 'put',
+      source: { kind: 'blocks' },
+      spot: { kind: 'place', place: { to: 'c1', side: 'before' } },
+    });
     if (made !== null) {
       expect(runDrop(engine.session, made.action)).toBe(true);
     }
@@ -328,12 +310,7 @@ describe('dropping on an opened call block (interaction rules 7, M87 F3)', () =>
     const { box, shown, drop } = callPlaces();
     const x = box.x + box.width / 2;
     const after = drop({ x, y: box.y + box.height - 2 }, newProcess);
-    expect(after?.action).toEqual({
-      kind: 'insert',
-      to: 'c1',
-      side: 'after',
-      blockKind: 'process',
-    });
+    expect(after?.action).toEqual(insertDrop('process', placeAt('c1', 'after')));
     expect(after?.mark).toEqual({
       kind: 'line',
       x: box.x,
@@ -354,9 +331,9 @@ describe('dropping on an opened call block (interaction rules 7, M87 F3)', () =>
     expect(drop({ x, y: band.y + band.height / 2 }, dragging('c1'))).toBeNull();
     expect(drop({ x, y: box.y + box.height - 2 }, dragging('c1'))).toBeNull();
     expect(drop({ x, y: box.y + box.height - 2 }, dragging('p0'))?.action).toMatchObject({
-      kind: 'move',
-      to: 'c1',
-      side: 'after',
+      kind: 'put',
+      source: { kind: 'blocks' },
+      spot: { kind: 'place', place: { to: 'c1', side: 'after' } },
     });
   });
 });

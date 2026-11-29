@@ -33,14 +33,12 @@ import {
   afterBranchDelete,
   afterHead,
   currentDiagram,
-  emptyOfNewBranch,
   selectionAfterDelete,
   selectTouched,
 } from './command-helpers';
 
 export function clipboardCommands(ctx: CommandContext) {
-  const { deps, session, index, content, intoMissingDefault, blocksOnly, pasting } = ctx;
-  const { runInsertBranch } = ctx;
+  const { deps, session, index, content, putAt, blocksOnly, pasting } = ctx;
 
   // Clipboard and delete.
   /** How copied blocks are drawn as text: as in the diagram. */
@@ -234,34 +232,14 @@ export function clipboardCommands(ctx: CommandContext) {
     // do (UX PS1).
     const current = selection === null ? currentDiagram(index(), state) : null;
     const spot = spotOf(session.tree(), selection, side, current);
-    switch (spot.kind) {
-      case 'newBranch':
-        // A new branch beside the label takes the blocks (UX BL2).
-        runInsertBranch(spot.branch, side, (made, branch, ids) =>
-          paste(made, {
-            to: emptyOfNewBranch(made, branch),
-            side: 'after',
-            clip,
-            names,
-            ids,
-          }),
-        );
-        return;
-      case 'defaultCell':
-        intoMissingDefault(
-          spot.block,
-          (made, empty, ids) => paste(made, { to: empty, side, clip, names, ids }),
-          after,
-        );
-        return;
-      case 'nowhere':
-        if (spot.reason === 'aboveHead') {
-          session.notify('reason.cannotPasteOnHead', 'warn');
-        }
-        return;
-      case 'place':
-        session.commit(paste(content(), { ...spot.place, clip, names, ids: session.ids() }), after);
+    if (spot.kind === 'nowhere') {
+      if (spot.reason === 'aboveHead') {
+        session.notify('reason.cannotPasteOnHead', 'warn');
+      }
+      return;
     }
+    // Beside a branch label a new branch takes the blocks, and its label opens (UX BL2).
+    putAt(spot, side, (made, place, ids) => paste(made, { ...place, clip, names, ids }), after);
   };
 
   const runPaste = async (side: Side): Promise<void> => {

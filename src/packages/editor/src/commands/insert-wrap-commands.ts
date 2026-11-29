@@ -19,18 +19,10 @@ import {
   wrap,
 } from '@ariadne-nsd/core';
 import type { CommandContext } from './command-helpers';
-import {
-  blockKinds,
-  wrapKinds,
-  kindNames,
-  selectTouched,
-  currentDiagram,
-  emptyOfNewBranch,
-} from './command-helpers';
+import { blockKinds, wrapKinds, kindNames, selectTouched, currentDiagram } from './command-helpers';
 
 export function insertWrapCommands(ctx: CommandContext) {
-  const { session, index, content, intoMissingDefault, afterInsert, insertWhen, runInsertBranch } =
-    ctx;
+  const { session, index, content, afterInsert, insertWhen, putAt } = ctx;
 
   // Insert, wrap.
 
@@ -38,43 +30,25 @@ export function insertWrapCommands(ctx: CommandContext) {
     const state = session.state;
     const current = state.selection === null ? currentDiagram(index(), state) : null;
     const spot = spotOf(session.tree(), state.selection, side, current);
-    switch (spot.kind) {
-      case 'newBranch':
-        // A process block is the empty block of the new branch. Any other block takes that
-        // block's place (UX BL3).
-        runInsertBranch(
-          spot.branch,
-          side,
-          kind === 'process'
-            ? undefined
-            : (made, branch, ids) =>
-                insertBlock(made, {
-                  to: emptyOfNewBranch(made, branch),
-                  side: 'after',
-                  kind,
-                  ids,
-                }),
-        );
-        return;
-      case 'defaultCell':
-        intoMissingDefault(
-          spot.block,
-          (made, empty, ids) => insertBlock(made, { to: empty, side, kind, ids }),
-          afterInsert,
-        );
-        return;
-      case 'nowhere':
-        session.notify('reason.nothingSelected', 'warn');
-        return;
-      case 'place': {
-        // o / O put a new block even next to an empty one (UX KP2); a control block fills it.
-        const besideEmpty = spot.place.besideEmpty || (spot.isBeside && kind === 'process');
-        session.commit(
-          insertBlock(content(), { ...spot.place, besideEmpty, kind, ids: session.ids() }),
-          afterInsert,
-        );
-      }
+    if (spot.kind === 'nowhere') {
+      session.notify('reason.nothingSelected', 'warn');
+      return;
     }
+    // o / O put a new block even next to an empty one (UX KP2); a control block fills it. In a
+    // new branch or default branch a process block is the empty block made with it (UX BL3).
+    const staysBeside = spot.kind === 'place' && spot.isBeside && kind === 'process';
+    putAt(
+      spot,
+      side,
+      (made, place, ids) =>
+        insertBlock(made, {
+          ...place,
+          besideEmpty: place.besideEmpty === true || staysBeside,
+          kind,
+          ids,
+        }),
+      afterInsert,
+    );
   };
 
   const insertSpecs = blockKinds.flatMap((kind, order) => [
