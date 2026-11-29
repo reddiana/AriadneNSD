@@ -692,23 +692,23 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/commands/delete-selection.test.ts`
 
-What is selected after a delete or a cut (interaction rules C3) when what comes next is not drawn. Vitest · 테스트 13개. 파일 전체가 확인하는 것: [[defects#BUG-21|BUG-21]], [[defects#BUG-22|BUG-22]].
+삭제나 잘라내기 뒤에 다음 것이 그려져 있지 않을 때의 선택(조작 규칙 C3). Vitest · 테스트 13개. 파일 전체가 확인하는 것: [[defects#BUG-21|BUG-21]], [[defects#BUG-22|BUG-22]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2426 | a delete before a folded region selects the region | [[defects#BUG-21\|BUG-21]] |
-| T-2427 | a cut before a folded region selects the region | [[defects#BUG-21\|BUG-21]] |
-| T-2428 | the last block after a folded region selects the region | [[defects#BUG-21\|BUG-21]] |
-| T-2429 | of nested folded regions the outermost is selected | [[defects#BUG-21\|BUG-21]] |
-| T-2430 | a region left drawn open still selects the block in it | [[defects#BUG-21\|BUG-21]] |
-| T-2431 | unwrapping with nothing coming out selects the region next to it | [[defects#BUG-21\|BUG-21]] |
-| T-2432 | deleting a side diagram selects the region that starts the next one | [[defects#BUG-21\|BUG-21]] |
-| T-2433 | a delete removes the blank diagram instead of failing | [[defects#BUG-22\|BUG-22]] |
-| T-2434 | a cut removes the blank diagram instead of failing | [[defects#BUG-22\|BUG-22]] |
-| T-2435 | the header of the diagram beside it is selected | [[defects#BUG-22\|BUG-22]] |
-| T-2436 | without a header its first block is selected, the one before at the end | [[defects#BUG-22\|BUG-22]] |
-| T-2437 | unwrapping with nothing coming out removes the diagram too | [[defects#BUG-22\|BUG-22]] |
-| T-2438 | when the diagram goes, the one beside it is selected | [[defects#BUG-22\|BUG-22]] |
+| T-2426 | 접기 영역 앞의 블록을 삭제하면 그 영역이 선택된다 | [[defects#BUG-21\|BUG-21]] |
+| T-2427 | 접기 영역 앞의 블록을 잘라내면 그 영역이 선택된다 | [[defects#BUG-21\|BUG-21]] |
+| T-2428 | 접기 영역 뒤의 마지막 블록을 지우면 그 영역이 선택된다 | [[defects#BUG-21\|BUG-21]] |
+| T-2429 | 접기 영역이 중첩되면 가장 바깥 영역이 선택된다 | [[defects#BUG-21\|BUG-21]] |
+| T-2430 | 펴서 그려 둔 영역에서도 그 안의 블록이 선택된다 | [[defects#BUG-21\|BUG-21]] |
+| T-2431 | 풀어도 나오는 것이 없으면 옆의 영역이 선택된다 | [[defects#BUG-21\|BUG-21]] |
+| T-2432 | 옆 다이어그램을 삭제하면 다음 다이어그램을 시작하는 영역이 선택된다 | [[defects#BUG-21\|BUG-21]] |
+| T-2433 | 삭제하면 빈 다이어그램은 실패하지 않고 삭제된다 | [[defects#BUG-22\|BUG-22]] |
+| T-2434 | 잘라내면 빈 다이어그램은 실패하지 않고 삭제된다 | [[defects#BUG-22\|BUG-22]] |
+| T-2435 | 옆 다이어그램의 헤더가 선택된다 | [[defects#BUG-22\|BUG-22]] |
+| T-2436 | 헤더가 없으면 첫 블록이, 끝에서는 그 앞의 블록이 선택된다 | [[defects#BUG-22\|BUG-22]] |
+| T-2437 | 풀어도 나오는 것이 없으면 다이어그램도 삭제된다 | [[defects#BUG-22\|BUG-22]] |
+| T-2438 | 다이어그램이 없어지면 옆의 다이어그램이 선택된다 | [[defects#BUG-22\|BUG-22]] |
 
 ^t-packages-editor-src-commands-delete-selection-test-ts
 
