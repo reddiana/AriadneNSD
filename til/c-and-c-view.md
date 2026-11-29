@@ -46,4 +46,4 @@ C&C(Component & Connector) 뷰는 **프로그램이 돌고 있을 때** 무엇�
 
 ## 그림을 그리는 도구
 
-Mermaid는 글이라 diff가 되지만 포트와 커넥터의 모양을 다 그릴 수 없다. 그래서 C&C 뷰는 draw.io로 그렸다. draw.io가 내보내는 SVG에는 draw.io 원본이 들어 있어, 파일 하나가 그림이면서 원본이다. 고치는 법은 [[how-we-work#3. 문서]]에 있다.
+Mermaid는 글이라 diff가 되지만 포트와 커넥터의 모양을 다 그릴 수 없다. 그래서 C&C 뷰는 draw.io로 그렸다. draw.io가 내보내는 SVG에는 draw.io 원본이 들어 있어, 파일 하나가 그림이면서 원본이다. 고치는 법은 [[atelier/README#3. 문서|3. 문서]]에 있다.

@@ -1,6 +1,6 @@
 # Claude skill `ariadne-nsd`
 
-Claude(claude.ai, Claude Code)가 NS 차트를 그리고 읽고 고치게 하는 스킬입니다. 무엇을 하고 어떻게 만들었는지는 설계 문서 [Claude skill](../../../docs/04-design/07-claude-skill.md)에, 그렇게 정한 이유는 [ADR-0050](../../../atelier/adr/0050-claude-skill-bundle-and-distribution.md)에 있습니다. 명령은 모두 `src/`에서 실행합니다.
+Claude(claude.ai, Claude Code)가 NS 차트를 그리고 읽고 고치게 하는 스킬입니다. 무엇을 하고 어떻게 만들었는지는 설계 문서 [Claude skill](../../../docs/04-design/07-claude-skill.md)에, 그렇게 정한 이유는 [ADR-0050](0050-claude-skill-bundle-and-distribution.md)에 있습니다. 명령은 모두 `src/`에서 실행합니다.
 
 ## 폴더
 

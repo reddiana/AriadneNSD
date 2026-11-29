@@ -13,7 +13,7 @@ NS 차트(Nassi-Shneiderman Diagram)를 그리는 프로그램입니다. 웹(정
 
 ## 문서 지도
 
-폴더마다 읽는 순서대로 번호를 붙였습니다. 요구사항이 UX 설계와 아키텍처의 입력이고, 이 둘이 상세 설계의 입력입니다. 파일 형식 명세는 상세 설계에서 나옵니다. 지도의 모양은 시안 M31에서 선택했습니다(→ [[sketchbook]]).
+폴더마다 읽는 순서대로 번호를 붙였습니다. 요구사항이 UX 설계와 아키텍처의 입력이고, 이 둘이 상세 설계의 입력입니다. 파일 형식 명세는 상세 설계에서 나옵니다. 지도의 모양은 시안 M31에서 선택했습니다(→ [[atelier/03-sketchbook/README]]).
 
 ```mermaid
 flowchart LR
@@ -87,4 +87,4 @@ flowchart LR
 > [!tip] 문서를 쓸 때의 원칙
 > - 요구사항에는 **무엇을**만 한두 줄로 쓰고, 세부 규칙은 UX 설계로, 근거는 ADR이나 DR로, 만드는 방법은 설계 문서로 링크합니다.
 > - 요구사항 항목은 ID(`R-EDIT-06` 등)로 가리킵니다. 예: [[01-requirements#^r-edit|R-EDIT-06]]
-> - **왜** 그렇게 정했는지는 결정 기록에 있습니다. 아키텍처 결정은 ADR(`atelier/adr/`), 그 밖의 결정은 DR(`atelier/decisions/`)이고, 목록은 [[atelier/adr/README|ADR 목록]]과 [[atelier/decisions/README|DR 목록]]에 있습니다.
+> - **왜** 그렇게 정했는지는 결정 기록에 있습니다. 아키텍처 결정은 ADR(`atelier/adr/`), 그 밖의 결정은 DR(`atelier/decisions/`)이고, 목록은 [[atelier/01-architecture-decision-record/README|ADR 목록]]과 [[atelier/02-decision-record/README|DR 목록]]에 있습니다.

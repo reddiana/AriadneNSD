@@ -257,7 +257,7 @@ Co-change-skip: C2 — 명세에 링크만 더함
 | C6 | `src/apps/web/scripts/check-size.mjs` | [[06-web]]<br>[[02-test-architecture]] | 번들 사이즈의 한도는 웹 설계 5장과 테스트 아키텍처 5장에도 기록되어 있다 |
 | C7 | `src/{eslint,prettier}.config.js`<br>`src/.prettierignore`<br>`src/.dependency-cruiser.cjs`<br>`src/tsconfig.base.json`<br>`.editorconfig` | [[07-coding-guide]] | 도구의 설정은 코딩 가이드 1장에 정의하고 설정 파일은 그 정의대로 만든다. 둘은 한 커밋으로 바꾼다 |
 | C8 | `src/scripts/coverage.mjs`<br>`.github/workflows/ci.yml` | [[02-test-architecture]] | CI가 무엇을 언제 실행하는지와 커버리지의 하한은 테스트 아키텍처 5장에 있다 |
-| C9 | `CLAUDE.md` | [[how-we-work]] | CLAUDE.md의 일하는 규칙은 방문자에게 보이는 how-we-work가 원본이다. 규칙을 바꾸면 거기도 맞춘다 |
+| C9 | `CLAUDE.md` | [[atelier/README\|아뜰리에]] | CLAUDE.md의 일하는 규칙은 방문자에게 보이는 아뜰리에의 README가 원본이다. 규칙을 바꾸면 거기도 맞춘다 |
 | C10 | `src/apps/web/src/shell/messages*.ts`<br>`src/packages/editor/src/{i18n,ui}/messages*.ts`<br>`src/packages/core/src/i18n/messages.ts` | [[02-interaction-rules]]<br>[[03-editor]]<br>[[06-web]]<br>`src/apps/manual/pages/**` | 설계 문서와 사용법이 화면의 문구를 그대로 인용한다. 언어마다의 키와 자리표시는 카탈로그 테스트가 검증하지만 인용은 사람이 검증한다 |
 
 <!-- co-change:end -->

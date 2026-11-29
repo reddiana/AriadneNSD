@@ -74,8 +74,8 @@
     {
       "id": "C9",
       "when": ["CLAUDE.md"],
-      "then": ["atelier/how-we-work.md"],
-      "why": "CLAUDE.md의 일하는 규칙은 방문자에게 보이는 how-we-work가 원본이다. 규칙을 바꾸면 거기도 맞춘다"
+      "then": ["atelier/README.md"],
+      "why": "CLAUDE.md의 일하는 규칙은 방문자에게 보이는 아뜰리에의 README가 원본이다. 규칙을 바꾸면 거기도 맞춘다"
     },
     {
       "id": "C10",
