@@ -17,6 +17,8 @@
 // - 왼쪽 위 사이트 이름(Quartz v4.5.2 PageTitle.tsx)이 사이트의 맨 위(`/`, 앱)로 가는 곳.
 //   문서 사이트의 첫 화면인 소개로 가게 한다(2026-11-03, 메인테이너: "Home으로 가게 해주세요").
 //   영어 소개(`/about`)에서는 `/about`, 그 밖(한국어 문서, 한국어 소개)에서는 한국어 소개(`/about/ko`)로(2026-11-27)
+// - 문서 위 breadcrumb의 Home(Quartz v4.5.2 Breadcrumbs.tsx)도 같은 까닭으로 앱(`/`)으로 갔다.
+//   한국어 소개(`/about/ko`)로 가게 한다. 소개 페이지에는 breadcrumb이 없다(2026-11-29, 메인테이너)
 // - 폴더 페이지(Quartz v4.5.2 folderPage.tsx)를 `about` 폴더에는 만들지 않는다. 한국어 소개(about/ko.md) 때문에
 //   생긴 폴더라서, 만들면 `/about/`에 "폴더: about" 목록이 생긴다(2026-11-27)
 // - 왼쪽 목록(Quartz v4.5.2 explorer.inline.ts)의 맨 위에 앱(`/`)으로 가는 "앱 열기"와
@@ -62,6 +64,14 @@ const patches = [
     file: "quartz/components/PageTitle.tsx",
     from: "<a href={baseDir}>{title}</a>",
     to: '<a href={baseDir + (fileData.slug === "about" ? "/about" : "/about/ko")}>{title}</a>',
+  },
+  {
+    file: "quartz/components/Breadcrumbs.tsx",
+    from: "        crumb.displayName = options.rootName\n",
+    to:
+      "        crumb.displayName = options.rootName\n" +
+      "        // AriadneNSD: the site root (/) is the app, so Home goes to the Korean about page\n" +
+      '        crumb.path = resolveRelative(fileData.slug!, "about/ko" as SimpleSlug)\n',
   },
   {
     file: "quartz/plugins/emitters/folderPage.tsx",
