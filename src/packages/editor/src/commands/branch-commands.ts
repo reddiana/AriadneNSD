@@ -38,7 +38,7 @@ export function branchCommands(ctx: CommandContext) {
       }
       session.commit(
         deleteBranch(content(), { branch: place.branch.id }),
-        afterDelete(index(), { kind: 'branch', place }),
+        afterDelete(index(), state.doc.view, { kind: 'branch', place }),
       );
     },
     menu: { menu: 'diagram', group: 3, order: 3 },

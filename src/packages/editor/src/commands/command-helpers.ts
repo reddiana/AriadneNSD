@@ -4,7 +4,8 @@ import type { PastedDocumentPort, PickerItem, WriteResult } from '../contracts';
 import type { EditorMessage } from '../i18n/messages';
 import type { BranchPlace, DocIndex } from '../model/doc-index';
 import { branchesOf, indexDoc, isBranching, placeOf, seqOfBlock } from '../model/doc-index';
-import type { ContainerTree } from '../model/container-tree';
+import type { ContainerNode, ContainerTree } from '../model/container-tree';
+import { containerTreeOf } from '../model/container-tree';
 import type { PutSpot } from '../model/tree-place';
 import { spotOf } from '../model/tree-place';
 import { branchOf, chainOf } from '../model/tree-targets';
@@ -13,7 +14,13 @@ import type { After, ClipboardPort, EditorSession } from '../session/session';
 import { created } from '../session/session';
 import type { EditorState } from '../state/editor-state';
 import type { Selection } from '../state/selection';
-import { diagramOf, selectBlock, selectRange, selectedBlocks } from '../state/selection';
+import {
+  diagramOf,
+  selectBlock,
+  selectFold,
+  selectRange,
+  selectedBlocks,
+} from '../state/selection';
 import type { Applies } from './spec';
 import type {
   Content,
@@ -25,6 +32,7 @@ import type {
   Place,
   Result,
   Side,
+  View,
 } from '@ariadne-nsd/core';
 import { addDefaultBranch, andThen, convertIfToCase, insertBranch } from '@ariadne-nsd/core';
 
@@ -126,24 +134,74 @@ export type Deleted =
   | { readonly kind: 'diagram'; readonly diagram: Id };
 
 /**
- * What is selected after a delete (interaction rules C3): the next thing at the same level, the
- * one before it, then what held them. Worked out on the document as it is before the command.
+ * What selecting a block of a content selects as drawn: the block, or the outermost folded region
+ * it is hidden in (interaction rules T2).
  */
-export function afterDelete(index: DocIndex, deleted: Deleted): (ok: OkResult) => After {
+function selectDrawn(content: Content, view: View, id: Id): Selection {
+  let region: ContainerNode | null = null;
+  let node = containerTreeOf({ content, view }).nodes.get(id)?.parent ?? null;
+  while (node !== null) {
+    if (node.kind === 'fold' && node.isFolded) {
+      region = node;
+    }
+    node = node.parent;
+  }
+  return region === null ? selectBlock(indexDoc(content), id) : selectFold(region.ref, region.path);
+}
+
+/** The side diagram after one in drawn order, or the one before it. */
+function diagramBeside(index: DocIndex, diagram: Id): Id | null {
+  const order = drawnDiagrams(index);
+  const at = order.indexOf(diagram);
+  return order[at + 1] ?? order[at - 1] ?? null;
+}
+
+/** The start of a diagram: its header, or its first block when it has none. */
+function selectStart(content: Content, view: View, diagram: Id | null): Selection | null {
+  const there = content.diagrams.find((d) => d.id === diagram);
+  if (there === undefined) {
+    return null;
+  }
+  if (there.head !== null) {
+    return { kind: 'head', diagram: there.id };
+  }
+  const first = there.body.blocks[0];
+  return first === undefined ? null : selectDrawn(content, view, first.id);
+}
+
+/**
+ * What is selected after a delete (interaction rules C3): the next thing at the same level, the
+ * one before it, then what held them; what is folded away is selected as what is drawn in its
+ * place. When the diagram goes with the blocks, the start of the one beside it. Worked out on
+ * the document as it is before the command; `view` says what is folded.
+ */
+export function afterDelete(
+  index: DocIndex,
+  view: View,
+  deleted: Deleted,
+): (ok: OkResult) => After {
   switch (deleted.kind) {
     case 'blocks': {
       // The block after the range, the one before it, or what holds them.
       const [first] = deleted.ids;
       const last = deleted.ids.at(-1);
-      let next: Id | null = null;
-      if (first !== undefined && last !== undefined) {
-        const seq = seqOfBlock(index, first);
-        const found =
-          seq.seq.blocks[placeOf(index, last).index + 1] ??
-          seq.seq.blocks[placeOf(index, first).index - 1];
-        next = found?.id ?? seq.holder;
+      if (first === undefined || last === undefined) {
+        return () => ({});
       }
-      return (ok) => (next === null ? {} : { selection: selectBlock(indexDoc(ok.content), next) });
+      const seq = seqOfBlock(index, first);
+      const found =
+        seq.seq.blocks[placeOf(index, last).index + 1] ??
+        seq.seq.blocks[placeOf(index, first).index - 1];
+      const next = found?.id ?? seq.holder;
+      const { diagram } = placeOf(index, first);
+      const beside = diagramBeside(index, diagram);
+      return (ok) => {
+        // A diagram left with neither a header nor content is gone (invariant 7).
+        if (!ok.content.diagrams.some((d) => d.id === diagram)) {
+          return { selection: selectStart(ok.content, view, beside) };
+        }
+        return next === null ? {} : { selection: selectDrawn(ok.content, view, next) };
+      };
     }
     case 'branch': {
       const { place } = deleted;
@@ -159,24 +217,8 @@ export function afterDelete(index: DocIndex, deleted: Deleted): (ok: OkResult) =
       };
     }
     case 'diagram': {
-      // The side diagram after it in drawn order, or the one before it: its header, or its
-      // first block when it has none.
-      const order = drawnDiagrams(index);
-      const at = order.indexOf(deleted.diagram);
-      const next = order[at + 1] ?? order[at - 1] ?? null;
-      return (ok) => {
-        const there = next === null ? undefined : ok.content.diagrams.find((d) => d.id === next);
-        if (there === undefined) {
-          return { selection: null };
-        }
-        const first = there.body.blocks[0];
-        if (there.head !== null) {
-          return { selection: { kind: 'head', diagram: there.id } };
-        }
-        return {
-          selection: first === undefined ? null : selectBlock(indexDoc(ok.content), first.id),
-        };
-      };
+      const beside = diagramBeside(index, deleted.diagram);
+      return (ok) => ({ selection: selectStart(ok.content, view, beside) });
     }
   }
 }
