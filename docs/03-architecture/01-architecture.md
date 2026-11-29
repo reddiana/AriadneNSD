@@ -249,15 +249,15 @@ classDiagram
     class fonts["packages/fonts"]
     class core["packages/core"]
     class editor["packages/editor"]
-    class obsidian["apps/obsidian"]
-    class desktop["apps/desktop"]
+    class obsidian["apps/obsidian (계획)"]
+    class desktop["apps/desktop (계획)"]
     class web["apps/web"]
     class skill["skills/ariadne-nsd"]
     <<package>> fonts
     <<package>> core
     <<package>> editor
-    <<package · 계획>> obsidian
-    <<package · 계획>> desktop
+    <<package>> obsidian
+    <<package>> desktop
     <<package>> web
     <<package>> skill
     core ..> fonts : «use»
@@ -272,7 +272,7 @@ classDiagram
     skill ..> web : «use» 공유 링크 모듈만
 ```
 
-UML 패키지 다이어그램입니다. 점선 열린 화살표(`..>`)는 **의존**(«use»: 화살표 꼬리 쪽이 머리 쪽을 import한다)입니다. 아래의 `packages/*`는 라이브러리, 위의 `apps/*`는 그것을 가져다 쓰는 프로그램입니다. «계획»은 아직 없는 패키지입니다. `editor ..> fonts`는 저장할 때의 서브셋 · 글리프 외곽선과 화면 글꼴의 이름, `web ..> core`는 내보내기 · 인쇄(쪽 나누기 · PDF), 브라우저 문서, 셸의 문구 같은 셸의 일입니다. `apps/manual` · `apps/gallery`는 다른 패키지를 import하지 않아 그리지 않았습니다(4장).
+UML 패키지 다이어그램입니다. 점선 열린 화살표(`..>`)는 **의존**(«use»: 화살표 꼬리 쪽이 머리 쪽을 import한다)입니다. 아래의 `packages/*`는 라이브러리, 위의 `apps/*`는 그것을 가져다 쓰는 프로그램입니다. "(계획)"은 아직 없는 패키지입니다. `editor ..> fonts`는 저장할 때의 서브셋 · 글리프 외곽선과 화면 글꼴의 이름, `web ..> core`는 내보내기 · 인쇄(쪽 나누기 · PDF), 브라우저 문서, 셸의 문구 같은 셸의 일입니다. `apps/manual` · `apps/gallery`는 다른 패키지를 import하지 않아 그리지 않았습니다(4장).
 
 **`core` 안의 모듈.** 테스트를 뺀 소스의 import를 모듈(폴더) 단위로 모은 것입니다(2026-11-29).
 
@@ -497,46 +497,33 @@ UML 클래스 다이어그램입니다. 채운 마름모(`*--`)는 **합성**(�
 
 조작 규칙([[02-interaction-rules#공통 규칙]])의 개념 하나에 구성 요소 하나를 대응시킵니다. 규칙이 개념 하나로 정의된 곳은 그것을 구현하는 요소도 하나여야 규칙을 바꿀 때 수정하는 곳이 한 곳이 됩니다(→ [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)|QA-22]]). 조작 규칙의 표(요소와 컨테이너, 블록 종류, 텍스트 필드, 명령마다 받는 대상, 삽입 위치, 명령 × 대상 매트릭스)가 명세이고, 동작을 바꿀 때는 규칙의 표를 먼저 고친 뒤 코드를 표에 맞춥니다.
 
-아래 그림은 키 하나 · 메뉴 하나 · 드롭 하나가 어떤 구성 요소를 거쳐 문서를 바꾸는지와, 그 구성 요소마다 맡은 조작 규칙의 개념(굵은 글자)입니다.
+아래 그림은 키 하나 · 메뉴 하나 · 드롭 하나가 어떤 구성 요소를 거쳐 문서를 바꾸는지와, 그 구성 요소마다 맡은 조작 규칙의 개념입니다.
 
 ```mermaid
-flowchart LR
-    subgraph entry["입력 (진입점)"]
-        key["키보드<br/>키맵 → 명령 id"]
-        menu["메뉴 · 툴바 · 커맨드 팔레트"]
-        drop["드롭<br/>포인터의 구역 → 명령 하나"]
-        dbl["더블클릭 · 문서 설정 창"]
-    end
-    reg["명령 레지스트리<br/><b>원칙 ③ 명령은 하나</b><br/><b>C5 읽기 전용</b> · when"]
-    subgraph tgt["대상 해석 (editor/model · command-table)"]
-        tree["컨테이너 트리<br/><b>요소와 컨테이너 T1 ~ T4</b>"]
-        chain["선택의 사슬<br/><b>C1 대상 결정 · 표 1</b>"]
-        table["명령의 표<br/><b>명령마다 받는 대상 · 표 2</b>"]
-        place["위치 Place<br/><b>C2 삽입 위치</b>"]
-    end
-    cmd["core 편집 명령<br/><b>원칙 ① 유효한 구조만</b><br/>불변식 검사"]
-    kinds["블록 종류 기술자<br/>core model/block-kinds<br/><b>블록 종류의 표</b>"]
-    commit["세션 commit<br/><b>C3 명령 후 선택</b> · After<br/><b>C4 실행 취소 한 단계</b>"]
-    inline["인라인 에디터"]
-    fields["필드의 표<br/>editor session/fields<br/><b>텍스트 필드의 표</b>"]
-    render["렌더러<br/><b>원칙 ② 보이는 그대로 저장</b>"]
-    key & menu & drop --> reg
-    reg --> table
-    table --> chain
-    chain --> tree
-    table --> place
-    place --> tree
-    reg --> cmd
-    cmd --> kinds
-    cmd --> commit
-    commit -->|"만든 직후 · Editing.joins"| inline
-    dbl --> inline
-    inline --> fields
-    fields -->|"writeField"| cmd
-    commit --> render
+flowchart TB
+    IN["<b>입력</b><br/>키맵 — 키보드<br/>드롭의 구역 — 드롭도 명령 하나<br/>인라인 에디터"]
+    UI["<b>주변 UI (React)</b><br/>메뉴 · 툴바 · 커맨드 팔레트"]
+    REG["<b>명령 레지스트리</b><br/>원칙 ③ 명령은 하나<br/>C5 읽기 전용 · when"]
+    TGT["<b>대상 해석</b><br/>컨테이너 트리 — T1 ~ T4<br/>선택의 사슬 — C1 · 표 1<br/>명령의 표 — 표 2<br/>위치 Place — C2"]
+    SES["<b>세션</b><br/>commit — C3 · C4<br/>필드의 표 — 텍스트 필드"]
+    CORE["<b>편집 명령</b> (core)<br/>원칙 ① 유효한 구조만<br/>블록 종류 기술자 — 블록 종류의 표"]
+    REN["<b>렌더러</b><br/>원칙 ② 보이는 그대로 저장"]
+    IN -->|"C-02"| REG
+    UI -->|"C-03"| REG
+    REG -->|"C-28"| TGT
+    REG -->|"C-04"| SES
+    SES -->|"C-05"| CORE
+    SES -->|"C-09"| REN
+    SES -.->|"C-06 만든 직후 인라인 에디터 열기"| IN
 ```
 
-범례: 상자는 구성 요소, 굵은 글자는 그 구성 요소가 맡은 조작 규칙의 개념, 화살표는 호출(부르는 쪽 → 불리는 쪽)입니다. 명령은 레지스트리 안에서 명령의 표로 대상을, 위치 함수로 `Place`를 구한 뒤 `core`의 편집 명령을 부르고, 그 결과를 세션의 `commit`에 넘깁니다(→ 5.1). 키 글자와 툴바의 종류는 `editor`의 `block-kind-ui`가 블록 종류 기술자에서 만듭니다.
+범례: 상자 하나가 C&C 뷰(3.2)의 컴포넌트 하나이고, 굵은 글자는 컴포넌트의 이름, 그 아래는 컴포넌트 안의 모듈과 그것이 맡은 조작 규칙의 개념("모듈 — 개념")입니다. 실선 화살표는 호출, 점선은 알림, 선 위의 C-02 … 는 3.4의 커넥터입니다. 명령은 명령의 표로 대상을, 위치 함수로 `Place`를 구한 뒤 `core`의 편집 명령을 부르고, 그 결과를 세션의 `commit`에 넘깁니다(→ 5.1). 인라인 에디터에서 확정한 텍스트와 더블클릭 편집 · 문서 설정 창은 레지스트리를 거치지 않고 세션을 직접 부릅니다(3.2).
+
+C&C 뷰에 상자가 따로 없는 것이 셋입니다. C&C 뷰는 실행 중에 따로 동작하며 커넥터로 통신하는 단위만 그리기 때문입니다.
+
+- 필드의 표(`session/fields`)와 `commit`의 기본 규칙(`session/after`)은 세션 안의 모듈입니다. 세션의 상태(선택 · 인라인 에디터 · undo)를 다루고, 세션 밖과 따로 통신하지 않습니다.
+- 인라인 에디터(`dom/inline-editor`)는 입력 컴포넌트의 한 부분입니다(3.3).
+- 블록 종류 기술자(`core/model/block-kinds`)는 편집 명령 · 레이아웃 · 파일 형식이 함께 읽는 값의 표입니다. 키 글자와 툴바의 종류는 `editor`의 `block-kind-ui`가 이 표에서 만듭니다.
 
 | 조작 규칙의 개념 | 구성 요소 | 대응 |
 | --- | --- | --- |
@@ -727,9 +714,10 @@ sequenceDiagram
 화면 · 저장 파일 · 그림 SVG · PNG · PDF · 인쇄가 모두 세션이 보유한 렌더링 결과 하나에서 나옵니다. 그래서 어디로 내보내도 화면과 같은 그림입니다(→ [[0018-save-as-shown|ADR-0018]], [[0045-export-pipeline|ADR-0045]], [[01-requirements#^r-exp|R-EXP-01 ~ 03]]).
 
 ```mermaid
-flowchart LR
+flowchart TB
     doc["Doc<br/>내용 + 뷰 상태"]
     subgraph rd["렌더링 결과 (renderDoc, 세션이 보유)"]
+        direction LR
         lay["layout<br/>블록 id → 위치"]
         scene["buildScene<br/>씬: 사각형 · 선 · 텍스트"]
         svg["toSvg<br/>SVG 문자열"]
