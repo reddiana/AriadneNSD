@@ -349,55 +349,55 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 ### Mastodon (bildung.social, `#FediLZ`)
 
-글 두 개를 스레드로 잇는다. 첫 글은 그림 없이 짧게, 둘째 글(첫 글에 답글)에 그림 한 장. 서버의 글자 제한은 500자(링크는 길이와 상관없이 23자로 셈)이고, 첫 글 434자 · 둘째 글 420자(2026-11-29 셈). 자기소개는 성이 드러나는 직업 이름(Softwareentwickler · -in) 대신 동사로 씀(2026-11-29, 메인테이너가 고름).
+글 두 개를 스레드로 잇는다. 첫 글은 그림 없이 짧게, 둘째 글(첫 글에 답글)에 그림 한 장. 서버의 글자 제한은 500자(링크는 길이와 상관없이 23자로 셈)이고, 첫 글 454자 · 둘째 글 401자(문단 사이 빈 줄 포함, 2026-11-29 다시 셈). 자기소개는 성이 드러나는 직업 이름(Softwareentwickler · -in) 대신 동사로 씀(2026-11-29, 메인테이너가 고름).
 
 **가입 사유** (가입 양식의 사유 칸)
 
 | 적을 글 | 한국어 대역 |
 | --- | --- |
-| Ich entwickle Software in Korea und habe einen kostenlosen Struktogramm-Editor für den Informatikunterricht gebaut. Ich möchte mich mit Informatiklehrkräften austauschen und Rückmeldungen dazu sammeln. | 저는 한국에서 소프트웨어를 만들고, 정보 수업에 쓸 무료 Struktogramm 편집기를 만들었습니다. 정보 교사들과 이야기를 나누고 의견을 받고 싶습니다. |
+| Ich entwickle Software in Korea und habe einen kostenlosen, quelloffenen Struktogramm-Editor für den Informatikunterricht gebaut. Ich möchte mich mit Informatiklehrkräften austauschen und Rückmeldungen dazu sammeln. | 저는 한국에서 소프트웨어를 만들고, 정보 수업에 쓸 무료 오픈 소스 Struktogramm 편집기를 만들었습니다. 정보 교사들과 이야기를 나누고 의견을 받고 싶습니다. |
 
-**첫 글** (약 430자)
+**첫 글** (454자)
 
 | 올릴 글 | 한국어 대역 |
 | --- | --- |
-| Hallo #FediLZ, ich bin #neuhier. Ich entwickle Software in Korea und habe AriadneNSD gebaut: einen kostenlosen Struktogramm-Editor (DIN 66261) im Browser. Ohne Installation, ohne Anmeldung, und die Diagramme werden nicht hochgeladen. | 안녕하세요 #FediLZ, 처음 왔습니다(#neuhier). 저는 한국에서 소프트웨어를 만들고, AriadneNSD를 만들었습니다. 브라우저에서 쓰는 무료 Struktogramm 편집기(DIN 66261)입니다. 설치도 가입도 없고, 다이어그램은 업로드되지 않습니다. |
+| Hallo #FediLZ, ich bin #neuhier. Ich entwickle Software in Korea und habe AriadneNSD gebaut: einen kostenlosen Open-Source-Struktogramm-Editor für den Browser. Ohne Installation und Anmeldung – die Diagramme bleiben lokal und werden nicht hochgeladen. | 안녕하세요 #FediLZ, 처음 왔습니다(#neuhier). 저는 한국에서 소프트웨어를 만들고, AriadneNSD를 만들었습니다. 브라우저에서 쓰는 무료 오픈 소스 Struktogramm 편집기입니다. 설치도 가입도 없고, 다이어그램은 로컬에 남아 업로드되지 않습니다. |
 | https://ariadnensd.com/ | |
-| Die deutschen Texte hat eine KI übersetzt. Was klingt falsch oder ungewohnt? Und könntet ihr so etwas im Unterricht brauchen? | 독일어 문구는 AI가 옮겼습니다. 틀리거나 어색한 곳이 있나요? 그리고 수업에서 쓸 만할까요? |
+| Die deutschen Texte hat eine KI übersetzt. Was klingt falsch oder ungewohnt? Und könntet ihr so etwas im Unterricht gebrauchen? | 독일어 문구는 AI가 옮겼습니다. 틀리거나 어색한 곳이 있나요? 그리고 수업에 쓸모가 있을까요? |
 | #Informatik #Struktogramm #InformatikUnterricht | |
 
 **둘째 글** (답글, 그림 한 장)
 
 | 올릴 글 | 한국어 대역 |
 | --- | --- |
-| Was schon geht: Blöcke mit Tastatur oder Maus einfügen und umschließen, Export als PNG, SVG oder PDF (auch für Schwarzweißdruck) und ein Freigabelink, der das Diagramm im Ansichtsmodus zeigt. | 지금 되는 것: 키보드나 마우스로 블록을 넣고 감싸기, PNG · SVG · PDF로 내보내기(흑백 인쇄용도), 다이어그램을 보기 모드로 보여 주는 공유 링크. |
+| Was schon geht: Blöcke per Tastatur oder Maus einfügen und umschließen · Export als PNG, SVG oder PDF (auch für den Schwarzweißdruck) · Freigabelinks mit reinem Ansichtsmodus. | 지금 되는 것: 키보드나 마우스로 블록을 넣고 감싸기, PNG · SVG · PDF로 내보내기(흑백 인쇄용도), 보기 전용 모드의 공유 링크. |
 | Beispiele vom euklidischen Algorithmus bis Dijkstra: https://ariadnensd.com/gallery/de/ | 유클리드 호제법부터 다익스트라까지의 예제 |
-| Ein Claude-Skill zeichnet auf Wunsch aus Code ein Struktogramm. | Claude 스킬이 코드를 Struktogramm으로 그려 줍니다. |
+| Optional erzeugt ein Claude-Skill aus Code ein Struktogramm. | 선택 기능으로, Claude 스킬이 코드를 Struktogramm으로 그려 줍니다. |
 | Anleitung: https://ariadnensd.com/manual/de/ · Quelltext (Apache-2.0): https://github.com/reddiana/AriadneNSD | 사용법 · 소스 코드 |
 
 **그림:** 갤러리의 "Euklidischer Algorithmus"를 PNG로(독일어 그림 글자). **대체 텍스트:** `Struktogramm des euklidischen Algorithmus (ggT), gezeichnet mit AriadneNSD` (AriadneNSD로 그린 유클리드 호제법(최대공약수)의 Struktogramm). 그림을 고르면 그 그림대로 고친다.
 
 ### Bluesky (`#twlz`)
 
-(300자 안, 238자. Mastodon 첫 글을 줄임)
+(300자 안, 253자(`ariadnensd.com` 줄 포함). Mastodon 첫 글을 줄임)
 
 | 올릴 글 | 한국어 대역 |
 | --- | --- |
-| Ich habe einen kostenlosen Struktogramm-Editor (DIN 66261) für den Browser gebaut: ohne Installation, ohne Anmeldung, nichts wird hochgeladen. Die deutschen Texte hat eine KI übersetzt – was klingt falsch? #twlz #Informatik | 브라우저에서 쓰는 무료 Struktogramm 편집기(DIN 66261)를 만들었습니다. 설치 · 가입이 없고 아무것도 업로드되지 않습니다. 독일어 문구는 AI가 옮겼습니다. 어색한 곳이 있나요? |
+| Ich habe einen kostenlosen Open-Source-Struktogramm-Editor für den Browser gebaut: ohne Installation, ohne Anmeldung, Diagramme bleiben lokal. Die deutschen Texte hat eine KI übersetzt – was klingt falsch oder ungewohnt? #twlz #Informatik | 브라우저에서 쓰는 무료 오픈 소스 Struktogramm 편집기를 만들었습니다. 설치 · 가입이 없고 다이어그램은 로컬에 남습니다. 독일어 문구는 AI가 옮겼습니다. 틀리거나 어색한 곳이 있나요? |
 | ariadnensd.com | |
 
 ### 메일: 메일링 리스트 운영자 · GI 주별 모임 · ZUM
 
-(존칭 Sie. 받는 곳에 따라 첫 문장의 "Ihre Liste"를 "Ihren Newsletter" · "ZUM-Link"로 바꿈. 받는 곳은 [[#독일어권: 채널마다 올리는 법]]의 표)
+(존칭 Sie. 받는 곳에 따라 마지막 문단의 "in Ihrer Liste"를 "in Ihrem Newsletter"(3격) · "auf Ihrer ZUM-Seite"로 바꿈. 받는 곳은 [[#독일어권: 채널마다 올리는 법]]의 표)
 
-**제목:** Kostenloser Struktogramm-Editor im Browser – darf ich um Rückmeldung bitten? (브라우저에서 쓰는 무료 Struktogramm 편집기, 의견을 부탁드려도 될까요?)
+**제목:** Kostenloser Open-Source-Struktogramm-Editor für den Unterricht – Bitte um Rückmeldung (수업용 무료 오픈 소스 Struktogramm 편집기, 의견을 청합니다)
 
 | 보낼 글 | 한국어 대역 |
 | --- | --- |
 | Sehr geehrte Damen und Herren, | 안녕하십니까. |
-| ich entwickle Software in Korea und habe AriadneNSD gebaut, einen kostenlosen Struktogramm-Editor nach DIN 66261, der vollständig im Browser läuft: https://ariadnensd.com/ | 저는 한국에서 소프트웨어를 만들고, 브라우저에서만 도는 무료 Struktogramm 편집기(DIN 66261) AriadneNSD를 만들었습니다. |
+| ich arbeite in Korea in der Softwareentwicklung und habe AriadneNSD entwickelt, einen kostenlosen Open-Source-Struktogramm-Editor (angelehnt an DIN 66261), der vollständig im Browser läuft: https://ariadnensd.com/ | 저는 한국에서 소프트웨어 개발 일을 하고, 브라우저에서만 도는 무료 오픈 소스 Struktogramm 편집기(DIN 66261을 참고) AriadneNSD를 만들었습니다. |
 | – keine Installation und keine Anmeldung<br>– die Diagramme bleiben auf dem eigenen Rechner (kein Upload)<br>– Export als PNG und PDF für Arbeitsblätter, Freigabelinks für Schülerinnen und Schüler<br>– Open Source (Apache-2.0) | – 설치 · 가입 없음<br>– 다이어그램은 자기 컴퓨터에 남음(업로드 없음)<br>– 학습지용 PNG · PDF 내보내기, 학생에게 보낼 공유 링크<br>– 오픈 소스(Apache-2.0) |
-| Wäre ein kurzer Hinweis in Ihrer Liste möglich, mit der Bitte um Rückmeldung? Die deutschen Texte wurden mit einer KI übersetzt; für Hinweise auf Fehler bin ich besonders dankbar. | 귀 리스트에 의견을 청하는 짧은 소개를 실어 주실 수 있을까요? 독일어 문구는 AI로 옮겼기 때문에, 틀린 곳을 알려 주시면 특히 고맙겠습니다. |
+| Wäre ein kurzer Hinweis in Ihrer Liste möglich, verbunden mit der Bitte um Rückmeldung? Die deutschen Texte wurden mit einer KI übersetzt; für Hinweise auf Fehler wäre ich besonders dankbar. | 귀 리스트에 의견 요청을 곁들인 짧은 소개를 실어 주실 수 있을까요? 독일어 문구는 AI로 옮겼기 때문에, 틀린 곳을 알려 주시면 특히 감사하겠습니다. |
 | Mit freundlichen Grüßen<br>(이름) | 감사합니다. (이름) |
 
 ## 사용법 꼭지 안: 수업에서 쓰기 (Im Unterricht)
@@ -407,12 +407,12 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | 사용법에 넣을 글 | 한국어 대역 |
 | --- | --- |
 | **Im Unterricht** | **수업에서 쓰기** |
-| AriadneNSD ist kostenlos und läuft ohne Installation und ohne Anmeldung im Browser, also auch auf Schulrechnern, auf denen Sie nichts installieren dürfen. Diagramme werden nicht hochgeladen: Sie bleiben in Dateien auf dem Computer oder in diesem Browser. Ist der Browser auf Deutsch eingestellt, erscheint die App auf Deutsch; sonst wählen Sie sie unter Datei › Einstellungen… › Sprache der Oberfläche. | AriadneNSD는 무료이고 설치 · 가입 없이 브라우저에서 돕니다. 그래서 프로그램을 설치할 수 없는 학교 컴퓨터에서도 씁니다. 다이어그램은 업로드되지 않고 컴퓨터의 파일이나 이 브라우저에 남습니다. 브라우저가 독일어면 앱도 독일어로 열리고, 아니면 파일 › 환경 설정… › 화면 언어에서 고릅니다. |
-| **Arbeitsblätter:** Datei › Exportieren ▸ PNG fügt sich in Textverarbeitung und Präsentation ein; PDF teilt ein großes Diagramm auf A4-Seiten auf. Für Kopien in Schwarzweiß wählen Sie Diagramm › Dokumenteinstellungen › Design › Schwarzweißdruck. Für eine Lückenaufgabe schreiben Sie in die Blöcke, die die Klasse ausfüllen soll, nur „……“. | **학습지:** 파일 › 내보내기 ▸ PNG는 워드 · 발표 자료에 넣고, PDF는 큰 다이어그램을 A4 쪽으로 나눕니다. 흑백 복사용은 다이어그램 › 문서 설정 › 테마 › 흑백 인쇄. 빈칸 채우기 문제는 학생이 채울 블록에 "……"만 적습니다. |
-| **An die Klasse weitergeben:** Datei › Freigabelink kopieren, und den Link in die Lernplattform oder den Klassenchat stellen. Wer ihn öffnet, sieht das Diagramm im Ansichtsmodus; „Bearbeiten“ macht daraus ein eigenes Dokument, Ihr Original bleibt unverändert. Das Diagramm steckt im Link selbst, nichts wird hochgeladen. | **학생에게 보내기:** 파일 › 공유 링크 복사 뒤 링크를 학습 플랫폼이나 반 채팅방에 올립니다. 연 사람은 보기 모드로 보고, "편집"을 누르면 자기 문서가 되어 원본은 바뀌지 않습니다. 다이어그램이 링크 안에 있어 아무것도 업로드되지 않습니다. |
-| **Abgaben:** Schülerinnen und Schüler speichern ihr Diagramm als `.ns.svg` und geben die Datei ab. Sie ist ein Bild, das jeder Browser anzeigt; in AriadneNSD geöffnet, lässt sie sich weiter bearbeiten. Oder sie schicken einen Freigabelink. | **과제 받기:** 학생은 다이어그램을 `.ns.svg`로 저장해 그 파일을 냅니다. 어느 브라우저에서나 그림으로 보이고, AriadneNSD로 열면 다시 편집됩니다. 공유 링크로 내도 됩니다. |
-| **Beispiele:** „Beispiele“ in der Symbolleiste öffnet zehn, darunter Mergesort, Binäre Suche, Quicksort, Kürzester Weg nach Dijkstra und Getränkeautomat. In der Algorithmengalerie finden Sie unter anderem den euklidischen Algorithmus, Türme von Hanoi, Heapsort, Breiten- und Tiefensuche und Conways Spiel des Lebens. Jedes öffnet sich als neues Dokument, das Sie für Ihre Klasse ändern können. | **예제:** 툴바의 "예제"에 열 개(병합 정렬, 이진 탐색, 퀵소트, 다익스트라 최단 경로, 자판기 등). 알고리즘 갤러리에는 유클리드 호제법, 하노이의 탑, 힙 정렬, 너비 · 깊이 우선 탐색, 콘웨이의 생명 게임 등. 모두 새 문서로 열려 반에 맞게 고칠 수 있습니다. |
-| **Aus Code ein Struktogramm:** Eine KI wie ChatGPT, Gemini oder Claude zeichnet ein Struktogramm aus Ihrem Code (→ Von einer KI zeichnen lassen); das Ergebnis öffnen und korrigieren Sie hier, etwa für eine Musterlösung. Unter Diagramm › Dokumenteinstellungen › Sprache des Blocktexts färbt Python oder Java die Blöcke wie Code. | **코드에서 Struktogramm으로:** ChatGPT · Gemini · Claude 같은 AI가 코드로 Struktogramm을 그립니다(→ AI에게 그려 달라고 하기). 결과를 여기서 열어 고쳐 모범 답안으로 씁니다. 다이어그램 › 문서 설정 › 블록 텍스트의 언어에서 Python · Java를 고르면 블록이 코드처럼 색칠됩니다. |
+| AriadneNSD ist kostenlos und läuft ohne Installation und ohne Anmeldung im Browser, also auch auf Schulrechnern, auf denen Sie nichts installieren dürfen. Diagramme werden nicht hochgeladen – sie bleiben in Dateien auf dem Computer oder in diesem Browser. Ist der Browser auf Deutsch eingestellt, erscheint die App auf Deutsch; sonst stellen Sie die Sprache unter Datei › Einstellungen… › Sprache der Oberfläche um. | AriadneNSD는 무료이고 설치 · 가입 없이 브라우저에서 돕니다. 그래서 프로그램을 설치할 수 없는 학교 컴퓨터에서도 씁니다. 다이어그램은 업로드되지 않고 컴퓨터의 파일이나 이 브라우저에 남습니다. 브라우저가 독일어면 앱도 독일어로 열리고, 아니면 파일 › 환경 설정… › 화면 언어에서 바꿉니다. |
+| **Arbeitsblätter:** Mit Datei › Exportieren ▸ PNG erhalten Sie ein Bild für Textverarbeitungen und Präsentationen; PDF teilt große Diagramme auf A4-Seiten auf. Für Kopien in Schwarzweiß wählen Sie Diagramm › Dokumenteinstellungen › Design › Schwarzweißdruck. Für eine Lückenaufgabe schreiben Sie in die Blöcke, die die Klasse ausfüllen soll, nur „……“. | **학습지:** 파일 › 내보내기 ▸ PNG로 워드 · 발표 자료에 넣을 그림을 얻고, PDF는 큰 다이어그램을 A4 쪽으로 나눕니다. 흑백 복사용은 다이어그램 › 문서 설정 › 테마 › 흑백 인쇄. 빈칸 채우기 문제는 학생이 채울 블록에 "……"만 적습니다. |
+| **An die Klasse weitergeben:** Wählen Sie Datei › Freigabelink kopieren und stellen Sie den Link in die Lernplattform oder den Klassenchat. Wer ihn öffnet, sieht das Diagramm im Ansichtsmodus; „Bearbeiten“ macht daraus ein eigenes Dokument, Ihr Original bleibt unverändert. Das Diagramm steckt im Link selbst, kein Diagramm wird hochgeladen. | **학생에게 보내기:** 파일 › 공유 링크 복사 뒤 링크를 학습 플랫폼이나 반 채팅방에 올립니다. 연 사람은 보기 모드로 보고, "편집"을 누르면 자기 문서가 되어 원본은 바뀌지 않습니다. 다이어그램이 링크 안에 있어 다이어그램은 업로드되지 않습니다. |
+| **Abgaben:** Schülerinnen und Schüler speichern ihr Diagramm als `.ns.svg` und geben die Datei ab. Sie ist ein Bild, das jeder Browser anzeigt; in AriadneNSD geöffnet, lässt sie sich weiterbearbeiten. Alternativ genügt die Abgabe per Freigabelink. | **과제 받기:** 학생은 다이어그램을 `.ns.svg`로 저장해 그 파일을 냅니다. 어느 브라우저에서나 그림으로 보이고, AriadneNSD로 열면 다시 편집됩니다. 대신 공유 링크로 내도 충분합니다. |
+| **Beispiele:** Über „Beispiele“ in der Symbolleiste stehen zehn Vorlagen bereit, darunter Mergesort, Binäre Suche, Quicksort, Kürzester Weg nach Dijkstra und Getränkeautomat. In der Algorithmengalerie finden Sie unter anderem den euklidischen Algorithmus, Türme von Hanoi, Heapsort, Breiten- und Tiefensuche und Conways Spiel des Lebens. Alle Beispiele öffnen sich als neues Dokument, das Sie für Ihren Unterricht anpassen können. | **예제:** 툴바의 "예제"에 열 개의 틀(병합 정렬, 이진 탐색, 퀵소트, 다익스트라 최단 경로, 자판기 등). 알고리즘 갤러리에는 유클리드 호제법, 하노이의 탑, 힙 정렬, 너비 · 깊이 우선 탐색, 콘웨이의 생명 게임 등. 모든 예제는 새 문서로 열려 수업에 맞게 고칠 수 있습니다. |
+| **Aus Code ein Struktogramm:** Eine KI wie ChatGPT, Gemini oder Claude zeichnet ein Struktogramm aus Ihrem Code (→ Von einer KI zeichnen lassen); das Ergebnis öffnen und korrigieren Sie hier, etwa für eine Musterlösung. Unter Diagramm › Dokumenteinstellungen › Sprache des Blocktexts sorgt die Auswahl von z. B. Python oder Java für farbige Syntaxhervorhebung. | **코드에서 Struktogramm으로:** ChatGPT · Gemini · Claude 같은 AI가 코드로 Struktogramm을 그립니다(→ AI에게 그려 달라고 하기). 결과를 여기서 열어 고쳐 모범 답안으로 씁니다. 다이어그램 › 문서 설정 › 블록 텍스트의 언어에서 Python · Java를 고르면 블록이 코드처럼 색칠됩니다. |
 | AriadneNSD hat Version 1.0 noch nicht erreicht. Bewahren Sie Arbeitsblätter daher zusätzlich als PNG oder PDF auf. | AriadneNSD는 아직 1.0 전입니다. 학습지는 PNG · PDF로도 따로 보관하세요. |
 
 ## 올리기 전에 확인할 것
