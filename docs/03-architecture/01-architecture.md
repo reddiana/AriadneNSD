@@ -837,7 +837,7 @@ sequenceDiagram
 > 남은 위험: Firefox와 Safari는 확인하지 못했습니다. → [[0026-bundled-font-metrics|ADR-0026]]
 
 > [!warning] 서브셋 글꼴의 크기
-> 저장되는 그림마다 쓰인 문자의 서브셋 글꼴이 들어갑니다. D2Coding으로 측정하면(2026-10-25) 영어만이면 10 KB, 한글 300자면 51 KB, 800자면 114 KB(압축하지 않은 TTF)이고, woff2로 압축하면 그 절반쯤입니다. 웹 버전은 처음 열 때 화면 글꼴의 슬라이스 0(라틴 · 기호, woff2 24 KB)을 받고 다른 슬라이스(한글 등)는 그 문자가 화면에 나올 때 받으며([[0040-screen-font-slices|ADR-0040]]), 처음 저장할 때 서브세팅 라이브러리(wasm, 667 KB)와 서브셋을 떠낼 TTF(1.34 MB)를 받습니다(2026-11-01 빌드 → [[06-web#5. 배포]]).
+> 저장되는 그림마다 쓰인 문자의 서브셋 글꼴이 들어갑니다. 번들 글꼴로 측정하면(2026-11-01, [[02-layout#2.2 서브셋 글꼴의 크기]]) 압축하지 않은 TTF로 영어만이면 9.6 KB, 한글 300자면 51 KB, 800자면 118 KB이고, 저장 파일에 넣는 WOFF는 그 절반쯤(800자 61 KB)입니다. 웹 버전은 처음 열 때 화면 글꼴의 슬라이스 0(라틴 · 기호, woff2 24 KB)을 받고 다른 슬라이스(한글 등)는 그 문자가 화면에 나올 때 받으며([[0040-screen-font-slices|ADR-0040]]), 처음 저장할 때 서브세팅 라이브러리(wasm, 667 KB)와 서브셋을 떠낼 TTF(1.34 MB)를 받습니다(2026-11-01 빌드 → [[06-web#5. 배포]]).
 > 대응: 서브셋을 WOFF로 압축해 포함한다(TTF의 절반쯤, 압축 라이브러리의 버전을 고정) → [[0039-woff-subset-font|ADR-0039]], [[02-layout#2.2 서브셋 글꼴의 크기]]
 
 > [!warning] Obsidian 플러그인에 wasm과 글꼴을 포함하기
@@ -860,7 +860,7 @@ sequenceDiagram
 | ID | 민감점 | 관련 결정 | 영향받는 시나리오 | 메커니즘 |
 | --- | --- | --- | --- | --- |
 | S-01 | 폭 계산의 올림 규칙 | [[0026-bundled-font-metrics\|ADR-0026]], [[0037-two-pass-full-layout\|ADR-0037]] | [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]], [[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실\|QA-04]] | advance 폭의 합을 정수 px로 올리는 규칙 한 줄이 바뀌면 모든 다이어그램의 좌표, 곧 저장 파일의 바이트가 바뀐다. 골든 파일이 이것을 지킨다 |
-| S-02 | 서브셋 글꼴에 든 문자 수 | [[0026-bundled-font-metrics\|ADR-0026]], [[0039-woff-subset-font\|ADR-0039]] | [[03-quality-attribute-scenarios#QA-09 파일과 번들의 크기 (제안)\|QA-09]], [[03-quality-attribute-scenarios#QA-06 렌더링 이식성\|QA-06]] | 파일 크기가 쓰인 문자 수에 비례한다. 한글 800자면 압축 전 114 KB(위 콜아웃) |
+| S-02 | 서브셋 글꼴에 든 문자 수 | [[0026-bundled-font-metrics\|ADR-0026]], [[0039-woff-subset-font\|ADR-0039]] | [[03-quality-attribute-scenarios#QA-09 파일과 번들의 크기 (제안)\|QA-09]], [[03-quality-attribute-scenarios#QA-06 렌더링 이식성\|QA-06]] | 파일 크기가 쓰인 문자 수에 비례한다. 한글 800자면 압축 전 118 KB, WOFF 61 KB(위 콜아웃) |
 | S-03 | 문서 레이어에 렌더링 결과를 반영하기 | [[0030-swappable-drawing\|ADR-0030]], [[0037-two-pass-full-layout\|ADR-0037]] | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]] | 바뀐 요소만 고치지만(C-10), 문서의 높이가 바뀌거나 밀린 블록의 좌표를 고치면 브라우저가 SVG의 글자를 모두 다시 배치해 블록 수에 비례한다. CPU 4배 감속에서 넣기 · 지우기 · 감싸기 · 붙여넣기 · 실행 취소의 응답 시간 대부분이 여기서 든다(QA-07의 측정 구간) |
 | S-04 | 저장소 열기의 시간 제한(3초) | [[06-web#2. 로컬 백업과 자동 저장]] | [[03-quality-attribute-scenarios#QA-19 초기화 장애 시 빈 화면 방지\|QA-19]], [[03-quality-attribute-scenarios#QA-17 저장 실패\|QA-17]] | 짧으면 느린 기기에서 로컬 백업 없이 메모리로 시작하고, 길면 시작 화면이 길어진다 |
 | S-05 | 공유 링크의 한도(8 KB 경고, 1 MB, 풀 때 16 MB) | [[0043-share-link-in-fragment\|ADR-0043]] | [[03-quality-attribute-scenarios#QA-21 비신뢰 공유 링크 입력 처리\|QA-21]] | 한도가 크면 꾸민 링크가 메모리를 쓰고, 작으면 큰 다이어그램을 링크로 나누지 못한다 |
@@ -936,11 +936,11 @@ sequenceDiagram
 | 품질 목표 | 시나리오 | 결정 |
 | --- | --- | --- |
 | 1. 정합성 | [[03-quality-attribute-scenarios#QA-01 편집 명령과 불변식\|QA-01]], [[03-quality-attribute-scenarios#QA-02 깨진 파일 열기\|QA-02]] | [[0004-structure-editor\|ADR-0004]], [[0008-contiguous-selection\|ADR-0008]], [[0022-call-name-follows-head\|ADR-0022]], [[0029-immutable-document-undo\|ADR-0029]] |
-| 2. 호환성 · 결정성 | [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]], [[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실\|QA-04]], [[03-quality-attribute-scenarios#QA-05 하위 호환성\|QA-05]] | [[0005-model-embedded-svg\|ADR-0005]], [[0007-json-serialization\|ADR-0007]], [[0017-fold-name-in-model\|ADR-0017]], [[0018-save-as-shown\|ADR-0018]], [[0026-bundled-font-metrics\|ADR-0026]], [[0035-model-namespace-and-v0\|ADR-0035]], [[0037-two-pass-full-layout\|ADR-0037]], [[0041-drawing-locale-in-document\|ADR-0041]], [[0042-text-kind-keeps-block-font\|ADR-0042]] |
+| 2. 호환성 · 결정성 | [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]], [[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실\|QA-04]], [[03-quality-attribute-scenarios#QA-05 하위 호환성\|QA-05]] | [[0005-model-embedded-svg\|ADR-0005]], [[0007-json-serialization\|ADR-0007]], [[0017-fold-name-in-model\|ADR-0017]], [[0018-save-as-shown\|ADR-0018]], [[0026-bundled-font-metrics\|ADR-0026]], [[0035-model-namespace-and-v0\|ADR-0035]], [[0037-two-pass-full-layout\|ADR-0037]], [[0041-drawing-locale-in-document\|ADR-0041]], [[0042-text-kind-keeps-block-font\|ADR-0042]], [[0046-site-folding-in-view\|ADR-0046]], [[0047-copy-method-folds-at-first-open\|ADR-0047]] |
 | 3. 이식성 | [[03-quality-attribute-scenarios#QA-06 렌더링 이식성\|QA-06]] | [[0005-model-embedded-svg\|ADR-0005]], [[0018-save-as-shown\|ADR-0018]], [[0026-bundled-font-metrics\|ADR-0026]], [[0034-default-block-font\|ADR-0034]], [[0039-woff-subset-font\|ADR-0039]], [[0044-document-themes\|ADR-0044]], [[0045-export-pipeline\|ADR-0045]] |
 | 4. 테스트 가능성 | [[03-quality-attribute-scenarios#QA-14 DOM 독립 테스트 용이성\|QA-14]] | [[0030-swappable-drawing\|ADR-0030]], [[0036-code-layout\|ADR-0036]], [[0038-build-and-test-tools\|ADR-0038]], [[dr-0022-test-ids\|DR-0022]] |
-| 5. 성능 | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-08 여는 시간 (제안)\|QA-08]], [[03-quality-attribute-scenarios#QA-09 파일과 번들의 크기 (제안)\|QA-09]], [[03-quality-attribute-scenarios#QA-18 모바일 시작 시간\|QA-18]] | [[0029-immutable-document-undo\|ADR-0029]], [[0037-two-pass-full-layout\|ADR-0037]], [[0039-woff-subset-font\|ADR-0039]], [[0040-screen-font-slices\|ADR-0040]] |
-| 6. 변경 용이성 | [[03-quality-attribute-scenarios#QA-10 셸 확장성\|QA-10]], [[03-quality-attribute-scenarios#QA-11 렌더링 백엔드 교체 용이성\|QA-11]], [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]], [[03-quality-attribute-scenarios#QA-13 화면 언어 추가\|QA-13]] | [[0002-three-targets-shared-core\|ADR-0002]], [[0003-typescript\|ADR-0003]], [[0030-swappable-drawing\|ADR-0030]], [[0031-shell-interfaces\|ADR-0031]], [[0033-command-list-for-shells\|ADR-0033]], [[0036-code-layout\|ADR-0036]] |
+| 5. 성능 | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-08 여는 시간 (제안)\|QA-08]], [[03-quality-attribute-scenarios#QA-09 파일과 번들의 크기 (제안)\|QA-09]], [[03-quality-attribute-scenarios#QA-18 모바일 시작 시간\|QA-18]] | [[0029-immutable-document-undo\|ADR-0029]], [[0037-two-pass-full-layout\|ADR-0037]], [[0039-woff-subset-font\|ADR-0039]], [[0040-screen-font-slices\|ADR-0040]], [[0053-lazy-screen-language-catalogs\|ADR-0053]] |
+| 6. 변경 용이성 | [[03-quality-attribute-scenarios#QA-10 셸 확장성\|QA-10]], [[03-quality-attribute-scenarios#QA-11 렌더링 백엔드 교체 용이성\|QA-11]], [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]], [[03-quality-attribute-scenarios#QA-13 화면 언어 추가\|QA-13]], [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)\|QA-22]] | [[0002-three-targets-shared-core\|ADR-0002]], [[0003-typescript\|ADR-0003]], [[0030-swappable-drawing\|ADR-0030]], [[0031-shell-interfaces\|ADR-0031]], [[0033-command-list-for-shells\|ADR-0033]], [[0036-code-layout\|ADR-0036]], [[0052-endless-exit-parallel-blocks\|ADR-0052]], [[0053-lazy-screen-language-catalogs\|ADR-0053]], [[0054-command-target-resolution\|ADR-0054]], [[0055-block-kind-descriptor\|ADR-0055]], [[0056-field-table-and-commit-defaults\|ADR-0056]] |
 
 ### 10.2 추적
 
@@ -983,15 +983,26 @@ sequenceDiagram
 | [[0043-share-link-in-fragment\|ADR-0043]] | [[03-quality-attribute-scenarios#QA-21 비신뢰 공유 링크 입력 처리\|QA-21]] |  |
 | [[0044-document-themes\|ADR-0044]] | [[03-quality-attribute-scenarios#QA-06 렌더링 이식성\|QA-06]] |  |
 | [[0045-export-pipeline\|ADR-0045]] | [[03-quality-attribute-scenarios#QA-06 렌더링 이식성\|QA-06]] | 내보내기도 화면과 같은 장면에서 |
+| [[0046-site-folding-in-view\|ADR-0046]] | [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]], [[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실\|QA-04]] |  |
+| [[0047-copy-method-folds-at-first-open\|ADR-0047]] | [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]], [[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실\|QA-04]] |  |
+| [[0048-folding-is-undoable\|ADR-0048]] | 없음 | 기능의 결정(접기의 실행 취소) |
+| [[0049-call-without-method-is-named\|ADR-0049]] | 없음 | 기능의 결정(Method 없는 호출 블록) |
+| [[0050-claude-skill-bundle-and-distribution\|ADR-0050]] | 없음 | 배포의 결정(Claude skill) |
+| [[0051-cloudflare-web-analytics\|ADR-0051]] | 없음 | 운영의 결정(방문 세기) |
+| [[0052-endless-exit-parallel-blocks\|ADR-0052]] | [[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실\|QA-04]], [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]] |  |
+| [[0053-lazy-screen-language-catalogs\|ADR-0053]] | [[03-quality-attribute-scenarios#QA-09 파일과 번들의 크기 (제안)\|QA-09]], [[03-quality-attribute-scenarios#QA-13 화면 언어 추가\|QA-13]] |  |
+| [[0054-command-target-resolution\|ADR-0054]] | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)\|QA-22]] | 컨테이너 트리 · 대상 해석 · 삽입 위치 |
+| [[0055-block-kind-descriptor\|ADR-0055]] | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]] | 블록 종류 기술자 |
+| [[0056-field-table-and-commit-defaults\|ADR-0056]] | [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)\|QA-22]] | 필드의 표 · `commit`의 기본 규칙 |
 
 | 패키지 | 지키는 시나리오 |
 | --- | --- |
 | `packages/fonts` | [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]], [[03-quality-attribute-scenarios#QA-06 렌더링 이식성\|QA-06]], [[03-quality-attribute-scenarios#QA-09 파일과 번들의 크기 (제안)\|QA-09]], [[03-quality-attribute-scenarios#QA-18 모바일 시작 시간\|QA-18]] |
 | `packages/core` | [[03-quality-attribute-scenarios#QA-01 편집 명령과 불변식\|QA-01]], [[03-quality-attribute-scenarios#QA-02 깨진 파일 열기\|QA-02]], [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]], [[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실\|QA-04]], [[03-quality-attribute-scenarios#QA-05 하위 호환성\|QA-05]], [[03-quality-attribute-scenarios#QA-06 렌더링 이식성\|QA-06]], [[03-quality-attribute-scenarios#QA-11 렌더링 백엔드 교체 용이성\|QA-11]], [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]], [[03-quality-attribute-scenarios#QA-13 화면 언어 추가\|QA-13]], [[03-quality-attribute-scenarios#QA-14 DOM 독립 테스트 용이성\|QA-14]] |
-| `packages/editor` | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-10 셸 확장성\|QA-10]], [[03-quality-attribute-scenarios#QA-13 화면 언어 추가\|QA-13]], [[03-quality-attribute-scenarios#QA-15 키보드 접근성\|QA-15]], [[03-quality-attribute-scenarios#QA-17 저장 실패\|QA-17]] |
+| `packages/editor` | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-10 셸 확장성\|QA-10]], [[03-quality-attribute-scenarios#QA-13 화면 언어 추가\|QA-13]], [[03-quality-attribute-scenarios#QA-15 키보드 접근성\|QA-15]], [[03-quality-attribute-scenarios#QA-17 저장 실패\|QA-17]], [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)\|QA-22]] |
 | `apps/web` | [[03-quality-attribute-scenarios#QA-08 여는 시간 (제안)\|QA-08]], [[03-quality-attribute-scenarios#QA-17 저장 실패\|QA-17]], [[03-quality-attribute-scenarios#QA-18 모바일 시작 시간\|QA-18]], [[03-quality-attribute-scenarios#QA-19 초기화 장애 시 빈 화면 방지\|QA-19]], [[03-quality-attribute-scenarios#QA-20 모바일 사용성\|QA-20]], [[03-quality-attribute-scenarios#QA-21 비신뢰 공유 링크 입력 처리\|QA-21]] |
 
-점검한 결과(2026-11-17):
+점검한 결과(2026-11-17, ADR-0046 ~ 0056을 더한 2026-11-29에 다시 봄):
 
 - 결정이 가리키지 않는 시나리오: [[03-quality-attribute-scenarios#QA-16 고대비|QA-16]] · [[03-quality-attribute-scenarios#QA-19 초기화 장애 시 빈 화면 방지|QA-19]] · [[03-quality-attribute-scenarios#QA-20 모바일 사용성|QA-20]]은 ADR이 없고, 설계 문서([[04-visual-design]], [[06-web]], [[05-screen-layout|화면 배치]])와 UX 결정만 있다. [[03-quality-attribute-scenarios#QA-08 여는 시간 (제안)|QA-08]]은 전용 결정 없이 열기의 흐름(5.2)에 기댄다. [[03-quality-attribute-scenarios#QA-15 키보드 접근성|QA-15]]의 키 표는 ADR이 아니라 DR이다([[dr-0009-vim-keys|DR-0009]]).
 - 시나리오를 가리키지 않는 결정: [[0001-record-architecture-decisions|ADR-0001]](일하는 방식), [[0016-fold-state-outside-file|ADR-0016]](대체됨), [[0021-event-and-method|ADR-0021]] · [[0032-token-highlighting|ADR-0032]](기능의 결정). 품질 속성이 아니라 기능 요구사항에서 나온 결정이라 빈 곳으로 보지 않는다.
