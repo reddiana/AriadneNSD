@@ -14,6 +14,9 @@ const pages = [
   { lang: 'ko', html: privacyKo, name: '서세일', others: ['../', '../de/'] },
 ] as const;
 
+/** The text with its line breaks as spaces, so wrapping does not matter. */
+const flat = (html: string): string => html.replace(/\s+/g, ' ');
+
 const sectionIds = (html: string): string[] =>
   [...html.matchAll(/<h2 id="([a-z]+)">/g)].map((match) => match[1] ?? '');
 
@@ -47,9 +50,9 @@ describe('privacy pages', () => {
         page.lang === 'en' ? '<a class="brand" href="../">' : '<a class="brand" href="../../">',
       );
     }
-    expect(pages[0].html).toContain('the German version is the one that counts');
-    expect(pages[1].html).toContain('maßgeblich ist die deutsche Fassung');
-    expect(pages[2].html).toContain('독일어판이 원본');
+    expect(flat(pages[0].html)).toContain('the German version is the one that counts');
+    expect(flat(pages[1].html)).toContain('maßgeblich ist die deutsche Fassung');
+    expect(flat(pages[2].html)).toContain('독일어판이 원본');
   });
 
   it('T-2463: the controller is the operator’s name and report@ariadnensd.com, no other address', () => {
@@ -75,7 +78,7 @@ describe('privacy pages', () => {
     const dates = [
       /Last updated: (\d+) November (\d{4})/.exec(pages[0].html)?.slice(1),
       /Stand: (\d+)\. November (\d{4})/.exec(pages[1].html)?.slice(1),
-      /(\d{4})년 11월 (\d+)일 기준/.exec(pages[2].html)?.slice(1).reverse(),
+      /시행일: (\d{4})년 11월 (\d+)일/.exec(pages[2].html)?.slice(1).reverse(),
     ];
     expect(dates[0]).toBeDefined();
     expect(dates[1]).toEqual(dates[0]);

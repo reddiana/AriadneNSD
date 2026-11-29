@@ -90,14 +90,26 @@ code {
   border-radius: 4px;
   overflow-wrap: anywhere;
 }
-dl {
-  display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: 2px 16px;
+h3 {
+  font-size: 16px;
+  margin: 24px 0 6px;
 }
-dt {
-  color: var(--muted);
+.tbl {
+  overflow-x: auto;
 }
-dd {
-  margin: 0;
+table {
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.55;
+  min-width: 560px;
+}
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--soft);
 }

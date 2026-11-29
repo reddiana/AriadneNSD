@@ -19,8 +19,8 @@ status: 생성됨
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 439 | - | 492 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 236 | - | 272 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 47 | 72 | - | 142 |
-| [[#5. 파일\|파일]] | 18 | 169 | 254 | - | 441 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 47 | 82 | - | 152 |
+| [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
@@ -1354,7 +1354,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 20개, 테스트 142개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 22개, 테스트 152개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1530,6 +1530,34 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 
 ^t-apps-web-scripts-example-thumbnails-test-ts
 
+### [단위] `apps/web/scripts/site-privacy.test.ts`
+
+The privacy policy (06-web 5.3) across the site. Vitest · 테스트 4개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2466 | the user guide links the page in its own language | - |
+| T-2467 | the documentation site links the page in its footer and loads it for real | - |
+| T-2468 | the documentation site takes no font, style or script from another server | - |
+| T-2471 | the app, the user guide and the gallery load nothing from another server but the analytics beacon | - |
+
+^t-apps-web-scripts-site-privacy-test-ts
+
+### [단위] `apps/web/src/privacy-pages.test.ts`
+
+The privacy policy (06-web 5.3). Vitest · 테스트 6개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2461 | the three pages have the same sections in the same order, and one on their own country’s law | - |
+| T-2462 | each page names its language, links the other two and the editor, and says the German text counts | - |
+| T-2463 | the controller is the operator’s name and report@ariadnensd.com, no other address | - |
+| T-2464 | the pages ask no other server for anything and carry no analytics beacon | - |
+| T-2465 | the three pages carry the same date | - |
+| T-2460 | Help › Privacy Policy opens the page in the screen language | [[01-requirements#^r-nfr\|R-NFR-04]] |
+
+^t-apps-web-src-privacy-pages-test-ts
+
 ### [단위] `apps/web/src/shell/messages.test.ts`
 
 화면 언어. Vitest · 테스트 2개.
@@ -1680,7 +1708,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 43개, 테스트 441개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 42개, 테스트 431개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2154,25 +2182,6 @@ File System Access(06-web 1). Vitest · 테스트 13개.
 | T-1008 | dispose하면 듣기를 멈춘다 | - |
 
 ^t-apps-web-src-print-print-view-test-ts
-
-### [단위] `apps/web/src/privacy-pages.test.ts`
-
-The privacy policy (06-web 5.3). Vitest · 테스트 10개.
-
-| ID | 테스트 | 확인하는 것 |
-| --- | --- | :---: |
-| T-2461 | the three pages have the same sections in the same order, and one on their own country’s law | - |
-| T-2462 | each page names its language, links the other two and the editor, and says the German text counts | - |
-| T-2463 | the controller is the operator’s name and report@ariadnensd.com, no other address | - |
-| T-2464 | the pages ask no other server for anything and carry no analytics beacon | - |
-| T-2465 | the three pages carry the same date | - |
-| T-2460 | Help › Privacy Policy opens the page in the screen language | [[01-requirements#^r-nfr\|R-NFR-04]] |
-| T-2466 | the user guide links the page in its own language | - |
-| T-2467 | the documentation site links the page in its footer and loads it for real | - |
-| T-2468 | the documentation site takes no font, style or script from another server | - |
-| T-2471 | the app, the user guide and the gallery load nothing from another server but the analytics beacon | - |
-
-^t-apps-web-src-privacy-pages-test-ts
 
 ### [단위] `apps/web/src/shell/appearance.test.ts`
 
