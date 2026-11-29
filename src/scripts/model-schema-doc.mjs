@@ -216,7 +216,9 @@ function classDiagram() {
       )
         members.push(name);
     }
-    lines.push(`  class ${object.name} {`, ...members.map((member) => `    ${member}`), '  }');
+    // Mermaid cannot draw an empty body (`class X {\n}`): "Syntax error in text" on the site.
+    if (members.length === 0) lines.push(`  class ${object.name}`);
+    else lines.push(`  class ${object.name} {`, ...members.map((member) => `    ${member}`), '  }');
   }
   for (const object of objects) {
     if (object.union) {

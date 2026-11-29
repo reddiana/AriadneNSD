@@ -66,8 +66,7 @@ classDiagram
   class LoopBlock {
     text
   }
-  class EndlessBlock {
-  }
+  class EndlessBlock
   class ExitBlock {
     text
   }
