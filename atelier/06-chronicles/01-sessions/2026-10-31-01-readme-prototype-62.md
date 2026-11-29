@@ -44,7 +44,7 @@ date: 2026-10-31
 - 시안 M41(README 그림 후보) https://claude.ai/artifact/VfXVPTtneN9KBFjEB5bz9j (사본 `journal/assets/2026-10-31-readme-sample-study.html`, 만드는 스크립트 `…-readme-sample-build.py`, 찍는 스크립트 `…-readme-sample-shots.mjs`)
 - README: 그림 둘(`journal/assets/2026-10-31-readme-dijkstra.png` · `…-merge-sort.png`, 2배 해상도), 프로토타입 링크(TIP)
 - 프로토타입 62번째 판: For, `∅`, If 갈래 이름, Case 이름 자리, 조건 글자 뒤 바탕, 짧은 갈래 고르게, MD3, 제목처럼, 두 키 안내, 다이어그램 배치(16 : 10), 호출 블록의 칸 둘과 `Tab`, 결과 기호, 괄호를 지우면 인자 지우기, M41의 예제 일곱. 시험 217개 통과(새로 36)
-- 문서: [[02-layout#1.8 지금 프로토타입과 다른 곳]], [[04-visual-design#11. 지금 프로토타입과 다른 곳]], [[prototype]], [[status]], [[outbox]]
+- 문서: [[02-layout#1.8 지금 프로토타입과 다른 곳]], [[09-visual-design#11. 지금 프로토타입과 다른 곳]], [[prototype]], [[status]], [[outbox]]
 - push 세 번(메인테이너의 요청), 사이트 첫 화면을 찍어 확인
 
 ## 발견한 위험과 실수

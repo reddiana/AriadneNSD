@@ -1,6 +1,6 @@
 // Facts written both in the code and in a document, compared value by value (coding guide 13):
 // the format version in the file format spec's front matter, the colors of the visual design
-// (04-visual-design 3 and 9.3) against the palette and the themes, and the libraries of every
+// (09-visual-design 3 and 9.3) against the palette and the themes, and the libraries of every
 // package against the technology stack of the architecture (01-architecture 9.1 and 9.2).
 //
 // It lives outside src/ because it reads the documents with node:fs (core-no-node-builtins).
@@ -60,7 +60,7 @@ describe('the file format spec', () => {
 });
 
 describe('the visual design', () => {
-  const doc = plain('docs/02-ux-design/04-visual-design.md');
+  const doc = plain('docs/02-ux-design/09-visual-design.md');
 
   /** Every "`token` | `#hex`" and "`token` (`#hex`)" of the document: the primitives it names. */
   function documentedPrimitives(): Map<string, string> {

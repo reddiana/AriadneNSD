@@ -561,7 +561,7 @@ describe('the inline editor on headers and call blocks (03-editor 3.4)', () => {
     expect(handle.state().doc.content.diagrams[0]?.head?.text).toBe('a');
   });
 
-  it('T-0378: 03-keymap: Tab moves between the arguments and the result of a call block', async () => {
+  it('T-0378: 08-keymap: Tab moves between the arguments and the result of a call block', async () => {
     const { handle, host } = make({ doc: twoEvents() });
     const canvas = host.querySelector('.ans-canvas');
     key(canvas, { code: 'KeyJ' });

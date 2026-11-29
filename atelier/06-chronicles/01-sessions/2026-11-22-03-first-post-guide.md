@@ -24,7 +24,7 @@ date: 2026-11-22
 
 - GeeksforGeeks는 올릴 곳에서 뺌 → [[promotion#방향]]
 - [[promotion]]은 사이트에 싣지 않음(`draft: true`)
-- 갤러리 링크를 사이트 왼쪽 메뉴와 앱 도움말 메뉴의 사용자 도움말 바로 아래에 → [[ux-decisions#GL2. 갤러리로 가는 링크|GL2]], [[05-screen-layout]], [[03-editor#5.1 메뉴 구성]]
+- 갤러리 링크를 사이트 왼쪽 메뉴와 앱 도움말 메뉴의 사용자 도움말 바로 아래에 → [[ux-decisions#GL2. 갤러리로 가는 링크|GL2]], [[10-screen-layout]], [[03-editor#5.1 메뉴 구성]]
 
 ## 위험
 

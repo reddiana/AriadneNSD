@@ -1,6 +1,6 @@
 // A list the engine asks the user to choose from, such as the Method a call block calls
 // (interaction rules "호출 블록"). It looks like the context menu: `j` `k` and the arrow keys
-// move and wrap round, Enter chooses, a digit chooses that item, Esc closes (03-keymap, UX K2).
+// move and wrap round, Enter chooses, a digit chooses that item, Esc closes (08-keymap, UX K2).
 
 import type { KeyboardEvent, ReactElement } from 'react';
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';

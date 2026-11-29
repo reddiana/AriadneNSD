@@ -338,7 +338,7 @@ describe('status bar', () => {
     expect(screen.getByRole('status').textContent).toContain('Copied 2 block(s).');
   });
 
-  it('T-0304: 04-visual-design 7.1: shows the editing mode and the zoom', () => {
+  it('T-0304: 09-visual-design 7.1: shows the editing mode and the zoom', () => {
     const engine = fakeEngine([
       ...editCommands,
       spec({ id: 'view.zoom.reset', title: 'command.view.zoom.reset', edits: false }),
@@ -755,7 +755,7 @@ describe('picker (interaction rules "호출 블록")', () => {
     expect(answers).toEqual([0]);
   });
 
-  it('T-0317: 03-keymap: a digit chooses at once, Esc closes', () => {
+  it('T-0317: 08-keymap: a digit chooses at once, Esc closes', () => {
     const engine = fakeEngine(editCommands);
     renderApp(engine);
     const answers: (number | null)[] = [];

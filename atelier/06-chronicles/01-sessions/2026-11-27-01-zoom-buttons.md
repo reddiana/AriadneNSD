@@ -31,7 +31,7 @@ tags:
 
 ## 남은 일 (다음 매듭)
 
-- 정리: UX 결정 한 항목(M76 Z1), [[05-screen-layout]]의 "확대 ▾" 문구, `src/packages/editor/src/ui/dropdown.tsx` 첫 줄 주석
+- 정리: UX 결정 한 항목(M76 Z1), [[10-screen-layout]]의 "확대 ▾" 문구, `src/packages/editor/src/ui/dropdown.tsx` 첫 줄 주석
 - `pnpm test-list:strict`(T-1510 ~ T-1515 번역), `pnpm check` 전체, `pnpm e2e`(T-0020의 선택자를 바꿈, 아직 돌리지 않음)
 - push 뒤 `status`의 확대 · 축소 줄을 "사이트에 있음"으로
 - 세션 사용량(`node .claude/scripts/session-usage.mjs`), 타임라인

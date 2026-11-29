@@ -1,4 +1,4 @@
-// The command palette (R-EDIT-24, 02-interaction-rules "커맨드 팔레트", UX W6): type part of a
+// The command palette (R-EDIT-24, 05-editing-commands "커맨드 팔레트", UX W6): type part of a
 // command's name, pick with ↑ ↓, run with Enter, close with Esc. Every row shows all its keys,
 // Vim keys included. Recently run commands come first.
 

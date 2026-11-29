@@ -86,7 +86,7 @@ updated: 2026-11-29
 
 - **찾은 사람:** 메인테이너
 - **증상의 자세한 모습:** 주황 테두리가 왼쪽 · 위보다 오른쪽 · 아래에서 안쪽으로 더 들어가 보이고, 오른쪽 · 아래에는 블록의 파란 선이 바깥에 드러남
-- **원인:** 문서 그림은 1px 선을 또렷하게 하려고 반 픽셀 밀어 그려서([[04-visual-design]] 9.1) 상자의 오른쪽 · 아래 선이 상자 바깥 1px에 놓임. 오버레이의 테두리는 상자 안에만 그림
+- **원인:** 문서 그림은 1px 선을 또렷하게 하려고 반 픽셀 밀어 그려서([[09-visual-design]] 9.1) 상자의 오른쪽 · 아래 선이 상자 바깥 1px에 놓임. 오버레이의 테두리는 상자 안에만 그림
 - **고친 곳:** `packages/editor/src/dom/overlay.ts`: 선택 · 호버 테두리가 그 1px까지 덮음
 - **회귀 테스트:** [[99-test-list#^t-packages-editor-src-dom-overlay-test-ts|T-0229]] 선택 테두리가 블록의 선을 네 변 모두 똑같이 덮는다 (단위, `packages/editor/src/dom/overlay.test.ts`)
 
@@ -180,13 +180,13 @@ updated: 2026-11-29
 
 - **찾은 사람:** 메인테이너(2026-11-21, inbox: 두꺼운 외곽선이 보인다는 신고와 스크린숏 `atelier/sessions/assets/2026-11-21-thick-outline-*.png`, 이튿날 110%에서 재현한 `atelier/sessions/assets/2026-11-22-thick-outline-zoom-110.png`)
 - **원인:** 편집 화면은 저장 SVG를 CSS `scale`(배율)로 키우고 그 위에 `devicePixelRatio`가 곱해진다. 사각형은 `shape-rendering="crispEdges"`라 브라우저가 선의 양쪽 가장자리를 장치 픽셀로 반올림하는데, 1px 선이 110%에서는 1.1 장치 픽셀이라 놓인 자리에 따라 1px도 되고 2px도 된다(배율 1.1에서 가로선의 약 1/3이 2px)
-- **고친 곳:** 화면에서만, 크리스프 사각형과 가로세로로만 이은 채우지 않은 경로(Case 갈래 선, 호출 막대)의 `stroke-width`를 `max(1, round(굵기 × 배율)) / 배율`(배율 = 줌 × `devicePixelRatio`)로 바꿔 언제나 정수 장치 픽셀이 되게 함(`packages/editor/src/dom/crisp-lines.ts`, `canvas-view.ts`). 빗금과 곡선은 안티앨리어싱 그대로. 그림을 다시 그리거나 줌 · `devicePixelRatio`가 바뀌면 다시 맞춤. 저장하는 `.ns.svg`의 바이트는 그대로 → [[04-visual-design#9.2 배율과 출력]]. 커밋 70deffa
+- **고친 곳:** 화면에서만, 크리스프 사각형과 가로세로로만 이은 채우지 않은 경로(Case 갈래 선, 호출 막대)의 `stroke-width`를 `max(1, round(굵기 × 배율)) / 배율`(배율 = 줌 × `devicePixelRatio`)로 바꿔 언제나 정수 장치 픽셀이 되게 함(`packages/editor/src/dom/crisp-lines.ts`, `canvas-view.ts`). 빗금과 곡선은 안티앨리어싱 그대로. 그림을 다시 그리거나 줌 · `devicePixelRatio`가 바뀌면 다시 맞춤. 저장하는 `.ns.svg`의 바이트는 그대로 → [[09-visual-design#9.2 배율과 출력]]. 커밋 70deffa
 - **회귀 테스트:** [[99-test-list#^t-packages-editor-src-dom-crisp-lines-test-ts|T-1480]], T-1481, T-1483 (단위, `packages/editor/src/dom/crisp-lines.test.ts`), T-1482 (단위, `packages/editor/src/dom/canvas-view.test.ts`)
 
 ## BUG-20
 
 - **찾은 사람:** Claude(2026-11-29, 조작 규칙의 블록 설명 그림을 찍는 분신이 발견)
-- **증상의 자세한 모습:** [[02-interaction-rules#Event 헤더]]는 이름이 중복된 헤더가 든 파일(다른 도구나 손으로 수정한 파일)을 열면 "중복된 헤더에 표시를 붙여 이름이 중복된다고 알린다"고 하는데, 앱은 표시도 알림도 없이 엽니다. [[01-model]]과 [[03-editor]](오버레이 레이어의 "이름이 중복된 헤더의 표시")에도 표시가 있다고 적혀 있습니다. 메인테이너가 결함으로 기록하고 문서는 그대로 두기로 정했습니다(2026-11-29). 표시의 모양은 [[04-visual-design]]의 미결정입니다
+- **증상의 자세한 모습:** [[03-block-rules#Event 헤더]]는 이름이 중복된 헤더가 든 파일(다른 도구나 손으로 수정한 파일)을 열면 "중복된 헤더에 표시를 붙여 이름이 중복된다고 알린다"고 하는데, 앱은 표시도 알림도 없이 엽니다. [[01-model]]과 [[03-editor]](오버레이 레이어의 "이름이 중복된 헤더의 표시")에도 표시가 있다고 적혀 있습니다. 메인테이너가 결함으로 기록하고 문서는 그대로 두기로 정했습니다(2026-11-29). 표시의 모양은 [[09-visual-design]]의 미결정입니다
 - **원인:** 표시와 알림을 구현하지 않음(코드로 확인, 앱에서 재현하지는 않음). 사유 코드 `duplicateHeadName`은 편집을 거절할 때만 쓰이고(`packages/core/src/commands/diagram.ts`, `packages/editor/src/session/text-editing.ts`), 오버레이(`packages/editor/src/dom/overlay.ts`)에는 중복된 헤더의 표시가 없습니다
 - **고친 곳:** 아직 고치지 않음. 구현하면 그림 `interaction-head-duplicate-file.png` 한 장을 `src/apps/web/doc-shots/interaction-blocks.spec.ts`(작성 시점에는 브랜치 `claude/block-figures-e32f0a`에 있음)로 더 찍어야 합니다
 - **회귀 테스트:** 없음. 아직 고치지 않음

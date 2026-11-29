@@ -1,4 +1,4 @@
-// Geometry tokens from visual design 5 (docs/02-ux-design/04-visual-design.md).
+// Geometry tokens from visual design 5 (docs/02-ux-design/09-visual-design.md).
 // Themes never change these (visual design principle 6), so they live with the layout.
 
 /** Dimension tokens in px, named as in visual design 5. */

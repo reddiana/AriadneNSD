@@ -3,7 +3,7 @@
 
 import type { Appearance } from '../editor-contract';
 
-/** The operating system's UI font, with Korean fallbacks (04-visual-design). */
+/** The operating system's UI font, with Korean fallbacks (09-visual-design). */
 export const systemUiFont =
   'system-ui, -apple-system, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
 

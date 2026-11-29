@@ -27,7 +27,7 @@ type DropdownProps = {
   readonly onDone: () => void;
   /** Move focus into the first item when it opens (opened by keyboard). */
   readonly isFocusedOnOpen?: boolean;
-  /** `j` / `k` move like ↓ / ↑, `h` / `l` like ← / → (the context menu, 03-keymap UX K2). */
+  /** `j` / `k` move like ↓ / ↑, `h` / `l` like ← / → (the context menu, 08-keymap UX K2). */
   readonly hasVimKeys?: boolean;
   /** A submenu beside its item: it turns to the left or moves up to stay in the window. */
   readonly isSubmenu?: boolean;

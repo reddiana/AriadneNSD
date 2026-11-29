@@ -1,4 +1,4 @@
-// The bar of view mode (R-WEB-06, 05-screen-layout "보기 모드"): in place of the menu bar, the
+// The bar of view mode (R-WEB-06, 10-screen-layout "보기 모드"): in place of the menu bar, the
 // toolbar and the status bar, one slim bar with the product name, the document's name, the latest
 // notice and the one button "Edit" (UX SH3, SH4).
 

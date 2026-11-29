@@ -87,7 +87,7 @@ function shortcutGroups(
   return groups.filter((group) => group.commands.length > 0);
 }
 
-/** The key table modal (`?`): every command with its Vim and standard keys (03-keymap). */
+/** The key table modal (`?`): every command with its Vim and standard keys (08-keymap). */
 export function ShortcutsModal({ onClose }: { readonly onClose: () => void }): ReactElement {
   const { text } = useChrome();
   const commands = useCommands();

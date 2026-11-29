@@ -1,4 +1,4 @@
-// Design tokens from visual design 3 (docs/02-ux-design/04-visual-design.md).
+// Design tokens from visual design 3 (docs/02-ux-design/09-visual-design.md).
 // Code uses semantic and component tokens only; primitives are the palette they point to (3.1).
 // The themes (visual design 8, R-LAY-08, R-NFR-07) map the same tokens to other primitives.
 import type { ThemeId } from '../model/types';

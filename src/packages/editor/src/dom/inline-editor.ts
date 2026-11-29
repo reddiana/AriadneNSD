@@ -168,7 +168,7 @@ export class InlineEditor {
           }
         } else if (event.key === 'Tab') {
           event.preventDefault();
-          // Tab goes to the other field of a call block (03-keymap).
+          // Tab goes to the other field of a call block (08-keymap).
           if (!isComposing) {
             session.switchCallPart(editor.value);
           }

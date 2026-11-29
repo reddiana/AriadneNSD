@@ -21,10 +21,10 @@ def row(rid, new_text):
     t = t[: m.start()] + f"| {rid} | {new_text} | {m.group(2)} |" + t[m.end():]
 
 
-row("R-EDIT-05", "여러 블록 선택. 고를 수 있는 범위는 [[#^r-edit\\|R-EDIT-22]] → [[02-interaction-rules#여러 블록 선택\\|상세]]")
-row("R-EDIT-06", "선택한 블록들을 새 제어 블록 안에 넣어 감싸기 (IDE의 \"Surround With\"와 같은 기능) → [[02-interaction-rules#감싸기 · 풀기\\|상세]]")
-row("R-EDIT-13", "제어 블록 접기/펼치기: 제어 블록의 안쪽을 접는다. If·Case는 갈래별로 → [[02-interaction-rules#접기 · 펼치기\\|상세]]")
-row("R-EDIT-14", "접기 영역: 선택 영역을 접기 영역으로 만들어 접고 펼친다. 이름은 [[#^r-edit\\|R-EDIT-23]], 파일에 저장하는 것은 [[#^r-fmt\\|R-FMT-11]] → [[02-interaction-rules#접기 · 펼치기\\|상세]]")
+row("R-EDIT-05", "여러 블록 선택. 고를 수 있는 범위는 [[#^r-edit\\|R-EDIT-22]] → [[04-navigation-and-selection#여러 블록 선택\\|상세]]")
+row("R-EDIT-06", "선택한 블록들을 새 제어 블록 안에 넣어 감싸기 (IDE의 \"Surround With\"와 같은 기능) → [[05-editing-commands#감싸기 · 풀기\\|상세]]")
+row("R-EDIT-13", "제어 블록 접기/펼치기: 제어 블록의 안쪽을 접는다. If·Case는 갈래별로 → [[06-folding#접기 · 펼치기\\|상세]]")
+row("R-EDIT-14", "접기 영역: 선택 영역을 접기 영역으로 만들어 접고 펼친다. 이름은 [[#^r-edit\\|R-EDIT-23]], 파일에 저장하는 것은 [[#^r-fmt\\|R-FMT-11]] → [[06-folding#접기 · 펼치기\\|상세]]")
 REQ.write_text(t, encoding="utf-8", newline="\n")
 
 TARGET = {"여러 블록 선택 규칙": ("r-edit", "R-EDIT-05"), "감싸기 · 풀기": ("r-edit", "R-EDIT-06"), "접기 · 펼치기": ("r-edit", "R-EDIT-13")}
