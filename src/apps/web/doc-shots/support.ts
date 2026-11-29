@@ -486,3 +486,292 @@ export async function annotate(
   await page.screenshot({ path: assetPath(name) });
   report(name, { width, height });
 }
+
+// ---------------------------------------------------------------------------------------------
+// Paths: one picture of a diagram with the way the selection went drawn over it
+
+export type PathSide = 'left' | 'right' | 'top' | 'bottom';
+/** A place the selection stopped at: the box of its selection outline (page coordinates). */
+export type PathStop = { box: Box; side?: PathSide };
+export type PathPanel = {
+  /** The diagram with nothing selected (`drawingPng`). */
+  shot: Shot;
+  stops: ReadonlyArray<PathStop>;
+  /** `keys[i]` is the key pressed to go from `stops[i]` to `stops[i + 1]`. */
+  keys: ReadonlyArray<string>;
+  /** The edge the badges sit on and the arrows bow away from, unless a stop says otherwise. */
+  side?: PathSide;
+  color?: string;
+  caption: string;
+  note?: string;
+  /** A key that moves nothing: its cap is drawn beside the last stop with "움직이지 않음". */
+  stay?: string;
+};
+
+type Vec = { x: number; y: number };
+const pathInk = '#d9480f';
+const badgeR = 12;
+const headLength = 11;
+const stayLabelWidth = 84;
+
+function unit(v: Vec): Vec {
+  const length = Math.hypot(v.x, v.y);
+  return length === 0 ? { x: 0, y: 0 } : { x: v.x / length, y: v.y / length };
+}
+function plus(a: Vec, b: Vec, k = 1): Vec {
+  return { x: a.x + k * b.x, y: a.y + k * b.y };
+}
+function dot(a: Vec, b: Vec): number {
+  return a.x * b.x + a.y * b.y;
+}
+function outward(side: PathSide): Vec {
+  if (side === 'left') return { x: -1, y: 0 };
+  if (side === 'right') return { x: 1, y: 0 };
+  return side === 'top' ? { x: 0, y: -1 } : { x: 0, y: 1 };
+}
+const num = (value: number): string => value.toFixed(1);
+
+type Leg = { start: Vec; c1: Vec; c2: Vec; end: Vec; u: Vec; key: string };
+type Chip = { x: number; y: number; key: string; u: Vec; len: number; leg: number; stay?: boolean };
+type Prepared = {
+  panel: PathPanel;
+  pieces: string[];
+  chips: Chip[];
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+};
+
+/**
+ * The selection's way over a picture of the diagram: a numbered badge at each place it stopped,
+ * curved arrows between, and the key that was pressed beside each arrow. Each panel is one
+ * picture; several panels sit side by side.
+ */
+export async function pathFigure(
+  page: Page,
+  name: string,
+  panels: ReadonlyArray<PathPanel>,
+): Promise<{ width: number; height: number }> {
+  await page.setViewportSize({ width: 1600, height: 900 });
+  const kbdCss = `kbd{display:inline-block;background:#fff;border:1px solid #aab2c0;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font:700 13px/1.4 Consolas,"Courier New",monospace;color:#1f2430;white-space:nowrap}
+    .stay{font:13px/1.3 "Malgun Gothic","Segoe UI",system-ui,sans-serif;color:#4a5261;white-space:nowrap}`;
+  const allKeys = [...new Set(panels.flatMap((panel) => [...panel.keys, panel.stay ?? '']))].filter(
+    (key) => key !== '',
+  );
+  await page.setContent(
+    `<style>${kbdCss}</style><div style="position:absolute;left:0;top:0">${allKeys
+      .map((key) => `<kbd data-k="${escapeHtml(key)}">${escapeHtml(key)}</kbd>`)
+      .join('<br>')}</div>`,
+  );
+  const sizes = await page.evaluate(() => {
+    const out: Record<string, { w: number; h: number }> = {};
+    document.querySelectorAll('kbd').forEach((element) => {
+      const rect = element.getBoundingClientRect();
+      out[element.getAttribute('data-k') ?? ''] = { w: rect.width, h: rect.height };
+    });
+    return out;
+  });
+  const chipSize = (key: string): { w: number; h: number } => sizes[key] ?? { w: 30, h: 22 };
+  const chipWidth = (chip: Chip): number =>
+    chip.stay === true ? chipSize(chip.key).w + 8 + stayLabelWidth : chipSize(chip.key).w;
+  const overlaps = (a: Chip, b: Chip): boolean =>
+    Math.abs(a.x - b.x) < (chipWidth(a) + chipWidth(b)) / 2 + 3 &&
+    Math.abs(a.y - b.y) < (chipSize(a.key).h + chipSize(b.key).h) / 2 + 1;
+
+  const prepared: Prepared[] = panels.map((panel) => {
+    const { shot } = panel;
+    const color = panel.color ?? pathInk;
+    const sideOf = (stop: PathStop): PathSide => stop.side ?? panel.side ?? 'right';
+    const anchors: Vec[] = panel.stops.map((stop) => {
+      const b = { ...stop.box, x: stop.box.x - shot.x, y: stop.box.y - shot.y };
+      const row = Math.min(b.height / 2, 18);
+      const side = sideOf(stop);
+      if (side === 'right') return { x: b.x + b.width + 16, y: b.y + row };
+      if (side === 'left') return { x: b.x - 16, y: b.y + row };
+      if (side === 'top') return { x: b.x + b.width * 0.4, y: b.y - 14 };
+      return { x: b.x + b.width * 0.4, y: b.y + b.height + 14 };
+    });
+    // Stops closer than a badge and a half stagger outward in turn, so their arrows have room.
+    anchors.forEach((p, index) => {
+      const stop = panel.stops[index];
+      const before = anchors[index - 1];
+      const after = anchors[index + 1];
+      if (stop === undefined || index % 2 === 0) return;
+      const side = sideOf(stop);
+      if (side === 'top' || side === 'bottom') return;
+      const near = [before, after].some(
+        (other) => other !== undefined && Math.abs(other.y - p.y) < 40,
+      );
+      if (near) p.x += outward(side).x * 22;
+    });
+    const legs: Leg[] = [];
+    anchors.forEach((p, index) => {
+      const q = anchors[index + 1];
+      const stop = panel.stops[index];
+      if (q === undefined || stop === undefined) return;
+      const side = sideOf(stop);
+      const u = outward(side);
+      const d = Math.hypot(q.x - p.x, q.y - p.y);
+      const sideways = side === 'top' || side === 'bottom';
+      const bow = (sideways ? Math.min(40, 24 + 0.08 * d) : Math.min(76, 34 + 0.2 * d)) / 0.75;
+      const m = Math.max(dot(p, u), dot(q, u));
+      const c1 = plus(p, u, m - dot(p, u) + bow);
+      const c2 = plus(q, u, m - dot(q, u) + bow);
+      const diff = { x: q.x - p.x, y: q.y - p.y };
+      const t = unit(plus(diff, u, -dot(diff, u)));
+      const start = plus(p, unit(plus(u, t, 0.3)), badgeR);
+      const end = plus(q, unit(plus(u, t, -0.3)), badgeR);
+      legs.push({ start, c1, c2, end, u, key: panel.keys[index] ?? '' });
+    });
+
+    const pieces: string[] = [];
+    const xs: number[] = [0, shot.width];
+    const ys: number[] = [0, shot.height];
+    const include = (x: number, y: number, r = 0): void => {
+      xs.push(x - r, x + r);
+      ys.push(y - r, y + r);
+    };
+    const chips: Chip[] = [];
+    const arcPoints: { x: number; y: number; leg: number }[] = [];
+    for (const [legIndex, leg] of legs.entries()) {
+      const tangent = unit({ x: leg.end.x - leg.c2.x, y: leg.end.y - leg.c2.y });
+      const wing = { x: -tangent.y, y: tangent.x };
+      const base = plus(leg.end, tangent, -headLength);
+      const stop = plus(leg.end, tangent, -headLength + 2);
+      pieces.push(
+        `<path d="M${num(leg.start.x)} ${num(leg.start.y)} C${num(leg.c1.x)} ${num(leg.c1.y)} ${num(leg.c2.x)} ${num(leg.c2.y)} ${num(stop.x)} ${num(stop.y)}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>`,
+        `<polygon points="${num(leg.end.x)},${num(leg.end.y)} ${num(base.x + 6.5 * wing.x)},${num(base.y + 6.5 * wing.y)} ${num(base.x - 6.5 * wing.x)},${num(base.y - 6.5 * wing.y)}" fill="${color}"/>`,
+      );
+      // A long arrow (one that jumps over other stops) puts its key cap near its start, clear of
+      // the caps of the short arrows beside it.
+      const k = Math.hypot(leg.end.x - leg.start.x, leg.end.y - leg.start.y) > 70 ? 0.12 : 0.5;
+      const at = (a: number, b: number, c: number, d: number): number =>
+        (1 - k) ** 3 * a + 3 * (1 - k) ** 2 * k * b + 3 * (1 - k) * k * k * c + k ** 3 * d;
+      const mid = {
+        x: at(leg.start.x, leg.c1.x, leg.c2.x, leg.end.x),
+        y: at(leg.start.y, leg.c1.y, leg.c2.y, leg.end.y),
+      };
+      const size = chipSize(leg.key);
+      const reach =
+        (Math.abs(leg.u.x) * size.w + Math.abs(leg.u.y) * size.h) / 2 + (k < 0.5 ? 20 : 7);
+      const center = plus(mid, leg.u, reach);
+      chips.push({
+        x: center.x,
+        y: center.y,
+        key: leg.key,
+        u: leg.u,
+        len: Math.hypot(leg.end.x - leg.start.x, leg.end.y - leg.start.y),
+        leg: legIndex,
+      });
+      for (let s = 0; s <= 40; s += 1) {
+        const r = s / 40;
+        const w0 = (1 - r) ** 3;
+        const w1 = 3 * (1 - r) ** 2 * r;
+        const w2 = 3 * (1 - r) * r * r;
+        const w3 = r ** 3;
+        const x = w0 * leg.start.x + w1 * leg.c1.x + w2 * leg.c2.x + w3 * leg.end.x;
+        const y = w0 * leg.start.y + w1 * leg.c1.y + w2 * leg.c2.y + w3 * leg.end.y;
+        arcPoints.push({ x, y, leg: legIndex });
+        include(x, y, 3);
+      }
+    }
+    anchors.forEach((p, index) => {
+      include(p.x, p.y, badgeR + 1);
+      pieces.push(
+        `<circle cx="${num(p.x)}" cy="${num(p.y)}" r="${String(badgeR)}" fill="${color}"/>`,
+        `<text x="${num(p.x)}" y="${num(p.y)}" dy="0.36em" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="15">${String(index + 1)}</text>`,
+      );
+    });
+    const lastAnchor = anchors[anchors.length - 1];
+    const lastStop = panel.stops[panel.stops.length - 1];
+    if (panel.stay !== undefined && lastAnchor !== undefined && lastStop !== undefined) {
+      const u = outward(sideOf(lastStop));
+      const total = chipSize(panel.stay).w + 8 + stayLabelWidth;
+      const along = Math.abs(u.x) === 1 ? u : { x: 1, y: 0 };
+      const center = plus(
+        plus(lastAnchor, along, badgeR + 10 + total / 2),
+        { x: 0, y: u.y },
+        Math.abs(u.y) * (badgeR + 16),
+      );
+      chips.push({ x: center.x, y: center.y, key: panel.stay, u, len: 0, leg: -1, stay: true });
+    }
+    // A cap that meets another is pushed outward until it is free; the short arrows' caps stay put.
+    const placed: Chip[] = [];
+    [...chips]
+      .sort((a, b) => a.len - b.len)
+      .forEach((chip) => {
+        for (let guard = 0; guard < 20; guard += 1) {
+          const onArc = arcPoints.some(
+            (point) =>
+              point.leg !== chip.leg &&
+              Math.abs(point.x - chip.x) < chipWidth(chip) / 2 + 3 &&
+              Math.abs(point.y - chip.y) < chipSize(chip.key).h / 2 + 3,
+          );
+          if (!onArc && !placed.some((other) => overlaps(chip, other))) break;
+          const step =
+            Math.abs(chip.u.x) * chipWidth(chip) + Math.abs(chip.u.y) * chipSize(chip.key).h;
+          chip.x += chip.u.x * (step / 2 + 4);
+          chip.y += chip.u.y * (step / 2 + 4);
+        }
+        placed.push(chip);
+        xs.push(chip.x - chipWidth(chip) / 2, chip.x + chipWidth(chip) / 2);
+        ys.push(chip.y - chipSize(chip.key).h / 2, chip.y + chipSize(chip.key).h / 2);
+      });
+    return {
+      panel,
+      pieces,
+      chips,
+      left: Math.floor(Math.min(...xs)) - 2,
+      top: Math.floor(Math.min(...ys)) - 2,
+      right: Math.ceil(Math.max(...xs)) + 2,
+      bottom: Math.ceil(Math.max(...ys)) + 2,
+    };
+  });
+
+  // Every panel gets the same vertical extent, so the pictures sit side by side on one line.
+  const topOf = Math.min(...prepared.map((p) => p.top));
+  const bottomOf = Math.max(...prepared.map((p) => p.bottom));
+  const height = bottomOf - topOf;
+  const parts = prepared.map(({ panel, pieces, chips, left, right }) => {
+    const { shot } = panel;
+    const width = right - left;
+    const chipHtml = chips
+      .map((chip) => {
+        const size = chipSize(chip.key);
+        if (chip.stay === true) {
+          const total = chipWidth(chip);
+          return `<div style="position:absolute;left:${num(chip.x - total / 2 - left)}px;top:${num(chip.y - size.h / 2 - topOf)}px;display:flex;align-items:center;gap:8px"><kbd>${escapeHtml(chip.key)}</kbd><span class="stay">움직이지 않음</span></div>`;
+        }
+        return `<kbd style="position:absolute;left:${num(chip.x - size.w / 2 - left)}px;top:${num(chip.y - size.h / 2 - topOf)}px">${escapeHtml(chip.key)}</kbd>`;
+      })
+      .join('');
+    const note =
+      panel.note === undefined
+        ? ''
+        : `<div class="note"><span class="tag">알림</span>${escapeHtml(panel.note)}</div>`;
+    return `<div class="panel" style="width:${String(Math.max(width, 200))}px">
+         <div style="position:relative;width:${String(width)}px;height:${String(height)}px">
+           <img src="data:image/png;base64,${shot.png.toString('base64')}" style="position:absolute;left:${String(-left)}px;top:${String(-topOf)}px;width:${String(shot.width)}px;height:${String(shot.height)}px;box-sizing:border-box;border:1px solid #d5dae2;border-radius:6px">
+           <svg style="position:absolute;left:0;top:0" width="${String(width)}" height="${String(height)}" viewBox="${String(left)} ${String(topOf)} ${String(width)} ${String(height)}">${pieces.join('')}</svg>
+           ${chipHtml}
+         </div>
+         <div class="cap">${escapeHtml(panel.caption)}</div>${note}
+       </div>`;
+  });
+  await page.setContent(
+    `<style>
+      html,body{margin:0;background:#fff;font-family:"Malgun Gothic","Segoe UI",system-ui,sans-serif;word-break:keep-all}
+      #fig{display:inline-flex;align-items:flex-start;gap:20px;padding:16px;background:#fff}
+      .panel{flex:none}
+      .cap{margin-top:12px;font-size:15px;font-weight:600;color:#1f2430;line-height:1.35}
+      .note{margin-top:8px;padding:6px 8px;background:#f3f5f8;border:1px solid #d5dae2;border-radius:4px;font-size:13px;color:#1f2430;line-height:1.4}
+      .tag{display:inline-block;margin-right:6px;padding:0 5px;border-radius:3px;background:#2b3240;color:#fff;font-size:11px;font-weight:600}
+      ${kbdCss}
+    </style><div id="fig">${parts.join('')}</div>`,
+  );
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(200);
+  await page.locator('#fig').screenshot({ path: assetPath(name) });
+  return report(name, await boxOf(page, '#fig'));
+}
