@@ -325,7 +325,7 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 | T-0130 | 헤더의 모양을 바꾼다 | [[01-requirements#^r-lay\|R-LAY-10]] |
 | T-0131 | 01-model 4: 같은 설정이면 내용은 그대로다 | - |
 | T-0132 | "Event n"이나 "Method n"이고, n은 쓰이지 않은 가장 작은 수다 | [[01-requirements#^r-blk\|R-BLK-10]] |
-| T-2442 | is in the drawing language of the document: German says Ereignis and Methode | [[01-requirements#^r-nfr\|R-NFR-04]] |
+| T-2442 | 문서의 그림 문구 언어로 쓴다: 독일어는 Ereignis와 Methode라고 한다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-1800 | 괄호 안을 비우면 인자를 지우고, 아무것도 채우지 않는다 | [[ux-decisions\|UX CB18]] |
 
 ^t-packages-core-src-commands-diagram-test-ts
@@ -1437,7 +1437,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-0295 | 저장하지 않은 동안 파일 이름에 ●를 보인다 | [[ux-decisions\|UX W3]] |
 | T-0296 | 메뉴의 이름을 화면 언어로 보인다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-1491 | 도움말 › 알고리즘 갤러리는 사용법 바로 아래에 있고, 화면 언어의 갤러리를 연다 | [[ux-decisions\|UX GL2]] |
-| T-2469 | Help › Privacy Policy, between What’s New and About, opens the page the shell gives, and is missing without one | - |
+| T-2469 | 도움말 › 개인정보 처리방침은 새로운 기능과 AriadneNSD에 대하여 사이에 있고, 셸이 주는 페이지를 열며, 셸이 주지 않으면 없다 | - |
 | T-1172 | 도움말 › AI에게 그려 달라고 하기는 알고리즘 갤러리 바로 다음에 있고, 화면 언어의 사용법에서 AI 꼭지를 연다 | [[ux-decisions\|UX LG7]] |
 | T-0297 | 클릭은 뒤에 삽입하고, `Shift`+클릭은 앞에, `Ctrl`+클릭은 감싼다. 처리 블록은 감쌀 수 없다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
 | T-0298 | 4px를 넘게 움직인 누름은 클릭 대신 드래그로 엔진에 전달한다 | [[01-requirements#^r-edit\|R-EDIT-09]] |
@@ -1492,7 +1492,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-1632 | 페이지 스크립트가 갤러리 스크립트보다 먼저 다이어그램의 선을 맞춘다 (crisp-lines.js) | - |
 | T-1490 | 페이지는 서로, 그리고 앱과 그 언어의 사용법으로 링크한다 | - |
 | T-1563 | 독일어 페이지는 다른 두 페이지와 독일어 사용법으로 링크하고, 그 페이지들도 독일어 페이지로 링크한다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
-| T-2470 | the footer of each page links the privacy policy of its language (06-web 5.3) | - |
+| T-2470 | 각 페이지의 바닥글은 자기 언어의 개인정보 처리방침을 링크한다 (06-web 5.3) | - |
 
 ^t-apps-gallery-build-test-ts
 
@@ -1533,30 +1533,30 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 
 ### [단위] `apps/web/scripts/site-privacy.test.ts`
 
-The privacy policy (06-web 5.3) across the site. Vitest · 테스트 5개.
+사이트 전체의 개인정보 처리방침 (06-web 5.3). Vitest · 테스트 5개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2466 | the user guide links the page in its own language | - |
-| T-2467 | the documentation site links the page in its footer and loads it for real | - |
-| T-2468 | the documentation site takes no font, style or script from another server | - |
-| T-2471 | the app, the user guide and the gallery load nothing from another server but the analytics beacon | - |
-| T-2472 | no part of the site loads the analytics beacon in a browser that sends GPC or Do Not Track | - |
+| T-2466 | 사용법은 자기 언어의 그 페이지를 링크한다 | - |
+| T-2467 | 문서 사이트는 바닥글에 그 페이지를 링크하고, 실제로 불러온다 | - |
+| T-2468 | 문서 사이트는 글꼴 · 스타일 · 스크립트를 다른 서버에서 가져오지 않는다 | - |
+| T-2471 | 앱 · 사용법 · 갤러리는 방문 수 신호기 말고는 다른 서버에서 아무것도 불러오지 않는다 | - |
+| T-2472 | 브라우저가 GPC나 Do Not Track을 보내면 사이트의 어느 곳도 방문 수 신호기를 불러오지 않는다 | - |
 
 ^t-apps-web-scripts-site-privacy-test-ts
 
 ### [단위] `apps/web/src/privacy-pages.test.ts`
 
-The privacy policy (06-web 5.3). Vitest · 테스트 6개.
+개인정보 처리방침 (06-web 5.3). Vitest · 테스트 6개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2461 | the three pages have the same sections in the same order, and one on their own country’s law | - |
-| T-2462 | each page names its language, links the other two and the editor, and says the German text counts | - |
-| T-2463 | the controller is the operator’s name and report@ariadnensd.com, no other address | - |
-| T-2464 | the pages ask no other server for anything and carry no analytics beacon | - |
-| T-2465 | the three pages carry the same date | - |
-| T-2460 | Help › Privacy Policy opens the page in the screen language | [[01-requirements#^r-nfr\|R-NFR-04]] |
+| T-2461 | 세 페이지는 같은 절을 같은 순서로 가지며, 각자 자기 나라의 법에 관한 절이 하나 있다 | - |
+| T-2462 | 각 페이지는 자기 언어를 밝히고, 다른 두 페이지와 편집기로 가는 링크를 두며, 독일어 본문이 기준임을 알린다 | - |
+| T-2463 | 책임자는 운영자의 이름과 report@ariadnensd.com이고, 다른 주소는 없다 | - |
+| T-2464 | 페이지는 다른 서버에 아무것도 요청하지 않고 방문 수 신호기도 싣지 않는다 | - |
+| T-2465 | 세 페이지는 같은 날짜를 단다 | - |
+| T-2460 | 도움말 › 개인정보 처리방침은 화면 언어의 페이지를 연다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
 
 ^t-apps-web-src-privacy-pages-test-ts
 
@@ -1633,8 +1633,8 @@ The privacy policy (06-web 5.3). Vitest · 테스트 6개.
 | T-0534 | UI 카탈로그는 모든 언어에 모든 키가 있고 자리표시가 같음 | [[03-quality-attribute-scenarios#1. 목록\|QA-13]], [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-0535 | 키 하나는 한 카탈로그에만 있다(UI는 제 카탈로그로 먼저 옮김) | [[03-quality-attribute-scenarios#1. 목록\|QA-13]] |
 | T-2301 | 만들 수 있는 블록 종류마다 명령 제목, 드래그 라벨, 툴바 이름이 있다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2320 | the German unwrap and fold notices name If and Case as Verzweigung and Fallauswahl, like the toolbar | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2321 | in German, every unwrap and fold notice for a block kind carries its toolbar name | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2320 | 독일어의 풀기 · 접기 알림은 툴바처럼 If와 Case를 Verzweigung과 Fallauswahl로 부른다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2321 | 독일어에서는 블록 종류마다 풀기 · 접기 알림이 툴바의 이름을 그대로 쓴다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-editor-src-i18n-messages-test-ts
 
@@ -2639,14 +2639,14 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | --- | --- | :---: |
 | T-1113 | fold: 접힌 분기는 "블록 n개" 한 줄이고, 그 안의 블록은 그 줄의 상자를 받는다 | - |
 | T-1114 | fold: 접힌 줄은 그림 문구의 언어로 표시하고, 제어 블록 안의 블록까지 센다 | - |
-| T-2440 | fold: a folded row of one block is worded in the singular | [[01-requirements#^r-nfr\|R-NFR-04]] |
+| T-2440 | fold: 블록 하나가 접힌 줄은 단수 문구로 표시한다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-1115 | fold: 뷰 상태가 가리키는 없는 id는 무시한다 | - |
 | T-1116 | fold: 접힌 접기 영역은 기본 이름이 든 한 칸이고, 그 안의 블록은 그 칸의 상자를 받는다 | - |
 | T-1117 | fold: 이름 띠를 켠 펴진 접기 영역은 맨 위에 띠가 있고, 그 안의 블록 뒤에 렌더링한다 | - |
 | T-1118 | fold: 테두리 안의 테두리는 양옆과 아래로 들어가고, 이어진 테두리 사이에는 틈이 있다 | - |
 | T-1119 | fold: 이름 띠를 끄면 펴진 접기 영역은 없는 것과 똑같이 렌더링한다 | - |
 | T-1120 | fold: 기본 이름은 첫 블록의 첫 줄이고, 텍스트가 없으면 "(빈 블록)"이다 | - |
-| T-2441 | fold: the default name counts one other block in the singular | [[01-requirements#^r-nfr\|R-NFR-04]] |
+| T-2441 | fold: 기본 이름은 다른 블록이 하나일 때 단수로 센다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-1121 | fold: 테두리와 접힌 칸은 접기 영역의 색으로 그리고, 기본 이름은 기울여 쓴다 | - |
 | T-1174 | 펼친 접기 영역은 이름 띠 아래의 구조선을 렌더링한다 | [[defects#BUG-16\|BUG-16]] |
 | T-1122 | peek: 펴 보인 호출 블록은 띠 아래에 Method의 블록을 자기 id 뒤의 화면 id로 보인다 | - |
@@ -2700,7 +2700,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | T-0463 | 모양이 있는 헤더는 모자(16px) + 텍스트 + 2·pad-y 높이이고, 본문 위에 있다 | - |
 | T-0464 | 모양이 있는 헤더의 폭은 적어도 텍스트 + 2·pad-x + 24px다 | - |
 | T-0465 | "제목처럼" 헤더는 16 + 18 + 6 = 40px 높이이고 여백이 없다 | - |
-| T-2443 | the label over a header like a title is in the drawing language | [[01-requirements#^r-nfr\|R-NFR-04]] |
+| T-2443 | 제목처럼 보이는 헤더 위의 라벨은 그림 문구의 언어로 쓴다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-0466 | 헤더 없는 다이어그램은 헤더 노드가 없고 블록에서 클릭된다 | - |
 | T-0467 | 02-layout 1.1: 헤더는 그 위 어디서나 클릭된다 | - |
 | T-0468 | Method를 Event 오른쪽에 88px 떨어뜨려 둔다 | - |
