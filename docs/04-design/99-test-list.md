@@ -145,7 +145,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 | T-0052 | 03-editor 6.4: 편집 명령은 거절하고, 이동과 복사는 그대로 된다 | - |
 | T-0521 | 붙여넣기 바로 뒤의 저장은 붙여넣기를 기다린다 | - |
 | T-0053 | 03-editor 5: 등록부는 명령마다 키와 제목을 준다 | - |
-| T-2300 | every shown command of the registry has a title in the catalog | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2300 | 레지스트리에 보이는 명령마다 카탈로그에 제목이 있다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-0542 | `v`를 다시 누르면 비주얼 모드를 떠나고, 범위는 끝난 위치로 줄어든다 | - |
 | T-0543 | `Esc`는 비주얼 모드도 같은 방법으로 떠나되, 선택은 풀지 않는다 | - |
 | T-0544 | 비주얼 모드에서 명령 키는 범위에 실행되고 비주얼 모드를 끝낸다 | - |
@@ -162,11 +162,11 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ### [단위] `packages/core/src/commands/and-then.test.ts`
 
-Two commands as one (ADR-0056). Vitest · 테스트 1개.
+명령 둘을 하나로(ADR-0056). Vitest · 테스트 1개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2407 | ADR-0056: runs the second command on what the first made; a refusal of either is the result, and the caller picks whose touched ids it carries | - |
+| T-2407 | ADR-0056: 두 번째 명령을 첫 명령이 만든 것에 실행하고, 어느 쪽이든 거절하면 그것이 결과이며, 누구의 touched id를 실을지는 호출한 쪽이 고른다 | - |
 
 ^t-packages-core-src-commands-and-then-test-ts
 
@@ -234,7 +234,7 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 | T-0079 | 매개변수를 인자로 담은 호출 블록을 삽입한다 | [[01-requirements#^r-blk\|R-BLK-07]] |
 | T-0080 | 아무것도 받지 않는 Method는 빈 인자를 받는다 | [[01-requirements#^r-blk\|R-BLK-07]] |
 | T-0081 | 조작 규칙 2: 빈 블록의 위치를 차지한다 | - |
-| T-0082 | joins a fold region at its end; with `inside: null` it stays outside, as at the diagram end | [[ux-decisions\|UX MD1]] |
+| T-0082 | 접기 영역의 끝에 합류하고, `inside: null`이면 다이어그램 끝처럼 밖에 남는다 | [[ux-decisions\|UX MD1]] |
 | T-0083 | Method는 자기 자신을 호출할 수 있다 | [[01-requirements#^r-blk\|R-BLK-07]] |
 | T-0084 | Method만 호출할 수 있다 | [[01-requirements#^r-blk\|R-BLK-07]] |
 | T-0085 | 선택한 것에서 새 Method를 만들고 호출하기를 한 번에 | [[01-requirements#^r-blk\|R-BLK-07]] |
@@ -259,7 +259,7 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 | --- | --- | :---: |
 | T-0089 | 복사는 하위 트리 전체와 범위 안의 접기 영역을 가져간다 | [[01-requirements#^r-edit\|R-EDIT-10]] |
 | T-0090 | 붙여넣기는 새 id의 사본을 선택한 블록 뒤에 둔다 | [[01-requirements#^r-edit\|R-EDIT-10]] |
-| T-1603 | M87 F4: paste at a place inside no region stays outside the fold regions starting there | - |
+| T-1603 | M87 F4: 어느 영역에도 속하지 않는 자리에 붙여넣으면 거기서 시작하는 접기 영역 밖에 남는다 | - |
 | T-0091 | 01-model 1.7: 붙여넣은 접기 영역은 새 id로 바뀐다 | - |
 | T-0092 | 빈 블록에 붙여넣으면 그 위치를 차지한다 | [[01-requirements#^r-edit\|R-EDIT-10]] |
 | T-0093 | 01-model 3.6: 이 문서에 없는 Method를 호출하는 블록을 붙여 넣으면 이름 호출이 된다 | - |
@@ -413,20 +413,20 @@ extractMethod(새 Method로 빼기). Vitest · 테스트 13개.
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0138 | 선택한 블록 뒤에 처리 블록을 삽입한다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
-| T-0139 | inserts before or after the block of the place | [[01-requirements#^r-edit\|R-EDIT-01]] |
+| T-0139 | 그 자리의 블록 앞이나 뒤에 삽입한다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
 | T-0140 | R-BLK-01..06: 새 제어 블록은 텍스트가 비어 있고 안의 블록도 비어 있다 | - |
 | T-0141 | 빈 블록 위에 삽입한 제어 블록은 그 위치를 차지한다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
 | T-0142 | 빈 블록 위의 처리 블록은 아무것도 바꾸지 않는다(편집기가 그 블록을 연다) | [[01-requirements#^r-edit\|R-EDIT-01]] |
 | T-0143 | besideEmpty이면 처리 블록이 빈 블록 옆에 간다 | [[ux-decisions\|UX KP2]] |
-| T-2012 | ADR-0054: with besideEmpty a control block and a pasted block go next to the empty block too | - |
+| T-2012 | ADR-0054: besideEmpty이면 제어 블록과 붙여넣은 블록도 빈 블록 옆으로 간다 | - |
 | T-0144 | 분기의 블록을 선택했으면 그 분기 안에 삽입한다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
-| T-0145 | inserts at the end of a diagram body, in no fold region (the place when nothing is selected) | [[01-requirements#^r-edit\|R-EDIT-01]] |
+| T-0145 | 다이어그램 본문의 끝에, 접기 영역 밖에 삽입한다(선택한 것이 없을 때의 자리) | [[01-requirements#^r-edit\|R-EDIT-01]] |
 | T-0146 | 01-model 4.3 (UX MD1): 안의 블록을 선택했을 때 접기의 끝에 삽입한 블록은 접기에 든다 | - |
 | T-1500 | 조작 규칙 7: 본문 끝에 드롭한 블록은 거기서 끝나는 접기 영역 밖에 놓인다 | - |
 | T-1583 | 조작 규칙 7: 접기 영역의 가장자리에 드롭한 블록은 그 밖에, 둘러싼 접기 영역들 안에 남는다 | - |
 | T-0148 | 01-model 4.3: 접기의 양 끝 사이에 삽입한 블록은 그 안에 든다 | - |
 | T-0149 | 01-model 1.7: 새 id는 주어진 생성기에서 온다 | - |
-| T-0150 | refuses a place next to a block that is not there | [[01-requirements#^r-edit\|R-EDIT-01]] |
+| T-0150 | 없는 블록 옆의 자리는 거절한다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
 
 ^t-packages-core-src-commands-insert-test-ts
 
@@ -442,16 +442,16 @@ moveTo(드래그 앤 드롭). Vitest · 테스트 10개.
 | T-0154 | 제자리에 드롭한 블록은 아무것도 바꾸지 않는다 | [[01-requirements#^r-edit\|R-EDIT-09]] |
 | T-1501 | 조작 규칙 7: 본문 끝에 드롭한 블록들은 거기서 끝나는 접기 영역 밖에 놓인다 | - |
 | T-1584 | 조작 규칙 7: 접기 영역의 가장자리에 드롭한 블록들은 그 밖에, 둘러싼 접기 영역들 안에 남는다 | - |
-| T-1900 | ADR-0054: blocks moved within a sequence keep the fold regions the result keeps apart | - |
-| T-1901 | ADR-0054: of two regions the result makes equal, one goes; a region that did not take the blocks in is not stretched | - |
-| T-1902 | ADR-0054: with the place as one value, blocks next to where they are can leave or enter a region, and an empty block can stay | - |
+| T-1900 | ADR-0054: 시퀀스 안에서 옮긴 블록은 결과가 따로 두는 접기 영역을 그대로 둔다 | - |
+| T-1901 | ADR-0054: 결과가 같게 만드는 두 영역 중 하나는 사라지고, 블록을 받지 않은 영역은 늘어나지 않는다 | - |
+| T-1902 | ADR-0054: 자리를 한 값으로 두면, 제자리 옆의 블록이 영역을 나가거나 들어갈 수 있고 빈 블록은 남을 수 있다 | - |
 | T-0155 | 블록을 자기 안에 드롭하기는 거절한다 | [[01-requirements#^r-edit\|R-EDIT-09]] |
 
 ^t-packages-core-src-commands-move-to-test-ts
 
 ### [단위] `packages/core/src/commands/move.test.ts`
 
-move left and right (branches). Vitest · 테스트 3개.
+좌우 이동(분기). Vitest · 테스트 3개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -507,17 +507,17 @@ move left and right (branches). Vitest · 테스트 3개.
 
 ### [단위] `packages/core/src/model/block-kinds.test.ts`
 
-Tests made from the table of block kinds (ADR-0055). Vitest · 테스트 7개.
+블록 종류 표에서 만든 테스트(ADR-0055). Vitest · 테스트 7개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2200 | the table lists the kinds of the model, the call block among them | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2201 | a new block keeps the invariants: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2202 | a block is written to the file and read back the same: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2203 | a block is laid out and drawn: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2311 | a call block keeps the invariants, round-trips and is drawn | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2312 | a block with non-empty text is written to the file and read back the same: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2313 | changing one branch with withChildSeqs keeps unchanged sibling branches shared | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2200 | 표는 모델의 종류를 나열하고, 호출 블록도 그 안에 있다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2201 | 새 블록은 불변식을 지킨다: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2202 | 블록을 파일에 쓰고 다시 읽어도 같다: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2203 | 블록이 배치되어 그려진다: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2311 | 호출 블록은 불변식을 지키고, 저장 후 다시 읽어도 같으며, 그려진다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2312 | 텍스트가 있는 블록을 파일에 쓰고 다시 읽어도 같다: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2313 | `withChildSeqs`로 분기 하나를 바꿔도 바뀌지 않은 형제 분기는 공유된 채 남는다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-core-src-model-block-kinds-test-ts
 
@@ -674,19 +674,19 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/commands/command-table.test.ts`
 
-The table of commands (interaction rules "명령마다 받는 대상", C1; ADR-0054). Vitest · 테스트 9개. 파일 전체가 확인하는 것: [[ux-decisions|UX TG7]].
+명령 표(조작 규칙 "명령마다 받는 대상", C1; ADR-0054). Vitest · 테스트 9개. 파일 전체가 확인하는 것: [[ux-decisions|UX TG7]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2112 | a row that does not go up takes the selected thing only; one that goes up takes the nearest | - |
-| T-2116 | the kinds of selection a row can apply to follow from what it takes and goes up to | - |
-| T-2113 | from a block inside a branch the branch moves and the status bar names it; from its label it says nothing | [[ux-decisions\|UX TG7]] |
-| T-2117 | a branch of a parallel block has no label to name; the note of a swapped If stays | [[ux-decisions\|UX TG7]] |
-| T-2118 | outside a branch the move to the side is not available, and says why | [[ux-decisions\|UX TG7]] |
-| T-2114 | from the empty default cell the branch holding its Case moves; a Case in no branch refuses | [[ux-decisions\|UX TG7]] |
-| T-2115 | copy takes the blocks of the branch, and a fold region made there holds them | [[ux-decisions\|UX TG7]] |
-| T-2208 | interaction rules 4: a fold region made on a folded branch shown inside an opened call block opens the branch, so the region shows and its name opens | - |
-| T-2209 | a fold region of the Method named inside an opened call block is not removed there | [[01-requirements#^r-edit\|R-EDIT-16]] |
+| T-2112 | 위로 올라가지 않는 행은 선택한 것만 받고, 올라가는 행은 가장 가까운 것을 받는다 | - |
+| T-2116 | 행이 적용될 수 있는 선택의 종류는 그 행이 받는 것과 올라가는 곳에서 나온다 | - |
+| T-2113 | 분기 안의 블록에서는 분기가 움직이고 상태 표시줄이 이름을 알리며, 분기 라벨에서는 아무 말도 하지 않는다 | [[ux-decisions\|UX TG7]] |
+| T-2117 | 병렬 블록의 분기에는 이름 붙일 라벨이 없고, 바꾼 If의 안내는 남는다 | [[ux-decisions\|UX TG7]] |
+| T-2118 | 분기 밖에서는 옆으로 이동할 수 없고, 그 까닭을 알린다 | [[ux-decisions\|UX TG7]] |
+| T-2114 | 빈 default 칸에서는 그 Case를 담은 분기가 움직이고, 어느 분기에도 없는 Case는 거절한다 | [[ux-decisions\|UX TG7]] |
+| T-2115 | 복사는 분기의 블록을 가져가고, 거기에 만든 접기 영역이 그것을 담는다 | [[ux-decisions\|UX TG7]] |
+| T-2208 | 조작 규칙 4: 펼친 호출 블록 안에 보이는 접힌 분기에 접기 영역을 만들면 분기가 펼쳐져 영역이 보이고 그 이름이 열린다 | - |
+| T-2209 | 펼친 호출 블록 안에서 이름이 같은 Method의 접기 영역은 그 자리에서 지워지지 않는다 | [[01-requirements#^r-edit\|R-EDIT-16]] |
 
 ^t-packages-editor-src-commands-command-table-test-ts
 
@@ -789,57 +789,57 @@ The table of commands (interaction rules "명령마다 받는 대상", C1; ADR-0
 
 ### [단위] `packages/editor/src/commands/unwrap-selection.test.ts`
 
-What is selected after unwrapping a control block (interaction rules C3, "풀기"; UX UW1). Vitest · 테스트 8개. 파일 전체가 확인하는 것: [[ux-decisions|UX UW1]].
+제어 블록을 푼 뒤 선택되는 것(조작 규칙 C3, "풀기"; UX UW1). Vitest · 테스트 8개. 파일 전체가 확인하는 것: [[ux-decisions|UX UW1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2413 | from the empty block inside a loop, the next block is selected | - |
-| T-2414 | with the loop itself selected, the next block is selected | - |
-| T-2415 | the last block of its sequence selects the one before it | - |
-| T-2416 | inside another block, the next block of the same sequence is selected | - |
-| T-2417 | from a branch label of a block with only empty branches, the next block is selected | - |
-| T-2418 | the only block of its sequence selects the empty block that takes its place | - |
-| T-2419 | one undo brings the loop back | - |
-| T-2420 | from the empty block of an empty branch, what came out is selected | - |
+| T-2413 | 반복 안의 빈 블록에서는 다음 블록이 선택된다 | - |
+| T-2414 | 반복 자체를 선택하면 다음 블록이 선택된다 | - |
+| T-2415 | 시퀀스의 마지막 블록은 그 앞의 블록을 선택한다 | - |
+| T-2416 | 다른 블록 안에서는 같은 시퀀스의 다음 블록이 선택된다 | - |
+| T-2417 | 분기가 모두 비어 있는 블록의 분기 라벨에서는 다음 블록이 선택된다 | - |
+| T-2418 | 시퀀스의 유일한 블록은 그 자리를 대신하는 빈 블록을 선택한다 | - |
+| T-2419 | 실행 취소 한 번으로 반복이 돌아온다 | - |
+| T-2420 | 빈 분기의 빈 블록에서는 나온 것이 선택된다 | - |
 
 ^t-packages-editor-src-commands-unwrap-selection-test-ts
 
 ### [단위] `packages/editor/src/model/container-tree.test.ts`
 
-container tree (ADR-0054). Vitest · 테스트 2개.
+컨테이너 트리(ADR-0054). Vitest · 테스트 2개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-1903 | ADR-0054: every container is a node holding its blocks and fold regions, and an opened call block holds its Method read only | - |
-| T-1904 | ADR-0054 · T4: an unfolded fold region is still a node while the name bands are off, marked as not drawn | - |
+| T-1903 | ADR-0054: 모든 컨테이너는 블록과 접기 영역을 담은 노드이고, 펼친 호출 블록은 그 Method를 읽기 전용으로 담는다 | - |
+| T-1904 | ADR-0054 · T4: 이름 띠를 끄면 펼친 접기 영역도 노드로 남고, 그려지지 않음으로 표시된다 | - |
 
 ^t-packages-editor-src-model-container-tree-test-ts
 
 ### [단위] `packages/editor/src/model/tree-insert.test.ts`
 
-Where inserted and pasted blocks go (interaction rules "삽입 위치", C2, T1, T4). Vitest · 테스트 13개.
+삽입하고 붙여넣은 블록이 가는 자리(조작 규칙 "삽입 위치", C2, T1, T4). Vitest · 테스트 13개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0147 | 01-model 4.3 (UX MD1): 선택한 접기 전체의 옆에 삽입한 블록은 밖에 남는다 | - |
-| T-2005 | with a region selected whose end a region around it shares, the keys insert and paste inside that one, as a drop does | [[ux-decisions\|UX TG1]] |
-| T-2006 | above a region whose start a region around it shares, the block is inside that one | [[ux-decisions\|UX TG1]] |
-| T-2010 | with such a region selected, a control block, a pasted block and a process block go outside it and the empty block stays | [[ux-decisions\|UX TG1]] |
-| T-2011 | a drop on the edge of a region that is, begins or ends with an empty block goes beside it, not in its place | [[ux-decisions\|UX DF1]] |
-| T-2007 | a block inserted next to its end block is held as that block is; a block moved past that end leaves it | [[ux-decisions\|UX TG2]] |
-| T-2008 | each selection and side gives one place, a new branch, the default cell, or none | - |
-| T-2009 | blocks dropped right where they are, in the drawn container they are in, stay there | - |
-| T-2210 | a block dropped on the empty block right before it takes its place, as on the empty block right after it | [[ux-decisions\|UX TG5]] |
-| T-2107 | a drop before or after an element names the place the keys name with that element selected (C2) | - |
-| T-2100 | a block right after a drawn fold region, dropped at its inside end, goes into the region | [[ux-decisions\|UX TG5]] |
-| T-2101 | the last block of a drawn fold region, dropped before the block after the region, leaves the region | [[ux-decisions\|UX TG5]] |
-| T-2102 | with the name bands off the region is not drawn, so the same drops change nothing (T4) | [[ux-decisions\|UX TG5]] |
+| T-2005 | 둘러싼 영역과 끝을 공유하는 영역을 선택하면, 키로 삽입 · 붙여넣기가 드롭처럼 그 둘러싼 영역 안에서 이루어진다 | [[ux-decisions\|UX TG1]] |
+| T-2006 | 둘러싼 영역과 시작을 공유하는 영역의 위에서는 블록이 그 둘러싼 영역 안에 있다 | [[ux-decisions\|UX TG1]] |
+| T-2010 | 그런 영역을 선택하면 제어 블록, 붙여넣은 블록, 처리 블록은 그 밖으로 가고 빈 블록은 남는다 | [[ux-decisions\|UX TG1]] |
+| T-2011 | 빈 블록이거나 빈 블록으로 시작하거나 끝나는 영역의 가장자리에 놓으면 그 자리를 차지하지 않고 그 옆으로 간다 | [[ux-decisions\|UX DF1]] |
+| T-2007 | 끝 블록 옆에 삽입한 블록은 그 끝 블록처럼 묶이고, 그 끝을 넘어 옮긴 블록은 묶음을 떠난다 | [[ux-decisions\|UX TG2]] |
+| T-2008 | 선택과 방향마다 자리가 하나(새 분기, default 칸) 나오거나 없다 | - |
+| T-2009 | 그려진 컨테이너 안의 제자리에 그대로 놓은 블록은 그 자리에 남는다 | - |
+| T-2210 | 블록을 바로 앞의 빈 블록에 놓으면, 바로 뒤의 빈 블록에 놓을 때처럼 그 자리를 차지한다 | [[ux-decisions\|UX TG5]] |
+| T-2107 | 요소의 앞이나 뒤에 놓으면, 그 요소를 선택하고 키를 눌렀을 때와 같은 자리가 된다(C2) | - |
+| T-2100 | 그려진 접기 영역 바로 뒤의 블록을 그 안쪽 끝에 놓으면 영역 안으로 들어간다 | [[ux-decisions\|UX TG5]] |
+| T-2101 | 그려진 접기 영역의 마지막 블록을 영역 뒤 블록의 앞에 놓으면 영역을 떠난다 | [[ux-decisions\|UX TG5]] |
+| T-2102 | 이름 띠를 끄면 영역이 그려지지 않으므로 같은 드롭은 아무것도 바꾸지 않는다(T4) | [[ux-decisions\|UX TG5]] |
 
 ^t-packages-editor-src-model-tree-insert-test-ts
 
 ### [단위] `packages/editor/src/model/tree-place.test.ts`
 
-The move keys up and down (R-EDIT-11, interaction rules "이동", UX Q6 · FM1). Vitest · 테스트 13개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-11]], [[ux-decisions|UX Q6]], [[ux-decisions|UX FM1]].
+위아래 이동 키(R-EDIT-11, 조작 규칙 "이동", UX Q6 · FM1). Vitest · 테스트 13개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-11]], [[ux-decisions|UX Q6]], [[ux-decisions|UX FM1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -855,22 +855,22 @@ The move keys up and down (R-EDIT-11, interaction rules "이동", UX Q6 · FM1).
 | T-0161 | 01-model 4.3: 블록은 옆의 접기 영역 전체를 건너뛴다 | - |
 | T-0162 | 01-model 4.3: 접기 영역 전체는 이름째 이동하고, 그것을 둘러싼 영역은 양 끝을 지킨다 | - |
 | T-0163 | 01-model 4.3: 제어 블록 밖으로 나가는 블록은 그 제어 블록을 담은 영역에 남는다 | - |
-| T-1905 | ADR-0054: moving a block hidden in a folded fold region keeps the fold regions apart | - |
+| T-1905 | ADR-0054: 접힌 접기 영역에 숨은 블록을 옮겨도 접기 영역은 따로 남는다 | - |
 
 ^t-packages-editor-src-model-tree-place-test-ts
 
 ### [단위] `packages/editor/src/model/tree-targets.test.ts`
 
-What the commands act on, found in the container tree (ADR-0054, interaction rules "명령마다 받는 대상"). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[ux-decisions|UX FD13]].
+컨테이너 트리에서 찾은 명령의 대상(ADR-0054, 조작 규칙 "명령마다 받는 대상"). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[ux-decisions|UX FD13]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2000 | on a loop whose body is all one region, the region around the loop goes, not the one inside it | [[01-requirements#^r-edit\|R-EDIT-14]] |
-| T-2001 | on the label of a branch that is all one region, the region around the branch goes | [[01-requirements#^r-edit\|R-EDIT-14]] |
-| T-2002 | a branch label inside an opened call block folds that branch and just says so | [[ux-decisions\|UX FD13]] |
+| T-2000 | 본문 전체가 영역 하나인 반복에서는 안쪽 영역이 아니라 반복을 둘러싼 영역이 간다 | [[01-requirements#^r-edit\|R-EDIT-14]] |
+| T-2001 | 전체가 영역 하나인 분기의 라벨에서는 분기를 둘러싼 영역이 간다 | [[01-requirements#^r-edit\|R-EDIT-14]] |
+| T-2002 | 펼친 호출 블록 안의 분기 라벨은 그 분기를 접고, 접었다고만 알린다 | [[ux-decisions\|UX FD13]] |
 | T-0165 | 블록을 옆으로 이동하면 그것을 담은 가장 가까운 분기가 이동한다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
-| T-2003 | from a fold region it goes up to the branch around it too | [[01-requirements#^r-edit\|R-EDIT-11]] |
-| T-2004 | of two regions of a call site with the same blocks only the drawn one folds | [[01-requirements#^r-edit\|R-EDIT-16]] |
+| T-2003 | 접기 영역에서도 둘러싼 분기로 올라간다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
+| T-2004 | 호출 위치에서 블록이 같은 두 영역 중 그려진 것만 접힌다 | [[01-requirements#^r-edit\|R-EDIT-16]] |
 
 ^t-packages-editor-src-model-tree-targets-test-ts
 
@@ -958,9 +958,9 @@ What the commands act on, found in the container tree (ADR-0054, interaction rul
 | T-0583 | 빈 default 칸에 드롭한 새 블록은 default 분기를 만들고 새 블록을 연다 | [[ux-decisions\|UX CD1]] |
 | T-0584 | 빈 default 칸에 드롭한 블록은 새 default로 이동해 선택되고, 편집되지는 않는다 | [[ux-decisions\|UX CD1]] |
 | T-0585 | 이미 default가 있는 Case는 빈 default 칸으로 드롭을 거절하고 아무것도 바꾸지 않는다 | - |
-| T-2103 | the drop command runs from the registry, and no list of commands shows it | - |
-| T-2104 | a drop acts where the pointer is, also while blocks shown inside an opened call block are selected | - |
-| T-2105 | a fold region dragged onto the missing default goes into the new default and stays selected as a region | [[ux-decisions\|UX DF2]] |
+| T-2103 | 드롭 명령은 레지스트리에서 실행되고, 어떤 명령 목록에도 보이지 않는다 | - |
+| T-2104 | 드롭은 포인터가 있는 곳에서 동작하고, 펼친 호출 블록 안에 보이는 블록이 선택된 동안에도 같다 | - |
+| T-2105 | 없는 default로 끌어다 놓은 접기 영역은 새 default로 들어가고 영역으로 선택된 채 남는다 | [[ux-decisions\|UX DF2]] |
 
 ^t-packages-editor-src-commands-drop-command-test-ts
 
@@ -1187,7 +1187,7 @@ What the commands act on, found in the container tree (ADR-0054, interaction rul
 | T-1859 | default 옆에서는 새 분기가 그 왼쪽에 생기고, 그렇게 알린다 | - |
 | T-1860 | 병렬 처리 블록에는 새 분기가 생기고, 위쪽 띠는 여전히 그 블록 앞을 뜻한다 | - |
 | T-1861 | If의 머리는 여전히 전체를 감싸며, 자기 분기 옆에는 둘 수 없다 | - |
-| T-2106 | a Case, or a block holding it, is not dropped on its own empty default cell | - |
+| T-2106 | Case나 그것을 담은 블록은 자기 자신의 빈 default 칸에 놓이지 않는다 | - |
 
 ^t-packages-editor-src-input-drop-labels-test-ts
 
@@ -1241,7 +1241,7 @@ What the commands act on, found in the container tree (ADR-0054, interaction rul
 | T-0249 | 03-keymap: `a p` · `A p`는 `o` · `O`처럼 처리 블록을 삽입한다 | - |
 | T-0250 | 03-keymap: 범위(`v`)에서 `d`는 바로 잘라내고, `s`는 종류를 기다린다 | - |
 | T-0251 | 03-editor 4: 키 표는 명령마다 보일 키를 준다 | - |
-| T-2310 | no two bindings in the key table share the same keys and context | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2310 | 키 표에서 키와 맥락이 같은 바인딩은 둘 이상 없다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-editor-src-input-keys-test-ts
 
@@ -1273,15 +1273,15 @@ What the commands act on, found in the container tree (ADR-0054, interaction rul
 
 ### [단위] `packages/editor/src/session/after.test.ts`
 
-What comes after a command (interaction rules C3 and C4, ADR-0056). Vitest · 테스트 5개.
+명령 뒤에 오는 것(조작 규칙 C3 · C4, ADR-0056). Vitest · 테스트 5개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2408 | with nothing said it selects what the command touched; `created` opens its field, and a kind without a text is only selected | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
-| T-2409 | `keep` leaves the selection, and selects what was touched when the selection goes with the change | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
-| T-2410 | after another undo step is made while the field is open, the text is a step of its own; with none it joins the step that opened the field | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
-| T-2411 | the name typed after changing a call to a written name is one step with the change; one undo brings the Method back | [[03-quality-attribute-scenarios#1. 목록\|QA-22]], [[ux-decisions\|UX UN4]] |
-| T-2412 | closing the field of the empty default cell keeps a selection moved elsewhere | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
+| T-2408 | 따로 정하지 않으면 명령이 건드린 것을 선택하고, `created`는 그 필드를 열며, 텍스트가 없는 종류는 선택만 한다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
+| T-2409 | `keep`은 선택을 그대로 두고, 선택이 변경과 함께 사라지면 건드린 것을 선택한다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
+| T-2410 | 필드가 열린 동안 다른 실행 취소 단계가 생기면 텍스트는 별도 단계가 되고, 없으면 필드를 연 단계에 합쳐진다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
+| T-2411 | 호출을 쓴 이름으로 바꾼 뒤 입력한 이름은 그 변경과 한 단계이고, 실행 취소 한 번으로 Method가 돌아온다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]], [[ux-decisions\|UX UN4]] |
+| T-2412 | 빈 default 칸의 필드를 닫아도 다른 곳으로 옮긴 선택은 유지된다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
 
 ^t-packages-editor-src-session-after-test-ts
 
@@ -1578,7 +1578,7 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 | T-0533 | 엔진 카탈로그는 모든 언어에 모든 키가 있고 자리표시가 같음 | [[03-quality-attribute-scenarios#1. 목록\|QA-13]], [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-0534 | UI 카탈로그는 모든 언어에 모든 키가 있고 자리표시가 같음 | [[03-quality-attribute-scenarios#1. 목록\|QA-13]], [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-0535 | 키 하나는 한 카탈로그에만 있다(UI는 제 카탈로그로 먼저 옮김) | [[03-quality-attribute-scenarios#1. 목록\|QA-13]] |
-| T-2301 | every creatable block kind has its command titles, drag label and toolbar name | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2301 | 만들 수 있는 블록 종류마다 명령 제목, 드래그 라벨, 툴바 이름이 있다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-editor-src-i18n-messages-test-ts
 
@@ -2985,13 +2985,13 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ### [단위] `packages/editor/src/rules/table-field-rules.test.ts`
 
-The "새로 만든 직후" column of the table of text fields (interaction rules), compared with the table of values in the code (`fieldRules`, ADR-0056). Vitest · 테스트 3개.
+텍스트 필드 표(조작 규칙)의 "새로 만든 직후" 칸을 코드의 값 표(`fieldRules`, ADR-0056)와 견준다. Vitest · 테스트 3개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2421 | every row of the document is a field of the table of values or has none, and every field of the table is a row | - |
-| T-2422 | the caret of a field right after it is made: $name | - |
-| T-2423 | the field a command opens on what it made starts its caret where the table says | - |
+| T-2421 | 문서의 모든 행은 값 표의 필드이거나 필드가 없고, 표의 모든 필드는 행이다 | - |
+| T-2422 | 만든 직후 필드의 캐럿: $name | - |
+| T-2423 | 명령이 만든 것에 여는 필드는 표가 정한 자리에서 캐럿을 시작한다 | - |
 
 ^t-packages-editor-src-rules-table-field-rules-test-ts
 
@@ -3008,14 +3008,14 @@ The "새로 만든 직후" column of the table of text fields (interaction rules
 
 ### [단위] `packages/editor/src/rules/table-kinds-descriptor.test.ts`
 
-The table of block kinds of the interaction rules ("블록 종류") against core's table of block kinds (ADR-0055). Vitest · 테스트 4개.
+조작 규칙의 블록 종류 표("블록 종류")를 core의 블록 종류 표와 견준다(ADR-0055). Vitest · 테스트 4개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2204 | every kind of the descriptor is in one row of the table | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2205 | the group, text and branch rule of a row are the descriptor: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2206 | wrapping, the insert and unwrapping follow from the group and text: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2207 | a new block holds one empty block in each line, the wrapped blocks in the first: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2204 | descriptor의 모든 종류가 표의 한 행에 있다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2205 | 행의 group · text · branch 규칙은 descriptor와 같다: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2206 | 감싸기, 삽입, 풀기는 group과 text에서 나온다: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2207 | 새 블록은 줄마다 빈 블록을 하나씩 담고, 감싼 블록은 첫 줄에 담는다: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-editor-src-rules-table-kinds-descriptor-test-ts
 
@@ -3027,8 +3027,8 @@ The table of block kinds of the interaction rules ("블록 종류") against core
 | --- | --- | :---: |
 | T-1700 | 매트릭스는 테스트하는 행과 열을 갖는다 | - |
 | T-1701 | 매트릭스의 칸: $name | - |
-| T-2110 | every row of the matrix has its commands here | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
-| T-2111 | the commands of a cell that is not refused are in the context menu: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-22]], [[ux-decisions\|UX TG6]] |
+| T-2110 | 매트릭스의 모든 행에 여기서 쓰는 명령이 있다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
+| T-2111 | 거절되지 않는 칸의 명령은 컨텍스트 메뉴에 있다: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-22]], [[ux-decisions\|UX TG6]] |
 
 ^t-packages-editor-src-rules-table-matrix-test-ts
 
@@ -3053,8 +3053,8 @@ The table of block kinds of the interaction rules ("블록 종류") against core
 | T-1711 | 표 1의 행: $name | - |
 | T-1712 | 명령 대상 표 2는 테스트하는 행과 열을 갖는다 | - |
 | T-1713 | 표 2의 칸: $name | - |
-| T-2119 | every row of table 2 that takes a target has a row in the code | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
-| T-2120 | the row of table 2 in the code: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
+| T-2119 | 표 2에서 대상을 받는 행은 모두 코드에 행이 있다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
+| T-2120 | 코드의 표 2 행: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
 | T-1721 | 빈 default 칸에서 영역 제거는 그것을 둘러싼 영역으로 올라간다 | - |
 
 ^t-packages-editor-src-rules-table-targets-test-ts
