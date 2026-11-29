@@ -106,6 +106,7 @@ updated: 2026-11-29
 | BUG-21 · BUG-22 삭제 뒤의 선택(접힌 접기 영역 곁, 다이어그램이 사라질 때) | 메인테이너 (2026-11-29), [[ux-decisions\|DS1]] | 사이트에 있음(0.6.7, 앱 화면에서 확인은 안 함) | `06e06dc` |
 | UX 설계의 그림 112장과 조작 규칙 문서 나누기(`03-block-rules` ~ `07-drag-and-drop`, 키 · 시각 · 화면 문서는 `08` ~ `10`) | 메인테이너 (2026-11-29, "merge 해주세요") | 사이트에 있음(주소가 바뀜) | `95517ff` |
 | `atelier/` 문서 배치 다시: 번호 붙은 폴더(`01-architecture-decision-record` ~ `06-chronicles`, 사이트는 `bbs` · `chronicles`), `status` → `project-memory`, 홍보 문서 공개 | 메인테이너 (2026-11-29, Obsidian에서 직접 옮김) → [[2026-11-29-25-atelier-layout]] | 사이트에 있음(옛 주소는 열리지 않음) | `fe11d7b` |
+| 사이트: 스키마 문서 클래스 다이어그램의 Syntax error(결함), `check-mermaid.mjs`가 Chromium에서 그려 검사, 문서 breadcrumb의 Home은 `/about/ko`로 | 메인테이너 (2026-11-29, 로컬 사이트에서 확인) → [[2026-11-29-27-model-schema-mermaid]] | main에 merge, push 전 | `a92fae1` `54915de` `fd93230` |
 
 ## 긴 작업 대기열
 
