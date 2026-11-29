@@ -58,14 +58,10 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.6.5 adds three new blocks, German and drawing improvements.\n' +
-    '- New blocks: Endless Loop, Exit (break · continue · return) and Parallel, with a new producer–consumer example in the algorithm gallery\n' +
-    '- German screen language: the interface, examples, gallery and manual are available in German\n' +
-    '- Currency symbols such as € ₩ £ now show in the diagram font\n' +
-    '- Drag a whole folding region by its name strip or its collapsed cell\n' +
-    '- The drop indicator is clearer while dragging: a thicker line, a white outline and arrowheads; dropping beside folding regions and expanded call blocks works like dropping beside a single block\n' +
-    '- Inserting a branch into an If turns it into a Case without asking, in one undo step; the new Convert Case to If command turns it back\n' +
-    '- Faster first load: only the language in use is downloaded',
+    '0.6.6 makes text entry and selection after creating and unwrapping blocks more predictable.\n' +
+    '- Text you type right after creating a block is one undo step with creating it, so a single Undo takes back both\n' +
+    '- Unwrapping a control block that holds nothing selects the next block instead of leaving nothing selected\n' +
+    '- Dropping next to an empty block, and making a folding region on a collapsed branch inside an expanded call block, now work as expected',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',

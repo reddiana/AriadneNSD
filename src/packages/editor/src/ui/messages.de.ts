@@ -60,14 +60,10 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.6.5 bringt drei neue Blöcke, Deutsch und Verbesserungen beim Zeichnen.\n' +
-    '- Neue Blöcke: Endlosschleife, Aussprung (break · continue · return) und Parallelverarbeitung, dazu das neue Beispiel Erzeuger-Verbraucher in der Algorithmengalerie\n' +
-    '- Deutsche Oberfläche: Bedienung, Beispiele, Galerie und Handbuch gibt es jetzt auf Deutsch\n' +
-    '- Währungssymbole wie € ₩ £ erscheinen jetzt in der Diagrammschrift\n' +
-    '- Ein ganzer Faltbereich lässt sich an seinem Namensstreifen oder seiner eingeklappten Zelle ziehen\n' +
-    '- Die Ablagemarkierung beim Ziehen ist deutlicher: dickere Linie, weiße Kontur und Pfeilspitzen; das Ablegen neben Faltbereichen und aufgeklappten Aufrufblöcken verhält sich wie neben einem einzelnen Block\n' +
-    '- Wer in eine Verzweigung einen Zweig einfügt, macht sie ohne Rückfrage zur Fallauswahl, mit einem einzigen Rückgängig; der neue Befehl „Fallauswahl in Verzweigung umwandeln“ macht sie wieder zur Verzweigung\n' +
-    '- Schnelleres erstes Laden: Nur die verwendete Sprache wird heruntergeladen',
+    '0.6.6 macht Texteingabe und Auswahl beim Erstellen und Auflösen von Blöcken berechenbarer.\n' +
+    '- Text, den Sie direkt nach dem Erstellen eines Blocks eingeben, bildet mit dem Erstellen einen einzigen Rückgängig-Schritt; ein Rückgängig macht beides rückgängig\n' +
+    '- Wird ein leerer Steuerblock aufgelöst, wird der nächste Block ausgewählt, statt nichts auszuwählen\n' +
+    '- Ablegen neben einem leeren Block und das Anlegen eines Faltbereichs in einem eingeklappten Zweig innerhalb eines aufgeklappten Aufrufblocks funktionieren jetzt wie erwartet',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',
