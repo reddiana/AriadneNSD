@@ -2,7 +2,7 @@
 // R-EDIT-16): fold and unfold, open call blocks in place, make and remove fold regions, and show
 // or hide the name bands. Folding, opening and the name bands change the view state only; each
 // change is an undo step (UX UN1, UN2). Making and removing a region changes the content.
-import type { Content, Id, Path, View } from '@ariadne-nsd/core';
+import type { Content, Id, OkResult, Path, View } from '@ariadne-nsd/core';
 import {
   hasUnlabeledBranches,
   headName,
@@ -16,11 +16,11 @@ import type { CommandSpec } from '../contracts';
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import type { DocIndex } from '../model/doc-index';
-import { indexDoc } from '../model/doc-index';
 import type { ContainerTree } from '../model/container-tree';
 import type { FoldItem, FoldTarget } from '../model/tree-targets';
 import { foldTargets } from '../model/tree-targets';
 import type { After, EditorSession } from '../session/session';
+import { keep } from '../session/session';
 import type { EditorState } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { foldBlocks, foldPath, selectFold, selectRange } from '../state/selection';
@@ -295,17 +295,14 @@ export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
   /** After making a region: select it, fold it and open its name (interaction rules 4). */
   const afterMade = (state: EditorState, made: Id | undefined, path: Path, owner?: Id): After => {
     if (made === undefined) {
-      return { selection: state.selection };
+      return {};
     }
     const view = state.doc.view;
     return {
       selection: selectFold(made, path),
       // A folded branch or loop body (`owner`) opens, so the new region and its name show.
       view: { ...view, folded: [...view.folded.filter((id) => id !== owner), made] },
-      edit: {
-        field: { kind: 'fold', fold: made, ...(path.length === 0 ? {} : { path }) },
-        caret: 'selectAll',
-      },
+      edit: 'created',
     };
   };
 
@@ -365,22 +362,19 @@ export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
       }
       const fold = found.link.node.ref;
       const name = session.foldName(fold);
-      const selection = state.selection;
       // The selected region goes: its blocks are selected in its place, where it was seen.
       const { isSelected } = found;
       const path = isSelected ? found.link.node.path : [];
-      const isApplied = session.commit(removeFold(content(), { fold }), (ok) => {
+      const after = (ok: OkResult): After => {
         const [first, last] = ok.touched;
-        if (!isSelected || first === undefined || last === undefined) {
-          return { selection };
-        }
-        return {
-          selection:
-            path.length === 0
-              ? selectRange(indexDoc(ok.content), first, last)
-              : { kind: 'peek', path, anchor: first, focus: last },
-        };
-      });
+        return first === undefined || last === undefined
+          ? keep
+          : { selection: { kind: 'peek', path, anchor: first, focus: last } };
+      };
+      const isApplied = session.commit(
+        removeFold(content(), { fold }),
+        !isSelected ? keep : path.length === 0 ? {} : after,
+      );
       if (isApplied) {
         session.notify(message('notice.foldRemoved', { name }));
       }

@@ -1,21 +1,13 @@
 // The branch commands.
 import type { CommandSpec } from '../contracts';
-import { indexDoc } from '../model/doc-index';
 import { created } from '../session/session';
 import type { EditorState } from '../state/editor-state';
-import { selectBlock } from '../state/selection';
 import type { Applies } from './spec';
 import { spec } from './spec';
 import type { Id, Side } from '@ariadne-nsd/core';
 import { convertCaseToIf, convertIfToCase, deleteBranch } from '@ariadne-nsd/core';
 import type { CommandContext } from './command-helpers';
-import {
-  afterBranchDelete,
-  appliesIf,
-  blockArg,
-  branchOfSelection,
-  oneBlock,
-} from './command-helpers';
+import { afterDelete, appliesIf, blockArg, branchOfSelection, oneBlock } from './command-helpers';
 
 export function branchCommands(ctx: CommandContext) {
   const { session, index, content, runInsertBranch } = ctx;
@@ -46,7 +38,7 @@ export function branchCommands(ctx: CommandContext) {
       }
       session.commit(
         deleteBranch(content(), { branch: place.branch.id }),
-        afterBranchDelete(place),
+        afterDelete(index(), { kind: 'branch', place }),
       );
     },
     menu: { menu: 'diagram', group: 3, order: 3 },
@@ -98,9 +90,7 @@ export function branchCommands(ctx: CommandContext) {
     run: (state, args) => {
       const block = convertTarget(state, args);
       if (block !== null) {
-        session.commit(convertCaseToIf(content(), { block }), (ok) => ({
-          selection: selectBlock(indexDoc(ok.content), block),
-        }));
+        session.commit(convertCaseToIf(content(), { block }));
       }
     },
     menu: { menu: 'diagram', group: 3, order: 4 },

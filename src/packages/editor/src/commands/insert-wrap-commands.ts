@@ -2,10 +2,9 @@
 import { blockKindUi } from '../block-kind-ui';
 import type { BlockCommandTitleKey } from '../i18n/messages';
 import { message } from '../i18n/messages';
-import { indexDoc, isOpenable } from '../model/doc-index';
+import { isOpenable } from '../model/doc-index';
 import { spotKinds, spotOf } from '../model/tree-place';
-import type { Selection } from '../state/selection';
-import { created } from '../session/session';
+import { created, keep } from '../session/session';
 import { applies, blocksOf, rows, take } from './command-table';
 import { spec } from './spec';
 import type { ControlBlock, Id, NewBlockKind, Side, View } from '@ariadne-nsd/core';
@@ -21,7 +20,7 @@ import {
   wrap,
 } from '@ariadne-nsd/core';
 import type { CommandContext } from './command-helpers';
-import { blockKinds, wrapKinds, selectTouched, currentDiagram } from './command-helpers';
+import { afterDelete, blockKinds, wrapKinds, currentDiagram } from './command-helpers';
 
 export function insertWrapCommands(ctx: CommandContext) {
   const { session, index, content, insertWhen, putAt } = ctx;
@@ -128,7 +127,7 @@ export function insertWrapCommands(ctx: CommandContext) {
       if (!isControlBlock(block)) {
         return;
       }
-      runUnwrap(block, state.selection, found.isSelected);
+      runUnwrap(block, found.isSelected);
     },
     menu: { menu: 'diagram', group: 2, order: 10 },
   });
@@ -136,23 +135,21 @@ export function insertWrapCommands(ctx: CommandContext) {
   /**
    * Takes off a control block: the selected one, or the nearest one around the selection (UX Q8).
    * Blocks and a fold region inside it stay selected; the selected block itself, a branch label
-   * and the empty default cell go with it, so what came out is selected instead.
+   * and the empty default cell go with it, so what came out is selected instead. When nothing
+   * came out, what is selected is what a delete would select (UX UW1).
    */
-  const runUnwrap = (
-    block: ControlBlock,
-    selection: Selection | null,
-    isSelected: boolean,
-  ): void => {
+  const runUnwrap = (block: ControlBlock, isSelected: boolean): void => {
     const result = unwrap(content(), {
       target: { kind: 'blocks', first: block.id, last: block.id },
       ids: session.ids(),
     });
-    const isApplied = session.commit(result, (ok) => {
-      const isKept =
-        (!isSelected && selection?.kind === 'blocks') ||
-        (selection?.kind === 'fold' && indexDoc(ok.content).folds.has(selection.fold));
-      return { selection: isKept ? selection : selectTouched(ok.content, ok.touched) };
-    });
+    const isNothingOut = result.ok && result.touched.length === 0;
+    const after = isNothingOut
+      ? afterDelete(index(), { kind: 'blocks', ids: [block.id] })
+      : isSelected
+        ? {}
+        : keep;
+    const isApplied = session.commit(result, after);
     if (isApplied) {
       session.notify(`notice.unwrapped.${block.kind}`);
     }
@@ -187,10 +184,7 @@ export function insertWrapCommands(ctx: CommandContext) {
       const copy = inner === undefined ? undefined : renamed.get(inner);
       return copy === undefined ? [] : [[copy, ...rest]];
     });
-    const isApplied = session.commit(result, (ok) => ({
-      selection: selectTouched(ok.content, ok.touched),
-      view: { ...view, folded, opened },
-    }));
+    const isApplied = session.commit(result, { view: { ...view, folded, opened } });
     if (isApplied) {
       session.notify(message('notice.inlined', { name: head === null ? '' : headName(head) }));
     }
