@@ -377,7 +377,7 @@ function definedIds(docPath, prefix) {
 const defined = [
   ...definedIds('docs/01-requirements/03-quality-attribute-scenarios.md', 'QA'),
   ...definedIds('docs/01-requirements/01-requirements.md', 'AT'),
-  ...definedIds('atelier/defects.md', 'BUG'),
+  ...definedIds('atelier/records/defects.md', 'BUG'),
 ];
 /**
  * The requirement ids (the first cell of the requirement tables) and the UX decision ids (the
@@ -544,7 +544,7 @@ const fileBlock = (file) => [
 ];
 
 /** Links to tests in these documents must point at the table of the test's file. */
-const linkingDocs = ['atelier/defects.md'];
+const linkingDocs = ['atelier/records/defects.md'];
 for (const doc of linkingDocs) {
   const text = readFileSync(join(repo, doc), 'utf8');
   for (const m of text.matchAll(/\[\[99-test-list#\^([a-z0-9-]+)\\?\|(T-\d{4})\]\]/g)) {

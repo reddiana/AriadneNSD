@@ -10,7 +10,7 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 옛 이름은 `NSDrawing`(세션
 | `CONTRIBUTING.md` | 기여 안내: MVP 써 보기와 버그 알리기, 설계 읽기, 이슈, 문서 고침. 코드 PR은 아직 받지 않음. 개발 환경은 `src/README.md`, 코드 규칙은 [[07-coding-guide]] |
 | `docs/` | 애플리케이션 문서. **지금의 모습만**: 요구사항, 아키텍처, UX 설계, 상세 설계, 파일 형식 명세, 용어집, 코딩 가이드(코드를 쓰기 전에 읽음). 시작점 `docs/README.md` |
 | `src/` | 코드. `packages/core` · `packages/fonts` · `packages/editor`, `apps/web`. 설계(`docs/`)와 코드가 다르면 둘 중 하나가 틀린 것 |
-| `atelier/` | 지금 하는 일과 그 기록: `how-we-work.md`(방문자용 일하는 방식의 원본. 이 파일의 규칙을 바꾸면 거기도 맞춤), `status.md`, `backlog.md`, `outbox.md`, `prototype.md`, `sketchbook.md`, `coverage.md`, `sessions/`, `spikes/`(스파이크 · 검토의 글), `requirement-changes.md`(철회한 요구사항), `adr/`, `decisions/`(DR), `inbox.md` |
+| `atelier/` | 지금 하는 일과 그 기록: `how-we-work.md`(방문자용 일하는 방식의 원본. 이 파일의 규칙을 바꾸면 거기도 맞춤), `status.md`, `backlog.md`, `outbox.md`, `inbox.md`, `sketchbook.md`, `records/`(계속 적는 장부: 철회한 요구사항 `requirement-changes.md`, 결함 `defects.md`, 커버리지 `coverage.md`, 홍보 `promotion.md`), `spikes/`(스파이크 · 프로토타입 · 검토의 글), `archive/`(할 일을 다 해 더 고치지 않는 문서), `sessions/`, `adr/`, `decisions/`(DR) |
 | `journal/` | 이야기하기 위한 여정 기록: 타임라인, 이야기 구성 아이디어, 스크린샷. 누구나 따라 해 볼 용기를 얻도록 쓴다 |
 | `site/` | 사이트(GitHub Pages, Quartz)의 설정과 빌드 스크립트. 빌드는 `.github/workflows/pages.yml` |
 | `til/` | 메인테이너가 Claude에게 묻고 배운 기술의 정리(메인테이너는 백엔드 개발자, 프론트엔드는 처음) |
@@ -37,7 +37,7 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 옛 이름은 `NSDrawing`(세션
 - 공학의 순서: 요구사항(`01-requirements`) → UX 설계(`02-ux-design`)와 아키텍처(`03-architecture`) → 상세 설계(`04-design`). 검토하다 나온 "앞 문서를 고칠 것"은 `atelier/`의 작업 목록에.
 - 요구사항에는 "무엇을"만, 하나에 한두 줄. 세부 규칙은 UX 설계(`docs/02-ux-design/`: 개요와 제품 정의 `01-ux-overview`, 조작의 디자인 원칙 · 공통 규칙 · 조작 규칙 `02-interaction-rules`, 키 표 `03-keymap`, 색 · 선 · 글자 · 치수 `04-visual-design`, 화면 배치 `05-screen-layout`, 물음은 각 문서의 미결정 절)에 쓰고 요구사항에서 "→ 상세"로 링크. 근거는 ADR(`atelier/adr/`, 템플릿 `0000-template.md`) · DR로 링크.
 - 요구사항 ID(`R-WEB-02`: `R-`, 영역, 두 자리 번호)는 절마다의 표(`| ID | 요구사항 | 우선순위 |`) 첫 칸. 표마다 뒤에 블록 ID(`^r-web`). 다른 문서에서는 `[[01-requirements#^r-web|R-WEB-02]]`(표 안에서는 `\|`)로, 보이는 글자는 언제나 ID. 글 속의 요구사항 ID는 언제나 이 링크로(형식 설명의 예시만 코드 표기) → [[dr-0016-requirement-ids|DR-0016]].
-- 요구사항 ID는 불변. 새 것은 그 영역의 다음 번호. 철회하면 `01-requirements`에서 지우고 `atelier/requirement-changes.md`에 원문 · 날짜 · 까닭과 함께 옮긴다. 번호는 다시 쓰지 않고, 철회한 ID로 가는 링크는 변경 기록으로 돌린다.
+- 요구사항 ID는 불변. 새 것은 그 영역의 다음 번호. 철회하면 `01-requirements`에서 지우고 `atelier/records/requirement-changes.md`에 원문 · 날짜 · 까닭과 함께 옮긴다. 번호는 다시 쓰지 않고, 철회한 ID로 가는 링크는 변경 기록으로 돌린다.
 - 우선순위 `P0`~`P3`은 표의 "우선순위" 칸에 그냥 글자로. Obsidian 태그(`#P0`)로 달지 않는다. 글 속에서는 코드 표기(`` `P2`로 올림 ``).
 - 결정 기록(→ [[dr-0001-split-decision-records|DR-0001]]): 코드 구조 · 모델 · 파일 형식 · 기술 선택은 **ADR**(`atelier/adr/`), 그 밖(일하는 순서, 조작과 모습, 이름 · 로고 · 라이선스)은 **DR**(`atelier/decisions/`, 템플릿 `dr-0000-template.md`). 둘에 걸치면 구조를 정한 쪽이 중심이면 ADR. 아래 "ADR" 규칙은 DR에도 듣는다. 작은 조작 · 화면 결정은 파일을 따로 만들지 않고 `atelier/decisions/ux-decisions.md`에 한 항목. `docs/`의 규칙에는 날짜 대신 결정으로 가는 링크(→ [[dr-0012-decisions-in-atelier|DR-0012]]).
 - 제안됨 ADR은 자유롭게 고친다. 승인된 ADR은 본문을 고치지 않는다(가리키는 이름이 바뀌어 링크 주소만 고치는 것은 예외). 결정이 바뀌면 새 ADR을 쓰고 `supersedes`/`superseded-by`로 잇는다. ADR · DR을 더하면 목록(`atelier/adr/README.md`, `atelier/decisions/README.md`)도 갱신.
@@ -51,7 +51,8 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 옛 이름은 `NSDrawing`(세션
 	- `status.md`: 바로 가기, 지금 단계, **정한 것이 어디까지 갔나**(결정마다 결정 · 구현 중 · 로컬 앱에 있음 · 사이트에 있음. 결정하거나 에이전트가 커밋할 때마다 바로 고침. 사이트에 올라가 메인테이너가 확인한 줄은 마무리 때 지움), 이번과 다음 세션에 할 것. 한 화면을 넘기지 않고, 지나온 일은 적지 않는다.
 	- `backlog.md`: 아직 하지 않은 일 전체(미룬 일 포함).
 	- `outbox.md`: 메인테이너의 답을 기다리는 것만. "정해 주세요"(결정 요청), "확인해 주세요"(Claude가 정해 놓고 확인받지 못한 것), "알아만 두세요"(답이 필요 없는 보고 가운데 둘 자리가 없는 것).
-	- `prototype.md`: 프로토타입의 판, 리뷰 순서, 넣지 못한 것, 알려진 구멍, 시험한 곳과 못 한 곳, 시안 페이지의 확인 정도.
+	- `spikes/prototype.md`: 프로토타입의 판, 리뷰 순서, 넣지 못한 것, 알려진 구멍, 시험한 곳과 못 한 곳, 시안 페이지의 확인 정도.
+	- `atelier/` 맨 위에는 `README.md` · `how-we-work.md` · `status.md` · `backlog.md` · `outbox.md` · `inbox.md` · `sketchbook.md`만 둔다. 그 밖의 새 문서는 폴더에: 계속 적는 장부는 `records/`, 할 일을 다 한 문서는 `archive/`로 옮긴다(프로토타입을 버리면 `spikes/prototype.md`도). `spikes/`의 결과 글은 끝나도 그 자리에.
 	- `sketchbook.md`: 시안 · 스파이크 · 프로토타입 페이지 목록(ID, 주소, 저장소의 사본, 정한 것). ID `M01`, `M02` …(한 번호 줄, 새 페이지는 다음 번호)를 페이지의 `<title>`과 첫 제목에도 적고, 문서에서도 ID로 가리킨다("M11의 T1"). `status.md`의 바로 가기에는 프로토타입과 답을 기다리는 페이지만.
 	- 고른 과정은 시안 페이지(HTML)에만 두고, md에는 결과와 그 페이지의 링크(claude.ai 주소와 저장소의 사본).
 	- 답이 필요 없는 보고는 그 대상의 문서에(예: 로고는 `logo-source`의 "남은 확인").
