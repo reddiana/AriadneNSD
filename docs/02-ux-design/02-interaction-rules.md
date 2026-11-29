@@ -296,13 +296,43 @@ C2의 본문입니다. 삽입과 붙여넣기는 선택한 요소와 방향으�
 
 블록마다의 모양(If 조건 칸의 V자 빗금, While의 왼쪽 띠, 호출 블록의 세로 이중선, Event의 모자, Method의 낮은 아치 등)과 치수는 [[04-visual-design#원칙 2. 뜻은 모양이 나르고, 색은 거들기만 한다|시각 디자인의 원칙 2]]와 [[04-visual-design#5. 기하와 해부도|해부도]]에 있다. Event 헤더의 모자는 [Scratch](https://scratch.mit.edu/)에서 가져온 표기이고, Method의 낮은 아치는 Event와 구분하려는 것이다(→ [[0021-event-and-method|ADR-0021]]).
 
+![[interaction-block-kinds.png|389]]
+
+*블록 종류 열 가지를 한 다이어그램에 그린 모습. 주황 테두리 대신 번호 딱지가 각 블록을 가리킨다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
+범례: 1 처리 · 2 If · 3 Case · 4 While · 5 For · 6 Do-While · 7 무한 반복 · 8 탈출 · 9 병렬 처리 · 10 호출
+
 무한 반복 · 탈출 · 병렬 처리는 DIN 66261의 블록이다. 모양은 [[04-visual-design#원칙 2. 뜻은 모양이 나르고, 색은 거들기만 한다|모양 표]], 키는 [[03-keymap]]에 있다. 접기 영역 · 복사 · 잘라내기 · 붙여넣기 · 이동 · 드래그 앤 드롭은 다른 블록과 같고, 종류마다 다른 것(텍스트, 분기, 감싸기, 새로 삽입한 직후)은 [[#블록 종류]]의 표에 있다.
 
 - **무한 반복**([[01-requirements#^r-blk|R-BLK-15]]): 조건 없이 본문을 끝없이 반복한다. 텍스트가 없고 본문만 있다. 나가는 길은 탈출 블록뿐이다. 감싸기와 접기는 다른 반복 블록과 같다([[#블록 종류]]). 텍스트가 없어 새로 삽입하면 선택만 하고, 텍스트 편집 명령은 "무한 반복에는 텍스트가 없습니다."라고 알리고 거절한다([[#텍스트 필드]]). 마우스로는 위 · 왼쪽 · 아래의 띠를 클릭해 선택한다 → [[ux-decisions#EL1. 무한 반복 블록|EL1]]
+
+	![[interaction-endless-loop.png|519]]
+
+	*무한 반복의 띠를 클릭해 선택하고 텍스트 편집 키를 누른 모습. 텍스트가 없어 거절하고 알린다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 - **탈출**([[01-requirements#^r-blk|R-BLK-12]]): 반복이나 Method를 중간에 끝낸다. 텍스트 하나를 자유롭게 입력한다(`break`, `return x`, `exit`, `continue` …). 위치를 검사하지 않는다: 반복 · Method 어디에나 넣을 수 있고, 탈출 아래의 블록도 유지한다. 처리 블록처럼 감쌀 수 없다(툴바 아이콘의 `Ctrl`+클릭은 삽입, 블록 위에 드롭하면 그 아래에 삽입). 새로 삽입하면 빈 텍스트로 바로 인라인 에디터를 연다 → [[ux-decisions#XB1. 탈출 블록|XB1]]
+
+	![[interaction-exit-insert.png|760]]
+
+	*처리 블록 아래에 탈출 블록을 삽입하면 빈 인라인 에디터가 열린다. `break`를 입력해 마친다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 - **병렬 처리**([[01-requirements#^r-blk|R-BLK-13]]): 분기 여럿을 동시에(또는 순서 없이) 실행하고, 모두 끝나면 아래 블록으로 간다. 위 띠에 텍스트를 입력할 수 있고 비워 둘 수도 있다. 새로 삽입하면 빈 분기 둘로 열고 위 띠 텍스트의 인라인 에디터를 바로 연다. 감싸면 선택한 블록이 첫 분기에, 빈 블록이 둘째 분기에 들어간다 → [[ux-decisions#PB1. 병렬 처리 블록|PB1]]
 	- 분기에는 분기 라벨이 없고, **분기 선택**은 분기 칸 전체를 선택한다: 키보드로는 분기의 첫 블록에서 `↑`(한 번 더 누르면 병렬 처리 블록), 마우스로는 위 띠 가운데 그 분기 바로 위 구간을 클릭한다. 병렬 처리 블록 자체는 아래 띠나 띠 양 끝의 빗금을 클릭해 선택한다 → [[ux-decisions#BI1. 블록 셋 구현의 세부|BI1]]. 위 띠의 그 구간에 호버하면 그 구간과 분기 칸에 호버 표시를 한다(편집 표시라 저장되는 그림에는 넣지 않는다. T-1655) → [[ux-decisions#PH1. 병렬 처리의 분기 선택 구간에 호버 표시|PH1]]
+
+		![[interaction-parallel-select.png|578]]
+
+		*위 띠의 분기 위 구간을 클릭하면 그 분기가, 아래 띠를 클릭하면 블록 전체가 선택된다. 주황 테두리가 선택이고 포인터는 클릭하는 위치다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 	- 분기를 선택했을 때의 분기 삽입 · 삭제 · 이동, `←` `→`와 접기는 [[#분기 라벨 선택]]과 같다. 새 분기는 빈 블록 하나를 담고 선택된 채로 들어온다(입력할 라벨이 없음). 분기는 **둘 이상** 남는다: 둘뿐일 때 분기를 삭제하면 "분기가 둘뿐이라 삭제할 수 없습니다. 병렬 처리를 없애려면 삭제하거나 푸세요."라고 알린다.
+
+		![[interaction-parallel-branch.png|547]]
+
+		*분기를 선택하고 삽입하면 새 분기가 선택된 채로 들어온다(입력할 라벨이 없다). 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
+		![[interaction-parallel-min.png|477]]
+
+		*분기가 둘뿐일 때의 삭제는 거절하고 알린다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 	- 분기를 선택하고 텍스트 편집 명령을 쓰면 "병렬 처리의 분기에는 라벨이 없습니다. 텍스트는 병렬 처리 블록을 골라 고칩니다."라고 알리고 거절한다. 분기 위의 위 띠 구간을 더블클릭하면 병렬 처리 블록의 텍스트를 편집한다.
 	- 다른 도구로 만든 파일의 분기가 하나인 병렬 처리도 그대로 그리고 편집할 수 있다. 편집 명령이 그런 모양을 새로 만들지는 않는다 → [[0052-endless-exit-parallel-blocks|ADR-0052]]
 
@@ -313,15 +343,35 @@ C2의 본문입니다. 삽입과 붙여넣기는 선택한 요소와 방향으�
 - Event는 문서 밖에서 시작된다(인터럽트, 타이머, 받은 메시지). 호출 블록으로 호출할 수 없다 (→ [[0021-event-and-method|ADR-0021]]).
 - 임베디드 개발에서 이벤트는 곧 인터럽트 처리기다. 다이어그램 하나가 처리기 하나를 나타낸다.
 - 한 문서 안에서 헤더의 이름은 Event와 Method를 통틀어 중복될 수 없고 비울 수도 없다. Method는 괄호 앞의 이름만으로 비교한다([[01-requirements#^r-blk|R-BLK-11]]). 앞뒤 빈칸은 무시하고 비교하며, 대문자와 소문자는 구분한다. 중복되는 이름을 입력하면 받아들이지 않고 인라인 에디터를 다시 연다. 이름을 비우면 편집 전의 이름으로 복원되고 인라인 에디터가 닫히며, 비울 수 없다고 알린다(필수 필드는 어디서나 기본값으로 복원된다 → [[ux-decisions#Q4. 비울 수 없는 칸 (R2)|Q4]]). 다시 열린 인라인 에디터에서만 `Esc`는 편집 전의 텍스트로 복원한다(다른 곳의 `Esc`는 입력한 대로 편집 완료다 → [[ux-decisions#Q3. `Esc`의 뜻 (R1)|Q3]]).
+
+	![[interaction-head-duplicate.png|473]]
+
+	*중복되는 이름을 입력하고 완료하면 받아들이지 않고 인라인 에디터를 다시 연다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 - 이름이 중복된 헤더가 든 파일(다른 도구나 손으로 수정한 파일)은 그대로 연다. 파일을 수정하지 않고, 중복된 헤더에 표시를 붙여 이름이 중복된다고 알린다. 사용자가 직접 수정한다.
 - 새 헤더에는 중복되지 않는 기본 이름(Event는 "Event 1", "Event 2" …, Method는 "Method 1", "Method 2" …)이 미리 들어가고, 바로 이름을 편집할 수 있게 선택된 채로 열린다. 아무것도 입력하지 않고 편집을 완료하면 기본 이름을 유지한다.
+
+	![[interaction-head-new.png|760]]
+
+	*헤더 없는 다이어그램에 Event 헤더를 달면 기본 이름이 선택된 채 인라인 에디터가 열린다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 
 ### Method 헤더
 
 요구사항: [[01-requirements#^r-blk|R-BLK-11]]
 
 - 헤더가 있는 다이어그램은 Event이거나 Method다. 헤더가 없는 다이어그램은 종류가 없고 호출할 수 없다.
+
+	![[interaction-head-kinds.png|632]]
+
+	*헤더의 종류: Event, Method, 헤더 없음. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 - Method의 헤더에는 이름을 입력한다. 받는 것(인자)이 있으면 이름 뒤 괄호 안에 입력한다(예: `partition(a, lo, hi)`). 첫 여는 괄호 `(` 앞까지가 이름이고, 괄호가 없으면 텍스트 전체가 이름이다. 괄호가 없거나 괄호 안이 비면(`reset()`) 받는 것이 없다 → [[ux-decisions#CB18. 빈 괄호의 Method는 받는 것이 없다|CB18]] (→ [[0022-call-name-follows-head|ADR-0022]]). 편집기가 텍스트를 파싱하는 곳은 이 괄호 하나다(원칙 ① 구조 편집의 "텍스트는 자유 입력이다"의 예외).
+
+	![[interaction-method-params.png|495]]
+
+	*Method 헤더의 괄호와 그것을 호출하는 호출 블록. 다이어그램 둘은 Event(헤더 없는 것 포함)가 왼쪽, Method가 오른쪽에 자동으로 놓인다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 - 이름이 중복되는지는 이름만으로 비교한다. `sort(a)`와 `sort(a, lo, hi)`는 중복된다.
 - 헤더의 종류는 바꿀 수 있다. 다만 호출하는 호출 블록이 있는 Method는 Event로 바꿀 수 없다.
 - 헤더를 제거하거나 다이어그램을 삭제하면, 그것을 호출하던 호출 블록은 텍스트만 남는다([[01-requirements#^r-blk|R-BLK-07]]).
@@ -331,6 +381,11 @@ C2의 본문입니다. 삽입과 붙여넣기는 선택한 요소와 방향으�
 요구사항: [[01-requirements#^r-lay|R-LAY-10]]
 
 - 헤더 모양("모자 · 아치" 또는 "제목처럼")은 문서마다 선택하고 파일에 저장한다. 바꾸면 실행 취소의 대상이다. 모습은 [[04-visual-design#원칙 2. 뜻은 모양이 나르고, 색은 거들기만 한다|모양 표]]에 있다.
+
+	![[interaction-head-shapes.png|760]]
+
+	*같은 문서를 두 헤더 모양으로 그린 모습. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 - 사용자가 마지막으로 선택한 헤더 모양을 기억한다(사용자 설정. 웹은 그 브라우저에). 새 문서는 그 모양으로 시작한다. 선택한 적이 없으면 "제목처럼"이다 → [[ux-decisions#HS1. 머리 모양을 기억하고 기본은 제목처럼|HS1]]
 - 파일을 열면 그 파일에 저장된 헤더 모양으로 보인다. 파일을 연다고 기억한 모양이 바뀌지는 않는다.
 
@@ -339,7 +394,17 @@ C2의 본문입니다. 삽입과 붙여넣기는 선택한 요소와 방향으�
 요구사항: [[01-requirements#^r-edit|R-EDIT-12]]
 
 - 분기 라벨은 처음에 "참" · "거짓"(문서 설정의 "그림 문구의 언어")이다. 편집할 수 있다(예: "있음" · "없음", "yes" · "no"). Case 분기 라벨처럼 선택할 수 있고, 선택하고 텍스트 편집 명령으로 편집한다 → [[#분기 라벨 선택]]
+
+	![[interaction-if-label-edit.png|760]]
+
+	*If의 분기 라벨 「참」을 선택하고 텍스트 편집 키로 「있음」으로 고친다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 - 이름을 비우면 기본값("참" · "거짓")으로 복원된다. 편집하지 않은 이름은 문서 설정의 "그림 문구의 언어"를 따르고(화면에서도, 저장 파일 · PNG에서도), 편집한 이름은 입력한 그대로다 → [[ux-decisions#Q24. If 갈래의 이름|Q24]], [[0041-drawing-locale-in-document|ADR-0041]]
+
+	![[interaction-if-label-restore.png|557]]
+
+	*고친 라벨을 모두 지우고 완료하면 기본값 「참」으로 복원된다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 
 ### Case 블록
 
@@ -348,14 +413,47 @@ C2의 본문입니다. 삽입과 붙여넣기는 선택한 요소와 방향으�
 - 조건 칸은 NS 차트 표준 모양으로 그린다: 왼쪽 위에서 default 분기의 왼쪽 아래로 가는 긴 빗금과, 오른쪽 위에서 같은 점으로 가는 짧은 빗금. 분기 라벨은 빗금 아래에 적는다.
 - 새 Case는 분기 둘과 default로 시작한다. default 분기는 항상 맨 오른쪽에 있고 삭제할 수 없다.
 - 분기 삽입 · 삭제는 **분기 라벨을 선택하고** 블록과 같은 명령으로 한다: 아래에 처리 삽입은 선택한 분기 **오른쪽에**, 위에 처리 삽입은 **왼쪽에** 새 분기를 삽입하고 바로 분기 라벨의 인라인 에디터를 연다. default 분기의 오른쪽에 삽입하면 그 왼쪽에 삽입하고 "default 분기는 늘 맨 오른쪽이라 그 왼쪽에 삽입했습니다."라고 알린다. 삭제는 그 분기를 안의 블록과 함께 삭제한다. 선택한 요소가 분기 안의 블록이면 같은 명령이 블록에 적용된다 → [[ux-decisions#Q10의 세부와 Q5. 갈래 이름 고르기, 갈래 넣기와 지우기|Q10 · Q5]]
+
+	![[interaction-case-insert-branch.png|760]]
+
+	*분기 라벨을 선택하고 아래에 삽입하면 오른쪽에 새 분기가 생기고 라벨 인라인 에디터가 열린다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
+	![[interaction-case-default-insert.png|691]]
+
+	*default 라벨에서 삽입하면 그 왼쪽에 넣고 알린다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 - default가 아닌 분기는 **하나까지** 줄일 수 있다. 마지막 하나를 삭제하려 하면 아무 일도 하지 않고 알린다. 분기가 하나만 남아도 확인 없이 Case를 유지한다. If로 바꾸려면 **Case를 If로 바꾸기** 명령(키 없음, 다이어그램 메뉴 · 컨텍스트 메뉴 · 커맨드 팔레트, 그럴 수 있을 때만 메뉴에 보임)을 쓴다 → [[ux-decisions#MD3. Case 갈래의 최소 수|MD3]], [[ux-decisions#MD4. If ↔ Case는 묻지 않는다|MD4]]
+
+	![[interaction-case-min.png|477]]
+
+	*분기가 하나뿐일 때 라벨을 삭제하면 거절하고 알린다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
+	![[interaction-case-to-if.png|532]]
+
+	***Case를 If로 바꾸기** 명령(메뉴 · 커맨드 팔레트)은 키가 없다. 분기 라벨이 참 분기로 따라오고 default가 거짓 분기가 된다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 - If의 분기 라벨을 선택하고 분기를 삽입하면 확인 없이 **Case로 바꾼 뒤** 분기를 삽입하고, "If를 Case로 바꾸고 분기를 삽입했습니다. 실행 취소로 되돌릴 수 있습니다."라고 알린다. 실행 취소 한 번으로 If로 복원된다 → [[ux-decisions#MD4. If ↔ Case는 묻지 않는다|MD4]]
 	- If → Case: 참 분기가 첫 분기(라벨이 없으면 `1`), 새 빈 분기가 둘째 분기, 거짓 분기가 default가 된다(거짓 분기의 라벨은 버린다). 조건 텍스트는 그대로다.
 	- Case → If(default가 아닌 분기 하나와 default가 있을 때 Case를 If로 바꾸기 명령): 그 분기가 참 분기(라벨도 따라감), default가 거짓 분기가 된다. 조건 텍스트는 그대로다. 조건 텍스트를 다시 쓸지는 [[#9. 미결정 사항]]
+
+	![[interaction-if-to-case.png|760]]
+
+	*If의 분기 라벨에서 삽입하면 Case로 바뀌고, 실행 취소 한 번으로 If로 돌아간다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 - 코드에서 가져온 Case는 default가 없거나 default만 있을 수 있다. 그대로 그리고 편집할 수 있다. 편집 명령이 그런 모양을 새로 만들지는 않는다 → [[01-model#1.4 블록]]
 	- default가 없으면 **빈 default 칸**(`∅`)이 보인다(→ [[ux-decisions#CD1. default가 없는 Case|CD1]]). 이 칸은 빈 블록처럼 선택할 수 있다. 선택하고 텍스트를 입력하거나 블록을 삽입하면 그때 default 분기가 생긴다(실행 취소 한 번으로 복원됨). 선택만 하고 나오면 모델은 그대로다.
+
+		![[interaction-case-empty-default.png|760]]
+
+		*빈 default 칸을 선택하고 텍스트를 입력하면 default 분기가 생긴다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 	- 빈 default 칸에서 복사 · 잘라내기 · 삭제는 아무 일도 하지 않고 그 이유를 알린다. 복사 · 잘라내기는 칸에 블록이 없다고, 삭제는 삭제할 default 분기가 없다고 알린다.
 	- default만 있으면 짧은 빗금 하나로 그린다(→ [[ux-decisions#CD2. default만 있는 Case|CD2]]).
+
+		![[interaction-case-default-only.png|184]]
+
+		*default만 있는 Case. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 - 분기 라벨은 선택할 수 있는 요소다([[ux-decisions#Q10. 고를 수 있는 것의 목록|Q10]]) → [[#분기 라벨 선택]]
 - 이동, 접기, 풀기는 다른 분기 블록과 같다([[#블록 종류]]).
 
@@ -364,6 +462,11 @@ C2의 본문입니다. 삽입과 붙여넣기는 선택한 요소와 방향으�
 요구사항: [[01-requirements#^r-blk|R-BLK-06]]
 
 - For는 정해진 횟수만큼 실행하는 반복이다. 모양은 While과 같고, 조건 칸의 텍스트로 구분한다(예: `for i ← 0 to n − 1`) → [[04-visual-design#원칙 2. 뜻은 모양이 나르고, 색은 거들기만 한다|모양 표]], [[ux-decisions#FB1. For 블록의 모양|FB1]]
+
+	![[interaction-for-while.png|687]]
+
+	*While과 For는 모양이 같고 조건 칸의 글만 다르다. 앱에서 찍었다(`src/apps/web/doc-shots/interaction-blocks.spec.ts`).*
+
 - 조건 칸의 텍스트는 While처럼 한 칸에 자유롭게 입력한다. 변수 · 시작 · 끝 · 간격을 칸으로 나누지 않는다. `for (p = head; p; p = p->next)`처럼 횟수로 적기 어려운 반복도 그대로 입력할 수 있다.
 - 조작(선택, 이동, 접기, 감싸기, 풀기)은 다른 반복 블록과 같다([[#블록 종류]]). 키는 [[03-keymap]]에 있다.
 
