@@ -2,7 +2,7 @@
 title: 결함 목록
 tags:
   - plan
-updated: 2026-11-22
+updated: 2026-11-29
 ---
 
 # 결함 목록
@@ -36,6 +36,7 @@ updated: 2026-11-22
 | [[#BUG-17\|BUG-17]] | 2026-11-19 | 접힌 접기 영역의 펼침 삼각형(`▸`)이 이름보다 7px 위에 붙음 | 고침 |
 | [[#BUG-18\|BUG-18]] | 2026-11-21 | 같은 문서를 연 탭이 둘이면 나중 탭의 우상단에 "보기만 하는 중"만 보이고, 까닭과 편집으로 돌아갈 길을 알 수 없음 | 고침 |
 | [[#BUG-19\|BUG-19]] | 2026-11-21 | 110% 같은 배율에서 1px 구조선이 1px과 2px로 섞여 두꺼운 외곽선처럼 보임 | 고침 |
+| [[#BUG-20\|BUG-20]] | 2026-11-29 | 이름이 중복된 헤더가 든 파일을 열면 중복된 헤더에 표시도 알림도 없음 | 고치지 않음 |
 
 ## BUG-01
 
@@ -182,3 +183,11 @@ updated: 2026-11-22
 - **원인:** 편집 화면은 저장 SVG를 CSS `scale`(배율)로 키우고 그 위에 `devicePixelRatio`가 곱해진다. 사각형은 `shape-rendering="crispEdges"`라 브라우저가 선의 양쪽 가장자리를 장치 픽셀로 반올림하는데, 1px 선이 110%에서는 1.1 장치 픽셀이라 놓인 자리에 따라 1px도 되고 2px도 된다(배율 1.1에서 가로선의 약 1/3이 2px)
 - **고친 곳:** 화면에서만, 크리스프 사각형과 가로세로로만 이은 채우지 않은 경로(Case 갈래 선, 호출 막대)의 `stroke-width`를 `max(1, round(굵기 × 배율)) / 배율`(배율 = 줌 × `devicePixelRatio`)로 바꿔 언제나 정수 장치 픽셀이 되게 함(`packages/editor/src/dom/crisp-lines.ts`, `canvas-view.ts`). 빗금과 곡선은 안티앨리어싱 그대로. 그림을 다시 그리거나 줌 · `devicePixelRatio`가 바뀌면 다시 맞춤. 저장하는 `.ns.svg`의 바이트는 그대로 → [[04-visual-design#9.2 배율과 출력]]. 커밋 70deffa
 - **회귀 테스트:** [[99-test-list#^t-packages-editor-src-dom-crisp-lines-test-ts|T-1480]], T-1481, T-1483 (단위, `packages/editor/src/dom/crisp-lines.test.ts`), T-1482 (단위, `packages/editor/src/dom/canvas-view.test.ts`)
+
+## BUG-20
+
+- **찾은 사람:** Claude(2026-11-29, 조작 규칙의 블록 설명 그림을 찍는 분신이 발견)
+- **증상의 자세한 모습:** [[02-interaction-rules#Event 헤더]]는 이름이 중복된 헤더가 든 파일(다른 도구나 손으로 수정한 파일)을 열면 "중복된 헤더에 표시를 붙여 이름이 중복된다고 알린다"고 하는데, 앱은 표시도 알림도 없이 엽니다. [[01-model]]과 [[03-editor]](오버레이 레이어의 "이름이 중복된 헤더의 표시")에도 표시가 있다고 적혀 있습니다. 메인테이너가 결함으로 기록하고 문서는 그대로 두기로 정했습니다(2026-11-29). 표시의 모양은 [[04-visual-design]]의 미결정입니다
+- **원인:** 표시와 알림을 구현하지 않음(코드로 확인, 앱에서 재현하지는 않음). 사유 코드 `duplicateHeadName`은 편집을 거절할 때만 쓰이고(`packages/core/src/commands/diagram.ts`, `packages/editor/src/session/text-editing.ts`), 오버레이(`packages/editor/src/dom/overlay.ts`)에는 중복된 헤더의 표시가 없습니다
+- **고친 곳:** 아직 고치지 않음. 구현하면 그림 `interaction-head-duplicate-file.png` 한 장을 `src/apps/web/doc-shots/interaction-blocks.spec.ts`(작성 시점에는 브랜치 `claude/block-figures-e32f0a`에 있음)로 더 찍어야 합니다
+- **회귀 테스트:** 없음. 아직 고치지 않음
