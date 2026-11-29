@@ -10,7 +10,7 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 옛 이름은 `NSDrawing`(세션
 | `CONTRIBUTING.md` | 기여 안내: MVP 써 보기와 버그 알리기, 설계 읽기, 이슈, 문서 고침. 코드 PR은 아직 받지 않음. 개발 환경은 `src/README.md`, 코드 규칙은 [[07-coding-guide]] |
 | `docs/` | 애플리케이션 문서. **지금의 모습만**: 요구사항, 아키텍처, UX 설계, 상세 설계, 파일 형식 명세, 용어집, 코딩 가이드(코드를 쓰기 전에 읽음). 시작점 `docs/README.md` |
 | `src/` | 코드. `packages/core` · `packages/fonts` · `packages/editor`, `apps/web`. 설계(`docs/`)와 코드가 다르면 둘 중 하나가 틀린 것 |
-| `atelier/` | 지금 하는 일과 그 기록: `how-we-work.md`(방문자용 일하는 방식의 원본. 이 파일의 규칙을 바꾸면 거기도 맞춤), `status.md`, `backlog.md`, `outbox.md`, `prototype.md`, `sketchbook.md`, `coverage.md`, `sessions/`, `requirement-changes.md`(철회한 요구사항), `adr/`, `decisions/`(DR), `inbox.md` |
+| `atelier/` | 지금 하는 일과 그 기록: `how-we-work.md`(방문자용 일하는 방식의 원본. 이 파일의 규칙을 바꾸면 거기도 맞춤), `status.md`, `backlog.md`, `outbox.md`, `prototype.md`, `sketchbook.md`, `coverage.md`, `sessions/`, `spikes/`(스파이크 · 검토의 글), `requirement-changes.md`(철회한 요구사항), `adr/`, `decisions/`(DR), `inbox.md` |
 | `journal/` | 이야기하기 위한 여정 기록: 타임라인, 이야기 구성 아이디어, 스크린샷. 누구나 따라 해 볼 용기를 얻도록 쓴다 |
 | `site/` | 사이트(GitHub Pages, Quartz)의 설정과 빌드 스크립트. 빌드는 `.github/workflows/pages.yml` |
 | `til/` | 메인테이너가 Claude에게 묻고 배운 기술의 정리(메인테이너는 백엔드 개발자, 프론트엔드는 처음) |
