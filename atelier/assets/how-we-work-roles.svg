@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720">
+<style>
+  text { font-family: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  .h1 { font-size: 22px; font-weight: 700; fill: #2a303a; }
+  .h2 { font-size: 13.5px; fill: #5a6372; }
+  .nt { font-size: 14.5px; font-weight: 700; }
+  .ns { font-size: 12.5px; fill: #3a4250; }
+  .bd { font-size: 14px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  .lb { font-size: 12.5px; fill: #2a303a; }
+  .yn { font-size: 12.5px; font-weight: 700; fill: #2a303a; }
+  .lane { font-size: 15px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  .gt { font-size: 14px; font-weight: 700; }
+  .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6675"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#5d6675"/></marker></defs>
+<rect width="1120" height="720" fill="#ffffff"/>
+<rect x="170" y="414" width="755" height="284" rx="12" fill="#faf7fd" stroke="#8164b0" stroke-dasharray="7 5" stroke-width="1.4"/><text x="186" y="440" class="gt" fill="#8164b0">분신 — 주제마다 하나, 코드를 쓰면 worktree</text>
+<path d="M550,151 L550,250" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<path d="M670,121.5 L850,121.5" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M700,278.0 L960.0,278.0 L960.0,151" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<path d="M400,289.5 L300,289.5" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<path d="M550,326 L550,414" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<path d="M430,121.5 L60,121.5 L60,560 L170,560" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<path d="M360.0,532 L360.0,610" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<path d="M750.0,532 L750.0,610" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<path d="M925,485.5 L950,485.5" fill="none" stroke="#9aa0aa" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M700,306.0 L1025.0,306.0 L1025.0,456" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M1025.0,515 L1025.0,610" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<g class="box" data-name="메인테이너"><rect class="frame" x="430" y="92" width="240" height="59" rx="7" fill="#fdf0e3" stroke="#c8813a" stroke-width="1.5"/><text x="444" y="118" class="nt" fill="#6b3d0f">메인테이너</text><text x="444" y="136" class="ns">결정 · 확인 · 작별 인사</text></g>
+<g class="box" data-name="agy (Gemini)"><rect class="frame" x="850" y="92" width="220" height="59" rx="7" fill="#f1f1f1" stroke="#8a8a8a" stroke-width="1.5"/><text x="864" y="118" class="nt" fill="#333333">agy (Gemini)</text><text x="864" y="136" class="ns">메인테이너가 띄움</text></g>
+<g class="box" data-name="본체"><rect class="frame" x="400" y="250" width="300" height="76" rx="7" fill="#e6eefa" stroke="#4a6fb0" stroke-width="1.5"/><text x="414" y="276" class="nt" fill="#1d3566">본체</text><text x="414" y="294" class="ns">분신 관리 · 보고 받기 · merge · push</text><text x="414" y="311" class="ns">status · outbox · 세션 목록</text></g>
+<g class="box" data-name="에이전트 (Sonnet)"><rect class="frame" x="90" y="260" width="210" height="59" rx="7" fill="#e7f4eb" stroke="#4f9467" stroke-width="1.5"/><text x="104" y="286" class="nt" fill="#1d4d2c">에이전트 (Sonnet)</text><text x="104" y="304" class="ns">본체의 작은 일</text></g>
+<g class="box" data-name="분신 · 주제 A"><rect class="frame" x="210" y="456" width="300" height="76" rx="7" fill="#f1ebf9" stroke="#8164b0" stroke-width="1.5"/><text x="224" y="482" class="nt" fill="#3b2566">분신 · 주제 A</text><text x="224" y="500" class="ns">시안 · 구현 · 그 주제의 문서</text><text x="224" y="517" class="ns">커밋은 자기 브랜치에만</text></g>
+<g class="box" data-name="분신 · 주제 B"><rect class="frame" x="600" y="456" width="300" height="76" rx="7" fill="#f1ebf9" stroke="#8164b0" stroke-width="1.5"/><text x="614" y="482" class="nt" fill="#3b2566">분신 · 주제 B</text><text x="614" y="500" class="ns">시안 · 구현 · 그 주제의 문서</text><text x="614" y="517" class="ns">커밋은 자기 브랜치에만</text></g>
+<g class="box" data-name="에이전트 (Sonnet)"><rect class="frame" x="240" y="610" width="240" height="59" rx="7" fill="#e7f4eb" stroke="#4f9467" stroke-width="1.5"/><text x="254" y="636" class="nt" fill="#1d4d2c">에이전트 (Sonnet)</text><text x="254" y="654" class="ns">구현 · 검사 · 실패 분석 · 커밋</text></g>
+<g class="box" data-name="에이전트 (Sonnet)"><rect class="frame" x="630" y="610" width="240" height="59" rx="7" fill="#e7f4eb" stroke="#4f9467" stroke-width="1.5"/><text x="644" y="636" class="nt" fill="#1d4d2c">에이전트 (Sonnet)</text><text x="644" y="654" class="ns">구현 · 검사 · 실패 분석 · 커밋</text></g>
+<g class="box" data-name="main"><rect class="frame" x="950" y="456" width="150" height="59" rx="7" fill="#f1f1f1" stroke="#8a8a8a" stroke-width="1.5"/><text x="964" y="482" class="nt" fill="#333333">main</text><text x="964" y="500" class="ns">본체가 merge</text></g>
+<g class="box" data-name="GitHub"><rect class="frame" x="950" y="610" width="150" height="59" rx="7" fill="#f1f1f1" stroke="#8a8a8a" stroke-width="1.5"/><text x="964" y="636" class="nt" fill="#333333">GitHub</text><text x="964" y="654" class="ns">분신이 모두 끝난 뒤</text></g>
+<text x="28" y="42" class="h1">본체 · 분신 · 에이전트의 관계</text><text x="28" y="66" class="h2">세션은 본체 하나가 열고, 보고는 본체로 모이며, 주제의 결정은 분신이 메인테이너께 직접 묻는다</text>
+<circle cx="550.0" cy="200.5" r="15" fill="#1f2a44"/><text x="550.0" y="205.5" class="bd">1</text>
+<path d="M578,185.5 L578,197.5 M574,193.5 L578,197.5 L582,193.5" fill="none" stroke="#2a303a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="588" y="196.5" class="lb halo" text-anchor="start">요청 · 새 주제</text>
+<path d="M578,215.5 L578,203.5 M574,207.5 L578,203.5 L582,207.5" fill="none" stroke="#2a303a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="588" y="214.5" class="lb halo" text-anchor="start">분신 링크 · 진행 상황</text>
+<circle cx="760.0" cy="121.5" r="15" fill="#1f2a44"/><text x="760.0" y="126.5" class="bd">7</text>
+<text x="760.0" y="99.5" class="lb halo" text-anchor="middle">띄워서 /handoff</text>
+<circle cx="960.0" cy="214.5" r="15" fill="#1f2a44"/><text x="960.0" y="219.5" class="bd">6</text>
+<path d="M988.0,211.5 L988.0,199.5 M984.0,203.5 L988.0,199.5 L992.0,203.5" fill="none" stroke="#2a303a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="998.0" y="210.5" class="lb halo" text-anchor="start">handoff 요청 파일</text>
+<path d="M988.0,217.5 L988.0,229.5 M984.0,225.5 L988.0,229.5 L992.0,225.5" fill="none" stroke="#2a303a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="998.0" y="228.5" class="lb halo" text-anchor="start">답 파일</text>
+<circle cx="350.0" cy="289.5" r="15" fill="#1f2a44"/><text x="350.0" y="294.5" class="bd">5</text>
+<text x="350.0" y="267.5" class="lb halo" text-anchor="middle">작은 일 · 보고</text>
+<circle cx="550.0" cy="370.0" r="15" fill="#1f2a44"/><text x="550.0" y="375.0" class="bd">2</text>
+<path d="M578,355.0 L578,367.0 M574,363.0 L578,367.0 L582,363.0" fill="none" stroke="#2a303a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="588" y="366.0" class="lb halo" text-anchor="start">세션을 엶 · 허락</text>
+<path d="M578,385.0 L578,373.0 M574,377.0 L578,373.0 L582,377.0" fill="none" stroke="#2a303a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="588" y="384.0" class="lb halo" text-anchor="start">보고 · 긴 작업 요청</text>
+<circle cx="60.0" cy="210" r="15" fill="#1f2a44"/><text x="60.0" y="215" class="bd">3</text>
+<path d="M88,195 L88,207 M84,203 L88,207 L92,203" fill="none" stroke="#2a303a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="98" y="206" class="lb halo" text-anchor="start">답 · 작별 인사</text>
+<path d="M88,225 L88,213 M84,217 L88,213 L92,217" fill="none" stroke="#2a303a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="98" y="224" class="lb halo" text-anchor="start">결정 요청 · 시안</text>
+<circle cx="360.0" cy="571.0" r="15" fill="#1f2a44"/><text x="360.0" y="576.0" class="bd">4</text>
+<path d="M388.0,556.0 L388.0,568.0 M384.0,564.0 L388.0,568.0 L392.0,564.0" fill="none" stroke="#2a303a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="398.0" y="567.0" class="lb halo" text-anchor="start">맡김</text>
+<path d="M388.0,586.0 L388.0,574.0 M384.0,578.0 L388.0,574.0 L392.0,578.0" fill="none" stroke="#2a303a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="398.0" y="585.0" class="lb halo" text-anchor="start">요약 보고</text>
+<circle cx="1025.0" cy="381.0" r="15" fill="#1f2a44"/><text x="1025.0" y="386.0" class="bd">8</text>
+<text x="1001.0" y="377.0" class="lb halo" text-anchor="end">merge</text>
+<text x="1001.0" y="395.0" class="lb halo" text-anchor="end">충돌 없을 때만</text>
+<circle cx="1025.0" cy="562.5" r="15" fill="#1f2a44"/><text x="1025.0" y="567.5" class="bd">9</text>
+<text x="1001.0" y="567.5" class="lb halo" text-anchor="end">push</text>
+</svg>
