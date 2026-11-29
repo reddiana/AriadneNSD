@@ -139,3 +139,4 @@ updated: 2026-11-29
 - [[2026-11-29-25-atelier-layout|2026-11-29 아뜰리에 문서 배치 다시 (분신)]]
 - [[2026-11-29-26-hub-figures-atelier-layout|2026-11-29 본체: 조작 규칙의 그림 · 삭제 결함 · 아뜰리에 배치 · 0.6.7 (마무리)]]
 - [[2026-11-29-27-model-schema-mermaid|2026-11-29 스키마 문서의 클래스 다이어그램 · Mermaid 검사 · breadcrumb Home (분신)]]
+- [[2026-11-29-28-hub-schema-diagram|2026-11-29 본체: 스키마 그림 오류 · Mermaid 검사 (마무리)]]
