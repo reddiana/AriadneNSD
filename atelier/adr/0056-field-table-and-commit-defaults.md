@@ -13,6 +13,7 @@ superseded-by:
 > [!NOTE] 이후 변경
 > - 2026-11-29: 이해를 돕는 그림 셋(결정 전의 구조, `commit`이 다음 선택과 여는 필드를 정하는 규칙, 만든 직후의 입력을 한 실행 취소 단계로 합치는 흐름)을 배경과 결정 곁에, 견주어 볼 수 있게 같은 틀의 그림을 대안 A ~ D마다 더했다. 본문의 글은 그대로다(메인테이너가 정함).
 > - 2026-11-29: 구현의 묶음 3-1 ~ 3-3을 마쳤고 설계 문서와 조작 규칙을 구현에 맞췄다(3-4의 문서). 동작이 바뀐 칸은 아래 D1 ~ D4 말고 둘이 더 있다. 하나는 풀고 나온 블록이 없을 때 다음 블록(없으면 앞 블록)을 선택하는 것이다 → [[ux-decisions#UW1. 풀고 나온 블록이 없으면 다음 블록을 선택한다|UW1]]. 다른 하나는 빈 분기와 비어 있지 않은 분기가 함께 있는 블록에서 빈 분기의 빈 블록을 선택하고 풀면, 예전에는 선택이 없어졌고 지금은 풀고 나온 블록을 선택하는 것이다. D4의 설명("그 줄의 하나뿐인 블록") 밖의 차이이고, 메인테이너가 "지금 동작 유지"로 정했다(T-2420) → [[2026-11-29-13-stage3-3-rest-commands]]. 두 칸 모두 조작 규칙의 풀기 절에 반영했다([[02-interaction-rules#감싸기 · 풀기]]).
+> - 2026-11-29: 그림 2를 Mermaid flowchart에서 AriadneNSD의 NS 차트(`.ns.svg`)로 바꿨다. `keep`의 대체 규칙은 If로 펼쳤고, 색 대신 default 분기의 위치로 기본 규칙을 구분하도록 범례를 맞췄다. 결정은 그대로다(메인테이너가 정함, 시안 M95).
 
 ## 배경
 
@@ -189,38 +190,9 @@ flowchart TB
 
 그림 2. `commit(result, after)`가 다음 선택과 여는 필드를 정하는 규칙(`session/after` · `EditorSession.resolve`). 명령은 규칙과 다를 때만 `after`를 전달한다.
 
-```mermaid
-flowchart TD
-  START(["commit(result, after)"])
-  SEL{"after.selection"}
-  T["touched 선택"]
-  K["선택 유지<br/>없으면 touched"]
-  G["주어진 선택"]
-  ED{"after.edit"}
-  CR["createdField<br/>fieldRules의 커서"]
-  OP["주어진 필드"]
-  NO["열지 않음"]
-  STEP(["한 단계로 적용"])
-  START --> SEL
-  SEL -- 생략 --> T
-  SEL -- keep --> K
-  SEL -- 선택 --> G
-  T --> ED
-  K --> ED
-  G --> ED
-  ED -- created --> CR
-  ED -- Opening --> OP
-  ED -- 생략 --> NO
-  CR --> STEP
-  OP --> STEP
-  NO --> STEP
-  classDef fact fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
-  classDef plain fill:#ffffff,stroke:#5d6676,color:#1d2330
-  class T,NO fact
-  class K,G,CR,OP plain
-```
+![[commit-next.ns.svg]]
 
-범례: 초록 상자는 `after`를 생략했을 때의 기본 규칙(C3의 첫 문장), 흰 상자는 명령이 규칙과 다르다고 전달했을 때다(주어진 선택의 예: 삭제 뒤의 `afterDelete`). 자주 쓰는 둘은 상수다: `keep`은 `{ selection: 'keep' }`, `created`는 `{ edit: 'created' }`이다. 여는 필드와 커서 위치는 필드의 표(`session/fields`의 `fieldRules`) 한 곳에서 나온다.
+범례: 두 Case의 맨 오른쪽 default 분기(`생략`)가 `after`의 그 속성을 생략했을 때의 기본 규칙(`after.selection`의 것이 C3의 첫 문장)이고, 나머지 분기는 명령이 규칙과 다르다고 전달했을 때다(주어진 선택의 예: 삭제 뒤의 `afterDelete`). `keep` 분기의 If는 선택을 유지하는 명령이 선택한 요소를 없앴을 때의 대체 규칙이다. 자주 쓰는 둘은 상수다: `keep`은 `{ selection: 'keep' }`, `created`는 `{ edit: 'created' }`이다. 여는 필드와 커서 위치는 필드의 표(`session/fields`의 `fieldRules`) 한 곳에서 나온다.
 
 그림 3. 명령이 연 인라인 에디터의 입력을 그 명령의 실행 취소 단계에 합치는 흐름(C4). 예: 새 If 블록을 삽입하고 바로 조건을 입력.
 
