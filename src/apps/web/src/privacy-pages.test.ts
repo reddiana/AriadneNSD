@@ -50,7 +50,7 @@ describe('privacy pages', () => {
         page.lang === 'en' ? '<a class="brand" href="../">' : '<a class="brand" href="../../">',
       );
     }
-    expect(flat(pages[0].html)).toContain('the German version is the one that counts');
+    expect(flat(pages[0].html)).toContain('the German version prevails');
     expect(flat(pages[1].html)).toContain('maßgeblich ist die deutsche Fassung');
     expect(flat(pages[2].html)).toContain('독일어판이 원본');
   });
