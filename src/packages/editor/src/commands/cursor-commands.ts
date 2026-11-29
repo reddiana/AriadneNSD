@@ -3,6 +3,7 @@ import type { CommandSpec, MenuPlace } from '../contracts';
 import type { Navigation } from '../navigation/navigate';
 import { navigate } from '../navigation/navigate';
 import { fromShown, shownLastSelected, toShown } from '../navigation/shown-selection';
+import { fieldOfSelection } from '../session/fields';
 import type { After } from '../session/session';
 import type { Caret } from '../state/editor-state';
 import { zoomRange } from '../state/editor-state';
@@ -15,10 +16,10 @@ import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import { moveStep } from '../model/tree-place';
 import type { CommandContext } from './command-helpers';
-import { branchOfSelection, fieldOfSelection } from './command-helpers';
+import { branchOfSelection } from './command-helpers';
 
 export function cursorCommands(ctx: CommandContext) {
-  const { deps, session, index, content, blockField } = ctx;
+  const { deps, session, index, content } = ctx;
 
   // Move.
 
@@ -94,7 +95,7 @@ export function cursorCommands(ctx: CommandContext) {
     spec(id, {
       edits: true,
       when: (state) => {
-        const field = fieldOfSelection(index(), state.selection, blockField);
+        const field = fieldOfSelection(index(), state.selection);
         if ('reason' in field) {
           return field.reason;
         }
@@ -102,7 +103,7 @@ export function cursorCommands(ctx: CommandContext) {
         return 'reason' in found ? found.reason : true;
       },
       run: (state) => {
-        const field = fieldOfSelection(index(), state.selection, blockField);
+        const field = fieldOfSelection(index(), state.selection);
         if ('value' in field) {
           const started = session.startEditing(field.value, caret);
           if (started !== true) {

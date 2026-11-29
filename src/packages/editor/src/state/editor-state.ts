@@ -48,15 +48,16 @@ export type Editing = {
    */
   readonly isRejected?: boolean;
   /**
-   * The header name of a Method just made by "새 Method로 빼기": typing the name joins the
-   * extract's undo step, and closing the field selects the call block left in place (UX XM2).
+   * The header name of a Method just made by "새 Method로 빼기": closing the field selects the
+   * call block left in place and says what was extracted (UX XM2).
    */
   readonly extracted?: Extracted;
   /**
-   * The field of something just made: what is typed joins the undo step that made it
-   * (UX UN3, interaction rules C4).
+   * The undo step what is typed here joins: the document as it was before the command that
+   * opened the field, which is the top of the undo stack while the field is open (interaction
+   * rules C4, UX UN3). Left out: the text is a step of its own.
    */
-  readonly joinsLast?: true;
+  readonly joins?: Doc;
 };
 
 /** What "새 Method로 빼기" left: the call block in place and how many blocks went. */

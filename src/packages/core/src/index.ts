@@ -169,6 +169,7 @@ export type {
   WithIds,
   WrapKind,
 } from './commands/types';
+export { andThen } from './commands/common';
 export type { InsertBlockArgs } from './commands/insert';
 export { insertBlock } from './commands/insert';
 export type { DeleteBlocksArgs } from './commands/delete';

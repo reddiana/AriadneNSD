@@ -53,7 +53,10 @@ import {
 } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { peekBlocks, selectedBlocks, validSelection } from '../state/selection';
+import type { After, Opening } from './after';
+import { touchedSelection } from './after';
 import { callName, callParts } from './call-names';
+import { blockField, createdField, fieldText } from './fields';
 import type { Timers } from './key-reader';
 import { KeyReader, keyHintTitle } from './key-reader';
 import { TextEditing } from './text-editing';
@@ -91,23 +94,16 @@ export type LoadOptions = {
   readonly readOnly: boolean;
 };
 
-/** What to do after a command changed the content. */
-export type After = {
+export type { After } from './after';
+
+/** An `After` with its rules worked out for one result. */
+type Resolved = {
   readonly selection: Selection | null;
-  /** The view state to show the new content with (not an undo step); the same view if left out. */
+  /** Selected instead when `selection` does not survive the change. */
+  readonly orElse?: Selection | null;
   readonly view?: View;
-  /** Open the inline editor on this field (after inserting or wrapping). */
-  readonly edit?: {
-    readonly field: EditField;
-    readonly caret: Caret | 'clear';
-    /** The field names the Method an extract just made (UX XM2). */
-    readonly extracted?: Extracted;
-    /**
-     * The field opens on something just made: what is typed joins that undo step (UX UN3).
-     * Ignored when the command left the content as it was, so there is no step to join.
-     */
-    readonly joinsLast?: true;
-  };
+  readonly edit?: Opening;
+  readonly extracted?: Extracted;
 };
 
 /**
@@ -508,26 +504,51 @@ export class EditorSession {
   }
 
   /**
-   * Applies a command's result: a refusal goes to the status bar; a success replaces the content in one undo step and sets what comes
-   * next. `isAmend` joins the last undo step instead. Returns whether the content was taken.
+   * Applies a command's result: a refusal goes to the status bar; a success replaces the content
+   * in one undo step and sets what comes next (`After`: left out, what the command touched is
+   * selected). `isAmend` joins the last undo step instead. Returns whether the content was taken.
    */
-  commit(result: Result, after: (ok: OkResult) => After, isAmend = false): boolean {
+  commit(result: Result, after: After | ((ok: OkResult) => After) = {}, isAmend = false): boolean {
     if (!result.ok) {
       this.refuse(result.reason);
       return false;
     }
-    const isApplied = this.apply(result.content, after(result), isAmend);
+    const next = typeof after === 'function' ? after(result) : after;
+    const isApplied = this.apply(result.content, this.resolve(next, result), isAmend);
     if (isApplied && result.note !== undefined) {
       this.handleNote(result.note);
     }
     return isApplied;
   }
 
+  /** Works out what an `After` leaves to the rules of C3, for the result of a command. */
+  private resolve(after: After, ok: OkResult): Resolved {
+    const index = indexDoc(ok.content);
+    const touched = touchedSelection(index, ok.touched);
+    const current = this.current.selection;
+    const picked: Pick<Resolved, 'selection' | 'orElse'> =
+      after.selection === undefined
+        ? { selection: touched === undefined ? current : touched }
+        : after.selection === 'keep'
+          ? current === null || touched === undefined
+            ? { selection: current }
+            : { selection: current, orElse: touched }
+          : { selection: after.selection };
+    const edit =
+      after.edit === 'created' ? (createdField(index, picked.selection) ?? undefined) : after.edit;
+    return {
+      ...picked,
+      ...(after.view === undefined ? {} : { view: after.view }),
+      ...(edit === undefined ? {} : { edit }),
+      ...(after.extracted === undefined ? {} : { extracted: after.extracted }),
+    };
+  }
+
   /**
    * Replaces the content (one undo step), unless it breaks an invariant: that is a bug, so the
    * document is left as it was and the problem is logged (coding guide 5).
    */
-  apply(changed: Content, after: After, isAmend = false): boolean {
+  private apply(changed: Content, after: Resolved, isAmend = false): boolean {
     // A call site the change shows for the first time takes the Method's regions in the same step.
     const { content, view } = settleSiteFolds({
       content: changed,
@@ -555,7 +576,10 @@ export class EditorSession {
       this.rendered = this.render(doc);
     }
     const index = indexDoc(content);
-    const selection = validSelection(index, after.selection, this.shownOf(doc));
+    const shown = this.shownOf(doc);
+    const selection =
+      validSelection(index, after.selection, shown) ??
+      (after.orElse === undefined ? null : validSelection(index, after.orElse, shown));
     this.setState(
       withContent(
         this.current,
@@ -568,12 +592,12 @@ export class EditorSession {
       ),
     );
     if (after.edit !== undefined) {
-      this.startEditing(
-        after.edit.field,
-        after.edit.caret,
-        after.edit.extracted,
-        after.edit.joinsLast === true && isChanged,
-      );
+      // What is typed there joins the step this change made (C4); without a step, nothing to join.
+      const joins = isChanged ? this.current.undo.at(-1) : undefined;
+      this.startEditing(after.edit.field, after.edit.caret, {
+        ...(after.extracted === undefined ? {} : { extracted: after.extracted }),
+        ...(joins === undefined ? {} : { joins }),
+      });
     }
     return true;
   }
@@ -652,22 +676,21 @@ export class EditorSession {
    * field (the arguments, or the result when the Method receives nothing).
    */
   blockField(id: Id): EditField {
-    return this.text.blockField(id);
+    return blockField(this.index(), id);
   }
 
   /** The text a field opens with, or why it cannot be edited. */
   fieldText(field: EditField): { readonly text: string } | { readonly reason: EditorMessage } {
-    return this.text.fieldText(field);
+    return fieldText(this, field);
   }
 
   /** Opens the inline editor on a field. Returns `true`, or why it did not open. */
   startEditing(
     field: EditField,
     caret: Caret | 'clear',
-    extracted?: Extracted,
-    joinsLast = false,
+    opened: { readonly extracted?: Extracted; readonly joins?: Doc } = {},
   ): true | EditorMessage {
-    return this.text.startEditing(field, caret, extracted, joinsLast);
+    return this.text.startEditing(field, caret, opened);
   }
 
   /**

@@ -70,14 +70,9 @@ export function callCommands(ctx: CommandContext) {
   };
 
   /** After a call by a written name is made: its name is typed at once (R-BLK-08). */
-  const afterNamed = (call: Id, made: Content, isNew: boolean): After => ({
+  const afterNamed = (call: Id, made: Content): After => ({
     selection: selectBlock(indexDoc(made), call),
-    edit: {
-      field: { kind: 'call', block: call, part: 'name' },
-      caret: 'selectAll',
-      // Only the name of a block just made joins its undo step (UX UN3).
-      ...(isNew ? { joinsLast: true } : {}),
-    },
+    edit: { field: { kind: 'call', block: call, part: 'name' }, caret: 'selectAll' },
   });
 
   /** After inserting a call block: select it and type its arguments (or result) at once. */
@@ -88,7 +83,6 @@ export function callCommands(ctx: CommandContext) {
       edit: {
         field: { kind: 'call', block: call, part: receives ? 'args' : 'result' },
         caret: 'end',
-        joinsLast: true,
       },
     };
   };
@@ -116,7 +110,7 @@ export function callCommands(ctx: CommandContext) {
     }): After => {
       const [first, second] = ok.touched;
       if (isNamed) {
-        return first === undefined ? { selection: null } : afterNamed(first, ok.content, true);
+        return first === undefined ? { selection: null } : afterNamed(first, ok.content);
       }
       if (method === null) {
         // A new Method: its name is written now, and the call block follows it (ADR-0022).
@@ -187,7 +181,7 @@ export function callCommands(ctx: CommandContext) {
         // The name it shows now is where the written name starts (UX CB6).
         const shown = block?.kind === 'call' ? session.callName(block) : '';
         session.commit(nameCallTarget(content(), { block: call, name: shown }), (ok) =>
-          afterNamed(call, ok.content, false),
+          afterNamed(call, ok.content),
         );
         return;
       }

@@ -10,7 +10,7 @@ import { spotOf } from '../model/tree-place';
 import { branchOf, chainOf } from '../model/tree-targets';
 import { drawnDiagrams } from '../navigation/navigate';
 import type { After, ClipboardPort, EditorSession } from '../session/session';
-import type { EditField, EditorState } from '../state/editor-state';
+import type { EditorState } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { diagramOf, selectBlock, selectRange, selectedBlocks } from '../state/selection';
 import type { Applies } from './spec';
@@ -182,42 +182,6 @@ export function currentDiagram(index: DocIndex, state: EditorState): Id | null {
 }
 
 /**
- * The field the text edit commands open for the selection, or why there is none. `blockField`
- * gives a block's field: its text, or a call block's first field.
- */
-export function fieldOfSelection(
-  index: DocIndex,
-  selection: Selection | null,
-  blockField: (block: Id) => EditField,
-): Found<EditField> {
-  if (selection === null) {
-    return { reason: 'reason.nothingSelected' };
-  }
-  switch (selection.kind) {
-    case 'blocks': {
-      const block = oneBlock(index, selection);
-      return 'value' in block ? { value: blockField(block.value) } : block;
-    }
-    case 'branchLabel':
-      return { value: { kind: 'branchLabel', branch: selection.branch } };
-    case 'missingDefault':
-      return { value: { kind: 'missingDefault', block: selection.block } };
-    case 'head':
-      return { value: { kind: 'head', diagram: selection.diagram } };
-    case 'fold':
-      return {
-        value: {
-          kind: 'fold',
-          fold: selection.fold,
-          ...(selection.path === undefined ? {} : { path: selection.path }),
-        },
-      };
-    case 'peek':
-      return { reason: 'reason.peekReadOnly' };
-  }
-}
-
-/**
  * What the Event or Method header command does on a selection (interaction rules "새 Method로
  * 빼기와 새 다이어그램").
  */
@@ -265,7 +229,7 @@ export function afterHead(diagram: Id, isEditing: boolean): After {
   return isEditing
     ? {
         selection: { kind: 'head', diagram },
-        edit: { field: { kind: 'head', diagram }, caret: 'selectAll', joinsLast: true },
+        edit: { field: { kind: 'head', diagram }, caret: 'selectAll' },
       }
     : { selection: { kind: 'head', diagram } };
 }
@@ -286,7 +250,6 @@ export type CommandContext = {
   readonly session: EditorSession;
   readonly index: () => DocIndex;
   readonly content: () => Content;
-  readonly blockField: (block: Id) => EditField;
   readonly intoMissingDefault: (
     caseBlock: Id,
     op: (made: Content, empty: Id, ids: IdGenerator) => Result,
@@ -335,7 +298,6 @@ export function commandContext(deps: CommandDeps): CommandContext {
   const { session } = deps;
   const index = (): DocIndex => session.index();
   const content = (): Content => session.state.doc.content;
-  const blockField = (block: Id): EditField => session.blockField(block);
 
   /** Puts the result of `op` into the empty default branch made for a Case (UX CD1). */
   const intoMissingDefault = (
@@ -368,10 +330,7 @@ export function commandContext(deps: CommandDeps): CommandContext {
     // A kind without a text has nothing to open: it is only selected (UX EL1).
     return block !== undefined && !hasText(block)
       ? { selection }
-      : {
-          selection,
-          edit: { field: { kind: 'block', block: made }, caret: 'end', joinsLast: true },
-        };
+      : { selection, edit: { field: { kind: 'block', block: made }, caret: 'end' } };
   };
 
   const insertWhen =
@@ -413,7 +372,7 @@ export function commandContext(deps: CommandDeps): CommandContext {
         return { selection };
       }
       const field = { kind: 'branchLabel', branch: made } as const;
-      return { selection, edit: { field, caret: 'selectAll', joinsLast: true } };
+      return { selection, edit: { field, caret: 'selectAll' } };
     };
     if (place?.block.kind === 'if') {
       // An If has two branches: it becomes a Case with a new branch at once, one undo step, and
@@ -474,7 +433,6 @@ export function commandContext(deps: CommandDeps): CommandContext {
     session,
     index,
     content,
-    blockField,
     intoMissingDefault,
     afterInsert,
     insertWhen,

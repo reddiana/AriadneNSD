@@ -81,7 +81,8 @@ export function methodCommands(ctx: CommandContext) {
     const count = made.body.blocks.length;
     const isApplied = session.commit(result, () => ({
       selection: { kind: 'head', diagram },
-      edit: { field: { kind: 'head', diagram }, caret: 'selectAll', extracted: { call, count } },
+      edit: { field: { kind: 'head', diagram }, caret: 'selectAll' },
+      extracted: { call, count },
     }));
     if (isApplied) {
       const key = result.removedFolds > 0 ? 'notice.extractedFoldsRemoved' : 'notice.extracted';
