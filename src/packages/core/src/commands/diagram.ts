@@ -1,4 +1,5 @@
 // Commands on diagrams, headers and document settings (01-model 4.1 "다이어그램", "문서 설정").
+import { drawingMessage } from '../i18n/messages';
 import { headName, headParams } from '../model/head';
 import type { IdGenerator } from '../model/id';
 import type { Call, Content, Diagram, Head, Id, Settings } from '../model/types';
@@ -273,14 +274,15 @@ export function checkHeadName(content: Content, head: Head, self: Id | null): Re
 }
 
 /**
- * The default name of a new header: "Event n" or "Method n" with the smallest n no header uses
- * (interaction rules "Event 헤더"). The same in every locale, since it is document text.
+ * The default name of a new header: "Event n" or "Method n", in the drawing language
+ * ("Ereignis n" in German), with the smallest n no header uses (interaction rules "Event 헤더",
+ * R-NFR-04). It is document text once made: changing the language later leaves it.
  */
 export function defaultHeadName(content: Content, kind: HeadKind): string {
   const used = new Set(
     content.diagrams.flatMap((d) => (d.head === null ? [] : [headName(d.head)])),
   );
-  const base = kind === 'event' ? 'Event' : 'Method';
+  const base = drawingMessage(content.settings.locale, `head.${kind}`);
   let n = 1;
   while (used.has(`${base} ${String(n)}`)) {
     n += 1;

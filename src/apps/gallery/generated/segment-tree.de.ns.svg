@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1233" height="912" viewBox="0 0 1233 912">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="ab1cf00c1dc23856aec25b8172a7b686d61a4b6aac2a4a0199d39b9b04f6702b"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="194834a14b3aa69cda8e2c08e6789264f7d1e5e9898f27b060ab1742f7aa3adb"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 1,
@@ -322,7 +322,7 @@
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
-<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Ereignis</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">main()</tspan></text>
 <path d="M24 64 L486 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="462" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -351,7 +351,7 @@
 <text x="41" y="308" font-size="13" fill="#151a22" xml:space="preserve">s ← <tspan font-weight="600">query</tspan>(1, 0, n - 1, 2, 5)</text>
 <rect x="24" y="320" width="462" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="340" font-size="13" fill="#151a22" xml:space="preserve">print(s)    # 25</text>
-<text x="574" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="574" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="574" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build(node, lo, hi)</tspan></text>
 <path d="M574 64 L1043 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="574" y="64" width="469" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -373,7 +373,7 @@
 <text x="728" y="196" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build</tspan>(2 * node + 1, mid + 1, hi)</text>
 <rect x="711" y="208" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="721" y="228" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = tree[2 * node] + tree[2 * node + 1]</text>
-<text x="574" y="296" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="574" y="296" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="574" y="313" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">query(node, lo, hi, l, r)</tspan></text>
 <path d="M574 324 L908 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="574" y="324" width="334" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -410,7 +410,7 @@
 <text x="591" y="568" font-size="13" fill="#151a22" xml:space="preserve">right ← <tspan font-weight="600">query</tspan>(2 * node + 1, mid + 1, hi, l, r)</text>
 <rect x="574" y="580" width="334" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="584" y="600" font-size="13" fill="#151a22" xml:space="preserve">return left + right</text>
-<text x="574" y="668" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="574" y="668" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="574" y="685" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">update(node, lo, hi, i, x)</tspan></text>
 <path d="M574 696 L1209 696" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="574" y="696" width="635" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>

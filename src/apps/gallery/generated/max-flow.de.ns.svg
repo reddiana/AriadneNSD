@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="938" height="698" viewBox="0 0 938 698">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="5426d1e59b887a1b11580439f1423324e8a018a7b78f5fb0b38970031405041d"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="c204a5363a760954e5918ac9bc13da2e974d0dcecd8a18b15c1ece520248bc6b"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 1,
@@ -232,7 +232,7 @@
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
-<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">max_flow(cap, s, t)</tspan></text>
 <path d="M24 64 L499 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="475" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -283,7 +283,7 @@
 <rect x="47" y="411" width="451" height="208" fill="none" stroke="#4f74d6" stroke-width="3" shape-rendering="crispEdges"/>
 <rect x="46" y="620" width="453" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="56" y="640" font-size="13" fill="#151a22" xml:space="preserve">flow += b</text>
-<text x="543" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="543" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="543" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">bfs_path(cap, s, t)</tspan></text>
 <path d="M543 64 L914 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="543" y="64" width="371" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>

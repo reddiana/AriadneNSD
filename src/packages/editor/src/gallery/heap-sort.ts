@@ -73,7 +73,7 @@ export const heapSort: LocalizedSpec = {
   de: heapSortWith({
     buildHeap: 'Max-Heap aufbauen',
     sortDown: 'Einzeln entnehmen',
-    largestToBack: 'das größte nach hinten',
+    largestToBack: 'das größte Element nach hinten',
     heapOrderHolds: 'Heap-Eigenschaft gilt',
   }),
 };

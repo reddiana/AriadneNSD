@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="861" height="684" viewBox="0 0 861 684">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="3de46393c37dda9503d21a955adacf9003867faf1e0709005f6971bfca5a4d8a"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="9028d884c81a2e506eb7e96cf8675b4bff9db920cc653a1def17058a9eed83ab"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 1,
@@ -279,7 +279,7 @@
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
-<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">kruskal(n, edges)</tspan></text>
 <path d="M24 64 L415 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="391" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -306,14 +306,14 @@
 <path d="M364.5 260.5 L373.5 251.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
 <rect x="24" y="272" width="391" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="292" font-size="13" fill="#151a22" xml:space="preserve">return mst</text>
-<text x="24" y="360" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="360" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="377" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">make_sets(n)</tspan></text>
 <path d="M24 388 L194 388" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="388" width="170" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="408" font-size="13" fill="#151a22" xml:space="preserve">parent = list(range(n))</text>
 <rect x="24" y="420" width="170" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="440" font-size="13" fill="#151a22" xml:space="preserve">rank = [0] * n</text>
-<text x="459" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="459" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="459" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">find(x)</tspan></text>
 <path d="M459 64 L772 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="459" y="64" width="313" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -332,7 +332,7 @@
 <path d="M741.5 148.5 L750.5 139.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
 <rect x="459" y="176" width="313" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="469" y="196" font-size="13" fill="#151a22" xml:space="preserve">return parent[x]</text>
-<text x="459" y="264" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="459" y="264" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="459" y="281" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">union(x, y)</tspan></text>
 <path d="M459 292 L837 292" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="459" y="292" width="378" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="655" height="574" viewBox="0 0 655 574">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="edebb2d629fc1700ccea2a842ab041dd4e3adb1e280a54cd2c86d899e4110be8"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="ddef19833a30f3af3c60e9a689dc1910932391405094f10733f2fb0d84042fef"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 1,
@@ -170,7 +170,7 @@
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
-<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">lcs(a, b)</tspan></text>
 <path d="M24 64 L631 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="607" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
