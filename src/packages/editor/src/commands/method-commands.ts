@@ -1,10 +1,9 @@
 // The header, diagram and extract-Method commands.
 import type { CommandSpec } from '../contracts';
 import { message } from '../i18n/messages';
-import { indexDoc } from '../model/doc-index';
 import { created } from '../session/session';
 import type { Selection } from '../state/selection';
-import { diagramOf, selectBlock } from '../state/selection';
+import { diagramOf } from '../state/selection';
 import { always, commandTitle, spec } from './spec';
 import type { HeadKind, Id, Target } from '@ariadne-nsd/core';
 import { deleteDiagram, extractMethod, newDiagram, setHead } from '@ariadne-nsd/core';
@@ -79,11 +78,7 @@ export function methodCommands(ctx: CommandContext) {
       return;
     }
     const count = made.body.blocks.length;
-    const isApplied = session.commit(result, () => ({
-      selection: { kind: 'head', diagram },
-      edit: { field: { kind: 'head', diagram }, caret: 'selectAll' },
-      extracted: { call, count },
-    }));
+    const isApplied = session.commit(result, { edit: 'created', extracted: { call, count } });
     if (isApplied) {
       const key = result.removedFolds > 0 ? 'notice.extractedFoldsRemoved' : 'notice.extracted';
       session.notify(message(key, { count }));
@@ -142,13 +137,7 @@ export function methodCommands(ctx: CommandContext) {
         return;
       }
       const diagram = state.selection.diagram;
-      session.commit(setHead(content(), { diagram, kind: null }), (ok) => {
-        // The first block of the diagram, unless the diagram went with its header (invariant 7).
-        const first = ok.content.diagrams.find((d) => d.id === diagram)?.body.blocks[0];
-        return {
-          selection: first === undefined ? null : selectBlock(indexDoc(ok.content), first.id),
-        };
-      });
+      session.commit(setHead(content(), { diagram, kind: null }));
     },
     menu: { menu: 'diagram', group: 5, order: 3 },
     context: ['head'],

@@ -539,9 +539,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
         return;
       }
       // Document settings are content: undoable (UX W5, Q9).
-      const isApplied = session.commit(setSettings(content, next), () => ({
-        selection: session.state.selection,
-      }));
+      const isApplied = session.commit(setSettings(content, next));
       if (isApplied && id === documentSettingIds.headStyle) {
         // The shape chosen last is the one new documents start with (UX HS1).
         settings.set(settingIds.headStyle, next.headStyle);

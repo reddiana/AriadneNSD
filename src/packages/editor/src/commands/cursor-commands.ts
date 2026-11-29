@@ -4,7 +4,7 @@ import type { Navigation } from '../navigation/navigate';
 import { navigate } from '../navigation/navigate';
 import { fromShown, shownLastSelected, toShown } from '../navigation/shown-selection';
 import { fieldOfSelection } from '../session/fields';
-import type { After } from '../session/session';
+import { keep } from '../session/session';
 import type { Caret } from '../state/editor-state';
 import { zoomRange } from '../state/editor-state';
 import { extendBy } from '../state/selection';
@@ -41,7 +41,6 @@ export function cursorCommands(ctx: CommandContext) {
       when: (state) => applies(row, session.tree(), state.selection),
       run: (state) => {
         const selection = state.selection;
-        const keep = (): After => ({ selection });
         const found = take(row, session.tree(), selection);
         if ('reason' in found) {
           return;
