@@ -10,6 +10,7 @@ import { spotOf } from '../model/tree-place';
 import { branchOf, chainOf } from '../model/tree-targets';
 import { drawnDiagrams } from '../navigation/navigate';
 import type { After, ClipboardPort, EditorSession } from '../session/session';
+import { created } from '../session/session';
 import type { EditorState } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { diagramOf, selectBlock, selectRange, selectedBlocks } from '../state/selection';
@@ -25,13 +26,7 @@ import type {
   Result,
   Side,
 } from '@ariadne-nsd/core';
-import {
-  addDefaultBranch,
-  convertIfToCase,
-  hasText,
-  hasUnlabeledBranches,
-  insertBranch,
-} from '@ariadne-nsd/core';
+import { addDefaultBranch, andThen, convertIfToCase, insertBranch } from '@ariadne-nsd/core';
 
 /** What the editor's commands need besides the session. */
 export type CommandDeps = {
@@ -224,16 +219,6 @@ export function methodsOf(index: DocIndex): ReadonlyArray<Diagram> {
   });
 }
 
-/** The selection after a header or diagram command: the header, its name being edited or not. */
-export function afterHead(diagram: Id, isEditing: boolean): After {
-  return isEditing
-    ? {
-        selection: { kind: 'head', diagram },
-        edit: { field: { kind: 'head', diagram }, caret: 'selectAll' },
-      }
-    : { selection: { kind: 'head', diagram } };
-}
-
 /**
  * Puts blocks at a place of a content: a new block, a call block, pasted blocks, dragged blocks.
  * Without `besideEmpty` an empty block at the place gives up its place.
@@ -253,41 +238,35 @@ export type CommandContext = {
   readonly intoMissingDefault: (
     caseBlock: Id,
     op: (made: Content, empty: Id, ids: IdGenerator) => Result,
-    after: Parameters<EditorSession['commit']>[1],
+    after?: After | ((ok: OkResult) => After),
   ) => boolean;
-  readonly afterInsert: (result: {
-    readonly content: Content;
-    readonly touched: ReadonlyArray<Id>;
-  }) => After;
   readonly insertWhen: (side: Side) => (state: EditorState) => Applies;
   /**
    * Inserts a branch beside `branch`, turning an If into a Case (M87 F6), and opens its label.
    * `fill` changes the new branch in the same undo step (an insert or a paste on a branch label,
-   * UX BL3, BL2). `afterFill`, given what `fill` touched, says what comes next instead of the
-   * label (a call block whose name is typed first).
+   * UX BL3, BL2). `afterFill`, given what `fill` made, says what comes next instead of the label
+   * (a call block whose name is typed first).
    */
   readonly runInsertBranch: (
     branch: Id,
     side: Side,
     fill?: (made: Content, branch: Id, ids: IdGenerator) => Result,
-    afterFill?: (ok: { readonly content: Content; readonly touched: ReadonlyArray<Id> }) => After,
+    /** What comes after what filled the branch, instead of selecting the branch and opening its label. */
+    afterFill?: After | ((ok: OkResult) => After),
   ) => boolean;
   /**
    * Puts blocks at a spot of the insertion table (interaction rules "삽입 위치", C2), in one undo
    * step: at the place; into a new branch made beside a branch label (`side` of it); into the
    * default branch made for the empty default cell. Inserting, pasting and dropping share it.
-   * `afterInBranch` says what comes after putting them into the new branch instead of opening
-   * its label. Returns whether the document took the change.
+   * Returns whether the document took the change.
    */
   readonly putAt: (
     spot: PutSpot,
     side: Side,
     op: PutOp,
-    after: (ok: OkResult) => After,
-    afterInBranch?: (ok: {
-      readonly content: Content;
-      readonly touched: ReadonlyArray<Id>;
-    }) => After,
+    after?: After | ((ok: OkResult) => After),
+    /** In a new branch: `label` selects the branch and opens its label; `filled` applies `after` to what was put in. */
+    inBranch?: 'label' | 'filled',
   ) => boolean;
   /** The paste in flight: saving waits for it. */
   readonly pasting: { pending: Promise<void> };
@@ -303,34 +282,17 @@ export function commandContext(deps: CommandDeps): CommandContext {
   const intoMissingDefault = (
     caseBlock: Id,
     op: (made: Content, empty: Id, ids: IdGenerator) => Result,
-    after: Parameters<EditorSession['commit']>[1],
+    after: After | ((ok: OkResult) => After) = {},
   ): boolean => {
     // One generator for both steps, so the second never reuses an id of the first.
     const ids = session.ids();
-    const made = addDefaultBranch(content(), { block: caseBlock, ids });
-    if (!made.ok) {
-      session.refuse(made.reason);
-      return false;
-    }
-    const empty = made.touched[1];
-    return empty !== undefined && session.commit(op(made.content, empty, ids), after);
-  };
-
-  const afterInsert = (result: {
-    readonly content: Content;
-    readonly touched: ReadonlyArray<Id>;
-  }): After => {
-    const [made] = result.touched;
-    if (made === undefined) {
-      return { selection: session.state.selection };
-    }
-    const madeIndex = indexDoc(result.content);
-    const selection = selectBlock(madeIndex, made);
-    const block = madeIndex.blocks.get(made)?.block;
-    // A kind without a text has nothing to open: it is only selected (UX EL1).
-    return block !== undefined && !hasText(block)
-      ? { selection }
-      : { selection, edit: { field: { kind: 'block', block: made }, caret: 'end' } };
+    return session.commit(
+      andThen(addDefaultBranch(content(), { block: caseBlock, ids }), (made) => {
+        const empty = made.touched[1];
+        return empty === undefined ? made : op(made.content, empty, ids);
+      }),
+      after,
+    );
   };
 
   const insertWhen =
@@ -349,64 +311,38 @@ export function commandContext(deps: CommandDeps): CommandContext {
   const runInsertBranch: CommandContext['runInsertBranch'] = (branch, side, fill, afterFill) => {
     const place = index().branches.get(branch);
     const ids = session.ids();
-    let filledTouched: ReadonlyArray<Id> = [];
-    const filled = (result: Result): Result => {
-      const [made] = result.ok ? result.touched : [];
-      if (!result.ok || fill === undefined || made === undefined) {
-        return result;
-      }
-      const next = fill(result.content, made, ids);
-      if (!next.ok) {
-        return next;
-      }
-      filledTouched = next.touched;
-      return { ...result, content: next.content };
-    };
-    /** The new branch is selected and its label opens, unless `afterFill` says otherwise. */
-    const toBranch = (made: Id, content: Content, hasLabel: boolean): After => {
-      if (afterFill !== undefined) {
-        return afterFill({ content, touched: filledTouched });
-      }
-      const selection = { kind: 'branchLabel', branch: made } as const;
-      if (!hasLabel) {
-        return { selection };
-      }
-      const field = { kind: 'branchLabel', branch: made } as const;
-      return { selection, edit: { field, caret: 'selectAll' } };
-    };
+    // The new branch filled in the same step. With `afterFill` the result names what filled it.
+    const filled = (result: Result): Result =>
+      fill === undefined
+        ? result
+        : andThen(
+            result,
+            (made) => {
+              const [madeBranch] = made.touched;
+              return madeBranch === undefined ? made : fill(made.content, madeBranch, ids);
+            },
+            afterFill === undefined ? 'first' : 'next',
+          );
+    // The new branch is selected and its label opens; one without a label is only selected (M84 B1).
+    const after = afterFill ?? created;
     if (place?.block.kind === 'if') {
       // An If has two branches: it becomes a Case with a new branch at once, one undo step, and
       // the status bar says so (M87 F6).
       const block = place.block.id;
-      const isConverted = session.commit(
-        filled(convertIfToCase(content(), { block, ids })),
-        (ok) => {
-          const [made] = ok.touched;
-          return made === undefined
-            ? { selection: selectBlock(indexDoc(ok.content), block) }
-            : toBranch(made, ok.content, true);
-        },
-      );
+      const isConverted = session.commit(filled(convertIfToCase(content(), { block, ids })), after);
       if (isConverted) {
         session.notify('notice.convertedIfToCase');
       }
       return isConverted;
     }
-    const result = filled(insertBranch(content(), { branch, side, ids }));
-    const isApplied = session.commit(result, (ok) => {
-      const [made] = ok.touched;
-      // A branch without a label has nothing to write: it is only selected (M84 B1).
-      return made === undefined
-        ? { selection: session.state.selection }
-        : toBranch(made, ok.content, place === undefined || !hasUnlabeledBranches(place.block));
-    });
+    const isApplied = session.commit(filled(insertBranch(content(), { branch, side, ids })), after);
     if (isApplied && place?.isDefault === true && side === 'after') {
       session.notify('notice.defaultStaysLast');
     }
     return isApplied;
   };
 
-  const putAt: CommandContext['putAt'] = (spot, side, op, after, afterInBranch) => {
+  const putAt: CommandContext['putAt'] = (spot, side, op, after = {}, inBranch = 'label') => {
     switch (spot.kind) {
       case 'place':
         return session.commit(op(content(), spot.place, session.ids()), after);
@@ -417,7 +353,7 @@ export function commandContext(deps: CommandDeps): CommandContext {
           side,
           (made, branch, ids) =>
             op(made, { to: emptyOfNewBranch(made, branch), side: 'after' }, ids),
-          afterInBranch,
+          inBranch === 'filled' ? after : undefined,
         );
       case 'defaultCell':
         return intoMissingDefault(
@@ -434,7 +370,6 @@ export function commandContext(deps: CommandDeps): CommandContext {
     index,
     content,
     intoMissingDefault,
-    afterInsert,
     insertWhen,
     runInsertBranch,
     putAt,
