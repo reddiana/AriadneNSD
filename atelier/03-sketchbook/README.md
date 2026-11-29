@@ -222,7 +222,7 @@ MVP의 범위와 출시 단계, 문제를 받는 곳, 결정 기록과 설계 �
 | M50 | 비공개 문제 알리기 (2026-11-02, 결정함: P1 1번 전용 이메일. 보이는 주소 `report@ariadnensd.com`, 받는 곳은 새 Gmail → [[dr-0021-domain-and-front-page\|DR-0021]]) | P1 받는 곳(전용 이메일 · Google 설문지 · 둘 다) | https://claude.ai/artifact/KLE5ECAE8ZT37PkasQwcLa | `journal/assets/2026-11-02-private-report-study.html` |
 | M94 | 아뜰리에 폴더 구성 (2026-11-29) | `atelier/` 맨 위의 낱개 문서를 어디에 둘지 다섯 안. **정함(메인테이너, 2026-11-29): 4안** — 계속 쌓이는 기록은 `records/`, 끝난 문서는 `archive/`, 프로토타입의 상태는 `spikes/`. 같은 날 메인테이너가 직접 번호 붙은 폴더로 다시 옮김(→ [[atelier/README#구성\|아뜰리에의 구성]]) | https://claude.ai/artifact/6CtWvQSUcRm18XKnXQipEB | `journal/assets/2026-11-29-atelier-layout-study.html` |
 | M95 | commit 규칙의 그림 (2026-11-29, 결정함: 2번) | [[0056-field-table-and-commit-defaults\|ADR-0056]]의 그림 2를 NS 차트로 바꿀지: 1번 갈래만(추천), 2번 `keep`을 If로 펼침, 3번 지금의 Mermaid flowchart. 정함(메인테이너, 2026-11-29): 2번 | https://claude.ai/artifact/TZpoSNSxnpB3AbpfTyFGHv | `journal/assets/2026-11-29-adr-0056-figure2-study.html` |
-| M96 | 독일어 그림의 머리글 라벨 (2026-11-29, 답 대기) | 헤더 모양 "제목처럼"의 라벨이 모든 언어에서 `Event` · `Method`인 것: 1번 독일어는 라벨과 새 헤더의 기본 이름을 Ereignis · Methode로(추천), 2번 라벨만, 3번 그대로. 지금의 한국어 그림을 참고로 함께 | — | `journal/assets/2026-11-29-de-head-label-study.html` |
+| M96 | 독일어 그림의 머리글 라벨 (2026-11-29, 결정함: 1번) | 헤더 모양 "제목처럼"의 라벨이 모든 언어에서 `Event` · `Method`인 것: 1번 독일어는 라벨과 새 헤더의 기본 이름을 Ereignis · Methode로(추천), 2번 라벨만, 3번 그대로. 지금의 한국어 그림을 참고로 함께. 정함(메인테이너, 2026-11-29): 1번, 구현함 | — | `journal/assets/2026-11-29-de-head-label-study.html` |
 
 ## 공개와 사본
 
