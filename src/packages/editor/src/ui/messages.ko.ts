@@ -59,9 +59,11 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub 저장소',
   'whatsNew.title': '이 버전에서 바뀐 것',
   'whatsNew.body':
-    '0.6.7은 삭제 · 잘라내기 뒤의 문제 둘을 고쳤습니다.\n' +
-    '- 접힌 접기 영역 곁의 블록을 삭제 · 잘라내면 그 안의 보이지 않는 블록이 아니라 접기 영역을 선택\n' +
-    '- 삭제 · 잘라내기로 헤더 없는 다이어그램이 사라질 때 "문제가 생겨 문서를 그대로 두었습니다."로 실패하거나 선택이 없어지지 않고 옆 다이어그램을 선택',
+    '0.7.0은 개인정보 처리방침을 더하고 개인정보 신호를 존중합니다.\n' +
+    '- 영어 · 독일어 · 한국어 개인정보 처리방침 페이지(/privacy/)를 도움말에서 열 수 있음. 사이트가 처리하는 것(호스팅, 방문 통계, 이메일)과 다이어그램이 브라우저 밖으로 나가지 않는다는 것을 적음\n' +
+    '- 브라우저가 Global Privacy Control이나 Do Not Track을 보내면 방문을 세지 않음\n' +
+    '- 독일어: 많은 표현을 고침. 독일어 다이어그램의 헤더가 "Ereignis" / "Methode"로 표시되고, 알림이 툴바와 같은 블록 이름(Verzweigung, Fallauswahl …)을 씀. "1 weiterer" 문법 고침\n' +
+    '- 문서 사이트가 글꼴과 다이어그램 스크립트를 직접 제공(외부 CDN을 쓰지 않음)',
   'modal.close': '닫기',
   'contextMenu.label': '컨텍스트 메뉴',
   'dialog.label': '질문',

@@ -60,9 +60,11 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.6.7 behebt zwei Fehler beim Löschen und Ausschneiden.\n' +
-    '- Wird ein Block neben einem eingeklappten Faltbereich gelöscht oder ausgeschnitten, wird jetzt der Faltbereich ausgewählt und kein verborgener Block darin\n' +
-    '- Verschwindet beim Löschen oder Ausschneiden ein Diagramm ohne Kopf, schlägt das nicht mehr mit „Etwas ist schiefgegangen“ fehl und die Auswahl geht nicht verloren; das benachbarte Diagramm wird ausgewählt',
+    '0.7.0 ergänzt eine Datenschutzerklärung und beachtet Datenschutzsignale.\n' +
+    '- Eine Datenschutzerklärung auf Englisch, Deutsch und Koreanisch unter /privacy/, erreichbar über die Hilfe; sie nennt, was die Seite verarbeitet (Hosting, Besuchsstatistik, E-Mail), und dass Ihre Diagramme den Browser nie verlassen\n' +
+    '- Besuche werden nicht mehr gezählt, wenn der Browser Global Privacy Control oder „Do Not Track“ sendet\n' +
+    '- Deutsch: viele Formulierungen verbessert; Diagramme tragen jetzt die Kopfbeschriftungen „Ereignis“ / „Methode“; Hinweise nennen Blöcke wie die Werkzeugleiste (Verzweigung, Fallauswahl, …); Grammatik bei „1 weiterer“ korrigiert\n' +
+    '- Die Dokumentationsseite liefert Schriften und Diagramm-Skripte jetzt selbst aus, ohne CDNs von Drittanbietern',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',

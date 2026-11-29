@@ -58,9 +58,11 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.6.7 fixes two problems with what happens after Delete and Cut.\n' +
-    '- Deleting or cutting a block next to a collapsed folding region now selects the region, not a hidden block inside it\n' +
-    '- When Delete or Cut takes the last of a diagram without a header, it no longer fails with "Something went wrong" or leaves nothing selected; the diagram beside it is selected',
+    '0.7.0 adds a privacy policy and respects privacy signals.\n' +
+    '- A privacy policy page in English, German, and Korean at /privacy/, linked from Help; it states what the site processes (hosting, visit statistics, email) and that your diagrams never leave the browser\n' +
+    '- Visits are no longer counted when the browser sends Global Privacy Control or Do Not Track\n' +
+    '- German: many wording fixes; diagrams in German now label headers "Ereignis" / "Methode"; notices name blocks as the toolbar does (Verzweigung, Fallauswahl, …); "1 weiterer" grammar\n' +
+    '- The documentation site now serves its fonts and diagram scripts itself, with no third-party CDNs',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',
