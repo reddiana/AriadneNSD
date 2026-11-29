@@ -2,9 +2,9 @@
 // and Help › Privacy Policy. The links from the other parts of the site: scripts/site-privacy.test.ts.
 import { describe, expect, it } from 'vitest';
 
-import privacyDe from '../privacy/de.html?raw';
-import privacyEn from '../privacy/en.html?raw';
-import privacyKo from '../privacy/ko.html?raw';
+import privacyDe from '../privacy/de/index.html?raw';
+import privacyEn from '../privacy/index.html?raw';
+import privacyKo from '../privacy/ko/index.html?raw';
 import privacyStyle from '../privacy/style.css?raw';
 import { privacyUrl } from './app';
 

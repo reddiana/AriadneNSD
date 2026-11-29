@@ -336,7 +336,7 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 
 | 무엇 | 규칙 |
 | --- | --- |
-| 주소 | `/privacy/`(영어), `/privacy/de/`(독일어, 원본), `/privacy/ko/`(한국어). 원본 `src/apps/web/privacy/en.html` · `de.html` · `ko.html`과 `style.css`를 웹 빌드(`vite.config.ts`의 `privacy` 플러그인)가 그대로 `dist/privacy/`에 내보내고, 개발 서버도 같은 주소로 답한다 |
+| 주소 | `/privacy/`(영어), `/privacy/de/`(독일어, 원본), `/privacy/ko/`(한국어). 원본은 사이트와 같은 구성의 `src/apps/web/privacy/`(`index.html` · `de/index.html` · `ko/index.html` · `style.css`, 저장소에서 바로 열어도 사이트와 같게 보임)이고, 웹 빌드(`vite.config.ts`의 `privacy` 플러그인)가 그대로 `dist/privacy/`에 내보내고, 개발 서버도 같은 주소로 답한다 |
 | 내용 | 1 책임자(이름: 독일어 · 영어판 `Seil Suh`, 한국어판 `서세일`, 메일 `report@ariadnensd.com`, 주소 없음), 2 다이어그램은 브라우저에만(IndexedDB · localStorage, 공유 링크의 fragment), 3 GitHub Pages(IP 기록)와 DNS(Cloudflare, DNS only), 4 Cloudflare Web Analytics(보내는 것, 보존 7일 · 6개월, `?nocount`로 반대), 5 메일(Cloudflare Email Routing → Gmail), 6 EU 밖 이전(미국: DPF, 대한민국: 적정성 결정 (EU) 2022/254), 7 하지 않는 것, 8 보존 기간, 9 권리와 감독기관, 10 나라별 절(독일어판: 스위스 DSG · EDÖB, 영어판: UK GDPR · ICO, 한국어판: 개인정보 보호법의 항목 · 위탁 · 국외 이전 · 구제 기관), 11 바뀔 때. 10절을 뺀 내용은 세 판이 같고 독일어판이 원본이다 |
 | 페이지 자체 | 시스템 글꼴만 쓰고 다른 서버에서 아무것도 받지 않으며, 방문 수 신호기(5.2)도 넣지 않는다 |
 | 링크 | 앱: 도움말 › "개인정보 처리방침"(새 탭, 화면 언어의 `privacy/` · `privacy/ko/` · `privacy/de/`. 셸이 `privacyUrl`을 줄 때만 있음, 웹만 → [[03-editor#5.1 메뉴 구성]]). 사용법: 왼쪽 목차의 맨 아래. 갤러리: 바닥글. 문서 사이트: 바닥글의 "Privacy" · "개인정보 처리방침" · "Datenschutz"(Quartz의 SPA가 가로채지 않게 `patch-quartz.mjs`가 뺀다). "Impressum"이라는 이름은 쓰지 않는다(이름과 주소를 다 갖추지 않았으므로) |

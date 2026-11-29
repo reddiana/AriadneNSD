@@ -61,12 +61,13 @@ function guideForAi(): Plugin {
 /**
  * The privacy page (06-web 5.3): static pages kept as they are, at /privacy/ (English),
  * /privacy/de/ (German, the one that counts) and /privacy/ko/ (Korean), with their stylesheet.
- * The dev server answers the same addresses.
+ * The source folder has the same layout as the site, so a page opened from the repository shows
+ * as on the site. The dev server answers the same addresses.
  */
 const privacyPages = [
-  { source: 'privacy/en.html', fileName: 'privacy/index.html', path: '/' },
-  { source: 'privacy/de.html', fileName: 'privacy/de/index.html', path: '/de/' },
-  { source: 'privacy/ko.html', fileName: 'privacy/ko/index.html', path: '/ko/' },
+  { fileName: 'privacy/index.html', path: '/' },
+  { fileName: 'privacy/de/index.html', path: '/de/' },
+  { fileName: 'privacy/ko/index.html', path: '/ko/' },
 ] as const;
 
 function privacy(): Plugin {
@@ -87,7 +88,7 @@ function privacy(): Plugin {
           return;
         }
         response.setHeader('Content-Type', 'text/html; charset=utf-8');
-        response.end(readFileSync(here(page.source)));
+        response.end(readFileSync(here(page.fileName)));
       });
     },
     generateBundle() {
@@ -95,7 +96,7 @@ function privacy(): Plugin {
         this.emitFile({
           type: 'asset',
           fileName: page.fileName,
-          source: readFileSync(here(page.source), 'utf8'),
+          source: readFileSync(here(page.fileName), 'utf8'),
         });
       }
       this.emitFile({
