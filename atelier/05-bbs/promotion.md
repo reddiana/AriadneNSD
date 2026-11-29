@@ -258,7 +258,7 @@ The requirements, design docs, decision records and session logs are all public 
 | Bluesky `#twlz` | 가입 자유 | 규칙 없음 | 독일어, 300자 | `#twlz`는 Twitter 시절의 "Twitterlehrerzimmer". 독일 교사용 스타터팩 · 피드는 찾지 못했고, 교사가 얼마나 활발한지 확인 못 함. 앱에서 `twlz` · `Informatik`으로 먼저 찾아봄 |
 | 대학 정보교육과의 메일링 리스트: [FAU Erlangen](https://www.ddi.tf.fau.de/schule/mailingliste-fuer-informatiklehrkraefte) · [RWTH Aachen Lehrerforum](https://lists.rwth-aachen.de/mailman3/lists/lehrerforum.lists.rwth-aachen.de) · TUM(바이에른, [ILTB](https://www.edu.sot.tum.de/fileadmin/w00bed/ddi/ILTB24/DDI-TUM_ILTB.pdf)) | 구독은 열려 있음. 누가 글을 쓸 수 있는지는 확인 못 함(FAU 페이지는 봇 차단) | 대개 대학이 연수 · 자료 소식을 보내는 뉴스레터. 바깥 도구의 소개는 운영자에게 먼저 물음 | 독일어 메일, 존칭(Sie). 짧게 | 직접 올리지 않고 운영자에게 "한 줄 소개해 줄 수 있나"를 묻는 메일 → [[#초안 6: 독일어권 교사]] |
 | GI의 학교 정보교육 분과 [FA IBS](https://fa-ibs.gi.de/)와 [주별 모임](https://fa-ibs.gi.de/fachausschuss/landesfachgruppen) | 회원이 아니어도 [연락 양식](https://fa-ibs.gi.de/kontakt) · 각 모임의 대표 메일 | 받는지 확인 못 함. PDF 뉴스레터를 내는 모임이 있음(예: [작센 IBiSax](https://fg-ibisax.gi.de/fileadmin/FG/IBISATH/user_upload/News_25November.pdf)) | 독일어 메일, 존칭 | 바이에른 BIL(fg-bil.de, Abitur에 Struktogramm이 나옴) · 바덴뷔르템베르크 ILL-BW(ill-bw.de) · NRW IBN(fg-ibn.gi.de)부터. 뉴스레터에 한 줄을 부탁 |
-| [INFOS 2027](https://infos.gi.de/2027/)(GI의 "정보와 학교" 학회) | 투고는 ConfTool | 형식 가운데 "Tool-Demonstration"(수업용 도구 시연, 2 ~ 3쪽)이 따로 있음 | 독일어, LNI 템플릿, 익명 심사, CC BY-SA 4.0 | 2027-09-29 ~ 10-01 기센(Justus-Liebig-Universität). 제목 · 초록 등록 2027-03-05, 원고 2027-03-12, 결과 2027-05-21. **저자 한 명이 현장에 가야 함.** 문의 Matthias Wendlandt(mw@ifig.de) → [공모](https://infos.gi.de/2027/beitragsaufruf.html) |
+| [INFOS 2027](https://infos.gi.de/2027/)(GI의 "정보와 학교" 학회) | 투고는 ConfTool | 형식 가운데 "Tool-Demonstration"(수업용 도구 시연, 2 ~ 3쪽)이 따로 있음 | 독일어, LNI 템플릿, 익명 심사, CC BY-SA 4.0 | 2027-09-29 ~ 10-01 기센(Justus-Liebig-Universität). 제목 · 초록 등록 2027-03-05, 원고 2027-03-12, 결과 2027-05-21. **저자 한 명이 현장에 가야 함.** 2026-11-29 메인테이너가 뺌. 문의 Matthias Wendlandt(mw@ifig.de) → [공모](https://infos.gi.de/2027/beitragsaufruf.html) |
 | ZUM | [ZUM-Unterrichten 위키](https://unterrichten.zum.de/wiki/Kategorie:Informatik)는 가입하면 누구나 씀(CC BY-SA 4.0). 링크 디렉터리 [ZUM-Link](https://www.zum.de/link/)는 [연락](https://www.zum.de/portal/kontakt/)으로 제안 | 광고 규정은 확인 못 함. ZUM e.V.는 자원봉사 · 비영리 · 광고 없는 도구를 지향해 무료 · DSGVO와 맞음 | 독일어 | Struktogramm 도구 목록 페이지는 없음. [Algorithmus](https://unterrichten.zum.de/wiki/Algorithmus) 페이지는 편집이 보호됨. 우리가 위키에 도구 소개를 직접 쓰면 자기 홍보로 보일 수 있어, ZUM-Link 제안을 먼저 |
 | 대학의 수업 도구 목록 | — | — | — | 앞서 적은 [Duisburg-Essen DDI](https://www.uni-due.de/informatik/ddi/digitale-angebote)의 목록은 새 주소로 옮기며 비어 있음("Informationen folgen…"). RWTH의 [Tools for Computer Science Classes](https://schuelerlabor.informatik.rwth-aachen.de/en/node/232)는 내용을 읽지 못함. 사용 사례가 쌓인 뒤 제안 |
 | Discord [Limitless Learning Lounge](https://discord.com/servers/limitless-learning-lounge-1190809438064488498) | Discord 계정 | 확인 못 함 | 독일어 | 수학 · 정보 교사 약 2,000명. 활동량은 확인 못 함. 보조 |
@@ -268,13 +268,14 @@ The requirements, design docs, decision records and session logs are all public 
 - 앱은 브라우저 언어가 독일어면 독일어 화면으로 열림(아니면 Datei › Einstellungen). 그래서 글의 링크는 `https://ariadnensd.com/` 하나로 되고, 사용법 · 갤러리는 `/manual/de/` · `/gallery/de/`.
 - 오스트리아 · 스위스의 교사 채널(스위스 SVIA 등), Landesbildungsserver · inf-schule.de · LOG IN은 이번에 확인하지 못함.
 
-### 독일어권 차례 (Claude의 추천)
+### 독일어권 차례
+
+메인테이너가 Claude의 추천대로 고름: Mastodon 먼저, 글은 반말 ihr/du(메일 · 사용법은 존칭 Sie), INFOS 2027은 하지 않음(현장에 갈 수 없음)(2026-11-29).
 
 1. 지금: bildung.social 계정을 신청해 둔다(승인제). 프로필을 채우고 스타터팩 "Bildung"의 정보 교사 몇 명을 팔로우한다. 독일어 문구의 검증(본체가 agy에 맡김)이 끝나기를 기다린다.
 2. Mastodon `#FediLZ`에 피드백 요청 글. 같은 날 Bluesky `#twlz`에 짧은 글. 받은 지적을 고친다 → [[#초안 6: 독일어권 교사]]
 3. 고친 뒤 메일: FAU · RWTH · TUM 메일링 리스트의 운영자, GI 주별 모임(BIL · ILL-BW · IBN)에 "한 줄 소개"를 부탁. ZUM-Link에 제안.
-4. INFOS 2027 Tool-Demonstration(초록 2027-03-05). 현장에 가야 해서 메인테이너가 정함.
-5. 쓰는 교사가 생긴 뒤 대학의 도구 목록 · Landesbildungsserver.
+4. 쓰는 교사가 생긴 뒤 대학의 도구 목록 · Landesbildungsserver.
 
 ### 경쟁 도구가 알려진 길
 
@@ -365,6 +366,7 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | --- | --- |
 | Was schon geht: Blöcke mit Tastatur oder Maus einfügen und umschließen, Export als PNG, SVG oder PDF (auch für Schwarzweißdruck) und ein Freigabelink, der das Diagramm im Ansichtsmodus zeigt. | 지금 되는 것: 키보드나 마우스로 블록을 넣고 감싸기, PNG · SVG · PDF로 내보내기(흑백 인쇄용도), 다이어그램을 보기 모드로 보여 주는 공유 링크. |
 | Beispiele vom euklidischen Algorithmus bis Dijkstra: https://ariadnensd.com/gallery/de/ | 유클리드 호제법부터 다익스트라까지의 예제 |
+| Ein Claude-Skill zeichnet auf Wunsch aus Code ein Struktogramm. | Claude 스킬이 코드를 Struktogramm으로 그려 줍니다. |
 | Anleitung: https://ariadnensd.com/manual/de/ · Quelltext (Apache-2.0): https://github.com/reddiana/AriadneNSD | 사용법 · 소스 코드 |
 
 **그림:** 갤러리의 "Euklidischer Algorithmus"를 PNG로(독일어 그림 글자). **대체 텍스트:** `Struktogramm des euklidischen Algorithmus (ggT), gezeichnet mit AriadneNSD` (AriadneNSD로 그린 유클리드 호제법(최대공약수)의 Struktogramm). 그림을 고르면 그 그림대로 고친다.
@@ -394,7 +396,7 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 ## 사용법 꼭지 안: 수업에서 쓰기 (Im Unterricht)
 
-(2026-11-29 Claude가 씀. 지금 기능으로 되는 것만 넣었다(확인한 곳: 사용법 독일어판 `src/apps/manual/pages/ref-de.html`의 "Dateien" · "Design, hoher Kontrast", 예제 `src/packages/editor/src/examples/examples.ts`, 갤러리 `src/packages/editor/src/gallery/gallery.ts`). 승인받으면 새 세션이 사용법 세 언어(영어 · 한국어 · 독일어)에 같은 꼭지로 넣는다. 자리는 Referenz의 "Claude-Skill" 뒤 · "Befehlspalette" 앞을 추천. 메뉴 이름은 넣을 때 화면 문구(`messages.de.ts`)와 맞춤)
+(2026-11-29 Claude가 씀. 지금 기능으로 되는 것만 넣었다(확인한 곳: 사용법 독일어판 `src/apps/manual/pages/ref-de.html`의 "Dateien" · "Design, hoher Kontrast", 예제 `src/packages/editor/src/examples/examples.ts`, 갤러리 `src/packages/editor/src/gallery/gallery.ts`). 2026-11-29 메인테이너가 승인함. 새 세션이 사용법 세 언어(영어 · 한국어 · 독일어)에 같은 꼭지로 넣는다. 자리는 Referenz의 "Claude-Skill" 뒤 · "Befehlspalette" 앞을 추천. 메뉴 이름은 넣을 때 화면 문구(`messages.de.ts`)와 맞춤)
 
 | 사용법에 넣을 글 | 한국어 대역 |
 | --- | --- |
