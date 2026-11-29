@@ -426,7 +426,7 @@ classDiagram
     class Head["Head (헤더)"]
     Head : kind event | method
     Head : text
-    class Seq["Seq (줄)"]
+    class Seq["Seq (시퀀스)"]
     class FoldMark["FoldMark (접기 영역)"]
     FoldMark : name?
     class Block["Block (블록)"]
@@ -472,10 +472,10 @@ UML 클래스 다이어그램입니다. 채운 마름모(`*--`)는 **합성**(�
 
 - **문서**(`Doc`)는 다이어그램의 목록과 문서 설정을 갖는다. 다이어그램은 적어도 하나 있다.
 - **다이어그램**(`Diagram`)은 헤더(`Head`)와 본문(`Seq`)을 갖는다. 헤더가 Event이면 이벤트 핸들러, Method이면 호출할 수 있는 서브루틴이다. → [[0021-event-and-method|ADR-0021]]
-- **줄**(`Seq`)은 블록의 순서 있는 목록이다. 비지 않는다(빈 분기는 빈 처리 블록 하나로 채운다).
-- **제어 블록**은 줄을 하나 이상 합성한다: While · Do-While · For · 무한 반복은 본문 하나, If는 분기 둘, Case는 분기 여럿과 default, 병렬 처리는 라벨 없는 분기 여럿. 탈출은 처리 블록처럼 텍스트 하나다 → [[0052-endless-exit-parallel-blocks|ADR-0052]]
+- **시퀀스**(`Seq`)는 블록의 순서 있는 목록이다. 비지 않는다(빈 분기는 빈 처리 블록 하나로 채운다).
+- **제어 블록**은 시퀀스를 하나 이상 합성한다: While · Do-While · For · 무한 반복은 본문 하나, If는 분기 둘, Case는 분기 여럿과 default, 병렬 처리는 라벨 없는 분기 여럿. 탈출은 처리 블록처럼 텍스트 하나다 → [[0052-endless-exit-parallel-blocks|ADR-0052]]
 - **호출 블록**(`Call`)은 호출 대상 Method를 **id로 참조**한다. 이름 문자열을 복사해 갖지 않는다. 한 문서 안에서 헤더의 이름은 유일하다([[02-interaction-rules#Event 헤더]]). 그래서 헤더의 이름을 바꾸면 호출 블록의 표시가 모두 따라 바뀐다. 문서에 없는 것을 호출하는 호출 블록은 id 대신 이름을 적고, 참조하던 Method가 없어지면 마지막으로 보이던 이름을 입력한 호출 블록이 된다. → [[0022-call-name-follows-head|ADR-0022]], [[0049-call-without-method-is-named|ADR-0049]]
-- **접기 영역**(`FoldMark`)은 한 줄 안의 연속된 블록 범위에 이름을 붙인 마커다. 중첩될 수 있다. 블록을 감싸는 컨테이너 노드가 아니라 줄에 붙은 주석(annotation)이라, 블록 트리는 접기 영역과 무관하게 같다. → [[0017-fold-name-in-model|ADR-0017]]
+- **접기 영역**(`FoldMark`)은 한 시퀀스 안의 연속된 블록 범위에 이름을 붙인 마커다. 중첩될 수 있다. 블록을 감싸는 컨테이너 노드가 아니라 시퀀스에 붙은 주석(annotation)이라, 블록 트리는 접기 영역과 무관하게 같다. → [[0017-fold-name-in-model|ADR-0017]]
 - 블록과 다이어그램, 접기 영역은 모두 **안정 id**(문서가 바뀌어도 유지되는 식별자)를 갖는다. 선택, 접힘, 호출 대상은 모두 id로 참조한다.
 
 ### 4.5 내용과 뷰 상태
@@ -497,6 +497,47 @@ UML 클래스 다이어그램입니다. 채운 마름모(`*--`)는 **합성**(�
 
 조작 규칙([[02-interaction-rules#공통 규칙]])의 개념 하나에 구성 요소 하나를 대응시킵니다. 규칙이 개념 하나로 정의된 곳은 그것을 구현하는 요소도 하나여야 규칙을 바꿀 때 수정하는 곳이 한 곳이 됩니다(→ [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)|QA-22]]). 조작 규칙의 표(요소와 컨테이너, 블록 종류, 텍스트 필드, 명령마다 받는 대상, 삽입 위치, 명령 × 대상 매트릭스)가 명세이고, 동작을 바꿀 때는 규칙의 표를 먼저 고친 뒤 코드를 표에 맞춥니다.
 
+아래 그림은 키 하나 · 메뉴 하나 · 드롭 하나가 어떤 구성 요소를 거쳐 문서를 바꾸는지와, 그 구성 요소마다 맡은 조작 규칙의 개념(굵은 글자)입니다.
+
+```mermaid
+flowchart LR
+    subgraph entry["입력 (진입점)"]
+        key["키보드<br/>키맵 → 명령 id"]
+        menu["메뉴 · 툴바 · 커맨드 팔레트"]
+        drop["드롭<br/>포인터의 구역 → 명령 하나"]
+        dbl["더블클릭 · 문서 설정 창"]
+    end
+    reg["명령 레지스트리<br/><b>원칙 ③ 명령은 하나</b><br/><b>C5 읽기 전용</b> · when"]
+    subgraph tgt["대상 해석 (editor/model · command-table)"]
+        tree["컨테이너 트리<br/><b>요소와 컨테이너 T1 ~ T4</b>"]
+        chain["선택의 사슬<br/><b>C1 대상 결정 · 표 1</b>"]
+        table["명령의 표<br/><b>명령마다 받는 대상 · 표 2</b>"]
+        place["위치 Place<br/><b>C2 삽입 위치</b>"]
+    end
+    cmd["core 편집 명령<br/><b>원칙 ① 유효한 구조만</b><br/>불변식 검사"]
+    kinds["블록 종류 기술자<br/>core model/block-kinds<br/><b>블록 종류의 표</b>"]
+    commit["세션 commit<br/><b>C3 명령 후 선택</b> · After<br/><b>C4 실행 취소 한 단계</b>"]
+    inline["인라인 에디터"]
+    fields["필드의 표<br/>editor session/fields<br/><b>텍스트 필드의 표</b>"]
+    render["렌더러<br/><b>원칙 ② 보이는 그대로 저장</b>"]
+    key & menu & drop --> reg
+    reg --> table
+    table --> chain
+    chain --> tree
+    table --> place
+    place --> tree
+    reg --> cmd
+    cmd --> kinds
+    cmd --> commit
+    commit -->|"만든 직후 · Editing.joins"| inline
+    dbl --> inline
+    inline --> fields
+    fields -->|"writeField"| cmd
+    commit --> render
+```
+
+범례: 상자는 구성 요소, 굵은 글자는 그 구성 요소가 맡은 조작 규칙의 개념, 화살표는 호출(부르는 쪽 → 불리는 쪽)입니다. 명령은 레지스트리 안에서 명령의 표로 대상을, 위치 함수로 `Place`를 구한 뒤 `core`의 편집 명령을 부르고, 그 결과를 세션의 `commit`에 넘깁니다(→ 5.1). 키 글자와 툴바의 종류는 `editor`의 `block-kind-ui`가 블록 종류 기술자에서 만듭니다.
+
 | 조작 규칙의 개념 | 구성 요소 | 대응 |
 | --- | --- | --- |
 | 명령은 하나, 진입점은 여럿(원칙 ③) | 명령 레지스트리 | 요소 하나. 드롭도 명령 하나로 거친다. 더블클릭 편집과 문서 설정 창은 거치지 않는다(3.2) |
@@ -509,7 +550,7 @@ UML 클래스 다이어그램입니다. 채운 마름모(`*--`)는 **합성**(�
 | C1 대상 결정과 명령마다 받는 대상 | 선택의 사슬 하나(표 1)와 명령의 표 하나(표 2: 명령마다 한 줄이 받는 대상, 상위로 올라가서 받는 대상, 거절하는 이유를 가진다). 명령의 대상, `when`, 컨텍스트 메뉴에 보일 요소, "어디에 적용했는지"의 알림이 그 줄에서 나온다. 접기 · 펴기는 대상을 대신하는 규칙이 있어 대상 함수를 따로 가진다 | 요소 하나 |
 | C2 삽입 위치 | 위치의 타입 하나(`core`의 `Place`), 선택하거나 가리킨 요소와 방향에서 위치를 정하는 함수 하나, 그 위치에 넣는 함수 하나. 키보드(삽입 · 붙여넣기)와 드롭이 같은 함수를 쓰고, 이동도 같은 타입을 만든다 | 요소 하나 |
 | C3 명령 후 선택 | `commit`의 기본 규칙(인자가 없으면 명령이 만들거나 바꾼 요소를 선택한다)과 `editor`의 `session/after`(`After`의 타입, `created` · `keep`, `touchedSelection`). 명령은 규칙과 다를 때만 `After`를 전달한다. 삭제 뒤의 선택은 `afterDelete` 하나 | 요소 하나 |
-| 블록 종류의 표 | `core`의 블록 종류 기술자(`model/block-kinds`: 종류의 표와 블록 안의 줄을 읽는 접근자)와 텍스트 칸 위치(`blockTextPlace`), `editor`의 키 · 툴바 표(`block-kind-ui`). 삽입 · 감싸기 명령, 키 바인딩, 툴바, 사실 조회, 종류별 카탈로그 키가 이 표에서 나온다 | 요소 하나 |
+| 블록 종류의 표 | `core`의 블록 종류 기술자(`model/block-kinds`: 종류의 표와 블록 안의 시퀀스를 읽는 접근자)와 텍스트 칸 위치(`blockTextPlace`), `editor`의 키 · 툴바 표(`block-kind-ui`). 삽입 · 감싸기 명령, 키 바인딩, 툴바, 사실 조회, 종류별 카탈로그 키가 이 표에서 나온다 | 요소 하나 |
 | 텍스트 필드의 표 | `editor`의 `session/fields`: 값의 표(`fieldRules`)와 접근자(`fieldOfSelection` · `createdField` · `fieldText` · `writeField`). 비웠을 때의 규칙은 `core`의 편집 명령에 있고 `writeField`가 호출한다 | 요소 하나 |
 
 조작 규칙의 개념은 모두 구성 요소 하나로 구현되었습니다. 요소와 컨테이너, C1, C2는 컨테이너 트리 · 선택의 사슬 · 명령의 표 · 위치의 타입으로(→ [[0054-command-target-resolution|ADR-0054]]), 블록 종류의 표는 블록 종류 기술자와 키 · 툴바 표로(→ [[0055-block-kind-descriptor|ADR-0055]]), 텍스트 필드와 C3 · C4는 `editor`의 필드의 모듈과 `commit`의 기본 규칙으로 맞췄습니다(→ [[0056-field-table-and-commit-defaults|ADR-0056]]). 구현하는 곳은 [[03-editor#3.5 조작 규칙의 표를 구현하는 곳]], 근거와 남은 일은 [[interaction-abstraction-review]]와 [[backlog#조작 규칙과 설계의 추상화]]에 있습니다.
@@ -521,24 +562,41 @@ UML 클래스 다이어그램입니다. 채운 마름모(`*--`)는 **합성**(�
 ```mermaid
 sequenceDiagram
     actor U as 사용자
-    participant E as editor
+    participant I as 입력 (dom · input)
+    participant S as 세션
+    participant G as 명령 레지스트리
+    participant T as 대상 해석
     participant M as core/편집 명령
-    participant L as core/레이아웃
-    participant R as core/렌더러
-    U->>+E: 키 입력 · 클릭
-    E->>+M: command(내용, 인자) (예: 감싸기)
-    M->>M: 불변식 검사
-    M-->>-E: { ok, 새 내용, touched }
-    E->>E: 앞의 내용을 undo 스택에 push
-    E->>+L: layout(문서, 뷰 상태)
-    L->>L: 텍스트 폭을 advance 폭 테이블로 계산
-    L-->>-E: 다이어그램 위치, 블록 id → bounding box
-    E->>+R: render(레이아웃 결과, 테마)
-    R-->>-E: SVG
-    E->>E: 오버레이 레이어(선택 · 드래그 표시)를 화면 색으로 렌더링
-    E-->>-U: 화면 갱신
+    participant D as core/renderDoc
+    participant V as 캔버스 뷰
+    U->>+I: 키 입력 (예: 감싸기)
+    I->>+S: handleKey: 키맵 → 명령 id
+    S->>+G: run(id, 인자)
+    G->>G: 읽기 전용 · when 검사
+    G->>+T: 선택의 사슬 · 명령의 표 · 위치
+    T-->>-G: 대상, Place
+    G->>+M: 명령(내용, 대상, Place)
+    M-->>-G: { ok, 새 내용, touched }
+    G->>+S: commit(결과, After는 다를 때만)
+    S->>S: 불변식 검사, 앞의 문서를 undo 스택에 push
+    S->>+D: renderDoc(문서)
+    D->>D: layout(텍스트 폭은 advance 폭 테이블) → buildScene → toSvg
+    D-->>-S: 렌더링 결과: 레이아웃 · 씬 · SVG · 쓰인 문자
+    S->>S: 선택: After, 없으면 touched (C3)
+    S-)V: C-06 상태가 바뀜 (다음 프레임 예약)
+    S-->>-G: 받음
+    G-->>-S: 끝
+    S-->>-I: 끝
+    I-->>-U: 끝
+    Note over V: 다음 프레임 (requestAnimationFrame)
+    activate V
+    V->>V: 문서 레이어의 바뀐 요소만 고침, 오버레이(선택 · 드래그 표시)를 화면 색으로
+    V-->>U: 화면 갱신
+    deactivate V
 ```
 
+- 명령이 거절되면(읽기 전용, `when`이 거짓, 명령의 사전 조건) 문서는 그대로이고 상태 표시줄에 까닭을 알린다.
+- 레이아웃과 렌더링은 `commit` 안에서 동기로 한 번 한다. 캔버스 뷰는 다음 프레임에 그 결과를 DOM에 반영하기만 한다(→ 3.5). 명령이 연 인라인 에디터에 입력한 텍스트는 그 명령의 실행 취소 단계에 합친다(C4, `Editing.joins` → 4.6).
 - 문서는 불변 객체다. 명령은 "문서를 받아 새 문서를 반환하는 순수 함수"이고, undo는 앞의 문서(스냅숏)로 돌아가는 것이다. 바뀌지 않은 하위 트리는 앞의 문서와 공유한다(구조적 공유, structural sharing). → [[0029-immutable-document-undo|ADR-0029]]
 - 접고 펴기 같은 뷰 명령은 편집 명령과 불변식 검사를 거치지 않고 세션이 뷰 상태만 바꾼다. 뷰 상태가 달라지면 그것도 undo 한 단계다(→ [[0048-folding-is-undoable|ADR-0048]], 4.5).
 - 선택 하이라이트처럼 편집 중에만 보이는 표시는 렌더러가 렌더링하지 않는다. `editor`가 렌더러의 SVG 위에 오버레이 레이어로 따로 렌더링한다. 그래서 화면의 렌더링 결과와 저장되는 렌더링 결과가 같은 렌더러에서 나온다.
@@ -548,24 +606,32 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant E as editor
-    participant F as core/파일 형식
-    participant L as core/레이아웃
+    actor U as 사용자
+    participant E as editor (세션)
+    participant W as editor/save
+    participant X as 셸 (SaveFonts)
     participant R as core/렌더러
     participant T as fonts/서브세팅
+    participant F as core/파일 형식
     participant S as 셸 (DocumentStore)
-    E->>+F: serialize(문서, 뷰 상태)
-    F->>+L: layout
-    L-->>-F: bounding box
-    F->>+R: render(문서의 테마)
-    R-->>-F: SVG 그림 요소, 쓰인 문자의 집합
-    F->>+T: subset(문자 집합)
-    T-->>-F: 서브셋 글꼴
-    F->>F: 모델 JSON + 서브셋 글꼴 + 그림 요소를 SVG 하나로 조립
-    F-->>-E: SVG 문자열
-    E->>+S: write(SVG 문자열)
+    U->>+E: 저장 (Ctrl+S)
+    E->>+W: serializeDocument(문서, 렌더링 결과)
+    W->>+X: 처음 한 번: 서브세터 · TTF
+    X-->>-W: wasm과 TTF를 받아 둠
+    W->>+R: C-29 savedDrawing(렌더링 결과, 외곽선?)
+    R-->>-W: 그림 SVG, 쓰인 문자의 집합
+    W->>+T: C-14 subsetToWoff(TTF, 문자 집합)
+    T-->>-W: 서브셋 글꼴 (WOFF)
+    W->>+F: C-13 assembleSvgFile(문서, 그림, 글꼴)
+    F->>F: 모델 JSON + 서브셋 글꼴 + 그림을 SVG 하나로 조립
+    F-->>-W: SVG 문자열
+    W-->>-E: SVG 문자열
+    E->>+S: C-15 write(SVG 문자열)
     S-->>-E: 완료
+    E-->>-U: "저장 안 됨" 표시가 꺼짐
 ```
+
+- **저장은 레이아웃을 다시 하지 않는다.** 편집할 때 세션이 만든 렌더링 결과(5.1)를 그대로 쓴다. 문서 설정 "글자를 외곽선으로"([[01-requirements#^r-fmt|R-FMT-10]])일 때만 렌더러가 같은 씬을 외곽선으로 다시 출력한다.
 
 - **저장되는 렌더링 결과의 색은 문서의 테마다.** 편집 화면이 어두워도 같다. 화면의 문서 레이어도 같은 테마로 렌더링하므로 화면용과 저장용은 같은 렌더링 결과다. `editor`가 렌더링하는 오버레이 레이어는 종이 위에 렌더링하므로 화면 색이 아니라 테마의 종류(밝음 · 어두움)에 맞는 편집 색을 쓴다([[0044-document-themes|ADR-0044]]). 화면 색을 따르는 것은 종이 바깥의 편집 화면뿐이다. → [[01-requirements#^r-fmt|R-FMT-08]], [[04-visual-design#2. 레이어와 출력]]
 - 편집기가 렌더링 결과에 표시하는 고정 문구("참", "거짓", "블록 n개")는 **문서 설정의 그림 문구의 언어**(`settings.locale`)로 표시한다. 화면과 저장 파일 · PNG가 같고, 저장하는 사람의 화면 언어와 상관없다. 메뉴 · 알림만 화면 언어를 따른다 → [[01-requirements#^r-nfr|R-NFR-04]], [[0041-drawing-locale-in-document|ADR-0041]]
@@ -655,6 +721,75 @@ sequenceDiagram
 
 - 시작 단계는 페이지에 표시(`data-boot-step`)되고, 어떤 경우든 15초 안에 편집 화면이나 이유가 보입니다 → [[06-web#7. 웹에서의 화면]]
 - "시작"은 웹 셸 모듈의 진입점이라 3장의 그림에는 따로 그리지 않았습니다
+
+### 5.6 렌더링과 내보내기
+
+화면 · 저장 파일 · 그림 SVG · PNG · PDF · 인쇄가 모두 세션이 보유한 렌더링 결과 하나에서 나옵니다. 그래서 어디로 내보내도 화면과 같은 그림입니다(→ [[0018-save-as-shown|ADR-0018]], [[0045-export-pipeline|ADR-0045]], [[01-requirements#^r-exp|R-EXP-01 ~ 03]]).
+
+```mermaid
+flowchart LR
+    doc["Doc<br/>내용 + 뷰 상태"]
+    subgraph rd["렌더링 결과 (renderDoc, 세션이 보유)"]
+        lay["layout<br/>블록 id → 위치"]
+        scene["buildScene<br/>씬: 사각형 · 선 · 텍스트"]
+        svg["toSvg<br/>SVG 문자열"]
+    end
+    screen["화면<br/>문서 레이어 (C-10)"]
+    saved["savedDrawing<br/>외곽선이면 씬을 다시 출력"]
+    file["저장 파일 .ns · .ns.svg<br/>+ 모델 JSON + 서브셋 글꼴"]
+    image["그림 SVG<br/>모델 없음 (R-EXP-02)"]
+    png["PNG<br/>저장 파일을 canvas에 그림"]
+    pages["paginate<br/>레이아웃 → 쪽"]
+    pdf["PDF<br/>writePdf: 씬 · 쪽 · 글리프 외곽선"]
+    print["인쇄<br/>쪽마다 SVG, 브라우저 인쇄 창"]
+    doc --> lay --> scene --> svg
+    svg --> screen
+    scene --> saved
+    svg --> saved
+    saved --> file
+    saved --> image
+    file --> png
+    lay --> pages
+    pages --> pdf
+    scene --> pdf
+    pages --> print
+    svg --> print
+    classDef core fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
+    classDef out fill:#e1e4e9,stroke:#5d6676,color:#1d2330
+    class lay,scene,svg,saved,pages,pdf core
+    class screen,file,image,png,print out
+```
+
+범례: 화살표는 데이터가 흐르는 방향(만드는 쪽 → 쓰는 쪽)입니다. 초록은 `core`의 순수 함수, 회색은 결과물입니다. 쓰인 문자의 집합(서브셋을 고르는 입력)은 `svg`와 함께 렌더링 결과에 들어 있습니다.
+
+내보내기는 웹 셸의 명령이고(3.3의 웹 셸), 저장과 같은 `EditorHandle`로 렌더링 결과를 받습니다. PDF를 고르는 흐름입니다.
+
+```mermaid
+sequenceDiagram
+    actor U as 사용자
+    participant W as 웹 셸 (내보내기)
+    participant E as editor (EditorHandle)
+    participant X as 저장 글꼴 로더
+    participant P as core/내보내기
+    participant F as 로컬 파일
+    U->>+W: 내보내기 → PDF
+    W->>+X: TTF (처음 한 번 받아 둠)
+    X-->>-W: TTF
+    W->>W: PDF 코드를 처음 쓸 때 받음 (import)
+    W->>+E: C-27 rendering()
+    E-->>-W: 렌더링 결과 (레이아웃 · 씬)
+    W->>+P: C-30 paginate(레이아웃, 브라우저 언어의 종이)
+    P-->>-W: 쪽
+    W->>+P: C-30 writePdf(씬, 쪽, 글리프 외곽선)
+    P-->>-W: PDF 바이트
+    W->>+F: 저장 대화상자 또는 내려받기
+    F-->>-W: 완료
+    W-->>-U: 완료 알림
+```
+
+- PNG는 저장 파일(서브셋 글꼴이 든 SVG, C-12)을 브라우저의 canvas에 그려 배율만큼 키운 것이고, 그림 SVG는 저장 파일에서 모델만 뺀 것이다(`serializeImage`).
+- 인쇄는 PDF와 같은 쪽 나누기를 쓰고, 화면의 SVG를 쪽마다 잘라 `@media print`로 보인다. 글꼴은 화면 글꼴 그대로다 → [[06-web#1.6 인쇄]]
+- 쪽 나누기의 규칙은 [[02-layout#5. 인쇄와 PDF의 페이지]]에 있다.
 
 ## 6. 공통 관심사
 
