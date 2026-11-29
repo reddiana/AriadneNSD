@@ -34,7 +34,7 @@ updated: 2026-11-18
 | 용어 | 영어 | 코드 이름 | 뜻 |
 | --- | --- | --- | --- |
 | 블록 | block | `Block` | 다이어그램을 이루는 사각형 하나. 트리의 노드 |
-| 시퀀스 · 줄 | sequence | `Seq` | 위에서 아래로 차례로 실행되는 블록 목록. 다이어그램 · 분기 · 반복 블록 · 무한 반복의 본문이 모두 줄이다 |
+| 시퀀스 | sequence | `Seq` | 위에서 아래로 차례로 실행되는 블록 목록. 다이어그램 · 분기 · 반복 블록 · 무한 반복의 본문이 모두 시퀀스다. 예전에는 "줄"이라고 적었다 |
 | 처리 블록 | process | `Process` | 한 단계의 명령 |
 | 제어 블록 | control block | — | 다른 블록을 안에 품는 블록 (If, Case, 반복, 무한 반복, 병렬 처리) |
 | 분기 블록 | branching block | — | 분기를 가진 제어 블록 (If, Case, 병렬 처리). 본문이 하나인 반복 블록(While, For, Do-While, 무한 반복)과 함께 제어 블록을 이룬다 → [[02-interaction-rules#블록 종류]] |
@@ -50,7 +50,7 @@ updated: 2026-11-18
 | 이름을 입력하는 호출 블록 | call by name | `named` (`CallTarget`) | 문서에 없는 것(라이브러리 함수, 아직 그리지 않은 서브루틴)을 이름 · 인자 · 결과를 적어 호출하는 호출 블록. 보통 호출 블록과 같은 모양이고, 펴 보거나 풀 수 없다 → [[01-requirements#^r-blk\|R-BLK-08]], [[02-interaction-rules#호출 블록]] |
 | 인자 · 결과 | arguments · result | `args` · `result` | 호출 블록마다 적는 텍스트. 이름은 적지 않고 Method의 헤더를 따른다 |
 | 결과 기호 | result symbol | `resultSymbol` | 결과를 받는 기호 `←` 또는 `=`. 문서마다 하나이고, 뷰 상태다(파일에 저장되지만 실행 취소의 대상이 아님) → [[ux-decisions#Q9. 실행 취소의 대상 (R7)\|Q9]] |
-| 분기 | branch | `Branch` · `Arm` | If · Case 안의 각 경로. 줄 하나를 가진다. 분기마다 분기 라벨이 있다(If는 처음에 "참" · "거짓", Case는 사용자가 적음). If의 분기와 default 분기는 `Branch`, Case의 나머지 분기는 `Arm`. 예전에는 "갈래"라고 적었다(분기 라벨은 "갈래 이름") |
+| 분기 | branch | `Branch` · `Arm` | If · Case 안의 각 경로. 시퀀스 하나를 가진다. 분기마다 분기 라벨이 있다(If는 처음에 "참" · "거짓", Case는 사용자가 적음). If의 분기와 default 분기는 `Branch`, Case의 나머지 분기는 `Arm`. 예전에는 "갈래"라고 적었다(분기 라벨은 "갈래 이름") |
 | 조건 칸 | condition cell | — | If · Case · While · For의 윗부분, Do-While의 아랫부분. 조건을 적는 곳이다. If · Case에서는 빗금과 분기 라벨 줄도 이 칸에 있다. 다이어그램의 헤더와는 다르다. 레이아웃 코드에서는 `head`(`headHeight`)라고 부른다. 2026-11-03까지는 "헤더"라고 적었다 |
 | 조건 | condition | `text` | 제어 블록의 조건 칸에 적는 판정 텍스트. 블록 텍스트와 같은 필드다 |
 | 블록 텍스트 | block text | `text` | 블록에 적는 텍스트. 문서마다 언어(일반 텍스트, C, C++, Java, JavaScript · TypeScript, Python, Bash)를 선택하고, 그 언어로 구문 강조를 한다 → [[01-requirements#^r-lay\|R-LAY-06]], [[01-requirements#^r-lay\|R-LAY-07]]. 예전에는 "블록 글자"라고 적었다(언어는 "종류", 일반 텍스트는 "문장") |
@@ -81,7 +81,7 @@ updated: 2026-11-18
 | 펴 보기 | expand in place | 호출 블록 자리에 호출하는 Method의 블록을 보기로만 보여 주는 것. 펴 보인 블록은 편집할 수 없다 → [[02-interaction-rules#호출 블록 펴 보기]] |
 | 펴 보인 곳의 접기 영역 | site fold region | 펴 보인 호출 블록 자리에만 있는 접기 영역. Method의 원본에는 없다. 처음 펼 때 Method의 접기 영역을 복사한 것도 이것이다 → [[02-interaction-rules#펴 보인 곳의 접기 영역]] |
 | 화면 id | screen id | 펴 보인 호출 블록 안에 그린 것의 id. 펴 보인 호출 블록의 경로를 `/`로 이은 뒤에 모델의 id를 붙인다(`b4/b17`). 같은 Method를 여러 곳에서 펴 보여도 섞이지 않는다 → [[03-editor#2. 상태와 선택]] |
-| 보이는 구조 | shown structure | 줄 하나가 지금 보이는 모습: 블록과 그 줄의 접기 영역을 묶은 나무(펴 보인 곳의 접기 영역 포함). 레이아웃이 그리고 `editor`가 키보드 이동에 쓴다. 코드 이름은 `ShownItem`(core), 다이어그램 전체의 나무는 `ShownIndex`(editor) → [[02-layout#1.6 테두리가 있는 것]] |
+| 보이는 구조 | shown structure | 시퀀스 하나가 지금 보이는 모습: 블록과 그 시퀀스의 접기 영역을 묶은 나무(펴 보인 곳의 접기 영역 포함). 레이아웃이 그리고 `editor`가 키보드 이동에 쓴다. 코드 이름은 `ShownItem`(core), 다이어그램 전체의 나무는 `ShownIndex`(editor) → [[02-layout#1.6 테두리가 있는 것]] |
 
 ## 시각 디자인
 
