@@ -26,7 +26,7 @@ date: 2026-11-21
 - UX: TB2 · TB3(M68), JP1 · JP2 · JP3 · RQ1 · GD1 · RQ2(M57), CB14(M69) → [[ux-decisions]]
 - 요구사항: [[01-requirements#^r-web|R-WEB-11]] AI가 준 텍스트로 열기(`P1`)
 - ADR: [[0047-copy-method-folds-at-first-open|ADR-0047]] 처음 펼 때 Method의 접기 영역을 복사, ADR-0048 접고 펴기도 실행 취소의 대상(구현 중)
-- 일하는 방식(CLAUDE.md, [[atelier/README|아뜰리에]]): 작은 결정은 UX 결정 한 항목과 설계 문서 한 줄, ADR은 구조 · 모델 · 파일 형식 · 기술 선택만. 테스트 목록의 번역과 전체 검사는 push 전에 한 번(`pnpm test-list:strict`). [[status]]에 "정한 것이 어디까지 갔나" 표.
+- 일하는 방식(CLAUDE.md, [[how-we-work]]): 작은 결정은 UX 결정 한 항목과 설계 문서 한 줄, ADR은 구조 · 모델 · 파일 형식 · 기술 선택만. 테스트 목록의 번역과 전체 검사는 push 전에 한 번(`pnpm test-list:strict`). [[status]]에 "정한 것이 어디까지 갔나" 표.
 
 ## 발견한 위험
 

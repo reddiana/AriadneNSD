@@ -40,7 +40,7 @@ inbox의 호출 블록 요건 넷을 검토했다. 다른 문서의 Method 호�
 - 다른 문서의 Method 호출 철회 → [[requirement-changes]]. 잃은 호출 · 다른 문서 호출은 이름 호출로 → [[0049-call-without-method-is-named|ADR-0049]]. Method 만들기([[01-requirements#^r-edit|R-EDIT-26]], `gd`) → [[ux-decisions#CB15. Method 만들기|CB15]] (`d7ef1cc`)
 - Method 풀어 넣고 지우기 → [[01-requirements#^r-edit|R-EDIT-27]], [[ux-decisions#CB16. Method 풀어 넣고 지우기|CB16]] (`75479bd`)
 - BUG-18 → [[defects#BUG-18]], [[ux-decisions#RO1. 다른 탭이 편집 중일 때의 보기만 하는 중|RO1]] (`ee01499`). 정보 창의 전체 주소 → [[ux-decisions]] W4 (`fff8c5b`)
-- 일하는 방식: 정리는 메인테이너가 하자고 할 때나 매듭 때 → [[atelier/README#2. 세션의 리듬|2. 세션의 리듬]] (`cb2acca`)
+- 일하는 방식: 정리는 메인테이너가 하자고 할 때나 매듭 때 → [[how-we-work#2. 세션의 리듬]] (`cb2acca`)
 - 웹 베타: 문턱을 모두 넘음, 브라우저 확인은 문턱에서 뺌 → [[dr-0018-release-stages|DR-0018]]의 이후 변경. v0.3.0 (`c28b3f8`). 정리 `177647e`
 
 ## 그 밖에 한 일

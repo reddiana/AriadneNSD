@@ -1,4 +1,4 @@
-"""atelier/README.md(옛 how-we-work.md)의 그림 셋(관계 · 매듭 · 마무리)을 SVG로 만든다.
+"""atelier/how-we-work.md의 그림 셋(관계 · 매듭 · 마무리)을 SVG로 만든다.
 
     python journal/assets/2026-11-29-how-we-work-diagrams.py
 

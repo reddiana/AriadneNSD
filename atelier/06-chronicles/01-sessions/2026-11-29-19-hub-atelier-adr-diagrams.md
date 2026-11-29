@@ -20,7 +20,7 @@ tags:
 ## 결정
 
 - 아뜰리에 구성: 맨 위에는 README · how-we-work · status · backlog · outbox · inbox · sketchbook만. 기록 문서는 `records/`, 끝난 검토는 `archive/`, 프로토타입은 `spikes/` → [[2026-11-29-17-atelier-folders]]
-- 승인된 ADR에도 결정을 바꾸지 않는 설명 그림은 더할 수 있고, "이후 변경"에 한 줄을 단다 → `CLAUDE.md`, [[atelier/README|아뜰리에]]
+- 승인된 ADR에도 결정을 바꾸지 않는 설명 그림은 더할 수 있고, "이후 변경"에 한 줄을 단다 → `CLAUDE.md`, [[how-we-work]]
 
 ## 일하는 방식
 

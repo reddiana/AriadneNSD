@@ -16,13 +16,13 @@ tags:
 4. 메인테이너: "\"장부\"라는 디렉토리는 \"기록\"으로 바꿔주세요", "\"결함 기록\" 디렉토리는 \"결함 목록\"으로" → `records/README.md`와 `defects.md`의 제목, 링크 글자 세 곳(테스트 아키텍처 · 테스트 목록과 그 생성 스크립트 · TIL).
 5. 메인테이너: "adr-0056의 그림2는 nsd로 하는게 어떨까요?" → Sonnet 분신 `adr-0056-nsd`가 시안 M95로 묻고 2번(NS 차트, `keep`을 If로)으로 정해 반영 → [[2026-11-29-21-adr-0056-figure2-nsd]]
 6. 메인테이너: "@atelier/how-we-work.md 에서 본체, 분신, 에이전트 관계 그리고 매듭과 마무리가 각각 어떻게 동작하는지는 SVG로 알기 쉽게 정리해주세요. 시퀀스다이어그램도 현행화 되어있는지 확인해주세요.", "@atelier/how-we-work.md 1.큰 순서의 다이어그램이 옆으로 넓어서 보기 불편합니다." → Opus 분신 `how-we-work-svg` → [[2026-11-29-22-how-we-work-diagrams]]
-7. 메인테이너: "본체는 성능 낮은 모델로도 충분하지 않나요?", "CLAUDE.md에 본체는 Sonnet이라고 한 줄 더해 주세요" → `CLAUDE.md`에 "본체의 모델". [[atelier/README|아뜰리에]]에는 그 문서를 고치던 분신이 맞춤.
+7. 메인테이너: "본체는 성능 낮은 모델로도 충분하지 않나요?", "CLAUDE.md에 본체는 Sonnet이라고 한 줄 더해 주세요" → `CLAUDE.md`에 "본체의 모델". [[how-we-work]]에는 그 문서를 고치던 분신이 맞춤.
 8. 본체가 분신 둘의 빌드를 차례로 로컬 서버(8091)에 띄워 메인테이너의 Chrome에 엶. 두 분신 모두 "merge 하세요"를 전해 와 충돌 없이 merge.
 9. 마무리: 코드는 `src/scripts/test-list.mjs`의 링크 글자 한 곳만 바뀌어 E2E 없이 테스트 목록 검사 · 문서 검사 · 사이트 빌드로 갈음하고 push. 배포되는 앱 코드는 바뀌지 않아 판은 올리지 않음.
 
 ## 결정
 
-- 사이트의 아뜰리에 목록은 차례를 직접 지정한다(`site/quartz.layout.ts`의 `sortFn` 안 배열). 차례: `adr`, `decisions`, `sketchbook`, `spikes`, `records`, `status`, `backlog`, `how-we-work`, `inbox`, `outbox`, `sessions`, `archive`. [[atelier/README|아뜰리에]]의 "구성" 표가 같은 차례이고, 아뜰리에 맨 위에 문서 · 폴더를 더하면 배열에도 더한다(빠뜨리면 폴더 먼저 · 파일 이름순의 기존 규칙으로 끼어듦).
+- 사이트의 아뜰리에 목록은 차례를 직접 지정한다(`site/quartz.layout.ts`의 `sortFn` 안 배열). 차례: `adr`, `decisions`, `sketchbook`, `spikes`, `records`, `status`, `backlog`, `how-we-work`, `inbox`, `outbox`, `sessions`, `archive`. [[how-we-work]]의 "구성" 표가 같은 차례이고, 아뜰리에 맨 위에 문서 · 폴더를 더하면 배열에도 더한다(빠뜨리면 폴더 먼저 · 파일 이름순의 기존 규칙으로 끼어듦).
 - `spikes` · `records` · `archive`에 README. 사이트에 보이는 이름은 "스파이크" · "기록" · "아카이브", `defects`는 "결함 목록".
 - README가 있는 폴더의 폴더 페이지에는 Quartz의 자동 목록을 그리지 않는다(`site/patch-quartz.mjs`의 `FolderContent.tsx` 패치). 그래서 README는 그 폴더의 문서 · 하위 폴더를 빠짐없이 링크해야 한다. 지금의 아홉 README는 사이트의 색인과 대조해 빠진 것이 없었다.
 - 세션 기록의 목록([[atelier/06-chronicles/01-sessions/README|세션 기록]])은 달별 절로 나누고, 새 기록은 그 달의 절에 더한다.

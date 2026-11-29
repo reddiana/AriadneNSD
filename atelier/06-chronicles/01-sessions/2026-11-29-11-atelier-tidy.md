@@ -15,7 +15,7 @@ tags:
 ## 한 것
 
 - **backlog**(`bb14bea`): 체크된 항목 18개를 지움. 17개는 내용이 세션 기록에 있었고, "바뀐 블록만 DOM에 반영" 항목은 커밋과 AT-05 측정값이 기록에 없어 원문을 [[2026-11-27-03-refactoring#backlog에서 옮긴 원문]]으로 옮김. 끝난 항목에 섞여 있던 남은 일 둘은 `[ ]`로 남김: R1 에이전트가 본 결함 후보(`untitledName`), QA-22 제목의 "(제안)" 떼기(새 줄에는 남은 문장만)
-- **스파이크 · 검토 문서**(`e3a8921`): [[container-tree-spike]] · [[block-kind-descriptor-spike]] · [[field-and-commit-spike]] · [[interaction-abstraction-review]]를 `atelier/spikes/`로. 위키링크는 파일 이름만이라 그대로. 경로를 적은 곳은 시안 HTML 한 곳과 agy 요청서(`~/ai-handoff/request.md`, 저장소 밖) 한 줄. `CLAUDE.md`의 저장소 구성 표, [[atelier/README|atelier의 첫 페이지]], [[atelier/README|아뜰리에]]에 `spikes/`를 더함
+- **스파이크 · 검토 문서**(`e3a8921`): [[container-tree-spike]] · [[block-kind-descriptor-spike]] · [[field-and-commit-spike]] · [[interaction-abstraction-review]]를 `atelier/spikes/`로. 위키링크는 파일 이름만이라 그대로. 경로를 적은 곳은 시안 HTML 한 곳과 agy 요청서(`~/ai-handoff/request.md`, 저장소 밖) 한 줄. `CLAUDE.md`의 저장소 구성 표, [[atelier/README|atelier의 첫 페이지]], [[how-we-work]]에 `spikes/`를 더함
 - **status 줄인 안:** `atelier/status-draft.md`(커밋하지 않음, 본체가 반영). 할 일의 긴 줄 둘을 남은 일만으로, 결정 표의 지난 상태 두 줄(추상화 검토, BL3 · BL4 · UN3)을 지금 상태로
 
 ## Claude가 정한 것 (확인받지 않음)
