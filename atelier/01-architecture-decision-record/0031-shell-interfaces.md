@@ -8,6 +8,8 @@ supersedes:
 superseded-by:
 ---
 
+# ADR-0031: editor의 필요 인터페이스 DocumentStore · SettingsStore를 셸이 구현한다
+
 > [!NOTE] 이후 변경
 > - 2026-11-21: 다른 문서의 Method 호출을 철회해 `DocumentStore`에서 다른 문서 읽기(`readOther`)를 뺐다. `DocumentStore`는 이 문서를 읽고 · 쓰고 · 다른 이름으로 쓴다. 아래 "다른 문서를 경로로 읽는다"와 셸마다의 "다른 문서 읽기" 칸, 2026-11-19의 줄은 지금 해당하지 않는다 → [[0049-call-without-method-is-named|ADR-0049]], [[requirement-changes#^r-withdrawn|R-BLK-09]]
 > - 2026-11-21: `createEditor`가 선택적인 필요 인터페이스 `pastedDocument`(`PastedDocumentPort`: `isDocument` · `open`)를 받게 되었다. 붙여넣은 텍스트가 AriadneNSD 문서(모델 JSON · 공유 링크)이면 `editor`가 새 문서로 열지 묻고, 여는 일은 셸이 한다. 셸이 부르는 `prompt`는 제목 · 확인 버튼 · 여러 줄 입력 칸을 받는다 → [[01-requirements#^r-web|R-WEB-11]], [[03-editor#3.3 클립보드]], [[ux-decisions#JP2. 알아본 뒤의 동작|JP2]]

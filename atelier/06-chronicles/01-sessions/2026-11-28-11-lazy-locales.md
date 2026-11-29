@@ -4,6 +4,8 @@ tags:
   - session
 ---
 
+# 2026-11-28 번들 크기: 화면 언어의 문구를 쓸 때 받기
+
 허브(세션 [[2026-11-28-10-wording-principles|10]] 뒤의 허브)가 연 서브 세션입니다. worktree 브랜치 `claude/lazy-locales-45736f`.
 
 ## 흐름

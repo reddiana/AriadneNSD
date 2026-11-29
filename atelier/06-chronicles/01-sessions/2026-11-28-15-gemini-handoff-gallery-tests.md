@@ -4,6 +4,8 @@ tags:
   - session
 ---
 
+# 2026-11-28 Gemini handoff, 갤러리 테스트 보강
+
 프로젝트 폴더 없이 시작한 세션(Gemini CLI 로그인 문제)이 AriadneNSD의 갤러리 코드 교차검토로 이어져, 그 지적 가운데 테스트 둘을 반영함. 브랜치 `test/gallery-page-tests` → `main` merge(`04e99e4`).
 
 ## 흐름

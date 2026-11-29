@@ -1,9 +1,10 @@
 ---
-title: 아카이브
 tags:
   - plan
 updated: 2026-11-29
 ---
+
+# 아카이브
 
 (← [[atelier/README|아뜰리에]])
 

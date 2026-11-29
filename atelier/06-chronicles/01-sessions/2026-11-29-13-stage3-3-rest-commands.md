@@ -4,6 +4,8 @@ tags:
   - session
 ---
 
+# 2026-11-29 분신: 3단계 구현 3-3 (나머지 명령)
+
 본체가 연 분신의 기록. 메인테이너가 3-3을 Claude 쪽에서 지금 구현하기로 승인했다(agy에 넘기려던 것을 Claude 한도 때문에 Sonnet 분신이 대신함). [[0056-field-table-and-commit-defaults|ADR-0056]]의 구현 묶음 3-3([[field-and-commit-spike#9. 단계와 순서]])을 구현했다. 지시서는 agy에 쓴 요청서(`ai-handoff`의 `20261129-implement-3-3-request.md`). 브랜치 `claude/stage3-3-rest-after-ac48fd`.
 
 ## 한 것

@@ -4,6 +4,8 @@ tags:
   - session
 ---
 
+# 2026-11-29 분신: 3-4 테스트 몫의 마무리와 교차 검토
+
 본체가 연 분신의 기록. 브랜치 `claude/stage3-4-tests-finish-ab7563`(worktree `gallery-line-width-c35c3b`). [[0056-field-table-and-commit-default|ADR-0056]] 묶음 3-4의 테스트 몫(agy, Claude Sonnet 5.5, `63e5ba5`: `table-field-rules.test.ts`, T-2421 ~ T-2425)을 이어받아 `main`을 받고 마무리했다.
 
 ## 한 것

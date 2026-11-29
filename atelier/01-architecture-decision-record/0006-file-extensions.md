@@ -8,6 +8,8 @@ supersedes:
 superseded-by:
 ---
 
+# ADR-0006: 확장자 `.ns` / `.ns.svg`
+
 > [!NOTE] 이후 변경
 > - 2026-10-10: Google Drive에서 만드는 파일의 확장자를 `.ns.svg`로 정했다 → [[0014-drive-file-extension|ADR-0014]]
 > - 2026-10-22: 용어를 SW 엔지니어의 말로 고쳤다(뜻은 그대로). → [[01-architecture]]

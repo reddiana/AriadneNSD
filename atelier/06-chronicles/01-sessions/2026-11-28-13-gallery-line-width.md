@@ -4,6 +4,8 @@ tags:
   - session
 ---
 
+# 2026-11-28 갤러리 그림의 선 굵기
+
 허브가 연 분신(서브 세션), worktree 브랜치 `claude/gallery-line-width-c35c3b`. 지적: "알고리즘 갤러리의 캡처에서 선들의 굵기가 제각각입니다."
 
 ## 흐름

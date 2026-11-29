@@ -8,6 +8,8 @@ supersedes:
 superseded-by:
 ---
 
+# DR-0006: 로고는 크노소스 벽화의 여인, 문자 로고는 `Ariadne’s NSD`로 한다
+
 > [!NOTE] 이후 변경
 > - 2026-11-27: Claude 플러그인의 아이콘(Anthropic Directory 목록에 쓰임, 처음 제출할 때 한 번만 정해짐)을 큰 판(모서리를 둥글린 것)의 1024px PNG로 정했다. 작은 판 · 배지를 얹은 판 · NS 차트 기호만 둔 판과 견줌 → 시안 M78, [[07-claude-skill#7. 배포]]
 > - 2026-10-25: 후속 작업의 파비콘 가운데 설계 문서 사이트의 것을 만들었다. 작은 판을 큰 판과 같은 비율로 둥글린 96px PNG다(메인테이너: "github page에 favicon을 넣어주세요") → [[logo-and-icon-assets]], [[dr-0013-publish-docs-github-pages|DR-0013]]

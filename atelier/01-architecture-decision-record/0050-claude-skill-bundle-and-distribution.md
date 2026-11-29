@@ -8,6 +8,8 @@ supersedes:
 superseded-by:
 ---
 
+# ADR-0050: Claude skill은 앱의 코드를 Node 스크립트 하나로 번들해 커밋하고, Release의 zip과 플러그인 마켓플레이스로 배포한다
+
 > [!NOTE] 이후 변경
 > - 2026-11-27: claude.ai의 스킬 설치 자리가 설정의 Skills에서 플러그인 화면으로 옮겨져, claude.ai도 zip 대신 이 플러그인 마켓플레이스로 설치한다(메인테이너가 설치해 써 봄, 샌드박스에서 Node로 `nsd.mjs`가 돎). zip은 Release에 그대로 남는다. 플러그인에 표시 이름 · 아이콘 · README를 더했다(Anthropic Directory 제출 준비) → [[07-claude-skill#7. 배포]]
 

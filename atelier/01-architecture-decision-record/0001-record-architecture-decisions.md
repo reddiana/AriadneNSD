@@ -8,6 +8,8 @@ supersedes:
 superseded-by:
 ---
 
+# ADR-0001: ADR로 아키텍처 결정을 기록한다
+
 > [!NOTE] 이후 변경
 > - 2026-10-25: ADR 목록이 `atelier/README.md`의 한 절에서 `adr/` 폴더의 첫 페이지로 옮겨 갔다(DR 목록과 세션 기록 목록도 각자의 폴더로). 아래 줄들의 옛 절 링크는 지금은 [[atelier/01-architecture-decision-record/README|ADR 목록]]과 [[atelier/02-decision-record/README|DR 목록]]이다.
 > - 2026-10-17: ADR에는 아키텍처 결정만 두기로 했다. 아키텍처가 아닌 결정(개발 순서, 조작과 모습, 이름 · 로고 · 라이선스) 열 개는 결정 기록 DR(`atelier/decisions/`)로 옮기고 새 번호를 매겼다. 옮긴 ADR의 번호는 다시 쓰지 않는다 → [[dr-0001-split-decision-records|DR-0001]], [[atelier/02-decision-record/README|DR 목록]]

@@ -4,6 +4,8 @@ tags:
   - session
 ---
 
+# 2026-11-29 3단계 스파이크: 필드의 표와 commit의 기본 규칙
+
 본체가 연 분신(Fable · max). [[2026-11-28-17-interaction-abstraction-review|추상화 검토]]의 3단계(필드의 기술자, 실행 취소 묶음의 메커니즘 하나, `commit`의 기본 `after`)를 실제 코드로 확인하고 [[0056-field-table-and-commit-defaults|ADR-0056]]을 썼다(승인). 시작하며 [[0055-block-kind-descriptor|ADR-0055]]의 미결정 넷을 정했다. 코드 브랜치 `claude/spike-stage3-field-descriptor-69824f`(worktree `gallery-line-width-c35c3b`, merge하지 않음), 문서 브랜치 `claude/spike-stage3-field-descriptor-docs`. 결과 → [[field-and-commit-spike]].
 
 ## 흐름

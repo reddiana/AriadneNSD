@@ -8,6 +8,8 @@ supersedes:
 superseded-by:
 ---
 
+# ADR-0051: 방문 수는 Cloudflare Web Analytics로 쿠키 없이 센다
+
 > [!NOTE] 이후 변경
 > - 2026-11-24: Cloudflare는 방문자를 골라 뺄 수 없어, `?nocount`로 그 브라우저는 신호기를 붙이지 않게 함 → [[06-web#5.2 방문 수]]
 

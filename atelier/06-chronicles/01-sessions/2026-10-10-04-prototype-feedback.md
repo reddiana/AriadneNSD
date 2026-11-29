@@ -6,6 +6,8 @@ tags:
 date: 2026-10-10
 ---
 
+# 2026-10-10 프로토타입 피드백
+
 같은 날 네 번째 세션이다 (← [[2026-10-10-03-inbox-review]]). 메인테이너가 프로토타입을 직접 써 보면서 inbox에 적은 것을 하나씩 확인하고, 그 자리에서 프로토타입을 고쳐 가며 요구사항을 정했다.
 
 프로토타입: https://claude.ai/artifact/RuUjpc7YmCcbJXAdCeQiRG (`journal/assets/2026-10-10-ns-prototype.html`, 이 세션에서 33번 다시 게시함)

@@ -4,6 +4,8 @@ tags:
   - session
 ---
 
+# 2026-11-28 조작 규칙 · 아키텍처 · 설계의 추상화 검토
+
 본체가 연 분신. 조작 규칙의 추상화와 아키텍처 · 상세 설계 · 코드의 추상화를 함께 검토하고, 조작 규칙의 공통 규칙을 절과 표로 다시 세웠다. 브랜치 `claude/arch-review-interaction-rules-1284d9`(worktree `gallery-line-width-c35c3b`). 코드는 수정하지 않았고 push하지 않았다.
 
 ## 흐름

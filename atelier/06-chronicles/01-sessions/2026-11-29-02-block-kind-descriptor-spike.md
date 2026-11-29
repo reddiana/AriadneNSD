@@ -4,6 +4,8 @@ tags:
   - session
 ---
 
+# 2026-11-29 2단계 스파이크: 블록 종류 기술자
+
 본체가 연 분신(Fable · max). [[2026-11-28-17-interaction-abstraction-review|추상화 검토]]의 2단계(core의 블록 종류 기술자)를 실제 코드로 확인하고 [[0055-block-kind-descriptor|ADR-0055]](제안됨)를 썼다. 코드 브랜치 `claude/spike-block-kind-descriptor-ce411f`(worktree `mockup-u3-u6-1d8628`, merge하지 않음), 문서 브랜치 `claude/spike-block-kind-descriptor-docs`. 결과 → [[block-kind-descriptor-spike]]. 2026-11-28 밤에 시작해 사용량 한도로 한 번 멈췄다가 2026-11-29에 이어서 마쳤다.
 
 ## 흐름

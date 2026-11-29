@@ -8,6 +8,8 @@ supersedes:
 superseded-by:
 ---
 
+# DR-0001: 아키텍처가 아닌 결정은 ADR과 나눠 결정 기록(DR)으로 적는다
+
 > [!NOTE] 이후 변경
 > - 2026-10-18: 이때 범위 밖이던 `docs/02-ux-design/05-ux-decisions`(작은 UX 결정)도 `atelier/decisions/`의 UX 결정 모음으로 옮겼다. 결정의 원본은 모두 `atelier/`에 있다 → [[dr-0012-decisions-in-atelier|DR-0012]]
 

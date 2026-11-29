@@ -4,6 +4,8 @@ tags:
   - session
 ---
 
+# 2026-11-29 분신: 3단계 구현 3-2 (넣는 명령)
+
 본체가 연 분신의 기록. 메인테이너: "3-2 승인". [[0056-field-table-and-commit-defaults|ADR-0056]]의 구현 묶음 3-2([[field-and-commit-spike#9. 단계와 순서]])를 구현했다. 브랜치 `claude/stage3-2-insert-commands-35e626`.
 
 ## 한 것

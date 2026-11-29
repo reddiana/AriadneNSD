@@ -8,6 +8,8 @@ supersedes:
 superseded-by:
 ---
 
+# ADR-0021: Event와 Method를 구분한다
+
 > [!NOTE] 이후 변경
 > - 2026-11-21: 다른 문서의 Method 호출을 철회했다. 호출 블록은 같은 문서의 Method나 적은 이름을 호출하고, Method가 없어지면 그 이름을 적은 호출 블록이 된다. C1 "Event는 부를 수 없다"는 그대로다 → [[0049-call-without-method-is-named|ADR-0049]], [[requirement-changes#^r-withdrawn|R-BLK-09]]
 > - 2026-10-11: 인자와 결과를 적는 법을 A1에서 A2로 바꿨다. 호출 블록의 이름은 Method의 머리를 따르고 호출 블록에서는 고칠 수 없으며, 인자와 결과만 적는다. 구분 자체와 H3 · C1 · S2는 그대로다 → [[0022-call-name-follows-head|ADR-0022]]

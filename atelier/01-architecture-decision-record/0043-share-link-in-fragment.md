@@ -8,6 +8,8 @@ supersedes:
 superseded-by:
 ---
 
+# ADR-0043: 공유 링크는 문서 전체를 압축해 URL의 fragment에 담는다
+
 > [!NOTE] 이후 변경
 > - 2026-11-21: 공유 링크(와 그 안의 봉투 `{"name", "model"}`, 모델 JSON)를 붙여넣어서도 연다([[01-requirements#^r-web|R-WEB-11]]). 붙여넣은 링크는 주소 `https://ariadnensd.com/#ns1.`(또는 지금 페이지의 주소)로 알아보고, 열기는 이 ADR의 검증(길이 · 크기 한도, `parseModel`)을 그대로 거친다. 다만 보기 모드가 아니라 편집할 수 있는 새 문서로 연다 → [[06-web#3.2 붙여넣은 문서]], [[ux-decisions#JP1. 붙여넣기에서 문서를 알아보는 기준|JP1]]
 

@@ -4,6 +4,8 @@ tags:
   - session
 ---
 
+# 2026-11-28 조작의 디자인 원칙과 공통 규칙
+
 본체가 연 분신, worktree 브랜치 `claude/laughing-chaum-0457b4`(폴더 `gallery-line-width-c35c3b`). 메인테이너의 요청: "interaction rules를 Fable로 깊게 생각해서 UX엑스퍼트로서 검토해주세요. 추상화하여 대원칙들이 적절하게 정의되었는지를 검토합니다. 거장이라면 몇개의 대원칙으로 추상화하고 읽는 사람이 쉽게 수긍이가고 앱을 평가할 수 있을 것입니다."
 
 ## 흐름

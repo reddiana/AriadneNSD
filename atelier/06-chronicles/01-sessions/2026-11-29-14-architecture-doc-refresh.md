@@ -4,6 +4,8 @@ tags:
   - session
 ---
 
+# 2026-11-29 분신: 아키텍처 문서의 도식화와 현행화, 3-4 문서 몫
+
 본체가 연 분신의 기록. 브랜치 `claude/arch-doc-refresh-18620c`(worktree `gallery-line-width-c35c3b`). 메인테이너 요청 원문: "@docs/03-architecture/01-architecture.md 도식화 및 현행화 진행해주세요." 일의 범위는 [[backlog#최우선: 아키텍처 문서의 도식화와 현행화]]의 세 항목이고, 중간에 3-4의 문서 몫이 더해졌다.
 
 ## 흐름

@@ -4,6 +4,8 @@ tags:
   - session
 ---
 
+# 2026-11-28 조작 규칙의 표 대조 테스트
+
 본체가 연 분신. [[2026-11-28-17-interaction-abstraction-review|추상화 검토]]의 0단계 다: 조작 규칙의 공통 규칙에 있는 표를 명세로 삼아, 편집기가 표와 같은지 대조하는 테스트를 만들었다. 브랜치 `claude/objective-dewdney-9764db`(worktree `lazy-locales-45736f`). 앱 코드는 고치지 않았다.
 
 ## 흐름

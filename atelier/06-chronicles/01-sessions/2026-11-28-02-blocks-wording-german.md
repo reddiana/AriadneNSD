@@ -4,6 +4,8 @@ tags:
   - session
 ---
 
+# 2026-11-28 빠진 블록, 앞 · 뒤의 이름, 독일어
+
 ## 흐름
 
 1. **빠진 블록.** "block 유형 중 Parallel이 없습니다. 우리가 놓친게 또 뭐 있지요?" → Parallel은 요구사항(R-BLK-13, `P2`)에 있었고 만들지 않았을 뿐. DIN 66261(de.wikipedia의 기호 목록)과 Structorizer에 견주어 요구사항에도 없는 것으로 무한 반복(Endlosschleife)과 예외 처리(Try, 표준 밖)를 찾음

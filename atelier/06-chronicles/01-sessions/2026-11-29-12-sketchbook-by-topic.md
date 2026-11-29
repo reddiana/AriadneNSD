@@ -4,6 +4,8 @@ tags:
   - session
 ---
 
+# 2026-11-29 분신: sketchbook을 주제별로
+
 [[2026-11-29-11-atelier-tidy]]를 마친 분신에 메인테이너가 직접 이어서 요청한 일. 브랜치 `claude/atelier-tidy-603197`.
 
 ## 요청과 결정

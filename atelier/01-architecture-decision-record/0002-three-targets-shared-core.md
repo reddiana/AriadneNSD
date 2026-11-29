@@ -8,6 +8,8 @@ supersedes:
 superseded-by:
 ---
 
+# ADR-0002: 세 대상 배포 + 공유 코어 모노레포
+
 > [!NOTE] 이후 변경
 > - 2026-10-09: Google Drive 연동을 웹 버전 위에 얹기로 했다 → [[0012-google-drive-integration|ADR-0012]]
 > - 2026-10-10: 나중에 검토할 배포 대상으로 Confluence(유료)와 Claude skill이 요구사항에 들어갔다 → [[01-requirements#2. 배포 대상]]

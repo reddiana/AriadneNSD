@@ -8,6 +8,8 @@ supersedes:
 superseded-by:
 ---
 
+# ADR-0053: 화면 언어의 문구는 영어만 첫 다운로드에 두고, 다른 언어는 쓸 때 받는다
+
 > [!NOTE] 이후 변경
 > - 2026-11-28: 영어 표와 키의 타입을 `messages.ts`에서 `messages.en.ts`로 옮김. 다른 언어의 표가 `messages.ts`의 타입을 가져와 생긴 순환(depcruise `no-circular`)을 끊으려고 → [[07-coding-guide#8. 화면의 문자열]]
 

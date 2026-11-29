@@ -8,6 +8,8 @@ supersedes:
 superseded-by:
 ---
 
+# DR-0013: 설계 문서는 GitHub Pages 한 사이트에 Quartz로 펴낸다 (docs/ + atelier/)
+
 > [!NOTE] 이후 변경
 > - 2026-11-27: 소개를 영어 기본으로 바꿨다. `/about`은 영어 `README.md`로, 한국어 `README.ko.md`는 `/about/ko`로 만들고, 둘 다 맨 위에 언어 바꾸기 줄을 둔다(메인테이너). 한국어 문서 페이지의 사이트 이름은 `/about/ko`로 간다(`site/patch-quartz.mjs`)
 > - 2026-11-02: 사이트를 `ariadnensd.com`으로 옮기고 첫 화면(`/`)을 앱으로 바꿨다. README의 소개는 `/about`, 사용법은 `/manual/` · `/manual/ko/`, 옛 `/app/`은 첫 화면으로 넘긴다 → [[dr-0021-domain-and-front-page|DR-0021]], [[dr-0020-user-guide|DR-0020]]

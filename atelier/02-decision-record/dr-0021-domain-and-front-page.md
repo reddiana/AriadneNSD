@@ -8,6 +8,8 @@ supersedes:
 superseded-by:
 ---
 
+# DR-0021: 사이트는 ariadnensd.com으로 옮기고, 첫 화면은 앱이다
+
 > [!NOTE] 이후 변경
 > - 2026-11-27: 소개는 영어 `/about`(`README.md`)과 한국어 `/about/ko`(`README.ko.md`) 둘이 되었다(메인테이너). 편집기의 정보 창도 화면 언어 쪽으로 가리킨다 → [[dr-0013-publish-docs-github-pages|DR-0013]]
 

@@ -8,6 +8,8 @@ supersedes:
 superseded-by:
 ---
 
+# ADR-0033: editor가 제공 인터페이스 CommandRegistry · SettingsSchema를 노출하고, 셸은 그것을 호스트의 확장 지점에 등록한다
+
 > [!NOTE] 이후 변경
 > - 2026-11-29: `CommandSpec`에 `isHidden`이 생겼다. 인자를 주는 제스처로만 실행되는 명령(드롭의 `edit.drop`)은 `list`에 나오지 않고 `run`으로만 실행된다. 컨텍스트 메뉴에 보일 선택의 종류(`context`)는 조작 규칙의 표에서 만든다 → [[0054-command-target-resolution|ADR-0054]], [[ux-decisions#TG6. 컨텍스트 메뉴의 항목은 명령 × 대상 매트릭스에서 나온다|TG6]], [[03-editor#5. 명령 목록과 메뉴]]
 > - 2026-11-21: 웹 셸이 파일 메뉴에 "붙여넣은 JSON으로 열기…"(`file.openPasted`)를 더한다. `editor`의 모달(`Dialog`)은 넷째 버튼을 흐리게 하고(`isSecondDisabled`) 입력 칸을 여러 줄로(`isMultiline`) 할 수 있다 → [[ux-decisions#JP3. 메뉴로 여는 길|JP3]], [[03-editor#6. 셸과의 연결]]
