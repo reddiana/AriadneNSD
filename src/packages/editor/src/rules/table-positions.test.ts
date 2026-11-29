@@ -187,7 +187,7 @@ const cell = (doc: string, check: () => void | Promise<void>): Entry => ({ doc, 
 
 const rows: Readonly<Record<string, readonly [after: Entry, before: Entry]>> = {
   '블록(하나, 연속 범위)': [
-    cell('바로 아래, 같은 줄. 접기 영역의 끝 블록이면 그 영역 안', () => nextToBlock('after')),
+    cell('바로 아래, 같은 시퀀스. 접기 영역의 끝 블록이면 그 영역 안', () => nextToBlock('after')),
     cell('바로 위. 접기 영역의 처음 블록이면 그 영역 안', () => nextToBlock('before')),
   ],
   '빈 블록': [

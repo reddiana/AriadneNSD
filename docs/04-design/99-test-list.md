@@ -24,8 +24,8 @@ status: 생성됨
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
-| [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 41 | - | 41 |
-| 합계 | 87 | 289 | 1221 | 5 | 1602 |
+| [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
+| 합계 | 87 | 289 | 1220 | 5 | 1601 |
 
 ## 읽는 법
 
@@ -2927,7 +2927,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ## 9. 문서와 코드의 정합성
 
-코드와 문서에 함께 기록된 값을 하나씩 견줍니다: 명세의 형식 버전, 단축키 문서의 키, 시각 디자인의 색 토큰, 기술 스택의 라이브러리, 조작 규칙의 공통 규칙에 있는 표(칸마다 편집기의 동작과 대조). 문서 속 예제(doctest)와 스키마는 "파일" 영역에 있습니다 → [[07-coding-guide#13. 문서와 코드의 정합성]]. 파일 10개, 테스트 41개.
+코드와 문서에 함께 기록된 값을 하나씩 견줍니다: 명세의 형식 버전, 단축키 문서의 키, 시각 디자인의 색 토큰, 기술 스택의 라이브러리, 조작 규칙의 공통 규칙에 있는 표(칸마다 편집기의 동작과 대조). 문서 속 예제(doctest)와 스키마는 "파일" 영역에 있습니다 → [[07-coding-guide#13. 문서와 코드의 정합성]]. 파일 10개, 테스트 40개.
 
 ### [단위] `packages/core/node/docs-agree.test.ts`
 
@@ -2985,13 +2985,12 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ### [단위] `packages/editor/src/rules/table-field-rules.test.ts`
 
-The "새로 만든 직후" column of the table of text fields (interaction rules), compared with the table of values in the code (`fieldRules`, ADR-0056). Vitest · 테스트 4개.
+The "새로 만든 직후" column of the table of text fields (interaction rules), compared with the table of values in the code (`fieldRules`, ADR-0056). Vitest · 테스트 3개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-2421 | every row of the document is a field of the table of values or has none, and every field of the table is a row | - |
 | T-2422 | the caret of a field right after it is made: $name | - |
-| T-2424 | the cells left undecided are cells of the table | - |
 | T-2423 | the field a command opens on what it made starts its caret where the table says | - |
 
 ^t-packages-editor-src-rules-table-field-rules-test-ts

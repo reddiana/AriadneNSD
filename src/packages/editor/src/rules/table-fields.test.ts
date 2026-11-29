@@ -10,6 +10,7 @@ import type { TestEngine } from '../engine-test-support';
 import type { MessageKey } from '../i18n/messages';
 import { korean } from '../i18n/messages.ko';
 import { indexDoc } from '../model/doc-index';
+import { createdField } from '../session/fields';
 import type { EditField } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { selectBlock } from '../state/selection';
@@ -225,7 +226,11 @@ const rows: Readonly<Record<string, Row>> = {
       await emptied(engine, onLabel('r1'));
       expect(labelOf(engine, 'r1')).toBeUndefined();
     }),
-    blank,
+    cell('해당 없음(If의 분기는 따로 만들 수 없다. 분기를 삽입하면 Case로 바뀐다)', async () => {
+      const engine = engineOn(blockOf.if);
+      await perform(engine, onLabel('r1'), 'branch.insert');
+      expect(blockIn(engine).kind).toBe('case');
+    }),
   ],
   'Case의 분기 라벨 · 라벨(필수 필드)': [
     cell('할 수 있다', () =>
@@ -237,7 +242,7 @@ const rows: Readonly<Record<string, Row>> = {
       expect(noticeKey(engine)).toBe('reason.emptyLabel');
       expect(open(engine)).toBeUndefined();
     }),
-    cell('새 분기의 라벨 인라인 에디터를 연다', async () => {
+    cell('기본 라벨(번호)을 모두 선택한 채 새 분기의 라벨 인라인 에디터를 연다', async () => {
       const engine = engineOn(blockOf.case);
       await perform(engine, onLabel('r1'), 'branch.insert');
       const selection = engine.session.state.selection;
@@ -245,6 +250,7 @@ const rows: Readonly<Record<string, Row>> = {
         kind: 'branchLabel',
         branch: selection?.kind === 'branchLabel' ? selection.branch : '',
       });
+      expect(engine.session.state.editing).toMatchObject({ text: '2', caret: 'selectAll' });
     }),
   ],
   'default 분기의 라벨 · 없다': [
@@ -257,7 +263,11 @@ const rows: Readonly<Record<string, Row>> = {
       ),
     ),
     blank,
-    blank,
+    cell('선택만 한다', () => {
+      const engine = engineOn(blockOf.case);
+      const label: Selection = { kind: 'branchLabel', branch: 'r2' };
+      expect(createdField(engine.session.index(), label)).toBeNull();
+    }),
   ],
   '병렬 처리의 분기 · 없다': [
     // A double click on the top band is the DOM view's (create-editor.test.ts).
@@ -315,7 +325,13 @@ const rows: Readonly<Record<string, Row>> = {
       const engine = await emptied(engineOn(localCall('d2')), x, part('result'));
       expect(callFields(engine)[1]).toBe('');
     }),
-    blank,
+    cell(
+      '받는 것이 없는 Method를 호출하면 인라인 에디터를 연다(첫 필드가 결과이므로). 그 밖에는 인자를 먼저 연다',
+      async () => {
+        expect(open(await insertCall('plain'))).toMatchObject({ part: 'result' });
+        expect(open(await insertCall('takes(n)'))).toMatchObject({ part: 'args' });
+      },
+    ),
   ],
   '이름을 입력하는 호출 블록 · 이름(한 번 입력하면 필수 필드)': [
     cell('할 수 있다', async () => {
@@ -329,9 +345,21 @@ const rows: Readonly<Record<string, Row>> = {
       expect(callFields(engine)[2]).toBe('lib');
       expect(noticeKey(engine)).toBe('reason.emptyCallName');
     }),
-    cell('인라인 에디터를 연다', async () => {
-      expect(open(await insertCall('picker.namedCall'))).toMatchObject({ part: 'name' });
-    }),
+    cell(
+      '이름을 모두 선택한 채 인라인 에디터를 연다(새로 삽입하면 이름이 비어 있고, 호출 대상을 바꿔 열면 바꾸기 전에 보이던 이름이다)',
+      async () => {
+        const engine = await insertCall('picker.namedCall');
+        expect(open(engine)).toMatchObject({ part: 'name' });
+        expect(engine.session.state.editing).toMatchObject({ text: '', caret: 'selectAll' });
+        // Changing what a call calls: the name it showed.
+        const changed = engineOn(localCall('d2'));
+        changed.select(x(changed));
+        changed.run('call.setTarget');
+        changed.picker()?.choose((changed.picker()?.items.length ?? 0) - 1);
+        await changed.settle();
+        expect(changed.session.state.editing).toMatchObject({ text: 'plain', caret: 'selectAll' });
+      },
+    ),
   ],
   '같은 문서의 Method를 호출하는 호출 블록 · 이름': [
     cell('할 수 없다(헤더의 이름을 따른다)', () => {
@@ -394,7 +422,10 @@ const rows: Readonly<Record<string, Row>> = {
       await emptied(engine, onMissing);
       expect(engine.content()).toBe(before);
     }),
-    blank,
+    cell('선택만 한다', () => {
+      const engine = engineOn(noDefault);
+      expect(createdField(engine.session.index(), onMissing(engine))).toBeNull();
+    }),
   ],
   '펴 보인 블록 · 없다': [
     cell('편집할 수 없다고 알리고 거절한다(C5)', async () => {

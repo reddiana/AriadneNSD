@@ -1,7 +1,7 @@
 // The "새로 만든 직후" column of the table of text fields (interaction rules), compared with the
 // table of values in the code (`fieldRules`, ADR-0056): where the caret starts in the field that
-// opens on what was just made. The words of a cell give the caret: "기본 이름을 모두 선택한 채" is
-// `selectAll`, a plain "인라인 에디터를 연다" is `end`, "선택만 한다" and a blank cell open nothing.
+// opens on what was just made. The words of a cell give the caret: "모두 선택한 채" is `selectAll`,
+// a plain "인라인 에디터를 연다" is `end`; "선택만 한다", "해당 없음" and a blank cell open nothing.
 import { describe, expect, it } from 'vitest';
 
 import type { TestEngine } from '../engine-test-support';
@@ -51,7 +51,7 @@ const fieldOf: Readonly<Record<string, FieldName | null>> = {
 
 /** The caret a cell's words say, or `null` when the cell opens nothing. */
 function caretOf(cell: string): Caret | null {
-  if (cell === '' || cell.includes('선택만')) {
+  if (cell === '' || cell.includes('선택만') || cell.startsWith('해당 없음')) {
     return null;
   }
   return cell.includes('모두 선택') ? 'selectAll' : 'end';
@@ -66,20 +66,8 @@ const mapped = docRows.map(({ row, cell }) => ({
 }));
 const cases: ReadonlyArray<CellCase & { field: FieldName | null; caret: Caret | null }> = mapped;
 
-/**
- * Cells whose words ("인라인 에디터를 연다") say `end` while the table of values has `selectAll`
- * for the field: a new Case label and the name of a call by a written name. The code starts
- * with the default shown selected there, as before ADR-0056; whether the words or the value
- * change is not decided (the caret of these two is not in the rules' table). Kept as todo.
- */
-const undecided = new Set([
-  'Case의 분기 라벨 · 라벨(필수 필드)',
-  '이름을 입력하는 호출 블록 · 이름(한 번 입력하면 필수 필드)',
-]);
-
 /** The cells that name a field and a caret: the ones the table of values can be held to. */
 const stated = withNames(cases.filter((c) => c.field !== null && c.caret !== null));
-const decided = stated.filter((c) => !undecided.has(c.row));
 
 const onBlock = (engine: TestEngine, id: string): void => {
   engine.select(selectBlock(indexDoc(engine.content()), id));
@@ -96,24 +84,12 @@ describe('the table of text fields, column "새로 만든 직후", and `fieldRul
     }
   });
 
-  it.each(decided)('T-2422: the caret of a field right after it is made: $name', (c) => {
+  it.each(stated)('T-2422: the caret of a field right after it is made: $name', (c) => {
     expect(c.field === null ? null : fieldRules[c.field].created, c.doc).toBe(c.caret);
   });
 
-  it('T-2424: the cells left undecided are cells of the table', () => {
-    // A renamed row of the document fails here, so the todos below do not outlive their rows.
-    const rowsOfStated = stated.map((c) => c.row);
-    for (const row of undecided) {
-      expect(rowsOfStated).toContain(row);
-    }
-  });
-
-  it.todo(
-    'T-2425: the caret of a new Case label and of the name of a call by a written name: the words of the cell say end, the table of values says selectAll',
-  );
-
   it('T-2423: the field a command opens on what it made starts its caret where the table says', async () => {
-    // A new block, a new header, a new region and a new call's arguments: the cell's words.
+    // A new block, header, region, Case branch, a call's arguments and a written name.
     const run = async (command: string): Promise<TestEngine> => {
       const engine = testEngine(around(blockOf.process));
       await perform(engine, () => selectBlock(indexDoc(engine.content()), 'p0'), command);
@@ -134,5 +110,26 @@ describe('the table of text fields, column "새로 만든 직후", and `fieldRul
     await call.settle();
     expect(call.session.state.editing?.field).toMatchObject({ part: 'args' });
     expect(call.session.state.editing?.caret).toBe(fieldRules['call.args'].created);
+
+    // The default label of a new Case branch is a number.
+    const branched = testEngine(around(blockOf.case));
+    await perform(branched, () => ({ kind: 'branchLabel', branch: 'r1' }), 'branch.insert');
+    expect(branched.session.state.editing).toMatchObject({
+      field: { kind: 'branchLabel' },
+      text: '2',
+      caret: fieldRules.branchLabel.created,
+    });
+
+    // A new call by a written name has no name yet.
+    const named = testEngine(around(blockOf.process));
+    onBlock(named, 'p0');
+    named.run('block.insert.call');
+    named.picker()?.choose((named.picker()?.items.length ?? 0) - 1);
+    await named.settle();
+    expect(named.session.state.editing).toMatchObject({
+      field: { kind: 'call', part: 'name' },
+      text: '',
+      caret: fieldRules['call.name'].created,
+    });
   });
 });
