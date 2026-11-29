@@ -238,4 +238,4 @@ M91 · M92에서 정함(2026-11-28, 메인테이너: 규칙과 설계를 함께,
 
 - [ ] 나중에 검토: 유료 버전. Confluence는 요구사항에 `P2`로 올림([[01-requirements#2.5 Confluence (유료, 나중에)]]). 다른 후보: Jira(같은 Forge로 묶음), Google Workspace Marketplace
 - [ ] 웹 광고의 정확한 자리: 광고 네트워크를 고를 때 정책 확인 (미룸: 2026-10-10) → [[01-requirements#^r-web|R-WEB-08]]
-- [ ] 독일어권 홍보 전에 검토: 사이트에 Impressum · Datenschutzerklärung이 없음. 독일 대상 사이트의 표시 의무(DDG §5)가 개인 비상업 프로젝트에 걸리는지, 방문 수 집계(`06-web` 5.2)를 Datenschutz 안내에 적을지 → [[promotion#교사]]
+- [ ] 개인정보 처리방침(`/privacy/`, → [[06-web#5.3 개인정보 처리방침]])에 남은 위험: Impressum(DDG §5 · MStV §18의 주소)은 두지 않음(중간안), 방문 수 신호기가 브라우저의 정보를 읽는 것에 TDDDG §25의 동의가 필요하다는 해석, EU 대리인(GDPR 제27조)을 두지 않음, 스위스가 한국을 적정 국가로 보는지 확인 못 함. 독일어권 홍보가 커지면 다시 본다 → [[promotion#교사]]

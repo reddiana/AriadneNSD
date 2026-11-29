@@ -280,7 +280,7 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 
 ## 5. 배포
 
-웹 버전은 GitHub Pages의 사용자 도메인 `https://ariadnensd.com/`의 첫 화면(`/`)에 놓인다(옛 주소 `reddiana.github.io/AriadneNSD/app/`은 첫 화면으로 리다이렉트한다 → [[dr-0021-domain-and-front-page|DR-0021]]). 같은 사이트에 소개(`/about` 영어, `/about/ko` 한국어. 저장소의 `README.md` · `README.ko.md`로 만든다), 설계 문서(`/docs/`, `/atelier/`)와 사용법(`/manual/` 영어, `/manual/ko/` 한국어 → [[dr-0020-user-guide|DR-0020]]), 알고리즘 갤러리(`/gallery/` 영어, `/gallery/ko/` 한국어, 5.1)가 함께 놓이고, 한 GitHub Actions 워크플로(`.github/workflows/pages.yml`)가 모두 빌드해 한 번에 배포한다. 앱 빌드의 base path는 상대 경로 `./`라서(`src/apps/web/vite.config.ts`) 산출물이 서로를 상대 경로로 가리키고, 사이트의 어느 위치에 넣어도 그대로 동작한다. → [[dr-0013-publish-docs-github-pages|DR-0013]]
+웹 버전은 GitHub Pages의 사용자 도메인 `https://ariadnensd.com/`의 첫 화면(`/`)에 놓인다(옛 주소 `reddiana.github.io/AriadneNSD/app/`은 첫 화면으로 리다이렉트한다 → [[dr-0021-domain-and-front-page|DR-0021]]). 같은 사이트에 소개(`/about` 영어, `/about/ko` 한국어. 저장소의 `README.md` · `README.ko.md`로 만든다), 설계 문서(`/docs/`, `/atelier/`)와 사용법(`/manual/` 영어, `/manual/ko/` 한국어 → [[dr-0020-user-guide|DR-0020]]), 알고리즘 갤러리(`/gallery/` 영어, `/gallery/ko/` 한국어, 5.1), 개인정보 처리방침(`/privacy/` 영어, `/privacy/de/` 독일어, `/privacy/ko/` 한국어, 5.3)이 함께 놓이고, 한 GitHub Actions 워크플로(`.github/workflows/pages.yml`)가 모두 빌드해 한 번에 배포한다. 앱 빌드의 base path는 상대 경로 `./`라서(`src/apps/web/vite.config.ts`) 산출물이 서로를 상대 경로로 가리키고, 사이트의 어느 위치에 넣어도 그대로 동작한다. → [[dr-0013-publish-docs-github-pages|DR-0013]]
 
 빌드 산출물(Vite)은 셋으로 나뉘어 내려옵니다.
 
@@ -326,9 +326,28 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 | 무엇 | 규칙 |
 | --- | --- |
 | 신호기 | `https://static.cloudflareinsights.com/beacon.min.js`, 토큰은 `data-cf-beacon`. `location.hostname`이 `ariadnensd.com`(또는 그 하위 도메인)일 때만 스크립트 요소를 만들어 `body` 끝에 붙인다. 로컬 개발 · E2E는 요청을 보내지 않는다 |
-| 넣는 곳 | 앱 `src/apps/web/index.html`, 사용법 `src/apps/manual/pages/en.html` · `ko.html` · `de.html`, 갤러리 `src/apps/gallery/build.mjs`의 틀, Quartz 페이지(`site/patch-quartz.mjs`가 `renderPage.tsx`의 `</body>` 앞에 넣음). `/app/` 넘겨주기 페이지에는 넣지 않는다 |
+| 넣는 곳 | 앱 `src/apps/web/index.html`, 사용법 `src/apps/manual/pages/en.html` · `ko.html` · `de.html`, 갤러리 `src/apps/gallery/build.mjs`의 틀, Quartz 페이지(`site/patch-quartz.mjs`가 `renderPage.tsx`의 `</body>` 앞에 넣음). `/app/` 넘겨주기 페이지와 개인정보 처리방침(5.3)에는 넣지 않는다 |
 | 세지 않을 브라우저 | 주소에 `?nocount`가 있으면 `localStorage`의 `ariadne-nsd.setting.nocount`를 `true`로, `?count`가 있으면 지운다. 이 값이 `true`이면 신호기를 붙이지 않는다. 저장소를 쓸 수 없으면 센다. 메인테이너가 자기 방문을 빼려고 쓴다 |
 | Cloudflare 설정 | Web Analytics의 사이트 `ariadnensd.com`, RUM은 "Enable with JS Snippet installation"(DNS only라 자동으로 넣을 수 없음) |
+
+### 5.3 개인정보 처리방침
+
+사이트가 방문자의 데이터를 어떻게 다루는지 알리는 정적 페이지입니다. 독일어권 교사에게 알리기 전에 GDPR에 맞춰 두었습니다(법률 자문은 받지 않음). 정한 것 → [[ux-decisions#PV1. 개인정보 처리방침|PV1]]
+
+| 무엇 | 규칙 |
+| --- | --- |
+| 주소 | `/privacy/`(영어), `/privacy/de/`(독일어, 원본), `/privacy/ko/`(한국어). 원본 `src/apps/web/privacy/en.html` · `de.html` · `ko.html`과 `style.css`를 웹 빌드(`vite.config.ts`의 `privacy` 플러그인)가 그대로 `dist/privacy/`에 내보내고, 개발 서버도 같은 주소로 답한다 |
+| 내용 | 1 책임자(이름: 독일어 · 영어판 `Seil Suh`, 한국어판 `서세일`, 메일 `report@ariadnensd.com`, 주소 없음), 2 다이어그램은 브라우저에만(IndexedDB · localStorage, 공유 링크의 fragment), 3 GitHub Pages(IP 기록)와 DNS(Cloudflare, DNS only), 4 Cloudflare Web Analytics(보내는 것, 보존 7일 · 6개월, `?nocount`로 반대), 5 메일(Cloudflare Email Routing → Gmail), 6 EU 밖 이전(미국: DPF, 대한민국: 적정성 결정 (EU) 2022/254), 7 하지 않는 것, 8 보존 기간, 9 권리와 감독기관, 10 나라별 절(독일어판: 스위스 DSG · EDÖB, 영어판: UK GDPR · ICO, 한국어판: 개인정보 보호법의 항목 · 위탁 · 국외 이전 · 구제 기관), 11 바뀔 때. 10절을 뺀 내용은 세 판이 같고 독일어판이 원본이다 |
+| 페이지 자체 | 시스템 글꼴만 쓰고 다른 서버에서 아무것도 받지 않으며, 방문 수 신호기(5.2)도 넣지 않는다 |
+| 링크 | 앱: 도움말 › "개인정보 처리방침"(새 탭, 화면 언어의 `privacy/` · `privacy/ko/` · `privacy/de/`. 셸이 `privacyUrl`을 줄 때만 있음, 웹만 → [[03-editor#5.1 메뉴 구성]]). 사용법: 왼쪽 목차의 맨 아래. 갤러리: 바닥글. 문서 사이트: 바닥글의 "Privacy" · "개인정보 처리방침" · "Datenschutz"(Quartz의 SPA가 가로채지 않게 `patch-quartz.mjs`가 뺀다). "Impressum"이라는 이름은 쓰지 않는다(이름과 주소를 다 갖추지 않았으므로) |
+| 다른 서버 | 문서 사이트(Quartz)의 글꼴(Google Fonts)과 Mermaid는 빌드 때 받아 사이트에 둔다(`site/self-host-assets.mjs`, `/static/fonts/` · `/static/mermaid/`). KaTeX(jsDelivr)는 수식을 쓰지 않아 뺐다. 앱 · 사용법 · 갤러리는 방문 수 신호기 말고는 다른 서버에서 받지 않는다(T-2471이 지킴). 새 외부 서비스를 넣으려면 이 페이지의 3 · 4 · 7절을 먼저 고친다 |
+
+**운영자가 할 일.** 페이지가 약속하는 것은 누가 `report@ariadnensd.com`으로 메일을 보낼 때만 생긴다.
+
+- 권리 요청(열람 · 삭제 · 반대 등)에는 한 달 안에 답한다(GDPR 제12조 제3항). 운영자가 가진 것은 메일뿐이라(통계는 사람 단위가 아니고, GitHub · Cloudflare의 기록은 볼 수 없음) 대개 "메일 말고는 갖고 있지 않다"고 답하고, 원하면 그 메일을 지운다.
+- 메일을 지워 달라고 하면 지운다.
+- 받는 메일함(Gmail)에 필터를 두어 "Datenschutz · DSGVO · GDPR · Auskunft · Löschung · 개인정보 · privacy"가 든 메일에 별표를 단다(메인테이너가 설정).
+- 사이트에 외부 서비스를 더하거나 바꾸면 세 판을 함께 고치고 맨 위 날짜를 바꾼다.
 
 ## 6. PWA
 

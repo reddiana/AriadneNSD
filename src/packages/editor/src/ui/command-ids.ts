@@ -59,6 +59,7 @@ export const uiCommandIds = {
   gallery: 'help.gallery',
   askAi: 'help.askAi',
   whatsNew: 'help.whatsNew',
+  privacy: 'help.privacy',
   about: 'help.about',
   examples: 'help.examples',
 } as const;

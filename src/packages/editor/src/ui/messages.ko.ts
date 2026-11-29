@@ -76,6 +76,7 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'cmd.gallery': '알고리즘 갤러리',
   'cmd.askAi': 'AI에게 그려 달라고 하기',
   'cmd.whatsNew': '이 버전에서 바뀐 것',
+  'cmd.privacy': '개인정보 처리방침',
   'cmd.about': 'AriadneNSD에 대하여',
   'cmd.examples': '예제…',
   'toolbar.examples': '예제',

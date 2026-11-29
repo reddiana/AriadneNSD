@@ -1,5 +1,5 @@
 // AriadneNSD 설계 문서 사이트의 화면 구성 (Quartz v4.5.2의 기본에서 바꾼 곳):
-// - 바닥글 링크(GitHub 저장소, 개인정보 처리방침 /privacy/ko/ · Datenschutz /privacy/de/ → 06-web 5.3)
+// - 바닥글 링크(GitHub 저장소, Privacy /privacy/ · 개인정보 처리방침 /privacy/ko/ · Datenschutz /privacy/de/ → 06-web 5.3)
 // - 문서 위의 제목(ArticleTitle)을 뺌. 본문이 `# 제목`으로 시작해서 두 번 나왔다.
 //   본문에 제목이 없는 문서는 prepare-content.mjs가 넣는다. 첫 페이지(README)가 없는 폴더에서만 보인다.
 // - 왼쪽 목록은 이름이 아니라 파일 이름(읽는 순서의 번호)순으로 둔다. 아뜰리에 안은 차례를 직접 정한다
@@ -45,6 +45,7 @@ export const sharedPageComponents: SharedLayout = {
   footer: Component.Footer({
     links: {
       "GitHub 저장소": "https://github.com/reddiana/AriadneNSD",
+      Privacy: "/privacy/",
       "개인정보 처리방침": "/privacy/ko/",
       Datenschutz: "/privacy/de/",
     },

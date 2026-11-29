@@ -27,6 +27,11 @@ export function galleryUrl(locale: Locale): string {
   return `gallery/${pageFolders[locale]}`;
 }
 
+/** The privacy policy on the same site, in the screen language: `privacy/`, `privacy/de/` … (06-web 5.3). */
+export function privacyUrl(locale: Locale): string {
+  return `privacy/${pageFolders[locale]}`;
+}
+
 export type AppProps = {
   /** The editor, with the members its UI needs (more than the shell's contract). */
   readonly handle: EditorHandle;
@@ -81,6 +86,7 @@ export function App(props: AppProps): ReactElement {
         settings={props.settings}
         manualUrl={manualUrl(props.locale)}
         galleryUrl={galleryUrl(props.locale)}
+        privacyUrl={privacyUrl(props.locale)}
         examples={props.examples}
         {...(isViewing ? { viewMode: { onEdit } } : {})}
         places={props.places}

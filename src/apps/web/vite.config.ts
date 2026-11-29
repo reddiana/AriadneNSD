@@ -58,10 +58,59 @@ function guideForAi(): Plugin {
   };
 }
 
+/**
+ * The privacy page (06-web 5.3): static pages kept as they are, at /privacy/ (English),
+ * /privacy/de/ (German, the one that counts) and /privacy/ko/ (Korean), with their stylesheet.
+ * The dev server answers the same addresses.
+ */
+const privacyPages = [
+  { source: 'privacy/en.html', fileName: 'privacy/index.html', path: '/' },
+  { source: 'privacy/de.html', fileName: 'privacy/de/index.html', path: '/de/' },
+  { source: 'privacy/ko.html', fileName: 'privacy/ko/index.html', path: '/ko/' },
+] as const;
+
+function privacy(): Plugin {
+  const style = here('privacy/style.css');
+  return {
+    name: 'ariadne-nsd-privacy',
+    configureServer(server) {
+      server.middlewares.use('/privacy', (request, response, next) => {
+        const path = (request.url ?? '/').split('?')[0];
+        if (path === '/style.css') {
+          response.setHeader('Content-Type', 'text/css; charset=utf-8');
+          response.end(readFileSync(style));
+          return;
+        }
+        const page = privacyPages.find((entry) => entry.path === path);
+        if (page === undefined) {
+          next();
+          return;
+        }
+        response.setHeader('Content-Type', 'text/html; charset=utf-8');
+        response.end(readFileSync(here(page.source)));
+      });
+    },
+    generateBundle() {
+      for (const page of privacyPages) {
+        this.emitFile({
+          type: 'asset',
+          fileName: page.fileName,
+          source: readFileSync(here(page.source), 'utf8'),
+        });
+      }
+      this.emitFile({
+        type: 'asset',
+        fileName: 'privacy/style.css',
+        source: readFileSync(style, 'utf8'),
+      });
+    },
+  };
+}
+
 export default defineConfig({
   // Relative asset paths, so the build works under /AriadneNSD/app/ on GitHub Pages (DR-0013).
   base: './',
-  plugins: [react(), guideForAi()],
+  plugins: [react(), guideForAi(), privacy()],
   build: {
     outDir: 'dist',
     // Source maps only for measuring the browser tests' coverage (`pnpm e2e:coverage`).

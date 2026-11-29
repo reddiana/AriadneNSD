@@ -144,6 +144,39 @@ describe('menu bar', () => {
     }
   });
 
+  it('T-2469: Help › Privacy Policy, between What’s New and About, opens the page the shell gives, and is missing without one', () => {
+    const open = vi.spyOn(window, 'open').mockReturnValue(null);
+    try {
+      for (const [locale, privacyUrl, name, before, after] of [
+        ['en', 'privacy/', 'Privacy Policy', /^What's New/, /^About/],
+        ['ko', 'privacy/ko/', '개인정보 처리방침', /^이 버전에서/, /^AriadneNSD에 대하여/],
+        ['de', 'privacy/de/', 'Datenschutz', /^Neu in/, /^Über/],
+      ] as const) {
+        const engine = fakeEngine(editCommands);
+        renderApp(engine, { locale, privacyUrl });
+        const help = { en: 'Help', ko: '도움말', de: 'Hilfe' }[locale];
+        fireEvent.click(screen.getByRole('button', { name: help }));
+        const menu = within(screen.getByRole('menu'));
+        const privacy = menu.getByRole('menuitem', { name: new RegExp(`^${name}`) });
+        const items = menu.getAllByRole('menuitem');
+        expect(items[items.indexOf(privacy) - 1]?.textContent).toMatch(before);
+        expect(items[items.indexOf(privacy) + 1]?.textContent).toMatch(after);
+        fireEvent.click(privacy);
+        expect(engine.ran).toEqual(['help.privacy']);
+        expect(open).toHaveBeenLastCalledWith(privacyUrl, '_blank', 'noopener');
+        cleanup();
+      }
+      const engine = fakeEngine(editCommands);
+      renderApp(engine);
+      fireEvent.click(screen.getByRole('button', { name: 'Help' }));
+      expect(
+        within(screen.getByRole('menu')).queryByRole('menuitem', { name: /^Privacy/ }),
+      ).toBeNull();
+    } finally {
+      open.mockRestore();
+    }
+  });
+
   it('T-1172 · UX LG7: Help › Ask an AI to Draw, after Algorithm gallery, opens the guide’s AI part in the screen language', () => {
     const open = vi.spyOn(window, 'open').mockReturnValue(null);
     try {

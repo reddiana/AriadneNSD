@@ -188,6 +188,7 @@ export function renderApp(
     /** Where Help › User Guide opens (the web shell gives the one in the screen language). */
     readonly manualUrl?: string;
     readonly galleryUrl?: string;
+    readonly privacyUrl?: string;
   } = {},
 ) {
   const canvas = document.createElement('div');
@@ -204,6 +205,7 @@ export function renderApp(
       {...(options.places === undefined ? {} : { places: options.places })}
       {...(options.manualUrl === undefined ? {} : { manualUrl: options.manualUrl })}
       {...(options.galleryUrl === undefined ? {} : { galleryUrl: options.galleryUrl })}
+      {...(options.privacyUrl === undefined ? {} : { privacyUrl: options.privacyUrl })}
     />,
   );
 }
