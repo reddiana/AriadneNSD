@@ -110,7 +110,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ### [통합] `packages/editor/src/session/engine.test.ts`
 
-텍스트의 삽입과 편집(AT-03) · 명령 뒤의 선택(03-editor 2.3) · 클립보드(AT-12) · 분기(R-EDIT-11, UX MD3) · 키와 모드(03-keymap) · 보기 전용(03-editor 6.4) · 비주얼 모드(03-keymap "Visual") · 세션 자체(03-editor 3.4, 코딩 가이드 5). Vitest · 테스트 43개. 파일 전체가 확인하는 것: [[01-requirements#^at|AT-03]], [[01-requirements#^at|AT-12]], [[01-requirements#^r-edit|R-EDIT-11]], [[ux-decisions|UX MD3]].
+텍스트의 삽입과 편집(AT-03) · 명령 뒤의 선택(03-editor 2.3) · 클립보드(AT-12) · 분기(R-EDIT-11, UX MD3) · 키와 모드(08-keymap) · 보기 전용(03-editor 6.4) · 비주얼 모드(08-keymap "Visual") · 세션 자체(03-editor 3.4, 코딩 가이드 5). Vitest · 테스트 43개. 파일 전체가 확인하는 것: [[01-requirements#^at|AT-03]], [[01-requirements#^at|AT-12]], [[01-requirements#^r-edit|R-EDIT-11]], [[ux-decisions|UX MD3]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -130,7 +130,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 | T-0038 | 다른 프로그램의 텍스트는 한 줄에 처리 블록 하나가 된다 | [[01-requirements#^at\|AT-12]] |
 | T-0039 | 사용자 정의 형식이 텍스트보다 먼저다 | [[01-requirements#^at\|AT-12]] |
 | T-0040 | 조작 규칙 "붙여넣기": 선택한 것이 없으면 블록이 끝에 간다 | [[ux-decisions\|UX PS1]] |
-| T-0041 | 03-keymap: `v` 다음 `j` `j`와 `y`는 범위를 복사한다 | - |
+| T-0041 | 08-keymap: `v` 다음 `j` `j`와 `y`는 범위를 복사한다 | - |
 | T-0042 | 분기 라벨에서 `o`는 분기를 삽입하고 그 라벨을 연다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
 | T-0043 | M87 F6: 분기가 하나 남을 때까지 삭제해도 Case를 지키고 아무것도 묻지 않는다 | - |
 | T-0044 | M87 F6: If에 분기를 삽입하면 바로 Case가 되고 실행 취소 한 단계이며, 그렇다고 알린다 | - |
@@ -140,7 +140,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 | T-0047 | 빈 default 칸에서 삽입하면 분기가 생기고, 삭제는 아무것도 하지 않는다 | [[ux-decisions\|UX CD1]] |
 | T-0048 | 조작 규칙 2: `Esc`를 두 번 누르면 선택이 풀리고, 이동 키가 그 위치로 돌아온다 | - |
 | T-0049 | 키 힌트는 첫 키 뒤 0.4초에 보이고, `Esc`가 취소한다 | [[ux-decisions\|UX K1]] |
-| T-0050 | 03-keymap: 표에 없는 Vim 키는 알리고, 다른 키는 브라우저로 간다 | - |
+| T-0050 | 08-keymap: 표에 없는 Vim 키는 알리고, 다른 키는 브라우저로 간다 | - |
 | T-0051 | 03-editor 1.1: 줌은 40%에서 300% 사이를 10%씩 움직인다 | - |
 | T-0052 | 03-editor 6.4: 편집 명령은 거절하고, 이동과 복사는 그대로 된다 | - |
 | T-0521 | 붙여넣기 바로 뒤의 저장은 붙여넣기를 기다린다 | - |
@@ -898,7 +898,7 @@ What is selected after a delete or a cut (interaction rules C3) when what comes 
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[03-keymap]], [[02-interaction-rules]]. 파일 20개, 테스트 272개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 20개, 테스트 272개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -946,7 +946,7 @@ What is selected after a delete or a cut (interaction rules C3) when what comes 
 | T-0862 | 빈 default 칸에서 `m`은 뺄 블록을 선택하라고 알린다 | [[01-requirements#^r-edit\|R-EDIT-19]] |
 | T-0222 | `a c`는 Method 목록을 보이고, 고른 Method를 호출하며 그 인자를 입력한다 | [[01-requirements#^r-blk\|R-BLK-07]] |
 | T-0223 | "새 Method를 만들고 호출"은 Method를 만들고 그 이름을 편집한다 | [[01-requirements#^r-blk\|R-BLK-07]] |
-| T-0224 | 03-keymap: 목록을 닫으면 아무것도 삽입하지 않는다 | - |
+| T-0224 | 08-keymap: 목록을 닫으면 아무것도 삽입하지 않는다 | - |
 | T-0225 | 조작 규칙 "호출 블록": 아무것도 받지 않는 Method는 결과 칸만 있다 | - |
 | T-1441 | Method가 없어진 호출 블록은 다른 이름 호출과 똑같이 편집한다 | - |
 | T-0227 | 호출할 Method를 바꿀 때는 지금 Method에서 시작하고 텍스트를 지킨다 | [[01-requirements#^r-blk\|R-BLK-07]] |
@@ -1256,12 +1256,12 @@ What is selected after a delete or a cut (interaction rules C3) when what comes 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0244 | 03-editor 4: 문자를 위치로 읽어서, 한글 입력 중에도 같은 키가 된다 | - |
-| T-0245 | 03-keymap: 기호, 이름 있는 키, 조합 키만 누른 것 | - |
+| T-0245 | 08-keymap: 기호, 이름 있는 키, 조합 키만 누른 것 | - |
 | T-0246 | 조합의 첫 키는 기다리고, 둘째 키가 명령을 실행한다(UX K1) | [[01-requirements#^r-edit\|R-EDIT-04]] |
 | T-0247 | 조합을 잇지 않는 키나 `Esc`는 그 조합을 취소한다 | [[ux-decisions\|UX K1]] |
-| T-0248 | 03-keymap: 분기 라벨을 선택한 동안 `o` · `O` · `x`는 분기에 듣는다 | - |
-| T-0249 | 03-keymap: `a p` · `A p`는 `o` · `O`처럼 처리 블록을 삽입한다 | - |
-| T-0250 | 03-keymap: 범위(`v`)에서 `d`는 바로 잘라내고, `s`는 종류를 기다린다 | - |
+| T-0248 | 08-keymap: 분기 라벨을 선택한 동안 `o` · `O` · `x`는 분기에 듣는다 | - |
+| T-0249 | 08-keymap: `a p` · `A p`는 `o` · `O`처럼 처리 블록을 삽입한다 | - |
+| T-0250 | 08-keymap: 범위(`v`)에서 `d`는 바로 잘라내고, `s`는 종류를 기다린다 | - |
 | T-0251 | 03-editor 4: 키 표는 명령마다 보일 키를 준다 | - |
 | T-2310 | 키 표에서 키와 맥락이 같은 바인딩은 둘 이상 없다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
@@ -1344,7 +1344,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-0273 | 03-keymap: 표준 키와 Vim 키를 가른다 | - |
+| T-0273 | 08-keymap: 표준 키와 Vim 키를 가른다 | - |
 | T-0274 | 03-editor 5.1: 메뉴는 표준 키를, 없으면 하나뿐인 키를 보인다 | - |
 | T-0275 | 문자 조합을 Vim처럼 표기하고 방향키에 이름을 붙인다 | - |
 | T-0276 | 키를 단축키 목록의 두 열로 나눈다 | - |
@@ -1354,7 +1354,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[05-screen-layout]], [[06-web]]. 파일 20개, 테스트 138개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 20개, 테스트 138개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1383,7 +1383,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [E2E] `apps/web/e2e/examples.spec.ts`
 
-예제(05-screen-layout "예제"). Playwright · 테스트 9개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-25]], [[ux-decisions|UX EX1]].
+예제(10-screen-layout "예제"). Playwright · 테스트 9개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-25]], [[ux-decisions|UX EX1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1447,7 +1447,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-0301 | 명령으로 열고, Vim 키를 보이며, 고른 줄을 `Enter`로 실행한다 | [[01-requirements#^r-edit\|R-EDIT-24]] |
 | T-0302 | `↑` · `↓`로 움직이고, `Esc`로 실행하지 않고 닫는다 | [[01-requirements#^r-edit\|R-EDIT-24]] |
 | T-0303 | 06-web 7: 선택한 것과 가장 최근 알림을 보인다 | - |
-| T-0304 | 04-visual-design 7.1: 편집 모드와 줌을 보인다 | - |
+| T-0304 | 09-visual-design 7.1: 편집 모드와 줌을 보인다 | - |
 | T-0306 | 엔진이 힌트를 보일 때라고 하면 둘째 키를 보이고, 그 뒤에 숨긴다 | [[01-requirements#^r-edit\|R-EDIT-04]] |
 | T-0307 | `?`는 Vim 키와 표준 키의 두 열로 된 키 표를 열고, `Esc`가 닫는다 | [[01-requirements#^r-edit\|R-EDIT-21]] |
 | T-1300 | AriadneNSD에 대하여의 문서 · 저장소 링크는 화면 언어로 표시되고 새 탭으로 열린다 | [[ux-decisions\|UX W4]] |
@@ -1465,7 +1465,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-0825 | US1: 답이 셋인 물음은 셋째 버튼을 취소 앞에 보인다 | - |
 | T-0315 | 06-web 7: 경고는 닫을 때까지 상태 표시줄에 남는다 | - |
 | T-0316 | Method들과 "새 Method"를 보이고, `j` · `k`는 지금 것에서 움직이며 `Enter`가 고른다 | [[01-requirements#^r-blk\|R-BLK-07]] |
-| T-0317 | 03-keymap: 숫자는 바로 고르고, `Esc`는 닫는다 | - |
+| T-0317 | 08-keymap: 숫자는 바로 고르고, `Esc`는 닫는다 | - |
 | T-1394 | 붙여넣은 문서에 대한 물음에는 취소와 "새 문서로 열기" 사이에 "텍스트로 붙여넣기"가 있다 | [[ux-decisions\|UX JP2]] |
 | T-1395 | 여러 줄 입력 칸은 Enter로 줄을 바꾸고 Ctrl+Enter로 답한다 | [[ux-decisions\|UX JP3]] |
 | T-1447 | 06-web 2: 다른 탭이 파일을 편집하면 "보기만 하는 중" 라벨이 까닭을 보이고, 툴팁이 벗어나는 법을 알린다 | [[defects#BUG-18\|BUG-18]], [[ux-decisions\|UX RO1]] |
@@ -1902,7 +1902,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0375 | 파일을 열면 그 파일의 모양을 지키고, 기억해 둔 모양은 바꾸지 않는다 | [[ux-decisions\|UX HS1]] |
 | T-0376 | 호출 블록을 삽입할 때 화면 상태로 묻고, 답하면 삽입한다 | [[01-requirements#^r-blk\|R-BLK-07]] |
 | T-0377 | 조작 규칙 "Event 헤더": 중복되는 이름이면 입력란이 다시 열리고, 거기서 `Esc`는 되돌린다 | - |
-| T-0378 | 03-keymap: `Tab`은 호출 블록의 인자와 결과 사이를 이동한다 | - |
+| T-0378 | 08-keymap: `Tab`은 호출 블록의 인자와 결과 사이를 이동한다 | - |
 | T-0728 | 01-file-format 5: 로컬 백업 %s는 %s로 거절한다 | - |
 | T-0729 | 03-editor 6.4: 보기 전용에서 저장은 쓰지 않고 거절당한다 | - |
 | T-0730 | 03-editor 6: 쓰기에 실패하면 문서를 바뀐 상태로 두고 그렇다고 알린다 | - |

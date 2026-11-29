@@ -309,7 +309,7 @@ export const english = {
   'mode.editing': '-- EDIT --',
   'mode.visual': '-- RANGE --',
 
-  // Key hint group titles: the first key of a two-key sequence (03-keymap, UX K1).
+  // Key hint group titles: the first key of a two-key sequence (08-keymap, UX K1).
   'keyHint.a': 'Insert below',
   'keyHint.A': 'Insert above',
   'keyHint.s': 'Wrap',

@@ -1,6 +1,6 @@
 // The UI's style sheet. It lives in a string that `EditorApp` puts in a <style> element, so the
 // same component works in every shell (Vite, the Obsidian plugin, tests) without a CSS loader.
-// Colours are the screen colour tokens of 04-visual-design 3.4; the scheme follows the host's
+// Colours are the screen colour tokens of 09-visual-design 3.4; the scheme follows the host's
 // appearance (`data-scheme`), not the OS, because Obsidian has its own light/dark switch.
 // Colours are written only where a `--ui-*` token is defined; a test keeps them as the document's.
 import { defaultTheme } from '@ariadne-nsd/core';
@@ -19,7 +19,7 @@ export const chromeCss = `
   --ui-muted: #9aa3b3; --ui-disabled: #5f6676; --ui-line: #2b313c; --ui-accent: #8ba7ff;
   --ui-accent-soft: #232c45; --ui-warn: #f0a560; --ui-shadow: rgba(0, 0, 0, 0.5); --ui-backdrop: rgba(0, 0, 0, 0.5);
 }
-/* High contrast screen colors (R-NFR-07, 04-visual-design 3.4): when the OS asks for more
+/* High contrast screen colors (R-NFR-07, 09-visual-design 3.4): when the OS asks for more
    contrast, texts reach 7:1 and the dividers 3:1. The drawing has its own high contrast theme. */
 @media (prefers-contrast: more) {
   .ans-app {
@@ -35,7 +35,7 @@ export const chromeCss = `
 .ans-app button { font: inherit; color: inherit; }
 .ans-app kbd { font-family: inherit; font-size: 12px; color: var(--ui-muted); }
 /* The diagram shows its own focus (the selection, or an inner ring when nothing is selected,
-   04-visual-design 7.1), and the inline editor has its border: no outline on those two. */
+   09-visual-design 7.1), and the inline editor has its border: no outline on those two. */
 .ans-app :where(:focus-visible:not(.ans-canvas, .ans-inline-editor)) {
   outline: 2px solid var(--ui-accent); outline-offset: -2px;
 }
@@ -142,7 +142,7 @@ export const chromeCss = `
 
 .ans-narrow-only { display: none; }
 
-/* View mode (R-WEB-06, 05-screen-layout): one slim bar above the diagram. */
+/* View mode (R-WEB-06, 10-screen-layout): one slim bar above the diagram. */
 .ans-viewbar {
   display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px 0 10px; flex: none;
   background: var(--ui-panel); border-bottom: 1px solid var(--ui-line); white-space: nowrap;

@@ -236,7 +236,7 @@ describe('the clipboard (AT-12)', () => {
     expect(selected(engine)).toEqual([bodyOf(engine)[1]]);
   });
 
-  it('T-0041: 03-keymap: v, then j j and y copies the range', async () => {
+  it('T-0041: 08-keymap: v, then j j and y copies the range', async () => {
     const engine = testEngine(contentOf([proc('b1'), proc('b2'), proc('b3')]));
     select(engine, 'b1');
     engine.keys('v', 'j', 'j', 'y');
@@ -359,7 +359,7 @@ describe('branches (R-EDIT-11, UX MD3)', () => {
   });
 });
 
-describe('keys and modes (03-keymap)', () => {
+describe('keys and modes (08-keymap)', () => {
   it('T-0048: interaction rules 2: Esc twice clears the selection; a move key comes back to it', () => {
     const engine = testEngine(contentOf([proc('b1'), proc('b2')]));
     select(engine, 'b2');
@@ -388,7 +388,7 @@ describe('keys and modes (03-keymap)', () => {
     expect(engine.session.chrome().notice?.message).toBe('notice.keyCancelled');
   });
 
-  it('T-0050: 03-keymap: a Vim key the table lacks is reported, other keys go to the browser', () => {
+  it('T-0050: 08-keymap: a Vim key the table lacks is reported, other keys go to the browser', () => {
     const engine = testEngine(contentOf([proc('b1')]));
     expect(engine.keys('q', 'Tab')).toEqual([true, false]);
     expect(engine.session.chrome().notice?.message).toEqual({
@@ -473,7 +473,7 @@ describe('view only (03-editor 6.4)', () => {
   });
 });
 
-describe('visual mode (03-keymap "Visual")', () => {
+describe('visual mode (08-keymap "Visual")', () => {
   it('T-0542: v again leaves visual mode and the range shrinks to where it ended', () => {
     const engine = testEngine(contentOf([proc('b1'), proc('b2'), proc('b3')]));
     select(engine, 'b1');

@@ -42,7 +42,7 @@ outbox에서 옮긴 항목의 원문:
 	- `LayoutResult`에 블록의 상자와 따로 **누르는 자리**(제어 블록은 머리만, 접기 영역 · 펴 보기는 띠만, 갈래 이름 줄)를 담는다. 프로토타입이 하던 대로
 	- 빈 글자도 한 줄 높이로 잰다
 	- 테스트 전략 초안([[02-test-architecture]])에서 Claude가 정한 것: 층마다의 시험 표, 골든 파일은 `.ns.svg` 하나가 입력이자 기대 출력, MVP 인수 시험 열 개(AT-01 ~ AT-10)의 고름, CI의 순서와 "10분 안" 목표, 문서 사이트 빌드와 따로 둠
-	- 프로토타입에 숫자로만 있던 값 여덟에 토큰 이름을 붙여 시각 디자인 명세의 치수 표에 옮김(값은 그대로): `size.if-head-extra` 70 · `size.case-head-extra` 90 · `size.label-room` 18 · `size.hat-room` 24 · `size.diagram-min-w` 160 · `size.band-text-x` 10 · `size.fold-icon-room` 20 · `size.fold-extra-h` 4 → [[04-visual-design#5. 기하와 해부도]]
+	- 프로토타입에 숫자로만 있던 값 여덟에 토큰 이름을 붙여 시각 디자인 명세의 치수 표에 옮김(값은 그대로): `size.if-head-extra` 70 · `size.case-head-extra` 90 · `size.label-room` 18 · `size.hat-room` 24 · `size.diagram-min-w` 160 · `size.band-text-x` 10 · `size.fold-icon-room` 20 · `size.fold-extra-h` 4 → [[09-visual-design#5. 기하와 해부도]]
 	- default가 없는 Case의 빈 default 칸(CD1)에서의 동작: 빈 블록처럼 고를 수 있고, 글자를 적거나 블록을 넣으면 그때 default 갈래가 생긴다(실행 취소 한 번). 지우기 · 잘라내기는 아무 일도 하지 않는다. 레이아웃은 그 칸을 "없는 default"로 표시해 넘긴다 → [[02-interaction-rules#Case 블록]]
 	- 짧은 갈래를 고르게 늘릴 때(SB1)의 세부: 나머지 px은 마지막 블록이 받는다. 제어 블록이 더 받은 높이는 머리가 아니라 안쪽 줄에 가서 다시 나뉜다(If · Case는 갈래마다, 반복은 본문). 글자는 늘어난 블록의 위쪽에 둔다
 
@@ -80,7 +80,7 @@ outbox에서 옮긴 항목의 원문:
 - 끝의 숫자: 단위 테스트 369개(core 195, editor 114, web 43, fonts 17), E2E 33개(인수 테스트 AT-01 ~ AT-17), `pnpm check` 통과. 블록 500개를 그리는 데 2ms가 안 됨, 첫 내려받기 450 KB(gzip)
 - 글꼴 이름: OFL의 Reserved Font Name 때문에 "AriadneNSD Block"으로. 메인테이너: "'D2Coding'이 아니라 'AriadneNSD Block'이 된 이유가 무엇인가요?" → OFL 3항 원문으로 설명, outbox 확인으로
 - 개발 중 메인테이너의 요청:
-	- [[05-screen-layout|화면 배치]]의 텍스트 그림 → "텍스트 그림을 이래서 나는 싫어합니다. 좋은 방법 없을까요?" → Mermaid로 바꾸고 CLAUDE.md에 텍스트 그림 금지 규칙. 이어서 "Mermaid는 화면배치를 더 알아보기 힘드네요" → 실제 MVP 화면에 번호 딱지를 얹은 주석 단 스크린숏으로
+	- [[10-screen-layout|화면 배치]]의 텍스트 그림 → "텍스트 그림을 이래서 나는 싫어합니다. 좋은 방법 없을까요?" → Mermaid로 바꾸고 CLAUDE.md에 텍스트 그림 금지 규칙. 이어서 "Mermaid는 화면배치를 더 알아보기 힘드네요" → 실제 MVP 화면에 번호 딱지를 얹은 주석 단 스크린숏으로
 	- "src/README.md 의 용어들을 고쳐주세요. '뿌리' 같은거 안 쓰기로 했잖아요." → 고침(화면 문자열의 "고치기"도)
 	- "ADR은 과정입니다. 문서들에 최종 결과가 있어야합니다." → src/README에 폴더 구성을 결과로 직접 적음
 	- "mvp 코딩 끝나면 REAME의 'AriadneNSD 프로토타입'을 MVP로 바꿔주세요." → README 버튼을 MVP(`/app/`)로
@@ -90,7 +90,7 @@ outbox에서 옮긴 항목의 원문:
 
 - 메인테이너: "@src/README.md 의 #코드 를 다시 써주세요. 폴더 얘기하다 코딩가이드 얘기하고 다시 폴더 얘기를 하네요." → 소개 → 폴더 구성 → 정한 과정 순서로
 - 메인테이너: ""빌드 크기 예산 검사"가 무엇인가요? 용어가 생소합니다." → 설명하고, 메인테이너가 고른 "번들 사이즈 체크(bundle size budget)"로 문서 · CI를 바꿈. [[bundle-size-budget]]
-- 메인테이너: "웹의 화면배치는 ux디자인 쪽에 설명하는게 맞나요? web 설계 문서에 두는게 맞나요?" → UX 설계의 새 문서 [[05-screen-layout]]로 옮기고, [[06-web#7. 웹에서의 화면]]에는 웹에서만의 것만 남김
+- 메인테이너: "웹의 화면배치는 ux디자인 쪽에 설명하는게 맞나요? web 설계 문서에 두는게 맞나요?" → UX 설계의 새 문서 [[10-screen-layout]]로 옮기고, [[06-web#7. 웹에서의 화면]]에는 웹에서만의 것만 남김
 - 메인테이너: "ADR은 과정이고 현재 시점의 최종 결론이 문서에 포함되어야합니다. ADR에만 있는 결정을 찾아보세요." → ADR 34개 · DR 16개를 대조해 문서에 없던 결론 여섯을 적음(Drive 연동, dist는 CI가 빌드, IntelliJ 셸의 언어, 키 입력은 editor, 글꼴 값이 없는 파일, 데스크톱의 미결정, Obsidian 플러그인 id)
 - 메인테이너: "### 커맨드 팔레트 에 삽입된 그림이 blank입니다." → 처음부터 빈 그림(3 KB)이었음. MVP 실제 화면의 팔레트 그림으로 바꾸고 빈 파일을 지움
 - push 전 마지막 E2E에서 AT-11(드래그)이 가끔 실패함: 다시 그려지는 중에 글자 위치를 읽음. 나타날 때까지 기다리게 고쳐 다섯 번 연속 통과, 전체 33개 통과

@@ -45,7 +45,7 @@ type Content = {
 
 type Settings = {
   textKind: TextKind;    // 블록 텍스트의 언어: 구문 강조의 문법. 글꼴과 레이아웃은 바꾸지 않는다 → [[0042-text-kind-keeps-block-font|ADR-0042]]
-  theme: ThemeId;        // 그림의 색 묶음 → [[04-visual-design#8. 테마]]
+  theme: ThemeId;        // 그림의 색 묶음 → [[09-visual-design#8. 테마]]
   headStyle: 'shape' | 'title';  // 헤더 모양: 모자 · 아치 그대로, 또는 제목처럼 → [[01-requirements#^r-lay|R-LAY-10]]
   locale: Locale;        // 그림 문구의 언어: 그림에 적는 고정 문구("참" · "거짓" 등)의 언어 → [[0041-drawing-locale-in-document|ADR-0041]]
   textOutlines?: boolean; // 저장 파일의 텍스트를 번들 글꼴의 외곽선으로 기록한다. 없으면 끔 → [[01-requirements#^r-fmt|R-FMT-10]]

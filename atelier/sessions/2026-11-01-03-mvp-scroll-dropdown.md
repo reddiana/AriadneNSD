@@ -19,7 +19,7 @@ date: 2026-11-01
 ## 고친 것
 
 - **스크롤바:** 화면 틀의 캔버스 자리(`editor-app.tsx`)와 편집기의 캔버스(`canvas-view.ts`)가 같은 클래스 `ans-canvas`를 썼다. 틀 쪽 규칙 `overflow: hidden`이 캔버스에도 먹어 `overflow: auto`를 덮었다. 틀 쪽을 `ans-canvas-slot`으로 바꿈
-- **툴바 드롭다운:** `.ans-toolbar`의 `overflow-x: auto`는 CSS 규칙상 세로도 `auto`로 만든다. 그래서 아래로 펼친 드롭다운이 툴바 안에 갇히고 툴바 오른쪽에 세로 스크롤 표시가 생겼다. 가로 스크롤을 없애고 줄바꿈(`flex-wrap: wrap`)으로. 좁은 화면에서 두 줄로 접는 설계와 같다 → [[05-screen-layout]]의 ③에 한 줄 더함
+- **툴바 드롭다운:** `.ans-toolbar`의 `overflow-x: auto`는 CSS 규칙상 세로도 `auto`로 만든다. 그래서 아래로 펼친 드롭다운이 툴바 안에 갇히고 툴바 오른쪽에 세로 스크롤 표시가 생겼다. 가로 스크롤을 없애고 줄바꿈(`flex-wrap: wrap`)으로. 좁은 화면에서 두 줄로 접는 설계와 같다 → [[10-screen-layout]]의 ③에 한 줄 더함
 - 기존 E2E가 못 잡은 까닭: Playwright는 가려진 메뉴 항목도 스크롤해 들어가 누른다. 새 E2E 둘: 드롭다운 항목의 가운데에 보이는 요소가 그 항목인가(`elementFromPoint`), 큰 예제(Raft)를 열면 캔버스가 스크롤되는가. 고치기 전 코드에서 둘 다 실패하는 것을 확인함
 - `pnpm check` · E2E 39개 통과
 

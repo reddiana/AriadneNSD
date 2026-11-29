@@ -35,7 +35,7 @@ updated: 2026-11-03
 ## 1. 문서의 짜임새 (Q18)
 
 > [!success] 닫음 (2026-11-03 세션 06)
-> 다시 짤 필요가 없어졌습니다. 그 사이 조작 규칙과 키 표는 [[02-interaction-rules]] · [[03-keymap]](`docs/02-ux-design`)으로 옮겨 갔고, [[01-requirements]]는 절마다 ID가 붙은 요구사항 표가 되었습니다(→ [[dr-0016-requirement-ids|DR-0016]]). 아래는 물을 때의 기록입니다.
+> 다시 짤 필요가 없어졌습니다. 그 사이 조작 규칙과 키 표는 [[02-interaction-rules]] · [[08-keymap]](`docs/02-ux-design`)으로 옮겨 갔고, [[01-requirements]]는 절마다 ID가 붙은 요구사항 표가 되었습니다(→ [[dr-0016-requirement-ids|DR-0016]]). 아래는 물을 때의 기록입니다.
 
 지금 [[01-requirements]]는 결정이 날 때마다 그 자리에 문장을 덧붙여 왔습니다. 그래서 규칙을 찾기 어렵고, 시험을 쓰려면 여러 곳을 맞춰 읽어야 합니다.
 

@@ -86,7 +86,7 @@ AriadneNSD를 어떻게 테스트하는지 정합니다: 테스트 아키텍처(
 | `core` · 레이아웃 | 단위, 속성 기반 | Node | [[02-layout]]의 규칙: 블록은 맞붙고 겹치지 않는다, 부모가 자식을 담는다, 같은 입력이면 같은 좌표, 분기 폭과 짧은 분기의 분배 |
 | `core` · 렌더링 결과와 파일 | 골든 파일, 퍼징 | Node | 저장되는 SVG를 바이트로 비교(QA-03 · 04 · 05, 3장). 깨진 파일을 열어도 죽지 않는다(QA-02) |
 | `core` · 속도 | 벤치마크 | Node (Vitest bench) | 블록 500개 문서에서 명령 → 레이아웃 → SVG 문자열(QA-07의 `core` 영역, 목표의 절반 50ms) |
-| `editor` | 명령 테스트, 화면 테스트 | Node + 테스트 더블 DOM(happy-dom), React 컴포넌트는 `@testing-library/react` | 키 입력 → 명령 → 문서. 키 표([[03-keymap]])의 두 키 조합, 선택과 이동, 텍스트 편집의 실행 취소 단위 |
+| `editor` | 명령 테스트, 화면 테스트 | Node + 테스트 더블 DOM(happy-dom), React 컴포넌트는 `@testing-library/react` | 키 입력 → 명령 → 문서. 키 표([[08-keymap]])의 두 키 조합, 선택과 이동, 텍스트 편집의 실행 취소 단위 |
 | `editor` · 순수 함수 | 단위, 속성 기반 | Node | 이동 · 자동 확장 · 히트 테스트 · 드롭 위치 계산. DOM 없이 `Doc`과 `LayoutResult`만 받는다([[03-editor#2.2 이동]]) |
 | 셸 사이의 약속 | 계약 테스트 | Node | 테스트 더블 `DocumentStore` · `SettingsStore`로 `editor`가 셸 없이 실행된다(QA-10, QA-17). `WriteResult`의 `cancelled` · `denied` · `failed`, `canWriteInPlace = false`인 셸([[03-editor#6. 셸과의 연결]]) |
 | 웹 셸 | E2E, 시각 회귀 | 브라우저 (Playwright, Chromium) | 인수 테스트의 몇 흐름(4장). 키보드만으로(QA-15). 화면과 저장된 렌더링 결과가 같다(QA-06) |

@@ -15,7 +15,7 @@
   }
 }
 
-/* High contrast screen colors (R-NFR-07, 04-visual-design 3.4). */
+/* High contrast screen colors (R-NFR-07, 09-visual-design 3.4). */
 @media (prefers-contrast: more) {
   :root {
     --web-text: #000000;

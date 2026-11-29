@@ -24,7 +24,7 @@
     {
       "id": "C3",
       "when": ["src/packages/editor/src/input/keys.ts"],
-      "then": ["docs/02-ux-design/03-keymap.md", "src/apps/manual/generated/keys-*.html"],
+      "then": ["docs/02-ux-design/08-keymap.md", "src/apps/manual/generated/keys-*.html"],
       "why": "키가 단축키 문서에 있는지는 테스트가 검증하지만, 키가 가리키는 명령과 사용법의 키 표(manual-shots가 만들고 CI에서는 실행되지 않음)는 사람이 검증한다"
     },
     {

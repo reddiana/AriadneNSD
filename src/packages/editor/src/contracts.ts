@@ -246,7 +246,7 @@ export type ChromeState = {
 
 /**
  * A list the editor asks the user to choose from (addition to 03-editor 6). `j` `k` and the
- * arrow keys move, Enter or a digit chooses, Esc closes (03-keymap, UX K2).
+ * arrow keys move, Enter or a digit chooses, Esc closes (08-keymap, UX K2).
  */
 export type Picker = {
   readonly id: number;

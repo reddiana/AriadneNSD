@@ -122,7 +122,7 @@ sequenceDiagram
 
 ## 5. 테마 연동
 
-정한 것: 편집 화면(화면 색, 오버레이 레이어 포함)은 Obsidian의 밝기를 따르고, 그림(문서의 테마)은 따르지 않는다 → [[04-visual-design#8. 테마]], [[01-requirements#^r-fmt|R-FMT-08]]
+정한 것: 편집 화면(화면 색, 오버레이 레이어 포함)은 Obsidian의 밝기를 따르고, 그림(문서의 테마)은 따르지 않는다 → [[09-visual-design#8. 테마]], [[01-requirements#^r-fmt|R-FMT-08]]
 
 > [!info] 미완성: Obsidian의 밝기 변경 이벤트를 받아 화면 색을 바꾸는 방법 ([[01-requirements#^r-obs-3|R-OBS-10]])
 

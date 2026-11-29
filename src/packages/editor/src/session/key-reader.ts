@@ -206,7 +206,7 @@ export class KeyReader {
   }
 }
 
-/** The title of a key hint group: the first key of a sequence (03-keymap). */
+/** The title of a key hint group: the first key of a sequence (08-keymap). */
 export function keyHintTitle(first: string): EditorMessage | null {
   switch (first) {
     case 'a':

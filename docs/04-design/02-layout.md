@@ -8,13 +8,13 @@ updated: 2026-11-27
 
 # 레이아웃 · 렌더링
 
-문서 모델에서 각 블록의 위치와 크기(bounding box)를 계산하고, 그 결과를 SVG로 렌더링하는 방법을 정의합니다. 모습의 값(색, 선 굵기, 글자 크기, 여백과 치수)은 디자인 토큰으로 [[04-visual-design]]에만 있고, 이 문서는 그 토큰을 쓰는 방법을 정합니다.
+문서 모델에서 각 블록의 위치와 크기(bounding box)를 계산하고, 그 결과를 SVG로 렌더링하는 방법을 정의합니다. 모습의 값(색, 선 굵기, 글자 크기, 여백과 치수)은 디자인 토큰으로 [[09-visual-design]]에만 있고, 이 문서는 그 토큰을 쓰는 방법을 정합니다.
 
 코드: `src/packages/core`, 글꼴은 `src/packages/fonts` (→ [[0036-code-layout|ADR-0036]])
 
 ## 관련 요구사항
 
-- [[01-requirements#3.3 레이아웃 · 렌더링]] ([[01-requirements#^r-lay|R-LAY-01]] 여러 줄 텍스트, [[01-requirements#^r-lay|R-LAY-05]] → [[04-visual-design]]), 구문 강조 [[01-requirements#^r-lay|R-LAY-06]] · [[01-requirements#^r-lay|R-LAY-07]] → 3.1
+- [[01-requirements#3.3 레이아웃 · 렌더링]] ([[01-requirements#^r-lay|R-LAY-01]] 여러 줄 텍스트, [[01-requirements#^r-lay|R-LAY-05]] → [[09-visual-design]]), 구문 강조 [[01-requirements#^r-lay|R-LAY-06]] · [[01-requirements#^r-lay|R-LAY-07]] → 3.1
 - 내보내기: [[01-requirements#^r-exp|R-EXP-01]] (`P0`), [[01-requirements#^r-exp|R-EXP-03]], [[01-requirements#^r-exp|R-EXP-02]]
 - [[01-requirements#^r-fmt|R-FMT-07]], [[01-requirements#^r-fmt|R-FMT-10]], [[01-requirements#^r-fmt|R-FMT-03]]
 - [[01-requirements#^r-nfr|R-NFR-03]], [[01-requirements#^r-nfr|R-NFR-02]]
@@ -70,7 +70,7 @@ flowchart LR
 
 관련 요구사항: [[01-requirements#^r-lay|R-LAY-01]], [[01-requirements#^r-lay|R-LAY-02]], [[01-requirements#^r-edit|R-EDIT-18]]
 
-이 장의 값은 모두 [[04-visual-design#5. 기하와 해부도]]의 토큰입니다.
+이 장의 값은 모두 [[09-visual-design#5. 기하와 해부도]]의 토큰입니다.
 
 ### 1.1 두 단계
 
@@ -165,7 +165,7 @@ AriadneNSD로 그린 NS 차트입니다. 흐름만 보이려고 접기 영역 ·
 - **반복:** 본문은 `size.loop-strip`만큼 오른쪽에 놓입니다. While과 For는 조건 칸이 위, Do-While은 조건 칸이 아래입니다. For는 While과 크기 계산도 렌더링도 같습니다([[ux-decisions#FB1. For 블록의 모양|FB1]]).
 - **If · Case의 분기 폭:** 배치에서 받은 폭이 분기들의 최소 폭의 합보다 크면, 남는 폭을 **최소 폭에 비례해** 분배합니다. 마지막 분기가 나머지를 받습니다.
 - **If의 조건 칸:** 높이는 조건 텍스트 + 2·`space.pad-y` + `size.if-label`(분기 라벨 줄)이고, 최소 폭은 `tw` + 2·`space.pad-x` + `size.if-head-extra`입니다. 참 · 거짓 분기마다 최소 폭은 Case처럼 max(그 분기 시퀀스의 폭, 분기 라벨의 폭 + `size.label-room`)입니다. 라벨이 긴 분기도 라벨이 칸 안에 들어갑니다. 빗금의 꼭짓점은 참 분기와 거짓 분기의 경계 위에 있습니다. 조건 텍스트는 꼭짓점 위 가운데에 두되 블록 밖으로 나가지 않게 밉니다.
-- **조건 텍스트와 빗금:** 조건 칸을 텍스트에 맞춰 넓히거나 높이지 않습니다. 조건이 길면 빗금이 텍스트에 닿을 수 있고, 렌더링하는 단계에서 텍스트 뒤에 조건 칸 배경색의 테두리(`size.text-halo`)를 깔아 가립니다. 레이아웃의 계산에는 영향이 없습니다 → [[ux-decisions#BH1. If · Case 머리의 폭과 높이|BH1]], [[04-visual-design#5. 기하와 해부도|배치 규칙]]
+- **조건 텍스트와 빗금:** 조건 칸을 텍스트에 맞춰 넓히거나 높이지 않습니다. 조건이 길면 빗금이 텍스트에 닿을 수 있고, 렌더링하는 단계에서 텍스트 뒤에 조건 칸 배경색의 테두리(`size.text-halo`)를 깔아 가립니다. 레이아웃의 계산에는 영향이 없습니다 → [[ux-decisions#BH1. If · Case 머리의 폭과 높이|BH1]], [[09-visual-design#5. 기하와 해부도|배치 규칙]]
 - **Case의 조건 칸:** 높이는 조건 텍스트 + 2·`space.pad-y` + `size.case-label`이고, 최소 폭은 `tw` + 2·`space.pad-x` + `size.case-head-extra`입니다. 긴 빗금은 왼쪽 위에서 default 분기의 왼쪽 아래로, 짧은 빗금은 오른쪽 위에서 같은 점으로 갑니다. 분기 사이의 세로선은 긴 빗금에서 내려옵니다. 분기마다 최소 폭은 max(그 분기 시퀀스의 폭, 분기 라벨의 폭 + `size.label-room`)입니다.
 - **분기 라벨:** If는 "참"을 왼쪽 아래 구석에, "거짓"을 오른쪽 아래 구석에 둡니다. Case는 분기 라벨을 칸의 왼쪽에, default의 라벨만 오른쪽에 붙입니다([[ux-decisions#Q25. Case의 default 이름의 자리|Q25]]). 구석과의 거리는 `size.label-inset`(default도 같음)입니다. 사용자가 라벨을 입력하지 않은 분기는 렌더링 결과의 고정 문구로 표시합니다: If는 "참" · "거짓"(영어 `true` · `false`), Case의 default는 한국어 · 영어 모두 `default`입니다. 독일어(`de`)는 If가 `ja` · `nein`, default가 `sonst`입니다 → [[ux-decisions#DL1. 독일어의 그림 문구|DL1]]
 - **이름 없는 호출 블록**(호출하는 Method의 이름이 비어 있음)은 이름 위치에 고정 문구 "(이름 없음)"(영어 `(no name)`)을 표시합니다.
@@ -247,7 +247,7 @@ AriadneNSD로 그린 NS 차트입니다. 흐름만 보이려고 접기 영역 ·
 D2Coding 1.4.0(unitsPerEm 1000)의 문자 폭은 **두 가지뿐**입니다: 반각 500(라틴 등, 13px에서 6.5px)과 전각 1000(한글 등, 13px에서 13px). 포함하는 문자 12,848자 가운데 1,283자가 반각, 11,565자가 전각입니다.
 
 - **포함하는 문자**는 아래 유니코드 블록 18개 안에서 D2Coding에 글리프가 있는 것입니다(한자는 포함하지 않음 → [[0034-default-block-font|ADR-0034]]): ASCII(U+0020–007E), Latin-1(U+00A0–00FF), 라틴 확장 A · B(U+0100–024F), 그리스(U+0370–03FF), 키릴(U+0400–04FF), 일반 구두점(U+2000–206F), 통화 기호(U+20A0–20CF), 화살표(U+2190–21FF), 수학 연산자(U+2200–22FF), 상자 그리기(U+2500–257F), 도형(U+25A0–25FF), CJK 기호와 구두점(U+3000–303F), 히라가나(U+3040–309F), 가타카나(U+30A0–30FF), 한글 호환 자모(U+3130–318F), 한글 음절(U+AC00–D7A3), 반각 · 전각 형태(U+FF00–FFEF).
-- 번들한 글꼴과 폭 테이블은 D2Coding 릴리스 파일(sha256으로 확인)에서 스크립트가 만들어 저장소에 넣어 둡니다(`src/packages/fonts/scripts/build-fonts.py`). 글꼴 파일 안의 이름은 `AriadneNSD Mono`입니다(D2Coding은 OFL의 예약 글꼴 이름 → [[04-visual-design#4.3 글꼴]]).
+- 번들한 글꼴과 폭 테이블은 D2Coding 릴리스 파일(sha256으로 확인)에서 스크립트가 만들어 저장소에 넣어 둡니다(`src/packages/fonts/scripts/build-fonts.py`). 글꼴 파일 안의 이름은 `AriadneNSD Mono`입니다(D2Coding은 OFL의 예약 글꼴 이름 → [[09-visual-design#4.3 글꼴]]).
 
 - 테이블은 "같은 폭이 이어지는 코드 포인트 구간"의 목록으로 기록합니다: 기본 폭(전각 1000)과, 기본 폭이 아닌 구간들 `[시작, 끝, 폭]`. 구간은 50개이고 JSON으로 약 0.8 KB라 `core`에 그대로 포함합니다.
 - **굵게(D2Coding Bold)의 폭은 보통과 모든 문자에서 같습니다.** 굵은 텍스트도 같은 테이블로 계산합니다.
@@ -275,7 +275,7 @@ D2Coding 1.4.0(unitsPerEm 1000)의 문자 폭은 **두 가지뿐**입니다: 반
 
 MVP 코드(2026-11-01)에서 정한 그림 부분의 형식입니다.
 
-- **SVG 요소와 클래스:** 그림 요소는 `<g class="ans-render">` 하나이고, 전체를 반 픽셀 옮기며(`translate(.5 .5)` → [[04-visual-design#9.1 픽셀에 맞추기]]), `font-family`(번들 글꼴 다음에 폴백 목록)와 `font-kerning:none`을 그 요소에 지정합니다. 안에는 `<rect>`(칸) · `<path>`(선, 빗금) · `<circle>`(`∅`) · `<text>`(굵은 부분과 구문 강조의 색은 `<tspan>` → 3.1)만 두고, 색은 클래스가 아니라 `fill` · `stroke` 값으로 지정합니다(`src/packages/core/src/render/to-svg.ts`) → [[01-file-format#4. 그림 부분]]
+- **SVG 요소와 클래스:** 그림 요소는 `<g class="ans-render">` 하나이고, 전체를 반 픽셀 옮기며(`translate(.5 .5)` → [[09-visual-design#9.1 픽셀에 맞추기]]), `font-family`(번들 글꼴 다음에 폴백 목록)와 `font-kerning:none`을 그 요소에 지정합니다. 안에는 `<rect>`(칸) · `<path>`(선, 빗금) · `<circle>`(`∅`) · `<text>`(굵은 부분과 구문 강조의 색은 `<tspan>` → 3.1)만 두고, 색은 클래스가 아니라 `fill` · `stroke` 값으로 지정합니다(`src/packages/core/src/render/to-svg.ts`) → [[01-file-format#4. 그림 부분]]
 - **요소별 출력:** 숫자는 좌표 규칙대로 기록합니다. 값이 없는 속성은 쓰지 않습니다.
 
 | 요소 | 속성 |
@@ -287,7 +287,7 @@ MVP 코드(2026-11-01)에서 정한 그림 부분의 형식입니다.
 | 텍스트 `<text>` | `x` `y` `font-size` `fill`, `xml:space="preserve"`(빈칸을 그대로). `text-anchor`는 시작 정렬이면 생략. 테두리(`halo`)가 있으면 `stroke`, 테두리 두께의 2배인 `stroke-width`, `stroke-linejoin="round"`, `paint-order="stroke"` |
 | 텍스트 런 `<tspan>` | 기본과 다른 것만: `font-weight`, `fill`, `font-style="italic"`. 다른 것이 없으면 `<tspan>`을 쓰지 않음 |
 
-- **디자인 토큰 맵:** `buildScene()`이 테마(토큰 이름 → 색 값, `src/packages/core/src/render/theme.ts`)를 받아 문서 레이어를 렌더링합니다. 테마는 넷(`themes`: `default` · `dark` · `high-contrast` · `print`)이고, 저마다 종이의 종류(`kind`: `light` · `dark`)를 가집니다. `themeFor(id)`는 지원하지 않는 이름에 기본 테마를 반환합니다. 오버레이 레이어는 `editor`가 테마의 종류에 맞는 편집 색으로 따로 렌더링합니다(`src/packages/editor/src/dom/overlay.ts`, [[0044-document-themes|ADR-0044]]) → [[04-visual-design#2. 레이어와 출력]], [[04-visual-design#9. 렌더링 규칙|9. 렌더링 규칙]](픽셀 스냅)
+- **디자인 토큰 맵:** `buildScene()`이 테마(토큰 이름 → 색 값, `src/packages/core/src/render/theme.ts`)를 받아 문서 레이어를 렌더링합니다. 테마는 넷(`themes`: `default` · `dark` · `high-contrast` · `print`)이고, 저마다 종이의 종류(`kind`: `light` · `dark`)를 가집니다. `themeFor(id)`는 지원하지 않는 이름에 기본 테마를 반환합니다. 오버레이 레이어는 `editor`가 테마의 종류에 맞는 편집 색으로 따로 렌더링합니다(`src/packages/editor/src/dom/overlay.ts`, [[0044-document-themes|ADR-0044]]) → [[09-visual-design#2. 레이어와 출력]], [[09-visual-design#9. 렌더링 규칙|9. 렌더링 규칙]](픽셀 스냅)
 - **고정 문구의 로캘:** `layout()`이 문서 설정의 그림 문구의 언어(`settings.locale`)를 읽어, 렌더링 결과에 표시하는 고정 문구("참" · "거짓" 등)를 `core`의 메시지 카탈로그(`src/packages/core/src/i18n/messages.ts`)에서 고릅니다. 화면 언어는 받지 않습니다. 그래서 같은 문서는 화면 언어와 상관없이 같은 렌더링 결과가 됩니다 → [[01-requirements#^r-nfr|R-NFR-04]], [[0041-drawing-locale-in-document|ADR-0041]]
 
 - **텍스트를 외곽선으로**([[01-requirements#^r-fmt|R-FMT-10]], 문서 설정 `textOutlines`): `toSvg`가 텍스트 요소를 번들 글꼴의 글리프 외곽선으로 직렬화합니다(`src/packages/core/src/render/outline-text.ts`). 글리프는 advance 폭대로 나란히 놓습니다(커닝 · 셰이핑 없음, 2.1과 같은 폭). 한 요소는 글자색마다 보통 글자 하나, 굵은 글자 하나의 `<path>`가 되고(`Q` 곡선, 좌표는 소수 둘째 자리), 테두리(`halo`, UX BH1)는 그 아래에 같은 모양을 보통 글자와 굵은 글자로 나눠 획으로 먼저 렌더링합니다. 굵은 글자는 같은 모양에 글자색 획을 더합니다(브라우저의 합성 굵게와 같은 두께: 크기의 1/24(9px 이하) ~ 1/32(36px 이상)). 기울임 런의 글리프는 외곽선의 각 점을 기준선에서의 높이의 1/4만큼 오른쪽으로 옮겨 기울입니다(약 14도, 브라우저의 합성 기울임과 같은 값). advance 폭은 그대로라 레이아웃은 바뀌지 않습니다([[ux-decisions#SL1. 외곽선과 PDF도 기울여 그린다|SL1]]). 번들 글꼴에 없는 문자가 든 요소는 텍스트로 남고, 서브셋 글꼴에는 그런 요소의 문자만 넣습니다. 글리프 외곽선은 `fonts`의 `readGlyphOutlines`가 번들 TTF의 `glyf` · `cmap` · `hmtx`에서 읽습니다 → [[01-file-format#4.3 텍스트 외곽선]]
@@ -300,7 +300,7 @@ MVP 코드(2026-11-01)에서 정한 그림 부분의 형식입니다.
 - **어디서:** `buildScene()`이 `settings.textKind`를 받아 칠합니다(`src/packages/core/src/render/build-scene.ts`). 레이아웃은 언어를 읽지 않습니다. 언어와 상관없이 글꼴과 굵기가 같아 폭이 같으므로, 언어를 바꾸면 색만 바뀝니다 → [[0042-text-kind-keeps-block-font|ADR-0042]]
 - **무엇을:** 처리 블록의 텍스트와 반복 · If · Case의 조건 칸입니다. 헤더의 이름, 분기 라벨, 호출 블록은 칠하지 않습니다 → [[ux-decisions#SY1. 칠하는 텍스트|SY1]]
 - **렉서:** 언어마다 하나이고(`src/packages/core/src/text/syntax.ts` → [[0032-token-highlighting|ADR-0032]]), 텍스트를 키워드 · 문자열 · 숫자 · 주석 · 그 밖으로 구분합니다. 블록 하나의 텍스트 전체를 한 번에 가른 뒤 줄로 나누므로, 블록 주석은 여러 줄에 걸쳐 칠해집니다. 블록 사이로는 이어지지 않습니다.
-- **SVG:** 색이 있는 토큰은 `<text>` 안의 `<tspan fill="…">`입니다. 그 밖의 토큰은 `<text>`의 `fill`(`text.primary`)을 따릅니다. 색은 테마의 `syntax.keyword`(키워드) · `syntax.comment`(주석) · `syntax.literal`(문자열과 숫자) 토큰입니다 → [[04-visual-design#3.3 밝은 기본 테마]]
+- **SVG:** 색이 있는 토큰은 `<text>` 안의 `<tspan fill="…">`입니다. 그 밖의 토큰은 `<text>`의 `fill`(`text.primary`)을 따릅니다. 색은 테마의 `syntax.keyword`(키워드) · `syntax.comment`(주석) · `syntax.literal`(문자열과 숫자) 토큰입니다 → [[09-visual-design#3.3 밝은 기본 테마]]
 
 언어마다의 규칙입니다. 블록의 텍스트는 문법상 완전하지 않은 조각이라 렉서는 실패하지 않습니다.
 
@@ -351,7 +351,7 @@ MVP 코드(2026-11-01)에서 정한 그림 부분의 형식입니다.
 
 PDF와 인쇄([[01-requirements#^r-exp|R-EXP-03]])는 같은 페이지 나누기를 씁니다(`src/packages/core/src/export/paginate.ts`). 정한 과정 → [[ux-decisions#PD2. 종이와 방향은 묻지 않는다|PD2]], [[ux-decisions#PD3. 줄이지 않고 블록 사이에서 자른다|PD3]]
 
-- **크기:** 렌더링 결과를 줄이지 않습니다. 1px = 0.75pt(CSS 기준 픽셀, 96dpi)라서 가장 가는 선 0.75pt, 가장 작은 텍스트 9pt가 지켜집니다 → [[04-visual-design#9.2 배율과 출력]]
+- **크기:** 렌더링 결과를 줄이지 않습니다. 1px = 0.75pt(CSS 기준 픽셀, 96dpi)라서 가장 가는 선 0.75pt, 가장 작은 텍스트 9pt가 지켜집니다 → [[09-visual-design#9.2 배율과 출력]]
 - **종이와 여백:** A4(595.28 × 841.89pt) 또는 Letter(612 × 792pt). 여백은 네 쪽 모두 36pt(12.7mm)이고, 그 안이 그림의 자리입니다(A4 세로: 698 × 1026px).
 - **방향:** 세로와 가로로 각각 나눠 보고 페이지가 적은 쪽을 씁니다. 같으면 세로입니다. 한 문서의 페이지는 모두 같은 방향입니다.
 - **자르는 곳:** 자르면 안 되는 상자는 텍스트가 든 칸입니다: 처리 · 호출 블록, 제어 블록의 헤더(If · Case의 갈래 이름 줄 포함), 다이어그램의 헤더, Case의 빈 default 칸. 제어 블록의 옆 벽은 잘려도 됩니다. 한 페이지가 들일 수 있는 데까지에서 **어느 칸도 가로지르지 않는 가장 먼 칸의 경계**에서 자릅니다. 그런 경계가 페이지의 4분의 1보다 앞에만 있으면(칸 하나가 페이지보다 큼) 페이지 끝에서 그대로 자릅니다.

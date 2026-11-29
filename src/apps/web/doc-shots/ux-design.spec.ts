@@ -272,7 +272,7 @@ test('the four themes', async ({ page }) => {
 });
 
 // ---------------------------------------------------------------------------------------------
-// The screen layout (05-screen-layout): the app with each part outlined and numbered
+// The screen layout (10-screen-layout): the app with each part outlined and numbered
 
 type Callout = {
   readonly n: number;

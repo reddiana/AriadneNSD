@@ -66,7 +66,7 @@ const areas = [
   {
     name: '키 · 마우스 · 선택',
     about:
-      '키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[03-keymap]], [[02-interaction-rules]]',
+      '키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]',
     paths: [
       'packages/editor/src/input/',
       'packages/editor/src/navigation/',
@@ -82,7 +82,7 @@ const areas = [
   {
     name: '메뉴 · 화면 · 시작',
     about:
-      '메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[05-screen-layout]], [[06-web]]',
+      '메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]',
     paths: [
       'packages/editor/src/ui/',
       'packages/editor/src/i18n/',

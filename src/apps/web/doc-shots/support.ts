@@ -218,7 +218,7 @@ export function grow(box: Box, pad: number): Box {
 }
 
 /**
- * The paper (`.ans-document`) has a 24px margin around the drawing (04-visual-design 5). Diagram
+ * The paper (`.ans-document`) has a 24px margin around the drawing (09-visual-design 5). Diagram
  * pictures keep 12px of it: white all round, the same in every picture.
  */
 export const paperTrim = 12;

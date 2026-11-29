@@ -1,6 +1,6 @@
 // Facts of the editor written both in the code and in a document, compared value by value
-// (coding guide 13): every key of the key table is in the keymap document (03-keymap), and the
-// screen colors and the edit layer colors are the tables of 04-visual-design 3.4, in the UI's
+// (coding guide 13): every key of the key table is in the keymap document (08-keymap), and the
+// screen colors and the edit layer colors are the tables of 09-visual-design 3.4, in the UI's
 // style sheet, in the overlay and in the web page around the editor.
 import { readFileSync } from 'node:fs';
 
@@ -48,7 +48,7 @@ function tables(text: string, header: string): string[][][] {
 }
 
 describe('the keymap document', () => {
-  const keymap = read('docs/02-ux-design/03-keymap.md');
+  const keymap = read('docs/02-ux-design/08-keymap.md');
   const named: Readonly<Record<string, string>> = {
     ArrowLeft: '←',
     ArrowRight: '→',
@@ -122,7 +122,7 @@ describe('the keymap document', () => {
 });
 
 describe('the screen and edit layer colors', () => {
-  const design = read('docs/02-ux-design/04-visual-design.md');
+  const design = read('docs/02-ux-design/09-visual-design.md');
   const screenTables = tables(design, '| 토큰 | 밝은 화면 | 어두운 화면 | 역할 |');
   const [paperTable] = tables(design, '| 토큰 | 밝은 종이 | 어두운 종이 | 역할 |');
   const normalize = (value: string): string => value.replace(/\s+/g, '').toLowerCase();

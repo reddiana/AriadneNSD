@@ -26,7 +26,7 @@ export const perfCommandIds = [
 /** One of the measured commands. */
 export type PerfCommandId = (typeof perfCommandIds)[number];
 
-/** The keys of each measured command, as the key table writes them (03-keymap). */
+/** The keys of each measured command, as the key table writes them (08-keymap). */
 export const perfCommandKeys: Readonly<Record<PerfCommandId, string>> = {
   insert: 'o',
   delete: 'x',

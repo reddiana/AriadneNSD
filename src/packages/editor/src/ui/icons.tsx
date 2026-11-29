@@ -6,7 +6,7 @@ import type { ReactElement } from 'react';
 
 import type { ToolbarBlockKind } from './engine-api';
 
-// The default light theme's colours (04-visual-design 3.3): the icon shows the block as drawn.
+// The default light theme's colours (09-visual-design 3.3): the icon shows the block as drawn.
 const fill = {
   process: '#edf0f5', // block.process
   branch: '#f6ebdc', // block.branch
