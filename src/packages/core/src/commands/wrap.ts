@@ -1,9 +1,9 @@
-import type { IdGenerator } from '../model/id';
-import type { Block, Content, Id, Seq } from '../model/types';
+import { createBlock, isControlKind } from '../model/block-kinds';
+import type { Content, Id, Seq } from '../model/types';
 import { done, fail, failWith, idsFor, isReason, resolveTarget } from './common';
-import { emptySeq, fillEmpty, replaceRange, sliceSeq } from './seq-edit';
+import { fillEmpty, replaceRange, sliceSeq } from './seq-edit';
 import { childSeqs, indexContent, isControlBlock, isEmptySeq, updateSeq } from './tree';
-import type { NewBlockKind, Result, Target, WithIds, WrapKind } from './types';
+import type { NewBlockKind, Result, Target, WithIds } from './types';
 import { inlineCall } from './inline';
 
 /** Arguments of `wrap`. */
@@ -21,7 +21,8 @@ export type WrapArgs = WithIds & {
  * A process or exit block cannot wrap anything. Touched: the new block.
  */
 export function wrap(content: Content, args: WrapArgs): Result {
-  if (args.kind === 'process' || args.kind === 'exit') {
+  const kind = args.kind;
+  if (!isControlKind(kind)) {
     return fail('cannotWrapWithProcess');
   }
   const range = resolveTarget(indexContent(content), args.target);
@@ -30,52 +31,11 @@ export function wrap(content: Content, args: WrapArgs): Result {
   }
   const ids = idsFor(content, args);
   const inner = sliceSeq(range.seq, range.lo, range.hi, false);
-  const wrapper = makeWrapper(args.kind, inner, ids);
+  const wrapper = createBlock(kind, ids, inner);
   const next = updateSeq(content, range.owner, (seq) =>
     replaceRange(seq, range.lo, range.hi, { blocks: [wrapper], folds: [] }),
   );
   return done(next, [wrapper.id]);
-}
-
-function makeWrapper(kind: WrapKind, inner: Seq, ids: IdGenerator): Block {
-  const id = ids.next('block');
-  switch (kind) {
-    case 'if':
-      return {
-        id,
-        kind,
-        text: '',
-        yes: { id: ids.next('branch'), body: inner },
-        no: { id: ids.next('branch'), body: emptySeq(ids) },
-      };
-    case 'case':
-      return {
-        id,
-        kind,
-        text: '',
-        arms: [
-          { id: ids.next('branch'), label: '1', body: inner },
-          { id: ids.next('branch'), label: '2', body: emptySeq(ids) },
-        ],
-        otherwise: { id: ids.next('branch'), body: emptySeq(ids) },
-      };
-    case 'while':
-    case 'doWhile':
-    case 'for':
-      return { id, kind, text: '', body: inner };
-    case 'endless':
-      return { id, kind, body: inner };
-    case 'parallel':
-      return {
-        id,
-        kind,
-        text: '',
-        branches: [
-          { id: ids.next('branch'), body: inner },
-          { id: ids.next('branch'), body: emptySeq(ids) },
-        ],
-      };
-  }
 }
 
 /** Arguments of `unwrap`. */

@@ -4,6 +4,7 @@ import type { Block, Doc, Head, Locale, Seq } from '@ariadne-nsd/core';
 import {
   assembleSvgFile,
   checkInvariants,
+  childSeqs,
   createDoc,
   locales,
   openSvgFile,
@@ -192,34 +193,8 @@ const expected: ReadonlyArray<{
 function* seqBlocks(seq: Seq): Generator<Block> {
   for (const block of seq.blocks) {
     yield block;
-    switch (block.kind) {
-      case 'process':
-      case 'exit':
-      case 'call':
-        break;
-      case 'parallel':
-        for (const branch of block.branches) {
-          yield* seqBlocks(branch.body);
-        }
-        break;
-      case 'if':
-        yield* seqBlocks(block.yes.body);
-        yield* seqBlocks(block.no.body);
-        break;
-      case 'case':
-        for (const arm of block.arms) {
-          yield* seqBlocks(arm.body);
-        }
-        if (block.otherwise !== null) {
-          yield* seqBlocks(block.otherwise.body);
-        }
-        break;
-      case 'while':
-      case 'doWhile':
-      case 'for':
-      case 'endless':
-        yield* seqBlocks(block.body);
-        break;
+    for (const child of childSeqs(block)) {
+      yield* seqBlocks(child.seq);
     }
   }
 }
@@ -233,28 +208,7 @@ function allBlocks(doc: Doc): Block[] {
 function docShape(doc: Doc): string[] {
   const folds = (seq: Seq): string[] => [
     ...seq.folds.map((fold) => `${fold.id}:${fold.first}-${fold.last}`),
-    ...seq.blocks.flatMap((block) => {
-      switch (block.kind) {
-        case 'process':
-        case 'exit':
-        case 'call':
-          return [];
-        case 'parallel':
-          return block.branches.flatMap((branch) => folds(branch.body));
-        case 'if':
-          return [...folds(block.yes.body), ...folds(block.no.body)];
-        case 'case':
-          return [
-            ...block.arms.flatMap((arm) => folds(arm.body)),
-            ...(block.otherwise === null ? [] : folds(block.otherwise.body)),
-          ];
-        case 'while':
-        case 'doWhile':
-        case 'for':
-        case 'endless':
-          return folds(block.body);
-      }
-    }),
+    ...seq.blocks.flatMap((block) => childSeqs(block).flatMap((child) => folds(child.seq))),
   ];
   return doc.content.diagrams.flatMap((diagram) => [
     `${diagram.id}:${diagram.head?.kind ?? 'none'}`,

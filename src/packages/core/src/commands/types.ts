@@ -128,15 +128,9 @@ export type Place = {
   readonly inside?: Id | null;
 };
 
-/** The block kinds `insertBlock` can make. Call blocks are inserted with `insertCall`. */
-export type NewBlockKind =
-  'process' | 'if' | 'case' | 'while' | 'doWhile' | 'for' | 'endless' | 'exit' | 'parallel';
-
-/**
- * The control block kinds a selection can be wrapped in (R-EDIT-06). A process or exit block
- * holds nothing, so it wraps nothing (UX XB1).
- */
-export type WrapKind = Exclude<NewBlockKind, 'process' | 'exit'>;
+// The block kinds `insertBlock` can make and the kinds a selection can be wrapped in follow
+// from the table of block kinds (`model/block-kinds.ts`).
+export type { NewBlockKind, WrapKind } from '../model/block-kinds';
 
 /** Arguments shared by commands that make new ids. */
 export type WithIds = {

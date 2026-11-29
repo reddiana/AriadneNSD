@@ -1,17 +1,7 @@
+import { withChildSeqs } from '../model/block-kinds';
 import type { IdGenerator } from '../model/id';
 import { headName } from '../model/head';
-import type {
-  Arm,
-  Block,
-  Branch,
-  CallTarget,
-  Content,
-  Diagram,
-  FoldMark,
-  Head,
-  Id,
-  Seq,
-} from '../model/types';
+import type { Block, CallTarget, Content, Diagram, FoldMark, Head, Id, Seq } from '../model/types';
 import { done, fail, failWith, idsFor, isReason, resolveTarget } from './common';
 import { insertDiagramAt } from './diagram';
 import { deleteBlocks } from './delete';
@@ -210,44 +200,20 @@ function laminar(seq: Seq): ReadonlyArray<FoldMark> {
 
 function renewBlock(block: Block, ids: IdGenerator, methods: Methods): Block {
   const id = ids.next('block');
-  const branch = (old: Branch): Branch => ({
-    ...old,
-    id: ids.next('branch'),
-    body: renewSeq(old.body, ids, methods),
-  });
-  const arm = (old: Arm): Arm => ({
-    ...old,
-    id: ids.next('branch'),
-    body: renewSeq(old.body, ids, methods),
-  });
-  switch (block.kind) {
-    case 'process':
-    case 'exit':
-      return { ...block, id };
-    case 'if':
-      return { ...block, id, yes: branch(block.yes), no: branch(block.no) };
-    case 'parallel':
-      return { ...block, id, branches: block.branches.map(branch) };
-    case 'case':
-      return {
-        ...block,
-        id,
-        arms: block.arms.map(arm),
-        otherwise: block.otherwise === null ? null : branch(block.otherwise),
-      };
-    case 'while':
-    case 'doWhile':
-    case 'for':
-    case 'endless':
-      return { ...block, id, body: renewSeq(block.body, ids, methods) };
-    case 'call':
-      return {
-        ...block,
-        id,
-        target: keepTarget(block.target, methods),
-        siteFolds: block.siteFolds.map((fold) => ({ ...fold, id: ids.next('fold') })),
-      };
+  if (block.kind === 'call') {
+    return {
+      ...block,
+      id,
+      target: keepTarget(block.target, methods),
+      siteFolds: block.siteFolds.map((fold) => ({ ...fold, id: ids.next('fold') })),
+    };
   }
+  const renewed = withChildSeqs(block, (child) =>
+    child.branch === null
+      ? { seq: renewSeq(child.seq, ids, methods) }
+      : { id: ids.next('branch'), seq: renewSeq(child.seq, ids, methods) },
+  );
+  return { ...renewed, id };
 }
 
 /** A local target must name a Method of this document (invariant 6); otherwise it is named. */

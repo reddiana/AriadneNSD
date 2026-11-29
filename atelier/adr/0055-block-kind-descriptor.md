@@ -2,13 +2,16 @@
 title: "ADR-0055: 블록 종류의 사실은 core의 기술자 표 하나에 둔다"
 tags:
   - adr
-status: 승인
+status: 승인(위임)
 date: 2026-11-29
 supersedes:
 superseded-by:
 ---
 
 # ADR-0055: 블록 종류의 사실은 core의 기술자 표 하나에 둔다
+
+> [!NOTE] 이후 변경
+> - 2026-11-29: 이전의 core(2-1)와 `editor`의 구조 순회(2-2)를 구현했다. 표는 `core`의 `model/block-kinds`에 있고, 표와 기술자의 대조(T-2204 ~ T-2207)와 종류의 목록에서 생성하는 테스트(T-2200 ~ T-2203, T-0171)가 있다. 분기 삭제의 거절 사유 코드는 종류별 키로 바꾸기(2-4) 전이라 `lastArm` · `lastParallelBranches` 그대로이고, 표에서 파생한 종류를 키로 하는 `Record`로 고른다. `editor`의 사실 조회 · 키와 툴바의 표 · 문구 키 · 규칙 검사(2-3 ~ 2-5)는 남았다 → [[2026-11-29-05-stage2-impl-2-1-2]]
 
 ## 배경
 

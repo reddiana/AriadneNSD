@@ -1,6 +1,7 @@
 // The document the table tests run on, the selections of the tables' columns, and short ways to
 // say what a command did.
 import type { Block, Content, Diagram, Seq } from '@ariadne-nsd/core';
+import { childSeqs, hasText, isEmptyBlock } from '@ariadne-nsd/core';
 import { expect } from 'vitest';
 
 import { arm, branch, contentOf, empty, ifBlock, proc, testEngine } from '../engine-test-support';
@@ -129,32 +130,23 @@ export const rulesContent: Content = withIds({
 
 /** A block in words: its text for a process block, `∅` when empty, else kind and contents. */
 function blockOutline(block: Block): string {
-  const inner = (seqs: ReadonlyArray<Seq>): string => `[${seqs.map(seqOutline).join(' | ')}]`;
-  switch (block.kind) {
-    case 'process':
-      return block.text === '' ? '∅' : block.text;
-    case 'exit':
-      return `exit(${block.text})`;
-    case 'call':
-      return 'call';
-    case 'while':
-    case 'doWhile':
-    case 'for':
-      return `${block.kind}(${block.text})${inner([block.body])}`;
-    case 'endless':
-      return `endless${inner([block.body])}`;
-    case 'if':
-      return `if(${block.text})${inner([block.yes.body, block.no.body])}`;
-    case 'case': {
-      const all = [
-        ...block.arms.map((a) => `${a.label}: ${seqOutline(a.body)}`),
-        ...(block.otherwise === null ? [] : [`default: ${seqOutline(block.otherwise.body)}`]),
-      ];
-      return `case(${block.text})[${all.join(' | ')}]`;
-    }
-    case 'parallel':
-      return `parallel(${block.text})${inner(block.branches.map((b) => b.body))}`;
+  if (isEmptyBlock(block)) {
+    return '∅';
   }
+  if (block.kind === 'process') {
+    return block.text;
+  }
+  const head = hasText(block) ? `${block.kind}(${block.text})` : block.kind;
+  // A Case's branches are told apart by their labels.
+  const lines = childSeqs(block).map((child) => {
+    if (child.slot === 'otherwise') {
+      return `default: ${seqOutline(child.seq)}`;
+    }
+    return child.slot === 'arm'
+      ? `${child.branch?.label ?? ''}: ${seqOutline(child.seq)}`
+      : seqOutline(child.seq);
+  });
+  return lines.length === 0 ? head : `${head}[${lines.join(' | ')}]`;
 }
 
 /** A sequence in words; a fold region is `<name: its blocks>`. */

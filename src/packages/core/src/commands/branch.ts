@@ -1,9 +1,17 @@
+import {
+  branchRuleOf,
+  childSeqs,
+  emptySeq,
+  freshArmLabel,
+  hasBranchList,
+  withBranchList,
+} from '../model/block-kinds';
+import type { BranchingBlock, ListBranchingBlock } from '../model/block-kinds';
 import type { Arm, Branch, Case, Content, Id, If } from '../model/types';
-import { done, fail, freshArmLabel, idsFor } from './common';
-import { emptySeq } from './seq-edit';
+import { done, fail, idsFor } from './common';
 import { indexContent, replaceBlock } from './tree';
 import type { BlockEntry, BranchEntry } from './tree';
-import type { Result, Side, WithIds } from './types';
+import type { ReasonCode, Result, Side, WithIds } from './types';
 
 /** Arguments of `insertBranch`. */
 export type InsertBranchArgs = WithIds & {
@@ -27,34 +35,26 @@ export function insertBranch(content: Content, args: InsertBranchArgs): Result {
   }
   const { entry, owner } = found;
   const block = entry.block;
-  if (block.kind === 'if') {
+  if (!hasBranchList(block)) {
     return fail('askConvertIfToCase', block.id);
   }
   const ids = idsFor(content, args);
-  if (block.kind === 'parallel') {
-    const added: Branch = { id: ids.next('branch'), body: emptySeq(ids) };
-    const at = args.side === 'after' ? entry.armIndex + 1 : entry.armIndex;
-    const branches = [...block.branches.slice(0, at), added, ...block.branches.slice(at)];
-    return done(
-      replaceBlock(content, owner, () => ({ ...block, branches })),
-      [added.id],
-    );
-  }
-  const arm: Arm = {
-    id: ids.next('branch'),
-    label: freshArmLabel(block.arms),
-    body: emptySeq(ids),
-  };
-  const at =
-    entry.slot === 'otherwise'
-      ? block.arms.length
-      : args.side === 'after'
-        ? entry.armIndex + 1
-        : entry.armIndex;
-  const arms = [...block.arms.slice(0, at), arm, ...block.arms.slice(at)];
+  let made: Id = args.branch;
+  const next = withBranchList(block, (list, make) => {
+    // The default branch stays last, so "after the default" inserts right before it.
+    const at =
+      entry.slot === 'otherwise'
+        ? list.length
+        : args.side === 'after'
+          ? entry.armIndex + 1
+          : entry.armIndex;
+    const added = make(ids);
+    made = added.id;
+    return [...list.slice(0, at), added, ...list.slice(at)];
+  });
   return done(
-    replaceBlock(content, owner, () => ({ ...block, arms })),
-    [arm.id],
+    replaceBlock(content, owner, () => next),
+    [made],
   );
 }
 
@@ -77,29 +77,32 @@ export function deleteBranch(content: Content, args: DeleteBranchArgs): Result {
   }
   const { entry, owner } = found;
   const block = entry.block;
-  if (block.kind === 'if') {
+  if (!hasBranchList(block)) {
     return fail('ifBranchesFixed', args.branch);
-  }
-  if (block.kind === 'parallel') {
-    if (block.branches.length <= 2) {
-      return fail('lastParallelBranches', args.branch);
-    }
-    const branches = block.branches.filter((branch) => branch.id !== args.branch);
-    return done(
-      replaceBlock(content, owner, () => ({ ...block, branches })),
-      [block.id],
-    );
   }
   if (entry.slot === 'otherwise') {
     return fail('defaultBranchFixed', args.branch);
   }
-  if (block.arms.length <= 1) {
-    return fail('lastArm', args.branch);
+  if (branchList(block).length <= branchRuleOf(block).minimum) {
+    return fail(tooFewBranches[block.kind], args.branch);
   }
-  const arms = block.arms.filter((arm) => arm.id !== args.branch);
+  const next = withBranchList(block, (list) => list.filter((branch) => branch.id !== args.branch));
   return done(
-    replaceBlock(content, owner, () => ({ ...block, arms })),
+    replaceBlock(content, owner, () => next),
     [block.id],
+  );
+}
+
+/** Why a branch cannot be deleted when the kind's fewest branches are left. */
+const tooFewBranches = {
+  case: 'lastArm',
+  parallel: 'lastParallelBranches',
+} as const satisfies Record<ListBranchingBlock['kind'], ReasonCode>;
+
+/** The branches editing may insert, delete and move: all but a default branch. */
+export function branchList(block: BranchingBlock): ReadonlyArray<Branch | Arm> {
+  return childSeqs(block).flatMap((child) =>
+    child.branch === null || child.slot === 'otherwise' ? [] : [child.branch],
   );
 }
 

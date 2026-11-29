@@ -3,6 +3,7 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
+import { newBlockKinds } from '../model/block-kinds';
 import { createIdGenerator } from '../model/id';
 import { checkInvariants } from '../model/invariants';
 import type { Content } from '../model/types';
@@ -20,7 +21,8 @@ import { indexContent, updateSeq } from './tree';
 import type { Place, Result, Target } from './types';
 import { unwrap, wrap } from './wrap';
 
-const kinds = ['process', 'if', 'case', 'while', 'doWhile', 'for'] as const;
+// Every kind the table can make, so a kind added to it joins these tests by itself.
+const kinds = newBlockKinds;
 const sides = ['after', 'before'] as const;
 
 type Op = {
