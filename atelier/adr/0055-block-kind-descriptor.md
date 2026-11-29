@@ -31,12 +31,12 @@ superseded-by:
 
 ```mermaid
 flowchart LR
-  K(["블록 종류<br/>예: 무한 반복"])
-  S1["core의 switch 함수 11개<br/>'이 블록 안에 어떤 시퀀스가 있나'"]
+  K(["블록 종류 하나"])
+  S1["core의 switch 함수 11개"]
   S2["editor의 switch 함수 4개"]
-  S3["컨테이너 트리의 사본 2개<br/>(ADR-0054)"]
-  I["로직 파일 24개의 if 123줄<br/>감쌀 수 없는 종류 · 분기 블록 · 가운데 정렬"]
-  L["손으로 쓴 종류의 목록 5곳"]
+  S3["컨테이너 트리의 사본 2개"]
+  I["로직 파일 24개의 if 123줄"]
+  L["손으로 쓴 종류 목록 5곳"]
   K --> S1
   K --> S2
   K --> S3
@@ -122,38 +122,36 @@ flowchart LR
 그림 2. 기술자의 표와 그것을 읽는 곳. 사실은 가운데 `model/block-kinds` 한 곳에 있고, 나머지는 그것을 읽거나 그것에서 파생한다.
 
 ```mermaid
-flowchart TB
+flowchart LR
+  LOGIC["core의 명령<br/>editor의 로직"]
+  WALK["문서의 순회 · 복사"]
+  TEST["생성하는 테스트"]
+  SHAPE["모양 · 형식<br/>layout · render · export<br/>format · clip-format"]
+  UI["editor block-kind-ui<br/>키 글자 · 툴바"]
+  MSG["화면 언어의 카탈로그<br/>종류별 키"]
   subgraph BK["core model/block-kinds"]
     direction TB
-    T["blockDescriptors: 종류마다 한 줄<br/>group · text · branches · create"]
-    TY["파생 타입 · 목록<br/>BlockKind · NewBlockKind · WrapKind<br/>ControlKind · BranchingKind · blockKinds"]
-    Q["조회 함수<br/>isControlKind · isBranching · hasText<br/>hasUnlabeledBranches · branchRuleOf"]
-    AC["구조 접근자 (switch는 여기만)<br/>childSeqs · withChildSeqs · withBranchList"]
-    T --> TY
-    T --> Q
+    T["blockDescriptors<br/>종류마다 한 줄<br/>group · text<br/>branches · create"]
+    DV["파생: 타입 · 목록<br/>조회 함수"]
+    AC["구조 접근자<br/>childSeqs<br/>withChildSeqs"]
+    T --> DV
+    DV ~~~ AC
   end
-  LOGIC["core의 명령 · editor의 로직<br/>종류를 비교하지 않음"]
-  WALK["문서의 순회 · 복사<br/>컨테이너 트리 포함"]
-  SHAPE["모양 · 형식의 모듈<br/>layout · render · export · format · clip-format<br/>모듈마다 switch 하나"]
-  UI["editor block-kind-ui<br/>키 글자 · 툴바 아이콘의 유무와 순서"]
-  MSG["화면 언어의 카탈로그<br/>notice.unwrapped.(종류) 같은 종류별 키"]
-  TEST["종류의 목록에서 생성하는 테스트<br/>왕복 · 레이아웃 · 무작위 명령열"]
-  LOGIC --> Q
-  LOGIC --> AC
-  WALK --> AC
-  SHAPE --> TY
-  UI --> TY
-  MSG --> TY
-  TEST --> TY
+  LOGIC --> BK
+  WALK --> BK
+  TEST --> BK
+  SHAPE --> BK
+  UI --> BK
+  MSG --> BK
   classDef fact fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
-  classDef reader fill:#ffffff,stroke:#5d6676,color:#1d2330
+  classDef plain fill:#ffffff,stroke:#5d6676,color:#1d2330
   classDef perkind fill:#e1e4e9,stroke:#5d6676,color:#1d2330
-  class T,TY,Q,AC fact
-  class LOGIC,WALK,TEST reader
+  class T,DV,AC fact
+  class LOGIC,WALK,TEST plain
   class SHAPE,UI,MSG perkind
 ```
 
-범례: 초록 상자는 블록 종류의 사실과 그것에서 바로 나오는 것, 흰 상자는 종류를 구분하지 않고 읽기만 하는 곳, 회색 상자는 종류마다 절차나 문구가 달라 종류를 키로 하는 `switch` · `Record`를 두는 곳(완전성 검사를 받음)이다. 화살표는 "읽는다 · 그 타입을 쓴다"이다. core는 회색 가운데 키 · 툴바와 문구에 의존하지 않는다(그 둘은 `editor`).
+범례: 초록 상자는 블록 종류의 사실과 그것에서 바로 나오는 것(파생 타입 `BlockKind` · `NewBlockKind` · `WrapKind` …, 목록 `blockKinds`, 조회 함수 `isControlKind` · `isBranching` · `hasText` · `hasUnlabeledBranches` · `branchRuleOf`), 흰 상자는 종류를 구분하지 않고 조회 함수와 구조 접근자를 읽기만 하는 곳, 회색 상자는 종류마다 절차나 문구가 달라 종류를 키로 하는 `switch` · `Record`를 두는 곳(완전성 검사를 받음)이다. 화살표는 "읽는다 · 그 타입을 쓴다"이다. 키 · 툴바와 문구는 `editor`에 있고 core는 그것에 의존하지 않는다.
 
 방향(규칙과 설계를 함께, 0 → 1 → 2 → 3)은 메인테이너가 정했다(2026-11-28). 이 ADR의 결정은 Claude가 정했다(메인테이너 위임: "각 단계를 알아서 진행해주세요.", 확인받지 않음). 승인도 본체(Claude)가 위임으로 대신했고(2026-11-29), 메인테이너가 확인해 승인했다(2026-11-29). 스파이크 코드는 merge하지 않고 구현 때 묶음마다 정리해 옮긴다.
 
@@ -174,27 +172,14 @@ flowchart TB
 ```mermaid
 flowchart LR
   NEW(["새 블록 종류"])
-  subgraph EDIT["고치는 곳: 빠뜨리면 컴파일러 · 검사 · 생성 테스트가 알림"]
-    direction TB
-    E1["모델 타입 (types)"]
-    E2["기술자의 한 줄"]
-    E3["모양: layout · render · export"]
-    E4["파일 형식 · 텍스트 형식"]
-    E5["키 글자 · 아이콘 (block-kind-ui)"]
-    E6["화면 언어의 문구"]
-  end
-  subgraph KEEP["고치지 않는 곳"]
-    direction TB
-    K1["core의 편집 명령"]
-    K2["editor의 명령 · 세션 · 컨테이너 트리"]
-    K3["테스트의 종류 목록 (표에서 생성)"]
-  end
+  EDIT["고치는 곳<br/>모델 타입<br/>기술자의 한 줄<br/>모양: layout · render · export<br/>파일 형식 · 텍스트 형식<br/>키 글자 · 아이콘<br/>화면 언어의 문구"]
+  KEEP["고치지 않는 곳<br/>core의 편집 명령<br/>editor의 명령 · 세션<br/>컨테이너 트리<br/>테스트의 종류 목록"]
   NEW --> EDIT
-  NEW -. "기술자를 읽어 저절로 따라옴" .-> KEEP
-  classDef edit fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
+  NEW -. 기술자를 읽음 .-> KEEP
+  classDef fact fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
   classDef keep fill:#e1e4e9,stroke:#5d6676,stroke-dasharray: 5 4,color:#1d2330
-  class E1,E2,E3,E4,E5,E6 edit
-  class K1,K2,K3 keep
+  class EDIT fact
+  class KEEP keep
 ```
 
 범례: 초록 상자는 새 종류마다 고치는 곳, 회색 점선 상자는 고치지 않고 기술자를 읽어 새 종류를 다루는 곳이다. 스파이크에서 변환한 코드에 새 종류 하나를 실제로 추가했을 때 고친 소스 파일은 16개였고 로직 파일은 없었다.

@@ -28,32 +28,20 @@ superseded-by:
 그림 1. 결정 전의 구조: 진입점마다 대상과 위치를 따로 정하고, core가 안 · 밖을 다섯 가지로 받는다.
 
 ```mermaid
-flowchart LR
-  subgraph ED["editor: 진입점마다 따로 구현"]
-    direction TB
-    K["키보드 · 툴바의 삽입<br/>상위 컨테이너 찾기 · 삽입 위치"]
-    D["드롭<br/>상위 컨테이너 찾기 · 삽입 위치"]
-    F["접기 · 풀기 · 분기 명령<br/>상위 컨테이너 찾기<br/>펴 보인 곳을 위한 사본"]
-    N["방향키<br/>보이는 나무"]
-  end
-  subgraph CO["core: 접기 영역의 안 · 밖을 받는 방법 다섯"]
-    direction TB
-    R1["Range.join · Range.keepOut"]
-    R2["인자 outsideFolds · outsideFold"]
-    R3["Target의 fold · diagramEnd"]
-    M["move (위 · 아래)<br/>인자 hiddenFolds: T4가 core에"]
-  end
-  K --> CO
-  D --> CO
-  F --> CO
-  N -. "위 · 아래 이동" .-> M
+flowchart TB
+  ED["editor: 진입점마다 따로 구현<br/>삽입 (키 · 툴바) · 드롭<br/>접기 · 풀기 · 분기 명령<br/>상위 컨테이너 찾기 넷<br/>펴 보인 곳을 위한 사본"]
+  MV["editor: 위 · 아래 이동"]
+  R["core: 안 · 밖을 받는 방법 다섯<br/>Range.join · Range.keepOut<br/>outsideFolds · outsideFold<br/>Target의 fold · diagramEnd"]
+  M["core: move의 위 · 아래 경로<br/>hiddenFolds (T4가 core에)"]
+  ED --> R
+  MV --> M
   classDef dup fill:#fde8e8,stroke:#b3261e,color:#1d2330
   classDef core fill:#e1e4e9,stroke:#5d6676,color:#1d2330
-  class K,D,F,N dup
-  class R1,R2,R3,M core
+  class ED,MV dup
+  class R,M core
 ```
 
-범례: 붉은 상자는 같은 규칙(C1 대상 결정, C2 삽입 위치, T4)을 저마다 구현한 곳, 회색 상자는 core가 그것을 받는 방법이다.
+범례: 붉은 상자는 같은 규칙(C1 대상 결정, C2 삽입 위치, T4)을 저마다 구현한 곳, 회색 상자는 core가 그것을 받는 방법이다. 화살표는 "호출한다"이다.
 
 관련 요구사항: [[01-requirements#^r-nfr|R-NFR-05]](키보드 접근성: 모든 진입점이 같은 명령), 원칙 ② "직접 조작" · ③ "선택 후 명령"([[02-interaction-rules#디자인 원칙]]).
 
@@ -120,78 +108,75 @@ flowchart LR
 - 이전의 순서: core의 위치 → 컨테이너 트리와 보이는 나무 → 이동 → 대상 해석(접기 · 펴기, 접기 영역 풀기, 풀기, 분기 명령) → 삽입 · 붙여넣기 → 드롭 → 명령의 표. 묶음마다 기존 구현을 기준으로 결과를 견준 뒤 기존 구현을 제거한다([[container-tree-spike#6. 단계와 순서]]).
 - 지금의 동작은 바꾸지 않는다. 트리로 표현하면 한 규칙인데 지금 다르게 동작하는 칸(U10 · U11)은 조작 규칙에서 따로 정한다([[interaction-abstraction-review#6. 추상화가 드러낸 칸]]).
 
-그림 2. 컨테이너 트리의 예. 왼쪽의 다이어그램 하나가 오른쪽의 트리가 된다(`model/container-tree`의 `ContainerNode`). 노드의 종류는 다이어그램 · 블록 · 분기 · 접기 영역 넷이고, 블록 노드 가운데 시퀀스나 분기를 가진 것이 컨테이너다.
+그림 2. 컨테이너 트리의 예(`model/container-tree`의 `ContainerNode`). 다이어그램 main에 블록 A, 접기 영역 초기화(B · C), If(예: D, 아니요: 이름 띠를 끈 접기 영역 정리 안의 E), 펴 보인 호출 블록 F(Method F의 본문 G)가 차례로 있다. 노드의 종류는 다이어그램 · 블록 · 분기 · 접기 영역 넷이고, 블록 노드 가운데 시퀀스나 분기를 가진 것이 컨테이너다.
 
 ```mermaid
 flowchart TD
   DG["다이어그램 main"]
-  A["블록 A (처리)"]
-  FR["접기 영역 '초기화'"]
+  A["블록 A"]
+  FR["접기 영역 초기화"]
+  IF["블록 If"]
+  CL["호출 블록 F<br/>펴 보임"]
   B["블록 B"]
   C["블록 C"]
-  IF["블록 If (조건 x)"]
   Y["분기 예"]
   NO["분기 아니요"]
+  G["블록 G<br/>읽기 전용"]
   D["블록 D"]
-  HF["접기 영역 '정리'<br/>isShown: false<br/>(이름 띠를 끈 펴진 영역)"]
+  HF["접기 영역 정리<br/>isShown: false"]
   E["블록 E"]
-  CL["호출 블록 F<br/>isOpened: true (펴 보임)"]
-  G["블록 G (Method F의 본문)<br/>isReadOnly: true"]
   DG --> A
   DG --> FR
+  DG --> IF
+  DG --> CL
   FR --> B
   FR --> C
-  DG --> IF
   IF --> Y
   IF --> NO
+  CL --> G
   Y --> D
   NO --> HF
   HF --> E
-  DG --> CL
-  CL --> G
   classDef container fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
-  classDef block fill:#ffffff,stroke:#5d6676,color:#1d2330
+  classDef plain fill:#ffffff,stroke:#5d6676,color:#1d2330
   classDef hidden fill:#ffffff,stroke:#5d6676,stroke-dasharray: 5 4,color:#6b7280
   classDef readonly fill:#e1e4e9,stroke:#5d6676,color:#1d2330
   class DG,FR,IF,Y,NO,CL container
-  class A,B,C,D,E block
+  class A,B,C,D,E plain
   class HF hidden
   class G readonly
 ```
 
 범례: 초록 상자는 컨테이너(다른 노드를 `items`로 가짐), 흰 상자는 안에 블록이 없는 블록, 점선은 화면에 그리지 않는 접기 영역(T4: 보지 않는 명령에는 없는 것과 같지만 노드로는 있음), 회색은 펴 보인 호출 블록 안이라 편집할 수 없는 노드(C5)다. 방향키가 쓰는 보이는 나무는 이 트리에서 점선 노드를 뺀 뷰다(`model/shown-index`).
 
-그림 3. 명령이 대상과 삽입 위치를 정하는 흐름. 키보드 · 툴바 · 메뉴와 드롭이 같은 트리, 같은 표, 같은 위치의 타입을 거친다.
+그림 3. 명령이 대상과 삽입 위치를 정하는 흐름. 진입점(키 · 툴바 · 메뉴 · 드롭)이 달라도 같은 트리, 같은 명령의 표, 같은 위치의 타입을 거친다.
 
 ```mermaid
 sequenceDiagram
-  participant IN as 진입점<br/>(키 · 툴바 · 메뉴 · 드롭)
-  participant CMD as 명령<br/>(commands/)
-  participant TAB as 명령의 표<br/>(command-table)
-  participant TR as 컨테이너 트리<br/>(model/)
-  participant CORE as core 편집 명령
-  participant S as EditorSession
-  IN->>+CMD: 명령 실행 (드롭은 edit.drop)
-  CMD->>+TAB: take(row, tree, selection)
-  TAB->>+TR: chainOf(selection)
-  TR-->>-TAB: 사슬: 선택한 것, 그것을 포함하는 컨테이너 (가까운 것부터)
-  TAB->>TAB: takenBy: row의 takes · up으로 첫 대상 (C1)
-  TAB-->>-CMD: 받는 대상, 또는 거절 사유
-  alt 키보드 · 툴바 · 메뉴
+  participant IN as 진입점
+  participant CMD as 명령
+  participant TR as 트리 · 표
+  participant CORE as core
+  participant S as 세션
+  IN->>+CMD: 명령 실행
+  alt 대상을 받는 명령
+    CMD->>+TR: take(row, selection)
+    TR->>TR: chainOf: 사슬
+    TR-->>-CMD: 받는 대상 (C1)
+  else 넣는 명령
     CMD->>+TR: spotOf(selection, side)
-    TR-->>-CMD: 위치 { to, side, inside }
+    TR-->>-CMD: 위치 (C2)
   else 드롭
-    Note over IN,CMD: 포인터의 구역(DropZone)에서 같은 spotOf로 구한 위치가 DropAction에 담겨 옴
+    Note over IN,CMD: 위치가 DropAction에
   end
-  CMD->>+CORE: putAt: insertBlock · paste · moveTo (위치)
-  CORE-->>-CMD: Result (content, touched)
+  CMD->>+CORE: 편집 명령
+  CORE-->>-CMD: Result
   CMD->>+S: commit(result)
-  S->>S: 한 실행 취소 단계, 다음 선택 (C3)
-  S-->>-CMD: 
-  CMD-->>-IN: 다시 렌더링한 화면
+  S-->>-CMD: 실행 취소 한 단계
+  CMD-->>-IN: 다시 렌더링
 ```
 
-`inside`는 그 블록을 받는 가장 안쪽 접기 영역이다. core는 이 위치 하나만 받고, 선택 · 펴 보기 · 이름 띠 같은 화면의 개념은 트리를 만든 `editor`에 남는다. 위 · 아래 이동은 같은 트리에서 한 걸음의 목적지(`moveStep`)를 구해 `moveTo`로 실행한다.
+대상을 받는 명령(삭제 · 감싸기 · 풀기 · 접기 …)은 명령의 표(`commands/command-table`)의 자기 줄로 `take`를 호출하고, `take`는 선택의 사슬(`chainOf`: 선택한 것과 그것을 포함하는 컨테이너, 가까운 것부터)에서 그 줄의 `takes` · `up`에 맞는 첫 대상을 고른다. 넣는 명령(삽입 · 붙여넣기)은 `spotOf`가 위치 `{ to, side, inside }`를 고르고, 드롭은 포인터의 구역(`DropZone`)에서 같은 `spotOf`로 구한 위치를 `DropAction`에 담아 명령 `edit.drop`으로 실행한다. 넣는 명령과 드롭은 같은 `putAt`으로 core를 호출한다. `inside`는 그 블록을 받는 가장 안쪽 접기 영역이다. core는 이 위치 하나만 받고, 선택 · 펴 보기 · 이름 띠 같은 화면의 개념은 트리를 만든 `editor`에 남는다. 위 · 아래 이동은 같은 트리에서 한 걸음의 목적지(`moveStep`)를 구해 `moveTo`로 실행한다.
 
 방향은 메인테이너가 정했고(2026-11-28: 규칙과 설계를 함께, 0 → 1 → 2 → 3), 스파이크의 결과를 보고 승인했다(2026-11-28). 스파이크 코드는 merge하지 않고 구현 때 묶음마다 정리해 옮긴다.
 
