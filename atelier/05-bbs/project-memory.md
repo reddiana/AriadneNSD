@@ -59,7 +59,7 @@ updated: 2026-11-29
 | 일하는 방식: 작은 결정은 한 줄, 검사 · 번역은 push 전에, 이 표 | 메인테이너 (2026-11-21) | 사이트에 있음 ([[how-we-work]]) | |
 | 일하는 방식: 매듭 뒤 /clear, 늘 실리는 문서 줄이기 | 메인테이너 (2026-11-21) | 사이트에 있음 | `5bd7010` |
 | Claude skill 첫 범위 A · B · C, 배포는 Release zip + Claude Code 플러그인 마켓플레이스 | 메인테이너 (2026-11-21), [[01-requirements#^r-skill\|R-SKILL-01 ~ 03]], [[0050-claude-skill-bundle-and-distribution\|ADR-0050]] | 사이트에 있음(마켓플레이스 · [v0.4.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.4.0)의 zip. Claude Code에서 설치해 써 봄, claude.ai는 아직) | `091fe6b` `b6adcf6` `7992933` `dc6d15a` |
-| BUG-19 두꺼운 외곽선: 배율이 정수가 아닐 때(110% 등) 1px 선이 2px로 (결함) | 메인테이너 신고 (2026-11-21 inbox, 2026-11-22 재현 `atelier/sessions/assets/2026-11-22-thick-outline-zoom-110.png`) | 사이트에 있음(메인테이너가 로컬에서 확인) | `70deffa` |
+| BUG-19 두꺼운 외곽선: 배율이 정수가 아닐 때(110% 등) 1px 선이 2px로 (결함) | 메인테이너 신고 (2026-11-21 inbox, 2026-11-22 재현 `atelier/06-chronicles/01-sessions/assets/2026-11-22-thick-outline-zoom-110.png`) | 사이트에 있음(메인테이너가 로컬에서 확인) | `70deffa` |
 | 스킬: 처리 블록 하나에 문장 하나(줄바꿈으로 묶지 않음) | 메인테이너 (2026-11-22), [[ux-decisions\|SK1]] | 사이트에 있음(설치한 사람에게는 다음 판부터) | `3d59f98` |
 | 알고리즘 갤러리 `/gallery/`: G3 목록 + 큰 그림, 22개(앱 예제 6 + 고전 · 어려운 · 재미 16) | 메인테이너 (2026-11-22), M70 | 사이트에 있음(https://ariadnensd.com/gallery/ko/, 정확성 검사 통과 `17fc681`) | `56c1529` `0756e96` |
 | README: 영어가 대문(`README.md`), 한국어는 `README.ko.md`(사이트 `/about`), `.ns.svg` 설명 문구, 영어 그림 | 메인테이너 (2026-11-22) | 사이트에 있음 | `b0c5b0f` `29ef4e9` |
@@ -100,14 +100,12 @@ updated: 2026-11-29
 | 사이트 소개를 영어 기본으로: `/about`은 `README.md`(영어), 한국어는 `/about/ko`, 맨 위에 언어 바꾸기 줄. 파일 형식 명세의 영어판은 웹 1.0 때, 나머지 문서는 한국어 + 안내 띠 | 메인테이너 (2026-11-27) | 사이트에 있음 (https://ariadnensd.com/about) | `04f7d8b` `fe8a45a` `b7ac6ec` |
 | Directory 제출 준비: 플러그인 아이콘은 로고 큰 판(M78 I1), 표시 이름 `AriadneNSD`, 영어 README, claude.ai도 마켓플레이스로 설치(메인테이너가 설치해 써 봄) | 메인테이너 (2026-11-27), M78, [[0050-claude-skill-bundle-and-distribution\|ADR-0050]] | 사이트에 있음 ([v0.5.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.5.0). claude.ai는 push 직후 아직 "Ariadne nsd", 마켓플레이스를 다시 읽은 뒤 확인) | `cc7f442` `48e799a` `3089339` `3b9aa95` |
 | 스킬: 공유 링크는 마크다운 링크 한 번만(코드 블록으로 되풀이하지 않음) | 메인테이너 (2026-11-27), [[ux-decisions\|SK2]] | 사이트에 있음 (v0.5.0, 메인테이너가 CLI에서 확인) | `f0d85e6` |
-| 아뜰리에 구성: records · archive · spikes로 옮김 | M94 4안, 메인테이너 (2026-11-29) | 사이트에 있음 | `bfae750` |
 | ADR-0054 ~ 0056 설명 그림 21개, 승인 ADR에 그림 더하는 예외 | 메인테이너 (2026-11-29) | 사이트에 있음 | `14cc86f` |
-| 사이트의 아뜰리에 목록 차례를 직접 지정(ADR → DR → 스케치북 → 스파이크 → 기록 → 현재 상태 → Backlog → 일하는 방식 → Inbox → Outbox → 세션 기록 → 아카이브) | 메인테이너 (2026-11-29, 끌어서 두 번 정함) | 사이트에 있음 | `dddb70b` |
-| spikes · records · archive에 README(스파이크 · 기록 · 아카이브), README가 있는 폴더는 Quartz의 자동 목록 대신 README의 목록(세션 기록은 달별) | 메인테이너 (2026-11-29) | 사이트에 있음 | `d723b37` `e964788` `c978d04` |
 | ADR-0056 그림 2를 NS 차트로(`.ns.svg`) | M95 2번, 메인테이너 (2026-11-29) | 사이트에 있음 | `ce9105f` |
 | 일하는 방식: 관계 · 매듭 · 마무리 SVG, 시퀀스 다이어그램 현행화, "1. 큰 순서" 두 줄 흐름도. 규칙: 본체는 Sonnet, 검사는 분신 · push는 본체 | 메인테이너 (2026-11-29, 로컬 사이트에서 확인) | 사이트에 있음 | `50332d7` `d6fd8cc` |
-| BUG-21 · BUG-22 삭제 뒤의 선택(접힌 접기 영역 곁, 다이어그램이 사라질 때) | 메인테이너 (2026-11-29), [[ux-decisions\|DS1]] | 로컬 앱에 있음(앱에서 확인은 안 함, push 전). 정리 남음: 조작 규칙에 DS1 문장 | `06e06dc` |
-| UX 설계의 그림 112장과 조작 규칙 문서 나누기(`03-block-rules` ~ `07-drag-and-drop`, 키 · 시각 · 화면 문서는 `08` ~ `10`) | 메인테이너 (2026-11-29, "merge 해주세요") | 문서에 있음(main, push하면 사이트 · 주소가 바뀜) | `95517ff` |
+| BUG-21 · BUG-22 삭제 뒤의 선택(접힌 접기 영역 곁, 다이어그램이 사라질 때) | 메인테이너 (2026-11-29), [[ux-decisions\|DS1]] | 사이트에 있음(0.6.7, 앱 화면에서 확인은 안 함) | `06e06dc` |
+| UX 설계의 그림 112장과 조작 규칙 문서 나누기(`03-block-rules` ~ `07-drag-and-drop`, 키 · 시각 · 화면 문서는 `08` ~ `10`) | 메인테이너 (2026-11-29, "merge 해주세요") | 사이트에 있음(주소가 바뀜) | `95517ff` |
+| `atelier/` 문서 배치 다시: 번호 붙은 폴더(`01-architecture-decision-record` ~ `06-chronicles`, 사이트는 `bbs` · `chronicles`), `status` → `project-memory`, 홍보 문서 공개 | 메인테이너 (2026-11-29, Obsidian에서 직접 옮김) → [[2026-11-29-25-atelier-layout]] | 사이트에 있음(옛 주소는 열리지 않음) | `fe11d7b` |
 
 ## 긴 작업 대기열
 
@@ -118,14 +116,13 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 본체가 �
 
 ## 이번과 다음 세션에 할 것
 
-- [ ] `atelier/` 문서 배치 다시 논의(메인테이너 2026-11-29): 분신 atelier-layout(Opus 5.5 · medium). 논의 · 시안이 먼저, 파일은 block-figures의 문서 나누기와 순서를 맞춰 옮김
+- [ ] 메인테이너: 사이트에서 새 UX 설계 문서(그림 112장)와 새 아뜰리에 배치, 앱 0.6.7의 삭제 뒤 선택(BUG-21 · 22)을 확인
+- [ ] 그림 · 캡처에서 나온 결함 후보(헤더 에디터가 종류 글자를 가림, 재귀 알림의 조사, 병렬 처리 맨 오른쪽 분기의 `→`)와 BUG-20 → [[backlog#조작 규칙과 설계의 추상화]]
 - [ ] ★ 조작 규칙과 설계의 추상화(0 ~ 3단계, 진행은 본체에 위임됨): 모두 merge함(3단계 끝 `3edad30`, 사이트에 있음(0.6.6)) → [[2026-11-29-01-stage1-bundles-1-3]] · [[2026-11-29-03-stage1-bundles-1-4-5|03]] · [[2026-11-29-04-stage1-bundles-1-6-7|04]], [[2026-11-29-05-stage2-impl-2-1-2|05]] · [[2026-11-29-10-stage2-5-review|10]], [[2026-11-29-08-stage3-1-session-text-flow|08]] · [[2026-11-29-09-stage3-2-insert-commands|09]] · [[2026-11-29-13-stage3-3-rest-commands|13]] · [[2026-11-29-14-architecture-doc-refresh|14]] · [[2026-11-29-15-stage3-4-tests-finish|15]]. 남은 것:
 	1. 0.6.6 push함(번역 89개 · check · e2e 87 통과, 워커 1). 메인테이너: 사이트에서 UN4 · UW1 써 보기. push 뒤 CI에서 T-0022가 간헐 실패하는지 보기
 	2. 남은 낱말 "임시 보관"/"임시 저장"은 backlog. 3-3 검토의 새 차이는 메인테이너 "지금 동작 유지" → T-2420. 다음 테스트 ID T-2439
-	- 치울 것: worktree 폴더 `agy-stage2-3-4` · 브랜치 `agy/stage2-2-3-4`(권한 검사로 막혀 메인테이너가 지움), 폴더 `.claude/worktrees/agy-stage3-4-tests`(git 등록은 뺐으나 긴 경로로 폴더가 남음), 로컬 앱 서버 5173, [[outbox#확인해 주세요]]의 2026-11-28 저녁 남은 셋
+	- 치울 것: worktree 폴더 `agy-stage2-3-4` · 브랜치 `agy/stage2-2-3-4`(권한 검사로 막혀 메인테이너가 지움), 폴더 `.claude/worktrees/agy-stage3-4-tests`(git 등록은 뺐으나 긴 경로로 폴더가 남음), [[outbox#확인해 주세요]]의 2026-11-28 저녁 남은 셋
 - [ ] 메인테이너: M87(조작 원칙 열 개 · F3 ~ F8)을 사이트 https://ariadnensd.com/ 에서 확인(F2는 확인함, Pages 배포 뒤) → [[outbox#확인해 주세요]]의 세션 08 항목. 분신은 마침(기록 [[2026-11-28-08-ux-principles]])
-- [x] 판 0.6.0 · 0.6.1(세션 기록으로 옮길 실제 시간): 버전 · 문구 15:31~15:35, check 15:35~15:37, e2e 15:37~15:38, 태그 · push 15:38, CI · Pages 15:38~15:42, Release 0.6.0 15:42~15:43 / 0.6.1 문구 고침 · check 15:39~15:42, CI · Pages 15:42~15:45, Release 15:45. 합계 14분(예상 26분). 0.6.0의 "바뀐 것"에서 새 블록 셋이 빠져 0.6.1로 고침
-- [ ] CI 실패(번들 크기) → push · CI 통과(`bae8002`). T-0287은 CI coverage job에서 통과(로컬 부하 탓). 남은 것: 로컬 서버 8080 ~ 8083 끄기(테스트 목록 번역은 세션 15에서 채움)
 - [ ] 메인테이너: 사이트 https://ariadnensd.com/ 에서 블록 셋 · 독일어(브라우저 언어 또는 설정) · 드롭 표시를 써 보고 [[outbox#확인해 주세요]]의 2026-11-28 항목 확인. 독일어 사용법은 독일어를 아는 사람이 읽어 보면 좋음
 - [ ] 메인테이너: Edge(와 쓰는 다른 브라우저 · 폰)에서 `https://ariadnensd.com/?nocount`를 한 번 열기 → [[06-web#5.2 방문 수]]
 - [ ] 메인테이너: report@를 받는 Gmail에서 개인 Gmail로 자동 전달을 켜고 시험 메일 → Claude가 예약 작업(https://claude.ai/code/routines/trig_01J1zeLEEXPSFnWbga9aaxei)의 실행 기록 확인 → [[2026-11-22-04-gallery-spa-geeknews-mail]]
