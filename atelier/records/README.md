@@ -1,11 +1,11 @@
 ---
-title: 장부
+title: 기록
 tags:
   - plan
 updated: 2026-11-29
 ---
 
-# 장부
+# 기록
 
 (← [[atelier/README|아뜰리에]])
 
