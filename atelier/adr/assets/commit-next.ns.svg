@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="536" height="370" viewBox="0 0 536 370">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="21ec9b0b1b72c65eb5031d56218e18f38c07dcd5e34502aea96f16b0e68bb65b"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 1,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "ko"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "commit(result, after)"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "case",
+          "text": "after.selection",
+          "arms": [
+            {
+              "id": "r1",
+              "label": "keep",
+              "body": [
+                {
+                  "id": "b2",
+                  "kind": "if",
+                  "text": "선택한 요소가 남아 있나?",
+                  "yes": {
+                    "id": "r7",
+                    "body": [
+                      {
+                        "id": "b5",
+                        "kind": "process",
+                        "text": "선택을 유지"
+                      }
+                    ]
+                  },
+                  "no": {
+                    "id": "r8",
+                    "body": [
+                      {
+                        "id": "b6",
+                        "kind": "process",
+                        "text": "touched를 선택"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "label": "선택",
+              "body": [
+                {
+                  "id": "b3",
+                  "kind": "process",
+                  "text": "주어진 선택\n(예: afterDelete)"
+                }
+              ]
+            }
+          ],
+          "otherwise": {
+            "id": "r3",
+            "label": "생략",
+            "body": [
+              {
+                "id": "b4",
+                "kind": "process",
+                "text": "touched를 선택"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b10",
+          "kind": "case",
+          "text": "after.edit",
+          "arms": [
+            {
+              "id": "r4",
+              "label": "created",
+              "body": [
+                {
+                  "id": "b11",
+                  "kind": "process",
+                  "text": "createdField의 필드를 엶\n커서는 fieldRules"
+                }
+              ]
+            },
+            {
+              "id": "r5",
+              "label": "Opening",
+              "body": [
+                {
+                  "id": "b12",
+                  "kind": "process",
+                  "text": "주어진 필드를 엶"
+                }
+              ]
+            }
+          ],
+          "otherwise": {
+            "id": "r6",
+            "label": "생략",
+            "body": [
+              {
+                "id": "b13",
+                "kind": "process",
+                "text": "열지 않음"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b20",
+          "kind": "process",
+          "text": "내용 · 선택 · 필드를 한 단계로 적용"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">commit(result, after)</tspan></text>
+<path d="M24 64 L512 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="488" height="60" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 64 L401 124 L512 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M270 103.15 L270 124" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="401" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">after.selection</text>
+<text x="30" y="119" font-size="12" fill="#4b5567" xml:space="preserve">keep</text>
+<text x="276" y="119" font-size="12" fill="#4b5567" xml:space="preserve">선택</text>
+<text x="506" y="119" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">생략</text>
+<rect x="24" y="124" width="246" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 124 L135 172 L270 124" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="135" y="142" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">선택한 요소가 남아 있나?</text>
+<text x="30" y="167" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="264" y="167" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="24" y="172" width="111" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="192" font-size="13" fill="#151a22" xml:space="preserve">선택을 유지</text>
+<rect x="135" y="172" width="135" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="145" y="192" font-size="13" fill="#151a22" xml:space="preserve">touched를 선택</text>
+<rect x="270" y="124" width="131" height="80" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="280" y="144" font-size="13" fill="#151a22" xml:space="preserve">주어진 선택</text>
+<text x="280" y="162" font-size="13" fill="#151a22" xml:space="preserve">(예: afterDelete)</text>
+<rect x="401" y="124" width="111" height="80" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="411" y="144" font-size="13" fill="#151a22" xml:space="preserve">touched를 선택</text>
+<rect x="24" y="204" width="488" height="60" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 204 L411 264 L512 204" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M251 239.19 L251 264" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="411" y="222" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">after.edit</text>
+<text x="30" y="259" font-size="12" fill="#4b5567" xml:space="preserve">created</text>
+<text x="257" y="259" font-size="12" fill="#4b5567" xml:space="preserve">Opening</text>
+<text x="506" y="259" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">생략</text>
+<rect x="24" y="264" width="227" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="284" font-size="13" fill="#151a22" xml:space="preserve">createdField의 필드를 엶</text>
+<text x="34" y="302" font-size="13" fill="#151a22" xml:space="preserve">커서는 fieldRules</text>
+<rect x="251" y="264" width="160" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="261" y="284" font-size="13" fill="#151a22" xml:space="preserve">주어진 필드를 엶</text>
+<rect x="411" y="264" width="101" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="421" y="284" font-size="13" fill="#151a22" xml:space="preserve">열지 않음</text>
+<rect x="24" y="314" width="488" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="334" font-size="13" fill="#151a22" xml:space="preserve">내용 · 선택 · 필드를 한 단계로 적용</text>
+</g>
+</svg>
