@@ -100,8 +100,8 @@ updated: 2026-11-29
 | 사이트 소개를 영어 기본으로: `/about`은 `README.md`(영어), 한국어는 `/about/ko`, 맨 위에 언어 바꾸기 줄. 파일 형식 명세의 영어판은 웹 1.0 때, 나머지 문서는 한국어 + 안내 띠 | 메인테이너 (2026-11-27) | 사이트에 있음 (https://ariadnensd.com/about) | `04f7d8b` `fe8a45a` `b7ac6ec` |
 | Directory 제출 준비: 플러그인 아이콘은 로고 큰 판(M78 I1), 표시 이름 `AriadneNSD`, 영어 README, claude.ai도 마켓플레이스로 설치(메인테이너가 설치해 써 봄) | 메인테이너 (2026-11-27), M78, [[0050-claude-skill-bundle-and-distribution\|ADR-0050]] | 사이트에 있음 ([v0.5.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.5.0). claude.ai는 push 직후 아직 "Ariadne nsd", 마켓플레이스를 다시 읽은 뒤 확인) | `cc7f442` `48e799a` `3089339` `3b9aa95` |
 | 스킬: 공유 링크는 마크다운 링크 한 번만(코드 블록으로 되풀이하지 않음) | 메인테이너 (2026-11-27), [[ux-decisions\|SK2]] | 사이트에 있음 (v0.5.0, 메인테이너가 CLI에서 확인) | `f0d85e6` |
-| 아뜰리에 구성: records · archive · spikes로 옮김 | M94 4안, 메인테이너 (2026-11-29) | 로컬 앱에 있음 | `bfae750` |
-| ADR-0054 ~ 0056 설명 그림 21개, 승인 ADR에 그림 더하는 예외 | 메인테이너 (2026-11-29) | 로컬 앱에 있음 | `14cc86f` |
+| 아뜰리에 구성: records · archive · spikes로 옮김 | M94 4안, 메인테이너 (2026-11-29) | 사이트에 있음 | `bfae750` |
+| ADR-0054 ~ 0056 설명 그림 21개, 승인 ADR에 그림 더하는 예외 | 메인테이너 (2026-11-29) | 사이트에 있음 | `14cc86f` |
 
 ## 긴 작업 대기열
 
