@@ -37,13 +37,18 @@ export function proc(text: string): Json {
 export function loop(kind: 'while' | 'doWhile' | 'for', text: string, body: Json[]): Json {
   return { id: id('b'), kind, text, body };
 }
-export function ifBlock(text: string, yes: Json[], no: Json[]): Json {
+export function ifBlock(
+  text: string,
+  yes: Json[],
+  no: Json[],
+  labels: { yes?: string; no?: string } = {},
+): Json {
   return {
     id: id('b'),
     kind: 'if',
     text,
-    yes: { id: id('r'), body: yes },
-    no: { id: id('r'), body: no },
+    yes: { id: id('r'), ...(labels.yes === undefined ? {} : { label: labels.yes }), body: yes },
+    no: { id: id('r'), ...(labels.no === undefined ? {} : { label: labels.no }), body: no },
   };
 }
 export function caseBlock(text: string, arms: ReadonlyArray<readonly [string, Json[]]>): Json {
@@ -55,6 +60,34 @@ export function caseBlock(text: string, arms: ReadonlyArray<readonly [string, Js
     text,
     arms: branches.map(([label, body]) => ({ id: id('r'), label, body })),
     ...(fallback === undefined ? {} : { otherwise: { id: id('r'), body: fallback[1] } }),
+  };
+}
+
+export function endless(body: Json[]): Json {
+  return { id: id('b'), kind: 'endless', body };
+}
+export function exitBlock(text: string): Json {
+  return { id: id('b'), kind: 'exit', text };
+}
+export function parallel(text: string, branches: Json[][]): Json {
+  return {
+    id: id('b'),
+    kind: 'parallel',
+    text,
+    branches: branches.map((body) => ({ id: id('r'), body })),
+  };
+}
+/** A call of the Method of diagram `diagram` (`d2`), or of a name (`{ name: 'printf' }`). */
+export function callBlock(target: string | { name: string }, args = '', result = ''): Json {
+  return {
+    id: id('b'),
+    kind: 'call',
+    target:
+      typeof target === 'string'
+        ? { kind: 'local', diagram: target }
+        : { kind: 'named', ...target },
+    args,
+    result,
   };
 }
 
@@ -214,16 +247,64 @@ export async function canvasShot(
 }
 
 /** Takes the paper like `drawingShot`, but returns the picture (and its CSS size) instead of a file. */
-export async function drawingPng(
-  page: Page,
-  extra: ReadonlyArray<Box> = [],
-): Promise<{ png: Buffer; width: number; height: number }> {
+export async function drawingPng(page: Page, extra: ReadonlyArray<Box> = []): Promise<Shot> {
   await settle(page);
   const paper = grow(await boxOf(page, '.ans-document'), -paperTrim);
   // Something that floats out of the paper (an inline editor) widens the picture to hold it.
-  const clip = extra.length === 0 ? paper : grow(union(paper, ...extra), 4);
+  const out = union(paper, ...extra);
+  const left = out.x < paper.x ? Math.floor(out.x - 4) : paper.x;
+  const top = out.y < paper.y ? Math.floor(out.y - 4) : paper.y;
+  const right =
+    out.x + out.width > paper.x + paper.width
+      ? Math.ceil(out.x + out.width + 4)
+      : paper.x + paper.width;
+  const bottom =
+    out.y + out.height > paper.y + paper.height
+      ? Math.ceil(out.y + out.height + 4)
+      : paper.y + paper.height;
+  const clip =
+    extra.length === 0 ? paper : { x: left, y: top, width: right - left, height: bottom - top };
   const png = await page.screenshot({ clip });
-  return { png, width: clip.width, height: clip.height };
+  return { png, width: clip.width, height: clip.height, x: clip.x, y: clip.y };
+}
+
+/** What `drawingPng` takes: the picture, its CSS size and where it came from on the page. */
+export type Shot = { png: Buffer; width: number; height: number; x: number; y: number };
+
+/** A pointer for a panel of a `Shot`, at a place of the page (page coordinates). */
+export function pointerAt(shot: Shot, x: number, y: number, tag?: string): Pointer {
+  return { x: x - shot.x, y: y - shot.y, ...(tag === undefined ? {} : { tag }) };
+}
+
+/** The box of the selection outline, in page coordinates (the overlay draws it 1.5px inside). */
+export async function selectedBox(page: Page): Promise<Box> {
+  const rect = page.locator('.ans-overlay rect').first();
+  const [x, y, width, height] = await Promise.all(
+    ['x', 'y', 'width', 'height'].map(async (name) => Number(await rect.getAttribute(name))),
+  );
+  const paper = await boxOf(page, '.ans-document');
+  return {
+    x: paper.x + (x ?? 0) - 1.5,
+    y: paper.y + (y ?? 0) - 1.5,
+    width: (width ?? 0) + 3,
+    height: (height ?? 0) + 3,
+  };
+}
+
+/** The status bar's notice. */
+export async function statusText(page: Page): Promise<string> {
+  return ((await page.locator('.ans-statusbar .ans-notice').textContent()) ?? '').trim();
+}
+
+/** What the status bar says is selected. */
+export async function selectionText(page: Page): Promise<string> {
+  return ((await page.getByTestId('selection').textContent()) ?? '').trim();
+}
+
+/** The inline editor, if it sticks out of the paper. */
+export async function editorBoxes(page: Page): Promise<Box[]> {
+  const editor = page.locator('.ans-inline-editor, .ans-editor').first();
+  return (await editor.count()) > 0 ? [await boxOf(page, '.ans-inline-editor, .ans-editor')] : [];
 }
 
 export type Pointer = { x: number; y: number; tag?: string };
@@ -245,6 +326,12 @@ function escapeHtml(text: string): string {
   return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
+/** Room under the picture for a pointer whose glyph sticks out of it. */
+function capMargin(panel: { height: number; pointer?: Pointer }): number {
+  if (panel.pointer === undefined) return 10;
+  return Math.max(10, Math.ceil(panel.pointer.y + 26 - panel.height + 8));
+}
+
 function keyHtml(key: Key): string {
   return typeof key === 'string'
     ? `<kbd>${escapeHtml(key)}</kbd>`
@@ -264,7 +351,7 @@ export async function stepStrip(
   panels: ReadonlyArray<StripPanel>,
   arrows: ReadonlyArray<StripArrow>,
   direction: 'row' | 'column' = 'row',
-): Promise<void> {
+): Promise<{ width: number; height: number }> {
   const numbered = arrows.some((arrow) => arrow !== null);
   const parts: string[] = [];
   panels.forEach((panel, index) => {
@@ -284,7 +371,7 @@ export async function stepStrip(
     parts.push(
       `<div class="panel" style="width:${String(panel.width)}px">
          <div class="shot" style="height:${String(panel.height)}px"><img src="data:image/png;base64,${panel.png.toString('base64')}" style="width:${String(panel.width)}px;height:${String(panel.height)}px">${pointer}</div>
-         <div class="cap">${badge}<span class="text${numbered ? ' pad' : ''}">${escapeHtml(panel.caption)}</span></div>${note}
+         <div class="cap" style="margin-top:${String(capMargin(panel))}px">${badge}<span class="text${numbered ? ' pad' : ''}">${escapeHtml(panel.caption)}</span></div>${note}
        </div>`,
     );
     const next = panels[index + 1];
@@ -337,5 +424,65 @@ export async function stepStrip(
   );
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(200);
-  await page.locator('#strip').screenshot({ path: assetPath(name) });
+  const strip = page.locator('#strip');
+  await strip.screenshot({ path: assetPath(name) });
+  return report(name, await boxOf(page, '#strip'));
+}
+
+/** Prints the CSS size of a picture (for the width in the document). */
+export function report(
+  name: string,
+  box: { width: number; height: number },
+): {
+  width: number;
+  height: number;
+} {
+  // eslint-disable-next-line no-console -- the doc-shot run tells the picture sizes for the document
+  console.log(`SIZE ${name} ${String(Math.ceil(box.width))} x ${String(Math.ceil(box.height))}`);
+  return { width: box.width, height: box.height };
+}
+
+export type Callout = { n: number; boxes: Box[]; side: 'left' | 'right'; color: string };
+const badgeRadius = 20;
+
+/** Outlines, leader lines and number badges around a picture, in margins of their own. */
+export async function annotate(
+  page: Page,
+  shot: Shot,
+  callouts: ReadonlyArray<Callout>,
+  margin: number,
+  name: string,
+): Promise<void> {
+  const width = margin + shot.width + margin;
+  const height = shot.height + 2 * 16;
+  const top = 16;
+  const shapes: string[] = [];
+  for (const callout of callouts) {
+    const first = callout.boxes[0];
+    if (first === undefined) continue;
+    const box = { x: margin + first.x, y: top + first.y, width: first.width, height: first.height };
+    const cy = box.y + box.height / 2;
+    const left = callout.side === 'left';
+    const cx = left ? margin / 2 : margin + shot.width + margin / 2;
+    const from = { x: left ? cx + badgeRadius : cx - badgeRadius, y: cy };
+    const to = { x: left ? box.x : box.x + box.width, y: cy };
+    shapes.push(
+      `<rect x="${String(box.x)}" y="${String(box.y)}" width="${String(box.width)}" height="${String(box.height)}" rx="3" fill="none" stroke="${callout.color}" stroke-width="2.5"/>`,
+      `<line x1="${String(from.x)}" y1="${String(from.y)}" x2="${String(to.x)}" y2="${String(to.y)}" stroke="${callout.color}" stroke-width="2"/>`,
+      `<circle cx="${String(to.x)}" cy="${String(to.y)}" r="3.5" fill="${callout.color}"/>`,
+      `<circle cx="${String(cx)}" cy="${String(cy)}" r="${String(badgeRadius)}" fill="${callout.color}"/>`,
+      `<text x="${String(cx)}" y="${String(cy)}" dy="0.36em" text-anchor="middle" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="22">${String(callout.n)}</text>`,
+    );
+  }
+  await page.setViewportSize({ width: Math.ceil(width), height: Math.ceil(height) });
+  await page.setContent(
+    `<style>html,body{margin:0;background:#fff}</style>
+     <div style="position:relative;width:${String(width)}px;height:${String(height)}px">
+       <img src="data:image/png;base64,${shot.png.toString('base64')}" style="position:absolute;left:${String(margin)}px;top:${String(top)}px;width:${String(shot.width)}px;height:${String(shot.height)}px;box-shadow:0 0 0 1px #d5dae2">
+       <svg style="position:absolute;left:0;top:0" width="${String(width)}" height="${String(height)}">${shapes.join('')}</svg>
+     </div>`,
+  );
+  await page.waitForTimeout(200);
+  await page.screenshot({ path: assetPath(name) });
+  report(name, { width, height });
 }
