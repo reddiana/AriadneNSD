@@ -460,12 +460,18 @@ export function defaultFoldName(words: CallTextContext, blocks: ReadonlyArray<Bl
   const text = raw.split('\n')[0] ?? '';
   const shown = text === '' ? drawingMessage(words.locale, 'fold.empty') : text;
   const rest = blocks.length - 1;
-  return rest > 0 ? drawingMessage(words.locale, 'fold.more', { text: shown, count: rest }) : shown;
+  if (rest === 0) {
+    return shown;
+  }
+  const key = rest === 1 ? 'fold.moreOne' : 'fold.more';
+  return drawingMessage(words.locale, key, { text: shown, count: rest });
 }
 
 /** The words of a folded row: "n blocks" in the drawing language. */
 function foldedWords(context: Context, seq: Seq): string {
-  return drawingMessage(context.locale, 'folded.count', { count: countBlocks(seq) });
+  const count = countBlocks(seq);
+  const key = count === 1 ? 'folded.countOne' : 'folded.count';
+  return drawingMessage(context.locale, key, { count });
 }
 
 // Pass 1: measure (inside out).

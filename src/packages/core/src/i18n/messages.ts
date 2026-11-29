@@ -45,8 +45,12 @@ export type DrawingMessageKey =
   | 'call.noName'
   /** The row of a folded branch or loop body: "⋯ {count} blocks" after the dots (R-EDIT-13). */
   | 'folded.count'
+  /** The same row when it hides a single block: a count of one has its own wording. */
+  | 'folded.countOne'
   /** The default name of a fold region of several blocks: its first block's text and the rest. */
   | 'fold.more'
+  /** The same name when the rest is a single block (German "1 weiterer", not "1 weitere"). */
+  | 'fold.moreOne'
   /** The first block's text in a default fold region name when that block has no text. */
   | 'fold.empty'
   /**
@@ -62,7 +66,9 @@ const catalog: Readonly<Record<Locale, Readonly<Record<DrawingMessageKey, string
     'case.default': 'default',
     'call.noName': '(no name)',
     'folded.count': '{count} blocks',
+    'folded.countOne': '1 block',
     'fold.more': '{text} and {count} more',
+    'fold.moreOne': '{text} and 1 more',
     'fold.empty': '(empty block)',
     'endless.name': '(endless loop)',
   },
@@ -72,7 +78,9 @@ const catalog: Readonly<Record<Locale, Readonly<Record<DrawingMessageKey, string
     'case.default': 'default',
     'call.noName': '(이름 없음)',
     'folded.count': '블록 {count}개',
+    'folded.countOne': '블록 1개',
     'fold.more': '{text} 외 {count}개',
+    'fold.moreOne': '{text} 외 1개',
     'fold.empty': '(빈 블록)',
     'endless.name': '(무한 반복)',
   },
@@ -82,7 +90,9 @@ const catalog: Readonly<Record<Locale, Readonly<Record<DrawingMessageKey, string
     'case.default': 'sonst',
     'call.noName': '(ohne Namen)',
     'folded.count': '{count} Blöcke',
+    'folded.countOne': '1 Block',
     'fold.more': '{text} und {count} weitere',
+    'fold.moreOne': '{text} und 1 weiterer',
     'fold.empty': '(leerer Block)',
     'endless.name': '(Endlosschleife)',
   },
