@@ -2,7 +2,7 @@
 // - 바닥글 링크
 // - 문서 위의 제목(ArticleTitle)을 뺌. 본문이 `# 제목`으로 시작해서 두 번 나왔다.
 //   본문에 제목이 없는 문서는 prepare-content.mjs가 넣는다. 첫 페이지(README)가 없는 폴더에서만 보인다.
-// - 왼쪽 목록은 이름이 아니라 파일 이름(읽는 순서의 번호)순으로 둔다
+// - 왼쪽 목록은 이름이 아니라 파일 이름(읽는 순서의 번호)순으로 둔다. 아뜰리에 안은 차례를 직접 정한다
 // - 왼쪽 목록에서 소개(about, about/ko. 왼쪽 위 사이트 이름이 가는 곳)를 뺌. 맨 위의 "앱 열기"는 patch-quartz.mjs가 넣는다
 // - 그래프에서 태그를 뺌
 import { PageLayout, SharedLayout } from "./quartz/cfg"
@@ -13,6 +13,15 @@ const explorer = () =>
   Component.Explorer({
     filterFn: (node) => node.slugSegment !== "tags" && node.slugSegment !== "about",
     sortFn: (a, b) => {
+      // 아뜰리에 바로 아래는 직접 정한 차례(파일과 폴더가 섞임이라 "폴더 먼저"보다 앞).
+      // 새 폴더 · 문서를 atelier 맨 위에 더하면 여기에도 더한다. 차례의 원본은 atelier/README.md의 구성 표.
+      // 직렬화되어 브라우저에서 돌므로 배열은 함수 안에 둔다.
+      const atelier = ["how-we-work", "status", "backlog", "outbox", "inbox", "sketchbook", "sessions", "spikes", "records", "archive", "adr", "decisions"]
+      if (a.slug.startsWith("atelier/") && b.slug.startsWith("atelier/")) {
+        const ia = atelier.indexOf(a.slugSegment)
+        const ib = atelier.indexOf(b.slugSegment)
+        if (ia >= 0 && ib >= 0 && ia !== ib) return ia - ib
+      }
       if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
       // 맨 위에서는 문서(docs), 아뜰리에(atelier), 배운 것(til), 여정(journal: 펴내는 문서만) 차례
       const first = ["docs", "atelier", "til", "journal"]
