@@ -120,3 +120,4 @@ updated: 2026-10-25
 - [[2026-11-29-10-stage2-5-review|2026-11-29 2-5 검토 · main 합치기 · 전체 검사 (2단계 끝)]]
 - [[2026-11-29-11-atelier-tidy|2026-11-29 atelier 정리: backlog의 끝난 항목, spikes/ 폴더, status 줄이기]]
 - [[2026-11-29-12-sketchbook-by-topic|2026-11-29 sketchbook을 주제별 분야로]]
+- [[2026-11-29-13-stage3-3-rest-after|2026-11-29 3단계 구현 3-3: 나머지 명령의 after · UW1]]
