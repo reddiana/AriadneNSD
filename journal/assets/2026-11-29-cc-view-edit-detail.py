@@ -33,6 +33,20 @@ for c in root.iter('mxCell'):
 for mid in ('tab', 'm-editor', 'm-core', 'm-fonts'):
     g = geo(cells[mid])
     g.set('height', str(int(float(g.get('height'))) + SHIFT))
+# The core and fonts modules grow 30px more, so the export box sits clear of the save lines.
+for mid in ('m-editor', 'm-core', 'm-fonts'):
+    g = geo(cells[mid])
+    g.set('height', str(int(float(g.get('height'))) + 30))
+
+# Renderer and layout swap places (and the advance table follows the layout), so the save
+# component's line to the renderer (C-29) does not cross the layout's line to fonts (C-08).
+geo(cells['lay']).set('y', '90')
+geo(cells['adv']).set('y', '90')
+# The fonts module starts where core does, so the moved advance table stays inside it.
+fonts = geo(cells['m-fonts'])
+fonts.set('height', str(int(float(fonts.get('height'))) + int(float(fonts.get('y'))) - 60))
+fonts.set('y', '60')
+geo(cells['ren']).set('y', '200')
 
 # Legend wording: pure functions now also live in editor (the container tree).
 lg = cells['lg-t-pure']
@@ -87,18 +101,23 @@ def edge(name, points, style=CALL, label_at=None):
 
 # 2. New components.
 box('tgt', '대상 해석\n컨테이너 트리 · 명령의 표', 340, 390, w=180)
-box('exp', '내보내기\n페이지 나누기 · PDF', 1000, 500)
+box('exp', '내보내기\n페이지 나누기 · PDF', 1000, 520)
 
 # 3. Saving: the subset is asked for by the save component, and the drawing comes from the renderer.
-edge('C-14', [(870, 450), (870, 490), (1290, 490), (1290, 450)])
-edge('C-29', [(890, 450), (890, 480), (1180, 480), (1180, 120), (1140, 120)])
+edge('C-14', [(870, 450), (870, 484), (1290, 484), (1290, 450)])
+edge('C-29', [(890, 450), (890, 466), (1180, 466), (1180, 230), (1140, 230)])
+# Session → layout (C-07) and session → renderer (C-09) over the top: the one starting further
+# left runs outside, so they do not cross. C-08 runs level to the moved advance table.
+edge('C-07', [(630, 200), (630, 50), (965, 50), (965, 120), (1000, 120)])
+edge('C-09', [(670, 200), (670, 64), (950, 64), (950, 230), (1000, 230)])
+edge('C-08', [(1140, 120), (1220, 120)])
 
 # 4. Shell → session (EditorHandle), registry → target resolution, shell → export.
 edge('C-27', [(630, 670), (630, 260)], label_at=-0.6)
 edge('C-28', [(480, 260), (480, 390)])
 # C-12 leaves the shell further left so C-30 can rise without crossing it.
 edge('C-12', [(710, 670), (710, 615), (830, 615), (830, 450)])
-edge('C-30', [(750, 670), (750, 625), (1070, 625), (1070, 560)])
+edge('C-30', [(750, 670), (750, 625), (1070, 625), (1070, 580)])
 
 ET.indent(tree, space='  ')
 tree.write(out, encoding='unicode')
