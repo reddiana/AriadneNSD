@@ -117,7 +117,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 본체가 �
 
 ## 이번과 다음 세션에 할 것
 
-- [ ] [[02-interaction-rules#1. 블록|조작 규칙 1장]]의 블록 설명에 캡처 · 다이어그램 넣기(메인테이너 2026-11-29): 분신 block-figures(`claude/block-figures-e32f0a`, Fable 5.2 · medium)가 진행 중
+- [ ] [[02-interaction-rules|조작 규칙]] 1 · 3 · 4 · 7절의 그림 85장(메인테이너 2026-11-29): 분신 block-figures의 브랜치 `claude/block-figures-e32f0a`(`d623885`)에 있음. 메인테이너가 Obsidian에서 보고 merge를 정함
 - [ ] ★ 조작 규칙과 설계의 추상화(0 ~ 3단계, 진행은 본체에 위임됨): 모두 merge함(3단계 끝 `3edad30`, 사이트에 있음(0.6.6)) → [[2026-11-29-01-stage1-bundles-1-3]] · [[2026-11-29-03-stage1-bundles-1-4-5|03]] · [[2026-11-29-04-stage1-bundles-1-6-7|04]], [[2026-11-29-05-stage2-impl-2-1-2|05]] · [[2026-11-29-10-stage2-5-review|10]], [[2026-11-29-08-stage3-1-session-text-flow|08]] · [[2026-11-29-09-stage3-2-insert-commands|09]] · [[2026-11-29-13-stage3-3-rest-commands|13]] · [[2026-11-29-14-architecture-doc-refresh|14]] · [[2026-11-29-15-stage3-4-tests-finish|15]]. 남은 것:
 	1. 0.6.6 push함(번역 89개 · check · e2e 87 통과, 워커 1). 메인테이너: 사이트에서 UN4 · UW1 써 보기. push 뒤 CI에서 T-0022가 간헐 실패하는지 보기
 	2. 남은 낱말 "임시 보관"/"임시 저장"은 backlog. 3-3 검토의 새 차이는 메인테이너 "지금 동작 유지" → T-2420. 다음 테스트 ID T-2426
