@@ -11,6 +11,7 @@ superseded-by:
 # ADR-0056: 필드의 사실은 editor의 표 하나에, 명령 뒤의 선택과 실행 취소 묶음은 commit의 기본 규칙으로
 
 > [!NOTE] 이후 변경
+> - 2026-11-29: 이해를 돕는 그림 셋(결정 전의 구조, `commit`이 다음 선택과 여는 필드를 정하는 규칙, 만든 직후의 입력을 한 실행 취소 단계로 합치는 흐름)을 배경과 결정 곁에 더했다. 본문의 글은 그대로다(메인테이너가 정함).
 > - 2026-11-29: 구현의 묶음 3-1 ~ 3-3을 마쳤고 설계 문서와 조작 규칙을 구현에 맞췄다(3-4의 문서). 동작이 바뀐 칸은 아래 D1 ~ D4 말고 둘이 더 있다. 하나는 풀고 나온 블록이 없을 때 다음 블록(없으면 앞 블록)을 선택하는 것이다 → [[ux-decisions#UW1. 풀고 나온 블록이 없으면 다음 블록을 선택한다|UW1]]. 다른 하나는 빈 분기와 비어 있지 않은 분기가 함께 있는 블록에서 빈 분기의 빈 블록을 선택하고 풀면, 예전에는 선택이 없어졌고 지금은 풀고 나온 블록을 선택하는 것이다. D4의 설명("그 줄의 하나뿐인 블록") 밖의 차이이고, 메인테이너가 "지금 동작 유지"로 정했다(T-2420) → [[2026-11-29-13-stage3-3-rest-commands]]. 두 칸 모두 조작 규칙의 풀기 절에 반영했다([[02-interaction-rules#감싸기 · 풀기]]).
 
 ## 배경
@@ -20,6 +21,34 @@ superseded-by:
 - **필드.** 인라인 에디터가 여는 필드(`EditField`, 여섯 종류)를 구분하는 코드가 세 파일의 10곳에 있고(`switch` 3, `if` 7), 선택에서 필드를 만드는 곳이 셋 더 있다. 새로 만든 직후 여는 필드와 커서 위치를 정하는 곳이 9곳이다(명령마다 `After.edit`을 만드는 함수). 헤더 이름이 중복되어 인라인 에디터를 다시 여는 코드가 둘이다.
 - **C3.** `commit(result, after)`의 `after`가 필수 인자다. 호출 39곳(다음 선택을 정하는 곳은 42곳)이 공유 함수 다섯, 모듈 안의 함수 넷, 그 자리의 함수 약 17개를 전달한다. `core`의 명령이 `touched`를 반환하는 목적이 C3인데([[01-model#4. 편집 명령]]) "`touched`를 선택한다"가 기본 동작이 아니다. 같은 규칙의 사본이 서로 다르다: 삽입 뒤의 함수(`afterInsert`)는 텍스트가 없는 종류를 구분하고, 드롭 뒤의 함수(`afterDrop`)는 구분하지 않는다.
 - **C4.** 앞 단계에 합치는 경로가 둘이다: `Editing.joinsLast`는 `commit`의 `isAmend`로, `Editing.extracted`(새 Method로 빼기의 이름)는 별도의 함수가 `apply`를 직접 호출한다. 합칠지를 `After.edit`을 만드는 곳마다 플래그로 전달한다(8곳). 합칠 대상이 실행 취소 스택의 맨 위라는 것은 가정이고 확인하지 않는다. 명령 안에서 `core` 명령 둘을 이어 한 단계로 만드는 코드가 네 곳에 서로 다른 모양으로 있다.
+
+그림 1. 결정 전: 명령마다 다음 선택, 여는 필드, 합칠지를 직접 전달한다.
+
+```mermaid
+flowchart LR
+  subgraph CMDS["명령 (commit 호출 39곳)"]
+    direction TB
+    C1["삽입 명령<br/>afterInsert"]
+    C2["드롭<br/>afterDrop (텍스트 없는 종류를 구분하지 않음)"]
+    C3["그 밖의 명령<br/>공유 함수 5 · 모듈 함수 4 · 그 자리의 함수 약 17"]
+  end
+  AE["After.edit을 만드는 곳 9<br/>여는 필드 · 커서 위치 · 합치기 플래그(8곳)"]
+  CM["commit(result, after)<br/>after는 필수"]
+  J1["Editing.joinsLast<br/>→ commit의 isAmend"]
+  J2["Editing.extracted (새 Method의 이름)<br/>→ apply를 직접 호출"]
+  C1 --> AE
+  C2 --> AE
+  C3 --> AE
+  AE --> CM
+  CM --> J1
+  CM --> J2
+  classDef dup fill:#fde8e8,stroke:#b3261e,color:#1d2330
+  classDef one fill:#e1e4e9,stroke:#5d6676,color:#1d2330
+  class C1,C2,C3,AE,J1,J2 dup
+  class CM one
+```
+
+범례: 붉은 상자는 C3(명령 후 선택) · C4(실행 취소 단위)의 같은 규칙을 저마다 기술하는 곳, 회색 상자는 그것을 받는 세션의 함수다. 합치는 경로가 둘이고, 합칠 대상이 실행 취소 스택의 맨 위인지는 확인하지 않는다.
 
 관련 요구사항: [[01-requirements#^r-edit|R-EDIT-01]](텍스트 편집), [[01-requirements#^r-edit|R-EDIT-02]](실행 취소). 조작 규칙: [[02-interaction-rules#텍스트 필드]], [[02-interaction-rules#모든 명령의 규칙]]의 C3 · C4.
 
@@ -85,6 +114,72 @@ superseded-by:
 - 명령이 연 인라인 에디터에 입력한 텍스트는 그 명령의 실행 취소 단계에 합친다. 세션이 인라인 에디터를 열 때 그 명령이 만든 단계를 `Editing.joins`에 기억시키고, 닫을 때 그 단계가 실행 취소 스택의 맨 위에 있을 때만 합친다. 명령이 내용을 바꾸지 않았으면 합칠 단계가 없다. 새 Method로 빼기의 이름도 같은 경로로 합친다.
 - 명령 안에서 `core` 명령을 이어 한 단계로 만들 때는 `andThen`으로 합성해 `commit`을 한 번 호출한다.
 - 이전의 순서: 세션과 텍스트 흐름(3-1) → 넣는 명령(3-2) → 삭제 · 풀기 · 접기 · Method의 명령(3-3) → 규칙의 테스트와 문서(3-4)([[field-and-commit-spike#9. 단계와 순서]]). 묶음마다 기존 구현을 기준으로 결과를 견준 뒤 기존 구현을 제거한다.
+
+그림 2. `commit(result, after)`가 다음 선택과 여는 필드를 정하는 규칙(`session/after` · `EditorSession.resolve`). 명령은 규칙과 다를 때만 `after`를 전달한다.
+
+```mermaid
+flowchart TD
+  START(["commit(result, after)<br/>core 명령의 결과: content · touched"])
+  SEL{"after.selection"}
+  T["touched를 선택<br/>(touched가 없으면 지금 선택 그대로)"]
+  K["지금 선택을 유지<br/>없어졌으면 touched (keep)"]
+  G["주어진 선택 그대로<br/>예: afterDelete가 명령 전에 구한 다음 요소"]
+  ED{"after.edit"}
+  CR["created: 다음 선택에 createdField<br/>fieldRules의 커서 위치로 인라인 에디터를 엶"]
+  OP["Opening: 그 필드를 그 커서로 엶"]
+  NO["열지 않음"]
+  STEP["한 실행 취소 단계로 적용<br/>(after.view가 있으면 뷰 상태도 같은 단계)"]
+  START --> SEL
+  SEL -- "생략 (기본 규칙)" --> T
+  SEL -- "'keep'" --> K
+  SEL -- "선택 · null" --> G
+  T --> ED
+  K --> ED
+  G --> ED
+  ED -- "'created'" --> CR
+  ED -- "Opening" --> OP
+  ED -- "생략" --> NO
+  CR --> STEP
+  OP --> STEP
+  NO --> STEP
+  classDef rule fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
+  classDef given fill:#ffffff,stroke:#5d6676,color:#1d2330
+  class T,NO rule
+  class K,G,CR,OP given
+```
+
+범례: 초록 상자는 `after`를 생략했을 때의 기본 규칙(C3의 첫 문장), 흰 상자는 명령이 규칙과 다르다고 전달했을 때다. 자주 쓰는 둘은 상수다: `keep`은 `{ selection: 'keep' }`, `created`는 `{ edit: 'created' }`이다. 여는 필드와 커서 위치는 필드의 표(`session/fields`의 `fieldRules`) 한 곳에서 나온다.
+
+그림 3. 명령이 연 인라인 에디터의 입력을 그 명령의 실행 취소 단계에 합치는 흐름(C4). 예: 새 If 블록을 삽입하고 바로 조건을 입력.
+
+```mermaid
+sequenceDiagram
+  participant U as 사용자
+  participant CMD as 명령
+  participant CORE as core 편집 명령
+  participant S as EditorSession
+  participant TE as 인라인 에디터<br/>(text-editing)
+  U->>+CMD: If 블록 삽입
+  CMD->>+CORE: insertBlock (명령 둘을 이을 때는 andThen으로 합성)
+  CORE-->>-CMD: Result
+  CMD->>+S: commit(result, created)
+  S->>S: 실행 취소 단계 ① 을 쌓음
+  S->>+TE: startEditing(조건 필드, joins = ①)
+  S-->>-CMD: 
+  CMD-->>-U: 새 블록이 선택되고 조건 필드가 열림
+  U->>TE: 조건 입력 후 확정
+  TE->>TE: writeField: 닫을 때 실행할 core 명령
+  TE->>+S: commit(result, keep, isAmend)
+  alt 실행 취소 스택의 맨 위가 ① (joins)
+    S->>S: ① 에 합침: 실행 취소 한 번에 삽입과 입력이 함께 취소
+  else 그 사이에 다른 단계가 생김 (D2)
+    S->>S: 따로 한 단계
+  end
+  S-->>-TE: 
+  TE-->>-U: 인라인 에디터 닫힘
+```
+
+명령은 합칠지를 전달하지 않는다. 세션이 인라인 에디터를 열 때 방금 쌓은 단계를 `Editing.joins`에 기억시키고, 닫을 때 그 단계가 맨 위일 때만 합친다. 새 Method로 빼기의 이름도 같은 경로다.
 
 동작이 바뀌는 칸은 넷이다([[field-and-commit-spike#5.3 의도한 차이 넷]]). D1은 지금의 규칙을 바꾸고, D2 · D4는 기존 구현이 규칙의 문장과 달랐던 드문 경우이며, D3은 화면에서 생기지 않는 순서다.
 

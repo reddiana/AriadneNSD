@@ -11,6 +11,7 @@ superseded-by:
 # ADR-0055: 블록 종류의 사실은 core의 기술자 표 하나에 둔다
 
 > [!NOTE] 이후 변경
+> - 2026-11-29: 이해를 돕는 그림 셋(결정 전에 흩어진 사실, 기술자의 표와 읽는 곳, 새 종류를 추가할 때 고치는 곳)을 배경 · 결정 · 결과 곁에 더했다. 본문의 글은 그대로다(메인테이너가 정함).
 > - 2026-11-29: 이전의 core(2-1)와 `editor`의 구조 순회(2-2)를 구현했다. 표는 `core`의 `model/block-kinds`에 있고, 표와 기술자의 대조(T-2204 ~ T-2207)와 종류의 목록에서 생성하는 테스트(T-2200 ~ T-2203, T-0171)가 있다. 분기 삭제의 거절 사유 코드는 종류별 키로 바꾸기(2-4) 전이라 `lastArm` · `lastParallelBranches` 그대로이고, 표에서 파생한 종류를 키로 하는 `Record`로 고른다. `editor`의 사실 조회 · 키와 툴바의 표 · 문구 키 · 규칙 검사(2-3 ~ 2-5)는 남았다 → [[2026-11-29-05-stage2-impl-2-1-2]]
 > - 2026-11-29: 아래 "미결정" 넷을 정했다(Claude가 정함, 메인테이너 위임, 확인받지 않음). 조작 규칙의 표 아래에 파생되는 열의 문단을 추가한다. 텍스트의 역할 이름은 이 기술자에 둔다(3단계는 블록의 텍스트를 필드 하나로 다룬다). 호출 블록의 키 글자는 `editor`의 키 · 툴바 표에 넣지 않는다. 경계의 검사는 타입 정보를 쓰는 lint 규칙으로 한다(프로토타입으로 확인: 모양의 모듈을 포함하고 지금의 위반은 0건). 근거와 규칙의 정의 → [[block-kind-descriptor-spike#11. 미결정 넷의 결정]]
 > - 2026-11-29: 3단계(텍스트 필드의 표, 명령 뒤의 선택, 실행 취소 묶음)의 구조를 [[0056-field-table-and-commit-defaults|ADR-0056]](승인)으로 정했다. 필드의 사실은 `editor`의 모듈에 두고, 블록의 텍스트에 관해서는 이 기술자의 `hasText`만 읽는다
@@ -25,6 +26,29 @@ superseded-by:
 - 같은 사실을 여러 번 기술한다: "이 종류의 블록 안에는 어떤 줄이 있는가"를 `switch`로 기술한 함수가 core에 11개, `editor`에 4개다. 1단계의 컨테이너 트리([[0054-command-target-resolution|ADR-0054]])도 사본을 둘 추가했다.
 - 완전성 검사는 `switch`만 확인한다. 종류를 분류하는 `if`(감쌀 수 없는 종류, 분기 블록, 가운데 정렬하는 종류)가 로직 파일 24개에 123줄 있고, 새 종류가 생겨도 그대로 컴파일된다.
 - 손으로 기술한 종류의 목록이 다섯 곳에 있고, 그 하나(무작위 명령열 테스트의 종류 목록)는 블록 셋을 추가할 때 빠졌다.
+
+그림 1. 결정 전: 블록 종류 하나의 사실(분류, 텍스트, 분기의 규칙, 안의 시퀀스)이 여러 곳에 따로 기술되어 있다.
+
+```mermaid
+flowchart LR
+  K(["블록 종류<br/>예: 무한 반복"])
+  S1["core의 switch 함수 11개<br/>'이 블록 안에 어떤 시퀀스가 있나'"]
+  S2["editor의 switch 함수 4개"]
+  S3["컨테이너 트리의 사본 2개<br/>(ADR-0054)"]
+  I["로직 파일 24개의 if 123줄<br/>감쌀 수 없는 종류 · 분기 블록 · 가운데 정렬"]
+  L["손으로 쓴 종류의 목록 5곳"]
+  K --> S1
+  K --> S2
+  K --> S3
+  K --> I
+  K --> L
+  classDef checked fill:#e1e4e9,stroke:#5d6676,color:#1d2330
+  classDef unchecked fill:#fde8e8,stroke:#b3261e,stroke-dasharray: 5 4,color:#1d2330
+  class S1,S2,S3 checked
+  class I,L unchecked
+```
+
+범례: 회색 상자는 새 종류를 빠뜨리면 TypeScript의 완전성 검사가 검출하는 곳, 붉은 점선 상자는 빠뜨려도 그대로 컴파일되는 곳이다. 블록 셋을 추가할 때 실제로 빠진 것(무작위 명령열 테스트의 종류 목록)이 붉은 쪽에 있었다.
 
 관련 요구사항: [[01-requirements#^r-blk|R-BLK-12]], [[01-requirements#^r-blk|R-BLK-13]], [[01-requirements#^r-blk|R-BLK-15]](추가한 블록), [[01-requirements#^r-core|R-CORE-02]](편집 명령은 유효한 구조만 만든다).
 
@@ -95,6 +119,42 @@ superseded-by:
 - [[07-coding-guide#4. 데이터와 상태]]의 "유니온은 `switch`로 다루고 `default`를 두지 않는다"는 다른 유니온(선택, 레이아웃 노드, 편집 필드)에 그대로 적용하고, 블록 종류에는 "기술자의 표와 접근자로 다루고, `switch`는 기술자와 모양 · 형식의 모듈에만 둔다"를 추가한다.
 - 이전의 순서: core(2-1) → `editor`의 구조 순회(2-2) → `editor`의 사실 조회와 키 · 툴바 표(2-3) → 문구와 사유 코드(2-4) → 검사와 문서(2-5). core(2-1)와 `editor`의 구조 순회(2-2)는 1단계의 남은 묶음(1-6 · 1-7)과 나란히 할 수 있고, 나머지는 1단계가 끝난 뒤에 한다([[block-kind-descriptor-spike#9. 단계와 순서]]). 묶음마다 기존 구현을 기준으로 결과를 견준 뒤 기존 구현을 제거한다.
 
+그림 2. 기술자의 표와 그것을 읽는 곳. 사실은 가운데 `model/block-kinds` 한 곳에 있고, 나머지는 그것을 읽거나 그것에서 파생한다.
+
+```mermaid
+flowchart TB
+  subgraph BK["core model/block-kinds"]
+    direction TB
+    T["blockDescriptors: 종류마다 한 줄<br/>group · text · branches · create"]
+    TY["파생 타입 · 목록<br/>BlockKind · NewBlockKind · WrapKind<br/>ControlKind · BranchingKind · blockKinds"]
+    Q["조회 함수<br/>isControlKind · isBranching · hasText<br/>hasUnlabeledBranches · branchRuleOf"]
+    AC["구조 접근자 (switch는 여기만)<br/>childSeqs · withChildSeqs · withBranchList"]
+    T --> TY
+    T --> Q
+  end
+  LOGIC["core의 명령 · editor의 로직<br/>종류를 비교하지 않음"]
+  WALK["문서의 순회 · 복사<br/>컨테이너 트리 포함"]
+  SHAPE["모양 · 형식의 모듈<br/>layout · render · export · format · clip-format<br/>모듈마다 switch 하나"]
+  UI["editor block-kind-ui<br/>키 글자 · 툴바 아이콘의 유무와 순서"]
+  MSG["화면 언어의 카탈로그<br/>notice.unwrapped.(종류) 같은 종류별 키"]
+  TEST["종류의 목록에서 생성하는 테스트<br/>왕복 · 레이아웃 · 무작위 명령열"]
+  LOGIC --> Q
+  LOGIC --> AC
+  WALK --> AC
+  SHAPE --> TY
+  UI --> TY
+  MSG --> TY
+  TEST --> TY
+  classDef fact fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
+  classDef reader fill:#ffffff,stroke:#5d6676,color:#1d2330
+  classDef perkind fill:#e1e4e9,stroke:#5d6676,color:#1d2330
+  class T,TY,Q,AC fact
+  class LOGIC,WALK,TEST reader
+  class SHAPE,UI,MSG perkind
+```
+
+범례: 초록 상자는 블록 종류의 사실과 그것에서 바로 나오는 것, 흰 상자는 종류를 구분하지 않고 읽기만 하는 곳, 회색 상자는 종류마다 절차나 문구가 달라 종류를 키로 하는 `switch` · `Record`를 두는 곳(완전성 검사를 받음)이다. 화살표는 "읽는다 · 그 타입을 쓴다"이다. core는 회색 가운데 키 · 툴바와 문구에 의존하지 않는다(그 둘은 `editor`).
+
 방향(규칙과 설계를 함께, 0 → 1 → 2 → 3)은 메인테이너가 정했다(2026-11-28). 이 ADR의 결정은 Claude가 정했다(메인테이너 위임: "각 단계를 알아서 진행해주세요.", 확인받지 않음). 승인도 본체(Claude)가 위임으로 대신했고(2026-11-29), 메인테이너가 확인해 승인했다(2026-11-29). 스파이크 코드는 merge하지 않고 구현 때 묶음마다 정리해 옮긴다.
 
 > [!question] 미결정
@@ -108,3 +168,33 @@ superseded-by:
 - 좋아지는 점: 조작 규칙의 "블록 종류" 표와 코드의 요소가 대응한다. 새 종류를 추가할 때 수정하는 곳이 모델 타입, 기술자의 한 줄, 모양, 파일 형식, 텍스트 형식, 키 · 아이콘, 문구이고, 명령과 `editor`의 로직은 수정하지 않는다. 컴파일러가 확인하지 못하던 `if` 비교와 손으로 기술한 목록이 없어지고, 남은 경계는 검사가 지킨다. 무작위 명령열 테스트와 종류마다의 왕복 테스트가 종류의 목록에서 생성되어 새 종류를 자동으로 포함한다.
 - 감수하는 점: 리팩터링의 비용과 회귀 위험(1단계의 남은 묶음과 같은 파일을 수정한다). 메시지 키와 사유 코드의 이름이 바뀐다(화면의 문장은 같다). 기술자의 타입 선언을 읽으려면 TypeScript의 매핑 타입을 알아야 한다. 새 변형은 여전히 속성과 그것을 읽는 코드를 함께 추가한다. 문서를 순회하는 함수가 블록마다 줄의 목록을 만들어 조금 느려진다([[block-kind-descriptor-spike#6.2 새 종류를 실제로 추가하기]]의 성능 표). 표현의 모듈(모양 · 파일 읽기 · 명령 제목의 문구)에는 컴파일러가 검출하지 못하는 곳이 남고, 테스트와 검사로 확인한다.
 - 후속 작업: [[03-quality-attribute-scenarios#QA-12 블록 종류 추가|QA-12]]의 응답과 응답 측정을 이 결정에 맞춰 다시 기술(제안으로 반영함). 구현하면 [[01-architecture#4.6 조작 규칙과 구성 요소의 대응]]의 "블록 종류의 표" 줄, [[01-model]] 1.4 · 4장(`ReasonCode`), [[03-editor]] 3.5, [[07-coding-guide]] 4장을 수정하고, 영향받는 승인 ADR에 "이후 변경"을 추가한다([[0003-typescript|ADR-0003]]의 완전성 검사와 QA-12, [[0052-endless-exit-parallel-blocks|ADR-0052]]의 "바뀌는 곳이 `core`와 키 표에 머문다"). 필드의 기술자([[interaction-abstraction-review#5.2 단계]]의 3단계)는 정하면 별도의 ADR로 기록한다.
+
+그림 3. 새 종류 하나를 추가할 때 고치는 곳과 고치지 않는 곳.
+
+```mermaid
+flowchart LR
+  NEW(["새 블록 종류"])
+  subgraph EDIT["고치는 곳: 빠뜨리면 컴파일러 · 검사 · 생성 테스트가 알림"]
+    direction TB
+    E1["모델 타입 (types)"]
+    E2["기술자의 한 줄"]
+    E3["모양: layout · render · export"]
+    E4["파일 형식 · 텍스트 형식"]
+    E5["키 글자 · 아이콘 (block-kind-ui)"]
+    E6["화면 언어의 문구"]
+  end
+  subgraph KEEP["고치지 않는 곳"]
+    direction TB
+    K1["core의 편집 명령"]
+    K2["editor의 명령 · 세션 · 컨테이너 트리"]
+    K3["테스트의 종류 목록 (표에서 생성)"]
+  end
+  NEW --> EDIT
+  NEW -. "기술자를 읽어 저절로 따라옴" .-> KEEP
+  classDef edit fill:#e3f1e3,stroke:#3c7a45,color:#1d2330
+  classDef keep fill:#e1e4e9,stroke:#5d6676,stroke-dasharray: 5 4,color:#1d2330
+  class E1,E2,E3,E4,E5,E6 edit
+  class K1,K2,K3 keep
+```
+
+범례: 초록 상자는 새 종류마다 고치는 곳, 회색 점선 상자는 고치지 않고 기술자를 읽어 새 종류를 다루는 곳이다. 스파이크에서 변환한 코드에 새 종류 하나를 실제로 추가했을 때 고친 소스 파일은 16개였고 로직 파일은 없었다.
