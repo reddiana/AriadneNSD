@@ -27,7 +27,8 @@ const repo = path.resolve(repoArg)
 const content = path.resolve(contentArg)
 const PUBLISHED = ["docs", "atelier", "til"]
 // 폴더째 펴내지 않는 곳에서 펴내는 문서
-const PUBLISHED_FILES = ["journal/name-story.md", "journal/logo-source.md"]
+// journal의 README도 싣는다: 목록에 폴더 이름 대신 "여정 기록"이 보이게(2026-11-29, 메인테이너)
+const PUBLISHED_FILES = ["journal/README.md", "journal/name-story.md", "journal/logo-source.md"]
 const GITHUB = "https://github.com/reddiana/AriadneNSD/blob/main/"
 // 사이트에서는 앞의 번호를 뺀 이름으로 싣는 폴더: 저장소의 폴더 → 사이트의 폴더.
 // 경로로 건 위키링크도 함께 바꾼다(2026-11-29, 메인테이너: "publishing하면서 앞에 숫자를 빼주세요")
@@ -197,7 +198,8 @@ for (const [from, to] of Object.entries(SITE_DIRS)) {
   if (fs.existsSync(path.join(content, from))) fs.renameSync(path.join(content, from), path.join(content, to))
 }
 for (const rel of publishedFiles) {
-  const d = path.join(content, rel)
+  // 폴더의 README는 그 폴더의 첫 페이지(index)로(사이트 목록에 폴더 이름 대신 README의 title이 보임)
+  const d = path.join(content, rel.replace(/(^|\/)README\.md$/, "$1index.md"))
   fs.mkdirSync(path.dirname(d), { recursive: true })
   copyFile(path.join(repo, rel), d, rel.split("/").at(-1))
 }
