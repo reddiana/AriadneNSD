@@ -1,6 +1,7 @@
 // What a command acts on, found in the container tree (ADR-0054, interaction rules "명령마다 받는
 // 대상", C1). Table 1 is one function: the selected thing and the containers around it, nearest
-// first (`chainOf`). A command says which links it takes (table 2) and takes the first. Inside an
+// first (`chainOf`). Table 2, which links each command takes, is `commands/command-table`; the
+// command takes the first one. What folds in whose place is here (`foldTargets`). Inside an
 // opened call block the same walk runs on the nodes drawn there, so there is no second copy for
 // call sites.
 import type { Id, Path, Seq } from '@ariadne-nsd/core';
@@ -171,9 +172,9 @@ export function chainOf(tree: ContainerTree, selection: Selection | null): Reado
 }
 
 /**
- * The branch a branch command acts on, and a move to the left or right: the selected label's, or
- * the nearest around the selection. Branches shown inside an opened call block cannot be edited
- * there, so they do not count (C5).
+ * The branch a branch command acts on (inserting or deleting a branch, editing its label): the
+ * selected label's, or the nearest around the selection. Branches shown inside an opened call
+ * block cannot be edited there, so they do not count (C5).
  */
 export function branchOf(chain: ReadonlyArray<Link>): Id | null {
   for (const link of chain) {

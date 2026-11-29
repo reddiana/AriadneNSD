@@ -194,14 +194,8 @@ const around: Readonly<Record<SelectionKind, ReadonlyArray<TargetKind>>> = {
   peek: ['region', 'branch', 'inside', 'block', 'opened'],
 };
 
-const selectionKinds: ReadonlyArray<SelectionKind> = [
-  'blocks',
-  'branchLabel',
-  'head',
-  'fold',
-  'missingDefault',
-  'peek',
-];
+/** Every kind of selection: the keys of the two tables above, so a new kind is added there. */
+const selectionKinds = Object.keys(selectedAs) as ReadonlyArray<SelectionKind>;
 
 /**
  * The kinds of selection a row can apply to: the cells of its matrix row that are not "거절".
