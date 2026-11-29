@@ -19,7 +19,7 @@
     "co-change:write": "node scripts/co-change.mjs --write",
     "co-change:check": "node scripts/co-change.mjs --check",
     "typecheck": "pnpm -r --parallel typecheck",
-    "lint": "eslint .",
+    "lint": "eslint . && node --test eslint-rules/block-kind-compare.test.js",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "deps": "depcruise apps packages skills",

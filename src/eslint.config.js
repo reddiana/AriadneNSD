@@ -3,6 +3,7 @@ import js from '@eslint/js';
 import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import { blockKindCompare } from './eslint-rules/block-kind-compare.js';
 
 const configFiles = ['**/*.config.{js,ts,cjs,mjs}', '**/.dependency-cruiser.cjs'];
 
@@ -90,6 +91,25 @@ export default tseslint.config(
         },
       ],
     },
+  },
+  {
+    // ADR-0055: outside the block kind table, the drawing and the format modules, a block's kind is
+    // compared with one kind that has a feature of its own, never with two or with a plain kind.
+    files: ['packages/*/src/**/*.{ts,tsx}', 'apps/*/src/**/*.{ts,tsx}'],
+    ignores: [
+      '**/*.test.{ts,tsx}',
+      '**/*.bench.ts',
+      '**/*test-support*',
+      '**/test-setup.ts',
+      '**/testing.ts',
+      '**/testing/**',
+      '**/rules/**',
+      '**/legacy/**',
+      '**/scripts/**',
+      '**/e2e/**',
+    ],
+    plugins: { ariadne: { rules: { 'block-kind-compare': blockKindCompare } } },
+    rules: { 'ariadne/block-kind-compare': 'error' },
   },
   {
     files: ['**/*.test.{ts,tsx}', '**/*.bench.ts', '**/e2e/**', '**/scripts/**'],
