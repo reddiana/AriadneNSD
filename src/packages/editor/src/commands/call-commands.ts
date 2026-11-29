@@ -1,20 +1,19 @@
 // The call block commands (R-BLK-07, interaction rules "호출 블록").
 import type { CommandSpec, PickerItem } from '../contracts';
 import { message } from '../i18n/messages';
-import { indexDoc } from '../model/doc-index';
-import type { After } from '../session/session';
+import { created, keep } from '../session/session';
 import type { EditorState } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { spotKinds, spotOf } from '../model/tree-place';
 import { diagramOf, selectBlock } from '../state/selection';
 import type { Applies } from './spec';
 import { spec } from './spec';
-import type { Content, Diagram, Id, Side, View } from '@ariadne-nsd/core';
+import type { Diagram, Id, Side, View } from '@ariadne-nsd/core';
 import {
+  andThen,
   foldedAfterInline,
   hasOwnSite,
   headName,
-  headParams,
   inlineMethod,
   insertCall,
   insertNamedCall,
@@ -26,14 +25,7 @@ import {
   sitePrefix,
 } from '@ariadne-nsd/core';
 import type { Found, CommandContext, PutOp } from './command-helpers';
-import {
-  oneBlock,
-  appliesIf,
-  selectTouched,
-  currentDiagram,
-  methodsOf,
-  afterHead,
-} from './command-helpers';
+import { oneBlock, appliesIf, selectTouched, currentDiagram, methodsOf } from './command-helpers';
 
 export function callCommands(ctx: CommandContext) {
   const { deps, session, index, content, insertWhen, putAt } = ctx;
@@ -69,24 +61,6 @@ export function callCommands(ctx: CommandContext) {
     return { method: methods[chosen] ?? null, isNamed: chosen === methods.length + 1 };
   };
 
-  /** After a call by a written name is made: its name is typed at once (R-BLK-08). */
-  const afterNamed = (call: Id, made: Content): After => ({
-    selection: selectBlock(indexDoc(made), call),
-    edit: { field: { kind: 'call', block: call, part: 'name' }, caret: 'selectAll' },
-  });
-
-  /** After inserting a call block: select it and type its arguments (or result) at once. */
-  const afterCall = (method: Diagram, call: Id, made: Content): After => {
-    const receives = method.head !== null && headParams(method.head) !== null;
-    return {
-      selection: selectBlock(indexDoc(made), call),
-      edit: {
-        field: { kind: 'call', block: call, part: receives ? 'args' : 'result' },
-        caret: 'end',
-      },
-    };
-  };
-
   const runInsertCall = async (side: Side): Promise<void> => {
     const selection = session.state.selection;
     const picked = await pickMethod(null);
@@ -104,22 +78,6 @@ export function callCommands(ctx: CommandContext) {
         ? newMethodAndCall(made, { ...place, after: beside, ids })
         : insertCall(made, { ...place, diagram: method.id, ids });
     };
-    const after = (ok: {
-      readonly content: Content;
-      readonly touched: ReadonlyArray<Id>;
-    }): After => {
-      const [first, second] = ok.touched;
-      if (isNamed) {
-        return first === undefined ? { selection: null } : afterNamed(first, ok.content);
-      }
-      if (method === null) {
-        // A new Method: its name is written now, and the call block follows it (ADR-0022).
-        return first === undefined ? { selection: null } : afterHead(first, true);
-      }
-      return first === undefined
-        ? { selection: null }
-        : afterCall(method, second ?? first, ok.content);
-    };
     const current =
       selection === null ? currentDiagram(index(), { ...session.state, selection }) : null;
     const spot = spotOf(session.tree(), selection, side, current);
@@ -129,7 +87,7 @@ export function callCommands(ctx: CommandContext) {
     }
     // A new branch beside a label takes the call block (UX BL3). Its label opens, unless a name
     // comes first: that of the new Method, or the written one.
-    putAt(spot, side, op, after, method === null || isNamed ? after : undefined);
+    putAt(spot, side, op, created, method === null || isNamed ? 'filled' : 'label');
   };
 
   const insertCallSpecs: ReadonlyArray<CommandSpec> = [
@@ -176,13 +134,10 @@ export function callCommands(ctx: CommandContext) {
       if (picked === null) {
         return;
       }
-      const keep = (): After => ({ selection: session.state.selection });
       if (picked.isNamed) {
         // The name it shows now is where the written name starts (UX CB6).
         const shown = block?.kind === 'call' ? session.callName(block) : '';
-        session.commit(nameCallTarget(content(), { block: call, name: shown }), (ok) =>
-          afterNamed(call, ok.content),
-        );
+        session.commit(nameCallTarget(content(), { block: call, name: shown }), created);
         return;
       }
       if (picked.method !== null) {
@@ -195,15 +150,18 @@ export function callCommands(ctx: CommandContext) {
         after: diagramOf(index(), state.selection),
         ids: session.ids(),
       });
-      const [diagram] = made.ok ? made.touched : [];
-      if (!made.ok || diagram === undefined) {
-        if (!made.ok) {
-          session.refuse(made.reason);
-        }
-        return;
-      }
-      session.commit(setCallTarget(made.content, { block: call, diagram }), () =>
-        afterHead(diagram, true),
+      session.commit(
+        andThen(
+          made,
+          (next) => {
+            const [diagram] = next.touched;
+            return diagram === undefined
+              ? next
+              : setCallTarget(next.content, { block: call, diagram });
+          },
+          'first',
+        ),
+        created,
       );
     },
     menu: { menu: 'diagram', group: 4, order: 1 },
@@ -230,10 +188,7 @@ export function callCommands(ctx: CommandContext) {
    * that name to it, and goes to its header, in one undo step (UX CB15).
    */
   const runMakeMethod = (call: Id): void => {
-    session.commit(makeMethod(content(), { block: call, ids: session.ids() }), (ok) => {
-      const [diagram] = ok.touched;
-      return { selection: diagram === undefined ? null : { kind: 'head', diagram } };
-    });
+    session.commit(makeMethod(content(), { block: call, ids: session.ids() }));
   };
 
   const makeMethodSpec = spec('call.makeMethod', {

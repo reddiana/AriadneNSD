@@ -5,6 +5,7 @@ import { message } from '../i18n/messages';
 import { indexDoc, isOpenable } from '../model/doc-index';
 import { spotKinds, spotOf } from '../model/tree-place';
 import type { Selection } from '../state/selection';
+import { created } from '../session/session';
 import { applies, blocksOf, rows, take } from './command-table';
 import { spec } from './spec';
 import type { Block, BlockKind, Id, NewBlockKind, Side, View } from '@ariadne-nsd/core';
@@ -23,7 +24,7 @@ import type { CommandContext } from './command-helpers';
 import { blockKinds, wrapKinds, selectTouched, currentDiagram } from './command-helpers';
 
 export function insertWrapCommands(ctx: CommandContext) {
-  const { session, index, content, afterInsert, insertWhen, putAt } = ctx;
+  const { session, index, content, insertWhen, putAt } = ctx;
 
   // Insert, wrap.
 
@@ -48,7 +49,7 @@ export function insertWrapCommands(ctx: CommandContext) {
           kind,
           ids,
         }),
-      afterInsert,
+      created,
     );
   };
 
@@ -92,7 +93,7 @@ export function insertWrapCommands(ctx: CommandContext) {
         if (target === null) {
           return;
         }
-        session.commit(wrap(content(), { target, kind, ids: session.ids() }), afterInsert);
+        session.commit(wrap(content(), { target, kind, ids: session.ids() }), created);
       },
       menu: { menu: 'diagram', group: 2, order: order + 1, submenu: 'wrap' },
     }),

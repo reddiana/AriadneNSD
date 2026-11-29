@@ -95,6 +95,7 @@ export type LoadOptions = {
 };
 
 export type { After } from './after';
+export { created, keep } from './after';
 
 /** An `After` with its rules worked out for one result. */
 type Resolved = {
