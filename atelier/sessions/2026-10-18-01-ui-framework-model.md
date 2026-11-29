@@ -55,7 +55,7 @@ date: 2026-10-18
 	- MD3: 메인테이너 **"1번으로 하되, if처럼 보이게 될 것이라면 if블록으로 변환할지 물어보게 해주세요. 또, if블록에서 `+`를 누르면 case블록으로 변환할지 물어보게 해주세요."** 이어서 **"코드 리버스엔지니어링 할 때, default만 있는 코드는 문제가 되지 않을까요?"** → 모델은 넓게(default 없음 · default만 허용), 편집 명령은 좁게
 7. **inbox 다섯 항목**(위 원문). 1 · 2는 바로 반영, 3~5는 시안 M24에서 모두 1번: 빈 갈래 `∅`, 머리 모양 "제목처럼"은 이름 + 딱지, 두 키 조합은 0.4초 뒤 화면 아래 안내 상자
 8. 메인테이너: **"오늘은 여기까지. 안녕히"** → 마무리하고 push
-9. 메인테이너: **"inbox에 추가한게 더 있어요. 이거까지 합시다."** → 아래 "inbox 원문 (마무리 뒤)"의 물음. 05가 DR로 옮겨지지 않은 까닭(DR-0001의 범위 밖, 같은 날 Claude가 적은 규칙)을 답하고, 결정이 흩어진 모습과 모으는 안 셋을 시안 M25로. D1 1번 → [[dr-0012-decisions-in-atelier|DR-0012]]. `05-ux-decisions`를 [[ux-decisions|UX 결정 모음]]으로 옮기고, 열린 물음은 [[02-interaction-rules#9. 미결정 사항]]으로, 오늘의 날짜 꼬리표는 결정 모음 링크로 바꿈
+9. 메인테이너: **"inbox에 추가한게 더 있어요. 이거까지 합시다."** → 아래 "inbox 원문 (마무리 뒤)"의 물음. 05가 DR로 옮겨지지 않은 까닭(DR-0001의 범위 밖, 같은 날 Claude가 적은 규칙)을 답하고, 결정이 흩어진 모습과 모으는 안 셋을 시안 M25로. D1 1번 → [[dr-0012-decisions-in-atelier|DR-0012]]. `05-ux-decisions`를 [[ux-decisions|UX 결정 모음]]으로 옮기고, 열린 물음은 [[02-interaction-rules#미결정 사항]]으로, 오늘의 날짜 꼬리표는 결정 모음 링크로 바꿈
 
 ## 결정
 
@@ -67,7 +67,7 @@ date: 2026-10-18
 | 둘레의 화면 부품은 React | [[0010-ui-framework\|ADR-0010]] 승인 |
 | 모델 초안, MD1~MD3, Case는 모델은 넓게 명령은 좁게 | [[01-model]], [[02-interaction-rules]] |
 | 결정의 원본은 모두 `atelier/`에, 작은 UX 결정은 UX 결정 모음 하나에 | [[dr-0012-decisions-in-atelier\|DR-0012]], DR-0001 이후 변경, CLAUDE.md |
-| If 갈래 이름 고치기, default 이름 오른쪽 정렬, 빈 갈래 `∅`, 머리 모양 고르기, 두 키 조합 안내 | 요구사항 [[01-requirements#^r-edit\|R-EDIT-12]] · [[01-requirements#^r-lay\|R-LAY-09]] · [[01-requirements#^r-lay\|R-LAY-10]] · [[01-requirements#^r-edit\|R-EDIT-04]], [[04-visual-design]], [[03-keymap]] |
+| If 갈래 이름 고치기, default 이름 오른쪽 정렬, 빈 갈래 `∅`, 머리 모양 고르기, 두 키 조합 안내 | 요구사항 [[01-requirements#^r-edit\|R-EDIT-12]] · [[01-requirements#^r-lay\|R-LAY-09]] · [[01-requirements#^r-lay\|R-LAY-10]] · [[01-requirements#^r-edit\|R-EDIT-04]], [[09-visual-design]], [[08-keymap]] |
 
 새 시안: M22(UI 프레임워크, 크기를 잰 스파이크 포함), M23(모델 설계의 물음), M24(빈 갈래 · 머리 모양 · 키 안내), M25(결정을 한곳에) → [[sketchbook]]
 

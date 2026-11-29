@@ -1,4 +1,4 @@
-// The examples modal (R-EDIT-25, 05-screen-layout "예제", UX EX2 · EX3): ten examples, then
+// The examples modal (R-EDIT-25, 10-screen-layout "예제", UX EX2 · EX3): ten examples, then
 // "blank document" and "open file…", on a 4 × 3 grid. It welcomes a first-time visitor once and
 // also opens from the toolbar's "예제" and Help › Examples…, with other words at the top.
 

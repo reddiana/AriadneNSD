@@ -24,7 +24,7 @@ describe('reading keys (03-editor 4)', () => {
     expect(strokeOf(key('KeyH', { altKey: true }))).toBe('Alt+h');
   });
 
-  it('T-0245: 03-keymap: symbols, named keys and modifiers alone', () => {
+  it('T-0245: 08-keymap: symbols, named keys and modifiers alone', () => {
     expect(strokeOf(key('BracketLeft', { shiftKey: true }))).toBe('{');
     expect(strokeOf(key('BracketRight'))).toBe(']');
     expect(strokeOf(key('Slash', { shiftKey: true }))).toBe('?');
@@ -61,7 +61,7 @@ describe('reading keys (03-editor 4)', () => {
     expect(readKey(keyBindings, 'g', 'Escape', normal)).toMatchObject({ isEscape: true });
   });
 
-  it('T-0248: 03-keymap: o, O and x act on branches while a branch label is selected', () => {
+  it('T-0248: 08-keymap: o, O and x act on branches while a branch label is selected', () => {
     const onLabel = { mode: 'normal' as const, selection: 'branchLabel' as const };
     expect(readKey(keyBindings, null, 'o', onLabel)).toMatchObject({
       binding: { command: 'branch.insert' },
@@ -74,7 +74,7 @@ describe('reading keys (03-editor 4)', () => {
     });
   });
 
-  it('T-0249: 03-keymap: a p and A p insert a process block like o and O', () => {
+  it('T-0249: 08-keymap: a p and A p insert a process block like o and O', () => {
     expect(readKey(keyBindings, 'a', 'p', normal)).toMatchObject({
       binding: { command: 'block.insert.process' },
     });
@@ -83,7 +83,7 @@ describe('reading keys (03-editor 4)', () => {
     });
   });
 
-  it('T-0250: 03-keymap: in a range (v), d cuts at once and s waits for a kind', () => {
+  it('T-0250: 08-keymap: in a range (v), d cuts at once and s waits for a kind', () => {
     const visual = { mode: 'visual' as const, selection: 'blocks' as const };
     expect(readKey(keyBindings, null, 'd', visual)).toMatchObject({
       binding: { command: 'edit.cut' },

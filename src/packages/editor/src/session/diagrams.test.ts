@@ -506,7 +506,7 @@ describe('call blocks (interaction rules "호출 블록")', () => {
     expect(engine.session.state.undo).toHaveLength(1);
   });
 
-  it('T-0224: 03-keymap: closing the list inserts nothing', async () => {
+  it('T-0224: 08-keymap: closing the list inserts nothing', async () => {
     const engine = testEngine(sample());
     select(engine, 'a');
     engine.run('block.insert.call');

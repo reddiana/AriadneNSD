@@ -16,7 +16,7 @@ tags:
 ## 결정
 
 - 매듭은 커밋까지. push와 전체 검사(`pnpm test-list:strict`, `pnpm check`, `pnpm e2e`)는 마무리 때만. 검사를 마무리로 옮긴 것은 Claude의 판단("push 전에 한 번"이므로) — 매듭 때도 검사를 원하면 다시 정함
-- 확대 · 축소 정리: [[ux-decisions#ZM1. 툴바의 확대 · 축소 버튼|ZM1]], [[05-screen-layout]] · [[03-editor]]의 툴바 설명, `dropdown.tsx` 주석
+- 확대 · 축소 정리: [[ux-decisions#ZM1. 툴바의 확대 · 축소 버튼|ZM1]], [[10-screen-layout]] · [[03-editor]]의 툴바 설명, `dropdown.tsx` 주석
 
 ## 남은 일 (마무리 때)
 

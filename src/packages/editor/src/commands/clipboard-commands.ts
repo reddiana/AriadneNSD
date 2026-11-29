@@ -238,7 +238,7 @@ export function clipboardCommands(ctx: CommandContext) {
 
   const deleteSpec = spec('edit.delete', {
     edits: true,
-    // On a header, Delete removes the header (03-keymap); on a branch label, the branch, as the
+    // On a header, Delete removes the header (08-keymap); on a branch label, the branch, as the
     // keys do (interaction rules "분기 라벨 선택").
     row: rows.delete,
     when: (state) => applies(rows.delete, session.tree(), state.selection),

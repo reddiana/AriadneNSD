@@ -39,7 +39,7 @@ inbox는 비어 있었다.
 메인테이너: "지난번 push한 CI와 Pages가 통과했습니다. 8과 9를 먼저 해 주세요 / 우리의 로드맵을 README에서 방문자들에게 안내해주면 좋겠어요."
 
 - 패키지 넷과 `version.ts`를 `0.1.0`으로. 어긋나면 `version.test.ts`가 실패. 버전은 이미 도움말 › AriadneNSD에 대하여에 보이던 자리
-- 알림 "AriadneNSD는 아직 1.0 전입니다. 지금 저장한 파일은 뒤의 버전에서 열리지 않을 수 있습니다.": 첫 방문 모달의 맨 아래, 도움말 › AriadneNSD에 대하여, README의 MVP 안내 → [[05-screen-layout]]
+- 알림 "AriadneNSD는 아직 1.0 전입니다. 지금 저장한 파일은 뒤의 버전에서 열리지 않을 수 있습니다.": 첫 방문 모달의 맨 아래, 도움말 › AriadneNSD에 대하여, README의 MVP 안내 → [[10-screen-layout]]
 - 판을 내는 순서(버전 다섯 곳, "이 버전에서 바뀐 것" 문구, 주석 태그, GitHub Releases)를 `src/README.md`에. 처음에 가벼운 태그를 달았다가, `git push --follow-tags`가 주석 태그만 올려서 `v0.1.0`을 주석 태그로 다시 닮
 - README에 "로드맵" 표: 웹 MVP(지금) → 웹 베타 · Obsidian 베타 → 웹 1.0 → Obsidian 1.0 → 데스크톱 → 그 뒤. 배포 순서 문단은 표로 합침. 데스크톱의 OS는 정하지 않아 적지 않음
 - `pnpm check`, E2E 46개 통과

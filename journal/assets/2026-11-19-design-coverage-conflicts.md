@@ -111,7 +111,7 @@ updated: 2026-11-19
 
 **문서:** `docs/02-ux-design/02-interaction-rules.md:283`: "실행 방법: 단축키, 컨텍스트 메뉴, 툴바 모두 지원한다." (감싸기 · 풀기 절)
 
-**앱:** `src/packages/editor/src/commands/editor-commands.ts:572` `block.unwrap`에는 툴바 자리가 없습니다. 메뉴 · 컨텍스트 메뉴 · 키(`ds`)로 실행합니다. 감싸기는 툴바에 있습니다. [[05-screen-layout|화면 배치]]의 툴바 목록에도 풀기가 없습니다.
+**앱:** `src/packages/editor/src/commands/editor-commands.ts:572` `block.unwrap`에는 툴바 자리가 없습니다. 메뉴 · 컨텍스트 메뉴 · 키(`ds`)로 실행합니다. 감싸기는 툴바에 있습니다. [[10-screen-layout|화면 배치]]의 툴바 목록에도 풀기가 없습니다.
 
 **맞출 때의 영향**
 

@@ -5,212 +5,33 @@
 // Headers are drawn "as a title" (the new document's header shape) except where the picture is
 // about the header shapes. Output: docs/02-ux-design/assets/<name>.png, which are committed.
 //   pnpm --filter @ariadne-nsd/web doc-shots
-import { inflateRawSync } from 'node:zlib';
-import { fileURLToPath } from 'node:url';
-
-import type { Browser, CDPSession, Page } from '@playwright/test';
+import type { CDPSession, Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
-import { drawnText, openApp, skipWelcome } from '../e2e/support';
+import { drawnText } from '../e2e/support';
 
-const assets = new URL('../../../../docs/02-ux-design/assets/', import.meta.url);
-
-function assetPath(name: string): string {
-  return fileURLToPath(new URL(name, assets));
-}
-
-// ---------------------------------------------------------------------------------------------
-// Models
-
-type Json = Record<string, unknown>;
-type Model = {
-  settings: Json;
-  diagrams: { id: string; head?: Json; body: Json[]; folds?: Json[] }[];
-  view: { folded: string[]; opened: string[][]; bands: boolean; resultSymbol: string };
-} & Json;
-
-let blockId = 0;
-function id(prefix: string): string {
-  blockId += 1;
-  return `${prefix}${String(blockId)}`;
-}
-function proc(text: string): Json {
-  return { id: id('b'), kind: 'process', text };
-}
-function loop(kind: 'while' | 'doWhile' | 'for', text: string, body: Json[]): Json {
-  return { id: id('b'), kind, text, body };
-}
-function ifBlock(text: string, yes: Json[], no: Json[]): Json {
-  return {
-    id: id('b'),
-    kind: 'if',
-    text,
-    yes: { id: id('r'), body: yes },
-    no: { id: id('r'), body: no },
-  };
-}
-function caseBlock(text: string, arms: ReadonlyArray<readonly [string, Json[]]>): Json {
-  const branches = arms.filter(([label]) => label !== 'default');
-  const fallback = arms.find(([label]) => label === 'default');
-  return {
-    id: id('b'),
-    kind: 'case',
-    text,
-    arms: branches.map(([label, body]) => ({ id: id('r'), label, body })),
-    ...(fallback === undefined ? {} : { otherwise: { id: id('r'), body: fallback[1] } }),
-  };
-}
-
-function model(
-  diagrams: Model['diagrams'],
-  settings: Json = {},
-  view: Partial<Model['view']> = {},
-): Model {
-  return {
-    format: 'ariadne-nsd',
-    version: 1,
-    settings: {
-      textKind: 'plain',
-      theme: 'default',
-      headStyle: 'title',
-      locale: 'ko',
-      ...settings,
-    },
-    diagrams,
-    view: { folded: [], opened: [], bands: true, resultSymbol: '←', ...view },
-  };
-}
-
-/** A copy of an example as the app builds it (Korean, header as the user chose: "title"). */
-async function exampleModel(browser: Browser, exampleId: string): Promise<Model> {
-  const context = await browser.newContext({ locale: 'ko-KR' });
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  const page = await context.newPage();
-  await openApp(page);
-  await page.locator('.ans-toolbar [data-command="help.examples"]').click();
-  await page.locator(`[data-example="${exampleId}"]`).click();
-  await page.waitForTimeout(300);
-  await page.getByRole('button', { name: '파일' }).click();
-  await page.getByRole('menuitem', { name: '공유 링크 복사' }).click();
-  await expect(page.locator('.ans-statusbar')).toContainText('공유 링크');
-  const link = await page.evaluate(() => navigator.clipboard.readText());
-  await context.close();
-  const packed = link.split('#ns1.d.')[1] ?? '';
-  const envelope = JSON.parse(
-    inflateRawSync(Buffer.from(packed, 'base64url')).toString('utf8'),
-  ) as {
-    model: Model;
-  };
-  return envelope.model;
-}
-
-/** Every block, branch and fold region of a model, depth first. */
-function walk(value: unknown, visit: (node: Json) => void): void {
-  if (Array.isArray(value)) {
-    for (const item of value) walk(item, visit);
-    return;
-  }
-  if (value !== null && typeof value === 'object') {
-    visit(value as Json);
-    for (const child of Object.values(value)) walk(child, visit);
-  }
-}
-
-function find(m: Model, test: (node: Json) => boolean): Json {
-  let found: Json | undefined;
-  walk(m.diagrams, (node) => {
-    if (found === undefined && test(node)) found = node;
-  });
-  if (found === undefined) throw new Error('no such node in the model');
-  return found;
-}
-
-// ---------------------------------------------------------------------------------------------
-// The app
-
-/** Opens `m` in the editor (a share link opens in view mode; "편집하기" leaves it). */
-async function openModel(page: Page, m: Model, name = '예제.ns.svg'): Promise<void> {
-  await skipWelcome(page);
-  const envelope = JSON.stringify({ name, model: m });
-  // A fresh load each time: on an open page a new fragment is a hash change, not a new start.
-  await page.goto('about:blank');
-  await page.goto(`./#ns1.u.${encodeURIComponent(envelope)}`);
-  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
-  await page.locator('.ans-viewbar').getByRole('button', { name: '편집하기' }).click();
-  await expect(page.locator('.ans-toolbar')).toBeVisible();
-  await settle(page);
-}
-
-/** Waits for the fonts and a redraw, and parks the mouse where it shows no hover. */
-async function settle(page: Page): Promise<void> {
-  await page.mouse.move(page.viewportSize()?.width ?? 0, 300);
-  await page.evaluate(() => document.fonts.ready);
-  await page.waitForTimeout(350);
-}
-
-/** Lets go of the selection (Esc twice). */
-async function deselect(page: Page): Promise<void> {
-  await page.locator('.ans-canvas[tabindex]').focus();
-  await page.keyboard.press('Escape');
-  await page.keyboard.press('Escape');
-  await page.locator('.ans-canvas[tabindex]').evaluate((element) => {
-    (element as HTMLElement).blur();
-  });
-}
-
-async function select(page: Page, text: string): Promise<void> {
-  await drawnText(page, text).click();
-}
-
-type Box = { x: number; y: number; width: number; height: number };
-
-async function boxOf(page: Page, selector: string): Promise<Box> {
-  const box = await page.locator(selector).first().boundingBox();
-  if (box === null) throw new Error(`${selector} is not on the screen`);
-  return box;
-}
-
-function union(...boxes: ReadonlyArray<Box>): Box {
-  const x = Math.min(...boxes.map((b) => b.x));
-  const y = Math.min(...boxes.map((b) => b.y));
-  const right = Math.max(...boxes.map((b) => b.x + b.width));
-  const bottom = Math.max(...boxes.map((b) => b.y + b.height));
-  return { x, y, width: right - x, height: bottom - y };
-}
-
-function grow(box: Box, pad: number): Box {
-  return {
-    x: Math.floor(box.x - pad),
-    y: Math.floor(box.y - pad),
-    width: Math.ceil(box.width + 2 * pad),
-    height: Math.ceil(box.height + 2 * pad),
-  };
-}
-
-/**
- * The paper (`.ans-document`) has a 24px margin around the drawing (04-visual-design 5). Diagram
- * pictures keep 12px of it: white all round, the same in every picture.
- */
-const paperTrim = 12;
-
-/** Saves the drawing on its paper, with the common white margin. */
-async function drawingShot(page: Page, name: string): Promise<Box> {
-  await settle(page);
-  const clip = grow(await boxOf(page, '.ans-document'), -paperTrim);
-  await page.screenshot({ path: assetPath(name), clip });
-  return clip;
-}
-
-/** The margin of a picture that shows the paper on the canvas (with a hint or a pointer). */
-const canvasPad = 16;
-
-/** Saves the paper and what floats over it on the canvas, with the common margin. */
-async function canvasShot(page: Page, name: string, extra: ReadonlyArray<Box> = []): Promise<Box> {
-  await settle(page);
-  const clip = grow(union(await boxOf(page, '.ans-document'), ...extra), canvasPad);
-  await page.screenshot({ path: assetPath(name), clip });
-  return clip;
-}
+import {
+  assetPath,
+  boxOf,
+  canvasShot,
+  caseBlock,
+  deselect,
+  drawingShot,
+  exampleModel,
+  find,
+  grow,
+  ifBlock,
+  loop,
+  model,
+  openModel,
+  paperTrim,
+  proc,
+  resetBlockIds,
+  select,
+  settle,
+  union,
+} from './support';
+import type { Box, Json, Model } from './support';
 
 // ---------------------------------------------------------------------------------------------
 // The scenes
@@ -427,7 +248,7 @@ test('the four themes', async ({ page }) => {
     );
   const shots: string[] = [];
   for (const theme of ['default', 'dark', 'high-contrast', 'print']) {
-    blockId = 0;
+    resetBlockIds();
     await openModel(page, sample(theme), '합계.ns.svg');
     await deselect(page);
     await settle(page);
@@ -451,7 +272,7 @@ test('the four themes', async ({ page }) => {
 });
 
 // ---------------------------------------------------------------------------------------------
-// The screen layout (05-screen-layout): the app with each part outlined and numbered
+// The screen layout (10-screen-layout): the app with each part outlined and numbered
 
 type Callout = {
   readonly n: number;

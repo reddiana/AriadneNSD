@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { displayKey, isStandardKey, menuKey, nextStep, splitKeys } from './keys';
 
 describe('keys', () => {
-  it('T-0273: 03-keymap: tells standard keys from Vim keys', () => {
+  it('T-0273: 08-keymap: tells standard keys from Vim keys', () => {
     expect(isStandardKey('Ctrl+X')).toBe(true);
     expect(isStandardKey('Delete')).toBe(true);
     expect(isStandardKey('F2')).toBe(true);

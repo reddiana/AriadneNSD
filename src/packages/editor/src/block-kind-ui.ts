@@ -1,4 +1,4 @@
-// How the editor's UI offers each creatable block kind (ADR-0055, 06-web 7, 03-keymap):
+// How the editor's UI offers each creatable block kind (ADR-0055, 06-web 7, 08-keymap):
 // its letter after `a`, `A` and `s`, whether it has a toolbar button, and the toolbar and menu
 // order. Kept in `editor`, not in core's table: keys and buttons are screen choices.
 import type { NewBlockKind, WrapKind } from '@ariadne-nsd/core';

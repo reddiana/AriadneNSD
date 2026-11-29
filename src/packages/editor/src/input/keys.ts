@@ -1,4 +1,4 @@
-// The key table and the key reader (03-editor 4, 03-keymap). The table is data: the shortcut
+// The key table and the key reader (03-editor 4, 08-keymap). The table is data: the shortcut
 // list, the command palette and the menus show the same entries as the dispatcher uses.
 import { isControlKind } from '@ariadne-nsd/core';
 
@@ -17,14 +17,14 @@ export type KeyBinding = {
   readonly args?: unknown;
   /** Only while this kind of thing is selected. Listed before the general binding of the key. */
   readonly selection?: SelectionKind;
-  /** `visual`: only while selecting a range with `v` (03-keymap). Default `normal`. */
+  /** `visual`: only while selecting a range with `v` (08-keymap). Default `normal`. */
   readonly mode?: 'normal' | 'visual';
   /** Shown in the shortcut list but read by the key reader itself (`Esc Esc`). */
   readonly isDisplayOnly?: boolean;
 };
 
 /**
- * The block kind letters after `a`, `A` and `s` (03-keymap), from the UI's table of kinds: every
+ * The block kind letters after `a`, `A` and `s` (08-keymap), from the UI's table of kinds: every
  * kind inserts, a kind that holds blocks also wraps. `a p` / `A p` are `o` / `O` written like the
  * other kinds (UX KP1). The kinds that wrap are listed before the others that only insert.
  */
@@ -53,7 +53,7 @@ const visualWrapBindings: ReadonlyArray<KeyBinding> = wrapKinds.map((kind) => ({
   mode: 'visual' as const,
 }));
 
-/** The key table of the MVP (03-keymap). Earlier entries win when keys and context match. */
+/** The key table of the MVP (08-keymap). Earlier entries win when keys and context match. */
 export const keyBindings: ReadonlyArray<KeyBinding> = [
   // Move the selection.
   { keys: 'h', command: 'select.left' },
@@ -112,7 +112,7 @@ export const keyBindings: ReadonlyArray<KeyBinding> = [
   { keys: 'Alt+ArrowUp', command: 'edit.move.up' },
   { keys: 'Alt+l', command: 'edit.move.right' },
   { keys: 'Alt+ArrowRight', command: 'edit.move.right' },
-  // Clipboard and delete. On a header, dd removes the header (03-keymap).
+  // Clipboard and delete. On a header, dd removes the header (08-keymap).
   { keys: 'd d', command: 'diagram.removeHead', selection: 'head' },
   { keys: 'y y', command: 'edit.copy' },
   { keys: 'Ctrl+C', command: 'edit.copy' },
@@ -148,7 +148,7 @@ export const keyBindings: ReadonlyArray<KeyBinding> = [
   { keys: 'F', command: 'fold.make' },
   { keys: 'z d', command: 'fold.remove' },
   { keys: 'Ctrl+Shift+F', command: 'fold.remove' },
-  // Calls: go to the called Method, or from a shown block to the Method's own (03-keymap).
+  // Calls: go to the called Method, or from a shown block to the Method's own (08-keymap).
   { keys: 'g d', command: 'call.goTo' },
   // File, view, help. The UI registers the palette, preferences and shortcut list commands.
   { keys: 'Ctrl+S', command: 'file.save' },
@@ -161,7 +161,7 @@ export const keyBindings: ReadonlyArray<KeyBinding> = [
   { keys: 'Ctrl+Shift+P', command: 'edit.commandPalette' },
   { keys: 'F1', command: 'edit.commandPalette' },
   { keys: 'Ctrl+,', command: 'file.preferences' },
-  // Selecting a range with v (03-keymap: Visual).
+  // Selecting a range with v (08-keymap: Visual).
   { keys: 'j', command: 'select.extendDown', mode: 'visual' },
   { keys: 'ArrowDown', command: 'select.extendDown', mode: 'visual' },
   { keys: 'Shift+ArrowDown', command: 'select.extendDown', mode: 'visual' },

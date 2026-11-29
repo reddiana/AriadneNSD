@@ -84,7 +84,7 @@ export type EditorAppProps = {
   readonly places?: PlacesHost;
 };
 
-/** What the shell does for the examples (05-screen-layout "예제", UX EX2 · EX3). */
+/** What the shell does for the examples (10-screen-layout "예제", UX EX2 · EX3). */
 export type ExamplesHost = {
   /** Opens the example with this id as a new document. */
   readonly open: (id: string) => void;

@@ -273,7 +273,7 @@ function ExamplesButton({
   return (
     <button
       type="button"
-      // On narrow screens too, with the icon only (BUG-04, 05-screen-layout).
+      // On narrow screens too, with the icon only (BUG-04, 10-screen-layout).
       className="ans-tool ans-icon-on-narrow"
       aria-label={label}
       aria-haspopup="dialog"

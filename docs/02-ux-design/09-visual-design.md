@@ -65,7 +65,7 @@ NS 차트를 읽는 사람이 알고 싶은 것은 조건과 처리입니다. �
 - **헤더 모양 "제목처럼":** 문서 설정에서 헤더 모양을 "제목처럼"으로 선택하면 Event 모자와 Method 아치를 그리지 않습니다. 이름을 굵게 쓰고, 그 위에 흐린 작은 텍스트 `Event` · `Method` 라벨을, 아래에 가는 줄 하나를 둡니다. 배경은 칠하지 않습니다(종이 그대로). 헤더는 여전히 블록이라 선택하고 편집할 수 있습니다. 타이포그래피는 4.2절, 치수는 5장에 있습니다. 문서 설정의 위치는 [[01-model]]의 `settings.headStyle`입니다. → [[01-requirements#^r-lay|R-LAY-10]], [[ux-decisions#H1. 머리 모양 제목처럼|H1]]
 
   > [!example] 헤더 모양 설정: "모자 · 아치"(왼쪽)와 "제목처럼"(오른쪽)
-  > 같은 퀵소트입니다. 이 문서의 다른 그림은 모두 "제목처럼"으로 그렸습니다. 새 문서의 기본값과 고르는 법은 [[02-interaction-rules#헤더 모양]]에 있습니다.
+  > 같은 퀵소트입니다. 이 문서의 다른 그림은 모두 "제목처럼"으로 그렸습니다. 새 문서의 기본값과 고르는 법은 [[03-block-rules#헤더 모양]]에 있습니다.
   >
   > ![[visual-design-head-shape.png|380]] ![[visual-design-head-title.png|380]]
 
@@ -96,7 +96,7 @@ NS 차트를 읽는 사람이 알고 싶은 것은 조건과 처리입니다. �
 - 종이의 그림자는 화면에만 그립니다(편집 화면의 문서 레이어 둘레, 저장 파일 · PNG에는 없음). 모서리는 반지름 4px로 둥글리고, 그림자는 두 겹입니다: 가까이 진한 것(`0 1px 3px`, 불투명도 12%)과 멀리 옅은 것(`0 6px 20px`, 6%), 색은 남색 바탕(`rgb(20, 30, 60)`). 밝은 화면 · 어두운 화면이 같습니다 → [[03-editor#1. 화면 구성]]
 
 > [!example] 밝은 화면 색과 어두운 화면 색
-> 메뉴 바 · 툴바 · 상태 표시줄은 화면 색을 따르고, 가운데의 종이는 그대로입니다. 앱에서 찍은 화면입니다(배치는 [[05-screen-layout|화면 배치]]).
+> 메뉴 바 · 툴바 · 상태 표시줄은 화면 색을 따르고, 가운데의 종이는 그대로입니다. 앱에서 찍은 화면입니다(배치는 [[10-screen-layout|화면 배치]]).
 >
 > ![[visual-design-screen-light.png|640]]
 > ![[visual-design-screen-dark.png|640]]
@@ -433,7 +433,7 @@ flowchart LR
 
 *펴진 접기 영역의 이름 띠와 테두리, 접힌 접기 영역의 칸, 이름이 없는 영역, 펴 보인 호출 블록. 펼침 삼각형(`▸` `▾`)은 편집 화면에만 보이고 저장되는 그림에는 들어가지 않는다.*
 
-- 펴진 접기 영역의 안쪽 블록은 테두리에 붙습니다. 테두리 안에 다른 테두리(겹친 접기 영역, 펴 보인 호출 블록)가 들어가면 `size.nest-gap`만큼 띄웁니다. 제어 블록을 몇 겹 거쳐 들어가도, 안쪽 테두리의 변이 바깥 테두리의 왼쪽 · 오른쪽 · 아래 변에 닿으면 똑같이 띄웁니다. 닿지 않는 변은 들이지 않습니다. 겹치거나 이어져도 상자가 따로 보입니다 → [[02-interaction-rules#접기 · 펼치기]], [[ux-decisions#NF1. 제어 블록을 거쳐 겹친 테두리|NF1]]
+- 펴진 접기 영역의 안쪽 블록은 테두리에 붙습니다. 테두리 안에 다른 테두리(겹친 접기 영역, 펴 보인 호출 블록)가 들어가면 `size.nest-gap`만큼 띄웁니다. 제어 블록을 몇 겹 거쳐 들어가도, 안쪽 테두리의 변이 바깥 테두리의 왼쪽 · 오른쪽 · 아래 변에 닿으면 똑같이 띄웁니다. 닿지 않는 변은 들이지 않습니다. 겹치거나 이어져도 상자가 따로 보입니다 → [[06-folding#접기 · 펼치기]], [[ux-decisions#NF1. 제어 블록을 거쳐 겹친 테두리|NF1]]
 
 ![[visual-design-anatomy-nesting.svg|600]]
 
@@ -480,30 +480,30 @@ flowchart LR
 | 접힌 접기 영역 | 한 줄 칸 + 이름. 편집할 때는 이름 앞에 펼침 삼각형 `▸`(편집 레이어, 저장되지 않음) | 문서 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#fbfcfe;border:1px solid #8888;vertical-align:-0.1em"></span> `block.folded` | 있음 (2026-11-03) |
 | 접힌 제어 블록의 분기 | 한 줄 칸 + "⋯ 블록 n개" (기울임) | 문서 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#fbfcfe;border:1px solid #8888;vertical-align:-0.1em"></span> `block.folded`, <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#5a6476;border:1px solid #8888;vertical-align:-0.1em"></span> `text.muted` | 있음 (2026-11-03) |
 | 펴 보인 호출 블록 | 3px 테두리 + 띠(호출 블록의 텍스트. 편집할 때는 앞에 펼침 삼각형 `▾`, 편집 레이어). 펴진 접기 영역과 모양이 같고 색이 보라다. 안의 텍스트는 다른 블록과 같다. 띠가 있는 동안 세로 이중선은 그리지 않음 | 문서 | `peek.*` | 있음 (2026-11-03) |
-| 이름 없는 접기 영역 (펴짐) | 이름 띠에 기본 이름([[02-interaction-rules#접기 · 펼치기]])을 기울여 씀 | 문서 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#2c55c9;border:1px solid #8888;vertical-align:-0.1em"></span> `fold.name` | 있음 (2026-11-03) |
+| 이름 없는 접기 영역 (펴짐) | 이름 띠에 기본 이름([[06-folding#접기 · 펼치기]])을 기울여 씀 | 문서 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#2c55c9;border:1px solid #8888;vertical-align:-0.1em"></span> `fold.name` | 있음 (2026-11-03) |
 | 이름 없는 접기 영역 (접힘) | 접힌 칸에 기본 이름을 기울여 씀 | 문서 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#151a22;border:1px solid #8888;vertical-align:-0.1em"></span> `text.primary` | 있음 (2026-11-03) |
 | 호버 | 블록의 바깥 선에서 1px 안에 1px 테두리. 선택한 블록에는 그리지 않음 | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.hover` | 있음 |
 | 블록 하나를 선택함 | 블록 안쪽 3px 테두리 | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.select` | 있음 |
-| 분기 라벨을 선택함 | 조건 칸 아래쪽의 분기 라벨 칸(높이 If `size.if-label` 16px, Case `size.case-label` 28px → [[02-layout#1.4 블록]]) 안쪽 3px 테두리. 블록 선택과 같은 모습 → [[02-interaction-rules#분기 라벨 선택]] | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.select` | 있음 |
+| 분기 라벨을 선택함 | 조건 칸 아래쪽의 분기 라벨 칸(높이 If `size.if-label` 16px, Case `size.case-label` 28px → [[02-layout#1.4 블록]]) 안쪽 3px 테두리. 블록 선택과 같은 모습 → [[04-navigation-and-selection#분기 라벨 선택]] | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.select` | 있음 |
 | 여러 블록을 선택함 | 선택한 블록들을 감싸는 상자 하나. 블록 하나와 같은 모습 | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.select` | 있음 |
 | 텍스트를 편집하는 중 | 블록 위치에 종이 색(테마의 `paper`) 입력 필드 + 2px 테두리 + 커서. 상태 표시줄 오른쪽에 `-- 편집 --` | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.field` | 있음 |
 | 영역을 선택하는 중 (`v` `V`) | 선택 테두리는 여러 블록을 선택한 것과 같음. 상태 표시줄 오른쪽에 `-- 영역 --` | 편집 (UI) | `edit.select` | 있음 |
-| 받아들일 수 없는 입력 | 입력 필드의 테두리가 <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#b42318;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.error`로 바뀌고, 상태 표시줄에 이유를 적음. 색에만 기대지 않음 | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#b42318;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.error` | 있음 (헤더 이름이 중복될 때만 → [[02-interaction-rules#Event 헤더]]) |
+| 받아들일 수 없는 입력 | 입력 필드의 테두리가 <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#b42318;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.error`로 바뀌고, 상태 표시줄에 이유를 적음. 색에만 기대지 않음 | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#b42318;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.error` | 있음 (헤더 이름이 중복될 때만 → [[03-block-rules#Event 헤더]]) |
 | 선택한 것이 없음 | 그림에는 표시가 없음. 캔버스 안쪽의 2px 포커스 테두리는 포커스가 올 때 · 빈 곳을 클릭할 때 · 아무 일도 하지 않은 키를 누를 때 1초 보이고 0.3초에 걸쳐 사라짐. 환경 설정으로 항상 보이게 할 수 있음 → [[ux-decisions#CF2. 캔버스의 포커스는 잠깐 보인다\|CF2]] | 편집 (UI) | `ui.accent` | 있음 |
 | 드래그 중 | 선택 하이라이트를 그리지 않는다(놓거나 취소하면 다시 그림 → [[ux-decisions#DI1. 드롭 표시와 선택\|DI1]]). 드래그하고 있는 블록은 제자리에서 불투명도 40%(툴바의 블록 아이콘을 드래그할 때는 제자리 표시 없음). 커서 곁에 블록의 텍스트 첫 줄(12px, `ui.panel` 배경, 1px `ui.line` 테두리, 반지름 4px) | 편집 | | 있음 |
 | 드롭 위치 | 블록 사이(본문의 맨 앞 · 맨 끝은 본문의 윗선 · 다이어그램의 아랫선)에 4px 가로줄. 밑에 위아래 2px씩의 테두리(8px 줄, 밝은 종이는 흰색, 어두운 종이는 종이 색)를 깐다. 줄은 블록의 양 끝보다 7px 바깥까지 가고, 양 끝에 꼭짓점이 안쪽을 향하는 채운 화살촉(테두리 1.5px) → [[ux-decisions#DI1. 드롭 표시와 선택\|DI1]] | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.drop` | 있음 |
-| 블록 위에 드롭 (감싸기, 빈 블록 · 빈 default 칸 채우기) | 그 블록 안쪽 4px에 가운데를 둔 4px 실선 테두리. 밑에 같은 위치의 8px 테두리(드롭 위치와 같은 색)를 깔아 안팎 2px씩 떨어져 보인다. 칠과 점선은 없다. 감싸기일 때만 커서 곁에 "If로 감싸기"처럼 결과의 이름 → [[02-interaction-rules#7. 드래그 앤 드롭]] | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.drop` | 있음 |
+| 블록 위에 드롭 (감싸기, 빈 블록 · 빈 default 칸 채우기) | 그 블록 안쪽 4px에 가운데를 둔 4px 실선 테두리. 밑에 같은 위치의 8px 테두리(드롭 위치와 같은 색)를 깔아 안팎 2px씩 떨어져 보인다. 칠과 점선은 없다. 감싸기일 때만 커서 곁에 "If로 감싸기"처럼 결과의 이름 → [[07-drag-and-drop]] | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.drop` | 있음 |
 | 드롭할 수 없는 곳 | 줄을 그리지 않고, 커서가 금지 모양 | 편집 | | 있음 |
 | 빈 분기 | If · Case · 병렬 처리의 분기에 빈 블록 하나만 있으면 칸 가운데에 `∅` | 문서 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#5a6476;border:1px solid #8888;vertical-align:-0.1em"></span> `text.muted` | 있음 |
 | 헤더 모양 "제목처럼" | 모자 · 아치 없이 라벨 + 굵은 이름 + 아랫줄 1px. 선택하면 헤더 전체(라벨부터 아랫줄까지)를 블록 하나처럼 두름. 글자가 다이어그램의 왼쪽 선에 붙어 있으므로 선택 테두리는 왼쪽 · 위 · 오른쪽으로 4px 넓혀(아래는 그대로) 글자를 덮지 않음 | 문서 | `text.*`, `line.structure` | 있음 |
-| 두 키 조합을 기다림 | 첫 키 뒤 0.4초가 지나면 선택 바로 아래(선택의 왼쪽 끝에서 최대 24px 안쪽, 선택 아래 4px → [[ux-decisions#KA1. 키 힌트와 키보드 메뉴의 가로 위치\|KA1]])에 키 힌트. 맨 위에 첫 키와 묶음 이름(`ui.muted`), 그 아래에 한 줄에 하나씩 이어 누를 키(화면 글꼴 굵게 `ui.accent`)와 명령 이름(`ui.text`). 배경 `ui.panel`, 테두리 1px `ui.line`, 왼쪽 띠 3px `ui.warn`, 그림자. 아래에 공간이 모자라면 선택 위로 뒤집고, 뷰포트 밖으로 나가지 않게 밀어 넣음 → [[03-keymap]], [[ux-decisions#K3. 두 키 조합의 안내 자리 (다시)\|K3]] | 편집 (UI) | `ui.*` | 있음 |
+| 두 키 조합을 기다림 | 첫 키 뒤 0.4초가 지나면 선택 바로 아래(선택의 왼쪽 끝에서 최대 24px 안쪽, 선택 아래 4px → [[ux-decisions#KA1. 키 힌트와 키보드 메뉴의 가로 위치\|KA1]])에 키 힌트. 맨 위에 첫 키와 묶음 이름(`ui.muted`), 그 아래에 한 줄에 하나씩 이어 누를 키(화면 글꼴 굵게 `ui.accent`)와 명령 이름(`ui.text`). 배경 `ui.panel`, 테두리 1px `ui.line`, 왼쪽 띠 3px `ui.warn`, 그림자. 아래에 공간이 모자라면 선택 위로 뒤집고, 뷰포트 밖으로 나가지 않게 밀어 넣음 → [[08-keymap]], [[ux-decisions#K3. 두 키 조합의 안내 자리 (다시)\|K3]] | 편집 (UI) | `ui.*` | 있음 |
 
 **겹칠 때의 규칙:**
 
 - 편집 레이어는 항상 문서 레이어 위에 그립니다. 선택 하이라이트는 접기 영역과 펴 보인 호출 블록의 테두리 위에 옵니다.
 - 인라인 에디터가 열리면 그 블록의 선택 하이라이트는 그리지 않습니다(같은 위치에 두 테두리를 겹치지 않음) → [[ux-decisions#IE1. 인라인 에디터가 열린 동안의 선택 하이라이트|IE1]]
 - 드래그하는 동안(캔버스의 블록, 툴바의 블록 아이콘)에는 선택 하이라이트를 그리지 않습니다. 선택한 블록의 곁 · 위에 놓을 때 드롭 표시가 같은 주황의 선택 테두리에 묻히지 않게 하려는 것입니다 → [[ux-decisions#DI1. 드롭 표시와 선택|DI1]]
-- 펴 보인 블록도 선택할 수 있고 모습은 같습니다. 편집할 수 없다는 것은 보라색 테두리와 띠가 이미 알립니다 → [[02-interaction-rules#호출 블록 펴 보기]]
+- 펴 보인 블록도 선택할 수 있고 모습은 같습니다. 편집할 수 없다는 것은 보라색 테두리와 띠가 이미 알립니다 → [[06-folding#호출 블록 펴 보기]]
 
 ### 7.2 그림
 
@@ -635,7 +635,7 @@ flowchart LR
 ## 12. 미결정 사항
 
 - 비례폭 글꼴(분기 라벨 등의 자리, 그리고 블록 텍스트를 문장으로 쓰는 문서). 아직 없다. 들인다면 블록 텍스트의 언어가 아닌 다른 문서 설정으로 고르게 한다. 그래야 이미 저장한 파일이 다시 배치되지 않는다 ([[0034-default-block-font|ADR-0034]], [[0042-text-kind-keeps-block-font|ADR-0042]])
-- 화면의 나머지(툴바, 메뉴, 모달, 설정 화면, 아이콘)의 모습. 배포 대상마다 그 앱의 모습을 따를지, 공통 모습을 둘지. 웹의 배치는 [[05-screen-layout|화면 배치]]에서 정했고, 아이콘의 그림과 색이 남았습니다
+- 화면의 나머지(툴바, 메뉴, 모달, 설정 화면, 아이콘)의 모습. 배포 대상마다 그 앱의 모습을 따를지, 공통 모습을 둘지. 웹의 배치는 [[10-screen-layout|화면 배치]]에서 정했고, 아이콘의 그림과 색이 남았습니다
 - 이름이 중복된 헤더에 붙이는 표시의 모양 ([[01-requirements#^r-blk|R-BLK-10]])
 - 어두운 화면 색에서 종이를 화면에서만 조금 어둡게 할지 (저장되는 색은 그대로)
 - 화면에서만 그림을 고대비로 보는 "보기 전용" 선택(저장되는 그림과 다른 사람의 화면은 문서의 테마 그대로)을 둘지. 지금은 고대비가 필요하면 문서의 테마를 고대비로 바꾼다 → [[ux-decisions#TM5. 고대비는 화면 색과 테마로 나눈다|TM5]]

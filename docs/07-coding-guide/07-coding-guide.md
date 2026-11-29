@@ -78,7 +78,7 @@ Prettier가 손대지 않는 것(`.prettierignore`): Markdown(`*.md`, 저장소�
 | `@typescript-eslint/consistent-type-imports` | error | `verbatimModuleSyntax`와 쌍 |
 | `@typescript-eslint/no-non-null-assertion` | error | `x!` 대신 검사하고 좁힌다 |
 | `eqeqeq` | error | |
-| `no-console` | error (테스트 · 벤치마크 · E2E · `scripts/`는 끔) | 로그는 문제 알리기 보고서의 로그로 → [[02-interaction-rules#8. 문제 알리기 보고서]] |
+| `no-console` | error (테스트 · 벤치마크 · E2E · `scripts/`는 끔) | 로그는 문제 알리기 보고서의 로그로 → [[02-interaction-rules#문제 알리기 보고서]] |
 | `no-restricted-syntax` | `export default` 금지. 도구의 설정 파일(`*.config.*`, `.dependency-cruiser.cjs`)만 허용 | 이름 있는 내보내기만(3.2). 설정 파일은 도구가 기본 내보내기를 요구한다 |
 | `react-hooks/rules-of-hooks` · `exhaustive-deps` | error · warn | `editor`와 앱의 React 코드만 |
 | `ariadne/block-kind-compare` | error (`packages/*/src` · `apps/*/src`의 제품 코드) | 블록 종류 비교 경계 검사(4장, QA-12 → [[0055-block-kind-descriptor\|ADR-0055]]) |
@@ -114,7 +114,7 @@ Prettier가 손대지 않는 것(`.prettierignore`): Markdown(`*.md`, 저장소�
 - 타입 · React 컴포넌트: PascalCase. 함수 · 변수 · 상수: camelCase. `UPPER_SNAKE`는 쓰지 않습니다.
 - 불리언은 `is` · `has` · `can`으로 시작합니다(`isFolded`, `canUndo`).
 - 줄임말은 쓰지 않습니다. 예외: `id`, `svg`, `json`, `ui`, `url`과 업계에서 굳은 것(`ctx`).
-- 디자인 토큰의 이름은 [[04-visual-design#3. 디자인 토큰]]의 이름 그대로(`line.structure`) 문자열로 씁니다.
+- 디자인 토큰의 이름은 [[09-visual-design#3. 디자인 토큰]]의 이름 그대로(`line.structure`) 문자열로 씁니다.
 
 ## 3. 모듈과 구조
 
@@ -179,7 +179,7 @@ export function wrap(content: Content, args: WrapArgs): Result {
 
 - React는 `editor`의 주변 UI(메뉴 바, 툴바, 모달, 커맨드 팔레트)에만 씁니다. 다이어그램 영역 · 오버레이 · 키 입력 · 인라인 에디터는 React 밖의 TypeScript입니다 → [[0010-ui-framework|ADR-0010]]
 - 함수 컴포넌트와 훅만 씁니다. 컴포넌트는 편집기 상태를 구독하고, 명령은 `CommandRegistry`로 실행합니다. 상태 관리 라이브러리는 쓰지 않습니다.
-- CSS는 `editor` 안의 TypeScript 문자열(`styles.ts`)로 두고 `<style>` 요소로 넣습니다. CSS 파일이나 CSS-in-JS 라이브러리를 쓰지 않아, 어느 셸(Vite, Obsidian 플러그인, 테스트)에서도 CSS 로더 없이 같게 동작합니다. 색은 화면 색 토큰([[04-visual-design#3.4 화면 색]])을 CSS 변수로 둡니다.
+- CSS는 `editor` 안의 TypeScript 문자열(`styles.ts`)로 두고 `<style>` 요소로 넣습니다. CSS 파일이나 CSS-in-JS 라이브러리를 쓰지 않아, 어느 셸(Vite, Obsidian 플러그인, 테스트)에서도 CSS 로더 없이 같게 동작합니다. 색은 화면 색 토큰([[09-visual-design#3.4 화면 색]])을 CSS 변수로 둡니다.
 
 ## 10. 테스트
 
@@ -231,7 +231,7 @@ feat(core): 감싸기 명령(R-EDIT-06)
 | 사용자처럼 테스트 | 저장소를 모르는 새 LLM에게 `/llms.txt`만 제공해 다이어그램을 생성하게 하고, 그 링크를 앱의 파서로 검사한다(시안 M56에서 한 실험, 검사 스크립트 `journal/assets/2026-11-09-llm-guide-check.mjs`) → [[02-test-architecture#5.2 새 LLM으로 안내서 테스트하기]] | 출시 전 |
 
 - 생성된 파일은 손으로 고치지 않습니다. 원본을 고칩니다. 생성된 문서(테스트 목록, [[02-model-schema|모델 JSON 스키마]], 아래의 쌍 표)가 원본과 다르면 `pnpm check`가 실패합니다.
-- 값을 견줄 수 있는 것은 쌍의 검사가 아니라 테스트로 검증합니다. 명세 머리말의 형식 버전과 `core`의 상수, 키 표의 키와 [[03-keymap]], 테마 · 화면 색 · 편집 레이어의 색과 [[04-visual-design#3. 디자인 토큰]], 테스트 이름의 요구사항 · UX 결정 ID와 그 정의, 패키지 넷의 버전 번호와 "이 버전에서 바뀐 것", 의존성과 [[01-architecture#9. 기술 스택]]이 그렇습니다 → [[99-test-list#9. 문서와 코드의 정합성]]
+- 값을 견줄 수 있는 것은 쌍의 검사가 아니라 테스트로 검증합니다. 명세 머리말의 형식 버전과 `core`의 상수, 키 표의 키와 [[08-keymap]], 테마 · 화면 색 · 편집 레이어의 색과 [[09-visual-design#3. 디자인 토큰]], 테스트 이름의 요구사항 · UX 결정 ID와 그 정의, 패키지 넷의 버전 번호와 "이 버전에서 바뀐 것", 의존성과 [[01-architecture#9. 기술 스택]]이 그렇습니다 → [[99-test-list#9. 문서와 코드의 정합성]]
 
 ### 13.1 함께 바뀌는 곳의 쌍
 
@@ -251,14 +251,14 @@ Co-change-skip: C2 — 명세에 링크만 더함
 | --- | --- | --- | --- |
 | C1 | `src/packages/core/src/model/**`<br>`src/packages/core/src/format/{model-json,parse-model,svg-file,migrations,model-element,model-values}.ts` | [[01-file-format]]<br>[[01-model]]<br>`src/packages/core/schema/model.schema.json`<br>`src/apps/web/guide/llms.txt` | 모델과 파일 형식의 코드가 바뀌면 명세 · 모델 설계 · JSON Schema · AI용 안내서가 같은 것을 말하는지 검증한다. 예제와 값 목록은 테스트가 검증하지만 문서로 기술한 규칙은 사람이 검증한다 |
 | C2 | [[01-file-format]]<br>`src/packages/core/schema/model.schema.json` | `src/packages/core/src/model/**`<br>`src/packages/core/src/format/**` | 명세와 스키마는 파서와의 약속이다. 그것만 바뀌었으면 코드가 아직 따르지 않을 수 있다(글만 다듬었으면 꼬리말로 건너뛴다) |
-| C3 | `src/packages/editor/src/input/keys.ts` | [[03-keymap]]<br>`src/apps/manual/generated/keys-*.html` | 키가 단축키 문서에 있는지는 테스트가 검증하지만, 키가 가리키는 명령과 사용법의 키 표(manual-shots가 만들고 CI에서는 실행되지 않음)는 사람이 검증한다 |
+| C3 | `src/packages/editor/src/input/keys.ts` | [[08-keymap]]<br>`src/apps/manual/generated/keys-*.html` | 키가 단축키 문서에 있는지는 테스트가 검증하지만, 키가 가리키는 명령과 사용법의 키 표(manual-shots가 만들고 CI에서는 실행되지 않음)는 사람이 검증한다 |
 | C4 | `src/packages/editor/src/commands/{spec,registry,editor-commands}.ts`<br>`src/packages/editor/src/ui/{menu-model.ts,editor-app.tsx,command-ids.ts}`<br>`src/apps/web/src/shell/web-shell.ts` | [[03-editor]]<br>`src/apps/manual/pages/ref-*.html` | 메뉴와 커맨드 팔레트는 레지스트리에서 그려지지만, 편집기 설계의 메뉴 표와 사용법의 명령 목록은 손으로 기록한다 |
 | C5 | `src/apps/web/src/files/share-{link,command}.ts` | [[06-web]]<br>`src/apps/web/guide/llms.txt`<br>[[0043-share-link-in-fragment\|ADR-0043]] | 공유 링크의 형태는 웹 설계 · AI용 안내서 · ADR-0043이 함께 기록한다. 링크 예제는 doctest가 열지만 설명은 사람이 검증한다 |
 | C6 | `src/apps/web/scripts/check-size.mjs` | [[06-web]]<br>[[02-test-architecture]] | 번들 사이즈의 한도는 웹 설계 5장과 테스트 아키텍처 5장에도 기록되어 있다 |
 | C7 | `src/{eslint,prettier}.config.js`<br>`src/.prettierignore`<br>`src/.dependency-cruiser.cjs`<br>`src/tsconfig.base.json`<br>`.editorconfig` | [[07-coding-guide]] | 도구의 설정은 코딩 가이드 1장에 정의하고 설정 파일은 그 정의대로 만든다. 둘은 한 커밋으로 바꾼다 |
 | C8 | `src/scripts/coverage.mjs`<br>`.github/workflows/ci.yml` | [[02-test-architecture]] | CI가 무엇을 언제 실행하는지와 커버리지의 하한은 테스트 아키텍처 5장에 있다 |
 | C9 | `CLAUDE.md` | [[how-we-work]] | CLAUDE.md의 일하는 규칙은 방문자에게 보이는 how-we-work가 원본이다. 규칙을 바꾸면 거기도 맞춘다 |
-| C10 | `src/apps/web/src/shell/messages*.ts`<br>`src/packages/editor/src/{i18n,ui}/messages*.ts`<br>`src/packages/core/src/i18n/messages.ts` | [[02-interaction-rules]]<br>[[03-editor]]<br>[[06-web]]<br>`src/apps/manual/pages/**` | 설계 문서와 사용법이 화면의 문구를 그대로 인용한다. 언어마다의 키와 자리표시는 카탈로그 테스트가 검증하지만 인용은 사람이 검증한다 |
+| C10 | `src/apps/web/src/shell/messages*.ts`<br>`src/packages/editor/src/{i18n,ui}/messages*.ts`<br>`src/packages/core/src/i18n/messages.ts` | `docs/02-ux-design/{02-interaction-rules,03-block-rules,04-navigation-and-selection,05-editing-commands,06-folding,07-drag-and-drop}.md`<br>[[03-editor]]<br>[[06-web]]<br>`src/apps/manual/pages/**` | 설계 문서와 사용법이 화면의 문구를 그대로 인용한다. 언어마다의 키와 자리표시는 카탈로그 테스트가 검증하지만 인용은 사람이 검증한다 |
 
 <!-- co-change:end -->
 

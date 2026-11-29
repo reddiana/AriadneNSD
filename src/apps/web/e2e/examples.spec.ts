@@ -1,4 +1,4 @@
-// The examples (R-EDIT-25, 05-screen-layout "예제", UX EX1 ~ EX3): the first visit's welcome,
+// The examples (R-EDIT-25, 10-screen-layout "예제", UX EX1 ~ EX3): the first visit's welcome,
 // Help › Examples… and the toolbar's "Examples", which open the same modal.
 import { expect, test } from './fixtures';
 

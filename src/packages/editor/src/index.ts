@@ -50,7 +50,7 @@ export type { SeqRef, Selection, SelectionKind } from './state/selection';
 export type { EditorMessage, Message, MessageKey, MessageParams } from './i18n/messages';
 export { formatMessage, isMessageKey, message } from './i18n/messages';
 
-// The key table (03-keymap) and the clipboard formats (03-editor 3.3).
+// The key table (08-keymap) and the clipboard formats (03-editor 3.3).
 export type { KeyBinding } from './input/keys';
 export { keyBindings, keysOf, strokeOf } from './input/keys';
 export type { ClipboardData } from './clipboard/clip-format';

@@ -1,4 +1,4 @@
-// The dimension figures of visual design 5 (docs/02-ux-design/04-visual-design.md): real blocks
+// The dimension figures of visual design 5 (docs/02-ux-design/09-visual-design.md): real blocks
 // drawn by the renderer (layout → buildScene → toSvg, text as the bundled font's outlines) and
 // the edit layer by `overlayContent`, with dimension lines laid over them from the layout boxes.
 // So the figures follow the code; a dimension that no longer matches its token stops the script.

@@ -25,7 +25,7 @@ export type EditField =
 /** The fields of a call block. */
 export type CallPart = 'args' | 'result' | 'name';
 
-/** Where the caret starts (03-keymap): all selected (`Enter` `F2`), at the start (`i`), at the end. */
+/** Where the caret starts (08-keymap): all selected (`Enter` `F2`), at the start (`i`), at the end. */
 export type Caret = 'selectAll' | 'start' | 'end';
 
 /** The inline editor while it is open. */
@@ -89,7 +89,7 @@ export type EditorState = {
   readonly layout: LayoutResult;
   /** Grows by one whenever the content or the view state changes (`DocStatus.revision`). */
   readonly revision: number;
-  /** `visual` while selecting a range with `v` (03-keymap). */
+  /** `visual` while selecting a range with `v` (08-keymap). */
   readonly mode: 'normal' | 'visual';
   /** The first key of a two-key sequence waiting for the second, or `null`. */
   readonly pendingKeys: string | null;

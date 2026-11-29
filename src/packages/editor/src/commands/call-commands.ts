@@ -313,7 +313,7 @@ export function callCommands(ctx: CommandContext) {
   });
 
   /**
-   * `gd` (03-keymap): from a call block to the header of the Method it calls; from a block shown
+   * `gd` (08-keymap): from a call block to the header of the Method it calls; from a block shown
    * in an opened call to the Method's own block (interaction rules "호출 블록 펴 보기"). On a
    * call by a written name it makes the Method first (Method 만들기, UX CB15).
    */

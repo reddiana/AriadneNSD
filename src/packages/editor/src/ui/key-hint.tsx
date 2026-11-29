@@ -1,5 +1,5 @@
 // The key hint: after the first key of a two-key sequence, list the keys that can follow and
-// their commands just under the selection, where the eyes already are (03-keymap, UX K3; until
+// their commands just under the selection, where the eyes already are (08-keymap, UX K3; until
 // 2026-11-02 at the bottom of the screen, K1). The engine decides when it is due (0.4 s, and the
 // user setting, R-EDIT-04); the UI draws it.
 

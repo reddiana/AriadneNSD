@@ -64,4 +64,4 @@ superseded-by:
 
 - 좋아지는 점: 호출 블록의 상태가 둘이라, Method가 없는 호출 블록은 어디서 왔든 같은 규칙을 따른다. Method 만들기([[01-requirements#^r-edit|R-EDIT-26]])는 `named`에만 듣는다.
 - 감수하는 점: 예전 파일의 다른 문서 참조(파일 이름, Method id)는 열면 사라진다. 그 기능은 앱에 없었고, 파일은 사용자가 손으로 쓰거나 다른 도구가 만든 것뿐이다.
-- 후속 작업: 없음. 반영한 곳은 [[01-model#1.5 호출 블록]], [[01-file-format]], [[02-model-schema]], [[02-interaction-rules#호출 블록]], [[04-visual-design]].
+- 후속 작업: 없음. 반영한 곳은 [[01-model#1.5 호출 블록]], [[01-file-format]], [[02-model-schema]], [[03-block-rules#호출 블록]], [[09-visual-design]].

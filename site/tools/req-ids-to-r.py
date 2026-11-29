@@ -82,7 +82,7 @@ rows = [
     ("주석 블록", "P2"),
 ]
 t = t[:start] + HEAD + "".join(f"| BLK-{i:02d} | {r} | #{p} |\n" for i, (r, p) in enumerate(rows, 1)) + "\n" + \
-    "블록과 머리를 어떤 모양으로 그리는지는 설계에 있다 → [[02-interaction-rules#블록의 모양]]\n" + t[end:]
+    "블록과 머리를 어떤 모양으로 그리는지는 설계에 있다 → [[03-block-rules#블록의 모양]]\n" + t[end:]
 BLK = {"BLK-02": "BLK-05", "BLK-04": "BLK-07", "BLK-05": "BLK-08", "BLK-06": "BLK-09", "BLK-01": "BLK-10", "BLK-03": "BLK-11"}
 
 # 3.2 편집의 하위 절 속 요구사항

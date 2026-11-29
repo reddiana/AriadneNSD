@@ -4,7 +4,7 @@
 const modifierPrefixes = ['Ctrl+', 'Alt+', 'Meta+', 'Cmd+', 'Option+'];
 
 /**
- * Whether a key is a standard key rather than a Vim key (03-keymap: the two columns).
+ * Whether a key is a standard key rather than a Vim key (08-keymap: the two columns).
  * Standard keys are chords with Ctrl · Alt · Meta and named keys (`Delete`, `F2`, `Enter`).
  * Letters, symbols and two-key sequences are Vim keys; Shift+letter is the capital letter.
  */
@@ -53,7 +53,7 @@ export function splitKeys(keys: ReadonlyArray<string>): {
 }
 
 /**
- * The second keys that follow a pending first key, for the key hint (03-keymap, UX K1).
+ * The second keys that follow a pending first key, for the key hint (08-keymap, UX K1).
  * `'a'` and `'a i'` give `'i'`. A key with only one step or another first key gives `null`.
  */
 export function nextStep(key: string, pending: string): string | null {
