@@ -68,6 +68,11 @@ export type EditorAppProps = {
   /** Where Help › Algorithm Gallery opens in a new tab (the site's `/gallery/`). */
   readonly galleryUrl?: string;
   /**
+   * Where Help › Privacy Policy opens in a new tab (06-web 5.3: the site's `/privacy/`). Without
+   * it the menu has no such item: only the web has a site that handles visitors' data.
+   */
+  readonly privacyUrl?: string;
+  /**
    * The examples (R-EDIT-25): how the shell opens one as a new document, and whether to welcome
    * a first-time visitor with the examples modal. Without it there are no examples.
    */
@@ -107,8 +112,8 @@ type UiCommand = {
   readonly title: UiMessageKey;
   readonly keys: ReadonlyArray<string>;
   readonly menu: MenuPlace;
-  /** `manual` opens the user guide, `manualAi` its part on asking an AI (`#ai`), `gallery` the algorithm gallery, in a new tab. */
-  readonly open: Popup | 'manual' | 'manualAi' | 'gallery';
+  /** `manual` opens the user guide, `manualAi` its part on asking an AI (`#ai`), `gallery` the algorithm gallery, `privacy` the privacy policy, in a new tab. */
+  readonly open: Popup | 'manual' | 'manualAi' | 'gallery' | 'privacy';
 };
 
 // Group 90 puts these after the engine's own groups of the same menu (03-editor 5.1).
@@ -171,10 +176,18 @@ const uiCommands: ReadonlyArray<UiCommand> = [
     open: 'whatsNew',
   },
   {
+    // Only when the shell gives privacyUrl (the web).
+    id: uiCommandIds.privacy,
+    title: 'cmd.privacy',
+    keys: [],
+    menu: { menu: 'help', group: 1, order: 1 },
+    open: 'privacy',
+  },
+  {
     id: uiCommandIds.about,
     title: 'cmd.about',
     keys: [],
-    menu: { menu: 'help', group: 1, order: 1 },
+    menu: { menu: 'help', group: 1, order: 2 },
     open: 'about',
   },
 ];
@@ -219,6 +232,7 @@ export function EditorApp({
   formatMessage,
   manualUrl = 'manual/',
   galleryUrl = 'gallery/',
+  privacyUrl,
   examples,
   viewMode,
   places,
@@ -313,7 +327,10 @@ export function EditorApp({
 
   // The UI's own commands join the registry so that menus, palette and keys see them (ADR-0033).
   useEffect(() => {
-    const unregister = uiCommands.map((command) => {
+    const commands = uiCommands.filter(
+      (command) => command.open !== 'privacy' || privacyUrl !== undefined,
+    );
+    const unregister = commands.map((command) => {
       const spec: CommandSpec = {
         id: command.id,
         // Finished text in the screen language: formatMessage shows it as it is.
@@ -325,6 +342,7 @@ export function EditorApp({
         run: () => {
           if (command.open === 'manual') window.open(manualUrl, '_blank', 'noopener');
           else if (command.open === 'gallery') window.open(galleryUrl, '_blank', 'noopener');
+          else if (command.open === 'privacy') window.open(privacyUrl, '_blank', 'noopener');
           else if (command.open === 'manualAi') {
             window.open(`${manualUrl}#ai`, '_blank', 'noopener');
           } else openPopup(command.open);
@@ -335,7 +353,7 @@ export function EditorApp({
     return () => {
       for (const remove of unregister) remove();
     };
-  }, [handle, locale, manualUrl, galleryUrl, openPopup]);
+  }, [handle, locale, manualUrl, galleryUrl, privacyUrl, openPopup]);
 
   const chrome = useMemo<Chrome>(
     () => ({

@@ -77,6 +77,7 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'cmd.gallery': 'Algorithmengalerie',
   'cmd.askAi': 'Von einer KI zeichnen lassen',
   'cmd.whatsNew': 'Neu in dieser Version',
+  'cmd.privacy': 'Datenschutz',
   'cmd.about': 'Über AriadneNSD',
   'cmd.examples': 'Beispiele…',
   'toolbar.examples': 'Beispiele',

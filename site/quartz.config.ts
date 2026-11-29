@@ -16,7 +16,8 @@ const config: QuartzConfig = {
     ignorePatterns: [".obsidian"],
     defaultDateType: "modified",
     theme: {
-      fontOrigin: "googleFonts",
+      // 글꼴은 Google에서 링크하지 않고 빌드 때 받아 사이트에 둔다(site/self-host-assets.mjs → 06-web 5.3)
+      fontOrigin: "local",
       cdnCaching: true,
       typography: {
         // 한글이 있는 글꼴
@@ -73,7 +74,7 @@ const config: QuartzConfig = {
       Plugin.TableOfContents(),
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
       Plugin.Description(),
-      Plugin.Latex({ renderEngine: "katex" }),
+      // 수식(Latex)은 쓰지 않는다. KaTeX의 CSS · 스크립트를 jsDelivr에서 받지 않으려고 뺐다(→ 06-web 5.3)
     ],
     filters: [Plugin.RemoveDrafts()],
     emitters: [

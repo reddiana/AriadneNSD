@@ -26,6 +26,7 @@ fi
 # 받은 Quartz의 소스로 되돌린 뒤 고친다. 패치가 바뀌어도 두 번 들어가지 않게
 git -C "$QUARTZ_DIR" checkout --quiet -- quartz
 node "$REPO/site/patch-quartz.mjs" "$QUARTZ_DIR"
+node "$REPO/site/self-host-assets.mjs" "$QUARTZ_DIR"   # 글꼴 · Mermaid를 사이트에 (Google · cdnjs에서 받지 않게)
 cp "$REPO/site/quartz.config.ts" "$REPO/site/quartz.layout.ts" "$QUARTZ_DIR/"
 cp "$REPO/site/custom.scss" "$QUARTZ_DIR/quartz/styles/custom.scss"
 cp "$REPO/site/icon.png" "$QUARTZ_DIR/quartz/static/icon.png"   # 탭 아이콘 (site/make-icon.mjs로 만듦)

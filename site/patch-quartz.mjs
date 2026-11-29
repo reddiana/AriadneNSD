@@ -10,7 +10,7 @@
 //   두 겹 아래 폴더(docs/01-requirements/)에서는 `../.././../tags/P0`가 되어 사이트 밖으로 나간다.
 //   위키링크처럼 맨 위 기준(`tags/P0`)으로 만들면 CrawlLinks가 맞게 바꾼다.
 // - 페이지를 옮기는 SPA(Quartz v4.5.2 spa.inline.ts)가 Quartz가 만들지 않은 페이지로 가는 링크까지
-//   가로채는 곳. 첫 화면(`/`, 앱)과 사용법(`/manual/`), 갤러리(`/gallery/`), 옛 앱 주소(`/app/`)를 받아 본문만 갈아 끼우면
+//   가로채는 곳. 첫 화면(`/`, 앱)과 사용법(`/manual/`), 갤러리(`/gallery/`), 개인정보 처리방침(`/privacy/`), 옛 앱 주소(`/app/`)를 받아 본문만 갈아 끼우면
 //   앱의 스크립트가 돌지 않아 "불러오는 중"에서 멈추고 왼쪽 목록이 겹친다(2026-11-02, 메인테이너).
 //   갤러리도 같아서 그림이 바뀌지 않았다(2026-11-22, 메인테이너).
 //   그런 주소는 브라우저가 페이지를 새로 불러오게 둔다 → DR-0021
@@ -26,10 +26,13 @@
 //   넣는다. 셋은 Quartz의 페이지가 아니라서 목록에 저절로 생기지 않는다(2026-11-03 · 2026-11-22, 메인테이너)
 // - 모든 페이지 끝(Quartz v4.5.2 renderPage.tsx)에 Cloudflare Web Analytics의 신호기를 넣는다.
 //   Quartz의 analytics 설정에는 Cloudflare가 없다(2026-11-23). 실제 사이트(ariadnensd.com)에서만 불러온다.
-//   주소에 `?nocount`가 있으면 그 브라우저는 세지 않고(localStorage), `?count`로 되돌린다
+//   주소에 `?nocount`가 있으면 그 브라우저는 세지 않고(localStorage), `?count`로 되돌린다. 브라우저가 GPC · DNT를 보내면 세지 않는다(2026-11-30, 메인테이너)
 // - 폴더 페이지(Quartz v4.5.2 FolderContent.tsx)의 자동 목록. 폴더에 README 본문이 있고 하위 항목이
 //   있으면 개수와 상관없이 "N items" 문구와 목록(PageList)을 그리지 않는다. 그런 폴더는 README가 목록을 가진다.
 //   README가 없는 폴더는 그대로(2026-11-29, 메인테이너)
+// - 다른 회사의 서버에서 받던 파일(Quartz v4.5.2 Head.tsx · mermaid.inline.ts). 글꼴 CSS는 사이트의
+//   /static/fonts/fonts.css로, Mermaid는 /static/mermaid/로(받는 것은 self-host-assets.mjs). cdnjs로의
+//   preconnect도 뺀다. 방문자의 IP가 Google · cdnjs로 가지 않게(Datenschutz, 2026-11-30, 메인테이너 → 06-web 5.3)
 //
 // 고칠 글이 없으면(Quartz를 올려 소스가 달라졌으면) 멈춘다. 그때 이 패치가 아직 필요한지 다시 본다.
 import fs from "node:fs"
@@ -57,8 +60,21 @@ const patches = [
     from: "  if (!isLocalUrl(href)) return\n",
     to:
       "  if (!isLocalUrl(href)) return\n" +
-      "  // AriadneNSD: the app (/), the user guide and the gallery are not Quartz pages: load them for real\n" +
-      "  if (/^\\/(app\\/|manual\\/|gallery\\/|$)/.test(new URL(href).pathname)) return\n",
+      "  // AriadneNSD: the app (/), the user guide, the gallery and the privacy page are not Quartz pages: load them for real\n" +
+      "  if (/^\\/(app\\/|manual\\/|gallery\\/|privacy\\/|$)/.test(new URL(href).pathname)) return\n",
+  },
+  {
+    file: "quartz/components/scripts/mermaid.inline.ts",
+    from: '"https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs"',
+    // An expression, so esbuild leaves the import to the browser
+    to: 'new URL("/static/mermaid/mermaid.esm.min.mjs", location.origin).href',
+  },
+  {
+    file: "quartz/components/Head.tsx",
+    from: '        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />\n',
+    to:
+      "        {/* AriadneNSD: the fonts are on this site (site/self-host-assets.mjs), not on Google */}\n" +
+      '        <link rel="stylesheet" href="/static/fonts/fonts.css" />\n',
   },
   {
     file: "quartz/components/PageTitle.tsx",
@@ -102,7 +118,7 @@ const patches = [
       "        {/* AriadneNSD: Cloudflare Web Analytics, page views without cookies, only on the real site */}\n" +
       "        <script\n" +
       "          dangerouslySetInnerHTML={{\n" +
-      "            __html: `var off = false; try { var k = 'ariadne-nsd.setting.nocount', q = new URLSearchParams(location.search); if (q.has('nocount')) localStorage.setItem(k, 'true'); else if (q.has('count')) localStorage.removeItem(k); off = localStorage.getItem(k) === 'true' } catch (e) {} if (!off && /(^|[.])ariadnensd[.]com$/.test(location.hostname)) { var s = document.createElement('script'); s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; s.setAttribute('data-cf-beacon', '{\"token\": \"b248de05a82341d081728426e6cc5878\"}'); document.body.appendChild(s) }`,\n" +
+      "            __html: `var off = false; try { var k = 'ariadne-nsd.setting.nocount', q = new URLSearchParams(location.search); if (q.has('nocount')) localStorage.setItem(k, 'true'); else if (q.has('count')) localStorage.removeItem(k); off = localStorage.getItem(k) === 'true' } catch (e) {} if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') off = true; if (!off && /(^|[.])ariadnensd[.]com$/.test(location.hostname)) { var s = document.createElement('script'); s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; s.setAttribute('data-cf-beacon', '{\"token\": \"b248de05a82341d081728426e6cc5878\"}'); document.body.appendChild(s) }`,\n" +
       "          }}\n" +
       "        />\n" +
       "      </body>\n",

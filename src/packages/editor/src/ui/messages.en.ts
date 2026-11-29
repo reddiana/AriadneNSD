@@ -75,6 +75,7 @@ export const en = {
   'cmd.gallery': 'Algorithm gallery',
   'cmd.askAi': 'Ask an AI to Draw',
   'cmd.whatsNew': "What's New in This Version",
+  'cmd.privacy': 'Privacy Policy',
   'cmd.about': 'About AriadneNSD',
   'cmd.examples': 'Examples…',
   'toolbar.examples': 'Examples',

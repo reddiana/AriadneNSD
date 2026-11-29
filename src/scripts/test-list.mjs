@@ -82,7 +82,7 @@ const areas = [
   {
     name: '메뉴 · 화면 · 시작',
     about:
-      '메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]',
+      '메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]',
     paths: [
       'packages/editor/src/ui/',
       'packages/editor/src/i18n/',
@@ -95,6 +95,8 @@ const areas = [
       'apps/web/e2e/examples.spec.ts',
       'apps/web/e2e/document-settings.spec.ts',
       'apps/web/scripts/example-thumbnails.test.ts',
+      'apps/web/scripts/site-privacy.test.ts',
+      'apps/web/src/privacy-pages.test.ts',
       'apps/web/e2e/boot.spec.ts',
       'apps/web/e2e/mobile.spec.ts',
       'apps/web/e2e/smoke.spec.ts',

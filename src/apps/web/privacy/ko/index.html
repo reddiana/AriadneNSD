@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>개인정보 처리방침 – AriadneNSD</title>
+    <style>
+      /* The privacy page (06-web 5.3): one column of text, the same colors as the user guide.
+         System fonts only, so the page asks no other server for anything. */
+      :root {
+        --bg: #ffffff;
+        --fg: #1b2129;
+        --muted: #5b6573;
+        --line: #d9dee6;
+        --soft: #f3f5f8;
+        --accent: #2c55c9;
+        --sans: 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+        --mono: ui-monospace, Consolas, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #15181d;
+          --fg: #e3e7ee;
+          --muted: #9aa4b2;
+          --line: #2e343d;
+          --soft: #1d2128;
+          --accent: #7d9bf0;
+          color-scheme: dark;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font: 15.5px/1.7 var(--sans);
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding-block: 28px 64px;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+      }
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 24px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .top .brand {
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--fg);
+      }
+      a {
+        color: var(--accent);
+      }
+      .top a {
+        color: inherit;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.3;
+        margin: 28px 0 4px;
+      }
+      h2 {
+        font-size: 19px;
+        line-height: 1.4;
+        margin: 36px 0 8px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .date,
+      .note {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .summary {
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px 18px;
+      }
+      .summary ul {
+        margin: 0;
+        padding-left: 20px;
+      }
+      code {
+        font: 0.9em var(--mono);
+        background: var(--soft);
+        padding: 1px 4px;
+        border-radius: 4px;
+        overflow-wrap: anywhere;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 24px 0 6px;
+      }
+      .tbl {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        font-size: 14px;
+        line-height: 1.55;
+        min-width: 560px;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 6px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: var(--soft);
+      }
+      /* The right to object stands apart from the other rights (Art. 21(4) GDPR). */
+      .objection {
+        border-left: 3px solid var(--accent);
+        padding: 4px 0 4px 14px;
+      }
+    </style>
+    <link rel="alternate" hreflang="en" href="../" />
+    <link rel="alternate" hreflang="de" href="../de/" />
+  </head>
+  <!-- The privacy page (06-web 5.3): de.html counts for sections 1-9 and 11, written here in the
+       wording Korean privacy policies use; section 10 (the Korean Personal Information Protection
+       Act) is this page's own. No analytics beacon here, and no file from another server. -->
+  <body>
+    <main>
+      <div class="top">
+        <a class="brand" href="../../">AriadneNSD</a>
+        <span class="lang">
+          <a href="../" hreflang="en">English</a> · <b>한국어</b> ·
+          <a href="../de/" hreflang="de">Deutsch</a>
+        </span>
+      </div>
+      <h1>개인정보 처리방침</h1>
+      <p class="date">시행일: 2026년 11월 30일</p>
+      <p>
+        AriadneNSD 운영자(이하 “운영자”)는 「개인정보 보호법」과 EU 일반 개인정보 보호법(GDPR)에
+        따라 이용자의 개인정보를 보호하고, 이와 관련한 고충을 신속하고 원활하게 처리하기 위하여
+        다음과 같이 개인정보 처리방침을 수립·공개합니다.
+      </p>
+      <div class="summary">
+        <p><b>주요 내용</b></p>
+        <ul>
+          <li>이용자가 그린 다이어그램은 운영자에게 전송되지 않습니다.</li>
+          <li>쿠키를 사용하지 않으며, 회원 가입과 광고가 없습니다.</li>
+          <li>
+            방문 통계는 쿠키 없이 수집하며, 운영자는 개별 이용자를 식별할 수 없는 합계만 봅니다.
+          </li>
+          <li>
+            웹사이트는 GitHub Pages에서 제공되며, GitHub는 보안을 위해 접속 IP 주소를 기록합니다.
+          </li>
+        </ul>
+      </div>
+      <h2 id="controller">1. 운영자와 연락처</h2>
+      <p>
+        AriadneNSD는 개인이 운영하는 비영리 오픈 소스 프로젝트입니다. <code>ariadnensd.com</code>의
+        개인정보 처리에 관한 책임자와 연락처는 다음과 같습니다.
+      </p>
+      <p class="contact">
+        이름: 서세일<br />
+        메일: <a href="mailto:report@ariadnensd.com">report@ariadnensd.com</a>
+      </p>
+      <p>개인정보에 관한 문의와 권리 행사(제9항)는 위 메일로 하실 수 있습니다.</p>
+      <h2 id="browser">2. 이용자 기기에 저장되는 정보</h2>
+      <p>
+        편집기는 이용자의 브라우저 안에서만 동작하며, 이용자가 그린 내용을 어떤 서버에도 전송하지
+        않습니다.
+      </p>
+      <ul>
+        <li>이용자가 열거나 저장한 파일은 이용자의 기기에 보관됩니다.</li>
+        <li>
+          브라우저에 저장한 문서, 저장하지 않은 작업의 로컬 백업, 최근 파일 목록은 이용자 기기의
+          브라우저 데이터베이스(IndexedDB)에 보관됩니다.
+        </li>
+        <li>
+          언어·테마 등 설정은 브라우저의 로컬 저장소(<code>localStorage</code>, 키
+          <code>ariadne-nsd.setting.…</code>)에 보관됩니다.
+        </li>
+      </ul>
+      <p>
+        이 정보는 운영자에게 전송되지 않으며, 브라우저에서 <code>ariadnensd.com</code>의 사이트
+        데이터를 삭제하면 함께 삭제됩니다. 이 정보를 기기에 저장하는 것은 이용자가 사용하는 기능에
+        반드시 필요하기 때문입니다(이용자가 명시적으로 요청한 기능의 제공에 꼭 필요한 저장, 독일
+        TDDDG 제25조 제2항 제2호).
+      </p>
+      <p>
+        <b>공유 링크:</b> 공유 링크는 다이어그램을 주소의 <code>#</code> 뒷부분에 담습니다. 이
+        부분은 브라우저가 서버로 보내지 않으므로 GitHub와 Cloudflare에도 전송되지 않습니다. 다만
+        링크를 받은 사람과, 링크를 전달한 서비스(메신저·메일 등)는 그 내용을 볼 수 있습니다.
+      </p>
+      <h2 id="hosting">3. 웹사이트 제공(GitHub Pages)</h2>
+      <p>
+        웹사이트는 GitHub, Inc.(미국)의 GitHub Pages를 통해 제공됩니다. 이용자의 브라우저가 페이지를
+        요청하면 GitHub는 접속 IP 주소, 접속 일시, 요청한 주소, 브라우저 정보(User-Agent), 이전
+        페이지(Referrer) 등 전송에 필요한 정보를 받습니다. GitHub는 보안을 위해 모든 방문자의 IP
+        주소를 기록·보관한다고 밝히고 있으나, 보관 기간은 공개하지 않습니다. 운영자는 이 기록에
+        접근할 수 없습니다.
+      </p>
+      <p>
+        처리 목적은 웹사이트의 안전한 제공이며, 법적 근거는 GDPR 제6조 제1항 f호(정당한 이익:
+        웹사이트의 제공과 오남용 방지)입니다. 자세한 내용은
+        <a
+          href="https://docs.github.com/ko/site-policy/privacy-policies/github-general-privacy-statement"
+          >GitHub 개인정보처리방침</a
+        >을 참고하시기 바랍니다.
+      </p>
+      <p>
+        <b>도메인:</b> <code>ariadnensd.com</code>의 도메인 이름 조회(DNS)는 Cloudflare가 처리하며,
+        Cloudflare는 페이지 요청을 중계하지 않습니다. DNS 조회는 보통 이용자 기기가 아니라 인터넷
+        서비스 제공자의 리졸버가 보내므로, Cloudflare는 리졸버의 주소와, 리졸버가 함께 보내는 경우에
+        한하여 IP 주소의 일부만 알 수 있습니다.
+      </p>
+      <h2 id="statistics">4. 방문 통계 수집</h2>
+      <p>
+        운영자는 웹사이트의 이용 현황(방문 수, 많이 보는 페이지)을 파악하기 위하여 Cloudflare,
+        Inc.(101 Townsend St, San Francisco, CA 94107, USA)의 Cloudflare Web Analytics를 사용합니다.
+        페이지를 열 때마다 <code>static.cloudflareinsights.com</code>의 스크립트가
+        <code>cloudflareinsights.com</code>으로 다음 정보를 전송합니다.
+      </p>
+      <ul>
+        <li>
+          페이지 주소. <code>?</code>와 <code>#</code> 뒷부분은 제외하므로 공유한 다이어그램은
+          전송되지 않습니다.
+        </li>
+        <li>이전 페이지(Referrer)</li>
+        <li>로딩 시간 등 페이지 성능 측정값(Core Web Vitals 등)</li>
+        <li>
+          전송 과정에서 함께 전달되는 IP 주소와 브라우저 정보. Cloudflare는 이를 이용해 국가,
+          브라우저, 운영체제, 기기 종류를 집계합니다.
+        </li>
+      </ul>
+      <p>
+        Cloudflare는 이를 위해 쿠키나 <code>localStorage</code>를 사용하지 않으며, IP 주소나
+        브라우저 정보로 이용자를 식별(fingerprinting)하지 않는다고 밝히고 있습니다. 운영자가 보는
+        것은 페이지 조회 수, 방문 수, 유입 경로, 국가, 기기 등의 합계뿐이며 개별 이용자는 볼 수
+        없습니다. Cloudflare는 개별 측정값을 7일간 보관한 뒤 약 10%의 표본으로 줄이며, 최근 6개월의
+        통계를 조회할 수 있습니다.
+      </p>
+      <p>
+        법적 근거는 GDPR 제6조 제1항 f호(정당한 이익: 웹사이트 이용 현황의 파악과 개선)입니다.
+        이용자는 통계 수집을 거부할 수 있습니다. 이 웹사이트의 주소 뒤에 <code>?nocount</code>를
+        붙여 한 번 접속하면(예: <a href="../../?nocount"><code>ariadnensd.com/?nocount</code></a
+        >) 브라우저가 이를 <code>localStorage</code>(<code>ariadne-nsd.setting.nocount</code>)에
+        기억하여 이후로는 스크립트를 불러오지 않습니다. <code>?count</code>를 붙여 접속하면 다시
+        수집됩니다. 광고·스크립트 차단 프로그램을 사용해도 수집되지 않습니다. 브라우저가 Global
+        Privacy Control이나 Do Not Track 신호를 보내는 경우에도 스크립트를 불러오지 않습니다. 이
+        개인정보 처리방침 페이지의 조회는 집계하지 않습니다. 자세한 내용은
+        <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 개인정보처리방침</a>을
+        참고하시기 바랍니다.
+      </p>
+      <h2 id="email">5. 메일 문의</h2>
+      <p>
+        이용자가 <code>report@ariadnensd.com</code>으로 메일을 보내면 Cloudflare Email Routing이
+        Google LLC(미국)의 Gmail 메일함으로 전달합니다. 운영자는 메일 주소와 메일 내용을 문의 처리와
+        답변을 위해서만 이용하며, 그에 필요한 기간 동안만 보관합니다. 이용자가 삭제를 요청하면 지체
+        없이 삭제합니다. 법적 근거는 GDPR 제6조 제1항 f호(정당한 이익: 문의에 대한 답변)입니다.
+      </p>
+      <h2 id="transfers">6. 유럽연합(EU) 밖으로의 이전</h2>
+      <ul>
+        <li>
+          <b>미국:</b> GitHub, Cloudflare, Google은 미국에서 정보를 처리합니다. 세 회사 모두 EU-U.S.
+          Data Privacy Framework 인증을 받았으며, 2023년 7월 10일 EU 집행위원회의 적정성 결정이
+          적용됩니다(GDPR 제45조).
+        </li>
+        <li>
+          <b>대한민국:</b> 운영자는 대한민국에 거주하며 그곳에서 통계와 메일을 확인합니다.
+          대한민국에는 2021년 12월 17일 EU 집행위원회의 적정성 결정 (EU) 2022/254가 적용됩니다(GDPR
+          제45조).
+        </li>
+      </ul>
+      <h2 id="not">7. 처리하지 않는 정보와 안전성 확보 조치</h2>
+      <p>
+        운영자는 쿠키를 사용하지 않고, 회원 가입을 받지 않으며, 광고를 게재하지 않습니다. 개인정보를
+        판매하지 않으며, 제3항~제5항에서 밝힌 회사(GitHub, Cloudflare, Google) 외에는 전달하지
+        않습니다. 이 웹사이트의 페이지는 방문 통계 스크립트(제4항)를 제외하고 다른 서버에서 글꼴이나
+        스크립트를 불러오지 않습니다. 자동화된 결정이나 프로파일링을 하지 않습니다(GDPR 제22조).
+        이용자에게 개인정보를 제공할 의무는 없으나, IP 주소가 전송되지 않으면 브라우저가 페이지를
+        받을 수 없습니다.
+      </p>
+      <p>
+        <b>안전성 확보 조치:</b> 방문 통계와 메일은 운영자 한 사람만 볼 수 있으며, 운영자의 GitHub,
+        Cloudflare, Google 계정은 2단계 인증으로 보호합니다.
+      </p>
+      <p>
+        다른 웹사이트로 연결되는 링크(소스 코드와 버그 신고를 위한 GitHub 등)를 이용하는 경우에는 그
+        웹사이트의 개인정보처리방침이 적용됩니다.
+      </p>
+      <h2 id="retention">8. 개인정보의 보유 기간</h2>
+      <ul>
+        <li>
+          이용자의 브라우저에 저장된 문서·백업·설정(제2항): 운영자는 보관하지 않으며, 이용자가
+          브라우저에서 사이트 데이터를 삭제할 때까지 이용자의 기기에 남습니다.
+        </li>
+        <li>GitHub의 접속 기록: GitHub가 정한 기간(제3항)</li>
+        <li>방문 통계: 개별 측정값 7일, 이후 표본으로 최대 6개월(제4항)</li>
+        <li>메일: 문의 처리에 필요한 기간(제5항)</li>
+      </ul>
+      <h2 id="rights">9. 정보주체의 권리와 행사 방법</h2>
+      <p>이용자는 운영자에게 다음 권리를 행사할 수 있습니다.</p>
+      <ul>
+        <li>개인정보 열람 요구(GDPR 제15조)</li>
+        <li>정정 요구(제16조)</li>
+        <li>삭제 요구(제17조)</li>
+        <li>처리정지 요구(제18조)</li>
+        <li>개인정보 이동 요구(제20조)</li>
+      </ul>
+      <p class="objection">
+        <b>처리에 대한 반대(GDPR 제21조):</b> 이용자는 자신의 특별한 사정을 이유로 GDPR 제6조 제1항
+        f호에 따른 개인정보 처리에 언제든지 반대할 수 있습니다.
+      </p>
+      <p>
+        권리 행사는 <a href="mailto:report@ariadnensd.com">report@ariadnensd.com</a>으로 하실 수
+        있습니다. 다만 방문 통계로는 이용자를 식별할 수 없고, 운영자는 GitHub와 Cloudflare의 기록에
+        접근할 수 없으므로 그 기록에 관한 요구는 GitHub와 Cloudflare에 직접 하셔야 합니다(연락처는
+        제10항의 표).
+      </p>
+      <p>
+        이용자는 개인정보 감독기관에 이의를 제기할 수 있으며, 특히 이용자가 거주하거나 일하는 곳,
+        또는 침해가 발생한 곳이 속한 EU 회원국의 감독기관에 제기할 수 있습니다(GDPR 제77조).
+        독일에서는 대개 이용자가 사는 주(州)의 개인정보 감독기관입니다. 대한민국에서의 구제 방법은
+        제10항을 참고하시기 바랍니다.
+      </p>
+      <h2 id="country">10. 「개인정보 보호법」에 따른 고지사항</h2>
+      <p>대한민국의 이용자를 위하여 「개인정보 보호법」에 따른 사항을 다음과 같이 알립니다.</p>
+      <ul>
+        <li>
+          <b>처리하는 개인정보의 항목과 목적:</b> 접속 IP 주소, 브라우저 정보, 요청 주소와 접속
+          일시, 이전 페이지(웹사이트 제공과 보안, 방문 통계. 제3항·제4항), 메일 주소와 메일
+          내용(문의 처리와 답변. 제5항)
+        </li>
+        <li><b>보유 기간:</b> 제8항과 같습니다.</li>
+        <li><b>제3자 제공:</b> 개인정보를 제3자에게 제공하지 않습니다.</li>
+        <li>
+          <b>개인정보 자동 수집 장치의 설치·운영 및 거부:</b> 쿠키를 사용하지 않습니다. 이용자
+          기기에 저장하는 설정과 문서(제2항)는 기기 밖으로 전송되지 않으며, 브라우저에서 사이트
+          데이터를 삭제하면 함께 삭제됩니다.
+        </li>
+        <li>
+          <b>파기 절차와 방법:</b> 메일은 문의 처리에 필요한 기간 동안 보관하며, 이용자가 삭제를
+          요청하면 메일함에서 지체 없이 삭제합니다. GitHub와 Cloudflare의 기록은 해당 회사가 정한
+          기간이 지나면 삭제됩니다.
+        </li>
+        <li>
+          <b>안전성 확보 조치:</b> 방문 통계와 메일은 운영자 한 사람만 볼 수 있으며, 관련 계정은
+          2단계 인증으로 보호합니다.
+        </li>
+        <li>
+          <b>개인정보 보호책임자:</b> 서세일(<a href="mailto:report@ariadnensd.com"
+            >report@ariadnensd.com</a
+          >)
+        </li>
+      </ul>
+      <h3>개인정보 처리의 위탁과 국외 이전</h3>
+      <p>
+        운영자는 웹사이트 제공, 방문 통계, 메일 전달을 위하여 다음과 같이 개인정보를 국외로
+        이전합니다(「개인정보 보호법」 제26조, 제28조의8).
+      </p>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>이전받는 자(국가)</th>
+              <th>이전 시기와 방법</th>
+              <th>이전 항목</th>
+              <th>이용 목적과 보유 기간</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                GitHub, Inc.(미국)<br /><a
+                  href="https://docs.github.com/ko/site-policy/privacy-policies/github-general-privacy-statement"
+                  >연락처</a
+                >
+              </td>
+              <td>페이지를 열 때 네트워크로 전송</td>
+              <td>접속 IP 주소, 브라우저 정보, 요청 주소, 접속 일시</td>
+              <td>웹사이트 제공과 보안, GitHub가 정한 기간</td>
+            </tr>
+            <tr>
+              <td>
+                Cloudflare, Inc.(미국)<br /><a href="https://www.cloudflare.com/privacypolicy/"
+                  >연락처</a
+                >
+              </td>
+              <td>페이지를 열 때, 메일을 보낼 때 네트워크로 전송</td>
+              <td>페이지 주소, 이전 페이지, 성능 측정값, 접속 IP 주소, 브라우저 정보, 메일</td>
+              <td>방문 통계와 메일 전달, 개별 측정값 7일·표본 6개월</td>
+            </tr>
+            <tr>
+              <td>
+                Google LLC(미국)<br /><a href="https://policies.google.com/privacy?hl=ko">연락처</a>
+              </td>
+              <td>메일을 보낼 때 네트워크로 전송</td>
+              <td>메일 주소, 메일 내용</td>
+              <td>메일 보관, 문의 처리에 필요한 기간</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        국외 이전을 거부하려면 방문 통계는 <code>?nocount</code>나 차단 프로그램으로(제4항), 메일은
+        보내지 않는 것으로 거부할 수 있습니다. GitHub로의 전송을 거부하면 웹사이트를 이용할 수
+        없습니다.
+      </p>
+      <h3>권익침해 구제 방법</h3>
+      <p>개인정보 침해에 대한 신고나 상담이 필요하시면 아래 기관에 문의하시기 바랍니다.</p>
+      <ul>
+        <li>
+          개인정보침해 신고센터(<a href="https://privacy.kisa.or.kr">privacy.kisa.or.kr</a>, 국번
+          없이 118)
+        </li>
+        <li>
+          개인정보 분쟁조정위원회(<a href="https://www.kopico.go.kr">kopico.go.kr</a>, 1833-6972)
+        </li>
+        <li>대검찰청(국번 없이 1301)</li>
+        <li>경찰청(<a href="https://ecrm.police.go.kr">ecrm.police.go.kr</a>, 국번 없이 182)</li>
+      </ul>
+      <h2 id="changes">11. 개인정보 처리방침의 변경</h2>
+      <p>
+        웹사이트가 바뀌면 이 개인정보 처리방침도 변경하며, 맨 위의 시행일로 그 판을 표시합니다. 이
+        개인정보 처리방침은 <a href="../" hreflang="en">영어</a>와
+        <a href="../de/" hreflang="de">독일어</a>로도 제공되며, 서로 다를 때는 독일어판이
+        원본입니다. 다만 나라별로 다른 제10항(독일어판은 스위스, 영어판은 영국, 이 한국어판은
+        대한민국)은 각 판이 원본입니다.
+      </p>
+      <p>이 개인정보 처리방침은 2026년 11월 30일부터 적용됩니다.</p>
+    </main>
+  </body>
+</html>

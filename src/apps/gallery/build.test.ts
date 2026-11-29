@@ -118,4 +118,10 @@ describe('gallery build', () => {
     expect(html.de).toContain('<html lang="de">');
     expect(html.de).toContain('<meta property="og:locale" content="de_DE" />');
   });
+
+  it('T-2470: the footer of each page links the privacy policy of its language (06-web 5.3)', () => {
+    expect(html.en).toContain('<a href="../privacy/">Privacy</a></p>');
+    expect(html.ko).toContain('<a href="../../privacy/ko/">개인정보 처리방침</a></p>');
+    expect(html.de).toContain('<a href="../../privacy/de/">Datenschutz</a></p>');
+  });
 });

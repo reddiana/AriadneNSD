@@ -42,6 +42,7 @@ const text = {
     alt: (name) => `${name}, as a Nassi–Shneiderman diagram`,
     editor: 'Editor',
     guide: 'User guide',
+    privacy: 'Privacy',
     made: 'Every diagram here was drawn with AriadneNSD, a free NS chart editor.',
   },
   ko: {
@@ -62,6 +63,7 @@ const text = {
     alt: (name) => `${name}의 NS 차트`,
     editor: '편집기',
     guide: '사용법',
+    privacy: '개인정보 처리방침',
     made: '여기의 그림은 모두 무료 NS 차트 편집기 AriadneNSD로 그렸습니다.',
   },
   de: {
@@ -82,6 +84,7 @@ const text = {
     alt: (name) => `${name} als Struktogramm`,
     editor: 'Editor',
     guide: 'Benutzerhandbuch',
+    privacy: 'Datenschutz',
     made: 'Alle Diagramme hier wurden mit AriadneNSD gezeichnet, einem kostenlosen Struktogramm-Editor.',
   },
 };
@@ -94,6 +97,7 @@ const pages = [
     up: '',
     app: '../',
     manual: '../manual/',
+    privacy: '../privacy/',
     url: `${site}/gallery/`,
   },
   {
@@ -102,6 +106,7 @@ const pages = [
     up: '../',
     app: '../../',
     manual: '../../manual/ko/',
+    privacy: '../../privacy/ko/',
     url: `${site}/gallery/ko/`,
   },
   {
@@ -110,6 +115,7 @@ const pages = [
     up: '../',
     app: '../../',
     manual: '../../manual/de/',
+    privacy: '../../privacy/de/',
     url: `${site}/gallery/de/`,
   },
 ];
@@ -257,7 +263,7 @@ ${list}
 </div>
 <footer class="foot">
 <p>${escapeHtml(t.made)}</p>
-<p><a href="${page.app}">${escapeHtml(t.editor)}</a> · <a href="${page.manual}">${escapeHtml(t.guide)}</a> · <a href="${github}">GitHub</a></p>
+<p><a href="${page.app}">${escapeHtml(t.editor)}</a> · <a href="${page.manual}">${escapeHtml(t.guide)}</a> · <a href="${github}">GitHub</a> · <a href="${page.privacy}">${escapeHtml(t.privacy)}</a></p>
 </footer>
 <script>
 const galleryText = ${JSON.stringify({ title: `${t.title} – AriadneNSD`, alt: t.alt('{name}'), defaultId })};
@@ -265,7 +271,7 @@ ${script.trim()}
 </script>
 <!-- Cloudflare Web Analytics: counts page views without cookies. Loaded only on the real site, never on localhost or in tests. -->
 <script>
-  // ?nocount keeps this browser out of the count, ?count counts it again.
+  // ?nocount keeps this browser out of the count, ?count counts it again (06-web 5.2).
   var cfOff = false;
   try {
     var cfKey = 'ariadne-nsd.setting.nocount', cfQuery = new URLSearchParams(location.search);
@@ -273,6 +279,8 @@ ${script.trim()}
     else if (cfQuery.has('count')) localStorage.removeItem(cfKey);
     cfOff = localStorage.getItem(cfKey) === 'true';
   } catch (e) {}
+  // Browsers that ask not to be tracked (Global Privacy Control, Do Not Track) are not counted.
+  if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') cfOff = true;
   if (!cfOff && /(^|[.])ariadnensd[.]com$/.test(location.hostname)) {
     var cfBeacon = document.createElement('script');
     cfBeacon.type = 'module';
