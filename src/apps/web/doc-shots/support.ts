@@ -226,49 +226,82 @@ export async function drawingPng(
   return { png, width: clip.width, height: clip.height };
 }
 
+export type Pointer = { x: number; y: number; tag?: string };
 export type StripPanel = {
   png: Buffer;
   width: number;
   height: number;
   caption: string;
   note?: string;
+  /** A mouse pointer (and a tag) drawn over the picture, at CSS coordinates inside the picture. */
+  pointer?: Pointer;
 };
-export type StripArrow = { keys: string[]; label: string };
+/** A key cap (`'Enter'`), or text that is typed (`{ type: '점검' }`, drawn as a quoted chip). */
+export type Key = string | { type: string };
+/** `null`: no arrow, only a gap (pictures set side by side). Without keys the label is the command. */
+export type StripArrow = { keys?: ReadonlyArray<Key>; label: string } | null;
 
 function escapeHtml(text: string): string {
   return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
-/** Panels left to right with an arrow (keys and a label) between each pair: "before → after". */
+function keyHtml(key: Key): string {
+  return typeof key === 'string'
+    ? `<kbd>${escapeHtml(key)}</kbd>`
+    : `<span class="typed">${escapeHtml(key.type)}</span>`;
+}
+
+const pointerSvg =
+  '<svg width="18" height="26" viewBox="0 0 18 26"><path d="M1 1 L1 20 L6 15.5 L9.5 24 L13 22.5 L9.6 14.2 L16 14 Z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+
+/**
+ * Panels with an arrow (keys and a label) between each pair: "before → after". `null` arrows set
+ * the panels side by side with a gap (no step numbers then). `direction: 'column'` stacks them.
+ */
 export async function stepStrip(
   page: Page,
   name: string,
   panels: ReadonlyArray<StripPanel>,
   arrows: ReadonlyArray<StripArrow>,
+  direction: 'row' | 'column' = 'row',
 ): Promise<void> {
-  const arrowWidth = 72;
+  const numbered = arrows.some((arrow) => arrow !== null);
   const parts: string[] = [];
   panels.forEach((panel, index) => {
     const note =
       panel.note === undefined
         ? ''
         : `<div class="note"><span class="tag">알림</span>${escapeHtml(panel.note)}</div>`;
+    const pointer =
+      panel.pointer === undefined
+        ? ''
+        : `<div class="pointer" style="left:${String(panel.pointer.x)}px;top:${String(panel.pointer.y)}px">${pointerSvg}${
+            panel.pointer.tag === undefined
+              ? ''
+              : `<span class="ptag">${escapeHtml(panel.pointer.tag)}</span>`
+          }</div>`;
+    const badge = numbered ? `<span class="badge">${String(index + 1)}</span>` : '';
     parts.push(
       `<div class="panel" style="width:${String(panel.width)}px">
-         <img src="data:image/png;base64,${panel.png.toString('base64')}" style="width:${String(panel.width)}px;height:${String(panel.height)}px">
-         <div class="cap"><span class="badge">${String(index + 1)}</span><span class="text">${escapeHtml(panel.caption)}</span></div>${note}
+         <div class="shot" style="height:${String(panel.height)}px"><img src="data:image/png;base64,${panel.png.toString('base64')}" style="width:${String(panel.width)}px;height:${String(panel.height)}px">${pointer}</div>
+         <div class="cap">${badge}<span class="text${numbered ? ' pad' : ''}">${escapeHtml(panel.caption)}</span></div>${note}
        </div>`,
     );
-    const arrow = arrows[index];
     const next = panels[index + 1];
-    if (arrow === undefined || next === undefined) return;
+    if (next === undefined || direction === 'column') return;
+    const arrow = arrows[index] ?? null;
+    if (arrow === null) {
+      parts.push('<div class="gap"></div>');
+      return;
+    }
     const height = Math.max(panel.height, next.height);
-    const keys = arrow.keys.map((key) => `<kbd>${escapeHtml(key)}</kbd>`).join('');
+    const keys = (arrow.keys ?? []).map(keyHtml).join('');
+    const label = `<div class="lab${keys === '' ? ' cmd' : ''}">${escapeHtml(arrow.label)}</div>`;
     parts.push(
-      `<div class="arrow" style="width:${String(arrowWidth)}px;height:${String(height)}px">
-         <div class="keys">${keys}</div>
-         <svg width="${String(arrowWidth - 8)}" height="14" viewBox="0 0 64 14"><line x1="2" y1="7" x2="54" y2="7" stroke="#2b3240" stroke-width="2.5"/><path d="M52 1 L63 7 L52 13 Z" fill="#2b3240"/></svg>
-         <div class="lab">${escapeHtml(arrow.label)}</div>
+      `<div class="arrow" style="height:${String(height)}px">
+         <div class="above">${keys === '' ? label : `<div class="keys">${keys}</div>`}</div>
+         <div class="line"></div>
+         <div class="below">${keys === '' ? '' : label}</div>
        </div>`,
     );
   });
@@ -276,19 +309,30 @@ export async function stepStrip(
   await page.setContent(
     `<style>
       html,body{margin:0;background:#fff;font-family:"Malgun Gothic","Segoe UI",system-ui,sans-serif;word-break:keep-all}
-      #strip{display:inline-flex;align-items:flex-start;padding:16px;background:#fff}
-      .panel img{display:block;box-sizing:border-box;border:1px solid #d5dae2;border-radius:6px}
+      #strip{display:inline-flex;flex-direction:${direction};align-items:flex-start;gap:${direction === 'column' ? '20px' : '0'};padding:16px;background:#fff}
+      .panel{flex:none}
+      .shot{position:relative}
+      .shot img{display:block;box-sizing:border-box;border:1px solid #d5dae2;border-radius:6px}
+      .pointer{position:absolute;display:flex;align-items:flex-start;gap:4px}
+      .ptag{margin-top:14px;padding:3px 8px;border-radius:6px;background:#2b3240;color:#fff;font:600 13px/1.3 system-ui,"Malgun Gothic",sans-serif;white-space:nowrap}
       .cap{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:15px;font-weight:600;color:#1f2430;line-height:1.35}
       .badge{flex:none;width:30px;height:30px;border-radius:50%;background:#2b3240;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
-      .cap .text{padding-top:4px}
+      .cap .text.pad{padding-top:4px}
       .note{margin-top:8px;padding:6px 8px;background:#f3f5f8;border:1px solid #d5dae2;border-radius:4px;font-size:13px;color:#1f2430;line-height:1.4}
       .tag{display:inline-block;margin-right:6px;padding:0 5px;border-radius:3px;background:#2b3240;color:#fff;font-size:11px;font-weight:600}
-      .arrow{position:relative;flex:none}
-      .arrow>*{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center}
-      .arrow svg{top:50%;margin-top:-7px;left:4px;right:auto}
-      .keys{bottom:calc(50% + 12px);gap:3px}
+      .gap{flex:none;width:24px}
+      .arrow{flex:none;min-width:72px;box-sizing:border-box;padding:0 10px;display:grid;grid-template-rows:1fr auto 1fr}
+      .above{align-self:end;display:flex;justify-content:center;padding-bottom:8px}
+      .below{align-self:start;display:flex;justify-content:center;padding-top:8px}
+      .keys{display:flex;gap:4px;white-space:nowrap}
+      .line{position:relative;height:14px}
+      .line::before{content:"";position:absolute;left:0;right:6px;top:50%;height:2.5px;margin-top:-1.25px;background:#2b3240}
+      .line::after{content:"";position:absolute;right:0;top:0;border-left:11px solid #2b3240;border-top:7px solid transparent;border-bottom:7px solid transparent}
       kbd{background:#fff;border:1px solid #aab2c0;border-bottom-width:2px;border-radius:5px;padding:1px 6px;font:700 13px/1.4 Consolas,"Courier New",monospace;color:#1f2430;white-space:nowrap}
-      .lab{top:calc(50% + 14px);font-size:12px;color:#4a5261;text-align:center;line-height:1.3}
+      .typed{background:#eef1f6;border:1px solid #c9cfda;border-radius:5px;padding:1px 7px;font:600 13px/1.4 "Malgun Gothic","Segoe UI",system-ui,sans-serif;color:#1f2430;white-space:nowrap}
+      .typed::before{content:"“"} .typed::after{content:"”"}
+      .lab{font-size:12px;color:#4a5261;text-align:center;line-height:1.3;white-space:nowrap}
+      .lab.cmd{font-size:13px;font-weight:700;color:#1f2430}
     </style><div id="strip">${parts.join('')}</div>`,
   );
   await page.evaluate(() => document.fonts.ready);

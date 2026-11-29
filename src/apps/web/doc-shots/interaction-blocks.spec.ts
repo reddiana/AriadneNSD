@@ -75,7 +75,7 @@ test('Case: insert a branch to the right of a label', async ({ page }) => {
     ],
     [
       { keys: [insertBelow], label: '아래에 삽입' },
-      { keys: ['점검', 'Enter'], label: '라벨 입력' },
+      { keys: [{ type: '점검' }, 'Enter'], label: '라벨 입력' },
     ],
   );
 });
