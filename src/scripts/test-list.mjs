@@ -439,7 +439,10 @@ for (const match of testingDoc.matchAll(/^\| (AT-\d+) \| ([^|]*)\|/gm)) {
 const checks = new Map([
   ['QA-09', '번들 사이즈 체크 `apps/web/scripts/check-size.mjs` (CI의 웹 빌드 뒤)'],
   ['QA-10', '의존 방향 검사 dependency-cruiser (`pnpm deps`)'],
-  ['QA-12', 'TypeScript의 완전성 검사 (`pnpm typecheck`)'],
+  [
+    'QA-12',
+    'TypeScript의 완전성 검사 (`pnpm typecheck`), 블록 종류 비교 경계 규칙 (`eslint-rules/block-kind-compare.js`, `pnpm lint`)',
+  ],
   [
     'QA-13',
     'JSX에 쓴 텍스트 금지 규칙 (`eslint.config.js`, `pnpm lint`), 카탈로그마다 모든 언어의 키 (`pnpm typecheck`)',
