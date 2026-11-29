@@ -94,8 +94,7 @@ export type LoadOptions = {
   readonly readOnly: boolean;
 };
 
-export type { After, Opening } from './after';
-export { created, keep } from './after';
+export type { After } from './after';
 
 /** An `After` with its rules worked out for one result. */
 type Resolved = {
