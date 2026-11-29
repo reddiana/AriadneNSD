@@ -12,12 +12,15 @@ import {
   blockKinds,
   childSeqs,
   createBlock,
+  emptySeq,
+  hasText,
+  isBranching,
   newBlockKinds,
   withChildSeqs,
 } from './block-kinds';
 import { createIdGenerator } from './id';
 import { checkInvariants } from './invariants';
-import type { Block, Doc } from './types';
+import type { Block, Call, Case, Diagram, Doc } from './types';
 
 /** A document whose only diagram holds one new block of the kind. */
 function docWith(kind: (typeof newBlockKinds)[number]): { doc: Doc; block: Block } {
@@ -68,5 +71,115 @@ describe('every kind of the table of block kinds', () => {
       expect(layout.boxes.has(child.owner), child.owner).toBe(true);
     }
     expect(svg.content.length).toBeGreaterThan(0);
+  });
+
+  it('T-2311 · QA-12: a call block keeps the invariants, round-trips and is drawn', () => {
+    const base = createDoc();
+    const [first] = base.content.diagrams;
+    if (first === undefined) {
+      throw new Error('a new document has a diagram');
+    }
+    const ids = createIdGenerator(base.content);
+    const method: Diagram = {
+      id: ids.next('diagram'),
+      head: { kind: 'method', text: 'sub(x)' },
+      body: emptySeq(ids),
+    };
+    const localCall: Call = {
+      id: ids.next('block'),
+      kind: 'call',
+      target: { kind: 'local', diagram: method.id },
+      args: '1',
+      result: 'y',
+      siteFolds: [],
+    };
+    const namedCall: Call = {
+      id: ids.next('block'),
+      kind: 'call',
+      target: { kind: 'named', name: 'helper' },
+      args: 'a, b',
+      result: '',
+      siteFolds: [],
+    };
+    for (const call of [localCall, namedCall]) {
+      const diagrams = [{ ...first, body: { blocks: [call], folds: [] } }, method];
+      const doc: Doc = { ...base, content: { ...base.content, diagrams } };
+      expect(checkInvariants(doc.content)).toEqual([]);
+      expect(childSeqs(call)).toEqual([]);
+      expect('text' in call).toBe(false);
+      expect(withChildSeqs(call, (child) => ({ seq: child.seq }))).toBe(call);
+      const opened = parseModelJson(serializeModelJson(doc));
+      expect(opened.ok ? opened.value.doc.content : opened).toEqual(doc.content);
+      const { layout, svg } = renderDoc(doc);
+      expect(layout.boxes.has(call.id)).toBe(true);
+      expect(svg.content.length).toBeGreaterThan(0);
+    }
+  });
+
+  it.each(
+    newBlockKinds.filter((kind) => blockDescriptors[kind].text !== null).map((kind) => ({ kind })),
+  )(
+    'T-2312 · QA-12: a block with non-empty text is written to the file and read back the same: $kind',
+    ({ kind }) => {
+      const { doc: base, block } = docWith(kind);
+      if (!hasText(block)) {
+        throw new Error(`${kind} has a text role`);
+      }
+      const filled: Block = { ...block, text: 'x + 1' };
+      const [diagram] = base.content.diagrams;
+      if (diagram === undefined) {
+        throw new Error('a new document has a diagram');
+      }
+      const doc: Doc = {
+        ...base,
+        content: {
+          ...base.content,
+          diagrams: [{ ...diagram, body: { blocks: [filled], folds: [] } }],
+        },
+      };
+      expect(checkInvariants(doc.content)).toEqual([]);
+      const opened = parseModelJson(serializeModelJson(doc));
+      expect(opened.ok ? opened.value.doc.content : opened).toEqual(doc.content);
+    },
+  );
+
+  it('T-2313 · QA-12: changing one branch with withChildSeqs keeps unchanged sibling branches shared', () => {
+    const branchingKinds = newBlockKinds.filter(
+      (kind) => blockDescriptors[kind].group === 'branching',
+    );
+    for (const kind of branchingKinds) {
+      const { doc, block } = docWith(kind);
+      const ids = createIdGenerator(doc.content);
+      const nextSeq = emptySeq(ids);
+      const before = childSeqs(block);
+      const updated = withChildSeqs(block, (child) =>
+        child.owner === before[0]?.owner ? { seq: nextSeq } : { seq: child.seq },
+      );
+      expect(updated).not.toBe(block);
+      const after = childSeqs(updated);
+      expect(after[0]?.seq).toBe(nextSeq);
+      for (let i = 1; i < before.length; i += 1) {
+        expect(after[i]?.branch).toBe(before[i]?.branch);
+        expect(after[i]?.seq).toBe(before[i]?.seq);
+      }
+    }
+    // Changing only Case's `otherwise` keeps the `arms` array itself shared, and a Case without
+    // `otherwise` shares unchanged arms too.
+    const { doc, block } = docWith('case');
+    if (!isBranching(block) || block.kind !== 'case' || block.otherwise === null) {
+      throw new Error('a new Case has a default branch');
+    }
+    const ids = createIdGenerator(doc.content);
+    const defaultSeq = emptySeq(ids);
+    const defaultChanged = withChildSeqs(block, (child) =>
+      child.slot === 'otherwise' ? { seq: defaultSeq } : { seq: child.seq },
+    );
+    expect((defaultChanged as Case).arms).toBe(block.arms);
+    const noDefault: Case = { ...block, otherwise: null };
+    const armSeq = emptySeq(ids);
+    const armChanged = withChildSeqs(noDefault, (child) =>
+      child.armIndex === 0 ? { seq: armSeq } : { seq: child.seq },
+    ) as Case;
+    expect(armChanged.arms[1]).toBe(noDefault.arms[1]);
   });
 });

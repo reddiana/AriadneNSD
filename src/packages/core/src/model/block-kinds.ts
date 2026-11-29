@@ -263,14 +263,19 @@ export type NoTextBlockKind = {
 export type WrapKind = NewBlockKind & ControlKind;
 
 // The table and the types must agree: a kind has a text role exactly when its type has `text`,
-// and is a loop exactly when its type has `body`. A row that says otherwise does not compile.
+// is a loop exactly when its type has `body`, and has a branch rule exactly when its group is
+// `branching`. A row that says otherwise does not compile.
 type KindsWithTextRole = { [K in BlockKind]: Table[K]['text'] extends null ? never : K }[BlockKind];
+type KindsWithBranches = {
+  [K in BlockKind]: Table[K]['branches'] extends null ? never : K;
+}[BlockKind];
 type Agree<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 type Checked<T extends true> = T;
 /** The compile-time checks of the table against the model's types. */
 export type BlockKindTableChecks = [
   Checked<Agree<KindsWithTextRole, TextBlock['kind']>>,
   Checked<Agree<LoopKind, Extract<Block, { readonly body: Seq }>['kind']>>,
+  Checked<Agree<KindsWithBranches, BranchingKind>>,
 ];
 
 /** Every block kind, in the table's order. */

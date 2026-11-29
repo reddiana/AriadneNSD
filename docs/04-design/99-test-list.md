@@ -17,15 +17,15 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 415 | - | 468 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 235 | - | 271 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 418 | - | 471 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 236 | - | 272 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 69 | - | 138 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 37 | - | 37 |
-| 합계 | 87 | 289 | 1205 | 5 | 1586 |
+| 합계 | 87 | 289 | 1209 | 5 | 1590 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 34개, 테스트 468개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 34개, 테스트 471개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -507,7 +507,7 @@ move left and right (branches). Vitest · 테스트 3개.
 
 ### [단위] `packages/core/src/model/block-kinds.test.ts`
 
-Tests made from the table of block kinds (ADR-0055). Vitest · 테스트 4개.
+Tests made from the table of block kinds (ADR-0055). Vitest · 테스트 7개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -515,6 +515,9 @@ Tests made from the table of block kinds (ADR-0055). Vitest · 테스트 4개.
 | T-2201 | a new block keeps the invariants: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-2202 | a block is written to the file and read back the same: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-2203 | a block is laid out and drawn: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2311 | a call block keeps the invariants, round-trips and is drawn | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2312 | a block with non-empty text is written to the file and read back the same: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2313 | changing one branch with withChildSeqs keeps unchanged sibling branches shared | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-core-src-model-block-kinds-test-ts
 
@@ -856,7 +859,7 @@ What the commands act on, found in the container tree (ADR-0054, interaction rul
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[03-keymap]], [[02-interaction-rules]]. 파일 20개, 테스트 271개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[03-keymap]], [[02-interaction-rules]]. 파일 20개, 테스트 272개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1209,7 +1212,7 @@ What the commands act on, found in the container tree (ADR-0054, interaction rul
 
 ### [단위] `packages/editor/src/input/keys.test.ts`
 
-키 읽기(03-editor 4). Vitest · 테스트 8개.
+키 읽기(03-editor 4). Vitest · 테스트 9개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1221,6 +1224,7 @@ What the commands act on, found in the container tree (ADR-0054, interaction rul
 | T-0249 | 03-keymap: `a p` · `A p`는 `o` · `O`처럼 처리 블록을 삽입한다 | - |
 | T-0250 | 03-keymap: 범위(`v`)에서 `d`는 바로 잘라내고, `s`는 종류를 기다린다 | - |
 | T-0251 | 03-editor 4: 키 표는 명령마다 보일 키를 준다 | - |
+| T-2310 | no two bindings in the key table share the same keys and context | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-editor-src-input-keys-test-ts
 

@@ -81,6 +81,7 @@ Prettier가 손대지 않는 것(`.prettierignore`): Markdown(`*.md`, 저장소�
 | `no-console` | error (테스트 · 벤치마크 · E2E · `scripts/`는 끔) | 로그는 문제 알리기 보고서의 로그로 → [[02-interaction-rules#8. 문제 알리기 보고서]] |
 | `no-restricted-syntax` | `export default` 금지. 도구의 설정 파일(`*.config.*`, `.dependency-cruiser.cjs`)만 허용 | 이름 있는 내보내기만(3.2). 설정 파일은 도구가 기본 내보내기를 요구한다 |
 | `react-hooks/rules-of-hooks` · `exhaustive-deps` | error · warn | `editor`와 앱의 React 코드만 |
+| `ariadne/block-kind-compare` | error (`packages/*/src` · `apps/*/src`의 제품 코드) | 블록 종류 비교 경계 검사(4장, QA-12 → [[0055-block-kind-descriptor\|ADR-0055]]) |
 
 규칙을 끄는 주석(`// eslint-disable-next-line …`)은 그 줄에만, 이유를 함께 기록합니다: `// eslint-disable-next-line no-console -- dev-only timing log`.
 
@@ -134,7 +135,7 @@ Prettier가 손대지 않는 것(`.prettierignore`): Markdown(`*.md`, 저장소�
 - `core`에는 클래스를 두지 않고 타입과 함수로 씁니다. 상태를 가진 것(`editor`의 세션, 셸의 저장소)은 클래스나 클로저로 둡니다.
 - `type`을 기본으로 씁니다. 셸이 구현하는 계약(`DocumentStore` 등 → [[03-editor#6. 셸과의 연결]])은 `interface`로 씁니다.
 - 유니온은 `kind` 필드로 구분합니다(`kind: 'if'`). `switch`로 다루고 `default`를 두지 않아 완전성 검사가 동작하게 합니다.
-- **블록 종류는 기술자의 표와 접근자로 다룹니다**(`core`의 `model/block-kinds` → [[01-model#1.4 블록]]). 안의 줄은 `childSeqs` · `withChildSeqs`로 순회하고, 분류 · 텍스트 · 분기의 규칙은 표의 값을 읽습니다. 종류마다 `switch`를 두는 곳은 기술자와 모양(`layout` · `render` · `export`) · 파일 형식 · 복사한 텍스트의 형식 모듈입니다. 모양과 형식의 모듈에서도 종류의 비교는 완전성 검사를 받는 `switch`나 `Record`로 둡니다. 그 밖의 코드는 고유 기능이 있는 종류(`call` · `if` · `case` · `process`) 하나와만 비교합니다 → [[0055-block-kind-descriptor|ADR-0055]]
+- **블록 종류는 `switch` · `if`로 구분하지 않고 기술자의 표와 접근자로 읽습니다**(`core`의 `model/block-kinds` → [[01-model#1.4 블록]]). 안의 줄은 `childSeqs` · `withChildSeqs`로 순회하고, 분류 · 텍스트 · 분기의 규칙은 표의 값을 읽습니다. 종류마다 `switch`를 두는 곳은 기술자와 모양(`layout` · `render` · `export`) · 파일 형식 · 복사한 텍스트의 형식 · 아이콘 모듈뿐이며, 모양과 형식의 모듈에서도 종류의 비교는 완전성 검사를 받는 `switch`나 `Record`로 둡니다. 그 밖의 코드는 고유 기능이 있는 종류(`call` · `if` · `case` · `process`) 하나와만 비교하며, 이 경계는 타입 정보를 쓰는 ESLint 규칙 `ariadne/block-kind-compare`(`eslint-rules/block-kind-compare.js`, 1.4)가 검사합니다 → [[0055-block-kind-descriptor|ADR-0055]]
 
 ## 5. 오류 처리
 
