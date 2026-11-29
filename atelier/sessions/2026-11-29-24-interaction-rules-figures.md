@@ -19,7 +19,7 @@ tags:
 
 ## 결과
 
-- 그림 86장(`docs/02-ux-design/assets/interaction-*.png`, 앞서 있던 3장 제외)을 [[02-interaction-rules]]의 1 · 3 · 4 · 7절에 넣음. 문서의 문장은 고치지 않고 그림과 이탤릭 설명 한 줄, 번호 딱지 · 색 띠를 쓴 그림에는 "범례" 줄.
+- 그림 85장(`docs/02-ux-design/assets/interaction-*.png`, 앞서 있던 3장 제외)을 [[02-interaction-rules]]의 1 · 3 · 4 · 7절에 넣음. 문서의 문장은 고치지 않고 그림과 이탤릭 설명 한 줄, 번호 딱지 · 색 띠를 쓴 그림에는 "범례" 줄.
 - 스크립트(`src/apps/web/doc-shots/`): 공용 헬퍼를 `support.ts`로 분리(`stepStrip` · `drawingPng` · `annotate` · 모델 빌더). 장면은 `interaction-blocks.spec.ts` · `interaction-call.spec.ts` · `interaction-edit.spec.ts` · `interaction-fold.spec.ts` · `interaction-drag.spec.ts`. 다시 찍기: `pnpm --filter @ariadne-nsd/web exec playwright test -c playwright.doc-shots.config.ts interaction-blocks`(스펙 이름을 바꿔 가며). `ux-design.spec.ts`는 헬퍼의 import만 바뀌었고 다시 돌리지 않음.
 - 검사: web 패키지의 타입 검사 · doc-shots의 lint · 문서 검사 통과. 앱 코드는 바뀌지 않아 E2E는 하지 않음. 사이트 빌드는 하지 않음.
 
@@ -42,4 +42,4 @@ tags:
 ## 다음 할 일
 
 - 2. 이동과 선택 · 5. 여러 다이어그램의 배치 · 6. 실행 취소에도 같은 방식의 그림을 넣을지.
-- 사이트 빌드에서 그림이 든 조작 규칙 페이지를 확인(그림 86장이 더해져 페이지가 길어짐).
+- 사이트 빌드에서 그림이 든 조작 규칙 페이지를 확인(그림 85장이 더해져 페이지가 길어짐).
