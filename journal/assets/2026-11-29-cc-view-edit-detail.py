@@ -120,6 +120,9 @@ edge('C-12', [(710, 670), (710, 615), (830, 615), (830, 450)])
 edge('C-30', [(750, 670), (750, 625), (1070, 625), (1070, 580)])
 # Input → session: double-click editing and committing the inline editor skip the registry.
 edge('C-31', [(250, 200), (250, 170), (590, 170), (590, 200)])
+# Surrounding UI → session: the document settings dialog skips the registry. Below the target
+# resolution box, so it crosses no other line.
+edge('C-32', [(260, 400), (260, 480), (570, 480), (570, 260)])
 
 ET.indent(tree, space='  ')
 tree.write(out, encoding='unicode')
