@@ -1,4 +1,4 @@
-// Sketch M72 (atelier/sketchbook.md): every app example as its NS chart next to a flowchart of
+// Sketch M72 (atelier/03-sketchbook/README.md): every app example as its NS chart next to a flowchart of
 // the same diagrams, for comparing the two notations. The NS pictures are the saved .ns.svg as
 // the web app makes it; the flowcharts come from a structured layout over the block tree below
 // (ISO 5807 symbols, like the hand-drawn M71). Not part of the app. Run again, then commit:

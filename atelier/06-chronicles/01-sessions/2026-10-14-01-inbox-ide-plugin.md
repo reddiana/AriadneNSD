@@ -22,7 +22,7 @@ date: 2026-10-14
 | 무엇 | 결정 | 어디에 |
 | --- | --- | --- |
 | ADR 목록 | 여섯 묶음으로 나눈다. 번호는 그대로 | [[atelier/README#아키텍처 결정 기록 (ADR)]] |
-| 대문의 시안 목록 | README에는 프로토타입과 목록 링크만. 목록은 한 곳에 | [[atelier/03-sketchbook/README]] |
+| 대문의 시안 목록 | README에는 프로토타입과 목록 링크만. 목록은 한 곳에 | [[atelier/03-sketchbook/README\|스케치북]] |
 | 배포 대상 | 일곱: 웹, Obsidian, 데스크톱, Google Drive, Confluence, IDE 플러그인, Claude skill | [[01-requirements#2. 배포 대상]] |
 | AI 대화창 | 웹 버전에 #P3. 사용자가 자기 API 키를 넣고 브라우저에 보관 | [[01-requirements#^r-web\|R-WEB-07]] |
 | IDE 플러그인 | #P2. VSCode 먼저, 그다음 IntelliJ. 양방향 실시간 반영은 #P3 | [[01-requirements#2.7 IDE 플러그인 (나중에)]] |
@@ -36,7 +36,7 @@ date: 2026-10-14
 - **브라우저에 둔 API 키는 광고 스크립트가 읽을 수 있다.** AI 대화창과 광고가 한 페이지에 있으면 생기는 일이다 → [[01-requirements#6. 미결정 사항]]
 - **배포 대상이 일곱으로 늘었다.** 처음 세 대상도 아직 코드가 없다. 늘어난 넷은 모두 "나중에"이고 MVP 범위는 그대로다.
 - **실수로 올라간 파일이 있었다.** 지난 세션에 Python 캐시(`__pycache__`)가 커밋됐다. `.gitignore`에 넣었다.
-- **고친 문서를 Obsidian 화면으로 열어 보지 못했다.** 요구사항 2장의 표(같은 문서의 절을 가리키는 링크 일곱), ADR 목록의 여섯 표, [[atelier/03-sketchbook/README]]의 네 칸 표.
+- **고친 문서를 Obsidian 화면으로 열어 보지 못했다.** 요구사항 2장의 표(같은 문서의 절을 가리키는 링크 일곱), ADR 목록의 여섯 표, [[atelier/03-sketchbook/README|스케치북]]의 네 칸 표.
 
 ## 커밋
 
@@ -53,7 +53,7 @@ date: 2026-10-14
 "1. 일하는 방식"에 있었다.
 
 > - ADR이 많아졌습니다. [[atelier/README#아키텍처 결정 기록 (ADR)]]에서 분류해서 보여주면 좋겠습니다.
-> - 시안 목록을 [[README#시안과 프로토타입]]에 보여주는게 적절할요? [[atelier/03-sketchbook/README]]와 중복되기도 하고 [[README]]는 이 repo에 대한 소개를 하는 대문이라서 너무 상세한 정보를 전달하려다 아무것도 전달이 되지 않을까 걱정이 됩니다.
+> - 시안 목록을 [[README#시안과 프로토타입]]에 보여주는게 적절할요? [[atelier/03-sketchbook/README|스케치북]]와 중복되기도 하고 [[README]]는 이 repo에 대한 소개를 하는 대문이라서 너무 상세한 정보를 전달하려다 아무것도 전달이 되지 않을까 걱정이 됩니다.
 > - 쓰이지 않는 파일이 있는지 체크해주세요. 예를 들어 백링크가 없는 svg나 png
 > - [[01-requirements#2. 배포 대상]]을 갱신하세요.
 
@@ -76,7 +76,7 @@ date: 2026-10-14
 | 항목 | 한 일 | 어디에 |
 | --- | --- | --- |
 | ADR 분류 | 목록을 여섯 묶음으로 나눔. 번호와 절 제목은 그대로 | [[atelier/README#아키텍처 결정 기록 (ADR)]] |
-| README의 시안 목록 | 대문에는 프로토타입 링크와 목록 링크만. "무엇을 다루나" 설명은 목록의 칸으로 옮김 | [[atelier/03-sketchbook/README]] |
+| README의 시안 목록 | 대문에는 프로토타입 링크와 목록 링크만. "무엇을 다루나" 설명은 목록의 칸으로 옮김 | [[atelier/03-sketchbook/README\|스케치북]] |
 | 쓰이지 않는 파일 | 여덟을 지움: 떨어진 문자 로고 시안 SVG 다섯, 흉상 스크립트, `.gitkeep`, 실수로 올라간 Python 캐시. `__pycache__/`를 `.gitignore`에 | 커밋 `bc17ab4` |
 | 배포 대상 갱신 | 2장의 머리와 표를 일곱 대상으로 다시 씀 | [[01-requirements#2. 배포 대상]] |
 | AI 대화창 | `P3`으로 넣음. 사용자가 자기 API 키를 넣고 브라우저에 보관 | [[01-requirements#^r-web\|R-WEB-07]] |

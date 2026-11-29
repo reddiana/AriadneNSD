@@ -32,7 +32,7 @@ date: 2026-10-31
 
 ## 결정
 
-- README 첫 화면: 인용절의 프로토타입 링크는 채운 버튼 그림(시안 M42의 나11), 새 창, 제 줄. 그림 바탕은 그대로(가1) → `README.md`, [[atelier/03-sketchbook/README]]의 M42
+- README 첫 화면: 인용절의 프로토타입 링크는 채운 버튼 그림(시안 M42의 나11), 새 창, 제 줄. 그림 바탕은 그대로(가1) → `README.md`, [[atelier/03-sketchbook/README|스케치북]]의 M42
 - 시퀀스 다이어그램의 활성 막대는 연한 색 → `site/custom.scss`
 
 ## 발견한 위험

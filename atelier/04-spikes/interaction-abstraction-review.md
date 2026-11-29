@@ -15,7 +15,7 @@ updated: 2026-11-28
 > - 요청(메인테이너, 2026-11-28): "ux interaction rules의 정의에 비추어 아키텍처와 설계를 개선할 수 있는지 깊게 생각해서 검토해주세요. 아키텍처와 설계는 추상화를 얼마나 훌륭하게 하느냐에 결정되는데, 오늘 우리는 ux interaction rules의 추상화를 했거든요." 이어서 "ux interaction rules에서 오늘 변경한 것만 검토했나요? 전체를 검토해야해요.", "interaction rules가 추상화가 훌륭했다면, 그것을 구현한 아키텍처와 설계도 추상화가 훌륭해질 것이라는 신념입니다. 그래서 interaction rules와 아키텍처와 설계를 함께 검토해달라 요청드리는 것입니다."
 > - 범위: 조작 규칙 전체(디자인 원칙, 공통 규칙, 1 ~ 9장), 아키텍처, 상세 설계, `src/packages/core` · `src/packages/editor`. 기준 커밋 `3308941`(0.6.3). 코드는 수정하지 않았다.
 > - 방법: 규칙을 장마다 읽어 개념을 추출하고, 개념마다 설계 문서와 코드에서 대응하는 요소를 찾았다. 코드의 사실 확인은 읽기 전용 에이전트 여섯이 나눠 했고, 인용한 수치는 다시 세어 확인했다(→ [[#부록: 조사 방법과 수치]]).
-> - 시안: M91(https://claude.ai/artifact/FpRECNt8rHaVQRF45dve4S, 사본 `journal/assets/2026-11-28-interaction-abstraction-study.html`, 목록 [[atelier/03-sketchbook/README]]). 정할 것은 [[#8. 정할 것]].
+> - 시안: M91(https://claude.ai/artifact/FpRECNt8rHaVQRF45dve4S, 사본 `journal/assets/2026-11-28-interaction-abstraction-study.html`, 목록 [[atelier/03-sketchbook/README|스케치북]]). 정할 것은 [[#8. 정할 것]].
 
 ## 1. 결론
 

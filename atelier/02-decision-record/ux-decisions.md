@@ -11,10 +11,10 @@ updated: 2026-11-29
 # UX 결정 모음
 
 > [!abstract] 이 문서는
-> 조작과 화면의 **작은 결정**을 물음 하나에 한 항목씩 모은 곳입니다. 무엇을 골랐고 왜인지, 처음의 추천과 달라졌으면 그 까닭을 적습니다. 큰 결정은 ADR([[atelier/adr/README|목록]])과 DR([[atelier/decisions/README|목록]])에 있습니다 → [[dr-0012-decisions-in-atelier|DR-0012]]
+> 조작과 화면의 **작은 결정**을 물음 하나에 한 항목씩 모은 곳입니다. 무엇을 골랐고 왜인지, 처음의 추천과 달라졌으면 그 까닭을 적습니다. 큰 결정은 ADR([[atelier/01-architecture-decision-record/README|목록]])과 DR([[atelier/02-decision-record/README|목록]])에 있습니다 → [[dr-0012-decisions-in-atelier|DR-0012]]
 > - **지금의 규칙**은 `docs/`의 [[02-interaction-rules]](조작), [[08-keymap]](키), [[09-visual-design]](모습)에 있습니다. 이 문서는 규칙을 다시 적지 않습니다.
 > - **아직 정하지 않은 물음**은 [[02-interaction-rules#미결정 사항]]이 원본입니다. 여기에는 표의 한 줄만 둡니다.
-> - 견준 안과 장면 그림은 시안 페이지에 있습니다([[sketchbook]]). 물음마다 그 시안의 ID를 적습니다.
+> - 견준 안과 장면 그림은 시안 페이지에 있습니다([[atelier/03-sketchbook/README|스케치북]]). 물음마다 그 시안의 ID를 적습니다.
 > 	- **UX 규칙 시안 M09** (Q1~Q12, Q17~Q23): https://claude.ai/artifact/A7sWbwCA4NFC8qSZg58d3y · 사본 `journal/assets/2026-10-11-ux-rules-study.html`
 > 	- **호출 블록 펴 보기 시안 M08** (Q13~Q16): https://claude.ai/artifact/SRXMaLyK5KFCbFiRw7iwwL · 사본 `journal/assets/2026-10-11-call-expand-study.html`
 > 	- **접기 영역 테두리 시안 M11** (T1 · T2 · P1 · P2): https://claude.ai/artifact/PW426nxL2ScUNG5aPzxbW2 · 사본 `journal/assets/2026-10-13-fold-border-study.html`

@@ -25,7 +25,7 @@ tags:
 - `atelier/spikes/`: [[prototype]]
 - 파일 이름은 그대로라 위키링크는 고치지 않았다. 경로를 적은 `CLAUDE.md`, [[inbox]]의 안내 주석, `src/scripts/test-list.mjs`의 `defects.md` 경로 두 곳을 고쳤다
 - `CLAUDE.md`, [[atelier/README|atelier의 첫 페이지]], [[atelier/README|아뜰리에]]에 구성과 "맨 위에 두는 문서" 규칙을 적었다. 첫 페이지의 "검토 문서" 절은 `archive/` 줄에 합쳤다
-- [[atelier/03-sketchbook/README]]에 M94
+- [[atelier/03-sketchbook/README|스케치북]]에 M94
 
 ## 확인한 정도
 

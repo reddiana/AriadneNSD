@@ -8,11 +8,11 @@ updated: 2026-11-29
 # 현재 상태
 
 > [!abstract] 이 문서는
-> **지금 어디에 있는지**를 한 화면으로 보여 줍니다. 남은 일 전체는 [[backlog]], 답을 기다리는 것은 [[outbox]], 프로토타입은 [[prototype]], 지나온 일은 [[atelier/sessions/README|세션 기록]]에 있습니다.
+> **지금 어디에 있는지**를 한 화면으로 보여 줍니다. 남은 일 전체는 [[backlog]], 답을 기다리는 것은 [[outbox]], 프로토타입은 [[prototype]], 지나온 일은 [[atelier/06-chronicles/01-sessions/README|세션 기록]]에 있습니다.
 
 ## 바로 가기
 
-프로토타입과 답을 기다리는 페이지만 둡니다(전체는 [[sketchbook]]). claude.ai의 시안 페이지는 "링크가 있는 누구나"로 공개되어 있습니다.
+프로토타입과 답을 기다리는 페이지만 둡니다(전체는 [[atelier/03-sketchbook/README|스케치북]]). claude.ai의 시안 페이지는 "링크가 있는 누구나"로 공개되어 있습니다.
 
 | ID | 무엇 | 주소 | 저장소의 사본 |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ updated: 2026-11-29
 
 - 앱 https://ariadnensd.com/ (사용법 `/manual/`, 소개 `/about`), 판 [v0.5.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.5.0)(Pre-release, 웹 베타, Claude skill의 zip 포함). 1.0 전에는 파일 형식이 바뀔 수 있음
 - 코드 `src/` → `src/README.md`, 규칙 [[07-coding-guide]], 문서 지도 [[docs/README#문서 지도|문서 색인]]
-- 테스트: 단위 · 통합 1,685개, E2E 83개(2026-11-19), 커버리지 → [[coverage]], 결함 → [[defects]]
+- 테스트: 단위 · 통합 1,685개, E2E 83개(2026-11-19), 커버리지 → [[test-coverage]], 결함 → [[defects]]
 
 ## 정한 것이 어디까지 갔나
 
@@ -56,7 +56,7 @@ updated: 2026-11-29
 | 도움말 › 정보 창의 링크를 전체 주소로 | 메인테이너 (2026-11-21, inbox), W4 | 사이트에 있음 | `fff8c5b` |
 | Method 풀어 넣고 지우기(모든 호출 자리, 키 없음) | 메인테이너 (2026-11-21), [[01-requirements#^r-edit\|R-EDIT-27]] · CB16 | 사이트에 있음 | `75479bd` |
 | 웹 베타 v0.3.0: README 문구, 판 번호, 바뀐 것 | 메인테이너 (2026-11-21), [[dr-0018-release-stages\|DR-0018]] | 사이트에 있음 ([v0.3.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.3.0) Pre-release) | `c28b3f8` |
-| 일하는 방식: 작은 결정은 한 줄, 검사 · 번역은 push 전에, 이 표 | 메인테이너 (2026-11-21) | 사이트에 있음 ([[how-we-work]]) | |
+| 일하는 방식: 작은 결정은 한 줄, 검사 · 번역은 push 전에, 이 표 | 메인테이너 (2026-11-21) | 사이트에 있음 ([[atelier/README\|아뜰리에]]) | |
 | 일하는 방식: 매듭 뒤 /clear, 늘 실리는 문서 줄이기 | 메인테이너 (2026-11-21) | 사이트에 있음 | `5bd7010` |
 | Claude skill 첫 범위 A · B · C, 배포는 Release zip + Claude Code 플러그인 마켓플레이스 | 메인테이너 (2026-11-21), [[01-requirements#^r-skill\|R-SKILL-01 ~ 03]], [[0050-claude-skill-bundle-and-distribution\|ADR-0050]] | 사이트에 있음(마켓플레이스 · [v0.4.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.4.0)의 zip. Claude Code에서 설치해 써 봄, claude.ai는 아직) | `091fe6b` `b6adcf6` `7992933` `dc6d15a` |
 | BUG-19 두꺼운 외곽선: 배율이 정수가 아닐 때(110% 등) 1px 선이 2px로 (결함) | 메인테이너 신고 (2026-11-21 inbox, 2026-11-22 재현 `atelier/sessions/assets/2026-11-22-thick-outline-zoom-110.png`) | 사이트에 있음(메인테이너가 로컬에서 확인) | `70deffa` |
@@ -145,4 +145,4 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 본체가 �
 
 ## 열린 질문이 있는 곳
 
-원본은 각 문서의 미결정 절입니다: [[01-requirements#6. 미결정 사항]], [[02-interaction-rules#미결정 사항]](정한 것은 [[ux-decisions]]), [[01-architecture#8. 위험과 검증이 필요한 사항]], [[04-obsidian-plugin#미결정 사항]], 제안됨 ADR → [[atelier/adr/README|ADR 목록]]
+원본은 각 문서의 미결정 절입니다: [[01-requirements#6. 미결정 사항]], [[02-interaction-rules#미결정 사항]](정한 것은 [[ux-decisions]]), [[01-architecture#8. 위험과 검증이 필요한 사항]], [[04-obsidian-plugin#미결정 사항]], 제안됨 ADR → [[atelier/01-architecture-decision-record/README|ADR 목록]]

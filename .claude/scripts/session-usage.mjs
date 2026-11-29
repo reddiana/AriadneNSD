@@ -1,7 +1,7 @@
 // Adds up the tokens and the session time of this project from Claude Code's local transcripts and
-// writes atelier/sessions/usage.md. Run at every wrap-up:  node .claude/scripts/session-usage.mjs
+// writes atelier/06-chronicles/01-sessions/usage.md. Run at every wrap-up:  node .claude/scripts/session-usage.mjs
 //
-// Claude Code removes old transcripts, so each day's numbers are kept in atelier/sessions/usage.json:
+// Claude Code removes old transcripts, so each day's numbers are kept in atelier/06-chronicles/01-sessions/usage.json:
 // a day is replaced only when the transcripts now show at least as many requests for it.
 import { createReadStream, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -10,8 +10,8 @@ import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const storePath = join(repo, 'atelier/sessions/usage.json');
-const pagePath = join(repo, 'atelier/sessions/usage.md');
+const storePath = join(repo, 'atelier/06-chronicles/01-sessions/usage.json');
+const pagePath = join(repo, 'atelier/06-chronicles/01-sessions/usage.md');
 const projects = join(homedir(), '.claude', 'projects');
 
 /** A pause longer than this is not session time. */
@@ -97,7 +97,7 @@ const keys = Object.keys(store.days).sort();
 const sorted = Object.fromEntries(keys.map((key) => [key, store.days[key]]));
 writeFileSync(storePath, `${JSON.stringify({ days: sorted }, null, 2)}\n`);
 
-const records = readdirSync(join(repo, 'atelier/sessions')).filter((name) => /^\d{4}-\d{2}-\d{2}-\d{2}-.*\.md$/.test(name));
+const records = readdirSync(join(repo, 'atelier/06-chronicles/01-sessions')).filter((name) => /^\d{4}-\d{2}-\d{2}-\d{2}-.*\.md$/.test(name));
 const first = keys[0];
 const missing = records.filter((name) => name.slice(0, 10) < first);
 const lastMissing = missing.map((name) => name.slice(0, 10)).sort().at(-1);
@@ -122,7 +122,7 @@ updated: ${keys.at(-1)}
 
 # 토큰과 세션 시간
 
-(← [[atelier/sessions/README|세션 기록]])
+(← [[atelier/06-chronicles/01-sessions/README|세션 기록]])
 
 AriadneNSD를 만들면서 쓴 토큰과 세션 시간의 누적입니다. 마무리와 매듭 때 \`node .claude/scripts/session-usage.mjs\`가 Claude Code의 로컬 대화 기록에서 집계해 이 문서를 다시 만듭니다. 손으로 고치지 않습니다.
 

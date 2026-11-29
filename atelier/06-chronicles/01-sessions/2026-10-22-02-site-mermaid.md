@@ -46,7 +46,7 @@ date: 2026-10-22
 ## 결정
 
 - 사이트를 빌드할 때 Quartz의 소스를 고친다(`site/patch-quartz.mjs`) → [[dr-0013-publish-docs-github-pages|DR-0013]]의 이후 변경, [[github-pages-site#Mermaid 그림이 사이트에서만 깨질 때]]
-- 아키텍처 3.2 그림은 셸을 오른쪽에 두는 배치로, 상자 안 글에는 괄호를 쓰지 않는다 → M27, [[atelier/03-sketchbook/README]]
+- 아키텍처 3.2 그림은 셸을 오른쪽에 두는 배치로, 상자 안 글에는 괄호를 쓰지 않는다 → M27, [[atelier/03-sketchbook/README|스케치북]]
 
 ## 발견한 위험
 
