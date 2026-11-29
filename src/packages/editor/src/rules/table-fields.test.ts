@@ -203,7 +203,7 @@ const rows: Readonly<Record<string, Row>> = {
       refusedWith(
         engineOn(blockOf.endless),
         x,
-        'reason.endlessHasNoText',
+        'reason.noText.endless',
         '무한 반복에는 텍스트가 없습니다.',
       ),
     ),
@@ -264,7 +264,7 @@ const rows: Readonly<Record<string, Row>> = {
     cell(
       '텍스트 편집 명령은 알리고 거절한다. 그 분기 위의 위 띠 구간을 더블클릭하면 병렬 처리 블록의 텍스트를 편집한다',
       () =>
-        refusedWith(engineOn(blockOf.parallel), onLabel('r1'), 'reason.parallelBranchHasNoLabel'),
+        refusedWith(engineOn(blockOf.parallel), onLabel('r1'), 'reason.branchHasNoLabel.parallel'),
     ),
     blank,
     cell('새 분기를 선택만 한다', async () => {

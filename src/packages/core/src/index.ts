@@ -39,19 +39,30 @@ export type {
   BranchingKind,
   ChildChange,
   ChildSeq,
+  ControlBlock,
   ControlKind,
+  ListBranchingBlock,
+  ListBranchingKind,
   LoopKind,
+  NoTextBlockKind,
   TextBlock,
+  UnlabeledBranchingBlock,
+  UnlabeledBranchingKind,
 } from './model/block-kinds';
 export {
   blockDescriptors,
+  branchRuleOf,
   childSeqs,
+  groupOf,
   hasText,
+  hasUnlabeledBranches,
   isBranching,
   isControlBlock,
+  isControlKind,
   isEmptyBlock,
   newBlockKinds,
   withChildSeqs,
+  wrapKinds,
 } from './model/block-kinds';
 export type { IdGenerator, IdKind } from './model/id';
 export { contentIds, createIdGenerator, parseId } from './model/id';
@@ -108,6 +119,8 @@ export {
 } from './layout/shown';
 export type { CallParts, CallTextContext } from './layout/call-text';
 export { callParts, callText } from './layout/call-text';
+export type { TextPlace } from './layout/text-place';
+export { blockTextPlace } from './layout/text-place';
 export type {
   Box,
   BranchLabel,

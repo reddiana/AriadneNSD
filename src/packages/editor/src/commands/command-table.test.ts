@@ -144,7 +144,7 @@ describe('a move to the side says which branch it moved (C1, UX TG7)', () => {
     const engine = testEngine(contentOf([parallel('par', proc('x1'), proc('x2'))]));
     engine.select(blockOf(engine, 'x1'));
     engine.run('edit.move.right');
-    expect(notice(engine)).toBe('notice.movedParallelBranch');
+    expect(notice(engine)).toBe('notice.movedUnlabeledBranch.parallel');
 
     const swapped = testEngine(
       contentOf([ifBlock('i', branch('y', [proc('p1')]), branch('n', [proc('p2')]))]),

@@ -4,6 +4,8 @@
 
 import type { EditorHandle as FullEditorHandle } from '../contracts';
 
+export { isControlKind } from '@ariadne-nsd/core';
+
 export type {
   Appearance,
   ChromeState,
@@ -21,6 +23,7 @@ export type {
   ToolbarBlockKind,
   ToolbarPlace,
 } from '../contracts';
+export { blockKinds } from '../block-kind-ui';
 export type { Message } from '../i18n/messages';
 export type { SelectionKind } from '../state/selection';
 export type { ContextMenuRequest, Dialog, Picker, PickerItem } from '../contracts';

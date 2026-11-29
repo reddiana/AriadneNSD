@@ -1,5 +1,6 @@
 // The insert, wrap, unwrap and inline commands.
-import type { EditorMessage } from '../i18n/messages';
+import { blockKindUi } from '../block-kind-ui';
+import type { BlockCommandTitleKey, EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import { indexDoc, isOpenable } from '../model/doc-index';
 import { spotKinds, spotOf } from '../model/tree-place';
@@ -13,12 +14,13 @@ import {
   headName,
   inlineCall,
   insertBlock,
+  isControlKind,
   sitePrefix,
   unwrap,
   wrap,
 } from '@ariadne-nsd/core';
 import type { CommandContext } from './command-helpers';
-import { blockKinds, wrapKinds, kindNames, selectTouched, currentDiagram } from './command-helpers';
+import { blockKinds, wrapKinds, selectTouched, currentDiagram } from './command-helpers';
 
 export function insertWrapCommands(ctx: CommandContext) {
   const { session, index, content, afterInsert, insertWhen, putAt } = ctx;
@@ -52,6 +54,7 @@ export function insertWrapCommands(ctx: CommandContext) {
 
   const insertSpecs = blockKinds.flatMap((kind, order) => [
     spec(`block.insert.${kind}`, {
+      title: `command.block.insert.${kind}` satisfies BlockCommandTitleKey,
       edits: true,
       when: insertWhen('after'),
       run: () => {
@@ -59,10 +62,13 @@ export function insertWrapCommands(ctx: CommandContext) {
       },
       menu: { menu: 'diagram', group: 1, order: order + 11, submenu: 'insert' },
       // For has no toolbar icon: it looks like While and confused people (UX TB1). Keys and menus.
-      ...(kind === 'for' ? {} : { toolbar: { group: 4, order: order + 1, icon: `block.${kind}` } }),
+      ...(blockKindUi[kind].hasToolbarIcon
+        ? { toolbar: { group: 4, order: order + 1, icon: `block.${kind}` } }
+        : {}),
       context: spotKinds('after'),
     }),
     spec(`block.insertBefore.${kind}`, {
+      title: `command.block.insertBefore.${kind}` satisfies BlockCommandTitleKey,
       edits: true,
       when: insertWhen('before'),
       run: () => {
@@ -75,6 +81,7 @@ export function insertWrapCommands(ctx: CommandContext) {
 
   const wrapSpecs = wrapKinds.map((kind, order) =>
     spec(`block.wrap.${kind}`, {
+      title: `command.block.wrap.${kind}` satisfies BlockCommandTitleKey,
       edits: true,
       // On a branch label the blocks of the branch are wrapped (M87 F7).
       row: rows.wrap,
@@ -184,14 +191,7 @@ export function insertWrapCommands(ctx: CommandContext) {
   return { insertSpecs, wrapSpecs, unwrapSpec };
 }
 
-/** The notice after unwrapping a block of this kind. */
+/** The notice after unwrapping a block of this kind: each control kind has its own words. */
 function unwrappedNotice(kind: BlockKind): EditorMessage {
-  // The new kinds have names in the screen language, so they have notices of their own.
-  if (kind === 'endless') {
-    return 'notice.unwrappedEndless';
-  }
-  if (kind === 'parallel') {
-    return 'notice.unwrappedParallel';
-  }
-  return message('notice.unwrapped', { kind: kindNames[kind] ?? kind });
+  return isControlKind(kind) ? `notice.unwrapped.${kind}` : 'notice.unwrapped.while';
 }

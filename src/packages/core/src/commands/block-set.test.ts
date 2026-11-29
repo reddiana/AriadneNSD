@@ -135,7 +135,7 @@ describe('parallel branches', () => {
     expect(branchIds(result.content, 'b1')).toEqual(['r1', 'r3']);
     expect(result.touched).toEqual(['b1']);
     expect(indexContent(result.content).blocks.has('b3')).toBe(false);
-    expectRefused(deleteBranch, result.content, { branch: 'r1' }, 'lastParallelBranches');
+    expectRefused(deleteBranch, result.content, { branch: 'r1' }, 'tooFewBranches.parallel');
   });
 
   it('T-1534 · R-BLK-13 (UX PB1): moves a branch left or right, not past either end', () => {

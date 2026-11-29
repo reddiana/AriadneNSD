@@ -15,6 +15,7 @@ import {
   whileBlock,
 } from '../engine-test-support';
 import { clipToJson } from '../clipboard/clip-format';
+import { isMessageKey } from '../i18n/messages';
 import { keyBindings } from '../input/keys';
 import { indexDoc } from '../model/doc-index';
 import { selectBlock, selectRange, selectedBlocks } from '../state/selection';
@@ -144,10 +145,7 @@ describe('the selection after a command (03-editor 2.3)', () => {
     engine.keys('d', 's');
     expect(bodyOf(engine)).toEqual(['b2', 'b3']);
     expect(selected(engine)).toEqual(['b2']);
-    expect(engine.session.chrome().notice?.message).toEqual({
-      key: 'notice.unwrapped',
-      params: { kind: 'While' },
-    });
+    expect(engine.session.chrome().notice?.message).toBe('notice.unwrapped.while');
   });
 
   it('T-0520 · R-EDIT-07: unwrap is greyed out when no control block would come off', () => {
@@ -450,6 +448,28 @@ describe('view only (03-editor 6.4)', () => {
     expect(typeof title === 'function' ? title(engine.registry.context()) : title).toBe(
       'command.file.save',
     );
+  });
+
+  it('T-2300 · QA-12: every shown command of the registry has a title in the catalog', () => {
+    const engine = testEngine(contentOf([proc('b1')]));
+    const checkTitles = (): void => {
+      const ctx = engine.registry.context();
+      for (const spec of engine.registry.list()) {
+        if (spec.isHidden) {
+          continue;
+        }
+        const title = typeof spec.title === 'function' ? spec.title(ctx) : spec.title;
+        const key = typeof title === 'string' ? title : title.key;
+        expect(isMessageKey(key), `${spec.id}: ${key}`).toBe(true);
+      }
+    };
+    engine.select(null);
+    checkTitles();
+    select(engine, 'b1');
+    checkTitles();
+    engine.run('diagram.event');
+    engine.session.commitEditing('Click');
+    checkTitles();
   });
 });
 

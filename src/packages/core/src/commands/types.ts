@@ -1,4 +1,5 @@
 // Shared types of the editing commands (01-model 4).
+import type { ListBranchingKind } from '../model/block-kinds';
 import type { IdGenerator } from '../model/id';
 import type { Content, Id, Seq } from '../model/types';
 
@@ -39,7 +40,8 @@ export type Reason = {
 
 /**
  * The reasons a command can refuse. The editor maps each code to a message in its catalog.
- * - `lastParallelBranches`: a parallel block keeps at least two branches (UX PB1, M84 B1).
+ * - `tooFewBranches.<kind>`: the kind's fewest branches are left, so none is deleted: a Case
+ *   keeps one branch besides the default (UX MD3), a parallel block two (UX PB1, M84 B1).
  * - `askConvertIfToCase`: a branch was inserted on an If, which has two. The editor converts the
  *   If to a Case with `convertIfToCase` instead (M87 F6).
  * - `intoItself`: blocks were dropped inside one of themselves (`moveTo`).
@@ -69,8 +71,7 @@ export type ReasonCode =
   | 'atRightmost'
   | 'notInBranch'
   | 'defaultBranchFixed'
-  | 'lastArm'
-  | 'lastParallelBranches'
+  | `tooFewBranches.${ListBranchingKind}`
   | 'ifBranchesFixed'
   | 'askConvertIfToCase'
   | 'cannotWrapWithProcess'

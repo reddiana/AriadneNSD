@@ -3,7 +3,14 @@
 // or hide the name bands. Folding, opening and the name bands change the view state only; each
 // change is an undo step (UX UN1, UN2). Making and removing a region changes the content.
 import type { Content, Id, Path, View } from '@ariadne-nsd/core';
-import { headName, makeFold, makeSiteFold, removeFold } from '@ariadne-nsd/core';
+import {
+  hasUnlabeledBranches,
+  headName,
+  isControlKind,
+  makeFold,
+  makeSiteFold,
+  removeFold,
+} from '@ariadne-nsd/core';
 
 import type { CommandSpec } from '../contracts';
 import type { EditorMessage } from '../i18n/messages';
@@ -13,7 +20,6 @@ import { indexDoc } from '../model/doc-index';
 import type { ContainerTree } from '../model/container-tree';
 import type { FoldItem, FoldTarget } from '../model/tree-targets';
 import { foldTargets } from '../model/tree-targets';
-import { kindNames } from './command-helpers';
 import type { After, EditorSession } from '../session/session';
 import type { EditorState } from '../state/editor-state';
 import type { Selection } from '../state/selection';
@@ -141,25 +147,25 @@ function foldNotice(session: EditorSession, target: FoldTarget, close: boolean):
       return message(close ? 'notice.foldedRegion' : 'notice.unfoldedRegion', {
         name: session.foldName(of.fold),
       });
-    case 'branch':
-      // A parallel block's branches have no label.
-      if (index.branches.get(of.branch)?.block.kind === 'parallel') {
-        return close ? 'notice.foldedParallelBranch' : 'notice.unfoldedParallelBranch';
+    case 'branch': {
+      // A branch without a label is named by its block's kind.
+      const holder = index.branches.get(of.branch)?.block;
+      if (holder !== undefined && hasUnlabeledBranches(holder)) {
+        return close
+          ? `notice.foldedUnlabeledBranch.${holder.kind}`
+          : `notice.unfoldedUnlabeledBranch.${holder.kind}`;
       }
       return message(close ? 'notice.foldedBranch' : 'notice.unfoldedBranch', {
         label: session.labelText(of.branch),
       });
+    }
     case 'block': {
-      const kind = index.blocks.get(of.block)?.block.kind ?? '';
-      if (kind === 'endless') {
-        return close ? 'notice.foldedEndless' : 'notice.unfoldedEndless';
+      // Each control kind has its own words.
+      const kind = index.blocks.get(of.block)?.block.kind;
+      if (kind === undefined || !isControlKind(kind)) {
+        return close ? 'notice.folded' : 'notice.unfolded';
       }
-      if (kind === 'parallel') {
-        return close ? 'notice.foldedParallel' : 'notice.unfoldedParallel';
-      }
-      return message(close ? 'notice.foldedInside' : 'notice.unfoldedInside', {
-        kind: kindNames[kind] ?? kind,
-      });
+      return close ? `notice.foldedInside.${kind}` : `notice.unfoldedInside.${kind}`;
     }
   }
 }

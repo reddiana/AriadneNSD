@@ -12,7 +12,7 @@ import type {
   Seq,
   Target,
 } from '@ariadne-nsd/core';
-import { childSeqs, isBranching } from '@ariadne-nsd/core';
+import { childSeqs, hasUnlabeledBranches, isBranching } from '@ariadne-nsd/core';
 
 // What a block holds is read through core's table of block kinds (ADR-0055).
 export {
@@ -70,6 +70,12 @@ export type DocIndex = {
 /** The branches of an If, Case or parallel block in drawn order. A Case's default comes last. */
 export function branchesOf(block: BranchingBlock): ReadonlyArray<Branch | Arm> {
   return childSeqs(block).flatMap((child) => (child.branch === null ? [] : [child.branch]));
+}
+
+/** Whether a branch has no label of its own: a parallel block's (M84 B1). */
+export function isUnlabeledBranch(index: DocIndex, branch: Id): boolean {
+  const place = index.branches.get(branch);
+  return place !== undefined && hasUnlabeledBranches(place.block);
 }
 
 /** Whether a call block can be opened in place: it calls a Method of this document (R-EDIT-15). */

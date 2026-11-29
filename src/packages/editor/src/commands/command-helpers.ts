@@ -20,14 +20,18 @@ import type {
   HeadKind,
   Id,
   IdGenerator,
-  NewBlockKind,
   OkResult,
   Place,
   Result,
   Side,
-  WrapKind,
 } from '@ariadne-nsd/core';
-import { addDefaultBranch, convertIfToCase, insertBranch } from '@ariadne-nsd/core';
+import {
+  addDefaultBranch,
+  convertIfToCase,
+  hasText,
+  hasUnlabeledBranches,
+  insertBranch,
+} from '@ariadne-nsd/core';
 
 /** What the editor's commands need besides the session. */
 export type CommandDeps = {
@@ -58,40 +62,7 @@ export type CommandDeps = {
   readonly askPastedDocument?: () => Promise<'open' | 'text' | 'cancel'>;
 };
 
-/**
- * The block kinds in toolbar and menu order (06-web 7): the endless loop, exit and parallel
- * blocks come after the other five (sketch M84 B2).
- */
-export const blockKinds: ReadonlyArray<NewBlockKind> = [
-  'process',
-  'if',
-  'case',
-  'while',
-  'for',
-  'doWhile',
-  'endless',
-  'exit',
-  'parallel',
-];
-
-/** The kinds that can wrap blocks. An exit block holds nothing (UX XB1). */
-export const wrapKinds: ReadonlyArray<WrapKind> = [
-  'if',
-  'case',
-  'while',
-  'for',
-  'doWhile',
-  'endless',
-  'parallel',
-];
-
-export const kindNames: Readonly<Record<string, string>> = {
-  if: 'If',
-  case: 'Case',
-  while: 'While',
-  for: 'For',
-  doWhile: 'Do-While',
-};
+export { blockKinds, wrapKinds } from '../block-kind-ui';
 
 /** Reads `{ block: Id }` from command arguments. */
 export function blockArg(args: unknown): Id | null {
@@ -393,8 +364,9 @@ export function commandContext(deps: CommandDeps): CommandContext {
     }
     const madeIndex = indexDoc(result.content);
     const selection = selectBlock(madeIndex, made);
-    // An endless loop has no text to open (UX EL1).
-    return madeIndex.blocks.get(made)?.block.kind === 'endless'
+    const block = madeIndex.blocks.get(made)?.block;
+    // A kind without a text has nothing to open: it is only selected (UX EL1).
+    return block !== undefined && !hasText(block)
       ? { selection }
       : {
           selection,
@@ -464,10 +436,10 @@ export function commandContext(deps: CommandDeps): CommandContext {
     const result = filled(insertBranch(content(), { branch, side, ids }));
     const isApplied = session.commit(result, (ok) => {
       const [made] = ok.touched;
-      // A parallel branch has no label to write: it is only selected (M84 B1).
+      // A branch without a label has nothing to write: it is only selected (M84 B1).
       return made === undefined
         ? { selection: session.state.selection }
-        : toBranch(made, ok.content, place?.block.kind !== 'parallel');
+        : toBranch(made, ok.content, place === undefined || !hasUnlabeledBranches(place.block));
     });
     if (isApplied && place?.isDefault === true && side === 'after') {
       session.notify('notice.defaultStaysLast');

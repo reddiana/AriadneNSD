@@ -1,6 +1,7 @@
 // The inline editor (03-editor 3.4): the text area over a field of the diagram while its text is
 // edited, kept in step with the session's `editing`, and its keys.
 import type { Box, Locale } from '@ariadne-nsd/core';
+import { blockTextPlace } from '@ariadne-nsd/core';
 
 import { formatMessage } from '../i18n/messages';
 import { strokeOf } from '../input/keys';
@@ -117,13 +118,15 @@ export class InlineEditor {
     return formatMessage(this.host.locale(), key);
   }
 
-  /** If and Case conditions and a parallel block's text are drawn centered; other text starts at the left. */
+  /** Whether the field's text is drawn centered, as the layout places it; other text starts at the left. */
   private isCentered(field: EditField): boolean {
     if (field.kind !== 'block') {
       return false;
     }
-    const kind = this.host.session.index().blocks.get(field.block)?.block.kind;
-    return kind === 'if' || kind === 'case' || kind === 'parallel';
+    const node = this.host.session.state.layout.nodes.find(
+      (n) => n.kind !== 'missingDefault' && n.id === field.block,
+    );
+    return node !== undefined && blockTextPlace(node)?.align === 'center';
   }
 
   private fit(): void {

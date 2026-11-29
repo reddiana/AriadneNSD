@@ -1,11 +1,12 @@
 // The overlay layer (03-editor 1): the selection, the hover, the drop place and the dragged
 // blocks, drawn as one SVG over the document layer. Never saved (ADR-0018). Pure: a string.
 import type { Box, Id, LayoutResult, ThemeKind } from '@ariadne-nsd/core';
-import { geometry, primitiveColors } from '@ariadne-nsd/core';
+import { blockTextPlace, geometry, primitiveColors } from '@ariadne-nsd/core';
 
 import type { Drop } from '../input/drop';
 import { union } from '../input/drop';
 import type { DocIndex } from '../model/doc-index';
+import { isUnlabeledBranch } from '../model/doc-index';
 import { screenIdIn } from '../model/shown-index';
 import type { EditField } from '../state/editor-state';
 import type { Selection } from '../state/selection';
@@ -59,7 +60,7 @@ export type OverlayInput = {
   readonly selection: Selection | null;
   /** The field the inline editor is open on. Default: none. */
   readonly editing?: EditField | null;
-  /** The block under the pointer, or the parallel branch whose part of the top band is, or `null`. */
+  /** The block under the pointer, or the unlabeled branch whose part of the top band is, or `null`. */
   readonly hover: Id | null;
   readonly drop: Drop | null;
   /** Blocks being dragged: drawn faded in place (visual design 7.1). */
@@ -86,7 +87,7 @@ export function selectionBox(
   }
   if (selection.kind === 'peek' && selection.branch !== undefined) {
     const label = screenIdIn(selection.path, selection.branch);
-    return branchBox(layout, isParallelBranch(index, selection.branch), label);
+    return branchBox(layout, isUnlabeledBranch(index, selection.branch), label);
   }
   switch (selection.kind) {
     case 'blocks':
@@ -100,7 +101,7 @@ export function selectionBox(
       return boxes.length === 0 ? null : union(boxes);
     }
     case 'branchLabel':
-      return branchBox(layout, isParallelBranch(index, selection.branch), selection.branch);
+      return branchBox(layout, isUnlabeledBranch(index, selection.branch), selection.branch);
     case 'missingDefault':
       return (
         layout.regions.find(
@@ -123,11 +124,11 @@ export function selectionBox(
 }
 
 /**
- * The box of a selected branch: an If or Case branch's label row, or a parallel block's whole
- * branch cell, which has no label (sketch M84 B1).
+ * The box of a selected branch: a labeled branch's label row, or an unlabeled branch's whole
+ * branch cell (sketch M84 B1).
  */
-function branchBox(layout: LayoutResult, isParallel: boolean, branch: Id): Box | null {
-  if (isParallel) {
+function branchBox(layout: LayoutResult, isUnlabeled: boolean, branch: Id): Box | null {
+  if (isUnlabeled) {
     return layout.boxes.get(branch) ?? null;
   }
   return (
@@ -137,7 +138,7 @@ function branchBox(layout: LayoutResult, isParallel: boolean, branch: Id): Box |
 }
 
 /**
- * The box the hover outline goes round: a block's, or for a parallel branch its part of the top
+ * The box the hover outline goes round: a block's, or for an unlabeled branch its part of the top
  * band and its branch cell as one (UX PH1).
  */
 function hoverBox(layout: LayoutResult, id: Id): Box | null {
@@ -161,10 +162,6 @@ function hoverBox(layout: LayoutResult, id: Id): Box | null {
   };
 }
 
-function isParallelBranch(index: DocIndex, branch: Id): boolean {
-  return index.branches.get(branch)?.block.kind === 'parallel';
-}
-
 /** How far the selection outline of a header like a title stands outside it (3px line + 1px). */
 const titleHeadOutset = 4;
 
@@ -184,15 +181,8 @@ export function fieldBox(layout: LayoutResult, field: EditField): Box | null {
       if (node === undefined || node.kind === 'missingDefault') {
         return null;
       }
-      if (node.kind === 'parallel') {
-        return node.top;
-      }
-      if (node.kind === 'exit') {
-        // The text starts right of the wedge (UX XB1).
-        const wedge = geometry['size.exit-wedge'];
-        return { ...node.box, x: node.box.x + wedge, width: node.box.width - wedge };
-      }
-      return 'head' in node ? node.head : node.box;
+      // Where the text is follows from the kind's shape: the layout says (`blockTextPlace`).
+      return blockTextPlace(node)?.box ?? node.box;
     }
     case 'branchLabel':
       return (

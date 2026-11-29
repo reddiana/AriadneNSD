@@ -6,12 +6,12 @@ import {
   hasBranchList,
   withBranchList,
 } from '../model/block-kinds';
-import type { BranchingBlock, ListBranchingBlock } from '../model/block-kinds';
+import type { BranchingBlock } from '../model/block-kinds';
 import type { Arm, Branch, Case, Content, Id, If } from '../model/types';
 import { done, fail, idsFor } from './common';
 import { indexContent, replaceBlock } from './tree';
 import type { BlockEntry, BranchEntry } from './tree';
-import type { ReasonCode, Result, Side, WithIds } from './types';
+import type { Result, Side, WithIds } from './types';
 
 /** Arguments of `insertBranch`. */
 export type InsertBranchArgs = WithIds & {
@@ -67,7 +67,7 @@ export type DeleteBranchArgs = {
  * Deletes a Case branch with its blocks (R-EDIT-11, UX MD3). The default branch and the last
  * non-default branch cannot be deleted, nor can an If branch. A Case left with one non-default
  * branch stays a Case; "Case를 If로 바꾸기" makes it an If (M87 F6).
- * A parallel block keeps at least two branches (`lastParallelBranches`, UX PB1).
+ * A kind keeps its fewest branches (`tooFewBranches.<kind>`): a parallel block two (UX PB1).
  * Touched: the Case (or parallel block).
  */
 export function deleteBranch(content: Content, args: DeleteBranchArgs): Result {
@@ -84,7 +84,7 @@ export function deleteBranch(content: Content, args: DeleteBranchArgs): Result {
     return fail('defaultBranchFixed', args.branch);
   }
   if (branchList(block).length <= branchRuleOf(block).minimum) {
-    return fail(tooFewBranches[block.kind], args.branch);
+    return fail(`tooFewBranches.${block.kind}`, args.branch);
   }
   const next = withBranchList(block, (list) => list.filter((branch) => branch.id !== args.branch));
   return done(
@@ -92,12 +92,6 @@ export function deleteBranch(content: Content, args: DeleteBranchArgs): Result {
     [block.id],
   );
 }
-
-/** Why a branch cannot be deleted when the kind's fewest branches are left. */
-const tooFewBranches = {
-  case: 'lastArm',
-  parallel: 'lastParallelBranches',
-} as const satisfies Record<ListBranchingBlock['kind'], ReasonCode>;
 
 /** The branches editing may insert, delete and move: all but a default branch. */
 export function branchList(block: BranchingBlock): ReadonlyArray<Branch | Arm> {

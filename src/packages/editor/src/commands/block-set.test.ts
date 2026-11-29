@@ -150,7 +150,7 @@ describe('the branches of a parallel block (M84 B1)', () => {
     expect(engine.session.state.selection).toEqual({ kind: 'branchLabel', branch: 'r3' });
     engine.keys('x');
     expect(branchesOfT1(engine)).toEqual(['r1', 'r3']);
-    expect(notice(engine)).toBe('reason.lastParallelBranches');
+    expect(notice(engine)).toBe('reason.tooFewBranches.parallel');
   });
 
   it('T-1554 · R-BLK-13 (M84 B1): Alt+Right and Alt+Left move the selected branch', () => {
@@ -166,9 +166,9 @@ describe('the branches of a parallel block (M84 B1)', () => {
     const engine = engineOn('p2');
     engine.keys('k', 'Enter');
     expect(engine.session.state.editing).toBeNull();
-    expect(notice(engine)).toBe('reason.parallelBranchHasNoLabel');
+    expect(notice(engine)).toBe('reason.branchHasNoLabel.parallel');
     expect(engine.session.chrome().selection).toEqual({
-      key: 'selection.parallelBranch',
+      key: 'selection.unlabeledBranch.parallel',
       params: { number: 1 },
     });
     engine.keys('k', 'Enter');
@@ -179,7 +179,7 @@ describe('the branches of a parallel block (M84 B1)', () => {
     const engine = engineOn('e1');
     engine.keys('Enter');
     expect(engine.session.state.editing).toBeNull();
-    expect(notice(engine)).toBe('reason.endlessHasNoText');
+    expect(notice(engine)).toBe('reason.noText.endless');
   });
 });
 
