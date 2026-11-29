@@ -314,6 +314,7 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 | 배포 | 사이트 워크플로(`.github/workflows/pages.yml`)와 로컬 사이트 빌드(`site/build.sh`)가 `dist/`를 사이트의 `/gallery/`에 넣는다 |
 | 그림의 검증 | `src/apps/gallery/verify/`(배포하지 않는 개발 도구): 갤러리만의 17개의 블록 텍스트를 Python으로 한 줄씩 옮겨 실행하고 참조 구현과 견준다. 사용법은 그 폴더의 `README.md` |
 
+- **그림의 선:** 갤러리 스크립트는 `.ns.svg`를 받아 `<img>`가 아니라 페이지 안에 `<svg>`로 넣고, 편집기와 같은 규칙(`pages/crisp-lines.js`)으로 곧은 선을 화면 픽셀의 정수 굵기에 맞춥니다. 화면 배율이 바뀌면 다시 맞춥니다. 파일을 읽지 못하면 `<img>`로 보이고, 그림 파일 · 내려받기 · 링크는 그대로입니다.
 - **사용법과의 연결:** 사용법의 예제 항목이 알고리즘 갤러리로 링크하고, 갤러리의 머리에는 편집기 · 사용법 · GitHub · 다른 언어로 가는 링크가 있다.
 
 - **언어:** 사용법과 갤러리는 영어 · 한국어 · 독일어 세 판입니다(`/manual/` · `/manual/ko/` · `/manual/de/`, `/gallery/` · `/gallery/ko/` · `/gallery/de/`). 앱이 여는 주소는 화면 언어마다의 폴더 표(`app.tsx`의 `pageFolders`)에서 나옵니다. 페이지의 머리에는 다른 두 언어로 가는 링크가 있습니다 → [[01-requirements#^r-nfr|R-NFR-04]]

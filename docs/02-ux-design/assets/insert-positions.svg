@@ -14,5 +14,5 @@
 <line x1="405" y1="100" x2="350" y2="100" stroke="#1d7a46" stroke-width="1.5" marker-end="url(#ah)"/><text x="310" y="120" fill="#1d7a46">왼쪽에 (O)</text>
 <line x1="405" y1="100" x2="465" y2="100" stroke="#1d7a46" stroke-width="1.5" marker-end="url(#ah)"/><text x="430" y="120" fill="#1d7a46">오른쪽에 (o)</text>
 <text x="310" y="145" fill="#5a6476">고른 분기(참)의 왼쪽 · 오른쪽</text>
-<text x="310" y="163" fill="#5a6476">If에서 넣으면 Case로 바꿀지 묻는다</text>
+<text x="310" y="163" fill="#5a6476">If에서 넣으면 Case로 바꾸고 알린다</text>
 </svg>
