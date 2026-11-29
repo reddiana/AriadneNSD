@@ -221,6 +221,7 @@ MVP의 범위와 출시 단계, 문제를 받는 곳, 결정 기록과 설계 �
 | M47 | MVP 다음의 단계 (2026-11-02, 결정함: S1 1번 MVP → 베타 → 1.0, S2 3번 웹 1.0부터(추천은 2번), S3 2번 베타 동안 BRAT, S4 3번 웹의 P1 모두(추천은 2번), S5 1번 SemVer → [[dr-0018-release-stages\|DR-0018]]) | S1 단계의 틀(MVP → 베타 → 1.0 · MVP → 1.0 · 알파 · RC까지), S2 파일이 열린다고 약속하는 때(MVP · 베타 · 1.0부터), S3 Obsidian을 시작하는 때(베타 전 · 베타 동안 BRAT · 1.0 뒤), S4 웹 1.0의 기능(MVP 그대로 · 미룬 편집까지 · 웹 P1 모두), S5 버전 번호(SemVer · CalVer · 이름만). 띠 그림 | https://claude.ai/artifact/UR5XBcsn55ZpgMAZZeqvFN | `journal/assets/2026-11-02-release-stages-study.html` |
 | M50 | 비공개 문제 알리기 (2026-11-02, 결정함: P1 1번 전용 이메일. 보이는 주소 `report@ariadnensd.com`, 받는 곳은 새 Gmail → [[dr-0021-domain-and-front-page\|DR-0021]]) | P1 받는 곳(전용 이메일 · Google 설문지 · 둘 다) | https://claude.ai/artifact/KLE5ECAE8ZT37PkasQwcLa | `journal/assets/2026-11-02-private-report-study.html` |
 | M94 | 아뜰리에 폴더 구성 (2026-11-29) | `atelier/` 맨 위의 낱개 문서를 어디에 둘지 다섯 안. **정함(메인테이너, 2026-11-29): 4안** — 계속 적는 장부는 `records/`, 끝난 문서는 `archive/`, 프로토타입의 상태는 `spikes/` | https://claude.ai/artifact/6CtWvQSUcRm18XKnXQipEB | `journal/assets/2026-11-29-atelier-layout-study.html` |
+| M95 | commit 규칙의 그림 (2026-11-29, 답 기다림) | [[0056-field-table-and-commit-defaults\|ADR-0056]]의 그림 2를 NS 차트로 바꿀지: 1번 갈래만(추천), 2번 `keep`을 If로 펼침, 3번 지금의 Mermaid flowchart | https://claude.ai/artifact/TZpoSNSxnpB3AbpfTyFGHv | `journal/assets/2026-11-29-adr-0056-figure2-study.html` |
 
 ## 공개와 사본
 
