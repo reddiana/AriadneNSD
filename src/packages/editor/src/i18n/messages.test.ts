@@ -31,4 +31,26 @@ describe('the editor catalogs (coding guide 8)', () => {
       expect(isMessageKey(`drag.wrap.${kind}`), kind).toBe(true);
     }
   });
+
+  it('T-2320 · QA-12: the German unwrap and fold notices name If and Case as Verzweigung and Fallauswahl, like the toolbar', () => {
+    const text = (key: string): string =>
+      catalogEntries().find((entry) => entry.key === key)?.text.de ?? '';
+    expect(text('notice.unwrapped.if')).toContain('Verzweigung');
+    expect(text('notice.unwrapped.case')).toContain('Fallauswahl');
+    expect(text('notice.foldedInside.if')).toContain('Verzweigung');
+    expect(text('notice.foldedInside.case')).toContain('Fallauswahl');
+    expect(text('notice.unfoldedInside.if')).toContain('Verzweigung');
+    expect(text('notice.unfoldedInside.case')).toContain('Fallauswahl');
+  });
+
+  it('T-2321 · QA-12: in German, every unwrap and fold notice for a block kind carries its toolbar name', () => {
+    const ui = new Map(uiCatalogEntries().map((entry) => [entry.key, entry.text.de]));
+    const engine = new Map(catalogEntries().map((entry) => [entry.key, entry.text.de]));
+    for (const kind of ['if', 'case', 'while', 'for', 'doWhile']) {
+      const name = ui.get(`block.${kind}`) ?? '';
+      for (const prefix of ['notice.unwrapped', 'notice.foldedInside', 'notice.unfoldedInside']) {
+        expect(engine.get(`${prefix}.${kind}`), `${prefix}.${kind}`).toContain(name);
+      }
+    }
+  });
 });

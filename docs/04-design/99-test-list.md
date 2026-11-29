@@ -19,13 +19,13 @@ status: 생성됨
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 439 | - | 492 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 236 | - | 272 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 69 | - | 138 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 71 | - | 140 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 87 | 289 | 1233 | 5 | 1614 |
+| 합계 | 87 | 289 | 1235 | 5 | 1616 |
 
 ## 읽는 법
 
@@ -1354,7 +1354,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 20개, 테스트 138개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 20개, 테스트 140개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1593,7 +1593,7 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 
 ### [단위] `packages/editor/src/i18n/messages.test.ts`
 
-편집기의 메시지 카탈로그(코딩 가이드 8). Vitest · 테스트 4개. 파일 전체가 확인하는 것: [[03-quality-attribute-scenarios#1. 목록|QA-13]].
+편집기의 메시지 카탈로그(코딩 가이드 8). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[03-quality-attribute-scenarios#1. 목록|QA-13]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1601,6 +1601,8 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 | T-0534 | UI 카탈로그는 모든 언어에 모든 키가 있고 자리표시가 같음 | [[03-quality-attribute-scenarios#1. 목록\|QA-13]], [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-0535 | 키 하나는 한 카탈로그에만 있다(UI는 제 카탈로그로 먼저 옮김) | [[03-quality-attribute-scenarios#1. 목록\|QA-13]] |
 | T-2301 | 만들 수 있는 블록 종류마다 명령 제목, 드래그 라벨, 툴바 이름이 있다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2320 | the German unwrap and fold notices name If and Case as Verzweigung and Fallauswahl, like the toolbar | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2321 | in German, every unwrap and fold notice for a block kind carries its toolbar name | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-editor-src-i18n-messages-test-ts
 
