@@ -457,16 +457,16 @@ AriadneNSD는 하나의 편집기를 여러 배포 대상에 제공합니다. �
 | 부분 | 내용 |
 | --- | --- |
 | 자극원 | 개발자 |
-| 자극 | 명령 × 대상 매트릭스의 칸 하나를 바꾼다(예: 헤더에서 복사하면 다이어그램). 또는 명령이나 선택할 수 있는 요소를 하나 추가한다 |
+| 자극 | 명령 × 대상 매트릭스의 칸 하나를 바꾼다(예: 헤더에서 복사하면 다이어그램). 또는 명령이나 선택할 수 있는 요소를 하나 추가한다. 텍스트 필드의 표의 칸 하나(예: 새 헤더의 커서 위치)나 C3 · C4의 규칙을 바꾼다 |
 | 환경 | 출시 뒤 |
-| 대상 | `editor`의 명령과 대상 해석 |
+| 대상 | `editor`의 명령과 대상 해석, 필드의 모듈(`session/fields`), `commit`의 기본 규칙(`session/after`) |
 | 응답 | 조작 규칙의 표와, 그 표에 대응하는 요소 한 곳만 바뀐다 |
-| 응답 측정 | 칸 하나(받는 대상, 상위로 올라가는지, 거절하는 이유)를 바꿀 때 수정하는 `editor/src/commands`의 파일 **1개**(명령의 표 `command-table.ts`). 선택할 수 있는 요소 하나를 추가할 때 매트릭스의 명령을 위해 수정하는 `editor/src/commands`의 파일 **1개**(같은 파일) |
-| 목표의 근거 | 대상 해석을 요소 하나로 만들기 전에는 칸 하나에 3 ~ 4곳, 요소 하나에 6 ~ 8개 파일이었다(선택의 종류를 구분하는 분기가 `editor`의 21개 파일에 약 200곳). 만든 뒤(2026-11-29) 매트릭스의 명령은 명령의 표 한 파일에서 대상 · 적용 여부 · 컨텍스트 메뉴의 항목이 나온다. `editor/src/commands`에서 선택의 종류를 구분하는 분기는 약 74곳에서 약 25곳으로 줄었고, 남은 것은 매트릭스에 없는 명령(헤더 · 호출 블록의 명령), 텍스트 필드, 명령 뒤의 선택이다 |
+| 응답 측정 | 칸 하나(받는 대상, 상위로 올라가는지, 거절하는 이유)를 바꿀 때 수정하는 `editor/src/commands`의 파일 **1개**(명령의 표 `command-table.ts`). 선택할 수 있는 요소 하나를 추가할 때 매트릭스의 명령을 위해 수정하는 `editor/src/commands`의 파일 **1개**(같은 파일). 필드의 표의 칸 하나(만든 직후의 커서 위치, 빈 칸의 문구)를 바꿀 때 수정하는 파일 **1개**(`session/fields.ts`의 값). 명령이 연 인라인 에디터의 입력을 그 명령과 한 단계로 합치는 규칙을 바꿀 때 수정하는 곳 **1곳**(세션이 `Editing.joins`를 주는 부분). 새 명령이 C3 · C4를 따르게 하려고 전달하는 것은 규칙과 다를 때의 `After`뿐이다(`commit(result)`는 `touched`를 선택) |
+| 목표의 근거 | 대상 해석을 요소 하나로 만들기 전에는 칸 하나에 3 ~ 4곳, 요소 하나에 6 ~ 8개 파일이었다(선택의 종류를 구분하는 분기가 `editor`의 21개 파일에 약 200곳). 만든 뒤(2026-11-29) 매트릭스의 명령은 명령의 표 한 파일에서 대상 · 적용 여부 · 컨텍스트 메뉴의 항목이 나온다. `editor/src/commands`에서 선택의 종류를 구분하는 분기는 약 74곳에서 약 25곳으로 줄었고, 남은 것은 매트릭스에 없는 명령(헤더 · 호출 블록의 명령)이다(수는 필드와 명령 뒤의 선택을 모으기 전에 센 값이다). 필드와 C3 · C4는 2026-11-29(3단계)에 한 곳으로 모았다. 전에는 새로 만든 직후 여는 필드와 커서 위치를 정하는 곳이 9곳, 앞 단계에 합치는 경로가 2개, 합치기 플래그를 전달하는 줄이 10줄이었고, 후에는 1곳 · 1개 · 0줄이다([[field-and-commit-spike#6. 전과 후]]) |
 
-- **아키텍처:** 조작 규칙의 개념 하나에 구성 요소 하나를 대응시킨다 → [[01-architecture#4.6 조작 규칙과 구성 요소의 대응]]. 대상 해석과 삽입 위치를 요소 하나로 만드는 것은 [[0054-command-target-resolution|ADR-0054]]
-- **테스트:** 조작 규칙의 표를 앱의 동작과 대조하는 테스트(`editor`의 `rules/table-*.test.ts`), 코드의 명령의 표가 문서의 표 2 · 매트릭스와 같은지 확인하는 테스트. **실행할 때:** 모든 커밋
-- **테스트 ID:** [[99-test-list#^t-packages-editor-src-rules-table-matrix-test-ts|T-2110]], [[99-test-list#^t-packages-editor-src-rules-table-matrix-test-ts|T-2111]], [[99-test-list#^t-packages-editor-src-rules-table-targets-test-ts|T-2119]], [[99-test-list#^t-packages-editor-src-rules-table-targets-test-ts|T-2120]]
+- **아키텍처:** 조작 규칙의 개념 하나에 구성 요소 하나를 대응시킨다 → [[01-architecture#4.6 조작 규칙과 구성 요소의 대응]]. 대상 해석과 삽입 위치를 요소 하나로 만드는 것은 [[0054-command-target-resolution|ADR-0054]], 필드의 표와 C3 · C4를 요소 하나로 만드는 것은 [[0056-field-table-and-commit-defaults|ADR-0056]]
+- **테스트:** 조작 규칙의 표를 앱의 동작과 대조하는 테스트(`editor`의 `rules/table-*.test.ts`), 코드의 명령의 표가 문서의 표 2 · 매트릭스와 같은지 확인하는 테스트, `commit`의 기본 규칙과 명령이 연 인라인 에디터의 입력이 그 명령의 단계에 합쳐지는 것을 확인하는 테스트. **실행할 때:** 모든 커밋
+- **테스트 ID:** [[99-test-list#^t-packages-editor-src-rules-table-matrix-test-ts|T-2110]], [[99-test-list#^t-packages-editor-src-rules-table-matrix-test-ts|T-2111]], [[99-test-list#^t-packages-editor-src-rules-table-targets-test-ts|T-2119]], [[99-test-list#^t-packages-editor-src-rules-table-targets-test-ts|T-2120]], [[99-test-list#^t-packages-editor-src-session-after-test-ts|T-2408]], [[99-test-list#^t-packages-editor-src-session-after-test-ts|T-2409]], [[99-test-list#^t-packages-editor-src-session-after-test-ts|T-2410]], [[99-test-list#^t-packages-editor-src-session-after-test-ts|T-2411]], [[99-test-list#^t-packages-editor-src-session-after-test-ts|T-2412]]
 
 ## 3. 테스트 전략
 
