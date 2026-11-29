@@ -540,7 +540,9 @@ describe('the session itself (03-editor 3.4, coding guide 5)', () => {
     const session = sessionOf(logs);
     const before = session.state.doc.content;
     // Two blocks with the same id.
-    expect(session.apply(contentOf([proc('b1'), proc('b1')]), { selection: null })).toBe(false);
+    expect(
+      session.commit({ ok: true, content: contentOf([proc('b1'), proc('b1')]), touched: [] }),
+    ).toBe(false);
     expect(session.state.doc.content).toBe(before);
     expect(logs).toEqual(['A command broke the model invariants']);
     expect(session.chrome().notice).toMatchObject({

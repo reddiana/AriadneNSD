@@ -6,7 +6,16 @@ import type { Block, Content, Id, Seq } from '../model/types';
 import { foldRange } from './seq-edit';
 import { isEmptyBlock } from './tree';
 import type { ContentIndex } from './tree';
-import type { FailResult, NewBlockKind, Note, OkResult, Reason, Target, WithIds } from './types';
+import type {
+  FailResult,
+  NewBlockKind,
+  Note,
+  OkResult,
+  Reason,
+  Result,
+  Target,
+  WithIds,
+} from './types';
 
 /** A target resolved to an index range in one sequence. */
 export type Range = {
@@ -102,6 +111,23 @@ export function done(content: Content, touched: ReadonlyArray<Id>, note?: Note):
 /** Nothing had to change. */
 export function unchanged(content: Content, touched: ReadonlyArray<Id>): OkResult {
   return { ok: true, content, touched };
+}
+
+/**
+ * Two commands as one: `next` runs on the content `first` made, and the caller takes the result
+ * as a whole, so both are one undo step. A refusal of either is the result. `touched` says whose
+ * touched ids the result carries: what `next` touched, or what `first` did.
+ */
+export function andThen(
+  first: Result,
+  next: (made: OkResult) => Result,
+  touched: 'first' | 'next' = 'next',
+): Result {
+  if (!first.ok) {
+    return first;
+  }
+  const second = next(first);
+  return !second.ok || touched === 'next' ? second : { ...second, touched: first.touched };
 }
 
 function dropBlankDiagrams(content: Content): Content {
