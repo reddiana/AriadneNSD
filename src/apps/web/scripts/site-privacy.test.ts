@@ -77,4 +77,20 @@ describe('what the privacy pages promise', () => {
     // The patterns do find what is there: the beacon in the app, the three guides and the gallery.
     expect(beacons).toBe(5);
   });
+
+  it('T-2472: no part of the site loads the analytics beacon in a browser that sends GPC or Do Not Track', () => {
+    for (const file of [
+      '../index.html',
+      '../../manual/pages/en.html',
+      '../../manual/pages/ko.html',
+      '../../manual/pages/de.html',
+      '../../gallery/build.mjs',
+      '../../../../site/patch-quartz.mjs',
+    ]) {
+      const text = read(file);
+      expect(text, file).toMatch(
+        /if \(navigator\.globalPrivacyControl === true \|\| navigator\.doNotTrack === '1'\) (cfOff|off) = true;/,
+      );
+    }
+  });
 });

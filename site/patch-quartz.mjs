@@ -26,7 +26,7 @@
 //   넣는다. 셋은 Quartz의 페이지가 아니라서 목록에 저절로 생기지 않는다(2026-11-03 · 2026-11-22, 메인테이너)
 // - 모든 페이지 끝(Quartz v4.5.2 renderPage.tsx)에 Cloudflare Web Analytics의 신호기를 넣는다.
 //   Quartz의 analytics 설정에는 Cloudflare가 없다(2026-11-23). 실제 사이트(ariadnensd.com)에서만 불러온다.
-//   주소에 `?nocount`가 있으면 그 브라우저는 세지 않고(localStorage), `?count`로 되돌린다
+//   주소에 `?nocount`가 있으면 그 브라우저는 세지 않고(localStorage), `?count`로 되돌린다. 브라우저가 GPC · DNT를 보내면 세지 않는다(2026-11-30, 메인테이너)
 // - 폴더 페이지(Quartz v4.5.2 FolderContent.tsx)의 자동 목록. 폴더에 README 본문이 있고 하위 항목이
 //   있으면 개수와 상관없이 "N items" 문구와 목록(PageList)을 그리지 않는다. 그런 폴더는 README가 목록을 가진다.
 //   README가 없는 폴더는 그대로(2026-11-29, 메인테이너)
@@ -118,7 +118,7 @@ const patches = [
       "        {/* AriadneNSD: Cloudflare Web Analytics, page views without cookies, only on the real site */}\n" +
       "        <script\n" +
       "          dangerouslySetInnerHTML={{\n" +
-      "            __html: `var off = false; try { var k = 'ariadne-nsd.setting.nocount', q = new URLSearchParams(location.search); if (q.has('nocount')) localStorage.setItem(k, 'true'); else if (q.has('count')) localStorage.removeItem(k); off = localStorage.getItem(k) === 'true' } catch (e) {} if (!off && /(^|[.])ariadnensd[.]com$/.test(location.hostname)) { var s = document.createElement('script'); s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; s.setAttribute('data-cf-beacon', '{\"token\": \"b248de05a82341d081728426e6cc5878\"}'); document.body.appendChild(s) }`,\n" +
+      "            __html: `var off = false; try { var k = 'ariadne-nsd.setting.nocount', q = new URLSearchParams(location.search); if (q.has('nocount')) localStorage.setItem(k, 'true'); else if (q.has('count')) localStorage.removeItem(k); off = localStorage.getItem(k) === 'true' } catch (e) {} if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') off = true; if (!off && /(^|[.])ariadnensd[.]com$/.test(location.hostname)) { var s = document.createElement('script'); s.type = 'module'; s.src = 'https://static.cloudflareinsights.com/beacon.min.js'; s.setAttribute('data-cf-beacon', '{\"token\": \"b248de05a82341d081728426e6cc5878\"}'); document.body.appendChild(s) }`,\n" +
       "          }}\n" +
       "        />\n" +
       "      </body>\n",

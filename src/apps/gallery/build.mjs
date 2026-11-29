@@ -271,7 +271,7 @@ ${script.trim()}
 </script>
 <!-- Cloudflare Web Analytics: counts page views without cookies. Loaded only on the real site, never on localhost or in tests. -->
 <script>
-  // ?nocount keeps this browser out of the count, ?count counts it again.
+  // ?nocount keeps this browser out of the count, ?count counts it again (06-web 5.2).
   var cfOff = false;
   try {
     var cfKey = 'ariadne-nsd.setting.nocount', cfQuery = new URLSearchParams(location.search);
@@ -279,6 +279,8 @@ ${script.trim()}
     else if (cfQuery.has('count')) localStorage.removeItem(cfKey);
     cfOff = localStorage.getItem(cfKey) === 'true';
   } catch (e) {}
+  // Browsers that ask not to be tracked (Global Privacy Control, Do Not Track) are not counted.
+  if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') cfOff = true;
   if (!cfOff && /(^|[.])ariadnensd[.]com$/.test(location.hostname)) {
     var cfBeacon = document.createElement('script');
     cfBeacon.type = 'module';

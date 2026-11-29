@@ -19,13 +19,13 @@ status: 생성됨
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 439 | - | 492 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 236 | - | 272 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 47 | 82 | - | 152 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 47 | 83 | - | 153 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 87 | 290 | 1246 | 5 | 1628 |
+| 합계 | 87 | 290 | 1247 | 5 | 1629 |
 
 ## 읽는 법
 
@@ -1354,7 +1354,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 22개, 테스트 152개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 22개, 테스트 153개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1532,7 +1532,7 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 
 ### [단위] `apps/web/scripts/site-privacy.test.ts`
 
-The privacy policy (06-web 5.3) across the site. Vitest · 테스트 4개.
+The privacy policy (06-web 5.3) across the site. Vitest · 테스트 5개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1540,6 +1540,7 @@ The privacy policy (06-web 5.3) across the site. Vitest · 테스트 4개.
 | T-2467 | the documentation site links the page in its footer and loads it for real | - |
 | T-2468 | the documentation site takes no font, style or script from another server | - |
 | T-2471 | the app, the user guide and the gallery load nothing from another server but the analytics beacon | - |
+| T-2472 | no part of the site loads the analytics beacon in a browser that sends GPC or Do Not Track | - |
 
 ^t-apps-web-scripts-site-privacy-test-ts
 
