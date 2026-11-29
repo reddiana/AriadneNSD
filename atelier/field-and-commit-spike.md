@@ -335,7 +335,7 @@ putAt(spot, side, op, created, method === null || isNamed ? 'filled' : 'label');
 
 - 3-1을 마치면 명령은 기존의 `After`(선택과 필드를 직접 기술)를 그대로 전달해도 동작한다. 3-2 · 3-3은 그 `After`를 기본 규칙으로 줄이는 변환이라 명령 묶음마다 따로 커밋할 수 있다.
 - 삭제 뒤의 선택에 관한 결함 둘(접힌 접기 영역 곁의 블록, 헤더 없는 다이어그램의 마지막 블록)은 3-3 뒤에 `afterDelete` 한 곳을 고치는 별도의 수정이다. 기대하는 동작이 규칙(T2 · C3)에 있어 결정은 필요 없다. 풀고 나온 블록이 없을 때의 선택은 정했고([[ux-decisions#UW1. 풀고 나온 블록이 없으면 다음 블록을 선택한다|UW1]]) 3-3에 포함한다.
-- 구현은 정한 대로 하는 변환이므로 Gemini(agy)에 묶음 단위로 맡길 수 있다. 지시에는 이 문서의 4장, 스파이크 브랜치의 해당 파일, 허용하는 차이 넷의 조건(하니스의 `differential-run.ts`)을 준다.
+- 구현은 정한 대로 하는 변환이므로 Gemini(agy)에 묶음 단위로 맡길 수 있다. 지시에는 이 문서의 4장, 스파이크 브랜치의 해당 파일, 허용하는 차이 넷의 조건(하니스의 `differential-run.ts`)을 준다. 스파이크의 변환에 쓴 지시서(`legacy/notes/wiring-spec.md`: 세션과 텍스트 흐름의 변경, `commit` 호출 39곳마다 전달할 `After`의 표)를 그대로 쓸 수 있다.
 
 ## 10. 스파이크 코드
 
@@ -349,5 +349,6 @@ putAt(spot, side, op, created, method === null || isNamed ? 'filled' : 'label');
 | `5ef47b1` | 연결과 호출처의 변환 |
 | `36b5360` | 허용하는 차이 넷의 등록, 허용한 차이 뒤에 두 엔진을 같은 문서로 다시 시작해 이어 가기, 필드를 연 명령별 집계 |
 | `796bdf8` | 직접 확인하는 테스트(T-2404 ~ T-2406, `session/stage3-behavior.test.ts`) |
+| `7237cb3` | 변환에 쓴 지시서와 에이전트의 보고 둘(`src/packages/editor/src/legacy/notes/`) |
 
 실행: `cd src/packages/editor && SKIP_TIMING=1 npx vitest run src/legacy/differential`. 환경 변수 `DIFF_SEEDS`(기본 16) · `DIFF_STEPS`(기본 1500) · `DIFF_FIRST_SEED`로 규모를, `DIFF_COLLECT=1`로 차이를 멈추지 않고 모으기를, `DIFF_REPORT=1`로 경로마다의 실행 수를 정한다. 테스트 목록(`pnpm test-list`)과 설계 문서는 맞추지 않았다.
