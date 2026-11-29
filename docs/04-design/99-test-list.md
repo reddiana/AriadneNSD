@@ -17,7 +17,7 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 411 | - | 463 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 414 | - | 466 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 230 | - | 266 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 68 | - | 137 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
@@ -25,7 +25,7 @@ status: 생성됨
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 37 | - | 37 |
-| 합계 | 87 | 288 | 1195 | 5 | 1575 |
+| 합계 | 87 | 288 | 1198 | 5 | 1578 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 33개, 테스트 463개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 33개, 테스트 466개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -660,7 +660,7 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/commands/command-table.test.ts`
 
-The table of commands (interaction rules "명령마다 받는 대상", C1; ADR-0054). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[ux-decisions|UX TG7]].
+The table of commands (interaction rules "명령마다 받는 대상", C1; ADR-0054). Vitest · 테스트 9개. 파일 전체가 확인하는 것: [[ux-decisions|UX TG7]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -671,6 +671,8 @@ The table of commands (interaction rules "명령마다 받는 대상", C1; ADR-0
 | T-2118 | outside a branch the move to the side is not available, and says why | [[ux-decisions\|UX TG7]] |
 | T-2114 | from the empty default cell the branch holding its Case moves; a Case in no branch refuses | [[ux-decisions\|UX TG7]] |
 | T-2115 | copy takes the blocks of the branch, and a fold region made there holds them | [[ux-decisions\|UX TG7]] |
+| T-2208 | interaction rules 4: a fold region made on a folded branch shown inside an opened call block opens the branch, so the region shows and its name opens | - |
+| T-2209 | a fold region of the Method named inside an opened call block is not removed there | [[01-requirements#^r-edit\|R-EDIT-16]] |
 
 ^t-packages-editor-src-commands-command-table-test-ts
 
@@ -784,7 +786,7 @@ container tree (ADR-0054). Vitest · 테스트 2개.
 
 ### [단위] `packages/editor/src/model/tree-insert.test.ts`
 
-Where inserted and pasted blocks go (interaction rules "삽입 위치", C2, T1, T4). Vitest · 테스트 12개.
+Where inserted and pasted blocks go (interaction rules "삽입 위치", C2, T1, T4). Vitest · 테스트 13개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -796,6 +798,7 @@ Where inserted and pasted blocks go (interaction rules "삽입 위치", C2, T1, 
 | T-2007 | a block inserted next to its end block is held as that block is; a block moved past that end leaves it | [[ux-decisions\|UX TG2]] |
 | T-2008 | each selection and side gives one place, a new branch, the default cell, or none | - |
 | T-2009 | blocks dropped right where they are, in the drawn container they are in, stay there | - |
+| T-2210 | a block dropped on the empty block right before it takes its place, as on the empty block right after it | [[ux-decisions\|UX TG5]] |
 | T-2107 | a drop before or after an element names the place the keys name with that element selected (C2) | - |
 | T-2100 | a block right after a drawn fold region, dropped at its inside end, goes into the region | [[ux-decisions\|UX TG5]] |
 | T-2101 | the last block of a drawn fold region, dropped before the block after the region, leaves the region | [[ux-decisions\|UX TG5]] |

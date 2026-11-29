@@ -12,14 +12,14 @@ import type { DocIndex } from '../model/doc-index';
 import { indexDoc } from '../model/doc-index';
 import type { ContainerTree } from '../model/container-tree';
 import type { FoldItem, FoldTarget } from '../model/tree-targets';
-import { chainOf, foldTargets } from '../model/tree-targets';
+import { foldTargets } from '../model/tree-targets';
 import { kindNames } from './command-helpers';
 import type { After, EditorSession } from '../session/session';
 import type { EditorState } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { foldBlocks, foldPath, selectFold, selectRange } from '../state/selection';
 import type { Taken } from './command-table';
-import { applies, blocksOf, rows, take, takenBy, whyNot } from './command-table';
+import { applies, blocksOf, rows, take, whyNot } from './command-table';
 import type { Applies } from './spec';
 import { always, spec } from './spec';
 
@@ -98,24 +98,26 @@ type ToRemove = { readonly fold: Id } | { readonly reason: EditorMessage };
  */
 function regionTaken(
   tree: ContainerTree,
+  index: DocIndex,
   selection: Selection | null,
 ): Taken | { readonly reason: EditorMessage } {
-  const chain = chainOf(tree, selection);
-  const [first] = chain;
   if (
-    first?.kind === 'region' &&
-    first.role === 'selected' &&
-    first.node.isReadOnly &&
-    !first.node.isSite
+    selection?.kind === 'fold' &&
+    foldPath(selection).length > 0 &&
+    !index.siteFolds.has(selection.fold)
   ) {
     return { reason: 'reason.methodFoldHere' };
   }
-  return takenBy(rows.removeFold, chain) ?? { reason: whyNot(rows.removeFold, selection) };
+  return take(rows.removeFold, tree, selection);
 }
 
 /** The fold region a "remove" acts on, or why there is none. */
-export function regionToRemove(tree: ContainerTree, selection: Selection | null): ToRemove {
-  const found = regionTaken(tree, selection);
+export function regionToRemove(
+  tree: ContainerTree,
+  index: DocIndex,
+  selection: Selection | null,
+): ToRemove {
+  const found = regionTaken(tree, index, selection);
   if ('reason' in found) {
     return found;
   }
@@ -315,6 +317,9 @@ export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
       if ('reason' in found || target?.kind !== 'blocks') {
         return;
       }
+      // The branch or loop body the blocks are in, by its id as drawn: folded, it opens so that
+      // the new region shows (interaction rules 4), also inside an opened call block.
+      const owner = found.link.kind === 'range' ? found.link.owner.id : found.link.node.id;
       // Blocks shown inside an opened call block: the region is of that call site.
       const path = found.link.kind === 'range' ? found.link.path : found.link.node.path;
       const [call] = path;
@@ -326,17 +331,13 @@ export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
           last: target.last,
           ids: session.ids(),
         });
-        if (session.commit(result, (ok) => afterMade(state, ok.touched[0], path))) {
+        if (session.commit(result, (ok) => afterMade(state, ok.touched[0], path, owner))) {
           session.notify('notice.siteFoldMade');
         }
         return;
       }
       const result = makeFold(content(), { target, ids: session.ids() });
-      const isMade = session.commit(result, (ok) => {
-        const [made] = ok.touched;
-        const owner = made === undefined ? undefined : indexDoc(ok.content).folds.get(made);
-        return afterMade(state, made, [], owner);
-      });
+      const isMade = session.commit(result, (ok) => afterMade(state, ok.touched[0], [], owner));
       if (isMade) {
         session.notify('notice.foldMade');
       }
@@ -349,11 +350,11 @@ export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
     onPeek: true,
     row: rows.removeFold,
     when: (state) => {
-      const found = regionTaken(session.tree(), state.selection);
+      const found = regionTaken(session.tree(), index(), state.selection);
       return 'reason' in found ? found.reason : true;
     },
     run: (state) => {
-      const found = regionTaken(session.tree(), state.selection);
+      const found = regionTaken(session.tree(), index(), state.selection);
       if ('reason' in found || found.link.kind !== 'region') {
         return;
       }

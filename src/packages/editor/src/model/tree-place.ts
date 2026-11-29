@@ -8,6 +8,7 @@ import type { Selection, SelectionKind } from '../state/selection';
 import { targetOf } from '../state/selection';
 import type { ContainerNode, ContainerTree } from './container-tree';
 import { ownerOf, regionsOn, shownParent } from './container-tree';
+import { isEmptyBlock } from './doc-index';
 
 /** A place with its fold region always said. */
 export type Place = CorePlace & { readonly inside: Id | null };
@@ -172,8 +173,9 @@ function drawnAround(
  * blocks, in the drawn container they are in. Moving them there changes nothing. A region that is
  * not drawn is as if it were not there (T4), so only drawn ones tell places with the same block
  * order apart: beside the last block of a drawn region is inside it, beside the region is not.
+ * An empty block that gives up its place is another place: the blocks take it, and it goes.
  */
-export function isSamePlace(tree: ContainerTree, target: Target, place: Place): boolean {
+export function isSamePlace(tree: ContainerTree, target: Target, place: Insertion): boolean {
   const a = tree.nodes.get(target.kind === 'fold' ? target.fold : target.first);
   const b = tree.nodes.get(target.kind === 'fold' ? target.fold : target.last);
   const to = tree.nodes.get(place.to);
@@ -187,7 +189,8 @@ export function isSamePlace(tree: ContainerTree, target: Target, place: Place): 
   const lo = Math.min(a.lo, b.lo);
   const hi = Math.max(a.hi, b.hi);
   const isBeside = place.side === 'before' ? to.lo === hi + 1 : to.lo === lo - 1;
-  if (!isBeside) {
+  const isReplaced = !place.besideEmpty && to.block !== null && isEmptyBlock(to.block);
+  if (!isBeside || isReplaced) {
     return false;
   }
   const inside = place.inside === null ? undefined : tree.nodes.get(place.inside);

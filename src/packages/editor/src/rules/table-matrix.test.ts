@@ -7,6 +7,9 @@ import { clipFromJson, diagramFromJson } from '../clipboard/clip-format';
 import type { TestEngine } from '../engine-test-support';
 import { arm, caseBlock, contentOf, proc, testEngine } from '../engine-test-support';
 import type { SelectionKind } from '../state/selection';
+import { defaultFormatter, viewCommands } from '../ui/command-view';
+import { contextMenuItems } from '../ui/context-menu';
+import type { DropdownItem } from '../ui/dropdown';
 import {
   after,
   bodyOf,
@@ -595,6 +598,20 @@ function shownFor(row: string, words: string): ReadonlyArray<string> {
   return all;
 }
 
+/** The ids of the commands of a context menu, those of its submenus too. */
+const idsIn = (items: ReadonlyArray<DropdownItem>): ReadonlyArray<string> =>
+  items.flatMap((item) => (item.kind === 'command' ? [item.command.id] : idsIn(item.items)));
+
+/** The commands the context menu shows for a kind of selection, as the UI builds it. */
+const menuFor = (engine: TestEngine, kind: SelectionKind): ReadonlyArray<string> =>
+  idsIn(
+    contextMenuItems(
+      viewCommands(engine.registry, defaultFormatter('en')),
+      kind,
+      (submenu) => submenu,
+    ),
+  );
+
 const menuCases = Object.keys(commandsOf).flatMap((row) =>
   Object.keys(kindOf).map((column) => ({ row, column, name: `${row} × ${column}` })),
 );
@@ -611,13 +628,10 @@ describe('the context menu shows the commands of the matrix (UX TG6)', () => {
       const engine = rulesEngine();
       const kind = kindOf[column];
       const shown = shownFor(row, cellOf(matrix, row, column));
+      const menu = kind === undefined ? [] : menuFor(engine, kind);
       for (const id of commandsOf[row] ?? []) {
-        const spec = engine.registry.list().find((item) => item.id === id);
-        expect(spec, id).toBeDefined();
-        expect(
-          kind !== undefined && (spec?.context ?? []).includes(kind),
-          `${id} on ${column}`,
-        ).toBe(shown.includes(id));
+        expect(engine.registry.has(id), id).toBe(true);
+        expect(menu.includes(id), `${id} on ${column}`).toBe(shown.includes(id));
       }
     },
   );

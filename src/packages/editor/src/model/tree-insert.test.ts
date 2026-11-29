@@ -269,6 +269,42 @@ describe('the table of places (C2)', () => {
     expect(engine.session.state.undo).toHaveLength(0);
   });
 
+  it('T-2210 · UX TG5: a block dropped on the empty block right before it takes its place, as on the empty block right after it', () => {
+    const drop = (blocks: ReadonlyArray<Block>, block: Id, on: Id) => {
+      const engine = testEngine(documentOf(seq(blocks)));
+      const drawn = layout(engine.session.state.doc);
+      const box = drawn.boxes.get(on) ?? { x: 0, y: 0, width: 0, height: 0 };
+      const found = findDrop(
+        drawn,
+        engine.session.index(),
+        { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+        dragged(block),
+        null,
+        engine.session.tree(),
+      );
+      // The outline says the empty block is replaced.
+      expect(found?.mark.kind, on).toBe('outline');
+      const isRun = found === null ? false : runDrop(engine.session, found.action);
+      return { isRun, ids: idsOf(engine.content()), undo: engine.session.state.undo.length };
+    };
+    expect(drop([empty('e1'), proc('b2')], 'b2', 'e1')).toEqual({
+      isRun: true,
+      ids: ['b2'],
+      undo: 1,
+    });
+    expect(drop([proc('b1'), empty('e2')], 'b1', 'e2')).toEqual({
+      isRun: true,
+      ids: ['b1'],
+      undo: 1,
+    });
+    // With a block between them too.
+    expect(drop([empty('e1'), proc('b2'), proc('b3')], 'b3', 'e1')).toEqual({
+      isRun: true,
+      ids: ['b3', 'b2'],
+      undo: 1,
+    });
+  });
+
   it('T-2107: a drop before or after an element names the place the keys name with that element selected (C2)', () => {
     // `b1`, the region `f1` over `b2`..`b3` holding the region `f2` over `b3`, then `b4`.
     const content = documentOf(

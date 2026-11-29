@@ -21,6 +21,7 @@ import { call } from '../rules/rules-fixture';
 import type { Selection } from '../state/selection';
 import { selectBlock } from '../state/selection';
 import { blocksOf, contextOf, rows, takenBy } from './command-table';
+import { regionToRemove } from './fold-commands';
 
 const notice = (engine: TestEngine): unknown => engine.session.chrome().notice?.message ?? null;
 
@@ -231,5 +232,71 @@ describe('a branch label shown inside an opened call block is its branch (T1, UX
     const folds = made?.kind === 'call' ? made.siteFolds : [];
     expect(folds.map((fold) => [fold.first, fold.last])).toEqual([['b1', 'b2']]);
     expect(inBranch(engine, 'r1')).toEqual(['b1', 'b2']);
+  });
+
+  /** The fold regions of the call site of `b9`. */
+  const siteFolds = (engine: TestEngine): ReadonlyArray<string> => {
+    const made = engine.session.index().blocks.get('b9')?.block;
+    return made?.kind === 'call' ? made.siteFolds.map((fold) => fold.id) : [];
+  };
+
+  /**
+   * What is folded. The entry that only says "this call site has folding of its own" (it ends
+   * with the path separator, ADR-0046) folds nothing and is left out.
+   */
+  const foldedOf = (engine: TestEngine): ReadonlyArray<string> =>
+    engine.session.state.doc.view.folded.filter((entry) => !entry.endsWith('/'));
+
+  it('T-2208: interaction rules 4: a fold region made on a folded branch shown inside an opened call block opens the branch, so the region shows and its name opens', () => {
+    // From the folded row: folding the branch selects its row, all its blocks.
+    const onRow = opened();
+    onRow.run('view.fold.toggle');
+    expect(foldedOf(onRow)).toEqual(['b9/r1']);
+    expect(onRow.session.state.selection).toMatchObject({
+      kind: 'peek',
+      anchor: 'b1',
+      focus: 'b2',
+    });
+    onRow.run('fold.make');
+    const [made] = siteFolds(onRow);
+    expect(made).toBeDefined();
+    // The branch opened and the new region is folded in its place, selected, its name open.
+    expect(foldedOf(onRow)).toEqual([made]);
+    expect(onRow.session.state.selection).toEqual({ kind: 'fold', fold: made, path: ['b9'] });
+    expect(onRow.session.state.editing?.field).toEqual({ kind: 'fold', fold: made, path: ['b9'] });
+
+    // From the label of the folded branch.
+    const onLabel = opened();
+    onLabel.run('view.fold.toggle');
+    onLabel.select({ kind: 'peek', path: ['b9'], anchor: 'b4', focus: 'b4', branch: 'r1' });
+    expect(onLabel.session.state.selection).toMatchObject({ kind: 'peek', branch: 'r1' });
+    onLabel.run('fold.make');
+    const [fromLabel] = siteFolds(onLabel);
+    expect(foldedOf(onLabel)).toEqual([fromLabel]);
+    expect(onLabel.session.state.selection).toEqual({
+      kind: 'fold',
+      fold: fromLabel,
+      path: ['b9'],
+    });
+  });
+
+  it('T-2209 · R-EDIT-16: a fold region of the Method named inside an opened call block is not removed there', () => {
+    const engine = opened();
+    const { session } = engine;
+    // A region no call site holds: only the Method could have it.
+    expect(
+      regionToRemove(session.tree(), session.index(), { kind: 'fold', fold: 'f9', path: ['b9'] }),
+    ).toEqual({ reason: 'reason.methodFoldHere' });
+    // A region of this call site is removed there.
+    engine.run('fold.make');
+    session.cancelEditing();
+    const [made] = siteFolds(engine);
+    expect(
+      regionToRemove(session.tree(), session.index(), {
+        kind: 'fold',
+        fold: made ?? '',
+        path: ['b9'],
+      }),
+    ).toEqual({ fold: made });
   });
 });

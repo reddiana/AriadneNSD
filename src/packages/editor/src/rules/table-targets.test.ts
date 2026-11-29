@@ -108,7 +108,7 @@ const holderOf = (selector: Selector): string | null => {
 /** The region "remove" acts on, or why none. */
 const regionOf = (selector: Selector): unknown => {
   const engine = nestedEngine();
-  return regionToRemove(engine.session.tree(), selector(engine));
+  return regionToRemove(engine.session.tree(), engine.session.index(), selector(engine));
 };
 
 /** The nearest control block of a block range: unwrap takes it off, leaving this. */
