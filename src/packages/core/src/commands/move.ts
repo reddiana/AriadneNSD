@@ -1,4 +1,6 @@
-import type { Arm, Branch, Content, Id } from '../model/types';
+import { childSeqs, hasBranchList, withBranchList } from '../model/block-kinds';
+import type { Branch, Content, Id } from '../model/types';
+import { branchList } from './branch';
 import { done, fail } from './common';
 import { indexContent, replaceBlock } from './tree';
 import type { Result } from './types';
@@ -31,7 +33,8 @@ export function moveBranch(content: Content, args: MoveBranchArgs): Result {
   const right = args.direction === 'right';
   const block = entry.block;
 
-  if (block.kind === 'if') {
+  if (!hasBranchList(block)) {
+    // An If's two branches are fixed: their blocks trade places and the labels stay.
     if (entry.slot === 'yes' ? !right : right) {
       return fail(right ? 'atRightmost' : 'atLeftmost', args.branch);
     }
@@ -47,26 +50,8 @@ export function moveBranch(content: Content, args: MoveBranchArgs): Result {
     return done(next, [args.branch], { kind: 'checkCondition', node: block.id });
   }
 
-  if (block.kind === 'parallel') {
-    const i = entry.armIndex;
-    const j = right ? i + 1 : i - 1;
-    if (j < 0 || j >= block.branches.length) {
-      return fail(right ? 'atRightmost' : 'atLeftmost', args.branch);
-    }
-    const branches: Branch[] = block.branches.slice();
-    const a = branches[i];
-    const b = branches[j];
-    if (a === undefined || b === undefined) {
-      throw new Error('moveBranch: branch index out of range');
-    }
-    branches[i] = b;
-    branches[j] = a;
-    return done(
-      replaceBlock(content, owner, () => ({ ...block, branches })),
-      [args.branch],
-    );
-  }
-
+  // The other branching kinds have a list of branches: neighbours trade places, a Case's label
+  // going with its branch. A default branch stays last and does not move.
   if (entry.slot === 'otherwise') {
     return fail('defaultBranchFixed', args.branch);
   }
@@ -75,17 +60,23 @@ export function moveBranch(content: Content, args: MoveBranchArgs): Result {
   if (j < 0) {
     return fail('atLeftmost', args.branch);
   }
-  if (j >= block.arms.length) {
-    return fail(block.otherwise === null ? 'atRightmost' : 'defaultBranchFixed', args.branch);
+  if (j >= branchList(block).length) {
+    const hasDefault = childSeqs(block).some((child) => child.slot === 'otherwise');
+    return fail(hasDefault ? 'defaultBranchFixed' : 'atRightmost', args.branch);
   }
-  const arms: Arm[] = block.arms.slice();
-  const a = arms[i];
-  const b = arms[j];
-  if (a === undefined || b === undefined) {
-    throw new Error('moveBranch: arm index out of range');
-  }
-  arms[i] = b;
-  arms[j] = a;
-  const next = replaceBlock(content, owner, () => ({ ...block, arms }));
-  return done(next, [args.branch]);
+  const swapped = withBranchList(block, (list) => {
+    const next = list.slice();
+    const a = next[i];
+    const b = next[j];
+    if (a === undefined || b === undefined) {
+      throw new Error('moveBranch: branch index out of range');
+    }
+    next[i] = b;
+    next[j] = a;
+    return next;
+  });
+  return done(
+    replaceBlock(content, owner, () => swapped),
+    [args.branch],
+  );
 }

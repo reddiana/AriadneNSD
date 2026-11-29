@@ -30,6 +30,29 @@ export type {
   View,
   While,
 } from './model/types';
+export type {
+  BlockGroup,
+  BlockKindDescriptor,
+  BlockTextRole,
+  BranchRule,
+  BranchingBlock,
+  BranchingKind,
+  ChildChange,
+  ChildSeq,
+  ControlKind,
+  LoopKind,
+  TextBlock,
+} from './model/block-kinds';
+export {
+  blockDescriptors,
+  childSeqs,
+  hasText,
+  isBranching,
+  isControlBlock,
+  isEmptyBlock,
+  newBlockKinds,
+  withChildSeqs,
+} from './model/block-kinds';
 export type { IdGenerator, IdKind } from './model/id';
 export { contentIds, createIdGenerator, parseId } from './model/id';
 export { headName, headParams } from './model/head';

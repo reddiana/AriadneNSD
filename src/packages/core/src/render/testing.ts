@@ -1,5 +1,6 @@
 // Builders of small documents for the layout and rendering tests. Not exported from the package.
 import type { Locale } from '../i18n/messages';
+import { childSeqs } from '../model/block-kinds';
 import type {
   Arm,
   Block,
@@ -142,31 +143,8 @@ export function countBlocks(blocks: ReadonlyArray<Block>): number {
   let total = 0;
   for (const block of blocks) {
     total += 1;
-    switch (block.kind) {
-      case 'process':
-      case 'exit':
-      case 'call':
-        break;
-      case 'parallel':
-        for (const item of block.branches) {
-          total += countBlocks(item.body.blocks);
-        }
-        break;
-      case 'if':
-        total += countBlocks(block.yes.body.blocks) + countBlocks(block.no.body.blocks);
-        break;
-      case 'case':
-        for (const item of block.arms) {
-          total += countBlocks(item.body.blocks);
-        }
-        total += block.otherwise === null ? 0 : countBlocks(block.otherwise.body.blocks);
-        break;
-      case 'while':
-      case 'doWhile':
-      case 'for':
-      case 'endless':
-        total += countBlocks(block.body.blocks);
-        break;
+    for (const child of childSeqs(block)) {
+      total += countBlocks(child.seq.blocks);
     }
   }
   return total;

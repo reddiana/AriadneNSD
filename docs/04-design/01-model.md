@@ -131,6 +131,7 @@ type Parallel = {
 };
 ```
 
+- **블록 종류의 사실은 `model/block-kinds`의 표(`blockDescriptors`) 하나에 둡니다.** 한 줄이 조작 규칙의 "블록 종류" 표([[02-interaction-rules#블록 종류]])의 한 종류이고, 분류(`group`: 안에 블록이 없음 · 반복 블록 · 분기 블록), 텍스트의 역할(`text`), 분기의 규칙(`branches`), 새 블록을 만드는 법(`create`, 감싸기도 이것)을 가집니다. 타입마다 줄을 다르게 보유하는 것은 같은 모듈의 `childSeqs`(안의 줄을 읽기) · `withChildSeqs`(줄을 교체한 블록) · `withBranchList`(분기 목록을 고친 블록)만 압니다. 문서를 순회하거나 복사하는 코드는 이 접근자를 쓰고 종류를 구분하지 않습니다. 종류의 목록과 유니온 타입(`NewBlockKind` · `WrapKind` · 분기 블록의 종류)은 표에서 파생하고, 표와 모델 타입이 다르면 컴파일되지 않습니다. 한 종류의 고유 기능(호출 블록, If ↔ Case, Case의 default, 빈 블록)만 그 종류와 비교합니다 → [[0055-block-kind-descriptor|ADR-0055]]
 - 조건이나 반복의 텍스트는 모두 `text` 필드 하나에 둡니다. 텍스트 편집 명령이 블록 종류(`kind`)마다 다른 필드로 분기하지 않아도 됩니다.
 - **빈 블록**은 텍스트가 없는 처리 블록입니다(`{ kind: 'process', text: '' }`). 빈 분기, 새 반복의 본문은 빈 블록 하나로 채웁니다.
 - If의 분기 라벨은 편집할 수 있습니다(`label`). 편집하지 않았으면 비어 있고, 편집기가 문서 설정 `locale`의 언어로 "참" · "거짓"을 표시합니다 → [[01-requirements#^r-edit|R-EDIT-12]], [[01-requirements#^r-nfr|R-NFR-04]], [[0041-drawing-locale-in-document|ADR-0041]]. default 분기의 라벨은 편집하지 않으며 항상 "default"입니다(독일어는 "sonst" → [[ux-decisions#DL1. 독일어의 그림 문구|DL1]]).

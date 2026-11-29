@@ -25,6 +25,7 @@ import type { TextSize } from '../text/measure-text';
 import type { CallTextContext } from './call-text';
 import { callParts, callText } from './call-text';
 import { geometry } from './geometry';
+import { childSeqs, isEmptyBlock } from '../model/block-kinds';
 import { isFoldedAt } from '../model/site-folded';
 import type { ShownAt, ShownFold, ShownItem, ShownView } from './shown';
 import {
@@ -88,9 +89,17 @@ function insetsOfItem(insets: Insets, isLast: boolean): Insets {
   return isLast ? insets : { ...insets, bottom: 0 };
 }
 
-/** A loop's body lies right of its strip; a Do-While's condition lies below its body. */
+/** On which side of its body the condition of a loop block with a condition lies. */
+const conditionSide = {
+  while: 'top',
+  doWhile: 'bottom',
+  for: 'top',
+} as const satisfies Record<(While | DoWhile | For)['kind'], 'top' | 'bottom'>;
+
+/** A loop's body lies right of its strip; a condition below the body takes its bottom. */
 function insetsOfLoopBody(insets: Insets, block: While | DoWhile | For): Insets {
-  return { left: 0, right: insets.right, bottom: block.kind === 'doWhile' ? 0 : insets.bottom };
+  const bottom = conditionSide[block.kind] === 'bottom' ? 0 : insets.bottom;
+  return { left: 0, right: insets.right, bottom };
 }
 
 /** An endless loop's body lies inside its left strip and above its bottom strip (UX EL1). */
@@ -425,17 +434,29 @@ export function foldLabel(
   return { text: defaultFoldName(words, fold.blocks), isNamed: false };
 }
 
+/** What a block contributes to the default name of a fold region: its text, or what it shows. */
+function nameText(words: CallTextContext, block: Block): string {
+  switch (block.kind) {
+    case 'call':
+      return callText(words, block);
+    case 'endless':
+      return drawingMessage(words.locale, 'endless.name');
+    case 'process':
+    case 'if':
+    case 'case':
+    case 'while':
+    case 'doWhile':
+    case 'for':
+    case 'exit':
+    case 'parallel':
+      return block.text;
+  }
+}
+
 /** The default name of a region holding `blocks`: "the first block's text and n more". */
 export function defaultFoldName(words: CallTextContext, blocks: ReadonlyArray<Block>): string {
   const [first] = blocks;
-  const raw =
-    first === undefined
-      ? ''
-      : first.kind === 'call'
-        ? callText(words, first)
-        : first.kind === 'endless'
-          ? drawingMessage(words.locale, 'endless.name')
-          : first.text;
+  const raw = first === undefined ? '' : nameText(words, first);
   const text = raw.split('\n')[0] ?? '';
   const shown = text === '' ? drawingMessage(words.locale, 'fold.empty') : text;
   const rest = blocks.length - 1;
@@ -812,10 +833,6 @@ function itemHeight(context: Context, item: ShownItem, at: ShownAt): number {
   return foldMeasured(context, item.fold.screenId).height;
 }
 
-function isEmptyBlock(block: Block | undefined): boolean {
-  return block?.kind === 'process' && block.text === '';
-}
-
 function measured(context: Context, id: Id): Measure {
   const measure = context.measures.get(id);
   if (measure === undefined) {
@@ -915,28 +932,7 @@ function hide(context: Context, block: Block, prefix: string, box: Box): void {
 
 /** The sequences inside a block with the ids that own them (branches; a loop owns its body). */
 function innerOwners(block: Block): ReadonlyArray<{ readonly owner: Id; readonly seq: Seq }> {
-  switch (block.kind) {
-    case 'process':
-    case 'exit':
-    case 'call':
-      return [];
-    case 'parallel':
-      return block.branches.map((branch) => ({ owner: branch.id, seq: branch.body }));
-    case 'if':
-      return [
-        { owner: block.yes.id, seq: block.yes.body },
-        { owner: block.no.id, seq: block.no.body },
-      ];
-    case 'case':
-      return [...block.arms, ...(block.otherwise === null ? [] : [block.otherwise])].map(
-        (branch) => ({ owner: branch.id, seq: branch.body }),
-      );
-    case 'while':
-    case 'doWhile':
-    case 'for':
-    case 'endless':
-      return [{ owner: block.id, seq: block.body }];
-  }
+  return childSeqs(block);
 }
 
 function placeBlock(
@@ -1086,7 +1082,7 @@ function placeLoop(
   insets: Insets,
 ): void {
   const id = screenId(at.prefix, block.id);
-  const isBottom = block.kind === 'doWhile';
+  const isBottom = conditionSide[block.kind] === 'bottom';
   const headHeight = measure.headHeight;
   const head: Box = {
     x: box.x,

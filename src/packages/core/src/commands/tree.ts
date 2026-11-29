@@ -1,19 +1,12 @@
 // Finding and replacing nodes in the immutable content tree.
 // Every sequence has exactly one owner with an id: a diagram (its body), a loop block (its body)
 // or a branch (its body). So a sequence is named by its owner's id alone.
-import type {
-  Arm,
-  Block,
-  Branch,
-  Call,
-  Case,
-  Content,
-  Diagram,
-  Id,
-  If,
-  Parallel,
-  Seq,
-} from '../model/types';
+import { childSeqs, isBranching, isEmptyBlock, withChildSeqs } from '../model/block-kinds';
+import type { BranchingBlock, ChildSeq } from '../model/block-kinds';
+import type { Arm, Block, Branch, Call, Content, Diagram, Id, Seq } from '../model/types';
+
+export { childSeqs, isControlBlock, isEmptyBlock } from '../model/block-kinds';
+export type { ChildSeq } from '../model/block-kinds';
 
 /** Where a block sits. */
 export type BlockEntry = {
@@ -36,8 +29,8 @@ export type SeqEntry = {
 /** Where a branch sits. */
 export type BranchEntry = {
   readonly branch: Branch | Arm;
-  readonly block: If | Case | Parallel;
-  readonly slot: 'yes' | 'no' | 'arm' | 'otherwise' | 'parallel';
+  readonly block: BranchingBlock;
+  readonly slot: Exclude<ChildSeq['slot'], 'body'>;
   /**
    * The position among the arms (or among a parallel block's branches); `-1` for `yes`, `no`
    * and `otherwise`.
@@ -71,11 +64,7 @@ export function indexContent(content: Content): ContentIndex {
     seq.blocks.forEach((block, index) => {
       blocks.set(block.id, { block, owner, index, diagram });
       for (const child of childSeqs(block)) {
-        if (
-          child.branch !== null &&
-          child.slot !== 'body' &&
-          (block.kind === 'if' || block.kind === 'case' || block.kind === 'parallel')
-        ) {
+        if (child.branch !== null && child.slot !== 'body' && isBranching(block)) {
           branches.set(child.branch.id, {
             branch: child.branch,
             block,
@@ -93,63 +82,6 @@ export function indexContent(content: Content): ContentIndex {
     visitSeq(diagram.body, diagram.id, null, diagram.id);
   }
   return { blocks, seqs, branches, diagrams, folds };
-}
-
-/** A sequence directly inside a block. */
-export type ChildSeq = {
-  readonly seq: Seq;
-  readonly owner: Id;
-  readonly branch: Branch | Arm | null;
-  readonly slot: 'yes' | 'no' | 'arm' | 'otherwise' | 'parallel' | 'body';
-  readonly armIndex: number;
-};
-
-/** The sequences directly inside a block, left to right. */
-export function childSeqs(block: Block): ReadonlyArray<ChildSeq> {
-  switch (block.kind) {
-    case 'process':
-    case 'exit':
-    case 'call':
-      return [];
-    case 'parallel':
-      return block.branches.map((branch, armIndex) => ({
-        seq: branch.body,
-        owner: branch.id,
-        branch,
-        slot: 'parallel',
-        armIndex,
-      }));
-    case 'if':
-      return [
-        { seq: block.yes.body, owner: block.yes.id, branch: block.yes, slot: 'yes', armIndex: -1 },
-        { seq: block.no.body, owner: block.no.id, branch: block.no, slot: 'no', armIndex: -1 },
-      ];
-    case 'case': {
-      const arms: ChildSeq[] = block.arms.map((arm, armIndex) => ({
-        seq: arm.body,
-        owner: arm.id,
-        branch: arm,
-        slot: 'arm',
-        armIndex,
-      }));
-      if (block.otherwise !== null) {
-        const otherwise = block.otherwise;
-        arms.push({
-          seq: otherwise.body,
-          owner: otherwise.id,
-          branch: otherwise,
-          slot: 'otherwise',
-          armIndex: -1,
-        });
-      }
-      return arms;
-    }
-    case 'while':
-    case 'doWhile':
-    case 'for':
-    case 'endless':
-      return [{ seq: block.body, owner: block.id, branch: null, slot: 'body', armIndex: -1 }];
-  }
 }
 
 /**
@@ -170,41 +102,9 @@ function inSeq(seq: Seq, owner: Id, update: (seq: Seq) => Seq): Seq {
 }
 
 function inBlock(block: Block, owner: Id, update: (seq: Seq) => Seq): Block {
-  const body = (seq: Seq, seqOwner: Id): Seq =>
-    seqOwner === owner ? update(seq) : inSeq(seq, owner, update);
-  const branch = <B extends Branch | Arm>(b: B): B => {
-    const next = body(b.body, b.id);
-    return next === b.body ? b : { ...b, body: next };
-  };
-  switch (block.kind) {
-    case 'process':
-    case 'exit':
-    case 'call':
-      return block;
-    case 'parallel': {
-      const branches = block.branches.map(branch);
-      return sameItems(branches, block.branches) ? block : { ...block, branches };
-    }
-    case 'if': {
-      const yes = branch(block.yes);
-      const no = branch(block.no);
-      return yes === block.yes && no === block.no ? block : { ...block, yes, no };
-    }
-    case 'case': {
-      const arms = block.arms.map(branch);
-      const otherwise = block.otherwise === null ? null : branch(block.otherwise);
-      return sameItems(arms, block.arms) && otherwise === block.otherwise
-        ? block
-        : { ...block, arms, otherwise };
-    }
-    case 'while':
-    case 'doWhile':
-    case 'for':
-    case 'endless': {
-      const next = body(block.body, block.id);
-      return next === block.body ? block : { ...block, body: next };
-    }
-  }
+  return withChildSeqs(block, (child) => ({
+    seq: child.owner === owner ? update(child.seq) : inSeq(child.seq, owner, update),
+  }));
 }
 
 /** Whether two arrays hold the very same items. */
@@ -229,19 +129,9 @@ export function replaceBlock(
   });
 }
 
-/** Whether a block is an empty block: a process block with no text (01-model 1.4). */
-export function isEmptyBlock(block: Block): boolean {
-  return block.kind === 'process' && block.text === '';
-}
-
 /** Whether every block of a sequence is an empty block. */
 export function isEmptySeq(seq: Seq): boolean {
   return seq.blocks.every(isEmptyBlock);
-}
-
-/** Whether a block holds other blocks. */
-export function isControlBlock(block: Block): boolean {
-  return block.kind !== 'process' && block.kind !== 'exit' && block.kind !== 'call';
 }
 
 /**
@@ -253,43 +143,10 @@ export function mapCalls(content: Content, update: (call: Call) => Call): Conten
     const blocks = seq.blocks.map(callsInBlock);
     return sameItems(blocks, seq.blocks) ? seq : { ...seq, blocks };
   };
-  const callsInBlock = (block: Block): Block => {
-    if (block.kind === 'call') {
-      return update(block);
-    }
-    const branch = <B extends Branch | Arm>(b: B): B => {
-      const body = inCalls(b.body);
-      return body === b.body ? b : { ...b, body };
-    };
-    switch (block.kind) {
-      case 'process':
-      case 'exit':
-        return block;
-      case 'parallel': {
-        const branches = block.branches.map(branch);
-        return sameItems(branches, block.branches) ? block : { ...block, branches };
-      }
-      case 'if': {
-        const yes = branch(block.yes);
-        const no = branch(block.no);
-        return yes === block.yes && no === block.no ? block : { ...block, yes, no };
-      }
-      case 'case': {
-        const arms = block.arms.map(branch);
-        const otherwise = block.otherwise === null ? null : branch(block.otherwise);
-        return sameItems(arms, block.arms) && otherwise === block.otherwise
-          ? block
-          : { ...block, arms, otherwise };
-      }
-      case 'while':
-      case 'doWhile':
-      case 'for':
-      case 'endless': {
-        const body = inCalls(block.body);
-        return body === block.body ? block : { ...block, body };
-      }
-    }
-  };
+  const callsInBlock = (block: Block): Block =>
+    block.kind === 'call'
+      ? update(block)
+      : withChildSeqs(block, (child) => ({ seq: inCalls(child.seq) }));
   const diagrams = content.diagrams.map((diagram) => {
     const body = inCalls(diagram.body);
     return body === diagram.body ? diagram : { ...diagram, body };

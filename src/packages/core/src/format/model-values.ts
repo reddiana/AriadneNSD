@@ -2,22 +2,10 @@
 // the one source for what is written out for people and other programs, such as the guide for AI
 // assistants (/llms.txt, R-WEB-10) and the JSON Schema's test. Each list is checked against the
 // model's types by `satisfies`: a kind added to the types and not here, or the other way round,
-// does not compile. Text kinds, themes and locales have their lists where they are defined
-// (`textKinds`, `themeIds`, `locales`).
-import type { Block, CallTarget, Head, Settings, View } from '../model/types';
-
-const blockKindSet = {
-  process: true,
-  if: true,
-  case: true,
-  while: true,
-  doWhile: true,
-  for: true,
-  endless: true,
-  exit: true,
-  parallel: true,
-  call: true,
-} as const satisfies Record<Block['kind'], true>;
+// does not compile. The block kinds are the rows of their table (`model/block-kinds.ts`); text
+// kinds, themes and locales have their lists where they are defined (`textKinds`, `themeIds`,
+// `locales`).
+import type { CallTarget, Head, Settings, View } from '../model/types';
 
 const headKindSet = { method: true, event: true } as const satisfies Record<Head['kind'], true>;
 
@@ -36,8 +24,8 @@ const callTargetKindSet = {
   named: true,
 } as const satisfies Record<CallTarget['kind'], true>;
 
-/** Every block kind (`kind` of a block), in the order the guide and the toolbar list them. */
-export const blockKinds = Object.keys(blockKindSet) as ReadonlyArray<Block['kind']>;
+/** Every block kind (`kind` of a block), in the order the guide lists them: the table's rows. */
+export { blockKinds } from '../model/block-kinds';
 
 /** The kinds of a diagram header (`head.kind`). */
 export const headKinds = Object.keys(headKindSet) as ReadonlyArray<Head['kind']>;

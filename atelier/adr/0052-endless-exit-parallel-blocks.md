@@ -10,6 +10,9 @@ superseded-by:
 
 # ADR-0052: 무한 반복 · 탈출 · 병렬 처리를 블록 종류로 더한다
 
+> [!NOTE] 이후 변경
+> - 2026-11-29: 이 세 종류를 추가할 때는 결정 기준의 "바뀌는 곳이 `core`와 키 표에 머문다"와 달리 편집 명령과 `editor`의 로직 파일을 여러 개 수정했다. 종류의 사실은 이제 `core`의 블록 종류 표에 둔다(`core`와 `editor`의 구조 순회를 구현) → [[0055-block-kind-descriptor|ADR-0055]]
+
 ## 배경
 
 블록 종류는 처리 · If · Case · While · Do-While · For · 호출이었다([[01-model#1.4 블록]]의 그때 모습). 메인테이너가 "block 유형 중 Parallel이 없습니다. 우리가 놓친게 또 뭐 있지요?"라고 물어, DIN 66261과 Structorizer에 견주어 빠진 것을 찾았다. 요구사항에 있던 탈출([[01-requirements#^r-blk|R-BLK-12]])과 병렬 처리([[01-requirements#^r-blk|R-BLK-13]])에 무한 반복([[01-requirements#^r-blk|R-BLK-15]])을 더해 셋 모두 `P1`이 되었다(과정은 [[2026-11-28-02-blocks-wording-german]]).

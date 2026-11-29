@@ -1,3 +1,4 @@
+import { childSeqs } from './block-kinds';
 import type { Block, Content, Id, Seq } from './types';
 
 /** What an id names. Each kind has its own prefix (01-model 1.7, 01-file-format 3.3). */
@@ -78,42 +79,16 @@ function* seqIds(seq: Seq): Generator<Id> {
 
 function* blockIds(block: Block): Generator<Id> {
   yield block.id;
-  switch (block.kind) {
-    case 'process':
-    case 'exit':
-      return;
-    case 'if':
-      yield block.yes.id;
-      yield* seqIds(block.yes.body);
-      yield block.no.id;
-      yield* seqIds(block.no.body);
-      return;
-    case 'case':
-      for (const arm of block.arms) {
-        yield arm.id;
-        yield* seqIds(arm.body);
-      }
-      if (block.otherwise !== null) {
-        yield block.otherwise.id;
-        yield* seqIds(block.otherwise.body);
-      }
-      return;
-    case 'while':
-    case 'doWhile':
-    case 'for':
-    case 'endless':
-      yield* seqIds(block.body);
-      return;
-    case 'parallel':
-      for (const branch of block.branches) {
-        yield branch.id;
-        yield* seqIds(branch.body);
-      }
-      return;
-    case 'call':
-      for (const fold of block.siteFolds) {
-        yield fold.id;
-      }
-      return;
+  if (block.kind === 'call') {
+    for (const fold of block.siteFolds) {
+      yield fold.id;
+    }
+    return;
+  }
+  for (const child of childSeqs(block)) {
+    if (child.branch !== null) {
+      yield child.branch.id;
+    }
+    yield* seqIds(child.seq);
   }
 }

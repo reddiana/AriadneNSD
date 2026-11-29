@@ -20,7 +20,7 @@ AriadneNSD의 코드입니다. 이 폴더(`src/`)가 pnpm 워크스페이스의 
 
 | 폴더                                                        | 무엇                                                         |
 | --------------------------------------------------------- | ---------------------------------------------------------- |
-| `packages/core/src/model/`                                | 모델 타입, id 생성기, 불변식 검사                                      |
+| `packages/core/src/model/`                                | 모델 타입, 블록 종류의 표, id 생성기, 불변식 검사                                      |
 | `packages/core/src/commands/`                             | 편집 명령(순수 함수)                                               |
 | `packages/core/src/text/` · `layout/` · `render/`         | 텍스트 폭, 두 단계 레이아웃, 씬 빌드와 SVG 문자열                            |
 | `packages/core/src/format/`                               | 모델 JSON, SVG 파일의 조립과 열기                                    |

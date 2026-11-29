@@ -1,6 +1,7 @@
 // Edits of one sequence that keep its fold regions valid (invariant 5, rule F in 01-model 4.3).
 // Fold regions are marks on a sequence given by block ids (ADR-0017), so most edits leave them
 // alone; these functions handle the cases where a region's ends leave the sequence.
+import { emptyBlock } from '../model/block-kinds';
 import type { IdGenerator } from '../model/id';
 import type { Block, FoldMark, Id, Seq } from '../model/types';
 
@@ -208,12 +209,4 @@ export function fillEmpty(seq: Seq, ids: IdGenerator): Seq {
   return seq.blocks.length > 0 ? seq : { blocks: [emptyBlock(ids)], folds: [] };
 }
 
-/** A new empty block: a process block with no text (01-model 1.4). */
-export function emptyBlock(ids: IdGenerator): Block {
-  return { id: ids.next('block'), kind: 'process', text: '' };
-}
-
-/** A sequence of one new empty block. */
-export function emptySeq(ids: IdGenerator): Seq {
-  return { blocks: [emptyBlock(ids)], folds: [] };
-}
+export { emptyBlock, emptySeq } from '../model/block-kinds';

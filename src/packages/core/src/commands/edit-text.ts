@@ -1,3 +1,4 @@
+import { branchRuleOf, hasText } from '../model/block-kinds';
 import type { Block, Branch, Content, Id } from '../model/types';
 import { done, fail, unchanged } from './common';
 import { renameFold, siteFoldOf } from './fold';
@@ -27,13 +28,15 @@ export function editText(content: Content, args: EditTextArgs): Result {
   const index = indexContent(content);
   const block = index.blocks.get(args.node);
   if (block !== undefined) {
-    if (block.block.kind === 'call' || block.block.kind === 'endless') {
+    if (!hasText(block.block)) {
       return fail('unsupported', args.node);
     }
     if (block.block.text === args.text) {
       return unchanged(content, [args.node]);
     }
-    const next = replaceBlock(content, block, (old) => withText(old, args.text));
+    const next = replaceBlock(content, block, (old) =>
+      hasText(old) ? { ...old, text: args.text } : old,
+    );
     return done(next, [args.node]);
   }
 
@@ -49,7 +52,7 @@ export function editText(content: Content, args: EditTextArgs): Result {
   if (branch.slot === 'otherwise') {
     return fail('defaultLabelFixed', args.node);
   }
-  if (branch.slot === 'parallel') {
+  if (!branchRuleOf(branch.block).hasLabels) {
     return fail('unsupported', args.node);
   }
   if (branch.slot === 'arm' && args.text === '') {
@@ -64,23 +67,6 @@ export function editText(content: Content, args: EditTextArgs): Result {
   }
   const next = replaceBlock(content, owner, (old) => withLabel(old, args.node, args.text));
   return done(next, [args.node]);
-}
-
-function withText(block: Block, text: string): Block {
-  switch (block.kind) {
-    case 'call':
-    case 'endless':
-      return block;
-    case 'process':
-    case 'if':
-    case 'case':
-    case 'while':
-    case 'doWhile':
-    case 'for':
-    case 'exit':
-    case 'parallel':
-      return { ...block, text };
-  }
 }
 
 function withLabel(block: Block, branch: Id, label: string): Block {

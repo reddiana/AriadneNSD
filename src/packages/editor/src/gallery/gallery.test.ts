@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Block, Doc, Seq } from '@ariadne-nsd/core';
-import { checkInvariants, locales, renderDoc } from '@ariadne-nsd/core';
+import { checkInvariants, childSeqs, hasText, locales, renderDoc } from '@ariadne-nsd/core';
 
 import { examples } from '../examples/examples';
 import { gallery } from './gallery';
@@ -19,39 +19,17 @@ function texts(doc: Doc): string[] {
     out.push(...s.folds.map((fold) => fold.name ?? ''));
   };
   const blockTexts = (block: Block): string[] => {
-    switch (block.kind) {
-      case 'call':
-        return [block.args, block.result];
-      case 'if':
-        seq(block.yes.body);
-        seq(block.no.body);
-        return [block.text];
-      case 'case':
-        for (const arm of block.arms) {
-          out.push(arm.label);
-          seq(arm.body);
-        }
-        if (block.otherwise !== null) {
-          seq(block.otherwise.body);
-        }
-        return [block.text];
-      case 'while':
-      case 'doWhile':
-      case 'for':
-        seq(block.body);
-        return [block.text];
-      case 'endless':
-        seq(block.body);
-        return [];
-      case 'parallel':
-        for (const branch of block.branches) {
-          seq(branch.body);
-        }
-        return [block.text];
-      case 'process':
-      case 'exit':
-        return [block.text];
+    if (block.kind === 'call') {
+      return [block.args, block.result];
     }
+    for (const child of childSeqs(block)) {
+      // The default branch's label is not the document's own word.
+      if (child.slot === 'arm') {
+        out.push(child.branch?.label ?? '');
+      }
+      seq(child.seq);
+    }
+    return hasText(block) ? [block.text] : [];
   };
   for (const diagram of doc.content.diagrams) {
     out.push(diagram.head?.text ?? '');
@@ -63,25 +41,10 @@ function texts(doc: Doc): string[] {
 /** The kinds of the blocks and how they nest, without any text. */
 function shape(doc: Doc): unknown {
   const seq = (s: Seq): unknown => ({ blocks: s.blocks.map(block), folds: s.folds.length });
-  const block = (b: Block): unknown => {
-    switch (b.kind) {
-      case 'if':
-        return ['if', seq(b.yes.body), seq(b.no.body)];
-      case 'case':
-        return ['case', b.arms.map((arm) => seq(arm.body)), b.otherwise && seq(b.otherwise.body)];
-      case 'while':
-      case 'doWhile':
-      case 'for':
-      case 'endless':
-        return [b.kind, seq(b.body)];
-      case 'parallel':
-        return ['parallel', b.branches.map((branch) => seq(branch.body))];
-      case 'process':
-      case 'exit':
-      case 'call':
-        return b.kind;
-    }
-  };
+  const block = (b: Block): unknown => [
+    b.kind,
+    childSeqs(b).map((child) => [child.slot, seq(child.seq)]),
+  ];
   return doc.content.diagrams.map((diagram) => [diagram.head?.kind, seq(diagram.body)]);
 }
 
