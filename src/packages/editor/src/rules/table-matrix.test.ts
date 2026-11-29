@@ -600,13 +600,13 @@ const menuCases = Object.keys(commandsOf).flatMap((row) =>
 );
 
 describe('the context menu shows the commands of the matrix (UX TG6)', () => {
-  it('T-2110: every row of the matrix has its commands here', () => {
+  it('T-2110 · QA-22: every row of the matrix has its commands here', () => {
     expect(Object.keys(commandsOf)).toEqual(matrix.rows.map((cells) => cells[0]));
     expect([...Object.keys(kindOf), '선택 없음']).toEqual(matrix.header.slice(1));
   });
 
   it.each(menuCases)(
-    'T-2111 · UX TG6: the commands of a cell that is not refused are in the context menu: $name',
+    'T-2111 · QA-22 · UX TG6: the commands of a cell that is not refused are in the context menu: $name',
     ({ row, column }) => {
       const engine = rulesEngine();
       const kind = kindOf[column];

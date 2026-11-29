@@ -512,7 +512,7 @@ const coded: ReadonlyArray<{
 ];
 
 describe('the table of commands in the code is table 2 (ADR-0054)', () => {
-  it('T-2119: every row of table 2 that takes a target has a row in the code', () => {
+  it('T-2119 · QA-22: every row of table 2 that takes a target has a row in the code', () => {
     // Text editing takes a field and inserting a place: those have tables of their own.
     const others = ['텍스트 편집', '삽입 · 붙여넣기'];
     expect(coded.map((c) => c.name)).toEqual(
@@ -521,7 +521,7 @@ describe('the table of commands in the code is table 2 (ADR-0054)', () => {
     expect(Object.keys(rows)).toHaveLength(coded.length);
   });
 
-  it.each(coded)('T-2120: the row of table 2 in the code: $name', (c) => {
+  it.each(coded)('T-2120 · QA-22: the row of table 2 in the code: $name', (c) => {
     expect(cellOf(targets, c.name, '받는 대상'), 'the cell in the document').toBe(c.takes);
     expect(cellOf(targets, c.name, '상위로 올라가는가'), 'the cell in the document').toBe(c.climbs);
     expect({ takes: c.row.takes, up: c.row.up }).toEqual(c.is);
