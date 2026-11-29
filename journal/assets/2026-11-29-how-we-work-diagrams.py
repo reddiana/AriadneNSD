@@ -267,7 +267,7 @@ def roles():
     )
     m = s.node(430, 92, 240, "메인테이너", ["결정 · 확인 · 작별 인사"], kind="person")
     agy = s.node(850, 92, 220, "agy (Gemini)", ["메인테이너가 띄움"], kind="ext")
-    h = s.node(400, 250, 300, "본체 (Sonnet)", ["분신 관리 · 보고 받기 · merge · push", "status · outbox · 세션 목록"], kind="hub")
+    h = s.node(400, 250, 300, "본체 (Sonnet)", ["분신 관리 · 보고 받기 · merge · push", "project-memory · outbox · 세션 목록"], kind="hub")
     ha = s.node(90, 260, 210, "에이전트 (Sonnet)", ["본체의 작은 일"], kind="agent")
     s.group(170, 414, 755, 284, "분신 — 주제마다 하나, 코드를 쓰면 worktree, 모델은 일의 깊이로", "clone")
     sa = s.node(210, 456, 300, "분신 · 주제 A", ["시안 · 구현 · 그 주제의 문서", "커밋은 자기 브랜치에만"], kind="clone")
@@ -392,13 +392,13 @@ def knot():
         dict(title="정리", subs=["docs/ · ADR · DR · UX 결정에 반영"], kind="clone", badge="7"),
         dict(title="전체 검사 · push", subs=["매듭에서는 하지 않음"], kind="skip", badge="8"),
         dict(title="커밋 (자기 브랜치)", subs=["push하지 않음"], kind="clone", badge="9"),
-        dict(title="본체에 보고 (SendMessage)", subs=["기록 파일 · status에 반영할 것"], kind="clone"),
+        dict(title="본체에 보고 (SendMessage)", subs=["기록 파일 · project-memory에 반영할 것"], kind="clone"),
     ])
     hb = stack(s, HX, t, HW, [
         dict(title="도는 에이전트가 모두 끝나면", subs=["분신과 같은 조건"], kind="cond", shape="hex"),
         dict(title="inbox 확인", subs=["처리를 마친 항목은 원문을 옮기고 지움"], kind="hub", badge="0"),
         dict(title="본체의 세션 기록 · 목록", subs=["sessions/README · usage 집계"], kind="hub", badge="1"),
-        dict(title="status · backlog 갱신", subs=["분신이 보낸 것도 반영"], kind="hub", badge="2"),
+        dict(title="project-memory · backlog 갱신", subs=["분신이 보낸 것도 반영"], kind="hub", badge="2"),
         dict(title="outbox 갱신", subs=["답을 기다리는 것만"], kind="hub", badge="3"),
         dict(title="timeline에 전환점", subs=["journal/timeline.md"], kind="hub", badge="4"),
         dict(title="전체 검사 · push", subs=["매듭에서는 하지 않음"], kind="skip", badge="8"),
@@ -406,7 +406,7 @@ def knot():
     ])
     s.arrow([(mm.x, mm.cy), (sb[0].r, mm.cy)])
     s.arrow([(mm.r, mm.cy), (hb[0].x, mm.cy)])
-    # 분신의 보고 → 본체의 status
+    # 분신의 보고 → 본체의 project-memory
     rep, st = sb[-1], hb[3]
     s.arrow([(rep.r, rep.cy), (715, rep.cy), (715, st.cy), (st.x, st.cy)], dashed=True)
     s.label(570, rep.cy - 8, "기록 파일 · 반영할 것", anchor="middle")
@@ -428,7 +428,7 @@ def wrap_up():
         dict(title="긴 작업 요청", subs=["커밋 · 돌릴 것을 본체에"], kind="only"),
         dict(title="전체 검사 (자기 worktree)", subs=["test-list:strict · pnpm check · e2e", "실행과 실패 분석은 Sonnet 에이전트"], kind="only", badge="8"),
         dict(title="커밋 (자기 브랜치)", subs=["push는 본체가"], kind="clone", badge="9"),
-        dict(title="본체에 보고", subs=["기록 파일 · status · “merge 하세요”"], kind="only"),
+        dict(title="본체에 보고", subs=["기록 파일 · project-memory · “merge 하세요”"], kind="only"),
     ])
     req, chk, rep = sb[3], sb[4], sb[6]
     q = s.node(HX, req.y, HW, "긴 작업 대기열", ["겹치지 않게 순서를 정해 허락"], kind="only")
@@ -441,10 +441,10 @@ def wrap_up():
     s.arrow([(chk.r, wk.cy), (wk.x, wk.cy)], both=True)
     hb = stack(s, HX, rep.y, HW, [
         dict(title="main에 merge", subs=["충돌이 나면 abort, 분신에 돌려보냄", "보관함(vault) 등록 빼기"], kind="only"),
-        dict(title="매듭과 같음", subs=["inbox · 기록 · status · outbox · timeline"], kind="hub", badge="0–4"),
+        dict(title="매듭과 같음", subs=["inbox · 기록 · project-memory · outbox · timeline"], kind="hub", badge="0–4"),
         dict(title="분신이 모두 끝나 merge됐나?", subs=["아니요면 남은 분신을 기다림"], kind="cond", shape="hex"),
         dict(title="커밋 · push", subs=["배포되는 코드가 바뀌면 판의 z를 올림"], kind="only", badge="9"),
-        dict(title="push 뒤", subs=["Actions 페이지를 Chrome으로 엶", "status “사이트에 있음” · 로컬 서버 끄기"], kind="only"),
+        dict(title="push 뒤", subs=["Actions 페이지를 Chrome으로 엶", "project-memory “사이트에 있음” · 로컬 서버 끄기"], kind="only"),
     ])
     s.arrow([(rep.r, rep.cy), (hb[0].x, rep.cy)], dashed=True)
     s.label(570, rep.cy - 8, "merge 하세요", anchor="middle")

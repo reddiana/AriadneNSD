@@ -36,5 +36,5 @@ date: 2026-11-22
 
 ## 다음 할 일
 
-- 메인테이너: 따로 만든 Gmail → 개인 Gmail 자동 전달, 시험 메일 다시 → Claude가 예약 작업의 실행 기록 확인 → [[status#이번과 다음 세션에 할 것]]
+- 메인테이너: 따로 만든 Gmail → 개인 Gmail 자동 전달, 시험 메일 다시 → Claude가 예약 작업의 실행 기록 확인 → [[project-memory#이번과 다음 세션에 할 것]]
 - GeekNews 글(37589)의 댓글 지켜보기, 그다음 Show HN · Reddit → [[promotion]]

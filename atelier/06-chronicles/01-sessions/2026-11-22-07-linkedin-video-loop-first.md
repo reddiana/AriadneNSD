@@ -35,5 +35,5 @@ date: 2026-11-22
 
 ## 다음 할 일
 
-- LinkedIn 댓글: 달리면 메인테이너가 알려 주고 Claude가 읽고 답글 초안 → [[status#이번과 다음 세션에 할 것]]
+- LinkedIn 댓글: 달리면 메인테이너가 알려 주고 Claude가 읽고 답글 초안 → [[project-memory#이번과 다음 세션에 할 것]]
 - README용 GIF는 이 녹화 순서를 바탕으로 → [[backlog#출시 무렵과 그 뒤]]

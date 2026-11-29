@@ -18,7 +18,7 @@ tags:
 ## 결정
 
 - 화면 언어: 고른 값 → 브라우저 언어 → `en`을 core의 `screenLocale` 하나로, 언어 목록은 core의 `locales`만. 설정 창은 실제로 쓰는 언어를 보임 → `c180f59`
-- 블록 셋 구현 범위 → [[status#이번과 다음 세션에 할 것]]
+- 블록 셋 구현 범위 → [[project-memory#이번과 다음 세션에 할 것]]
 - M84 B1 1번(분기 칸 전체를 고름), B2 1번(툴바에 아이콘 셋), D1 ~ D5 그대로 → https://claude.ai/artifact/U9S8t8Sz8DVPKAee5G52X8, `journal/assets/2026-11-28-block-impl-study.html`
 
 ## 발견한 위험
@@ -40,7 +40,7 @@ tags:
 
 ## 다음 할 것
 
-- 블록 셋의 남은 일(스킬 · `llms.txt` · 키 표 · 사용법 · 갤러리 · 예제) → 그다음 독일어 → [[status#이번과 다음 세션에 할 것]]
+- 블록 셋의 남은 일(스킬 · `llms.txt` · 키 표 · 사용법 · 갤러리 · 예제) → 그다음 독일어 → [[project-memory#이번과 다음 세션에 할 것]]
 - 정리(docs · UX 결정 · ADR): 화면 언어, 블록 셋(모델 · 파일 형식은 ADR), M84 → 메인테이너가 하자고 할 때나 마무리 때
 
 ## inbox에서 옮긴 원문

@@ -29,4 +29,4 @@ date: 2026-11-23
 
 ## 다음 할 일
 
-- push 뒤 사이트를 열어 Cloudflare 대시보드에 방문이 잡히는지, 실제 요청에 `#` 뒤가 없는지 확인 → [[status]]
+- push 뒤 사이트를 열어 Cloudflare 대시보드에 방문이 잡히는지, 실제 요청에 `#` 뒤가 없는지 확인 → [[project-memory]]

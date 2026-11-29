@@ -20,7 +20,7 @@ date: 2026-11-22
 5. **GitHub README에 동영상?** 웹 편집 창에 끌어다 놓은 `user-attachments` 주소만 재생기가 되고 자동 재생은 안 됨, 사이트 `/about`은 따로 `<video>`. 메인테이너: "github gif는 따로 만듭시다. 일단 linkedin 진행합시다." → [[backlog#출시 무렵과 그 뒤]]
 6. **DR 문구와 해시태그.** "결정은 ADR(아키텍처) 40건 · DR(그 밖) 22건". 메인테이너: "진짜로 NSD에 관심이 있는 사람에게 도움이 되고 싶습니다." → `#NassiShneiderman #NSDiagram #Structogram #NS차트 #Algorithms`를 앞에, 뜻이 갈리는 `#NSD`와 너무 넓은 `#AI` · `#개발자`는 뺌.
 7. **올림.** 붙여 넣으니 빈 줄이 모두 사라짐 → 빈 줄마다 `U+2800`(⠀)을 넣은 본문을 클립보드로. 첫 번째는 "안 되는 것 같아요", 다시 복사해 됨. https://lnkd.in/p/gb2ezD8B (13시 무렵) → [[promotion#올린 기록]]
-8. **댓글 지켜보기.** Gmail로 오는 LinkedIn 알림 메일을 보는 길(추천) · Chrome으로 직접 보기(약관상 부탁할 때 한 번만) · 앱 알림. 메인테이너: "gmail 계정이 두개(ariadnensd와 reddiana)라서 … 결정을 미루겠습니다." → [[status#이번과 다음 세션에 할 것]]
+8. **댓글 지켜보기.** Gmail로 오는 LinkedIn 알림 메일을 보는 길(추천) · Chrome으로 직접 보기(약관상 부탁할 때 한 번만) · 앱 알림. 메인테이너: "gmail 계정이 두개(ariadnensd와 reddiana)라서 … 결정을 미루겠습니다." → [[project-memory#이번과 다음 세션에 할 것]]
 
 ## 결정
 
@@ -35,5 +35,5 @@ date: 2026-11-22
 
 ## 다음 할 일
 
-- LinkedIn · GeekNews 댓글 보기, Gmail 연결은 메인테이너가 정할 때 → [[status#이번과 다음 세션에 할 것]]
+- LinkedIn · GeekNews 댓글 보기, Gmail 연결은 메인테이너가 정할 때 → [[project-memory#이번과 다음 세션에 할 것]]
 - README용 힙 정렬 GIF → [[backlog#출시 무렵과 그 뒤]]

@@ -31,7 +31,7 @@ tags:
 
 - `python .claude/hooks/doc-check.py --all` 통과, `node scripts/test-list.mjs --check` 통과
 - `node site/prepare-content.mjs`로 옮긴 문서가 사이트의 content에 복사되는 것을 확인. Quartz 빌드는 하지 않았다
-- [[status]]는 고칠 줄이 없다(링크가 파일 이름만이라 그대로)
+- [[project-memory]]는 고칠 줄이 없다(링크가 파일 이름만이라 그대로)
 
 ## 남은 것
 

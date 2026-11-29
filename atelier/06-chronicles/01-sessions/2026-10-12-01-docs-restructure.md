@@ -32,7 +32,7 @@ date: 2026-10-12
 | `ux-review` | UX 설계 [[ux-decisions]]과 요구사항 문서 검토 [[requirements-rework]]로 나눔 | 두 문서의 머리 |
 | 요구사항과 설계 | 요구사항 하나는 한두 줄. 함께 구체화한 세부 규칙과 모양은 UX 설계에 쓴다 | [[01-requirements]], [[02-interaction-rules]], CLAUDE.md |
 | `docs/`의 순서 | 요구사항(01) → UX 설계(02) → 아키텍처(03) → 상세 설계(04) | [[docs/README]], CLAUDE.md |
-| `atelier/`의 문서 | 질문 하나에 문서 하나, 한 항목은 한 곳에만. [[status]](지금) · [[backlog]](할 일) · [[outbox]](메인테이너의 답) · [[prototype]](프로토타입의 상태) | CLAUDE.md "함께 일하는 방식" |
+| `atelier/`의 문서 | 질문 하나에 문서 하나, 한 항목은 한 곳에만. [[project-memory]](지금) · [[backlog]](할 일) · [[outbox]](메인테이너의 답) · [[prototype]](프로토타입의 상태) | CLAUDE.md "함께 일하는 방식" |
 | 끝난 항목 | 세션 기록으로 옮기고 `status` · `backlog` · `debt`에서 지운다 | CLAUDE.md "세션 끝날 때 할 일" |
 
 제품(요구사항의 내용, UX 규칙)에 대한 결정은 없다. 요구사항의 문장은 옮기기만 했고 고치지 않았다. 고친 것은 블록 종류 표의 설명 세 줄뿐이다(모양을 빼고 뜻을 적음: "조건에 따라 참 갈래나 거짓 갈래를 실행", "조건을 먼저 검사하고 본문을 반복", "본문을 먼저 실행하고 조건을 검사". Claude가 씀).

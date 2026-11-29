@@ -63,4 +63,4 @@ date: 2026-10-09
 
 ## 다음 할 일
 
-→ [[status]], [[outbox]], 그리고 `inbox.md`에 남은 항목(2-2 유료 버전, 3-1 Scratch, 3-3 강조하기)
+→ [[project-memory]], [[outbox]], 그리고 `inbox.md`에 남은 항목(2-2 유료 버전, 3-1 Scratch, 3-3 강조하기)

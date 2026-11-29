@@ -1,14 +1,14 @@
 ---
-title: 현재 상태
+title: Project Memory
 tags:
   - plan
 updated: 2026-11-29
 ---
 
-# 현재 상태
+# Project Memory
 
 > [!abstract] 이 문서는
-> **지금 어디에 있는지**를 한 화면으로 보여 줍니다. 남은 일 전체는 [[backlog]], 답을 기다리는 것은 [[outbox]], 프로토타입은 [[prototype]], 지나온 일은 [[atelier/06-chronicles/01-sessions/README|세션 기록]]에 있습니다.
+> Claude가 세션 사이에 맥락을 이어 가려고 적는 메모리입니다(첫째 목적). **지금 어디에 있는지**를 한 화면으로 보여 줍니다. 남은 일 전체는 [[backlog]], 답을 기다리는 것은 [[outbox]], 프로토타입은 [[prototype]], 지나온 일은 [[atelier/06-chronicles/01-sessions/README|세션 기록]]에 있습니다.
 
 ## 바로 가기
 

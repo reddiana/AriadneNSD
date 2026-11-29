@@ -56,5 +56,5 @@ date: 2026-10-22
 
 ## 다음 할 일
 
-- push 뒤 사이트에서 아키텍처 개요와 01-model의 그림 확인 → [[status]]
+- push 뒤 사이트에서 아키텍처 개요와 01-model의 그림 확인 → [[project-memory]]
 - inbox에 남은 둘: 사이트의 문서 이름, MVP 전에 정할 것

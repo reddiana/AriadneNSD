@@ -69,11 +69,11 @@ push 뒤 `https://ariadnensd.com`에서 첫 화면(앱), `/manual/ko/`, `/about`
 > 2. 툴바에서 While과 For가 혼란스럽네요. 우리가 검토했던 것은 흐릿하게 기억이 나기는 하는데 나도 혼란스러우면 사용자는 많이 혼란스러울 것 같아요. For가 꼭 필요하다면 툴바에서라도 뺍시다.
 
 - 1의 "항상" 경우: Quartz의 SPA가 앱(`/`)으로 가는 링크를 가로채 본문만 갈아 끼움 → `site/patch-quartz.mjs`에서 `/` · `/app/` · `/manual/`은 새로 불러오게 함 → [[defects|BUG-06]]. 로컬 사이트 빌드로 확인
-- 1의 "가끔"(주소를 바로 열 때도인지)은 메인테이너의 답을 기다림 → [[status#이번과 다음 세션에 할 것]]
+- 1의 "가끔"(주소를 바로 열 때도인지)은 메인테이너의 답을 기다림 → [[project-memory#이번과 다음 세션에 할 것]]
 - 2: For의 툴바 아이콘을 뺌. 키 · 메뉴 · 감싸기 ▾로 넣음 → [[ux-decisions#TB1. 툴바에 For를 두지 않는다|TB1]]
 
 ## 다음 할 일
 
 - 메인테이너가 M51(사용법 전체)을 이어서 봄
 - push 뒤 `https://ariadnensd.com`에서 첫 화면이 앱인지, `/manual/ko/`, `/about`, 옛 `reddiana.github.io/AriadneNSD/app/`의 넘겨 주기를 봄
-- 나머지는 [[status#이번과 다음 세션에 할 것]]
+- 나머지는 [[project-memory#이번과 다음 세션에 할 것]]

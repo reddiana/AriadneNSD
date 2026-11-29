@@ -14,7 +14,7 @@ const { chromium } = require(join(pnpm, pw, "node_modules", "playwright"))
 
 const outDir = process.argv[2] ? resolve(process.argv[2]) : null
 if (outDir) mkdirSync(outDir, { recursive: true })
-const dir = join(root, "atelier", "assets")
+const dir = join(root, "atelier", "06-chronicles", "99-assets")
 const files = readdirSync(dir).filter((f) => /^how-we-work-.*\.svg$/.test(f))
 
 const browser = await chromium.launch()

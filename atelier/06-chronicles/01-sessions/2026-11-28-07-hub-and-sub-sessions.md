@@ -40,7 +40,7 @@ tags:
 
 ## 발견한 위험
 
-- `pnpm test-list:check`가 이번 일과 상관없는 `apps/web/doc-shots/ux-design.spec.ts is in no area`로 실패(M86이 알림). 마무리의 `test-list:strict` 전에 고쳐야 함 → [[status#긴 작업 대기열]]
+- `pnpm test-list:check`가 이번 일과 상관없는 `apps/web/doc-shots/ux-design.spec.ts is in no area`로 실패(M86이 알림). 마무리의 `test-list:strict` 전에 고쳐야 함 → [[project-memory#긴 작업 대기열]]
 - 떼어 낸 서브 세션(UX 점검)의 보고는 허브에 저절로 오지 않음. 상태 한 줄을 메시지로 보내게 함
 - 서브 세션의 "구현함" 보고는 단위 테스트만 거친 것일 수 있음. 허브는 "반영됐다"고 옮기기 전에 브라우저에서 써 봤는지 확인한다
 - 문서 검사 훅(`.claude/hooks/doc-check.py`)을 파일 인자로 셸에서 돌리면 입력을 기다리며 멈춤. `--all`에 `</dev/null`로 돌림
