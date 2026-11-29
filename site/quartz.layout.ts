@@ -13,6 +13,14 @@ const explorer = () =>
   Component.Explorer({
     filterFn: (node) => node.slugSegment !== "tags" && node.slugSegment !== "about",
     sortFn: (a, b) => {
+      // 아뜰리에의 bbs 안은 직접 정한 차례(2026-11-29, 메인테이너가 끌어서 정함). 문서를 더하면 여기에도 더한다.
+      // 직렬화되어 브라우저에서 돌므로 배열은 함수 안에 둔다
+      const bbs = ["backlog", "defects", "test-coverage", "inbox", "outbox", "status", "promotion"]
+      if (a.slug.startsWith("atelier/bbs/") && b.slug.startsWith("atelier/bbs/")) {
+        const ia = bbs.indexOf(a.slugSegment)
+        const ib = bbs.indexOf(b.slugSegment)
+        if (ia >= 0 && ib >= 0 && ia !== ib) return ia - ib
+      }
       if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
       // 맨 위에서는 문서(docs), 아뜰리에(atelier), 배운 것(til), 여정(journal: 펴내는 문서만) 차례
       const first = ["docs", "atelier", "til", "journal"]
