@@ -67,7 +67,7 @@ sequenceDiagram
   M->>C: "매듭" 또는 "마무리"
   Note over C,G2: 도는 에이전트가 모두 끝난 뒤에 시작
   C->>+A: 세션 기록, status · backlog · outbox, 정리(docs/ · ADR · DR)
-  A-->>-C: 
+  A-->>-C: 고친 문서
   opt 마무리
     C->>C: 전체 검사 (test-list:strict · pnpm check · e2e)
   end
@@ -280,8 +280,8 @@ sequenceDiagram
   S-->>-M: 고치고 다시 보여 줌
   M->>+H: 다 봄
   H->>L: 서버를 끔
-  L-->>-H: 
-  H-->>-M: 
+  L-->>-H: 꺼짐
+  H-->>-M: 껐다고 알림
 ```
 
 | 무엇 | 띄우는 법 (`src/` 또는 저장소 맨 위에서) | 주소 |
