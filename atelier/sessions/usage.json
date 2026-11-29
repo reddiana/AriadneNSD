@@ -199,13 +199,22 @@
       "output": 679719
     },
     "2026-11-28": {
-      "sessions": 21,
-      "minutes": 729,
-      "requests": 2920,
-      "input": 6572,
-      "cacheWrite": 8606205,
-      "cacheRead": 559526972,
-      "output": 2174817
+      "sessions": 32,
+      "minutes": 1009,
+      "requests": 4132,
+      "input": 9278,
+      "cacheWrite": 14361801,
+      "cacheRead": 927117052,
+      "output": 3855138
+    },
+    "2026-11-29": {
+      "sessions": 6,
+      "minutes": 234,
+      "requests": 795,
+      "input": 1744,
+      "cacheWrite": 3684330,
+      "cacheRead": 327912379,
+      "output": 880985
     }
   }
 }
