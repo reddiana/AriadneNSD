@@ -108,7 +108,7 @@ updated: 2026-11-29
 | `atelier/` 문서 배치 다시: 번호 붙은 폴더(`01-architecture-decision-record` ~ `06-chronicles`, 사이트는 `bbs` · `chronicles`), `status` → `project-memory`, 홍보 문서 공개 | 메인테이너 (2026-11-29, Obsidian에서 직접 옮김) → [[2026-11-29-25-atelier-layout]] | 사이트에 있음(옛 주소는 열리지 않음) | `fe11d7b` |
 | 사이트: 스키마 문서 클래스 다이어그램의 Syntax error(결함), `check-mermaid.mjs`가 Chromium에서 그려 검사, 문서 breadcrumb의 Home은 `/about/ko`로 | 메인테이너 (2026-11-29, 로컬 사이트에서 확인) → [[2026-11-29-27-model-schema-mermaid]] | main에 merge, push 전 | `a92fae1` `54915de` `fd93230` |
 | 독일어 알림의 블록 이름을 툴바와 같게(Verzweigung · Fallauswahl · -Schleife) | 메인테이너 (2026-11-29) | main에 있음, push 전 | `bbf15e3` |
-| 독일어권 교사 홍보: Mastodon 먼저, Fediverse는 ihr/du, INFOS 2027은 하지 않음, 초안 6, 사용법 꼭지 안 "수업에서 쓰기 (Im Unterricht)" 승인 | 메인테이너 (2026-11-29) → [[2026-11-29-29-de-teacher-promo]], [[promotion#교사]] | 분신 브랜치 `claude/de-teacher-promo-7d0311`, merge 전 | `afa1171` `7f37b0e` `cf6882b` |
+| 독일어권 교사 홍보: Mastodon 먼저, Fediverse는 ihr/du, INFOS 2027은 하지 않음, 초안 6, 사용법 꼭지 안 "수업에서 쓰기 (Im Unterricht)" 승인 | 메인테이너 (2026-11-29) → [[2026-11-29-29-de-teacher-promo]], [[promotion#교사]] | main에 merge, push 전 | `afa1171` `7f37b0e` `f3d2d12` `10748f7` |
 
 ## 긴 작업 대기열
 

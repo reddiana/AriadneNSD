@@ -2,7 +2,7 @@
 title: 홍보
 tags:
   - plan
-updated: 2026-11-22
+updated: 2026-11-29
 draft: false
 ---
 
@@ -244,9 +244,45 @@ The requirements, design docs, decision records and session logs are all public 
 ### 차례 (Claude의 추천)
 
 1. 한국 정보 교사 한두 명에게 먼저 써 보게 한다. 학습지 그림, 학생에게 보낼 링크, 시험 문제 만들기 가운데 무엇을 원하는지 들은 뒤 글을 쓴다
-2. 사용법에 "수업에서 쓰기" 꼭지: PNG · PDF로 학습지, 공유 링크 · 보기 모드로 학생에게, 갤러리의 예제 22개. 가입 · 설치 없이 무료라는 것을 앞세움
+2. 사용법에 "수업에서 쓰기" 꼭지: PNG · PDF로 학습지, 공유 링크 · 보기 모드로 학생에게, 갤러리의 예제 22개. 가입 · 설치 없이 무료라는 것을 앞세움 → 안: [[#사용법 꼭지 안: 수업에서 쓰기 (Im Unterricht)]]
 3. 그 꼭지를 들고 한국 채널(연구회 · 페이스북 그룹 · 학회)로
-4. 독일어권: 독일어 화면 · 그림 글자 · 사용법 · 갤러리를 넣기로 함(2026-11-28, 베타 중에 바로) → [[01-requirements#^r-nfr|R-NFR-04]]. 들어간 뒤 독일어권 채널로
+4. 독일어권: 독일어 화면 · 그림 글자 · 사용법 · 갤러리가 들어감(2026-11-28) → [[01-requirements#^r-nfr|R-NFR-04]]. 채널마다 올리는 법과 순서는 아래 [[#독일어권: 채널마다 올리는 법]]
+
+### 독일어권: 채널마다 올리는 법
+
+2026-11-29에 Sonnet 에이전트 둘이 웹 검색과 각 곳의 안내 페이지를 읽어 적었습니다(가입 · 게시 · 연락은 하지 않음). "확인 못 함"은 페이지를 열지 못했거나 근거를 찾지 못한 것이라 올리기 전에 직접 봅니다.
+
+| 곳 | 계정 · 가입 | 홍보 글 | 말 · 알맞은 형식 | 메모 |
+| --- | --- | --- | --- | --- |
+| Mastodon [bildung.social](https://bildung.social/about) + `#FediLZ` | 가입은 관리자 승인제이고 가입 사유를 꼭 적어야 함(사용자 약 3,400명, 독일어. 2026-11-29 서버 API로 확인). 사유는 [[#초안 6: 독일어권 교사]]의 Mastodon 절. 승인까지 걸리는 시간은 확인 못 함. 다른 서버(mastodon.social 등)의 계정으로도 `#FediLZ`를 달 수 있음 | 서버 규칙 6개(민감 미디어 표시, 차별 · 폭력 · 괴롭힘 · 불법 · 허위 정보 금지)에 자기 홍보 금지는 없음 | 독일어, 500자. 새 사람은 `#neuhier`로 자기소개하고 프로필을 채운 뒤 다른 교사를 팔로우하며 대화함([안내](https://alwaysbeta.de/2024/12/15/online-vernetzung-fuer-lehrkraefte/)). 그림에는 대체 텍스트 | `#FediLZ`(Fediverse-Lehrerzimmer)는 교사가 도구 팁 · 자료를 나누는 해시태그([bpb](https://www.bpb.de/lernen/digitale-bildung/werkstatt/576352/das-fediverse-als-raum-politischer-bildung/)). 교사 계정 61개의 [스타터팩 "Bildung"](https://fedidevs.com/s/MTIw/)(만든 사람 @ralfa@bildung.social)에 정보 교사 계정이 여럿 있음. Struktogramm 편집기 struktog를 만든 @openpatch도 `#FediLZ #informatik`로 글을 씀 |
+| Bluesky `#twlz` | 가입 자유 | 규칙 없음 | 독일어, 300자 | `#twlz`는 Twitter 시절의 "Twitterlehrerzimmer". 독일 교사용 스타터팩 · 피드는 찾지 못했고, 교사가 얼마나 활발한지 확인 못 함. 앱에서 `twlz` · `Informatik`으로 먼저 찾아봄 |
+| 대학 정보교육과의 메일링 리스트: [FAU Erlangen](https://www.ddi.tf.fau.de/schule/mailingliste-fuer-informatiklehrkraefte) · [RWTH Aachen Lehrerforum](https://lists.rwth-aachen.de/mailman3/lists/lehrerforum.lists.rwth-aachen.de) · TUM(바이에른, [ILTB](https://www.edu.sot.tum.de/fileadmin/w00bed/ddi/ILTB24/DDI-TUM_ILTB.pdf)) | 구독은 열려 있음. 누가 글을 쓸 수 있는지는 확인 못 함(FAU 페이지는 봇 차단) | 대개 대학이 연수 · 자료 소식을 보내는 뉴스레터. 바깥 도구의 소개는 운영자에게 먼저 물음 | 독일어 메일, 존칭(Sie). 짧게 | 직접 올리지 않고 운영자에게 "한 줄 소개해 줄 수 있나"를 묻는 메일 → [[#초안 6: 독일어권 교사]] |
+| GI의 학교 정보교육 분과 [FA IBS](https://fa-ibs.gi.de/)와 [주별 모임](https://fa-ibs.gi.de/fachausschuss/landesfachgruppen) | 회원이 아니어도 [연락 양식](https://fa-ibs.gi.de/kontakt) · 각 모임의 대표 메일 | 받는지 확인 못 함. PDF 뉴스레터를 내는 모임이 있음(예: [작센 IBiSax](https://fg-ibisax.gi.de/fileadmin/FG/IBISATH/user_upload/News_25November.pdf)) | 독일어 메일, 존칭 | 바이에른 BIL(fg-bil.de, Abitur에 Struktogramm이 나옴) · 바덴뷔르템베르크 ILL-BW(ill-bw.de) · NRW IBN(fg-ibn.gi.de)부터. 뉴스레터에 한 줄을 부탁 |
+| [INFOS 2027](https://infos.gi.de/2027/)(GI의 "정보와 학교" 학회) | 투고는 ConfTool | 형식 가운데 "Tool-Demonstration"(수업용 도구 시연, 2 ~ 3쪽)이 따로 있음 | 독일어, LNI 템플릿, 익명 심사, CC BY-SA 4.0 | 2027-09-29 ~ 10-01 기센(Justus-Liebig-Universität). 제목 · 초록 등록 2027-03-05, 원고 2027-03-12, 결과 2027-05-21. **저자 한 명이 현장에 가야 함.** 2026-11-29 메인테이너가 뺌. 문의 Matthias Wendlandt(mw@ifig.de) → [공모](https://infos.gi.de/2027/beitragsaufruf.html) |
+| ZUM | [ZUM-Unterrichten 위키](https://unterrichten.zum.de/wiki/Kategorie:Informatik)는 가입하면 누구나 씀(CC BY-SA 4.0). 링크 디렉터리 [ZUM-Link](https://www.zum.de/link/)는 [연락](https://www.zum.de/portal/kontakt/)으로 제안 | 광고 규정은 확인 못 함. ZUM e.V.는 자원봉사 · 비영리 · 광고 없는 도구를 지향해 무료 · DSGVO와 맞음 | 독일어 | Struktogramm 도구 목록 페이지는 없음. [Algorithmus](https://unterrichten.zum.de/wiki/Algorithmus) 페이지는 편집이 보호됨. 우리가 위키에 도구 소개를 직접 쓰면 자기 홍보로 보일 수 있어, ZUM-Link 제안을 먼저 |
+| 대학의 수업 도구 목록 | — | — | — | 앞서 적은 [Duisburg-Essen DDI](https://www.uni-due.de/informatik/ddi/digitale-angebote)의 목록은 새 주소로 옮기며 비어 있음("Informationen folgen…"). RWTH의 [Tools for Computer Science Classes](https://schuelerlabor.informatik.rwth-aachen.de/en/node/232)는 내용을 읽지 못함. 사용 사례가 쌓인 뒤 제안 |
+| Discord [Limitless Learning Lounge](https://discord.com/servers/limitless-learning-lounge-1190809438064488498) | Discord 계정 | 확인 못 함 | 독일어 | 수학 · 정보 교사 약 2,000명. 활동량은 확인 못 함. 보조 |
+
+알아 둘 것:
+
+- 앱은 브라우저 언어가 독일어면 독일어 화면으로 열림(아니면 Datei › Einstellungen). 그래서 글의 링크는 `https://ariadnensd.com/` 하나로 되고, 사용법 · 갤러리는 `/manual/de/` · `/gallery/de/`.
+- 오스트리아 · 스위스의 교사 채널(스위스 SVIA 등), Landesbildungsserver · inf-schule.de · LOG IN은 이번에 확인하지 못함.
+
+### 독일어권 차례
+
+메인테이너가 Claude의 추천대로 고름: Mastodon 먼저, 글은 반말 ihr/du(메일 · 사용법은 존칭 Sie), INFOS 2027은 하지 않음(현장에 갈 수 없음)(2026-11-29).
+
+1. 지금: bildung.social 계정을 신청해 둔다(승인제). 프로필을 채우고 스타터팩 "Bildung"의 정보 교사 몇 명을 팔로우한다. 독일어 문구의 검증(본체가 agy에 맡김)이 끝나기를 기다린다.
+2. Mastodon `#FediLZ`에 피드백 요청 글. 같은 날 Bluesky `#twlz`에 짧은 글. 받은 지적을 고친다 → [[#초안 6: 독일어권 교사]]
+3. 고친 뒤 메일: FAU · RWTH · TUM 메일링 리스트의 운영자, GI 주별 모임(BIL · ILL-BW · IBN)에 "한 줄 소개"를 부탁. ZUM-Link에 제안.
+4. 쓰는 교사가 생긴 뒤 대학의 도구 목록 · Landesbildungsserver.
+
+### 경쟁 도구가 알려진 길
+
+- [Structorizer](https://structorizer.fisch.lu)(Java 데스크톱, GPL-3.0, SourceForge 2009 → GitHub): 다운로드 포털([heise](https://www.heise.de/download/product/structorizer-57868), [GIGA](https://www.giga.de/downloads/artikel/struktogramm-editor-passendes-tool/)), LaTeX 패키지 struktex의 문서, 책([Springer](https://rd.springer.com/chapter/10.1007/978-3-030-11434-3_8))으로 알려짐. 교육청 서버 · 교과서의 추천은 찾지 못함. 오래 있었던 것이 가장 큰 힘으로 보임.
+- [Stuktog](http://dditools.inf.tu-dresden.de/struktog/)(TU Dresden 정보교육과, 웹, 쿠키 · 추적 없음): 학과 뉴스([2023-05 v1.3.0](https://tu-dresden.de/ing/informatik/smt/ddi/die-professur/news/neues-release-des-stuktog-struktogrammeditors))로 알려짐. 우리와 내세우는 점(무료 · 웹 · 추적 없음)이 같아, 비교 질문에 답을 준비해 둔다.
+- [openpatch/struktog](https://github.com/openpatch/struktog)(MIT): 만든 사람이 Mastodon `#FediLZ`에 직접 알림.
+- 교훈: 다운로드 포털은 웹 앱에 맞지 않는다. 교사는 동료의 글(Fediverse)과 대학 정보교육과의 소식으로 도구를 만난다.
 
 ## 페이스북 그룹 후보
 
@@ -306,6 +342,79 @@ App: https://ariadnensd.com/
 Algorithm gallery: https://ariadnensd.com/gallery/
 
 #NassiShneiderman #NSDiagram #Structogram
+
+## 초안 6: 독일어권 교사
+
+(2026-11-29 Claude가 씀. 형식은 피드백 요청: "한국 개발자가 만들었고 독일어는 AI로 옮겼으니 틀린 곳을 알려 달라". 내세울 것은 설치 · 가입 없음, 데이터가 서버로 가지 않음(DSGVO), 무료, Claude 스킬. 독일어 문구는 올리기 전에 본체가 맡긴 독일어 검증을 한 번 더 거친다. 왼쪽이 올릴 글, 오른쪽이 한국어 대역)
+
+### Mastodon (bildung.social, `#FediLZ`)
+
+글 두 개를 스레드로 잇는다. 첫 글은 그림 없이 짧게, 둘째 글(첫 글에 답글)에 그림 한 장. 서버의 글자 제한은 500자(링크는 길이와 상관없이 23자로 셈)이고, 첫 글 454자 · 둘째 글 401자(문단 사이 빈 줄 포함, 2026-11-29 다시 셈). 자기소개는 성이 드러나는 직업 이름(Softwareentwickler · -in) 대신 동사로 씀(2026-11-29, 메인테이너가 고름).
+
+**가입 사유** (가입 양식의 사유 칸)
+
+| 적을 글 | 한국어 대역 |
+| --- | --- |
+| Ich entwickle Software in Korea und habe einen kostenlosen, quelloffenen Struktogramm-Editor für den Informatikunterricht gebaut. Ich möchte mich mit Informatiklehrkräften austauschen und Rückmeldungen dazu sammeln. | 저는 한국에서 소프트웨어를 만들고, 정보 수업에 쓸 무료 오픈 소스 Struktogramm 편집기를 만들었습니다. 정보 교사들과 이야기를 나누고 의견을 받고 싶습니다. |
+
+**첫 글** (454자)
+
+| 올릴 글 | 한국어 대역 |
+| --- | --- |
+| Hallo #FediLZ, ich bin #neuhier. Ich entwickle Software in Korea und habe AriadneNSD gebaut: einen kostenlosen Open-Source-Struktogramm-Editor für den Browser. Ohne Installation und Anmeldung – die Diagramme bleiben lokal und werden nicht hochgeladen. | 안녕하세요 #FediLZ, 처음 왔습니다(#neuhier). 저는 한국에서 소프트웨어를 만들고, AriadneNSD를 만들었습니다. 브라우저에서 쓰는 무료 오픈 소스 Struktogramm 편집기입니다. 설치도 가입도 없고, 다이어그램은 로컬에 남아 업로드되지 않습니다. |
+| https://ariadnensd.com/ | |
+| Die deutschen Texte hat eine KI übersetzt. Was klingt falsch oder ungewohnt? Und könntet ihr so etwas im Unterricht gebrauchen? | 독일어 문구는 AI가 옮겼습니다. 틀리거나 어색한 곳이 있나요? 그리고 수업에 쓸모가 있을까요? |
+| #Informatik #Struktogramm #InformatikUnterricht | |
+
+**둘째 글** (답글, 그림 한 장)
+
+| 올릴 글 | 한국어 대역 |
+| --- | --- |
+| Was schon geht: Blöcke per Tastatur oder Maus einfügen und umschließen · Export als PNG, SVG oder PDF (auch für den Schwarzweißdruck) · Freigabelinks mit reinem Ansichtsmodus. | 지금 되는 것: 키보드나 마우스로 블록을 넣고 감싸기, PNG · SVG · PDF로 내보내기(흑백 인쇄용도), 보기 전용 모드의 공유 링크. |
+| Beispiele vom euklidischen Algorithmus bis Dijkstra: https://ariadnensd.com/gallery/de/ | 유클리드 호제법부터 다익스트라까지의 예제 |
+| Optional erzeugt ein Claude-Skill aus Code ein Struktogramm. | 선택 기능으로, Claude 스킬이 코드를 Struktogramm으로 그려 줍니다. |
+| Anleitung: https://ariadnensd.com/manual/de/ · Quelltext (Apache-2.0): https://github.com/reddiana/AriadneNSD | 사용법 · 소스 코드 |
+
+**그림:** 갤러리의 "Euklidischer Algorithmus"를 PNG로(독일어 그림 글자). **대체 텍스트:** `Struktogramm des euklidischen Algorithmus (ggT), gezeichnet mit AriadneNSD` (AriadneNSD로 그린 유클리드 호제법(최대공약수)의 Struktogramm). 그림을 고르면 그 그림대로 고친다.
+
+### Bluesky (`#twlz`)
+
+(300자 안, 253자(`ariadnensd.com` 줄 포함). Mastodon 첫 글을 줄임)
+
+| 올릴 글 | 한국어 대역 |
+| --- | --- |
+| Ich habe einen kostenlosen Open-Source-Struktogramm-Editor für den Browser gebaut: ohne Installation, ohne Anmeldung, Diagramme bleiben lokal. Die deutschen Texte hat eine KI übersetzt – was klingt falsch oder ungewohnt? #twlz #Informatik | 브라우저에서 쓰는 무료 오픈 소스 Struktogramm 편집기를 만들었습니다. 설치 · 가입이 없고 다이어그램은 로컬에 남습니다. 독일어 문구는 AI가 옮겼습니다. 틀리거나 어색한 곳이 있나요? |
+| ariadnensd.com | |
+
+### 메일: 메일링 리스트 운영자 · GI 주별 모임 · ZUM
+
+(존칭 Sie. 받는 곳에 따라 마지막 문단의 "in Ihrer Liste"를 "in Ihrem Newsletter"(3격) · "auf Ihrer ZUM-Seite"로 바꿈. 받는 곳은 [[#독일어권: 채널마다 올리는 법]]의 표)
+
+**제목:** Kostenloser Open-Source-Struktogramm-Editor für den Unterricht – Bitte um Rückmeldung (수업용 무료 오픈 소스 Struktogramm 편집기, 의견을 청합니다)
+
+| 보낼 글 | 한국어 대역 |
+| --- | --- |
+| Sehr geehrte Damen und Herren, | 안녕하십니까. |
+| ich arbeite in Korea in der Softwareentwicklung und habe AriadneNSD entwickelt, einen kostenlosen Open-Source-Struktogramm-Editor (angelehnt an DIN 66261), der vollständig im Browser läuft: https://ariadnensd.com/ | 저는 한국에서 소프트웨어 개발 일을 하고, 브라우저에서만 도는 무료 오픈 소스 Struktogramm 편집기(DIN 66261을 참고) AriadneNSD를 만들었습니다. |
+| – keine Installation und keine Anmeldung<br>– die Diagramme bleiben auf dem eigenen Rechner (kein Upload)<br>– Export als PNG und PDF für Arbeitsblätter, Freigabelinks für Schülerinnen und Schüler<br>– Open Source (Apache-2.0) | – 설치 · 가입 없음<br>– 다이어그램은 자기 컴퓨터에 남음(업로드 없음)<br>– 학습지용 PNG · PDF 내보내기, 학생에게 보낼 공유 링크<br>– 오픈 소스(Apache-2.0) |
+| Wäre ein kurzer Hinweis in Ihrer Liste möglich, verbunden mit der Bitte um Rückmeldung? Die deutschen Texte wurden mit einer KI übersetzt; für Hinweise auf Fehler wäre ich besonders dankbar. | 귀 리스트에 의견 요청을 곁들인 짧은 소개를 실어 주실 수 있을까요? 독일어 문구는 AI로 옮겼기 때문에, 틀린 곳을 알려 주시면 특히 감사하겠습니다. |
+| Mit freundlichen Grüßen<br>(이름) | 감사합니다. (이름) |
+
+## 사용법 꼭지 안: 수업에서 쓰기 (Im Unterricht)
+
+(2026-11-29 Claude가 씀. 지금 기능으로 되는 것만 넣었다(확인한 곳: 사용법 독일어판 `src/apps/manual/pages/ref-de.html`의 "Dateien" · "Design, hoher Kontrast", 예제 `src/packages/editor/src/examples/examples.ts`, 갤러리 `src/packages/editor/src/gallery/gallery.ts`). 2026-11-29 메인테이너가 승인함. 새 세션이 사용법 세 언어(영어 · 한국어 · 독일어)에 같은 꼭지로 넣는다. 자리는 Referenz의 "Claude-Skill" 뒤 · "Befehlspalette" 앞을 추천. 메뉴 이름은 넣을 때 화면 문구(`messages.de.ts`)와 맞춤)
+
+| 사용법에 넣을 글 | 한국어 대역 |
+| --- | --- |
+| **Im Unterricht** | **수업에서 쓰기** |
+| AriadneNSD ist kostenlos und läuft ohne Installation und ohne Anmeldung im Browser, also auch auf Schulrechnern, auf denen Sie nichts installieren dürfen. Diagramme werden nicht hochgeladen – sie bleiben in Dateien auf dem Computer oder in diesem Browser. Ist der Browser auf Deutsch eingestellt, erscheint die App auf Deutsch; sonst stellen Sie die Sprache unter Datei › Einstellungen… › Sprache der Oberfläche um. | AriadneNSD는 무료이고 설치 · 가입 없이 브라우저에서 돕니다. 그래서 프로그램을 설치할 수 없는 학교 컴퓨터에서도 씁니다. 다이어그램은 업로드되지 않고 컴퓨터의 파일이나 이 브라우저에 남습니다. 브라우저가 독일어면 앱도 독일어로 열리고, 아니면 파일 › 환경 설정… › 화면 언어에서 바꿉니다. |
+| **Arbeitsblätter:** Mit Datei › Exportieren ▸ PNG erhalten Sie ein Bild für Textverarbeitungen und Präsentationen; PDF teilt große Diagramme auf A4-Seiten auf. Für Kopien in Schwarzweiß wählen Sie Diagramm › Dokumenteinstellungen › Design › Schwarzweißdruck. Für eine Lückenaufgabe schreiben Sie in die Blöcke, die die Klasse ausfüllen soll, nur „……“. | **학습지:** 파일 › 내보내기 ▸ PNG로 워드 · 발표 자료에 넣을 그림을 얻고, PDF는 큰 다이어그램을 A4 쪽으로 나눕니다. 흑백 복사용은 다이어그램 › 문서 설정 › 테마 › 흑백 인쇄. 빈칸 채우기 문제는 학생이 채울 블록에 "……"만 적습니다. |
+| **An die Klasse weitergeben:** Wählen Sie Datei › Freigabelink kopieren und stellen Sie den Link in die Lernplattform oder den Klassenchat. Wer ihn öffnet, sieht das Diagramm im Ansichtsmodus; „Bearbeiten“ macht daraus ein eigenes Dokument, Ihr Original bleibt unverändert. Das Diagramm steckt im Link selbst, kein Diagramm wird hochgeladen. | **학생에게 보내기:** 파일 › 공유 링크 복사 뒤 링크를 학습 플랫폼이나 반 채팅방에 올립니다. 연 사람은 보기 모드로 보고, "편집"을 누르면 자기 문서가 되어 원본은 바뀌지 않습니다. 다이어그램이 링크 안에 있어 다이어그램은 업로드되지 않습니다. |
+| **Abgaben:** Schülerinnen und Schüler speichern ihr Diagramm als `.ns.svg` und geben die Datei ab. Sie ist ein Bild, das jeder Browser anzeigt; in AriadneNSD geöffnet, lässt sie sich weiterbearbeiten. Alternativ genügt die Abgabe per Freigabelink. | **과제 받기:** 학생은 다이어그램을 `.ns.svg`로 저장해 그 파일을 냅니다. 어느 브라우저에서나 그림으로 보이고, AriadneNSD로 열면 다시 편집됩니다. 대신 공유 링크로 내도 충분합니다. |
+| **Beispiele:** Über „Beispiele“ in der Symbolleiste stehen zehn Vorlagen bereit, darunter Mergesort, Binäre Suche, Quicksort, Kürzester Weg nach Dijkstra und Getränkeautomat. In der Algorithmengalerie finden Sie unter anderem den euklidischen Algorithmus, Türme von Hanoi, Heapsort, Breiten- und Tiefensuche und Conways Spiel des Lebens. Alle Beispiele öffnen sich als neues Dokument, das Sie für Ihren Unterricht anpassen können. | **예제:** 툴바의 "예제"에 열 개의 틀(병합 정렬, 이진 탐색, 퀵소트, 다익스트라 최단 경로, 자판기 등). 알고리즘 갤러리에는 유클리드 호제법, 하노이의 탑, 힙 정렬, 너비 · 깊이 우선 탐색, 콘웨이의 생명 게임 등. 모든 예제는 새 문서로 열려 수업에 맞게 고칠 수 있습니다. |
+| **Aus Code ein Struktogramm:** Eine KI wie ChatGPT, Gemini oder Claude zeichnet ein Struktogramm aus Ihrem Code (→ Von einer KI zeichnen lassen); das Ergebnis öffnen und korrigieren Sie hier, etwa für eine Musterlösung. Unter Diagramm › Dokumenteinstellungen › Sprache des Blocktexts sorgt die Auswahl von z. B. Python oder Java für farbige Syntaxhervorhebung. | **코드에서 Struktogramm으로:** ChatGPT · Gemini · Claude 같은 AI가 코드로 Struktogramm을 그립니다(→ AI에게 그려 달라고 하기). 결과를 여기서 열어 고쳐 모범 답안으로 씁니다. 다이어그램 › 문서 설정 › 블록 텍스트의 언어에서 Python · Java를 고르면 블록이 코드처럼 색칠됩니다. |
+| AriadneNSD hat Version 1.0 noch nicht erreicht. Bewahren Sie Arbeitsblätter daher zusätzlich als PNG oder PDF auf. | AriadneNSD는 아직 1.0 전입니다. 학습지는 PNG · PDF로도 따로 보관하세요. |
+
 ## 올리기 전에 확인할 것
 
 - [ ] 갤러리가 사이트에 있고, 22개 모두 "편집기에서 열기"가 열림
