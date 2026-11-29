@@ -44,8 +44,10 @@ tags:
 
 - `python .claude/hooks/doc-check.py --all` 통과. Mermaid 안에 `%%` 없음, 줄 끝 LF.
 - 사이트 빌드(`SKIP_APP=1 bash site/build.sh`) 통과. Quartz는 Mermaid를 브라우저에서 그리므로, 그림이 그려지는지는 로컬 서버에서 본다.
+- 본체가 띄운 로컬 서버(8080)에서 내장 브라우저로 쟀다. 처음에는 ADR-0056 그림 3이 깨졌다(빈 메시지 `S-->>-CMD: `의 끝 공백이 파일을 쓸 때 지워져 문법 오류). 메시지를 넣어 고쳤다. 폭은 ADR-0054의 트리(989px)와 sequence diagram 둘(1088 · 983px)이 넓어, 트리의 노드를 줄이고 sequence diagram에는 블록 머리의 `config`(`sequence.width: 100` · `actorMargin: 25`, 트리는 `flowchart.nodeSpacing: 20`)를 넣고 메시지를 줄였다. 지금 그림 21개 모두 오류 없이 그려지고 가장 넓은 것이 744px로, 데스크톱 본문 칸(750px) 안에 든다.
+- 배운 것: sequence diagram의 참여자 상자는 기본 폭이 150px이라 넷만 되어도 750px을 넘는다. 빈 응답 메시지(`-->>-X: `)는 끝 공백이 지워지면 깨지므로 늘 글을 넣는다.
 
 ## 다음 할 일
 
-- 로컬 서버에서 그림 스물한 개가 그려지는지, 폭이 넓지 않은지 확인하고 틀린 문법이 있으면 고친다.
+- 메인테이너의 확인과 merge 답.
 - 승인 ADR의 설명 그림 예외를 규칙에 적을지(메인테이너께 다시 여쭐 것).

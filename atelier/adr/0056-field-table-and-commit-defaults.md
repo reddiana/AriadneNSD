@@ -193,14 +193,14 @@ flowchart TB
 flowchart TD
   START(["commit(result, after)"])
   SEL{"after.selection"}
-  T["touched를 선택"]
-  K["지금 선택 유지<br/>없어졌으면 touched"]
-  G["주어진 선택<br/>afterDelete 등"]
+  T["touched 선택"]
+  K["선택 유지<br/>없으면 touched"]
+  G["주어진 선택"]
   ED{"after.edit"}
-  CR["createdField로 엶<br/>fieldRules의 커서"]
-  OP["주어진 필드를 엶"]
+  CR["createdField<br/>fieldRules의 커서"]
+  OP["주어진 필드"]
   NO["열지 않음"]
-  STEP(["실행 취소 한 단계로 적용"])
+  STEP(["한 단계로 적용"])
   START --> SEL
   SEL -- 생략 --> T
   SEL -- keep --> K
@@ -220,30 +220,37 @@ flowchart TD
   class K,G,CR,OP plain
 ```
 
-범례: 초록 상자는 `after`를 생략했을 때의 기본 규칙(C3의 첫 문장), 흰 상자는 명령이 규칙과 다르다고 전달했을 때다. 자주 쓰는 둘은 상수다: `keep`은 `{ selection: 'keep' }`, `created`는 `{ edit: 'created' }`이다. 여는 필드와 커서 위치는 필드의 표(`session/fields`의 `fieldRules`) 한 곳에서 나온다.
+범례: 초록 상자는 `after`를 생략했을 때의 기본 규칙(C3의 첫 문장), 흰 상자는 명령이 규칙과 다르다고 전달했을 때다(주어진 선택의 예: 삭제 뒤의 `afterDelete`). 자주 쓰는 둘은 상수다: `keep`은 `{ selection: 'keep' }`, `created`는 `{ edit: 'created' }`이다. 여는 필드와 커서 위치는 필드의 표(`session/fields`의 `fieldRules`) 한 곳에서 나온다.
 
 그림 3. 명령이 연 인라인 에디터의 입력을 그 명령의 실행 취소 단계에 합치는 흐름(C4). 예: 새 If 블록을 삽입하고 바로 조건을 입력.
 
 ```mermaid
+---
+config:
+  sequence:
+    width: 100
+    actorMargin: 25
+    noteMargin: 8
+---
 sequenceDiagram
   participant U as 사용자
   participant CMD as 명령
   participant S as 세션
   participant TE as 인라인 에디터
   U->>+CMD: If 블록 삽입
-  CMD->>+S: commit(result, created)
-  S->>S: 단계 ① 을 쌓음
-  S->>+TE: 조건 필드를 엶 (joins = ①)
-  S-->>-CMD:
-  CMD-->>-U: 새 블록 선택, 필드 열림
-  U->>TE: 조건 입력, 확정
-  TE->>+S: commit(writeField의 결과)
+  CMD->>+S: commit(…, created)
+  S->>S: 단계 ① 쌓음
+  S->>+TE: 엶, joins=①
+  S-->>-CMD: 완료
+  CMD-->>-U: 선택 · 필드 열림
+  U->>TE: 조건 입력
+  TE->>+S: commit(writeField)
   alt 맨 위가 ①
     S->>S: ① 에 합침
-  else 사이에 다른 단계 (D2)
+  else 다른 단계가 위에 (D2)
     S->>S: 새 단계
   end
-  S-->>-TE:
+  S-->>-TE: 완료
   TE-->>-U: 에디터 닫힘
 ```
 
