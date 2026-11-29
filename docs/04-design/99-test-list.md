@@ -17,15 +17,15 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 42 | 414 | - | 466 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 414 | - | 467 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 230 | - | 266 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 68 | - | 137 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 46 | 69 | - | 138 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 171 | - | 173 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 37 | - | 37 |
-| 합계 | 87 | 288 | 1198 | 5 | 1578 |
+| 합계 | 87 | 289 | 1199 | 5 | 1580 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 33개, 테스트 466개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 33개, 테스트 467개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -110,7 +110,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ### [통합] `packages/editor/src/session/engine.test.ts`
 
-텍스트의 삽입과 편집(AT-03) · 명령 뒤의 선택(03-editor 2.3) · 클립보드(AT-12) · 분기(R-EDIT-11, UX MD3) · 키와 모드(03-keymap) · 보기 전용(03-editor 6.4) · 비주얼 모드(03-keymap "Visual") · 세션 자체(03-editor 3.4, 코딩 가이드 5). Vitest · 테스트 42개. 파일 전체가 확인하는 것: [[01-requirements#^at|AT-03]], [[01-requirements#^at|AT-12]], [[01-requirements#^r-edit|R-EDIT-11]], [[ux-decisions|UX MD3]].
+텍스트의 삽입과 편집(AT-03) · 명령 뒤의 선택(03-editor 2.3) · 클립보드(AT-12) · 분기(R-EDIT-11, UX MD3) · 키와 모드(03-keymap) · 보기 전용(03-editor 6.4) · 비주얼 모드(03-keymap "Visual") · 세션 자체(03-editor 3.4, 코딩 가이드 5). Vitest · 테스트 43개. 파일 전체가 확인하는 것: [[01-requirements#^at|AT-03]], [[01-requirements#^at|AT-12]], [[01-requirements#^r-edit|R-EDIT-11]], [[ux-decisions|UX MD3]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -145,6 +145,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 | T-0052 | 03-editor 6.4: 편집 명령은 거절하고, 이동과 복사는 그대로 된다 | - |
 | T-0521 | 붙여넣기 바로 뒤의 저장은 붙여넣기를 기다린다 | - |
 | T-0053 | 03-editor 5: 등록부는 명령마다 키와 제목을 준다 | - |
+| T-2300 | every shown command of the registry has a title in the catalog | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-0542 | `v`를 다시 누르면 비주얼 모드를 떠나고, 범위는 끝난 위치로 줄어든다 | - |
 | T-0543 | `Esc`는 비주얼 모드도 같은 방법으로 떠나되, 선택은 풀지 않는다 | - |
 | T-0544 | 비주얼 모드에서 명령 키는 범위에 실행되고 비주얼 모드를 끝낸다 | - |
@@ -1286,7 +1287,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[05-screen-layout]], [[06-web]]. 파일 20개, 테스트 137개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[05-screen-layout]], [[06-web]]. 파일 20개, 테스트 138개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1525,13 +1526,14 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 
 ### [단위] `packages/editor/src/i18n/messages.test.ts`
 
-편집기의 메시지 카탈로그(코딩 가이드 8). Vitest · 테스트 3개. 파일 전체가 확인하는 것: [[03-quality-attribute-scenarios#1. 목록|QA-13]].
+편집기의 메시지 카탈로그(코딩 가이드 8). Vitest · 테스트 4개. 파일 전체가 확인하는 것: [[03-quality-attribute-scenarios#1. 목록|QA-13]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0533 | 엔진 카탈로그는 모든 언어에 모든 키가 있고 자리표시가 같음 | [[03-quality-attribute-scenarios#1. 목록\|QA-13]], [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-0534 | UI 카탈로그는 모든 언어에 모든 키가 있고 자리표시가 같음 | [[03-quality-attribute-scenarios#1. 목록\|QA-13]], [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-0535 | 키 하나는 한 카탈로그에만 있다(UI는 제 카탈로그로 먼저 옮김) | [[03-quality-attribute-scenarios#1. 목록\|QA-13]] |
+| T-2301 | every creatable block kind has its command titles, drag label and toolbar name | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-editor-src-i18n-messages-test-ts
 

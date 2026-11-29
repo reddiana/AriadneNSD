@@ -113,12 +113,12 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'reason.notInBranch':
     'Zweige lassen sich nur innerhalb einer Verzweigung oder Fallauswahl verschieben. Blöcke verschieben Sie nach oben oder unten.',
   'reason.defaultBranchFixed': 'Der sonst-Zweig bleibt immer ganz rechts.',
-  'reason.lastArm':
+  'reason.tooFewBranches.case':
     'Das ist der einzige verbliebene Zweig. Um die Fallauswahl zu entfernen, löschen Sie sie oder heben Sie die Umschließung auf.',
-  'reason.lastParallelBranches':
+  'reason.tooFewBranches.parallel':
     'Es sind nur noch zwei Zweige übrig. Um die Parallelverarbeitung zu entfernen, löschen Sie sie oder heben Sie die Umschließung auf.',
-  'reason.endlessHasNoText': 'Eine Endlosschleife hat keinen Text.',
-  'reason.parallelBranchHasNoLabel':
+  'reason.noText.endless': 'Eine Endlosschleife hat keinen Text.',
+  'reason.branchHasNoLabel.parallel':
     'Ein Zweig der Parallelverarbeitung hat keine Beschriftung. Wählen Sie die Parallelverarbeitung, um ihren Text zu bearbeiten.',
   'reason.ifBranchesFixed':
     'Eine Verzweigung hat genau zwei Zweige. Um sie zu entfernen, löschen Sie sie oder heben Sie die Umschließung auf.',
@@ -207,9 +207,13 @@ export const german: Readonly<Record<MessageKey, string>> = {
     'Der sonst-Zweig bleibt immer ganz rechts, daher wurde der neue Zweig links davon eingefügt.',
   'notice.convertedIfToCase':
     'Die Verzweigung wurde in eine Fallauswahl umgewandelt und ein Zweig eingefügt. Rückgängig nimmt das zurück.',
-  'notice.unwrapped': 'Umschließung des {kind}-Blocks aufgehoben.',
-  'notice.unwrappedEndless': 'Umschließung der Endlosschleife aufgehoben.',
-  'notice.unwrappedParallel': 'Umschließung der Parallelverarbeitung aufgehoben.',
+  'notice.unwrapped.if': 'Umschließung des If-Blocks aufgehoben.',
+  'notice.unwrapped.case': 'Umschließung des Case-Blocks aufgehoben.',
+  'notice.unwrapped.while': 'Umschließung des While-Blocks aufgehoben.',
+  'notice.unwrapped.for': 'Umschließung des For-Blocks aufgehoben.',
+  'notice.unwrapped.doWhile': 'Umschließung des Do-While-Blocks aufgehoben.',
+  'notice.unwrapped.endless': 'Umschließung der Endlosschleife aufgehoben.',
+  'notice.unwrapped.parallel': 'Umschließung der Parallelverarbeitung aufgehoben.',
   'notice.saved': 'Gespeichert als {name}.',
   'notice.saveDenied': 'Speichern nicht möglich: Zugriff verweigert.',
   'notice.saveFailed':
@@ -238,16 +242,24 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'notice.unfoldedRegion': 'Faltbereich „{name}“ ausgeklappt.',
   'notice.foldedBranch': 'Zweig „{label}“ eingeklappt.',
   'notice.unfoldedBranch': 'Zweig „{label}“ ausgeklappt.',
-  'notice.foldedParallelBranch': 'Zweig des Parallelblocks eingeklappt.',
-  'notice.unfoldedParallelBranch': 'Zweig des Parallelblocks ausgeklappt.',
+  'notice.foldedUnlabeledBranch.parallel': 'Zweig des Parallelblocks eingeklappt.',
+  'notice.unfoldedUnlabeledBranch.parallel': 'Zweig des Parallelblocks ausgeklappt.',
   'notice.movedBranch': 'Zweig „{label}“ verschoben.',
-  'notice.movedParallelBranch': 'Zweig des Parallelblocks verschoben.',
-  'notice.foldedInside': 'Inneres des {kind}-Blocks eingeklappt.',
-  'notice.unfoldedInside': 'Inneres des {kind}-Blocks ausgeklappt.',
-  'notice.foldedEndless': 'Inneres der Endlosschleife eingeklappt.',
-  'notice.unfoldedEndless': 'Inneres der Endlosschleife ausgeklappt.',
-  'notice.foldedParallel': 'Inneres des Parallelblocks eingeklappt.',
-  'notice.unfoldedParallel': 'Inneres des Parallelblocks ausgeklappt.',
+  'notice.movedUnlabeledBranch.parallel': 'Zweig des Parallelblocks verschoben.',
+  'notice.foldedInside.if': 'Inneres des If-Blocks eingeklappt.',
+  'notice.foldedInside.case': 'Inneres des Case-Blocks eingeklappt.',
+  'notice.foldedInside.while': 'Inneres des While-Blocks eingeklappt.',
+  'notice.foldedInside.for': 'Inneres des For-Blocks eingeklappt.',
+  'notice.foldedInside.doWhile': 'Inneres des Do-While-Blocks eingeklappt.',
+  'notice.foldedInside.endless': 'Inneres der Endlosschleife eingeklappt.',
+  'notice.foldedInside.parallel': 'Inneres des Parallelblocks eingeklappt.',
+  'notice.unfoldedInside.if': 'Inneres des If-Blocks ausgeklappt.',
+  'notice.unfoldedInside.case': 'Inneres des Case-Blocks ausgeklappt.',
+  'notice.unfoldedInside.while': 'Inneres des While-Blocks ausgeklappt.',
+  'notice.unfoldedInside.for': 'Inneres des For-Blocks ausgeklappt.',
+  'notice.unfoldedInside.doWhile': 'Inneres des Do-While-Blocks ausgeklappt.',
+  'notice.unfoldedInside.endless': 'Inneres der Endlosschleife ausgeklappt.',
+  'notice.unfoldedInside.parallel': 'Inneres des Parallelblocks ausgeklappt.',
   'notice.foldMade':
     'Faltbereich erstellt. Geben Sie seinen Namen ein oder drücken Sie Enter für den Standardnamen.',
   'notice.siteFoldMade':
@@ -275,7 +287,7 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'selection.endless': 'Endlosschleife',
   'selection.exit': 'Aussprung',
   'selection.parallel': 'Parallelverarbeitung',
-  'selection.parallelBranch': 'Zweig {number} der Parallelverarbeitung',
+  'selection.unlabeledBranch.parallel': 'Zweig {number} der Parallelverarbeitung',
   'selection.call': 'Aufruf',
   'selection.blocks': '{count} Blöcke',
   'selection.branchLabel': 'Zweigbeschriftung „{label}“',

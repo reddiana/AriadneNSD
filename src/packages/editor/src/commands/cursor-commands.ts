@@ -10,10 +10,9 @@ import { extendBy } from '../state/selection';
 import { applies, blocksOf, rows, take } from './command-table';
 import { always, spec } from './spec';
 import type { Id } from '@ariadne-nsd/core';
-import { moveBranch, moveDiagram, moveTo } from '@ariadne-nsd/core';
+import { hasUnlabeledBranches, moveBranch, moveDiagram, moveTo } from '@ariadne-nsd/core';
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
-import { isUnlabeledBranch } from '../model/doc-index';
 import { moveStep } from '../model/tree-place';
 import type { CommandContext } from './command-helpers';
 import { branchOfSelection, fieldOfSelection } from './command-helpers';
@@ -24,10 +23,12 @@ export function cursorCommands(ctx: CommandContext) {
   // Move.
 
   /** What a move to the side says when the branch it moved is not what was selected (C1). */
-  const movedBranchNotice = (branch: Id): EditorMessage =>
-    isUnlabeledBranch(index(), branch)
-      ? 'notice.movedParallelBranch'
+  const movedBranchNotice = (branch: Id): EditorMessage => {
+    const holder = index().branches.get(branch)?.block;
+    return holder !== undefined && hasUnlabeledBranches(holder)
+      ? `notice.movedUnlabeledBranch.${holder.kind}`
       : message('notice.movedBranch', { label: session.labelText(branch) });
+  };
 
   const moveSpec = (direction: 'up' | 'down' | 'left' | 'right', order: number): CommandSpec => {
     // Up and down the selected blocks move; sideways it is the branch that moves, going up to

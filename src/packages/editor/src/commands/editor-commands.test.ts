@@ -506,7 +506,7 @@ describe('copy, cut and wrap on a branch label (M87 F7)', () => {
     for (const [branchId, reason] of [
       ['r1', 'reason.ifBranchesFixed'],
       ['o2', 'reason.defaultBranchFixed'],
-      ['a2', 'reason.lastArm'],
+      ['a2', 'reason.tooFewBranches.case'],
     ] as const) {
       const engine = testEngine(sample());
       const before = engine.content();
@@ -760,7 +760,7 @@ describe('unwrap on what is not a block (UX Q8)', () => {
     engine.keys('d', 's');
     expect(bodyOf(engine, 'd1').slice(0, 3)).toEqual(['p1', 'p2', 'p3']);
     expect(selected(engine)).toEqual(['p2', 'p3']);
-    expect(notice(engine)).toMatchObject({ key: 'notice.unwrapped' });
+    expect(notice(engine)).toBe('notice.unwrapped.if');
     expect(engine.session.state.undo).toHaveLength(1);
   });
 

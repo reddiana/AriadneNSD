@@ -3,13 +3,18 @@
 // The areas here (`menu.*`, `palette.*`, `hint.*` …) are the UI's only; the engine's catalog
 // (../i18n/messages.ts) has the others, so the keys of the two never clash.
 
-import type { CatalogEntry, Locale } from '@ariadne-nsd/core';
+import type { CatalogEntry, Locale, NewBlockKind } from '@ariadne-nsd/core';
 import { lazyCatalog } from '@ariadne-nsd/core';
 
 import type { UiMessageKey } from './messages.en';
 import { en } from './messages.en';
 
 export type { UiMessageKey } from './messages.en';
+
+/** The UI catalog keys naming each creatable block kind on the toolbar, derived from `NewBlockKind` (ADR-0055). */
+export type BlockNameMessageKey = `block.${NewBlockKind}`;
+type CheckedUiKeys<T extends UiMessageKey> = T;
+export type BlockKindUiMessageChecks = [CheckedUiKeys<BlockNameMessageKey>];
 
 const catalog = lazyCatalog<UiMessageKey>(en, {
   ko: () => import('./messages.ko').then((module) => module.ko),

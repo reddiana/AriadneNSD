@@ -61,7 +61,7 @@ describe('what the fold notice names (interaction rules C1, T4)', () => {
     const looped = testEngine(contentOf([whileBlock('w', [proc('w1'), proc('w2')])]));
     select(looped, 'w1');
     looped.run('view.fold.toggle');
-    expect(message(looped)).toEqual({ key: 'notice.foldedInside', params: { kind: 'While' } });
+    expect(message(looped)).toBe('notice.foldedInside.while');
 
     const regional = testEngine(
       withFolds(ifContent, [{ id: 'f1', first: 'b1', last: 'b2', name: 'setup' }]),

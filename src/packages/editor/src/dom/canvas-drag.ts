@@ -5,6 +5,7 @@ import type { Id, Locale } from '@ariadne-nsd/core';
 import { hasText } from '@ariadne-nsd/core';
 
 import { runDrop } from '../commands/drop-command';
+import type { DragWrapMessageKey } from '../i18n/messages';
 import { formatMessage } from '../i18n/messages';
 import type { DragSource, Drop } from '../input/drop';
 import { findDrop } from '../input/drop';
@@ -212,8 +213,8 @@ export class CanvasDrag {
       : null;
     canvas.classList.toggle('ans-cannot-drop', drag.drop === null);
     const wraps = drag.drop?.wraps ?? null;
-    const label =
-      wraps === null ? drag.label : formatMessage(this.host.locale(), `drag.wrap.${wraps}`);
+    const wrapKey: DragWrapMessageKey | null = wraps === null ? null : `drag.wrap.${wraps}`;
+    const label = wrapKey === null ? drag.label : formatMessage(this.host.locale(), wrapKey);
     dragLabel.textContent = label;
     dragLabel.style.display = label === '' ? 'none' : 'block';
     dragLabel.style.left = `${String(clientX + 14)}px`;

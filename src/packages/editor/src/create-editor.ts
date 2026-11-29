@@ -34,7 +34,7 @@ import type {
 import { CanvasView } from './dom/canvas-view';
 import { installStyles } from './dom/styles';
 import { createSystemClipboard } from './dom/system-clipboard';
-import type { EditorMessage, Message } from './i18n/messages';
+import type { BlockCommandTitleKey, EditorMessage, Message } from './i18n/messages';
 import { formatMessage } from './i18n/messages';
 import { keyBindings } from './input/keys';
 import { cachedFonts, serializeDocument, serializeImage, snapshotDocument } from './save/serialize';
@@ -548,9 +548,10 @@ export function createEditor(options: EditorOptions): EditorHandle {
       }
     },
     startBlockDrag: (kind: ToolbarBlockKind, event: PointerEvent) => {
+      const titleKey: BlockCommandTitleKey = `command.block.insert.${kind}`;
       view?.startNewBlockDrag(
         { kind: 'new', blockKind: kind },
-        formatMessage(locale(), `command.block.insert.${kind}`),
+        formatMessage(locale(), titleKey),
         event,
       );
     },

@@ -64,14 +64,6 @@ export type CommandDeps = {
 
 export { blockKinds, wrapKinds } from '../block-kind-ui';
 
-export const kindNames: Readonly<Record<string, string>> = {
-  if: 'If',
-  case: 'Case',
-  while: 'While',
-  for: 'For',
-  doWhile: 'Do-While',
-};
-
 /** Reads `{ block: Id }` from command arguments. */
 export function blockArg(args: unknown): Id | null {
   if (

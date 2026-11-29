@@ -2,8 +2,9 @@
 import { catalogProblems } from '@ariadne-nsd/core';
 import { describe, expect, it } from 'vitest';
 
-import { uiCatalogEntries } from '../ui/messages';
-import { catalogEntries } from './messages';
+import { blockKinds, wrapKinds } from '../block-kind-ui';
+import { isUiMessageKey, uiCatalogEntries } from '../ui/messages';
+import { catalogEntries, isMessageKey } from './messages';
 
 describe('the editor catalogs (coding guide 8)', () => {
   it('T-0533 · QA-13 · R-NFR-04: the engine catalog has every key in every language, same placeholders', () => {
@@ -17,5 +18,17 @@ describe('the editor catalogs (coding guide 8)', () => {
   it('T-0535 · QA-13: a key lives in one catalog only (the UI formats with its own catalog first)', () => {
     const engine = new Set(catalogEntries().map((entry) => entry.key));
     expect(uiCatalogEntries().filter((entry) => engine.has(entry.key))).toEqual([]);
+  });
+
+  it('T-2301 · QA-12: every creatable block kind has its command titles, drag label and toolbar name', () => {
+    for (const kind of blockKinds) {
+      expect(isMessageKey(`command.block.insert.${kind}`), kind).toBe(true);
+      expect(isMessageKey(`command.block.insertBefore.${kind}`), kind).toBe(true);
+      expect(isUiMessageKey(`block.${kind}`), kind).toBe(true);
+    }
+    for (const kind of wrapKinds) {
+      expect(isMessageKey(`command.block.wrap.${kind}`), kind).toBe(true);
+      expect(isMessageKey(`drag.wrap.${kind}`), kind).toBe(true);
+    }
   });
 });

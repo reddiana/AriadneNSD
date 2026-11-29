@@ -90,8 +90,8 @@ export class TextEditing {
         if (block.kind === 'call') {
           return { reason: 'reason.unsupported' };
         }
-        // A kind without a text cannot be edited (UX EL1).
-        return hasText(block) ? { text: block.text } : { reason: 'reason.endlessHasNoText' };
+        // A kind without a text says so in its own words (UX EL1).
+        return hasText(block) ? { text: block.text } : { reason: `reason.noText.${block.kind}` };
       }
       case 'branchLabel': {
         const place = index.branches.get(field.branch);
@@ -103,7 +103,7 @@ export class TextEditing {
         }
         if (hasUnlabeledBranches(place.block)) {
           // Such branches have no label; the text is edited on the block (M84 B1).
-          return { reason: 'reason.parallelBranchHasNoLabel' };
+          return { reason: `reason.branchHasNoLabel.${place.block.kind}` };
         }
         return { text: this.session.labelText(field.branch) };
       }

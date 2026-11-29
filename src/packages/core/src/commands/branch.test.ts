@@ -70,7 +70,7 @@ describe('Case branches', () => {
     const one = contentOf([
       caseBlock('b1', [arm('r1', '1', [proc('b2')])], branch('r2', [proc('b3')])),
     ]);
-    expectRefused(deleteBranch, one, { branch: 'r1' }, 'lastArm');
+    expectRefused(deleteBranch, one, { branch: 'r1' }, 'tooFewBranches.case');
     const ifContent = contentOf([
       ifBlock('b1', branch('r1', [proc('b2')]), branch('r2', [proc('b3')])),
     ]);

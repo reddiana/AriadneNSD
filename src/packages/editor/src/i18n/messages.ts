@@ -12,13 +12,29 @@
 // - Placeholders are `{name}`; the values come in `params`.
 // - The UI keeps its own strings (menus, dialogs) in `ui/messages.ts`. A key lives in one
 //   catalog only; the UI formats a key with its catalog first, then with `formatMessage`.
-import type { CatalogEntry, Locale } from '@ariadne-nsd/core';
+import type { CatalogEntry, Locale, NewBlockKind, WrapKind } from '@ariadne-nsd/core';
 import { lazyCatalog } from '@ariadne-nsd/core';
 
 import type { MessageKey } from './messages.en';
 import { english } from './messages.en';
 
 export type { MessageKey } from './messages.en';
+
+/** The command title keys of the block insert and wrap commands, derived from the kinds (ADR-0055). */
+export type BlockCommandTitleKey =
+  | `command.block.insert.${NewBlockKind}`
+  | `command.block.insertBefore.${NewBlockKind}`
+  | `command.block.wrap.${WrapKind}`;
+
+/** The drag label keys when dropping a control block to wrap, derived from `WrapKind` (ADR-0055). */
+export type DragWrapMessageKey = `drag.wrap.${WrapKind}`;
+
+type CheckedCatalogKeys<T extends MessageKey> = T;
+/** Compile-time check that every block kind's command titles and wrap drag label exist in the catalog. */
+export type BlockKindMessageChecks = [
+  CheckedCatalogKeys<BlockCommandTitleKey>,
+  CheckedCatalogKeys<DragWrapMessageKey>,
+];
 
 const catalogs = lazyCatalog<MessageKey>(english, {
   ko: () => import('./messages.ko').then((module) => module.korean),
