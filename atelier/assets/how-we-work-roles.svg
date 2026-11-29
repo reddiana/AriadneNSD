@@ -14,7 +14,7 @@
 </style>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6675"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#5d6675"/></marker></defs>
 <rect width="1120" height="720" fill="#ffffff"/>
-<rect x="170" y="414" width="755" height="284" rx="12" fill="#faf7fd" stroke="#8164b0" stroke-dasharray="7 5" stroke-width="1.4"/><text x="186" y="440" class="gt" fill="#8164b0">분신 — 주제마다 하나, 코드를 쓰면 worktree</text>
+<rect x="170" y="414" width="755" height="284" rx="12" fill="#faf7fd" stroke="#8164b0" stroke-dasharray="7 5" stroke-width="1.4"/><text x="186" y="440" class="gt" fill="#8164b0">분신 — 주제마다 하나, 코드를 쓰면 worktree, 모델은 일의 깊이로</text>
 <path d="M550,151 L550,250" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ahs)"/>
 <path d="M670,121.5 L850,121.5" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
 <path d="M700,278.0 L960.0,278.0 L960.0,151" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ahs)"/>
@@ -28,7 +28,7 @@
 <path d="M1025.0,515 L1025.0,610" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
 <g class="box" data-name="메인테이너"><rect class="frame" x="430" y="92" width="240" height="59" rx="7" fill="#fdf0e3" stroke="#c8813a" stroke-width="1.5"/><text x="444" y="118" class="nt" fill="#6b3d0f">메인테이너</text><text x="444" y="136" class="ns">결정 · 확인 · 작별 인사</text></g>
 <g class="box" data-name="agy (Gemini)"><rect class="frame" x="850" y="92" width="220" height="59" rx="7" fill="#f1f1f1" stroke="#8a8a8a" stroke-width="1.5"/><text x="864" y="118" class="nt" fill="#333333">agy (Gemini)</text><text x="864" y="136" class="ns">메인테이너가 띄움</text></g>
-<g class="box" data-name="본체"><rect class="frame" x="400" y="250" width="300" height="76" rx="7" fill="#e6eefa" stroke="#4a6fb0" stroke-width="1.5"/><text x="414" y="276" class="nt" fill="#1d3566">본체</text><text x="414" y="294" class="ns">분신 관리 · 보고 받기 · merge · push</text><text x="414" y="311" class="ns">status · outbox · 세션 목록</text></g>
+<g class="box" data-name="본체 (Sonnet)"><rect class="frame" x="400" y="250" width="300" height="76" rx="7" fill="#e6eefa" stroke="#4a6fb0" stroke-width="1.5"/><text x="414" y="276" class="nt" fill="#1d3566">본체 (Sonnet)</text><text x="414" y="294" class="ns">분신 관리 · 보고 받기 · merge · push</text><text x="414" y="311" class="ns">status · outbox · 세션 목록</text></g>
 <g class="box" data-name="에이전트 (Sonnet)"><rect class="frame" x="90" y="260" width="210" height="59" rx="7" fill="#e7f4eb" stroke="#4f9467" stroke-width="1.5"/><text x="104" y="286" class="nt" fill="#1d4d2c">에이전트 (Sonnet)</text><text x="104" y="304" class="ns">본체의 작은 일</text></g>
 <g class="box" data-name="분신 · 주제 A"><rect class="frame" x="210" y="456" width="300" height="76" rx="7" fill="#f1ebf9" stroke="#8164b0" stroke-width="1.5"/><text x="224" y="482" class="nt" fill="#3b2566">분신 · 주제 A</text><text x="224" y="500" class="ns">시안 · 구현 · 그 주제의 문서</text><text x="224" y="517" class="ns">커밋은 자기 브랜치에만</text></g>
 <g class="box" data-name="분신 · 주제 B"><rect class="frame" x="600" y="456" width="300" height="76" rx="7" fill="#f1ebf9" stroke="#8164b0" stroke-width="1.5"/><text x="614" y="482" class="nt" fill="#3b2566">분신 · 주제 B</text><text x="614" y="500" class="ns">시안 · 구현 · 그 주제의 문서</text><text x="614" y="517" class="ns">커밋은 자기 브랜치에만</text></g>
