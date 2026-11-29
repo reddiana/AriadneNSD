@@ -116,14 +116,14 @@ Obsidian에서는 되는데 사이트에서만 깨지면, 까닭은 대개 둘 �
 
 ## 펴내기 전에 Mermaid 그림 검사하기
 
-Obsidian의 Mermaid는 사이트(Quartz v4.5.2가 쓰는 Mermaid 11.4.0)보다 옛 판이라 너그럽습니다. 그래서 Obsidian에서 그려지는 그림도 사이트에서는 "Syntax error"가 날 수 있습니다. `site/check-mermaid.mjs`가 펴내는 폴더의 그림을 모두 같은 판으로 문법 검사합니다(2026-10-25).
+Obsidian의 Mermaid는 사이트(Quartz v4.5.2가 쓰는 Mermaid 11.4.0)보다 옛 판이라 너그럽습니다. 그래서 Obsidian에서 그려지는 그림도 사이트에서는 "Syntax error"가 날 수 있습니다. `site/check-mermaid.mjs`가 펴내는 폴더의 그림을 모두 같은 판으로 검사합니다(2026-10-25). 처음에는 문법 파싱만 했는데, 파싱은 통과하고 사이트에서 깨지는 그림(빈 본문의 class)이 있어 Chromium에서 사이트와 같은 `mermaid.run`으로 그려 보도록 바꿨습니다(2026-11-29).
 
 ```bash
-npm install mermaid@11.4.0 jsdom@25.0.1   # 아무 빈 폴더에서 한 번
+npm install mermaid@11.4.0   # 아무 빈 폴더에서 한 번 (Chromium은 src/의 Playwright를 씀)
 node site/check-mermaid.mjs <그 폴더> docs atelier til
 ```
 
-깨진 그림이 있으면 파일과 줄을 찍습니다. 문법만 보므로, 사이트로 옮기는 과정에서 생기는 문제(2026-10-22의 `<<interface>>`)는 잡지 못합니다.
+깨진 그림이 있으면 파일과 줄을 찍습니다. 문서의 원문을 그대로 그리므로, 사이트로 옮기는 과정에서 생기는 문제(2026-10-22의 `<<interface>>`)는 잡지 못합니다.
 
 ## 고쳤는데 사이트가 옛 모습일 때 (브라우저 캐시)
 
