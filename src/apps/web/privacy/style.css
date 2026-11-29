@@ -113,3 +113,8 @@ td {
 th {
   background: var(--soft);
 }
+/* The right to object stands apart from the other rights (Art. 21(4) GDPR). */
+.objection {
+  border-left: 3px solid var(--accent);
+  padding: 4px 0 4px 14px;
+}
