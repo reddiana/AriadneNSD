@@ -1,4 +1,4 @@
-// Before → after pictures of the editing commands (02-interaction-rules, "3. 편집 명령"), taken in
+// Before → after pictures of the editing commands (05-editing-commands), taken in
 // the real app and joined as step strips. Output: docs/02-ux-design/assets/interaction-edit-*.png
 //   pnpm --filter @ariadne-nsd/web exec playwright test -c playwright.doc-shots.config.ts interaction-edit
 import type { Page } from '@playwright/test';

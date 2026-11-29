@@ -85,7 +85,7 @@
         "src/packages/core/src/i18n/messages.ts"
       ],
       "then": [
-        "docs/02-ux-design/02-interaction-rules.md",
+        "docs/02-ux-design/{02-interaction-rules,03-block-rules,04-navigation-and-selection,05-editing-commands,06-folding,07-drag-and-drop}.md",
         "docs/04-design/03-editor.md",
         "docs/04-design/06-web.md",
         "src/apps/manual/pages/**"

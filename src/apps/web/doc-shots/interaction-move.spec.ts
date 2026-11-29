@@ -1,5 +1,5 @@
-// Pictures of moving the selection and of inserting from the keyboard (02-interaction-rules,
-// "2. 이동과 선택"), taken in the real app: the way the selection went, drawn over the diagram.
+// Pictures of moving the selection and of inserting from the keyboard (04-navigation-and-selection,
+// "이동과 선택"), taken in the real app: the way the selection went, drawn over the diagram.
 // Output: docs/02-ux-design/assets/interaction-move-*.png
 //   pnpm --filter @ariadne-nsd/web exec playwright test -c playwright.doc-shots.config.ts interaction-move
 import type { Page } from '@playwright/test';

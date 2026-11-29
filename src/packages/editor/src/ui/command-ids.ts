@@ -22,7 +22,7 @@ export function blockKindOfIcon(icon: string): ToolbarBlockKind | null {
 
 /**
  * The commands a block icon runs: click inserts after, Shift+click before, Ctrl+click wraps
- * (02-interaction-rules "블록 아이콘으로 삽입 · 감싸기", UX W2). A process or exit block cannot
+ * (05-editing-commands "블록 아이콘으로 삽입 · 감싸기", UX W2). A process or exit block cannot
  * wrap, so its Ctrl+click inserts.
  */
 export function blockIconCommand(

@@ -1,4 +1,4 @@
-// Pictures of drag and drop (02-interaction-rules, "7. 드래그 앤 드롭"), taken in the real app with
+// Pictures of drag and drop (07-drag-and-drop), taken in the real app with
 // the real mouse: the screen while the pointer is held down, and after it is let go. Output:
 // docs/02-ux-design/assets/interaction-drag-*.png
 //   pnpm --filter @ariadne-nsd/web exec playwright test -c playwright.doc-shots.config.ts interaction-drag

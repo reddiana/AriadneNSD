@@ -1,5 +1,5 @@
-// Pictures of the layout of several diagrams and of undo (02-interaction-rules, "5. 여러 다이어그램의
-// 배치" and "6. 실행 취소"), taken in the real app. Output: docs/02-ux-design/assets/
+// Pictures of the layout of several diagrams and of undo (05-editing-commands, "여러 다이어그램의
+// 배치" and "실행 취소"), taken in the real app. Output: docs/02-ux-design/assets/
 // interaction-diagrams-*.png and interaction-undo-*.png
 //   pnpm --filter @ariadne-nsd/web exec playwright test -c playwright.doc-shots.config.ts interaction-layout-undo
 import type { Page } from '@playwright/test';

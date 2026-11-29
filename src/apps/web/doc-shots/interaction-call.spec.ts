@@ -1,4 +1,4 @@
-// Before → after pictures of the call block (02-interaction-rules, "호출 블록"), taken in the real
+// Before → after pictures of the call block (03-block-rules, "호출 블록"), taken in the real
 // app and joined as step strips. Output: docs/02-ux-design/assets/interaction-call-*.png
 //   pnpm --filter @ariadne-nsd/web exec playwright test -c playwright.doc-shots.config.ts interaction-call
 import type { Locator, Page } from '@playwright/test';

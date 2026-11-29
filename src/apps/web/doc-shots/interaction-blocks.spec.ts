@@ -1,4 +1,4 @@
-// Before → after pictures of the Case block and If → Case (02-interaction-rules, "Case 블록"),
+// Before → after pictures of the Case block and If → Case (03-block-rules, "Case 블록"),
 // taken in the real app and joined as step strips. Output: docs/02-ux-design/assets/*.png
 //   pnpm --filter @ariadne-nsd/web exec playwright test -c playwright.doc-shots.config.ts interaction-blocks
 import type { Page } from '@playwright/test';

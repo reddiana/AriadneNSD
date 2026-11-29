@@ -1,4 +1,4 @@
-// Before → after pictures of folding and peeking (02-interaction-rules, "4. 접기와 펴기"), taken in
+// Before → after pictures of folding and peeking (06-folding), taken in
 // the real app and joined as step strips. Output: docs/02-ux-design/assets/interaction-fold-*.png
 //   pnpm --filter @ariadne-nsd/web exec playwright test -c playwright.doc-shots.config.ts interaction-fold
 import type { Page } from '@playwright/test';
