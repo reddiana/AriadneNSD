@@ -71,7 +71,7 @@ export const gallery: ReadonlyArray<GalleryEntry> = [
     {
       ko: '최대 힙을 만들고 하나씩 꺼낸다',
       en: 'Build a max-heap, then take the top out',
-      de: 'Max-Heap aufbauen, dann die Spitze entnehmen',
+      de: 'Max-Heap aufbauen, dann das oberste Element entnehmen',
     },
     heapSort,
   ),
@@ -232,7 +232,7 @@ export const gallery: ReadonlyArray<GalleryEntry> = [
     {
       ko: '자기를 두 번 부르는 세 줄',
       en: 'Three lines that call themselves twice',
-      de: 'Drei Zeilen, die sich zweimal selbst aufrufen',
+      de: 'Drei Zeilen, davon zwei rekursive Aufrufe',
     },
     hanoi,
   ),

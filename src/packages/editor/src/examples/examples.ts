@@ -147,7 +147,7 @@ export const examples: ReadonlyArray<ExampleInfo> = [
     {
       ko: '분기 넷 · 호출 둘 · 가장 넓음',
       en: 'Four branches · two calls · the widest',
-      de: 'Vier Zweige · zwei Aufrufe · das breiteste',
+      de: 'Vier Zweige · zwei Aufrufe · das breiteste Diagramm',
     },
     elevator,
   ),
@@ -157,7 +157,7 @@ export const examples: ReadonlyArray<ExampleInfo> = [
     {
       ko: 'Event 일곱 · Method 셋 · 가장 큼',
       en: 'Seven Events · three Methods · the largest',
-      de: 'Sieben Ereignisse · drei Methoden · das größte',
+      de: 'Sieben Ereignisse · drei Methoden · das größte Diagramm',
     },
     raft,
   ),
