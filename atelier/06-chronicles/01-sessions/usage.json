@@ -218,12 +218,12 @@
     },
     "2026-11-30": {
       "sessions": 3,
-      "minutes": 28,
-      "requests": 208,
-      "input": 460,
-      "cacheWrite": 652352,
-      "cacheRead": 45882238,
-      "output": 174400
+      "minutes": 66,
+      "requests": 447,
+      "input": 1034,
+      "cacheWrite": 1385540,
+      "cacheRead": 113493634,
+      "output": 340038
     }
   }
 }

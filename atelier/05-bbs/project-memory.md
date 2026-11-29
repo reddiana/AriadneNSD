@@ -106,11 +106,11 @@ updated: 2026-11-29
 | BUG-21 · BUG-22 삭제 뒤의 선택(접힌 접기 영역 곁, 다이어그램이 사라질 때) | 메인테이너 (2026-11-29), [[ux-decisions\|DS1]] | 사이트에 있음(0.6.7, 앱 화면에서 확인은 안 함) | `06e06dc` |
 | UX 설계의 그림 112장과 조작 규칙 문서 나누기(`03-block-rules` ~ `07-drag-and-drop`, 키 · 시각 · 화면 문서는 `08` ~ `10`) | 메인테이너 (2026-11-29, "merge 해주세요") | 사이트에 있음(주소가 바뀜) | `95517ff` |
 | `atelier/` 문서 배치 다시: 번호 붙은 폴더(`01-architecture-decision-record` ~ `06-chronicles`, 사이트는 `bbs` · `chronicles`), `status` → `project-memory`, 홍보 문서 공개 | 메인테이너 (2026-11-29, Obsidian에서 직접 옮김) → [[2026-11-29-25-atelier-layout]] | 사이트에 있음(옛 주소는 열리지 않음) | `fe11d7b` |
-| 사이트: 스키마 문서 클래스 다이어그램의 Syntax error(결함), `check-mermaid.mjs`가 Chromium에서 그려 검사, 문서 breadcrumb의 Home은 `/about/ko`로 | 메인테이너 (2026-11-29, 로컬 사이트에서 확인) → [[2026-11-29-27-model-schema-mermaid]] | main에 merge, push 전 | `a92fae1` `54915de` `fd93230` |
-| 독일어 알림의 블록 이름을 툴바와 같게(Verzweigung · Fallauswahl · -Schleife) | 메인테이너 (2026-11-29) | main에 있음, push 전 | `bbf15e3` |
-| 독일어 오역 · 용어 고침(agy 검토 12건), 그림 머리글 라벨 · 기본 이름이 문서 언어를 따름(Ereignis · Methode) | 메인테이너 (2026-11-29), [[ux-decisions\|DL3]] → [[2026-11-29-30-de-wording-fix]] | main에 merge, push 전(판 올리기 대상, 번역 6건 남음) | `da49dd1` |
-| 독일어권 교사 홍보: Mastodon 먼저, Fediverse는 ihr/du, INFOS 2027은 하지 않음, 초안 6, 사용법 꼭지 안 "수업에서 쓰기 (Im Unterricht)" 승인 | 메인테이너 (2026-11-29) → [[2026-11-29-29-de-teacher-promo]], [[promotion#교사]] | main에 merge, push 전 | `afa1171` `7f37b0e` `f3d2d12` `10748f7` |
-| 개인정보 처리방침 `/privacy/` 세 판(이름 · `report@`, 주소 없음, EU 대리인 없음, 통계는 동의 없이 · GPC/DNT면 안 셈), 사이트 글꼴 · Mermaid를 자기 서버에 | 메인테이너 (2026-11-30), [[ux-decisions\|PV1]] → [[2026-11-30-01-datenschutz-page]] | main에 merge, push 전(0.6.8). push 뒤 사이트에서 `/privacy/de/`와 문서 사이트의 글꼴 · Mermaid 확인 | `e8b16c5` |
+| 사이트: 스키마 문서 클래스 다이어그램의 Syntax error(결함), `check-mermaid.mjs`가 Chromium에서 그려 검사, 문서 breadcrumb의 Home은 `/about/ko`로 | 메인테이너 (2026-11-29, 로컬 사이트에서 확인) → [[2026-11-29-27-model-schema-mermaid]] | 사이트에 있음(0.7.0과 함께 push) | `a92fae1` `54915de` `fd93230` |
+| 독일어 알림의 블록 이름을 툴바와 같게(Verzweigung · Fallauswahl · -Schleife) | 메인테이너 (2026-11-29) | 사이트에 있음(0.7.0) | `bbf15e3` |
+| 독일어 오역 · 용어 고침(agy 검토 12건), 그림 머리글 라벨 · 기본 이름이 문서 언어를 따름(Ereignis · Methode) | 메인테이너 (2026-11-29), [[ux-decisions\|DL3]] → [[2026-11-29-30-de-wording-fix]] | 사이트에 있음(0.7.0) | `da49dd1` |
+| 독일어권 교사 홍보: Mastodon 먼저, Fediverse는 ihr/du, INFOS 2027은 하지 않음, 초안 6, 사용법 꼭지 안 "수업에서 쓰기 (Im Unterricht)" 승인 | 메인테이너 (2026-11-29) → [[2026-11-29-29-de-teacher-promo]], [[promotion#교사]] | 사이트에 있음 | `afa1171` `7f37b0e` `f3d2d12` `10748f7` |
+| 개인정보 처리방침 `/privacy/` 세 판(이름 · `report@`, 주소 없음, EU 대리인 없음, 통계는 동의 없이 · GPC/DNT면 안 셈), 사이트 글꼴 · Mermaid를 자기 서버에 | 메인테이너 (2026-11-30), [[ux-decisions\|PV1]] → [[2026-11-30-01-datenschutz-page]] | 사이트에 있음([v0.7.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.7.0), `/privacy/de/` 200 확인). 메인테이너: 문서 사이트의 글꼴 · Mermaid를 눈으로 확인 | `e8b16c5` `7955687` |
 
 ## 긴 작업 대기열
 
