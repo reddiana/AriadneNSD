@@ -71,13 +71,10 @@ const patches = [
   },
   {
     file: "quartz/components/Head.tsx",
-    from: '        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
-',
+    from: '        <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />\n',
     to:
-      "        {/* AriadneNSD: the fonts are on this site (site/self-host-assets.mjs), not on Google */}
-" +
-      '        <link rel="stylesheet" href="/static/fonts/fonts.css" />
-',
+      "        {/* AriadneNSD: the fonts are on this site (site/self-host-assets.mjs), not on Google */}\n" +
+      '        <link rel="stylesheet" href="/static/fonts/fonts.css" />\n',
   },
   {
     file: "quartz/components/PageTitle.tsx",

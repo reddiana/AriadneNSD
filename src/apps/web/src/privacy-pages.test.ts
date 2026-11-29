@@ -1,23 +1,7 @@
 // The privacy policy (06-web 5.3): three static pages at /privacy/, /privacy/de/ and /privacy/ko/,
-// and the links to them from every part of the site.
+// and Help › Privacy Policy. The links from the other parts of the site: scripts/site-privacy.test.ts.
 import { describe, expect, it } from 'vitest';
 
-import galleryBuild from '../../gallery/build.mjs?raw';
-import galleryScript from '../../gallery/pages/gallery.js?raw';
-import galleryStyle from '../../gallery/pages/style.css?raw';
-import manualCopy from '../../manual/pages/copy.js?raw';
-import manualRefDe from '../../manual/pages/ref-de.html?raw';
-import manualRefEn from '../../manual/pages/ref-en.html?raw';
-import manualRefKo from '../../manual/pages/ref-ko.html?raw';
-import manualStyle from '../../manual/pages/style.css?raw';
-import appPage from '../index.html?raw';
-
-import manualDe from '../../manual/pages/de.html?raw';
-import manualEn from '../../manual/pages/en.html?raw';
-import manualKo from '../../manual/pages/ko.html?raw';
-import siteConfig from '../../../../site/quartz.config.ts?raw';
-import siteLayout from '../../../../site/quartz.layout.ts?raw';
-import sitePatch from '../../../../site/patch-quartz.mjs?raw';
 import privacyDe from '../privacy/de.html?raw';
 import privacyEn from '../privacy/en.html?raw';
 import privacyKo from '../privacy/ko.html?raw';
@@ -70,7 +54,7 @@ describe('privacy pages', () => {
 
   it('T-2463: the controller is the operator’s name and report@ariadnensd.com, no other address', () => {
     for (const page of pages) {
-      expect(page.html).toContain(`<dd>${page.name}</dd>`);
+      expect(page.html).toMatch(new RegExp(`(Name|이름): ${page.name}<br />`));
       expect([...new Set(page.html.match(/[\w.+-]+@[\w-]+\.[\w.]+/g))]).toEqual([
         'report@ariadnensd.com',
       ]);
@@ -106,63 +90,5 @@ describe('links to the privacy pages', () => {
       'privacy/ko/',
       'privacy/de/',
     ]);
-  });
-
-  it('T-2466: the user guide links the page in its own language', () => {
-    expect(manualEn).toContain('<a href="../privacy/">Privacy</a>');
-    expect(manualKo).toContain('<a href="../../privacy/ko/">개인정보 처리방침</a>');
-    expect(manualDe).toContain('<a href="../../privacy/de/">Datenschutz</a>');
-  });
-
-  it('T-2467: the documentation site links the page in its footer and loads it for real', () => {
-    expect(siteLayout).toContain('Privacy: "/privacy/"');
-    expect(siteLayout).toContain('"개인정보 처리방침": "/privacy/ko/"');
-    expect(siteLayout).toContain('Datenschutz: "/privacy/de/"');
-    // Quartz's page switching would replace only the body of a page it did not make.
-    expect(sitePatch).toContain('privacy\\\\/');
-  });
-
-  it('T-2468: the documentation site takes no font, style or script from another server', () => {
-    expect(siteConfig).toContain('fontOrigin: "local"');
-    expect(siteConfig).not.toContain('Plugin.Latex(');
-    expect(sitePatch).toContain('/static/fonts/fonts.css');
-    expect(sitePatch).toContain('/static/mermaid/mermaid.esm.min.mjs');
-  });
-});
-
-describe('what the privacy pages promise', () => {
-  it('T-2471: the app, the user guide and the gallery load nothing from another server but the analytics beacon', () => {
-    // A new outside service here must be told in the privacy pages first (sections 3, 4 and 7).
-    const sources = {
-      'web/index.html': appPage,
-      'manual/pages/en.html': manualEn,
-      'manual/pages/ko.html': manualKo,
-      'manual/pages/de.html': manualDe,
-      'manual/pages/ref-en.html': manualRefEn,
-      'manual/pages/ref-ko.html': manualRefKo,
-      'manual/pages/ref-de.html': manualRefDe,
-      'manual/pages/style.css': manualStyle,
-      'manual/pages/copy.js': manualCopy,
-      'gallery/build.mjs': galleryBuild,
-      'gallery/pages/gallery.js': galleryScript,
-      'gallery/pages/style.css': galleryStyle,
-    };
-    const loads = [
-      /<(?:script|img|iframe|video|audio|source)[^>]*\ssrc="(https?:[^"]+)"/g,
-      /<link[^>]*\shref="(https?:[^"]+)"/g,
-      /\.src\s*=\s*['"](https?:[^'"]+)['"]/g,
-      /url\(\s*['"]?(https?:[^'")]+)/g,
-      /@import\s+['"](https?:[^'"]+)/g,
-      /fetch\(\s*['"](https?:[^'"]+)/g,
-    ];
-    for (const [file, text] of Object.entries(sources)) {
-      const outside = loads.flatMap((pattern) =>
-        [...text.matchAll(pattern)].map((match) => match[1] ?? ''),
-      );
-      expect(
-        outside.filter((url) => url !== 'https://static.cloudflareinsights.com/beacon.min.js'),
-        file,
-      ).toEqual([]);
-    }
   });
 });
