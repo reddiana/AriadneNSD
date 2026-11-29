@@ -15,8 +15,8 @@ const explorer = () =>
     sortFn: (a, b) => {
       // 아뜰리에 바로 아래는 직접 정한 차례(파일과 폴더가 섞임이라 "폴더 먼저"보다 앞).
       // 새 폴더 · 문서를 atelier 맨 위에 더하면 여기에도 더한다. 차례의 원본은 atelier/README.md의 구성 표.
-      // 직렬화되어 브라우저에서 돌므로 배열은 함수 안에 둔다.
-      const atelier = ["how-we-work", "status", "backlog", "outbox", "inbox", "sketchbook", "sessions", "spikes", "records", "archive", "adr", "decisions"]
+      // 직렬화되어 브라우저에서 돌므로 배열은 함수 안에 둔다. 차례는 메인테이너가 정함(2026-11-29).
+      const atelier = ["how-we-work", "status", "records", "adr", "decisions", "backlog", "sketchbook", "spikes", "inbox", "outbox", "sessions", "archive"]
       if (a.slug.startsWith("atelier/") && b.slug.startsWith("atelier/")) {
         const ia = atelier.indexOf(a.slugSegment)
         const ib = atelier.indexOf(b.slugSegment)
