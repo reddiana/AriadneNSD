@@ -1,10 +1,10 @@
 ---
-title: "2026-11-29 스키마 문서의 클래스 다이어그램과 Mermaid 검사"
+title: "2026-11-29 스키마 문서의 클래스 다이어그램 · Mermaid 검사 · breadcrumb Home"
 tags:
   - session
 ---
 
-# 2026-11-29 스키마 문서의 클래스 다이어그램과 Mermaid 검사
+# 2026-11-29 스키마 문서의 클래스 다이어그램 · Mermaid 검사 · breadcrumb Home
 
 분신 세션(Opus 5.5)의 기록. 고치는 일은 본체에서 했고(커밋 `a92fae1` · `54915de`), 이 분신은 그것을 이어받아 검토했다.
 
@@ -19,6 +19,9 @@ tags:
 	- 콜아웃 안(`> ```mermaid`)의 그림은 이 스크립트가 보지 않지만, 지금 문서에는 하나도 없음.
 	- 사이트 빌드(`site/build.sh`)는 하지 않음: 고친 것은 그림의 원문 한 줄이고 사이트와 같은 길로 그려 확인했다. push 뒤 공개 페이지에서 `node site/tools/check-page-mermaid.cjs <페이지 주소>`로 보면 충분.
 
+5. 메인테이너: "문서 path의 Home을 클릭하면 사이트 홈으로 가지 않고 앱으로 갑니다." 사이트 맨 위(`/`)가 앱이라 Quartz breadcrumb의 Home이 앱으로 갔다. 왼쪽 위 사이트 이름과 같은 방식으로 `site/patch-quartz.mjs`에 패치를 더해 한국어 소개(`/about/ko`)로 가게 함(`fd93230`). 소개 페이지에는 breadcrumb이 없어 영어 소개는 따로 둘 것이 없다. 사이트 빌드로는 아직 확인하지 않음.
+
 ## 다음 할 일
 
+- 사이트 빌드(`SKIP_APP=1 bash site/build.sh`)로 패치가 붙는지와 문서 페이지의 Home 링크를 확인.
 - push 뒤 공개 사이트의 [[02-model-schema]] 페이지에서 그림이 그려지는지 확인(`check-page-mermaid.cjs`).
