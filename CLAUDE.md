@@ -40,7 +40,7 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 옛 이름은 `NSDrawing`(세션
 - 요구사항 ID는 불변. 새 것은 그 영역의 다음 번호. 철회하면 `01-requirements`에서 지우고 `atelier/records/requirement-changes.md`에 원문 · 날짜 · 까닭과 함께 옮긴다. 번호는 다시 쓰지 않고, 철회한 ID로 가는 링크는 변경 기록으로 돌린다.
 - 우선순위 `P0`~`P3`은 표의 "우선순위" 칸에 그냥 글자로. Obsidian 태그(`#P0`)로 달지 않는다. 글 속에서는 코드 표기(`` `P2`로 올림 ``).
 - 결정 기록(→ [[dr-0001-split-decision-records|DR-0001]]): 코드 구조 · 모델 · 파일 형식 · 기술 선택은 **ADR**(`atelier/adr/`), 그 밖(일하는 순서, 조작과 모습, 이름 · 로고 · 라이선스)은 **DR**(`atelier/decisions/`, 템플릿 `dr-0000-template.md`). 둘에 걸치면 구조를 정한 쪽이 중심이면 ADR. 아래 "ADR" 규칙은 DR에도 듣는다. 작은 조작 · 화면 결정은 파일을 따로 만들지 않고 `atelier/decisions/ux-decisions.md`에 한 항목. `docs/`의 규칙에는 날짜 대신 결정으로 가는 링크(→ [[dr-0012-decisions-in-atelier|DR-0012]]).
-- 제안됨 ADR은 자유롭게 고친다. 승인된 ADR은 본문을 고치지 않는다(가리키는 이름이 바뀌어 링크 주소만 고치는 것은 예외). 결정이 바뀌면 새 ADR을 쓰고 `supersedes`/`superseded-by`로 잇는다. ADR · DR을 더하면 목록(`atelier/adr/README.md`, `atelier/decisions/README.md`)도 갱신.
+- 제안됨 ADR은 자유롭게 고친다. 승인된 ADR은 본문을 고치지 않는다(가리키는 이름이 바뀌어 링크 주소만 고치는 것, 결정을 바꾸지 않는 설명 그림 · 범례를 더하는 것은 예외. 그림을 더하면 "이후 변경"에 한 줄). 결정이 바뀌면 새 ADR을 쓰고 `supersedes`/`superseded-by`로 잇는다. ADR · DR을 더하면 목록(`atelier/adr/README.md`, `atelier/decisions/README.md`)도 갱신.
 - 승인된 ADR과 관련된 것이 뒤에 바뀌면 그 ADR 제목 바로 아래의 `> [!NOTE] 이후 변경` 콜아웃에 날짜 · 한 줄 설명 · 링크를 더한다(본문은 그대로). 그 ADR만 읽고 "쓸 때는 이랬고 지금은 이래서 다르다"를 알 수 있게. 요구사항이나 다른 ADR을 바꿀 때마다 영향받는 승인 ADR을 찾아 단다.
 
 ## 함께 일하는 방식
