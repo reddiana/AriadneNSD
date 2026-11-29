@@ -3,12 +3,14 @@ import type { CommandSpec } from '../contracts';
 import { message } from '../i18n/messages';
 import { indexDoc } from '../model/doc-index';
 import { drawnDiagrams } from '../navigation/navigate';
+import type { Selection } from '../state/selection';
 import { diagramOf, selectBlock } from '../state/selection';
 import { always, commandTitle, spec } from './spec';
-import type { HeadKind, Id } from '@ariadne-nsd/core';
+import type { HeadKind, Id, Target } from '@ariadne-nsd/core';
 import { deleteDiagram, extractMethod, newDiagram, setHead } from '@ariadne-nsd/core';
-import type { CommandContext } from './command-helpers';
-import { isKeyArg, appliesIf, headAction, extractTarget, afterHead } from './command-helpers';
+import type { Found, CommandContext } from './command-helpers';
+import { isKeyArg, appliesIf, headAction, afterHead } from './command-helpers';
+import { blocksOf, rows, take } from './command-table';
 
 export function methodCommands(ctx: CommandContext) {
   const { deps, session, index, content } = ctx;
@@ -46,10 +48,23 @@ export function methodCommands(ctx: CommandContext) {
     });
   };
 
+  /**
+   * What "새 Method로 빼기" takes: selected blocks, a fold region, or the blocks of a branch whose
+   * label is selected (R-EDIT-19, UX BL4): its row of the table of commands.
+   */
+  const extractTarget = (selection: Selection | null): Found<Target> => {
+    const found = take(rows.extract, session.tree(), selection);
+    if ('reason' in found) {
+      return found;
+    }
+    const target = blocksOf(found.link);
+    return target === null ? { reason: 'reason.notFound' } : { value: target };
+  };
+
   // Extract into a new Method (R-EDIT-19): the name is typed at once, and closing the field goes
   // back to the call block left in place (UX XM2).
   const runExtract = (): void => {
-    const target = extractTarget(index(), session.state.selection);
+    const target = extractTarget(session.state.selection);
     if (!('value' in target)) {
       return;
     }
@@ -105,19 +120,19 @@ export function methodCommands(ctx: CommandContext) {
 
   const extractSpec = spec('diagram.extractMethod', {
     edits: true,
-    when: (state) => appliesIf(extractTarget(index(), state.selection)),
+    row: rows.extract,
+    when: (state) => appliesIf(extractTarget(state.selection)),
     run: async (state, args) => {
       const diagram = diagramOf(index(), state.selection);
       const isHeaderless =
         diagram !== null && (index().diagrams.get(diagram)?.head ?? null) === null;
-      if (isKeyArg(args) && isHeaderless && 'value' in extractTarget(index(), state.selection)) {
+      if (isKeyArg(args) && isHeaderless && 'value' in extractTarget(state.selection)) {
         await askExtractOrHead(diagram);
         return;
       }
       runExtract();
     },
     menu: { menu: 'diagram', group: 4, order: 2 },
-    context: ['blocks', 'fold', 'branchLabel'],
   });
 
   const removeHeadSpec = spec('diagram.removeHead', {

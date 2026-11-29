@@ -5,6 +5,8 @@ import { describe, expect, it } from 'vitest';
 
 import { clipFromJson, diagramFromJson } from '../clipboard/clip-format';
 import type { TestEngine } from '../engine-test-support';
+import { arm, caseBlock, contentOf, proc, testEngine } from '../engine-test-support';
+import type { SelectionKind } from '../state/selection';
 import {
   after,
   bodyOf,
@@ -324,7 +326,33 @@ const rows: Readonly<Record<string, Row>> = {
       holds(await after(block.fold, 'edit.move.down'), `z ${REGION}`);
       holds(await after(block.fold, 'edit.move.up'), `${REGION} call z`);
     }),
-    no(block.missing, 'edit.move.up', 'edit.move.down', 'edit.move.left', 'edit.move.right'),
+    cell('거절(좌우는 상위 분기)', async () => {
+      // `k` is in no branch, so nothing moves sideways either.
+      await refusesAll(
+        block.missing,
+        'edit.move.up',
+        'edit.move.down',
+        'edit.move.left',
+        'edit.move.right',
+      );
+      // A Case in a branch: that branch moves (UX TG7).
+      const engine = testEngine(
+        contentOf([
+          caseBlock(
+            'o',
+            [
+              arm('o1', '1', [caseBlock('in', [arm('i1', '1', [proc('q')])], null)]),
+              arm('o2', '2', [proc('p')]),
+            ],
+            null,
+          ),
+        ]),
+      );
+      engine.select({ kind: 'missingDefault', block: 'in' });
+      engine.run('edit.move.right');
+      const outer = engine.session.index().blocks.get('o')?.block;
+      expect(outer?.kind === 'case' ? outer.arms.map((a) => a.id) : []).toEqual(['o2', 'o1']);
+    }),
     no(block.peek, 'edit.move.up', 'edit.move.down', 'edit.move.left', 'edit.move.right'),
     no(block.none, 'edit.move.up', 'edit.move.down', 'edit.move.left', 'edit.move.right'),
   ],
@@ -508,4 +536,89 @@ describe('the command × target matrix', () => {
   });
 
   it.each(named)('T-1701: a cell of the matrix: $name', run);
+});
+
+// The context menu shows a command for a kind of selection when its cell is not "거절"
+// (interaction rules "컨텍스트 메뉴", UX TG6).
+
+/** The commands of each row of the matrix. */
+const commandsOf: Readonly<Record<string, ReadonlyArray<string>>> = {
+  '텍스트 편집': ['edit.text'],
+  '삽입(처리)': ['block.insert.process', 'block.insertBefore.process'],
+  '삽입(제어 블록)': [
+    'block.insert.if',
+    'block.insertBefore.if',
+    'block.insert.while',
+    'block.insertBefore.while',
+    'block.insert.call',
+    'block.insertBefore.call',
+  ],
+  붙여넣기: ['edit.paste', 'edit.pasteBefore'],
+  복사: ['edit.copy'],
+  잘라내기: ['edit.cut'],
+  삭제: ['edit.delete'],
+  이동: ['edit.move.up', 'edit.move.down', 'edit.move.left', 'edit.move.right'],
+  감싸기: ['block.wrap.if', 'block.wrap.while'],
+  풀기: ['block.unwrap'],
+  '접기 · 펴기': ['view.fold.toggle'],
+  '접기 영역 만들기': ['fold.make'],
+  '접기 영역 풀기': ['fold.remove'],
+  '새 Method로 빼기': ['diagram.extractMethod'],
+};
+
+/** The kind of selection of each column. With nothing selected no context menu opens. */
+const kindOf: Readonly<Record<string, SelectionKind>> = {
+  블록: 'blocks',
+  '분기 라벨': 'branchLabel',
+  헤더: 'head',
+  '접기 영역(이름 띠 · 접힌 칸)': 'fold',
+  '빈 default 칸': 'missingDefault',
+  '펴 보인 블록': 'peek',
+};
+
+const isSideways = (id: string): boolean => id === 'edit.move.left' || id === 'edit.move.right';
+const isAbove = (id: string): boolean => id.includes('Before');
+
+/** The commands of a row a cell says apply: all of them, unless the cell refuses some. */
+function shownFor(row: string, words: string): ReadonlyArray<string> {
+  const all = commandsOf[row] ?? [];
+  if (words.startsWith('거절(좌우는') || words.includes('(위 · 아래는 거절)')) {
+    return all.filter(isSideways);
+  }
+  if (words === '거절' || words.startsWith('거절(')) {
+    return [];
+  }
+  // Above a header nothing is inserted; a copied diagram is pasted there all the same.
+  if (words.includes('(위는 거절)') && !words.includes('다이어그램을 복사했으면')) {
+    return all.filter((id) => !isAbove(id));
+  }
+  return all;
+}
+
+const menuCases = Object.keys(commandsOf).flatMap((row) =>
+  Object.keys(kindOf).map((column) => ({ row, column, name: `${row} × ${column}` })),
+);
+
+describe('the context menu shows the commands of the matrix (UX TG6)', () => {
+  it('T-2110: every row of the matrix has its commands here', () => {
+    expect(Object.keys(commandsOf)).toEqual(matrix.rows.map((cells) => cells[0]));
+    expect([...Object.keys(kindOf), '선택 없음']).toEqual(matrix.header.slice(1));
+  });
+
+  it.each(menuCases)(
+    'T-2111 · UX TG6: the commands of a cell that is not refused are in the context menu: $name',
+    ({ row, column }) => {
+      const engine = rulesEngine();
+      const kind = kindOf[column];
+      const shown = shownFor(row, cellOf(matrix, row, column));
+      for (const id of commandsOf[row] ?? []) {
+        const spec = engine.registry.list().find((item) => item.id === id);
+        expect(spec, id).toBeDefined();
+        expect(
+          kind !== undefined && (spec?.context ?? []).includes(kind),
+          `${id} on ${column}`,
+        ).toBe(shown.includes(id));
+      }
+    },
+  );
 });

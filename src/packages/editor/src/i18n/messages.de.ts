@@ -240,6 +240,8 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'notice.unfoldedBranch': 'Zweig „{label}“ ausgeklappt.',
   'notice.foldedParallelBranch': 'Zweig des Parallelblocks eingeklappt.',
   'notice.unfoldedParallelBranch': 'Zweig des Parallelblocks ausgeklappt.',
+  'notice.movedBranch': 'Zweig „{label}“ verschoben.',
+  'notice.movedParallelBranch': 'Zweig des Parallelblocks verschoben.',
   'notice.foldedInside': 'Inneres des {kind}-Blocks eingeklappt.',
   'notice.unfoldedInside': 'Inneres des {kind}-Blocks ausgeklappt.',
   'notice.foldedEndless': 'Inneres der Endlosschleife eingeklappt.',

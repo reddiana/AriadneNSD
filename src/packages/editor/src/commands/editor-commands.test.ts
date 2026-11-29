@@ -165,7 +165,18 @@ const refusals: Readonly<Record<string, Partial<Record<Place, string>>>> = {
     defaultLabel: 'reason.branchMovesSideways',
     missing: 'reason.nothingSelected',
   },
-  'edit.move.left': { none: 'reason.nothingSelected', missing: 'reason.nothingSelected' },
+  // Sideways the branch around the selection moves (table 2): only `p2` is inside one. The
+  // empty default cell stands for its Case, which is in no branch here.
+  'edit.move.left': {
+    none: 'reason.nothingSelected',
+    p1: 'reason.notInBranch',
+    p6: 'reason.notInBranch',
+    range: 'reason.notInBranch',
+    i1: 'reason.notInBranch',
+    k2: 'reason.notInBranch',
+    c1: 'reason.notInBranch',
+    missing: 'reason.notInBranch',
+  },
   // Nothing refuses these two (UX BL3). The rows stay: T-0558 checks only the commands listed here.
   'block.insert.if': {},
   'block.insert.call': {},

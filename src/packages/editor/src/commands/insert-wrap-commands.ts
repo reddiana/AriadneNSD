@@ -1,11 +1,10 @@
 // The insert, wrap, unwrap and inline commands.
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
-import { branchTarget, indexDoc, isOpenable } from '../model/doc-index';
-import { spotOf } from '../model/tree-place';
-import { chainOf, unwrapBlockOf } from '../model/tree-targets';
+import { indexDoc, isOpenable } from '../model/doc-index';
+import { spotKinds, spotOf } from '../model/tree-place';
 import type { Selection } from '../state/selection';
-import { foldPath, selectedBlocks, targetOf } from '../state/selection';
+import { applies, blocksOf, rows, take } from './command-table';
 import { spec } from './spec';
 import type { Block, BlockKind, Id, NewBlockKind, Side, View } from '@ariadne-nsd/core';
 import {
@@ -61,7 +60,7 @@ export function insertWrapCommands(ctx: CommandContext) {
       menu: { menu: 'diagram', group: 1, order: order + 11, submenu: 'insert' },
       // For has no toolbar icon: it looks like While and confused people (UX TB1). Keys and menus.
       ...(kind === 'for' ? {} : { toolbar: { group: 4, order: order + 1, icon: `block.${kind}` } }),
-      context: ['blocks', 'missingDefault'],
+      context: spotKinds('after'),
     }),
     spec(`block.insertBefore.${kind}`, {
       edits: true,
@@ -70,77 +69,57 @@ export function insertWrapCommands(ctx: CommandContext) {
         runInsert(kind, 'before');
       },
       menu: { menu: 'diagram', group: 1, order: order + 1, submenu: 'insertBefore' },
+      context: spotKinds('before'),
     }),
   ]);
 
   const wrapSpecs = wrapKinds.map((kind, order) =>
     spec(`block.wrap.${kind}`, {
       edits: true,
-      when: (state) => {
-        const selection = state.selection;
-        if (selection?.kind === 'head') {
-          return 'reason.cannotWrapHead';
-        }
-        // On a branch label the blocks of the branch are wrapped (M87 F7).
-        return selection?.kind === 'blocks' ||
-          selection?.kind === 'fold' ||
-          selection?.kind === 'branchLabel'
-          ? true
-          : 'reason.nothingSelected';
-      },
+      // On a branch label the blocks of the branch are wrapped (M87 F7).
+      row: rows.wrap,
+      when: (state) => applies(rows.wrap, session.tree(), state.selection),
       run: (state) => {
-        const selection = state.selection;
-        const target =
-          selection?.kind === 'branchLabel'
-            ? branchTarget(index(), selection.branch)
-            : targetOf(selection);
+        const found = take(rows.wrap, session.tree(), state.selection);
+        const target = 'reason' in found ? null : blocksOf(found.link);
         if (target === null) {
           return;
         }
         session.commit(wrap(content(), { target, kind, ids: session.ids() }), afterInsert);
       },
       menu: { menu: 'diagram', group: 2, order: order + 1, submenu: 'wrap' },
-      context: ['blocks', 'fold', 'branchLabel'],
     }),
   );
 
   const unwrapSpec = spec('block.unwrap', {
     edits: true,
-    // Greyed out when nothing would come off: same checks as core's `unwrap`.
+    // Greyed out when nothing would come off: the selected control or call block, or the nearest
+    // control block around the selection (UX Q8).
+    row: rows.unwrap,
     when: (state) => {
-      const selection = state.selection;
-      if (selection?.kind === 'head') {
-        return 'reason.notOnHead';
+      const found = take(rows.unwrap, session.tree(), state.selection);
+      if ('reason' in found) {
+        return found.reason;
       }
-      const found = unwrapBlockOf(chainOf(session.tree(), selection));
-      if (found !== null) {
-        return found.node.block?.kind !== 'call' || isOpenable(index(), found.node.ref)
-          ? true
-          : 'reason.notCallable';
-      }
-      if (selection?.kind === 'fold' && foldPath(selection).length === 0) {
-        return index().folds.has(selection.fold)
-          ? 'reason.noControlBlock'
-          : 'reason.nothingSelected';
-      }
-      return selection?.kind === 'blocks' && selectedBlocks(index(), selection).length > 0
-        ? 'reason.noControlBlock'
-        : 'reason.nothingSelected';
+      const block = found.link.kind === 'block' ? found.link.node.block : null;
+      return block?.kind !== 'call' || isOpenable(index(), block.id) ? true : 'reason.notCallable';
     },
     run: (state) => {
-      const found = unwrapBlockOf(chainOf(session.tree(), state.selection));
-      const block = found?.node.block ?? null;
-      if (found === null || block === null) {
+      const found = take(rows.unwrap, session.tree(), state.selection);
+      if ('reason' in found || found.link.kind !== 'block') {
+        return;
+      }
+      const block = found.link.node.block;
+      if (block === null) {
         return;
       }
       if (block.kind === 'call') {
         runInline(block.id, state.doc.view);
         return;
       }
-      runUnwrap(block, state.selection, found.role === 'selected');
+      runUnwrap(block, state.selection, found.isSelected);
     },
     menu: { menu: 'diagram', group: 2, order: 10 },
-    context: ['blocks', 'branchLabel', 'fold', 'missingDefault'],
   });
 
   /**

@@ -203,7 +203,7 @@ type Extracted = { call: Id; count: number };        // 그 위치에 남은 호
 
 키 · 메뉴 · 툴바 · 컨텍스트 메뉴 · 커맨드 팔레트는 모두 **명령 id 하나**로 모입니다. 실행은 한 곳(`run(id, args)`)에서 합니다 → [[0033-command-list-for-shells|ADR-0033]]
 
-명령 목록을 거치지 않는 입력이 셋 있습니다. 드롭은 대상을 드래그 중에 이미 검사하므로 `runDrop`이 세션의 `commit`을 직접 호출하고, 더블클릭 편집은 세션의 `startEditing`으로 칸을 열며, 문서 설정 창은 `EditorHandle.setDocumentSetting`을 호출합니다.
+명령 목록을 거치지 않는 입력이 둘 있습니다. 더블클릭 편집은 세션의 `startEditing`으로 칸을 열고, 문서 설정 창은 `EditorHandle.setDocumentSetting`을 호출합니다. 드롭은 명령 `edit.drop`으로 같은 `run`을 거칩니다(→ 3.2).
 
 ```mermaid
 sequenceDiagram
@@ -266,13 +266,14 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 
 - 드래그는 HTML5 드래그 앤 드롭(`dragstart`)이 아니라 포인터 이벤트(`pointerdown` → `pointermove` → `pointerup`)로 직접 만듭니다. 드롭 위치를 블록 사이 · 블록 위로 나눠 보이고, 드래그하는 동안 오버레이 레이어를 렌더링해야 하기 때문입니다. 터치에서도 같은 코드가 동작합니다.
 - 4px 넘게 움직여야 드래그로 판정합니다. 그 전에 떼면 클릭입니다.
+- **구역과 위치:** 드롭 위치는 두 단계로 정합니다(`input/drop.ts`). 먼저 `zoneAt`이 포인터의 구역(`DropZone`)을 반환합니다: 어느 요소의 앞 · 뒤(`beside`), 요소의 위(`on`), 본문의 맨 끝(`bodyEnd`), 접기 영역 안의 끝(`insideEnd`). 요소는 그것을 클릭했을 때의 선택(`Selection`)으로 표현합니다. 그 뒤 위치는 키보드와 같은 삽입 위치의 표 `spotOf`(`model/tree-place.ts` → 3.5)가 정합니다. 요소의 앞 · 뒤와 빈 블록 · 분기 라벨 · 빈 default 칸의 위는 그 요소를 선택했을 때의 `spotOf`이고, 본문의 맨 끝은 선택한 것이 없을 때의 `spotOf`입니다. 접기 영역 안의 끝만 드롭에만 있는 위치입니다(`placeInsideEnd`). 드롭의 결과(`DropAction`)는 둘입니다: `put`(새 블록이나 드래그하는 블록을 `PutSpot`에: 위치, 새 분기, 빈 default 칸)과 `wrap`(감싸기). 드래그하는 블록 자신과 그 안쪽인지는 위치의 기준 블록(새 분기 · 빈 default 칸이면 그 분기 블록) 하나로 검사합니다. 표시선은 위치에서 나옵니다: 위치가 빈 블록을 교체하면 그 블록의 테두리, 아니면 구역의 가로줄입니다.
 - **드롭 위치 계산:** 가리킨 블록 상자의 위쪽 8px과 아래쪽 8px 히트 영역은 "그 블록의 위 · 아래 사이", 나머지는 "블록 위"입니다. 블록의 높이가 24px보다 작으면 위아래를 반씩 나눠 "사이"만 둡니다. 본문의 맨 앞 · 맨 끝은 `bodyEndOf`가 블록보다 먼저 판정합니다: 헤더 상자(`diagramHead`)의 아래쪽 8px(`betweenBand`)은 본문의 맨 앞, 다이어그램 본문 바로 아래 12px(`bodyEndBand`, 본문 폭, 다이어그램 사이의 간격보다 좁아 다음 다이어그램에 닿지 않음)은 본문의 맨 끝입니다. 그 자리는 첫 · 마지막 블록의 종류와 관계없이 그 블록의 앞 · 뒤 사이로 취급하고, 위치의 `inside`를 `null`로 해 그 끝의 접기 영역에 들어가지 않게 합니다(선택한 것이 없을 때의 삽입과 같음). 빈 본문은 빈 블록 위 규칙으로, 이미 그 끝에 있는 블록을 옮기면 드롭할 수 없고, 가로줄은 본문의 윗선 · 다이어그램의 아랫선에 그립니다 → [[ux-decisions#DE1. 본문의 맨 앞 · 맨 끝에 놓기|DE1]] 분기의 빈 블록(`∅`)은 전체가 "빈 블록 위"입니다.
-- **분기 라벨 위:** 히트 영역("사이")이 먼저이고, 그 밖은 그 분기입니다(`dropOnBranchLabel`). 제어 블록 아이콘은 분기의 블록(`branchTarget`)을 감싸는 `wrap`, 처리 · 탈출 아이콘과 끌어 온 블록은 `intoNewBranch`입니다. `runDrop`은 분기 삽입(`runInsertBranch`)과 같이 `insertBranch`(If면 `convertIfToCase`)로 분기를 만들고 그 빈 블록에 넣는 것까지 한 번에 반영합니다(실행 취소 한 단계). 처리 아이콘은 새 분기의 빈 블록이 곧 그 블록입니다. 테두리는 라벨 줄과 분기 칸을 합친 상자에 그립니다 → [[ux-decisions#BL5. 분기 라벨 위에 놓기|BL5]]
-- **접기 영역의 가장자리:** 본문의 맨 앞 · 맨 끝 다음, 가리킨 블록보다 먼저 판정합니다(`findDrop`). 펴진 접기 영역(이름 띠를 보일 때)의 이름 띠(히트 테스트의 `fold`, 펼침 삼각형은 빼고)는 그 접기 영역 앞, 접힌 칸은 위 반이면 앞 · 아래 반이면 뒤입니다. 펴진 접기 영역 상자의 아래쪽 8px(`betweenBand`)은 그 접기 영역 뒤, 그 위 8px(아래 끝에서 8 ~ 16px)은 접기 영역 안의 끝(마지막 블록 뒤)입니다. 앞 · 뒤의 위치는 키보드와 같은 `placeBeside`(`model/tree-place.ts`)가 정합니다: 그 접기 영역과 그 안의 접기 영역에는 들어가지 않고, 감싼 접기 영역에는 들어갑니다. 안의 끝은 `inside`가 그 접기 영역입니다. 접기 영역이 겹치면 띠가 포인터를 담은 가장 안쪽 접기 영역이 이깁니다. 이 자리에서는 블록 아이콘도 감싸지 않고 삽입합니다. 가로줄은 밖이면 접기 영역 상자의 위 · 아래에서 3px 바깥(`foldOutsideGap`, 상자 폭), 안의 끝이면 아랫선에서 6px 안(`foldInsideEndGap`, 양옆 `size.fold-edge`만큼 안쪽)에 그립니다. 끄는 블록이 그 가장자리 블록이거나 그것을 담으면 드롭할 수 없습니다. 펴 보인 호출 블록 안의 접기 영역은 대상이 아닙니다 → [[ux-decisions#DF1. 접기 영역 곁에 놓기|DF1]]
+- **분기 라벨 위:** 히트 영역("사이")이 먼저이고, 그 밖은 그 분기입니다. 제어 블록 아이콘은 분기의 블록(`branchTarget`)을 감싸는 `wrap`, 처리 · 탈출 아이콘과 드래그하는 블록은 새 분기에 넣는 `put`(`PutSpot`의 `newBranch`)입니다. 삽입 · 붙여넣기와 같은 `putAt`이 분기 삽입(`runInsertBranch`)의 경로로 `insertBranch`(If면 `convertIfToCase`)를 호출해 분기를 만들고 그 빈 블록에 넣는 것까지 한 번에 반영합니다(실행 취소 한 단계). 처리 아이콘은 새 분기의 빈 블록이 곧 그 블록입니다. 테두리는 라벨 줄과 분기 칸을 합친 상자에 그립니다 → [[ux-decisions#BL5. 분기 라벨 위에 놓기|BL5]]
+- **접기 영역의 가장자리:** 본문의 맨 앞 · 맨 끝 다음, 가리킨 블록보다 먼저 판정합니다(`zoneAt`). 펴진 접기 영역(이름 띠를 보일 때)의 이름 띠(히트 테스트의 `fold`, 펼침 삼각형은 빼고)는 그 접기 영역 앞, 접힌 칸은 위 반이면 앞 · 아래 반이면 뒤입니다. 펴진 접기 영역 상자의 아래쪽 8px(`betweenBand`)은 그 접기 영역 뒤, 그 위 8px(아래 끝에서 8 ~ 16px)은 접기 영역 안의 끝(마지막 블록 뒤)입니다. 앞 · 뒤의 위치는 접기 영역을 선택했을 때의 `spotOf`, 곧 키보드와 같은 `placeBeside`(`model/tree-place.ts`)가 정합니다: 그 접기 영역과 그 안의 접기 영역에는 들어가지 않고, 감싼 접기 영역에는 들어갑니다. 안의 끝은 `inside`가 그 접기 영역입니다. 접기 영역이 겹치면 띠가 포인터를 담은 가장 안쪽 접기 영역이 이깁니다. 이 자리에서는 블록 아이콘도 감싸지 않고 삽입합니다. 가로줄은 밖이면 접기 영역 상자의 위 · 아래에서 3px 바깥(`foldOutsideGap`, 상자 폭), 안의 끝이면 아랫선에서 6px 안(`foldInsideEndGap`, 양옆 `size.fold-edge`만큼 안쪽)에 그립니다. 끄는 블록이 그 가장자리 블록이거나 그것을 담으면 드롭할 수 없습니다. 펴 보인 호출 블록 안의 접기 영역은 대상이 아닙니다 → [[ux-decisions#DF1. 접기 영역 곁에 놓기|DF1]]
 - **펴 보인 호출 블록의 가장자리:** 펴 보인 호출 블록은 접기 영역과 같이 판정합니다. 띠는 호출 블록 앞, 상자의 아래쪽 8px은 호출 블록 뒤이고, 가로줄은 보라 테두리에서 3px 바깥에 그립니다. 안의 끝은 없고, 펴 보인 블록 위는 지금처럼 드롭할 수 없습니다 → [[ux-decisions#DF3. 펴 보인 호출 블록 곁에 놓기|DF3]]
 - **접기 영역 끌기:** 펴진 접기 영역의 이름 띠나 접힌 칸에서 시작한 드래그는 그 접기 영역 전체(접기 영역 선택, 키보드 이동과 같은 대상)를 옮깁니다. 놓는 자리의 판정과 "자신과 그 안쪽에는 놓을 수 없음"은 블록과 같습니다 → [[ux-decisions#DF2. 접기 영역을 끌어 옮기기|DF2]]
 - 드래그하는 동안 오버레이 레이어에 놓을 결과를 렌더링합니다: 사이면 테두리를 깐 가로줄 + 양 끝 화살촉, 블록 위면 테두리를 깐 그 블록의 안쪽 테두리 + 커서 곁의 텍스트("If로 감싸기"). 드래그하는 동안(`overlayContent`의 `isDragging`)에는 선택 하이라이트를 그리지 않습니다 → [[ux-decisions#DI1. 드롭 표시와 선택|DI1]] 드롭할 수 없으면 아무것도 렌더링하지 않고 커서를 금지 모양으로 바꿉니다.
-- 놓으면 `runDrop`이 이동 · 삽입 · 감싸기 편집 명령 가운데 하나를 세션의 `commit`으로 실행합니다(명령 목록의 `run`과 `when`을 거치지 않습니다. 대상은 드래그 중에 검사합니다). 드래그 자체는 명령이 아니라서, 놓기 전에 `Esc`를 누르면 아무 일도 없습니다.
+- 놓으면 `runDrop`이 명령 `edit.drop`을 명령 목록의 `run`으로 실행합니다(인자는 `DropAction`). 그래서 읽기 전용 검사, 인라인 에디터 닫기, 예외 처리가 다른 명령과 같은 곳입니다(3장). `edit.drop`은 `put`이면 삽입 · 붙여넣기와 같은 `putAt`으로 실행하고(새 블록은 `insertBlock`, 드래그하는 블록은 `moveTo`), `wrap`이면 `wrap`으로 실행합니다. 포인터가 인자를 주어야 실행되는 명령이라 `isHidden`으로 명령 목록의 `list`에서 빠집니다(메뉴 · 커맨드 팔레트 · 키 표에 보이지 않음 → 5장). 드래그하는 블록의 바로 앞뒤에 놓으면 `isSamePlace`(`model/tree-place.ts`)가 화면에 보이는 컨테이너가 지금과 같은지 판정하고, 같으면 `moveTo`에 `inside`를 전달하지 않아 아무것도 바뀌지 않습니다. 다르면 그 위치로 옮깁니다([[ux-decisions#TG5. 끄는 블록의 바로 곁에 놓아도 보이는 접기 영역의 안팎이 다르면 옮긴다|TG5]]). 드래그 자체는 명령이 아니라서, 놓기 전에 `Esc`를 누르면 아무 일도 없습니다.
 - 캔버스 가장자리 32px 안으로 드래그하면 그쪽으로 자동 스크롤합니다.
 
 ### 3.3 클립보드
@@ -287,7 +288,7 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 - 선택한 것이 없으면 삽입처럼 지금 다이어그램의 맨 끝에 붙입니다 → [[ux-decisions#PS1. 선택한 것이 없을 때의 붙여넣기|PS1]]
 	- 저장은 진행 중인 붙여넣기를 기다리지만(`Ctrl`+`V` 뒤의 `Ctrl`+`S`), 문서인 텍스트를 알아본 순간 더 기다리지 않습니다. 그 뒤의 모달(US1의 "저장")이 저장을 호출하기 때문입니다.
 - 브라우저가 시스템 클립보드를 막으면(권한 거절, 지원하지 않음) 편집기 안의 클립보드(메모리)를 씁니다. 그때 다른 탭과는 나누지 못하고, 그렇다고 상태 표시줄에 알립니다.
-- 분기 라벨을 선택했을 때 복사 · 감싸기는 그 분기의 블록 전체에, 잘라내기는 그 블록들의 복사 + 분기 삭제(분기 삭제의 거절 조건 그대로)로 적용합니다. 붙여넣기는 분기 삽입(`runInsertBranch`)과 같은 길로 새 분기를 만들고 그 빈 블록을 붙인 블록으로 바꾼 것까지 한 번에 반영합니다(실행 취소 한 단계, [[ux-decisions#BL2. 분기 라벨에서 붙여넣기|BL2]]). 처리가 아닌 블록과 호출 블록의 삽입도 같은 `runInsertBranch`가 합니다([[ux-decisions#BL3. 분기 라벨에서 처리가 아닌 블록 삽입|BL3]]). 새 Method로 빼기와 접기 영역 만들기는 감싸기처럼 `branchTarget`으로 그 분기의 블록 전체를 대상으로 받습니다([[ux-decisions#BL4. 분기 라벨에서 새 Method로 빼기 · 접기 영역 만들기|BL4]]) → [[ux-decisions#BL1. 분기 라벨에서 복사 · 잘라내기 · 감싸기|BL1]]
+- 분기 라벨을 선택했을 때 복사 · 감싸기는 그 분기의 블록 전체에, 잘라내기는 그 블록들의 복사 + 분기 삭제(분기 삭제의 거절 조건 그대로)로 적용합니다. 붙여넣기는 `putAt`(3.5)이 분기 삽입(`runInsertBranch`)과 같은 경로로 새 분기를 만들고 그 빈 블록을 붙인 블록으로 교체한 것까지 한 번에 반영합니다(실행 취소 한 단계, [[ux-decisions#BL2. 분기 라벨에서 붙여넣기|BL2]]). 처리가 아닌 블록과 호출 블록의 삽입도 같은 `putAt`으로 실행합니다([[ux-decisions#BL3. 분기 라벨에서 처리가 아닌 블록 삽입|BL3]]). 새 Method로 빼기와 접기 영역 만들기는 감싸기처럼 명령의 표(3.5)에서 분기(그 블록 전체)를 대상으로 받습니다([[ux-decisions#BL4. 분기 라벨에서 새 Method로 빼기 · 접기 영역 만들기|BL4]]) → [[ux-decisions#BL1. 분기 라벨에서 복사 · 잘라내기 · 감싸기|BL1]]
 - 붙여넣은 블록은 모두 새 id를 받습니다 → [[01-model#4.1 내용을 바꾸는 명령]]
 
 ### 3.4 텍스트 편집
@@ -309,15 +310,15 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 
 | 조작 규칙 | 구현하는 곳 |
 | --- | --- |
-| 요소와 컨테이너(T1 ~ T4) | 컨테이너 트리(`model/container-tree.ts`, 2.2). 방향키와 클릭은 그 뷰인 보이는 나무(`model/shown-index.ts`). 삽입 위치와 위 · 아래 이동은 `model/tree-place.ts`, 명령의 대상은 `model/tree-targets.ts`가 이 트리에서 구한다. 드롭의 구역 판정은 `input/drop.ts`(3.2) |
-| 명령마다 받는 대상(표 1 · 표 2), C1 | 표 1은 `model/tree-targets.ts`의 `chainOf` 하나(선택한 것과 그것을 포함하는 컨테이너를 가까운 것부터, 펴 보인 곳도 같음). 표 2 가운데 상위로 올라가는 명령은 같은 파일의 `foldTargets`(접기 · 펴기) · `regionOf`(접기 영역 풀기) · `unwrapBlockOf`(풀기) · `branchOf`(분기 명령, 좌우 이동). 접기 · 펴기의 알림은 대상이 선택한 것인지(`FoldTarget.isSelected`)에서 나온다. 올라가지 않는 명령(복사 · 삭제 · 감싸기 · 새 Method로 빼기 · 접기 영역 만들기)은 아직 명령마다 `state/selection.ts`의 `targetOf`와 `branchTarget`을 부른다. `when`은 명령마다 있다(5장) |
-| 삽입 위치, C2 | `model/tree-place.ts`의 `spotOf` 하나가 선택과 방향에서 위치(`Insertion`), 새 분기, 빈 default 칸, 거절 가운데 하나를 반환한다. 삽입 · 붙여넣기 · 호출 블록 삽입이 이것을 읽고, 새 분기는 `runInsertBranch`, 빈 default 칸은 `intoMissingDefault`가 만든다. 드롭은 `input/drop.ts`의 `findDrop`이 같은 위치 타입의 `DropAction`을 만들고(접기 영역 곁은 같은 `placeBeside`) `commands/drop-command.ts`의 `runDrop`이 실행한다. 끄는 블록의 바로 앞뒤에 놓으면 바꾸지 않는다 |
+| 요소와 컨테이너(T1 ~ T4) | 컨테이너 트리(`model/container-tree.ts`, 2.2). 방향키와 클릭은 그 뷰인 보이는 나무(`model/shown-index.ts`). 삽입 위치와 위 · 아래 이동은 `model/tree-place.ts`, 명령의 대상은 `model/tree-targets.ts`가 이 트리에서 구한다. 드롭은 `input/drop.ts`의 `zoneAt`이 포인터의 구역을 요소와 그 부분(앞 · 뒤 · 위)으로 반환하고, 위치는 같은 `model/tree-place.ts`에서 구한다(3.2) |
+| 명령마다 받는 대상(표 1 · 표 2), C1 | 표 1은 `model/tree-targets.ts`의 `chainOf` 하나(선택한 것과 그것을 포함하는 컨테이너를 가까운 것부터, 펴 보인 곳도 같음). 표 2는 `commands/command-table.ts`의 `rows`다: 명령마다 한 줄이 선택한 것일 때 받는 대상(`takes`), 상위로 올라가서 받는 대상(`up`, 올라가지 않는 명령은 빈 목록), 거절하는 이유(`refusal`)를 가진다. `takenBy`가 사슬에서 그 줄의 대상을 구하고, 대상이 선택한 것 자체인지(`isSelected`)를 함께 반환한다. 명령의 `when`(`applies`)과 컨텍스트 메뉴에 보일 선택의 종류(`contextOf` → 5장)가 같은 줄에서 나온다. 복사 · 잘라내기 · 삭제 · 이동 · 감싸기 · 풀기 · 접기 영역 만들기 · 접기 영역 풀기 · 새 Method로 빼기가 이 표에서 대상을 구한다. 접기 · 펴기는 무엇이 무엇을 대신해 접히는지의 규칙이 있어 `foldTargets`가 대상을 구하고, 표의 줄은 거절하는 이유와 컨텍스트 메뉴에 쓴다. "어디에 적용했는지"의 알림(C1)은 대상이 선택한 것이 아닐 때 낸다: 접기 · 펴기는 `FoldTarget.isSelected`, 좌우 이동은 `isSelected`. 분기 삽입 · 삭제의 대상은 `branchOf` |
+| 삽입 위치, C2 | `model/tree-place.ts`의 `spotOf` 하나가 선택과 방향에서 위치(`Insertion`), 새 분기, 빈 default 칸, 거절 가운데 하나를 반환한다. 그 결과에 넣는 것은 `commands/command-helpers.ts`의 `putAt` 하나다: 위치에 넣거나, `runInsertBranch`로 새 분기를 · `intoMissingDefault`로 default 분기를 만들고 그 안에 넣는 것까지 실행 취소 한 단계로 반영한다. 삽입 · 붙여넣기 · 호출 블록 삽입 · 드롭이 `spotOf`와 `putAt`을 함께 쓴다. 드롭은 포인터의 구역(`zoneAt`)이 정한 요소로 같은 `spotOf`를 호출하고(3.2), 드래그하는 블록의 바로 앞뒤이며 화면에 보이는 컨테이너가 같으면 바꾸지 않는다(`isSamePlace`). 삽입 명령의 `when`과 컨텍스트 메뉴에 보일 선택의 종류(`spotKinds`)도 이 표에서 나온다 |
 | 블록 종류 | `model/doc-index.ts`의 `childSeqs` · `isControl` · `isBranching`, `commands/command-helpers.ts`의 `blockKinds` · `wrapKinds`, `core`의 `newBlock` · `makeWrapper`와 종류별 분기 |
 | 텍스트 필드 | `EditField`(2.4), `session/text-editing.ts`의 `fieldText`(편집할 수 있는지), `core`의 편집 명령(비웠을 때의 처리), `session/call-names.ts`의 `callParts`(호출 블록의 필드 순서), 명령마다의 `After.edit`(만든 직후 여는 필드) |
 | C3 명령 후 선택 | `commit(result, after)`의 `after`(2.3). 함께 쓰는 함수: `selectTouched` · `selectionAfterDelete` · `afterBranchDelete` · `afterHead` · `afterInsert` |
 | C4 실행 취소 단위 | 세션의 `commit` · `apply` · `setView`(2.5). 앞 단계에 합치는 것: 만든 직후 연 칸의 `Editing.joinsLast`(3.4)와 `extracted`(뺀 Method의 이름) |
 | C5 읽기 전용 | `commands/spec.ts`의 `spec()`(`edits` · `onPeek`)과 명령 목록의 읽기 전용 검사(6.4) |
-| 명령은 하나, 진입점은 여럿 | 명령 목록의 `run(id, args)`(3장). 드롭 · 더블클릭 편집 · 문서 설정 창은 거치지 않는다 |
+| 명령은 하나, 진입점은 여럿 | 명령 목록의 `run(id, args)`(3장). 드롭도 명령 `edit.drop`으로 거친다. 더블클릭 편집 · 문서 설정 창은 거치지 않는다 |
 
 ## 4. 단축키
 
@@ -345,6 +346,7 @@ type CommandSpec = {
   context?: SelectionKind[];          // 컨텍스트 메뉴에 보일 선택의 종류
   inContext?(ctx: CommandContext): boolean;    // 그 종류 가운데서도 지금 선택에 컨텍스트 메뉴로 보일지. 없으면 늘 ("Method 만들기"는 이름을 입력하는 호출 블록에서만)
   edits: boolean;                     // 문서를 바꾸는가. 읽기 전용이면 적용되지 않는다 → 6.4
+  isHidden?: true;                    // 목록(list)에 나오지 않는다: 인자를 주는 제스처로만 실행되는 명령(드롭의 edit.drop → 3.2)
   when(ctx: CommandContext): true | Message;   // 적용되는가, 아니면 이유
   run(ctx: CommandContext, args?: unknown): void | Promise<void>;
   checked?(ctx: CommandContext): boolean;      // 체크 표시가 있는 메뉴 항목 ("접기 영역 보기 ✓")
@@ -362,6 +364,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 - 이름이 상황에 따라 바뀌는 예: 원래 파일에 쓸 수 없는 브라우저(`store.canWriteInPlace`가 false)에서는 "저장"을 "내려받기"로 표시합니다 → [[06-web#1. 파일 열기·저장]]
 - 명령의 대부분은 `editor`가 만듭니다. 저장 · 다른 이름으로 저장도 `editor`의 명령이고(`DocumentStore`를 거쳐 셸에 전달됨), 셸은 새로 · 열기 · 최근 파일 · 내보내기(웹은 공유 링크 복사도)만 만들어 같은 목록에 더합니다 → 6.1
 - `editor`의 명령은 묶음마다 모듈 하나에서 만들고, `commands/editor-commands.ts`의 `editorCommands`가 이것을 모아 목록의 순서를 정합니다.
+- 컨텍스트 메뉴에 보일 선택의 종류(`context`)는 조작 규칙의 표에서 만듭니다([[ux-decisions#TG6. 컨텍스트 메뉴의 항목은 명령 × 대상 매트릭스에서 나온다|TG6]]). [[02-interaction-rules#명령 × 대상 매트릭스]]의 명령은 `spec()`(`commands/spec.ts`)의 `row`에 명령의 표의 줄(`commands/command-table.ts` → 3.5)을 주면 `contextOf`가 그 줄이 받는 대상에서 종류를 구하고, 삽입 · 붙여넣기는 삽입 위치의 표의 `spotKinds` · `pasteKinds`를 씁니다. 매트릭스의 칸이 "거절"이 아닌 종류와 같다는 것은 표 대조 테스트(`rules/table-matrix.test.ts`)가 문서에서 읽어 확인합니다. 매트릭스에 없는 명령은 `context`를 직접 기술합니다.
 
 | 모듈 (`commands/`) | 명령 |
 | --- | --- |
@@ -372,7 +375,9 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 | `call-commands.ts` | 호출 블록(삽입, 대상 정하기, 대상으로 가기, Method 만들기, Method 펼쳐 넣기) |
 | `method-commands.ts` | 헤더와 다이어그램, 새 Method로 빼기 |
 | `file-commands.ts` | 저장 · 다른 이름으로 저장 |
-| `command-helpers.ts` | 묶음들이 함께 쓰는 것: 명령이 받는 의존(`CommandDeps`), 여러 묶음이 쓰는 작은 함수, 선택을 살피는 도우미 |
+| `drop-command.ts` | 드롭(`edit.drop`, 목록에 보이지 않음) |
+| `command-table.ts` | 명령의 표(조작 규칙의 표 2): 명령마다 받는 대상, 상위로 올라가서 받는 대상, 거절하는 이유. 대상을 구하는 `takenBy`, 컨텍스트 메뉴의 종류를 구하는 `contextOf` |
+| `command-helpers.ts` | 묶음들이 함께 쓰는 것: 명령이 받는 의존(`CommandDeps`), 삽입 위치의 표의 결과에 넣는 `putAt`, 여러 묶음이 쓰는 작은 함수, 선택을 살피는 도우미 |
 
 - 메뉴 바 · 툴바 · 키 힌트 등 명령을 보이는 주변 UI는 명령마다의 화면 이름 · 적용 여부 · 이유(`CommandView`)를 `commandViewSource`(`ui/command-view.ts`) 하나에서 함께 읽습니다. 명령 목록이 바뀌었다고 알린 뒤(`onChange`: 명령의 등록 · 해제, 상태가 바뀌어 적용 여부가 달라졌을 수 있을 때) 처음 읽을 때 한 번만 계산해 모든 컴포넌트가 함께 쓰고, 인자 없는 메시지 키의 문구는 한 번만 만들며, 바뀌지 않은 명령의 `CommandView`는 앞의 것을 그대로 씁니다. 그래서 편집마다 컴포넌트 수만큼 `when`과 이름을 다시 계산하지 않습니다 → [[03-quality-attribute-scenarios#QA-07 편집 반응 시간|QA-07]]
 
@@ -413,7 +418,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 | 삽입 | `block.insert.<kind>` · `block.insertBefore.<kind>` (`process` `if` `case` `while` `for` `doWhile` `endless` `exit` `parallel`), `block.insert.call` · `block.insertBefore.call` |
 | 감싸기 · 풀기 | `block.wrap.<kind>` (`if` `case` `while` `for` `doWhile` `endless` `parallel`. 탈출은 감쌀 수 없음), `block.unwrap` |
 | 분기 | `branch.insert` · `branch.insertBefore` · `branch.delete`, `branch.convertIfToCase` · `branch.convertCaseToIf` |
-| 편집 | `edit.undo` · `edit.redo`, `edit.cut` · `edit.copy` · `edit.paste` · `edit.pasteBefore` · `edit.delete`, `edit.text` · `edit.textStart` · `edit.textClear` · `edit.branchLabel`, `edit.move.up` · `edit.move.down` · `edit.move.left` · `edit.move.right`, `edit.commandPalette` |
+| 편집 | `edit.undo` · `edit.redo`, `edit.cut` · `edit.copy` · `edit.paste` · `edit.pasteBefore` · `edit.delete`, `edit.text` · `edit.textStart` · `edit.textClear` · `edit.branchLabel`, `edit.move.up` · `edit.move.down` · `edit.move.left` · `edit.move.right`, `edit.commandPalette`, `edit.drop`(드롭. 목록에 보이지 않음) |
 | 선택 · 이동 | `select.up` · `select.down` · `select.left` · `select.right`, `select.unitUp` · `select.unitDown`, `select.branchLeft` · `select.branchRight`, `select.first` · `select.last`, `select.previousDiagram` · `select.nextDiagram`, `select.extendUp` · `select.extendDown`, `select.visual`, `select.clear` |
 | 호출 | `call.setTarget` · `call.goTo` · `call.makeMethod` |
 | 다이어그램 | `diagram.event` · `diagram.method` · `diagram.removeHead`, `diagram.extractMethod` · `diagram.inlineMethod`, `diagram.newEvent` · `diagram.newMethod` · `diagram.delete`, `diagram.documentSettings` |

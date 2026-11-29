@@ -9,15 +9,17 @@ import type { CommandSpec } from '../contracts';
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import type { DocIndex } from '../model/doc-index';
-import { branchTarget, indexDoc } from '../model/doc-index';
+import { indexDoc } from '../model/doc-index';
 import type { ContainerTree } from '../model/container-tree';
 import type { FoldItem, FoldTarget } from '../model/tree-targets';
-import { chainOf, foldTargets, regionOf } from '../model/tree-targets';
+import { chainOf, foldTargets } from '../model/tree-targets';
 import { kindNames } from './command-helpers';
 import type { After, EditorSession } from '../session/session';
 import type { EditorState } from '../state/editor-state';
 import type { Selection } from '../state/selection';
-import { foldBlocks, foldPath, selectFold, selectRange, targetOf } from '../state/selection';
+import { foldBlocks, foldPath, selectFold, selectRange } from '../state/selection';
+import type { Taken } from './command-table';
+import { applies, blocksOf, rows, take, takenBy, whyNot } from './command-table';
 import type { Applies } from './spec';
 import { always, spec } from './spec';
 
@@ -88,30 +90,38 @@ function depthOf(
 type ToRemove = { readonly fold: Id } | { readonly reason: EditorMessage };
 
 /**
- * The fold region a "remove" acts on (interaction rules "접기 · 펼치기" 풀기): the selected region,
- * or the smallest region holding the selection. Inside an opened call block the regions of that
- * call site go, the copies of the Method's included (ADR-0047); a region of the Method itself is
- * not drawn there, so it is refused only if a caller names one (R-EDIT-16).
+ * What "접기 영역 풀기" takes (interaction rules "접기 · 펼치기" 풀기; table 2: a fold region, going
+ * up): the selected region, or the smallest region holding the selection. Inside an opened call
+ * block the regions of that call site go, the copies of the Method's included (ADR-0047); a
+ * region of the Method itself is not drawn there, so it is refused only if a caller names one
+ * (R-EDIT-16).
  */
-export function regionToRemove(
+function regionTaken(
   tree: ContainerTree,
-  index: DocIndex,
   selection: Selection | null,
-): ToRemove {
-  if (selection === null) {
-    return { reason: 'reason.nothingSelected' };
+): Taken | { readonly reason: EditorMessage } {
+  const chain = chainOf(tree, selection);
+  const [first] = chain;
+  if (
+    first?.kind === 'region' &&
+    first.role === 'selected' &&
+    first.node.isReadOnly &&
+    !first.node.isSite
+  ) {
+    return { reason: 'reason.methodFoldHere' };
   }
-  if (selection.kind === 'fold') {
-    if (foldPath(selection).length > 0 && !index.siteFolds.has(selection.fold)) {
-      return { reason: 'reason.methodFoldHere' };
-    }
-    return { fold: selection.fold };
+  return takenBy(rows.removeFold, chain) ?? { reason: whyNot(rows.removeFold, selection) };
+}
+
+/** The fold region a "remove" acts on, or why there is none. */
+export function regionToRemove(tree: ContainerTree, selection: Selection | null): ToRemove {
+  const found = regionTaken(tree, selection);
+  if ('reason' in found) {
+    return found;
   }
-  if (selection.kind === 'head') {
-    return { reason: 'reason.notOnHead' };
-  }
-  const region = regionOf(chainOf(tree, selection));
-  return region === null ? { reason: 'reason.noFoldRegion' } : { fold: region.ref };
+  return found.link.kind === 'region'
+    ? { fold: found.link.node.ref }
+    : { reason: 'reason.noFoldRegion' };
 }
 
 /**
@@ -160,16 +170,9 @@ export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
   const targetsOf = (selection: Selection | null): ReadonlyArray<FoldTarget> =>
     foldTargets(session.tree(), index(), selection);
 
-  const whenFolding = (state: EditorState): Applies => {
-    const selection = state.selection;
-    if (selection === null) {
-      return 'reason.nothingSelected';
-    }
-    if (selection.kind === 'head') {
-      return 'reason.notOnHead';
-    }
-    return targetsOf(selection).length > 0 ? true : 'reason.nothingToFold';
-  };
+  /** What folds in whose place is `foldTargets`; why nothing does is the row of the table. */
+  const whenFolding = (state: EditorState): Applies =>
+    targetsOf(state.selection).length > 0 ? true : whyNot(rows.fold, state.selection);
 
   /** Folds or closes (`close`), or unfolds or opens, a target and says so. */
   const fold = (state: EditorState, target: FoldTarget, close: boolean): void => {
@@ -232,7 +235,7 @@ export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
       }
     },
     menu: { menu: 'view', group: 1, order: 1 },
-    context: ['blocks', 'branchLabel', 'fold', 'missingDefault', 'peek'],
+    row: rows.fold,
   });
 
   const openSpec = spec('view.fold.open', {
@@ -303,48 +306,29 @@ export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
     edits: true,
     // A region of an opened call site is made on its blocks (R-EDIT-16).
     onPeek: true,
-    when: (state) => {
-      const selection = state.selection;
-      if (selection === null) {
-        return 'reason.nothingSelected';
-      }
-      switch (selection.kind) {
-        // On a branch label the blocks of the branch (UX BL4).
-        case 'blocks':
-        case 'peek':
-        case 'branchLabel':
-          return true;
-        case 'fold':
-          return 'reason.foldExists';
-        case 'head':
-        case 'missingDefault':
-          return 'reason.selectBlocksToFold';
-      }
-    },
+    // On a branch label the blocks of the branch (UX BL4).
+    row: rows.makeFold,
+    when: (state) => applies(rows.makeFold, session.tree(), state.selection),
     run: (state) => {
-      const selection = state.selection;
-      if (selection?.kind === 'peek') {
-        const [call] = selection.path;
-        if (call === undefined) {
-          return;
-        }
-        const result = makeSiteFold(content(), {
-          call,
-          via: selection.path.slice(1),
-          first: selection.anchor,
-          last: selection.focus,
-          ids: session.ids(),
-        });
-        if (session.commit(result, (ok) => afterMade(state, ok.touched[0], selection.path))) {
-          session.notify('notice.siteFoldMade');
-        }
+      const found = take(rows.makeFold, session.tree(), state.selection);
+      const target = 'reason' in found ? null : blocksOf(found.link);
+      if ('reason' in found || target?.kind !== 'blocks') {
         return;
       }
-      const target =
-        selection?.kind === 'branchLabel'
-          ? branchTarget(index(), selection.branch)
-          : targetOf(selection);
-      if (target === null) {
+      // Blocks shown inside an opened call block: the region is of that call site.
+      const path = found.link.kind === 'range' ? found.link.path : found.link.node.path;
+      const [call] = path;
+      if (call !== undefined) {
+        const result = makeSiteFold(content(), {
+          call,
+          via: path.slice(1),
+          first: target.first,
+          last: target.last,
+          ids: session.ids(),
+        });
+        if (session.commit(result, (ok) => afterMade(state, ok.touched[0], path))) {
+          session.notify('notice.siteFoldMade');
+        }
         return;
       }
       const result = makeFold(content(), { target, ids: session.ids() });
@@ -358,26 +342,27 @@ export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
       }
     },
     menu: { menu: 'view', group: 2, order: 1 },
-    context: ['blocks', 'peek', 'branchLabel'],
   });
 
   const removeSpec = spec('fold.remove', {
     edits: true,
     onPeek: true,
+    row: rows.removeFold,
     when: (state) => {
-      const found = regionToRemove(session.tree(), index(), state.selection);
-      return 'fold' in found ? true : found.reason;
+      const found = regionTaken(session.tree(), state.selection);
+      return 'reason' in found ? found.reason : true;
     },
     run: (state) => {
-      const found = regionToRemove(session.tree(), index(), state.selection);
-      if (!('fold' in found)) {
+      const found = regionTaken(session.tree(), state.selection);
+      if ('reason' in found || found.link.kind !== 'region') {
         return;
       }
-      const fold = found.fold;
+      const fold = found.link.node.ref;
       const name = session.foldName(fold);
       const selection = state.selection;
-      const isSelected = selection?.kind === 'fold';
-      const path = selection === null ? [] : selection.kind === 'fold' ? foldPath(selection) : [];
+      // The selected region goes: its blocks are selected in its place, where it was seen.
+      const { isSelected } = found;
+      const path = isSelected ? found.link.node.path : [];
       const isApplied = session.commit(removeFold(content(), { fold }), (ok) => {
         const [first, last] = ok.touched;
         if (!isSelected || first === undefined || last === undefined) {
@@ -395,7 +380,6 @@ export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
       }
     },
     menu: { menu: 'view', group: 2, order: 2 },
-    context: ['blocks', 'fold', 'peek'],
   });
 
   const bandsSpec = spec('view.bands', {

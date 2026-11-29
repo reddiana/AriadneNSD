@@ -4,7 +4,7 @@
 // and the one step of the move command up and down. The keys and a drop name places this way.
 import type { Id, Place as CorePlace, Side, Target } from '@ariadne-nsd/core';
 
-import type { Selection } from '../state/selection';
+import type { Selection, SelectionKind } from '../state/selection';
 import { targetOf } from '../state/selection';
 import type { ContainerNode, ContainerTree } from './container-tree';
 import { ownerOf, regionsOn, shownParent } from './container-tree';
@@ -195,6 +195,22 @@ export function isSamePlace(tree: ContainerTree, target: Target, place: Place): 
   const container = drawn?.kind === 'fold' ? drawn : null;
   return container === drawnAround(regionsOn(owner), lo, hi);
 }
+
+/**
+ * The kinds of selection that have a spot on a side: the rows of the table that are not refused.
+ * The context menu shows the insert commands for these (interaction rules "컨텍스트 메뉴").
+ * Above a header there is nothing; blocks shown inside an opened call block take nothing (C5).
+ */
+export function spotKinds(side: Side): ReadonlyArray<SelectionKind> {
+  const both: ReadonlyArray<SelectionKind> = ['blocks', 'branchLabel', 'fold', 'missingDefault'];
+  return side === 'after' ? [...both, 'head'] : both;
+}
+
+/**
+ * The kinds of selection a paste shows for: those with a spot, and a header on either side, where
+ * a copied diagram is pasted as a new diagram whatever is selected (UX HC1).
+ */
+export const pasteKinds: ReadonlyArray<SelectionKind> = spotKinds('after');
 
 /** One step of the move command: where the target goes, or why it cannot move. */
 export type MoveStep =

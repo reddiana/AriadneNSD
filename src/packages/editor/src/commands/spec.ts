@@ -4,6 +4,8 @@ import type { EditorMessage, Message } from '../i18n/messages';
 import { isMessageKey } from '../i18n/messages';
 import type { EditorState } from '../state/editor-state';
 import type { Selection, SelectionKind } from '../state/selection';
+import type { Row } from './command-table';
+import { contextOf } from './command-table';
 
 /** The catalog title of a command id: `command.<id>`. */
 export function commandTitle(id: string): Message {
@@ -21,6 +23,11 @@ export type SpecParts = {
   readonly run: (state: EditorState, args: unknown, ctx: CommandContext) => void | Promise<void>;
   readonly menu?: MenuPlace;
   readonly toolbar?: ToolbarPlace;
+  /**
+   * The command's row of the table of commands (interaction rules "명령마다 받는 대상"). The
+   * kinds of selection its context-menu entry shows for come from it, unless `context` says.
+   */
+  readonly row?: Row;
   readonly context?: ReadonlyArray<SelectionKind>;
   /** Whether the context menu shows it for the selection now (`CommandSpec.inContext`). */
   readonly inContext?: (state: EditorState) => boolean;
@@ -47,6 +54,12 @@ export function isInsidePeek(selection: Selection | null): boolean {
 export function spec(id: string, parts: SpecParts): CommandSpec {
   const checked = parts.checked;
   const inContext = parts.inContext;
+  // A command that only looks, or says so, also acts inside an opened call block (C5).
+  const context =
+    parts.context ??
+    (parts.row === undefined
+      ? undefined
+      : contextOf(parts.row, !parts.edits || parts.onPeek === true));
   return {
     id,
     title: parts.title ?? commandTitle(id),
@@ -59,7 +72,7 @@ export function spec(id: string, parts: SpecParts): CommandSpec {
     run: (ctx, args) => parts.run(ctx.state, args, ctx),
     ...(parts.menu === undefined ? {} : { menu: parts.menu }),
     ...(parts.toolbar === undefined ? {} : { toolbar: parts.toolbar }),
-    ...(parts.context === undefined ? {} : { context: parts.context }),
+    ...(context === undefined ? {} : { context }),
     ...(checked === undefined ? {} : { checked: (ctx: CommandContext) => checked(ctx.state) }),
     ...(parts.isHidden === undefined ? {} : { isHidden: parts.isHidden }),
     ...(inContext === undefined

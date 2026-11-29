@@ -5,7 +5,7 @@ import { indexDoc } from '../model/doc-index';
 import type { After } from '../session/session';
 import type { EditorState } from '../state/editor-state';
 import type { Selection } from '../state/selection';
-import { spotOf } from '../model/tree-place';
+import { spotKinds, spotOf } from '../model/tree-place';
 import { diagramOf, selectBlock } from '../state/selection';
 import type { Applies } from './spec';
 import { spec } from './spec';
@@ -144,13 +144,14 @@ export function callCommands(ctx: CommandContext) {
       when: insertWhen('after'),
       run: () => runInsertCall('after'),
       menu: { menu: 'diagram', group: 1, order: 17, submenu: 'insert' },
-      context: ['blocks', 'missingDefault'],
+      context: spotKinds('after'),
     }),
     spec('block.insertBefore.call', {
       edits: true,
       when: insertWhen('before'),
       run: () => runInsertCall('before'),
       menu: { menu: 'diagram', group: 1, order: 7, submenu: 'insertBefore' },
+      context: spotKinds('before'),
     }),
   ];
 

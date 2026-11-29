@@ -6,11 +6,14 @@ import { fromShown, shownLastSelected, toShown } from '../navigation/shown-selec
 import type { After } from '../session/session';
 import type { Caret } from '../state/editor-state';
 import { zoomRange } from '../state/editor-state';
-import { extendBy, targetOf } from '../state/selection';
+import { extendBy } from '../state/selection';
+import { applies, blocksOf, rows, take } from './command-table';
 import { always, spec } from './spec';
+import type { Id } from '@ariadne-nsd/core';
 import { moveBranch, moveDiagram, moveTo } from '@ariadne-nsd/core';
+import type { EditorMessage } from '../i18n/messages';
+import { message } from '../i18n/messages';
 import { moveStep } from '../model/tree-place';
-import { branchOf, chainOf } from '../model/tree-targets';
 import type { CommandContext } from './command-helpers';
 import { branchOfSelection, fieldOfSelection } from './command-helpers';
 
@@ -18,45 +21,51 @@ export function cursorCommands(ctx: CommandContext) {
   const { deps, session, index, content, blockField } = ctx;
 
   // Move.
-  const moveSpec = (direction: 'up' | 'down' | 'left' | 'right', order: number): CommandSpec =>
-    spec(`edit.move.${direction}`, {
+
+  /** What a move to the side says when the branch it moved is not what was selected (C1). */
+  const movedBranchNotice = (branch: Id): EditorMessage =>
+    index().branches.get(branch)?.block.kind === 'parallel'
+      ? 'notice.movedParallelBranch'
+      : message('notice.movedBranch', { label: session.labelText(branch) });
+
+  const moveSpec = (direction: 'up' | 'down' | 'left' | 'right', order: number): CommandSpec => {
+    // Up and down the selected blocks move; sideways it is the branch that moves, going up to
+    // the nearest one (table 2). On a header the diagram moves among its kind either way.
+    const row = direction === 'up' || direction === 'down' ? rows.moveVertical : rows.moveSideways;
+    return spec(`edit.move.${direction}`, {
       edits: true,
-      when: (state) => {
-        const selection = state.selection;
-        if (selection?.kind === 'branchLabel') {
-          return direction === 'left' || direction === 'right'
-            ? true
-            : 'reason.branchMovesSideways';
-        }
-        return selection?.kind === 'blocks' ||
-          selection?.kind === 'head' ||
-          selection?.kind === 'fold'
-          ? true
-          : 'reason.nothingSelected';
-      },
+      row,
+      when: (state) => applies(row, session.tree(), state.selection),
       run: (state) => {
         const selection = state.selection;
         const keep = (): After => ({ selection });
-        if (selection?.kind === 'head') {
-          // On a header the diagram moves among its kind (UX Q6): up and left go earlier.
+        const found = take(row, session.tree(), selection);
+        if ('reason' in found) {
+          return;
+        }
+        const { link } = found;
+        if (link.kind === 'diagram') {
+          // Up and left go earlier (UX Q6).
           const way = direction === 'up' || direction === 'left' ? 'up' : 'down';
-          session.commit(
-            moveDiagram(content(), { diagram: selection.diagram, direction: way }),
-            keep,
-          );
+          session.commit(moveDiagram(content(), { diagram: link.node.ref, direction: way }), keep);
           return;
         }
         if (direction === 'left' || direction === 'right') {
-          // Sideways it is the branch that moves, going up to the nearest one (table 2).
-          const branch = branchOf(chainOf(session.tree(), selection));
-          if (branch === null) {
-            session.refuse({ code: 'notInBranch' });
+          if (link.kind !== 'body') {
             return;
           }
-          session.commit(moveBranch(content(), { branch, direction }), keep);
+          const branch = link.node.ref;
+          // Said about the branch as it was, before it moved.
+          const notice = movedBranchNotice(branch);
+          const moved = moveBranch(content(), { branch, direction });
+          const isMoved = session.commit(moved, keep);
+          // A note of the command (check the condition of an If) is not written over.
+          if (isMoved && !found.isSelected && moved.ok && moved.note === undefined) {
+            session.notify(notice);
+          }
           return;
         }
-        const target = targetOf(selection);
+        const target = blocksOf(link);
         if (target === null) {
           return;
         }
@@ -75,8 +84,8 @@ export function cursorCommands(ctx: CommandContext) {
         session.commit(moved, keep);
       },
       menu: { menu: 'edit', group: 4, order },
-      context: ['blocks', 'branchLabel', 'head', 'fold'],
     });
+  };
 
   // Text editing.
   const textSpec = (id: string, caret: Caret | 'clear', menu?: MenuPlace): CommandSpec =>

@@ -216,6 +216,8 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'notice.unfoldedBranch': '"{label}" 분기를 폈습니다.',
   'notice.foldedParallelBranch': '병렬 처리의 분기를 접었습니다.',
   'notice.unfoldedParallelBranch': '병렬 처리의 분기를 폈습니다.',
+  'notice.movedBranch': '"{label}" 분기를 옮겼습니다.',
+  'notice.movedParallelBranch': '병렬 처리의 분기를 옮겼습니다.',
   'notice.foldedInside': '{kind} 블록의 안쪽을 접었습니다.',
   'notice.unfoldedInside': '{kind} 블록의 안쪽을 폈습니다.',
   'notice.foldedEndless': '무한 반복의 안쪽을 접었습니다.',

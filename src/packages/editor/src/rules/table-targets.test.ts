@@ -6,8 +6,9 @@ import type { Content, Seq } from '@ariadne-nsd/core';
 import { describe, expect, it } from 'vitest';
 
 import { clipFromJson, diagramFromJson } from '../clipboard/clip-format';
+import { rows, takenBy } from '../commands/command-table';
 import { regionToRemove } from '../commands/fold-commands';
-import { chainOf as linksOf, foldTargets, unwrapBlockOf } from '../model/tree-targets';
+import { chainOf as linksOf, foldTargets } from '../model/tree-targets';
 import { arm, branch, caseBlock, contentOf, ifBlock, proc } from '../engine-test-support';
 import { testEngine, whileBlock } from '../engine-test-support';
 import type { TestEngine } from '../engine-test-support';
@@ -100,14 +101,14 @@ const chainOf = (selector: Selector): ReadonlyArray<string> => {
 /** The control block "unwrap" takes off for a selection that is not a block range. */
 const holderOf = (selector: Selector): string | null => {
   const engine = nestedEngine();
-  const found = unwrapBlockOf(linksOf(engine.session.tree(), selector(engine)));
-  return found?.node.ref ?? null;
+  const found = takenBy(rows.unwrap, linksOf(engine.session.tree(), selector(engine)));
+  return found?.link.kind === 'block' ? found.link.node.ref : null;
 };
 
 /** The region "remove" acts on, or why none. */
 const regionOf = (selector: Selector): unknown => {
   const engine = nestedEngine();
-  return regionToRemove(engine.session.tree(), engine.session.index(), selector(engine));
+  return regionToRemove(engine.session.tree(), selector(engine));
 };
 
 /** The nearest control block of a block range: unwrap takes it off, leaving this. */
@@ -418,6 +419,115 @@ async function missingGoesUp(): Promise<void> {
   await perform(engine, rawMissing('k'), 'fold.remove');
   expect(engine.content().diagrams[0]?.body.folds).toEqual([]);
 }
+
+// The table of commands in the code (`commands/command-table`) is table 2 (ADR-0054): the row
+// of the document next to the row of the code. `up` is empty where the document says "아니오".
+const coded: ReadonlyArray<{
+  readonly name: string;
+  readonly takes: string;
+  readonly climbs: string;
+  readonly row: { readonly takes: ReadonlyArray<string>; readonly up: ReadonlyArray<string> };
+  readonly is: { readonly takes: ReadonlyArray<string>; readonly up: ReadonlyArray<string> };
+}> = [
+  {
+    name: '복사',
+    takes: '블록 범위, 분기(그 블록 전체), 접기 영역, 다이어그램, 펴 보인 범위',
+    climbs: '아니오',
+    row: rows.copy,
+    is: { takes: ['range', 'branch', 'region', 'diagram'], up: [] },
+  },
+  {
+    name: '잘라내기',
+    takes: '복사와 같은 대상을 복사하고 삭제한다(다이어그램은 거절)',
+    climbs: '아니오',
+    row: rows.cut,
+    is: { takes: ['range', 'branch', 'region'], up: [] },
+  },
+  {
+    name: '삭제',
+    takes: '블록 범위, 분기, 접기 영역(그 블록 전체). 헤더에서는 헤더만 제거한다',
+    climbs: '아니오',
+    row: rows.delete,
+    is: { takes: ['range', 'branch', 'region', 'diagram'], up: [] },
+  },
+  {
+    name: '이동(위 · 아래)',
+    takes: '블록 범위, 접기 영역, 다이어그램(순서)',
+    climbs: '아니오',
+    row: rows.moveVertical,
+    is: { takes: ['range', 'region', 'diagram'], up: [] },
+  },
+  {
+    name: '이동(왼쪽 · 오른쪽)',
+    takes: '분기. 헤더에서는 다이어그램(순서)',
+    climbs: '예',
+    row: rows.moveSideways,
+    is: { takes: ['branch', 'diagram'], up: ['branch'] },
+  },
+  {
+    name: '감싸기',
+    takes: '블록 범위, 분기(그 블록 전체), 접기 영역(그 블록 전체)',
+    climbs: '아니오',
+    row: rows.wrap,
+    is: { takes: ['range', 'branch', 'region'], up: [] },
+  },
+  {
+    name: '풀기',
+    takes: '제어 블록, 호출 블록',
+    climbs: '예',
+    row: rows.unwrap,
+    is: { takes: ['block'], up: ['block'] },
+  },
+  {
+    name: '접기 · 펴기',
+    takes: '제어 블록의 안쪽, 분기, 접기 영역, 호출 블록(펴 보기)',
+    climbs: '예',
+    row: rows.fold,
+    is: {
+      takes: ['block', 'branch', 'region', 'range'],
+      up: ['inside', 'branch', 'region', 'block', 'opened'],
+    },
+  },
+  {
+    name: '접기 영역 풀기',
+    takes: '접기 영역',
+    climbs: '예',
+    row: rows.removeFold,
+    is: { takes: ['region'], up: ['region'] },
+  },
+  {
+    name: '접기 영역 만들기',
+    takes: '블록 범위(펴 보인 범위는 그 위치의 접기 영역이 된다), 분기(그 블록 전체)',
+    climbs: '아니오',
+    row: rows.makeFold,
+    is: { takes: ['range', 'branch'], up: [] },
+  },
+  {
+    name: '새 Method로 빼기',
+    takes: '블록 범위, 분기(그 블록 전체), 접기 영역',
+    climbs: '아니오',
+    row: rows.extract,
+    is: { takes: ['range', 'branch', 'region'], up: [] },
+  },
+];
+
+describe('the table of commands in the code is table 2 (ADR-0054)', () => {
+  it('T-2119: every row of table 2 that takes a target has a row in the code', () => {
+    // Text editing takes a field and inserting a place: those have tables of their own.
+    const others = ['텍스트 편집', '삽입 · 붙여넣기'];
+    expect(coded.map((c) => c.name)).toEqual(
+      targets.rows.map((cells) => cells[0] ?? '').filter((name) => !others.includes(name)),
+    );
+    expect(Object.keys(rows)).toHaveLength(coded.length);
+  });
+
+  it.each(coded)('T-2120: the row of table 2 in the code: $name', (c) => {
+    expect(cellOf(targets, c.name, '받는 대상'), 'the cell in the document').toBe(c.takes);
+    expect(cellOf(targets, c.name, '상위로 올라가는가'), 'the cell in the document').toBe(c.climbs);
+    expect({ takes: c.row.takes, up: c.row.up }).toEqual(c.is);
+    expect(c.row.up.length > 0).toBe(c.climbs === '예');
+  });
+});
 
 describe('commands that go up from the empty default cell', () => {
   it('T-1721: remove region on the empty default cell goes up to the region around', missingGoesUp);

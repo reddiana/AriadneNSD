@@ -3,16 +3,10 @@
 import type { PastedDocumentPort, PickerItem, WriteResult } from '../contracts';
 import type { EditorMessage } from '../i18n/messages';
 import type { BranchPlace, DocIndex } from '../model/doc-index';
-import {
-  branchTarget,
-  branchesOf,
-  indexDoc,
-  isBranching,
-  placeOf,
-  seqOfBlock,
-} from '../model/doc-index';
+import { branchesOf, indexDoc, isBranching, placeOf, seqOfBlock } from '../model/doc-index';
 import type { ContainerTree } from '../model/container-tree';
 import type { PutSpot } from '../model/tree-place';
+import { spotOf } from '../model/tree-place';
 import { branchOf, chainOf } from '../model/tree-targets';
 import { drawnDiagrams } from '../navigation/navigate';
 import type { After, ClipboardPort, EditorSession } from '../session/session';
@@ -31,7 +25,6 @@ import type {
   Place,
   Result,
   Side,
-  Target,
   WrapKind,
 } from '@ariadne-nsd/core';
 import { addDefaultBranch, convertIfToCase, insertBranch } from '@ariadne-nsd/core';
@@ -288,31 +281,6 @@ export function headAction(
   return { reason: kind === 'method' ? 'reason.hasHead' : 'reason.eventNotExtracted' };
 }
 
-/**
- * What "새 Method로 빼기" takes: selected blocks, a fold region, or the blocks of a branch whose
- * label is selected (R-EDIT-19, UX BL4).
- */
-export function extractTarget(index: DocIndex, selection: Selection | null): Found<Target> {
-  if (selection === null) {
-    return { reason: 'reason.nothingSelected' };
-  }
-  switch (selection.kind) {
-    case 'blocks':
-      return { value: { kind: 'blocks', first: selection.anchor, last: selection.focus } };
-    case 'fold':
-      return { value: { kind: 'fold', fold: selection.fold } };
-    case 'peek':
-      return { reason: 'reason.peekReadOnly' };
-    case 'branchLabel': {
-      const target = branchTarget(index, selection.branch);
-      return target === null ? { reason: 'reason.notFound' } : { value: target };
-    }
-    case 'missingDefault':
-    case 'head':
-      return { reason: 'reason.selectBlocksToExtract' };
-  }
-}
-
 /** The Methods of the document in drawn order: the list a call block's target is chosen from. */
 export function methodsOf(index: DocIndex): ReadonlyArray<Diagram> {
   return drawnDiagrams(index).flatMap((id) => {
@@ -387,7 +355,6 @@ export type CommandContext = {
       readonly touched: ReadonlyArray<Id>;
     }) => After,
   ) => boolean;
-  readonly blocksOnly: (onEmptyCell: EditorMessage) => (state: EditorState) => Applies;
   /** The paste in flight: saving waits for it. */
   readonly pasting: { pending: Promise<void> };
 };
@@ -438,11 +405,14 @@ export function commandContext(deps: CommandDeps): CommandContext {
   const insertWhen =
     (side: Side) =>
     (state: EditorState): Applies => {
-      if (state.selection?.kind === 'head') {
-        // Below a header is the start of its body (M87 F4); above it there is nothing.
-        return side === 'after' ? true : 'reason.notOnHead';
+      // Where the table of places has a spot. Below a header is the start of its body
+      // (M87 F4); above it there is nothing.
+      const current = state.selection === null ? currentDiagram(index(), state) : null;
+      const spot = spotOf(session.tree(), state.selection, side, current);
+      if (spot.kind !== 'nowhere') {
+        return true;
       }
-      return true;
+      return spot.reason === 'aboveHead' ? 'reason.notOnHead' : 'reason.nothingSelected';
     };
 
   const runInsertBranch: CommandContext['runInsertBranch'] = (branch, side, fill, afterFill) => {
@@ -527,29 +497,6 @@ export function commandContext(deps: CommandDeps): CommandContext {
     }
   };
 
-  /**
-   * Commands that act on selected blocks, also the blocks of a branch whose label is selected
-   * (M87 F7). `onEmptyCell` is why one does not work on the empty default cell.
-   */
-  const blocksOnly =
-    (onEmptyCell: EditorMessage) =>
-    (state: EditorState): Applies => {
-      const selection = state.selection;
-      if (selection?.kind === 'branchLabel') {
-        return true;
-      }
-      if (selection?.kind === 'head') {
-        return 'reason.notOnHead';
-      }
-      if (selection?.kind === 'missingDefault') {
-        return onEmptyCell;
-      }
-      // A folded thing moves, goes and is copied whole (interaction rules "접기 · 펼치기").
-      return selection?.kind === 'blocks' || selection?.kind === 'fold'
-        ? true
-        : 'reason.nothingSelected';
-    };
-
   return {
     deps,
     session,
@@ -561,7 +508,6 @@ export function commandContext(deps: CommandDeps): CommandContext {
     insertWhen,
     runInsertBranch,
     putAt,
-    blocksOnly,
     pasting: { pending: Promise.resolve() },
   };
 }
