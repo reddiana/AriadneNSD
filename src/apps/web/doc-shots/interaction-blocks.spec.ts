@@ -167,7 +167,7 @@ test('the ten kinds of blocks', async ({ page }) => {
     loop('doWhile', '입력이 없다', [proc('다시 읽기')]),
     endless([proc('상태 점검')]),
     exitBlock('return 0'),
-    parallel('동시에', [[proc('센서')], [proc('모터')]]),
+    parallel('', [[proc('센서')], [proc('모터')]]),
     callBlock({ name: '기록' }, '합', ''),
   ]);
   await openModel(page, m, '블록 종류.ns.svg');
@@ -265,7 +265,22 @@ test('exit: insert and type', async ({ page }) => {
 });
 
 const threeBranches = (): Model =>
-  one([parallel('동시에', [[proc('센서 읽기')], [proc('모터 구동')], [proc('로그 기록')]])]);
+  one([parallel('', [[proc('센서 읽기')], [proc('모터 구동')], [proc('로그 기록')]])]);
+
+/** The page y of the middle of the top band of the parallel block (above its branches). */
+async function topBandY(page: Page): Promise<number> {
+  const paper = await paperBox(page);
+  const rects = await page.evaluate(() =>
+    [...document.querySelectorAll('.ans-document svg g rect')].map((r) => [
+      Number(r.getAttribute('y')),
+      Number(r.getAttribute('height')),
+    ]),
+  );
+  const [outer, ...rest] = rects;
+  if (outer === undefined) throw new Error('no rects');
+  const branchesStart = rest.reduce((min, [y = 0]) => Math.min(min, y), Infinity);
+  return paper.y + ((outer[0] ?? 0) + branchesStart) / 2;
+}
 
 /** The page y of the middle of the bottom band of the parallel block (below its branches). */
 async function bottomBandY(page: Page): Promise<number> {
@@ -289,9 +304,8 @@ test('parallel: select a branch or the block', async ({ page }) => {
   await deselect(page);
   // A branch: the part of the top band right above it (beside the text in the middle).
   const middleBranch = await drawnText(page, '모터 구동').boundingBox();
-  const textBox = await drawnText(page, '동시에').boundingBox();
-  if (middleBranch === null || textBox === null) throw new Error('no parallel block');
-  const branchClick = { x: middleBranch.x + 4, y: textBox.y + textBox.height / 2 };
+  if (middleBranch === null) throw new Error('no parallel block');
+  const branchClick = { x: middleBranch.x + 4, y: await topBandY(page) };
   await page.mouse.click(branchClick.x, branchClick.y);
   await settle(page);
   expect(await selectionText(page)).toContain('분기 2');
@@ -324,7 +338,7 @@ test('parallel: select a branch or the block', async ({ page }) => {
 });
 
 test('parallel: insert a branch, and the two-branch minimum', async ({ page }) => {
-  const two = (): Model => one([parallel('동시에', [[proc('센서 읽기')], [proc('모터 구동')]])]);
+  const two = (): Model => one([parallel('', [[proc('센서 읽기')], [proc('모터 구동')]])]);
   await openModel(page, two(), '병렬.ns.svg');
   await deselect(page);
   await select(page, '센서 읽기');
