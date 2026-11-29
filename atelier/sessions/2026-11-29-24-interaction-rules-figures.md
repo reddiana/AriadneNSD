@@ -23,7 +23,8 @@ tags:
 
 - 그림 112장(`docs/02-ux-design/assets/interaction-*.png`, 앞서 있던 3장 제외)을 조작 규칙의 1 ~ 7절(지금의 [[03-block-rules]] · [[04-navigation-and-selection]] · [[05-editing-commands]] · [[06-folding]] · [[07-drag-and-drop]])에 넣음: 블록 31, 이동과 선택 18, 편집 명령 27, 접기와 펴기 16, 여러 다이어그램의 배치 5, 실행 취소 3, 드래그 앤 드롭 12. 문서의 문장은 고치지 않고 그림과 이탤릭 설명 한 줄, 번호 딱지 · 색 띠를 쓴 그림에는 "범례" 줄.
 - 스크립트(`src/apps/web/doc-shots/`): 공용 헬퍼를 `support.ts`로 분리(`stepStrip` · `drawingPng` · `annotate` · 모델 빌더). 장면은 `interaction-blocks.spec.ts` · `interaction-call.spec.ts` · `interaction-edit.spec.ts` · `interaction-fold.spec.ts` · `interaction-drag.spec.ts` · `interaction-move.spec.ts` · `interaction-layout-undo.spec.ts`. 다시 찍기: `pnpm --filter @ariadne-nsd/web exec playwright test -c playwright.doc-shots.config.ts interaction-blocks`(스펙 이름을 바꿔 가며). `ux-design.spec.ts`는 헬퍼의 import만 바뀌었고 다시 돌리지 않음.
-- 검사: web 패키지의 타입 검사 · doc-shots의 lint · 문서 검사 통과. 앱의 동작은 바뀌지 않아 E2E는 하지 않음.
+- 검사: web 패키지의 타입 검사 · doc-shots의 lint · 문서 검사 통과. 앱의 동작은 바뀌지 않아 E2E는 하지 않음. 본체의 허락 뒤 전체 `pnpm check`(`SKIP_TIMING=1`)와 사이트 빌드(`SKIP_APP=1 bash site/build.sh`)를 통과함: 새 문서 다섯과 이름이 바뀐 셋의 페이지가 있고 옛 주소의 페이지는 없으며, 깨진 링크 경고 없음.
+- merge는 메인테이너가 승인함("merge 해주세요").
 
 ## 문서 나누기
 
@@ -54,5 +55,4 @@ tags:
 
 ## 다음 할 일
 
-- 사이트 빌드에서 새 문서 다섯과 주소가 바뀐 문서 셋을 확인.
 - 나뉜 문서에 남은 어색한 가리킴("이 절의 If · Case의 분기"처럼 문서 경계를 건너게 된 말)은 다음 문서 정리 때 손봄.
