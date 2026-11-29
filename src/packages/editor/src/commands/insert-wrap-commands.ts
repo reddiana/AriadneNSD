@@ -20,7 +20,7 @@ import {
   wrap,
 } from '@ariadne-nsd/core';
 import type { CommandContext } from './command-helpers';
-import { blockKinds, wrapKinds, currentDiagram } from './command-helpers';
+import { afterDelete, blockKinds, wrapKinds, currentDiagram } from './command-helpers';
 
 export function insertWrapCommands(ctx: CommandContext) {
   const { session, index, content, insertWhen, putAt } = ctx;
@@ -135,14 +135,21 @@ export function insertWrapCommands(ctx: CommandContext) {
   /**
    * Takes off a control block: the selected one, or the nearest one around the selection (UX Q8).
    * Blocks and a fold region inside it stay selected; the selected block itself, a branch label
-   * and the empty default cell go with it, so what came out is selected instead.
+   * and the empty default cell go with it, so what came out is selected instead. When nothing
+   * came out, what is selected is what a delete would select (UX UW1).
    */
   const runUnwrap = (block: ControlBlock, isSelected: boolean): void => {
     const result = unwrap(content(), {
       target: { kind: 'blocks', first: block.id, last: block.id },
       ids: session.ids(),
     });
-    const isApplied = session.commit(result, isSelected ? {} : keep);
+    const isNothingOut = result.ok && result.touched.length === 0;
+    const after = isNothingOut
+      ? afterDelete(index(), { kind: 'blocks', ids: [block.id] })
+      : isSelected
+        ? {}
+        : keep;
+    const isApplied = session.commit(result, after);
     if (isApplied) {
       session.notify(`notice.unwrapped.${block.kind}`);
     }
