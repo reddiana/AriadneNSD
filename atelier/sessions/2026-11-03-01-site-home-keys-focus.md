@@ -59,7 +59,7 @@ date: 2026-11-03
 | --- | --- |
 | 문서 사이트의 왼쪽 위 이름은 소개로, 탐색기에 "앱 열기", 탐색기에서 소개를 뺌 | `site/patch-quartz.mjs`, `site/quartz.layout.ts` |
 | `a p` = `o`, `A p` = `O` | [[ux-decisions#KP1. 처리 블록도 `a` + 종류 글자로\|KP1]], [[08-keymap]] |
-| 빈 블록에서도 `o` · `O`는 삽입 | [[ux-decisions#KP2. 빈 블록에서도 o · O는 삽입\|KP2]], [[02-interaction-rules#키보드로 이동하고 삽입하기]] |
+| 빈 블록에서도 `o` · `O`는 삽입 | [[ux-decisions#KP2. 빈 블록에서도 o · O는 삽입\|KP2]], [[04-navigation-and-selection#키보드로 이동하고 삽입하기]] |
 | 클릭하면 기다리던 키를 버림 | [[ux-decisions#K4. 클릭하면 기다리던 키를 버린다\|K4]], [[03-editor]] |
 | 캔버스 포커스 테두리는 1초만, 늘 보이기 설정 | [[ux-decisions#CF2. 캔버스의 포커스는 잠깐 보인다\|CF2]], [[09-visual-design#7.1 상태 표]] |
 | 결함 BUG-07 ~ 09 | [[defects]] |

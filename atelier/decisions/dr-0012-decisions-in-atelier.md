@@ -49,7 +49,7 @@ superseded-by:
 **대안 A.** 메인테이너가 시안 M25의 D1에서 1번(추천)을 골랐다 (2026-10-18).
 
 - 결정의 원본은 모두 `atelier/`에 둔다: 아키텍처는 ADR(`atelier/adr/`), 그 밖의 큰 결정은 DR(`atelier/decisions/dr-…`), 조작과 화면의 작은 결정은 **UX 결정 모음**(`atelier/decisions/ux-decisions.md`)에 물음 하나에 한 항목씩.
-- `docs/02-ux-design/05-ux-decisions`를 UX 결정 모음으로 옮겼다. 그 안의 **열린 물음**(Q1, Q2, Q4~Q6, Q8, Q11, Q12, Q19, Q20, Q10의 남은 것)은 [[02-interaction-rules#9. 미결정 사항]]으로 옮겼다. 열린 물음의 원본은 `docs/`다.
+- `docs/02-ux-design/05-ux-decisions`를 UX 결정 모음으로 옮겼다. 그 안의 **열린 물음**(Q1, Q2, Q4~Q6, Q8, Q11, Q12, Q19, Q20, Q10의 남은 것)은 [[02-interaction-rules#미결정 사항]]으로 옮겼다. 열린 물음의 원본은 `docs/`다.
 - `docs/`의 규칙에 단 날짜 꼬리표("(2026-10-18, 시안 M23의 MD1 1번)")는 UX 결정 모음의 항목으로 가는 링크로 바꾼다. 앞으로도 그렇게 단다.
 - UX 결정 모음은 ADR · DR과 달리 항목을 고칠 수 있다. 다시 정하면 그 항목에 "다시 정함 (날짜)"과 까닭을 덧붙인다(지금까지 05에서 하던 대로).
 
