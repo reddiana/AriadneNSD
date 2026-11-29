@@ -20,7 +20,13 @@ import {
   wrap,
 } from '@ariadne-nsd/core';
 import type { CommandContext } from './command-helpers';
-import { afterDelete, blockKinds, wrapKinds, currentDiagram } from './command-helpers';
+import {
+  afterDelete,
+  blockKinds,
+  wrapKinds,
+  currentDiagram,
+  selectTouched,
+} from './command-helpers';
 
 export function insertWrapCommands(ctx: CommandContext) {
   const { session, index, content, insertWhen, putAt } = ctx;
@@ -143,9 +149,10 @@ export function insertWrapCommands(ctx: CommandContext) {
       target: { kind: 'blocks', first: block.id, last: block.id },
       ids: session.ids(),
     });
-    const isNothingOut = result.ok && result.touched.length === 0;
+    // Nothing came out, or only the empty block that left with its diagram.
+    const isNothingOut = result.ok && selectTouched(result.content, result.touched) === null;
     const after = isNothingOut
-      ? afterDelete(index(), { kind: 'blocks', ids: [block.id] })
+      ? afterDelete(index(), session.state.doc.view, { kind: 'blocks', ids: [block.id] })
       : isSelected
         ? {}
         : keep;
