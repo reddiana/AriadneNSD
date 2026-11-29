@@ -29,6 +29,15 @@ const PUBLISHED = ["docs", "atelier", "til"]
 // 폴더째 펴내지 않는 곳에서 펴내는 문서
 const PUBLISHED_FILES = ["journal/name-story.md", "journal/logo-source.md"]
 const GITHUB = "https://github.com/reddiana/AriadneNSD/blob/main/"
+// 사이트에서는 앞의 번호를 뺀 이름으로 싣는 폴더: 저장소의 폴더 → 사이트의 폴더.
+// 경로로 건 위키링크도 함께 바꾼다(2026-11-29, 메인테이너: "publishing하면서 앞에 숫자를 빼주세요")
+const SITE_DIRS = { "atelier/05-bbs": "atelier/bbs", "atelier/06-chronicles": "atelier/chronicles" }
+const sitePath = (rel) => {
+  for (const [from, to] of Object.entries(SITE_DIRS)) {
+    if (rel === from || rel.startsWith(from + "/")) return to + rel.slice(from.length)
+  }
+  return rel
+}
 
 // 저장소의 모든 파일: 이름(확장자 .md는 뺀 것과 붙은 것 모두) → 저장소 안의 경로
 function walk(dir, out = []) {
@@ -96,10 +105,12 @@ function rewriteLine(line) {
           return `![[${rel}${m[2] ?? ""}${m[3] !== undefined ? (inner.includes("\\|") ? "\\|" : "|") + m[3] : ""}]]`
         }
         if (isPublished(rel)) {
+          const rest = `${m[2] ?? ""}${m[3] !== undefined ? (inner.includes("\\|") ? "\\|" : "|") + m[3] : ""}`
           // 폴더의 README는 사이트에서 그 폴더의 첫 페이지(index)다
-          if (!rel.endsWith("/README.md")) return whole
-          const dir = rel.replace(/\/README\.md$/, "")
-          return `${bang}[[${dir}/index${m[2] ?? ""}${m[3] !== undefined ? (inner.includes("\\|") ? "\\|" : "|") + m[3] : ""}]]`
+          if (rel.endsWith("/README.md")) return `${bang}[[${sitePath(rel.replace(/\/README\.md$/, ""))}/index${rest}]]`
+          // 경로로 건 링크는 사이트의 폴더 이름으로 바꾼다(이름만 건 링크는 Quartz가 찾음)
+          if (target.includes("/") && sitePath(target) !== target) return `${bang}[[${sitePath(target)}${rest}]]`
+          return whole
         }
         const label = (m[3] ?? target).trim()
         rewritten++
@@ -182,6 +193,9 @@ function addHeading(text, fileName) {
 fs.rmSync(content, { recursive: true, force: true })
 fs.mkdirSync(content, { recursive: true })
 for (const d of PUBLISHED) copyDir(path.join(repo, d), path.join(content, d))
+for (const [from, to] of Object.entries(SITE_DIRS)) {
+  if (fs.existsSync(path.join(content, from))) fs.renameSync(path.join(content, from), path.join(content, to))
+}
 for (const rel of publishedFiles) {
   const d = path.join(content, rel)
   fs.mkdirSync(path.dirname(d), { recursive: true })

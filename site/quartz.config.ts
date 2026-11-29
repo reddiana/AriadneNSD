@@ -89,7 +89,7 @@ const config: QuartzConfig = {
           const name = (f: typeof a) => slug(f).replace(/\/index$/, "").split("/").pop() ?? ""
           if (isFolder(a) !== isFolder(b)) return isFolder(a) ? -1 : 1
           const order = name(a).localeCompare(name(b), undefined, { numeric: true, sensitivity: "base" })
-          return !isFolder(a) && slug(a).startsWith("atelier/06-chronicles/01-sessions/") ? -order : order
+          return !isFolder(a) && slug(a).startsWith("atelier/chronicles/01-sessions/") ? -order : order
         },
       }),
       Plugin.TagPage(),
