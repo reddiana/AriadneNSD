@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1366" viewBox="0 0 1140 1366">
+<style>
+  text { font-family: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  .h1 { font-size: 22px; font-weight: 700; fill: #2a303a; }
+  .h2 { font-size: 13.5px; fill: #5a6372; }
+  .nt { font-size: 14.5px; font-weight: 700; }
+  .ns { font-size: 12.5px; fill: #3a4250; }
+  .bd { font-size: 14px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  .lb { font-size: 12.5px; fill: #2a303a; }
+  .yn { font-size: 12.5px; font-weight: 700; fill: #2a303a; }
+  .lane { font-size: 15px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+  .gt { font-size: 14px; font-weight: 700; }
+  .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6675"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#5d6675"/></marker></defs>
+<rect width="1140" height="1366" fill="#ffffff"/>
+<rect x="20" y="92" width="420" height="1024" rx="10" fill="#faf7fd" stroke="#8164b0" stroke-opacity=".45"/><rect x="20" y="92" width="420" height="36" rx="10" fill="#8164b0"/><rect x="20" y="118" width="420" height="10" fill="#8164b0"/><text x="230.0" y="116" class="lane">분신</text>
+<rect x="460" y="92" width="220" height="1024" rx="10" fill="#fefaf5" stroke="#c8813a" stroke-opacity=".45"/><rect x="460" y="92" width="220" height="36" rx="10" fill="#c8813a"/><rect x="460" y="118" width="220" height="10" fill="#c8813a"/><text x="570.0" y="116" class="lane">메인테이너</text>
+<rect x="700" y="92" width="420" height="1024" rx="10" fill="#f6f9fe" stroke="#4a6fb0" stroke-opacity=".45"/><rect x="700" y="92" width="420" height="36" rx="10" fill="#4a6fb0"/><rect x="700" y="118" width="420" height="10" fill="#4a6fb0"/><text x="910.0" y="116" class="lane">본체</text>
+<rect x="20" y="1142" width="1100" height="200" rx="10" fill="#f7f7f8" stroke="#9aa0aa" stroke-opacity=".6"/>
+<path d="M230.0,207 L230.0,231" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M230.0,290 L230.0,314" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M230.0,373 L230.0,397" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M230.0,456 L230.0,480" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M230.0,556 L230.0,580" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M230.0,639 L230.0,663" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M410,418.5 L730,418.5" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M730,446 L690,446 L690,496 L410,496" fill="none" stroke="#5d6675" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<path d="M410,555.5 L475,555.5" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<path d="M910.0,739 L910.0,763" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M910.0,822 L910.0,846" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M910.0,905 L910.0,929" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M910.0,988 L910.0,1012" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M410,692.5 L730,692.5" fill="none" stroke="#5d6675" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<path d="M475,177.5 L410,177.5" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M665,792.5 L730,792.5" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M605.0,1240 L605.0,1282" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M730,1219.0 L800,1219.0" fill="none" stroke="#5d6675" stroke-width="1.6" marker-end="url(#ah)"/>
+<g class="box" data-name="작별 인사"><rect class="frame" x="475" y="148" width="190" height="59" rx="7" fill="#fdf0e3" stroke="#c8813a" stroke-width="1.5"/><text x="489" y="174" class="nt" fill="#6b3d0f">작별 인사</text><text x="489" y="192" class="ns">= 그 브랜치의 merge 승인</text></g>
+<g class="box" data-name="작별 인사 또는 소임을 다 함"><polygon class="frame" points="62,148 398,148 410,177.5 398,207 62,207 50,177.5" fill="#ffffff" stroke="#6f7785" stroke-width="1.5"/><text x="68" y="174" class="nt" fill="#2a303a">작별 인사 또는 소임을 다 함</text><text x="68" y="192" class="ns">도는 에이전트가 모두 끝난 뒤</text></g>
+<g class="box" data-name="매듭과 같음"><rect class="frame" x="50" y="231" width="360" height="59" rx="7" fill="#f1ebf9" stroke="#8164b0" stroke-width="1.5"/><text x="118.28" y="257" class="nt" fill="#3b2566">매듭과 같음</text><text x="118.28" y="275" class="ns">세션 기록 · backlog · 배운 것 · 정리</text><rect x="64" y="245.5" width="44.28" height="30" rx="15" fill="#1f2a44"/><text x="86.14" y="265.5" class="bd">1–7</text></g>
+<g class="box" data-name="main을 자기 브랜치에 받음"><rect class="frame" x="50" y="314" width="360" height="59" rx="7" fill="#fff6d4" stroke="#c39a12" stroke-width="1.5"/><text x="64" y="340" class="nt" fill="#5c4500">main을 자기 브랜치에 받음</text><text x="64" y="358" class="ns">충돌을 풀고 테스트 목록 다시 생성</text></g>
+<g class="box" data-name="긴 작업 요청"><rect class="frame" x="50" y="397" width="360" height="59" rx="7" fill="#fff6d4" stroke="#c39a12" stroke-width="1.5"/><text x="64" y="423" class="nt" fill="#5c4500">긴 작업 요청</text><text x="64" y="441" class="ns">커밋 · 돌릴 것을 본체에</text></g>
+<g class="box" data-name="전체 검사 (자기 worktree)"><rect class="frame" x="50" y="480" width="360" height="76" rx="7" fill="#fff6d4" stroke="#c39a12" stroke-width="1.5"/><text x="104" y="506" class="nt" fill="#5c4500">전체 검사 (자기 worktree)</text><text x="104" y="524" class="ns">test-list:strict · pnpm check · e2e</text><text x="104" y="541" class="ns">실행과 실패 분석은 Sonnet 에이전트</text><circle cx="79" cy="518.0" r="15" fill="#1f2a44"/><text x="79.0" y="523.0" class="bd">8</text></g>
+<g class="box" data-name="커밋 (자기 브랜치)"><rect class="frame" x="50" y="580" width="360" height="59" rx="7" fill="#f1ebf9" stroke="#8164b0" stroke-width="1.5"/><text x="104" y="606" class="nt" fill="#3b2566">커밋 (자기 브랜치)</text><text x="104" y="624" class="ns">push는 본체가</text><circle cx="79" cy="609.5" r="15" fill="#1f2a44"/><text x="79.0" y="614.5" class="bd">9</text></g>
+<g class="box" data-name="본체에 보고"><rect class="frame" x="50" y="663" width="360" height="59" rx="7" fill="#fff6d4" stroke="#c39a12" stroke-width="1.5"/><text x="64" y="689" class="nt" fill="#5c4500">본체에 보고</text><text x="64" y="707" class="ns">기록 파일 · project-memory · “merge 하세요”</text></g>
+<g class="box" data-name="긴 작업 대기열"><rect class="frame" x="730" y="397" width="360" height="59" rx="7" fill="#fff6d4" stroke="#c39a12" stroke-width="1.5"/><text x="744" y="423" class="nt" fill="#5c4500">긴 작업 대기열</text><text x="744" y="441" class="ns">겹치지 않게 순서를 정해 허락</text></g>
+<g class="box" data-name="워커 수 고르기"><rect class="frame" x="475" y="526" width="190" height="59" rx="7" fill="#fdf0e3" stroke="#c8813a" stroke-width="1.5"/><text x="489" y="552" class="nt" fill="#6b3d0f">워커 수 고르기</text><text x="489" y="570" class="ns">PC가 불충분할 때만</text></g>
+<g class="box" data-name="main에 merge"><rect class="frame" x="730" y="663" width="360" height="76" rx="7" fill="#fff6d4" stroke="#c39a12" stroke-width="1.5"/><text x="744" y="689" class="nt" fill="#5c4500">main에 merge</text><text x="744" y="707" class="ns">충돌이 나면 abort, 분신에 돌려보냄</text><text x="744" y="724" class="ns">보관함(vault) 등록 빼기</text></g>
+<g class="box" data-name="매듭과 같음"><rect class="frame" x="730" y="763" width="360" height="59" rx="7" fill="#e6eefa" stroke="#4a6fb0" stroke-width="1.5"/><text x="798.28" y="789" class="nt" fill="#1d3566">매듭과 같음</text><text x="798.28" y="807" class="ns">inbox · 기록 · project-memory · outbox · timeline</text><rect x="744" y="777.5" width="44.28" height="30" rx="15" fill="#1f2a44"/><text x="766.14" y="797.5" class="bd">0–4</text></g>
+<g class="box" data-name="분신이 모두 끝나 merge됐나?"><polygon class="frame" points="742,846 1078,846 1090,875.5 1078,905 742,905 730,875.5" fill="#ffffff" stroke="#6f7785" stroke-width="1.5"/><text x="748" y="872" class="nt" fill="#2a303a">분신이 모두 끝나 merge됐나?</text><text x="748" y="890" class="ns">아니요면 남은 분신을 기다림</text></g>
+<g class="box" data-name="커밋 · push"><rect class="frame" x="730" y="929" width="360" height="59" rx="7" fill="#fff6d4" stroke="#c39a12" stroke-width="1.5"/><text x="784" y="955" class="nt" fill="#5c4500">커밋 · push</text><text x="784" y="973" class="ns">배포되는 코드가 바뀌면 판의 z를 올림</text><circle cx="759" cy="958.5" r="15" fill="#1f2a44"/><text x="759.0" y="963.5" class="bd">9</text></g>
+<g class="box" data-name="push 뒤"><rect class="frame" x="730" y="1012" width="360" height="76" rx="7" fill="#fff6d4" stroke="#c39a12" stroke-width="1.5"/><text x="744" y="1038" class="nt" fill="#5c4500">push 뒤</text><text x="744" y="1056" class="ns">Actions 페이지를 Chrome으로 엶</text><text x="744" y="1073" class="ns">project-memory “사이트에 있음” · 로컬 서버 끄기</text></g>
+<g class="box" data-name="“마무리”"><rect class="frame" x="475" y="763" width="190" height="59" rx="7" fill="#fdf0e3" stroke="#c8813a" stroke-width="1.5"/><text x="489" y="789" class="nt" fill="#6b3d0f">“마무리”</text><text x="489" y="807" class="ns">본체에게</text></g>
+<g class="box" data-name="스스로 보관"><rect class="frame" x="50" y="1198" width="360" height="59" rx="7" fill="#f1ebf9" stroke="#8164b0" stroke-width="1.5"/><text x="64" y="1224" class="nt" fill="#3b2566">스스로 보관</text><text x="64" y="1242" class="ns">archive_session("self")</text></g>
+<g class="box" data-name="다음 할 일이 분명한가?"><polygon class="frame" points="492,1198 718,1198 730,1219.0 718,1240 492,1240 480,1219.0" fill="#ffffff" stroke="#6f7785" stroke-width="1.5"/><text x="498" y="1224" class="nt" fill="#2a303a">다음 할 일이 분명한가?</text></g>
+<g class="box" data-name="새 세션을 새 본체로"><rect class="frame" x="480" y="1282" width="250" height="59" rx="7" fill="#e6eefa" stroke="#4a6fb0" stroke-width="1.5"/><text x="494" y="1308" class="nt" fill="#1d3566">새 세션을 새 본체로</text><text x="494" y="1326" class="ns">떼어 내고 지금 본체는 보관</text></g>
+<g class="box" data-name="/clear"><rect class="frame" x="800" y="1198" width="290" height="59" rx="7" fill="#e6eefa" stroke="#4a6fb0" stroke-width="1.5"/><text x="814" y="1224" class="nt" fill="#1d3566">/clear</text><text x="814" y="1242" class="ns">첫 메시지를 기다림</text></g>
+<text x="28" y="42" class="h1">마무리: 세션을 닫는 정리</text><text x="28" y="66" class="h2">매듭에 전체 검사 · merge · push가 더해진다. 노란 상자가 마무리에만 있는 일</text>
+<text x="570" y="410.5" class="lb halo" text-anchor="middle">요청</text>
+<text x="570" y="488" class="lb halo" text-anchor="middle">“지금 하세요”</text>
+<text x="570" y="684.5" class="lb halo" text-anchor="middle">merge 하세요</text>
+<text x="918.0" y="923" class="yn halo" text-anchor="start">예</text>
+<circle cx="51" cy="1168" r="15" fill="#1f2a44"/><text x="51.0" y="1173" class="bd">10</text><text x="76" y="1173" class="gt" fill="#2a303a">정리를 마친 뒤</text>
+<text x="480" y="1188" class="lb halo" text-anchor="start">분신이 모두 끝나 보관된 뒤</text>
+<text x="613.0" y="1258" class="yn halo" text-anchor="start">예</text>
+<text x="765.0" y="1211.0" class="yn halo" text-anchor="middle">아니요</text>
+</svg>

@@ -78,14 +78,14 @@ claude plugin install ariadne-nsd@ariadne-nsd
 | 데스크톱 앱 | | 내 컴퓨터의 `.ns` · `.ns.svg` 파일을 바로 열어 편집 | |
 | 그 뒤 | | Google Drive 연동, Confluence 앱, IDE 플러그인(VSCode · IntelliJ) | |
 
-날짜는 정하지 않았습니다. 단계를 정한 과정은 [DR-0018](atelier/decisions/dr-0018-release-stages.md)에, 기능마다의 우선순위는 [요구사항](docs/01-requirements/01-requirements.md)에 있습니다.
+날짜는 정하지 않았습니다. 단계를 정한 과정은 [DR-0018](atelier/02-decision-record/dr-0018-release-stages.md)에, 기능마다의 우선순위는 [요구사항](docs/01-requirements/01-requirements.md)에 있습니다.
 
 ## 어떻게 만들고 있나
 
 이 프로젝트는 **Claude Code를 처음 쓰는 백엔드 개발자**가 AI와 함께 프론트엔드 앱을 만들어 가는 과정이기도 합니다. 그 과정에서 겪은 실수와 배움도 그대로 남깁니다. 누구라도 이 기록을 따라가 보며 "나도 해 볼 수 있겠다"는 용기를 얻기를 바랍니다.
 
 1. **설계:** 요구사항부터 UX · 아키텍처 · 상세 설계까지 문서로 먼저 썼습니다. 결정의 근거는 결정 기록(ADR · DR)으로, 세션마다 의논한 것은 세션 기록으로 남깁니다.
-2. **시안과 프로토타입:** 말로 견주기 어려운 것은 그림으로 그려 놓고 골랐고, 버릴 프로토타입으로 요구사항을 써 보았습니다. 페이지마다 무엇을 견주어 왜 골랐는지 적혀 있습니다: [`atelier/sketchbook.md`](atelier/sketchbook.md)
+2. **시안과 프로토타입:** 말로 견주기 어려운 것은 그림으로 그려 놓고 골랐고, 버릴 프로토타입으로 요구사항을 써 보았습니다. 페이지마다 무엇을 견주어 왜 골랐는지 적혀 있습니다: [`atelier/03-sketchbook/README.md`](atelier/03-sketchbook/README.md)
 3. **MVP:** 그 설계대로 코드를 [`src/`](src/README.md)에서 새로 짜서 [v0.1.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.1.0)으로 펴냈고, 웹 1.0의 기능을 더한 [v0.2.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.2.0)까지 냈습니다.
 4. **웹 베타:** [v0.3.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.3.0)부터 널리 알리고 써 보며 다듬습니다. [v0.4.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.4.0)에서 Claude 스킬을 더했습니다.
 

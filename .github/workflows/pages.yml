@@ -1,4 +1,4 @@
-# 설계 문서를 GitHub Pages로 펴낸다 → atelier/decisions/dr-0013-publish-docs-github-pages.md
+# 설계 문서를 GitHub Pages로 펴낸다 → atelier/02-decision-record/dr-0013-publish-docs-github-pages.md
 #
 # 사이트: https://ariadnensd.com/ (2026-11-02까지 https://reddiana.github.io/AriadneNSD/ → DR-0021)
 #   /            웹 버전 앱 (src/apps/web)

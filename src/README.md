@@ -43,7 +43,7 @@ AriadneNSD의 코드입니다. 이 폴더(`src/`)가 pnpm 워크스페이스의 
 | `skills/ariadne-nsd/src/`                                 | 스킬의 엔진 · 명령줄과 테스트. 빌드하면 `plugin/skills/ariadne-nsd/scripts/nsd.mjs`가 됨 |
 | `skills/ariadne-nsd/plugin/`                              | Claude Code 플러그인(`.claude-plugin/plugin.json`). 그 안의 `skills/ariadne-nsd/`가 설치되는 스킬 폴더이고 claude.ai의 zip도 이것으로 만듦. 빌드한 `nsd.mjs`도 저장소에 넣음 |
 
-단위 테스트는 소스 옆의 `*.test.ts`, 벤치마크는 `*.bench.ts`입니다. 이렇게 나눈 이유와 정한 과정은 [ADR-0036](../atelier/adr/0036-code-layout.md)에 있습니다.
+단위 테스트는 소스 옆의 `*.test.ts`, 벤치마크는 `*.bench.ts`입니다. 이렇게 나눈 이유와 정한 과정은 [ADR-0036](../atelier/01-architecture-decision-record/0036-code-layout.md)에 있습니다.
 
 ## 준비
 
@@ -76,11 +76,11 @@ pnpm --filter @ariadne-nsd/web exec playwright install chromium   # E2E를 실�
 
 ## 판을 낼 때
 
-`main`에 push할 때마다 웹 앱이 사이트에 올라가지만, 버전은 판을 낼 때만 올립니다. 버전은 SemVer이고 단계(MVP → 웹 베타 → 웹 1.0)는 [DR-0018](../atelier/decisions/dr-0018-release-stages.md)이 정합니다. 파일 형식의 버전(`v1`)과는 따로 갑니다.
+`main`에 push할 때마다 웹 앱이 사이트에 올라가지만, 버전은 판을 낼 때만 올립니다. 버전은 SemVer이고 단계(MVP → 웹 베타 → 웹 1.0)는 [DR-0018](../atelier/02-decision-record/dr-0018-release-stages.md)이 정합니다. 파일 형식의 버전(`v1`)과는 따로 갑니다.
 
 - 1.0 전에는 기능을 더한 판이 `0.y.0`, 고치기만 한 판이 `0.y.z`입니다. 웹 1.0이 `1.0.0`입니다.
 - 같은 버전으로 다른 앱이 배포되면 안 됩니다. 그래서 `z`는 Claude가 묻지 않고 올립니다: push로 배포되는 앱 · 갤러리 · 스킬의 코드(테스트 밖)가 지난 태그와 다르면 그 push에 판을 함께 냅니다. 테스트 · 문서만 바뀌었으면 내지 않습니다.
-- `y`는 메인테이너가 정합니다. 사용자에게 보이는 새 기능(새 명령 · 블록 · 조작 · 화면)이 main에 들어오거나 단계의 문턱([DR-0018](../atelier/decisions/dr-0018-release-stages.md))에 닿으면 Claude가 제안합니다.
+- `y`는 메인테이너가 정합니다. 사용자에게 보이는 새 기능(새 명령 · 블록 · 조작 · 화면)이 main에 들어오거나 단계의 문턱([DR-0018](../atelier/02-decision-record/dr-0018-release-stages.md))에 닿으면 Claude가 제안합니다.
 - 패키지 넷(`apps/web`, `packages/core` · `editor` · `fonts`)의 `package.json`과 `packages/editor/src/version.ts`는 늘 같은 버전입니다. 어긋나면 `version.test.ts`가 실패합니다. 이 버전이 도움말 › AriadneNSD에 대하여에 보입니다.
 - Claude skill의 `skills/ariadne-nsd/package.json`과 `skills/ariadne-nsd/plugin/.claude-plugin/plugin.json`도 같은 버전으로 올립니다. 둘이 어긋나면 T-1474가 실패하고, 태그와 `plugin.json`이 다르면 Release 워크플로가 실패합니다. Claude Code의 사용자는 `plugin.json`의 버전이 바뀔 때 업데이트를 받습니다.
 

@@ -13,13 +13,12 @@ const explorer = () =>
   Component.Explorer({
     filterFn: (node) => node.slugSegment !== "tags" && node.slugSegment !== "about",
     sortFn: (a, b) => {
-      // 아뜰리에 바로 아래는 직접 정한 차례(파일과 폴더가 섞임이라 "폴더 먼저"보다 앞).
-      // 새 폴더 · 문서를 atelier 맨 위에 더하면 여기에도 더한다. 차례의 원본은 atelier/README.md의 구성 표.
-      // 직렬화되어 브라우저에서 돌므로 배열은 함수 안에 둔다. 차례는 메인테이너가 정함(2026-11-29).
-      const atelier = ["adr", "decisions", "sketchbook", "spikes", "records", "status", "backlog", "how-we-work", "inbox", "outbox", "sessions", "archive"]
-      if (a.slug.startsWith("atelier/") && b.slug.startsWith("atelier/")) {
-        const ia = atelier.indexOf(a.slugSegment)
-        const ib = atelier.indexOf(b.slugSegment)
+      // 아뜰리에의 bbs 안은 직접 정한 차례(2026-11-29, 메인테이너가 끌어서 정함). 문서를 더하면 여기에도 더한다.
+      // 직렬화되어 브라우저에서 돌므로 배열은 함수 안에 둔다
+      const bbs = ["backlog", "defects", "test-coverage", "inbox", "outbox", "project-memory", "promotion"]
+      if (a.slug.startsWith("atelier/bbs/") && b.slug.startsWith("atelier/bbs/")) {
+        const ia = bbs.indexOf(a.slugSegment)
+        const ib = bbs.indexOf(b.slugSegment)
         if (ia >= 0 && ib >= 0 && ia !== ib) return ia - ib
       }
       if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1

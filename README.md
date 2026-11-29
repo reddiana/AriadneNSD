@@ -78,14 +78,14 @@ The web version gets polished first, then the same editor extends to an Obsidian
 | Desktop app | | Opens and edits `.ns` and `.ns.svg` files on your computer directly | |
 | After that | | Google Drive integration, a Confluence app, IDE plugins (VS Code, IntelliJ) | |
 
-There are no dates. How the stages were decided is in [DR-0018](atelier/decisions/dr-0018-release-stages.md) (in Korean), and the priority of each feature is in the [requirements](docs/01-requirements/01-requirements.md) (in Korean).
+There are no dates. How the stages were decided is in [DR-0018](atelier/02-decision-record/dr-0018-release-stages.md) (in Korean), and the priority of each feature is in the [requirements](docs/01-requirements/01-requirements.md) (in Korean).
 
 ## How it's being made
 
 This project is also the story of a **backend developer using Claude Code for the first time** to build a frontend app together with AI. The mistakes and lessons along the way are kept as they happened. I hope anyone who follows these notes comes away thinking "I could do this too."
 
 1. **Design:** Everything from requirements through UX, architecture and detailed design was written down first. The reasons behind decisions are kept as decision records (ADRs and DRs), and what was discussed in each session is kept in session notes.
-2. **Mockups and prototypes:** Things that were hard to compare in words were drawn out first and then chosen, and the requirements were tried out on throwaway prototypes. Each page says what was compared and why one was chosen: [`atelier/sketchbook.md`](atelier/sketchbook.md) (in Korean)
+2. **Mockups and prototypes:** Things that were hard to compare in words were drawn out first and then chosen, and the requirements were tried out on throwaway prototypes. Each page says what was compared and why one was chosen: [`atelier/03-sketchbook/README.md`](atelier/03-sketchbook/README.md) (in Korean)
 3. **MVP:** The code was written fresh in [`src/`](src/README.md) following that design and released as [v0.1.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.1.0), followed by [v0.2.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.2.0) with some web 1.0 features added.
 4. **Web beta:** From [v0.3.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.3.0) on, it is being shared widely and refined through use. [v0.4.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.4.0) added the Claude skill.
 

@@ -8,7 +8,7 @@
 - **Claude 스킬 써 보기:** [README](README.ko.md#claude-스킬)대로 설치해 써 보고, 결과가 이상하면 대화의 요청과 함께 [이슈](https://github.com/reddiana/AriadneNSD/issues)로 알려 주세요.
 - **설계 문서 읽기:** https://ariadnensd.com/about/ko 에서 요구사항, UX 설계, 아키텍처, 상세 설계, 결정 기록과 아뜰리에(`atelier/`), 배운 것(`til/`, Today I Learned)을 읽을 수 있습니다. 저장소를 받아 [Obsidian](https://obsidian.md/)으로 열어도 됩니다(→ [README](README.ko.md#이-저장소를-읽는-법)).
 - **이슈 열기:** 물음, 제안, 문서의 틀린 곳, 시안을 보고 든 생각을 [이슈](https://github.com/reddiana/AriadneNSD/issues)로 남겨 주세요. 한국어든 영어든 괜찮습니다.
-- **문서 고치기:** 오타나 깨진 링크 같은 작은 고침은 바로 Pull Request를 보내셔도 됩니다. 결정을 바꾸는 고침은 먼저 이슈에서 이야기해 주세요. 결정의 근거는 `atelier/adr/`(ADR)와 `atelier/decisions/`(DR)에 있습니다.
+- **문서 고치기:** 오타나 깨진 링크 같은 작은 고침은 바로 Pull Request를 보내셔도 됩니다. 결정을 바꾸는 고침은 먼저 이슈에서 이야기해 주세요. 결정의 근거는 `atelier/01-architecture-decision-record/`(ADR)와 `atelier/02-decision-record/`(DR)에 있습니다.
 
 문서를 쓰는 규칙(파일 이름, 번호, 위키링크, 결정 기록의 형식)은 [CLAUDE.md](CLAUDE.md)의 "문서 작성 규칙"에 있습니다.
 

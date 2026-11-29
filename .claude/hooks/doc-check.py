@@ -23,7 +23,7 @@ def md_files():
 def checked(p):
     """검사할 문서인가. 지난 기록(세션 기록)은 그때의 모습이라 고치지 않는다."""
     r = p.relative_to(ROOT).as_posix()
-    return p.suffix == '.md' and r.split('/')[0] in DIRS and not r.startswith('atelier/sessions/')
+    return p.suffix == '.md' and r.split('/')[0] in DIRS and not r.startswith('atelier/06-chronicles/01-sessions/')
 
 
 def changed_files():

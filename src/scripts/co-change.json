@@ -43,7 +43,7 @@
       "then": [
         "docs/04-design/06-web.md",
         "src/apps/web/guide/llms.txt",
-        "atelier/adr/0043-share-link-in-fragment.md"
+        "atelier/01-architecture-decision-record/0043-share-link-in-fragment.md"
       ],
       "why": "공유 링크의 형태는 웹 설계 · AI용 안내서 · ADR-0043이 함께 기록한다. 링크 예제는 doctest가 열지만 설명은 사람이 검증한다"
     },
