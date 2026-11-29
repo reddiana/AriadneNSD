@@ -41,6 +41,12 @@ export type DrawingMessageKey =
   | 'if.no'
   /** The label of a Case's default branch when the user has not written one. */
   | 'case.default'
+  /**
+   * The kind of a header: the small label over a header drawn like a title, and the base of a new
+   * header's default name ("Event 1").
+   */
+  | 'head.event'
+  | 'head.method'
   /** A call block whose target has no name. */
   | 'call.noName'
   /** The row of a folded branch or loop body: "⋯ {count} blocks" after the dots (R-EDIT-13). */
@@ -64,6 +70,8 @@ const catalog: Readonly<Record<Locale, Readonly<Record<DrawingMessageKey, string
     'if.yes': 'true',
     'if.no': 'false',
     'case.default': 'default',
+    'head.event': 'Event',
+    'head.method': 'Method',
     'call.noName': '(no name)',
     'folded.count': '{count} blocks',
     'folded.countOne': '1 block',
@@ -76,6 +84,8 @@ const catalog: Readonly<Record<Locale, Readonly<Record<DrawingMessageKey, string
     'if.yes': '참',
     'if.no': '거짓',
     'case.default': 'default',
+    'head.event': 'Event',
+    'head.method': 'Method',
     'call.noName': '(이름 없음)',
     'folded.count': '블록 {count}개',
     'folded.countOne': '블록 1개',
@@ -88,6 +98,8 @@ const catalog: Readonly<Record<Locale, Readonly<Record<DrawingMessageKey, string
     'if.yes': 'ja',
     'if.no': 'nein',
     'case.default': 'sonst',
+    'head.event': 'Ereignis',
+    'head.method': 'Methode',
     'call.noName': '(ohne Namen)',
     'folded.count': '{count} Blöcke',
     'folded.countOne': '1 Block',

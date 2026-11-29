@@ -229,6 +229,7 @@ export function layout(doc: Doc): LayoutResult {
         kind: 'diagramHead',
         id: diagram.id,
         headKind: diagram.head.kind,
+        label: headLabel(context.locale, diagram.head.kind),
         style: headStyle,
         box: head,
         text: placedText(headText),
@@ -294,7 +295,7 @@ function measureDiagram(
   if (headStyle === 'title') {
     // A label line, the bold name, and a gap above the rule. The text lines up with the
     // diagram's left edge, so no padding is added (visual design 5).
-    const label = measureLine(headLabel(diagram.head.kind), fontSizes.secondary);
+    const label = measureLine(headLabel(context.locale, diagram.head.kind), fontSizes.secondary);
     width = Math.max(width, text.width, label);
     headHeight = geometry['size.title-tag'] + text.height + geometry['size.title-gap'];
   } else {
@@ -304,9 +305,9 @@ function measureDiagram(
   return { diagram, width, headHeight, bodyHeight: body.height, headText: text };
 }
 
-/** The small label above a header drawn like a title. The same words in every language. */
-export function headLabel(kind: 'event' | 'method'): string {
-  return kind === 'event' ? 'Event' : 'Method';
+/** The small label above a header drawn like a title, in the drawing language (ADR-0041). */
+export function headLabel(locale: Locale, kind: 'event' | 'method'): string {
+  return drawingMessage(locale, `head.${kind}`);
 }
 
 type Placed = { readonly measure: DiagramMeasure; readonly x: number; readonly y: number };

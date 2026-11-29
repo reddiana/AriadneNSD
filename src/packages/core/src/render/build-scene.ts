@@ -3,7 +3,7 @@
 import { blockFont } from '@ariadne-nsd/fonts';
 
 import { geometry } from '../layout/geometry';
-import { foldedDotsRoom, headLabel } from '../layout/layout';
+import { foldedDotsRoom } from '../layout/layout';
 import type { Box, BranchLabel, LayoutNode, LayoutResult, PlacedText } from '../layout/types';
 import type { Id, TextKind } from '../model/types';
 import { fontSizes, lineHeight } from '../text/measure-text';
@@ -353,7 +353,7 @@ function diagramHead(ctx: Painter, node: Extract<LayoutNode, { kind: 'diagramHea
       anchor: 'start',
       fontSize: fontSizes.secondary,
       fill: colors['text.muted'],
-      runs: [{ text: headLabel(node.headKind), weight: 400 }],
+      runs: [{ text: node.label, weight: 400 }],
       halo: null,
     });
     node.text.lines.forEach((line, index) => {

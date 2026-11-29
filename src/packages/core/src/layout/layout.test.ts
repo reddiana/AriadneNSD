@@ -2,6 +2,7 @@ import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
 import type { Block, Diagram, Doc } from '../model/types';
+import { buildScene } from '../render/build-scene';
 import {
   arm,
   branch,
@@ -15,6 +16,7 @@ import {
   whileBlock,
   inLocale,
 } from '../render/testing';
+import { defaultTheme } from '../render/theme';
 import { layout } from './layout';
 import type { Box, LayoutNode, LayoutResult } from './types';
 
@@ -349,6 +351,24 @@ describe('layout: headers (02-layout 1.5)', () => {
     const doc = diagramsDoc('title', [['d1', method(wide), 'x']]);
     const head = nodeOf(layout(doc), 'diagramHead', 'd1');
     expect(head.box).toEqual({ x: 24, y: 24, width: 195, height: 40 });
+  });
+
+  it('T-2443 · R-NFR-04: the label over a header like a title is in the drawing language', () => {
+    const labels = (locale: 'en' | 'ko' | 'de'): string[] => {
+      const doc = diagramsDoc('title', [
+        ['d1', event('main'), 'x'],
+        ['d2', method('sort'), 'x'],
+      ]);
+      const drawn = buildScene(layout(inLocale(doc, locale)), defaultTheme);
+      return drawn.elements.flatMap((element) =>
+        element.kind === 'text' && element.fill === defaultTheme.colors['text.muted']
+          ? element.runs.map((run) => run.text)
+          : [],
+      );
+    };
+    expect(labels('de')).toEqual(['Ereignis', 'Methode']);
+    expect(labels('en')).toEqual(['Event', 'Method']);
+    expect(labels('ko')).toEqual(['Event', 'Method']);
   });
 
   it('T-0466: a diagram without a header has no header node and is clicked on its blocks', () => {
