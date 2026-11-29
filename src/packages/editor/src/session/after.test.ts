@@ -26,7 +26,7 @@ const insertAfter = (engine: TestEngine, kind: 'process' | 'endless') =>
   });
 
 describe('what commit selects (C3)', () => {
-  it('T-2408 · ADR-0056: with nothing said it selects what the command touched; `created` opens its field, and a kind without a text is only selected', () => {
+  it('T-2408 · QA-22: with nothing said it selects what the command touched; `created` opens its field, and a kind without a text is only selected', () => {
     const engine = testEngine(contentOf([proc('b1')]));
     select(engine, 'b1');
     const plain = insertAfter(engine, 'process');
@@ -51,7 +51,7 @@ describe('what commit selects (C3)', () => {
     expect(engine.session.state.editing).toBeNull();
   });
 
-  it('T-2409 · ADR-0056: `keep` leaves the selection, and selects what was touched when the selection goes with the change', () => {
+  it('T-2409 · QA-22: `keep` leaves the selection, and selects what was touched when the selection goes with the change', () => {
     const engine = testEngine(contentOf([proc('b1'), proc('b2')]));
     select(engine, 'b1');
     engine.session.commit(editText(engine.content(), { node: 'b2', text: 'x' }), keep);
@@ -79,7 +79,7 @@ describe('the text typed into a field opened by a command (C4)', () => {
     return engine;
   };
 
-  it('T-2410 · ADR-0056: after another undo step is made while the field is open, the text is a step of its own; with none it joins the step that opened the field', () => {
+  it('T-2410 · QA-22: after another undo step is made while the field is open, the text is a step of its own; with none it joins the step that opened the field', () => {
     const joined = opened();
     const stepsJoined = joined.session.state.undo.length;
     joined.session.commitEditing('x');
@@ -113,7 +113,7 @@ describe('the text typed into a field opened by a command (C4)', () => {
     body: { blocks: [proc('p9')], folds: [] },
   };
 
-  it('T-2411 · UX UN4: the name typed after changing a call to a written name is one step with the change; one undo brings the Method back', async () => {
+  it('T-2411 · QA-22 · UX UN4: the name typed after changing a call to a written name is one step with the change; one undo brings the Method back', async () => {
     const base = contentOf([call]);
     const engine = testEngine({ ...base, diagrams: [...base.diagrams, method] });
     select(engine, 'c1');
@@ -129,7 +129,7 @@ describe('the text typed into a field opened by a command (C4)', () => {
     expect(blockOf(engine, 'c1')).toMatchObject({ target: { kind: 'local', diagram: 'd2' } });
   });
 
-  it('T-2412 · ADR-0056: closing the field of the empty default cell keeps a selection moved elsewhere', () => {
+  it('T-2412 · QA-22: closing the field of the empty default cell keeps a selection moved elsewhere', () => {
     const engine = testEngine(
       contentOf([caseBlock('k1', [arm('r1', '1', [proc('b2')])], null), proc('b3')]),
     );
