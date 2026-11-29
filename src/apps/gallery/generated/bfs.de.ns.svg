@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="561" height="504" viewBox="0 0 561 504">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="eba0bb6131f73f88fd1bf736519db9fea1de51026da1e96a1910f6c93988f77b"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="cb30676a4ec8d73293d7e9de517397cae9bf54cc7611af0f7be3e1e4ee6b1ad5"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 1,
@@ -129,7 +129,7 @@
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
-<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">bfs(grid, start, goal)</tspan></text>
 <path d="M24 64 L537 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="513" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>

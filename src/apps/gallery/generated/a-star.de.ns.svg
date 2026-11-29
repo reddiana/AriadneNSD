@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="857" height="680" viewBox="0 0 857 680">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="405c0450c7e99b05cda8f7634405a84609aa5947f73d035103c4c322c6e6a9fb"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="0c78349bcdcc2b11254cdaa0e16d1f605d3fea1e4c968096dc49194d75b2859d"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 1,
@@ -210,7 +210,7 @@
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
-<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">a_star(graph, start, goal, h)</tspan></text>
 <path d="M24 64 L626 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="602" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -269,7 +269,7 @@
 <path d="M580.5 580.5 L589.5 571.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
 <rect x="24" y="624" width="602" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="644" font-size="13" fill="#151a22" xml:space="preserve">return None    # kein Weg</text>
-<text x="670" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="670" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="670" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">reconstruct(came_from, u)</tspan></text>
 <path d="M670 64 L833 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="670" y="64" width="163" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>

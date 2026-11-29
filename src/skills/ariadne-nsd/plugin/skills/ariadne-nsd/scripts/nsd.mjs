@@ -1929,9 +1929,13 @@ var catalog = {
 		"if.yes": "true",
 		"if.no": "false",
 		"case.default": "default",
+		"head.event": "Event",
+		"head.method": "Method",
 		"call.noName": "(no name)",
 		"folded.count": "{count} blocks",
+		"folded.countOne": "1 block",
 		"fold.more": "{text} and {count} more",
+		"fold.moreOne": "{text} and 1 more",
 		"fold.empty": "(empty block)",
 		"endless.name": "(endless loop)"
 	},
@@ -1939,9 +1943,13 @@ var catalog = {
 		"if.yes": "참",
 		"if.no": "거짓",
 		"case.default": "default",
+		"head.event": "Event",
+		"head.method": "Method",
 		"call.noName": "(이름 없음)",
 		"folded.count": "블록 {count}개",
+		"folded.countOne": "블록 1개",
 		"fold.more": "{text} 외 {count}개",
+		"fold.moreOne": "{text} 외 1개",
 		"fold.empty": "(빈 블록)",
 		"endless.name": "(무한 반복)"
 	},
@@ -1949,9 +1957,13 @@ var catalog = {
 		"if.yes": "ja",
 		"if.no": "nein",
 		"case.default": "sonst",
+		"head.event": "Ereignis",
+		"head.method": "Methode",
 		"call.noName": "(ohne Namen)",
 		"folded.count": "{count} Blöcke",
+		"folded.countOne": "1 Block",
 		"fold.more": "{text} und {count} weitere",
+		"fold.moreOne": "{text} und 1 weiterer",
 		"fold.empty": "(leerer Block)",
 		"endless.name": "(Endlosschleife)"
 	}
@@ -2780,6 +2792,7 @@ function layout(doc) {
 				kind: "diagramHead",
 				id: diagram.id,
 				headKind: diagram.head.kind,
+				label: headLabel(context.locale, diagram.head.kind),
 				style: headStyle,
 				box: head,
 				text: placedText(headText)
@@ -2838,7 +2851,7 @@ function measureDiagram(context, diagram, headStyle) {
 	const text = measureText(diagram.head.text);
 	let headHeight;
 	if (headStyle === "title") {
-		const label = measureLine(headLabel(diagram.head.kind), fontSizes.secondary);
+		const label = measureLine(headLabel(context.locale, diagram.head.kind), fontSizes.secondary);
 		width = Math.max(width, text.width, label);
 		headHeight = geometry["size.title-tag"] + text.height + geometry["size.title-gap"];
 	} else {
@@ -2853,9 +2866,9 @@ function measureDiagram(context, diagram, headStyle) {
 		headText: text
 	};
 }
-/** The small label above a header drawn like a title. The same words in every language. */
-function headLabel(kind) {
-	return kind === "event" ? "Event" : "Method";
+/** The small label above a header drawn like a title, in the drawing language (ADR-0041). */
+function headLabel(locale, kind) {
+	return drawingMessage(locale, `head.${kind}`);
 }
 /**
 * Places the diagrams (02-layout 1.7): Events and diagrams without a header on the left, Methods
@@ -2991,14 +3004,18 @@ function defaultFoldName(words, blocks) {
 	const text = (first === void 0 ? "" : nameText(words, first)).split("\n")[0] ?? "";
 	const shown = text === "" ? drawingMessage(words.locale, "fold.empty") : text;
 	const rest = blocks.length - 1;
-	return rest > 0 ? drawingMessage(words.locale, "fold.more", {
+	if (rest === 0) return shown;
+	const key = rest === 1 ? "fold.moreOne" : "fold.more";
+	return drawingMessage(words.locale, key, {
 		text: shown,
 		count: rest
-	}) : shown;
+	});
 }
 /** The words of a folded row: "n blocks" in the drawing language. */
 function foldedWords(context, seq) {
-	return drawingMessage(context.locale, "folded.count", { count: countBlocks(seq) });
+	const count = countBlocks(seq);
+	const key = count === 1 ? "folded.countOne" : "folded.count";
+	return drawingMessage(context.locale, key, { count });
 }
 /**
 * Measures a sequence. `insets` is how far framed items sit inside the frame around the sequence,
@@ -4126,7 +4143,7 @@ function diagramHead(ctx, node) {
 			fontSize: fontSizes.secondary,
 			fill: colors["text.muted"],
 			runs: [{
-				text: headLabel(node.headKind),
+				text: node.label,
 				weight: 400
 			}],
 			halo: null

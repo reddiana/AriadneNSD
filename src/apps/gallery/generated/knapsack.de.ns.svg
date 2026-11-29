@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="705" height="654" viewBox="0 0 705 654">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="1d3735bdfe3c2f0417185762489a49b7ca9e61bc25ae15e2e702b5c026b50b3f"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="e682ac5c8501f34a3892e257391ba130496efc514d093ef5d7bdbc70702668d4"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 1,
@@ -175,7 +175,7 @@
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
-<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">knapsack(w, v, W)</tspan></text>
 <path d="M24 64 L681 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="657" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>

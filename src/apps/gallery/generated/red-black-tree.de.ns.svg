@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1849" height="1054" viewBox="0 0 1849 1054">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="dd65b8b288428625f7b324906269e736ebef9dbf8557eba6ed994414b7c79d91"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="bc6fbf130a97599153a51d907fb924b54fdf5359edcf561b318a724f0ddc5fbc"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 1,
@@ -594,7 +594,7 @@
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
-<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">rb_insert(T, z)</tspan></text>
 <path d="M24 64 L286 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="82" width="262" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -643,7 +643,7 @@
 <path d="M31 514 L31 546" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <path d="M279 514 L279 546" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <text x="41" y="534" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">rb_insert_fixup</tspan>(T, z)</text>
-<text x="24" y="602" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="602" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="619" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">rb_insert_fixup(T, z)</tspan></text>
 <path d="M24 630 L1428 630" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="630" width="1404" height="368" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -729,7 +729,7 @@
 <text x="1080" y="986" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">left_rotate</tspan>(T, z.parent.parent)</text>
 <rect x="24" y="998" width="1404" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="1018" font-size="13" fill="#151a22" xml:space="preserve">T.root.color = BLACK    # die Wurzel ist immer schwarz</text>
-<text x="1472" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="1472" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="1472" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">left_rotate(T, x)</tspan></text>
 <path d="M1472 64 L1825 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="1472" y="64" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -768,7 +768,7 @@
 <text x="1482" y="388" font-size="13" fill="#151a22" xml:space="preserve">y.left = x</text>
 <rect x="1472" y="400" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="1482" y="420" font-size="13" fill="#151a22" xml:space="preserve">x.parent = y</text>
-<text x="1472" y="488" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="1472" y="488" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="1472" y="505" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">right_rotate(T, x)</tspan></text>
 <path d="M1472 516 L1825 516" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="1472" y="516" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>

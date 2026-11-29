@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="2400" height="1524" viewBox="0 0 2400 1524">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="4cf9347961fb1ad922e062c74bceaed111c28d99c67bfe745a0b2434e201f2c0"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="3d38ddf3402d5def261e2cf1e619521d9d85be506709aef942587bf3676373a8"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 1,
@@ -447,7 +447,7 @@
                           {
                             "id": "b47",
                             "kind": "process",
-                            "text": "Meinen Commit-Index erhöhen\n(auf den kleineren Wert von Commit-Index\ndes Leaders und meinem letzten Index)"
+                            "text": "Meinen Commit-Index erhöhen\n(auf den kleineren Wert aus dem Commit-Index\ndes Leaders und meinem letzten Index)"
                           },
                           {
                             "id": "b48",
@@ -725,7 +725,7 @@
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
-<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Ereignis</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Wenn der Wahl-Timer abläuft</tspan></text>
 <path d="M24 64 L447 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="423" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -748,7 +748,7 @@
 <rect x="76" y="258" width="371" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="86" y="278" font-size="13" fill="#151a22" xml:space="preserve">Wahlanfrage an alle Peers senden</text>
 <text x="86" y="296" font-size="13" fill="#151a22" xml:space="preserve">(Amtszeit, Index und Amtszeit meines letzten Eintrags)</text>
-<text x="24" y="364" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="364" font-size="12" fill="#5a6476" xml:space="preserve">Ereignis</text>
 <text x="24" y="381" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Wenn eine Wahlanfrage eintrifft</tspan></text>
 <path d="M24 392 L852 392" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="392" width="828" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -791,7 +791,7 @@
 <text x="562" y="654" font-size="13" fill="#151a22" xml:space="preserve">Antworten: abgelehnt</text>
 <rect x="702" y="586" width="150" height="144" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="712" y="606" font-size="13" fill="#151a22" xml:space="preserve">Antworten: abgelehnt</text>
-<text x="24" y="786" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="786" font-size="12" fill="#5a6476" xml:space="preserve">Ereignis</text>
 <text x="24" y="803" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Wenn eine Wahlantwort eintrifft</tspan></text>
 <path d="M24 814 L573 814" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="814" width="549" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -831,7 +831,7 @@
 <rect x="521" y="928" width="52" height="194" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <circle cx="547" cy="1025" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
 <path d="M542.5 1029.5 L551.5 1020.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<text x="24" y="1178" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="1178" font-size="12" fill="#5a6476" xml:space="preserve">Ereignis</text>
 <text x="24" y="1195" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Wenn der Heartbeat-Timer abläuft</tspan></text>
 <path d="M24 1206 L266 1206" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="1206" width="242" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -846,7 +846,7 @@
 <rect x="214" y="1254" width="52" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <circle cx="240" cy="1270" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
 <path d="M235.5 1274.5 L244.5 1265.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<text x="24" y="1342" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="1342" font-size="12" fill="#5a6476" xml:space="preserve">Ereignis</text>
 <text x="24" y="1359" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Wenn eine Client-Anfrage eintrifft</tspan></text>
 <path d="M24 1370 L610 1370" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="1370" width="586" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -863,7 +863,7 @@
 <text x="41" y="1488" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Log an alle Peers senden</tspan></text>
 <rect x="304" y="1418" width="306" height="82" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="314" y="1438" font-size="13" fill="#151a22" xml:space="preserve">Dem Client die Adresse des Leaders mitteilen</text>
-<text x="896" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="896" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Ereignis</text>
 <text x="896" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Wenn eine Log-Replikationsanfrage eintrifft</tspan></text>
 <path d="M896 64 L1732 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="896" y="64" width="836" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -905,7 +905,7 @@
 <text x="1543" y="397" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
 <rect x="1079" y="402" width="418" height="68" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="1089" y="422" font-size="13" fill="#151a22" xml:space="preserve">Meinen Commit-Index erhöhen</text>
-<text x="1089" y="440" font-size="13" fill="#151a22" xml:space="preserve">(auf den kleineren Wert von Commit-Index</text>
+<text x="1089" y="440" font-size="13" fill="#151a22" xml:space="preserve">(auf den kleineren Wert aus dem Commit-Index</text>
 <text x="1089" y="458" font-size="13" fill="#151a22" xml:space="preserve">des Leaders und meinem letzten Index)</text>
 <rect x="1079" y="470" width="418" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <path d="M1086 470 L1086 502" fill="none" stroke="#5b77ad" stroke-width="1"/>
@@ -918,7 +918,7 @@
 <text x="1089" y="522" font-size="13" fill="#151a22" xml:space="preserve">Antworten: erfolgreich</text>
 <rect x="1549" y="290" width="183" height="244" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="1559" y="310" font-size="13" fill="#151a22" xml:space="preserve">Antworten: fehlgeschlagen</text>
-<text x="896" y="590" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="896" y="590" font-size="12" fill="#5a6476" xml:space="preserve">Ereignis</text>
 <text x="896" y="607" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Wenn eine Log-Replikationsantwort eintrifft</tspan></text>
 <path d="M896 618 L1882 618" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="896" y="618" width="986" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -955,7 +955,7 @@
 <rect x="1563" y="714" width="319" height="162" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="1573" y="734" font-size="13" fill="#151a22" xml:space="preserve">Nächsten Index des Peers um eins verringern</text>
 <text x="1573" y="752" font-size="13" fill="#151a22" xml:space="preserve">(beim nächsten Heartbeat wird erneut gesendet)</text>
-<text x="1970" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="1970" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="1970" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Log an alle Peers senden</tspan></text>
 <path d="M1970 64 L2279 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="1970" y="64" width="309" height="168" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -968,7 +968,7 @@
 <text x="2002" y="184" font-size="13" fill="#151a22" xml:space="preserve">Log-Replikationsanfrage senden</text>
 <text x="2002" y="202" font-size="13" fill="#151a22" xml:space="preserve">(Amtszeit, vorheriger Index und Amtszeit,</text>
 <text x="2002" y="220" font-size="13" fill="#151a22" xml:space="preserve">Einträge, Commit-Index)</text>
-<text x="1970" y="288" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="1970" y="288" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="1970" y="305" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Festgeschriebene Einträge auf die Zustandsmaschine anwenden</tspan></text>
 <path d="M1970 316 L2376 316" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="1970" y="316" width="406" height="176" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -987,7 +987,7 @@
 <rect x="2312" y="460" width="64" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <circle cx="2344" cy="476" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
 <path d="M2339.5 480.5 L2348.5 471.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<text x="1970" y="548" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="1970" y="548" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="1970" y="565" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Zum Follower zurückstufen</tspan></text>
 <path d="M1970 576 L2335 576" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="1970" y="576" width="365" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>

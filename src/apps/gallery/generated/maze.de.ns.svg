@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="689" height="520" viewBox="0 0 689 520">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="f20df3d3efddbf9e2610cb0378bae2aa2fd5bab0588ca88d62748c023ed44e38"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="a8f0d149eaffbf6dbd4c4d4b4012d9912f516cd9d901ee002e6c2c05067c7622"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 1,
@@ -196,7 +196,7 @@
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
-<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Ereignis</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">main()</tspan></text>
 <path d="M24 64 L305 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="281" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -214,7 +214,7 @@
 <text x="34" y="196" font-size="13" fill="#151a22" xml:space="preserve">draw_thread(path)</text>
 <rect x="155" y="176" width="150" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="165" y="196" font-size="13" fill="#151a22" xml:space="preserve">print("kein Ausweg")</text>
-<text x="393" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="393" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="393" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">solve(maze, p)</tspan></text>
 <path d="M393 64 L665 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="393" y="64" width="272" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
