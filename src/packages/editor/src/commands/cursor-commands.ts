@@ -13,6 +13,7 @@ import type { Id } from '@ariadne-nsd/core';
 import { moveBranch, moveDiagram, moveTo } from '@ariadne-nsd/core';
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
+import { isUnlabeledBranch } from '../model/doc-index';
 import { moveStep } from '../model/tree-place';
 import type { CommandContext } from './command-helpers';
 import { branchOfSelection, fieldOfSelection } from './command-helpers';
@@ -24,7 +25,7 @@ export function cursorCommands(ctx: CommandContext) {
 
   /** What a move to the side says when the branch it moved is not what was selected (C1). */
   const movedBranchNotice = (branch: Id): EditorMessage =>
-    index().branches.get(branch)?.block.kind === 'parallel'
+    isUnlabeledBranch(index(), branch)
       ? 'notice.movedParallelBranch'
       : message('notice.movedBranch', { label: session.labelText(branch) });
 

@@ -9,7 +9,7 @@ import type { CommandSpec } from '../contracts';
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import type { DocIndex } from '../model/doc-index';
-import { indexDoc } from '../model/doc-index';
+import { indexDoc, isUnlabeledBranch } from '../model/doc-index';
 import type { ContainerTree } from '../model/container-tree';
 import type { FoldItem, FoldTarget } from '../model/tree-targets';
 import { foldTargets } from '../model/tree-targets';
@@ -142,8 +142,8 @@ function foldNotice(session: EditorSession, target: FoldTarget, close: boolean):
         name: session.foldName(of.fold),
       });
     case 'branch':
-      // A parallel block's branches have no label.
-      if (index.branches.get(of.branch)?.block.kind === 'parallel') {
+      // A branch without a label has none to name.
+      if (isUnlabeledBranch(index, of.branch)) {
         return close ? 'notice.foldedParallelBranch' : 'notice.unfoldedParallelBranch';
       }
       return message(close ? 'notice.foldedBranch' : 'notice.unfoldedBranch', {

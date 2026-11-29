@@ -22,6 +22,7 @@ import {
   defaultFoldName,
   drawingMessage,
   forgetRetargeted,
+  hasUnlabeledBranches,
   headName,
   pathSeparator,
   renderDoc,
@@ -347,7 +348,7 @@ export class EditorSession {
       }
       case 'branchLabel': {
         const place = index.branches.get(selection.branch);
-        if (place?.block.kind === 'parallel') {
+        if (place !== undefined && hasUnlabeledBranches(place.block)) {
           return message('selection.parallelBranch', { number: place.column + 1 });
         }
         return message('selection.branchLabel', { label: this.labelText(selection.branch) });

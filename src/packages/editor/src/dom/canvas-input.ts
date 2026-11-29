@@ -7,7 +7,7 @@ import type { ContextMenuRequest } from '../contracts';
 import type { Hit, Point } from '../input/hit-test';
 import { hitTest, selectionOfHit } from '../input/hit-test';
 import { strokeOf } from '../input/keys';
-import { ancestorsOf } from '../model/doc-index';
+import { ancestorsOf, isUnlabeledBranch } from '../model/doc-index';
 import { hasFurther } from '../navigation/navigate';
 import { toShown } from '../navigation/shown-selection';
 import type { EditorSession } from '../session/session';
@@ -53,7 +53,7 @@ export type InputHost = {
   readonly zoomTo: (zoom: number, anchor: Point | null) => void;
   readonly selectionAnchor: () => Point | null;
   readonly schedule: () => void;
-  /** The block (or parallel branch) under the pointer, drawn by the edit layer. */
+  /** The block (or unlabeled branch) under the pointer, drawn by the edit layer. */
   readonly hover: () => Id | null;
   readonly setHover: (block: Id | null) => void;
 };
@@ -365,8 +365,8 @@ export class CanvasInput {
   }
 
   /**
-   * What the hover outline goes on: a block, or a parallel block's branch when the pointer is on
-   * the part of the top band that selects it (UX PH1).
+   * What the hover outline goes on: a block, or an unlabeled branch when the pointer is on the
+   * part of the top band that selects it (UX PH1).
    */
   private hoverOf(hit: Hit | null): Id | null {
     if (hit?.kind === 'block') {
@@ -375,9 +375,7 @@ export class CanvasInput {
     if (hit?.kind !== 'branchLabel' || hit.branch === null) {
       return null;
     }
-    const isParallel =
-      this.session.shown().index.branches.get(hit.branch)?.block.kind === 'parallel';
-    return isParallel ? hit.branch : null;
+    return isUnlabeledBranch(this.session.shown().index, hit.branch) ? hit.branch : null;
   }
 
   private onPointerUp(event: PointerEvent): void {
@@ -431,8 +429,8 @@ export class CanvasInput {
       case 'branchLabel':
         if (hit.branch === null) {
           field = { kind: 'missingDefault', block: hit.block };
-        } else if (shown.index.branches.get(hit.branch)?.block.kind === 'parallel') {
-          // A parallel branch has no label: its top band holds the block's text (M84 B1).
+        } else if (isUnlabeledBranch(shown.index, hit.branch)) {
+          // A branch without a label: the band above it holds the block's text (M84 B1).
           field = this.session.blockField(hit.block);
         } else {
           field = { kind: 'branchLabel', branch: hit.branch };

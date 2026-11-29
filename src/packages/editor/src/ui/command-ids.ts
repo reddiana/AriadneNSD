@@ -2,22 +2,13 @@
 // (ADR-0033); these are the few places where the UI attaches its own behaviour to an id.
 
 import type { ToolbarBlockKind } from './engine-api';
+import { blockKinds, isControlKind } from './engine-api';
 
 /**
- * The block icons of the toolbar, in toolbar order (06-web 7): the five, then the endless loop,
- * exit and parallel blocks (sketch M84 B2). For has no button but is listed (UX TB1).
+ * The block icons of the toolbar, in toolbar order (06-web 7). For has no button but is listed
+ * (UX TB1).
  */
-export const toolbarBlockKinds: ReadonlyArray<ToolbarBlockKind> = [
-  'process',
-  'if',
-  'case',
-  'while',
-  'for',
-  'doWhile',
-  'endless',
-  'exit',
-  'parallel',
-];
+export const toolbarBlockKinds: ReadonlyArray<ToolbarBlockKind> = blockKinds;
 
 /** The toolbar icon id of a block kind (`ToolbarPlace.icon`). */
 export function blockIconId(kind: ToolbarBlockKind): string {
@@ -43,9 +34,9 @@ export function blockIconCommand(
   return `block.insert.${kind}`;
 }
 
-/** Whether a block icon's kind can wrap blocks: a process or exit block holds nothing. */
+/** Whether a block icon's kind can wrap blocks: a kind that holds nothing cannot. */
 export function canWrap(kind: ToolbarBlockKind): boolean {
-  return kind !== 'process' && kind !== 'exit';
+  return isControlKind(kind);
 }
 
 /** The toolbar's zoom buttons, as [zoom out] [NN%] [zoom in] (06-web 7, M76 Z1). */

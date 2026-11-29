@@ -1,6 +1,6 @@
 // The interfaces between the editor and a shell (03-editor 6, ADR-0031, ADR-0033).
 // Required interfaces (ports) are implemented by the shell; provided ones by the editor.
-import type { Doc, Rendering } from '@ariadne-nsd/core';
+import type { Doc, NewBlockKind, Rendering } from '@ariadne-nsd/core';
 import type { Subsetter } from '@ariadne-nsd/fonts';
 
 import type { Message } from './i18n/messages';
@@ -307,8 +307,7 @@ export type PromptOptions = {
 export type ContextMenuRequest = { readonly x: number; readonly y: number };
 
 /** The block kinds of the toolbar's block icons. */
-export type ToolbarBlockKind =
-  'process' | 'if' | 'case' | 'while' | 'for' | 'doWhile' | 'endless' | 'exit' | 'parallel';
+export type ToolbarBlockKind = NewBlockKind;
 
 /** The editor as the shell sees it (03-editor 6). */
 // eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- a contract the shell implements (coding guide 4)

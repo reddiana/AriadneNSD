@@ -10,7 +10,15 @@ import type {
   Reason,
   Result,
 } from '@ariadne-nsd/core';
-import { addDefaultBranch, editCall, editHead, editText, headName } from '@ariadne-nsd/core';
+import {
+  addDefaultBranch,
+  editCall,
+  editHead,
+  editText,
+  hasText,
+  hasUnlabeledBranches,
+  headName,
+} from '@ariadne-nsd/core';
 
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
@@ -79,11 +87,11 @@ export class TextEditing {
         if (block === undefined) {
           return { reason: 'reason.notFound' };
         }
-        if (block.kind === 'endless') {
-          // An endless loop has no text (UX EL1).
-          return { reason: 'reason.endlessHasNoText' };
+        if (block.kind === 'call') {
+          return { reason: 'reason.unsupported' };
         }
-        return block.kind === 'call' ? { reason: 'reason.unsupported' } : { text: block.text };
+        // A kind without a text cannot be edited (UX EL1).
+        return hasText(block) ? { text: block.text } : { reason: 'reason.endlessHasNoText' };
       }
       case 'branchLabel': {
         const place = index.branches.get(field.branch);
@@ -93,8 +101,8 @@ export class TextEditing {
         if (place.isDefault) {
           return { reason: 'reason.defaultLabelFixed' };
         }
-        if (place.block.kind === 'parallel') {
-          // A parallel block's branches have no label; its text is edited on the block (M84 B1).
+        if (hasUnlabeledBranches(place.block)) {
+          // Such branches have no label; the text is edited on the block (M84 B1).
           return { reason: 'reason.parallelBranchHasNoLabel' };
         }
         return { text: this.session.labelText(field.branch) };

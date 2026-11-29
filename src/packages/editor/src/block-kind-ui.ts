@@ -1,0 +1,40 @@
+// How the editor's UI offers each creatable block kind (ADR-0055, 06-web 7, 03-keymap):
+// its letter after `a`, `A` and `s`, whether it has a toolbar button, and the toolbar and menu
+// order. Kept in `editor`, not in core's table: keys and buttons are screen choices.
+import type { NewBlockKind, WrapKind } from '@ariadne-nsd/core';
+import { isControlKind } from '@ariadne-nsd/core';
+
+/** One creatable block kind's key letter and toolbar presence. */
+export type BlockKindUi = {
+  /** The second key after `a` (insert below), `A` (insert above) and, for control blocks, `s` (wrap). */
+  readonly letter: string;
+  /** Whether the toolbar shows a block button for it. For has none: it looks like While (UX TB1). */
+  readonly hasToolbarIcon: boolean;
+};
+
+/**
+ * Every creatable block kind in toolbar and menu order (06-web 7): the five, then the endless
+ * loop, exit and parallel blocks (sketch M84 B2). Adding a kind to core's table fails to compile
+ * until it is placed here.
+ */
+export const blockKindUi = {
+  // `a p` / `A p` are `o` / `O` written like the other kinds (UX KP1).
+  process: { letter: 'p', hasToolbarIcon: true },
+  if: { letter: 'i', hasToolbarIcon: true },
+  case: { letter: 'k', hasToolbarIcon: true },
+  while: { letter: 'w', hasToolbarIcon: true },
+  for: { letter: 'f', hasToolbarIcon: false },
+  doWhile: { letter: 'd', hasToolbarIcon: true },
+  // UX EL1 · XB1 · PB1: `e` endless loop, `x` exit, `t` parallel (thread, together).
+  endless: { letter: 'e', hasToolbarIcon: true },
+  exit: { letter: 'x', hasToolbarIcon: true },
+  parallel: { letter: 't', hasToolbarIcon: true },
+} as const satisfies Readonly<Record<NewBlockKind, BlockKindUi>>;
+
+/** The creatable block kinds in toolbar and menu order. */
+export const blockKinds = Object.keys(blockKindUi) as ReadonlyArray<NewBlockKind>;
+
+/** The kinds a selection can be wrapped in, in toolbar and menu order. */
+export const wrapKinds: ReadonlyArray<WrapKind> = blockKinds.filter((kind): kind is WrapKind =>
+  isControlKind(kind),
+);

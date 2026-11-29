@@ -2,6 +2,7 @@
 // from the toolbar, the drag label, and scrolling at the canvas edge. The canvas view draws the
 // drop place from `current`.
 import type { Id, Locale } from '@ariadne-nsd/core';
+import { hasText } from '@ariadne-nsd/core';
 
 import { runDrop } from '../commands/drop-command';
 import { formatMessage } from '../i18n/messages';
@@ -73,7 +74,7 @@ export class CanvasDrag {
     }
     const [first] = source.blocks;
     const firstBlock = first === undefined ? undefined : index.blocks.get(first)?.block;
-    const text = firstBlock !== undefined && 'text' in firstBlock ? firstBlock.text : '';
+    const text = firstBlock !== undefined && hasText(firstBlock) ? firstBlock.text : '';
     this.beginDrag(source, text.split('\n')[0] ?? '', null, event);
   }
 
@@ -89,7 +90,7 @@ export class CanvasDrag {
     }
     const [first] = blocks;
     const firstBlock = first === undefined ? undefined : index.blocks.get(first)?.block;
-    const text = firstBlock !== undefined && 'text' in firstBlock ? firstBlock.text : '';
+    const text = firstBlock !== undefined && hasText(firstBlock) ? firstBlock.text : '';
     this.beginDrag({ kind: 'blocks', target, blocks }, text.split('\n')[0] ?? '', null, event);
   }
 
@@ -113,7 +114,7 @@ export class CanvasDrag {
     const [first] = blocks;
     const firstBlock = first === undefined ? undefined : index.blocks.get(first)?.block;
     // The label is the region's name, or its first block's text as for dragged blocks.
-    const blockText = firstBlock !== undefined && 'text' in firstBlock ? firstBlock.text : '';
+    const blockText = firstBlock !== undefined && hasText(firstBlock) ? firstBlock.text : '';
     const text = mark?.name ?? blockText;
     const label = text.split('\n')[0] ?? '';
     this.beginDrag({ kind: 'blocks', target: { kind: 'fold', fold }, blocks }, label, null, event);

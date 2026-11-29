@@ -218,6 +218,9 @@ export type BranchingKind = KindsOf<'branching'>;
 /** The kinds of the control blocks: the blocks that hold other blocks. */
 export type ControlKind = LoopKind | BranchingKind;
 
+/** A control block: a loop or branching block. */
+export type ControlBlock = Extract<Block, { readonly kind: ControlKind }>;
+
 /** A branching block. */
 export type BranchingBlock = Extract<Block, { readonly kind: BranchingKind }>;
 
@@ -226,8 +229,22 @@ export type FixedBranchingKind = {
   [K in BranchingKind]: Table[K]['branches']['isFixed'] extends true ? K : never;
 }[BranchingKind];
 
+/** The branching kinds whose branches are a list editing may lengthen and shorten (Case, parallel). */
+export type ListBranchingKind = Exclude<BranchingKind, FixedBranchingKind>;
+
 /** A branching block whose branches are a list editing may lengthen and shorten. */
-export type ListBranchingBlock = Exclude<BranchingBlock, { readonly kind: FixedBranchingKind }>;
+export type ListBranchingBlock = Extract<BranchingBlock, { readonly kind: ListBranchingKind }>;
+
+/** The branching kinds whose branches have no labels (parallel). */
+export type UnlabeledBranchingKind = {
+  [K in BranchingKind]: Table[K]['branches']['hasLabels'] extends false ? K : never;
+}[BranchingKind];
+
+/** A branching block whose branches have no labels. */
+export type UnlabeledBranchingBlock = Extract<
+  BranchingBlock,
+  { readonly kind: UnlabeledBranchingKind }
+>;
 
 /** A block with a text of its own. */
 export type TextBlock = Extract<Block, { readonly text: string }>;
@@ -236,6 +253,11 @@ export type TextBlock = Extract<Block, { readonly text: string }>;
 export type NewBlockKind = {
   [K in BlockKind]: Table[K]['create'] extends null ? never : K;
 }[BlockKind];
+
+/** The creatable block kinds that have no text of their own (endless loop). */
+export type NoTextBlockKind = {
+  [K in NewBlockKind]: Table[K]['text'] extends null ? K : never;
+}[NewBlockKind];
 
 /** The control block kinds a selection can be wrapped in (R-EDIT-06). */
 export type WrapKind = NewBlockKind & ControlKind;
@@ -270,13 +292,18 @@ export function isControlKind(kind: BlockKind): kind is ControlKind {
 }
 
 /** Whether a block holds other blocks. */
-export function isControlBlock(block: Block): boolean {
+export function isControlBlock(block: Block): block is ControlBlock {
   return isControlKind(block.kind);
 }
 
 /** Whether a block has branches side by side (If, Case, parallel). */
 export function isBranching(block: Block): block is BranchingBlock {
   return blockDescriptors[block.kind].group === 'branching';
+}
+
+/** Whether a block has branches without labels (parallel). */
+export function hasUnlabeledBranches(block: Block): block is UnlabeledBranchingBlock {
+  return isBranching(block) && !blockDescriptors[block.kind].branches.hasLabels;
 }
 
 /** Whether a block has a text of its own. */

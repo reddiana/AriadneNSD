@@ -11,7 +11,7 @@ import type {
   Target,
   WrapKind,
 } from '@ariadne-nsd/core';
-import { geometry } from '@ariadne-nsd/core';
+import { geometry, isControlKind } from '@ariadne-nsd/core';
 
 import type { ContainerTree } from '../model/container-tree';
 import type { DocIndex } from '../model/doc-index';
@@ -215,9 +215,9 @@ function dropAt(
 
 /**
  * A drop on a block that goes beside it instead (interaction rules 7): dragged blocks go to the
- * nearer side (they hold their own blocks, so they wrap nothing), a process or exit block goes
- * below (it holds nothing, UX XB1). An empty block, a branch label and the empty default cell
- * take what is dropped on them.
+ * nearer side (they hold their own blocks, so they wrap nothing), a kind that holds nothing goes
+ * below (UX XB1). An empty block, a branch label and the empty default cell take what is dropped
+ * on them.
  */
 function besideOf(index: DocIndex, pointed: Pointed, source: DragSource): Pointed {
   const { zone } = pointed;
@@ -284,7 +284,7 @@ function wrapOn(
   source: DragSource,
   selection: Selection | null,
 ): Drop | null | undefined {
-  if (source.kind !== 'new' || source.blockKind === 'process' || source.blockKind === 'exit') {
+  if (source.kind !== 'new' || !isControlKind(source.blockKind)) {
     return undefined;
   }
   const kind = source.blockKind;

@@ -1,5 +1,8 @@
 // The key table and the key reader (03-editor 4, 03-keymap). The table is data: the shortcut
 // list, the command palette and the menus show the same entries as the dispatcher uses.
+import { isControlKind } from '@ariadne-nsd/core';
+
+import { blockKindUi, blockKinds, wrapKinds } from '../block-kind-ui';
 import type { SelectionKind } from '../state/selection';
 
 /**
@@ -20,36 +23,32 @@ export type KeyBinding = {
   readonly isDisplayOnly?: boolean;
 };
 
-/** The block kind letters after `a`, `A` and `s` (03-keymap). `c` (call) only inserts, `p` (process) only inserts. */
-export const kindLetters = [
-  ['i', 'if'],
-  ['k', 'case'],
-  ['w', 'while'],
-  ['f', 'for'],
-  ['d', 'doWhile'],
-  // UX EL1 · PB1: `e` endless loop, `t` parallel (thread, together).
-  ['e', 'endless'],
-  ['t', 'parallel'],
-] as const;
+/**
+ * The block kind letters after `a`, `A` and `s` (03-keymap), from the UI's table of kinds: every
+ * kind inserts, a kind that holds blocks also wraps. `a p` / `A p` are `o` / `O` written like the
+ * other kinds (UX KP1). The kinds that wrap are listed before the others that only insert.
+ */
+const letterKinds = [
+  ...blockKinds.filter((kind) => kind === 'process'),
+  ...wrapKinds,
+  ...blockKinds.filter((kind) => kind !== 'process' && !isControlKind(kind)),
+];
 
 const insertBindings: ReadonlyArray<KeyBinding> = [
-  // `a p` / `A p` are `o` / `O` written like the other kinds (UX KP1).
-  { keys: 'a p', command: 'block.insert.process' },
-  { keys: 'A p', command: 'block.insertBefore.process' },
-  ...kindLetters.flatMap(([letter, kind]) => [
-    { keys: `a ${letter}`, command: `block.insert.${kind}` },
-    { keys: `A ${letter}`, command: `block.insertBefore.${kind}` },
-    { keys: `s ${letter}`, command: `block.wrap.${kind}` },
-  ]),
-  // An exit block holds nothing, so it only inserts (UX XB1).
-  { keys: 'a x', command: 'block.insert.exit' },
-  { keys: 'A x', command: 'block.insertBefore.exit' },
+  ...letterKinds.flatMap((kind) => {
+    const { letter } = blockKindUi[kind];
+    return [
+      { keys: `a ${letter}`, command: `block.insert.${kind}` },
+      { keys: `A ${letter}`, command: `block.insertBefore.${kind}` },
+      ...(isControlKind(kind) ? [{ keys: `s ${letter}`, command: `block.wrap.${kind}` }] : []),
+    ];
+  }),
   { keys: 'a c', command: 'block.insert.call' },
   { keys: 'A c', command: 'block.insertBefore.call' },
 ];
 
-const visualWrapBindings: ReadonlyArray<KeyBinding> = kindLetters.map(([letter, kind]) => ({
-  keys: `s ${letter}`,
+const visualWrapBindings: ReadonlyArray<KeyBinding> = wrapKinds.map((kind) => ({
+  keys: `s ${blockKindUi[kind].letter}`,
   command: `block.wrap.${kind}`,
   mode: 'visual' as const,
 }));
