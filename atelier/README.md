@@ -24,7 +24,7 @@ updated: 2026-12-02
 
 ## 구성
 
-질문 하나에 문서 하나입니다. 한 항목은 한 곳에만 적고, 다른 문서에서는 링크로 가리킵니다. 늘 여는 문서([[backlog]] · [[defects]] · [[test-coverage]] · [[inbox]] · [[outbox]] · [[project-memory]])는 저장소 맨 위의 `bureau/`에, 지나온 기록([[chronicles/01-sessions/README|세션 기록]] · [[requirement-changes]] · [[promotion]] · [[chronicles/98-fossils/README|98-fossils/]])은 맨 위의 `chronicles/`에 있습니다 → [[bureau/README|Bureau]] · [[chronicles/README|Chronicles]].
+질문 하나에 문서 하나입니다. 한 항목은 한 곳에만 적고, 다른 문서에서는 링크로 가리킵니다. 늘 여는 문서([[backlog]] · [[defects]] · [[test-coverage]] · [[inbox]] · [[outbox]] · [[project-memory]])는 저장소 맨 위의 `bureau/`에, 지나온 기록([[chronicles/sessions/README|세션 기록]] · [[requirement-changes]] · [[promotion]] · [[chronicles/fossils/README|fossils/]])은 맨 위의 `chronicles/`에 있습니다 → [[bureau/README|Bureau]] · [[chronicles/README|Chronicles]].
 
 | 위치 | 내용 |
 | --- | --- |

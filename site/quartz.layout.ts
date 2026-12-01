@@ -21,6 +21,15 @@ const explorer = () =>
         const ib = bbs.indexOf(b.slugSegment)
         if (ia >= 0 && ib >= 0 && ia !== ib) return ia - ib
       }
+      // chronicles 안은 세션 기록 → 화석 → 그림 차례(알파벳 순서를 덮어씀)
+      if (a.slug.startsWith("chronicles/") && b.slug.startsWith("chronicles/")) {
+        const cr = ["sessions", "fossils", "assets"]
+        const ca = cr.indexOf(a.slugSegment)
+        const cb = cr.indexOf(b.slugSegment)
+        if (ca >= 0 && cb >= 0 && ca !== cb) return ca - cb
+        if (ca >= 0 && cb < 0 && a.isFolder) return -1
+        if (cb >= 0 && ca < 0 && b.isFolder) return 1
+      }
       if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
       // 맨 위에서는 문서(docs), 아뜰리에(atelier), 사무실(bureau), 지나온 기록(chronicles), 배운 것(til) 차례
       const first = ["docs", "atelier", "bureau", "chronicles", "til"]
