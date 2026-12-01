@@ -223,6 +223,7 @@ MVP의 범위와 출시 단계, 문제를 받는 곳, 결정 기록과 설계 �
 | M94 | 아뜰리에 폴더 구성 (2026-11-29) | `atelier/` 맨 위의 낱개 문서를 어디에 둘지 다섯 안. **정함(메인테이너, 2026-11-29): 4안** — 계속 쌓이는 기록은 `records/`, 끝난 문서는 `archive/`, 프로토타입의 상태는 `spikes/`. 같은 날 메인테이너가 직접 번호 붙은 폴더로 다시 옮김(→ [[atelier/README#구성\|아뜰리에의 구성]]) | https://claude.ai/artifact/6CtWvQSUcRm18XKnXQipEB | `journal/assets/2026-11-29-atelier-layout-study.html` |
 | M95 | commit 규칙의 그림 (2026-11-29, 결정함: 2번) | [[0056-field-table-and-commit-defaults\|ADR-0056]]의 그림 2를 NS 차트로 바꿀지: 1번 갈래만(추천), 2번 `keep`을 If로 펼침, 3번 지금의 Mermaid flowchart. 정함(메인테이너, 2026-11-29): 2번 | https://claude.ai/artifact/TZpoSNSxnpB3AbpfTyFGHv | `journal/assets/2026-11-29-adr-0056-figure2-study.html` |
 | M96 | 독일어 그림의 머리글 라벨 (2026-11-29, 결정함: 1번) | 헤더 모양 "제목처럼"의 라벨이 모든 언어에서 `Event` · `Method`인 것: 1번 독일어는 라벨과 새 헤더의 기본 이름을 Ereignis · Methode로(추천), 2번 라벨만, 3번 그대로. 지금의 한국어 그림을 참고로 함께. 정함(메인테이너, 2026-11-29): 1번, 구현함 | — | `journal/assets/2026-11-29-de-head-label-study.html` |
+| M97 | 문서 사이트의 `docs/` 폴더 이름 (2026-12-02, 결정함: 2번 Design) | 탐색기에서 "문서"로 보이는 이름: 1번 요구사항과 설계(추천), 2번 Design, 3번 Specification, 4번 애플리케이션 문서. 보이는 이름만 바꾸는 것과 폴더 이름까지 바꾸는 것의 범위. 정함(메인테이너, 2026-12-02): 2번(추천은 1번), 폴더 이름 `docs/`는 그대로. 같은 때 `atelier/`의 보이는 이름 "아뜰리에"도 불어 `Atelier`로(메인테이너: "아뜰리에도 한글로 하지 말고 불어로 합시다.") | https://claude.ai/artifact/AJ8KJACTpDo2G5dEBmnheV | `journal/assets/2026-12-02-docs-folder-name-study.html` |
 
 ## 공개와 사본
 

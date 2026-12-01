@@ -1,11 +1,11 @@
 ---
-title: 문서
+title: Design
 aliases:
   - AriadneNSD
-updated: 2026-11-27
+updated: 2026-12-02
 ---
 
-# 문서
+# Design
 
 NS 차트(Nassi-Shneiderman Diagram)를 그리는 프로그램입니다. 웹(정적 페이지), Obsidian 플러그인, 데스크톱 앱을 먼저 만들고, 그 위에 Google Drive · Confluence · IDE 플러그인 · Claude skill이 연동됩니다 → [[01-requirements#2. 배포 대상]]. 지금 나와 있는 것은 웹(베타)과 Claude skill(베타)입니다.
 

@@ -1,0 +1,89 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M97 docs 폴더 이름</title>
+<style>
+/* 탐색기 견본은 펴낸 사이트(Quartz)의 색을 그대로 쓴다. 선택지마다 같은 틀, 이름만 다름 */
+:root { --bg:#f3f4f5; --panel:#ffffff; --site:#faf8f8; --line:#d9dce1; --fg:#2b2b2b; --soft:#5d6470;
+  --dim:#8b909a; --link:#284b63; --mark:#c2410c; --markfg:#ffffff; --hl:#fdecdf; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#121316; --panel:#1b1d21; --site:#161618; --line:#33363d; --fg:#ebebec; --soft:#b3b8c2; --dim:#868b95; --link:#9cc3dc; --mark:#e2733f; --markfg:#161618; --hl:#3a2a1f; color-scheme: dark } }
+:root[data-theme="dark"] { --bg:#121316; --panel:#1b1d21; --site:#161618; --line:#33363d; --fg:#ebebec; --soft:#b3b8c2; --dim:#868b95; --link:#9cc3dc; --mark:#e2733f; --markfg:#161618; --hl:#3a2a1f; color-scheme: dark }
+body { background:var(--bg); color:var(--fg); font:14px/1.65 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  padding-block:24px; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); }
+main { max-width:1100px; margin:0 auto; }
+h1 { font-size:21px; margin:0 0 8px; } h2 { font-size:16px; margin:28px 0 10px; }
+p { margin:0 0 10px; max-width:75ch; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr)); gap:14px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px; min-width:0; }
+.card.pick { border:2px solid var(--mark); padding:13px; }
+.card h3 { margin:0 0 10px; font-size:15px; display:flex; align-items:center; gap:8px; }
+.tag { flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--mark); color:var(--markfg); font-size:15px; font-weight:700; }
+.tag.now { background:var(--dim); }
+.site { background:var(--site); border:1px solid var(--line); border-radius:6px; padding:10px 12px; font-size:13px; }
+.crumb { color:var(--link); font-size:12px; }
+.title { font-size:22px; font-weight:700; margin:2px 0 8px; line-height:1.35; }
+.ex-h { font-weight:700; border-top:1px solid var(--line); padding-top:8px; margin-bottom:2px; }
+.ex { list-style:none; margin:0; padding:0; color:var(--soft); }
+.ex li { line-height:1.85; }
+.ex .f { color:var(--link); font-weight:700; }
+.ex .d1 { padding-left:16px; } .ex .d2 { padding-left:32px; }
+.ex .new span { background:var(--hl); outline:1px solid var(--mark); border-radius:3px; padding:0 4px; }
+ul.why { margin:10px 0 0; padding-left:18px; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; background:var(--panel); font-size:13px; }
+th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+</style>
+<main>
+<h1>M97: 문서 사이트에서 <code>docs/</code> 폴더의 이름</h1>
+<p>지금은 탐색기에 "문서"로 보입니다. <code>docs/</code>에는 요구사항, UX 설계, 아키텍처, 상세 설계, 파일 형식 명세, 용어집, 코딩 가이드가 있습니다. 아래 견본은 이름만 바꾼 탐색기와 그 첫 페이지의 제목입니다. 하위 폴더 이름은 지금 사이트에 보이는 그대로입니다.</p>
+<div class="cards" id="cards"></div>
+
+<h2>담는 범위와 겹침</h2>
+<div class="scroll"><table>
+<tr><th>이름</th><th><code>01-requirements</code></th><th>설계(<code>02</code>~<code>04</code>, <code>07</code>)</th><th><code>05-spec</code></th><th>하위 이름과 겹침</th></tr>
+<tr><td>1 요구사항과 설계</td><td>이름에 있음</td><td>이름에 있음</td><td>설계의 산출물</td><td>없음</td></tr>
+<tr><td>2 Design</td><td>빠짐(요구사항과 설계는 다른 단계)</td><td>맞음</td><td>설계의 산출물</td><td><code>02-ux-design</code>, <code>04-design</code></td></tr>
+<tr><td>3 Specification</td><td>요구사항 명세로 맞음</td><td>아키텍처, 코딩 가이드는 명세라 하기 어려움</td><td>맞음</td><td><code>05-spec</code></td></tr>
+<tr><td>4 애플리케이션 문서</td><td>들어감</td><td>들어감</td><td>들어감</td><td>없음</td></tr>
+</table></div>
+<p style="margin-top:10px">용어집은 어느 이름에서도 참고 자료입니다. "설계 문서"는 후보에서 뺐습니다. <a href="https://ariadnensd.com/atelier/how-we-work">일하는 방식</a>에서 이 말을 아키텍처 · 상세 설계 쪽 문서(<code>03</code> · <code>04</code> · <code>05</code> · <code>07</code>)로 정해 두어, 요구사항과 UX 설계가 빠집니다.</p>
+
+<h2>사이트의 이름만 바꾸기와 폴더 이름까지 바꾸기</h2>
+<div class="scroll"><table>
+<tr><th></th><th>보이는 이름만 (이 시안)</th><th>폴더 <code>docs/</code>까지</th></tr>
+<tr><td>고치는 곳</td><td><code>docs/README.md</code>의 속성 <code>title</code>과 <code># 제목</code> 두 줄. Obsidian에서 그 문서의 제목도 같이 바뀜</td><td><code>docs/</code>를 적은 파일 171개, 707줄(그중 <code>journal/</code> · <code>atelier/06-chronicles/</code>의 기록이 76개)</td></tr>
+<tr><td>코드 · CI · 훅</td><td>없음</td><td>CI 워크플로, 사이트 스크립트, 함께 바뀌는 곳의 규칙(<code>co-change.json</code>), 문서 검사 훅, 테스트 목록 스크립트, 문서 대조 테스트 등</td></tr>
+<tr><td>주소</td><td>그대로 <code>ariadnensd.com/docs/…</code></td><td>바뀜. 밖에 나간 링크가 끊김</td></tr>
+</table></div>
+<p style="margin-top:10px"><code>docs/</code>는 저장소에서 흔히 쓰는 폴더 이름이라, 폴더는 두고 보이는 이름만 바꾸는 것을 추천합니다.</p>
+<p style="color:var(--dim);font-size:12px;margin-top:24px">이 시안 페이지의 글과 그림은 CC BY 4.0입니다.</p>
+</main>
+<script>
+const OPTIONS = [
+  { n: "지금", name: "문서", h: "지금", why: ["참고용. 바로 위의 \"사용자 도움말\"과 갈리는 점이 이름에 없고, 무슨 문서인지 알 수 없음"] },
+  { n: "1", name: "요구사항과 설계", h: "요구사항과 설계 (추천)", pick: true, why: [
+    "폴더의 내용을 그대로 말함. 저장소의 규칙도 docs/를 \"요구사항과 설계의 최종 결과\"로 부름",
+    "탐색기의 한국어 이름(아뜰리에, 하위 문서 이름)과 어울림",
+    "하위 폴더의 design · spec과 겹치지 않음. 단점은 길고, 용어집은 이름에 드러나지 않음"] },
+  { n: "2", name: "Design", h: "Design", why: [
+    "짧고 BBS · Chronicles처럼 영어 이름",
+    "요구사항이 빠져 보이고, 한국어 독자에게는 시각 디자인으로 읽힐 수 있음",
+    "Design 아래에 02-ux-design, 04-design이 다시 나옴"] },
+  { n: "3", name: "Specification", h: "Specification", why: [
+    "\"지금의 모습을 정확히 적은 것\"이라는 뜻은 맞음",
+    "Specification 아래에 05-spec(명세)이 다시 나옴",
+    "아키텍처, 코딩 가이드, 용어집까지 담기에는 좁음"] },
+  { n: "4", name: "애플리케이션 문서", h: "애플리케이션 문서", why: [
+    "README와 저장소 규칙이 이미 쓰는 이름이고 전부 담음",
+    "아뜰리에(만드는 과정)와 대비가 됨",
+    "\"문서\"가 남아 부족한 느낌이 덜 풀릴 수 있음"] },
+];
+const subs = [["01-requirements", ["요구사항", "유즈케이스", "품질 속성 시나리오"]], ["02-ux-design"], ["03-architecture"], ["04-design"], ["05-spec"], ["06-glossary"], ["07-coding-guide"]];
+const li = (c, t) => `<li class="${c}"><span>${t}</span></li>`;
+document.getElementById("cards").innerHTML = OPTIONS.map((o) => {
+  const tree = li("", "앱 열기") + li("", "사용자 도움말") + li("", "알고리즘 갤러리") + li("f new", "⌄ " + o.name) +
+    subs.map(([f, docs]) => li("f d1", (docs ? "⌄ " : "› ") + f) + (docs || []).map((d) => li("d2", d)).join("")).join("") +
+    li("f", "› 아뜰리에") + li("f", "› Today I Learned (TIL)");
+  const tag = o.n === "지금" ? '<span class="tag now">0</span>' : `<span class="tag">${o.n}</span>`;
+  return `<section class="card${o.pick ? " pick" : ""}"><h3>${tag}${o.h}</h3><div class="site"><div class="crumb">Home ❯ ${o.name}</div><div class="title">${o.name}</div><div class="ex-h">탐색기</div><ul class="ex">${tree}</ul></div><ul class="why">${o.why.map((w) => `<li>${w}</li>`).join("")}</ul></section>`;
+}).join("");
+</script>
