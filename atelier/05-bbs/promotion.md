@@ -426,10 +426,14 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 ## 올린 기록
 
-- 2026-11-22 02:56 [AriadneNSD - 알고리즘을 NS 차트로 그리는 구조 편집기 | GeekNews](https://news.hada.io/topic?id=37589)
-- 2026-11-22 13시 무렵 LinkedIn: 백엔드 개발자가 Claude Code와 처음 만든 프론트엔드 앱 (힙 정렬 동영상, `https://lnkd.in/p/gb2ezD8B`). 같은 날 지움: 동영상이 반복문을 모두 감싸기로 만들어 어색했음
-- 2026-11-22 [LinkedIn: 다시 올림, 첫 줄을 숫자로 · 동영상은 반복문을 먼저, 같은 로직을 새 Method로 뺌](https://www.linkedin.com/feed/update/urn:li:activity:7530170940547289088/)
-- 2026-11-22 23:13 페이스북 그룹 [Algorithms & Data Structures](https://www.facebook.com/groups/677418783112190/pending_posts/2351133592407359/): 관리자 승인 대기로 올라감(영어, 초안 5의 영어판)
-- 2026-11-22 23:22 [페이스북 그룹 Data Structures and Algorithms + LeetCode Problems for Beginners](https://www.facebook.com/groups/1000327331852071/permalink/1424020066149460/): 힙 정렬 동영상과 함께. 12-02에 본 반응: 없음
-- 2026-11-22 23:32 페이스북 그룹 [Coding Questions](https://www.facebook.com/groups/321090721625587/pending_posts/2932215477179752/): 관리자 승인 대기로 올라감
-- 2026-11-23 00:19 [(홍보) AriadneNSD - 알고리즘 그리는데 짱 좋은 NS차트 편집기 - PS 마이너 갤러리](https://gall.dcinside.com/mgallery/board/view/?id=ps&no=58028)
+올릴 때마다 한 줄을 더합니다. 반응을 다시 보면 "상태 · 반응" 칸을 고치고 본 날짜를 적습니다.
+
+| 때 | 곳 | 말 | 글 | 내용 · 붙인 것 | 상태 · 반응 |
+| --- | --- | --- | --- | --- | --- |
+| 2026-11-22 02:56 | GeekNews (Show GN) | 한국어 | [AriadneNSD - 알고리즘을 NS 차트로 그리는 구조 편집기](https://news.hada.io/topic?id=37589) | [[#초안 1: GeekNews (Show GN)]]의 "실제로 올린 본문" | 공개 |
+| 2026-11-22 13시 무렵 | LinkedIn | 한국어 + 영어 | `https://lnkd.in/p/gb2ezD8B` | 백엔드 개발자가 Claude Code와 처음 만든 프론트엔드 앱. 힙 정렬 동영상 | 같은 날 지움: 동영상이 반복문을 모두 감싸기로 만들어 어색했음 |
+| 2026-11-22 | LinkedIn | 한국어 + 영어 | [다시 올린 글](https://www.linkedin.com/feed/update/urn:li:activity:7530170940547289088/) | [[#초안 4: LinkedIn]]. 첫 줄을 숫자로, 동영상은 반복문을 먼저 만들고 같은 로직을 새 Method로 뺌 | 공개 |
+| 2026-11-22 23:13 | 페이스북 그룹 Algorithms & Data Structures | 영어 | [글](https://www.facebook.com/groups/677418783112190/pending_posts/2351133592407359/) | [[#초안 5: 페이스북 그룹]]의 영문 | 관리자 승인 대기(주소 기준, 2026-12-02) |
+| 2026-11-22 23:22 | 페이스북 그룹 Data Structures and Algorithms + LeetCode Problems for Beginners | 영어 | [글](https://www.facebook.com/groups/1000327331852071/permalink/1424020066149460/) | [[#초안 5: 페이스북 그룹]]의 영문. 힙 정렬 동영상 | 공개. 반응 없음(2026-12-02) |
+| 2026-11-22 23:32 | 페이스북 그룹 Coding Questions | 영어 | [글](https://www.facebook.com/groups/321090721625587/pending_posts/2932215477179752/) | [[#초안 5: 페이스북 그룹]]의 영문 | 관리자 승인 대기(주소 기준, 2026-12-02) |
+| 2026-11-23 00:19 | PS 마이너 갤러리 | 한국어 | [(홍보) AriadneNSD - 알고리즘 그리는데 짱 좋은 NS차트 편집기](https://gall.dcinside.com/mgallery/board/view/?id=ps&no=58028) | 확인 못 함 | 확인 못 함 |
