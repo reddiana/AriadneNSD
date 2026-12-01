@@ -28,7 +28,8 @@ const content = path.resolve(contentArg)
 const PUBLISHED = ["docs", "atelier", "til"]
 // 폴더째 펴내지 않는 곳에서 펴내는 문서
 // journal의 README도 싣는다: 목록에 폴더 이름 대신 "여정 기록"이 보이게(2026-11-29, 메인테이너)
-const PUBLISHED_FILES = ["journal/README.md", "journal/name-story.md", "journal/logo-source.md"]
+// name-story · logo-source는 2026-12-02에 atelier/06-chronicles/로 옮겨 폴더째 펴낸다
+const PUBLISHED_FILES = ["journal/README.md"]
 const GITHUB = "https://github.com/reddiana/AriadneNSD/blob/main/"
 // 사이트에서는 앞의 번호를 뺀 이름으로 싣는 폴더: 저장소의 폴더 → 사이트의 폴더.
 // 경로로 건 위키링크도 함께 바꾼다(2026-11-29, 메인테이너: "publishing하면서 앞에 숫자를 빼주세요")
@@ -51,8 +52,9 @@ function walk(dir, out = []) {
   }
   return out
 }
+const allFiles = walk(repo)
 const byName = new Map()
-for (const rel of walk(repo)) {
+for (const rel of allFiles) {
   const base = rel.split("/").at(-1)
   const keys = [base, base.replace(/\.md$/, ""), rel, rel.replace(/\.md$/, "")]
   for (const k of keys) {
@@ -65,15 +67,17 @@ const resolve = (target) => {
   const hits = byName.get(target)
   return hits && [...hits].sort((x, y) => x.split("/").length - y.split("/").length)[0]
 }
-// PUBLISHED_FILES와 그 문서가 싣는 그림
+// PUBLISHED_FILES와, 펴내는 모든 문서가 싣는 그림 가운데 펴내지 않는 곳(journal/assets/ 등)에 있는 것.
+// 그림을 함께 복사해야 크기(|160)가 살고 SVG가 사이트 주소로 뜬다(2026-12-02: logo-source · name-story를 atelier로 옮기며 일반화)
+const inPublishedDir = (rel) => PUBLISHED.some((d) => rel.startsWith(d + "/"))
 const publishedFiles = new Set(PUBLISHED_FILES)
-for (const rel of PUBLISHED_FILES) {
+for (const rel of [...PUBLISHED_FILES, ...allFiles.filter((f) => inPublishedDir(f) && f.endsWith(".md"))]) {
   for (const m of fs.readFileSync(path.join(repo, rel), "utf8").matchAll(/!\[\[([^\]|#\\]+)/g)) {
     const hit = resolve(m[1].trim())
-    if (hit) publishedFiles.add(hit)
+    if (hit && !inPublishedDir(hit)) publishedFiles.add(hit)
   }
 }
-const isPublished = (rel) => PUBLISHED.some((d) => rel.startsWith(d + "/")) || publishedFiles.has(rel)
+const isPublished = (rel) => inPublishedDir(rel) || publishedFiles.has(rel)
 
 let rewritten = 0
 // 별칭에 인라인 코드나 `#`가 든 위키링크([[문서|`P3` …]])를 마크다운 링크([`P3` …](문서))로 바꾼다.
@@ -230,7 +234,8 @@ function buildAbout({ readme, page, lang }) {
     const about = ABOUT.find((a) => a.readme === clean)
     if (about) return `](./${about.page}${hash ? "#" + hash : ""})`
     if (isPublished(clean) && clean.endsWith(".md")) {
-      const page = clean.replace(/\/README\.md$/, "/").replace(/\.md$/, "")
+      // 사이트에서 번호를 뺀 폴더(06-chronicles → chronicles)로
+      const page = sitePath(clean.replace(/\/README\.md$/, "/").replace(/\.md$/, ""))
       return `](./${page}${hash ? "#" + hash : ""})`
     }
     const kind = clean.endsWith("/") ? "tree" : "blob"

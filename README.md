@@ -95,12 +95,12 @@ The whole story from the start is in [`journal/timeline.md`](journal/timeline.md
 
 `AriadneNSD` means "Ariadne's NS chart". In Greek myth, [Ariadne](https://en.wikipedia.org/wiki/Ariadne) gave Theseus a ball of thread as he went into the labyrinth, so that he could follow it back out. That is why "Ariadne's thread" means something that keeps you from getting lost in a complicated place. The idea is that an NS chart (NSD) is the thread through the labyrinth of code, and so the wordmark reads `Ariadne’s NSD`. In text, the name is always written `AriadneNSD`.
 
-The longer story is in [`journal/name-story.md`](journal/name-story.md) (in Korean).
+The longer story is in [`atelier/06-chronicles/name-story.md`](atelier/06-chronicles/name-story.md) (in Korean).
 
 ## Logo
 
 The logo is traced from the woman in the middle of "Ladies in Blue", a fresco from the palace of Knossos. Ariadne was a princess of Knossos, and the one who handed over the thread so that no one would get lost in the labyrinth.
-The base image is a photo of Emile Gilliéron's reproduction, released under CC0 by the Metropolitan Museum of Art. Details are in [`journal/logo-source.md`](journal/logo-source.md) (in Korean).
+The base image is a photo of Emile Gilliéron's reproduction, released under CC0 by the Metropolitan Museum of Art. Details are in [`atelier/06-chronicles/logo-source.md`](atelier/06-chronicles/logo-source.md) (in Korean).
 
 ## License
 

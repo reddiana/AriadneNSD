@@ -11,6 +11,7 @@ superseded-by:
 # DR-0013: 설계 문서는 GitHub Pages 한 사이트에 Quartz로 펴낸다 (docs/ + atelier/)
 
 > [!NOTE] 이후 변경
+> - 2026-12-02: [[name-story]]와 [[logo-source]]를 `journal/`에서 `atelier/06-chronicles/`로 옮겼다(메인테이너). 사이트 주소는 `/atelier/chronicles/…`이고, `journal/`에서는 첫 페이지(README)만 펴낸다. 펴내는 문서가 싣는 그림이 펴내지 않는 곳(`journal/assets/`)에 있으면 빌드가 그 그림을 함께 복사한다(`site/prepare-content.mjs`)
 > - 2026-11-27: 소개를 영어 기본으로 바꿨다. `/about`은 영어 `README.md`로, 한국어 `README.ko.md`는 `/about/ko`로 만들고, 둘 다 맨 위에 언어 바꾸기 줄을 둔다(메인테이너). 한국어 문서 페이지의 사이트 이름은 `/about/ko`로 간다(`site/patch-quartz.mjs`)
 > - 2026-11-02: 사이트를 `ariadnensd.com`으로 옮기고 첫 화면(`/`)을 앱으로 바꿨다. README의 소개는 `/about`, 사용법은 `/manual/` · `/manual/ko/`, 옛 `/app/`은 첫 화면으로 넘긴다 → [[dr-0021-domain-and-front-page|DR-0021]], [[dr-0020-user-guide|DR-0020]]
 > - 2026-10-25: `journal/`에서 [[name-story]]와 [[logo-source]] 두 문서만, 그 안의 그림과 함께 펴낸다(메인테이너: "다음을 github page publishing에 포함시켜주세요"). 사이트 주소는 `/journal/…`이고 왼쪽 목록의 맨 끝에 둔다. `journal/`의 나머지는 여전히 펴내지 않는다. 같은 날 왼쪽 목록이 펼친 폴더 위에서 마우스 휠로 스크롤되지 않던 Quartz v4.5.2의 버그를 `site/custom.scss`로 고쳤다 → [[2026-10-25-05-site-journal-explorer]]
