@@ -111,6 +111,7 @@ updated: 2026-11-29
 | 독일어 오역 · 용어 고침(agy 검토 12건), 그림 머리글 라벨 · 기본 이름이 문서 언어를 따름(Ereignis · Methode) | 메인테이너 (2026-11-29), [[ux-decisions\|DL3]] → [[2026-11-29-30-de-wording-fix]] | 사이트에 있음(0.7.0) | `da49dd1` |
 | 독일어권 교사 홍보: Mastodon 먼저, Fediverse는 ihr/du, INFOS 2027은 하지 않음, 초안 6, 사용법 꼭지 안 "수업에서 쓰기 (Im Unterricht)" 승인 | 메인테이너 (2026-11-29) → [[2026-11-29-29-de-teacher-promo]], [[promotion#교사]] | 사이트에 있음 | `afa1171` `7f37b0e` `f3d2d12` `10748f7` |
 | 개인정보 처리방침 `/privacy/` 세 판(이름 · `report@`, 주소 없음, EU 대리인 없음, 통계는 동의 없이 · GPC/DNT면 안 셈), 사이트 글꼴 · Mermaid를 자기 서버에 | 메인테이너 (2026-11-30), [[ux-decisions\|PV1]] → [[2026-11-30-01-datenschutz-page]] | 사이트에 있음([v0.7.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.7.0), `/privacy/de/` 200 확인). 메인테이너: 문서 사이트의 글꼴 · Mermaid를 눈으로 확인 | `e8b16c5` `7955687` |
+| 사이트 탐색기의 폴더 이름: `docs/` → Design, `atelier/` → Atelier(폴더 이름 · 주소는 그대로), journal은 펴내지 않음, 본체 · 분신 → 상황실 · 회의실 | 메인테이너 (2026-12-02), M97 → [[2026-12-02-01-site-folder-names]] | 로컬 사이트에 있음 | `9aad766` `c725a04` `420542f` |
 
 ## 긴 작업 대기열
 
