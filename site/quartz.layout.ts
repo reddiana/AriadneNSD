@@ -22,8 +22,8 @@ const explorer = () =>
         if (ia >= 0 && ib >= 0 && ia !== ib) return ia - ib
       }
       if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
-      // 맨 위에서는 문서(docs), 아뜰리에(atelier), 배운 것(til), 여정(journal: 펴내는 문서만) 차례
-      const first = ["docs", "atelier", "til", "journal"]
+      // 맨 위에서는 문서(docs), 아뜰리에(atelier), 배운 것(til) 차례
+      const first = ["docs", "atelier", "til"]
       const ra = first.indexOf(a.slugSegment)
       const rb = first.indexOf(b.slugSegment)
       if (ra !== rb && ra >= 0 && rb >= 0) return ra - rb

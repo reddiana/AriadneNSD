@@ -2,7 +2,7 @@
 // 쓰는 법: node site/prepare-content.mjs <저장소 폴더> <Quartz의 content 폴더>
 //
 // - docs/, atelier/, til/을 그대로 복사한다 (→ DR-0013. til/은 2026-10-25에 더함, 그때 이름은 tech-notes/).
-// - journal/에서는 PUBLISHED_FILES의 문서만, 그 문서가 싣는 그림(![[…]])과 함께 복사한다(2026-10-25).
+// - journal/은 펴내지 않는다(2026-12-02). 펴내는 문서가 싣는 그림(![[…]])이 journal/assets/에 있으면 그 그림만 복사한다.
 // - 펴내지 않는 곳(journal/, 저장소 맨 위의 파일)으로 가는 위키링크는
 //   GitHub의 파일 주소로 바꾼다. 그대로 두면 사이트에서 끊긴 링크가 된다.
 // - 폴더의 README.md는 그 폴더의 첫 페이지(index.md)로 옮긴다. 그래야 사이트의 목록에서
@@ -27,9 +27,9 @@ const repo = path.resolve(repoArg)
 const content = path.resolve(contentArg)
 const PUBLISHED = ["docs", "atelier", "til"]
 // 폴더째 펴내지 않는 곳에서 펴내는 문서
-// journal의 README도 싣는다: 목록에 폴더 이름 대신 "여정 기록"이 보이게(2026-11-29, 메인테이너)
+// journal의 README는 2026-12-02에 뺐다(메인테이너: 페이지로 보여 줄 것이 없음)
 // name-story · logo-source는 2026-12-02에 atelier/06-chronicles/로 옮겨 폴더째 펴낸다
-const PUBLISHED_FILES = ["journal/README.md"]
+const PUBLISHED_FILES = []
 const GITHUB = "https://github.com/reddiana/AriadneNSD/blob/main/"
 // 사이트에서는 앞의 번호를 뺀 이름으로 싣는 폴더: 저장소의 폴더 → 사이트의 폴더.
 // 경로로 건 위키링크도 함께 바꾼다(2026-11-29, 메인테이너: "publishing하면서 앞에 숫자를 빼주세요")
