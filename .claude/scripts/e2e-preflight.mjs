@@ -1,7 +1,7 @@
 // Checks whether this PC has room for the E2E run (Playwright) and recommends a worker count.
 // Run before every `pnpm e2e`:  node .claude/scripts/e2e-preflight.mjs   (add --json for one JSON line)
 //
-// How a side session (분신) uses it:
+// How a side session (회의실) uses it:
 //   1. Run this script before `pnpm e2e`.
 //   2. Exit code 0 (ok): run `pnpm e2e` as is (Playwright's default workers).
 //   3. Exit code 2 (warn): in that same session, ask the maintainer with AskUserQuestion, showing the measured

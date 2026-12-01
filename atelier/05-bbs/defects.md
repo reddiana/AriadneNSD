@@ -188,7 +188,7 @@ updated: 2026-11-29
 
 ## BUG-20
 
-- **찾은 사람:** Claude(2026-11-29, 조작 규칙의 블록 설명 그림을 찍는 분신이 발견)
+- **찾은 사람:** Claude(2026-11-29, 조작 규칙의 블록 설명 그림을 찍는 회의실이 발견)
 - **증상의 자세한 모습:** [[03-block-rules#Event 헤더]]는 이름이 중복된 헤더가 든 파일(다른 도구나 손으로 수정한 파일)을 열면 "중복된 헤더에 표시를 붙여 이름이 중복된다고 알린다"고 하는데, 앱은 표시도 알림도 없이 엽니다. [[01-model]]과 [[03-editor]](오버레이 레이어의 "이름이 중복된 헤더의 표시")에도 표시가 있다고 적혀 있습니다. 메인테이너가 결함으로 기록하고 문서는 그대로 두기로 정했습니다(2026-11-29). 표시의 모양은 [[09-visual-design]]의 미결정입니다
 - **원인:** 표시와 알림을 구현하지 않음(코드로 확인, 앱에서 재현하지는 않음). 사유 코드 `duplicateHeadName`은 편집을 거절할 때만 쓰이고(`packages/core/src/commands/diagram.ts`, `packages/editor/src/session/text-editing.ts`), 오버레이(`packages/editor/src/dom/overlay.ts`)에는 중복된 헤더의 표시가 없습니다
 - **고친 곳:** 아직 고치지 않음. 구현하면 그림 `interaction-head-duplicate-file.png` 한 장을 `src/apps/web/doc-shots/interaction-blocks.spec.ts`(작성 시점에는 브랜치 `claude/block-figures-e32f0a`에 있음)로 더 찍어야 합니다

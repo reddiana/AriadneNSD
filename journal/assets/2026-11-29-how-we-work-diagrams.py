@@ -262,51 +262,51 @@ def roles():
     s = Svg(
         1120,
         720,
-        "본체 · 분신 · 에이전트의 관계",
-        "세션은 본체 하나가 열고, 보고는 본체로 모이며, 주제의 결정은 분신이 메인테이너께 직접 묻는다",
+        "상황실 · 회의실 · 에이전트의 관계",
+        "세션은 상황실 하나가 열고, 보고는 상황실로 모이며, 주제의 결정은 회의실이 메인테이너께 직접 묻는다",
     )
     m = s.node(430, 92, 240, "메인테이너", ["결정 · 확인 · 작별 인사"], kind="person")
     agy = s.node(850, 92, 220, "agy (Gemini)", ["메인테이너가 띄움"], kind="ext")
-    h = s.node(400, 250, 300, "본체 (Sonnet)", ["분신 관리 · 보고 받기 · merge · push", "project-memory · outbox · 세션 목록"], kind="hub")
-    ha = s.node(90, 260, 210, "에이전트 (Sonnet)", ["본체의 작은 일"], kind="agent")
-    s.group(170, 414, 755, 284, "분신 — 주제마다 하나, 코드를 쓰면 worktree, 모델은 일의 깊이로", "clone")
-    sa = s.node(210, 456, 300, "분신 · 주제 A", ["시안 · 구현 · 그 주제의 문서", "커밋은 자기 브랜치에만"], kind="clone")
-    sb = s.node(600, 456, 300, "분신 · 주제 B", ["시안 · 구현 · 그 주제의 문서", "커밋은 자기 브랜치에만"], kind="clone")
+    h = s.node(400, 250, 300, "상황실 (Sonnet)", ["회의실 관리 · 보고 받기 · merge · push", "project-memory · outbox · 세션 목록"], kind="hub")
+    ha = s.node(90, 260, 210, "에이전트 (Sonnet)", ["상황실의 작은 일"], kind="agent")
+    s.group(170, 414, 755, 284, "회의실 — 주제마다 하나, 코드를 쓰면 worktree, 모델은 일의 깊이로", "clone")
+    sa = s.node(210, 456, 300, "회의실 · 주제 A", ["시안 · 구현 · 그 주제의 문서", "커밋은 자기 브랜치에만"], kind="clone")
+    sb = s.node(600, 456, 300, "회의실 · 주제 B", ["시안 · 구현 · 그 주제의 문서", "커밋은 자기 브랜치에만"], kind="clone")
     ga = s.node(240, 610, 240, "에이전트 (Sonnet)", ["구현 · 검사 · 실패 분석 · 커밋"], kind="agent")
     gb = s.node(630, 610, 240, "에이전트 (Sonnet)", ["구현 · 검사 · 실패 분석 · 커밋"], kind="agent")
-    main = s.node(950, 456, 150, "main", ["본체가 merge"], kind="ext")
-    gh = s.node(950, 610, 150, "GitHub", ["분신이 모두 끝난 뒤"], kind="ext")
+    main = s.node(950, 456, 150, "main", ["상황실이 merge"], kind="ext")
+    gh = s.node(950, 610, 150, "GitHub", ["회의실이 모두 끝난 뒤"], kind="ext")
 
-    # ① 메인테이너 ↔ 본체
+    # ① 메인테이너 ↔ 상황실
     s.arrow([(550, m.b), (550, h.y)], both=True)
     s.badge_at(550, (m.b + h.y) / 2, "1")
     s.dlabel(574, (m.b + h.y) / 2 - 4, "down", "요청 · 새 주제")
-    s.dlabel(574, (m.b + h.y) / 2 + 14, "up", "분신 링크 · 진행 상황")
+    s.dlabel(574, (m.b + h.y) / 2 + 14, "up", "회의실 링크 · 진행 상황")
     # ⑦ 메인테이너 → agy
     s.arrow([(m.r, m.cy), (agy.x, agy.cy)])
     s.badge_at((m.r + agy.x) / 2, m.cy, "7")
     s.label((m.r + agy.x) / 2, m.cy - 22, "띄워서 /handoff", anchor="middle")
-    # ⑥ 본체 ↔ agy (요청 · 답 파일)
+    # ⑥ 상황실 ↔ agy (요청 · 답 파일)
     s.arrow([(h.r, h.cy - 10), (agy.cx, h.cy - 10), (agy.cx, agy.b)], both=True)
     by = (agy.b + h.cy - 10) / 2
     s.badge_at(agy.cx, by, "6")
     s.dlabel(agy.cx + 24, by - 4, "up", "handoff 요청 파일")
     s.dlabel(agy.cx + 24, by + 14, "down", "답 파일")
-    # ⑤ 본체 ↔ 본체의 에이전트
+    # ⑤ 상황실 ↔ 상황실의 에이전트
     s.arrow([(h.x, ha.cy), (ha.r, ha.cy)], both=True)
     s.badge_at((h.x + ha.r) / 2, ha.cy, "5")
     s.label((h.x + ha.r) / 2, ha.cy - 22, "작은 일 · 보고", anchor="middle")
-    # ② 본체 ↔ 분신
+    # ② 상황실 ↔ 회의실
     s.arrow([(550, h.b), (550, 414)], both=True)
     s.badge_at(550, (h.b + 414) / 2, "2")
     s.dlabel(574, (h.b + 414) / 2 - 4, "down", "세션을 엶 · 허락")
     s.dlabel(574, (h.b + 414) / 2 + 14, "up", "보고 · 긴 작업 요청")
-    # ③ 메인테이너 ↔ 분신 (직접)
+    # ③ 메인테이너 ↔ 회의실 (직접)
     s.arrow([(m.x, m.cy), (60, m.cy), (60, 560), (170, 560)], both=True)
     s.badge_at(60, 210, "3")
     s.dlabel(84, 206, "down", "답 · 작별 인사")
     s.dlabel(84, 224, "up", "결정 요청 · 시안")
-    # ④ 분신 ↔ 에이전트
+    # ④ 회의실 ↔ 에이전트
     for c, g, first in ((sa, ga, True), (sb, gb, False)):
         s.arrow([(c.cx, c.b), (c.cx, g.y)], both=True)
         if first:
@@ -328,9 +328,9 @@ def roles():
 
 # ---------------------------------------------------------------- 그림 2 · 3 공통
 W = 1140
-SX, SW = 50, 360  # 분신 레인의 상자
+SX, SW = 50, 360  # 회의실 레인의 상자
 MX, MW = 475, 190  # 메인테이너 레인의 상자
-HX, HW = 730, 360  # 본체 레인의 상자
+HX, HW = 730, 360  # 상황실 레인의 상자
 LANE_TOP = 92
 
 
@@ -338,9 +338,9 @@ def lanes(s, bottom):
     h = bottom + 28 - LANE_TOP
     keep = s.back
     s.back = []
-    s.lane(20, LANE_TOP, 420, h, "분신", "clone")
+    s.lane(20, LANE_TOP, 420, h, "회의실", "clone")
     s.lane(460, LANE_TOP, 220, h, "메인테이너", "person")
-    s.lane(700, LANE_TOP, 420, h, "본체", "hub")
+    s.lane(700, LANE_TOP, 420, h, "상황실", "hub")
     s.back += keep
     return LANE_TOP + h
 
@@ -350,13 +350,13 @@ def yn(s, x, y, t, anchor="start"):
 
 
 def after_band(s, y, clone_box, with_alive_question):
-    """10. 정리를 마친 뒤: 분신과 본체가 어떻게 되는지."""
+    """10. 정리를 마친 뒤: 회의실과 상황실이 어떻게 되는지."""
     s.band(20, y, 1100, 200, "정리를 마친 뒤")
     top = y + 56
     c = s.node(SX, top, SW, *clone_box, kind="clone")
     x = 480
     if with_alive_question:
-        q1 = s.node(x, top, 190, "살아 있는 분신이 있나?", kind="cond", shape="hex")
+        q1 = s.node(x, top, 190, "회의실이 살아 있나?", kind="cond", shape="hex")
         keep = s.node(x, top + 84, 190, "이어 감", ["길면 /compact 추천"], kind="hub")
         s.arrow([(q1.cx, q1.b), (q1.cx, keep.y)])
         yn(s, q1.cx + 8, q1.b + 18, "예")
@@ -367,9 +367,9 @@ def after_band(s, y, clone_box, with_alive_question):
     else:
         x2 = 480
         q2 = s.node(x2, top, 250, "다음 할 일이 분명한가?", kind="cond", shape="hex")
-        note = "분신이 모두 끝나 보관된 뒤"
+        note = "회의실이 모두 끝나 보관된 뒤"
         s.label(q2.x, q2.y - 10, note, cls="lb")
-    new = s.node(q2.x, top + 84, q2.w if not with_alive_question else 190, "새 세션을 새 본체로", ["떼어 내고 지금 본체는 보관"] if not with_alive_question else ["지금 본체는 보관"], kind="hub")
+    new = s.node(q2.x, top + 84, q2.w if not with_alive_question else 190, "새 세션을 새 상황실로", ["떼어 내고 지금 상황실은 보관"] if not with_alive_question else ["지금 상황실은 보관"], kind="hub")
     s.arrow([(q2.cx, q2.b), (q2.cx, new.y)])
     yn(s, q2.cx + 8, q2.b + 18, "예")
     cx = 960 if with_alive_question else 800
@@ -383,7 +383,7 @@ def after_band(s, y, clone_box, with_alive_question):
 def knot():
     s = Svg(W, 1110, "매듭: 세션을 이어 가며 하는 정리", "번호는 CLAUDE.md \"세션 끝날 때 할 일\"의 단계. 커밋까지만 하고 push는 하지 않는다")
     t = LANE_TOP + 56
-    mm = s.node(MX, t, MW, "“매듭”", ["분신이나 본체에게"], kind="person")
+    mm = s.node(MX, t, MW, "“매듭”", ["회의실이나 상황실에게"], kind="person")
     sb = stack(s, SX, t, SW, [
         dict(title="도는 에이전트가 모두 끝나면", subs=["그 커밋이 정리에 들어가야 하므로"], kind="cond", shape="hex"),
         dict(title="자기 주제의 세션 기록", subs=["atelier/06-chronicles/01-sessions/…md"], kind="clone", badge="1"),
@@ -392,13 +392,13 @@ def knot():
         dict(title="정리", subs=["docs/ · ADR · DR · UX 결정에 반영"], kind="clone", badge="7"),
         dict(title="전체 검사 · push", subs=["매듭에서는 하지 않음"], kind="skip", badge="8"),
         dict(title="커밋 (자기 브랜치)", subs=["push하지 않음"], kind="clone", badge="9"),
-        dict(title="본체에 보고 (SendMessage)", subs=["기록 파일 · project-memory에 반영할 것"], kind="clone"),
+        dict(title="상황실에 보고 (SendMessage)", subs=["기록 파일 · project-memory에 반영할 것"], kind="clone"),
     ])
     hb = stack(s, HX, t, HW, [
-        dict(title="도는 에이전트가 모두 끝나면", subs=["분신과 같은 조건"], kind="cond", shape="hex"),
+        dict(title="도는 에이전트가 모두 끝나면", subs=["회의실과 같은 조건"], kind="cond", shape="hex"),
         dict(title="inbox 확인", subs=["처리를 마친 항목은 원문을 옮기고 지움"], kind="hub", badge="0"),
-        dict(title="본체의 세션 기록 · 목록", subs=["sessions/README · usage 집계"], kind="hub", badge="1"),
-        dict(title="project-memory · backlog 갱신", subs=["분신이 보낸 것도 반영"], kind="hub", badge="2"),
+        dict(title="상황실의 세션 기록 · 목록", subs=["sessions/README · usage 집계"], kind="hub", badge="1"),
+        dict(title="project-memory · backlog 갱신", subs=["회의실이 보낸 것도 반영"], kind="hub", badge="2"),
         dict(title="outbox 갱신", subs=["답을 기다리는 것만"], kind="hub", badge="3"),
         dict(title="timeline에 전환점", subs=["journal/timeline.md"], kind="hub", badge="4"),
         dict(title="전체 검사 · push", subs=["매듭에서는 하지 않음"], kind="skip", badge="8"),
@@ -406,13 +406,13 @@ def knot():
     ])
     s.arrow([(mm.x, mm.cy), (sb[0].r, mm.cy)])
     s.arrow([(mm.r, mm.cy), (hb[0].x, mm.cy)])
-    # 분신의 보고 → 본체의 project-memory
+    # 회의실의 보고 → 상황실의 project-memory
     rep, st = sb[-1], hb[3]
     s.arrow([(rep.r, rep.cy), (715, rep.cy), (715, st.cy), (st.x, st.cy)], dashed=True)
     s.label(570, rep.cy - 8, "기록 파일 · 반영할 것", anchor="middle")
     end = lanes(s, max(sb[-1].b, hb[-1].b))
     s.h = end + 26 + 200 + 24
-    after_band(s, end + 26, ("같은 세션에서 이어 감", ["분신은 10번을 하지 않음"]), True)
+    after_band(s, end + 26, ("같은 세션에서 이어 감", ["회의실은 10번을 하지 않음"]), True)
     s.write(OUT / "how-we-work-knot.svg")
 
 
@@ -425,10 +425,10 @@ def wrap_up():
         dict(title="작별 인사 또는 소임을 다 함", subs=["도는 에이전트가 모두 끝난 뒤"], kind="cond", shape="hex"),
         dict(title="매듭과 같음", subs=["세션 기록 · backlog · 배운 것 · 정리"], kind="clone", badge="1–7"),
         dict(title="main을 자기 브랜치에 받음", subs=["충돌을 풀고 테스트 목록 다시 생성"], kind="only"),
-        dict(title="긴 작업 요청", subs=["커밋 · 돌릴 것을 본체에"], kind="only"),
+        dict(title="긴 작업 요청", subs=["커밋 · 돌릴 것을 상황실에"], kind="only"),
         dict(title="전체 검사 (자기 worktree)", subs=["test-list:strict · pnpm check · e2e", "실행과 실패 분석은 Sonnet 에이전트"], kind="only", badge="8"),
-        dict(title="커밋 (자기 브랜치)", subs=["push는 본체가"], kind="clone", badge="9"),
-        dict(title="본체에 보고", subs=["기록 파일 · project-memory · “merge 하세요”"], kind="only"),
+        dict(title="커밋 (자기 브랜치)", subs=["push는 상황실이"], kind="clone", badge="9"),
+        dict(title="상황실에 보고", subs=["기록 파일 · project-memory · “merge 하세요”"], kind="only"),
     ])
     req, chk, rep = sb[3], sb[4], sb[6]
     q = s.node(HX, req.y, HW, "긴 작업 대기열", ["겹치지 않게 순서를 정해 허락"], kind="only")
@@ -440,9 +440,9 @@ def wrap_up():
     wk = s.node(MX, chk.y + 46, MW, "워커 수 고르기", ["PC가 불충분할 때만"], kind="person")
     s.arrow([(chk.r, wk.cy), (wk.x, wk.cy)], both=True)
     hb = stack(s, HX, rep.y, HW, [
-        dict(title="main에 merge", subs=["충돌이 나면 abort, 분신에 돌려보냄", "보관함(vault) 등록 빼기"], kind="only"),
+        dict(title="main에 merge", subs=["충돌이 나면 abort, 회의실에 돌려보냄", "보관함(vault) 등록 빼기"], kind="only"),
         dict(title="매듭과 같음", subs=["inbox · 기록 · project-memory · outbox · timeline"], kind="hub", badge="0–4"),
-        dict(title="분신이 모두 끝나 merge됐나?", subs=["아니요면 남은 분신을 기다림"], kind="cond", shape="hex"),
+        dict(title="회의실이 모두 끝나 merge됐나?", subs=["아니요면 남은 회의실을 기다림"], kind="cond", shape="hex"),
         dict(title="커밋 · push", subs=["배포되는 코드가 바뀌면 판의 z를 올림"], kind="only", badge="9"),
         dict(title="push 뒤", subs=["Actions 페이지를 Chrome으로 엶", "project-memory “사이트에 있음” · 로컬 서버 끄기"], kind="only"),
     ])
@@ -450,7 +450,7 @@ def wrap_up():
     s.label(570, rep.cy - 8, "merge 하세요", anchor="middle")
     yn(s, hb[2].cx + 8, hb[2].b + 18, "예")
     s.arrow([(bye.x, bye.cy), (sb[0].r, bye.cy)])
-    mt = s.node(MX, hb[1].y, MW, "“마무리”", ["본체에게"], kind="person")
+    mt = s.node(MX, hb[1].y, MW, "“마무리”", ["상황실에게"], kind="person")
     s.arrow([(mt.r, mt.cy), (hb[1].x, mt.cy)])
     end = lanes(s, max(sb[-1].b, hb[-1].b, mt.b))
     s.h = end + 26 + 200 + 24
