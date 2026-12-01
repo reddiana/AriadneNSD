@@ -299,7 +299,9 @@ The requirements, design docs, decision records and session logs are all public 
 | ★ | [Competitive Programming-Problem Solving and Contest](https://www.facebook.com/groups/192542874718174/) | 영어 | 1.8만 | 332 | 친절 · 사생활 · 혐오 금지 등 일반 규칙(끝까지는 못 읽음) |
 |  | [Competitive Programming Problems & Solutions](https://www.facebook.com/groups/985986314866721/) | 영어 | 6.3만 | 10 | 상업 광고 · 자기 홍보 금지. 올리려면 갤러리의 알고리즘 하나를 문제 풀이처럼 보여 주는 글로, 링크는 덧붙이는 정도 |
 |  | [Leetcode Problem Solving Group](https://www.facebook.com/groups/913783172475942/) | 영어 | 1.3만 | 8 | 규칙 칸 없음 |
-|  | [Algorithms & Data Structures](https://www.facebook.com/groups/algoandds/) | 영어 | 2.2천 | 0 | 메인테이너가 가입해 있고, 관리자 승인을 기다리는 글이 1개 있음. 활동이 없어 추천하지 않음 |
+|  | [Algorithms & Data Structures](https://www.facebook.com/groups/algoandds/) | 영어 | 2.2천 | 0 | 활동이 없어 추천하지 않음. 2026-11-22에 올린 글이 관리자 승인을 기다림 → [[#올린 기록]] |
+|  | Data Structures and Algorithms + LeetCode Problems for Beginners | 영어 | 확인 못 함 | 확인 못 함 | 후보 조사 뒤 메인테이너가 찾아 2026-11-22에 올림 → [[#올린 기록]] |
+|  | Coding Questions | 영어 | 확인 못 함 | 확인 못 함 | 후보 조사 뒤 메인테이너가 찾아 2026-11-22에 올림. 관리자 승인을 기다림 → [[#올린 기록]] |
 
 뺀 곳: [Data Structures and Algorithms Discussion](https://www.facebook.com/groups/datastructuresdiscussion/)(5.5만, 비공개, 지난달 글 0), 같은 이름의 작은 그룹들(글 0).
 
@@ -318,9 +320,9 @@ The requirements, design docs, decision records and session logs are all public 
 
 (메인테이너가 [[#초안 4: LinkedIn]]의 한국어 본문에서 발췌해 씀)
 
-**올릴 그룹:**
+**올린 그룹:** 2026-11-22 밤에 영어판으로 세 곳(Algorithms & Data Structures · Data Structures and Algorithms + LeetCode Problems for Beginners · Coding Questions). 국문판은 올리지 않음. 때와 주소는 [[#올린 기록]]. 아직 올리지 않은 ★ 후보: Data Structures and Algorithms · Competitive Programming-Problem Solving and Contest
 
-**붙일 것:**
+**붙인 것:** 힙 정렬 동영상([[#초안 4: LinkedIn]]과 같은 것). Data Structures and Algorithms + LeetCode Problems for Beginners의 글에서 확인함. 승인 대기인 두 곳의 글은 열리지 않아 확인하지 못함
 
 **본문:**
   - 영문:
