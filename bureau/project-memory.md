@@ -112,6 +112,7 @@ updated: 2026-11-29
 | 독일어권 교사 홍보: Mastodon 먼저, Fediverse는 ihr/du, INFOS 2027은 하지 않음, 초안 6, 사용법 꼭지 안 "수업에서 쓰기 (Im Unterricht)" 승인 | 메인테이너 (2026-11-29) → [[2026-11-29-29-de-teacher-promo]], [[promotion#교사]] | 사이트에 있음 | `afa1171` `7f37b0e` `f3d2d12` `10748f7` |
 | 개인정보 처리방침 `/privacy/` 세 판(이름 · `report@`, 주소 없음, EU 대리인 없음, 통계는 동의 없이 · GPC/DNT면 안 셈), 사이트 글꼴 · Mermaid를 자기 서버에 | 메인테이너 (2026-11-30), [[ux-decisions\|PV1]] → [[2026-11-30-01-datenschutz-page]] | 사이트에 있음([v0.7.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.7.0), `/privacy/de/` 200 확인). 메인테이너: 문서 사이트의 글꼴 · Mermaid를 눈으로 확인 | `e8b16c5` `7955687` |
 | 사이트 탐색기의 폴더 이름: `docs/` → Design, `atelier/` → Atelier(폴더 이름 · 주소는 그대로), journal은 펴내지 않음. 일하는 방식: 본체 · 분신 → 상황실 · 회의실, 상황실에서 시작하는 일은 회의실로, 보관할 때 세션 이름 | 메인테이너 (2026-12-02), M97 → [[2026-12-02-01-site-folder-names]] · [[2026-12-02-02-control-room-and-meeting-rooms]] | 사이트에 있음 | `9aad766` `c725a04` `420542f` `708930e` |
+| 폴더 배치: 늘 여는 문서는 맨 위 `bureau/`, 지나온 기록은 맨 위 `chronicles/`(`sessions` · `fossils` · `assets`), 폴더 번호는 `docs/` · `atelier/`에만 | 메인테이너 (2026-12-02) → [[2026-12-02-03-bureau-chronicles-folders]] | 사이트에 있음(옛 주소 `/atelier/bbs/…` · `/atelier/chronicles/…`는 열리지 않음) | `88b946d` `d3e0479` |
 
 ## 긴 작업 대기열
 

@@ -146,3 +146,4 @@ updated: 2026-12-02
 - [[2026-11-30-01-datenschutz-page|2026-11-30 개인정보 처리방침 (분신)]]
 - [[2026-12-02-01-site-folder-names|2026-12-02 사이트 탐색기의 폴더 이름 Design · Atelier (회의실)]]
 - [[2026-12-02-02-control-room-and-meeting-rooms|2026-12-02 상황실: 상황실과 회의실, journal을 사이트에서 빼기, 세션 이름 (마무리)]]
+- [[2026-12-02-03-bureau-chronicles-folders|2026-12-02 상황실: bureau · chronicles를 맨 위로, 폴더 번호 규칙 (마무리)]]
