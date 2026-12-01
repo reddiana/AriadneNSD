@@ -25,15 +25,15 @@ if (!repoArg || !contentArg) {
 }
 const repo = path.resolve(repoArg)
 const content = path.resolve(contentArg)
-const PUBLISHED = ["docs", "atelier", "til"]
+const PUBLISHED = ["docs", "atelier", "bureau", "chronicles", "til"]
 // 폴더째 펴내지 않는 곳에서 펴내는 문서
 // journal의 README는 2026-12-02에 뺐다(메인테이너: 페이지로 보여 줄 것이 없음)
-// name-story · logo-source는 2026-12-02에 atelier/06-chronicles/로 옮겨 폴더째 펴낸다
+// name-story · logo-source는 2026-12-02에 chronicles/로 옮겨 폴더째 펴낸다
 const PUBLISHED_FILES = []
 const GITHUB = "https://github.com/reddiana/AriadneNSD/blob/main/"
 // 사이트에서는 앞의 번호를 뺀 이름으로 싣는 폴더: 저장소의 폴더 → 사이트의 폴더.
 // 경로로 건 위키링크도 함께 바꾼다(2026-11-29, 메인테이너: "publishing하면서 앞에 숫자를 빼주세요")
-const SITE_DIRS = { "atelier/05-bbs": "atelier/bbs", "atelier/06-chronicles": "atelier/chronicles" }
+const SITE_DIRS = {}
 const sitePath = (rel) => {
   for (const [from, to] of Object.entries(SITE_DIRS)) {
     if (rel === from || rel.startsWith(from + "/")) return to + rel.slice(from.length)
@@ -234,7 +234,7 @@ function buildAbout({ readme, page, lang }) {
     const about = ABOUT.find((a) => a.readme === clean)
     if (about) return `](./${about.page}${hash ? "#" + hash : ""})`
     if (isPublished(clean) && clean.endsWith(".md")) {
-      // 사이트에서 번호를 뺀 폴더(06-chronicles → chronicles)로
+      // 사이트에서 번호를 뺀 폴더(번호가 있는 폴더는 번호를 뺀 주소로)로
       const page = sitePath(clean.replace(/\/README\.md$/, "/").replace(/\.md$/, ""))
       return `](./${page}${hash ? "#" + hash : ""})`
     }

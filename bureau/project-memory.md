@@ -8,7 +8,7 @@ updated: 2026-11-29
 # Project Memory
 
 > [!abstract] 이 문서는
-> Claude가 세션 사이에 맥락을 이어 가려고 적는 메모리입니다(첫째 목적). **지금 어디에 있는지**를 한 화면으로 보여 줍니다. 남은 일 전체는 [[backlog]], 답을 기다리는 것은 [[outbox]], 프로토타입은 [[prototype]], 지나온 일은 [[atelier/06-chronicles/01-sessions/README|세션 기록]]에 있습니다.
+> Claude가 세션 사이에 맥락을 이어 가려고 적는 메모리입니다(첫째 목적). **지금 어디에 있는지**를 한 화면으로 보여 줍니다. 남은 일 전체는 [[backlog]], 답을 기다리는 것은 [[outbox]], 프로토타입은 [[prototype]], 지나온 일은 [[chronicles/01-sessions/README|세션 기록]]에 있습니다.
 
 ## 바로 가기
 
@@ -59,7 +59,7 @@ updated: 2026-11-29
 | 일하는 방식: 작은 결정은 한 줄, 검사 · 번역은 push 전에, 이 표 | 메인테이너 (2026-11-21) | 사이트에 있음 ([[how-we-work]]) | |
 | 일하는 방식: 매듭 뒤 /clear, 늘 실리는 문서 줄이기 | 메인테이너 (2026-11-21) | 사이트에 있음 | `5bd7010` |
 | Claude skill 첫 범위 A · B · C, 배포는 Release zip + Claude Code 플러그인 마켓플레이스 | 메인테이너 (2026-11-21), [[01-requirements#^r-skill\|R-SKILL-01 ~ 03]], [[0050-claude-skill-bundle-and-distribution\|ADR-0050]] | 사이트에 있음(마켓플레이스 · [v0.4.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.4.0)의 zip. Claude Code에서 설치해 써 봄, claude.ai는 아직) | `091fe6b` `b6adcf6` `7992933` `dc6d15a` |
-| BUG-19 두꺼운 외곽선: 배율이 정수가 아닐 때(110% 등) 1px 선이 2px로 (결함) | 메인테이너 신고 (2026-11-21 inbox, 2026-11-22 재현 `atelier/06-chronicles/01-sessions/assets/2026-11-22-thick-outline-zoom-110.png`) | 사이트에 있음(메인테이너가 로컬에서 확인) | `70deffa` |
+| BUG-19 두꺼운 외곽선: 배율이 정수가 아닐 때(110% 등) 1px 선이 2px로 (결함) | 메인테이너 신고 (2026-11-21 inbox, 2026-11-22 재현 `chronicles/01-sessions/assets/2026-11-22-thick-outline-zoom-110.png`) | 사이트에 있음(메인테이너가 로컬에서 확인) | `70deffa` |
 | 스킬: 처리 블록 하나에 문장 하나(줄바꿈으로 묶지 않음) | 메인테이너 (2026-11-22), [[ux-decisions\|SK1]] | 사이트에 있음(설치한 사람에게는 다음 판부터) | `3d59f98` |
 | 알고리즘 갤러리 `/gallery/`: G3 목록 + 큰 그림, 22개(앱 예제 6 + 고전 · 어려운 · 재미 16) | 메인테이너 (2026-11-22), M70 | 사이트에 있음(https://ariadnensd.com/gallery/ko/, 정확성 검사 통과 `17fc681`) | `56c1529` `0756e96` |
 | README: 영어가 대문(`README.md`), 한국어는 `README.ko.md`(사이트 `/about`), `.ns.svg` 설명 문구, 영어 그림 | 메인테이너 (2026-11-22) | 사이트에 있음 | `b0c5b0f` `29ef4e9` |

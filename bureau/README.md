@@ -1,15 +1,15 @@
 ---
-title: BBS
+title: Bureau
 tags:
   - plan
 updated: 2026-11-29
 ---
 
-# BBS
+# Bureau
 
 (← [[atelier/README|아뜰리에]])
 
-늘 여는 문서를 두는 폴더입니다. 세션을 시작할 때 읽고, 일하는 동안 고칩니다.
+늘 여는 문서를 두는 폴더입니다.저장소 맨 위, `atelier/` 다음). 이름은 프랑스어 bureau(책상 · 사무실)로, inbox · outbox의 서류가 오가는 책상입니다. 세션을 시작할 때 읽고, 일하는 동안 고칩니다.
 
 | 문서 | 내용 |
 | --- | --- |

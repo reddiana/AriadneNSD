@@ -2,7 +2,7 @@
 
     python journal/assets/2026-11-29-how-we-work-diagrams.py
 
-결과: atelier/06-chronicles/99-assets/how-we-work-roles.svg · how-we-work-knot.svg · how-we-work-wrap-up.svg
+결과: chronicles/99-assets/how-we-work-roles.svg · how-we-work-knot.svg · how-we-work-wrap-up.svg
 글자가 상자를 넘치는지는 2026-11-29-how-we-work-diagrams-check.mjs가 브라우저에서 잰다.
 규칙이 바뀌면 이 스크립트를 고쳐 다시 돌린다(그림을 손으로 고치지 않음).
 """
@@ -11,7 +11,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "atelier" / "06-chronicles" / "99-assets"
+OUT = ROOT / "chronicles" / "99-assets"
 
 FONT = '"IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif'
 
@@ -386,7 +386,7 @@ def knot():
     mm = s.node(MX, t, MW, "“매듭”", ["회의실이나 상황실에게"], kind="person")
     sb = stack(s, SX, t, SW, [
         dict(title="도는 에이전트가 모두 끝나면", subs=["그 커밋이 정리에 들어가야 하므로"], kind="cond", shape="hex"),
-        dict(title="자기 주제의 세션 기록", subs=["atelier/06-chronicles/01-sessions/…md"], kind="clone", badge="1"),
+        dict(title="자기 주제의 세션 기록", subs=["chronicles/01-sessions/…md"], kind="clone", badge="1"),
         dict(title="backlog · prototype 갱신", subs=["끝난 항목은 기록에 옮기고 지움"], kind="clone", badge="2"),
         dict(title="배운 것", subs=["learning-claude-code · til/"], kind="clone", badge="5·6"),
         dict(title="정리", subs=["docs/ · ADR · DR · UX 결정에 반영"], kind="clone", badge="7"),

@@ -95,12 +95,12 @@ claude plugin install ariadne-nsd@ariadne-nsd
 
 `AriadneNSD`는 "아리아드네의 NS 차트"입니다. 그리스 신화에서 [아리아드네](https://ko.wikipedia.org/wiki/%EC%95%84%EB%A6%AC%EC%95%84%EB%93%9C%EB%84%A4)는 미궁에 들어가는 테세우스에게 실타래를 건네, 그 실을 따라 되돌아 나올 수 있게 했습니다. 그래서 "아리아드네의 실(Ariadne's Thread)"은 복잡한 곳에서 길을 잃지 않게 해 주는 것을 뜻합니다. 코드라는 미궁을 지나는 실이 NS 차트(NSD)라는 생각으로, 문자 로고에서는 `Ariadne’s NSD`라고 적습니다. 글로 적을 때의 이름은 언제나 `AriadneNSD`입니다.
 
-더 긴 이야기는 [`atelier/06-chronicles/name-story.md`](atelier/06-chronicles/name-story.md)에 있습니다.
+더 긴 이야기는 [`chronicles/name-story.md`](chronicles/name-story.md)에 있습니다.
 
 ## 로고
 
 크노소스 궁전의 벽화 "푸른 옷의 여인들"에서 가운데 여인을 옮겨 그렸습니다. 아리아드네는 크노소스의 공주이고, 미궁에서 길을 잃지 않게 실타래를 건넨 사람입니다.
-바탕 그림은 메트로폴리탄 미술관이 CC0로 공개한 Emile Gilliéron의 모사화 사진입니다. 자세한 것은 [`atelier/06-chronicles/logo-source.md`](atelier/06-chronicles/logo-source.md)에 있습니다.
+바탕 그림은 메트로폴리탄 미술관이 CC0로 공개한 Emile Gilliéron의 모사화 사진입니다. 자세한 것은 [`chronicles/logo-source.md`](chronicles/logo-source.md)에 있습니다.
 
 ## 라이선스
 

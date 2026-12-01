@@ -10,7 +10,7 @@ Claude가 파일을 고칠 때마다 돌아, 바뀐 마크다운 문서에서 �
 import json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-DIRS = ['docs', 'atelier', 'journal', 'til']
+DIRS = ['docs', 'atelier', 'bureau', 'journal', 'til']
 
 
 def md_files():
@@ -23,7 +23,7 @@ def md_files():
 def checked(p):
     """검사할 문서인가. 지난 기록(세션 기록)은 그때의 모습이라 고치지 않는다."""
     r = p.relative_to(ROOT).as_posix()
-    return p.suffix == '.md' and r.split('/')[0] in DIRS and not r.startswith('atelier/06-chronicles/01-sessions/')
+    return p.suffix == '.md' and r.split('/')[0] in DIRS and not r.startswith('chronicles/01-sessions/')
 
 
 def changed_files():
