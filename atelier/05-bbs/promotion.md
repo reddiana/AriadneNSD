@@ -33,7 +33,7 @@ draft: false
 | 3 | Reddit r/algorithms, r/compsci | 영어 | 자기 홍보 규칙을 먼저 읽기. 갤러리 그림 한 장을 앞세움 |
 | 4 | Reddit r/programming, Lobsters | 영어 | Lobsters는 초대가 있어야 글을 씀 |
 | 따로 | LinkedIn | 한국어 + 영어 | 순서와 상관없이. 보는 사람이 1촌(동료 · 지인)이라 다른 곳과 겹치지 않음. 제품이 아니라 "백엔드 개발자가 Claude Code와 처음 만든 프론트엔드 앱"을 앞세움(2026-11-22 메인테이너) → [[#초안 4: LinkedIn]] |
-| 따로 | 페이스북 그룹 | 한국어 | 순서와 상관없이. 그룹의 성격(개발자 일반 · AI 활용 · 알고리즘)에 맞춰 앞세울 것을 고름. 그룹 규칙을 먼저 읽고, 한 곳씩 며칠 띄워 올림(2026-11-22 메인테이너) → [[#초안 5: 페이스북 그룹]] |
+| 따로 | 페이스북 그룹 | 영어 | 순서와 상관없이. 알고리즘 그룹은 영어에만 있어 영어 그룹만(한국어 그룹은 뺌, 아래 "페이스북 그룹 후보"). 그룹 규칙을 먼저 읽고, 한 곳씩 며칠 띄워 올림(2026-11-22 메인테이너). 브랜드 페이스북 페이지는 만들지 않음: 한국어 독자가 페이스북에 없고, 새 페이지는 팔로워가 없어 퍼지지 않음(2026-12-02 메인테이너) → [[#초안 5: 페이스북 그룹]] |
 | 그 뒤 | velog · 블로그, OKKY, X | 한국어 · 영어 | 반응이 좋았던 그림과 이야기로 |
 
 ## 처음 올리는 사람을 위한 단계별 안내
@@ -293,7 +293,7 @@ The requirements, design docs, decision records and session logs are all public 
 
 | 추천 | 그룹 | 말 | 회원 | 지난달 글 | 홍보 규칙 |
 | --- | --- | --- | --- | --- | --- |
-| ★ | [생활코딩](https://www.facebook.com/groups/codingeverybody/) | 한국어 | 11.7만 | 32 | 상업 홍보만 막음(유료 강의 · 도서 · 상업 앱). 무료 오픈소스 소개는 됨. 메인테이너는 이미 가입함 |
+|  | [생활코딩](https://www.facebook.com/groups/codingeverybody/) | 한국어 | 11.7만 | 32 | 뺌: 게시글을 보면 알고리즘에 관심이 없어 보임(2026-12-02 메인테이너). 상업 홍보만 막음(유료 강의 · 도서 · 상업 앱). 메인테이너는 이미 가입함 |
 |  | [[스터디 그룹] 혼자 공부하는 프로그래밍](https://www.facebook.com/groups/hongong/) | 한국어 | 6.1천 | 확인 못 함 | 확인 못 함 |
 | ★ | [Data Structures and Algorithms](https://www.facebook.com/groups/190802016227153/) | 영어 | 1.4만 | 519 | 규칙 칸 없음. "개발자와 자료구조 · 알고리즘을 나누고 설명하는 곳". 가장 활발함 |
 | ★ | [Competitive Programming-Problem Solving and Contest](https://www.facebook.com/groups/192542874718174/) | 영어 | 1.8만 | 332 | 친절 · 사생활 · 혐오 금지 등 일반 규칙(끝까지는 못 읽음) |
@@ -427,4 +427,7 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 - 2026-11-22 02:56 [AriadneNSD - 알고리즘을 NS 차트로 그리는 구조 편집기 | GeekNews](https://news.hada.io/topic?id=37589)
 - 2026-11-22 13시 무렵 LinkedIn: 백엔드 개발자가 Claude Code와 처음 만든 프론트엔드 앱 (힙 정렬 동영상, `https://lnkd.in/p/gb2ezD8B`). 같은 날 지움: 동영상이 반복문을 모두 감싸기로 만들어 어색했음
 - 2026-11-22 [LinkedIn: 다시 올림, 첫 줄을 숫자로 · 동영상은 반복문을 먼저, 같은 로직을 새 Method로 뺌](https://www.linkedin.com/feed/update/urn:li:activity:7530170940547289088/)
+- 2026-11-22 23:13 페이스북 그룹 [Algorithms & Data Structures](https://www.facebook.com/groups/677418783112190/pending_posts/2351133592407359/): 관리자 승인 대기로 올라감(영어, 초안 5의 영어판)
+- 2026-11-22 23:22 [페이스북 그룹 Data Structures and Algorithms + LeetCode Problems for Beginners](https://www.facebook.com/groups/1000327331852071/permalink/1424020066149460/): 힙 정렬 동영상과 함께. 12-02에 본 반응: 없음
+- 2026-11-22 23:32 페이스북 그룹 [Coding Questions](https://www.facebook.com/groups/321090721625587/pending_posts/2932215477179752/): 관리자 승인 대기로 올라감
 - 2026-11-23 00:19 [(홍보) AriadneNSD - 알고리즘 그리는데 짱 좋은 NS차트 편집기 - PS 마이너 갤러리](https://gall.dcinside.com/mgallery/board/view/?id=ps&no=58028)
