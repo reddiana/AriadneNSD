@@ -219,11 +219,20 @@
     "2026-11-30": {
       "sessions": 3,
       "minutes": 66,
-      "requests": 447,
-      "input": 1034,
-      "cacheWrite": 1385540,
-      "cacheRead": 113493634,
-      "output": 340038
+      "requests": 449,
+      "input": 1038,
+      "cacheWrite": 1388417,
+      "cacheRead": 114194562,
+      "output": 341123
+    },
+    "2026-12-02": {
+      "sessions": 5,
+      "minutes": 38,
+      "requests": 188,
+      "input": 458,
+      "cacheWrite": 716854,
+      "cacheRead": 28259249,
+      "output": 120228
     }
   }
 }
