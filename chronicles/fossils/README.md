@@ -7,7 +7,7 @@ updated: 2026-11-29
 
 # 아카이브
 
-(← [[atelier/README|아뜰리에]])
+(← [[chronicles/README|Chronicles]])
 
 할 일을 다 해 더 고치지 않는 문서를 두는 폴더입니다. 기록으로 남겨 둡니다.
 
