@@ -45,7 +45,7 @@ sequenceDiagram
   participant C as Claude
   participant G1 as 에이전트 1
   participant G2 as 에이전트 2
-  participant A as atelier/
+  participant A as bureau/ · chronicles/
   M->>+C: 세션 시작 ("진도 나갑시다")
   C->>+A: project-memory · outbox · 최근 세션 기록 · inbox를 읽음
   A-->>-C: 지금 단계, 답을 기다리는 것, 새 메모

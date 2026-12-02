@@ -58,7 +58,9 @@ The documents in this repository are written in Korean, and they are made to be 
 | ------------------------------------- | ------------------------------------------------------- |
 | [`docs/`](docs/README.md)             | Application documents: requirements, architecture, UX design, detailed design, file format specification |
 | [`src/`](src/README.md)               | Code: a pnpm monorepo (`core` for the model, layout and file format, `fonts` for fonts, `editor` for the editing UI, the web app, the manual and algorithm gallery pages, and the Claude skill). How to start developing is in [`src/README.md`](src/README.md) |
-| [`atelier/`](atelier/README.md)       | The atelier: current status, to-dos, items awaiting an answer, prototypes, decision records (ADRs for architecture, DRs for everything else), session notes, inbox |
+| [`atelier/`](atelier/README.md)       | The atelier: decision records (ADRs for architecture, DRs for everything else), the mockup and prototype gallery, spike write-ups, and how we work |
+| [`bureau/`](bureau/README.md)         | The documents kept open on the desk: current status, to-dos, items awaiting an answer, inbox, defects, coverage |
+| [`chronicles/`](chronicles/README.md) | Records of the road so far: session notes, withdrawn requirements, promotion, finished documents, the story behind the name |
 | [`journal/`](journal/README.md)       | Journey notes: a timeline, and what a Claude Code beginner learned along the way |
 | [`til/`](til/README.md)               | Today I Learned: notes from a backend developer learning frontend |
 | [`site/`](site/)                      | Configuration and build scripts for the published site (GitHub Pages, Quartz) |
