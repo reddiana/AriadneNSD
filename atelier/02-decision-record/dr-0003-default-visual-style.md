@@ -22,7 +22,7 @@ superseded-by:
 
 블록에 색을 넣어 다이어그램을 아름답고 읽기 쉽게 만들고 싶다. 사용자가 이상향으로 꼽은 [EasyCODE](https://www.easycode.de/)는 블록을 옅은 단색으로 두고, 색은 글자(키워드, 주석)에 쓴다. ([[01-requirements#3.3 레이아웃 · 렌더링]])
 
-같은 NS 차트를 세 가지 시안으로 그려 비교했다. → [시안 페이지](https://claude.ai/artifact/XVzT38DvGVir97z9j47Aaj), 사본 `journal/assets/2026-10-09-ns-color-study.html`
+같은 NS 차트를 세 가지 시안으로 그려 비교했다. → [시안 페이지](https://claude.ai/artifact/XVzT38DvGVir97z9j47Aaj), 사본 `diary/assets/2026-10-09-ns-color-study.html`
 
 ## 결정 기준
 

@@ -27,7 +27,7 @@ MVP 다음에 무엇이 오는지는 두 갈래만 정해져 있었다. 웹에�
 - "출시 뒤": 우선순위 `P3`의 뜻 → [[01-requirements]]의 읽는 법
 - "첫 출시 전까지는 버전을 올리지 않고 고칠 수 있다": 파일 형식 → [[01-file-format]]. 그런데 CLAUDE.md와 README는 MVP를 "첫 출시"라고 부른다. MVP는 이미 펴냈으므로, 이 문장대로라면 형식을 더는 버전 없이 고칠 수 없다.
 
-견준 안과 그림은 시안 M47에 있다: https://claude.ai/artifact/UR5XBcsn55ZpgMAZZeqvFN (저장소의 사본 `journal/assets/2026-11-02-release-stages-study.html`).
+견준 안과 그림은 시안 M47에 있다: https://claude.ai/artifact/UR5XBcsn55ZpgMAZZeqvFN (저장소의 사본 `diary/assets/2026-11-02-release-stages-study.html`).
 
 ## 결정 기준
 

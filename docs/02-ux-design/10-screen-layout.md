@@ -9,7 +9,7 @@ updated: 2026-11-28
 # 화면 배치
 
 
-편집 화면의 배치입니다. 웹 · 데스크톱이 같은 화면이고, Obsidian 플러그인은 편집 탭 안에 같은 툴바를 둡니다. 본보기는 [Structorizer](https://structorizer.fisch.lu/)(메뉴 바와 블록 모양 아이콘의 툴바)입니다. 정한 과정 → [[ux-decisions#W1. 웹 화면의 배치|W1]], 시안 M44 https://claude.ai/artifact/VpocjhpW3vtPJ8UHvoyFgX (사본 `journal/assets/2026-11-01-web-screen-study.html`)
+편집 화면의 배치입니다. 웹 · 데스크톱이 같은 화면이고, Obsidian 플러그인은 편집 탭 안에 같은 툴바를 둡니다. 본보기는 [Structorizer](https://structorizer.fisch.lu/)(메뉴 바와 블록 모양 아이콘의 툴바)입니다. 정한 과정 → [[ux-decisions#W1. 웹 화면의 배치|W1]], 시안 M44 https://claude.ai/artifact/VpocjhpW3vtPJ8UHvoyFgX (사본 `diary/assets/2026-11-01-web-screen-study.html`)
 
 화면 배치의 원칙은 하나입니다. **화면은 다이어그램에게:** 캔버스가 메뉴 바 · 툴바 · 상태 표시줄을 뺀 나머지를 모두 쓰고, 화면이 좁으면 툴바와 설정은 접어 두고 다이어그램에 공간을 줍니다. 필요할 때 버튼 하나로 폅니다 → [[ux-decisions#MB1. 좁은 화면|MB1]]. 조작의 원칙은 [[02-interaction-rules#디자인 원칙]]에 있습니다.
 
@@ -28,7 +28,7 @@ updated: 2026-11-28
 
 - 메뉴 바 · 툴바 · 컨텍스트 메뉴 · 커맨드 팔레트는 모두 명령 목록 하나에서 나옵니다 → [[0033-command-list-for-shells|ADR-0033]]
 - **최근 파일**([[01-requirements#^r-exp|R-EXP-04]])은 파일 메뉴의 "최근 파일 ▸"에 둡니다. 브라우저 문서는 이름 뒤에 "(브라우저)"를 붙입니다.
-- **열기 · 저장 창**([[01-requirements#^r-web|R-WEB-09]]): 파일 › 열기… · 다른 이름으로 저장…(과 새 문서의 첫 저장)이 띄우는 모달입니다. 제목은 "열기" 또는 "다른 이름으로 저장"이고, 그 아래 두 쪽을 고르는 버튼 묶음(세그먼트) "이 컴퓨터의 파일 | 이 브라우저"를 둡니다. 고른 쪽이 강조됩니다. 시안 M55 https://claude.ai/artifact/CLz2Y1yXLYJfdn6q27Y1PV (사본 `journal/assets/2026-11-03-browser-storage-study.html`) → [[ux-decisions#BS1. 브라우저 안의 문서는 열기 · 저장 창 안에서 고른다|BS1]]
+- **열기 · 저장 창**([[01-requirements#^r-web|R-WEB-09]]): 파일 › 열기… · 다른 이름으로 저장…(과 새 문서의 첫 저장)이 띄우는 모달입니다. 제목은 "열기" 또는 "다른 이름으로 저장"이고, 그 아래 두 쪽을 고르는 버튼 묶음(세그먼트) "이 컴퓨터의 파일 | 이 브라우저"를 둡니다. 고른 쪽이 강조됩니다. 시안 M55 https://claude.ai/artifact/CLz2Y1yXLYJfdn6q27Y1PV (사본 `diary/assets/2026-11-03-browser-storage-study.html`) → [[ux-decisions#BS1. 브라우저 안의 문서는 열기 · 저장 창 안에서 고른다|BS1]]
 	- 이 컴퓨터의 파일: 안내 한 줄, 오른쪽 아래에 취소와 기본 버튼("파일 고르기…" · "저장할 곳 고르기…" · "내려받기…").
 	- 이 브라우저: (저장할 때) 이름 필드, 표(이름 · 고친 때 · 크기, 선택한 줄은 `ui.accentSoft` 바탕, 지금 연 문서는 굵게, 머리줄은 스크롤해도 남음, 높이는 260px까지), 주황(`ui.warn`) 경고 한 줄(`⚠`), 버튼 줄. 열 때의 버튼 줄은 왼쪽에 이름 바꾸기… · 파일로 내보내기 · 삭제(주황 글자), 오른쪽에 기본 버튼 열기, 그 아래 줄에 모두 파일로 내보내기 (.zip) · 파일에서 가져오기…. 저장할 때는 취소 · 저장. 선택한 줄이 없으면 그 줄에 대한 버튼은 비활성으로 표시됩니다 → [[ux-decisions#BS3. 브라우저의 문서 목록|BS3]], [[ux-decisions#BS4. 함께 지워진다는 경고와 백업|BS4]]
 	- 폭은 620px까지. 좁은 화면(폭 600px 이하)에서는 크기 열을 감추고 버튼이 여러 줄로 접힙니다.

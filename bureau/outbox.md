@@ -136,9 +136,9 @@ draft: false
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 시간을 재는 T-0007(AT-05)은 커버리지를 기록할 때만 건너뜀 → [[02-test-architecture#5. 도구와 CI]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 새 Method로 빼기에서 Claude가 정해 둔 것 → M54의 표(https://claude.ai/artifact/J11wWw9DVKUZkUP2ubT94n, `journal/assets/2026-11-03-extract-method-study.html`)
+- 새 Method로 빼기에서 Claude가 정해 둔 것 → M54의 표(https://claude.ai/artifact/J11wWw9DVKUZkUP2ubT94n, `diary/assets/2026-11-03-extract-method-study.html`)
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 브라우저 안의 문서에서 Claude가 정해 둔 것 → M55의 표(https://claude.ai/artifact/CLz2Y1yXLYJfdn6q27Y1PV, `journal/assets/2026-11-03-browser-storage-study.html`). BS1이 2번이 되어 메뉴 이름과 US1 버튼은 구현 때 맞춤
+- 브라우저 안의 문서에서 Claude가 정해 둔 것 → M55의 표(https://claude.ai/artifact/CLz2Y1yXLYJfdn6q27Y1PV, `diary/assets/2026-11-03-browser-storage-study.html`). BS1이 2번이 되어 메뉴 이름과 US1 버튼은 구현 때 맞춤
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 새 Method로 빼기를 구현하며 에이전트가 정한 것(`5f543b4`) → [[ux-decisions#XM3. 헤더 없는 다이어그램에서 블록에 m은 고르는 목록|XM3]]의 덧붙임
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용

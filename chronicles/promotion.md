@@ -169,7 +169,7 @@ Every diagram opens in the editor if you want to change it or trace it step by s
 
 (만든 과정을 앞세움, 한국어 위 · 영어 아래. 3,000자 안. 숫자는 2026-11-22 기준. "해 보며 배운 것"은 Claude가 기록에서 고른 것이라 메인테이너의 말로 고쳐 쓰기)
 
-**붙일 동영상:** 빈 문서에서 힙 정렬을 키보드로 만드는 49초짜리 동영상(반복문을 먼저 만들고, 같은 로직을 새 Method로 뺌. 복사 · 붙여넣기 · 감싸기 없음) `journal/assets/2026-11-22-linkedin-heap-sort.mp4`(1080×1080, MP4, 누른 키를 오른쪽 아래에 보임, 접기 영역 없음). 미리보기 그림이 필요하면 완성 화면 `journal/assets/2026-11-22-linkedin-heap-sort-final.png`. 다시 뽑기: `src/apps/web/promo/record.mjs`
+**붙일 동영상:** 빈 문서에서 힙 정렬을 키보드로 만드는 49초짜리 동영상(반복문을 먼저 만들고, 같은 로직을 새 Method로 뺌. 복사 · 붙여넣기 · 감싸기 없음) `diary/assets/2026-11-22-linkedin-heap-sort.mp4`(1080×1080, MP4, 누른 키를 오른쪽 아래에 보임, 접기 영역 없음). 미리보기 그림이 필요하면 완성 화면 `diary/assets/2026-11-22-linkedin-heap-sort-final.png`. 다시 뽑기: `src/apps/web/promo/record.mjs`
 
 **붙여넣을 때:** LinkedIn은 붙여넣은 글의 빈 줄을 지운다. 빈 줄마다 보이지 않는 글자 `U+2800`(⠀)을 하나 넣은 본문을 붙인다(2026-11-22에 이렇게 고침). 그래도 사라지면 `Ctrl`+`Shift`+`V`나 수정 창에서 `Enter`를 직접
 

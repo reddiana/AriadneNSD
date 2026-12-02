@@ -10,7 +10,7 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 const root = new URL('./', import.meta.url);
 const dist = new URL('dist/', root);
 const generated = new URL('generated/', root);
-const journalAssets = new URL('../../../journal/assets/', root);
+const diaryAssets = new URL('../../../diary/assets/', root);
 
 /** The site's address, for the Open Graph tags (they need absolute URLs). */
 const site = 'https://ariadnensd.com';
@@ -316,9 +316,9 @@ for (const entry of entries) {
     await cp(new URL(file, generated), new URL(`files/${file}`, dist));
   }
 }
-await cp(new URL('2026-10-10-logo-aegean-lady-tiny.svg', journalAssets), new URL('logo.svg', dist));
+await cp(new URL('2026-10-10-logo-aegean-lady-tiny.svg', diaryAssets), new URL('logo.svg', dist));
 await cp(
-  new URL('2026-10-11-wordmark-n1-warm-grey.svg', journalAssets),
+  new URL('2026-10-11-wordmark-n1-warm-grey.svg', diaryAssets),
   new URL('wordmark.svg', dist),
 );
 await cp(new URL('pages/og-image.png', root), new URL('og-image.png', dist));

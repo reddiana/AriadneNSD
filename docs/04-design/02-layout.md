@@ -267,7 +267,7 @@ D2Coding 1.4.0(unitsPerEm 1000)의 문자 폭은 **두 가지뿐**입니다: 반
 | 한글 800자 + ASCII | 118 KB | 61 KB | 48 KB |
 | (편집기에 포함하는 글꼴 전체, 12,848자) | 1,339 KB | 532 KB | 329 KB (편집기에 포함하는 형식) |
 
-한글은 이 저장소의 `docs/`에서 자주 쓰는 순서로 선택했습니다. 자주 쓰는 음절은 자모 글리프를 함께 쓰는 복합 글리프라 작게 나옵니다. 같은 300자를 한글 음절 전체에서 고르게 흩어 고르면 TTF 81 KB, WOFF 44 KB로 커집니다(2026-11-01, `src/packages/fonts/node/subset.test.ts`). 측정한 스크립트: `journal/assets/2026-10-25-d2coding-metrics-spike.py`(결과 `…-spike.json`)
+한글은 이 저장소의 `docs/`에서 자주 쓰는 순서로 선택했습니다. 자주 쓰는 음절은 자모 글리프를 함께 쓰는 복합 글리프라 작게 나옵니다. 같은 300자를 한글 음절 전체에서 고르게 흩어 고르면 TTF 81 KB, WOFF 44 KB로 커집니다(2026-11-01, `src/packages/fonts/node/subset.test.ts`). 측정한 스크립트: `diary/assets/2026-10-25-d2coding-metrics-spike.py`(결과 `…-spike.json`)
 
 저장 파일에는 **WOFF**로 포함합니다. 압축은 버전을 고정한 JS zlib 라이브러리로 하고, 브라우저에 든 압축기는 쓰지 않습니다(브라우저마다 바이트가 달라질 수 있어 "같은 모델이면 같은 파일"([[01-requirements#^r-fmt|R-FMT-03]])을 지키지 못함) → [[0039-woff-subset-font|ADR-0039]]
 
@@ -341,7 +341,7 @@ MVP 코드(2026-11-01)에서 정한 그림 부분의 형식입니다.
 | 1,000 | 0.4 ms | 0.6 ms | 19 ~ 20 ms | 21 ms | 33 ~ 58 ms |
 | 2,000 | 0.7 ms | 1.2 ~ 1.3 ms | 37 ~ 45 ms | 39 ~ 47 ms | 63 ~ 137 ms |
 
-- 측정한 곳: 메인테이너의 컴퓨터, Microsoft Edge 156(Chromium) / Windows, 세 번 측정한 값의 범위. 스파이크 M39(https://claude.ai/artifact/SRbqzTEA12ZVKc61YcKCXd, 사본 `journal/assets/2026-10-25-layout-perf-spike.html`, 결과 `…-results.txt`)
+- 측정한 곳: 메인테이너의 컴퓨터, Microsoft Edge 156(Chromium) / Windows, 세 번 측정한 값의 범위. 스파이크 M39(https://claude.ai/artifact/SRbqzTEA12ZVKc61YcKCXd, 사본 `diary/assets/2026-10-25-layout-perf-spike.html`, 결과 `…-results.txt`)
 - 스파이크는 이 문서의 두 단계(1.1)와 분기 폭 · 짧은 분기의 규칙을 그대로 실행했습니다. 접기 영역의 테두리, 펴 보기, 구문 강조, 클릭 영역은 넣지 않았습니다.
 - 기준 기기(4년 된 보급형 노트북)에서는 아직 측정하지 않았습니다. 그래도 500개에서 느린 5%가 목표의 3분의 1 아래라 여유가 있습니다.
 - 펴 보인 호출 블록 때문에 렌더링되는 블록이 2,000개가 되어도 중앙값은 50ms 아래였습니다 → [[01-architecture#8. 위험과 검증이 필요한 사항]]

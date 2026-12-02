@@ -1,24 +1,24 @@
 [English](README.md) | 한국어
 
 <p align="center">
-  <img src="journal/assets/2026-10-10-logo-aegean-lady-rounded.svg" width="160" alt="AriadneNSD 로고: 크노소스 벽화의 여인">
+  <img src="diary/assets/2026-10-10-logo-aegean-lady-rounded.svg" width="160" alt="AriadneNSD 로고: 크노소스 벽화의 여인">
 </p>
 
 <h1 align="center">
-  <img src="journal/assets/2026-10-11-wordmark-n1-warm-grey.svg" width="340" alt="AriadneNSD">
+  <img src="diary/assets/2026-10-11-wordmark-n1-warm-grey.svg" width="340" alt="AriadneNSD">
 </h1>
 
 NS 차트([Nassi-Shneiderman Diagram](https://en.wikipedia.org/wiki/Nassi%E2%80%93Shneiderman_diagram)) 편집기입니다. 블록을 고르고 감싸는 **구조 편집**으로 차트를 그리면, 레이아웃은 자동으로 맞춰집니다. 저장 파일(`.ns.svg`)은 그냥 SVG라서 README나 블로그에 넣으면 그림으로 보이고, 같은 파일을 편집기에서 다시 열면 고칠 수 있습니다. 그림과 편집용 파일을 따로 챙기지 않아도 됩니다.
 
 <p align="center" style="display:flex;justify-content:center;align-items:flex-start;gap:16px;flex-wrap:wrap">
-  <img src="journal/assets/2026-11-02-readme-dijkstra.ns.svg" width="300" hspace="4" alt="NS 차트 예: 다익스트라 최단 경로">
-  <img src="journal/assets/2026-11-02-readme-merge-sort.ns.svg" width="286" hspace="4" alt="NS 차트 예: 병합 정렬">
+  <img src="diary/assets/2026-11-02-readme-dijkstra.ns.svg" width="300" hspace="4" alt="NS 차트 예: 다익스트라 최단 경로">
+  <img src="diary/assets/2026-11-02-readme-merge-sort.ns.svg" width="286" hspace="4" alt="NS 차트 예: 병합 정렬">
 </p>
 <p align="center"><sub>AriadneNSD로 그린 NS 차트: 다익스트라 최단 경로(왼쪽)와 병합 정렬(오른쪽)</sub></p>
 
 > [!TIP]
 > **웹 베타를 브라우저에서 바로 써 볼 수 있습니다:**<br>
-> <a href="https://ariadnensd.com/" target="_blank" rel="noopener"><img src="journal/assets/2026-11-21-readme-beta-button.svg" height="32" alt="AriadneNSD Beta" align="absmiddle"></a><br>
+> <a href="https://ariadnensd.com/" target="_blank" rel="noopener"><img src="diary/assets/2026-11-21-readme-beta-button.svg" height="32" alt="AriadneNSD Beta" align="absmiddle"></a><br>
 > 웹 베타입니다. 설치 없이 열리고, 서버 없이 내 컴퓨터의 파일에 저장합니다(Chrome · Edge. Firefox · Safari는 내려받기). 사이트는 쿠키 없이 방문 수만 셉니다. 사용법은 [ariadnensd.com/manual/ko/](https://ariadnensd.com/manual/ko/), 키는 도움말 › 단축키 목록(`?`)에 있습니다.<br>
 > 이름난 알고리즘을 NS 차트로 그려 모은 [알고리즘 갤러리](https://ariadnensd.com/gallery/ko/)도 있습니다.<br>
 > Claude를 쓴다면 [AriadneNSD 스킬](https://ariadnensd.com/manual/ko/#claude-skill)을 설치해 대화 중에 다이어그램을 만들고, 코드를 그리고, 받은 다이어그램을 고칠 수 있습니다.<br>
@@ -51,7 +51,7 @@ claude plugin install ariadne-nsd@ariadne-nsd
 > **1. 웹 사이트에서 읽기 (설치 없이):** **https://ariadnensd.com/about/ko**
 > 설계 문서(`docs/`), 아뜰리에(`atelier/`), 배운 것(`til/`, Today I Learned)을 펴낸 사이트입니다. 링크와 그림이 Obsidian처럼 동작합니다. `main`에 올릴 때마다 새로 펴냅니다.
 >
-> **2. Obsidian으로 읽기:** 저장소를 내려받은 뒤(`git clone` 또는 Code → Download ZIP), Obsidian에서 **Open folder as vault**로 저장소 폴더를 엽니다. [`docs/README.md`](docs/README.md)에서 시작하세요. 사이트에 없는 여정 기록(`journal/`의 대부분)도 함께 읽을 수 있습니다.
+> **2. Obsidian으로 읽기:** 저장소를 내려받은 뒤(`git clone` 또는 Code → Download ZIP), Obsidian에서 **Open folder as vault**로 저장소 폴더를 엽니다. [`docs/README.md`](docs/README.md)에서 시작하세요. 사이트에 없는 여정 기록(`diary/`의 대부분)도 함께 읽을 수 있습니다.
 <!-- /site:skip -->
 
 | 폴더                                    | 내용                                                     |
@@ -61,7 +61,7 @@ claude plugin install ariadne-nsd@ariadne-nsd
 | [`atelier/`](atelier/README.md)       | 아뜰리에: 결정 기록(아키텍처는 ADR, 그 밖은 DR), 시안 · 프로토타입 목록, 스파이크의 글, 일하는 방식 |
 | [`bureau/`](bureau/README.md)         | 늘 여는 문서: 현재 상태, 할 일, 답을 기다리는 것, inbox, 결함, 커버리지 |
 | [`chronicles/`](chronicles/README.md) | 지나온 기록: 세션 기록, 철회한 요구사항, 홍보, 다 끝난 문서, 이름 이야기 |
-| [`journal/`](journal/README.md)       | 여정 기록: 타임라인, Claude Code 초보자의 배움 기록                    |
+| [`diary/`](diary/README.md)       | 여정 기록: 타임라인, Claude Code 초보자의 배움 기록                    |
 | [`til/`](til/README.md)               | Today I Learned: 백엔드 개발자가 프론트엔드를 배우며 정리한 것                  |
 | [`site/`](site/)                      | 펴낸 사이트(GitHub Pages, Quartz)의 설정과 빌드 스크립트                  |
 
@@ -91,7 +91,7 @@ claude plugin install ariadne-nsd@ariadne-nsd
 3. **MVP:** 그 설계대로 코드를 [`src/`](src/README.md)에서 새로 짜서 [v0.1.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.1.0)으로 펴냈고, 웹 1.0의 기능을 더한 [v0.2.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.2.0)까지 냈습니다.
 4. **웹 베타:** [v0.3.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.3.0)부터 널리 알리고 써 보며 다듬습니다. [v0.4.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.4.0)에서 Claude 스킬을 더했습니다.
 
-처음부터 지금까지의 흐름은 [`journal/timeline.md`](journal/timeline.md)에, AI와 일하는 법을 배워 간 기록은 [`journal/learning-claude-code.md`](journal/learning-claude-code.md)에 있습니다.
+처음부터 지금까지의 흐름은 [`diary/timeline.md`](diary/timeline.md)에, AI와 일하는 법을 배워 간 기록은 [`diary/learning-claude-code.md`](diary/learning-claude-code.md)에 있습니다.
 
 ## 이름
 
@@ -111,7 +111,7 @@ claude plugin install ariadne-nsd@ariadne-nsd
 | 대상                                                                                | 라이선스                                                                                         |
 | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | 코드 (소스 코드, 프로토타입, 스크립트)                                                           | [Apache License 2.0](LICENSE). 가져다 사용한 배포물에 [`NOTICE`](NOTICE) 파일의 글을 함께 실어 주세요              |
-| 글 (`docs/` · `atelier/` · `journal/` · `til/`의 문서, 이 README와 저장소 맨 위의 문서, 시안과 스파이크 페이지) | [CC BY 4.0](LICENSE-docs). 출처를 `AriadneNSD (https://github.com/reddiana/AriadneNSD)`로 밝혀 주세요 |
+| 글 (`docs/` · `atelier/` · `diary/` · `til/`의 문서, 이 README와 저장소 맨 위의 문서, 시안과 스파이크 페이지) | [CC BY 4.0](LICENSE-docs). 출처를 `AriadneNSD (https://github.com/reddiana/AriadneNSD)`로 밝혀 주세요 |
 | 로고 (그림 로고와 문자 로고의 그림 파일)                                                          | 허락하지 않습니다. 이 프로젝트를 가리키는 데에만 사용할 수 있습니다                                                       |
 | 이름 (`AriadneNSD`)                                                                 | 허락하지 않습니다. 가져다 만든 제품에 이 이름을 붙일 수 없습니다. "AriadneNSD를 가져다 사용했다"고 알리는 데에는 사용할 수 있습니다            |
 

@@ -28,7 +28,7 @@ superseded-by:
 
 ## 검토한 대안
 
-그림은 시안 M20의 A4에 있다: https://claude.ai/artifact/R8RJxg8V1qweiMfusMKk87 (저장소의 사본 `journal/assets/2026-10-17-architecture-proposals-study.html`)
+그림은 시안 M20의 A4에 있다: https://claude.ai/artifact/R8RJxg8V1qweiMfusMKk87 (저장소의 사본 `diary/assets/2026-10-17-architecture-proposals-study.html`)
 
 ### 대안 A: 문서를 불변으로, 실행 취소는 앞의 판으로 돌아가기
 

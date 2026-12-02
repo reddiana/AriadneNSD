@@ -17,7 +17,7 @@ superseded-by:
 
 펴 보인 호출 블록 안에는 Method의 접기 영역(`FoldMark`)과 그 자리의 접기 영역(`SiteFold`, [[01-model#1.6 펴 보인 곳의 접기 영역]])이 함께 그려졌다. Method의 접기 영역은 Method의 것이라 펴 보인 곳에서 풀거나 이름을 바꿀 수 없었다(접힘만 그 자리의 것이었다 → [[0046-site-folding-in-view|ADR-0046]]). 메인테이너가 이것을 결함으로 알렸다: 펴 보인 곳에서 접기 영역을 풀 수 없다.
 
-메인테이너가 시안 M69의 SF1에서 2번 "처음 펼 때 Method의 접기 영역을 이 자리로 복사"를 골랐다(2026-11-21 → [[ux-decisions#CB14. 펴 보인 곳의 접기 영역은 처음 펼 때 복사한다|CB14]]). "접기영역은 가시성과 강조를 위한 것입니다. 다이어그램의 진정한 내용이 아니에요. 따라서 메소드에서 변경한 것을 호출블록 펼침에 적용할 필요가 없습니다." 견준 안과 그림 → 시안 M69 https://claude.ai/artifact/FewcYev31r8gVFanWEKiqV · 사본 `journal/assets/2026-11-21-site-fold-remove-study.html`
+메인테이너가 시안 M69의 SF1에서 2번 "처음 펼 때 Method의 접기 영역을 이 자리로 복사"를 골랐다(2026-11-21 → [[ux-decisions#CB14. 펴 보인 곳의 접기 영역은 처음 펼 때 복사한다|CB14]]). "접기영역은 가시성과 강조를 위한 것입니다. 다이어그램의 진정한 내용이 아니에요. 따라서 메소드에서 변경한 것을 호출블록 펼침에 적용할 필요가 없습니다." 견준 안과 그림 → 시안 M69 https://claude.ai/artifact/FewcYev31r8gVFanWEKiqV · 사본 `diary/assets/2026-11-21-site-fold-remove-study.html`
 
 1. 호출 블록을 처음 펴는 순간([[0046-site-folding-in-view|ADR-0046]]이 Method의 접힘을 가져오는 때와 같다) Method의 접기 영역을 이름과 접힘까지 그 자리의 접기 영역으로 복사한다.
 2. 그 뒤로 그 자리의 접기 영역은 그 자리의 것이다. 풀기 · 이름 편집 · 접고 펴기가 그 자리에만 적용되고, Method에서 더하거나 풀거나 이름을 바꾼 것은 이미 펴 본 자리에 전달되지 않는다.

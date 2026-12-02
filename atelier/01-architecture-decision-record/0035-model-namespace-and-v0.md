@@ -19,7 +19,7 @@ superseded-by:
 
 프로토타입(버리는 코드)이 저장한 파일은 `version: 0`이고 짜임이 다르다([[01-file-format#7. 프로토타입과 다른 곳]]). 제품이 이것을 열지도 함께 정한다.
 
-견준 안과 파일의 모습은 시안 M30에 있다: https://claude.ai/artifact/PB8PsUo575CvUJMJbhuupE (저장소의 사본 `journal/assets/2026-10-25-file-format-names-study.html`).
+견준 안과 파일의 모습은 시안 M30에 있다: https://claude.ai/artifact/PB8PsUo575CvUJMJbhuupE (저장소의 사본 `diary/assets/2026-10-25-file-format-names-study.html`).
 
 ## 결정 기준
 

@@ -24,7 +24,7 @@ updated: 2026-11-29
 
 ## MVP 개발
 
-- [ ] 새 안내서(`llms.txt`, 2026-11-21의 GD1)로 AI 넷(ChatGPT · Gemini · Grok · claude.ai)에게 다시 그려 달라고 해 보기. M56 검사기(`journal/assets/2026-11-09-llm-guide-check.mjs`)는 새 답이 있어야 돈다 → 시안 M57
+- [ ] 새 안내서(`llms.txt`, 2026-11-21의 GD1)로 AI 넷(ChatGPT · Gemini · Grok · claude.ai)에게 다시 그려 달라고 해 보기. M56 검사기(`diary/assets/2026-11-09-llm-guide-check.mjs`)는 새 답이 있어야 돈다 → 시안 M57
 - [ ] [[10-screen-layout]]의 MVP 스크린숏을 다시 찍기: 감싸기 아이콘이 바뀜(TB2)
 
 MVP는 웹의 `P0` 항목입니다([[01-requirements#5. MVP 범위]]). 시작 전에 정할 것은 2026-11-01에 모두 정했습니다(파일에 남는 이름 → [[01-file-format#3.3 노드별 필드]], 서브셋 글꼴 WOFF → [[0039-woff-subset-font|ADR-0039]], 편집기와 셸의 경계 → [[03-editor#6. 셸과의 연결]]). 정한 과정은 [[2026-10-31-03-prototype-64]]에 있습니다.
@@ -104,7 +104,7 @@ MVP 뒤로 미뤄도 되는 것: 블록 글자의 종류 목록(MVP에서 미룬
 
 ## 뒤따르는 문서에 반영
 
-- [ ] 시안 여덟 개(2026-10-22 interface-diagram, 10-25 code-layout · docs-map, 10-31 readme-polish(틀 포함) · readme-sample, 11-01 example-picker · subset-font-format)에 CC BY 안내가 없다. `journal/assets/2026-10-14-add-license-note.py`를 돌리고 claude.ai의 판도 다시 올린다. 만드는 스크립트가 있는 것은 스크립트에도 넣는다 → [[dr-0010-study-pages-cc-by|DR-0010]] (2026-11-02에 발견)
+- [ ] 시안 여덟 개(2026-10-22 interface-diagram, 10-25 code-layout · docs-map, 10-31 readme-polish(틀 포함) · readme-sample, 11-01 example-picker · subset-font-format)에 CC BY 안내가 없다. `diary/assets/2026-10-14-add-license-note.py`를 돌리고 claude.ai의 판도 다시 올린다. 만드는 스크립트가 있는 것은 스크립트에도 넣는다 → [[dr-0010-study-pages-cc-by|DR-0010]] (2026-11-02에 발견)
 - [ ] 2026-10-11에 정한 것을 뒤따르는 문서에 반영
 	- [ ] 소스 파일 머리의 라이선스 표시: 코드는 2026-11-01에 생겼고, 아직 어느 파일에도 없다. 쓰는 라이브러리의 라이선스는 [[01-architecture#9.1 제품에 들어가는 것]]에 적어 확인함 → [[dr-0007-license|DR-0007]]
 - [ ] 2026-10-10에 바뀐 모델을 뒤따르는 문서에 반영: 여러 다이어그램, 호출 블록, Case, 접기 영역, 보기 상태 → [[01-requirements#^r-edit|R-EDIT-18]], [[01-requirements#^r-blk|R-BLK-07]], [[01-requirements#^r-blk|R-BLK-05]], [[01-requirements#^r-edit|R-EDIT-13]], [[0018-save-as-shown|ADR-0018]]
@@ -118,7 +118,7 @@ MVP 뒤로 미뤄도 되는 것: 블록 글자의 종류 목록(MVP에서 미룬
 	- 아키텍처 §3의 셸 인터페이스(2026-10-18에 둘로 정함, [[0031-shell-interfaces|ADR-0031]])에 UI 밝기 · 화면 글꼴을 플랫폼에서 받는 것도 넣을지 → [[01-architecture#4. 구성 요소]]
 	- PNG 내보내기([[01-requirements#^r-exp|R-EXP-01]], `P0`)의 자리를 아키텍처 §3 · §4에 그린다. 지금은 [[02-layout]]의 할 일에만 있다 → 함(2026-11-29): 3.2의 C-30 · 3.3의 내보내기, 5.6
 	- 낱말: 아키텍처의 "줄"과 용어집의 "시퀀스", "임시 보관"과 "임시 저장"을 하나로 → "줄"은 "시퀀스"로 맞춤(2026-11-29, 메인테이너). "임시 보관" · "임시 저장"은 남음
-	- 승인된 ADR 본문의 링크 넷은 없앤 요구사항 · 옮긴 제목을 가리키고, 까닭은 그 ADR의 "이후 변경"에 있다(고치지 않음). 검사: `py -X utf8 journal/assets/2026-10-17-check-wikilinks.py`
+	- 승인된 ADR 본문의 링크 넷은 없앤 요구사항 · 옮긴 제목을 가리키고, 까닭은 그 ADR의 "이후 변경"에 있다(고치지 않음). 검사: `py -X utf8 diary/assets/2026-10-17-check-wikilinks.py`
 
 ## 설계
 
@@ -140,7 +140,7 @@ MVP 뒤로 미뤄도 되는 것: 블록 글자의 종류 목록(MVP에서 미룬
 - [ ] 설계 문서에 NS 차트를 더 넣기(2026-11-28 추천의 남은 다섯): 명령 실행 `run(id, args)` · 히트 테스트([[03-editor#3. 입력에서 명령까지]] · 3.1), 규칙 F([[01-model#4.3 규칙 F: 접기 영역의 범위가 시퀀스 밖으로 나갈 때]]), 시작 순서([[06-web#10. 모듈과 시작 순서]]), 공유 링크 읽기([[06-web#3. 공유 URL과 보기 모드]]). 한 일과 방식 → [[2026-11-28-04-nsd-in-design-docs]]
 - [ ] 설계 문서의 NS 차트가 그린 함수를 고치면 그림도 다시 만들기(스킬의 `read`로 모델을 꺼내 고침). `extend-to` · `layout-entry` · `measure-block` · `measure-if` · `place-items` · `split-width` · `open-file`
 
-- [ ] 설계 문서와 앱의 전수 대조에서 나온 중 206건 · 하 71건을 처리한다. 항목마다 코드를 다시 확인해, 문서에 빠진 것은 지금 동작대로 채우고 문서와 앱이 다른 것은 메인테이너에게 묻는다. 상 65건을 먼저 처리한 뒤에 한다 → `journal/assets/2026-11-19-design-coverage-audit.md` (2026-11-19)
+- [ ] 설계 문서와 앱의 전수 대조에서 나온 중 206건 · 하 71건을 처리한다. 항목마다 코드를 다시 확인해, 문서에 빠진 것은 지금 동작대로 채우고 문서와 앱이 다른 것은 메인테이너에게 묻는다. 상 65건을 먼저 처리한 뒤에 한다 → `diary/assets/2026-11-19-design-coverage-audit.md` (2026-11-19)
 
 ## 로고 · 아이콘
 
@@ -209,7 +209,7 @@ M91 · M92에서 정함(2026-11-28, 메인테이너: 규칙과 설계를 함께,
 ## 저장소 손질
 
 - [ ] 번들 크기 검사(`apps/web/scripts/check-size.mjs`)가 CI에서만 돌아 push 전 검사에서 놓침(2026-11-28). 마무리 8번 · `pnpm check`에 웹 앱 빌드 + 크기 검사를 넣을지
-- [ ] `atelier/` · `journal/`에 남은 지어 낸 말(예: 펴내다 → 배포)은 그 문서를 고칠 때 [[how-we-work#문서에서 쓰는 말]]의 원칙대로 맞춤(2026-11-28)
+- [ ] `atelier/` · `diary/`에 남은 지어 낸 말(예: 펴내다 → 배포)은 그 문서를 고칠 때 [[how-we-work#문서에서 쓰는 말]]의 원칙대로 맞춤(2026-11-28)
 - [ ] 갤러리 `gallery.js`: 손상된 `.ns.svg`의 파싱 오류(`<parsererror>`)를 보지 않아 오류 상자가 페이지에 들어감(Chromium은 루트를 `svg`로 두고 오류를 끼움). `parsererror`가 있으면 `<img>`로. 파일은 빌드가 만들어 가능성은 낮음 → [[2026-11-28-15-gemini-handoff-gallery-tests]]
 - [ ] 갤러리 밖(README · Obsidian 등 `<img>`로 보이는 곳)에서는 `.ns.svg`의 선이 화면 배율 125 ~ 175%에서 1 · 2칸으로 섞여 보임. 파일 안 CSS는 `<img>`에서 듣지 않음 → [[2026-11-28-13-gallery-line-width]]
 - [ ] 회의실이 모듈을 나누거나 import를 바꾸면 루트 `pnpm lint` · `pnpm deps`도 돌리게 할지(2026-11-28 번들 크기 회의실이 두 번 놓쳐 main의 전체 check에서 걸림) → [[2026-11-28-11-lazy-locales]]
@@ -219,15 +219,15 @@ M91 · M92에서 정함(2026-11-28, 메인테이너: 규칙과 설계를 함께,
 - [ ] 출시 전 점검에 "새 LLM에게 `/llms.txt`만 주고 그리게 해 파서로 검사"를 더하기 → [[02-test-architecture#5. 도구와 CI]], [[07-coding-guide#13. 문서와 코드의 정합성]]
 - [ ] 함께 바뀌는 곳의 표와 검사(문서 검사 훅 또는 CI)를 만들기. 조사 결과로 초안을 메인테이너에게 보임 → [[07-coding-guide#13. 문서와 코드의 정합성]]
 - [ ] M89 G9 후보: 저장하지 않은 새 문서도 백업에 남겨 닫을 때 묻지 않기, 지운 브라우저 문서 되살리기(2026-11-28 대원칙 검토 회의실)
-- [ ] 라이선스 꼬리말이 없는 시안에 꼬리말을 넣을지 보기: 2026-11-09에 21개(2026-10-22 ~ 11-03의 study · template, M56 에이전트가 발견), 2026-11-28에는 41개(M89 회의실이 `journal/assets/2026-10-14-add-license-note.py`를 돌려 봄, M89에만 넣고 되돌림)
-- [ ] 시안 M56의 HTML에 Claude가 바로 더한 것(꾸림의 표, LG1의 ChatGPT 사례와 4번)을 만드는 스크립트 `journal/assets/2026-11-09-llm-guide-build.mjs`에도 넣기
+- [ ] 라이선스 꼬리말이 없는 시안에 꼬리말을 넣을지 보기: 2026-11-09에 21개(2026-10-22 ~ 11-03의 study · template, M56 에이전트가 발견), 2026-11-28에는 41개(M89 회의실이 `diary/assets/2026-10-14-add-license-note.py`를 돌려 봄, M89에만 넣고 되돌림)
+- [ ] 시안 M56의 HTML에 Claude가 바로 더한 것(꾸림의 표, LG1의 ChatGPT 사례와 4번)을 만드는 스크립트 `diary/assets/2026-11-09-llm-guide-build.mjs`에도 넣기
 
 ## 출시 무렵과 그 뒤
 
 - [ ] 웹 1.0 때 파일 형식 명세(`docs/05-spec`)의 영어판. 나머지 문서 사이트는 한국어로 두고 "한국어 문서, 브라우저 번역" 안내 띠 (2026-11-27 메인테이너: 영어 기본 `/about` 다음)
 
 - [ ] 알고리즘 갤러리: 앱 도움말 메뉴에서 갤러리로 가는 링크(메뉴 문구 · 편집기 메뉴를 함께 고침). 맞지만 헷갈릴 수 있는 곳에 한 줄씩 덧붙일지: 선언 없는 공유 변수(DFS · 유니온 파인드 · 세그먼트 트리 · N-Queen), 최대 유량의 `s == t`, KMP의 빈 패턴 → [[2026-11-22-02-promotion-gallery]]
-- [ ] README(`README.md` · `README.ko.md`)에 힙 정렬 편집 GIF를 넣는다. GitHub README의 동영상은 자동 재생되지 않으므로 GIF로 따로 만든다(폭을 줄이고 15 ~ 20초 안으로, LinkedIn 동영상 `journal/assets/2026-11-22-linkedin-heap-sort.mp4`와 `src/apps/web/promo/record.mjs`를 바탕으로). 사이트 `/about`에서도 보이는지 확인 (2026-11-22 메인테이너: LinkedIn 다음에) → [[promotion]]
+- [ ] README(`README.md` · `README.ko.md`)에 힙 정렬 편집 GIF를 넣는다. GitHub README의 동영상은 자동 재생되지 않으므로 GIF로 따로 만든다(폭을 줄이고 15 ~ 20초 안으로, LinkedIn 동영상 `diary/assets/2026-11-22-linkedin-heap-sort.mp4`와 `src/apps/web/promo/record.mjs`를 바탕으로). 사이트 `/about`에서도 보이는지 확인 (2026-11-22 메인테이너: LinkedIn 다음에) → [[promotion]]
 - [ ] 웹 1.0 출시 뒤: EUIPO(유럽)에서 `ariadne`(분류 9 · 42)를 메인테이너가 직접 조회(2026-11-03 정함. 한국 · 미국은 2026-11-03에 봄, 위험 낮음~중간 → [[names-and-registries#상표 검색 (2026-11-03)]])
 - [ ] 저장소 맨 위 `README.md`에 Buy Me a Coffee 후원 버튼 링크를 단다(2026-11-02에 웹 베타의 문턱에서 뺌 → [[dr-0021-domain-and-front-page|DR-0021]]) → [[01-requirements#^r-all|R-ALL-01]]
 

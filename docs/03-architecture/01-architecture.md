@@ -223,7 +223,7 @@ flowchart LR
     gallery["gallery/<br/>알고리즘 갤러리 페이지"]
     obsidian["obsidian/<br/>Obsidian 플러그인 (계획)"]
     desktop["desktop/<br/>데스크톱 (계획)"]
-    docs["docs/ · atelier/ · journal/ · til/<br/>글"]
+    docs["docs/ · atelier/ · diary/ · til/<br/>글"]
     site["site/<br/>문서 사이트 빌드"]
     ci[".github/workflows/<br/>CI · 배포"]
     market[".claude-plugin/<br/>플러그인 마켓플레이스"]

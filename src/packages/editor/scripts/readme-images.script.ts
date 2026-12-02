@@ -12,7 +12,7 @@ import { it } from 'vitest';
 
 import { examples } from '../src/examples/examples';
 
-const assets = new URL('../../../../journal/assets/', import.meta.url);
+const assets = new URL('../../../../diary/assets/', import.meta.url);
 
 it('writes the README images', async () => {
   const subsetter = await createNodeSubsetter();

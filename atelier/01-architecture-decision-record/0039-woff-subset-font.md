@@ -30,7 +30,7 @@ superseded-by:
 
 ## 검토한 대안
 
-D2Coding 보통 굵기로 잰 서브셋의 크기(커닝 · 합자 · 힌팅 없음, base64 전). 견준 그림은 시안 M45(https://claude.ai/artifact/F5tWhj2q6X6uSGGjrAezRE, 사본 `journal/assets/2026-11-01-subset-font-format-study.html`)에 있다.
+D2Coding 보통 굵기로 잰 서브셋의 크기(커닝 · 합자 · 힌팅 없음, base64 전). 견준 그림은 시안 M45(https://claude.ai/artifact/F5tWhj2q6X6uSGGjrAezRE, 사본 `diary/assets/2026-11-01-subset-font-format-study.html`)에 있다.
 
 | 문서에 쓰인 글자 | TTF | WOFF | woff2 |
 | --- | --- | --- | --- |

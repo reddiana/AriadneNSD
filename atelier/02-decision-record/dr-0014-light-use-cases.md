@@ -24,7 +24,7 @@ superseded-by:
 
 ## 검토한 대안
 
-그림은 시안 M26에 있다(같은 유즈케이스 하나를 세 형식으로): https://claude.ai/artifact/WK5QVcxxd27tEKEYs8uwYF , 저장소의 사본 `journal/assets/2026-10-22-use-case-forms-study.html`
+그림은 시안 M26에 있다(같은 유즈케이스 하나를 세 형식으로): https://claude.ai/artifact/WK5QVcxxd27tEKEYs8uwYF , 저장소의 사본 `diary/assets/2026-10-22-use-case-forms-study.html`
 
 ### 대안 A: 가벼운 유즈케이스
 

@@ -1,4 +1,4 @@
-// Prototype M41 example 1 (journal/assets/2026-10-10-ns-prototype.html, `MORE`).
+// Prototype M41 example 1 (diary/assets/2026-10-10-ns-prototype.html, `MORE`).
 import type { DiagramSpec, LocalizedSpec } from './build-example';
 import { event, method } from './build-example';
 

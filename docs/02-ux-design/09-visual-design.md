@@ -20,7 +20,7 @@ updated: 2026-11-27
 
 > [!info] 읽는 법
 > - 바쁘면 **1장**(원칙), **7장**(상태 표), **10장**(접근성 검증)을 보세요.
-> - 그림은 화면에서 찍거나 스크립트로 그린 것입니다: `src/apps/web/doc-shots/ux-design.spec.ts`(화면과 그림의 캡처, 앱에서 찍음. 다시 찍기 `pnpm --filter @ariadne-nsd/web doc-shots`), `journal/assets/2026-10-17-color-check.py`(대비 · 색각 · 명도 계산). 해부도는 SVG를 직접 수정합니다
+> - 그림은 화면에서 찍거나 스크립트로 그린 것입니다: `src/apps/web/doc-shots/ux-design.spec.ts`(화면과 그림의 캡처, 앱에서 찍음. 다시 찍기 `pnpm --filter @ariadne-nsd/web doc-shots`), `diary/assets/2026-10-17-color-check.py`(대비 · 색각 · 명도 계산). 해부도는 SVG를 직접 수정합니다
 > - **용어.**
 > 	- **대비율**은 WCAG 2.2의 contrast ratio(상대 휘도의 비)입니다. 텍스트는 4.5:1(AA, 1.4.3), 뜻을 가진 선과 도형은 3:1(1.4.11)이 기준입니다.
 > 	- **테마**는 그림의 색 묶음입니다. 문서마다 선택하고 파일과 함께 갑니다. 밝은 테마 · 어두운 테마 · 고대비 · 흑백 인쇄의 넷이 있습니다. **화면 색**은 툴바 · 캔버스 배경 같은 편집 화면의 색이고, 테마와 따로 갑니다(2장, 8장).
@@ -86,7 +86,7 @@ NS 차트를 읽는 사람이 알고 싶은 것은 조건과 처리입니다. �
 | 모양 | 맨 위에 이름 띠가 붙음 | 띠 없는 실선 상자 |
 | 인쇄 | 인쇄됨 | 인쇄되지 않음. 그래서 흑백 인쇄 팔레트에서 둘이 같은 검정이 되어도 문제없음 |
 
-- 근거: 접기 영역과 선택 하이라이트가 같은 파랑이면 선택 하이라이트가 저장되는 테두리처럼 보입니다(52번째 버전까지 그랬음). 그래서 둘 가운데 하나는 파랑이 아니어야 하고, 접기 영역은 파랑으로 두고 선택 하이라이트를 주황으로 했습니다([[ux-decisions#4.1 호출 블록 펴 보기 (R6)|Q15-d]]). 주황은 블록 배경 위에서 3:1을 지키려고 시안의 <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#e8590c;border:1px solid #8888;vertical-align:-0.1em"></span> `#e8590c`보다 조금 진한 값입니다. 선택한 과정 → M19 접기 영역 색 시안 B · S1: https://claude.ai/artifact/R6G68CKoUa8aKsj8rhsRW9, 사본 `journal/assets/2026-10-17-fold-color-study.html`
+- 근거: 접기 영역과 선택 하이라이트가 같은 파랑이면 선택 하이라이트가 저장되는 테두리처럼 보입니다(52번째 버전까지 그랬음). 그래서 둘 가운데 하나는 파랑이 아니어야 하고, 접기 영역은 파랑으로 두고 선택 하이라이트를 주황으로 했습니다([[ux-decisions#4.1 호출 블록 펴 보기 (R6)|Q15-d]]). 주황은 블록 배경 위에서 3:1을 지키려고 시안의 <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#e8590c;border:1px solid #8888;vertical-align:-0.1em"></span> `#e8590c`보다 조금 진한 값입니다. 선택한 과정 → M19 접기 영역 색 시안 B · S1: https://claude.ai/artifact/R6G68CKoUa8aKsj8rhsRW9, 사본 `diary/assets/2026-10-17-fold-color-study.html`
 - 확인: 저장된 SVG에 편집 레이어의 색(<span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `orange.600`)이 한 번도 나오지 않고, 조건 텍스트의 배경색 테두리(`size.text-halo`)를 뺀 굵기 2px 이상의 선은 모두 <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#4f74d6;border:1px solid #8888;vertical-align:-0.1em"></span> `fold.edge`나 <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#7a5fb8;border:1px solid #8888;vertical-align:-0.1em"></span> `peek.edge`의 색인가.
 
 ### 원칙 4. 문서는 종이다
@@ -105,7 +105,7 @@ NS 차트를 읽는 사람이 알고 싶은 것은 조건과 처리입니다. �
 
 화면에서 눈에 띄는 순서는 "사용자가 지금 다루는 것 → 사용자가 묶거나 펴 본 것 → 구조"입니다. 시각적 위계는 색의 채도, 선 굵기, 선 모양을 함께 써서 만듭니다. 같은 강조 표시가 다른 뜻으로 쓰이지 않습니다. 선 굵기의 표는 6장에 있습니다.
 
-- 펴 보인 호출 블록은 펴진 접기 영역과 시각적 위계가 같습니다. 모양이 같고 색(보라 · 파랑)으로 구분합니다 → [[ux-decisions#4.1 호출 블록 펴 보기 (R6)|Q15-a]], 시안 M60: https://claude.ai/artifact/Gwz1JEezrZMY9w2pYKYNi6, 사본 `journal/assets/2026-11-18-call-peek-frame-study.html`
+- 펴 보인 호출 블록은 펴진 접기 영역과 시각적 위계가 같습니다. 모양이 같고 색(보라 · 파랑)으로 구분합니다 → [[ux-decisions#4.1 호출 블록 펴 보기 (R6)|Q15-a]], 시안 M60: https://claude.ai/artifact/Gwz1JEezrZMY9w2pYKYNi6, 사본 `diary/assets/2026-11-18-call-peek-frame-study.html`
 - 펴 보인 곳 안의 접기 영역은 보통 접기 영역과 **똑같이** 그립니다. 같은 것은 어디서나 같게 보여야 한다는 메인테이너의 결정입니다([[ux-decisions#4.1 호출 블록 펴 보기 (R6)|P1]], 시안 M11).
 - 확인: 그림을 흐리게 보았을 때(블러 테스트) 선택한 것 → 접기 영역 · 펴 보인 호출 블록 → 나머지 순서로 보이는가.
 
@@ -530,7 +530,7 @@ flowchart LR
 
 ## 8. 테마
 
-- **테마**는 그림의 색 묶음입니다. 3장의 의미 · 구성 요소 토큰이 어느 색을 가리키는지를 정합니다. 문서마다 선택하고 파일과 함께 갑니다. 그래서 누가 어디서 열어도, 저장된 그림과 인쇄물과 PNG도 같은 색입니다([[01-requirements#^r-lay|R-LAY-08]], [[01-requirements#^r-fmt|R-FMT-08]]). → 선택한 과정은 M17 테마 시안(TH1 · 1번): https://claude.ai/artifact/CABapWNP4NnQupcmTpwyZf, 사본 `journal/assets/2026-10-17-theme-study.html`
+- **테마**는 그림의 색 묶음입니다. 3장의 의미 · 구성 요소 토큰이 어느 색을 가리키는지를 정합니다. 문서마다 선택하고 파일과 함께 갑니다. 그래서 누가 어디서 열어도, 저장된 그림과 인쇄물과 PNG도 같은 색입니다([[01-requirements#^r-lay|R-LAY-08]], [[01-requirements#^r-fmt|R-FMT-08]]). → 선택한 과정은 M17 테마 시안(TH1 · 1번): https://claude.ai/artifact/CABapWNP4NnQupcmTpwyZf, 사본 `diary/assets/2026-10-17-theme-study.html`
 - 테마는 **넷**입니다. 문서 설정의 "테마"에서 이 차례로 나옵니다 → [[ux-decisions#TM1. 테마는 넷 (밝은 · 어두운 · 고대비 · 흑백 인쇄)|TM1]]
 
 | 테마 (화면의 이름, 영어 화면) | 파일의 이름 | 종류 | 값 | 대비의 기준 |
@@ -595,7 +595,7 @@ flowchart LR
 
 ## 10. 접근성 검증
 
-방법: 대비율은 WCAG 2.2의 상대 휘도로 계산했습니다. 색각 이상은 Machado(2009) 행렬로 색 차이 ΔE(CIE76)를 계산하고, Chrome의 시각 결함 에뮬레이션으로 그림을 찍었습니다. 흑백 명도는 CIELAB의 L*입니다. 계산은 `journal/assets/2026-10-17-color-check.py`가 합니다.
+방법: 대비율은 WCAG 2.2의 상대 휘도로 계산했습니다. 색각 이상은 Machado(2009) 행렬로 색 차이 ΔE(CIE76)를 계산하고, Chrome의 시각 결함 에뮬레이션으로 그림을 찍었습니다. 흑백 명도는 CIELAB의 L*입니다. 계산은 `diary/assets/2026-10-17-color-check.py`가 합니다.
 
 ### 10.1 대비율
 

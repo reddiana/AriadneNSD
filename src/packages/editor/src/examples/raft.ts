@@ -1,4 +1,4 @@
-// Prototype `loadRaftExample()` (journal/assets/2026-10-10-ns-prototype.html).
+// Prototype `loadRaftExample()` (diary/assets/2026-10-10-ns-prototype.html).
 import type { BlockSpec, DiagramSpec, LocalizedSpec } from './build-example';
 import { event, method } from './build-example';
 

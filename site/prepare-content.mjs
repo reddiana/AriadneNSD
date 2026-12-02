@@ -2,8 +2,8 @@
 // 쓰는 법: node site/prepare-content.mjs <저장소 폴더> <Quartz의 content 폴더>
 //
 // - docs/, atelier/, til/을 그대로 복사한다 (→ DR-0013. til/은 2026-10-25에 더함, 그때 이름은 tech-notes/).
-// - journal/은 펴내지 않는다(2026-12-02). 펴내는 문서가 싣는 그림(![[…]])이 journal/assets/에 있으면 그 그림만 복사한다.
-// - 펴내지 않는 곳(journal/, 저장소 맨 위의 파일)으로 가는 위키링크는
+// - diary/는 펴내지 않는다(2026-12-02). 펴내는 문서가 싣는 그림(![[…]])이 diary/assets/에 있으면 그 그림만 복사한다.
+// - 펴내지 않는 곳(diary/, 저장소 맨 위의 파일)으로 가는 위키링크는
 //   GitHub의 파일 주소로 바꾼다. 그대로 두면 사이트에서 끊긴 링크가 된다.
 // - 폴더의 README.md는 그 폴더의 첫 페이지(index.md)로 옮긴다. 그래야 사이트의 목록에서
 //   다른 문서 사이에 섞이지 않고 폴더 자리에 선다. 그리로 가는 위키링크도 함께 바꾼다.
@@ -27,7 +27,7 @@ const repo = path.resolve(repoArg)
 const content = path.resolve(contentArg)
 const PUBLISHED = ["docs", "atelier", "bureau", "chronicles", "til"]
 // 폴더째 펴내지 않는 곳에서 펴내는 문서
-// journal의 README는 2026-12-02에 뺐다(메인테이너: 페이지로 보여 줄 것이 없음)
+// diary의 README는 2026-12-02에 뺐다(메인테이너: 페이지로 보여 줄 것이 없음)
 // name-story · logo-source는 2026-12-02에 chronicles/로 옮겨 폴더째 펴낸다
 const PUBLISHED_FILES = []
 const GITHUB = "https://github.com/reddiana/AriadneNSD/blob/main/"
@@ -67,7 +67,7 @@ const resolve = (target) => {
   const hits = byName.get(target)
   return hits && [...hits].sort((x, y) => x.split("/").length - y.split("/").length)[0]
 }
-// PUBLISHED_FILES와, 펴내는 모든 문서가 싣는 그림 가운데 펴내지 않는 곳(journal/assets/ 등)에 있는 것.
+// PUBLISHED_FILES와, 펴내는 모든 문서가 싣는 그림 가운데 펴내지 않는 곳(diary/assets/ 등)에 있는 것.
 // 그림을 함께 복사해야 크기(|160)가 살고 SVG가 사이트 주소로 뜬다(2026-12-02: logo-source · name-story를 atelier로 옮기며 일반화)
 const inPublishedDir = (rel) => PUBLISHED.some((d) => rel.startsWith(d + "/"))
 const publishedFiles = new Set(PUBLISHED_FILES)
@@ -218,9 +218,9 @@ for (const a of ABOUT) buildAbout(a)
 function buildAbout({ readme, page, lang }) {
   let md = fs.readFileSync(path.join(repo, readme), "utf8")
   md = md.replace(/<!-- site:skip -->[\s\S]*?<!-- \/site:skip -->\n?/g, "")
-  // 그림: journal/assets/의 파일을 content/brand/로 옮기고 그 자리를 가리킨다
+  // 그림: diary/assets/의 파일을 content/brand/로 옮기고 그 자리를 가리킨다
   fs.mkdirSync(path.join(content, "brand"), { recursive: true })
-  md = md.replace(/src="(journal\/assets\/[^"]+)"/g, (_, rel) => {
+  md = md.replace(/src="(diary\/assets\/[^"]+)"/g, (_, rel) => {
     const name = rel.split("/").at(-1)
     fs.copyFileSync(path.join(repo, rel), path.join(content, "brand", name))
     return `src="./brand/${name}"`

@@ -1,5 +1,5 @@
 // A short notation for the examples (R-EDIT-25) and the builder that turns it into a document.
-// The notation follows the prototype's `build()` (journal/assets/2026-10-10-ns-prototype.html),
+// The notation follows the prototype's `build()` (diary/assets/2026-10-10-ns-prototype.html),
 // so the example data could be moved over without changing a character of block text.
 
 import { createDoc, createIdGenerator } from '@ariadne-nsd/core';

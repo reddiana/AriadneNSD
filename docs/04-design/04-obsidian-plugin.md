@@ -27,7 +27,7 @@ Obsidian 셸입니다. 셸은 `editor`를 감싸는 어댑터로, [[01-architect
 ## 1. `.ns.svg` 파일 열기
 
 > [!success] 스파이크로 확인함 (2026-10-10)
-> 실험 플러그인으로 메인테이너의 Obsidian에서 확인했습니다. 코드: `journal/assets/2026-10-10-obsidian-spike-main.js`
+> 실험 플러그인으로 메인테이너의 Obsidian에서 확인했습니다. 코드: `diary/assets/2026-10-10-obsidian-spike-main.js`
 
 | 확인한 것 | 결과 | 방법 |
 | --- | --- | --- |

@@ -29,7 +29,7 @@ superseded-by:
 
 ## 검토한 대안
 
-그림은 시안 M21에 있다: https://claude.ai/artifact/6rrnQ2NBf5kWYXkJkrC6kM (저장소의 사본 `journal/assets/2026-10-17-decision-records-study.html`)
+그림은 시안 M21에 있다: https://claude.ai/artifact/6rrnQ2NBf5kWYXkJkrC6kM (저장소의 사본 `diary/assets/2026-10-17-decision-records-study.html`)
 
 ### 대안 A: ADR 하나에 그대로, 목록만 나눈다
 
@@ -75,6 +75,6 @@ superseded-by:
 ## 결과
 
 - 좋아지는 점: ADR 목록이 아키텍처만 보여 준다. 저장소 방문자가 아키텍처 결정을 찾기 쉽다.
-- 감수하는 점: 세션 기록과 `journal/`, 시안 페이지(HTML)에 글자로 적힌 옛 번호("ADR-0019")는 그때의 기록이라 고치지 않았다. 그 기록들의 링크는 새 파일로 이어진다. 옛 번호로 찾으려면 위 표나 각 DR의 "이후 변경"을 본다.
+- 감수하는 점: 세션 기록과 `diary/`, 시안 페이지(HTML)에 글자로 적힌 옛 번호("ADR-0019")는 그때의 기록이라 고치지 않았다. 그 기록들의 링크는 새 파일로 이어진다. 옛 번호로 찾으려면 위 표나 각 DR의 "이후 변경"을 본다.
 - 옮긴 기록의 본문은 고치지 않았다. 번호와 링크만 새 것으로 바꿨다. 남은 ADR의 본문에서도 옮긴 것을 가리키는 번호와 링크만 바꿨다.
-- 옮긴 스크립트: `journal/assets/2026-10-17-split-decision-records.py`
+- 옮긴 스크립트: `diary/assets/2026-10-17-split-decision-records.py`

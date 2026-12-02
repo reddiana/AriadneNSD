@@ -10,7 +10,7 @@ Claude가 파일을 고칠 때마다 돌아, 바뀐 마크다운 문서에서 �
 import json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-DIRS = ['docs', 'atelier', 'bureau', 'journal', 'til']
+DIRS = ['docs', 'atelier', 'bureau', 'diary', 'til']
 
 
 def md_files():

@@ -18,7 +18,7 @@ superseded-by:
 
 메인테이너(2026-11-28): "interaction rules를 Fable로 깊게 생각해서 UX엑스퍼트로서 검토해주세요. 추상화하여 대원칙들이 적절하게 정의되었는지를 검토합니다. 거장이라면 몇개의 대원칙으로 추상화하고 읽는 사람이 쉽게 수긍이가고 앱을 평가할 수 있을 것입니다."
 
-같은 날 [[dr-0024-ten-interaction-principles|DR-0024]]로 원칙을 열 개로 묶었다. 그 열 개를 다시 보니 틀린 것은 없지만 넷이 걸렸다. 점검과 비교한 안은 시안 M89(https://claude.ai/artifact/Uy72R6mSrrEaRuaGJyfYCX, 사본 `journal/assets/2026-11-28-grand-principles-study.html`)에 있다.
+같은 날 [[dr-0024-ten-interaction-principles|DR-0024]]로 원칙을 열 개로 묶었다. 그 열 개를 다시 보니 틀린 것은 없지만 넷이 걸렸다. 점검과 비교한 안은 시안 M89(https://claude.ai/artifact/Uy72R6mSrrEaRuaGJyfYCX, 사본 `diary/assets/2026-11-28-grand-principles-study.html`)에 있다.
 
 | | 걸린 곳 | 내용 |
 | --- | --- | --- |

@@ -34,7 +34,7 @@ superseded-by:
 
 ## 검토한 대안
 
-견준 안과 그림은 시안 M40에 있다: https://claude.ai/artifact/L3vJp6CtYa4qzkCisFkJew (저장소의 사본 `journal/assets/2026-10-25-test-tools-study.html`)
+견준 안과 그림은 시안 M40에 있다: https://claude.ai/artifact/L3vJp6CtYa4qzkCisFkJew (저장소의 사본 `diary/assets/2026-10-25-test-tools-study.html`)
 
 ### 시험 파일의 자리 (T1)
 

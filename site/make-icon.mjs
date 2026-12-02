@@ -18,7 +18,7 @@ const require = createRequire(path.join(path.resolve(quartzArg), "package.json")
 const sharp = require("sharp")
 
 const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..")
-const tiny = fs.readFileSync(path.join(repo, "journal/assets/2026-10-10-logo-aegean-lady-tiny.svg"), "utf8")
+const tiny = fs.readFileSync(path.join(repo, "diary/assets/2026-10-10-logo-aegean-lady-tiny.svg"), "utf8")
 
 // 작은 판의 viewBox 안쪽을 둥근 사각형으로 자른다
 const vb = tiny.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number)

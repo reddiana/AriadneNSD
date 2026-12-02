@@ -21,13 +21,13 @@ superseded-by:
 
 MVP 개발을 앞두고 코드를 저장소의 어디에 어떤 모양으로 둘지 정해야 한다(메인테이너, inbox 2026-10-25: "MVP 직전입니다. src/ 구조를 어떻게 할 것인지 결정해야합니다. 배포 대상이 다양한 것을 고려합시다."). 큰 틀은 이미 있다. 공통 패키지(`fonts` · `core` · `editor`)와 배포 대상마다의 셸(`apps/*`)을 한 저장소에 두는 모노레포다([[0002-three-targets-shared-core|ADR-0002]], [[01-architecture#4.1 패키지 의존]]). 남은 것은 셋이다.
 
-1. 저장소의 맨 위에는 이미 글의 폴더(`docs/` · `atelier/` · `journal/` · `til/` · `site/`)가 있다. 코드 폴더를 그 옆에 둘지, 한 폴더 아래로 모을지.
+1. 저장소의 맨 위에는 이미 글의 폴더(`docs/` · `atelier/` · `diary/` · `til/` · `site/`)가 있다. 코드 폴더를 그 옆에 둘지, 한 폴더 아래로 모을지.
 2. `core`의 여섯 모듈(모델, 편집 명령, 텍스트, 레이아웃, 렌더러, 파일 형식)을 패키지 하나로 둘지, 모듈마다 패키지로 나눌지.
 3. Obsidian 커뮤니티 플러그인 목록은 등록한 저장소 **맨 위의 `manifest.json`**을 읽어 플러그인의 이름과 판을 안다. 플러그인 파일(`main.js` · `manifest.json` · `styles.css`)은 GitHub Release에서 받아 간다. 모노레포에서 이 파일을 어떻게 둘지.
 
 배포 대상 일곱(→ [[01-requirements#2. 배포 대상]])이 모두 이 배치에 들어가야 한다.
 
-견준 안과 폴더 그림은 시안 M32에 있다: https://claude.ai/artifact/1DvKn8bNcYKUkwvQv5bnhM (저장소의 사본 `journal/assets/2026-10-25-code-layout-study.html`).
+견준 안과 폴더 그림은 시안 M32에 있다: https://claude.ai/artifact/1DvKn8bNcYKUkwvQv5bnhM (저장소의 사본 `diary/assets/2026-10-25-code-layout-study.html`).
 
 ## 결정 기준
 
@@ -77,7 +77,7 @@ AriadneNSD/
 │     └─ desktop/            데스크톱
 ├─ manifest.json             Obsidian이 읽는 사본
 ├─ versions.json             플러그인 판 → 최소 Obsidian 판
-├─ docs/ atelier/ journal/ til/
+├─ docs/ atelier/ diary/ til/
 ├─ site/                     문서 사이트 빌드
 └─ .github/workflows/
 ```

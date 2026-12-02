@@ -26,7 +26,7 @@ MVP 범위([[dr-0015-mvp-scope|DR-0015]])에서 굵은 글자와 기울임을 �
 
 정하는 도중 메인테이너가 밝혔다: "사용자를 한국어사용자로 국한하지 않을 것입니다."
 
-견준 글꼴과 그림, 잰 값은 시안 M29에 있다: https://claude.ai/artifact/RBs7U8Jb3e4gCB6VKe8EqR (저장소의 사본 `journal/assets/2026-10-25-font-candidates-study.html`, 재는 스크립트 `…-font-candidates-measure.py`).
+견준 글꼴과 그림, 잰 값은 시안 M29에 있다: https://claude.ai/artifact/RBs7U8Jb3e4gCB6VKe8EqR (저장소의 사본 `diary/assets/2026-10-25-font-candidates-study.html`, 재는 스크립트 `…-font-candidates-measure.py`).
 
 ## 결정 기준
 

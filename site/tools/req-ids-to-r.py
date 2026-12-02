@@ -154,7 +154,7 @@ def relink(text, here_req):
 
 REQ.write_text(relink(t, True), encoding="utf-8", newline="\n")
 changed = 0
-for top in ["docs", "atelier", "journal", "til"]:
+for top in ["docs", "atelier", "diary", "til"]:
     for f in (repo / top).rglob("*.md"):
         if f == REQ:
             continue

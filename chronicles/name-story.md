@@ -1,7 +1,7 @@
 ---
 title: 이름 이야기
 tags:
-  - journal
+  - diary
 updated: 2026-10-11
 ---
 

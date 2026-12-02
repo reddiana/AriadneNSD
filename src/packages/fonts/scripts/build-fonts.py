@@ -17,7 +17,7 @@ Usage (from src/packages/fonts):
 Needs fontTools and brotli (pip install fonttools brotli).
 
 The character set follows ADR-0034: D2Coding Regular without Han ideographs, limited to the
-Unicode blocks below (the same blocks measured in journal/assets/2026-10-25-d2coding-metrics-spike.py).
+Unicode blocks below (the same blocks measured in diary/assets/2026-10-25-d2coding-metrics-spike.py).
 
 D2Coding is licensed under OFL 1.1 with the Reserved Font Name "D2Coding". A subset is a
 Modified Version under the OFL, so the output font is renamed (FAMILY_NAME below).
@@ -96,7 +96,7 @@ RARE_HANGUL_PER_SLICE = 400
 # The Hangul syllables of the repository's Korean documents, most used first. Counted once
 # (2026-11-03) and committed, so that a rebuild gives the same slices.
 HANGUL_ORDER_FILE = PACKAGE_DIR / 'scripts' / 'hangul-order.txt'
-HANGUL_SOURCES = ['docs', 'atelier', 'til', 'journal']
+HANGUL_SOURCES = ['docs', 'atelier', 'til', 'diary']
 
 
 def read_release(zip_path: Path | None) -> tuple[bytes, bytes]:

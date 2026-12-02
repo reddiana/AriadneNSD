@@ -41,7 +41,7 @@ superseded-by:
 
 ## 검토한 대안
 
-시안은 `journal/assets/2026-10-11-call-block-text-study.html`에 있다. 안의 이름은 ADR-0021의 것을 그대로 쓴다.
+시안은 `diary/assets/2026-10-11-call-block-text-study.html`에 있다. 안의 이름은 ADR-0021의 것을 그대로 쓴다.
 
 ### A1 글자를 자유롭게 (ADR-0021의 결정)
 
