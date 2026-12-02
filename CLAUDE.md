@@ -107,7 +107,7 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 옛 이름은 `NSDrawing`(세션
 1. `chronicles/sessions/YYYY-MM-DD-NN-주제.md`(NN은 그날의 순번 `01`, `02` …)에 논의 흐름, 결정, 발견한 위험, 다음 할 일을 적고 `chronicles/sessions/README.md` 목록에 더한다. `node .claude/scripts/session-usage.mjs`로 누적 토큰과 세션 시간(`chronicles/sessions/usage.md`)을 갱신한다(비용은 넣지 않음).
 2. `project-memory.md`의 지금 단계와 "이번과 다음 세션에 할 것", `backlog.md`, `prototype.md`를 갱신한다. 끝난 항목은 세션 기록에 옮긴 뒤 지운다.
 3. `outbox.md`를 갱신한다. 답을 못 받은 결정 요청, 확인받지 못한 것을 빠짐없이 넣는다. 미룬 일은 `backlog.md`, 프로토타입의 구멍 · 시험하지 못한 곳은 `prototype.md`, 그 밖의 보고는 그 대상의 문서로. 답을 받은 항목은 세션 기록에 옮긴 뒤 지운다.
-4. `journal/timeline.md`에 전환점을 더한다. 메인테이너의 요청 원문을 짧게 인용한다.
+4. `journal/timeline.md`에 전환점을 더한다. 메인테이너의 요청 원문을 짧게 인용한다. 새 날짜면 `### YYYY-MM-DD` 제목을 새로 달고 맨 위 `updated`를 올린다.
 5. 메인테이너(Claude Code 초보자)가 Claude Code나 AI와 일하는 법을 새로 배웠으면 `journal/learning-claude-code.md`에 더한다.
 6. 기술을 설명했으면 `til/`에 정리한다.
 7. 정리: 결정은 `docs/`와 ADR · DR에 반영하고(미뤄 둔 정리를 모두 여기서), 세션 기록과 상태 문서에는 링크만.
