@@ -18,7 +18,7 @@ const require = createRequire(path.join(path.resolve(quartzArg), "package.json")
 const sharp = require("sharp")
 
 const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..")
-const read = (f) => fs.readFileSync(path.join(repo, "journal/assets", f), "utf8")
+const read = (f) => fs.readFileSync(path.join(repo, "diary/assets", f), "utf8")
 const inner = (svg) => svg.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/<title>[\s\S]*?<\/title>/, "")
 
 const W = 1200, H = 630

@@ -14,7 +14,7 @@ import { it } from 'vitest';
 import { examples } from '../src/examples/examples';
 
 const page = new URL(
-  '../../../../journal/assets/2026-11-22-example-flowcharts.html',
+  '../../../../diary/assets/2026-11-22-example-flowcharts.html',
   import.meta.url,
 );
 

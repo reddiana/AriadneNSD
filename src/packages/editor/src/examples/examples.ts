@@ -1,5 +1,5 @@
 // The examples a user can open as a new document (R-EDIT-25): from Help › Examples… and the
-// first-visit modal. Moved from the prototype (journal/assets/2026-10-10-ns-prototype.html).
+// first-visit modal. Moved from the prototype (diary/assets/2026-10-10-ns-prototype.html).
 // Each opens in the screen language: the name, the summary and, where the example has words in
 // it (sentences, comments, messages, header names), the block text too. Code stays code.
 // Maintainer, 2026-11-03: "영어판은 영어가 나와야지요".

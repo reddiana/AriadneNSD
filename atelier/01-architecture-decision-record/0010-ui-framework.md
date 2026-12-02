@@ -36,7 +36,7 @@ superseded-by:
 
 ## 검토한 대안
 
-같은 도구 모음을 네 방식으로 구현해 빌드하고 번들 크기를 쟀다(2026-10-18). 코드와 견준 표는 시안 M22의 U2에 있다: https://claude.ai/artifact/1gXCQSyoSnPcTP3ro64d5Z (저장소의 사본 `journal/assets/2026-10-18-ui-framework-study.html`, 코드와 재는 스크립트 `journal/assets/2026-10-18-ui-framework-spike/`)
+같은 도구 모음을 네 방식으로 구현해 빌드하고 번들 크기를 쟀다(2026-10-18). 코드와 견준 표는 시안 M22의 U2에 있다: https://claude.ai/artifact/1gXCQSyoSnPcTP3ro64d5Z (저장소의 사본 `diary/assets/2026-10-18-ui-framework-study.html`, 코드와 재는 스크립트 `diary/assets/2026-10-18-ui-framework-spike/`)
 
 | 안 | minify 크기 | gzip |
 | --- | --- | --- |

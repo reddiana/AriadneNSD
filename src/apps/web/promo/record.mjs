@@ -5,7 +5,7 @@
 //   node apps/web/promo/record.mjs            (from src/, ffmpeg with libx264 on PATH or $FFMPEG)
 //
 // It serves the app on port 5190 (unless something already answers there), captures PNG frames
-// with the Chrome DevTools screencast, and encodes them to journal/assets/<name>.mp4 (H.264, 30 fps,
+// with the Chrome DevTools screencast, and encodes them to diary/assets/<name>.mp4 (H.264, 30 fps,
 // 1080x1080) with a poster frame of the finished diagram next to it.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -18,7 +18,7 @@ import { chromium } from '@playwright/test';
 const port = 5190;
 const url = `http://localhost:${String(port)}/`;
 const webDir = fileURLToPath(new URL('..', import.meta.url));
-const assets = fileURLToPath(new URL('../../../../journal/assets/', import.meta.url));
+const assets = fileURLToPath(new URL('../../../../diary/assets/', import.meta.url));
 const name = '2026-11-22-linkedin-heap-sort';
 const fps = 30;
 // 864 CSS pixels at 1.25 keep the menu bar (it folds below 861) and give 1080 video pixels.

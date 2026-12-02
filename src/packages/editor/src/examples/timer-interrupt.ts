@@ -1,4 +1,4 @@
-// Prototype `loadExample('code')` (journal/assets/2026-10-10-ns-prototype.html).
+// Prototype `loadExample('code')` (diary/assets/2026-10-10-ns-prototype.html).
 import type { DiagramSpec, LocalizedSpec } from './build-example';
 import { event } from './build-example';
 

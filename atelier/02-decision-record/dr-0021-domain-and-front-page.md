@@ -17,7 +17,7 @@ superseded-by:
 
 웹 베타의 문턱에 "주소"가 있다([[dr-0018-release-stages|DR-0018]]). 널리 알린 뒤에 주소를 바꾸면 링크가 깨지기 때문이다. 도메인 `ariadnensd.com`은 2026-10-25에 Cloudflare에서 샀다([[names-and-registries]]). 사이트(`reddiana.github.io/AriadneNSD/`)의 첫 화면은 README로 만든 소개였고, 앱은 `/app/`에 있었다([[dr-0013-publish-docs-github-pages|DR-0013]]).
 
-같은 날 비공개 문제 알리기 채널을 전용 이메일로 정했다(시안 M50: https://claude.ai/artifact/KLE5ECAE8ZT37PkasQwcLa, 저장소의 사본 `journal/assets/2026-11-02-private-report-study.html`).
+같은 날 비공개 문제 알리기 채널을 전용 이메일로 정했다(시안 M50: https://claude.ai/artifact/KLE5ECAE8ZT37PkasQwcLa, 저장소의 사본 `diary/assets/2026-11-02-private-report-study.html`).
 
 ## 결정 기준
 

@@ -208,7 +208,7 @@ parallel: {
 
 ## 6. 다시 잰 QA-12
 
-세는 스크립트는 `journal/assets/2026-11-29-block-kind-sites.mjs`다(저장소의 맨 위에서 실행. 테스트 · 예제 · 갤러리와 주석은 제외한다).
+세는 스크립트는 `diary/assets/2026-11-29-block-kind-sites.mjs`다(저장소의 맨 위에서 실행. 테스트 · 예제 · 갤러리와 주석은 제외한다).
 
 ### 6.1 전과 후
 
@@ -327,7 +327,7 @@ parallel: {
 
 - `src/packages/core/src/model/block-kinds.ts`(기술자)와 `block-kinds.test.ts`(T-1959 ~ T-1962), `layout/text-place.ts`, `legacy/`(main `2bf466d`의 `commands` · `model` 사본, 차등 테스트 `differential.test.ts`, 성능 비교 `perf.test.ts`)
 - `src/packages/editor/src/block-kind-ui.ts`, `rules/table-kinds-descriptor.test.ts`
-- `journal/assets/2026-11-29-block-kind-sites.mjs`(세는 스크립트. 문서와 함께 merge한다. `--check`는 규칙 검사, `--kinds=doWhile`은 다른 종류로 세기)
+- `diary/assets/2026-11-29-block-kind-sites.mjs`(세는 스크립트. 문서와 함께 merge한다. `--check`는 규칙 검사, `--kinds=doWhile`은 다른 종류로 세기)
 
 테스트 목록(`pnpm test-list`)과 설계 문서는 맞추지 않았다. 차등 테스트는 기존 구현의 사본이 있는 동안만 의미가 있으므로, 2-1에서 "기존 구현과 같다"를 확인한 뒤 사본과 함께 제거한다.
 
@@ -389,4 +389,4 @@ parallel: {
 - **대상.** `packages/*/src`와 `apps/*/src`의 제품 코드. 테스트, 테스트 보조 코드, `scripts/`, `e2e/`는 제외한다(테스트는 특정 종류를 기대값으로 견준다).
 - **프로토타입에서 고칠 것.** 블록 타입의 이름 열 개를 손으로 기술한 목록(`blockTypeNames`)을 제거하고 `Block` 유니온의 구성원에서 구한다(목록에 없는 새 종류의 비교를 검출하지 못한다). V1의 `includes` · `has`를 추가한다. 규칙의 테스트를 추가하고 `pnpm check`에서 실행되게 한다.
 
-이름으로 세는 스크립트(`journal/assets/2026-11-29-block-kind-sites.mjs`)는 QA-12의 측정(종류의 이름이 있는 파일 세기)에 계속 쓴다. `--check`는 lint 규칙이 대체하므로 `pnpm check`에 추가하지 않는다. 스크립트의 보조 코드 `example-flowcharts.script.ts`에는 종류별 `switch`와 분류 비교가 남아 있다(K-바의 나머지, 규칙의 대상 밖).
+이름으로 세는 스크립트(`diary/assets/2026-11-29-block-kind-sites.mjs`)는 QA-12의 측정(종류의 이름이 있는 파일 세기)에 계속 쓴다. `--check`는 lint 규칙이 대체하므로 `pnpm check`에 추가하지 않는다. 스크립트의 보조 코드 `example-flowcharts.script.ts`에는 종류별 `switch`와 분류 비교가 남아 있다(K-바의 나머지, 규칙의 대상 밖).

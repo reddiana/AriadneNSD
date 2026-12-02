@@ -1,24 +1,24 @@
 English | [한국어](README.ko.md)
 
 <p align="center">
-  <img src="journal/assets/2026-10-10-logo-aegean-lady-rounded.svg" width="160" alt="AriadneNSD logo: a lady from a Knossos fresco">
+  <img src="diary/assets/2026-10-10-logo-aegean-lady-rounded.svg" width="160" alt="AriadneNSD logo: a lady from a Knossos fresco">
 </p>
 
 <h1 align="center">
-  <img src="journal/assets/2026-10-11-wordmark-n1-warm-grey.svg" width="340" alt="AriadneNSD">
+  <img src="diary/assets/2026-10-11-wordmark-n1-warm-grey.svg" width="340" alt="AriadneNSD">
 </h1>
 
 An editor for NS charts ([Nassi-Shneiderman diagrams](https://en.wikipedia.org/wiki/Nassi%E2%80%93Shneiderman_diagram)). You draw a chart by **structural editing**: you select blocks and wrap them, and the layout adjusts itself. The saved file (`.ns.svg`) is a plain SVG, so it shows as a picture when you put it in a README or a blog post, and the editor can open the same file again to edit it. There is no separate picture and source file to keep in sync.
 
 <p align="center" style="display:flex;justify-content:center;align-items:flex-start;gap:16px;flex-wrap:wrap">
-  <img src="journal/assets/2026-11-22-readme-dijkstra.en.ns.svg" width="300" hspace="4" alt="Example NS chart: Dijkstra's shortest path">
-  <img src="journal/assets/2026-11-22-readme-merge-sort.en.ns.svg" width="286" hspace="4" alt="Example NS chart: merge sort">
+  <img src="diary/assets/2026-11-22-readme-dijkstra.en.ns.svg" width="300" hspace="4" alt="Example NS chart: Dijkstra's shortest path">
+  <img src="diary/assets/2026-11-22-readme-merge-sort.en.ns.svg" width="286" hspace="4" alt="Example NS chart: merge sort">
 </p>
 <p align="center"><sub>NS charts drawn with AriadneNSD: Dijkstra's shortest path (left) and merge sort (right)</sub></p>
 
 > [!TIP]
 > **You can try the web beta right in your browser:**<br>
-> <a href="https://ariadnensd.com/" target="_blank" rel="noopener"><img src="journal/assets/2026-11-21-readme-beta-button.svg" height="32" alt="AriadneNSD Beta" align="absmiddle"></a><br>
+> <a href="https://ariadnensd.com/" target="_blank" rel="noopener"><img src="diary/assets/2026-11-21-readme-beta-button.svg" height="32" alt="AriadneNSD Beta" align="absmiddle"></a><br>
 > This is the web beta. It opens without installing anything and saves to files on your own computer, with no server involved (Chrome and Edge; Firefox and Safari download the file instead). The site counts visits without cookies. The manual is at [ariadnensd.com/manual/](https://ariadnensd.com/manual/), and the keys are listed under Help › Keyboard Shortcuts (`?`).<br>
 > The [algorithm gallery](https://ariadnensd.com/gallery/) collects well-known algorithms drawn as NS charts.<br>
 > If you use Claude, install the [AriadneNSD skill](https://ariadnensd.com/manual/#claude-skill) to make diagrams, draw code, and edit diagrams you receive, all within a conversation.<br>
@@ -51,7 +51,7 @@ The documents in this repository are written in Korean, and they are made to be 
 > **1. Read on the website (no install):** **https://ariadnensd.com/about** (the documents are in Korean)
 > The site publishes the design documents (`docs/`), the atelier (`atelier/`) and what was learned (`til/`, Today I Learned). Links and diagrams work as they do in Obsidian. It is republished on every push to `main`.
 >
-> **2. Read in Obsidian:** Get the repository (`git clone`, or Code → Download ZIP), then in Obsidian use **Open folder as vault** on the repository folder. Start from [`docs/README.md`](docs/README.md). You can also read the journey notes (most of `journal/`), which are not on the site.
+> **2. Read in Obsidian:** Get the repository (`git clone`, or Code → Download ZIP), then in Obsidian use **Open folder as vault** on the repository folder. Start from [`docs/README.md`](docs/README.md). You can also read the journey notes (most of `diary/`), which are not on the site.
 <!-- /site:skip -->
 
 | Folder                                | Contents                                                |
@@ -61,7 +61,7 @@ The documents in this repository are written in Korean, and they are made to be 
 | [`atelier/`](atelier/README.md)       | The atelier: decision records (ADRs for architecture, DRs for everything else), the mockup and prototype gallery, spike write-ups, and how we work |
 | [`bureau/`](bureau/README.md)         | The documents kept open on the desk: current status, to-dos, items awaiting an answer, inbox, defects, coverage |
 | [`chronicles/`](chronicles/README.md) | Records of the road so far: session notes, withdrawn requirements, promotion, finished documents, the story behind the name |
-| [`journal/`](journal/README.md)       | Journey notes: a timeline, and what a Claude Code beginner learned along the way |
+| [`diary/`](diary/README.md)       | Journey notes: a timeline, and what a Claude Code beginner learned along the way |
 | [`til/`](til/README.md)               | Today I Learned: notes from a backend developer learning frontend |
 | [`site/`](site/)                      | Configuration and build scripts for the published site (GitHub Pages, Quartz) |
 
@@ -91,7 +91,7 @@ This project is also the story of a **backend developer using Claude Code for th
 3. **MVP:** The code was written fresh in [`src/`](src/README.md) following that design and released as [v0.1.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.1.0), followed by [v0.2.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.2.0) with some web 1.0 features added.
 4. **Web beta:** From [v0.3.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.3.0) on, it is being shared widely and refined through use. [v0.4.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.4.0) added the Claude skill.
 
-The whole story from the start is in [`journal/timeline.md`](journal/timeline.md), and the notes on learning to work with AI are in [`journal/learning-claude-code.md`](journal/learning-claude-code.md) (both in Korean).
+The whole story from the start is in [`diary/timeline.md`](diary/timeline.md), and the notes on learning to work with AI are in [`diary/learning-claude-code.md`](diary/learning-claude-code.md) (both in Korean).
 
 ## Name
 
@@ -111,7 +111,7 @@ Anyone may take it, use it, change it and sell it. Please let us know if you use
 | What                                                                              | License                                                                                      |
 | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | Code (source code, prototypes, scripts)                                           | [Apache License 2.0](LICENSE). Please include the text of the [`NOTICE`](NOTICE) file in anything you distribute that uses it |
-| Writing (documents in `docs/`, `atelier/`, `journal/` and `til/`, this README and the other documents at the top of the repository, mockup and spike pages) | [CC BY 4.0](LICENSE-docs). Please credit the source as `AriadneNSD (https://github.com/reddiana/AriadneNSD)` |
+| Writing (documents in `docs/`, `atelier/`, `diary/` and `til/`, this README and the other documents at the top of the repository, mockup and spike pages) | [CC BY 4.0](LICENSE-docs). Please credit the source as `AriadneNSD (https://github.com/reddiana/AriadneNSD)` |
 | Logo (image files of the logo and the wordmark)                                   | Not licensed. It may be used only to refer to this project                                   |
 | Name (`AriadneNSD`)                                                               | Not licensed. You may not give this name to a product you build from it. You may use it to say that you used AriadneNSD |
 

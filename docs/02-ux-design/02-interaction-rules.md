@@ -316,7 +316,7 @@ C2의 본문입니다. 삽입과 붙여넣기는 선택한 요소와 방향으�
 
 ## 미결정 사항
 
-아직 정하지 않은 조작의 질문입니다. 비교한 안과 그림은 UX 규칙 시안 M09(https://claude.ai/artifact/A7sWbwCA4NFC8qSZg58d3y, 사본 `journal/assets/2026-10-11-ux-rules-study.html`)의 같은 이름 카드에 있습니다. MVP에 드는 질문(Q1 · Q2, Q4~Q6, Q8, Q10의 세부, Q11, Q12, Q19)은 2026-11-01에 시안 M43으로 정했습니다. 정한 질문은 [[ux-decisions|UX 결정 모음]]에 있습니다. 프로토타입의 버전마다 한 묶음씩 써 보고 정합니다([[prototype#리뷰 순서]]).
+아직 정하지 않은 조작의 질문입니다. 비교한 안과 그림은 UX 규칙 시안 M09(https://claude.ai/artifact/A7sWbwCA4NFC8qSZg58d3y, 사본 `diary/assets/2026-10-11-ux-rules-study.html`)의 같은 이름 카드에 있습니다. MVP에 드는 질문(Q1 · Q2, Q4~Q6, Q8, Q10의 세부, Q11, Q12, Q19)은 2026-11-01에 시안 M43으로 정했습니다. 정한 질문은 [[ux-decisions|UX 결정 모음]]에 있습니다. 프로토타입의 버전마다 한 묶음씩 써 보고 정합니다([[prototype#리뷰 순서]]).
 
 ### If ↔ Case로 바꾸기
 

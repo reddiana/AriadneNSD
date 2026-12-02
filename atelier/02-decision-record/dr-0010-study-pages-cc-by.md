@@ -48,8 +48,8 @@ superseded-by:
 
 | 대상 | 라이선스 | 파일 |
 | --- | --- | --- |
-| 코드: 앞으로 쓸 소스 코드, 프로토타입(`journal/assets/2026-10-10-ns-prototype.html`), 스크립트(`.py` · `.sh` · `.mjs` · `.js`) | Apache License 2.0 | `LICENSE`, `NOTICE` |
-| 글: `docs/` · `atelier/` · `journal/` · `tech-notes/`의 문서, 저장소 맨 위 `README.md`, `CLAUDE.md`, **시안과 스파이크 페이지**(`journal/assets/`의 나머지 `.html`)와 그 안의 그림 | Creative Commons Attribution 4.0 International (CC BY 4.0) | `LICENSE-docs` |
+| 코드: 앞으로 쓸 소스 코드, 프로토타입(`diary/assets/2026-10-10-ns-prototype.html`), 스크립트(`.py` · `.sh` · `.mjs` · `.js`) | Apache License 2.0 | `LICENSE`, `NOTICE` |
+| 글: `docs/` · `atelier/` · `diary/` · `tech-notes/`의 문서, 저장소 맨 위 `README.md`, `CLAUDE.md`, **시안과 스파이크 페이지**(`diary/assets/`의 나머지 `.html`)와 그 안의 그림 | Creative Commons Attribution 4.0 International (CC BY 4.0) | `LICENSE-docs` |
 | 로고: 그림 로고와 문자 로고의 그림. 로고 시안 페이지에 들어 있는 것도 같다 | 허락하지 않음. 이 프로젝트를 가리키는 데에만 쓸 수 있다 | |
 
 - 글을 옮기거나 고쳐 쓸 때는 출처를 "AriadneNSD (https://github.com/reddiana/ariadne-nsd)"로 밝힌다.
@@ -65,6 +65,6 @@ superseded-by:
 - 감수하는 점: 시안 페이지 안의 스크립트(작은 NS 차트를 그리는 코드)도 CC BY 4.0이 된다. CC는 소프트웨어에 쓰라고 만든 라이선스가 아니지만, 그 스크립트는 그림을 그리려고 쓴 것이고 제품의 코드가 아니다
 - 이미 Apache-2.0으로 공개된 판: 2026-10-14 이전에 저장소에 올라간 시안 페이지는 그때의 조건(Apache-2.0)으로 받아 간 사람에게 그 조건이 그대로 유효하다. 되돌릴 수 없고 되돌릴 까닭도 없다
 - 후속 작업
-	- 저장소의 사본에 안내를 넣는다 (`journal/assets/2026-10-14-add-license-note.py`)
+	- 저장소의 사본에 안내를 넣는다 (`diary/assets/2026-10-14-add-license-note.py`)
 	- claude.ai에 올라가 있는 페이지를 안내가 든 판으로 다시 올린다. 그 뒤에 메인테이너가 공개로 바꾼다 → [[atelier/03-sketchbook/README|스케치북]]
 	- 저장소 맨 위 `README.md`의 라이선스 표를 고친다

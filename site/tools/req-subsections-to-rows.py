@@ -29,7 +29,7 @@ REQ.write_text(t, encoding="utf-8", newline="\n")
 
 TARGET = {"여러 블록 선택 규칙": ("r-edit", "R-EDIT-05"), "감싸기 · 풀기": ("r-edit", "R-EDIT-06"), "접기 · 펼치기": ("r-edit", "R-EDIT-13")}
 LINK = re.compile(r"\[\[01-requirements#(여러 블록 선택 규칙|감싸기 · 풀기|접기 · 펼치기)(?:\\?\|[^\]]*)?\]\]")
-for top in ["docs", "atelier", "journal", "til"]:
+for top in ["docs", "atelier", "diary", "til"]:
     for f in (repo / top).rglob("*.md"):
         if f.name == "inbox.md":
             continue

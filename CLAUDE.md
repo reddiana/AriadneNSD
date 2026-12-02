@@ -13,13 +13,13 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 옛 이름은 `NSDrawing`(세션
 | `atelier/` | 지금 하는 일과 그 기록. 맨 위에는 `README.md`(구성)와 `how-we-work.md`(방문자용 일하는 방식의 원본. 이 파일의 규칙을 바꾸면 거기도 맞춤)만, 나머지는 번호 붙은 폴더: `01-architecture-decision-record/`(ADR), `02-decision-record/`(DR, `ux-decisions.md`), `03-sketchbook/`(시안 목록 `README.md`), `04-spikes/`(스파이크 · 검토의 글) |
 | `bureau/` | 늘 여는 문서(책상 위의 서류): `project-memory.md`, `backlog.md`, `inbox.md`, `outbox.md`, 결함 `defects.md`, 커버리지 `test-coverage.md`, 그 목차 `README.md`. 이름은 프랑스어 bureau(책상 · 사무실), inbox · outbox의 서류가 오가는 곳 |
 | `chronicles/` | 지나온 기록: 세션 기록 `sessions/`, 철회한 요구사항 `requirement-changes.md`, 홍보 글과 올린 기록 `promotion.md`, 할 일을 다 한 문서 `fossils/`, how-we-work의 그림 `assets/` |
-| `journal/` | 이야기하기 위한 여정 기록: 타임라인, 이야기 구성 아이디어, 스크린샷. 누구나 따라 해 볼 용기를 얻도록 쓴다 |
+| `diary/` | 이야기하기 위한 여정 기록: 타임라인, 이야기 구성 아이디어, 스크린샷. 누구나 따라 해 볼 용기를 얻도록 쓴다 |
 | `site/` | 사이트(GitHub Pages, Quartz)의 설정과 빌드 스크립트. 빌드는 `.github/workflows/pages.yml` |
 | `til/` | 메인테이너가 Claude에게 묻고 배운 기술의 정리(메인테이너는 백엔드 개발자, 프론트엔드는 처음) |
 
 ## 문서 작성 규칙
 
-- 저장소의 주인은 **메인테이너**(`atelier/` · `journal/` · `til/` · CLAUDE.md). `docs/`의 "사용자"는 AriadneNSD를 쓰는 사람.
+- 저장소의 주인은 **메인테이너**(`atelier/` · `diary/` · `til/` · CLAUDE.md). `docs/`의 "사용자"는 AriadneNSD를 쓰는 사람.
 - 메인테이너는 **Obsidian**으로 읽고 편집한다: 속성, `[[위키링크]]`, 태그, 체크박스, 콜아웃, Mermaid.
 - 그림은 Mermaid나 이미지(스크린숏 · SVG). 상자 그리기 문자(`┌ ─ │`)의 텍스트 그림은 쓰지 않는다(영문만 든 폴더 트리 같은 코드 블록은 괜찮음).
 - Mermaid Sequence Diagram에는 activation bar(`->>+` · `-->>-`, `activate`/`deactivate`)를 넣는다.
@@ -29,8 +29,8 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 옛 이름은 `NSDrawing`(세션
 - 문서는 한국어, 파일 이름은 영어 kebab-case.
 - 문서의 이름(속성 `title`과 본문 `# 제목`, 둘을 같게)에 제품 이름이나 상위 폴더 이름의 말머리를 붙이지 않는다("UX 설계: 단축키" → "단축키"). 영어 이름이 더 익숙하면 영어("Outbox"). ADR · DR의 "ADR-0001: …"은 그대로.
 - `docs/` 아래는 색인 `docs/README.md`를 빼고 모두 폴더이며, 읽는 순서대로 두 자리 번호. 문서 하나짜리도 같은 이름의 폴더로 감싼다(`06-glossary/06-glossary.md`). 문서가 여럿인 폴더는 안에서 다시 번호(`01-requirements/02-use-cases.md`). ADR은 `0001-…`, DR은 `dr-0001-…`. 새 문서는 다음 번호. 상세 설계의 테스트 목록은 늘 맨 끝이라 `99-test-list.md`(다음 번호에서 뺀다).
-- 폴더 번호(두 자리)는 읽는 순서가 있는 문서 폴더(`docs/` · `atelier/`)에만. 기록(`chronicles/` · `journal/`)과 코드 · 빌드(`src/` · `site/`)에는 붙이지 않는다.
-- 위키링크는 파일 이름만으로 건다. 그래서 `docs/` · `atelier/` · `journal/` · `til/` 전체에서 파일 이름이 겹치지 않게 한다(`README.md` 제외, 이것은 경로로: `[[docs/README|문서 색인]]`).
+- 폴더 번호(두 자리)는 읽는 순서가 있는 문서 폴더(`docs/` · `atelier/`)에만. 기록(`chronicles/` · `diary/`)과 코드 · 빌드(`src/` · `site/`)에는 붙이지 않는다.
+- 위키링크는 파일 이름만으로 건다. 그래서 `docs/` · `atelier/` · `diary/` · `til/` 전체에서 파일 이름이 겹치지 않게 한다(`README.md` 제외, 이것은 경로로: `[[docs/README|문서 색인]]`).
 - `docs/`와 `atelier/`의 경계:
 	- `docs/`에는 애플리케이션에 대응하는 것만 둔다. 일하는 방식 · 작업 기준은 `atelier/`. 디자인과 설계 문서는 애플리케이션을 빠짐없이 표현해야 한다.
 	- `docs/`는 요구사항과 설계의 최종 결과이며 이력이 아니다. 개발된 애플리케이션과 동치이고 다른 문서 없이 읽혀야 한다. `atelier/`로 가는 링크는 부연일 뿐.
@@ -68,7 +68,7 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 옛 이름은 `NSDrawing`(세션
 	- 나란히 돌 에이전트에게는 처음 지시에 테스트 ID · ADR 번호 · 포트의 범위를 나눠 적는다.
 	- 시간 예산 테스트(T-1126)는 로컬에서 다른 일이 돌 때 `SKIP_TIMING=1`로 skip하고, 판정은 push 뒤 CI가 한다. 나란히 도는 동안의 실패로 원인을 찾거나 한도를 바꾸지 않는다. T-0171은 성능 테스트가 아니다(시간 제한만 넉넉히).
 	- E2E 전에 `node .claude/scripts/e2e-preflight.mjs`로 PC를 잰다(0이면 그대로, 2면 불충분). 불충분하면 그 회의실이 메인테이너께 알림(PushNotification)과 함께 잰 값 · 워커 수 선택(1 / 2 / 기본 / 기다렸다 다시 재기)을 묻고 `pnpm e2e --workers=N`으로 돌린다(2026-11-29, 메인테이너: "조건이 불충분하면 제게 알람을 주고 워커 수를 선택할 수 있게 해주세요."). 워커 수는 동시 실행 수일 뿐 같은 테스트를 돈다.
-- **세션은 상황실 하나가 연다**(→ [[dr-0023-hub-and-side-sessions|DR-0023]], 설명 [[how-we-work#상황실과 회의실]]). **상황실은 회의실 관리에만 집중한다:** 세션 열기 · 보고 받기 · 메인테이너의 말을 맞는 회의실에 넘기기 · `project-memory` · `outbox` · 세션 목록 · 긴 작업 대기열과 그 실행 배정 · merge. 코드 · 시안 · 문서 정리 같은 주제 일은 하지 않고 회의실에 맡긴다(맡을 세션이 없으면 새로 연다). 메인테이너가 상황실에서 주제 일을 시작하려 하면 시작하지 않고 회의실로 보낸다: 맞는 회의실이 있으면 그 링크와 함께 그 회의실에 넘기고, 없으면 새 회의실을 열자고 한다(모델 · effort를 물음)(2026-12-02, 메인테이너: "앞으로 제가 상황실에서 뭔가 일을 시작하려고 하면 회의실로 보내주세요."). 한두 번 고치면 끝나는 작은 일은 회의실 대신 상황실이 백그라운드 에이전트(Sonnet)에 맡긴다. 메인테이너와 대화하며 `atelier/`를 맡는 세션(상황실)만 `start_session`을 부른다. 회의실은 주제 하나에 하나다(에이전트가 도는 세션은 매듭지을 수 없고, 기다리지 않고 진도를 나가면 한 세션에 주제가 섞이므로). 상황실이 연 회의실은 세션을 열지 않고, 새 세션이 필요하면 보고에 "새 세션 추천: …"만 적는다(손자 세션을 만들지 않음). 코드를 쓰는 회의실은 worktree로 연다. 회의실은 매듭 · 마무리 때 자기 주제의 세션 기록(`chronicles/sessions/…md`)을 직접 쓰고 커밋한 뒤, 상황실에 "기록 파일 · project-memory에 반영할 것"을 보낸다. 메인테이너가 회의실에서 작별 인사를 하면 그 브랜치의 merge 승인이다: 회의실은 이 마무리(기록 커밋 · 상황실 보고, 보고에 "merge 하세요(작별 인사)") 뒤 스스로를 보관하고(`archive_session("self")`, clear · compact 아님), 상황실이 merge · push한다. 작별 인사가 없어도 회의실은 소임을 다 하면(merge 답을 받았거나 merge할 것이 없음) 같은 마무리 뒤 스스로 보관한다. 함께 고치는 파일(`sessions/README.md` · `usage.md` · `project-memory` · `outbox` · `journal/timeline.md`)은 상황실만 쓴다.
+- **세션은 상황실 하나가 연다**(→ [[dr-0023-hub-and-side-sessions|DR-0023]], 설명 [[how-we-work#상황실과 회의실]]). **상황실은 회의실 관리에만 집중한다:** 세션 열기 · 보고 받기 · 메인테이너의 말을 맞는 회의실에 넘기기 · `project-memory` · `outbox` · 세션 목록 · 긴 작업 대기열과 그 실행 배정 · merge. 코드 · 시안 · 문서 정리 같은 주제 일은 하지 않고 회의실에 맡긴다(맡을 세션이 없으면 새로 연다). 메인테이너가 상황실에서 주제 일을 시작하려 하면 시작하지 않고 회의실로 보낸다: 맞는 회의실이 있으면 그 링크와 함께 그 회의실에 넘기고, 없으면 새 회의실을 열자고 한다(모델 · effort를 물음)(2026-12-02, 메인테이너: "앞으로 제가 상황실에서 뭔가 일을 시작하려고 하면 회의실로 보내주세요."). 한두 번 고치면 끝나는 작은 일은 회의실 대신 상황실이 백그라운드 에이전트(Sonnet)에 맡긴다. 메인테이너와 대화하며 `atelier/`를 맡는 세션(상황실)만 `start_session`을 부른다. 회의실은 주제 하나에 하나다(에이전트가 도는 세션은 매듭지을 수 없고, 기다리지 않고 진도를 나가면 한 세션에 주제가 섞이므로). 상황실이 연 회의실은 세션을 열지 않고, 새 세션이 필요하면 보고에 "새 세션 추천: …"만 적는다(손자 세션을 만들지 않음). 코드를 쓰는 회의실은 worktree로 연다. 회의실은 매듭 · 마무리 때 자기 주제의 세션 기록(`chronicles/sessions/…md`)을 직접 쓰고 커밋한 뒤, 상황실에 "기록 파일 · project-memory에 반영할 것"을 보낸다. 메인테이너가 회의실에서 작별 인사를 하면 그 브랜치의 merge 승인이다: 회의실은 이 마무리(기록 커밋 · 상황실 보고, 보고에 "merge 하세요(작별 인사)") 뒤 스스로를 보관하고(`archive_session("self")`, clear · compact 아님), 상황실이 merge · push한다. 작별 인사가 없어도 회의실은 소임을 다 하면(merge 답을 받았거나 merge할 것이 없음) 같은 마무리 뒤 스스로 보관한다. 함께 고치는 파일(`sessions/README.md` · `usage.md` · `project-memory` · `outbox` · `diary/timeline.md`)은 상황실만 쓴다.
 	- **회의실의 모델:** 회의실을 열기 전에 늘 메인테이너에게 모델과 effort를 묻는다(2026-11-29, 메인테이너: "분신을 열 때는 모델을 항상 물어봐주세요", "effort도 같이 물어봐주세요."). 아래의 기준은 추천을 고를 때 쓰고(추천을 첫째 선택지로), 답을 받은 값을 `start_session`의 `model` · `effort`에 적는다(상황실보다 높은 값은 연 뒤에 `set_session_model` · `set_session_effort`). 구조에 영향이 큰 설계 · UX 결정 · 시안 · 원인을 찾는 디버깅은 Opus(더 깊게는 Fable), 구조에 큰 영향이 없는 질문 · 선택과 그 시안은 Sonnet, 정한 대로 하는 구현 · 문서 정리 · 테스트 고치기는 Sonnet, 읽기만 하는 조사 · 목록 · 상태 확인은 Haiku나 Sonnet. 일이 바뀌면 `set_session_model`로 바꾼다. 연 직후 모델을 확인한다(상황실보다 높은 모델은 `model`이 무시되어 `set_session_model`로 바꾸고 첫 턴을 다시 시작). 모델 · effort는 비용이 아니라 일의 깊이로 고르고, 막히거나 깊어지면 묻지 않고 effort를 올린다. 결정하는 문제가 아닌 일(정한 대로 하는 구현 묶음 · 기계적인 정리 · merge 전 검토)은 `handoff` 스킬로 Gemini(agy)에 묶음 단위로 넘긴다(2026-11-29, 메인테이너: "토큰을 아낀다고 품질을 떨구고 싶지 않습니다. … 결정하는 문제가 아닌 것들은 agy로 위임을 활용합시다.", 절차 [[how-we-work#상황실과 회의실]]). 비싼 모델(Opus · Fable)의 회의실도 테스트 · 검사의 실행과 실패 분석은 Sonnet 에이전트(Agent, `model: sonnet`)에 맡기고 요약만 받아 무엇을 고칠지만 정한다(2026-11-29, 메인테이너: "그런 것은 sonnet 쓰는 에이전트로 해도 되지 않나요?"). 회의실을 열 때 지시문에 적는다. Fable은 판단하는 일(설계 · 결정 · 실패가 설계의 구멍인지 가리기)에만 effort 최대로 쓰고, 그 밖의 일(읽기 · 실행 · 옮겨 쓰기 · 정리)은 Sonnet 에이전트나 agy로(2026-11-29, 메인테이너: "Fable은 판단하는 일에서만 effort 최대로 적재적소에 씁시다.").
 	- **상황실의 모델:** 상황실은 Sonnet으로 둔다(회의실 관리에는 깊은 판단이 필요 없음. 2026-11-29, 메인테이너: "본체는 성능 낮은 모델로도 충분하지 않나요?"). 상황실의 모델은 메인테이너가 모델 메뉴에서 고른다(세션이 스스로 바꾸지 못함). 상황실보다 높은 모델의 회의실(Opus · Fable)은 Sonnet으로 열린 뒤 `set_session_model`로 올리고, 올라간 것을 확인한 다음 첫 지시를 보낸다.
 	- **상황실의 세션 id:** 회의실을 열 때 첫 지시에 상황실의 세션 id(`local_…`)를 적고, 회의실은 보고를 그 id로 `SendMessage`한다(연결이 끊겨도 닿게).
@@ -107,8 +107,8 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 옛 이름은 `NSDrawing`(세션
 1. `chronicles/sessions/YYYY-MM-DD-NN-주제.md`(NN은 그날의 순번 `01`, `02` …)에 논의 흐름, 결정, 발견한 위험, 다음 할 일을 적고 `chronicles/sessions/README.md` 목록에 더한다. `node .claude/scripts/session-usage.mjs`로 누적 토큰과 세션 시간(`chronicles/sessions/usage.md`)을 갱신한다(비용은 넣지 않음).
 2. `project-memory.md`의 지금 단계와 "이번과 다음 세션에 할 것", `backlog.md`, `prototype.md`를 갱신한다. 끝난 항목은 세션 기록에 옮긴 뒤 지운다.
 3. `outbox.md`를 갱신한다. 답을 못 받은 결정 요청, 확인받지 못한 것을 빠짐없이 넣는다. 미룬 일은 `backlog.md`, 프로토타입의 구멍 · 시험하지 못한 곳은 `prototype.md`, 그 밖의 보고는 그 대상의 문서로. 답을 받은 항목은 세션 기록에 옮긴 뒤 지운다.
-4. `journal/timeline.md`에 전환점을 더한다. 메인테이너의 요청 원문을 짧게 인용한다. 새 날짜면 `### YYYY-MM-DD` 제목을 새로 달고 맨 위 `updated`를 올린다.
-5. 메인테이너(Claude Code 초보자)가 Claude Code나 AI와 일하는 법을 새로 배웠으면 `journal/learning-claude-code.md`에 더한다.
+4. `diary/timeline.md`에 전환점을 더한다. 메인테이너의 요청 원문을 짧게 인용한다. 새 날짜면 `### YYYY-MM-DD` 제목을 새로 달고 맨 위 `updated`를 올린다.
+5. 메인테이너(Claude Code 초보자)가 Claude Code나 AI와 일하는 법을 새로 배웠으면 `diary/learning-claude-code.md`에 더한다.
 6. 기술을 설명했으면 `til/`에 정리한다.
 7. 정리: 결정은 `docs/`와 ADR · DR에 반영하고(미뤄 둔 정리를 모두 여기서), 세션 기록과 상태 문서에는 링크만.
 8. (마무리만) push 전 전체 검사(회의실이 있으면 상황실이 긴 작업 대기열을 보고 어느 세션이 할지 정함): `pnpm test-list:strict`로 번역을 채우고, `pnpm check` 전체와 `pnpm e2e`. 실패하면 고치거나 알린다. 지난 push 뒤로 코드가 바뀌지 않았으면(`git diff --stat origin/main -- src`) 테스트 · E2E는 하지 않고, 바뀐 설정의 검사(lint · 포맷 등)만. 마지막 코드 변경 뒤에 이 세션에서 이미 돌린 검사(에이전트의 E2E 포함)는 다시 돌리지 않는다. E2E는 편집기의 동작이 바뀐 때만(localhost에서 돌지 않는 코드 · 문구 · 정적 HTML은 아님), 사이트 쪽은 `SKIP_APP=1 bash site/build.sh`. 다른 일이 돌고 있으면 `SKIP_TIMING=1`로 돌리고 T-1126의 판정은 push 뒤 CI에 맡긴다.

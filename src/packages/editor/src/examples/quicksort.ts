@@ -1,4 +1,4 @@
-// Prototype `loadQuickExample()` (journal/assets/2026-10-10-ns-prototype.html).
+// Prototype `loadQuickExample()` (diary/assets/2026-10-10-ns-prototype.html).
 import type { DiagramSpec } from './build-example';
 import { method } from './build-example';
 

@@ -55,11 +55,11 @@ superseded-by: "[[dr-0010-study-pages-cc-by]]"
 | 대상 | 라이선스 | 파일 |
 | --- | --- | --- |
 | 코드: 앞으로 쓸 소스 코드, 프로토타입과 시안 페이지(`.html`), 스크립트(`.py` · `.sh` · `.mjs` · `.js`) | Apache License 2.0 | `LICENSE`, `NOTICE` |
-| 글: `docs/` · `plan/` · `journal/` · `tech-notes/`의 문서와 저장소 맨 위 `README.md`, `CLAUDE.md` | Creative Commons Attribution 4.0 International (CC BY 4.0) | `LICENSE-docs` |
-| 로고: 그림 로고와 문자 로고의 그림 파일(`journal/assets/`의 `…logo-aegean-lady…svg`, `…wordmark…svg`) | 허락하지 않음. 이 프로젝트를 가리키는 데에만 쓸 수 있다 | |
+| 글: `docs/` · `plan/` · `diary/` · `tech-notes/`의 문서와 저장소 맨 위 `README.md`, `CLAUDE.md` | Creative Commons Attribution 4.0 International (CC BY 4.0) | `LICENSE-docs` |
+| 로고: 그림 로고와 문자 로고의 그림 파일(`diary/assets/`의 `…logo-aegean-lady…svg`, `…wordmark…svg`) | 허락하지 않음. 이 프로젝트를 가리키는 데에만 쓸 수 있다 | |
 
 - 글을 옮기거나 고쳐 쓸 때는 출처를 "AriadneNSD (https://github.com/reddiana/ariadne-nsd)"로 밝힌다.
-- 메트로폴리탄 미술관의 사진(`journal/assets/2026-10-11-ladies-in-blue-met-cc0.jpg`)은 우리 것이 아니고 CC0로 공개된 것이다 → [[logo-source]]
+- 메트로폴리탄 미술관의 사진(`diary/assets/2026-10-11-ladies-in-blue-met-cc0.jpg`)은 우리 것이 아니고 CC0로 공개된 것이다 → [[logo-source]]
 - `AriadneNSD`라는 이름을 제품의 이름으로 쓸 권리는 어느 라이선스에도 들어 있지 않다.
 
 이 문서는 법률 자문이 아니다.

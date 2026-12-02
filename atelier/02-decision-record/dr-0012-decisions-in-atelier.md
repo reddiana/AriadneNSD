@@ -27,7 +27,7 @@ superseded-by:
 
 ## 검토한 대안
 
-그림은 시안 M25에 있다: https://claude.ai/artifact/RjNNgjKPdLuKV2a6P4YJT2 (저장소의 사본 `journal/assets/2026-10-18-decision-place-study.html`)
+그림은 시안 M25에 있다: https://claude.ai/artifact/RjNNgjKPdLuKV2a6P4YJT2 (저장소의 사본 `diary/assets/2026-10-18-decision-place-study.html`)
 
 ### 대안 A: 모두 atelier/에. 작은 결정은 모음 파일 하나
 
@@ -56,5 +56,5 @@ superseded-by:
 ## 결과
 
 - 좋아지는 점: 결정은 `atelier/`에서, 지금의 규칙과 열린 물음은 `docs/`에서 찾는다. `docs/02-ux-design/`는 문서 넷이 된다.
-- 감수하는 점: 세션 기록과 `journal/`의 옛 링크도 새 파일로 바꿨다(링크 80개, DR-0001과 같은 방식). 글자로 적힌 "05-ux-decisions"는 그때의 기록이라 고치지 않았다.
+- 감수하는 점: 세션 기록과 `diary/`의 옛 링크도 새 파일로 바꿨다(링크 80개, DR-0001과 같은 방식). 글자로 적힌 "05-ux-decisions"는 그때의 기록이라 고치지 않았다.
 - 2026-10-18 전에 `docs/` 본문에 단 날짜 꼬리표(2026-10-15 등)는 이번에 고치지 않았다 → [[backlog]]

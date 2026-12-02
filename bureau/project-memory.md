@@ -16,21 +16,21 @@ updated: 2026-11-29
 
 | ID | 무엇 | 주소 | 저장소의 사본 |
 | --- | --- | --- | --- |
-| M01 | **프로토타입** | https://claude.ai/artifact/RuUjpc7YmCcbJXAdCeQiRG | `journal/assets/2026-10-10-ns-prototype.html` |
-| M12 | 글자 폭 스파이크 (답을 기다림: Firefox에서 열기) | https://claude.ai/artifact/FNoS6pjV1zjieBgMwN8HxT | `journal/assets/2026-10-13-text-width-spike.html` |
-| M54 | 새 Method로 빼기 (답을 기다림: Claude가 정해 둔 것의 표) | https://claude.ai/artifact/J11wWw9DVKUZkUP2ubT94n | `journal/assets/2026-11-03-extract-method-study.html` |
-| M55 | 브라우저 안의 문서 (답을 기다림: Claude가 정해 둔 것의 표) | https://claude.ai/artifact/CLz2Y1yXLYJfdn6q27Y1PV | `journal/assets/2026-11-03-browser-storage-study.html` |
-| M77 | 리팩토링 범위 (정함: Q1 ②, Q2 ~ Q4 ①) | https://claude.ai/artifact/SzSbNuXyzC1xd9zib347Xf | `journal/assets/2026-11-27-refactoring-scope-study.html` |
-| M79 | 무한 반복 블록의 모양 (정함: E1 1번) | https://claude.ai/artifact/G3TYprDPbqavA6oEHERrK8 | `journal/assets/2026-11-28-endless-loop-study.html` |
-| M80 | 탈출 블록 (정함: X1 ~ X3 모두 1번) | https://claude.ai/artifact/JEnc5ppTHaJhjz9iPNUVDB | `journal/assets/2026-11-28-exit-block-study.html` |
-| M81 | 병렬 처리 블록 (정함: P1 1번, P2 2번, P3 1번) | https://claude.ai/artifact/2WLTn2zLbwddkqphpK1dZU | `journal/assets/2026-11-28-parallel-block-study.html` |
-| M83 | 삽입 · 붙여넣기의 앞 · 뒤 (정함: W1 1번) | https://claude.ai/artifact/A4crRvr8crouTNLy84rMfU | `journal/assets/2026-11-28-before-after-naming-study.html` |
-| M84 | 블록 셋 구현 때 정할 것 (정함: B1 1번, B2 1번, D1 ~ D5 그대로) | https://claude.ai/artifact/U9S8t8Sz8DVPKAee5G52X8 | `journal/assets/2026-11-28-block-impl-study.html` |
-| M85 | 선택한 블록 곁의 드롭 위치 (정함: 2번 + 4번의 드롭 표시) | https://claude.ai/artifact/Psd323PXgcsTTKFWmpZFZ9 | `journal/assets/2026-11-28-drop-indicator-study.html` |
-| M86 | 접기 영역 곁의 드롭 규칙 (정함: N1 · N2 · N3 2번) | https://claude.ai/artifact/TBNJi5Dqn7WhGDEgchHYAb | `journal/assets/2026-11-28-drop-near-fold-study.html` |
-| M87 | 조작 규칙의 원칙 점검 (정함: Q1 1번, F2 ~ F8) | https://claude.ai/artifact/KGGZjKgapKTnDW6aXruM5J | `journal/assets/2026-11-28-ux-principles-audit.html` |
-| M89 | 조작의 대원칙 검토 (정함: Q1 · Q2 1번, G2 ~ G8) | https://claude.ai/artifact/Uy72R6mSrrEaRuaGJyfYCX | `journal/assets/2026-11-28-grand-principles-study.html` |
-| M90 | 공통 규칙 검토 (정함: Q1 · H1 · H2 1번) | https://claude.ai/artifact/QpcEoCXDbGLm2XsJLbgM3L | `journal/assets/2026-11-28-common-rules-study.html` |
+| M01 | **프로토타입** | https://claude.ai/artifact/RuUjpc7YmCcbJXAdCeQiRG | `diary/assets/2026-10-10-ns-prototype.html` |
+| M12 | 글자 폭 스파이크 (답을 기다림: Firefox에서 열기) | https://claude.ai/artifact/FNoS6pjV1zjieBgMwN8HxT | `diary/assets/2026-10-13-text-width-spike.html` |
+| M54 | 새 Method로 빼기 (답을 기다림: Claude가 정해 둔 것의 표) | https://claude.ai/artifact/J11wWw9DVKUZkUP2ubT94n | `diary/assets/2026-11-03-extract-method-study.html` |
+| M55 | 브라우저 안의 문서 (답을 기다림: Claude가 정해 둔 것의 표) | https://claude.ai/artifact/CLz2Y1yXLYJfdn6q27Y1PV | `diary/assets/2026-11-03-browser-storage-study.html` |
+| M77 | 리팩토링 범위 (정함: Q1 ②, Q2 ~ Q4 ①) | https://claude.ai/artifact/SzSbNuXyzC1xd9zib347Xf | `diary/assets/2026-11-27-refactoring-scope-study.html` |
+| M79 | 무한 반복 블록의 모양 (정함: E1 1번) | https://claude.ai/artifact/G3TYprDPbqavA6oEHERrK8 | `diary/assets/2026-11-28-endless-loop-study.html` |
+| M80 | 탈출 블록 (정함: X1 ~ X3 모두 1번) | https://claude.ai/artifact/JEnc5ppTHaJhjz9iPNUVDB | `diary/assets/2026-11-28-exit-block-study.html` |
+| M81 | 병렬 처리 블록 (정함: P1 1번, P2 2번, P3 1번) | https://claude.ai/artifact/2WLTn2zLbwddkqphpK1dZU | `diary/assets/2026-11-28-parallel-block-study.html` |
+| M83 | 삽입 · 붙여넣기의 앞 · 뒤 (정함: W1 1번) | https://claude.ai/artifact/A4crRvr8crouTNLy84rMfU | `diary/assets/2026-11-28-before-after-naming-study.html` |
+| M84 | 블록 셋 구현 때 정할 것 (정함: B1 1번, B2 1번, D1 ~ D5 그대로) | https://claude.ai/artifact/U9S8t8Sz8DVPKAee5G52X8 | `diary/assets/2026-11-28-block-impl-study.html` |
+| M85 | 선택한 블록 곁의 드롭 위치 (정함: 2번 + 4번의 드롭 표시) | https://claude.ai/artifact/Psd323PXgcsTTKFWmpZFZ9 | `diary/assets/2026-11-28-drop-indicator-study.html` |
+| M86 | 접기 영역 곁의 드롭 규칙 (정함: N1 · N2 · N3 2번) | https://claude.ai/artifact/TBNJi5Dqn7WhGDEgchHYAb | `diary/assets/2026-11-28-drop-near-fold-study.html` |
+| M87 | 조작 규칙의 원칙 점검 (정함: Q1 1번, F2 ~ F8) | https://claude.ai/artifact/KGGZjKgapKTnDW6aXruM5J | `diary/assets/2026-11-28-ux-principles-audit.html` |
+| M89 | 조작의 대원칙 검토 (정함: Q1 · Q2 1번, G2 ~ G8) | https://claude.ai/artifact/Uy72R6mSrrEaRuaGJyfYCX | `diary/assets/2026-11-28-grand-principles-study.html` |
+| M90 | 공통 규칙 검토 (정함: Q1 · H1 · H2 1번) | https://claude.ai/artifact/QpcEoCXDbGLm2XsJLbgM3L | `diary/assets/2026-11-28-common-rules-study.html` |
 
 ## 지금 단계
 
@@ -111,7 +111,7 @@ updated: 2026-11-29
 | 독일어 오역 · 용어 고침(agy 검토 12건), 그림 머리글 라벨 · 기본 이름이 문서 언어를 따름(Ereignis · Methode) | 메인테이너 (2026-11-29), [[ux-decisions\|DL3]] → [[2026-11-29-30-de-wording-fix]] | 사이트에 있음(0.7.0) | `da49dd1` |
 | 독일어권 교사 홍보: Mastodon 먼저, Fediverse는 ihr/du, INFOS 2027은 하지 않음, 초안 6, 사용법 꼭지 안 "수업에서 쓰기 (Im Unterricht)" 승인 | 메인테이너 (2026-11-29) → [[2026-11-29-29-de-teacher-promo]], [[promotion#교사]] | 사이트에 있음 | `afa1171` `7f37b0e` `f3d2d12` `10748f7` |
 | 개인정보 처리방침 `/privacy/` 세 판(이름 · `report@`, 주소 없음, EU 대리인 없음, 통계는 동의 없이 · GPC/DNT면 안 셈), 사이트 글꼴 · Mermaid를 자기 서버에 | 메인테이너 (2026-11-30), [[ux-decisions\|PV1]] → [[2026-11-30-01-datenschutz-page]] | 사이트에 있음([v0.7.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.7.0), `/privacy/de/` 200 확인). 메인테이너: 문서 사이트의 글꼴 · Mermaid를 눈으로 확인 | `e8b16c5` `7955687` |
-| 사이트 탐색기의 폴더 이름: `docs/` → Design, `atelier/` → Atelier(폴더 이름 · 주소는 그대로), journal은 펴내지 않음. 일하는 방식: 본체 · 분신 → 상황실 · 회의실, 상황실에서 시작하는 일은 회의실로, 보관할 때 세션 이름 | 메인테이너 (2026-12-02), M97 → [[2026-12-02-01-site-folder-names]] · [[2026-12-02-02-control-room-and-meeting-rooms]] | 사이트에 있음 | `9aad766` `c725a04` `420542f` `708930e` |
+| 사이트 탐색기의 폴더 이름: `docs/` → Design, `atelier/` → Atelier(폴더 이름 · 주소는 그대로), diary는 펴내지 않음. 일하는 방식: 본체 · 분신 → 상황실 · 회의실, 상황실에서 시작하는 일은 회의실로, 보관할 때 세션 이름 | 메인테이너 (2026-12-02), M97 → [[2026-12-02-01-site-folder-names]] · [[2026-12-02-02-control-room-and-meeting-rooms]] | 사이트에 있음 | `9aad766` `c725a04` `420542f` `708930e` |
 | 폴더 배치: 늘 여는 문서는 맨 위 `bureau/`, 지나온 기록은 맨 위 `chronicles/`(`sessions` · `fossils` · `assets`), 폴더 번호는 `docs/` · `atelier/`에만 | 메인테이너 (2026-12-02) → [[2026-12-02-03-bureau-chronicles-folders]] | 사이트에 있음(옛 주소 `/atelier/bbs/…` · `/atelier/chronicles/…`는 열리지 않음) | `88b946d` `d3e0479` |
 
 ## 긴 작업 대기열

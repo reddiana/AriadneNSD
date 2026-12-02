@@ -94,7 +94,7 @@ AriadneNSD를 어떻게 테스트하는지 정합니다: 테스트 아키텍처(
 | Obsidian · 데스크톱 · 다른 브라우저 | 수동 점검표 | 사람 | 출시 전. MVP(웹)에는 Firefox · Safari에서 열고 저장하기 |
 
 - `core`의 테스트가 가장 많고, 모두 Node에서 실행됩니다. 브라우저 테스트는 화면을 지나야만 확인되는 것만 둡니다.
-- 프로토타입의 테스트(`journal/assets/2026-10-11-ns-prototype-test.mjs`)의 시나리오는 `editor`의 명령 테스트로 옮깁니다. 프로토타입 코드는 옮기지 않습니다.
+- 프로토타입의 테스트(`diary/assets/2026-10-11-ns-prototype-test.mjs`)의 시나리오는 `editor`의 명령 테스트로 옮깁니다. 프로토타입 코드는 옮기지 않습니다.
 
 ## 3. 골든 파일
 
@@ -164,7 +164,7 @@ MVP를 출시하기 전에 모두 통과해야 하는 인수 테스트(AT-01 ~ A
 다른 AI를 위한 안내서 `/llms.txt`([[01-requirements#^r-web|R-WEB-10]] → [[06-web#3.1 LLM · 에이전트를 위한 안내서]])는 예제를 doctest가 열지만(3.1), 안내서만 읽은 LLM이 정말 열리는 링크를 만드는지는 사용자처럼 해 봐야 확인할 수 있습니다. 출시 전에, 안내서를 바꾼 버전이면 한 번 더 합니다. 시안 M56의 실험(2026-11-09, 23번)과 같은 방법입니다 → [[07-coding-guide#13. 문서와 코드의 정합성]]
 
 1. 이 저장소와 지금 대화의 맥락이 없는 새 대화에서, 크기가 다른 LLM 몇(예: Claude의 haiku · sonnet · opus, ChatGPT, Gemini)에게 배포한 `/llms.txt` 하나만 제공하고 다이어그램을 요청합니다. 조건 · 반복 · Case · 호출이 고루 들게 몇 가지(이진 탐색, 버블 정렬, `switch`)를, 그리고 공유 링크 복사로 만든 링크를 전달하고 고쳐 달라는 것도 합니다.
-2. 답을 그대로 `journal/assets/2026-11-09-llm-guide-runs/`에 `*.md`로 두고, 저장소 맨 위에서 `node journal/assets/2026-11-09-llm-guide-check.mjs`를 실행합니다. 답 속의 링크와 모델 JSON을 앱과 같은 경로(`readShareLink` → `parseModel`)로 열어 보고, 채팅 앱이 자를 문자가 링크에 남았는지도 검증합니다.
+2. 답을 그대로 `diary/assets/2026-11-09-llm-guide-runs/`에 `*.md`로 두고, 저장소 맨 위에서 `node diary/assets/2026-11-09-llm-guide-check.mjs`를 실행합니다. 답 속의 링크와 모델 JSON을 앱과 같은 경로(`readShareLink` → `parseModel`)로 열어 보고, 채팅 앱이 자를 문자가 링크에 남았는지도 검증합니다.
 3. 열리지 않은 것이 있으면 앱이 보인 이유를 보고 안내서를 고친 뒤 다시 합니다. 결과(모델마다 열림 · 안 열림과 이유)는 출시 기록(세션 기록)에 남깁니다.
 
 ## 미결정 사항

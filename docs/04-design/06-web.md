@@ -72,7 +72,7 @@ updated: 2026-11-27
 
 ### 1.3 브라우저 문서
 
-파일 없이 문서에 이름을 붙여 그 브라우저에 저장하고, 목록에서 열고 삭제합니다([[01-requirements#^r-web|R-WEB-09]]). 정한 과정 → [[ux-decisions#BS1. 브라우저 안의 문서는 열기 · 저장 창 안에서 고른다|BS1]] ~ [[ux-decisions#BS4. 함께 지워진다는 경고와 백업|BS4]], 시안 M55(https://claude.ai/artifact/CLz2Y1yXLYJfdn6q27Y1PV, 사본 `journal/assets/2026-11-03-browser-storage-study.html`)
+파일 없이 문서에 이름을 붙여 그 브라우저에 저장하고, 목록에서 열고 삭제합니다([[01-requirements#^r-web|R-WEB-09]]). 정한 과정 → [[ux-decisions#BS1. 브라우저 안의 문서는 열기 · 저장 창 안에서 고른다|BS1]] ~ [[ux-decisions#BS4. 함께 지워진다는 경고와 백업|BS4]], 시안 M55(https://claude.ai/artifact/CLz2Y1yXLYJfdn6q27Y1PV, 사본 `diary/assets/2026-11-03-browser-storage-study.html`)
 
 **저장하는 곳.** 로컬 백업 · 최근 파일과 같은 IndexedDB 데이터베이스(`ariadne-nsd-web`)의 저장소 `documents`에 문서 하나에 레코드 하나를 둡니다. 레코드는 문서 키(1장), 이름(확장자 없이, "병합 정렬"), 텍스트, 마지막으로 저장한 때, 크기(UTF-8 바이트)입니다. 텍스트는 파일 저장과 같은 SVG 문자열이라(같은 모델이면 같은 텍스트 → [[01-requirements#^r-fmt|R-FMT-03]]) 파일로 내보내면 `.ns.svg` 그대로 열립니다. 데이터베이스의 버전 2가 이 저장소를 더했고, 버전 1(최근 파일 · 로컬 백업)에서 올라갈 때 그 둘의 내용은 그대로 남습니다. localStorage는 쓰지 않습니다(5 MB쯤에서 막힘).
 

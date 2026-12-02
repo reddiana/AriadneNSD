@@ -36,7 +36,7 @@ superseded-by:
 
 ## 검토한 대안
 
-시안은 `journal/assets/2026-10-11-event-method-study.html`에 있다.
+시안은 `diary/assets/2026-10-11-event-method-study.html`에 있다.
 
 ### 구분할지
 

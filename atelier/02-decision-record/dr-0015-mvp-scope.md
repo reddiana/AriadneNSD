@@ -28,7 +28,7 @@ superseded-by:
 - 요구사항은 "`#P0` = MVP 필수"라고 적으면서, MVP가 아닌 Obsidian 항목 일곱 개와 데스크톱의 파일 열기에도 `#P0`을 붙여 두었다([[requirements-rework#2. 우선순위 태그와 MVP 범위 (Q22)|Q22]]).
 - 메인테이너가 밝힌 MVP의 목적: **제품의 뼈대를 세우고 공개해 반응을 보는 것**. "내가 매일 실무에 쓰는 도구"는 아니다.
 
-견준 안과 그림은 시안 M28에 있다: https://claude.ai/artifact/ARpRsevwFLvMMYQnxxQSEz (저장소의 사본 `journal/assets/2026-10-25-mvp-scope-study.html`).
+견준 안과 그림은 시안 M28에 있다: https://claude.ai/artifact/ARpRsevwFLvMMYQnxxQSEz (저장소의 사본 `diary/assets/2026-10-25-mvp-scope-study.html`).
 
 ## 결정 기준
 

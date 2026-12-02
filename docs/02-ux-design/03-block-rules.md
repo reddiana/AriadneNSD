@@ -200,7 +200,7 @@ updated: 2026-11-29
 
 요구사항: [[01-requirements#^r-blk|R-BLK-07]], [[01-requirements#^r-blk|R-BLK-08]], [[01-requirements#^r-edit|R-EDIT-26]]
 
-- 호출 블록은 둘 가운데 하나를 호출한다: **같은 문서의 Method**, **이름만 적은 것**(문서에 없는 라이브러리 함수, 아직 그리지 않은 서브루틴, 지워진 Method). 다른 문서의 Method는 호출하지 않는다([[requirement-changes#^r-withdrawn|R-BLK-09]] 철회). → 선택한 과정: M18 호출 대상 시안(CB1 · CB2) https://claude.ai/artifact/RXopHw9gKu4hmz5GvFo6Vx, 사본 `journal/assets/2026-10-17-call-target-study.html`
+- 호출 블록은 둘 가운데 하나를 호출한다: **같은 문서의 Method**, **이름만 적은 것**(문서에 없는 라이브러리 함수, 아직 그리지 않은 서브루틴, 지워진 Method). 다른 문서의 Method는 호출하지 않는다([[requirement-changes#^r-withdrawn|R-BLK-09]] 철회). → 선택한 과정: M18 호출 대상 시안(CB1 · CB2) https://claude.ai/artifact/RXopHw9gKu4hmz5GvFo6Vx, 사본 `diary/assets/2026-10-17-call-target-study.html`
 - 호출 블록은 Method만 호출한다. Event는 호출할 수 없다. 두 Event가 같은 일을 하면 그 일을 Method로 빼서 둘 다 호출한다.
 - 호출 블록은 `결과 ← 이름(인자)` 형태로 보인다(예: `p ← partition(a, lo, hi)`, `p = partition(a, lo, hi)`). 이름은 호출하는 Method의 헤더를 따르고, 호출 블록에서는 편집할 수 없다. 인자와 결과만 호출 블록마다 입력한다 (→ [[0022-call-name-follows-head|ADR-0022]]).
 - 어느 Method를 호출하는지는 목록에서 선택한다(목록 안에서 이동하는 키 → [[08-keymap]]). 호출 블록을 삽입할 때 선택하고, 나중에 바꿀 수 있다. 목록에는 Method가 모두 나오고(자기 자신 포함), 그 뒤에 "새 Method를 만들고 호출"과 "이름을 입력해 호출하기"가 있다. "새 Method를 만들고 호출"에서 적은 이름은 새 Method의 헤더 이름이 된다.

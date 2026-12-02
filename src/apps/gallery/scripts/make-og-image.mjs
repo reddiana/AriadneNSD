@@ -11,9 +11,9 @@ const root = new URL('../', import.meta.url);
 
 const asset = async (url, type) =>
   `data:${type};base64,${(await readFile(url)).toString('base64')}`;
-const journal = new URL('../../../journal/assets/', root);
-const logo = await asset(new URL('2026-10-10-logo-aegean-lady-tiny.svg', journal), 'image/svg+xml');
-const word = await asset(new URL('2026-10-11-wordmark-n1-warm-grey.svg', journal), 'image/svg+xml');
+const diary = new URL('../../../diary/assets/', root);
+const logo = await asset(new URL('2026-10-10-logo-aegean-lady-tiny.svg', diary), 'image/svg+xml');
+const word = await asset(new URL('2026-10-11-wordmark-n1-warm-grey.svg', diary), 'image/svg+xml');
 const entries = JSON.parse(await readFile(new URL('generated/gallery.json', root), 'utf8'));
 const diagram = (id) =>
   asset(new URL(`generated/${id}.en.ns.svg`, root), 'image/svg+xml').then((src) => ({

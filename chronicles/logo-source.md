@@ -1,7 +1,7 @@
 ---
 title: 로고의 바탕 그림
 tags:
-  - journal
+  - diary
 updated: 2026-10-14
 ---
 
@@ -11,8 +11,8 @@ AriadneNSD의 로고는 크노소스 궁전의 벽화 "푸른 옷의 여인들"�
 
 > [!info] 고른 과정은 시안 페이지에
 > 어떤 안들을 견주었고 왜 이것을 골랐는지는 이 문서에 적지 않고 시안 페이지에 둡니다.
-> - [로고 시안](https://claude.ai/artifact/JZBq5xrGFdfhQzcRNgmiyD) (저장소의 사본 `journal/assets/2026-10-10-logo-concepts.html`): 그림 로고의 안 A~F, 미소의 선, 문자 로고의 글자 모양이 정해진 차례, 바탕 그림을 바꾼 일
-> - [문자 로고 바탕 시안](https://claude.ai/artifact/VmPiuJk7cLMYDMA2ePKKs7) (`journal/assets/2026-10-11-wordmark-any-background.html`): 어느 바탕에서나 읽히게 하는 안 P1~P3, N1 · N2
+> - [로고 시안](https://claude.ai/artifact/JZBq5xrGFdfhQzcRNgmiyD) (저장소의 사본 `diary/assets/2026-10-10-logo-concepts.html`): 그림 로고의 안 A~F, 미소의 선, 문자 로고의 글자 모양이 정해진 차례, 바탕 그림을 바꾼 일
+> - [문자 로고 바탕 시안](https://claude.ai/artifact/VmPiuJk7cLMYDMA2ePKKs7) (`diary/assets/2026-10-11-wordmark-any-background.html`): 어느 바탕에서나 읽히게 하는 안 P1~P3, N1 · N2
 > - 시안 페이지 전체의 목록은 [[atelier/03-sketchbook/README|스케치북]]에 있습니다.
 
 ## 바탕 그림
@@ -28,7 +28,7 @@ AriadneNSD의 로고는 크노소스 궁전의 벽화 "푸른 옷의 여인들"�
 | 라이선스 | **CC0** (조건 없는 공개). 출처를 밝히지 않아도 되고 돈 버는 데 써도 된다 |
 | 받은 곳 | [Wikimedia Commons: Reproduction of the "Ladies in Blue" fresco MET DP234770.jpg](https://commons.wikimedia.org/wiki/File:Reproduction_of_the_%22Ladies_in_Blue%22_fresco_MET_DP234770.jpg) |
 | 크기 | 3905 × 2451 |
-| 저장소의 파일 | `journal/assets/2026-10-11-ladies-in-blue-met-cc0.jpg` (받은 그대로) |
+| 저장소의 파일 | `diary/assets/2026-10-11-ladies-in-blue-met-cc0.jpg` (받은 그대로) |
 | 쓰기 시작한 날 | 2026-10-11. 그 전날의 첫 로고는 출처를 알 수 없는 사진에서 뽑았고, 이 사진으로 다시 뽑았다 |
 
 라이선스와 소장처는 2026-10-11에 Wikimedia Commons의 파일 정보에서 확인했습니다. 메트로폴리탄 미술관의 소장품 페이지는 직접 열어 보지 않았습니다.
@@ -45,11 +45,11 @@ AriadneNSD의 로고는 크노소스 궁전의 벽화 "푸른 옷의 여인들"�
 
 | 파일 | 내용 |
 | --- | --- |
-| `journal/assets/2026-10-10-logo-aegean-lady.svg` | 큰 판 (32px부터) |
-| `journal/assets/2026-10-10-logo-aegean-lady-rounded.svg` | 큰 판, 모서리를 둥글게 자른 것 (README용) |
-| `journal/assets/2026-10-10-logo-aegean-lady-tiny.svg` | 작은 판 (16~24px) |
-| `journal/assets/2026-10-10-logo-trace-fresco.py` | 2~3단계를 하는 스크립트 |
-| `journal/assets/2026-10-10-logo-trace-small.py` | 5단계를 하는 스크립트 |
+| `diary/assets/2026-10-10-logo-aegean-lady.svg` | 큰 판 (32px부터) |
+| `diary/assets/2026-10-10-logo-aegean-lady-rounded.svg` | 큰 판, 모서리를 둥글게 자른 것 (README용) |
+| `diary/assets/2026-10-10-logo-aegean-lady-tiny.svg` | 작은 판 (16~24px) |
+| `diary/assets/2026-10-10-logo-trace-fresco.py` | 2~3단계를 하는 스크립트 |
+| `diary/assets/2026-10-10-logo-trace-small.py` | 5단계를 하는 스크립트 |
 
 ## 미소 (2026-10-12)
 
@@ -63,7 +63,7 @@ AriadneNSD의 로고는 크노소스 궁전의 벽화 "푸른 옷의 여인들"�
 
 - **글로 적는 이름은 언제나 `AriadneNSD`입니다.** `Ariadne’s NSD`는 이 그림에서만 씁니다. 그림의 대체 글자도 `AriadneNSD`입니다. → [[dr-0005-product-name|DR-0005]]
 - **글자:** `Ariadne`는 회갈색(`#8C8079`) GFS Didot, 소유격 `’s`는 주홍(`#DD5530`)의 기울인 글씨(Playfair Display Italic)로 조금 작게, `NSD`는 주홍의 고딕(Josefin Sans, 굵기 600)으로 자간 없이 적습니다. 주홍은 그림 로고의 바탕색에서 가져왔습니다. 두 색 모두 흰 바탕과 검은 바탕의 중간 밝기로 맞췄습니다(아래 "파일 하나로 바꾼 일"). 세 글꼴 모두 OFL 라이선스입니다.
-- **파일:** `journal/assets/2026-10-11-wordmark-n1-warm-grey.svg` 하나. 밝은 화면과 어두운 화면에 같은 파일을 씁니다. 글자를 윤곽선으로 바꿔서 글꼴이 없어도 보입니다. 윤곽선은 `journal/assets/2026-10-10-logo-wordmark.py`로 만들고, 색은 `journal/assets/2026-10-11-wordmark-variants.py`로 바꿉니다.
+- **파일:** `diary/assets/2026-10-11-wordmark-n1-warm-grey.svg` 하나. 밝은 화면과 어두운 화면에 같은 파일을 씁니다. 글자를 윤곽선으로 바꿔서 글꼴이 없어도 보입니다. 윤곽선은 `diary/assets/2026-10-10-logo-wordmark.py`로 만들고, 색은 `diary/assets/2026-10-11-wordmark-variants.py`로 바꿉니다.
 - **견준 시안:** 글자 모양이 정해진 차례(W1 → W4-6b)는 [로고 시안](https://claude.ai/artifact/JZBq5xrGFdfhQzcRNgmiyD)에, 바탕과 색(N1)은 [문자 로고 바탕 시안](https://claude.ai/artifact/VmPiuJk7cLMYDMA2ePKKs7)에 있습니다.
 ### 파일 하나로 바꾼 일 (2026-10-11)
 

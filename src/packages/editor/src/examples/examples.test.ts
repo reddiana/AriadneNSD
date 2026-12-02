@@ -34,7 +34,7 @@ function same<T>(value: T): Readonly<Record<Locale, T>> {
 // 영어가 나와야지요").
 const hangul = /[ᄀ-ᇿ㄰-㆏가-힯]/u;
 
-// What each example must hold, as in the prototype (journal/assets/2026-10-10-ns-prototype.html):
+// What each example must hold, as in the prototype (diary/assets/2026-10-10-ns-prototype.html):
 // the headers in order on each screen, and the number of blocks.
 const expected: ReadonlyArray<{
   readonly id: string;

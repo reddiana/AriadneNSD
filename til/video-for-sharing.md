@@ -38,4 +38,4 @@ LinkedIn은 붙여 넣은 글의 빈 줄을 지웁니다. 빈 줄마다 보이�
 
 ## 이 저장소에서
 
-- LinkedIn 동영상: `journal/assets/2026-11-22-linkedin-heap-sort.mp4`, 녹화 스크립트 `src/apps/web/promo/record.mjs` → [[promotion]]
+- LinkedIn 동영상: `diary/assets/2026-11-22-linkedin-heap-sort.mp4`, 녹화 스크립트 `src/apps/web/promo/record.mjs` → [[promotion]]

@@ -2,7 +2,7 @@
 # 한 번 쓰고 마는 스크립트다. 무엇을 어떻게 바꿨는지 남기려고 저장소에 둔다.
 # 쓰는 법: python -I site/tools/req-ids-to-table.py <저장소 폴더>
 #   - docs/01-requirements/01-requirements.md의 요구사항 목록을 표로 바꾼다
-#   - docs/ · atelier/ · journal/ · til/의 링크와 글 속 ID를 새 ID로 바꾼다
+#   - docs/ · atelier/ · diary/ · til/의 링크와 글 속 ID를 새 ID로 바꾼다
 #   - 옛 ID → 새 ID 대응표를 표준 출력으로 낸다
 import re
 import sys
@@ -76,7 +76,7 @@ while i < len(lines):
 req.write_text("\n".join(out), encoding="utf-8", newline="\n")
 
 changed = 0
-for top in ["docs", "atelier", "journal", "til"]:
+for top in ["docs", "atelier", "diary", "til"]:
     for f in (repo / top).rglob("*.md"):
         if f == req:
             continue
