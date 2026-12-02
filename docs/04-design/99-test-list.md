@@ -18,14 +18,14 @@ status: 생성됨
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 440 | - | 493 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 247 | - | 283 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 248 | - | 284 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 47 | 83 | - | 153 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 174 | - | 176 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 87 | 290 | 1262 | 5 | 1644 |
+| 합계 | 87 | 290 | 1263 | 5 | 1645 |
 
 ## 읽는 법
 
@@ -899,7 +899,7 @@ id. Vitest · 테스트 5개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 22개, 테스트 283개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 22개, 테스트 284개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1156,12 +1156,13 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/input/drop-control-ends.test.ts`
 
-Dropping where the ends of several sequences meet at one bottom line (interaction rules 7, UX DE2, M98). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[ux-decisions|UX DE2]], [[defects#BUG-23|BUG-23]].
+Dropping where the ends of several sequences meet at one bottom line (interaction rules 7, UX DE2, M98). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[ux-decisions|UX DE2]], [[defects#BUG-23|BUG-23]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-2473 | under the last block of a branch, the lowest band is after the If, the next after the block | [[defects#BUG-23\|BUG-23]] |
 | T-2474 | under an empty block the lowest band is after the If; the rest still replaces the empty block | [[defects#BUG-23\|BUG-23]] |
+| T-2484 | on an empty block where two ends meet only the bottom band is after the innermost one; its middle replaces it | [[defects#BUG-25\|BUG-25]] |
 | T-2475 | where three ends meet, each band from the bottom up is one end further in | [[defects#BUG-23\|BUG-23]] |
 | T-2476 | a top-level block is left out: under a While ending a top-level If the lowest band is after the While | [[defects#BUG-23\|BUG-23]] |
 | T-2477 | a block with no control block ending at its bottom keeps its one bottom band | [[defects#BUG-23\|BUG-23]] |

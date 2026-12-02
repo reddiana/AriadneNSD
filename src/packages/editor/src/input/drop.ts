@@ -475,7 +475,8 @@ export function endBandOf(layout: LayoutResult, diagram: DiagramLayout): number 
  * itself (unless it is empty, which takes what is dropped on it) and each control block around it
  * whose bottom is the same line (If, Case, While, For: no band under their insides), innermost
  * first. The blocks of a diagram body are left out: after them is the next block's top band or
- * the band under the diagram (UX DE1). Each end takes a
+ * the band under the diagram (UX DE1). An empty block takes only one, the innermost, in its
+ * bottom band (UX DE4). Each end takes a
  * `betweenBand` from the bottom up, the outermost lowest, and its line is drawn `endLineStep`
  * higher than the next outer one. Only as many as fit above the block's top band take part, the
  * innermost first. `null` where no control block ends there, or the point is above them.
@@ -509,7 +510,14 @@ function endStackOf(
   if (ends.length === own) {
     return null;
   }
-  const room = box.height < smallBlockHeight ? box.height / 2 : box.height - betweenBand;
+  // An empty block keeps all but its bottom band for taking what is dropped on it (M100): its
+  // middle, where its mark is, is never after a control block.
+  const room =
+    own === 0
+      ? betweenBand
+      : box.height < smallBlockHeight
+        ? box.height / 2
+        : box.height - betweenBand;
   const fit = ends.slice(0, Math.max(1, Math.floor(room / betweenBand)));
   const level = Math.floor((bottom - point.y) / betweenBand);
   const end = fit[fit.length - 1 - level];

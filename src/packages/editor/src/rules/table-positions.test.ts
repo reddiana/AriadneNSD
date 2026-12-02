@@ -266,10 +266,13 @@ const rows: Readonly<Record<string, readonly [after: Entry, before: Entry]>> = {
     }),
   ],
   '선택 없음': [
-    cell('지금 다이어그램의 맨 끝', async () => {
-      expect(await inserted(select.none(), 'after')).toMatch(/ z ∅$/);
-      expect(await pastedA(select.none(), 'after')).toMatch(/ z a$/);
-    }),
+    cell(
+      '지금 다이어그램의 맨 끝. 마지막 블록이 빈 블록이면 그것을 남기고 그 뒤(본문이 빈 블록 하나뿐이면 교체)',
+      async () => {
+        expect(await inserted(select.none(), 'after')).toMatch(/ z ∅$/);
+        expect(await pastedA(select.none(), 'after')).toMatch(/ z a$/);
+      },
+    ),
     cell('같다', async () => {
       expect(await inserted(select.none(), 'before')).toMatch(/ z ∅$/);
       expect(await pastedA(select.none(), 'before')).toMatch(/ z a$/);

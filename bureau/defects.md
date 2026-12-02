@@ -41,6 +41,7 @@ updated: 2026-12-03
 | [[#BUG-22\|BUG-22]] | 2026-11-29 | 헤더 없는 다이어그램에 블록 하나와 빈 블록만 있을 때(다이어그램이 둘 이상) 그 블록을 삭제 · 잘라내면 "내부 오류"가 나고 아무것도 바뀌지 않음 | 고침 |
 | [[#BUG-23\|BUG-23]] | 2026-12-03 | If · Case 블록이 본문 · 분기의 마지막 블록이면 마우스로 그 바로 뒤에 놓을 자리가 없음(아래 가장자리에 놓으면 분기 안에 들어가거나 빈 블록을 바꿈) | 고침 |
 | [[#BUG-24\|BUG-24]] | 2026-12-03 | 다이어그램의 마지막 블록이 빈 처리 블록이면 다이어그램의 맨 끝으로 드래그 앤 드롭이 막힘(금지 커서) | 고침 |
+| [[#BUG-25\|BUG-25]] | 2026-12-03 | 제어 블록 안 빈 블록(`∅`)의 글자를 겨누어 놓아도 분기 안이 아니라 제어 블록 뒤로 들어감 | 고침 |
 
 ## BUG-01
 
@@ -227,3 +228,11 @@ updated: 2026-12-03
 - **원인:** 둘이 겹칩니다. ① 빈 블록은 전체가 "빈 블록 위"라 그 아래 8px에도 "뒤"가 없고, 다이어그램 바로 아래 12px([[ux-decisions#DE1. 본문의 맨 앞 · 맨 끝에 놓기|DE1]])의 자리도 `placeAtEnd`(`packages/editor/src/model/tree-place.ts`)가 `besideEmpty: false`라 빈 블록을 바꿉니다. [[ux-decisions#TG4. 빈 블록만 묶은 접기 영역의 곁도 영역의 밖|TG4]]는 "빈 블록은 교체"를 그 빈 블록을 선택했거나 그 위에 드롭한 때로 한정하고, DE1은 빈 블록 자리에 놓는 것을 "본문이 비면"으로만 적어 코드와 어긋납니다. ② 본문 끝의 띠는 12px뿐이라 흰 카드의 아래 여백(그보다 넓음)은 띠 밖이고 금지입니다. 마지막 블록이 빈 블록이 아니면 그 블록의 아래 8px가 "뒤"라 막힌 느낌이 없지만, 빈 블록이면 끝에 놓을 자리가 아예 없어 막힙니다
 - **고친 곳:** 본문의 맨 끝은 마지막 빈 블록을 남기고 그 뒤(본문이 빈 블록 하나뿐이면 그 자리), 선택 없는 삽입 · 붙여넣기도 같음. 다이어그램 아래의 히트 영역은 종이 여백 24px(아래에 다이어그램이 있으면 간격의 위 반) → [[ux-decisions#DE3. 마지막 블록이 빈 블록일 때의 맨 끝|DE3]], 시안 M99. `packages/editor/src/model/tree-place.ts`의 `placeAtEnd`, `packages/editor/src/input/drop.ts`의 `bodyEndBand` · `endBandOf`
 - **회귀 테스트:** [[99-test-list#^t-packages-editor-src-input-drop-empty-end-test-ts|T-2479]] ~ [[99-test-list#^t-packages-editor-src-input-drop-empty-end-test-ts|T-2483]] (단위, `packages/editor/src/input/drop-empty-end.test.ts`)
+
+## BUG-25
+
+- **찾은 사람:** Claude(2026-12-03, 사용법의 마우스판 동영상을 다시 찍는 회의실이 녹화 스크립트에서 발견, 상황실이 넘김)
+- **증상의 자세한 모습:** If가 다른 If의 분기 끝일 때(아랫선이 둘 겹침) 새 If의 참 분기 `∅` 글자(블록 한가운데 바로 아래)를 겨누어 처리 블록을 놓으면 `∅`를 바꾸지 않고 새 If 뒤에 들어갑니다. 스크립트는 `∅`의 위쪽 30%에 놓아 피했습니다
+- **원인:** [[ux-decisions#DE2. 아랫선이 겹친 끝에 놓기|DE2]]를 만들며 Claude가 정한 세부. 겹은 블록의 위 8px를 남기고 들어가는 만큼 두므로 32px `∅`에 셋까지 들어가, 겹이 둘이면 `∅`의 아래 반, 셋이면 위 8px 말고 모두가 "뒤" 칸이었습니다. 다른 블록은 위 8px가 "앞", 가운데가 "감싸기"라 드물지만, `∅`는 가운데를 겨누는 게 보통입니다
+- **고친 곳:** `∅`의 겹은 아래 8px 하나(가장 안쪽 제어 블록의 뒤)만 → [[ux-decisions#DE4. 빈 블록 위의 겹은 아래 8px 하나|DE4]], 시안 M100. `packages/editor/src/input/drop.ts`의 `endStackOf`
+- **회귀 테스트:** [[99-test-list#^t-packages-editor-src-input-drop-control-ends-test-ts|T-2484]] (단위, `packages/editor/src/input/drop-control-ends.test.ts`)
