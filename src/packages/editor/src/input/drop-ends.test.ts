@@ -21,7 +21,7 @@ import {
 import { containerTreeOf } from '../model/container-tree';
 import { indexDoc } from '../model/doc-index';
 import type { DragSource } from './drop';
-import { betweenBand, bodyEndBand, findDrop, foldOutsideGap } from './drop';
+import { betweenBand, bodyEndBand, endBandOf, findDrop, foldOutsideGap } from './drop';
 import { insertDrop, placeAt, putDrop } from './drop-test-support';
 
 const loop = (id: string, kind: 'doWhile' | 'for', blocks: ReadonlyArray<Block>): Block => ({
@@ -225,7 +225,9 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
     const index = indexDoc(many);
     for (const diagram of result.diagrams) {
       const { body } = diagram;
-      const point = { x: body.x + 1, y: body.y + body.height + bodyEndBand };
+      const band = endBandOf(result, diagram);
+      expect(band).toBeLessThanOrEqual(bodyEndBand);
+      const point = { x: body.x + 1, y: body.y + body.height + band };
       for (const other of result.diagrams) {
         const { box } = other;
         const overlaps =
@@ -233,7 +235,7 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
           body.x < box.x + box.width &&
           box.x < body.x + body.width &&
           body.y + body.height < box.y + box.height &&
-          box.y <= body.y + body.height + bodyEndBand;
+          box.y <= body.y + body.height + band;
         expect(overlaps).toBe(false);
       }
       const last = index.seqs.get(diagram.id)?.seq.blocks.at(-1)?.id;

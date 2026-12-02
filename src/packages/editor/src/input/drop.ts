@@ -30,10 +30,11 @@ export const betweenBand = 8;
 export const smallBlockHeight = 24;
 
 /**
- * The band right under a diagram, as wide as its body, that means "at the end of the body" (px).
- * Narrower than the gap between diagrams (`space.diagram`), so it never reaches the next one.
+ * The band right under a diagram, as wide as its body, that means "at the end of the body" (px):
+ * the whole paper margin under it (M99 Q2). Above another diagram it takes only the upper half of
+ * the gap between them (`space.diagram`), so it never reaches the next one.
  */
-export const bodyEndBand = 12;
+export const bodyEndBand = geometry['space.paper'];
 
 /**
  * How far outside a fold region's border the line of a drop next to the region is drawn (px,
@@ -430,7 +431,10 @@ function bodyEndOf(layout: LayoutResult, hit: Hit | null, point: Point): Pointed
     : { zone: { kind: 'bodyEnd', diagram: under.id }, box: under.body, line: 'body' };
 }
 
-/** The diagram whose body ends right above the point, within `bodyEndBand`, or `null`. */
+/**
+ * The diagram whose body ends right above the point, within its end band, or `null`. The band is
+ * `bodyEndBand` high, or half the gap down to a diagram below it if that is less (M99 Q2).
+ */
 function diagramAbove(layout: LayoutResult, point: Point): DiagramLayout | null {
   for (const diagram of layout.diagrams) {
     const { body } = diagram;
@@ -439,12 +443,31 @@ function diagramAbove(layout: LayoutResult, point: Point): DiagramLayout | null 
       point.x >= body.x &&
       point.x <= body.x + body.width &&
       point.y > bottom &&
-      point.y <= bottom + bodyEndBand
+      point.y <= bottom + endBandOf(layout, diagram)
     ) {
       return diagram;
     }
   }
   return null;
+}
+
+/** How high the end band under a diagram is: `bodyEndBand`, or half the gap to one below it. */
+export function endBandOf(layout: LayoutResult, diagram: DiagramLayout): number {
+  const { body } = diagram;
+  const bottom = body.y + body.height;
+  let band: number = bodyEndBand;
+  for (const other of layout.diagrams) {
+    const { box } = other;
+    const isBelow =
+      other !== diagram &&
+      box.y >= bottom &&
+      box.x < body.x + body.width &&
+      body.x < box.x + box.width;
+    if (isBelow) {
+      band = Math.min(band, (box.y - bottom) / 2);
+    }
+  }
+  return band;
 }
 
 /**
