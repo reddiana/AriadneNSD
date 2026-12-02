@@ -1,0 +1,242 @@
+<meta charset="utf-8">
+<title>M98 제어 블록이 끝일 때 그 뒤에 놓기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* M86과 같은 틀과 렌더러. 블록 색은 시각 디자인 명세의 밝은 기본 테마 값 */
+:root {
+  --bg: #eef1f6; --panel: #ffffff; --fg: #1c2230; --muted: #5a6476; --line: #d4dbe6;
+  --accent: #2c55c9; --pick: #1d7a46; --pick-soft: #e3f3e8; --warn: #a8501a; --box: #f5f7fb;
+  --font: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans KR', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --box: #222833; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.65; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 1500px; margin-inline: auto; display: grid; gap: 44px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.lede, .q { color: var(--muted); max-width: 90ch; }
+.lede b, .q b { color: var(--fg); font-weight: 600; }
+section { display: grid; gap: 14px; min-width: 0; }
+.part { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
+.cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card.pick { border-color: var(--pick); box-shadow: inset 0 0 0 1px var(--pick); }
+.card header { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.tag { font-family: var(--mono); font-size: 13px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 6px; padding: 1px 9px; }
+.badge { font-size: 11.5px; font-weight: 600; color: var(--pick); background: var(--pick-soft); border-radius: 999px; padding: 1px 9px; }
+.card ul { margin: 0; padding-left: 1.2em; font-size: 13.5px; color: var(--muted); display: grid; gap: 3px; }
+.card li b { color: var(--fg); font-weight: 600; }
+.bad { color: var(--warn); font-weight: 600; }
+.good { color: var(--pick); font-weight: 600; }
+.figrow { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.figrow figure { margin: 0; display: grid; gap: 4px; justify-items: start; max-width: 480px; }
+.figrow figcaption { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.figrow figcaption b { color: var(--fg); font-weight: 600; }
+.fig { background: #ffffff; border: 1px solid var(--line); border-radius: 6px; padding: 10px; overflow-x: auto; max-width: 100%; }
+.fig svg { display: block; max-width: none; }
+.sum { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; display: grid; gap: 8px; max-width: 96ch; }
+.sum ol, .sum ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; font-size: 14px; }
+code, kbd { font-family: var(--mono); font-size: 12.5px; }
+</style>
+
+<main>
+  <div>
+    <h1>M98 · 제어 블록이 본문 · 분기의 끝일 때 그 뒤에 놓기 (BUG-23)</h1>
+    <p class="lede">사용법의 마우스판 힙 정렬 동영상을 다시 찍다 찾은 결함입니다. If가 While 본문의 마지막이면 툴바의 아이콘을 끌어 <b>그 If 바로 뒤(While 본문의 끝)</b>에 놓을 수 없습니다. If의 아래 가장자리는 분기 안 블록의 아래 8px 히트 영역이라 참 분기 안에 들어가거나 빈 블록을 바꿉니다.</p>
+    <p class="lede">원인은 같은 자리에서 <b>여러 블록의 아랫선이 겹치는 것</b>입니다. 그림 ①에서 <code>m ← l</code>, 참 분기, If, While 본문의 아랫선이 한 줄입니다. 다이어그램 본문의 끝은 다이어그램 아래 12px로 따로 두었고(DE1), 접기 영역은 안쪽 아래 8px를 영역 밖으로 두었습니다(DF1). 제어 블록 안 본문 · 분기의 끝에만 그런 자리가 없습니다. 아랫선이 겹치는 것은 아랫띠가 없는 If · Case · While · For입니다(Do-While · 무한 반복 · 병렬 처리는 아래 띠가 있어 그 띠의 아래 8px가 이미 "그 블록 뒤"입니다).</p>
+    <p class="lede">그림은 모두 툴바의 If 아이콘을 끌어 오는 장면이고, 캔버스의 블록을 끌어 옮길 때도 같습니다. 주황 줄이 놓일 자리(DI1의 모양), 흰 화살표가 마우스 포인터입니다. ★ 표시가 Claude의 추천입니다.</p>
+  </div>
+
+  <section>
+    <span class="part">장면</span>
+    <h2>네 장면</h2>
+    <div class="sum"><ul>
+      <li><b>①</b> If가 While 본문의 끝. 그 <b>If 뒤</b>(While 본문의 끝)에 놓고 싶음 — 보고된 결함.</li>
+      <li><b>②</b> 같은 장면에서 <b>참 분기의 끝</b>(<code>m ← l</code> 뒤)에 If를 놓고 싶음 — 지금은 됨. 고친 뒤에도 되어야 함.</li>
+      <li><b>③</b> 끝이 셋 겹침: While 본문의 끝 If <code>l &lt; n</code>의 참 분기 끝이 또 If. <b>바깥 If 뒤</b>(While 본문의 끝)에 놓고 싶음.</li>
+      <li><b>④</b> While이 If 참 분기의 끝. 그 <b>While 뒤</b>(참 분기의 끝)에 놓고 싶음.</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <span class="part">Q1</span>
+    <h2>Q1. 아랫선이 겹친 곳에서 어느 끝에 놓을지 어떻게 고르나</h2>
+    <p class="q">오른쪽 자는 포인터 밑의 마지막 블록(32px)을 위에서 아래로 어떻게 나누는지입니다. 그림 아래의 <span class="good">✓</span>는 바란 자리에 놓임, <span class="bad">✗</span>는 아님입니다.</p>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>끝이 겹친 블록마다 8px씩, 아래로 갈수록 바깥</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="figrow" data-opt="stack"></div>
+        <ul><li>아랫선이 겹친 블록마다 히트 영역을 8px씩 쌓습니다. 맨 아래 8px가 가장 바깥의 끝(①이면 If 뒤), 그 위 8px가 한 겹 안(<code>m ← l</code> 뒤)입니다. 포인터를 내릴수록 바깥으로 나갑니다.</li>
+          <li>접기 영역(DF1: 맨 아래 8px 밖, 그 위 8px 안쪽 끝)과 같은 생각을 겹이 몇이든 늘린 것입니다. 끝이 둘이면(가장 흔함) DF1과 칸 나눔이 똑같습니다.</li>
+          <li>줄은 놓일 본문 · 분기의 폭으로 그리고, 안쪽 겹일수록 6px씩 올려 그립니다(DF1의 안쪽 끝 줄과 같음). 폭과 높이로 어느 끝인지 보입니다.</li>
+          <li><span class="bad">끝이 셋 겹치면(③) 32px 블록의 감싸기 칸이 없어집니다(그 블록을 감싸려면 키로). 넷 이상이면 들어가지 않는 바깥 겹은 키로만 됩니다(드뭅니다).</span></li></ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>가장 안쪽 제어 블록 하나만 (DF1과 똑같이)</h3></header>
+        <div class="figrow" data-opt="inner"></div>
+        <ul><li>맨 아래 8px는 그 자리에서 끝나는 <b>가장 안쪽</b> 제어 블록의 뒤, 그 위 8px는 그 분기 · 본문의 끝입니다. 접기 영역이 겹칠 때 가장 안쪽이 이기는 DF1과 같습니다.</li>
+          <li>칸이 늘 넷(앞 · 감싸기 · 안 · 밖)이라 단순합니다.</li>
+          <li><span class="bad">③처럼 끝이 셋 겹치면 바깥 If 뒤에는 끌어서 놓을 수 없습니다(바깥 If를 고르고 <kbd>a</kbd>).</span></li></ul>
+      </article>
+      <article class="card"><header><span class="tag">3번</span><h3>맨 아래 8px는 가장 바깥의 끝, 안쪽 끝 칸은 두지 않음</h3></header>
+        <div class="figrow" data-opt="outer"></div>
+        <ul><li>맨 아래 8px는 그 자리에서 끝나는 <b>가장 바깥</b> 제어 블록의 뒤입니다. 칸은 지금처럼 셋(앞 · 감싸기 · 뒤)입니다.</li>
+          <li><span class="bad">분기 · 본문의 끝(②)에는 처리 아이콘만 마지막 블록 위에 놓아 넣을 수 있고, 제어 블록 아이콘은 그 블록을 감쌉니다. 지금 되는 ②가 안 됩니다. 안쪽 If 뒤(③의 가운데 겹)도 없습니다.</span></li></ul>
+      </article>
+      <article class="card"><header><span class="tag">4번</span><h3>지금 그대로 (키로만)</h3></header>
+        <div class="figrow" data-opt="now"></div>
+        <ul><li>제어 블록을 고르고 <kbd>a</kbd>, 또는 고르고 툴바 아이콘 클릭으로 넣습니다. 결함은 "고치지 않음"으로 닫습니다.</li>
+          <li><span class="bad">①③④를 끌어서는 할 수 없고, 마우스만 쓰는 사람에게 막힌 곳이 남습니다.</span></li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>답하실 것</h2>
+    <div class="sum"><ol>
+      <li>Q1: 1번 ~ 4번 가운데 하나.</li>
+    </ol></div>
+  </section>
+</main>
+
+<script>
+(() => {
+const C = { line: '#5b77ad', text: '#151a22', muted: '#5a6476', proc: '#edf0f5', loop: '#dce6f6', branch: '#f6ebdc', sel: '#d0500b' };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const rect = (x, y, w, h, fill) => '<rect x="' + (x + .5) + '" y="' + (y + .5) + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + C.line + '"/>';
+const text = (x, y, s, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" fill="' + (o.fill || C.text) + '" font-size="' + (o.size || 13) + '"' + (o.bold ? ' font-weight="600"' : '') + (o.anchor ? ' text-anchor="' + o.anchor + '"' : '') + ' font-family="' + (o.sans ? 'IBM Plex Sans KR, sans-serif' : 'IBM Plex Mono, IBM Plex Sans KR, monospace') + '">' + esc(s) + '</text>'; };
+const pointer = (x, y) => '<path d="M' + x + ',' + y + ' l0,15 l4,-3.5 l2.8,6 l2.4,-1.1 l-2.8,-5.8 l5,-.3 z" fill="#ffffff" stroke="#151a22" stroke-width="1" stroke-linejoin="round"/>';
+// DI1의 드롭 줄: 4px 주황 + 위아래 흰 테두리 2px + 블록 밖 7px 화살촉.
+const dropLine = (x, y, w) => {
+  const x1 = x - 7, x2 = x + w + 7;
+  return '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="#ffffff" stroke-width="8"/>' +
+    '<line x1="' + (x1 + 6) + '" y1="' + y + '" x2="' + (x2 - 6) + '" y2="' + y + '" stroke="' + C.sel + '" stroke-width="4"/>' +
+    '<path d="M' + x1 + ',' + (y - 6) + ' l8,6 l-8,6 z M' + x2 + ',' + (y - 6) + ' l-8,6 l8,6 z" fill="' + C.sel + '" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>';
+};
+const W = 340, STRIP = 22, ROW = 32, IFH = 44, TOP = 46;
+const head = name => text(0, 13, 'Method', { size: 11.5, fill: C.muted, sans: true }) + text(0, 34, name, { bold: true, size: 14.5 });
+const proc = (x, y, w, t) => rect(x, y, w, ROW, C.proc) + text(x + 8, y + 21, t, { size: 12.5 });
+const empty = (x, y, w, h) => rect(x, y, w, h, C.proc) + text(x + w / 2, y + h / 2 + 5, '∅', { anchor: 'middle', fill: C.muted });
+const ifHead = (x, y, w, cond) => rect(x, y, w, IFH, C.branch) +
+  '<path d="M' + (x + .5) + ',' + (y + .5) + ' L' + (x + w / 2 + .5) + ',' + (y + IFH + .5) + ' L' + (x + w + .5) + ',' + (y + .5) + '" fill="none" stroke="' + C.line + '"/>' +
+  text(x + w / 2, y + 15, cond, { anchor: 'middle', size: 12 }) + text(x + 4, y + IFH - 4, '참', { size: 10.5, sans: true, fill: C.muted }) + text(x + w - 4, y + IFH - 4, '거짓', { size: 10.5, sans: true, fill: C.muted, anchor: 'end' });
+const loop = (x, y, w, h, cond) => rect(x, y, w, h, C.loop) + text(x + 8, y + 21, cond, { size: 12.5 });
+
+// 장면 ①②: While True { m ← i; l ← 2i + 1; If (참 m ← l, 거짓 ∅) }
+const A = { loop: TOP, b1: TOP + ROW, b2: TOP + ROW * 2, iff: TOP + ROW * 3 };
+A.br = A.iff + IFH; A.bottom = A.br + ROW;
+function drawA() {
+  let s = head('heapify(a, n, i)');
+  s += loop(0, A.loop, W, A.bottom - A.loop, 'True');
+  s += proc(STRIP, A.b1, W - STRIP, 'm ← i') + proc(STRIP, A.b2, W - STRIP, 'l ← 2i + 1');
+  s += ifHead(STRIP, A.iff, W - STRIP, 'l < n and a[l] > a[m]');
+  const half = (W - STRIP) / 2;
+  s += proc(STRIP, A.br, half, 'm ← l') + empty(STRIP + half, A.br, half, ROW);
+  return [s, A.bottom + 12];
+}
+// 장면 ③: While True { m ← i; If l < n (참: If a[l] > a[m] (참 m ← l, 거짓 ∅), 거짓 ∅) }
+const B = { loop: TOP, b1: TOP + ROW, outer: TOP + ROW * 2 };
+B.inner = B.outer + IFH; B.br = B.inner + IFH; B.bottom = B.br + ROW;
+function drawB() {
+  let s = head('heapify(a, n, i)');
+  s += loop(0, B.loop, W, B.bottom - B.loop, 'True');
+  s += proc(STRIP, B.b1, W - STRIP, 'm ← i');
+  s += ifHead(STRIP, B.outer, W - STRIP, 'l < n');
+  const half = (W - STRIP) / 2, q = half / 2;
+  s += ifHead(STRIP, B.inner, half, 'a[l] > a[m]');
+  s += proc(STRIP, B.br, q, 'm ← l') + empty(STRIP + q, B.br, q, ROW);
+  s += empty(STRIP + half, B.inner, half, IFH + ROW);
+  return [s, B.bottom + 12];
+}
+// 장면 ④: If n > 1 (참: i ← n / 2 − 1; While i ≥ 0 { heapify(a, n, i); i ← i − 1 }, 거짓 ∅)
+const D = { iff: TOP };
+D.b1 = TOP + IFH; D.loop = D.b1 + ROW; D.c1 = D.loop + ROW; D.c2 = D.c1 + ROW; D.bottom = D.c2 + ROW;
+function drawD() {
+  let s = head('heapSort(a, n)');
+  s += ifHead(0, D.iff, W, 'n > 1');
+  const half = W / 2;
+  s += proc(0, D.b1, half, 'i ← n/2 − 1');
+  s += loop(0, D.loop, half, ROW * 3, 'i ≥ 0');
+  s += proc(STRIP, D.c1, half - STRIP, 'heapify(a,n,i)') + proc(STRIP, D.c2, half - STRIP, 'i ← i − 1');
+  s += empty(half, D.b1, half, D.bottom - D.b1);
+  return [s, D.bottom + 12];
+}
+const draw = { 1: drawA, 2: drawA, 3: drawB, 4: drawD };
+const caps = { 1: '① If 뒤에 (While 본문의 끝)', 2: '② 참 분기의 끝에 (m ← l 뒤)', 3: '③ 바깥 If 뒤에 (끝이 셋 겹침)', 4: '④ While 뒤에 (참 분기의 끝)' };
+const half = (W - STRIP) / 2;
+// 결과: [포인터 x, 포인터 y, 줄 x, 줄 y, 줄 폭(0이면 줄 없음 · 감싸기), 표시, 설명]
+const R = {
+  now: {
+    1: [70, A.bottom - 5, STRIP, A.bottom, half, 'bad', '<b>참 분기 안</b>, m ← l 뒤. If 뒤에 놓을 곳 없음'],
+    2: [70, A.bottom - 5, STRIP, A.bottom, half, 'good', '<b>m ← l 뒤</b>(참 분기의 끝)'],
+    3: [50, B.bottom - 5, STRIP, B.bottom, half / 2, 'bad', '<b>안쪽 If의 참 분기 안</b>. 바깥 If 뒤에 놓을 곳 없음'],
+    4: [60, D.bottom - 5, STRIP, D.bottom, W / 2 - STRIP, 'bad', '<b>While 본문 안</b>. While 뒤에 놓을 곳 없음'],
+  },
+  stack: {
+    1: [70, A.bottom - 4, STRIP, A.bottom, W - STRIP, 'good', '맨 아래 8px → <b>If 뒤</b>(While 본문의 끝, 줄이 If 폭)'],
+    2: [70, A.bottom - 12, STRIP, A.bottom - 6, half, 'good', '그 위 8px → <b>m ← l 뒤</b>(줄이 참 분기 폭, 6px 위)'],
+    3: [50, B.bottom - 4, STRIP, B.bottom, W - STRIP, 'good', '맨 아래 8px → <b>바깥 If 뒤</b>. 그 위 8px는 안쪽 If 뒤, 또 그 위는 m ← l 뒤'],
+    4: [60, D.bottom - 4, 0, D.bottom, W / 2, 'good', '맨 아래 8px → <b>While 뒤</b>(참 분기의 끝, 줄이 분기 폭)'],
+  },
+  inner: {
+    1: [70, A.bottom - 4, STRIP, A.bottom, W - STRIP, 'good', '맨 아래 8px → <b>If 뒤</b>(While 본문의 끝)'],
+    2: [70, A.bottom - 12, STRIP, A.bottom - 6, half, 'good', '그 위 8px → <b>m ← l 뒤</b>'],
+    3: [50, B.bottom - 4, STRIP, B.bottom, half, 'bad', '맨 아래 8px → <b>안쪽 If 뒤</b>. 바깥 If 뒤는 키로만'],
+    4: [60, D.bottom - 4, 0, D.bottom, W / 2, 'good', '맨 아래 8px → <b>While 뒤</b>'],
+  },
+  outer: {
+    1: [70, A.bottom - 4, STRIP, A.bottom, W - STRIP, 'good', '맨 아래 8px → <b>If 뒤</b>(While 본문의 끝)'],
+    2: [70, A.bottom - 16, 0, 0, 0, 'bad', 'm ← l 위 → If 아이콘은 <b>m ← l을 감쌈</b>(처리 아이콘이면 그 뒤)'],
+    3: [50, B.bottom - 4, STRIP, B.bottom, W - STRIP, 'good', '맨 아래 8px → <b>바깥 If 뒤</b>. 안쪽 If 뒤는 키로만'],
+    4: [60, D.bottom - 4, 0, D.bottom, W / 2, 'good', '맨 아래 8px → <b>While 뒤</b>'],
+  },
+};
+// 자: 포인터 밑 마지막 블록(32px)의 칸. ①의 m ← l 과 ③의 m ← l.
+const ZC = ['#5a6476', '#d0500b', '#4f74d6', '#1d7a46', '#7a3fb0'];
+const ZONES = {
+  now: { 1: [['앞', 8], ['감싸기', 16], ['m ← l 뒤', 8]], 3: [['앞', 8], ['감싸기', 16], ['m ← l 뒤', 8]] },
+  stack: { 1: [['앞', 8], ['감싸기', 8], ['m ← l 뒤', 8], ['If 뒤', 8]], 3: [['앞', 8], ['m ← l 뒤', 8], ['안쪽 If 뒤', 8], ['바깥 If 뒤', 8]] },
+  inner: { 1: [['앞', 8], ['감싸기', 8], ['m ← l 뒤', 8], ['If 뒤', 8]], 3: [['앞', 8], ['감싸기', 8], ['m ← l 뒤', 8], ['안쪽 If 뒤', 8]] },
+  outer: { 1: [['앞', 8], ['감싸기', 16], ['If 뒤', 8]], 3: [['앞', 8], ['감싸기', 16], ['바깥 If 뒤', 8]] },
+};
+function ruler(opt, n, bottom, bx, bw) {
+  const zs = ZONES[opt][n === 2 ? 1 : n] || null;
+  if (!zs) return '';
+  let s = '', a = bottom - ROW;
+  zs.forEach(([name, h], i) => {
+    if (i > 0) s += '<line x1="' + bx + '" y1="' + (a + .5) + '" x2="' + (bx + bw) + '" y2="' + (a + .5) + '" stroke="#8a93a3" stroke-dasharray="2 2"/>';
+    s += '<rect x="' + (W + 12) + '" y="' + (a + .5) + '" width="7" height="' + (h - 1) + '" fill="' + ZC[i] + '"/>';
+    const ty = bottom - ROW - 34 + i * 15;
+    s += '<line x1="' + (W + 20) + '" y1="' + (a + h / 2) + '" x2="' + (W + 28) + '" y2="' + (ty - 4) + '" stroke="' + ZC[i] + '"/>' + text(W + 30, ty, name + ' ' + h, { size: 10.5, fill: ZC[i], sans: true });
+    a += h;
+  });
+  return s;
+}
+const tag = (x, y, s) => '<rect x="' + x + '" y="' + (y - 13) + '" width="' + (s.length * 12 + 14) + '" height="19" rx="4" fill="#151a22"/>' + text(x + 7, y + 1, s, { fill: '#fff', size: 11.5, sans: true });
+function scene(opt, n) {
+  const r = R[opt][n];
+  let [s, h] = draw[n]();
+  if (n === 1 || n === 2) s += ruler(opt, n, A.bottom, STRIP, half);
+  if (n === 3) s += ruler(opt, n, B.bottom, STRIP, half / 2);
+  if (r[4] > 0) s += dropLine(r[2] + 1, r[3] + 1, r[4]);
+  else {
+    s += '<rect x="' + (STRIP + 4.5) + '" y="' + (A.br + 4.5) + '" width="' + (half - 8) + '" height="24" fill="none" stroke="#ffffff" stroke-width="8"/><rect x="' + (STRIP + 4.5) + '" y="' + (A.br + 4.5) + '" width="' + (half - 8) + '" height="24" fill="none" stroke="' + C.sel + '" stroke-width="4"/>';
+    s += tag(r[0] + 18, r[1] + 34, 'If로 감싸기');
+  }
+  s += pointer(r[0], r[1]);
+  h = Math.max(h, r[1] + 44);
+  return '<svg width="' + (W + 110) + '" height="' + h + '" viewBox="-8 0 ' + (W + 110) + ' ' + h + '">' + s + '</svg>';
+}
+const mark = k => k === 'good' ? '<span class="good">✓</span> ' : '<span class="bad">✗</span> ';
+document.querySelectorAll('[data-opt]').forEach(el => {
+  const opt = el.dataset.opt;
+  el.innerHTML = [1, 2, 3, 4].map(n => '<figure><div class="fig">' + scene(opt, n) + '</div><figcaption><b>' + caps[n] + '</b><br>' + mark(R[opt][n][5]) + R[opt][n][6] + '</figcaption></figure>').join('');
+});
+})();
+</script>
