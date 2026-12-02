@@ -1,0 +1,165 @@
+<meta charset="utf-8">
+<title>M100 빈 블록 위의 겹</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* M86과 같은 틀과 렌더러. 블록 색은 시각 디자인 명세의 밝은 기본 테마 값 */
+:root {
+  --bg: #eef1f6; --panel: #ffffff; --fg: #1c2230; --muted: #5a6476; --line: #d4dbe6;
+  --accent: #2c55c9; --pick: #1d7a46; --pick-soft: #e3f3e8; --warn: #a8501a; --box: #f5f7fb;
+  --font: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans KR', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --box: #222833; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.65; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 1500px; margin-inline: auto; display: grid; gap: 44px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.lede, .q { color: var(--muted); max-width: 90ch; }
+.lede b, .q b { color: var(--fg); font-weight: 600; }
+section { display: grid; gap: 14px; min-width: 0; }
+.part { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
+.cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card.pick { border-color: var(--pick); box-shadow: inset 0 0 0 1px var(--pick); }
+.card header { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.tag { font-family: var(--mono); font-size: 13px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 6px; padding: 1px 9px; }
+.badge { font-size: 11.5px; font-weight: 600; color: var(--pick); background: var(--pick-soft); border-radius: 999px; padding: 1px 9px; }
+.card ul { margin: 0; padding-left: 1.2em; font-size: 13.5px; color: var(--muted); display: grid; gap: 3px; }
+.card li b { color: var(--fg); font-weight: 600; }
+.bad { color: var(--warn); font-weight: 600; }
+.good { color: var(--pick); font-weight: 600; }
+.figrow { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.figrow figure { margin: 0; display: grid; gap: 4px; justify-items: start; max-width: 480px; }
+.figrow figcaption { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.figrow figcaption b { color: var(--fg); font-weight: 600; }
+.fig { background: #ffffff; border: 1px solid var(--line); border-radius: 6px; padding: 10px; overflow-x: auto; max-width: 100%; }
+.fig svg { display: block; max-width: none; }
+.sum { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; display: grid; gap: 8px; max-width: 96ch; }
+.sum ol, .sum ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; font-size: 14px; }
+code, kbd { font-family: var(--mono); font-size: 12.5px; }
+</style>
+
+<main>
+  <div>
+    <h1>M100 · 빈 블록(∅) 위에서 제어 블록 "뒤"의 칸 (DE2의 쓰임새)</h1>
+    <p class="lede">사용법 동영상을 다시 찍는 회의실이 찾았습니다. 새로 넣은 If의 참 분기 <b>∅ 글자(블록 한가운데)</b>를 겨누어 처리 블록을 놓았는데, 분기 안(∅ 바꾸기)이 아니라 <b>If 뒤</b>로 들어갔습니다. 스크립트는 ∅의 위쪽 30%에 놓아 피했습니다.</p>
+    <p class="lede">원인은 DE2(아랫선이 겹친 끝마다 아래 8px를 쌓기)입니다. DE2를 만들며 Claude가 정한 세부가 "∅는 자기 겹이 없고, 겹은 블록의 위 8px를 남기고 들어가는 만큼"이라, 32px ∅에는 겹이 셋까지 들어갑니다. 그림의 ∅는 새 If와 바깥 If 둘의 끝이라 <b>아래 16px(아래 반)</b>가 "뒤" 칸이고, ∅ 글자의 바로 아래부터 If 뒤가 됩니다. 다른 블록은 위 8px가 "앞", 가운데가 "감싸기"라 이런 일이 드뭅니다. ∅는 가운데가 "바꾸기"라 한가운데를 겨누는 게 보통입니다.</p>
+    <p class="lede">그림은 툴바의 처리 아이콘을 끌어 오는 장면입니다. 오른쪽 자가 ∅(32px)를 위에서 아래로 어떻게 나누는지, 포인터는 ∅ 글자 바로 아래(아래에서 14px)입니다. ★ 표시가 Claude의 추천입니다.</p>
+  </div>
+  <section>
+    <span class="part">Q1</span>
+    <h2>Q1. ∅ 위에서 제어 블록 "뒤"의 칸을 얼마나 둘까</h2>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>∅에는 아래 8px 하나만 (가장 안쪽 제어 블록의 뒤)</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="figrow" data-opt="one"></div>
+        <ul><li>∅의 아래 8px만 그 ∅를 담은 가장 안쪽 제어 블록(그림의 새 If)의 뒤, 나머지는 모두 ∅ 바꾸기입니다. 다른 블록의 "뒤" 띠(아래 8px)와 같은 높이입니다.</li>
+          <li>∅가 커도(옆 분기가 길어 늘어난 ∅) 8px 하나뿐이라 글자 근처는 늘 바꾸기입니다.</li>
+          <li><span class="bad">바깥 If 뒤는 이 ∅에서는 놓을 수 없습니다. 바깥 If의 다른 분기(거짓 쪽)의 마지막 블록 아래나 키로 놓습니다.</span></li></ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>∅에는 겹을 두지 않음 (∅ 전체가 바꾸기)</h3></header>
+        <div class="figrow" data-opt="none"></div>
+        <ul><li>DE2 전처럼 ∅는 어디를 가리켜도 바꾸기입니다. 가장 단순합니다.</li>
+          <li><span class="bad">새로 넣은 If(두 분기 모두 ∅)가 본문 · 분기의 끝이면 그 If 바로 뒤에는 끌어서 놓을 수 없습니다(BUG-23이 ∅에서 되살아남, 키로만).</span></li></ul>
+      </article>
+      <article class="card"><header><span class="tag">3번</span><h3>지금 그대로 (위 8px를 남기고 겹이 셋까지)</h3></header>
+        <div class="figrow" data-opt="now"></div>
+        <ul><li>겹이 둘이면 ∅의 아래 반, 셋이면 위 8px 말고 모두가 "뒤" 칸입니다.</li>
+          <li><span class="bad">∅ 글자를 겨누어도 If 뒤로 들어갈 수 있습니다(동영상 회의실이 걸린 모습). 결함으로 보지 않고 둡니다.</span></li></ul>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2>답하실 것</h2>
+    <div class="sum"><ol><li>Q1: 1번 ~ 3번 가운데 하나. 1번 · 2번이면 결함(BUG-25)으로 등록하고 BUG-24와 함께 고칩니다.</li></ol></div>
+  </section>
+</main>
+<script>
+(() => {
+const C = { line: '#5b77ad', text: '#151a22', muted: '#5a6476', proc: '#edf0f5', loop: '#dce6f6', branch: '#f6ebdc', sel: '#d0500b' };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const rect = (x, y, w, h, fill) => '<rect x="' + (x + .5) + '" y="' + (y + .5) + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + C.line + '"/>';
+const text = (x, y, s, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" fill="' + (o.fill || C.text) + '" font-size="' + (o.size || 13) + '"' + (o.bold ? ' font-weight="600"' : '') + (o.anchor ? ' text-anchor="' + o.anchor + '"' : '') + ' font-family="' + (o.sans ? 'IBM Plex Sans KR, sans-serif' : 'IBM Plex Mono, IBM Plex Sans KR, monospace') + '">' + esc(s) + '</text>'; };
+const pointer = (x, y) => '<path d="M' + x + ',' + y + ' l0,15 l4,-3.5 l2.8,6 l2.4,-1.1 l-2.8,-5.8 l5,-.3 z" fill="#ffffff" stroke="#151a22" stroke-width="1" stroke-linejoin="round"/>';
+// DI1의 드롭 줄: 4px 주황 + 위아래 흰 테두리 2px + 블록 밖 7px 화살촉.
+const dropLine = (x, y, w) => {
+  const x1 = x - 7, x2 = x + w + 7;
+  return '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="#ffffff" stroke-width="8"/>' +
+    '<line x1="' + (x1 + 6) + '" y1="' + y + '" x2="' + (x2 - 6) + '" y2="' + y + '" stroke="' + C.sel + '" stroke-width="4"/>' +
+    '<path d="M' + x1 + ',' + (y - 6) + ' l8,6 l-8,6 z M' + x2 + ',' + (y - 6) + ' l-8,6 l8,6 z" fill="' + C.sel + '" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>';
+};
+const W = 340, STRIP = 22, ROW = 32, IFH = 44, TOP = 46;
+const head = name => text(0, 13, 'Method', { size: 11.5, fill: C.muted, sans: true }) + text(0, 34, name, { bold: true, size: 14.5 });
+const proc = (x, y, w, t) => rect(x, y, w, ROW, C.proc) + text(x + 8, y + 21, t, { size: 12.5 });
+const empty = (x, y, w, h) => rect(x, y, w, h, C.proc) + text(x + w / 2, y + h / 2 + 5, '∅', { anchor: 'middle', fill: C.muted });
+const ifHead = (x, y, w, cond) => rect(x, y, w, IFH, C.branch) +
+  '<path d="M' + (x + .5) + ',' + (y + .5) + ' L' + (x + w / 2 + .5) + ',' + (y + IFH + .5) + ' L' + (x + w + .5) + ',' + (y + .5) + '" fill="none" stroke="' + C.line + '"/>' +
+  text(x + w / 2, y + 15, cond, { anchor: 'middle', size: 12 }) + text(x + 4, y + IFH - 4, '참', { size: 10.5, sans: true, fill: C.muted }) + text(x + w - 4, y + IFH - 4, '거짓', { size: 10.5, sans: true, fill: C.muted, anchor: 'end' });
+const loop = (x, y, w, h, cond) => rect(x, y, w, h, C.loop) + text(x + 8, y + 21, cond, { size: 12.5 });
+
+// 장면: While True { m ← i; If l < n (참: l ← 2i + 1; If a[l] > a[m] (참 ∅, 거짓 ∅)), 거짓 ∅ }
+const S = { loop: TOP, b1: TOP + ROW, outer: TOP + ROW * 2 };
+S.b2 = S.outer + IFH; S.inner = S.b2 + ROW; S.br = S.inner + IFH; S.bottom = S.br + ROW;
+const half = (W - STRIP) / 2, q = half / 2;
+function drawS() {
+  let s = head('heapify(a, n, i)');
+  s += loop(0, S.loop, W, S.bottom - S.loop, 'True');
+  s += proc(STRIP, S.b1, W - STRIP, 'm ← i');
+  s += ifHead(STRIP, S.outer, W - STRIP, 'l < n');
+  s += proc(STRIP, S.b2, half, 'l ← 2i + 1');
+  s += ifHead(STRIP, S.inner, half, 'a[l] > a[m]');
+  s += empty(STRIP, S.br, q, ROW) + empty(STRIP + q, S.br, q, ROW);
+  s += empty(STRIP + half, S.b2, half, S.bottom - S.b2);
+  return [s, S.bottom + 12];
+}
+const ZC = ['#5a6476', '#d0500b', '#4f74d6', '#1d7a46'];
+const ZONES = {
+  one: [['∅ 바꾸기', 24], ['새 If 뒤', 8]],
+  none: [['∅ 바꾸기', 32]],
+  now: [['∅ 바꾸기', 16], ['새 If 뒤', 8], ['바깥 If 뒤', 8]],
+};
+function ruler(opt) {
+  let s = '', a = S.br;
+  ZONES[opt].forEach(([name, h], i) => {
+    if (i > 0) s += '<line x1="' + STRIP + '" y1="' + (a + .5) + '" x2="' + (STRIP + q) + '" y2="' + (a + .5) + '" stroke="#8a93a3" stroke-dasharray="2 2"/>';
+    s += '<rect x="' + (W + 12) + '" y="' + (a + .5) + '" width="7" height="' + (h - 1) + '" fill="' + ZC[i] + '"/>';
+    const ty = S.br - 30 + i * 15;
+    s += '<line x1="' + (W + 20) + '" y1="' + (a + h / 2) + '" x2="' + (W + 28) + '" y2="' + (ty - 4) + '" stroke="' + ZC[i] + '"/>' + text(W + 30, ty, name + ' ' + h, { size: 10.5, fill: ZC[i], sans: true });
+    a += h;
+  });
+  s += '<line x1="' + (STRIP + q) + '" y1="' + (S.br + 16) + '" x2="' + (W + 10) + '" y2="' + (S.br + 16) + '" stroke="#c9ced8" stroke-dasharray="1 3"/>';
+  return s;
+}
+const outline = (x, y, w, h) => '<rect x="' + (x + 4.5) + '" y="' + (y + 4.5) + '" width="' + (w - 8) + '" height="' + (h - 8) + '" fill="none" stroke="#ffffff" stroke-width="8"/><rect x="' + (x + 4.5) + '" y="' + (y + 4.5) + '" width="' + (w - 8) + '" height="' + (h - 8) + '" fill="none" stroke="' + C.sel + '" stroke-width="4"/>';
+// 포인터: ∅ 글자 바로 아래(아래에서 14px)와 아래 4px
+const R = {
+  one: [[S.bottom - 14, 'replace', 'good', '글자 바로 아래 → <b>∅ 바꾸기</b>'], [S.bottom - 4, 'innerFlat', 'good', '아래 8px → <b>새 If 뒤</b>']],
+  none: [[S.bottom - 14, 'replace', 'good', '글자 바로 아래 → <b>∅ 바꾸기</b>'], [S.bottom - 4, 'replace', 'bad', '아래 8px도 <b>∅ 바꾸기</b>. 새 If 뒤에 놓을 곳 없음']],
+  now: [[S.bottom - 14, 'inner', 'bad', '글자 바로 아래 → <b>새 If 뒤</b>(분기 안이 아님)'], [S.bottom - 4, 'outer', 'good', '아래 8px → <b>바깥 If 뒤</b>']],
+};
+function scene(opt, k) {
+  const [py, what, , ] = R[opt][k];
+  let [s, h] = drawS();
+  s += ruler(opt);
+  if (what === 'replace') s += outline(STRIP, S.br, q, ROW);
+  if (what === 'inner') s += dropLine(STRIP + 1, S.bottom + 1 - 6, half);
+  if (what === 'innerFlat') s += dropLine(STRIP + 1, S.bottom + 1, half);
+  if (what === 'outer') s += dropLine(STRIP + 1, S.bottom + 1, W - STRIP);
+  s += pointer(30, py);
+  h = Math.max(h, py + 30);
+  return '<svg width="' + (W + 110) + '" height="' + h + '" viewBox="-8 0 ' + (W + 110) + ' ' + h + '">' + s + '</svg>';
+}
+const mark = k => k === 'good' ? '<span class="good">✓</span> ' : '<span class="bad">✗</span> ';
+document.querySelectorAll('[data-opt]').forEach(el => {
+  const opt = el.dataset.opt;
+  el.innerHTML = [0, 1].map(k => '<figure><div class="fig">' + scene(opt, k) + '</div><figcaption>' + mark(R[opt][k][2]) + R[opt][k][3] + '</figcaption></figure>').join('');
+});
+})();
+</script>
