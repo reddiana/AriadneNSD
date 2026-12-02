@@ -18,14 +18,14 @@ status: 생성됨
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 440 | - | 493 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 242 | - | 278 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 248 | - | 284 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 47 | 83 | - | 153 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 174 | - | 176 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 87 | 290 | 1257 | 5 | 1639 |
+| 합계 | 87 | 290 | 1263 | 5 | 1645 |
 
 ## 읽는 법
 
@@ -899,7 +899,7 @@ id. Vitest · 테스트 5개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 21개, 테스트 278개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 22개, 테스트 284개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1156,18 +1156,33 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/input/drop-control-ends.test.ts`
 
-Dropping where the ends of several sequences meet at one bottom line (interaction rules 7, UX DE2, M98). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[ux-decisions|UX DE2]], [[defects#BUG-23|BUG-23]].
+Dropping where the ends of several sequences meet at one bottom line (interaction rules 7, UX DE2, M98). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[ux-decisions|UX DE2]], [[defects#BUG-23|BUG-23]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-2473 | under the last block of a branch, the lowest band is after the If, the next after the block | [[defects#BUG-23\|BUG-23]] |
 | T-2474 | under an empty block the lowest band is after the If; the rest still replaces the empty block | [[defects#BUG-23\|BUG-23]] |
+| T-2484 | on an empty block where two ends meet only the bottom band is after the innermost one; its middle replaces it | [[defects#BUG-25\|BUG-25]] |
 | T-2475 | where three ends meet, each band from the bottom up is one end further in | [[defects#BUG-23\|BUG-23]] |
 | T-2476 | a top-level block is left out: under a While ending a top-level If the lowest band is after the While | [[defects#BUG-23\|BUG-23]] |
 | T-2477 | a block with no control block ending at its bottom keeps its one bottom band | [[defects#BUG-23\|BUG-23]] |
 | T-2478 | a dragged block dropped after the If ending a loop body moves there in one step | [[defects#BUG-23\|BUG-23]] |
 
 ^t-packages-editor-src-input-drop-control-ends-test-ts
+
+### [단위] `packages/editor/src/input/drop-empty-end.test.ts`
+
+The end of a diagram body when its last block is an empty one, and how high the band under a diagram is (BUG-24, M99). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[defects#BUG-24|BUG-24]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2479 | under a diagram ending in an empty block the drop goes after it with a line, and the empty block stays | - |
+| T-2480 | on the empty block itself, and under a body that is only an empty block, the drop still takes its place | - |
+| T-2481 | with nothing selected, a new control block and pasted blocks go after an empty last block (UX PS1) | - |
+| T-2482 | under the lowest diagram of a column the band is the whole paper margin | - |
+| T-2483 | between two diagrams the band is the upper half of the gap, and the lower half takes nothing | - |
+
+^t-packages-editor-src-input-drop-empty-end-test-ts
 
 ### [단위] `packages/editor/src/input/drop-ends.test.ts`
 
@@ -3149,4 +3164,4 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | [[defects#BUG-06\|BUG-06]] | 없음 |
 | [[defects#BUG-19\|BUG-19]] | 없음 |
 | [[defects#BUG-20\|BUG-20]] | 없음 |
-| [[defects#BUG-24\|BUG-24]] | 없음 |
+| [[defects#BUG-24\|BUG-24]] | 파일: `packages/editor/src/input/drop-empty-end.test.ts` |

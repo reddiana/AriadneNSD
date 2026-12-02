@@ -122,6 +122,22 @@ describe('BUG-23: dropping where ends meet at one bottom (interaction rules 7, M
     expect(onEmpty?.mark).toEqual({ kind: 'outline', box: e0 });
   });
 
+  it('T-2484 · BUG-25: on an empty block where two ends meet only the bottom band is after the innermost one; its middle replaces it', () => {
+    const { boxOf, drop } = placesOf(nested);
+    const e1 = boxOf('e1');
+    const x = e1.x + e1.width / 2;
+    const bottom = bottomOf(e1);
+    expect(bottom).toBe(bottomOf(boxOf('o')));
+    const low = drop({ x, y: bottom - 1 }, newProcess);
+    expect(low?.action).toEqual(insertDrop('process', placeAt('n', 'after')));
+    expect(low?.mark).toEqual(lineUnder(boxOf('n')));
+    for (const y of [bottom - betweenBand - 1, e1.y + e1.height / 2 + 4, e1.y + 2]) {
+      const on = drop({ x, y }, newProcess);
+      expect(on?.action).toEqual(insertDrop('process', placeAt('e1', 'after')));
+      expect(on?.mark).toEqual({ kind: 'outline', box: e1 });
+    }
+  });
+
   it('T-2475 · BUG-23: where three ends meet, each band from the bottom up is one end further in', () => {
     const { boxOf, drop } = placesOf(nested);
     const ml = boxOf('ml');
