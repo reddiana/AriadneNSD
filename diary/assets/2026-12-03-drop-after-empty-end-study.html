@@ -1,0 +1,226 @@
+<meta charset="utf-8">
+<title>M99 마지막 블록이 빈 블록일 때 맨 끝에 놓기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* M98과 같은 틀과 렌더러. 블록 색은 시각 디자인 명세의 밝은 기본 테마 값 */
+:root {
+  --bg: #eef1f6; --panel: #ffffff; --fg: #1c2230; --muted: #5a6476; --line: #d4dbe6;
+  --accent: #2c55c9; --pick: #1d7a46; --pick-soft: #e3f3e8; --warn: #a8501a; --box: #f5f7fb;
+  --font: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans KR', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --box: #222833; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.65; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 1500px; margin-inline: auto; display: grid; gap: 44px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.lede, .q { color: var(--muted); max-width: 90ch; }
+.lede b, .q b { color: var(--fg); font-weight: 600; }
+section { display: grid; gap: 14px; min-width: 0; }
+.part { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
+.cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card.pick { border-color: var(--pick); box-shadow: inset 0 0 0 1px var(--pick); }
+.card header { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.tag { font-family: var(--mono); font-size: 13px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 6px; padding: 1px 9px; }
+.badge { font-size: 11.5px; font-weight: 600; color: var(--pick); background: var(--pick-soft); border-radius: 999px; padding: 1px 9px; }
+.card ul { margin: 0; padding-left: 1.2em; font-size: 13.5px; color: var(--muted); display: grid; gap: 3px; }
+.card li b { color: var(--fg); font-weight: 600; }
+.bad { color: var(--warn); font-weight: 600; }
+.good { color: var(--pick); font-weight: 600; }
+.figrow { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.figrow figure { margin: 0; display: grid; gap: 4px; justify-items: start; max-width: 420px; }
+.figrow figcaption { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.figrow figcaption b { color: var(--fg); font-weight: 600; }
+.fig { background: #ffffff; border: 1px solid var(--line); border-radius: 6px; padding: 10px; overflow-x: auto; max-width: 100%; }
+.fig svg { display: block; max-width: none; }
+.sum { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; display: grid; gap: 8px; max-width: 96ch; }
+.sum ol, .sum ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; font-size: 14px; }
+code, kbd { font-family: var(--mono); font-size: 12.5px; }
+</style>
+
+<main>
+  <div>
+    <h1>M99 · 마지막 블록이 빈 블록일 때 다이어그램의 맨 끝에 놓기 (BUG-24)</h1>
+    <p class="lede">메인테이너의 재현 영상(<code>금지커서조건.mp4</code>)의 장면입니다. 헤더 없는 다이어그램의 본문이 <code>123</code>, <code>∅</code>일 때 툴바의 처리 아이콘을 끌어 다이어그램 아래로 가져가면, ∅ 위와 그 바로 아래는 <b>∅에 테두리(바꾸기)</b>가 그려지고, 더 내려 흰 카드의 아래 여백에 가면 <b>금지 커서(⊘)</b>가 나옵니다. 어디서도 "본문의 맨 끝(∅ 뒤)"의 가로줄이 보이지 않습니다.</p>
+    <p class="lede">원인은 둘입니다. <b>Q1</b> 다이어그램 바로 아래 12px(DE1)는 "본문의 맨 끝"인데, 마지막 블록이 ∅이면 그 ∅를 바꿉니다. DE1은 ∅ 자리에 놓는 것을 "본문이 비면"으로만 적었고, TG4는 "빈 블록은 교체"를 그 ∅를 골랐거나 그 위에 놓은 때로 한정해 코드와 어긋납니다. <b>Q2</b> 그 띠가 12px뿐이라 카드의 아래 여백(24px)의 나머지는 띠 밖이고 금지입니다. 마지막 블록이 ∅가 아니면 그 블록의 아래 8px가 "뒤"라 막힌 느낌이 없지만, ∅이면 맨 끝에 놓을 자리가 아예 없습니다.</p>
+    <p class="lede">그림은 실제 치수(1:1)입니다. 회색이 캔버스, 흰 사각형이 카드(여백 24px, 다이어그램 사이 44px), 연한 주황 칠이 "본문의 맨 끝" 히트 영역, 주황 줄 · 테두리가 놓일 자리(DI1), 흰 화살표가 마우스 포인터입니다. ★ 표시가 Claude의 추천입니다.</p>
+  </div>
+
+  <section>
+    <span class="part">장면</span>
+    <h2>다섯 장면</h2>
+    <div class="sum"><ul>
+      <li><b>①</b> 본문 <code>123</code>, <code>∅</code>. 다이어그램 바로 아래(12px 띠 안)에 놓음 — <b>∅ 뒤(맨 끝)</b>에 넣고 싶음.</li>
+      <li><b>②</b> 같은 다이어그램, 그보다 아래인 카드의 아래 여백(띠 밖)에 놓음 — 역시 맨 끝에 넣고 싶음.</li>
+      <li><b>③</b> 본문이 <code>∅</code> 하나뿐(새 다이어그램). 바로 아래에 놓음 — ∅ 자리에(바꾸기). 지금도 됨, DE1 그대로.</li>
+      <li><b>④</b> 본문 <code>123</code>, <code>∅</code>. ∅ 위에 놓음 — ∅를 바꿈. 지금도 됨, 그대로.</li>
+      <li><b>⑤</b> 다이어그램 둘. 위 다이어그램과 아래 다이어그램 사이(44px)의 위쪽에 놓음 — 위 다이어그램의 맨 끝.</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <span class="part">Q1</span>
+    <h2>Q1. 다이어그램 아래에 놓을 때 마지막 블록이 ∅이면</h2>
+    <p class="q">장면 ① ③ ④. 그림 아래의 <span class="good">✓</span>는 바란 자리에 놓임, <span class="bad">✗</span>는 아님입니다.</p>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>∅ 뒤에 넣고 ∅는 남김 (본문이 ∅ 하나뿐이면 바꿈)</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="figrow" data-q="1" data-opt="after"></div>
+        <ul><li>다이어그램 아래는 늘 "∅ 뒤"이고 가로줄이 다이어그램의 아랫선에 그려집니다. ∅를 바꾸려면 ∅ 위에 놓습니다(④). 두 자리가 모양(줄 · 테두리)과 위치로 갈립니다.</li>
+          <li>TG4("빈 블록은 교체"는 그 ∅를 골랐거나 그 위에 놓은 때만)와 DE1의 글("본문이 비면 빈 블록 자리")에 코드가 맞춰집니다.</li>
+          <li>원칙 4(입구가 달라도 같은 명령): 이 자리는 아무것도 고르지 않고 키 · 툴바 아이콘 클릭으로 삽입 · 붙여넣기할 때의 "맨 끝"(PS1)과 같은 자리라, 그때도 제어 블록 · 붙여넣기가 ∅를 바꾸지 않고 그 뒤에 들어갑니다(처리 블록은 지금도 KP2로 뒤에 들어감).</li></ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>드롭만 ∅ 뒤, 선택 없는 삽입 · 붙여넣기는 지금처럼 ∅를 바꿈</h3></header>
+        <ul><li>그림은 1번과 같습니다. 아무것도 고르지 않고 제어 블록을 삽입 · 붙여넣기하면 지금처럼 마지막 ∅를 바꿉니다.</li>
+          <li><span class="bad">같은 "맨 끝"이 입구에 따라 결과가 달라집니다(원칙 4에 어긋남).</span></li></ul>
+      </article>
+      <article class="card"><header><span class="tag">3번</span><h3>지금 그대로 (∅를 바꿈)</h3></header>
+        <div class="figrow" data-q="1" data-opt="now"></div>
+        <ul><li>새 블록은 결국 맨 끝에 오고(∅가 없어지므로) ∅는 사라집니다. 바꾸지 않고 ∅ 뒤에 두려면 ∅를 고르고 <kbd>o</kbd>.</li>
+          <li><span class="bad">끌어서는 ∅ 뒤에 놓을 수 없고, 다이어그램 아래에 가도 "맨 끝"의 줄이 보이지 않습니다(영상의 모습).</span></li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Q2</span>
+    <h2>Q2. "본문의 맨 끝" 히트 영역의 높이</h2>
+    <p class="q">장면 ② ⑤. 그림은 Q1을 1번으로 했을 때입니다. 히트 영역의 폭은 지금처럼 다이어그램 본문의 폭입니다.</p>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>카드의 아래 여백 전체, 다이어그램 사이는 간격의 위 반</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="figrow" data-q="2" data-opt="half"></div>
+        <ul><li>마지막 다이어그램 아래는 카드 끝까지(24px), 다이어그램 사이는 간격 44px의 위 반(22px)이 위 다이어그램의 맨 끝입니다.</li>
+          <li>카드 안 본문 폭에서 다이어그램 아래로 내리면 금지 커서가 나오지 않습니다. 간격의 아래 반은 지금처럼 아무 곳도 아니라, 아래 다이어그램 바로 위에서 위 다이어그램에 들어가는 일이 없습니다.</li></ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>다음 다이어그램까지 간격 전체</h3></header>
+        <div class="figrow" data-q="2" data-opt="full"></div>
+        <ul><li>마지막 다이어그램 아래는 카드 끝까지, 다이어그램 사이는 44px 전체가 위 다이어그램의 맨 끝입니다.</li>
+          <li><span class="bad">아래 다이어그램의 헤더 바로 위에 놓아도 위 다이어그램의 끝에 들어가 헷갈릴 수 있습니다.</span></li></ul>
+      </article>
+      <article class="card"><header><span class="tag">3번</span><h3>지금 그대로 (12px)</h3></header>
+        <div class="figrow" data-q="2" data-opt="now"></div>
+        <ul><li>DE1의 12px 그대로입니다. Q1만 고치면 그 12px에서는 ∅ 뒤에 놓을 수 있습니다.</li>
+          <li><span class="bad">카드의 아래 여백 나머지 12px에서는 금지 커서가 나옵니다(영상의 모습).</span></li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>답하실 것</h2>
+    <div class="sum"><ol>
+      <li>Q1: 1번 ~ 3번 가운데 하나.</li>
+      <li>Q2: 1번 ~ 3번 가운데 하나.</li>
+    </ol></div>
+  </section>
+</main>
+
+<script>
+(() => {
+const C = { line: '#5b77ad', text: '#151a22', muted: '#5a6476', proc: '#edf0f5', sel: '#d0500b', canvas: '#e4e8ef', paper: '#ffffff', zone: 'rgba(208,80,11,.13)' };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const rect = (x, y, w, h, fill) => '<rect x="' + (x + .5) + '" y="' + (y + .5) + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + C.line + '"/>';
+const text = (x, y, s, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" fill="' + (o.fill || C.text) + '" font-size="' + (o.size || 13) + '"' + (o.bold ? ' font-weight="600"' : '') + (o.anchor ? ' text-anchor="' + o.anchor + '"' : '') + ' font-family="' + (o.sans ? 'IBM Plex Sans KR, sans-serif' : 'IBM Plex Mono, IBM Plex Sans KR, monospace') + '">' + esc(s) + '</text>'; };
+const pointer = (x, y) => '<path d="M' + x + ',' + y + ' l0,15 l4,-3.5 l2.8,6 l2.4,-1.1 l-2.8,-5.8 l5,-.3 z" fill="#ffffff" stroke="#151a22" stroke-width="1" stroke-linejoin="round"/>';
+const forbid = (x, y) => '<g transform="translate(' + (x + 14) + ',' + (y + 16) + ')"><circle r="6.5" fill="#ffffff" stroke="#c0262d" stroke-width="2"/><line x1="-4.5" y1="4.5" x2="4.5" y2="-4.5" stroke="#c0262d" stroke-width="2"/></g>';
+// DI1의 드롭 줄: 4px 주황 + 위아래 흰 테두리 2px + 블록 밖 7px 화살촉.
+const dropLine = (x, y, w) => {
+  const x1 = x - 7, x2 = x + w + 7;
+  return '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="#ffffff" stroke-width="8"/>' +
+    '<line x1="' + (x1 + 6) + '" y1="' + y + '" x2="' + (x2 - 6) + '" y2="' + y + '" stroke="' + C.sel + '" stroke-width="4"/>' +
+    '<path d="M' + x1 + ',' + (y - 6) + ' l8,6 l-8,6 z M' + x2 + ',' + (y - 6) + ' l-8,6 l8,6 z" fill="' + C.sel + '" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>';
+};
+// DI1의 블록 위 테두리: 블록 안쪽 4px에 가운데를 둔 4px 주황 + 흰 테두리.
+const outline = (x, y, w, h) => '<rect x="' + (x + 4.5) + '" y="' + (y + 4.5) + '" width="' + (w - 8) + '" height="' + (h - 8) + '" fill="none" stroke="#ffffff" stroke-width="8"/><rect x="' + (x + 4.5) + '" y="' + (y + 4.5) + '" width="' + (w - 8) + '" height="' + (h - 8) + '" fill="none" stroke="' + C.sel + '" stroke-width="4"/>';
+const W = 300, ROW = 32, PAD = 24, GAP = 44, BAND = 12, X = 30;
+const proc = (x, y, w, t) => rect(x, y, w, ROW, C.proc) + text(x + 8, y + 21, t, { size: 12.5 });
+const empty = (x, y, w, h) => rect(x, y, w, h, C.proc) + text(x + w / 2, y + h / 2 + 5, '∅', { anchor: 'middle', fill: C.muted });
+const tag = (x, y, s) => '<rect x="' + x + '" y="' + (y - 13) + '" width="' + (s.length * 11 + 14) + '" height="19" rx="4" fill="#151a22"/>' + text(x + 7, y + 1, s, { fill: '#fff', size: 11.5, sans: true });
+const dim = (x, y1, y2, s) => '<line x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + y2 + '" stroke="#8a93a3"/><line x1="' + (x - 3) + '" y1="' + y1 + '" x2="' + (x + 3) + '" y2="' + y1 + '" stroke="#8a93a3"/><line x1="' + (x - 3) + '" y1="' + y2 + '" x2="' + (x + 3) + '" y2="' + y2 + '" stroke="#8a93a3"/>' + text(x + 6, (y1 + y2) / 2 + 4, s, { size: 10.5, fill: '#5a6476', sans: true });
+
+// 다이어그램 하나(① ② ④): 123, ∅. ③: ∅ 하나. ⑤: 둘(123, ∅ / abc).
+const top = 14;
+function one(onlyEmpty) {
+  const y0 = top + PAD;
+  let s = '';
+  let bottom;
+  if (onlyEmpty) { s += empty(X, y0, W, ROW); bottom = y0 + ROW; }
+  else { s += proc(X, y0, W, '123') + empty(X, y0 + ROW, W, ROW); bottom = y0 + 2 * ROW; }
+  return { s, bottom, paperBottom: bottom + PAD, emptyY: bottom - ROW, next: null };
+}
+function two() {
+  const d = one(false);
+  const y2 = d.bottom + GAP;
+  d.s += proc(X, y2, W, 'abc');
+  d.next = y2; d.paperBottom = y2 + ROW + PAD;
+  return d;
+}
+function frame(d, inner) {
+  const h = d.paperBottom + 30;
+  const bg = '<rect x="0" y="0" width="' + (W + X * 2 + 32) + '" height="' + h + '" fill="' + C.canvas + '"/>' +
+    '<rect x="' + (X - PAD) + '" y="' + top + '" width="' + (W + PAD * 2) + '" height="' + (d.paperBottom - top) + '" fill="' + C.paper + '" rx="3"/>';
+  return '<svg width="' + (W + X * 2 + 32) + '" height="' + h + '" viewBox="0 0 ' + (W + X * 2 + 32) + ' ' + h + '">' + bg + d.s + inner + '</svg>';
+}
+const zoneRect = (y, h) => '<rect x="' + X + '" y="' + y + '" width="' + W + '" height="' + h + '" fill="' + C.zone + '"/>';
+
+const caps = { 1: '① 다이어그램 바로 아래(띠 안)', 2: '② 카드의 아래 여백(띠 밖)', 3: '③ 본문이 ∅ 하나뿐, 바로 아래', 4: '④ ∅ 위', 5: '⑤ 다이어그램 사이 간격의 위쪽' };
+
+function sceneQ1(opt, n) {
+  const d = one(n === 3);
+  let s = zoneRect(d.bottom, BAND);
+  const px = X + 120;
+  if (n === 4) {
+    s += outline(X, d.emptyY, W, ROW) + pointer(px, d.emptyY + 12);
+    return [frame(d, s), 'good', '<b>∅를 바꿈</b>(지금과 같음)'];
+  }
+  const py = d.bottom + 5;
+  if (n === 3) {
+    s += outline(X, d.emptyY, W, ROW) + pointer(px, py);
+    return [frame(d, s), 'good', '본문이 비어 <b>∅ 자리에</b>(DE1, 지금과 같음)'];
+  }
+  if (opt === 'after') {
+    s += dropLine(X + 1, d.bottom + 1, W) + pointer(px, py) + dim(X + W + 16, d.bottom, d.bottom + BAND, '12');
+    return [frame(d, s), 'good', '<b>∅ 뒤</b>(본문의 맨 끝), ∅는 남음. 줄이 다이어그램의 아랫선'];
+  }
+  s += outline(X, d.emptyY, W, ROW) + pointer(px, py) + dim(X + W + 16, d.bottom, d.bottom + BAND, '12');
+  return [frame(d, s), 'bad', '<b>∅를 바꿈</b>. ∅ 뒤에 놓을 곳 없음, 맨 끝의 줄이 안 보임'];
+}
+
+function sceneQ2(opt, n) {
+  const d = n === 5 ? two() : one(false);
+  const px = X + 120;
+  const below = n === 5 ? GAP : PAD;
+  const hgt = opt === 'now' ? BAND : opt === 'half' ? (n === 5 ? GAP / 2 : PAD) : below;
+  let s = zoneRect(d.bottom, hgt) + dim(X + W + 16, d.bottom, d.bottom + hgt, String(hgt));
+  const py = d.bottom + (n === 5 ? 17 : 17);
+  if (hgt >= 17 + 1) {
+    s += dropLine(X + 1, d.bottom + 1, W) + pointer(px, py);
+    const say = n === 5 ? '간격의 위쪽 → <b>위 다이어그램의 맨 끝</b>' : '카드의 아래 여백 → <b>맨 끝</b>(∅ 뒤)';
+    if (opt === 'full' && n === 5) {
+      s += pointer(px + 70, d.next - 6) + tag(X + 6, d.next - 8, '여기도 위 끝');
+      return [frame(d, s), 'good', say + '. abc 바로 위(<span class="bad">아래 다이어그램 쪽</span>)도 위 다이어그램의 끝'];
+    }
+    return [frame(d, s), 'good', say];
+  }
+  s += pointer(px, py) + forbid(px, py);
+  return [frame(d, s), 'bad', '띠 밖 → <b>금지 커서</b>, 놓을 수 없음'];
+}
+
+const mark = k => k === 'good' ? '<span class="good">✓</span> ' : '<span class="bad">✗</span> ';
+document.querySelectorAll('[data-opt]').forEach(el => {
+  const opt = el.dataset.opt, q = el.dataset.q;
+  const ns = q === '1' ? [1, 3, 4] : [2, 5];
+  el.innerHTML = ns.map(n => {
+    const [svg, k, say] = q === '1' ? sceneQ1(opt, n) : sceneQ2(opt, n);
+    return '<figure><div class="fig">' + svg + '</div><figcaption><b>' + caps[n] + '</b><br>' + mark(k) + say + '</figcaption></figure>';
+  }).join('');
+});
+})();
+</script>
