@@ -148,3 +148,4 @@ updated: 2026-12-02
 - [[2026-12-02-02-control-room-and-meeting-rooms|2026-12-02 상황실: 상황실과 회의실, journal을 사이트에서 빼기, 세션 이름 (마무리)]]
 - [[2026-12-02-03-bureau-chronicles-folders|2026-12-02 상황실: bureau · chronicles를 맨 위로, 폴더 번호 규칙 (마무리)]]
 - [[2026-12-02-04-readme-folder-layout|2026-12-02 회의실: README 폴더 구성을 bureau · chronicles 배치에 맞춤]]
+- [[2026-12-03-01-rename-journal-to-diary|2026-12-03 회의실: journal/ → diary/ 이름 바꾸기]]
