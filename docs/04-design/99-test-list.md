@@ -3149,3 +3149,4 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | [[defects#BUG-06\|BUG-06]] | 없음 |
 | [[defects#BUG-19\|BUG-19]] | 없음 |
 | [[defects#BUG-20\|BUG-20]] | 없음 |
+| [[defects#BUG-24\|BUG-24]] | 없음 |
