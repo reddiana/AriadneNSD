@@ -104,7 +104,7 @@ footer { max-width: 1240px; margin: 12px auto 0; padding: 14px 0 20px; font-size
     <span class="part">Q2</span>
     <h2>Q2. 접힌 줄에 놓기</h2>
     <p class="q">장면: 본문 <code>[A, While(조건 n &gt; 0, 본문 접힘 "⋯ 블록 2개"), Z]</code>.</p>
-    <p class="q"><b>지금.</b> 접힌 줄 위는 금지 커서입니다. 키보드는 접힌 줄을 선택하고 삽입 · 붙여넣기를 하면 접힌 본문의 맨 앞 · 맨 끝에 들어가고, 접힌 채라 보이지 않습니다. 코드로 확인한 모습(삽입 명령 <code>commands/insert-wrap-commands.ts</code>의 <code>runInsert</code>, 자리 계산 <code>model/tree-place.ts</code>의 <code>spotOf</code>와 <code>placeBeside</code>, 뒤처리 <code>session/after.ts</code>의 <code>created</code>): 접힌 줄을 선택하면 그 본문의 블록 전체를 선택한 것과 같아서(<code>rules/table-containers.test.ts</code>) 뒤에 삽입은 본문의 마지막 블록 뒤, 앞에 삽입은 첫 블록 앞입니다. <code>created</code>는 보기 상태(<code>view.folded</code>)를 넘기지 않으므로 <b>접힘은 풀리지 않고</b>, 새 블록이 선택되며 그 블록의 인라인 에디터를 열라는 요청이 갑니다. 숨은 블록의 선택은 "접힌 줄이 가림"으로 유효하게 둡니다(<code>state/selection.ts</code>). 접힌 곳에 삽입하는 것만 겨냥한 테스트는 찾지 못했고, 인라인 에디터가 숨은 블록에 실제로 보이는지는 실행해 보지 못했습니다.</p>
+    <p class="q"><b>지금.</b> 접힌 줄 위는 금지 커서입니다. 키보드는 접힌 줄을 선택하고 삽입 · 붙여넣기를 하면 접힌 본문의 맨 앞 · 맨 끝에 들어갑니다(접힌 줄 선택은 그 본문의 블록 전체를 선택한 것과 같으므로). <b>접힘은 풀리지 않아</b> 새 블록은 보이지 않고, 보이지 않는 그 블록이 선택되며 인라인 에디터를 열라는 요청이 갑니다(코드로 확인함. 숨은 블록의 인라인 에디터가 화면에서 어떻게 되는지는 앱에서 보지 못했습니다).</p>
     <div class="figrow" data-fig="q2now"></div>
     <div class="cards">
       <article class="card pick"><header><span class="tag">1번</span><h3>위 반은 맨 앞, 아래 반은 맨 끝에 놓고, 펴서 보여 줌</h3><span class="badge">★ Claude의 추천</span></header>
@@ -133,6 +133,7 @@ footer { max-width: 1240px; margin: 12px auto 0; padding: 14px 0 20px; font-size
   <section>
     <span class="part">Q3</span>
     <h2>Q3. 다른 블록과 함께 있는 빈 블록(∅)의 곁</h2>
+    <p class="q"><span class="bad">★ 이 물음은 고치는 중입니다. 아직 답하지 마세요.</span> 이 초안을 쓴 뒤 BUG-24(DE3) · BUG-25(DE4)가 들어와, 남은 구멍을 다시 세어 선택지를 고쳐 올립니다.</p>
     <p class="q">장면: While(조건 <code>i &lt; n</code>)의 본문 <code>[A, ∅]</code>. 둘째 그림용: If(참: <code>[∅]</code>, 거짓: <code>[B]</code>).</p>
     <p class="q"><b>지금.</b> ∅는 전체가 "바꾸기"(주황)입니다. <code>[A, ∅]</code>에서 ∅ 뒤에 놓을 자리가 없고, A를 끌어 ∅ 뒤로 옮길 수도 없습니다(키보드는 됨). 다이어그램의 끝은 BUG-24(M99)에서 "∅ 뒤에 넣고 ∅는 남김, 본문이 ∅ 하나뿐이면 바꿈"으로 정했습니다.</p>
     <div class="figrow" data-fig="q3now"></div>
