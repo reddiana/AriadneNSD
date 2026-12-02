@@ -47,6 +47,12 @@ export const foldOutsideGap = 3;
  */
 export const foldInsideEndGap = 6;
 
+/**
+ * How much higher the line of a drop after an inner one of the ends meeting at one bottom is
+ * drawn than the next outer one (px, M98): the same as the inside end of a fold region.
+ */
+export const endLineStep = foldInsideEndGap;
+
 const foldEdge = geometry['size.fold-edge'];
 
 /** What is dragged: blocks of the diagram (a range), or a new block from a toolbar icon. */
@@ -103,6 +109,8 @@ export type Pointed = {
    * container (a fold region, an opened call block: T1), on the edge of a diagram's body.
    */
   readonly line: 'edge' | 'outside' | 'body';
+  /** How far above the edge an `edge` line is drawn, for the ends meeting at one bottom (M98). */
+  readonly lift?: number;
 };
 
 /**
@@ -162,6 +170,10 @@ export function zoneAt(layout: LayoutResult, index: DocIndex, point: Point): Poi
   const box = layout.boxes.get(id);
   if (place === undefined || box === undefined) {
     return null;
+  }
+  const atEnds = endStackOf(layout, index, id, box, point);
+  if (atEnds !== null) {
+    return atEnds;
   }
   const element = selectBlock(index, id);
   const near: Side = point.y < box.y + box.height / 2 ? 'before' : 'after';
@@ -374,7 +386,7 @@ function markOf(layout: LayoutResult, index: DocIndex, pointed: Pointed, spot: P
       // drawn inside its border (M86 N2).
       const frame = side === 'after' ? frameEndingAt(layout, index, to) : null;
       return frame === null
-        ? { kind: 'line', x: box.x, y: edge, width: box.width }
+        ? { kind: 'line', x: box.x, y: edge - (pointed.lift ?? 0), width: box.width }
         : insideEndLine(frame);
     }
   }
@@ -433,6 +445,67 @@ function diagramAbove(layout: LayoutResult, point: Point): DiagramLayout | null 
     }
   }
   return null;
+}
+
+/**
+ * Whether a point means one of the ends that meet at a block's bottom (UX DE2, M98): the block
+ * itself (unless it is empty, which takes what is dropped on it) and each control block around it
+ * whose bottom is the same line (If, Case, While, For: no band under their insides), innermost
+ * first. The blocks of a diagram body are left out: after them is the next block's top band or
+ * the band under the diagram (UX DE1). Each end takes a
+ * `betweenBand` from the bottom up, the outermost lowest, and its line is drawn `endLineStep`
+ * higher than the next outer one. Only as many as fit above the block's top band take part, the
+ * innermost first. `null` where no control block ends there, or the point is above them.
+ */
+function endStackOf(
+  layout: LayoutResult,
+  index: DocIndex,
+  block: Id,
+  box: Box,
+  point: Point,
+): Pointed | null {
+  const bottom = box.y + box.height;
+  const place = index.blocks.get(block);
+  const ends: Id[] = place !== undefined && !isEmptyBlock(place.block) ? [block] : [];
+  const own = ends.length;
+  for (let current = block; ;) {
+    const owner = index.blocks.get(current)?.owner;
+    const holder = owner === undefined ? null : (index.seqs.get(owner)?.holder ?? null);
+    const around = holder === null ? undefined : layout.boxes.get(holder);
+    if (
+      holder === null ||
+      around === undefined ||
+      Math.abs(around.y + around.height - bottom) > 0.5 ||
+      isTopLevel(index, holder)
+    ) {
+      break;
+    }
+    ends.push(holder);
+    current = holder;
+  }
+  if (ends.length === own) {
+    return null;
+  }
+  const room = box.height < smallBlockHeight ? box.height / 2 : box.height - betweenBand;
+  const fit = ends.slice(0, Math.max(1, Math.floor(room / betweenBand)));
+  const level = Math.floor((bottom - point.y) / betweenBand);
+  const end = fit[fit.length - 1 - level];
+  const endBox = end === undefined ? undefined : layout.boxes.get(end);
+  if (end === undefined || endBox === undefined || level < 0) {
+    return null;
+  }
+  return {
+    zone: { kind: 'beside', element: selectBlock(index, end), side: 'after' },
+    box: endBox,
+    line: 'edge',
+    lift: level * endLineStep,
+  };
+}
+
+/** Whether a block sits in a diagram body, held by no control block. */
+function isTopLevel(index: DocIndex, block: Id): boolean {
+  const owner = index.blocks.get(block)?.owner;
+  return owner === undefined || (index.seqs.get(owner)?.holder ?? null) === null;
 }
 
 /** Which part of a block a point is in: the top band, the bottom band, or on the block. */
