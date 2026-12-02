@@ -126,7 +126,8 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 ## 이번과 다음 세션에 할 것
 
-- [ ] push: 2026-12-03 상황실이 매듭 지으며 남긴 push 안 한 커밋(README · timeline · diary · .gitignore, 문서 변경뿐이라 판 번호 없음)을 남은 상황실이 회의실 `drag-video`가 끝난 뒤 한 번에 push → [[2026-12-03-02-control-room-handover]]
+- [ ] push: README · timeline · diary · .gitignore와 BUG-23 · 24 · 25(편집기 코드가 바뀌어 `z`를 올림, push 전 `pnpm test-list:strict` 번역 13개). 회의실 drag-ux-review가 끝난 뒤 한 번에 → [[2026-12-03-02-control-room-handover]] · [[2026-12-03-05-drag-video-and-drop-bugs]]
+- [ ] 마우스판 동영상(드래그 위주, 집고 놓을 때만 천천히): 메인테이너가 그만두심(2026-12-03, 요구가 반영되지 않음). 다시 할 때 무엇이 반영되지 않았는지 먼저 여쭙고, "이번 판이 지킬 것" 목록을 맞춘 뒤 찍기. 브랜치 `claude/drag-video-1e1591`(`41cf52f`)은 그대로 → [[2026-12-03-05-drag-video-and-drop-bugs]]
 - [ ] 메인테이너: 사이트에서 새 UX 설계 문서(그림 112장)와 새 아뜰리에 배치, 앱 0.6.7의 삭제 뒤 선택(BUG-21 · 22)을 확인
 - [ ] 그림 · 캡처에서 나온 결함 후보(헤더 에디터가 종류 글자를 가림, 재귀 알림의 조사, 병렬 처리 맨 오른쪽 분기의 `→`)와 BUG-20 → [[backlog#조작 규칙과 설계의 추상화]]
 - [ ] ★ 조작 규칙과 설계의 추상화(0 ~ 3단계, 진행은 상황실에 위임됨): 모두 merge함(3단계 끝 `3edad30`, 사이트에 있음(0.6.6)) → [[2026-11-29-01-stage1-bundles-1-3]] · [[2026-11-29-03-stage1-bundles-1-4-5|03]] · [[2026-11-29-04-stage1-bundles-1-6-7|04]], [[2026-11-29-05-stage2-impl-2-1-2|05]] · [[2026-11-29-10-stage2-5-review|10]], [[2026-11-29-08-stage3-1-session-text-flow|08]] · [[2026-11-29-09-stage3-2-insert-commands|09]] · [[2026-11-29-13-stage3-3-rest-commands|13]] · [[2026-11-29-14-architecture-doc-refresh|14]] · [[2026-11-29-15-stage3-4-tests-finish|15]]. 남은 것:
