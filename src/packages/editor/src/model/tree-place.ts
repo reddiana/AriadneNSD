@@ -67,12 +67,19 @@ export function placeAtStart(tree: ContainerTree, diagram: Id): Insertion | null
   return { to: first.id, side: isEmpty ? 'after' : 'before', inside: null, besideEmpty: false };
 }
 
-/** The very end of a diagram body, in no fold region (UX PS1). */
+/**
+ * The very end of a diagram body, in no fold region (UX PS1). An empty last block stays, as next
+ * to anything not itself selected (UX TG4); only a body that is just one empty block is filled
+ * (UX DE1, M99 Q1).
+ */
 export function placeAtEnd(tree: ContainerTree, diagram: Id): Insertion | null {
-  const last = tree.nodes.get(diagram)?.seq?.blocks.at(-1);
-  return last === undefined
-    ? null
-    : { to: last.id, side: 'after', inside: null, besideEmpty: false };
+  const blocks = tree.nodes.get(diagram)?.seq?.blocks;
+  const last = blocks?.at(-1);
+  if (blocks === undefined || last === undefined) {
+    return null;
+  }
+  const isEmpty = last.kind === 'process' && last.text === '';
+  return { to: last.id, side: 'after', inside: null, besideEmpty: isEmpty && blocks.length > 1 };
 }
 
 /**
