@@ -135,6 +135,14 @@ add('end-empty', mk({ body: [P('A'), E('e1')] }));
 add('start-empty', mk({ body: [E('e1'), P('A')] }));
 add('mid-empty', mk({ body: [P('A'), E('e1'), P('B')] }));
 // Loops and branches whose ends meet.
+// A control block that holds an empty block together with other blocks.
+add('while-end-empty', mk({ body: [WH('w', [P('A'), E('e1')])] }));
+add('while-end-empty+Z', mk({ body: [WH('w', [P('A'), E('e1')]), P('Z')] }));
+add('while-start-empty', mk({ body: [WH('w', [E('e1'), P('A')])] }));
+add('while-mid-empty', mk({ body: [WH('w', [P('A'), E('e1'), P('B')])] }));
+add('branch-end-empty', mk({ body: [IF('i', [P('A'), E('e1')], [P('B')])] }));
+add('branch-start-empty', mk({ body: [IF('i', [E('e1'), P('A')], [P('B')])] }));
+add('dowhile-end-empty', mk({ body: [loop('doWhile', 'd', [P('A'), E('e1')])] }));
 add('while-if-empty(BUG-23)', mk({ body: [WH('w', [P('A'), IF('i', [P('B')], [E('e1')])])] }));
 add('while-if-empty+Z', mk({ body: [WH('w', [P('A'), IF('i', [P('B')], [E('e1')])]), P('Z')] }));
 add(
