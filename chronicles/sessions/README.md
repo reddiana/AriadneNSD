@@ -150,3 +150,5 @@ updated: 2026-12-02
 - [[2026-12-02-04-readme-folder-layout|2026-12-02 회의실: README 폴더 구성을 bureau · chronicles 배치에 맞춤]]
 - [[2026-12-03-01-rename-journal-to-diary|2026-12-03 회의실: journal/ → diary/ 이름 바꾸기]]
 - [[2026-12-03-02-control-room-handover|2026-12-03 상황실: README 폴더 구성 · timeline 날짜 제목 · diary 이름 (매듭)]]
+- [[2026-12-03-03-bug-23-drop-ends|2026-12-03 회의실: BUG-23 제어 블록 끝 뒤 드롭 (DE2)]]
+- [[2026-12-03-04-bug-24-drop-after-empty|2026-12-03 회의실: BUG-24 · BUG-25 빈 블록 곁 드롭, BUG-23 E2E (DE3 · DE4)]]
