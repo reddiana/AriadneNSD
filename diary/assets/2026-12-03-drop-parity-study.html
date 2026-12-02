@@ -55,7 +55,7 @@ footer { max-width: 1240px; margin: 12px auto 0; padding: 14px 0 20px; font-size
   <div>
     <h1>M101 · 키보드로 되는 자리는 드롭으로도</h1>
     <p class="lede">메인테이너의 기준(2026-12-03): "키보드나 마우스 우클릭으로 블록을 삽입하거나 붙여넣기 또는 이동을 할 수 있다면, 그 곳에 드래그드롭으로도 할 수 있어야 합니다."</p>
-    <p class="lede"><b>방법.</b> 예시 다이어그램 84개마다, 선택할 수 있는 모든 요소에서의 삽입 · 붙여넣기 · 이동(키 · 메뉴 802가지)과 화면을 1px씩 훑은 드롭(구역 1,615개)을 실제로 실행해 결과 문서를 비교했습니다. 키로만 나오는 결과가 구멍입니다. 원본은 <code>diary/assets/2026-12-03-drop-parity-result.md</code>. 우클릭 메뉴의 삽입 · 붙여넣기는 키와 같은 명령이라 따로 구멍이 없습니다.</p>
+    <p class="lede"><b>방법.</b> 예시 다이어그램 91개마다, 선택할 수 있는 모든 요소에서의 삽입 · 붙여넣기 · 이동(키 · 메뉴 802가지)과 화면을 1px씩 훑은 드롭(구역 1,615개)을 실제로 실행해 결과 문서를 비교했습니다. 키로만 나오는 결과가 구멍입니다. 원본은 <code>diary/assets/2026-12-03-drop-parity-result.md</code>. 우클릭 메뉴의 삽입 · 붙여넣기는 키와 같은 명령이라 따로 구멍이 없습니다.</p>
     <p class="lede">그림은 모두 드래그 앤 드롭 장면입니다. 주황 줄이 드롭 위치, 흰 화살표가 마우스 포인터, ⊘는 놓을 수 없는 곳입니다. ★ 표시가 Claude의 추천입니다.</p>
     <div class="legend" style="margin-top:8px"><span><i class="sw" style="background:rgba(79,116,214,.45)"></i>히트 영역: 사이(앞 · 뒤)</span><span><i class="sw" style="background:rgba(208,80,11,.40)"></i>히트 영역: 블록 위(바꾸기 · 감싸기 · 분기 위)</span><span><i class="sw" style="background:#d0500b"></i>드롭 위치의 줄</span></div>
   </div>
@@ -67,9 +67,10 @@ footer { max-width: 1240px; margin: 12px auto 0; padding: 14px 0 20px; font-size
       <tr><th>구멍</th><th>무엇이 안 되나</th><th>처리</th></tr>
       <tr><td>분기의 왼쪽 · 오른쪽에 새 분기(A · B)</td><td>제어 블록 아이콘으로 새 분기를 만들 수 없고, 맨 왼쪽 분기의 왼쪽에는 어떤 것도 놓을 수 없음</td><td>Q1</td></tr>
       <tr><td>접힌 줄에 넣기(C)</td><td>키는 접힌 본문 · 분기에 넣을 수 있는데(숨은 채 들어감) 드롭은 금지</td><td>Q2</td></tr>
-      <tr><td>다른 블록과 함께 있는 빈 블록(∅)의 곁(E · M3)</td><td>∅는 전체가 "바꾸기"라 본문 · 분기 안에서 ∅의 앞 · 뒤에 놓을 수 없음. 다이어그램 끝은 BUG-24(M99)에서 정함</td><td>Q3</td></tr>
+      <tr><td>제어 블록 안에서 다른 블록과 함께 있는 빈 블록(∅)의 곁(F · M3)</td><td>∅ 위는 "바꾸기"라, ∅를 남기고 그 곁에 넣거나 ∅를 넘어 옮기는 드롭이 없음(결과의 차이는 빈 블록 하나). 다이어그램의 끝은 DE3(M99)에서 정함</td><td>Q3</td></tr>
       <tr><td>접기 영역의 끝과 제어 블록의 끝이 겹친 곳(D)</td><td>접기 영역의 아래 가장자리가 안쪽 제어 블록의 "본문 끝"을 가림</td><td>C1 (추천대로, 확인만)</td></tr>
       <tr><td>접기 영역의 가장자리 블록을 끌어 영역 밖으로(M1)</td><td>순서는 그대로 두고 영역에서만 빼는 드롭이 금지 커서</td><td>C2 (규칙대로 고침, 확인만)</td></tr>
+      <tr><td>본문의 맨 앞이 ∅일 때</td><td>맨 끝(DE3)과 달리 첫 ∅를 바꿈(구멍은 아니고 맨 끝과의 차이)</td><td>C3 (DE3과 같게, 확인만)</td></tr>
       <tr><td>이름 띠를 끈 접기 영역(G · M2), 하나뿐인 ∅(E의 나머지)</td><td>보이지 않는 영역의 소속, <code>o</code>가 ∅ 곁에 빈 블록을 더하는 것</td><td>그대로 둠(이미 정한 결정)</td></tr>
     </table></div>
   </section>
@@ -132,26 +133,22 @@ footer { max-width: 1240px; margin: 12px auto 0; padding: 14px 0 20px; font-size
 
   <section>
     <span class="part">Q3</span>
-    <h2>Q3. 다른 블록과 함께 있는 빈 블록(∅)의 곁</h2>
-    <p class="q"><span class="bad">★ 이 물음은 고치는 중입니다. 아직 답하지 마세요.</span> 이 초안을 쓴 뒤 BUG-24(DE3) · BUG-25(DE4)가 들어와, 남은 구멍을 다시 세어 선택지를 고쳐 올립니다.</p>
-    <p class="q">장면: While(조건 <code>i &lt; n</code>)의 본문 <code>[A, ∅]</code>. 둘째 그림용: If(참: <code>[∅]</code>, 거짓: <code>[B]</code>).</p>
-    <p class="q"><b>지금.</b> ∅는 전체가 "바꾸기"(주황)입니다. <code>[A, ∅]</code>에서 ∅ 뒤에 놓을 자리가 없고, A를 끌어 ∅ 뒤로 옮길 수도 없습니다(키보드는 됨). 다이어그램의 끝은 BUG-24(M99)에서 "∅ 뒤에 넣고 ∅는 남김, 본문이 ∅ 하나뿐이면 바꿈"으로 정했습니다.</p>
+    <h2>Q3. 제어 블록 안에서 다른 블록과 함께 있는 빈 블록(∅)의 곁</h2>
+    <p class="q">장면: While(조건 <code>i &lt; n</code>)의 본문 <code>[A, ∅]</code>.</p>
+    <p class="q"><b>지금.</b> ∅ 위는 아래 8px만 "While의 뒤", 나머지 24px는 "∅ 바꾸기"입니다(DE4, 오늘 M100에서 정함: ∅는 한가운데의 글자를 겨누는 게 보통인데, 겹이 여럿이면 ∅를 겨누어도 다른 곳에 들어갔기 때문). 그래서 ∅를 남기고 그 뒤에 넣는 드롭은 없습니다. 키보드는 범위 <code>A..∅</code>를 선택하고 뒤에 삽입하거나 A를 아래로 이동하면 ∅가 남습니다(<code>While[A, ∅, 새 블록]</code>, <code>While[∅, A]</code>). 드롭으로 ∅ 위에 놓으면 <code>While[A, 새 블록]</code>이라, 결과의 차이는 빈 블록 하나가 남느냐뿐입니다. ∅ 하나만 선택한 삽입 · 붙여넣기는 키도 ∅를 바꾸어 드롭과 같습니다(구멍 아님). 다이어그램의 끝은 다이어그램 아래에 히트 영역이 따로 있어 DE3(M99)에서 "∅ 뒤에 넣고 남김"으로 정했습니다.</p>
     <div class="figrow" data-fig="q3now"></div>
     <div class="cards">
-      <article class="card pick"><header><span class="tag">1번</span><h3>다른 블록과 함께 있는 ∅는 보통 블록처럼 앞 · 뒤 8px</h3><span class="badge">★ Claude의 추천</span></header>
-        <div class="figrow" data-fig="q3a"></div>
-        <ul><li>다른 블록과 함께 있는 ∅는 보통 블록처럼 위 8px · 아래 8px가 앞 · 뒤(파랑), 가운데는 바꾸기(주황)입니다. 그 본문 · 분기에 ∅ 하나뿐이면 지금처럼 전체가 바꾸기입니다.</li>
-          <li>M99의 결정을 본문 · 분기 안으로 넓힌 것입니다. 끝이 겹친 곳에서는 ∅도 DE2의 겹에 자기 겹(∅의 뒤)을 가집니다.</li>
-          <li><span class="bad">∅는 높이가 32px라 바꾸기 칸이 16px로 줄어듭니다.</span></li></ul>
+      <article class="card pick"><header><span class="tag">1번</span><h3>그대로 둠 (∅를 남기고 곁에 넣는 것은 키로만)</h3><span class="badge">★ Claude의 추천</span></header>
+        <ul><li>제어 블록 안의 ∅는 놓으면 바꾸는 자리로 둡니다. ∅를 남기고 곁에 넣는 것은 키로만 합니다(범위를 선택하고 삽입, 이동). 조작 규칙의 트레이드오프 표에 한 줄을 적습니다. 그림은 위의 "지금"과 같습니다.</li>
+          <li>결과 비교: 키 <code>While[A, ∅, 새 블록]</code> ↔ 드롭 <code>While[A, 새 블록]</code>.</li>
+          <li><span class="good">좋은 점:</span> 오늘 정한 DE4(∅ 글자를 겨누면 바꾸기) 그대로입니다.</li>
+          <li><span class="bad">나쁜 점: 기준의 구멍이 하나 남습니다(결과의 차이는 빈 블록 하나).</span></li></ul>
       </article>
-      <article class="card"><header><span class="tag">2번</span><h3>본문 · 분기의 끝에 있는 ∅의 아래쪽만 "∅의 뒤"</h3></header>
+      <article class="card"><header><span class="tag">2번</span><h3>∅에 "∅의 뒤" 겹을 하나 더</h3></header>
         <div class="figrow" data-fig="q3b"></div>
-        <ul><li>위쪽은 그대로 바꾸기입니다. 끝의 ∅ 뒤만 드롭으로 됩니다.</li>
-          <li><span class="bad">∅가 가운데에 있을 때(<code>[A, ∅, B]</code>)의 앞 · 뒤는 여전히 키로만 됩니다.</span></li></ul>
-      </article>
-      <article class="card"><header><span class="tag">3번</span><h3>지금 그대로 (∅의 곁은 키로만)</h3></header>
-        <ul><li>위의 "지금" 그림과 같습니다.</li>
-          <li><span class="bad">기준의 구멍이 남습니다.</span></li></ul>
+        <ul><li>다른 블록과 함께 있는 ∅는 아래에서 위로 While 뒤 8px → ∅ 뒤 8px → 나머지 16px 바꾸기입니다. 맨 앞의 ∅(<code>[∅, A]</code>)는 위 8px가 ∅의 앞입니다.</li>
+          <li><span class="good">좋은 점:</span> 기준대로 드롭으로도 됩니다.</li>
+          <li><span class="bad">나쁜 점: 32px ∅의 한가운데(글자 ∅의 자리)가 "바꾸기"와 "∅의 뒤"의 경계가 되어, M100에서 없앤 문제(∅를 겨누었는데 다른 곳에 들어감)가 다시 생깁니다.</span></li></ul>
       </article>
     </div>
   </section>
@@ -175,11 +172,20 @@ footer { max-width: 1240px; margin: 12px auto 0; padding: 14px 0 20px; font-size
   </section>
 
   <section>
+    <span class="part">C3 · 확인만</span>
+    <h2>C3. 본문의 맨 앞이 빈 블록(∅)일 때</h2>
+    <p class="q">장면: 헤더가 있는 다이어그램, 본문 <code>[∅, A]</code>. 처리 아이콘을 헤더 안쪽 아래 8px(본문의 맨 앞)에 놓습니다.</p>
+    <p class="q"><b>지금.</b> 첫 블록이 ∅면 다른 블록이 있어도 ∅를 바꿉니다(<code>[새 블록, A]</code>). 맨 끝은 오늘 DE3으로 "∅를 남기고 그 뒤, ∅ 하나뿐이면 바꿈"이 되어 맨 앞과 맨 끝이 달라졌습니다. 키보드의 헤더를 선택하고 아래에 삽입도 맨 앞과 같은 동작입니다.</p>
+    <p class="q"><b>고친 뒤(추천).</b> 맨 앞도 맨 끝(DE3)과 같게 합니다. ∅를 남기고 그 앞에 넣고(<code>[새 블록, ∅, A]</code>), 본문이 ∅ 하나뿐이면 바꿉니다. 헤더에서 아래에 삽입 · 붙여넣기도 같게 합니다. 다르게 하고 싶으면 말씀해 주세요.</p>
+    <div class="figrow" data-fig="c3"></div>
+  </section>
+
+  <section>
     <span class="part">그대로 두는 것</span>
     <h2>구멍이 아니거나 이미 정한 것</h2>
     <div class="sum"><ul>
       <li>이름 띠를 끈 접기 영역의 소속이 키와 드롭에서 다름: 보이지 않는 영역은 드롭에서 없는 것으로 봅니다(T4, TG2 · FM1에서 정함).</li>
-      <li>하나뿐인 ∅에서 <code>o</code>는 ∅ 곁에 빈 블록을 더하지만 드롭은 ∅를 바꿈: Vim의 <code>o</code>를 따른 트레이드오프(KP2), M99의 "∅ 하나뿐이면 바꿈"과 같습니다.</li>
+      <li>하나뿐인 ∅에서 <code>o</code>는 ∅ 곁에 빈 블록을 더하지만 드롭은 ∅를 바꿈: Vim의 <code>o</code>를 따른 트레이드오프(KP2), DE3의 "∅ 하나뿐이면 바꿈"과 같습니다.</li>
       <li>드롭에만 있는 것: 감싸기, 접기 영역 안의 끝, 다른 제어 블록 안 · 다른 다이어그램으로 옮기기(구멍 아님).</li>
     </ul></div>
   </section>
@@ -197,8 +203,8 @@ footer { max-width: 1240px; margin: 12px auto 0; padding: 14px 0 20px; font-size
     <div class="sum"><ol>
       <li>Q1: 1번 ~ 3번 가운데 하나.</li>
       <li>Q2: 1번 ~ 4번 가운데 하나.</li>
-      <li>Q3: 1번 ~ 3번 가운데 하나.</li>
-      <li>C1 · C2: 추천대로 진행합니다. 다르게 하고 싶으면 말씀해 주세요.</li>
+      <li>Q3: 1번 · 2번 가운데 하나.</li>
+      <li>C1 · C2 · C3: 추천대로 진행합니다. 다르게 하고 싶으면 말씀해 주세요.</li>
     </ol></div>
   </section>
 </main>
@@ -380,32 +386,18 @@ function drawE() {
   return [s, E.bottom + 8];
 }
 const q3now = () => {
-  let [s, h] = drawE();
-  s += zone(STRIP, E.e, W - STRIP, ROW, 'o') + pointer(150, E.e + 20) + tag(168, E.e + 52, '∅ 바꾸기');
-  return svg(W + 20, h + 36, s);
-};
-const q3zones = (zs, k) => {
-  let [s, h] = drawE(), y = E.e;
-  zs.forEach(([hh, kk]) => { s += zone(STRIP, y, W - STRIP, hh, kk); y += hh; });
-  s += ruler(E.bottom, ROW, k, STRIP, W - STRIP, W + 12);
-  return [s, h];
-};
-const q3a = () => {
-  let [s, h] = q3zones([[8, 'b'], [16, 'o'], [8, 'b']], [['∅ 앞', 8], ['바꾸기', 16], ['∅ 뒤', 8]]);
-  s += dropLine(STRIP + 1, E.bottom, W - STRIP) + pointer(150, E.bottom - 7);
-  return svg(W + 100, h + 28, s);
-};
-const q3aAlone = () => {
-  const bt = TOP + IFH;
-  let s = head('분기(i)') + ifHead(0, TOP, W, 'i > 0');
-  const half = W / 2;
-  s += empty(0, bt, half, ROW) + proc(half, bt, half, 'B');
-  s += zone(0, bt, half, ROW, 'o') + pointer(60, bt + 10) + tag(78, bt + 52, '∅ 하나뿐: 바꾸기');
-  return svg(W, bt + ROW + 36, s);
+  const [s0, h] = drawE();
+  let s = s0 + zone(STRIP, E.e, W - STRIP, 24, 'o') + zone(STRIP, E.e + 24, W - STRIP, 8, 'b');
+  s += ruler(E.bottom, ROW, [['∅ 바꾸기', 24], ['While 뒤', 8]], STRIP, W - STRIP, W + 12);
+  s += pointer(150, E.e + 8) + tag(168, E.e + 40, '∅ 바꾸기');
+  return svg(W + 100, h + 36, s);
 };
 const q3b = () => {
-  let [s, h] = q3zones([[24, 'o'], [8, 'b']], [['바꾸기', 24], ['∅ 뒤', 8]]);
-  s += dropLine(STRIP + 1, E.bottom, W - STRIP) + pointer(150, E.bottom - 7);
+  const [s0, h] = drawE();
+  let s = s0 + zone(STRIP, E.e, W - STRIP, 16, 'o') + zone(STRIP, E.e + 16, W - STRIP, 16, 'b');
+  s += '<line x1="' + STRIP + '" y1="' + (E.e + 24.5) + '" x2="' + W + '" y2="' + (E.e + 24.5) + '" stroke="#8a93a3" stroke-dasharray="2 2"/>';
+  s += ruler(E.bottom, ROW, [['∅ 바꾸기', 16], ['∅ 뒤', 8], ['While 뒤', 8]], STRIP, W - STRIP, W + 12);
+  s += dropLine(STRIP + 1, E.bottom - 6, W - STRIP) + pointer(150, E.e + 14);
   return svg(W + 100, h + 28, s);
 };
 
@@ -456,6 +448,28 @@ const c2 = () => {
     fig(svg(W + 20, h3, s3), '고친 뒤: 결과', 'good', 'a0는 영역 밖, 순서는 그대로, f1은 한 블록(a1) 줄어듦');
 };
 
+// ---------------- C3: 본문의 맨 앞이 ∅ ----------------
+const c3 = () => {
+  const y0 = 46;
+  const base = () => text(0, 13, 'Method', { size: 11.5, fill: C.muted, sans: true }) + rect(0, 22, W, 24, C.band) + text(8, 39, '탐색(a)', { bold: true, size: 13 });
+  const mk = rows => {
+    let s = base();
+    rows.forEach((r, i) => {
+      s += r.e ? empty(0, y0 + i * ROW, W, ROW) : proc(0, y0 + i * ROW, W, r.t);
+      if (r.n) s += '<rect x="1.5" y="' + (y0 + i * ROW + 1.5) + '" width="' + (W - 2) + '" height="' + (ROW - 2) + '" fill="none" stroke="' + C.make + '" stroke-width="3"/>';
+    });
+    return s;
+  };
+  const hgt = n => y0 + n * ROW + 12;
+  const before = mk([{ e: 1 }, { t: 'A' }]);
+  const now = before + zone(0, y0, W, ROW, 'o') + pointer(150, y0 + 8) + tag(168, y0 + 40, '∅ 바꾸기');
+  const aft = before + zone(0, y0, W, 8, 'b') + zone(0, y0 + 8, W, 24, 'o') + dropLine(1, y0, W) + pointer(150, y0 + 10);
+  return fig(svg(W + 20, hgt(2) + 24, now), '지금: 놓는 중', 'bad', '맨 앞이 ∅면 다른 블록이 있어도 ∅를 바꿈') +
+    fig(svg(W + 20, hgt(2), mk([{ t: '(새 블록)', n: 1 }, { t: 'A' }])), '지금: 결과', 'bad', '<code>[새 블록, A]</code>: ∅가 사라짐') +
+    fig(svg(W + 20, hgt(2) + 24, aft), '고친 뒤 (★ 추천): 놓는 중', 'good', '줄이 본문의 윗선. 맨 끝(DE3)과 같게 ∅ 앞') +
+    fig(svg(W + 20, hgt(3), mk([{ t: '(새 블록)', n: 1 }, { e: 1 }, { t: 'A' }])), '고친 뒤: 결과', 'good', '<code>[새 블록, ∅, A]</code>. 본문이 ∅ 하나뿐이면 바꿈');
+};
+
 const F = {
   q1now: () => fig(caseNow(), '지금: 라벨 전체가 "그 분기 위"', 'bad', '처리 · 탈출 · 끌어 온 블록은 <b>2의 오른쪽</b>에 새 분기, 제어 블록 아이콘은 B를 감쌈. 왼쪽에는 놓을 수 없음'),
   q1a: () => fig(q1a(), '히트 영역', null, '라벨마다 왼쪽 · 오른쪽 가장자리 16px는 사이(파랑), 가운데는 위(주황)') +
@@ -466,11 +480,11 @@ const F = {
   q2a: () => fig(q2a(), '접힌 줄의 위 반 · 아래 반', 'good', '위 반은 본문의 맨 앞, 아래 반은 맨 끝(둘 다 사이). 줄은 위 반이면 줄 위에') + fig(q2aAfter(), '놓은 뒤: 펴짐', 'good', '맨 앞에 새 블록이 들어가고 본문이 펴져 보임(실행 취소 한 번에 둘 다 되돌아감)'),
   q2b: () => fig(q2b(), '넣고 접힌 채', null, '"⋯ 블록 3개"로 수만 바뀌고 상태 표시줄에 알림'),
   q2c: () => fig(q2c(), '거절', null, '드롭도 키보드도 상태 표시줄 알림만'),
-  q3now: () => fig(q3now(), '지금', 'bad', '∅는 전체가 바꾸기라 ∅ 뒤에 놓을 곳이 없음'),
-  q3a: () => fig(q3a(), '본문에 A와 ∅', 'good', '위 8px 앞, 가운데 16px 바꾸기, 아래 8px 뒤. 줄은 ∅ 아래, ∅는 남음') + fig(q3aAlone(), '∅가 분기에 하나뿐', 'good', '지금처럼 전체가 바꾸기'),
-  q3b: () => fig(q3b(), '끝에 있는 ∅', 'good', '아래 8px만 ∅의 뒤, 나머지는 바꾸기'),
+  q3now: () => fig(q3now(), '지금: While[A, ∅]', 'bad', '∅ 위는 아래 8px만 While의 뒤, 나머지 24px는 바꾸기. ∅를 남기고 그 뒤에 넣는 드롭이 없음'),
+  q3b: () => fig(q3b(), '2번: ∅의 뒤 겹을 더함', 'good', '아래에서 위로 While 뒤 8 → ∅ 뒤 8 → 바꾸기 16. 포인터는 ∅ 뒤 칸, 줄은 ∅의 아랫선에서 6px 위(안쪽 겹)'),
   c1,
   c2,
+  c3,
 };
 document.querySelectorAll('[data-fig]').forEach(el => { el.innerHTML = F[el.dataset.fig](); });
 })();
