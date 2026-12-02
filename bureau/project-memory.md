@@ -113,7 +113,8 @@ updated: 2026-11-29
 | 개인정보 처리방침 `/privacy/` 세 판(이름 · `report@`, 주소 없음, EU 대리인 없음, 통계는 동의 없이 · GPC/DNT면 안 셈), 사이트 글꼴 · Mermaid를 자기 서버에 | 메인테이너 (2026-11-30), [[ux-decisions\|PV1]] → [[2026-11-30-01-datenschutz-page]] | 사이트에 있음([v0.7.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.7.0), `/privacy/de/` 200 확인). 메인테이너: 문서 사이트의 글꼴 · Mermaid를 눈으로 확인 | `e8b16c5` `7955687` |
 | 사이트 탐색기의 폴더 이름: `docs/` → Design, `atelier/` → Atelier(폴더 이름 · 주소는 그대로), diary는 펴내지 않음. 일하는 방식: 본체 · 분신 → 상황실 · 회의실, 상황실에서 시작하는 일은 회의실로, 보관할 때 세션 이름 | 메인테이너 (2026-12-02), M97 → [[2026-12-02-01-site-folder-names]] · [[2026-12-02-02-control-room-and-meeting-rooms]] | 사이트에 있음 | `9aad766` `c725a04` `420542f` `708930e` |
 | 폴더 배치: 늘 여는 문서는 맨 위 `bureau/`, 지나온 기록은 맨 위 `chronicles/`(`sessions` · `fossils` · `assets`), 폴더 번호는 `docs/` · `atelier/`에만 | 메인테이너 (2026-12-02) → [[2026-12-02-03-bureau-chronicles-folders]] | 사이트에 있음(옛 주소 `/atelier/bbs/…` · `/atelier/chronicles/…`는 열리지 않음) | `88b946d` `d3e0479` |
-| BUG-23 제어 블록이 본문 · 분기의 끝일 때 그 뒤 드롭: 아랫선이 겹친 끝마다 8px씩 쌓고 맨 아래가 가장 바깥 (결함) | 메인테이너 (2026-12-03), M98 1번, [[ux-decisions\|DE2]] | 구현 중(브랜치 `claude/interesting-ardinghelli-280391`, 로컬 http://localhost:5174 ) | `e6f9a2e` |
+| BUG-23 제어 블록이 본문 · 분기의 끝일 때 그 뒤 드롭: 아랫선이 겹친 끝마다 8px씩 쌓고 맨 아래가 가장 바깥 (결함) | 메인테이너 (2026-12-03), M98 1번, [[ux-decisions\|DE2]] | 로컬 앱에 있음(main merge `5021980`, E2E는 bug-23-24 회의실이 BUG-24와 함께) | `e6f9a2e` `629ed56` |
+| BUG-24 다이어그램의 마지막 블록이 빈 처리 블록이면 맨 끝으로 드롭이 막힘 (결함) | 메인테이너 신고 (2026-12-03) | 고치는 중(회의실 bug-23-24, 조작 결정부터) | `3cfa1ef` |
 
 ## 긴 작업 대기열
 
@@ -121,7 +122,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 | 세션 | 할 일 | 대상 커밋 | 상태 | 순서 · 조건 |
 | --- | --- | --- | --- | --- |
-| bug-23 | main 받기 → 전체 `pnpm check` · `pnpm e2e`(`SKIP_TIMING=1`) | `e6f9a2e` 이후 | 허락 | 통과하면 merge, 그 뒤 drag-video가 녹화 다시 |
+| bug-23-24 | 전체 `pnpm check` · `pnpm e2e`(`SKIP_TIMING=1`, BUG-23 · BUG-24 함께) | BUG-24 고친 뒤 | 허락 | BUG-23 check는 통과함, E2E 미실행 |
 
 ## 이번과 다음 세션에 할 것
 
