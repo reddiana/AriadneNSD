@@ -1,0 +1,476 @@
+<meta charset="utf-8">
+<title>M101 키보드로 되는 자리는 드롭으로도</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* M98과 같은 틀과 렌더러(블록 색은 시각 디자인 명세의 밝은 기본 테마 값). 접기 영역 · 접힌 칸은 M86에서 가져옴. 외부 리소스 없음 */
+:root {
+  --bg: #eef1f6; --panel: #ffffff; --fg: #1c2230; --muted: #5a6476; --line: #d4dbe6;
+  --accent: #2c55c9; --pick: #1d7a46; --pick-soft: #e3f3e8; --warn: #a8501a; --box: #f5f7fb;
+  --font: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans KR', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --box: #222833; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.65; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 1500px; margin-inline: auto; display: grid; gap: 44px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.lede, .q { color: var(--muted); max-width: 90ch; }
+.lede b, .q b { color: var(--fg); font-weight: 600; }
+section { display: grid; gap: 14px; min-width: 0; }
+.part { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
+.cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card.pick { border-color: var(--pick); box-shadow: inset 0 0 0 1px var(--pick); }
+.card header { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.tag { font-family: var(--mono); font-size: 20px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 8px; min-width: 56px; padding: 3px 14px; text-align: center; line-height: 1.3; }
+.badge { font-size: 11.5px; font-weight: 600; color: var(--pick); background: var(--pick-soft); border-radius: 999px; padding: 1px 9px; }
+.card ul { margin: 0; padding-left: 1.2em; font-size: 13.5px; color: var(--muted); display: grid; gap: 3px; }
+.card li b { color: var(--fg); font-weight: 600; }
+.bad { color: var(--warn); font-weight: 600; }
+.good { color: var(--pick); font-weight: 600; }
+.figrow { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
+.figrow figure { margin: 0; display: grid; gap: 4px; justify-items: start; max-width: 520px; }
+.figrow figcaption { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.figrow figcaption b { color: var(--fg); font-weight: 600; }
+.fig { background: #ffffff; border: 1px solid var(--line); border-radius: 6px; padding: 10px; overflow-x: auto; max-width: 100%; }
+.fig svg { display: block; max-width: none; }
+.sum { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; display: grid; gap: 8px; max-width: 110ch; }
+.sum ol, .sum ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; font-size: 14px; }
+.tablewrap { overflow-x: auto; max-width: 110ch; }
+table { border-collapse: collapse; background: var(--panel); font-size: 13.5px; width: 100%; min-width: 640px; }
+th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+th { background: var(--box); font-weight: 600; }
+code, kbd { font-family: var(--mono); font-size: 12.5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--muted); }
+.sw { display: inline-block; width: 14px; height: 10px; vertical-align: -1px; margin-right: 5px; border-radius: 2px; }
+footer { max-width: 1240px; margin: 12px auto 0; padding: 14px 0 20px; font-size: 13px; line-height: 1.6; opacity: .8; border-top: 1px solid currentColor; }
+</style>
+
+<main>
+  <div>
+    <h1>M101 · 키보드로 되는 자리는 드롭으로도</h1>
+    <p class="lede">메인테이너의 기준(2026-12-03): "키보드나 마우스 우클릭으로 블록을 삽입하거나 붙여넣기 또는 이동을 할 수 있다면, 그 곳에 드래그드롭으로도 할 수 있어야 합니다."</p>
+    <p class="lede"><b>방법.</b> 예시 다이어그램 84개마다, 선택할 수 있는 모든 요소에서의 삽입 · 붙여넣기 · 이동(키 · 메뉴 802가지)과 화면을 1px씩 훑은 드롭(구역 1,615개)을 실제로 실행해 결과 문서를 비교했습니다. 키로만 나오는 결과가 구멍입니다. 원본은 <code>diary/assets/2026-12-03-drop-parity-result.md</code>. 우클릭 메뉴의 삽입 · 붙여넣기는 키와 같은 명령이라 따로 구멍이 없습니다.</p>
+    <p class="lede">그림은 모두 드래그 앤 드롭 장면입니다. 주황 줄이 드롭 위치, 흰 화살표가 마우스 포인터, ⊘는 놓을 수 없는 곳입니다. ★ 표시가 Claude의 추천입니다.</p>
+    <div class="legend" style="margin-top:8px"><span><i class="sw" style="background:rgba(79,116,214,.45)"></i>히트 영역: 사이(앞 · 뒤)</span><span><i class="sw" style="background:rgba(208,80,11,.40)"></i>히트 영역: 블록 위(바꾸기 · 감싸기 · 분기 위)</span><span><i class="sw" style="background:#d0500b"></i>드롭 위치의 줄</span></div>
+  </div>
+
+  <section>
+    <span class="part">요약</span>
+    <h2>구멍과 처리</h2>
+    <div class="tablewrap"><table>
+      <tr><th>구멍</th><th>무엇이 안 되나</th><th>처리</th></tr>
+      <tr><td>분기의 왼쪽 · 오른쪽에 새 분기(A · B)</td><td>제어 블록 아이콘으로 새 분기를 만들 수 없고, 맨 왼쪽 분기의 왼쪽에는 어떤 것도 놓을 수 없음</td><td>Q1</td></tr>
+      <tr><td>접힌 줄에 넣기(C)</td><td>키는 접힌 본문 · 분기에 넣을 수 있는데(숨은 채 들어감) 드롭은 금지</td><td>Q2</td></tr>
+      <tr><td>다른 블록과 함께 있는 빈 블록(∅)의 곁(E · M3)</td><td>∅는 전체가 "바꾸기"라 본문 · 분기 안에서 ∅의 앞 · 뒤에 놓을 수 없음. 다이어그램 끝은 BUG-24(M99)에서 정함</td><td>Q3</td></tr>
+      <tr><td>접기 영역의 끝과 제어 블록의 끝이 겹친 곳(D)</td><td>접기 영역의 아래 가장자리가 안쪽 제어 블록의 "본문 끝"을 가림</td><td>C1 (추천대로, 확인만)</td></tr>
+      <tr><td>접기 영역의 가장자리 블록을 끌어 영역 밖으로(M1)</td><td>순서는 그대로 두고 영역에서만 빼는 드롭이 금지 커서</td><td>C2 (규칙대로 고침, 확인만)</td></tr>
+      <tr><td>이름 띠를 끈 접기 영역(G · M2), 하나뿐인 ∅(E의 나머지)</td><td>보이지 않는 영역의 소속, <code>o</code>가 ∅ 곁에 빈 블록을 더하는 것</td><td>그대로 둠(이미 정한 결정)</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <span class="part">Q1</span>
+    <h2>Q1. 분기의 왼쪽 · 오른쪽에 새 분기</h2>
+    <p class="q">장면: Case(조건 <code>x</code>) 블록, 분기 라벨 <code>1</code> · <code>2</code> · <code>default</code>, 분기마다 처리 블록 하나(<code>A</code> · <code>B</code> · <code>C</code>).</p>
+    <p class="q"><b>지금.</b> 분기 라벨 전체가 "그 분기 위"(주황)입니다. 처리 · 탈출 아이콘과 끌어 온 블록은 그 분기의 <b>오른쪽</b>에 새 분기로 들어가고, 제어 블록 아이콘은 그 분기의 블록을 감쌉니다(BL5). 키보드는 라벨을 선택하고 뒤에 삽입(오른쪽) · 앞에 삽입(왼쪽)이 모두 되고 제어 블록도 새 분기에 넣습니다.</p>
+    <div class="figrow" data-fig="q1now"></div>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>라벨의 왼쪽 · 오른쪽 가장자리는 새 분기, 가운데는 지금대로</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="figrow" data-fig="q1a"></div>
+        <ul><li>분기 라벨의 <b>왼쪽 · 오른쪽 가장자리</b>(파랑, 사이)는 그 쪽에 새 분기, <b>가운데</b>(주황, 위)는 지금대로입니다. 블록의 "위아래 8px는 사이, 가운데는 위"를 분기에서는 좌우로 돌린 것입니다.</li>
+          <li>드롭 위치는 분기 사이의 <b>세로 줄</b>입니다(가로줄과 같은 모양을 세로로, 라벨과 분기 칸의 높이만큼). 어떤 아이콘 · 블록이든 가장자리에 놓으면 새 분기에 들어갑니다(제어 블록도).</li>
+          <li>default의 오른쪽 가장자리는 지금 규칙대로 default의 왼쪽에 놓고 알림. If의 라벨도 같습니다(놓으면 Case로 바뀌고 알림).</li>
+          <li><span class="bad">단점: 라벨이 좁을 때 가장자리(추천: 라벨 폭의 1/4, 8 ~ 16px)를 뺀 가운데가 좁아집니다.</span></li></ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>맨 왼쪽 분기 라벨의 왼쪽 가장자리만 더함</h3></header>
+        <div class="figrow" data-fig="q1b"></div>
+        <ul><li>키로만 되던 "맨 왼쪽 분기의 왼쪽"만 드롭으로 됩니다. 제어 블록 아이콘은 지금처럼 감싸기만 합니다.</li>
+          <li><span class="bad">제어 블록을 새 분기로 넣는 것은 키로만 되어 기준의 구멍이 남습니다.</span></li></ul>
+      </article>
+      <article class="card"><header><span class="tag">3번</span><h3>지금 그대로 (둘 다 키로만)</h3></header>
+        <ul><li>위의 "지금" 그림과 같습니다. 바뀌는 것이 없습니다.</li>
+          <li><span class="bad">제어 블록 아이콘으로 새 분기를 만들 수 없고, 맨 왼쪽 분기의 왼쪽에는 놓을 수 없습니다.</span></li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Q2</span>
+    <h2>Q2. 접힌 줄에 놓기</h2>
+    <p class="q">장면: 본문 <code>[A, While(조건 n &gt; 0, 본문 접힘 "⋯ 블록 2개"), Z]</code>.</p>
+    <p class="q"><b>지금.</b> 접힌 줄 위는 금지 커서입니다. 키보드는 접힌 줄을 선택하고 삽입 · 붙여넣기를 하면 접힌 본문의 맨 앞 · 맨 끝에 들어가고, 접힌 채라 보이지 않습니다. 코드로 확인한 모습(삽입 명령 <code>commands/insert-wrap-commands.ts</code>의 <code>runInsert</code>, 자리 계산 <code>model/tree-place.ts</code>의 <code>spotOf</code>와 <code>placeBeside</code>, 뒤처리 <code>session/after.ts</code>의 <code>created</code>): 접힌 줄을 선택하면 그 본문의 블록 전체를 선택한 것과 같아서(<code>rules/table-containers.test.ts</code>) 뒤에 삽입은 본문의 마지막 블록 뒤, 앞에 삽입은 첫 블록 앞입니다. <code>created</code>는 보기 상태(<code>view.folded</code>)를 넘기지 않으므로 <b>접힘은 풀리지 않고</b>, 새 블록이 선택되며 그 블록의 인라인 에디터를 열라는 요청이 갑니다. 숨은 블록의 선택은 "접힌 줄이 가림"으로 유효하게 둡니다(<code>state/selection.ts</code>). 접힌 곳에 삽입하는 것만 겨냥한 테스트는 찾지 못했고, 인라인 에디터가 숨은 블록에 실제로 보이는지는 실행해 보지 못했습니다.</p>
+    <div class="figrow" data-fig="q2now"></div>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>위 반은 맨 앞, 아래 반은 맨 끝에 놓고, 펴서 보여 줌</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="figrow" data-fig="q2a"></div>
+        <ul><li>접힌 줄의 위 반은 그 본문의 맨 앞, 아래 반은 맨 끝입니다. 놓으면 <b>펴서</b> 놓은 블록을 보여 줍니다(실행 취소 한 번에 넣기와 펴기가 함께 되돌아감).</li>
+          <li>키보드의 삽입 · 붙여넣기도 같게 펴 줍니다. 그러면 새 블록의 인라인 에디터가 늘 보이는 곳에서 열립니다.</li>
+          <li><span class="bad">키보드의 지금 동작(접힌 채)이 바뀝니다. 접힘 상태가 편집으로 풀리는 것이 처음 생기는 일입니다.</span></li></ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>넣되 접힌 채로 둠</h3></header>
+        <div class="figrow" data-fig="q2b"></div>
+        <ul><li>접힌 줄이 "⋯ 블록 3개"로 수만 바뀝니다. 상태 표시줄에 알립니다(문구는 가안). 키보드는 지금과 같습니다.</li>
+          <li><span class="bad">놓은 블록이 보이지 않아 제대로 넣었는지 확인하려면 펴야 합니다. 새 블록의 인라인 에디터가 숨은 곳에서 열리는 것도 그대로입니다.</span></li></ul>
+      </article>
+      <article class="card"><header><span class="tag">3번</span><h3>드롭은 금지 그대로, 키보드도 거절로 바꿈</h3></header>
+        <div class="figrow" data-fig="q2c"></div>
+        <ul><li>접힌 곳에는 넣지 못하고 먼저 펴야 합니다. 키와 드롭이 같아집니다.</li>
+          <li><span class="bad">한 단계가 늘고, 접힌 본문의 끝에 붙이던 키 사용자의 손버릇이 막힙니다.</span></li></ul>
+      </article>
+      <article class="card"><header><span class="tag">4번</span><h3>지금 그대로 (키는 숨은 채 들어가고 드롭은 금지)</h3></header>
+        <ul><li>위의 "지금" 그림과 같습니다.</li>
+          <li><span class="bad">기준의 구멍이 남습니다.</span></li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Q3</span>
+    <h2>Q3. 다른 블록과 함께 있는 빈 블록(∅)의 곁</h2>
+    <p class="q">장면: While(조건 <code>i &lt; n</code>)의 본문 <code>[A, ∅]</code>. 둘째 그림용: If(참: <code>[∅]</code>, 거짓: <code>[B]</code>).</p>
+    <p class="q"><b>지금.</b> ∅는 전체가 "바꾸기"(주황)입니다. <code>[A, ∅]</code>에서 ∅ 뒤에 놓을 자리가 없고, A를 끌어 ∅ 뒤로 옮길 수도 없습니다(키보드는 됨). 다이어그램의 끝은 BUG-24(M99)에서 "∅ 뒤에 넣고 ∅는 남김, 본문이 ∅ 하나뿐이면 바꿈"으로 정했습니다.</p>
+    <div class="figrow" data-fig="q3now"></div>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>다른 블록과 함께 있는 ∅는 보통 블록처럼 앞 · 뒤 8px</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="figrow" data-fig="q3a"></div>
+        <ul><li>다른 블록과 함께 있는 ∅는 보통 블록처럼 위 8px · 아래 8px가 앞 · 뒤(파랑), 가운데는 바꾸기(주황)입니다. 그 본문 · 분기에 ∅ 하나뿐이면 지금처럼 전체가 바꾸기입니다.</li>
+          <li>M99의 결정을 본문 · 분기 안으로 넓힌 것입니다. 끝이 겹친 곳에서는 ∅도 DE2의 겹에 자기 겹(∅의 뒤)을 가집니다.</li>
+          <li><span class="bad">∅는 높이가 32px라 바꾸기 칸이 16px로 줄어듭니다.</span></li></ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>본문 · 분기의 끝에 있는 ∅의 아래쪽만 "∅의 뒤"</h3></header>
+        <div class="figrow" data-fig="q3b"></div>
+        <ul><li>위쪽은 그대로 바꾸기입니다. 끝의 ∅ 뒤만 드롭으로 됩니다.</li>
+          <li><span class="bad">∅가 가운데에 있을 때(<code>[A, ∅, B]</code>)의 앞 · 뒤는 여전히 키로만 됩니다.</span></li></ul>
+      </article>
+      <article class="card"><header><span class="tag">3번</span><h3>지금 그대로 (∅의 곁은 키로만)</h3></header>
+        <ul><li>위의 "지금" 그림과 같습니다.</li>
+          <li><span class="bad">기준의 구멍이 남습니다.</span></li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">C1 · 확인만</span>
+    <h2>C1. 접기 영역의 끝과 제어 블록의 끝이 겹친 곳</h2>
+    <p class="q">장면: 본문 <code>[a0, a1, While(조건 w)[x]]</code>, 접기 영역 <code>f1</code> = a1 ~ While(이름 띠가 보임). 포인터는 x의 아래쪽입니다. 오른쪽 자는 x(32px)를 위에서 아래로 어떻게 나누는지입니다.</p>
+    <p class="q"><b>지금.</b> 맨 아래 8px는 접기 영역의 뒤(영역 밖), 그 위 8px는 영역 안의 끝(= While의 뒤), 그 위는 x의 가운데(제어 블록 아이콘은 x를 감싸기)입니다. 그래서 "x의 뒤(While 본문의 끝)"에 제어 블록을 놓을 자리가 없습니다.</p>
+    <p class="q"><b>고친 뒤(추천).</b> 접기 영역의 끝도 DE2의 겹에 넣어 한 줄로 쌓습니다. 아래에서 위로 8px씩: 영역 밖 → 영역 안의 끝(While의 뒤) → x의 뒤. 규칙은 하나("아랫선에서 만나는 끝마다 8px씩, 아래일수록 바깥")입니다. M98에서 정한 쌓기와 같아서 x의 감싸기 칸이 없어집니다(감싸려면 키로). 다르게 하고 싶으면 말씀해 주세요.</p>
+    <div class="figrow" data-fig="c1"></div>
+  </section>
+
+  <section>
+    <span class="part">C2 · 확인만</span>
+    <h2>C2. 접기 영역의 가장자리 블록을 끌어 영역 밖으로</h2>
+    <p class="q">장면: 본문 <code>[a0, a1, a2]</code>, 접기 영역 <code>f1</code> = a0 ~ a1. a0를 끌어 이름 띠 위로 가져갑니다.</p>
+    <p class="q"><b>지금.</b> 금지 커서입니다(놓일 자리의 기준이 끄는 블록 자신이라 걸러짐). 키보드는 a0에서 위로 이동하면 순서는 그대로, a0만 영역에서 나옵니다. 영역의 끝 블록을 아래 가장자리(영역 밖 8px)에 놓을 때도 같습니다.</p>
+    <p class="q"><b>고친 뒤.</b> 규칙의 표(이름 띠 = 영역의 앞, 안쪽 아래 8px = 영역의 뒤)대로 놓이고 블록이 영역에서 나옵니다(영역이 한 블록 줄어듦). 백로그에 있던 항목입니다. 다르게 하고 싶으면 말씀해 주세요.</p>
+    <div class="figrow" data-fig="c2"></div>
+  </section>
+
+  <section>
+    <span class="part">그대로 두는 것</span>
+    <h2>구멍이 아니거나 이미 정한 것</h2>
+    <div class="sum"><ul>
+      <li>이름 띠를 끈 접기 영역의 소속이 키와 드롭에서 다름: 보이지 않는 영역은 드롭에서 없는 것으로 봅니다(T4, TG2 · FM1에서 정함).</li>
+      <li>하나뿐인 ∅에서 <code>o</code>는 ∅ 곁에 빈 블록을 더하지만 드롭은 ∅를 바꿈: Vim의 <code>o</code>를 따른 트레이드오프(KP2), M99의 "∅ 하나뿐이면 바꿈"과 같습니다.</li>
+      <li>드롭에만 있는 것: 감싸기, 접기 영역 안의 끝, 다른 제어 블록 안 · 다른 다이어그램으로 옮기기(구멍 아님).</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <span class="part">범위 밖 메모(물음 아님)</span>
+    <div class="sum"><ul>
+      <li>분기를 끌어 좌우로 옮기기, 헤더를 끌어 다이어그램 순서 바꾸기는 지금 키로만 됩니다(분기는 백로그 U4). 기준의 "블록"에는 들지 않아 이번에는 보지 않았습니다.</li>
+      <li>이동(위 · 아래)은 우클릭 메뉴에 없고 편집 메뉴와 키에만 있습니다.</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>답하실 것</h2>
+    <div class="sum"><ol>
+      <li>Q1: 1번 ~ 3번 가운데 하나.</li>
+      <li>Q2: 1번 ~ 4번 가운데 하나.</li>
+      <li>Q3: 1번 ~ 3번 가운데 하나.</li>
+      <li>C1 · C2: 추천대로 진행합니다. 다르게 하고 싶으면 말씀해 주세요.</li>
+    </ol></div>
+  </section>
+</main>
+
+<footer data-license-note>이 페이지는 <a href="https://github.com/reddiana/AriadneNSD" style="color:inherit">AriadneNSD</a>의 시안입니다. 글과 그림은 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" style="color:inherit">CC BY 4.0</a>으로 공개합니다. 출처를 "AriadneNSD (https://github.com/reddiana/AriadneNSD)"로 밝히면 옮기거나 고쳐 쓸 수 있습니다. <span lang="en">A design study from the AriadneNSD project. Text and figures are licensed under CC BY 4.0.</span></footer>
+
+<script>
+(() => {
+const C = { line: '#5b77ad', text: '#151a22', muted: '#5a6476', proc: '#edf0f5', loop: '#dce6f6', branch: '#f6ebdc', sel: '#d0500b', fold: '#4f74d6', band: '#e6ecfb', foldName: '#2c55c9', no: '#a8501a', blue: 'rgba(79,116,214,.45)', org: 'rgba(208,80,11,.40)', make: '#1d7a46' };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const rect = (x, y, w, h, fill, stroke) => '<rect x="' + (x + .5) + '" y="' + (y + .5) + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + (stroke || C.line) + '"' + (stroke ? ' stroke-width="2"' : '') + '/>';
+const text = (x, y, s, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" fill="' + (o.fill || C.text) + '" font-size="' + (o.size || 13) + '"' + (o.bold ? ' font-weight="600"' : '') + (o.anchor ? ' text-anchor="' + o.anchor + '"' : '') + ' font-family="' + (o.sans ? 'IBM Plex Sans KR, Malgun Gothic, sans-serif' : 'IBM Plex Mono, IBM Plex Sans KR, Consolas, monospace') + '">' + esc(s) + '</text>'; };
+const pointer = (x, y) => '<path d="M' + x + ',' + y + ' l0,15 l4,-3.5 l2.8,6 l2.4,-1.1 l-2.8,-5.8 l5,-.3 z" fill="#ffffff" stroke="#151a22" stroke-width="1" stroke-linejoin="round"/>';
+const forbid = (x, y) => '<circle cx="' + (x + 18) + '" cy="' + (y + 16) + '" r="7" fill="#ffffff" stroke="' + C.no + '" stroke-width="2"/><line x1="' + (x + 13) + '" y1="' + (y + 21) + '" x2="' + (x + 23) + '" y2="' + (y + 11) + '" stroke="' + C.no + '" stroke-width="2"/>';
+// DI1의 드롭 줄: 4px 주황 + 위아래 흰 테두리 2px + 블록 밖 7px 화살촉.
+const dropLine = (x, y, w) => {
+  const x1 = x - 7, x2 = x + w + 7;
+  return '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="#ffffff" stroke-width="8"/>' +
+    '<line x1="' + (x1 + 6) + '" y1="' + y + '" x2="' + (x2 - 6) + '" y2="' + y + '" stroke="' + C.sel + '" stroke-width="4"/>' +
+    '<path d="M' + x1 + ',' + (y - 6) + ' l8,6 l-8,6 z M' + x2 + ',' + (y - 6) + ' l-8,6 l8,6 z" fill="' + C.sel + '" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>';
+};
+// 같은 줄을 세로로(분기 사이): 위 · 아래 끝에 화살촉.
+const dropVLine = (x, y, h) => {
+  const y1 = y - 7, y2 = y + h + 7;
+  return '<line x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + y2 + '" stroke="#ffffff" stroke-width="8"/>' +
+    '<line x1="' + x + '" y1="' + (y1 + 6) + '" x2="' + x + '" y2="' + (y2 - 6) + '" stroke="' + C.sel + '" stroke-width="4"/>' +
+    '<path d="M' + (x - 6) + ',' + y1 + ' l6,8 l6,-8 z M' + (x - 6) + ',' + y2 + ' l6,-8 l6,8 z" fill="' + C.sel + '" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>';
+};
+const zone = (x, y, w, h, k) => '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="' + (w - 1) + '" height="' + (h - 1) + '" fill="' + (k === 'b' ? C.blue : C.org) + '"/>';
+const tag = (x, y, s) => '<rect x="' + x + '" y="' + (y - 13) + '" width="' + (s.length * 12 + 14) + '" height="19" rx="4" fill="#151a22"/>' + text(x + 7, y + 1, s, { fill: '#fff', size: 11.5, sans: true });
+const statusBar = (x, y, w, msg) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="22" fill="#2a3140"/>' + text(x + 8, y + 15, msg, { fill: '#ffffff', size: 11.5, sans: true });
+
+const W = 340, STRIP = 22, ROW = 32, IFH = 44, TOP = 46, BAND = 18;
+const head = name => text(0, 13, 'Method', { size: 11.5, fill: C.muted, sans: true }) + text(0, 34, name, { bold: true, size: 14.5 });
+const proc = (x, y, w, t, h) => rect(x, y, w, h || ROW, C.proc) + text(x + 8, y + (h || ROW) / 2 + 5, t, { size: 12.5 });
+const empty = (x, y, w, h) => rect(x, y, w, h || ROW, C.proc) + text(x + w / 2, y + (h || ROW) / 2 + 5, '∅', { anchor: 'middle', fill: C.muted });
+const ifHead = (x, y, w, cond) => rect(x, y, w, IFH, C.branch) +
+  '<path d="M' + (x + .5) + ',' + (y + .5) + ' L' + (x + w / 2 + .5) + ',' + (y + IFH + .5) + ' L' + (x + w + .5) + ',' + (y + .5) + '" fill="none" stroke="' + C.line + '"/>' +
+  text(x + w / 2, y + 15, cond, { anchor: 'middle', size: 12 }) + text(x + 4, y + IFH - 4, '참', { size: 10.5, sans: true, fill: C.muted }) + text(x + w - 4, y + IFH - 4, '거짓', { size: 10.5, sans: true, fill: C.muted, anchor: 'end' });
+const whileHead = (x, y, w, h, cond) => rect(x, y, w, h, C.loop) + text(x + 8, y + 19, cond, { size: 12.5 });
+// M86의 접기 영역: 이름 띠 18px + 3px 파란 테두리, 접힌 줄.
+const foldBand = (x, y, w, name) => '<rect x="' + (x + .5) + '" y="' + (y + .5) + '" width="' + w + '" height="' + BAND + '" fill="' + C.band + '" stroke="' + C.line + '"/>' + text(x + 8, y + 13, '▾', { size: 10, fill: C.foldName, sans: true }) + text(x + 20, y + 13.5, name, { size: 11.5, bold: true, fill: C.foldName, sans: true });
+const foldEdge = (x, y, w, h) => '<rect x="' + (x + 1.5) + '" y="' + (y + 1.5) + '" width="' + (w - 2) + '" height="' + (h - 2) + '" fill="none" stroke="' + C.fold + '" stroke-width="3"/>';
+const foldedRow = (x, y, w, n) => rect(x, y, w, ROW, C.band) + text(x + 8, y + 21, '⋯ 블록 ' + n + '개', { size: 12.5, fill: C.foldName });
+const svg = (w, h, s) => '<svg width="' + (w + 14) + '" height="' + h + '" viewBox="-8 0 ' + (w + 14) + ' ' + h + '">' + s + '</svg>';
+const mark = k => k === 'good' ? '<span class="good">✓</span> ' : k === 'bad' ? '<span class="bad">✗</span> ' : '';
+const fig = (svgText, cap, k, note) => '<figure><div class="fig">' + svgText + '</div><figcaption><b>' + cap + '</b><br>' + mark(k) + note + '</figcaption></figure>';
+
+// 자: 블록 하나의 칸 나눔(위에서 아래로)
+const ZC = ['#5a6476', '#d0500b', '#4f74d6', '#1d7a46', '#7a3fb0'];
+function ruler(bottom, rowH, zs, bx, bw, ox) {
+  let s = '', a = bottom - rowH;
+  zs.forEach(([name, h], i) => {
+    if (i > 0) s += '<line x1="' + bx + '" y1="' + (a + .5) + '" x2="' + (bx + bw) + '" y2="' + (a + .5) + '" stroke="#8a93a3" stroke-dasharray="2 2"/>';
+    s += '<rect x="' + (ox) + '" y="' + (a + .5) + '" width="7" height="' + (h - 1) + '" fill="' + ZC[i] + '"/>';
+    const ty = bottom - rowH - 34 + i * 15;
+    s += '<line x1="' + (ox + 8) + '" y1="' + (a + h / 2) + '" x2="' + (ox + 16) + '" y2="' + (ty - 4) + '" stroke="' + ZC[i] + '"/>' + text(ox + 18, ty, name + ' ' + h, { size: 10.5, fill: ZC[i], sans: true });
+    a += h;
+  });
+  return s;
+}
+
+// ---------------- Q1: Case ----------------
+const CW = 360;
+function caseScene(cols, o) {
+  o = o || {};
+  const n = cols.length, cw = CW / n, cellH = o.cellH || ROW;
+  const labelY = TOP + 40, cellY = labelY + 22, bottom = cellY + cellH;
+  const lastX = CW - cw;
+  let s = head('분류(x)');
+  s += rect(0, TOP, CW, 40, C.branch) +
+    '<path d="M.5,' + (TOP + .5) + ' L' + (lastX + .5) + ',' + (labelY + .5) + ' M' + (CW + .5) + ',' + (TOP + .5) + ' L' + (lastX + .5) + ',' + (labelY + .5) + '" fill="none" stroke="' + C.line + '"/>' +
+    text(CW / 2, TOP + 14, 'x', { anchor: 'middle', size: 12 });
+  cols.forEach((c, i) => {
+    const x = i * cw;
+    s += rect(x, labelY, cw, 22, C.branch) + text(x + cw / 2, labelY + 15, c.l, { anchor: 'middle', size: 12, bold: !!c.fresh, fill: c.fresh ? C.make : C.text });
+    if (c.t === 'if') s += ifHead(x, cellY, cw, 'c') + (cellH > IFH ? '' : '');
+    else s += proc(x, cellY, cw, c.t, cellH);
+    if (c.fresh) s += '<rect x="' + (x + 1.5) + '" y="' + (labelY + 1.5) + '" width="' + (cw - 2) + '" height="' + (22 + cellH - 2) + '" fill="none" stroke="' + C.make + '" stroke-width="3"/>';
+  });
+  return { s, cw, labelY, cellY, bottom, h: bottom + 30 };
+}
+const base3 = [{ l: '1', t: 'A' }, { l: '2', t: 'B' }, { l: 'default', t: 'C' }];
+const caseNow = () => {
+  const g = caseScene(base3);
+  let s = g.s + zone(g.cw, g.labelY, g.cw, 22, 'o') + pointer(g.cw * 1.5 - 6, g.labelY + 6) + tag(g.cw * 1.5 + 14, g.labelY + 48, '2의 오른쪽 새 분기 · 감싸기');
+  return svg(CW, g.h + 10, s);
+};
+const caseEdges = (onlyLeft) => {
+  const g = caseScene(base3), e = 16;
+  let s = g.s;
+  [0, 1, 2].forEach(i => {
+    const x = i * g.cw;
+    if (onlyLeft) {
+      if (i === 0) s += zone(x, g.labelY, e, 22, 'b') + zone(x + e, g.labelY, g.cw - e, 22, 'o');
+      else s += zone(x, g.labelY, g.cw, 22, 'o');
+    } else s += zone(x, g.labelY, e, 22, 'b') + zone(x + e, g.labelY, g.cw - 2 * e, 22, 'o') + zone(x + g.cw - e, g.labelY, e, 22, 'b');
+  });
+  return { g, s };
+};
+const q1a = () => {
+  const { g, s } = caseEdges(false);
+  return svg(CW, g.h, s + text(5, g.labelY + 36 + 0, '', {}) + '');
+};
+const q1aDrop = () => {
+  const { g, s } = caseEdges(false);
+  const x = g.cw;
+  return svg(CW, g.h + 14, s + dropVLine(x + .5, g.labelY, 22 + ROW) + pointer(x + 4, g.labelY + 6) + tag(x + 24, g.cellY + ROW + 24, 'If 아이콘'));
+};
+const q1aResult = () => {
+  const g = caseScene([{ l: '1', t: 'A' }, { l: '(새 분기)', t: 'if', fresh: true }, { l: '2', t: 'B' }, { l: 'default', t: 'C' }], { cellH: IFH });
+  return svg(CW, g.h, g.s);
+};
+const q1b = () => {
+  const { g, s } = caseEdges(true);
+  return svg(CW, g.h + 14, s + dropVLine(.5, g.labelY, 22 + ROW) + pointer(3, g.labelY + 6) + tag(22, g.cellY + ROW + 24, '맨 왼쪽에 새 분기'));
+};
+
+// ---------------- Q2: 접힌 줄 ----------------
+const Q = { a: TOP, wh: TOP + ROW, body: TOP + ROW + 28 };
+const w2Bottom = n => Q.body + (n === 'fold' ? ROW : n * ROW);
+function drawQ2(state) {
+  // state: 'fold2' | 'fold3' | {open: [...]}
+  let s = head('반복(n)');
+  s += proc(0, Q.a, W, 'A');
+  const bodyRows = state === 'fold2' ? null : state === 'fold3' ? null : state;
+  const bh = bodyRows ? bodyRows.length * ROW : ROW;
+  s += whileHead(0, Q.wh, W, 28 + bh, 'n > 0');
+  if (bodyRows) bodyRows.forEach((r, i) => {
+    s += proc(STRIP, Q.body + i * ROW, W - STRIP, r.t);
+    if (r.fresh) s += '<rect x="' + (STRIP + 1.5) + '" y="' + (Q.body + i * ROW + 1.5) + '" width="' + (W - STRIP - 2) + '" height="' + (ROW - 2) + '" fill="none" stroke="' + C.make + '" stroke-width="3"/>';
+  });
+  else s += foldedRow(STRIP, Q.body, W - STRIP, state === 'fold2' ? 2 : 3);
+  const bottom = Q.wh + 28 + bh;
+  s += proc(0, bottom, W, 'Z');
+  return [s, bottom + ROW + 8, bottom];
+}
+const q2now = () => {
+  let [s, h] = drawQ2('fold2');
+  s += forbid(W / 2 - 10, Q.body + 4) + pointer(W / 2 - 10, Q.body + 6);
+  return svg(W, h + 28, s);
+};
+const q2Keyboard = () => {
+  let [s, h] = drawQ2('fold3');
+  return svg(W, h + 8, s);
+};
+const q2a = () => {
+  let [s, h] = drawQ2('fold2');
+  const x = STRIP, w = W - STRIP;
+  s += zone(x, Q.body, w, ROW / 2, 'b') + zone(x, Q.body + ROW / 2, w, ROW / 2, 'b');
+  s += '<line x1="' + x + '" y1="' + (Q.body + ROW / 2 + .5) + '" x2="' + (x + w) + '" y2="' + (Q.body + ROW / 2 + .5) + '" stroke="#5a6476" stroke-dasharray="2 2"/>';
+  s += text(x + w + 8, Q.body + 12, '위 반: 맨 앞', { size: 10.5, fill: '#4f74d6', sans: true }) + text(x + w + 8, Q.body + 28, '아래 반: 맨 끝', { size: 10.5, fill: '#4f74d6', sans: true });
+  s += dropLine(x + 1, Q.body + 1, w) + pointer(150, Q.body + 6);
+  return svg(W + 90, h + 28, s);
+};
+const q2aAfter = () => {
+  const [s, h] = drawQ2([{ t: '(새 블록)', fresh: true }, { t: 'p ← p + 1' }, { t: 'q ← q − 1' }]);
+  return svg(W, h, s);
+};
+const q2b = () => {
+  let [s, h] = drawQ2('fold3');
+  s += statusBar(0, h + 2, W, '접힌 곳에 넣었습니다.');
+  return svg(W, h + 30, s);
+};
+const q2c = () => {
+  let [s, h] = drawQ2('fold2');
+  s += forbid(W / 2 - 10, Q.body + 4) + pointer(W / 2 - 10, Q.body + 6);
+  s += statusBar(0, h + 2, W, '접힌 곳에는 넣을 수 없습니다. 펴고 넣으세요.');
+  return svg(W, h + 30, s);
+};
+
+// ---------------- Q3: 빈 블록 ----------------
+const E = { wh: TOP, a: TOP + 28 };
+E.e = E.a + ROW; E.bottom = E.e + ROW;
+function drawE() {
+  let s = head('반복(i < n)');
+  s += whileHead(0, E.wh, W, 28 + ROW * 2, 'i < n');
+  s += proc(STRIP, E.a, W - STRIP, 'A') + empty(STRIP, E.e, W - STRIP, ROW);
+  return [s, E.bottom + 8];
+}
+const q3now = () => {
+  let [s, h] = drawE();
+  s += zone(STRIP, E.e, W - STRIP, ROW, 'o') + pointer(150, E.e + 20) + tag(168, E.e + 52, '∅ 바꾸기');
+  return svg(W + 20, h + 36, s);
+};
+const q3zones = (zs, k) => {
+  let [s, h] = drawE(), y = E.e;
+  zs.forEach(([hh, kk]) => { s += zone(STRIP, y, W - STRIP, hh, kk); y += hh; });
+  s += ruler(E.bottom, ROW, k, STRIP, W - STRIP, W + 12);
+  return [s, h];
+};
+const q3a = () => {
+  let [s, h] = q3zones([[8, 'b'], [16, 'o'], [8, 'b']], [['∅ 앞', 8], ['바꾸기', 16], ['∅ 뒤', 8]]);
+  s += dropLine(STRIP + 1, E.bottom, W - STRIP) + pointer(150, E.bottom - 7);
+  return svg(W + 100, h + 28, s);
+};
+const q3aAlone = () => {
+  const bt = TOP + IFH;
+  let s = head('분기(i)') + ifHead(0, TOP, W, 'i > 0');
+  const half = W / 2;
+  s += empty(0, bt, half, ROW) + proc(half, bt, half, 'B');
+  s += zone(0, bt, half, ROW, 'o') + pointer(60, bt + 10) + tag(78, bt + 52, '∅ 하나뿐: 바꾸기');
+  return svg(W, bt + ROW + 36, s);
+};
+const q3b = () => {
+  let [s, h] = q3zones([[24, 'o'], [8, 'b']], [['바꾸기', 24], ['∅ 뒤', 8]]);
+  s += dropLine(STRIP + 1, E.bottom, W - STRIP) + pointer(150, E.bottom - 7);
+  return svg(W + 100, h + 28, s);
+};
+
+// ---------------- C1 ----------------
+const F1 = { a0: TOP };
+F1.band = F1.a0 + ROW; F1.a1 = F1.band + BAND; F1.wh = F1.a1 + ROW; F1.x = F1.wh + 28; F1.bottom = F1.x + ROW;
+function drawC1() {
+  let s = head('탐색(a)');
+  s += proc(0, F1.a0, W, 'a0');
+  s += foldBand(0, F1.band, W, 'f1');
+  s += proc(0, F1.a1, W, 'a1') + whileHead(0, F1.wh, W, 28 + ROW, 'w') + proc(STRIP, F1.x, W - STRIP, 'x');
+  s += foldEdge(0, F1.band, W, F1.bottom - F1.band);
+  return s;
+}
+const c1 = () => {
+  const mk = (after) => {
+    let s = drawC1();
+    const zs = after ? [['x 앞', 8], ['x 뒤', 8], ['While 뒤', 8], ['영역 밖', 8]] : [['x 앞', 8], ['x 감싸기', 8], ['While 뒤', 8], ['영역 밖', 8]];
+    s += ruler(F1.bottom, ROW, zs, STRIP, W - STRIP, W + 12);
+    if (after) s += dropLine(STRIP + 1, F1.bottom - 12, W - STRIP) + pointer(150, F1.bottom - 22);
+    else s += pointer(150, F1.bottom - 22) + forbid(168, F1.bottom - 26);
+    return svg(W + 100, F1.bottom + 24, s);
+  };
+  return fig(mk(false), '지금', 'bad', '"x의 뒤(While 본문의 끝)"에 놓을 자리가 없음. 영역 밖 8px, 그 위 8px는 While 뒤(영역 안의 끝)') +
+    fig(mk(true), '고친 뒤 (★ 추천)', 'good', '아래에서 위로 영역 밖 → While 뒤(영역 안의 끝) → <b>x 뒤</b>. 줄은 겹마다 6px씩 올려 그림');
+};
+
+// ---------------- C2 ----------------
+const G = { band: TOP };
+G.a0 = G.band + BAND; G.a1 = G.a0 + ROW; G.a2 = G.a1 + ROW; G.bottom = G.a2 + ROW;
+function drawC2(moved) {
+  let s = head('탐색(a)');
+  if (!moved) {
+    s += foldBand(0, G.band, W, 'f1') + proc(0, G.a0, W, 'a0') + proc(0, G.a1, W, 'a1') + foldEdge(0, G.band, BAND + ROW * 2) + proc(0, G.a2, W, 'a2');
+    return [s, G.bottom + 8];
+  }
+  s += proc(0, TOP, W, 'a0') + foldBand(0, TOP + ROW, W, 'f1') + proc(0, TOP + ROW + BAND, W, 'a1') + foldEdge(0, TOP + ROW, BAND + ROW) + proc(0, TOP + ROW + BAND + ROW, W, 'a2');
+  return [s, TOP + ROW * 3 + BAND + 8];
+}
+const c2 = () => {
+  let [s, h] = drawC2(false);
+  const now = s + forbid(140, G.band) + pointer(140, G.band + 2) + tag(190, G.band + 14, 'a0를 끌어 옴');
+  let [s2] = drawC2(false);
+  const after = s2 + dropLine(1, G.band - 2, W) + pointer(140, G.band + 2) + tag(190, G.band + 14, 'a0를 끌어 옴');
+  let [s3, h3] = drawC2(true);
+  return fig(svg(W + 20, h + 24, now), '지금', 'bad', '이름 띠는 금지 커서(기준이 끄는 블록 자신). 키보드는 a0에서 위로 이동하면 a0만 영역에서 나옴') +
+    fig(svg(W + 20, h + 24, after), '고친 뒤: 놓는 중', 'good', '줄이 파란 테두리 <b>바깥</b>(영역의 앞)') +
+    fig(svg(W + 20, h3, s3), '고친 뒤: 결과', 'good', 'a0는 영역 밖, 순서는 그대로, f1은 한 블록(a1) 줄어듦');
+};
+
+const F = {
+  q1now: () => fig(caseNow(), '지금: 라벨 전체가 "그 분기 위"', 'bad', '처리 · 탈출 · 끌어 온 블록은 <b>2의 오른쪽</b>에 새 분기, 제어 블록 아이콘은 B를 감쌈. 왼쪽에는 놓을 수 없음'),
+  q1a: () => fig(q1a(), '히트 영역', null, '라벨마다 왼쪽 · 오른쪽 가장자리 16px는 사이(파랑), 가운데는 위(주황)') +
+    fig(q1aDrop(), '1과 2 사이에 If 아이콘을 놓는 중', 'good', '분기 사이의 <b>세로 줄</b>. 제어 블록도 새 분기에 들어감') +
+    fig(q1aResult(), '결과', 'good', '<code>1</code> · 새 분기(If) · <code>2</code> · <code>default</code>'),
+  q1b: () => fig(q1b(), '맨 왼쪽 분기의 왼쪽만', 'good', '1의 왼쪽 가장자리만 파랑. 나머지 라벨은 지금처럼 전체가 주황'),
+  q2now: () => fig(q2now(), '지금: 드롭', 'bad', '접힌 줄 위는 금지 커서') + fig(q2Keyboard(), '지금: 키보드(삽입 · 붙여넣기)', null, '접힌 줄을 선택하고 삽입하면 접힌 채로 들어가 "⋯ 블록 3개"가 됨(보이지 않음)'),
+  q2a: () => fig(q2a(), '접힌 줄의 위 반 · 아래 반', 'good', '위 반은 본문의 맨 앞, 아래 반은 맨 끝(둘 다 사이). 줄은 위 반이면 줄 위에') + fig(q2aAfter(), '놓은 뒤: 펴짐', 'good', '맨 앞에 새 블록이 들어가고 본문이 펴져 보임(실행 취소 한 번에 둘 다 되돌아감)'),
+  q2b: () => fig(q2b(), '넣고 접힌 채', null, '"⋯ 블록 3개"로 수만 바뀌고 상태 표시줄에 알림'),
+  q2c: () => fig(q2c(), '거절', null, '드롭도 키보드도 상태 표시줄 알림만'),
+  q3now: () => fig(q3now(), '지금', 'bad', '∅는 전체가 바꾸기라 ∅ 뒤에 놓을 곳이 없음'),
+  q3a: () => fig(q3a(), '본문에 A와 ∅', 'good', '위 8px 앞, 가운데 16px 바꾸기, 아래 8px 뒤. 줄은 ∅ 아래, ∅는 남음') + fig(q3aAlone(), '∅가 분기에 하나뿐', 'good', '지금처럼 전체가 바꾸기'),
+  q3b: () => fig(q3b(), '끝에 있는 ∅', 'good', '아래 8px만 ∅의 뒤, 나머지는 바꾸기'),
+  c1,
+  c2,
+};
+document.querySelectorAll('[data-fig]').forEach(el => { el.innerHTML = F[el.dataset.fig](); });
+})();
+</script>
