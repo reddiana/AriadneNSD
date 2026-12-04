@@ -1,5 +1,5 @@
 ---
-title: 상황실: README 폴더 구성 · timeline 날짜 제목 · diary 이름 (매듭)
+title: "상황실: README 폴더 구성 · timeline 날짜 제목 · diary 이름 (매듭)"
 tags:
   - plan
 updated: 2026-12-03

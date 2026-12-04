@@ -1,5 +1,5 @@
 ---
-title: 회의실: BUG-24 빈 블록 뒤 맨 끝에 놓기 · BUG-25 빈 블록 위의 겹 · E2E
+title: "회의실: BUG-24 빈 블록 뒤 맨 끝에 놓기 · BUG-25 빈 블록 위의 겹 · E2E"
 tags:
   - plan
 updated: 2026-12-03
