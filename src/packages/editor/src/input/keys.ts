@@ -80,6 +80,7 @@ export const keyBindings: ReadonlyArray<KeyBinding> = [
   { keys: 'Ctrl+Shift+ArrowRight', command: 'select.nextDiagram' },
   { keys: 'v', command: 'select.visual' },
   { keys: 'V', command: 'select.visual' },
+  { keys: 'Escape', command: 'select.parent', isDisplayOnly: true },
   { keys: 'Escape Escape', command: 'select.clear', isDisplayOnly: true },
   // Edit text.
   { keys: 'i', command: 'edit.textStart' },

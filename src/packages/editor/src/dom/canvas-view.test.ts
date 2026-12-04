@@ -509,6 +509,8 @@ describe('CanvasView: keys on the canvas', () => {
   it('T-0612 · UX CF2: a key that leaves nothing selected flashes the focus outline', () => {
     const made = make(three());
     made.engine.select(selectBlock(made.engine.session.index(), 'b1'));
+    // Esc selects the whole body first (UX ES1), then Esc twice clears.
+    key(made.canvas, { key: 'Escape', code: 'Escape' });
     key(made.canvas, { key: 'Escape', code: 'Escape' });
     key(made.canvas, { key: 'Escape', code: 'Escape' });
     expect(made.engine.session.state.selection).toBeNull();
@@ -541,6 +543,17 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
     expect(first?.kind === 'process' ? first.text : null).toBe('x');
     expect(textarea.style.display).toBe('none');
     expect(document.activeElement).toBe(made.canvas);
+  });
+
+  it('T-2546 · UX ES1: after Esc ends the editing, the next Esc on the canvas only tells', () => {
+    const made = make(contentOf([whileBlock('w', [proc('b1')])]));
+    const textarea = editing(made);
+    key(textarea, { key: 'Escape' });
+    key(made.canvas, { key: 'Escape', code: 'Escape' });
+    expect(made.engine.session.state.selection).toMatchObject({ anchor: 'b1' });
+    expect(made.engine.session.chrome().notice?.message).toBe('notice.escParentAgain');
+    key(made.canvas, { key: 'Escape', code: 'Escape' });
+    expect(made.engine.session.state.selection).toMatchObject({ anchor: 'w' });
   });
 
   it('T-0615: Shift+Enter is a new line and an Enter that ends an IME composition does not accept', () => {

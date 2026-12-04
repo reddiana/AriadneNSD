@@ -92,6 +92,7 @@ export const english = {
   'command.select.nextDiagram': 'Next Diagram',
   'command.select.visual': 'Select a Range',
   'command.select.clear': 'Clear Selection',
+  'command.select.parent': 'Select the Enclosing Block',
   // View
   'command.view.zoom.in': 'Zoom In',
   'command.view.zoom.out': 'Zoom Out',
@@ -187,6 +188,8 @@ export const english = {
 
   // Status bar notices.
   'notice.escAgain': 'Press Esc again to clear the selection.',
+  'notice.escParentAgain': 'Press Esc again to select the enclosing block.',
+  'notice.noParent': 'There is no enclosing block.',
   'notice.selectionCleared': 'Selection cleared. A move key selects the last selected block again.',
   'notice.keyCancelled': 'Cancelled.',
   'notice.unknownKey': '{keys}: no such key.',

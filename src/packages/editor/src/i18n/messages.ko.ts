@@ -89,6 +89,7 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'command.select.nextDiagram': '다음 다이어그램',
   'command.select.visual': '영역 선택',
   'command.select.clear': '선택한 것 풀기',
+  'command.select.parent': '상위 블록 선택',
   'command.view.zoom.in': '확대',
   'command.view.zoom.out': '축소',
   'command.view.zoom.reset': '100%',
@@ -171,6 +172,8 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'reason.peekReadOnly': '펴 보인 블록은 편집할 수 없습니다. 고치려면 Method로 가세요(gd).',
   'reason.methodFoldHere': 'Method에 있는 접기 영역은 여기서 풀거나 이름을 바꿀 수 없습니다.',
   'notice.escAgain': '한 번 더 Esc를 누르면 선택한 것을 풉니다.',
+  'notice.escParentAgain': '한 번 더 Esc를 누르면 상위 블록을 선택합니다.',
+  'notice.noParent': '더 바깥의 블록이 없습니다.',
   'notice.selectionCleared':
     '선택한 것을 풀었습니다. 이동 키를 누르면 마지막에 선택했던 블록부터 다시 선택합니다.',
   'notice.keyCancelled': '그만뒀습니다.',

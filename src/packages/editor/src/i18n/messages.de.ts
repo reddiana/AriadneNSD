@@ -89,6 +89,7 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'command.select.nextDiagram': 'Nächstes Diagramm',
   'command.select.visual': 'Bereich auswählen',
   'command.select.clear': 'Auswahl aufheben',
+  'command.select.parent': 'Umschließenden Block auswählen',
   'command.view.zoom.in': 'Vergrößern',
   'command.view.zoom.out': 'Verkleinern',
   'command.view.zoom.reset': 'Auf 100 % zoomen',
@@ -188,6 +189,8 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'reason.methodFoldHere':
     'Dieser Faltbereich gehört zur Methode. Entfernen oder benennen Sie ihn in der Methode um.',
   'notice.escAgain': 'Drücken Sie erneut Esc, um die Auswahl aufzuheben.',
+  'notice.escParentAgain': 'Drücken Sie erneut Esc, um den umschließenden Block auszuwählen.',
+  'notice.noParent': 'Es gibt keinen umschließenden Block.',
   'notice.selectionCleared':
     'Auswahl aufgehoben. Eine Bewegungstaste wählt den zuletzt gewählten Block wieder aus.',
   'notice.keyCancelled': 'Abgebrochen.',

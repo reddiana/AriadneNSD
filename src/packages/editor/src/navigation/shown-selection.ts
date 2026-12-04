@@ -7,7 +7,15 @@ import type { DocIndex } from '../model/doc-index';
 import type { ShownIndex } from '../model/shown-index';
 import { screenIdIn } from '../model/shown-index';
 import type { Selection } from '../state/selection';
-import { foldPath, selectBlock, selectFold, selectRange } from '../state/selection';
+import {
+  diagramOf,
+  foldPath,
+  selectBlock,
+  selectedBlocks,
+  selectFold,
+  selectRange,
+} from '../state/selection';
+import { navigate } from './navigate';
 
 /** The shown id drawn for a model or screen id: itself, or what it is folded into. */
 export function visibleId(shown: ShownIndex, id: Id): Id | null {
@@ -156,4 +164,39 @@ export function selectionOfScreenId(shown: ShownIndex, real: DocIndex, id: Id): 
       return block === undefined ? null : peekOf(meaning.path, block);
     }
   }
+}
+
+/**
+ * The selection one level out (`Esc`, UX ES1), walked on the shown tree like the move keys. Out
+ * of the top level it goes to the whole body (all top-level blocks, without the header), then
+ * to the header, which stands for the header and the diagram (M102 Q3). `null` when nothing is
+ * further out (the header, or the whole body of a diagram without a header) or nothing is
+ * selected.
+ */
+export function parentSelection(
+  shown: ShownIndex,
+  real: DocIndex,
+  selection: Selection | null,
+): Selection | null {
+  const from = toShown(shown, real, selection);
+  if (from === null || selection === null || selection.kind === 'head') {
+    return null;
+  }
+  const result = navigate(shown.index, from, null, { kind: 'parent' });
+  if (result.kind === 'select') {
+    return fromShown(shown, real, result.selection);
+  }
+  // At the top level: the whole body, then the header.
+  const diagram = diagramOf(real, selection);
+  const body = diagram === null ? undefined : real.diagrams.get(diagram);
+  const first = body?.body.blocks[0];
+  const last = body?.body.blocks.at(-1);
+  if (diagram === null || body === undefined || first === undefined || last === undefined) {
+    return null;
+  }
+  const isWhole = selectedBlocks(real, selection).length >= body.body.blocks.length;
+  if (!isWhole) {
+    return selectRange(real, first.id, last.id);
+  }
+  return body.head === null ? null : { kind: 'head', diagram };
 }
