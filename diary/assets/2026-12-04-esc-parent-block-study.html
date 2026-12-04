@@ -116,6 +116,25 @@ code, kbd { font-family: var(--mono); font-size: 12.5px; }
   </section>
 
   <section>
+    <span class="part">Q3</span>
+    <h2>Q3. "다이어그램 전체"와 헤더 선택의 차이, 그리고 <kbd>Esc</kbd>의 길</h2>
+    <p class="q">메인테이너: "헤더 선택은 헤더+다이어그램 전체이고 다이어그램 전체는 헤더 빼고 다이어그램 전체 아닐까요?" 그렇게 보면 <b>다이어그램 전체 = 본문의 맨 바깥 블록 전부</b>이고, 이것은 지금도 있는 영역 선택(<kbd>Shift</kbd>+<kbd>↓</kbd> · <kbd>V</kbd>로 맨 바깥 블록을 처음부터 끝까지)과 같습니다. <b>새 선택의 종류가 필요 없고</b>, 복사 · 잘라내기 · 감싸기 · 삭제가 지금처럼 듣습니다. 헤더 선택은 지금처럼 헤더 + 다이어그램 전체를 대표합니다(복사 = 다이어그램, <kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>↓</kbd> = 순서). 그림은 헤더가 있는 다이어그램입니다.</p>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>본문 전부 → 헤더 → 해제</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="strip" data-opt="q3head"></div>
+        <ul><li>안에서 밖으로 한 겹씩: 블록 → 상위 블록 → 본문 전부 → 헤더(헤더 + 다이어그램). 헤더에서는 알림 → 해제입니다.</li>
+          <li>헤더가 없으면 본문 전부에서 알림 → 해제입니다.</li>
+          <li>맨 바깥 블록이 하나뿐이면 본문 전부가 그 블록과 같아 건너뛰고 헤더로 갑니다.</li></ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>본문 전부에서 멈춤 (헤더로 가지 않음)</h3></header>
+        <div class="strip" data-opt="q3stop"></div>
+        <ul><li>본문 전부에서 알림 → 해제입니다. 헤더로는 지금처럼 첫 블록에서 <kbd>↑</kbd>나 <kbd>gg</kbd>로 갑니다.</li>
+          <li><span class="bad">헤더(다이어그램을 대표)까지 이어지지 않아 "한 겹씩 밖으로"가 본문에서 끊깁니다.</span></li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
     <h2>나란히 보기</h2>
     <div class="tablewrap"><table>
       <tr><th></th><th>1번 <kbd>Esc</kbd> ★</th><th>2번 <kbd>Esc</kbd> <kbd>Esc</kbd></th><th>3번 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>↑</kbd></th></tr>
@@ -148,7 +167,8 @@ code, kbd { font-family: var(--mono); font-size: 12.5px; }
     <h2>답하실 것</h2>
     <div class="sum"><ol>
       <li>Q1: 정함(1번, 구현함).</li>
-      <li>Q2: 정함(2번, 추천은 1번). 메인테이너: "헤더가 있어도 맨 바깥에서 ESC는 다이어그램 전체를 선택한다구요". 그 선택에서 듣는 명령은 헤더 선택과 같게(복사 = 다이어그램, <kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>↓</kbd> = 순서, 아래 삽입 = 본문 맨 앞)가 Claude의 안입니다.</li>
+      <li>Q3: 1번(추천) · 2번 가운데 하나.</li>
+      <li>Q2: 정함(2번, 추천은 1번). Q3에서 "다이어그램 전체"의 뜻을 다시 봅니다. 메인테이너: "헤더가 있어도 맨 바깥에서 ESC는 다이어그램 전체를 선택한다구요". 그 선택에서 듣는 명령은 헤더 선택과 같게(복사 = 다이어그램, <kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>↓</kbd> = 순서, 아래 삽입 = 본문 맨 앞)가 Claude의 안입니다.</li>
     </ol></div>
   </section>
 </main>
@@ -183,7 +203,9 @@ function scene(sel, head = false) {
   if (head) {
     top = `<rect x="0" y="0" width="${W}" height="26" fill="#eef2fb" stroke="#3a3f4a"/><text x="8" y="17" font-family="IBM Plex Sans KR, sans-serif" font-size="12" font-weight="600" fill="#1c2230">Event · main</text>`;
     if (sel === 'Hd') top += mark(0, 0, W, 26);
+    if (sel === 'HdAll') top += mark(-3, -3, W + 6, H + 26 + 6);
   }
+  if (sel === 'Body') s.push(mark(0, 0, W, H));
   if (sel && rows[sel]) {
     const [x, y, w, h] = rows[sel];
     s.push(mark(x, y, w, h));
@@ -194,7 +216,7 @@ function scene(sel, head = false) {
   }
   return `<svg width="${W + 12}" height="${H + hd + 12}" viewBox="-6 -6 ${W + 12} ${H + hd + 12}" role="img" aria-label="NS 차트 장면">${top}<g transform="translate(0 ${hd})">${s.join('')}</g>${whole}</svg>`;
 }
-const names = { C: '<b>C</b> (참 분기의 둘째)', I: '<b>If</b> 전체', Wh: '<b>While</b> 전체', F: '<b>F</b> (맨 바깥 블록)', Hd: '<b>헤더</b> (다이어그램을 대표)', Dg: '<b>다이어그램 전체</b>', null: '<b>선택 없음</b>' };
+const names = { C: '<b>C</b> (참 분기의 둘째)', I: '<b>If</b> 전체', Wh: '<b>While</b> 전체', F: '<b>F</b> (맨 바깥 블록)', Hd: '<b>헤더</b> (다이어그램을 대표)', Dg: '<b>다이어그램 전체</b>', Body: '<b>본문 전부</b> (A ~ F, 헤더 빼고)', HdAll: '<b>헤더</b> (헤더 + 다이어그램)', null: '<b>선택 없음</b>' };
 const plans = {
   one: [['C'], ['Esc', 'I'], ['Esc', 'Wh'], ['Esc', 'Wh', '알림: 한 번 더 누르면 선택이 풀립니다'], ['Esc', null]],
   two: [['C'], ['Esc Esc', 'I'], ['Esc Esc', 'Wh'], ['Esc Esc', null]],
@@ -202,6 +224,8 @@ const plans = {
   q2head: { head: true, steps: [['F'], ['Esc', 'Hd'], ['Esc', 'Hd', '알림: 한 번 더 누르면 선택이 풀립니다'], ['Esc', null]] },
   q2nohead: [['F'], ['Esc', 'F', '헤더가 없음 → 알림'], ['Esc', null]],
   q2whole: [['F'], ['Esc', 'Dg'], ['Esc', 'Dg', '알림: 한 번 더 누르면 선택이 풀립니다'], ['Esc', null]],
+  q3head: { head: true, steps: [['C'], ['Esc', 'I'], ['Esc', 'Wh'], ['Esc', 'Body'], ['Esc', 'HdAll'], ['Esc', 'HdAll', '알림: 한 번 더 누르면 선택이 풀립니다'], ['Esc', null]] },
+  q3stop: { head: true, steps: [['C'], ['Esc', 'I'], ['Esc', 'Wh'], ['Esc', 'Body'], ['Esc', 'Body', '알림: 한 번 더 누르면 선택이 풀립니다'], ['Esc', null]] },
   q2now: { head: true, steps: [['F'], ['Esc', 'F', '알림: 한 번 더 누르면 선택이 풀립니다'], ['Esc', null]] },
 };
 const kbd = k => k.split(' ').map(p => p.split('+').map(x => `<kbd>${x}</kbd>`).join('+')).join(' ');
