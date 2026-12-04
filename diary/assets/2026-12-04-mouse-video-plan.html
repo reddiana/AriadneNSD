@@ -1,0 +1,286 @@
+<meta charset="utf-8">
+<title>M103 마우스판 동영상의 장면 계획</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* M100과 같은 틀. 한 열로 읽어 내려가는 계획서: 지킬 것 → 물음 셋 → 장면 표 → 메뉴 셈 */
+:root {
+  --bg: #eef1f6; --panel: #ffffff; --fg: #1c2230; --muted: #5a6476; --line: #d4dbe6;
+  --accent: #2c55c9; --pick: #1d7a46; --pick-soft: #e3f3e8; --warn: #a8501a; --warn-soft: #fbeee4; --box: #f5f7fb;
+  --fig-bg: #ffffff; --fig-fg: #1c2230; --fig-line: #8a94a6; --fig-soft: #eef1f6; --fig-hi: #dbe5ff;
+  --font: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans KR', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --warn-soft: #3a2618; --box: #222833; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --warn-soft: #3a2618; --box: #222833; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.65; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 1200px; margin-inline: auto; display: grid; gap: 40px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.lede, .q { color: var(--muted); max-width: 90ch; }
+.lede b, .q b { color: var(--fg); font-weight: 600; }
+section { display: grid; gap: 14px; min-width: 0; }
+.part { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card.pick { border-color: var(--pick); box-shadow: inset 0 0 0 1px var(--pick); }
+.card header { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.tag { font-family: var(--mono); font-size: 13px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 6px; padding: 1px 9px; }
+.badge { font-size: 11.5px; font-weight: 600; color: var(--pick); background: var(--pick-soft); border-radius: 999px; padding: 1px 9px; }
+.card ul { margin: 0; padding-left: 1.2em; font-size: 13.5px; color: var(--muted); display: grid; gap: 3px; }
+.card li b { color: var(--fg); font-weight: 600; }
+.bad { color: var(--warn); font-weight: 600; }
+.good { color: var(--pick); font-weight: 600; }
+.fig { background: var(--fig-bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; overflow-x: auto; max-width: 100%; }
+.fig svg { display: block; max-width: none; }
+.sum { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; display: grid; gap: 8px; max-width: 96ch; }
+.sum ol, .sum ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; font-size: 14px; }
+.tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; background: var(--box); white-space: nowrap; }
+td.n { font-family: var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.menu td { background: var(--warn-soft); }
+tr.list td { background: var(--pick-soft); }
+.tool { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+code, kbd { font-family: var(--mono); font-size: 12.5px; }
+svg text { font-family: var(--font); fill: var(--fig-fg); }
+</style>
+
+<main>
+  <div>
+    <h1>M103 · 마우스판 동영상의 장면 계획</h1>
+    <p class="lede">사용법 둘러보기의 "마우스만" 힙 정렬 동영상을 드래그 위주로 다시 찍습니다. 녹화 전에 <b>장면마다 무엇으로 조작하는지</b>와 <b>메뉴를 쓰는 자리와 그 까닭</b>을 먼저 맞춥니다. 그림은 <b>지금 갤러리의 힙 정렬</b>입니다: sift_down의 몸은 <b>무한 반복 블록</b>, 힙 조건을 지키면 <b>탈출 블록</b> <code>return</code>(지난 판과 지금 키보드판은 아직 While <code>True</code> · <code>break</code>). 새로 된 드롭(∅ 위에 아이콘을 놓아 바꾸기, 본문 맨 끝 띠 DE1, 겹친 아래 띠 DE2 · DE4, M101의 다듬기)을 장면마다 씁니다. 녹화는 drag-ux-review(드롭 다듬기) · esc-parent(Esc 상위 블록)가 main에 들어간 뒤에 합니다.</p>
+  </div>
+
+  <section>
+    <span class="part">지킬 것</span>
+    <h2>이번 판이 지킬 것</h2>
+    <div class="sum">
+      <ol>
+        <li><b>메뉴(우클릭의 컨텍스트 메뉴 · 메뉴 바)는 다른 방법이 전혀 없을 때만.</b> 메뉴로 명령을 고르는 것이 싫은 것이라 우클릭을 메뉴 바로 바꾸는 것도 같은 잘못입니다(2026-12-03).</li>
+        <li><b>블록 조작은 드래그와 툴바로.</b> 빈 블록은 더블클릭(처리 아이콘을 끌면 더 복잡해 보임, 2026-12-03).</li>
+        <li><b>집고 놓을 때만 천천히,</b> 그 사이의 이동은 빠르게(2026-12-02 요청 원문 "어디를 찍고 어디에 놓는지는 좀 천천히 해도 이동할 때는 천천히 할 필요가 없습니다").</li>
+        <li>글자만 키보드. 끝의 전체 보기 축소는 MV1대로 <kbd>-</kbd> 키.</li>
+        <li><b>판마다 메뉴를 쓴 자리를 셉니다.</b> 스크립트가 메뉴를 열 때마다 기록해 녹화 끝에 "메뉴 n번: …"을 찍고, 동영상도 그 자리를 보고 확인한 뒤 그 수와 함께 보여 드립니다.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">메뉴 없이는 못 하는 것</span>
+    <h2>마우스로 할 때 메뉴가 필요한 조작</h2>
+    <p class="q">툴바 · 드래그로 되는지 코드와 UX 설계를 대어 봤습니다. 아래 넷이 남습니다. 다른 조작(블록 넣기, 빈 블록 채우기, 감싸기, 호출 블록 복사)은 모두 드래그 · 툴바 · 더블클릭으로 됩니다.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>조작</th><th>툴바 · 드래그</th><th>메뉴 밖의 길</th></tr></thead>
+      <tbody>
+        <tr><td>For 넣기 (두 번)</td><td>아이콘 없음(TB1: While과 모양이 같아 뺌). 툴바의 <b>감싸기 ▾</b> 목록에는 있음</td><td>키 <kbd>a</kbd> <kbd>f</kbd>뿐 → Q1</td></tr>
+        <tr><td>Method 헤더 달기 (heap_sort)</td><td>없음</td><td>키 <kbd>m</kbd> <kbd>2</kbd>뿐 → Q2</td></tr>
+        <tr><td>새 Method로 빼기 (sift_down)</td><td>없음(05-editing-commands: "툴바에는 없다")</td><td>키 <kbd>m</kbd>뿐 → Q3</td></tr>
+        <tr><td>호출 블록 넣기 (둘째 반복)</td><td>아이콘 없음</td><td><b>툴바 복사 · 붙여넣기</b>로 첫 반복의 호출을 옮겨 씀 → 메뉴 0번</td></tr>
+        <tr><td>접기 영역 만들기 (갤러리의 "최대 힙 만들기" · "하나씩 꺼내 뒤에 놓기")</td><td>없음</td><td>키뿐. 키보드판처럼 동영상에서는 만들지 않음(끝 그림에 이름 띠가 없음)</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <span class="part">Q1</span>
+    <h2>Q1. For 두 곳(첫 반복 · 둘째 반복)을 무엇으로 넣을까</h2>
+    <p class="q">For는 툴바에 아이콘이 없습니다. 선택지에 따라 그리는 차례도 바뀝니다. ★ 표시가 Claude의 추천입니다.</p>
+    <div class="cards">
+      <div class="card pick">
+        <header><span class="tag">1</span><h3>툴바의 감싸기 ▾ › For</h3><span class="badge">★ 추천</span></header>
+        <div class="fig"><svg width="300" height="190" viewBox="0 0 300 190">
+          <rect x="4" y="6" width="292" height="30" rx="4" fill="var(--fig-soft)" stroke="var(--fig-line)"/>
+          <g font-size="11"><text x="14" y="25">처리</text><text x="48" y="25">If</text><text x="70" y="25">Case</text><text x="104" y="25">While</text><text x="146" y="25">…</text></g>
+          <rect x="176" y="10" width="78" height="22" rx="3" fill="var(--fig-hi)" stroke="var(--accent)"/>
+          <text x="186" y="25" font-size="12" font-weight="600">감싸기 ▾</text>
+          <rect x="176" y="36" width="110" height="112" rx="3" fill="var(--fig-bg)" stroke="var(--fig-line)"/>
+          <g font-size="12"><text x="188" y="56">If로 감싸기</text><text x="188" y="76">Case로 감싸기</text><text x="188" y="96">While로 감싸기</text></g>
+          <rect x="178" y="102" width="106" height="20" fill="var(--fig-hi)"/>
+          <text x="188" y="116" font-size="12" font-weight="600">For로 감싸기</text>
+          <text x="188" y="138" font-size="12">…</text>
+          <path d="M240 110 l0 16 l4 -4 l4 7 l3 -1 l-4 -7 l6 0 z" fill="#fff" stroke="#111"/>
+          <rect x="14" y="60" width="140" height="28" fill="var(--fig-hi)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="22" y="79" font-size="11">sift_down(a, i, n)</text>
+          <text x="14" y="176" font-size="11" fill="var(--muted)">고른 호출 블록을 For로 감쌈</text>
+        </svg></div>
+        <ul>
+          <li><b>메뉴 0번,</b> 대신 툴바의 목록을 2번 엶. TB1이 정한 "For는 툴바의 감싸기 ▾로"의 길입니다.</li>
+          <li><b>차례가 안에서 밖으로 바뀜:</b> 무한 반복(sift_down의 몸)을 먼저 그려 새 Method로 뺀 뒤, 남은 호출 블록을 For로 감쌉니다. 둘째 반복은 교환 블록을 먼저 놓고 감쌉니다.</li>
+          <li>목록에서 고르는 것이라 메뉴처럼 보일 수 있습니다. 메뉴로 치실지도 함께 알려 주세요.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <header><span class="tag">2</span><h3>While 아이콘을 끌어 놓고 머리에 for … 를 적음</h3></header>
+        <div class="fig"><svg width="300" height="190" viewBox="0 0 300 190">
+          <rect x="4" y="6" width="292" height="30" rx="4" fill="var(--fig-soft)" stroke="var(--fig-line)"/>
+          <g font-size="11"><text x="14" y="25">처리</text><text x="48" y="25">If</text><text x="70" y="25">Case</text></g>
+          <rect x="100" y="10" width="44" height="22" rx="3" fill="var(--fig-hi)" stroke="var(--accent)"/>
+          <text x="104" y="25" font-size="11" font-weight="600">While</text>
+          <path d="M122 36 C 122 70, 90 70, 80 92" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="14" y="96" width="250" height="60" fill="var(--fig-bg)" stroke="var(--fig-fg)"/>
+          <text x="20" y="114" font-size="11">for i in range(n // 2 - 1, -1, -1)</text>
+          <rect x="34" y="122" width="230" height="34" fill="var(--fig-bg)" stroke="var(--fig-fg)"/>
+          <text x="40" y="143" font-size="11">…</text>
+          <text x="14" y="178" font-size="11" fill="var(--muted)">모양은 For와 같고, 문서에는 While로 남음</text>
+        </svg></div>
+        <ul>
+          <li><b>메뉴 0번, 목록 0번.</b> 키보드판 차례 그대로(For 먼저, 안에 무한 반복).</li>
+          <li class="bad">문서의 블록 종류가 For가 아니라 While입니다. 그림은 같지만(FB1) 사용법이 For를 While로 그리는 법을 가르치는 셈입니다.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <header><span class="tag">3</span><h3>메뉴 바 › 다이어그램 › 삽입 › For</h3></header>
+        <div class="fig"><svg width="300" height="190" viewBox="0 0 300 190">
+          <rect x="4" y="6" width="292" height="24" fill="var(--fig-soft)" stroke="var(--fig-line)"/>
+          <g font-size="11"><text x="12" y="22">파일</text><text x="46" y="22">편집</text></g>
+          <rect x="76" y="8" width="58" height="20" fill="var(--fig-hi)"/><text x="82" y="22" font-size="11" font-weight="600">다이어그램</text>
+          <rect x="76" y="30" width="110" height="70" fill="var(--fig-bg)" stroke="var(--fig-line)"/>
+          <rect x="78" y="34" width="106" height="20" fill="var(--fig-hi)"/><text x="86" y="48" font-size="11" font-weight="600">삽입 ›</text>
+          <g font-size="11"><text x="86" y="70">감싸기 ›</text><text x="86" y="90">…</text></g>
+          <rect x="186" y="34" width="96" height="90" fill="var(--fig-bg)" stroke="var(--fig-line)"/>
+          <g font-size="11"><text x="194" y="50">처리</text><text x="194" y="66">If</text><text x="194" y="82">While</text></g>
+          <rect x="188" y="88" width="92" height="18" fill="var(--fig-hi)"/><text x="194" y="101" font-size="11" font-weight="600">For</text>
+          <text x="14" y="160" font-size="11" fill="var(--warn)">지난 판(41cf52f)의 방법</text>
+        </svg></div>
+        <ul>
+          <li><b>메뉴 2번.</b> 키보드판 차례 그대로.</li>
+          <li class="bad">지난 판에서 메뉴로 하는 조작이 싫다고 하신 바로 그 모습입니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Q2</span>
+    <h2>Q2. heap_sort의 Method 헤더를 어떻게 할까</h2>
+    <p class="q">헤더 달기는 툴바 · 드래그로 할 길이 없습니다. 메뉴를 쓰거나, 그리는 것을 바꿔야 합니다.</p>
+    <div class="cards">
+      <div class="card pick">
+        <header><span class="tag">1</span><h3>메뉴로 한 번 (Q3에서 고른 메뉴로)</h3><span class="badge">★ 추천</span></header>
+        <div class="fig"><svg width="260" height="110" viewBox="0 0 260 110">
+          <path d="M14 10 H246 V34 L232 40 H28 L14 34 Z" fill="var(--fig-bg)" stroke="var(--fig-fg)"/>
+          <text x="26" y="28" font-size="12" font-weight="600">heap_sort(a)</text>
+          <rect x="14" y="40" width="232" height="26" fill="var(--fig-bg)" stroke="var(--fig-fg)"/><text x="22" y="57" font-size="11">n = len(a)</text>
+          <rect x="14" y="66" width="232" height="26" fill="var(--fig-bg)" stroke="var(--fig-fg)"/><text x="22" y="83" font-size="11">…</text>
+        </svg></div>
+        <ul><li><b>메뉴 1번</b>(다른 방법이 없는 자리). 갤러리 · 키보드판과 같은 그림.</li></ul>
+      </div>
+      <div class="card">
+        <header><span class="tag">2</span><h3>헤더 없이 그림</h3></header>
+        <div class="fig"><svg width="260" height="110" viewBox="0 0 260 110">
+          <rect x="14" y="14" width="232" height="26" fill="var(--fig-bg)" stroke="var(--fig-fg)"/><text x="22" y="31" font-size="11">n = len(a)</text>
+          <rect x="14" y="40" width="232" height="26" fill="var(--fig-bg)" stroke="var(--fig-fg)"/><text x="22" y="57" font-size="11">…</text>
+        </svg></div>
+        <ul><li><b>메뉴 0번.</b></li><li class="bad">첫 다이어그램에 이름이 없어 키보드판 · 갤러리와 끝 그림이 다릅니다.</li></ul>
+      </div>
+      <div class="card">
+        <header><span class="tag">3</span><h3>헤더가 든 문서에서 시작</h3></header>
+        <div class="fig"><svg width="260" height="110" viewBox="0 0 260 110">
+          <path d="M14 10 H246 V34 L232 40 H28 L14 34 Z" fill="var(--fig-bg)" stroke="var(--fig-fg)"/>
+          <text x="26" y="28" font-size="12" font-weight="600">heap_sort(a)</text>
+          <rect x="14" y="40" width="232" height="26" fill="var(--fig-bg)" stroke="var(--fig-fg)"/><text x="122" y="57" font-size="12">∅</text>
+          <text x="14" y="94" font-size="11" fill="var(--muted)">동영상의 첫 장면</text>
+        </svg></div>
+        <ul><li><b>메뉴 0번.</b></li><li class="bad">"빈 문서에서 그린다"(MV1)와 다르고, 키보드판은 헤더부터 그립니다.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Q3</span>
+    <h2>Q3. 메뉴가 꼭 필요한 자리(새 Method로 빼기, Q2의 1번이면 헤더 달기)는 어느 메뉴로</h2>
+    <p class="q">새 Method로 빼기는 마우스로 할 다른 길이 전혀 없습니다. 쓰는 메뉴를 하나로 맞춥니다.</p>
+    <div class="cards">
+      <div class="card pick">
+        <header><span class="tag">1</span><h3>고른 블록에서 우클릭 › 새 Method로 빼기</h3><span class="badge">★ 추천</span></header>
+        <div class="fig"><svg width="300" height="150" viewBox="0 0 300 150">
+          <rect x="14" y="14" width="150" height="40" fill="var(--fig-hi)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="22" y="38" font-size="11">무한 반복</text>
+          <path d="M80 34 l0 16 l4 -4 l4 7 l3 -1 l-4 -7 l6 0 z" fill="#fff" stroke="#111"/>
+          <rect x="92" y="44" width="160" height="92" fill="var(--fig-bg)" stroke="var(--fig-line)"/>
+          <g font-size="11"><text x="102" y="62">잘라내기</text><text x="102" y="80">복사</text><text x="102" y="98">삽입 ›</text></g>
+          <rect x="94" y="106" width="156" height="20" fill="var(--fig-hi)"/><text x="102" y="120" font-size="11" font-weight="600">새 Method로 빼기</text>
+        </svg></div>
+        <ul><li>블록 바로 곁에서 열려 움직임이 짧고, 무엇에 쓰는 명령인지 바로 보입니다.</li><li>메뉴 자리마다 딱지에 "우클릭 · 새 Method로 빼기"라고 적습니다.</li></ul>
+      </div>
+      <div class="card">
+        <header><span class="tag">2</span><h3>메뉴 바 › 다이어그램 › 새 Method로 빼기</h3></header>
+        <div class="fig"><svg width="300" height="150" viewBox="0 0 300 150">
+          <rect x="4" y="6" width="292" height="24" fill="var(--fig-soft)" stroke="var(--fig-line)"/>
+          <g font-size="11"><text x="12" y="22">파일</text><text x="46" y="22">편집</text></g>
+          <rect x="76" y="8" width="58" height="20" fill="var(--fig-hi)"/><text x="82" y="22" font-size="11" font-weight="600">다이어그램</text>
+          <rect x="76" y="30" width="150" height="74" fill="var(--fig-bg)" stroke="var(--fig-line)"/>
+          <g font-size="11"><text x="86" y="48">삽입 ›</text><text x="86" y="66">감싸기 ›</text></g>
+          <rect x="78" y="74" width="146" height="20" fill="var(--fig-hi)"/><text x="86" y="88" font-size="11" font-weight="600">새 Method로 빼기</text>
+        </svg></div>
+        <ul><li>화면 위쪽까지 갔다 와야 합니다. 지난 판의 방법.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">장면</span>
+    <h2>장면 표 (★ 추천 Q1 1번 · Q2 1번 · Q3 1번일 때)</h2>
+    <p class="q">주황 줄이 메뉴, 초록 줄이 툴바의 감싸기 ▾ 목록입니다. 드래그는 집을 때와 놓을 때만 천천히 멈추고 그 사이는 빠르게 옮깁니다.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>#</th><th>장면</th><th>조작</th><th>도구</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td>빈 문서</td><td>빈 블록 하나가 있는 첫 화면</td><td class="tool">-</td></tr>
+        <tr class="menu"><td class="n">2</td><td>heap_sort 헤더</td><td>빈 블록 우클릭 › Method 헤더 달기, <code>heap_sort(a)</code> 입력</td><td class="tool">메뉴 ①</td></tr>
+        <tr><td class="n">3</td><td>첫 줄</td><td>빈 블록 더블클릭, <code>n = len(a)</code></td><td class="tool">더블클릭</td></tr>
+        <tr><td class="n">4</td><td>무한 반복</td><td>툴바 무한 반복 아이콘을 <code>n = len(a)</code> 아래로 끌어 놓음(머리에 적을 글 없음)</td><td class="tool">드래그</td></tr>
+        <tr><td class="n">5</td><td>본문 첫 줄</td><td>무한 반복의 빈 본문 ∅ 더블클릭, <code>largest = i</code></td><td class="tool">더블클릭</td></tr>
+        <tr><td class="n">6</td><td>다음 줄</td><td>처리 아이콘을 그 아래로, <code>l, r = 2 * i + 1, 2 * i + 2</code></td><td class="tool">드래그</td></tr>
+        <tr><td class="n">7</td><td>If 둘</td><td>If 아이콘을 앞 블록 아래로(앞이 If면 겹친 아래 띠 DE2), 조건 입력, 참 ∅ 더블클릭해 <code>largest = l</code> · <code>largest = r</code></td><td class="tool">드래그 · 더블클릭</td></tr>
+        <tr><td class="n">8</td><td>셋째 If와 탈출</td><td>If 아이콘을 앞 If 뒤로, <code>largest == i</code>. 툴바 <b>탈출 아이콘을 참 ∅ 위에 놓아 바꿈</b>, <code>return    # 힙 조건을 지킴</code></td><td class="tool">드래그 ×2</td></tr>
+        <tr><td class="n">9</td><td>마지막 두 줄</td><td>처리 아이콘을 셋째 If 뒤로 · 그 아래로, <code>a[i], a[largest] = …</code> · <code>i = largest</code></td><td class="tool">드래그</td></tr>
+        <tr class="menu"><td class="n">10</td><td>sift_down으로 빼기</td><td>무한 반복 클릭 → 우클릭 › 새 Method로 빼기, 이름 <code>sift_down(a, i, n)</code>. 그 자리에 호출 블록이 남음</td><td class="tool">메뉴 ②</td></tr>
+        <tr class="list"><td class="n">11</td><td>첫 For</td><td>남은 호출 블록 클릭 → 툴바 감싸기 ▾ › For, <code>for i in range(n // 2 - 1, -1, -1)</code></td><td class="tool">툴바 목록 ①</td></tr>
+        <tr><td class="n">12</td><td>교환 줄</td><td>처리 아이콘을 다이어그램 맨 끝 띠(DE1)로, <code>a[0], a[end] = a[end], a[0]    # 가장 큰 것을 맨 뒤로</code></td><td class="tool">드래그</td></tr>
+        <tr class="list"><td class="n">13</td><td>둘째 For</td><td>교환 블록이 골라진 채 툴바 감싸기 ▾ › For, <code>for end in range(n - 1, 0, -1)</code></td><td class="tool">툴바 목록 ②</td></tr>
+        <tr><td class="n">14</td><td>호출 블록</td><td>첫 For 안의 호출 클릭 → 툴바 복사, 교환 블록 클릭 → 툴바 붙여넣기(아래에), 인자 더블클릭해 <code>a, 0, end</code></td><td class="tool">툴바 · 더블클릭</td></tr>
+        <tr><td class="n">15</td><td>전체 보기</td><td>빈 곳 클릭으로 확정, <kbd>-</kbd> 일곱 번</td><td class="tool">키(MV1)</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <span class="part">셈</span>
+    <h2>메뉴를 쓴 자리의 셈</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>판</th><th>우클릭 메뉴</th><th>메뉴 바</th><th>툴바 목록</th><th>메뉴를 쓴 조작</th></tr></thead>
+      <tbody>
+        <tr><td>지난 판 <code>41cf52f</code></td><td class="n">0</td><td class="n">5</td><td class="n">0</td><td>헤더 · For · 빼기 · For · 호출</td></tr>
+        <tr><td>이번 ★ 추천(1 · 1 · 1)</td><td class="n">2</td><td class="n">0</td><td class="n">2</td><td>헤더 · 빼기 (For 둘은 툴바 목록)</td></tr>
+        <tr><td>Q1 2번(While 아이콘)</td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td>헤더 · 빼기</td></tr>
+        <tr><td>Q2 2번 · 3번(헤더 메뉴 없음)</td><td class="n">1</td><td class="n">0</td><td class="n">2</td><td>빼기</td></tr>
+      </tbody>
+    </table></div>
+    <p class="q">새 Method로 빼기 한 번은 어느 판이든 남습니다. 한국어판을 먼저 찍어 보여 드리고, 확인을 받으면 영어 · 독일어판을 같은 장면으로 찍습니다.</p>
+  </section>
+
+  <section>
+    <span class="part">Q4</span>
+    <h2>Q4. 키보드판도 같은 그림(무한 반복 · 탈출)으로 다시 찍을까</h2>
+    <p class="q">두 동영상은 사용법에서 탭으로 나란히 있습니다(MV1). 마우스판만 바꾸면 두 탭의 끝 그림이 달라집니다.</p>
+    <div class="cards">
+      <div class="card pick">
+        <header><span class="tag">1</span><h3>키보드판도 다시 찍음</h3><span class="badge">★ 추천</span></header>
+        <ul><li><kbd>a</kbd> <kbd>e</kbd>로 무한 반복, <kbd>a</kbd> <kbd>x</kbd>로 탈출을 넣는 것만 바뀝니다. 마우스판을 확인받은 뒤 세 언어를 함께 찍습니다.</li></ul>
+      </div>
+      <div class="card">
+        <header><span class="tag">2</span><h3>마우스판만</h3></header>
+        <ul><li class="bad">두 탭의 끝 그림이 다르고(While True · break 대 무한 반복 · return), 키보드판은 갤러리와도 다릅니다.</li></ul>
+      </div>
+    </div>
+  </section>
+</main>
