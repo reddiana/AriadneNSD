@@ -147,6 +147,12 @@ export function zoneAt(layout: LayoutResult, index: DocIndex, point: Point): Poi
   if (hit?.kind === 'diagramHead' || hit?.kind === 'toggle') {
     return null;
   }
+  // Where an open fold region ends at the bottom of control blocks around the pointed block, its
+  // edges join their stack (M101 C1), so they come before the region's own bottom bands.
+  const stacked = hit?.kind === 'block' ? foldedStackAt(layout, index, hit.block, point) : null;
+  if (stacked !== null) {
+    return stacked;
+  }
   const atFold = foldEdgeOf(layout, index, hit, point);
   if (atFold !== null) {
     return atFold;
@@ -470,16 +476,43 @@ export function endBandOf(layout: LayoutResult, diagram: DiagramLayout): number 
   return band;
 }
 
+/** The pointed block, if it is one that shows in the layout, and its box. */
+function blockAt(layout: LayoutResult, index: DocIndex, id: Id) {
+  const box = layout.boxes.get(id);
+  return index.blocks.has(id) && box !== undefined ? { id, box } : null;
+}
+
+/** The stack of a pointed block when a fold region ends in it (M101 C1), or `null`. */
+function foldedStackAt(
+  layout: LayoutResult,
+  index: DocIndex,
+  id: Id,
+  point: Point,
+): Pointed | null {
+  const at = blockAt(layout, index, id);
+  return at === null ? null : endStackOf(layout, index, id, at.box, point, true);
+}
+
+/** One end that meets at a block's bottom: a block, or an edge of an open fold region. */
+type End =
+  | { readonly kind: 'block'; readonly id: Id }
+  | { readonly kind: 'foldInside'; readonly fold: Id; readonly box: Box }
+  | { readonly kind: 'foldAfter'; readonly fold: Id; readonly box: Box };
+
 /**
  * Whether a point means one of the ends that meet at a block's bottom (UX DE2, M98): the block
  * itself (unless it is empty, which takes what is dropped on it) and each control block around it
  * whose bottom is the same line (If, Case, While, For: no band under their insides), innermost
  * first. The blocks of a diagram body are left out: after them is the next block's top band or
  * the band under the diagram (UX DE1). An empty block takes only one, the innermost, in its
- * bottom band (UX DE4). Each end takes a
+ * bottom band (UX DE4). Where an open fold region ends with one of those control blocks, the
+ * region's two edges are ends too (M101 C1): its inside end (after the control block, in the
+ * region) and then its outside (after the region), the outermost of all, in place of the control
+ * block itself. Each end takes a
  * `betweenBand` from the bottom up, the outermost lowest, and its line is drawn `endLineStep`
  * higher than the next outer one. Only as many as fit above the block's top band take part, the
  * innermost first. `null` where no control block ends there, or the point is above them.
+ * `needsFold`: only a stack with a fold region's edges in it counts.
  */
 function endStackOf(
   layout: LayoutResult,
@@ -487,11 +520,14 @@ function endStackOf(
   block: Id,
   box: Box,
   point: Point,
+  needsFold = false,
 ): Pointed | null {
   const bottom = box.y + box.height;
   const place = index.blocks.get(block);
-  const ends: Id[] = place !== undefined && !isEmptyBlock(place.block) ? [block] : [];
+  const ends: End[] =
+    place !== undefined && !isEmptyBlock(place.block) ? [{ kind: 'block', id: block }] : [];
   const own = ends.length;
+  let folds = 0;
   for (let current = block; ;) {
     const owner = index.blocks.get(current)?.owner;
     const holder = owner === undefined ? null : (index.seqs.get(owner)?.holder ?? null);
@@ -499,15 +535,25 @@ function endStackOf(
     if (
       holder === null ||
       around === undefined ||
-      Math.abs(around.y + around.height - bottom) > 0.5 ||
-      isTopLevel(index, holder)
+      Math.abs(around.y + around.height - bottom) > 0.5
     ) {
       break;
     }
-    ends.push(holder);
+    // The innermost open region that ends with this control block takes its place in the stack.
+    const region = own > 0 ? foldEndingAt(layout, index, holder) : null;
+    if (region !== null) {
+      ends.push({ kind: 'foldInside', ...region }, { kind: 'foldAfter', ...region });
+      folds += 1;
+    }
+    if (isTopLevel(index, holder)) {
+      break;
+    }
+    if (region === null) {
+      ends.push({ kind: 'block', id: holder });
+    }
     current = holder;
   }
-  if (ends.length === own) {
+  if (ends.length === own || (needsFold && folds === 0)) {
     return null;
   }
   // An empty block keeps all but its bottom band for taking what is dropped on it (M100): its
@@ -521,16 +567,30 @@ function endStackOf(
   const fit = ends.slice(0, Math.max(1, Math.floor(room / betweenBand)));
   const level = Math.floor((bottom - point.y) / betweenBand);
   const end = fit[fit.length - 1 - level];
-  const endBox = end === undefined ? undefined : layout.boxes.get(end);
-  if (end === undefined || endBox === undefined || level < 0) {
+  if (end === undefined || level < 0) {
     return null;
   }
-  return {
-    zone: { kind: 'beside', element: selectBlock(index, end), side: 'after' },
-    box: endBox,
-    line: 'edge',
-    lift: level * endLineStep,
-  };
+  switch (end.kind) {
+    case 'foldInside':
+      return { zone: { kind: 'insideEnd', fold: end.fold }, box: end.box, line: 'outside' };
+    case 'foldAfter':
+      return {
+        zone: { kind: 'beside', element: selectFold(end.fold, []), side: 'after' },
+        box: end.box,
+        line: 'outside',
+      };
+    case 'block': {
+      const endBox = layout.boxes.get(end.id);
+      return endBox === undefined
+        ? null
+        : {
+            zone: { kind: 'beside', element: selectBlock(index, end.id), side: 'after' },
+            box: endBox,
+            line: 'edge',
+            lift: level * endLineStep,
+          };
+    }
+  }
 }
 
 /** Whether a block sits in a diagram body, held by no control block. */
@@ -562,18 +622,26 @@ function frameOf(layout: LayoutResult, fold: Id): Box | null {
 }
 
 /** The innermost bordered fold region whose last block is `block`, or `null`. */
-function frameEndingAt(layout: LayoutResult, index: DocIndex, block: Id): Box | null {
+function foldEndingAt(
+  layout: LayoutResult,
+  index: DocIndex,
+  block: Id,
+): { readonly fold: Id; readonly box: Box } | null {
   const place = index.blocks.get(block);
   const seq = place === undefined ? undefined : index.seqs.get(place.owner)?.seq;
-  let inner: Box | null = null;
+  let inner: { readonly fold: Id; readonly box: Box } | null = null;
   for (const fold of seq?.folds ?? []) {
     const box = fold.last === block ? frameOf(layout, fold.id) : null;
-    if (box !== null && (inner === null || area(box) < area(inner))) {
-      inner = box;
+    if (box !== null && (inner === null || area(box) < area(inner.box))) {
+      inner = { fold: fold.id, box };
     }
   }
   return inner;
 }
+
+/** The box of the innermost bordered fold region whose last block is `block`, or `null`. */
+const frameEndingAt = (layout: LayoutResult, index: DocIndex, block: Id): Box | null =>
+  foldEndingAt(layout, index, block)?.box ?? null;
 
 const area = (box: Box): number => box.width * box.height;
 
