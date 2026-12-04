@@ -29,7 +29,9 @@ export type Navigation =
   /** `[[` `]]`, Ctrl+Shift+Left / Right: the previous or next diagram. */
   | { readonly kind: 'diagram'; readonly direction: 'previous' | 'next' }
   /** `gg` `G`: the header (or first block) or the last block of this diagram. */
-  | { readonly kind: 'edge'; readonly end: 'first' | 'last' };
+  | { readonly kind: 'edge'; readonly end: 'first' | 'last' }
+  /** `Esc`: the nearest selectable thing holding the selection (UX ES1). */
+  | { readonly kind: 'parent' };
 
 /** Why the selection did not move, when the user should be told. */
 export type StayReason = 'noDiagramThere' | 'leftmostBranch' | 'rightmostBranch';
@@ -83,6 +85,33 @@ export function navigate(
       const last = diagram === null ? undefined : visibleOrder(index, diagram).at(-1);
       return last === undefined ? stay : select(index, last);
     }
+    case 'parent':
+      return parentOf(index, selection);
+  }
+}
+
+/**
+ * The nearest selectable thing holding the selection, as the Left key in a loop body finds it
+ * (interaction rules 2): the If, Case or loop around a block, the fold region whose name band is
+ * shown, the opened call block. A branch label and the empty default cell go to their If or
+ * Case. A block at the top level and a header stay.
+ */
+function parentOf(index: DocIndex, selection: Selection): NavigationResult {
+  switch (selection.kind) {
+    case 'blocks': {
+      const container = containerOf(index, selection.focus);
+      return container === null ? stay : select(index, container.block.id);
+    }
+    case 'branchLabel': {
+      const block = index.branches.get(selection.branch)?.block;
+      return block === undefined ? stay : select(index, block.id);
+    }
+    case 'missingDefault':
+      return index.blocks.has(selection.block) ? select(index, selection.block) : stay;
+    case 'head':
+    case 'fold':
+    case 'peek':
+      return stay;
   }
 }
 
@@ -128,6 +157,7 @@ function fromHead(index: DocIndex, diagram: Id, navigation: Navigation): Navigat
     case 'unit':
       return navigation.direction === 'down' ? firstOf(index, diagram) : stay;
     case 'branch':
+    case 'parent':
       return stay;
     case 'diagram':
       return neighbourDiagram(index, diagram, navigation.direction);
