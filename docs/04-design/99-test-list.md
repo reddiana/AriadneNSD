@@ -1739,29 +1739,29 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 
 ### [단위] `apps/web/src/shell/messages.test.ts`
 
-screen language · Korean particles in the shell notices (BUG-26). Vitest · 테스트 3개. 파일 전체가 확인하는 것: [[defects#BUG-26|BUG-26]].
+화면 언어 · 셸 알림의 한국어 조사 (BUG-26). Vitest · 테스트 3개. 파일 전체가 확인하는 것: [[defects#BUG-26|BUG-26]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0320 | 자리표시자를 채우고 정의되지 않은 것은 그대로 둔다 | - |
 | T-0530 | 셸 카탈로그는 모든 언어에 모든 키가 있고 자리표시가 같음 | [[03-quality-attribute-scenarios#1. 목록\|QA-13]], [[01-requirements#^r-nfr\|R-NFR-04]] |
-| T-2640 | a file name behind closing quotes takes the right particle: “a.ns.svg”를, “합병정렬”을 | [[defects#BUG-26\|BUG-26]] |
+| T-2640 | 닫는 따옴표 뒤의 파일 이름에도 맞는 조사가 붙는다: “a.ns.svg”를, “합병정렬”을 | [[defects#BUG-26\|BUG-26]] |
 
 ^t-apps-web-src-shell-messages-test-ts
 
 ### [단위] `packages/core/src/i18n/fill-placeholders.test.ts`
 
-Korean particles after placeholders (BUG-26). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[defects#BUG-26|BUG-26]].
+자리 표시 뒤의 한국어 조사 (BUG-26). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[defects#BUG-26|BUG-26]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2631 | 을(를) follows the final consonant of a Hangul name: 재귀를, 합병정렬을 | [[defects#BUG-26\|BUG-26]] |
-| T-2632 | the other pairs 이(가) · 은(는) · 와(과) pick their form the same way | [[defects#BUG-26\|BUG-26]] |
-| T-2633 | 으로(로) takes 로 after no final consonant and after ㄹ | [[defects#BUG-26\|BUG-26]] |
-| T-2634 | a name ending in a digit follows the Korean reading of the digit | [[defects#BUG-26\|BUG-26]] |
-| T-2635 | a name ending in a Latin letter follows the Korean letter name (L M N R have a final consonant) | [[defects#BUG-26\|BUG-26]] |
-| T-2636 | closing quotes and marks after the placeholder are kept and skipped; marks inside the name are skipped | [[defects#BUG-26\|BUG-26]] |
-| T-2637 | a missing value, a text without a particle, and other languages stay as they were | [[defects#BUG-26\|BUG-26]] |
+| T-2631 | 을(를)은 한글 이름의 받침을 따른다: 재귀를, 합병정렬을 | [[defects#BUG-26\|BUG-26]] |
+| T-2632 | 다른 쌍 이(가) · 은(는) · 와(과)도 같은 방식으로 고른다 | [[defects#BUG-26\|BUG-26]] |
+| T-2633 | 으로(로)는 받침이 없거나 ㄹ 받침 뒤에서 로가 된다 | [[defects#BUG-26\|BUG-26]] |
+| T-2634 | 숫자로 끝나는 이름은 그 숫자의 우리말 읽기를 따른다 | [[defects#BUG-26\|BUG-26]] |
+| T-2635 | 영문자로 끝나는 이름은 그 글자 이름의 우리말 읽기를 따른다(L M N R은 받침 있음) | [[defects#BUG-26\|BUG-26]] |
+| T-2636 | 자리 표시 뒤의 닫는 따옴표와 기호는 남기고 건너뛰며, 이름 안의 기호도 건너뛴다 | [[defects#BUG-26\|BUG-26]] |
+| T-2637 | 값이 없는 자리, 조사가 없는 글, 다른 언어는 그대로 둔다 | [[defects#BUG-26\|BUG-26]] |
 
 ^t-packages-core-src-i18n-fill-placeholders-test-ts
 
@@ -1829,8 +1829,8 @@ Korean particles after placeholders (BUG-26). Vitest · 테스트 7개. 파일 �
 | T-2301 | 만들 수 있는 블록 종류마다 명령 제목, 드래그 라벨, 툴바 이름이 있다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-2320 | 독일어의 풀기 · 접기 알림은 툴바처럼 If와 Case를 Verzweigung과 Fallauswahl로 부른다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-2321 | 독일어에서는 블록 종류마다 풀기 · 접기 알림이 툴바의 이름을 그대로 쓴다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2638 | the recursive-open notice names the Method with the right particle: 재귀를, 합병정렬을 | [[defects#BUG-26\|BUG-26]] |
-| T-2639 | no Korean notice shows the literal 을(를) · 이(가) · 은(는) after it is filled | [[defects#BUG-26\|BUG-26]] |
+| T-2638 | 재귀 펴 보기 알림은 Method 이름에 맞는 조사를 붙인다: 재귀를, 합병정렬을 | [[defects#BUG-26\|BUG-26]] |
+| T-2639 | 채운 뒤의 한국어 알림에는 을(를) · 이(가) · 은(는)이 그대로 남지 않는다 | [[defects#BUG-26\|BUG-26]] |
 
 ^t-packages-editor-src-i18n-messages-test-ts
 
