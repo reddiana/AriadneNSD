@@ -16,7 +16,7 @@ function topologicalSortWith(words: TopologicalSortWords): ReadonlyArray<Diagram
         words.countInDegrees,
         [
           'indeg = {v: 0 for v in graph}',
-          ['for', 'for u in graph', [['for', 'for v in graph[u]', ['indeg[v] += 1']]]],
+          ['while', 'for u in graph', [['while', 'for v in graph[u]', ['indeg[v] += 1']]]],
         ],
       ],
       `q = deque(v for v in graph if indeg[v] == 0)    # ${words.noIncoming}`,
@@ -28,7 +28,7 @@ function topologicalSortWith(words: TopologicalSortWords): ReadonlyArray<Diagram
           'u = q.popleft()',
           'order.append(u)',
           [
-            'for',
+            'while',
             'for v in graph[u]',
             ['indeg[v] -= 1', ['if', 'indeg[v] == 0', ['q.append(v)'], ['']]],
           ],

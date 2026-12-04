@@ -13,7 +13,6 @@ import type {
   Doc,
   DoWhile,
   Endless,
-  For,
   Id,
   If,
   Parallel,
@@ -93,11 +92,10 @@ function insetsOfItem(insets: Insets, isLast: boolean): Insets {
 const conditionSide = {
   while: 'top',
   doWhile: 'bottom',
-  for: 'top',
-} as const satisfies Record<(While | DoWhile | For)['kind'], 'top' | 'bottom'>;
+} as const satisfies Record<(While | DoWhile)['kind'], 'top' | 'bottom'>;
 
 /** A loop's body lies right of its strip; a condition below the body takes its bottom. */
-function insetsOfLoopBody(insets: Insets, block: While | DoWhile | For): Insets {
+function insetsOfLoopBody(insets: Insets, block: While | DoWhile): Insets {
   const bottom = conditionSide[block.kind] === 'bottom' ? 0 : insets.bottom;
   return { left: 0, right: insets.right, bottom };
 }
@@ -447,7 +445,6 @@ function nameText(words: CallTextContext, block: Block): string {
     case 'case':
     case 'while':
     case 'doWhile':
-    case 'for':
     case 'exit':
     case 'parallel':
       return block.text;
@@ -591,7 +588,6 @@ function measureBlockOnce(context: Context, block: Block, at: ShownAt, insets: I
       return measureCall(context, block, at);
     case 'while':
     case 'doWhile':
-    case 'for':
       return measureLoop(context, block, at, insets);
     case 'endless':
       return measureEndless(context, block, at, insets);
@@ -621,7 +617,7 @@ function measureBody(context: Context, owner: Id, seq: Seq, at: ShownAt, insets:
 
 function measureLoop(
   context: Context,
-  block: While | DoWhile | For,
+  block: While | DoWhile,
   at: ShownAt,
   insets: Insets,
 ): Measure {
@@ -983,7 +979,6 @@ function placeBlock(
       return;
     case 'while':
     case 'doWhile':
-    case 'for':
       if (measure.kind === 'loop') {
         placeLoop(context, block, box, measure, at, insets);
       }
@@ -1082,7 +1077,7 @@ function placeBody(
 
 function placeLoop(
   context: Context,
-  block: While | DoWhile | For,
+  block: While | DoWhile,
   box: Box,
   measure: Extract<Measure, { kind: 'loop' }>,
   at: ShownAt,

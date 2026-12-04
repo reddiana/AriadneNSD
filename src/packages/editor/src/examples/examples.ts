@@ -79,8 +79,8 @@ export const examples: ReadonlyArray<ExampleInfo> = [
       de: 'Kürzester Weg nach Dijkstra',
     },
     {
-      ko: '겹친 While · For · If',
-      en: 'Nested While · For · If',
+      ko: '겹친 While · If',
+      en: 'Nested While · If',
       de: 'Verschachtelte Schleifen und Verzweigungen',
     },
     dijkstra,

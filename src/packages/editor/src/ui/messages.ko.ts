@@ -26,7 +26,6 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'block.if': 'If',
   'block.case': 'Case',
   'block.while': 'While',
-  'block.for': 'For',
   'block.doWhile': 'Do-While',
   'block.endless': '무한 반복',
   'block.exit': '탈출',

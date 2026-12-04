@@ -17,15 +17,15 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 440 | - | 493 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 442 | - | 495 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 310 | - | 346 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 47 | 83 | - | 153 |
-| [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
+| [[#5. 파일\|파일]] | 18 | 169 | 248 | - | 435 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
-| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 174 | - | 176 |
+| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 173 | - | 175 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 87 | 290 | 1325 | 5 | 1707 |
+| 합계 | 87 | 290 | 1330 | 5 | 1712 |
 
 ## 읽는 법
 
@@ -48,7 +48,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 | --- | --- | :---: |
 | T-0001 | 새 다이어그램을 만들고, 블록을 삽입하고, 저장한다 | [[01-requirements#^at\|AT-01]] |
 | T-0002 | 저장한 파일을 다시 열면 같은 그림이고, 다시 저장하면 같은 바이트다 | [[01-requirements#^at\|AT-02]] |
-| T-0003 | 블록 종류 여섯, 감싸기와 풀기, 복사와 붙여넣기, 분기 삽입과 삭제, If 라벨 편집 | [[01-requirements#^at\|AT-03]] |
+| T-0003 | five block kinds, wrap and unwrap, copy and paste, add and delete branches, edit an If label | [[01-requirements#^at\|AT-03]] |
 | T-0004 | 키보드만으로 AT-01 | [[01-requirements#^at\|AT-04]], [[01-requirements#^r-nfr\|R-NFR-05]] |
 | T-0005 | `a`+`i` 바로 뒤에 입력한 텍스트는 쉬지 않고 쳐도 새 블록에 들어간다 | [[01-requirements#^at\|AT-04]] |
 | T-0006 | 텍스트를 입력하는 중의 `Ctrl`+`S`는 편집을 완료하고 저장한다 | [[01-requirements#^at\|AT-04]] |
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 36개, 테스트 493개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 37개, 테스트 495개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -588,10 +588,11 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/clipboard/clip-format.test.ts`
 
-클립보드 형식(03-editor 3.3). Vitest · 테스트 5개.
+클립보드 형식(03-editor 3.3). Vitest · 테스트 6개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
+| T-2552 | ADR-0057: a clip copied by an older version, with a For block, reads back as a While | - |
 | T-0200 | 복사한 블록은 다른 프로그램에는 들여쓴 줄들이다 | [[01-requirements#^r-edit\|R-EDIT-10]] |
 | T-0557 | 호출 · 반복 · Case 블록도 들여쓴 줄이 된다 | [[01-requirements#^r-edit\|R-EDIT-10]] |
 | T-0800 | 복사한 호출 블록은 Method 이름을 잃지 않고, 렌더링된 그대로 복사된다 | [[defects#BUG-13\|BUG-13]] |
@@ -896,6 +897,16 @@ id. Vitest · 테스트 5개.
 | T-2004 | 호출 위치에서 블록이 같은 두 영역 중 그려진 것만 접힌다 | [[01-requirements#^r-edit\|R-EDIT-16]] |
 
 ^t-packages-editor-src-model-tree-targets-test-ts
+
+### [단위] `packages/editor/src/no-for-block.test.ts`
+
+there is no For block (ADR-0057). Vitest + happy-dom · 테스트 1개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2553 | ADR-0057: no block kind, command, key, menu entry or message names a For | - |
+
+^t-packages-editor-src-no-for-block-test-ts
 
 ## 3. 키 · 마우스 · 선택
 
@@ -1856,7 +1867,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 42개, 테스트 431개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 43개, 테스트 435개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2269,11 +2280,12 @@ File System Access(06-web 1). Vitest · 테스트 13개.
 
 ### [단위] `apps/web/src/files/share-link.test.ts`
 
-공유 링크의 형식 (R-WEB-05, ADR-0043). Vitest · 테스트 16개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-05]].
+공유 링크의 형식 (R-WEB-05, ADR-0043). Vitest · 테스트 17개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-05]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0910 | deflate-raw로 꾸린 링크에서 적은 이름과 모델을 그대로 읽어 낸다 | - |
+| T-2554 | ADR-0057: a link made by version 1 of the format (with a For block) still opens, as a While | - |
 | T-0911 | CompressionStream이 없으면 JSON을 압축하지 않고 기록하고, 그것도 다시 읽는다 | - |
 | T-0912 | 압축한 링크가 압축하지 않은 것보다 짧고, 라틴 문자가 아닌 문자도 지킨다 | - |
 | T-0913 | 다른 버전의 공유 링크와 공유 링크가 아닌 fragment를 가린다 | - |
@@ -2550,6 +2562,18 @@ base64 인코딩. Vitest · 테스트 2개.
 
 ^t-packages-core-src-format-base64-test-ts
 
+### [단위] `packages/core/src/format/migrations.test.ts`
+
+format migrations (ADR-0057). Vitest · 테스트 3개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2549 | ADR-0057: version 1 to 2 turns every For into a While, at any nesting, keeping text and ids | - |
+| T-2550 | ADR-0057: forToWhile changes only the kind of For blocks and leaves its input alone | - |
+| T-2551 | ADR-0057: a version 2 file with a "for" block is refused | - |
+
+^t-packages-core-src-format-migrations-test-ts
+
 ### [단위] `packages/core/src/format/model-json.test.ts`
 
 모델 JSON 쓰기. Vitest · 테스트 6개.
@@ -2737,7 +2761,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ## 7. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 16개, 테스트 176개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 16개, 테스트 175개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -2815,7 +2839,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ### [단위] `packages/core/src/layout/layout.test.ts`
 
-레이아웃: 블록 · 짧은 분기 · 클릭 영역 · 헤더(02-layout 1.5) · 여러 다이어그램(02-layout 1.7) · 속성 · 크기. 속성 기반 (fast-check) · 테스트 38개. 파일 전체가 확인하는 것: [[ux-decisions|UX SB1]].
+레이아웃: 블록 · 짧은 분기 · 클릭 영역 · 헤더(02-layout 1.5) · 여러 다이어그램(02-layout 1.7) · 속성 · 크기. 속성 기반 (fast-check) · 테스트 37개. 파일 전체가 확인하는 것: [[ux-decisions|UX SB1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2826,7 +2850,6 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | T-0443 | 02-layout 1.3: 줄의 블록들은 틈 없이 붙는다 | - |
 | T-0444 | 02-layout 1.4: While은 조건 칸이 위에, 본문이 22px 오른쪽에 있다 | - |
 | T-0445 | 02-layout 1.4: Do-While은 조건 칸이 아래에 있다 | - |
-| T-0446 | For는 While처럼 측정한다 | [[ux-decisions\|UX FB1]] |
 | T-0447 | 02-layout 1.4: 반복의 조건 칸은 조건이 필요한 만큼 넓다 | - |
 | T-0448 | 02-layout 1.4: If의 조건 칸 높이는 조건 + 여백 + 라벨 줄 16px다 | - |
 | T-0449 | 02-layout 1.4: If의 폭은 적어도 조건 + 2·pad-x + 70px다 | - |

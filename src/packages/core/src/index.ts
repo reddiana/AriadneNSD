@@ -15,7 +15,6 @@ export type {
   Endless,
   Exit,
   FoldMark,
-  For,
   Head,
   Id,
   If,
@@ -262,6 +261,7 @@ export { createContent, createDoc, defaultSettings } from './commands/new-docume
 // File format (docs/05-spec/01-file-format.md).
 export type { KeptSettings, LoadedDoc } from './format/model-json';
 export { currentFormatVersion, serializeModelJson } from './format/model-json';
+export { forToWhile } from './format/migrations';
 export type {
   ContentCheck,
   OpenFailureReason,

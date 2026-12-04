@@ -21,7 +21,7 @@ export function largeDocumentFile(count: number): string {
   }));
   const model = {
     format: 'ariadne-nsd',
-    version: 1,
+    version: 2,
     settings: { textKind: 'plain', theme: 'default', headStyle: 'shape' },
     diagrams: [{ id: 'd1', body }],
     view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
@@ -29,7 +29,7 @@ export function largeDocumentFile(count: number): string {
   return [
     '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">',
     '  <metadata>',
-    `    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1"><![CDATA[${JSON.stringify(model)}]]></ans:document>`,
+    `    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="2"><![CDATA[${JSON.stringify(model)}]]></ans:document>`,
     '  </metadata>',
     '</svg>',
   ].join('\n');

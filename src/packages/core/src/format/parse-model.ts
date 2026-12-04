@@ -491,8 +491,7 @@ function readBlock(reader: Reader, at: string, value: unknown): Block | null {
       return { id, kind: 'case', text, arms, otherwise };
     }
     case 'while':
-    case 'doWhile':
-    case 'for': {
+    case 'doWhile': {
       const { kind } = value;
       const fields = readObject(reader, at, value, ['id', 'kind', 'text', 'body', 'folds']);
       const id = readId(reader, `${at}.id`, value.id, 'b');

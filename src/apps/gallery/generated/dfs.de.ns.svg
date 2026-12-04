@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="478" height="524" viewBox="0 0 478 524">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="29b9a0da59f07b49d06dfd889965335333721d36b395548879140eb6f67ded7b"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="2" drawing-sha256="29b9a0da59f07b49d06dfd889965335333721d36b395548879140eb6f67ded7b"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 1,
+  "version": 2,
   "settings": {
     "textKind": "plain",
     "theme": "default",
@@ -25,7 +25,7 @@
         },
         {
           "id": "b2",
-          "kind": "for",
+          "kind": "while",
           "text": "for v in graph    # jede Zusammenhangskomponente",
           "body": [
             {
@@ -81,7 +81,7 @@
         },
         {
           "id": "b8",
-          "kind": "for",
+          "kind": "while",
           "text": "for v in graph[u]",
           "body": [
             {

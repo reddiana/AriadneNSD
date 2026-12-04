@@ -195,7 +195,7 @@ export function wrap(content: Content, args: WrapArgs): Result {
 ```text
 feat(core): 감싸기 명령(R-EDIT-06)
 
-선택 영역을 새 If · While · For로 감싼다. 범위는 같은 부모 아래 연속(ADR-0008).
+선택 영역을 새 If · While · Do-While로 감싼다. 범위는 같은 부모 아래 연속(ADR-0008).
 ```
 
 | 종류 | 쓰는 때 |

@@ -210,7 +210,6 @@ function outlineBlock(block: ModelBlock): string {
       return `${head}[${[...arms, ...otherwise].join(' | ')}]`;
     }
     case 'while':
-    case 'for':
     case 'doWhile':
       return `${head}[${outline(block.body ?? [])}]`;
     default:

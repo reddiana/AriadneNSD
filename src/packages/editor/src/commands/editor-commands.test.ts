@@ -1104,9 +1104,9 @@ describe('commands on a branch label take blocks (UX BL3, BL4)', () => {
 
   it('T-1657 · UX BL3: on a branch label of an If the If becomes a Case, and the user is told', () => {
     const engine = engineAt('label');
-    engine.run('block.insert.for');
+    engine.run('block.insert.while');
     expect(kindOf(engine, 'i1')).toBe('case');
-    expect(kindsIn(engine, 'i1', 1)).toEqual(['for']);
+    expect(kindsIn(engine, 'i1', 1)).toEqual(['while']);
     expect(notice(engine)).toBe('notice.convertedIfToCase');
     expect(engine.session.state.undo).toHaveLength(1);
   });

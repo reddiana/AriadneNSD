@@ -12,7 +12,6 @@ import type {
   Endless,
   Exit,
   DoWhile,
-  For,
   Id,
   If,
   Parallel,
@@ -152,17 +151,6 @@ export const blockDescriptors = {
     create: (ids: BlockIds, first?: Seq): DoWhile => ({
       id: ids.next('block'),
       kind: 'doWhile',
-      text: '',
-      body: first ?? emptySeq(ids),
-    }),
-  },
-  for: {
-    group: 'loop',
-    text: 'condition',
-    branches: null,
-    create: (ids: BlockIds, first?: Seq): For => ({
-      id: ids.next('block'),
-      kind: 'for',
       text: '',
       body: first ?? emptySeq(ids),
     }),
@@ -393,7 +381,6 @@ export function childSeqs(block: Block): ReadonlyArray<ChildSeq> {
       return block.branches.map((branch, armIndex) => ofBranch(branch, 'parallel', armIndex));
     case 'while':
     case 'doWhile':
-    case 'for':
     case 'endless':
       return [{ seq: block.body, owner: block.id, branch: null, slot: 'body', armIndex: -1 }];
   }
@@ -447,7 +434,6 @@ export function withChildSeqs(block: Block, change: (child: ChildSeq) => ChildCh
     }
     case 'while':
     case 'doWhile':
-    case 'for':
     case 'endless': {
       const body = change({
         seq: block.body,
@@ -504,7 +490,6 @@ export function shapeProblem(block: Block): string | null {
     case 'call':
     case 'while':
     case 'doWhile':
-    case 'for':
     case 'endless':
       return null;
     case 'if':

@@ -34,7 +34,7 @@ type RawBlock =
       readonly arms: ReadonlyArray<{ readonly label: string; readonly body: RawSeq }>;
       readonly otherwise: RawBranch | null;
     }
-  | { readonly kind: 'while' | 'doWhile' | 'for'; readonly text: string; readonly body: RawSeq }
+  | { readonly kind: 'while' | 'doWhile'; readonly text: string; readonly body: RawSeq }
   | { readonly kind: 'endless'; readonly body: RawSeq }
   | { readonly kind: 'exit'; readonly text: string }
   | { readonly kind: 'parallel'; readonly text: string; readonly branches: ReadonlyArray<RawSeq> }
@@ -115,7 +115,7 @@ function rawBlock(depth: number): fc.Arbitrary<RawBlock> {
       otherwise: fc.option(branch, { nil: null }),
     }),
     fc.record({
-      kind: fc.constantFrom('while' as const, 'doWhile' as const, 'for' as const),
+      kind: fc.constantFrom('while' as const, 'doWhile' as const),
       text,
       body,
     }),
@@ -180,7 +180,6 @@ function numberDoc(
         };
       case 'while':
       case 'doWhile':
-      case 'for':
         return { id, kind: raw.kind, text: raw.text, body: seq(raw.body) };
       case 'call':
         return {

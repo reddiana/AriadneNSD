@@ -29,7 +29,7 @@ export type BlockSpec =
   | string
   | readonly ['if', string, ReadonlyArray<BlockSpec>, ReadonlyArray<BlockSpec>]
   | readonly ['case', string, ReadonlyArray<readonly [string, ReadonlyArray<BlockSpec>]>]
-  | readonly ['while' | 'doWhile' | 'for', string, ReadonlyArray<BlockSpec>]
+  | readonly ['while' | 'doWhile', string, ReadonlyArray<BlockSpec>]
   | readonly ['endless', ReadonlyArray<BlockSpec>]
   | readonly ['exit', string]
   | readonly ['parallel', string, ReadonlyArray<ReadonlyArray<BlockSpec>>]
@@ -150,7 +150,6 @@ function buildBlock(
     }
     case 'while':
     case 'doWhile':
-    case 'for':
       return { id, kind: spec[0], text: spec[1], body: buildSeq(spec[2], ids, methodByHead) };
     case 'endless':
       return { id, kind: 'endless', body: buildSeq(spec[1], ids, methodByHead) };

@@ -30,7 +30,7 @@ const kinds = ruleTable('### 블록 종류', ['종류', '분류']);
 const rowKinds: Readonly<Record<string, ReadonlyArray<BlockKind>>> = {
   처리: ['process'],
   탈출: ['exit'],
-  'While · For · Do-While': ['while', 'for', 'doWhile'],
+  'While · Do-While': ['while', 'doWhile'],
   '무한 반복': ['endless'],
   If: ['if'],
   Case: ['case'],

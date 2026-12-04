@@ -124,7 +124,7 @@ const containerRows: Readonly<Record<string, Row>> = {
     cell('접지 않는다', () => refusesAll(select.head('d1'), 'view.fold.toggle')),
     cell('할 수 있다', () => editsInside('a')),
   ],
-  '반복 블록(While · For · Do-While · 무한 반복)': [
+  '반복 블록(While · Do-While · 무한 반복)': [
     cell('블록 자신(조건 칸과 띠)', async () => {
       expect(await copied(select.block('w'))).toBe('while(w)[w1 w2]');
       const engine = rulesEngine();

@@ -118,7 +118,7 @@ test.describe('in-memory files (Chromium: File System Access)', () => {
     expect(await writtenText(page, 'Untitled.ns.svg')).toBe(first);
   });
 
-  test('T-0003 · AT-03: six block kinds, wrap and unwrap, copy and paste, add and delete branches, edit an If label', async ({
+  test('T-0003 · AT-03: five block kinds, wrap and unwrap, copy and paste, add and delete branches, edit an If label', async ({
     page,
   }) => {
     await processBlocks(page, 'start', 'p1');
@@ -126,14 +126,13 @@ test.describe('in-memory files (Chromium: File System Access)', () => {
       ['i', 'c1'],
       ['k', 'k1'],
       ['w', 'w1'],
-      ['f', 'f1'],
       ['d', 'd1'],
     ] as const) {
       await press(page, 'a', letter);
       await typeText(page, text);
     }
     expect(await savedOutline(page)).toBe(
-      'P(start) P(p1) I(c1)[Y: E | N: E] K(k1)[1: E | 2: E | D: E] W(w1)[E] F(f1)[E] D(d1)[E]',
+      'P(start) P(p1) I(c1)[Y: E | N: E] K(k1)[1: E | 2: E | D: E] W(w1)[E] D(d1)[E]',
     );
 
     // Wrap p1 in a While, then unwrap it again.
@@ -425,7 +424,7 @@ test.describe('in-memory files (Chromium: File System Access)', () => {
     // The model JSON as a chat AI shows it: in a code block, indented.
     const model = {
       format: 'ariadne-nsd',
-      version: 1,
+      version: 2,
       settings: { textKind: 'plain', theme: 'default', headStyle: 'title', locale: 'en' },
       diagrams: [
         {

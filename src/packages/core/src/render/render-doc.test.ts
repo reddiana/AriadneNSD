@@ -13,7 +13,6 @@ import {
   doWhileBlock,
   endlessBlock,
   exitBlock,
-  forBlock,
   ifBlock,
   largeDoc,
   parallelBlock,
@@ -57,7 +56,7 @@ const sample: Doc = docOf(
     branch('r14', [process('b15', 'error')]),
   ),
   doWhileBlock('b16', 'retry > 0', [process('b17', 'retry ← retry - 1')]),
-  forBlock('b18', 'k ← 1 .. 10', [process('b19', 'print(k)')]),
+  whileBlock('b18', 'k ← 1 .. 10', [process('b19', 'print(k)')]),
 );
 
 describe('render', () => {
@@ -351,7 +350,7 @@ describe('render: golden files (02-test-architecture 3)', () => {
       docOf(
         whileBlock('b1', 'i < n', [process('b2', 'i ← i + 1')]),
         doWhileBlock('b3', 'retry > 0', [process('b4', 'retry ← retry - 1')]),
-        forBlock('b5', 'k ← 1 .. 10', [process('b6', 'print(k)')]),
+        whileBlock('b5', 'k ← 1 .. 10', [process('b6', 'print(k)')]),
       ),
     ],
     [

@@ -202,8 +202,8 @@ try {
   await move('j', 'Down');
   await step('Enter', 'Edit block', 250);
   await type('n = len(a)');
-  // The first loop: the For first, then its body: the sift-down logic, written right there.
-  await step('a f', 'Insert For', 700);
+  // The first loop: the While first, then its body: the sift-down logic, written right there.
+  await step('a w', 'Insert While', 700);
   await type('for i in range(n // 2 - 1, -1, -1)');
   await move('j', 'Into the loop body');
   await step('a w', 'Insert While', 700);
@@ -246,8 +246,8 @@ try {
   await type('sift_down(a, i, n)');
   await wait(800);
   // The second loop: after the first one.
-  await step('Control+ArrowUp', 'Up to the For', 600);
-  await step('a f', 'Insert For', 700);
+  await step('Control+ArrowUp', 'Up to the While', 600);
+  await step('a w', 'Insert While', 700);
   await type('for end in range(n - 1, 0, -1)');
   await move('j', 'Into the loop body');
   await step('Enter', 'Edit block', 250);

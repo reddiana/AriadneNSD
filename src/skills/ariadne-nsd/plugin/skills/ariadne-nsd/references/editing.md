@@ -12,7 +12,7 @@ Change the model JSON the script's `read` printed, then `check`, `save` and `lin
 | --- | --- |
 | Add a step | A new block with the next `b` id, in the `body` where it goes |
 | Remove a step | Delete the block (with everything inside it). If its body is now empty, add an empty process |
-| Put steps in a loop or an If | A new `for` / `while` / `if` block with the steps (same ids) as its `body` / `yes` |
+| Put steps in a loop or an If | A new `while` / `if` block with the steps (same ids) as its `body` / `yes` |
 | Take the loop or If away, keep its steps | Put its body's blocks (same ids) where the block was |
 | Turn an else-if chain into a Case | One `case` block (new id) whose arms hold the branches' blocks (same ids). Arms and `otherwise` take new `r` ids |
 | Rename a Method | Change its `head.text`. Calls with a `local` target show the new name by themselves |
@@ -30,20 +30,20 @@ Change the model JSON the script's `read` printed, then `check`, `save` and `lin
 Before (`check` says `Next free ids: d2 b7 r5 f1`):
 
 ```json
-{"format":"ariadne-nsd","version":1,"settings":{"textKind":"plain","theme":"default","headStyle":"title","locale":"en"},"diagrams":[{"id":"d1","head":{"kind":"method","text":"sortPairs(a)"},"body":[{"id":"b1","kind":"if","text":"a[0] > a[1]","yes":{"id":"r1","body":[{"id":"b2","kind":"process","text":"t = a[0]\na[0] = a[1]\na[1] = t"}]},"no":{"id":"r2","body":[{"id":"b3","kind":"process","text":""}]}},{"id":"b4","kind":"if","text":"a[2] > a[3]","yes":{"id":"r3","body":[{"id":"b5","kind":"process","text":"t = a[2]\na[2] = a[3]\na[3] = t"}]},"no":{"id":"r4","body":[{"id":"b6","kind":"process","text":""}]}}]}],"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}}
+{"format":"ariadne-nsd","version":2,"settings":{"textKind":"plain","theme":"default","headStyle":"title","locale":"en"},"diagrams":[{"id":"d1","head":{"kind":"method","text":"sortPairs(a)"},"body":[{"id":"b1","kind":"if","text":"a[0] > a[1]","yes":{"id":"r1","body":[{"id":"b2","kind":"process","text":"t = a[0]\na[0] = a[1]\na[1] = t"}]},"no":{"id":"r2","body":[{"id":"b3","kind":"process","text":""}]}},{"id":"b4","kind":"if","text":"a[2] > a[3]","yes":{"id":"r3","body":[{"id":"b5","kind":"process","text":"t = a[2]\na[2] = a[3]\na[3] = t"}]},"no":{"id":"r4","body":[{"id":"b6","kind":"process","text":""}]}}]}],"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}}
 ```
 
 After: `b2` moved into the new Method `d2`, `b5` deleted, two call blocks `b7` and `b8`:
 
 ```json
-{"format":"ariadne-nsd","version":1,"settings":{"textKind":"plain","theme":"default","headStyle":"title","locale":"en"},"diagrams":[{"id":"d1","head":{"kind":"method","text":"sortPairs(a)"},"body":[{"id":"b1","kind":"if","text":"a[0] > a[1]","yes":{"id":"r1","body":[{"id":"b7","kind":"call","target":{"kind":"local","diagram":"d2"},"args":"a, 0, 1","result":""}]},"no":{"id":"r2","body":[{"id":"b3","kind":"process","text":""}]}},{"id":"b4","kind":"if","text":"a[2] > a[3]","yes":{"id":"r3","body":[{"id":"b8","kind":"call","target":{"kind":"local","diagram":"d2"},"args":"a, 2, 3","result":""}]},"no":{"id":"r4","body":[{"id":"b6","kind":"process","text":""}]}}]},{"id":"d2","head":{"kind":"method","text":"swap(a, i, j)"},"body":[{"id":"b2","kind":"process","text":"t = a[i]\na[i] = a[j]\na[j] = t"}]}],"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}}
+{"format":"ariadne-nsd","version":2,"settings":{"textKind":"plain","theme":"default","headStyle":"title","locale":"en"},"diagrams":[{"id":"d1","head":{"kind":"method","text":"sortPairs(a)"},"body":[{"id":"b1","kind":"if","text":"a[0] > a[1]","yes":{"id":"r1","body":[{"id":"b7","kind":"call","target":{"kind":"local","diagram":"d2"},"args":"a, 0, 1","result":""}]},"no":{"id":"r2","body":[{"id":"b3","kind":"process","text":""}]}},{"id":"b4","kind":"if","text":"a[2] > a[3]","yes":{"id":"r3","body":[{"id":"b8","kind":"call","target":{"kind":"local","diagram":"d2"},"args":"a, 2, 3","result":""}]},"no":{"id":"r4","body":[{"id":"b6","kind":"process","text":""}]}}]},{"id":"d2","head":{"kind":"method","text":"swap(a, i, j)"},"body":[{"id":"b2","kind":"process","text":"t = a[i]\na[i] = a[j]\na[j] = t"}]}],"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}}
 ```
 
 ## Reviewing
 
 Things worth pointing out, with the block's text so the user finds it:
 
-- A `while` whose body never changes what its condition tests (an endless loop), an `endless` loop with no `exit` in it where the description says it ends, or a `for` that should be a `while` (it does not count).
+- A `while` whose body never changes what its condition tests (an endless loop), an `endless` loop with no `exit` in it where the description says it ends, or a counting `while` (text `for i = …`) that does not count.
 - An If whose two branches hold the same steps, or whose condition is always true or false where it stands.
 - An empty branch that the description says should do something, or an If with an empty `no` that would read better as a guard.
 - A Case without `otherwise` where a value can fall through.

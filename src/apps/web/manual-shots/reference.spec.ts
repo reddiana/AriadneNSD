@@ -77,7 +77,6 @@ test('blocks, insert hint, branches, move', async ({ page }) => {
   for (const [letter, text] of [
     ['k', 'cmd'],
     ['w', 'i < n'],
-    ['f', 'for i ← 1 to n'],
     ['d', 'until done'],
   ] as const) {
     await press(page, 'a', letter);

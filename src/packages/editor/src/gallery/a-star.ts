@@ -31,7 +31,7 @@ function aStarWith(words: AStarWords): ReadonlyArray<DiagramSpec> {
             [''],
           ],
           [
-            'for',
+            'while',
             'for v, w in graph[u]',
             [
               'tentative = g[u] + w',

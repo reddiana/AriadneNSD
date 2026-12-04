@@ -128,7 +128,7 @@ type Row = readonly [
 const cell = (doc: string, check?: () => void | Promise<void>): Entry =>
   check === undefined ? { doc } : { doc, check };
 
-const loops = ['while', 'for', 'doWhile'] as const;
+const loops = ['while', 'doWhile'] as const;
 const forEach = async <T>(
   items: ReadonlyArray<T>,
   check: (item: T) => Promise<void> | void,
@@ -164,7 +164,7 @@ const rows: Readonly<Record<string, Row>> = {
     cell('텍스트의 인라인 에디터를 연다', () => opensText('exit')),
     cell('—'),
   ],
-  'While · For · Do-While': [
+  'While · Do-While': [
     cell('반복 블록', () => {
       for (const kind of loops) {
         expect(isLoop(blockOf[kind]), kind).toBe(true);

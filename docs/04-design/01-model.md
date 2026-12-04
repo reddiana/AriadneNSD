@@ -101,7 +101,7 @@ type FoldMark = {
 ### 1.4 블록
 
 ```ts
-type Block = Process | If | Case | While | DoWhile | For | Endless | Exit | Parallel | Call;
+type Block = Process | If | Case | While | DoWhile | Endless | Exit | Parallel | Call;
 
 type Process = { id: Id; kind: 'process'; text: string };
 
@@ -119,9 +119,8 @@ type Case = {
 type Branch = { id: Id; label?: string; body: Seq };  // If의 분기와 default 분기. 라벨이 없으면 편집기가 정한 텍스트를 보인다
 type Arm = { id: Id; label: string; body: Seq };      // Case의 분기. 라벨 (예: 1, 'a'..'z')
 
-type While   = { id: Id; kind: 'while';   text: string; body: Seq };
+type While   = { id: Id; kind: 'while';   text: string; body: Seq };  // 횟수 반복도 While이다: text가 `for i ← 0 to n − 1`로 시작한다 → ADR-0057
 type DoWhile = { id: Id; kind: 'doWhile'; text: string; body: Seq };  // Do-While과 Repeat-Until은 모양이 같고 텍스트만 다르다
-type For     = { id: Id; kind: 'for';     text: string; body: Seq };
 
 type Endless  = { id: Id; kind: 'endless'; body: Seq };              // 무한 반복: 텍스트 없음
 type Exit     = { id: Id; kind: 'exit'; text: string };             // 탈출: break, return x …
