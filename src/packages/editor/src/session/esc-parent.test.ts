@@ -110,6 +110,23 @@ describe('Esc: one level out (UX M102)', () => {
   });
 });
 
+describe('Esc at the top level (UX M102 Q2)', () => {
+  it('T-2547 · UX M102: a top-level block goes to the header; from the header Esc twice clears', () => {
+    const content = contentOf([proc('a'), whileBlock('w', [proc('b')])]);
+    const engine = testEngine({
+      ...content,
+      diagrams: content.diagrams.map((d) => ({ ...d, head: { kind: 'event', text: 'main' } })),
+    });
+    select(engine, 'b');
+    engine.keys('Escape', 'Escape');
+    expect(engine.session.state.selection).toEqual({ kind: 'head', diagram: 'd1' });
+    engine.keys('Escape');
+    expect(notice(engine)).toBe('notice.escAgain');
+    engine.keys('Escape');
+    expect(engine.session.state.selection).toBeNull();
+  });
+});
+
 describe('Esc in a fold region (UX M102)', () => {
   const fold = (id: Id, first: Id, last: Id): FoldMark => ({ id, first, last });
   const engineOn = (blocks: ReadonlyArray<Block>, folds: ReadonlyArray<FoldMark>): TestEngine => {
