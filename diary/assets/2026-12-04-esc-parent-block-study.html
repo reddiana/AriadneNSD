@@ -102,7 +102,7 @@ code, kbd { font-family: var(--mono); font-size: 12.5px; }
         <ul><li>맨 바깥 블록에서 <kbd>Esc</kbd>는 그 다이어그램의 헤더로, 헤더에서 <kbd>Esc</kbd>는 알림 → 해제입니다. 새 선택의 종류가 없어 지금 있는 명령이 그대로 듣습니다(복사 = 다이어그램, <kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>↓</kbd> = 순서).</li>
           <li><span class="bad">헤더가 없는 다이어그램(아래 줄)은 선택할 헤더가 없어 지금처럼 알림 → 해제입니다.</span></li></ul>
       </article>
-      <article class="card"><header><span class="tag">2번</span><h3>새 선택 "다이어그램 전체" (헤더가 없어도)</h3></header>
+      <article class="card"><header><span class="tag">2번</span><h3>새 선택 "다이어그램 전체" (헤더가 있어도 없어도)</h3><span class="badge">정함 (2026-12-04)</span></header>
         <div class="strip" data-opt="q2whole"></div>
         <ul><li>헤더가 있든 없든 맨 바깥 블록에서 <kbd>Esc</kbd>는 다이어그램 전체(바깥 테두리)를 선택합니다.</li>
           <li><span class="bad">새 선택의 종류라 정할 것이 많습니다: 그 선택에서 복사 · 삭제 · 삽입 · 이동 · <kbd>Enter</kbd>가 무엇을 하는지, 헤더 선택과 무엇이 다른지, 그리는 모습.</span> 헤더가 있는 다이어그램에서는 헤더 선택과 거의 같은 일을 합니다.</li></ul>
@@ -148,7 +148,7 @@ code, kbd { font-family: var(--mono); font-size: 12.5px; }
     <h2>답하실 것</h2>
     <div class="sum"><ol>
       <li>Q1: 정함(1번, 구현함).</li>
-      <li>Q2: 1번(추천) · 2번 · 3번 가운데 하나.</li>
+      <li>Q2: 정함(2번, 추천은 1번). 메인테이너: "헤더가 있어도 맨 바깥에서 ESC는 다이어그램 전체를 선택한다구요". 그 선택에서 듣는 명령은 헤더 선택과 같게(복사 = 다이어그램, <kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>↓</kbd> = 순서, 아래 삽입 = 본문 맨 앞)가 Claude의 안입니다.</li>
     </ol></div>
   </section>
 </main>
