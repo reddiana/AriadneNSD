@@ -81,6 +81,7 @@ const text = {
     extract: 'Extract to new Method',
     callSift: 'Call sift_down',
     zoomOut: 'Zoom out',
+    zoomLevel: 'Zoom level',
     click: 'Click',
     doubleClick: 'Double-click',
     tripleClick: 'Triple-click',
@@ -134,6 +135,7 @@ const text = {
     extract: '새 Method로 빼기',
     callSift: 'sift_down 호출',
     zoomOut: '축소',
+    zoomLevel: '배율',
     click: '클릭',
     doubleClick: '더블클릭',
     tripleClick: '세 번 클릭',
@@ -186,6 +188,7 @@ const text = {
     extract: 'In neue Methode extrahieren',
     callSift: 'sift_down aufrufen',
     zoomOut: 'Verkleinern',
+    zoomLevel: 'Zoomstufe',
     click: 'Klick',
     doubleClick: 'Doppelklick',
     tripleClick: 'Dreifachklick',
@@ -988,10 +991,15 @@ async function byMouse(page, wait) {
   await type('a, 0, end');
   await wait(600);
   // The whole drawing: accept the field with a click on the empty canvas, then zoom out by the
-  // toolbar's button (the maintainer, 2026-12-05).
+  // wheel over the toolbar's zoom level, one step per notch (the maintainer, 2026-12-05).
   await click({ x: size / 2, y: size - 90 }, null, { pause: 400 });
+  const level = await pointOf(page.locator('.ans-zoom-level').first());
+  await glide(level.x, level.y, 500);
+  await wait(200);
+  await pill(text.wheel, `${viaToolbar(text.zoomLevel)} › ${text.zoomOut}`, 2600);
   for (let i = 0; i < 7; i += 1) {
-    await click(tool('view.zoom.out'), viaToolbar(text.zoomOut), { pause: 220 });
+    await page.mouse.wheel(0, 100);
+    await wait(260);
   }
   await wait(600);
   process.stdout.write(
