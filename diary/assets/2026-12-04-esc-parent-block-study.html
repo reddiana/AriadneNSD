@@ -69,7 +69,7 @@ code, kbd { font-family: var(--mono); font-size: 12.5px; }
     <span class="part">Q1</span>
     <h2>Q1. 상위 블록으로 가는 키</h2>
     <div class="cards">
-      <article class="card pick"><header><span class="tag">1번</span><h3><kbd>Esc</kbd> 한 번 = 한 단계 위로, 맨 바깥에서는 지금처럼 두 번에 해제</h3><span class="badge">★ Claude의 추천</span></header>
+      <article class="card pick"><header><span class="tag">1번</span><h3><kbd>Esc</kbd> 한 번 = 한 단계 위로, 맨 바깥에서는 지금처럼 두 번에 해제</h3><span class="badge">★ Claude의 추천</span><span class="badge">정함 (2026-12-04)</span></header>
         <div class="strip" data-opt="one"></div>
         <ul><li><b>한 단계에 키 하나.</b> <kbd>Esc</kbd>를 이어 누르면 바깥으로 계속 올라가고, 맨 바깥 블록에서는 지금과 같이 알림 → 해제입니다. 맨 바깥 블록에서 <kbd>Esc</kbd> <kbd>Esc</kbd>의 뜻은 바뀌지 않습니다.</li>
           <li><b>내려가는 키와 짝:</b> 제어 블록에서 <kbd>→</kbd>는 이미 첫 안쪽 블록으로 들어갑니다. <kbd>Esc</kbd>로 나오고 <kbd>→</kbd>로 들어갑니다.</li>
@@ -87,6 +87,30 @@ code, kbd { font-family: var(--mono); font-size: 12.5px; }
         <ul><li><kbd>Esc</kbd>는 지금 그대로(두 번에 해제), 상위로는 새 키. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd>(옆 다이어그램) 옆의 빈 자리입니다. Vim 키는 따로 정합니다.</li>
           <li><b>관례:</b> VS Code의 "선택 영역 확장"(<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>→</kbd>), Helix의 <kbd>Alt</kbd>+<kbd>o</kbd>처럼 "감싼 것으로 넓히기"는 대개 조합 키입니다.</li>
           <li><span class="bad">손이 셋. 자주 쓰는 이동인데 외울 키가 하나 늘고, 맨 위에서 선택을 풀려면 키를 바꿔 <kbd>Esc</kbd> <kbd>Esc</kbd>를 누릅니다.</span></li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Q2</span>
+    <h2>Q2. 상위 블록이 없을 때(맨 바깥 블록)의 <kbd>Esc</kbd></h2>
+    <p class="q">Q1은 1번으로 정해 구현했습니다(지금은 맨 바깥 블록에서 알림 → 해제). 메인테이너: "상위 블록이 없다면 다이어그램을 선택하는게 맞지 않나요?" <b>지금 다이어그램 전체를 대표하는 것은 헤더입니다:</b> 헤더를 선택하고 복사하면 다이어그램 전체가 복사되고, <kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>↓</kbd>는 다이어그램의 순서를 바꿉니다(HC1, Q6). 헤더가 없는 다이어그램에는 다이어그램 전체를 선택하는 방법이 없습니다.</p>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>헤더를 선택 (헤더가 다이어그램을 대표)</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="strip" data-opt="q2head"></div>
+        <div class="strip" data-opt="q2nohead"></div>
+        <ul><li>맨 바깥 블록에서 <kbd>Esc</kbd>는 그 다이어그램의 헤더로, 헤더에서 <kbd>Esc</kbd>는 알림 → 해제입니다. 새 선택의 종류가 없어 지금 있는 명령이 그대로 듣습니다(복사 = 다이어그램, <kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>↓</kbd> = 순서).</li>
+          <li><span class="bad">헤더가 없는 다이어그램(아래 줄)은 선택할 헤더가 없어 지금처럼 알림 → 해제입니다.</span></li></ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>새 선택 "다이어그램 전체" (헤더가 없어도)</h3></header>
+        <div class="strip" data-opt="q2whole"></div>
+        <ul><li>헤더가 있든 없든 맨 바깥 블록에서 <kbd>Esc</kbd>는 다이어그램 전체(바깥 테두리)를 선택합니다.</li>
+          <li><span class="bad">새 선택의 종류라 정할 것이 많습니다: 그 선택에서 복사 · 삭제 · 삽입 · 이동 · <kbd>Enter</kbd>가 무엇을 하는지, 헤더 선택과 무엇이 다른지, 그리는 모습.</span> 헤더가 있는 다이어그램에서는 헤더 선택과 거의 같은 일을 합니다.</li></ul>
+      </article>
+      <article class="card"><header><span class="tag">3번</span><h3>지금 그대로 (알림 → 해제)</h3></header>
+        <div class="strip" data-opt="q2now"></div>
+        <ul><li>헤더로는 지금처럼 <kbd>↑</kbd>(첫 블록에서)나 <kbd>gg</kbd>로 갑니다.</li>
+          <li><span class="bad">맨 바깥에서 "한 단계 위"가 끊깁니다.</span></li></ul>
       </article>
     </div>
   </section>
@@ -123,8 +147,8 @@ code, kbd { font-family: var(--mono); font-size: 12.5px; }
   <section>
     <h2>답하실 것</h2>
     <div class="sum"><ol>
-      <li>Q1: 1번(추천) · 2번 · 3번 가운데 하나. 3번이면 다른 키를 적으셔도 됩니다.</li>
-      <li>"상위"의 표에서 바꿀 곳이 있으면 함께.</li>
+      <li>Q1: 정함(1번, 구현함).</li>
+      <li>Q2: 1번(추천) · 2번 · 3번 가운데 하나.</li>
     </ol></div>
   </section>
 </main>
@@ -137,7 +161,7 @@ const rows = {
   B: [L, 84, (W - L) / 2, 24], C: [L, 108, (W - L) / 2, 26],
   D: [L + (W - L) / 2, 84, (W - L) / 2, 50], E: [L, 134, W - L, 24], F: [0, 158, W, 24],
 };
-function scene(sel) {
+function scene(sel, head = false) {
   const s = [];
   const rect = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#3a3f4a" stroke-width="1"/>`;
   const text = (x, y, t, anchor = 'start') => `<text x="${x}" y="${y}" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" fill="#1c2230" text-anchor="${anchor}">${t}</text>`;
@@ -153,29 +177,46 @@ function scene(sel) {
   s.push(rect(mid, 84, iw / 2, 50), text(mid + 8, 100, 'D'));
   s.push(rect(ix, 134, iw, 24), text(ix + 8, 150, 'E'));
   s.push(rect(0, 158, W, 24), text(8, 174, 'F'));
-  if (sel) {
-    const [x, y, w, h] = rows[sel];
-    s.push(`<rect x="${x + 1.5}" y="${y + 1.5}" width="${w - 3}" height="${h - 3}" fill="rgba(44,85,201,.10)" stroke="#2c55c9" stroke-width="3"/>`);
+  const hd = head ? 26 : 0;
+  const mark = (x, y, w, h) => `<rect x="${x + 1.5}" y="${y + 1.5}" width="${w - 3}" height="${h - 3}" fill="rgba(44,85,201,.10)" stroke="#2c55c9" stroke-width="3"/>`;
+  let top = '';
+  if (head) {
+    top = `<rect x="0" y="0" width="${W}" height="26" fill="#eef2fb" stroke="#3a3f4a"/><text x="8" y="17" font-family="IBM Plex Sans KR, sans-serif" font-size="12" font-weight="600" fill="#1c2230">Event · main</text>`;
+    if (sel === 'Hd') top += mark(0, 0, W, 26);
   }
-  return `<svg width="${W + 2}" height="${H + 2}" viewBox="-1 -1 ${W + 2} ${H + 2}" role="img" aria-label="NS 차트 장면">${s.join('')}</svg>`;
+  if (sel && rows[sel]) {
+    const [x, y, w, h] = rows[sel];
+    s.push(mark(x, y, w, h));
+  }
+  let whole = '';
+  if (sel === 'Dg') {
+    whole = `<rect x="-4" y="-4" width="${W + 8}" height="${H + hd + 8}" fill="none" stroke="#2c55c9" stroke-width="3" stroke-dasharray="7 4"/>`;
+  }
+  return `<svg width="${W + 12}" height="${H + hd + 12}" viewBox="-6 -6 ${W + 12} ${H + hd + 12}" role="img" aria-label="NS 차트 장면">${top}<g transform="translate(0 ${hd})">${s.join('')}</g>${whole}</svg>`;
 }
-const names = { C: '<b>C</b> (참 분기의 둘째)', I: '<b>If</b> 전체', Wh: '<b>While</b> 전체', null: '<b>선택 없음</b>' };
+const names = { C: '<b>C</b> (참 분기의 둘째)', I: '<b>If</b> 전체', Wh: '<b>While</b> 전체', F: '<b>F</b> (맨 바깥 블록)', Hd: '<b>헤더</b> (다이어그램을 대표)', Dg: '<b>다이어그램 전체</b>', null: '<b>선택 없음</b>' };
 const plans = {
   one: [['C'], ['Esc', 'I'], ['Esc', 'Wh'], ['Esc', 'Wh', '알림: 한 번 더 누르면 선택이 풀립니다'], ['Esc', null]],
   two: [['C'], ['Esc Esc', 'I'], ['Esc Esc', 'Wh'], ['Esc Esc', null]],
   other: [['C'], ['Ctrl+Shift+↑', 'I'], ['Ctrl+Shift+↑', 'Wh'], ['Esc Esc', null]],
+  q2head: { head: true, steps: [['F'], ['Esc', 'Hd'], ['Esc', 'Hd', '알림: 한 번 더 누르면 선택이 풀립니다'], ['Esc', null]] },
+  q2nohead: [['F'], ['Esc', 'F', '헤더가 없음 → 알림'], ['Esc', null]],
+  q2whole: [['F'], ['Esc', 'Dg'], ['Esc', 'Dg', '알림: 한 번 더 누르면 선택이 풀립니다'], ['Esc', null]],
+  q2now: { head: true, steps: [['F'], ['Esc', 'F', '알림: 한 번 더 누르면 선택이 풀립니다'], ['Esc', null]] },
 };
 const kbd = k => k.split(' ').map(p => p.split('+').map(x => `<kbd>${x}</kbd>`).join('+')).join(' ');
 for (const el of document.querySelectorAll('[data-opt]')) {
   const out = [];
-  plans[el.dataset.opt].forEach((step, i) => {
+  const plan = plans[el.dataset.opt];
+  const head = !Array.isArray(plan) && plan.head;
+  (Array.isArray(plan) ? plan : plan.steps).forEach((step, i) => {
     let sel, note = '';
     if (i === 0) { sel = step[0]; }
     else {
       out.push(`<div class="press"><span>${kbd(step[0])}</span><span class="arrow">→</span></div>`);
       sel = step[1]; note = step[2] || '';
     }
-    out.push(`<figure class="frame"><div class="fig"><span class="num">${i + 1}</span>${scene(sel)}</div><figcaption>${i === 0 ? '시작: ' : ''}${names[sel]}${note ? `<br><span class="notice">${note}</span>` : ''}</figcaption></figure>`);
+    out.push(`<figure class="frame"><div class="fig"><span class="num">${i + 1}</span>${scene(sel, head)}</div><figcaption>${i === 0 ? '시작: ' : ''}${names[sel]}${note ? `<br><span class="notice">${note}</span>` : ''}</figcaption></figure>`);
   });
   el.innerHTML = out.join('');
 }
