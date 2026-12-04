@@ -509,6 +509,8 @@ describe('CanvasView: keys on the canvas', () => {
   it('T-0612 · UX CF2: a key that leaves nothing selected flashes the focus outline', () => {
     const made = make(three());
     made.engine.select(selectBlock(made.engine.session.index(), 'b1'));
+    // Esc selects the whole body first (UX M102), then Esc twice clears.
+    key(made.canvas, { key: 'Escape', code: 'Escape' });
     key(made.canvas, { key: 'Escape', code: 'Escape' });
     key(made.canvas, { key: 'Escape', code: 'Escape' });
     expect(made.engine.session.state.selection).toBeNull();

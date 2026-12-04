@@ -40,7 +40,7 @@ const scene = (): TestEngine =>
   );
 
 describe('Esc: one level out (UX M102)', () => {
-  it('T-2540 · UX M102: Esc goes out one level per press; at the top Esc twice clears', () => {
+  it('T-2540 · UX M102: Esc goes out one level per press, then the whole body; then Esc twice clears', () => {
     const engine = scene();
     select(engine, 'c');
     engine.keys('Escape');
@@ -48,7 +48,9 @@ describe('Esc: one level out (UX M102)', () => {
     engine.keys('Escape');
     expect(selected(engine)).toEqual(['w']);
     engine.keys('Escape');
-    expect(selected(engine)).toEqual(['w']);
+    expect(selected(engine)).toEqual(['a', 'w', 'z']);
+    engine.keys('Escape');
+    expect(selected(engine)).toEqual(['a', 'w', 'z']);
     expect(notice(engine)).toBe('notice.escAgain');
     engine.keys('Escape');
     expect(engine.session.state.selection).toBeNull();
@@ -91,11 +93,11 @@ describe('Esc: one level out (UX M102)', () => {
   it('T-2543 · UX M102: another key in between counts Esc from the start', () => {
     const engine = scene();
     select(engine, 'z');
-    engine.keys('Escape', 'k', 'Escape');
-    expect(selected(engine)).toEqual(['w']);
-    engine.keys('Escape');
-    expect(selected(engine)).toEqual(['w']);
+    engine.keys('Escape', 'Escape');
     expect(notice(engine)).toBe('notice.escAgain');
+    engine.keys('k', 'Escape');
+    expect(engine.session.state.selection).not.toBeNull();
+    expect(selected(engine)).toEqual(['w']);
   });
 
   it('T-2544 · UX M102: the command selects the enclosing block, or tells there is none', () => {
@@ -105,8 +107,40 @@ describe('Esc: one level out (UX M102)', () => {
     expect(selected(engine)).toEqual(['i']);
     select(engine, 'a');
     engine.run('select.parent');
-    expect(selected(engine)).toEqual(['a']);
+    expect(selected(engine)).toEqual(['a', 'w', 'z']);
+    engine.run('select.parent');
+    expect(selected(engine)).toEqual(['a', 'w', 'z']);
     expect(notice(engine)).toBe('notice.noParent');
+  });
+});
+
+describe('Esc at the top level (UX M102 Q3)', () => {
+  const withHead = (blocks: ReadonlyArray<Block>): TestEngine => {
+    const content = contentOf(blocks);
+    return testEngine({
+      ...content,
+      diagrams: content.diagrams.map((d) => ({ ...d, head: { kind: 'event', text: 'main' } })),
+    });
+  };
+
+  it('T-2547 · UX M102: out of the top level the whole body, then the header; from the header Esc twice clears', () => {
+    const engine = withHead([proc('a'), whileBlock('w', [proc('b')])]);
+    select(engine, 'b');
+    engine.keys('Escape', 'Escape');
+    expect(selected(engine)).toEqual(['a', 'w']);
+    engine.keys('Escape');
+    expect(engine.session.state.selection).toEqual({ kind: 'head', diagram: 'd1' });
+    engine.keys('Escape');
+    expect(notice(engine)).toBe('notice.escAgain');
+    engine.keys('Escape');
+    expect(engine.session.state.selection).toBeNull();
+  });
+
+  it('T-2548 · UX M102: a body of one block goes straight to the header', () => {
+    const engine = withHead([proc('a')]);
+    select(engine, 'a');
+    engine.keys('Escape');
+    expect(engine.session.state.selection).toEqual({ kind: 'head', diagram: 'd1' });
   });
 });
 
