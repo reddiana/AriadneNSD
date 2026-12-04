@@ -41,10 +41,11 @@ const webDir = fileURLToPath(new URL('../../web/', import.meta.url));
 const outDir = fileURLToPath(new URL(`./${lang}/`, import.meta.url));
 const name = `heap-sort-${mode}`;
 const fps = 30;
-// 900 CSS pixels at 1.2 keep the menu bar (it folds below 861) and the toolbar in one row (with
-// the call icon it wraps at 864), and give 1080 video pixels.
-const size = 900;
-const scale = 1.2;
+// 960 CSS pixels at 1.125 keep the menu bar (it folds below 861) and the toolbar in one row in
+// every language (with the call icon it wraps below 960 in German, 920 in English, 900 in Korean),
+// and give 1080 video pixels.
+const size = 960;
+const scale = 1.125;
 /** The mouse version's click and move, for the final steps; `byMouse` fills it. */
 const mouseState = {};
 
