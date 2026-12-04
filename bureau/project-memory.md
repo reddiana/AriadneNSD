@@ -126,6 +126,8 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 | 세션 | 할 일 | 대상 커밋 | 상태 | 순서 · 조건 |
 | --- | --- | --- | --- | --- |
+| drag-extract | 전체 check · e2e | main `18e6905` 받은 판 | 도는 중 | 첫째 |
+| for-while | main 받고 전체 check · e2e · doc-shots · manual-shots | `e6d2ee3` + main merge | 기다림 | drag-extract merge 뒤 |
 
 ## 이번과 다음 세션에 할 것
 
