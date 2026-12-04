@@ -12,7 +12,7 @@ updated: 2026-11-29
 # 블록 규칙
 
 > [!abstract] 이 문서는
-> 블록 종류마다의 모양과 조작 규칙(Event · Method 헤더, If · Case · For, 호출 블록 등)을 적은 설계 문서입니다. 원칙과 공통 규칙은 [[02-interaction-rules]]에 있습니다.
+> 블록 종류마다의 모양과 조작 규칙(Event · Method 헤더, If · Case, 호출 블록 등)을 적은 설계 문서입니다. 원칙과 공통 규칙은 [[02-interaction-rules]]에 있습니다.
 
 따르는 원칙([[02-interaction-rules#디자인 원칙|디자인 원칙]]): ① 구조 편집 · ③ 선택 후 명령
 
@@ -183,17 +183,12 @@ updated: 2026-11-29
 - 분기 라벨은 선택할 수 있는 요소다([[ux-decisions#Q10. 고를 수 있는 것의 목록|Q10]]) → [[04-navigation-and-selection#분기 라벨 선택|분기 라벨 선택]]
 - 이동, 접기, 풀기는 다른 분기 블록과 같다([[02-interaction-rules#블록 종류|블록 종류]]).
 
-## For 블록
+## While 블록
 
-요구사항: [[01-requirements#^r-blk|R-BLK-06]]
+요구사항: [[01-requirements#^r-blk|R-BLK-03]]
 
-- For는 정해진 횟수만큼 실행하는 반복이다. 모양은 While과 같고, 조건 칸의 텍스트로 구분한다(예: `for i ← 0 to n − 1`) → [[09-visual-design#원칙 2. 뜻은 모양이 나르고, 색은 거들기만 한다|모양 표]], [[ux-decisions#FB1. For 블록의 모양|FB1]]
-
-	![[interaction-for-while.png|687]]
-
-	*While과 For는 모양이 같고 조건 칸의 글만 다르다.*
-
-- 조건 칸의 텍스트는 While처럼 한 칸에 자유롭게 입력한다. 변수 · 시작 · 끝 · 간격을 칸으로 나누지 않는다. `for (p = head; p; p = p->next)`처럼 횟수로 적기 어려운 반복도 그대로 입력할 수 있다.
+- 횟수 반복도 While 블록이다. 별도의 블록 종류가 없고, 조건 칸의 텍스트를 `for i ← 0 to n − 1`처럼 `for`로 시작해 적는다 → [[09-visual-design#원칙 2. 뜻은 모양이 나르고, 색은 거들기만 한다|모양 표]], [[0057-merge-for-into-while|ADR-0057]]
+- 조건 칸의 텍스트는 한 칸에 자유롭게 입력한다. 변수 · 시작 · 끝 · 간격을 칸으로 나누지 않는다. `for (p = head; p; p = p->next)`처럼 횟수로 적기 어려운 반복도 그대로 입력할 수 있다.
 - 조작(선택, 이동, 접기, 감싸기, 풀기)은 다른 반복 블록과 같다([[02-interaction-rules#블록 종류|블록 종류]]). 키는 [[08-keymap]]에 있다.
 
 ## 호출 블록

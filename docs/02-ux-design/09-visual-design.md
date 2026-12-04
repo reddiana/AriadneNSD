@@ -45,7 +45,7 @@ NS 차트를 읽는 사람이 알고 싶은 것은 조건과 처리입니다. �
 
 블록 종류는 색이 없어도 모양만으로 구분됩니다. 흑백으로 인쇄해도, 색을 구분하지 못하는 사람이 보아도 뜻이 같아야 합니다(WCAG 1.4.1).
 
-예외는 하나, **For와 While**입니다. 둘은 같은 반복이고 NS 차트 표준도 같은 모양으로 그립니다. For는 조건 칸의 텍스트(`for …`)로 구분합니다. 텍스트는 흑백에서도 읽히므로 WCAG 1.4.1(색에만 기대지 않음)은 지켜집니다 → [[ux-decisions#FB1. For 블록의 모양|FB1]]
+횟수 반복(For)은 별도의 블록 종류가 아니라 While입니다. 조건 칸의 텍스트(`for …`)로 적으므로 모양으로 구분할 일이 없고, 텍스트는 흑백에서도 읽힙니다 → [[0057-merge-for-into-while|ADR-0057]]
 
 | 블록 | 모양 (의미 전달) | 배경 (보조) |
 | --- | --- | --- |
@@ -54,7 +54,6 @@ NS 차트를 읽는 사람이 알고 싶은 것은 조건과 처리입니다. �
 | Case | 조건 칸에 긴 빗금과 짧은 빗금, 분기마다 세로선과 분기 라벨. 분기 라벨은 칸의 왼쪽에 붙이고, **default 분기의 라벨만 오른쪽에** 붙인다(짧은 빗금 아래 오른쪽 구석 → [[ux-decisions#Q25. Case의 default 이름의 자리\|Q25]]). 코드에서 가져와 default가 없으면 빈 default 칸(`∅`)을 그려 두고, default만 있으면 짧은 빗금 하나만 그린다(→ [[ux-decisions#CD1. default가 없는 Case\|CD1]] · [[ux-decisions#CD2. default만 있는 Case\|CD2]]) | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#f6ebdc;border:1px solid #8888;vertical-align:-0.1em"></span> `block.branch` |
 | While / Do-While | 왼쪽 띠 안에 본문. 조건 칸이 위(While)인지 아래(Do-While)인지 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#dce6f6;border:1px solid #8888;vertical-align:-0.1em"></span> `block.loop` |
 | 호출 블록 | 양옆 안쪽의 세로 이중선, 항상 실선. Method가 없는 호출 블록(이름을 입력하는 호출 블록, Method를 삭제하거나 헤더를 제거함)도 모양이 같다 → [[0049-call-without-method-is-named\|ADR-0049]] | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#ebe7f4;border:1px solid #8888;vertical-align:-0.1em"></span> `block.call` |
-| For | While과 같은 모양(왼쪽 띠 안에 본문, 조건 칸이 위). While과는 **조건 칸의 텍스트로만** 구분한다(예: `for i ← 0 to n − 1`). NS 차트 표준(DIN 66261)의 그림 그대로다 → [[ux-decisions#FB1. For 블록의 모양\|FB1]] | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#dce6f6;border:1px solid #8888;vertical-align:-0.1em"></span> `block.loop` |
 | 무한 반복 | 위 · 왼쪽 · 아래에 빈 띠, 띠에는 텍스트가 없음. 위 · 아래 띠의 두께는 왼쪽 띠의 폭(`size.loop-strip`, 22px)과 같고, 본문의 오른쪽은 바깥 틀에 붙는다. DIN 66261의 그림 그대로다 → [[ux-decisions#EL1. 무한 반복 블록\|EL1]] | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#dce6f6;border:1px solid #8888;vertical-align:-0.1em"></span> `block.loop` |
 | 탈출 | 왼쪽에 꼭짓점이 왼쪽을 향하는 쐐기(선이 (14px, 위) → (0, 가운데) → (14px, 아래)), 텍스트는 쐐기 오른쪽. DIN 66261의 Aussprung → [[ux-decisions#XB1. 탈출 블록\|XB1]] | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#edf0f5;border:1px solid #8888;vertical-align:-0.1em"></span> `block.process` |
 | 병렬 처리 | 위 · 아래 띠, 띠의 양 끝을 빗금으로 자름. 분기는 세로선으로 나뉜 칸. 위 띠는 텍스트가 있으면 조건 칸의 높이, 없으면 얇은 띠(18px) → [[ux-decisions#PB1. 병렬 처리 블록\|PB1]] | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#dce6f6;border:1px solid #8888;vertical-align:-0.1em"></span> `block.loop` |
@@ -418,7 +417,7 @@ flowchart LR
 
 ![[visual-design-anatomy-loop.svg|720]]
 
-*While · For · Do-While의 왼쪽 띠와 조건 칸, 접힌 본문의 칸(접힌 분기도 같다).*
+*While · Do-While의 왼쪽 띠와 조건 칸, 접힌 본문의 칸(접힌 분기도 같다).*
 
 - 헤더의 곡선: 헤더의 왼쪽 위를 (x, y), 폭을 w, 모자의 폭을 h라 하면, Event 모자는 (x, y + 16)에서 (x + h, y + 16)까지 제어점 (x + 22, y − 2) · (x + h − 22, y − 2)의 3차 베지에 곡선이고, Method 아치는 (x, y + 16)에서 (x + w, y + 16)까지 제어점 (x + 0.2w, y + 1) · (x + 0.8w, y + 1)의 3차 베지에 곡선입니다.
 
