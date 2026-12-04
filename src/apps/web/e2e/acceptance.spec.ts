@@ -126,14 +126,13 @@ test.describe('in-memory files (Chromium: File System Access)', () => {
       ['i', 'c1'],
       ['k', 'k1'],
       ['w', 'w1'],
-      ['f', 'f1'],
       ['d', 'd1'],
     ] as const) {
       await press(page, 'a', letter);
       await typeText(page, text);
     }
     expect(await savedOutline(page)).toBe(
-      'P(start) P(p1) I(c1)[Y: E | N: E] K(k1)[1: E | 2: E | D: E] W(w1)[E] F(f1)[E] D(d1)[E]',
+      'P(start) P(p1) I(c1)[Y: E | N: E] K(k1)[1: E | 2: E | D: E] W(w1)[E] D(d1)[E]',
     );
 
     // Wrap p1 in a While, then unwrap it again.

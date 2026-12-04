@@ -29,7 +29,7 @@ export function largeDocumentFile(count: number): string {
   return [
     '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">',
     '  <metadata>',
-    `    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1"><![CDATA[${JSON.stringify(model)}]]></ans:document>`,
+    `    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="2"><![CDATA[${JSON.stringify(model)}]]></ans:document>`,
     '  </metadata>',
     '</svg>',
   ].join('\n');
