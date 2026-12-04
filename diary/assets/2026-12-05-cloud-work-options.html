@@ -1,0 +1,240 @@
+<meta charset="utf-8">
+<title>M106 일하는 곳을 클라우드로</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* M103과 같은 틀. 한 열로 읽어 내려가는 검토서: 짧은 답 → 기대 · 걱정 → 기둥별 표 → 선택지 셋(그림 · 번호) → 추천과 시험 순서 */
+:root {
+  --bg: #eef1f6; --panel: #ffffff; --fg: #1c2230; --muted: #5a6476; --line: #d4dbe6;
+  --accent: #2c55c9; --pick: #1d7a46; --pick-soft: #e3f3e8; --warn: #a8501a; --warn-soft: #fbeee4; --box: #f5f7fb;
+  --pc: #2c55c9; --pc-soft: #dbe5ff; --cloud: #7a3fb8; --cloud-soft: #efe4fb; --phone: #a8501a; --phone-soft: #fbeee4;
+  --font: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans KR', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --warn-soft: #3a2618; --box: #222833; --pc: #8ba7ff; --pc-soft: #1f2a48; --cloud: #c59bf2; --cloud-soft: #2c2140; --phone: #f0a46c; --phone-soft: #3a2618; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --warn-soft: #3a2618; --box: #222833; --pc: #8ba7ff; --pc-soft: #1f2a48; --cloud: #c59bf2; --cloud-soft: #2c2140; --phone: #f0a46c; --phone-soft: #3a2618; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.65; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 1200px; margin-inline: auto; display: grid; gap: 40px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.2em; }
+li + li { margin-top: 4px; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: 13px; background: var(--box); padding: 1px 5px; border-radius: 4px; }
+.lede { color: var(--muted); max-width: 90ch; }
+.lede b { color: var(--fg); font-weight: 600; }
+section { display: grid; gap: 14px; min-width: 0; }
+.part { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.panel .k { font-size: 13px; color: var(--muted); }
+.panel .v { font-size: 17px; font-weight: 600; }
+.tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; min-width: 820px; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .03em; background: var(--box); }
+tr:last-child td { border-bottom: 0; }
+.ok { color: var(--pick); font-weight: 600; }
+.no { color: var(--warn); font-weight: 600; }
+.mid { color: var(--muted); font-weight: 600; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+.opt { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; position: relative; }
+.opt.rec { border: 2px solid var(--pick); }
+.opt .head { display: flex; gap: 12px; align-items: center; }
+.badge { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: 20px; font-weight: 600; background: var(--accent); color: var(--panel); }
+.opt.rec .badge { background: var(--pick); }
+.tag { font-size: 12px; font-weight: 600; color: var(--pick); background: var(--pick-soft); padding: 2px 8px; border-radius: 99px; justify-self: start; }
+.opt svg { width: 100%; height: auto; display: block; }
+.pros, .cons { font-size: 14px; }
+.pros b { color: var(--pick); }
+.cons b { color: var(--warn); }
+.note { background: var(--warn-soft); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+.steps { counter-reset: s; display: grid; gap: 10px; }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px 12px 52px; position: relative; font-size: 14px; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; left: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--box); color: var(--accent); font-family: var(--mono); font-weight: 600; display: grid; place-items: center; font-size: 13px; }
+.src { font-size: 13px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 2px solid var(--c); background: var(--s); }
+/* SVG 그림 */
+.fig-pc { fill: var(--pc-soft); stroke: var(--pc); stroke-width: 2; }
+.fig-cloud { fill: var(--cloud-soft); stroke: var(--cloud); stroke-width: 2; }
+.fig-phone { fill: var(--phone-soft); stroke: var(--phone); stroke-width: 2; }
+.fig-t { fill: var(--fg); font-family: var(--font); font-size: 13px; }
+.fig-h { fill: var(--fg); font-family: var(--font); font-size: 14px; font-weight: 600; }
+.fig-m { fill: var(--muted); font-family: var(--font); font-size: 11.5px; }
+.fig-box { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; }
+.fig-line { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.fig-dash { stroke: var(--muted); stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+.fig-arrow { fill: var(--muted); }
+@media (max-width: 480px) { .opts { grid-template-columns: 1fr; } }
+</style>
+
+<main>
+<header>
+  <div class="part">M106 · 2026-12-05 · inbox "우리가 일하는 것을 클라우드로 옮기고 싶습니다"</div>
+  <h1>일하는 곳을 클라우드로</h1>
+  <p class="lede">Claude Code의 <b>클라우드 세션</b>(Anthropic이 띄운 리눅스 VM에서 도는 세션)과 <b>Remote Control</b>(PC에서 도는 세션을 휴대폰 · 웹에서 조작)을 공식 문서로 확인하고, 지금 일하는 방식의 기둥마다 클라우드에서 어떻게 되는지 따져 봤습니다. 아래 물음은 <b>Q1 하나</b>입니다(맨 아래).</p>
+</header>
+
+<section>
+  <div class="part">궁금한 것에 대한 짧은 답</div>
+  <div class="grid2">
+    <div class="panel"><div class="k">가능한가?</div><div class="v">예</div><p>저장소가 GitHub에 있어서 그대로 됩니다. 클라우드 세션은 GitHub에서 브랜치를 clone해 시작하고, 결과를 브랜치 push · PR로 돌려줍니다.</p></div>
+    <div class="panel"><div class="k">비용이 추가로 드나?</div><div class="v">따로 내는 돈은 없음</div><p>VM 값은 따로 없고, 지금 구독의 사용량 한도에서 같이 깎입니다. 세션을 나란히 여럿 돌리면 그만큼 한도가 빨리 줄어드는 것은 지금과 같습니다.</p></div>
+    <div class="panel"><div class="k">베타인가?</div><div class="v">세션은 정식, 둘레는 베타</div><p>클라우드 세션은 2025-10에 연구 미리보기로 시작해 2026-09-23에 정식(GA)이 됐습니다. 클라우드에서 상황실 · 회의실처럼 일을 나누는 <b>Projects</b>는 공개 베타(Pro · Max는 대기 명단으로 차례로 열림), 예약 실행(cloud scheduled tasks)은 연구 미리보기입니다. Remote Control 페이지에는 베타 표시가 없습니다.</p></div>
+    <div class="panel"><div class="k">제약은?</div><div class="v">세 가지가 큼</div><p>① 메모리 · 사용자 CLAUDE.md · 사용자 스킬이 따라가지 않음 ② 리눅스라 Windows 스크립트 · Obsidian · agy · Chrome 띄우기가 없음 ③ 세션끼리 보고가 돌아오지 않음(로컬 → 클라우드로 말을 보낼 수는 있지만, 클라우드 → 로컬 답은 안 옴).</p></div>
+  </div>
+  <p class="src">근거: code.claude.com/docs의 claude-code-on-the-web · cloud-environments · remote-control · desktop · memory · cross-session-messaging, claude.com/blog/claude-code-on-the-web(2026-12-05에 읽음).</p>
+</section>
+
+<section>
+  <div class="part">기대하는 것</div>
+  <div class="tablewrap"><table>
+    <tr><th style="width:20%">기대</th><th style="width:16%">클라우드에서</th><th>자세히</th></tr>
+    <tr><td>장소에 구애받지 않음</td><td class="ok">됨</td><td>claude.ai/code · 휴대폰 앱 · 데스크톱 앱 어디서든 같은 세션을 봅니다. <b>PC를 켜 둘 수 있다면</b> Remote Control로도 됩니다: 세션은 지금처럼 PC에서 돌고 휴대폰 · 웹은 창만 됩니다(메모리 · Obsidian · agy가 그대로).</td></tr>
+    <tr><td>PC가 꺼져도 계속 실행</td><td class="ok">됨 <span class="mid">(조건)</span></td><td>노트북을 닫아도 돕니다. 다만 몇 분 동안 할 일이 없으면 VM이 멈추고(파일은 남음), 오래 두면 회수됩니다. 회수되면 대화는 남지만 돌던 명령 · 에이전트는 사라집니다. 그래서 "밤새 맡겨 두고 아침에 브랜치 · PR을 본다"에 맞고, "띄워 둔 서버"에는 맞지 않습니다.</td></tr>
+    <tr><td>E2E가 PC보다 빠를지도</td><td class="mid">조금 빠름, 그러나 이미 CI가 함</td><td>VM은 4 vCPU · 16GB로 GitHub Actions 러너와 비슷합니다. 실측: CI의 E2E 약 <b>1분</b>(2026-12-04), 이 PC(i7-1165G7 4코어 · 16GB)에서 다른 일과 함께 <code>--workers=1</code>로 <b>1.9분</b>. 빠르다기보다 <b>PC와 다투지 않는 것</b>이 득입니다(preflight "불충분"이 없어짐). 그런데 CI는 PR에서도 E2E를 돌리므로, 클라우드 회의실이 PR을 열면 같은 득을 거저 얻습니다.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <div class="part">걱정되는 것: 클라우드로 가면 달님이 변할까</div>
+  <p class="lede">솔직하게 나누면 <b>머리는 같고, 공책 일부와 손발이 다릅니다.</b> 모델은 같은 모델이고 저장소의 CLAUDE.md · how-we-work · 훅 · 프로젝트 스킬은 clone과 함께 따라갑니다. 따라가지 않는 것은 이 PC에만 있는 것들입니다.</p>
+  <div class="grid2">
+    <div class="panel"><h3 class="ok">같은 것</h3><ul>
+      <li>모델(Opus · Sonnet · Fable)과 effort</li>
+      <li>저장소의 <code>CLAUDE.md</code>, <code>atelier/how-we-work.md</code>, docs · ADR · DR</li>
+      <li>프로젝트 훅 <code>.claude/settings.json</code>(문서 검사 · 함께 바뀌는 곳: node · python이라 리눅스에서도 돎)</li>
+      <li>프로젝트 스킬 <code>.claude/skills</code>, 백그라운드 에이전트(Agent)</li>
+      <li>claude.ai에 켠 커넥터(Gmail · Drive 등)</li>
+    </ul></div>
+    <div class="panel"><h3 class="no">따라가지 않는 것</h3><ul>
+      <li><b>메모리 58개</b>(<code>~/.claude/projects/…/memory</code>): "홍월님", "★로 표시", "고르는 창으로 묻기", "LF로 쓰기" 같은 습관 전부</li>
+      <li>사용자 <code>~/.claude/CLAUDE.md</code>(Gemini handoff 규칙)</li>
+      <li>사용자 스킬 <code>handoff</code> · <code>sequencediagram-org</code>, 사용자 훅 <code>toast.ps1</code>(알림)</li>
+      <li>데스크톱 앱의 도구: 세션 열기 · 보고 받기, 내장 브라우저 · Claude in Chrome · computer use, 터미널 읽기</li>
+    </ul></div>
+    <div class="panel"><h3 class="mid">옮길 수 있는 것</h3><ul>
+      <li>메모리 가운데 프로젝트 규칙은 저장소의 <code>CLAUDE.md</code>나 <code>.claude/rules</code>로(대부분 이미 how-we-work와 겹침)</li>
+      <li>개인적인 것(호칭 등)은 공개 저장소 대신 클라우드 환경의 setup 스크립트가 <code>/root/.claude/CLAUDE.md</code>를 쓰게(비공개)</li>
+      <li>사용자 스킬은 저장소에 커밋하거나 claude.ai에 켜면 클라우드에서도 읽힘</li>
+    </ul></div>
+  </div>
+  <p class="note">옮기지 않고 클라우드에서 일하면 같은 모델이라도 <b>지난 한 달 동안 받은 지적을 모르는 달님</b>이 됩니다. 그래서 무엇을 고르든 클라우드로 보내는 일은 "공책을 덜 보는 일"(정한 대로 하는 구현 · 테스트)부터가 안전합니다.</p>
+</section>
+
+<section>
+  <div class="part">메모리 58개를 저장소와 대어 보니 (2026-12-05)</div>
+  <div class="grid2">
+    <div class="panel"><div class="k">저장소에 이미 있음</div><div class="v ok">23개</div><p>회의실 · 상황실 규칙, 모델 · effort 묻기, 표 앞 빈 줄, 홍월님, 시안으로 묻기, 고르는 창, 업계 용어, E2E는 바뀐 때만, 판 올리기 등. 클라우드에서도 그대로 지켜집니다.</p></div>
+    <div class="panel"><div class="k">일부만 있음</div><div class="v mid">12개</div><p>뼈대는 있고 덧붙인 세부가 빠짐: Mermaid 안의 <code>%%</code> 금지, 단계마다 커밋, 대화도 한국어, "제가"로 말하기, LF의 Python · PowerShell 주의, 링크는 <code>Start-Process chrome</code> 등.</p></div>
+    <div class="panel"><div class="k">저장소에 없음</div><div class="v no">23개</div><p>★로 표시(굵게 아님), "하나씩"이면 하나만, 말 바꿀 땐 전 · 후 비교, 물을 땐 원문 · 링크, 다시 묻는 시안은 앞 그림 재사용, 추천 전에 배포 대상 전부, 함께 여는 문서는 쓰기 직전에 다시 읽기, 긴 일은 종료 시각, 결과물은 바로 커밋, "추천"이라는 말 등.</p></div>
+    <div class="panel"><div class="k">공개 저장소에 두지 않을 것</div><div class="v">3개</div><p>agy를 켜는 폴더, agy 사용량, PC 종료 습관. 이것만 비공개 setup 스크립트로 두면 됩니다.</p></div>
+  </div>
+  <p class="lede">즉 <b>35개(일부 포함)는 옮기거나 보태면 끝나고</b>, 개인적인 것은 3개뿐입니다. 메모리를 저장소로 합치는 일은 클라우드로 가지 않더라도(1번이라도) 득입니다: 지금은 메모리가 이 PC에만 있어 홍월님이 보시기 어렵고 agy도 모릅니다.</p>
+</section>
+
+<section>
+  <div class="part">지금 방식의 기둥이 클라우드에서</div>
+  <div class="tablewrap"><table>
+    <tr><th style="width:18%">기둥</th><th style="width:12%">클라우드</th><th>어떻게 되나 · 대책</th></tr>
+    <tr><td>상황실 · 회의실 (<code>start_session</code>, <code>SendMessage</code>, 보관)</td><td class="no">반쪽</td><td>PC의 상황실은 클라우드 회의실을 열 수 있고 말을 보낼 수도 있지만, <b>클라우드 회의실의 보고는 오지 않습니다.</b> 결과는 그 브랜치 · PR과 claude.ai/code의 대화로 봅니다. 클라우드 안에서는 <b>Projects</b>(공개 베타)가 같은 모양입니다: 조율하는 대화 하나가 일마다 thread(클라우드 세션)를 열고, thread는 끝나면 보고합니다. 다만 thread는 저장소의 CLAUDE.md만 읽고 <code>.claude/settings.json</code>의 훅은 읽지 않습니다.</td></tr>
+    <tr><td>worktree</td><td class="ok">필요 없음</td><td>세션마다 새 VM에 clone하므로 저절로 떨어져 있습니다. 대신 <b>브랜치를 GitHub에 push해야</b> 시작 · 회수가 됩니다. 지금 규칙 "push는 마무리 때만"에 <code>claude/…</code> 작업 브랜치의 push를 예외로 더해야 합니다(사이트는 main에서만 배포되므로 영향 없음).</td></tr>
+    <tr><td>로컬 서버를 홍월님 Chrome에</td><td class="no">안 됨</td><td>클라우드 VM의 dev 서버를 밖에서 여는 미리보기 주소는 문서에 없습니다. UX를 눈으로 볼 때는 상황실이 그 브랜치를 PC로 받아 <code>pnpm dev</code>를 띄우거나, 사이트에 올린 뒤 봅니다.</td></tr>
+    <tr><td><code>pnpm e2e</code> · preflight</td><td class="ok">됨</td><td>Node 22 · pnpm · Chrome이 들어 있고, Playwright의 Chromium은 setup 스크립트로 깔아 둡니다(첫 시험에서 확인). VM을 혼자 쓰므로 preflight는 필요 없습니다. PR을 열면 CI가 E2E를 또 돌립니다.</td></tr>
+    <tr><td>Obsidian 보관함 (<code>vault</code> 스킬)</td><td class="no">안 됨</td><td>클라우드의 md는 PC의 Obsidian이 못 엽니다. 브랜치를 PC로 받아 보거나 GitHub에서 봅니다.</td></tr>
+    <tr><td>agy (Gemini handoff)</td><td class="no">안 됨</td><td>홍월님이 PC에서 agy를 띄우고 <code>~/ai-handoff</code>로 주고받는 방식이라 PC에 남습니다.</td></tr>
+    <tr><td>메모리 · 사용자 CLAUDE.md</td><td class="no">안 따라감</td><td>위 "옮길 수 있는 것"으로. 메모리는 PC마다 따로라 클라우드에서 새로 배운 것도 PC로 돌아오지 않습니다.</td></tr>
+    <tr><td>훅 <code>.claude/hooks</code></td><td class="ok">됨</td><td>문서 검사(python) · 함께 바뀌는 곳(node)은 리눅스에서 돕니다. <code>toast.ps1</code>(Windows 알림)은 사용자 훅이라 안 따라가고, 리눅스에서는 돌지도 않습니다. 대신 클라우드 세션은 답이 필요할 때 휴대폰 앱으로 알림을 보낼 수 있습니다(휴대폰 앱에 같은 계정으로 로그인).</td></tr>
+    <tr><td>Windows 전용 스크립트</td><td class="no">안 됨</td><td><code>open-worktree-vault.ps1</code> · <code>toast.ps1</code>. preflight는 리눅스 분기가 있어 돕니다.</td></tr>
+    <tr><td>동영상 녹화 · 화면 조작</td><td class="no">안 됨</td><td>computer use · Chrome 조작은 PC의 데스크톱 앱 도구입니다. VM 안의 headless 스크린숏은 될 수 있지만 문서의 기능은 아닙니다.</td></tr>
+    <tr><td>시안 · 아티팩트 · 고르는 창</td><td class="mid">확인 필요</td><td>claude.ai/code에서 대화로 묻는 것은 됩니다. 아티팩트 게시가 클라우드 세션에서 되는지는 문서로 확인하지 못했습니다.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <div class="part">Q1 · 어디까지 옮길까</div>
+  <div class="legend"><span style="--c:var(--pc);--s:var(--pc-soft)">홍월님 PC</span><span style="--c:var(--cloud);--s:var(--cloud-soft)">클라우드 VM</span><span style="--c:var(--phone);--s:var(--phone-soft)">휴대폰 · 웹(창만)</span></div>
+  <div class="opts">
+
+    <div class="opt">
+      <div class="head"><div class="badge">1</div><h2>지금 그대로 + Remote Control</h2></div>
+      <svg viewBox="0 0 340 190" role="img" aria-label="PC 안에 상황실과 회의실, 밖의 휴대폰은 창으로 PC를 봄">
+        <rect class="fig-pc" x="8" y="10" width="226" height="170" rx="10"/>
+        <text class="fig-h" x="20" y="32">PC (켜 둠)</text>
+        <rect class="fig-box" x="22" y="44" width="92" height="36" rx="6"/><text class="fig-t" x="34" y="67">상황실</text>
+        <rect class="fig-box" x="128" y="44" width="92" height="36" rx="6"/><text class="fig-t" x="140" y="67">회의실들</text>
+        <text class="fig-m" x="22" y="104">메모리 · Obsidian · agy</text>
+        <text class="fig-m" x="22" y="122">Chrome · pnpm dev · e2e</text>
+        <text class="fig-m" x="22" y="140">모두 지금 그대로</text>
+        <rect class="fig-phone" x="262" y="50" width="66" height="96" rx="10"/>
+        <text class="fig-t" x="274" y="92">휴대폰</text><text class="fig-m" x="276" y="110">· 웹</text>
+        <path class="fig-dash" d="M262 98 H238"/><path class="fig-arrow" d="M236 98 l8 -5 v10z"/>
+      </svg>
+      <p class="pros"><b>득</b> 바뀌는 것이 없고 바로 됩니다. 어디서든 휴대폰으로 답하고 지시할 수 있습니다.</p>
+      <p class="cons"><b>실</b> PC가 꺼지면 멈춥니다. E2E는 PC와 계속 다툽니다.</p>
+    </div>
+
+    <div class="opt rec">
+      <div class="head"><div class="badge">2</div><h2>섞어 쓰기: 정한 일과 긴 일만 클라우드</h2></div>
+      <span class="tag">★ 추천</span>
+      <svg viewBox="0 0 340 190" role="img" aria-label="PC에 상황실과 시안 회의실, 클라우드에 구현 회의실, 결과는 PR로 돌아옴">
+        <rect class="fig-pc" x="8" y="10" width="150" height="170" rx="10"/>
+        <text class="fig-h" x="20" y="32">PC</text>
+        <rect class="fig-box" x="20" y="44" width="126" height="32" rx="6"/><text class="fig-t" x="32" y="65">상황실</text>
+        <rect class="fig-box" x="20" y="84" width="126" height="32" rx="6"/><text class="fig-t" x="32" y="105">시안 · UX 회의실</text>
+        <text class="fig-m" x="20" y="136">메모리 · Obsidian · agy</text>
+        <text class="fig-m" x="20" y="154">pnpm dev를 Chrome에</text>
+        <rect class="fig-cloud" x="188" y="10" width="144" height="170" rx="10"/>
+        <text class="fig-h" x="200" y="32">클라우드</text>
+        <rect class="fig-box" x="200" y="44" width="120" height="32" rx="6"/><text class="fig-t" x="210" y="65">구현 회의실</text>
+        <rect class="fig-box" x="200" y="84" width="120" height="32" rx="6"/><text class="fig-t" x="210" y="105">밤새 도는 일</text>
+        <text class="fig-m" x="200" y="136">e2e를 혼자 돌림</text>
+        <text class="fig-m" x="200" y="154">결과는 브랜치 · PR</text>
+        <path class="fig-line" d="M146 60 H192"/><path class="fig-arrow" d="M198 60 l-8 -5 v10z"/>
+        <text class="fig-m" x="150" y="54">지시</text>
+        <path class="fig-dash" d="M200 168 H150"/><path class="fig-arrow" d="M146 168 l8 -5 v10z"/>
+        <text class="fig-m" x="156" y="162">PR</text>
+      </svg>
+      <p class="pros"><b>득</b> 결정 · 시안 · 눈으로 보는 일은 공책이 다 있는 PC에서, 정한 대로 하는 구현 · 테스트 · 밤샘 일은 PC가 꺼져도 클라우드에서. E2E가 PC와 다투지 않습니다.</p>
+      <p class="cons"><b>실</b> 클라우드 회의실의 보고가 상황실로 오지 않아 브랜치 · PR로 확인합니다. 브랜치 push 규칙을 고치고, setup 스크립트 · 공책 옮기기를 한 번 준비해야 합니다.</p>
+    </div>
+
+    <div class="opt">
+      <div class="head"><div class="badge">3</div><h2>모두 클라우드 (Projects)</h2></div>
+      <svg viewBox="0 0 340 190" role="img" aria-label="클라우드 안에 상황실과 회의실, PC는 비어 있음">
+        <rect class="fig-cloud" x="8" y="10" width="236" height="170" rx="10"/>
+        <text class="fig-h" x="20" y="32">클라우드</text>
+        <rect class="fig-box" x="22" y="44" width="96" height="36" rx="6"/><text class="fig-t" x="34" y="67">조율 대화</text>
+        <rect class="fig-box" x="134" y="44" width="96" height="36" rx="6"/><text class="fig-t" x="146" y="67">thread들</text>
+        <text class="fig-m" x="22" y="104">공개 베타 · 훅을 안 읽음</text>
+        <text class="fig-m" x="22" y="122">메모리 · Obsidian · agy 없음</text>
+        <text class="fig-m" x="22" y="140">화면을 Chrome에 못 띄움</text>
+        <rect class="fig-phone" x="262" y="50" width="66" height="96" rx="10"/>
+        <text class="fig-t" x="274" y="92">휴대폰</text><text class="fig-m" x="276" y="110">· 웹</text>
+        <path class="fig-dash" d="M262 98 H248"/><path class="fig-arrow" d="M246 98 l8 -5 v10z"/>
+      </svg>
+      <p class="pros"><b>득</b> PC 없이 어디서든, 언제나 돕니다. Projects의 조율 대화가 상황실 · 회의실 모양을 클라우드에서 그대로 해 줍니다.</p>
+      <p class="cons"><b>실</b> Projects는 공개 베타이고 Pro · Max는 대기 명단입니다. 기둥 절반(로컬 서버, Obsidian, agy, 메모리, 동영상, 훅)을 다시 짜야 하고, 한 세션보다 사용량이 빨리 줄어듭니다. UX를 눈으로 확인하는 일이 많은 지금 단계와 맞지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="part">2번을 고르면 해 볼 순서</div>
+  <div class="steps">
+    <div class="step">준비(회의실 하나, 코드 변경 작음): 저장소에 SessionStart 훅을 더해 클라우드일 때만(<code>CLAUDE_CODE_REMOTE=true</code>) <code>pnpm install</code> · Playwright Chromium을 깔고, PC 전용 훅은 클라우드에서 건너뛰게 합니다.</div>
+    <div class="step">공책 옮기기: 메모리 가운데 프로젝트 규칙을 how-we-work · CLAUDE.md로(대부분 이미 있음, 빠진 것만), 개인적인 것은 클라우드 환경의 setup 스크립트로. 홍월님이 claude.ai/code에서 환경(네트워크 "Limited", setup 스크립트)을 한 번 만듭니다.</div>
+    <div class="step">규칙 고치기: "push는 마무리 때만"에 <code>claude/…</code> 작업 브랜치 push를 예외로, 클라우드 회의실은 끝나면 PR을 열고 상황실이 PR을 보고 merge.</div>
+    <div class="step">시험 한 번: 정한 구현 하나(예: backlog의 작은 결함)를 클라우드 회의실에 맡겨, 시간 · 사용량 · 결과의 질을 PC 회의실과 비교. 그 뒤 계속할지 정합니다.</div>
+    <div class="step">Remote Control은 1번과 상관없이 바로 켜 둘 수 있습니다(데스크톱 앱에서 <code>/remote-control</code>). 외출 중 상황실에 답할 때 씁니다.</div>
+  </div>
+</section>
+</main>
