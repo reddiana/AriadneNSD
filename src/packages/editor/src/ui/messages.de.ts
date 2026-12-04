@@ -30,6 +30,7 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'block.endless': 'Endlosschleife',
   'block.exit': 'Aussprung',
   'block.parallel': 'Parallelverarbeitung',
+  'block.call': 'Aufruf',
   'status.label': 'Status',
   'status.nothingSelected': 'Nichts ausgewählt',
   'status.readOnly': 'Nur ansehen',

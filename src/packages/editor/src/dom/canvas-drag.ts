@@ -33,6 +33,7 @@ export function dropLabelKey(drop: Drop | null): MessageKey | null {
     case 'extract':
       return 'drag.extract';
     case 'newMethod':
+    case 'newMethodCall':
       return 'drag.newMethod';
     case 'put':
     case 'wrap': {

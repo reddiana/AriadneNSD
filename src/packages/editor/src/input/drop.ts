@@ -70,7 +70,9 @@ const rowPrefix = rowId('');
 /** What is dragged: blocks of the diagram (a range), or a new block from a toolbar icon. */
 export type DragSource =
   | { readonly kind: 'blocks'; readonly target: Target; readonly blocks: ReadonlyArray<Id> }
-  | { readonly kind: 'new'; readonly blockKind: NewBlockKind };
+  | { readonly kind: 'new'; readonly blockKind: NewBlockKind }
+  /** A new call block from the toolbar: the Method it calls is chosen from a list when dropped. */
+  | { readonly kind: 'newCall' };
 
 /** What a drop does. Each is one command, so one undo step. */
 export type DropAction =
@@ -86,7 +88,9 @@ export type DropAction =
    */
   | { readonly kind: 'extract'; readonly target: Target }
   /** A new block let go on the empty space: a new Method holding it (M105 Q5). */
-  | { readonly kind: 'newMethod'; readonly blockKind: NewBlockKind };
+  | { readonly kind: 'newMethod'; readonly blockKind: NewBlockKind }
+  /** A new call block let go on the empty space: a new Method holding the call. */
+  | { readonly kind: 'newMethodCall' };
 
 /** How the overlay shows the drop place (visual design 7.1). */
 export type DropMark =
@@ -203,10 +207,14 @@ function newMethodDrop(layout: LayoutResult, point: Point, source: DragSource): 
     width: Math.min(size.width, ghostMax.width),
     height: ghostHead + Math.min(size.height, ghostMax.height),
   };
-  const action: DropAction =
-    source.kind === 'blocks'
-      ? { kind: 'extract', target: source.target }
-      : { kind: 'newMethod', blockKind: source.blockKind };
+  let action: DropAction;
+  if (source.kind === 'blocks') {
+    action = { kind: 'extract', target: source.target };
+  } else if (source.kind === 'newCall') {
+    action = { kind: 'newMethodCall' };
+  } else {
+    action = { kind: 'newMethod', blockKind: source.blockKind };
+  }
   return { action, mark: { kind: 'ghost', box, head: ghostHead }, wraps: null };
 }
 

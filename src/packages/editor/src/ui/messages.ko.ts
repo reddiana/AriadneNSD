@@ -30,6 +30,7 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'block.endless': '무한 반복',
   'block.exit': '탈출',
   'block.parallel': '병렬 처리',
+  'block.call': '호출',
   'status.label': '상태',
   'status.nothingSelected': '선택한 것 없음',
   'status.readOnly': '보기만 하는 중',

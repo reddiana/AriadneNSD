@@ -241,6 +241,56 @@ describe('toolbar block icons', () => {
   });
 });
 
+describe('toolbar call block icon', () => {
+  const callCommands = [
+    ...editCommands,
+    spec({
+      id: 'block.insert.call',
+      title: 'command.block.insert.call',
+      keys: ['a c'],
+      toolbar: { group: 3, order: 9, icon: 'block.call' },
+    }),
+    spec({
+      id: 'block.insertBefore.call',
+      title: 'command.block.insertBefore.call',
+      keys: ['A c'],
+    }),
+  ];
+
+  it('T-2628: the icon has the data-command of the insert command and no wrap: click, Shift+click and Ctrl+click', () => {
+    const engine = fakeEngine(callCommands);
+    renderApp(engine);
+    const icon = screen.getByRole('button', { name: 'Call' });
+    expect(icon.getAttribute('data-command')).toBe('block.insert.call');
+    fireEvent.click(icon);
+    fireEvent.click(icon, { shiftKey: true });
+    fireEvent.click(icon, { ctrlKey: true });
+    expect(engine.ran).toEqual([
+      'block.insert.call',
+      'block.insertBefore.call',
+      'block.insert.call',
+    ]);
+  });
+
+  it('T-2629: the tooltip has the form of the process block: insert below, Shift+click above, drag, and no wrap', () => {
+    renderApp(fakeEngine(callCommands));
+    const title = screen.getByRole('button', { name: 'Call' }).getAttribute('title') ?? '';
+    expect(title).toBe('Call: insert below (ac) · Shift+click: above (Ac) · drag onto the diagram');
+  });
+
+  it('T-2630: a press that moves past 4 px starts a drag of a call block', () => {
+    const engine = fakeEngine(callCommands);
+    renderApp(engine);
+    const icon = screen.getByRole('button', { name: 'Call' });
+    fireEvent.pointerDown(icon, { button: 0, clientX: 10, clientY: 10, pointerId: 1 });
+    fireEvent.pointerMove(icon, { clientX: 30, clientY: 10, pointerId: 1 });
+    fireEvent.pointerUp(icon, { pointerId: 1 });
+    fireEvent.click(icon);
+    expect(engine.drags).toEqual(['call']);
+    expect(engine.ran).toEqual([]);
+  });
+});
+
 describe('toolbar wrap dropdown', () => {
   const wrapSpecs = (applies: true | 'reason.nothingSelected') =>
     (['if', 'while'] as const).map((kind, order) =>

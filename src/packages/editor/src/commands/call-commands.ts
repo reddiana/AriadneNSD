@@ -1,9 +1,11 @@
 // The call block commands (R-BLK-07, interaction rules "호출 블록").
 import type { CommandSpec, PickerItem } from '../contracts';
+import { blockKinds } from '../block-kind-ui';
 import { message } from '../i18n/messages';
 import { created, keep } from '../session/session';
 import type { EditorState } from '../state/editor-state';
 import type { Selection } from '../state/selection';
+import type { PutSpot } from '../model/tree-place';
 import { spotKinds, spotOf } from '../model/tree-place';
 import { diagramOf, selectBlock } from '../state/selection';
 import type { Applies } from './spec';
@@ -27,18 +29,21 @@ import {
 import type { Found, CommandContext, PutOp } from './command-helpers';
 import { oneBlock, appliesIf, selectTouched, currentDiagram, methodsOf } from './command-helpers';
 
-export function callCommands(ctx: CommandContext) {
-  const { deps, session, index, content, insertWhen, putAt } = ctx;
+/** What the list of Methods answered: a Method, a new one (`null`), or a written name. */
+export type PickedCall = { readonly method: Diagram | null; readonly isNamed: boolean };
 
-  // Call blocks (R-BLK-07, interaction rules "호출 블록").
+/**
+ * Putting a call block: the list of Methods, then the block at a spot. The insert commands and
+ * the drop of the toolbar's call icon share it, so a dropped call goes in as an inserted one.
+ */
+export function callPutting(ctx: CommandContext) {
+  const { deps, session, index, content, putAt } = ctx;
 
   /**
    * Asks which Method to call: every Method, then "New Method, and call it", then "Call by a
    * written name" (R-BLK-08). `method: null` is a new Method; `isNamed` a written name.
    */
-  const pickMethod = async (
-    current: Id | null,
-  ): Promise<{ readonly method: Diagram | null; readonly isNamed: boolean } | null> => {
+  const pickMethod = async (current: Id | null): Promise<PickedCall | null> => {
     const methods = methodsOf(index());
     const items: PickerItem[] = [
       ...methods.map((m) => ({ title: m.head?.text ?? '', isLiteral: true })),
@@ -61,15 +66,9 @@ export function callCommands(ctx: CommandContext) {
     return { method: methods[chosen] ?? null, isNamed: chosen === methods.length + 1 };
   };
 
-  const runInsertCall = async (side: Side): Promise<void> => {
-    const selection = session.state.selection;
-    const picked = await pickMethod(null);
-    if (picked === null) {
-      return;
-    }
+  /** Puts the picked call at a spot; a new Method goes after the diagram `beside` (UX NP1). */
+  const putCall = (picked: PickedCall, spot: PutSpot, side: Side, beside: Id | null): void => {
     const { method, isNamed } = picked;
-    // A new Method goes after the diagram holding the selection (UX NP1).
-    const beside = diagramOf(index(), selection);
     const op: PutOp = (made, place, ids) => {
       if (isNamed) {
         return insertNamedCall(made, { ...place, name: '', ids });
@@ -78,6 +77,50 @@ export function callCommands(ctx: CommandContext) {
         ? newMethodAndCall(made, { ...place, after: beside, ids })
         : insertCall(made, { ...place, diagram: method.id, ids });
     };
+    // A new branch beside a label takes the call block (UX BL3). Its label opens, unless a name
+    // comes first: that of the new Method, or the written one.
+    putAt(spot, side, op, created, method === null || isNamed ? 'filled' : 'label');
+  };
+
+  /** A new Method holding one call, made where a call is dropped on the empty space (M105). */
+  const putCallInNewMethod = (picked: PickedCall): void => {
+    const ids = session.ids();
+    const made = newDiagram(content(), { kind: 'method', after: null, ids });
+    const [diagram] = made.ok ? made.touched : [];
+    const empty = made.ok
+      ? made.content.diagrams.find((d) => d.id === diagram)?.body.blocks[0]
+      : undefined;
+    if (!made.ok || diagram === undefined || empty === undefined) {
+      return;
+    }
+    const place = { to: empty.id, side: 'after', ids } as const;
+    const { method, isNamed } = picked;
+    const filled = isNamed
+      ? insertNamedCall(made.content, { ...place, name: '' })
+      : method === null
+        ? newMethodAndCall(made.content, { ...place, after: diagram })
+        : insertCall(made.content, { ...place, diagram: method.id });
+    if (!filled.ok) {
+      return;
+    }
+    session.commit({ ...filled, touched: [diagram, ...filled.touched] }, created);
+  };
+
+  return { pickMethod, putCall, putCallInNewMethod };
+}
+
+export function callCommands(ctx: CommandContext) {
+  const { session, index, content, insertWhen } = ctx;
+  const { pickMethod, putCall } = callPutting(ctx);
+
+  // Call blocks (R-BLK-07, interaction rules "호출 블록").
+
+  const runInsertCall = async (side: Side): Promise<void> => {
+    const selection = session.state.selection;
+    const picked = await pickMethod(null);
+    if (picked === null) {
+      return;
+    }
     const current =
       selection === null ? currentDiagram(index(), { ...session.state, selection }) : null;
     const spot = spotOf(session.tree(), selection, side, current);
@@ -85,9 +128,7 @@ export function callCommands(ctx: CommandContext) {
       session.notify('reason.nothingSelected', 'warn');
       return;
     }
-    // A new branch beside a label takes the call block (UX BL3). Its label opens, unless a name
-    // comes first: that of the new Method, or the written one.
-    putAt(spot, side, op, created, method === null || isNamed ? 'filled' : 'label');
+    putCall(picked, spot, side, diagramOf(index(), selection));
   };
 
   const insertCallSpecs: ReadonlyArray<CommandSpec> = [
@@ -96,6 +137,7 @@ export function callCommands(ctx: CommandContext) {
       when: insertWhen('after'),
       run: () => runInsertCall('after'),
       menu: { menu: 'diagram', group: 1, order: 17, submenu: 'insert' },
+      toolbar: { group: 4, order: blockKinds.length + 1, icon: 'block.call' },
       context: spotKinds('after'),
     }),
     spec('block.insertBefore.call', {

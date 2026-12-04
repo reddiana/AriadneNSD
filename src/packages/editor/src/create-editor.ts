@@ -546,9 +546,10 @@ export function createEditor(options: EditorOptions): EditorHandle {
       }
     },
     startBlockDrag: (kind: ToolbarBlockKind, event: PointerEvent) => {
-      const titleKey: BlockCommandTitleKey = `command.block.insert.${kind}`;
+      const titleKey: BlockCommandTitleKey | 'command.block.insert.call' =
+        `command.block.insert.${kind}`;
       view?.startNewBlockDrag(
-        { kind: 'new', blockKind: kind },
+        kind === 'call' ? { kind: 'newCall' } : { kind: 'new', blockKind: kind },
         formatMessage(locale(), titleKey),
         event,
       );

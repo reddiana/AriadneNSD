@@ -29,6 +29,7 @@ export const en = {
   'block.endless': 'Endless Loop',
   'block.exit': 'Exit',
   'block.parallel': 'Parallel',
+  'block.call': 'Call',
   'status.label': 'Status',
   'status.nothingSelected': 'Nothing selected',
   'status.readOnly': 'View only',
