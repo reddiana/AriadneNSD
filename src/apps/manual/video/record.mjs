@@ -870,8 +870,15 @@ async function byMouse(page, wait) {
   /** Right-click `target`, then the context menu's `item`. */
   const contextMenu = async (target, item, why) => {
     menuUses.push(`${text.rightClick} › ${item} (${why})`);
-    await click(target, item, { button: 'right', pause: 450 });
-    await click(menuItem(item), null, { pause: 700 });
+    // Slow enough to read: the menu stays a while, the cursor moves to the item, rests on it
+    // while it is highlighted, then clicks (the maintainer: it was too quick to see, 2026-12-05).
+    await click(target, item, { button: 'right', pause: 900 });
+    await pill(text.rightClick, item, 3600);
+    const choice = await pointOf(menuItem(item));
+    await glide(choice.x, choice.y, 700);
+    await wait(1000);
+    await page.mouse.click(choice.x, choice.y);
+    await wait(700);
   };
 
   /**
