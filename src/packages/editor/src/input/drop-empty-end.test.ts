@@ -12,7 +12,7 @@ import { containerTreeOf } from '../model/container-tree';
 import { indexDoc } from '../model/doc-index';
 import { selectBlock } from '../state/selection';
 import type { DragSource } from './drop';
-import { bodyEndBand, endBandOf, findDrop } from './drop';
+import { betweenBand, bodyEndBand, endBandOf, findDrop } from './drop';
 import { insertDrop, placeAt } from './drop-test-support';
 
 const docOf = (...bodies: ReadonlyArray<ReadonlyArray<Block>>): Doc => ({
@@ -95,6 +95,85 @@ describe('the end of a body whose last block is empty (BUG-24, M99 Q1)', () => {
       '',
       'p0',
     ]);
+  });
+});
+
+/** `contentOf` with a header on the first diagram. */
+const headed = (...body: ReadonlyArray<Block>) => {
+  const content = contentOf(body);
+  const [d1] = content.diagrams;
+  if (d1 === undefined) {
+    throw new Error('no diagram');
+  }
+  return {
+    ...content,
+    diagrams: [{ ...d1, head: { kind: 'event', text: 'start' } } as typeof d1],
+  };
+};
+const kindsOf = (engine: ReturnType<typeof testEngine>) =>
+  bodyOf(engine).map((b) => (b.kind === 'process' ? `p:${b.text}` : b.kind));
+
+describe('the start of a body whose first block is empty (M101 C3)', () => {
+  it('T-2490: below the header the empty first block stays and the drop goes before it, unless it is alone', () => {
+    const doc: Doc = {
+      content: headed(empty('e1'), proc('p1')),
+      view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+    };
+    const result = layout(doc);
+    const diagram = result.diagrams.find((d) => d.id === 'd1');
+    const head = diagram?.head;
+    if (diagram === undefined || head === undefined || head === null) {
+      throw new Error('no header');
+    }
+    const at = (d: Doc, y: number, source: DragSource) =>
+      findDrop(
+        layout(d),
+        indexDoc(d.content),
+        { x: head.x + head.width / 2, y },
+        source,
+        null,
+        containerTreeOf(d),
+      );
+    const y = head.y + head.height - betweenBand / 2;
+    for (const kind of ['process', 'if'] as const) {
+      const made = at(doc, y, { kind: 'new', blockKind: kind });
+      expect(made?.action).toEqual(insertDrop(kind, placeAt('e1', 'before', null, true)));
+      expect(made?.mark).toEqual({
+        kind: 'line',
+        x: diagram.body.x,
+        y: diagram.body.y,
+        width: diagram.body.width,
+      });
+    }
+    // Alone, the empty block is what is filled.
+    const alone: Doc = { ...doc, content: headed(empty('e1')) };
+    expect(at(alone, y, newIf)?.action).toEqual(insertDrop('if', placeAt('e1', 'after')));
+  });
+
+  it('T-2491: the keys and the toolbar agree: a header selected, an insert or a paste goes before the empty first block', async () => {
+    for (const run of ['block.insert.if', 'block.insert.process'] as const) {
+      const engine = testEngine(headed(empty('e1'), proc('p1')));
+      engine.select({ kind: 'head', diagram: 'd1' });
+      engine.run(run);
+      engine.session.commitEditing('new');
+      const kinds = kindsOf(engine);
+      expect(kinds, run).toHaveLength(3);
+      expect(kinds.at(-1)).toBe('p:p1');
+      expect(bodyOf(engine)[1]?.id, run).toBe('e1');
+    }
+    const only = testEngine(headed(empty('e1')));
+    only.select({ kind: 'head', diagram: 'd1' });
+    only.run('block.insert.if');
+    expect(kindsOf(only)).toEqual(['if']);
+
+    const pasting = testEngine(headed(empty('e1'), proc('p1')));
+    pasting.select(selectBlock(pasting.session.index(), 'p1'));
+    pasting.run('edit.copy');
+    await pasting.settle();
+    pasting.select({ kind: 'head', diagram: 'd1' });
+    pasting.run('edit.paste');
+    await pasting.settle();
+    expect(kindsOf(pasting)).toEqual(['p:p1', 'p:', 'p:p1']);
   });
 });
 

@@ -57,14 +57,25 @@ export function placeBeside(tree: ContainerTree, target: Target, side: Side): In
       };
 }
 
-/** The very start of a diagram body, in no fold region (UX HD1): an empty first block goes. */
+/**
+ * The very start of a diagram body, in no fold region (UX HD1). An empty first block stays when
+ * the body has other blocks, as at the end (UX DE3); only a body that is just one empty block is
+ * filled.
+ */
 export function placeAtStart(tree: ContainerTree, diagram: Id): Insertion | null {
-  const first = tree.nodes.get(diagram)?.seq?.blocks[0];
-  if (first === undefined) {
+  const blocks = tree.nodes.get(diagram)?.seq?.blocks;
+  const first = blocks?.[0];
+  if (blocks === undefined || first === undefined) {
     return null;
   }
   const isEmpty = first.kind === 'process' && first.text === '';
-  return { to: first.id, side: isEmpty ? 'after' : 'before', inside: null, besideEmpty: false };
+  const isOnly = isEmpty && blocks.length === 1;
+  return {
+    to: first.id,
+    side: isOnly ? 'after' : 'before',
+    inside: null,
+    besideEmpty: isEmpty && !isOnly,
+  };
 }
 
 /**
