@@ -6,7 +6,7 @@ tags:
   - design
   - ux
 status: 초안
-updated: 2026-11-27
+updated: 2026-12-04
 ---
 
 # 시각 디자인
@@ -492,6 +492,7 @@ flowchart LR
 | 선택한 것이 없음 | 그림에는 표시가 없음. 캔버스 안쪽의 2px 포커스 테두리는 포커스가 올 때 · 빈 곳을 클릭할 때 · 아무 일도 하지 않은 키를 누를 때 1초 보이고 0.3초에 걸쳐 사라짐. 환경 설정으로 항상 보이게 할 수 있음 → [[ux-decisions#CF2. 캔버스의 포커스는 잠깐 보인다\|CF2]] | 편집 (UI) | `ui.accent` | 있음 |
 | 드래그 중 | 선택 하이라이트를 그리지 않는다(놓거나 취소하면 다시 그림 → [[ux-decisions#DI1. 드롭 표시와 선택\|DI1]]). 드래그하고 있는 블록은 제자리에서 불투명도 40%(툴바의 블록 아이콘을 드래그할 때는 제자리 표시 없음). 커서 곁에 블록의 텍스트 첫 줄(12px, `ui.panel` 배경, 1px `ui.line` 테두리, 반지름 4px) | 편집 | | 있음 |
 | 드롭 위치 | 블록 사이(본문의 맨 앞 · 맨 끝은 본문의 윗선 · 다이어그램의 아랫선)에 4px 가로줄. 밑에 위아래 2px씩의 테두리(8px 줄, 밝은 종이는 흰색, 어두운 종이는 종이 색)를 깐다. 줄은 블록의 양 끝보다 7px 바깥까지 가고, 양 끝에 꼭짓점이 안쪽을 향하는 채운 화살촉(테두리 1.5px) → [[ux-decisions#DI1. 드롭 표시와 선택\|DI1]] | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.drop` | 있음 |
+| 분기 사이의 드롭 위치 | 분기 라벨의 왼쪽 · 오른쪽 가장자리에 놓을 때, 새 분기가 생길 경계에 세로 줄. 가로줄을 세운 모양이다: 같은 4px 줄과 8px 테두리, 라벨의 윗변부터 분기 칸의 아랫변까지 가고 양 끝 7px 바깥에 꼭짓점이 안쪽을 향하는 화살촉(`dropBar`, 오버레이의 `bar`). If는 참 칸과 거짓 칸 사이, default 분기 곁은 실제로 생길 자리에 그린다 → [[ux-decisions#BL6. 분기 라벨의 가장자리에 놓기\|BL6]] | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.drop` | 있음 |
 | 블록 위에 드롭 (감싸기, 빈 블록 · 빈 default 칸 채우기) | 그 블록 안쪽 4px에 가운데를 둔 4px 실선 테두리. 밑에 같은 위치의 8px 테두리(드롭 위치와 같은 색)를 깔아 안팎 2px씩 떨어져 보인다. 칠과 점선은 없다. 감싸기일 때만 커서 곁에 "If로 감싸기"처럼 결과의 이름 → [[07-drag-and-drop]] | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.drop` | 있음 |
 | 드롭할 수 없는 곳 | 줄을 그리지 않고, 커서가 금지 모양 | 편집 | | 있음 |
 | 빈 분기 | If · Case · 병렬 처리의 분기에 빈 블록 하나만 있으면 칸 가운데에 `∅` | 문서 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#5a6476;border:1px solid #8888;vertical-align:-0.1em"></span> `text.muted` | 있음 |
