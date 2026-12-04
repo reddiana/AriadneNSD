@@ -41,9 +41,10 @@ const webDir = fileURLToPath(new URL('../../web/', import.meta.url));
 const outDir = fileURLToPath(new URL(`./${lang}/`, import.meta.url));
 const name = `heap-sort-${mode}`;
 const fps = 30;
-// 864 CSS pixels at 1.25 keep the menu bar (it folds below 861) and give 1080 video pixels.
-const size = 864;
-const scale = 1.25;
+// 900 CSS pixels at 1.2 keep the menu bar (it folds below 861) and the toolbar in one row (with
+// the call icon it wraps at 864), and give 1080 video pixels.
+const size = 900;
+const scale = 1.2;
 /** The mouse version's click and move, for the final steps; `byMouse` fills it. */
 const mouseState = {};
 
@@ -63,6 +64,8 @@ const text = {
     edit: 'Edit block',
     insertWhile: 'Insert While',
     insertEndless: 'Insert Endless Loop',
+    wheel: 'Wheel',
+    scroll: 'Scroll',
     insertExit: 'Insert Exit',
     upToEndless: 'Up to the Endless Loop',
     callBlock: 'Call block',
@@ -103,6 +106,8 @@ const text = {
       if: 'If',
       copy: 'Copy',
       paste: 'Paste Below',
+      callIcon: 'Call',
+      callTarget: 'Method to call',
     },
   },
   ko: {
@@ -112,6 +117,8 @@ const text = {
     edit: '블록 편집',
     insertWhile: 'While 삽입',
     insertEndless: '무한 반복 삽입',
+    wheel: '휠',
+    scroll: '스크롤',
     insertExit: '탈출 삽입',
     upToEndless: '무한 반복으로 올라가기',
     callBlock: '호출 블록',
@@ -151,6 +158,8 @@ const text = {
       if: 'If',
       copy: '복사',
       paste: '아래에 붙여넣기',
+      callIcon: '호출',
+      callTarget: '호출할 Method',
     },
   },
   de: {
@@ -160,6 +169,8 @@ const text = {
     edit: 'Block bearbeiten',
     insertWhile: 'While-Schleife einfügen',
     insertEndless: 'Endlosschleife einfügen',
+    wheel: 'Mausrad',
+    scroll: 'Scrollen',
     insertExit: 'Aussprung einfügen',
     upToEndless: 'Hoch zur Endlosschleife',
     callBlock: 'Aufruf',
@@ -200,6 +211,8 @@ const text = {
       if: 'Verzweigung',
       copy: 'Kopieren',
       paste: 'Darunter einfügen',
+      callIcon: 'Aufruf',
+      callTarget: 'Aufzurufende Methode',
     },
   },
 }[lang];
@@ -587,14 +600,14 @@ async function byKeys(page, wait) {
 
 /**
  * The mouse version: the same drawing in the key version's order, by drag and drop and the
- * toolbar (the maintainer, 2026-12-03: menus only where there is no other way). Each block is
- * dragged from its toolbar icon to the line under the block before it, or onto an empty block,
- * which it replaces; an empty block opens by a double-click. The endless loop goes into a new
- * Method by dragging it out of the diagram onto the empty canvas (UX XM4), the second call is the
- * first one copied by the toolbar's Copy and Paste. The one menu is the Method header (right-click
- * › Add Method Header): no toolbar button or drop adds one. A field is accepted by the next click
- * or drag (it accepts its text when it loses focus). Only the text is typed, and the zoom is by
- * its key as in the key version (UX MV1). Each use of a menu is logged and counted at the end.
+ * toolbar (the maintainer, 2026-12-03: menus only where there is no other way). Each block,
+ * the second call too, is dragged from its toolbar icon to the line under the block before it, or
+ * onto an empty block, which it replaces; an empty block opens by a double-click. The endless
+ * loop goes into a new Method by dragging it out of the diagram onto the empty canvas (UX XM4).
+ * The one menu is the Method header (right-click › Add Method Header): no toolbar button or drop
+ * adds one. A field is accepted by the next click or drag (it accepts its text when it loses
+ * focus). Only the text is typed; the canvas scrolls by the wheel (shown in the pill) and zooms
+ * by the toolbar. Each use of a menu or a list is logged and counted at the end.
  */
 async function byMouse(page, wait) {
   let at = { x: size - 40, y: size / 2 };
@@ -613,10 +626,9 @@ async function byMouse(page, wait) {
     }
     at = { x, y };
   };
-  /** The screen rows between the toolbar and the status bar where the drawing is clicked. */
   // The part of the screen where the drawing is clicked and dropped on: inside the canvas, off the
   // band at its edges where a drag scrolls it (32 px, `autoScrollEdge`). The canvas is the rows
-  // between the toolbar (66) and the status bar (838).
+  // between the toolbar (66) and the status bar (26 px from the bottom).
   const view = { top: 120, bottom: size - 90, left: 60, right: size - 70 };
   /** True while a drag is held: nothing scrolls by the wheel then. */
   let dragging = false;
@@ -660,6 +672,7 @@ async function byMouse(page, wait) {
     if (Math.abs(dy) < 4 && Math.abs(dx) < 4) return false;
     const spot = await emptySpot();
     await glide(spot.x, spot.y, 300);
+    await pill(text.wheel, text.scroll, 1400);
     const steps = Math.max(2, Math.round(Math.max(Math.abs(dx), Math.abs(dy)) / 80));
     for (let i = 0; i < steps; i += 1) {
       if (Math.abs(dy) >= 4) await page.mouse.wheel(0, dy / steps);
@@ -848,6 +861,8 @@ async function byMouse(page, wait) {
 
   /** The uses of a menu (context menu or menu bar), counted for the report at the end. */
   const menuUses = [];
+  /** The lists that are not menus of commands (the call's list of Methods), for the report. */
+  const lists = [];
   /** Right-click `target`, then the context menu's `item`. */
   const contextMenu = async (target, item, why) => {
     menuUses.push(`${text.rightClick} › ${item} (${why})`);
@@ -882,22 +897,20 @@ async function byMouse(page, wait) {
       at = { x: here.x + (to.x - here.x) * t, y: view.top };
       await page.mouse.move(at.x, at.y);
     }
-    await glide(to.x, to.y, 520, true);
+    await glide(to.x, to.y, 440, true);
     // Measured again on arrival, in case the canvas moved after all.
     const again = await placeOf();
     if (Math.abs(again.x - to.x) > 1 || Math.abs(again.y - to.y) > 1) {
       to = again;
       await glide(to.x, to.y, 120, true);
     }
-    await wait(250);
+    await wait(100);
     await page.mouse.up();
     dragging = false;
-    await wait(350);
+    await wait(300);
   };
   /** Drags a toolbar block icon. */
   const drag = (id, block, placeOf) => dragTo(() => pointOf(tool(id)), viaToolbar(block), placeOf);
-  /** Clicks a toolbar button. */
-  const toolbar = (id, name) => click(tool(id), viaToolbar(name), { pause: 450 });
 
   await wait(1200);
   // heap_sort: the Method header by the right-click menu, then the first line in the empty block.
@@ -965,50 +978,24 @@ async function byMouse(page, wait) {
   await type('for end in range(n - 1, 0, -1)');
   await fillBelow('for end in range', text.intoBody);
   await type(`a[0], a[end] = a[end], a[0]    # ${words.largestToBack}`);
-  // The call: the first loop's call copied by the toolbar, pasted under the swap, its arguments
-  // changed by a double-click.
-  const firstCall = async () => {
-    const loop = await around('for i in range', 0);
-    const point = await page.evaluate((box) => {
-      const hit = [...document.querySelectorAll('.ans-document text')]
-        .map((t) => ({ t: t.textContent ?? '', r: t.getBoundingClientRect() }))
-        .find(
-          ({ t, r }) =>
-            t.startsWith('sift_down') &&
-            r.x > box.x &&
-            r.x < box.x + box.width &&
-            r.y > box.y &&
-            r.y < box.y + box.height,
-        );
-      return hit === undefined
-        ? null
-        : { x: hit.r.x + hit.r.width / 2, y: hit.r.y + hit.r.height / 2 };
-    }, loop);
-    if (point === null) throw new Error('no call in the first loop');
-    return point;
-  };
-  await click(await firstCall(), text.callBlock, { pause: 350 });
-  await toolbar('edit.copy', app.copy);
-  await click(drawn('a[0], a[end]'), app.process, { pause: 350 });
-  await toolbar('edit.paste', app.paste);
-  const pastedCall = async () => {
-    const swap = await around('a[0], a[end]', 0);
-    const px = swap.height / 32;
-    return { x: swap.x + swap.width / 2, y: swap.y + swap.height + 16 * px };
-  };
-  await click(await pastedCall(), text.editArgs, { double: true, pause: 300 });
+  // The call: its toolbar icon dropped under the swap; the list of Methods opens there, and the
+  // arguments field opens with the Method's own ("a, i, n"), all of them replaced by a
+  // triple-click and the new ones.
+  await drag('block.insert.call', app.callIcon, () => afterOf('a[0], a[end]'));
+  lists.push(`${app.callTarget} › sift_down`);
+  await click(menuItem('sift_down'), text.callSift, { pause: 500 });
+  await click(field, text.selectArgs, { count: 3, pause: 300 });
   await type('a, 0, end');
   await wait(600);
   // The whole drawing: accept the field with a click on the empty canvas, then zoom out by the
-  // key (as in the key version; the maintainer's choice for zoom).
+  // toolbar's button (the maintainer, 2026-12-05).
   await click({ x: size / 2, y: size - 90 }, null, { pause: 400 });
   for (let i = 0; i < 7; i += 1) {
-    await page.evaluate(([k, l]) => window.promoKeys(k, l), [['−'], text.zoomOut]);
-    await page.keyboard.press('-');
-    await wait(200);
+    await click(tool('view.zoom.out'), viaToolbar(text.zoomOut), { pause: 220 });
   }
   await wait(600);
   process.stdout.write(
-    `menus used: ${String(menuUses.length)}${menuUses.map((use) => `\n  - ${use}`).join('')}\n`,
+    `menus used: ${String(menuUses.length)}${menuUses.map((use) => `\n  - ${use}`).join('')}\n` +
+      `lists used: ${String(lists.length)}${lists.map((use) => `\n  - ${use}`).join('')}\n`,
   );
 }
