@@ -68,6 +68,7 @@ kbd { background: var(--panel); border: 1px solid var(--line); border-bottom-wid
     <h1>M104 · For와 While을 한 블록으로</h1>
     <p class="lede">물음: 반복 블록 <b>For</b>와 <b>While</b>을 한 블록 종류로 합칠지. drag-video 회의실에서 For 장면을 찍다가 나왔고, 메인테이너가 "따로 정하기"를 골랐습니다(2026-12-04).</p>
     <p class="lede"><b>지금까지 정한 것:</b> For는 While과 <b>모양이 같고 머리의 글로만 다릅니다</b>(FB1, DIN 66261의 그림 그대로). 툴바에서는 이미 For를 뺐습니다(TB1, 메인테이너: "툴바에서 While과 For가 혼란스럽네요 … For가 꼭 필요하다면 툴바에서라도 뺍시다."). 그래도 <b>모델 · 파일 형식 · 키 · 메뉴에는 여전히 두 종류</b>입니다.</p>
+    <p class="lede"><b>정함(메인테이너, 2026-12-05): Q1 1번 완전 통일, Q2 2번 형식 버전 2</b>(Q2의 추천은 1번) → ADR-0057.</p>
     <p class="lede">번호 딱지는 선택지 번호, ★는 Claude의 추천입니다. 물음은 둘이며 하나씩 묻습니다(Q2는 Q1에서 1번을 고를 때만).</p>
   </div>
 
@@ -90,7 +91,7 @@ kbd { background: var(--panel); border: 1px solid var(--line); border-bottom-wid
     <span class="part">Q1</span>
     <h2>Q1. For를 어디까지 뺄까</h2>
     <div class="cards">
-      <article class="card pick"><header><span class="tag">1번</span><h3>완전 통일: 모델 · 파일 형식에서 For를 뺀다</h3><span class="badge">★ Claude의 추천</span></header>
+      <article class="card pick"><header><span class="tag">1번</span><h3>완전 통일: 모델 · 파일 형식에서 For를 뺀다</h3><span class="badge">★ Claude의 추천</span><span class="badge">정함 (2026-12-05)</span></header>
         <div class="strip" id="opt1"></div>
         <ul>
           <li><b>그림은 하나도 바뀌지 않습니다.</b> 옛 파일의 For는 열 때 While이 되고, 머리의 글(<code>for i ← 0 to n − 1</code>)은 그대로라 화면 · SVG가 똑같습니다. 다음에 저장하면 <code>"while"</code>로 씁니다.</li>
@@ -132,7 +133,7 @@ kbd { background: var(--panel); border: 1px solid var(--line); border-bottom-wid
           <li>버전을 올리는 것은 옛 앱이 읽을 수 없는 것이 들어갈 때로 둡니다. 이번에는 빠지기만 합니다.</li>
         </ul>
       </article>
-      <article class="card"><header><span class="tag">2번</span><h3>형식 버전 2로 올리고 v1→v2 마이그레이션</h3></header>
+      <article class="card"><header><span class="tag">2번</span><h3>형식 버전 2로 올리고 v1→v2 마이그레이션</h3><span class="badge">정함 (2026-12-05)</span></header>
         <div class="strip" id="q2b"></div>
         <ul>
           <li>규칙(5장)대로의 길이고 스키마에서 <code>"for"</code>가 깨끗이 빠집니다.</li>
