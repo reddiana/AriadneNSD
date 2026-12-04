@@ -81,12 +81,12 @@ pnpm --filter @ariadne-nsd/web exec playwright install chromium   # E2E를 실�
 - 1.0 전에는 기능을 더한 판이 `0.y.0`, 고치기만 한 판이 `0.y.z`입니다. 웹 1.0이 `1.0.0`입니다.
 - 같은 버전으로 다른 앱이 배포되면 안 됩니다. 그래서 `z`는 Claude가 묻지 않고 올립니다: push로 배포되는 앱 · 갤러리 · 스킬의 코드(테스트 밖)가 지난 태그와 다르면 그 push에 판을 함께 냅니다. 테스트 · 문서만 바뀌었으면 내지 않습니다.
 - `y`는 메인테이너가 정합니다. 사용자에게 보이는 새 기능(새 명령 · 블록 · 조작 · 화면)이 main에 들어오거나 단계의 문턱([DR-0018](../atelier/02-decision-record/dr-0018-release-stages.md))에 닿으면 Claude가 제안합니다.
-- 패키지 넷(`apps/web`, `packages/core` · `editor` · `fonts`)의 `package.json`과 `packages/editor/src/version.ts`는 늘 같은 버전입니다. 어긋나면 `version.test.ts`가 실패합니다. 이 버전이 도움말 › AriadneNSD에 대하여에 보입니다.
+- 패키지 다섯(`apps/web` · `manual`, `packages/core` · `editor` · `fonts`)의 `package.json`과 `packages/editor/src/version.ts`는 늘 같은 버전입니다. 어긋나면 `version.test.ts`가 실패합니다. 이 버전이 도움말 › AriadneNSD에 대하여에 보입니다.
 - Claude skill의 `skills/ariadne-nsd/package.json`과 `skills/ariadne-nsd/plugin/.claude-plugin/plugin.json`도 같은 버전으로 올립니다. 둘이 어긋나면 T-1474가 실패하고, 태그와 `plugin.json`이 다르면 Release 워크플로가 실패합니다. Claude Code의 사용자는 `plugin.json`의 버전이 바뀔 때 업데이트를 받습니다.
 
 순서:
 
-1. 위 일곱 곳의 버전을 올린다
+1. 위 여덟 곳의 버전을 올린다
 2. 도움말 › 이 버전에서 바뀐 것의 문구(`packages/editor/src/ui/messages.ts`의 `whatsNew.body`, 영어 · 한국어)를 고친다. 첫 줄은 문장, `- `로 시작하는 줄은 목록으로 보인다
 3. `pnpm check`, `pnpm e2e`가 통과하면 커밋하고 주석 태그를 단다: `git tag -a v0.2.0 -m "0.2.0"` (`--follow-tags`는 주석 태그만 올린다)
 4. 커밋과 태그를 push한다(`git push --follow-tags`). GitHub의 Releases에 그 태그로 바뀐 것을 영어로 적는다(저장소를 찾아오는 사람은 영어권이 많다). 제목은 태그 이름 그대로(`v0.6.5`), 부제 · 제품 이름을 붙이지 않고 바뀐 것은 본문에만

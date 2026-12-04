@@ -60,11 +60,14 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.7.0 ergänzt eine Datenschutzerklärung und beachtet Datenschutzsignale.\n' +
-    '- Eine Datenschutzerklärung auf Englisch, Deutsch und Koreanisch unter /privacy/, erreichbar über die Hilfe; sie nennt, was die Seite verarbeitet (Hosting, Besuchsstatistik, E-Mail), und dass Ihre Diagramme den Browser nie verlassen\n' +
-    '- Besuche werden nicht mehr gezählt, wenn der Browser Global Privacy Control oder „Do Not Track“ sendet\n' +
-    '- Deutsch: viele Formulierungen verbessert; Diagramme tragen jetzt die Kopfbeschriftungen „Ereignis“ / „Methode“; Hinweise nennen Blöcke wie die Werkzeugleiste (Verzweigung, Fallauswahl, …); Grammatik bei „1 weiterer“ korrigiert\n' +
-    '- Die Dokumentationsseite liefert Schriften und Diagramm-Skripte jetzt selbst aus, ohne CDNs von Drittanbietern',
+    '0.8.0 bringt neue Wege, Methoden und Aufrufe anzulegen, und führt den For-Block mit While zusammen.\n' +
+    '- Blöcke auf die freie Fläche neben dem Diagramm ziehen verschiebt sie in eine neue Methode; an ihrer Stelle bleibt ein Aufruf. Ein dort abgelegtes Block-Symbol der Werkzeugleiste ergibt eine neue Methode mit diesem Block\n' +
+    '- Ein Aufruf-Symbol in der Werkzeugleiste: Klick fügt einen Aufruf darunter ein, Umschalt+Klick darüber; beim Ziehen wählen Sie an der Ablagestelle die aufzurufende Methode\n' +
+    '- Esc wählt den umgebenden Block, mit jedem Drücken eine Ebene weiter außen, danach den ganzen Rumpf\n' +
+    '- Der For-Block ist in While aufgegangen (Dateiformat Version 2). Dateien, Links und Kopien älterer Versionen öffnen weiterhin; jedes For wird zu einem While mit unverändertem Text\n' +
+    '- Genaueres Ablegen: Der linke und rechte Rand einer Zweigbeschriftung fügt einen neuen Zweig hinzu, Ablegen auf einer eingeklappten Zeile fügt die Blöcke ein und klappt sie auf, und Blöcke am Rand eines Faltbereichs lassen sich herausziehen\n' +
+    '- Behoben: Ablegen direkt nach einer Verzweigung oder Fallauswahl am Ende eines Rumpfs oder Zweigs, am Ende eines Diagramms, das mit einem leeren Block endet, und auf einem leeren Block unter Kontrollblöcken\n' +
+    '- Neue Videos im Benutzerhandbuch, je eine Fassung für Maus und Tastatur',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',
