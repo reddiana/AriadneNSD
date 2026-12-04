@@ -9,13 +9,37 @@
 # co-change job은 push · Pull Request의 커밋 범위에서 함께 바뀌어야 하는 곳의 짝(scripts/co-change.json)을
 # 검사한다. 한쪽만 바뀌었으면 경고만 하고 실패로 하지 않는다(→ docs/07-coding-guide 13.1).
 # 문서 사이트의 빌드(pages.yml)와는 따로 실행된다.
+# CI는 on.push.paths의 파일이 바뀔 때만 돈다: src/ · docs/(테스트가 읽음) · 이 파일, 그리고 테스트 · 스크립트가
+# 읽는 src/ 밖의 몇 파일. 그 밖의 atelier/ · bureau/ · chronicles/ · diary/ · til/ · site/ · 맨 위 md만 바뀌면 돌지 않는다.
 
 name: CI
 
 on:
   push:
     branches: [main]
+    paths: &code-paths
+      - src/**
+      - docs/**
+      - .github/workflows/ci.yml
+      # Prettier가 읽는 설정, checkout의 줄 끝
+      - .editorconfig
+      - .gitattributes
+      # pnpm test-list:check가 읽음(BUG ID · 테스트 링크, UX 결정 ID)
+      - bureau/defects.md
+      - atelier/02-decision-record/ux-decisions.md
+      # apps/web/scripts/site-privacy.test.ts가 읽음
+      - site/quartz.config.ts
+      - site/quartz.layout.ts
+      - site/patch-quartz.mjs
+      # skills/ariadne-nsd/src/plugin.test.ts가 읽음
+      - .claude-plugin/**
+      - LICENSE
+      - NOTICE
+      # apps/gallery/build.mjs(테스트가 실행)가 복사함
+      - diary/assets/2026-10-10-logo-aegean-lady-tiny.svg
+      - diary/assets/2026-10-11-wordmark-n1-warm-grey.svg
   pull_request:
+    paths: *code-paths
 
 permissions:
   contents: read
