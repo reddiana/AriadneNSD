@@ -25,7 +25,6 @@ export const en = {
   'block.if': 'If',
   'block.case': 'Case',
   'block.while': 'While',
-  'block.for': 'For',
   'block.doWhile': 'Do-While',
   'block.endless': 'Endless Loop',
   'block.exit': 'Exit',

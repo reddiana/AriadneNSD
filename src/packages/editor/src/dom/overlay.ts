@@ -339,6 +339,23 @@ function dropOutline(box: Box, color: string, halo: string): string {
 }
 
 /**
+ * A new Method on the empty space (M105 Q2): a dashed box the shape of a diagram beside the
+ * pointer, paper at 80% inside so the canvas under it fades, and a dashed line under its header.
+ */
+function dropGhost(
+  mark: { readonly box: Box; readonly head: number },
+  color: string,
+  paper: string,
+): string {
+  const { x, y, width, height } = mark.box;
+  const line = `stroke="${color}" stroke-width="2" stroke-dasharray="6 4"`;
+  return [
+    `<rect x="${n(x)}" y="${n(y)}" width="${n(width)}" height="${n(height)}" fill="${paper}" fill-opacity="0.8" ${line}/>`,
+    `<line x1="${n(x)}" y1="${n(y + mark.head)}" x2="${n(x + width)}" y2="${n(y + mark.head)}" ${line}/>`,
+  ].join('');
+}
+
+/**
  * A drop place between branches (M101 Q1): the drop line upright, from the top of the branch's
  * label to the bottom of its column, with the arrowheads sticking out 7px at both ends and
  * pointing in.
@@ -412,6 +429,9 @@ export function overlayContent(input: OverlayInput): string {
         break;
       case 'bar':
         parts.push(dropBar(drop.mark, color, halo));
+        break;
+      case 'ghost':
+        parts.push(dropGhost(drop.mark, color, input.paper));
         break;
     }
   }

@@ -54,7 +54,7 @@ function maxFlowWith(words: MaxFlowWords): ReadonlyArray<DiagramSpec> {
         [
           'u = q.popleft()',
           [
-            'for',
+            'while',
             'for v in cap[u]',
             [['if', 'v not in parent and cap[u][v] > 0', ['parent[v] = u', 'q.append(v)'], ['']]],
           ],

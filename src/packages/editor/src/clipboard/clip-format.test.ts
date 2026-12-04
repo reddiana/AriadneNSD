@@ -27,6 +27,15 @@ const drawn = (locale: Locale): CallTextContext => ({
 });
 
 describe('clipboard formats (03-editor 3.3)', () => {
+  it('T-2552 · ADR-0057: a clip copied by an older version, with a For block, reads back as a While', () => {
+    const old = clipToJson(clip)
+      .replace('"version": 2', '"version": 1')
+      .replace('"kind": "while"', '"kind": "for"');
+    expect(old).toContain('"kind": "for"');
+    const read = clipFromJson(old);
+    expect(read).toEqual(clip);
+  });
+
   it('T-0200 · R-EDIT-10: copied blocks are indented lines for other programs', () => {
     expect(clipToText(clip, drawn('en'))).toBe(
       ['read n', 'n > 0', '    true:', '        x', '    no:', 'running', '    tick'].join('\n'),
@@ -53,7 +62,7 @@ describe('clipboard formats (03-editor 3.3)', () => {
         siteFolds: [],
       },
       { id: 'd1', kind: 'doWhile', text: 'more', body: seq([proc('b1', 'step')]) },
-      { id: 'f1', kind: 'for', text: 'i in xs', body: seq([proc('b2', 'use i')]) },
+      { id: 'f1', kind: 'while', text: 'for i in xs', body: seq([proc('b2', 'use i')]) },
       caseBlock('k1', [arm('a1', '1', [proc('b3', 'one')])], branch('o1', [proc('b4', 'other')])),
       caseBlock('k2', [arm('a2', '2', [])], branch('o2', [], 'else')),
       caseBlock('k3', [arm('a3', '3', [])], null),
@@ -66,7 +75,7 @@ describe('clipboard formats (03-editor 3.3)', () => {
       '    step',
       // A Do-While's condition comes after its blocks.
       'more',
-      'i in xs',
+      'for i in xs',
       '    use i',
       'k',
       '    1:',

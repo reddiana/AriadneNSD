@@ -171,11 +171,11 @@ describe('drop place (03-editor 3.2)', () => {
       result,
       index,
       middle(boxOf('e1')),
-      { kind: 'new', blockKind: 'for' },
+      { kind: 'new', blockKind: 'while' },
       null,
       containerTreeOf(docOf(content)),
     );
-    expect(drop?.action).toEqual(insertDrop('for', placeAt('e1', 'after')));
+    expect(drop?.action).toEqual(insertDrop('while', placeAt('e1', 'after')));
     expect(drop?.mark.kind).toBe('outline');
     const source = {
       kind: 'blocks' as const,

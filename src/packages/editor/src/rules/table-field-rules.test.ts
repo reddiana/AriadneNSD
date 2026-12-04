@@ -32,7 +32,7 @@ const docRows = read.rows.map(([element = '', field = '', ...rest]) => ({
  */
 const fieldOf: Readonly<Record<string, FieldName | null>> = {
   '처리 · 탈출 블록 · 텍스트': 'block',
-  'While · For · Do-While · If · Case · 조건': 'block',
+  'While · Do-While · If · Case · 조건': 'block',
   '병렬 처리 · 위 띠의 텍스트': 'block',
   '무한 반복 · 없다': null,
   'If의 분기 라벨 · 라벨': 'branchLabel',

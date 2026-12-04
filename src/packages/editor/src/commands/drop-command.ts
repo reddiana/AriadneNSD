@@ -2,8 +2,8 @@
 // list like any other, so it is one undo step and passes the same checks (view only, a closed
 // inline editor, errors). Its place comes from the pointer, not from the selection, so the lists
 // of commands leave it out. Dragging itself is not a command; Esc before the drop does nothing.
-import type { Id, OkResult } from '@ariadne-nsd/core';
-import { insertBlock, moveTo, wrap } from '@ariadne-nsd/core';
+import type { Id, NewBlockKind, OkResult } from '@ariadne-nsd/core';
+import { insertBlock, moveTo, newDiagram, wrap } from '@ariadne-nsd/core';
 
 import type { DropAction } from '../input/drop';
 import { indexDoc } from '../model/doc-index';
@@ -12,6 +12,7 @@ import type { After, EditorSession } from '../session/session';
 import { created } from '../session/session';
 import { selectFold } from '../state/selection';
 import type { CommandContext } from './command-helpers';
+import { extractInto } from './method-commands';
 import { always, spec } from './spec';
 
 /** The id of the drop command. It runs with a `DropAction` as its arguments. */
@@ -28,7 +29,10 @@ function isDropAction(args: unknown): args is DropAction {
     typeof args === 'object' &&
     args !== null &&
     'kind' in args &&
-    (args.kind === 'put' || args.kind === 'wrap')
+    (args.kind === 'put' ||
+      args.kind === 'wrap' ||
+      args.kind === 'extract' ||
+      args.kind === 'newMethod')
   );
 }
 
@@ -36,7 +40,40 @@ function isDropAction(args: unknown): args is DropAction {
 export function dropCommands(ctx: CommandContext) {
   const { session, content, putAt } = ctx;
 
+  /**
+   * A new block on the empty space (M105 Q5): a new Method at the end of the Methods holding it,
+   * in one undo step. Its name field opens as for a new Method, and closing it selects the block.
+   */
+  const runNewMethod = (blockKind: NewBlockKind): void => {
+    const ids = session.ids();
+    const made = newDiagram(content(), { kind: 'method', after: null, ids });
+    const [diagram] = made.ok ? made.touched : [];
+    const empty = made.ok
+      ? made.content.diagrams.find((d) => d.id === diagram)?.body.blocks[0]
+      : undefined;
+    if (!made.ok || diagram === undefined || empty === undefined) {
+      return;
+    }
+    const filled = insertBlock(made.content, { to: empty.id, side: 'after', kind: blockKind, ids });
+    const [block] = filled.ok ? filled.touched : [];
+    if (!filled.ok || block === undefined) {
+      return;
+    }
+    session.commit(
+      { ...filled, touched: [diagram, block] },
+      { edit: 'created', extracted: { call: block, count: 0 } },
+    );
+  };
+
   const run = (action: DropAction): void => {
+    if (action.kind === 'extract') {
+      extractInto(session, content(), action.target);
+      return;
+    }
+    if (action.kind === 'newMethod') {
+      runNewMethod(action.blockKind);
+      return;
+    }
     if (action.kind === 'wrap') {
       session.commit(
         wrap(content(), { target: action.target, kind: action.blockKind, ids: session.ids() }),

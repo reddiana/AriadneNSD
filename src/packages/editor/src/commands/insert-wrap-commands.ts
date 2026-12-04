@@ -1,5 +1,4 @@
 // The insert, wrap, unwrap and inline commands.
-import { blockKindUi } from '../block-kind-ui';
 import type { BlockCommandTitleKey } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import { isOpenable } from '../model/doc-index';
@@ -67,10 +66,7 @@ export function insertWrapCommands(ctx: CommandContext) {
         runInsert(kind, 'after');
       },
       menu: { menu: 'diagram', group: 1, order: order + 11, submenu: 'insert' },
-      // For has no toolbar icon: it looks like While and confused people (UX TB1). Keys and menus.
-      ...(blockKindUi[kind].hasToolbarIcon
-        ? { toolbar: { group: 4, order: order + 1, icon: `block.${kind}` } }
-        : {}),
+      toolbar: { group: 4, order: order + 1, icon: `block.${kind}` },
       context: spotKinds('after'),
     }),
     spec(`block.insertBefore.${kind}`, {

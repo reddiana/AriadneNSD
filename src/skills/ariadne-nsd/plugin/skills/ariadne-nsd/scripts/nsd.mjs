@@ -1723,17 +1723,6 @@ var blockDescriptors = {
 			body: first ?? emptySeq(ids)
 		})
 	},
-	for: {
-		group: "loop",
-		text: "condition",
-		branches: null,
-		create: (ids, first) => ({
-			id: ids.next("block"),
-			kind: "for",
-			text: "",
-			body: first ?? emptySeq(ids)
-		})
-	},
 	endless: {
 		group: "loop",
 		text: null,
@@ -1805,7 +1794,6 @@ function childSeqs(block) {
 		case "parallel": return block.branches.map((branch, armIndex) => ofBranch(branch, "parallel", armIndex));
 		case "while":
 		case "doWhile":
-		case "for":
 		case "endless": return [{
 			seq: block.body,
 			owner: block.id,
@@ -1826,7 +1814,6 @@ function shapeProblem(block) {
 		case "call":
 		case "while":
 		case "doWhile":
-		case "for":
 		case "endless": return null;
 		case "if": return isObject(block.yes) && isObject(block.no) ? null : `If ${block.id} does not have two branches`;
 		case "case": return block.arms.length === 0 && block.otherwise === null ? `Case ${block.id} has no branch` : null;
@@ -2702,8 +2689,7 @@ function insetsOfItem(insets, isLast) {
 /** On which side of its body the condition of a loop block with a condition lies. */
 var conditionSide = {
 	while: "top",
-	doWhile: "bottom",
-	for: "top"
+	doWhile: "bottom"
 };
 /** A loop's body lies right of its strip; a condition below the body takes its bottom. */
 function insetsOfLoopBody(insets, block) {
@@ -2993,7 +2979,6 @@ function nameText(words, block) {
 		case "case":
 		case "while":
 		case "doWhile":
-		case "for":
 		case "exit":
 		case "parallel": return block.text;
 	}
@@ -3113,8 +3098,7 @@ function measureBlockOnce(context, block, at, insets) {
 		}
 		case "call": return measureCall(context, block, at);
 		case "while":
-		case "doWhile":
-		case "for": return measureLoop(context, block, at, insets);
+		case "doWhile": return measureLoop(context, block, at, insets);
 		case "endless": return measureEndless(context, block, at, insets);
 		case "parallel": return measureParallel(context, block, at, insets);
 		case "if": return measureIf(context, block, at, insets);
@@ -3422,7 +3406,6 @@ function placeBlock(context, block, box, at, isEmptyBranch, insets) {
 			return;
 		case "while":
 		case "doWhile":
-		case "for":
 			if (measure.kind === "loop") placeLoop(context, block, box, measure, at, insets);
 			return;
 		case "exit":
@@ -4984,7 +4967,7 @@ function modelJson(doc, kept) {
 	const locale = kept.locale?.drawnIn === settings.locale ? kept.locale.written : settings.locale;
 	return {
 		format: formatName,
-		version: 1,
+		version: 2,
 		settings: {
 			textKind,
 			theme: settings.theme,
@@ -5081,8 +5064,7 @@ function blockJson(block) {
 			...block.otherwise === null ? {} : { otherwise: branchJson(block.otherwise) }
 		};
 		case "while":
-		case "doWhile":
-		case "for": return {
+		case "doWhile": return {
 			id: block.id,
 			kind: block.kind,
 			text: block.text,
@@ -5125,11 +5107,31 @@ function viewJson(doc) {
 }
 // ../../packages/core/src/format/migrations.ts
 /**
-* Migrations by the version they read: the entry for `n` turns version `n` into `n + 1`.
-* Opening applies them in order up to the current version. Version 1 is the first version, so
-* there are none yet. Version 0 (the prototype) is never migrated (ADR-0035).
+* Turns every For block (`"kind": "for"`) in `json` into a While block (`"kind": "while"`), at
+* any nesting depth: bodies, If branches, Case arms, Parallel branches and loops. Nothing else
+* changes (the two kinds have the same fields). `json` may be a whole document, a block or a
+* list of blocks; the input is not modified (ADR-0057).
 */
-var migrations = /* @__PURE__ */ new Map();
+function forToWhile(json) {
+	if (Array.isArray(json)) return json.map(forToWhile);
+	if (typeof json !== "object" || json === null) return json;
+	const result = {};
+	for (const [key, value] of Object.entries(json)) result[key] = forToWhile(value);
+	if (result.kind === "for" && "body" in result) result.kind = "while";
+	return result;
+}
+/**
+* Migrations by the version they read: the entry for `n` turns version `n` into `n + 1`.
+* Opening applies them in order up to the current version. Version 1 is the first version.
+* Version 0 (the prototype) is never migrated (ADR-0035).
+*/
+var migrations = /* @__PURE__ */ new Map([[1, (json) => {
+	const moved = forToWhile(json);
+	return typeof moved === "object" && moved !== null && !Array.isArray(moved) ? {
+		...moved,
+		version: 2
+	} : moved;
+}]]);
 // ../../packages/core/src/format/model-values.ts
 var headKindSet = {
 	method: true,
@@ -5181,9 +5183,9 @@ function parseModel(value, options = {}) {
 	const { version } = value;
 	if (!Number.isInteger(version) || typeof version !== "number" || version < 0) return openFailure("damaged", "\"version\" is not a whole number");
 	if (version === 0) return openFailure("prototype", "version 0 is the prototype format (ADR-0035)");
-	if (version > 1) return openFailure("newerVersion", `version ${String(version)} is newer than ${String(1)}`);
+	if (version > 2) return openFailure("newerVersion", `version ${String(version)} is newer than ${String(2)}`);
 	let migrated = value;
-	for (let from = version; from < 1; from += 1) {
+	for (let from = version; from < 2; from += 1) {
 		const migrate = migrations.get(from);
 		if (migrate === void 0) return openFailure("damaged", `no migration from version ${String(from)}`);
 		migrated = migrate(migrated);
@@ -5544,8 +5546,7 @@ function readBlock(reader, at, value) {
 			};
 		}
 		case "while":
-		case "doWhile":
-		case "for": {
+		case "doWhile": {
 			const { kind } = value;
 			const fields = readObject(reader, at, value, [
 				"id",
@@ -6073,7 +6074,7 @@ function assembleSvgFile(parts) {
 	const fingerprint = sha256Hex(assembleImageSvg(parts.drawing, parts.fonts));
 	return assemble(parts.drawing, parts.fonts, [
 		"  <metadata>",
-		`    <ans:document xmlns:ans="${modelNamespace}" version="${String(1)}" drawing-sha256="${fingerprint}"><![CDATA[`,
+		`    <ans:document xmlns:ans="${modelNamespace}" version="${String(2)}" drawing-sha256="${fingerprint}"><![CDATA[`,
 		escapeCdata(serializeModelJson(parts.doc, parts.kept)),
 		"    ]]></ans:document>",
 		"  </metadata>"

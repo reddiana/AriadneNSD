@@ -76,7 +76,7 @@ test('T-1128 · R-WEB-10 · UX LG2 · UX LG6: a link another AI wrote by hand (u
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const model = {
     format: 'ariadne-nsd',
-    version: 1,
+    version: 2,
     settings: { textKind: 'plain', theme: 'default', headStyle: 'title', locale: 'ko' },
     diagrams: [
       {

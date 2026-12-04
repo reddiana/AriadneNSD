@@ -153,7 +153,7 @@ async function paperBox(page: Page): Promise<Box> {
   return box;
 }
 
-test('the ten kinds of blocks', async ({ page }) => {
+test('the nine kinds of blocks', async ({ page }) => {
   const m = one([
     proc('센서 값을 읽는다'),
     ifBlock('온도 > 30', [proc('팬 켜기')], [proc('팬 끄기')]),
@@ -163,7 +163,6 @@ test('the ten kinds of blocks', async ({ page }) => {
       ['default', [proc('오류 기록')]],
     ]),
     loop('while', 'i < n', [proc('i 증가')]),
-    loop('for', 'for i ← 0 to n − 1', [proc('합 ← 합 + a[i]')]),
     loop('doWhile', '입력이 없다', [proc('다시 읽기')]),
     endless([proc('상태 점검')]),
     exitBlock('return 0'),
@@ -177,7 +176,6 @@ test('the ten kinds of blocks', async ({ page }) => {
     ['온도 > 30'],
     ['모드'],
     ['i < n'],
-    ['for i ← 0 to n − 1'],
     ['입력이 없다'],
     ['상태 점검', 'ArrowLeft'],
     ['return 0'],
@@ -693,28 +691,4 @@ test('Case: the empty default and default only', async ({ page }) => {
   await deselect(page);
   const clip = await drawingShot(page, 'interaction-case-default-only.png');
   report('interaction-case-default-only.png', clip);
-});
-
-test('For: the same shape as While', async ({ page }) => {
-  const shots: Shot[] = [];
-  for (const [kind, text] of [
-    ['while', 'i < n'],
-    ['for', 'for i ← 0 to n − 1'],
-    ['for', 'for (p = head; p; p = p->next)'],
-  ] as const) {
-    await openModel(page, one([loop(kind, text, [proc('합 ← 합 + a[i]')])]));
-    await deselect(page);
-    shots.push(await drawingPng(page));
-  }
-  const [a, b, c] = shots as [Shot, Shot, Shot];
-  await stepStrip(
-    page,
-    'interaction-for-while.png',
-    [
-      { ...a, caption: 'While' },
-      { ...b, caption: 'For: 모양은 같고 조건 칸의 글로 구분' },
-      { ...c, caption: '횟수로 적기 어려운 반복도 그대로' },
-    ],
-    [null, null],
-  );
 });

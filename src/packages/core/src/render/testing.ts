@@ -10,7 +10,6 @@ import type {
   DoWhile,
   Endless,
   Exit,
-  For,
   If,
   Parallel,
   Process,
@@ -56,13 +55,6 @@ export const whileBlock = (id: string, text: string, blocks: Block[]): While => 
 export const doWhileBlock = (id: string, text: string, blocks: Block[]): DoWhile => ({
   id,
   kind: 'doWhile',
-  text,
-  body: seq(...blocks),
-});
-
-export const forBlock = (id: string, text: string, blocks: Block[]): For => ({
-  id,
-  kind: 'for',
   text,
   body: seq(...blocks),
 });
@@ -130,7 +122,7 @@ export function largeDoc(count: number): Doc {
         branch(branchId(), [process(id())]),
       );
     }
-    return forBlock(id(), `k ← 0 .. ${String(next)}`, [pattern(depth + 1)]);
+    return whileBlock(id(), `k ← 0 .. ${String(next)}`, [pattern(depth + 1)]);
   };
   while (countBlocks(blocks) < count) {
     blocks.push(pattern(0));

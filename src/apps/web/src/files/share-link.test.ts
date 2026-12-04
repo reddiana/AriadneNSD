@@ -45,6 +45,44 @@ describe('share link format', () => {
     expect(parsed.ok && serializeModelJson(parsed.value.doc)).toBe(model);
   });
 
+  it('T-2554 · ADR-0057: a link made by version 1 of the format (with a For block) still opens, as a While', async () => {
+    const oldModel = {
+      format: 'ariadne-nsd',
+      version: 1,
+      settings: { textKind: 'plain', theme: 'default', headStyle: 'title', locale: 'en' },
+      diagrams: [
+        {
+          id: 'd1',
+          body: [
+            {
+              id: 'b1',
+              kind: 'for',
+              text: 'for i = 0 to n - 1',
+              body: [{ id: 'b2', kind: 'process', text: 'x' }],
+            },
+          ],
+        },
+      ],
+      view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+    };
+    const envelope = JSON.stringify({ name: 'old.ns.svg', model: oldModel });
+    for (const fragment of [
+      `${shareLinkPrefix}u.${encodeURIComponent(envelope)}`,
+      await writeShareLink(JSON.stringify(oldModel), 'old.ns.svg', deflate),
+    ]) {
+      const read = await readShareLink(fragment, deflate);
+      expect(read).toMatchObject({ ok: true, name: 'old.ns.svg' });
+      if (!read.ok) {
+        return;
+      }
+      const parsed = parseModel(read.model);
+      expect(parsed.ok).toBe(true);
+      const first = parsed.ok ? parsed.value.doc.content.diagrams[0]?.body.blocks[0] : undefined;
+      expect(first).toMatchObject({ id: 'b1', kind: 'while', text: 'for i = 0 to n - 1' });
+    }
+    expect(parseModel({ ...oldModel, version: 2 })).toMatchObject({ ok: false });
+  });
+
   it('T-0911: without CompressionStream, writes the JSON unpacked and still reads it back', async () => {
     const fragment = await writeShareLink(model, 'Plain.ns.svg', null);
     expect(fragment.startsWith('ns1.j.')).toBe(true);

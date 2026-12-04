@@ -61,7 +61,6 @@ const text = {
     addHeader: 'Add Method header',
     down: 'Down',
     edit: 'Edit block',
-    insertFor: 'Insert For',
     insertWhile: 'Insert While',
     insertIf: 'Insert If',
     insertCall: 'Insert call',
@@ -71,7 +70,6 @@ const text = {
     upToIf: 'Up to the If',
     up: 'Up',
     upToWhile: 'Up to the While',
-    upToFor: 'Up to the For',
     extract: 'Extract to new Method',
     callSift: 'Call sift_down',
     zoomOut: 'Zoom out',
@@ -88,7 +86,7 @@ const text = {
       diagramMenu: 'Diagram',
       addMethodHeader: 'Add Method Header',
       insert: 'Insert Below',
-      for: 'Insert For Below',
+      whileBelow: 'Insert While Below',
       insertProcess: 'Insert Process Below',
       insertIf: 'Insert If Below',
       call: 'Insert Call Below…',
@@ -101,7 +99,6 @@ const text = {
     addHeader: 'Method 헤더 달기',
     down: '아래로',
     edit: '블록 편집',
-    insertFor: 'For 삽입',
     insertWhile: 'While 삽입',
     insertIf: 'If 삽입',
     insertCall: '호출 삽입',
@@ -111,7 +108,6 @@ const text = {
     upToIf: 'If로 올라가기',
     up: '위로',
     upToWhile: 'While로 올라가기',
-    upToFor: 'For로 올라가기',
     extract: '새 Method로 빼기',
     callSift: 'sift_down 호출',
     zoomOut: '축소',
@@ -127,7 +123,7 @@ const text = {
       diagramMenu: '다이어그램',
       addMethodHeader: 'Method 헤더 달기',
       insert: '아래에 삽입',
-      for: '아래에 For 삽입',
+      whileBelow: '아래에 While 삽입',
       insertProcess: '아래에 처리 삽입',
       insertIf: '아래에 If 삽입',
       call: '아래에 호출 삽입…',
@@ -140,7 +136,6 @@ const text = {
     addHeader: 'Methodenkopf hinzufügen',
     down: 'Nach unten',
     edit: 'Block bearbeiten',
-    insertFor: 'For-Schleife einfügen',
     insertWhile: 'While-Schleife einfügen',
     insertIf: 'Verzweigung einfügen',
     insertCall: 'Aufruf einfügen',
@@ -150,7 +145,6 @@ const text = {
     upToIf: 'Hoch zur Verzweigung',
     up: 'Nach oben',
     upToWhile: 'Hoch zur While-Schleife',
-    upToFor: 'Hoch zur For-Schleife',
     extract: 'In neue Methode extrahieren',
     callSift: 'sift_down aufrufen',
     zoomOut: 'Verkleinern',
@@ -167,7 +161,7 @@ const text = {
       diagramMenu: 'Diagramm',
       addMethodHeader: 'Methodenkopf hinzufügen',
       insert: 'Block darunter einfügen',
-      for: 'For-Schleife darunter einfügen',
+      whileBelow: 'While-Schleife darunter einfügen',
       insertProcess: 'Anweisung darunter einfügen',
       insertIf: 'Verzweigung darunter einfügen',
       call: 'Aufruf darunter einfügen…',
@@ -494,8 +488,8 @@ async function byKeys(page, wait) {
   await move('j', text.down);
   await step('Enter', text.edit, 250);
   await type('n = len(a)');
-  // The first loop: the For first, then its body: the sift-down logic, written right there.
-  await step('a f', text.insertFor, 700);
+  // The first loop: the While first, then its body: the sift-down logic, written right there.
+  await step('a w', text.insertWhile, 700);
   await type('for i in range(n // 2 - 1, -1, -1)');
   await move('j', text.intoBody);
   await step('a w', text.insertWhile, 700);
@@ -538,8 +532,8 @@ async function byKeys(page, wait) {
   await type('sift_down(a, i, n)');
   await wait(800);
   // The second loop: after the first one.
-  await step('Control+ArrowUp', text.upToFor, 600);
-  await step('a f', text.insertFor, 700);
+  await step('Control+ArrowUp', text.upToWhile, 600);
+  await step('a w', text.insertWhile, 700);
   await type('for end in range(n - 1, 0, -1)');
   await move('j', text.intoBody);
   await step('Enter', text.edit, 250);
@@ -729,7 +723,7 @@ async function byMouse(page, wait) {
   await type('n = len(a)');
   // The first loop: each block by the context menu of the block before it (a right-click on an
   // open field accepts it first); the While once by a drag, to show that the icons drag.
-  await contextMenu(field, app.insert, app.for);
+  await contextMenu(field, app.insert, app.whileBelow);
   await type('for i in range(n // 2 - 1, -1, -1)');
   await drag('block.insert.while', text.whileBlock, () => emptyBelow('for i in range'));
   await type('True');
@@ -758,7 +752,7 @@ async function byMouse(page, wait) {
   await type('sift_down(a, i, n)');
   await wait(500);
   // The second loop: after the first one.
-  await contextMenu(drawn('for i in range'), app.insert, app.for);
+  await contextMenu(drawn('for i in range'), app.insert, app.whileBelow);
   await type('for end in range(n - 1, 0, -1)');
   await click(await emptyBelow(field), text.edit, { double: true, pause: 300 });
   await type(`a[0], a[end] = a[end], a[0]    # ${words.largestToBack}`);

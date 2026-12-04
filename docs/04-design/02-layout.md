@@ -113,7 +113,7 @@ AriadneNSD로 그린 NS 차트입니다. 흐름만 보이려고 접기 영역 ·
 | --- | --- | --- |
 | `process` | 처리 블록 | 상자, 배치한 텍스트, 분기의 하나뿐인 빈 블록(`∅`)인지 |
 | `call` | 호출 블록 | 상자, 호출 블록의 텍스트(결과 · 이름 · 인자) |
-| `loop` | While · Do-While · For | 상자, 조건 칸(While · For는 위, Do-While은 아래), 텍스트 |
+| `loop` | While · Do-While | 상자, 조건 칸(While은 위, Do-While은 아래), 텍스트 |
 | `if` | If | 상자, 조건 칸, 텍스트, 빗금의 꼭짓점 x, 참 · 거짓의 분기 라벨 |
 | `case` | Case | 상자, 조건 칸, 텍스트, 분기의 열(default 열이 맨 뒤) |
 | `endless` | 무한 반복 | 상자(띠 셋은 상자와 `size.loop-strip`으로 정해짐) |
@@ -155,14 +155,14 @@ AriadneNSD로 그린 NS 차트입니다. 흐름만 보이려고 접기 영역 ·
 | --- | --- | --- |
 | 처리 | max(`size.block-min-w`, `tw` + 2·`space.pad-x`) | `th` + 2·`space.pad-y` |
 | 호출 | 결과 · 이름 · 인자 텍스트의 폭 + 2·`space.pad-x` + 2·`size.call-bar` | `space.line` + 2·`space.pad-y` (한 줄) |
-| While · Do-While · For | max(`tw` + 2·`space.pad-x`, `size.loop-strip` + 본문의 폭) | 조건 칸(`th` + 2·`space.pad-y`) + 본문의 높이 |
+| While · Do-While | max(`tw` + 2·`space.pad-x`, `size.loop-strip` + 본문의 폭) | 조건 칸(`th` + 2·`space.pad-y`) + 본문의 높이 |
 | If | max(조건 칸의 폭, 참 분기의 폭 + 거짓 분기의 폭) | 조건 칸의 높이 + max(두 분기의 높이) |
 | Case | max(조건 칸의 폭, 분기들의 폭의 합) | 조건 칸의 높이 + max(분기들의 높이) |
 | 무한 반복 | `size.loop-strip` + 본문의 폭 | 2·`size.loop-strip` + 본문의 높이 |
 | 탈출 | max(`size.block-min-w`, `size.exit-wedge` + `tw` + 2·`space.pad-x`) | `th` + 2·`space.pad-y` |
 | 병렬 처리 | 아래 글 | 위 띠 + max(분기들의 높이) + `size.parallel-band` |
 
-- **반복:** 본문은 `size.loop-strip`만큼 오른쪽에 놓입니다. While과 For는 조건 칸이 위, Do-While은 조건 칸이 아래입니다. For는 While과 크기 계산도 렌더링도 같습니다([[ux-decisions#FB1. For 블록의 모양|FB1]]).
+- **반복:** 본문은 `size.loop-strip`만큼 오른쪽에 놓입니다. While은 조건 칸이 위, Do-While은 조건 칸이 아래입니다. 횟수 반복(`for …`)도 While이라 크기 계산도 렌더링도 같습니다([[0057-merge-for-into-while|ADR-0057]]).
 - **If · Case의 분기 폭:** 배치에서 받은 폭이 분기들의 최소 폭의 합보다 크면, 남는 폭을 **최소 폭에 비례해** 분배합니다. 마지막 분기가 나머지를 받습니다.
 - **If의 조건 칸:** 높이는 조건 텍스트 + 2·`space.pad-y` + `size.if-label`(분기 라벨 줄)이고, 최소 폭은 `tw` + 2·`space.pad-x` + `size.if-head-extra`입니다. 참 · 거짓 분기마다 최소 폭은 Case처럼 max(그 분기 시퀀스의 폭, 분기 라벨의 폭 + `size.label-room`)입니다. 라벨이 긴 분기도 라벨이 칸 안에 들어갑니다. 빗금의 꼭짓점은 참 분기와 거짓 분기의 경계 위에 있습니다. 조건 텍스트는 꼭짓점 위 가운데에 두되 블록 밖으로 나가지 않게 밉니다.
 - **조건 텍스트와 빗금:** 조건 칸을 텍스트에 맞춰 넓히거나 높이지 않습니다. 조건이 길면 빗금이 텍스트에 닿을 수 있고, 렌더링하는 단계에서 텍스트 뒤에 조건 칸 배경색의 테두리(`size.text-halo`)를 깔아 가립니다. 레이아웃의 계산에는 영향이 없습니다 → [[ux-decisions#BH1. If · Case 머리의 폭과 높이|BH1]], [[09-visual-design#5. 기하와 해부도|배치 규칙]]

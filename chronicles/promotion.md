@@ -2,7 +2,7 @@
 title: 홍보
 tags:
   - plan
-updated: 2026-11-29
+updated: 2026-12-05
 draft: false
 ---
 
@@ -34,6 +34,7 @@ draft: false
 | 4 | Reddit r/programming, Lobsters | 영어 | Lobsters는 초대가 있어야 글을 씀 |
 | 따로 | LinkedIn | 한국어 + 영어 | 순서와 상관없이. 보는 사람이 1촌(동료 · 지인)이라 다른 곳과 겹치지 않음. 제품이 아니라 "백엔드 개발자가 Claude Code와 처음 만든 프론트엔드 앱"을 앞세움(2026-11-22 메인테이너) → [[#초안 4: LinkedIn]] |
 | 따로 | 페이스북 그룹 | 영어 | 순서와 상관없이. 알고리즘 그룹은 영어에만 있어 영어 그룹만(한국어 그룹은 뺌, 아래 "페이스북 그룹 후보"). 그룹 규칙을 먼저 읽고, 한 곳씩 며칠 띄워 올림(2026-11-22 메인테이너). 브랜드 페이스북 페이지는 만들지 않음: 한국어 독자가 페이스북에 없고, 새 페이지는 팔로워가 없어 퍼지지 않음(2026-12-02 메인테이너) → [[#초안 5: 페이스북 그룹]] |
+| 따로 | Anthropic Directory (Claude 플러그인 디렉터리) | 영어 | 순서와 상관없이. 등재되면 Claude 사용자에게 스킬이 보여 그 자체로 홍보가 되리라 기대함(2026-12-05 메인테이너). 스킬의 스크립트(`nsd.mjs`) 때문에 Verified 조직이어야 해서 막혀 있음 → [[2026-11-27-04-skill-directory]], 아래 [[#올린 기록]] |
 | 그 뒤 | velog · 블로그, OKKY, X | 한국어 · 영어 | 반응이 좋았던 그림과 이야기로 |
 
 ## 처음 올리는 사람을 위한 단계별 안내
@@ -437,3 +438,4 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | 2026-11-22 23:22 | 페이스북 그룹 Data Structures and Algorithms + LeetCode Problems for Beginners | 영어 | [글](https://www.facebook.com/groups/1000327331852071/permalink/1424020066149460/) | [[#초안 5: 페이스북 그룹]]의 영문. 힙 정렬 동영상 | 공개. 반응 없음(2026-12-02) |
 | 2026-11-22 23:32 | 페이스북 그룹 Coding Questions | 영어 | [글](https://www.facebook.com/groups/321090721625587/pending_posts/2932215477179752/) | [[#초안 5: 페이스북 그룹]]의 영문 | 관리자 승인 대기(주소 기준, 2026-12-02) |
 | 2026-11-23 00:19 | PS 마이너 갤러리 | 한국어 | [(홍보) AriadneNSD - 알고리즘 그리는데 짱 좋은 NS차트 편집기](https://gall.dcinside.com/mgallery/board/view/?id=ps&no=58028) | 확인 못 함 | 확인 못 함 |
+| 2026-11-27 | Anthropic Directory | 영어 | [CASE-44465F27](https://claude.ai/directory/manage/cases/44465f27-a5d9-5343-845c-3f1f2b0969dc)(Verified 요청) | 제출 양식 `src/skills/ariadne-nsd/plugin`. 검증에서 "스크립트는 Verified 조직만"으로 막혀 도메인 `ariadnensd.com`을 증명하고 Verified를 요청함 | 열림, Anthropic의 답 없음(2026-12-05 케이스 페이지에서 확인, 마지막 갱신 11-27). 페이지는 Verified를 "실제 회사(real company)임을 아는 것"으로 설명하는데 요청 글은 개인 메인테이너의 프로젝트라고 밝혀, 오래 걸리거나 받아들여지지 않을 수 있음(추측) |

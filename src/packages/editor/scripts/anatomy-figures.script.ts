@@ -64,7 +64,7 @@ const ifOf = (id: Id, text: string, yes: Branch, no: Branch): Block => ({
 });
 const loopOf = (
   id: Id,
-  kind: 'while' | 'doWhile' | 'for',
+  kind: 'while' | 'doWhile',
   text: string,
   blocks: ReadonlyArray<Block>,
 ): Block => ({ id, kind, text, body: seqOf(blocks) });
@@ -642,14 +642,18 @@ function loopFigure(f: Figure): void {
     'below',
   );
 
-  f.title(420, 30, 'For');
+  f.title(420, 30, 'While (세는 반복)');
   const fo = f.place(
-    docOf([dia('d1', [loopOf('f1', 'for', 'for i ← 0 to n − 1', [p('b1', 'a[i] = 0;')])])]),
+    docOf([dia('d1', [loopOf('f1', 'while', 'for i ← 0 to n − 1', [p('b1', 'a[i] = 0;')])])]),
     460,
     60,
   );
   const fb = fo.box('f1');
-  f.note(fb.x, fb.y + fb.height + 22, 'While과 같은 모양.\n조건 칸의 텍스트로만 구분한다');
+  f.note(
+    fb.x,
+    fb.y + fb.height + 22,
+    '조건 칸에 for로 시작하는 글을 적은 While.\n세는 반복도 같은 블록이다',
+  );
 
   f.title(40, 230, 'Do-While');
   const d = f.place(

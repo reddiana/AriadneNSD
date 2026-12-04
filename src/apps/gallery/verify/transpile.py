@@ -43,11 +43,13 @@ def block(b, depth, out):
             body(arm, depth + 1, out)
     elif kind in ('while', 'doWhile'):
         assert kind == 'while', 'doWhile not used in the gallery'
-        out.append(f'{pad}while {b[1]}:')
-        body(b[2], depth + 1, out)
-    elif kind == 'for':
-        code, sep, note = b[1].partition('    #')
-        out.append(f'{pad}{code}:{sep}{note}')
+        if b[1].startswith('for '):
+            # A counting loop is a while block whose text starts with `for` (ADR-0057): the text
+            # is already the Python header, so it is written as it is.
+            code, sep, note = b[1].partition('    #')
+            out.append(f'{pad}{code}:{sep}{note}')
+        else:
+            out.append(f'{pad}while {b[1]}:')
         body(b[2], depth + 1, out)
     elif kind == 'call':
         name = b[1].split('(')[0]

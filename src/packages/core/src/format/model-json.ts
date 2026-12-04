@@ -18,7 +18,7 @@ import type {
 export const formatName = 'ariadne-nsd';
 
 /** The file format version this code writes (01-file-format 5). */
-export const currentFormatVersion = 1;
+export const currentFormatVersion = 2;
 
 /**
  * Setting values read from a file that this version does not know, kept so that saving writes
@@ -155,7 +155,6 @@ function blockJson(block: Block): unknown {
       };
     case 'while':
     case 'doWhile':
-    case 'for':
       return { id: block.id, kind: block.kind, text: block.text, ...seqJson(block.body) };
     case 'call':
       return callJson(block);

@@ -66,7 +66,7 @@ The outline of a model (full field list and more examples: [references/model.md]
 ```json
 {
   "format": "ariadne-nsd",
-  "version": 1,
+  "version": 2,
   "settings": { "textKind": "plain", "theme": "default", "headStyle": "title", "locale": "en" },
   "diagrams": [
     { "id": "d1", "head": { "kind": "method", "text": "max(a, n)" }, "body": [ ...blocks... ] }
@@ -82,7 +82,7 @@ The outline of a model (full field list and more examples: [references/model.md]
 
 ### Blocks
 
-A body is an array of blocks, drawn top to bottom. The block kinds are `process`, `if`, `case`, `while`, `doWhile`, `for`, `endless`, `exit`, `parallel`, `call`.
+A body is an array of blocks, drawn top to bottom. The block kinds are `process`, `if`, `case`, `while`, `doWhile`, `endless`, `exit`, `parallel`, `call`.
 
 | Block | JSON |
 | --- | --- |
@@ -91,14 +91,13 @@ A body is an array of blocks, drawn top to bottom. The block kinds are `process`
 | Case (switch) | `{"id":"b3","kind":"case","text":"op","arms":[{"id":"r3","label":"'+'","body":[...]}],"otherwise":{"id":"r4","body":[...]}}` |
 | While (test first) | `{"id":"b4","kind":"while","text":"i < n","body":[...]}` |
 | Do-While (test last) | `{"id":"b5","kind":"doWhile","text":"while swapped","body":[...]}` |
-| For | `{"id":"b6","kind":"for","text":"for i = 0 to n - 1","body":[...]}` |
 | Endless loop (no condition) | `{"id":"b7","kind":"endless","body":[...]}` |
 | Exit (break, continue, return) | `{"id":"b8","kind":"exit","text":"break"}` |
 | Parallel (branches run at the same time) | `{"id":"b9","kind":"parallel","text":"","branches":[{"id":"r5","body":[...]},{"id":"r6","body":[...]}]}` |
 | Call | `{"id":"b10","kind":"call","target":{"kind":"named","name":"swap"},"args":"a[i], a[j]","result":""}` |
 
 - `text` is what is written in the block: one statement per process block. Use `\n` only to break one long statement or condition into lines.
-- A loop that counts (`i = 0 to n - 2`) is a `for` block; `while` is for a loop that tests a condition.
+- A loop that counts is a `while` block whose text starts with `for`, for example `{"id":"b6","kind":"while","text":"for i = 0 to n - 1","body":[...]}`. There is no `for` kind.
 - If: both `yes` and `no` are required. A branch may have `"label"` to replace "True"/"False".
 - Case: every arm needs `label`. `otherwise` (the default branch) is optional.
 - Endless loop: a loop with **no `text`**, for `while (true)` / `for (;;)` / `loop { }`. The way out is an exit block in its body.
@@ -116,7 +115,7 @@ A body is an array of blocks, drawn top to bottom. The block kinds are `process`
 ### Example: find the largest value
 
 ```json
-{"format":"ariadne-nsd","version":1,"settings":{"textKind":"plain","theme":"default","headStyle":"title","locale":"en"},"diagrams":[{"id":"d1","head":{"kind":"method","text":"max(a, n)"},"body":[{"id":"b1","kind":"process","text":"m = a[0]"},{"id":"b2","kind":"for","text":"for i = 1 to n - 1","body":[{"id":"b3","kind":"if","text":"a[i] > m","yes":{"id":"r1","body":[{"id":"b4","kind":"process","text":"m = a[i]"}]},"no":{"id":"r2","body":[{"id":"b5","kind":"process","text":""}]}}]},{"id":"b6","kind":"process","text":"return m"}]}],"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}}
+{"format":"ariadne-nsd","version":2,"settings":{"textKind":"plain","theme":"default","headStyle":"title","locale":"en"},"diagrams":[{"id":"d1","head":{"kind":"method","text":"max(a, n)"},"body":[{"id":"b1","kind":"process","text":"m = a[0]"},{"id":"b2","kind":"while","text":"for i = 1 to n - 1","body":[{"id":"b3","kind":"if","text":"a[i] > m","yes":{"id":"r1","body":[{"id":"b4","kind":"process","text":"m = a[i]"}]},"no":{"id":"r2","body":[{"id":"b5","kind":"process","text":""}]}}]},{"id":"b6","kind":"process","text":"return m"}]}],"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}}
 ```
 
 ### Example: a Case

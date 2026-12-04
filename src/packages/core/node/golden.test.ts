@@ -147,7 +147,12 @@ const cases: ReadonlyArray<{
     doc: oneDiagram(
       { id: 'b1', kind: 'while', text: 'i < n', body: seq(process('b2', 'i ← i + 1')) },
       { id: 'b3', kind: 'doWhile', text: 'until done', body: seq(process('b4', 'step()')) },
-      { id: 'b5', kind: 'for', text: 'i = 0 to 9', body: seq(process('b6', 'sum ← sum + i')) },
+      {
+        id: 'b5',
+        kind: 'while',
+        text: 'for i = 0 to 9',
+        body: seq(process('b6', 'sum ← sum + i')),
+      },
     ),
   },
   {

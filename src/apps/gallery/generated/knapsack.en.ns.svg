@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="686" height="654" viewBox="0 0 686 654">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="957ecdb1edec9d152755ca067147c65b6d088e94105b5f66e29a5c1e6a521a11"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="2" drawing-sha256="957ecdb1edec9d152755ca067147c65b6d088e94105b5f66e29a5c1e6a521a11"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 1,
+  "version": 2,
   "settings": {
     "textKind": "plain",
     "theme": "default",
@@ -30,12 +30,12 @@
         },
         {
           "id": "b3",
-          "kind": "for",
+          "kind": "while",
           "text": "for i in range(1, n + 1)",
           "body": [
             {
               "id": "b4",
-              "kind": "for",
+              "kind": "while",
               "text": "for c in range(W + 1)",
               "body": [
                 {
@@ -104,7 +104,7 @@
         },
         {
           "id": "b13",
-          "kind": "for",
+          "kind": "while",
           "text": "for i in range(n, 0, -1)",
           "body": [
             {

@@ -5,7 +5,7 @@ aliases:
 tags:
   - spec
 status: 생성됨
-format-version: 1
+format-version: 2
 ---
 
 # 모델 JSON 스키마
@@ -157,7 +157,7 @@ classDiagram
 | 필드 | 타입 | 필수 | 허용 값 | 설명 |
 | --- | --- | :---: | --- | --- |
 | `format` | string | 필수 | `"ariadne-nsd"`만 | 형식의 이름. 항상 `"ariadne-nsd"` |
-| `version` | integer | 필수 | `1`만 | 형식 버전. 이 버전은 1이다. 더 높으면 앱이 새 버전을 받으라고 알리고, 0은 프로토타입의 파일이라 열지 않는다 |
+| `version` | integer | 필수 | `2`만 | 형식 버전. 이 버전은 2이다. 더 높으면 앱이 새 버전을 받으라고 알리고, 0은 프로토타입의 파일이라 열지 않는다 |
 | `settings` | [[#2.2 settings (문서 설정)\|settings]] | 필수 | - | 문서 설정 |
 | `diagrams` | [[#2.3 다이어그램\|다이어그램]]의 배열, 1개 이상 | 필수 | - | 다이어그램의 목록. 렌더링하는 순서다 |
 | `view` | [[#2.5 view (뷰 상태)\|view]] | 필수 | - | 뷰 상태. 모두 실행 취소의 대상이다 |
@@ -252,7 +252,7 @@ classDiagram
 | 필드 | 타입 | 필수 | 허용 값 | 설명 |
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `b1`, `b2` … (`^b[1-9][0-9]*$`) | 블록의 id |
-| `kind` | string | 필수 | `"while"` · `"doWhile"` · `"for"` | 블록의 종류 |
+| `kind` | string | 필수 | `"while"` · `"doWhile"` | 블록의 종류 |
 | `text` | string | 필수 | - | 조건(For는 반복의 머리) |
 | `body` | [[#2.6 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 반복할 블록들 |
 | `folds` | [[#2.18 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 본문 시퀀스의 접기 영역. 비면 기록하지 않는다 |
@@ -409,14 +409,14 @@ Case에서 값 하나의 분기입니다.
 > {
 >   "$schema": "https://json-schema.org/draft/2020-12/schema",
 >   "$id": "https://ariadnensd.com/model.schema.json",
->   "title": "AriadneNSD model JSON, format version 1",
+>   "title": "AriadneNSD model JSON, format version 2",
 >   "description": "The shape of an AriadneNSD document's model JSON: the JSON inside a saved .ns.svg file and inside a share link. Spec: https://github.com/reddiana/AriadneNSD/blob/main/docs/05-spec/01-file-format.md (section 3). How to make a share link from it: https://ariadnensd.com/llms.txt. This schema checks the shape only, with the values this version knows; the app also checks the invariants: every id is used once in the whole document, a local call names a Method diagram, a fold's first and last blocks are in its sequence in that order, and a diagram with neither a header nor blocks is the only diagram.",
 >   "type": "object",
 >   "additionalProperties": false,
 >   "required": ["format", "version", "settings", "diagrams", "view"],
 >   "properties": {
 >     "format": { "const": "ariadne-nsd" },
->     "version": { "const": 1 },
+>     "version": { "const": 2 },
 >     "settings": {
 >       "type": "object",
 >       "additionalProperties": false,
@@ -619,7 +619,7 @@ Case에서 값 하나의 분기입니다.
 >           "required": ["id", "kind", "text", "body"],
 >           "properties": {
 >             "id": { "$ref": "#/$defs/blockId" },
->             "kind": { "enum": ["while", "doWhile", "for"] },
+>             "kind": { "enum": ["while", "doWhile"] },
 >             "text": { "type": "string" },
 >             "body": { "$ref": "#/$defs/body" },
 >             "folds": { "$ref": "#/$defs/folds" }

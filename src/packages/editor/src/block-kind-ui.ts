@@ -4,12 +4,10 @@
 import type { NewBlockKind, WrapKind } from '@ariadne-nsd/core';
 import { isControlKind } from '@ariadne-nsd/core';
 
-/** One creatable block kind's key letter and toolbar presence. */
+/** One creatable block kind's key letter. */
 export type BlockKindUi = {
   /** The second key after `a` (insert below), `A` (insert above) and, for control blocks, `s` (wrap). */
   readonly letter: string;
-  /** Whether the toolbar shows a block button for it. For has none: it looks like While (UX TB1). */
-  readonly hasToolbarIcon: boolean;
 };
 
 /**
@@ -19,16 +17,15 @@ export type BlockKindUi = {
  */
 export const blockKindUi = {
   // `a p` / `A p` are `o` / `O` written like the other kinds (UX KP1).
-  process: { letter: 'p', hasToolbarIcon: true },
-  if: { letter: 'i', hasToolbarIcon: true },
-  case: { letter: 'k', hasToolbarIcon: true },
-  while: { letter: 'w', hasToolbarIcon: true },
-  for: { letter: 'f', hasToolbarIcon: false },
-  doWhile: { letter: 'd', hasToolbarIcon: true },
+  process: { letter: 'p' },
+  if: { letter: 'i' },
+  case: { letter: 'k' },
+  while: { letter: 'w' },
+  doWhile: { letter: 'd' },
   // UX EL1 · XB1 · PB1: `e` endless loop, `x` exit, `t` parallel (thread, together).
-  endless: { letter: 'e', hasToolbarIcon: true },
-  exit: { letter: 'x', hasToolbarIcon: true },
-  parallel: { letter: 't', hasToolbarIcon: true },
+  endless: { letter: 'e' },
+  exit: { letter: 'x' },
+  parallel: { letter: 't' },
 } as const satisfies Readonly<Record<NewBlockKind, BlockKindUi>>;
 
 /** The creatable block kinds in toolbar and menu order. */

@@ -24,7 +24,7 @@ import type { DragSource } from './drop';
 import { betweenBand, bodyEndBand, endBandOf, findDrop, foldOutsideGap } from './drop';
 import { insertDrop, placeAt, putDrop } from './drop-test-support';
 
-const loop = (id: string, kind: 'doWhile' | 'for', blocks: ReadonlyArray<Block>): Block => ({
+const loop = (id: string, kind: 'doWhile', blocks: ReadonlyArray<Block>): Block => ({
   id,
   kind,
   text: kind,
@@ -45,7 +45,6 @@ const kinds: ReadonlyArray<readonly [string, Block]> = [
   ['if', ifBlock('x', branch('r1', [proc('i1')]), branch('r2', [proc('i2')]))],
   ['case', caseBlock('x', [arm('r1', '1', [proc('i1')])], branch('r2', [proc('i2')]))],
   ['while', whileBlock('x', [proc('i1')])],
-  ['for', loop('x', 'for', [proc('i1')])],
   ['doWhile', loop('x', 'doWhile', [proc('i1')])],
   ['call', call('x', 'd2')],
 ];
@@ -132,7 +131,10 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
 
   it('T-1504: the bands end where they say: beside, below and inside the diagram nothing changes', () => {
     const { body, bottom, drop } = placesOf(docWith(headed([proc('p0'), proc('p1')])));
-    expect(drop({ x: body.x + 10, y: bottom + bodyEndBand + 1 }, newProcess)).toBeNull();
+    // Past the band below is the empty space: a new Method there (M105).
+    expect(drop({ x: body.x + 10, y: bottom + bodyEndBand + 1 }, newProcess)?.action.kind).toBe(
+      'newMethod',
+    );
     expect(drop({ x: body.x - 1, y: bottom + 6 }, newProcess)).toBeNull();
     expect(drop({ x: body.x + body.width + 1, y: bottom + 6 }, newProcess)).toBeNull();
     // On the diagram's bottom line itself the last block's own band answers, as before.

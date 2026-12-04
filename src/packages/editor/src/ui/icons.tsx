@@ -54,14 +54,6 @@ function blockShape(kind: ToolbarBlockKind): ReactElement {
           <rect x="5.5" y="5.5" width="16" height="10" fill={fill.process} stroke={line} />
         </>
       );
-    case 'for':
-      return (
-        <>
-          {frame(fill.loop)}
-          <rect x="5.5" y="5.5" width="16" height="10" fill={fill.process} stroke={line} />
-          <path d="M2 2.5 h3 M2 4 h3" stroke={line} strokeWidth=".8" />
-        </>
-      );
     case 'doWhile':
       return (
         <>

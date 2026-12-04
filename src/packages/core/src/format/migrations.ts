@@ -4,8 +4,42 @@
 export type Migration = (json: unknown) => unknown;
 
 /**
- * Migrations by the version they read: the entry for `n` turns version `n` into `n + 1`.
- * Opening applies them in order up to the current version. Version 1 is the first version, so
- * there are none yet. Version 0 (the prototype) is never migrated (ADR-0035).
+ * Turns every For block (`"kind": "for"`) in `json` into a While block (`"kind": "while"`), at
+ * any nesting depth: bodies, If branches, Case arms, Parallel branches and loops. Nothing else
+ * changes (the two kinds have the same fields). `json` may be a whole document, a block or a
+ * list of blocks; the input is not modified (ADR-0057).
  */
-export const migrations: ReadonlyMap<number, Migration> = new Map<number, Migration>();
+export function forToWhile(json: unknown): unknown {
+  if (Array.isArray(json)) {
+    return json.map(forToWhile);
+  }
+  if (typeof json !== 'object' || json === null) {
+    return json;
+  }
+  const result: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(json)) {
+    result[key] = forToWhile(value);
+  }
+  if (result.kind === 'for' && 'body' in result) {
+    result.kind = 'while';
+  }
+  return result;
+}
+
+/**
+ * Migrations by the version they read: the entry for `n` turns version `n` into `n + 1`.
+ * Opening applies them in order up to the current version. Version 1 is the first version.
+ * Version 0 (the prototype) is never migrated (ADR-0035).
+ */
+export const migrations: ReadonlyMap<number, Migration> = new Map<number, Migration>([
+  // Version 1 → 2: the For block is merged into While (ADR-0057). The result says version 2.
+  [
+    1,
+    (json) => {
+      const moved = forToWhile(json);
+      return typeof moved === 'object' && moved !== null && !Array.isArray(moved)
+        ? { ...moved, version: 2 }
+        : moved;
+    },
+  ],
+]);

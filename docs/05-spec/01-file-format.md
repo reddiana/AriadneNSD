@@ -5,7 +5,7 @@ aliases:
 tags:
   - spec
 status: 초안
-format-version: 1
+format-version: 2
 updated: 2026-11-27
 ---
 
@@ -19,7 +19,7 @@ updated: 2026-11-27
 - 모델의 구조는 [[01-architecture#4.4 문서 모델]]과 [[01-architecture#4.5 내용과 뷰 상태]]를 따릅니다. 필드 이름과 스키마는 [[01-model]] 설계에서 굳혔습니다(v1, 3장).
 
 > [!warning] 지금 상태
-> 이 명세의 v1은 MVP의 코드(`src/packages/core/src/format/`)에 구현되어 있습니다. 웹 1.0 전까지는 버전을 올리지 않고 고칠 수 있습니다([[dr-0018-release-stages|DR-0018]]). 프로토타입이 쓰는 파일(`version: 0`)은 이 형식과 다릅니다(7장).
+> 이 명세(현재 버전 2)는 MVP의 코드(`src/packages/core/src/format/`)에 구현되어 있습니다. 웹 1.0 전까지는 형식을 고칠 수 있습니다([[dr-0018-release-stages|DR-0018]]). 버전 2는 For를 While에 합치며 올렸습니다([[0057-merge-for-into-while|ADR-0057]]). 프로토타입이 쓰는 파일(`version: 0`)은 이 형식과 다릅니다(7장).
 
 ## 1. 확장자와 판별
 
@@ -72,8 +72,8 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="…" height="…" viewBox="…">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="…"><![CDATA[
-{ "format": "ariadne-nsd", "version": 1, … }
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="2" drawing-sha256="…"><![CDATA[
+{ "format": "ariadne-nsd", "version": 2, … }
     ]]></ans:document>
   </metadata>
   <style>
@@ -102,7 +102,7 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
 ```json
 {
   "format": "ariadne-nsd",
-  "version": 1,
+  "version": 2,
   "settings": { "textKind": "plain", "theme": "default", "headStyle": "shape", "locale": "ko", "textOutlines": true },
   "diagrams": [
     {
@@ -124,7 +124,7 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
 | --- | --- | --- |
 | `settings` | 문서 설정: 블록 텍스트의 언어([[01-requirements#^r-lay\|R-LAY-06]]), 테마, 헤더 모양([[01-requirements#^r-lay\|R-LAY-10]]), 그림 문구의 언어([[01-requirements#^r-nfr\|R-NFR-04]], [[0041-drawing-locale-in-document\|ADR-0041]]), 텍스트를 외곽선으로 저장([[01-requirements#^r-fmt\|R-FMT-10]]) | 대상 |
 | `diagrams` | 다이어그램의 목록(순서가 있음). 헤더(없음 / Event / Method, [[0021-event-and-method\|ADR-0021]])와 본문 | 대상 |
-| 블록 | 처리 · If · Case · While · Do-While · For · 무한 반복 · 탈출 · 병렬 처리 · 호출(`kind`로 판별하는 유니온 → [[0052-endless-exit-parallel-blocks\|ADR-0052]]). 제어 블록은 분기나 본문으로 블록의 시퀀스(`Seq`)을 합성한다. 시퀀스는 비지 않는다 | 대상 |
+| 블록 | 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · 호출(`kind`로 판별하는 유니온 → [[0052-endless-exit-parallel-blocks\|ADR-0052]]). 제어 블록은 분기나 본문으로 블록의 시퀀스(`Seq`)을 합성한다. 시퀀스는 비지 않는다 | 대상 |
 | 호출 블록 | 호출 대상 Method의 **id**(참조), 인자, 결과. 이름을 입력하는 호출 블록은 id 대신 적은 이름을 가진다(필드는 [[01-model#1.5 호출 블록\|모델 1.5]] → [[01-requirements#^r-blk\|R-BLK-08]]). 이름 문자열을 복사해 갖지 않는다. 참조하던 Method가 없어지면 마지막에 보이던 이름을 입력한 호출 블록이 된다 → [[0022-call-name-follows-head\|ADR-0022]], [[0049-call-without-method-is-named\|ADR-0049]] | 대상 |
 | 접기 영역 | 한 시퀀스 안의 연속된 블록 범위(처음 · 끝 블록의 id)와 이름(없을 수 있음) → [[0017-fold-name-in-model\|ADR-0017]]. 펴 보인 곳의 접기 영역은 그 호출 블록에 속한다([[01-requirements#^r-edit\|R-EDIT-16]]) | 대상 |
 | `view` | 뷰 상태: 접힘, 펴 보기, 이름 띠 보기, 결과 기호 → [[0018-save-as-shown\|ADR-0018]], [[05-editing-commands#실행 취소]] | 대상 아님 |
@@ -177,7 +177,7 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 | Case | `id` · `kind: "case"` · `text` · `arms` · `otherwise` | `otherwise`는 default 분기가 없으면 |
 | 분기 (`yes` · `no` · `otherwise`) | `id` · `label` · `body` · `folds` | `label`은 편집하지 않았으면, `folds`는 비면 |
 | Case의 분기 (`arms`의 원소) | `id` · `label` · `body` · `folds` | `folds`는 비면 |
-| While · Do-While · For | `id` · `kind`(`"while"` \| `"doWhile"` \| `"for"`) · `text` · `body` · `folds` | `folds`는 비면 |
+| While · Do-While | `id` · `kind`(`"while"` \| `"doWhile"`) · `text` · `body` · `folds` | `folds`는 비면 |
 | 무한 반복 | `id` · `kind: "endless"` · `body` · `folds` | `folds`는 비면 |
 | 탈출 | `id` · `kind: "exit"` · `text` | 없음 |
 | 병렬 처리 | `id` · `kind: "parallel"` · `text` · `branches` | 없음 (위 띠가 비면 `text: ""`) |
@@ -198,7 +198,7 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 	- 지원하지 않는 값(뒤의 버전이 더한 언어)은 연 사람의 화면 언어로 그리고, 받은 값은 `textKind`처럼 모델 밖에 따로 보존한다. 사용자가 그 문서의 그림 문구의 언어를 바꾸지 않았으면 저장할 때 보존한 값을 그대로 기록한다.
 	- 문자열이 아니면 깨진 파일이다.
 - **`textOutlines`**: 텍스트를 외곽선으로 저장(4.3). `true`일 때만 기록한다. `true` · `false`가 아니면 깨진 파일이다.
-- 헤더 · 호출 블록 · 여러 다이어그램 · 접기 영역도 v1 형식에 들어 있다. 이것들의 뜻이 바뀌면 버전을 올리고 마이그레이션을 둔다(5장).
+- 헤더 · 호출 블록 · 여러 다이어그램 · 접기 영역도 이 형식에 들어 있다. 이것들의 뜻이 바뀌면 버전을 올리고 마이그레이션을 둔다(5장).
 - 무한 반복 · 탈출 · 병렬 처리는 버전을 올리지 않고 v1에 더했다. 예전 파일은 그대로 열리고, 새 블록이 든 파일은 그 전의 앱에서 모르는 `kind`라 깨진 파일이다 → [[0052-endless-exit-parallel-blocks|ADR-0052]]
 
 작은 예입니다. 처리 블록 하나와 If 하나가 든, 헤더 없는 다이어그램입니다.
@@ -206,7 +206,7 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 ```json
 {
   "format": "ariadne-nsd",
-  "version": 1,
+  "version": 2,
   "settings": { "textKind": "plain", "theme": "default", "headStyle": "shape", "locale": "ko" },
   "diagrams": [
     {
@@ -259,6 +259,10 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 - 읽기: 이전 버전 파일은 버전별 마이그레이션 함수(v1→v2→…)를 차례로 적용해 현재 버전의 모델로 바꾼다.
 - 쓰기: 항상 현재 버전으로 직렬화한다.
 - 현재보다 **새 버전** 파일을 만나면(전방 호환 없음) 편집 불가로 처리하고, 앱 업데이트를 안내한다.
+- **현재 버전은 2다.** 마이그레이션은 다음과 같다.
+	- v1→v2: 모든 블록의 `"kind": "for"`를 `"while"`로 바꾼다. 다른 필드는 그대로다. 횟수 반복(For)을 While에 합쳤고, 세는 반복은 While의 텍스트에 `for i ← 0 to n − 1`처럼 적는다 → [[0057-merge-for-into-while|ADR-0057]]. 버전 2의 스키마 · 파서는 `"for"`를 받지 않는다.
+- 클립보드의 모델 JSON도 버전이 든 같은 형식이라, 옛 판에서 복사한 `"for"`도 같은 마이그레이션으로 `"while"`이 된다.
+- 공유 링크가 담는 모델 JSON도 같은 버전을 따른다(옛 링크는 같은 마이그레이션으로 열린다).
 
 열기의 전체 흐름은 다음과 같다(1장의 판별과 이 장의 마이그레이션). 불변식 검사는 [[01-architecture#6. 공통 관심사]]의 "정합성"이다.
 

@@ -18,7 +18,7 @@ function heapSortWith(words: HeapSortWords): ReadonlyArray<DiagramSpec> {
         words.buildHeap,
         [
           [
-            'for',
+            'while',
             'for i in range(n // 2 - 1, -1, -1)',
             [['call', 'sift_down(a, i, n)', 'a, i, n']],
           ],
@@ -29,7 +29,7 @@ function heapSortWith(words: HeapSortWords): ReadonlyArray<DiagramSpec> {
         words.sortDown,
         [
           [
-            'for',
+            'while',
             'for end in range(n - 1, 0, -1)',
             [
               `a[0], a[end] = a[end], a[0]    # ${words.largestToBack}`,

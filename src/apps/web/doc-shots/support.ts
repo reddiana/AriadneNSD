@@ -34,7 +34,7 @@ export function id(prefix: string): string {
 export function proc(text: string): Json {
   return { id: id('b'), kind: 'process', text };
 }
-export function loop(kind: 'while' | 'doWhile' | 'for', text: string, body: Json[]): Json {
+export function loop(kind: 'while' | 'doWhile', text: string, body: Json[]): Json {
   return { id: id('b'), kind, text, body };
 }
 export function ifBlock(
@@ -98,7 +98,7 @@ export function model(
 ): Model {
   return {
     format: 'ariadne-nsd',
-    version: 1,
+    version: 2,
     settings: {
       textKind: 'plain',
       theme: 'default',

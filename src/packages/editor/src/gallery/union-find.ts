@@ -15,7 +15,7 @@ function unionFindWith(words: UnionFindWords): ReadonlyArray<DiagramSpec> {
       ['call', 'make_sets(n)', 'n'],
       'mst = []',
       [
-        'for',
+        'while',
         `for w, u, v in sorted(edges)    # ${words.lightestFirst}`,
         [
           ['call', 'union(x, y)', 'u, v', 'merged'],

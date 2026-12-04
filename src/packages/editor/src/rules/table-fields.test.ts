@@ -132,7 +132,7 @@ const part = (name: 'args' | 'result' | 'name'): EditField => ({
   part: name,
 });
 
-const conditions = ['while', 'for', 'doWhile', 'if', 'case'] as const;
+const conditions = ['while', 'doWhile', 'if', 'case'] as const;
 const each = async <T>(
   items: ReadonlyArray<T>,
   check: (item: T) => Promise<void>,
@@ -181,7 +181,7 @@ const rows: Readonly<Record<string, Row>> = {
     ),
     cell('인라인 에디터를 연다', () => each(['process', 'exit'], insertsOpen)),
   ],
-  'While · For · Do-While · If · Case · 조건': [
+  'While · Do-While · If · Case · 조건': [
     cell('할 수 있다', () =>
       each(conditions, (kind) => opens(engineOn(blockOf[kind]), x, { kind: 'block', block: 'x' })),
     ),

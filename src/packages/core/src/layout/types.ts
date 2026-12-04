@@ -67,9 +67,9 @@ export type LayoutNode =
   | {
       readonly kind: 'loop';
       readonly id: Id;
-      readonly loop: 'while' | 'doWhile' | 'for';
+      readonly loop: 'while' | 'doWhile';
       readonly box: Box;
-      /** The header: on top for While and For, at the bottom for Do-While (02-layout 1.4). */
+      /** The header: on top for While, at the bottom for Do-While (02-layout 1.4). */
       readonly head: Box;
       readonly text: PlacedText;
     }

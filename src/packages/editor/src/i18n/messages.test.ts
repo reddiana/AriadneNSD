@@ -46,7 +46,7 @@ describe('the editor catalogs (coding guide 8)', () => {
   it('T-2321 · QA-12: in German, every unwrap and fold notice for a block kind carries its toolbar name', () => {
     const ui = new Map(uiCatalogEntries().map((entry) => [entry.key, entry.text.de]));
     const engine = new Map(catalogEntries().map((entry) => [entry.key, entry.text.de]));
-    for (const kind of ['if', 'case', 'while', 'for', 'doWhile']) {
+    for (const kind of ['if', 'case', 'while', 'doWhile']) {
       const name = ui.get(`block.${kind}`) ?? '';
       for (const prefix of ['notice.unwrapped', 'notice.foldedInside', 'notice.unfoldedInside']) {
         expect(engine.get(`${prefix}.${kind}`), `${prefix}.${kind}`).toContain(name);

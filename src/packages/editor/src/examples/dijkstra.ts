@@ -15,7 +15,7 @@ export const dijkstra: ReadonlyArray<DiagramSpec> = [
         'd, u = heappop(pq)',
         ['if', 'd > dist[u]', [['exit', 'continue']], ['']],
         [
-          'for',
+          'while',
           'for v, w in graph[u]',
           [
             [
