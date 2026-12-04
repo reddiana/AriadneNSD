@@ -92,7 +92,7 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 옛 이름은 `NSDrawing`(세션
 
 첫 메시지가 인사뿐이더라도 먼저:
 
-1. `bureau/project-memory.md`, `bureau/outbox.md`, `chronicles/sessions/`의 가장 최근 기록, `bureau/inbox.md`를 읽는다. `backlog.md`와 `prototype.md`는 그 일을 할 때 읽는다.
+1. [[how-we-work#11. 함께 일하는 습관]](메인테이너가 짚어 준 습관, PC · 클라우드 모두 지킴. 새로 짚어 주신 것도 메모리가 아니라 여기에 더함), `bureau/project-memory.md`, `bureau/outbox.md`, `chronicles/sessions/`의 가장 최근 기록, `bureau/inbox.md`를 읽는다. `backlog.md`와 `prototype.md`는 그 일을 할 때 읽는다.
 2. 지난 세션의 일, 지금 단계, 다음 할 일, outbox에 남은 것("정해 주세요" · "확인해 주세요")을 짧게 요약한다.
 3. inbox에 새 내용이 있으면 항목마다 함께 검토해 이번 세션의 일을 계획한다. 처리 방향에 메인테이너가 동의한 항목만 지운다. 이번 세션에 처리를 마친 항목은 묻지 않고 옮겨 지운다. 지우기 전에 원문을 세션 기록에 그대로 옮기고, 합의한 할 일은 `backlog.md`로(이번 세션에 할 것은 `project-memory.md`로). 검토 · 결정하지 못한 항목은 inbox에 남긴다.
 	- 1레벨 제목은 지우지 않으며 `1. 일하는 방식` · `2. 배포 대상` · `3. 기능` · `4. 나의 결정` · `5. 질문/요청` · `6. 결함` · `7. 기타`로 고정(번호 포함). 2 · 3레벨 제목은 메인테이너가 계속 쓸 것 같으면 남기고 아니면 지운다.
@@ -119,4 +119,4 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 옛 이름은 `NSDrawing`(세션
 	- **분명하지 않으면**(메인테이너의 답 · 선택을 기다림): 지금 세션을 비운다(`/clear`: `mcp__ccd_session_mgmt__clear_session`에 `session_id: "self"`).
 	- 어느 쪽이든 그 뒤는 새 세션이고 세션 기록도 그날의 다음 번호로 새로 쓴다(앞 기록에 덧붙이지 않음).
 
-**git:** 커밋은 세션 중에도 필요하면 묻지 않고 한다(inbox 원문을 지키려고, 결정 하나를 반영한 뒤 등). 커밋하지 않은 것은 git으로 되살릴 수 없다. **push는 마무리 때만**(매듭은 커밋까지). 상황실은 살아 있는 회의실이 모두 끝나 merge된 뒤 한 번에 push한다(2026-11-28, 메인테이너: "일을 다 하고 푸시하는게 좋지 않나요?").
+**git:** 커밋은 세션 중에도 필요하면 묻지 않고 한다(inbox 원문을 지키려고, 결정 하나를 반영한 뒤 등). 커밋하지 않은 것은 git으로 되살릴 수 없다. **push는 마무리 때만**(매듭은 커밋까지). 상황실은 살아 있는 회의실이 모두 끝나 merge된 뒤 한 번에 push한다(2026-11-28, 메인테이너: "일을 다 하고 푸시하는게 좋지 않나요?"). 예외: 클라우드 회의실은 자기 `claude/…` 작업 브랜치를 push하고 PR을 연다(사이트는 `main`에서만 빌드되므로 공개되지 않음, PR에는 CI가 E2E까지 돎). 상황실은 그 PR을 보고 `main`에 merge하며, `main`의 push는 그대로 마무리 때 → [[dr-0026-cloud-for-settled-work|DR-0026]]
