@@ -318,6 +318,8 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'drag.wrap.doWhile': 'Mit Do-While-Schleife umschließen',
   'drag.wrap.endless': 'Mit Endlosschleife umschließen',
   'drag.wrap.parallel': 'Mit Parallelverarbeitung umschließen',
+  'drag.extract': 'In neue Methode extrahieren',
+  'drag.newMethod': 'In neue Methode einfügen',
   'setting.uiLocale': 'Sprache der Oberfläche',
   'setting.uiLocale.en': 'English',
   'setting.uiLocale.ko': '한국어',

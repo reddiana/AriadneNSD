@@ -324,6 +324,8 @@ export const english = {
   'drag.wrap.doWhile': 'Wrap in Do-While',
   'drag.wrap.endless': 'Wrap in Endless Loop',
   'drag.wrap.parallel': 'Wrap in Parallel',
+  'drag.extract': 'Extract into New Method',
+  'drag.newMethod': 'Put in New Method',
 
   // User settings (03-editor 6, UX W5).
   'setting.uiLocale': 'Screen language',

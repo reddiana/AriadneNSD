@@ -80,7 +80,13 @@ export type DropAction =
    */
   | { readonly kind: 'put'; readonly source: DragSource; readonly spot: PutSpot }
   /** Wrap blocks in a new control block. */
-  | { readonly kind: 'wrap'; readonly target: Target; readonly blockKind: WrapKind };
+  | { readonly kind: 'wrap'; readonly target: Target; readonly blockKind: WrapKind }
+  /**
+   * Dragged blocks let go on the empty space: "새 Method로 빼기" on them, as the key `m` (M105).
+   */
+  | { readonly kind: 'extract'; readonly target: Target }
+  /** A new block let go on the empty space: a new Method holding it (M105 Q5). */
+  | { readonly kind: 'newMethod'; readonly blockKind: NewBlockKind };
 
 /** How the overlay shows the drop place (visual design 7.1). */
 export type DropMark =
@@ -92,7 +98,12 @@ export type DropMark =
    * Between branches (M101 Q1): the line turned upright, at the edge a new branch is made at,
    * from the top of the branch's label to the bottom of its column.
    */
-  | { readonly kind: 'bar'; readonly x: number; readonly y: number; readonly height: number };
+  | { readonly kind: 'bar'; readonly x: number; readonly y: number; readonly height: number }
+  /**
+   * On the empty space (M105 Q2): a dashed box the shape of the new Method beside the pointer, a
+   * header band `head` high over the outline of what is dragged.
+   */
+  | { readonly kind: 'ghost'; readonly box: Box; readonly head: number };
 
 /** A possible drop. `wraps` names the block kind when the drop wraps, for the cursor's label. */
 export type Drop = {
@@ -133,8 +144,9 @@ export type Pointed = {
 };
 
 /**
- * Finds what dropping at a point would do, or `null` where nothing can be dropped (outside the
- * diagrams, or inside the dragged blocks themselves).
+ * Finds what dropping at a point would do, or `null` where nothing can be dropped (near a
+ * diagram but on no zone, or inside the dragged blocks themselves). On the empty space a drop
+ * makes a new Method (M105).
  */
 export function findDrop(
   layout: LayoutResult,
@@ -145,7 +157,57 @@ export function findDrop(
   tree: ContainerTree,
 ): Drop | null {
   const pointed = zoneAt(layout, index, point);
-  return pointed === null ? null : dropAt(layout, index, pointed, source, selection, tree);
+  if (pointed === null) {
+    return isEmptySpace(layout, point) ? newMethodDrop(layout, point, source) : null;
+  }
+  return dropAt(layout, index, pointed, source, selection, tree);
+}
+
+/**
+ * How far from every diagram the empty space starts (M105 Q1): the paper margin, so that a drop
+ * just past the edge of a diagram is refused as before rather than making a Method.
+ */
+export const emptySpaceGap = geometry['space.paper'];
+
+/** Where the ghost of a new Method is drawn from the pointer, and its largest size (M105 Q2). */
+export const ghostOffset = { x: 16, y: 4 } as const;
+export const ghostMax = { width: 200, height: 120 } as const;
+/** The ghost's size when what is dragged has no box (a new block from the toolbar). */
+const ghostNew = { width: 120, height: 32 } as const;
+const ghostHead = geometry['size.band'];
+
+/**
+ * Whether a point is on the empty space: farther than `emptySpaceGap` from every diagram, in the
+ * gaps between them, beyond the picture, anywhere on the canvas (M105 Q1).
+ */
+export function isEmptySpace(layout: LayoutResult, point: Point): boolean {
+  return layout.diagrams.every(({ box }) => {
+    const dx = Math.max(box.x - point.x, 0, point.x - (box.x + box.width));
+    const dy = Math.max(box.y - point.y, 0, point.y - (box.y + box.height));
+    return dx > emptySpaceGap || dy > emptySpaceGap;
+  });
+}
+
+/**
+ * A drop on the empty space (M105): dragged blocks are extracted into a new Method, a new block
+ * from the toolbar goes into a new Method of its own. The mark is the ghost of that Method
+ * beside the pointer, the outline of what is dragged under a header band.
+ */
+function newMethodDrop(layout: LayoutResult, point: Point, source: DragSource): Drop {
+  const boxes = source.kind === 'blocks' ? source.blocks.map((id) => layout.boxes.get(id)) : [];
+  const shown = boxes.filter((box) => box !== undefined);
+  const size = shown.length === 0 ? ghostNew : union(shown);
+  const box: Box = {
+    x: point.x + ghostOffset.x,
+    y: point.y + ghostOffset.y,
+    width: Math.min(size.width, ghostMax.width),
+    height: ghostHead + Math.min(size.height, ghostMax.height),
+  };
+  const action: DropAction =
+    source.kind === 'blocks'
+      ? { kind: 'extract', target: source.target }
+      : { kind: 'newMethod', blockKind: source.blockKind };
+  return { action, mark: { kind: 'ghost', box, head: ghostHead }, wraps: null };
 }
 
 /**

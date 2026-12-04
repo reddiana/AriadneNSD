@@ -131,7 +131,10 @@ describe('dropping at the start and end of a diagram body (interaction rules 7)'
 
   it('T-1504: the bands end where they say: beside, below and inside the diagram nothing changes', () => {
     const { body, bottom, drop } = placesOf(docWith(headed([proc('p0'), proc('p1')])));
-    expect(drop({ x: body.x + 10, y: bottom + bodyEndBand + 1 }, newProcess)).toBeNull();
+    // Past the band below is the empty space: a new Method there (M105).
+    expect(drop({ x: body.x + 10, y: bottom + bodyEndBand + 1 }, newProcess)?.action.kind).toBe(
+      'newMethod',
+    );
     expect(drop({ x: body.x - 1, y: bottom + 6 }, newProcess)).toBeNull();
     expect(drop({ x: body.x + body.width + 1, y: bottom + 6 }, newProcess)).toBeNull();
     // On the diagram's bottom line itself the last block's own band answers, as before.

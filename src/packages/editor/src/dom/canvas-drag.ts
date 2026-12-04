@@ -5,7 +5,7 @@ import type { Id, Locale } from '@ariadne-nsd/core';
 import { hasText } from '@ariadne-nsd/core';
 
 import { runDrop } from '../commands/drop-command';
-import type { DragWrapMessageKey } from '../i18n/messages';
+import type { DragWrapMessageKey, MessageKey } from '../i18n/messages';
 import { formatMessage } from '../i18n/messages';
 import type { DragSource, Drop } from '../input/drop';
 import { findDrop } from '../input/drop';
@@ -20,6 +20,27 @@ export const dragThreshold = 4;
 
 /** Dragging this close to the canvas edge scrolls that way (03-editor 3.2). */
 export const autoScrollEdge = 32;
+
+/**
+ * What the label beside the cursor says instead of the dragged text: the result of a drop that
+ * wraps ("If로 감싸기") or makes a new Method on the empty space (M105 Q2), or `null`.
+ */
+export function dropLabelKey(drop: Drop | null): MessageKey | null {
+  if (drop === null) {
+    return null;
+  }
+  switch (drop.action.kind) {
+    case 'extract':
+      return 'drag.extract';
+    case 'newMethod':
+      return 'drag.newMethod';
+    case 'put':
+    case 'wrap': {
+      const key: DragWrapMessageKey | null = drop.wraps === null ? null : `drag.wrap.${drop.wraps}`;
+      return key;
+    }
+  }
+}
 
 /** A drag in progress. */
 export type DragState = {
@@ -212,9 +233,8 @@ export class CanvasDrag {
         )
       : null;
     canvas.classList.toggle('ans-cannot-drop', drag.drop === null);
-    const wraps = drag.drop?.wraps ?? null;
-    const wrapKey: DragWrapMessageKey | null = wraps === null ? null : `drag.wrap.${wraps}`;
-    const label = wrapKey === null ? drag.label : formatMessage(this.host.locale(), wrapKey);
+    const labelKey = dropLabelKey(drag.drop);
+    const label = labelKey === null ? drag.label : formatMessage(this.host.locale(), labelKey);
     dragLabel.textContent = label;
     dragLabel.style.display = label === '' ? 'none' : 'block';
     dragLabel.style.left = `${String(clientX + 14)}px`;

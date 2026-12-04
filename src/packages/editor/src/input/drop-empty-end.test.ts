@@ -187,7 +187,11 @@ describe('the band under a diagram (BUG-24, M99 Q2)', () => {
     expect(drop(bottom + bodyEndBand, newProcess)?.action).toEqual(
       insertDrop('process', placeAt('e1', 'after', null, true)),
     );
-    expect(drop(bottom + bodyEndBand + 1, newProcess)).toBeNull();
+    // Past the band is the empty space: a new Method (M105).
+    expect(drop(bottom + bodyEndBand + 1, newProcess)?.action).toEqual({
+      kind: 'newMethod',
+      blockKind: 'process',
+    });
   });
 
   it('T-2483: between two diagrams the band is the upper half of the gap, and the lower half takes nothing', () => {

@@ -1,11 +1,12 @@
 // The header, diagram and extract-Method commands.
 import type { CommandSpec } from '../contracts';
 import { message } from '../i18n/messages';
+import type { EditorSession } from '../session/session';
 import { created } from '../session/session';
 import type { Selection } from '../state/selection';
 import { diagramOf } from '../state/selection';
 import { always, commandTitle, spec } from './spec';
-import type { HeadKind, Id, Target } from '@ariadne-nsd/core';
+import type { Content, HeadKind, Id, Target } from '@ariadne-nsd/core';
 import { deleteDiagram, extractMethod, newDiagram, setHead } from '@ariadne-nsd/core';
 import type { Found, CommandContext } from './command-helpers';
 import { afterDelete, isKeyArg, appliesIf, headAction } from './command-helpers';
@@ -60,28 +61,11 @@ export function methodCommands(ctx: CommandContext) {
     return target === null ? { reason: 'reason.notFound' } : { value: target };
   };
 
-  // Extract into a new Method (R-EDIT-19): the name is typed at once, and closing the field goes
-  // back to the call block left in place (UX XM2).
+  // Extract into a new Method (R-EDIT-19).
   const runExtract = (): void => {
     const target = extractTarget(session.state.selection);
-    if (!('value' in target)) {
-      return;
-    }
-    const result = extractMethod(content(), { target: target.value, ids: session.ids() });
-    if (!result.ok) {
-      session.refuse(result.reason);
-      return;
-    }
-    const [diagram, call] = result.touched;
-    const made = result.content.diagrams.find((d) => d.id === diagram);
-    if (diagram === undefined || call === undefined || made === undefined) {
-      return;
-    }
-    const count = made.body.blocks.length;
-    const isApplied = session.commit(result, { edit: 'created', extracted: { call, count } });
-    if (isApplied) {
-      const key = result.removedFolds > 0 ? 'notice.extractedFoldsRemoved' : 'notice.extracted';
-      session.notify(message(key, { count }));
+    if ('value' in target) {
+      extractInto(session, content(), target.value);
     }
   };
 
@@ -192,4 +176,28 @@ export function methodCommands(ctx: CommandContext) {
   ];
 
   return { diagramSpecs };
+}
+
+/**
+ * "새 Method로 빼기" on a target, by the key, the menus or a drop on the empty space (R-EDIT-19,
+ * M105): the name is typed at once, and closing the field goes back to the call block left in
+ * place (UX XM2).
+ */
+export function extractInto(session: EditorSession, content: Content, target: Target): void {
+  const result = extractMethod(content, { target, ids: session.ids() });
+  if (!result.ok) {
+    session.refuse(result.reason);
+    return;
+  }
+  const [diagram, call] = result.touched;
+  const made = result.content.diagrams.find((d) => d.id === diagram);
+  if (diagram === undefined || call === undefined || made === undefined) {
+    return;
+  }
+  const count = made.body.blocks.length;
+  const isApplied = session.commit(result, { edit: 'created', extracted: { call, count } });
+  if (isApplied) {
+    const key = result.removedFolds > 0 ? 'notice.extractedFoldsRemoved' : 'notice.extracted';
+    session.notify(message(key, { count }));
+  }
 }
