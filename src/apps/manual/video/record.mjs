@@ -62,6 +62,11 @@ const text = {
     down: 'Down',
     edit: 'Edit block',
     insertWhile: 'Insert While',
+    insertEndless: 'Insert Endless Loop',
+    insertExit: 'Insert Exit',
+    upToEndless: 'Up to the Endless Loop',
+    callBlock: 'Call block',
+    editArgs: 'Edit the arguments',
     insertIf: 'Insert If',
     insertCall: 'Insert call',
     intoBody: 'Into the loop body',
@@ -92,6 +97,12 @@ const text = {
       call: 'Insert Call Below…',
       extract: 'Extract into New Method',
       process: 'Process',
+      while: 'While',
+      endless: 'Endless Loop',
+      exit: 'Exit',
+      if: 'If',
+      copy: 'Copy',
+      paste: 'Paste Below',
     },
   },
   ko: {
@@ -100,6 +111,11 @@ const text = {
     down: '아래로',
     edit: '블록 편집',
     insertWhile: 'While 삽입',
+    insertEndless: '무한 반복 삽입',
+    insertExit: '탈출 삽입',
+    upToEndless: '무한 반복으로 올라가기',
+    callBlock: '호출 블록',
+    editArgs: '인자 편집',
     insertIf: 'If 삽입',
     insertCall: '호출 삽입',
     intoBody: '반복 본문으로',
@@ -129,6 +145,12 @@ const text = {
       call: '아래에 호출 삽입…',
       extract: '새 Method로 빼기',
       process: '처리',
+      while: 'While',
+      endless: '무한 반복',
+      exit: '탈출',
+      if: 'If',
+      copy: '복사',
+      paste: '아래에 붙여넣기',
     },
   },
   de: {
@@ -137,6 +159,11 @@ const text = {
     down: 'Nach unten',
     edit: 'Block bearbeiten',
     insertWhile: 'While-Schleife einfügen',
+    insertEndless: 'Endlosschleife einfügen',
+    insertExit: 'Aussprung einfügen',
+    upToEndless: 'Hoch zur Endlosschleife',
+    callBlock: 'Aufruf',
+    editArgs: 'Argumente bearbeiten',
     insertIf: 'Verzweigung einfügen',
     insertCall: 'Aufruf einfügen',
     intoBody: 'In den Schleifenrumpf',
@@ -167,6 +194,12 @@ const text = {
       call: 'Aufruf darunter einfügen…',
       extract: 'In neue Methode extrahieren',
       process: 'Anweisung',
+      while: 'While-Schleife',
+      endless: 'Endlosschleife',
+      exit: 'Aussprung',
+      if: 'Verzweigung',
+      copy: 'Kopieren',
+      paste: 'Darunter einfügen',
     },
   },
 }[lang];
@@ -326,6 +359,9 @@ try {
   await page.addInitScript(() => {
     localStorage.setItem('ariadne-nsd.setting.examples.welcomed', 'true');
   });
+  // The toolbar's Copy writes the system clipboard (a headless page has no permission otherwise,
+  // and the status bar says so).
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: url });
   await page.addInitScript(overlayScript, mode === 'mouse');
   await page.goto(url);
   await page.waitForSelector('html[data-ready="true"]');
@@ -488,12 +524,12 @@ async function byKeys(page, wait) {
   await move('j', text.down);
   await step('Enter', text.edit, 250);
   await type('n = len(a)');
-  // The first loop: the While first, then its body: the sift-down logic, written right there.
+  // The first loop: the While first, then its body: the sift-down logic in an endless loop,
+  // written right there.
   await step('a w', text.insertWhile, 700);
   await type('for i in range(n // 2 - 1, -1, -1)');
   await move('j', text.intoBody);
-  await step('a w', text.insertWhile, 700);
-  await type('True');
+  await step('a e', text.insertEndless, 700);
   await move('j', text.intoBody);
   await step('Enter', text.edit, 250);
   await type('largest = i');
@@ -516,17 +552,18 @@ async function byKeys(page, wait) {
   await step('a i', text.insertIf, 500);
   await type('largest == i');
   await wait(300);
+  // The exit block takes the empty block's place in the true branch.
   await move('j', text.intoTrue);
-  await step('Enter', text.edit, 250);
-  await type(`break    # ${words.heapOrderHolds}`);
+  await step('a x', text.insertExit, 500);
+  await type(`return    # ${words.heapOrderHolds}`);
   await step('Control+ArrowUp', text.upToIf, 600);
   await step('o', text.newAfter, 300);
   await type('a[i], a[largest] = a[largest], a[i]');
   await step('o', text.newAfter, 300);
   await type('i = largest');
-  // Extract the While into a new Method.
+  // Extract the endless loop into a new Method.
   for (let i = 0; i < 6; i += 1) await step('Control+ArrowUp', text.up, 220);
-  await step('k', text.upToWhile, 600);
+  await step('k', text.upToEndless, 600);
   await wait(400);
   await step('m', text.extract, 700);
   await type('sift_down(a, i, n)');
@@ -549,17 +586,20 @@ async function byKeys(page, wait) {
 }
 
 /**
- * The mouse version: the same drawing in the key version's order, by the mouse. Blocks come from
- * the right-click context menu of the block they follow (Insert › …), and so do the Method header
- * and Extract into New Method; the While is dragged once from its toolbar icon, to show the drag.
- * A text field opens by a double-click, an insert or a drop, and is accepted by the next click
- * (it accepts its text when it loses focus). Only the text is typed, and the zoom is by its key
- * as in the key version (the maintainer's choice).
+ * The mouse version: the same drawing in the key version's order, by drag and drop and the
+ * toolbar (the maintainer, 2026-12-03: menus only where there is no other way). Each block is
+ * dragged from its toolbar icon to the line under the block before it, or onto an empty block,
+ * which it replaces; an empty block opens by a double-click. The endless loop goes into a new
+ * Method by dragging it out of the diagram onto the empty canvas (UX XM4), the second call is the
+ * first one copied by the toolbar's Copy and Paste. The one menu is the Method header (right-click
+ * › Add Method Header): no toolbar button or drop adds one. A field is accepted by the next click
+ * or drag (it accepts its text when it loses focus). Only the text is typed, and the zoom is by
+ * its key as in the key version (UX MV1). Each use of a menu is logged and counted at the end.
  */
 async function byMouse(page, wait) {
   let at = { x: size - 40, y: size / 2 };
   /** Moves the mouse in visible steps (ease in and out). */
-  const glide = async (x, y, ms = 420) => {
+  const glide = async (x, y, ms = 320) => {
     const from = at;
     const count = Math.max(8, Math.round(ms / 20));
     for (let i = 1; i <= count; i += 1) {
@@ -570,15 +610,83 @@ async function byMouse(page, wait) {
     }
     at = { x, y };
   };
-  /** The middle of a locator or a point, waiting until the element is drawn and still. */
-  const pointOf = async (target) => {
+  /** The screen rows between the toolbar and the status bar where the drawing is clicked. */
+  // The part of the screen where the drawing is clicked and dropped on: inside the canvas, off the
+  // band at its edges where a drag scrolls it (32 px, `autoScrollEdge`). The canvas is the rows
+  // between the toolbar (66) and the status bar (838).
+  const view = { top: 120, bottom: size - 90, left: 60, right: size - 70 };
+  /** True while a drag is held: nothing scrolls by the wheel then. */
+  let dragging = false;
+  /**
+   * A point over the empty canvas to turn the wheel at: over a diagram with a selection the wheel
+   * moves the selection (UX WH1); over the empty canvas it scrolls.
+   */
+  const emptySpot = () =>
+    page.evaluate((side) => {
+      const boxes = [...document.querySelectorAll('.ans-document rect, .ans-document text')]
+        .map((r) => r.getBoundingClientRect())
+        .filter((r) => r.width > 0 && r.height > 0);
+      const candidates = [];
+      for (const x of [side - 40, side - 120, side / 2, 80]) {
+        for (const y of [side / 2, side * 0.3, side * 0.75]) candidates.push({ x, y });
+      }
+      const clear = candidates.find(
+        (c) =>
+          !boxes.some(
+            (b) =>
+              c.x > b.left - 30 && c.x < b.right + 30 && c.y > b.top - 30 && c.y < b.bottom + 30,
+          ),
+      );
+      return clear ?? { x: side - 40, y: side / 2 };
+    }, size);
+  /**
+   * Scrolls the canvas by the wheel until the rows `top`..`bottom` (and the columns
+   * `left`..`right`, when given) show, keeping the top and the left in view when they do not
+   * fit; `false` when they already do.
+   */
+  const reveal = async (top, bottom, left = null, right = null) => {
+    if (dragging) return false;
+    let dy = 0;
+    if (bottom > view.bottom) dy = Math.min(bottom - view.bottom + 40, top - view.top);
+    else if (top < view.top) dy = top - view.top - 40;
+    let dx = 0;
+    if (left !== null && right !== null) {
+      if (right > view.right) dx = Math.min(right - view.right + 40, left - view.left);
+      else if (left < view.left) dx = left - view.left - 40;
+    }
+    if (Math.abs(dy) < 4 && Math.abs(dx) < 4) return false;
+    const spot = await emptySpot();
+    await glide(spot.x, spot.y, 300);
+    const steps = Math.max(2, Math.round(Math.max(Math.abs(dx), Math.abs(dy)) / 80));
+    for (let i = 0; i < steps; i += 1) {
+      if (Math.abs(dy) >= 4) await page.mouse.wheel(0, dy / steps);
+      if (Math.abs(dx) >= 4) await page.mouse.wheel(dx / steps, 0);
+      await wait(40);
+    }
+    await wait(350);
+    return true;
+  };
+  /**
+   * The middle of a locator or a point, waiting until the element is drawn and still; an element
+   * of the canvas out of view is scrolled into it first.
+   */
+  const pointOf = async (target, again = true) => {
     if (!('boundingBox' in target)) return target;
     await target.waitFor({ state: 'visible' });
     let last = null;
     for (let tries = 0; tries < 30; tries += 1) {
       const box = await target.boundingBox();
       if (box !== null && last !== null && box.x === last.x && box.y === last.y) {
-        return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+        const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+        const inCanvas = await target.evaluate((el) => el.closest('.ans-canvas') !== null);
+        if (
+          again &&
+          inCanvas &&
+          (await reveal(point.y - 20, point.y + 20, point.x - 20, point.x + 20))
+        ) {
+          return pointOf(target, false);
+        }
+        return point;
       }
       last = box;
       await wait(40);
@@ -608,13 +716,6 @@ async function byMouse(page, wait) {
     else await page.mouse.click(point.x, point.y, { button, clickCount: count });
     await wait(pause);
   };
-  /** Moves onto a menu row and rests there (opens a submenu). */
-  const hover = async (target) => {
-    const point = await pointOf(target);
-    await glide(point.x, point.y, 380);
-    await wait(380);
-    return point;
-  };
   mouseState.click = click;
   mouseState.glide = glide;
 
@@ -628,44 +729,9 @@ async function byMouse(page, wait) {
       .locator('.ans-document text')
       .filter({ hasText: new RegExp(`^${start.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`) })
       .first();
-  /**
-   * The empty block right below a drawn text (a loop body, or an If's true branch on the left):
-   * the nearest text-less block under it that overlaps it sideways. `null`: any empty block; a
-   * locator (the open text field) instead of the text: below that.
-   */
-  const emptyBelow = async (start) => {
-    let box = { x: 0, y: 0, width: size * 4, height: 0 };
-    if (start !== null) {
-      const anchor = typeof start === 'string' ? drawn(start) : start;
-      await pointOf(anchor);
-      box = await anchor.boundingBox();
-    }
-    const point = await page.evaluate((anchor) => {
-      const texts = [...document.querySelectorAll('.ans-document text')].map((t) =>
-        t.getBoundingClientRect(),
-      );
-      const empty = [...document.querySelectorAll('.ans-document rect')]
-        .map((r) => r.getBoundingClientRect())
-        .filter((r) => r.height > 10 && r.height < 120)
-        .filter(
-          (r) =>
-            !texts.some((t) => {
-              const cx = t.x + t.width / 2;
-              const cy = t.y + t.height / 2;
-              return cx > r.left && cx < r.right && cy > r.top && cy < r.bottom;
-            }),
-        )
-        .filter((r) => r.top >= anchor.y + anchor.height - 2)
-        .filter((r) => r.left < anchor.x + anchor.width && r.right > anchor.x)
-        .sort((a, b) => a.top - b.top || a.left - b.left);
-      const best = empty[0];
-      return best === undefined
-        ? null
-        : { x: best.left + Math.min(60, best.width / 2), y: best.top + best.height / 2 };
-    }, box);
-    if (point === null) throw new Error(`no empty block below ${start}`);
-    return point;
-  };
+  /** A drawn text, or the open field when its block has the field open (it draws no text then). */
+  const textOrField = async (start) =>
+    (await drawn(start).count()) === 0 && (await field.isVisible()) ? field : drawn(start);
   const field = page.locator('.ans-inline-editor');
   const tool = (id) => page.locator(`[data-command="${id}"]`).first();
   const menuItem = (start) =>
@@ -677,90 +743,258 @@ async function byMouse(page, wait) {
   const viaToolbar = (block) => `${text.toolbar} › ${block}`;
   const pill = (action, label, hold) =>
     page.evaluate(([k, l, h]) => window.promoKeys(k, l, h), [[action], label, hold]);
-  /**
-   * Drags a toolbar block icon onto the diagram with real pointer events: press, a small move
-   * that starts the drag (and lets the open text field accept its text), a slow move to the
-   * drop place, a rest with the drop indicator showing, then release (the new block's field
-   * opens).
-   */
-  const drag = async (id, block, placeOf) => {
-    const from = await pointOf(tool(id));
-    await glide(from.x, from.y);
-    await wait(150);
-    await pill(text.drag, viaToolbar(block), 2600);
-    await page.mouse.down();
-    await wait(120);
-    await glide(from.x + 6, from.y + 14, 160);
-    await wait(250);
-    const to = await placeOf();
-    await glide(to.x, to.y, 800);
-    await wait(650);
-    await page.mouse.up();
-    await wait(600);
+  /** The rects of the drawing that hold a point, smallest first (a block, then its containers). */
+  const rectsAround = (point) =>
+    page.evaluate(
+      ({ x, y }) =>
+        [...document.querySelectorAll('.ans-document rect')]
+          .map((r) => r.getBoundingClientRect())
+          .filter((r) => r.height > 10 && x > r.left && x < r.right && y > r.top && y < r.bottom)
+          .sort((a, b) => a.width * a.height - b.width * b.height)
+          .map((r) => ({ x: r.left, y: r.top, width: r.width, height: r.height })),
+      point,
+    );
+  /** The middle of a drawn text's box. */
+  const middleOfText = async (start) => {
+    const anchor = await textOrField(start);
+    await pointOf(anchor, false);
+    const box = await anchor.boundingBox();
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   };
-  /** Right-clicks `target` and runs `path` of its context menu (a submenu, then its item). */
-  const contextMenu = async (target, ...path) => {
-    const point = await pointOf(target);
-    await glide(point.x, point.y);
-    await wait(120);
-    await pill(text.rightClick, path.join(' › '), 3000);
-    await page.mouse.click(point.x, point.y, { button: 'right' });
-    await wait(450);
-    if (path.length === 2) {
-      const row = await hover(menuItem(path[0]));
-      const item = await pointOf(menuItem(path[1]));
-      await glide(item.x, row.y, 300);
+  /**
+   * The rect `level` steps out from the block of a drawn text (0: the block itself, 1: the block
+   * that holds it …), scrolled into view.
+   */
+  const around = async (start, level) => {
+    const rects = await rectsAround(await middleOfText(start));
+    const rect = rects[level];
+    if (rect === undefined) throw new Error(`no rect ${String(level)} around ${start}`);
+    const middle = rect.x + rect.width / 2;
+    if (
+      await reveal(rect.y, Math.min(rect.y + rect.height, rect.y + 200), middle - 40, middle + 40)
+    ) {
+      return (await rectsAround(await middleOfText(start)))[level];
     }
-    await click(menuItem(path.at(-1)), null, { pause: 700 });
+    return rect;
+  };
+  /**
+   * The empty block nearest under a drawn text that overlaps it sideways; `null`: any. Its middle, a little above the centre: in a control block
+   * the lowest 8 px are after it (UX DE4).
+   */
+  const emptyBelow = async (start, again = true) => {
+    let box = { x: 0, y: 0, width: size * 4, height: 0 };
+    if (start !== null) {
+      const anchor = typeof start === 'string' ? await textOrField(start) : start;
+      await pointOf(anchor);
+      box = await anchor.boundingBox();
+    }
+    const point = await page.evaluate((anchor) => {
+      const rects = [...document.querySelectorAll('.ans-document rect')]
+        .map((r) => r.getBoundingClientRect())
+        .filter((r) => r.height > 10);
+      const texts = [...document.querySelectorAll('.ans-document text')].map((t) => {
+        const r = t.getBoundingClientRect();
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      });
+      const inside = (r, x, y) => x > r.left && x < r.right && y > r.top && y < r.bottom;
+      // An empty block: a block with no text and no block inside (an empty block in a branch or a
+      // loop body draws a small ∅; the only block of an empty diagram draws nothing).
+      const empty = rects
+        .filter((r) => !texts.some((t) => inside(r, t.x, t.y)))
+        .filter(
+          (r) =>
+            !rects.some(
+              (o) =>
+                o !== r &&
+                o.left >= r.left - 0.5 &&
+                o.right <= r.right + 0.5 &&
+                o.top >= r.top - 0.5 &&
+                o.bottom <= r.bottom + 0.5 &&
+                o.width * o.height < r.width * r.height,
+            ),
+        )
+        .filter((r) => r.top >= anchor.y + anchor.height - 2)
+        .filter((r) => r.left < anchor.x + anchor.width && r.right > anchor.x)
+        .sort((a, b) => a.top - b.top || a.left - b.left);
+      const best = empty[0];
+      return best === undefined
+        ? null
+        : { x: best.left + best.width / 2, y: best.top + best.height * 0.4 };
+    }, box);
+    if (point === null) throw new Error(`no empty block below ${String(start)}`);
+    if (again && (await reveal(point.y - 20, point.y + 20, point.x - 20, point.x + 20))) {
+      return emptyBelow(start, false);
+    }
+    return point;
+  };
+  /** Opens the empty block right below a text by a double-click. */
+  const fillBelow = async (start, label = text.edit) =>
+    click(await emptyBelow(start), label, { double: true, pause: 300 });
+  /**
+   * A point in the lowest 8 px band of the block of a drawn text: after it, or after the control
+   * blocks whose bottom edge it shares (UX DE2; `layer` counts the bands from the bottom). Blocks
+   * are 32 drawing px high, so the block's screen height gives the zoom.
+   */
+  const afterOf = async (start, layer = 1) => {
+    const box = await around(start, 0);
+    const px = box.height / 32;
+    return { x: box.x + box.width / 2, y: box.y + box.height - (8 * (layer - 1) + 4) * px };
+  };
+  /** The zoom: screen px per drawing px, from a one-line block's height (32). */
+  const zoomOf = async (start) => (await around(start, 0)).height / 32;
+
+  /** The uses of a menu (context menu or menu bar), counted for the report at the end. */
+  const menuUses = [];
+  /** Right-click `target`, then the context menu's `item`. */
+  const contextMenu = async (target, item, why) => {
+    menuUses.push(`${text.rightClick} › ${item} (${why})`);
+    await click(target, item, { button: 'right', pause: 450 });
+    await click(menuItem(item), null, { pause: 700 });
   };
 
+  /**
+   * Drags from `from()` (a toolbar icon or a drawn block) to `placeOf()` with real pointer events:
+   * a rest where it is picked up, press, a small move that starts the drag (and lets an open text
+   * field accept its text), a quick move to the drop place, a rest there with the drop mark
+   * showing, then release. The maintainer: where it is picked up and put down may be slow, the
+   * move between need not be.
+   */
+  const dragTo = async (from, label, placeOf) => {
+    await placeOf(); // scrolls the drop place into view before the press
+    const start = await from();
+    await glide(start.x, start.y);
+    await pill(text.drag, label, 2400);
+    await wait(350);
+    await page.mouse.down();
+    dragging = true;
+    await wait(100);
+    await glide(start.x + 6, start.y + 14, 100);
+    await wait(150);
+    let to = await placeOf();
+    // Over the canvas's top edge in one move: the band there scrolls the canvas while the pointer
+    // is in it.
+    const here = at;
+    if (to.y > view.top && here.y < view.top) {
+      const t = (view.top - here.y) / (to.y - here.y);
+      at = { x: here.x + (to.x - here.x) * t, y: view.top };
+      await page.mouse.move(at.x, at.y);
+    }
+    await glide(to.x, to.y, 260);
+    // Measured again on arrival, in case the canvas moved after all.
+    const again = await placeOf();
+    if (Math.abs(again.x - to.x) > 1 || Math.abs(again.y - to.y) > 1) {
+      to = again;
+      await glide(to.x, to.y, 120);
+    }
+    await wait(750);
+    await page.mouse.up();
+    dragging = false;
+    await wait(450);
+  };
+  /** Drags a toolbar block icon. */
+  const drag = (id, block, placeOf) => dragTo(() => pointOf(tool(id)), viaToolbar(block), placeOf);
+  /** Clicks a toolbar button. */
+  const toolbar = (id, name) => click(tool(id), viaToolbar(name), { pause: 450 });
+
   await wait(1200);
-  // heap_sort: a Method header on the empty diagram, then the first line.
-  const first = await emptyBelow(null); // the only block of the empty document
-  await contextMenu(first, app.addMethodHeader);
+  // heap_sort: the Method header by the right-click menu, then the first line in the empty block.
+  await contextMenu(
+    await emptyBelow(null),
+    app.addMethodHeader,
+    'no toolbar button or drop adds a Method header',
+  );
   await type('heap_sort(a)');
-  await click(await emptyBelow(field), text.edit, { double: true, pause: 300 });
+  await fillBelow('heap_sort(a)');
   await type('n = len(a)');
-  // The first loop: each block by the context menu of the block before it (a right-click on an
-  // open field accepts it first); the While once by a drag, to show that the icons drag.
-  await contextMenu(field, app.insert, app.whileBelow);
+  // The first loop: the While under the line (the field's text is accepted by the drag), the
+  // endless loop dropped on its empty body, which it replaces.
+  await drag('block.insert.while', app.while, () => afterOf('n = len(a)'));
   await type('for i in range(n // 2 - 1, -1, -1)');
-  await drag('block.insert.while', text.whileBlock, () => emptyBelow('for i in range'));
-  await type('True');
-  await click(await emptyBelow(field), text.edit, { double: true, pause: 300 });
+  await drag('block.insert.endless', app.endless, () => emptyBelow('for i in range'));
+  await fillBelow('for i in range', text.intoBody);
   await type('largest = i');
-  await contextMenu(field, app.insert, app.insertProcess);
+  // Each next block on the line under the one before. The endless loop has a bottom band, so the
+  // lowest band under an If's branch is after the If (UX DE2), the next one in the branch.
+  await drag('block.insert.process', app.process, () => afterOf('largest = i'));
   await type('l, r = 2 * i + 1, 2 * i + 2');
-  await contextMenu(field, app.insert, app.insertIf);
+  await drag('block.insert.if', app.if, () => afterOf('l, r = '));
   await type('l < n and a[l] > a[largest]');
-  await click(await emptyBelow(field), text.intoTrue, { double: true, pause: 300 });
+  await fillBelow('l < n and', text.intoTrue);
   await type('largest = l');
-  await contextMenu(drawn('l < n and'), app.insert, app.insertIf);
+  await drag('block.insert.if', app.if, () => afterOf('largest = l'));
   await type('r < n and a[r] > a[largest]');
-  await click(await emptyBelow(field), text.intoTrue, { double: true, pause: 300 });
+  await fillBelow('r < n and', text.intoTrue);
   await type('largest = r');
-  await contextMenu(drawn('r < n and'), app.insert, app.insertIf);
+  await drag('block.insert.if', app.if, () => afterOf('largest = r'));
   await type('largest == i');
-  await click(await emptyBelow(field), text.intoTrue, { double: true, pause: 300 });
-  await type(`break    # ${words.heapOrderHolds}`);
-  await contextMenu(drawn('largest == i'), app.insert, app.insertProcess);
+  // The exit block dropped on the true branch's empty block takes its place.
+  await drag('block.insert.exit', app.exit, () => emptyBelow('largest == i'));
+  await type(`return    # ${words.heapOrderHolds}`);
+  await drag('block.insert.process', app.process, () => afterOf('return'));
   await type('a[i], a[largest] = a[largest], a[i]');
-  await contextMenu(field, app.insert, app.insertProcess);
+  await drag('block.insert.process', app.process, () => afterOf('a[i], a[largest]'));
   await type('i = largest');
-  // Extract the While into a new Method.
-  await contextMenu(drawn('True'), app.extract);
+  // Extract the endless loop into a new Method: picked up by its top band, dropped on the empty
+  // canvas right of the drawing (UX XM4); the new Method's name field opens.
+  const endlessBand = async () => {
+    const loop = await around('largest = i', 1);
+    const px = await zoomOf('largest = i');
+    return { x: loop.x + loop.width / 2, y: loop.y + 11 * px };
+  };
+  const emptyCanvas = async () => {
+    const band = await endlessBand();
+    const paper = await page.locator('.ans-document svg').first().boundingBox();
+    const right = paper.x + paper.width;
+    const x = right + 90 < view.right ? right + 90 : view.right - 10;
+    return { x, y: band.y };
+  };
+  await dragTo(endlessBand, app.extract, emptyCanvas);
   await type('sift_down(a, i, n)');
   await wait(500);
-  // The second loop: after the first one.
-  await contextMenu(drawn('for i in range'), app.insert, app.whileBelow);
+  // The second loop: a While dropped on the band under the diagram (the end of its body, UX DE1),
+  // its first line in its empty body.
+  const underDiagram = async () => {
+    const loop = await around('for i in range', 0);
+    const px = await zoomOf('n = len(a)');
+    return { x: loop.x + loop.width / 2, y: loop.y + loop.height + 6 * px };
+  };
+  await drag('block.insert.while', app.while, underDiagram);
   await type('for end in range(n - 1, 0, -1)');
-  await click(await emptyBelow(field), text.edit, { double: true, pause: 300 });
+  await fillBelow('for end in range', text.intoBody);
   await type(`a[0], a[end] = a[end], a[0]    # ${words.largestToBack}`);
-  await contextMenu(field, app.insert, app.call);
-  await click(menuItem('sift_down'), text.callSift, { pause: 500 });
-  // The arguments field opens with the Method's own ("a, i, n"): select them all to replace them.
-  await click(field, text.selectArgs, { count: 3, pause: 300 });
-  await page.keyboard.type('a, 0, end', { delay: 22 });
+  // The call: the first loop's call copied by the toolbar, pasted under the swap, its arguments
+  // changed by a double-click.
+  const firstCall = async () => {
+    const loop = await around('for i in range', 0);
+    const point = await page.evaluate((box) => {
+      const hit = [...document.querySelectorAll('.ans-document text')]
+        .map((t) => ({ t: t.textContent ?? '', r: t.getBoundingClientRect() }))
+        .find(
+          ({ t, r }) =>
+            t.startsWith('sift_down') &&
+            r.x > box.x &&
+            r.x < box.x + box.width &&
+            r.y > box.y &&
+            r.y < box.y + box.height,
+        );
+      return hit === undefined
+        ? null
+        : { x: hit.r.x + hit.r.width / 2, y: hit.r.y + hit.r.height / 2 };
+    }, loop);
+    if (point === null) throw new Error('no call in the first loop');
+    return point;
+  };
+  await click(await firstCall(), text.callBlock, { pause: 350 });
+  await toolbar('edit.copy', app.copy);
+  await click(drawn('a[0], a[end]'), app.process, { pause: 350 });
+  await toolbar('edit.paste', app.paste);
+  const pastedCall = async () => {
+    const swap = await around('a[0], a[end]', 0);
+    const px = swap.height / 32;
+    return { x: swap.x + swap.width / 2, y: swap.y + swap.height + 16 * px };
+  };
+  await click(await pastedCall(), text.editArgs, { double: true, pause: 300 });
+  await type('a, 0, end');
   await wait(600);
   // The whole drawing: accept the field with a click on the empty canvas, then zoom out by the
   // key (as in the key version; the maintainer's choice for zoom).
@@ -771,4 +1005,7 @@ async function byMouse(page, wait) {
     await wait(200);
   }
   await wait(600);
+  process.stdout.write(
+    `menus used: ${String(menuUses.length)}${menuUses.map((use) => `\n  - ${use}`).join('')}\n`,
+  );
 }
