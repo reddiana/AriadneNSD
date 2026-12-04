@@ -77,7 +77,6 @@ export function clipToText(clip: Clip, drawn: CallTextContext): string {
         }
         return;
       case 'while':
-      case 'for':
         textLines(block.text, depth);
         block.body.blocks.forEach((inner) => {
           visit(inner, depth + 1);

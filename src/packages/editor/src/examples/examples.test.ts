@@ -257,7 +257,6 @@ function docTexts(doc: Doc): string[] {
           break;
         case 'while':
         case 'doWhile':
-        case 'for':
           out.push(block.text);
           seq(block.body);
           break;
@@ -303,7 +302,6 @@ function specTexts(spec: ReadonlyArray<DiagramSpec>): string[] {
             break;
           case 'while':
           case 'doWhile':
-          case 'for':
             out.push(item[1]);
             seq(item[2]);
             break;

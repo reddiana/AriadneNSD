@@ -842,7 +842,6 @@ function blockBox(block: Block, ctx: Ctx): Box {
     case 'case':
       return caseBox(block, ctx);
     case 'while':
-    case 'for':
       return preTestBox(block, ctx);
     case 'doWhile':
       return postTestBox(block, ctx);

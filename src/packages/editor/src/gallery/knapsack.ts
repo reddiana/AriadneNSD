@@ -21,11 +21,11 @@ function knapsackWith(words: KnapsackWords): ReadonlyArray<DiagramSpec> {
         words.table,
         [
           [
-            'for',
+            'while',
             'for i in range(1, n + 1)',
             [
               [
-                'for',
+                'while',
                 'for c in range(W + 1)',
                 [
                   `dp[i][c] = dp[i - 1][c]    # ${words.leaveOut}`,
@@ -50,7 +50,7 @@ function knapsackWith(words: KnapsackWords): ReadonlyArray<DiagramSpec> {
         [
           'items, c = [], W',
           [
-            'for',
+            'while',
             'for i in range(n, 0, -1)',
             [
               [

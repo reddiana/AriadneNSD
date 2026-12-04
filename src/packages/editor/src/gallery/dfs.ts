@@ -14,7 +14,7 @@ function dfsWith(words: DfsWords): ReadonlyArray<DiagramSpec> {
     method('dfs_all(graph)', [
       'visited, order = set(), []',
       [
-        'for',
+        'while',
         `for v in graph    # ${words.everyComponent}`,
         [['if', 'v not in visited', [['call', 'dfs(graph, u)', 'graph, v']], ['']]],
       ],
@@ -23,7 +23,7 @@ function dfsWith(words: DfsWords): ReadonlyArray<DiagramSpec> {
     method('dfs(graph, u)', [
       `visited.add(u)    # ${words.onEnter}`,
       [
-        'for',
+        'while',
         'for v in graph[u]',
         [['if', 'v not in visited', [['call', 'dfs(graph, u)', 'graph, v']], ['']]],
       ],

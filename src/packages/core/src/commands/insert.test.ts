@@ -61,7 +61,7 @@ describe('insertBlock', () => {
     const made = blockOf(caseResult.content, 'b2');
     expect(made.kind === 'case' ? made.arms.map((a) => a.label) : null).toEqual(['1', '2']);
     expect(made.kind === 'case' ? made.otherwise?.body.blocks.length : null).toBe(1);
-    for (const kind of ['while', 'doWhile', 'for'] as const) {
+    for (const kind of ['while', 'doWhile'] as const) {
       const loop = runOk(insertBlock, content, { ...at, kind });
       expect(blockOf(loop.content, 'b2')).toEqual({
         id: 'b2',

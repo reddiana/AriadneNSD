@@ -136,7 +136,7 @@ describe('the shell contract (03-editor 6, QA-10)', () => {
 
   it('T-0361: 01-file-format 5: a file that cannot be opened is refused and the document stays', () => {
     const { handle } = make();
-    handle.commands.run('block.insert.for');
+    handle.commands.run('block.insert.while');
     const before = handle.state().doc;
     expect(handle.open({ store: memoryStore('bad.svg'), text: '<svg></svg>' })).toBe(false);
     expect(handle.state().doc).toBe(before);

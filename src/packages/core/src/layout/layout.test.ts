@@ -9,7 +9,6 @@ import {
   caseBlock,
   docOf,
   doWhileBlock,
-  forBlock,
   ifBlock,
   largeDoc,
   process,
@@ -87,12 +86,6 @@ describe('layout: blocks', () => {
     const result = layout(docOf(doWhileBlock('b1', 'i < n', [process('b2', wide)])));
     expect(nodeOf(result, 'loop', 'b1').head).toEqual({ x: 24, y: 56, width: 237, height: 32 });
     expect(boxOf(result, 'b2')).toEqual({ x: 46, y: 24, width: 215, height: 32 });
-  });
-
-  it('T-0446 · UX FB1: a For is measured like a While', () => {
-    const asWhile = layout(docOf(whileBlock('b1', 'i ← 0..9', [process('b2', wide)])));
-    const asFor = layout(docOf(forBlock('b1', 'i ← 0..9', [process('b2', wide)])));
-    expect(asFor.boxes).toEqual(asWhile.boxes);
   });
 
   it('T-0447: 02-layout 1.4: a loop header is as wide as its condition needs', () => {
@@ -473,13 +466,11 @@ const blockArbitrary: fc.Arbitrary<Block> = fc.letrec<{ block: Block; blocks: Bl
         ),
       ),
     fc
-      .tuple(fc.constantFrom('while', 'doWhile', 'for'), textArbitrary, tie('blocks'))
+      .tuple(fc.constantFrom('while', 'doWhile'), textArbitrary, tie('blocks'))
       .map(([kind, text, body]) =>
         kind === 'while'
           ? whileBlock(nextId('b'), text, body)
-          : kind === 'doWhile'
-            ? doWhileBlock(nextId('b'), text, body)
-            : forBlock(nextId('b'), text, body),
+          : doWhileBlock(nextId('b'), text, body),
       ),
   ),
   blocks: fc.array(tie('block'), { minLength: 1, maxLength: 3 }),

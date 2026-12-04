@@ -209,7 +209,7 @@ describe('runDrop', () => {
     expect(
       runDrop(session, {
         kind: 'put',
-        source: { kind: 'new', blockKind: 'for' },
+        source: { kind: 'new', blockKind: 'while' },
         spot: { kind: 'defaultCell', block: 'c1' },
       }),
     ).toBe(true);
@@ -217,8 +217,8 @@ describe('runDrop', () => {
     const otherwise = made?.kind === 'case' ? made.otherwise : null;
     expect(otherwise).not.toBeNull();
     const kinds = (otherwise?.body.blocks ?? []).map((b) => b.kind);
-    expect(kinds).toContain('for');
-    const forBlock = otherwise?.body.blocks.find((b) => b.kind === 'for');
+    expect(kinds).toContain('while');
+    const forBlock = otherwise?.body.blocks.find((b) => b.kind === 'while');
     expect(session.state.selection).toMatchObject({ kind: 'blocks', anchor: forBlock?.id });
     expect(session.state.editing).toMatchObject({ field: { kind: 'block', block: forBlock?.id } });
     // Making the default and filling it is one undo step.

@@ -103,7 +103,7 @@ export type FoldMark = {
 // 1.4 Blocks
 
 /** A block. Discriminated by `kind`. */
-export type Block = Process | If | Case | While | DoWhile | For | Endless | Exit | Parallel | Call;
+export type Block = Process | If | Case | While | DoWhile | Endless | Exit | Parallel | Call;
 
 /** The kind of a block. */
 export type BlockKind = Block['kind'];
@@ -170,14 +170,6 @@ export type While = {
 export type DoWhile = {
   readonly id: Id;
   readonly kind: 'doWhile';
-  readonly text: string;
-  readonly body: Seq;
-};
-
-/** A For loop. */
-export type For = {
-  readonly id: Id;
-  readonly kind: 'for';
   readonly text: string;
   readonly body: Seq;
 };

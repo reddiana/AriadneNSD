@@ -66,7 +66,7 @@ describe('wrap', () => {
         ],
       ),
     );
-    const result = runOk(wrap, content, { target: range('b1', 'b2'), kind: 'for' });
+    const result = runOk(wrap, content, { target: range('b1', 'b2'), kind: 'while' });
     expect(foldsIn(result.content, 'd1')).toEqual(['f1:b4-b4', 'f3:b4-b3']);
     expect(foldsIn(result.content, 'b4')).toEqual(['f2:b2-b2']);
   });

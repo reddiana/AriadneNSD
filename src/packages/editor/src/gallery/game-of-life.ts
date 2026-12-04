@@ -17,11 +17,11 @@ function lifeWith(words: LifeWords): ReadonlyArray<DiagramSpec> {
       'rows, cols = len(grid), len(grid[0])',
       `nxt = [[0] * cols for _ in range(rows)]    # ${words.newBoard}`,
       [
-        'for',
+        'while',
         'for r in range(rows)',
         [
           [
-            'for',
+            'while',
             'for c in range(cols)',
             [
               ['call', 'live_neighbors(grid, r, c)', 'grid, r, c', 'n'],
@@ -44,11 +44,11 @@ function lifeWith(words: LifeWords): ReadonlyArray<DiagramSpec> {
       'rows, cols = len(grid), len(grid[0])',
       'n = 0',
       [
-        'for',
+        'while',
         'for dr in (-1, 0, 1)',
         [
           [
-            'for',
+            'while',
             'for dc in (-1, 0, 1)',
             [
               [

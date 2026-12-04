@@ -130,7 +130,7 @@ describe('model JSON Schema', () => {
     const process = (id: string, text = 'x') => ({ id, kind: 'process', text });
     const model = (diagrams: unknown[]) => ({
       format: 'ariadne-nsd',
-      version: 1,
+      version: 2,
       settings: { textKind: 'plain', theme: 'default', headStyle: 'title', locale: 'en' },
       diagrams,
       view: { folded: [], opened: [], bands: true, resultSymbol: '←' },

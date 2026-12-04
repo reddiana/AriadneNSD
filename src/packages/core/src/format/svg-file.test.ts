@@ -27,12 +27,12 @@ const drawing: Drawing = {
 const wrap = (metadata: string): string =>
   `<svg xmlns="http://www.w3.org/2000/svg"><metadata>${metadata}</metadata></svg>`;
 
-const model = (json: string, version = '1'): string =>
+const model = (json: string, version = '2'): string =>
   `<ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="${version}">${json}</ans:document>`;
 
 const minimalJson = JSON.stringify({
   format: 'ariadne-nsd',
-  version: 1,
+  version: 2,
   settings: { textKind: 'plain', theme: 'default', headStyle: 'shape', locale: 'en' },
   diagrams: [{ id: 'd1', body: [{ id: 'b1', kind: 'process', text: 'a < b' }] }],
   view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
@@ -51,7 +51,7 @@ describe('SVG file', () => {
     );
     expect(lines[1]).toBe('  <metadata>');
     expect(lines[2]).toMatch(
-      /^ {4}<ans:document xmlns:ans="https:\/\/github\.com\/reddiana\/AriadneNSD" version="1" drawing-sha256="[0-9a-f]{64}"><!\[CDATA\[$/,
+      /^ {4}<ans:document xmlns:ans="https:\/\/github\.com\/reddiana\/AriadneNSD" version="2" drawing-sha256="[0-9a-f]{64}"><!\[CDATA\[$/,
     );
     expect(lines[3]).toBe('{');
     expect(lines.slice(-10)).toEqual([
@@ -135,7 +135,7 @@ describe('SVG file', () => {
 
   it('T-0432: does not take block text that looks like markup for a model element', () => {
     const file = assembleSvgFile({
-      doc: docWithText('<metadata><ans:document version="1"></ans:document></metadata>'),
+      doc: docWithText('<metadata><ans:document version="2"></ans:document></metadata>'),
       drawing: {
         ...drawing,
         content: '<g class="ans-render"><text>&lt;ans:document&gt;</text></g>',
@@ -146,7 +146,7 @@ describe('SVG file', () => {
   });
 
   it('T-0433: accepts the model namespace with another prefix or declared on the root', () => {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:m="https://github.com/reddiana/AriadneNSD"><metadata><m:document version="1">${minimalJson.replaceAll('<', '&lt;')}</m:document></metadata></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:m="https://github.com/reddiana/AriadneNSD"><metadata><m:document version="2">${minimalJson.replaceAll('<', '&lt;')}</m:document></metadata></svg>`;
     expect(openSvgFile(svg).ok).toBe(true);
   });
 
@@ -175,7 +175,7 @@ describe('SVG file', () => {
   it('T-0436 · QA-02: broken files are refused as damaged, never thrown', () => {
     const cases = [
       wrap(model('{ "format": ')),
-      wrap(model(`<![CDATA[${minimalJson}]]>`, '2')),
+      wrap(model(`<![CDATA[${minimalJson}]]>`, '1')),
       wrap(
         `<ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD">${minimalJson.replaceAll('<', '&lt;')}</ans:document>`,
       ),
@@ -193,8 +193,8 @@ describe('SVG file', () => {
   });
 
   it('T-0437: 01-file-format 5: a file of a newer version asks for an update', () => {
-    const newer = minimalJson.replace('"version":1', '"version":2');
-    expect(openSvgFile(wrap(model(newer.replaceAll('<', '&lt;'), '2')))).toMatchObject({
+    const newer = minimalJson.replace('"version":2', '"version":3');
+    expect(openSvgFile(wrap(model(newer.replaceAll('<', '&lt;'), '3')))).toMatchObject({
       ok: false,
       reason: 'newerVersion',
     });
@@ -203,7 +203,7 @@ describe('SVG file', () => {
   it('T-0438: finds the model element and its version', () => {
     expect(findModelElement(wrap(model('<![CDATA[{}]]>')))).toEqual({
       ok: true,
-      element: { version: '1', text: '{}', drawingSha256: null, metadata: { start: 40, end: 167 } },
+      element: { version: '2', text: '{}', drawingSha256: null, metadata: { start: 40, end: 167 } },
     });
   });
 });

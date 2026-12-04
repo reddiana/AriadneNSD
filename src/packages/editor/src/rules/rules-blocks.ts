@@ -7,7 +7,7 @@ import { whileBlock } from '../engine-test-support';
 
 const seq = (blocks: ReadonlyArray<Block>, folds: Seq['folds'] = []): Seq => ({ blocks, folds });
 
-const loop = (kind: 'for' | 'doWhile', blocks: ReadonlyArray<Block>): Block => ({
+const loop = (kind: 'while' | 'doWhile', blocks: ReadonlyArray<Block>): Block => ({
   id: 'x',
   kind,
   text: 'cond',
@@ -37,7 +37,6 @@ export const blockOf = {
   process: proc('x', 'work'),
   exit: { id: 'x', kind: 'exit', text: 'break' } satisfies Block,
   while: whileBlock('x', [proc('i1'), proc('i2')], 'cond'),
-  for: loop('for', [proc('i1'), proc('i2')]),
   doWhile: loop('doWhile', [proc('i1'), proc('i2')]),
   endless: { id: 'x', kind: 'endless', body: seq([proc('i1'), proc('i2')]) } satisfies Block,
   if: ifBlock('x', branch('r1', [proc('i1')]), branch('r2', [proc('i2')]), 'cond'),

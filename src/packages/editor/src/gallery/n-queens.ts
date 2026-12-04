@@ -28,7 +28,7 @@ function nQueensWith(words: NQueensWords): ReadonlyArray<DiagramSpec> {
         [''],
       ],
       [
-        'for',
+        'while',
         'for c in range(n)',
         [
           [

@@ -26,7 +26,6 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'block.if': 'Verzweigung',
   'block.case': 'Fallauswahl',
   'block.while': 'While-Schleife',
-  'block.for': 'For-Schleife',
   'block.doWhile': 'Do-While-Schleife',
   'block.endless': 'Endlosschleife',
   'block.exit': 'Aussprung',

@@ -19,7 +19,7 @@ function bfsWith(words: BfsWords): ReadonlyArray<DiagramSpec> {
           'p = q.popleft()',
           ['if', 'p == goal', [['exit', 'return dist[p]']], ['']],
           [
-            'for',
+            'while',
             'for d in (N, E, S, W)',
             [
               'n = p + d',
