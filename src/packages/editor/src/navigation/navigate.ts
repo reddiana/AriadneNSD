@@ -94,18 +94,13 @@ export function navigate(
  * The nearest selectable thing holding the selection, as the Left key in a loop body finds it
  * (interaction rules 2): the If, Case or loop around a block, the fold region whose name band is
  * shown, the opened call block. A branch label and the empty default cell go to their If or
- * Case. A block at the top level goes to the header; without a header it stays, as a header does.
+ * Case. A block at the top level and a header stay.
  */
 function parentOf(index: DocIndex, selection: Selection): NavigationResult {
   switch (selection.kind) {
     case 'blocks': {
       const container = containerOf(index, selection.focus);
-      if (container !== null) {
-        return select(index, container.block.id);
-      }
-      // At the top level the header, which stands for the diagram (UX M102 Q2).
-      const diagram = placeOf(index, selection.focus).diagram;
-      return hasHead(index, diagram) ? selectHead(diagram) : stay;
+      return container === null ? stay : select(index, container.block.id);
     }
     case 'branchLabel': {
       const block = index.branches.get(selection.branch)?.block;
