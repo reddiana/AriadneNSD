@@ -48,7 +48,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 | --- | --- | :---: |
 | T-0001 | 새 다이어그램을 만들고, 블록을 삽입하고, 저장한다 | [[01-requirements#^at\|AT-01]] |
 | T-0002 | 저장한 파일을 다시 열면 같은 그림이고, 다시 저장하면 같은 바이트다 | [[01-requirements#^at\|AT-02]] |
-| T-0003 | five block kinds, wrap and unwrap, copy and paste, add and delete branches, edit an If label | [[01-requirements#^at\|AT-03]] |
+| T-0003 | 블록 종류 다섯, 감싸기와 풀기, 복사와 붙여넣기, 분기 삽입과 삭제, If 라벨 편집 | [[01-requirements#^at\|AT-03]] |
 | T-0004 | 키보드만으로 AT-01 | [[01-requirements#^at\|AT-04]], [[01-requirements#^r-nfr\|R-NFR-05]] |
 | T-0005 | `a`+`i` 바로 뒤에 입력한 텍스트는 쉬지 않고 쳐도 새 블록에 들어간다 | [[01-requirements#^at\|AT-04]] |
 | T-0006 | 텍스트를 입력하는 중의 `Ctrl`+`S`는 편집을 완료하고 저장한다 | [[01-requirements#^at\|AT-04]] |
@@ -592,7 +592,7 @@ id. Vitest · 테스트 5개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2552 | ADR-0057: a clip copied by an older version, with a For block, reads back as a While | - |
+| T-2552 | ADR-0057: 옛 판에서 복사한 For 블록이 든 클립은 While로 읽힌다 | - |
 | T-0200 | 복사한 블록은 다른 프로그램에는 들여쓴 줄들이다 | [[01-requirements#^r-edit\|R-EDIT-10]] |
 | T-0557 | 호출 · 반복 · Case 블록도 들여쓴 줄이 된다 | [[01-requirements#^r-edit\|R-EDIT-10]] |
 | T-0800 | 복사한 호출 블록은 Method 이름을 잃지 않고, 렌더링된 그대로 복사된다 | [[defects#BUG-13\|BUG-13]] |
@@ -676,18 +676,18 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/commands/call-icon.test.ts`
 
-The toolbar's call block icon (R-BLK-07). Vitest · 테스트 8개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-07]].
+툴바의 호출 블록 아이콘(R-BLK-07). Vitest · 테스트 8개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-07]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2620 | the icon is the last of the block icons, and clicking runs the insert commands, Ctrl+click too | - |
-| T-2621 | dropping between blocks asks for the Method there, and the choice goes in as a call, in one undo step | - |
-| T-2622 | Esc on the list puts nothing in and leaves nothing to undo | - |
-| T-2623 | the list has the new Method and the written name, as when the key inserts a call | - |
-| T-2624 | dropping on an empty block takes its place | - |
-| T-2625 | let go on the empty space, the call goes into a new Method of its own | - |
-| T-2626 | Esc on the list after a drop on the empty space makes no Method | - |
-| T-2627 | the drop place is found as for a process block, and the label beside the cursor is the same kind of text | - |
+| T-2620 | 아이콘은 블록 아이콘의 맨 끝이고, 클릭하면 삽입 명령을 실행하며 Ctrl+클릭도 그렇다 | - |
+| T-2621 | 블록 사이에 드롭하면 거기서 Method를 묻고, 고른 것이 호출 블록으로 들어가며 실행 취소 한 번에 돌아간다 | - |
+| T-2622 | 목록에서 `Esc`를 누르면 아무것도 넣지 않고 실행 취소할 것도 남기지 않는다 | - |
+| T-2623 | 목록에는 키로 호출 블록을 삽입할 때처럼 새 Method와 입력한 이름이 있다 | - |
+| T-2624 | 빈 블록에 드롭하면 그 자리를 차지한다 | - |
+| T-2625 | 빈 곳에 놓으면 호출 블록이 그 블록의 새 Method에 들어간다 | - |
+| T-2626 | 빈 곳에 드롭한 뒤 목록에서 `Esc`를 누르면 Method를 만들지 않는다 | - |
+| T-2627 | 드롭 자리는 처리 블록처럼 찾고, 커서 옆의 라벨도 같은 꼴의 글이다 | - |
 
 ^t-packages-editor-src-commands-call-icon-test-ts
 
@@ -917,11 +917,11 @@ The toolbar's call block icon (R-BLK-07). Vitest · 테스트 8개. 파일 전�
 
 ### [단위] `packages/editor/src/no-for-block.test.ts`
 
-there is no For block (ADR-0057). Vitest + happy-dom · 테스트 1개.
+For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2553 | ADR-0057: no block kind, command, key, menu entry or message names a For | - |
+| T-2553 | ADR-0057: 블록 종류 · 명령 · 키 · 메뉴 항목 · 메시지 어디에도 For가 없다 | - |
 
 ^t-packages-editor-src-no-for-block-test-ts
 
@@ -1601,7 +1601,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [통합] `packages/editor/src/ui/editor-app.test.tsx`
 
-menu bar · toolbar block icons · toolbar call block icon · toolbar wrap dropdown · command palette · status bar · key hint · modals · canvas slot · context menu · dialogs and notices from the shell · picker (interaction rules "호출 블록") · the dialog modal · the zoom buttons (M76 Z1) · screen language (R-NFR-04). Vitest + happy-dom · 테스트 50개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
+메뉴 바 · 툴바의 블록 아이콘 · 툴바의 호출 블록 아이콘 · 툴바의 감싸기 드롭다운 · 명령 팔레트 · 상태 표시줄 · 키 힌트 · 모달 · 캔버스 자리 · 컨텍스트 메뉴 · 셸의 대화상자와 알림 · 피커(조작 규칙 "호출 블록") · 대화상자 모달 · 확대 · 축소 버튼(M76 Z1) · 화면 언어(R-NFR-04). Vitest + happy-dom · 테스트 50개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1616,9 +1616,9 @@ menu bar · toolbar block icons · toolbar call block icon · toolbar wrap dropd
 | T-0297 | 클릭은 뒤에 삽입하고, `Shift`+클릭은 앞에, `Ctrl`+클릭은 감싼다. 처리 블록은 감쌀 수 없다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
 | T-0298 | 4px를 넘게 움직인 누름은 클릭 대신 드래그로 엔진에 전달한다 | [[01-requirements#^r-edit\|R-EDIT-09]] |
 | T-0299 | 02-interaction-rules: 툴팁은 블록의 이름과 같은 일을 하는 키를 보인다 | - |
-| T-2628 | the icon has the data-command of the insert command and no wrap: click, Shift+click and Ctrl+click | - |
-| T-2629 | the tooltip has the form of the process block: insert below, Shift+click above, drag, and no wrap | - |
-| T-2630 | a press that moves past 4 px starts a drag of a call block | - |
+| T-2628 | 아이콘은 삽입 명령의 data-command를 갖고 감싸기는 없다: 클릭, Shift+클릭, Ctrl+클릭 | - |
+| T-2629 | 툴팁은 처리 블록과 같은 꼴이다: 아래에 삽입, Shift+클릭은 위에, 드래그, 감싸기는 없음 | - |
+| T-2630 | 4px를 넘게 움직인 누름은 호출 블록의 드래그를 시작한다 | - |
 | T-1385 | 감싸기 아이콘은 블록 아이콘처럼 그린 22 × 16 그림이고 안쪽 네모는 실선이다 | [[ux-decisions\|UX TB2]] |
 | T-1386 | 감쌀 것이 없으면 버튼이 흐리고 툴팁이 이유이며, 누르면 목록 대신 감싸기 명령을 실행한다 | [[ux-decisions\|UX TB3]] |
 | T-1387 | 감쌀 것이 있으면 버튼이 감싸기 명령의 목록을 연다 | [[ux-decisions\|UX TB3]] |
@@ -2305,7 +2305,7 @@ File System Access(06-web 1). Vitest · 테스트 13개.
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0910 | deflate-raw로 꾸린 링크에서 적은 이름과 모델을 그대로 읽어 낸다 | - |
-| T-2554 | ADR-0057: a link made by version 1 of the format (with a For block) still opens, as a While | - |
+| T-2554 | ADR-0057: 형식 버전 1로 만든 링크(For 블록이 든)도 열리며, While이 된다 | - |
 | T-0911 | CompressionStream이 없으면 JSON을 압축하지 않고 기록하고, 그것도 다시 읽는다 | - |
 | T-0912 | 압축한 링크가 압축하지 않은 것보다 짧고, 라틴 문자가 아닌 문자도 지킨다 | - |
 | T-0913 | 다른 버전의 공유 링크와 공유 링크가 아닌 fragment를 가린다 | - |
@@ -2584,13 +2584,13 @@ base64 인코딩. Vitest · 테스트 2개.
 
 ### [단위] `packages/core/src/format/migrations.test.ts`
 
-format migrations (ADR-0057). Vitest · 테스트 3개.
+형식 마이그레이션(ADR-0057). Vitest · 테스트 3개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2549 | ADR-0057: version 1 to 2 turns every For into a While, at any nesting, keeping text and ids | - |
-| T-2550 | ADR-0057: forToWhile changes only the kind of For blocks and leaves its input alone | - |
-| T-2551 | ADR-0057: a version 2 file with a "for" block is refused | - |
+| T-2549 | ADR-0057: 버전 1에서 2로 바꾸면 얼마나 중첩됐든 모든 For가 While이 되고, 텍스트와 id는 그대로다 | - |
+| T-2550 | ADR-0057: forToWhile은 For 블록의 종류만 바꾸고 입력은 건드리지 않는다 | - |
+| T-2551 | ADR-0057: "for" 블록이 든 버전 2 파일은 거절한다 | - |
 
 ^t-packages-core-src-format-migrations-test-ts
 
