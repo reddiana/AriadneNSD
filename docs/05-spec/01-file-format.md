@@ -5,7 +5,7 @@ aliases:
 tags:
   - spec
 status: 초안
-format-version: 1
+format-version: 2
 updated: 2026-11-27
 ---
 
@@ -72,8 +72,8 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="…" height="…" viewBox="…">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="…"><![CDATA[
-{ "format": "ariadne-nsd", "version": 1, … }
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="2" drawing-sha256="…"><![CDATA[
+{ "format": "ariadne-nsd", "version": 2, … }
     ]]></ans:document>
   </metadata>
   <style>
@@ -102,7 +102,7 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
 ```json
 {
   "format": "ariadne-nsd",
-  "version": 1,
+  "version": 2,
   "settings": { "textKind": "plain", "theme": "default", "headStyle": "shape", "locale": "ko", "textOutlines": true },
   "diagrams": [
     {
@@ -206,7 +206,7 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 ```json
 {
   "format": "ariadne-nsd",
-  "version": 1,
+  "version": 2,
   "settings": { "textKind": "plain", "theme": "default", "headStyle": "shape", "locale": "ko" },
   "diagrams": [
     {
@@ -261,7 +261,7 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 - 현재보다 **새 버전** 파일을 만나면(전방 호환 없음) 편집 불가로 처리하고, 앱 업데이트를 안내한다.
 - **현재 버전은 2다.** 마이그레이션은 다음과 같다.
 	- v1→v2: 모든 블록의 `"kind": "for"`를 `"while"`로 바꾼다. 다른 필드는 그대로다. 횟수 반복(For)을 While에 합쳤고, 세는 반복은 While의 텍스트에 `for i ← 0 to n − 1`처럼 적는다 → [[0057-merge-for-into-while|ADR-0057]]. 버전 2의 스키마 · 파서는 `"for"`를 받지 않는다.
-- 클립보드의 블록 JSON(버전이 없는 블록 목록)은 읽을 때 같은 변환 함수로 `"for"`를 `"while"`로 받는다.
+- 클립보드의 모델 JSON도 버전이 든 같은 형식이라, 옛 판에서 복사한 `"for"`도 같은 마이그레이션으로 `"while"`이 된다.
 - 공유 링크가 담는 모델 JSON도 같은 버전을 따른다(옛 링크는 같은 마이그레이션으로 열린다).
 
 열기의 전체 흐름은 다음과 같다(1장의 판별과 이 장의 마이그레이션). 불변식 검사는 [[01-architecture#6. 공통 관심사]]의 "정합성"이다.
