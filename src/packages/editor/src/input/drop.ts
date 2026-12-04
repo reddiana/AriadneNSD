@@ -18,8 +18,9 @@ import type { DocIndex } from '../model/doc-index';
 import { ancestorsOf, branchTarget, isEmptyBlock } from '../model/doc-index';
 import type { PutSpot } from '../model/tree-place';
 import { placeInsideEnd, placeLeavingFold, spotOf } from '../model/tree-place';
+import { rowId } from '../model/shown-index';
 import type { Selection } from '../state/selection';
-import { selectBlock, selectFold, selectedBlocks, targetOf } from '../state/selection';
+import { selectBlock, selectFold, selectRange, selectedBlocks, targetOf } from '../state/selection';
 import type { Hit, Point } from './hit-test';
 import { contains, hitTest } from './hit-test';
 
@@ -62,6 +63,9 @@ export const foldInsideEndGap = 6;
 export const endLineStep = foldInsideEndGap;
 
 const foldEdge = geometry['size.fold-edge'];
+
+/** What the shown id of a folded row starts with (`rowId`). */
+const rowPrefix = rowId('');
 
 /** What is dragged: blocks of the diagram (a range), or a new block from a toolbar icon. */
 export type DragSource =
@@ -124,6 +128,8 @@ export type Pointed = {
   readonly line: 'edge' | 'outside' | 'body';
   /** How far above the edge an `edge` line is drawn, for the ends meeting at one bottom (M98). */
   readonly lift?: number;
+  /** It is a folded row (M101 Q2): a drop on it goes into what is folded, which is unfolded. */
+  readonly isRow?: true;
 };
 
 /**
@@ -175,6 +181,10 @@ export function zoneAt(layout: LayoutResult, index: DocIndex, point: Point): Poi
   }
   if (hit === null) {
     return null;
+  }
+  const atRow = foldedRowOf(index, hit, point);
+  if (atRow !== null) {
+    return atRow;
   }
   // The empty default of a Case, from its cell or its label (UX CD1).
   if (hit.kind === 'missingDefault' || (hit.kind === 'branchLabel' && hit.branch === null)) {
@@ -286,10 +296,47 @@ function dropAt(
   if (spot === null) {
     return null;
   }
+  const put = besideEmptyOf(beside, source, spot);
   return {
-    action: { kind: 'put', source, spot },
-    mark: markOf(layout, index, beside, spot),
+    action: { kind: 'put', source, spot: put },
+    mark: markOf(layout, index, beside, put),
     wraps: null,
+  };
+}
+
+/**
+ * A new process block dropped on a folded row stays beside an empty block there, as the key `o` or
+ * `O` on the row does (M101 Q2); every other block takes its place.
+ */
+function besideEmptyOf(pointed: Pointed, source: DragSource, spot: PutSpot): PutSpot {
+  const isProcess = source.kind === 'new' && source.blockKind === 'process';
+  return pointed.isRow === true && isProcess && spot.kind === 'place'
+    ? { kind: 'place', place: { ...spot.place, besideEmpty: true } }
+    : spot;
+}
+
+/**
+ * The zone of a point on the row of a folded loop body or branch (M101 Q2): its upper half is the
+ * start of what is folded, its lower half the end of it, the places the keys use on the row
+ * selected. There is no "on" part to wrap: a control block goes in too. The row of an opened call
+ * block's Method is not the document's (C5).
+ */
+function foldedRowOf(index: DocIndex, hit: Hit, point: Point): Pointed | null {
+  if (hit.kind !== 'block' || !hit.block.startsWith(rowPrefix)) {
+    return null;
+  }
+  const blocks = index.seqs.get(hit.block.slice(rowPrefix.length))?.seq.blocks;
+  const first = blocks?.[0];
+  const last = blocks?.at(-1);
+  if (first === undefined || last === undefined) {
+    return null;
+  }
+  const side: Side = point.y < hit.box.y + hit.box.height / 2 ? 'before' : 'after';
+  return {
+    zone: { kind: 'beside', element: selectRange(index, first.id, last.id), side },
+    box: hit.box,
+    line: 'edge',
+    isRow: true,
   };
 }
 
