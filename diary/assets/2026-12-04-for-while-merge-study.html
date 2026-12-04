@@ -1,0 +1,218 @@
+<meta charset="utf-8">
+<title>M104 For와 While을 한 블록으로</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* M102와 같은 틀. 블록 색은 시각 디자인 명세의 밝은 기본 테마 값 */
+:root {
+  --bg: #eef1f6; --panel: #ffffff; --fg: #1c2230; --muted: #5a6476; --line: #d4dbe6;
+  --accent: #2c55c9; --pick: #1d7a46; --pick-soft: #e3f3e8; --warn: #a8501a; --box: #f5f7fb;
+  --font: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans KR', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --box: #222833; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --box: #222833; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.65; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); margin: 0; }
+main { max-width: 1500px; margin-inline: auto; display: grid; gap: 44px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.lede, .q { color: var(--muted); max-width: 96ch; }
+.lede b, .q b { color: var(--fg); font-weight: 600; }
+section { display: grid; gap: 14px; min-width: 0; }
+.part { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
+.cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card.pick { border-color: var(--pick); box-shadow: inset 0 0 0 1px var(--pick); }
+.card header { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.tag { font-family: var(--mono); font-size: 13px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 6px; padding: 1px 9px; }
+.badge { font-size: 11.5px; font-weight: 600; color: var(--pick); background: var(--pick-soft); border-radius: 999px; padding: 1px 9px; }
+.card ul { margin: 0; padding-left: 1.2em; font-size: 13.5px; color: var(--muted); display: grid; gap: 3px; }
+.card li b { color: var(--fg); font-weight: 600; }
+.bad { color: var(--warn); font-weight: 600; }
+.good { color: var(--pick); font-weight: 600; }
+.strip { display: flex; flex-wrap: wrap; gap: 14px 10px; align-items: center; }
+.frame { margin: 0; display: grid; gap: 4px; justify-items: center; }
+.frame figcaption { font-size: 12.5px; color: var(--muted); line-height: 1.4; text-align: center; max-width: 260px; }
+.frame figcaption b { color: var(--fg); font-weight: 600; }
+.fig { background: #ffffff; border: 1px solid var(--line); border-radius: 6px; padding: 10px; position: relative; color: #151a22; }
+.fig svg { display: block; max-width: 100%; height: auto; }
+.num { position: absolute; top: -12px; left: -12px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font: 600 15px/28px var(--mono); text-align: center; }
+.arrow { color: var(--accent); font-size: 22px; line-height: 1; padding: 0 2px; }
+.menu { font-size: 13px; min-width: 170px; display: grid; gap: 1px; }
+.menu .mh { font-size: 11.5px; color: #5a6476; padding: 0 6px 4px; border-bottom: 1px solid #e2e6ee; margin-bottom: 2px; }
+.menu span { padding: 2px 8px; border-radius: 4px; }
+.menu .gone { color: #a8501a; text-decoration: line-through; }
+.menu .keep { color: #151a22; }
+.json { font: 12px/1.5 var(--mono); white-space: pre; margin: 0; }
+.json .hl { background: #fde7d4; color: #8a3a0c; border-radius: 3px; padding: 0 2px; }
+.json .ok { background: #dff1e5; color: #155c34; border-radius: 3px; padding: 0 2px; }
+table { border-collapse: collapse; font-size: 13.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 12px; text-align: left; vertical-align: top; }
+th { background: var(--box); font-weight: 600; }
+.tablewrap { overflow-x: auto; max-width: 100%; }
+.sum { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; display: grid; gap: 8px; max-width: 96ch; }
+.sum ol, .sum ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; font-size: 14px; }
+code, kbd { font-family: var(--mono); font-size: 12.5px; }
+kbd { background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; }
+</style>
+
+<main>
+  <div>
+    <h1>M104 · For와 While을 한 블록으로</h1>
+    <p class="lede">물음: 반복 블록 <b>For</b>와 <b>While</b>을 한 블록 종류로 합칠지. drag-video 회의실에서 For 장면을 찍다가 나왔고, 메인테이너가 "따로 정하기"를 골랐습니다(2026-12-04).</p>
+    <p class="lede"><b>지금까지 정한 것:</b> For는 While과 <b>모양이 같고 머리의 글로만 다릅니다</b>(FB1, DIN 66261의 그림 그대로). 툴바에서는 이미 For를 뺐습니다(TB1, 메인테이너: "툴바에서 While과 For가 혼란스럽네요 … For가 꼭 필요하다면 툴바에서라도 뺍시다."). 그래도 <b>모델 · 파일 형식 · 키 · 메뉴에는 여전히 두 종류</b>입니다.</p>
+    <p class="lede">번호 딱지는 선택지 번호, ★는 Claude의 추천입니다. 물음은 둘이며 하나씩 묻습니다(Q2는 Q1에서 1번을 고를 때만).</p>
+  </div>
+
+  <section>
+    <span class="part">지금 모습</span>
+    <h2>지금: 같은 모양, 두 종류</h2>
+    <div class="strip" id="now"></div>
+    <div class="tablewrap"><table>
+      <tr><th>For가 나오는 곳</th><th>지금</th></tr>
+      <tr><td>요구사항</td><td><code>R-BLK-06</code> 횟수 반복(For) 블록: While의 변형 (<code>P0</code>)</td></tr>
+      <tr><td>모델 · 파일 형식</td><td><code>kind</code>: <code>"while"</code> · <code>"doWhile"</code> · <code>"for"</code>. 필드는 셋 모두 같음(<code>id</code> · <code>text</code> · <code>body</code> · <code>folds</code>)</td></tr>
+      <tr><td>그리기</td><td>While · Do-While · For가 한 코드 길(<code>measureLoop</code> · <code>placeLoop</code>). For만의 그림은 없음</td></tr>
+      <tr><td>키 · 메뉴</td><td><kbd>a</kbd> <kbd>f</kbd> 아래에 For 삽입, <kbd>s</kbd> <kbd>f</kbd> For로 감싸기, 다이어그램 › 삽입, 컨텍스트 메뉴, 커맨드 팔레트, 툴바의 "감싸기 ▾", 드래그 감싸기 메뉴</td></tr>
+      <tr><td>LLM 안내 · 스킬</td><td><code>llms.txt</code>: "A loop that counts (<code>i = 0 to n - 2</code>) is a <code>for</code> block, not a <code>while</code>." 스킬도 같은 표</td></tr>
+      <tr><td>갤러리 · 예제</td><td>15개 파일이 For를 씀(<code>for v in graph[u]</code> 등). 갤러리 검증 스크립트(<code>transpile.py</code>)는 For의 글을 <b>그대로 파이썬 줄로</b> 옮기고, While은 앞에 <code>while</code>을 붙임</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <span class="part">Q1</span>
+    <h2>Q1. For를 어디까지 뺄까</h2>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>완전 통일: 모델 · 파일 형식에서 For를 뺀다</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="strip" id="opt1"></div>
+        <ul>
+          <li><b>그림은 하나도 바뀌지 않습니다.</b> 옛 파일의 For는 열 때 While이 되고, 머리의 글(<code>for i ← 0 to n − 1</code>)은 그대로라 화면 · SVG가 똑같습니다. 다음에 저장하면 <code>"while"</code>로 씁니다.</li>
+          <li><b>개념이 하나:</b> 반복은 While(먼저 검사) · Do-While(나중 검사) · 무한 반복. 세는 반복은 While의 머리에 <code>for …</code>를 적습니다. DIN 66261도 그림이 하나입니다.</li>
+          <li><b>메뉴 · 키에서 빠짐:</b> 넣기 · 감싸기 메뉴가 하나씩 줄고, <kbd>a</kbd> <kbd>f</kbd> · <kbd>s</kbd> <kbd>f</kbd>가 비어 <kbd>f</kbd>는 둘째 키에서 쓰이지 않습니다.</li>
+          <li><b>지금이 가장 쌉니다:</b> 파일 형식은 웹 1.0부터 계약이고(DR-0018) 지금은 MVP입니다. 1.0 뒤에 빼려면 형식 버전을 올려야 합니다.</li>
+          <li><span class="bad">잃는 것: "세는 반복"이라는 표시.</span> 나중의 코드 생성(<code>R-CODE-02</code>, <code>P2</code>)은 머리의 글이 <code>for</code>로 시작하는지로 가려야 합니다. 다만 지금도 For의 글은 코드 그대로라(<code>for v in graph</code>) 갤러리 검증 스크립트도 글을 옮길 뿐입니다.</li>
+          <li><b>영향</b>(drag-video가 셈): core 10곳 안팎, 갤러리 · 예제 15개 파일, 테스트 30곳쯤, 문서는 <code>R-BLK-06</code> 철회 · 파일 형식 · 스키마 · UX 문서 22개 파일 48곳 · FB1 · TB1 · 스킬 · <code>llms.txt</code>. ADR 하나.</li>
+        </ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>새로 만드는 길에서만 뺀다: 모델 · 형식에는 남김</h3></header>
+        <div class="strip" id="opt2"></div>
+        <ul>
+          <li><b>메뉴 · 키 · 팔레트에서만 뺍니다.</b> 옛 파일은 For로 열리고 For로 저장됩니다. 파일 형식은 그대로입니다.</li>
+          <li><span class="bad">만들 수 없는데 있는 종류가 남습니다.</span> 옛 파일, 복사 · 붙여넣기, 공유 링크, LLM이 쓴 JSON으로는 계속 생깁니다. <code>llms.txt</code> · 스킬에서 "for를 쓰라"를 지우면 LLM은 While을, 옛 대화의 LLM은 For를 씁니다.</li>
+          <li><span class="bad">코드 · 테스트는 줄지 않습니다.</span> 모델 · 그리기 · 파일 · 클립보드의 For는 그대로 지키고, 메뉴 · 키만 지웁니다. 문서는 "For는 있지만 만들 수 없음"을 따로 설명해야 합니다.</li>
+          <li>좋은 점: 파일 형식 문서와 스키마를 건드리지 않고, 나중에 코드 생성이 For를 쓸 수 있습니다.</li>
+          <li><b>영향:</b> 키 · 메뉴 · 팔레트 · 드래그 메뉴, 그 테스트, UX 문서의 일부, TB1을 넓힘(UX 결정 한 항목).</li>
+        </ul>
+      </article>
+      <article class="card"><header><span class="tag">3번</span><h3>지금 그대로 (참고)</h3></header>
+        <ul>
+          <li>툴바에만 없고 키 · 메뉴 · 파일에는 있습니다. TB1 때의 혼란("나도 혼란스러우면 사용자는 많이 혼란스러울 것")은 메뉴 · 드래그 감싸기에 남습니다.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Q2 · 1번일 때</span>
+    <h2>Q2. 옛 파일의 <code>"for"</code>를 어떻게 읽을까</h2>
+    <p class="q">파일 형식 5장은 "이전 버전 파일은 버전별 마이그레이션 함수(v1→v2→…)로 읽는다 · 새 버전 파일은 편집 불가"입니다. For를 빼면 형식 버전을 올릴지가 물음입니다.</p>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>버전은 1 그대로, 읽을 때만 <code>"for"</code>를 <code>"while"</code>로 받는다</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="strip" id="q2a"></div>
+        <ul>
+          <li><b>새 앱이 쓴 파일을 옛 앱도 엽니다</b>(<code>"while"</code>만 들어 있으므로). 이미 배포된 웹 판(사용자의 브라우저에 남은 옛 판)과 파일을 주고받아도 막히지 않습니다.</li>
+          <li>새 앱은 옛 파일 · 옛 공유 링크 · 옛 클립보드 JSON을 모두 엽니다. 스키마에는 <code>"for"</code>를 "읽기만, 쓰지 않음"으로 남깁니다.</li>
+          <li>버전을 올리는 것은 옛 앱이 읽을 수 없는 것이 들어갈 때로 둡니다. 이번에는 빠지기만 합니다.</li>
+        </ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>형식 버전 2로 올리고 v1→v2 마이그레이션</h3></header>
+        <div class="strip" id="q2b"></div>
+        <ul>
+          <li>규칙(5장)대로의 길이고 스키마에서 <code>"for"</code>가 깨끗이 빠집니다.</li>
+          <li><span class="bad">새 앱이 쓴 모든 파일을 옛 앱이 "앱 업데이트"로 거절합니다.</span> 내용은 옛 앱이 다 읽을 수 있는데도 막힙니다. 공유 링크 · 스킬이 쓰는 JSON도 <code>"version":2</code>로 바뀝니다.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>나란히 보기</h2>
+    <div class="tablewrap"><table>
+      <tr><th></th><th>1번 완전 통일 ★</th><th>2번 만드는 길에서만</th><th>3번 그대로</th></tr>
+      <tr><td>화면 · SVG</td><td>바뀌지 않음</td><td>바뀌지 않음</td><td>바뀌지 않음</td></tr>
+      <tr><td>메뉴 · 키의 For</td><td>없음</td><td>없음</td><td>있음</td></tr>
+      <tr><td>모델 · 파일의 <code>"for"</code></td><td>읽기만(Q2 1번) · 쓰지 않음</td><td>읽고 씀</td><td>읽고 씀</td></tr>
+      <tr><td>For가 생기는 길</td><td>없음</td><td>옛 파일 · 붙여넣기 · 링크 · LLM</td><td>모든 길</td></tr>
+      <tr><td>요구사항</td><td><code>R-BLK-06</code> 철회</td><td><code>R-BLK-06</code>을 고침("읽기만")</td><td>그대로</td></tr>
+      <tr><td>코드 · 테스트의 몫</td><td>줄어듦</td><td>그대로 + 메뉴 예외</td><td>그대로</td></tr>
+      <tr><td>나중의 코드 생성</td><td>머리 글이 <code>for</code>로 시작하는지로</td><td>For 종류로(옛 파일만)</td><td>For 종류로</td></tr>
+      <tr><td>결정 기록</td><td>ADR(모델 · 파일 형식)</td><td>UX 결정 한 항목</td><td>없음</td></tr>
+    </table></div>
+  </section>
+</main>
+
+<script>
+(() => {
+const C = { line: '#5b77ad', text: '#151a22', muted: '#5a6476', proc: '#edf0f5', loop: '#dce6f6', branch: '#f6ebdc' };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const rect = (x, y, w, h, fill) => '<rect x="' + (x + .5) + '" y="' + (y + .5) + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + C.line + '"/>';
+const text = (x, y, s, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" fill="' + (o.fill || C.text) + '" font-size="' + (o.size || 13) + '"' + (o.bold ? ' font-weight="600"' : '') + (o.anchor ? ' text-anchor="' + o.anchor + '"' : '') + ' font-family="' + (o.sans ? 'IBM Plex Sans KR, sans-serif' : 'IBM Plex Mono, IBM Plex Sans KR, monospace') + '">' + esc(s) + '</text>'; };
+const W = 230, STRIP = 22, ROW = 32;
+const proc = (x, y, w, t) => rect(x, y, w, ROW, C.proc) + text(x + 8, y + 21, t, { size: 12.5 });
+// While · For: 머리 띠 + 왼쪽 띠, 본문 두 블록
+function loopScene(cond, label) {
+  const top = 22, h = ROW * 3;
+  let s = text(0, 13, label, { size: 11.5, fill: C.muted, sans: true });
+  s += rect(0, top, W, h, C.loop) + text(8, top + 21, cond, { size: 12.5 });
+  s += proc(STRIP, top + ROW, W - STRIP, 'sum ← sum + a[i]');
+  s += proc(STRIP, top + ROW * 2, W - STRIP, 'i ← i + 1');
+  const H = top + h + 2;
+  return '<svg width="' + (W + 2) + '" height="' + H + '" viewBox="0 0 ' + (W + 2) + ' ' + H + '">' + s + '</svg>';
+}
+function countScene(label) {
+  const top = 22, h = ROW * 2;
+  let s = text(0, 13, label, { size: 11.5, fill: C.muted, sans: true });
+  s += rect(0, top, W, h, C.loop) + text(8, top + 21, 'for i ← 0 to n − 1', { size: 12.5 });
+  s += proc(STRIP, top + ROW, W - STRIP, 'sum ← sum + a[i]');
+  const H = top + h + 2;
+  return '<svg width="' + (W + 2) + '" height="' + H + '" viewBox="0 0 ' + (W + 2) + ' ' + H + '">' + s + '</svg>';
+}
+const fig = (inner, cap, n) => '<figure class="frame"><div class="fig">' + (n ? '<span class="num">' + n + '</span>' : '') + inner + '</div><figcaption>' + cap + '</figcaption></figure>';
+const arrow = '<span class="arrow">→</span>';
+const menu = (head, items) => '<div class="menu"><div class="mh">' + head + '</div>' + items.map(([t, c]) => '<span class="' + c + '">' + t + '</span>').join('') + '</div>';
+const wrapItems = gone => [['If로 감싸기', 'keep'], ['Case로 감싸기', 'keep'], ['While로 감싸기', 'keep'], ['For로 감싸기', gone ? 'gone' : 'keep'], ['Do-While로 감싸기', 'keep'], ['무한 반복으로 감싸기', 'keep'], ['병렬 처리로 감싸기', 'keep']];
+const json = (html) => '<pre class="json">' + html + '</pre>';
+
+document.getElementById('now').innerHTML =
+  fig(loopScene('i < n', 'While'), '<b>While</b> <code>kind: "while"</code>') +
+  fig(countScene('For'), '<b>For</b> <code>kind: "for"</code><br>모양은 같고 머리의 글만 다름') +
+  fig(menu('감싸기 ▾ · 드래그 감싸기', wrapItems(false)), '메뉴에는 둘 다');
+
+document.getElementById('opt1').innerHTML =
+  fig(json('{"kind":<span class="hl">"for"</span>,\n "text":"for i ← 0 to n − 1",\n "body":[…]}'), '옛 파일', 1) + arrow +
+  fig(countScene('While'), '열면 <b>While</b>. 그림은 같음', 1) + arrow +
+  fig(json('{"kind":<span class="ok">"while"</span>,\n "text":"for i ← 0 to n − 1",\n "body":[…]}'), '저장하면 <code>"while"</code>', 1) +
+  fig(menu('감싸기 ▾ · 드래그 감싸기', wrapItems(true)), '메뉴 · 키에서 For가 빠짐', 1);
+
+document.getElementById('opt2').innerHTML =
+  fig(json('{"kind":<span class="hl">"for"</span>,\n "text":"for i ← 0 to n − 1",\n "body":[…]}'), '옛 파일 · 붙여넣기 · LLM', 2) + arrow +
+  fig(countScene('For'), '열면 그대로 <b>For</b>', 2) +
+  fig(menu('감싸기 ▾ · 드래그 감싸기', wrapItems(true)), '메뉴 · 키에서만 빠짐.<br><span class="bad">For는 만들 수 없지만 남음</span>', 2);
+
+document.getElementById('q2a').innerHTML =
+  fig(json('새 앱이 씀:\n{"version":<span class="ok">1</span>, … "kind":"while" …}'), '새 앱의 파일', 1) + arrow +
+  fig(json('옛 앱(이미 배포된 판):\n<span class="ok">열림</span>'), '그대로 열림', 1);
+document.getElementById('q2b').innerHTML =
+  fig(json('새 앱이 씀:\n{"version":<span class="hl">2</span>, … "kind":"while" …}'), '새 앱의 파일', 2) + arrow +
+  fig(json('옛 앱(이미 배포된 판):\n<span class="hl">"앱을 업데이트하세요"</span>'), '내용은 같아도 막힘', 2);
+})();
+</script>
+
+<footer data-license-note style="max-width:1240px;margin:32px auto 0;padding:14px 20px 40px;font-size:13px;line-height:1.6;opacity:.8;border-top:1px solid currentColor">이 페이지는 <a href="https://github.com/reddiana/AriadneNSD" style="color:inherit">AriadneNSD</a>의 시안입니다. 글과 그림은 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" style="color:inherit">CC BY 4.0</a>으로 공개합니다. 출처를 "AriadneNSD (https://github.com/reddiana/AriadneNSD)"로 밝히면 옮기거나 고쳐 쓸 수 있습니다. <span lang="en">A design study from the AriadneNSD project. Text and figures are licensed under CC BY 4.0.</span></footer>
