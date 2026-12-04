@@ -210,11 +210,12 @@ describe('the table of places (C2)', () => {
       place: { to: 'b3', side: 'after', inside: null, besideEmpty: false },
     });
     expect(spotOf(tree, null, 'after', null)).toEqual({ kind: 'nowhere', reason: 'nothing' });
-    // Below a header: the very start, outside the region there; an empty first block goes.
+    // Below a header: the very start, outside the region there; an empty first block stays when
+    // there are other blocks (UX DE3: as at the end), and goes only when it is alone.
     expect(at({ kind: 'head', diagram: 'd1' })).toEqual({
       kind: 'place',
       isBeside: false,
-      place: { to: 'b1', side: 'after', inside: null, besideEmpty: false },
+      place: { to: 'b1', side: 'before', inside: null, besideEmpty: true },
     });
     expect(at({ kind: 'head', diagram: 'd1' }, 'before')).toEqual({
       kind: 'nowhere',
@@ -224,7 +225,11 @@ describe('the table of places (C2)', () => {
     expect(at(selectRange(index, 'b1', 'b2'), 'before')).toMatchObject({
       place: { to: 'b1', side: 'before', inside: 'f1', besideEmpty: true },
     });
-    expect(at({ kind: 'branchLabel', branch: 'r1' })).toEqual({ kind: 'newBranch', branch: 'r1' });
+    expect(at({ kind: 'branchLabel', branch: 'r1' })).toEqual({
+      kind: 'newBranch',
+      branch: 'r1',
+      side: 'after',
+    });
     expect(at({ kind: 'missingDefault', block: 'k' })).toEqual({
       kind: 'defaultCell',
       block: 'k',

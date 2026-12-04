@@ -338,6 +338,26 @@ function dropOutline(box: Box, color: string, halo: string): string {
   return insetRect(box, 0, 8, halo) + insetRect(box, 2, 4, color);
 }
 
+/**
+ * A drop place between branches (M101 Q1): the drop line upright, from the top of the branch's
+ * label to the bottom of its column, with the arrowheads sticking out 7px at both ends and
+ * pointing in.
+ */
+function dropBar(
+  mark: { readonly x: number; readonly y: number; readonly height: number },
+  color: string,
+  halo: string,
+): string {
+  const { x } = mark;
+  const y1 = mark.y - dropArrowOut;
+  const y2 = mark.y + mark.height + dropArrowOut;
+  return [
+    `<line x1="${n(x)}" y1="${n(y1)}" x2="${n(x)}" y2="${n(y2)}" stroke="${halo}" stroke-width="8"/>`,
+    `<line x1="${n(x)}" y1="${n(y1 + 6)}" x2="${n(x)}" y2="${n(y2 - 6)}" stroke="${color}" stroke-width="4"/>`,
+    `<path d="M${n(x - 6)},${n(y1)} l6,8 l6,-8 z M${n(x - 6)},${n(y2)} l6,-8 l6,8 z" fill="${color}" stroke="${halo}" stroke-width="1.5" stroke-linejoin="round"/>`,
+  ].join('');
+}
+
 /** The overlay's SVG content (the inside of the overlay `<svg>`). */
 export function overlayContent(input: OverlayInput): string {
   const parts: string[] = [];
@@ -389,6 +409,9 @@ export function overlayContent(input: OverlayInput): string {
         break;
       case 'outline':
         parts.push(dropOutline(drop.mark.box, color, halo));
+        break;
+      case 'bar':
+        parts.push(dropBar(drop.mark, color, halo));
         break;
     }
   }
