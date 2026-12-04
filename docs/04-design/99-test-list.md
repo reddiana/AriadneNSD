@@ -18,14 +18,14 @@ status: 생성됨
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 440 | - | 493 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 248 | - | 284 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 288 | - | 324 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 47 | 83 | - | 153 |
 | [[#5. 파일\|파일]] | 18 | 169 | 244 | - | 431 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 174 | - | 176 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 87 | 290 | 1263 | 5 | 1645 |
+| 합계 | 87 | 290 | 1303 | 5 | 1685 |
 
 ## 읽는 법
 
@@ -899,7 +899,7 @@ id. Vitest · 테스트 5개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 22개, 테스트 284개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 26개, 테스트 324개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1103,7 +1103,7 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/dom/overlay.test.ts`
 
-선택 테두리 렌더링(overlayContent) · overlayContent: 펼침 삼각형의 위치(UX FD11) · overlayContent: 편집 레이어가 렌더링하는 것 · selectionBox · fieldBox: 인라인 편집기가 열리는 위치 · 모든 테마에서의 편집 색(시각 디자인 3.4, UX TM4). Vitest · 테스트 25개. 파일 전체가 확인하는 것: [[ux-decisions|UX FD11]], [[ux-decisions|UX TM4]].
+선택 테두리 렌더링(overlayContent) · overlayContent: 펼침 삼각형의 위치(UX FD11) · overlayContent: 편집 레이어가 렌더링하는 것 · selectionBox · fieldBox: 인라인 편집기가 열리는 위치 · 모든 테마에서의 편집 색(시각 디자인 3.4, UX TM4). Vitest · 테스트 26개. 파일 전체가 확인하는 것: [[ux-decisions|UX FD11]], [[ux-decisions|UX TM4]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1116,6 +1116,7 @@ id. Vitest · 테스트 5개.
 | T-0650 | 선택한 블록에는, 그리고 드롭 위치가 보이는 동안에는 호버를 렌더링하지 않는다 | - |
 | T-0651 | 드래그하는 블록은 제자리에서 종이 색으로 흐려진다 | - |
 | T-0652 | 블록 사이의 드롭 위치는 흰 halo 위의 4px 선이고, 화살촉이 양 끝에서 7px 나온다 | - |
+| T-2524 | 분기 사이의 드롭은 같은 선을 세워 그리고, 화살촉은 양 끝에서 7px씩 더 나간다 | - |
 | T-0653 | 블록 위의 드롭 위치는 흰 8px halo 위의 4px 테두리이고, 둘 다 블록 안쪽 4px에 중심을 둔다 | - |
 | T-1580 | 드래그하는 동안에는 드롭 위치가 있든 없든 선택 테두리가 없다 | - |
 | T-1581 | 어두운 종이 위의 드롭 위치는 주황 #f08a4b이고 halo는 종이 색이다 | - |
@@ -1154,33 +1155,58 @@ id. Vitest · 테스트 5개.
 
 ^t-packages-editor-src-dom-system-clipboard-test-ts
 
-### [단위] `packages/editor/src/input/drop-control-ends.test.ts`
+### [단위] `packages/editor/src/input/drop-branch-edges.test.ts`
 
-Dropping where the ends of several sequences meet at one bottom line (interaction rules 7, UX DE2, M98). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[ux-decisions|UX DE2]], [[defects#BUG-23|BUG-23]].
+분기 라벨의 왼쪽 · 오른쪽 가장자리는 "그 옆에 새 분기"를 뜻한다(조작 규칙 7, M101 Q1). Vitest · 테스트 14개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2473 | under the last block of a branch, the lowest band is after the If, the next after the block | [[defects#BUG-23\|BUG-23]] |
-| T-2474 | under an empty block the lowest band is after the If; the rest still replaces the empty block | [[defects#BUG-23\|BUG-23]] |
-| T-2484 | on an empty block where two ends meet only the bottom band is after the innermost one; its middle replaces it | [[defects#BUG-25\|BUG-25]] |
-| T-2475 | where three ends meet, each band from the bottom up is one end further in | [[defects#BUG-23\|BUG-23]] |
-| T-2476 | a top-level block is left out: under a While ending a top-level If the lowest band is after the While | [[defects#BUG-23\|BUG-23]] |
-| T-2477 | a block with no control block ending at its bottom keeps its one bottom band | [[defects#BUG-23\|BUG-23]] |
-| T-2478 | a dragged block dropped after the If ending a loop body moves there in one step | [[defects#BUG-23\|BUG-23]] |
+| T-2510 | 가장자리는 라벨의 4분의 1이고, 최소 8px 최대 16px다 | - |
+| T-2511 | 가운데는 그대로다. 오른쪽에 새 분기를 만들거나 제어 블록이 감싼다 | - |
+| T-2512 | 모든 아이콘에서 왼쪽 가장자리는 분기 앞, 오른쪽 가장자리는 분기 뒤다 | - |
+| T-2513 | 가장자리에 아이콘을 드롭하는 것은 라벨 앞 또는 뒤의 키 조작과 같다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
+| T-2514 | 제어 블록은 새 분기에 들어가고 아무것도 감싸지 않는다 | - |
+| T-2515 | 끈 블록은 그 쪽의 새 분기로 옮겨 가고, 실행 취소는 한 단계다 | - |
+| T-2516 | 가장자리로 끈 범위는 통째로 들어간다 | - |
+| T-2517 | default의 오른쪽 가장자리는 새 분기를 그 왼쪽에 두고, 그렇다고 알린다 | - |
+| T-2518 | If에서는 어느 쪽 가장자리든 Case로 바꾸고, 그렇다고 알린다 | - |
+| T-2519 | 병렬 블록은 분기의 양쪽 어느 쪽에나 새 분기를 얻는다 | - |
+| T-2520 | 블록은 자기 분기나 자기가 품은 블록의 분기 옆에 드롭할 수 없다 | - |
+| T-2521 | 빈 default 칸은 하나의 자리이고 가장자리가 없다 | - |
+| T-2522 | 선은 새 분기를 만드는 가장자리에서 라벨과 열 위로 세워 그린다 | - |
+| T-2523 | 블록의 위 띠는 x와 상관없이 여전히 블록 앞을 뜻한다 | - |
+
+^t-packages-editor-src-input-drop-branch-edges-test-ts
+
+### [단위] `packages/editor/src/input/drop-control-ends.test.ts`
+
+여러 시퀀스의 끝이 한 아랫선에서 만나는 곳에 드롭(조작 규칙 7, UX DE2, M98). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[ux-decisions|UX DE2]], [[defects#BUG-23|BUG-23]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2473 | 분기의 마지막 블록 아래에서 가장 낮은 띠는 If 뒤이고, 그다음 띠는 블록 뒤다 | [[defects#BUG-23\|BUG-23]] |
+| T-2474 | 빈 블록 아래에서 가장 낮은 띠는 If 뒤이고, 나머지는 여전히 빈 블록을 대신한다 | [[defects#BUG-23\|BUG-23]] |
+| T-2484 | 두 끝이 만나는 빈 블록에서는 아래 띠만 가장 안쪽 블록 뒤이고, 가운데는 그 빈 블록을 대신한다 | [[defects#BUG-25\|BUG-25]] |
+| T-2475 | 세 끝이 만나는 곳에서는 아래부터 띠마다 끝이 하나씩 더 안쪽이다 | [[defects#BUG-23\|BUG-23]] |
+| T-2476 | 최상위 블록은 뺀다. 최상위 If로 끝나는 While 아래에서 가장 낮은 띠는 While 뒤다 | [[defects#BUG-23\|BUG-23]] |
+| T-2477 | 아래 끝에 끝나는 제어 블록이 없는 블록은 아래 띠 하나를 그대로 둔다 | [[defects#BUG-23\|BUG-23]] |
+| T-2478 | 반복 본문의 끝을 이루는 If 뒤에 드롭한 블록은 한 번에 그 자리로 옮겨진다 | [[defects#BUG-23\|BUG-23]] |
 
 ^t-packages-editor-src-input-drop-control-ends-test-ts
 
 ### [단위] `packages/editor/src/input/drop-empty-end.test.ts`
 
-The end of a diagram body when its last block is an empty one, and how high the band under a diagram is (BUG-24, M99). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[defects#BUG-24|BUG-24]].
+마지막 블록이 빈 블록일 때 다이어그램 본문의 끝, 그리고 다이어그램 아래 띠의 높이(BUG-24, M99). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[defects#BUG-24|BUG-24]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2479 | under a diagram ending in an empty block the drop goes after it with a line, and the empty block stays | - |
-| T-2480 | on the empty block itself, and under a body that is only an empty block, the drop still takes its place | - |
-| T-2481 | with nothing selected, a new control block and pasted blocks go after an empty last block (UX PS1) | - |
-| T-2482 | under the lowest diagram of a column the band is the whole paper margin | - |
-| T-2483 | between two diagrams the band is the upper half of the gap, and the lower half takes nothing | - |
+| T-2479 | 빈 블록으로 끝나는 다이어그램 아래에서 드롭은 선과 함께 그 뒤에 놓이고, 빈 블록은 남는다 | - |
+| T-2480 | 빈 블록 자체와 빈 블록뿐인 본문 아래에서도 드롭은 여전히 그 자리를 대신한다 | - |
+| T-2481 | 선택이 없을 때 새 제어 블록과 붙여넣은 블록은 빈 마지막 블록 뒤에 들어간다(UX PS1) | - |
+| T-2490 | 헤더 아래에서는 빈 첫 블록이 남고 드롭은 그 앞에 놓인다. 단 그것뿐이면 예외다 | - |
+| T-2491 | 키와 툴바가 같다. 헤더를 선택하고 삽입하거나 붙여넣으면 빈 첫 블록 앞에 들어간다 | - |
+| T-2482 | 열의 가장 아래 다이어그램 밑에서 띠는 종이 여백 전체다 | - |
+| T-2483 | 두 다이어그램 사이에서 띠는 틈의 위쪽 절반이고, 아래쪽 절반은 아무것도 받지 않는다 | - |
 
 ^t-packages-editor-src-input-drop-empty-end-test-ts
 
@@ -1203,6 +1229,56 @@ The end of a diagram body when its last block is an empty one, and how high the 
 | T-1602 | 드래그한 호출 블록은 자기 띠나 아래에 드롭하지 않는다 | - |
 
 ^t-packages-editor-src-input-drop-ends-test-ts
+
+### [단위] `packages/editor/src/input/drop-fold-leave.test.ts`
+
+접기 영역의 가장자리 블록을 밖으로 끌기(조작 규칙 7, M101 C2). Vitest · 테스트 6개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2497 | 이름 띠에 드롭한 첫 블록과 아래 띠에 드롭한 마지막 블록은 영역을 나가고 순서를 지킨다 | - |
+| T-2498 | 가장자리의 범위도 함께 나가고, 실행 취소 한 단계 뒤에는 끌던 것이 선택된다 | - |
+| T-2499 | 둘러싼 영역의 가장자리에서 밖으로 끈 영역은 통째로 나간다 | - |
+| T-2500 | 영역이 함께 끝나는 곳에서는 가장 안쪽 영역을 먼저 나가고, 바깥 영역은 자기 아래 띠로 나간다 | - |
+| T-2501 | 아무것도 바꾸지 않는 것은 계속 거부한다. 영역 전체나 그 블록 전부를 그 옆으로 끄는 경우다 | - |
+| T-2502 | 가장자리를 넘어 영역 안으로 걸친 블록도 같은 순서로 함께 나간다 | - |
+
+^t-packages-editor-src-input-drop-fold-leave-test-ts
+
+### [단위] `packages/editor/src/input/drop-fold-stack.test.ts`
+
+열린 접기 영역이 제어 블록의 아래에서 끝나는 곳에 드롭(조작 규칙 7, UX DE2, M101 C1). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[ux-decisions|UX DE2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2492 | 마지막 블록 아래에서 아래부터 차례로 영역 뒤, 영역의 안쪽 끝, 블록 뒤다 | - |
+| T-2493 | 마지막 블록과 영역의 마지막 블록 사이의 제어 블록은 각각 띠를 하나씩 받고, 안쪽부터다 | - |
+| T-2494 | 영역과 함께 끝나는 제어 블록이 아닌 것은 가장자리를 전과 같이 유지한다 | - |
+| T-2495 | 이름 띠를 끄면 영역이 없다. 블록 자신의 끝만 남는다 | - |
+| T-2496 | 같은 블록에서 끝나는 영역들은 가장 안쪽 영역의 가장자리가 겹에 들어간다 | - |
+
+^t-packages-editor-src-input-drop-fold-stack-test-ts
+
+### [단위] `packages/editor/src/input/drop-folded-rows.test.ts`
+
+접힌 줄에 드롭(조작 규칙 7, M101 Q2). Vitest · 테스트 12개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2525 | 위쪽 절반은 접힌 블록의 시작, 아래쪽 절반은 끝이다 | - |
+| T-2526 | 줄의 위 또는 아래 가장자리에 선으로 그리고, 감싸지 않는다 | - |
+| T-2527 | 새 블록이 들어가고 본문이 펴지며, 선택되고 입력 칸이 열린다. 실행 취소는 한 단계다 | - |
+| T-2528 | 모든 아이콘에서 그 줄을 선택하고 키로 삽입하는 것과 같다 | - |
+| T-2529 | 접힌 줄에서 키로 삽입하면 펴지고, 실행 취소 한 단계로 되돌아간다 | - |
+| T-2530 | 접힌 줄에서 키로 붙여넣어도 펴진다 | - |
+| T-2531 | 끈 블록은 그 끝에 옮겨 넣고 본문을 편다 | - |
+| T-2532 | 접힌 분기도 같은 방식으로 펴고, 다른 분기는 그대로 둔다 | - |
+| T-2533 | 접힌 줄은 자기 자신에게도, 끌고 있는 것 안으로도 드롭되지 않는다 | - |
+| T-2534 | 펼친 호출 블록의 접힌 줄은 여전히 드롭을 받지 않는다(C5) | - |
+| T-2535 | 빈 블록 하나뿐인 본문은 키 조작과 같다. 처리 블록이면 그 옆에 놓이고, 다른 블록이면 그 자리를 대신한다 | - |
+| T-2536 | 접힌 영역의 칸은 여전히 영역 옆이고, 아무것도 펴지 않는다 | - |
+
+^t-packages-editor-src-input-drop-folded-rows-test-ts
 
 ### [단위] `packages/editor/src/input/drop-folds.test.ts`
 
