@@ -58,14 +58,8 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.8.0 adds new ways to make Methods and calls, and merges the For block into While.\n' +
-    '- Drag blocks to the empty space beside the diagram to move them into a new Method, with a call left in their place; a toolbar block icon dropped there makes a new Method with that block\n' +
-    '- A call block icon in the toolbar: click inserts a call below, Shift+click above; drag it to a place to pick the Method to call\n' +
-    '- Esc selects the block holding the selection, one level out per press, then the whole body\n' +
-    '- The For block is merged into While (file format version 2). Files, links and copies from older versions still open, each For becoming a While with its text kept\n' +
-    '- More precise dropping: the left and right edges of a branch label add a new branch, a drop on a folded row puts the blocks in and unfolds it, and blocks at the edge of a fold region can be dragged out\n' +
-    '- Fixed dropping right after an If or Case that ends a body or branch, at the end of a diagram that ends with an empty block, and on an empty block below control blocks\n' +
-    '- New user guide videos, a mouse and a keyboard version',
+    '0.8.1 fixes particles in Korean notices.\n' +
+    '- With Korean as the screen language, the particle after a name in a notice now matches the name\'s last sound ("재귀를", not "재귀을(를)"); names ending in a digit or Latin letter follow their Korean reading',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',

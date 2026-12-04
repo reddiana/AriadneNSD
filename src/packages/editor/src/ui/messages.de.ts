@@ -60,14 +60,8 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.8.0 bringt neue Wege, Methoden und Aufrufe anzulegen, und führt den For-Block mit While zusammen.\n' +
-    '- Blöcke auf die freie Fläche neben dem Diagramm ziehen verschiebt sie in eine neue Methode; an ihrer Stelle bleibt ein Aufruf. Ein dort abgelegtes Block-Symbol der Werkzeugleiste ergibt eine neue Methode mit diesem Block\n' +
-    '- Ein Aufruf-Symbol in der Werkzeugleiste: Klick fügt einen Aufruf darunter ein, Umschalt+Klick darüber; beim Ziehen wählen Sie an der Ablagestelle die aufzurufende Methode\n' +
-    '- Esc wählt den umgebenden Block, mit jedem Drücken eine Ebene weiter außen, danach den ganzen Rumpf\n' +
-    '- Der For-Block ist in While aufgegangen (Dateiformat Version 2). Dateien, Links und Kopien älterer Versionen öffnen weiterhin; jedes For wird zu einem While mit unverändertem Text\n' +
-    '- Genaueres Ablegen: Der linke und rechte Rand einer Zweigbeschriftung fügt einen neuen Zweig hinzu, Ablegen auf einer eingeklappten Zeile fügt die Blöcke ein und klappt sie auf, und Blöcke am Rand eines Faltbereichs lassen sich herausziehen\n' +
-    '- Behoben: Ablegen direkt nach einer Verzweigung oder Fallauswahl am Ende eines Rumpfs oder Zweigs, am Ende eines Diagramms, das mit einem leeren Block endet, und auf einem leeren Block unter Kontrollblöcken\n' +
-    '- Neue Videos im Benutzerhandbuch, je eine Fassung für Maus und Tastatur',
+    '0.8.1 korrigiert die Partikeln in koreanischen Hinweisen.\n' +
+    '- Mit Koreanisch als Bildschirmsprache passt die Partikel nach einem Namen in einem Hinweis jetzt zum letzten Laut des Namens („재귀를“ statt „재귀을(를)“); Namen, die auf eine Ziffer oder einen lateinischen Buchstaben enden, folgen der koreanischen Aussprache',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',
