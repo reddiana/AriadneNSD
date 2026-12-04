@@ -165,6 +165,8 @@ export class InlineEditor {
             session.cancelEditing();
           } else {
             this.commit(true);
+            // The next Esc only tells, so Esc twice does not leave the block (UX M102).
+            session.noteEditEndedByEsc();
           }
         } else if (event.key === 'Tab') {
           event.preventDefault();

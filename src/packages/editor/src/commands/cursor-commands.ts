@@ -222,6 +222,18 @@ export function cursorCommands(ctx: CommandContext) {
         session.notify('notice.visual');
       },
     }),
+    spec('select.parent', {
+      edits: false,
+      when: (state) => (state.selection === null ? 'reason.nothingSelected' : true),
+      run: () => {
+        const parent = session.parentSelection();
+        if (parent === null) {
+          session.notify('notice.noParent');
+        } else {
+          session.select(parent);
+        }
+      },
+    }),
     spec('select.clear', {
       edits: false,
       when: (state) => (state.selection === null ? 'reason.nothingSelected' : true),

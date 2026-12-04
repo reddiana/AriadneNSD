@@ -54,6 +54,7 @@ import {
 import type { Selection } from '../state/selection';
 import { peekBlocks, selectedBlocks, validSelection } from '../state/selection';
 import type { After, Opening } from './after';
+import { parentSelection } from '../navigation/shown-selection';
 import { touchedSelection } from './after';
 import { callName, callParts } from './call-names';
 import { blockField, createdField, fieldText } from './fields';
@@ -728,6 +729,18 @@ export class EditorSession {
   /** Drops a waiting first key. */
   clearPending(): void {
     this.keys.clearPending();
+  }
+
+  /** The selection one level out (`Esc`, UX M102), or `null` when nothing holds it. */
+  parentSelection(): Selection | null {
+    return parentSelection(this.shown(), this.index(), this.current.selection);
+  }
+
+  /** The inline editor closed on Esc: the next Esc only tells (UX M102). */
+  noteEditEndedByEsc(): void {
+    if (this.current.editing === null) {
+      this.keys.noteEditEndedByEsc();
+    }
   }
 
   /** Stops the timers. */

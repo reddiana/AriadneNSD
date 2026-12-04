@@ -8,6 +8,7 @@ import type { ShownIndex } from '../model/shown-index';
 import { screenIdIn } from '../model/shown-index';
 import type { Selection } from '../state/selection';
 import { foldPath, selectBlock, selectFold, selectRange } from '../state/selection';
+import { navigate } from './navigate';
 
 /** The shown id drawn for a model or screen id: itself, or what it is folded into. */
 export function visibleId(shown: ShownIndex, id: Id): Id | null {
@@ -156,4 +157,22 @@ export function selectionOfScreenId(shown: ShownIndex, real: DocIndex, id: Id): 
       return block === undefined ? null : peekOf(meaning.path, block);
     }
   }
+}
+
+/**
+ * The selection one level out (`Esc`, UX M102), walked on the shown tree like the move keys:
+ * `null` when nothing holds the selection (a block at the top level, a header) or nothing is
+ * selected.
+ */
+export function parentSelection(
+  shown: ShownIndex,
+  real: DocIndex,
+  selection: Selection | null,
+): Selection | null {
+  const from = toShown(shown, real, selection);
+  if (from === null) {
+    return null;
+  }
+  const result = navigate(shown.index, from, null, { kind: 'parent' });
+  return result.kind === 'select' ? fromShown(shown, real, result.selection) : null;
 }

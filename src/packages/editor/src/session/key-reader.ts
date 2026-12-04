@@ -1,5 +1,5 @@
 // The key reader of the diagram area (03-editor 4): key sequences, the key hint, the range
-// selection keys and Esc.
+// selection keys and Esc (one level out, UX M102).
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import type { KeyBinding } from '../input/keys';
@@ -22,6 +22,8 @@ export type KeyReaderHost = {
   /** Read at the time of the key: the editor sets it after the registry is made. */
   readonly runCommand: (id: string, args?: unknown) => void;
   select(selection: Selection | null): void;
+  /** The selection one level out, or `null` at the top (UX M102). */
+  parentSelection(): Selection | null;
   setMode(mode: 'normal' | 'visual'): void;
   notify(value: EditorMessage): void;
   clearNotice(): void;
@@ -37,6 +39,7 @@ export type KeyReaderOptions = {
 /** The key part of the session. The session owns the state; this writes it back. */
 export class KeyReader {
   private isEscArmed = false;
+  private isAfterEditEsc = false;
   private hintTimer: unknown = null;
   private isHintShownValue = false;
 
@@ -73,6 +76,7 @@ export class KeyReader {
       return true;
     }
     this.isEscArmed = false;
+    this.isAfterEditEsc = false;
     if (this.current.mode === 'visual') {
       const used = this.visualKey(stroke);
       if (used !== null) {
@@ -162,15 +166,34 @@ export class KeyReader {
     if (this.current.selection === null) {
       return;
     }
-    // Esc twice in a row clears the selection; once only tells how (interaction rules 2).
+    // Esc selects the block holding the selection, one level out per press (UX M102). Where
+    // nothing holds it, Esc twice in a row clears the selection; once only tells how
+    // (interaction rules 2). The Esc right after an Esc that ended text editing only tells, so
+    // a Vim hand pressing Esc twice does not move the selection.
     if (this.isEscArmed) {
       this.isEscArmed = false;
       this.session.select(null);
       this.session.notify('notice.selectionCleared');
-    } else {
+      return;
+    }
+    const parent = this.session.parentSelection();
+    if (parent === null) {
+      this.isAfterEditEsc = false;
       this.isEscArmed = true;
       this.session.notify('notice.escAgain');
+    } else if (this.isAfterEditEsc) {
+      this.isAfterEditEsc = false;
+      this.session.notify('notice.escParentAgain');
+    } else {
+      this.session.clearNotice();
+      this.session.select(parent);
     }
+  }
+
+  /** Text editing ended with Esc: the next Esc does not move the selection (UX M102). */
+  noteEditEndedByEsc(): void {
+    this.isEscArmed = false;
+    this.isAfterEditEsc = true;
   }
 
   private setPending(first: string): void {
