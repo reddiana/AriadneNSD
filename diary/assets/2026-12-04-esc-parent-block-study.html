@@ -1,0 +1,182 @@
+<meta charset="utf-8">
+<title>M102 상위 블록으로 가는 키</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* M100과 같은 틀. 블록 색은 시각 디자인 명세의 밝은 기본 테마 값 */
+:root {
+  --bg: #eef1f6; --panel: #ffffff; --fg: #1c2230; --muted: #5a6476; --line: #d4dbe6;
+  --accent: #2c55c9; --pick: #1d7a46; --pick-soft: #e3f3e8; --warn: #a8501a; --box: #f5f7fb;
+  --font: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans KR', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --box: #222833; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --box: #222833; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.65; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); margin: 0; }
+main { max-width: 1500px; margin-inline: auto; display: grid; gap: 44px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.lede, .q { color: var(--muted); max-width: 90ch; }
+.lede b, .q b { color: var(--fg); font-weight: 600; }
+section { display: grid; gap: 14px; min-width: 0; }
+.part { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
+.cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card.pick { border-color: var(--pick); box-shadow: inset 0 0 0 1px var(--pick); }
+.card header { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.tag { font-family: var(--mono); font-size: 13px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 6px; padding: 1px 9px; }
+.badge { font-size: 11.5px; font-weight: 600; color: var(--pick); background: var(--pick-soft); border-radius: 999px; padding: 1px 9px; }
+.card ul { margin: 0; padding-left: 1.2em; font-size: 13.5px; color: var(--muted); display: grid; gap: 3px; }
+.card li b { color: var(--fg); font-weight: 600; }
+.bad { color: var(--warn); font-weight: 600; }
+.good { color: var(--pick); font-weight: 600; }
+.strip { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.frame { margin: 0; display: grid; gap: 4px; justify-items: center; }
+.frame figcaption { font-size: 12.5px; color: var(--muted); line-height: 1.4; text-align: center; max-width: 190px; }
+.frame figcaption b { color: var(--fg); font-weight: 600; }
+.fig { background: #ffffff; border: 1px solid var(--line); border-radius: 6px; padding: 8px; position: relative; }
+.fig svg { display: block; }
+.num { position: absolute; top: -12px; left: -12px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font: 600 15px/28px var(--mono); text-align: center; }
+.press { display: grid; justify-items: center; gap: 2px; padding: 0 2px; color: var(--accent); font-size: 12px; }
+.press kbd { background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: var(--fg); white-space: nowrap; }
+.press .arrow { font-size: 18px; line-height: 1; }
+.notice { font-size: 11.5px; color: var(--warn); }
+table { border-collapse: collapse; font-size: 13.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 12px; text-align: left; vertical-align: top; }
+th { background: var(--box); font-weight: 600; }
+.tablewrap { overflow-x: auto; max-width: 100%; }
+.sum { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; display: grid; gap: 8px; max-width: 96ch; }
+.sum ol, .sum ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; font-size: 14px; }
+code, kbd { font-family: var(--mono); font-size: 12.5px; }
+</style>
+
+<main>
+  <div>
+    <h1>M102 · 상위 블록(반복 · If 같은 컨테이너)으로 가는 키</h1>
+    <p class="lede">요청: "선택된 블록의 루프나 if같은 컨테이너 블록같은 상위 블록으로 가는 단축키를 만들고 싶습니다. <code>ESC</code> 한번이 좋을까요 연속 두번이 좋을까요?"</p>
+    <p class="lede"><b>지금의 키:</b> <kbd>Esc</kbd> 한 번은 상태 표시줄에 "한 번 더 누르면 선택이 풀립니다" 알림만, <b>연속 두 번은 선택 해제</b>입니다(T-0048). 상위로 가는 키는 자리마다 다릅니다: 반복 블록의 본문에서 <kbd>←</kbd>는 그 반복 블록, 분기의 <b>첫</b> 블록에서 <kbd>Ctrl</kbd>+<kbd>↑</kbd>는 그 If · Case, 분기 첫 블록에서 <kbd>↑</kbd> 두 번(라벨 → If). <b>분기 한가운데의 블록에서 바로 상위로 가는 키는 없습니다.</b></p>
+    <p class="lede">그림은 같은 장면에서 <b>If의 참 분기 둘째 블록 <code>C</code></b>를 선택하고 맨 바깥까지 올라가 선택을 푸는 길입니다. 파란 테두리가 선택, 번호 딱지는 순서입니다. ★ 표시가 Claude의 추천입니다.</p>
+  </div>
+
+  <section>
+    <span class="part">Q1</span>
+    <h2>Q1. 상위 블록으로 가는 키</h2>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3><kbd>Esc</kbd> 한 번 = 한 단계 위로, 맨 바깥에서는 지금처럼 두 번에 해제</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="strip" data-opt="one"></div>
+        <ul><li><b>한 단계에 키 하나.</b> <kbd>Esc</kbd>를 이어 누르면 바깥으로 계속 올라가고, 맨 바깥 블록에서는 지금과 같이 알림 → 해제입니다. 맨 바깥 블록에서 <kbd>Esc</kbd> <kbd>Esc</kbd>의 뜻은 바뀌지 않습니다.</li>
+          <li><b>내려가는 키와 짝:</b> 제어 블록에서 <kbd>→</kbd>는 이미 첫 안쪽 블록으로 들어갑니다. <kbd>Esc</kbd>로 나오고 <kbd>→</kbd>로 들어갑니다.</li>
+          <li><b>관례:</b> Figma가 같습니다(<kbd>Esc</kbd> = 부모 선택, <kbd>Enter</kbd> = 자식 선택). 트리 · 그룹을 다루는 디자인 도구의 익숙한 키입니다.</li>
+          <li><span class="bad">Vim 손버릇: 습관으로 누르는 <kbd>Esc</kbd>에 선택이 위로 옮겨 갑니다(문서는 바뀌지 않음).</span> 그래서 <b>텍스트 편집을 <kbd>Esc</kbd>로 마친 바로 다음의 <kbd>Esc</kbd>는 움직이지 않고 알림만</b> 띄웁니다(편집 뒤 <kbd>Esc</kbd>를 두 번 치는 손을 막음).</li></ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3><kbd>Esc</kbd> 연속 두 번 = 한 단계 위로, 맨 바깥에서는 해제</h3></header>
+        <div class="strip" data-opt="two"></div>
+        <ul><li>지금의 "<kbd>Esc</kbd> 한 번은 알림만"을 그대로 두고, 두 번의 뜻을 "해제"에서 "한 단계 위, 더 위가 없으면 해제"로 넓힙니다.</li>
+          <li><span class="good">습관으로 누른 <kbd>Esc</kbd> 한 번에는 아무 일도 일어나지 않습니다.</span></li>
+          <li><span class="bad">한 단계에 키 둘. 맨 바깥까지 세 단계면 여섯 번입니다.</span> 지금 분기 안의 블록에서 <kbd>Esc</kbd> <kbd>Esc</kbd>로 선택을 풀던 손은 이제 상위 블록에 멈춥니다(해제는 이어 누르거나 빈 캔버스 클릭).</li></ul>
+      </article>
+      <article class="card"><header><span class="tag">3번</span><h3>다른 키 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>↑</kbd>, <kbd>Esc</kbd>는 그대로</h3></header>
+        <div class="strip" data-opt="other"></div>
+        <ul><li><kbd>Esc</kbd>는 지금 그대로(두 번에 해제), 상위로는 새 키. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd>(옆 다이어그램) 옆의 빈 자리입니다. Vim 키는 따로 정합니다.</li>
+          <li><b>관례:</b> VS Code의 "선택 영역 확장"(<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>→</kbd>), Helix의 <kbd>Alt</kbd>+<kbd>o</kbd>처럼 "감싼 것으로 넓히기"는 대개 조합 키입니다.</li>
+          <li><span class="bad">손이 셋. 자주 쓰는 이동인데 외울 키가 하나 늘고, 맨 위에서 선택을 풀려면 키를 바꿔 <kbd>Esc</kbd> <kbd>Esc</kbd>를 누릅니다.</span></li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>나란히 보기</h2>
+    <div class="tablewrap"><table>
+      <tr><th></th><th>1번 <kbd>Esc</kbd> ★</th><th>2번 <kbd>Esc</kbd> <kbd>Esc</kbd></th><th>3번 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>↑</kbd></th></tr>
+      <tr><td><code>C</code>에서 While까지</td><td>2번 누름</td><td>4번 누름</td><td>2번 누름(조합 키)</td></tr>
+      <tr><td><code>C</code>에서 선택 해제까지</td><td>4번</td><td>6번</td><td>4번(조합 키 둘 + <kbd>Esc</kbd> 둘)</td></tr>
+      <tr><td>습관으로 누른 <kbd>Esc</kbd> 한 번</td><td>위로 옮겨 감(편집 직후는 막음)</td><td>알림만</td><td>알림만</td></tr>
+      <tr><td>맨 바깥 블록의 <kbd>Esc</kbd> <kbd>Esc</kbd></td><td>지금 그대로(해제)</td><td>지금 그대로(해제)</td><td>지금 그대로(해제)</td></tr>
+      <tr><td>안쪽 블록의 <kbd>Esc</kbd> <kbd>Esc</kbd></td><td>두 단계 위로</td><td>한 단계 위로</td><td>지금 그대로(해제)</td></tr>
+      <tr><td>비슷한 관례</td><td>Figma</td><td>(없음, 이 편집기만의 두 번 누르기)</td><td>VS Code 선택 영역 확장, Helix</td></tr>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>"상위"는 어디인가 (세 안 모두 같음, Claude가 정한 세부)</h2>
+    <p class="q">지금 반복 블록 본문의 <kbd>←</kbd>가 멈추는 곳과 같게, <b>선택할 수 있는 가장 가까운 컨테이너</b>에 멈춥니다. 다르게 원하시는 곳이 있으면 답에 적어 주세요.</p>
+    <div class="tablewrap"><table>
+      <tr><th>선택한 것</th><th>올라가는 곳</th></tr>
+      <tr><td>분기 안의 블록(첫 블록이 아니어도)</td><td>그 If · Case · 병렬 처리 블록 전체</td></tr>
+      <tr><td>분기 라벨</td><td>그 If · Case</td></tr>
+      <tr><td>반복 블록 본문의 블록</td><td>그 반복 블록</td></tr>
+      <tr><td>이름 띠가 켜진 펴진 접기 영역 안의 블록</td><td>그 접기 영역(이름 띠). 이름 띠가 꺼져 있으면 건너뜀</td></tr>
+      <tr><td>펴 보인 호출 블록 안의 블록</td><td>그 호출 블록</td></tr>
+      <tr><td>여러 블록(같은 부모의 연속 범위)</td><td>그 부모</td></tr>
+      <tr><td>맨 바깥 블록, 헤더</td><td>더 위가 없음 → 지금의 해제 규칙</td></tr>
+    </table></div>
+    <p class="q">영역 선택 중(<kbd>v</kbd>)의 <kbd>Esc</kbd>는 영역 선택을 끝내고, 두 번 누르기를 기다리는 중의 <kbd>Esc</kbd>는 그만두기, 드래그 중의 <kbd>Esc</kbd>는 드래그 취소입니다. 모두 지금 그대로입니다.</p>
+  </section>
+
+  <section>
+    <h2>답하실 것</h2>
+    <div class="sum"><ol>
+      <li>Q1: 1번(추천) · 2번 · 3번 가운데 하나. 3번이면 다른 키를 적으셔도 됩니다.</li>
+      <li>"상위"의 표에서 바꿀 곳이 있으면 함께.</li>
+    </ol></div>
+  </section>
+</main>
+
+<script>
+// 장면: A / While(i < n){ If(x > 0){ B; C } else { D }; E } / F
+const W = 240, H = 182, L = 16; // 폭, 높이, 반복 블록 왼쪽 띠
+const rows = {
+  A: [0, 0, W, 24], Wh: [0, 24, W, 134], I: [L, 48, W - L, 86],
+  B: [L, 84, (W - L) / 2, 24], C: [L, 108, (W - L) / 2, 26],
+  D: [L + (W - L) / 2, 84, (W - L) / 2, 50], E: [L, 134, W - L, 24], F: [0, 158, W, 24],
+};
+function scene(sel) {
+  const s = [];
+  const rect = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="#3a3f4a" stroke-width="1"/>`;
+  const text = (x, y, t, anchor = 'start') => `<text x="${x}" y="${y}" font-family="IBM Plex Mono, Consolas, monospace" font-size="12" fill="#1c2230" text-anchor="${anchor}">${t}</text>`;
+  s.push(rect(0, 0, W, 24), text(8, 16, 'A'));
+  s.push(rect(0, 24, W, 134), text(8, 40, 'while i &lt; n'));
+  // If
+  const ix = L, iw = W - L, mid = ix + iw / 2;
+  s.push(rect(ix, 48, iw, 36));
+  s.push(`<path d="M${ix} 48 L${mid} 84 L${ix + iw} 48" fill="none" stroke="#3a3f4a"/>`);
+  s.push(text(mid, 62, 'x &gt; 0', 'middle'), text(ix + 5, 80, 'T'), text(ix + iw - 5, 80, 'F', 'end'));
+  s.push(rect(ix, 84, iw / 2, 24), text(ix + 8, 100, 'B'));
+  s.push(rect(ix, 108, iw / 2, 26), text(ix + 8, 125, 'C'));
+  s.push(rect(mid, 84, iw / 2, 50), text(mid + 8, 100, 'D'));
+  s.push(rect(ix, 134, iw, 24), text(ix + 8, 150, 'E'));
+  s.push(rect(0, 158, W, 24), text(8, 174, 'F'));
+  if (sel) {
+    const [x, y, w, h] = rows[sel];
+    s.push(`<rect x="${x + 1.5}" y="${y + 1.5}" width="${w - 3}" height="${h - 3}" fill="rgba(44,85,201,.10)" stroke="#2c55c9" stroke-width="3"/>`);
+  }
+  return `<svg width="${W + 2}" height="${H + 2}" viewBox="-1 -1 ${W + 2} ${H + 2}" role="img" aria-label="NS 차트 장면">${s.join('')}</svg>`;
+}
+const names = { C: '<b>C</b> (참 분기의 둘째)', I: '<b>If</b> 전체', Wh: '<b>While</b> 전체', null: '<b>선택 없음</b>' };
+const plans = {
+  one: [['C'], ['Esc', 'I'], ['Esc', 'Wh'], ['Esc', 'Wh', '알림: 한 번 더 누르면 선택이 풀립니다'], ['Esc', null]],
+  two: [['C'], ['Esc Esc', 'I'], ['Esc Esc', 'Wh'], ['Esc Esc', null]],
+  other: [['C'], ['Ctrl+Shift+↑', 'I'], ['Ctrl+Shift+↑', 'Wh'], ['Esc Esc', null]],
+};
+const kbd = k => k.split(' ').map(p => p.split('+').map(x => `<kbd>${x}</kbd>`).join('+')).join(' ');
+for (const el of document.querySelectorAll('[data-opt]')) {
+  const out = [];
+  plans[el.dataset.opt].forEach((step, i) => {
+    let sel, note = '';
+    if (i === 0) { sel = step[0]; }
+    else {
+      out.push(`<div class="press"><span>${kbd(step[0])}</span><span class="arrow">→</span></div>`);
+      sel = step[1]; note = step[2] || '';
+    }
+    out.push(`<figure class="frame"><div class="fig"><span class="num">${i + 1}</span>${scene(sel)}</div><figcaption>${i === 0 ? '시작: ' : ''}${names[sel]}${note ? `<br><span class="notice">${note}</span>` : ''}</figcaption></figure>`);
+  });
+  el.innerHTML = out.join('');
+}
+</script>
