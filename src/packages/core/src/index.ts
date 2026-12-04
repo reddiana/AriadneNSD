@@ -75,6 +75,7 @@ export type {
   LazyCatalog,
   Locale,
 } from './i18n/messages';
+export { fillPlaceholders } from './i18n/fill-placeholders';
 export {
   catalogEntriesOf,
   catalogProblems,

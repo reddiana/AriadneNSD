@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { blockKinds, wrapKinds } from '../block-kind-ui';
 import { isUiMessageKey, uiCatalogEntries } from '../ui/messages';
-import { catalogEntries, isMessageKey } from './messages';
+import { catalogEntries, formatMessage, isMessageKey } from './messages';
 
 describe('the editor catalogs (coding guide 8)', () => {
   it('T-0533 · QA-13 · R-NFR-04: the engine catalog has every key in every language, same placeholders', () => {
@@ -51,6 +51,33 @@ describe('the editor catalogs (coding guide 8)', () => {
       for (const prefix of ['notice.unwrapped', 'notice.foldedInside', 'notice.unfoldedInside']) {
         expect(engine.get(`${prefix}.${kind}`), `${prefix}.${kind}`).toContain(name);
       }
+    }
+  });
+});
+
+describe('Korean particles in the engine notices (BUG-26)', () => {
+  it('T-2638 · BUG-26: the recursive-open notice names the Method with the right particle: 재귀를, 합병정렬을', () => {
+    const text = (name: string): string =>
+      formatMessage('ko', { key: 'notice.openedAgain', params: { name, count: 3 } });
+    expect(text('재귀')).toBe(
+      '재귀를 3번째 폈습니다. 자기를 호출하는 Method는 끝없이 펼 수 있습니다.',
+    );
+    expect(text('합병정렬')).toContain('합병정렬을 3번째');
+    expect(text('mergeSort')).toContain('mergeSort를 3번째');
+  });
+
+  it('T-2639 · BUG-26: no Korean notice shows the literal 을(를) · 이(가) · 은(는) after it is filled', () => {
+    for (const key of [
+      'notice.foldedRegion',
+      'notice.unfoldedRegion',
+      'notice.foldRemoved',
+      'notice.methodInlined',
+    ] as const) {
+      const text = formatMessage('ko', {
+        key,
+        params: { name: '정렬', count: 2 },
+      });
+      expect(text, key).not.toMatch(/[을이은와]\([를가는과]\)/);
     }
   });
 });

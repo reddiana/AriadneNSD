@@ -1897,6 +1897,67 @@ function headName(head) {
 	const open = head.text.indexOf("(");
 	return (open < 0 ? head.text : head.text.slice(0, open)).trim();
 }
+// ../../packages/core/src/i18n/fill-placeholders.ts
+/** Latin letters read as a letter name in Korean: 엘 · 엠 · 엔 · 알 end in a final consonant (rieul: 엘 · 알). */
+var letterJong = {
+	l: "rieul",
+	r: "rieul",
+	m: "jong",
+	n: "jong"
+};
+/** Digits read in Korean: 0 영 · 1 일 · 3 삼 · 6 육 · 7 칠 · 8 팔 end in a final consonant (rieul: 1 · 8). */
+var digitJong = {
+	"0": "jong",
+	"1": "rieul",
+	"3": "jong",
+	"6": "jong",
+	"7": "jong",
+	"8": "rieul"
+};
+/**
+* The final consonant of the last readable character of a name: a Hangul syllable by its code
+* point, a digit by its Korean reading, a Latin letter by its Korean letter name (BUG-26). Marks
+* such as `_` `)` `"` are skipped; a name with nothing readable has none.
+*/
+function jongOf(value) {
+	for (let index = value.length - 1; index >= 0; index -= 1) {
+		const char = value.charAt(index);
+		const code = value.charCodeAt(index);
+		if (code >= 44032 && code <= 55203) {
+			const final = (code - 44032) % 28;
+			return final === 0 ? "none" : final === 8 ? "rieul" : "jong";
+		}
+		if (/[0-9]/.test(char)) return digitJong[char] ?? "none";
+		if (/[A-Za-z]/.test(char)) return letterJong[char.toLowerCase()] ?? "none";
+	}
+	return "none";
+}
+var particles = {
+	"을(를)": ["을", "를"],
+	"이(가)": ["이", "가"],
+	"은(는)": ["은", "는"],
+	"와(과)": ["과", "와"],
+	"으로(로)": ["으로", "로"]
+};
+/** A placeholder, the closing marks right after it, then an optional particle with both forms. */
+var pattern = /\{(\w+)\}([”"’')\]」』]*)(을\(를\)|이\(가\)|은\(는\)|와\(과\)|으로\(로\))?/g;
+/**
+* Replaces `{name}` with `values[name]`; a placeholder without a value stays as it is. A particle
+* pair after a placeholder (`을(를)` · `이(가)` · `은(는)` · `와(과)` · `으로(로)`) becomes the one
+* form that fits the value's last sound, also behind closing quotes (`“{name}”을(를)`).
+*/
+function fillPlaceholders(text, values) {
+	return text.replace(pattern, (whole, name, marks, particle) => {
+		const value = values[name];
+		if (value === void 0) return whole;
+		const filled = String(value);
+		if (particle === void 0) return filled + marks;
+		const [withJong, without] = particles[particle] ?? [particle, particle];
+		const jong = jongOf(filled);
+		const form = particle === "으로(로)" ? jong === "jong" ? withJong : without : jong === "none" ? without : withJong;
+		return filled + marks + form;
+	});
+}
 // ../../packages/core/src/i18n/messages.ts
 /**
 * The screen languages, English first (the default, R-NFR-04). Adding a language is this line and
@@ -1955,15 +2016,11 @@ var catalog = {
 		"endless.name": "(Endlosschleife)"
 	}
 };
-var placeholderPattern = /\{(\w+)\}/g;
 /**
 * Returns the fixed word for a key in a locale. `{name}` placeholders take the given values.
 */
 function drawingMessage(locale, key, values = {}) {
-	return catalog[locale][key].replace(placeholderPattern, (whole, name) => {
-		const value = values[name];
-		return value === void 0 ? whole : String(value);
-	});
+	return fillPlaceholders(catalog[locale][key], values);
 }
 // ../../packages/core/src/text/measure-text.ts
 /** Font sizes of the drawing (visual design 4.1). */

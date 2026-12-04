@@ -4,7 +4,7 @@
 // (../i18n/messages.ts) has the others, so the keys of the two never clash.
 
 import type { CatalogEntry, Locale, NewBlockKind } from '@ariadne-nsd/core';
-import { lazyCatalog } from '@ariadne-nsd/core';
+import { fillPlaceholders, lazyCatalog } from '@ariadne-nsd/core';
 
 import type { UiMessageKey } from './messages.en';
 import { en } from './messages.en';
@@ -28,9 +28,7 @@ export function uiMessage(
   params: Readonly<Record<string, string | number>> = {},
 ): string {
   const text = catalog.table(locale)[key];
-  return text.replace(/\{(\w+)\}/g, (whole, name: string) =>
-    name in params ? String(params[name]) : whole,
-  );
+  return fillPlaceholders(text, params);
 }
 
 /** Whether a string is a key of the UI catalog (used for the UI's own command titles). */

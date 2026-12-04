@@ -19,13 +19,13 @@ status: 생성됨
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 450 | - | 503 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 310 | - | 346 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 50 | 83 | - | 156 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 50 | 93 | - | 166 |
 | [[#5. 파일\|파일]] | 18 | 169 | 248 | - | 435 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 173 | - | 175 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 87 | 293 | 1338 | 5 | 1723 |
+| 합계 | 87 | 293 | 1348 | 5 | 1733 |
 
 ## 읽는 법
 
@@ -1529,7 +1529,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 22개, 테스트 156개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 23개, 테스트 166개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1739,14 +1739,31 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 
 ### [단위] `apps/web/src/shell/messages.test.ts`
 
-화면 언어. Vitest · 테스트 2개.
+screen language · Korean particles in the shell notices (BUG-26). Vitest · 테스트 3개. 파일 전체가 확인하는 것: [[defects#BUG-26|BUG-26]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0320 | 자리표시자를 채우고 정의되지 않은 것은 그대로 둔다 | - |
 | T-0530 | 셸 카탈로그는 모든 언어에 모든 키가 있고 자리표시가 같음 | [[03-quality-attribute-scenarios#1. 목록\|QA-13]], [[01-requirements#^r-nfr\|R-NFR-04]] |
+| T-2640 | a file name behind closing quotes takes the right particle: “a.ns.svg”를, “합병정렬”을 | [[defects#BUG-26\|BUG-26]] |
 
 ^t-apps-web-src-shell-messages-test-ts
+
+### [단위] `packages/core/src/i18n/fill-placeholders.test.ts`
+
+Korean particles after placeholders (BUG-26). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[defects#BUG-26|BUG-26]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2631 | 을(를) follows the final consonant of a Hangul name: 재귀를, 합병정렬을 | [[defects#BUG-26\|BUG-26]] |
+| T-2632 | the other pairs 이(가) · 은(는) · 와(과) pick their form the same way | [[defects#BUG-26\|BUG-26]] |
+| T-2633 | 으로(로) takes 로 after no final consonant and after ㄹ | [[defects#BUG-26\|BUG-26]] |
+| T-2634 | a name ending in a digit follows the Korean reading of the digit | [[defects#BUG-26\|BUG-26]] |
+| T-2635 | a name ending in a Latin letter follows the Korean letter name (L M N R have a final consonant) | [[defects#BUG-26\|BUG-26]] |
+| T-2636 | closing quotes and marks after the placeholder are kept and skipped; marks inside the name are skipped | [[defects#BUG-26\|BUG-26]] |
+| T-2637 | a missing value, a text without a particle, and other languages stay as they were | [[defects#BUG-26\|BUG-26]] |
+
+^t-packages-core-src-i18n-fill-placeholders-test-ts
 
 ### [단위] `packages/core/src/i18n/messages.test.ts`
 
@@ -1802,7 +1819,7 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 
 ### [단위] `packages/editor/src/i18n/messages.test.ts`
 
-편집기의 메시지 카탈로그(코딩 가이드 8). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[03-quality-attribute-scenarios#1. 목록|QA-13]].
+편집기의 메시지 카탈로그(코딩 가이드 8). Vitest · 테스트 8개. 파일 전체가 확인하는 것: [[03-quality-attribute-scenarios#1. 목록|QA-13]], [[defects#BUG-26|BUG-26]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1812,6 +1829,8 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 | T-2301 | 만들 수 있는 블록 종류마다 명령 제목, 드래그 라벨, 툴바 이름이 있다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-2320 | 독일어의 풀기 · 접기 알림은 툴바처럼 If와 Case를 Verzweigung과 Fallauswahl로 부른다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-2321 | 독일어에서는 블록 종류마다 풀기 · 접기 알림이 툴바의 이름을 그대로 쓴다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2638 | the recursive-open notice names the Method with the right particle: 재귀를, 합병정렬을 | [[defects#BUG-26\|BUG-26]] |
+| T-2639 | no Korean notice shows the literal 을(를) · 이(가) · 은(는) after it is filled | [[defects#BUG-26\|BUG-26]] |
 
 ^t-packages-editor-src-i18n-messages-test-ts
 

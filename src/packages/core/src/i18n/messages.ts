@@ -1,5 +1,6 @@
 // The message catalog of core: fixed words the drawing writes itself (coding guide 8, R-NFR-04).
 // UI strings live in the editor's catalog, not here.
+import { fillPlaceholders } from './fill-placeholders';
 
 /**
  * The screen languages, English first (the default, R-NFR-04). Adding a language is this line and
@@ -110,8 +111,6 @@ const catalog: Readonly<Record<Locale, Readonly<Record<DrawingMessageKey, string
   },
 };
 
-const placeholderPattern = /\{(\w+)\}/g;
-
 /**
  * Returns the fixed word for a key in a locale. `{name}` placeholders take the given values.
  */
@@ -120,11 +119,10 @@ export function drawingMessage(
   key: DrawingMessageKey,
   values: Readonly<Record<string, string | number>> = {},
 ): string {
-  return catalog[locale][key].replace(placeholderPattern, (whole, name: string) => {
-    const value = values[name];
-    return value === undefined ? whole : String(value);
-  });
+  return fillPlaceholders(catalog[locale][key], values);
 }
+
+const placeholderPattern = /\{(\w+)\}/g;
 
 /** One key of a message catalog with its text in every screen language. */
 export type CatalogEntry = {
