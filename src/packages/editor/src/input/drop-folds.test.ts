@@ -281,10 +281,20 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
     const f = boxOf('f');
     const onBand = { x: middleX(f), y: f.y + band / 2 };
     const atBottom = { x: middleX(f), y: bottomOf(f) - 2 };
-    expect(drop(onBand, dragging('p0'))).toBeNull();
-    expect(drop(onBand, dragging('pa', 'p0'))).toBeNull();
-    expect(drop(atBottom, dragging('p2'))).toBeNull();
-    expect(drop(atBottom, dragging('p2', 'pz'))).toBeNull();
+    // The region's own edge blocks leave it, in the same order, and so do blocks reaching into
+    // it over its edge (M101 C2).
+    expect(drop(onBand, dragging('p0'))?.action).toMatchObject({
+      spot: { place: { to: 'p1', side: 'before', inside: null } },
+    });
+    expect(drop(atBottom, dragging('p2'))?.action).toMatchObject({
+      spot: { place: { to: 'p1', side: 'after', inside: null } },
+    });
+    expect(drop(onBand, dragging('pa', 'p0'))?.action).toMatchObject({
+      spot: { place: { to: 'p1', side: 'before', inside: null } },
+    });
+    expect(drop(atBottom, dragging('p2', 'pz'))?.action).toMatchObject({
+      spot: { place: { to: 'p1', side: 'after', inside: null } },
+    });
     // A block inside the region may leave it over its edge.
     expect(drop(onBand, dragging('p1'))?.action).toMatchObject({
       kind: 'put',

@@ -17,7 +17,7 @@ import type { ContainerTree } from '../model/container-tree';
 import type { DocIndex } from '../model/doc-index';
 import { ancestorsOf, branchTarget, isEmptyBlock } from '../model/doc-index';
 import type { PutSpot } from '../model/tree-place';
-import { placeInsideEnd, spotOf } from '../model/tree-place';
+import { placeInsideEnd, placeLeavingFold, spotOf } from '../model/tree-place';
 import type { Selection } from '../state/selection';
 import { selectBlock, selectFold, selectedBlocks, targetOf } from '../state/selection';
 import type { Hit, Point } from './hit-test';
@@ -221,8 +221,14 @@ function dropAt(
     }
   }
   const beside = besideOf(index, pointed, source);
-  const spot = spotAt(tree, beside.zone);
-  if (spot === null || isOnItself(index, spot, source)) {
+  const aimed = spotAt(tree, beside.zone);
+  if (aimed === null) {
+    return null;
+  }
+  // Dragged blocks at the edge of a fold region, dropped just outside it, leave the region and
+  // keep their order (M101 C2): that is not "next to themselves".
+  const spot = isOnItself(index, aimed, source) ? leavingSpot(tree, beside.zone, source) : aimed;
+  if (spot === null) {
     return null;
   }
   return {
@@ -270,6 +276,18 @@ function spotAt(tree: ContainerTree, zone: DropZone): PutSpot | null {
     case 'nowhere':
       return null;
   }
+}
+
+/**
+ * The spot of dragged blocks dropped next to a fold region they are at the edge of: the same
+ * order, out of the region (M101 C2). `null` elsewhere.
+ */
+function leavingSpot(tree: ContainerTree, zone: DropZone, source: DragSource): PutSpot | null {
+  if (source.kind !== 'blocks' || zone.kind !== 'beside' || zone.element.kind !== 'fold') {
+    return null;
+  }
+  const place = placeLeavingFold(tree, source.target, zone.element.fold, zone.side);
+  return place === null ? null : { kind: 'place', place };
 }
 
 /** Whether dragged blocks would go next to, or into, one of themselves or a block inside them. */
