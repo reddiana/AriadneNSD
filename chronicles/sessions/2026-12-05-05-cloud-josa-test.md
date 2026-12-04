@@ -43,6 +43,18 @@ updated: 2026-12-05
 - **시간 표시:** 규칙의 "5분 이상 걸리면 예상 종료 시각"을 지키려 했으나 이번 일은 5분 단위로 끊기지 않아 알림을 따로 보내지 않았다.
 - **메모리:** 새로 짚인 습관은 없었다.
 
+## CI 실패: skill 묶음(T-1472) — 놓친 까닭
+
+- PR #1의 CI에서 check가 실패했다. T-1472(skill 묶음이 지금 소스로 빌드되었는가)가 걸렸다. core에 `fillPlaceholders`를 더했는데 `src/skills/ariadne-nsd`의 묶음(`plugin/skills/ariadne-nsd/scripts/nsd.mjs`)을 다시 빌드하지 않았기 때문이다.
+- **놓친 까닭:** "바뀐 패키지의 테스트 · 타입 검사 · lint만" 돌린다는 규칙을 core · editor · web에만 적용했다. `skills/`는 `packages/` · `apps/` 밖에 있고 core를 묶어 넣는 파생물이라 바뀐 패키지 목록에 떠오르지 않았다. 의존 방향(바뀐 패키지를 쓰는 쪽)으로 한 번 더 보지 않았다. 훅이나 `pnpm check`가 없는 클라우드에서는 이 빈틈을 CI가 처음 잡는다.
+- **고침:** `pnpm --filter @ariadne-nsd/skill build`로 묶음을 다시 만들어 커밋했다(`skills/ariadne-nsd`의 vitest 19개 통과).
+- **다음에:** core를 바꾸면 `skills/ariadne-nsd`를 쓰는 쪽(빌드 후 `git status`에 묶음 파일이 바뀌는지)까지 본다. 상황실이 이 점검을 "바뀐 패키지 검사"의 목록에 올리면 좋겠다.
+
+## /context의 MCP 도구 몫
+
+- 이 세션에서는 `/context`를 실행할 도구가 없어(슬래시 명령은 홍월님의 입력으로만 돈다) 측정하지 못했다. 숫자를 지어 적지 않는다. 확인할 수 있던 것은 이만큼이다: 시작 시 지연 로드 도구(ToolSearch로 스키마를 불러오는 것)가 이름만 목록에 올라 있었고, 그 이름이 Gmail · Google Drive · Calendar · Sheets · Slides · artifacts · draw_io 등 수백 개였다. 이름만이라 스키마보다는 작지만 이번 일(조사 수정)에는 쓰지 않았다.
+- 홍월님이 이 세션에서 `/context`를 돌려 주시면 MCP 도구 항목의 토큰을 이 절에 옮겨 적겠다.
+
 ## 다음 할 일(상황실)
 
 - PR을 보고 `main`에 merge, CI 결과 확인. `pnpm test-list:strict`로 한국어 번역 12건 채우기.
