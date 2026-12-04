@@ -363,7 +363,7 @@ describe('keys and modes (08-keymap)', () => {
   it('T-0048: interaction rules 2: Esc twice clears the selection; a move key comes back to it', () => {
     const engine = testEngine(contentOf([proc('b1'), proc('b2')]));
     select(engine, 'b2');
-    // Esc first selects the whole body (UX M102); from there Esc twice clears.
+    // Esc first selects the whole body (UX ES1); from there Esc twice clears.
     engine.keys('Escape');
     expect(selected(engine)).toEqual(['b1', 'b2']);
     engine.keys('Escape');

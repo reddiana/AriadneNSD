@@ -509,7 +509,7 @@ describe('CanvasView: keys on the canvas', () => {
   it('T-0612 · UX CF2: a key that leaves nothing selected flashes the focus outline', () => {
     const made = make(three());
     made.engine.select(selectBlock(made.engine.session.index(), 'b1'));
-    // Esc selects the whole body first (UX M102), then Esc twice clears.
+    // Esc selects the whole body first (UX ES1), then Esc twice clears.
     key(made.canvas, { key: 'Escape', code: 'Escape' });
     key(made.canvas, { key: 'Escape', code: 'Escape' });
     key(made.canvas, { key: 'Escape', code: 'Escape' });
@@ -545,7 +545,7 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
     expect(document.activeElement).toBe(made.canvas);
   });
 
-  it('T-2546 · UX M102: after Esc ends the editing, the next Esc on the canvas only tells', () => {
+  it('T-2546 · UX ES1: after Esc ends the editing, the next Esc on the canvas only tells', () => {
     const made = make(contentOf([whileBlock('w', [proc('b1')])]));
     const textarea = editing(made);
     key(textarea, { key: 'Escape' });

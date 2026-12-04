@@ -167,7 +167,7 @@ export function selectionOfScreenId(shown: ShownIndex, real: DocIndex, id: Id): 
 }
 
 /**
- * The selection one level out (`Esc`, UX M102), walked on the shown tree like the move keys. Out
+ * The selection one level out (`Esc`, UX ES1), walked on the shown tree like the move keys. Out
  * of the top level it goes to the whole body (all top-level blocks, without the header), then
  * to the header, which stands for the header and the diagram (M102 Q3). `null` when nothing is
  * further out (the header, or the whole body of a diagram without a header) or nothing is

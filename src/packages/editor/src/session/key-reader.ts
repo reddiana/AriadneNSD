@@ -1,5 +1,5 @@
 // The key reader of the diagram area (03-editor 4): key sequences, the key hint, the range
-// selection keys and Esc (one level out, UX M102).
+// selection keys and Esc (one level out, UX ES1).
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import type { KeyBinding } from '../input/keys';
@@ -22,7 +22,7 @@ export type KeyReaderHost = {
   /** Read at the time of the key: the editor sets it after the registry is made. */
   readonly runCommand: (id: string, args?: unknown) => void;
   select(selection: Selection | null): void;
-  /** The selection one level out, or `null` at the top (UX M102). */
+  /** The selection one level out, or `null` at the top (UX ES1). */
   parentSelection(): Selection | null;
   setMode(mode: 'normal' | 'visual'): void;
   notify(value: EditorMessage): void;
@@ -166,7 +166,7 @@ export class KeyReader {
     if (this.current.selection === null) {
       return;
     }
-    // Esc selects the block holding the selection, one level out per press (UX M102). Where
+    // Esc selects the block holding the selection, one level out per press (UX ES1). Where
     // nothing holds it, Esc twice in a row clears the selection; once only tells how
     // (interaction rules 2). The Esc right after an Esc that ended text editing only tells, so
     // a Vim hand pressing Esc twice does not move the selection.
@@ -190,7 +190,7 @@ export class KeyReader {
     }
   }
 
-  /** Text editing ended with Esc: the next Esc does not move the selection (UX M102). */
+  /** Text editing ended with Esc: the next Esc does not move the selection (UX ES1). */
   noteEditEndedByEsc(): void {
     this.isEscArmed = false;
     this.isAfterEditEsc = true;

@@ -1,4 +1,4 @@
-// Esc selects the block holding the selection, one level out per press (UX M102). Where nothing
+// Esc selects the block holding the selection, one level out per press (UX ES1). Where nothing
 // holds it, Esc twice clears the selection as before (interaction rules 2).
 import type { Block, FoldMark, Id } from '@ariadne-nsd/core';
 import { describe, expect, it } from 'vitest';
@@ -39,8 +39,8 @@ const scene = (): TestEngine =>
     ]),
   );
 
-describe('Esc: one level out (UX M102)', () => {
-  it('T-2540 · UX M102: Esc goes out one level per press, then the whole body; then Esc twice clears', () => {
+describe('Esc: one level out (UX ES1)', () => {
+  it('T-2540 · UX ES1: Esc goes out one level per press, then the whole body; then Esc twice clears', () => {
     const engine = scene();
     select(engine, 'c');
     engine.keys('Escape');
@@ -57,7 +57,7 @@ describe('Esc: one level out (UX M102)', () => {
     expect(notice(engine)).toBe('notice.selectionCleared');
   });
 
-  it('T-2541 · UX M102: a branch label, the empty default cell and a range go to what holds them', () => {
+  it('T-2541 · UX ES1: a branch label, the empty default cell and a range go to what holds them', () => {
     const engine = testEngine(
       contentOf([
         ifBlock('i', branch('t', [proc('b')]), branch('f', [proc('d')])),
@@ -76,7 +76,7 @@ describe('Esc: one level out (UX M102)', () => {
     expect(selected(engine)).toEqual(['w']);
   });
 
-  it('T-2542 · UX M102: the Esc right after an Esc that ended text editing only tells', () => {
+  it('T-2542 · UX ES1: the Esc right after an Esc that ended text editing only tells', () => {
     const engine = scene();
     select(engine, 'c');
     engine.keys('Enter');
@@ -90,7 +90,7 @@ describe('Esc: one level out (UX M102)', () => {
     expect(selected(engine)).toEqual(['i']);
   });
 
-  it('T-2543 · UX M102: another key in between counts Esc from the start', () => {
+  it('T-2543 · UX ES1: another key in between counts Esc from the start', () => {
     const engine = scene();
     select(engine, 'z');
     engine.keys('Escape', 'Escape');
@@ -100,7 +100,7 @@ describe('Esc: one level out (UX M102)', () => {
     expect(selected(engine)).toEqual(['w']);
   });
 
-  it('T-2544 · UX M102: the command selects the enclosing block, or tells there is none', () => {
+  it('T-2544 · UX ES1: the command selects the enclosing block, or tells there is none', () => {
     const engine = scene();
     select(engine, 'b');
     engine.run('select.parent');
@@ -114,7 +114,7 @@ describe('Esc: one level out (UX M102)', () => {
   });
 });
 
-describe('Esc at the top level (UX M102 Q3)', () => {
+describe('Esc at the top level (UX ES1)', () => {
   const withHead = (blocks: ReadonlyArray<Block>): TestEngine => {
     const content = contentOf(blocks);
     return testEngine({
@@ -123,7 +123,7 @@ describe('Esc at the top level (UX M102 Q3)', () => {
     });
   };
 
-  it('T-2547 · UX M102: out of the top level the whole body, then the header; from the header Esc twice clears', () => {
+  it('T-2547 · UX ES1: out of the top level the whole body, then the header; from the header Esc twice clears', () => {
     const engine = withHead([proc('a'), whileBlock('w', [proc('b')])]);
     select(engine, 'b');
     engine.keys('Escape', 'Escape');
@@ -136,7 +136,7 @@ describe('Esc at the top level (UX M102 Q3)', () => {
     expect(engine.session.state.selection).toBeNull();
   });
 
-  it('T-2548 · UX M102: a body of one block goes straight to the header', () => {
+  it('T-2548 · UX ES1: a body of one block goes straight to the header', () => {
     const engine = withHead([proc('a')]);
     select(engine, 'a');
     engine.keys('Escape');
@@ -144,7 +144,7 @@ describe('Esc at the top level (UX M102 Q3)', () => {
   });
 });
 
-describe('Esc in a fold region (UX M102)', () => {
+describe('Esc in a fold region (UX ES1)', () => {
   const fold = (id: Id, first: Id, last: Id): FoldMark => ({ id, first, last });
   const engineOn = (blocks: ReadonlyArray<Block>, folds: ReadonlyArray<FoldMark>): TestEngine => {
     const content = contentOf(blocks);
@@ -154,7 +154,7 @@ describe('Esc in a fold region (UX M102)', () => {
     });
   };
 
-  it('T-2545 · UX M102: in an open fold region whose name band is shown, Esc selects the region', () => {
+  it('T-2545 · UX ES1: in an open fold region whose name band is shown, Esc selects the region', () => {
     const engine = engineOn([proc('a'), proc('b'), proc('c')], [fold('f', 'b', 'c')]);
     select(engine, 'c');
     engine.keys('Escape');

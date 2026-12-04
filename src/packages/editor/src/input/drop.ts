@@ -17,11 +17,19 @@ import type { ContainerTree } from '../model/container-tree';
 import type { DocIndex } from '../model/doc-index';
 import { ancestorsOf, branchTarget, isEmptyBlock } from '../model/doc-index';
 import type { PutSpot } from '../model/tree-place';
-import { placeInsideEnd, spotOf } from '../model/tree-place';
+import { placeInsideEnd, placeLeavingFold, spotOf } from '../model/tree-place';
+import { rowId } from '../model/shown-index';
 import type { Selection } from '../state/selection';
-import { selectBlock, selectFold, selectedBlocks, targetOf } from '../state/selection';
+import { selectBlock, selectFold, selectRange, selectedBlocks, targetOf } from '../state/selection';
 import type { Hit, Point } from './hit-test';
 import { contains, hitTest } from './hit-test';
+
+/**
+ * The part of a branch label, on each side, that means "a new branch beside it" (M101 Q1): a
+ * quarter of the label's width, but at least `labelEdgeMin` and at most `labelEdgeMax` (px).
+ */
+export const labelEdgeMin = 8;
+export const labelEdgeMax = 16;
 
 /** The band at the top and bottom of a block that means "between blocks" (px). */
 export const betweenBand = 8;
@@ -56,6 +64,9 @@ export const endLineStep = foldInsideEndGap;
 
 const foldEdge = geometry['size.fold-edge'];
 
+/** What the shown id of a folded row starts with (`rowId`). */
+const rowPrefix = rowId('');
+
 /** What is dragged: blocks of the diagram (a range), or a new block from a toolbar icon. */
 export type DragSource =
   | { readonly kind: 'blocks'; readonly target: Target; readonly blocks: ReadonlyArray<Id> }
@@ -76,7 +87,12 @@ export type DropMark =
   /** Between blocks: a 2px line with 4px ticks at both ends. */
   | { readonly kind: 'line'; readonly x: number; readonly y: number; readonly width: number }
   /** On a block: a 2px border 1px inside it. */
-  | { readonly kind: 'outline'; readonly box: Box };
+  | { readonly kind: 'outline'; readonly box: Box }
+  /**
+   * Between branches (M101 Q1): the line turned upright, at the edge a new branch is made at,
+   * from the top of the branch's label to the bottom of its column.
+   */
+  | { readonly kind: 'bar'; readonly x: number; readonly y: number; readonly height: number };
 
 /** A possible drop. `wraps` names the block kind when the drop wraps, for the cursor's label. */
 export type Drop = {
@@ -112,6 +128,8 @@ export type Pointed = {
   readonly line: 'edge' | 'outside' | 'body';
   /** How far above the edge an `edge` line is drawn, for the ends meeting at one bottom (M98). */
   readonly lift?: number;
+  /** It is a folded row (M101 Q2): a drop on it goes into what is folded, which is unfolded. */
+  readonly isRow?: true;
 };
 
 /**
@@ -137,7 +155,7 @@ export function findDrop(
  * the block pointed at.
  */
 export function zoneAt(layout: LayoutResult, index: DocIndex, point: Point): Pointed | null {
-  const hit = hitTest(layout, index, point);
+  const hit = labelUnder(layout, index, hitTest(layout, index, point), point);
   const atEnd = bodyEndOf(layout, hit, point);
   if (atEnd !== null) {
     return atEnd;
@@ -146,6 +164,12 @@ export function zoneAt(layout: LayoutResult, index: DocIndex, point: Point): Poi
   // triangle.
   if (hit?.kind === 'diagramHead' || hit?.kind === 'toggle') {
     return null;
+  }
+  // Where an open fold region ends at the bottom of control blocks around the pointed block, its
+  // edges join their stack (M101 C1), so they come before the region's own bottom bands.
+  const stacked = hit?.kind === 'block' ? foldedStackAt(layout, index, hit.block, point) : null;
+  if (stacked !== null) {
+    return stacked;
   }
   const atFold = foldEdgeOf(layout, index, hit, point);
   if (atFold !== null) {
@@ -157,6 +181,10 @@ export function zoneAt(layout: LayoutResult, index: DocIndex, point: Point): Poi
   }
   if (hit === null) {
     return null;
+  }
+  const atRow = foldedRowOf(index, hit, point);
+  if (atRow !== null) {
+    return atRow;
   }
   // The empty default of a Case, from its cell or its label (UX CD1).
   if (hit.kind === 'missingDefault' || (hit.kind === 'branchLabel' && hit.branch === null)) {
@@ -183,15 +211,58 @@ export function zoneAt(layout: LayoutResult, index: DocIndex, point: Point): Poi
   if (part !== 'on') {
     return { zone: { kind: 'beside', element, side: part }, box, line: 'edge' };
   }
-  // A branch label is its branch, as for the keys (interaction rules T1, UX BL5).
+  // A branch label is its branch, as for the keys (interaction rules T1, UX BL5); its left and
+  // right edges are beside it: a new branch there (M101 Q1).
   if (hit.kind === 'branchLabel' && hit.branch !== null) {
+    const element: Selection = { kind: 'branchLabel', branch: hit.branch };
+    const side = labelEdgeOf(hit.box, point);
     return {
-      zone: { kind: 'on', element: { kind: 'branchLabel', branch: hit.branch }, near },
+      zone: side === null ? { kind: 'on', element, near } : { kind: 'beside', element, side },
       box: hit.box,
       line: 'edge',
     };
   }
   return { zone: { kind: 'on', element, near }, box, line: 'edge' };
+}
+
+/**
+ * Which edge of a branch label a point is on, `before` for the left one, or `null` in the middle
+ * (M101 Q1).
+ */
+function labelEdgeOf(label: Box, point: Point): Side | null {
+  const edge = Math.min(labelEdgeMax, Math.max(labelEdgeMin, label.width / 4));
+  if (point.x < label.x + edge) {
+    return 'before';
+  }
+  return point.x > label.x + label.width - edge ? 'after' : null;
+}
+
+/**
+ * The corners of a parallel block's top bar are drawn over the labels of its first and last
+ * branch (the fork and join marks), and a click there selects the block. For a drop they are
+ * part of the label: its edge, a new branch beside it (M101 Q1).
+ */
+function labelUnder(
+  layout: LayoutResult,
+  index: DocIndex,
+  hit: Hit | null,
+  point: Point,
+): Hit | null {
+  if (hit?.kind !== 'block' || !hit.isHead || !index.blocks.has(hit.block)) {
+    return hit;
+  }
+  for (const region of layout.regions) {
+    if (
+      region.kind === 'branchLabel' &&
+      region.branchId !== null &&
+      region.blockId === hit.block &&
+      contains(region.box, point) &&
+      hit.box.width < region.box.width
+    ) {
+      return { kind: 'branchLabel', block: hit.block, branch: region.branchId, box: region.box };
+    }
+  }
+  return hit;
 }
 
 /**
@@ -215,14 +286,57 @@ function dropAt(
     }
   }
   const beside = besideOf(index, pointed, source);
-  const spot = spotAt(tree, beside.zone);
-  if (spot === null || isOnItself(index, spot, source)) {
+  const aimed = spotAt(tree, beside.zone);
+  if (aimed === null) {
     return null;
   }
+  // Dragged blocks at the edge of a fold region, dropped just outside it, leave the region and
+  // keep their order (M101 C2): that is not "next to themselves".
+  const spot = isOnItself(index, aimed, source) ? leavingSpot(tree, beside.zone, source) : aimed;
+  if (spot === null) {
+    return null;
+  }
+  const put = besideEmptyOf(beside, source, spot);
   return {
-    action: { kind: 'put', source, spot },
-    mark: markOf(layout, index, beside, spot),
+    action: { kind: 'put', source, spot: put },
+    mark: markOf(layout, index, beside, put),
     wraps: null,
+  };
+}
+
+/**
+ * A new process block dropped on a folded row stays beside an empty block there, as the key `o` or
+ * `O` on the row does (M101 Q2); every other block takes its place.
+ */
+function besideEmptyOf(pointed: Pointed, source: DragSource, spot: PutSpot): PutSpot {
+  const isProcess = source.kind === 'new' && source.blockKind === 'process';
+  return pointed.isRow === true && isProcess && spot.kind === 'place'
+    ? { kind: 'place', place: { ...spot.place, besideEmpty: true } }
+    : spot;
+}
+
+/**
+ * The zone of a point on the row of a folded loop body or branch (M101 Q2): its upper half is the
+ * start of what is folded, its lower half the end of it, the places the keys use on the row
+ * selected. There is no "on" part to wrap: a control block goes in too. The row of an opened call
+ * block's Method is not the document's (C5).
+ */
+function foldedRowOf(index: DocIndex, hit: Hit, point: Point): Pointed | null {
+  if (hit.kind !== 'block' || !hit.block.startsWith(rowPrefix)) {
+    return null;
+  }
+  const blocks = index.seqs.get(hit.block.slice(rowPrefix.length))?.seq.blocks;
+  const first = blocks?.[0];
+  const last = blocks?.at(-1);
+  if (first === undefined || last === undefined) {
+    return null;
+  }
+  const side: Side = point.y < hit.box.y + hit.box.height / 2 ? 'before' : 'after';
+  return {
+    zone: { kind: 'beside', element: selectRange(index, first.id, last.id), side },
+    box: hit.box,
+    line: 'edge',
+    isRow: true,
   };
 }
 
@@ -264,6 +378,18 @@ function spotAt(tree: ContainerTree, zone: DropZone): PutSpot | null {
     case 'nowhere':
       return null;
   }
+}
+
+/**
+ * The spot of dragged blocks dropped next to a fold region they are at the edge of: the same
+ * order, out of the region (M101 C2). `null` elsewhere.
+ */
+function leavingSpot(tree: ContainerTree, zone: DropZone, source: DragSource): PutSpot | null {
+  if (source.kind !== 'blocks' || zone.kind !== 'beside' || zone.element.kind !== 'fold') {
+    return null;
+  }
+  const place = placeLeavingFold(tree, source.target, zone.element.fold, zone.side);
+  return place === null ? null : { kind: 'place', place };
 }
 
 /** Whether dragged blocks would go next to, or into, one of themselves or a block inside them. */
@@ -343,6 +469,37 @@ function labelMark(layout: LayoutResult, label: Box, branch: Id): DropMark {
   return { kind: 'outline', box: union(column === undefined ? [label] : [label, column]) };
 }
 
+/** The label and the column of a branch, as one box. */
+function branchSpan(layout: LayoutResult, branch: Id, label: Box | null): Box | null {
+  const own = layout.regions.find((r) => r.kind === 'branchLabel' && r.branchId === branch);
+  const boxes = [label ?? own?.box, layout.boxes.get(branch)].filter((b) => b !== undefined);
+  return boxes.length === 0 ? null : union(boxes);
+}
+
+/**
+ * The line of a new branch made beside a branch label (M101 Q1), upright where the new branch
+ * will be: at the right edge of the branch, at the left edge of a default (the new branch is made
+ * before it), and between the two branches of an If, whose new branch is made second.
+ */
+function branchBar(
+  layout: LayoutResult,
+  index: DocIndex,
+  label: Box,
+  spot: Extract<PutSpot, { kind: 'newBranch' }>,
+): DropMark {
+  const place = index.branches.get(spot.branch);
+  const isIf = place?.block.kind === 'if';
+  const isRight = isIf || (place?.isDefault !== true && spot.side === 'after');
+  const edge = place?.block.kind === 'if' ? place.block.yes.id : spot.branch;
+  const span = branchSpan(layout, edge, edge === spot.branch ? label : null) ?? label;
+  return {
+    kind: 'bar',
+    x: isRight ? span.x + span.width : span.x,
+    y: span.y,
+    height: span.height,
+  };
+}
+
 /**
  * How a drop at a spot is shown (visual design 7.1): an outline where what is dropped takes the
  * place of something (an empty block, a new branch, the empty default cell), otherwise a line
@@ -351,7 +508,9 @@ function labelMark(layout: LayoutResult, label: Box, branch: Id): DropMark {
 function markOf(layout: LayoutResult, index: DocIndex, pointed: Pointed, spot: PutSpot): DropMark {
   const { zone, box } = pointed;
   if (spot.kind === 'newBranch') {
-    return labelMark(layout, box, spot.branch);
+    return zone.kind === 'beside'
+      ? branchBar(layout, index, box, spot)
+      : labelMark(layout, box, spot.branch);
   }
   if (spot.kind === 'defaultCell') {
     return { kind: 'outline', box };
@@ -470,16 +629,43 @@ export function endBandOf(layout: LayoutResult, diagram: DiagramLayout): number 
   return band;
 }
 
+/** The pointed block, if it is one that shows in the layout, and its box. */
+function blockAt(layout: LayoutResult, index: DocIndex, id: Id) {
+  const box = layout.boxes.get(id);
+  return index.blocks.has(id) && box !== undefined ? { id, box } : null;
+}
+
+/** The stack of a pointed block when a fold region ends in it (M101 C1), or `null`. */
+function foldedStackAt(
+  layout: LayoutResult,
+  index: DocIndex,
+  id: Id,
+  point: Point,
+): Pointed | null {
+  const at = blockAt(layout, index, id);
+  return at === null ? null : endStackOf(layout, index, id, at.box, point, true);
+}
+
+/** One end that meets at a block's bottom: a block, or an edge of an open fold region. */
+type End =
+  | { readonly kind: 'block'; readonly id: Id }
+  | { readonly kind: 'foldInside'; readonly fold: Id; readonly box: Box }
+  | { readonly kind: 'foldAfter'; readonly fold: Id; readonly box: Box };
+
 /**
  * Whether a point means one of the ends that meet at a block's bottom (UX DE2, M98): the block
  * itself (unless it is empty, which takes what is dropped on it) and each control block around it
  * whose bottom is the same line (If, Case, While, For: no band under their insides), innermost
  * first. The blocks of a diagram body are left out: after them is the next block's top band or
  * the band under the diagram (UX DE1). An empty block takes only one, the innermost, in its
- * bottom band (UX DE4). Each end takes a
+ * bottom band (UX DE4). Where an open fold region ends with one of those control blocks, the
+ * region's two edges are ends too (M101 C1): its inside end (after the control block, in the
+ * region) and then its outside (after the region), the outermost of all, in place of the control
+ * block itself. Each end takes a
  * `betweenBand` from the bottom up, the outermost lowest, and its line is drawn `endLineStep`
  * higher than the next outer one. Only as many as fit above the block's top band take part, the
  * innermost first. `null` where no control block ends there, or the point is above them.
+ * `needsFold`: only a stack with a fold region's edges in it counts.
  */
 function endStackOf(
   layout: LayoutResult,
@@ -487,11 +673,14 @@ function endStackOf(
   block: Id,
   box: Box,
   point: Point,
+  needsFold = false,
 ): Pointed | null {
   const bottom = box.y + box.height;
   const place = index.blocks.get(block);
-  const ends: Id[] = place !== undefined && !isEmptyBlock(place.block) ? [block] : [];
+  const ends: End[] =
+    place !== undefined && !isEmptyBlock(place.block) ? [{ kind: 'block', id: block }] : [];
   const own = ends.length;
+  let folds = 0;
   for (let current = block; ;) {
     const owner = index.blocks.get(current)?.owner;
     const holder = owner === undefined ? null : (index.seqs.get(owner)?.holder ?? null);
@@ -499,15 +688,25 @@ function endStackOf(
     if (
       holder === null ||
       around === undefined ||
-      Math.abs(around.y + around.height - bottom) > 0.5 ||
-      isTopLevel(index, holder)
+      Math.abs(around.y + around.height - bottom) > 0.5
     ) {
       break;
     }
-    ends.push(holder);
+    // The innermost open region that ends with this control block takes its place in the stack.
+    const region = own > 0 ? foldEndingAt(layout, index, holder) : null;
+    if (region !== null) {
+      ends.push({ kind: 'foldInside', ...region }, { kind: 'foldAfter', ...region });
+      folds += 1;
+    }
+    if (isTopLevel(index, holder)) {
+      break;
+    }
+    if (region === null) {
+      ends.push({ kind: 'block', id: holder });
+    }
     current = holder;
   }
-  if (ends.length === own) {
+  if (ends.length === own || (needsFold && folds === 0)) {
     return null;
   }
   // An empty block keeps all but its bottom band for taking what is dropped on it (M100): its
@@ -521,16 +720,30 @@ function endStackOf(
   const fit = ends.slice(0, Math.max(1, Math.floor(room / betweenBand)));
   const level = Math.floor((bottom - point.y) / betweenBand);
   const end = fit[fit.length - 1 - level];
-  const endBox = end === undefined ? undefined : layout.boxes.get(end);
-  if (end === undefined || endBox === undefined || level < 0) {
+  if (end === undefined || level < 0) {
     return null;
   }
-  return {
-    zone: { kind: 'beside', element: selectBlock(index, end), side: 'after' },
-    box: endBox,
-    line: 'edge',
-    lift: level * endLineStep,
-  };
+  switch (end.kind) {
+    case 'foldInside':
+      return { zone: { kind: 'insideEnd', fold: end.fold }, box: end.box, line: 'outside' };
+    case 'foldAfter':
+      return {
+        zone: { kind: 'beside', element: selectFold(end.fold, []), side: 'after' },
+        box: end.box,
+        line: 'outside',
+      };
+    case 'block': {
+      const endBox = layout.boxes.get(end.id);
+      return endBox === undefined
+        ? null
+        : {
+            zone: { kind: 'beside', element: selectBlock(index, end.id), side: 'after' },
+            box: endBox,
+            line: 'edge',
+            lift: level * endLineStep,
+          };
+    }
+  }
 }
 
 /** Whether a block sits in a diagram body, held by no control block. */
@@ -562,18 +775,26 @@ function frameOf(layout: LayoutResult, fold: Id): Box | null {
 }
 
 /** The innermost bordered fold region whose last block is `block`, or `null`. */
-function frameEndingAt(layout: LayoutResult, index: DocIndex, block: Id): Box | null {
+function foldEndingAt(
+  layout: LayoutResult,
+  index: DocIndex,
+  block: Id,
+): { readonly fold: Id; readonly box: Box } | null {
   const place = index.blocks.get(block);
   const seq = place === undefined ? undefined : index.seqs.get(place.owner)?.seq;
-  let inner: Box | null = null;
+  let inner: { readonly fold: Id; readonly box: Box } | null = null;
   for (const fold of seq?.folds ?? []) {
     const box = fold.last === block ? frameOf(layout, fold.id) : null;
-    if (box !== null && (inner === null || area(box) < area(inner))) {
-      inner = box;
+    if (box !== null && (inner === null || area(box) < area(inner.box))) {
+      inner = { fold: fold.id, box };
     }
   }
   return inner;
 }
+
+/** The box of the innermost bordered fold region whose last block is `block`, or `null`. */
+const frameEndingAt = (layout: LayoutResult, index: DocIndex, block: Id): Box | null =>
+  foldEndingAt(layout, index, block)?.box ?? null;
 
 const area = (box: Box): number => box.width * box.height;
 

@@ -30,7 +30,7 @@ export type Navigation =
   | { readonly kind: 'diagram'; readonly direction: 'previous' | 'next' }
   /** `gg` `G`: the header (or first block) or the last block of this diagram. */
   | { readonly kind: 'edge'; readonly end: 'first' | 'last' }
-  /** `Esc`: the nearest selectable thing holding the selection (UX M102). */
+  /** `Esc`: the nearest selectable thing holding the selection (UX ES1). */
   | { readonly kind: 'parent' };
 
 /** Why the selection did not move, when the user should be told. */

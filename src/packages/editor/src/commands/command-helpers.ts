@@ -5,7 +5,7 @@ import type { EditorMessage } from '../i18n/messages';
 import type { BranchPlace, DocIndex } from '../model/doc-index';
 import { branchesOf, indexDoc, isBranching, placeOf, seqOfBlock } from '../model/doc-index';
 import type { ContainerNode, ContainerTree } from '../model/container-tree';
-import { containerTreeOf } from '../model/container-tree';
+import { containerTreeOf, ownerOf } from '../model/container-tree';
 import type { PutSpot } from '../model/tree-place';
 import { spotOf } from '../model/tree-place';
 import { branchOf, chainOf } from '../model/tree-targets';
@@ -419,15 +419,37 @@ export function commandContext(deps: CommandDeps): CommandContext {
     return isApplied;
   };
 
+  /** `after` with the folded body or branch that holds the block `to` unfolded, if it is folded. */
+  const unfolding = (
+    to: Id,
+    after: After | ((ok: OkResult) => After),
+  ): After | ((ok: OkResult) => After) => {
+    const node = session.tree().nodes.get(to);
+    const owner = node === undefined ? null : ownerOf(node);
+    if (owner === null || !owner.isFolded || owner.path.length > 0) {
+      return after;
+    }
+    const { view } = session.state.doc;
+    const unfolded: View = { ...view, folded: view.folded.filter((entry) => entry !== owner.ref) };
+    return typeof after === 'function'
+      ? (ok) => ({ ...after(ok), view: unfolded })
+      : { ...after, view: unfolded };
+  };
+
   const putAt: CommandContext['putAt'] = (spot, side, op, after = {}, inBranch = 'label') => {
     switch (spot.kind) {
       case 'place':
-        return session.commit(op(content(), spot.place, session.ids()), after);
+        // Blocks put into a folded body or branch (the folded row was selected, or dropped on)
+        // unfold it in the same undo step, so they are seen (M101 Q2).
+        return session.commit(
+          op(content(), spot.place, session.ids()),
+          unfolding(spot.place.to, after),
+        );
       case 'newBranch':
         // What is put takes the place of the new branch's empty block.
         return runInsertBranch(
           spot.branch,
-          side,
+          spot.side,
           (made, branch, ids) =>
             op(made, { to: emptyOfNewBranch(made, branch), side: 'after' }, ids),
           inBranch === 'filled' ? after : undefined,

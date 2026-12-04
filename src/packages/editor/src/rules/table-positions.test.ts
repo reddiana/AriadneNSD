@@ -183,12 +183,19 @@ async function besideBranch(way: Way): Promise<void> {
 }
 
 type Entry = Pick<CellCase, 'doc' | 'check'>;
-const cell = (doc: string, check: () => void | Promise<void>): Entry => ({ doc, check });
+const cell = (doc: string, check?: () => void | Promise<void>): Entry =>
+  check === undefined ? { doc } : { doc, check };
 
 const rows: Readonly<Record<string, readonly [after: Entry, before: Entry]>> = {
   '블록(하나, 연속 범위)': [
     cell('바로 아래, 같은 시퀀스. 접기 영역의 끝 블록이면 그 영역 안', () => nextToBlock('after')),
     cell('바로 위. 접기 영역의 처음 블록이면 그 영역 안', () => nextToBlock('before')),
+  ],
+  '접힌 줄("⋯ 블록 n개")': [
+    // The behaviour of a drop, an insert and a paste on a folded line is tested in
+    // input/drop-folded-rows.test.ts and commands/fold-commands.test.ts (DF5).
+    cell('그 본문 · 분기의 맨 끝. 접힘을 풀어 넣은 블록을 보여 준다'),
+    cell('그 본문 · 분기의 맨 앞. 접힘을 풀어 보여 준다'),
   ],
   '빈 블록': [
     cell(
@@ -233,19 +240,22 @@ const rows: Readonly<Record<string, readonly [after: Entry, before: Entry]>> = {
     }),
   ],
   헤더: [
-    cell('본문의 맨 앞', async () => {
-      const head = select.head('d1');
-      expect(await inserted(head, 'after')).toMatch(/^∅ a /);
-      expect(await pastedA(head, 'after')).toMatch(/^a a /);
-      // A drop on the bottom band inside the header.
-      expect(
-        dropped((drawn) => {
-          const diagram = drawn.diagrams.find((d) => d.id === 'd1');
-          const body = diagram?.body ?? { x: 0, y: 0, width: 0, height: 0 };
-          return { x: body.x + body.width / 2, y: body.y - 3 };
-        }),
-      ).toMatch(/^∅ a /);
-    }),
+    cell(
+      '본문의 맨 앞. 첫 블록이 빈 블록이어도 다른 블록이 있으면 그것을 남기고 그 앞에(본문이 빈 블록 하나뿐이면 교체)',
+      async () => {
+        const head = select.head('d1');
+        expect(await inserted(head, 'after')).toMatch(/^∅ a /);
+        expect(await pastedA(head, 'after')).toMatch(/^a a /);
+        // A drop on the bottom band inside the header.
+        expect(
+          dropped((drawn) => {
+            const diagram = drawn.diagrams.find((d) => d.id === 'd1');
+            const body = diagram?.body ?? { x: 0, y: 0, width: 0, height: 0 };
+            return { x: body.x + body.width / 2, y: body.y - 3 };
+          }),
+        ).toMatch(/^∅ a /);
+      },
+    ),
     cell('거절한다', async () => {
       await refusesAll(select.head('d1'), 'block.insertBefore.process');
       const engine = await pasted(select.block('a'), select.head('d1'), 'edit.pasteBefore');

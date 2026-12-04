@@ -731,12 +731,12 @@ export class EditorSession {
     this.keys.clearPending();
   }
 
-  /** The selection one level out (`Esc`, UX M102), or `null` when nothing holds it. */
+  /** The selection one level out (`Esc`, UX ES1), or `null` when nothing holds it. */
   parentSelection(): Selection | null {
     return parentSelection(this.shown(), this.index(), this.current.selection);
   }
 
-  /** The inline editor closed on Esc: the next Esc only tells (UX M102). */
+  /** The inline editor closed on Esc: the next Esc only tells (UX ES1). */
   noteEditEndedByEsc(): void {
     if (this.current.editing === null) {
       this.keys.noteEditEndedByEsc();
