@@ -7,11 +7,13 @@ import { insertBlock, moveTo, newDiagram, wrap } from '@ariadne-nsd/core';
 
 import type { DropAction } from '../input/drop';
 import { indexDoc } from '../model/doc-index';
+import type { PutSpot } from '../model/tree-place';
 import { isSamePlace } from '../model/tree-place';
 import type { After, EditorSession } from '../session/session';
 import { created } from '../session/session';
 import { selectFold } from '../state/selection';
 import type { CommandContext } from './command-helpers';
+import { callPutting } from './call-commands';
 import { extractInto } from './method-commands';
 import { always, spec } from './spec';
 
@@ -32,13 +34,45 @@ function isDropAction(args: unknown): args is DropAction {
     (args.kind === 'put' ||
       args.kind === 'wrap' ||
       args.kind === 'extract' ||
-      args.kind === 'newMethod')
+      args.kind === 'newMethod' ||
+      args.kind === 'newMethodCall')
   );
 }
 
 /** Makes the drop command. */
 export function dropCommands(ctx: CommandContext) {
-  const { session, content, putAt } = ctx;
+  const { session, index, content, putAt } = ctx;
+  const { pickMethod, putCall, putCallInNewMethod } = callPutting(ctx);
+
+  /** The diagram a spot is in: a Method made by the dropped call goes after it (UX NP1). */
+  const diagramOfSpot = (spot: PutSpot): Id | null => {
+    switch (spot.kind) {
+      case 'place':
+        return index().blocks.get(spot.place.to)?.diagram ?? null;
+      case 'newBranch': {
+        const branch = index().branches.get(spot.branch);
+        return branch === undefined ? null : (index().blocks.get(branch.block.id)?.diagram ?? null);
+      }
+      case 'defaultCell':
+        return index().blocks.get(spot.block)?.diagram ?? null;
+    }
+  };
+
+  /**
+   * A new call block dropped at a spot, or on the empty space (`null`): the list of Methods
+   * opens there, and the choice goes in as the insert command puts it. Esc puts nothing in.
+   */
+  const runCall = async (spot: PutSpot | null): Promise<void> => {
+    const picked = await pickMethod(null);
+    if (picked === null) {
+      return;
+    }
+    if (spot === null) {
+      putCallInNewMethod(picked);
+    } else {
+      putCall(picked, spot, 'after', diagramOfSpot(spot));
+    }
+  };
 
   /**
    * A new block on the empty space (M105 Q5): a new Method at the end of the Methods holding it,
@@ -65,7 +99,10 @@ export function dropCommands(ctx: CommandContext) {
     );
   };
 
-  const run = (action: DropAction): void => {
+  const run = (action: DropAction): Promise<void> | void => {
+    if (action.kind === 'newMethodCall') {
+      return runCall(null);
+    }
     if (action.kind === 'extract') {
       extractInto(session, content(), action.target);
       return;
@@ -85,6 +122,9 @@ export function dropCommands(ctx: CommandContext) {
     // on a branch label is always beside it on the right (UX BL5). What is dropped is selected,
     // not the label of a new branch.
     const { source, spot } = action;
+    if (source.kind === 'newCall') {
+      return runCall(spot);
+    }
     if (source.kind === 'new') {
       const kind = source.blockKind;
       putAt(
@@ -120,9 +160,9 @@ export function dropCommands(ctx: CommandContext) {
     onPeek: true,
     isHidden: true,
     when: always,
-    run: (_state, args) => {
+    run: (_state, args): Promise<void> | void => {
       if (isDropAction(args)) {
-        run(args);
+        return run(args);
       }
     },
   });

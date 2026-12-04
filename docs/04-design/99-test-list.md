@@ -17,15 +17,15 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 442 | - | 495 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 450 | - | 503 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 310 | - | 346 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 47 | 83 | - | 153 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 50 | 83 | - | 156 |
 | [[#5. 파일\|파일]] | 18 | 169 | 248 | - | 435 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 173 | - | 175 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 87 | 290 | 1330 | 5 | 1712 |
+| 합계 | 87 | 293 | 1338 | 5 | 1723 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 37개, 테스트 495개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 38개, 테스트 503개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -673,6 +673,23 @@ id. Vitest · 테스트 5개.
 | T-1455 | 자기를 호출하는 Method, 아무도 호출하지 않는 Method, 보기만 하는 문서에서는 거절한다 | [[01-requirements#^r-edit\|R-EDIT-27]], [[ux-decisions\|UX CB16]] |
 
 ^t-packages-editor-src-commands-call-commands-test-ts
+
+### [단위] `packages/editor/src/commands/call-icon.test.ts`
+
+The toolbar's call block icon (R-BLK-07). Vitest · 테스트 8개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-07]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2620 | the icon is the last of the block icons, and clicking runs the insert commands, Ctrl+click too | - |
+| T-2621 | dropping between blocks asks for the Method there, and the choice goes in as a call, in one undo step | - |
+| T-2622 | Esc on the list puts nothing in and leaves nothing to undo | - |
+| T-2623 | the list has the new Method and the written name, as when the key inserts a call | - |
+| T-2624 | dropping on an empty block takes its place | - |
+| T-2625 | let go on the empty space, the call goes into a new Method of its own | - |
+| T-2626 | Esc on the list after a drop on the empty space makes no Method | - |
+| T-2627 | the drop place is found as for a process block, and the label beside the cursor is the same kind of text | - |
+
+^t-packages-editor-src-commands-call-icon-test-ts
 
 ### [단위] `packages/editor/src/commands/command-table.test.ts`
 
@@ -1512,7 +1529,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 22개, 테스트 153개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 22개, 테스트 156개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1584,7 +1601,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [통합] `packages/editor/src/ui/editor-app.test.tsx`
 
-메뉴 바 · 툴바의 블록 아이콘 · 툴바의 감싸기 드롭다운 · 명령 팔레트 · 상태 표시줄 · 키 힌트 · 모달 · 캔버스 자리 · 컨텍스트 메뉴 · 셸의 대화상자와 알림 · 피커(조작 규칙 "호출 블록") · 대화상자 모달 · 확대 · 축소 버튼(M76 Z1) · 화면 언어(R-NFR-04). Vitest + happy-dom · 테스트 47개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
+menu bar · toolbar block icons · toolbar call block icon · toolbar wrap dropdown · command palette · status bar · key hint · modals · canvas slot · context menu · dialogs and notices from the shell · picker (interaction rules "호출 블록") · the dialog modal · the zoom buttons (M76 Z1) · screen language (R-NFR-04). Vitest + happy-dom · 테스트 50개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1599,6 +1616,9 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-0297 | 클릭은 뒤에 삽입하고, `Shift`+클릭은 앞에, `Ctrl`+클릭은 감싼다. 처리 블록은 감쌀 수 없다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
 | T-0298 | 4px를 넘게 움직인 누름은 클릭 대신 드래그로 엔진에 전달한다 | [[01-requirements#^r-edit\|R-EDIT-09]] |
 | T-0299 | 02-interaction-rules: 툴팁은 블록의 이름과 같은 일을 하는 키를 보인다 | - |
+| T-2628 | the icon has the data-command of the insert command and no wrap: click, Shift+click and Ctrl+click | - |
+| T-2629 | the tooltip has the form of the process block: insert below, Shift+click above, drag, and no wrap | - |
+| T-2630 | a press that moves past 4 px starts a drag of a call block | - |
 | T-1385 | 감싸기 아이콘은 블록 아이콘처럼 그린 22 × 16 그림이고 안쪽 네모는 실선이다 | [[ux-decisions\|UX TB2]] |
 | T-1386 | 감쌀 것이 없으면 버튼이 흐리고 툴팁이 이유이며, 누르면 목록 대신 감싸기 명령을 실행한다 | [[ux-decisions\|UX TB3]] |
 | T-1387 | 감쌀 것이 있으면 버튼이 감싸기 명령의 목록을 연다 | [[ux-decisions\|UX TB3]] |

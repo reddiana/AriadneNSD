@@ -3,12 +3,14 @@
 
 import type { ToolbarBlockKind } from './engine-api';
 import { blockKinds, isControlKind } from './engine-api';
+import type { NewBlockKind } from '@ariadne-nsd/core';
 
 /**
- * The block icons of the toolbar, in toolbar order (06-web 7). For has no button but is listed
+ * The block icons of the toolbar, in toolbar order (06-web 7): the creatable kinds, then the call
+ * block, whose Method is chosen from a list when it goes in. For has no button but is listed
  * (UX TB1).
  */
-export const toolbarBlockKinds: ReadonlyArray<ToolbarBlockKind> = blockKinds;
+export const toolbarBlockKinds: ReadonlyArray<ToolbarBlockKind> = [...blockKinds, 'call'];
 
 /** The toolbar icon id of a block kind (`ToolbarPlace.icon`). */
 export function blockIconId(kind: ToolbarBlockKind): string {
@@ -36,7 +38,7 @@ export function blockIconCommand(
 
 /** Whether a block icon's kind can wrap blocks: a kind that holds nothing cannot. */
 export function canWrap(kind: ToolbarBlockKind): boolean {
-  return isControlKind(kind);
+  return kind !== 'call' && isControlKind(kind satisfies NewBlockKind);
 }
 
 /** The toolbar's zoom buttons, as [zoom out] [NN%] [zoom in] (06-web 7, M76 Z1). */

@@ -76,6 +76,14 @@ function blockShape(kind: ToolbarBlockKind): ReactElement {
           <path d="M6 .5 L.5 8 L6 15.5" fill="none" stroke={line} />
         </>
       );
+    // A call block: a box with a vertical bar inside each side (UX CB1).
+    case 'call':
+      return (
+        <>
+          {frame(fill.process)}
+          <path d="M4.5 .5 V15.5 M17.5 .5 V15.5" fill="none" stroke={line} />
+        </>
+      );
     case 'parallel':
       return (
         <>

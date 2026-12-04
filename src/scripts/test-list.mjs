@@ -56,6 +56,7 @@ const areas = [
       'packages/editor/src/no-for-block.test.ts',
       'packages/editor/src/model/',
       'packages/editor/src/commands/call-commands.test.ts',
+      'packages/editor/src/commands/call-icon.test.ts',
       'packages/editor/src/commands/block-set.test.ts',
       'packages/editor/src/commands/unwrap-selection.test.ts',
       'packages/editor/src/commands/delete-selection.test.ts',
