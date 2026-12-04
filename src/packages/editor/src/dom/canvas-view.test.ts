@@ -543,7 +543,7 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
     expect(document.activeElement).toBe(made.canvas);
   });
 
-  it('T-2491 · UX M102: after Esc ends the editing, the next Esc on the canvas only tells', () => {
+  it('T-2546 · UX M102: after Esc ends the editing, the next Esc on the canvas only tells', () => {
     const made = make(contentOf([whileBlock('w', [proc('b1')])]));
     const textarea = editing(made);
     key(textarea, { key: 'Escape' });

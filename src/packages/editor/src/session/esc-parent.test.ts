@@ -40,7 +40,7 @@ const scene = (): TestEngine =>
   );
 
 describe('Esc: one level out (UX M102)', () => {
-  it('T-2485 · UX M102: Esc goes out one level per press; at the top Esc twice clears', () => {
+  it('T-2540 · UX M102: Esc goes out one level per press; at the top Esc twice clears', () => {
     const engine = scene();
     select(engine, 'c');
     engine.keys('Escape');
@@ -55,7 +55,7 @@ describe('Esc: one level out (UX M102)', () => {
     expect(notice(engine)).toBe('notice.selectionCleared');
   });
 
-  it('T-2486 · UX M102: a branch label, the empty default cell and a range go to what holds them', () => {
+  it('T-2541 · UX M102: a branch label, the empty default cell and a range go to what holds them', () => {
     const engine = testEngine(
       contentOf([
         ifBlock('i', branch('t', [proc('b')]), branch('f', [proc('d')])),
@@ -74,7 +74,7 @@ describe('Esc: one level out (UX M102)', () => {
     expect(selected(engine)).toEqual(['w']);
   });
 
-  it('T-2487 · UX M102: the Esc right after an Esc that ended text editing only tells', () => {
+  it('T-2542 · UX M102: the Esc right after an Esc that ended text editing only tells', () => {
     const engine = scene();
     select(engine, 'c');
     engine.keys('Enter');
@@ -88,7 +88,7 @@ describe('Esc: one level out (UX M102)', () => {
     expect(selected(engine)).toEqual(['i']);
   });
 
-  it('T-2488 · UX M102: another key in between counts Esc from the start', () => {
+  it('T-2543 · UX M102: another key in between counts Esc from the start', () => {
     const engine = scene();
     select(engine, 'z');
     engine.keys('Escape', 'k', 'Escape');
@@ -98,7 +98,7 @@ describe('Esc: one level out (UX M102)', () => {
     expect(notice(engine)).toBe('notice.escAgain');
   });
 
-  it('T-2489 · UX M102: the command selects the enclosing block, or tells there is none', () => {
+  it('T-2544 · UX M102: the command selects the enclosing block, or tells there is none', () => {
     const engine = scene();
     select(engine, 'b');
     engine.run('select.parent');
@@ -120,7 +120,7 @@ describe('Esc in a fold region (UX M102)', () => {
     });
   };
 
-  it('T-2490 · UX M102: in an open fold region whose name band is shown, Esc selects the region', () => {
+  it('T-2545 · UX M102: in an open fold region whose name band is shown, Esc selects the region', () => {
     const engine = engineOn([proc('a'), proc('b'), proc('c')], [fold('f', 'b', 'c')]);
     select(engine, 'c');
     engine.keys('Escape');
