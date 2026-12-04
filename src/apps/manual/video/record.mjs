@@ -541,14 +541,14 @@ async function byKeys(page, wait) {
   await move('j', text.intoTrue);
   await step('Enter', text.edit, 250);
   await type('largest = l');
-  await step('Control+ArrowUp', text.upToIf, 600);
+  await step('Escape', text.upToIf, 600);
   await step('a i', text.insertIf, 500);
   await type('r < n and a[r] > a[largest]');
   await wait(300);
   await move('j', text.intoTrue);
   await step('Enter', text.edit, 250);
   await type('largest = r');
-  await step('Control+ArrowUp', text.upToIf, 600);
+  await step('Escape', text.upToIf, 600);
   await step('a i', text.insertIf, 500);
   await type('largest == i');
   await wait(300);
@@ -556,20 +556,20 @@ async function byKeys(page, wait) {
   await move('j', text.intoTrue);
   await step('a x', text.insertExit, 500);
   await type(`return    # ${words.heapOrderHolds}`);
-  await step('Control+ArrowUp', text.upToIf, 600);
+  await step('Escape', text.upToIf, 600);
   await step('o', text.newAfter, 300);
   await type('a[i], a[largest] = a[largest], a[i]');
   await step('o', text.newAfter, 300);
   await type('i = largest');
-  // Extract the endless loop into a new Method.
-  for (let i = 0; i < 6; i += 1) await step('Control+ArrowUp', text.up, 220);
-  await step('k', text.upToEndless, 600);
+  // Extract the endless loop into a new Method: Esc selects the block that holds the selection
+  // (UX ES1).
+  await step('Escape', text.upToEndless, 600);
   await wait(400);
   await step('m', text.extract, 700);
   await type('sift_down(a, i, n)');
   await wait(800);
-  // The second loop: after the first one.
-  await step('Control+ArrowUp', text.upToWhile, 600);
+  // The second loop: after the first one, whose call is selected after the extraction (UX XM2).
+  await step('Escape', text.upToWhile, 600);
   await step('a w', text.insertWhile, 700);
   await type('for end in range(n - 1, 0, -1)');
   await move('j', text.intoBody);
