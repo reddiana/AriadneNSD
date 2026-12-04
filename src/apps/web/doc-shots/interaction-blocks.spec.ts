@@ -694,27 +694,3 @@ test('Case: the empty default and default only', async ({ page }) => {
   const clip = await drawingShot(page, 'interaction-case-default-only.png');
   report('interaction-case-default-only.png', clip);
 });
-
-test('A counting loop is a While whose text starts with for', async ({ page }) => {
-  const shots: Shot[] = [];
-  for (const [kind, text] of [
-    ['while', 'i < n'],
-    ['while', 'for i ← 0 to n − 1'],
-    ['while', 'for (p = head; p; p = p->next)'],
-  ] as const) {
-    await openModel(page, one([loop(kind, text, [proc('합 ← 합 + a[i]')])]));
-    await deselect(page);
-    shots.push(await drawingPng(page));
-  }
-  const [a, b, c] = shots as [Shot, Shot, Shot];
-  await stepStrip(
-    page,
-    'interaction-for-while.png',
-    [
-      { ...a, caption: 'While' },
-      { ...b, caption: '세는 반복: for로 시작하는 글을 적은 While' },
-      { ...c, caption: '횟수로 적기 어려운 반복도 그대로' },
-    ],
-    [null, null],
-  );
-});

@@ -26,14 +26,14 @@
   <p>
     블록 안의 텍스트는 자유롭게 적습니다. 코드든 문장이든 됩니다. 텍스트는 자동으로 줄을 바꾸지
     않으니, 길면 <kbd>Shift</kbd>+<kbd>Enter</kbd>로 나눕니다. If · Case · 반복 블록의 조건은 조건
-    칸(While · For · If · Case는 위, Do-While은 아래)에 적습니다. 빈 칸의 <code>∅</code>는 "여기는
+    칸(While · If · Case는 위, Do-While은 아래)에 적습니다. 빈 칸의 <code>∅</code>는 "여기는
     비어 있음"이라는 표시입니다. 병렬 처리는 위 띠에 텍스트를 적을 수 있고(비워 두어도 됨), 무한
     반복에는 텍스트가 없습니다.
   </p>
   <div class="pair">
     <figure>
-      <img src="../img/ko/ref-blocks.png" alt="처리, If, Case, While, For, Do-While 블록" />
-      <figcaption>위에서부터 처리 · If · Case · While · For · Do-While</figcaption>
+      <img src="../img/ko/ref-blocks.png" alt="처리, If, Case, While, Do-While 블록" />
+      <figcaption>위에서부터 처리 · If · Case · While · Do-While</figcaption>
     </figure>
     <figure>
       <img src="../img/ko/ref-blocks-more.png" alt="무한 반복 안에 If와 탈출, 그 아래 병렬 처리" />
@@ -64,16 +64,8 @@
       </tr>
       <tr>
         <td>While</td>
-        <td>조건을 먼저 보고 반복</td>
+        <td>조건을 먼저 보고 반복. 횟수 반복은 조건이 <code>for</code>로 시작하는 While(예: <code>for i ← 0 to n − 1</code>)</td>
         <td><kbd>w</kbd></td>
-      </tr>
-      <tr>
-        <td>For</td>
-        <td>
-          정해진 횟수만큼 반복(모양은 While과 같고 조건 칸의 텍스트로 구분). 툴바에는 없고 키와
-          메뉴로 삽입
-        </td>
-        <td><kbd>f</kbd></td>
       </tr>
       <tr>
         <td>Do-While</td>
