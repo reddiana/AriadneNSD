@@ -561,7 +561,7 @@ function caseBox(block: Extract<Block, { kind: 'case' }>, ctx: Ctx): Box {
 const loopX = 6;
 const junctionY = 14;
 
-function preTestBox(block: Extract<Block, { kind: 'while' | 'for' }>, ctx: Ctx): Box {
+function preTestBox(block: Extract<Block, { kind: 'while' }>, ctx: Ctx): Box {
   const d = diamond(block.text);
   const loop: Loop = {};
   ctx.loops.push(loop);
