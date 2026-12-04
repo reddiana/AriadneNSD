@@ -126,7 +126,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 | 세션 | 할 일 | 대상 커밋 | 상태 | 순서 · 조건 |
 | --- | --- | --- | --- | --- |
-| drag-ux-review | `test-list:strict` · 전체 check · e2e | `e2aefd5` + main merge | 도는 중 | 메인테이너가 로컬(5175)에서 써 본 뒤, 첫째 |
+| drag-ux-review | `test-list:strict` · 전체 check · e2e | `fed951a` `21b47ab` | 끝(check 통과, e2e 87 통과, 워커 1) | 메인테이너가 로컬(5175)에서 써 본 뒤, 첫째 |
 | esc-parent | main 받고 e2e(바뀐 패키지 검사는 끝) | `0a48b7f` + main merge | 기다림 | 메인테이너가 로컬(5174)에서 써 본 뒤, drag-ux-review 다음 |
 
 ## 이번과 다음 세션에 할 것
