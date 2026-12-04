@@ -162,7 +162,7 @@ test('the key hint', async ({ page }) => {
       head: { kind: 'method', text: '평균(a, n)' },
       body: [
         proc('합 ← 0'),
-        loop('for', 'i ← 0 to n − 1', [proc('합 ← 합 + a[i]')]),
+        loop('while', 'i ← 0 to n − 1', [proc('합 ← 합 + a[i]')]),
         proc('평균 ← 합 / n'),
       ],
     },
@@ -240,7 +240,7 @@ test('the four themes', async ({ page }) => {
               ['default', [proc('error')]],
             ]),
             loop('doWhile', 'retry > 0', [proc('retry ← retry − 1')]),
-            loop('for', 'k ← 1 .. 10', [proc('print(k)')]),
+            loop('while', 'k ← 1 .. 10', [proc('print(k)')]),
           ],
         },
       ],
@@ -374,8 +374,8 @@ const bubbleSort = (): Model =>
       id: 'd1',
       head: { kind: 'method', text: '버블 정렬(a, n)' },
       body: [
-        loop('for', 'i ← 0 to n − 2', [
-          loop('for', 'j ← 0 to n − 2 − i', [
+        loop('while', 'i ← 0 to n − 2', [
+          loop('while', 'j ← 0 to n − 2 − i', [
             ifBlock('a[j] > a[j + 1]', [proc('a[j]와 a[j + 1]을 바꾼다')], [proc('')]),
           ]),
         ]),

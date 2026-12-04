@@ -14,7 +14,7 @@ How the statements of a function become blocks. The aim is a diagram a reader fo
 | `while (c)` | `while`, `text` `c` |
 | `while (true)` / `for (;;)` / `loop { }` | `endless` (no `text`) with the body; its exits are `exit` blocks |
 | `do … while (c)` / `repeat … until` | `doWhile`, `text` `while c` (or `until c`) |
-| Counting loop `for (i = 0; i < n; i++)` | `for`, `text` `for i = 0 to n - 1`, or the loop's own head (`for i in range(n)`) when `textKind` is the code's language |
+| Counting loop `for (i = 0; i < n; i++)` | `while`, `text` `for i = 0 to n - 1`, or the loop's own head (`for i in range(n)`) when `textKind` is the code's language |
 | `for x in xs` / for-each | `for`, `text` `for each x in xs` (or the code's own head) |
 | `break`, `continue` | `exit` with the word as `text` (`break`) where it happens, usually in a branch of an If |
 | `goto` | A `process` holding the word where it happens. NS diagrams have no jumps; say so if the flow depends on it |

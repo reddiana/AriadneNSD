@@ -21,7 +21,7 @@ export function largeDocumentFile(count: number): string {
   }));
   const model = {
     format: 'ariadne-nsd',
-    version: 1,
+    version: 2,
     settings: { textKind: 'plain', theme: 'default', headStyle: 'shape' },
     diagrams: [{ id: 'd1', body }],
     view: { folded: [], opened: [], bands: true, resultSymbol: '←' },

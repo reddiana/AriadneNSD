@@ -425,7 +425,7 @@ test.describe('in-memory files (Chromium: File System Access)', () => {
     // The model JSON as a chat AI shows it: in a code block, indented.
     const model = {
       format: 'ariadne-nsd',
-      version: 1,
+      version: 2,
       settings: { textKind: 'plain', theme: 'default', headStyle: 'title', locale: 'en' },
       diagrams: [
         {

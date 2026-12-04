@@ -163,7 +163,7 @@ test('the ten kinds of blocks', async ({ page }) => {
       ['default', [proc('오류 기록')]],
     ]),
     loop('while', 'i < n', [proc('i 증가')]),
-    loop('for', 'for i ← 0 to n − 1', [proc('합 ← 합 + a[i]')]),
+    loop('while', 'for i ← 0 to n − 1', [proc('합 ← 합 + a[i]')]),
     loop('doWhile', '입력이 없다', [proc('다시 읽기')]),
     endless([proc('상태 점검')]),
     exitBlock('return 0'),
@@ -695,12 +695,12 @@ test('Case: the empty default and default only', async ({ page }) => {
   report('interaction-case-default-only.png', clip);
 });
 
-test('For: the same shape as While', async ({ page }) => {
+test('A counting loop is a While whose text starts with for', async ({ page }) => {
   const shots: Shot[] = [];
   for (const [kind, text] of [
     ['while', 'i < n'],
-    ['for', 'for i ← 0 to n − 1'],
-    ['for', 'for (p = head; p; p = p->next)'],
+    ['while', 'for i ← 0 to n − 1'],
+    ['while', 'for (p = head; p; p = p->next)'],
   ] as const) {
     await openModel(page, one([loop(kind, text, [proc('합 ← 합 + a[i]')])]));
     await deselect(page);
@@ -712,7 +712,7 @@ test('For: the same shape as While', async ({ page }) => {
     'interaction-for-while.png',
     [
       { ...a, caption: 'While' },
-      { ...b, caption: 'For: 모양은 같고 조건 칸의 글로 구분' },
+      { ...b, caption: '세는 반복: for로 시작하는 글을 적은 While' },
       { ...c, caption: '횟수로 적기 어려운 반복도 그대로' },
     ],
     [null, null],
