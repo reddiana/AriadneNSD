@@ -1,4 +1,18 @@
 {
+  "permissions": {
+    "deny": [
+      "mcp__5fea133a-c6a9-45b2-b348-61e059554f1e",
+      "mcp__6b76ee2b-6844-4db5-9be6-8a3d329d6fc7",
+      "mcp__76316a68-b422-48aa-a557-406babb5b946",
+      "mcp__abe20ce1-7583-429e-a963-e446cdf1fb8c",
+      "mcp__ff0e864b-4f7c-4852-b0dd-0b66a6b07663",
+      "mcp__claude_ai_Google_Docs",
+      "mcp__claude_ai_Google_Drive",
+      "mcp__claude_ai_Google_Sheets",
+      "mcp__claude_ai_Google_Slides",
+      "mcp__claude_ai_Google_Calendar"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
