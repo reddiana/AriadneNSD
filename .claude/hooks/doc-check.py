@@ -4,7 +4,8 @@ Claude가 파일을 고칠 때마다 돌아, 바뀐 마크다운 문서에서 �
 1. 표의 칸 수가 머리줄과 다른 줄 (표 안 위키링크의 | 를 \\| 로 쓰지 않으면 칸이 늘어난다)
 2. [[문서#제목]] 링크의 제목이 그 문서에 없는 것
 3. 머리말(frontmatter)의 YAML 함정: 따옴표 없는 값 속의 ': ' · ' #', '@' · '`' · '%'로 시작하는 값,
-   탭 들여쓰기. Obsidian은 받아들이지만 사이트 빌드(Quartz)의 YAML 읽기가 실패하거나 값이 잘린다
+   탭 들여쓰기. Obsidian은 받아들이지만 사이트 빌드(Quartz)의 YAML 읽기가 실패하거나 값이 잘린다.
+   이것만은 사이트에 올라가는 md 전체가 대상(chronicles/ 세션 기록, 맨 위 README · CONTRIBUTING 포함)
 
 찾으면 stderr에 적고 2로 끝난다. Claude Code는 그 글을 Claude에게 보여 주어 바로 고치게 한다.
 손으로도 돌릴 수 있다: python .claude/hooks/doc-check.py --all
@@ -26,6 +27,26 @@ def checked(p):
     """검사할 문서인가. 지난 기록(세션 기록)은 그때의 모습이라 고치지 않는다."""
     r = p.relative_to(ROOT).as_posix()
     return p.suffix == '.md' and r.split('/')[0] in DIRS and not r.startswith('chronicles/sessions/')
+
+
+# 머리말 검사는 사이트에 올라가는 md 전체가 대상이다(사이트 빌드가 머리말을 YAML로 읽으므로).
+# site/prepare-content.mjs가 펴내는 폴더(PUBLISHED)와 소개 페이지의 README, 펴내는 문서가 링크해
+# 함께 실리는 diary/의 문서, 그리고 CONTRIBUTING.md
+FM_DIRS = ['docs', 'atelier', 'bureau', 'chronicles', 'diary', 'til']
+FM_FILES = ['README.md', 'README.ko.md', 'CONTRIBUTING.md']
+
+
+def fm_md_files():
+    out = [ROOT / f for f in FM_FILES if (ROOT / f).exists()]
+    for d in FM_DIRS:
+        out += (ROOT / d).rglob('*.md')
+    return out
+
+
+def fm_checked(p):
+    """머리말을 검사할 문서인가."""
+    r = p.relative_to(ROOT).as_posix()
+    return p.suffix == '.md' and (r in FM_FILES or r.split('/')[0] in FM_DIRS)
 
 
 def changed_files():
@@ -92,7 +113,7 @@ def frontmatter_problems(p, lines):
 def main():
     sys.stderr.reconfigure(encoding='utf-8')
     if '--all' in sys.argv:
-        targets = md_files()
+        targets = md_files() + fm_md_files()
     else:
         try:
             data = json.load(sys.stdin)
@@ -102,7 +123,7 @@ def main():
         f = (data.get('tool_input') or {}).get('file_path')
         if f:
             targets.append(pathlib.Path(f).resolve())
-    targets = sorted({p for p in targets if p.is_relative_to(ROOT) and checked(p)})
+    targets = sorted({p for p in targets if p.is_relative_to(ROOT) and (checked(p) or fm_checked(p))})
     if not targets:
         return 0
 
@@ -115,7 +136,10 @@ def main():
     for p in targets:
         rel = p.relative_to(ROOT).as_posix()
         t = p.read_text(encoding='utf-8')
-        problems += frontmatter_problems(rel, t.split('\n'))
+        if fm_checked(p):
+            problems += frontmatter_problems(rel, t.split('\n'))
+        if not checked(p):
+            continue
         problems += table_problems(rel, t.split('\n'))
         # 코드 표기로 감싼 링크는 형식을 보이는 예시라 검사하지 않는다
         code = [(c.start(), c.end()) for c in re.finditer(r'```.*?```|`\[\[[^`\n]*`', t, flags=re.S)]
