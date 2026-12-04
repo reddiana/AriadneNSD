@@ -598,13 +598,16 @@ async function byKeys(page, wait) {
  */
 async function byMouse(page, wait) {
   let at = { x: size - 40, y: size / 2 };
-  /** Moves the mouse in visible steps (ease in and out). */
-  const glide = async (x, y, ms = 320) => {
+  /**
+   * Moves the mouse in visible steps: ease in and out, or with `brake` fast at first and slowing
+   * down to a stop (ease out), like a car before a red light (the maintainer, for drops).
+   */
+  const glide = async (x, y, ms = 320, brake = false) => {
     const from = at;
     const count = Math.max(8, Math.round(ms / 20));
     for (let i = 1; i <= count; i += 1) {
       const t = i / count;
-      const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+      const eased = brake ? 1 - (1 - t) ** 3 : t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
       await page.mouse.move(from.x + (x - from.x) * eased, from.y + (y - from.y) * eased);
       await wait(ms / count);
     }
@@ -864,12 +867,12 @@ async function byMouse(page, wait) {
     const start = await from();
     await glide(start.x, start.y);
     await pill(text.drag, label, 2400);
-    await wait(350);
+    await wait(250);
     await page.mouse.down();
     dragging = true;
+    await wait(80);
+    await glide(start.x + 6, start.y + 14, 80);
     await wait(100);
-    await glide(start.x + 6, start.y + 14, 100);
-    await wait(150);
     let to = await placeOf();
     // Over the canvas's top edge in one move: the band there scrolls the canvas while the pointer
     // is in it.
@@ -879,17 +882,17 @@ async function byMouse(page, wait) {
       at = { x: here.x + (to.x - here.x) * t, y: view.top };
       await page.mouse.move(at.x, at.y);
     }
-    await glide(to.x, to.y, 260);
+    await glide(to.x, to.y, 520, true);
     // Measured again on arrival, in case the canvas moved after all.
     const again = await placeOf();
     if (Math.abs(again.x - to.x) > 1 || Math.abs(again.y - to.y) > 1) {
       to = again;
-      await glide(to.x, to.y, 120);
+      await glide(to.x, to.y, 120, true);
     }
-    await wait(750);
+    await wait(250);
     await page.mouse.up();
     dragging = false;
-    await wait(450);
+    await wait(350);
   };
   /** Drags a toolbar block icon. */
   const drag = (id, block, placeOf) => dragTo(() => pointOf(tool(id)), viaToolbar(block), placeOf);
