@@ -106,7 +106,7 @@ tr:last-child td { border-bottom: 0; }
 
 <section>
   <div class="part">걱정되는 것: 클라우드로 가면 달님이 변할까</div>
-  <p class="lede">솔직하게 나누면 <b>머리는 같고, 공책 일부와 손발이 다릅니다.</b> 모델은 같은 모델이고 저장소의 CLAUDE.md · how-we-work · 훅 · 프로젝트 스킬은 clone과 함께 따라갑니다. 따라가지 않는 것은 이 PC에만 있는 것들입니다.</p>
+  <p class="lede">솔직하게 나누면 <b>모델은 같고, 메모리 일부와 도구가 다릅니다.</b> 모델은 같은 모델이고 저장소의 CLAUDE.md · how-we-work · 훅 · 프로젝트 스킬은 clone과 함께 따라갑니다. 따라가지 않는 것은 이 PC에만 있는 것들입니다.</p>
   <div class="grid2">
     <div class="panel"><h3 class="ok">같은 것</h3><ul>
       <li>모델(Opus · Sonnet · Fable)과 effort</li>
@@ -127,7 +127,7 @@ tr:last-child td { border-bottom: 0; }
       <li>사용자 스킬은 저장소에 커밋하거나 claude.ai에 켜면 클라우드에서도 읽힘</li>
     </ul></div>
   </div>
-  <p class="note">옮기지 않고 클라우드에서 일하면 같은 모델이라도 <b>지난 한 달 동안 받은 지적을 모르는 달님</b>이 됩니다. 그래서 무엇을 고르든 클라우드로 보내는 일은 "공책을 덜 보는 일"(정한 대로 하는 구현 · 테스트)부터가 안전합니다.</p>
+  <p class="note">옮기지 않고 클라우드에서 일하면 같은 모델이라도 <b>지난 한 달 동안 받은 지적을 모르는 달님</b>이 됩니다. 그래서 무엇을 고르든 클라우드로 보내는 일은 "메모리에 덜 기대는 일"(정한 대로 하는 구현 · 테스트)부터가 안전합니다.</p>
 </section>
 
 <section>
@@ -203,8 +203,8 @@ tr:last-child td { border-bottom: 0; }
         <path class="fig-dash" d="M200 168 H150"/><path class="fig-arrow" d="M146 168 l8 -5 v10z"/>
         <text class="fig-m" x="156" y="162">PR</text>
       </svg>
-      <p class="pros"><b>득</b> 결정 · 시안 · 눈으로 보는 일은 공책이 다 있는 PC에서, 정한 대로 하는 구현 · 테스트 · 밤샘 일은 PC가 꺼져도 클라우드에서. E2E가 PC와 다투지 않습니다.</p>
-      <p class="cons"><b>실</b> 클라우드 회의실의 보고가 상황실로 오지 않아 브랜치 · PR로 확인합니다. 브랜치 push 규칙을 고치고, setup 스크립트 · 공책 옮기기를 한 번 준비해야 합니다.</p>
+      <p class="pros"><b>득</b> 결정 · 시안 · 눈으로 보는 일은 메모리 · 도구가 다 있는 PC에서, 정한 대로 하는 구현 · 테스트 · 밤샘 일은 PC가 꺼져도 클라우드에서. E2E가 PC와 다투지 않습니다.</p>
+      <p class="cons"><b>실</b> 클라우드 회의실의 보고가 상황실로 오지 않아 브랜치 · PR로 확인합니다. 브랜치 push 규칙을 고치고, setup 스크립트 · 메모리 옮기기를 한 번 준비해야 합니다.</p>
     </div>
 
     <div class="opt">
@@ -231,7 +231,7 @@ tr:last-child td { border-bottom: 0; }
   <div class="part">2번을 고르면 해 볼 순서</div>
   <div class="steps">
     <div class="step">준비(회의실 하나, 코드 변경 작음): 저장소에 SessionStart 훅을 더해 클라우드일 때만(<code>CLAUDE_CODE_REMOTE=true</code>) <code>pnpm install</code> · Playwright Chromium을 깔고, PC 전용 훅은 클라우드에서 건너뛰게 합니다.</div>
-    <div class="step">공책 옮기기: 메모리 가운데 프로젝트 규칙을 how-we-work · CLAUDE.md로(대부분 이미 있음, 빠진 것만), 개인적인 것은 클라우드 환경의 setup 스크립트로. 홍월님이 claude.ai/code에서 환경(네트워크 "Limited", setup 스크립트)을 한 번 만듭니다.</div>
+    <div class="step">메모리 옮기기: 메모리 가운데 프로젝트 규칙을 how-we-work · CLAUDE.md로(대부분 이미 있음, 빠진 것만), 개인적인 것은 클라우드 환경의 setup 스크립트로. 홍월님이 claude.ai/code에서 환경(네트워크 "Limited", setup 스크립트)을 한 번 만듭니다.</div>
     <div class="step">규칙 고치기: "push는 마무리 때만"에 <code>claude/…</code> 작업 브랜치 push를 예외로, 클라우드 회의실은 끝나면 PR을 열고 상황실이 PR을 보고 merge.</div>
     <div class="step">시험 한 번: 정한 구현 하나(예: backlog의 작은 결함)를 클라우드 회의실에 맡겨, 시간 · 사용량 · 결과의 질을 PC 회의실과 비교. 그 뒤 계속할지 정합니다.</div>
     <div class="step">Remote Control은 1번과 상관없이 바로 켜 둘 수 있습니다(데스크톱 앱에서 <code>/remote-control</code>). 외출 중 상황실에 답할 때 씁니다.</div>
