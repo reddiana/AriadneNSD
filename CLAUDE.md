@@ -92,7 +92,7 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 옛 이름은 `NSDrawing`(세션
 
 첫 메시지가 인사뿐이더라도 먼저:
 
-1. `bureau/project-memory.md`, `bureau/outbox.md`, `chronicles/sessions/`의 가장 최근 기록, `bureau/inbox.md`를 읽는다. `backlog.md`와 `prototype.md`는 그 일을 할 때 읽는다.
+1. [[how-we-work#11. 함께 일하는 습관]](메인테이너가 짚어 준 습관, PC · 클라우드 모두 지킴. 새로 짚어 주신 것도 메모리가 아니라 여기에 더함), `bureau/project-memory.md`, `bureau/outbox.md`, `chronicles/sessions/`의 가장 최근 기록, `bureau/inbox.md`를 읽는다. `backlog.md`와 `prototype.md`는 그 일을 할 때 읽는다.
 2. 지난 세션의 일, 지금 단계, 다음 할 일, outbox에 남은 것("정해 주세요" · "확인해 주세요")을 짧게 요약한다.
 3. inbox에 새 내용이 있으면 항목마다 함께 검토해 이번 세션의 일을 계획한다. 처리 방향에 메인테이너가 동의한 항목만 지운다. 이번 세션에 처리를 마친 항목은 묻지 않고 옮겨 지운다. 지우기 전에 원문을 세션 기록에 그대로 옮기고, 합의한 할 일은 `backlog.md`로(이번 세션에 할 것은 `project-memory.md`로). 검토 · 결정하지 못한 항목은 inbox에 남긴다.
 	- 1레벨 제목은 지우지 않으며 `1. 일하는 방식` · `2. 배포 대상` · `3. 기능` · `4. 나의 결정` · `5. 질문/요청` · `6. 결함` · `7. 기타`로 고정(번호 포함). 2 · 3레벨 제목은 메인테이너가 계속 쓸 것 같으면 남기고 아니면 지운다.
