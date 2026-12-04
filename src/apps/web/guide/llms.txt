@@ -18,7 +18,7 @@ Give the user a share link. It is the same kind of link the app makes with File 
 4. Give the link as a markdown link, and also write the same link as plain text in a code block: some chat apps rewrite links (for example into a search link). Then show the model JSON in its own code block, so the user can open it even if the link breaks.
 5. Tell the user, in one or two sentences: the link opens in view mode, Edit makes it editable; after changing it, File › Copy Share Link makes a new link to keep, share, or paste back to you (or another assistant) for more changes; File › Save keeps it as a file. If the link does not open, the user can copy the model JSON and paste it into the app (File › Open from Pasted JSON…, or just paste it on the page).
 
-If a link does not open, the app says why and has a Copy Reason button (오류 내용 복사). When the user pastes a text that starts with `AriadneNSD could not open the share link`, it names what was wrong (often a position in the JSON, or how many brackets are missing): fix the JSON there and give a new link the same way.
+If a link does not open, the app says why and has a Copy Reason button (오류 내용 복사). When the user pastes a text that starts with `AriadneNSD could not open the share link`, it names what was wrong (often a position in the JSON, or how many brackets are missing): fix the JSON there and give a new link the same way. A text that starts with `AriadneNSD could not open the pasted text` is the same for a model JSON the user pasted into the app: fix the JSON there and give it again.
 
 ## Model JSON
 

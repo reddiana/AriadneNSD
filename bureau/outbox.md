@@ -2,7 +2,7 @@
 title: Outbox
 tags:
   - plan
-updated: 2026-11-28
+updated: 2026-12-04
 draft: false
 ---
 
@@ -21,22 +21,10 @@ draft: false
 
 ### 아키텍처 · 기술
 
-- 글자 폭 스파이크 M12를 Firefox(기기가 있으면 Safari)에서 열어 보기. 저장 파일에는 영향 없고, 그 브라우저의 글자 폭이 셈한 폭에서 얼마나 벗어나는지만 봄 → [[atelier/03-sketchbook/README|스케치북]] M12 · M13
+- 글자 폭 스파이크 M12를 Firefox(기기가 있으면 Safari)에서 열어 보기. 저장 파일에는 영향 없고, 그 브라우저의 글자 폭이 셈한 폭에서 얼마나 벗어나는지만 봄 → 시안 M12 https://claude.ai/artifact/FNoS6pjV1zjieBgMwN8HxT · 사본 `diary/assets/2026-10-13-text-width-spike.html` ([[atelier/03-sketchbook/README|스케치북]]의 M12)
 	- [ ] 열어 봄: 크게 벗어나지 않음
 	- [ ] 열어 봄: 크게 벗어남(본 것을 아래에)
 	- [ ] 보지 않기로 함(항목을 지움)
-
-### 문서 · 저장소 · 일하는 방식
-
-- 깨진 모델 JSON을 붙였을 때의 오류 글(`AriadneNSD could not open the pasted text (…)`)도 안내서 `llms.txt`에 한 줄 더할까? 지금은 공유 링크의 오류 글만 말함 → [[ux-decisions]] JP2
-	- [x] 더함(추천: AI가 오류를 보고 고쳐 다시 붙이게)
-	- [ ] 더하지 않음
-
-### 홍보
-
-- 교사 홍보: 써 봐 줄 정보 교사가 주변에 있는지(독일어 화면은 2026-11-28에 넣기로 함) → [[promotion#교사]]
-	- [ ] 있음(누구인지 · 어떻게 닿을지 아래에)
-	- [x] 없음(교사 홍보는 다른 길로)
 
 ## 확인해 주세요
 
@@ -51,8 +39,6 @@ draft: false
 
 - 3-4 테스트에서 표와 코드가 다른 두 칸(새 분기의 라벨, 새로 넣은 이름 입력 호출의 이름 × 새로 만든 직후): 예전부터 전체 선택으로 열려 코드는 그대로 두고 [[02-interaction-rules]]의 표를 "모두 선택한 채"로 맞춤 → [[2026-11-29-15-stage3-4-tests-finish]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 2-5에서 agy가 정하지 못한 둘: `withBranchList`의 라벨 겹침은 지금 그렇게 부르는 곳이 없어 backlog, `doc-index`의 `branches` 순서는 계약을 두지 않음 → [[2026-11-29-10-stage2-5-review]]
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 
 ### 2026-11-29, 3단계 스파이크에서 Claude가 정한 것
 
@@ -67,33 +53,20 @@ draft: false
 
 - 정리 회의실이 정한 것: sort(a)를 sort()로 고치면 인자가 사라짐, 빈 default 칸에서 접으면 "Case 블록의 안쪽"으로 알림, 병렬 처리 · 무한 반복의 알림 문구와 en · de 문구 → [[2026-11-28-22-cleanup-bl3-table-diffs]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 단계 진행을 상황실에 맡기심("각 단계를 알아서 진행해주세요. … 분신에게 필요하면 최고 등급의 최고 노력을 부여하세요.") → 2단계 스파이크(Fable · max)를 1단계와 나란히 시작(브랜치에서만, 문서만 merge), ADR 승인은 상황실이 위임으로 대신
-	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 0.6.5 push를 스파이크 · 설계 문서 정리 회의실이 끝난 뒤로 미룸, 1단계 묶음 1-1 ~ 1-3을 Sonnet 회의실로 시작, 회의실의 merge 승인을 상황실이 대신함
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 1단계 1-1 ~ 1-3 회의실이 정한 것: insertInside 대신 barredFolds 한 경로, core move는 좌우 이동만 남김 등 → [[2026-11-29-01-stage1-bundles-1-3]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 
 ### 2026-11-28 BL3 · BL4 · UN3 구현에서 Claude가 정한 것
 
-- BL3의 에디터 · 알림, 접힌 분기에 접기 영역 만들기, 호출 대상 바꾸기의 동작 → [[ux-decisions]]의 BL3 · BL4 · UN3("확인받지 않음"), 로컬 앱 http://localhost:5173 (push 뒤 사이트)
+- BL3의 에디터 · 알림, 접힌 분기에 접기 영역 만들기, 호출 대상 바꾸기의 동작 → [[ux-decisions]]의 BL3 · BL4 · UN3("확인받지 않음"), 로컬 앱 http://localhost:5173 (push 뒤 사이트), 정한 시안 M91(U1 · U2 · U5) https://claude.ai/artifact/FpRECNt8rHaVQRF45dve4S · 사본 `diary/assets/2026-11-28-interaction-abstraction-study.html`
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 
 ### 2026-11-28 세션 08(M87)에 Claude(에이전트)가 정한 것
 
-- 조작 원칙 점검(M87 F3 ~ F8)에서 에이전트가 정한 것: 명령 이름 "Case를 If로 바꾸기" 그대로, 상태 표시줄의 물음 기능은 걷어 냄, Shift+누름은 접기 영역을 끌지 않음, 펴 보인 호출 블록은 띠 · 아래 8px 밖으로는 드롭할 수 없음, 헤더 컨텍스트 메뉴에는 삽입 · 붙여넣기가 없음 → 로컬 앱 http://localhost:5173 , [[dr-0024-ten-interaction-principles|DR-0024]], [[2026-11-28-08-ux-principles]]
+- 조작 원칙 점검(M87 F3 ~ F8)에서 에이전트가 정한 것: 명령 이름 "Case를 If로 바꾸기" 그대로, 상태 표시줄의 물음 기능은 걷어 냄, Shift+누름은 접기 영역을 끌지 않음, 펴 보인 호출 블록은 띠 · 아래 8px 밖으로는 드롭할 수 없음, 헤더 컨텍스트 메뉴에는 삽입 · 붙여넣기가 없음 → 로컬 앱 http://localhost:5173 , 시안 M87 https://claude.ai/artifact/KGGZjKgapKTnDW6aXruM5J · 사본 `diary/assets/2026-11-28-ux-principles-audit.html`, [[dr-0024-ten-interaction-principles|DR-0024]], [[2026-11-28-08-ux-principles]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- F5(결과 기호도 실행 취소 대상)는 Claude가 추천대로 정함 → [[2026-11-28-08-ux-principles]]
+- F5(결과 기호도 실행 취소 대상)는 Claude가 추천대로 정함 → 시안 M87의 F5 https://claude.ai/artifact/KGGZjKgapKTnDW6aXruM5J, [[2026-11-28-08-ux-principles]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-
-### 2026-11-28 세션 06 · 07에 Claude(에이전트)가 정한 것
-
-- 접기 영역 곁의 드롭(M86)에서 에이전트가 정한 것: 접기 영역 끝의 드롭 줄은 바깥 3px · 안쪽 끝 6px, 감싼 접기 영역은 그대로 받아들임, 접기 영역이 겹치면 가장 안쪽이 안쪽 끝인지 밖인지를 정함, T-1586의 감싸기 확인 위치를 아래로 9px → [[ux-decisions]] DF1, `905a08d`
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 시간 테스트: 환경 변수 이름 `SKIP_TIMING`, T-0171의 시간 제한 60초 → `1b7b814`
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 상황실을 넘길 때(마무리 10번)는 새 세션을 맨 위로 떼어(detach) 새 상황실로 삼고 지금 상황실은 보관 → [[dr-0023-hub-and-side-sessions|DR-0023]]
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 
 ### 2026-11-28 세션 04(곁가지)에 Claude가 정한 것
 
@@ -102,12 +75,8 @@ draft: false
 
 ### 2026-11-28 세션 03에 Claude(에이전트)가 정한 것
 
-- 드롭 표시(M85)의 흰 테두리는 어두운 종이에서는 종이 색(흰색은 너무 튐). 고대비 테마(검은 종이)에서는 검정 테두리가 되며 아직 눈으로 보지 않음 → `a920b40`
+- 드롭 표시(M85)의 흰 테두리는 어두운 종이에서는 종이 색(흰색은 너무 튐). 고대비 테마(검은 종이)에서는 검정 테두리가 되며 아직 눈으로 보지 않음 → 시안 M85 https://claude.ai/artifact/Psd323PXgcsTTKFWmpZFZ9 · 사본 `diary/assets/2026-11-28-drop-indicator-study.html`, `a920b40`
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 독일어에서 에이전트가 정한 것: 용어 Struktogramm · Anweisung · Verzweigung · Fallauswahl · Endlosschleife · Aussprung · Parallelverarbeitung · Methode · Ereignis · Faltbereich, 메뉴 Datei · Bearbeiten · Diagramm · Ansicht · Hilfe, 삽입은 "Block darunter/darüber einfügen"(붙여넣기 "Darunter einfügen"과 겹치지 않게), 키 이름 `Ctrl` · `Shift`는 영어 그대로(툴팁만 Strg · Umschalt), 소개(`/about`) 링크는 "(Englisch)". 사용법 번역은 독일어를 아는 사람이 한 번 읽으면 좋음 → `188da36` `85071c4` `5cd33cf`
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 동영상(폭 864px)에서 영어 · 독일어는 툴바가 두 줄로 접혀 "Examples" · "Beispiele"가 아랫줄로 감(한국어는 한 줄). 앱의 반응형 그대로 녹화 → `787fafd`
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 블록 셋의 남은 일에서 에이전트가 정한 것: 갤러리 · 예제 14곳의 `while True` · `break` · `continue` · 중간 `return`을 무한 반복 · 탈출로(끝의 `return`은 처리 블록 그대로, 탈출 글자에 원래 주석을 그대로), 병렬 처리로 바꿀 곳은 없음(raft의 "피어마다"는 반복), 새 갤러리 항목 생산자-소비자(고전 선반, 22 → 23개), 스킬 안내에 `throw` · 이른 `return`도 탈출 · `Promise.all` · 스레드 시작과 기다림은 병렬 처리, 사용법 새 그림(무한 반복 안의 `receive` · 탈출 `break` + 병렬 처리 "shut down") → 로컬 앱 http://localhost:5173 , `3b0ee89` `3e45ba6` `1bd6271`
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 화면 언어: `kok-IN`처럼 `ko`로 시작하지만 다른 언어는 이제 영어(BCP 47 앞부분으로 판정), 설정 명세 상수의 기본값은 `en` 그대로 두고 설정 창에만 실제 언어를 넣음 → [[2026-11-28-03-locale-blocks-impl]]
@@ -117,13 +86,7 @@ draft: false
 
 ### 2026-11-28 세션 02에 Claude가 정한 것
 
-- 독일어 그림 글자: If 갈래 "ja · nein"(de.wikipedia의 DIN 그림), Case의 default "sonst" → [[ux-decisions]]
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 탈출 블록은 위치를 검사하지 않고(반복 밖에도 넣을 수 있음), `continue`도 같은 블록에 적는다 → M80 X2
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 병렬 처리의 갈래 조작은 Case를 따른다(더하기 · 지우기 · 옮기기, 최소 둘, 라벨 없음, 새로 넣으면 빈 갈래 둘) → M81 P2
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 무한 반복의 위 · 아래 띠 두께는 왼쪽 띠 폭(22px) → M79
+- 무한 반복의 위 · 아래 띠 두께는 왼쪽 띠 폭(22px) → 시안 M79 https://claude.ai/artifact/G3TYprDPbqavA6oEHERrK8 · 사본 `diary/assets/2026-11-28-endless-loop-study.html`
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 
 ### 2026-11-03 세션 06에 Claude(에이전트)가 정한 것
@@ -134,8 +97,6 @@ draft: false
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 커버리지를 세는 방식(여러 줄 문장 안의 줄은 가장 안쪽 문장으로) → [[test-coverage]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 시간을 재는 T-0007(AT-05)은 커버리지를 기록할 때만 건너뜀 → [[02-test-architecture#5. 도구와 CI]]
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 새 Method로 빼기에서 Claude가 정해 둔 것 → M54의 표(https://claude.ai/artifact/J11wWw9DVKUZkUP2ubT94n, `diary/assets/2026-11-03-extract-method-study.html`)
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 브라우저 안의 문서에서 Claude가 정해 둔 것 → M55의 표(https://claude.ai/artifact/CLz2Y1yXLYJfdn6q27Y1PV, `diary/assets/2026-11-03-browser-storage-study.html`). BS1이 2번이 되어 메뉴 이름과 US1 버튼은 구현 때 맞춤
@@ -184,7 +145,6 @@ draft: false
 
 - 측정 구간 여덟과 예산, 합격은 전체 p95로만, "개발 기계 + CPU 4배 감속" → [[03-quality-attribute-scenarios#QA-07 편집 반응 시간]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- AT-05를 고칠 길: "바뀐 블록만 DOM에 반영"을 할지(구조를 바꾸는 일) → 2026-11-27 함(M77 Q4), [[backlog#리팩토링]] (답 받음, 마무리 때 옮김)
 - 목표의 근거와 21쌍의 중요도 × 난이도 → [[03-quality-attribute-scenarios#1. 목록]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 민감점 S-01 ~ 05 · 상충점 T-01 ~ 05의 목록과 ID 방식 → [[01-architecture#8.1 민감점]]
@@ -204,30 +164,24 @@ draft: false
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - CB13: 분기 전체가 Method의 접기 영역 하나이면 그 접기 영역을 접음 → [[ux-decisions#CB13. 펴 보인 곳의 접힘은 그 자리의 것|CB13]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 호출 블록 `lost`의 `file?` 필드가 필요한지 → [[01-model]]
-	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 풀기 뒤의 선택(분기 라벨 · 빈 default 칸이면 나온 블록들, 접기 영역이면 그 영역) → [[ux-decisions]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 풀기를 분기 라벨 · 접기 영역 · 빈 default 칸의 컨텍스트 메뉴에도 보임 → [[ux-decisions]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 결과 기호는 문서 설정에서 테마 바로 앞, 보기 전용 문서에서는 거절 → [[ux-decisions]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- `pnpm check`가 실패하는 채로 push함(T-0171 · T-1126은 나란히 돌 때만 실패, CI · Pages는 성공) → [[2026-11-18-01-docs-language-audit#마지막 검사 (2026-11-19 새벽, 커밋 aa2c710)]]
-	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 
 ### 2026-11-21 세션에 Claude(에이전트)가 정한 것
 
 - TB3: 이유는 첫 감싸기 명령의 것, 흐린 동안에도 접근성 이름은 "감싸기", 메뉴가 열린 채 흐려지면 닫음 → [[ux-decisions#TB3. 감쌀 것이 없을 때의 감싸기 ▾|TB3]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- M57: 화면 문구를 용어 규칙에 맞춤, `#ns1.` 링크도 알아봄, 선택 없이도 붙여넣기가 흐리지 않음, `Ctrl`+`Enter` 열기, 사용법에서 뺀 항목 → [[ux-decisions]] JP1 ~ RQ2
+- M57: 화면 문구를 용어 규칙에 맞춤, `#ns1.` 링크도 알아봄, 선택 없이도 붙여넣기가 흐리지 않음, `Ctrl`+`Enter` 열기, 사용법에서 뺀 항목 → [[ux-decisions]] JP1 ~ RQ2, 시안 M57 https://claude.ai/artifact/QzYU7rsi5r15Xevc6XNgYm · 사본 `diary/assets/2026-11-10-ai-paste-study.html`
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - CB14 · ADR-0047: "이미 복사함" 표시 `b4/`, 복사의 실행 취소, 예전 파일은 열 때 복사 → [[0047-copy-method-folds-at-first-open|ADR-0047]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - UN1 · ADR-0048: 접고 펴기의 실행 취소 단계, 저장 안 됨(●) 표시, 대상이 아닌 것 → [[0048-folding-is-undoable|ADR-0048]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 펴 보인 곳에서 다른 자리를 `Shift`+클릭하면 그 블록만 선택, 펴 보인 블록은 끌어 옮기지 않음 → [[02-interaction-rules]]
-	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 토큰 절약으로 CLAUDE.md · outbox · status를 줄임(`5bd7010` `2eabe73` `c7bfcd6`): 빠진 것이 없는지 한 번 훑어보기. CLAUDE.md는 18KB에서 멈춤(긴 절차를 how-we-work로 옮기면 2 ~ 3KB 더 줄지만 그때마다 따로 읽어야 함) → [[2026-11-21-02-clear-and-tokens]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 호출 블록 변경에서 에이전트가 정한 것: 새 Method는 마지막 Method 뒤, 만든 뒤 헤더를 선택, 같은 이름의 Method가 있으면 잇기, `readOther`를 모든 셸에서 뺌, 예전 파일의 `lost` · `external`은 저장하면 바이트가 바뀜 → [[ux-decisions#CB15. Method 만들기|CB15]], [[0049-call-without-method-is-named|ADR-0049]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
@@ -250,8 +204,6 @@ draft: false
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 사용법 동영상에서 정한 것: 동영상 아래 짧은 설명 둘과 안내 한 줄의 문구, 탭 폭 680px, 마우스판의 딱지 자리(상태 표시줄 위 오른쪽) → [[ux-decisions#MV1. 사용법의 힙 정렬 동영상|MV1]], https://ariadnensd.com/manual/ko/#tour
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 갤러리로 가는 링크에서 에이전트가 정한 것: 앱 도움말 메뉴에 구분선 · 단축키 없음, 아래 항목은 한 칸씩 내려감, 영어 이름 "Algorithm gallery" → [[ux-decisions#GL2. 갤러리로 가는 링크|GL2]]
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 
 ### 2026-11-26 세션에 Claude(에이전트)가 정한 것
 
@@ -261,22 +213,6 @@ draft: false
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 - 정보 창: 문자 로고가 이름 글자 줄을 대신함(이름은 창 제목에 글자로), 문자 로고는 라이트 · 다크 같은 회갈색이라 다크에서 조금 흐림 → [[2026-11-26-01-menu-about-drop]]
 	- [ ] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-
-### 2026-11-27 세션에 Claude(에이전트)가 정한 것
-
-- 확대 · 축소 묶음: 100%에서도 가운데 칸은 흐리지 않음, 문구 "100%로" · 묶음 이름 "확대 · 축소", 휠은 50px마다 한 단계(줄 단위 16px, 방향을 바꾸면 새로 셈) → [[2026-11-27-01-zoom-buttons]]
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 매듭에서 push를 빼면서 전체 검사(`test-list:strict` · `check` · `e2e`)도 마무리로 옮김. 매듭 때도 검사를 원하시면 알려 주세요 → [[2026-11-27-02-knot-without-push]]
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-
-### 2026-11-27 세션 03에 Claude(에이전트)가 정한 것
-
-- 리팩토링: 웹 셸은 `ShellContext` 하나를 부분들이 함께 씀, 편집 명령은 묶음 파일이 명령 객체를 돌려주고 예전 차례로 이음, 세션 · 캔버스는 도우미 클래스가 좁은 host 타입을 받음(타입 import도 순환으로 세는 depcruise 때문) → [[2026-11-27-03-refactoring]]
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 영어 `/about`: Quartz의 화면 글자(탐색기 · 툴바)는 한국어로 남음, 문서 페이지의 사이트 이름은 한국어 소개(`/about/ko`)로 감, 앱 정보 창의 "문서"는 화면 언어를 따름 → http://localhost:8080/about (push 뒤 https://ariadnensd.com/about)
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
-- 문서 현행화: README 로드맵의 "Claude 스킬 베타 (지금)" 줄과 웹 1.0 줄의 문구 → [README](https://github.com/reddiana/AriadneNSD#roadmap)
-	- [x] [[name-story#함께 일하는 Claude의 이름: 달|다이달로스]] 의견 수용
 
 ### 2026-11-27 세션 04에 Claude가 정한 것
 
