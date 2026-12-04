@@ -301,6 +301,8 @@ sequenceDiagram
 
 - 커밋은 Claude가 필요할 때마다 묻지 않고 합니다(예: 결정 하나를 반영한 뒤, inbox의 원문을 지키려고). 커밋하지 않은 것은 git으로 되살릴 수 없습니다.
 - **push는 마무리 때만** 합니다. push하면 사이트가 다시 빌드되어 공개되기 때문입니다. 매듭은 커밋까지만 합니다(2026-11-27).
+- 예외는 클라우드 회의실의 작업 브랜치입니다. 클라우드 세션은 GitHub에서 브랜치를 받아 일하고 결과를 브랜치로 돌려주므로, 자기 `claude/…` 브랜치를 push하고 PR을 엽니다. 사이트는 `main`에서만 빌드되어 공개되지 않고, PR에는 CI가 E2E까지 돌립니다. 상황실이 그 PR을 보고 `main`에 merge합니다(2026-12-05 → [[dr-0026-cloud-for-settled-work|DR-0026]]).
+- 클라우드 세션이 시작하면 SessionStart 훅(`.claude/scripts/cloud-session-start.sh`)이 Node 24 · 의존성 · Playwright의 Chromium을 깔고, 문서 검사 훅이 쓸 `python`을 맞춥니다. PC에서는 아무것도 하지 않고 바로 끝납니다.
 - 커밋 메시지는 Conventional Commits 꼴의 머리에 한국어 본문입니다 → [[dr-0017-code-language-and-commits|DR-0017]]
 
 ## 9. 정합성 지키기
