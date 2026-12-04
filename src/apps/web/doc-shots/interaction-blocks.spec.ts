@@ -153,7 +153,7 @@ async function paperBox(page: Page): Promise<Box> {
   return box;
 }
 
-test('the ten kinds of blocks', async ({ page }) => {
+test('the nine kinds of blocks', async ({ page }) => {
   const m = one([
     proc('센서 값을 읽는다'),
     ifBlock('온도 > 30', [proc('팬 켜기')], [proc('팬 끄기')]),
@@ -163,7 +163,6 @@ test('the ten kinds of blocks', async ({ page }) => {
       ['default', [proc('오류 기록')]],
     ]),
     loop('while', 'i < n', [proc('i 증가')]),
-    loop('while', 'for i ← 0 to n − 1', [proc('합 ← 합 + a[i]')]),
     loop('doWhile', '입력이 없다', [proc('다시 읽기')]),
     endless([proc('상태 점검')]),
     exitBlock('return 0'),
@@ -177,7 +176,6 @@ test('the ten kinds of blocks', async ({ page }) => {
     ['온도 > 30'],
     ['모드'],
     ['i < n'],
-    ['for i ← 0 to n − 1'],
     ['입력이 없다'],
     ['상태 점검', 'ArrowLeft'],
     ['return 0'],
