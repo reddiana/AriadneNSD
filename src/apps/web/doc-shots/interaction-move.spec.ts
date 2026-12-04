@@ -497,31 +497,47 @@ test('insert at the end of a fold region', async ({ page }) => {
 // ---------------------------------------------------------------------------------------------
 // Letting go of the selection
 
-test('Esc twice lets go of the selection', async ({ page }) => {
+test('Esc goes out one level at a time, then lets go of the selection', async ({ page }) => {
   resetBlockIds();
-  await open(page, scene([proc('읽기'), proc('보정'), proc('기록')]));
+  await open(page, scene([proc('읽기'), loop('while', '남은 줄', [proc('보정')]), proc('기록')]));
   await select(page, '보정');
-  const picked = await drawingPng(page);
-  await page.keyboard.press('Escape');
-  await settle(page);
-  const note = await statusText(page);
-  // eslint-disable-next-line no-console -- the doc-shot run tells the notice
-  console.log(`NOTE esc: ${note}`);
-  const once = await drawingPng(page);
-  await page.keyboard.press('Escape');
-  await settle(page);
-  const twice = await drawingPng(page);
+  const shots: Shot[] = [await drawingPng(page)];
+  let note = '';
+  for (let press = 0; press < 4; press += 1) {
+    await page.keyboard.press('Escape');
+    await settle(page);
+    if (press === 2) {
+      note = await statusText(page);
+      // eslint-disable-next-line no-console -- the doc-shot run tells the notice
+      console.log(`NOTE esc: ${note}`);
+    }
+    shots.push(await drawingPng(page));
+  }
+  const [picked, loopShot, body, again, cleared] = shots;
+  if (
+    picked === undefined ||
+    loopShot === undefined ||
+    body === undefined ||
+    again === undefined ||
+    cleared === undefined
+  ) {
+    throw new Error('no shots');
+  }
   await stepStrip(
     page,
     'interaction-move-esc.png',
     [
       { ...picked, caption: '블록을 선택' },
-      { ...once, caption: '한 번: 알림만', note },
-      { ...twice, caption: '연속 두 번: 선택이 풀림' },
+      { ...loopShot, caption: '상위 블록' },
+      { ...body, caption: '본문 전부' },
+      { ...again, caption: '더 위가 없음: 알림', note },
+      { ...cleared, caption: '선택이 풀림' },
     ],
     [
       { keys: ['Esc'], label: '첫 번째' },
       { keys: ['Esc'], label: '두 번째' },
+      { keys: ['Esc'], label: '세 번째' },
+      { keys: ['Esc'], label: '네 번째' },
     ],
   );
 });
