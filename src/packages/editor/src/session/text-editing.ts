@@ -171,7 +171,7 @@ export class TextEditing {
       return;
     }
     this.session.select(selectBlock(this.session.index(), editing.extracted.call));
-    if (isTaken) {
+    if (isTaken && editing.extracted.count > 0) {
       this.notifyExtracted(editing.field.diagram, editing.extracted);
     }
   }

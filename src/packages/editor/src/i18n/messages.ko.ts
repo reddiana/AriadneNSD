@@ -300,6 +300,8 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'drag.wrap.doWhile': 'Do-While로 감싸기',
   'drag.wrap.endless': '무한 반복으로 감싸기',
   'drag.wrap.parallel': '병렬 처리로 감싸기',
+  'drag.extract': '새 Method로 빼기',
+  'drag.newMethod': '새 Method에 넣기',
   'setting.uiLocale': '화면 언어',
   'setting.uiLocale.en': 'English',
   'setting.uiLocale.ko': '한국어',

@@ -60,7 +60,11 @@ export type Editing = {
   readonly joins?: Doc;
 };
 
-/** What "새 Method로 빼기" left: the call block in place and how many blocks went. */
+/**
+ * What "새 Method로 빼기" left: the call block in place and how many blocks went. A count of 0 is
+ * a new Method made around a new block dropped on the empty space (M105 Q5): `call` is that
+ * block, selected when the name field closes, and nothing is said.
+ */
 export type Extracted = { readonly call: Id; readonly count: number };
 
 /** The editor's state (03-editor 2). Immutable: every change makes a new object. */
