@@ -3,7 +3,7 @@
 // downloads none of them (QA-09). The rules are the shell catalog's (coding guide 8).
 
 import type { CatalogEntry, Locale } from '@ariadne-nsd/core';
-import { catalogEntriesOf } from '@ariadne-nsd/core';
+import { catalogEntriesOf, fillPlaceholders } from '@ariadne-nsd/core';
 
 const english = {
   'perf.title': 'Check mode: edit response time (AT-05)',
@@ -199,10 +199,7 @@ export function perfMessage(
   key: PerfMessageKey,
   values: Readonly<Record<string, string | number>> = {},
 ): string {
-  return catalogs[locale][key].replaceAll(/\{(\w+)\}/g, (match, name: string) => {
-    const value = values[name];
-    return value === undefined ? match : String(value);
-  });
+  return fillPlaceholders(catalogs[locale][key], values);
 }
 
 /** Every key of the check mode catalog in every screen language, for checks (QA-13). */

@@ -13,7 +13,7 @@
 // - The UI keeps its own strings (menus, dialogs) in `ui/messages.ts`. A key lives in one
 //   catalog only; the UI formats a key with its catalog first, then with `formatMessage`.
 import type { CatalogEntry, Locale, NewBlockKind, WrapKind } from '@ariadne-nsd/core';
-import { lazyCatalog } from '@ariadne-nsd/core';
+import { fillPlaceholders, lazyCatalog } from '@ariadne-nsd/core';
 
 import type { MessageKey } from './messages.en';
 import { english } from './messages.en';
@@ -76,9 +76,7 @@ export function formatMessage(locale: Locale, value: Message): string {
     return key;
   }
   const text = catalogs.table(locale)[key];
-  return text.replace(/\{(\w+)\}/g, (whole, name: string) =>
-    name in params ? String(params[name]) : whole,
-  );
+  return fillPlaceholders(text, params);
 }
 
 /** Every key with its text in every screen language, for checks (QA-13). */
