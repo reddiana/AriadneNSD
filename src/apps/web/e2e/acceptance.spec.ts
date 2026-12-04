@@ -118,7 +118,7 @@ test.describe('in-memory files (Chromium: File System Access)', () => {
     expect(await writtenText(page, 'Untitled.ns.svg')).toBe(first);
   });
 
-  test('T-0003 · AT-03: six block kinds, wrap and unwrap, copy and paste, add and delete branches, edit an If label', async ({
+  test('T-0003 · AT-03: five block kinds, wrap and unwrap, copy and paste, add and delete branches, edit an If label', async ({
     page,
   }) => {
     await processBlocks(page, 'start', 'p1');

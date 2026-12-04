@@ -48,7 +48,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 | --- | --- | :---: |
 | T-0001 | 새 다이어그램을 만들고, 블록을 삽입하고, 저장한다 | [[01-requirements#^at\|AT-01]] |
 | T-0002 | 저장한 파일을 다시 열면 같은 그림이고, 다시 저장하면 같은 바이트다 | [[01-requirements#^at\|AT-02]] |
-| T-0003 | 블록 종류 여섯, 감싸기와 풀기, 복사와 붙여넣기, 분기 삽입과 삭제, If 라벨 편집 | [[01-requirements#^at\|AT-03]] |
+| T-0003 | five block kinds, wrap and unwrap, copy and paste, add and delete branches, edit an If label | [[01-requirements#^at\|AT-03]] |
 | T-0004 | 키보드만으로 AT-01 | [[01-requirements#^at\|AT-04]], [[01-requirements#^r-nfr\|R-NFR-05]] |
 | T-0005 | `a`+`i` 바로 뒤에 입력한 텍스트는 쉬지 않고 쳐도 새 블록에 들어간다 | [[01-requirements#^at\|AT-04]] |
 | T-0006 | 텍스트를 입력하는 중의 `Ctrl`+`S`는 편집을 완료하고 저장한다 | [[01-requirements#^at\|AT-04]] |
