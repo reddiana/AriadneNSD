@@ -23,6 +23,13 @@ import { selectBlock, selectFold, selectedBlocks, targetOf } from '../state/sele
 import type { Hit, Point } from './hit-test';
 import { contains, hitTest } from './hit-test';
 
+/**
+ * The part of a branch label, on each side, that means "a new branch beside it" (M101 Q1): a
+ * quarter of the label's width, but at least `labelEdgeMin` and at most `labelEdgeMax` (px).
+ */
+export const labelEdgeMin = 8;
+export const labelEdgeMax = 16;
+
 /** The band at the top and bottom of a block that means "between blocks" (px). */
 export const betweenBand = 8;
 
@@ -76,7 +83,12 @@ export type DropMark =
   /** Between blocks: a 2px line with 4px ticks at both ends. */
   | { readonly kind: 'line'; readonly x: number; readonly y: number; readonly width: number }
   /** On a block: a 2px border 1px inside it. */
-  | { readonly kind: 'outline'; readonly box: Box };
+  | { readonly kind: 'outline'; readonly box: Box }
+  /**
+   * Between branches (M101 Q1): the line turned upright, at the edge a new branch is made at,
+   * from the top of the branch's label to the bottom of its column.
+   */
+  | { readonly kind: 'bar'; readonly x: number; readonly y: number; readonly height: number };
 
 /** A possible drop. `wraps` names the block kind when the drop wraps, for the cursor's label. */
 export type Drop = {
@@ -137,7 +149,7 @@ export function findDrop(
  * the block pointed at.
  */
 export function zoneAt(layout: LayoutResult, index: DocIndex, point: Point): Pointed | null {
-  const hit = hitTest(layout, index, point);
+  const hit = labelUnder(layout, index, hitTest(layout, index, point), point);
   const atEnd = bodyEndOf(layout, hit, point);
   if (atEnd !== null) {
     return atEnd;
@@ -189,15 +201,58 @@ export function zoneAt(layout: LayoutResult, index: DocIndex, point: Point): Poi
   if (part !== 'on') {
     return { zone: { kind: 'beside', element, side: part }, box, line: 'edge' };
   }
-  // A branch label is its branch, as for the keys (interaction rules T1, UX BL5).
+  // A branch label is its branch, as for the keys (interaction rules T1, UX BL5); its left and
+  // right edges are beside it: a new branch there (M101 Q1).
   if (hit.kind === 'branchLabel' && hit.branch !== null) {
+    const element: Selection = { kind: 'branchLabel', branch: hit.branch };
+    const side = labelEdgeOf(hit.box, point);
     return {
-      zone: { kind: 'on', element: { kind: 'branchLabel', branch: hit.branch }, near },
+      zone: side === null ? { kind: 'on', element, near } : { kind: 'beside', element, side },
       box: hit.box,
       line: 'edge',
     };
   }
   return { zone: { kind: 'on', element, near }, box, line: 'edge' };
+}
+
+/**
+ * Which edge of a branch label a point is on, `before` for the left one, or `null` in the middle
+ * (M101 Q1).
+ */
+function labelEdgeOf(label: Box, point: Point): Side | null {
+  const edge = Math.min(labelEdgeMax, Math.max(labelEdgeMin, label.width / 4));
+  if (point.x < label.x + edge) {
+    return 'before';
+  }
+  return point.x > label.x + label.width - edge ? 'after' : null;
+}
+
+/**
+ * The corners of a parallel block's top bar are drawn over the labels of its first and last
+ * branch (the fork and join marks), and a click there selects the block. For a drop they are
+ * part of the label: its edge, a new branch beside it (M101 Q1).
+ */
+function labelUnder(
+  layout: LayoutResult,
+  index: DocIndex,
+  hit: Hit | null,
+  point: Point,
+): Hit | null {
+  if (hit?.kind !== 'block' || !hit.isHead || !index.blocks.has(hit.block)) {
+    return hit;
+  }
+  for (const region of layout.regions) {
+    if (
+      region.kind === 'branchLabel' &&
+      region.branchId !== null &&
+      region.blockId === hit.block &&
+      contains(region.box, point) &&
+      hit.box.width < region.box.width
+    ) {
+      return { kind: 'branchLabel', block: hit.block, branch: region.branchId, box: region.box };
+    }
+  }
+  return hit;
 }
 
 /**
@@ -367,6 +422,37 @@ function labelMark(layout: LayoutResult, label: Box, branch: Id): DropMark {
   return { kind: 'outline', box: union(column === undefined ? [label] : [label, column]) };
 }
 
+/** The label and the column of a branch, as one box. */
+function branchSpan(layout: LayoutResult, branch: Id, label: Box | null): Box | null {
+  const own = layout.regions.find((r) => r.kind === 'branchLabel' && r.branchId === branch);
+  const boxes = [label ?? own?.box, layout.boxes.get(branch)].filter((b) => b !== undefined);
+  return boxes.length === 0 ? null : union(boxes);
+}
+
+/**
+ * The line of a new branch made beside a branch label (M101 Q1), upright where the new branch
+ * will be: at the right edge of the branch, at the left edge of a default (the new branch is made
+ * before it), and between the two branches of an If, whose new branch is made second.
+ */
+function branchBar(
+  layout: LayoutResult,
+  index: DocIndex,
+  label: Box,
+  spot: Extract<PutSpot, { kind: 'newBranch' }>,
+): DropMark {
+  const place = index.branches.get(spot.branch);
+  const isIf = place?.block.kind === 'if';
+  const isRight = isIf || (place?.isDefault !== true && spot.side === 'after');
+  const edge = place?.block.kind === 'if' ? place.block.yes.id : spot.branch;
+  const span = branchSpan(layout, edge, edge === spot.branch ? label : null) ?? label;
+  return {
+    kind: 'bar',
+    x: isRight ? span.x + span.width : span.x,
+    y: span.y,
+    height: span.height,
+  };
+}
+
 /**
  * How a drop at a spot is shown (visual design 7.1): an outline where what is dropped takes the
  * place of something (an empty block, a new branch, the empty default cell), otherwise a line
@@ -375,7 +461,9 @@ function labelMark(layout: LayoutResult, label: Box, branch: Id): DropMark {
 function markOf(layout: LayoutResult, index: DocIndex, pointed: Pointed, spot: PutSpot): DropMark {
   const { zone, box } = pointed;
   if (spot.kind === 'newBranch') {
-    return labelMark(layout, box, spot.branch);
+    return zone.kind === 'beside'
+      ? branchBar(layout, index, box, spot)
+      : labelMark(layout, box, spot.branch);
   }
   if (spot.kind === 'defaultCell') {
     return { kind: 'outline', box };

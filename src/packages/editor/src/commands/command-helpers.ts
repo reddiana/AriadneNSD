@@ -427,7 +427,7 @@ export function commandContext(deps: CommandDeps): CommandContext {
         // What is put takes the place of the new branch's empty block.
         return runInsertBranch(
           spot.branch,
-          side,
+          spot.side,
           (made, branch, ids) =>
             op(made, { to: emptyOfNewBranch(made, branch), side: 'after' }, ids),
           inBranch === 'filled' ? after : undefined,

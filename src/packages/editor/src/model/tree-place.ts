@@ -112,7 +112,7 @@ export function placeInsideEnd(tree: ContainerTree, fold: Id): Insertion | null 
  */
 export type PutSpot =
   | { readonly kind: 'place'; readonly place: Insertion }
-  | { readonly kind: 'newBranch'; readonly branch: Id }
+  | { readonly kind: 'newBranch'; readonly branch: Id; readonly side: Side }
   | { readonly kind: 'defaultCell'; readonly block: Id };
 
 /** Where inserting or pasting on a selection puts the blocks: one row of the table each. */
@@ -147,7 +147,7 @@ export function spotOf(
     case undefined:
       return at(current === null ? null : placeAtEnd(tree, current), true);
     case 'branchLabel':
-      return { kind: 'newBranch', branch: selection.branch };
+      return { kind: 'newBranch', branch: selection.branch, side };
     case 'missingDefault':
       return { kind: 'defaultCell', block: selection.block };
     case 'head':

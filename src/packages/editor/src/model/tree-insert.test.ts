@@ -225,7 +225,11 @@ describe('the table of places (C2)', () => {
     expect(at(selectRange(index, 'b1', 'b2'), 'before')).toMatchObject({
       place: { to: 'b1', side: 'before', inside: 'f1', besideEmpty: true },
     });
-    expect(at({ kind: 'branchLabel', branch: 'r1' })).toEqual({ kind: 'newBranch', branch: 'r1' });
+    expect(at({ kind: 'branchLabel', branch: 'r1' })).toEqual({
+      kind: 'newBranch',
+      branch: 'r1',
+      side: 'after',
+    });
     expect(at({ kind: 'missingDefault', block: 'k' })).toEqual({
       kind: 'defaultCell',
       block: 'k',

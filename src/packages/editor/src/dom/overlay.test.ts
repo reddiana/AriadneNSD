@@ -221,6 +221,27 @@ describe('overlayContent: what the edit layer draws', () => {
     );
   });
 
+  it('T-2524: a drop between branches is the same line upright, arrowheads 7px past both ends', () => {
+    const { svg } = overlayOf(contentOf([proc('b1')]), {
+      drop: {
+        action: {
+          kind: 'put',
+          source: { kind: 'new', blockKind: 'if' },
+          spot: { kind: 'newBranch', branch: 'b1', side: 'after' },
+        },
+        mark: { kind: 'bar', x: 50, y: 20, height: 60 },
+        wraps: null,
+      },
+    });
+    expect(svg).toBe(
+      [
+        '<line x1="50" y1="13" x2="50" y2="87" stroke="#ffffff" stroke-width="8"/>',
+        '<line x1="50" y1="19" x2="50" y2="81" stroke="#d0500b" stroke-width="4"/>',
+        '<path d="M44,13 l6,8 l6,-8 z M44,87 l6,-8 l6,8 z" fill="#d0500b" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>',
+      ].join(''),
+    );
+  });
+
   it('T-0653: a drop on a block is a 4px outline on a white 8px halo, both centered 4px inside it', () => {
     const { svg } = overlayOf(contentOf([proc('b1')]), {
       drop: {
