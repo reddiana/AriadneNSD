@@ -141,6 +141,8 @@ async function open(page: Page, body: Json[]): Promise<void> {
 /** Clicks a drawn text: selects its block. */
 async function pick(page: Page, text: string): Promise<void> {
   await drawnText(page, text).click();
+  // Away from the block, so the picture shows no hover outline.
+  await page.mouse.move(page.viewportSize()?.width ?? 0, 300);
 }
 
 /** Lets go of the selection (Esc goes one level outward until nothing is selected). */
