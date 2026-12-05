@@ -47,6 +47,13 @@ export const blockOf = {
     text: 'band',
     branches: [branch('r1', [proc('i1')]), branch('r2', [proc('i2')])],
   } satisfies Block,
+  try: {
+    id: 'x',
+    kind: 'try',
+    body: seq([proc('i1')]),
+    catches: [arm('r1', 'e', [proc('i2')])],
+    finally: null,
+  } satisfies Block,
   call: localCall('d2'),
 } as const;
 

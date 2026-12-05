@@ -6,7 +6,7 @@ aliases:
 tags:
   - requirements
 status: 초안
-updated: 2026-11-27
+updated: 2026-12-05
 ---
 
 # 요구사항
@@ -213,6 +213,7 @@ Claude와 대화하며 NS 다이어그램을 만들고 읽는다. 알고리즘�
 | R-BLK-12 | 탈출(Exit / Break / Return) 블록: 반복 · 함수 탈출                                                                                                                              | P1   |
 | R-BLK-13 | 병렬 처리(Parallel) 블록: 동시 실행 분기                                                                                                                                          | P1   |
 | R-BLK-15 | 무한 반복(Endless loop) 블록: 조건 없이 본문을 끝없이 반복한다. 나가는 길은 탈출 블록뿐이다                                                                                                           | P1   |
+| R-BLK-16 | 예외 처리(Try) 블록: try 본문, catch 하나 이상(예외마다 하나), finally(없어도 됨). NS 차트 표준에는 없고 Structorizer의 Try와 오간다 → [[0058-try-block\|ADR-0058]] | P1   |
 
 ^r-blk
 
@@ -302,7 +303,7 @@ Claude와 대화하며 NS 다이어그램을 만들고 읽는다. 알고리즘�
 | R-EXP-02 | 모델을 제거한 순수 SVG 내보내기 (외부 공유용) → [[06-web#1.4 SVG 내보내기 (그림만)\|상세]] | P1  |
 | R-EXP-03 | PDF 내보내기, 인쇄 (큰 다이어그램은 여러 페이지로 분할) → 상세 [[06-web#1.5 PDF 내보내기\|PDF]], [[06-web#1.6 인쇄\|인쇄]], [[02-layout#5. 인쇄와 PDF의 페이지\|페이지 나누기]] | P1  |
 | R-EXP-04 | 자동 저장(원래 파일에 쓸 수 없는 브라우저는 로컬 백업만), 최근 파일 목록 (데스크톱·웹) → 상세 [[06-web#2. 로컬 백업과 자동 저장\|자동 저장]], [[06-web#1.1 최근 파일\|최근 파일]] | P0  |
-| R-EXP-05 | Structorizer `.nsd` 파일 가져오기 | P2  |
+| R-EXP-05 | Structorizer `.nsd` 파일 가져오기(새 문서로) · 내보내기(다이어그램 하나) → [[0059-structorizer-nsd-import-export\|ADR-0059]] | P1  |
 
 ^r-exp
 

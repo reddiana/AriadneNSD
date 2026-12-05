@@ -62,6 +62,7 @@ updated: 2026-11-29
 | 사용법 찾아보기: 블록 · 감싸기 · 분기 삽입 절을 초보자용 예제로(M107 추천안, 병렬 처리는 표 끝으로) | 메인테이너 (2026-12-05, 회의실 manual-examples) | 사이트에 있음(0.8.2) → [[2026-12-05-12-manual-examples]] | `17340e3` |
 | 사용법 동영상: "호출할 Method" 목록에서 두 판 모두 멈춘 뒤 고르고 끝의 멈춤을 줄여 세 언어 다시 찍음 | 메인테이너 (2026-12-05, 회의실 manual-video) | 사이트에 있음(0.8.2) → [[2026-12-05-13-manual-video-pace]] | `6b2456f` |
 | 일하는 곳: 정한 일 · 긴 일은 클라우드 회의실, 판단은 PC. 메모리의 규칙은 저장소로(how-we-work 11절) | 메인테이너 (2026-12-05), M106, [[dr-0026-cloud-for-settled-work\|DR-0026]] | 준비 ①②③ main에 있음(`d3935f6`), 메모리 정리함(58 → 5, 백업 `memory-backup-2026-12-05`), ④ 첫 시험(BUG-26, PR #1) 끝남, 0.8.1로 냄. 남은 것: 결과 비교 정리. 커넥터는 Gmail만 남기고 Google Docs · Drive · Sheets · Slides · Calendar를 저장소 `.claude/settings.json`의 `permissions.deny`로 막음(이름은 데스크톱의 UUID와 짐작한 `claude_ai_…` 둘 다. push 뒤 다음 클라우드 회의실의 `/context`로 빠졌는지 확인) | `1deaa73` `d3935f6` `24a6386` |
+| Structorizer `.nsd` 가져오기(새 문서) · 내보내기(다이어그램 하나)와 Try 블록(catch 여럿, finally 선택, 형식 버전 3) | 메인테이너 (2026-12-05), [[01-requirements#^r-exp\|R-EXP-05]] `P1` · [[01-requirements#^r-blk\|R-BLK-16]], ADR-0058 · 0059, M108 · M109 | 로컬 앱에 있음(main에 merge함 `bdb9eca`). push 전: `pnpm test-list:strict`, T-0287(모바일 첫 화면 3025ms, 한도 3000ms) → [[2026-12-05-17-nsd-import-export]] | `c39f628` |
 | `CLAUDE.md` 줄이기(35.9KB → 8.3KB): 규칙은 `.claude/rules` · `.claude/skills`(session-start · wrap-up · open-room) · how-we-work로, 시작 절차는 상황실만, 회의실 보고는 첫 세 줄 | 메인테이너 (2026-12-05), [[2026-12-05-08-claude-md-diet]] | push함(2026-12-05) | `ec9b060` `484665b` |
 
 ## 긴 작업 대기열

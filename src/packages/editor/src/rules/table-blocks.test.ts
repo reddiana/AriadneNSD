@@ -282,6 +282,51 @@ const rows: Readonly<Record<string, Row>> = {
       expect(await unwrapped(blockOf.parallel)).toBe('before i1 i2 after');
     }),
   ],
+  Try: [
+    cell('분기 블록', () => {
+      expect(isBranching(blockOf.try)).toBe(true);
+    }),
+    cell('없다', async () => {
+      expect('text' in blockOf.try).toBe(false);
+      const engine = engineOn(blockOf.try);
+      await perform(engine, x, 'edit.text');
+      expect(field(engine)).toEqual({ kind: 'branchLabel', branch: 'r1' });
+    }),
+    cell(
+      '분기는 라벨이 있는 catch 하나 이상과 finally(없어도 된다). finally는 항상 맨 아래이고 더하고 삭제할 수 있다',
+      async () => {
+        const engine = engineOn(blockOf.try);
+        await refused(engine, label('r1'), 'branch.delete');
+        await perform(engine, x, 'branch.addFinally');
+        await perform(engine, label('r1'), 'branch.insert');
+        const made = blockIn(engine);
+        const lastId = made.kind === 'try' ? (made.finally?.id ?? '') : '';
+        expect(made.kind === 'try' ? [made.catches.length, made.finally !== null] : []).toEqual([
+          2,
+          true,
+        ]);
+        expect(childSeqs(made).at(-1)?.owner).toBe(lastId);
+        await perform(engine, label(lastId), 'branch.delete');
+        const after = blockIn(engine);
+        expect(after.kind === 'try' ? [after.catches.length, after.finally] : []).toEqual([
+          2,
+          null,
+        ]);
+      },
+    ),
+    cell('try 본문(catch는 빈 블록)', async () => {
+      expect(await wrapped('try')).toEqual(['before', '∅']);
+    }),
+    cell('첫 catch 라벨의 인라인 에디터를 연다', async () => {
+      const engine = await justInserted('try');
+      const made = madeBlock(engine);
+      const first = made.kind === 'try' ? made.catches[0]?.id : undefined;
+      expect(field(engine)).toEqual({ kind: 'branchLabel', branch: first });
+    }),
+    cell('try 본문의 블록이 남는다', async () => {
+      expect(await unwrapped(blockOf.try)).toBe('before i1 after');
+    }),
+  ],
   호출: [
     cell('안에 블록이 없다(펴 보면 Method의 블록이 보인다)', async () => {
       await holdsNothing('call');

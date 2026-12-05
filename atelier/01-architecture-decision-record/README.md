@@ -43,6 +43,7 @@ updated: 2026-11-28
 | [[0049-call-without-method-is-named\|0049]] | Method가 없는 호출 블록은 이름 호출 하나로 (`external` · `lost`를 `named`로 합침) | 승인 |
 | [[0052-endless-exit-parallel-blocks\|0052]] | 무한 반복 · 탈출 · 병렬 처리를 블록 종류로 더한다 (`endless` · `exit` · `parallel`, 형식 버전은 그대로) | 승인 |
 | [[0057-merge-for-into-while\|0057]] | For 블록을 While에 합친다 (`for` 종류를 빼고 형식 버전 2, v1→v2 마이그레이션이 `"for"`를 `"while"`로) | 승인 |
+| [[0058-try-block\|0058]] | 예외 처리(Try) 블록을 더한다 (`try`: try 본문 · catch 하나 이상 · finally 없어도 됨, 형식 버전 3) | 승인 |
 
 ### 파일 형식과 저장
 
@@ -67,6 +68,7 @@ updated: 2026-11-28
 | [[0046-site-folding-in-view\|0046]] | 펴 보인 호출 블록의 접힘은 경로마다 view.folded에 경로를 앞에 붙여 저장한다 | 승인 |
 | [[0047-copy-method-folds-at-first-open\|0047]] | 호출 블록을 처음 펼 때 Method의 접기 영역을 그 자리의 접기 영역으로 복사한다 | 승인 |
 | [[0048-folding-is-undoable\|0048]] | 접고 펴기도 실행 취소의 단계로 하고, undo 스택에는 내용과 접힘을 함께 저장한다 | 승인 |
+| [[0059-structorizer-nsd-import-export\|0059]] | Structorizer의 `.nsd`는 새 문서로 가져오고 다이어그램 하나씩 내보낸다 (`core`의 작은 XML 읽기) | 승인 |
 
 ### 편집 엔진과 화면
 
@@ -83,7 +85,7 @@ updated: 2026-11-28
 | [[0055-block-kind-descriptor\|0055]] | 블록 종류의 사실은 core의 기술자 표 하나에 둔다(분류 · 텍스트 · 분기의 규칙 · 새 블록의 모양과 안의 줄을 읽는 접근자. 모양과 형식만 모듈마다 구분) | 승인 |
 | [[0056-field-table-and-commit-defaults\|0056]] | 필드의 사실은 editor의 표 하나에, 명령 뒤의 선택과 실행 취소 묶음은 commit의 기본 규칙으로(`commit(result)`는 명령이 바꾼 것을 선택, 명령이 연 인라인 에디터의 입력은 그 명령의 단계에 합침) | 승인 |
 
-새 결정은 [[0000-template|ADR 템플릿]]을 복사해서 다음 번호(0058부터)로 만들고, 위 목록의 맞는 묶음에 한 줄을 더합니다.
+새 결정은 [[0000-template|ADR 템플릿]]을 복사해서 다음 번호(0060부터)로 만들고, 위 목록의 맞는 묶음에 한 줄을 더합니다.
 
 상태(ADR · DR 같음): **제안됨**(검토 중) → **승인** → (필요하면) **대체됨** / **폐기**. 메인테이너가 결정을 맡겨 Claude가 대신 승인한 것은 **승인(위임)**: 메인테이너가 확인하면 **승인**으로 고친다
 

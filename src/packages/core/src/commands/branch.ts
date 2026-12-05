@@ -67,6 +67,7 @@ export type DeleteBranchArgs = {
  * Deletes a Case branch with its blocks (R-EDIT-11, UX MD3). The default branch and the last
  * non-default branch cannot be deleted, nor can an If branch. A Case left with one non-default
  * branch stays a Case; "Case를 If로 바꾸기" makes it an If (M87 F6).
+ * The finally branch of a Try can be deleted (`addFinally` adds it again).
  * A kind keeps its fewest branches (`tooFewBranches.<kind>`): a parallel block two (UX PB1).
  * Touched: the Case (or parallel block).
  */
@@ -81,6 +82,13 @@ export function deleteBranch(content: Content, args: DeleteBranchArgs): Result {
     return fail('ifBranchesFixed', args.branch);
   }
   if (entry.slot === 'otherwise') {
+    // The finally of a Try may be deleted; a Case's default may not.
+    if (block.kind === 'try') {
+      return done(
+        replaceBlock(content, owner, () => ({ ...block, finally: null })),
+        [block.id],
+      );
+    }
     return fail('defaultBranchFixed', args.branch);
   }
   if (branchList(block).length <= branchRuleOf(block).minimum) {
@@ -192,6 +200,34 @@ export function addDefaultBranch(content: Content, args: AddDefaultBranchArgs): 
   return done(
     replaceBlock(content, entry, () => ({ ...block, otherwise })),
     first === undefined ? [otherwise.id] : [otherwise.id, first.id],
+  );
+}
+
+/** Arguments of `addFinally`. */
+export type AddFinallyArgs = WithIds & {
+  /** The Try without a finally branch. */
+  readonly block: Id;
+};
+
+/**
+ * Gives a Try without a finally branch an empty finally branch (R-BLK-16). Touched: the new
+ * branch, then its empty block.
+ */
+export function addFinally(content: Content, args: AddFinallyArgs): Result {
+  const entry = indexContent(content).blocks.get(args.block);
+  if (entry === undefined) {
+    return fail('notFound', args.block);
+  }
+  const block = entry.block;
+  if (block.kind !== 'try' || block.finally !== null) {
+    return fail('wrongKind', args.block);
+  }
+  const ids = idsFor(content, args);
+  const added: Branch = { id: ids.next('branch'), body: emptySeq(ids) };
+  const [first] = added.body.blocks;
+  return done(
+    replaceBlock(content, entry, () => ({ ...block, finally: added })),
+    first === undefined ? [added.id] : [added.id, first.id],
   );
 }
 

@@ -73,6 +73,13 @@ export type FoundField = { readonly value: EditField } | { readonly reason: Edit
 /** The field of a block: its text, or a call block's field `part` (its first one by default). */
 export function blockField(index: DocIndex, id: Id, part?: CallPart): EditField {
   const block = index.blocks.get(id)?.block;
+  if (block?.kind === 'try') {
+    // A Try has no text of its own: its text edit is the first catch's label (R-BLK-16).
+    const [first] = block.catches;
+    return first === undefined
+      ? { kind: 'block', block: id }
+      : { kind: 'branchLabel', branch: first.id };
+  }
   if (block?.kind !== 'call') {
     return { kind: 'block', block: id };
   }
@@ -143,6 +150,9 @@ function madeField(index: DocIndex, selection: Selection | null): EditField | nu
         // A call by a written name is named first (R-BLK-08); another call opens its first field.
         return blockField(index, block.id, block.target.kind === 'named' ? 'name' : undefined);
       }
+      if (block.kind === 'try') {
+        return blockField(index, block.id);
+      }
       return hasText(block) ? { kind: 'block', block: block.id } : null;
     }
     case 'branchLabel': {
@@ -189,7 +199,10 @@ export function fieldText(
         return { reason: 'reason.notFound' };
       }
       if (place.isDefault) {
-        return { reason: 'reason.defaultLabelFixed' };
+        return {
+          reason:
+            place.block.kind === 'try' ? 'reason.noLabel.finally' : 'reason.defaultLabelFixed',
+        };
       }
       if (hasUnlabeledBranches(place.block)) {
         // Such branches have no label; the text is edited on the block (M84 B1).

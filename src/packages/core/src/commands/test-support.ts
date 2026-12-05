@@ -16,6 +16,7 @@ import type {
   Id,
   If,
   Seq,
+  Try,
 } from '../model/types';
 import { indexContent } from './tree';
 import type { OkResult, Result } from './types';
@@ -45,6 +46,14 @@ export const arm = (id: Id, label: string, blocks: ReadonlyArray<Block>): Arm =>
   label,
   body: seq(blocks),
 });
+
+/** A Try; a catch is built like an arm. */
+export const tryBlock = (
+  id: Id,
+  body: ReadonlyArray<Block>,
+  catches: ReadonlyArray<Arm>,
+  last: Branch | null = null,
+): Try => ({ id, kind: 'try', body: seq(body), catches, finally: last });
 
 export const caseBlock = (
   id: Id,

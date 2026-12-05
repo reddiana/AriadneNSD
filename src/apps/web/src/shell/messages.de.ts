@@ -41,7 +41,7 @@ export const german: Record<ShellMessageKey, string> = {
   'choice.discard': 'Verwerfen',
   'choice.save': 'Speichern',
   'choice.discardAndOpen': 'Verwerfen und öffnen',
-  'drop.hint': 'Legen Sie eine .ns.svg- oder .ns-Datei ab, um sie zu öffnen',
+  'drop.hint': 'Legen Sie eine .ns.svg-, .ns- oder .nsd-Datei ab, um sie zu öffnen',
   'command.share': 'Freigabelink kopieren',
   'notice.shareCopied': 'Freigabelink kopiert. Jeder mit dem Link kann dieses Diagramm ansehen.',
   'notice.shareLong':
@@ -63,6 +63,23 @@ export const german: Record<ShellMessageKey, string> = {
   'notice.reasonCopied': 'Grund kopiert. Fügen Sie ihn bei der KI ein, die den Link erstellt hat.',
   'choice.copyReason': 'Grund kopieren',
   'choice.close': 'Schließen',
+  'command.exportNsd': 'Structorizer (.nsd)…',
+  'command.exportNsdNamed': 'Structorizer (.nsd) — {name}…',
+  'notice.exportNsdFailed': 'Die Structorizer-Datei konnte nicht exportiert werden.',
+  'open.nsdUnreadable': '„{name}“ lässt sich nicht als Structorizer-Datei lesen.',
+  'nsd.imported': '„{name}“ importiert.',
+  'nsd.notImported': 'Nicht übernommen: {items}.',
+  'nsd.loss.comments.one': '{count} Kommentar',
+  'nsd.loss.comments.other': '{count} Kommentare',
+  'nsd.loss.colors': 'Farben',
+  'nsd.loss.disabled.one': '{count} deaktiviertes Element',
+  'nsd.loss.disabled.other': '{count} deaktivierte Elemente',
+  'nsd.nestedTries.one':
+    '{count} Try-Block mit mehreren Catch-Zweigen wurde als verschachtelte Try-Blöcke geschrieben.',
+  'nsd.nestedTries.other':
+    '{count} Try-Blöcke mit mehreren Catch-Zweigen wurden als verschachtelte Try-Blöcke geschrieben.',
+  'nsd.loss.unknownElements.one': '{count} unbekanntes Element',
+  'nsd.loss.unknownElements.other': '{count} unbekannte Elemente',
   'command.openPasted': 'Aus eingefügtem JSON öffnen…',
   'paste.title': 'Aus eingefügtem JSON öffnen',
   'paste.prompt':

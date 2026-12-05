@@ -13,6 +13,7 @@ superseded-by:
 > [!NOTE] 이후 변경
 > - 2026-10-10: Google Drive에서 만드는 파일의 확장자를 `.ns.svg`로 정했다 → [[0014-drive-file-extension|ADR-0014]]
 > - 2026-10-22: 용어를 SW 엔지니어의 말로 고쳤다(뜻은 그대로). → [[01-architecture]]
+> - 2026-12-05: 웹이 Structorizer의 `.nsd`를 새 문서로 가져오고 내보내기로 낸다(확장자는 그대로 Structorizer의 것) → [[0059-structorizer-nsd-import-export|ADR-0059]]
 
 ## 배경
 

@@ -9,8 +9,10 @@ import {
   canvas,
   drawnText,
   middleOf,
+  modelOf,
   onThisComputer,
   openApp,
+  placesModal,
   selection,
   statusBar,
   useFakeFiles,
@@ -186,4 +188,44 @@ test('T-1456 · R-EDIT-27 · UX CB16: Inline Method and Delete from the context 
 
   await page.keyboard.press('u');
   await expect(drawnText(page, 'work')).not.toHaveCount(0);
+});
+
+test('T-2875 · R-BLK-16: a y inserts a Try and opens its first catch label; "finally 더하기" from the palette; the saved file holds both', async ({
+  page,
+}) => {
+  await useFakeFiles(page);
+  await openApp(page);
+  await canvas(page).focus();
+  await page.keyboard.press('Enter');
+  await typeText(page, 'step');
+  await page.keyboard.press('a');
+  await page.keyboard.press('y');
+  await typeText(page, 'IOException e');
+  await expect(selection(page)).toHaveText('Try block');
+  // The band is one line of text: the bold word `catch`, then the label.
+  await expect(drawnText(page, 'catch IOException e')).not.toHaveCount(0);
+
+  await page.keyboard.press('Control+Shift+P');
+  const palette = page.getByRole('combobox', { name: 'Command palette' });
+  await expect(palette).toBeFocused();
+  await palette.fill('Add finally');
+  await page.keyboard.press('Enter');
+  await expect(drawnText(page, 'finally')).not.toHaveCount(0);
+
+  await expect(page).toHaveTitle(/^● /);
+  const writes = await writeCount(page);
+  await page.keyboard.press('Control+S');
+  await expect
+    .poll(async () => (await placesModal(page).count()) > 0 || (await writeCount(page)) > writes)
+    .toBe(true);
+  if ((await placesModal(page).count()) > 0) {
+    await onThisComputer(page);
+  }
+  await expect.poll(() => writeCount(page)).toBe(writes + 1);
+  const text = await writtenText(page, 'Untitled.ns.svg');
+  const blocks = modelOf(text ?? '').diagrams[0]?.body ?? [];
+  const made = blocks.find((block) => block.kind === 'try') as
+    { catches: { label: string }[]; finally: object | null } | undefined;
+  expect(made?.catches.map((item) => item.label)).toEqual(['IOException e']);
+  expect(made?.finally).not.toBeNull();
 });

@@ -103,7 +103,7 @@ export type FoldMark = {
 // 1.4 Blocks
 
 /** A block. Discriminated by `kind`. */
-export type Block = Process | If | Case | While | DoWhile | Endless | Exit | Parallel | Call;
+export type Block = Process | If | Case | While | DoWhile | Endless | Exit | Parallel | Try | Call;
 
 /** The kind of a block. */
 export type BlockKind = Block['kind'];
@@ -205,6 +205,32 @@ export type Parallel = {
   readonly text: string;
   /** The branches, left to right. Never empty (invariant 4). Their `label` is never set. */
   readonly branches: ReadonlyArray<Branch>;
+};
+
+/**
+ * A catch of a Try: the exception variable or declaration in `label` (`e`, `IOException e`), which
+ * may be empty. It has the shape of a Case's `Arm`.
+ */
+export type Catch = {
+  readonly id: Id;
+  readonly label: string;
+  readonly body: Seq;
+};
+
+/**
+ * A Try block, exception handling (R-BLK-16): the body runs, a catch handles an exception, the
+ * finally branch runs at the end. It has no text. Editing keeps at least one catch; the finally
+ * branch is optional and always last.
+ */
+export type Try = {
+  readonly id: Id;
+  readonly kind: 'try';
+  /** The protected blocks. Its owner id is the block's own, as a loop body's is. */
+  readonly body: Seq;
+  /** The catches, in order. At least one (invariant 4). */
+  readonly catches: ReadonlyArray<Catch>;
+  /** The finally branch. When present it is last. */
+  readonly finally: Branch | null;
 };
 
 // 1.5 Call block

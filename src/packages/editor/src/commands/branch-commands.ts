@@ -2,12 +2,21 @@
 import type { CommandSpec } from '../contracts';
 import { created } from '../session/session';
 import type { EditorState } from '../state/editor-state';
+import { ancestorsOf } from '../model/doc-index';
+import { selectedBlocks } from '../state/selection';
 import type { Applies } from './spec';
 import { spec } from './spec';
 import type { Id, Side } from '@ariadne-nsd/core';
-import { convertCaseToIf, convertIfToCase, deleteBranch } from '@ariadne-nsd/core';
+import { addFinally, convertCaseToIf, convertIfToCase, deleteBranch } from '@ariadne-nsd/core';
 import type { CommandContext } from './command-helpers';
-import { afterDelete, appliesIf, blockArg, branchOfSelection, oneBlock } from './command-helpers';
+import {
+  afterDelete,
+  appliesIf,
+  blockArg,
+  branchOfSelection,
+  oneBlock,
+  selectTouched,
+} from './command-helpers';
 
 export function branchCommands(ctx: CommandContext) {
   const { session, index, content, runInsertBranch } = ctx;
@@ -25,6 +34,12 @@ export function branchCommands(ctx: CommandContext) {
       },
       menu: { menu: 'diagram', group: 3, order },
       context: ['branchLabel'],
+      // A Try's catches stack downwards: on a catch or the finally the command says so.
+      title: ({ state }) => {
+        const branch = branchOfSelection(session.tree(), index(), state.selection);
+        const place = 'value' in branch ? index().branches.get(branch.value) : undefined;
+        return place?.block.kind === 'try' ? `command.${id}.catch` : `command.${id}`;
+      },
     });
 
   const branchDeleteSpec = spec('branch.delete', {
@@ -98,5 +113,55 @@ export function branchCommands(ctx: CommandContext) {
     inContext: (state) => convertCaseWhen(state) === true,
   });
 
-  return { branchInsertSpec, branchDeleteSpec, convertIfSpec, convertCaseSpec };
+  /**
+   * The Try "finally 더하기" acts on: the selected Try, the Try of a selected catch or finally
+   * label, or the nearest Try around the selected blocks (R-BLK-16).
+   */
+  const tryTarget = (state: EditorState, args: unknown): Id | null => {
+    const fromArgs = blockArg(args);
+    if (fromArgs !== null) {
+      return fromArgs;
+    }
+    const selection = state.selection;
+    if (selection?.kind === 'branchLabel') {
+      const block = index().branches.get(selection.branch)?.block;
+      return block?.kind === 'try' ? block.id : null;
+    }
+    const [focus] = selectedBlocks(index(), selection).slice(-1);
+    if (focus === undefined) {
+      return null;
+    }
+    return (
+      ancestorsOf(index(), focus).find((id) => index().blocks.get(id)?.block.kind === 'try') ?? null
+    );
+  };
+
+  const addFinallyWhen = (state: EditorState, args?: unknown): Applies => {
+    const id = tryTarget(state, args);
+    const block = id === null ? undefined : index().blocks.get(id)?.block;
+    if (block?.kind !== 'try') {
+      return 'reason.notTry';
+    }
+    return block.finally === null ? true : 'reason.hasFinally';
+  };
+
+  const addFinallySpec = spec('branch.addFinally', {
+    edits: true,
+    when: (state) => addFinallyWhen(state),
+    run: (state, args) => {
+      const block = tryTarget(state, args);
+      if (block === null) {
+        return;
+      }
+      // The new finally's empty block is selected.
+      session.commit(addFinally(content(), { block, ids: session.ids() }), (ok) => ({
+        selection: selectTouched(ok.content, ok.touched.slice(1)),
+      }));
+    },
+    menu: { menu: 'diagram', group: 3, order: 5 },
+    context: ['blocks', 'branchLabel'],
+    inContext: (state) => addFinallyWhen(state) === true,
+  });
+
+  return { branchInsertSpec, branchDeleteSpec, convertIfSpec, convertCaseSpec, addFinallySpec };
 }

@@ -37,6 +37,22 @@ export type CaseColumn = {
   readonly label: BranchLabel;
 };
 
+/**
+ * One band of a Try block: the fixed English word `try`, `catch` or `finally`, and for a catch
+ * its label (the exception variable) after it (R-BLK-16).
+ */
+export type TryBand = {
+  readonly keyword: 'try' | 'catch' | 'finally';
+  /** The branch of a catch or the finally; `null` for the `try` band. */
+  readonly branchId: Id | null;
+  /** The whole band, full width (the strip's fill runs through it). */
+  readonly box: Box;
+  /** Where the label of a catch is drawn, and edited: right of the keyword; for the inline editor. */
+  readonly labelBox: Box;
+  /** The label text of a catch (one line, may be empty); empty for `try` and `finally`. */
+  readonly label: PlacedText;
+};
+
 /** The words of a call block in three parts: the result and its symbol, the name, the arguments. */
 export type CallWords = {
   /** Text before the bold name (result and result symbol). */
@@ -101,6 +117,19 @@ export type LayoutNode =
       readonly kind: 'endless';
       readonly id: Id;
       readonly box: Box;
+    }
+  | {
+      /**
+       * A Try block (R-BLK-16): one left strip, as wide as a loop's, runs unbroken over the whole
+       * height; the bands `try`, `catch …` and `finally` are full width, in order, each above its
+       * body. No line separates a band from the strip or from the body above it.
+       */
+      readonly kind: 'try';
+      readonly id: Id;
+      readonly box: Box;
+      readonly strip: Box;
+      /** `try`, the catches in order, then `finally` when there is one. */
+      readonly bands: ReadonlyArray<TryBand>;
     }
   | {
       /** An exit block (UX XB1): a wedge pointing left, its text right of it. */

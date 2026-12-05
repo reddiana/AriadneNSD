@@ -147,6 +147,9 @@ function paint(ctx: Painter, node: LayoutNode): void {
       // The body is painted over the inside; the strips stay (UX EL1).
       rect(ctx, node.id, node.box, colors['block.loop']);
       return;
+    case 'try':
+      tryBlock(ctx, node);
+      return;
     case 'exit':
       exit(ctx, node);
       return;
@@ -171,6 +174,33 @@ function paint(ctx: Painter, node: LayoutNode): void {
     case 'peek':
       peek(ctx, node);
       return;
+  }
+}
+
+/**
+ * A Try block (R-BLK-16): one filled box with the outer border; the strip and the bands are the
+ * same fill, so no line runs between them. The bodies paint their own borders over it. The
+ * words `try`, `catch` and `finally` are bold and always English; a catch's label is regular.
+ */
+function tryBlock(ctx: Painter, node: Extract<LayoutNode, { kind: 'try' }>): void {
+  rect(ctx, node.id, node.box, ctx.colors['block.try']);
+  for (const item of node.bands) {
+    const label = item.label.lines[0] ?? '';
+    const runs: TextRun[] = [
+      { text: item.keyword, weight: 600 },
+      ...(label === '' ? [] : [{ text: ` ${label}`, weight: 400 as const }]),
+    ];
+    ctx.elements.push({
+      kind: 'text',
+      blockId: node.id,
+      x: item.box.x + padX,
+      y: baseline(item.box.y + padY, 0),
+      anchor: 'start',
+      fontSize: fontSizes.body,
+      fill: ctx.colors['text.primary'],
+      runs,
+      halo: null,
+    });
   }
 }
 

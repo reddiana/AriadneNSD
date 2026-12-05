@@ -129,6 +129,7 @@ AriadneNSD로 그린 NS 차트입니다. 왼쪽 쐐기가 있는 칸은 탈출 �
 	- 접힌 줄은 그 분기의 블록 대신 들어간 블록 하나(`~` + 분기 id), 접힌 칸은 접기 영역의 id를 가진 블록 하나입니다.
 	- 펴진 접기 영역(이름 띠를 켰을 때)과 펴 보인 호출 블록은 안의 블록을 본문으로 가진 반복 블록처럼 들어갑니다. 그래서 띠는 반복 블록의 조건 칸처럼 한 칸이고, 그 안으로 `↓`로 들어갑니다.
 	- 만든 블록마다 무엇을 대신하는지(접힌 줄, 접기 영역, 펴 보인 블록)를 기록해 둡니다. 이동 키는 선택을 보이는 나무의 선택으로 바꾼 뒤 규칙([[04-navigation-and-selection#키보드로 이동하고 삽입하기]])대로 움직이고, 그 결과를 모델의 선택으로 되돌립니다(`navigation/shown-selection.ts`). 접힌 줄은 그 분기의 블록 전체, 접힌 칸과 이름 띠는 그 접기 영역(`fold`)이 됩니다.
+- Try는 분기 블록이지만 본문(try 본문, catch · finally)이 위아래로 쌓여 있어, 이동 키는 그 본문들을 열(column)로 보지 않습니다(`navigation/navigate.ts`의 `isColumns`). 본문의 끝에서 `↓`는 다음 catch · finally의 띠(분기 라벨, `bandBelow`)로 가고, 띠에서의 방향키는 `stepFromBand`가 정합니다 → [[04-navigation-and-selection#키보드로 이동하고 삽입하기]]
 - **위 · 아래 이동**(`edit.move.up` · `down`)은 컨테이너 트리에서 한 걸음의 목적지를 구해(`model/tree-place.ts`의 `moveStep`) `core`의 `moveTo`로 실행합니다([[05-editing-commands#이동]]). 옮기는 블록을 포함하는 가장 가까운 "보이는" 컨테이너 안에서 차례로 판정합니다.
 	1. 옆 항목이 있으면 그것을 지납니다. 블록 하나, 또는 보이는 접기 영역 전체입니다.
 	2. 보이는 접기 영역의 끝이면 블록 순서는 그대로 두고 그 영역의 밖으로 나옵니다.
@@ -366,7 +367,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 - `Modal`의 `size="narrow"`는 짧은 안내를 위한 좁은 창(폭 440px)이고 정보 창이 씁니다. 정보 창의 로고(그림 · 문자)는 `ui/about-logo.ts`의 별도 모듈이라 창을 열 때 동적 `import`로 받고(첫 다운로드에 들지 않음), 오기 전에는 같은 크기의 빈 상자가 자리를 지킵니다. 그림 로고는 장식(`alt=""`), 문자 로고의 대체 글자가 "AriadneNSD"입니다 → [[ux-decisions#AL1. 정보 창의 로고|AL1]]
 - UI의 한 부분을 여는 명령(환경 설정 · 커맨드 팔레트 · 문서 설정 · 사용법 · 알고리즘 갤러리 · AI에게 그려 달라고 하기 · 단축키 목록 · 이 버전에서 바뀐 것 · 개인정보 처리방침 · AriadneNSD에 대하여)은 그 UI(`editor`의 React 주변 UI)가 직접 등록합니다. 메뉴의 `group`을 90으로 두어 같은 메뉴의 다른 묶음 뒤에 옵니다. 키(`Ctrl`+`,` · `Ctrl`+`Shift`+`P` · `F1` · `?`)는 4장의 키 표가 이 명령 id로 보냅니다.
 
-- 이름이 상황에 따라 바뀌는 예: 원래 파일에 쓸 수 없는 브라우저(`store.canWriteInPlace`가 false)에서는 "저장"을 "내려받기"로 표시합니다 → [[06-web#1. 파일 열기·저장]]
+- 이름이 상황에 따라 바뀌는 예: 원래 파일에 쓸 수 없는 브라우저(`store.canWriteInPlace`가 false)에서는 "저장"을 "내려받기"로 표시합니다 → [[06-web#1. 파일 열기·저장]]. 선택에 따라 바뀌는 이름은 `title`을 함수로 두어, 주변 UI가 명령을 보일 때마다 그때의 `CommandContext`로 계산합니다: Try의 catch에서 분기 삽입 둘(5.1), 다이어그램이 여럿일 때 "Structorizer(.nsd) — 이름…"([[06-web#1.7 Structorizer 파일]])
 - 명령의 대부분은 `editor`가 만듭니다. 저장 · 다른 이름으로 저장도 `editor`의 명령이고(`DocumentStore`를 거쳐 셸에 전달됨), 셸은 새로 · 열기 · 최근 파일 · 내보내기(웹은 공유 링크 복사도)만 만들어 같은 목록에 더합니다 → 6.1
 - `editor`의 명령은 묶음마다 모듈 하나에서 만들고, `commands/editor-commands.ts`의 `editorCommands`가 이것을 모아 목록의 순서를 정합니다.
 - 컨텍스트 메뉴에 보일 선택의 종류(`context`)는 조작 규칙의 표에서 만듭니다([[ux-decisions#TG6. 컨텍스트 메뉴의 항목은 명령 × 대상 매트릭스에서 나온다|TG6]]). [[02-interaction-rules#명령 × 대상 매트릭스]]의 명령은 `spec()`(`commands/spec.ts`)의 `row`에 명령의 표의 줄(`commands/command-table.ts` → 3.5)을 주면 `contextOf`가 그 줄이 받는 대상에서 종류를 구하고, 삽입 · 붙여넣기는 삽입 위치의 표의 `spotKinds` · `pasteKinds`를 씁니다. 매트릭스의 칸이 "거절"이 아닌 종류와 같다는 것은 표 대조 테스트(`rules/table-matrix.test.ts`)가 문서에서 읽어 확인합니다. 매트릭스에 없는 명령은 `context`를 직접 기술합니다.
@@ -374,7 +375,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 | 모듈 (`commands/`) | 명령 |
 | --- | --- |
 | `insert-wrap-commands.ts` | 삽입, 감싸기 · 풀기 |
-| `branch-commands.ts` | 분기의 삽입 · 삭제, If ↔ Case 바꾸기 |
+| `branch-commands.ts` | 분기의 삽입 · 삭제, If ↔ Case 바꾸기, finally 더하기 |
 | `clipboard-commands.ts` | 잘라내기 · 복사 · 붙여넣기 · 삭제 |
 | `cursor-commands.ts` | 블록 옮기기, 텍스트 편집, 실행 취소 · 다시 하기, 선택 · 이동, 줌 |
 | `call-commands.ts` | 호출 블록(삽입, 대상 정하기, 대상으로 가기, Method 만들기, Method 펼쳐 넣기) |
@@ -392,9 +393,9 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 
 | 메뉴 | 묶음 (가로줄로 나눔) |
 | --- | --- |
-| 파일 | 새로 · 열기… · 붙여넣은 JSON으로 열기…(웹 → [[06-web#3.2 붙여넣은 문서]]) · 최근 파일 ▸ ／ 저장 · 다른 이름으로 저장… ／ 내보내기 ▸ (PNG · SVG(그림만) · PDF) · 인쇄… · 공유 링크 복사(웹 → [[06-web#3. 공유 URL과 보기 모드]]) ／ 환경 설정… |
+| 파일 | 새로 · 열기… · 붙여넣은 JSON으로 열기…(웹 → [[06-web#3.2 붙여넣은 문서]]) · 최근 파일 ▸ ／ 저장 · 다른 이름으로 저장… ／ 내보내기 ▸ (PNG · SVG(그림만) · PDF · Structorizer(.nsd) → [[06-web#1.7 Structorizer 파일]]) · 인쇄… · 공유 링크 복사(웹 → [[06-web#3. 공유 URL과 보기 모드]]) ／ 환경 설정… |
 | 편집 | 실행 취소 · 다시 하기 ／ 잘라내기 · 복사 · 위에 붙여넣기 · 아래에 붙여넣기 · 삭제 ／ 텍스트 편집 ／ 위로 · 아래로 · 왼쪽으로 · 오른쪽으로 이동 ／ 커맨드 팔레트… |
-| 다이어그램 | 위에 삽입 ▸ · 아래에 삽입 ▸ (둘 다 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · 호출…) ／ 감싸기 ▸ · 풀기 ／ 왼쪽에 분기 삽입 · 오른쪽에 분기 삽입 · 분기 삭제 · Case를 If로 바꾸기 ／ 호출할 Method 바꾸기… · 새 Method로 빼기 · 호출하는 Method로 가기 · Method 만들기 · Method 풀어 넣고 지우기 ／ Event 헤더 · Method 헤더 · 헤더 제거 ／ 새 Event 다이어그램 · 새 Method 다이어그램 · 다이어그램 삭제 ／ 문서 설정… |
+| 다이어그램 | 위에 삽입 ▸ · 아래에 삽입 ▸ (둘 다 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · Try · 호출…) ／ 감싸기 ▸ (If · Case · While · Do-While · 무한 반복 · 병렬 처리 · Try) · 풀기 ／ 왼쪽에 분기 삽입 · 오른쪽에 분기 삽입 · 분기 삭제 · Case를 If로 바꾸기 · finally 더하기 ／ 호출할 Method 바꾸기… · 새 Method로 빼기 · 호출하는 Method로 가기 · Method 만들기 · Method 풀어 넣고 지우기 ／ Event 헤더 · Method 헤더 · 헤더 제거 ／ 새 Event 다이어그램 · 새 Method 다이어그램 · 다이어그램 삭제 ／ 문서 설정… |
 | 보기 | 접기 · 펴기 · 모두 접기 · 모두 펴기 ／ 접기 영역 만들기 · 접기 영역 풀기 ／ 접기 영역 보기 ✓ ／ 확대 · 축소 · 100% |
 | 도움말 | 사용법 · 알고리즘 갤러리 · AI에게 그려 달라고 하기 · 단축키 목록 · 예제… ／ 이 버전에서 바뀐 것 · 개인정보 처리방침(웹) · AriadneNSD에 대하여 |
 
@@ -402,6 +403,8 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 - "알고리즘 갤러리"(`help.gallery`)는 사이트의 갤러리를 새 탭으로 엽니다. 화면 언어의 것(셸이 준 갤러리 주소, 웹은 `gallery/` · `gallery/ko/` · `gallery/de/`)입니다 → [[06-web#5.1 알고리즘 갤러리]], [[ux-decisions#GL2. 갤러리로 가는 링크|GL2]]
 - "개인정보 처리방침"(`help.privacy`)은 셸이 주소(`privacyUrl`)를 줄 때만 등록되어 웹에만 있습니다. 사이트의 처리방침을 화면 언어로(`privacy/` · `privacy/ko/` · `privacy/de/`) 새 탭으로 엽니다 → [[06-web#5.3 개인정보 처리방침]]
 - "AI에게 그려 달라고 하기"(`help.askAi`)는 사용법의 "AI에게 그려 달라고 하기" 꼭지(`#ai`)를 새 탭으로 엽니다. 사용법처럼 화면 언어의 것(셸이 준 사용법 주소 + `#ai`)입니다. AI가 화면을 조작하려 할 때 사용자가 할 일(AI에게 공유 링크를 청함)을 찾게 합니다 → [[ux-decisions#LG7. 화면을 조작하는 AI에게도 안내가 보이게|LG7]]
+- 분기 삽입 둘은 Try의 catch · finally를 선택했으면(그 안의 블록도) 이름이 "위에 catch 삽입" · "아래에 catch 삽입"입니다(`title`이 함수, 메시지 `command.branch.insert.catch` · `command.branch.insertBefore.catch`). catch는 위아래로 쌓이기 때문입니다 → [[03-block-rules#Try 블록|Try 블록]]
+- "finally 더하기"(`branch.addFinally`)는 선택한 Try, 선택한 catch · finally 라벨의 Try, 선택한 블록을 품은 가장 가까운 Try에 `core`의 `addFinally`를 실행하고 새 finally의 빈 블록을 선택합니다. Try가 없으면 `reason.notTry`, finally가 이미 있으면 `reason.hasFinally`를 `when`이 돌려주고, 컨텍스트 메뉴(`context: ['blocks', 'branchLabel']`)에는 될 때만 보입니다(`inContext`). 키는 없습니다.
 - "Event 헤더" · "Method 헤더"는 선택한 것에 따라 이름이 바뀝니다: 헤더 없는 다이어그램에서는 "… 헤더 달기", 헤더에서는 "…로 바꾸기"입니다. 헤더가 있는 다이어그램의 블록에서는 흐리게 보입니다(헤더를 선택하라고 알림) → [[05-editing-commands#새 Method로 빼기와 새 다이어그램]]
 - "새 Method로 빼기"(`diagram.extractMethod`)는 블록이나 접기 영역을 선택했을 때 됩니다. 메뉴 · 컨텍스트 메뉴 · 커맨드 팔레트에서는 묻지 않고 뺍니다. 키 `m`으로 실행하면(인자 `fromKey`) 헤더 없는 다이어그램에서만 고르는 목록(`ChromeState.picker`, 6장) "1 새 Method로 빼기 · 2 Method 헤더 달기"를 먼저 엽니다 → [[ux-decisions#XM3. 헤더 없는 다이어그램에서 블록에 m은 고르는 목록|XM3]]
 - "호출…" · "호출할 Method 바꾸기…"는 고르는 목록(`ChromeState.picker`, 6장)을 엽니다. 목록은 문서의 Method 전부(렌더링된 순서), "새 Method를 만들고 호출", "이름을 입력해 호출하기"입니다.
@@ -421,15 +424,15 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 
 | 묶음 | 명령 id |
 | --- | --- |
-| 삽입 | `block.insert.<kind>` · `block.insertBefore.<kind>` (`process` `if` `case` `while` `doWhile` `endless` `exit` `parallel`), `block.insert.call` · `block.insertBefore.call` |
-| 감싸기 · 풀기 | `block.wrap.<kind>` (`if` `case` `while` `doWhile` `endless` `parallel`. 탈출은 감쌀 수 없음), `block.unwrap` |
-| 분기 | `branch.insert` · `branch.insertBefore` · `branch.delete`, `branch.convertIfToCase` · `branch.convertCaseToIf` |
+| 삽입 | `block.insert.<kind>` · `block.insertBefore.<kind>` (`process` `if` `case` `while` `doWhile` `endless` `exit` `parallel` `try`), `block.insert.call` · `block.insertBefore.call` |
+| 감싸기 · 풀기 | `block.wrap.<kind>` (`if` `case` `while` `doWhile` `endless` `parallel` `try`. 탈출은 감쌀 수 없음), `block.unwrap` |
+| 분기 | `branch.insert` · `branch.insertBefore` · `branch.delete`, `branch.convertIfToCase` · `branch.convertCaseToIf`, `branch.addFinally` |
 | 편집 | `edit.undo` · `edit.redo`, `edit.cut` · `edit.copy` · `edit.paste` · `edit.pasteBefore` · `edit.delete`, `edit.text` · `edit.textStart` · `edit.textClear` · `edit.branchLabel`, `edit.move.up` · `edit.move.down` · `edit.move.left` · `edit.move.right`, `edit.commandPalette`, `edit.drop`(드롭. 목록에 보이지 않음) |
 | 선택 · 이동 | `select.up` · `select.down` · `select.left` · `select.right`, `select.unitUp` · `select.unitDown`, `select.branchLeft` · `select.branchRight`, `select.first` · `select.last`, `select.previousDiagram` · `select.nextDiagram`, `select.extendUp` · `select.extendDown`, `select.visual`, `select.clear` |
 | 호출 | `call.setTarget` · `call.goTo` · `call.makeMethod` |
 | 다이어그램 | `diagram.event` · `diagram.method` · `diagram.removeHead`, `diagram.extractMethod` · `diagram.inlineMethod`, `diagram.newEvent` · `diagram.newMethod` · `diagram.delete`, `diagram.documentSettings` |
 | 접기 · 보기 | `view.fold.toggle` · `view.fold.open` · `view.fold.close`, `fold.make` · `fold.remove`, `view.bands`, `view.zoom.in` · `view.zoom.out` · `view.zoom.reset` |
-| 파일 | `file.save` · `file.saveAs`, `file.preferences`. 웹 셸이 더하는 것: `file.new` · `file.open` · `file.recent.<n>`, `file.export.png` · `file.export.svg` · `file.export.pdf`, `file.print`, `file.share`, `file.openPasted` |
+| 파일 | `file.save` · `file.saveAs`, `file.preferences`. 웹 셸이 더하는 것: `file.new` · `file.open` · `file.recent.<n>`, `file.export.png` · `file.export.svg` · `file.export.pdf` · `file.export.nsd`, `file.print`, `file.share`, `file.openPasted` |
 | 도움말 | `help.shortcuts` · `help.manual` · `help.askAi` · `help.whatsNew` · `help.about` · `help.examples`, `example.<id>`(예제 하나를 여는 명령. 커맨드 팔레트에 보임) |
 
 ## 6. 셸과의 연결
@@ -515,6 +518,7 @@ interface EditorHandle {
   serialize(): Promise<string>;                  // 지금 문서의 .ns.svg 문자열 (저장 · 자동 저장). 서브셋 글꼴을 만들므로 비동기
   serializeImage(): Promise<string>;             // 모델을 뺀 순수 SVG (R-EXP-02): serialize()와 같은 그림 · 글꼴에서 <metadata>만 없음
   rendering(): Rendering;                        // 지금 그린 것(레이아웃 · 장면 · 그림): 셸의 인쇄 · PDF가 쓴다 (R-EXP-03)
+  exportTarget(): { content: Content; diagramId: Id };  // Structorizer로 내보낼 것 (R-EXP-05): 지금 내용과, 선택이 있는 다이어그램(선택이 없으면 첫 다이어그램)
   snapshot(): string;                            // 지금 문서의 모델 JSON (로컬 백업에 씀. 서브셋 글꼴을 만들지 않아 가볍다)
   save(): Promise<WriteResult>;                  // "저장" 명령과 같음: serialize → store.write → 성공하면 dirty를 끈다
   setReadOnly(readOnly: boolean, reason?: ReadOnlyReason): void;  // reason은 메뉴 바 오른쪽 라벨에 보일 까닭. readOnly가 false면 버린다 → 6.4
@@ -590,7 +594,7 @@ type ToolbarBlockKind = 'process' | 'if' | 'case' | 'while' | 'doWhile';
 
 `editor`는 문서 하나만 관리합니다. 어떤 파일을 열지, 최근 파일을 어디에 기억할지, 창이나 탭을 몇 개 둘지는 셸이 정합니다(웹은 항상 하나 → [[10-screen-layout|화면 배치]], 데스크톱은 탭마다 `editor` 하나).
 
-- 새로 · 열기 · 최근 파일 · 내보내기(PNG · SVG · PDF) · 인쇄 · 공유 링크 복사(웹) · 붙여넣은 JSON으로 열기(웹) 명령은 셸이 `commands.register`로 더합니다. 인쇄의 키 `Ctrl`+`P`는 4장의 키 표가 `file.print`로 보냅니다(그 명령을 더하지 않은 셸에서는 아무 일도 하지 않음). 그래서 메뉴 · 커맨드 팔레트 · 키 표에는 `editor`의 명령과 같이 보입니다.
+- 새로 · 열기 · 최근 파일 · 내보내기(PNG · SVG · PDF · Structorizer `.nsd`) · 인쇄 · 공유 링크 복사(웹) · 붙여넣은 JSON으로 열기(웹) 명령은 셸이 `commands.register`로 더합니다. 인쇄의 키 `Ctrl`+`P`는 4장의 키 표가 `file.print`로 보냅니다(그 명령을 더하지 않은 셸에서는 아무 일도 하지 않음). 그래서 메뉴 · 커맨드 팔레트 · 키 표에는 `editor`의 명령과 같이 보입니다.
 - 셸은 파일을 고르고 읽은 뒤 그 파일의 `DocumentStore`를 만들어 `open({ store, text })`을 호출합니다. 새 문서는 `text: null`이고, `editor`가 다이어그램 하나와 빈 블록 하나를 만듭니다([[01-requirements#^r-all|R-ALL-03]]).
 - 예제([[01-requirements#^r-edit|R-EDIT-25]])는 `editor`가 내보내는 예제 목록에서 셸이 문서를 만들어 `open({ store, text: null, doc })`로 엽니다. 파일 이름은 화면 언어로 적은 예제의 이름(`병합 정렬.ns.svg`, `Merge sort.ns.svg`)이고 원래 파일은 없습니다. 예제의 텍스트도 화면 언어를 따릅니다: 문장 · 주석 · 메시지 · 헤더의 이름처럼 말이 든 예제 일곱(UART 명령 · 타이머 인터럽트 · 이진 탐색 · 미로 찾기 · 자판기 · 엘리베이터 · Raft 합의)은 한국어판과 영어판이 있고 블록의 위치는 같습니다. 코드만 든 셋(병합 정렬 · 다익스트라 · 퀵소트)은 하나입니다. 셸이 전달하는 `locale`(그림 문구의 언어와 같은 값)로 고릅니다. 예제 모달과 그것을 여는 도움말 › 예제… · 툴바의 "예제"는 `editor`의 화면에 있고, 셸은 예제를 여는 법과 첫 방문인지를 전달합니다 → [[10-screen-layout|화면 배치]]
 - 열기 · 저장 창(어디서 열고 어디에 저장할지: 이 컴퓨터의 파일 / 이 브라우저)도 `editor`의 화면(`EditorApp`의 `places`, `PlacesModal`)에 있습니다. 셸이 요청(열기 · 저장, 처음 보일 쪽, 이름 칸의 값)을 두면 모달이 뜨고, 사용자의 답(이 컴퓨터 · 이 브라우저 문서 열기 · 이 이름으로 저장 · 닫기)을 셸이 받아 처리합니다. 목록의 이름 바꾸기 · 내보내기 · 삭제 · 모두 내보내기 · 가져오기도 셸의 함수를 호출합니다. 이것을 전달하지 않는 셸(Obsidian, 데스크톱)에는 이 창이 없습니다 → [[06-web#1.3 브라우저 문서]]

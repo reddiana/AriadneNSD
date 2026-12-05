@@ -351,6 +351,11 @@ export class EditorSession {
             number: place.column + 1,
           });
         }
+        if (place?.block.kind === 'try') {
+          return place.isDefault
+            ? 'selection.finally'
+            : message('selection.catch', { label: this.labelText(selection.branch) });
+        }
         return message('selection.branchLabel', { label: this.labelText(selection.branch) });
       }
       case 'missingDefault':
@@ -420,6 +425,10 @@ export class EditorSession {
       return '';
     }
     const label = place.branch.label;
+    if (place.block.kind === 'try') {
+      // A catch's label may be empty; the finally branch is the fixed word (R-BLK-16).
+      return place.isDefault ? 'finally' : (label ?? '');
+    }
     if (label !== undefined && label !== '') {
       return label;
     }
