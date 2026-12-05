@@ -10,6 +10,9 @@ superseded-by:
 
 # ADR-0059: Structorizer의 .nsd는 새 문서로 가져오고 다이어그램 하나씩 내보낸다
 
+> [!NOTE] 이후 변경
+> - 2026-12-06: `readNsd` · `writeNsd`를 `core`의 주 진입점에서 빼고 따로 된 진입점 `@ariadne-nsd/core/nsd`에 두었다. 웹 셸은 `.nsd`를 열 때와 내보낼 때 그것을 받는다 → [[0061-first-download-only-what-first-screen-needs|ADR-0061]]
+
 ## 배경
 
 [[01-requirements#^r-exp|R-EXP-05]]("Structorizer `.nsd` 파일 가져오기")는 `P2`였다. 2026-12-05에 Reddit 홍보를 준비하던 중 사용자 사례를 찾았다. 독일어권에서는 교수가 과제를 Structorizer의 `.nsd`로 나눠 준다(r/informatik). 학생이 그 파일을 열 수 없으면 AriadneNSD를 써 볼 수도 없다. 메인테이너가 이 일을 새 요구사항으로 올렸다.

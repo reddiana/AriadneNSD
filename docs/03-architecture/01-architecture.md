@@ -135,8 +135,9 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 | 저장 | 수동 | `packages/editor/src/save/` | 저장 · 백업 · 내보내기 | 세션의 렌더링 결과와 서브셋 글꼴로 저장할 SVG 텍스트(`serializeDocument`), 모델 없는 그림 SVG(`serializeImage`), 백업용 모델 JSON(`snapshotDocument`)을 만듦 |
 | 편집 명령 · 레이아웃 · 렌더러 · 파일 형식 | 순수 함수 | `packages/core/src/commands` · `layout` · `render` · `format` | 호출될 때 | 문서 → 새 문서, 위치, SVG, 직렬화 → 4.1의 표 |
 | 내보내기 (core) | 순수 함수 | `packages/core/src/export/` (`paginate`), `packages/core/pdf/` (`writePdf`, 따로 된 진입점) | PDF · 인쇄 때 | 레이아웃 결과를 종이의 쪽으로 나누고, 씬을 PDF 바이트로 씀 → [[0045-export-pipeline\|ADR-0045]] |
+| Structorizer `.nsd` (core) | 순수 함수 | `packages/core/nsd/` (`readNsd` · `writeNsd`, 따로 된 진입점. 구현은 `src/format/`) | `.nsd`를 열 때 · 내보낼 때 받음 | `.nsd` 텍스트 ↔ 모델 내용 → [[0059-structorizer-nsd-import-export\|ADR-0059]], [[0061-first-download-only-what-first-screen-needs\|ADR-0061]] |
 | advance 폭 테이블 | 순수 함수 | `packages/fonts` | 호출될 때 | 문자마다의 폭 |
-| 서브세팅 | 순수 함수 (wasm) | `packages/fonts/browser` | 처음 저장 때 받음 | 쓰인 문자만 남긴 글꼴 |
+| 서브세팅 | 순수 함수 (wasm) | `packages/fonts/browser` | 처음 저장 때 받음(wasm과 코드 모두 → [[0061-first-download-only-what-first-screen-needs\|ADR-0061]]) | 쓰인 문자만 남긴 글꼴 |
 
 ### 3.4 커넥터
 
@@ -237,7 +238,7 @@ flowchart LR
 
 범례: 화살표는 "폴더 안에 있다"(부모 → 자식)입니다. 점선 상자는 아직 없는 폴더(계획)입니다. Obsidian 플러그인의 `manifest.json` · `versions.json`은 Obsidian이 저장소 맨 위에서 읽으므로 그 사본을 저장소 맨 위에 둡니다.
 
-- `core` 안: `src/`의 모듈 폴더(아래 4.1의 표), PDF 작성기의 따로 된 진입점 `pdf/`(`@ariadne-nsd/core/pdf`, 쓸 때 로드함 → [[0045-export-pipeline|ADR-0045]]), 골든 파일 `golden/`(저장되는 SVG의 기대값), 모델 JSON의 스키마 `schema/`, 파일을 읽는 Node 전용 테스트(골든 파일 등) `node/`. 테스트는 소스 옆의 `*.test.ts`.
+- `core` 안: `src/`의 모듈 폴더(아래 4.1의 표), PDF 작성기의 따로 된 진입점 `pdf/`(`@ariadne-nsd/core/pdf`, 쓸 때 로드함 → [[0045-export-pipeline|ADR-0045]]), Structorizer `.nsd` 읽기 · 쓰기의 따로 된 진입점 `nsd/`(`@ariadne-nsd/core/nsd`, 같은 까닭 → [[0061-first-download-only-what-first-screen-needs|ADR-0061]]), 골든 파일 `golden/`(저장되는 SVG의 기대값), 모델 JSON의 스키마 `schema/`, 파일을 읽는 Node 전용 테스트(골든 파일 등) `node/`. 테스트는 소스 옆의 `*.test.ts`.
 - `fonts` 안: 순수 함수 `src/`, 브라우저에서 wasm을 받는 서브세터 `browser/`, 파일에서 글꼴을 읽는 Node용 `node/`, 글꼴 파일과 화면 글꼴 슬라이스 `assets/`.
 - `apps/manual` · `apps/gallery`는 셸이 아니라 사이트에 올리는 정적 페이지(`/manual/` · `/gallery/`)를 만드는 빌드 스크립트입니다. 다른 패키지를 import하지 않고, 웹 앱의 스크립트가 만들어 둔 그림 · 키 표(`generated/`)를 읽습니다.
 
