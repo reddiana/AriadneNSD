@@ -7,7 +7,7 @@ description: 매듭 · 마무리의 정리 절차(0~10번). 메인테이너가 "
 
 메인테이너가 **"마무리"** 라고 하거나 작별 인사를 하면 한다(Claude가 혼자 판단해 중간에 하지 않음). 세션을 이어 가며 하는 같은 정리는 **매듭**("매듭" = "중간매듭"): 아래 0~10과 같되 8번(전체 검사)과 push는 하지 않고(커밋까지) 정리한 뒤 이어 간다. 한 세션에 여러 번 하면 앞 정리 뒤에 생긴 일을 빠짐없이 더한다. 매듭 · 마무리는 돌고 있는 백그라운드 에이전트가 모두 끝난 뒤에 시작한다(그 커밋이 검사와 push에 들어가야 하고, 시간 테스트는 홀로 돌 때만 믿으며, 비운 뒤의 보고는 받을 곳이 없다).
 
-**회의실이면:** 아래에서 함께 고치는 파일(`chronicles/sessions/README.md` · `usage.md` · `bureau/project-memory.md` · `bureau/outbox.md` · `diary/timeline.md`)은 쓰지 않는다. 자기 주제의 세션 기록(1번)과 그 주제의 정리를 커밋한 뒤 상황실에 "기록 파일 · project-memory에 반영할 것"을 보낸다. push와 10번은 하지 않는다. 마무리 · 작별 인사의 순서는 [[how-we-work#회의실이 지킬 것]]. 레인별 그림은 [[how-we-work#매듭과 마무리]].
+**회의실이면:** 아래에서 함께 고치는 파일(`chronicles/sessions/README.md` · `usage.md` · `bureau/project-memory.md` · `bureau/outbox.md` · `diary/timeline.md`)은 쓰지 않는다. 자기 주제의 세션 기록(1번)과 그 주제의 정리를 커밋한 뒤 상황실에 기록 파일 경로와 `project-memory`에 넣을 한 줄만 `SendMessage`로 보낸다. push와 10번은 하지 않는다. 마무리 · 작별 인사의 순서는 [[how-we-work#회의실이 지킬 것]]. 레인별 그림은 [[how-we-work#매듭과 마무리]].
 
 0. `bureau/inbox.md`를 본다. 처리를 마친 항목은 묻지 않고 원문을 세션 기록으로 옮기고 지운다. 검토 · 결정하지 못한 항목, "다음에"라고 한 항목은 남긴다. 경계가 애매한 것만 묻는다.
 1. `chronicles/sessions/YYYY-MM-DD-NN-주제.md`(NN은 그날의 순번 `01`, `02` …)에 논의 흐름, 결정, 발견한 위험, 다음 할 일을 적고 `chronicles/sessions/README.md` 목록에 더한다. `node .claude/scripts/session-usage.mjs`로 누적 토큰과 세션 시간(`chronicles/sessions/usage.md`)을 갱신한다(비용은 넣지 않음).
