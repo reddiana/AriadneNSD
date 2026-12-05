@@ -19,7 +19,7 @@ updated: 2026-12-05
 - 모델의 구조는 [[01-architecture#4.4 문서 모델]]과 [[01-architecture#4.5 내용과 뷰 상태]]를 따릅니다. 필드 이름과 스키마는 [[01-model]] 설계에서 굳혔습니다(v1, 3장).
 
 > [!warning] 지금 상태
-> 이 명세(현재 버전 2)는 MVP의 코드(`src/packages/core/src/format/`)에 구현되어 있습니다. 웹 1.0 전까지는 형식을 고칠 수 있습니다([[dr-0018-release-stages|DR-0018]]). 버전 2는 For를 While에 합치며 올렸습니다([[0057-merge-for-into-while|ADR-0057]]). 프로토타입이 쓰는 파일(`version: 0`)은 이 형식과 다릅니다(7장).
+> 이 명세(현재 버전 3)는 MVP의 코드(`src/packages/core/src/format/`)에 구현되어 있습니다. 웹 1.0 전까지는 형식을 고칠 수 있습니다([[dr-0018-release-stages|DR-0018]]). 버전 2는 For를 While에 합치며([[0057-merge-for-into-while|ADR-0057]]), 버전 3은 예외 처리(Try) 블록을 더하며([[0058-try-block|ADR-0058]]) 올렸습니다. 프로토타입이 쓰는 파일(`version: 0`)은 이 형식과 다릅니다(7장).
 
 ## 1. 확장자와 판별
 
@@ -124,7 +124,7 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
 | --- | --- | --- |
 | `settings` | 문서 설정: 블록 텍스트의 언어([[01-requirements#^r-lay\|R-LAY-06]]), 테마, 헤더 모양([[01-requirements#^r-lay\|R-LAY-10]]), 그림 문구의 언어([[01-requirements#^r-nfr\|R-NFR-04]], [[0041-drawing-locale-in-document\|ADR-0041]]), 텍스트를 외곽선으로 저장([[01-requirements#^r-fmt\|R-FMT-10]]) | 대상 |
 | `diagrams` | 다이어그램의 목록(순서가 있음). 헤더(없음 / Event / Method, [[0021-event-and-method\|ADR-0021]])와 본문 | 대상 |
-| 블록 | 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · 호출(`kind`로 판별하는 유니온 → [[0052-endless-exit-parallel-blocks\|ADR-0052]]). 제어 블록은 분기나 본문으로 블록의 시퀀스(`Seq`)을 합성한다. 시퀀스는 비지 않는다 | 대상 |
+| 블록 | 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · Try · 호출(`kind`로 판별하는 유니온 → [[0052-endless-exit-parallel-blocks\|ADR-0052]], [[0058-try-block\|ADR-0058]]). 제어 블록은 분기나 본문으로 블록의 시퀀스(`Seq`)을 합성한다. 시퀀스는 비지 않는다 | 대상 |
 | 호출 블록 | 호출 대상 Method의 **id**(참조), 인자, 결과. 이름을 입력하는 호출 블록은 id 대신 적은 이름을 가진다(필드는 [[01-model#1.5 호출 블록\|모델 1.5]] → [[01-requirements#^r-blk\|R-BLK-08]]). 이름 문자열을 복사해 갖지 않는다. 참조하던 Method가 없어지면 마지막에 보이던 이름을 입력한 호출 블록이 된다 → [[0022-call-name-follows-head\|ADR-0022]], [[0049-call-without-method-is-named\|ADR-0049]] | 대상 |
 | 접기 영역 | 한 시퀀스 안의 연속된 블록 범위(처음 · 끝 블록의 id)와 이름(없을 수 있음) → [[0017-fold-name-in-model\|ADR-0017]]. 펴 보인 곳의 접기 영역은 그 호출 블록에 속한다([[01-requirements#^r-edit\|R-EDIT-16]]) | 대상 |
 | `view` | 뷰 상태: 접힘, 펴 보기, 이름 띠 보기, 결과 기호 → [[0018-save-as-shown\|ADR-0018]], [[05-editing-commands#실행 취소]] | 대상 아님 |
@@ -334,6 +334,6 @@ Structorizer의 파일은 가져오고 내보내기만 한다([[01-requirements#
 | `try` (`qTry` · `qCatch` · `qFinally`) | Try | 글이 catch 하나의 라벨. 빈 `qFinally`는 finally 없음 | catch 하나면 그대로. 여럿이면 겹친 Try: 안쪽부터 try 본문과 첫 catch, 바깥마다 다음 catch, finally는 맨 바깥 |
 
 - 빈 하위 목록(`qTrue` 등)은 빈 블록 하나로 읽는다.
-- 가져오지 않는 것: 주석, 흰색이 아닌 색, 비활성 표시, 모르는 요소(그 아래 통째로). 셸은 그 수를 알린다([[06-web#1. 파일 열기·저장]]).
+- 가져오지 않는 것: 주석, 흰색이 아닌 색, 비활성 표시, 모르는 요소(그 아래 통째로). 셸은 그 수를 알린다([[06-web#1.7 Structorizer 파일]]).
 - 내보내지 않는 것: 다른 다이어그램, 접기 영역, 뷰 상태. 주석은 `""`, 색은 `ffffff`, `disabled="0"`이다. `version` 속성은 맞춘 Structorizer의 판 `3.32-35`다.
 - 루트 요소가 `root`가 아니면 `notNsd`, XML이 깨졌으면 `damaged`다.

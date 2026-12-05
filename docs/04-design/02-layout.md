@@ -119,6 +119,7 @@ AriadneNSD로 그린 NS 차트입니다. 흐름만 보이려고 접기 영역 ·
 | `endless` | 무한 반복 | 상자(띠 셋은 상자와 `size.loop-strip`으로 정해짐) |
 | `exit` | 탈출 | 상자, 배치한 텍스트(쐐기 오른쪽) |
 | `parallel` | 병렬 처리 | 상자, 위 띠 · 아래 띠의 상자, 위 띠의 텍스트, 분기의 열 |
+| `try` | Try | 상자, 왼쪽 띠의 상자, 띠의 목록(`TryBand`: 낱말 `try` · `catch` · `finally`, catch · finally의 분기 id, 띠의 상자, catch 라벨의 상자와 텍스트) |
 | `foldedSeq` | 접힌 분기 · 반복문의 본문 | 상자, "n개" 문구 |
 | `foldCell` | 접힌 접기 영역 | 상자, 이름, 이름을 붙였는지 |
 | `foldFrame` | 펴진 접기 영역(이름 띠가 켜졌을 때) | 상자, 이름 띠, 이름, 이름을 붙였는지. 안의 블록보다 뒤에 칠함 |
@@ -126,7 +127,7 @@ AriadneNSD로 그린 NS 차트입니다. 흐름만 보이려고 접기 영역 ·
 | `diagramHead` | 다이어그램의 헤더 | 상자, 종류(Event · Method), 모양(`shape` · `title`), 텍스트 |
 | `missingDefault` | default가 없는 Case의 빈 default 칸 | 상자, 그 Case의 id |
 
-- **클릭 영역**(`regions`)의 종류: `block`(처리 · 호출 블록의 상자 전체), `head`(제어 블록의 조건 칸, 무한 반복의 띠 셋, 병렬 처리의 아래 띠와 띠 양 끝), `branchLabel`(분기의 라벨 줄, 병렬 처리는 위 띠 가운데 그 분기 위 구간. default가 없는 Case의 빈 default는 `branchId`가 `null`), `missingDefault`(빈 default 칸), `diagramHead`(다이어그램의 헤더), `foldedSeq`(접힌 줄), `fold`(접기 영역의 이름 띠나 접힌 칸), `peekBand`(펴 보인 호출 블록의 띠), `toggle`(펼침 삼각형: 접기 영역인지 호출 블록인지, 대상 id, 지금 펴져 있는지). 목록은 바깥이 먼저이고, 한 점을 담는 영역이 여럿이면 `editor`의 히트 테스트가 가장 작은 영역을 고릅니다 → [[03-editor#3.1 히트 테스트]]
+- **클릭 영역**(`regions`)의 종류: `block`(처리 · 호출 블록의 상자 전체), `head`(제어 블록의 조건 칸, 무한 반복의 띠 셋, 병렬 처리의 아래 띠와 띠 양 끝, Try의 `try` 띠와 왼쪽 띠), `branchLabel`(분기의 라벨 줄, 병렬 처리는 위 띠 가운데 그 분기 위 구간, Try는 catch · finally의 띠. default가 없는 Case의 빈 default는 `branchId`가 `null`), `missingDefault`(빈 default 칸), `diagramHead`(다이어그램의 헤더), `foldedSeq`(접힌 줄), `fold`(접기 영역의 이름 띠나 접힌 칸), `peekBand`(펴 보인 호출 블록의 띠), `toggle`(펼침 삼각형: 접기 영역인지 호출 블록인지, 대상 id, 지금 펴져 있는지). 목록은 바깥이 먼저이고, 한 점을 담는 영역이 여럿이면 `editor`의 히트 테스트가 가장 작은 영역을 고릅니다 → [[03-editor#3.1 히트 테스트]]
 
 ### 1.2 텍스트의 크기
 
@@ -161,7 +162,9 @@ AriadneNSD로 그린 NS 차트입니다. 흐름만 보이려고 접기 영역 ·
 | 무한 반복 | `size.loop-strip` + 본문의 폭 | 2·`size.loop-strip` + 본문의 높이 |
 | 탈출 | max(`size.block-min-w`, `size.exit-wedge` + `tw` + 2·`space.pad-x`) | `th` + 2·`space.pad-y` |
 | 병렬 처리 | 아래 글 | 위 띠 + max(분기들의 높이) + `size.parallel-band` |
+| Try | max(가장 긴 띠의 텍스트 + 2·`space.pad-x`, `size.loop-strip` + 가장 넓은 본문의 폭) | 띠마다(`th` + 2·`space.pad-y`) + 본문마다의 높이 |
 
+- **Try:** 띠(`try`, catch마다 `catch 라벨`, 있으면 `finally`)는 폭 전체이고, 띠마다 그 아래에 본문이 `size.loop-strip`만큼 오른쪽에 놓입니다. 왼쪽 띠는 블록의 위에서 아래까지 하나입니다. 더 받은 높이는 마지막 본문이 받습니다. catch 라벨은 한 줄로 펴서 `catch ` 뒤에 적고, 라벨이 비면 `catch`만 적습니다 → [[03-block-rules#Try 블록|Try 블록]]
 - **반복:** 본문은 `size.loop-strip`만큼 오른쪽에 놓입니다. While은 조건 칸이 위, Do-While은 조건 칸이 아래입니다. 횟수 반복(`for …`)도 While이라 크기 계산도 렌더링도 같습니다([[0057-merge-for-into-while|ADR-0057]]).
 - **If · Case의 분기 폭:** 배치에서 받은 폭이 분기들의 최소 폭의 합보다 크면, 남는 폭을 **최소 폭에 비례해** 분배합니다. 마지막 분기가 나머지를 받습니다.
 - **If의 조건 칸:** 높이는 조건 텍스트 + 2·`space.pad-y` + `size.if-label`(분기 라벨 줄)이고, 최소 폭은 `tw` + 2·`space.pad-x` + `size.if-head-extra`입니다. 참 · 거짓 분기마다 최소 폭은 Case처럼 max(그 분기 시퀀스의 폭, 분기 라벨의 폭 + `size.label-room`)입니다. 라벨이 긴 분기도 라벨이 칸 안에 들어갑니다. 빗금의 꼭짓점은 참 분기와 거짓 분기의 경계 위에 있습니다. 조건 텍스트는 꼭짓점 위 가운데에 두되 블록 밖으로 나가지 않게 밉니다.
