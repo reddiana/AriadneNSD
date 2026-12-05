@@ -107,6 +107,12 @@ draft: false
 4. 올린 뒤 로그아웃한 창(시크릿 창)에서 글이 보이는지 확인한다. 안 보이면 다시 올리지 않고 서브레딧의 "Message the mods"로 사정을 묻는다.
 5. 2 ~ 3시간은 댓글에 답한다. 다음 서브레딧은 며칠 띄워 반응을 본 뒤에.
 
+나중에 돌아올 글(지금은 답할 것이 없어 건너뜀):
+
+| 글 | 돌아올 때 | 메모 |
+| --- | --- | --- |
+| [r/informatik "Problem mit Structorizer"](https://www.reddit.com/r/informatik/comments/1gbqvqo/problem_mit_structorizer/)(2년 전, 독일어) | `.nsd` 가져오기(R-EXP-05)가 사이트에 올라가면 | 대학생이 맥에 Structorizer를 설치하지 못함. 교수가 과제를 `.nsd`로 줘서 strukto.io로는 못 연다고 답함. "이제 맥에서도 브라우저로 `.nsd`를 연다"고 독일어로 답할 자리. 그때 보관(archived)되었는지 먼저 확인 |
+
 → 규칙: 각 서브레딧의 Rules(`https://old.reddit.com/r/<이름>/about/rules`), [Reddit 자기 홍보의 일반 관례](https://vadimkravcenko.com/qa/self-promotion-on-reddit-the-right-way/)
 
 ## 초안 1: GeekNews (Show GN)
@@ -528,3 +534,4 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | 2026-11-22 23:32 | 페이스북 그룹 Coding Questions | 영어 | [글](https://www.facebook.com/groups/321090721625587/pending_posts/2932215477179752/) | [[#초안 5: 페이스북 그룹]]의 영문 | 관리자 승인 대기(주소 기준, 2026-12-02) |
 | 2026-11-23 00:19 | PS 마이너 갤러리 | 한국어 | [(홍보) AriadneNSD - 알고리즘 그리는데 짱 좋은 NS차트 편집기](https://gall.dcinside.com/mgallery/board/view/?id=ps&no=58028) | 확인 못 함 | 확인 못 함 |
 | 2026-11-27 | Anthropic Directory | 영어 | [CASE-44465F27](https://claude.ai/directory/manage/cases/44465f27-a5d9-5343-845c-3f1f2b0969dc)(Verified 요청) | 제출 양식 `src/skills/ariadne-nsd/plugin`. 검증에서 "스크립트는 Verified 조직만"으로 막혀 도메인 `ariadnensd.com`을 증명하고 Verified를 요청함 | 열림, Anthropic의 답 없음(2026-12-05 케이스 페이지에서 확인, 마지막 갱신 11-27). 페이지는 Verified를 "실제 회사(real company)임을 아는 것"으로 설명하는데 요청 글은 개인 메인테이너의 프로젝트라고 밝혀, 오래 걸리거나 받아들여지지 않을 수 있음(추측) |
+| 2026-12-05 | Reddit r/pythontips (댓글) | 영어 | [Does anyone have experience with Python and program representations in Structorizer or Nassi-Shneiderman diagrams?](https://www.reddit.com/r/pythontips/comments/1hwuhis/does_anyone_have_experience_with_python_and/) | 2년 된 질문 글에 단 댓글. 만든 사람임을 밝히고, AI에게 그려 달라고 하기(`/manual/#ai`) · Claude 스킬 · 블록 텍스트의 언어 Python을 알림. 검색으로 들어올 사람을 위한 것 | 공개 |
