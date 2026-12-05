@@ -1,0 +1,106 @@
+// Drawn branch labels and where a branch label is edited in the layout (ADR-0060, R-BLK-16).
+import { describe, expect, it } from 'vitest';
+
+import { drawingMessage, locales } from '../i18n/messages';
+import {
+  arm,
+  branch,
+  caseBlock,
+  docOf,
+  ifBlock,
+  parallelBlock,
+  process,
+  tryBlock,
+} from '../render/testing';
+import { drawnBranchLabel } from './branch-label';
+import { layout } from './layout';
+import { branchLabelBox } from './text-place';
+
+describe('branch labels in the drawing and layout', () => {
+  it('T-2895 · QA-12: drawnBranchLabel returns the branch label or the fixed word of the kind in the drawing locale', () => {
+    const unlabeledIf = ifBlock(
+      'i1',
+      'cond',
+      branch('y1', [process('b1')]),
+      branch('n1', [process('b2')]),
+    );
+    const labeledIf = ifBlock(
+      'i2',
+      'cond',
+      branch('y2', [process('b3')], 'yes!'),
+      branch('n2', [process('b4')], 'no!'),
+    );
+    const caseSample = caseBlock(
+      'c1',
+      'x',
+      [arm('a1', '1', [process('b5')]), arm('a2', 'two', [process('b6')])],
+      branch('o1', [process('b7')]),
+    );
+    const parallelSample = parallelBlock('x1', 'par', [
+      branch('p1', [process('b8')]),
+      branch('p2', [process('b9')]),
+    ]);
+    const trySample = tryBlock(
+      't1',
+      [process('b10')],
+      [arm('k1', 'IOException e', [process('b11')]), arm('k2', '', [process('b12')])],
+      branch('f1', [process('b13')]),
+    );
+
+    for (const locale of locales) {
+      expect(drawnBranchLabel(unlabeledIf, 'y1', locale)).toBe(drawingMessage(locale, 'if.yes'));
+      expect(drawnBranchLabel(unlabeledIf, 'n1', locale)).toBe(drawingMessage(locale, 'if.no'));
+      expect(drawnBranchLabel(labeledIf, 'y2', locale)).toBe('yes!');
+      expect(drawnBranchLabel(labeledIf, 'n2', locale)).toBe('no!');
+
+      expect(drawnBranchLabel(caseSample, 'a1', locale)).toBe('1');
+      expect(drawnBranchLabel(caseSample, 'a2', locale)).toBe('two');
+      expect(drawnBranchLabel(caseSample, 'o1', locale)).toBe(
+        drawingMessage(locale, 'case.default'),
+      );
+
+      expect(drawnBranchLabel(parallelSample, 'p1', locale)).toBe('');
+      expect(drawnBranchLabel(parallelSample, 'p2', locale)).toBe('');
+
+      expect(drawnBranchLabel(trySample, 'k1', locale)).toBe('IOException e');
+      expect(drawnBranchLabel(trySample, 'k2', locale)).toBe('');
+      expect(drawnBranchLabel(trySample, 'f1', locale)).toBe('finally');
+
+      for (const sample of [unlabeledIf, caseSample, parallelSample, trySample]) {
+        expect(drawnBranchLabel(sample, 'missing', locale)).toBe('');
+      }
+    }
+  });
+
+  it('T-2896 · QA-12: branchLabelBox returns a catch band labelBox, an If or Case branchLabel region box, or null', () => {
+    const result = layout(
+      docOf(
+        tryBlock(
+          't1',
+          [process('b1')],
+          [arm('k1', 'IOException e', [process('b2')]), arm('k2', '', [process('b3')])],
+          branch('f1', [process('b4')]),
+        ),
+        ifBlock('i1', 'cond', branch('y1', [process('b5')]), branch('n1', [process('b6')])),
+        caseBlock('c1', 'x', [arm('a1', '1', [process('b7')])], branch('o1', [process('b8')])),
+      ),
+    );
+    const tryNode = result.nodes.find((node) => node.kind === 'try');
+    if (tryNode?.kind !== 'try') {
+      throw new Error('no try node');
+    }
+    for (const id of ['k1', 'k2']) {
+      const band = tryNode.bands.find((item) => item.branchId === id);
+      expect(band?.labelBox).not.toBeNull();
+      expect(branchLabelBox(result, id)).toEqual(band?.labelBox);
+    }
+    for (const id of ['y1', 'n1', 'a1', 'o1']) {
+      const region = result.regions.find(
+        (item) => item.kind === 'branchLabel' && item.branchId === id,
+      );
+      expect(region).toBeDefined();
+      expect(branchLabelBox(result, id)).toEqual(region?.box);
+    }
+    expect(branchLabelBox(result, 'missing')).toBeNull();
+  });
+});

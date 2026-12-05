@@ -10,17 +10,50 @@ import { renderDoc } from '../render/render-doc';
 import {
   blockDescriptors,
   blockKinds,
+  canHaveLastBranch,
   childSeqs,
   createBlock,
+  descriptorOf,
   emptySeq,
+  groupOf,
+  groupOfKind,
+  hasBody,
+  hasBranchColumns,
+  hasBranchStack,
   hasText,
   isBranching,
   newBlockKinds,
+  ownBody,
   withChildSeqs,
+  withLastBranch,
 } from './block-kinds';
 import { createIdGenerator } from './id';
 import { checkInvariants } from './invariants';
-import type { Block, Call, Case, Diagram, Doc } from './types';
+import type { Block, BlockKind, Call, Case, Diagram, Doc } from './types';
+
+/** A document whose only diagram holds one sample block of any kind (a named Call when `create` is `null`). */
+function sampleWith(kind: BlockKind): { doc: Doc; block: Block } {
+  const doc = createDoc();
+  const [diagram] = doc.content.diagrams;
+  if (diagram === undefined) {
+    throw new Error('a new document has a diagram');
+  }
+  const ids = createIdGenerator(doc.content);
+  const { create } = descriptorOf(kind);
+  const block: Block =
+    create !== null
+      ? create(ids)
+      : {
+          id: ids.next('block'),
+          kind: 'call',
+          target: { kind: 'named', name: 'helper' },
+          args: '',
+          result: '',
+          siteFolds: [],
+        };
+  const diagrams = [{ ...diagram, body: { blocks: [block], folds: [] } }];
+  return { doc: { ...doc, content: { ...doc.content, diagrams } }, block };
+}
 
 /** A document whose only diagram holds one new block of the kind. */
 function docWith(kind: (typeof newBlockKinds)[number]): { doc: Doc; block: Block } {
@@ -48,7 +81,7 @@ describe('every kind of the table of block kinds', () => {
     expect(block.kind).toBe(kind);
     expect(checkInvariants(doc.content)).toEqual([]);
     // The group says whether it holds blocks, and the text role whether it has a text.
-    expect(childSeqs(block).length > 0).toBe(blockDescriptors[kind].group !== 'leaf');
+    expect(childSeqs(block).length > 0).toBe(groupOfKind(kind) !== 'leaf');
     expect('text' in block).toBe(blockDescriptors[kind].text !== null);
     // Asked to change nothing, it stays the very same block.
     expect(withChildSeqs(block, (child) => ({ seq: child.seq }))).toBe(block);
@@ -144,9 +177,7 @@ describe('every kind of the table of block kinds', () => {
   );
 
   it('T-2313 · QA-12: changing one branch with withChildSeqs keeps unchanged sibling branches shared', () => {
-    const branchingKinds = newBlockKinds.filter(
-      (kind) => blockDescriptors[kind].group === 'branching',
-    );
+    const branchingKinds = newBlockKinds.filter((kind) => groupOfKind(kind) === 'branching');
     for (const kind of branchingKinds) {
       const { doc, block } = docWith(kind);
       const ids = createIdGenerator(doc.content);
@@ -181,5 +212,55 @@ describe('every kind of the table of block kinds', () => {
       child.armIndex === 0 ? { seq: armSeq } : { seq: child.seq },
     ) as Case;
     expect(armChanged.arms[1]).toBe(noDefault.arms[1]);
+  });
+
+  it('T-2890 · QA-12: hasBody, ownBody and groupOfKind agree with the table and the shape of each block', () => {
+    for (const kind of blockKinds) {
+      const row = descriptorOf(kind);
+      const expected = row.branches !== null ? 'branching' : row.hasBody ? 'loop' : 'leaf';
+      expect(groupOfKind(kind)).toBe(expected);
+    }
+    for (const kind of newBlockKinds) {
+      const { block } = docWith(kind);
+      const row = descriptorOf(kind);
+      expect(hasBody(block)).toBe(row.hasBody);
+      expect('body' in block).toBe(row.hasBody);
+      const bodies = childSeqs(block).filter((child) => child.slot === 'body');
+      expect(bodies).toHaveLength(row.hasBody ? 1 : 0);
+      expect(ownBody(block)).toBe(row.hasBody ? (bodies[0]?.seq ?? null) : null);
+      expect(groupOf(block)).toBe(groupOfKind(kind));
+    }
+  });
+
+  it('T-2891 · QA-12: canHaveLastBranch and withLastBranch follow the last-branch rule of the table', () => {
+    for (const kind of blockKinds) {
+      const { doc, block } = sampleWith(kind);
+      const row = descriptorOf(kind);
+      expect(canHaveLastBranch(block)).toBe(row.branches !== null && row.branches.last !== null);
+      if (canHaveLastBranch(block)) {
+        const without = withLastBranch(block, null);
+        expect(childSeqs(without).some((child) => child.slot === 'otherwise')).toBe(false);
+        const ids = createIdGenerator(doc.content);
+        const id = ids.next('branch');
+        const body = emptySeq(ids);
+        const added = withLastBranch(block, { id, body });
+        expect(childSeqs(added).at(-1)).toMatchObject({ slot: 'otherwise', owner: id, seq: body });
+      } else {
+        expect(childSeqs(block).some((child) => child.slot === 'otherwise')).toBe(false);
+      }
+    }
+  });
+
+  it('T-2892 · QA-12: hasBranchColumns and hasBranchStack follow the branch arrangement of the table', () => {
+    for (const kind of blockKinds) {
+      const { block } = sampleWith(kind);
+      const { branches } = descriptorOf(kind);
+      expect(hasBranchColumns(block)).toBe(branches?.arrangement === 'columns');
+      expect(hasBranchStack(block)).toBe(branches?.arrangement === 'stack');
+      if (branches === null) {
+        expect(hasBranchColumns(block)).toBe(false);
+        expect(hasBranchStack(block)).toBe(false);
+      }
+    }
   });
 });
