@@ -177,7 +177,7 @@ updated: 2026-11-29
 	![[interaction-edit-move-branch.png|760]]
 
 	*분기 라벨을 선택하고 오른쪽으로 이동하면 분기가 안의 블록과 함께 옆 분기와 교환된다. default 분기 앞에서는 멈추고 알린다.*
-- **Try의 catch:** 왼쪽 · 오른쪽 이동이 catch를 앞(위) · 뒤(아래) catch와 통째로 교환한다. 라벨이 catch를 따라간다. finally는 늘 맨 아래에 있고 이동할 수 없다 → [[03-block-rules#Try 블록|Try 블록]]
+- **Try의 catch:** catch는 위아래로 쌓이므로 위 · 아래 이동(`Alt`+`↑` `↓`, `Alt`+`k` `j`)이 catch를 앞(위) · 뒤(아래) catch와 통째로 교환한다. 왼쪽 · 오른쪽 이동도 같다. 라벨이 catch를 따라간다. 첫 catch를 위로, 마지막 catch를 아래로 이동하면 "맨 위 catch입니다." · "맨 아래 catch입니다."라고 알린다. finally는 늘 맨 아래에 있고 이동할 수 없어, finally를 선택하고 이동하면 "finally는 늘 맨 아래라 옮길 수 없습니다."라고 알린다 → [[03-block-rules#Try 블록|Try 블록]]
 - **If의 참 · 거짓:** 두 분기의 블록을 교환한다. 조건 텍스트는 뒤집지 않고 분기 라벨은 그 위치에 남는다. 그래서 뜻이 바뀌므로, 조건을 수정하라고 알린다.
 
 	![[interaction-edit-move-if.png|509]]

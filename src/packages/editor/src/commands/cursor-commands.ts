@@ -16,6 +16,8 @@ import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import { moveStep } from '../model/tree-place';
 import type { CommandContext } from './command-helpers';
+import type { BranchPlace } from '../model/doc-index';
+import type { Selection } from '../state/selection';
 import { branchOfSelection } from './command-helpers';
 
 export function cursorCommands(ctx: CommandContext) {
@@ -31,35 +33,77 @@ export function cursorCommands(ctx: CommandContext) {
       : message('notice.movedBranch', { label: session.labelText(branch) });
   };
 
+  /** The catch or finally a selected branch label names, when it is one of a Try. */
+  const tryBranchOf = (selection: Selection | null): BranchPlace | null => {
+    if (selection?.kind !== 'branchLabel') {
+      return null;
+    }
+    const place = index().branches.get(selection.branch);
+    return place?.block.kind === 'try' ? place : null;
+  };
+
+  /** Why a catch or finally did not move, said about the Try's bands (R-BLK-16). */
+  const tryRefusal = (place: BranchPlace, code: string): EditorMessage | null => {
+    if (place.isDefault) {
+      return 'reason.finallyFixed';
+    }
+    if (code === 'atLeftmost') {
+      return 'reason.firstCatch';
+    }
+    return code === 'atRightmost' || code === 'defaultBranchFixed' ? 'reason.lastCatch' : null;
+  };
+
   const moveSpec = (direction: 'up' | 'down' | 'left' | 'right', order: number): CommandSpec => {
     // Up and down the selected blocks move; sideways it is the branch that moves, going up to
     // the nearest one (table 2). On a header the diagram moves among its kind either way.
-    const row = direction === 'up' || direction === 'down' ? rows.moveVertical : rows.moveSideways;
+    // Catches stack downwards, so on a catch or finally up and down move it like left and right.
+    const isVertical = direction === 'up' || direction === 'down';
+    const row = isVertical ? rows.moveVertical : rows.moveSideways;
     return spec(`edit.move.${direction}`, {
       edits: true,
       row,
-      when: (state) => applies(row, session.tree(), state.selection),
+      when: (state) => {
+        const place = isVertical ? tryBranchOf(state.selection) : null;
+        if (place === null) {
+          return applies(row, session.tree(), state.selection);
+        }
+        const sideways = applies(rows.moveSideways, session.tree(), state.selection);
+        return sideways === true && place.isDefault ? 'reason.finallyFixed' : sideways;
+      },
       run: (state) => {
         const selection = state.selection;
-        const found = take(row, session.tree(), selection);
+        // On a catch or finally, up is left and down is right.
+        const onTry = isVertical ? tryBranchOf(selection) : null;
+        const way = onTry === null ? direction : direction === 'up' ? 'left' : 'right';
+        const found = take(onTry === null ? row : rows.moveSideways, session.tree(), selection);
         if ('reason' in found) {
           return;
         }
         const { link } = found;
         if (link.kind === 'diagram') {
           // Up and left go earlier (UX Q6).
-          const way = direction === 'up' || direction === 'left' ? 'up' : 'down';
-          session.commit(moveDiagram(content(), { diagram: link.node.ref, direction: way }), keep);
+          const earlier = direction === 'up' || direction === 'left' ? 'up' : 'down';
+          session.commit(
+            moveDiagram(content(), { diagram: link.node.ref, direction: earlier }),
+            keep,
+          );
           return;
         }
-        if (direction === 'left' || direction === 'right') {
+        if (way === 'left' || way === 'right') {
           if (link.kind !== 'body') {
             return;
           }
           const branch = link.node.ref;
           // Said about the branch as it was, before it moved.
           const notice = movedBranchNotice(branch);
-          const moved = moveBranch(content(), { branch, direction });
+          const moved = moveBranch(content(), { branch, direction: way });
+          const place = index().branches.get(branch);
+          const refusal =
+            moved.ok || place?.block.kind !== 'try' ? null : tryRefusal(place, moved.reason.code);
+          if (refusal !== null) {
+            session.notify(refusal, 'warn');
+            return;
+          }
           const isMoved = session.commit(moved, keep);
           // A note of the command (check the condition of an If) is not written over.
           if (isMoved && !found.isSelected && moved.ok && moved.note === undefined) {
@@ -72,7 +116,7 @@ export function cursorCommands(ctx: CommandContext) {
           return;
         }
         // Up and down: one step found in the container tree (ADR-0054).
-        const step = moveStep(session.tree(), target, direction);
+        const step = moveStep(session.tree(), target, way);
         if ('reason' in step) {
           session.refuse({ code: step.reason });
           return;

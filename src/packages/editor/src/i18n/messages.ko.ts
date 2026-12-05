@@ -126,6 +126,9 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'reason.noLabel.finally': 'finally에는 라벨이 없습니다.',
   'reason.notTry': '먼저 Try 블록을 선택하세요.',
   'reason.hasFinally': '이 Try에는 finally가 이미 있습니다.',
+  'reason.firstCatch': '맨 위 catch입니다.',
+  'reason.lastCatch': '맨 아래 catch입니다.',
+  'reason.finallyFixed': 'finally는 늘 맨 아래라 옮길 수 없습니다.',
   'reason.noText.endless': '무한 반복에는 텍스트가 없습니다.',
   'reason.branchHasNoLabel.parallel':
     '병렬 처리의 분기에는 라벨이 없습니다. 텍스트는 병렬 처리 블록을 골라 고칩니다.',
@@ -199,6 +202,7 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'notice.checkCondition':
     '참 · 거짓 분기의 블록을 맞바꿨습니다. 조건은 그대로라 뜻이 바뀌었습니다. 조건을 수정하세요.',
   'notice.defaultStaysLast': 'default 분기는 늘 맨 오른쪽이라 그 왼쪽에 삽입했습니다.',
+  'notice.finallyStaysLast': 'finally는 늘 맨 아래라 그 위에 catch를 삽입했습니다.',
   'notice.convertedIfToCase':
     'If를 Case로 바꾸고 분기를 삽입했습니다. 실행 취소로 되돌릴 수 있습니다.',
   'notice.unwrapped.if': 'If 블록을 풀었습니다.',

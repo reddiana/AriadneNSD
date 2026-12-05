@@ -365,6 +365,89 @@ describe('the Try block: catches as branches and the finally (R-BLK-16)', () => 
     expect(block.finally?.id).toBe('f1');
   });
 
+  it('T-2877 · R-BLK-16: up and down move a catch among the catches, like left and right', () => {
+    const engine = testEngine(contentOf([tryBlock(true), proc('z9')]));
+    const notice = (): unknown => engine.session.chrome().notice?.message;
+    engine.select(labelOf('c1'));
+    engine.keys('Alt+ArrowDown');
+    expect(tryOf(engine).catches.map((c) => c.id)).toEqual(['c2', 'c1']);
+    expect(engine.session.state.selection).toEqual(labelOf('c1'));
+    engine.run('edit.move.down');
+    expect(tryOf(engine).catches.map((c) => c.id)).toEqual(['c2', 'c1']);
+    expect(tryOf(engine).finally?.id).toBe('f1');
+    expect(notice()).toBe('reason.lastCatch');
+    engine.keys('Alt+k');
+    expect(tryOf(engine).catches.map((c) => c.id)).toEqual(['c1', 'c2']);
+    engine.run('edit.move.up');
+    expect(tryOf(engine).catches.map((c) => c.id)).toEqual(['c1', 'c2']);
+    expect(notice()).toBe('reason.firstCatch');
+    expect(engine.session.state.undo).toHaveLength(2);
+  });
+
+  it('T-2878 · R-BLK-16: the finally does not move up, down or sideways, and says why', () => {
+    const engine = testEngine(sample(true));
+    const notice = (): unknown => engine.session.chrome().notice?.message;
+    const when = (id: string): unknown =>
+      engine.registry
+        .list()
+        .find((spec) => spec.id === id)
+        ?.when(engine.registry.context());
+    engine.select(labelOf('f1'));
+    expect(when('edit.move.up')).toBe('reason.finallyFixed');
+    expect(when('edit.move.down')).toBe('reason.finallyFixed');
+    for (const id of ['edit.move.up', 'edit.move.down', 'edit.move.left', 'edit.move.right']) {
+      engine.run(id);
+      expect(tryOf(engine).finally?.id).toBe('f1');
+      expect(notice()).toBe('reason.finallyFixed');
+    }
+    expect(tryOf(engine).catches.map((c) => c.id)).toEqual(['c1', 'c2']);
+    expect(engine.session.state.undo).toHaveLength(0);
+  });
+
+  it('T-2879 · R-BLK-16: left and right at the ends of the catches say first and last catch', () => {
+    const engine = testEngine(sample(false));
+    const notice = (): unknown => engine.session.chrome().notice?.message;
+    engine.select(labelOf('c1'));
+    engine.run('edit.move.left');
+    expect(notice()).toBe('reason.firstCatch');
+    engine.select(labelOf('c2'));
+    engine.run('edit.move.right');
+    expect(notice()).toBe('reason.lastCatch');
+    expect(tryOf(engine).catches.map((c) => c.id)).toEqual(['c1', 'c2']);
+  });
+
+  it('T-2880 · R-BLK-16: up and down on a Case label are still refused, and move blocks in a catch', () => {
+    const engine = testEngine(
+      contentOf([
+        {
+          ...tryBlock(false),
+          catches: [caught('c1', 'e', ['p2', 'p5']), caught('c2', '', ['p3'])],
+        },
+        caseBlock('k', [arm('r1', '1', [proc('q1')])], branch('r2', [proc('q2')])),
+      ]),
+    );
+    engine.select(labelOf('r1'));
+    engine.run('edit.move.down');
+    expect(engine.session.chrome().notice?.message).toBe('reason.branchMovesSideways');
+    selectOnly(engine, 'p2');
+    engine.run('edit.move.down');
+    const block = tryOf(engine);
+    expect(block.catches[0]?.body.blocks.map((b) => b.id)).toEqual(['p5', 'p2']);
+    expect(block.catches.map((c) => c.id)).toEqual(['c1', 'c2']);
+  });
+
+  it('T-2881 · R-BLK-16: o on the finally says the catch went above it; O says nothing', () => {
+    const engine = testEngine(sample(true));
+    engine.select(labelOf('f1'));
+    engine.keys('o');
+    expect(engine.session.chrome().notice?.message).toBe('notice.finallyStaysLast');
+    const other = testEngine(sample(true));
+    other.select(labelOf('f1'));
+    other.keys('O');
+    expect(tryOf(other).catches).toHaveLength(3);
+    expect(other.session.chrome().notice).toBeNull();
+  });
+
   it('T-2869 · R-BLK-16: deleting the only catch is refused with a notice; with two it works', () => {
     const engine = testEngine(sample(false));
     engine.select(labelOf('c2'));

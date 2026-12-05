@@ -125,6 +125,9 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'reason.noLabel.finally': 'Der Finally-Zweig hat keine Beschriftung.',
   'reason.notTry': 'Wählen Sie zuerst einen Try-Block.',
   'reason.hasFinally': 'Dieser Try-Block hat bereits ein Finally.',
+  'reason.firstCatch': 'Das ist der erste Catch.',
+  'reason.lastCatch': 'Das ist der letzte Catch.',
+  'reason.finallyFixed': 'Der Finally-Zweig bleibt immer zuletzt und lässt sich nicht verschieben.',
   'reason.tooFewBranches.try':
     'Es ist nur noch ein Catch übrig. Um den Try-Block zu entfernen, löschen Sie ihn oder heben Sie die Umschließung auf.',
   'reason.noText.endless': 'Eine Endlosschleife hat keinen Text.',
@@ -217,6 +220,8 @@ export const german: Readonly<Record<MessageKey, string>> = {
     'Der ja- und der nein-Zweig wurden vertauscht, die Bedingung aber nicht. Passen Sie die Bedingung an.',
   'notice.defaultStaysLast':
     'Der sonst-Zweig bleibt immer ganz rechts, daher wurde der neue Zweig links davon eingefügt.',
+  'notice.finallyStaysLast':
+    'Der Finally-Zweig bleibt immer zuletzt, daher wurde der Catch darüber eingefügt.',
   'notice.convertedIfToCase':
     'Die Verzweigung wurde in eine Fallauswahl umgewandelt und ein Zweig eingefügt. Rückgängig nimmt das zurück.',
   'notice.unwrapped.if': 'Umschließung der Verzweigung aufgehoben.',

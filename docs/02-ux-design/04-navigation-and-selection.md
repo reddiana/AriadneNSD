@@ -142,7 +142,7 @@ updated: 2026-11-29
 요구사항: [[01-requirements#^r-blk|R-BLK-05]], [[01-requirements#^r-edit|R-EDIT-12]]. 정한 과정 → [[ux-decisions#Q10의 세부와 Q5. 갈래 이름 고르기, 갈래 넣기와 지우기|Q10 · Q5]]
 
 - If와 Case의 분기 라벨은 블록처럼 선택할 수 있다. 마우스로는 분기 라벨을 클릭한다.
-- Try는 catch · finally의 띠가 분기 라벨이다. 띠를 클릭하면 그 catch · finally를 선택하고, `try` 띠와 왼쪽 띠를 클릭하면 Try 블록을 선택한다. 키보드로는 `↓`로 내려갈 때도 띠에 멈춘다(본문이 위아래로 쌓여 있어서 → [[#키보드로 이동하고 삽입하기]]). 상태 표시줄에는 `catch 라벨 "IOException e"` · `finally 분기`로 보인다. catch에서의 삽입 · 삭제 · 이동은 위 · 아래로 적용된다 → [[03-block-rules#Try 블록|Try 블록]]
+- Try는 catch · finally의 띠가 분기 라벨이다. 띠를 클릭하면 그 catch · finally를 선택하고, `try` 띠와 왼쪽 띠를 클릭하면 Try 블록을 선택한다. 키보드로는 `↓`로 내려갈 때도 띠에 멈춘다(본문이 위아래로 쌓여 있어서 → [[#키보드로 이동하고 삽입하기]]). 상태 표시줄에는 `catch 라벨 "IOException e"` · `finally 분기`로 보인다. catch에서의 삽입 · 삭제 · 이동은 위 · 아래로 적용된다(위 · 아래 이동이 catch를 옮긴다) → [[03-block-rules#Try 블록|Try 블록]]
 - 키보드로는 분기의 첫 블록에서 `↑`를 누르면 그 분기의 라벨을 선택하고, 한 번 더 누르면 If · Case 블록을 선택한다. 내려갈 때(`↓`)는 분기 라벨에 멈추지 않는다. 분기 라벨에서 `←` `→`는 옆 분기의 라벨로, `↓`는 그 분기의 첫 블록으로 간다.
 
 	![[interaction-move-labels.png|760]]
