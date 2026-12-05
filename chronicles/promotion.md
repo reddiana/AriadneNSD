@@ -30,7 +30,7 @@ draft: false
 | --- | --- | --- | --- |
 | 1 | GeekNews (news.hada.io) "Show GN" | 한국어 | 한국 개발자의 첫 반응. 만든 사람이 직접 소개하는 글은 Show GN으로 |
 | ~~2~~ | ~~Hacker News "Show HN"~~ | 영어 | 뺌(2026-12-05, 메인테이너: "안할래요"). HN 가이드라인이 AI가 쓰거나 다듬은 글을 금지한다("Don't post generated text or AI-edited text."). 메인테이너가 영어로 직접 쓰지 않으면 올릴 수 없음 → [[2026-12-05-15-show-hn]] |
-| 3 | Reddit r/algorithms, r/compsci | 영어 | 자기 홍보 규칙을 먼저 읽기. 갤러리 그림 한 장을 앞세움 |
+| 3 | Reddit r/algorithms → r/coolgithubprojects → r/compsci | 영어 | 새 글은 올리지 않고 NS 차트를 묻는 글에 댓글 넷을 달고 멈춤(2026-12-06, NS 차트를 말하는 글이 거의 없음). 새 글을 올린다면 한 곳씩 며칠 띄워, r/computerscience는 뺌(광고 · AI가 쓴 글 금지). 규칙은 2026-12-05에 확인 → [[#3. Reddit (r/algorithms · r/coolgithubprojects · r/compsci)]] |
 | 4 | Reddit r/programming, Lobsters | 영어 | Lobsters는 초대가 있어야 글을 씀 |
 | 따로 | LinkedIn | 한국어 + 영어 | 순서와 상관없이. 보는 사람이 1촌(동료 · 지인)이라 다른 곳과 겹치지 않음. 제품이 아니라 "백엔드 개발자가 Claude Code와 처음 만든 프론트엔드 앱"을 앞세움(2026-11-22 메인테이너) → [[#초안 4: LinkedIn]] |
 | 따로 | 페이스북 그룹 | 영어 | 순서와 상관없이. 알고리즘 그룹은 영어에만 있어 영어 그룹만(한국어 그룹은 뺌, 아래 "페이스북 그룹 후보"). 그룹 규칙을 먼저 읽고, 한 곳씩 며칠 띄워 올림(2026-11-22 메인테이너). 브랜드 페이스북 페이지는 만들지 않음: 한국어 독자가 페이스북에 없고, 새 페이지는 팔로워가 없어 퍼지지 않음(2026-12-02 메인테이너) → [[#초안 5: 페이스북 그룹]] |
@@ -85,15 +85,33 @@ draft: false
 
 → 규칙: [Show HN 규칙](https://news.ycombinator.com/showhn.html), [HN 가이드라인](https://news.ycombinator.com/newsguidelines.html), [FAQ](https://news.ycombinator.com/newsfaq.html)
 
-### 3. Reddit (r/algorithms · r/compsci)
+### 3. Reddit (r/algorithms · r/coolgithubprojects · r/compsci)
 
-1. https://www.reddit.com 에서 가입한다. 두 서브레딧에 가입(Join)하고 몇 주 동안 댓글로 참여한다.
-2. 올리기 전에 서브레딧의 Rules를 읽는다. 자기 프로젝트 글을 막거나 요일 · 말머리(flair)를 정해 두는 곳이 있다. 애매하면 모더레이터에게 "Message the mods"로 미리 묻는다.
-3. "Create Post"에서 글 종류를 고른다. 그림 한 장을 앞세우려면 Images로 갤러리의 그림(예: 레드블랙 트리 삽입)을 올리고 본문에 링크를 넣는다. 서브레딧이 그림 글을 막으면 Text로.
-4. 제목 · 본문: [[#초안 3: Reddit (r/algorithms · r/compsci)]]. 만든 사람이 자기라는 것을 본문에 밝힌다.
-5. 같은 글을 여러 서브레딧에 한꺼번에 올리지 않는다. 하나에 올리고 반응을 본 뒤 며칠 띄운다.
+메인테이너의 계정은 만든 지 4년, karma 1(2026-12-05). karma가 낮으면 자동 필터에 걸릴 수 있지만, 댓글로 karma를 쌓지 않고 바로 올리기로 함(2026-12-05 메인테이너). 걸리면 모더레이터에게 묻는다.
 
-→ 규칙: 각 서브레딧의 Rules 탭, [Reddit 자기 홍보의 일반 관례](https://vadimkravcenko.com/qa/self-promotion-on-reddit-the-right-way/)
+> [!info] 먼저 댓글로(2026-12-05)
+> r/algorithms의 글들을 보니 반응이 까칠해, 새 글보다 "nassi shneiderman" · "struktogramm"으로 Reddit을 검색해 NS 차트를 묻는 글에 댓글을 다는 것부터 하기로 함(메인테이너: "그냥 nassi shneiderman diagram으로 검색해서 댓글을 다는게 좋겠어요"). 도구를 찾거나 그리기 어렵다는 글에만, 글마다 맞춘 답으로, 만든 사람임을 밝힌다. 같은 글을 여러 곳에 붙이지 않는다(스팸 필터). 아래 표와 단계는 새 글을 올릴 때를 위해 남김.
+>
+> 댓글은 넷(r/pythontips · r/csharp · r/javahelp · r/informatik, [[#올린 기록]])을 달고 2026-12-06에 멈췄다. 메인테이너: "실망스럽게도 ns차트에 대한 언급이 거의 없네요". 답할 만한 글은 대개 1 ~ 2년 전의 것이었다.
+>
+> 댓글에는 그 글이 물은 것만 쓴다. 새로 만든 기능(Try 등)이나 가져오지 않는 것 · 못 하는 것은, 그 글이 묻지 않았으면 적지 않는다. 써 보면 알게 되고, 미리 적으면 좋아했을 사람이 써 보지도 않을 수 있다(2026-12-06 메인테이너).
+
+각 서브레딧의 Rules(2026-12-05에 메인테이너가 old.reddit의 Rules 페이지를 복사해 옴. Claude의 브라우저 도구는 reddit.com에 들어가지 못함):
+
+| 곳 | 자기 프로젝트 | AI가 쓴 글 | 판단 |
+| --- | --- | --- | --- |
+| r/algorithms | 2번: 알고리즘에 관한 글이면 "original work"를 환영 | 검증하지 않은 LLM 오류가 든 논문만 막음 | 1번째 |
+| r/coolgithubprojects | 자기 GitHub 프로젝트를 올리는 곳 | Rules 목록이 비어 있음 | 2번째. 올리기 전에 사이드바를 봄 |
+| r/compsci | 7번 "No Software Demos": 소프트웨어 글은 왜 이 커뮤니티에 흥미로운지 설명하는 글이 함께 있어야 함 | 6번 "No Slop": AI를 앞세운 글은 그만한 작업이 뒷받침해야 함 | 3번째. r/algorithms용 글이 아니라 NS 차트가 왜 흥미로운지(구조적 프로그래밍, 1973년 Nassi · Shneiderman) 설명하는 글을 새로 쓰고, Claude 스킬은 넣지 않음 |
+| r/computerscience | 4번 "No advertising" | 11번: AI가 쓴 글은 지움 | 뺌 |
+
+1. 서브레딧에 가입(Join)한다.
+2. "Create Post"에서 **Images**를 고르고 레드블랙 트리 삽입 그림(갤러리의 `red-black-tree.en.ns.svg`를 PNG로 바꾼 것)을 올린다. 본문에 링크를 넣는다. 서브레딧이 그림 글을 막으면 Text로.
+3. 제목 · 본문: [[#초안 3: Reddit (r/algorithms)]]. 본문의 "I made"로 만든 사람이 자기라는 것을 밝힌다.
+4. 올린 뒤 로그아웃한 창(시크릿 창)에서 글이 보이는지 확인한다. 안 보이면 다시 올리지 않고 서브레딧의 "Message the mods"로 사정을 묻는다.
+5. 2 ~ 3시간은 댓글에 답한다. 다음 서브레딧은 며칠 띄워 반응을 본 뒤에.
+
+→ 규칙: 각 서브레딧의 Rules(`https://old.reddit.com/r/<이름>/about/rules`), [Reddit 자기 홍보의 일반 관례](https://vadimkravcenko.com/qa/self-promotion-on-reddit-the-right-way/)
 
 ## 초안 1: GeekNews (Show GN)
 
@@ -181,12 +199,14 @@ It's a beta, so the file format may still change before 1.0. Code: https://githu
 >
 > (참고: "Hi HN"은 Show HN 첫 댓글의 흔한 첫인사. "many of us met in school"은 독자와 같은 기억을 꺼내는 가벼운 말투이고, 끝에 궁금한 점을 묻는 것은 토론을 청하는 Show HN의 관례)
 
-## 초안 3: Reddit (r/algorithms · r/compsci)
+## 초안 3: Reddit (r/algorithms)
 
-**Title:** I drew 23 classic algorithms as Nassi–Shneiderman diagrams (KMP, red-black insert, A*, max flow…)
+(2026-12-05에 다듬음: 아직 없는 기능(한 단계씩 실행, R-CODE-04)으로 읽히던 "trace it step by step"을 빼고, 제목의 예에 Raft를 더함. r/coolgithubprojects · r/compsci의 글은 r/algorithms의 반응을 본 뒤에 씀)
+
+**Title:** I drew 23 classic algorithms as Nassi–Shneiderman diagrams (KMP, red-black insert, A*, max flow, Raft…)
 
 > [!note]- 한국어 번역
-> 고전 알고리즘 23개를 Nassi–Shneiderman 다이어그램으로 그려 봤습니다 (KMP, 레드블랙 트리 삽입, A*, 최대 유량…)
+> 고전 알고리즘 23개를 Nassi–Shneiderman 다이어그램으로 그려 봤습니다 (KMP, 레드블랙 트리 삽입, A*, 최대 유량, Raft…)
 >
 > (참고: Reddit에서는 "I drew …"처럼 자기가 한 일을 1인칭으로 말하는 제목이 흔하고, 제품 이름을 앞세우지 않아 광고로 덜 보임)
 
@@ -194,14 +214,14 @@ It's a beta, so the file format may still change before 1.0. Code: https://githu
 
 Nassi–Shneiderman diagrams show control flow as nested boxes, so loops and branches read as shapes instead of indentation. I made a small editor for them and used it to draw a gallery of algorithms: https://ariadnensd.com/gallery/
 
-Every diagram opens in the editor if you want to change it or trace it step by step. Which algorithm would you like to see drawn next, and is there one you think this notation makes clearer, or worse?
+Every diagram opens in the editor, so you can change it or use it as a starting point for your own. Which algorithm would you like to see drawn next? And is there one you think this notation makes clearer, or worse?
 
 (Editor: https://ariadnensd.com/, open source under Apache-2.0: https://github.com/reddiana/AriadneNSD)
 
 > [!note]- 한국어 번역
 > Nassi–Shneiderman 다이어그램은 제어 흐름을 중첩된 상자로 보여 줘서, 반복문과 분기가 들여쓰기가 아니라 모양으로 읽힙니다. 이 다이어그램을 그리는 작은 편집기를 만들었고, 그것으로 알고리즘 갤러리를 그렸습니다: https://ariadnensd.com/gallery/
 >
-> 모든 다이어그램은 편집기에서 열리니, 고쳐 보거나 한 단계씩 따라가 보고 싶으면 그렇게 하실 수 있습니다. 다음에는 어떤 알고리즘이 그려진 것을 보고 싶으세요? 그리고 이 표기법 덕분에 더 알기 쉬워진다고, 또는 오히려 더 나빠진다고 생각하는 알고리즘이 있나요?
+> 모든 다이어그램은 편집기에서 열리니, 고쳐 보거나 직접 그릴 때 출발점으로 쓰실 수 있습니다. 다음에는 어떤 알고리즘이 그려진 것을 보고 싶으세요? 그리고 이 표기법 덕분에 더 알기 쉬워진다고, 또는 오히려 더 나빠진다고 생각하는 알고리즘이 있나요?
 >
 > (편집기: https://ariadnensd.com/, Apache-2.0 오픈 소스: https://github.com/reddiana/AriadneNSD)
 >
@@ -375,7 +395,7 @@ The requirements, design docs, decision records and session logs are all public 
 | --- | --- | --- |
 | [Codeforces 블로그](https://codeforces.com/blog) | 영어 | 누구나 블로그 글을 씀. 한국 PS 고수도 많음. 광고로 보이면 비추천(downvote)이 쌓이므로 "22개 알고리즘을 NS 차트로 그려 봄"처럼 그림을 앞세움 |
 | [PS 마이너 갤러리](https://gall.dcinside.com/mgallery/board/lists/?id=ps) | 한국어 | 익명이라 반응이 거침. 그림 몇 장을 보여 주고 의견을 묻는 글로 |
-| Reddit r/algorithms · r/compsci · r/leetcode · r/competitiveprogramming | 영어 | → [[#3. Reddit (r/algorithms · r/compsci)]] |
+| Reddit r/algorithms · r/coolgithubprojects · r/compsci · r/leetcode · r/competitiveprogramming | 영어 | 앞의 셋은 순서를 정함, r/computerscience는 뺌 → [[#3. Reddit (r/algorithms · r/coolgithubprojects · r/compsci)]] |
 | velog · 블로그 "NS 차트로 보는 KMP" 같은 글 | 한국어 | 검색으로 찾아오게 → [[#방향]] |
 
 출처: [JihunDev/awesome-developer-community-in-korea](https://github.com/JihunDev/awesome-developer-community-in-korea), [bartkim0426/korea-dev-community](https://github.com/bartkim0426/korea-dev-community)(2018), [Codeforces: Facebook Group](https://codeforces.com/blog/entry/12999), [Codeforces: Competitive programming (mini)group](https://codeforces.com/blog/entry/11369), [daily.dev: Best Competitive Programming Communities](https://daily.dev/blog/best-competitive-programming-communities/)
@@ -495,7 +515,7 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 - [ ] 갤러리가 사이트에 있고, 23개 모두 "편집기에서 열기"가 열림
 - [ ] 글의 숫자(2026-12-05에 23개)와 이름이 갤러리와 같음
-- [ ] 갤러리 주소로 공유했을 때의 미리보기 그림(OG 이미지)
+- [ ] 갤러리 주소로 공유했을 때의 미리보기 그림(OG 이미지). 2026-12-05에 본 `src/apps/gallery/pages/og-image.png`는 아직 "22 algorithms"라 23과 다름
 - [ ] 휴대폰에서 갤러리와 앱이 열림
 
 ## 올린 기록
@@ -512,3 +532,7 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | 2026-11-22 23:32 | 페이스북 그룹 Coding Questions | 영어 | [글](https://www.facebook.com/groups/321090721625587/pending_posts/2932215477179752/) | [[#초안 5: 페이스북 그룹]]의 영문 | 관리자 승인 대기(주소 기준, 2026-12-02) |
 | 2026-11-23 00:19 | PS 마이너 갤러리 | 한국어 | [(홍보) AriadneNSD - 알고리즘 그리는데 짱 좋은 NS차트 편집기](https://gall.dcinside.com/mgallery/board/view/?id=ps&no=58028) | 확인 못 함 | 확인 못 함 |
 | 2026-11-27 | Anthropic Directory | 영어 | [CASE-44465F27](https://claude.ai/directory/manage/cases/44465f27-a5d9-5343-845c-3f1f2b0969dc)(Verified 요청) | 제출 양식 `src/skills/ariadne-nsd/plugin`. 검증에서 "스크립트는 Verified 조직만"으로 막혀 도메인 `ariadnensd.com`을 증명하고 Verified를 요청함 | 열림, Anthropic의 답 없음(2026-12-05 케이스 페이지에서 확인, 마지막 갱신 11-27). 페이지는 Verified를 "실제 회사(real company)임을 아는 것"으로 설명하는데 요청 글은 개인 메인테이너의 프로젝트라고 밝혀, 오래 걸리거나 받아들여지지 않을 수 있음(추측) |
+| 2026-12-05 | Reddit r/pythontips (댓글) | 영어 | [Does anyone have experience with Python and program representations in Structorizer or Nassi-Shneiderman diagrams?](https://www.reddit.com/r/pythontips/comments/1hwuhis/does_anyone_have_experience_with_python_and/) | 2년 된 질문 글에 단 댓글. 만든 사람임을 밝히고, AI에게 그려 달라고 하기(`/manual/#ai`) · Claude 스킬 · 블록 텍스트의 언어 Python을 알림. 검색으로 들어올 사람을 위한 것 | 공개 |
+| 2026-12-05 | Reddit r/csharp (댓글) | 영어 | [Does anyone use Nassi Schneiderman diagrams](https://www.reddit.com/r/csharp/comments/1gonuel/does_anyone_use_nassi_schneiderman_diagrams/) | Structorizer 대신 쓸 것을 찾는 글. 만든 사람임을 밝히고, Structorizer처럼 차트를 실행하지는 못한다고 적음 | 공개 |
+| 2026-12-05 | Reddit r/javahelp (댓글) | 영어 | [Is my nassi shneiderman diagramm correct?](https://www.reddit.com/r/javahelp/comments/1m8e64r/is_my_nassi_shneiderman_diagramm_correct/) | 학생의 손그림(숫자 맞히기) 두 장에 대한 세 질문에 답함. 반복문 안에서 다시 입력받지 않아 끝나지 않는 점을 짚고, 고친 차트와 손그림을 옮긴 차트의 공유 링크 셋을 붙임(Claude 스킬로 그림) | 공개 |
+| 2026-12-06 | Reddit r/informatik (댓글) | 독일어 | [Problem mit Structorizer](https://www.reddit.com/r/informatik/comments/1gbqvqo/problem_mit_structorizer/) | 맥에서 Structorizer를 설치하지 못하고, 교수가 과제를 `.nsd`로 준다는 대학생의 글(2년 전). 브라우저에서 `.nsd`를 열고 다시 `.nsd`로 내보낼 수 있다고만 적음. **사이트(0.8.2)에 `.nsd` 가져오기가 올라가기 전에 단 댓글** | 공개 |
