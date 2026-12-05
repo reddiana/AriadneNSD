@@ -204,6 +204,19 @@ kbd { background: var(--panel); border: 1px solid var(--line); border-bottom-wid
   </section>
 
   <section>
+    <span class="part">Q5 · 구현하며 나옴</span>
+    <h2>Q5. Try의 색</h2>
+    <p class="q">구현해 보니 시안에서 쓴 연보라(<code>#ebe4f5</code>)가 <b>호출 블록 · Method 헤더의 색(<code>block.call</code>, <code>#ebe7f4</code>)과 거의 같습니다</b>. 지금 블록의 색은 넷입니다: 처리(<code>block.process</code>), If · Case의 조건 칸(<code>block.branch</code>), 반복 · 병렬 처리(<code>block.loop</code>), 호출 · Method(<code>block.call</code>). 그림은 Q1-가의 "다" 모양 그대로이고 색만 다릅니다. 옆은 호출 블록입니다.</p>
+    <div class="strip" id="col"></div>
+    <ul class="q" style="margin:0;padding-left:1.2em;font-size:13.5px">
+      <li><b>가 · 연보라 (지금 구현):</b> <span class="bad">호출 블록과 구별되지 않습니다.</span></li>
+      <li><b>나 · 분기 색 (<code>block.branch</code>) ★ Claude의 추천:</b> Try는 "예외가 나면 다른 길로"라서 If · Case와 같은 갈래의 블록입니다(블록 종류 표의 분류도 분기 블록). 새 색이 늘지 않고, 병렬 처리가 반복 색을 함께 쓰는 것과 같은 방식입니다. 어두운 · 고대비 · 인쇄 테마도 이미 맞춰진 값을 씁니다.</li>
+      <li><b>다 · 반복 색 (<code>block.loop</code>):</b> 왼쪽 띠가 반복 블록과 같은 말투라 어울리지만, 반복으로 읽힐 수 있습니다.</li>
+      <li><b>라 · 새 색 (장미빛 <code>#f6e3e6</code>):</b> 한눈에 "예외"로 구별됩니다. 테마 넷에 새 값을 정하고 대비 검사를 맞춰야 합니다.</li>
+    </ul>
+  </section>
+
+  <section>
     <span class="part">확인만</span>
     <h2>확인만 할 것</h2>
     <div class="tablewrap"><table>
@@ -292,6 +305,14 @@ document.getElementById('j').innerHTML =
   fig(joined(J, 'a'), '가 · 띠마다 선 (위 1번 그림)') +
   fig(joined(J, 'b'), '<b>나 · 구역마다 ㄱ자</b> ★') +
   fig(joined(J, 'c'), '다 · 왼쪽 띠 하나');
+// Q5: 색
+function joinedFill(fill) { const keep = C.tr; C.tr = fill; const out = joined(J.slice(0, 2), 'c'); C.tr = keep; return out; }
+function callBlock() { const w = 170; let s = rect(0, 0, w, ROW, '#ebe7f4') + '<line x1="6.5" y1="0" x2="6.5" y2="' + ROW + '" stroke="' + C.line + '"/><line x1="' + (w - 5.5) + '" y1="0" x2="' + (w - 5.5) + '" y2="' + ROW + '" stroke="' + C.line + '"/>' + text(14, 20, 'close(f)'); return svg(w, ROW, s); }
+document.getElementById('col').innerHTML =
+  fig(joinedFill('#ebe4f5') + '<div style="height:8px"></div>' + callBlock(), '가 · 연보라 <span class="bad">(호출과 같아 보임)</span>') +
+  fig(joinedFill('#f6ebdc') + '<div style="height:8px"></div>' + callBlock(), '<b>나 · 분기 색</b> ★') +
+  fig(joinedFill('#dce6f6') + '<div style="height:8px"></div>' + callBlock(), '다 · 반복 색') +
+  fig(joinedFill('#f6e3e6') + '<div style="height:8px"></div>' + callBlock(), '라 · 새 색(장미빛)');
 // Q2
 document.getElementById('c1').innerHTML = fig(bands([['try', '', ['n ← parse(s)']], ['catch', 'e', ['n ← 0']]]), 'catch 하나', 1);
 document.getElementById('c2').innerHTML = fig(bands([['try', '', ['n ← parse(s)']], ['catch', 'IOException e', ['print(e)']], ['catch', 'NumberFormatException e', ['n ← 0']], ['finally', '', ['close(f)']]]), 'catch 둘 + finally', 2);
