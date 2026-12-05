@@ -484,7 +484,7 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 ### Bluesky (`#blueLZ`)
 
-계정 `@ariadnensd.com`(2026-12-06 가입, 가입 메일 report@ariadnensd.com, 핸들은 DNS `_atproto` TXT로 도메인에 묶음). 팔로우: GI(@informatik.eurosky.social) · Tilman Michaeli(TUM 정보교육) · ZUM(@zumev.bsky.social) · Roland Schulz(정보 · STEM 교사, @mintteacher.bsky.social). 핸들은 등록부(PLC) · 핸들 조회에서는 바로 바뀌었으나 프로필 화면(AppView)은 예전 `ariadnensd.bsky.social`을 보임. 첫 글은 새 핸들이 보인 뒤에 올림.
+계정 `@ariadnensd.com`(2026-12-06 가입, 가입 메일 report@ariadnensd.com, 핸들은 DNS `_atproto` TXT로 도메인에 묶음). 팔로우: GI(@informatik.eurosky.social) · Tilman Michaeli(TUM 정보교육) · ZUM(@zumev.bsky.social) · Roland Schulz(정보 · STEM 교사, @mintteacher.bsky.social) · Benjamin Schlegel(@benjaminschlegel.ch) · BwInf(연방 정보 경시대회, @bwinf.bsky.social). 핸들은 등록부(PLC) · 핸들 조회에서는 바로 바뀌었으나 프로필 화면(AppView)은 예전 `ariadnensd.bsky.social`을 보임. 첫 글은 새 핸들이 보인 뒤에 올림.
 
 **프로필** (소개는 256자 안, 254자. Bluesky에는 추가 칸이 없어 주소를 소개에 넣음)
 
@@ -499,6 +499,13 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | --- | --- |
 | Ich habe einen kostenlosen Open-Source-Struktogramm-Editor für den Browser gebaut: ohne Installation, ohne Anmeldung, Diagramme bleiben lokal, öffnet auch Structorizer-Dateien (.nsd). Die deutschen Texte hat eine KI übersetzt – was klingt falsch oder ungewohnt? #blueLZ #Informatik | 브라우저에서 쓰는 무료 오픈 소스 Struktogramm 편집기를 만들었습니다. 설치 · 가입이 없고, 다이어그램은 로컬에 남고, Structorizer 파일(.nsd)도 엽니다. 독일어 문구는 AI가 옮겼습니다. 틀리거나 어색한 곳이 있나요? |
 | ariadnensd.com | |
+
+**글을 올린 뒤** (2026-12-06)
+
+- 해시태그 검색은 처음에 "인기" 탭으로 열려 반응이 없는 새 글은 보이지 않는다. "최신" 탭에서 우리 글이 맨 위에 보임.
+- 정보 수업 글에 좋아요(2주 안의 글만): BwInf의 2. Advent · 어드벤트 캘린더, GI의 어드벤트 캘린더 추천, LehrerIT의 "HTML · CSS · PHP 가르치는 분?" 질문. 하루 한두 번, 몇 개만. 링크를 단 답글은 달지 않음.
+- 하지 않은 것: @bopterror의 "레시피 표가 NS 차트 같다"는 글(영어)에 그 레시피의 NS 차트로 답하기. 그 표(Cooking for Engineers식)는 차례가 아니라 재료가 합쳐지는 트리라, NS 차트로 펴면 원래 표보다 못하다(메인테이너의 지적).
+- 다음: 첫 글의 답글에 답하기(독일 오전, 한국 시간 오후 4시쯤부터), 3~4일 뒤 둘째 글.
 
 ### 메일: 메일링 리스트 운영자 · GI 주별 모임 · ZUM
 
