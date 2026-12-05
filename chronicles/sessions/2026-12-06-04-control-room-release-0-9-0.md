@@ -23,6 +23,8 @@ updated: 2026-12-06
 - [[2026-12-06-01-bundle-budget]]: 첫 내려받기 줄이기(ADR-0061)와 NB1. draft PR #6의 CI에서 E2E T-2875가 옛 기대값으로 실패해 회의실이 고침.
 - [[2026-12-06-02-reddit-promo]]: Reddit 댓글 넷으로 멈춤.
 - [[2026-12-06-03-test-review]]: Gemini(agy)가 191개 파일에서 후보를 내고 Sonnet 에이전트 넷이 코드로 확인(맞음 70 · 일부 47 · 틀림 3). 테스트 29개를 지우고 거짓 통과 · 이름과 단언 불일치 · 흔들림을 고침. draft PR #7의 CI 통과 뒤 merge(`e74e790`).
+- [[2026-12-06-05-bluesky-bluelz]]: 마무리 직후 메인테이너가 다시 연 홍보 회의실(Opus · high). Codeforces를 빼고 Bluesky `#blueLZ`에 첫 글. merge 때 `promotion.md`가 메인테이너의 커밋하지 않은 표 정렬(Obsidian)과 겹쳐, merge한 내용을 두고 표 정렬은 stash에 남김.
+- [[2026-12-06-06-gmail-connector]]: 홍보 회의실이 청해 연 회의실(Sonnet · medium). 커넥터는 개인 Gmail 하나, ariadnensd Gmail은 자동 전달. 이 회의실은 다른 회의실의 메시지로 시작한 턴이라 앱이 바로 열지 못해 제안 카드로 냈고, 메인테이너가 눌러 열었다.
 
 ## 물음과 답
 
