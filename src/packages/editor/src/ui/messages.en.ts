@@ -58,8 +58,11 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.8.1 fixes particles in Korean notices.\n' +
-    '- With Korean as the screen language, the particle after a name in a notice now matches the name\'s last sound ("재귀를", not "재귀을(를)"); names ending in a digit or Latin letter follow their Korean reading',
+    '0.8.2 improves the User Guide.\n' +
+    '- The Reference sections on blocks, wrapping and unwrapping, and inserting branches now use beginner-friendly examples\n' +
+    '- The 5-minute tour videos have two tabs: "Mouse control" (first, shown by default) and "Shortcut control"\n' +
+    '- The mouse video pauses on the "Method to call" list so it can be read\n' +
+    '- Screenshots that show the toolbar are refreshed',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',

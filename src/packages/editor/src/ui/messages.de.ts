@@ -60,8 +60,11 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.8.1 korrigiert die Partikeln in koreanischen Hinweisen.\n' +
-    '- Mit Koreanisch als Bildschirmsprache passt die Partikel nach einem Namen in einem Hinweis jetzt zum letzten Laut des Namens („재귀를“ statt „재귀을(를)“); Namen, die auf eine Ziffer oder einen lateinischen Buchstaben enden, folgen der koreanischen Aussprache',
+    '0.8.2 verbessert das Benutzerhandbuch.\n' +
+    '- Die Abschnitte der Referenz zu Blöcken, zum Umschließen und Auflösen und zum Einfügen von Verzweigungen verwenden jetzt einsteigerfreundliche Beispiele\n' +
+    '- Die Videos der 5-Minuten-Tour haben zwei Tabs: „Maussteuerung“ (zuerst, standardmäßig gezeigt) und „Tastenkürzel-Steuerung“\n' +
+    '- Das Mausvideo hält bei der Liste „Aufzurufende Methode“ an, damit sie sich lesen lässt\n' +
+    '- Bildschirmfotos mit der Symbolleiste sind erneuert',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',
