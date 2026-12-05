@@ -3764,6 +3764,13 @@ function placeTry(context, block, box, measure, at, insets) {
 	];
 	const extra = box.height - measure.height;
 	const bands = [];
+	context.nodes.push({
+		kind: "try",
+		id,
+		box,
+		strip,
+		bands
+	});
 	let y = box.y;
 	bodies.forEach((body, index) => {
 		const bandHeight = measure.bandHeights[index] ?? 0;
@@ -3806,13 +3813,6 @@ function placeTry(context, block, box, measure, at, insets) {
 		if (body.branch === null) placeBody(context, body.owner, body.seq, bodyBox, at, false, bodyInsets);
 		else placeBranch(context, body.branch, bodyBox, at, bodyInsets);
 		y += bodyHeight;
-	});
-	context.nodes.push({
-		kind: "try",
-		id,
-		box,
-		strip,
-		bands
 	});
 	bands.forEach((item, index) => {
 		if (item.branchId === null) context.regions.push({

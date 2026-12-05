@@ -137,3 +137,15 @@ describe('Try layout', () => {
     expect(tryNode(result).bands).toHaveLength(4);
   });
 });
+
+describe('Try painting order', () => {
+  it('T-2897 · R-BLK-16: the try box is painted before its bodies, so the bodies show on top', () => {
+    const doc = docOf(tryBlock('b1', [process('b2')], [arm('r1', '', [process('b3')])]));
+    const scene = buildScene(layout(doc), defaultTheme);
+    const at = (id: string) =>
+      scene.elements.findIndex((item) => item.blockId === id && item.kind === 'rect');
+    expect(at('b1')).toBeGreaterThanOrEqual(0);
+    expect(at('b1')).toBeLessThan(at('b2'));
+    expect(at('b1')).toBeLessThan(at('b3'));
+  });
+});

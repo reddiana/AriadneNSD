@@ -22,10 +22,10 @@ status: 생성됨
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 50 | 93 | - | 166 |
 | [[#5. 파일\|파일]] | 19 | 174 | 306 | - | 499 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
-| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 183 | - | 185 |
+| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 184 | - | 186 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 89 | 298 | 1463 | 5 | 1855 |
+| 합계 | 89 | 298 | 1464 | 5 | 1856 |
 
 ## 읽는 법
 
@@ -2993,7 +2993,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ## 7. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 18개, 테스트 185개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 18개, 테스트 186개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -3128,7 +3128,7 @@ Drawn branch labels and where a branch label is edited in the layout (ADR-0060, 
 
 ### [단위] `packages/core/src/layout/try-block.test.ts`
 
-Layout and drawing of the Try block (R-BLK-16). Vitest · 테스트 8개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
+Layout and drawing of the Try block (R-BLK-16). Vitest · 테스트 9개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3140,6 +3140,7 @@ Layout and drawing of the Try block (R-BLK-16). Vitest · 테스트 8개. 파일
 | T-2766 | the try fill and the keywords are painted; no line between a band and the strip | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2767 | the keywords stay English in every drawing language | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2768 | a folded catch body is one row and the band stays | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2897 | the try box is painted before its bodies, so the bodies show on top | [[01-requirements#^r-blk\|R-BLK-16]] |
 
 ^t-packages-core-src-layout-try-block-test-ts
 
