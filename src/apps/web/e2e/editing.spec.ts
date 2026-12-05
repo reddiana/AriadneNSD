@@ -202,7 +202,8 @@ test('T-2875 · R-BLK-16: a y inserts a Try and opens its first catch label; "fi
   await page.keyboard.press('y');
   await typeText(page, 'IOException e');
   await expect(selection(page)).toHaveText('Try block');
-  await expect(drawnText(page, 'IOException e')).not.toHaveCount(0);
+  // The band is one line of text: the bold word `catch`, then the label.
+  await expect(drawnText(page, 'catch IOException e')).not.toHaveCount(0);
 
   await page.keyboard.press('Control+Shift+P');
   const palette = page.getByRole('combobox', { name: 'Command palette' });
