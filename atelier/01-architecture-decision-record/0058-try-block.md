@@ -10,6 +10,9 @@ superseded-by:
 
 # ADR-0058: 예외 처리(Try) 블록을 더하고 형식 버전을 3으로 올린다
 
+> [!NOTE] 이후 변경
+> - 2026-12-05: 이 결정의 모델 · 파일 형식 · 모양 · 조작은 그대로다. 구현은 Try를 블록 종류 표([[0055-block-kind-descriptor|ADR-0055]])에 분기 블록으로 등록했고, 표가 표현하지 못한 것(본문과 분기를 함께 보유한다, 분기가 세로로 쌓인다, 마지막 분기인 finally를 삭제할 수 있다)은 블록 종류를 `'try'`와 비교하는 코드(로직 10개 파일 21곳)로 작성했다. 표가 이것들을 독립된 값으로 기술하게 하고, 비교는 finally 더하기의 두 파일에만 두기로 했다(구현 전) → [[0060-block-structure-facts|ADR-0060]], [[block-kind-addition-review]]
+
 ## 배경
 
 Structorizer의 `.nsd` 파일을 가져오고 내보내는 일([[01-requirements#^r-exp|R-EXP-05]], [[0059-structorizer-nsd-import-export|ADR-0059]])에서 우리 블록 종류에 맞는 것이 없는 것이 하나 있었다. Structorizer의 Try 블록(try 본문 · catch · finally)이다. 시안 M108의 Q4에서 Claude는 표지 블록으로 펴서 가져오는 안을 추천했고, 메인테이너는 어느 안도 고르지 않고 "Try를 만듭시다."라고 답했다(2026-12-05).
