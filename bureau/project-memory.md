@@ -66,6 +66,7 @@ updated: 2026-11-29
 | ADR-0060 블록 종류의 구조를 독립된 사실로(본문 · 분기 · 배치), 파일 형식 불변, 동작은 접기 하나만 수정(try 본문 전체가 접기 영역 하나이면 Try를 접을 때 While처럼 그 접기 영역을 접음, 메인테이너 2026-12-06) | 메인테이너 (2026-12-05, 회의실 arch-review, 방향 A) | 로컬 앱에 있음(main에 merge함 `de92cb7`, CI는 draft PR #5에서 통과). push 전: `pnpm test-list:strict` → [[2026-12-05-18-block-kind-arch-review]] · [[backlog#조작 규칙과 설계의 추상화]] | `de92cb7` |
 | ADR-0061 첫 내려받기에는 첫 화면이 쓰는 코드만(갤러리 걷어 내기, 서브세터 · .nsd는 쓸 때 받기, 249.6 → 231.3 KB, 한도 250 그대로) | 메인테이너 (2026-12-06, 회의실 bundle-budget) | 로컬 앱에 있음(main에 merge함 `5448451`, CI는 draft PR #6에서 통과). push 전: `pnpm test-list:strict`(한국어 140개) → [[0061-first-download-only-what-first-screen-needs\|ADR-0061]] · [[2026-12-06-01-bundle-budget]] | `5448451` |
 | NB1 텍스트 없는 블록을 넣으면 본문의 빈 블록 선택, Try로 감싸면 새 Try만 선택, Try의 상자를 본문보다 먼저 칠함 | 메인테이너 (2026-12-06, 5174에서 써 봄) | 로컬 앱에 있음 → [[ux-decisions#NB1. 텍스트가 없는 블록을 넣은 직후\|NB1]] | `5448451` |
+| 테스트 정리(A~D): 중복 · 항진 테스트 29개 지움, 거짓 통과 · 이름과 단언 불일치 · 흔들림을 고침, test-list가 `it.skipIf` 테스트(T-1126 · T-0487)를 놓치던 것 고침. E(`it.each` 합치기) · pngFileName 죽은 코드 · 퍼징의 try 누락은 하지 않음 | 메인테이너 (2026-12-06, 회의실 test-review) | main에 merge함(CI는 draft PR #7에서 통과) → [[2026-12-06-03-test-review]] | `e74e790` |
 | `CLAUDE.md` 줄이기(35.9KB → 8.3KB): 규칙은 `.claude/rules` · `.claude/skills`(session-start · wrap-up · open-room) · how-we-work로, 시작 절차는 상황실만, 회의실 보고는 첫 세 줄 | 메인테이너 (2026-12-05), [[2026-12-05-08-claude-md-diet]] | push함(2026-12-05) | `ec9b060` `484665b` |
 
 ## 긴 작업 대기열
