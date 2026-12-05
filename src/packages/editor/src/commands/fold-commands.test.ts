@@ -149,7 +149,7 @@ describe('folding control blocks (R-EDIT-13)', () => {
     expect(selected(engine)).toEqual(['b3', 'b4']);
   });
 
-  it('T-2894: fold: a Try whose body is one fold region folds its body row while a While folds the region', () => {
+  it('T-2894: fold: a Try whose body is one fold region folds that region, as a While does', () => {
     const bodyWithWholeRegion: Seq = {
       blocks: [proc('b2'), proc('b3')],
       folds: [{ id: 'f2', first: 'b2', last: 'b3' }],
@@ -165,24 +165,27 @@ describe('folding control blocks (R-EDIT-13)', () => {
         },
       ]),
     );
-    select(tryEngine, 'b1');
-    tryEngine.keys('f');
-    expect(folded(tryEngine)).toEqual(['b1']);
-    expect(selected(tryEngine)).toEqual(['b1']);
-    expect(notice(tryEngine)).toBe('notice.folded');
-    tryEngine.keys('j');
-    expect(selected(tryEngine)).toEqual(['b2', 'b3']);
-
     const loopEngine = testEngine(
       contentOf([{ id: 'b1', kind: 'while', text: 'w', body: bodyWithWholeRegion }]),
     );
-    select(loopEngine, 'b1');
-    loopEngine.keys('f');
-    expect(folded(loopEngine)).toEqual(['f2']);
-    expect(selected(loopEngine)).toEqual(['b1']);
-    expect(notice(loopEngine)).toBe('notice.folded');
-    loopEngine.keys('j');
-    expect(loopEngine.session.state.selection).toEqual(selectFold('f2', []));
+    for (const [kind, engine] of [
+      ['try', tryEngine],
+      ['while', loopEngine],
+    ] as const) {
+      select(engine, 'b1');
+      engine.keys('f');
+      // The region folds, not the row of the body: the folded cell shows the region's name.
+      expect(folded(engine), kind).toEqual(['f2']);
+      expect(selected(engine), kind).toEqual(['b1']);
+      expect(notice(engine), kind).toBe('notice.folded');
+      engine.keys('j');
+      expect(engine.session.state.selection, kind).toEqual(selectFold('f2', []));
+      // Folding the block again unfolds the region.
+      select(engine, 'b1');
+      engine.keys('f');
+      expect(folded(engine), kind).toEqual([]);
+      expect(notice(engine), kind).toBe('notice.unfolded');
+    }
   });
 });
 

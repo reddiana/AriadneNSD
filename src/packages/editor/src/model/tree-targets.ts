@@ -232,16 +232,10 @@ export function isFoldableSeq(seq: Seq): boolean {
   return seq.blocks.length > 1 || (only !== undefined && isControl(only));
 }
 
-/**
- * The region that is all of a body, if there is one: then it folds in the body's place. A body
- * with branches beside it (a Try's) folds as its own row, as it did while the branches were among
- * the node's items; whether its region should fold instead is open (ADR-0060, 미결정 사항).
- */
+/** The region that is all of a body, if there is one: then it folds in the body's place. */
 function wholeRegion(body: ContainerNode): ContainerNode | null {
   const [only] = body.items;
-  return body.branches.length === 0 && body.items.length === 1 && only?.kind === 'fold'
-    ? only
-    : null;
+  return body.items.length === 1 && only?.kind === 'fold' ? only : null;
 }
 
 /** Folding a fold region. A region of the Method seen in an opened call folds at that site. */

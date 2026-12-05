@@ -17,8 +17,9 @@ superseded-by:
 >   - 분기 라벨의 렌더링되는 텍스트(`drawnBranchLabel`)와 인라인 에디터의 위치(`branchLabelBox`)를 `core` 레이아웃의 함수로 추가했다. `editor`의 선택 설명과 인라인 에디터 위치에 있던 `try`와의 비교를 대체한다.
 >   - 종류마다 다른 문구는 표에서 파생한 종류 타입을 접미사로 하는 키다(`reason.atLeftmost.try`, `notice.defaultStaysLast.case` 등). 키의 목록이 template literal 타입이라, 종류를 추가하고 카탈로그에 키가 없으면 컴파일되지 않는다.
 >   - lint 규칙의 `uniqueKindFiles` 옵션이 `try`와의 비교를 finally 더하기의 두 파일(`core`의 `commands/branch.ts`, `editor`의 `commands/branch-commands.ts`)로 제한한다.
->   - 미결정의 `wholeRegion` 후보는 동작을 유지했다: try 본문 전체가 접기 영역 하나일 때 Try를 접으면 그 접기 영역이 아니라 본문의 줄이 접힌다(While은 그 접기 영역이 접힌다). 지금의 동작은 테스트 T-2894가 확인한다. 수정할지는 미결정으로 남는다.
+>   - 미결정의 `wholeRegion` 후보는 테스트로 확인했다: try 본문 전체가 접기 영역 하나일 때 Try를 접으면 그 접기 영역이 아니라 본문의 줄이 접혔다(While은 그 접기 영역이 접힌다). 구현은 이 동작을 유지했고, 2026-12-06에 수정했다(아래).
 >   - 테스트: 조회 함수와 접근자 T-2890 ~ T-2892, 컨테이너 트리의 노드 T-2893, 분기 라벨의 함수 T-2895 · T-2896. 표 대조 테스트(T-2205 · T-2206)는 본문 · 분기의 배치 열도 대조한다.
+> - 2026-12-06: 메인테이너가 미결정의 `wholeRegion` 후보를 결함으로 수정하기로 정했다. try 본문 전체가 접기 영역 하나일 때 Try를 접으면 While처럼 그 접기 영역이 접힌다([[06-folding]]). `editor`의 `model/tree-targets`의 `wholeRegion`에서 분기가 있는 노드를 제외하던 조건을 제거했고, 테스트 T-2894가 Try와 While의 결과가 같은지 확인한다. 이 ADR의 구현에서 동작이 바뀐 유일한 곳이다. 접기 영역 풀기는 접기의 대상을 사용하지 않으므로 바뀌지 않는다.
 
 ## 배경
 

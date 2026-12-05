@@ -836,7 +836,7 @@ id. Vitest · 테스트 5개.
 | T-1099 | fold: 단순한 블록 하나뿐인 본문은 접지 않고, 제어 블록 하나뿐인 본문은 접는다 | - |
 | T-1100 | fold: 분기 라벨에서 f는 그 분기를 접고, 헤더에서는 아무것도 접지 않는다 | - |
 | T-1101 | fold: 아래로 이동하면 접힌 분기를 한 줄로 지나간다 | - |
-| T-2894 | fold: a Try whose body is one fold region folds its body row while a While folds the region | - |
+| T-2894 | fold: a Try whose body is one fold region folds that region, as a While does | - |
 | T-1102 | fold region: zf는 접기 영역을 만들어 접고 이름을 묻는다. Enter는 기본 이름을 둔다 | - |
 | T-1103 | fold region: 만들 때 적은 이름은 같은 실행 취소 단계에 든다 | - |
 | T-1104 | fold region: 이름은 나중에 텍스트 편집 명령으로 바꾸고, 비우면 기본 이름으로 돌아간다 | - |
