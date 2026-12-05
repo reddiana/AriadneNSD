@@ -30,7 +30,7 @@ draft: false
 | --- | --- | --- | --- |
 | 1 | GeekNews (news.hada.io) "Show GN" | 한국어 | 한국 개발자의 첫 반응. 만든 사람이 직접 소개하는 글은 Show GN으로 |
 | ~~2~~ | ~~Hacker News "Show HN"~~ | 영어 | 뺌(2026-12-05, 메인테이너: "안할래요"). HN 가이드라인이 AI가 쓰거나 다듬은 글을 금지한다("Don't post generated text or AI-edited text."). 메인테이너가 영어로 직접 쓰지 않으면 올릴 수 없음 → [[2026-12-05-15-show-hn]] |
-| 3 | Reddit r/algorithms → r/coolgithubprojects → r/compsci | 영어 | 한 곳씩 며칠 띄워 올림. r/computerscience는 뺌(광고 · AI가 쓴 글 금지). 규칙은 2026-12-05에 확인 → [[#3. Reddit (r/algorithms · r/coolgithubprojects · r/compsci)]] |
+| 3 | Reddit r/algorithms → r/coolgithubprojects → r/compsci | 영어 | 새 글은 올리지 않고 NS 차트를 묻는 글에 댓글 넷을 달고 멈춤(2026-12-06, NS 차트를 말하는 글이 거의 없음). 새 글을 올린다면 한 곳씩 며칠 띄워, r/computerscience는 뺌(광고 · AI가 쓴 글 금지). 규칙은 2026-12-05에 확인 → [[#3. Reddit (r/algorithms · r/coolgithubprojects · r/compsci)]] |
 | 4 | Reddit r/programming, Lobsters | 영어 | Lobsters는 초대가 있어야 글을 씀 |
 | 따로 | LinkedIn | 한국어 + 영어 | 순서와 상관없이. 보는 사람이 1촌(동료 · 지인)이라 다른 곳과 겹치지 않음. 제품이 아니라 "백엔드 개발자가 Claude Code와 처음 만든 프론트엔드 앱"을 앞세움(2026-11-22 메인테이너) → [[#초안 4: LinkedIn]] |
 | 따로 | 페이스북 그룹 | 영어 | 순서와 상관없이. 알고리즘 그룹은 영어에만 있어 영어 그룹만(한국어 그룹은 뺌, 아래 "페이스북 그룹 후보"). 그룹 규칙을 먼저 읽고, 한 곳씩 며칠 띄워 올림(2026-11-22 메인테이너). 브랜드 페이스북 페이지는 만들지 않음: 한국어 독자가 페이스북에 없고, 새 페이지는 팔로워가 없어 퍼지지 않음(2026-12-02 메인테이너) → [[#초안 5: 페이스북 그룹]] |
@@ -91,6 +91,10 @@ draft: false
 
 > [!info] 먼저 댓글로(2026-12-05)
 > r/algorithms의 글들을 보니 반응이 까칠해, 새 글보다 "nassi shneiderman" · "struktogramm"으로 Reddit을 검색해 NS 차트를 묻는 글에 댓글을 다는 것부터 하기로 함(메인테이너: "그냥 nassi shneiderman diagram으로 검색해서 댓글을 다는게 좋겠어요"). 도구를 찾거나 그리기 어렵다는 글에만, 글마다 맞춘 답으로, 만든 사람임을 밝힌다. 같은 글을 여러 곳에 붙이지 않는다(스팸 필터). 아래 표와 단계는 새 글을 올릴 때를 위해 남김.
+>
+> 댓글은 넷(r/pythontips · r/csharp · r/javahelp · r/informatik, [[#올린 기록]])을 달고 2026-12-06에 멈췄다. 메인테이너: "실망스럽게도 ns차트에 대한 언급이 거의 없네요". 답할 만한 글은 대개 1 ~ 2년 전의 것이었다.
+>
+> 댓글에는 그 글이 물은 것만 쓴다. 새로 만든 기능(Try 등)이나 가져오지 않는 것 · 못 하는 것은, 그 글이 묻지 않았으면 적지 않는다. 써 보면 알게 되고, 미리 적으면 좋아했을 사람이 써 보지도 않을 수 있다(2026-12-06 메인테이너).
 
 각 서브레딧의 Rules(2026-12-05에 메인테이너가 old.reddit의 Rules 페이지를 복사해 옴. Claude의 브라우저 도구는 reddit.com에 들어가지 못함):
 
@@ -106,12 +110,6 @@ draft: false
 3. 제목 · 본문: [[#초안 3: Reddit (r/algorithms)]]. 본문의 "I made"로 만든 사람이 자기라는 것을 밝힌다.
 4. 올린 뒤 로그아웃한 창(시크릿 창)에서 글이 보이는지 확인한다. 안 보이면 다시 올리지 않고 서브레딧의 "Message the mods"로 사정을 묻는다.
 5. 2 ~ 3시간은 댓글에 답한다. 다음 서브레딧은 며칠 띄워 반응을 본 뒤에.
-
-나중에 돌아올 글(지금은 답할 것이 없어 건너뜀):
-
-| 글 | 돌아올 때 | 메모 |
-| --- | --- | --- |
-| [r/informatik "Problem mit Structorizer"](https://www.reddit.com/r/informatik/comments/1gbqvqo/problem_mit_structorizer/)(2년 전, 독일어) | `.nsd` 가져오기(R-EXP-05)가 사이트에 올라가면 | 대학생이 맥에 Structorizer를 설치하지 못함. 교수가 과제를 `.nsd`로 줘서 strukto.io로는 못 연다고 답함. "이제 맥에서도 브라우저로 `.nsd`를 연다"고 독일어로 답할 자리. 그때 보관(archived)되었는지 먼저 확인 |
 
 → 규칙: 각 서브레딧의 Rules(`https://old.reddit.com/r/<이름>/about/rules`), [Reddit 자기 홍보의 일반 관례](https://vadimkravcenko.com/qa/self-promotion-on-reddit-the-right-way/)
 
@@ -535,3 +533,6 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | 2026-11-23 00:19 | PS 마이너 갤러리 | 한국어 | [(홍보) AriadneNSD - 알고리즘 그리는데 짱 좋은 NS차트 편집기](https://gall.dcinside.com/mgallery/board/view/?id=ps&no=58028) | 확인 못 함 | 확인 못 함 |
 | 2026-11-27 | Anthropic Directory | 영어 | [CASE-44465F27](https://claude.ai/directory/manage/cases/44465f27-a5d9-5343-845c-3f1f2b0969dc)(Verified 요청) | 제출 양식 `src/skills/ariadne-nsd/plugin`. 검증에서 "스크립트는 Verified 조직만"으로 막혀 도메인 `ariadnensd.com`을 증명하고 Verified를 요청함 | 열림, Anthropic의 답 없음(2026-12-05 케이스 페이지에서 확인, 마지막 갱신 11-27). 페이지는 Verified를 "실제 회사(real company)임을 아는 것"으로 설명하는데 요청 글은 개인 메인테이너의 프로젝트라고 밝혀, 오래 걸리거나 받아들여지지 않을 수 있음(추측) |
 | 2026-12-05 | Reddit r/pythontips (댓글) | 영어 | [Does anyone have experience with Python and program representations in Structorizer or Nassi-Shneiderman diagrams?](https://www.reddit.com/r/pythontips/comments/1hwuhis/does_anyone_have_experience_with_python_and/) | 2년 된 질문 글에 단 댓글. 만든 사람임을 밝히고, AI에게 그려 달라고 하기(`/manual/#ai`) · Claude 스킬 · 블록 텍스트의 언어 Python을 알림. 검색으로 들어올 사람을 위한 것 | 공개 |
+| 2026-12-05 | Reddit r/csharp (댓글) | 영어 | [Does anyone use Nassi Schneiderman diagrams](https://www.reddit.com/r/csharp/comments/1gonuel/does_anyone_use_nassi_schneiderman_diagrams/) | Structorizer 대신 쓸 것을 찾는 글. 만든 사람임을 밝히고, Structorizer처럼 차트를 실행하지는 못한다고 적음 | 공개 |
+| 2026-12-05 | Reddit r/javahelp (댓글) | 영어 | [Is my nassi shneiderman diagramm correct?](https://www.reddit.com/r/javahelp/comments/1m8e64r/is_my_nassi_shneiderman_diagramm_correct/) | 학생의 손그림(숫자 맞히기) 두 장에 대한 세 질문에 답함. 반복문 안에서 다시 입력받지 않아 끝나지 않는 점을 짚고, 고친 차트와 손그림을 옮긴 차트의 공유 링크 셋을 붙임(Claude 스킬로 그림) | 공개 |
+| 2026-12-06 | Reddit r/informatik (댓글) | 독일어 | [Problem mit Structorizer](https://www.reddit.com/r/informatik/comments/1gbqvqo/problem_mit_structorizer/) | 맥에서 Structorizer를 설치하지 못하고, 교수가 과제를 `.nsd`로 준다는 대학생의 글(2년 전). 브라우저에서 `.nsd`를 열고 다시 `.nsd`로 내보낼 수 있다고만 적음. **사이트(0.8.2)에 `.nsd` 가져오기가 올라가기 전에 단 댓글** | 공개 |
