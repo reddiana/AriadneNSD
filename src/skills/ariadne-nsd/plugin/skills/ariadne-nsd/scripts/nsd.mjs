@@ -1667,19 +1667,21 @@ var newCatch = (ids, label = "", body) => ({
 */
 var blockDescriptors = {
 	process: {
-		group: "leaf",
+		hasBody: false,
 		text: "text",
 		branches: null,
 		create: (ids) => emptyBlock(ids)
 	},
 	if: {
-		group: "branching",
+		hasBody: false,
 		text: "condition",
 		branches: {
+			arrangement: "columns",
 			hasLabels: true,
+			canLabelBeEmpty: true,
 			isFixed: true,
 			minimum: 2,
-			hasDefault: false
+			last: null
 		},
 		create: (ids, first) => ({
 			id: ids.next("block"),
@@ -1690,13 +1692,15 @@ var blockDescriptors = {
 		})
 	},
 	case: {
-		group: "branching",
+		hasBody: false,
 		text: "condition",
 		branches: {
+			arrangement: "columns",
 			hasLabels: true,
+			canLabelBeEmpty: false,
 			isFixed: false,
 			minimum: 1,
-			hasDefault: true
+			last: { isDeletable: false }
 		},
 		create: (ids, first) => ({
 			id: ids.next("block"),
@@ -1707,7 +1711,7 @@ var blockDescriptors = {
 		})
 	},
 	while: {
-		group: "loop",
+		hasBody: true,
 		text: "condition",
 		branches: null,
 		create: (ids, first) => ({
@@ -1718,7 +1722,7 @@ var blockDescriptors = {
 		})
 	},
 	doWhile: {
-		group: "loop",
+		hasBody: true,
 		text: "condition",
 		branches: null,
 		create: (ids, first) => ({
@@ -1729,7 +1733,7 @@ var blockDescriptors = {
 		})
 	},
 	endless: {
-		group: "loop",
+		hasBody: true,
 		text: null,
 		branches: null,
 		create: (ids, first) => ({
@@ -1739,7 +1743,7 @@ var blockDescriptors = {
 		})
 	},
 	exit: {
-		group: "leaf",
+		hasBody: false,
 		text: "text",
 		branches: null,
 		create: (ids) => ({
@@ -1749,13 +1753,15 @@ var blockDescriptors = {
 		})
 	},
 	parallel: {
-		group: "branching",
+		hasBody: false,
 		text: "band",
 		branches: {
+			arrangement: "columns",
 			hasLabels: false,
+			canLabelBeEmpty: false,
 			isFixed: false,
 			minimum: 2,
-			hasDefault: false
+			last: null
 		},
 		create: (ids, first) => ({
 			id: ids.next("block"),
@@ -1765,13 +1771,15 @@ var blockDescriptors = {
 		})
 	},
 	try: {
-		group: "branching",
+		hasBody: true,
 		text: null,
 		branches: {
+			arrangement: "stack",
 			hasLabels: true,
+			canLabelBeEmpty: true,
 			isFixed: false,
 			minimum: 1,
-			hasDefault: true
+			last: { isDeletable: true }
 		},
 		create: (ids, first) => ({
 			id: ids.next("block"),
@@ -1782,7 +1790,7 @@ var blockDescriptors = {
 		})
 	},
 	call: {
-		group: "leaf",
+		hasBody: false,
 		text: null,
 		branches: null,
 		create: null
@@ -1790,9 +1798,18 @@ var blockDescriptors = {
 };
 /** Every block kind, in the table's order. */
 var blockKinds = Object.keys(blockDescriptors);
+/**
+* The group of a kind, from its row: branching when it has branches, a loop when it holds a body
+* and no branches, a leaf otherwise.
+*/
+function groupOfKind(kind) {
+	const row = blockDescriptors[kind];
+	if (row.branches !== null) return "branching";
+	return row.hasBody ? "loop" : "leaf";
+}
 /** Whether a kind's blocks hold other blocks: a loop or branching kind. */
 function isControlKind(kind) {
-	return blockDescriptors[kind].group !== "leaf";
+	return groupOfKind(kind) !== "leaf";
 }
 blockKinds.filter((kind) => blockDescriptors[kind].create !== null).filter((kind) => isControlKind(kind));
 var ofBranch = (branch, slot, armIndex = -1) => ({
