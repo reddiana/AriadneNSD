@@ -994,7 +994,16 @@ async function byMouse(page, wait) {
   // triple-click and the new ones.
   await drag('block.insert.call', app.callIcon, () => afterOf('a[0], a[end]'));
   lists.push(`${app.callTarget} › sift_down`);
-  await click(menuItem('sift_down'), text.callSift, { pause: 500 });
+  // Slow enough to read, like the context menu: a look at the open list, then the cursor goes to
+  // the item, rests on it while it is highlighted and clicks (the maintainer: it went by too
+  // quickly, 2026-12-05).
+  await wait(700);
+  await pill(text.click, text.callSift, 3600);
+  const callee = await pointOf(menuItem('sift_down'));
+  await glide(callee.x, callee.y, 700);
+  await wait(800);
+  await page.mouse.click(callee.x, callee.y);
+  await wait(600);
   await click(field, text.selectArgs, { count: 3, pause: 300 });
   await type('a, 0, end');
   await wait(600);
