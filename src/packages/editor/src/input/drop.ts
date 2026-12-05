@@ -74,23 +74,28 @@ export type DragSource =
   /** A new call block from the toolbar: the Method it calls is chosen from a list when dropped. */
   | { readonly kind: 'newCall' };
 
-/** What a drop does. Each is one command, so one undo step. */
-export type DropAction =
+/**
+ * What a drop does. Each is one command, so one undo step. `at` is where the pointer let go
+ * (client pixels): a list the drop opens (the Method to call) opens there.
+ */
+export type DropAction = { readonly at?: { readonly x: number; readonly y: number } } &
   /**
    * Put the new or dragged blocks at a spot of the table of places (interaction rules "삽입
    * 위치"): a new block is inserted there, dragged blocks move there.
    */
-  | { readonly kind: 'put'; readonly source: DragSource; readonly spot: PutSpot }
-  /** Wrap blocks in a new control block. */
-  | { readonly kind: 'wrap'; readonly target: Target; readonly blockKind: WrapKind }
-  /**
-   * Dragged blocks let go on the empty space: "새 Method로 빼기" on them, as the key `m` (M105).
-   */
-  | { readonly kind: 'extract'; readonly target: Target }
-  /** A new block let go on the empty space: a new Method holding it (M105 Q5). */
-  | { readonly kind: 'newMethod'; readonly blockKind: NewBlockKind }
-  /** A new call block let go on the empty space: a new Method holding the call. */
-  | { readonly kind: 'newMethodCall' };
+  (
+    | { readonly kind: 'put'; readonly source: DragSource; readonly spot: PutSpot }
+    /** Wrap blocks in a new control block. */
+    | { readonly kind: 'wrap'; readonly target: Target; readonly blockKind: WrapKind }
+    /**
+     * Dragged blocks let go on the empty space: "새 Method로 빼기" on them, as the key `m` (M105).
+     */
+    | { readonly kind: 'extract'; readonly target: Target }
+    /** A new block let go on the empty space: a new Method holding it (M105 Q5). */
+    | { readonly kind: 'newMethod'; readonly blockKind: NewBlockKind }
+    /** A new call block let go on the empty space: a new Method holding the call. */
+    | { readonly kind: 'newMethodCall' }
+  );
 
 /** How the overlay shows the drop place (visual design 7.1). */
 export type DropMark =

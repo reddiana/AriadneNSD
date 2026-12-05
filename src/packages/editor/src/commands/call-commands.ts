@@ -43,7 +43,10 @@ export function callPutting(ctx: CommandContext) {
    * Asks which Method to call: every Method, then "New Method, and call it", then "Call by a
    * written name" (R-BLK-08). `method: null` is a new Method; `isNamed` a written name.
    */
-  const pickMethod = async (current: Id | null): Promise<PickedCall | null> => {
+  const pickMethod = async (
+    current: Id | null,
+    at?: { readonly x: number; readonly y: number },
+  ): Promise<PickedCall | null> => {
     const methods = methodsOf(index());
     const items: PickerItem[] = [
       ...methods.map((m) => ({ title: m.head?.text ?? '', isLiteral: true })),
@@ -54,7 +57,7 @@ export function callPutting(ctx: CommandContext) {
       0,
       methods.findIndex((m) => m.id === current),
     );
-    const chosen = await deps.pick('picker.callTarget', items, active);
+    const chosen = await deps.pick('picker.callTarget', items, active, at);
     if (chosen === null) {
       return null;
     }
