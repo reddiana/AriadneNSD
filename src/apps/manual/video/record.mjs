@@ -441,10 +441,11 @@ try {
     process.stdout.write('a status notice was showing: hidden for the final hold\n');
     await page.addStyleTag({ content: '.ans-statusbar .ans-notice { visibility: hidden; }' });
   }
-  await wait(900);
+  // A short hold on the finished drawing: the video is not looped and shows it before it plays
+  // (the maintainer: the still end ran too long, 2026-12-05).
   const drawing = await page.locator('.ans-document').boundingBox();
   process.stdout.write(`final drawing box (CSS px): ${JSON.stringify(drawing)}\n`);
-  await wait(3200);
+  await wait(1200);
   const ended = Date.now() / 1000;
   await cdp.send('Page.stopScreencast');
   mkdirSync(outDir, { recursive: true });
@@ -592,8 +593,9 @@ async function byKeys(page, wait) {
   await move('j', text.intoBody);
   await step('Enter', text.edit, 250);
   await type(`a[0], a[end] = a[end], a[0]    # ${words.largestToBack}`);
-  await step('a c', text.insertCall, 700);
-  await step('2', text.callSift, 500);
+  // Slow enough to read the list of Methods before one is chosen (the maintainer, 2026-12-05).
+  await step('a c', text.insertCall, 1800);
+  await step('2', text.callSift, 700);
   await page.keyboard.press('Control+a');
   await type('a, 0, end');
   await wait(600);
@@ -994,7 +996,16 @@ async function byMouse(page, wait) {
   // triple-click and the new ones.
   await drag('block.insert.call', app.callIcon, () => afterOf('a[0], a[end]'));
   lists.push(`${app.callTarget} › sift_down`);
-  await click(menuItem('sift_down'), text.callSift, { pause: 500 });
+  // Slow enough to read, like the context menu: a look at the open list, then the cursor goes to
+  // the item, rests on it while it is highlighted and clicks (the maintainer: it went by too
+  // quickly, 2026-12-05).
+  await wait(700);
+  await pill(text.click, text.callSift, 3600);
+  const callee = await pointOf(menuItem('sift_down'));
+  await glide(callee.x, callee.y, 700);
+  await wait(800);
+  await page.mouse.click(callee.x, callee.y);
+  await wait(600);
   await click(field, text.selectArgs, { count: 3, pause: 300 });
   await type('a, 0, end');
   await wait(600);
