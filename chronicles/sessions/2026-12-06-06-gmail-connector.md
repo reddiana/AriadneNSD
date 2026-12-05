@@ -13,7 +13,7 @@ updated: 2026-12-06
 
 - Gmail 커넥터는 개인 Gmail 하나만 연결하고, ariadnensd Gmail은 개인 Gmail로 자동 전달한다. 홍보 회의실이 추천한 방법을 따졌고, 메인테이너가 그대로 설정했다.
   - 까닭: 커넥터는 한 번에 Google 계정 하나만 본다(공식 도움말: "Claude can only access the Gmail, Calendar, and Drive data for the Google account you've connected."). 계정을 바꾸려면 연결을 끊고 다시 연결해야 한다. 여러 계정을 지원하는 제3자 커넥터(Superhuman Mail · Spark)는 메일이 서비스 하나를 더 거쳐 쓰지 않는다.
-  - report@ 메일(Cloudflare Email Routing → ariadnensd Gmail, [[dr-0021-feedback-channel|DR-0021]])과 Mastodon(bildung.social) 알림도 이 전달로 개인 Gmail에 모인다.
+  - report@ 메일(Cloudflare Email Routing → ariadnensd Gmail, [[dr-0021-domain-and-front-page|DR-0021]])과 Mastodon(bildung.social) 알림도 이 전달로 개인 Gmail에 모인다.
   - LinkedIn 알림을 어느 Gmail로 받을지는 더 정할 것이 없다. 어느 계정으로 오든 개인 Gmail에 모인다.
 - ariadnensd Gmail의 전달 설정: 개인 Gmail로 전달하고 ariadnensd의 사본은 보관처리. "삭제"는 전달에 문제가 생기면 되찾을 곳이 없어 고르지 않았다.
 - 개인 Gmail의 필터: 받는 사람이 report@ 주소나 ariadnensd Gmail이면 라벨 `AriadneNSD`, 스팸함으로 보내지 않음. 두 번 전달된 메일이 스팸함으로 가는 것을 막는다.
