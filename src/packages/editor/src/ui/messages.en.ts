@@ -59,11 +59,13 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.8.2 improves the User Guide.\n' +
-    '- The Reference sections on blocks, wrapping and unwrapping, and inserting branches now use beginner-friendly examples\n' +
-    '- The 5-minute tour videos have two tabs: "Mouse control" (first, shown by default) and "Shortcut control"\n' +
-    '- The mouse video pauses on the "Method to call" list so it can be read\n' +
-    '- Screenshots that show the toolbar are refreshed',
+    '0.9.0 adds the Try block and opens and exports Structorizer .nsd files.\n' +
+    '- The Try block (try / catch / finally): a y inserts it below, A y above, and s y wraps the selection in it. o / O on a catch adds a catch, and "Add finally" in the menu or the Command Palette adds a finally\n' +
+    '- Structorizer .nsd files open (Open, or drop them on the page) as a new unsaved document; a notice tells what could not be kept\n' +
+    '- Export › Structorizer (.nsd) saves a diagram as a .nsd file\n' +
+    '- Inserting a block with no text (Try, endless loop) selects the empty block of its body, ready for the next block\n' +
+    '- The file format is now version 3. Files, links and copies from older versions still open\n' +
+    '- The first download is smaller (about 231 KB gzipped), so the editor opens faster',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',

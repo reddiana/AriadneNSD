@@ -60,11 +60,13 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub 저장소',
   'whatsNew.title': '이 버전에서 바뀐 것',
   'whatsNew.body':
-    '0.8.2는 사용법을 다듬습니다.\n' +
-    '- 찾아보기의 블록, 감싸기 · 풀기, 분기 삽입 절이 처음 쓰는 사람도 따라 하기 쉬운 예제로 바뀜\n' +
-    '- 5분 둘러보기 동영상의 탭이 "마우스 컨트롤"(첫 탭, 처음에 보임)과 "단축키 컨트롤"로 바뀜\n' +
-    '- 마우스 동영상이 "호출할 Method" 목록에서 멈춰 읽을 수 있음\n' +
-    '- 툴바가 보이는 스크린숏을 새로 찍음',
+    '0.9.0은 Try 블록을 더하고 Structorizer .nsd 파일을 열고 내보냅니다.\n' +
+    '- Try 블록(try / catch / finally): a y는 아래에, A y는 위에 삽입하고 s y는 선택을 감쌈. catch에서 o / O는 catch를 더하고, 메뉴나 커맨드 팔레트의 "finally 더하기"는 finally를 더함\n' +
+    '- Structorizer .nsd 파일을 열기나 페이지에 끌어 놓기로 저장하지 않은 새 문서로 엶. 담지 못한 것은 알림으로 알려 줌\n' +
+    '- 내보내기 › Structorizer (.nsd)로 다이어그램을 .nsd 파일로 저장\n' +
+    '- 텍스트 없는 블록(Try, 무한 반복)을 넣으면 본문의 빈 블록을 선택해 바로 다음 블록을 넣을 수 있음\n' +
+    '- 파일 형식 버전 3. 옛 판의 파일 · 링크 · 복사한 것도 열림\n' +
+    '- 첫 내려받기를 줄여(gzip 약 231 KB) 편집기가 더 빨리 열림',
   'modal.close': '닫기',
   'contextMenu.label': '컨텍스트 메뉴',
   'dialog.label': '질문',

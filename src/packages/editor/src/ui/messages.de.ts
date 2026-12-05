@@ -61,11 +61,13 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.8.2 verbessert das Benutzerhandbuch.\n' +
-    '- Die Abschnitte der Referenz zu Blöcken, zum Umschließen und Auflösen und zum Einfügen von Verzweigungen verwenden jetzt einsteigerfreundliche Beispiele\n' +
-    '- Die Videos der 5-Minuten-Tour haben zwei Tabs: „Maussteuerung“ (zuerst, standardmäßig gezeigt) und „Tastenkürzel-Steuerung“\n' +
-    '- Das Mausvideo hält bei der Liste „Aufzurufende Methode“ an, damit sie sich lesen lässt\n' +
-    '- Bildschirmfotos mit der Symbolleiste sind erneuert',
+    '0.9.0 bringt den Try-Block und öffnet und exportiert Structorizer-.nsd-Dateien.\n' +
+    '- Der Try-Block (try / catch / finally): a y fügt ihn darunter ein, A y darüber, s y umschließt die Auswahl damit. o / O auf einem catch fügt ein catch hinzu, „finally hinzufügen“ im Menü oder in der Befehlspalette ein finally\n' +
+    '- Structorizer-.nsd-Dateien öffnen sich (Öffnen oder auf die Seite ziehen) als neues, ungespeichertes Dokument; eine Meldung nennt, was nicht übernommen werden konnte\n' +
+    '- Exportieren › Structorizer (.nsd) speichert ein Diagramm als .nsd-Datei\n' +
+    '- Ein Block ohne Text (Try, Endlosschleife) wählt nach dem Einfügen den leeren Block seines Rumpfs aus, bereit für den nächsten Block\n' +
+    '- Das Dateiformat hat jetzt Version 3. Dateien, Links und Kopien älterer Versionen öffnen sich weiterhin\n' +
+    '- Der erste Download ist kleiner (etwa 231 KB mit gzip), der Editor öffnet sich schneller',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',
