@@ -56,8 +56,8 @@ updated: 2026-11-29
 | 문서에서 쓰는 말: 대응표 54줄 → 원칙 다섯 + 정한 말 13개, 대화와 모든 문서에 적용(지난 세션 기록은 그대로, 다른 문서는 고칠 때 맞춤) | 메인테이너 (2026-11-28, 회의실 "문서에서 쓰는 말 검토") | 결정(how-we-work · CLAUDE.md에 반영함) | `7511ad9` |
 | BUG-21 · BUG-22 삭제 뒤의 선택(접힌 접기 영역 곁, 다이어그램이 사라질 때) | 메인테이너 (2026-11-29), [[ux-decisions\|DS1]] | 사이트에 있음(0.6.7, 앱 화면에서 확인은 안 함) | `06e06dc` |
 | 개인정보 처리방침 `/privacy/` 세 판(이름 · `report@`, 주소 없음, EU 대리인 없음, 통계는 동의 없이 · GPC/DNT면 안 셈), 사이트 글꼴 · Mermaid를 자기 서버에 | 메인테이너 (2026-11-30), [[ux-decisions\|PV1]] → [[2026-11-30-01-datenschutz-page]] | 사이트에 있음([v0.7.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.7.0), `/privacy/de/` 200 확인). 메인테이너: 문서 사이트의 글꼴 · Mermaid를 눈으로 확인 | `e8b16c5` `7955687` |
-| 상위 블록으로 가는 키: Esc 한 번마다 한 단계 위→ 본문 전부(맨 바깥 블록 모두) → 헤더(있으면, 헤더 + 다이어그램) → 알림 → 해제(M102 Q2 · Q3). 편집을 Esc로 마친 바로 다음은 알림만, 명령 `select.parent` | 메인테이너 (2026-12-04), M102 1번 | 사이트에 있음(0.8.0)(main `3bb4071`, [[ux-decisions\|ES1]], 정리 끝. 매뉴얼 키 표만 남음 → backlog) | `c50a9af` `0978900` `e02106b` |
-| 툴바에 호출 블록 아이콘(블록 아이콘 맨 오른쪽, 클릭 = 아래 · Shift+클릭 = 위, 끌어 놓기) | 메인테이너 (2026-12-05, 회의실 drag-video) | 사이트에 있음(0.8.0)(main `f4e7376`, UX 결정 TB4. 문서 · 캡처는 #정합성 backlog로 미룸) | `c916893` `7ec400e` |
+| 상위 블록으로 가는 키: Esc 한 번마다 한 단계 위→ 본문 전부(맨 바깥 블록 모두) → 헤더(있으면, 헤더 + 다이어그램) → 알림 → 해제(M102 Q2 · Q3). 편집을 Esc로 마친 바로 다음은 알림만, 명령 `select.parent` | 메인테이너 (2026-12-04), M102 1번 | 사이트에 있음(0.8.0)(main `3bb4071`, [[ux-decisions\|ES1]], 정리 끝. 매뉴얼 키 표도 반영함 `df1eaed`) | `c50a9af` `0978900` `e02106b` |
+| 툴바에 호출 블록 아이콘(블록 아이콘 맨 오른쪽, 클릭 = 아래 · Shift+클릭 = 위, 끌어 놓기) | 메인테이너 (2026-12-05, 회의실 drag-video) | 사이트에 있음(0.8.0)(main `f4e7376`, UX 결정 TB4. 문서 · 사용법 · 캡처 반영함 PR #2 `df1eaed`, main에 있음(push하면 사이트) → [[2026-12-05-10-docs-sync-ux]]) | `c916893` `7ec400e` |
 | 일하는 곳: 정한 일 · 긴 일은 클라우드 회의실, 판단은 PC. 메모리의 규칙은 저장소로(how-we-work 11절) | 메인테이너 (2026-12-05), M106, [[dr-0026-cloud-for-settled-work\|DR-0026]] | 준비 ①②③ main에 있음(`d3935f6`), 메모리 정리함(58 → 5, 백업 `memory-backup-2026-12-05`), ④ 첫 시험(BUG-26, PR #1) 끝남, 0.8.1로 냄. 남은 것: 결과 비교 정리. 커넥터는 Gmail만 남기고 Google Docs · Drive · Sheets · Slides · Calendar를 저장소 `.claude/settings.json`의 `permissions.deny`로 막음(이름은 데스크톱의 UUID와 짐작한 `claude_ai_…` 둘 다. push 뒤 다음 클라우드 회의실의 `/context`로 빠졌는지 확인) | `1deaa73` `d3935f6` `24a6386` |
 | `CLAUDE.md` 줄이기(35.9KB → 8.3KB): 규칙은 `.claude/rules` · `.claude/skills`(session-start · wrap-up · open-room) · how-we-work로, 시작 절차는 상황실만, 회의실 보고는 첫 세 줄 | 메인테이너 (2026-12-05), [[2026-12-05-08-claude-md-diet]] | push함(2026-12-05) | `ec9b060` `484665b` |
 
@@ -70,6 +70,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 ## 이번과 다음 세션에 할 것
 
+- [ ] UX 문서 반영(PR #2)의 뒤: 촬영 스크립트의 선택 테두리를 고친 브랜치 `claude/wizardly-newton-3ikl2s`(PR 아직 없음, 그림 `interaction-drag-call-icon.png` 다시 찍음)를 지켜보고 merge. 메인테이너: PC에서 `pnpm --filter @ariadne-nsd/web doc-shots`를 돌려 클라우드에서 찍은 두 그림의 글꼴을 맞출지 → [[2026-12-05-10-docs-sync-ux]]
 - [ ] 새 `CLAUDE.md` · skill로 여는 첫 상황실: `session-start` skill이 불리는지, 시작 때 실리는 양을 `/context`로 확인 → [[2026-12-05-09-control-room-bureau-trim]]
 
 - [ ] 사용법 동영상 여섯 판(ko · en · de × 마우스 · 키보드)을 다시 찍음: 사이트에 있음(0.8.0)(main `f4e7376`, 마우스판의 메뉴는 헤더 달기 우클릭 한 번). 사이트에서 확인 → [[2026-12-05-03-drag-video-remake]]
