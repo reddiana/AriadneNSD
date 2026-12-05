@@ -72,6 +72,8 @@ export const english = {
   'command.block.unwrap': 'Unwrap',
   'command.branch.insert': 'Insert Branch Right',
   'command.branch.insertBefore': 'Insert Branch Left',
+  'command.branch.insert.catch': 'Insert catch Below',
+  'command.branch.insertBefore.catch': 'Insert catch Above',
   'command.branch.addFinally': 'Add finally',
   'command.branch.delete': 'Delete Branch',
   'command.branch.convertIfToCase': 'Convert If to Case',

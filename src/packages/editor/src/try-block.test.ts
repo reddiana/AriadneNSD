@@ -13,7 +13,16 @@ import { containerTreeOf } from './model/container-tree';
 import { indexDoc } from './model/doc-index';
 import { shownIndexOf } from './model/shown-index';
 import { navigate } from './navigation/navigate';
-import { contentOf, docOf, proc, seq, testEngine } from './engine-test-support';
+import {
+  arm,
+  branch,
+  caseBlock,
+  contentOf,
+  docOf,
+  proc,
+  seq,
+  testEngine,
+} from './engine-test-support';
 import { selectBlock } from './state/selection';
 import { toolbarBlockKinds } from './ui/command-ids';
 
@@ -320,6 +329,31 @@ describe('the Try block: catches as branches and the finally (R-BLK-16)', () => 
     catches = tryOf(engine).catches;
     expect(catches.map((c) => c.id)[1]).toBe('c1');
     expect(catches).toHaveLength(4);
+  });
+
+  it('T-2876 · R-BLK-16: on a catch the branch insert commands say catch below and above', () => {
+    const engine = testEngine(
+      contentOf([
+        tryBlock(false),
+        caseBlock('k', [arm('r1', '1', [proc('p1')])], branch('r2', [proc('p2')])),
+      ]),
+    );
+    const title = (id: string): unknown => {
+      const found = engine.registry.list().find((s) => s.id === id);
+      return typeof found?.title === 'function'
+        ? found.title(engine.registry.context())
+        : found?.title;
+    };
+    engine.select(labelOf('c1'));
+    expect([title('branch.insert'), title('branch.insertBefore')]).toEqual([
+      'command.branch.insert.catch',
+      'command.branch.insertBefore.catch',
+    ]);
+    engine.select(labelOf('r1'));
+    expect([title('branch.insert'), title('branch.insertBefore')]).toEqual([
+      'command.branch.insert',
+      'command.branch.insertBefore',
+    ]);
   });
 
   it('T-2868 · R-BLK-16: o on the finally inserts a catch after the last catch', () => {

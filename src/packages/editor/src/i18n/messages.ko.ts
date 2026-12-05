@@ -70,6 +70,8 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'command.block.unwrap': '풀기',
   'command.branch.insert': '오른쪽에 분기 삽입',
   'command.branch.insertBefore': '왼쪽에 분기 삽입',
+  'command.branch.insert.catch': '아래에 catch 삽입',
+  'command.branch.insertBefore.catch': '위에 catch 삽입',
   'command.branch.delete': '분기 삭제',
   'command.branch.addFinally': 'finally 더하기',
   'command.branch.convertIfToCase': 'If를 Case로 바꾸기',

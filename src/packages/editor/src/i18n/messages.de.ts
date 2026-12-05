@@ -70,6 +70,8 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'command.block.unwrap': 'Umschließung aufheben',
   'command.branch.insert': 'Zweig rechts einfügen',
   'command.branch.insertBefore': 'Zweig links einfügen',
+  'command.branch.insert.catch': 'catch darunter einfügen',
+  'command.branch.insertBefore.catch': 'catch darüber einfügen',
   'command.branch.addFinally': 'finally hinzufügen',
   'command.branch.delete': 'Zweig löschen',
   'command.branch.convertIfToCase': 'Verzweigung in Fallauswahl umwandeln',

@@ -34,6 +34,12 @@ export function branchCommands(ctx: CommandContext) {
       },
       menu: { menu: 'diagram', group: 3, order },
       context: ['branchLabel'],
+      // A Try's catches stack downwards: on a catch or the finally the command says so.
+      title: ({ state }) => {
+        const branch = branchOfSelection(session.tree(), index(), state.selection);
+        const place = 'value' in branch ? index().branches.get(branch.value) : undefined;
+        return place?.block.kind === 'try' ? `command.${id}.catch` : `command.${id}`;
+      },
     });
 
   const branchDeleteSpec = spec('branch.delete', {
