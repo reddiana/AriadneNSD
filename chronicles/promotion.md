@@ -453,6 +453,15 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | --- | --- |
 | Ich entwickle Software in Korea und habe einen kostenlosen, quelloffenen Struktogramm-Editor für den Informatikunterricht gebaut. Ich möchte mich mit Informatiklehrkräften austauschen und Rückmeldungen dazu sammeln. | 저는 한국에서 소프트웨어를 만들고, 정보 수업에 쓸 무료 오픈 소스 Struktogramm 편집기를 만들었습니다. 정보 교사들과 이야기를 나누고 의견을 받고 싶습니다. |
 
+**프로필** (2026-12-06 Claude가 씀. 승인 뒤 Profil bearbeiten에서 넣음)
+
+| 칸 | 넣을 글 | 한국어 대역 |
+| --- | --- | --- |
+| Biografie(소개) | Ich entwickle Software in Korea und baue gerade AriadneNSD, einen kostenlosen Open-Source-Struktogramm-Editor für den Browser – ohne Installation, ohne Anmeldung. Rückmeldungen aus dem Informatikunterricht sind sehr willkommen, gern auch zu meinem Deutsch. | 한국에서 소프트웨어를 만들고, 지금은 브라우저에서 쓰는 무료 오픈 소스 Struktogramm 편집기 AriadneNSD를 만들고 있습니다. 설치도 가입도 없습니다. 정보 수업에서 나온 의견을 무척 반깁니다. 제 독일어에 대한 지적도 좋습니다. |
+| Zusatzfelder(추가 칸) 1 | Web · https://ariadnensd.com/ | |
+| Zusatzfelder(추가 칸) 2 | Code · https://github.com/reddiana/AriadneNSD | |
+| Hervorgehobene Hashtags(내세우는 해시태그) | #Informatik · #Struktogramm | |
+
 **첫 글** (454자)
 
 | 올릴 글 | 한국어 대역 |
