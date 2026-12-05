@@ -70,7 +70,7 @@ describe('the call block icon of the toolbar', () => {
     expect(engine.session.state.undo).toHaveLength(1);
   });
 
-  it('T-2621a: with nothing selected, the open list leaves nothing selected (the drop acts at the pointer)', () => {
+  it('T-2641: with nothing selected, the open list leaves nothing selected (the drop acts at the pointer)', () => {
     const engine = testEngine(sample());
     expect(engine.session.state.selection).toBeNull();
     runDrop(engine.session, dropAfter('p1'));
@@ -78,7 +78,7 @@ describe('the call block icon of the toolbar', () => {
     expect(engine.session.state.selection).toBeNull();
   });
 
-  it('T-2621b: the list opens where the pointer let go, on a place and on the empty space', () => {
+  it('T-2642: the list opens where the pointer let go, on a place and on the empty space', () => {
     const engine = testEngine(sample());
     runDrop(engine.session, { ...dropAfter('p1'), at: { x: 120, y: 80 } });
     expect(engine.picker()?.at).toEqual({ x: 120, y: 80 });
