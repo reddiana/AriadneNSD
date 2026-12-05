@@ -246,7 +246,21 @@ describe('the Try block: insert, wrap and keys (R-BLK-16)', () => {
     return block;
   };
 
-  it('T-2863 · R-BLK-16: a y inserts a Try below and opens the first catch label', () => {
+  /** The selection is the one empty process block of the try body of `id`. */
+  const emptyBodyBlockOf = (engine: ReturnType<typeof testEngine>, id: string): boolean => {
+    const selection = engine.session.state.selection;
+    const place = engine.session
+      .index()
+      .blocks.get(selection?.kind === 'blocks' ? selection.anchor : '');
+    return (
+      place?.owner === id &&
+      place.block.kind === 'process' &&
+      place.block.text === '' &&
+      tryOf(engine, id).body.blocks.length === 1
+    );
+  };
+
+  it('T-2863 · R-BLK-16: a y inserts a Try below and selects the empty block of its try body', () => {
     const engine = testEngine(contentOf([proc('b1'), proc('b2')]));
     selectOnly(engine, 'b1');
     engine.keys('a', 'y');
@@ -254,22 +268,21 @@ describe('the Try block: insert, wrap and keys (R-BLK-16)', () => {
     expect(blocks.map((b) => b.kind)).toEqual(['process', 'try', 'process']);
     const made = blocks[1];
     expect(made?.kind === 'try' ? made.catches.length : 0).toBe(1);
-    const catchId = made?.kind === 'try' ? made.catches[0]?.id : '';
-    expect(engine.session.state.editing?.field).toEqual({ kind: 'branchLabel', branch: catchId });
-    expect(engine.session.state.editing?.text).toBe('');
-    // Enter with nothing typed keeps the label empty.
-    engine.session.commitEditing('');
     expect(tryOf(engine, made?.id ?? '').catches[0]?.label).toBe('');
     expect(engine.session.state.editing).toBeNull();
+    expect(emptyBodyBlockOf(engine, made?.id ?? '')).toBe(true);
   });
 
-  it('T-2864 · R-BLK-16: A y inserts a Try above', () => {
+  it('T-2864 · R-BLK-16: A y inserts a Try above and selects the empty block of its try body', () => {
     const engine = testEngine(contentOf([proc('b1'), proc('b2')]));
     selectOnly(engine, 'b2');
     engine.keys('A', 'y');
     const blocks = engine.content().diagrams[0]?.body.blocks ?? [];
     expect(blocks.map((b) => b.kind)).toEqual(['process', 'try', 'process']);
-    expect(engine.session.state.editing?.field.kind).toBe('branchLabel');
+    const made = blocks[1];
+    expect(made?.kind).toBe('try');
+    expect(engine.session.state.editing).toBeNull();
+    expect(emptyBodyBlockOf(engine, made?.id ?? '')).toBe(true);
   });
 
   it('T-2865 · R-BLK-16: s y wraps the selection in a Try and opens the first catch label', () => {
@@ -280,7 +293,8 @@ describe('the Try block: insert, wrap and keys (R-BLK-16)', () => {
     expect(blocks.map((b) => b.kind)).toEqual(['try', 'process']);
     const wrapped = blocks[0];
     expect(wrapped?.kind === 'try' ? wrapped.body.blocks.map((b) => b.id) : []).toEqual(['b1']);
-    expect(engine.session.state.editing?.field.kind).toBe('branchLabel');
+    const first = wrapped?.kind === 'try' ? wrapped.catches[0]?.id : undefined;
+    expect(engine.session.state.editing?.field).toEqual({ kind: 'branchLabel', branch: first });
   });
 
   it('T-2866 · R-BLK-16: the menus and the palette have the Try commands, and the toolbar has no Try icon', () => {

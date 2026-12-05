@@ -631,7 +631,7 @@ id. Vitest · 테스트 5개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-1547 | `a` `e` · `A` `e`는 무한 반복을 삽입하고, 편집하지 않은 채 선택한다(UX EL1) | [[01-requirements#^r-blk\|R-BLK-15]] |
+| T-1547 | a e and A e insert an endless loop and select the empty block of its body, nothing edited (UX EL1) | [[01-requirements#^r-blk\|R-BLK-15]] |
 | T-1548 | `a` `x`는 텍스트가 빈 탈출 블록을 삽입하고 그 텍스트를 연다(UX XB1, M84 D3) | [[01-requirements#^r-blk\|R-BLK-12]] |
 | T-1549 | `a` `t`는 빈 분기 둘을 가진 병렬 처리 블록을 삽입하고 그 텍스트를 연다(UX PB1, M84 D4) | [[01-requirements#^r-blk\|R-BLK-13]] |
 | T-1550 | `s` `e` · `s` `t`는 선택을 감싸고, 탈출 블록은 아무것도 감싸지 않는다(UX EL1 · PB1 · XB1) | [[01-requirements#^r-edit\|R-EDIT-06]] |
@@ -972,8 +972,8 @@ The Try block in the editor (R-BLK-16, ADR-0058). Vitest · 테스트 29개. 파
 | T-2860 | a catch label opens with Shift+L, and the empty label is kept | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2861 | the finally band has no label to edit: a notice says so | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2862 | the label of a catch is drawn after the word catch and read back as selected | [[01-requirements#^r-blk\|R-BLK-16]] |
-| T-2863 | a y inserts a Try below and opens the first catch label | [[01-requirements#^r-blk\|R-BLK-16]] |
-| T-2864 | A y inserts a Try above | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2863 | a y inserts a Try below and selects the empty block of its try body | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2864 | A y inserts a Try above and selects the empty block of its try body | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2865 | s y wraps the selection in a Try and opens the first catch label | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2866 | the menus and the palette have the Try commands, and the toolbar has no Try icon | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2867 | o and O on a catch insert a catch after or before it and open its label | [[01-requirements#^r-blk\|R-BLK-16]] |
@@ -1523,7 +1523,7 @@ The Try block in the editor (R-BLK-16, ADR-0058). Vitest · 테스트 29개. 파
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2408 | 따로 정하지 않으면 명령이 건드린 것을 선택하고, `created`는 그 필드를 열며, 텍스트가 없는 종류는 선택만 한다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
+| T-2408 | with nothing said it selects what the command touched; `created` opens its field, and a kind without a text selects the empty block of its body | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
 | T-2409 | `keep`은 선택을 그대로 두고, 선택이 변경과 함께 사라지면 건드린 것을 선택한다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
 | T-2410 | 필드가 열린 동안 다른 실행 취소 단계가 생기면 텍스트는 별도 단계가 되고, 없으면 필드를 연 단계에 합쳐진다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
 | T-2411 | 호출을 쓴 이름으로 바꾼 뒤 입력한 이름은 그 변경과 한 단계이고, 실행 취소 한 번으로 Method가 돌아온다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]], [[ux-decisions\|UX UN4]] |

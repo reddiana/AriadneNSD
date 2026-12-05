@@ -99,6 +99,20 @@ async function opensText(kind: string): Promise<void> {
   expect(field(engine)).toEqual({ kind: 'block', block: made.id });
 }
 
+/**
+ * Right after inserting the kind (a block without a text): the selection is the one empty process
+ * block of the new block's body, and nothing is being edited.
+ */
+async function selectsEmptyBodyBlock(kind: string): Promise<void> {
+  const engine = await justInserted(kind);
+  const inner = madeBlock(engine);
+  expect(inner).toMatchObject({ kind: 'process', text: '' });
+  const holder = blockIn(engine, engine.session.index().blocks.get(inner.id)?.owner ?? '');
+  expect(holder.kind).toBe(kind);
+  expect(childSeqs(holder).filter((child) => child.branch === null)).toHaveLength(1);
+  expect(field(engine)).toBeUndefined();
+}
+
 /** Unwrapping `x`: the first diagram afterwards. */
 async function unwrapped(block: Block): Promise<string> {
   const engine = engineOn(block);
@@ -231,10 +245,8 @@ const rows: Readonly<Record<string, Row>> = {
     cell('본문', async () => {
       expect(await wrapped('endless')).toEqual(['before']);
     }),
-    cell('선택만 한다', async () => {
-      const engine = await justInserted('endless');
-      expect(madeBlock(engine).kind).toBe('endless');
-      expect(field(engine)).toBeUndefined();
+    cell('본문의 빈 블록을 선택한다', async () => {
+      await selectsEmptyBodyBlock('endless');
     }),
     cell('본문의 블록이 남는다', async () => {
       expect(await unwrapped(blockOf.endless)).toBe('before i1 i2 after');
@@ -361,11 +373,8 @@ const rows: Readonly<Record<string, Row>> = {
     cell('try 본문(catch는 빈 블록)', async () => {
       expect(await wrapped('try')).toEqual(['before', '∅']);
     }),
-    cell('첫 catch 라벨의 인라인 에디터를 연다', async () => {
-      const engine = await justInserted('try');
-      const made = madeBlock(engine);
-      const first = made.kind === 'try' ? made.catches[0]?.id : undefined;
-      expect(field(engine)).toEqual({ kind: 'branchLabel', branch: first });
+    cell('try 본문의 빈 블록을 선택한다', async () => {
+      await selectsEmptyBodyBlock('try');
     }),
     cell('try 본문의 블록이 남는다', async () => {
       expect(await unwrapped(blockOf.try)).toBe('before i1 after');

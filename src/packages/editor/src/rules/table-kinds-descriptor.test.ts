@@ -172,12 +172,11 @@ describe('the table of block kinds and the block kind descriptor', () => {
       expect(wrapping === '감쌀 수 없다').toBe(holdsNothing);
       expect(wrapping.includes('본문')).toBe(hasBody);
       expect(/^(참|첫) 분기\(/.test(wrapping)).toBe(hasBranchesOnly);
-      // Right after an insert: a kind with a text opens it; one without a text opens the label
-      // of its first branch when its branches have labels; the rest is only selected.
-      const opensLabel = text === null && branches?.hasLabels === true;
-      expect(inserted.endsWith('인라인 에디터를 연다')).toBe(text !== null || opensLabel);
-      expect(inserted.includes('라벨')).toBe(opensLabel);
-      expect(inserted === '선택만 한다').toBe(text === null && !opensLabel);
+      // Right after an insert: a kind with a text opens it; one without a text (its body is one
+      // empty block) selects that empty block.
+      expect(inserted.endsWith('인라인 에디터를 연다')).toBe(text !== null);
+      expect(inserted.endsWith('본문의 빈 블록을 선택한다')).toBe(text === null);
+      expect(hasBody || text !== null).toBe(true);
       // Unwrapping: a body stays alone (the branches beside it go); branches only are joined.
       expect(unwrapping === '—').toBe(holdsNothing);
       expect(unwrapping.endsWith('본문의 블록이 남는다')).toBe(hasBody);
