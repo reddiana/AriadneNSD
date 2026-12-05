@@ -15,9 +15,9 @@
     </li>
     <li>
       <b>Symbolleiste:</b> Neu · Öffnen · Speichern · Exportieren, Rückgängig · Wiederholen,
-      Ausschneiden · Kopieren · Einfügen, acht Blocksymbole (Anweisung · Verzweigung · Fallauswahl ·
-      While-Schleife · Do-While-Schleife · Endlosschleife · Aussprung · Parallelverarbeitung),
-      Umschließen, Zoom, Beispiele.
+      Ausschneiden · Kopieren · Einfügen, neun Blocksymbole (Anweisung · Verzweigung · Fallauswahl ·
+      While-Schleife · Do-While-Schleife · Endlosschleife · Aussprung · Parallelverarbeitung ·
+      Aufruf), Umschließen, Zoom, Beispiele.
     </li>
     <li>
       <b>Zeichenfläche:</b> Hier zeichnen Sie. Mehrere Diagramme werden automatisch angeordnet.
@@ -183,7 +183,15 @@
         </td>
       </tr>
       <tr>
-        <td>Auswahl aufheben</td>
+        <td>
+          Eine Ebene weiter außen auswählen (die umschließende Verzweigung oder Schleife → der ganze
+          Rumpf → der Kopf)
+        </td>
+        <td></td>
+        <td><kbd>Esc</kbd></td>
+      </tr>
+      <tr>
+        <td>Auswahl aufheben (wenn es nichts weiter Äußeres gibt)</td>
         <td><kbd>Esc</kbd> <kbd>Esc</kbd></td>
         <td>Klick auf die leere Zeichenfläche</td>
       </tr>
@@ -232,6 +240,14 @@
         <td>
           Sein Symbol in der Symbolleiste / <kbd>Shift</kbd>+Klick, oder das Symbol zwischen Blöcke
           ziehen und ablegen
+        </td>
+      </tr>
+      <tr>
+        <td>Aufruf darunter / darüber einfügen (die Methode aus einer Liste wählen)</td>
+        <td><kbd>a</kbd> <kbd>c</kbd> / <kbd>A</kbd> <kbd>c</kbd></td>
+        <td>
+          Das Symbol Aufruf in der Symbolleiste / <kbd>Shift</kbd>+Klick; wo Sie das Symbol ablegen,
+          öffnet sich die Methodenliste
         </td>
       </tr>
       <tr>
@@ -325,7 +341,8 @@
     sie ebenso, während ihre Beschriftung ausgewählt ist. Der sonst-Zweig steht immer ganz rechts.
     Die Zweige einer Parallelverarbeitung nehmen dieselben Tasten an, wenn der Zweig ausgewählt ist,
     und es bleiben immer mindestens zwei. Beim Umschließen mit einer Parallelverarbeitung kommt die
-    Auswahl in ihren ersten Zweig.
+    Auswahl in ihren ersten Zweig. Ziehen Sie einen Block auf den linken oder rechten Rand einer
+    Zweigbeschriftung, entsteht auf dieser Seite ein neuer Zweig, in den der Block kommt.
   </p>
   <div class="pair">
     <figure>
@@ -447,7 +464,9 @@
   <p class="tip">
     Die Pfeiltasten überspringen eine eingeklappte Zelle oder Zeile wie einen einzigen Block. Vom
     ersten Block eines ausgeklappten Faltbereichs aus wählt <kbd>↑</kbd> seinen Namensstreifen.
-    Etwas Eingeklapptes wird als Ganzes verschoben, kopiert und gelöscht.
+    Etwas Eingeklapptes wird als Ganzes verschoben, kopiert und gelöscht. Legen Sie einen Block auf
+    einer eingeklappten Zeile ab oder wählen Sie die Zeile und fügen etwas ein, kommt der Block
+    hinein und die Faltung wird aufgeklappt.
   </p>
 </section>
 
@@ -466,6 +485,12 @@
     ein und drücken Sie <kbd>Enter</kbd>, um zu diesem Aufruf zurückzukehren. In einem Diagramm ohne
     Kopf zeigt <kbd>m</kbd> eine kleine Liste, in der Sie „In neue Methode extrahieren“ oder
     „Methodenkopf hinzufügen“ wählen. Ein einziges Rückgängig stellt die Blöcke wieder her.
+  </p>
+  <p>
+    Dasselbe geschieht, wenn Sie die Blöcke auf freie Fläche etwas abseits der Diagramme ziehen und
+    ablegen; beim Ziehen steht „In neue Methode extrahieren“ neben dem Mauszeiger. Legen Sie ein
+    Blocksymbol der Symbolleiste auf freier Fläche ab, entsteht hinter der letzten Methode eine neue
+    Methode, die nur diesen Block enthält, und ihr Name wird abgefragt.
   </p>
   <p>
     Wählen Sie einen Aufruf und drücken Sie <kbd>f</kbd>: Die Blöcke der Methode werden
@@ -516,7 +541,10 @@
       <tr>
         <td>Die ausgewählten Blöcke in eine neue Methode extrahieren</td>
         <td><kbd>m</kbd></td>
-        <td>Das Menü Diagramm, das Kontextmenü</td>
+        <td>
+          Das Menü Diagramm, das Kontextmenü, die Blöcke auf freie Fläche außerhalb der Diagramme
+          ziehen und ablegen
+        </td>
       </tr>
       <tr>
         <td>Neues Ereignis- / Methodendiagramm</td>
@@ -526,7 +554,7 @@
       <tr>
         <td>Einen Aufruf einfügen (die Methode aus einer Liste wählen)</td>
         <td><kbd>a</kbd> <kbd>c</kbd></td>
-        <td>Kontextmenü › Block darunter einfügen</td>
+        <td>Das Symbol Aufruf in der Symbolleiste, Kontextmenü › Block darunter einfügen</td>
       </tr>
       <tr>
         <td>
