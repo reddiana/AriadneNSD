@@ -287,3 +287,9 @@ export { glyphPathData, placeGlyphs, syntheticBoldWidth } from './render/outline
 export type { Pagination, Paper, PrintPage } from './export/paginate';
 export { pageMargin, paginate, paperForLanguage, papers, pointsPerPixel } from './export/paginate';
 export { checkDrawing } from './format/svg-file';
+
+// Structorizer `.nsd` files: reading and writing (R-EXP-05).
+export type { NsdLosses, NsdReadResult } from './format/nsd-read';
+export { readNsd } from './format/nsd-read';
+export type { NsdWriteOptions } from './format/nsd-write';
+export { writeNsd } from './format/nsd-write';

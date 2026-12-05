@@ -20,12 +20,12 @@ status: 생성됨
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 452 | - | 505 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 310 | - | 346 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 50 | 93 | - | 166 |
-| [[#5. 파일\|파일]] | 18 | 169 | 248 | - | 435 |
+| [[#5. 파일\|파일]] | 18 | 169 | 280 | - | 467 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 173 | - | 175 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 87 | 293 | 1350 | 5 | 1735 |
+| 합계 | 87 | 293 | 1382 | 5 | 1767 |
 
 ## 읽는 법
 
@@ -1908,7 +1908,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 43개, 테스트 435개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 47개, 테스트 467개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2603,6 +2603,22 @@ base64 인코딩. Vitest · 테스트 2개.
 
 ^t-packages-core-src-format-base64-test-ts
 
+### [단위] `packages/core/src/format/comma-text.test.ts`
+
+Structorizer comma text. 속성 기반 (fast-check) · 테스트 7개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2643 | reads quoted lines, doubled quotes and unquoted text | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2644 | an empty text and "" are no lines at all | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2645 | keeps an empty line that is not alone | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2646 | ignores characters between the quoted lines | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2647 | writes quoted lines joined with commas, no lines as nothing | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2648 | escapes an attribute the way Structorizer does | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2649 | lines written and read again are the same lines | [[01-requirements#^r-exp\|R-EXP-05]] |
+
+^t-packages-core-src-format-comma-text-test-ts
+
 ### [단위] `packages/core/src/format/migrations.test.ts`
 
 형식 마이그레이션(ADR-0057). Vitest · 테스트 3개.
@@ -2629,6 +2645,46 @@ base64 인코딩. Vitest · 테스트 2개.
 | T-0413 | 01-file-format 3.3: 파일에서 지켜 둔 지원하지 않는 textKind를 다시 쓴다 | - |
 
 ^t-packages-core-src-format-model-json-test-ts
+
+### [단위] `packages/core/src/format/nsd-read.test.ts`
+
+reading a Structorizer .nsd file. Vitest · 테스트 15개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2653 | a root becomes one diagram with a Method head | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2654 | reads instruction, jump and a multi-line text | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2655 | an alternative becomes an If, qTrue yes and qFalse no | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2656 | loops: while, for, repeat and forever | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2657 | a parallel block has one branch per qPara | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2658 | a case with a default: labels, arms and the otherwise branch | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2659 | a case whose last line is % has no default, the placeholder is dropped | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2660 | a case with only a selector still has a branch | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2661 | a call with name(args) and an optional result becomes a Call block | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2662 | an empty subqueue is one empty process block | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2663 | counts what the model cannot keep | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2664 | tolerates missing attributes, unknown attributes and an old namespace | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2665 | turns <- into ← in texts, labels, head and call parts | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2666 | ids are deterministic and the settings come from the parameter | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2667 | a root that is not <root> is not an .nsd, broken XML is damaged | [[01-requirements#^r-exp\|R-EXP-05]] |
+
+^t-packages-core-src-format-nsd-read-test-ts
+
+### [단위] `packages/core/src/format/nsd-write.test.ts`
+
+writing a Structorizer .nsd file · writing then reading a .nsd file. Vitest · 테스트 7개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2668 | writes a small document the way Structorizer lays it out | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2669 | the root type follows the head, a missing head uses the document name | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2670 | writes loops, exit, parallel and Case in Structorizer's elements | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2671 | a call is written as result <- name(args), a local one by its head name | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2672 | writes only the diagram asked for, and throws for one that is missing | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2673 | is deterministic and an empty text is written as no lines | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2674 | every supported block kind comes back with the same structure | [[01-requirements#^r-exp\|R-EXP-05]] |
+
+^t-packages-core-src-format-nsd-write-test-ts
 
 ### [단위] `packages/core/src/format/parse-model.test.ts`
 
@@ -2710,6 +2766,18 @@ SVG 파일 · 순수 SVG(R-EXP-02) · 그림 지문 검사(R-FMT-09). Vitest · 
 | T-1034 | metadata 요소가 다른 마크업과 한 줄에 있으면 그 요소만 뺀다 | - |
 
 ^t-packages-core-src-format-svg-file-test-ts
+
+### [단위] `packages/core/src/format/xml-read.test.ts`
+
+minimal XML reader. Vitest · 테스트 3개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2650 | reads declaration, comments, nested and self-closing elements | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2651 | decodes the five named and the numeric entities in attributes | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2652 | malformed input is damaged, never a throw | [[01-requirements#^r-exp\|R-EXP-05]] |
+
+^t-packages-core-src-format-xml-read-test-ts
 
 ### [단위] `packages/editor/src/create-editor-export.test.ts`
 
