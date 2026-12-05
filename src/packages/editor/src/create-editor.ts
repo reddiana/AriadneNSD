@@ -289,9 +289,10 @@ export function createEditor(options: EditorOptions): EditorHandle {
     title: EditorMessage,
     items: ReadonlyArray<PickerItem>,
     active: number,
+    dropAt?: { readonly x: number; readonly y: number },
   ): Promise<number | null> => {
     picker?.choose(null);
-    const at = handle.popupAnchor();
+    const at = dropAt ?? handle.popupAnchor();
     return new Promise((resolve) => {
       const id = nextPickerId++;
       picker = {

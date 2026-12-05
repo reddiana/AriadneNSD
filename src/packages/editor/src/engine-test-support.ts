@@ -150,6 +150,8 @@ export type TestPicker = {
   readonly title: EditorMessage;
   readonly items: ReadonlyArray<PickerItem>;
   readonly active: number;
+  /** The client point the list was asked to open at, if any (a drop). */
+  readonly at?: { readonly x: number; readonly y: number };
   /** Answers with an item's index, or `null` to close the list. */
   choose(index: number | null): void;
 };
@@ -231,12 +233,13 @@ export function testEngine(
     zoomTo: (zoom) => {
       session.setZoom(zoom);
     },
-    pick: (title, items, active) =>
+    pick: (title, items, active, at) =>
       new Promise((resolve) => {
         picker = {
           title,
           items,
           active,
+          ...(at === undefined ? {} : { at }),
           choose: (index) => {
             picker = null;
             resolve(index);

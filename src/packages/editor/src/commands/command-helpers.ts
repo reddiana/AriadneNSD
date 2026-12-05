@@ -46,12 +46,14 @@ export type CommandDeps = {
   readonly zoomTo: (zoom: number) => void;
   /**
    * Asks the user to choose one item of a list, such as the Method to call. Resolves the index,
-   * or `null` when the list was closed. `active` is the item that starts active.
+   * or `null` when the list was closed. `active` is the item that starts active. `at` is the
+   * client point the list opens at (a drop); without it, by the selection.
    */
   readonly pick: (
     title: EditorMessage,
     items: ReadonlyArray<PickerItem>,
     active: number,
+    at?: { readonly x: number; readonly y: number },
   ) => Promise<number | null>;
   /**
    * Addition: the shell that opens a pasted document (R-WEB-11, UX JP1). Absent: pasted text is
