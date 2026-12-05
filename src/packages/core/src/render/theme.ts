@@ -30,7 +30,7 @@ const palette = {
   'fill.sky': '#dce6f6',
   'fill.ice': '#e6ecfb',
   'fill.lilac-strong': '#ddd4ef',
-  'fill.lavender': '#ebe4f5',
+  'fill.rose': '#f6e3e6',
   // Dark: the dark default theme (visual design 3.5).
   'ink.50': '#e6e9ef',
   'ink.200': '#b4bccb',
@@ -52,7 +52,7 @@ const palette = {
   'night.sky': '#22304a',
   'night.ice': '#1f2a45',
   'night.lilac-strong': '#3a3158',
-  'night.lavender': '#2e2542',
+  'night.rose': '#3a262b',
   // High contrast (visual design 3.6) and black and white print (9.3).
   black: '#000000',
   white: '#ffffff',
@@ -71,7 +71,7 @@ const palette = {
   'deep.lilac': '#1c0d33',
   'deep.sky': '#00183d',
   'deep.lilac-strong': '#2a1747',
-  'deep.lavender': '#1a0b2e',
+  'deep.rose': '#2e0a14',
 } as const;
 
 /** A primitive color token (visual design 3.2), such as `ink.900`. */
@@ -130,7 +130,7 @@ const light: Mapping = {
   'block.loop': 'fill.sky',
   'block.event': 'fill.mint',
   'block.call': 'fill.lilac',
-  'block.try': 'fill.lavender',
+  'block.try': 'fill.rose',
   'block.folded': 'fill.snow',
   'line.structure': 'slate.500',
   'text.primary': 'ink.900',
@@ -155,7 +155,7 @@ const dark: Mapping = {
   'block.loop': 'night.sky',
   'block.event': 'night.mint',
   'block.call': 'night.lilac',
-  'block.try': 'night.lavender',
+  'block.try': 'night.rose',
   'block.folded': 'night.snow',
   'line.structure': 'slate.300',
   'text.primary': 'ink.50',
@@ -180,7 +180,7 @@ const highContrast: Mapping = {
   'block.loop': 'deep.sky',
   'block.event': 'deep.mint',
   'block.call': 'deep.lilac',
-  'block.try': 'deep.lavender',
+  'block.try': 'deep.rose',
   'block.folded': 'deep.snow',
   'line.structure': 'white',
   'text.primary': 'white',
