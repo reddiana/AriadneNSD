@@ -339,7 +339,7 @@ The requirements, design docs, decision records and session logs are all public 
 | 곳 | 계정 · 가입 | 홍보 글 | 말 · 알맞은 형식 | 메모 |
 | --- | --- | --- | --- | --- |
 | Mastodon [bildung.social](https://bildung.social/about) + `#FediLZ` | 가입은 관리자 승인제이고 가입 사유를 꼭 적어야 함(사용자 약 3,400명, 독일어. 2026-11-29 서버 API로 확인). 사유는 [[#초안 6: 독일어권 교사]]의 Mastodon 절. 승인까지 걸리는 시간은 확인 못 함. 다른 서버(mastodon.social 등)의 계정으로도 `#FediLZ`를 달 수 있음 | 서버 규칙 6개(민감 미디어 표시, 차별 · 폭력 · 괴롭힘 · 불법 · 허위 정보 금지)에 자기 홍보 금지는 없음 | 독일어, 500자. 새 사람은 `#neuhier`로 자기소개하고 프로필을 채운 뒤 다른 교사를 팔로우하며 대화함([안내](https://alwaysbeta.de/2024/12/15/online-vernetzung-fuer-lehrkraefte/)). 그림에는 대체 텍스트 | `#FediLZ`(Fediverse-Lehrerzimmer)는 교사가 도구 팁 · 자료를 나누는 해시태그([bpb](https://www.bpb.de/lernen/digitale-bildung/werkstatt/576352/das-fediverse-als-raum-politischer-bildung/)). 교사 계정 61개의 [스타터팩 "Bildung"](https://fedidevs.com/s/MTIw/)(만든 사람 @ralfa@bildung.social)에 정보 교사 계정이 여럿 있음. Struktogramm 편집기 struktog를 만든 @openpatch도 `#FediLZ #informatik`로 글을 씀 |
-| Bluesky `#twlz` | 가입 자유 | 규칙 없음 | 독일어, 300자 | `#twlz`는 Twitter 시절의 "Twitterlehrerzimmer". 독일 교사용 스타터팩 · 피드는 찾지 못했고, 교사가 얼마나 활발한지 확인 못 함. 앱에서 `twlz` · `Informatik`으로 먼저 찾아봄 |
+| Bluesky `#blueLZ` | 가입 자유. 로그아웃 상태에서는 검색이 막힘 | 규칙 없음 | 독일어, 300자 | 2026-12-06 로그인해 봄: `#twlz`(Twitter 시절의 "Twitterlehrerzimmer")는 물리 실험 계정 하나만 쓰고, 교사들은 `#blueLZ`에 날마다 씀. 수업 도구 소개(ZUM, schnipp, 미디어센터의 웹앱)도 반응을 받음. `#Informatikunterricht`에는 GI · 정보 교사 몇 명, 몇 주에 한 글. "NS 차트가 아직 쓰이나" 묻는 글(2025-11, @stiefkind.bsky.social, [Struktogramm 검색](https://bsky.app/search?q=Struktogramm))이 있음 |
 | 대학 정보교육과의 메일링 리스트: [FAU Erlangen](https://www.ddi.tf.fau.de/schule/mailingliste-fuer-informatiklehrkraefte) · [RWTH Aachen Lehrerforum](https://lists.rwth-aachen.de/mailman3/lists/lehrerforum.lists.rwth-aachen.de) · TUM(바이에른, [ILTB](https://www.edu.sot.tum.de/fileadmin/w00bed/ddi/ILTB24/DDI-TUM_ILTB.pdf)) | 구독은 열려 있음. 누가 글을 쓸 수 있는지는 확인 못 함(FAU 페이지는 봇 차단) | 대개 대학이 연수 · 자료 소식을 보내는 뉴스레터. 바깥 도구의 소개는 운영자에게 먼저 물음 | 독일어 메일, 존칭(Sie). 짧게 | 직접 올리지 않고 운영자에게 "한 줄 소개해 줄 수 있나"를 묻는 메일 → [[#초안 6: 독일어권 교사]] |
 | GI의 학교 정보교육 분과 [FA IBS](https://fa-ibs.gi.de/)와 [주별 모임](https://fa-ibs.gi.de/fachausschuss/landesfachgruppen) | 회원이 아니어도 [연락 양식](https://fa-ibs.gi.de/kontakt) · 각 모임의 대표 메일 | 받는지 확인 못 함. PDF 뉴스레터를 내는 모임이 있음(예: [작센 IBiSax](https://fg-ibisax.gi.de/fileadmin/FG/IBISATH/user_upload/News_25November.pdf)) | 독일어 메일, 존칭 | 바이에른 BIL(fg-bil.de, Abitur에 Struktogramm이 나옴) · 바덴뷔르템베르크 ILL-BW(ill-bw.de) · NRW IBN(fg-ibn.gi.de)부터. 뉴스레터에 한 줄을 부탁 |
 | [INFOS 2027](https://infos.gi.de/2027/)(GI의 "정보와 학교" 학회) | 투고는 ConfTool | 형식 가운데 "Tool-Demonstration"(수업용 도구 시연, 2 ~ 3쪽)이 따로 있음 | 독일어, LNI 템플릿, 익명 심사, CC BY-SA 4.0 | 2027-09-29 ~ 10-01 기센(Justus-Liebig-Universität). 제목 · 초록 등록 2027-03-05, 원고 2027-03-12, 결과 2027-05-21. **저자 한 명이 현장에 가야 함.** 2026-11-29 메인테이너가 뺌. 문의 Matthias Wendlandt(mw@ifig.de) → [공모](https://infos.gi.de/2027/beitragsaufruf.html) |
@@ -357,7 +357,7 @@ The requirements, design docs, decision records and session logs are all public 
 메인테이너가 Claude의 추천대로 고름: Mastodon 먼저, 글은 반말 ihr/du(메일 · 사용법은 존칭 Sie), INFOS 2027은 하지 않음(현장에 갈 수 없음)(2026-11-29).
 
 1. 지금: bildung.social 계정을 신청해 둔다(승인제). 프로필을 채우고 스타터팩 "Bildung"의 정보 교사 몇 명을 팔로우한다. 독일어 문구의 검증(본체가 agy에 맡김)이 끝나기를 기다린다.
-2. Mastodon `#FediLZ`에 피드백 요청 글. 같은 날 Bluesky `#twlz`에 짧은 글. 받은 지적을 고친다 → [[#초안 6: 독일어권 교사]]
+2. Mastodon `#FediLZ`에 피드백 요청 글. 같은 날 Bluesky `#blueLZ`에 짧은 글(2026-12-06: Mastodon 승인을 기다리는 동안 Bluesky를 먼저). 받은 지적을 고친다 → [[#초안 6: 독일어권 교사]]
 3. 고친 뒤 메일: FAU · RWTH · TUM 메일링 리스트의 운영자, GI 주별 모임(BIL · ILL-BW · IBN)에 "한 줄 소개"를 부탁. ZUM-Link에 제안.
 4. 쓰는 교사가 생긴 뒤 대학의 도구 목록 · Landesbildungsserver.
 
@@ -393,7 +393,7 @@ The requirements, design docs, decision records and session logs are all public 
 
 | 곳 | 말 | 메모 |
 | --- | --- | --- |
-| [Codeforces 블로그](https://codeforces.com/blog) | 영어 | 누구나 블로그 글을 씀. 한국 PS 고수도 많음. 광고로 보이면 비추천(downvote)이 쌓이므로 "22개 알고리즘을 NS 차트로 그려 봄"처럼 그림을 앞세움 |
+| ~~[Codeforces 블로그](https://codeforces.com/recent-actions)~~ | 영어 | 뺌(2026-12-06, 메인테이너: "Codeforces는 뺍시다"). 새 계정은 블로그 글을 쓸 수 없고, rated 대회에 한 번 참가하거나 trusted user여야 함(가입 뒤 나온 안내). 글 하나를 위해 대회를 치르기에는 품이 많이 듦. 그 전에 적은 것: 누구나 블로그 글을 씀. 한국 PS 고수도 많음. 광고로 보이면 비추천(downvote)이 쌓이므로 "22개 알고리즘을 NS 차트로 그려 봄"처럼 그림을 앞세움. `codeforces.com/blog`는 이제 404이고, 글은 `/blog/entry/<번호>`, 새 글 목록은 첫 화면과 [Recent actions](https://codeforces.com/recent-actions)에 보임(2026-12-06 확인). 도구를 알리는 짧은 글도 좋은 반응을 받음: [Algillion 소개](https://codeforces.com/blog/entry/158900) +154 · 댓글 30(2026-12-06) |
 | [PS 마이너 갤러리](https://gall.dcinside.com/mgallery/board/lists/?id=ps) | 한국어 | 익명이라 반응이 거침. 그림 몇 장을 보여 주고 의견을 묻는 글로 |
 | Reddit r/algorithms · r/coolgithubprojects · r/compsci · r/leetcode · r/competitiveprogramming | 영어 | 앞의 셋은 순서를 정함, r/computerscience는 뺌 → [[#3. Reddit (r/algorithms · r/coolgithubprojects · r/compsci)]] |
 | velog · 블로그 "NS 차트로 보는 KMP" 같은 글 | 한국어 | 검색으로 찾아오게 → [[#방향]] |
@@ -445,13 +445,22 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 ### Mastodon (bildung.social, `#FediLZ`)
 
-글 두 개를 스레드로 잇는다. 첫 글은 그림 없이 짧게, 둘째 글(첫 글에 답글)에 그림 한 장. 서버의 글자 제한은 500자(링크는 길이와 상관없이 23자로 셈)이고, 첫 글 454자 · 둘째 글 401자(문단 사이 빈 줄 포함, 2026-11-29 다시 셈). 자기소개는 성이 드러나는 직업 이름(Softwareentwickler · -in) 대신 동사로 씀(2026-11-29, 메인테이너가 고름).
+글 두 개를 스레드로 잇는다. 첫 글은 그림 없이 짧게, 둘째 글(첫 글에 답글)에 그림 한 장. 서버의 글자 제한은 500자(링크는 길이와 상관없이 23자로 셈)이고, 첫 글 454자 · 둘째 글 470자(문단 사이 빈 줄 포함, 2026-12-06 `.nsd`를 더해 다시 셈). 자기소개는 성이 드러나는 직업 이름(Softwareentwickler · -in) 대신 동사로 씀(2026-11-29, 메인테이너가 고름).
 
 **가입 사유** (가입 양식의 사유 칸)
 
 | 적을 글 | 한국어 대역 |
 | --- | --- |
 | Ich entwickle Software in Korea und habe einen kostenlosen, quelloffenen Struktogramm-Editor für den Informatikunterricht gebaut. Ich möchte mich mit Informatiklehrkräften austauschen und Rückmeldungen dazu sammeln. | 저는 한국에서 소프트웨어를 만들고, 정보 수업에 쓸 무료 오픈 소스 Struktogramm 편집기를 만들었습니다. 정보 교사들과 이야기를 나누고 의견을 받고 싶습니다. |
+
+**프로필** (2026-12-06 Claude가 씀. 승인 뒤 Profil bearbeiten에서 넣음)
+
+| 칸 | 넣을 글 | 한국어 대역 |
+| --- | --- | --- |
+| Biografie(소개) | Ich entwickle Software in Korea und baue gerade AriadneNSD, einen kostenlosen Open-Source-Struktogramm-Editor für den Browser – ohne Installation, ohne Anmeldung. Rückmeldungen aus dem Informatikunterricht sind sehr willkommen, gern auch zu meinem Deutsch. | 한국에서 소프트웨어를 만들고, 지금은 브라우저에서 쓰는 무료 오픈 소스 Struktogramm 편집기 AriadneNSD를 만들고 있습니다. 설치도 가입도 없습니다. 정보 수업에서 나온 의견을 무척 반깁니다. 제 독일어에 대한 지적도 좋습니다. |
+| Zusatzfelder(추가 칸) 1 | Web · https://ariadnensd.com/ | |
+| Zusatzfelder(추가 칸) 2 | Code · https://github.com/reddiana/AriadneNSD | |
+| Hervorgehobene Hashtags(내세우는 해시태그) | #Informatik · #Struktogramm | |
 
 **첫 글** (454자)
 
@@ -466,21 +475,37 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 | 올릴 글 | 한국어 대역 |
 | --- | --- |
-| Was schon geht: Blöcke per Tastatur oder Maus einfügen und umschließen · Export als PNG, SVG oder PDF (auch für den Schwarzweißdruck) · Freigabelinks mit reinem Ansichtsmodus. | 지금 되는 것: 키보드나 마우스로 블록을 넣고 감싸기, PNG · SVG · PDF로 내보내기(흑백 인쇄용도), 보기 전용 모드의 공유 링크. |
+| Was schon geht: Structorizer-Dateien (.nsd) öffnen und wieder als .nsd exportieren · Blöcke per Tastatur oder Maus einfügen und umschließen · Export als PNG, SVG oder PDF (auch für den Schwarzweißdruck) · Freigabelinks mit reinem Ansichtsmodus. | 지금 되는 것: Structorizer 파일(.nsd)을 열고 다시 .nsd로 내보내기, 키보드나 마우스로 블록을 넣고 감싸기, PNG · SVG · PDF로 내보내기(흑백 인쇄용도), 보기 전용 모드의 공유 링크. |
 | Beispiele vom euklidischen Algorithmus bis Dijkstra: https://ariadnensd.com/gallery/de/ | 유클리드 호제법부터 다익스트라까지의 예제 |
 | Optional erzeugt ein Claude-Skill aus Code ein Struktogramm. | 선택 기능으로, Claude 스킬이 코드를 Struktogramm으로 그려 줍니다. |
 | Anleitung: https://ariadnensd.com/manual/de/ · Quelltext (Apache-2.0): https://github.com/reddiana/AriadneNSD | 사용법 · 소스 코드 |
 
 **그림:** 갤러리의 "Euklidischer Algorithmus"를 PNG로(독일어 그림 글자). **대체 텍스트:** `Struktogramm des euklidischen Algorithmus (ggT), gezeichnet mit AriadneNSD` (AriadneNSD로 그린 유클리드 호제법(최대공약수)의 Struktogramm). 그림을 고르면 그 그림대로 고친다.
 
-### Bluesky (`#twlz`)
+### Bluesky (`#blueLZ`)
 
-(300자 안, 253자(`ariadnensd.com` 줄 포함). Mastodon 첫 글을 줄임)
+계정 `@ariadnensd.com`(2026-12-06 가입, 가입 메일 report@ariadnensd.com, 핸들은 DNS `_atproto` TXT로 도메인에 묶음). 팔로우: GI(@informatik.eurosky.social) · Tilman Michaeli(TUM 정보교육) · ZUM(@zumev.bsky.social) · Roland Schulz(정보 · STEM 교사, @mintteacher.bsky.social) · Benjamin Schlegel(@benjaminschlegel.ch) · BwInf(연방 정보 경시대회, @bwinf.bsky.social). 핸들은 등록부(PLC) · 핸들 조회에서는 바로 바뀌었으나 프로필 화면(AppView)은 예전 `ariadnensd.bsky.social`을 보임. 첫 글은 새 핸들이 보인 뒤에 올림.
+
+**프로필** (소개는 256자 안, 254자. Bluesky에는 추가 칸이 없어 주소를 소개에 넣음)
+
+| 칸 | 넣을 글 | 한국어 대역 |
+| --- | --- | --- |
+| 표시 이름 | AriadneNSD | |
+| 소개 | Kostenloser Open-Source-Struktogramm-Editor im Browser – ohne Installation und Anmeldung. Ich entwickle ihn in Korea. Rückmeldungen aus dem Informatikunterricht sind willkommen, gern auch zu meinem Deutsch.<br>ariadnensd.com · github.com/reddiana/AriadneNSD | 브라우저에서 쓰는 무료 오픈 소스 Struktogramm 편집기입니다. 설치도 가입도 없습니다. 한국에서 제가 만들고 있습니다. 정보 수업에서 나온 의견을 반깁니다. 제 독일어에 대한 지적도 좋습니다. |
+
+**글** (300자 안, 297자(`ariadnensd.com` 줄 포함). Mastodon 첫 글을 줄임. 처음 초안의 `#twlz`는 2026-12-06에 보니 물리 실험 계정 하나만 쓰고 있어 `#blueLZ`로 바꿈. `#Informatikunterricht`는 300자를 넘어 뺌)
 
 | 올릴 글 | 한국어 대역 |
 | --- | --- |
-| Ich habe einen kostenlosen Open-Source-Struktogramm-Editor für den Browser gebaut: ohne Installation, ohne Anmeldung, Diagramme bleiben lokal. Die deutschen Texte hat eine KI übersetzt – was klingt falsch oder ungewohnt? #twlz #Informatik | 브라우저에서 쓰는 무료 오픈 소스 Struktogramm 편집기를 만들었습니다. 설치 · 가입이 없고 다이어그램은 로컬에 남습니다. 독일어 문구는 AI가 옮겼습니다. 틀리거나 어색한 곳이 있나요? |
+| Ich habe einen kostenlosen Open-Source-Struktogramm-Editor für den Browser gebaut: ohne Installation, ohne Anmeldung, Diagramme bleiben lokal, öffnet auch Structorizer-Dateien (.nsd). Die deutschen Texte hat eine KI übersetzt – was klingt falsch oder ungewohnt? #blueLZ #Informatik | 브라우저에서 쓰는 무료 오픈 소스 Struktogramm 편집기를 만들었습니다. 설치 · 가입이 없고, 다이어그램은 로컬에 남고, Structorizer 파일(.nsd)도 엽니다. 독일어 문구는 AI가 옮겼습니다. 틀리거나 어색한 곳이 있나요? |
 | ariadnensd.com | |
+
+**글을 올린 뒤** (2026-12-06)
+
+- 해시태그 검색은 처음에 "인기" 탭으로 열려 반응이 없는 새 글은 보이지 않는다. "최신" 탭에서 우리 글이 맨 위에 보임.
+- 정보 수업 글에 좋아요(2주 안의 글만): BwInf의 2. Advent · 어드벤트 캘린더, GI의 어드벤트 캘린더 추천, LehrerIT의 "HTML · CSS · PHP 가르치는 분?" 질문. 하루 한두 번, 몇 개만. 링크를 단 답글은 달지 않음.
+- 하지 않은 것: @bopterror의 "레시피 표가 NS 차트 같다"는 글(영어)에 그 레시피의 NS 차트로 답하기. 그 표(Cooking for Engineers식)는 차례가 아니라 재료가 합쳐지는 트리라, NS 차트로 펴면 원래 표보다 못하다(메인테이너의 지적).
+- 다음: 첫 글의 답글에 답하기(독일 오전, 한국 시간 오후 4시쯤부터), 3~4일 뒤 둘째 글.
 
 ### 메일: 메일링 리스트 운영자 · GI 주별 모임 · ZUM
 
@@ -492,7 +517,7 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | --- | --- |
 | Sehr geehrte Damen und Herren, | 안녕하십니까. |
 | ich arbeite in Korea in der Softwareentwicklung und habe AriadneNSD entwickelt, einen kostenlosen Open-Source-Struktogramm-Editor (angelehnt an DIN 66261), der vollständig im Browser läuft: https://ariadnensd.com/ | 저는 한국에서 소프트웨어 개발 일을 하고, 브라우저에서만 도는 무료 오픈 소스 Struktogramm 편집기(DIN 66261을 참고) AriadneNSD를 만들었습니다. |
-| – keine Installation und keine Anmeldung<br>– die Diagramme bleiben auf dem eigenen Rechner (kein Upload)<br>– Export als PNG und PDF für Arbeitsblätter, Freigabelinks für Schülerinnen und Schüler<br>– Open Source (Apache-2.0) | – 설치 · 가입 없음<br>– 다이어그램은 자기 컴퓨터에 남음(업로드 없음)<br>– 학습지용 PNG · PDF 내보내기, 학생에게 보낼 공유 링크<br>– 오픈 소스(Apache-2.0) |
+| – keine Installation und keine Anmeldung<br>– die Diagramme bleiben auf dem eigenen Rechner (kein Upload)<br>– Structorizer-Dateien (.nsd) öffnen und wieder als .nsd exportieren<br>– Export als PNG und PDF für Arbeitsblätter, Freigabelinks für Schülerinnen und Schüler<br>– Open Source (Apache-2.0) | – 설치 · 가입 없음<br>– 다이어그램은 자기 컴퓨터에 남음(업로드 없음)<br>– Structorizer 파일(.nsd)을 열고 다시 .nsd로 내보내기<br>– 학습지용 PNG · PDF 내보내기, 학생에게 보낼 공유 링크<br>– 오픈 소스(Apache-2.0) |
 | Wäre ein kurzer Hinweis in Ihrer Liste möglich, verbunden mit der Bitte um Rückmeldung? Die deutschen Texte wurden mit einer KI übersetzt; für Hinweise auf Fehler wäre ich besonders dankbar. | 귀 리스트에 의견 요청을 곁들인 짧은 소개를 실어 주실 수 있을까요? 독일어 문구는 AI로 옮겼기 때문에, 틀린 곳을 알려 주시면 특히 감사하겠습니다. |
 | Mit freundlichen Grüßen<br>(이름) | 감사합니다. (이름) |
 
@@ -537,3 +562,5 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | 2026-12-05 | Reddit r/csharp (댓글) | 영어 | [Does anyone use Nassi Schneiderman diagrams](https://www.reddit.com/r/csharp/comments/1gonuel/does_anyone_use_nassi_schneiderman_diagrams/) | Structorizer 대신 쓸 것을 찾는 글. 만든 사람임을 밝히고, Structorizer처럼 차트를 실행하지는 못한다고 적음 | 공개 |
 | 2026-12-05 | Reddit r/javahelp (댓글) | 영어 | [Is my nassi shneiderman diagramm correct?](https://www.reddit.com/r/javahelp/comments/1m8e64r/is_my_nassi_shneiderman_diagramm_correct/) | 학생의 손그림(숫자 맞히기) 두 장에 대한 세 질문에 답함. 반복문 안에서 다시 입력받지 않아 끝나지 않는 점을 짚고, 고친 차트와 손그림을 옮긴 차트의 공유 링크 셋을 붙임(Claude 스킬로 그림) | 공개 |
 | 2026-12-06 | Reddit r/informatik (댓글) | 독일어 | [Problem mit Structorizer](https://www.reddit.com/r/informatik/comments/1gbqvqo/problem_mit_structorizer/) | 맥에서 Structorizer를 설치하지 못하고, 교수가 과제를 `.nsd`로 준다는 대학생의 글(2년 전). 브라우저에서 `.nsd`를 열고 다시 `.nsd`로 내보낼 수 있다고만 적음. **사이트(0.8.2)에 `.nsd` 가져오기가 올라가기 전에 단 댓글** | 공개 |
+| 2026-12-06 | YouTube 댓글 (Dr. Benjamin Schlegel, 취리히 대학 박사후연구원, 구독 750) | 독일어 | [Algorithmen modellieren - Nassi-Shneiderman Diagramm Tutorial](https://www.youtube.com/watch?v=EsgWiNl6MM8)(2025-02, 조회 889, Structorizer로 STV 선거 알고리즘을 그림) | 메인테이너가 Bluesky에서 찾음. 영상의 STV Struktogramm을 그대로 옮긴 공유 링크(Claude 스킬로 그림)와 함께 "Structorizer 파일(.nsd)도 연다", "독일어는 일부 AI가 옮김" | 단 뒤 새로 고치면 사라짐. 로그아웃 상태에서 댓글 0개: 링크 때문에 YouTube가 걸러 낸 것으로 보임(채널 주인의 검토 대기에 있는지는 모름). 링크 없이 다시 달지는 않기로 함(메인테이너: "이대로 둡시다") |
+| 2026-12-06 07:33 | Bluesky `#blueLZ` | 독일어 | [글](https://bsky.app/profile/ariadnensd.com/post/3n3xeeuqzxk2k) | [[#Bluesky (`#blueLZ`)]]의 글(297자)에 사용법의 독일어 마우스 동영상(`src/apps/manual/video/de/heap-sort-mouse.mp4`, 힙 정렬, 72초)과 그 ALT. 프로필에 고정. 2분 전에 올린 첫 글은 언어가 `ko`(앱 화면 언어가 기본값)로 잡히고 ALT가 비어 지우고 다시 올림 | 공개 |
