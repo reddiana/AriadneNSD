@@ -79,14 +79,21 @@ describe('privacy pages', () => {
   });
 
   it('T-2465: the three pages carry the same date', () => {
-    const dates = [
-      /Last updated: (\d+) November (\d{4})/.exec(pages[0].html)?.slice(1),
-      /Stand: (\d+)\. November (\d{4})/.exec(pages[1].html)?.slice(1),
-      /시행일: (\d{4})년 11월 (\d+)일/.exec(pages[2].html)?.slice(1).reverse(),
-    ];
-    expect(dates[0]).toBeDefined();
-    expect(dates[1]).toEqual(dates[0]);
-    expect(dates[2]).toEqual(dates[0]);
+    // [day, month number, year]; English and German name the month, Korean numbers it.
+    const monthNames = {
+      en: 'january february march april may june july august september october november december',
+      de: 'januar februar märz april mai juni juli august september oktober november dezember',
+    };
+    const monthOf = (language: 'en' | 'de', name: string | undefined): string =>
+      String(monthNames[language].split(' ').indexOf(name?.toLowerCase() ?? '') + 1);
+    const english = /Last updated: (\d+) (\p{L}+) (\d{4})/u.exec(pages[0].html);
+    const german = /Stand: (\d+)\. (\p{L}+) (\d{4})/u.exec(pages[1].html);
+    const korean = /시행일: (\d{4})년 (\d+)월 (\d+)일/.exec(pages[2].html);
+    expect(english).not.toBeNull();
+    const date = [english?.[1], monthOf('en', english?.[2]), english?.[3]];
+    expect(date).not.toContain('0');
+    expect([german?.[1], monthOf('de', german?.[2]), german?.[3]]).toEqual(date);
+    expect([korean?.[3], korean?.[2], korean?.[1]]).toEqual(date);
   });
 });
 

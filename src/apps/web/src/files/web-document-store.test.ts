@@ -10,6 +10,10 @@ vi.mock('./file-fallback', () => ({
   documentMediaType: 'image/svg+xml',
 }));
 
+afterEach(() => {
+  vi.mocked(download).mockReset();
+});
+
 /** A file handle in memory. `permission` is what queryPermission answers. */
 function fakeHandle(name: string, permission: PermissionState) {
   const state = { text: '', permission, prompted: 0 };
@@ -91,12 +95,26 @@ describe('web document store', () => {
   });
 
   it('T-0343: 06-web 1: "download as" asks for a name and keeps the document extension', async () => {
-    const store = new WebDocumentStore(host(false, []), 'k', 'a.ns.svg', { kind: 'none' });
+    const asked: string[] = [];
+    const store = new WebDocumentStore(
+      {
+        ...host(false, []),
+        askDownloadName: (name) => {
+          asked.push(name);
+          return Promise.resolve('drawing');
+        },
+      },
+      'k',
+      'a.ns.svg',
+      { kind: 'none' },
+    );
     expect(await store.writeAs('<svg/>', 'a.ns.svg')).toEqual({
       ok: true,
-      name: 'renamed-a.ns.svg',
+      name: 'drawing.ns.svg',
     });
-    expect(store.name).toBe('renamed-a.ns.svg');
+    expect(asked).toEqual(['a.ns.svg']);
+    expect(store.name).toBe('drawing.ns.svg');
+    expect(vi.mocked(download).mock.calls[0]?.[0]).toBe('drawing.ns.svg');
   });
 });
 
