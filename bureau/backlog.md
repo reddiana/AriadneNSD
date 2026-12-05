@@ -26,6 +26,8 @@ updated: 2026-11-29
 
 - [ ] 새 안내서(`llms.txt`, 2026-11-21의 GD1)로 AI 넷(ChatGPT · Gemini · Grok · claude.ai)에게 다시 그려 달라고 해 보기. M56 검사기(`diary/assets/2026-11-09-llm-guide-check.mjs`)는 새 답이 있어야 돈다 → 시안 M57
 - [ ] [[10-screen-layout]]의 MVP 스크린숏을 다시 찍기: 감싸기 아이콘이 바뀜(TB2)
+- [ ] T-0287(느린 휴대폰에서 편집기 3초)이 `.nsd` · Try를 더한 뒤 3025ms로 넘음: main과 견주어 그 때문이면 `.nsd` 읽기 · 쓰기를 지연 로드로 뺀다(core의 서브패스 export) → [[2026-12-05-17-nsd-import-export]]
+- [ ] 브라우저 문서의 "파일에서 가져오기…"도 `.nsd`를 받게 할지(지금은 받지 않음, [[0059-structorizer-nsd-import-export|ADR-0059]]의 감수하는 점)
 
 MVP는 웹의 `P0` 항목입니다([[01-requirements#5. MVP 범위]]). 시작 전에 정할 것은 2026-11-01에 모두 정했습니다(파일에 남는 이름 → [[01-file-format#3.3 노드별 필드]], 서브셋 글꼴 WOFF → [[0039-woff-subset-font|ADR-0039]], 편집기와 셸의 경계 → [[03-editor#6. 셸과의 연결]]). 정한 과정은 [[2026-10-31-03-prototype-64]]에 있습니다.
 
