@@ -35,6 +35,7 @@ const rowKinds: Readonly<Record<string, ReadonlyArray<BlockKind>>> = {
   If: ['if'],
   Case: ['case'],
   '병렬 처리': ['parallel'],
+  Try: ['try'],
   호출: ['call'],
 };
 
@@ -76,6 +77,13 @@ const branchWords: Readonly<Record<string, BranchRule | null>> = {
     minimum: 2,
     hasDefault: false,
   },
+  '분기는 라벨이 있는 catch 하나 이상과 finally(없어도 된다). finally는 항상 맨 아래이고 더하고 삭제할 수 있다':
+    {
+      hasLabels: true,
+      isFixed: false,
+      minimum: 1,
+      hasDefault: true,
+    },
 };
 
 const rows = Object.entries(rowKinds).flatMap(([row, list]) =>
@@ -111,7 +119,9 @@ describe('the table of block kinds and the block kind descriptor', () => {
     },
   );
 
-  it.each(rows.filter(({ kind }) => kind !== 'call'))(
+  // A call block's row and a Try's row are their own: a Try opens its first catch label and
+  // unwrapping keeps only the try body (ADR-0058).
+  it.each(rows.filter(({ kind }) => kind !== 'call' && kind !== 'try'))(
     'T-2206 · QA-12: wrapping, the insert and unwrapping follow from the group and text: $name',
     ({ row, kind }) => {
       const { group, text } = blockDescriptors[kind];
