@@ -648,3 +648,51 @@ test('the range stays inside one parent', async ({ page }) => {
     ],
   );
 });
+
+// ---------------------------------------------------------------------------------------------
+// Esc: one level outward (ES1)
+
+test('Esc selects one level outward, up to the header', async ({ page }) => {
+  resetBlockIds();
+  await open(
+    page,
+    model([
+      {
+        id: 'd1',
+        head: { kind: 'method', text: '냉각 제어' },
+        body: [
+          proc('센서 읽기'),
+          loop('while', '켜져 있는 동안', [
+            ifBlock('온도 > 30', [proc('팬 켜기')], [proc('팬 끄기')]),
+          ]),
+          proc('기록'),
+        ],
+      },
+    ]),
+  );
+  await select(page, '팬 켜기');
+  const panels: { shot: Shot; caption: string }[] = [];
+  const captions = [
+    '블록 하나를 선택',
+    'Esc: 그것을 담은 If',
+    'Esc: 그것을 담은 While',
+    'Esc: 맨 바깥 블록이므로 본문 전부',
+    'Esc: 본문 전부의 바깥, 헤더',
+  ];
+  for (const [index, caption] of captions.entries()) {
+    if (index > 0) await page.keyboard.press('Escape');
+    await settle(page);
+    panels.push({ shot: await drawingPng(page), caption });
+  }
+  await stepStrip(
+    page,
+    'interaction-move-esc-parent.png',
+    panels.map(({ shot, caption }) => ({ ...shot, caption })),
+    [
+      { keys: ['Esc'], label: '한 단계 바깥' },
+      { keys: ['Esc'], label: '한 단계 바깥' },
+      { keys: ['Esc'], label: '한 단계 바깥' },
+      { keys: ['Esc'], label: '한 단계 바깥' },
+    ],
+  );
+});
