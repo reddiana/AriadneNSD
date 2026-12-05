@@ -26,7 +26,7 @@ const insertAfter = (engine: TestEngine, kind: 'process' | 'endless') =>
   });
 
 describe('what commit selects (C3)', () => {
-  it('T-2408 · QA-22: with nothing said it selects what the command touched; `created` opens its field, and a kind without a text is only selected', () => {
+  it('T-2408 · QA-22: with nothing said it selects what the command touched; `created` opens its field, and a kind without a text selects the empty block of its body', () => {
     const engine = testEngine(contentOf([proc('b1')]));
     select(engine, 'b1');
     const plain = insertAfter(engine, 'process');
@@ -47,7 +47,15 @@ describe('what commit selects (C3)', () => {
     const endless = insertAfter(engine, 'endless');
     const [loop] = endless.ok ? endless.touched : [];
     engine.session.commit(endless, created);
-    expect(engine.session.state.selection).toMatchObject({ anchor: loop });
+    const inner = engine.session
+      .index()
+      .blocks.get(
+        engine.session.state.selection?.kind === 'blocks'
+          ? engine.session.state.selection.anchor
+          : '',
+      );
+    expect(inner?.block).toMatchObject({ kind: 'process', text: '' });
+    expect(inner?.owner).toBe(loop);
     expect(engine.session.state.editing).toBeNull();
   });
 

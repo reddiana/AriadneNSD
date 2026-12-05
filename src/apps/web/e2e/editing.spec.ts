@@ -190,7 +190,7 @@ test('T-1456 · R-EDIT-27 · UX CB16: Inline Method and Delete from the context 
   await expect(drawnText(page, 'work')).not.toHaveCount(0);
 });
 
-test('T-2875 · R-BLK-16: a y inserts a Try and opens its first catch label; "finally 더하기" from the palette; the saved file holds both', async ({
+test('T-2875 · R-BLK-16: a y inserts a Try and selects the empty block of its try body; Enter on the Try opens its first catch label; "finally 더하기" from the palette; the saved file holds both', async ({
   page,
 }) => {
   await useFakeFiles(page);
@@ -200,6 +200,12 @@ test('T-2875 · R-BLK-16: a y inserts a Try and opens its first catch label; "fi
   await typeText(page, 'step');
   await page.keyboard.press('a');
   await page.keyboard.press('y');
+  // The new Try opens no editor: the empty block of its try body is selected (UX NB1).
+  await expect(selection(page)).toHaveText('Empty block');
+  await expect(page.locator('.ans-inline-editor')).toBeHidden();
+  await page.keyboard.press('ArrowLeft');
+  await expect(selection(page)).toHaveText('Try block');
+  await page.keyboard.press('Enter');
   await typeText(page, 'IOException e');
   await expect(selection(page)).toHaveText('Try block');
   // The band is one line of text: the bold word `catch`, then the label.

@@ -1,7 +1,8 @@
 // The "새로 만든 직후" column of the table of text fields (interaction rules), compared with the
 // table of values in the code (`fieldRules`, ADR-0056): where the caret starts in the field that
 // opens on what was just made. The words of a cell give the caret: "모두 선택한 채" is `selectAll`,
-// a plain "인라인 에디터를 연다" is `end`; "선택만 한다", "해당 없음" and a blank cell open nothing.
+// a plain "인라인 에디터를 연다" is `end`; a cell that does not name the inline editor ("선택만 한다",
+// "본문의 빈 블록을 선택한다", "해당 없음", blank) opens nothing.
 import { describe, expect, it } from 'vitest';
 
 import type { TestEngine } from '../engine-test-support';
@@ -51,7 +52,7 @@ const fieldOf: Readonly<Record<string, FieldName | null>> = {
 
 /** The caret a cell's words say, or `null` when the cell opens nothing. */
 function caretOf(cell: string): Caret | null {
-  if (cell === '' || cell.includes('선택만') || cell.startsWith('해당 없음')) {
+  if (!cell.includes('인라인 에디터')) {
     return null;
   }
   return cell.includes('모두 선택') ? 'selectAll' : 'end';

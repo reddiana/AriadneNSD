@@ -13,6 +13,8 @@ import {
   hasText,
   hasUnlabeledBranches,
   isBranching,
+  isEmptyBlock,
+  ownBody,
 } from '@ariadne-nsd/core';
 
 import type { EditorMessage, MessageKey } from '../i18n/messages';
@@ -20,7 +22,7 @@ import type { DocIndex } from '../model/doc-index';
 import { branchesOf } from '../model/doc-index';
 import type { CallPart, Caret, EditField, Editing } from '../state/editor-state';
 import type { Selection } from '../state/selection';
-import { foldPath, selectedBlocks } from '../state/selection';
+import { foldPath, selectBlock, selectedBlocks } from '../state/selection';
 import type { Opening } from './after';
 import { callParts } from './call-names';
 
@@ -137,6 +139,27 @@ export function fieldOfSelection(index: DocIndex, selection: Selection | null): 
 }
 
 /**
+ * What is selected after a block was just made, when that is not the block itself (the rules'
+ * table, "새로 만든 직후"): a block without a text whose body is one empty block (a new Try, a new
+ * endless loop) selects that empty block, so what is typed next goes into the body. `null` when
+ * the block itself stays selected. A wrapped block's body is not empty: it keeps the block.
+ */
+export function createdBodyCell(index: DocIndex, selection: Selection | null): Selection | null {
+  if (selection?.kind !== 'blocks') {
+    return null;
+  }
+  const block = index.blocks.get(selection.anchor)?.block;
+  if (block === undefined || hasText(block)) {
+    return null;
+  }
+  const blocks = ownBody(block)?.blocks ?? [];
+  const [only] = blocks;
+  return only !== undefined && blocks.length === 1 && isEmptyBlock(only)
+    ? selectBlock(index, only.id)
+    : null;
+}
+
+/**
  * The field that opens on what was just made and is now selected, with its caret (the rules'
  * table, "새로 만든 직후"). `null` when it has no field to write: it is only selected (an endless
  * loop, a branch without a label of its own).
@@ -164,10 +187,9 @@ function madeField(index: DocIndex, selection: Selection | null): EditField | nu
       if (hasText(block)) {
         return { kind: 'block', block: block.id };
       }
-      // Without a text, the first branch label where the branches have labels (a Try); a kind
-      // with neither is only selected (an endless loop).
-      const label = firstLabelOf(block);
-      return label === null ? null : { kind: 'branchLabel', branch: label };
+      // Without a text it is only selected: a new one has its empty body block selected before
+      // this (`createdBodyCell`), a wrapped one (a Try, an endless loop) stays selected (UX NB1).
+      return null;
     }
     case 'branchLabel': {
       const place = index.branches.get(selection.branch);

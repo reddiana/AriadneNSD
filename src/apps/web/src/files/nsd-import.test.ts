@@ -1,6 +1,6 @@
 // The note after importing a Structorizer file (R-EXP-05): the words in every language.
 
-import type { NsdLosses } from '@ariadne-nsd/core';
+import type { NsdLosses } from '@ariadne-nsd/core/nsd';
 import { describe, expect, it } from 'vitest';
 
 import type { ShellLocale } from '../shell/messages';

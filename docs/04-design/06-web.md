@@ -129,10 +129,11 @@ updated: 2026-11-27
 
 ### 1.7 Structorizer 파일
 
-Structorizer의 `.nsd` 파일을 새 문서로 가져오고, 다이어그램 하나를 `.nsd`로 내보냅니다([[01-requirements#^r-exp|R-EXP-05]]). 읽기 · 쓰기는 `core`의 `readNsd` · `writeNsd`이고(블록의 대응 → [[01-file-format#8. Structorizer `.nsd`]]), 셸은 여는 흐름과 내보내기 명령만 더합니다 → [[0059-structorizer-nsd-import-export|ADR-0059]]
+Structorizer의 `.nsd` 파일을 새 문서로 가져오고, 다이어그램 하나를 `.nsd`로 내보냅니다([[01-requirements#^r-exp|R-EXP-05]]). 읽기 · 쓰기는 `core`의 따로 된 진입점 `@ariadne-nsd/core/nsd`의 `readNsd` · `writeNsd`이고(셸이 열 때 · 내보낼 때 받음 → 5, 블록의 대응 → [[01-file-format#8. Structorizer `.nsd`]]), 셸은 여는 흐름과 내보내기 명령만 더합니다 → [[0059-structorizer-nsd-import-export|ADR-0059]]
 
 **가져오기.** 열기 창 · 끌어 놓기 · 최근 파일 어디로 와도 `opening.ts`의 `openText`가 이름으로(`isStructorizerName`, 대소문자 무시) `.nsd`를 가려 `importNsd`로 보냅니다.
 
+1. `readNsd`를 받습니다. 받지 못하면(오프라인) 로그에 남기고 파일을 읽지 못했을 때와 같은 문장("“{이름}”을(를) 읽지 못했습니다.")을 `warn`으로 알리며 문서를 바꾸지 않습니다.
 1. `readNsd(텍스트, { locale: 화면 언어, headStyle: 마지막에 고른 헤더 모양 })`. 실패하면(`notNsd` · `damaged`) 로그에 이유를 남기고 "“{이름}”은(는) Structorizer 파일로 읽을 수 없습니다."를 `warn`으로 알리며 문서를 바꾸지 않습니다.
 2. 지금 문서를 떠나도 되는지 묻습니다(2장의 US1, 다른 파일을 열 때와 같음).
 3. 새 문서 키와 원래 파일이 없는(`{ kind: 'none' }`) `DocumentStore`로 엽니다. 이름은 `.nsd`를 뗀 이름에 `.ns.svg`(`과제.nsd` → `과제.ns.svg`)이고, 문서는 읽은 내용을 담은 새 `Doc`입니다. 그래서 한 번도 저장하지 않은 새 문서와 같습니다: 첫 저장은 열기 · 저장 창을 띄우고, `.nsd` 파일에는 쓰지 않으며, 실행 취소의 단계도 없습니다.
@@ -304,14 +305,16 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 
 | 언제 | 무엇 |
 | --- | --- |
-| 페이지를 열 때 | JS 넷(React와 `core` · `editor` · 셸, 지연 로드하는 PDF 작성기와 함께 쓰는 모듈 두 청크, 그리고 `fflate`. `fflate`는 `fonts`의 WOFF와 브라우저 문서의 zip이 함께 쓰는 청크) |
+| 페이지를 열 때 | JS(React와 `core` · `editor` · 셸, 그리고 나중에 받는 코드와 함께 쓰는 모듈의 작은 청크들). 첫 화면이 쓰지 않는 코드는 들지 않는다: 알고리즘 갤러리는 웹 앱에 들지 않고, 아래의 것은 쓸 때 받는다 → [[0061-first-download-only-what-first-screen-needs\|ADR-0061]] |
 | 〃 | 화면 글꼴의 슬라이스 0(라틴 · 문장 부호 · 기호, woff2) |
 | 첫 화면 전(화면 언어가 영어가 아니면, DB를 열며 함께) | 그 언어의 화면 문자열: `editor`의 엔진 · UI 카탈로그와 셸 카탈로그의 그 언어 표 셋. 언어를 바꾸면 그때 그 언어의 것 → [[0053-lazy-screen-language-catalogs\|ADR-0053]] |
 | 예제 모달을 열 때(첫 방문이면 바로) | 미리 렌더링해 둔 예제의 썸네일(화면 언어의 것, WebP 그림). 페이지가 렌더링하지 않고 브라우저가 이미지로 받아 렌더링한다 |
 | 화면에 그 문자가 나올 때 | 화면 글꼴의 다른 슬라이스(라틴 확장 · 그리스 · 키릴, 가나 · 자모, 한글) → [[0040-screen-font-slices\|ADR-0040]] |
-| 처음 저장 · 내보내기를 할 때(자동 저장이면 첫 편집 뒤) | 서브세팅 wasm(`hb-subset`) |
+| 처음 저장 · 내보내기를 할 때(자동 저장이면 첫 편집 뒤) | 서브세팅 wasm(`hb-subset`)과 서브세터 · WOFF 코드(`fflate` 포함) |
 | 〃 | 서브셋을 떠낼 번들 글꼴(TTF) |
 | 처음 PDF로 내보낼 때 | PDF 작성기와 글리프 읽기(번들 글꼴은 위의 것) |
+| `.nsd`를 처음 열거나 내보낼 때 | Structorizer `.nsd` 읽기 · 쓰기(`@ariadne-nsd/core/nsd`) |
+| 브라우저 문서를 처음 zip으로 내보내거나 zip에서 가져올 때 | zip(`fflate`) |
 | 텍스트를 외곽선으로 저장하는 문서를 처음 저장할 때 | 글리프 읽기 |
 
 크기는 코드가 바뀔 때마다 달라지므로 이 문서에 기록하지 않습니다. 청크마다의 크기(원래 크기와 gzip)는 웹 빌드(`src/`에서 `pnpm --filter @ariadne-nsd/web build`)가 출력하고, 첫 방문에 내려받는 파일과 그 합은 번들 사이즈 체크(`node apps/web/scripts/check-size.mjs`, CI `check` job의 "번들 사이즈 체크" 단계)가 출력합니다.

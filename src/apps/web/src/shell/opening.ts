@@ -3,7 +3,8 @@
 // (common candidate). File › Open…'s modal, the open dialog and drops below it are the web's.
 
 import type { Doc, OpenFailureReason } from '@ariadne-nsd/core';
-import { createDoc, openSvgFile, readNsd } from '@ariadne-nsd/core';
+import { createDoc, openSvgFile } from '@ariadne-nsd/core';
+import type * as NsdModule from '@ariadne-nsd/core/nsd';
 
 import type { DocStatus, PlaceSide } from '../editor-contract';
 import { chooseFileWithInput } from '../files/file-fallback';
@@ -88,7 +89,17 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
    */
   async function importNsd(fileText: string, name: string): Promise<boolean> {
     const settings = { locale: state.locale, headStyle: options.headStyle?.() ?? 'title' } as const;
-    const read = readNsd(fileText, settings);
+    // Loaded when a Structorizer file is opened, so the reader stays out of the first download.
+    // Offline before it was ever loaded, the file cannot be read: said like a failed read.
+    let nsd: typeof NsdModule;
+    try {
+      nsd = await import('@ariadne-nsd/core/nsd');
+    } catch (error) {
+      options.log(`Loading the .nsd reader for ${name} failed: ${String(error)}`);
+      notices.show(text('notice.readFailed', { name }), 'warn');
+      return false;
+    }
+    const read = nsd.readNsd(fileText, settings);
     if (!read.ok) {
       options.log(`Cannot import ${name}: ${read.reason}`);
       notices.show(text('open.nsdUnreadable', { name }), 'warn');

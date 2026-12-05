@@ -58,7 +58,7 @@ import type { After, Opening } from './after';
 import { parentSelection } from '../navigation/shown-selection';
 import { touchedSelection } from './after';
 import { callName, callParts } from './call-names';
-import { blockField, createdField, fieldText } from './fields';
+import { blockField, createdBodyCell, createdField, fieldText } from './fields';
 import type { Timers } from './key-reader';
 import { KeyReader, keyHintTitle } from './key-reader';
 import { TextEditing } from './text-editing';
@@ -529,7 +529,7 @@ export class EditorSession {
     const index = indexDoc(ok.content);
     const touched = touchedSelection(index, ok.touched);
     const current = this.current.selection;
-    const picked: Pick<Resolved, 'selection' | 'orElse'> =
+    const given: Pick<Resolved, 'selection' | 'orElse'> =
       after.selection === undefined
         ? { selection: touched === undefined ? current : touched }
         : after.selection === 'keep'
@@ -537,8 +537,15 @@ export class EditorSession {
             ? { selection: current }
             : { selection: current, orElse: touched }
           : { selection: after.selection };
+    // A new block without a text whose body is empty: its empty block is selected, nothing opens.
+    const bodyCell = after.edit === 'created' ? createdBodyCell(index, given.selection) : null;
+    const picked = bodyCell === null ? given : { selection: bodyCell };
     const edit =
-      after.edit === 'created' ? (createdField(index, picked.selection) ?? undefined) : after.edit;
+      after.edit === 'created'
+        ? bodyCell === null
+          ? (createdField(index, picked.selection) ?? undefined)
+          : undefined
+        : after.edit;
     return {
       ...picked,
       ...(after.view === undefined ? {} : { view: after.view }),

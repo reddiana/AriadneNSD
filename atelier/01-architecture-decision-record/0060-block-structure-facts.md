@@ -11,6 +11,7 @@ superseded-by:
 # ADR-0060: 블록 종류의 구조는 독립된 사실(본문 · 분기 · 배치)로 기술한다
 
 > [!NOTE] 이후 변경
+> - 2026-12-06: 새로 삽입한 직후의 규칙을 텍스트 → 본문(본문이 빈 블록 하나이면 그것을 선택) → 선택만으로 바꾸었다. 첫 분기 라벨의 줄은 뺐다. 새 Try와 새 무한 반복은 본문의 빈 블록을 선택하고(`editor`의 `createdBodyCell`), 감싼 것은 새 블록을 선택만 한다 → [[ux-decisions#NB1. 텍스트가 없는 블록을 넣은 직후|NB1]]
 > - 2026-12-05: 구현했다. 구현하면서 정한 이름과 본문과 다른 점은 다음과 같다.
 >   - 조회 함수와 접근자: 직접 보유한 본문 `ownBody`, 분기의 배치 `hasBranchColumns` · `hasBranchStack`, 마지막 분기 `canHaveLastBranch` · `withLastBranch`. 분류는 `groupOfKind`가 파생한다.
 >   - 배경의 "읽는 곳 세 군데"는 둘이다. `model/doc-index`는 컨테이너 트리가 아니라 `childSeqs`를 읽으므로 해당하지 않고, 필터링한 곳은 `model/shown-index`와 `model/tree-targets`였다.

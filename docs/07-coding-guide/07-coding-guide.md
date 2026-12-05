@@ -124,7 +124,8 @@ Prettier가 손대지 않는 것(`.prettierignore`): Markdown(`*.md`, 저장소�
 
 ### 3.2 내보내기와 가져오기
 
-- 패키지마다 `src/index.ts` 하나가 공개 API입니다. 거기서 내보내지 않은 것은 패키지 밖에서 쓰지 않습니다.
+- 패키지마다 `src/index.ts` 하나가 공개 API입니다. 거기서 내보내지 않은 것은 패키지 밖에서 쓰지 않습니다. 예외는 쓸 때 받으려고 따로 둔 진입점(`@ariadne-nsd/core/pdf` · `@ariadne-nsd/core/nsd`, `@ariadne-nsd/fonts/browser` · `node`)입니다. 이런 것을 주 진입점에서 함께 내보내면 웹 빌드가 첫 다운로드에 넣습니다 → [[0061-first-download-only-what-first-screen-needs|ADR-0061]]
+- `core` · `editor`는 `package.json`에 `"sideEffects": false`를 둡니다(쓰지 않는 내보내기의 모듈을 웹 빌드가 빼도록). 그래서 이 두 패키지에서는 부수 효과만을 위해 가져오지(`import './x'`) 않고, 모듈 맨 위의 코드가 등록 같은 일을 하게 하지 않습니다.
 - 이름 있는 내보내기(`export function …`)만 씁니다. `export default`는 쓰지 않습니다.
 - 패키지 안에서는 상대 경로, 패키지 밖은 패키지 이름으로 가져옵니다(`import { wrap } from '@ariadne-nsd/core'`).
 

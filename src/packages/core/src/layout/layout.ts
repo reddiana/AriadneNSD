@@ -1254,6 +1254,8 @@ function placeTry(
   ];
   const extra = box.height - measure.height;
   const bands: TryBand[] = [];
+  // Pushed before the bodies so the filled box is painted under them; `bands` fills in below.
+  context.nodes.push({ kind: 'try', id, box, strip, bands });
   let y = box.y;
   bodies.forEach((body, index) => {
     const bandHeight = measure.bandHeights[index] ?? 0;
@@ -1292,7 +1294,6 @@ function placeTry(
     }
     y += bodyHeight;
   });
-  context.nodes.push({ kind: 'try', id, box, strip, bands });
   bands.forEach((item, index) => {
     if (item.branchId === null) {
       context.regions.push({ kind: 'head', blockId: id, box: item.box });

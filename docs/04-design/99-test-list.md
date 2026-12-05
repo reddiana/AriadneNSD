@@ -22,10 +22,10 @@ status: 생성됨
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 50 | 93 | - | 166 |
 | [[#5. 파일\|파일]] | 19 | 174 | 306 | - | 499 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
-| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 183 | - | 185 |
+| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 184 | - | 186 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 89 | 298 | 1463 | 5 | 1855 |
+| 합계 | 89 | 298 | 1464 | 5 | 1856 |
 
 ## 읽는 법
 
@@ -91,7 +91,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 | T-1384 | 선택한 것이 없으면 감싸기 ▾가 흐리고, 누르면 목록을 열지 않고 상태 표시줄에 이유를 알린다 | [[ux-decisions\|UX TB3]] |
 | T-1443 | 이름 호출에서 gd는 그 Method를 만들고 그리로 간다. 컨텍스트 메뉴에도 있고, 실행 취소 한 번으로 되돌린다 | [[01-requirements#^r-edit\|R-EDIT-26]], [[ux-decisions\|UX CB15]] |
 | T-1456 | 컨텍스트 메뉴의 "Method 풀어 넣고 지우기"는 블록들을 호출 자리에 넣고 Method를 지운다. 실행 취소 한 번으로 되돌린다 | [[01-requirements#^r-edit\|R-EDIT-27]], [[ux-decisions\|UX CB16]] |
-| T-2875 | a y inserts a Try and opens its first catch label; "finally 더하기" from the palette; the saved file holds both | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2875 | a y inserts a Try and selects the empty block of its try body; Enter on the Try opens its first catch label; "finally 더하기" from the palette; the saved file holds both | [[01-requirements#^r-blk\|R-BLK-16]] |
 
 ^t-apps-web-e2e-editing-spec-ts
 
@@ -631,7 +631,7 @@ id. Vitest · 테스트 5개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-1547 | `a` `e` · `A` `e`는 무한 반복을 삽입하고, 편집하지 않은 채 선택한다(UX EL1) | [[01-requirements#^r-blk\|R-BLK-15]] |
+| T-1547 | a e and A e insert an endless loop and select the empty block of its body, nothing edited (UX EL1) | [[01-requirements#^r-blk\|R-BLK-15]] |
 | T-1548 | `a` `x`는 텍스트가 빈 탈출 블록을 삽입하고 그 텍스트를 연다(UX XB1, M84 D3) | [[01-requirements#^r-blk\|R-BLK-12]] |
 | T-1549 | `a` `t`는 빈 분기 둘을 가진 병렬 처리 블록을 삽입하고 그 텍스트를 연다(UX PB1, M84 D4) | [[01-requirements#^r-blk\|R-BLK-13]] |
 | T-1550 | `s` `e` · `s` `t`는 선택을 감싸고, 탈출 블록은 아무것도 감싸지 않는다(UX EL1 · PB1 · XB1) | [[01-requirements#^r-edit\|R-EDIT-06]] |
@@ -972,9 +972,9 @@ The Try block in the editor (R-BLK-16, ADR-0058). Vitest · 테스트 29개. 파
 | T-2860 | a catch label opens with Shift+L, and the empty label is kept | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2861 | the finally band has no label to edit: a notice says so | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2862 | the label of a catch is drawn after the word catch and read back as selected | [[01-requirements#^r-blk\|R-BLK-16]] |
-| T-2863 | a y inserts a Try below and opens the first catch label | [[01-requirements#^r-blk\|R-BLK-16]] |
-| T-2864 | A y inserts a Try above | [[01-requirements#^r-blk\|R-BLK-16]] |
-| T-2865 | s y wraps the selection in a Try and opens the first catch label | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2863 | a y inserts a Try below and selects the empty block of its try body | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2864 | A y inserts a Try above and selects the empty block of its try body | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2865 | s y wraps the selection in a Try and selects the new Try, opening nothing | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2866 | the menus and the palette have the Try commands, and the toolbar has no Try icon | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2867 | o and O on a catch insert a catch after or before it and open its label | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2876 | on a catch the branch insert commands say catch below and above | [[01-requirements#^r-blk\|R-BLK-16]] |
@@ -1523,7 +1523,7 @@ The Try block in the editor (R-BLK-16, ADR-0058). Vitest · 테스트 29개. 파
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2408 | 따로 정하지 않으면 명령이 건드린 것을 선택하고, `created`는 그 필드를 열며, 텍스트가 없는 종류는 선택만 한다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
+| T-2408 | with nothing said it selects what the command touched; `created` opens its field, and a kind without a text selects the empty block of its body | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
 | T-2409 | `keep`은 선택을 그대로 두고, 선택이 변경과 함께 사라지면 건드린 것을 선택한다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
 | T-2410 | 필드가 열린 동안 다른 실행 취소 단계가 생기면 텍스트는 별도 단계가 되고, 없으면 필드를 연 단계에 합쳐진다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
 | T-2411 | 호출을 쓴 이름으로 바꾼 뒤 입력한 이름은 그 변경과 한 단계이고, 실행 취소 한 번으로 Method가 돌아온다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]], [[ux-decisions\|UX UN4]] |
@@ -2993,7 +2993,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ## 7. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 18개, 테스트 185개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 18개, 테스트 186개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -3128,7 +3128,7 @@ Drawn branch labels and where a branch label is edited in the layout (ADR-0060, 
 
 ### [단위] `packages/core/src/layout/try-block.test.ts`
 
-Layout and drawing of the Try block (R-BLK-16). Vitest · 테스트 8개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
+Layout and drawing of the Try block (R-BLK-16). Vitest · 테스트 9개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3140,6 +3140,7 @@ Layout and drawing of the Try block (R-BLK-16). Vitest · 테스트 8개. 파일
 | T-2766 | the try fill and the keywords are painted; no line between a band and the strip | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2767 | the keywords stay English in every drawing language | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2768 | a folded catch body is one row and the band stays | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2897 | the try box is painted before its bodies, so the bodies show on top | [[01-requirements#^r-blk\|R-BLK-16]] |
 
 ^t-packages-core-src-layout-try-block-test-ts
 
