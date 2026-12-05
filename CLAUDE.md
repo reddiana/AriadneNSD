@@ -41,7 +41,7 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 제품 이름 `AriadneNSD`(글�
 | 할 때 | 읽을 것 · 쓸 skill |
 | --- | --- |
 | 세션의 첫 메시지(인사뿐이어도, 상황실) | skill `session-start` |
-| 메인테이너가 "매듭" · "마무리"라고 하거나 작별 인사 | skill `wrap-up`(혼자 판단해 중간에 하지 않음) |
+| 메인테이너가 "매듭" · "마무리"라고 하거나 작별 인사 | skill `wrap-up`(혼자 판단해 중간에 하지 않음. 임무를 마친 회의실은 바로 스스로 → [[how-we-work#회의실이 지킬 것]] 9번) |
 | 회의실을 열 때(상황실) | skill `open-room` |
 | 회의실의 md를 Obsidian으로 볼 때(상황실) | skill `vault` |
 | 결정이 아닌 일(정한 대로 하는 구현 묶음 · 기계적인 정리 · merge 전 검토)을 Gemini에 넘길 때 | skill `handoff`(agy는 메인테이너가 띄움) |
