@@ -17,7 +17,7 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 43 | 487 | - | 541 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 43 | 492 | - | 546 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 310 | - | 346 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 50 | 93 | - | 166 |
 | [[#5. 파일\|파일]] | 19 | 174 | 306 | - | 499 |
@@ -25,7 +25,7 @@ status: 생성됨
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 181 | - | 183 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 89 | 298 | 1451 | 5 | 1843 |
+| 합계 | 89 | 298 | 1456 | 5 | 1848 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 40개, 테스트 541개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 40개, 테스트 546개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -950,7 +950,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [단위] `packages/editor/src/try-block.test.ts`
 
-The Try block in the editor (R-BLK-16, ADR-0058). Vitest · 테스트 24개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
+The Try block in the editor (R-BLK-16, ADR-0058). Vitest · 테스트 29개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -974,6 +974,11 @@ The Try block in the editor (R-BLK-16, ADR-0058). Vitest · 테스트 24개. 파
 | T-2867 | o and O on a catch insert a catch after or before it and open its label | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2876 | on a catch the branch insert commands say catch below and above | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2868 | o on the finally inserts a catch after the last catch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2877 | up and down move a catch among the catches, like left and right | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2878 | the finally does not move up, down or sideways, and says why | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2879 | left and right at the ends of the catches say first and last catch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2880 | up and down on a Case label are still refused, and move blocks in a catch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2881 | o on the finally says the catch went above it; O says nothing | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2869 | deleting the only catch is refused with a notice; with two it works | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2870 | deleting the selected finally removes it, and a catch moves only among the catches | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2871 | "finally 더하기" adds an empty finally and selects its empty block | [[01-requirements#^r-blk\|R-BLK-16]] |
