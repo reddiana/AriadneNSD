@@ -178,12 +178,20 @@ export async function settle(page: Page): Promise<void> {
   await page.waitForTimeout(350);
 }
 
-/** Lets go of the selection (Esc twice). */
+/**
+ * Lets go of the selection. Esc goes one level outward (block, then its body, then nothing), so
+ * it is pressed until the canvas says nothing is selected.
+ */
 export async function deselect(page: Page): Promise<void> {
-  await page.locator('.ans-canvas[tabindex]').focus();
-  await page.keyboard.press('Escape');
-  await page.keyboard.press('Escape');
-  await page.locator('.ans-canvas[tabindex]').evaluate((element) => {
+  const canvas = page.locator('.ans-canvas[tabindex]');
+  await canvas.focus();
+  for (let i = 0; i < 8; i++) {
+    if (!(await canvas.evaluate((element) => element.classList.contains('ans-has-selection')))) {
+      break;
+    }
+    await page.keyboard.press('Escape');
+  }
+  await canvas.evaluate((element) => {
     (element as HTMLElement).blur();
   });
 }

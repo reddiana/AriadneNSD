@@ -70,6 +70,14 @@ describe('the call block icon of the toolbar', () => {
     expect(engine.session.state.undo).toHaveLength(1);
   });
 
+  it('T-2621a: with nothing selected, the open list leaves nothing selected (the drop acts at the pointer)', () => {
+    const engine = testEngine(sample());
+    expect(engine.session.state.selection).toBeNull();
+    runDrop(engine.session, dropAfter('p1'));
+    expect(engine.picker()).not.toBeNull();
+    expect(engine.session.state.selection).toBeNull();
+  });
+
   it('T-2622: Esc on the list puts nothing in and leaves nothing to undo', async () => {
     const engine = testEngine(sample());
     const before = engine.content();
