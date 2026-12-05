@@ -20,8 +20,9 @@ import {
   checkInvariants,
   createIdGenerator,
   defaultFoldName,
-  drawingMessage,
+  drawnBranchLabel,
   forgetRetargeted,
+  hasBranchStack,
   hasUnlabeledBranches,
   headName,
   pathSeparator,
@@ -351,12 +352,16 @@ export class EditorSession {
             number: place.column + 1,
           });
         }
-        if (place?.block.kind === 'try') {
-          return place.isDefault
-            ? 'selection.finally'
-            : message('selection.catch', { label: this.labelText(selection.branch) });
+        const label = this.labelText(selection.branch);
+        if (place !== undefined && hasBranchStack(place.block)) {
+          // A stacked branch is named in the words of its kind (a Try's catch and finally).
+          const kind = place.block.kind;
+          return message(
+            place.isDefault ? `selection.lastBranch.${kind}` : `selection.branchLabel.${kind}`,
+            { label },
+          );
         }
-        return message('selection.branchLabel', { label: this.labelText(selection.branch) });
+        return message('selection.branchLabel', { label });
       }
       case 'missingDefault':
         return 'selection.missingDefault';
@@ -418,26 +423,13 @@ export class EditorSession {
     );
   }
 
-  /** A branch label as drawn: the user's label, or the fixed word. */
+  /** A branch label as drawn: the user's label, or the fixed word of its kind. */
   labelText(branch: string): string {
     const place = this.index().branches.get(branch);
-    if (place === undefined) {
-      return '';
-    }
-    const label = place.branch.label;
-    if (place.block.kind === 'try') {
-      // A catch's label may be empty; the finally branch is the fixed word (R-BLK-16).
-      return place.isDefault ? 'finally' : (label ?? '');
-    }
-    if (label !== undefined && label !== '') {
-      return label;
-    }
-    // The fixed words are in the document's drawing language (ADR-0041).
-    const locale = this.current.doc.content.settings.locale;
-    if (place.isDefault) {
-      return drawingMessage(locale, 'case.default');
-    }
-    return drawingMessage(locale, place.column === 0 ? 'if.yes' : 'if.no');
+    // The fixed words are the drawing's, in the document's drawing language (ADR-0041).
+    return place === undefined
+      ? ''
+      : drawnBranchLabel(place.block, branch, this.current.doc.content.settings.locale);
   }
 
   // Selection and view.

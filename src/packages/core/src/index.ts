@@ -35,17 +35,27 @@ export type {
   BlockGroup,
   BlockKindDescriptor,
   BlockTextRole,
+  BodyBlock,
+  BodyKind,
+  BranchArrangement,
   BranchRule,
   BranchingBlock,
   BranchingKind,
   ChildChange,
   ChildSeq,
+  ColumnBranchingBlock,
+  ColumnBranchingKind,
   ControlBlock,
   ControlKind,
+  LastBranchBlock,
+  LastBranchKind,
+  LastBranchRule,
   ListBranchingBlock,
   ListBranchingKind,
   LoopKind,
   NoTextBlockKind,
+  StackBranchingBlock,
+  StackBranchingKind,
   TextBlock,
   UnlabeledBranchingBlock,
   UnlabeledBranchingKind,
@@ -53,8 +63,13 @@ export type {
 export {
   blockDescriptors,
   branchRuleOf,
+  canHaveLastBranch,
   childSeqs,
   groupOf,
+  groupOfKind,
+  hasBody,
+  hasBranchColumns,
+  hasBranchStack,
   hasText,
   hasUnlabeledBranches,
   isBranching,
@@ -62,6 +77,7 @@ export {
   isControlKind,
   isEmptyBlock,
   newBlockKinds,
+  ownBody,
   withChildSeqs,
   wrapKinds,
 } from './model/block-kinds';
@@ -122,7 +138,8 @@ export {
 export type { CallParts, CallTextContext } from './layout/call-text';
 export { callParts, callText } from './layout/call-text';
 export type { TextPlace } from './layout/text-place';
-export { blockTextPlace } from './layout/text-place';
+export { blockTextPlace, branchLabelBox } from './layout/text-place';
+export { drawnBranchLabel } from './layout/branch-label';
 export type {
   Box,
   BranchLabel,

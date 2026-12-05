@@ -72,8 +72,8 @@ export const english = {
   'command.block.unwrap': 'Unwrap',
   'command.branch.insert': 'Insert Branch Right',
   'command.branch.insertBefore': 'Insert Branch Left',
-  'command.branch.insert.catch': 'Insert catch Below',
-  'command.branch.insertBefore.catch': 'Insert catch Above',
+  'command.branch.insert.try': 'Insert catch Below',
+  'command.branch.insertBefore.try': 'Insert catch Above',
   'command.branch.addFinally': 'Add finally',
   'command.branch.delete': 'Delete Branch',
   'command.branch.convertIfToCase': 'Convert If to Case',
@@ -129,12 +129,12 @@ export const english = {
   'reason.noText.try': 'A Try block has no text.',
   'reason.tooFewBranches.try':
     'Only one catch is left. To remove the Try block, delete or unwrap it.',
-  'reason.noLabel.finally': 'The finally branch has no label.',
+  'reason.defaultLabelFixed.try': 'The finally branch has no label.',
   'reason.notTry': 'Select a Try block first.',
   'reason.hasFinally': 'This Try already has a finally.',
-  'reason.firstCatch': 'This is the first catch.',
-  'reason.lastCatch': 'This is the last catch.',
-  'reason.finallyFixed': 'The finally branch always stays last and cannot be moved.',
+  'reason.atLeftmost.try': 'This is the first catch.',
+  'reason.atRightmost.try': 'This is the last catch.',
+  'reason.defaultBranchFixed.try': 'The finally branch always stays last and cannot be moved.',
   'reason.noText.endless': 'An endless loop has no text.',
   'reason.branchHasNoLabel.parallel':
     'A parallel branch has no label. Select the parallel block to edit its text.',
@@ -146,6 +146,7 @@ export const english = {
   'reason.emptyLabel':
     'A Case branch label cannot be empty. The label from before the edit was restored.',
   'reason.defaultLabelFixed': 'The label of the default branch cannot be changed.',
+  'reason.defaultLabelFixed.case': 'The label of the default branch cannot be changed.',
   'reason.notConvertible': 'Only a Case with one branch and a default can become an If.',
   'reason.emptyClip': 'There is nothing to paste.',
   'reason.intoItself': 'Blocks cannot be dropped inside themselves.',
@@ -215,9 +216,9 @@ export const english = {
   'notice.cut': 'Cut {count} block(s).',
   'notice.checkCondition':
     'The true and false branches were swapped but the condition was not. Fix the condition.',
-  'notice.defaultStaysLast':
+  'notice.defaultStaysLast.case':
     'The default branch always stays rightmost, so the new branch went to its left.',
-  'notice.finallyStaysLast':
+  'notice.defaultStaysLast.try':
     'The finally branch always stays last, so the catch was inserted above it.',
   'notice.convertedIfToCase':
     'Converted the If to a Case and inserted a branch. Undo turns it back.',
@@ -305,8 +306,8 @@ export const english = {
   'selection.call': 'Call block',
   'selection.blocks': '{count} blocks',
   'selection.branchLabel': 'Branch label "{label}"',
-  'selection.catch': 'Catch label "{label}"',
-  'selection.finally': 'Finally branch',
+  'selection.branchLabel.try': 'Catch label "{label}"',
+  'selection.lastBranch.try': 'Finally branch',
   'selection.missingDefault': 'Empty default branch',
   'selection.eventHead': 'Event header "{name}"',
   'selection.methodHead': 'Method header "{name}"',

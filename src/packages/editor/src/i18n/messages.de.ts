@@ -70,8 +70,8 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'command.block.unwrap': 'Umschließung aufheben',
   'command.branch.insert': 'Zweig rechts einfügen',
   'command.branch.insertBefore': 'Zweig links einfügen',
-  'command.branch.insert.catch': 'catch darunter einfügen',
-  'command.branch.insertBefore.catch': 'catch darüber einfügen',
+  'command.branch.insert.try': 'catch darunter einfügen',
+  'command.branch.insertBefore.try': 'catch darüber einfügen',
   'command.branch.addFinally': 'finally hinzufügen',
   'command.branch.delete': 'Zweig löschen',
   'command.branch.convertIfToCase': 'Verzweigung in Fallauswahl umwandeln',
@@ -122,12 +122,13 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'reason.tooFewBranches.parallel':
     'Es sind nur noch zwei Zweige übrig. Um die Parallelverarbeitung zu entfernen, löschen Sie sie oder heben Sie die Umschließung auf.',
   'reason.noText.try': 'Ein Try-Block hat keinen Text.',
-  'reason.noLabel.finally': 'Der Finally-Zweig hat keine Beschriftung.',
+  'reason.defaultLabelFixed.try': 'Der Finally-Zweig hat keine Beschriftung.',
   'reason.notTry': 'Wählen Sie zuerst einen Try-Block.',
   'reason.hasFinally': 'Dieser Try-Block hat bereits ein Finally.',
-  'reason.firstCatch': 'Das ist der erste Catch.',
-  'reason.lastCatch': 'Das ist der letzte Catch.',
-  'reason.finallyFixed': 'Der Finally-Zweig bleibt immer zuletzt und lässt sich nicht verschieben.',
+  'reason.atLeftmost.try': 'Das ist der erste Catch.',
+  'reason.atRightmost.try': 'Das ist der letzte Catch.',
+  'reason.defaultBranchFixed.try':
+    'Der Finally-Zweig bleibt immer zuletzt und lässt sich nicht verschieben.',
   'reason.tooFewBranches.try':
     'Es ist nur noch ein Catch übrig. Um den Try-Block zu entfernen, löschen Sie ihn oder heben Sie die Umschließung auf.',
   'reason.noText.endless': 'Eine Endlosschleife hat keinen Text.',
@@ -141,6 +142,7 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'reason.emptyLabel':
     'Die Beschriftung eines Zweigs der Fallauswahl darf nicht leer sein. Die vorherige Beschriftung wurde wiederhergestellt.',
   'reason.defaultLabelFixed': 'Die Beschriftung des sonst-Zweigs lässt sich nicht ändern.',
+  'reason.defaultLabelFixed.case': 'Die Beschriftung des sonst-Zweigs lässt sich nicht ändern.',
   'reason.notConvertible':
     'Nur eine Fallauswahl mit einem Zweig und einem sonst-Zweig lässt sich in eine Verzweigung umwandeln.',
   'reason.emptyClip': 'Es gibt nichts zum Einfügen.',
@@ -218,9 +220,9 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'notice.cut': 'Blöcke ausgeschnitten: {count}.',
   'notice.checkCondition':
     'Der ja- und der nein-Zweig wurden vertauscht, die Bedingung aber nicht. Passen Sie die Bedingung an.',
-  'notice.defaultStaysLast':
+  'notice.defaultStaysLast.case':
     'Der sonst-Zweig bleibt immer ganz rechts, daher wurde der neue Zweig links davon eingefügt.',
-  'notice.finallyStaysLast':
+  'notice.defaultStaysLast.try':
     'Der Finally-Zweig bleibt immer zuletzt, daher wurde der Catch darüber eingefügt.',
   'notice.convertedIfToCase':
     'Die Verzweigung wurde in eine Fallauswahl umgewandelt und ein Zweig eingefügt. Rückgängig nimmt das zurück.',
@@ -309,8 +311,8 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'selection.call': 'Aufruf',
   'selection.blocks': '{count} Blöcke',
   'selection.branchLabel': 'Zweigbeschriftung „{label}“',
-  'selection.catch': 'Catch-Beschriftung „{label}“',
-  'selection.finally': 'Finally-Zweig',
+  'selection.branchLabel.try': 'Catch-Beschriftung „{label}“',
+  'selection.lastBranch.try': 'Finally-Zweig',
   'selection.missingDefault': 'Leerer sonst-Zweig',
   'selection.eventHead': 'Ereigniskopf „{name}“',
   'selection.methodHead': 'Methodenkopf „{name}“',

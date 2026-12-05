@@ -314,11 +314,8 @@ function foldBlock(
   if (isOpenable(index, block.ref)) {
     return foldCall(index, block);
   }
-  // A loop folds its body; a Try its own body and each of its branches.
-  const bodies =
-    block.seq === null
-      ? block.items
-      : [block, ...block.items.filter((item) => item.kind === 'branch')];
+  // Its own body, when it holds one (a loop, a Try), and each of its branches.
+  const bodies = block.seq === null ? block.branches : [block, ...block.branches];
   const items = bodies.flatMap((body) => foldBody(index, body, false, bands)?.items ?? []);
   return items.length === 0
     ? null

@@ -2,19 +2,22 @@
 // opens with or why it cannot be edited, where the caret starts on something just made, and the
 // one text edit that closing a field runs. The table and the functions here are the only code
 // that tells the kinds of field apart, besides the box the inline editor covers (`dom/overlay`).
-import type { Content, Id, IdGenerator, Result } from '@ariadne-nsd/core';
+import type { Block, Content, Id, IdGenerator, Result } from '@ariadne-nsd/core';
 import {
   addDefaultBranch,
   andThen,
+  canHaveLastBranch,
   editCall,
   editHead,
   editText,
   hasText,
   hasUnlabeledBranches,
+  isBranching,
 } from '@ariadne-nsd/core';
 
 import type { EditorMessage, MessageKey } from '../i18n/messages';
 import type { DocIndex } from '../model/doc-index';
+import { branchesOf } from '../model/doc-index';
 import type { CallPart, Caret, EditField, Editing } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { foldPath, selectedBlocks } from '../state/selection';
@@ -70,20 +73,28 @@ export type FieldHost = {
 /** A field, or why there is none. */
 export type FoundField = { readonly value: EditField } | { readonly reason: EditorMessage };
 
-/** The field of a block: its text, or a call block's field `part` (its first one by default). */
+/**
+ * The first branch label of a block that has no text of its own while its branches have labels,
+ * or `null`: the text edit of such a block is that label (a Try's first catch, R-BLK-16).
+ */
+function firstLabelOf(block: Block): Id | null {
+  if (hasText(block) || !isBranching(block) || hasUnlabeledBranches(block)) {
+    return null;
+  }
+  return branchesOf(block)[0]?.id ?? null;
+}
+
+/**
+ * The field of a block: its text, a call block's field `part` (its first one by default), or the
+ * first branch label of a block without a text whose branches have labels.
+ */
 export function blockField(index: DocIndex, id: Id, part?: CallPart): EditField {
   const block = index.blocks.get(id)?.block;
-  if (block?.kind === 'try') {
-    // A Try has no text of its own: its text edit is the first catch's label (R-BLK-16).
-    const [first] = block.catches;
-    return first === undefined
-      ? { kind: 'block', block: id }
-      : { kind: 'branchLabel', branch: first.id };
+  if (block?.kind === 'call') {
+    return { kind: 'call', block: id, part: part ?? callParts(index, block)[0] ?? 'result' };
   }
-  if (block?.kind !== 'call') {
-    return { kind: 'block', block: id };
-  }
-  return { kind: 'call', block: id, part: part ?? callParts(index, block)[0] ?? 'result' };
+  const label = block === undefined ? null : firstLabelOf(block);
+  return label === null ? { kind: 'block', block: id } : { kind: 'branchLabel', branch: label };
 }
 
 /**
@@ -150,10 +161,13 @@ function madeField(index: DocIndex, selection: Selection | null): EditField | nu
         // A call by a written name is named first (R-BLK-08); another call opens its first field.
         return blockField(index, block.id, block.target.kind === 'named' ? 'name' : undefined);
       }
-      if (block.kind === 'try') {
-        return blockField(index, block.id);
+      if (hasText(block)) {
+        return { kind: 'block', block: block.id };
       }
-      return hasText(block) ? { kind: 'block', block: block.id } : null;
+      // Without a text, the first branch label where the branches have labels (a Try); a kind
+      // with neither is only selected (an endless loop).
+      const label = firstLabelOf(block);
+      return label === null ? null : { kind: 'branchLabel', branch: label };
     }
     case 'branchLabel': {
       const place = index.branches.get(selection.branch);
@@ -199,9 +213,12 @@ export function fieldText(
         return { reason: 'reason.notFound' };
       }
       if (place.isDefault) {
+        // The label of the last branch is fixed: said in the words of the kind.
+        const block = place.block;
         return {
-          reason:
-            place.block.kind === 'try' ? 'reason.noLabel.finally' : 'reason.defaultLabelFixed',
+          reason: canHaveLastBranch(block)
+            ? `reason.defaultLabelFixed.${block.kind}`
+            : 'reason.defaultLabelFixed',
         };
       }
       if (hasUnlabeledBranches(place.block)) {

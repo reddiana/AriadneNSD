@@ -1,7 +1,7 @@
 // The overlay layer (03-editor 1): the selection, the hover, the drop place and the dragged
 // blocks, drawn as one SVG over the document layer. Never saved (ADR-0018). Pure: a string.
 import type { Box, Id, LayoutResult, ThemeKind } from '@ariadne-nsd/core';
-import { blockTextPlace, geometry, primitiveColors } from '@ariadne-nsd/core';
+import { blockTextPlace, branchLabelBox, geometry, primitiveColors } from '@ariadne-nsd/core';
 
 import type { Drop } from '../input/drop';
 import { union } from '../input/drop';
@@ -184,21 +184,9 @@ export function fieldBox(layout: LayoutResult, field: EditField): Box | null {
       // Where the text is follows from the kind's shape: the layout says (`blockTextPlace`).
       return blockTextPlace(node)?.box ?? node.box;
     }
-    case 'branchLabel': {
-      // A catch's label is edited after the word `catch` in its band (R-BLK-16).
-      for (const node of layout.nodes) {
-        const band =
-          node.kind === 'try' ? node.bands.find((b) => b.branchId === field.branch) : undefined;
-        if (band?.keyword === 'catch') {
-          return band.labelBox;
-        }
-      }
-      return (
-        layout.regions.find(
-          (region) => region.kind === 'branchLabel' && region.branchId === field.branch,
-        )?.box ?? null
-      );
-    }
+    case 'branchLabel':
+      // Where a branch's label is follows from the kind's shape: the layout says.
+      return branchLabelBox(layout, field.branch);
     case 'missingDefault':
       return (
         layout.regions.find(

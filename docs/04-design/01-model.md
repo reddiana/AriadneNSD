@@ -3,7 +3,7 @@ title: 모델
 tags:
   - design
 status: 작성 중
-updated: 2026-11-21
+updated: 2026-12-05
 ---
 
 # 모델
@@ -137,7 +137,7 @@ type Try = {
 type Catch = { id: Id; label: string; body: Seq };    // Try의 catch. Case의 분기(Arm)와 같은 모양. 라벨은 예외 변수나 선언(e, IOException e), 비어도 된다
 ```
 
-- **블록 종류의 사실은 `model/block-kinds`의 표(`blockDescriptors`) 하나에 둡니다.** 한 줄이 조작 규칙의 "블록 종류" 표([[02-interaction-rules#블록 종류]])의 한 종류이고, 분류(`group`: 안에 블록이 없음 · 반복 블록 · 분기 블록), 텍스트의 역할(`text`), 분기의 규칙(`branches`), 새 블록을 만드는 법(`create`, 감싸기도 이것)을 가집니다. 타입마다 시퀀스를 다르게 보유하는 것은 같은 모듈의 `childSeqs`(안의 시퀀스를 읽기) · `withChildSeqs`(시퀀스를 교체한 블록) · `withBranchList`(분기 목록을 고친 블록)에만 기술합니다. 문서를 순회하거나 복사하는 코드는 이 접근자를 쓰고 종류를 구분하지 않습니다. 종류의 목록과 유니온 타입(`NewBlockKind` · `WrapKind` · 분기 블록의 종류)은 표에서 파생하고, 표와 모델 타입이 다르면 컴파일되지 않습니다. 한 종류의 고유 기능(호출 블록, If ↔ Case, Case의 default, 빈 블록)만 그 종류와 비교합니다 → [[0055-block-kind-descriptor|ADR-0055]]
+- **블록 종류의 사실은 `model/block-kinds`의 표(`blockDescriptors`) 하나에 둡니다.** 한 줄이 조작 규칙의 "블록 종류" 표([[02-interaction-rules#블록 종류]])의 한 종류이고, 독립된 사실을 값으로 가집니다: 블록이 시퀀스를 직접 보유하는가(`hasBody`), 텍스트의 역할(`text`), 분기의 규칙(`branches`, 없으면 `null`), 새 블록을 만드는 법(`create`, 감싸기도 이것). 분기의 규칙은 분기의 배치(`arrangement`: 나란히 `columns`, 세로로 쌓임 `stack`), 라벨의 유무(`hasLabels`), 라벨을 비울 수 있는가(`canLabelBeEmpty`), 분기가 고정인가(`isFixed`), 최소 개수(`minimum`), 마지막 분기의 규칙(`last`: 없으면 `null`, 있으면 삭제할 수 있는가 `isDeletable`)입니다. 분류(안에 블록이 없음 · 반복 블록 · 분기 블록)는 표의 값이 아니라 `groupOfKind`(블록은 `groupOf`)가 파생합니다: 분기가 있으면 분기 블록, 분기 없이 본문이 있으면 반복 블록, 둘 다 없으면 안에 블록이 없음. 타입마다 시퀀스를 다르게 보유하는 것은 같은 모듈의 `childSeqs`(안의 시퀀스를 읽기) · `withChildSeqs`(시퀀스를 교체한 블록) · `withBranchList`(분기 목록을 고친 블록) · `withLastBranch`(마지막 분기를 교체하거나 없앤 블록)에만 기술합니다. 문서를 순회하거나 복사하는 코드는 이 접근자를 쓰고 종류를 구분하지 않습니다. 본문의 유무 · 분기의 배치 · 마지막 분기는 조회 함수(`ownBody` · `hasBranchColumns` · `hasBranchStack` · `canHaveLastBranch`)로 읽습니다. 편집 명령도 이것을 읽습니다: `deleteBranch`는 `last.isDeletable`, `editText`는 `canLabelBeEmpty`, `unwrap`은 `ownBody`. 종류의 목록과 유니온 타입(`NewBlockKind` · `WrapKind` · 분기 블록의 종류)은 표에서 파생하고, 표와 모델 타입이 다르면 컴파일되지 않습니다. 한 종류의 고유 기능(호출 블록, If ↔ Case, Case의 default, 빈 블록, Try의 finally 추가)만 그 종류와 비교합니다 → [[0055-block-kind-descriptor|ADR-0055]], [[0060-block-structure-facts|ADR-0060]]
 - 조건이나 반복의 텍스트는 모두 `text` 필드 하나에 둡니다. 텍스트 편집 명령이 블록 종류(`kind`)마다 다른 필드로 분기하지 않아도 됩니다.
 - **빈 블록**은 텍스트가 없는 처리 블록입니다(`{ kind: 'process', text: '' }`). 빈 분기, 새 반복의 본문은 빈 블록 하나로 채웁니다.
 - If의 분기 라벨은 편집할 수 있습니다(`label`). 편집하지 않았으면 비어 있고, 편집기가 문서 설정 `locale`의 언어로 "참" · "거짓"을 표시합니다 → [[01-requirements#^r-edit|R-EDIT-12]], [[01-requirements#^r-nfr|R-NFR-04]], [[0041-drawing-locale-in-document|ADR-0041]]. default 분기의 라벨은 편집하지 않으며 항상 "default"입니다(독일어는 "sonst" → [[ux-decisions#DL1. 독일어의 그림 문구|DL1]]).
@@ -147,7 +147,7 @@ type Catch = { id: Id; label: string; body: Seq };    // Try의 catch. Case의 �
 - **무한 반복**(`Endless`)은 본문(`body: Seq`)만 가집니다. `text`가 없어서, 텍스트가 들어갈 자리(접기 영역의 기본 이름, 텍스트로 복사)에는 그림 문구 "(무한 반복)"을 씁니다 → [[ux-decisions#EL1. 무한 반복 블록|EL1]]
 - **탈출**(`Exit`)은 처리 블록처럼 `text` 하나만 가집니다(`break`, `return x` …). 안에 블록이 없어 감쌀 수 없습니다(`WrapKind`에 없음). 어디에 놓였는지 불변식으로 검사하지 않습니다 → [[ux-decisions#XB1. 탈출 블록|XB1]]
 - **병렬 처리**(`Parallel`)는 위 띠의 `text`(비울 수 있음)와 분기들(`branches`)을 가집니다. 분기는 If의 분기와 같은 `Branch`이고 `label`을 두지 않습니다. **모델이 편집 명령보다 넓습니다:** 모델은 분기가 하나 이상이면 되고(불변식 4), 편집 명령은 둘 이상을 지킵니다(새로 넣으면 빈 분기 둘, 둘뿐이면 분기 삭제를 `tooFewBranches.parallel`로 거절) → [[ux-decisions#PB1. 병렬 처리 블록|PB1]], [[0052-endless-exit-parallel-blocks|ADR-0052]]
-- **예외 처리**(`Try`)는 try 본문(`body`), catch들(`catches`), finally(`finally`, 없으면 `null`)를 가집니다. 블록 자체에는 `text`가 없습니다(무한 반복처럼). 분류는 분기 블록이고 기술자의 분기 규칙은 `{ hasLabels: true, isFixed: false, minimum: 1, hasDefault: true }`입니다: catch가 Case의 default가 아닌 분기처럼 더하고 지우고 옮기는 분기이고, finally가 default 자리(`childSeqs`의 `slot: 'otherwise'`)입니다. 다만 Case의 default와 달리 finally는 지울 수 있고, `addFinally`로 다시 답니다. `childSeqs`의 순서는 try 본문(분기가 아님, `slot: 'body'`), catch들, finally입니다. 새 Try와 감싼 Try는 try 본문과 라벨이 빈 catch 하나이고 finally가 없습니다. catch의 라벨은 비어도 되고(`emptyLabel`로 거절하지 않음), finally에는 라벨이 없습니다. 던지기는 블록이 따로 없고 탈출 블록에 `throw x`로 적습니다 → [[01-requirements#^r-blk|R-BLK-16]], [[0058-try-block|ADR-0058]]
+- **예외 처리**(`Try`)는 try 본문(`body`), catch들(`catches`), finally(`finally`, 없으면 `null`)를 가집니다. 블록 자체에는 `text`가 없습니다(무한 반복처럼). 본문(`hasBody: true`)과 분기를 함께 보유하는 종류이고, 분류는 분기 블록입니다. 기술자의 분기 규칙은 `{ arrangement: 'stack', hasLabels: true, canLabelBeEmpty: true, isFixed: false, minimum: 1, last: { isDeletable: true } }`입니다: catch가 Case의 default가 아닌 분기처럼 더하고 지우고 옮기는 분기이고, finally가 마지막 분기(`childSeqs`의 `slot: 'otherwise'`)입니다. 다만 Case의 default와 달리 finally는 지울 수 있고(`last.isDeletable`), `addFinally`로 다시 답니다. `childSeqs`의 순서는 try 본문(분기가 아님, `slot: 'body'`), catch들, finally입니다. 새 Try와 감싼 Try는 try 본문과 라벨이 빈 catch 하나이고 finally가 없습니다. catch의 라벨은 비어도 되고(`canLabelBeEmpty`, `emptyLabel`로 거절하지 않음), finally에는 라벨이 없습니다. 던지기는 블록이 따로 없고 탈출 블록에 `throw x`로 적습니다 → [[01-requirements#^r-blk|R-BLK-16]], [[0058-try-block|ADR-0058]]
 
 ### 1.5 호출 블록
 

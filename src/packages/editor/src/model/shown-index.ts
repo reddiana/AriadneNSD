@@ -63,12 +63,10 @@ export function shownIndexOf(tree: ContainerTree): ShownIndex {
     }
   };
 
-  /** The body of a loop block or branch: its items, or one row when it is folded. */
+  /** The body a block holds itself or a branch's: its items, or one row when it is folded. */
   const body = (owner: ContainerNode): Seq => {
-    // A Try's node holds its body's items and then its branches' nodes: the branches are not
-    // part of the body.
     if (!owner.isFolded) {
-      return { blocks: items(owner.items.filter((item) => item.kind !== 'branch')), folds: [] };
+      return { blocks: items(owner.items), folds: [] };
     }
     const id = rowId(owner.id);
     meanings.set(id, { kind: 'row', owner: owner.ref, path: owner.path });
@@ -121,12 +119,11 @@ export function shownIndexOf(tree: ContainerTree): ShownIndex {
       return { id, kind: 'while', text: '', body: { blocks: items(node.items), folds: [] } };
     }
     let at = 0;
-    const branches = node.items.filter((item) => item.kind === 'branch');
     const shown = withChildSeqs(block, (child) => {
       if (child.branch === null) {
         return { seq: body(node) };
       }
-      const made = block.kind === 'try' ? branches[at] : node.items[at];
+      const made = node.branches[at];
       at += 1;
       if (made === undefined) {
         throw new Error(`shownIndexOf: ${id} has no branch ${String(at - 1)}`);

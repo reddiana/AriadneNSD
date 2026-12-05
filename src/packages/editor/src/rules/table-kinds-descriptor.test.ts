@@ -1,13 +1,15 @@
 // The table of block kinds of the interaction rules ("블록 종류") against core's table of block
-// kinds (ADR-0055): a row of the document is the descriptor's kinds, the columns 분류,
-// 텍스트 and 분기의 규칙 are the descriptor's values word for word, and the other three columns
-// (wrapping, right after an insert, unwrapping) say nothing a kind's group and text do not
-// already say. The behavior cell by cell is in `table-blocks.test.ts`.
+// kinds (ADR-0055, ADR-0060): a row of the document is the descriptor's kinds, the columns 본문,
+// 텍스트, 분기의 규칙 and 분기의 배치 are the descriptor's values word for word, the column 분류
+// is what those values make, and the other three columns (wrapping, right after an insert,
+// unwrapping) say nothing a kind's body, text and branches do not already say. The behavior cell
+// by cell is in `table-blocks.test.ts`.
 import type {
   Block,
   BlockGroup,
   BlockKind,
   BlockTextRole,
+  BranchArrangement,
   BranchRule,
   Seq,
 } from '@ariadne-nsd/core';
@@ -16,6 +18,7 @@ import {
   blockKinds,
   childSeqs,
   createIdGenerator,
+  groupOfKind,
   isEmptyBlock,
   newBlockKinds,
 } from '@ariadne-nsd/core';
@@ -47,6 +50,12 @@ const groupWords: Readonly<Record<string, BlockGroup>> = {
   '분기 블록': 'branching',
 };
 
+/** The words of the column 본문: whether a kind holds a body of its own. */
+const bodyWords: Readonly<Record<string, boolean>> = {
+  있다: true,
+  없다: false,
+};
+
 /** The words of the column 텍스트 and the role they name; a call block's fields are its own. */
 const textWords: Readonly<Record<string, BlockTextRole | null>> = {
   텍스트: 'text',
@@ -56,34 +65,45 @@ const textWords: Readonly<Record<string, BlockTextRole | null>> = {
   '인자 · 결과. 이름을 입력하는 호출 블록은 이름도': null,
 };
 
-/** The words of the column 분기의 규칙 and the rule they state. */
-const branchWords: Readonly<Record<string, BranchRule | null>> = {
+/** The words of the column 분기의 규칙 and the rule they state; how the branches lie is a column of its own. */
+const branchWords: Readonly<Record<string, Omit<BranchRule, 'arrangement'> | null>> = {
   '—': null,
   '분기는 참 · 거짓 둘이다. 분기를 삽입하면 Case로 바꾼다': {
     hasLabels: true,
+    canLabelBeEmpty: true,
     isFixed: true,
     minimum: 2,
-    hasDefault: false,
+    last: null,
   },
   'default가 아닌 분기 하나 이상과 default. default는 항상 맨 오른쪽이고 삭제할 수 없다': {
     hasLabels: true,
+    canLabelBeEmpty: false,
     isFixed: false,
     minimum: 1,
-    hasDefault: true,
+    last: { isDeletable: false },
   },
   '분기는 둘 이상이고 라벨이 없다': {
     hasLabels: false,
+    canLabelBeEmpty: false,
     isFixed: false,
     minimum: 2,
-    hasDefault: false,
+    last: null,
   },
   '분기는 라벨이 있는 catch 하나 이상과 finally(없어도 된다). finally는 항상 맨 아래이고 더하고 삭제할 수 있다':
     {
       hasLabels: true,
+      canLabelBeEmpty: true,
       isFixed: false,
       minimum: 1,
-      hasDefault: true,
+      last: { isDeletable: true },
     },
+};
+
+/** The words of the column 분기의 배치 and how the branches lie. */
+const arrangementWords: Readonly<Record<string, BranchArrangement | null>> = {
+  '—': null,
+  나란히: 'columns',
+  '세로로 쌓임': 'stack',
 };
 
 const rows = Object.entries(rowKinds).flatMap(([row, list]) =>
@@ -104,44 +124,64 @@ describe('the table of block kinds and the block kind descriptor', () => {
   });
 
   it.each(rows)(
-    'T-2205 · QA-12: the group, text and branch rule of a row are the descriptor: $name',
+    'T-2205 · QA-12: the body, text, branch rule and arrangement of a row are the descriptor, and its group follows: $name',
     ({ row, kind }) => {
       const descriptor = blockDescriptors[kind];
       const group = cellOf(kinds, row, '분류');
+      const body = cellOf(kinds, row, '본문');
       const text = cellOf(kinds, row, '텍스트');
       const branches = cellOf(kinds, row, '분기의 규칙');
+      const arrangement = cellOf(kinds, row, '분기의 배치');
       expect(Object.keys(groupWords)).toContain(group);
+      expect(Object.keys(bodyWords)).toContain(body);
       expect(Object.keys(textWords)).toContain(text);
       expect(Object.keys(branchWords)).toContain(branches);
-      expect(descriptor.group).toBe(groupWords[group]);
+      expect(Object.keys(arrangementWords)).toContain(arrangement);
+      expect(descriptor.hasBody).toBe(bodyWords[body]);
       expect(descriptor.text).toBe(textWords[text]);
-      expect(descriptor.branches).toEqual(branchWords[branches]);
+      // The rule and the arrangement are one value of the descriptor: a kind without branches
+      // has neither.
+      const rule = branchWords[branches] ?? null;
+      const placed = arrangementWords[arrangement] ?? null;
+      expect(rule === null).toBe(placed === null);
+      expect(descriptor.branches).toEqual(
+        rule === null || placed === null ? null : { ...rule, arrangement: placed },
+      );
+      // The group is not a value of its own: branches make a branching block, a body without
+      // branches a loop.
+      expect(groupOfKind(kind)).toBe(groupWords[group]);
+      expect(groupWords[group]).toBe(
+        rule !== null ? 'branching' : bodyWords[body] === true ? 'loop' : 'leaf',
+      );
     },
   );
 
-  // A call block's row and a Try's row are their own: a Try opens its first catch label and
-  // unwrapping keeps only the try body (ADR-0058).
-  it.each(rows.filter(({ kind }) => kind !== 'call' && kind !== 'try'))(
-    'T-2206 · QA-12: wrapping, the insert and unwrapping follow from the group and text: $name',
+  // A call block's row is its own (its fields, and unwrapping puts its Method's blocks there).
+  it.each(rows.filter(({ kind }) => kind !== 'call'))(
+    'T-2206 · QA-12: wrapping, the insert and unwrapping follow from the body, text and branches: $name',
     ({ row, kind }) => {
-      const { group, text } = blockDescriptors[kind];
+      const { hasBody, text, branches } = blockDescriptors[kind];
       const wrapping = cellOf(kinds, row, '감싸면 선택한 블록이 들어가는 곳');
       const inserted = cellOf(kinds, row, '새로 삽입한 직후');
       const unwrapping = cellOf(kinds, row, '풀면');
+      const holdsNothing = !hasBody && branches === null;
+      const hasBranchesOnly = !hasBody && branches !== null;
 
-      // Wrapping: a leaf wraps nothing; a control block takes the blocks into its first line.
-      expect(wrapping === '감쌀 수 없다').toBe(group === 'leaf');
-      // Right after an insert: a kind with a text opens it, one without is only selected.
-      expect(inserted.endsWith('인라인 에디터를 연다')).toBe(text !== null);
-      expect(inserted === '선택만 한다').toBe(text === null);
-      // Unwrapping: every kind of a group says the same.
-      expect(unwrapping).toBe(
-        {
-          leaf: '—',
-          loop: '본문의 블록이 남는다',
-          branching: '내용이 있는 분기를 순서대로 이어 붙인다',
-        }[group],
-      );
+      // Wrapping: a kind that holds nothing wraps nothing; the blocks go into the body of a kind
+      // that has one, and into the first branch of a kind with branches only.
+      expect(wrapping === '감쌀 수 없다').toBe(holdsNothing);
+      expect(wrapping.includes('본문')).toBe(hasBody);
+      expect(/^(참|첫) 분기\(/.test(wrapping)).toBe(hasBranchesOnly);
+      // Right after an insert: a kind with a text opens it; one without a text opens the label
+      // of its first branch when its branches have labels; the rest is only selected.
+      const opensLabel = text === null && branches?.hasLabels === true;
+      expect(inserted.endsWith('인라인 에디터를 연다')).toBe(text !== null || opensLabel);
+      expect(inserted.includes('라벨')).toBe(opensLabel);
+      expect(inserted === '선택만 한다').toBe(text === null && !opensLabel);
+      // Unwrapping: a body stays alone (the branches beside it go); branches only are joined.
+      expect(unwrapping === '—').toBe(holdsNothing);
+      expect(unwrapping.endsWith('본문의 블록이 남는다')).toBe(hasBody);
+      expect(unwrapping === '내용이 있는 분기를 순서대로 이어 붙인다').toBe(hasBranchesOnly);
     },
   );
 
@@ -156,11 +196,11 @@ describe('the table of block kinds and the block kind descriptor', () => {
       const made = create(ids);
       expect(made.kind).toBe(kind);
       expect(childSeqs(made).every((child) => isEmptySeq(child.seq))).toBe(true);
-      expect(childSeqs(made).length > 0).toBe(blockDescriptors[kind].group !== 'leaf');
+      expect(childSeqs(made).length > 0).toBe(groupOfKind(kind) !== 'leaf');
 
       const first: Seq = { blocks: [proc('p1')], folds: [] };
       const [head, ...rest] = childSeqs(create(ids, first));
-      if (blockDescriptors[kind].group === 'leaf') {
+      if (groupOfKind(kind) === 'leaf') {
         expect(head).toBeUndefined();
         return;
       }

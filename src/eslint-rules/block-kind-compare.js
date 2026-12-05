@@ -1,10 +1,16 @@
 // Keeps the block kind table's boundary (ADR-0055) with type information: outside the table, the
 // drawing and the format modules, code compares a block's kind only with a kind that has a
-// feature of its own, one kind at a time. A layout node's `kind` has the same names; it is told
-// apart by where the `kind` property is declared, which a name-counting script cannot see.
+// feature of its own, one kind at a time. A kind whose feature lives in a few files is compared
+// in those files only (ADR-0060): elsewhere what it differs in is read from the table. A layout
+// node's `kind` has the same names; it is told apart by where the `kind` property is declared,
+// which a name-counting script cannot see.
 import ts from 'typescript';
 
 const defaultUniqueKinds = ['call', 'if', 'case', 'process', 'try'];
+// The files of a kind's own feature: a Try's is adding its finally branch (`addFinally`).
+const defaultUniqueKindFiles = {
+  try: ['packages/core/src/commands/branch.ts', 'packages/editor/src/commands/branch-commands.ts'],
+};
 const defaultSwitchAllowed = [
   'packages/core/src/model/block-kinds.ts',
   'packages/core/src/layout/',
@@ -63,6 +69,10 @@ export const blockKindCompare = {
         type: 'object',
         properties: {
           uniqueKinds: { type: 'array', items: { type: 'string' } },
+          uniqueKindFiles: {
+            type: 'object',
+            additionalProperties: { type: 'array', items: { type: 'string' } },
+          },
           switchAllowed: { type: 'array', items: { type: 'string' } },
         },
         additionalProperties: false,
@@ -71,6 +81,7 @@ export const blockKindCompare = {
     messages: {
       table:
         'Read the block kind table (core model/block-kinds) instead of comparing a block kind (ADR-0055).',
+      own: "Compare a block kind with '{{kind}}' only in the files of that kind's own feature; elsewhere read the block kind table (ADR-0060).",
       two: 'Comparing a block kind with two kinds classifies it; read the block kind table (ADR-0055).',
       switch:
         'Only the block kind table, the drawing and the format modules switch on a block kind (ADR-0055).',
@@ -81,9 +92,17 @@ export const blockKindCompare = {
     if (!services?.program) return {};
     const checker = services.program.getTypeChecker();
     const uniqueSet = new Set(context.options[0]?.uniqueKinds ?? defaultUniqueKinds);
+    const kindFiles = context.options[0]?.uniqueKindFiles ?? defaultUniqueKindFiles;
     const allowed = context.options[0]?.switchAllowed ?? defaultSwitchAllowed;
     const file = norm(context.filename);
     const switchOk = allowed.some((prefix) => file.includes(prefix));
+    // Whether this file may compare with a kind whose feature has files of its own: one of those
+    // files (an entry is the end of a file's path, not a part of it), or a module that handles
+    // every kind on its own.
+    const isOwnFile = (kind) => {
+      const files = Object.hasOwn(kindFiles, kind) ? kindFiles[kind] : undefined;
+      return files === undefined || switchOk || files.some((path) => file.endsWith(path));
+    };
     const blockKindDeclarations = collectBlockKindDeclarations(services.program, checker);
 
     // A `kind` property declared on the members of `Block` in model/types.ts.
@@ -220,6 +239,8 @@ export const blockKindCompare = {
         if (value === undefined || !isKindExpr(expr)) return;
         if (!uniqueSet.has(value)) {
           context.report({ node, messageId: 'table' });
+        } else if (!isOwnFile(value)) {
+          context.report({ node, messageId: 'own', data: { kind: value } });
         }
         const root = logicRoot(node);
         const key = exprKey(expr);

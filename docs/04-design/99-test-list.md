@@ -17,15 +17,15 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 43 | 492 | - | 546 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 43 | 497 | - | 551 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 310 | - | 346 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 50 | 93 | - | 166 |
 | [[#5. 파일\|파일]] | 19 | 174 | 306 | - | 499 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
-| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 181 | - | 183 |
+| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 183 | - | 185 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 89 | 298 | 1456 | 5 | 1848 |
+| 합계 | 89 | 298 | 1463 | 5 | 1855 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 40개, 테스트 546개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 40개, 테스트 551개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -529,7 +529,7 @@ The Try block's commands (R-BLK-16). Vitest · 테스트 11개. 파일 전체가
 
 ### [단위] `packages/core/src/model/block-kinds.test.ts`
 
-블록 종류 표에서 만든 테스트(ADR-0055). Vitest · 테스트 7개.
+블록 종류 표에서 만든 테스트(ADR-0055). Vitest · 테스트 10개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -540,6 +540,9 @@ The Try block's commands (R-BLK-16). Vitest · 테스트 11개. 파일 전체가
 | T-2311 | 호출 블록은 불변식을 지키고, 저장 후 다시 읽어도 같으며, 그려진다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-2312 | 텍스트가 있는 블록을 파일에 쓰고 다시 읽어도 같다: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-2313 | `withChildSeqs`로 분기 하나를 바꿔도 바뀌지 않은 형제 분기는 공유된 채 남는다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2890 | hasBody, ownBody and groupOfKind agree with the table and the shape of each block | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2891 | canHaveLastBranch and withLastBranch follow the last-branch rule of the table | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2892 | hasBranchColumns and hasBranchStack follow the branch arrangement of the table | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-core-src-model-block-kinds-test-ts
 
@@ -822,7 +825,7 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/commands/fold-commands.test.ts`
 
-접기 명령과 접힌 것을 지나가는 이동 (조작 규칙 4, R-EDIT-13, R-EDIT-14, R-EDIT-23, R-FMT-11). Vitest · 테스트 22개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-13]], [[01-requirements#^r-edit|R-EDIT-14]], [[01-requirements#^r-edit|R-EDIT-23]], [[01-requirements#^r-fmt|R-FMT-11]], [[ux-decisions|UX Q9]].
+접기 명령과 접힌 것을 지나가는 이동 (조작 규칙 4, R-EDIT-13, R-EDIT-14, R-EDIT-23, R-FMT-11). Vitest · 테스트 23개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-13]], [[01-requirements#^r-edit|R-EDIT-14]], [[01-requirements#^r-edit|R-EDIT-23]], [[01-requirements#^r-fmt|R-FMT-11]], [[ux-decisions|UX Q9]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -833,6 +836,7 @@ id. Vitest · 테스트 5개.
 | T-1099 | fold: 단순한 블록 하나뿐인 본문은 접지 않고, 제어 블록 하나뿐인 본문은 접는다 | - |
 | T-1100 | fold: 분기 라벨에서 f는 그 분기를 접고, 헤더에서는 아무것도 접지 않는다 | - |
 | T-1101 | fold: 아래로 이동하면 접힌 분기를 한 줄로 지나간다 | - |
+| T-2894 | fold: a Try whose body is one fold region folds that region, as a While does | - |
 | T-1102 | fold region: zf는 접기 영역을 만들어 접고 이름을 묻는다. Enter는 기본 이름을 둔다 | - |
 | T-1103 | fold region: 만들 때 적은 이름은 같은 실행 취소 단계에 든다 | - |
 | T-1104 | fold region: 이름은 나중에 텍스트 편집 명령으로 바꾸고, 비우면 기본 이름으로 돌아간다 | - |
@@ -870,12 +874,13 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/model/container-tree.test.ts`
 
-컨테이너 트리(ADR-0054). Vitest · 테스트 2개.
+컨테이너 트리(ADR-0054). Vitest · 테스트 3개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-1903 | ADR-0054: 모든 컨테이너는 블록과 접기 영역을 담은 노드이고, 펼친 호출 블록은 그 Method를 읽기 전용으로 담는다 | - |
 | T-1904 | ADR-0054 · T4: 이름 띠를 끄면 펼친 접기 영역도 노드로 남고, 그려지지 않음으로 표시된다 | - |
+| T-2893 | ADR-0060: a block node holds its own body in items and its branches in branches | - |
 
 ^t-packages-editor-src-model-container-tree-test-ts
 
@@ -2988,7 +2993,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ## 7. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 17개, 테스트 183개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 18개, 테스트 185개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -3027,6 +3032,17 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | T-1545 | 접힌 병렬 처리 분기는 그 열에서 한 줄이다(UX PB1) | [[01-requirements#^r-blk\|R-BLK-13]] |
 
 ^t-packages-core-src-layout-block-set-test-ts
+
+### [단위] `packages/core/src/layout/branch-label.test.ts`
+
+Drawn branch labels and where a branch label is edited in the layout (ADR-0060, R-BLK-16). Vitest · 테스트 2개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2895 | drawnBranchLabel returns the branch label or the fixed word of the kind in the drawing locale | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2896 | branchLabelBox returns a catch band labelBox, an If or Case label row, the band part of a branch without a label, or null | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+
+^t-packages-core-src-layout-branch-label-test-ts
 
 ### [단위] `packages/core/src/layout/fold-layout.test.ts`
 
@@ -3480,13 +3496,13 @@ Layout and drawing of the Try block (R-BLK-16). Vitest · 테스트 8개. 파일
 
 ### [단위] `packages/editor/src/rules/table-kinds-descriptor.test.ts`
 
-조작 규칙의 블록 종류 표("블록 종류")를 core의 블록 종류 표와 견준다(ADR-0055). Vitest · 테스트 4개.
+The table of block kinds of the interaction rules ("블록 종류") against core's table of block kinds (ADR-0055, ADR-0060). Vitest · 테스트 4개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-2204 | descriptor의 모든 종류가 표의 한 행에 있다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2205 | 행의 group · text · branch 규칙은 descriptor와 같다: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2206 | 감싸기, 삽입, 풀기는 group과 text에서 나온다: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2205 | the body, text, branch rule and arrangement of a row are the descriptor, and its group follows: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2206 | wrapping, the insert and unwrapping follow from the body, text and branches: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-2207 | 새 블록은 줄마다 빈 블록을 하나씩 담고, 감싼 블록은 첫 줄에 담는다: $kind | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-editor-src-rules-table-kinds-descriptor-test-ts

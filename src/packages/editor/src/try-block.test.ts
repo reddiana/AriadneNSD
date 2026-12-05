@@ -219,18 +219,21 @@ describe('the Try block: text (R-BLK-16)', () => {
     engine.select({ kind: 'branchLabel', branch: 'f1' });
     engine.keys('L');
     expect(engine.session.state.editing).toBeNull();
-    expect(engine.session.chrome().notice?.message).toBe('reason.noLabel.finally');
+    expect(engine.session.chrome().notice?.message).toBe('reason.defaultLabelFixed.try');
   });
 
   it('T-2862 · R-BLK-16: the label of a catch is drawn after the word catch and read back as selected', () => {
     const engine = testEngine(sample());
     engine.select({ kind: 'branchLabel', branch: 'c1' });
     expect(engine.session.chrome().selection).toMatchObject({
-      key: 'selection.catch',
+      key: 'selection.branchLabel.try',
       params: { label: 'IOException e' },
     });
     engine.select({ kind: 'branchLabel', branch: 'f1' });
-    expect(engine.session.chrome().selection).toBe('selection.finally');
+    expect(engine.session.chrome().selection).toMatchObject({
+      key: 'selection.lastBranch.try',
+      params: { label: 'finally' },
+    });
   });
 });
 
@@ -346,8 +349,8 @@ describe('the Try block: catches as branches and the finally (R-BLK-16)', () => 
     };
     engine.select(labelOf('c1'));
     expect([title('branch.insert'), title('branch.insertBefore')]).toEqual([
-      'command.branch.insert.catch',
-      'command.branch.insertBefore.catch',
+      'command.branch.insert.try',
+      'command.branch.insertBefore.try',
     ]);
     engine.select(labelOf('r1'));
     expect([title('branch.insert'), title('branch.insertBefore')]).toEqual([
@@ -375,12 +378,12 @@ describe('the Try block: catches as branches and the finally (R-BLK-16)', () => 
     engine.run('edit.move.down');
     expect(tryOf(engine).catches.map((c) => c.id)).toEqual(['c2', 'c1']);
     expect(tryOf(engine).finally?.id).toBe('f1');
-    expect(notice()).toBe('reason.lastCatch');
+    expect(notice()).toBe('reason.atRightmost.try');
     engine.keys('Alt+k');
     expect(tryOf(engine).catches.map((c) => c.id)).toEqual(['c1', 'c2']);
     engine.run('edit.move.up');
     expect(tryOf(engine).catches.map((c) => c.id)).toEqual(['c1', 'c2']);
-    expect(notice()).toBe('reason.firstCatch');
+    expect(notice()).toBe('reason.atLeftmost.try');
     expect(engine.session.state.undo).toHaveLength(2);
   });
 
@@ -393,12 +396,12 @@ describe('the Try block: catches as branches and the finally (R-BLK-16)', () => 
         .find((spec) => spec.id === id)
         ?.when(engine.registry.context());
     engine.select(labelOf('f1'));
-    expect(when('edit.move.up')).toBe('reason.finallyFixed');
-    expect(when('edit.move.down')).toBe('reason.finallyFixed');
+    expect(when('edit.move.up')).toBe('reason.defaultBranchFixed.try');
+    expect(when('edit.move.down')).toBe('reason.defaultBranchFixed.try');
     for (const id of ['edit.move.up', 'edit.move.down', 'edit.move.left', 'edit.move.right']) {
       engine.run(id);
       expect(tryOf(engine).finally?.id).toBe('f1');
-      expect(notice()).toBe('reason.finallyFixed');
+      expect(notice()).toBe('reason.defaultBranchFixed.try');
     }
     expect(tryOf(engine).catches.map((c) => c.id)).toEqual(['c1', 'c2']);
     expect(engine.session.state.undo).toHaveLength(0);
@@ -409,10 +412,10 @@ describe('the Try block: catches as branches and the finally (R-BLK-16)', () => 
     const notice = (): unknown => engine.session.chrome().notice?.message;
     engine.select(labelOf('c1'));
     engine.run('edit.move.left');
-    expect(notice()).toBe('reason.firstCatch');
+    expect(notice()).toBe('reason.atLeftmost.try');
     engine.select(labelOf('c2'));
     engine.run('edit.move.right');
-    expect(notice()).toBe('reason.lastCatch');
+    expect(notice()).toBe('reason.atRightmost.try');
     expect(tryOf(engine).catches.map((c) => c.id)).toEqual(['c1', 'c2']);
   });
 
@@ -440,7 +443,7 @@ describe('the Try block: catches as branches and the finally (R-BLK-16)', () => 
     const engine = testEngine(sample(true));
     engine.select(labelOf('f1'));
     engine.keys('o');
-    expect(engine.session.chrome().notice?.message).toBe('notice.finallyStaysLast');
+    expect(engine.session.chrome().notice?.message).toBe('notice.defaultStaysLast.try');
     const other = testEngine(sample(true));
     other.select(labelOf('f1'));
     other.keys('O');

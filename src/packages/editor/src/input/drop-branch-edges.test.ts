@@ -231,12 +231,12 @@ describe('the edges of a branch label (M101 Q1)', () => {
     });
     drop(right, engine);
     expect(outline(engine)).toBe('case(k)[1: p1 | 2: p2 | 3: ∅ | default: p3] z');
-    expect(engine.session.chrome().notice?.message).toBe('notice.defaultStaysLast');
+    expect(engine.session.chrome().notice?.message).toBe('notice.defaultStaysLast.case');
     // The left edge is the same place, without the notice.
     const other = caseEngine();
     drop(leftOf(other, 'o1', newBlock('process')), other);
     expect(outline(other)).toBe(outline(engine));
-    expect(other.session.chrome().notice?.message).not.toBe('notice.defaultStaysLast');
+    expect(other.session.chrome().notice?.message).not.toBe('notice.defaultStaysLast.case');
   });
 
   it('T-2518: on an If either edge makes it a Case, and says so', () => {

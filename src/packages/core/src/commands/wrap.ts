@@ -1,4 +1,4 @@
-import { createBlock, isControlKind } from '../model/block-kinds';
+import { createBlock, isControlKind, ownBody } from '../model/block-kinds';
 import type { Content, Id, Seq } from '../model/types';
 import { done, fail, failWith, idsFor, isReason, resolveTarget } from './common';
 import { fillEmpty, replaceRange, sliceSeq } from './seq-edit';
@@ -76,12 +76,12 @@ export function unwrap(content: Content, args: UnwrapArgs): Result {
     return fail('noControlBlock');
   }
 
-  // A Try leaves its body only; its catches and finally go (R-BLK-16).
-  const kept = (
-    shell.block.kind === 'try'
-      ? [shell.block.body]
-      : childSeqs(shell.block).map((child) => child.seq)
-  ).filter((seq) => !isEmptySeq(seq));
+  // A block with a body of its own leaves that body (a loop; a Try, whose catches and finally
+  // go, R-BLK-16); one with branches only leaves the blocks of every branch.
+  const own = ownBody(shell.block);
+  const kept = (own === null ? childSeqs(shell.block).map((child) => child.seq) : [own]).filter(
+    (seq) => !isEmptySeq(seq),
+  );
   const out: Seq = {
     blocks: kept.flatMap((seq) => seq.blocks),
     folds: kept.flatMap((seq) => seq.folds),

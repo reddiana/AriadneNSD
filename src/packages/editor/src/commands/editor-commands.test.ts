@@ -144,7 +144,7 @@ const refusals: Readonly<Record<string, Partial<Record<Place, string>>>> = {
   'edit.text': {
     none: 'reason.nothingSelected',
     range: 'reason.selectOneBlock',
-    defaultLabel: 'reason.defaultLabelFixed',
+    defaultLabel: 'reason.defaultLabelFixed.case',
   },
   'edit.branchLabel': {
     none: 'reason.selectBranchLabel',
@@ -154,7 +154,7 @@ const refusals: Readonly<Record<string, Partial<Record<Place, string>>>> = {
     i1: 'reason.selectInBranch',
     k2: 'reason.selectInBranch',
     c1: 'reason.selectInBranch',
-    defaultLabel: 'reason.defaultLabelFixed',
+    defaultLabel: 'reason.defaultLabelFixed.case',
     missing: 'reason.selectBranchLabel',
     head: 'reason.selectBranchLabel',
   },
@@ -572,7 +572,7 @@ describe('paste on a branch label (UX BL2)', () => {
     engine.run('edit.paste');
     await engine.settle();
     expect(columns(engine)).toEqual([['p1'], ['p2'], ['x', 'y'], ['p3']]);
-    expect(notice(engine)).toBe('notice.defaultStaysLast');
+    expect(notice(engine)).toBe('notice.defaultStaysLast.case');
   });
 
   it('T-1647 · UX BL2: on an If it becomes a Case holding the blocks in its new branch, and one undo brings the If back', async () => {
@@ -834,7 +834,7 @@ describe('rarer ways the commands run (02-interaction-rules)', () => {
     const k2 = engine.session.index().blocks.get('k2')?.block;
     expect(k2?.kind === 'case' ? k2.arms.map((a) => a.id) : []).toHaveLength(2);
     expect(k2?.kind === 'case' ? k2.otherwise?.id : null).toBe('o2');
-    expect(notice(engine)).toBe('notice.defaultStaysLast');
+    expect(notice(engine)).toBe('notice.defaultStaysLast.case');
   });
 
   it('T-0565: with nothing selected after a header, a new block goes at the end of that diagram', () => {

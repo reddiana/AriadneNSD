@@ -3,7 +3,7 @@ title: 편집기
 tags:
   - design
 status: 초안
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 편집기
@@ -122,14 +122,14 @@ AriadneNSD로 그린 NS 차트입니다. 왼쪽 쐐기가 있는 칸은 탈출 �
 ### 2.2 이동
 
 - **컨테이너 트리**(`src/packages/editor/src/model/container-tree.ts`): 조작 규칙의 [[02-interaction-rules#요소와 컨테이너|요소와 컨테이너]]를 구조 하나로 표현한 것입니다(→ [[0054-command-target-resolution|ADR-0054]]). `editor`가 문서(내용과 뷰 상태)에서 만들고, 레이아웃이 렌더링하는 구조([[02-layout#1.6 테두리가 있는 것]]의 "보이는 구조")와 같은 `core`의 `shownItems`를 씁니다.
-	- 노드는 다이어그램, 블록, 분기, 접기 영역입니다. 반복 블록 · 분기 · 다이어그램 · 펴 보인 호출 블록은 시퀀스를 가진 노드이고, 접기 영역은 그 시퀀스 안에 중첩된 노드입니다.
+	- 노드는 다이어그램, 블록, 분기, 접기 영역입니다. 노드는 자기 시퀀스의 항목(`items`: 블록 · 접기 영역)과 분기 노드(`branches`)를 따로 보유합니다. 반복 블록의 노드는 `items`만, If · Case · 병렬 처리의 노드는 `branches`만, Try의 노드는 둘 다 보유합니다. 다이어그램 · 분기 · 접기 영역 · 펴 보인 호출 블록의 노드는 `items`만 보유합니다. 접기 영역은 그 시퀀스 안에 중첩된 노드입니다. `model/shown-index`와 `model/tree-targets`가 이것을 읽습니다.
 	- 노드는 화면 id와 모델의 id, 호출 경로, 시퀀스 안의 범위를 가지고, 보이는지(`isShown`), 접혔는지(`isFolded`), 읽기 전용인지(`isReadOnly`)를 표시합니다.
 	- 이름 띠를 끈 상태의 펴진 접기 영역도 노드이고 `isShown`이 `false`입니다. 이 영역을 보는 명령(접기, 접기 영역 풀기)과 없는 것으로 다루는 조작(방향키, 이동)이 같은 트리를 읽습니다(T4).
 - 키보드 이동(`h` `j` `k` `l`, 방향키, `Ctrl`+방향키, `gg` `G`, `[[` `]]`)은 **화면에 보이는 것**으로 계산합니다. 그것이 **보이는 나무**(`model/shown-index.ts`)이고, 컨테이너 트리의 뷰입니다. 보이는 구조를 내용(`Content`) 타입으로 다시 기술한 것이고, id는 화면 id입니다. `isShown`이 `false`인 접기 영역은 건너뛰어 안의 블록을 그 위치에 둡니다.
 	- 접힌 줄은 그 분기의 블록 대신 들어간 블록 하나(`~` + 분기 id), 접힌 칸은 접기 영역의 id를 가진 블록 하나입니다.
 	- 펴진 접기 영역(이름 띠를 켰을 때)과 펴 보인 호출 블록은 안의 블록을 본문으로 가진 반복 블록처럼 들어갑니다. 그래서 띠는 반복 블록의 조건 칸처럼 한 칸이고, 그 안으로 `↓`로 들어갑니다.
 	- 만든 블록마다 무엇을 대신하는지(접힌 줄, 접기 영역, 펴 보인 블록)를 기록해 둡니다. 이동 키는 선택을 보이는 나무의 선택으로 바꾼 뒤 규칙([[04-navigation-and-selection#키보드로 이동하고 삽입하기]])대로 움직이고, 그 결과를 모델의 선택으로 되돌립니다(`navigation/shown-selection.ts`). 접힌 줄은 그 분기의 블록 전체, 접힌 칸과 이름 띠는 그 접기 영역(`fold`)이 됩니다.
-- Try는 분기 블록이지만 본문(try 본문, catch · finally)이 위아래로 쌓여 있어, 이동 키는 그 본문들을 열(column)로 보지 않습니다(`navigation/navigate.ts`의 `isColumns`). 본문의 끝에서 `↓`는 다음 catch · finally의 띠(분기 라벨, `bandBelow`)로 가고, 띠에서의 방향키는 `stepFromBand`가 정합니다 → [[04-navigation-and-selection#키보드로 이동하고 삽입하기]]
+- Try는 분기 블록이지만 본문(try 본문, catch · finally)이 위아래로 쌓여 있어, 이동 키는 그 본문들을 열(column)로 보지 않습니다. 분기의 배치는 기술자에서 읽습니다(`navigation/navigate.ts`가 `core`의 `hasBranchColumns` · `hasBranchStack`을 조회). 분기를 옮기는 키 · 분기 삽입 명령의 제목 · 거절 문구도 배치와 종류에서 구합니다. 본문의 끝에서 `↓`는 다음 catch · finally의 띠(분기 라벨, `bandBelow`)로 가고, 띠에서의 방향키는 `stepFromBand`가 정합니다 → [[04-navigation-and-selection#키보드로 이동하고 삽입하기]]
 - **위 · 아래 이동**(`edit.move.up` · `down`)은 컨테이너 트리에서 한 걸음의 목적지를 구해(`model/tree-place.ts`의 `moveStep`) `core`의 `moveTo`로 실행합니다([[05-editing-commands#이동]]). 옮기는 블록을 포함하는 가장 가까운 "보이는" 컨테이너 안에서 차례로 판정합니다.
 	1. 옆 항목이 있으면 그것을 지납니다. 블록 하나, 또는 보이는 접기 영역 전체입니다.
 	2. 보이는 접기 영역의 끝이면 블록 순서는 그대로 두고 그 영역의 밖으로 나옵니다.
@@ -319,7 +319,7 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 | 요소와 컨테이너(T1 ~ T4) | 컨테이너 트리(`model/container-tree.ts`, 2.2). 방향키와 클릭은 그 뷰인 보이는 나무(`model/shown-index.ts`). 삽입 위치와 위 · 아래 이동은 `model/tree-place.ts`, 명령의 대상은 `model/tree-targets.ts`가 이 트리에서 구한다. 드롭은 `input/drop.ts`의 `zoneAt`이 포인터의 구역을 요소와 그 부분(앞 · 뒤 · 위)으로 반환하고, 위치는 같은 `model/tree-place.ts`에서 구한다(3.2) |
 | 명령마다 받는 대상(표 1 · 표 2), C1 | 표 1은 `model/tree-targets.ts`의 `chainOf` 하나(선택한 것과 그것을 포함하는 컨테이너를 가까운 것부터, 펴 보인 곳도 같음). 표 2는 `commands/command-table.ts`의 `rows`다: 명령마다 한 줄이 선택한 것일 때 받는 대상(`takes`), 상위로 올라가서 받는 대상(`up`, 올라가지 않는 명령은 빈 목록), 거절하는 이유(`refusal`)를 가진다. `takenBy`가 사슬에서 그 줄의 대상을 구하고, 대상이 선택한 것 자체인지(`isSelected`)를 함께 반환한다. 명령의 `when`(`applies`)과 컨텍스트 메뉴에 보일 선택의 종류(`contextOf` → 5장)가 같은 줄에서 나온다. 복사 · 잘라내기 · 삭제 · 이동 · 감싸기 · 풀기 · 접기 영역 만들기 · 접기 영역 풀기 · 새 Method로 빼기가 이 표에서 대상을 구한다. 접기 · 펴기는 무엇이 무엇을 대신해 접히는지의 규칙이 있어 `foldTargets`가 대상을 구하고, 표의 줄은 거절하는 이유와 컨텍스트 메뉴에 쓴다. "어디에 적용했는지"의 알림(C1)은 대상이 선택한 것이 아닐 때 낸다: 접기 · 펴기는 `FoldTarget.isSelected`, 좌우 이동은 `isSelected`. 분기 삽입 · 삭제의 대상은 `branchOf` |
 | 삽입 위치, C2 | `model/tree-place.ts`의 `spotOf` 하나가 선택과 방향에서 위치(`Insertion`), 새 분기, 빈 default 칸, 거절 가운데 하나를 반환한다. 그 결과에 넣는 것은 `commands/command-helpers.ts`의 `putAt` 하나다: 위치에 넣거나, `runInsertBranch`로 새 분기를 · `intoMissingDefault`로 default 분기를 만들고 그 안에 넣는 것까지 실행 취소 한 단계로 반영한다. 삽입 · 붙여넣기 · 호출 블록 삽입 · 드롭이 `spotOf`와 `putAt`을 함께 쓴다. 드롭은 포인터의 구역(`zoneAt`)이 정한 요소로 같은 `spotOf`를 호출하고(3.2), 드래그하는 블록의 바로 앞뒤이며 화면에 보이는 컨테이너가 같으면 바꾸지 않는다(`isSamePlace`). 삽입 명령의 `when`과 컨텍스트 메뉴에 보일 선택의 종류(`spotKinds`)도 이 표에서 나온다 |
-| 블록 종류 | `core`의 블록 종류 기술자(`model/block-kinds`, → [[01-model#1.4 블록]])와 텍스트 칸 위치(`layout/text-place.ts`의 `blockTextPlace`), `editor`의 키 · 툴바 표(`block-kind-ui.ts`). 색인 · 컨테이너 트리 · 보이는 나무 · 복사한 텍스트의 호출 Method 나열은 `childSeqs` · `withChildSeqs`를 읽고, 텍스트 · 라벨 · 제어 블록 판정은 `hasText` · `hasUnlabeledBranches` · `isControlKind`를 읽는다. 삽입 · 감싸기 명령, 키 바인딩(`input/keys.ts`), 툴바, 드래그 레이블과 종류별 카탈로그 키(`notice.unwrapped.<종류>` · `reason.tooFewBranches.<종류>` · `command.block.*.<종류>`)는 기술자의 타입과 `block-kind-ui.ts`에서 나온다 |
+| 블록 종류 | `core`의 블록 종류 기술자(`model/block-kinds`, → [[01-model#1.4 블록]])와 텍스트 칸 위치(`layout/text-place.ts`의 `blockTextPlace` · `branchLabelBox`)와 분기 라벨의 렌더링되는 텍스트(`layout/branch-label.ts`의 `drawnBranchLabel`), `editor`의 키 · 툴바 표(`block-kind-ui.ts`). 선택 설명(`session`)과 인라인 에디터 위치(`dom/overlay`)는 이 둘을 호출하고 종류와 비교하지 않는다. 색인 · 컨테이너 트리 · 보이는 나무 · 복사한 텍스트의 호출 Method 나열은 `childSeqs` · `withChildSeqs`를 읽고, 텍스트 · 라벨 · 제어 블록 판정은 `hasText` · `hasUnlabeledBranches` · `isControlKind`를 읽는다. 삽입 · 감싸기 명령, 키 바인딩(`input/keys.ts`), 툴바, 드래그 레이블과 종류별 카탈로그 키(`notice.unwrapped.<종류>` · `reason.tooFewBranches.<종류>` · `command.block.*.<종류>`)는 기술자의 타입과 `block-kind-ui.ts`에서 나온다. 분기가 세로로 쌓인 종류와 마지막 분기가 있는 종류마다 다른 문구도 종류를 접미사로 하는 키(`command.branch.insert.<종류>` · `reason.atLeftmost.<종류>` · `selection.lastBranch.<종류>` · `notice.defaultStaysLast.<종류>` 등)이고, 키의 목록은 표에서 파생한 종류 타입의 template literal 타입이라 카탈로그에 키가 없으면 컴파일되지 않는다 |
 | 텍스트 필드 | `session/fields.ts`: 값의 표 `fieldRules`(만든 직후의 커서 위치, 빈 칸의 문구), `fieldOfSelection` · `blockField`(선택에서 필드), `createdField`(만든 직후 여는 필드), `fieldText`(편집할 수 있는지와 여는 텍스트), `writeField`(닫을 때 실행할 명령). `EditField`(2.4), `core`의 편집 명령(비웠을 때의 처리), `session/call-names.ts`의 `callParts`(호출 블록의 필드 순서) |
 | C3 명령 후 선택 | `commit(result)`의 기본 규칙과 `session/after.ts`(`After`, `created` · `keep`, `touchedSelection`)(2.3). 삭제 뒤의 선택은 `commands/command-helpers.ts`의 `afterDelete` 하나 |
 | C4 실행 취소 단위 | 세션의 `commit` · `apply` · `setView`(2.5). 명령이 연 칸의 텍스트를 그 명령의 단계에 합치는 것은 `Editing.joins` 하나(3.4. 새 Method로 빼기의 이름도 같음). 명령 안에서 `core` 명령 둘을 이을 때는 `core`의 `andThen`으로 합성해 `commit`을 한 번 부름 |
