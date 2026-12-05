@@ -445,7 +445,7 @@ Case에서 값 하나의 분기입니다.
 > {
 >   "$schema": "https://json-schema.org/draft/2020-12/schema",
 >   "$id": "https://ariadnensd.com/model.schema.json",
->   "title": "AriadneNSD model JSON, format version 2",
+>   "title": "AriadneNSD model JSON, format version 3",
 >   "description": "The shape of an AriadneNSD document's model JSON: the JSON inside a saved .ns.svg file and inside a share link. Spec: https://github.com/reddiana/AriadneNSD/blob/main/docs/05-spec/01-file-format.md (section 3). How to make a share link from it: https://ariadnensd.com/llms.txt. This schema checks the shape only, with the values this version knows; the app also checks the invariants: every id is used once in the whole document, a local call names a Method diagram, a fold's first and last blocks are in its sequence in that order, and a diagram with neither a header nor blocks is the only diagram.",
 >   "type": "object",
 >   "additionalProperties": false,
