@@ -1,5 +1,5 @@
 ---
-title: 2026-12-06 Codeforces를 빼고 Bluesky #blueLZ에 첫 글
+title: "2026-12-06 Codeforces를 빼고 Bluesky #blueLZ에 첫 글"
 tags:
   - session
 date: 2026-12-06
