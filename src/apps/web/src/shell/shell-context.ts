@@ -40,6 +40,8 @@ export type WebShellOptions = {
   readonly fontFile: () => Promise<Uint8Array>;
   /** The browser's language (`navigator.language`): the paper of PDF and print. */
   readonly languageTag: string;
+  /** The header shape a new document starts with: the one chosen last (UX HS1). Default `title`. */
+  readonly headStyle?: () => 'shape' | 'title';
   /** File › Print… (R-EXP-03): `false` if the pages could not be made. */
   readonly print: () => boolean;
 };

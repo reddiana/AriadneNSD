@@ -91,14 +91,14 @@ describe('download', () => {
 });
 
 describe('file input', () => {
-  it('T-0752 · R-WEB-02: offers .ns.svg and .ns files and gives the chosen one', async () => {
+  it('T-0752 · R-WEB-02: offers .ns.svg, .ns and Structorizer .nsd files and gives the chosen one', async () => {
     const chosen = new File(['x'], 'a.ns.svg');
     const choosing = chooseFileWithInput();
     const [input] = elements;
     expect(input).toMatchObject({
       tag: 'input',
       type: 'file',
-      accept: '.ns.svg,.ns,image/svg+xml',
+      accept: '.ns.svg,.ns,.nsd,image/svg+xml',
       clicks: 1,
       isInPage: true,
     });

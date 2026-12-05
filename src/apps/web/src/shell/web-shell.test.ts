@@ -156,6 +156,7 @@ function fakeEditor(answer: boolean): FakeEditor {
     serializeImage: () => Promise.resolve('<svg/>'),
     rendering: () => renderDoc(createDoc()),
     snapshot: () => '{"snapshot":true}',
+    exportTarget: () => ({ content: createDoc().content, diagramId: 'd1' }),
     async save(): Promise<WriteResult> {
       if (doc === null) {
         throw new Error('no document');
@@ -1701,5 +1702,73 @@ describe('web shell: documents pasted as text (R-WEB-11)', () => {
     expect(editor.confirmed.at(-1)?.message).toMatch(
       /^This text is not an AriadneNSD document \(model JSON or share link\)\.\nReason: the JSON does not read: .*; it has \d+ "\{" but \d+ "\}"\n/,
     );
+  });
+});
+
+describe('web shell: Structorizer files (R-EXP-05)', () => {
+  // A small file of our own: one instruction with a comment and a color.
+  const nsd = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<root xmlns:nsd="https://structorizer.fisch.lu" version="3.32-35" text="&#34;sort&#34;" comment="" color="ffffff" type="program" style="nice">',
+    '\t<children>',
+    '\t\t<instruction text="&#34;a &lt;- 1&#34;" comment="&#34;note&#34;" color="ffff80" rotated="0" disabled="0"></instruction>',
+    '\t</children>',
+    '</root>',
+  ].join('\n');
+
+  it('T-2710 · R-EXP-05: opening a .nsd file imports it as a new unsaved document and tells what was left out', async () => {
+    const { shell, editor, db } = setup();
+    await shell.start(editor);
+    await shell.openFile(new File([nsd], '과제.nsd'));
+    const opened = editor.opened.at(-1);
+    expect(opened?.doc?.content.diagrams).toHaveLength(1);
+    expect(opened?.text).toBeNull();
+    expect(opened?.store.name).toBe('과제.ns.svg');
+    expect(opened?.store.canWriteInPlace).toBe(false);
+    expect(editor.status().name).toBe('과제.ns.svg');
+    expect(editor.notices.at(-1)).toBe('Imported “과제.nsd”. Not imported: 1 comment, colors.');
+    // It is a copy in the recent files, and opening that entry imports it again.
+    expect((await db.recentFiles()).map((entry) => entry.name)).toEqual(['과제.nsd']);
+    await editor.commands.specs.get('file.recent.1')?.run({}, undefined);
+    expect(editor.opened.at(-1)?.store.name).toBe('과제.ns.svg');
+  });
+
+  it('T-2711 · R-EXP-05: a dropped .nsd file imports the same way, in the screen language', async () => {
+    const { shell, editor } = setup();
+    await shell.start(editor);
+    shell.openDropped(dropOf([{ file: new File([nsd.replace('ffff80', 'ffffff')], 'task.nsd') }]));
+    await settle();
+    expect(editor.status().name).toBe('task.ns.svg');
+    expect(editor.notices.at(-1)).toBe('Imported “task.nsd”. Not imported: 1 comment.');
+  });
+
+  it('T-2712 · R-EXP-05: a .nsd file that is not Structorizer leaves the open document as it is', async () => {
+    const { shell, editor, logs } = setup();
+    await shell.start(editor);
+    const before = editor.opened.length;
+    await shell.openFile(new File(['<svg xmlns="http://www.w3.org/2000/svg"/>'], '과제.nsd'));
+    await shell.openFile(new File(['<root'], 'broken.nsd'));
+    expect(editor.opened.length).toBe(before);
+    expect(editor.notices.at(-2)).toBe('“과제.nsd” cannot be read as a Structorizer file.');
+    expect(editor.notices.at(-1)).toBe('“broken.nsd” cannot be read as a Structorizer file.');
+    expect(logs.at(-1)).toContain('Cannot import broken.nsd');
+  });
+
+  it('T-2713 · R-EXP-05: an edited new document is asked about before a .nsd file replaces it', async () => {
+    const { shell, editor } = setup();
+    await shell.start(editor);
+    editor.edit();
+    await shell.openFile(new File([nsd], 'a.nsd'));
+    expect(editor.asked).toHaveLength(1);
+    expect(editor.status().name).not.toBe('a.ns.svg');
+  });
+
+  it('T-2714 · R-EXP-05: the export command sits in the export submenu, named by what it exports', async () => {
+    const { shell, editor } = setup();
+    await shell.start(editor);
+    const spec = editor.commands.specs.get(shellCommandIds.exportNsd);
+    expect(spec?.menu).toMatchObject({ group: 3, order: 4, submenu: 'export' });
+    const title = typeof spec?.title === 'function' ? spec.title() : spec?.title;
+    expect(title).toBe('Structorizer (.nsd)…');
   });
 });

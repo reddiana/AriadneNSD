@@ -20,12 +20,12 @@ status: 생성됨
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 452 | - | 505 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 310 | - | 346 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 50 | 93 | - | 166 |
-| [[#5. 파일\|파일]] | 18 | 169 | 280 | - | 467 |
+| [[#5. 파일\|파일]] | 19 | 174 | 291 | - | 484 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 173 | - | 175 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 87 | 293 | 1382 | 5 | 1767 |
+| 합계 | 88 | 298 | 1393 | 5 | 1784 |
 
 ## 읽는 법
 
@@ -1908,11 +1908,11 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 47개, 테스트 467개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 48개, 테스트 484개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
-브라우저에서의 내보내기와 인쇄. Playwright · 테스트 5개.
+브라우저에서의 내보내기와 인쇄. Playwright · 테스트 6개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1921,6 +1921,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0989 | 메뉴와 Ctrl+P로 인쇄 보기를 거쳐 인쇄한다 | - |
 | T-0990 | 다른 도구로 고친 그림이 모델과 다르다고 알린다 | - |
 | T-0991 | 문서 설정을 켜면 텍스트를 외곽선으로 저장한다 | - |
+| T-2715 | opens a Structorizer file as a new unsaved document, and exports it again as .nsd | [[01-requirements#^r-exp\|R-EXP-05]] |
 
 ^t-apps-web-e2e-export-spec-ts
 
@@ -1991,7 +1992,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [통합] `apps/web/src/shell/web-shell.test.ts`
 
-웹 셸 · 웹 셸: 한 번도 저장하지 않은 새 문서를 떠날 때(UX US1) · 웹 셸: 열기 · 웹 셸: 파일 드롭 · 웹 셸: 최근 파일 · 웹 셸: 저장 · 웹 셸: 내보내기, 언어, 탭 · 웹 셸: 공유 링크와 보기 모드(R-WEB-05, R-WEB-06) · 웹 셸: 브라우저 문서(R-WEB-09) · 웹 셸: 텍스트로 붙여넣은 문서(R-WEB-11). Vitest · 테스트 87개. 파일 전체가 확인하는 것: [[ux-decisions|UX US1]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-09]], [[01-requirements#^r-web|R-WEB-11]].
+web shell · web shell: leaving a new document that was never saved (UX US1) · web shell: opening · web shell: dropping files · web shell: recent files · web shell: saving · web shell: export, language, tabs · web shell: share links and view mode (R-WEB-05, R-WEB-06) · web shell: documents in this browser (R-WEB-09) · web shell: documents pasted as text (R-WEB-11) · web shell: Structorizer files (R-EXP-05). Vitest · 테스트 92개. 파일 전체가 확인하는 것: [[ux-decisions|UX US1]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-09]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-exp|R-EXP-05]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2082,6 +2083,11 @@ commandViewSource. Vitest · 테스트 3개.
 | T-1399 | 파일의 검증을 통과하지 못한 붙여넣은 모델은 AI에게 줄 오류 내용을 복사할 수 있게 보인다 | [[01-requirements#^r-web\|R-WEB-11]], [[ux-decisions\|UX JP2]], [[ux-decisions\|UX LG6]] |
 | T-1400 | 파일 › 붙여넣은 JSON으로 열기…는 여러 줄 입력 칸으로 받아 붙여넣은 것을 연다 | [[01-requirements#^r-web\|R-WEB-11]], [[ux-decisions\|UX JP3]] |
 | T-1401 | 문서가 아닌 텍스트는 이유를 알리고, 읽히지 않는 JSON이면 괄호 수를 덧붙인다 | [[01-requirements#^r-web\|R-WEB-11]], [[ux-decisions\|UX JP3]] |
+| T-2710 | opening a .nsd file imports it as a new unsaved document and tells what was left out | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2711 | a dropped .nsd file imports the same way, in the screen language | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2712 | a .nsd file that is not Structorizer leaves the open document as it is | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2713 | an edited new document is asked about before a .nsd file replaces it | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2714 | the export command sits in the export submenu, named by what it exports | [[01-requirements#^r-exp\|R-EXP-05]] |
 
 ^t-apps-web-src-shell-web-shell-test-ts
 
@@ -2190,7 +2196,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [단위] `apps/web/src/files/export-command.test.ts`
 
-PNG 내보내기 명령. Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-01]].
+PNG 내보내기 명령. Vitest · 테스트 10개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-01]], [[01-requirements#^r-exp|R-EXP-05]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2199,6 +2205,11 @@ PNG 내보내기 명령. Vitest · 테스트 5개. 파일 전체가 확인하는
 | T-0743 | Chromium에서는 사용자가 고른 곳에 PNG를 쓴다 | [[01-requirements#^r-exp\|R-EXP-01]] |
 | T-0744 | 저장 대화 상자를 닫으면 아무것도 내보내지 않고 아무 말도 하지 않는다 | - |
 | T-0745 | 실패한 내보내기는 기록하고 사용자에게 알린다 | [[01-requirements#^r-exp\|R-EXP-01]] |
+| T-2706 | is the document name with .nsd when the document has one diagram | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2707 | is the diagram name when there are several: the Method name, an Event on one line, or the document name without a header | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2708 | without File System Access, downloads the selected diagram as UTF-8 XML | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2709 | in Chromium, asks where first with a .nsd type, then writes the text | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2716 | closing the save dialog writes nothing, and a diagram that cannot be written is logged and told | [[01-requirements#^r-exp\|R-EXP-05]] |
 
 ^t-apps-web-src-files-export-command-test-ts
 
@@ -2243,7 +2254,7 @@ PNG 내보내기의 크기 · PNG 렌더링. Vitest · 테스트 8개.
 | --- | --- | :---: |
 | T-0750 | 06-web 1: 텍스트를 이름과 미디어 타입으로 내려받는다 | - |
 | T-0751 | blob을 그대로 내려받는다 | [[01-requirements#^r-exp\|R-EXP-01]] |
-| T-0752 | .ns.svg와 .ns 파일을 보여 주고, 고른 것을 준다 | [[01-requirements#^r-web\|R-WEB-02]] |
+| T-0752 | offers .ns.svg, .ns and Structorizer .nsd files and gives the chosen one | [[01-requirements#^r-web\|R-WEB-02]] |
 | T-0753 | 선택 창을 닫으면 null을 준다 | - |
 | T-0754 | 파일 없이 온 변경은 null을 준다 | - |
 | T-0972 | 파일에서 가져오기…는 여러 파일을 고르게 하고 모두 반환하며, 닫으면 아무것도 반환하지 않는다 | [[ux-decisions\|UX BS4]] |
@@ -2252,7 +2263,7 @@ PNG 내보내기의 크기 · PNG 렌더링. Vitest · 테스트 8개.
 
 ### [단위] `apps/web/src/files/file-name.test.ts`
 
-파일 이름. Vitest · 테스트 6개.
+파일 이름. Vitest · 테스트 8개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2262,6 +2273,8 @@ PNG 내보내기의 크기 · PNG 렌더링. Vitest · 테스트 8개.
 | T-0386 | 파일 시스템이 거절하는 문자를 바꾸고, 빈 이름이면 기본 이름을 쓴다 | - |
 | T-0387 | PNG의 이름을 문서 이름으로 짓는다 | [[01-requirements#^r-exp\|R-EXP-01]] |
 | T-0388 | 저장하지 않은 동안 탭 제목의 이름 앞에 ●를 붙인다 | [[ux-decisions\|UX W3]] |
+| T-2701 | tells a Structorizer file by its .nsd extension, whatever the case | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2702 | names the imported document after the file, as a new .ns.svg | [[01-requirements#^r-exp\|R-EXP-05]] |
 
 ^t-apps-web-src-files-file-name-test-ts
 
@@ -2272,7 +2285,7 @@ File System Access(06-web 1). Vitest · 테스트 13개.
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0755 | 06-web 1: 브라우저에 두 파일 선택 창이 모두 있을 때만 있다 | - |
-| T-0756 | 열기 대화 상자는 .ns.svg나 .ns 파일 하나를 보이고 그 핸들을 준다 | [[01-requirements#^r-web\|R-WEB-02]] |
+| T-0756 | the open dialog shows one .ns.svg, .ns or Structorizer .nsd file and gives its handle | [[01-requirements#^r-web\|R-WEB-02]] |
 | T-0757 | 대화 상자를 닫는 것은 실패가 아니고, 다른 오류는 실패다 | - |
 | T-0758 | 파일을 주지 않은 열기 대화 상자는 null을 준다 | - |
 | T-0759 | 저장 대화 상자는 이름을 제안하고 형식으로 거른다 | [[01-requirements#^r-exp\|R-EXP-01]] |
@@ -2286,6 +2299,18 @@ File System Access(06-web 1). Vitest · 테스트 13개.
 | T-0767 | 파일과 폴더를 가린다 | - |
 
 ^t-apps-web-src-files-file-system-access-test-ts
+
+### [단위] `apps/web/src/files/nsd-import.test.ts`
+
+The note after importing a Structorizer file (R-EXP-05). Vitest · 테스트 3개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-05]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2703 | says only that the file was imported when nothing was left out | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2704 | lists what was left out in Korean, with the topic particle of the last item | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2705 | lists what was left out in English and German with the right plurals | [[01-requirements#^r-exp\|R-EXP-05]] |
+
+^t-apps-web-src-files-nsd-import-test-ts
 
 ### [단위] `apps/web/src/files/pasted-document.test.ts`
 
@@ -2781,7 +2806,7 @@ minimal XML reader. Vitest · 테스트 3개.
 
 ### [단위] `packages/editor/src/create-editor-export.test.ts`
 
-editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + happy-dom · 테스트 12개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-02]], [[01-requirements#^r-fmt|R-FMT-10]], [[01-requirements#^r-fmt|R-FMT-09]].
+editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + happy-dom · 테스트 13개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-02]], [[01-requirements#^r-fmt|R-FMT-10]], [[01-requirements#^r-fmt|R-FMT-09]], [[01-requirements#^r-exp|R-EXP-05]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2797,6 +2822,7 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 | T-1041 | 파일을 열 때 그 이름과 함께 알린다 | - |
 | T-1042 | 그런 파일이 열린 문서를 바꿀 때도 알린다 | - |
 | T-1043 | 앱이 저장한 그대로의 파일에는 알리지 않는다 | - |
+| T-2700 | is the diagram that holds the selection, the first one when none is selected | [[01-requirements#^r-exp\|R-EXP-05]] |
 
 ^t-packages-editor-src-create-editor-export-test-ts
 

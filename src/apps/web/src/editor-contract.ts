@@ -3,7 +3,7 @@
 // They are the members the shell calls, written after 03-editor 6, so the editor's own types
 // (which have more members) can be passed wherever these are expected.
 
-import type { Doc, Rendering } from '@ariadne-nsd/core';
+import type { Content, Doc, Id, Rendering } from '@ariadne-nsd/core';
 
 /** A screen string. The shell passes plain text (from its own catalog). */
 export type Message =
@@ -81,7 +81,8 @@ export type MenuPlace = {
 /** One command (03-editor 5). The shell's commands do not read the context. */
 export type CommandSpec = {
   readonly id: string;
-  readonly title: Message;
+  /** A function when the title depends on the situation (the editor's own commands do the same). */
+  readonly title: Message | (() => Message);
   readonly keys: ReadonlyArray<string>;
   readonly menu?: MenuPlace;
   readonly toolbar?: { readonly group: number; readonly order: number; readonly icon: string };
@@ -110,6 +111,8 @@ export type EditorHandle = {
   /** The current rendering (layout, scene, drawing): for print and PDF (R-EXP-03). */
   rendering(): Rendering;
   snapshot(): string;
+  /** The content and the diagram the Structorizer export writes: the selected one, or the first. */
+  exportTarget(): { readonly content: Content; readonly diagramId: Id };
   save(): Promise<WriteResult>;
   setReadOnly(readOnly: boolean, reason?: ReadOnlyReason): void;
   setAppearance(appearance: Appearance): void;

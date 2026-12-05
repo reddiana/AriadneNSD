@@ -112,6 +112,7 @@ const shell = createWebShell({
     : {}),
   fontFile: async () => (await saveFonts()).ttf,
   languageTag: navigator.language,
+  headStyle: () => rememberedHeadStyle(settings),
   print: printer.print,
 });
 

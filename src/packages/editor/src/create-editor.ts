@@ -36,6 +36,8 @@ import { installStyles } from './dom/styles';
 import { createSystemClipboard } from './dom/system-clipboard';
 import type { BlockCommandTitleKey, EditorMessage, Message } from './i18n/messages';
 import { formatMessage } from './i18n/messages';
+import { indexDoc } from './model/doc-index';
+import { diagramOf } from './state/selection';
 import { keyBindings } from './input/keys';
 import { cachedFonts, serializeDocument, serializeImage, snapshotDocument } from './save/serialize';
 import type { ClipboardPort, Timers } from './session/session';
@@ -493,6 +495,11 @@ export function createEditor(options: EditorOptions): EditorHandle {
     serializeImage: () => serializeImage(saveSource(), fonts),
     rendering: () => session.rendering,
     snapshot: () => snapshotDocument({ doc: session.state.doc, kept: session.kept }),
+    exportTarget: () => {
+      const { content } = session.state.doc;
+      const selected = diagramOf(indexDoc(content), session.state.selection);
+      return { content, diagramId: selected ?? content.diagrams[0]?.id ?? '' };
+    },
     save,
     setReadOnly: (readOnly, reason) => {
       readOnlyReason = readOnly ? reason : undefined;
