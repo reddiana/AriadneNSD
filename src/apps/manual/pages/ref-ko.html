@@ -27,17 +27,28 @@
     블록 안의 텍스트는 자유롭게 적습니다. 코드든 문장이든 됩니다. 텍스트는 자동으로 줄을 바꾸지
     않으니, 길면 <kbd>Shift</kbd>+<kbd>Enter</kbd>로 나눕니다. If · Case · 반복 블록의 조건은 조건
     칸(While · If · Case는 위, Do-While은 아래)에 적습니다. 빈 칸의 <code>∅</code>는 "여기는 비어
-    있음"이라는 표시입니다. 병렬 처리는 위 띠에 텍스트를 적을 수 있고(비워 두어도 됨), 무한 반복에는
-    텍스트가 없습니다.
+    있음"이라는 표시입니다. 무한 반복에는 텍스트가 없습니다.
   </p>
   <div class="pair">
     <figure>
-      <img src="../img/ko/ref-blocks.png" alt="처리, If, Case, While, Do-While 블록" />
-      <figcaption>위에서부터 처리 · If · Case · While · Do-While</figcaption>
+      <img src="../img/ko/ref-if.png" alt="n mod 2 = 0이면 짝수, 아니면 홀수를 출력" />
+      <figcaption>If: 짝수와 홀수</figcaption>
     </figure>
     <figure>
-      <img src="../img/ko/ref-blocks-more.png" alt="무한 반복 안에 If와 탈출, 그 아래 병렬 처리" />
-      <figcaption>무한 반복 안의 If에 탈출, 그 아래 분기 둘의 병렬 처리</figcaption>
+      <img src="../img/ko/ref-case.png" alt="score / 10이 10, 9면 A, 8이면 B, 그 밖은 F" />
+      <figcaption>Case: 점수로 등급</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/ko/ref-while.png" alt="n이 0보다 큰 동안 n을 출력하고 하나 줄임" />
+      <figcaption>While: 10부터 거꾸로 세기</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/ko/ref-dowhile.png" alt="1에서 100 사이의 수가 들어올 때까지 다시 물음" />
+      <figcaption>Do-While: 1~100이 들어올 때까지 다시 묻기</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/ko/ref-loop-exit.png" alt="명령을 읽어 실행하다가 끝이면 break" />
+      <figcaption>무한 반복과 탈출: "끝"을 넣을 때까지 명령 실행</figcaption>
     </figure>
   </div>
   <div class="tbl">
@@ -89,14 +100,17 @@
         <td><kbd>x</kbd> (삽입에만)</td>
       </tr>
       <tr>
-        <td>병렬 처리</td>
-        <td>분기들이 함께 돌고, 모두 끝나야 다음 블록으로. 분기에는 라벨이 없고 둘 이상</td>
-        <td><kbd>t</kbd></td>
-      </tr>
-      <tr>
         <td>호출</td>
         <td>같은 문서의 Method를 호출</td>
         <td><kbd>c</kbd></td>
+      </tr>
+      <tr>
+        <td>병렬 처리 (드물게 씀)</td>
+        <td>
+          분기들이 함께 돌고, 모두 끝나야 다음 블록으로. 분기에는 라벨이 없고 둘 이상. 위 띠에
+          텍스트를 적을 수 있음(비워 두어도 됨)
+        </td>
+        <td><kbd>t</kbd></td>
       </tr>
     </table>
   </div>
@@ -289,21 +303,38 @@
   <h2>감싸기 · 풀기, 분기 삽입</h2>
   <p>
     감싸기는 선택한 블록들을 새 제어 블록 안에 넣습니다(If는 참 분기, Case는 첫 분기에). 풀기는
-    반대로 껍데기만 없애고 안의 블록을 남깁니다. Case의 분기는 분기 라벨을 선택하고 블록처럼
-    삽입하고 삭제합니다. default는 늘 맨 오른쪽입니다. 병렬 처리의 분기도 같은 키로 다루며(분기를
-    선택한 채), 분기는 둘 아래로 줄지 않습니다. 병렬 처리로 감싸면 선택한 블록이 첫 분기에
-    들어갑니다. 블록을 분기 라벨의 왼쪽 · 오른쪽 가장자리에 끌어 놓으면 그 쪽에 새 분기를 만들어 그
-    안에 넣습니다.
+    반대로 껍데기만 없애고 안의 블록을 남깁니다.
   </p>
   <div class="pair">
     <figure>
-      <img src="../img/ko/ref-branch-label.png" alt="Case의 분기 라벨 1을 선택" />
-      <figcaption>Case의 분기 라벨 <code>1</code>을 선택한 채</figcaption>
+      <img src="../img/ko/ref-wrap-before.png" alt="y ← 100 / x와 print(y)를 선택" />
+      <figcaption>아래 두 블록을 선택한 채</figcaption>
+    </figure>
+    <span class="to" aria-hidden="true">⇄</span>
+    <figure>
+      <img src="../img/ko/ref-wrap-after.png" alt="두 블록이 If x ≠ 0의 참 분기에 들어감" />
+      <figcaption>
+        <kbd>s</kbd> <kbd>i</kbd>로 If로 감싸고 <code>x ≠ 0</code>을 적음. 풀면(<kbd>ds</kbd>)
+        왼쪽으로 돌아감
+      </figcaption>
+    </figure>
+  </div>
+  <p>
+    Case의 분기는 분기 라벨을 선택하고 블록처럼 삽입하고 삭제합니다. default는 늘 맨 오른쪽입니다.
+    블록을 분기 라벨의 왼쪽 · 오른쪽 가장자리에 끌어 놓으면 그 쪽에 새 분기를 만들어 그 안에
+    넣습니다.
+  </p>
+  <div class="pair">
+    <figure>
+      <img src="../img/ko/ref-branch-label.png" alt="Case의 분기 라벨 8을 선택" />
+      <figcaption>등급 Case의 분기 라벨 <code>8</code>을 선택한 채</figcaption>
     </figure>
     <span class="to" aria-hidden="true">→</span>
     <figure>
-      <img src="../img/ko/ref-branch-added.png" alt="1 오른쪽에 새 분기 3" />
-      <figcaption><kbd>o</kbd>로 오른쪽에 분기를 삽입하고 <code>3</code>을 적음</figcaption>
+      <img src="../img/ko/ref-branch-added.png" alt="8 오른쪽에 새 분기 7" />
+      <figcaption>
+        <kbd>o</kbd>로 오른쪽에 분기를 삽입하고 <code>7</code>을 적음. 새 분기는 비어 있음
+      </figcaption>
     </figure>
   </div>
   <div class="tbl">
@@ -343,8 +374,12 @@
     </table>
   </div>
   <p class="tip">
-    If의 분기 라벨에서 분기를 삽입하면 Case로 바꿀지 묻습니다. If의 참 · 거짓을 맞바꾸면(이동)
-    조건은 그대로라 뜻이 바뀌니 조건을 수정하세요.
+    If의 분기 라벨에서 분기를 삽입하면 If가 Case로 바뀝니다(실행 취소 한 번으로 되돌림). If의 참 ·
+    거짓을 맞바꾸면(이동) 조건은 그대로라 뜻이 바뀌니 조건을 수정하세요.
+  </p>
+  <p class="tip">
+    병렬 처리의 분기도 같은 키로 다룹니다(분기를 선택한 채). 분기는 둘 아래로 줄지 않고, 병렬 처리로
+    감싸면 선택한 블록이 첫 분기에 들어갑니다.
   </p>
 </section>
 

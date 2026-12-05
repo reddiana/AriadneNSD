@@ -36,28 +36,34 @@
     Verzweigung, einer Fallauswahl oder einer Schleife steht in ihrer Bedingungszelle (oben, bei der
     Do-While-Schleife unten). Text wird nicht von selbst umbrochen; lange Zeilen brechen Sie mit
     <kbd>Shift</kbd>+<kbd>Enter</kbd> um. Das <code>∅</code> in einer leeren Zelle bedeutet „hier
-    steht nichts“. Eine Parallelverarbeitung kann in ihrem oberen Streifen Text haben (oder keinen);
-    eine Endlosschleife hat keinen Text.
+    steht nichts“. Eine Endlosschleife hat keinen Text.
   </p>
   <div class="pair">
     <figure>
-      <img
-        src="../img/de/ref-blocks.png"
-        alt="Anweisung, Verzweigung, Fallauswahl, While-Schleife und Do-While-Schleife"
-      />
-      <figcaption>
-        Von oben: Anweisung · Verzweigung · Fallauswahl · While-Schleife · Do-While-Schleife
-      </figcaption>
+      <img src="../img/de/ref-if.png" alt="Wenn n mod 2 = 0, gerade ausgeben, sonst ungerade" />
+      <figcaption>Verzweigung: gerade oder ungerade</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/de/ref-case.png" alt="score / 10 ist 10, 9: A; 8: B; sonst F" />
+      <figcaption>Fallauswahl: eine Note aus Punkten</figcaption>
     </figure>
     <figure>
       <img
-        src="../img/de/ref-blocks-more.png"
-        alt="Eine Endlosschleife mit einer Verzweigung und einem Aussprung, darunter eine Parallelverarbeitung"
+        src="../img/de/ref-while.png"
+        alt="Solange n größer als 0 ist, n ausgeben und herunterzählen"
       />
-      <figcaption>
-        Ein Aussprung in einer Verzweigung innerhalb einer Endlosschleife, danach eine
-        Parallelverarbeitung mit zwei Zweigen
-      </figcaption>
+      <figcaption>While-Schleife: von 10 herunterzählen</figcaption>
+    </figure>
+    <figure>
+      <img src="../img/de/ref-dowhile.png" alt="Erneut fragen, bis eine Zahl von 1 bis 100 kommt" />
+      <figcaption>Do-While-Schleife: fragen, bis die Zahl zwischen 1 und 100 liegt</figcaption>
+    </figure>
+    <figure>
+      <img
+        src="../img/de/ref-loop-exit.png"
+        alt="Befehle lesen und ausführen; bei ende abbrechen"
+      />
+      <figcaption>Endlosschleife und Aussprung: Befehle ausführen bis „ende“</figcaption>
     </figure>
   </div>
   <div class="tbl">
@@ -114,17 +120,18 @@
         <td><kbd>x</kbd> (nur zum Einfügen)</td>
       </tr>
       <tr>
-        <td>Parallelverarbeitung</td>
-        <td>
-          Ihre Zweige laufen gleichzeitig, und alle sind beendet, bevor der nächste Block beginnt.
-          Die Zweige haben keine Beschriftung; es sind zwei oder mehr
-        </td>
-        <td><kbd>t</kbd></td>
-      </tr>
-      <tr>
         <td>Aufruf</td>
         <td>Ruft eine Methode desselben Dokuments auf</td>
         <td><kbd>c</kbd></td>
+      </tr>
+      <tr>
+        <td>Parallelverarbeitung (selten gebraucht)</td>
+        <td>
+          Ihre Zweige laufen gleichzeitig, und alle sind beendet, bevor der nächste Block beginnt.
+          Die Zweige haben keine Beschriftung; es sind zwei oder mehr. Der obere Streifen kann Text
+          haben (oder keinen)
+        </td>
+        <td><kbd>t</kbd></td>
       </tr>
     </table>
   </div>
@@ -337,26 +344,45 @@
   <p>
     Umschließen setzt die ausgewählten Blöcke in einen neuen Kontrollblock (in den ja-Zweig einer
     Verzweigung, in den ersten Zweig einer Fallauswahl). „Umschließung aufheben“ entfernt die Hülle
-    und behält, was darin steht. Die Zweige einer Fallauswahl fügen Sie wie Blöcke ein und löschen
-    sie ebenso, während ihre Beschriftung ausgewählt ist. Der sonst-Zweig steht immer ganz rechts.
-    Die Zweige einer Parallelverarbeitung nehmen dieselben Tasten an, wenn der Zweig ausgewählt ist,
-    und es bleiben immer mindestens zwei. Beim Umschließen mit einer Parallelverarbeitung kommt die
-    Auswahl in ihren ersten Zweig. Ziehen Sie einen Block auf den linken oder rechten Rand einer
-    Zweigbeschriftung, entsteht auf dieser Seite ein neuer Zweig, in den der Block kommt.
+    und behält, was darin steht.
+  </p>
+  <div class="pair">
+    <figure>
+      <img src="../img/de/ref-wrap-before.png" alt="y ← 100 / x und print(y) ausgewählt" />
+      <figcaption>Die unteren zwei Blöcke sind ausgewählt</figcaption>
+    </figure>
+    <span class="to" aria-hidden="true">⇄</span>
+    <figure>
+      <img
+        src="../img/de/ref-wrap-after.png"
+        alt="Die zwei Blöcke im ja-Zweig der Verzweigung x ≠ 0"
+      />
+      <figcaption>
+        <kbd>s</kbd> <kbd>i</kbd> umschließt sie mit einer Verzweigung, Bedingung
+        <code>x ≠ 0</code>. Aufheben (<kbd>ds</kbd>) führt zurück
+      </figcaption>
+    </figure>
+  </div>
+  <p>
+    Die Zweige einer Fallauswahl fügen Sie wie Blöcke ein und löschen sie ebenso, während ihre
+    Beschriftung ausgewählt ist. Der sonst-Zweig steht immer ganz rechts. Ziehen Sie einen Block auf
+    den linken oder rechten Rand einer Zweigbeschriftung, entsteht auf dieser Seite ein neuer Zweig,
+    in den der Block kommt.
   </p>
   <div class="pair">
     <figure>
       <img
         src="../img/de/ref-branch-label.png"
-        alt="Die Zweigbeschriftung 1 der Fallauswahl ist ausgewählt"
+        alt="Die Zweigbeschriftung 8 der Fallauswahl ist ausgewählt"
       />
-      <figcaption>Die Beschriftung <code>1</code> der Fallauswahl ist ausgewählt</figcaption>
+      <figcaption>Die Beschriftung <code>8</code> der Noten-Fallauswahl ist ausgewählt</figcaption>
     </figure>
     <span class="to" aria-hidden="true">→</span>
     <figure>
-      <img src="../img/de/ref-branch-added.png" alt="Ein neuer Zweig 3 rechts von 1" />
+      <img src="../img/de/ref-branch-added.png" alt="Ein neuer Zweig 7 rechts von 8" />
       <figcaption>
-        <kbd>o</kbd> fügt rechts davon einen Zweig mit der Beschriftung <code>3</code> ein
+        <kbd>o</kbd> fügt rechts einen Zweig ein, beschriftet mit <code>7</code>. Der neue Zweig ist
+        leer
       </figcaption>
     </figure>
   </div>
@@ -398,10 +424,15 @@
     </table>
   </div>
   <p class="tip">
-    Wenn Sie an der Beschriftung einer Verzweigung einen Zweig einfügen, fragt die App, ob sie die
-    Verzweigung in eine Fallauswahl umwandeln soll. Werden der ja- und der nein-Zweig einer
-    Verzweigung vertauscht, bleibt die Bedingung gleich, und damit ändert sich die Bedeutung: Passen
-    Sie die Bedingung an.
+    Wenn Sie an der Beschriftung einer Verzweigung einen Zweig einfügen, wird die Verzweigung zu
+    einer Fallauswahl (einmal Rückgängig macht das rückgängig). Werden der ja- und der nein-Zweig
+    einer Verzweigung vertauscht, bleibt die Bedingung gleich, und damit ändert sich die Bedeutung:
+    Passen Sie die Bedingung an.
+  </p>
+  <p class="tip">
+    Die Zweige einer Parallelverarbeitung nehmen dieselben Tasten an, wenn der Zweig ausgewählt ist,
+    und es bleiben immer mindestens zwei. Beim Umschließen mit einer Parallelverarbeitung kommt die
+    Auswahl in ihren ersten Zweig.
   </p>
 </section>
 
