@@ -339,7 +339,7 @@ The requirements, design docs, decision records and session logs are all public 
 | 곳 | 계정 · 가입 | 홍보 글 | 말 · 알맞은 형식 | 메모 |
 | --- | --- | --- | --- | --- |
 | Mastodon [bildung.social](https://bildung.social/about) + `#FediLZ` | 가입은 관리자 승인제이고 가입 사유를 꼭 적어야 함(사용자 약 3,400명, 독일어. 2026-11-29 서버 API로 확인). 사유는 [[#초안 6: 독일어권 교사]]의 Mastodon 절. 승인까지 걸리는 시간은 확인 못 함. 다른 서버(mastodon.social 등)의 계정으로도 `#FediLZ`를 달 수 있음 | 서버 규칙 6개(민감 미디어 표시, 차별 · 폭력 · 괴롭힘 · 불법 · 허위 정보 금지)에 자기 홍보 금지는 없음 | 독일어, 500자. 새 사람은 `#neuhier`로 자기소개하고 프로필을 채운 뒤 다른 교사를 팔로우하며 대화함([안내](https://alwaysbeta.de/2024/12/15/online-vernetzung-fuer-lehrkraefte/)). 그림에는 대체 텍스트 | `#FediLZ`(Fediverse-Lehrerzimmer)는 교사가 도구 팁 · 자료를 나누는 해시태그([bpb](https://www.bpb.de/lernen/digitale-bildung/werkstatt/576352/das-fediverse-als-raum-politischer-bildung/)). 교사 계정 61개의 [스타터팩 "Bildung"](https://fedidevs.com/s/MTIw/)(만든 사람 @ralfa@bildung.social)에 정보 교사 계정이 여럿 있음. Struktogramm 편집기 struktog를 만든 @openpatch도 `#FediLZ #informatik`로 글을 씀 |
-| Bluesky `#twlz` | 가입 자유 | 규칙 없음 | 독일어, 300자 | `#twlz`는 Twitter 시절의 "Twitterlehrerzimmer". 독일 교사용 스타터팩 · 피드는 찾지 못했고, 교사가 얼마나 활발한지 확인 못 함. 앱에서 `twlz` · `Informatik`으로 먼저 찾아봄 |
+| Bluesky `#blueLZ` | 가입 자유. 로그아웃 상태에서는 검색이 막힘 | 규칙 없음 | 독일어, 300자 | 2026-12-06 로그인해 봄: `#twlz`(Twitter 시절의 "Twitterlehrerzimmer")는 물리 실험 계정 하나만 쓰고, 교사들은 `#blueLZ`에 날마다 씀. 수업 도구 소개(ZUM, schnipp, 미디어센터의 웹앱)도 반응을 받음. `#Informatikunterricht`에는 GI · 정보 교사 몇 명, 몇 주에 한 글. "NS 차트가 아직 쓰이나" 묻는 글(2025-11, @stiefkind.bsky.social, [Struktogramm 검색](https://bsky.app/search?q=Struktogramm))이 있음 |
 | 대학 정보교육과의 메일링 리스트: [FAU Erlangen](https://www.ddi.tf.fau.de/schule/mailingliste-fuer-informatiklehrkraefte) · [RWTH Aachen Lehrerforum](https://lists.rwth-aachen.de/mailman3/lists/lehrerforum.lists.rwth-aachen.de) · TUM(바이에른, [ILTB](https://www.edu.sot.tum.de/fileadmin/w00bed/ddi/ILTB24/DDI-TUM_ILTB.pdf)) | 구독은 열려 있음. 누가 글을 쓸 수 있는지는 확인 못 함(FAU 페이지는 봇 차단) | 대개 대학이 연수 · 자료 소식을 보내는 뉴스레터. 바깥 도구의 소개는 운영자에게 먼저 물음 | 독일어 메일, 존칭(Sie). 짧게 | 직접 올리지 않고 운영자에게 "한 줄 소개해 줄 수 있나"를 묻는 메일 → [[#초안 6: 독일어권 교사]] |
 | GI의 학교 정보교육 분과 [FA IBS](https://fa-ibs.gi.de/)와 [주별 모임](https://fa-ibs.gi.de/fachausschuss/landesfachgruppen) | 회원이 아니어도 [연락 양식](https://fa-ibs.gi.de/kontakt) · 각 모임의 대표 메일 | 받는지 확인 못 함. PDF 뉴스레터를 내는 모임이 있음(예: [작센 IBiSax](https://fg-ibisax.gi.de/fileadmin/FG/IBISATH/user_upload/News_25November.pdf)) | 독일어 메일, 존칭 | 바이에른 BIL(fg-bil.de, Abitur에 Struktogramm이 나옴) · 바덴뷔르템베르크 ILL-BW(ill-bw.de) · NRW IBN(fg-ibn.gi.de)부터. 뉴스레터에 한 줄을 부탁 |
 | [INFOS 2027](https://infos.gi.de/2027/)(GI의 "정보와 학교" 학회) | 투고는 ConfTool | 형식 가운데 "Tool-Demonstration"(수업용 도구 시연, 2 ~ 3쪽)이 따로 있음 | 독일어, LNI 템플릿, 익명 심사, CC BY-SA 4.0 | 2027-09-29 ~ 10-01 기센(Justus-Liebig-Universität). 제목 · 초록 등록 2027-03-05, 원고 2027-03-12, 결과 2027-05-21. **저자 한 명이 현장에 가야 함.** 2026-11-29 메인테이너가 뺌. 문의 Matthias Wendlandt(mw@ifig.de) → [공모](https://infos.gi.de/2027/beitragsaufruf.html) |
@@ -357,7 +357,7 @@ The requirements, design docs, decision records and session logs are all public 
 메인테이너가 Claude의 추천대로 고름: Mastodon 먼저, 글은 반말 ihr/du(메일 · 사용법은 존칭 Sie), INFOS 2027은 하지 않음(현장에 갈 수 없음)(2026-11-29).
 
 1. 지금: bildung.social 계정을 신청해 둔다(승인제). 프로필을 채우고 스타터팩 "Bildung"의 정보 교사 몇 명을 팔로우한다. 독일어 문구의 검증(본체가 agy에 맡김)이 끝나기를 기다린다.
-2. Mastodon `#FediLZ`에 피드백 요청 글. 같은 날 Bluesky `#twlz`에 짧은 글. 받은 지적을 고친다 → [[#초안 6: 독일어권 교사]]
+2. Mastodon `#FediLZ`에 피드백 요청 글. 같은 날 Bluesky `#blueLZ`에 짧은 글(2026-12-06: Mastodon 승인을 기다리는 동안 Bluesky를 먼저). 받은 지적을 고친다 → [[#초안 6: 독일어권 교사]]
 3. 고친 뒤 메일: FAU · RWTH · TUM 메일링 리스트의 운영자, GI 주별 모임(BIL · ILL-BW · IBN)에 "한 줄 소개"를 부탁. ZUM-Link에 제안.
 4. 쓰는 교사가 생긴 뒤 대학의 도구 목록 · Landesbildungsserver.
 
@@ -482,13 +482,22 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 **그림:** 갤러리의 "Euklidischer Algorithmus"를 PNG로(독일어 그림 글자). **대체 텍스트:** `Struktogramm des euklidischen Algorithmus (ggT), gezeichnet mit AriadneNSD` (AriadneNSD로 그린 유클리드 호제법(최대공약수)의 Struktogramm). 그림을 고르면 그 그림대로 고친다.
 
-### Bluesky (`#twlz`)
+### Bluesky (`#blueLZ`)
 
-(300자 안, 295자(`ariadnensd.com` 줄 포함, 2026-12-06 `.nsd`를 더해 다시 셈). Mastodon 첫 글을 줄임)
+계정 `@ariadnensd.com`(2026-12-06 가입, 가입 메일 report@ariadnensd.com, 핸들은 DNS `_atproto` TXT로 도메인에 묶음).
+
+**프로필** (소개는 256자 안, 254자. Bluesky에는 추가 칸이 없어 주소를 소개에 넣음)
+
+| 칸 | 넣을 글 | 한국어 대역 |
+| --- | --- | --- |
+| 표시 이름 | AriadneNSD | |
+| 소개 | Kostenloser Open-Source-Struktogramm-Editor im Browser – ohne Installation und Anmeldung. Ich entwickle ihn in Korea. Rückmeldungen aus dem Informatikunterricht sind willkommen, gern auch zu meinem Deutsch.<br>ariadnensd.com · github.com/reddiana/AriadneNSD | 브라우저에서 쓰는 무료 오픈 소스 Struktogramm 편집기입니다. 설치도 가입도 없습니다. 한국에서 제가 만들고 있습니다. 정보 수업에서 나온 의견을 반깁니다. 제 독일어에 대한 지적도 좋습니다. |
+
+**글** (300자 안, 297자(`ariadnensd.com` 줄 포함). Mastodon 첫 글을 줄임. 처음 초안의 `#twlz`는 2026-12-06에 보니 물리 실험 계정 하나만 쓰고 있어 `#blueLZ`로 바꿈. `#Informatikunterricht`는 300자를 넘어 뺌)
 
 | 올릴 글 | 한국어 대역 |
 | --- | --- |
-| Ich habe einen kostenlosen Open-Source-Struktogramm-Editor für den Browser gebaut: ohne Installation, ohne Anmeldung, Diagramme bleiben lokal, öffnet auch Structorizer-Dateien (.nsd). Die deutschen Texte hat eine KI übersetzt – was klingt falsch oder ungewohnt? #twlz #Informatik | 브라우저에서 쓰는 무료 오픈 소스 Struktogramm 편집기를 만들었습니다. 설치 · 가입이 없고, 다이어그램은 로컬에 남고, Structorizer 파일(.nsd)도 엽니다. 독일어 문구는 AI가 옮겼습니다. 틀리거나 어색한 곳이 있나요? |
+| Ich habe einen kostenlosen Open-Source-Struktogramm-Editor für den Browser gebaut: ohne Installation, ohne Anmeldung, Diagramme bleiben lokal, öffnet auch Structorizer-Dateien (.nsd). Die deutschen Texte hat eine KI übersetzt – was klingt falsch oder ungewohnt? #blueLZ #Informatik | 브라우저에서 쓰는 무료 오픈 소스 Struktogramm 편집기를 만들었습니다. 설치 · 가입이 없고, 다이어그램은 로컬에 남고, Structorizer 파일(.nsd)도 엽니다. 독일어 문구는 AI가 옮겼습니다. 틀리거나 어색한 곳이 있나요? |
 | ariadnensd.com | |
 
 ### 메일: 메일링 리스트 운영자 · GI 주별 모임 · ZUM
