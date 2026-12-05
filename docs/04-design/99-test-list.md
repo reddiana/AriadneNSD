@@ -17,15 +17,15 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 43 | 497 | - | 551 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 310 | - | 346 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 50 | 93 | - | 166 |
-| [[#5. 파일\|파일]] | 19 | 174 | 306 | - | 499 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 491 | - | 543 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 309 | - | 344 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 50 | 92 | - | 163 |
+| [[#5. 파일\|파일]] | 14 | 172 | 305 | - | 491 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
-| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 184 | - | 186 |
+| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 178 | - | 180 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
-| [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 89 | 298 | 1464 | 5 | 1856 |
+| [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
+| 합계 | 82 | 293 | 1447 | 5 | 1827 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 40개, 테스트 551개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 40개, 테스트 543개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -91,7 +91,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 | T-1384 | 선택한 것이 없으면 감싸기 ▾가 흐리고, 누르면 목록을 열지 않고 상태 표시줄에 이유를 알린다 | [[ux-decisions\|UX TB3]] |
 | T-1443 | 이름 호출에서 gd는 그 Method를 만들고 그리로 간다. 컨텍스트 메뉴에도 있고, 실행 취소 한 번으로 되돌린다 | [[01-requirements#^r-edit\|R-EDIT-26]], [[ux-decisions\|UX CB15]] |
 | T-1456 | 컨텍스트 메뉴의 "Method 풀어 넣고 지우기"는 블록들을 호출 자리에 넣고 Method를 지운다. 실행 취소 한 번으로 되돌린다 | [[01-requirements#^r-edit\|R-EDIT-27]], [[ux-decisions\|UX CB16]] |
-| T-2875 | `a` `y`는 Try를 삽입하고 그 try 본문의 빈 블록을 선택한다. Try에서 `Enter`는 첫 catch 라벨을 열고, 커맨드 팔레트에서 "finally 더하기"를 하면 저장한 파일에 둘 다 있다 | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2875 | `a` `y`는 Try를 삽입하고 그 try 본문의 빈 블록을 선택한다. Try에서 `Enter`는 첫 catch 라벨을 열고, 커맨드 팔레트에서 "Add finally"를 하면 저장한 파일에 둘 다 있다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 
 ^t-apps-web-e2e-editing-spec-ts
 
@@ -111,7 +111,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ### [통합] `packages/editor/src/session/engine.test.ts`
 
-텍스트의 삽입과 편집(AT-03) · 명령 뒤의 선택(03-editor 2.3) · 클립보드(AT-12) · 분기(R-EDIT-11, UX MD3) · 키와 모드(08-keymap) · 보기 전용(03-editor 6.4) · 비주얼 모드(08-keymap "Visual") · 세션 자체(03-editor 3.4, 코딩 가이드 5). Vitest · 테스트 43개. 파일 전체가 확인하는 것: [[01-requirements#^at|AT-03]], [[01-requirements#^at|AT-12]], [[01-requirements#^r-edit|R-EDIT-11]], [[ux-decisions|UX MD3]].
+텍스트의 삽입과 편집(AT-03) · 명령 뒤의 선택(03-editor 2.3) · 클립보드(AT-12) · 분기(R-EDIT-11, UX MD3) · 키와 모드(08-keymap) · 보기 전용(03-editor 6.4) · 비주얼 모드(08-keymap "Visual") · 세션 자체(03-editor 3.4, 코딩 가이드 5). Vitest · 테스트 41개. 파일 전체가 확인하는 것: [[01-requirements#^at|AT-03]], [[01-requirements#^at|AT-12]], [[01-requirements#^r-edit|R-EDIT-11]], [[ux-decisions|UX MD3]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -124,13 +124,11 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 | T-0033 | 실행 취소는 선택한 것이 아직 있으면 선택을 지킨다 | [[ux-decisions\|UX Q19]] |
 | T-0034 | 감싸면 새 블록이 선택되고 그 조건이 열린다 | [[01-requirements#^r-edit\|R-EDIT-06]] |
 | T-0035 | 안에서 풀면 선택을 지키고, 무엇을 없앴는지 알린다 | [[01-requirements#^r-edit\|R-EDIT-07]] |
-| T-0520 | 없앨 제어 블록이 없으면 "풀기"가 흐려진다 | [[01-requirements#^r-edit\|R-EDIT-07]] |
 | T-0036 | 이동한 블록은 선택된 채로 남는다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
 | T-0037 | `dd`는 잘라내고, `p`는 새 id로 선택 뒤에 붙여넣는다 | [[01-requirements#^r-edit\|R-EDIT-10]] |
 | T-0810 | ADR-0041: 텍스트로 복사하면 If의 분기 이름을 렌더링된 대로 문서의 언어로 표시한다 | - |
 | T-0038 | 다른 프로그램의 텍스트는 한 줄에 처리 블록 하나가 된다 | [[01-requirements#^at\|AT-12]] |
 | T-0039 | 사용자 정의 형식이 텍스트보다 먼저다 | [[01-requirements#^at\|AT-12]] |
-| T-0040 | 조작 규칙 "붙여넣기": 선택한 것이 없으면 블록이 끝에 간다 | [[ux-decisions\|UX PS1]] |
 | T-0041 | 08-keymap: `v` 다음 `j` `j`와 `y`는 범위를 복사한다 | - |
 | T-0042 | 분기 라벨에서 `o`는 분기를 삽입하고 그 라벨을 연다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
 | T-0043 | M87 F6: 분기가 하나 남을 때까지 삭제해도 Case를 지키고 아무것도 묻지 않는다 | - |
@@ -150,7 +148,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 | T-0542 | `v`를 다시 누르면 비주얼 모드를 떠나고, 범위는 끝난 위치로 줄어든다 | - |
 | T-0543 | `Esc`는 비주얼 모드도 같은 방법으로 떠나되, 선택은 풀지 않는다 | - |
 | T-0544 | 비주얼 모드에서 명령 키는 범위에 실행되고 비주얼 모드를 끝낸다 | - |
-| T-0811 | ADR-0041: rerender는 문서의 언어로 다시 그리고, 내용과 실행 취소는 그대로 둔다 | - |
+| T-0811 | ADR-0041: rerender는 문서를 새 렌더링과 레이아웃으로 다시 그리고, 내용과 실행 취소는 그대로 둔다 | - |
 | T-0550 | 불변식을 깨는 내용은 받지 않고, 문제를 기록하고 알린다 | - |
 | T-0551 | 되돌릴 것이 없는 실행 취소나 다시 실행은 그렇다고 알리고 false를 반환한다 | - |
 | T-0552 | 입력란 %j는 열 수 없다: %s | - |
@@ -194,7 +192,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ### [단위] `packages/core/src/commands/branch.test.ts`
 
-Case의 분기 · If와 Case의 변환 · 빠진 default 분기. Vitest · 테스트 11개. 파일 전체가 확인하는 것: [[ux-decisions|UX MD3]], [[ux-decisions|UX CD1]].
+Case의 분기 · If와 Case의 변환 · 빠진 default 분기. Vitest · 테스트 10개. 파일 전체가 확인하는 것: [[ux-decisions|UX MD3]], [[ux-decisions|UX CD1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -203,7 +201,6 @@ Case의 분기 · If와 Case의 변환 · 빠진 default 분기. Vitest · 테�
 | T-0056 | If에 분기를 삽입하면 Case로 바꿀지 묻는다(UX MD3) | [[01-requirements#^r-edit\|R-EDIT-11]] |
 | T-0057 | 분기를 그 블록째 삭제하고, 분기가 하나 남아도 Case로 남는다(M87 F6) | [[01-requirements#^r-edit\|R-EDIT-11]] |
 | T-0058 | default와 마지막 분기, 그리고 If의 분기는 삭제할 수 없다(UX MD3) | [[01-requirements#^r-edit\|R-EDIT-11]] |
-| T-0059 | default가 없는 Case에서 삭제할 때는 묻지 않는다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
 | T-0060 | 분기 하나와 default만 있는 Case는 id를 지킨 채 If가 된다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
 | T-0061 | 분기가 꼭 하나이고 default가 있는 Case만 바뀐다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
 | T-0062 | If는 참과 default 사이에 새 분기가 든 Case가 된다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
@@ -214,7 +211,7 @@ Case의 분기 · If와 Case의 변환 · 빠진 default 분기. Vitest · 테�
 
 ### [단위] `packages/core/src/commands/call.test.ts`
 
-editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vitest · 테스트 31개.
+editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vitest · 테스트 30개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -224,7 +221,6 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 | T-0068 | 아무것도 받지 않는 Method는 빈 인자로 호출할 수 있다 | [[01-requirements#^r-blk\|R-BLK-07]] |
 | T-0069 | 이름을 입력해 호출한 블록은 적힌 그대로 편집한다 | [[01-requirements#^r-blk\|R-BLK-08]] |
 | T-0070 | 01-model 4: 같은 텍스트면 내용은 그대로다 | - |
-| T-1432 | Method가 없어진 호출 블록은 이름 호출이 되고 편집할 수 있다 | - |
 | T-0072 | 호출 블록이 아닌 블록과 정의되지 않은 블록은 거절한다 | - |
 | T-0073 | 01-model 1.5: 이름 호출은 다시 Method를 호출할 수 있고, 적어 둔 것은 그대로 남는다 | - |
 | T-0074 | 01-model 1.5: Method를 바꾸며 인자와 결과를 지킨다 | - |
@@ -410,7 +406,7 @@ extractMethod(새 Method로 빼기). Vitest · 테스트 13개.
 
 ### [단위] `packages/core/src/commands/insert.test.ts`
 
-블록 삽입(insertBlock). Vitest · 테스트 15개.
+블록 삽입(insertBlock). Vitest · 테스트 14개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -422,7 +418,6 @@ extractMethod(새 Method로 빼기). Vitest · 테스트 13개.
 | T-0143 | besideEmpty이면 처리 블록이 빈 블록 옆에 간다 | [[ux-decisions\|UX KP2]] |
 | T-2012 | ADR-0054: besideEmpty이면 제어 블록과 붙여넣은 블록도 빈 블록 옆으로 간다 | - |
 | T-0144 | 분기의 블록을 선택했으면 그 분기 안에 삽입한다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
-| T-0145 | 다이어그램 본문의 끝에, 접기 영역 밖에 삽입한다(선택한 것이 없을 때의 자리) | [[01-requirements#^r-edit\|R-EDIT-01]] |
 | T-0146 | 01-model 4.3 (UX MD1): 안의 블록을 선택했을 때 접기의 끝에 삽입한 블록은 접기에 든다 | - |
 | T-1500 | 조작 규칙 7: 본문 끝에 드롭한 블록은 거기서 끝나는 접기 영역 밖에 놓인다 | - |
 | T-1583 | 조작 규칙 7: 접기 영역의 가장자리에 드롭한 블록은 그 밖에, 둘러싼 접기 영역들 안에 남는다 | - |
@@ -719,7 +714,7 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/commands/command-table.test.ts`
 
-명령 표(조작 규칙 "명령마다 받는 대상", C1; ADR-0054). Vitest · 테스트 9개. 파일 전체가 확인하는 것: [[ux-decisions|UX TG7]].
+명령 표(조작 규칙 "명령마다 받는 대상", C1; ADR-0054). Vitest · 테스트 8개. 파일 전체가 확인하는 것: [[ux-decisions|UX TG7]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -727,7 +722,6 @@ id. Vitest · 테스트 5개.
 | T-2116 | 행이 적용될 수 있는 선택의 종류는 그 행이 받는 것과 올라가는 곳에서 나온다 | - |
 | T-2113 | 분기 안의 블록에서는 분기가 움직이고 상태 표시줄이 이름을 알리며, 분기 라벨에서는 아무 말도 하지 않는다 | [[ux-decisions\|UX TG7]] |
 | T-2117 | 병렬 블록의 분기에는 이름 붙일 라벨이 없고, 바꾼 If의 안내는 남는다 | [[ux-decisions\|UX TG7]] |
-| T-2118 | 분기 밖에서는 옆으로 이동할 수 없고, 그 까닭을 알린다 | [[ux-decisions\|UX TG7]] |
 | T-2114 | 빈 default 칸에서는 그 Case를 담은 분기가 움직이고, 어느 분기에도 없는 Case는 거절한다 | [[ux-decisions\|UX TG7]] |
 | T-2115 | 복사는 분기의 블록을 가져가고, 거기에 만든 접기 영역이 그것을 담는다 | [[ux-decisions\|UX TG7]] |
 | T-2208 | 조작 규칙 4: 펼친 호출 블록 안에 보이는 접힌 분기에 접기 영역을 만들면 분기가 펼쳐져 영역이 보이고 그 이름이 열린다 | - |
@@ -759,7 +753,7 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/commands/editor-commands.test.ts`
 
-명령을 쓸 수 있는지와 거절(03-editor 5, 02-interaction-rules). Vitest · 테스트 57개. 파일 전체가 확인하는 것: [[ux-decisions|UX BL2]], [[ux-decisions|UX HC1]], [[ux-decisions|UX PS1]], [[ux-decisions|UX Q8]], [[01-requirements#^r-web|R-WEB-11]], [[ux-decisions|UX JP1]], [[ux-decisions|UX BL3]], [[ux-decisions|UX UN3]], [[ux-decisions|UX CB18]].
+명령을 쓸 수 있는지와 거절(03-editor 5, 02-interaction-rules). Vitest · 테스트 56개. 파일 전체가 확인하는 것: [[ux-decisions|UX BL2]], [[ux-decisions|UX HC1]], [[ux-decisions|UX PS1]], [[ux-decisions|UX Q8]], [[01-requirements#^r-web|R-WEB-11]], [[ux-decisions|UX JP1]], [[ux-decisions|UX BL3]], [[ux-decisions|UX UN3]], [[ux-decisions|UX CB18]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -794,7 +788,6 @@ id. Vitest · 테스트 5개.
 | T-0564 | default 분기 뒤에 더한 분기는 그 앞에 가고, 사용자에게 그렇다고 알린다 | - |
 | T-0565 | 헤더 뒤에 선택한 것이 없으면 새 블록은 그 다이어그램의 끝에 간다 | - |
 | T-0566 | 분기 하나와 default가 있는 Case는 If가 되고, 선택된 채로 남는다 | - |
-| T-0567 | 헤더에서 `Delete`는 헤더를 없애고 첫 블록을 선택한다 | - |
 | T-0568 | 빈 default 칸에 붙여넣으면 붙여넣은 블록을 담은 default 분기가 생긴다 | - |
 | T-0569 | 클립보드를 읽는 동안 문서가 보기 전용이 되면 붙여넣기를 버린다 | - |
 | T-0570 | 빈 클립보드를 붙여넣으면 그렇다고 알린다 | - |
@@ -955,7 +948,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [단위] `packages/editor/src/try-block.test.ts`
 
-편집기의 Try 블록(R-BLK-16, ADR-0058). Vitest · 테스트 29개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
+편집기의 Try 블록(R-BLK-16, ADR-0058). Vitest · 테스트 28개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -978,14 +971,13 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-2866 | 메뉴와 커맨드 팔레트에는 Try 명령이 있고, 툴바에는 Try 아이콘이 없다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2867 | catch에서 `o` · `O`는 그 뒤나 앞에 catch를 삽입하고 라벨을 연다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2876 | catch에서 분기 삽입 명령은 catch 아래, catch 위라고 말한다 | [[01-requirements#^r-blk\|R-BLK-16]] |
-| T-2868 | finally에서 `o`는 마지막 catch 뒤에 catch를 삽입한다 | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2868 | finally에서 `o`는 마지막 catch 뒤에 catch를 삽입하고 그것이 finally 위에 들어갔다고 알리며, `O`는 아무 말도 하지 않는다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2877 | 위 · 아래는 왼쪽 · 오른쪽처럼 catch를 catch들 사이에서 이동한다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2878 | finally는 위 · 아래 · 옆으로 이동하지 않고, 그 까닭을 말한다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2879 | catch들의 양 끝에서 왼쪽 · 오른쪽은 첫 catch, 마지막 catch라고 알린다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2880 | Case 라벨에서 위 · 아래는 여전히 거절되고, catch 안에서는 블록을 이동한다 | [[01-requirements#^r-blk\|R-BLK-16]] |
-| T-2881 | finally에서 `o`는 catch가 그 위에 들어갔다고 알리고, `O`는 아무 말도 하지 않는다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2869 | 하나뿐인 catch의 삭제는 알림과 함께 거절되고, 둘이면 된다 | [[01-requirements#^r-blk\|R-BLK-16]] |
-| T-2870 | 선택한 finally를 삭제하면 없어지고, catch는 catch들 사이에서만 이동한다 | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2870 | 선택한 finally를 삭제하면 없어지고 마지막 catch가 선택된다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2871 | "finally 더하기"는 빈 finally를 더하고 그 빈 블록을 선택한다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2872 | "finally 더하기"는 catch 라벨이나 그 안의 블록에서 되고, finally가 있으면 안 된다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 
@@ -993,7 +985,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 28개, 테스트 346개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 28개, 테스트 344개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1011,7 +1003,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [통합] `packages/editor/src/session/diagrams.test.ts`
 
-헤더 선택(조작 규칙 2 "키보드로 이동하고 삽입하기") · 헤더 이름 편집(조작 규칙 "Event 헤더", "Method 헤더") · 헤더와 다이어그램의 명령(조작 규칙 "새 Method로 빼기와 새 다이어그램") · 새 Method로 빼기(조작 규칙 "새 Method로 빼기와 새 다이어그램") · 호출 블록(조작 규칙 "호출 블록"). Vitest · 테스트 30개.
+헤더 선택(조작 규칙 2 "키보드로 이동하고 삽입하기") · 헤더 이름 편집(조작 규칙 "Event 헤더", "Method 헤더") · 헤더와 다이어그램의 명령(조작 규칙 "새 Method로 빼기와 새 다이어그램") · 새 Method로 빼기(조작 규칙 "새 Method로 빼기와 새 다이어그램") · 호출 블록(조작 규칙 "호출 블록"). Vitest · 테스트 29개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1031,13 +1023,12 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-0220 | `Shift`+`Delete`는 다이어그램을 삭제하고, 하나뿐인 다이어그램은 삭제할 수 없다 | [[01-requirements#^r-edit\|R-EDIT-18]] |
 | T-0221 | 헤더에서 `Alt`+방향키는 같은 종류 안에서 다이어그램을 이동한다 | [[ux-decisions\|UX Q6]] |
 | T-0854 | 블록에서 `m`을 누르면 새 Method를 만들고 이름 칸을 열며 상태 표시줄에 알린다 | [[01-requirements#^r-edit\|R-EDIT-19]] |
-| T-0855 | 새 Method는 뺀 Method 뒤에, Event에서 빼면 Method의 맨 뒤에 놓인다 | [[01-requirements#^r-edit\|R-EDIT-19]], [[ux-decisions\|UX XM1]] |
+| T-0855 | 새 Method는 이름을 묻지 않고 뺀 Method 뒤에, Event에서 빼면 Method의 맨 뒤에 놓인다 | [[01-requirements#^r-edit\|R-EDIT-19]], [[ux-decisions\|UX XM1]] |
 | T-0856 | 이름을 적고 나면 뺀 위치의 호출 블록이 선택되고, 실행 취소 한 번에 블록이 제자리로 돌아온다 | [[01-requirements#^r-edit\|R-EDIT-19]], [[ux-decisions\|UX XM2]] |
 | T-0857 | 이름을 바꾸지 않고 닫으면 기본 이름으로 남고 호출 블록으로 돌아간다 | [[01-requirements#^r-edit\|R-EDIT-19]], [[ux-decisions\|UX XM2]] |
 | T-0858 | 중복되는 이름이면 이름 칸이 다시 열리고, 거기서 `Esc`를 누르면 기본 이름으로 남고 뺀 위치로 돌아간다 | [[01-requirements#^r-edit\|R-EDIT-19]] |
 | T-0859 | 헤더 없는 다이어그램의 블록에서 `m`은 묻는다: `1`은 빼기, `2`는 Method 헤더 달기 | [[01-requirements#^r-edit\|R-EDIT-19]], [[ux-decisions\|UX XM3]] |
 | T-0860 | 메뉴에서는 헤더 없는 다이어그램에서도 묻지 않고 빼고, Method 헤더 달기와 `e`는 그대로다 | [[01-requirements#^r-edit\|R-EDIT-19]], [[ux-decisions\|UX XM3]] |
-| T-0861 | 헤더가 있는 다이어그램에서는 `m`이 묻지 않고 뺀다 | [[01-requirements#^r-edit\|R-EDIT-19]], [[ux-decisions\|UX XM3]] |
 | T-0862 | 빈 default 칸에서 `m`은 뺄 블록을 선택하라고 알린다 | [[01-requirements#^r-edit\|R-EDIT-19]] |
 | T-0222 | `a c`는 Method 목록을 보이고, 고른 Method를 호출하며 그 인자를 입력한다 | [[01-requirements#^r-blk\|R-BLK-07]] |
 | T-0223 | "새 Method를 만들고 호출"은 Method를 만들고 그 이름을 편집한다 | [[01-requirements#^r-blk\|R-BLK-07]] |
@@ -1315,7 +1306,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-2601 | 다이어그램의 종이 여백 안에서 구역이 없는 곳은 지금처럼 놓을 수 없다 | - |
 | T-2602 | 포인터 곁에 새 Method의 점선 상자를 한도 안의 크기로 보인다 | - |
 | T-2603 | 툴바의 새 블록을 빈 곳에 놓으면 그 블록의 새 Method가 생긴다(M105 Q5) | - |
-| T-2604 | 커서 곁 글이 놓은 결과(빼기, 새 Method, 감싸기)를 말한다 | - |
+| T-2604 | 빈 공간에서 커서 곁 글이 놓은 결과(빼기, 새 Method)를 말하고, 드롭이 없으면 아무것도 말하지 않는다 | - |
 | T-2605 | 오버레이는 점선 상자와 그 헤더 아래 점선을 그린다 | - |
 | T-2606 | 블록은 있던 Method 바로 뒤의 새 Method로 가고, 호출 블록이 남으며, `m`처럼 이름 필드가 열린다 | - |
 | T-2607 | 이름을 입력하면 호출 블록이 선택되고, 실행 취소 한 번에 블록이 제자리로 돌아온다 | - |
@@ -1399,7 +1390,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [단위] `packages/editor/src/input/drop-folds.test.ts`
 
-접기 영역 옆에 드롭(조작 규칙 7, M86). Vitest · 테스트 14개.
+접기 영역 옆에 드롭(조작 규칙 7, M86). Vitest · 테스트 13개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1410,9 +1401,8 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-1589 | 접기 영역 안의 블록 사이와 안쪽 맨 앞에서는 드롭이 전처럼 안에 머문다 | - |
 | T-1590 | 펼친 접기 영역 안의 마지막 블록 뒤에서는 선을 그 테두리 안쪽에 그린다 | - |
 | T-1591 | 이름 띠를 숨긴 접기 영역은 드롭 대상이 아니다 | - |
-| T-1592 | 접기 영역의 가장자리에 있거나 그 접기 영역을 담은 드래그한 블록은 그곳에 드롭하지 않는다 | - |
+| T-1592 | 접기 영역 안의 블록은 가장자리에서 영역을 떠나고, 드래그한 블록이 담은 접기 영역은 그 띠에 드롭을 받지 않는다 | - |
 | T-1593 | 아래 띠 바로 위의 띠는 안쪽 끝을 뜻한다: 마지막 블록 뒤, 안쪽, 감싸지 않음 | - |
-| T-1594 | 안쪽 끝은 그 자리에 맞는 블록이 무엇이든 접기 영역을 기준으로 잰다 | - |
 | T-1595 | 중첩된 접기 영역에서는 그 점을 담은 가장 안쪽 것이 안쪽 끝을 가지며, 드롭한 것은 그 접기 영역과 둘러싼 접기 영역들에 든다 | - |
 | T-1596 | 안쪽 끝에 있거나 그것을 담은 드래그한 블록은 그곳에 드롭하지 않는다 | - |
 | T-1597 | 드래그한 접기 영역은 블록의 규칙대로 드롭하고 그 블록들과 함께 이동하며, 실행 취소 한 단계다 | - |
@@ -1595,7 +1585,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 23개, 테스트 166개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 22개, 테스트 163개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1610,12 +1600,11 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [E2E] `apps/web/e2e/document-settings.spec.ts`
 
-문서 설정(UX W5). Playwright · 테스트 5개. 파일 전체가 확인하는 것: [[ux-decisions|UX W5]].
+문서 설정(UX W5). Playwright · 테스트 4개. 파일 전체가 확인하는 것: [[ux-decisions|UX W5]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0812 | ADR-0041 · UX Q9: 그림 문구의 언어를 바꾸면 If의 분기 라벨을 다시 그리고, 실행 취소하면 되돌아간다 | - |
-| T-0863 | 블록 텍스트의 언어를 고르면 화면에서 키워드를 칠하고, 실행 취소하면 되돌아간다 | [[01-requirements#^r-lay\|R-LAY-06]], [[01-requirements#^r-lay\|R-LAY-07]] |
 | T-0976 | 테마를 바꾸면 렌더링 결과와 인라인 에디터의 색이 바뀌고, 실행 취소하면 되돌아간다 | [[01-requirements#^r-lay\|R-LAY-08]], [[01-requirements#^r-nfr\|R-NFR-07]] |
 | T-1370 | 결과 기호는 문서 설정에서 고르고, 저장 안 됨으로 표시하며, 실행 취소 한 단계다 | [[01-requirements#^r-blk\|R-BLK-08]] |
 | T-0977 | 운영체제가 더 높은 대비를 요청하면 화면 색이 고대비 화면 색으로 바뀐다 | [[01-requirements#^r-nfr\|R-NFR-07]] |
@@ -1654,16 +1643,6 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-0523 | 휴대폰에서 툴바 줄의 맨 앞 · 맨 끝에 구분선이 남지 않는다 | - |
 
 ^t-apps-web-e2e-mobile-spec-ts
-
-### [E2E] `apps/web/e2e/smoke.spec.ts`
-
-. Playwright · 테스트 1개.
-
-| ID | 테스트 | 확인하는 것 |
-| --- | --- | :---: |
-| T-0292 | 빌드한 웹 앱이 새 문서를 열고 블록 글꼴을 읽어 들인다 | - |
-
-^t-apps-web-e2e-smoke-spec-ts
 
 ### [통합] `packages/editor/src/ui/editor-app.test.tsx`
 
@@ -1833,14 +1812,13 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 
 ### [단위] `packages/core/src/i18n/messages.test.ts`
 
-메시지 카탈로그(코딩 가이드 8). Vitest · 테스트 9개. 파일 전체가 확인하는 것: [[03-quality-attribute-scenarios#1. 목록|QA-13]], [[01-requirements#^r-nfr|R-NFR-04]].
+메시지 카탈로그(코딩 가이드 8). Vitest · 테스트 8개. 파일 전체가 확인하는 것: [[03-quality-attribute-scenarios#1. 목록|QA-13]], [[01-requirements#^r-nfr|R-NFR-04]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0531 | 그림 카탈로그는 모든 언어에 모든 키가 있음 | [[03-quality-attribute-scenarios#1. 목록\|QA-13]], [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-0532 | 검사가 빠진 텍스트와 다른 자리표시를 찾음 | [[03-quality-attribute-scenarios#1. 목록\|QA-13]] |
 | T-0318 | 목록에 있는 브라우저 언어는 그 언어가 되고, 그 밖은 모두 영어다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
-| T-0319 | 환경 설정이 브라우저 언어보다 먼저다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-0806 | 고른 언어가 먼저이고, 없으면 브라우저 언어, 그것도 아니면 영어다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-1561 | 독일어 브라우저 언어는 어느 지역이든 독일어가 된다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-1613 | 영어는 바로 있고, 다른 언어는 받을 때까지 영어로 보인다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
@@ -1972,7 +1950,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 50개, 테스트 499개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 50개, 테스트 491개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -1991,16 +1969,11 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [E2E] `apps/web/e2e/files.spec.ts`
 
-웹 셸의 브라우저 흐름(06-web 1, 2). Playwright · 테스트 8개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]].
+인수 테스트가 다루지 않는 웹 셸의 브라우저 흐름(06-web 1, 2). Playwright · 테스트 3개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-0826 | 고친 새 문서를 떠나기 전에 묻는다. 취소하면 그대로 두고, 버리면 다른 문서를 연다 | [[ux-decisions\|UX US1]] |
-| T-0333 | If 블록이 든 새 문서를 내려받고 다시 연다 | [[01-requirements#^r-all\|R-ALL-03]], [[01-requirements#^r-web\|R-WEB-02]] |
 | T-0334 | 모델이 없는 SVG는 열지 않고, 이유를 보인다 | [[01-requirements#^r-web\|R-WEB-02]] |
-| T-0335 | 새로 고친 뒤 저장하지 않은 내용을 복원할 수 있다 | [[01-requirements#^r-web\|R-WEB-03]] |
-| T-0336 | 파일에 저장하고, 다음 편집 2초 뒤에 자동 저장한다 | [[01-requirements#^r-web\|R-WEB-02]], [[01-requirements#^r-exp\|R-EXP-04]] |
-| T-0337 | 다이어그램의 두 배 크기로 PNG를 내보낸다 | [[01-requirements#^r-exp\|R-EXP-01]] |
 | T-0338 | 06-web 2: 같은 파일을 연 둘째 탭은 보기만 한다 | - |
 | T-0971 | 브라우저에 저장하고, 새로 고친 뒤 열고, 편집을 저장하고, 모두 내보내고, 삭제한다 | [[01-requirements#^r-web\|R-WEB-09]], [[ux-decisions\|UX BS1]], [[ux-decisions\|UX BS2]], [[ux-decisions\|UX BS3]], [[ux-decisions\|UX BS4]] |
 
@@ -2056,7 +2029,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [통합] `apps/web/src/shell/web-shell.test.ts`
 
-웹 셸 · 웹 셸: 한 번도 저장하지 않은 새 문서를 떠날 때(UX US1) · 웹 셸: 열기 · 웹 셸: 파일 드롭 · 웹 셸: 최근 파일 · 웹 셸: 저장 · 웹 셸: 내보내기, 언어, 탭 · 웹 셸: 공유 링크와 보기 모드(R-WEB-05, R-WEB-06) · 웹 셸: 브라우저 문서(R-WEB-09) · 웹 셸: 텍스트로 붙여넣은 문서(R-WEB-11) · 웹 셸: Structorizer 파일(R-EXP-05). Vitest · 테스트 92개. 파일 전체가 확인하는 것: [[ux-decisions|UX US1]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-09]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-exp|R-EXP-05]].
+웹 셸 · 웹 셸: 한 번도 저장하지 않은 새 문서를 떠날 때(UX US1) · 웹 셸: 열기 · 웹 셸: 파일 드롭 · 웹 셸: 최근 파일 · 웹 셸: 저장 · 웹 셸: 내보내기, 언어, 탭 · 웹 셸: 공유 링크와 보기 모드(R-WEB-05, R-WEB-06) · 웹 셸: 브라우저 문서(R-WEB-09) · 웹 셸: 텍스트로 붙여넣은 문서(R-WEB-11) · 웹 셸: Structorizer 파일(R-EXP-05). Vitest · 테스트 90개. 파일 전체가 확인하는 것: [[ux-decisions|UX US1]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-09]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-exp|R-EXP-05]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2102,7 +2075,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0717 | UX W3-b: 설정이 꺼져 있으면 자동 저장하지 않는다 | - |
 | T-0718 | 06-web 2: 쓰기가 허용되지 않으면 자동 저장은 멈추고 그렇다고 알린다 | - |
 | T-0719 | 06-web 2: 실패한 자동 저장은 기록만 하고 보이지 않는다 | - |
-| T-0720 | 06-web 2: 아직 쓰기 권한이 없으면 자동 저장은 `Ctrl`+`S`를 기다린다 | - |
+| T-0720 | 06-web 2: 아직 쓰기 권한이 없으면 자동 저장은 쓰지 않는다 | - |
 | T-0721 | suspend는 기다리던 로컬 백업을 바로 쓴다 | [[01-requirements#^r-web\|R-WEB-03]] |
 | T-0722 | 렌더링할 수 없는 PNG 내보내기는 실패했다고 알린다 | [[01-requirements#^r-exp\|R-EXP-01]] |
 | T-0992 | PNG · SVG · PDF를 내보내기 하위 메뉴에, 인쇄를 그 아래에 둔다 | - |
@@ -2112,11 +2085,9 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0724 | 언어를 바꾼 뒤의 알림은 새 언어로 나온다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-0725 | 제목 없는 문서의 이름은 셸이 시작할 때의 언어를 지킨다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-0726 | dispose는 셸 명령을 없앤다 | - |
-| T-0727 | 06-web 2: 다른 탭에서 연 파일은 그 탭이 놓을 때까지 보기 전용이다 | - |
-| T-1444 | 06-web 2: 다른 탭에 잠긴 탭은 보기만 하는 까닭을 편집기에 알리고, 잠금을 되찾으면 그 까닭을 지운다 | [[defects#BUG-18\|BUG-18]] |
-| T-1446 | 06-web 6: 보기 모드로 연 공유 링크에는 알릴 까닭이 없다 | [[defects#BUG-18\|BUG-18]] |
+| T-0727 | 06-web 2: 다른 탭에서 연 파일은 그 탭이 놓을 때까지 보기 전용이다 | [[defects#BUG-18\|BUG-18]] |
 | T-0895 | 파일 메뉴에 "공유 링크 복사"를 더하고, 그 문서를 여는 링크를 복사한다 | - |
-| T-0896 | 시작할 때 링크를 새 문서로 보기 모드에서 열고, 복원을 묻지 않는다 | - |
+| T-0896 | 시작할 때 링크를 새 문서로 보기 모드에서 열고, 복원을 묻지 않는다 | [[defects#BUG-18\|BUG-18]] |
 | T-0897 | "편집하기"는 같은 문서를 편집할 수 있게 한다. 편집은 로컬 백업에 남고, 떠날 때 먼저 묻는다 | - |
 | T-0898 | 시작할 때의 손상된 링크는 이유를 말하고 평소처럼 시작한다 | - |
 | T-0899 | 모델이 파일의 검사를 통과하지 못하는 링크는 열지 않는다 | - |
@@ -2876,7 +2847,7 @@ SVG 파일 · 순수 SVG(R-EXP-02) · 그림 지문 검사(R-FMT-09). Vitest · 
 
 ### [단위] `packages/core/src/format/try-block.test.ts`
 
-모델 파일의 Try 블록. Vitest · 테스트 6개.
+모델 파일의 Try 블록. Vitest · 테스트 5개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2885,7 +2856,6 @@ SVG 파일 · 순수 SVG(R-EXP-02) · 그림 지문 검사(R-FMT-09). Vitest · 
 | T-2771 | finally가 없는 Try는 finally를 쓰지 않고, 다시 읽으면 없음이다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2772 | 잘못된 모양의 Try는 거절된다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2773 | 버전 2에서 3으로의 마이그레이션은 버전만 바꾼다 | [[01-requirements#^r-blk\|R-BLK-16]] |
-| T-2774 | 버전 1 파일은 두 마이그레이션을 다 거친다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 
 ^t-packages-core-src-format-try-block-test-ts
 
@@ -2993,7 +2963,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ## 7. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 18개, 테스트 186개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 18개, 테스트 180개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -3168,7 +3138,7 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 
 ### [단위] `packages/core/src/render/render-doc.test.ts`
 
-렌더링 · 렌더링: 헤더(시각 디자인 원칙 2) · 렌더링: 구문 강조(R-LAY-07) · 렌더링: 골든 파일(02-test-architecture 3). Vitest · 테스트 22개. 파일 전체가 확인하는 것: [[01-requirements#^r-lay|R-LAY-07]].
+렌더링 · 렌더링: 헤더(시각 디자인 원칙 2) · 렌더링: 구문 강조(R-LAY-07) · 렌더링: 골든 파일(02-test-architecture 3). Vitest · 테스트 21개. 파일 전체가 확인하는 것: [[01-requirements#^r-lay|R-LAY-07]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3184,7 +3154,6 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 | T-0484 | 장면의 모든 요소가 그 블록을 가리킨다(ADR-0030) | - |
 | T-0485 | 쓰인 코드 포인트를 고정 문구까지 넣어 보인다 | [[01-requirements#^r-fmt\|R-FMT-07]] |
 | T-0486 | 숫자를 소수 둘째 자리까지, -0 없이 쓴다 | - |
-| T-0487 | 블록 500개의 레이아웃과 렌더링이 예산 100ms에 넉넉히 든다 | [[03-quality-attribute-scenarios#1. 목록\|QA-07]] |
 | T-0488 | Event의 모자를 block.event의 닫힌 곡선으로 렌더링한다 | - |
 | T-0489 | Method의 아치를 block.call로 폭 전체에 걸쳐 렌더링한다 | - |
 | T-0490 | "제목처럼" 헤더를 렌더링한다: 흐린 라벨, 굵은 이름, 선, 채움 없음 | - |
@@ -3199,14 +3168,10 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 
 ### [단위] `packages/core/src/render/theme.test.ts`
 
-테마들의 대비(시각 디자인 3.3 · 8 · 10.1). Vitest · 테스트 11개. 파일 전체가 확인하는 것: [[03-quality-attribute-scenarios#1. 목록|QA-16]], [[01-requirements#^r-lay|R-LAY-08]], [[01-requirements#^r-nfr|R-NFR-07]].
+테마들의 대비(시각 디자인 3.3 · 8 · 10.1). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[03-quality-attribute-scenarios#1. 목록|QA-16]], [[01-requirements#^r-lay|R-LAY-08]], [[01-requirements#^r-nfr|R-NFR-07]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-0536 | 블록 텍스트는 종이와 모든 블록 배경 위에서 4.5:1 | [[03-quality-attribute-scenarios#1. 목록\|QA-16]], [[01-requirements#^r-nfr\|R-NFR-05]] |
-| T-0537 | 뜻을 가진 선은 종이와 모든 블록 배경 위에서 3:1 | [[03-quality-attribute-scenarios#1. 목록\|QA-16]], [[01-requirements#^r-nfr\|R-NFR-05]] |
-| T-0538 | 접기 영역과 펴 보기의 띠 위 텍스트는 4.5:1 | [[03-quality-attribute-scenarios#1. 목록\|QA-16]], [[01-requirements#^r-nfr\|R-NFR-05]] |
-| T-0539 | WCAG 대비율을 표와 같게 셈(종이 위 text.primary 17.46) | - |
 | T-0980 | 테마는 밝은 테마 · 어두운 테마 · 고대비 · 흑백 인쇄이고, 밝은 테마가 처음이다 | [[01-requirements#^r-lay\|R-LAY-08]] |
 | T-0981 | 지원하지 않는 테마 이름은 기본 테마로 렌더링한다 | - |
 | T-0982 | ${theme.id}: 모든 토큰이 #rrggbb 색이고, 테마의 종류(밝음 · 어두움)가 종이의 밝기와 맞는다 | - |
@@ -3260,7 +3225,7 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 
 ### [단위] `packages/fonts/node/glyph-outlines.test.ts`
 
-텍스트 외곽선과 PDF를 위해 읽는 번들 글꼴의 글리프 외곽선. Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[01-requirements#^r-fmt|R-FMT-10]], [[01-requirements#^r-exp|R-EXP-03]].
+텍스트 외곽선과 PDF를 위해 읽는 번들 글꼴의 글리프 외곽선. Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[01-requirements#^r-fmt|R-FMT-10]], [[01-requirements#^r-exp|R-EXP-03]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3268,7 +3233,6 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 | T-1056 | 글리프마다 폭 테이블과 같은 advance를 준다 | - |
 | T-1057 | em 상자 안에 닫힌 윤곽선을 렌더링한다 | - |
 | T-1058 | 공백에는 외곽선이 없고, 글꼴에 없는 문자에는 글리프가 없다 | - |
-| T-1059 | 같은 글꼴에서 같은 명령을 읽는다 | - |
 | T-1060 | 글리프 표가 없는 글꼴에서는 실패한다 | - |
 
 ^t-packages-fonts-node-glyph-outlines-test-ts
@@ -3416,7 +3380,7 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 
 ## 9. 문서와 코드의 정합성
 
-코드와 문서에 함께 기록된 값을 하나씩 견줍니다: 명세의 형식 버전, 단축키 문서의 키, 시각 디자인의 색 토큰, 기술 스택의 라이브러리, 조작 규칙의 공통 규칙에 있는 표(칸마다 편집기의 동작과 대조). 문서 속 예제(doctest)와 스키마는 "파일" 영역에 있습니다 → [[07-coding-guide#13. 문서와 코드의 정합성]]. 파일 10개, 테스트 40개.
+코드와 문서에 함께 기록된 값을 하나씩 견줍니다: 명세의 형식 버전, 단축키 문서의 키, 시각 디자인의 색 토큰, 기술 스택의 라이브러리, 조작 규칙의 공통 규칙에 있는 표(칸마다 편집기의 동작과 대조). 문서 속 예제(doctest)와 스키마는 "파일" 영역에 있습니다 → [[07-coding-guide#13. 문서와 코드의 정합성]]. 파일 10개, 테스트 38개.
 
 ### [단위] `packages/core/node/docs-agree.test.ts`
 
@@ -3460,7 +3424,7 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 
 ### [단위] `packages/editor/src/rules/table-containers.test.ts`
 
-조작 규칙의 요소와 컨테이너 표("요소와 컨테이너")를 편집기와 대조합니다. Vitest · 테스트 5개.
+조작 규칙의 요소와 컨테이너 표("요소와 컨테이너")를 편집기와 대조합니다. Vitest · 테스트 4개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3468,7 +3432,6 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 | T-1717 | 컨테이너의 칸: $name | - |
 | T-1718 | 컨테이너 규칙 표는 테스트하는 규칙을 갖는다 | - |
 | T-1719 | 컨테이너의 규칙: $row | - |
-| T-1720 | 렌더링되지 않는 영역을 접으면 어느 영역을 접었는지 알린다 | - |
 
 ^t-packages-editor-src-rules-table-containers-test-ts
 
@@ -3534,7 +3497,7 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 
 ### [단위] `packages/editor/src/rules/table-targets.test.ts`
 
-조작 규칙의 명령 대상 표 둘("명령마다 받는 대상")을 편집기와 대조합니다. Vitest · 테스트 7개.
+조작 규칙의 명령 대상 표 둘("명령마다 받는 대상")을 편집기와 대조합니다. Vitest · 테스트 6개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3544,7 +3507,6 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 | T-1713 | 표 2의 칸: $name | - |
 | T-2119 | 표 2에서 대상을 받는 행은 모두 코드에 행이 있다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
 | T-2120 | 코드의 표 2 행: $name | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
-| T-1721 | 빈 default 칸에서 영역 제거는 그것을 둘러싼 영역으로 올라간다 | - |
 
 ^t-packages-editor-src-rules-table-targets-test-ts
 

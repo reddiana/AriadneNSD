@@ -1040,7 +1040,7 @@ describe('web shell: export, language, tabs', () => {
     expect([...editor.commands.specs.keys()]).toEqual([]);
   });
 
-  it('T-0727: 06-web 2: a file open in another tab is view only, until that tab lets go', async () => {
+  it('T-0727 · BUG-18: 06-web 2: a file open in another tab is view only, until that tab lets go', async () => {
     const connect = hub();
     const db = memoryDb();
     const first = setup({ db, channel: connect(), tabId: 'one' });
@@ -1082,7 +1082,7 @@ describe('web shell: share links and view mode (R-WEB-05, R-WEB-06)', () => {
     );
   });
 
-  it('T-0896: opens the link at start in view mode, as a new document, without asking to restore', async () => {
+  it('T-0896 · BUG-18: opens the link at start in view mode, as a new document, without asking to restore', async () => {
     const db = memoryDb();
     await db.putBackup({ key: 'old', name: 'a.ns.svg', snapshot: '{"a":1}', savedAt: 1 });
     const { shell, editor } = setup({ db });

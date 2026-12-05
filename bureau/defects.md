@@ -181,7 +181,7 @@ updated: 2026-12-05
 - **찾은 사람:** 메인테이너(2026-11-21: "로컬서버에서 실행하고 있는데, 보기만 하는 중이라는 우상단 메시지가 나오고 편집가능으로 갈 방법이 없습니다." 탭을 하나만 남기니 편집이 됨)
 - **원인:** 웹 앱은 한 문서를 한 탭에서만 편집한다(탭 잠금, `apps/web/src/shell/tab-lock.ts`). 잠긴 탭에는 "다른 탭에서 이 파일을 편집하고 있습니다. 이 탭은 보기만 합니다."를 알리지만 상태 줄의 알림이라 곧 사라지고, 그 뒤에는 까닭 없는 "보기만 하는 중"만 남는다
 - **고친 곳:** 셸이 편집기에 보기만 하는 까닭을 알림. `EditorHandle.open`의 `readOnlyReason`과 `setReadOnly(readOnly, reason)`(`'otherTab'`), `DocStatus.readOnlyReason`(`packages/editor/src/contracts.ts`, `apps/web/src/editor-contract.ts`, `create-editor.ts`). 웹 셸(`web-shell.ts`)은 `switchTo`와 `start`에서 잠금을 못 얻으면 이 까닭을 넘기고, 잠금을 되찾으면 지움. 메뉴 줄 우상단 라벨(`ui/menu-bar.tsx`)은 까닭이 `otherTab`이면 "보기만 하는 중 · 다른 탭에서 편집 중"과 "그 탭을 닫으면 여기서 편집할 수 있습니다." 툴팁을 보임(`ui/messages.ts`의 `status.readOnly.otherTab`, 영어 · 한국어). 공유 링크 보기와 그 밖의 보기만 하는 경우는 그대로
-- **회귀 테스트:** T-1444 까닭을 넘기고 잠금을 되찾으면 지운다, T-1446 공유 링크의 보기에는 까닭이 없다 (단위, `apps/web/src/shell/web-shell.test.ts`), T-1447 까닭이 있으면 라벨과 툴팁이 달라진다 (단위, `packages/editor/src/ui/editor-app.test.tsx`)
+- **회귀 테스트:** T-0727 까닭을 넘기고 잠금을 되찾으면 지운다, T-0896 공유 링크의 보기에는 까닭이 없다 (단위, `apps/web/src/shell/web-shell.test.ts`), T-1447 까닭이 있으면 라벨과 툴팁이 달라진다 (단위, `packages/editor/src/ui/editor-app.test.tsx`)
 
 ## BUG-19
 
