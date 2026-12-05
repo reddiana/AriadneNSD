@@ -63,41 +63,24 @@
               <button
                 type="button"
                 role="tab"
-                id="vt-keys"
-                aria-controls="vp-keys"
+                id="vt-mouse"
+                aria-controls="vp-mouse"
                 aria-selected="true"
               >
-                Nur Tastatur
+                Maussteuerung
               </button>
               <button
                 type="button"
                 role="tab"
-                id="vt-mouse"
-                aria-controls="vp-mouse"
+                id="vt-keys"
+                aria-controls="vp-keys"
                 aria-selected="false"
                 tabindex="-1"
               >
-                Nur Maus
+                Tastenkürzel-Steuerung
               </button>
             </div>
-            <figure role="tabpanel" id="vp-keys" aria-labelledby="vt-keys">
-              <video
-                controls
-                preload="none"
-                playsinline
-                poster="../video/de/heap-sort-keys.png"
-                width="1080"
-                height="1080"
-                aria-label="Bildschirmaufnahme: Das Struktogramm für Heapsort wird ausgehend von einem leeren Dokument nur mit der Tastatur gezeichnet"
-                title="Heapsort nur mit der Tastatur zeichnen"
-              >
-                <source src="../video/de/heap-sort-keys.mp4" type="video/mp4" />
-              </video>
-              <figcaption>
-                Nur Tastatur: Unten rechts erscheinen die gedrückten Tasten und was sie bewirken.
-              </figcaption>
-            </figure>
-            <figure role="tabpanel" id="vp-mouse" aria-labelledby="vt-mouse" hidden>
+            <figure role="tabpanel" id="vp-mouse" aria-labelledby="vt-mouse">
               <video
                 controls
                 preload="none"
@@ -111,7 +94,26 @@
                 <source src="../video/de/heap-sort-mouse.mp4" type="video/mp4" />
               </video>
               <figcaption>
-                Nur Maus: Unten rechts erscheint, was angeklickt wird. Nur der Text wird getippt.
+                Maussteuerung: Unten rechts erscheint, was angeklickt wird. Nur der Text wird
+                getippt.
+              </figcaption>
+            </figure>
+            <figure role="tabpanel" id="vp-keys" aria-labelledby="vt-keys" hidden>
+              <video
+                controls
+                preload="none"
+                playsinline
+                poster="../video/de/heap-sort-keys.png"
+                width="1080"
+                height="1080"
+                aria-label="Bildschirmaufnahme: Das Struktogramm für Heapsort wird ausgehend von einem leeren Dokument nur mit der Tastatur gezeichnet"
+                title="Heapsort nur mit der Tastatur zeichnen"
+              >
+                <source src="../video/de/heap-sort-keys.mp4" type="video/mp4" />
+              </video>
+              <figcaption>
+                Tastenkürzel-Steuerung: Unten rechts erscheinen die gedrückten Tasten und was sie
+                bewirken.
               </figcaption>
             </figure>
           </div>

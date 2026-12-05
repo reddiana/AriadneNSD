@@ -25,7 +25,7 @@ for (const button of document.querySelectorAll('button[data-copy]')) {
   });
 }
 
-// The video tabs of the tour (keyboard only · mouse only, M73): one video shows at a time; switching
+// The video tabs of the tour (mouse control · shortcut control, M73): one video shows at a time; switching
 // pauses the hidden one. Arrow keys move between the tabs (WAI-ARIA tabs pattern).
 for (const list of document.querySelectorAll('.videos [role="tablist"]')) {
   const tabs = [...list.querySelectorAll('[role="tab"]')];

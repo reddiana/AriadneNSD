@@ -168,6 +168,7 @@ updated: 2026-11-29
 | M72 | 예제: NS 차트와 플로차트 (2026-11-22, 비교용) | 앱 예제 열 개를 모두 NS 차트(앱이 저장하는 그림)와 플로차트(ISO 5807 기호, 블록 트리에서 자동 배치)로 나란히. 예제마다 버튼, 블록 · 도형 · 화살표 수와 크기 | https://claude.ai/artifact/5nPfDniQytbeZvtJMdLwEo | `diary/assets/2026-11-22-example-flowcharts.html` (만드는 스크립트 `src/packages/editor/scripts/example-flowcharts.script.ts`, `pnpm --filter @ariadne-nsd/editor example-flowcharts`) |
 | M73 | 사용법의 힙 정렬 동영상 (2026-11-22) | LinkedIn에 올린 힙 정렬 동영상(키보드)과 같은 장면의 마우스판을 사용법에 싣는 자리(V1), 재생 방식(V2), 언어(V3) | https://claude.ai/artifact/8zz38aYBffrbAgeTcc8g5P | `diary/assets/2026-11-22-manual-video-study.html` |
 | M88 | 갤러리 선 굵기 (2026-11-28) | 갤러리 그림의 선이 화면 배율 125 · 150 · 175%에서 굵게 · 가늘게 · 흐리게 섞이는 까닭(원본은 고름, `<img>`로 보여 줘 편집기의 선 맞춤이 없음)과 고치는 안. ①(갤러리가 그림을 페이지 안에 넣고 편집기와 같은 규칙으로 선을 맞춤)으로 정함. 파일 안의 배율별 CSS는 `<img>`에서 듣지 않아 뺌 | https://claude.ai/artifact/FagEiA7eCEi1HxmdwqfPEY | [[2026-11-28-gallery-line-width-study.html]] |
+| M107 | 사용법 예제 시안 (2026-12-05, 결정함: Q1 2번 · Q2 1번 · Q3 1번 · Q4 1번 · Q5 1번 → `src/apps/manual`) | 찾아보기의 "블록" 절 · "감싸기 · 풀기, 분기 삽입" 절의 빈 블록뿐인 예제를 교육 자료의 알고리즘으로 바꾸는 안: Q1 첫 그림(1번 성적 프로그램 하나 · 2번 블록마다 작은 예제 넷), Q2 무한 반복 · 탈출(1번 메뉴 · 2번 숫자 맞히기), Q3 병렬 처리의 자리(1번 표 맨 끝으로 · 2번 · 3번 절 끝의 작은 그림), Q4 분기 삽입(1번 등급 · 2번 메뉴 · 3번 계산기), Q5 감싸기 그림(1번 If로 · 2번 For로 · 3번 없음). 그림은 skill 엔진으로 그림 | https://claude.ai/artifact/RvAZmWoMuThwc2ECLEue8p | `diary/assets/2026-12-05-manual-examples-study.html` (만드는 스크립트 `…-diagrams.mjs` · `…-build.py`) |
 
 ## AI와 함께 쓰기
 

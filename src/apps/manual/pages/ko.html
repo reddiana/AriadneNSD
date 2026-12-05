@@ -61,39 +61,24 @@
               <button
                 type="button"
                 role="tab"
-                id="vt-keys"
-                aria-controls="vp-keys"
+                id="vt-mouse"
+                aria-controls="vp-mouse"
                 aria-selected="true"
               >
-                키보드만
+                마우스 컨트롤
               </button>
               <button
                 type="button"
                 role="tab"
-                id="vt-mouse"
-                aria-controls="vp-mouse"
+                id="vt-keys"
+                aria-controls="vp-keys"
                 aria-selected="false"
                 tabindex="-1"
               >
-                마우스만
+                단축키 컨트롤
               </button>
             </div>
-            <figure role="tabpanel" id="vp-keys" aria-labelledby="vt-keys">
-              <video
-                controls
-                preload="none"
-                playsinline
-                poster="../video/ko/heap-sort-keys.png"
-                width="1080"
-                height="1080"
-                aria-label="키보드만으로 힙 정렬의 NS 차트를 빈 문서에서 그리는 화면 동영상"
-                title="키보드만으로 힙 정렬 그리기"
-              >
-                <source src="../video/ko/heap-sort-keys.mp4" type="video/mp4" />
-              </video>
-              <figcaption>키보드만: 누른 키와 뜻이 오른쪽 아래에 보입니다.</figcaption>
-            </figure>
-            <figure role="tabpanel" id="vp-mouse" aria-labelledby="vt-mouse" hidden>
+            <figure role="tabpanel" id="vp-mouse" aria-labelledby="vt-mouse">
               <video
                 controls
                 preload="none"
@@ -107,8 +92,23 @@
                 <source src="../video/ko/heap-sort-mouse.mp4" type="video/mp4" />
               </video>
               <figcaption>
-                마우스만: 누른 곳이 오른쪽 아래에 보입니다. 글자만 키보드로 칩니다.
+                마우스 컨트롤: 누른 곳이 오른쪽 아래에 보입니다. 글자만 키보드로 칩니다.
               </figcaption>
+            </figure>
+            <figure role="tabpanel" id="vp-keys" aria-labelledby="vt-keys" hidden>
+              <video
+                controls
+                preload="none"
+                playsinline
+                poster="../video/ko/heap-sort-keys.png"
+                width="1080"
+                height="1080"
+                aria-label="키보드만으로 힙 정렬의 NS 차트를 빈 문서에서 그리는 화면 동영상"
+                title="키보드만으로 힙 정렬 그리기"
+              >
+                <source src="../video/ko/heap-sort-keys.mp4" type="video/mp4" />
+              </video>
+              <figcaption>단축키 컨트롤: 누른 키와 뜻이 오른쪽 아래에 보입니다.</figcaption>
             </figure>
           </div>
           <p class="caption">
