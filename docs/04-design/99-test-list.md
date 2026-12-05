@@ -22,10 +22,10 @@ status: 생성됨
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 50 | 92 | - | 163 |
 | [[#5. 파일\|파일]] | 14 | 172 | 305 | - | 491 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
-| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 178 | - | 180 |
+| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 180 | - | 182 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 293 | 1447 | 5 | 1827 |
+| 합계 | 82 | 293 | 1449 | 5 | 1829 |
 
 ## 읽는 법
 
@@ -2963,7 +2963,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ## 7. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 18개, 테스트 180개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 18개, 테스트 182개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -3016,7 +3016,7 @@ Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. V
 
 ### [단위] `packages/core/src/layout/fold-layout.test.ts`
 
-접힌 것, 접기 영역, 펴 보인 호출 블록의 레이아웃과 렌더링 (02-layout 1.6). Vitest · 테스트 27개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-13]], [[01-requirements#^r-edit|R-EDIT-14]], [[01-requirements#^r-edit|R-EDIT-23]], [[01-requirements#^r-edit|R-EDIT-15]], [[01-requirements#^r-edit|R-EDIT-16]], [[ux-decisions|UX NF1]], [[03-quality-attribute-scenarios#1. 목록|QA-07]].
+접힌 것, 접기 영역, 펴 보인 호출 블록의 레이아웃과 렌더링 (02-layout 1.6). Vitest · 테스트 28개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-13]], [[01-requirements#^r-edit|R-EDIT-14]], [[01-requirements#^r-edit|R-EDIT-23]], [[01-requirements#^r-edit|R-EDIT-15]], [[01-requirements#^r-edit|R-EDIT-16]], [[ux-decisions|UX NF1]], [[03-quality-attribute-scenarios#1. 목록|QA-07]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3047,6 +3047,7 @@ Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. V
 | T-1381 | 들어간 만큼 바깥이 늘어나 안쪽 테두리의 폭은 줄지 않는다 | [[ux-decisions\|UX NF1]] |
 | T-1382 | 이름 띠의 히트 영역이 들어간 테두리를 따른다 | [[ux-decisions\|UX NF1]] |
 | T-1383 | 테두리가 아닌 블록은 테두리에 붙은 채로 있다 | [[ux-decisions\|UX NF1]] |
+| T-1126 | peek: 연 호출을 거쳐 그린 블록 2,000개를 예산 안에 레이아웃하고 렌더링한다 | - |
 
 ^t-packages-core-src-layout-fold-layout-test-ts
 
@@ -3138,7 +3139,7 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 
 ### [단위] `packages/core/src/render/render-doc.test.ts`
 
-렌더링 · 렌더링: 헤더(시각 디자인 원칙 2) · 렌더링: 구문 강조(R-LAY-07) · 렌더링: 골든 파일(02-test-architecture 3). Vitest · 테스트 21개. 파일 전체가 확인하는 것: [[01-requirements#^r-lay|R-LAY-07]].
+렌더링 · 렌더링: 헤더(시각 디자인 원칙 2) · 렌더링: 구문 강조(R-LAY-07) · 렌더링: 골든 파일(02-test-architecture 3). Vitest · 테스트 22개. 파일 전체가 확인하는 것: [[01-requirements#^r-lay|R-LAY-07]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3154,6 +3155,7 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 | T-0484 | 장면의 모든 요소가 그 블록을 가리킨다(ADR-0030) | - |
 | T-0485 | 쓰인 코드 포인트를 고정 문구까지 넣어 보인다 | [[01-requirements#^r-fmt\|R-FMT-07]] |
 | T-0486 | 숫자를 소수 둘째 자리까지, -0 없이 쓴다 | - |
+| T-0487 | 블록 500개의 레이아웃과 렌더링이 예산 100ms에 넉넉히 든다 | [[03-quality-attribute-scenarios#1. 목록\|QA-07]] |
 | T-0488 | Event의 모자를 block.event의 닫힌 곡선으로 렌더링한다 | - |
 | T-0489 | Method의 아치를 block.call로 폭 전체에 걸쳐 렌더링한다 | - |
 | T-0490 | "제목처럼" 헤더를 렌더링한다: 흐린 라벨, 굵은 이름, 선, 채움 없음 | - |
