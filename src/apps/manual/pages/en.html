@@ -62,41 +62,24 @@
               <button
                 type="button"
                 role="tab"
-                id="vt-keys"
-                aria-controls="vp-keys"
+                id="vt-mouse"
+                aria-controls="vp-mouse"
                 aria-selected="true"
               >
-                Keyboard only
+                Mouse control
               </button>
               <button
                 type="button"
                 role="tab"
-                id="vt-mouse"
-                aria-controls="vp-mouse"
+                id="vt-keys"
+                aria-controls="vp-keys"
                 aria-selected="false"
                 tabindex="-1"
               >
-                Mouse only
+                Shortcut control
               </button>
             </div>
-            <figure role="tabpanel" id="vp-keys" aria-labelledby="vt-keys">
-              <video
-                controls
-                preload="none"
-                playsinline
-                poster="video/en/heap-sort-keys.png"
-                width="1080"
-                height="1080"
-                aria-label="Screen recording: drawing the heap sort Nassi–Shneiderman diagram from an empty document with the keyboard only"
-                title="Drawing heap sort with the keyboard only"
-              >
-                <source src="video/en/heap-sort-keys.mp4" type="video/mp4" />
-              </video>
-              <figcaption>
-                Keyboard only: the keys pressed and what they do show at the bottom right.
-              </figcaption>
-            </figure>
-            <figure role="tabpanel" id="vp-mouse" aria-labelledby="vt-mouse" hidden>
+            <figure role="tabpanel" id="vp-mouse" aria-labelledby="vt-mouse">
               <video
                 controls
                 preload="none"
@@ -110,7 +93,24 @@
                 <source src="video/en/heap-sort-mouse.mp4" type="video/mp4" />
               </video>
               <figcaption>
-                Mouse only: what is clicked shows at the bottom right. Only the text is typed.
+                Mouse control: what is clicked shows at the bottom right. Only the text is typed.
+              </figcaption>
+            </figure>
+            <figure role="tabpanel" id="vp-keys" aria-labelledby="vt-keys" hidden>
+              <video
+                controls
+                preload="none"
+                playsinline
+                poster="video/en/heap-sort-keys.png"
+                width="1080"
+                height="1080"
+                aria-label="Screen recording: drawing the heap sort Nassi–Shneiderman diagram from an empty document with the keyboard only"
+                title="Drawing heap sort with the keyboard only"
+              >
+                <source src="video/en/heap-sort-keys.mp4" type="video/mp4" />
+              </video>
+              <figcaption>
+                Shortcut control: the keys pressed and what they do show at the bottom right.
               </figcaption>
             </figure>
           </div>
