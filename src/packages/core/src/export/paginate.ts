@@ -170,6 +170,9 @@ function leafBox(node: LayoutNode): Box {
       return node.head;
     case 'parallel':
       return node.top;
+    // A Try's first band holds the text `try`; the strip may be cut.
+    case 'try':
+      return node.bands[0]?.box ?? node.box;
     // An endless loop holds no text; its top strip stays whole.
     case 'endless':
       return { ...node.box, height: geometry['size.loop-strip'] };

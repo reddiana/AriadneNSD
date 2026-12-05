@@ -5,7 +5,7 @@ aliases:
 tags:
   - architecture
 status: 초안
-updated: 2026-11-29
+updated: 2026-12-05
 ---
 
 # 아키텍처 개요
@@ -135,8 +135,9 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 | 저장 | 수동 | `packages/editor/src/save/` | 저장 · 백업 · 내보내기 | 세션의 렌더링 결과와 서브셋 글꼴로 저장할 SVG 텍스트(`serializeDocument`), 모델 없는 그림 SVG(`serializeImage`), 백업용 모델 JSON(`snapshotDocument`)을 만듦 |
 | 편집 명령 · 레이아웃 · 렌더러 · 파일 형식 | 순수 함수 | `packages/core/src/commands` · `layout` · `render` · `format` | 호출될 때 | 문서 → 새 문서, 위치, SVG, 직렬화 → 4.1의 표 |
 | 내보내기 (core) | 순수 함수 | `packages/core/src/export/` (`paginate`), `packages/core/pdf/` (`writePdf`, 따로 된 진입점) | PDF · 인쇄 때 | 레이아웃 결과를 종이의 쪽으로 나누고, 씬을 PDF 바이트로 씀 → [[0045-export-pipeline\|ADR-0045]] |
+| Structorizer `.nsd` (core) | 순수 함수 | `packages/core/nsd/` (`readNsd` · `writeNsd`, 따로 된 진입점. 구현은 `src/format/`) | `.nsd`를 열 때 · 내보낼 때 받음 | `.nsd` 텍스트 ↔ 모델 내용 → [[0059-structorizer-nsd-import-export\|ADR-0059]], [[0061-first-download-only-what-first-screen-needs\|ADR-0061]] |
 | advance 폭 테이블 | 순수 함수 | `packages/fonts` | 호출될 때 | 문자마다의 폭 |
-| 서브세팅 | 순수 함수 (wasm) | `packages/fonts/browser` | 처음 저장 때 받음 | 쓰인 문자만 남긴 글꼴 |
+| 서브세팅 | 순수 함수 (wasm) | `packages/fonts/browser` | 처음 저장 때 받음(wasm과 코드 모두 → [[0061-first-download-only-what-first-screen-needs\|ADR-0061]]) | 쓰인 문자만 남긴 글꼴 |
 
 ### 3.4 커넥터
 
@@ -237,7 +238,7 @@ flowchart LR
 
 범례: 화살표는 "폴더 안에 있다"(부모 → 자식)입니다. 점선 상자는 아직 없는 폴더(계획)입니다. Obsidian 플러그인의 `manifest.json` · `versions.json`은 Obsidian이 저장소 맨 위에서 읽으므로 그 사본을 저장소 맨 위에 둡니다.
 
-- `core` 안: `src/`의 모듈 폴더(아래 4.1의 표), PDF 작성기의 따로 된 진입점 `pdf/`(`@ariadne-nsd/core/pdf`, 쓸 때 로드함 → [[0045-export-pipeline|ADR-0045]]), 골든 파일 `golden/`(저장되는 SVG의 기대값), 모델 JSON의 스키마 `schema/`, 파일을 읽는 Node 전용 테스트(골든 파일 등) `node/`. 테스트는 소스 옆의 `*.test.ts`.
+- `core` 안: `src/`의 모듈 폴더(아래 4.1의 표), PDF 작성기의 따로 된 진입점 `pdf/`(`@ariadne-nsd/core/pdf`, 쓸 때 로드함 → [[0045-export-pipeline|ADR-0045]]), Structorizer `.nsd` 읽기 · 쓰기의 따로 된 진입점 `nsd/`(`@ariadne-nsd/core/nsd`, 같은 까닭 → [[0061-first-download-only-what-first-screen-needs|ADR-0061]]), 골든 파일 `golden/`(저장되는 SVG의 기대값), 모델 JSON의 스키마 `schema/`, 파일을 읽는 Node 전용 테스트(골든 파일 등) `node/`. 테스트는 소스 옆의 `*.test.ts`.
 - `fonts` 안: 순수 함수 `src/`, 브라우저에서 wasm을 받는 서브세터 `browser/`, 파일에서 글꼴을 읽는 Node용 `node/`, 글꼴 파일과 화면 글꼴 슬라이스 `assets/`.
 - `apps/manual` · `apps/gallery`는 셸이 아니라 사이트에 올리는 정적 페이지(`/manual/` · `/gallery/`)를 만드는 빌드 스크립트입니다. 다른 패키지를 import하지 않고, 웹 앱의 스크립트가 만들어 둔 그림 · 키 표(`generated/`)를 읽습니다.
 
@@ -286,7 +287,7 @@ flowchart BT
     commands["commands<br/>편집 명령"]
     layout["layout<br/>레이아웃"]
     render["render<br/>씬 · SVG · renderDoc"]
-    format["format<br/>직렬화 · 파싱 · 조립"]
+    format["format<br/>직렬화 · 파싱 · 조립 · .nsd"]
     export["export<br/>쪽 나누기"]
     model --> i18n
     text --> model
@@ -297,10 +298,11 @@ flowchart BT
     format --> model & text & i18n
     export --> layout & render
     model -.->|"역방향 1곳"| commands
+    format --> commands
     linkStyle 16 stroke:#c0392b,stroke-width:2px
 ```
 
-범례: 화살표는 import(꼬리 → 머리), 아래가 기반입니다. 붉은 점선은 다른 화살표와 방향이 거꾸로인 import입니다: `model/site-folded.ts`가 `commands/tree`의 `mapCalls`를 가져와 폴더 단위로는 `model`과 `commands`가 서로를 import합니다(파일 단위의 순환은 아님 → 4.3 미완성). `index.ts`는 모든 모듈을 다시 내보내므로 그리지 않았습니다.
+범례: 화살표는 import(꼬리 → 머리), 아래가 기반입니다. 붉은 점선은 다른 화살표와 방향이 거꾸로인 import입니다: `model/site-folded.ts`가 `commands/tree`의 `mapCalls`를 가져와 폴더 단위로는 `model`과 `commands`가 서로를 import합니다(파일 단위의 순환은 아님 → 4.3 미완성). `format --> commands`는 `.nsd` 읽기(`nsd-read.ts`)가 새 문서의 내용(`createContent`)에서 시작하기 때문입니다. `index.ts`는 모든 모듈을 다시 내보내므로 그리지 않았습니다.
 
 **`editor` 안의 모듈.** 같은 방법으로 모은 것이고, 많은 곳이 쓰는 `i18n` · `clipboard` · `examples` · `gallery`와 진입점(`create-editor.ts` · `index.ts`)은 그리지 않았습니다.
 
@@ -334,7 +336,7 @@ flowchart TB
 | `core` / 텍스트 | 텍스트 폭 계산, 블록 텍스트의 구문 강조(언어마다의 토크나이저), 렌더링 결과에 표시하는 고정 문구의 다국어 처리 | [[02-layout]] |
 | `core` / 레이아웃 | 문서 → 다이어그램의 위치와 블록마다의 bounding box (순수 함수) | [[02-layout]] |
 | `core` / 렌더러 | 두 단계 파이프라인. **씬 빌드**: 레이아웃 결과 + 테마 → 씬(렌더링할 사각형 · 선 · 텍스트의 목록. 요소마다 블록 id가 붙은 디스플레이 리스트). 색과 모양의 판단은 모두 여기서 한다. **출력**: 씬 → SVG 문자열 | [[02-layout]] |
-| `core` / 파일 형식 | 모델 내장 SVG의 직렬화 · 역직렬화, 스키마 버전 마이그레이션 | [[01-file-format]] |
+| `core` / 파일 형식 | 모델 내장 SVG의 직렬화 · 역직렬화, 스키마 버전 마이그레이션. Structorizer `.nsd`의 읽기(`nsd-read`) · 쓰기(`nsd-write`)와 그것이 쓰는 작은 XML 읽기(`xml-read`) · 여러 줄 글의 목록(`comma-text`). DOM 없이 Node에서도 돈다 → [[0059-structorizer-nsd-import-export\|ADR-0059]] | [[01-file-format]] |
 | `editor` | 화면 표시, 선택, 텍스트 편집, 키보드 · 마우스 · 드래그 앤 드롭 입력, 메뉴와 툴바(React → [[0010-ui-framework\|ADR-0010]]), UI 다국어 | [[03-editor]] |
 | `apps/obsidian` | 파일 뷰 등록, `.ns.svg` 판별, 볼트 파일 I/O, 노트에 삽입된 다이어그램 갱신 | [[04-obsidian-plugin]] |
 | `apps/desktop` | 창, 파일 대화상자, OS 파일 연결 | [[05-desktop]] |
@@ -986,6 +988,7 @@ sequenceDiagram
 | [[0054-command-target-resolution\|ADR-0054]] | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)\|QA-22]] | 컨테이너 트리 · 대상 해석 · 삽입 위치 |
 | [[0055-block-kind-descriptor\|ADR-0055]] | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]] | 블록 종류 기술자 |
 | [[0056-field-table-and-commit-defaults\|ADR-0056]] | [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)\|QA-22]] | 필드의 표 · `commit`의 기본 규칙 |
+| [[0060-block-structure-facts\|ADR-0060]] | [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]] | 블록 종류 기술자의 값(본문 · 분기 · 배치) · 컨테이너 트리의 노드 |
 
 | 패키지 | 지키는 시나리오 |
 | --- | --- |

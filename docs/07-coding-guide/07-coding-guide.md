@@ -3,7 +3,7 @@ title: 코딩 가이드
 tags:
   - coding-guide
 status: 초안
-updated: 2026-11-21
+updated: 2026-12-05
 ---
 
 # 코딩 가이드
@@ -81,7 +81,7 @@ Prettier가 손대지 않는 것(`.prettierignore`): Markdown(`*.md`, 저장소�
 | `no-console` | error (테스트 · 벤치마크 · E2E · `scripts/`는 끔) | 로그는 문제 알리기 보고서의 로그로 → [[02-interaction-rules#문제 알리기 보고서]] |
 | `no-restricted-syntax` | `export default` 금지. 도구의 설정 파일(`*.config.*`, `.dependency-cruiser.cjs`)만 허용 | 이름 있는 내보내기만(3.2). 설정 파일은 도구가 기본 내보내기를 요구한다 |
 | `react-hooks/rules-of-hooks` · `exhaustive-deps` | error · warn | `editor`와 앱의 React 코드만 |
-| `ariadne/block-kind-compare` | error (`packages/*/src` · `apps/*/src`의 제품 코드) | 블록 종류 비교 경계 검사(4장, QA-12 → [[0055-block-kind-descriptor\|ADR-0055]]) |
+| `ariadne/block-kind-compare` | error (`packages/*/src` · `apps/*/src`의 제품 코드) | 블록 종류 비교 경계 검사(4장, QA-12 → [[0055-block-kind-descriptor\|ADR-0055]], [[0060-block-structure-facts\|ADR-0060]]) |
 
 규칙을 끄는 주석(`// eslint-disable-next-line …`)은 그 줄에만, 이유를 함께 기록합니다: `// eslint-disable-next-line no-console -- dev-only timing log`.
 
@@ -124,7 +124,8 @@ Prettier가 손대지 않는 것(`.prettierignore`): Markdown(`*.md`, 저장소�
 
 ### 3.2 내보내기와 가져오기
 
-- 패키지마다 `src/index.ts` 하나가 공개 API입니다. 거기서 내보내지 않은 것은 패키지 밖에서 쓰지 않습니다.
+- 패키지마다 `src/index.ts` 하나가 공개 API입니다. 거기서 내보내지 않은 것은 패키지 밖에서 쓰지 않습니다. 예외는 쓸 때 받으려고 따로 둔 진입점(`@ariadne-nsd/core/pdf` · `@ariadne-nsd/core/nsd`, `@ariadne-nsd/fonts/browser` · `node`)입니다. 이런 것을 주 진입점에서 함께 내보내면 웹 빌드가 첫 다운로드에 넣습니다 → [[0061-first-download-only-what-first-screen-needs|ADR-0061]]
+- `core` · `editor`는 `package.json`에 `"sideEffects": false`를 둡니다(쓰지 않는 내보내기의 모듈을 웹 빌드가 빼도록). 그래서 이 두 패키지에서는 부수 효과만을 위해 가져오지(`import './x'`) 않고, 모듈 맨 위의 코드가 등록 같은 일을 하게 하지 않습니다.
 - 이름 있는 내보내기(`export function …`)만 씁니다. `export default`는 쓰지 않습니다.
 - 패키지 안에서는 상대 경로, 패키지 밖은 패키지 이름으로 가져옵니다(`import { wrap } from '@ariadne-nsd/core'`).
 
@@ -135,7 +136,7 @@ Prettier가 손대지 않는 것(`.prettierignore`): Markdown(`*.md`, 저장소�
 - `core`에는 클래스를 두지 않고 타입과 함수로 씁니다. 상태를 가진 것(`editor`의 세션, 셸의 저장소)은 클래스나 클로저로 둡니다.
 - `type`을 기본으로 씁니다. 셸이 구현하는 계약(`DocumentStore` 등 → [[03-editor#6. 셸과의 연결]])은 `interface`로 씁니다.
 - 유니온은 `kind` 필드로 구분합니다(`kind: 'if'`). `switch`로 다루고 `default`를 두지 않아 완전성 검사가 동작하게 합니다.
-- **블록 종류는 `switch` · `if`로 구분하지 않고 기술자의 표와 접근자로 읽습니다**(`core`의 `model/block-kinds` → [[01-model#1.4 블록]]). 안의 시퀀스는 `childSeqs` · `withChildSeqs`로 순회하고, 분류 · 텍스트 · 분기의 규칙은 표의 값을 읽습니다. 종류마다 `switch`를 두는 곳은 기술자와 모양(`layout` · `render` · `export`) · 파일 형식 · 복사한 텍스트의 형식 · 아이콘 모듈뿐이며, 모양과 형식의 모듈에서도 종류의 비교는 완전성 검사를 받는 `switch`나 `Record`로 둡니다. 그 밖의 코드는 고유 기능이 있는 종류(`call` · `if` · `case` · `process`) 하나와만 비교하며, 이 경계는 타입 정보를 쓰는 ESLint 규칙 `ariadne/block-kind-compare`(`eslint-rules/block-kind-compare.js`, 1.4)가 검사합니다 → [[0055-block-kind-descriptor|ADR-0055]]
+- **블록 종류는 `switch` · `if`로 구분하지 않고 기술자의 표와 접근자로 읽습니다**(`core`의 `model/block-kinds` → [[01-model#1.4 블록]]). 안의 시퀀스는 `childSeqs` · `withChildSeqs`로 순회하고, 텍스트 · 분기의 규칙은 표의 값을, 본문의 유무 · 분기의 배치 · 마지막 분기는 조회 함수(`ownBody` · `hasBranchColumns` · `hasBranchStack` · `canHaveLastBranch`)를, 분류는 `groupOfKind`를 읽습니다. 종류마다 `switch`를 두는 곳은 기술자와 모양(`layout` · `render` · `export`) · 파일 형식 · 복사한 텍스트의 형식 · 아이콘 모듈뿐이며, 모양과 형식의 모듈에서도 종류의 비교는 완전성 검사를 받는 `switch`나 `Record`로 둡니다. 그 밖의 코드는 고유 기능이 있는 종류(`call` · `if` · `case` · `process` · `try`) 하나와만 비교하고(규칙 파일의 `defaultUniqueKinds`와 같은 목록), `try`와의 비교는 고유 기능(finally 추가)의 두 파일(`packages/core/src/commands/branch.ts`, `packages/editor/src/commands/branch-commands.ts`)에서만 허용합니다. 이 경계는 타입 정보를 쓰는 ESLint 규칙 `ariadne/block-kind-compare`(`eslint-rules/block-kind-compare.js`, 1.4)가 검사합니다 → [[0055-block-kind-descriptor|ADR-0055]], [[0060-block-structure-facts|ADR-0060]]
 
 ## 5. 오류 처리
 

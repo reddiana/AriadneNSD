@@ -209,10 +209,12 @@ const rows: Readonly<Record<string, Row>> = {
       ),
     ),
     blank,
-    cell('선택만 한다', async () => {
+    cell('본문의 빈 블록을 선택한다', async () => {
       const engine = await madeWith('block.insert.endless');
       expect(open(engine)).toBeUndefined();
-      expect(blockIn(engine, focusOf(engine)).kind).toBe('endless');
+      const inner = engine.session.index().blocks.get(focusOf(engine));
+      expect(inner?.block).toMatchObject({ kind: 'process', text: '' });
+      expect(blockIn(engine, inner?.owner ?? '').kind).toBe('endless');
     }),
   ],
   'If의 분기 라벨 · 라벨': [
@@ -258,7 +260,7 @@ const rows: Readonly<Record<string, Row>> = {
       refusedWith(
         engineOn(blockOf.case),
         onLabel('r2'),
-        'reason.defaultLabelFixed',
+        'reason.defaultLabelFixed.case',
         'default 분기의 라벨은 바꿀 수 없습니다.',
       ),
     ),

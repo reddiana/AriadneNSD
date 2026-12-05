@@ -1,7 +1,8 @@
 // The table of block kinds of the interaction rules ("블록 종류"), compared with the editor cell
-// by cell: what each kind holds, its text, its branches, wrapping, what happens right after it
-// is inserted, and unwrapping (03-editor 3.5).
+// by cell: what each kind holds, its body, its text, its branches and how they lie, wrapping,
+// what happens right after it is inserted, and unwrapping (03-editor 3.5).
 import type { Block } from '@ariadne-nsd/core';
+import { hasBranchColumns, hasBranchStack } from '@ariadne-nsd/core';
 import { describe, expect, it } from 'vitest';
 
 import { testEngine } from '../engine-test-support';
@@ -19,8 +20,10 @@ const kinds = ruleTable('### 블록 종류', ['종류', '분류']);
 
 const columns = [
   '분류',
+  '본문',
   '텍스트',
   '분기의 규칙',
+  '분기의 배치',
   '감싸면 선택한 블록이 들어가는 곳',
   '새로 삽입한 직후',
   '풀면',
@@ -96,6 +99,20 @@ async function opensText(kind: string): Promise<void> {
   expect(field(engine)).toEqual({ kind: 'block', block: made.id });
 }
 
+/**
+ * Right after inserting the kind (a block without a text): the selection is the one empty process
+ * block of the new block's body, and nothing is being edited.
+ */
+async function selectsEmptyBodyBlock(kind: string): Promise<void> {
+  const engine = await justInserted(kind);
+  const inner = madeBlock(engine);
+  expect(inner).toMatchObject({ kind: 'process', text: '' });
+  const holder = blockIn(engine, engine.session.index().blocks.get(inner.id)?.owner ?? '');
+  expect(holder.kind).toBe(kind);
+  expect(childSeqs(holder).filter((child) => child.branch === null)).toHaveLength(1);
+  expect(field(engine)).toBeUndefined();
+}
+
 /** Unwrapping `x`: the first diagram afterwards. */
 async function unwrapped(block: Block): Promise<string> {
   const engine = engineOn(block);
@@ -118,8 +135,10 @@ async function insertedCall(title: string): Promise<unknown> {
 type Entry = Pick<CellCase, 'doc' | 'check'>;
 type Row = readonly [
   group: Entry,
+  body: Entry,
   text: Entry,
   branches: Entry,
+  arrangement: Entry,
   wrapping: Entry,
   inserted: Entry,
   unwrapping: Entry,
@@ -143,10 +162,35 @@ const isLoop = (block: Block): boolean => {
   return rest.length === 0 && only?.branch === null;
 };
 
+/** The column 본문: whether the kind holds a body of its own, beside any branches. */
+const body = (has: boolean, ...kinds: ReadonlyArray<KindUnderTest>): Entry =>
+  cell(has ? '있다' : '없다', () => {
+    for (const kind of kinds) {
+      const bodies = childSeqs(blockOf[kind]).filter((child) => child.branch === null);
+      expect(bodies, kind).toHaveLength(has ? 1 : 0);
+    }
+  });
+
+// The column 분기의 배치 is what the arrow keys and the keys that move a branch read; the keys
+// themselves are in the tests of navigation and of the Try block.
+const sideBySide = (kind: KindUnderTest): Entry =>
+  cell('나란히', () => {
+    expect(hasBranchColumns(blockOf[kind])).toBe(true);
+    expect(hasBranchStack(blockOf[kind])).toBe(false);
+  });
+
+const stacked = (kind: KindUnderTest): Entry =>
+  cell('세로로 쌓임', () => {
+    expect(hasBranchStack(blockOf[kind])).toBe(true);
+    expect(hasBranchColumns(blockOf[kind])).toBe(false);
+  });
+
 const rows: Readonly<Record<string, Row>> = {
   처리: [
     cell('안에 블록이 없다', () => holdsNothing('process')),
+    body(false, 'process'),
     cell('텍스트', () => textIsEdited(blockOf.process)),
+    cell('—'),
     cell('—'),
     cell('감쌀 수 없다', () => {
       cannotWrap('process');
@@ -156,7 +200,9 @@ const rows: Readonly<Record<string, Row>> = {
   ],
   탈출: [
     cell('안에 블록이 없다', () => holdsNothing('exit')),
+    body(false, 'exit'),
     cell('텍스트', () => textIsEdited(blockOf.exit)),
+    cell('—'),
     cell('—'),
     cell('감쌀 수 없다', () => {
       cannotWrap('exit');
@@ -170,7 +216,9 @@ const rows: Readonly<Record<string, Row>> = {
         expect(isLoop(blockOf[kind]), kind).toBe(true);
       }
     }),
+    body(true, ...loops),
     cell('조건', () => forEach(loops, (kind) => textIsEdited(blockOf[kind]))),
+    cell('—'),
     cell('—'),
     cell('본문', () =>
       forEach(loops, async (kind) => {
@@ -188,17 +236,17 @@ const rows: Readonly<Record<string, Row>> = {
     cell('반복 블록', () => {
       expect(isLoop(blockOf.endless)).toBe(true);
     }),
+    body(true, 'endless'),
     cell('없다', async () => {
       await refused(engineOn(blockOf.endless), x, 'edit.text');
     }),
     cell('—'),
+    cell('—'),
     cell('본문', async () => {
       expect(await wrapped('endless')).toEqual(['before']);
     }),
-    cell('선택만 한다', async () => {
-      const engine = await justInserted('endless');
-      expect(madeBlock(engine).kind).toBe('endless');
-      expect(field(engine)).toBeUndefined();
+    cell('본문의 빈 블록을 선택한다', async () => {
+      await selectsEmptyBodyBlock('endless');
     }),
     cell('본문의 블록이 남는다', async () => {
       expect(await unwrapped(blockOf.endless)).toBe('before i1 i2 after');
@@ -208,6 +256,7 @@ const rows: Readonly<Record<string, Row>> = {
     cell('분기 블록', () => {
       expect(isBranching(blockOf.if)).toBe(true);
     }),
+    body(false, 'if'),
     cell('조건', () => textIsEdited(blockOf.if)),
     cell('분기는 참 · 거짓 둘이다. 분기를 삽입하면 Case로 바꾼다', async () => {
       expect(childSeqs(blockOf.if)).toHaveLength(2);
@@ -215,6 +264,7 @@ const rows: Readonly<Record<string, Row>> = {
       await perform(engine, label('r1'), 'branch.insert');
       expect(blockIn(engine).kind).toBe('case');
     }),
+    sideBySide('if'),
     cell('참 분기(거짓 분기는 빈 블록)', async () => {
       expect(await wrapped('if')).toEqual(['before', '∅']);
     }),
@@ -227,6 +277,7 @@ const rows: Readonly<Record<string, Row>> = {
     cell('분기 블록', () => {
       expect(isBranching(blockOf.case)).toBe(true);
     }),
+    body(false, 'case'),
     cell('조건', () => textIsEdited(blockOf.case)),
     cell(
       'default가 아닌 분기 하나 이상과 default. default는 항상 맨 오른쪽이고 삭제할 수 없다',
@@ -246,6 +297,7 @@ const rows: Readonly<Record<string, Row>> = {
         ]);
       },
     ),
+    sideBySide('case'),
     cell('첫 분기(다른 분기는 빈 블록)', async () => {
       expect(await wrapped('case')).toEqual(['before', '∅', '∅']);
     }),
@@ -258,6 +310,7 @@ const rows: Readonly<Record<string, Row>> = {
     cell('분기 블록', () => {
       expect(isBranching(blockOf.parallel)).toBe(true);
     }),
+    body(false, 'parallel'),
     cell('위 띠의 텍스트(비울 수 있다)', async () => {
       await textIsEdited(blockOf.parallel);
       const engine = engineOn(blockOf.parallel);
@@ -274,12 +327,57 @@ const rows: Readonly<Record<string, Row>> = {
       expect(childSeqs(blockIn(engine))).toHaveLength(3);
       expect(field(engine)).toBeUndefined();
     }),
+    sideBySide('parallel'),
     cell('첫 분기(둘째 분기는 빈 블록)', async () => {
       expect(await wrapped('parallel')).toEqual(['before', '∅']);
     }),
     cell('위 띠 텍스트의 인라인 에디터를 연다', () => opensText('parallel')),
     cell('내용이 있는 분기를 순서대로 이어 붙인다', async () => {
       expect(await unwrapped(blockOf.parallel)).toBe('before i1 i2 after');
+    }),
+  ],
+  Try: [
+    cell('분기 블록', () => {
+      expect(isBranching(blockOf.try)).toBe(true);
+    }),
+    body(true, 'try'),
+    cell('없다', async () => {
+      expect('text' in blockOf.try).toBe(false);
+      const engine = engineOn(blockOf.try);
+      await perform(engine, x, 'edit.text');
+      expect(field(engine)).toEqual({ kind: 'branchLabel', branch: 'r1' });
+    }),
+    cell(
+      '분기는 라벨이 있는 catch 하나 이상과 finally(없어도 된다). finally는 항상 맨 아래이고 더하고 삭제할 수 있다',
+      async () => {
+        const engine = engineOn(blockOf.try);
+        await refused(engine, label('r1'), 'branch.delete');
+        await perform(engine, x, 'branch.addFinally');
+        await perform(engine, label('r1'), 'branch.insert');
+        const made = blockIn(engine);
+        const lastId = made.kind === 'try' ? (made.finally?.id ?? '') : '';
+        expect(made.kind === 'try' ? [made.catches.length, made.finally !== null] : []).toEqual([
+          2,
+          true,
+        ]);
+        expect(childSeqs(made).at(-1)?.owner).toBe(lastId);
+        await perform(engine, label(lastId), 'branch.delete');
+        const after = blockIn(engine);
+        expect(after.kind === 'try' ? [after.catches.length, after.finally] : []).toEqual([
+          2,
+          null,
+        ]);
+      },
+    ),
+    stacked('try'),
+    cell('try 본문(catch는 빈 블록)', async () => {
+      expect(await wrapped('try')).toEqual(['before', '∅']);
+    }),
+    cell('try 본문의 빈 블록을 선택한다', async () => {
+      await selectsEmptyBodyBlock('try');
+    }),
+    cell('try 본문의 블록이 남는다', async () => {
+      expect(await unwrapped(blockOf.try)).toBe('before i1 after');
     }),
   ],
   호출: [
@@ -290,6 +388,7 @@ const rows: Readonly<Record<string, Row>> = {
       expect(engine.session.state.doc.view.opened).toEqual([['x']]);
       expect([...engine.session.shown().index.blocks.keys()]).toContain('x/m1');
     }),
+    body(false, 'call'),
     cell('인자 · 결과. 이름을 입력하는 호출 블록은 이름도', () => {
       const parts = (block: Block): ReadonlyArray<string> => {
         const engine = engineOn(block);
@@ -298,6 +397,7 @@ const rows: Readonly<Record<string, Row>> = {
       expect(parts(localCall('d3', 'n'))).toEqual(['args', 'result']);
       expect(parts(namedCall)).toEqual(['args', 'result', 'name']);
     }),
+    cell('—'),
     cell('—'),
     cell('감쌀 수 없다', () => {
       cannotWrap('call');

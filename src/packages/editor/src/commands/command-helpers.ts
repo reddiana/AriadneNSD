@@ -34,7 +34,13 @@ import type {
   Side,
   View,
 } from '@ariadne-nsd/core';
-import { addDefaultBranch, andThen, convertIfToCase, insertBranch } from '@ariadne-nsd/core';
+import {
+  addDefaultBranch,
+  andThen,
+  canHaveLastBranch,
+  convertIfToCase,
+  insertBranch,
+} from '@ariadne-nsd/core';
 
 /** What the editor's commands need besides the session. */
 export type CommandDeps = {
@@ -415,8 +421,13 @@ export function commandContext(deps: CommandDeps): CommandContext {
       return isConverted;
     }
     const isApplied = session.commit(filled(insertBranch(content(), { branch, side, ids })), after);
+    // After the last branch (a default, a finally) the new branch goes before it, as `O` would
+    // put it: said in the words of the kind.
     if (isApplied && place?.isDefault === true && side === 'after') {
-      session.notify('notice.defaultStaysLast');
+      const block = place.block;
+      if (canHaveLastBranch(block)) {
+        session.notify(`notice.defaultStaysLast.${block.kind}`);
+      }
     }
     return isApplied;
   };

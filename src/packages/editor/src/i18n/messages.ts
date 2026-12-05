@@ -12,7 +12,14 @@
 // - Placeholders are `{name}`; the values come in `params`.
 // - The UI keeps its own strings (menus, dialogs) in `ui/messages.ts`. A key lives in one
 //   catalog only; the UI formats a key with its catalog first, then with `formatMessage`.
-import type { CatalogEntry, Locale, NewBlockKind, WrapKind } from '@ariadne-nsd/core';
+import type {
+  CatalogEntry,
+  LastBranchKind,
+  Locale,
+  NewBlockKind,
+  StackBranchingKind,
+  WrapKind,
+} from '@ariadne-nsd/core';
 import { fillPlaceholders, lazyCatalog } from '@ariadne-nsd/core';
 
 import type { MessageKey } from './messages.en';
@@ -29,11 +36,37 @@ export type BlockCommandTitleKey =
 /** The drag label keys when dropping a control block to wrap, derived from `WrapKind` (ADR-0055). */
 export type DragWrapMessageKey = `drag.wrap.${WrapKind}`;
 
+/**
+ * What a kind whose branches are stacked says in its own words (ADR-0060): the titles of the
+ * branch insert commands, why a branch does not move, what a selected branch is called.
+ */
+export type StackBranchMessageKey =
+  | `command.branch.insert.${StackBranchingKind}`
+  | `command.branch.insertBefore.${StackBranchingKind}`
+  | `reason.atLeftmost.${StackBranchingKind}`
+  | `reason.atRightmost.${StackBranchingKind}`
+  | `reason.defaultBranchFixed.${StackBranchingKind}`
+  | `selection.branchLabel.${StackBranchingKind}`
+  | `selection.lastBranch.${StackBranchingKind}`;
+
+/**
+ * What is said of the branch that stands last on its own, in the words of each kind that may have
+ * one (ADR-0060): a Case's default, a Try's finally.
+ */
+export type LastBranchMessageKey =
+  `notice.defaultStaysLast.${LastBranchKind}` | `reason.defaultLabelFixed.${LastBranchKind}`;
+
 type CheckedCatalogKeys<T extends MessageKey> = T;
-/** Compile-time check that every block kind's command titles and wrap drag label exist in the catalog. */
+/**
+ * Compile-time check that the catalog has every key derived from the block kinds: the command
+ * titles and wrap drag label of every kind, and the words of the kinds with stacked branches and
+ * with a last branch.
+ */
 export type BlockKindMessageChecks = [
   CheckedCatalogKeys<BlockCommandTitleKey>,
   CheckedCatalogKeys<DragWrapMessageKey>,
+  CheckedCatalogKeys<StackBranchMessageKey>,
+  CheckedCatalogKeys<LastBranchMessageKey>,
 ];
 
 const catalogs = lazyCatalog<MessageKey>(english, {

@@ -1,6 +1,6 @@
 // The call block commands (R-BLK-07, interaction rules "호출 블록").
 import type { CommandSpec, PickerItem } from '../contracts';
-import { blockKinds } from '../block-kind-ui';
+import { toolbarKinds } from '../block-kind-ui';
 import { message } from '../i18n/messages';
 import { created, keep } from '../session/session';
 import type { EditorState } from '../state/editor-state';
@@ -140,7 +140,7 @@ export function callCommands(ctx: CommandContext) {
       when: insertWhen('after'),
       run: () => runInsertCall('after'),
       menu: { menu: 'diagram', group: 1, order: 17, submenu: 'insert' },
-      toolbar: { group: 4, order: blockKinds.length + 1, icon: 'block.call' },
+      toolbar: { group: 4, order: toolbarKinds.length + 1, icon: 'block.call' },
       context: spotKinds('after'),
     }),
     spec('block.insertBefore.call', {

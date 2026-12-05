@@ -17,6 +17,7 @@ import type {
   If,
   Parallel,
   Seq,
+  Try,
   While,
 } from '../model/types';
 import { fontSizes, measureLine, measureText } from '../text/measure-text';
@@ -47,6 +48,7 @@ import type {
   LayoutResult,
   ParallelColumn,
   PlacedText,
+  TryBand,
 } from './types';
 
 const padX = geometry['space.pad-x'];
@@ -105,6 +107,11 @@ function insetsOfEndlessBody(insets: Insets): Insets {
   return { left: 0, right: insets.right, bottom: 0 };
 }
 
+/** A Try's bodies lie right of its strip; only the last one reaches the bottom. */
+function insetsOfTryBody(insets: Insets, isLast: boolean): Insets {
+  return { left: 0, right: insets.right, bottom: isLast ? insets.bottom : 0 };
+}
+
 /** A parallel block's branches lie above its bottom band (UX PB1). */
 function insetsOfParallelColumn(insets: Insets, column: number, count: number): Insets {
   return { ...insetsOfColumn(insets, column, count), bottom: 0 };
@@ -138,6 +145,15 @@ type Measure =
   | (Size & CallWords & { readonly kind: 'call' })
   | (Size & { readonly kind: 'loop'; readonly text: TextSize; readonly headHeight: number })
   | (Size & { readonly kind: 'endless' })
+  | (Size & {
+      readonly kind: 'try';
+      /** The heights of the bands: `try`, the catches, `finally`. */
+      readonly bandHeights: ReadonlyArray<number>;
+      /** The measured band texts, in the same order. */
+      readonly bandTexts: ReadonlyArray<TextSize>;
+      /** The heights of the bodies, in the same order. */
+      readonly bodyHeights: ReadonlyArray<number>;
+    })
   | (Size & { readonly kind: 'exit'; readonly text: TextSize })
   | (Size & {
       readonly kind: 'parallel';
@@ -448,6 +464,9 @@ function nameText(words: CallTextContext, block: Block): string {
     case 'exit':
     case 'parallel':
       return block.text;
+    case 'try':
+      // Its words are fixed English (R-BLK-16).
+      return 'try';
   }
 }
 
@@ -593,6 +612,8 @@ function measureBlockOnce(context: Context, block: Block, at: ShownAt, insets: I
       return measureEndless(context, block, at, insets);
     case 'parallel':
       return measureParallel(context, block, at, insets);
+    case 'try':
+      return measureTry(context, block, at, insets);
     case 'if':
       return measureIf(context, block, at, insets);
     case 'case':
@@ -639,6 +660,52 @@ function measureEndless(context: Context, block: Endless, at: ShownAt, insets: I
     kind: 'endless',
     width: loopStrip + body.width,
     height: loopStrip + body.height + loopStrip,
+  };
+}
+
+/** The words of a Try's bands, in order: `try`, `catch label` for each catch, `finally`. */
+function tryBandWords(block: Try): ReadonlyArray<string> {
+  return [
+    'try',
+    ...block.catches.map((item) => catchWords(item.label)),
+    ...(block.finally === null ? [] : ['finally']),
+  ];
+}
+
+/** `catch`, and the label after it when there is one; a label is one line. */
+function catchWords(label: string): string {
+  return label === '' ? 'catch' : `catch ${oneLine(label)}`;
+}
+
+function measureTry(context: Context, block: Try, at: ShownAt, insets: Insets): Measure {
+  const bandTexts = tryBandWords(block).map((words) => measureText(words));
+  const bandHeights = bandTexts.map((text) => text.height + 2 * padY);
+  const bodies: (readonly [Id, Seq])[] = [
+    [block.id, block.body],
+    ...block.catches.map((item): readonly [Id, Seq] => [item.id, item.body]),
+    ...(block.finally === null ? [] : [[block.finally.id, block.finally.body] as const]),
+  ];
+  const bodyHeights: number[] = [];
+  let bodyWidth = 0;
+  bodies.forEach(([owner, seq], index) => {
+    const size = measureBody(
+      context,
+      owner,
+      seq,
+      at,
+      insetsOfTryBody(insets, index === bodies.length - 1),
+    );
+    bodyHeights.push(size.height);
+    bodyWidth = Math.max(bodyWidth, size.width);
+  });
+  const textWidth = Math.max(...bandTexts.map((text) => text.width)) + 2 * padX;
+  return {
+    kind: 'try',
+    bandHeights,
+    bandTexts,
+    bodyHeights,
+    width: Math.max(textWidth, loopStrip + bodyWidth),
+    height: sum(bandHeights) + sum(bodyHeights),
   };
 }
 
@@ -992,6 +1059,11 @@ function placeBlock(
     case 'endless':
       placeEndless(context, block, box, at, insets);
       return;
+    case 'try':
+      if (measure.kind === 'try') {
+        placeTry(context, block, box, measure, at, insets);
+      }
+      return;
     case 'parallel':
       if (measure.kind === 'parallel') {
         placeParallel(context, block, box, measure, at, insets);
@@ -1151,6 +1223,85 @@ function placeEndless(
     false,
     insetsOfEndlessBody(insets),
   );
+}
+
+/**
+ * A Try block (R-BLK-16): the bands and bodies stack; the bodies lie right of the strip, which
+ * runs the whole height. The extra height goes to the last body. The `try` band and the strip
+ * select the block; a catch's band selects its branch, as does the `finally` band.
+ */
+function placeTry(
+  context: Context,
+  block: Try,
+  box: Box,
+  measure: Extract<Measure, { kind: 'try' }>,
+  at: ShownAt,
+  insets: Insets,
+): void {
+  const id = screenId(at.prefix, block.id);
+  const strip: Box = { x: box.x, y: box.y, width: loopStrip, height: box.height };
+  const bodies: { owner: Id; seq: Seq; branch: Branch | null; key: string | null }[] = [
+    { owner: block.id, seq: block.body, branch: null, key: null },
+    ...block.catches.map((item) => ({
+      owner: item.id,
+      seq: item.body,
+      branch: item,
+      key: item.id,
+    })),
+    ...(block.finally === null
+      ? []
+      : [{ owner: block.finally.id, seq: block.finally.body, branch: block.finally, key: 'f' }]),
+  ];
+  const extra = box.height - measure.height;
+  const bands: TryBand[] = [];
+  // Pushed before the bodies so the filled box is painted under them; `bands` fills in below.
+  context.nodes.push({ kind: 'try', id, box, strip, bands });
+  let y = box.y;
+  bodies.forEach((body, index) => {
+    const bandHeight = measure.bandHeights[index] ?? 0;
+    const keyword = index === 0 ? 'try' : body.key === 'f' ? 'finally' : 'catch';
+    const bandBox: Box = { x: box.x, y, width: box.width, height: bandHeight };
+    const label = keyword === 'catch' ? (block.catches[index - 1]?.label ?? '') : '';
+    const keywordWidth = measureLine(keyword === 'catch' && label !== '' ? 'catch ' : keyword);
+    const labelX = box.x + padX + keywordWidth;
+    const labelLine = oneLine(label);
+    bands.push({
+      keyword,
+      branchId: body.branch === null ? null : screenId(at.prefix, body.branch.id),
+      box: bandBox,
+      labelBox: {
+        x: labelX,
+        y,
+        width: Math.max(0, box.x + box.width - labelX),
+        height: bandHeight,
+      },
+      label: { lines: [labelLine], width: measureLine(labelLine) },
+    });
+    y += bandHeight;
+    const isLast = index === bodies.length - 1;
+    const bodyHeight = (measure.bodyHeights[index] ?? 0) + (isLast ? extra : 0);
+    const bodyBox: Box = {
+      x: box.x + loopStrip,
+      y,
+      width: box.width - loopStrip,
+      height: bodyHeight,
+    };
+    const bodyInsets = insetsOfTryBody(insets, isLast);
+    if (body.branch === null) {
+      placeBody(context, body.owner, body.seq, bodyBox, at, false, bodyInsets);
+    } else {
+      placeBranch(context, body.branch, bodyBox, at, bodyInsets);
+    }
+    y += bodyHeight;
+  });
+  bands.forEach((item, index) => {
+    if (item.branchId === null) {
+      context.regions.push({ kind: 'head', blockId: id, box: item.box });
+    } else {
+      context.regions.push(branchLabelRegion(id, item.branchId, index - 1, item.box));
+    }
+  });
+  context.regions.push({ kind: 'head', blockId: id, box: strip });
 }
 
 /**

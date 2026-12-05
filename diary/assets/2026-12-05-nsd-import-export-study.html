@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M108 Structorizer .nsd 가져오기 · 내보내기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* M104와 같은 틀. 블록 색은 시각 디자인 명세의 밝은 기본 테마 값 */
+:root {
+  --bg: #eef1f6; --panel: #ffffff; --fg: #1c2230; --muted: #5a6476; --line: #d4dbe6;
+  --accent: #2c55c9; --pick: #1d7a46; --pick-soft: #e3f3e8; --warn: #a8501a; --box: #f5f7fb;
+  --font: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans KR', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --box: #222833; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --box: #222833; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.65; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); margin: 0; }
+main { max-width: 1500px; margin-inline: auto; display: grid; gap: 44px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.lede, .q { color: var(--muted); max-width: 96ch; }
+.lede b, .q b { color: var(--fg); font-weight: 600; }
+section { display: grid; gap: 14px; min-width: 0; }
+.part { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
+.cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card.pick { border-color: var(--pick); box-shadow: inset 0 0 0 1px var(--pick); }
+.card header { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.tag { font-family: var(--mono); font-size: 13px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 6px; padding: 1px 9px; }
+.badge { font-size: 11.5px; font-weight: 600; color: var(--pick); background: var(--pick-soft); border-radius: 999px; padding: 1px 9px; }
+.card ul { margin: 0; padding-left: 1.2em; font-size: 13.5px; color: var(--muted); display: grid; gap: 3px; }
+.card li b { color: var(--fg); font-weight: 600; }
+.bad { color: var(--warn); font-weight: 600; }
+.good { color: var(--pick); font-weight: 600; }
+.strip { display: flex; flex-wrap: wrap; gap: 14px 10px; align-items: center; }
+.frame { margin: 0; display: grid; gap: 4px; justify-items: center; }
+.frame figcaption { font-size: 12.5px; color: var(--muted); line-height: 1.4; text-align: center; max-width: 280px; }
+.frame figcaption b { color: var(--fg); font-weight: 600; }
+.fig { background: #ffffff; border: 1px solid var(--line); border-radius: 6px; padding: 10px; position: relative; color: #151a22; }
+.fig svg { display: block; max-width: 100%; height: auto; }
+.num { position: absolute; top: -12px; left: -12px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font: 600 15px/28px var(--mono); text-align: center; }
+.arrow { color: var(--accent); font-size: 22px; line-height: 1; padding: 0 2px; }
+.json { font: 12px/1.5 var(--mono); white-space: pre; margin: 0; }
+.json .hl { background: #fde7d4; color: #8a3a0c; border-radius: 3px; padding: 0 2px; }
+.json .ok { background: #dff1e5; color: #155c34; border-radius: 3px; padding: 0 2px; }
+table { border-collapse: collapse; font-size: 13.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 12px; text-align: left; vertical-align: top; }
+th { background: var(--box); font-weight: 600; }
+.tablewrap { overflow-x: auto; max-width: 100%; }
+.sum { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; display: grid; gap: 8px; max-width: 96ch; }
+.sum ol, .sum ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; font-size: 14px; }
+code, kbd { font-family: var(--mono); font-size: 12.5px; }
+kbd { background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; }
+/* 편집기 창의 축소 모형 */
+.win { width: 270px; font-size: 12px; color: #151a22; display: grid; gap: 0; border: 1px solid #c9d1de; border-radius: 6px; overflow: hidden; background: #fff; }
+.win .bar { background: #f3f5f9; border-bottom: 1px solid #dde3ec; padding: 4px 8px; display: flex; gap: 8px; align-items: baseline; }
+.win .bar .menus { color: #5a6476; }
+.win .bar .name { margin-left: auto; font-weight: 600; }
+.win .bar .dot { color: #a8501a; }
+.win .body { padding: 8px; min-height: 54px; display: grid; place-items: center; color: #5a6476; }
+.win .status { border-top: 1px solid #dde3ec; background: #f8f9fb; padding: 4px 8px; color: #1c2230; line-height: 1.4; }
+.win .status.warn { background: #fdf1e6; color: #7a3a10; }
+.dlg { width: 270px; font-size: 12px; color: #151a22; border: 1px solid #c9d1de; border-radius: 8px; background: #fff; padding: 10px 12px; display: grid; gap: 6px; box-shadow: 0 2px 8px rgba(20,30,50,.12); }
+.dlg b { font-weight: 600; }
+.dlg .btns { display: flex; gap: 6px; justify-content: flex-end; }
+.dlg .btns span { border: 1px solid #c9d1de; border-radius: 5px; padding: 1px 9px; }
+.dlg .btns span.main { background: #2c55c9; color: #fff; border-color: #2c55c9; }
+.menu { font-size: 12.5px; min-width: 230px; display: grid; gap: 1px; color: #151a22; }
+.menu .mh { font-size: 11.5px; color: #5a6476; padding: 0 6px 4px; border-bottom: 1px solid #e2e6ee; margin-bottom: 2px; }
+.menu span { padding: 2px 8px; border-radius: 4px; }
+.menu span.new { background: #e3f3e8; color: #155c34; font-weight: 600; }
+.files { font: 12px/1.6 var(--mono); color: #151a22; }
+</style>
+
+<main>
+  <div>
+    <h1>M108 · Structorizer <code>.nsd</code> 가져오기 · 내보내기</h1>
+    <p class="lede">물음: Structorizer의 <code>.nsd</code> 파일을 <b>어떻게 열고, 어떻게 다시 <code>.nsd</code>로 낼지</b>. 계기는 한 사용자 사례입니다. 교수가 과제를 Structorizer의 <code>.nsd</code>로 나눠 줍니다(r/informatik, Reddit 홍보 회의실이 찾음). 메인테이너가 새 요구사항으로 올렸습니다(2026-12-05).</p>
+    <p class="lede"><b>지금까지 정한 것:</b> 요구사항 <code>R-EXP-05</code> "Structorizer <code>.nsd</code> 파일 가져오기"가 <code>P2</code>입니다. 파일 형식 명세 1장은 "<code>.nsd</code>는 이 형식이 아니다. 가져오기 대상으로만 취급한다"입니다. ADR-0006은 우리 확장자를 <code>.ns</code> · <code>.ns.svg</code>로 정해 Structorizer와 겹치지 않게 했습니다.</p>
+    <p class="lede"><b><code>.nsd</code> 형식</b>(Structorizer의 소스(3.32판) <code>XmlGenerator.java</code> · <code>NSDParser.java</code>로 확인): UTF-8 XML이고 <b>파일 하나에 다이어그램 하나</b>(<code>&lt;root&gt;</code>)입니다. 블록에는 id가 없고, 블록마다 <code>text</code> · <code>comment</code> · <code>color</code> · <code>disabled</code>가 있습니다. 여러 줄 글은 <code>"줄1","줄2"</code>처럼 속성 하나에 들어갑니다.</p>
+    <p class="lede"><b>정함(메인테이너, 2026-12-05): Q1 1번, Q2 1번, Q3 1번, Q5 1번. Q4는 어느 안도 아니고 "Try를 만듭시다."</b> → Try 블록을 새로 만들고 <code>.nsd</code>의 Try는 그 블록으로 오갑니다(시안 M109).</p>
+    <p class="lede">번호 딱지는 선택지 번호, ★는 Claude의 추천입니다. 물음은 다섯이고 서로 따로 고를 수 있습니다.</p>
+  </div>
+
+  <section>
+    <span class="part">대응표</span>
+    <h2>블록이 어떻게 옮겨지나</h2>
+    <p class="q">왼쪽은 <code>.nsd</code>의 태그, 가운데는 AriadneNSD의 블록입니다. Try만 맞는 것이 없어 Q4에서 정합니다.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Structorizer (<code>.nsd</code>)</th><th>AriadneNSD</th><th>가져올 때 잃는 것</th><th>내보낼 때</th></tr>
+      <tr><td><code>instruction</code> (여러 줄 가능)</td><td>처리 블록, 줄 그대로</td><td>—</td><td><code>instruction</code></td></tr>
+      <tr><td><code>alternative</code> (<code>qTrue</code> · <code>qFalse</code>)</td><td>If</td><td>— (참 · 거짓 라벨은 파일에 없음)</td><td><span class="bad">직접 고친 분기 라벨</span>은 빠짐</td></tr>
+      <tr><td><code>case</code>: 첫 줄 = 견줄 값, 다음 줄들 = 라벨, 마지막 줄 <code>%</code> = default 없음</td><td>Case (default 있음 · 없음 모두 됨)</td><td>default의 라벨 글(<code>default</code> · <code>else</code> …). 우리는 늘 "default"로 보임</td><td><code>case</code>, default 라벨은 <code>default</code></td></tr>
+      <tr><td><code>while</code></td><td>While</td><td>—</td><td><code>while</code></td></tr>
+      <tr><td><code>for</code> (세는 · 컬렉션 · 자유 글)</td><td>While, 머리 <code>for i ← 1 to n</code> (ADR-0057)</td><td>반복 변수 · 시작 · 끝 속성(같은 내용이 머리 글에 있음)</td><td>머리가 <code>for</code>로 시작하면 <code>for</code>(자유 글), 아니면 <code>while</code></td></tr>
+      <tr><td><code>repeat</code></td><td>Do-While, 글 그대로</td><td>—</td><td><code>repeat</code></td></tr>
+      <tr><td><code>forever</code></td><td>무한 반복</td><td>—</td><td><code>forever</code></td></tr>
+      <tr><td><code>jump</code> (<code>leave</code> · <code>return</code> · <code>exit</code> · <code>throw</code>)</td><td>탈출, 글 그대로</td><td>—</td><td><code>jump</code></td></tr>
+      <tr><td><code>call</code> (<code>x &lt;- f(a)</code>)</td><td>호출 블록, 이름을 적어 부름(결과 · 이름 · 인자로 나눔)</td><td>—</td><td><code>call</code>, <span class="bad">같은 문서의 Method와의 연결</span>은 이름만 남음</td></tr>
+      <tr><td><code>parallel</code></td><td>병렬 처리</td><td>—</td><td><code>parallel</code></td></tr>
+      <tr><td><b><code>try</code> · <code>catch</code> · <code>finally</code></b></td><td><b>없음 → Q4</b></td><td>Q4</td><td>—</td></tr>
+      <tr><td>블록마다의 <code>comment</code> · <code>color</code> · <code>disabled</code></td><td>없음</td><td><span class="bad">주석 · 색 · 비활성 표시</span></td><td>비워서 씀(색 <code>ffffff</code>)</td></tr>
+      <tr><td><code>root</code> (<code>program</code> · <code>sub</code> · <code>includable</code>)</td><td>다이어그램 하나 → Q3</td><td>작성자 · 날짜 · 라이선스</td><td>Q3 · Q5</td></tr>
+      <tr><td>—</td><td>접기 영역, 다이어그램 여럿</td><td>—</td><td><span class="bad">접기 영역은 빠짐</span>, 다이어그램은 Q5</td></tr>
+    </table></div>
+    <p class="q"><b>화살표:</b> 대입의 <code>&lt;-</code>는 가져올 때 <code>←</code>로 바꾸고, 내보낼 때 <code>&lt;-</code>로 되돌립니다. Structorizer도 그림에서는 <code>&lt;-</code>를 <code>←</code>로 보입니다.</p>
+    <div class="strip" id="sample"></div>
+  </section>
+
+  <section>
+    <span class="part">Q1</span>
+    <h2>Q1. 우선순위</h2>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3><code>P2</code> → <code>P1</code>, 다음 판에 넣는다</h3><span class="badge">★ Claude의 추천</span></header>
+        <ul>
+          <li><b>과제 파일을 받은 학생이 첫날 막히는 일입니다.</b> <code>.nsd</code>를 못 열면 AriadneNSD를 써 볼 수조차 없습니다.</li>
+          <li>독일어권 교육(Structorizer가 널리 쓰임)은 홍보의 첫 대상이기도 합니다. 그림 문구에 독일어(<code>de</code>)가 이미 있습니다.</li>
+          <li>사용자에게 보이는 새 기능이라 판은 <code>0.y.0</code>(<code>y</code>는 메인테이너가 정함)입니다.</li>
+        </ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3><code>P2</code> 그대로 두고 이번에 만든다</h3></header>
+        <ul>
+          <li>만들되 우선순위 표는 바꾸지 않습니다. 다른 <code>P1</code>보다 먼저 한 까닭은 이 시안과 세션 기록에만 남습니다.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Q2</span>
+    <h2>Q2. <code>.nsd</code>를 연 뒤 저장은 어디로</h2>
+    <p class="q">학생의 흐름은 <b>과제 <code>.nsd</code>를 받는다 → 편집한다 → <code>.nsd</code>로 낸다</b>입니다. 물음은 <kbd>Ctrl</kbd>+<kbd>S</kbd>가 어디에 쓰느냐입니다.</p>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>새 문서로 가져오고, <code>.nsd</code>는 내보내기로 낸다</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="strip" id="q2a"></div>
+        <ul>
+          <li><b>열면 저장 안 된 새 문서 <code>과제.ns.svg</code>가 됩니다.</b> 원래 <code>.nsd</code>는 건드리지 않습니다. 가져오지 못한 것이 있으면 상태 표시줄에 한 번 알립니다.</li>
+          <li><kbd>Ctrl</kbd>+<kbd>S</kbd>는 늘 <code>.ns.svg</code>로 씁니다. 접기 영역 · 다이어그램 여럿이 저장 때마다 사라지는 일이 없습니다.</li>
+          <li><b>파일 › 내보내기 ▸ Structorizer(.nsd)…</b>는 PNG · SVG · PDF 내보내기와 같은 순서로 동작합니다(저장 창 → 쓰기 → 상태 표시줄에 알림). 이름은 <code>과제.nsd</code>입니다.</li>
+          <li>열기 창의 필터에 <code>.nsd</code>를 더합니다. 끌어 놓기와 최근 파일에서도 열립니다(최근 파일에는 <code>.nsd</code> 원본으로 남고, 다시 열면 다시 가져옴).</li>
+          <li><span class="bad">학생은 낼 때마다 메뉴를 한 번 더 거칩니다.</span></li>
+        </ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3><code>.nsd</code>가 원래 파일: <kbd>Ctrl</kbd>+<kbd>S</kbd>가 그 <code>.nsd</code>에 쓴다</h3></header>
+        <div class="strip" id="q2b"></div>
+        <ul>
+          <li>학생에게 가장 짧은 길입니다. 열고, 고치고, <kbd>Ctrl</kbd>+<kbd>S</kbd>면 낼 파일이 됩니다. 자동 저장도 그 파일에 씁니다.</li>
+          <li><span class="bad">교수 파일의 주석 · 색이 첫 저장에 사라집니다.</span> 처음 저장할 때 한 번 묻지만, 자동 저장이 켜져 있으면 2초 뒤 씁니다(자동 저장은 <code>.nsd</code>에서 끄는 예외가 필요).</li>
+          <li><span class="bad">접기 영역 · 다이어그램 여럿은 저장할 때마다 사라집니다.</span> 다음에 열면 접어 둔 것이 다 펴져 있습니다. 둘째 다이어그램을 만들면 저장할 수 없습니다(Q5).</li>
+          <li>저장(<code>DocumentStore</code>)이 형식을 둘 알아야 합니다. 셸 · 자동 저장 · 로컬 백업 · 두 탭 잠금이 모두 형식을 가립니다.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Q3</span>
+    <h2>Q3. Structorizer의 이름 칸(<code>root</code>)을 무엇으로</h2>
+    <p class="q">Structorizer의 다이어그램은 늘 맨 위에 이름이 있고, 종류가 셋입니다. <b>program</b>(주 프로그램, 이름만), <b>sub</b>(서브루틴, <code>이름(매개변수)</code>), <b>includable</b>(공용 정의)입니다. 우리의 헤더는 Event · Method · 없음입니다.</p>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>셋 모두 Method 헤더로</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="strip" id="q3a"></div>
+        <ul>
+          <li><b>sub는 <code>이름(매개변수)</code> 그대로, program · includable은 괄호 없는 이름</b>으로 Method 헤더가 됩니다. 이름을 잃지 않고, 다른 파일의 호출 블록이 이름으로 부를 수 있습니다.</li>
+          <li>내보낼 때는 거꾸로: Method 헤더에 괄호가 있으면 <code>sub</code>, 없으면 <code>program</code>. Event 헤더와 헤더 없는 다이어그램은 <code>program</code>이고, 헤더가 없으면 문서 이름을 이름으로 씁니다.</li>
+          <li>Structorizer의 <code>sub</code>는 매개변수를 <code>size: int; level: int</code>처럼 <code>;</code>로 나누기도 합니다. 글 그대로 둡니다(괄호 안 = 받는 것).</li>
+        </ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>sub만 Method, program은 헤더 없음</h3></header>
+        <div class="strip" id="q3b"></div>
+        <ul>
+          <li>"주 프로그램은 부를 수 없다"는 뜻은 맞습니다.</li>
+          <li><span class="bad">program의 이름을 잃습니다.</span> 다시 내보내면 문서 이름이 이름이 됩니다.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Q4</span>
+    <h2>Q4. 우리에게 없는 Try를 어떻게</h2>
+    <p class="q">Structorizer에는 Try 블록(<code>try</code> 본문 · <code>catch</code> 본문 · <code>finally</code> 본문)이 있습니다. NS 차트 표준(DIN 66261)에는 없고, 과제에서는 드물 것입니다.</p>
+    <div class="strip" id="q4src"></div>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>표지 블록을 넣어 순서대로 편다</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="strip" id="q4a"></div>
+        <ul>
+          <li><b>글은 하나도 잃지 않습니다.</b> 처리 블록 <code>try</code> · <code>catch e</code> · <code>finally</code>가 표지로 들어가고 각 본문이 그 아래에 이어집니다. 본문이 비면 그 표지도 넣지 않습니다.</li>
+          <li><span class="bad">구조는 잃습니다</span>(본문이 감싸여 있지 않음). 가져오면 "Try 블록 1개를 표지 블록으로 폈습니다."를 알립니다. 내보내면 처리 블록으로 나가고 Try로 돌아가지 않습니다.</li>
+        </ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>try 본문만 넣고 catch · finally는 뺀다</h3></header>
+        <div class="strip" id="q4b"></div>
+        <ul>
+          <li>정상 흐름만 남아 그림이 깔끔합니다.</li>
+          <li><span class="bad">catch · finally의 블록을 잃습니다.</span> 알림으로만 압니다.</li>
+        </ul>
+      </article>
+      <article class="card"><header><span class="tag">3번</span><h3>Try가 든 파일은 열지 않는다</h3></header>
+        <div class="strip" id="q4c"></div>
+        <ul>
+          <li>잃는 것 없이 정직합니다. <span class="bad">파일 전체를 못 씁니다.</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Q5</span>
+    <h2>Q5. 다이어그램이 여럿인 문서를 내보낼 때</h2>
+    <p class="q"><code>.nsd</code> 하나에는 다이어그램이 하나입니다. Structorizer는 여러 개를 묶을 때 Arranger의 <code>.arrz</code>(zip)를 씁니다.</p>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>지금 다이어그램 하나를 낸다</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="strip" id="q5a"></div>
+        <ul>
+          <li>선택이 있는 다이어그램 하나를 <code>.nsd</code> 하나로 냅니다. 다이어그램이 여럿이면 메뉴에 그 이름을 보입니다: "Structorizer(.nsd)로 내보내기 — partition".</li>
+          <li>그 다이어그램이 부르는 같은 문서의 Method는 이름만 남습니다(Structorizer도 서브루틴을 파일 하나씩 둠).</li>
+          <li>다이어그램이 하나뿐인 문서(가져온 과제가 그렇습니다)는 이름 없이 "Structorizer(.nsd)로 내보내기…"입니다.</li>
+        </ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>다이어그램마다 <code>.nsd</code>를 만들어 zip으로</h3></header>
+        <div class="strip" id="q5b"></div>
+        <ul>
+          <li>한 번에 다 나갑니다. 파일 이름은 헤더의 이름입니다.</li>
+          <li><span class="bad">Structorizer는 이 zip을 바로 열지 못합니다</span>(<code>.arrz</code>에는 배치 파일 <code>.arr</code>가 더 들어감). 풀어서 하나씩 엽니다. 과제 하나를 낼 때는 불필요합니다.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>추천대로 고르면</h2>
+    <div class="sum">
+      <ol>
+        <li><code>R-EXP-05</code>를 "Structorizer <code>.nsd</code> 파일 가져오기 · 내보내기"로 고치고 <code>P1</code>로 올립니다.</li>
+        <li>열기(선택 창 · 끌어 놓기 · 최근 파일)가 <code>.nsd</code>를 받아 저장 안 된 새 문서 <code>이름.ns.svg</code>로 가져오고, 잃은 것을 상태 표시줄에 한 번 알립니다.</li>
+        <li>파일 › 내보내기 ▸ Structorizer(.nsd)…가 지금 다이어그램 하나를 냅니다.</li>
+        <li>읽기 · 쓰기는 <code>core</code>의 <code>format/nsd</code>에 둡니다. core는 DOM 없이 돌기 때문에 <code>.nsd</code>에 맞는 작은 XML 읽기를 함께 둡니다(ADR 하나). 나중에 Claude skill도 이것으로 <code>.nsd</code>를 읽을 수 있습니다.</li>
+        <li>시험: Structorizer의 실제 예제 파일(저장소의 <code>samples/</code>)로 가져오기, 가져오기 → 내보내기 → 다시 가져오기가 같은 모델인지.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+const C = { line: '#5b77ad', text: '#151a22', muted: '#5a6476', proc: '#edf0f5', loop: '#dce6f6', branch: '#f6ebdc', head: '#e6ecf7', sz: '#fbf3d9' };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const rect = (x, y, w, h, fill) => '<rect x="' + (x + .5) + '" y="' + (y + .5) + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + C.line + '"/>';
+const line = (x1, y1, x2, y2) => '<line x1="' + (x1 + .5) + '" y1="' + (y1 + .5) + '" x2="' + (x2 + .5) + '" y2="' + (y2 + .5) + '" stroke="' + C.line + '"/>';
+const text = (x, y, s, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" fill="' + (o.fill || C.text) + '" font-size="' + (o.size || 12.5) + '"' + (o.bold ? ' font-weight="600"' : '') + (o.italic ? ' font-style="italic"' : '') + (o.anchor ? ' text-anchor="' + o.anchor + '"' : '') + ' font-family="' + (o.sans ? 'IBM Plex Sans KR, sans-serif' : 'IBM Plex Mono, IBM Plex Sans KR, monospace') + '">' + esc(s) + '</text>'; };
+const ROW = 30, STRIP = 22;
+const svg = (w, h, s) => '<svg width="' + (w + 2) + '" height="' + (h + 2) + '" viewBox="0 0 ' + (w + 2) + ' ' + (h + 2) + '">' + s + '</svg>';
+const proc = (x, y, w, t, fill) => rect(x, y, w, ROW, fill || C.proc) + text(x + 8, y + 20, t);
+// Method 헤더: 낮은 아치
+const methodHead = (x, y, w, t) => '<path d="M' + (x + .5) + ' ' + (y + 34.5) + ' L' + (x + .5) + ' ' + (y + 14.5) + ' Q' + (x + w / 2) + ' ' + (y + 2) + ' ' + (x + w + .5) + ' ' + (y + 14.5) + ' L' + (x + w + .5) + ' ' + (y + 34.5) + ' Z" fill="' + C.head + '" stroke="' + C.line + '"/>' + text(x + 10, y + 28, t, { bold: true });
+const label = (s) => text(0, 12, s, { size: 11.5, fill: C.muted, sans: true });
+const fig = (inner, cap, n) => '<figure class="frame"><div class="fig">' + (n ? '<span class="num">' + n + '</span>' : '') + inner + '</div><figcaption>' + cap + '</figcaption></figure>';
+const arrow = '<span class="arrow">→</span>';
+const xml = html => '<pre class="json">' + html + '</pre>';
+const win = (name, dot, body, status, warn) => '<div class="win"><div class="bar"><span class="menus">파일 편집 보기 …</span><span class="name">' + name + (dot ? ' <span class="dot">●</span>' : '') + '</span></div><div class="body">' + body + '</div><div class="status' + (warn ? ' warn' : '') + '">' + status + '</div></div>';
+const menu = (head, items) => '<div class="menu"><div class="mh">' + head + '</div>' + items.map(([t, c]) => '<span class="' + (c || '') + '">' + t + '</span>').join('') + '</div>';
+const dlg = (body, btns) => '<div class="dlg"><div>' + body + '</div><div class="btns">' + btns.map((b, i) => '<span class="' + (i === btns.length - 1 ? 'main' : '') + '">' + b + '</span>').join('') + '</div></div>';
+const fileIcon = name => '<div class="files">📄 ' + name + '</div>';
+
+// 대응 예: hilbert의 일부
+function sampleNs() {
+  const W = 380; let y = 18; let s = label('AriadneNSD');
+  s += methodHead(0, y, W, 'hilbert(size: int; level: int; parity: int)'); y += 34;
+  // If
+  s += rect(0, y, W, ROW, C.branch) + line(0, y, W / 2, y + ROW) + line(W, y, W / 2, y + ROW) + text(W / 2, y + 14, 'level = 0', { anchor: 'middle', size: 12 }) + text(6, y + 26, '참', { size: 10.5, sans: true, fill: C.muted }) + text(W - 6, y + 26, '거짓', { size: 10.5, sans: true, fill: C.muted, anchor: 'end' });
+  y += ROW;
+  s += rect(0, y, W / 2, ROW, C.proc) + text(16, y + 20, 'return') + rect(W / 2, y, W / 2, ROW, C.proc);
+  // 탈출 표시: 왼쪽 삼각형
+  s += '<path d="M' + (0.5) + ' ' + (y + .5) + ' l10 ' + (ROW / 2) + ' l-10 ' + (ROW / 2) + '" fill="none" stroke="' + C.line + '"/>';
+  y += ROW;
+  // Call
+  s += rect(0, y, W, ROW, C.proc) + line(6, y, 6, y + ROW) + line(W - 6, y, W - 6, y + ROW) + text(14, y + 20, 'hilbert(size, level − 1, −parity)'); y += ROW;
+  // for → while
+  s += rect(0, y, W, ROW * 3, C.loop) + text(8, y + 20, 'for i ← start to end−1');
+  s += proc(STRIP, y + ROW, W - STRIP, 'forward(size)');
+  s += proc(STRIP, y + ROW * 2, W - STRIP, 'right(parity * 90)'); y += ROW * 3;
+  return svg(W, y, s);
+}
+document.getElementById('sample').innerHTML =
+  fig(xml('&lt;root type="sub" text="&amp;#34;hilbert(size: int; …)&amp;#34;"&gt;\n &lt;alternative text="…level = 0…"&gt;\n  &lt;qTrue&gt;&lt;jump text="…return…"/&gt;&lt;/qTrue&gt;\n  &lt;qFalse/&gt;\n &lt;/alternative&gt;\n &lt;call text="…hilbert(size, level - 1, -parity)…"/&gt;\n &lt;for text="…for i <span class="hl">&amp;#60;-</span> start to end-1…"\n      style="COUNTER" …&gt;\n  &lt;qFor&gt;&lt;instruction\n    text="&amp;#34;forward(size)&amp;#34;,\n          &amp;#34;right(parity * 90)&amp;#34;"/&gt;\n  &lt;/qFor&gt;\n &lt;/for&gt;\n&lt;/root&gt;'), 'Structorizer 예제 <code>hilbert-3.nsd</code>의 일부(줄임)') + arrow +
+  fig(sampleNs(), '가져온 모습: sub → Method 헤더, for → While, 두 줄 instruction → 두 줄 처리 블록');
+
+// Q2
+document.getElementById('q2a').innerHTML =
+  fig(fileIcon('과제.nsd'), '교수가 준 파일', 1) + arrow +
+  fig(win('과제.ns.svg', true, 'NS 차트', '“과제.nsd”를 가져왔습니다. 주석 3개와 색은 가져오지 않았습니다.'), '새 문서로 열림(저장 안 됨 ●)', 1) + arrow +
+  fig(menu('파일 › 내보내기 ▸', [['PNG…'], ['SVG로 내보내기(그림만)…'], ['PDF로 내보내기…'], ['Structorizer(.nsd)…', 'new']]), '<kbd>Ctrl</kbd>+<kbd>S</kbd>는 <code>과제.ns.svg</code>, 낼 때는 내보내기', 1) + arrow +
+  fig(fileIcon('과제.nsd (낼 파일)<br>📄 과제.ns.svg (작업 파일)'), '두 파일', 1);
+document.getElementById('q2b').innerHTML =
+  fig(fileIcon('과제.nsd'), '교수가 준 파일', 2) + arrow +
+  fig(win('과제.nsd', false, 'NS 차트', '“과제.nsd”를 열었습니다.'), '원래 파일이 <code>.nsd</code>', 2) + arrow +
+  fig(dlg('<b>Structorizer 형식으로 저장합니다.</b><br>이 파일의 주석 3개와 색, 이 문서의 접기 영역은 저장되지 않습니다.', ['취소', '.ns.svg로 저장…', '그래도 저장']), '첫 <kbd>Ctrl</kbd>+<kbd>S</kbd>에 한 번 묻기', 2) + arrow +
+  fig(fileIcon('과제.nsd (덮어씀)'), '파일 하나', 2);
+
+// Q3
+function structoBox(t, rounded) {
+  const W = 230; let s = label('Structorizer');
+  s += '<rect x="0.5" y="18.5" width="' + W + '" height="' + (ROW * 2 + 26) + '" rx="' + (rounded ? 12 : 0) + '" fill="#ffffff" stroke="' + C.line + '"/>';
+  s += text(10, 36, t, { bold: true });
+  s += rect(8, 44, W - 16, ROW, C.proc) + text(16, 44 + 20, 'x ← 0');
+  s += rect(8, 44 + ROW, W - 16, ROW, C.proc) + text(16, 44 + ROW + 20, '…');
+  return svg(W, 18 + ROW * 2 + 26, s);
+}
+function ourMethod(t, cap) {
+  const W = 230; let s = label(cap || 'AriadneNSD'); let y = 18;
+  if (t !== null) { s += methodHead(0, y, W, t); y += 34; }
+  s += proc(0, y, W, 'x ← 0'); y += ROW; s += proc(0, y, W, '…'); y += ROW;
+  return svg(W, y, s);
+}
+document.getElementById('q3a').innerHTML =
+  fig(structoBox('hilbert(size, level)', true), 'sub(서브루틴, 둥근 모서리)', 1) + arrow +
+  fig(ourMethod('hilbert(size, level)'), 'Method 헤더 그대로', 1) +
+  fig(structoBox('Aufgabe3', false), 'program(주 프로그램)', 1) + arrow +
+  fig(ourMethod('Aufgabe3'), 'Method 헤더, 괄호 없음', 1);
+document.getElementById('q3b').innerHTML =
+  fig(structoBox('Aufgabe3', false), 'program', 2) + arrow +
+  fig(ourMethod(null, 'AriadneNSD (헤더 없음)'), '<span class="bad">이름 Aufgabe3을 잃음</span>', 2);
+
+// Q4
+function tryStructo() {
+  const W = 240; let s = label('Structorizer의 Try (대강)'); let y = 18;
+  const H = ROW * 6;
+  s += rect(0, y, W, H, '#ffffff');
+  s += text(8, y + 20, 'try', { bold: true });
+  s += proc(STRIP, y + ROW, W - STRIP, 'f ← open(name)');
+  s += rect(0, y + ROW * 2, W, ROW, '#ffffff') + text(8, y + ROW * 2 + 20, 'catch e', { bold: true });
+  s += proc(STRIP, y + ROW * 3, W - STRIP, 'print(e)');
+  s += rect(0, y + ROW * 4, W, ROW, '#ffffff') + text(8, y + ROW * 4 + 20, 'finally', { bold: true });
+  s += proc(STRIP, y + ROW * 5, W - STRIP, 'close(f)');
+  return svg(W, y + H, s);
+}
+const flat = (items, cap) => { const W = 240; let s = label(cap); let y = 18; for (const [t, mark] of items) { s += proc(0, y, W, t, mark ? C.sz : C.proc); y += ROW; } return svg(W, y, s); };
+document.getElementById('q4src').innerHTML = fig(tryStructo(), '가져올 파일에 든 Try');
+document.getElementById('q4a').innerHTML =
+  fig(flat([['try', 1], ['f ← open(name)'], ['catch e', 1], ['print(e)'], ['finally', 1], ['close(f)']], 'AriadneNSD'), '노란 칸이 표지 블록(실제로는 보통 처리 블록)', 1) +
+  fig(win('과제.ns.svg', true, '…', '“과제.nsd”를 가져왔습니다. Try 블록 1개를 표지 블록으로 폈습니다.'), '알림', 1);
+document.getElementById('q4b').innerHTML =
+  fig(flat([['f ← open(name)']], 'AriadneNSD'), '<span class="bad">print(e) · close(f)를 잃음</span>', 2) +
+  fig(win('과제.ns.svg', true, '…', '“과제.nsd”를 가져왔습니다. Try 블록 1개의 catch · finally는 가져오지 않았습니다.'), '알림', 2);
+document.getElementById('q4c').innerHTML =
+  fig(win('(그대로)', false, '지금 문서', '“과제.nsd”를 열 수 없습니다. AriadneNSD에 없는 Try 블록이 들어 있습니다.', true), '열지 않음', 3);
+
+// Q5
+const docList = '<div class="files">문서 <b>정렬.ns.svg</b><br>├ quicksort(a, lo, hi)<br>├ <b>partition(a, lo, hi)</b> ← 선택<br>└ swap(a, i, j)</div>';
+document.getElementById('q5a').innerHTML =
+  fig(docList, '다이어그램 셋', 1) + arrow +
+  fig(menu('파일 › 내보내기 ▸', [['PNG…'], ['SVG로 내보내기(그림만)…'], ['PDF로 내보내기…'], ['Structorizer(.nsd) — partition…', 'new']]), '메뉴에 어느 것인지 보임', 1) + arrow +
+  fig(fileIcon('partition.nsd'), '하나', 1);
+document.getElementById('q5b').innerHTML =
+  fig(docList, '다이어그램 셋', 2) + arrow +
+  fig(fileIcon('정렬.zip<br>&nbsp;&nbsp;quicksort.nsd<br>&nbsp;&nbsp;partition.nsd<br>&nbsp;&nbsp;swap.nsd'), 'zip 하나', 2);
+})();
+</script>
+
+<footer data-license-note style="max-width:1240px;margin:32px auto 0;padding:14px 20px 40px;font-size:13px;line-height:1.6;opacity:.8;border-top:1px solid currentColor">이 페이지는 <a href="https://github.com/reddiana/AriadneNSD" style="color:inherit">AriadneNSD</a>의 시안입니다. 글과 그림은 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" style="color:inherit">CC BY 4.0</a>으로 공개합니다. 출처를 "AriadneNSD (https://github.com/reddiana/AriadneNSD)"로 밝히면 옮기거나 고쳐 쓸 수 있습니다. <span lang="en">A design study from the AriadneNSD project. Text and figures are licensed under CC BY 4.0.</span></footer>

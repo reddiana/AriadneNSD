@@ -3,10 +3,13 @@
 // (common candidate). File › Open…'s modal, the open dialog and drops below it are the web's.
 
 import type { Doc, OpenFailureReason } from '@ariadne-nsd/core';
-import { openSvgFile } from '@ariadne-nsd/core';
+import { createDoc, openSvgFile } from '@ariadne-nsd/core';
+import type * as NsdModule from '@ariadne-nsd/core/nsd';
 
 import type { DocStatus, PlaceSide } from '../editor-contract';
 import { chooseFileWithInput } from '../files/file-fallback';
+import { importedDocumentName, isStructorizerName } from '../files/file-name';
+import { nsdImportNotice } from '../files/nsd-import';
 import { droppedHandle, isFileHandle, pickFileToOpen } from '../files/file-system-access';
 import type { StoreOrigin, WebDocumentStore } from '../files/web-document-store';
 import type { RecentFile } from '../storage/recent-files';
@@ -61,7 +64,7 @@ export type Opening = {
 };
 
 export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
-  const { options, state, text, notices } = ctx;
+  const { options, state, text, notices, untitledName } = ctx;
   const { db } = options;
   const { lock, backup } = deps;
 
@@ -79,12 +82,63 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     return options.newKey();
   }
 
+  /**
+   * A Structorizer file becomes a new document that was never saved (R-EXP-05): it has no handle,
+   * so saving asks where, and the `.nsd` file is never written. The new document gets the screen
+   * language and the header shape chosen last, like any new document. Not undoable: it is opening.
+   */
+  async function importNsd(fileText: string, name: string): Promise<boolean> {
+    const settings = { locale: state.locale, headStyle: options.headStyle?.() ?? 'title' } as const;
+    // Loaded when a Structorizer file is opened, so the reader stays out of the first download.
+    // Offline before it was ever loaded, the file cannot be read: said like a failed read.
+    let nsd: typeof NsdModule;
+    try {
+      nsd = await import('@ariadne-nsd/core/nsd');
+    } catch (error) {
+      options.log(`Loading the .nsd reader for ${name} failed: ${String(error)}`);
+      notices.show(text('notice.readFailed', { name }), 'warn');
+      return false;
+    }
+    const read = nsd.readNsd(fileText, settings);
+    if (!read.ok) {
+      options.log(`Cannot import ${name}: ${read.reason}`);
+      notices.show(text('open.nsdUnreadable', { name }), 'warn');
+      return false;
+    }
+    const leave = await mayLeave();
+    if (leave === null) {
+      return false;
+    }
+    state.pendingNotice = nsdImportNotice(text, name, read.losses);
+    await switchTo(
+      deps.newStore(options.newKey(), importedDocumentName(name, untitledName), { kind: 'none' }),
+      null,
+      undefined,
+      leave,
+      { ...createDoc(settings), content: read.content },
+    );
+    return true;
+  }
+
   async function openText(
     fileText: string,
     knownKey: string | null,
     name: string,
     origin: StoreOrigin,
   ): Promise<void> {
+    if (isStructorizerName(name)) {
+      // A recent `.nsd` entry is a copy: opening it imports it again.
+      const imported = await importNsd(fileText, name);
+      if (imported) {
+        await deps.remember({
+          key: knownKey ?? (await keyOf({ kind: 'copy', text: fileText }, name)),
+          name,
+          usedAt: options.now(),
+          source: { kind: 'copy', text: fileText },
+        });
+      }
+      return;
+    }
     const opened = openSvgFile(fileText);
     if (!opened.ok) {
       options.log(`Cannot open ${name}: ${opened.reason}: ${opened.detail}`);

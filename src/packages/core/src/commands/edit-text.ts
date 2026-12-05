@@ -1,4 +1,10 @@
-import { branchRuleOf, hasText } from '../model/block-kinds';
+import {
+  branchRuleOf,
+  hasBranchList,
+  hasText,
+  isBranching,
+  withBranchList,
+} from '../model/block-kinds';
 import type { Block, Branch, Content, Id } from '../model/types';
 import { done, fail, unchanged } from './common';
 import { renameFold, siteFoldOf } from './fold';
@@ -21,6 +27,7 @@ export type EditTextArgs = {
  *   branch's label cannot be edited.
  * - A fold region's name: `renameFold` (`''` removes it, R-EDIT-23).
  * - A parallel block's branches have no label, and an endless loop has no text (UX PB1, EL1).
+ * - A catch's label may be empty; the finally branch has no label (R-BLK-16).
  * - Header text and call block arguments have commands of their own.
  * The same text as before leaves the content as it is. Touched: the node.
  */
@@ -55,7 +62,8 @@ export function editText(content: Content, args: EditTextArgs): Result {
   if (!branchRuleOf(branch.block).hasLabels) {
     return fail('unsupported', args.node);
   }
-  if (branch.slot === 'arm' && args.text === '') {
+  // A Case's label cannot be empty; an If's and a catch's may (`BranchRule.canLabelBeEmpty`).
+  if (args.text === '' && !branchRuleOf(branch.block).canLabelBeEmpty) {
     return fail('emptyLabel', args.node);
   }
   if ((branch.branch.label ?? '') === args.text) {
@@ -70,20 +78,21 @@ export function editText(content: Content, args: EditTextArgs): Result {
 }
 
 function withLabel(block: Block, branch: Id, label: string): Block {
-  if (block.kind === 'if') {
-    const relabel = (b: Branch): Branch => {
-      if (b.id !== branch) {
-        return b;
-      }
-      return label === '' ? { id: b.id, body: b.body } : { ...b, label };
-    };
-    return { ...block, yes: relabel(block.yes), no: relabel(block.no) };
+  if (!isBranching(block)) {
+    return block;
   }
-  if (block.kind === 'case') {
-    return {
-      ...block,
-      arms: block.arms.map((arm) => (arm.id === branch ? { ...arm, label } : arm)),
-    };
+  if (hasBranchList(block)) {
+    // A branch of a list keeps a label, empty or not (a Case's, a catch's).
+    return withBranchList(block, (list) =>
+      list.map((item) => (item.id === branch ? { ...item, label } : item)),
+    );
   }
-  return block;
+  // An If's two branches: an empty label is removed, and the drawing shows its own word.
+  const relabel = (b: Branch): Branch => {
+    if (b.id !== branch) {
+      return b;
+    }
+    return label === '' ? { id: b.id, body: b.body } : { ...b, label };
+  };
+  return { ...block, yes: relabel(block.yes), no: relabel(block.no) };
 }

@@ -2,7 +2,7 @@
 title: 스파이크
 tags:
   - plan
-updated: 2026-11-29
+updated: 2026-12-05
 ---
 
 # 스파이크
@@ -17,4 +17,5 @@ updated: 2026-11-29
 | [[container-tree-spike]] | 1단계: 컨테이너 트리, 대상 해석, 삽입 위치, 이동 명령을 실제 코드로 확인한 결과 |
 | [[block-kind-descriptor-spike]] | 2단계: core의 블록 종류 기술자를 실제 코드로 확인한 결과 |
 | [[field-and-commit-spike]] | 3단계: 필드의 기술자, 실행 취소 묶음, `commit`의 기본 동작을 실제 코드로 확인한 결과 |
+| [[block-kind-addition-review]] | Try 블록을 추가한 변경의 크기와 원인, 블록 종류 기술자(ADR-0055)의 한계와 방향 |
 | [[prototype]] | 프로토타입의 지금 상태: 판, 리뷰 순서, 넣지 못한 것, 알려진 구멍, 시험한 곳 |

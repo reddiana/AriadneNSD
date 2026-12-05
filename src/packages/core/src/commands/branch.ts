@@ -1,10 +1,12 @@
 import {
   branchRuleOf,
+  canHaveLastBranch,
   childSeqs,
   emptySeq,
   freshArmLabel,
   hasBranchList,
   withBranchList,
+  withLastBranch,
 } from '../model/block-kinds';
 import type { BranchingBlock } from '../model/block-kinds';
 import type { Arm, Branch, Case, Content, Id, If } from '../model/types';
@@ -67,6 +69,8 @@ export type DeleteBranchArgs = {
  * Deletes a Case branch with its blocks (R-EDIT-11, UX MD3). The default branch and the last
  * non-default branch cannot be deleted, nor can an If branch. A Case left with one non-default
  * branch stays a Case; "Case를 If로 바꾸기" makes it an If (M87 F6).
+ * The finally branch of a Try can be deleted (`addFinally` adds it again): the rule of a kind's
+ * last branch says whether it goes (`BranchRule.last`).
  * A kind keeps its fewest branches (`tooFewBranches.<kind>`): a parallel block two (UX PB1).
  * Touched: the Case (or parallel block).
  */
@@ -81,6 +85,14 @@ export function deleteBranch(content: Content, args: DeleteBranchArgs): Result {
     return fail('ifBranchesFixed', args.branch);
   }
   if (entry.slot === 'otherwise') {
+    // The last branch goes where the kind's rule lets it: a Try's finally may, a Case's default
+    // may not.
+    if (canHaveLastBranch(block) && branchRuleOf(block).last?.isDeletable === true) {
+      return done(
+        replaceBlock(content, owner, () => withLastBranch(block, null)),
+        [block.id],
+      );
+    }
     return fail('defaultBranchFixed', args.branch);
   }
   if (branchList(block).length <= branchRuleOf(block).minimum) {
@@ -192,6 +204,34 @@ export function addDefaultBranch(content: Content, args: AddDefaultBranchArgs): 
   return done(
     replaceBlock(content, entry, () => ({ ...block, otherwise })),
     first === undefined ? [otherwise.id] : [otherwise.id, first.id],
+  );
+}
+
+/** Arguments of `addFinally`. */
+export type AddFinallyArgs = WithIds & {
+  /** The Try without a finally branch. */
+  readonly block: Id;
+};
+
+/**
+ * Gives a Try without a finally branch an empty finally branch (R-BLK-16). Touched: the new
+ * branch, then its empty block.
+ */
+export function addFinally(content: Content, args: AddFinallyArgs): Result {
+  const entry = indexContent(content).blocks.get(args.block);
+  if (entry === undefined) {
+    return fail('notFound', args.block);
+  }
+  const block = entry.block;
+  if (block.kind !== 'try' || block.finally !== null) {
+    return fail('wrongKind', args.block);
+  }
+  const ids = idsFor(content, args);
+  const added: Branch = { id: ids.next('branch'), body: emptySeq(ids) };
+  const [first] = added.body.blocks;
+  return done(
+    replaceBlock(content, entry, () => ({ ...block, finally: added })),
+    first === undefined ? [added.id] : [added.id, first.id],
   );
 }
 

@@ -3,6 +3,7 @@
 // the DOM, so they are tested in Node. The editor runs them on the shown tree, where folded
 // things count as one and opened call blocks hold their Method's blocks (`shown-index.ts`).
 import type { Block, Id } from '@ariadne-nsd/core';
+import { hasBranchColumns, hasBranchStack } from '@ariadne-nsd/core';
 
 import type { DocIndex } from '../model/doc-index';
 import {
@@ -10,7 +11,6 @@ import {
   branchesOf,
   childSeqs,
   containerOf,
-  isBranching,
   placeOf,
   seqOfBlock,
   visibleOrder,
@@ -277,7 +277,7 @@ function stepUp(index: DocIndex, current: Id): NavigationResult {
   const outer = ancestorsOf(index, previous)
     .slice(1)
     .reverse()
-    .find((id) => isBranching(placeOf(index, id).block) && !mine.includes(id));
+    .find((id) => hasBranchColumns(placeOf(index, id).block) && !mine.includes(id));
   return select(index, outer === undefined ? previous : bottomOf(placeOf(index, outer).block));
 }
 
@@ -292,6 +292,12 @@ function stepDown(index: DocIndex, current: Id): NavigationResult {
     }
     next = firstAfter(index, order, crossing.id);
   }
+  // Leaving a body of stacked branches downward goes to the band of the next body (a Try,
+  // R-BLK-16).
+  const band = bandBelow(index, current, next);
+  if (band !== null) {
+    return selectLabel(band);
+  }
   if (next !== undefined) {
     return select(index, next);
   }
@@ -300,13 +306,41 @@ function stepDown(index: DocIndex, current: Id): NavigationResult {
   return parent === undefined ? stay : select(index, parent);
 }
 
+/**
+ * The band below the body that `current` is at the end of, in a block whose branches are stacked
+ * (a Try), when the next block (`next`, `undefined` at the end) is outside that body: the next
+ * catch, or the finally (R-BLK-16).
+ */
+function bandBelow(index: DocIndex, current: Id, next: Id | undefined): Id | null {
+  for (const id of ancestorsOf(index, current).slice(1)) {
+    const block = placeOf(index, id).block;
+    if (!hasBranchStack(block)) {
+      continue;
+    }
+    const here = branchHolding(index, current, id);
+    const isStaying =
+      next !== undefined &&
+      ancestorsOf(index, next).includes(id) &&
+      branchHolding(index, next, id) === here;
+    if (isStaying) {
+      return null;
+    }
+    const bands = childSeqs(block).flatMap((child) => (child.branch === null ? [] : [child.owner]));
+    const below = here === null ? bands[0] : bands[bands.indexOf(here) + 1];
+    if (below !== undefined) {
+      return below;
+    }
+  }
+  return null;
+}
+
 function stepLeft(index: DocIndex, current: Id): NavigationResult {
   const container = containerOf(index, current);
   if (container === null) {
     return stay;
   }
   const block = container.block;
-  if (isBranching(block) && container.branch !== null) {
+  if (hasBranchColumns(block) && container.branch !== null) {
     const branches = branchesOf(block);
     const column = branches.findIndex((branch) => branch.id === container.branch);
     const left = branches[column - 1];
@@ -319,7 +353,7 @@ function stepLeft(index: DocIndex, current: Id): NavigationResult {
 
 function stepRight(index: DocIndex, current: Id): NavigationResult {
   const container = containerOf(index, current);
-  if (container !== null && isBranching(container.block) && container.branch !== null) {
+  if (container !== null && hasBranchColumns(container.block) && container.branch !== null) {
     const block = container.block;
     const branches = branchesOf(block);
     const column = branches.findIndex((branch) => branch.id === container.branch);
@@ -349,6 +383,9 @@ function stepFromLabel(
     return stay;
   }
   const block = place.block;
+  if (hasBranchStack(block)) {
+    return stepFromBand(index, block, branchId, direction);
+  }
   switch (direction) {
     case 'up':
       return select(index, block.id);
@@ -367,6 +404,30 @@ function stepFromLabel(
         ? selectMissingDefault(block.id)
         : { kind: 'stay', reason: 'rightmostBranch' };
     }
+  }
+}
+
+/** The arrow keys on the band of a stacked branch: a catch or the finally of a Try (R-BLK-16). */
+function stepFromBand(
+  index: DocIndex,
+  block: Block,
+  branchId: Id,
+  direction: 'up' | 'down' | 'left' | 'right',
+): NavigationResult {
+  switch (direction) {
+    case 'up': {
+      // The end of the body above the band, or the Try when that body is all there is.
+      const bodies = childSeqs(block);
+      const at = bodies.findIndex((child) => child.owner === branchId);
+      const last = bodies[at - 1]?.seq.blocks.at(-1);
+      return last === undefined ? select(index, block.id) : select(index, bottomOf(last));
+    }
+    case 'down':
+      return firstOfBranch(index, branchId);
+    case 'left':
+      return select(index, block.id);
+    case 'right':
+      return { kind: 'stay', reason: 'rightmostBranch' };
   }
 }
 
@@ -476,7 +537,7 @@ function outward(index: DocIndex, start: Id, direction: 'left' | 'right'): Navig
       break;
     }
     const block = container.block;
-    if (!isBranching(block) || container.branch === null) {
+    if (!hasBranchColumns(block) || container.branch === null) {
       continue;
     }
     isInBranch = true;
@@ -500,7 +561,7 @@ function sideOf(
   column: number,
   direction: 'left' | 'right',
 ): NavigationResult | null {
-  if (!isBranching(block)) {
+  if (!hasBranchColumns(block)) {
     return null;
   }
   const branches = branchesOf(block);
@@ -546,7 +607,7 @@ function firstAfter(index: DocIndex, order: ReadonlyArray<Id>, block: Id): Id | 
 function crossed(index: DocIndex, a: Id, b: Id): Block | null {
   for (const id of ancestorsOf(index, a).slice(1)) {
     const block = placeOf(index, id).block;
-    if (!isBranching(block)) {
+    if (!hasBranchColumns(block)) {
       continue;
     }
     const laneOfB = branchHolding(index, b, id);
@@ -572,7 +633,8 @@ function branchHolding(index: DocIndex, id: Id, holder: Id): Id | null {
 /** The block reached when coming up into `block` from below (its leftmost branch's bottom). */
 function bottomOf(block: Block): Id {
   const children = childSeqs(block);
-  const child = isBranching(block) ? children[0] : children.at(-1);
+  // Side by side branches: the leftmost one; stacked bodies (loops, Try): the last one.
+  const child = hasBranchColumns(block) ? children[0] : children.at(-1);
   const last = child?.seq.blocks.at(-1);
   return last === undefined ? block.id : bottomOf(last);
 }

@@ -46,7 +46,7 @@ describe('File System Access', () => {
     expect(hasFileSystemAccess({})).toBe(false);
   });
 
-  it('T-0756 · R-WEB-02: the open dialog shows one .ns.svg or .ns file and gives its handle', async () => {
+  it('T-0756 · R-WEB-02: the open dialog shows one .ns.svg, .ns or Structorizer .nsd file and gives its handle', async () => {
     const handle = { name: 'a.ns.svg' };
     const calls: unknown[] = [];
     vi.stubGlobal('window', {
@@ -58,7 +58,12 @@ describe('File System Access', () => {
     expect(await pickFileToOpen()).toBe(handle);
     expect(calls).toEqual([
       {
-        types: [{ description: 'AriadneNSD', accept: { 'image/svg+xml': ['.ns.svg', '.ns'] } }],
+        types: [
+          {
+            description: 'AriadneNSD · Structorizer',
+            accept: { 'image/svg+xml': ['.ns.svg', '.ns'], 'application/xml': ['.nsd'] },
+          },
+        ],
         multiple: false,
         id: 'ariadne-nsd',
       },

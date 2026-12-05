@@ -132,3 +132,30 @@ test('T-0991: saves text as outlines when the document setting is on', async ({ 
   // The screen still draws text.
   await expect(page.locator('.ans-document text').first()).toBeVisible();
 });
+
+// A small Structorizer file of our own, with a comment so the import says what it left out.
+const structorizerFile = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<root xmlns:nsd="https://structorizer.fisch.lu" version="3.32-35" text="&#34;sort&#34;" comment="" color="ffffff" type="program" style="nice">',
+  '\t<children>',
+  '\t\t<instruction text="&#34;a &lt;- 1&#34;" comment="&#34;note&#34;" color="ffffff" rotated="0" disabled="0"></instruction>',
+  '\t</children>',
+  '</root>',
+].join('\n');
+
+test('T-2715 · R-EXP-05: opens a Structorizer file as a new unsaved document, and exports it again as .nsd', async ({
+  page,
+}) => {
+  await openApp(page);
+  const choosing = page.waitForEvent('filechooser');
+  await command(page, 'file.open').click();
+  await onThisComputer(page);
+  await (
+    await choosing
+  ).setFiles({ name: 'x.nsd', mimeType: 'application/xml', buffer: Buffer.from(structorizerFile) });
+  await expect(page).toHaveTitle(/x.ns.svg/);
+  await expect(page.getByText('Imported “x.nsd”. Not imported: 1 comment.')).toBeVisible();
+  const [name, path] = (await exportAs(page, 'Structorizer (.nsd)…')).split('\n');
+  expect(name).toBe('x.nsd');
+  expect(await readFile(path ?? '', 'utf8')).toContain('<root');
+});

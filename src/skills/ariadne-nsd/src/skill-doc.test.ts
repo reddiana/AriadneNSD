@@ -52,7 +52,7 @@ function modelOf(example: Example): unknown {
   if ('kind' in value) {
     return {
       format: 'ariadne-nsd',
-      version: 2,
+      version: 3,
       settings: { textKind: 'plain', theme: 'default', headStyle: 'title', locale: 'en' },
       diagrams: [{ id: 'd1', body: [value] }],
       view: { folded: [], opened: [], bands: true, resultSymbol: '←' },

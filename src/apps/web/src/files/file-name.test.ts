@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
-import { baseName, documentFileName, isOpenableName, pngFileName, windowTitle } from './file-name';
+import {
+  baseName,
+  documentFileName,
+  importableExtensions,
+  importedDocumentName,
+  isOpenableName,
+  isStructorizerName,
+  pngFileName,
+  windowTitle,
+} from './file-name';
 
 describe('file names', () => {
   it('T-0383 · R-WEB-02: opens .ns.svg and .ns files, whatever the case', () => {
@@ -39,5 +48,23 @@ describe('file names', () => {
   it('T-0388 · UX W3: puts ● before the name in the tab title while unsaved', () => {
     expect(windowTitle('예제.ns.svg', true, 'AriadneNSD')).toBe('● 예제.ns.svg – AriadneNSD');
     expect(windowTitle('예제.ns.svg', false, 'AriadneNSD')).toBe('예제.ns.svg – AriadneNSD');
+  });
+
+  it('T-2701 · R-EXP-05: tells a Structorizer file by its .nsd extension, whatever the case', () => {
+    expect(isStructorizerName('과제.nsd')).toBe(true);
+    expect(isStructorizerName('TASK.NSD')).toBe(true);
+    expect(isStructorizerName('과제.ns')).toBe(false);
+    expect(isStructorizerName('과제.ns.svg')).toBe(false);
+    // It is not a document that opens in place, but the open dialogs offer it.
+    expect(isOpenableName('과제.nsd')).toBe(false);
+    expect(importableExtensions).toEqual(['.ns.svg', '.ns', '.nsd']);
+    expect(baseName('과제.nsd')).toBe('과제');
+  });
+
+  it('T-2702 · R-EXP-05: names the imported document after the file, as a new .ns.svg', () => {
+    expect(importedDocumentName('과제.nsd', 'Untitled')).toBe('과제.ns.svg');
+    expect(importedDocumentName('Task.NSD', 'Untitled')).toBe('Task.ns.svg');
+    expect(importedDocumentName('a.b.nsd', 'Untitled')).toBe('a.b.ns.svg');
+    expect(importedDocumentName('.nsd', 'Untitled')).toBe('Untitled.ns.svg');
   });
 });

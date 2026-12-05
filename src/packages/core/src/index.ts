@@ -8,6 +8,7 @@ export type {
   Call,
   CallTarget,
   Case,
+  Catch,
   Content,
   Diagram,
   Doc,
@@ -26,6 +27,7 @@ export type {
   SiteFold,
   TextKind,
   ThemeId,
+  Try,
   View,
   While,
 } from './model/types';
@@ -33,17 +35,27 @@ export type {
   BlockGroup,
   BlockKindDescriptor,
   BlockTextRole,
+  BodyBlock,
+  BodyKind,
+  BranchArrangement,
   BranchRule,
   BranchingBlock,
   BranchingKind,
   ChildChange,
   ChildSeq,
+  ColumnBranchingBlock,
+  ColumnBranchingKind,
   ControlBlock,
   ControlKind,
+  LastBranchBlock,
+  LastBranchKind,
+  LastBranchRule,
   ListBranchingBlock,
   ListBranchingKind,
   LoopKind,
   NoTextBlockKind,
+  StackBranchingBlock,
+  StackBranchingKind,
   TextBlock,
   UnlabeledBranchingBlock,
   UnlabeledBranchingKind,
@@ -51,8 +63,13 @@ export type {
 export {
   blockDescriptors,
   branchRuleOf,
+  canHaveLastBranch,
   childSeqs,
   groupOf,
+  groupOfKind,
+  hasBody,
+  hasBranchColumns,
+  hasBranchStack,
   hasText,
   hasUnlabeledBranches,
   isBranching,
@@ -60,6 +77,7 @@ export {
   isControlKind,
   isEmptyBlock,
   newBlockKinds,
+  ownBody,
   withChildSeqs,
   wrapKinds,
 } from './model/block-kinds';
@@ -120,7 +138,8 @@ export {
 export type { CallParts, CallTextContext } from './layout/call-text';
 export { callParts, callText } from './layout/call-text';
 export type { TextPlace } from './layout/text-place';
-export { blockTextPlace } from './layout/text-place';
+export { blockTextPlace, branchLabelBox } from './layout/text-place';
+export { drawnBranchLabel } from './layout/branch-label';
 export type {
   Box,
   BranchLabel,
@@ -132,6 +151,7 @@ export type {
   LayoutResult,
   ParallelColumn,
   PlacedText,
+  TryBand,
 } from './layout/types';
 export type { PathSegment, Point, Scene, SceneElement, TextRun } from './render/scene';
 export { buildScene, drawingFontFamily } from './render/build-scene';
@@ -192,12 +212,14 @@ export type {
 export { copy, cut, paste, pasteDiagram } from './commands/clipboard';
 export type {
   AddDefaultBranchArgs,
+  AddFinallyArgs,
   ConvertArgs,
   DeleteBranchArgs,
   InsertBranchArgs,
 } from './commands/branch';
 export {
   addDefaultBranch,
+  addFinally,
   convertCaseToIf,
   convertIfToCase,
   deleteBranch,
@@ -287,3 +309,5 @@ export { glyphPathData, placeGlyphs, syntheticBoldWidth } from './render/outline
 export type { Pagination, Paper, PrintPage } from './export/paginate';
 export { pageMargin, paginate, paperForLanguage, papers, pointsPerPixel } from './export/paginate';
 export { checkDrawing } from './format/svg-file';
+
+// Structorizer `.nsd` files (R-EXP-05) are in their own entry, `@ariadne-nsd/core/nsd`.

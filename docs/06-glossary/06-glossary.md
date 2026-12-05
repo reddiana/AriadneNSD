@@ -36,8 +36,8 @@ updated: 2026-11-18
 | 블록 | block | `Block` | 다이어그램을 이루는 사각형 하나. 트리의 노드 |
 | 시퀀스 | sequence | `Seq` | 위에서 아래로 차례로 실행되는 블록 목록. 다이어그램 · 분기 · 반복 블록 · 무한 반복의 본문이 모두 시퀀스다. 예전에는 "줄"이라고 적었다 |
 | 처리 블록 | process | `Process` | 한 단계의 명령 |
-| 제어 블록 | control block | — | 다른 블록을 안에 품는 블록 (If, Case, 반복, 무한 반복, 병렬 처리) |
-| 분기 블록 | branching block | — | 분기를 가진 제어 블록 (If, Case, 병렬 처리). 본문이 하나인 반복 블록(While, Do-While, 무한 반복)과 함께 제어 블록을 이룬다 → [[02-interaction-rules#블록 종류]] |
+| 제어 블록 | control block | — | 다른 블록을 안에 품는 블록 (If, Case, 반복, 무한 반복, 병렬 처리, Try) |
+| 분기 블록 | branching block | — | 분기를 가진 제어 블록 (If, Case, 병렬 처리, Try). 본문이 하나인 반복 블록(While, Do-While, 무한 반복)과 함께 제어 블록을 이룬다 → [[02-interaction-rules#블록 종류]] |
 | If 블록 | if-then-else | `If` | 조건에 따라 참 · 거짓 분기 가운데 하나를 실행 |
 | Case 블록 (다중 선택 블록) | switch/case | `Case` | 값에 따라 여러 분기 가운데 하나를 실행. 편집기로 만든 Case는 맨 끝에 default 분기가 있다. 코드에서 가져온 것은 없을 수도 있다 |
 | 전위 판정 반복 | while (pre-test loop) | `While` | 조건을 먼저 검사하는 반복 |
@@ -46,6 +46,9 @@ updated: 2026-11-18
 | 무한 반복 | endless loop | `Endless` | 조건 없이 본문을 끝없이 반복. 나가는 길은 탈출 블록뿐이다 → [[ux-decisions#EL1. 무한 반복 블록\|EL1]] |
 | 탈출 블록 | exit / break / return | `Exit` | 반복이나 Method를 중간에 끝내는 블록. 텍스트 하나(`break`, `return x` …) → [[ux-decisions#XB1. 탈출 블록\|XB1]] |
 | 병렬 처리 블록 | parallel | `Parallel` | 분기 여럿을 동시에(또는 순서 없이) 실행하고, 모두 끝나면 다음으로 가는 블록. 분기 라벨이 없다 → [[ux-decisions#PB1. 병렬 처리 블록\|PB1]] |
+| Try 블록 (예외 처리 블록) | try / catch / finally | `Try` | try 본문을 실행하고, 예외가 나면 그것을 받는 catch를, 끝에 finally를 실행하는 블록. NS 차트 표준에는 없고 Structorizer의 Try와 오간다. 블록에 텍스트가 없다. 던지기는 탈출 블록에 `throw x`로 적는다 → [[03-block-rules#Try 블록]], [[0058-try-block\|ADR-0058]] |
+| catch | catch | `Catch` | Try의 분기. 예외 하나를 받는 본문과 라벨(예외 변수나 선언 `e`, `IOException e`, 비어도 됨). 하나 이상이고 위아래로 쌓인다. Case의 분기처럼 더하고 지우고 옮긴다 |
+| finally | finally | `Try.finally` (`Branch`) | Try의 끝에 늘 실행하는 분기. 없거나 맨 아래에 하나이고 라벨이 없다. "finally 더하기"로 달고 분기 삭제로 지운다 |
 | 호출 블록 | call | `Call` | Method를 호출하는 블록. 같은 문서의 Method나 이름만 적은 함수(Method가 없는 것)를 호출한다. 양옆 세로 이중선으로 그린다(NS 차트 표준의 서브루틴 호출 표기). `결과 ← 이름(인자)` 형태로 보인다 → [[0022-call-name-follows-head\|ADR-0022]] |
 | 이름을 입력하는 호출 블록 | call by name | `named` (`CallTarget`) | 문서에 없는 것(라이브러리 함수, 아직 그리지 않은 서브루틴)을 이름 · 인자 · 결과를 적어 호출하는 호출 블록. 보통 호출 블록과 같은 모양이고, 펴 보거나 풀 수 없다 → [[01-requirements#^r-blk\|R-BLK-08]], [[03-block-rules#호출 블록]] |
 | 인자 · 결과 | arguments · result | `args` · `result` | 호출 블록마다 적는 텍스트. 이름은 적지 않고 Method의 헤더를 따른다 |
@@ -137,6 +140,7 @@ updated: 2026-11-18
 | 레이아웃 | layout | 모델에서 각 블록의 위치와 크기를 계산한 결과 |
 | 렌더링 | rendering | 레이아웃 결과를 SVG로 그리는 것 |
 | 모델 내장 SVG | model-embedded SVG | 그림과 모델을 함께 담은 저장 파일(`.ns` / `.ns.svg`). 쓰인 문자만 추린 서브셋 글꼴도 들어간다 → [[01-file-format]] |
+| Structorizer 파일 | Structorizer file (`.nsd`) | 오픈소스 NS 차트 편집기 Structorizer의 XML 파일. 다이어그램 하나가 든다. 열면 저장하지 않은 새 문서로 가져오고(원래 파일에는 쓰지 않음), 파일 › 내보내기 ▸ Structorizer(.nsd)…가 다이어그램 하나를 낸다. 코드 이름은 `readNsd` · `writeNsd` → [[01-file-format#8. Structorizer `.nsd`]], [[0059-structorizer-nsd-import-export\|ADR-0059]] |
 | 서브셋 글꼴 | font subset | 번들한 글꼴에서 그 그림에 쓰인 문자만 추려 저장 파일에 넣은 것 → [[0026-bundled-font-metrics\|ADR-0026]]. 예전에는 "글꼴 조각"이라고 적었다 |
 | 텍스트 외곽선 | text outlines | 그림의 텍스트를 번들 글꼴의 글리프 모양(path)으로 적은 것. 문서 설정 "텍스트를 외곽선으로 저장"(`settings.textOutlines`)이 켜면 저장 파일 · 순수 SVG가, PDF는 항상 이렇게 그린다. 모델의 텍스트는 그대로다. 코드 이름은 `GlyphOutlines`(글꼴의 외곽선), `placeGlyphs`(놓기) → [[01-file-format#4.3 텍스트 외곽선]] |
 | 그림 지문 | drawing fingerprint | 저장 파일의 그림 부분(`<metadata>`를 뺀 나머지)의 SHA-256. 모델 요소의 `drawing-sha256`에 두고, 열 때 다시 계산해 다른 도구가 그림을 고쳤는지 감지한다. 코드 이름은 `checkDrawing` → [[01-file-format#4.1 그림 지문]] |

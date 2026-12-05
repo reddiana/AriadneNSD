@@ -20,8 +20,9 @@ import {
   checkInvariants,
   createIdGenerator,
   defaultFoldName,
-  drawingMessage,
+  drawnBranchLabel,
   forgetRetargeted,
+  hasBranchStack,
   hasUnlabeledBranches,
   headName,
   pathSeparator,
@@ -57,7 +58,7 @@ import type { After, Opening } from './after';
 import { parentSelection } from '../navigation/shown-selection';
 import { touchedSelection } from './after';
 import { callName, callParts } from './call-names';
-import { blockField, createdField, fieldText } from './fields';
+import { blockField, createdBodyCell, createdField, fieldText } from './fields';
 import type { Timers } from './key-reader';
 import { KeyReader, keyHintTitle } from './key-reader';
 import { TextEditing } from './text-editing';
@@ -351,7 +352,16 @@ export class EditorSession {
             number: place.column + 1,
           });
         }
-        return message('selection.branchLabel', { label: this.labelText(selection.branch) });
+        const label = this.labelText(selection.branch);
+        if (place !== undefined && hasBranchStack(place.block)) {
+          // A stacked branch is named in the words of its kind (a Try's catch and finally).
+          const kind = place.block.kind;
+          return message(
+            place.isDefault ? `selection.lastBranch.${kind}` : `selection.branchLabel.${kind}`,
+            { label },
+          );
+        }
+        return message('selection.branchLabel', { label });
       }
       case 'missingDefault':
         return 'selection.missingDefault';
@@ -413,22 +423,13 @@ export class EditorSession {
     );
   }
 
-  /** A branch label as drawn: the user's label, or the fixed word. */
+  /** A branch label as drawn: the user's label, or the fixed word of its kind. */
   labelText(branch: string): string {
     const place = this.index().branches.get(branch);
-    if (place === undefined) {
-      return '';
-    }
-    const label = place.branch.label;
-    if (label !== undefined && label !== '') {
-      return label;
-    }
-    // The fixed words are in the document's drawing language (ADR-0041).
-    const locale = this.current.doc.content.settings.locale;
-    if (place.isDefault) {
-      return drawingMessage(locale, 'case.default');
-    }
-    return drawingMessage(locale, place.column === 0 ? 'if.yes' : 'if.no');
+    // The fixed words are the drawing's, in the document's drawing language (ADR-0041).
+    return place === undefined
+      ? ''
+      : drawnBranchLabel(place.block, branch, this.current.doc.content.settings.locale);
   }
 
   // Selection and view.
@@ -528,7 +529,7 @@ export class EditorSession {
     const index = indexDoc(ok.content);
     const touched = touchedSelection(index, ok.touched);
     const current = this.current.selection;
-    const picked: Pick<Resolved, 'selection' | 'orElse'> =
+    const given: Pick<Resolved, 'selection' | 'orElse'> =
       after.selection === undefined
         ? { selection: touched === undefined ? current : touched }
         : after.selection === 'keep'
@@ -536,8 +537,15 @@ export class EditorSession {
             ? { selection: current }
             : { selection: current, orElse: touched }
           : { selection: after.selection };
+    // A new block without a text whose body is empty: its empty block is selected, nothing opens.
+    const bodyCell = after.edit === 'created' ? createdBodyCell(index, given.selection) : null;
+    const picked = bodyCell === null ? given : { selection: bodyCell };
     const edit =
-      after.edit === 'created' ? (createdField(index, picked.selection) ?? undefined) : after.edit;
+      after.edit === 'created'
+        ? bodyCell === null
+          ? (createdField(index, picked.selection) ?? undefined)
+          : undefined
+        : after.edit;
     return {
       ...picked,
       ...(after.view === undefined ? {} : { view: after.view }),

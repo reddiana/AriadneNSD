@@ -1,6 +1,6 @@
 // The interfaces between the editor and a shell (03-editor 6, ADR-0031, ADR-0033).
 // Required interfaces (ports) are implemented by the shell; provided ones by the editor.
-import type { Doc, NewBlockKind, Rendering } from '@ariadne-nsd/core';
+import type { Content, Doc, Id, NewBlockKind, Rendering } from '@ariadne-nsd/core';
 import type { Subsetter } from '@ariadne-nsd/fonts';
 
 import type { Message } from './i18n/messages';
@@ -333,6 +333,11 @@ export interface EditorHandle {
   rendering(): Rendering;
   /** The model JSON of the document (local backup). No font, so it is light. */
   snapshot(): string;
+  /**
+   * What "Export as Structorizer" writes (R-EXP-05): the document's content and the diagram that
+   * holds the selection, or the first diagram when nothing is selected.
+   */
+  exportTarget(): { readonly content: Content; readonly diagramId: Id };
   /** "Save": serialize → `store.write` → on success the document is no longer dirty. */
   save(): Promise<WriteResult>;
   /** `reason` tells the user why (the top-right label); it is dropped when `readOnly` is false. */

@@ -8,6 +8,8 @@ import { isControlKind } from '@ariadne-nsd/core';
 export type BlockKindUi = {
   /** The second key after `a` (insert below), `A` (insert above) and, for control blocks, `s` (wrap). */
   readonly letter: string;
+  /** Whether the toolbar has an icon for it (the Try block has none, ADR-0058). */
+  readonly hasToolbarIcon: boolean;
 };
 
 /**
@@ -17,19 +19,26 @@ export type BlockKindUi = {
  */
 export const blockKindUi = {
   // `a p` / `A p` are `o` / `O` written like the other kinds (UX KP1).
-  process: { letter: 'p' },
-  if: { letter: 'i' },
-  case: { letter: 'k' },
-  while: { letter: 'w' },
-  doWhile: { letter: 'd' },
+  process: { letter: 'p', hasToolbarIcon: true },
+  if: { letter: 'i', hasToolbarIcon: true },
+  case: { letter: 'k', hasToolbarIcon: true },
+  while: { letter: 'w', hasToolbarIcon: true },
+  doWhile: { letter: 'd', hasToolbarIcon: true },
   // UX EL1 · XB1 · PB1: `e` endless loop, `x` exit, `t` parallel (thread, together).
-  endless: { letter: 'e' },
-  exit: { letter: 'x' },
-  parallel: { letter: 't' },
+  endless: { letter: 'e', hasToolbarIcon: true },
+  exit: { letter: 'x', hasToolbarIcon: true },
+  parallel: { letter: 't', hasToolbarIcon: true },
+  // R-BLK-16: `y` (tr-y), since `t` is the parallel block's.
+  try: { letter: 'y', hasToolbarIcon: false },
 } as const satisfies Readonly<Record<NewBlockKind, BlockKindUi>>;
 
 /** The creatable block kinds in toolbar and menu order. */
 export const blockKinds = Object.keys(blockKindUi) as ReadonlyArray<NewBlockKind>;
+
+/** The kinds with an icon in the toolbar, in order. */
+export const toolbarKinds: ReadonlyArray<NewBlockKind> = blockKinds.filter(
+  (kind) => blockKindUi[kind].hasToolbarIcon,
+);
 
 /** The kinds a selection can be wrapped in, in toolbar and menu order. */
 export const wrapKinds: ReadonlyArray<WrapKind> = blockKinds.filter((kind): kind is WrapKind =>

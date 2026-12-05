@@ -18,7 +18,7 @@ import type {
 export const formatName = 'ariadne-nsd';
 
 /** The file format version this code writes (01-file-format 5). */
-export const currentFormatVersion = 2;
+export const currentFormatVersion = 3;
 
 /**
  * Setting values read from a file that this version does not know, kept so that saving writes
@@ -130,6 +130,14 @@ function blockJson(block: Block): unknown {
       return { id: block.id, kind: block.kind, text: block.text };
     case 'endless':
       return { id: block.id, kind: block.kind, ...seqJson(block.body) };
+    case 'try':
+      return {
+        id: block.id,
+        kind: block.kind,
+        ...seqJson(block.body),
+        catches: block.catches.map(armJson),
+        ...(block.finally === null ? {} : { finally: branchJson(block.finally) }),
+      };
     case 'parallel':
       return {
         id: block.id,

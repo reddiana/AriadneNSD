@@ -63,7 +63,7 @@ export function shownIndexOf(tree: ContainerTree): ShownIndex {
     }
   };
 
-  /** The body of a loop block or branch: its items, or one row when it is folded. */
+  /** The body a block holds itself or a branch's: its items, or one row when it is folded. */
   const body = (owner: ContainerNode): Seq => {
     if (!owner.isFolded) {
       return { blocks: items(owner.items), folds: [] };
@@ -123,7 +123,7 @@ export function shownIndexOf(tree: ContainerTree): ShownIndex {
       if (child.branch === null) {
         return { seq: body(node) };
       }
-      const made = node.items[at];
+      const made = node.branches[at];
       at += 1;
       if (made === undefined) {
         throw new Error(`shownIndexOf: ${id} has no branch ${String(at - 1)}`);

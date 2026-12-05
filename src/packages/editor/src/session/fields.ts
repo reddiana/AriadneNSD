@@ -2,22 +2,27 @@
 // opens with or why it cannot be edited, where the caret starts on something just made, and the
 // one text edit that closing a field runs. The table and the functions here are the only code
 // that tells the kinds of field apart, besides the box the inline editor covers (`dom/overlay`).
-import type { Content, Id, IdGenerator, Result } from '@ariadne-nsd/core';
+import type { Block, Content, Id, IdGenerator, Result } from '@ariadne-nsd/core';
 import {
   addDefaultBranch,
   andThen,
+  canHaveLastBranch,
   editCall,
   editHead,
   editText,
   hasText,
   hasUnlabeledBranches,
+  isBranching,
+  isEmptyBlock,
+  ownBody,
 } from '@ariadne-nsd/core';
 
 import type { EditorMessage, MessageKey } from '../i18n/messages';
 import type { DocIndex } from '../model/doc-index';
+import { branchesOf } from '../model/doc-index';
 import type { CallPart, Caret, EditField, Editing } from '../state/editor-state';
 import type { Selection } from '../state/selection';
-import { foldPath, selectedBlocks } from '../state/selection';
+import { foldPath, selectBlock, selectedBlocks } from '../state/selection';
 import type { Opening } from './after';
 import { callParts } from './call-names';
 
@@ -70,13 +75,28 @@ export type FieldHost = {
 /** A field, or why there is none. */
 export type FoundField = { readonly value: EditField } | { readonly reason: EditorMessage };
 
-/** The field of a block: its text, or a call block's field `part` (its first one by default). */
+/**
+ * The first branch label of a block that has no text of its own while its branches have labels,
+ * or `null`: the text edit of such a block is that label (a Try's first catch, R-BLK-16).
+ */
+function firstLabelOf(block: Block): Id | null {
+  if (hasText(block) || !isBranching(block) || hasUnlabeledBranches(block)) {
+    return null;
+  }
+  return branchesOf(block)[0]?.id ?? null;
+}
+
+/**
+ * The field of a block: its text, a call block's field `part` (its first one by default), or the
+ * first branch label of a block without a text whose branches have labels.
+ */
 export function blockField(index: DocIndex, id: Id, part?: CallPart): EditField {
   const block = index.blocks.get(id)?.block;
-  if (block?.kind !== 'call') {
-    return { kind: 'block', block: id };
+  if (block?.kind === 'call') {
+    return { kind: 'call', block: id, part: part ?? callParts(index, block)[0] ?? 'result' };
   }
-  return { kind: 'call', block: id, part: part ?? callParts(index, block)[0] ?? 'result' };
+  const label = block === undefined ? null : firstLabelOf(block);
+  return label === null ? { kind: 'block', block: id } : { kind: 'branchLabel', branch: label };
 }
 
 /**
@@ -119,6 +139,27 @@ export function fieldOfSelection(index: DocIndex, selection: Selection | null): 
 }
 
 /**
+ * What is selected after a block was just made, when that is not the block itself (the rules'
+ * table, "새로 만든 직후"): a block without a text whose body is one empty block (a new Try, a new
+ * endless loop) selects that empty block, so what is typed next goes into the body. `null` when
+ * the block itself stays selected. A wrapped block's body is not empty: it keeps the block.
+ */
+export function createdBodyCell(index: DocIndex, selection: Selection | null): Selection | null {
+  if (selection?.kind !== 'blocks') {
+    return null;
+  }
+  const block = index.blocks.get(selection.anchor)?.block;
+  if (block === undefined || hasText(block)) {
+    return null;
+  }
+  const blocks = ownBody(block)?.blocks ?? [];
+  const [only] = blocks;
+  return only !== undefined && blocks.length === 1 && isEmptyBlock(only)
+    ? selectBlock(index, only.id)
+    : null;
+}
+
+/**
  * The field that opens on what was just made and is now selected, with its caret (the rules'
  * table, "새로 만든 직후"). `null` when it has no field to write: it is only selected (an endless
  * loop, a branch without a label of its own).
@@ -143,7 +184,12 @@ function madeField(index: DocIndex, selection: Selection | null): EditField | nu
         // A call by a written name is named first (R-BLK-08); another call opens its first field.
         return blockField(index, block.id, block.target.kind === 'named' ? 'name' : undefined);
       }
-      return hasText(block) ? { kind: 'block', block: block.id } : null;
+      if (hasText(block)) {
+        return { kind: 'block', block: block.id };
+      }
+      // Without a text it is only selected: a new one has its empty body block selected before
+      // this (`createdBodyCell`), a wrapped one (a Try, an endless loop) stays selected (UX NB1).
+      return null;
     }
     case 'branchLabel': {
       const place = index.branches.get(selection.branch);
@@ -189,7 +235,13 @@ export function fieldText(
         return { reason: 'reason.notFound' };
       }
       if (place.isDefault) {
-        return { reason: 'reason.defaultLabelFixed' };
+        // The label of the last branch is fixed: said in the words of the kind.
+        const block = place.block;
+        return {
+          reason: canHaveLastBranch(block)
+            ? `reason.defaultLabelFixed.${block.kind}`
+            : 'reason.defaultLabelFixed',
+        };
       }
       if (hasUnlabeledBranches(place.block)) {
         // Such branches have no label; the text is edited on the block (M84 B1).

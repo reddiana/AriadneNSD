@@ -1,7 +1,7 @@
 // Opening and saving in Firefox and Safari, which cannot write to the original file (06-web 1):
 // `<input type="file">` to open, a download to save.
 
-import { openableExtensions } from './file-name';
+import { importableExtensions } from './file-name';
 
 /**
  * Shows the browser's file chooser and resolves with the chosen file, or `null` when the user
@@ -11,7 +11,7 @@ export function chooseFileWithInput(): Promise<File | null> {
   return new Promise((resolve) => {
     const input = document.createElement('input');
     input.type = 'file';
-    input.accept = [...openableExtensions, 'image/svg+xml'].join(',');
+    input.accept = [...importableExtensions, 'image/svg+xml'].join(',');
     input.style.display = 'none';
     const finish = (file: File | null): void => {
       input.remove();

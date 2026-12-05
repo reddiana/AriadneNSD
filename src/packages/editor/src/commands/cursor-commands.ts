@@ -10,12 +10,20 @@ import { zoomRange } from '../state/editor-state';
 import { extendBy } from '../state/selection';
 import { applies, blocksOf, rows, take } from './command-table';
 import { always, spec } from './spec';
-import type { Id } from '@ariadne-nsd/core';
-import { hasUnlabeledBranches, moveBranch, moveDiagram, moveTo } from '@ariadne-nsd/core';
+import type { Id, StackBranchingKind } from '@ariadne-nsd/core';
+import {
+  hasBranchStack,
+  hasUnlabeledBranches,
+  moveBranch,
+  moveDiagram,
+  moveTo,
+} from '@ariadne-nsd/core';
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import { moveStep } from '../model/tree-place';
 import type { CommandContext } from './command-helpers';
+import type { BranchPlace } from '../model/doc-index';
+import type { Selection } from '../state/selection';
 import { branchOfSelection } from './command-helpers';
 
 export function cursorCommands(ctx: CommandContext) {
@@ -31,35 +39,93 @@ export function cursorCommands(ctx: CommandContext) {
       : message('notice.movedBranch', { label: session.labelText(branch) });
   };
 
+  /** A branch of a block whose branches are stacked: a catch or the finally of a Try. */
+  type StackBranch = { readonly place: BranchPlace; readonly kind: StackBranchingKind };
+
+  const stackBranchOf = (branch: Id): StackBranch | null => {
+    const place = index().branches.get(branch);
+    return place !== undefined && hasBranchStack(place.block)
+      ? { place, kind: place.block.kind }
+      : null;
+  };
+
+  /** The stacked branch a selected branch label names. */
+  const selectedStackBranch = (selection: Selection | null): StackBranch | null =>
+    selection?.kind === 'branchLabel' ? stackBranchOf(selection.branch) : null;
+
+  /**
+   * Why a stacked branch did not move, in the words of its kind (R-BLK-16): the last branch
+   * stays last, and the ends of the list are its first and last branch.
+   */
+  const stackRefusal = (branch: Id, code: string): EditorMessage | null => {
+    const stacked = stackBranchOf(branch);
+    if (stacked === null) {
+      return null;
+    }
+    if (stacked.place.isDefault) {
+      return `reason.defaultBranchFixed.${stacked.kind}`;
+    }
+    if (code === 'atLeftmost') {
+      return `reason.atLeftmost.${stacked.kind}`;
+    }
+    return code === 'atRightmost' || code === 'defaultBranchFixed'
+      ? `reason.atRightmost.${stacked.kind}`
+      : null;
+  };
+
   const moveSpec = (direction: 'up' | 'down' | 'left' | 'right', order: number): CommandSpec => {
     // Up and down the selected blocks move; sideways it is the branch that moves, going up to
     // the nearest one (table 2). On a header the diagram moves among its kind either way.
-    const row = direction === 'up' || direction === 'down' ? rows.moveVertical : rows.moveSideways;
+    // Stacked branches run downwards (a Try's catches), so on the label of one up and down move
+    // it as left and right move a branch of columns.
+    const isVertical = direction === 'up' || direction === 'down';
+    const row = isVertical ? rows.moveVertical : rows.moveSideways;
     return spec(`edit.move.${direction}`, {
       edits: true,
       row,
-      when: (state) => applies(row, session.tree(), state.selection),
+      when: (state) => {
+        const stacked = isVertical ? selectedStackBranch(state.selection) : null;
+        if (stacked === null) {
+          return applies(row, session.tree(), state.selection);
+        }
+        const sideways = applies(rows.moveSideways, session.tree(), state.selection);
+        return sideways === true && stacked.place.isDefault
+          ? `reason.defaultBranchFixed.${stacked.kind}`
+          : sideways;
+      },
       run: (state) => {
         const selection = state.selection;
-        const found = take(row, session.tree(), selection);
+        // On a stacked branch, up is towards the first of the list (core's `left`) and down
+        // towards the last (`right`).
+        const onStack = isVertical ? selectedStackBranch(selection) : null;
+        const way = onStack === null ? direction : direction === 'up' ? 'left' : 'right';
+        const found = take(onStack === null ? row : rows.moveSideways, session.tree(), selection);
         if ('reason' in found) {
           return;
         }
         const { link } = found;
         if (link.kind === 'diagram') {
           // Up and left go earlier (UX Q6).
-          const way = direction === 'up' || direction === 'left' ? 'up' : 'down';
-          session.commit(moveDiagram(content(), { diagram: link.node.ref, direction: way }), keep);
+          const earlier = direction === 'up' || direction === 'left' ? 'up' : 'down';
+          session.commit(
+            moveDiagram(content(), { diagram: link.node.ref, direction: earlier }),
+            keep,
+          );
           return;
         }
-        if (direction === 'left' || direction === 'right') {
+        if (way === 'left' || way === 'right') {
           if (link.kind !== 'body') {
             return;
           }
           const branch = link.node.ref;
           // Said about the branch as it was, before it moved.
           const notice = movedBranchNotice(branch);
-          const moved = moveBranch(content(), { branch, direction });
+          const moved = moveBranch(content(), { branch, direction: way });
+          const refusal = moved.ok ? null : stackRefusal(branch, moved.reason.code);
+          if (refusal !== null) {
+            session.notify(refusal, 'warn');
+            return;
+          }
           const isMoved = session.commit(moved, keep);
           // A note of the command (check the condition of an If) is not written over.
           if (isMoved && !found.isSelected && moved.ok && moved.note === undefined) {
@@ -72,7 +138,7 @@ export function cursorCommands(ctx: CommandContext) {
           return;
         }
         // Up and down: one step found in the container tree (ADR-0054).
-        const step = moveStep(session.tree(), target, direction);
+        const step = moveStep(session.tree(), target, way);
         if ('reason' in step) {
           session.refuse({ code: step.reason });
           return;

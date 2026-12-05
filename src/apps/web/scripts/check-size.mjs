@@ -10,7 +10,10 @@
 // 20%: 212 KB. Folding and opened call blocks (R-EDIT-13 ~ 16) took the first download to 213 KB
 // on 2026-11-04, so it was 230 KB, about 8% over that. The zoom buttons (M76) and the document
 // layer that updates only changed elements (AT-05) took it to 235 KB on 2026-11-27, so it is
-// 250 KB, about 6% over that. It was 540 KB before (450 KB at the first
+// 250 KB, about 6% over that. On 2026-12-06 the .nsd import and export, the Try block and ADR-0060
+// took it to 249.6 KB; instead of raising the budget, code the first screen does not use left the
+// first download (ADR-0061: the gallery, the subsetter, the .nsd reader and writer): 231.3 KB,
+// about 7.5% under the budget. It was 540 KB before (450 KB at the first
 // build, 2026-11-01). The design has no number for the web bundle yet; raise it on purpose, in
 // the commit that needs more.
 import { readdirSync, readFileSync } from 'node:fs';

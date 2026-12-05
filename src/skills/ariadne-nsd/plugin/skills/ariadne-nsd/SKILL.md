@@ -66,7 +66,7 @@ The outline of a model (full field list and more examples: [references/model.md]
 ```json
 {
   "format": "ariadne-nsd",
-  "version": 2,
+  "version": 3,
   "settings": { "textKind": "plain", "theme": "default", "headStyle": "title", "locale": "en" },
   "diagrams": [
     { "id": "d1", "head": { "kind": "method", "text": "max(a, n)" }, "body": [ ...blocks... ] }
@@ -82,7 +82,7 @@ The outline of a model (full field list and more examples: [references/model.md]
 
 ### Blocks
 
-A body is an array of blocks, drawn top to bottom. The block kinds are `process`, `if`, `case`, `while`, `doWhile`, `endless`, `exit`, `parallel`, `call`.
+A body is an array of blocks, drawn top to bottom. The block kinds are `process`, `if`, `case`, `while`, `doWhile`, `endless`, `exit`, `parallel`, `try`, `call`.
 
 | Block | JSON |
 | --- | --- |
@@ -94,6 +94,7 @@ A body is an array of blocks, drawn top to bottom. The block kinds are `process`
 | Endless loop (no condition) | `{"id":"b7","kind":"endless","body":[...]}` |
 | Exit (break, continue, return) | `{"id":"b8","kind":"exit","text":"break"}` |
 | Parallel (branches run at the same time) | `{"id":"b9","kind":"parallel","text":"","branches":[{"id":"r5","body":[...]},{"id":"r6","body":[...]}]}` |
+| Try (exception handling) | `{"id":"b11","kind":"try","body":[...],"catches":[{"id":"r7","label":"IOException e","body":[...]}],"finally":{"id":"r8","body":[...]}}` |
 | Call | `{"id":"b10","kind":"call","target":{"kind":"named","name":"swap"},"args":"a[i], a[j]","result":""}` |
 
 - `text` is what is written in the block: one statement per process block. Use `\n` only to break one long statement or condition into lines.
@@ -103,6 +104,7 @@ A body is an array of blocks, drawn top to bottom. The block kinds are `process`
 - Endless loop: a loop with **no `text`**, for `while (true)` / `for (;;)` / `loop { }`. The way out is an exit block in its body.
 - Exit: leaves a loop or the function early; `text` says how (`break`, `continue`, `return x`). It holds no blocks and usually stands in a branch of an If.
 - Parallel: steps that run at the same time and all end before the next block. Its branches have **no `label`**; give two or more. `text` is written in the top band (`""` for none).
+- Try: exception handling. `body` runs; each catch handles an exception. `catches` needs one or more, each with a `label` (the exception variable or declaration such as `e` or `IOException e`; `""` for none). `finally` (optional, leave it out for none) always runs last. A Try has **no `text`**; the words try, catch and finally are drawn by the block.
 - Call: a call block has **no `text`**. The callee goes in `target`, the arguments in `args` (a string), the variable that receives the result in `result` (`""` for none); it is drawn as `result ← name(args)`. `"target":{"kind":"local","diagram":"d2"}` calls the Method of diagram `d2` in the same document (a Method may call itself); `"target":{"kind":"named","name":"print"}` calls anything else.
 
 ### Rules (`check` refuses a model that breaks one)
@@ -115,7 +117,7 @@ A body is an array of blocks, drawn top to bottom. The block kinds are `process`
 ### Example: find the largest value
 
 ```json
-{"format":"ariadne-nsd","version":2,"settings":{"textKind":"plain","theme":"default","headStyle":"title","locale":"en"},"diagrams":[{"id":"d1","head":{"kind":"method","text":"max(a, n)"},"body":[{"id":"b1","kind":"process","text":"m = a[0]"},{"id":"b2","kind":"while","text":"for i = 1 to n - 1","body":[{"id":"b3","kind":"if","text":"a[i] > m","yes":{"id":"r1","body":[{"id":"b4","kind":"process","text":"m = a[i]"}]},"no":{"id":"r2","body":[{"id":"b5","kind":"process","text":""}]}}]},{"id":"b6","kind":"process","text":"return m"}]}],"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}}
+{"format":"ariadne-nsd","version":3,"settings":{"textKind":"plain","theme":"default","headStyle":"title","locale":"en"},"diagrams":[{"id":"d1","head":{"kind":"method","text":"max(a, n)"},"body":[{"id":"b1","kind":"process","text":"m = a[0]"},{"id":"b2","kind":"while","text":"for i = 1 to n - 1","body":[{"id":"b3","kind":"if","text":"a[i] > m","yes":{"id":"r1","body":[{"id":"b4","kind":"process","text":"m = a[i]"}]},"no":{"id":"r2","body":[{"id":"b5","kind":"process","text":""}]}}]},{"id":"b6","kind":"process","text":"return m"}]}],"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}}
 ```
 
 ### Example: a Case

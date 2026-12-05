@@ -148,7 +148,7 @@ describe('a drop on a branch label (UX BL5)', () => {
     dropOnLabel(engine, 'o1', newBlock('process'));
     expect(caseOf(engine).arms).toHaveLength(2);
     expect(caseOf(engine).otherwise?.id).toBe('o1');
-    expect(notice(engine)).toBe('notice.defaultStaysLast');
+    expect(notice(engine)).toBe('notice.defaultStaysLast.case');
   });
 
   it('T-1860: a parallel block gets a new branch; its top band still means before it', () => {

@@ -23,7 +23,7 @@ updated: 2026-11-27
 
 - [[01-requirements#2.3 웹 (정적 페이지)]]: [[01-requirements#^r-web|R-WEB-02]](파일 열기 · 저장), [[01-requirements#^r-web|R-WEB-03]](로컬 백업), [[01-requirements#^r-web|R-WEB-09]](브라우저 문서)
 - [[01-requirements#^r-exp|R-EXP-04]](자동 저장, 최근 파일)
-- 내보내기 · 인쇄: [[01-requirements#^r-exp|R-EXP-01]](PNG), [[01-requirements#^r-exp|R-EXP-02]](SVG), [[01-requirements#^r-exp|R-EXP-03]](PDF · 인쇄)
+- 내보내기 · 인쇄: [[01-requirements#^r-exp|R-EXP-01]](PNG), [[01-requirements#^r-exp|R-EXP-02]](SVG), [[01-requirements#^r-exp|R-EXP-03]](PDF · 인쇄), [[01-requirements#^r-exp|R-EXP-05]](Structorizer `.nsd` 가져오기 · 내보내기, 1.7)
 - 화면: [[01-requirements#^r-edit|R-EDIT-21]](도움말), [[01-requirements#^r-edit|R-EDIT-24]](커맨드 팔레트), [[01-requirements#^r-nfr|R-NFR-04]](화면 언어)
 - 공유 URL과 보기 모드: [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]] (3장)
 - LLM · 에이전트를 위한 안내서: [[01-requirements#^r-web|R-WEB-10]] (3.1)
@@ -43,7 +43,7 @@ updated: 2026-11-27
 | 자동 저장 | 쓰기 권한을 받은 파일이면 편집하고 2초 뒤. 방금 연 파일은 아직 쓰기 권한이 없어 첫 저장 뒤부터 → [[#2. 로컬 백업과 자동 저장]] | 없음 |
 | 새로 만든 문서의 첫 저장 | 열기 · 저장 창, 이 컴퓨터 쪽이면 저장 창 | 열기 · 저장 창, 이 컴퓨터 쪽이면 이름을 묻고 내려받기 |
 
-- 열 수 있는 파일은 `.ns.svg`와 `.ns`입니다([[01-requirements#^r-web|R-WEB-02]]). 선택 창의 필터에 두 확장자를 둡니다. 편집할 수 없는 파일은 지금 문서를 바꾸지 않고, 열지 못한 이유 넷(모델 없음 · 프로토타입의 파일 · 손상 · 더 새 버전 → [[01-file-format#1. 확장자와 판별]])마다 파일 이름을 넣은 문장으로 알립니다.
+- 열 수 있는 파일은 `.ns.svg`와 `.ns`입니다([[01-requirements#^r-web|R-WEB-02]]). 선택 창의 필터에는 둘과 Structorizer의 `.nsd`를 둡니다(`.nsd`는 새 문서로 가져옴 → 1.7). 저장 창의 필터에는 `.nsd`를 두지 않습니다(문서는 `.nsd`로 저장되지 않음). 편집할 수 없는 파일은 지금 문서를 바꾸지 않고, 열지 못한 이유 넷(모델 없음 · 프로토타입의 파일 · 손상 · 더 새 버전 → [[01-file-format#1. 확장자와 판별]])마다 파일 이름을 넣은 문장으로 알립니다.
 - 저장 · 다른 이름으로 저장은 `editor`의 명령이고, 웹 셸은 그 `DocumentStore`(위 표)만 구현합니다. 셸이 더하는 명령은 새로 · 열기 · 최근 파일 · 내보내기입니다 → [[03-editor#6.1 새로 · 열기 · 최근 파일]]. 열기에는 키를 두지 않습니다([[08-keymap]]).
 - 파일을 이 페이지에 드래그해 놓아도 엽니다(두 흐름 모두). Chromium에서는 놓은 파일의 핸들(`DataTransferItem.getAsFileSystemHandle`)를 받아 원래 파일에 씁니다.
 - 내려받기 흐름의 차이는 숨기지 않습니다. 처음 저장할 때 한 번 "이 브라우저는 원래 파일에 쓸 수 없어 내려받습니다"를 알리고, 파일 메뉴의 "저장"을 "내려받기"로 표시합니다.
@@ -68,7 +68,7 @@ updated: 2026-11-27
 3. `canvas`에 2배 배율로 렌더링합니다. 배율은 명령의 인자(`{ scale }`, 8배까지)로 바꿀 수 있습니다. 한 변이 16,384px(브라우저가 믿고 렌더링하는 가장 큰 캔버스, Safari가 가장 작음)를 넘으면 배율을 그만큼 낮춥니다.
 4. `canvas.toBlob`으로 PNG를 만듭니다. Chromium은 저장 창으로 문서 곁에 저장하고, Firefox · Safari는 내려받습니다. 이름은 문서 이름에서 확장자를 바꾼 것입니다(`예제.ns.svg` → `예제.png`).
 
-내보내기 셋(PNG · SVG · PDF)은 같은 순서로 동작합니다: 저장 창을 먼저 띄우고(누른 순간의 사용자 활성화가 필요해서), 그다음 파일을 만들어 쓰거나 내려받고, 상태 표시줄에 "“{이름}”(으)로 내보냈습니다."를 알립니다. 실패하면 로그에 남기고 형식마다 "… 내보내지 못했습니다."를 알립니다. 저장 창을 닫으면 아무것도 하지 않습니다.
+내보내기 넷(PNG · SVG · PDF · Structorizer `.nsd` → 1.7)은 같은 순서로 동작합니다: 저장 창을 먼저 띄우고(누른 순간의 사용자 활성화가 필요해서), 그다음 파일을 만들어 쓰거나 내려받고, 상태 표시줄에 "“{이름}”(으)로 내보냈습니다."를 알립니다. 실패하면 로그에 남기고 형식마다 "… 내보내지 못했습니다."를 알립니다. 저장 창을 닫으면 아무것도 하지 않습니다.
 
 ### 1.3 브라우저 문서
 
@@ -101,7 +101,7 @@ updated: 2026-11-27
 - 파일로 내보내기: 그 문서를 `이름.ns.svg`로 저장합니다(Chromium은 저장 창, Firefox · Safari는 내려받기).
 - 삭제: "“병합 정렬”을(를) 이 브라우저에서 삭제할까요? 되돌릴 수 없습니다."(삭제 · 취소). `Delete` 키도 같습니다. 그 문서의 최근 파일 항목과 로컬 백업도 지웁니다. 지금 연 문서를 삭제하면 편집 화면은 그대로 두고, 저장하지 않은 새 문서(`병합 정렬.ns.svg`, 저장 안 됨)가 됩니다.
 - 모두 파일로 내보내기 (.zip): 모든 브라우저 문서를 `.ns.svg` 파일들로 묶은 zip 하나(`AriadneNSD-2026-11-03.zip`, 날짜는 UTC)로 저장합니다. 파일 이름이 중복되면 번호를 붙입니다.
-- 파일에서 가져오기…: `.ns.svg` · `.ns` 파일 여러 개나 그 zip을 골라 브라우저 문서로 들여옵니다(다른 기기 · 브라우저로 옮길 때). 이름은 파일 이름에서 확장자를 뺀 것이고, 이미 있는 이름이면 "이름 (2)"처럼 번호를 붙입니다(덮어쓰지 않음). 편집할 수 없는 파일은 들여오지 않고 그 이름들을 알립니다.
+- 파일에서 가져오기…: `.ns.svg` · `.ns` 파일 여러 개나 그 zip을 골라 브라우저 문서로 들여옵니다(다른 기기 · 브라우저로 옮길 때). `.nsd`는 받지 않습니다: 그 텍스트를 저장 파일로 만들려면 셸에 없는 서브셋 글꼴 단계를 거쳐야 해서, 열어서 가져온 뒤 브라우저에 저장합니다(1.7). 이름은 파일 이름에서 확장자를 뺀 것이고, 이미 있는 이름이면 "이름 (2)"처럼 번호를 붙입니다(덮어쓰지 않음). 편집할 수 없는 파일은 들여오지 않고 그 이름들을 알립니다.
 - zip은 `fflate`로 압축하고 해제합니다. 저장 파일의 서브셋 글꼴을 WOFF로 만드는 데 이미 쓰는 라이브러리입니다(→ [[01-architecture#9.1 제품에 들어가는 것]]).
 
 **지워지지 않게.** 처음 브라우저에 저장할 때 한 번 `navigator.storage.persist()`를 요청합니다(저장 공간이 모자랄 때 브라우저가 이 사이트의 데이터를 먼저 지우지 않게. Firefox는 이때 사용자에게 묻습니다). 허락되지 않아도 저장은 하고, 경고 문구는 그대로입니다. 저장이 브라우저의 저장 공간 한도로 실패하면(`QuotaExceededError`) "브라우저의 저장 공간이 모자라 저장하지 못했습니다. 파일로 저장해 주세요."를 알리고 저장 안 됨(`●`)으로 둡니다.
@@ -126,6 +126,25 @@ updated: 2026-11-27
 - 그 요소의 `<style>`이 `@page`의 크기를 정하고(여백 0, 여백은 페이지 안에 둠), `@media print`에서 `body`의 다른 자식을 모두 숨깁니다. 화면에서는 항상 숨어 있습니다. 배경색이 빠지지 않게 `print-color-adjust: exact`를 둡니다.
 - 인쇄 창이 닫히면(`afterprint`) 보기를 뺍니다. 브라우저의 메뉴로 인쇄해도(`beforeprint`) 같은 보기를 넣어, 편집 화면이 아니라 다이어그램이 인쇄됩니다.
 - 페이지를 만들지 못하면 인쇄하지 않고 "인쇄할 페이지를 만들지 못했습니다."를 알립니다.
+
+### 1.7 Structorizer 파일
+
+Structorizer의 `.nsd` 파일을 새 문서로 가져오고, 다이어그램 하나를 `.nsd`로 내보냅니다([[01-requirements#^r-exp|R-EXP-05]]). 읽기 · 쓰기는 `core`의 따로 된 진입점 `@ariadne-nsd/core/nsd`의 `readNsd` · `writeNsd`이고(셸이 열 때 · 내보낼 때 받음 → 5, 블록의 대응 → [[01-file-format#8. Structorizer `.nsd`]]), 셸은 여는 흐름과 내보내기 명령만 더합니다 → [[0059-structorizer-nsd-import-export|ADR-0059]]
+
+**가져오기.** 열기 창 · 끌어 놓기 · 최근 파일 어디로 와도 `opening.ts`의 `openText`가 이름으로(`isStructorizerName`, 대소문자 무시) `.nsd`를 가려 `importNsd`로 보냅니다.
+
+1. `readNsd`를 받습니다. 받지 못하면(오프라인) 로그에 남기고 파일을 읽지 못했을 때와 같은 문장("“{이름}”을(를) 읽지 못했습니다.")을 `warn`으로 알리며 문서를 바꾸지 않습니다.
+1. `readNsd(텍스트, { locale: 화면 언어, headStyle: 마지막에 고른 헤더 모양 })`. 실패하면(`notNsd` · `damaged`) 로그에 이유를 남기고 "“{이름}”은(는) Structorizer 파일로 읽을 수 없습니다."를 `warn`으로 알리며 문서를 바꾸지 않습니다.
+2. 지금 문서를 떠나도 되는지 묻습니다(2장의 US1, 다른 파일을 열 때와 같음).
+3. 새 문서 키와 원래 파일이 없는(`{ kind: 'none' }`) `DocumentStore`로 엽니다. 이름은 `.nsd`를 뗀 이름에 `.ns.svg`(`과제.nsd` → `과제.ns.svg`)이고, 문서는 읽은 내용을 담은 새 `Doc`입니다. 그래서 한 번도 저장하지 않은 새 문서와 같습니다: 첫 저장은 열기 · 저장 창을 띄우고, `.nsd` 파일에는 쓰지 않으며, 실행 취소의 단계도 없습니다.
+4. 상태 표시줄에 한 번 알립니다(`nsdImportNotice`, `files/nsd-import.ts`): "“{이름}”을(를) 가져왔습니다."에, `readNsd`가 센 것(`losses`)이 있으면 "주석 n개, 색, 비활성 표시 n개, 알 수 없는 요소 n개은(는) 가져오지 않았습니다."를 잇습니다(있는 것만, 이 차례. 색은 세지 않음).
+5. 최근 파일에는 사본(`{ kind: 'copy', text }`)으로 기억합니다. 다시 열면 그 텍스트를 다시 가져옵니다.
+
+**내보내기.** 파일 › 내보내기 ▸ "Structorizer(.nsd)…"(`file.export.nsd`, `files/export-command.ts`의 `exportNsd`)입니다.
+
+- 무엇을: `EditorHandle.exportTarget()`이 주는 내용과 다이어그램 id(선택이 있는 다이어그램, 없으면 첫 다이어그램 → [[03-editor#6. 셸과의 연결]]). `writeNsd(내용, 다이어그램 id, { documentName })`가 `.nsd` 텍스트와 겹친 Try로 낸 Try의 수(`nestedTries`)를 돌려줍니다.
+- 이름: 다이어그램이 여럿이면 메뉴 이름이 "Structorizer(.nsd) — {다이어그램 이름}…"이고(명령의 `title`이 함수 → [[03-editor#5. 명령 목록과 메뉴]]), 파일 이름도 그 이름(`merge.nsd`)입니다. 다이어그램 이름은 헤더 이름을 한 줄로 편 것이고, 헤더가 없거나 이름이 비면 문서 이름입니다. 다이어그램이 하나면 메뉴는 "Structorizer(.nsd)…", 파일은 문서 이름(`예제.nsd`)입니다.
+- 흐름은 1.2의 다른 내보내기와 같습니다(저장 창 또는 내려받기, `application/xml`). "“{이름}”(으)로 내보냈습니다." 뒤에, `nestedTries`가 있으면 "catch가 여럿인 Try {n}개는 겹친 Try로 냈습니다."를 잇습니다. 실패하면 "Structorizer 파일로 내보내지 못했습니다."입니다.
 
 ## 2. 로컬 백업과 자동 저장
 
@@ -286,14 +305,16 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 
 | 언제 | 무엇 |
 | --- | --- |
-| 페이지를 열 때 | JS 넷(React와 `core` · `editor` · 셸, 지연 로드하는 PDF 작성기와 함께 쓰는 모듈 두 청크, 그리고 `fflate`. `fflate`는 `fonts`의 WOFF와 브라우저 문서의 zip이 함께 쓰는 청크) |
+| 페이지를 열 때 | JS(React와 `core` · `editor` · 셸, 그리고 나중에 받는 코드와 함께 쓰는 모듈의 작은 청크들). 첫 화면이 쓰지 않는 코드는 들지 않는다: 알고리즘 갤러리는 웹 앱에 들지 않고, 아래의 것은 쓸 때 받는다 → [[0061-first-download-only-what-first-screen-needs\|ADR-0061]] |
 | 〃 | 화면 글꼴의 슬라이스 0(라틴 · 문장 부호 · 기호, woff2) |
 | 첫 화면 전(화면 언어가 영어가 아니면, DB를 열며 함께) | 그 언어의 화면 문자열: `editor`의 엔진 · UI 카탈로그와 셸 카탈로그의 그 언어 표 셋. 언어를 바꾸면 그때 그 언어의 것 → [[0053-lazy-screen-language-catalogs\|ADR-0053]] |
 | 예제 모달을 열 때(첫 방문이면 바로) | 미리 렌더링해 둔 예제의 썸네일(화면 언어의 것, WebP 그림). 페이지가 렌더링하지 않고 브라우저가 이미지로 받아 렌더링한다 |
 | 화면에 그 문자가 나올 때 | 화면 글꼴의 다른 슬라이스(라틴 확장 · 그리스 · 키릴, 가나 · 자모, 한글) → [[0040-screen-font-slices\|ADR-0040]] |
-| 처음 저장 · 내보내기를 할 때(자동 저장이면 첫 편집 뒤) | 서브세팅 wasm(`hb-subset`) |
+| 처음 저장 · 내보내기를 할 때(자동 저장이면 첫 편집 뒤) | 서브세팅 wasm(`hb-subset`)과 서브세터 · WOFF 코드(`fflate` 포함) |
 | 〃 | 서브셋을 떠낼 번들 글꼴(TTF) |
 | 처음 PDF로 내보낼 때 | PDF 작성기와 글리프 읽기(번들 글꼴은 위의 것) |
+| `.nsd`를 처음 열거나 내보낼 때 | Structorizer `.nsd` 읽기 · 쓰기(`@ariadne-nsd/core/nsd`) |
+| 브라우저 문서를 처음 zip으로 내보내거나 zip에서 가져올 때 | zip(`fflate`) |
 | 텍스트를 외곽선으로 저장하는 문서를 처음 저장할 때 | 글리프 읽기 |
 
 크기는 코드가 바뀔 때마다 달라지므로 이 문서에 기록하지 않습니다. 청크마다의 크기(원래 크기와 gzip)는 웹 빌드(`src/`에서 `pnpm --filter @ariadne-nsd/web build`)가 출력하고, 첫 방문에 내려받는 파일과 그 합은 번들 사이즈 체크(`node apps/web/scripts/check-size.mjs`, CI `check` job의 "번들 사이즈 체크" 단계)가 출력합니다.
@@ -395,7 +416,7 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 | `editor-contract.ts` | 셸이 사용하는 `editor`의 좁은 계약. 셸의 모듈은 이 타입만 읽고, `main.tsx`가 실제 `editor`와 연결한다 |
 | `shell/` | 웹 셸. 아래 표의 부분들과 열기 · 저장 창(`places.ts`), 두 탭 잠금(`tab-lock.ts`), 자동 저장 · 로컬 백업의 타이머(`timers.ts`), 페이지 이벤트(`page-events.ts`), 화면 밝기(`appearance.ts`), 셸의 문구(`messages.ts`) |
 | `storage/` | 브라우저 저장소: IndexedDB(`browser-db.ts`), 최근 파일 · 브라우저 문서의 규칙(`recent-files.ts` · `browser-documents.ts`), 설정(`settings-store.ts`) |
-| `files/` | 파일과 내보내기: `DocumentStore` 구현(`web-document-store.ts`), File System Access와 내려받기(`file-system-access.ts` · `file-fallback.ts`), PNG · PDF, 공유 링크, 붙여넣은 문서의 인식(`pasted-document.ts`), zip |
+| `files/` | 파일과 내보내기: `DocumentStore` 구현(`web-document-store.ts`), File System Access와 내려받기(`file-system-access.ts` · `file-fallback.ts`), PNG · PDF · `.nsd`의 내보내기(`export-command.ts`), `.nsd` 가져오기의 알림(`nsd-import.ts`), 공유 링크, 붙여넣은 문서의 인식(`pasted-document.ts`), zip |
 | `print/` · `examples/` · `fonts/` · `perf/` | 인쇄 전용 보기(1.6), 예제와 썸네일, 글꼴의 로드, 점검 모드(9장) |
 
 웹 셸(`shell/`)은 `web-shell.ts`가 부분들이 함께 쓰는 상태(`ShellContext`)를 한 번 만들고, 부분들을 이어 시작합니다. `status.ts` · `opening.ts` · `shell-commands.ts`는 어느 셸에나 필요한 일이라 다른 셸을 만들 때 함께 쓸 후보이고, 나머지 부분은 웹에만 있는 일입니다.
@@ -405,8 +426,8 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 | `web-shell.ts` | 조립과 시작(`createWebShell`, `start`): 처음 문서를 열고 `editor`와 잇는다 | 웹 |
 | `shell-context.ts` | 부분들이 함께 쓰는 것: 셸의 옵션, 읽고 바꾸는 상태, 화면 언어의 문구, 상태 표시줄 알림. `web-shell.ts`를 가져오지 않고 타입을 쓰게 따로 둔다(순환 없음) | 웹 |
 | `status.ts` | 창 제목, 로컬 백업, 자동 저장 → [[03-editor#6.2 editor가 셸에 알리는 것]] | 공통 후보 |
-| `opening.ts` | 열기의 흐름: 파일을 먼저 검사해 열 수 없으면 지금 문서를 그대로 두기, 새 문서를 먼저 저장할지 묻기, 탭 잠금, 복원할 백업. 파일 › 열기 창 · 열기 대화 상자 · 드롭은 웹의 것 → [[03-editor#6.1 새로 · 열기 · 최근 파일]] | 공통 후보 |
-| `shell-commands.ts` | 셸이 명령 목록에 더하는 명령: 새로 · 열기 · 내보내기 · 공유 · 인쇄(공유와 붙여넣은 JSON에서 열기는 웹의 것) | 공통 후보 |
+| `opening.ts` | 열기의 흐름: 파일을 먼저 검사해 열 수 없으면 지금 문서를 그대로 두기, 새 문서를 먼저 저장할지 묻기, 탭 잠금, 복원할 백업, Structorizer `.nsd`를 새 문서로 가져오기(1.7). 파일 › 열기 창 · 열기 대화 상자 · 드롭은 웹의 것 → [[03-editor#6.1 새로 · 열기 · 최근 파일]] | 공통 후보 |
+| `shell-commands.ts` | 셸이 명령 목록에 더하는 명령: 새로 · 열기 · 내보내기(PNG · SVG · PDF · `.nsd`) · 공유 · 인쇄(공유와 붙여넣은 JSON에서 열기는 웹의 것) | 공통 후보 |
 | `browser-documents.ts` | 이 브라우저의 문서(1.3): 열기 · 저장 창의 브라우저 쪽, IndexedDB에 저장 · 열기, 이름 바꾸기 · 삭제 · 내보내기 · 가져오기 | 웹 |
 | `recent-files.ts` | 최근 파일(1.1): 파일 › 최근 파일 하위 메뉴 | 웹 |
 | `share-view.ts` | 공유 링크와 보기 모드(3장): URL의 `#…`을 읽기 전용으로 열기, 열리지 않는 링크의 설명, "편집" | 웹 |

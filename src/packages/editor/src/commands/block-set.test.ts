@@ -57,11 +57,14 @@ const branchesOfT1 = (engine: TestEngine): ReadonlyArray<string> => {
 };
 
 describe('inserting the new blocks', () => {
-  it('T-1547 · R-BLK-15 (UX EL1): a e and A e insert an endless loop, selected and not edited', () => {
+  it('T-1547 · R-BLK-15 (UX EL1): a e and A e insert an endless loop and select the empty block of its body, nothing edited', () => {
     const engine = engineOn('p1');
     engine.keys('a', 'e');
     const index = engine.session.index();
-    const [made] = selected(engine);
+    const [inner] = selected(engine);
+    const innerBlock = inner === undefined ? undefined : index.blocks.get(inner);
+    expect(innerBlock?.block).toMatchObject({ kind: 'process', text: '' });
+    const made = innerBlock?.owner;
     expect(made === undefined ? undefined : index.blocks.get(made)?.block.kind).toBe('endless');
     expect(engine.session.state.editing).toBeNull();
     expect(index.diagrams.get('d1')?.body.blocks.map((b) => b.id)).toEqual([
@@ -72,7 +75,12 @@ describe('inserting the new blocks', () => {
     ]);
     engine.select(selectBlock(engine.session.index(), 'p1'));
     engine.keys('A', 'e');
-    expect(engine.session.index().diagrams.get('d1')?.body.blocks[0]?.kind).toBe('endless');
+    const above = engine.session.index();
+    expect(above.diagrams.get('d1')?.body.blocks[0]?.kind).toBe('endless');
+    const [innerAbove] = selected(engine);
+    const ownerAbove = innerAbove === undefined ? undefined : above.blocks.get(innerAbove)?.owner;
+    expect(ownerAbove).toBe(above.diagrams.get('d1')?.body.blocks[0]?.id);
+    expect(engine.session.state.editing).toBeNull();
   });
 
   it('T-1548 · R-BLK-12 (UX XB1, M84 D3): a x inserts an exit block with empty text and opens its text', () => {

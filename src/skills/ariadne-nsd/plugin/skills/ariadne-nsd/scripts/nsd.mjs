@@ -1655,6 +1655,11 @@ var newArm = (ids, label, body) => ({
 	label,
 	body: body ?? emptySeq(ids)
 });
+var newCatch = (ids, label = "", body) => ({
+	id: ids.next("branch"),
+	label,
+	body: body ?? emptySeq(ids)
+});
 /**
 * The table of block kinds, in the order the file format lists them. The rows are the rows of the
 * interaction rules' table "블록 종류"; the rules' other columns follow from these (what wrapping
@@ -1662,19 +1667,21 @@ var newArm = (ids, label, body) => ({
 */
 var blockDescriptors = {
 	process: {
-		group: "leaf",
+		hasBody: false,
 		text: "text",
 		branches: null,
 		create: (ids) => emptyBlock(ids)
 	},
 	if: {
-		group: "branching",
+		hasBody: false,
 		text: "condition",
 		branches: {
+			arrangement: "columns",
 			hasLabels: true,
+			canLabelBeEmpty: true,
 			isFixed: true,
 			minimum: 2,
-			hasDefault: false
+			last: null
 		},
 		create: (ids, first) => ({
 			id: ids.next("block"),
@@ -1685,13 +1692,15 @@ var blockDescriptors = {
 		})
 	},
 	case: {
-		group: "branching",
+		hasBody: false,
 		text: "condition",
 		branches: {
+			arrangement: "columns",
 			hasLabels: true,
+			canLabelBeEmpty: false,
 			isFixed: false,
 			minimum: 1,
-			hasDefault: true
+			last: { isDeletable: false }
 		},
 		create: (ids, first) => ({
 			id: ids.next("block"),
@@ -1702,7 +1711,7 @@ var blockDescriptors = {
 		})
 	},
 	while: {
-		group: "loop",
+		hasBody: true,
 		text: "condition",
 		branches: null,
 		create: (ids, first) => ({
@@ -1713,7 +1722,7 @@ var blockDescriptors = {
 		})
 	},
 	doWhile: {
-		group: "loop",
+		hasBody: true,
 		text: "condition",
 		branches: null,
 		create: (ids, first) => ({
@@ -1724,7 +1733,7 @@ var blockDescriptors = {
 		})
 	},
 	endless: {
-		group: "loop",
+		hasBody: true,
 		text: null,
 		branches: null,
 		create: (ids, first) => ({
@@ -1734,7 +1743,7 @@ var blockDescriptors = {
 		})
 	},
 	exit: {
-		group: "leaf",
+		hasBody: false,
 		text: "text",
 		branches: null,
 		create: (ids) => ({
@@ -1744,13 +1753,15 @@ var blockDescriptors = {
 		})
 	},
 	parallel: {
-		group: "branching",
+		hasBody: false,
 		text: "band",
 		branches: {
+			arrangement: "columns",
 			hasLabels: false,
+			canLabelBeEmpty: false,
 			isFixed: false,
 			minimum: 2,
-			hasDefault: false
+			last: null
 		},
 		create: (ids, first) => ({
 			id: ids.next("block"),
@@ -1759,8 +1770,27 @@ var blockDescriptors = {
 			branches: [newBranch(ids, first), newBranch(ids)]
 		})
 	},
+	try: {
+		hasBody: true,
+		text: null,
+		branches: {
+			arrangement: "stack",
+			hasLabels: true,
+			canLabelBeEmpty: true,
+			isFixed: false,
+			minimum: 1,
+			last: { isDeletable: true }
+		},
+		create: (ids, first) => ({
+			id: ids.next("block"),
+			kind: "try",
+			body: first ?? emptySeq(ids),
+			catches: [newCatch(ids)],
+			finally: null
+		})
+	},
 	call: {
-		group: "leaf",
+		hasBody: false,
 		text: null,
 		branches: null,
 		create: null
@@ -1768,9 +1798,18 @@ var blockDescriptors = {
 };
 /** Every block kind, in the table's order. */
 var blockKinds = Object.keys(blockDescriptors);
+/**
+* The group of a kind, from its row: branching when it has branches, a loop when it holds a body
+* and no branches, a leaf otherwise.
+*/
+function groupOfKind(kind) {
+	const row = blockDescriptors[kind];
+	if (row.branches !== null) return "branching";
+	return row.hasBody ? "loop" : "leaf";
+}
 /** Whether a kind's blocks hold other blocks: a loop or branching kind. */
 function isControlKind(kind) {
-	return blockDescriptors[kind].group !== "leaf";
+	return groupOfKind(kind) !== "leaf";
 }
 blockKinds.filter((kind) => blockDescriptors[kind].create !== null).filter((kind) => isControlKind(kind));
 var ofBranch = (branch, slot, armIndex = -1) => ({
@@ -1792,6 +1831,21 @@ function childSeqs(block) {
 			return block.otherwise === null ? arms : [...arms, ofBranch(block.otherwise, "otherwise")];
 		}
 		case "parallel": return block.branches.map((branch, armIndex) => ofBranch(branch, "parallel", armIndex));
+		case "try": {
+			const body = {
+				seq: block.body,
+				owner: block.id,
+				branch: null,
+				slot: "body",
+				armIndex: -1
+			};
+			const catches = block.catches.map((item, armIndex) => ofBranch(item, "arm", armIndex));
+			return block.finally === null ? [body, ...catches] : [
+				body,
+				...catches,
+				ofBranch(block.finally, "otherwise")
+			];
+		}
 		case "while":
 		case "doWhile":
 		case "endless": return [{
@@ -1818,6 +1872,7 @@ function shapeProblem(block) {
 		case "if": return isObject(block.yes) && isObject(block.no) ? null : `If ${block.id} does not have two branches`;
 		case "case": return block.arms.length === 0 && block.otherwise === null ? `Case ${block.id} has no branch` : null;
 		case "parallel": return block.branches.length === 0 ? `parallel ${block.id} has no branch` : null;
+		case "try": return block.catches.length === 0 ? `Try ${block.id} has no catch` : null;
 	}
 }
 function isObject(value) {
@@ -2765,6 +2820,14 @@ function insetsOfEndlessBody(insets) {
 		bottom: 0
 	};
 }
+/** A Try's bodies lie right of its strip; only the last one reaches the bottom. */
+function insetsOfTryBody(insets, isLast) {
+	return {
+		left: 0,
+		right: insets.right,
+		bottom: isLast ? insets.bottom : 0
+	};
+}
 /** A parallel block's branches lie above its bottom band (UX PB1). */
 function insetsOfParallelColumn(insets, column, count) {
 	return {
@@ -3038,6 +3101,7 @@ function nameText(words, block) {
 		case "doWhile":
 		case "exit":
 		case "parallel": return block.text;
+		case "try": return "try";
 	}
 }
 /** The default name of a region holding `blocks`: "the first block's text and n more". */
@@ -3158,6 +3222,7 @@ function measureBlockOnce(context, block, at, insets) {
 		case "doWhile": return measureLoop(context, block, at, insets);
 		case "endless": return measureEndless(context, block, at, insets);
 		case "parallel": return measureParallel(context, block, at, insets);
+		case "try": return measureTry(context, block, at, insets);
 		case "if": return measureIf(context, block, at, insets);
 		case "case": return measureCase(context, block, at, insets);
 	}
@@ -3191,6 +3256,43 @@ function measureEndless(context, block, at, insets) {
 		kind: "endless",
 		width: loopStrip + body.width,
 		height: loopStrip + body.height + loopStrip
+	};
+}
+/** The words of a Try's bands, in order: `try`, `catch label` for each catch, `finally`. */
+function tryBandWords(block) {
+	return [
+		"try",
+		...block.catches.map((item) => catchWords(item.label)),
+		...block.finally === null ? [] : ["finally"]
+	];
+}
+/** `catch`, and the label after it when there is one; a label is one line. */
+function catchWords(label) {
+	return label === "" ? "catch" : `catch ${oneLine(label)}`;
+}
+function measureTry(context, block, at, insets) {
+	const bandTexts = tryBandWords(block).map((words) => measureText(words));
+	const bandHeights = bandTexts.map((text) => text.height + 2 * padY$1);
+	const bodies = [
+		[block.id, block.body],
+		...block.catches.map((item) => [item.id, item.body]),
+		...block.finally === null ? [] : [[block.finally.id, block.finally.body]]
+	];
+	const bodyHeights = [];
+	let bodyWidth = 0;
+	bodies.forEach(([owner, seq], index) => {
+		const size = measureBody(context, owner, seq, at, insetsOfTryBody(insets, index === bodies.length - 1));
+		bodyHeights.push(size.height);
+		bodyWidth = Math.max(bodyWidth, size.width);
+	});
+	const textWidth = Math.max(...bandTexts.map((text) => text.width)) + 2 * padX$1;
+	return {
+		kind: "try",
+		bandHeights,
+		bandTexts,
+		bodyHeights,
+		width: Math.max(textWidth, loopStrip + bodyWidth),
+		height: sum(bandHeights) + sum(bodyHeights)
 	};
 }
 function measureParallel(context, block, at, insets) {
@@ -3483,6 +3585,9 @@ function placeBlock(context, block, box, at, isEmptyBranch, insets) {
 		case "endless":
 			placeEndless(context, block, box, at, insets);
 			return;
+		case "try":
+			if (measure.kind === "try") placeTry(context, block, box, measure, at, insets);
+			return;
 		case "parallel":
 			if (measure.kind === "parallel") placeParallel(context, block, box, measure, at, insets);
 			return;
@@ -3623,6 +3728,105 @@ function placeEndless(context, block, box, at, insets) {
 		width: box.width - loopStrip,
 		height: box.height - 2 * loopStrip
 	}, at, false, insetsOfEndlessBody(insets));
+}
+/**
+* A Try block (R-BLK-16): the bands and bodies stack; the bodies lie right of the strip, which
+* runs the whole height. The extra height goes to the last body. The `try` band and the strip
+* select the block; a catch's band selects its branch, as does the `finally` band.
+*/
+function placeTry(context, block, box, measure, at, insets) {
+	const id = screenId(at.prefix, block.id);
+	const strip = {
+		x: box.x,
+		y: box.y,
+		width: loopStrip,
+		height: box.height
+	};
+	const bodies = [
+		{
+			owner: block.id,
+			seq: block.body,
+			branch: null,
+			key: null
+		},
+		...block.catches.map((item) => ({
+			owner: item.id,
+			seq: item.body,
+			branch: item,
+			key: item.id
+		})),
+		...block.finally === null ? [] : [{
+			owner: block.finally.id,
+			seq: block.finally.body,
+			branch: block.finally,
+			key: "f"
+		}]
+	];
+	const extra = box.height - measure.height;
+	const bands = [];
+	context.nodes.push({
+		kind: "try",
+		id,
+		box,
+		strip,
+		bands
+	});
+	let y = box.y;
+	bodies.forEach((body, index) => {
+		const bandHeight = measure.bandHeights[index] ?? 0;
+		const keyword = index === 0 ? "try" : body.key === "f" ? "finally" : "catch";
+		const bandBox = {
+			x: box.x,
+			y,
+			width: box.width,
+			height: bandHeight
+		};
+		const label = keyword === "catch" ? block.catches[index - 1]?.label ?? "" : "";
+		const keywordWidth = measureLine(keyword === "catch" && label !== "" ? "catch " : keyword);
+		const labelX = box.x + padX$1 + keywordWidth;
+		const labelLine = oneLine(label);
+		bands.push({
+			keyword,
+			branchId: body.branch === null ? null : screenId(at.prefix, body.branch.id),
+			box: bandBox,
+			labelBox: {
+				x: labelX,
+				y,
+				width: Math.max(0, box.x + box.width - labelX),
+				height: bandHeight
+			},
+			label: {
+				lines: [labelLine],
+				width: measureLine(labelLine)
+			}
+		});
+		y += bandHeight;
+		const isLast = index === bodies.length - 1;
+		const bodyHeight = (measure.bodyHeights[index] ?? 0) + (isLast ? extra : 0);
+		const bodyBox = {
+			x: box.x + loopStrip,
+			y,
+			width: box.width - loopStrip,
+			height: bodyHeight
+		};
+		const bodyInsets = insetsOfTryBody(insets, isLast);
+		if (body.branch === null) placeBody(context, body.owner, body.seq, bodyBox, at, false, bodyInsets);
+		else placeBranch(context, body.branch, bodyBox, at, bodyInsets);
+		y += bodyHeight;
+	});
+	bands.forEach((item, index) => {
+		if (item.branchId === null) context.regions.push({
+			kind: "head",
+			blockId: id,
+			box: item.box
+		});
+		else context.regions.push(branchLabelRegion(id, item.branchId, index - 1, item.box));
+	});
+	context.regions.push({
+		kind: "head",
+		blockId: id,
+		box: strip
+	});
 }
 /**
 * A parallel block (UX PB1): the bands and the branches between them, which take the extra
@@ -3967,6 +4171,9 @@ function paint(ctx, node) {
 		case "endless":
 			rect(ctx, node.id, node.box, colors["block.loop"]);
 			return;
+		case "try":
+			tryBlock(ctx, node);
+			return;
 		case "exit":
 			exit(ctx, node);
 			return;
@@ -3991,6 +4198,35 @@ function paint(ctx, node) {
 		case "peek":
 			peek(ctx, node);
 			return;
+	}
+}
+/**
+* A Try block (R-BLK-16): one filled box with the outer border; the strip and the bands are the
+* same fill, so no line runs between them. The bodies paint their own borders over it. The
+* words `try`, `catch` and `finally` are bold and always English; a catch's label is regular.
+*/
+function tryBlock(ctx, node) {
+	rect(ctx, node.id, node.box, ctx.colors["block.try"]);
+	for (const item of node.bands) {
+		const label = item.label.lines[0] ?? "";
+		const runs = [{
+			text: item.keyword,
+			weight: 600
+		}, ...label === "" ? [] : [{
+			text: ` ${label}`,
+			weight: 400
+		}]];
+		ctx.elements.push({
+			kind: "text",
+			blockId: node.id,
+			x: item.box.x + padX,
+			y: baseline(item.box.y + padY, 0),
+			anchor: "start",
+			fontSize: fontSizes.body,
+			fill: ctx.colors["text.primary"],
+			runs,
+			halo: null
+		});
 	}
 }
 /** Slanted text for what has no name of its own yet (visual design 4.2). */
@@ -4525,6 +4761,7 @@ var palette = {
 	"fill.sky": "#dce6f6",
 	"fill.ice": "#e6ecfb",
 	"fill.lilac-strong": "#ddd4ef",
+	"fill.rose": "#f6e3e6",
 	"ink.50": "#e6e9ef",
 	"ink.200": "#b4bccb",
 	"ink.300": "#a3acbc",
@@ -4545,6 +4782,7 @@ var palette = {
 	"night.sky": "#22304a",
 	"night.ice": "#1f2a45",
 	"night.lilac-strong": "#3a3158",
+	"night.rose": "#3a262b",
 	black: "#000000",
 	white: "#ffffff",
 	"gray.100": "#f0f0f0",
@@ -4561,7 +4799,8 @@ var palette = {
 	"deep.mint": "#002208",
 	"deep.lilac": "#1c0d33",
 	"deep.sky": "#00183d",
-	"deep.lilac-strong": "#2a1747"
+	"deep.lilac-strong": "#2a1747",
+	"deep.rose": "#2e0a14"
 };
 /** The light default theme (visual design 3.3). */
 var light = {
@@ -4571,6 +4810,7 @@ var light = {
 	"block.loop": "fill.sky",
 	"block.event": "fill.mint",
 	"block.call": "fill.lilac",
+	"block.try": "fill.rose",
 	"block.folded": "fill.snow",
 	"line.structure": "slate.500",
 	"text.primary": "ink.900",
@@ -4594,6 +4834,7 @@ var dark = {
 	"block.loop": "night.sky",
 	"block.event": "night.mint",
 	"block.call": "night.lilac",
+	"block.try": "night.rose",
 	"block.folded": "night.snow",
 	"line.structure": "slate.300",
 	"text.primary": "ink.50",
@@ -4617,6 +4858,7 @@ var highContrast = {
 	"block.loop": "deep.sky",
 	"block.event": "deep.mint",
 	"block.call": "deep.lilac",
+	"block.try": "deep.rose",
 	"block.folded": "deep.snow",
 	"line.structure": "white",
 	"text.primary": "white",
@@ -4643,6 +4885,7 @@ var print = {
 	"block.loop": "white",
 	"block.event": "white",
 	"block.call": "white",
+	"block.try": "white",
 	"block.folded": "white",
 	"line.structure": "black",
 	"text.primary": "black",
@@ -5024,7 +5267,7 @@ function modelJson(doc, kept) {
 	const locale = kept.locale?.drawnIn === settings.locale ? kept.locale.written : settings.locale;
 	return {
 		format: formatName,
-		version: 2,
+		version: 3,
 		settings: {
 			textKind,
 			theme: settings.theme,
@@ -5096,6 +5339,13 @@ function blockJson(block) {
 			id: block.id,
 			kind: block.kind,
 			...seqJson(block.body)
+		};
+		case "try": return {
+			id: block.id,
+			kind: block.kind,
+			...seqJson(block.body),
+			catches: block.catches.map(armJson),
+			...block.finally === null ? {} : { finally: branchJson(block.finally) }
 		};
 		case "parallel": return {
 			id: block.id,
@@ -5177,18 +5427,19 @@ function forToWhile(json) {
 	if (result.kind === "for" && "body" in result) result.kind = "while";
 	return result;
 }
+/** Sets `version` on a document, leaving everything else as it is. */
+function withVersion(json, version) {
+	return typeof json === "object" && json !== null && !Array.isArray(json) ? {
+		...json,
+		version
+	} : json;
+}
 /**
 * Migrations by the version they read: the entry for `n` turns version `n` into `n + 1`.
 * Opening applies them in order up to the current version. Version 1 is the first version.
 * Version 0 (the prototype) is never migrated (ADR-0035).
 */
-var migrations = /* @__PURE__ */ new Map([[1, (json) => {
-	const moved = forToWhile(json);
-	return typeof moved === "object" && moved !== null && !Array.isArray(moved) ? {
-		...moved,
-		version: 2
-	} : moved;
-}]]);
+var migrations = /* @__PURE__ */ new Map([[1, (json) => withVersion(forToWhile(json), 2)], [2, (json) => withVersion(json, 3)]]);
 // ../../packages/core/src/format/model-values.ts
 var headKindSet = {
 	method: true,
@@ -5240,9 +5491,9 @@ function parseModel(value, options = {}) {
 	const { version } = value;
 	if (!Number.isInteger(version) || typeof version !== "number" || version < 0) return openFailure("damaged", "\"version\" is not a whole number");
 	if (version === 0) return openFailure("prototype", "version 0 is the prototype format (ADR-0035)");
-	if (version > 2) return openFailure("newerVersion", `version ${String(version)} is newer than ${String(2)}`);
+	if (version > 3) return openFailure("newerVersion", `version ${String(version)} is newer than ${String(3)}`);
 	let migrated = value;
-	for (let from = version; from < 2; from += 1) {
+	for (let from = version; from < 3; from += 1) {
 		const migrate = migrations.get(from);
 		if (migrate === void 0) return openFailure("damaged", `no migration from version ${String(from)}`);
 		migrated = migrate(migrated);
@@ -5539,6 +5790,29 @@ function readBlock(reader, at, value) {
 				id,
 				kind: "endless",
 				body
+			};
+		}
+		case "try": {
+			const fields = readObject(reader, at, value, [
+				"id",
+				"kind",
+				"body",
+				"folds",
+				"catches",
+				"finally"
+			]);
+			const id = readId(reader, `${at}.id`, value.id, "b");
+			const body = readSeq(reader, at, value);
+			const catches = readArray(reader, `${at}.catches`, value.catches, (item, itemAt) => readArm(reader, itemAt, item));
+			const hasFinally = "finally" in value;
+			const last = hasFinally ? readBranch(reader, `${at}.finally`, value.finally) : null;
+			if (fields === null || id === null || body === null || catches === null || hasFinally && last === null) return null;
+			return {
+				id,
+				kind: "try",
+				body,
+				catches,
+				finally: last
 			};
 		}
 		case "parallel": {
@@ -6131,7 +6405,7 @@ function assembleSvgFile(parts) {
 	const fingerprint = sha256Hex(assembleImageSvg(parts.drawing, parts.fonts));
 	return assemble(parts.drawing, parts.fonts, [
 		"  <metadata>",
-		`    <ans:document xmlns:ans="${modelNamespace}" version="${String(2)}" drawing-sha256="${fingerprint}"><![CDATA[`,
+		`    <ans:document xmlns:ans="${modelNamespace}" version="${String(3)}" drawing-sha256="${fingerprint}"><![CDATA[`,
 		escapeCdata(serializeModelJson(parts.doc, parts.kept)),
 		"    ]]></ans:document>",
 		"  </metadata>"
