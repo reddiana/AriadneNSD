@@ -17,15 +17,15 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 452 | - | 505 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 463 | - | 516 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 310 | - | 346 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 50 | 93 | - | 166 |
-| [[#5. 파일\|파일]] | 19 | 174 | 291 | - | 484 |
+| [[#5. 파일\|파일]] | 19 | 174 | 304 | - | 497 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
-| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 173 | - | 175 |
+| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 181 | - | 183 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 88 | 298 | 1393 | 5 | 1784 |
+| 합계 | 88 | 298 | 1425 | 5 | 1816 |
 
 ## 읽는 법
 
@@ -78,7 +78,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 38개, 테스트 505개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 39개, 테스트 516개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -484,6 +484,26 @@ moveTo(드래그 앤 드롭). Vitest · 테스트 10개.
 | T-0172 | 생성기가 뷰 상태의 id를 피해야 할 때도 id가 겹치지 않는다 | [[03-quality-attribute-scenarios#1. 목록\|QA-01]] |
 
 ^t-packages-core-src-commands-properties-test-ts
+
+### [단위] `packages/core/src/commands/try-block.test.ts`
+
+The Try block's commands (R-BLK-16). Vitest · 테스트 11개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2750 | the descriptor says branching, no text, catches may change, finally may be removed | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2751 | a new Try has an empty body, one catch with an empty label, no finally | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2752 | childSeqs lists the body, the catches, then the finally | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2753 | wrapping puts the selection in the try body, one empty catch, no finally | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2754 | unwrapping keeps the try body only | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2755 | a catch is inserted after or before a catch, never after the finally | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2756 | a catch is deleted, but the last catch is refused | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2757 | catches move and take their label along; the finally stays last | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2758 | the finally is added with one empty block and deleted like a branch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2759 | a catch label may be empty and is edited like a Case label | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2760 | the invariants need a catch | [[01-requirements#^r-blk\|R-BLK-16]] |
+
+^t-packages-core-src-commands-try-block-test-ts
 
 ### [단위] `packages/core/src/commands/wrap.test.ts`
 
@@ -1908,7 +1928,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 48개, 테스트 484개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 50개, 테스트 497개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2695,6 +2715,22 @@ reading a Structorizer .nsd file. Vitest · 테스트 15개.
 
 ^t-packages-core-src-format-nsd-read-test-ts
 
+### [단위] `packages/core/src/format/nsd-try.test.ts`
+
+The Try block in Structorizer `.nsd` files (R-EXP-05, R-BLK-16). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-05]], [[01-requirements#^r-blk|R-BLK-16]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2775 | reads a try with a finally as one catch | [[01-requirements#^r-exp\|R-EXP-05]], [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2776 | an empty finally is none, an empty text an empty label | [[01-requirements#^r-exp\|R-EXP-05]], [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2777 | the catch text joins its lines with a space and turns <- into ← | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2778 | a try with one catch is written as one try with three subqueues | [[01-requirements#^r-exp\|R-EXP-05]], [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2779 | a try with three catches is written as three nested trys and counted | [[01-requirements#^r-exp\|R-EXP-05]], [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2780 | reading what was written gives nested trys with the same blocks | [[01-requirements#^r-exp\|R-EXP-05]], [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2781 | writeNsd counts the nested trys of every block, including inside bodies | [[01-requirements#^r-exp\|R-EXP-05]] |
+
+^t-packages-core-src-format-nsd-try-test-ts
+
 ### [단위] `packages/core/src/format/nsd-write.test.ts`
 
 writing a Structorizer .nsd file · writing then reading a .nsd file. Vitest · 테스트 7개.
@@ -2791,6 +2827,21 @@ SVG 파일 · 순수 SVG(R-EXP-02) · 그림 지문 검사(R-FMT-09). Vitest · 
 | T-1034 | metadata 요소가 다른 마크업과 한 줄에 있으면 그 요소만 뺀다 | - |
 
 ^t-packages-core-src-format-svg-file-test-ts
+
+### [단위] `packages/core/src/format/try-block.test.ts`
+
+The Try block in the model file. Vitest · 테스트 6개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2769 | the current format version is 3 | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2770 | a Try with catches and a finally parses and serializes to the same JSON | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2771 | a Try without a finally leaves it out and reads back as none | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2772 | wrong shapes of a Try are refused | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2773 | the migration from version 2 to 3 changes only the version | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2774 | version 1 files go through both migrations | [[01-requirements#^r-blk\|R-BLK-16]] |
+
+^t-packages-core-src-format-try-block-test-ts
 
 ### [단위] `packages/core/src/format/xml-read.test.ts`
 
@@ -2896,7 +2947,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ## 7. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 16개, 테스트 175개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 17개, 테스트 183개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -3017,6 +3068,23 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | T-0475 | 블록 500개 문서의 레이아웃 | - |
 
 ^t-packages-core-src-layout-layout-test-ts
+
+### [단위] `packages/core/src/layout/try-block.test.ts`
+
+Layout and drawing of the Try block (R-BLK-16). Vitest · 테스트 8개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2761 | the strip runs the whole height; bands and bodies alternate in order | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2762 | bands are full width and the bodies lie right of the strip | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2763 | an empty label shows just catch, and the label box lies after the keyword | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2764 | the try band and the strip select the block, a catch band and the finally band their branch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2765 | a Try without finally has no finally band | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2766 | the try fill and the keywords are painted; no line between a band and the strip | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2767 | the keywords stay English in every drawing language | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2768 | a folded catch body is one row and the band stays | [[01-requirements#^r-blk\|R-BLK-16]] |
+
+^t-packages-core-src-layout-try-block-test-ts
 
 ### [단위] `packages/core/src/render/outline-text.test.ts`
 

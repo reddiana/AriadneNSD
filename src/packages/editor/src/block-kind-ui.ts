@@ -26,6 +26,8 @@ export const blockKindUi = {
   endless: { letter: 'e' },
   exit: { letter: 'x' },
   parallel: { letter: 't' },
+  // R-BLK-16: `y` (tr-y), since `t` is the parallel block's.
+  try: { letter: 'y' },
 } as const satisfies Readonly<Record<NewBlockKind, BlockKindUi>>;
 
 /** The creatable block kinds in toolbar and menu order. */

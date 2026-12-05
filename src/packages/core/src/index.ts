@@ -8,6 +8,7 @@ export type {
   Call,
   CallTarget,
   Case,
+  Catch,
   Content,
   Diagram,
   Doc,
@@ -26,6 +27,7 @@ export type {
   SiteFold,
   TextKind,
   ThemeId,
+  Try,
   View,
   While,
 } from './model/types';
@@ -132,6 +134,7 @@ export type {
   LayoutResult,
   ParallelColumn,
   PlacedText,
+  TryBand,
 } from './layout/types';
 export type { PathSegment, Point, Scene, SceneElement, TextRun } from './render/scene';
 export { buildScene, drawingFontFamily } from './render/build-scene';
@@ -192,12 +195,14 @@ export type {
 export { copy, cut, paste, pasteDiagram } from './commands/clipboard';
 export type {
   AddDefaultBranchArgs,
+  AddFinallyArgs,
   ConvertArgs,
   DeleteBranchArgs,
   InsertBranchArgs,
 } from './commands/branch';
 export {
   addDefaultBranch,
+  addFinally,
   convertCaseToIf,
   convertIfToCase,
   deleteBranch,
@@ -291,5 +296,5 @@ export { checkDrawing } from './format/svg-file';
 // Structorizer `.nsd` files: reading and writing (R-EXP-05).
 export type { NsdLosses, NsdReadResult } from './format/nsd-read';
 export { readNsd } from './format/nsd-read';
-export type { NsdWriteOptions } from './format/nsd-write';
+export type { NsdWriteOptions, NsdWriteResult } from './format/nsd-write';
 export { writeNsd } from './format/nsd-write';

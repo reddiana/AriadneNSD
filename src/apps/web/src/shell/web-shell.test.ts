@@ -386,8 +386,8 @@ function hub(): () => Channel {
 /** The saved file with its model version changed to `version` (attribute and JSON). */
 function withVersion(version: number): string {
   return savedFile
-    .replace(/ version="2" /, ` version="${String(version)}" `)
-    .replace(/"version": 2/, `"version": ${String(version)}`);
+    .replace(/ version="3" /, ` version="${String(version)}" `)
+    .replace(/"version": 3/, `"version": ${String(version)}`);
 }
 
 afterEach(() => {
@@ -597,7 +597,7 @@ describe('web shell: opening', () => {
     const { shell, editor } = setup();
     await shell.start(editor);
     const before = editor.opened.length;
-    await shell.openFile(new File([savedFile.replace('"version": 2', '"version": 3')], 'x.ns.svg'));
+    await shell.openFile(new File([savedFile.replace('"version": 3', '"version": 4')], 'x.ns.svg'));
     expect(editor.opened.length).toBe(before);
     expect(editor.notices.at(-1)).toBe(
       '“x.ns.svg” is damaged and cannot be edited. The file was not changed.',

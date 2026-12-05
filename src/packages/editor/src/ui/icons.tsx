@@ -96,6 +96,15 @@ function blockShape(kind: ToolbarBlockKind): ReactElement {
           />
         </>
       );
+    case 'try':
+      // A left strip and three bands (R-BLK-16); the editor's own icon is for the next step.
+      return (
+        <>
+          {frame(fill.process)}
+          <rect x=".5" y=".5" width={width - 1} height={height - 1} fill="#ebe4f5" stroke={line} />
+          <path d="M5.5 5.5 H21.5 M5.5 10.5 H21.5 M5.5 5.5 V15.5" fill="none" stroke={line} />
+        </>
+      );
   }
 }
 

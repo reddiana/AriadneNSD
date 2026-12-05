@@ -1,6 +1,6 @@
 // Reads a Structorizer `.nsd` file into a document (R-EXP-05). The mapping is the maintainer's:
 // a `<root>` becomes one diagram with a Method head, `for` becomes a While, and what the model
-// cannot hold (comments, colors, disabled elements, Try blocks) is counted in `losses`, never
+// cannot hold (comments, colors, disabled elements) is counted in `losses`, never
 // kept. Structorizer's own text uses `<-` for the assignment arrow; the model uses `←`.
 import { createContent } from '../commands/new-document';
 import { createIdGenerator } from '../model/id';
@@ -18,8 +18,6 @@ export type NsdLosses = {
   readonly colors: number;
   /** Disabled elements (kept, but no longer disabled). */
   readonly disabled: number;
-  /** Try blocks (skipped). */
-  readonly tryBlocks: number;
   /** Elements this reader does not know (skipped with everything inside). */
   readonly unknownElements: number;
 };
@@ -52,7 +50,6 @@ type Counts = {
   comments: number;
   colors: number;
   disabled: number;
-  tryBlocks: number;
   unknownElements: number;
 };
 
@@ -64,7 +61,7 @@ type Reader = {
 function readRoot(root: XmlElement, settings: Partial<Settings>): NsdReadResult {
   const base = createContent(settings);
   const ids = createIdGenerator({ settings: base.settings, diagrams: [] });
-  const counts: Counts = { comments: 0, colors: 0, disabled: 0, tryBlocks: 0, unknownElements: 0 };
+  const counts: Counts = { comments: 0, colors: 0, disabled: 0, unknownElements: 0 };
   const reader: Reader = { ids, counts };
   const diagramId = ids.next('diagram');
   noteLosses(reader, root);
@@ -179,10 +176,29 @@ function readElement(reader: Reader, element: XmlElement): Block | null {
       );
       return { id, kind: 'parallel', text, branches };
     }
-    case 'try':
-      // Try block: added with the Try kind. Until then it is counted and skipped.
-      reader.counts.tryBlocks += 1;
-      return null;
+    case 'try': {
+      noteLosses(reader, element);
+      // One catch, whose label is the exception variable. A finally branch without elements is
+      // none (Structorizer does not draw it either).
+      const id = ids.next('block');
+      const label = convertArrow(textLines(element).join(' '));
+      const body = readSeq(
+        reader,
+        element.children.find((child) => child.name === 'qTry'),
+      );
+      const catchBranch = {
+        id: ids.next('branch'),
+        label,
+        body: readSeq(
+          reader,
+          element.children.find((child) => child.name === 'qCatch'),
+        ),
+      };
+      const queue = element.children.find((child) => child.name === 'qFinally');
+      const last =
+        queue === undefined || queue.children.length === 0 ? null : branchOf(reader, queue);
+      return { id, kind: 'try', body, catches: [catchBranch], finally: last };
+    }
     default:
       reader.counts.unknownElements += 1;
       return null;

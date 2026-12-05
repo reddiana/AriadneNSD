@@ -74,8 +74,6 @@ export const german: Record<ShellMessageKey, string> = {
   'nsd.loss.colors': 'Farben',
   'nsd.loss.disabled.one': '{count} deaktiviertes Element',
   'nsd.loss.disabled.other': '{count} deaktivierte Elemente',
-  'nsd.loss.tryBlocks.one': '{count} Try-Block',
-  'nsd.loss.tryBlocks.other': '{count} Try-Blöcke',
   'nsd.loss.unknownElements.one': '{count} unbekanntes Element',
   'nsd.loss.unknownElements.other': '{count} unbekannte Elemente',
   'command.openPasted': 'Aus eingefügtem JSON öffnen…',

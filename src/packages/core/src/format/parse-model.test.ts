@@ -7,7 +7,7 @@ import { parseModel, parseModelJson } from './parse-model';
 
 const minimal = (): Record<string, unknown> => ({
   format: 'ariadne-nsd',
-  version: 2,
+  version: 3,
   settings: { textKind: 'plain', theme: 'default', headStyle: 'shape', locale: 'en' },
   diagrams: [{ id: 'd1', body: [{ id: 'b1', kind: 'process', text: '' }] }],
   view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
@@ -211,7 +211,7 @@ describe('model JSON parsing', () => {
   });
 
   it('T-0418: 01-file-format 5: a newer version cannot be edited and asks for an update', () => {
-    expect(parseModel({ ...minimal(), version: 3 })).toMatchObject({
+    expect(parseModel({ ...minimal(), version: 4 })).toMatchObject({
       ok: false,
       reason: 'newerVersion',
     });

@@ -444,6 +444,34 @@ function readBlock(reader: Reader, at: string, value: unknown): Block | null {
       }
       return { id, kind: 'endless', body };
     }
+    case 'try': {
+      const fields = readObject(reader, at, value, [
+        'id',
+        'kind',
+        'body',
+        'folds',
+        'catches',
+        'finally',
+      ]);
+      const id = readId(reader, `${at}.id`, value.id, 'b');
+      const body = readSeq(reader, at, value);
+      const catches = readArray(reader, `${at}.catches`, value.catches, (item, itemAt) =>
+        readArm(reader, itemAt, item),
+      );
+      // A Try without a finally branch leaves `finally` out.
+      const hasFinally = 'finally' in value;
+      const last = hasFinally ? readBranch(reader, `${at}.finally`, value.finally) : null;
+      if (
+        fields === null ||
+        id === null ||
+        body === null ||
+        catches === null ||
+        (hasFinally && last === null)
+      ) {
+        return null;
+      }
+      return { id, kind: 'try', body, catches, finally: last };
+    }
     case 'parallel': {
       const fields = readObject(reader, at, value, ['id', 'kind', 'text', 'branches']);
       const id = readId(reader, `${at}.id`, value.id, 'b');

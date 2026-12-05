@@ -70,8 +70,6 @@ export const korean: Record<ShellMessageKey, string> = {
   'nsd.loss.colors': '색',
   'nsd.loss.disabled.one': '비활성 표시 {count}개',
   'nsd.loss.disabled.other': '비활성 표시 {count}개',
-  'nsd.loss.tryBlocks.one': 'Try 블록 {count}개',
-  'nsd.loss.tryBlocks.other': 'Try 블록 {count}개',
   'nsd.loss.unknownElements.one': '알 수 없는 요소 {count}개',
   'nsd.loss.unknownElements.other': '알 수 없는 요소 {count}개',
   'command.openPasted': '붙여넣은 JSON으로 열기…',

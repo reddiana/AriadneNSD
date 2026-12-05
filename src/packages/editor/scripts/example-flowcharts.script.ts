@@ -851,6 +851,9 @@ function blockBox(block: Block, ctx: Ctx): Box {
       return jumpBox(block, ctx);
     case 'parallel':
       return parallelBox(block, ctx);
+    case 'try':
+      // No example uses a Try; its flowchart is not drawn yet (R-BLK-16).
+      throw new Error('a Try block has no flowchart yet');
   }
 }
 

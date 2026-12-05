@@ -11,7 +11,6 @@ type Text = (key: ShellMessageKey, values?: Readonly<Record<string, string>>) =>
 const counted = [
   ['comments', 'nsd.loss.comments.one', 'nsd.loss.comments.other'],
   ['disabled', 'nsd.loss.disabled.one', 'nsd.loss.disabled.other'],
-  ['tryBlocks', 'nsd.loss.tryBlocks.one', 'nsd.loss.tryBlocks.other'],
   ['unknownElements', 'nsd.loss.unknownElements.one', 'nsd.loss.unknownElements.other'],
 ] as const satisfies ReadonlyArray<readonly [keyof NsdLosses, ShellMessageKey, ShellMessageKey]>;
 

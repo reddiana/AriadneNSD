@@ -195,10 +195,9 @@ describe('reading a Structorizer .nsd file', () => {
       comments: 2,
       colors: 2,
       disabled: 1,
-      tryBlocks: 1,
       unknownElements: 1,
     });
-    expect(content.diagrams[0]?.body.blocks).toHaveLength(4);
+    expect(content.diagrams[0]?.body.blocks).toHaveLength(5);
   });
 
   it('T-2664 · R-EXP-05: tolerates missing attributes, unknown attributes and an old namespace', () => {

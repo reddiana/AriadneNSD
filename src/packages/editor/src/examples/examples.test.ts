@@ -233,6 +233,16 @@ function docTexts(doc: Doc): string[] {
         case 'endless':
           seq(block.body);
           break;
+        case 'try':
+          seq(block.body);
+          for (const item of block.catches) {
+            out.push(item.label);
+            seq(item.body);
+          }
+          if (block.finally !== null) {
+            seq(block.finally.body);
+          }
+          break;
         case 'parallel':
           out.push(block.text);
           for (const branch of block.branches) {

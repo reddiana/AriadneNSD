@@ -173,7 +173,7 @@ export async function exportNsd(
     nsdExportName(content, diagramId, documentName),
     () =>
       Promise.resolve(
-        new Blob([writeNsd(content, diagramId, { documentName: baseName(documentName) })], {
+        new Blob([writeNsd(content, diagramId, { documentName: baseName(documentName) }).text], {
           type: mediaTypes.nsd,
         }),
       ),

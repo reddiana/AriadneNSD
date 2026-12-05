@@ -27,7 +27,7 @@ const small = withDiagrams({
 
 describe('writing a Structorizer .nsd file', () => {
   it('T-2668 · R-EXP-05: writes a small document the way Structorizer lays it out', () => {
-    expect(writeNsd(small, 'd1', { documentName: 'small.ns.svg' })).toBe(
+    expect(writeNsd(small, 'd1', { documentName: 'small.ns.svg' }).text).toBe(
       [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<root xmlns:nsd="https://structorizer.fisch.lu" version="3.32-35" text="&#34;f(x)&#34;" comment="" color="ffffff" type="sub" style="nice">',
@@ -50,7 +50,7 @@ describe('writing a Structorizer .nsd file', () => {
   it('T-2669 · R-EXP-05: the root type follows the head, a missing head uses the document name', () => {
     const body = seq(process('b1', 'x'));
     const typeOf = (diagram: Diagram, name = 'doc.nsd'): string => {
-      const text = writeNsd(withDiagrams(diagram), 'd1', { documentName: name });
+      const text = writeNsd(withDiagrams(diagram), 'd1', { documentName: name }).text;
       return /<root [^>]*>/.exec(text)?.[0] ?? '';
     };
     expect(typeOf({ id: 'd1', head: { kind: 'method', text: 'run' }, body })).toContain(
@@ -103,7 +103,7 @@ describe('writing a Structorizer .nsd file', () => {
         },
       ),
     });
-    const text = writeNsd(content, 'd1', { documentName: 'n' });
+    const text = writeNsd(content, 'd1', { documentName: 'n' }).text;
     expect(text).toContain(
       '<for text="&#34;for i &#60;- 1 to n&#34;" comment="" style="FREETEXT" color="ffffff" disabled="0">',
     );
@@ -149,7 +149,7 @@ describe('writing a Structorizer .nsd file', () => {
       },
       { id: 'd2', head: { kind: 'method', text: 'add(a, b)' }, body: seq(process('b3', 'x')) },
     );
-    const text = writeNsd(content, 'd1', { documentName: 'n' });
+    const text = writeNsd(content, 'd1', { documentName: 'n' }).text;
     expect(text).toContain(
       '<call text="&#34;r &#60;- add(a, b)&#34;" comment="" color="ffffff" disabled="0" ismethoddecl="0"></call>',
     );
@@ -162,7 +162,7 @@ describe('writing a Structorizer .nsd file', () => {
       { id: 'd1', head: { kind: 'method', text: 'one' }, body: seq(process('b1', 'first')) },
       { id: 'd2', head: { kind: 'method', text: 'two' }, body: seq(process('b2', 'second')) },
     );
-    const text = writeNsd(content, 'd2', { documentName: 'n' });
+    const text = writeNsd(content, 'd2', { documentName: 'n' }).text;
     expect(text).toContain('second');
     expect(text).not.toContain('first');
     expect(() => writeNsd(content, 'd9', { documentName: 'n' })).toThrow();
@@ -174,8 +174,8 @@ describe('writing a Structorizer .nsd file', () => {
       head: null,
       body: seq(process('b1', ''), process('b2', 'two\nlines')),
     });
-    const text = writeNsd(content, 'd1', { documentName: 'n' });
-    expect(writeNsd(content, 'd1', { documentName: 'n' })).toBe(text);
+    const text = writeNsd(content, 'd1', { documentName: 'n' }).text;
+    expect(writeNsd(content, 'd1', { documentName: 'n' }).text).toBe(text);
     expect(text).toContain('<instruction text="" comment=""');
     expect(text).toContain('text="&#34;two&#34;,&#34;lines&#34;"');
   });
@@ -260,7 +260,7 @@ describe('writing then reading a .nsd file', () => {
         },
       ),
     });
-    const written = writeNsd(original, 'd1', { documentName: 'round' });
+    const written = writeNsd(original, 'd1', { documentName: 'round' }).text;
     const read = readNsd(written, original.settings);
     expect(read.ok).toBe(true);
     if (read.ok) {
@@ -270,10 +270,9 @@ describe('writing then reading a .nsd file', () => {
         comments: 0,
         colors: 0,
         disabled: 0,
-        tryBlocks: 0,
         unknownElements: 0,
       });
-      expect(writeNsd(read.content, 'd1', { documentName: 'round' })).toBe(written);
+      expect(writeNsd(read.content, 'd1', { documentName: 'round' }).text).toBe(written);
     }
   });
 });

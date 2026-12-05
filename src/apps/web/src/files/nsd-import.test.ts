@@ -7,7 +7,7 @@ import type { ShellLocale } from '../shell/messages';
 import { shellMessage } from '../shell/messages';
 import { nsdImportNotice } from './nsd-import';
 
-const none: NsdLosses = { comments: 0, colors: 0, disabled: 0, tryBlocks: 0, unknownElements: 0 };
+const none: NsdLosses = { comments: 0, colors: 0, disabled: 0, unknownElements: 0 };
 
 function notice(locale: ShellLocale, name: string, losses: Partial<NsdLosses>): string {
   return nsdImportNotice((key, values) => shellMessage(locale, key, values), name, {
@@ -33,8 +33,8 @@ describe('importing a Structorizer file: the notice', () => {
     expect(notice('ko', '과제.nsd', { colors: 1 })).toBe(
       '“과제.nsd”를 가져왔습니다. 색은 가져오지 않았습니다.',
     );
-    expect(notice('ko', '과제.nsd', { disabled: 1, tryBlocks: 2, unknownElements: 2 })).toBe(
-      '“과제.nsd”를 가져왔습니다. 비활성 표시 1개, Try 블록 2개, 알 수 없는 요소 2개는 가져오지 않았습니다.',
+    expect(notice('ko', '과제.nsd', { disabled: 1, unknownElements: 2 })).toBe(
+      '“과제.nsd”를 가져왔습니다. 비활성 표시 1개, 알 수 없는 요소 2개는 가져오지 않았습니다.',
     );
   });
 
@@ -42,8 +42,8 @@ describe('importing a Structorizer file: the notice', () => {
     expect(notice('en', 'task.nsd', { comments: 3, colors: 1 })).toBe(
       'Imported “task.nsd”. Not imported: 3 comments, colors.',
     );
-    expect(notice('en', 'task.nsd', { comments: 1, tryBlocks: 1, unknownElements: 4 })).toBe(
-      'Imported “task.nsd”. Not imported: 1 comment, 1 Try block, 4 unknown elements.',
+    expect(notice('en', 'task.nsd', { comments: 1, unknownElements: 4 })).toBe(
+      'Imported “task.nsd”. Not imported: 1 comment, 4 unknown elements.',
     );
     expect(notice('en', 'task.nsd', { disabled: 2 })).toBe(
       'Imported “task.nsd”. Not imported: the disabled state of 2 elements.',
@@ -51,8 +51,8 @@ describe('importing a Structorizer file: the notice', () => {
     expect(notice('de', 'task.nsd', { comments: 3, colors: 1 })).toBe(
       '„task.nsd“ importiert. Nicht übernommen: 3 Kommentare, Farben.',
     );
-    expect(notice('de', 'task.nsd', { comments: 1, tryBlocks: 2, unknownElements: 1 })).toBe(
-      '„task.nsd“ importiert. Nicht übernommen: 1 Kommentar, 2 Try-Blöcke, 1 unbekanntes Element.',
+    expect(notice('de', 'task.nsd', { comments: 1, unknownElements: 1 })).toBe(
+      '„task.nsd“ importiert. Nicht übernommen: 1 Kommentar, 1 unbekanntes Element.',
     );
   });
 });
