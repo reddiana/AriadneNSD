@@ -97,10 +97,11 @@ export const blockKindCompare = {
     const file = norm(context.filename);
     const switchOk = allowed.some((prefix) => file.includes(prefix));
     // Whether this file may compare with a kind whose feature has files of its own: one of those
-    // files, or a module that handles every kind on its own.
+    // files (an entry is the end of a file's path, not a part of it), or a module that handles
+    // every kind on its own.
     const isOwnFile = (kind) => {
       const files = Object.hasOwn(kindFiles, kind) ? kindFiles[kind] : undefined;
-      return files === undefined || switchOk || files.some((path) => file.includes(path));
+      return files === undefined || switchOk || files.some((path) => file.endsWith(path));
     };
     const blockKindDeclarations = collectBlockKindDeclarations(services.program, checker);
 

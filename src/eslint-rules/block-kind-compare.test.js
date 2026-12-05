@@ -200,6 +200,17 @@ tester.run('block-kind-compare', blockKindCompare, {
       options: [{ uniqueKindFiles: { call: ['packages/editor/src/commands/call-commands.ts'] } }],
       errors: [{ messageId: 'own', data: { kind: 'call' } }],
     },
+    // V4: an entry of `uniqueKindFiles` is the end of a file's path. A part of the path (here the
+    // folder of the file) names no file, so the file is not one of the kind's own.
+    {
+      filename: tryFile,
+      code: `
+        import type { Block } from '@ariadne-nsd/core';
+        export const isTry = (b: Block): boolean => b.kind === 'try';
+      `,
+      options: [{ uniqueKindFiles: { try: ['packages/editor/src/commands/'] } }],
+      errors: [{ messageId: 'own', data: { kind: 'try' } }],
+    },
     // V3: `switch` on a block kind outside the allowed modules.
     {
       filename: logicFile,

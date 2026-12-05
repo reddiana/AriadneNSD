@@ -49,7 +49,9 @@ export function blockTextPlace(node: LayoutNode): TextPlace | null {
 
 /**
  * Where the label of a branch is drawn, and edited: the label row of an If's or Case's branch, or
- * right of the word `catch` in a catch's band (R-BLK-16). `null` when the branch is not drawn.
+ * right of the word `catch` in a catch's band (R-BLK-16). A branch with no label to edit has the
+ * part of a band that selects it: a Try's finally band, or the top band above a parallel block's
+ * branch. `null` when the branch is not drawn.
  */
 export function branchLabelBox(layout: LayoutResult, branch: Id): Box | null {
   for (const node of layout.nodes) {

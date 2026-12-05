@@ -3040,7 +3040,7 @@ Drawn branch labels and where a branch label is edited in the layout (ADR-0060, 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-2895 | drawnBranchLabel returns the branch label or the fixed word of the kind in the drawing locale | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2896 | branchLabelBox returns a catch band labelBox, an If or Case branchLabel region box, or null | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2896 | branchLabelBox returns a catch band labelBox, an If or Case label row, the band part of a branch without a label, or null | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-core-src-layout-branch-label-test-ts
 

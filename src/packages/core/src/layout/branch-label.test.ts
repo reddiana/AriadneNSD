@@ -72,7 +72,7 @@ describe('branch labels in the drawing and layout', () => {
     }
   });
 
-  it('T-2896 · QA-12: branchLabelBox returns a catch band labelBox, an If or Case branchLabel region box, or null', () => {
+  it('T-2896 · QA-12: branchLabelBox returns a catch band labelBox, an If or Case label row, the band part of a branch without a label, or null', () => {
     const result = layout(
       docOf(
         tryBlock(
@@ -83,6 +83,7 @@ describe('branch labels in the drawing and layout', () => {
         ),
         ifBlock('i1', 'cond', branch('y1', [process('b5')]), branch('n1', [process('b6')])),
         caseBlock('c1', 'x', [arm('a1', '1', [process('b7')])], branch('o1', [process('b8')])),
+        parallelBlock('x1', 'par', [branch('p1', [process('b9')]), branch('p2', [process('b10')])]),
       ),
     );
     const tryNode = result.nodes.find((node) => node.kind === 'try');
@@ -100,6 +101,23 @@ describe('branch labels in the drawing and layout', () => {
       );
       expect(region).toBeDefined();
       expect(branchLabelBox(result, id)).toEqual(region?.box);
+    }
+    // A branch with no label to edit has the part of a band that selects it: the whole finally
+    // band, and the top band above a parallel block's branch.
+    const finallyBand = tryNode.bands.find((item) => item.branchId === 'f1');
+    expect(finallyBand?.keyword).toBe('finally');
+    expect(branchLabelBox(result, 'f1')).toEqual(finallyBand?.box);
+    const parallelNode = result.nodes.find((node) => node.kind === 'parallel');
+    if (parallelNode?.kind !== 'parallel') {
+      throw new Error('no parallel node');
+    }
+    expect(parallelNode.columns.map((column) => column.branchId)).toEqual(['p1', 'p2']);
+    for (const column of parallelNode.columns) {
+      expect(branchLabelBox(result, column.branchId)).toEqual({
+        ...column.column,
+        y: parallelNode.top.y,
+        height: parallelNode.top.height,
+      });
     }
     expect(branchLabelBox(result, 'missing')).toBeNull();
   });

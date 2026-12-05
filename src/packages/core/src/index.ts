@@ -67,6 +67,7 @@ export {
   childSeqs,
   groupOf,
   groupOfKind,
+  hasBody,
   hasBranchColumns,
   hasBranchStack,
   hasText,
@@ -76,6 +77,7 @@ export {
   isControlKind,
   isEmptyBlock,
   newBlockKinds,
+  ownBody,
   withChildSeqs,
   wrapKinds,
 } from './model/block-kinds';
