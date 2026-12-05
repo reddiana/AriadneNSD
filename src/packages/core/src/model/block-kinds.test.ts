@@ -245,6 +245,11 @@ describe('every kind of the table of block kinds', () => {
         const body = emptySeq(ids);
         const added = withLastBranch(block, { id, body });
         expect(childSeqs(added).at(-1)).toMatchObject({ slot: 'otherwise', owner: id, seq: body });
+        // Taken out again, whether the new block came with one (a Case's default) or without
+        // (a Try's finally).
+        expect(
+          childSeqs(withLastBranch(added, null)).some((child) => child.slot === 'otherwise'),
+        ).toBe(false);
       } else {
         expect(childSeqs(block).some((child) => child.slot === 'otherwise')).toBe(false);
       }
