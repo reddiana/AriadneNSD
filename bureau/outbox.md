@@ -19,12 +19,6 @@ draft: false
 
 ## 정해 주세요
 
-### 문서
-
-- 어느 문서도 가리키지 않는 옛 그림(툴바 아이콘 여덟) `docs/04-design/assets/web-screen-layout.png` · `web-screen-layout-phone.png`를 지울지 → [[2026-12-05-10-docs-sync-ux]]
-	- [ ] 지움
-	- [ ] 남김
-
 ### 아키텍처 · 기술
 
 - 글자 폭 스파이크 M12를 Firefox(기기가 있으면 Safari)에서 열어 보기. 저장 파일에는 영향 없고, 그 브라우저의 글자 폭이 셈한 폭에서 얼마나 벗어나는지만 봄 → 시안 M12 https://claude.ai/artifact/FNoS6pjV1zjieBgMwN8HxT · 사본 `diary/assets/2026-10-13-text-width-spike.html` ([[atelier/03-sketchbook/README|스케치북]]의 M12)
