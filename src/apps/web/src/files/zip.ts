@@ -1,7 +1,6 @@
 // The zip of "Export All to Files" and "Import from Files…" (R-WEB-09, UX BS4), with fflate.
-// fflate is one module that the fonts' WOFF (ADR-0039) already loads at the first visit, so the
-// zip code comes with it (about 3 KB gzip, QA-09). It is imported here when used, so the zip code
-// stays out of the first visit once the WOFF code is loaded later too.
+// fflate is imported here when used. It stays out of the first visit (QA-09): the fonts' WOFF
+// code (ADR-0039) that also uses it loads at the first save, and this one at the first zip.
 
 /** One file in a zip: its name and its text. */
 export type ZipEntry = { readonly name: string; readonly text: string };
