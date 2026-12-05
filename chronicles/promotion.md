@@ -393,7 +393,7 @@ The requirements, design docs, decision records and session logs are all public 
 
 | 곳 | 말 | 메모 |
 | --- | --- | --- |
-| [Codeforces 블로그](https://codeforces.com/blog) | 영어 | 누구나 블로그 글을 씀. 한국 PS 고수도 많음. 광고로 보이면 비추천(downvote)이 쌓이므로 "22개 알고리즘을 NS 차트로 그려 봄"처럼 그림을 앞세움 |
+| [Codeforces 블로그](https://codeforces.com/recent-actions) | 영어 | 누구나 블로그 글을 씀. 한국 PS 고수도 많음. 광고로 보이면 비추천(downvote)이 쌓이므로 "22개 알고리즘을 NS 차트로 그려 봄"처럼 그림을 앞세움. `codeforces.com/blog`는 이제 404이고, 글은 `/blog/entry/<번호>`, 새 글 목록은 첫 화면과 [Recent actions](https://codeforces.com/recent-actions)에 보임(2026-12-06 확인). 도구를 알리는 짧은 글도 좋은 반응을 받음: [Algillion 소개](https://codeforces.com/blog/entry/158900) +154 · 댓글 30(2026-12-06) |
 | [PS 마이너 갤러리](https://gall.dcinside.com/mgallery/board/lists/?id=ps) | 한국어 | 익명이라 반응이 거침. 그림 몇 장을 보여 주고 의견을 묻는 글로 |
 | Reddit r/algorithms · r/coolgithubprojects · r/compsci · r/leetcode · r/competitiveprogramming | 영어 | 앞의 셋은 순서를 정함, r/computerscience는 뺌 → [[#3. Reddit (r/algorithms · r/coolgithubprojects · r/compsci)]] |
 | velog · 블로그 "NS 차트로 보는 KMP" 같은 글 | 한국어 | 검색으로 찾아오게 → [[#방향]] |
