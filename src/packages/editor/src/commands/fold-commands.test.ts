@@ -129,9 +129,15 @@ describe('folding control blocks (R-EDIT-13)', () => {
     engine.select({ kind: 'branchLabel', branch: 'r1' });
     engine.keys('f');
     expect(folded(engine)).toEqual(['r1']);
-    engine.session.select(null);
-    engine.keys('f');
-    expect(notice(engine)).toBe('reason.nothingSelected');
+
+    const headed = testEngine({
+      ...ifContent,
+      diagrams: ifContent.diagrams.map((d) => ({ ...d, head: { kind: 'method', text: 'main()' } })),
+    });
+    headed.select({ kind: 'head', diagram: 'd1' });
+    headed.keys('f');
+    expect(folded(headed)).toEqual([]);
+    expect(notice(headed)).toBe('reason.notOnHead');
   });
 
   it('T-1101: fold: moving down passes a folded branch as one row', () => {

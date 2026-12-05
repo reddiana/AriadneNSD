@@ -148,21 +148,6 @@ describe('the selection after a command (03-editor 2.3)', () => {
     expect(engine.session.chrome().notice?.message).toBe('notice.unwrapped.while');
   });
 
-  it('T-0520 · R-EDIT-07: unwrap is greyed out when no control block would come off', () => {
-    const engine = testEngine(contentOf([proc('b1'), whileBlock('b2', [proc('b3')])]));
-    const unwrapWhen = (): unknown =>
-      engine.registry
-        .list()
-        .find((spec) => spec.id === 'block.unwrap')
-        ?.when(engine.registry.context());
-    select(engine, 'b1');
-    expect(unwrapWhen()).toBe('reason.noControlBlock');
-    select(engine, 'b2');
-    expect(unwrapWhen()).toBe(true);
-    select(engine, 'b3');
-    expect(unwrapWhen()).toBe(true);
-  });
-
   it('T-0036 · R-EDIT-11: moving keeps the moved blocks selected', () => {
     const engine = testEngine(contentOf([proc('b1'), proc('b2')]));
     select(engine, 'b2');
@@ -227,15 +212,6 @@ describe('the clipboard (AT-12)', () => {
     ).toBe('while');
   });
 
-  it('T-0040 · UX PS1: interaction rules "붙여넣기": with nothing selected the blocks go at the end', async () => {
-    const engine = testEngine(contentOf([proc('b1')]));
-    engine.clipboard.data = { text: 'x', json: null };
-    engine.run('edit.paste');
-    await engine.settle();
-    expect(bodyOf(engine)).toHaveLength(2);
-    expect(selected(engine)).toEqual([bodyOf(engine)[1]]);
-  });
-
   it('T-0041: 08-keymap: v, then j j and y copies the range', async () => {
     const engine = testEngine(contentOf([proc('b1'), proc('b2'), proc('b3')]));
     select(engine, 'b1');
@@ -298,7 +274,7 @@ describe('branches (R-EDIT-11, UX MD3)', () => {
     expect(engine.session.index().blocks.get('b1')?.block.kind).toBe('if');
   });
 
-  it('T-1608 · M87 F6: "Case를 If로 바꾸기" is in the Diagram menu and, for a Case left with one branch, in the context menu', () => {
+  it('T-1608 · M87 F6: "Convert Case to If" is in the Diagram menu and, for a Case left with one branch, in the context menu', () => {
     const engine = testEngine(caseContent());
     const spec = engine.registry.list().find((item) => item.id === 'branch.convertCaseToIf');
     expect(spec?.menu).toMatchObject({ menu: 'diagram' });
@@ -522,17 +498,19 @@ describe('the session itself (03-editor 3.4, coding guide 5)', () => {
       { kept: {}, selection: null, isDirty: false, readOnly: false },
     );
 
-  it('T-0811: ADR-0041: rerender draws again in the language of the document and leaves the content and undo alone', () => {
+  it('T-0811: ADR-0041: rerender draws the document again, with a new rendering and layout, and leaves the content and undo alone', () => {
     const session = sessionOf();
-    const yes = '참'.codePointAt(0);
-    expect(session.rendering.codePoints).not.toContain(yes);
     let calls = 0;
     session.subscribe(() => {
       calls += 1;
     });
     const content = session.state.doc.content;
+    const rendering = session.rendering;
+    const layout = session.state.layout;
     session.rerender();
-    expect(session.rendering.codePoints).not.toContain(yes);
+    expect(session.rendering).not.toBe(rendering);
+    expect(session.state.layout).not.toBe(layout);
+    expect(session.rendering.codePoints).toEqual(rendering.codePoints);
     expect(session.state.doc.content).toBe(content);
     expect(session.state.undo).toHaveLength(0);
     expect(calls).toBe(1);

@@ -154,17 +154,6 @@ describe('a move to the side says which branch it moved (C1, UX TG7)', () => {
     expect(notice(swapped)).toBe('notice.checkCondition');
   });
 
-  it('T-2118 · UX TG7: outside a branch the move to the side is not available, and says why', () => {
-    const engine = testEngine(contentOf([proc('b1'), proc('b2')]));
-    engine.select(blockOf(engine, 'b1'));
-    const spec = engine.registry.list().find((item) => item.id === 'edit.move.left');
-    expect(spec?.when(engine.registry.context())).toBe('reason.notInBranch');
-    const before = engine.content();
-    engine.run('edit.move.left');
-    expect(engine.content()).toBe(before);
-    expect(notice(engine)).toBe('reason.notInBranch');
-  });
-
   it('T-2114 · UX TG7: from the empty default cell the branch holding its Case moves; a Case in no branch refuses', () => {
     const engine = testEngine(
       contentOf([

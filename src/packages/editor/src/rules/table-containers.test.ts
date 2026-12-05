@@ -322,15 +322,8 @@ async function invisible(): Promise<void> {
   const closed = bandless();
   await perform(closed, select.block('f1'), 'view.fold.toggle');
   expect(closed.session.state.doc.view.folded).toContain(id('F'));
-}
-
-/** T4's second half: folding there says which region it applied to. */
-async function foldingSaysWhere(): Promise<void> {
-  const engine = bandless();
-  await perform(engine, select.block('f1'), 'view.fold.toggle');
-  expect(engine.session.chrome().notice?.message).toMatchObject({
-    params: { name: 'region' },
-  });
+  // And it says which region it folded.
+  expect(closed.session.chrome().notice?.message).toMatchObject({ params: { name: 'region' } });
 }
 
 const ruleRows: ReadonlyArray<CellCase> = [
@@ -385,6 +378,4 @@ describe('the rules T1 ~ T4', () => {
     expect(cellOf(rules, c.row, c.column), 'the cell in the document').toBe(c.doc);
     await c.check?.();
   });
-
-  it('T-1720: folding a region that is not drawn says which region it folded', foldingSaysWhere);
 });
