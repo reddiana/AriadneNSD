@@ -119,6 +119,18 @@ kbd { background: var(--panel); border: 1px solid var(--line); border-bottom-wid
   </section>
 
   <section>
+    <span class="part">Q1-가 · 1번일 때</span>
+    <h2>Q1-가. 머리 띠와 왼쪽 띠 사이에 선을 긋나</h2>
+    <p class="q">메인테이너의 물음(2026-12-05): "try 띠와 왼쪽 세로띠 사이에 선이 있나요? 이어져 있나요?" <b>위 1번 그림에는 선이 있습니다</b>(띠마다 따로 그린 상자라서). 우리 While은 머리 띠와 왼쪽 띠가 선 없이 ㄱ자 한 덩이입니다. 그림은 1번 그대로이고 선만 다릅니다.</p>
+    <div class="strip" id="j"></div>
+    <ul class="q" style="margin:0;padding-left:1.2em;font-size:13.5px">
+      <li><b>가 · 띠마다 선:</b> 위 1번 그림 그대로. 띠가 가로 막대로 또렷하지만, 왼쪽 띠가 토막 나 While과 말투가 다릅니다.</li>
+      <li><b>나 · 구역마다 ㄱ자 (★ Claude의 추천):</b> try · catch · finally가 저마다 While의 머리처럼 ㄱ자 한 덩이이고, 구역과 구역 사이에만 전폭 선이 있습니다. While과 같은 말투이면서 세 구역이 나뉘어 보입니다.</li>
+      <li><b>다 · 왼쪽 띠 하나:</b> 왼쪽 띠가 위에서 아래까지 끊기지 않고, catch · finally 띠는 본문의 아랫선만으로 나뉩니다. 가장 조용하지만 catch · finally가 본문 블록처럼 읽힐 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section>
     <span class="part">Q2</span>
     <h2>Q2. catch는 하나인가, 여럿인가</h2>
     <div class="cards">
@@ -261,6 +273,24 @@ document.getElementById('s1').innerHTML = fig(bands(full, { head: true, after: '
   s += proc(0, y, WW, 'return sum'); y += ROW;
   document.getElementById('s3').innerHTML = fig(svg(WW, y, s), '<span class="bad">나란히 도는 것처럼 보임</span>', 3);
 })();
+// Q1-가: 이음
+function joined(sections, mode) {
+  let y = 0, s = '';
+  let h = 0; for (const [, , body] of sections) h += ROW * (1 + body.length);
+  s += rect(0, 0, W, h, C.tr);
+  sections.forEach(([k, rest, body], i) => {
+    if (mode === 'a') s += rect(0, y, W, ROW, C.tr);
+    else if (mode === 'b' && i > 0) s += '<line x1="0.5" y1="' + (y + .5) + '" x2="' + (W + .5) + '" y2="' + (y + .5) + '" stroke="' + C.line + '"/>';
+    s += kw(8, y + 20, k, rest); y += ROW;
+    for (const b of body) { s += proc(STRIP, y, W - STRIP, b); y += ROW; }
+  });
+  return svg(W, h, s);
+}
+const J = [['try', '', T], ['catch', 'e', CT], ['finally', '', F]];
+document.getElementById('j').innerHTML =
+  fig(joined(J, 'a'), '가 · 띠마다 선 (위 1번 그림)') +
+  fig(joined(J, 'b'), '<b>나 · 구역마다 ㄱ자</b> ★') +
+  fig(joined(J, 'c'), '다 · 왼쪽 띠 하나');
 // Q2
 document.getElementById('c1').innerHTML = fig(bands([['try', '', ['n ← parse(s)']], ['catch', 'e', ['n ← 0']]]), 'catch 하나', 1);
 document.getElementById('c2').innerHTML = fig(bands([['try', '', ['n ← parse(s)']], ['catch', 'IOException e', ['print(e)']], ['catch', 'NumberFormatException e', ['n ← 0']], ['finally', '', ['close(f)']]]), 'catch 둘 + finally', 2);
