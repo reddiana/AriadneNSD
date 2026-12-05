@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { checkInvariants } from '../model/invariants';
-import { blockDescriptors, childSeqs } from '../model/block-kinds';
+import { blockDescriptors, childSeqs, groupOfKind } from '../model/block-kinds';
 import { addFinally, deleteBranch, insertBranch } from './branch';
 import { editText } from './edit-text';
 import { insertBlock } from './insert';
@@ -39,13 +39,16 @@ const labels = (content: Parameters<typeof blockOf>[0]): ReadonlyArray<string> =
 describe('Try block commands', () => {
   it('T-2750 · R-BLK-16: the descriptor says branching, no text, catches may change, finally may be removed', () => {
     const row = blockDescriptors.try;
-    expect(row.group).toBe('branching');
+    expect(groupOfKind('try')).toBe('branching');
+    expect(row.hasBody).toBe(true);
     expect(row.text).toBeNull();
     expect(row.branches).toEqual({
+      arrangement: 'stack',
       hasLabels: true,
+      canLabelBeEmpty: true,
       isFixed: false,
       minimum: 1,
-      hasDefault: true,
+      last: { isDeletable: true },
     });
   });
 

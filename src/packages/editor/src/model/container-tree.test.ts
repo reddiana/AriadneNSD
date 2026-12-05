@@ -48,10 +48,12 @@ const viewed = (view: Partial<Doc['view']>): Doc => {
   return { ...doc, view: { ...doc.view, ...view } };
 };
 
-const outline = (node: ContainerNode): unknown =>
-  node.items.length === 0
+const outline = (node: ContainerNode): unknown => {
+  const children = [...node.items, ...node.branches];
+  return children.length === 0
     ? `${node.kind} ${node.id}`
-    : { [`${node.kind} ${node.id}`]: node.items.map(outline) };
+    : { [`${node.kind} ${node.id}`]: children.map(outline) };
+};
 
 describe('container tree (ADR-0054)', () => {
   it('T-1903 · ADR-0054: every container is a node holding its blocks and fold regions, and an opened call block holds its Method read only', () => {

@@ -258,7 +258,7 @@ const rows: Readonly<Record<string, Row>> = {
       refusedWith(
         engineOn(blockOf.case),
         onLabel('r2'),
-        'reason.defaultLabelFixed',
+        'reason.defaultLabelFixed.case',
         'default 분기의 라벨은 바꿀 수 없습니다.',
       ),
     ),

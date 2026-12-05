@@ -13,6 +13,7 @@ import {
   childSeqs,
   createBlock,
   emptySeq,
+  groupOfKind,
   hasText,
   isBranching,
   newBlockKinds,
@@ -48,7 +49,7 @@ describe('every kind of the table of block kinds', () => {
     expect(block.kind).toBe(kind);
     expect(checkInvariants(doc.content)).toEqual([]);
     // The group says whether it holds blocks, and the text role whether it has a text.
-    expect(childSeqs(block).length > 0).toBe(blockDescriptors[kind].group !== 'leaf');
+    expect(childSeqs(block).length > 0).toBe(groupOfKind(kind) !== 'leaf');
     expect('text' in block).toBe(blockDescriptors[kind].text !== null);
     // Asked to change nothing, it stays the very same block.
     expect(withChildSeqs(block, (child) => ({ seq: child.seq }))).toBe(block);
@@ -144,9 +145,7 @@ describe('every kind of the table of block kinds', () => {
   );
 
   it('T-2313 · QA-12: changing one branch with withChildSeqs keeps unchanged sibling branches shared', () => {
-    const branchingKinds = newBlockKinds.filter(
-      (kind) => blockDescriptors[kind].group === 'branching',
-    );
+    const branchingKinds = newBlockKinds.filter((kind) => groupOfKind(kind) === 'branching');
     for (const kind of branchingKinds) {
       const { doc, block } = docWith(kind);
       const ids = createIdGenerator(doc.content);
