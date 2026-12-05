@@ -195,6 +195,7 @@ LLM에게 주는 안내서와, AI가 준 결과를 붙여넣는 길.
 | M45 | 서브셋 글꼴의 형식 | (2026-11-01, 결정함: 2 WOFF(Claude의 추천) → [[0039-woff-subset-font\|ADR-0039]]) | https://claude.ai/artifact/F5tWhj2q6X6uSGGjrAezRE | `diary/assets/2026-11-01-subset-font-format-study.html` |
 | M58 | 실행 중의 모습, C&C 뷰 (2026-11-17, 결정함: CV1 1번(구성 요소 앞 새 장), CV2 1번(그림 둘), CV3 draw.io의 편집할 수 있는 SVG, 배치 B(웹 셸이 아래) → [[01-architecture#3. 실행 중의 모습]]) | 아키텍처 정의서(A-Cert) 5.3.1을 본받은 웹 앱의 Component & Connector View 초안: 한눈에 · 자세히 그림, 범례, 컴포넌트 · 커넥터(C-01 ~ C-26) 카탈로그, 스레드, 품질 속성과의 대응. CV1 문서의 자리, CV2 그림의 장 수, CV3 그리는 도구 | https://claude.ai/artifact/SdY22rP1VtVofLojccBd87 | `diary/assets/2026-11-17-cc-view-study.html` |
 | M77 | 리팩토링 범위 (2026-11-27) | 큰 파일 다섯을 나눌 곳 R1 웹 셸 · R2 편집 명령 · R3 세션 · R4 캔버스 · R5 create-editor, 물음 Q1 범위 · Q2 때 · Q3 공통 후보의 자리 · Q4 AT-05 함께. 정함(2026-11-27): Q1 ② 다섯 모두(처음 ①에서 바꿈), Q2 ① Obsidian 베타 전(앞당겨 바로 시작), Q3 ① 웹 안에서 파일만, Q4 ① R4 뒤 바뀐 블록만 DOM 반영 | https://claude.ai/artifact/SzSbNuXyzC1xd9zib347Xf | `diary/assets/2026-11-27-refactoring-scope-study.html` |
+| M108 | Structorizer `.nsd` 가져오기 · 내보내기 (2026-12-05, 답을 기다림: Q1 ~ Q5) | 교수가 과제를 `.nsd`로 나눠 준다는 사용자 사례로 [[01-requirements#^r-exp\|R-EXP-05]]를 다시 봄: 블록 대응표(잃는 것), Q1 우선순위(1번 `P1`로 올림, 추천), Q2 저장(1번 새 문서로 가져오고 `.nsd`는 내보내기로, 추천 · 2번 `.nsd`가 원래 파일), Q3 이름 칸(1번 셋 모두 Method 헤더, 추천 · 2번 program은 헤더 없음), Q4 Try(1번 표지 블록으로 폄, 추천 · 2번 try 본문만 · 3번 열지 않음), Q5 다이어그램 여럿(1번 지금 다이어그램 하나, 추천 · 2번 zip) | https://claude.ai/artifact/2DB6iVF6axGFSnyBdauafM | `diary/assets/2026-12-05-nsd-import-export-study.html` |
 
 ## 기술 스파이크
 
