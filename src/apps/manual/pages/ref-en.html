@@ -26,23 +26,29 @@
   <p>
     Write anything in a block: code or plain sentences. The condition of an If, a Case or a loop
     goes in its condition cell (at the top; at the bottom for a Do-While). Text does not wrap by
-    itself; break long lines with
-    <kbd>Shift</kbd>+<kbd>Enter</kbd>. The <code>∅</code> in an empty cell means "nothing here". A
-    Parallel block may have text in its top band (or none); an Endless Loop has no text.
+    itself; break long lines with <kbd>Shift</kbd>+<kbd>Enter</kbd>. The <code>∅</code> in an empty
+    cell means "nothing here". An Endless Loop has no text.
   </p>
   <div class="pair">
     <figure>
-      <img src="img/en/ref-blocks.png" alt="Process, If, Case, While and Do-While blocks" />
-      <figcaption>From the top: Process · If · Case · While · Do-While</figcaption>
+      <img src="img/en/ref-if.png" alt="If n mod 2 = 0, print even, else odd" />
+      <figcaption>If: even or odd</figcaption>
     </figure>
     <figure>
-      <img
-        src="img/en/ref-blocks-more.png"
-        alt="An Endless Loop holding an If with an Exit, and a Parallel block below"
-      />
-      <figcaption>
-        An Exit in an If inside an Endless Loop, then a Parallel block of two branches
-      </figcaption>
+      <img src="img/en/ref-case.png" alt="score / 10 is 10, 9: A; 8: B; anything else: F" />
+      <figcaption>Case: a grade from a score</figcaption>
+    </figure>
+    <figure>
+      <img src="img/en/ref-while.png" alt="While n is above 0, print n and count down" />
+      <figcaption>While: count down from 10</figcaption>
+    </figure>
+    <figure>
+      <img src="img/en/ref-dowhile.png" alt="Ask again until a number from 1 to 100 comes" />
+      <figcaption>Do-While: ask until the number is from 1 to 100</figcaption>
+    </figure>
+    <figure>
+      <img src="img/en/ref-loop-exit.png" alt="Read and run commands; break at quit" />
+      <figcaption>Endless Loop and Exit: run commands until "quit"</figcaption>
     </figure>
   </div>
   <div class="tbl">
@@ -94,17 +100,17 @@
         <td><kbd>x</kbd> (insert only)</td>
       </tr>
       <tr>
-        <td>Parallel</td>
-        <td>
-          Its branches run at the same time, and all of them end before the next block. Branches
-          have no labels; there are two or more
-        </td>
-        <td><kbd>t</kbd></td>
-      </tr>
-      <tr>
         <td>Call</td>
         <td>Calls a Method of the same document</td>
         <td><kbd>c</kbd></td>
+      </tr>
+      <tr>
+        <td>Parallel (rarely used)</td>
+        <td>
+          Its branches run at the same time, and all of them end before the next block. Branches
+          have no labels; there are two or more. Its top band may hold text (or none)
+        </td>
+        <td><kbd>t</kbd></td>
       </tr>
     </table>
   </div>
@@ -308,21 +314,38 @@
   <h2>Wrapping, unwrapping, inserting branches</h2>
   <p>
     Wrapping puts the selected blocks in a new control block (an If's true branch, a Case's first
-    branch). Unwrapping removes the shell and keeps what is inside. Insert and delete a Case's
-    branches like blocks, with its label selected. The default branch always comes rightmost. A
-    Parallel block's branches take the same keys with the branch selected, and never drop below two.
-    Wrapping in a Parallel block puts the selection in its first branch. Dragging a block onto the
-    left or right edge of a branch label makes a new branch on that side and puts the block in it.
+    branch). Unwrapping removes the shell and keeps what is inside.
   </p>
   <div class="pair">
     <figure>
-      <img src="img/en/ref-branch-label.png" alt="The Case's branch label 1 selected" />
-      <figcaption>With the Case's label <code>1</code> selected</figcaption>
+      <img src="img/en/ref-wrap-before.png" alt="y ← 100 / x and print(y) selected" />
+      <figcaption>With the lower two blocks selected</figcaption>
+    </figure>
+    <span class="to" aria-hidden="true">⇄</span>
+    <figure>
+      <img src="img/en/ref-wrap-after.png" alt="The two blocks in the true branch of If x ≠ 0" />
+      <figcaption>
+        <kbd>s</kbd> <kbd>i</kbd> wraps them in an If, with <code>x ≠ 0</code> typed. Unwrapping
+        (<kbd>ds</kbd>) goes back
+      </figcaption>
+    </figure>
+  </div>
+  <p>
+    Insert and delete a Case's branches like blocks, with its label selected. The default branch
+    always comes rightmost. Dragging a block onto the left or right edge of a branch label makes a
+    new branch on that side and puts the block in it.
+  </p>
+  <div class="pair">
+    <figure>
+      <img src="img/en/ref-branch-label.png" alt="The Case label 8 selected" />
+      <figcaption>With the grade Case's label <code>8</code> selected</figcaption>
     </figure>
     <span class="to" aria-hidden="true">→</span>
     <figure>
-      <img src="img/en/ref-branch-added.png" alt="A new branch 3 right of 1" />
-      <figcaption><kbd>o</kbd> inserts a branch to its right, labelled <code>3</code></figcaption>
+      <img src="img/en/ref-branch-added.png" alt="A new branch 7 right of 8" />
+      <figcaption>
+        <kbd>o</kbd> inserts a branch to its right, labelled <code>7</code>. The new branch is empty
+      </figcaption>
     </figure>
   </div>
   <div class="tbl">
@@ -363,8 +386,12 @@
     </table>
   </div>
   <p class="tip">
-    Inserting a branch at an If's label asks whether to turn it into a Case. Swapping an If's true
-    and false branches keeps the condition, so the meaning changes: fix the condition.
+    Inserting a branch at an If's label turns the If into a Case (one undo turns it back). Swapping
+    an If's true and false branches keeps the condition, so the meaning changes: fix the condition.
+  </p>
+  <p class="tip">
+    A Parallel block's branches take the same keys, with the branch selected, and never drop below
+    two. Wrapping in a Parallel block puts the selection in its first branch.
   </p>
 </section>
 
