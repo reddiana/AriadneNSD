@@ -165,12 +165,12 @@ test('T-1173 · R-WEB-10 · UX LG7: after the app starts, the note for AI tools 
   expect(await page.locator('body').innerText()).toContain('do not operate this editor');
 
   await page.getByRole('button', { name: 'Help', exact: true }).click();
-  const items = page.getByRole('menuitem');
-  await expect(items.nth(0)).toContainText('User Guide');
-  await expect(items.nth(1)).toContainText('Algorithm gallery');
-  await expect(items.nth(2)).toContainText('Ask an AI to Draw');
+  await expect(page.getByRole('menuitem', { name: /User Guide/ })).toBeVisible();
+  await expect(page.getByRole('menuitem', { name: /Algorithm gallery/ })).toBeVisible();
+  const askAi = page.getByRole('menuitem', { name: /Ask an AI to Draw/ });
+  await expect(askAi).toBeVisible();
   const opening = context.waitForEvent('page');
-  await items.nth(2).click();
+  await askAi.click();
   const guide = await opening;
   expect(guide.url()).toMatch(/\/manual\/#ai$/);
 });

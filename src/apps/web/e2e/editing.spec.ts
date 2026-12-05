@@ -190,7 +190,7 @@ test('T-1456 · R-EDIT-27 · UX CB16: Inline Method and Delete from the context 
   await expect(drawnText(page, 'work')).not.toHaveCount(0);
 });
 
-test('T-2875 · R-BLK-16: a y inserts a Try and selects the empty block of its try body; Enter on the Try opens its first catch label; "finally 더하기" from the palette; the saved file holds both', async ({
+test('T-2875 · R-BLK-16: a y inserts a Try and selects the empty block of its try body; Enter on the Try opens its first catch label; "Add finally" from the palette; the saved file holds both', async ({
   page,
 }) => {
   await useFakeFiles(page);
