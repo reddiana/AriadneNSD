@@ -1,7 +1,16 @@
 import type { Block, Content, Doc, Id } from '@ariadne-nsd/core';
 import { describe, expect, it } from 'vitest';
 
-import { docOf, proc, whileBlock } from '../engine-test-support';
+import {
+  arm,
+  branch,
+  contentOf,
+  docOf,
+  ifBlock,
+  proc,
+  seq,
+  whileBlock,
+} from '../engine-test-support';
 import { containerTreeOf, ownerOf, regionsOn, shownParent } from './container-tree';
 import type { ContainerNode } from './container-tree';
 
@@ -79,5 +88,40 @@ describe('container tree (ADR-0054)', () => {
     expect(tree.nodes.get('f2')).toMatchObject({ isShown: true, isFolded: true });
     const folded = tree.nodes.get('f2');
     expect(folded === undefined ? null : shownParent(folded)?.id).toBe('b1');
+  });
+
+  it('T-2893 · ADR-0060: a block node holds its own body in items and its branches in branches', () => {
+    const tree = containerTreeOf(
+      docOf(
+        contentOf([
+          {
+            id: 't1',
+            kind: 'try',
+            body: seq([proc('t2'), proc('t3')]),
+            catches: [arm('c1', 'e', [proc('t4')])],
+            finally: branch('f1', [proc('t5')]),
+          },
+          ifBlock('i1', branch('y1', [proc('i2')]), branch('n1', [proc('i3')])),
+          whileBlock('w1', [proc('w2'), proc('w3')]),
+        ]),
+      ),
+    );
+    const tryNode = tree.nodes.get('t1');
+    expect(tryNode?.items.map((node) => node.id)).toEqual(['t2', 't3']);
+    expect(tryNode?.branches.map((node) => node.id)).toEqual(['c1', 'f1']);
+
+    const ifNode = tree.nodes.get('i1');
+    expect(ifNode?.items).toEqual([]);
+    expect(ifNode?.branches).toHaveLength(2);
+    expect(ifNode?.branches.map((node) => node.id)).toEqual(['y1', 'n1']);
+
+    const whileNode = tree.nodes.get('w1');
+    expect(whileNode?.items.map((node) => node.id)).toEqual(['w2', 'w3']);
+    expect(whileNode?.branches).toEqual([]);
+
+    for (const branchNode of [...(tryNode?.branches ?? []), ...(ifNode?.branches ?? [])]) {
+      expect(branchNode.kind).toBe('branch');
+      expect(branchNode.branches).toEqual([]);
+    }
   });
 });
