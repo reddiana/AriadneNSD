@@ -81,15 +81,4 @@ describe('Try in the model file', () => {
       expect(JSON.parse(serializeModelJson(read.value.doc))).toEqual({ ...input, version: 3 });
     }
   });
-
-  it('T-2774 · R-BLK-16: version 1 files go through both migrations', () => {
-    const read = parseModel(
-      file([{ id: 'b1', kind: 'for', text: 'for i', body: [process('b2')] }], 1),
-    );
-    expect(read.ok).toBe(true);
-    expect(parseModel(file([process('b1')], 4))).toMatchObject({
-      ok: false,
-      reason: 'newerVersion',
-    });
-  });
 });

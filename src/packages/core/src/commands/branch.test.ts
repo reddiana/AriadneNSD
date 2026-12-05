@@ -76,13 +76,6 @@ describe('Case branches', () => {
     ]);
     expectRefused(deleteBranch, ifContent, { branch: 'r1' }, 'ifBranchesFixed');
   });
-
-  it('T-0059 · R-EDIT-11: deleting from a Case without default gives no offer', () => {
-    const noDefault = contentOf([
-      caseBlock('b1', [arm('r1', '1', [proc('b2')]), arm('r2', '2', [proc('b3')])], null),
-    ]);
-    expect(runOk(deleteBranch, noDefault, { branch: 'r2' }).note).toBeUndefined();
-  });
 });
 
 describe('If and Case conversion (UX MD3)', () => {

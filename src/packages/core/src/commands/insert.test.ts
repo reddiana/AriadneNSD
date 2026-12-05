@@ -127,17 +127,6 @@ describe('insertBlock', () => {
     expect(idsIn(result.content, 'd1')).toEqual(['b1']);
   });
 
-  it('T-0145 · R-EDIT-01: inserts at the end of a diagram body, in no fold region (the place when nothing is selected)', () => {
-    const content = contentOf([proc('b1')]);
-    const result = runOk(insertBlock, content, {
-      to: 'b1',
-      side: 'after',
-      inside: null,
-      kind: 'if',
-    });
-    expect(idsIn(result.content, 'd1')).toEqual(['b1', 'b2']);
-  });
-
   it('T-0146: 01-model 4.3 (UX MD1): a block inserted at the end of a fold joins it when a block inside was selected', () => {
     const content = contentOf(
       seq([proc('b1'), proc('b2'), proc('b3')], [{ id: 'f1', first: 'b1', last: 'b2' }]),

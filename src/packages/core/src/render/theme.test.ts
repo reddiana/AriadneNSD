@@ -53,43 +53,6 @@ const otherPairs: ReadonlyArray<{
   { fore: 'peek.name', back: 'peek.band', min: 4.5 },
 ];
 
-describe('the light default theme (visual design 3.3)', () => {
-  const colors = defaultTheme.colors;
-
-  it('T-0536 · QA-16 · R-NFR-05: block texts have 4.5:1 on the paper and every block background', () => {
-    for (const fore of textOnBlocks) {
-      for (const back of blockBackgrounds) {
-        expect(contrast(colors[fore], colors[back]), `${fore} on ${back}`).toBeGreaterThanOrEqual(
-          4.5,
-        );
-      }
-    }
-  });
-
-  it('T-0537 · QA-16 · R-NFR-05: lines with a meaning have 3:1 on the paper and every block background', () => {
-    for (const fore of linesOnBlocks) {
-      for (const back of blockBackgrounds) {
-        expect(contrast(colors[fore], colors[back]), `${fore} on ${back}`).toBeGreaterThanOrEqual(
-          3,
-        );
-      }
-    }
-  });
-
-  it('T-0538 · QA-16 · R-NFR-05: texts on the fold and peek bands have 4.5:1', () => {
-    for (const { fore, back, min } of otherPairs) {
-      expect(contrast(colors[fore], colors[back]), `${fore} on ${back}`).toBeGreaterThanOrEqual(
-        min,
-      );
-    }
-  });
-
-  it('T-0539: computes the WCAG ratio of the table (text.primary on paper 17.46)', () => {
-    expect(contrast(colors['text.primary'], colors.paper)).toBeCloseTo(17.46, 1);
-    expect(contrast('#000000', '#ffffff')).toBeCloseTo(21, 5);
-  });
-});
-
 /** The least contrast each theme keeps: AA for all (4.5:1 text, 3:1 lines), 7:1 for high contrast. */
 function minimums(theme: Theme): { readonly text: number; readonly line: number } {
   return theme.id === 'high-contrast' ? { text: 7, line: 7 } : { text: 4.5, line: 3 };

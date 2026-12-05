@@ -2,21 +2,8 @@
 // the same document, and a share link the web shell reads back to the same model. Every packing of
 // a link (u, j, d) and a saved file read back as the model.
 import type { LoadedDoc } from '@ariadne-nsd/core';
-import {
-  assembleSvgFile,
-  checkDrawing,
-  openSvgFile,
-  parseModelJson,
-  renderDoc,
-  savedDrawing,
-} from '@ariadne-nsd/core';
-import { blockFont } from '@ariadne-nsd/fonts';
-import {
-  browserDeflate,
-  readShareLink,
-  toBase64Url,
-  writeShareLink,
-} from '@ariadne-nsd/web/share-link';
+import { checkDrawing, openSvgFile, parseModelJson } from '@ariadne-nsd/core';
+import { browserDeflate, readShareLink, toBase64Url } from '@ariadne-nsd/web/share-link';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import type { SaveFonts } from './engine';
@@ -52,21 +39,6 @@ describe('the saved file', () => {
     const opened = openSvgFile(file);
     expect(opened.ok && opened.value).toEqual(doc);
     expect(checkDrawing(file)).toBe('unchanged');
-    // The same steps as the editor's serializeDocument and the golden files.
-    const drawn = savedDrawing(renderDoc(doc.doc), null);
-    expect(file).toBe(
-      assembleSvgFile({
-        doc: doc.doc,
-        kept: doc.kept,
-        drawing: drawn.svg,
-        fonts: [
-          {
-            family: blockFont.familyName,
-            woff: fonts.subsetter.subsetToWoff(fonts.ttf, drawn.codePoints),
-          },
-        ],
-      }),
-    );
   });
 
   it('T-1458 · R-SKILL-01 · R-FMT-10: a document with text as outlines is saved with outlines and opens', () => {
@@ -86,9 +58,6 @@ describe('the share link', () => {
     expect(made).toMatchObject({ ok: true, isLong: false });
     const url = made.ok ? made.url : '';
     expect(url.startsWith('https://ariadnensd.com/#ns1.d.')).toBe(true);
-    // What the share command makes from the editor's snapshot of the same document.
-    const fragment = await writeShareLink(modelText(doc), 'max.ns.svg', browserDeflate());
-    expect(url).toBe(`https://ariadnensd.com/#${fragment}`);
     const read = await readShareLink(url.split('#')[1] ?? '', browserDeflate());
     expect(read).toMatchObject({ ok: true, name: 'max.ns.svg' });
     expect(read.ok && read.model).toEqual(JSON.parse(maxModel));

@@ -264,6 +264,7 @@ describe('commands, property-based', () => {
             kind,
             ids,
           });
+          expect(result.ok).toBe(true);
           if (result.ok && result.content !== content) {
             expect(checkInvariants(result.content)).toEqual([]);
             expect(result.touched.every((id) => Number(id.slice(1)) > 50)).toBe(true);

@@ -41,18 +41,12 @@ describe('screen language (R-NFR-04)', () => {
     expect(localeFromLanguageTag(undefined)).toBe('en');
   });
 
-  it('T-0319 · R-NFR-04: the preference wins over the browser language', () => {
-    expect(screenLocale('en', 'ko-KR')).toBe('en');
-    expect(screenLocale('ko', 'en-US')).toBe('ko');
-    expect(screenLocale(undefined, 'ko-KR')).toBe('ko');
-    expect(screenLocale('fr', 'en-US')).toBe('en');
-  });
-
   it('T-0806 · R-NFR-04: the chosen language wins; otherwise the browser language, otherwise English', () => {
     expect(screenLocale('en', 'ko-KR')).toBe('en');
     expect(screenLocale('ko', 'en-US')).toBe('ko');
     expect(screenLocale(undefined, 'ko-KR')).toBe('ko');
     expect(screenLocale('fr', 'fr-FR')).toBe('en');
+    expect(screenLocale('fr', 'en-US')).toBe('en');
     expect(screenLocale(undefined, undefined)).toBe('en');
     expect(isLocale('ko')).toBe(true);
     expect(isLocale('ko-KR')).toBe(false);

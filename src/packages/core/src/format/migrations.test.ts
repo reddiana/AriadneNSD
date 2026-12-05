@@ -72,11 +72,21 @@ describe('format migrations (ADR-0057)', () => {
     if (!result.ok) {
       return;
     }
-    const text = JSON.stringify(result.value.doc.content);
-    expect(text).not.toContain('"for"');
-    const kinds = [...text.matchAll(/"id":"(b\d+)","kind":"(\w+)"(?:,"text":"([^"]*)")?/g)].map(
-      (match) => `${match[1] ?? ''}:${match[2] ?? ''}:${match[3] ?? ''}`,
-    );
+    expect(JSON.stringify(result.value.doc.content)).not.toContain('"for"');
+    // Every block, wherever it sits in the parsed tree, as id:kind:text.
+    const kinds: string[] = [];
+    const walk = (node: unknown): void => {
+      if (Array.isArray(node)) {
+        node.forEach(walk);
+      } else if (typeof node === 'object' && node !== null) {
+        const { id, kind, text } = node as Record<string, unknown>;
+        if (typeof id === 'string' && /^b\d+$/.test(id) && typeof kind === 'string') {
+          kinds.push(`${id}:${kind}:${typeof text === 'string' ? text : ''}`);
+        }
+        Object.values(node).forEach(walk);
+      }
+    };
+    walk(result.value.doc.content);
     expect(kinds).toEqual(
       expect.arrayContaining([
         'b1:while:for i = 1 to n',

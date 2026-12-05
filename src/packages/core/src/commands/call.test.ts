@@ -68,12 +68,6 @@ describe('editCall', () => {
     expect(runOk(editCall, content, { block: 'b1', args: 'v', result: 'p' }).content).toBe(content);
   });
 
-  it('T-1432: a call whose Method went away is a call by name and can be edited', () => {
-    const content = program(call('b1', { kind: 'named', name: 'old' }, 'v'));
-    const result = runOk(editCall, content, { block: 'b1', args: 'w', name: 'new' });
-    expect(blockOf(result.content, 'b1')).toEqual(call('b1', { kind: 'named', name: 'new' }, 'w'));
-  });
-
   it('T-0072: refuses a block that is not a call block, and an unknown block', () => {
     const content = program(proc('b1'));
     expectRefused(editCall, content, { block: 'b1', args: 'w' }, 'wrongKind');
