@@ -93,7 +93,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 새 회의실 후보: 사용법 세 언어(`src/apps/manual/pages/ref-*.html`)에 "수업에서 쓰기" 꼭지(Referenz의 Claude-Skill 뒤, [[promotion#교사]]의 안 그대로)
 - [ ] 메인테이너: Edge(와 쓰는 다른 브라우저 · 폰)에서 `https://ariadnensd.com/?nocount`를 한 번 열기 → [[06-web#5.2 방문 수]]
 - [ ] 메인테이너: report@를 받는 Gmail에서 개인 Gmail로 자동 전달을 켜고 시험 메일 → Claude가 예약 작업(https://claude.ai/code/routines/trig_01J1zeLEEXPSFnWbga9aaxei)의 실행 기록 확인 → [[2026-11-22-04-gallery-spa-geeknews-mail]]
-- [ ] GeekNews 댓글 없음. Show HN은 뺌(HN은 AI가 쓰거나 다듬은 글 금지, 2026-12-05 → [[2026-12-05-15-show-hn]]). 영어권 다음은 Reddit(계정은 미리) → [[promotion]]
+- [ ] GeekNews 댓글 없음. Show HN은 뺌(HN은 AI가 쓰거나 다듬은 글 금지, 2026-12-05 → [[2026-12-05-15-show-hn]]). Reddit 홍보는 새 글 없이 NS 차트를 묻는 글에 댓글 넷(r/pythontips · r/csharp · r/javahelp · r/informatik)으로 멈춤(NS 차트 언급이 거의 없음). r/informatik 댓글은 .nsd 가져오기가 사이트에 오르기 전에 달려, 0.9.0이 오르면 열리는지 확인 → [[promotion#올린 기록]] · [[2026-12-06-02-reddit-promo]]
 - [ ] 메인테이너: 영어 페이스북 그룹 세 곳에 올린 글(2026-11-22, [[promotion#올린 기록]])의 승인 · 반응을 보고 더 올릴지 정함. 한국어 그룹 · 브랜드 페이지는 하지 않음(2026-12-02)
 - [ ] LinkedIn 글(https://www.linkedin.com/feed/update/urn:li:activity:7530170940547289088/, 2026-11-22 다시 올림)의 댓글: 지금은 메인테이너가 앱 알림으로 보고, 부탁하면 Claude가 Chrome으로 한 번 읽고 답글 초안. Gmail 알림 메일로 정기 확인할지는 미룸(어느 Gmail 계정을 연결할지 — ariadnensd · reddiana, 2026-11-22 메인테이너)
 - [ ] Anthropic Directory: 검증에서 "스크립트(`nsd.mjs`)는 Verified 조직만"으로 막힘 → 도메인 `ariadnensd.com` 증명(Cloudflare TXT, 지우지 않음), Verified 요청 CASE-44465F27(2026-11-27, Anthropic 사람이 검토). 답은 claude.ai/directory/manage/help의 Your cases에서(예약 작업 "Verified 답 확인"이 매일 09:00에 봄, 답이 오면 끔). 승인되면 제출 양식(저장소 폴더 `src/skills/ariadne-nsd/plugin`)을 다시 검증, 거절되면 스크립트 없는 판 · 우리 마켓플레이스만 가운데 고름 → [[2026-11-27-04-skill-directory]]
