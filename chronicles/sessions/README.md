@@ -173,3 +173,4 @@ updated: 2026-12-02
 - [[2026-12-05-14-control-room-orchestration|2026-12-05 상황실: 상황실은 오케스트레이션만 (마무리)]]
 - [[2026-12-05-15-show-hn|2026-12-05 회의실: Hacker News 홍보 (Show HN은 하지 않음)]]
 - [[2026-12-05-16-promotion-translation|2026-12-05 상황실: 홍보 초안에 한국어 번역]]
+- [[2026-12-05-17-nsd-import-export|2026-12-05 회의실: Structorizer .nsd 가져오기 · 내보내기와 Try 블록]]
