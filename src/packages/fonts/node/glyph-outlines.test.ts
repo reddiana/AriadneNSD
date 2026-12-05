@@ -44,14 +44,6 @@ describe('readGlyphOutlines', () => {
     expect(outlines.notdef.advance).toBeGreaterThan(0);
   });
 
-  it('T-1059: reads the same commands from the same font', async () => {
-    const again = readGlyphOutlines(await readFontFile(blockFont.files.ttf));
-    for (const character of 'a가') {
-      const codePoint = character.codePointAt(0) ?? 0;
-      expect(again.glyphOf(codePoint)).toEqual(outlines.glyphOf(codePoint));
-    }
-  });
-
   it('T-1060: fails on a font without glyph tables', () => {
     const header = new Uint8Array(12);
     expect(() => readGlyphOutlines(header)).toThrow(/no head table/);

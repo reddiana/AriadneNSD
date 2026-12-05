@@ -322,11 +322,14 @@ describe('dropping on an opened call block (interaction rules 7, M87 F3)', () =>
       width: box.width,
     });
     expect(drop({ x, y: box.y + box.height - betweenBand - 1 }, newProcess)).toBeNull();
+    let checked = 0;
     for (const y of [shown.y + 1, shown.y + shown.height / 2, shown.y + shown.height - 1]) {
       if (y <= box.y + box.height - betweenBand) {
         expect(drop({ x: shown.x + shown.width / 2, y }, newIf)).toBeNull();
+        checked += 1;
       }
     }
+    expect(checked).toBeGreaterThan(0);
   });
 
   it('T-1602: the dragged call block itself is not dropped on its own band or bottom', () => {

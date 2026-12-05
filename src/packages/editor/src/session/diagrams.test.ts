@@ -317,11 +317,14 @@ describe('extracting into a new Method (interaction rules "새 Method로 빼기�
     expect(notice(engine)).toEqual({ key: 'notice.extracted', params: { count: 2 } });
   });
 
-  it('T-0855 · R-EDIT-19 · UX XM1: the new Method goes after the Method it came from; from an Event, after the last Method', () => {
+  it('T-0855 · R-EDIT-19 · UX XM1: the new Method goes after the Method it came from, without asking for a name; from an Event, after the last Method', () => {
     const fromMethod = testEngine(program());
     select(fromMethod, 'c');
     fromMethod.keys('m');
     expect(order(fromMethod)).toEqual(['d1', 'd2', 'd5', 'd3', 'd4']);
+    // In a diagram with a header, m extracts without asking.
+    expect(fromMethod.picker()).toBeNull();
+    expect(idsOf(fromMethod, 'd5')).toEqual(['c']);
 
     const fromEvent = testEngine(program());
     select(fromEvent, 'a');
@@ -424,14 +427,6 @@ describe('extracting into a new Method (interaction rules "새 Method로 빼기�
     select(engine, 'e');
     engine.keys('e');
     expect(headText(engine, 'd4')).toBe('Event 1');
-  });
-
-  it('T-0861 · R-EDIT-19 · UX XM3: in a diagram with a header, m extracts without asking', () => {
-    const engine = testEngine(program());
-    select(engine, 'c');
-    engine.keys('m');
-    expect(engine.picker()).toBeNull();
-    expect(idsOf(engine, 'd5')).toEqual(['c']);
   });
 
   it('T-0862 · R-EDIT-19: on the empty default cell, m tells to select blocks', () => {

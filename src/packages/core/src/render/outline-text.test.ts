@@ -2,6 +2,7 @@
 import type { Glyph, GlyphOutlines } from '@ariadne-nsd/fonts';
 import { describe, expect, it } from 'vitest';
 
+import { measureLine } from '../text/measure-text';
 import { glyphPathData, placeGlyphs, syntheticBoldWidth } from './outline-text';
 import type { TextElement } from './outline-text';
 import type { Scene } from './scene';
@@ -95,17 +96,29 @@ describe('glyphPathData', () => {
 
   it('T-1049: covers the box the layout measured for the text', () => {
     const element = text({ runs: [{ text: 'abc', weight: 400 }] });
-    const numbers = glyphPathData(placeGlyphs(element, outlines) ?? [], String)
+    const placed = placeGlyphs(element, outlines) ?? [];
+    // The layout's own measurement, over an advance table that matches the test font (500 of 1000).
+    const measured = measureLine('abc', element.fontSize, {
+      unitsPerEm: outlines.unitsPerEm,
+      defaultAdvance: 500,
+      ranges: [],
+    });
+    const last = placed.at(-1);
+    // The advances end where the measured width ends.
+    expect(last === undefined ? NaN : last.x + last.glyph.advance * last.scale).toBe(
+      element.x + measured,
+    );
+    const numbers = glyphPathData(placed, String)
       .split(/[MLQZ ]/)
       .filter((part) => part !== '')
       .map(Number);
     const xs = numbers.filter((_, index) => index % 2 === 0);
     const ys = numbers.filter((_, index) => index % 2 === 1);
-    // Three advances of 5px from x = 10, no wider; the glyphs stand on the baseline.
-    expect(Math.min(...xs)).toBeGreaterThanOrEqual(10);
-    expect(Math.max(...xs)).toBeLessThanOrEqual(10 + 3 * 5);
-    expect(Math.max(...ys)).toBe(20);
-    expect(Math.min(...ys)).toBeGreaterThanOrEqual(20 - element.fontSize);
+    // The glyphs stay inside the measured width and stand on the baseline.
+    expect(Math.min(...xs)).toBeGreaterThanOrEqual(element.x);
+    expect(Math.max(...xs)).toBeLessThanOrEqual(element.x + measured);
+    expect(Math.max(...ys)).toBe(element.y);
+    expect(Math.min(...ys)).toBeGreaterThanOrEqual(element.y - element.fontSize);
   });
 });
 

@@ -113,7 +113,9 @@ test.describe('in-memory files (Chromium: File System Access)', () => {
     await onThisComputer(page);
     await expect(drawnText(page, 'read x')).toBeVisible();
     expect(await page.locator('.ans-document').innerHTML()).toBe(drawn);
+    const writes = await writeCount(page);
     await page.keyboard.press('Control+S');
+    await expect.poll(() => writeCount(page)).toBeGreaterThan(writes);
     await expect(statusBar(page)).not.toContainText('Could not');
     expect(await writtenText(page, 'Untitled.ns.svg')).toBe(first);
   });
@@ -352,7 +354,9 @@ test.describe('in-memory files (Chromium: File System Access)', () => {
     await command(other, 'file.open').click();
     await onThisComputer(other);
     await expect(other).toHaveTitle('copy.ns.svg – AriadneNSD');
+    const writes = await writeCount(other);
     await other.keyboard.press('Control+S');
+    await expect.poll(() => writeCount(other)).toBeGreaterThan(writes);
     await expect(other).toHaveTitle('copy.ns.svg – AriadneNSD');
     expect(await writtenText(other, 'copy.ns.svg')).toBe(first);
   });
@@ -581,7 +585,7 @@ test.describe('in-memory files (Chromium: File System Access)', () => {
     await menu.getByRole('menuitem', { name: /^Delete/ }).click();
     await expect(menu).toHaveCount(0);
     await expect(drawnText(page, 'a')).toHaveCount(0);
-    // From the keyboard: Shift+F10, j / k to move, Enter to run, Esc to close.
+    // From the keyboard: Shift+F10 opens it, Esc closes it.
     await page.keyboard.press('Shift+F10');
     await expect(menu).toBeVisible();
     await page.keyboard.press('Escape');
@@ -642,8 +646,40 @@ test.describe('downloads (Firefox and Safari: no File System Access)', () => {
 
   test('T-0024 · AT-13: after a reload the local backup is restored', async ({ page }) => {
     await processBlocks(page, 'not saved yet');
-    // The backup is written 0.5 s after the last edit.
-    await page.waitForTimeout(1000);
+    // The backup is written 0.5 s after the last edit: wait until it is in IndexedDB.
+    await expect
+      .poll(() =>
+        page.evaluate(async () => {
+          for (const info of await indexedDB.databases()) {
+            const db = await new Promise<IDBDatabase>((resolve, reject) => {
+              const request = indexedDB.open(info.name ?? '');
+              request.onsuccess = () => {
+                resolve(request.result);
+              };
+              request.onerror = () => {
+                reject(new Error('could not open the database'));
+              };
+            });
+            try {
+              for (const store of db.objectStoreNames) {
+                const rows = await new Promise<unknown>((resolve) => {
+                  const request = db.transaction(store).objectStore(store).getAll();
+                  request.onsuccess = () => {
+                    resolve(request.result);
+                  };
+                });
+                if (JSON.stringify(rows).includes('not saved yet')) {
+                  return true;
+                }
+              }
+            } finally {
+              db.close();
+            }
+          }
+          return false;
+        }),
+      )
+      .toBe(true);
     page.on('dialog', (dialog) => {
       void dialog.accept();
     });
@@ -665,7 +701,13 @@ test.describe('downloads (Firefox and Safari: no File System Access)', () => {
     await onThisComputer(page);
     await acceptDownloadName(page);
     await downloading;
-    await expect(statusBar(page)).toContainText('This browser cannot write to the original file');
+    const notice = 'This browser cannot write to the original file';
+    await expect(statusBar(page)).toContainText(notice);
+    // A second save downloads again (a key command clears the notice first) without the notice.
+    const again = page.waitForEvent('download');
+    await page.keyboard.press('Control+S');
+    await again;
+    await expect(statusBar(page)).not.toContainText(notice);
   });
 });
 

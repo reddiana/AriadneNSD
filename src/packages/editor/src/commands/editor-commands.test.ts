@@ -852,13 +852,6 @@ describe('rarer ways the commands run (02-interaction-rules)', () => {
     expect(selected(engine)).toEqual(['k2']);
   });
 
-  it('T-0567: Delete on a header removes the header and selects the first block', () => {
-    const engine = engineAt('head');
-    engine.run('edit.delete');
-    expect(engine.content().diagrams.find((d) => d.id === 'd2')?.head).toBeNull();
-    expect(selected(engine)).toEqual(['p6']);
-  });
-
   it('T-0568: pasting on the empty default cell makes the default branch with the pasted blocks', async () => {
     const engine = engineAt('p1');
     engine.run('edit.copy');

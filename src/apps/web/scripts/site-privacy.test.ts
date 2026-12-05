@@ -88,8 +88,9 @@ describe('what the privacy pages promise', () => {
       '../../../../site/patch-quartz.mjs',
     ]) {
       const text = read(file);
+      // Both signals are read and either one turns the beacon off (the flag's name differs per file).
       expect(text, file).toMatch(
-        /if \(navigator\.globalPrivacyControl === true \|\| navigator\.doNotTrack === '1'\) (cfOff|off) = true;/,
+        /navigator\.globalPrivacyControl\s*===\s*true\s*\|\|\s*navigator\.doNotTrack\s*===\s*['"]1['"]\s*\)\s*\w+\s*=\s*true/,
       );
     }
   });

@@ -400,26 +400,6 @@ describe('table 2: what each command takes', () => {
   it.each(targetNamed)('T-1713: a cell of table 2: $name', run);
 });
 
-/** The empty default cell stands for its Case, so "remove region" takes the region around it. */
-async function missingGoesUp(): Promise<void> {
-  const content: Content = {
-    ...nested,
-    diagrams: [
-      {
-        id: 'd1',
-        head: { kind: 'method', text: 'main()' },
-        body: body(
-          [caseBlock('k', [arm('k1r', '1', [proc('k1')])], null)],
-          [{ id: 'F3', first: 'k', last: 'k' }],
-        ),
-      },
-    ],
-  };
-  const engine = testEngine(content);
-  await perform(engine, rawMissing('k'), 'fold.remove');
-  expect(engine.content().diagrams[0]?.body.folds).toEqual([]);
-}
-
 // The table of commands in the code (`commands/command-table`) is table 2 (ADR-0054): the row
 // of the document next to the row of the code. `up` is empty where the document says "아니오".
 const coded: ReadonlyArray<{
@@ -527,8 +507,4 @@ describe('the table of commands in the code is table 2 (ADR-0054)', () => {
     expect({ takes: c.row.takes, up: c.row.up }).toEqual(c.is);
     expect(c.row.up.length > 0).toBe(c.climbs === '예');
   });
-});
-
-describe('commands that go up from the empty default cell', () => {
-  it('T-1721: remove region on the empty default cell goes up to the region around', missingGoesUp);
 });

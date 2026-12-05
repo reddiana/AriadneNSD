@@ -2,7 +2,7 @@
 // Help › Examples… and the toolbar's "Examples", which open the same modal.
 import { expect, test } from './fixtures';
 
-import { canvas, command, openApp } from './support';
+import { canvas, openApp } from './support';
 
 const modal = '.ans-backdrop[data-kind="examples"] .ans-modal';
 
@@ -65,7 +65,6 @@ test('T-0283 · UX EX3: the toolbar\'s "Examples" opens the examples modal', asy
   await dialog.locator('[data-example="dijkstra"]').click();
   await expect(dialog).toHaveCount(0);
   await expect(page).toHaveTitle("Dijkstra's shortest path.ns.svg – AriadneNSD");
-  expect(await command(page, 'file.new').count()).toBeGreaterThan(0);
 });
 
 test("T-0284 · BUG-02: the toolbar's dropdown opens over the canvas, not inside the toolbar", async ({

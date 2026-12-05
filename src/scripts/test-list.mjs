@@ -214,7 +214,7 @@ function testFiles(dir) {
 /** The first string argument of each call to one of `names` (multi-line calls included). */
 function titles(text, names) {
   const pattern = new RegExp(
-    String.raw`\b(?:${names})(?:\.each\([\s\S]*?\))?\(\s*(['"\`])((?:\\.|(?!\1)[^\\])*)\1`,
+    String.raw`\b(?:${names})(?:\.(?:skipIf|runIf)\([^()]*\))?(?:\.each\([\s\S]*?\))?\(\s*(['"\`])((?:\\.|(?!\1)[^\\])*)\1`,
     'g',
   );
   return [...text.matchAll(pattern)].map((match) => match[2].replace(/\\(['"`])/g, '$1'));
@@ -229,7 +229,7 @@ function titles(text, names) {
  */
 const testIdFile = join(src, 'scripts/test-ids.json');
 const ownId = /^(T-\d{4})(?: · |: )/;
-const testCall = String.raw`(\b(?:test|it|bench)(?:\.each\([\s\S]*?\))?\(\s*)(['"\`])((?:\\.|(?!\2)[^\\])*)\2`;
+const testCall = String.raw`(\b(?:test|it|bench)(?:\.(?:skipIf|runIf)\([^()]*\))?(?:\.each\([\s\S]*?\))?\(\s*)(['"\`])((?:\\.|(?!\2)[^\\])*)\2`;
 
 /** A test name split into its own id, the ids of what it checks and the rest. */
 function parseTest(name) {

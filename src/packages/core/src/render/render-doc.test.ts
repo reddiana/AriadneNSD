@@ -21,6 +21,12 @@ import {
   inLocale,
 } from './testing';
 
+// Local runs can skip the time-budget test with SKIP_TIMING=1 (CI leaves it unset, so it still runs).
+// This package has no node types, so the environment is read through globalThis.
+const skipTiming =
+  (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env
+    ?.SKIP_TIMING === '1';
+
 /** A standalone SVG for the golden files, so GitHub shows them as pictures (02-test-architecture 3). */
 function standalone(svg: RenderedSvg): string {
   return [
@@ -155,18 +161,21 @@ describe('render', () => {
     expect(formatNumber(-0.001)).toBe('0');
   });
 
-  it('T-0487 · QA-07: lays out and renders 500 blocks well inside the 100ms budget', () => {
-    const doc = largeDoc(500);
-    let best = Number.POSITIVE_INFINITY;
-    for (let run = 0; run < 5; run += 1) {
-      const start = performance.now();
-      renderDoc(doc);
-      best = Math.min(best, performance.now() - start);
-    }
-    // 02-layout 4 measured about 1ms in a browser; this leaves room for slow CI machines.
-    // Recording coverage slows the code down, so the time is checked by `pnpm test` only.
-    if (!inject('coverageRun')) expect(best).toBeLessThan(50);
-  });
+  it.skipIf(skipTiming)(
+    'T-0487 · QA-07: lays out and renders 500 blocks well inside the 100ms budget',
+    () => {
+      const doc = largeDoc(500);
+      let best = Number.POSITIVE_INFINITY;
+      for (let run = 0; run < 5; run += 1) {
+        const start = performance.now();
+        renderDoc(doc);
+        best = Math.min(best, performance.now() - start);
+      }
+      // 02-layout 4 measured about 1ms in a browser; this leaves room for slow CI machines.
+      // Recording coverage slows the code down, so the time is checked by `pnpm test` only.
+      if (!inject('coverageRun')) expect(best).toBeLessThan(50);
+    },
+  );
 });
 
 describe('render: headers (visual design principle 2)', () => {

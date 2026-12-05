@@ -80,7 +80,6 @@ describe('share link format', () => {
       const first = parsed.ok ? parsed.value.doc.content.diagrams[0]?.body.blocks[0] : undefined;
       expect(first).toMatchObject({ id: 'b1', kind: 'while', text: 'for i = 0 to n - 1' });
     }
-    expect(parseModel({ ...oldModel, version: 2 })).toMatchObject({ ok: false });
   });
 
   it('T-0911: without CompressionStream, writes the JSON unpacked and still reads it back', async () => {

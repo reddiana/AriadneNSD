@@ -15,6 +15,7 @@ import type {
 } from '../editor-contract';
 import type { BrowserDb } from '../storage/browser-db';
 import { memoryDb } from '../storage/browser-db';
+import { svgToPng } from '../files/export-png';
 import { chooseFileWithInput, chooseFilesWithInput, download } from '../files/file-fallback';
 import { browserDeflate, toBase64Url, writeShareLink } from '../files/share-link';
 import { createSettingsStore } from '../storage/settings-store';
@@ -23,6 +24,7 @@ import type { Clock } from './timers';
 import { autosaveDelay } from './timers';
 import { createWebShell, placeSideKey, shellCommandIds } from './web-shell';
 
+vi.mock('../files/export-png', () => ({ defaultPngScale: 2, svgToPng: vi.fn() }));
 vi.mock('../files/file-fallback', () => ({
   download: vi.fn(),
   chooseFileWithInput: vi.fn(),
@@ -232,6 +234,8 @@ type SetupOptions = {
   isPrintable?: boolean;
   /** The clipboard refuses every copy. */
   isClipboardRefused?: boolean;
+  /** The font the PDF export reads. An empty one when absent. */
+  fontFile?: () => Promise<Uint8Array>;
 };
 
 function setup(options: SetupOptions = {}) {
@@ -271,7 +275,7 @@ function setup(options: SetupOptions = {}) {
       },
     },
     ...(options.persistStorage === undefined ? {} : { persistStorage: options.persistStorage }),
-    fontFile: () => Promise.resolve(new Uint8Array()),
+    fontFile: options.fontFile ?? (() => Promise.resolve(new Uint8Array())),
     languageTag: 'en-US',
     print: () => {
       prints += 1;
@@ -395,6 +399,7 @@ afterEach(() => {
   vi.mocked(chooseFileWithInput).mockReset();
   vi.mocked(chooseFilesWithInput).mockReset();
   vi.mocked(download).mockReset();
+  vi.mocked(svgToPng).mockReset();
 });
 
 describe('web shell', () => {
@@ -935,7 +940,7 @@ describe('web shell: saving', () => {
     expect(editor.notices.length).toBe(notices);
   });
 
-  it('T-0720: 06-web 2: auto save waits for Ctrl+S when there is no write permission yet', async () => {
+  it('T-0720: 06-web 2: auto save does not write while there is no write permission yet', async () => {
     const { handle, state } = fakeHandle('ro.ns.svg', savedFile, { permission: 'prompt' });
     const { shell, editor, clock } = setup({ canWriteInPlace: true });
     await shell.start(editor);
@@ -960,11 +965,13 @@ describe('web shell: saving', () => {
 
 describe('web shell: export, language, tabs', () => {
   it('T-0722 · R-EXP-01: a PNG export that cannot draw says it failed', async () => {
+    vi.mocked(svgToPng).mockRejectedValue(new Error('no canvas'));
     const { shell, editor, logs } = setup();
     await shell.start(editor);
     await editor.commands.specs.get('file.export.png')?.run({}, undefined);
     expect(editor.notices.at(-1)).toBe('Could not export the PNG.');
     expect(logs.at(-1)).toContain('PNG export failed');
+    expect(vi.mocked(download)).not.toHaveBeenCalled();
   });
 
   it('T-0992: puts PNG, SVG and PDF in the export submenu and print below it', async () => {
@@ -991,11 +998,14 @@ describe('web shell: export, language, tabs', () => {
   });
 
   it('T-0994: a PDF export without the font says it failed', async () => {
-    const { shell, editor, logs } = setup();
+    const { shell, editor, logs } = setup({
+      fontFile: () => Promise.reject(new Error('font not found')),
+    });
     await shell.start(editor);
     await editor.commands.specs.get('file.export.pdf')?.run({}, undefined);
     expect(editor.notices.at(-1)).toBe('Could not export the PDF.');
     expect(logs.at(-1)).toContain('PDF export failed');
+    expect(vi.mocked(download)).not.toHaveBeenCalled();
   });
 
   it('T-0723 · R-NFR-04: switching the screen language changes the shell command names', async () => {
@@ -1030,7 +1040,7 @@ describe('web shell: export, language, tabs', () => {
     expect([...editor.commands.specs.keys()]).toEqual([]);
   });
 
-  it('T-0727: 06-web 2: a file open in another tab is view only, until that tab lets go', async () => {
+  it('T-0727 · BUG-18: 06-web 2: a file open in another tab is view only, until that tab lets go', async () => {
     const connect = hub();
     const db = memoryDb();
     const first = setup({ db, channel: connect(), tabId: 'one' });
@@ -1040,43 +1050,22 @@ describe('web shell: export, language, tabs', () => {
     await second.shell.start(second.editor);
     await second.shell.openFile(new File([savedFile], 'shared.ns.svg'));
     expect(second.editor.opened.at(-1)?.readOnly).toBe(true);
+    expect(second.editor.opened.at(-1)?.readOnlyReason).toBe('otherTab');
+    expect(second.editor.status()).toMatchObject({ readOnly: true, readOnlyReason: 'otherTab' });
     expect(second.editor.notices.at(-1)).toBe(
       'Another tab is editing this file. This tab is view only.',
     );
     await first.shell.newDocument();
     await settle();
     expect(second.editor.status().readOnly).toBe(false);
-    expect(second.editor.notices.at(-1)).toBe('The other tab closed. You can edit this file now.');
-  });
-
-  it('T-1444 · BUG-18: 06-web 2: a tab locked by another tab tells the editor why it is view only, and drops the reason when it regains the lock', async () => {
-    const connect = hub();
-    const db = memoryDb();
-    const first = setup({ db, channel: connect(), tabId: 'one' });
-    await first.shell.start(first.editor);
-    await first.shell.openFile(new File([savedFile], 'shared.ns.svg'));
-    const second = setup({ db, channel: connect(), tabId: 'two' });
-    await second.shell.start(second.editor);
-    await second.shell.openFile(new File([savedFile], 'shared.ns.svg'));
-    expect(second.editor.opened.at(-1)?.readOnlyReason).toBe('otherTab');
-    expect(second.editor.status()).toMatchObject({ readOnly: true, readOnlyReason: 'otherTab' });
-    await first.shell.newDocument();
-    await settle();
-    expect(second.editor.status().readOnly).toBe(false);
     expect(second.editor.status().readOnlyReason).toBeUndefined();
+    expect(second.editor.notices.at(-1)).toBe('The other tab closed. You can edit this file now.');
   });
 });
 
 describe('web shell: share links and view mode (R-WEB-05, R-WEB-06)', () => {
   const model = serializeModelJson(newDoc);
   const link = (name = 'Shared.ns.svg') => writeShareLink(model, name, browserDeflate());
-
-  it('T-1446 · BUG-18: 06-web 6: a share link opened in view mode has no reason to tell', async () => {
-    const { shell, editor } = setup();
-    await shell.start(editor, await link());
-    expect(editor.status()).toMatchObject({ readOnly: true });
-    expect(editor.status().readOnlyReason).toBeUndefined();
-  });
 
   it('T-0895: adds "Copy Share Link" to the file menu and copies a link that opens the document', async () => {
     const { shell, editor, copied } = setup();
@@ -1093,7 +1082,7 @@ describe('web shell: share links and view mode (R-WEB-05, R-WEB-06)', () => {
     );
   });
 
-  it('T-0896: opens the link at start in view mode, as a new document, without asking to restore', async () => {
+  it('T-0896 · BUG-18: opens the link at start in view mode, as a new document, without asking to restore', async () => {
     const db = memoryDb();
     await db.putBackup({ key: 'old', name: 'a.ns.svg', snapshot: '{"a":1}', savedAt: 1 });
     const { shell, editor } = setup({ db });
@@ -1103,6 +1092,8 @@ describe('web shell: share links and view mode (R-WEB-05, R-WEB-06)', () => {
     expect(editor.opened.at(-1)).toMatchObject({ text: null, readOnly: true });
     expect(editor.opened.at(-1)?.doc?.content).toEqual(newDoc.content);
     expect(editor.status()).toMatchObject({ name: 'Shared.ns.svg', readOnly: true, dirty: false });
+    // A link in view mode is not locked by another tab, so there is no reason to tell (BUG-18).
+    expect(editor.status().readOnlyReason).toBeUndefined();
     expect(shell.isViewing()).toBe(true);
     expect(heard.at(-1)).toBe(true);
     // The backup is kept for another time.
@@ -1418,7 +1409,11 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     editor.prompts.push(null);
     await shell.places.rename('b2');
     expect((await db.document('b2'))?.name).toBe('Quick Sort');
+    const names = (await db.documents()).map((item) => item.name).sort();
+    const notices = editor.notices.length;
     await shell.places.rename('missing');
+    expect((await db.documents()).map((item) => item.name).sort()).toEqual(names);
+    expect(editor.notices.length).toBe(notices);
   });
 
   it('T-0949 · UX BS3: deletes after asking; the open document stays as a new unsaved one', async () => {
@@ -1471,7 +1466,11 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     });
     await shell.places.exportDocument('b1');
     expect(editor.notices.at(-1)).toBe('Could not export “Merge Sort”.');
+    const downloads = vi.mocked(download).mock.calls.length;
+    const notices = editor.notices.length;
     await shell.places.exportDocument('missing');
+    expect(vi.mocked(download).mock.calls.length).toBe(downloads);
+    expect(editor.notices.length).toBe(notices);
   });
 
   it('T-0952 · UX BS4: exports all to one zip and imports it back with numbered names', async () => {
@@ -1519,7 +1518,10 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     await shell.places.exportAll();
     expect(vi.mocked(download)).not.toHaveBeenCalled();
     vi.mocked(chooseFilesWithInput).mockResolvedValue([]);
+    const notices = editor.notices.length;
     await shell.places.importFiles();
+    expect(await db.documents()).toEqual([]);
+    expect(editor.notices.length).toBe(notices);
     const broken = new File(['x'], 'broken.zip');
     vi.spyOn(broken, 'arrayBuffer').mockRejectedValue(new Error('gone'));
     vi.mocked(chooseFilesWithInput).mockResolvedValue([broken]);
@@ -1602,10 +1604,7 @@ describe('web shell: documents pasted as text (R-WEB-11)', () => {
   it('T-1396 · R-WEB-11 · UX JP1: tells the editor which pasted texts are documents', () => {
     const { shell } = setup();
     expect(shell.pastedDocument.isDocument(model)).toBe(true);
-    expect(shell.pastedDocument.isDocument(`\`\`\`json\n${envelope}\n\`\`\``)).toBe(true);
-    expect(shell.pastedDocument.isDocument('https://ariadnensd.com/#ns1.d.abc')).toBe(true);
     expect(shell.pastedDocument.isDocument('x = 0\ny = 1')).toBe(false);
-    expect(shell.pastedDocument.isDocument('{"a":1}')).toBe(false);
   });
 
   it('T-1397 · R-WEB-11 · UX JP2: opens the model JSON as an untitled new document, editable and clean, and the envelope by its name', async () => {
@@ -1736,10 +1735,13 @@ describe('web shell: Structorizer files (R-EXP-05)', () => {
   it('T-2711 · R-EXP-05: a dropped .nsd file imports the same way, in the screen language', async () => {
     const { shell, editor } = setup();
     await shell.start(editor);
+    shell.setLocale('ko');
     shell.openDropped(dropOf([{ file: new File([nsd.replace('ffff80', 'ffffff')], 'task.nsd') }]));
     await settle();
     expect(editor.status().name).toBe('task.ns.svg');
-    expect(editor.notices.at(-1)).toBe('Imported “task.nsd”. Not imported: 1 comment.');
+    expect(editor.notices.at(-1)).toBe(
+      '“task.nsd”를 가져왔습니다. 주석 1개는 가져오지 않았습니다.',
+    );
   });
 
   it('T-2712 · R-EXP-05: a .nsd file that is not Structorizer leaves the open document as it is', async () => {

@@ -232,6 +232,7 @@ describe('reading a Structorizer .nsd file', () => {
     const a = readNsd(xml, { locale: 'ko', headStyle: 'shape' });
     const b = readNsd(xml, { locale: 'ko', headStyle: 'shape' });
     expect(a).toEqual(b);
+    expect(a.ok).toBe(true);
     if (a.ok) {
       expect(a.content.settings).toMatchObject({
         locale: 'ko',

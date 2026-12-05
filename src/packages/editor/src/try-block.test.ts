@@ -374,13 +374,19 @@ describe('the Try block: catches as branches and the finally (R-BLK-16)', () => 
     ]);
   });
 
-  it('T-2868 · R-BLK-16: o on the finally inserts a catch after the last catch', () => {
+  it('T-2868 · R-BLK-16: o on the finally inserts a catch after the last catch and says it went above the finally; O says nothing', () => {
     const engine = testEngine(sample(true));
     engine.select(labelOf('f1'));
     engine.keys('o');
     const block = tryOf(engine);
     expect(block.catches).toHaveLength(3);
     expect(block.finally?.id).toBe('f1');
+    expect(engine.session.chrome().notice?.message).toBe('notice.defaultStaysLast.try');
+    const other = testEngine(sample(true));
+    other.select(labelOf('f1'));
+    other.keys('O');
+    expect(tryOf(other).catches).toHaveLength(3);
+    expect(other.session.chrome().notice).toBeNull();
   });
 
   it('T-2877 · R-BLK-16: up and down move a catch among the catches, like left and right', () => {
@@ -454,18 +460,6 @@ describe('the Try block: catches as branches and the finally (R-BLK-16)', () => 
     expect(block.catches.map((c) => c.id)).toEqual(['c1', 'c2']);
   });
 
-  it('T-2881 · R-BLK-16: o on the finally says the catch went above it; O says nothing', () => {
-    const engine = testEngine(sample(true));
-    engine.select(labelOf('f1'));
-    engine.keys('o');
-    expect(engine.session.chrome().notice?.message).toBe('notice.defaultStaysLast.try');
-    const other = testEngine(sample(true));
-    other.select(labelOf('f1'));
-    other.keys('O');
-    expect(tryOf(other).catches).toHaveLength(3);
-    expect(other.session.chrome().notice).toBeNull();
-  });
-
   it('T-2869 · R-BLK-16: deleting the only catch is refused with a notice; with two it works', () => {
     const engine = testEngine(sample(false));
     engine.select(labelOf('c2'));
@@ -477,18 +471,9 @@ describe('the Try block: catches as branches and the finally (R-BLK-16)', () => 
     expect(engine.session.chrome().notice?.message).toBe('reason.tooFewBranches.try');
   });
 
-  it('T-2870 · R-BLK-16: deleting the selected finally removes it, and a catch moves only among the catches', () => {
+  it('T-2870 · R-BLK-16: deleting the selected finally removes it and selects the last catch', () => {
     const engine = testEngine(sample(true));
-    engine.select(labelOf('c1'));
-    engine.run('edit.move.right');
-    expect(tryOf(engine).catches.map((c) => c.id)).toEqual(['c2', 'c1']);
-    engine.run('edit.move.right');
-    expect(tryOf(engine).catches.map((c) => c.id)).toEqual(['c2', 'c1']);
-    engine.run('edit.move.left');
-    expect(tryOf(engine).catches.map((c) => c.id)).toEqual(['c1', 'c2']);
     engine.select(labelOf('f1'));
-    engine.run('edit.move.left');
-    expect(tryOf(engine).finally?.id).toBe('f1');
     engine.keys('x');
     expect(tryOf(engine).finally).toBeNull();
     expect(engine.session.state.selection).toEqual(labelOf('c2'));

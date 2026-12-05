@@ -425,10 +425,19 @@ describe('a document pasted as text (R-WEB-11)', () => {
     expect(handle.state().selection).toBeNull();
     handle.commands.run('edit.paste');
     await tick();
-    handle.chromeState().dialog?.answerSecond?.();
+    const before = JSON.stringify(handle.exportTarget().content);
+    const dialog = handle.chromeState().dialog;
+    expect(dialog).toMatchObject({
+      message: 'question.pastedDocument',
+      second: 'choice.pasteAsText',
+    });
+    dialog?.answerSecond?.();
     await tick();
     expect(handle.chromeState().dialog).toBeNull();
     expect(opened).toEqual([]);
+    const after = JSON.stringify(handle.exportTarget().content);
+    expect(after).not.toBe(before);
+    expect(after).toContain('ariadne-nsd');
   });
 
   it('T-1404 · UX JP3: prompt may have a title, a confirm button and a box of several lines', async () => {

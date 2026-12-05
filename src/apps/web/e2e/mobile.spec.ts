@@ -52,6 +52,8 @@ async function watchStart(page: Page): Promise<void> {
 test('T-0287 · QA-18: on a slow phone the editor shows within 3 s and the block font within 5 s', async ({
   page,
 }) => {
+  // Recording the coverage slows the page down: the time is measured by `pnpm e2e` only.
+  test.skip(process.env.E2E_COVERAGE !== undefined, 'coverage recording slows the page down');
   await skipWelcome(page);
   await watchStart(page);
   await slowPhone(page);

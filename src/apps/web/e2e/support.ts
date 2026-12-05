@@ -193,7 +193,6 @@ function outlineBlock(block: ModelBlock): string {
     if: 'I',
     case: 'K',
     while: 'W',
-    for: 'F',
     doWhile: 'D',
   };
   if (block.kind === 'process' && (block.text ?? '') === '') {

@@ -134,7 +134,7 @@ describe('the empty space (M105 Q1)', () => {
     expect(made?.mark.kind).toBe('ghost');
   });
 
-  it('T-2604: the cursor label says what the drop does: extract, a new Method, or the wrap', () => {
+  it('T-2604: the cursor label on the empty space says what the drop does: extract or a new Method, and nothing without a drop', () => {
     const { result, drop } = dropsOf(program());
     expect(dropLabelKey(drop(result.width + 100, 40, blocks('w')))).toBe('drag.extract');
     expect(dropLabelKey(drop(result.width + 100, 40, newProcess))).toBe('drag.newMethod');
