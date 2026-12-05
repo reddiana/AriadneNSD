@@ -17,15 +17,15 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 463 | - | 516 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 43 | 486 | - | 540 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 310 | - | 346 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 50 | 93 | - | 166 |
-| [[#5. 파일\|파일]] | 19 | 174 | 304 | - | 497 |
+| [[#5. 파일\|파일]] | 19 | 174 | 306 | - | 499 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 181 | - | 183 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 88 | 298 | 1425 | 5 | 1816 |
+| 합계 | 89 | 298 | 1450 | 5 | 1842 |
 
 ## 읽는 법
 
@@ -78,11 +78,11 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 39개, 테스트 516개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 40개, 테스트 540개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
-인수 테스트가 다루지 않는 편집 명령을 브라우저에서 확인합니다. Playwright · 테스트 5개.
+인수 테스트가 다루지 않는 편집 명령을 브라우저에서 확인합니다. Playwright · 테스트 6개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -91,6 +91,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 | T-1384 | 선택한 것이 없으면 감싸기 ▾가 흐리고, 누르면 목록을 열지 않고 상태 표시줄에 이유를 알린다 | [[ux-decisions\|UX TB3]] |
 | T-1443 | 이름 호출에서 gd는 그 Method를 만들고 그리로 간다. 컨텍스트 메뉴에도 있고, 실행 취소 한 번으로 되돌린다 | [[01-requirements#^r-edit\|R-EDIT-26]], [[ux-decisions\|UX CB15]] |
 | T-1456 | 컨텍스트 메뉴의 "Method 풀어 넣고 지우기"는 블록들을 호출 자리에 넣고 Method를 지운다. 실행 취소 한 번으로 되돌린다 | [[01-requirements#^r-edit\|R-EDIT-27]], [[ux-decisions\|UX CB16]] |
+| T-2875 | a y inserts a Try and opens its first catch label; "finally 더하기" from the palette; the saved file holds both | [[01-requirements#^r-blk\|R-BLK-16]] |
 
 ^t-apps-web-e2e-editing-spec-ts
 
@@ -946,6 +947,38 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-2553 | ADR-0057: 블록 종류 · 명령 · 키 · 메뉴 항목 · 메시지 어디에도 For가 없다 | - |
 
 ^t-packages-editor-src-no-for-block-test-ts
+
+### [단위] `packages/editor/src/try-block.test.ts`
+
+The Try block in the editor (R-BLK-16, ADR-0058). Vitest · 테스트 23개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2850 | the try band and the left strip select the Try block | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2851 | a catch band selects that catch, the finally band the finally branch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2852 | a body block of a Try is hit as its own block | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2853 | the inline editor of a catch label covers the place after the word catch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2854 | branches count from the first catch (the Try body is no branch) | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2855 | dropping on a body block of a Try works like dropping in any branch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2856 | down from the end of a body goes to the next band, and from a band into its body | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2857 | up from the first block of a body goes to its band, and from a band to the end of the body above | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2858 | left from a body or a band selects the Try; the bodies are not columns | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2859 | the text edit of a selected Try edits the first catch label | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2860 | a catch label opens with Shift+L, and the empty label is kept | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2861 | the finally band has no label to edit: a notice says so | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2862 | the label of a catch is drawn after the word catch and read back as selected | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2863 | a y inserts a Try below and opens the first catch label | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2864 | A y inserts a Try above | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2865 | s y wraps the selection in a Try and opens the first catch label | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2866 | the menus and the palette have the Try commands, and the toolbar has no Try icon | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2867 | o and O on a catch insert a catch after or before it and open its label | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2868 | o on the finally inserts a catch after the last catch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2869 | deleting the only catch is refused with a notice; with two it works | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2870 | deleting the selected finally removes it, and a catch moves only among the catches | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2871 | "finally 더하기" adds an empty finally and selects its empty block | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2872 | "finally 더하기" applies from a catch label or a block inside, and not when there is a finally | [[01-requirements#^r-blk\|R-BLK-16]] |
+
+^t-packages-editor-src-try-block-test-ts
 
 ## 3. 키 · 마우스 · 선택
 
@@ -1928,7 +1961,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 50개, 테스트 497개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 50개, 테스트 499개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2216,7 +2249,7 @@ web shell · web shell: leaving a new document that was never saved (UX US1) · 
 
 ### [단위] `apps/web/src/files/export-command.test.ts`
 
-PNG 내보내기 명령. Vitest · 테스트 10개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-01]], [[01-requirements#^r-exp|R-EXP-05]].
+PNG 내보내기 명령. Vitest · 테스트 12개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-01]], [[01-requirements#^r-exp|R-EXP-05]], [[01-requirements#^r-blk|R-BLK-16]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2230,6 +2263,8 @@ PNG 내보내기 명령. Vitest · 테스트 10개. 파일 전체가 확인하�
 | T-2708 | without File System Access, downloads the selected diagram as UTF-8 XML | [[01-requirements#^r-exp\|R-EXP-05]] |
 | T-2709 | in Chromium, asks where first with a .nsd type, then writes the text | [[01-requirements#^r-exp\|R-EXP-05]] |
 | T-2716 | closing the save dialog writes nothing, and a diagram that cannot be written is logged and told | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2873 | with no nested Try the notice is the plain one, and one Try or several add a sentence | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2874 | the sentence is in Korean and German too, with the right plural | [[01-requirements#^r-exp\|R-EXP-05]] |
 
 ^t-apps-web-src-files-export-command-test-ts
 

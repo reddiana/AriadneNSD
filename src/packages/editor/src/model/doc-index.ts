@@ -109,10 +109,13 @@ export function indexDoc(content: Content): DocIndex {
           siteFolds.set(fold.id, block.id);
         }
       }
-      childSeqs(block).forEach((child, column) => {
+      // A Try's own body is the first child but no branch: columns count the branches only.
+      let column = 0;
+      childSeqs(block).forEach((child) => {
         if (child.branch !== null && isBranching(block)) {
           const isDefault = child.slot === 'otherwise';
           branches.set(child.owner, { branch: child.branch, block, column, isDefault });
+          column += 1;
         }
         visit(child.seq, child.owner, block.id, child.branch?.id ?? null, diagram);
       });

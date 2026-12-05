@@ -852,8 +852,19 @@ function blockBox(block: Block, ctx: Ctx): Box {
     case 'parallel':
       return parallelBox(block, ctx);
     case 'try':
-      // No example uses a Try; its flowchart is not drawn yet (R-BLK-16).
-      throw new Error('a Try block has no flowchart yet');
+      // No example uses a Try (R-BLK-16): drawn as its bodies one after another, which is how
+      // a flowchart shows it when no exception happens or every handler runs.
+      return seqBox(
+        {
+          blocks: [
+            ...block.body.blocks,
+            ...block.catches.flatMap((item) => item.body.blocks),
+            ...(block.finally?.body.blocks ?? []),
+          ],
+          folds: [],
+        },
+        ctx,
+      );
   }
 }
 

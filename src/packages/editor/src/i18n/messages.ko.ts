@@ -71,6 +71,7 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'command.branch.insert': '오른쪽에 분기 삽입',
   'command.branch.insertBefore': '왼쪽에 분기 삽입',
   'command.branch.delete': '분기 삭제',
+  'command.branch.addFinally': 'finally 더하기',
   'command.branch.convertIfToCase': 'If를 Case로 바꾸기',
   'command.branch.convertCaseToIf': 'Case를 If로 바꾸기',
   'command.select.left': '왼쪽 선택',
@@ -119,7 +120,10 @@ export const korean: Readonly<Record<MessageKey, string>> = {
     '분기가 둘뿐이라 삭제할 수 없습니다. 병렬 처리를 없애려면 삭제하거나 푸세요.',
   'reason.noText.try': 'Try 블록에는 텍스트가 없습니다.',
   'reason.tooFewBranches.try':
-    'catch가 하나뿐이라 삭제할 수 없습니다. Try 블록을 없애려면 삭제하거나 푸세요.',
+    'catch가 하나뿐이라 삭제할 수 없습니다. Try를 없애려면 삭제하거나 푸세요.',
+  'reason.noLabel.finally': 'finally에는 라벨이 없습니다.',
+  'reason.notTry': '먼저 Try 블록을 선택하세요.',
+  'reason.hasFinally': '이 Try에는 finally가 이미 있습니다.',
   'reason.noText.endless': '무한 반복에는 텍스트가 없습니다.',
   'reason.branchHasNoLabel.parallel':
     '병렬 처리의 분기에는 라벨이 없습니다. 텍스트는 병렬 처리 블록을 골라 고칩니다.',
@@ -272,6 +276,8 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'selection.call': '호출 블록',
   'selection.blocks': '블록 {count}개',
   'selection.branchLabel': '분기 라벨 "{label}"',
+  'selection.catch': 'catch 라벨 "{label}"',
+  'selection.finally': 'finally 분기',
   'selection.missingDefault': '빈 default 분기',
   'selection.eventHead': 'Event 헤더 "{name}"',
   'selection.methodHead': 'Method 헤더 "{name}"',

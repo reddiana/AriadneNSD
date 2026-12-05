@@ -1,6 +1,6 @@
 // Export PNG command (R-EXP-01): where the PNG goes, at what scale, and what the user is told.
 
-import type { Content, Diagram } from '@ariadne-nsd/core';
+import type { Block, Content, Diagram } from '@ariadne-nsd/core';
 import { createContent } from '@ariadne-nsd/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -213,5 +213,64 @@ describe('Structorizer export command (R-EXP-05)', () => {
     expect(download).not.toHaveBeenCalled();
     expect(missing.notices).toEqual(['warn: Could not export the Structorizer file.']);
     expect(missing.logs[0]).toContain('NSD export failed');
+  });
+});
+
+describe('Structorizer export notice for nested Try blocks (R-BLK-16, R-EXP-05)', () => {
+  const twoCatches = (id: string): Block => ({
+    id,
+    kind: 'try',
+    body: { blocks: [{ id: `${id}-p`, kind: 'process', text: 'a' }], folds: [] },
+    catches: [
+      { id: `${id}-c1`, label: 'IOException e', body: { blocks: [], folds: [] } },
+      { id: `${id}-c2`, label: 'e', body: { blocks: [], folds: [] } },
+    ],
+    finally: null,
+  });
+  const oneCatch = (): Block => {
+    const [first] = (twoCatches('t0') as Extract<Block, { kind: 'try' }>).catches;
+    return {
+      ...(twoCatches('t0') as Extract<Block, { kind: 'try' }>),
+      catches: first ? [first] : [],
+    };
+  };
+  const withTries = (...tries: Block[]): Content =>
+    contentOf({ id: 'd1', head: null, body: { blocks: tries, folds: [] } });
+
+  async function notices(locale: 'en' | 'ko' | 'de', content: Content): Promise<string[]> {
+    const out: string[] = [];
+    const editor = {
+      exportTarget: () => ({ content, diagramId: 'd1' }),
+    } as unknown as EditorHandle;
+    await exportNsd(editor, 'Sort.ns.svg', {
+      canWriteInPlace: false,
+      notify: (text, level) => out.push(`${level}: ${text}`),
+      text: (key: ShellMessageKey, values?: Readonly<Record<string, string>>) =>
+        shellMessage(locale, key, values),
+      log: () => undefined,
+    });
+    return out;
+  }
+
+  it('T-2873 · R-EXP-05: with no nested Try the notice is the plain one, and one Try or several add a sentence', async () => {
+    expect(await notices('en', withTries(oneCatch()))).toEqual(['info: Exported “Sort.nsd”.']);
+    expect(await notices('en', withTries(twoCatches('t1')))).toEqual([
+      'info: Exported “Sort.nsd”. 1 Try block with several catches was written as nested Try blocks.',
+    ]);
+    expect(await notices('en', withTries(twoCatches('t1'), twoCatches('t2')))).toEqual([
+      'info: Exported “Sort.nsd”. 2 Try blocks with several catches were written as nested Try blocks.',
+    ]);
+  });
+
+  it('T-2874 · R-EXP-05: the sentence is in Korean and German too, with the right plural', async () => {
+    expect(await notices('ko', withTries(twoCatches('t1'), twoCatches('t2')))).toEqual([
+      'info: “Sort.nsd”(으)로 내보냈습니다. catch가 여럿인 Try 2개는 겹친 Try로 냈습니다.',
+    ]);
+    expect(await notices('de', withTries(twoCatches('t1')))).toEqual([
+      'info: „Sort.nsd“ exportiert. 1 Try-Block mit mehreren Catch-Zweigen wurde als verschachtelte Try-Blöcke geschrieben.',
+    ]);
+    expect(await notices('de', withTries(twoCatches('t1'), twoCatches('t2')))).toEqual([
+      'info: „Sort.nsd“ exportiert. 2 Try-Blöcke mit mehreren Catch-Zweigen wurden als verschachtelte Try-Blöcke geschrieben.',
+    ]);
   });
 });

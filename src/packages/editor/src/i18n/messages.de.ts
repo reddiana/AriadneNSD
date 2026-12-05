@@ -70,6 +70,7 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'command.block.unwrap': 'Umschließung aufheben',
   'command.branch.insert': 'Zweig rechts einfügen',
   'command.branch.insertBefore': 'Zweig links einfügen',
+  'command.branch.addFinally': 'finally hinzufügen',
   'command.branch.delete': 'Zweig löschen',
   'command.branch.convertIfToCase': 'Verzweigung in Fallauswahl umwandeln',
   'command.branch.convertCaseToIf': 'Fallauswahl in Verzweigung umwandeln',
@@ -119,6 +120,9 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'reason.tooFewBranches.parallel':
     'Es sind nur noch zwei Zweige übrig. Um die Parallelverarbeitung zu entfernen, löschen Sie sie oder heben Sie die Umschließung auf.',
   'reason.noText.try': 'Ein Try-Block hat keinen Text.',
+  'reason.noLabel.finally': 'Der Finally-Zweig hat keine Beschriftung.',
+  'reason.notTry': 'Wählen Sie zuerst einen Try-Block.',
+  'reason.hasFinally': 'Dieser Try-Block hat bereits ein Finally.',
   'reason.tooFewBranches.try':
     'Es ist nur noch ein Catch übrig. Um den Try-Block zu entfernen, löschen Sie ihn oder heben Sie die Umschließung auf.',
   'reason.noText.endless': 'Eine Endlosschleife hat keinen Text.',
@@ -298,6 +302,8 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'selection.call': 'Aufruf',
   'selection.blocks': '{count} Blöcke',
   'selection.branchLabel': 'Zweigbeschriftung „{label}“',
+  'selection.catch': 'Catch-Beschriftung „{label}“',
+  'selection.finally': 'Finally-Zweig',
   'selection.missingDefault': 'Leerer sonst-Zweig',
   'selection.eventHead': 'Ereigniskopf „{name}“',
   'selection.methodHead': 'Methodenkopf „{name}“',

@@ -72,6 +72,7 @@ export const english = {
   'command.block.unwrap': 'Unwrap',
   'command.branch.insert': 'Insert Branch Right',
   'command.branch.insertBefore': 'Insert Branch Left',
+  'command.branch.addFinally': 'Add finally',
   'command.branch.delete': 'Delete Branch',
   'command.branch.convertIfToCase': 'Convert If to Case',
   'command.branch.convertCaseToIf': 'Convert Case to If',
@@ -126,6 +127,9 @@ export const english = {
   'reason.noText.try': 'A Try block has no text.',
   'reason.tooFewBranches.try':
     'Only one catch is left. To remove the Try block, delete or unwrap it.',
+  'reason.noLabel.finally': 'The finally branch has no label.',
+  'reason.notTry': 'Select a Try block first.',
+  'reason.hasFinally': 'This Try already has a finally.',
   'reason.noText.endless': 'An endless loop has no text.',
   'reason.branchHasNoLabel.parallel':
     'A parallel branch has no label. Select the parallel block to edit its text.',
@@ -294,6 +298,8 @@ export const english = {
   'selection.call': 'Call block',
   'selection.blocks': '{count} blocks',
   'selection.branchLabel': 'Branch label "{label}"',
+  'selection.catch': 'Catch label "{label}"',
+  'selection.finally': 'Finally branch',
   'selection.missingDefault': 'Empty default branch',
   'selection.eventHead': 'Event header "{name}"',
   'selection.methodHead': 'Method header "{name}"',

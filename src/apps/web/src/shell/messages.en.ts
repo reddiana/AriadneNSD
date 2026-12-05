@@ -68,6 +68,9 @@ export const english = {
   'nsd.loss.colors': 'colors',
   'nsd.loss.disabled.one': 'the disabled state of {count} element',
   'nsd.loss.disabled.other': 'the disabled state of {count} elements',
+  'nsd.nestedTries.one': '{count} Try block with several catches was written as nested Try blocks.',
+  'nsd.nestedTries.other':
+    '{count} Try blocks with several catches were written as nested Try blocks.',
   'nsd.loss.unknownElements.one': '{count} unknown element',
   'nsd.loss.unknownElements.other': '{count} unknown elements',
   'command.openPasted': 'Open from Pasted JSON…',

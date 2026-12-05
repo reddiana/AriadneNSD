@@ -2,7 +2,7 @@
 // (ADR-0033); these are the few places where the UI attaches its own behaviour to an id.
 
 import type { ToolbarBlockKind } from './engine-api';
-import { blockKinds, isControlKind } from './engine-api';
+import { isControlKind, toolbarKinds } from './engine-api';
 import type { NewBlockKind } from '@ariadne-nsd/core';
 
 /**
@@ -10,7 +10,7 @@ import type { NewBlockKind } from '@ariadne-nsd/core';
  * block, whose Method is chosen from a list when it goes in. For has no button but is listed
  * (UX TB1).
  */
-export const toolbarBlockKinds: ReadonlyArray<ToolbarBlockKind> = [...blockKinds, 'call'];
+export const toolbarBlockKinds: ReadonlyArray<ToolbarBlockKind> = [...toolbarKinds, 'call'];
 
 /** The toolbar icon id of a block kind (`ToolbarPlace.icon`). */
 export function blockIconId(kind: ToolbarBlockKind): string {

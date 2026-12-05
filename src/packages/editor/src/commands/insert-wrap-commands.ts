@@ -1,6 +1,7 @@
 // The insert, wrap, unwrap and inline commands.
 import type { BlockCommandTitleKey } from '../i18n/messages';
 import { message } from '../i18n/messages';
+import { blockKindUi } from '../block-kind-ui';
 import { isOpenable } from '../model/doc-index';
 import { spotKinds, spotOf } from '../model/tree-place';
 import { created, keep } from '../session/session';
@@ -66,7 +67,9 @@ export function insertWrapCommands(ctx: CommandContext) {
         runInsert(kind, 'after');
       },
       menu: { menu: 'diagram', group: 1, order: order + 11, submenu: 'insert' },
-      toolbar: { group: 4, order: order + 1, icon: `block.${kind}` },
+      ...(blockKindUi[kind].hasToolbarIcon
+        ? { toolbar: { group: 4, order: order + 1, icon: `block.${kind}` } }
+        : {}),
       context: spotKinds('after'),
     }),
     spec(`block.insertBefore.${kind}`, {

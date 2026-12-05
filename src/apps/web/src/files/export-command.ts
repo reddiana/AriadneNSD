@@ -63,6 +63,8 @@ async function exportAs(
   name: string,
   make: () => Promise<Blob>,
   host: ExportHost,
+  /** A sentence for the notice after a successful export, once the file is made. */
+  note: () => string | null = () => null,
 ): Promise<void> {
   try {
     const handle = host.canWriteInPlace ? await pickExportToSave(name, kind) : null;
@@ -75,7 +77,9 @@ async function exportAs(
     } else {
       await writeToHandle(handle, blob);
     }
-    host.notify(host.text('notice.exported', { name: handle?.name ?? name }), 'info');
+    const exported = host.text('notice.exported', { name: handle?.name ?? name });
+    const extra = note();
+    host.notify(extra === null ? exported : `${exported} ${extra}`, 'info');
   } catch (error) {
     host.log(`${kind.toUpperCase()} export failed: ${String(error)}`);
     host.notify(host.text(failures[kind]), 'warn');
@@ -168,15 +172,22 @@ export async function exportNsd(
   host: ExportHost,
 ): Promise<void> {
   const { content, diagramId } = editor.exportTarget();
+  let nestedTries = 0;
   await exportAs(
     'nsd',
     nsdExportName(content, diagramId, documentName),
-    () =>
-      Promise.resolve(
-        new Blob([writeNsd(content, diagramId, { documentName: baseName(documentName) }).text], {
-          type: mediaTypes.nsd,
-        }),
-      ),
+    () => {
+      const written = writeNsd(content, diagramId, { documentName: baseName(documentName) });
+      nestedTries = written.nestedTries;
+      return Promise.resolve(new Blob([written.text], { type: mediaTypes.nsd }));
+    },
     host,
+    // A Try with several catches goes out as nested Try blocks (ADR-0058): said after the export.
+    () =>
+      nestedTries === 0
+        ? null
+        : host.text(nestedTries === 1 ? 'nsd.nestedTries.one' : 'nsd.nestedTries.other', {
+            count: String(nestedTries),
+          }),
   );
 }

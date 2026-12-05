@@ -11,6 +11,7 @@ const fill = {
   process: '#edf0f5', // block.process
   branch: '#f6ebdc', // block.branch
   loop: '#dce6f6', // block.loop
+  try: '#f6e3e6', // block.try
 };
 const line = '#5b77ad'; // line.structure
 
@@ -97,12 +98,11 @@ function blockShape(kind: ToolbarBlockKind): ReactElement {
         </>
       );
     case 'try':
-      // A left strip and three bands (R-BLK-16); the editor's own icon is for the next step.
+      // A left strip and three bands (R-BLK-16). The toolbar has no Try icon (ADR-0058).
       return (
         <>
-          {frame(fill.process)}
-          <rect x=".5" y=".5" width={width - 1} height={height - 1} fill="#ebe4f5" stroke={line} />
-          <path d="M5.5 5.5 H21.5 M5.5 10.5 H21.5 M5.5 5.5 V15.5" fill="none" stroke={line} />
+          {frame(fill.try)}
+          <path d="M5.5 5.5 H21.5 M5.5 10.5 H21.5 M5.5 .5 V15.5" fill="none" stroke={line} />
         </>
       );
   }

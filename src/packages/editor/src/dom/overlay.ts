@@ -184,12 +184,21 @@ export function fieldBox(layout: LayoutResult, field: EditField): Box | null {
       // Where the text is follows from the kind's shape: the layout says (`blockTextPlace`).
       return blockTextPlace(node)?.box ?? node.box;
     }
-    case 'branchLabel':
+    case 'branchLabel': {
+      // A catch's label is edited after the word `catch` in its band (R-BLK-16).
+      for (const node of layout.nodes) {
+        const band =
+          node.kind === 'try' ? node.bands.find((b) => b.branchId === field.branch) : undefined;
+        if (band?.keyword === 'catch') {
+          return band.labelBox;
+        }
+      }
       return (
         layout.regions.find(
           (region) => region.kind === 'branchLabel' && region.branchId === field.branch,
         )?.box ?? null
       );
+    }
     case 'missingDefault':
       return (
         layout.regions.find(
