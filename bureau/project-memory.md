@@ -125,6 +125,7 @@ updated: 2026-11-29
 | For를 While에 합침: 모델 · 파일 형식에서 For를 빼고 형식 버전 2, 옛 'for'는 v1→v2 마이그레이션이 while로, [[requirement-changes\|R-BLK-06]] 철회 | 메인테이너 (2026-12-04), M104 Q1 1번 · Q2 2번, ADR-0057 | 사이트에 있음(0.8.0)(main `ff40410`, 정리 끝) | `30de7a8` `e6d2ee3` `d5ae7db` |
 | 안내서 `llms.txt`에 깨진 모델 JSON을 붙였을 때의 오류 글 한 줄. 교사 홍보는 아는 교사 없이 사용법의 "수업에서 쓰기" 꼭지부터 | 메인테이너 (2026-12-04, outbox 답), [[ux-decisions\|JP2]] → [[2026-12-04-01-outbox-cleanup]] | 사이트에 있음(0.8.0) | `21524a6` |
 | CI는 코드 · `docs/` · 테스트가 읽는 파일이 바뀔 때만 (문서만이면 건너뜀) | 메인테이너 (2026-12-05), [[2026-12-05-07-ci-path-filter]] | push함 (`docs/**` 그대로) | `4921f99` |
+| `CLAUDE.md` 줄이기(35.9KB → 8.3KB): 규칙은 `.claude/rules` · `.claude/skills`(session-start · wrap-up · open-room) · how-we-work로, 시작 절차는 상황실만, 회의실 보고는 첫 세 줄 | 메인테이너 (2026-12-05), [[2026-12-05-08-claude-md-diet]] | main에 있음(push 전) | `ec9b060` `484665b` |
 
 ## 긴 작업 대기열
 
