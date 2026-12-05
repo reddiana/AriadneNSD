@@ -59,7 +59,7 @@ updated: 2026-11-29
 | 상위 블록으로 가는 키: Esc 한 번마다 한 단계 위→ 본문 전부(맨 바깥 블록 모두) → 헤더(있으면, 헤더 + 다이어그램) → 알림 → 해제(M102 Q2 · Q3). 편집을 Esc로 마친 바로 다음은 알림만, 명령 `select.parent` | 메인테이너 (2026-12-04), M102 1번 | 사이트에 있음(0.8.0)(main `3bb4071`, [[ux-decisions\|ES1]], 정리 끝. 매뉴얼 키 표만 남음 → backlog) | `c50a9af` `0978900` `e02106b` |
 | 툴바에 호출 블록 아이콘(블록 아이콘 맨 오른쪽, 클릭 = 아래 · Shift+클릭 = 위, 끌어 놓기) | 메인테이너 (2026-12-05, 회의실 drag-video) | 사이트에 있음(0.8.0)(main `f4e7376`, UX 결정 TB4. 문서 · 캡처는 #정합성 backlog로 미룸) | `c916893` `7ec400e` |
 | 일하는 곳: 정한 일 · 긴 일은 클라우드 회의실, 판단은 PC. 메모리의 규칙은 저장소로(how-we-work 11절) | 메인테이너 (2026-12-05), M106, [[dr-0026-cloud-for-settled-work\|DR-0026]] | 준비 ①②③ main에 있음(`d3935f6`), 메모리 정리함(58 → 5, 백업 `memory-backup-2026-12-05`), ④ 첫 시험(BUG-26, PR #1) 끝남, 0.8.1로 냄. 남은 것: 결과 비교 정리. 커넥터는 Gmail만 남기고 Google Docs · Drive · Sheets · Slides · Calendar를 저장소 `.claude/settings.json`의 `permissions.deny`로 막음(이름은 데스크톱의 UUID와 짐작한 `claude_ai_…` 둘 다. push 뒤 다음 클라우드 회의실의 `/context`로 빠졌는지 확인) | `1deaa73` `d3935f6` `24a6386` |
-| `CLAUDE.md` 줄이기(35.9KB → 8.3KB): 규칙은 `.claude/rules` · `.claude/skills`(session-start · wrap-up · open-room) · how-we-work로, 시작 절차는 상황실만, 회의실 보고는 첫 세 줄 | 메인테이너 (2026-12-05), [[2026-12-05-08-claude-md-diet]] | main에 있음(push 전) | `ec9b060` `484665b` |
+| `CLAUDE.md` 줄이기(35.9KB → 8.3KB): 규칙은 `.claude/rules` · `.claude/skills`(session-start · wrap-up · open-room) · how-we-work로, 시작 절차는 상황실만, 회의실 보고는 첫 세 줄 | 메인테이너 (2026-12-05), [[2026-12-05-08-claude-md-diet]] | push함(2026-12-05) | `ec9b060` `484665b` |
 
 ## 긴 작업 대기열
 
@@ -69,6 +69,8 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 | --- | --- | --- | --- | --- |
 
 ## 이번과 다음 세션에 할 것
+
+- [ ] 새 `CLAUDE.md` · skill로 여는 첫 상황실: `session-start` skill이 불리는지, 시작 때 실리는 양을 `/context`로 확인 → [[2026-12-05-09-control-room-bureau-trim]]
 
 - [ ] 사용법 동영상 여섯 판(ko · en · de × 마우스 · 키보드)을 다시 찍음: 사이트에 있음(0.8.0)(main `f4e7376`, 마우스판의 메뉴는 헤더 달기 우클릭 한 번). 사이트에서 확인 → [[2026-12-05-03-drag-video-remake]]
 - [ ] 메인테이너: 사이트에서 새 UX 설계 문서(그림 112장)와 새 아뜰리에 배치, 앱 0.6.7의 삭제 뒤 선택(BUG-21 · 22)을 확인
