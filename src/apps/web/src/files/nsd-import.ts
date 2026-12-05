@@ -1,7 +1,7 @@
 // Importing a Structorizer `.nsd` file (R-EXP-05): the note that tells what the file held that
-// the model cannot. The file itself is read by core's `readNsd`.
+// the model cannot. The file itself is read by core's `readNsd` (`@ariadne-nsd/core/nsd`).
 
-import type { NsdLosses } from '@ariadne-nsd/core';
+import type { NsdLosses } from '@ariadne-nsd/core/nsd';
 
 import type { ShellMessageKey } from '../shell/messages';
 

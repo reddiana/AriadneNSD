@@ -3,7 +3,7 @@
 // (Firefox, Safari).
 
 import type { Content } from '@ariadne-nsd/core';
-import { headName, writeNsd } from '@ariadne-nsd/core';
+import { headName } from '@ariadne-nsd/core';
 
 import type { EditorHandle } from '../editor-contract';
 import type { ShellMessageKey } from '../shell/messages';
@@ -176,10 +176,12 @@ export async function exportNsd(
   await exportAs(
     'nsd',
     nsdExportName(content, diagramId, documentName),
-    () => {
+    async () => {
+      // Loaded at the export, so the writer stays out of the first download.
+      const { writeNsd } = await import('@ariadne-nsd/core/nsd');
       const written = writeNsd(content, diagramId, { documentName: baseName(documentName) });
       nestedTries = written.nestedTries;
-      return Promise.resolve(new Blob([written.text], { type: mediaTypes.nsd }));
+      return new Blob([written.text], { type: mediaTypes.nsd });
     },
     host,
     // A Try with several catches goes out as nested Try blocks (ADR-0058): said after the export.
