@@ -381,7 +381,7 @@ def after_band(s, y, clone_box, with_alive_question):
 
 # ---------------------------------------------------------------- 그림 2: 매듭
 def knot():
-    s = Svg(W, 1110, "매듭: 세션을 이어 가며 하는 정리", "번호는 CLAUDE.md \"세션 끝날 때 할 일\"의 단계. 커밋까지만 하고 push는 하지 않는다")
+    s = Svg(W, 1110, "매듭: 세션을 이어 가며 하는 정리", "번호는 skill wrap-up의 단계. 커밋까지만 하고 push는 하지 않는다")
     t = LANE_TOP + 56
     mm = s.node(MX, t, MW, "“매듭”", ["회의실이나 상황실에게"], kind="person")
     sb = stack(s, SX, t, SW, [

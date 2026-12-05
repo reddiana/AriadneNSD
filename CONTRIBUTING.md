@@ -10,7 +10,7 @@
 - **이슈 열기:** 물음, 제안, 문서의 틀린 곳, 시안을 보고 든 생각을 [이슈](https://github.com/reddiana/AriadneNSD/issues)로 남겨 주세요. 한국어든 영어든 괜찮습니다.
 - **문서 고치기:** 오타나 깨진 링크 같은 작은 고침은 바로 Pull Request를 보내셔도 됩니다. 결정을 바꾸는 고침은 먼저 이슈에서 이야기해 주세요. 결정의 근거는 `atelier/01-architecture-decision-record/`(ADR)와 `atelier/02-decision-record/`(DR)에 있습니다.
 
-문서를 쓰는 규칙(파일 이름, 번호, 위키링크, 결정 기록의 형식)은 [CLAUDE.md](CLAUDE.md)의 "문서 작성 규칙"에 있습니다.
+문서를 쓰는 규칙(파일 이름, 번호, 위키링크, 결정 기록의 형식)은 [`.claude/rules/docs-writing.md`](.claude/rules/docs-writing.md)와 [`.claude/rules/docs-and-decisions.md`](.claude/rules/docs-and-decisions.md)에 있습니다.
 
 ## 코드
 
