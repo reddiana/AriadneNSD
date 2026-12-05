@@ -3,7 +3,7 @@
 // docs/02-ux-design/assets/interaction-drag-*.png
 //   pnpm --filter @ariadne-nsd/web exec playwright test -c playwright.doc-shots.config.ts interaction-drag
 import type { Page } from '@playwright/test';
-import { test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 import {
   boxOf,
@@ -665,5 +665,52 @@ test('drop blocks on empty space: they become a new Method', async ({ page }) =>
       { ...after, caption: '놓고 이름을 입력하면 새 Method로 빠지고 호출 블록이 남음' },
     ],
     [{ label: '끌기' }, { keys: [{ type: '보정 기록' }, 'Enter'], label: '놓고 이름 입력' }],
+  );
+});
+
+// ---------------------------------------------------------------------------------------------
+// 툴바의 호출 아이콘 (TB4)
+
+test('drag the call icon: the list of Methods opens where it is dropped', async ({ page }) => {
+  resetBlockIds();
+  const m = (): Model =>
+    model([
+      { id: 'd1', body: [proc('센서 읽기'), proc('값 보정'), proc('기록')] },
+      {
+        id: 'd2',
+        head: { kind: 'method', text: 'smooth(a, n)' },
+        body: [proc('이동 평균을 낸다')],
+      },
+    ]);
+  await open(page, m());
+  const gap = await blockBox(page, '기록');
+  const icon = await iconAt(page, 'block.insert.call');
+  await pick(page, icon);
+  const to = { x: gap.x + 20, y: gap.y + 4 };
+  await carry(page, to);
+  const during = await duringPng(page);
+  await page.mouse.up();
+  const menu = page.getByRole('menu', { name: '호출할 Method' });
+  await expect(menu).toBeVisible();
+  const menuBox = await menu.boundingBox();
+  const list = await drawingPng(page, menuBox === null ? [] : [menuBox]);
+  await page.keyboard.press('Enter');
+  await settle(page);
+  await page.keyboard.press('Escape');
+  await settle(page);
+  const after = await drawingPng(page);
+  await stepStrip(
+    page,
+    'interaction-drag-call-icon.png',
+    [
+      {
+        ...during,
+        caption: '툴바의 호출 아이콘을 끌어 블록 사이로',
+        pointer: pointerAt(during, to.x, to.y),
+      },
+      { ...list, caption: '놓은 자리에서 "호출할 Method" 목록이 열림' },
+      { ...after, caption: '고른 Method를 호출하는 호출 블록이 들어감' },
+    ],
+    [{ label: '놓기' }, { keys: ['Enter'], label: 'smooth 선택' }],
   );
 });
