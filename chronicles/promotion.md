@@ -484,7 +484,7 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 ### Bluesky (`#blueLZ`)
 
-계정 `@ariadnensd.com`(2026-12-06 가입, 가입 메일 report@ariadnensd.com, 핸들은 DNS `_atproto` TXT로 도메인에 묶음).
+계정 `@ariadnensd.com`(2026-12-06 가입, 가입 메일 report@ariadnensd.com, 핸들은 DNS `_atproto` TXT로 도메인에 묶음). 팔로우: GI(@informatik.eurosky.social) · Tilman Michaeli(TUM 정보교육) · ZUM(@zumev.bsky.social) · Roland Schulz(정보 · STEM 교사, @mintteacher.bsky.social). 핸들은 등록부(PLC) · 핸들 조회에서는 바로 바뀌었으나 프로필 화면(AppView)은 예전 `ariadnensd.bsky.social`을 보임. 첫 글은 새 핸들이 보인 뒤에 올림.
 
 **프로필** (소개는 256자 안, 254자. Bluesky에는 추가 칸이 없어 주소를 소개에 넣음)
 
