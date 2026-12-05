@@ -3,7 +3,7 @@
 // docs/02-ux-design/assets/interaction-drag-*.png
 //   pnpm --filter @ariadne-nsd/web exec playwright test -c playwright.doc-shots.config.ts interaction-drag
 import type { Page } from '@playwright/test';
-import { test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 
 import {
   boxOf,
@@ -605,5 +605,112 @@ test('beside a peeked call block', async ({ page }) => {
       },
     ],
     [null],
+  );
+});
+
+// ---------------------------------------------------------------------------------------------
+// 빈 곳에 끌어 놓아 새 Method로 빼기 (XM4)
+
+/** The picture while dragging over empty space: the whole canvas part that holds the paper, the dashed box and the label. */
+async function emptySpacePng(page: Page): Promise<Shot> {
+  const paper = grow(await boxOf(page, '.ans-document'), -paperTrim);
+  const canvas = await boxOf(page, '.ans-canvas');
+  const clip = {
+    x: Math.floor(paper.x),
+    y: Math.floor(paper.y),
+    width: Math.floor(Math.min(canvas.x + canvas.width, paper.x + 640) - paper.x),
+    height: Math.floor(paper.height),
+  };
+  const png = await page.screenshot({ clip });
+  return { png, width: clip.width, height: clip.height, x: clip.x, y: clip.y };
+}
+
+test('drop blocks on empty space: they become a new Method', async ({ page }) => {
+  resetBlockIds();
+  const m = (): Model =>
+    model([
+      {
+        id: 'd1',
+        head: { kind: 'event', text: 'main' },
+        body: [proc('센서 읽기'), proc('값 보정'), proc('기록'), proc('전송')],
+      },
+    ]);
+  await open(page, m());
+  const first = await textAt(page, '값 보정');
+  await select(page, '값 보정');
+  await page.keyboard.press('v');
+  await page.keyboard.press('j');
+  await settle(page);
+  const range = await drawingPng(page);
+  const paperBox = await boxOf(page, '.ans-document');
+  await pick(page, first);
+  const to = { x: paperBox.x + paperBox.width + 160, y: paperBox.y + 90 };
+  await carry(page, to);
+  const during = await emptySpacePng(page);
+  await drop(page);
+  await page.keyboard.type('보정 기록');
+  await page.keyboard.press('Enter');
+  await settle(page);
+  const after = await drawingPng(page);
+  await stepStrip(
+    page,
+    'interaction-drag-extract.png',
+    [
+      { ...range, caption: '연속한 블록 둘을 선택' },
+      {
+        ...during,
+        caption: '다이어그램 밖 빈 곳으로 끌면 커서 곁에 새 Method의 점선 상자',
+        pointer: pointerAt(during, to.x, to.y),
+      },
+      { ...after, caption: '놓고 이름을 입력하면 새 Method로 빠지고 호출 블록이 남음' },
+    ],
+    [{ label: '끌기' }, { keys: [{ type: '보정 기록' }, 'Enter'], label: '놓고 이름 입력' }],
+  );
+});
+
+// ---------------------------------------------------------------------------------------------
+// 툴바의 호출 아이콘 (TB4)
+
+test('drag the call icon: the list of Methods opens where it is dropped', async ({ page }) => {
+  resetBlockIds();
+  const m = (): Model =>
+    model([
+      { id: 'd1', body: [proc('센서 읽기'), proc('값 보정'), proc('기록')] },
+      {
+        id: 'd2',
+        head: { kind: 'method', text: 'smooth(a, n)' },
+        body: [proc('이동 평균을 낸다')],
+      },
+    ]);
+  await open(page, m());
+  const gap = await blockBox(page, '기록');
+  const icon = await iconAt(page, 'block.insert.call');
+  await pick(page, icon);
+  const to = { x: gap.x + 20, y: gap.y + 4 };
+  await carry(page, to);
+  const during = await duringPng(page);
+  await page.mouse.up();
+  const menu = page.getByRole('menu', { name: '호출할 Method' });
+  await expect(menu).toBeVisible();
+  const menuBox = await menu.boundingBox();
+  const list = await drawingPng(page, menuBox === null ? [] : [menuBox]);
+  await page.keyboard.press('Enter');
+  await settle(page);
+  await page.keyboard.press('Escape');
+  await settle(page);
+  const after = await drawingPng(page);
+  await stepStrip(
+    page,
+    'interaction-drag-call-icon.png',
+    [
+      {
+        ...during,
+        caption: '툴바의 호출 아이콘을 끌어 블록 사이로',
+        pointer: pointerAt(during, to.x, to.y),
+      },
+      { ...list, caption: '놓은 자리에서 "호출할 Method" 목록이 열림' },
+      { ...after, caption: '고른 Method를 호출하는 호출 블록이 들어감' },
+    ],
+    [{ label: '놓기' }, { keys: ['Enter'], label: 'smooth 선택' }],
   );
 });

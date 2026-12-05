@@ -9,8 +9,8 @@
       to it if it has one.
     </li>
     <li>
-      <b>Toolbar:</b> New · Open · Save · Export, Undo · Redo, Cut · Copy · Paste, eight block icons
-      (Process · If · Case · While · Do-While · Endless Loop · Exit · Parallel), Wrap, Zoom,
+      <b>Toolbar:</b> New · Open · Save · Export, Undo · Redo, Cut · Copy · Paste, nine block icons
+      (Process · If · Case · While · Do-While · Endless Loop · Exit · Parallel · Call), Wrap, Zoom,
       Examples.
     </li>
     <li><b>Canvas:</b> where you draw. Several diagrams are laid out automatically.</li>
@@ -161,7 +161,14 @@
         </td>
       </tr>
       <tr>
-        <td>Clear the selection</td>
+        <td>
+          Select one level outward (the If or loop that holds it → the whole body → the header)
+        </td>
+        <td></td>
+        <td><kbd>Esc</kbd></td>
+      </tr>
+      <tr>
+        <td>Clear the selection (when nothing is further out)</td>
         <td><kbd>Esc</kbd> <kbd>Esc</kbd></td>
         <td>Click the empty canvas</td>
       </tr>
@@ -208,6 +215,14 @@
         <td>
           That icon on the toolbar / <kbd>Shift</kbd>+click, or drag and drop the icon between
           blocks
+        </td>
+      </tr>
+      <tr>
+        <td>Call block below / above (select the Method from a list)</td>
+        <td><kbd>a</kbd> <kbd>c</kbd> / <kbd>A</kbd> <kbd>c</kbd></td>
+        <td>
+          The Call icon on the toolbar / <kbd>Shift</kbd>+click; where you drop the icon, the Method
+          list opens
         </td>
       </tr>
       <tr>
@@ -296,7 +311,8 @@
     branch). Unwrapping removes the shell and keeps what is inside. Insert and delete a Case's
     branches like blocks, with its label selected. The default branch always comes rightmost. A
     Parallel block's branches take the same keys with the branch selected, and never drop below two.
-    Wrapping in a Parallel block puts the selection in its first branch.
+    Wrapping in a Parallel block puts the selection in its first branch. Dragging a block onto the
+    left or right edge of a branch label makes a new branch on that side and puts the block in it.
   </p>
   <div class="pair">
     <figure>
@@ -405,6 +421,8 @@
   <p class="tip">
     The arrow keys pass a folded cell or row as one block. From the first block of an unfolded fold
     region, <kbd>↑</kbd> selects its name band. A folded thing is moved, copied and deleted whole.
+    Drop a block on a folded row, or select the row and insert or paste, and the block goes inside
+    and the fold opens.
   </p>
 </section>
 
@@ -421,6 +439,12 @@
     it is left in their place. Type the new Method's name and press <kbd>Enter</kbd> to go back to
     that call block. In a diagram without a header, <kbd>m</kbd> shows a small list to choose
     "Extract into New Method" or "Add Method Header". One undo puts the blocks back.
+  </p>
+  <p>
+    Dragging the blocks onto empty space a little away from the diagrams does the same; while you
+    drag, "Extract into New Method" shows beside the cursor. Drop a toolbar block icon on empty
+    space and a new Method holding just that block is added after the last Method, and its name is
+    asked for.
   </p>
   <p>
     Select a call block and press <kbd>f</kbd>: the Method's blocks are <b>shown in place</b> (a
@@ -466,7 +490,10 @@
       <tr>
         <td>Extract the selected blocks into a new Method</td>
         <td><kbd>m</kbd></td>
-        <td>The Diagram menu, the context menu</td>
+        <td>
+          The Diagram menu, the context menu, drag and drop the blocks onto empty space outside the
+          diagrams
+        </td>
       </tr>
       <tr>
         <td>New Event / Method diagram</td>
@@ -476,7 +503,7 @@
       <tr>
         <td>Insert a call block (select the Method from a list)</td>
         <td><kbd>a</kbd> <kbd>c</kbd></td>
-        <td>Context menu › Insert</td>
+        <td>The Call icon on the toolbar, context menu › Insert</td>
       </tr>
       <tr>
         <td>Change the called Method ("Call by a written name" is in this list too)</td>
