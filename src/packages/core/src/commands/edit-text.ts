@@ -1,4 +1,10 @@
-import { branchRuleOf, hasText } from '../model/block-kinds';
+import {
+  branchRuleOf,
+  hasBranchList,
+  hasText,
+  isBranching,
+  withBranchList,
+} from '../model/block-kinds';
 import type { Block, Branch, Content, Id } from '../model/types';
 import { done, fail, unchanged } from './common';
 import { renameFold, siteFoldOf } from './fold';
@@ -56,8 +62,8 @@ export function editText(content: Content, args: EditTextArgs): Result {
   if (!branchRuleOf(branch.block).hasLabels) {
     return fail('unsupported', args.node);
   }
-  // A Case's label cannot be empty; a catch's may (R-BLK-16).
-  if (branch.slot === 'arm' && args.text === '' && branch.block.kind !== 'try') {
+  // A Case's label cannot be empty; an If's and a catch's may (`BranchRule.canLabelBeEmpty`).
+  if (args.text === '' && !branchRuleOf(branch.block).canLabelBeEmpty) {
     return fail('emptyLabel', args.node);
   }
   if ((branch.branch.label ?? '') === args.text) {
@@ -72,26 +78,21 @@ export function editText(content: Content, args: EditTextArgs): Result {
 }
 
 function withLabel(block: Block, branch: Id, label: string): Block {
-  if (block.kind === 'if') {
-    const relabel = (b: Branch): Branch => {
-      if (b.id !== branch) {
-        return b;
-      }
-      return label === '' ? { id: b.id, body: b.body } : { ...b, label };
-    };
-    return { ...block, yes: relabel(block.yes), no: relabel(block.no) };
+  if (!isBranching(block)) {
+    return block;
   }
-  if (block.kind === 'case') {
-    return {
-      ...block,
-      arms: block.arms.map((arm) => (arm.id === branch ? { ...arm, label } : arm)),
-    };
+  if (hasBranchList(block)) {
+    // A branch of a list keeps a label, empty or not (a Case's, a catch's).
+    return withBranchList(block, (list) =>
+      list.map((item) => (item.id === branch ? { ...item, label } : item)),
+    );
   }
-  if (block.kind === 'try') {
-    return {
-      ...block,
-      catches: block.catches.map((item) => (item.id === branch ? { ...item, label } : item)),
-    };
-  }
-  return block;
+  // An If's two branches: an empty label is removed, and the drawing shows its own word.
+  const relabel = (b: Branch): Branch => {
+    if (b.id !== branch) {
+      return b;
+    }
+    return label === '' ? { id: b.id, body: b.body } : { ...b, label };
+  };
+  return { ...block, yes: relabel(block.yes), no: relabel(block.no) };
 }

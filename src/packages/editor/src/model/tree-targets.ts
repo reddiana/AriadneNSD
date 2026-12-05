@@ -232,10 +232,16 @@ export function isFoldableSeq(seq: Seq): boolean {
   return seq.blocks.length > 1 || (only !== undefined && isControl(only));
 }
 
-/** The region that is all of a body, if there is one: then it folds in the body's place. */
+/**
+ * The region that is all of a body, if there is one: then it folds in the body's place. A body
+ * with branches beside it (a Try's) folds as its own row, as it did while the branches were among
+ * the node's items; whether its region should fold instead is open (ADR-0060, 미결정 사항).
+ */
 function wholeRegion(body: ContainerNode): ContainerNode | null {
   const [only] = body.items;
-  return body.items.length === 1 && only?.kind === 'fold' ? only : null;
+  return body.branches.length === 0 && body.items.length === 1 && only?.kind === 'fold'
+    ? only
+    : null;
 }
 
 /** Folding a fold region. A region of the Method seen in an opened call folds at that site. */
@@ -314,11 +320,8 @@ function foldBlock(
   if (isOpenable(index, block.ref)) {
     return foldCall(index, block);
   }
-  // A loop folds its body; a Try its own body and each of its branches.
-  const bodies =
-    block.seq === null
-      ? block.items
-      : [block, ...block.items.filter((item) => item.kind === 'branch')];
+  // Its own body, when it holds one (a loop, a Try), and each of its branches.
+  const bodies = block.seq === null ? block.branches : [block, ...block.branches];
   const items = bodies.flatMap((body) => foldBody(index, body, false, bands)?.items ?? []);
   return items.length === 0
     ? null

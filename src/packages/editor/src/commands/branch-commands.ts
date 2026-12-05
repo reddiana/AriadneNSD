@@ -7,7 +7,14 @@ import { selectedBlocks } from '../state/selection';
 import type { Applies } from './spec';
 import { spec } from './spec';
 import type { Id, Side } from '@ariadne-nsd/core';
-import { addFinally, convertCaseToIf, convertIfToCase, deleteBranch } from '@ariadne-nsd/core';
+import {
+  addFinally,
+  convertCaseToIf,
+  convertIfToCase,
+  deleteBranch,
+  hasBranchStack,
+} from '@ariadne-nsd/core';
+import type { EditorMessage } from '../i18n/messages';
 import type { CommandContext } from './command-helpers';
 import {
   afterDelete,
@@ -22,7 +29,11 @@ export function branchCommands(ctx: CommandContext) {
   const { session, index, content, runInsertBranch } = ctx;
 
   // Branches.
-  const branchInsertSpec = (side: Side, id: string, order: number): CommandSpec =>
+  const branchInsertSpec = (
+    side: Side,
+    id: 'branch.insert' | 'branch.insertBefore',
+    order: number,
+  ): CommandSpec =>
     spec(id, {
       edits: true,
       when: (state) => appliesIf(branchOfSelection(session.tree(), index(), state.selection)),
@@ -34,11 +45,14 @@ export function branchCommands(ctx: CommandContext) {
       },
       menu: { menu: 'diagram', group: 3, order },
       context: ['branchLabel'],
-      // A Try's catches stack downwards: on a catch or the finally the command says so.
-      title: ({ state }) => {
+      // Stacked branches run downwards: on one the command says so in the words of its kind
+      // (a Try: "catch below", "catch above").
+      title: ({ state }): EditorMessage => {
         const branch = branchOfSelection(session.tree(), index(), state.selection);
-        const place = 'value' in branch ? index().branches.get(branch.value) : undefined;
-        return place?.block.kind === 'try' ? `command.${id}.catch` : `command.${id}`;
+        const block = 'value' in branch ? index().branches.get(branch.value)?.block : undefined;
+        return block !== undefined && hasBranchStack(block)
+          ? `command.${id}.${block.kind}`
+          : `command.${id}`;
       },
     });
 

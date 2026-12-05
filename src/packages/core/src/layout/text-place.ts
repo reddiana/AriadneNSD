@@ -1,7 +1,9 @@
-// Where the text of a laid-out block sits and how its lines are aligned, from the layout node
-// alone (ADR-0055, ADR-0030). The inline editor reads this instead of switching on block kinds.
+// Where the text of a laid-out block and the label of a branch sit, from the layout alone
+// (ADR-0055, ADR-0060, ADR-0030). The inline editor reads this instead of switching on block
+// kinds.
+import type { Id } from '../model/types';
 import { geometry } from './geometry';
-import type { Box, LayoutNode } from './types';
+import type { Box, LayoutNode, LayoutResult } from './types';
 
 /** Where a block's own text is drawn, for the inline editor. */
 export type TextPlace = {
@@ -43,4 +45,24 @@ export function blockTextPlace(node: LayoutNode): TextPlace | null {
     case 'missingDefault':
       return null;
   }
+}
+
+/**
+ * Where the label of a branch is drawn, and edited: the label row of an If's or Case's branch, or
+ * right of the word `catch` in a catch's band (R-BLK-16). `null` when the branch is not drawn.
+ */
+export function branchLabelBox(layout: LayoutResult, branch: Id): Box | null {
+  for (const node of layout.nodes) {
+    if (node.kind !== 'try') {
+      continue;
+    }
+    const band = node.bands.find((item) => item.branchId === branch);
+    if (band?.keyword === 'catch') {
+      return band.labelBox;
+    }
+  }
+  return (
+    layout.regions.find((region) => region.kind === 'branchLabel' && region.branchId === branch)
+      ?.box ?? null
+  );
 }

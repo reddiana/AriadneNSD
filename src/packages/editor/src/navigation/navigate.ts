@@ -2,7 +2,8 @@
 // The rules are functions over the drawn order of one diagram. They use the document only, not
 // the DOM, so they are tested in Node. The editor runs them on the shown tree, where folded
 // things count as one and opened call blocks hold their Method's blocks (`shown-index.ts`).
-import type { Block, BranchingBlock, Id } from '@ariadne-nsd/core';
+import type { Block, Id } from '@ariadne-nsd/core';
+import { hasBranchColumns, hasBranchStack } from '@ariadne-nsd/core';
 
 import type { DocIndex } from '../model/doc-index';
 import {
@@ -10,7 +11,6 @@ import {
   branchesOf,
   childSeqs,
   containerOf,
-  isBranching,
   placeOf,
   seqOfBlock,
   visibleOrder,
@@ -277,7 +277,7 @@ function stepUp(index: DocIndex, current: Id): NavigationResult {
   const outer = ancestorsOf(index, previous)
     .slice(1)
     .reverse()
-    .find((id) => isColumns(placeOf(index, id).block) && !mine.includes(id));
+    .find((id) => hasBranchColumns(placeOf(index, id).block) && !mine.includes(id));
   return select(index, outer === undefined ? previous : bottomOf(placeOf(index, outer).block));
 }
 
@@ -292,7 +292,8 @@ function stepDown(index: DocIndex, current: Id): NavigationResult {
     }
     next = firstAfter(index, order, crossing.id);
   }
-  // Leaving a body of a Try downward goes to the band of the next body (R-BLK-16).
+  // Leaving a body of stacked branches downward goes to the band of the next body (a Try,
+  // R-BLK-16).
   const band = bandBelow(index, current, next);
   if (band !== null) {
     return selectLabel(band);
@@ -306,13 +307,14 @@ function stepDown(index: DocIndex, current: Id): NavigationResult {
 }
 
 /**
- * The band below the body of a Try that `current` is at the end of, when the next block (`next`,
- * `undefined` at the end) is outside that body: the next catch, or the finally (R-BLK-16).
+ * The band below the body that `current` is at the end of, in a block whose branches are stacked
+ * (a Try), when the next block (`next`, `undefined` at the end) is outside that body: the next
+ * catch, or the finally (R-BLK-16).
  */
 function bandBelow(index: DocIndex, current: Id, next: Id | undefined): Id | null {
   for (const id of ancestorsOf(index, current).slice(1)) {
     const block = placeOf(index, id).block;
-    if (block.kind !== 'try') {
+    if (!hasBranchStack(block)) {
       continue;
     }
     const here = branchHolding(index, current, id);
@@ -338,7 +340,7 @@ function stepLeft(index: DocIndex, current: Id): NavigationResult {
     return stay;
   }
   const block = container.block;
-  if (isColumns(block) && container.branch !== null) {
+  if (hasBranchColumns(block) && container.branch !== null) {
     const branches = branchesOf(block);
     const column = branches.findIndex((branch) => branch.id === container.branch);
     const left = branches[column - 1];
@@ -351,7 +353,7 @@ function stepLeft(index: DocIndex, current: Id): NavigationResult {
 
 function stepRight(index: DocIndex, current: Id): NavigationResult {
   const container = containerOf(index, current);
-  if (container !== null && isColumns(container.block) && container.branch !== null) {
+  if (container !== null && hasBranchColumns(container.block) && container.branch !== null) {
     const block = container.block;
     const branches = branchesOf(block);
     const column = branches.findIndex((branch) => branch.id === container.branch);
@@ -371,14 +373,6 @@ function stepRight(index: DocIndex, current: Id): NavigationResult {
   return inner === undefined ? stay : select(index, inner.id);
 }
 
-/**
- * Whether a block's branches are drawn side by side, as the columns of an If, Case or parallel
- * block. A Try's bodies are stacked, so the keys go through them as through a loop's.
- */
-function isColumns(block: Block): block is BranchingBlock {
-  return isBranching(block) && block.kind !== 'try';
-}
-
 function stepFromLabel(
   index: DocIndex,
   branchId: Id,
@@ -389,7 +383,7 @@ function stepFromLabel(
     return stay;
   }
   const block = place.block;
-  if (block.kind === 'try') {
+  if (hasBranchStack(block)) {
     return stepFromBand(index, block, branchId, direction);
   }
   switch (direction) {
@@ -413,7 +407,7 @@ function stepFromLabel(
   }
 }
 
-/** The arrow keys on a catch or finally band: the bodies of a Try are stacked (R-BLK-16). */
+/** The arrow keys on the band of a stacked branch: a catch or the finally of a Try (R-BLK-16). */
 function stepFromBand(
   index: DocIndex,
   block: Block,
@@ -543,7 +537,7 @@ function outward(index: DocIndex, start: Id, direction: 'left' | 'right'): Navig
       break;
     }
     const block = container.block;
-    if (!isColumns(block) || container.branch === null) {
+    if (!hasBranchColumns(block) || container.branch === null) {
       continue;
     }
     isInBranch = true;
@@ -567,7 +561,7 @@ function sideOf(
   column: number,
   direction: 'left' | 'right',
 ): NavigationResult | null {
-  if (!isColumns(block)) {
+  if (!hasBranchColumns(block)) {
     return null;
   }
   const branches = branchesOf(block);
@@ -613,7 +607,7 @@ function firstAfter(index: DocIndex, order: ReadonlyArray<Id>, block: Id): Id | 
 function crossed(index: DocIndex, a: Id, b: Id): Block | null {
   for (const id of ancestorsOf(index, a).slice(1)) {
     const block = placeOf(index, id).block;
-    if (!isColumns(block)) {
+    if (!hasBranchColumns(block)) {
       continue;
     }
     const laneOfB = branchHolding(index, b, id);
@@ -640,7 +634,7 @@ function branchHolding(index: DocIndex, id: Id, holder: Id): Id | null {
 function bottomOf(block: Block): Id {
   const children = childSeqs(block);
   // Side by side branches: the leftmost one; stacked bodies (loops, Try): the last one.
-  const child = isColumns(block) ? children[0] : children.at(-1);
+  const child = hasBranchColumns(block) ? children[0] : children.at(-1);
   const last = child?.seq.blocks.at(-1);
   return last === undefined ? block.id : bottomOf(last);
 }

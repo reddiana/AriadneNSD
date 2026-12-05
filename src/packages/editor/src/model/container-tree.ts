@@ -1,6 +1,7 @@
 // The container tree (ADR-0054): the interaction rules' "요소와 컨테이너" as one structure. Every
 // container (diagram, loop block, branching block, branch, fold region, opened call block) is a
-// node whose items are what it holds. A node says what it is, and a fold region that is not drawn
+// node whose items are what lies on its sequence and whose branches are its branches (ADR-0060:
+// a Try has both). A node says what it is, and a fold region that is not drawn
 // (unfolded while the name bands are off) is still a node, marked `isShown: false`, so one walk
 // serves the commands that see it and the ones that do not (rule T4). It is built from the same
 // shown structure the layout draws (core `shownItems`). The shown tree the move keys walk is a
@@ -41,15 +42,19 @@ export type ContainerNode = {
   readonly path: Path;
   readonly parent: ContainerNode | null;
   /**
-   * What it holds, in drawn order: a diagram, loop block, branch, fold region and opened call
-   * block hold blocks and fold regions; a branching block holds its branches.
+   * The blocks and fold regions lying on the sequence it owns, in drawn order: of a diagram, a
+   * block with a body of its own (a loop, a Try), a branch, a fold region and an opened call
+   * block. Empty for a block that owns no sequence.
    */
   readonly items: ReadonlyArray<ContainerNode>;
+  /** The branches of a branching block, in drawn order. Empty for every other node. */
+  readonly branches: ReadonlyArray<ContainerNode>;
   /** The block, for a block node. */
   readonly block: Block | null;
   /**
-   * The sequence the node owns: a diagram's, loop block's or branch's body, or the called
-   * Method's body for an opened call block. `null` for the others.
+   * The sequence the node owns: a diagram's or branch's body, the body a block holds itself (a
+   * loop's, a Try's try body), or the called Method's body for an opened call block. `null` for
+   * the others.
    */
   readonly seq: Seq | null;
   /** The first and last index it takes in the sequence it lies in (a block: the same). */
@@ -75,8 +80,11 @@ export type ContainerTree = {
   readonly nodes: ReadonlyMap<Id, ContainerNode>;
 };
 
-type Draft = { -readonly [K in keyof Omit<ContainerNode, 'items'>]: ContainerNode[K] } & {
+type Draft = {
+  -readonly [K in keyof Omit<ContainerNode, 'items' | 'branches'>]: ContainerNode[K];
+} & {
   items: ContainerNode[];
+  branches: ContainerNode[];
 };
 
 /** Builds the container tree of a document. */
@@ -124,6 +132,7 @@ export function containerTreeOf(doc: Doc): ContainerTree {
       isOpened: false,
       ...part,
       items: [],
+      branches: [],
     };
     nodes.set(node.id, node);
     return node;
@@ -174,7 +183,7 @@ export function containerTreeOf(doc: Doc): ContainerTree {
     for (const inner of childSeqs(block)) {
       const isFolded = isFoldedAt(view.folded, at.prefix, inner.owner);
       if (inner.branch === null) {
-        // A loop block owns its body itself.
+        // The block owns this body itself (a loop, a Try): its items are the node's.
         node.seq = inner.seq;
         node.isFolded = isFolded;
         fill(node, inner.seq, at);
@@ -182,7 +191,7 @@ export function containerTreeOf(doc: Doc): ContainerTree {
       }
       const branch = make(node, at, { kind: 'branch', ref: inner.owner, seq: inner.seq, isFolded });
       fill(branch, inner.seq, at);
-      node.items.push(branch);
+      node.branches.push(branch);
     }
     return node;
   };
