@@ -141,6 +141,11 @@ draft: false
 
 **Title:** Show HN: AriadneNSD – A structure editor for Nassi–Shneiderman diagrams
 
+> [!note]- 한국어 번역
+> Show HN: AriadneNSD – Nassi–Shneiderman 다이어그램을 위한 구조 편집기
+>
+> (참고: "Show HN:"은 만든 사람이 자기 작품을 직접 보여 줄 때 붙이는 HN의 정해진 말머리)
+
 **URL:** https://ariadnensd.com/gallery/
 
 **Text (첫 댓글로 올림):**
@@ -159,9 +164,31 @@ Some background: I'm a backend developer and this is my first frontend app, buil
 
 It's a beta, so the file format may still change before 1.0. Code: https://github.com/reddiana/AriadneNSD (Apache-2.0). Feedback and bug reports are very welcome.
 
+> [!note]- 한국어 번역
+> 안녕하세요 HN, Nassi–Shneiderman 다이어그램(structogram)을 그리는 웹 편집기를 만들었습니다. 70년대에 나온, 상자 안에 상자를 넣는 플로우차트로, 많은 분이 학교에서 만나 보셨을 겁니다.
+>
+> NS 차트가 보여 주는 것은 무엇이든 플로우차트로도 보여 줄 수 있지만, 플로우차트는 자리를 많이 차지합니다. NS 차트는 작게 들어가지만, 손으로 그리려면 연필과 지우개가 있어야 했습니다. 한 번에 맞게 그리는 일은 드물어서, 줄을 맞추려고 지우고 다시 그리기를 되풀이하게 됩니다. 도구 없이는 복잡한 로직을 그리는 것 자체가 어려웠습니다.
+>
+> 상자를 그리지 않습니다. 블록을 골라 반복문이나 분기로 감싸면 레이아웃이 따라옵니다. 키보드로 다 됩니다. 저장 파일은 `.ns.svg`입니다. 어디서나(GitHub README 포함) 그려지는 평범한 SVG이면서 다이어그램도 담고 있어서, 편집기가 다시 열 수 있습니다. 설치도 서버도 없이 브라우저에서 돌고, 파일은 내 디스크에 남으며, 공유 링크는 다이어그램 전체를 URL에 담아 전합니다.
+>
+> 갤러리에는 이것으로 그린 알고리즘 22개가 있습니다. KMP와 union-find부터 레드블랙 트리 삽입, A*, Edmonds–Karp, N-Queens까지요. 하나하나 편집기에서 열립니다. 알고리즘을 중첩된 구조로 읽는 것이 저에게 도움이 되듯 여러분께도 도움이 되는지 궁금합니다.
+>
+> Claude 스킬도 있습니다. "이 함수를 NS 차트로 그려 줘"라고 하면 파일과 링크를 받습니다.
+>
+> 배경을 조금 말씀드리면, 저는 백엔드 개발자이고 이것은 Claude Code로 만든 저의 첫 프론트엔드 앱입니다. 요구사항, 설계 문서, 결정 기록, 세션 기록이 공개되어 있습니다(한국어): https://ariadnensd.com/about
+>
+> 베타라서 1.0 전에 파일 형식이 아직 바뀔 수 있습니다. 코드: https://github.com/reddiana/AriadneNSD (Apache-2.0). 피드백과 버그 리포트를 정말 환영합니다.
+>
+> (참고: "Hi HN"은 Show HN 첫 댓글의 흔한 첫인사. "many of us met in school"은 독자와 같은 기억을 꺼내는 가벼운 말투이고, 끝에 궁금한 점을 묻는 것은 토론을 청하는 Show HN의 관례)
+
 ## 초안 3: Reddit (r/algorithms · r/compsci)
 
 **Title:** I drew 23 classic algorithms as Nassi–Shneiderman diagrams (KMP, red-black insert, A*, max flow…)
+
+> [!note]- 한국어 번역
+> 고전 알고리즘 23개를 Nassi–Shneiderman 다이어그램으로 그려 봤습니다 (KMP, 레드블랙 트리 삽입, A*, 최대 유량…)
+>
+> (참고: Reddit에서는 "I drew …"처럼 자기가 한 일을 1인칭으로 말하는 제목이 흔하고, 제품 이름을 앞세우지 않아 광고로 덜 보임)
 
 **Body:**
 
@@ -170,6 +197,15 @@ Nassi–Shneiderman diagrams show control flow as nested boxes, so loops and bra
 Every diagram opens in the editor if you want to change it or trace it step by step. Which algorithm would you like to see drawn next, and is there one you think this notation makes clearer, or worse?
 
 (Editor: https://ariadnensd.com/, open source under Apache-2.0: https://github.com/reddiana/AriadneNSD)
+
+> [!note]- 한국어 번역
+> Nassi–Shneiderman 다이어그램은 제어 흐름을 중첩된 상자로 보여 줘서, 반복문과 분기가 들여쓰기가 아니라 모양으로 읽힙니다. 이 다이어그램을 그리는 작은 편집기를 만들었고, 그것으로 알고리즘 갤러리를 그렸습니다: https://ariadnensd.com/gallery/
+>
+> 모든 다이어그램은 편집기에서 열리니, 고쳐 보거나 한 단계씩 따라가 보고 싶으면 그렇게 하실 수 있습니다. 다음에는 어떤 알고리즘이 그려진 것을 보고 싶으세요? 그리고 이 표기법 덕분에 더 알기 쉬워진다고, 또는 오히려 더 나빠진다고 생각하는 알고리즘이 있나요?
+>
+> (편집기: https://ariadnensd.com/, Apache-2.0 오픈 소스: https://github.com/reddiana/AriadneNSD)
+>
+> (참고: 끝의 질문은 댓글을 청하는 Reddit의 흔한 마무리. "or worse"를 넣어 비판도 반긴다는 겸손한 어조를 보임)
 
 ## 초안 4: LinkedIn
 
@@ -218,6 +254,28 @@ What I learned
 The requirements, design docs, decision records and session logs are all public (in Korean). I hope it helps anyone curious about building a product together with AI. Links in the first comment.  
 ⠀  
 #NassiShneiderman #NSDiagram #Structogram #NS차트 #Algorithms #ClaudeCode #SoftwareArchitecture #SideProject
+
+> [!note]- 한국어 번역
+> AriadneNSD는 Nassi–Shneiderman 다이어그램(structogram)을 그리는 웹 편집기입니다. NS 차트는 플로우차트와 같은 로직을 훨씬 적은 지면에 보여 주지만, 손으로 그리려면 줄을 맞추고 지우기를 되풀이해야 해서 복잡한 로직은 그리기 어려웠습니다. AriadneNSD로는 복잡한 알고리즘도 NS 차트로 WYSIWYG하게 쉽게 그릴 수 있습니다.
+>
+> 저장한 .ns.svg 파일은 다이어그램 구조를 메타데이터로 담은 SVG입니다. README 같은 어느 Markdown 문서에서나 그림으로 보이고, 편집기로 다시 열어 편집할 수 있습니다.
+>
+> 빈 저장소에서 시작해 6주 반, 58번의 세션이 걸렸습니다.
+> - 코드를 쓰기 전에 요구사항과 아키텍처를 정의했습니다
+> - 결정은 ADR(아키텍처) 40건 · DR(그 밖) 22건으로 기록되어 있습니다
+> - Claude의 말만으로 판단하기 어려울 때는 시안을 그리게 했습니다(70개쯤)
+> - 단위 · 통합 테스트 1,685개, E2E 테스트 83개
+>
+> 배운 것
+> - Claude에게 많이 맡길수록 문서가 더 중요해졌습니다. Claude는 세션 사이에 기억이 없고, 어제 하던 일을 이어 가게 해 주는 것은 문서입니다.
+> - 저는 무엇을 왜 만들지 정했고, 구현과 검사는 Claude 에이전트들이 병렬로 했습니다.
+> - Claude와의 협업은 예전에 인도의 Global Delivery Center(GDC)와 함께 성공적으로 이끌었던 프로젝트와 많이 닮았습니다. 지금까지의 결론: GDC와 일하는 것과 AI와 일하는 것은 같은 원리 위에 있습니다.
+>
+> 요구사항, 설계 문서, 결정 기록, 세션 기록이 모두 공개되어 있습니다(한국어). AI와 함께 제품을 만드는 일이 궁금한 분께 도움이 되면 좋겠습니다. 링크는 첫 댓글에.
+>
+> #NassiShneiderman #NSDiagram #Structogram #NS차트 #Algorithms #ClaudeCode #SoftwareArchitecture #SideProject
+>
+> (참고: 위 한국어 본문을 영어로 옮긴 것이라 뜻은 같음. "Links in the first comment"는 LinkedIn이 링크 든 글의 노출을 줄여 링크를 첫 댓글에 두는 관례)
 
 **첫 댓글:**
 
@@ -340,6 +398,16 @@ App: https://ariadnensd.com/
 Algorithm gallery: https://ariadnensd.com/gallery/
 
 #NassiShneiderman #NSDiagram #Structogram 
+
+> [!note]- 한국어 번역
+> AriadneNSD는 Nassi–Shneiderman 다이어그램(structogram)을 그리는 웹 편집기입니다. NS 다이어그램은 플로우차트와 같은 로직을 훨씬 적은 지면에 보여 주지만, 손으로 그리려면 줄을 맞추고 지우기를 되풀이해야 해서 복잡한 로직은 그리기 어려웠습니다. AriadneNSD로는 복잡한 알고리즘도 NS 차트로 WYSIWYG하게 쉽게 그릴 수 있습니다.
+>
+> 저장한 .ns.svg 파일은 다이어그램 구조를 메타데이터로 담은 SVG입니다. README 같은 어느 Markdown 문서에서나 그림으로 보이고, 편집기로 다시 열어 편집할 수 있습니다.
+>
+> 앱: https://ariadnensd.com/
+> 알고리즘 갤러리: https://ariadnensd.com/gallery/
+>
+> #NassiShneiderman #NSDiagram #Structogram
 
 - 국문:
 AriadneNSD: 알고리즘을 NS 차트(Nassi–Shneiderman Diagram)로 그리는 웹 편집기입니다. NS 차트는 플로우차트와 같은 로직을 훨씬 적은 지면에 담지만, 손으로 그리려면 줄을 맞추고 지우기를 되풀이해야 해서 복잡한 로직은 그리기 어려웠습니다. AriadneNSD에서는 복잡한 알고리즘도 화면에 보이는 그대로(WYSIWYG) NS 차트로 쉽게 그릴 수 있습니다.  
