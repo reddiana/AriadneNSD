@@ -163,3 +163,5 @@ updated: 2026-12-02
 - [[2026-12-05-05-cloud-josa-test|2026-12-05 클라우드 회의실: 첫 시험, 한국어 알림의 조사 (BUG-26, DR-0026 ④)]]
 - [[2026-12-05-06-control-room-cloud-test|2026-12-05 상황실: 드래그 UX · 0.8.0 · 클라우드 회의실 첫 시험 (마무리)]]
 - [[2026-12-05-07-ci-path-filter|2026-12-05 상황실: 문서만 바뀌면 CI를 건너뜀 (마무리)]]
+- [[2026-12-05-08-claude-md-diet|2026-12-05 회의실: CLAUDE.md 줄이기 (36KB → 8.3KB, rules · skill)]]
+- [[2026-12-05-09-control-room-bureau-trim|2026-12-05 상황실: CLAUDE.md · project-memory · outbox 줄이기]]
