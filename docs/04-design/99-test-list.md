@@ -91,7 +91,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 | T-1384 | 선택한 것이 없으면 감싸기 ▾가 흐리고, 누르면 목록을 열지 않고 상태 표시줄에 이유를 알린다 | [[ux-decisions\|UX TB3]] |
 | T-1443 | 이름 호출에서 gd는 그 Method를 만들고 그리로 간다. 컨텍스트 메뉴에도 있고, 실행 취소 한 번으로 되돌린다 | [[01-requirements#^r-edit\|R-EDIT-26]], [[ux-decisions\|UX CB15]] |
 | T-1456 | 컨텍스트 메뉴의 "Method 풀어 넣고 지우기"는 블록들을 호출 자리에 넣고 Method를 지운다. 실행 취소 한 번으로 되돌린다 | [[01-requirements#^r-edit\|R-EDIT-27]], [[ux-decisions\|UX CB16]] |
-| T-2875 | a y inserts a Try and opens its first catch label; "finally 더하기" from the palette; the saved file holds both | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2875 | a y inserts a Try and selects the empty block of its try body; Enter on the Try opens its first catch label; "finally 더하기" from the palette; the saved file holds both | [[01-requirements#^r-blk\|R-BLK-16]] |
 
 ^t-apps-web-e2e-editing-spec-ts
 
