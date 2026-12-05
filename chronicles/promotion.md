@@ -29,7 +29,7 @@ draft: false
 | 순서 | 곳 | 말 | 메모 |
 | --- | --- | --- | --- |
 | 1 | GeekNews (news.hada.io) "Show GN" | 한국어 | 한국 개발자의 첫 반응. 만든 사람이 직접 소개하는 글은 Show GN으로 |
-| 2 | Hacker News "Show HN" | 영어 | 평일 미국 오전(한국 밤 10시 ~ 자정)에. 올린 뒤 몇 시간은 댓글에 답할 수 있을 때 |
+| ~~2~~ | ~~Hacker News "Show HN"~~ | 영어 | 뺌(2026-12-05, 메인테이너: "안할래요"). HN 가이드라인이 AI가 쓰거나 다듬은 글을 금지한다("Don't post generated text or AI-edited text."). 메인테이너가 영어로 직접 쓰지 않으면 올릴 수 없음 → [[2026-12-05-15-show-hn]] |
 | 3 | Reddit r/algorithms, r/compsci | 영어 | 자기 홍보 규칙을 먼저 읽기. 갤러리 그림 한 장을 앞세움 |
 | 4 | Reddit r/programming, Lobsters | 영어 | Lobsters는 초대가 있어야 글을 씀 |
 | 따로 | LinkedIn | 한국어 + 영어 | 순서와 상관없이. 보는 사람이 1촌(동료 · 지인)이라 다른 곳과 겹치지 않음. 제품이 아니라 "백엔드 개발자가 Claude Code와 처음 만든 프론트엔드 앱"을 앞세움(2026-11-22 메인테이너) → [[#초안 4: LinkedIn]] |
@@ -71,6 +71,9 @@ draft: false
 → 규칙: [GeekNews 이용법](https://news.hada.io/guidelines), [Show GN 안내](https://news.hada.io/blog/show), [시작하기](https://news.hada.io/start)
 
 ### 2. Hacker News (Show HN)
+
+> [!warning] 하지 않기로 함(2026-12-05)
+> HN 가이드라인은 AI가 쓰거나 다듬은 글을 금지한다. 아래 안내와 [[#초안 2: Hacker News (Show HN)]]는 메인테이너가 영어로 직접 쓰게 되면 다시 본다.
 
 1. https://news.ycombinator.com/login 에서 "Create Account"로 가입한다(아이디 · 비밀번호만). 2주쯤 댓글로 참여한다.
 2. 올리는 때: 평일 미국 오전(한국 밤 10시 ~ 자정). 그 뒤 몇 시간 답할 수 있는 날로.
@@ -134,6 +137,8 @@ draft: false
 
 ## 초안 2: Hacker News (Show HN)
 
+(Claude가 쓴 영어라 HN 가이드라인("Don't post generated text or AI-edited text.")에 걸려 그대로는 올리지 않는다. 숫자는 2026-11-22 기준이고, 갤러리는 2026-12-05에 23개)
+
 **Title:** Show HN: AriadneNSD – A structure editor for Nassi–Shneiderman diagrams
 
 **URL:** https://ariadnensd.com/gallery/
@@ -156,7 +161,7 @@ It's a beta, so the file format may still change before 1.0. Code: https://githu
 
 ## 초안 3: Reddit (r/algorithms · r/compsci)
 
-**Title:** I drew 22 classic algorithms as Nassi–Shneiderman diagrams (KMP, red-black insert, A*, max flow…)
+**Title:** I drew 23 classic algorithms as Nassi–Shneiderman diagrams (KMP, red-black insert, A*, max flow…)
 
 **Body:**
 
@@ -420,8 +425,8 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 ## 올리기 전에 확인할 것
 
-- [ ] 갤러리가 사이트에 있고, 22개 모두 "편집기에서 열기"가 열림
-- [ ] 글의 숫자(22개)와 이름이 갤러리와 같음
+- [ ] 갤러리가 사이트에 있고, 23개 모두 "편집기에서 열기"가 열림
+- [ ] 글의 숫자(2026-12-05에 23개)와 이름이 갤러리와 같음
 - [ ] 갤러리 주소로 공유했을 때의 미리보기 그림(OG 이미지)
 - [ ] 휴대폰에서 갤러리와 앱이 열림
 
