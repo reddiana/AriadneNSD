@@ -85,6 +85,7 @@ kbd { background: var(--panel); border: 1px solid var(--line); border-bottom-wid
     <p class="lede">물음: Structorizer의 <code>.nsd</code> 파일을 <b>어떻게 열고, 어떻게 다시 <code>.nsd</code>로 낼지</b>. 계기는 한 사용자 사례입니다. 교수가 과제를 Structorizer의 <code>.nsd</code>로 나눠 줍니다(r/informatik, Reddit 홍보 회의실이 찾음). 메인테이너가 새 요구사항으로 올렸습니다(2026-12-05).</p>
     <p class="lede"><b>지금까지 정한 것:</b> 요구사항 <code>R-EXP-05</code> "Structorizer <code>.nsd</code> 파일 가져오기"가 <code>P2</code>입니다. 파일 형식 명세 1장은 "<code>.nsd</code>는 이 형식이 아니다. 가져오기 대상으로만 취급한다"입니다. ADR-0006은 우리 확장자를 <code>.ns</code> · <code>.ns.svg</code>로 정해 Structorizer와 겹치지 않게 했습니다.</p>
     <p class="lede"><b><code>.nsd</code> 형식</b>(Structorizer의 소스(3.32판) <code>XmlGenerator.java</code> · <code>NSDParser.java</code>로 확인): UTF-8 XML이고 <b>파일 하나에 다이어그램 하나</b>(<code>&lt;root&gt;</code>)입니다. 블록에는 id가 없고, 블록마다 <code>text</code> · <code>comment</code> · <code>color</code> · <code>disabled</code>가 있습니다. 여러 줄 글은 <code>"줄1","줄2"</code>처럼 속성 하나에 들어갑니다.</p>
+    <p class="lede"><b>정함(메인테이너, 2026-12-05): Q1 1번, Q2 1번, Q3 1번, Q5 1번. Q4는 어느 안도 아니고 "Try를 만듭시다."</b> → Try 블록을 새로 만들고 <code>.nsd</code>의 Try는 그 블록으로 오갑니다(시안 M109).</p>
     <p class="lede">번호 딱지는 선택지 번호, ★는 Claude의 추천입니다. 물음은 다섯이고 서로 따로 고를 수 있습니다.</p>
   </div>
 

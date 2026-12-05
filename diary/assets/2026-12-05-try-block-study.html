@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M109 Try 블록</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* M108과 같은 틀. 블록 색은 시각 디자인 명세의 밝은 기본 테마 값 */
+:root {
+  --bg: #eef1f6; --panel: #ffffff; --fg: #1c2230; --muted: #5a6476; --line: #d4dbe6;
+  --accent: #2c55c9; --pick: #1d7a46; --pick-soft: #e3f3e8; --warn: #a8501a; --box: #f5f7fb;
+  --font: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans KR', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --box: #222833; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --box: #222833; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.65; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); margin: 0; }
+main { max-width: 1500px; margin-inline: auto; display: grid; gap: 44px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.lede, .q { color: var(--muted); max-width: 96ch; }
+.lede b, .q b { color: var(--fg); font-weight: 600; }
+section { display: grid; gap: 14px; min-width: 0; }
+.part { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
+.cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.card.pick { border-color: var(--pick); box-shadow: inset 0 0 0 1px var(--pick); }
+.card header { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.tag { font-family: var(--mono); font-size: 13px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 6px; padding: 1px 9px; }
+.badge { font-size: 11.5px; font-weight: 600; color: var(--pick); background: var(--pick-soft); border-radius: 999px; padding: 1px 9px; }
+.card ul { margin: 0; padding-left: 1.2em; font-size: 13.5px; color: var(--muted); display: grid; gap: 3px; }
+.card li b { color: var(--fg); font-weight: 600; }
+.bad { color: var(--warn); font-weight: 600; }
+.good { color: var(--pick); font-weight: 600; }
+.strip { display: flex; flex-wrap: wrap; gap: 14px 10px; align-items: center; }
+.frame { margin: 0; display: grid; gap: 4px; justify-items: center; }
+.frame figcaption { font-size: 12.5px; color: var(--muted); line-height: 1.4; text-align: center; max-width: 280px; }
+.frame figcaption b { color: var(--fg); font-weight: 600; }
+.fig { background: #ffffff; border: 1px solid var(--line); border-radius: 6px; padding: 10px; position: relative; color: #151a22; }
+.fig svg { display: block; max-width: 100%; height: auto; }
+.num { position: absolute; top: -12px; left: -12px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font: 600 15px/28px var(--mono); text-align: center; }
+.arrow { color: var(--accent); font-size: 22px; line-height: 1; padding: 0 2px; }
+.json { font: 12px/1.5 var(--mono); white-space: pre; margin: 0; }
+.json .hl { background: #fde7d4; color: #8a3a0c; border-radius: 3px; padding: 0 2px; }
+.json .ok { background: #dff1e5; color: #155c34; border-radius: 3px; padding: 0 2px; }
+table { border-collapse: collapse; font-size: 13.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 12px; text-align: left; vertical-align: top; }
+th { background: var(--box); font-weight: 600; }
+.tablewrap { overflow-x: auto; max-width: 100%; }
+.sum { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; display: grid; gap: 8px; max-width: 96ch; }
+.sum ol, .sum ul { margin: 0; padding-left: 1.3em; display: grid; gap: 5px; font-size: 14px; }
+code, kbd { font-family: var(--mono); font-size: 12.5px; }
+kbd { background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; }
+/* 편집기 창의 축소 모형 */
+.win { width: 270px; font-size: 12px; color: #151a22; display: grid; gap: 0; border: 1px solid #c9d1de; border-radius: 6px; overflow: hidden; background: #fff; }
+.win .bar { background: #f3f5f9; border-bottom: 1px solid #dde3ec; padding: 4px 8px; display: flex; gap: 8px; align-items: baseline; }
+.win .bar .menus { color: #5a6476; }
+.win .bar .name { margin-left: auto; font-weight: 600; }
+.win .bar .dot { color: #a8501a; }
+.win .body { padding: 8px; min-height: 54px; display: grid; place-items: center; color: #5a6476; }
+.win .status { border-top: 1px solid #dde3ec; background: #f8f9fb; padding: 4px 8px; color: #1c2230; line-height: 1.4; }
+.win .status.warn { background: #fdf1e6; color: #7a3a10; }
+.dlg { width: 270px; font-size: 12px; color: #151a22; border: 1px solid #c9d1de; border-radius: 8px; background: #fff; padding: 10px 12px; display: grid; gap: 6px; box-shadow: 0 2px 8px rgba(20,30,50,.12); }
+.dlg b { font-weight: 600; }
+.dlg .btns { display: flex; gap: 6px; justify-content: flex-end; }
+.dlg .btns span { border: 1px solid #c9d1de; border-radius: 5px; padding: 1px 9px; }
+.dlg .btns span.main { background: #2c55c9; color: #fff; border-color: #2c55c9; }
+.menu { font-size: 12.5px; min-width: 230px; display: grid; gap: 1px; color: #151a22; }
+.menu .mh { font-size: 11.5px; color: #5a6476; padding: 0 6px 4px; border-bottom: 1px solid #e2e6ee; margin-bottom: 2px; }
+.menu span { padding: 2px 8px; border-radius: 4px; }
+.menu span.new { background: #e3f3e8; color: #155c34; font-weight: 600; }
+.files { font: 12px/1.6 var(--mono); color: #151a22; }
+</style>
+
+<main>
+  <div>
+    <h1>M109 · Try 블록</h1>
+    <p class="lede">물음: <b>예외 처리 블록(Try)</b>을 어떤 모양과 규칙으로 만들지. M108의 Q4("우리에게 없는 Try를 어떻게")에 메인테이너가 "Try를 만듭시다."라고 답했습니다(2026-12-05). Structorizer의 <code>.nsd</code>를 가져오면 Try가 Try로 들어오고, 내보내면 Try로 나갑니다.</p>
+    <p class="lede"><b>Structorizer의 Try</b>(소스 <code>Try.java</code>와 사용자 안내서로 확인): 3.29-07부터 있고, 안내서가 스스로 "표준이 아님(NS 기호 · DIN 66261에 없음), 실험적"이라고 합니다. 칸은 셋입니다: try 본문, <b>catch 하나</b>(블록의 글이 예외 변수 <code>e</code>, 여러 catch는 없음), finally(<b>비면 그리지 않음</b>, 3.30-15부터 "비어도 보이기" 설정). catch 본문은 한 단 더 들여 쓰고 왼쪽에 작은 <code>&gt;</code> 표시를 둡니다. 던지기는 따로 블록이 없고 탈출 블록(<code>throw x</code>)입니다.</p>
+    <p class="lede">번호 딱지는 선택지 번호, ★는 Claude의 추천입니다. 물음은 넷이고 하나씩 묻습니다. 끝에 확인만 할 것(C1 ~ C5)이 있습니다.</p>
+  </div>
+
+  <section>
+    <span class="part">Q1</span>
+    <h2>Q1. 모양</h2>
+    <p class="q">예는 파일을 읽어 합을 내고, 실패하면 알리고, 언제나 파일을 닫는 Method입니다. 색은 시안용이고 테마의 새 색 이름은 구현 때 정합니다.</p>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>머리 띠 셋과 왼쪽 띠 (반복 블록의 말투)</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="strip" id="s1"></div>
+        <ul>
+          <li><b>try · catch e · finally가 전폭 띠</b>이고, 본문은 왼쪽 띠만큼 들어갑니다. 반복 블록(While)의 "머리 띠 + 왼쪽 띠"를 세 번 쌓은 모양이라 새로 배울 것이 적습니다.</li>
+          <li>Structorizer와 같은 순서 · 같은 낱말이라 <code>.nsd</code>를 오가도 알아봅니다.</li>
+          <li>반복과 헷갈리지 않게 띠의 색을 따로 둡니다(그림의 연한 보라). 맨 아래를 닫는 띠는 두지 않습니다(While처럼).</li>
+          <li>띠를 클릭하면: try 띠는 블록 전체, catch 띠는 글(예외 변수) 편집, finally 띠는 그 칸(분기) 선택.</li>
+        </ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>try 본문을 점선으로 감싸고 catch · finally는 띠</h3></header>
+        <div class="strip" id="s2"></div>
+        <ul>
+          <li>"지키는 구역"이 눈에 바로 띕니다.</li>
+          <li><span class="bad">점선은 지금 편집 표시(드롭 · 접기)에 쓰는 말이라 저장 그림에서 뜻이 겹칩니다.</span> 흑백 인쇄에서 점선이 흐릿합니다.</li>
+        </ul>
+      </article>
+      <article class="card"><header><span class="tag">3번</span><h3>가로 칸 셋 (병렬 처리의 말투)</h3></header>
+        <div class="strip" id="s3"></div>
+        <ul>
+          <li>폭은 넓어지고 높이는 낮습니다.</li>
+          <li><span class="bad">"셋이 나란히(동시에) 돈다"로 읽힙니다.</span> 실제로는 try → (실패하면) catch → finally 순서입니다.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Q2</span>
+    <h2>Q2. catch는 하나인가, 여럿인가</h2>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>하나</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="strip" id="c1"></div>
+        <ul>
+          <li>Structorizer · <code>.nsd</code>와 같아 오가도 잃는 것이 없습니다. 교과서의 예외 처리 예제는 대개 catch 하나입니다.</li>
+          <li>여러 예외를 가려야 하면 catch 본문에 If · Case를 둡니다.</li>
+          <li>나중에 여럿으로 넓히려면 모델 · 형식을 한 번 더 바꿉니다.</li>
+        </ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>여럿 (Java <code>catch</code> · Python <code>except</code>처럼)</h3></header>
+        <div class="strip" id="c2"></div>
+        <ul>
+          <li>코드와 그대로 맞습니다(<code>catch (IOException e)</code>, <code>catch (NumberFormatException e)</code>).</li>
+          <li>catch 띠를 Case의 분기처럼 더하고 지우고 옮깁니다(분기 라벨 선택의 조작).</li>
+          <li><span class="bad"><code>.nsd</code>로 내보내면 첫 catch만 Try의 catch가 됩니다</span>(나머지는 그 catch 본문 안의 Case로 바꿔 내거나 잃음 — 정해야 함). 조작 규칙 · 테스트가 더 큽니다.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Q3</span>
+    <h2>Q3. finally가 없을 때</h2>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>있을 수도 없을 수도: 없으면 그리지 않고, 명령으로 더하고 지운다</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="strip" id="f1"></div>
+        <ul>
+          <li>새 Try는 <b>try · catch만</b>으로 들어옵니다. finally는 Case의 default처럼 "분기 더하기"(<kbd>s</kbd>로 분기 삽입 등 지금의 분기 명령)로 더하고, finally 칸을 선택해 지웁니다.</li>
+          <li>모델은 Case의 <code>otherwise</code>처럼 <code>finally: Branch | null</code>입니다.</li>
+          <li><code>.nsd</code>에서 빈 finally는 없음으로 읽습니다(Structorizer도 비면 그리지 않음).</li>
+        </ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>늘 있음 (비면 빈 블록 하나)</h3></header>
+        <div class="strip" id="f2"></div>
+        <ul>
+          <li>규칙이 가장 단순합니다(분기 명령이 필요 없음).</li>
+          <li><span class="bad">finally가 필요 없는 대부분의 그림에 빈 칸이 남습니다.</span></li>
+        </ul>
+      </article>
+      <article class="card"><header><span class="tag">3번</span><h3>늘 있지만 비면 숨김 (Structorizer식)</h3></header>
+        <ul>
+          <li>Structorizer와 같습니다. <span class="bad">숨은 칸에는 클릭으로 들어갈 수 없어</span> 채우는 길을 따로 두어야 합니다(Structorizer는 대화 상자의 체크박스).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">Q4</span>
+    <h2>Q4. 키와 툴바</h2>
+    <p class="q">지금 종류 글자는 <code>i</code> If · <code>w</code> While · <code>d</code> Do-While · <code>k</code> Case · <code>e</code> 무한 반복 · <code>x</code> 탈출 · <code>t</code> 병렬 처리 · <code>c</code> 호출 · <code>p</code> 처리이고, <code>f</code>는 For를 빼며 비워 두었습니다(ADR-0057). 툴바의 블록 아이콘은 아홉입니다.</p>
+    <div class="cards">
+      <article class="card pick"><header><span class="tag">1번</span><h3>키 <kbd>a</kbd> <kbd>y</kbd>(tr<b>y</b>) · 메뉴 · 팔레트, 툴바에는 넣지 않음</h3><span class="badge">★ Claude의 추천</span></header>
+        <div class="strip" id="k1"></div>
+        <ul>
+          <li><code>t</code>는 병렬 처리(thread)가 쓰고 있어 둘째 글자 <code>y</code>입니다. 감싸기는 <kbd>s</kbd> <kbd>y</kbd>.</li>
+          <li>툴바의 아홉은 NS 차트 표준의 블록과 호출입니다. 표준이 아닌 Try는 다이어그램 › 삽입 · 감싸기 ▾ · 컨텍스트 메뉴 · 커맨드 팔레트 · 드래그 감싸기 메뉴에 둡니다(Structorizer도 "간단한 툴바"에서는 뺌).</li>
+        </ul>
+      </article>
+      <article class="card"><header><span class="tag">2번</span><h3>위와 같고, 툴바에도 열째 아이콘</h3></header>
+        <div class="strip" id="k2"></div>
+        <ul>
+          <li>마우스로 바로 넣고 끌어 놓을 수 있습니다.</li>
+          <li><span class="bad">툴바가 한 칸 길어지고</span>(좁은 화면에서 한 줄 더 접힐 수 있음), 자주 쓰지 않는 블록이 표준 블록과 나란히 섭니다(TB1에서 For를 뺀 까닭과 같음).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <span class="part">확인만</span>
+    <h2>확인만 할 것</h2>
+    <div class="tablewrap"><table>
+      <tr><th></th><th>Claude가 할 것</th></tr>
+      <tr><td>C1 글</td><td>Try 블록의 글(<code>text</code>)은 catch 띠의 <b>예외 변수</b>(<code>e</code>, <code>IOException e</code>)입니다. 띠에는 고정 낱말 <code>catch</code> 뒤에 붙여 보입니다. 새로 넣으면 catch 글의 인라인 에디터를 바로 엽니다. 비워 두면 <code>catch</code>만 보입니다.</td></tr>
+      <tr><td>C2 고정 낱말</td><td><code>try</code> · <code>catch</code> · <code>finally</code>는 코드의 키워드라 그림 문구의 언어(영어 · 한국어 · 독일어)와 상관없이 영어 그대로 씁니다.</td></tr>
+      <tr><td>C3 감싸기 · 풀기</td><td>감싸면 선택한 블록이 try 본문에, 빈 블록이 catch 본문에 들어갑니다. 풀면 try 본문만 남고 catch · finally 본문은 지웁니다(If를 풀 때 거짓 분기와 같음 — 지금 규칙을 따름).</td></tr>
+      <tr><td>C4 던지기</td><td>따로 블록을 두지 않고 탈출 블록에 <code>throw x</code>로 적습니다(Structorizer와 같음).</td></tr>
+      <tr><td>C5 파일 형식</td><td>모델에 <code>kind: "try"</code>가 생기므로 <b>형식 버전을 3</b>으로 올립니다(v2 → v3는 바꿀 것이 없는 마이그레이션). 옛 판은 새 파일을 "앱 업데이트"로 안내합니다 — ADR-0057과 같은 규칙. 요구사항은 새 <code>R-BLK-16</code> "예외 처리(Try) 블록"(<code>P1</code>)입니다.</td></tr>
+    </table></div>
+  </section>
+</main>
+
+<script>
+(() => {
+const C = { line: '#5b77ad', text: '#151a22', muted: '#5a6476', proc: '#edf0f5', loop: '#dce6f6', branch: '#f6ebdc', head: '#e6ecf7', tr: '#ebe4f5' };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const rect = (x, y, w, h, fill, dash) => '<rect x="' + (x + .5) + '" y="' + (y + .5) + '" width="' + w + '" height="' + h + '" fill="' + fill + '" stroke="' + C.line + '"' + (dash ? ' stroke-dasharray="5 3"' : '') + '/>';
+const text = (x, y, s, o) => { o = o || {}; return '<text x="' + x + '" y="' + y + '" fill="' + (o.fill || C.text) + '" font-size="' + (o.size || 12.5) + '"' + (o.bold ? ' font-weight="600"' : '') + (o.anchor ? ' text-anchor="' + o.anchor + '"' : '') + ' font-family="' + (o.sans ? 'IBM Plex Sans KR, sans-serif' : 'IBM Plex Mono, IBM Plex Sans KR, monospace') + '">' + esc(s) + '</text>'; };
+const ROW = 30, STRIP = 22;
+const svg = (w, h, s) => '<svg width="' + (w + 2) + '" height="' + (h + 2) + '" viewBox="0 0 ' + (w + 2) + ' ' + (h + 2) + '">' + s + '</svg>';
+const proc = (x, y, w, t) => rect(x, y, w, ROW, C.proc) + text(x + 8, y + 20, t);
+const kw = (x, y, k, rest) => text(x, y, k, { bold: true }) + (rest ? text(x + (k.length + 1) * 7.6, y, rest) : '');
+const methodHead = (x, y, w, t) => '<path d="M' + (x + .5) + ' ' + (y + 34.5) + ' L' + (x + .5) + ' ' + (y + 14.5) + ' Q' + (x + w / 2) + ' ' + (y + 2) + ' ' + (x + w + .5) + ' ' + (y + 14.5) + ' L' + (x + w + .5) + ' ' + (y + 34.5) + ' Z" fill="' + C.head + '" stroke="' + C.line + '"/>' + text(x + 10, y + 28, t, { bold: true });
+const fig = (inner, cap, n) => '<figure class="frame"><div class="fig">' + (n ? '<span class="num">' + n + '</span>' : '') + inner + '</div><figcaption>' + cap + '</figcaption></figure>';
+const menu = (head, items) => '<div class="menu"><div class="mh">' + head + '</div>' + items.map(([t, c]) => '<span class="' + (c || '') + '">' + t + '</span>').join('') + '</div>';
+const W = 300;
+// sections: [[kw, rest, [body lines]]...]
+function bands(sections, opts) {
+  opts = opts || {}; let y = 0, s = '';
+  if (opts.head) { s += methodHead(0, 0, W, 'sum_file(name)'); y = 34; }
+  if (opts.before) { s += proc(0, y, W, opts.before); y += ROW; }
+  const top = y; let h = 0; for (const [, , body] of sections) h += ROW * (1 + body.length);
+  s += rect(0, top, W, h, C.tr);
+  for (const [k, rest, body] of sections) {
+    s += rect(0, y, W, ROW, C.tr) + kw(8, y + 20, k, rest); y += ROW;
+    for (const b of body) { s += proc(STRIP, y, W - STRIP, b); y += ROW; }
+  }
+  if (opts.after) { s += proc(0, y, W, opts.after); y += ROW; }
+  return svg(W, y, s);
+}
+const T = ['f ← open(name)', 'sum ← sum_lines(f)'], CT = ['print("읽지 못함: " + e)', 'sum ← 0'], F = ['close(f)'];
+const full = [['try', '', T], ['catch', 'e', CT], ['finally', '', F]];
+document.getElementById('s1').innerHTML = fig(bands(full, { head: true, after: 'return sum' }), '머리 띠 셋 + 왼쪽 띠', 1);
+// 2: dashed try
+(function () {
+  let y = 34, s = methodHead(0, 0, W, 'sum_file(name)');
+  s += rect(0, y, W, ROW * 2 + 26, '#ffffff', true) + text(6, y + 13, 'try', { bold: true, size: 11 });
+  s += rect(8, y + 18, W - 16, ROW, C.proc) + text(16, y + 18 + 20, T[0]);
+  s += rect(8, y + 18 + ROW, W - 16, ROW, C.proc) + text(16, y + 18 + ROW + 20, T[1]);
+  y += ROW * 2 + 26;
+  s += rect(0, y, W, ROW, C.tr) + kw(8, y + 20, 'catch', 'e'); y += ROW;
+  for (const b of CT) { s += proc(STRIP, y, W - STRIP, b); y += ROW; }
+  s += rect(0, y, W, ROW, C.tr) + kw(8, y + 20, 'finally', ''); y += ROW;
+  s += proc(STRIP, y, W - STRIP, F[0]); y += ROW;
+  s += proc(0, y, W, 'return sum'); y += ROW;
+  document.getElementById('s2').innerHTML = fig(svg(W, y, s), '점선 = 지키는 구역(그림은 대강)', 2);
+})();
+// 3: columns
+(function () {
+  const WW = 540, cw = WW / 3; let s = methodHead(0, 0, WW, 'sum_file(name)'); let y = 34;
+  s += rect(0, y, WW, ROW, C.tr) + text(8, y + 20, '', {});
+  ['try', 'catch e', 'finally'].forEach((t, i) => { s += text(i * cw + 8, y + 20, t, { bold: true }); });
+  y += ROW;
+  const cols = [T, CT, F]; const rows = 2;
+  cols.forEach((c, i) => { for (let r = 0; r < rows; r++) { s += rect(i * cw, y + r * ROW, cw, ROW, C.proc) + (c[r] ? text(i * cw + 6, y + r * ROW + 20, c[r].length > 22 ? c[r].slice(0, 21) + '…' : c[r], { size: 11.5 }) : ''); } });
+  y += ROW * rows;
+  s += proc(0, y, WW, 'return sum'); y += ROW;
+  document.getElementById('s3').innerHTML = fig(svg(WW, y, s), '<span class="bad">나란히 도는 것처럼 보임</span>', 3);
+})();
+// Q2
+document.getElementById('c1').innerHTML = fig(bands([['try', '', ['n ← parse(s)']], ['catch', 'e', ['n ← 0']]]), 'catch 하나', 1);
+document.getElementById('c2').innerHTML = fig(bands([['try', '', ['n ← parse(s)']], ['catch', 'IOException e', ['print(e)']], ['catch', 'NumberFormatException e', ['n ← 0']], ['finally', '', ['close(f)']]]), 'catch 둘 + finally', 2);
+// Q3
+document.getElementById('f1').innerHTML =
+  fig(bands([['try', '', ['n ← parse(s)']], ['catch', 'e', ['n ← 0']]]), '새 Try: finally 없음', 1) + '<span class="arrow">→</span>' +
+  fig(bands([['try', '', ['n ← parse(s)']], ['catch', 'e', ['n ← 0']], ['finally', '', ['close(f)']]]), '분기 더하기로 finally', 1);
+document.getElementById('f2').innerHTML = fig(bands([['try', '', ['n ← parse(s)']], ['catch', 'e', ['n ← 0']], ['finally', '', ['']]]), '<span class="bad">빈 finally가 늘 남음</span>', 2);
+// Q4
+const ins = [['아래에 삽입 ▸', ''], ['처리 · If · Case · While · Do-While …', ''], ['Try', 'new']];
+document.getElementById('k1').innerHTML =
+  fig('<div class="files">a → 키 힌트<br>i If · w While · d Do-While · k Case<br>e 무한 반복 · x 탈출 · t 병렬 처리<br>c 호출 · p 처리 · <b>y Try</b></div>', '<kbd>a</kbd>를 누르면 보이는 키 힌트', 1) +
+  fig(menu('다이어그램 › 삽입 ▸', [['처리', ''], ['If', ''], ['Case', ''], ['While', ''], ['Do-While', ''], ['무한 반복', ''], ['탈출', ''], ['병렬 처리', ''], ['호출', ''], ['Try', 'new']]), '메뉴 · 팔레트 · 감싸기 ▾', 1);
+document.getElementById('k2').innerHTML =
+  fig('<div class="files">[처리][If][Case][While][Do-While][무한][탈출][병렬][호출]<b>[Try]</b></div>', '툴바 블록 아이콘 열', 2);
+})();
+</script>
+<footer data-license-note style="max-width:1240px;margin:32px auto 0;padding:14px 20px 40px;font-size:13px;line-height:1.6;opacity:.8;border-top:1px solid currentColor">이 페이지는 <a href="https://github.com/reddiana/AriadneNSD" style="color:inherit">AriadneNSD</a>의 시안입니다. 글과 그림은 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" style="color:inherit">CC BY 4.0</a>으로 공개합니다. 출처를 "AriadneNSD (https://github.com/reddiana/AriadneNSD)"로 밝히면 옮기거나 고쳐 쓸 수 있습니다. <span lang="en">A design study from the AriadneNSD project. Text and figures are licensed under CC BY 4.0.</span></footer>
