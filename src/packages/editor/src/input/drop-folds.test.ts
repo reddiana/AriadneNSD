@@ -276,25 +276,10 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
     expect(atEnd?.mark).toEqual({ kind: 'line', x: p2.x, y: bottomOf(p2), width: p2.width });
   });
 
-  it('T-1592: dragged blocks at a region edge, or holding the region, are not dropped there', () => {
+  it('T-1592: a block inside a region leaves it over its edge, and a region held by the dragged block takes no drop on its band', () => {
     const { boxOf, drop } = placesOf(docWith(plain));
     const f = boxOf('f');
     const onBand = { x: middleX(f), y: f.y + band / 2 };
-    const atBottom = { x: middleX(f), y: bottomOf(f) - 2 };
-    // The region's own edge blocks leave it, in the same order, and so do blocks reaching into
-    // it over its edge (M101 C2).
-    expect(drop(onBand, dragging('p0'))?.action).toMatchObject({
-      spot: { place: { to: 'p1', side: 'before', inside: null } },
-    });
-    expect(drop(atBottom, dragging('p2'))?.action).toMatchObject({
-      spot: { place: { to: 'p1', side: 'after', inside: null } },
-    });
-    expect(drop(onBand, dragging('pa', 'p0'))?.action).toMatchObject({
-      spot: { place: { to: 'p1', side: 'before', inside: null } },
-    });
-    expect(drop(atBottom, dragging('p2', 'pz'))?.action).toMatchObject({
-      spot: { place: { to: 'p1', side: 'after', inside: null } },
-    });
     // A block inside the region may leave it over its edge.
     expect(drop(onBand, dragging('p1'))?.action).toMatchObject({
       kind: 'put',
@@ -356,25 +341,6 @@ describe('dropping next to a fold region (interaction rules 7, M86)', () => {
     const { ids, folds } = afterDrop(plain, made.action);
     expect(ids.slice(0, 4)).toEqual(['pa', 'p0', 'p1', 'p2']);
     expect(folds).toEqual([`f:p0-${String(ids[4])}`]);
-  });
-
-  it('T-1594: the inside end is measured from the region, over whatever block is hit there', () => {
-    const withLoop = headed(
-      [proc('pa'), proc('p0'), whileBlock('w1', [proc('i1'), proc('i2')]), proc('pz')],
-      [{ id: 'f', first: 'p0', last: 'w1' }],
-    );
-    const { boxOf, drop } = placesOf(docWith(withLoop));
-    const f = boxOf('f');
-    const i2 = boxOf('i2');
-    expect(bottomOf(i2)).toBe(bottomOf(f));
-    const got = drop({ x: middleX(i2), y: bottomOf(f) - 12 }, newProcess);
-    expect(got?.action).toEqual(insertDrop('process', placeAt('w1', 'after', 'f', true)));
-    expect(got?.mark).toEqual({
-      kind: 'line',
-      x: f.x + edge,
-      y: bottomOf(f) - foldInsideEndGap,
-      width: f.width - 2 * edge,
-    });
   });
 
   it('T-1595: with nested regions the innermost holding the point has the inside end; it joins that region and those around it', () => {

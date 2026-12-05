@@ -602,11 +602,17 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
   it('T-0620: typing keeps the editor at least as high as its field', () => {
     const made = make(three());
     const textarea = editing(made);
-    const height = textarea.style.height;
+    const minHeight = `${String(boxOf(made, 'b1').height)}px`;
+    expect(textarea.style.height).toBe(minHeight);
+    // happy-dom measures no scroll height, so the field is given one.
+    let scrollHeight = 5;
+    Object.defineProperty(textarea, 'scrollHeight', { get: () => scrollHeight });
     textarea.value = 'a\nb';
     textarea.dispatchEvent(new Event('input'));
-    expect(textarea.style.height).toBe(height);
-    expect(height).toBe(`${String(boxOf(made, 'b1').height)}px`);
+    expect(textarea.style.height).toBe(minHeight);
+    scrollHeight = 500;
+    textarea.dispatchEvent(new Event('input'));
+    expect(textarea.style.height).toBe('500px');
   });
 
   it('T-0621: Tab during an IME composition does not switch fields', () => {
@@ -1021,6 +1027,8 @@ describe('CanvasView: dragging blocks (03-editor 3.2, R-EDIT-09)', () => {
     expect(made.canvas.classList.contains('ans-cannot-drop')).toBe(true);
     pointer(made.canvas, 'pointermove', below(made, 'b3'));
     expect(made.canvas.classList.contains('ans-cannot-drop')).toBe(false);
+    pointer(made.canvas, 'pointermove', middleOf(made, 'b1'));
+    expect(made.canvas.classList.contains('ans-cannot-drop')).toBe(true);
     pointer(made.canvas, 'pointermove', { clientX: 2000, clientY: 2000 });
     pointer(made.canvas, 'pointerup', { clientX: 2000, clientY: 2000 });
     expect(blockIds(made)).toEqual(['b1', 'b2', 'b3']);
