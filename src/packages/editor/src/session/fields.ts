@@ -187,10 +187,9 @@ function madeField(index: DocIndex, selection: Selection | null): EditField | nu
       if (hasText(block)) {
         return { kind: 'block', block: block.id };
       }
-      // Without a text, the first branch label where the branches have labels (a Try); a kind
-      // with neither is only selected (an endless loop).
-      const label = firstLabelOf(block);
-      return label === null ? null : { kind: 'branchLabel', branch: label };
+      // Without a text it is only selected: a new one has its empty body block selected before
+      // this (`createdBodyCell`), a wrapped one (a Try, an endless loop) stays selected (UX NB1).
+      return null;
     }
     case 'branchLabel': {
       const place = index.branches.get(selection.branch);

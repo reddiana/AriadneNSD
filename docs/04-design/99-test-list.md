@@ -974,7 +974,7 @@ The Try block in the editor (R-BLK-16, ADR-0058). Vitest · 테스트 29개. 파
 | T-2862 | the label of a catch is drawn after the word catch and read back as selected | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2863 | a y inserts a Try below and selects the empty block of its try body | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2864 | A y inserts a Try above and selects the empty block of its try body | [[01-requirements#^r-blk\|R-BLK-16]] |
-| T-2865 | s y wraps the selection in a Try and opens the first catch label | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2865 | s y wraps the selection in a Try and selects the new Try, opening nothing | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2866 | the menus and the palette have the Try commands, and the toolbar has no Try icon | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2867 | o and O on a catch insert a catch after or before it and open its label | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2876 | on a catch the branch insert commands say catch below and above | [[01-requirements#^r-blk\|R-BLK-16]] |
