@@ -445,7 +445,7 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 ### Mastodon (bildung.social, `#FediLZ`)
 
-글 두 개를 스레드로 잇는다. 첫 글은 그림 없이 짧게, 둘째 글(첫 글에 답글)에 그림 한 장. 서버의 글자 제한은 500자(링크는 길이와 상관없이 23자로 셈)이고, 첫 글 454자 · 둘째 글 401자(문단 사이 빈 줄 포함, 2026-11-29 다시 셈). 자기소개는 성이 드러나는 직업 이름(Softwareentwickler · -in) 대신 동사로 씀(2026-11-29, 메인테이너가 고름).
+글 두 개를 스레드로 잇는다. 첫 글은 그림 없이 짧게, 둘째 글(첫 글에 답글)에 그림 한 장. 서버의 글자 제한은 500자(링크는 길이와 상관없이 23자로 셈)이고, 첫 글 454자 · 둘째 글 470자(문단 사이 빈 줄 포함, 2026-12-06 `.nsd`를 더해 다시 셈). 자기소개는 성이 드러나는 직업 이름(Softwareentwickler · -in) 대신 동사로 씀(2026-11-29, 메인테이너가 고름).
 
 **가입 사유** (가입 양식의 사유 칸)
 
@@ -466,7 +466,7 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 | 올릴 글 | 한국어 대역 |
 | --- | --- |
-| Was schon geht: Blöcke per Tastatur oder Maus einfügen und umschließen · Export als PNG, SVG oder PDF (auch für den Schwarzweißdruck) · Freigabelinks mit reinem Ansichtsmodus. | 지금 되는 것: 키보드나 마우스로 블록을 넣고 감싸기, PNG · SVG · PDF로 내보내기(흑백 인쇄용도), 보기 전용 모드의 공유 링크. |
+| Was schon geht: Structorizer-Dateien (.nsd) öffnen und wieder als .nsd exportieren · Blöcke per Tastatur oder Maus einfügen und umschließen · Export als PNG, SVG oder PDF (auch für den Schwarzweißdruck) · Freigabelinks mit reinem Ansichtsmodus. | 지금 되는 것: Structorizer 파일(.nsd)을 열고 다시 .nsd로 내보내기, 키보드나 마우스로 블록을 넣고 감싸기, PNG · SVG · PDF로 내보내기(흑백 인쇄용도), 보기 전용 모드의 공유 링크. |
 | Beispiele vom euklidischen Algorithmus bis Dijkstra: https://ariadnensd.com/gallery/de/ | 유클리드 호제법부터 다익스트라까지의 예제 |
 | Optional erzeugt ein Claude-Skill aus Code ein Struktogramm. | 선택 기능으로, Claude 스킬이 코드를 Struktogramm으로 그려 줍니다. |
 | Anleitung: https://ariadnensd.com/manual/de/ · Quelltext (Apache-2.0): https://github.com/reddiana/AriadneNSD | 사용법 · 소스 코드 |
@@ -475,11 +475,11 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 ### Bluesky (`#twlz`)
 
-(300자 안, 253자(`ariadnensd.com` 줄 포함). Mastodon 첫 글을 줄임)
+(300자 안, 295자(`ariadnensd.com` 줄 포함, 2026-12-06 `.nsd`를 더해 다시 셈). Mastodon 첫 글을 줄임)
 
 | 올릴 글 | 한국어 대역 |
 | --- | --- |
-| Ich habe einen kostenlosen Open-Source-Struktogramm-Editor für den Browser gebaut: ohne Installation, ohne Anmeldung, Diagramme bleiben lokal. Die deutschen Texte hat eine KI übersetzt – was klingt falsch oder ungewohnt? #twlz #Informatik | 브라우저에서 쓰는 무료 오픈 소스 Struktogramm 편집기를 만들었습니다. 설치 · 가입이 없고 다이어그램은 로컬에 남습니다. 독일어 문구는 AI가 옮겼습니다. 틀리거나 어색한 곳이 있나요? |
+| Ich habe einen kostenlosen Open-Source-Struktogramm-Editor für den Browser gebaut: ohne Installation, ohne Anmeldung, Diagramme bleiben lokal, öffnet auch Structorizer-Dateien (.nsd). Die deutschen Texte hat eine KI übersetzt – was klingt falsch oder ungewohnt? #twlz #Informatik | 브라우저에서 쓰는 무료 오픈 소스 Struktogramm 편집기를 만들었습니다. 설치 · 가입이 없고, 다이어그램은 로컬에 남고, Structorizer 파일(.nsd)도 엽니다. 독일어 문구는 AI가 옮겼습니다. 틀리거나 어색한 곳이 있나요? |
 | ariadnensd.com | |
 
 ### 메일: 메일링 리스트 운영자 · GI 주별 모임 · ZUM
@@ -492,7 +492,7 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | --- | --- |
 | Sehr geehrte Damen und Herren, | 안녕하십니까. |
 | ich arbeite in Korea in der Softwareentwicklung und habe AriadneNSD entwickelt, einen kostenlosen Open-Source-Struktogramm-Editor (angelehnt an DIN 66261), der vollständig im Browser läuft: https://ariadnensd.com/ | 저는 한국에서 소프트웨어 개발 일을 하고, 브라우저에서만 도는 무료 오픈 소스 Struktogramm 편집기(DIN 66261을 참고) AriadneNSD를 만들었습니다. |
-| – keine Installation und keine Anmeldung<br>– die Diagramme bleiben auf dem eigenen Rechner (kein Upload)<br>– Export als PNG und PDF für Arbeitsblätter, Freigabelinks für Schülerinnen und Schüler<br>– Open Source (Apache-2.0) | – 설치 · 가입 없음<br>– 다이어그램은 자기 컴퓨터에 남음(업로드 없음)<br>– 학습지용 PNG · PDF 내보내기, 학생에게 보낼 공유 링크<br>– 오픈 소스(Apache-2.0) |
+| – keine Installation und keine Anmeldung<br>– die Diagramme bleiben auf dem eigenen Rechner (kein Upload)<br>– Structorizer-Dateien (.nsd) öffnen und wieder als .nsd exportieren<br>– Export als PNG und PDF für Arbeitsblätter, Freigabelinks für Schülerinnen und Schüler<br>– Open Source (Apache-2.0) | – 설치 · 가입 없음<br>– 다이어그램은 자기 컴퓨터에 남음(업로드 없음)<br>– Structorizer 파일(.nsd)을 열고 다시 .nsd로 내보내기<br>– 학습지용 PNG · PDF 내보내기, 학생에게 보낼 공유 링크<br>– 오픈 소스(Apache-2.0) |
 | Wäre ein kurzer Hinweis in Ihrer Liste möglich, verbunden mit der Bitte um Rückmeldung? Die deutschen Texte wurden mit einer KI übersetzt; für Hinweise auf Fehler wäre ich besonders dankbar. | 귀 리스트에 의견 요청을 곁들인 짧은 소개를 실어 주실 수 있을까요? 독일어 문구는 AI로 옮겼기 때문에, 틀린 곳을 알려 주시면 특히 감사하겠습니다. |
 | Mit freundlichen Grüßen<br>(이름) | 감사합니다. (이름) |
 
