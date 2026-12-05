@@ -287,7 +287,7 @@ export class CanvasDrag {
     this.host.canvas.classList.remove('ans-is-dragging', 'ans-cannot-drop');
     this.host.dragLabel.style.display = 'none';
     if (isDrop && drag.drop !== null) {
-      runDrop(this.host.session, drag.drop.action);
+      runDrop(this.host.session, { ...drag.drop.action, at: drag.client });
       this.host.focus();
     }
     this.host.schedule();

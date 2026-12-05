@@ -62,8 +62,8 @@ export function dropCommands(ctx: CommandContext) {
    * A new call block dropped at a spot, or on the empty space (`null`): the list of Methods
    * opens there, and the choice goes in as the insert command puts it. Esc puts nothing in.
    */
-  const runCall = async (spot: PutSpot | null): Promise<void> => {
-    const picked = await pickMethod(null);
+  const runCall = async (spot: PutSpot | null, at?: DropAction['at']): Promise<void> => {
+    const picked = await pickMethod(null, at);
     if (picked === null) {
       return;
     }
@@ -101,7 +101,7 @@ export function dropCommands(ctx: CommandContext) {
 
   const run = (action: DropAction): Promise<void> | void => {
     if (action.kind === 'newMethodCall') {
-      return runCall(null);
+      return runCall(null, action.at);
     }
     if (action.kind === 'extract') {
       extractInto(session, content(), action.target);
@@ -123,7 +123,7 @@ export function dropCommands(ctx: CommandContext) {
     // not the label of a new branch.
     const { source, spot } = action;
     if (source.kind === 'newCall') {
-      return runCall(spot);
+      return runCall(spot, action.at);
     }
     if (source.kind === 'new') {
       const kind = source.blockKind;
