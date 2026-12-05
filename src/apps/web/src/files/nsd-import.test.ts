@@ -46,7 +46,7 @@ describe('importing a Structorizer file: the notice', () => {
       'Imported “task.nsd”. Not imported: 1 comment, 1 Try block, 4 unknown elements.',
     );
     expect(notice('en', 'task.nsd', { disabled: 2 })).toBe(
-      'Imported “task.nsd”. Not imported: 2 disabled marks.',
+      'Imported “task.nsd”. Not imported: the disabled state of 2 elements.',
     );
     expect(notice('de', 'task.nsd', { comments: 3, colors: 1 })).toBe(
       '„task.nsd“ importiert. Nicht übernommen: 3 Kommentare, Farben.',

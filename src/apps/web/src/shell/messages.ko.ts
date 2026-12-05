@@ -37,7 +37,7 @@ export const korean: Record<ShellMessageKey, string> = {
   'choice.discard': '버리기',
   'choice.save': '저장',
   'choice.discardAndOpen': '버리고 열기',
-  'drop.hint': '.ns.svg · .ns 파일을 놓으면 엽니다',
+  'drop.hint': '.ns.svg · .ns · .nsd 파일을 놓으면 엽니다',
   'command.share': '공유 링크 복사',
   'notice.shareCopied':
     '공유 링크를 복사했습니다. 링크가 있으면 누구나 이 다이어그램을 볼 수 있습니다.',
