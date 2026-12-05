@@ -11,7 +11,7 @@ export type TextPlace = {
 
 /**
  * The text box and alignment of a block's layout node, or `null` when the node has no single
- * block text (an endless loop, a call block with its own fields, a fold or diagram node).
+ * block text (an endless loop, a Try with its catch labels in `bands`, a call block with its own fields, a fold or diagram node).
  */
 export function blockTextPlace(node: LayoutNode): TextPlace | null {
   switch (node.kind) {
@@ -33,6 +33,7 @@ export function blockTextPlace(node: LayoutNode): TextPlace | null {
     case 'parallel':
       return { box: node.top, align: 'center' };
     case 'endless':
+    case 'try':
     case 'call':
     case 'peek':
     case 'foldedSeq':

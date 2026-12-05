@@ -28,7 +28,7 @@ A JSON Schema of it: https://ariadnensd.com/model.schema.json (the shape only; t
 ```json
 {
   "format": "ariadne-nsd",
-  "version": 2,
+  "version": 3,
   "settings": { "textKind": "plain", "theme": "default", "headStyle": "title", "locale": "en" },
   "diagrams": [
     { "id": "d1", "head": { "kind": "method", "text": "max(a, n)" }, "body": [ ...blocks... ] }
@@ -58,6 +58,7 @@ A body is an array of blocks, drawn top to bottom. The block kinds are {{blockKi
 | Endless loop (no condition) | `{"id":"b7","kind":"endless","body":[...]}` |
 | Exit (break, continue, return) | `{"id":"b8","kind":"exit","text":"break"}` |
 | Parallel (branches run at the same time) | `{"id":"b9","kind":"parallel","text":"","branches":[{"id":"r5","body":[...]},{"id":"r6","body":[...]}]}` |
+| Try (exception handling) | `{"id":"b11","kind":"try","body":[...],"catches":[{"id":"r7","label":"IOException e","body":[...]}],"finally":{"id":"r8","body":[...]}}` |
 | Call | `{"id":"b10","kind":"call","target":{"kind":"named","name":"swap"},"args":"a[i], a[j]","result":""}` |
 
 - `text` is what is written in the block. Use `\n` for more lines. Write it in the user's language or as code.
@@ -67,6 +68,7 @@ A body is an array of blocks, drawn top to bottom. The block kinds are {{blockKi
 - Endless loop: a loop with **no `text`**, for `while (true)` or `loop { }`. The way out is an exit block in its body.
 - Exit: leaves a loop or the function early. Its `text` says how: `break`, `continue`, `return x`. It usually stands in a branch of an If (`if found` → exit `break`). It holds no blocks.
 - Parallel: steps that run at the same time and all end before the next block. Its branches have **no `label`**; give two or more. `text` (optional, `""` for none) is written in the top band, for example `fork` or `for each worker`.
+- Try: exception handling. `body` runs; each catch handles an exception. `catches` needs one or more, each with a `label` (the exception variable or declaration such as `e` or `IOException e`; `""` for none). `finally` (optional, leave it out for none) always runs last. A Try has **no `text`**; the words try, catch and finally are drawn by the block.
 - Call: a call block has **no `text`**. The name it calls goes in `target`, the arguments in `args` (a string). A call block with `text` does not open. `result` receives the return value (`""` for none), drawn as `result ← name(args)`. To call a Method in the same document, use `"target":{"kind":"local","diagram":"d2"}` where `d2` has a `method` head; a Method may call itself (recursion).
 
 ## Rules (a link that breaks one does not open)
@@ -79,12 +81,12 @@ A body is an array of blocks, drawn top to bottom. The block kinds are {{blockKi
 ## Example: find the largest value
 
 ```json
-{"format":"ariadne-nsd","version":2,"settings":{"textKind":"plain","theme":"default","headStyle":"title","locale":"en"},"diagrams":[{"id":"d1","head":{"kind":"method","text":"max(a, n)"},"body":[{"id":"b1","kind":"process","text":"m = a[0]"},{"id":"b2","kind":"while","text":"for i = 1 to n - 1","body":[{"id":"b3","kind":"if","text":"a[i] > m","yes":{"id":"r1","body":[{"id":"b4","kind":"process","text":"m = a[i]"}]},"no":{"id":"r2","body":[{"id":"b5","kind":"process","text":""}]}}]},{"id":"b6","kind":"process","text":"return m"}]}],"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}}
+{"format":"ariadne-nsd","version":3,"settings":{"textKind":"plain","theme":"default","headStyle":"title","locale":"en"},"diagrams":[{"id":"d1","head":{"kind":"method","text":"max(a, n)"},"body":[{"id":"b1","kind":"process","text":"m = a[0]"},{"id":"b2","kind":"while","text":"for i = 1 to n - 1","body":[{"id":"b3","kind":"if","text":"a[i] > m","yes":{"id":"r1","body":[{"id":"b4","kind":"process","text":"m = a[i]"}]},"no":{"id":"r2","body":[{"id":"b5","kind":"process","text":""}]}}]},{"id":"b6","kind":"process","text":"return m"}]}],"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}}
 ```
 
 Its link (envelope `{"name":"max.ns.svg","model":…}`):
 
-https://ariadnensd.com/#ns1.u.%7B%22name%22%3A%22max.ns.svg%22%2C%22model%22%3A%7B%22format%22%3A%22ariadne-nsd%22%2C%22version%22%3A2%2C%22settings%22%3A%7B%22textKind%22%3A%22plain%22%2C%22theme%22%3A%22default%22%2C%22headStyle%22%3A%22title%22%2C%22locale%22%3A%22en%22%7D%2C%22diagrams%22%3A%5B%7B%22id%22%3A%22d1%22%2C%22head%22%3A%7B%22kind%22%3A%22method%22%2C%22text%22%3A%22max%28a%2C%20n%29%22%7D%2C%22body%22%3A%5B%7B%22id%22%3A%22b1%22%2C%22kind%22%3A%22process%22%2C%22text%22%3A%22m%20%3D%20a%5B0%5D%22%7D%2C%7B%22id%22%3A%22b2%22%2C%22kind%22%3A%22while%22%2C%22text%22%3A%22for%20i%20%3D%201%20to%20n%20-%201%22%2C%22body%22%3A%5B%7B%22id%22%3A%22b3%22%2C%22kind%22%3A%22if%22%2C%22text%22%3A%22a%5Bi%5D%20%3E%20m%22%2C%22yes%22%3A%7B%22id%22%3A%22r1%22%2C%22body%22%3A%5B%7B%22id%22%3A%22b4%22%2C%22kind%22%3A%22process%22%2C%22text%22%3A%22m%20%3D%20a%5Bi%5D%22%7D%5D%7D%2C%22no%22%3A%7B%22id%22%3A%22r2%22%2C%22body%22%3A%5B%7B%22id%22%3A%22b5%22%2C%22kind%22%3A%22process%22%2C%22text%22%3A%22%22%7D%5D%7D%7D%5D%7D%2C%7B%22id%22%3A%22b6%22%2C%22kind%22%3A%22process%22%2C%22text%22%3A%22return%20m%22%7D%5D%7D%5D%2C%22view%22%3A%7B%22folded%22%3A%5B%5D%2C%22opened%22%3A%5B%5D%2C%22bands%22%3Atrue%2C%22resultSymbol%22%3A%22%E2%86%90%22%7D%7D%7D
+https://ariadnensd.com/#ns1.u.%7B%22name%22%3A%22max.ns.svg%22%2C%22model%22%3A%7B%22format%22%3A%22ariadne-nsd%22%2C%22version%22%3A3%2C%22settings%22%3A%7B%22textKind%22%3A%22plain%22%2C%22theme%22%3A%22default%22%2C%22headStyle%22%3A%22title%22%2C%22locale%22%3A%22en%22%7D%2C%22diagrams%22%3A%5B%7B%22id%22%3A%22d1%22%2C%22head%22%3A%7B%22kind%22%3A%22method%22%2C%22text%22%3A%22max%28a%2C%20n%29%22%7D%2C%22body%22%3A%5B%7B%22id%22%3A%22b1%22%2C%22kind%22%3A%22process%22%2C%22text%22%3A%22m%20%3D%20a%5B0%5D%22%7D%2C%7B%22id%22%3A%22b2%22%2C%22kind%22%3A%22while%22%2C%22text%22%3A%22for%20i%20%3D%201%20to%20n%20-%201%22%2C%22body%22%3A%5B%7B%22id%22%3A%22b3%22%2C%22kind%22%3A%22if%22%2C%22text%22%3A%22a%5Bi%5D%20%3E%20m%22%2C%22yes%22%3A%7B%22id%22%3A%22r1%22%2C%22body%22%3A%5B%7B%22id%22%3A%22b4%22%2C%22kind%22%3A%22process%22%2C%22text%22%3A%22m%20%3D%20a%5Bi%5D%22%7D%5D%7D%2C%22no%22%3A%7B%22id%22%3A%22r2%22%2C%22body%22%3A%5B%7B%22id%22%3A%22b5%22%2C%22kind%22%3A%22process%22%2C%22text%22%3A%22%22%7D%5D%7D%7D%5D%7D%2C%7B%22id%22%3A%22b6%22%2C%22kind%22%3A%22process%22%2C%22text%22%3A%22return%20m%22%7D%5D%7D%5D%2C%22view%22%3A%7B%22folded%22%3A%5B%5D%2C%22opened%22%3A%5B%5D%2C%22bands%22%3Atrue%2C%22resultSymbol%22%3A%22%E2%86%90%22%7D%7D%7D
 
 ## Example: a Case
 
@@ -117,7 +119,7 @@ Very large diagrams (links over about 8,000 characters) are better as a file. Sa
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="0" height="0" viewBox="0 0 0 0">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="2"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3"><![CDATA[
 ...model JSON...
     ]]></ans:document>
   </metadata>

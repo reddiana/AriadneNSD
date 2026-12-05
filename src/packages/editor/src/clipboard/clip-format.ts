@@ -76,6 +76,25 @@ export function clipToText(clip: Clip, drawn: CallTextContext): string {
           });
         }
         return;
+      case 'try': {
+        textLines('try', depth);
+        block.body.blocks.forEach((inner) => {
+          visit(inner, depth + 1);
+        });
+        for (const item of block.catches) {
+          textLines(item.label === '' ? 'catch' : `catch ${item.label}`, depth);
+          item.body.blocks.forEach((inner) => {
+            visit(inner, depth + 1);
+          });
+        }
+        if (block.finally !== null) {
+          textLines('finally', depth);
+          block.finally.body.blocks.forEach((inner) => {
+            visit(inner, depth + 1);
+          });
+        }
+        return;
+      }
       case 'while':
         textLines(block.text, depth);
         block.body.blocks.forEach((inner) => {

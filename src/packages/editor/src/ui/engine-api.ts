@@ -23,7 +23,7 @@ export type {
   ToolbarBlockKind,
   ToolbarPlace,
 } from '../contracts';
-export { blockKinds } from '../block-kind-ui';
+export { blockKinds, toolbarKinds } from '../block-kind-ui';
 export type { Message } from '../i18n/messages';
 export type { SelectionKind } from '../state/selection';
 export type { ContextMenuRequest, Dialog, Picker, PickerItem } from '../contracts';

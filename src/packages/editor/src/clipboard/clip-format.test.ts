@@ -29,7 +29,7 @@ const drawn = (locale: Locale): CallTextContext => ({
 describe('clipboard formats (03-editor 3.3)', () => {
   it('T-2552 · ADR-0057: a clip copied by an older version, with a For block, reads back as a While', () => {
     const old = clipToJson(clip)
-      .replace('"version": 2', '"version": 1')
+      .replace('"version": 3', '"version": 1')
       .replace('"kind": "while"', '"kind": "for"');
     expect(old).toContain('"kind": "for"');
     const read = clipFromJson(old);

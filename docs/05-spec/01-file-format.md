@@ -5,8 +5,8 @@ aliases:
 tags:
   - spec
 status: 초안
-format-version: 2
-updated: 2026-11-27
+format-version: 3
+updated: 2026-12-05
 ---
 
 # 파일 형식 명세
@@ -19,7 +19,7 @@ updated: 2026-11-27
 - 모델의 구조는 [[01-architecture#4.4 문서 모델]]과 [[01-architecture#4.5 내용과 뷰 상태]]를 따릅니다. 필드 이름과 스키마는 [[01-model]] 설계에서 굳혔습니다(v1, 3장).
 
 > [!warning] 지금 상태
-> 이 명세(현재 버전 2)는 MVP의 코드(`src/packages/core/src/format/`)에 구현되어 있습니다. 웹 1.0 전까지는 형식을 고칠 수 있습니다([[dr-0018-release-stages|DR-0018]]). 버전 2는 For를 While에 합치며 올렸습니다([[0057-merge-for-into-while|ADR-0057]]). 프로토타입이 쓰는 파일(`version: 0`)은 이 형식과 다릅니다(7장).
+> 이 명세(현재 버전 3)는 MVP의 코드(`src/packages/core/src/format/`)에 구현되어 있습니다. 웹 1.0 전까지는 형식을 고칠 수 있습니다([[dr-0018-release-stages|DR-0018]]). 버전 2는 For를 While에 합치며([[0057-merge-for-into-while|ADR-0057]]), 버전 3은 예외 처리(Try) 블록을 더하며([[0058-try-block|ADR-0058]]) 올렸습니다. 프로토타입이 쓰는 파일(`version: 0`)은 이 형식과 다릅니다(7장).
 
 ## 1. 확장자와 판별
 
@@ -31,7 +31,7 @@ updated: 2026-11-27
 1. 확장자는 1차 판별에만 쓴다.
 2. 실제로 열 때는 `<metadata>` 안의 모델 요소가 있는지로 확인한다(내용 기반 판별).
 3. 모델 요소가 없거나 JSON이 손상되었으면 편집 불가로 처리한다. 원본 파일은 덮어쓰지 않는다. 그림 요소를 역해석해 모델을 복원하지 않는다([[01-requirements#^r-fmt|R-FMT-06]]).
-4. `.nsd`(Structorizer)는 이 형식이 아니다. 가져오기 대상으로만 취급한다.
+4. `.nsd`(Structorizer)는 이 형식이 아니다. 새 문서로 가져오고, 다이어그램 하나를 내보낸다(8장).
 
 열지 못한 이유는 넷 가운데 하나다. 셸은 이것으로 사용자에게 보일 말을 고른다(→ [[06-web#1. 파일 열기·저장]]). 어느 경우든 원본은 덮어쓰지 않는다.
 
@@ -73,7 +73,7 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="…" height="…" viewBox="…">
   <metadata>
     <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="2" drawing-sha256="…"><![CDATA[
-{ "format": "ariadne-nsd", "version": 2, … }
+{ "format": "ariadne-nsd", "version": 3, … }
     ]]></ans:document>
   </metadata>
   <style>
@@ -102,7 +102,7 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
 ```json
 {
   "format": "ariadne-nsd",
-  "version": 2,
+  "version": 3,
   "settings": { "textKind": "plain", "theme": "default", "headStyle": "shape", "locale": "ko", "textOutlines": true },
   "diagrams": [
     {
@@ -124,7 +124,7 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
 | --- | --- | --- |
 | `settings` | 문서 설정: 블록 텍스트의 언어([[01-requirements#^r-lay\|R-LAY-06]]), 테마, 헤더 모양([[01-requirements#^r-lay\|R-LAY-10]]), 그림 문구의 언어([[01-requirements#^r-nfr\|R-NFR-04]], [[0041-drawing-locale-in-document\|ADR-0041]]), 텍스트를 외곽선으로 저장([[01-requirements#^r-fmt\|R-FMT-10]]) | 대상 |
 | `diagrams` | 다이어그램의 목록(순서가 있음). 헤더(없음 / Event / Method, [[0021-event-and-method\|ADR-0021]])와 본문 | 대상 |
-| 블록 | 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · 호출(`kind`로 판별하는 유니온 → [[0052-endless-exit-parallel-blocks\|ADR-0052]]). 제어 블록은 분기나 본문으로 블록의 시퀀스(`Seq`)을 합성한다. 시퀀스는 비지 않는다 | 대상 |
+| 블록 | 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · Try · 호출(`kind`로 판별하는 유니온 → [[0052-endless-exit-parallel-blocks\|ADR-0052]], [[0058-try-block\|ADR-0058]]). 제어 블록은 분기나 본문으로 블록의 시퀀스(`Seq`)을 합성한다. 시퀀스는 비지 않는다 | 대상 |
 | 호출 블록 | 호출 대상 Method의 **id**(참조), 인자, 결과. 이름을 입력하는 호출 블록은 id 대신 적은 이름을 가진다(필드는 [[01-model#1.5 호출 블록\|모델 1.5]] → [[01-requirements#^r-blk\|R-BLK-08]]). 이름 문자열을 복사해 갖지 않는다. 참조하던 Method가 없어지면 마지막에 보이던 이름을 입력한 호출 블록이 된다 → [[0022-call-name-follows-head\|ADR-0022]], [[0049-call-without-method-is-named\|ADR-0049]] | 대상 |
 | 접기 영역 | 한 시퀀스 안의 연속된 블록 범위(처음 · 끝 블록의 id)와 이름(없을 수 있음) → [[0017-fold-name-in-model\|ADR-0017]]. 펴 보인 곳의 접기 영역은 그 호출 블록에 속한다([[01-requirements#^r-edit\|R-EDIT-16]]) | 대상 |
 | `view` | 뷰 상태: 접힘, 펴 보기, 이름 띠 보기, 결과 기호 → [[0018-save-as-shown\|ADR-0018]], [[05-editing-commands#실행 취소]] | 대상 아님 |
@@ -182,13 +182,15 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 | 탈출 | `id` · `kind: "exit"` · `text` | 없음 |
 | 병렬 처리 | `id` · `kind: "parallel"` · `text` · `branches` | 없음 (위 띠가 비면 `text: ""`) |
 | 병렬 처리의 분기 (`branches`의 원소) | `id` · `body` · `folds` | `folds`는 비면. `label`은 없다(있으면 깨진 파일) |
+| Try | `id` · `kind: "try"` · `body` · `folds` · `catches` · `finally` | `folds`는 비면, `finally`는 없으면 (`catches`는 하나 이상) |
+| Try의 catch (`catches`의 원소) | `id` · `label` · `body` · `folds` | `folds`는 비면 (`label`은 예외 변수나 선언, 비어도 적음) |
 | 호출 | `id` · `kind: "call"` · `target` · `args` · `result` · `siteFolds` | `siteFolds`는 비면 |
 | `target` | `kind` 다음에 그 종류의 필드 ([[01-model#1.5 호출 블록]]): `local`은 `diagram`, `named`는 `name`. 예전 파일의 `lost`(`lastName`, 선택 `file`)와 `external`(`file` · `diagram` · `lastName`)은 `lastName`을 `name`으로 한 `named`로 읽고, 저장할 때는 `named`로 쓴다 → [[0049-call-without-method-is-named\|ADR-0049]] | 없음 |
 | 접기 영역 (`folds`의 원소) | `id` · `first` · `last` · `name` | `name`은 없으면 |
 | 펴 보인 곳의 접기 영역 | `id` · `via` · `first` · `last` · `name` | `name`은 없으면 |
 | `view` | `folded` · `opened` · `bands` · `resultSymbol`(`"←"` \| `"="`) | 없음 (빈 목록도 적음) |
 
-- **시퀀스(`Seq`)는 따로 객체를 두지 않는다.** 시퀀스는 언제나 한 주인(다이어그램 · 분기 · 반복 블록 · 무한 반복)의 하나뿐인 본문이라, 블록의 배열을 주인의 `body`에, 그 시퀀스의 접기 영역을 주인의 `folds`에 둔다. 그래서 파일이 한 겹 얕고, 접기 영역이 없는 문서에는 `folds`가 보이지 않는다.
+- **시퀀스(`Seq`)는 따로 객체를 두지 않는다.** 시퀀스는 언제나 한 주인(다이어그램 · 분기 · 반복 블록 · 무한 반복 · Try의 try 본문)의 하나뿐인 본문이라, 블록의 배열을 주인의 `body`에, 그 시퀀스의 접기 영역을 주인의 `folds`에 둔다. 그래서 파일이 한 겹 얕고, 접기 영역이 없는 문서에는 `folds`가 보이지 않는다.
 - **id**는 종류마다의 접두사와 1 이상의 정수(앞에 0 없음)다: 다이어그램 `d`, 블록 `b`, 분기 `r`, 접기 영역 `f`(펴 보인 곳의 것도) → [[01-model#1.7 id]]. 이 형식이 아니면 깨진 파일이다. 블록을 가리키는 참조(접기 영역의 `first` · `last` 등)도 형식만 검사한다.
 - **정의되지 않은 키**가 있는 객체는 깨진 파일(`damaged`)로 거부한다. 정의되지 않은 키를 버리고 열면 "열고 바로 저장하면 그대로"([[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실|QA-04]])를 지킬 수 없기 때문이다. 생략하는 목록을 빈 목록으로 적은 것(`"folds": []`)은 받는다(저장할 때는 생략한다).
 - **`textKind`**: 블록 텍스트의 언어. 값은 `"plain"`(일반 텍스트) · `"c"` · `"cpp"` · `"java"` · `"javascript"`(JavaScript · TypeScript) · `"python"` · `"bash"`다. 새 문서는 `"plain"`이다. 언어는 구문 강조의 색만 정하고 글꼴과 레이아웃은 바꾸지 않는다 → [[0042-text-kind-keeps-block-font|ADR-0042]]. 언어를 더해도 형식의 버전은 그대로다. 지원하지 않는 값(뒤의 버전이 더한 언어)을 만나면 모델에는 `"plain"`을 두고, 받은 값은 모델 밖에 따로 보존한다(`editor`의 세션이 가진다 → [[03-editor#2. 상태와 선택]]). 저장할 때 모델의 값이 아직 `"plain"`이면 보존한 값을 그대로 기록한다.
@@ -206,7 +208,7 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 ```json
 {
   "format": "ariadne-nsd",
-  "version": 2,
+  "version": 3,
   "settings": { "textKind": "plain", "theme": "default", "headStyle": "shape", "locale": "ko" },
   "diagrams": [
     {
@@ -259,8 +261,9 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 - 읽기: 이전 버전 파일은 버전별 마이그레이션 함수(v1→v2→…)를 차례로 적용해 현재 버전의 모델로 바꾼다.
 - 쓰기: 항상 현재 버전으로 직렬화한다.
 - 현재보다 **새 버전** 파일을 만나면(전방 호환 없음) 편집 불가로 처리하고, 앱 업데이트를 안내한다.
-- **현재 버전은 2다.** 마이그레이션은 다음과 같다.
+- **현재 버전은 3이다.** 마이그레이션은 다음과 같다.
 	- v1→v2: 모든 블록의 `"kind": "for"`를 `"while"`로 바꾼다. 다른 필드는 그대로다. 횟수 반복(For)을 While에 합쳤고, 세는 반복은 While의 텍스트에 `for i ← 0 to n − 1`처럼 적는다 → [[0057-merge-for-into-while|ADR-0057]]. 버전 2의 스키마 · 파서는 `"for"`를 받지 않는다.
+	- v2→v3: 바꿀 것이 없다(`version`만 3이 된다). 버전 3은 예외 처리 블록(`"try"`)을 더했다. 새 앱이 쓴 파일을 이전 판이 모르는 `kind`로 "손상"이라 하지 않고 "앱 업데이트"로 안내하도록 버전을 올렸다 → [[0058-try-block|ADR-0058]]
 - 클립보드의 모델 JSON도 버전이 든 같은 형식이라, 옛 판에서 복사한 `"for"`도 같은 마이그레이션으로 `"while"`이 된다.
 - 공유 링크가 담는 모델 JSON도 같은 버전을 따른다(옛 링크는 같은 마이그레이션으로 열린다).
 
@@ -306,3 +309,31 @@ AriadneNSD로 그린 NS 차트입니다(`openSvgFile` · `parseModel`). `readDoc
 - 헤더 텍스트를 Method도 `event` 필드에 둔다. 분기는 `yes` · `no` · `c0`…, 접기 영역은 블록처럼 `type: "range"`와 `children`을 가진 컨테이너 노드로 둔다(아키텍처는 "시퀀스에 붙은 마커").
 - 펴 보인 곳의 접기 영역을 문서 맨 위의 `siteFolds`에 둔다(이 명세는 호출 블록에 딸림).
 - 서브셋 글꼴을 넣지 않고, 블록 텍스트의 언어와 결과 기호를 저장하지 않는다.
+
+## 8. Structorizer `.nsd`
+
+Structorizer의 파일은 가져오고 내보내기만 한다([[01-requirements#^r-exp|R-EXP-05]]). 이 형식의 파일이 아니라서 열면 저장 안 된 새 문서가 된다 → [[0059-structorizer-nsd-import-export|ADR-0059]]. 형식은 Structorizer 3.32의 쓰기(`XmlGenerator`) · 읽기(`NSDParser`)를 따른다. 코드는 `core/src/format/`의 `nsd-read` · `nsd-write` · `comma-text` · `xml-read`다.
+
+- UTF-8 XML, 파일 하나에 다이어그램 하나(`<root>`). 블록마다 `text` · `comment` · `color` · `disabled` 속성이 있다.
+- 여러 줄 글은 속성 하나에 `"줄1","줄2"`로 넣는다. 줄마다 큰따옴표로 감싸고 안의 `"`는 `""`로 쓰며 쉼표로 잇는다. 속성의 `&` `<` `>` `"`는 `&amp;` `&#60;` `&#62;` `&#34;`이다. 빈 값과 `""`는 줄이 없는 것이다.
+- 대입 기호 `<-`는 가져올 때 `←`로, 내보낼 때 `<-`로 바꾼다.
+
+| `.nsd` | AriadneNSD | 가져올 때 | 내보낼 때 |
+| --- | --- | --- | --- |
+| `root` (`program` · `sub` · `includable`) | 다이어그램 하나, Method 헤더 | 줄을 공백으로 이음. 글이 비면 헤더 없음 | Method에 `(`가 있으면 `sub`, 없으면 `program`. Event · 헤더 없음은 `program`(헤더가 없으면 문서 이름) |
+| `instruction` | 처리 | 줄을 줄바꿈으로 이음 | 줄마다 한 항목 |
+| `alternative` (`qTrue` · `qFalse`) | If | 분기 라벨은 없음 | 고친 분기 라벨은 빠짐 |
+| `case` (`qCase` 여럿) | Case | 첫 줄이 견줄 값, 다음 줄들이 라벨. 마지막 줄이 `%`면 default 없음(마지막 `qCase`는 버림), 아니면 마지막 `qCase`가 default | 마지막 줄은 default가 있으면 `default`, 없으면 `%`와 빈 `qCase` |
+| `while` | While | 그대로 | 머리가 `for`로 시작하지 않으면 |
+| `for` (모든 `style`) | While | 머리 글 그대로(`for i ← 1 to n`) | 머리가 `for`로 시작하면 `style="FREETEXT"` |
+| `repeat` | Do-While | 그대로 | 그대로 |
+| `forever` | 무한 반복 | 그대로 | `text=""` |
+| `jump` | 탈출 | 그대로 | 그대로 |
+| `call` | 호출 | 한 줄 `결과 <- 이름(인자)`면 이름 호출(`named`), 아니면 처리 | `결과 <- 이름(인자)`. 같은 문서의 Method는 그 이름 |
+| `parallel` (`qPara` 여럿) | 병렬 처리 | 그대로 | 그대로 |
+| `try` (`qTry` · `qCatch` · `qFinally`) | Try | 글이 catch 하나의 라벨. 빈 `qFinally`는 finally 없음 | catch 하나면 그대로. 여럿이면 겹친 Try: 안쪽부터 try 본문과 첫 catch, 바깥마다 다음 catch, finally는 맨 바깥 |
+
+- 빈 하위 목록(`qTrue` 등)은 빈 블록 하나로 읽는다.
+- 가져오지 않는 것: 주석, 흰색이 아닌 색, 비활성 표시, 모르는 요소(그 아래 통째로). 셸은 그 수를 알린다([[06-web#1.7 Structorizer 파일]]).
+- 내보내지 않는 것: 다른 다이어그램, 접기 영역, 뷰 상태. 주석은 `""`, 색은 `ffffff`, `disabled="0"`이다. `version` 속성은 맞춘 Structorizer의 판 `3.32-35`다.
+- 루트 요소가 `root`가 아니면 `notNsd`, XML이 깨졌으면 `damaged`다.

@@ -286,7 +286,7 @@ flowchart BT
     commands["commands<br/>편집 명령"]
     layout["layout<br/>레이아웃"]
     render["render<br/>씬 · SVG · renderDoc"]
-    format["format<br/>직렬화 · 파싱 · 조립"]
+    format["format<br/>직렬화 · 파싱 · 조립 · .nsd"]
     export["export<br/>쪽 나누기"]
     model --> i18n
     text --> model
@@ -297,10 +297,11 @@ flowchart BT
     format --> model & text & i18n
     export --> layout & render
     model -.->|"역방향 1곳"| commands
+    format --> commands
     linkStyle 16 stroke:#c0392b,stroke-width:2px
 ```
 
-범례: 화살표는 import(꼬리 → 머리), 아래가 기반입니다. 붉은 점선은 다른 화살표와 방향이 거꾸로인 import입니다: `model/site-folded.ts`가 `commands/tree`의 `mapCalls`를 가져와 폴더 단위로는 `model`과 `commands`가 서로를 import합니다(파일 단위의 순환은 아님 → 4.3 미완성). `index.ts`는 모든 모듈을 다시 내보내므로 그리지 않았습니다.
+범례: 화살표는 import(꼬리 → 머리), 아래가 기반입니다. 붉은 점선은 다른 화살표와 방향이 거꾸로인 import입니다: `model/site-folded.ts`가 `commands/tree`의 `mapCalls`를 가져와 폴더 단위로는 `model`과 `commands`가 서로를 import합니다(파일 단위의 순환은 아님 → 4.3 미완성). `format --> commands`는 `.nsd` 읽기(`nsd-read.ts`)가 새 문서의 내용(`createContent`)에서 시작하기 때문입니다. `index.ts`는 모든 모듈을 다시 내보내므로 그리지 않았습니다.
 
 **`editor` 안의 모듈.** 같은 방법으로 모은 것이고, 많은 곳이 쓰는 `i18n` · `clipboard` · `examples` · `gallery`와 진입점(`create-editor.ts` · `index.ts`)은 그리지 않았습니다.
 
@@ -334,7 +335,7 @@ flowchart TB
 | `core` / 텍스트 | 텍스트 폭 계산, 블록 텍스트의 구문 강조(언어마다의 토크나이저), 렌더링 결과에 표시하는 고정 문구의 다국어 처리 | [[02-layout]] |
 | `core` / 레이아웃 | 문서 → 다이어그램의 위치와 블록마다의 bounding box (순수 함수) | [[02-layout]] |
 | `core` / 렌더러 | 두 단계 파이프라인. **씬 빌드**: 레이아웃 결과 + 테마 → 씬(렌더링할 사각형 · 선 · 텍스트의 목록. 요소마다 블록 id가 붙은 디스플레이 리스트). 색과 모양의 판단은 모두 여기서 한다. **출력**: 씬 → SVG 문자열 | [[02-layout]] |
-| `core` / 파일 형식 | 모델 내장 SVG의 직렬화 · 역직렬화, 스키마 버전 마이그레이션 | [[01-file-format]] |
+| `core` / 파일 형식 | 모델 내장 SVG의 직렬화 · 역직렬화, 스키마 버전 마이그레이션. Structorizer `.nsd`의 읽기(`nsd-read`) · 쓰기(`nsd-write`)와 그것이 쓰는 작은 XML 읽기(`xml-read`) · 여러 줄 글의 목록(`comma-text`). DOM 없이 Node에서도 돈다 → [[0059-structorizer-nsd-import-export\|ADR-0059]] | [[01-file-format]] |
 | `editor` | 화면 표시, 선택, 텍스트 편집, 키보드 · 마우스 · 드래그 앤 드롭 입력, 메뉴와 툴바(React → [[0010-ui-framework\|ADR-0010]]), UI 다국어 | [[03-editor]] |
 | `apps/obsidian` | 파일 뷰 등록, `.ns.svg` 판별, 볼트 파일 I/O, 노트에 삽입된 다이어그램 갱신 | [[04-obsidian-plugin]] |
 | `apps/desktop` | 창, 파일 대화상자, OS 파일 연결 | [[05-desktop]] |

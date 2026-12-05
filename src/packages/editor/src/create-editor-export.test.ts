@@ -3,7 +3,8 @@
 // (R-EXP-02), the rendering for print and PDF (R-EXP-03), the drawing check (R-FMT-09) and the
 // document setting "text as outlines" (R-FMT-10).
 import type { Glyph, GlyphOutlines } from '@ariadne-nsd/fonts';
-import { openSvgFile } from '@ariadne-nsd/core';
+import type { Doc } from '@ariadne-nsd/core';
+import { createDoc, openSvgFile } from '@ariadne-nsd/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { EditorHandle, OpenedDocument, SaveFonts } from './contracts';
@@ -210,5 +211,31 @@ describe('a drawing changed by another tool (R-FMT-09)', () => {
     expect(handle.chromeState().notice).toBeNull();
     expect(handle.open({ store: memoryStore(), text: await savedText() })).toBe(true);
     expect(handle.chromeState().notice).toBeNull();
+  });
+});
+
+describe('Structorizer export target (R-EXP-05)', () => {
+  it('T-2700 · R-EXP-05: is the diagram that holds the selection, the first one when none is selected', () => {
+    const plain = createDoc();
+    const [first] = plain.content.diagrams;
+    if (first === undefined) {
+      throw new Error('a new document has a diagram');
+    }
+    const doc: Doc = {
+      ...plain,
+      content: {
+        ...plain.content,
+        diagrams: [
+          { ...first, id: 'd1', head: { kind: 'event', text: 'start' } },
+          { ...first, id: 'd2', head: { kind: 'event', text: 'stop' } },
+        ],
+      },
+    };
+    const { handle } = make({ doc });
+    expect(handle.exportTarget().diagramId).toBe('d1');
+    expect(handle.exportTarget().content.diagrams).toHaveLength(2);
+    handle.commands.run('select.nextDiagram');
+    handle.commands.run('select.nextDiagram');
+    expect(handle.exportTarget().diagramId).toBe('d2');
   });
 });

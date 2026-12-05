@@ -3,6 +3,12 @@
 /** The extensions the shell opens (R-WEB-02). `.ns.svg` first: it is what new files are saved as. */
 export const openableExtensions = ['.ns.svg', '.ns'] as const;
 
+/** A Structorizer file: it is imported as a new document, never opened in place (R-EXP-05). */
+export const structorizerExtension = '.nsd';
+
+/** Everything the open dialogs offer: the model files and Structorizer's. */
+export const importableExtensions = [...openableExtensions, structorizerExtension] as const;
+
 /** The extension of a new file. An SVG viewer can show it; we open it as a model (ADR-0014). */
 export const savedExtension = '.ns.svg';
 
@@ -12,10 +18,23 @@ export function isOpenableName(name: string): boolean {
   return openableExtensions.some((extension) => lower.endsWith(extension));
 }
 
+/** Whether a file name is a Structorizer `.nsd` file. Case does not matter. */
+export function isStructorizerName(name: string): boolean {
+  return name.toLowerCase().endsWith(structorizerExtension);
+}
+
+/** The name an imported `.nsd` file gets as a new document: `과제.nsd` → `과제.ns.svg`. */
+export function importedDocumentName(name: string, fallback: string): string {
+  return documentFileName(
+    isStructorizerName(name) ? name.slice(0, -structorizerExtension.length) : name,
+    fallback,
+  );
+}
+
 /** The name without `.ns.svg`, `.ns` or `.svg` (the part the user typed). */
 export function baseName(name: string): string {
   const lower = name.toLowerCase();
-  for (const extension of ['.ns.svg', '.ns', '.svg']) {
+  for (const extension of ['.ns.svg', '.ns', '.svg', structorizerExtension]) {
     if (lower.endsWith(extension) && name.length > extension.length) {
       return name.slice(0, name.length - extension.length);
     }
@@ -46,7 +65,7 @@ export function pngFileName(documentName: string): string {
  * (`예제.ns.svg` → `예제.png`, `예제.svg`, `예제.pdf`). The pure SVG is `.svg`, not `.ns.svg`: it
  * has no model and does not open as a document (R-EXP-02).
  */
-export function exportFileName(documentName: string, kind: 'png' | 'svg' | 'pdf'): string {
+export function exportFileName(documentName: string, kind: 'png' | 'svg' | 'pdf' | 'nsd'): string {
   return `${baseName(documentName)}.${kind}`;
 }
 

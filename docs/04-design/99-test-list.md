@@ -17,15 +17,15 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 10 | 43 | 452 | - | 505 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 43 | 492 | - | 546 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 31 | 310 | - | 346 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 50 | 93 | - | 166 |
-| [[#5. 파일\|파일]] | 18 | 169 | 248 | - | 435 |
+| [[#5. 파일\|파일]] | 19 | 174 | 306 | - | 499 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
-| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 173 | - | 175 |
+| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 181 | - | 183 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 40 | - | 40 |
-| 합계 | 87 | 293 | 1350 | 5 | 1735 |
+| 합계 | 89 | 298 | 1456 | 5 | 1848 |
 
 ## 읽는 법
 
@@ -78,11 +78,11 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 38개, 테스트 505개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 40개, 테스트 546개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
-인수 테스트가 다루지 않는 편집 명령을 브라우저에서 확인합니다. Playwright · 테스트 5개.
+인수 테스트가 다루지 않는 편집 명령을 브라우저에서 확인합니다. Playwright · 테스트 6개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -91,6 +91,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 | T-1384 | 선택한 것이 없으면 감싸기 ▾가 흐리고, 누르면 목록을 열지 않고 상태 표시줄에 이유를 알린다 | [[ux-decisions\|UX TB3]] |
 | T-1443 | 이름 호출에서 gd는 그 Method를 만들고 그리로 간다. 컨텍스트 메뉴에도 있고, 실행 취소 한 번으로 되돌린다 | [[01-requirements#^r-edit\|R-EDIT-26]], [[ux-decisions\|UX CB15]] |
 | T-1456 | 컨텍스트 메뉴의 "Method 풀어 넣고 지우기"는 블록들을 호출 자리에 넣고 Method를 지운다. 실행 취소 한 번으로 되돌린다 | [[01-requirements#^r-edit\|R-EDIT-27]], [[ux-decisions\|UX CB16]] |
+| T-2875 | a y inserts a Try and opens its first catch label; "finally 더하기" from the palette; the saved file holds both | [[01-requirements#^r-blk\|R-BLK-16]] |
 
 ^t-apps-web-e2e-editing-spec-ts
 
@@ -484,6 +485,26 @@ moveTo(드래그 앤 드롭). Vitest · 테스트 10개.
 | T-0172 | 생성기가 뷰 상태의 id를 피해야 할 때도 id가 겹치지 않는다 | [[03-quality-attribute-scenarios#1. 목록\|QA-01]] |
 
 ^t-packages-core-src-commands-properties-test-ts
+
+### [단위] `packages/core/src/commands/try-block.test.ts`
+
+The Try block's commands (R-BLK-16). Vitest · 테스트 11개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2750 | the descriptor says branching, no text, catches may change, finally may be removed | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2751 | a new Try has an empty body, one catch with an empty label, no finally | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2752 | childSeqs lists the body, the catches, then the finally | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2753 | wrapping puts the selection in the try body, one empty catch, no finally | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2754 | unwrapping keeps the try body only | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2755 | a catch is inserted after or before a catch, never after the finally | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2756 | a catch is deleted, but the last catch is refused | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2757 | catches move and take their label along; the finally stays last | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2758 | the finally is added with one empty block and deleted like a branch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2759 | a catch label may be empty and is edited like a Case label | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2760 | the invariants need a catch | [[01-requirements#^r-blk\|R-BLK-16]] |
+
+^t-packages-core-src-commands-try-block-test-ts
 
 ### [단위] `packages/core/src/commands/wrap.test.ts`
 
@@ -926,6 +947,44 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-2553 | ADR-0057: 블록 종류 · 명령 · 키 · 메뉴 항목 · 메시지 어디에도 For가 없다 | - |
 
 ^t-packages-editor-src-no-for-block-test-ts
+
+### [단위] `packages/editor/src/try-block.test.ts`
+
+The Try block in the editor (R-BLK-16, ADR-0058). Vitest · 테스트 29개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2850 | the try band and the left strip select the Try block | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2851 | a catch band selects that catch, the finally band the finally branch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2852 | a body block of a Try is hit as its own block | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2853 | the inline editor of a catch label covers the place after the word catch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2854 | branches count from the first catch (the Try body is no branch) | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2855 | dropping on a body block of a Try works like dropping in any branch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2856 | down from the end of a body goes to the next band, and from a band into its body | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2857 | up from the first block of a body goes to its band, and from a band to the end of the body above | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2858 | left from a body or a band selects the Try; the bodies are not columns | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2859 | the text edit of a selected Try edits the first catch label | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2860 | a catch label opens with Shift+L, and the empty label is kept | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2861 | the finally band has no label to edit: a notice says so | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2862 | the label of a catch is drawn after the word catch and read back as selected | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2863 | a y inserts a Try below and opens the first catch label | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2864 | A y inserts a Try above | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2865 | s y wraps the selection in a Try and opens the first catch label | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2866 | the menus and the palette have the Try commands, and the toolbar has no Try icon | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2867 | o and O on a catch insert a catch after or before it and open its label | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2876 | on a catch the branch insert commands say catch below and above | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2868 | o on the finally inserts a catch after the last catch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2877 | up and down move a catch among the catches, like left and right | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2878 | the finally does not move up, down or sideways, and says why | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2879 | left and right at the ends of the catches say first and last catch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2880 | up and down on a Case label are still refused, and move blocks in a catch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2881 | o on the finally says the catch went above it; O says nothing | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2869 | deleting the only catch is refused with a notice; with two it works | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2870 | deleting the selected finally removes it, and a catch moves only among the catches | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2871 | "finally 더하기" adds an empty finally and selects its empty block | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2872 | "finally 더하기" applies from a catch label or a block inside, and not when there is a finally | [[01-requirements#^r-blk\|R-BLK-16]] |
+
+^t-packages-editor-src-try-block-test-ts
 
 ## 3. 키 · 마우스 · 선택
 
@@ -1908,11 +1967,11 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 43개, 테스트 435개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 50개, 테스트 499개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
-브라우저에서의 내보내기와 인쇄. Playwright · 테스트 5개.
+브라우저에서의 내보내기와 인쇄. Playwright · 테스트 6개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1921,6 +1980,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0989 | 메뉴와 Ctrl+P로 인쇄 보기를 거쳐 인쇄한다 | - |
 | T-0990 | 다른 도구로 고친 그림이 모델과 다르다고 알린다 | - |
 | T-0991 | 문서 설정을 켜면 텍스트를 외곽선으로 저장한다 | - |
+| T-2715 | opens a Structorizer file as a new unsaved document, and exports it again as .nsd | [[01-requirements#^r-exp\|R-EXP-05]] |
 
 ^t-apps-web-e2e-export-spec-ts
 
@@ -1991,7 +2051,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [통합] `apps/web/src/shell/web-shell.test.ts`
 
-웹 셸 · 웹 셸: 한 번도 저장하지 않은 새 문서를 떠날 때(UX US1) · 웹 셸: 열기 · 웹 셸: 파일 드롭 · 웹 셸: 최근 파일 · 웹 셸: 저장 · 웹 셸: 내보내기, 언어, 탭 · 웹 셸: 공유 링크와 보기 모드(R-WEB-05, R-WEB-06) · 웹 셸: 브라우저 문서(R-WEB-09) · 웹 셸: 텍스트로 붙여넣은 문서(R-WEB-11). Vitest · 테스트 87개. 파일 전체가 확인하는 것: [[ux-decisions|UX US1]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-09]], [[01-requirements#^r-web|R-WEB-11]].
+web shell · web shell: leaving a new document that was never saved (UX US1) · web shell: opening · web shell: dropping files · web shell: recent files · web shell: saving · web shell: export, language, tabs · web shell: share links and view mode (R-WEB-05, R-WEB-06) · web shell: documents in this browser (R-WEB-09) · web shell: documents pasted as text (R-WEB-11) · web shell: Structorizer files (R-EXP-05). Vitest · 테스트 92개. 파일 전체가 확인하는 것: [[ux-decisions|UX US1]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-09]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-exp|R-EXP-05]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2082,6 +2142,11 @@ commandViewSource. Vitest · 테스트 3개.
 | T-1399 | 파일의 검증을 통과하지 못한 붙여넣은 모델은 AI에게 줄 오류 내용을 복사할 수 있게 보인다 | [[01-requirements#^r-web\|R-WEB-11]], [[ux-decisions\|UX JP2]], [[ux-decisions\|UX LG6]] |
 | T-1400 | 파일 › 붙여넣은 JSON으로 열기…는 여러 줄 입력 칸으로 받아 붙여넣은 것을 연다 | [[01-requirements#^r-web\|R-WEB-11]], [[ux-decisions\|UX JP3]] |
 | T-1401 | 문서가 아닌 텍스트는 이유를 알리고, 읽히지 않는 JSON이면 괄호 수를 덧붙인다 | [[01-requirements#^r-web\|R-WEB-11]], [[ux-decisions\|UX JP3]] |
+| T-2710 | opening a .nsd file imports it as a new unsaved document and tells what was left out | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2711 | a dropped .nsd file imports the same way, in the screen language | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2712 | a .nsd file that is not Structorizer leaves the open document as it is | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2713 | an edited new document is asked about before a .nsd file replaces it | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2714 | the export command sits in the export submenu, named by what it exports | [[01-requirements#^r-exp\|R-EXP-05]] |
 
 ^t-apps-web-src-shell-web-shell-test-ts
 
@@ -2190,7 +2255,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [단위] `apps/web/src/files/export-command.test.ts`
 
-PNG 내보내기 명령. Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-01]].
+PNG 내보내기 명령. Vitest · 테스트 12개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-01]], [[01-requirements#^r-exp|R-EXP-05]], [[01-requirements#^r-blk|R-BLK-16]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2199,6 +2264,13 @@ PNG 내보내기 명령. Vitest · 테스트 5개. 파일 전체가 확인하는
 | T-0743 | Chromium에서는 사용자가 고른 곳에 PNG를 쓴다 | [[01-requirements#^r-exp\|R-EXP-01]] |
 | T-0744 | 저장 대화 상자를 닫으면 아무것도 내보내지 않고 아무 말도 하지 않는다 | - |
 | T-0745 | 실패한 내보내기는 기록하고 사용자에게 알린다 | [[01-requirements#^r-exp\|R-EXP-01]] |
+| T-2706 | is the document name with .nsd when the document has one diagram | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2707 | is the diagram name when there are several: the Method name, an Event on one line, or the document name without a header | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2708 | without File System Access, downloads the selected diagram as UTF-8 XML | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2709 | in Chromium, asks where first with a .nsd type, then writes the text | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2716 | closing the save dialog writes nothing, and a diagram that cannot be written is logged and told | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2873 | with no nested Try the notice is the plain one, and one Try or several add a sentence | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2874 | the sentence is in Korean and German too, with the right plural | [[01-requirements#^r-exp\|R-EXP-05]] |
 
 ^t-apps-web-src-files-export-command-test-ts
 
@@ -2243,7 +2315,7 @@ PNG 내보내기의 크기 · PNG 렌더링. Vitest · 테스트 8개.
 | --- | --- | :---: |
 | T-0750 | 06-web 1: 텍스트를 이름과 미디어 타입으로 내려받는다 | - |
 | T-0751 | blob을 그대로 내려받는다 | [[01-requirements#^r-exp\|R-EXP-01]] |
-| T-0752 | .ns.svg와 .ns 파일을 보여 주고, 고른 것을 준다 | [[01-requirements#^r-web\|R-WEB-02]] |
+| T-0752 | offers .ns.svg, .ns and Structorizer .nsd files and gives the chosen one | [[01-requirements#^r-web\|R-WEB-02]] |
 | T-0753 | 선택 창을 닫으면 null을 준다 | - |
 | T-0754 | 파일 없이 온 변경은 null을 준다 | - |
 | T-0972 | 파일에서 가져오기…는 여러 파일을 고르게 하고 모두 반환하며, 닫으면 아무것도 반환하지 않는다 | [[ux-decisions\|UX BS4]] |
@@ -2252,7 +2324,7 @@ PNG 내보내기의 크기 · PNG 렌더링. Vitest · 테스트 8개.
 
 ### [단위] `apps/web/src/files/file-name.test.ts`
 
-파일 이름. Vitest · 테스트 6개.
+파일 이름. Vitest · 테스트 8개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2262,6 +2334,8 @@ PNG 내보내기의 크기 · PNG 렌더링. Vitest · 테스트 8개.
 | T-0386 | 파일 시스템이 거절하는 문자를 바꾸고, 빈 이름이면 기본 이름을 쓴다 | - |
 | T-0387 | PNG의 이름을 문서 이름으로 짓는다 | [[01-requirements#^r-exp\|R-EXP-01]] |
 | T-0388 | 저장하지 않은 동안 탭 제목의 이름 앞에 ●를 붙인다 | [[ux-decisions\|UX W3]] |
+| T-2701 | tells a Structorizer file by its .nsd extension, whatever the case | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2702 | names the imported document after the file, as a new .ns.svg | [[01-requirements#^r-exp\|R-EXP-05]] |
 
 ^t-apps-web-src-files-file-name-test-ts
 
@@ -2272,7 +2346,7 @@ File System Access(06-web 1). Vitest · 테스트 13개.
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0755 | 06-web 1: 브라우저에 두 파일 선택 창이 모두 있을 때만 있다 | - |
-| T-0756 | 열기 대화 상자는 .ns.svg나 .ns 파일 하나를 보이고 그 핸들을 준다 | [[01-requirements#^r-web\|R-WEB-02]] |
+| T-0756 | the open dialog shows one .ns.svg, .ns or Structorizer .nsd file and gives its handle | [[01-requirements#^r-web\|R-WEB-02]] |
 | T-0757 | 대화 상자를 닫는 것은 실패가 아니고, 다른 오류는 실패다 | - |
 | T-0758 | 파일을 주지 않은 열기 대화 상자는 null을 준다 | - |
 | T-0759 | 저장 대화 상자는 이름을 제안하고 형식으로 거른다 | [[01-requirements#^r-exp\|R-EXP-01]] |
@@ -2286,6 +2360,18 @@ File System Access(06-web 1). Vitest · 테스트 13개.
 | T-0767 | 파일과 폴더를 가린다 | - |
 
 ^t-apps-web-src-files-file-system-access-test-ts
+
+### [단위] `apps/web/src/files/nsd-import.test.ts`
+
+The note after importing a Structorizer file (R-EXP-05). Vitest · 테스트 3개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-05]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2703 | says only that the file was imported when nothing was left out | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2704 | lists what was left out in Korean, with the topic particle of the last item | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2705 | lists what was left out in English and German with the right plurals | [[01-requirements#^r-exp\|R-EXP-05]] |
+
+^t-apps-web-src-files-nsd-import-test-ts
 
 ### [단위] `apps/web/src/files/pasted-document.test.ts`
 
@@ -2603,6 +2689,22 @@ base64 인코딩. Vitest · 테스트 2개.
 
 ^t-packages-core-src-format-base64-test-ts
 
+### [단위] `packages/core/src/format/comma-text.test.ts`
+
+Structorizer comma text. 속성 기반 (fast-check) · 테스트 7개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2643 | reads quoted lines, doubled quotes and unquoted text | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2644 | an empty text and "" are no lines at all | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2645 | keeps an empty line that is not alone | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2646 | ignores characters between the quoted lines | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2647 | writes quoted lines joined with commas, no lines as nothing | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2648 | escapes an attribute the way Structorizer does | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2649 | lines written and read again are the same lines | [[01-requirements#^r-exp\|R-EXP-05]] |
+
+^t-packages-core-src-format-comma-text-test-ts
+
 ### [단위] `packages/core/src/format/migrations.test.ts`
 
 형식 마이그레이션(ADR-0057). Vitest · 테스트 3개.
@@ -2629,6 +2731,62 @@ base64 인코딩. Vitest · 테스트 2개.
 | T-0413 | 01-file-format 3.3: 파일에서 지켜 둔 지원하지 않는 textKind를 다시 쓴다 | - |
 
 ^t-packages-core-src-format-model-json-test-ts
+
+### [단위] `packages/core/src/format/nsd-read.test.ts`
+
+reading a Structorizer .nsd file. Vitest · 테스트 15개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2653 | a root becomes one diagram with a Method head | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2654 | reads instruction, jump and a multi-line text | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2655 | an alternative becomes an If, qTrue yes and qFalse no | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2656 | loops: while, for, repeat and forever | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2657 | a parallel block has one branch per qPara | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2658 | a case with a default: labels, arms and the otherwise branch | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2659 | a case whose last line is % has no default, the placeholder is dropped | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2660 | a case with only a selector still has a branch | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2661 | a call with name(args) and an optional result becomes a Call block | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2662 | an empty subqueue is one empty process block | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2663 | counts what the model cannot keep | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2664 | tolerates missing attributes, unknown attributes and an old namespace | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2665 | turns <- into ← in texts, labels, head and call parts | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2666 | ids are deterministic and the settings come from the parameter | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2667 | a root that is not <root> is not an .nsd, broken XML is damaged | [[01-requirements#^r-exp\|R-EXP-05]] |
+
+^t-packages-core-src-format-nsd-read-test-ts
+
+### [단위] `packages/core/src/format/nsd-try.test.ts`
+
+The Try block in Structorizer `.nsd` files (R-EXP-05, R-BLK-16). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-05]], [[01-requirements#^r-blk|R-BLK-16]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2775 | reads a try with a finally as one catch | [[01-requirements#^r-exp\|R-EXP-05]], [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2776 | an empty finally is none, an empty text an empty label | [[01-requirements#^r-exp\|R-EXP-05]], [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2777 | the catch text joins its lines with a space and turns <- into ← | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2778 | a try with one catch is written as one try with three subqueues | [[01-requirements#^r-exp\|R-EXP-05]], [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2779 | a try with three catches is written as three nested trys and counted | [[01-requirements#^r-exp\|R-EXP-05]], [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2780 | reading what was written gives nested trys with the same blocks | [[01-requirements#^r-exp\|R-EXP-05]], [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2781 | writeNsd counts the nested trys of every block, including inside bodies | [[01-requirements#^r-exp\|R-EXP-05]] |
+
+^t-packages-core-src-format-nsd-try-test-ts
+
+### [단위] `packages/core/src/format/nsd-write.test.ts`
+
+writing a Structorizer .nsd file · writing then reading a .nsd file. Vitest · 테스트 7개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2668 | writes a small document the way Structorizer lays it out | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2669 | the root type follows the head, a missing head uses the document name | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2670 | writes loops, exit, parallel and Case in Structorizer's elements | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2671 | a call is written as result <- name(args), a local one by its head name | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2672 | writes only the diagram asked for, and throws for one that is missing | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2673 | is deterministic and an empty text is written as no lines | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2674 | every supported block kind comes back with the same structure | [[01-requirements#^r-exp\|R-EXP-05]] |
+
+^t-packages-core-src-format-nsd-write-test-ts
 
 ### [단위] `packages/core/src/format/parse-model.test.ts`
 
@@ -2711,9 +2869,36 @@ SVG 파일 · 순수 SVG(R-EXP-02) · 그림 지문 검사(R-FMT-09). Vitest · 
 
 ^t-packages-core-src-format-svg-file-test-ts
 
+### [단위] `packages/core/src/format/try-block.test.ts`
+
+The Try block in the model file. Vitest · 테스트 6개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2769 | the current format version is 3 | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2770 | a Try with catches and a finally parses and serializes to the same JSON | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2771 | a Try without a finally leaves it out and reads back as none | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2772 | wrong shapes of a Try are refused | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2773 | the migration from version 2 to 3 changes only the version | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2774 | version 1 files go through both migrations | [[01-requirements#^r-blk\|R-BLK-16]] |
+
+^t-packages-core-src-format-try-block-test-ts
+
+### [단위] `packages/core/src/format/xml-read.test.ts`
+
+minimal XML reader. Vitest · 테스트 3개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2650 | reads declaration, comments, nested and self-closing elements | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2651 | decodes the five named and the numeric entities in attributes | [[01-requirements#^r-exp\|R-EXP-05]] |
+| T-2652 | malformed input is damaged, never a throw | [[01-requirements#^r-exp\|R-EXP-05]] |
+
+^t-packages-core-src-format-xml-read-test-ts
+
 ### [단위] `packages/editor/src/create-editor-export.test.ts`
 
-editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + happy-dom · 테스트 12개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-02]], [[01-requirements#^r-fmt|R-FMT-10]], [[01-requirements#^r-fmt|R-FMT-09]].
+editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + happy-dom · 테스트 13개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-02]], [[01-requirements#^r-fmt|R-FMT-10]], [[01-requirements#^r-fmt|R-FMT-09]], [[01-requirements#^r-exp|R-EXP-05]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2729,6 +2914,7 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 | T-1041 | 파일을 열 때 그 이름과 함께 알린다 | - |
 | T-1042 | 그런 파일이 열린 문서를 바꿀 때도 알린다 | - |
 | T-1043 | 앱이 저장한 그대로의 파일에는 알리지 않는다 | - |
+| T-2700 | is the diagram that holds the selection, the first one when none is selected | [[01-requirements#^r-exp\|R-EXP-05]] |
 
 ^t-packages-editor-src-create-editor-export-test-ts
 
@@ -2802,7 +2988,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ## 7. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 16개, 테스트 175개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 17개, 테스트 183개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -2923,6 +3109,23 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | T-0475 | 블록 500개 문서의 레이아웃 | - |
 
 ^t-packages-core-src-layout-layout-test-ts
+
+### [단위] `packages/core/src/layout/try-block.test.ts`
+
+Layout and drawing of the Try block (R-BLK-16). Vitest · 테스트 8개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2761 | the strip runs the whole height; bands and bodies alternate in order | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2762 | bands are full width and the bodies lie right of the strip | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2763 | an empty label shows just catch, and the label box lies after the keyword | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2764 | the try band and the strip select the block, a catch band and the finally band their branch | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2765 | a Try without finally has no finally band | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2766 | the try fill and the keywords are painted; no line between a band and the strip | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2767 | the keywords stay English in every drawing language | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2768 | a folded catch body is one row and the band stays | [[01-requirements#^r-blk\|R-BLK-16]] |
+
+^t-packages-core-src-layout-try-block-test-ts
 
 ### [단위] `packages/core/src/render/outline-text.test.ts`
 

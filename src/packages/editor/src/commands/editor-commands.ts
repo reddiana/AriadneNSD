@@ -23,7 +23,7 @@ export function editorCommands(deps: CommandDeps): ReadonlyArray<CommandSpec> {
   const ctx = commandContext(deps);
   const { session } = ctx;
   const { insertSpecs, wrapSpecs, unwrapSpec } = insertWrapCommands(ctx);
-  const { branchInsertSpec, branchDeleteSpec, convertIfSpec, convertCaseSpec } =
+  const { branchInsertSpec, branchDeleteSpec, convertIfSpec, convertCaseSpec, addFinallySpec } =
     branchCommands(ctx);
   const { cutSpec, copySpec, pasteSpec, deleteSpec } = clipboardCommands(ctx);
   const { undoSpec, redoSpec, textSpec, branchLabelSpec, moveSpec, selectionSpecs, zoomSpec } =
@@ -60,6 +60,7 @@ export function editorCommands(deps: CommandDeps): ReadonlyArray<CommandSpec> {
     branchDeleteSpec,
     convertIfSpec,
     convertCaseSpec,
+    addFinallySpec,
     setTargetSpec,
     goToSpec,
     makeMethodSpec,

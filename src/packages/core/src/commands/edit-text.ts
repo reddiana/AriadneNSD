@@ -21,6 +21,7 @@ export type EditTextArgs = {
  *   branch's label cannot be edited.
  * - A fold region's name: `renameFold` (`''` removes it, R-EDIT-23).
  * - A parallel block's branches have no label, and an endless loop has no text (UX PB1, EL1).
+ * - A catch's label may be empty; the finally branch has no label (R-BLK-16).
  * - Header text and call block arguments have commands of their own.
  * The same text as before leaves the content as it is. Touched: the node.
  */
@@ -55,7 +56,8 @@ export function editText(content: Content, args: EditTextArgs): Result {
   if (!branchRuleOf(branch.block).hasLabels) {
     return fail('unsupported', args.node);
   }
-  if (branch.slot === 'arm' && args.text === '') {
+  // A Case's label cannot be empty; a catch's may (R-BLK-16).
+  if (branch.slot === 'arm' && args.text === '' && branch.block.kind !== 'try') {
     return fail('emptyLabel', args.node);
   }
   if ((branch.branch.label ?? '') === args.text) {
@@ -83,6 +85,12 @@ function withLabel(block: Block, branch: Id, label: string): Block {
     return {
       ...block,
       arms: block.arms.map((arm) => (arm.id === branch ? { ...arm, label } : arm)),
+    };
+  }
+  if (block.kind === 'try') {
+    return {
+      ...block,
+      catches: block.catches.map((item) => (item.id === branch ? { ...item, label } : item)),
     };
   }
   return block;

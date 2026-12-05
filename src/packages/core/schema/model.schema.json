@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ariadnensd.com/model.schema.json",
-  "title": "AriadneNSD model JSON, format version 2",
+  "title": "AriadneNSD model JSON, format version 3",
   "description": "The shape of an AriadneNSD document's model JSON: the JSON inside a saved .ns.svg file and inside a share link. Spec: https://github.com/reddiana/AriadneNSD/blob/main/docs/05-spec/01-file-format.md (section 3). How to make a share link from it: https://ariadnensd.com/llms.txt. This schema checks the shape only, with the values this version knows; the app also checks the invariants: every id is used once in the whole document, a local call names a Method diagram, a fold's first and last blocks are in its sequence in that order, and a diagram with neither a header nor blocks is the only diagram.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "version", "settings", "diagrams", "view"],
   "properties": {
     "format": { "const": "ariadne-nsd" },
-    "version": { "const": 2 },
+    "version": { "const": 3 },
     "settings": {
       "type": "object",
       "additionalProperties": false,
@@ -111,6 +111,18 @@
       }
     },
     "arm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "body"],
+      "properties": {
+        "id": { "$ref": "#/$defs/branchId" },
+        "label": { "type": "string" },
+        "body": { "$ref": "#/$defs/body" },
+        "folds": { "$ref": "#/$defs/folds" }
+      }
+    },
+    "catch": {
+      "description": "A catch of a try block: the label is the exception variable or declaration, may be empty.",
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "label", "body"],
@@ -254,6 +266,24 @@
               "minItems": 1,
               "items": { "$ref": "#/$defs/parallelBranch" }
             }
+          }
+        },
+        {
+          "description": "Exception handling: a body, one or more catches, and an optional finally branch. No text.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "kind", "body", "catches"],
+          "properties": {
+            "id": { "$ref": "#/$defs/blockId" },
+            "kind": { "const": "try" },
+            "body": { "$ref": "#/$defs/body" },
+            "folds": { "$ref": "#/$defs/folds" },
+            "catches": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "$ref": "#/$defs/catch" }
+            },
+            "finally": { "$ref": "#/$defs/branch" }
           }
         },
         {

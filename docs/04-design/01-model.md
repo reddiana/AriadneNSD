@@ -101,7 +101,7 @@ type FoldMark = {
 ### 1.4 블록
 
 ```ts
-type Block = Process | If | Case | While | DoWhile | Endless | Exit | Parallel | Call;
+type Block = Process | If | Case | While | DoWhile | Endless | Exit | Parallel | Try | Call;
 
 type Process = { id: Id; kind: 'process'; text: string };
 
@@ -128,6 +128,13 @@ type Parallel = {
   id: Id; kind: 'parallel'; text: string;  // 위 띠의 텍스트. 비울 수 있다
   branches: Branch[];                      // 왼쪽부터. label은 두지 않는다. 하나 이상
 };
+type Try = {
+  id: Id; kind: 'try';                     // 텍스트 없음: try · catch · finally는 그림의 고정 낱말
+  body: Seq;                               // try 본문. 시퀀스의 주인은 블록 자신(반복의 본문처럼)
+  catches: Catch[];                        // 위부터. 하나 이상
+  finally: Branch | null;                  // finally 분기. label은 두지 않는다. 있으면 항상 맨 끝
+};
+type Catch = { id: Id; label: string; body: Seq };    // Try의 catch. Case의 분기(Arm)와 같은 모양. 라벨은 예외 변수나 선언(e, IOException e), 비어도 된다
 ```
 
 - **블록 종류의 사실은 `model/block-kinds`의 표(`blockDescriptors`) 하나에 둡니다.** 한 줄이 조작 규칙의 "블록 종류" 표([[02-interaction-rules#블록 종류]])의 한 종류이고, 분류(`group`: 안에 블록이 없음 · 반복 블록 · 분기 블록), 텍스트의 역할(`text`), 분기의 규칙(`branches`), 새 블록을 만드는 법(`create`, 감싸기도 이것)을 가집니다. 타입마다 시퀀스를 다르게 보유하는 것은 같은 모듈의 `childSeqs`(안의 시퀀스를 읽기) · `withChildSeqs`(시퀀스를 교체한 블록) · `withBranchList`(분기 목록을 고친 블록)에만 기술합니다. 문서를 순회하거나 복사하는 코드는 이 접근자를 쓰고 종류를 구분하지 않습니다. 종류의 목록과 유니온 타입(`NewBlockKind` · `WrapKind` · 분기 블록의 종류)은 표에서 파생하고, 표와 모델 타입이 다르면 컴파일되지 않습니다. 한 종류의 고유 기능(호출 블록, If ↔ Case, Case의 default, 빈 블록)만 그 종류와 비교합니다 → [[0055-block-kind-descriptor|ADR-0055]]
@@ -140,6 +147,7 @@ type Parallel = {
 - **무한 반복**(`Endless`)은 본문(`body: Seq`)만 가집니다. `text`가 없어서, 텍스트가 들어갈 자리(접기 영역의 기본 이름, 텍스트로 복사)에는 그림 문구 "(무한 반복)"을 씁니다 → [[ux-decisions#EL1. 무한 반복 블록|EL1]]
 - **탈출**(`Exit`)은 처리 블록처럼 `text` 하나만 가집니다(`break`, `return x` …). 안에 블록이 없어 감쌀 수 없습니다(`WrapKind`에 없음). 어디에 놓였는지 불변식으로 검사하지 않습니다 → [[ux-decisions#XB1. 탈출 블록|XB1]]
 - **병렬 처리**(`Parallel`)는 위 띠의 `text`(비울 수 있음)와 분기들(`branches`)을 가집니다. 분기는 If의 분기와 같은 `Branch`이고 `label`을 두지 않습니다. **모델이 편집 명령보다 넓습니다:** 모델은 분기가 하나 이상이면 되고(불변식 4), 편집 명령은 둘 이상을 지킵니다(새로 넣으면 빈 분기 둘, 둘뿐이면 분기 삭제를 `tooFewBranches.parallel`로 거절) → [[ux-decisions#PB1. 병렬 처리 블록|PB1]], [[0052-endless-exit-parallel-blocks|ADR-0052]]
+- **예외 처리**(`Try`)는 try 본문(`body`), catch들(`catches`), finally(`finally`, 없으면 `null`)를 가집니다. 블록 자체에는 `text`가 없습니다(무한 반복처럼). 분류는 분기 블록이고 기술자의 분기 규칙은 `{ hasLabels: true, isFixed: false, minimum: 1, hasDefault: true }`입니다: catch가 Case의 default가 아닌 분기처럼 더하고 지우고 옮기는 분기이고, finally가 default 자리(`childSeqs`의 `slot: 'otherwise'`)입니다. 다만 Case의 default와 달리 finally는 지울 수 있고, `addFinally`로 다시 답니다. `childSeqs`의 순서는 try 본문(분기가 아님, `slot: 'body'`), catch들, finally입니다. 새 Try와 감싼 Try는 try 본문과 라벨이 빈 catch 하나이고 finally가 없습니다. catch의 라벨은 비어도 되고(`emptyLabel`로 거절하지 않음), finally에는 라벨이 없습니다. 던지기는 블록이 따로 없고 탈출 블록에 `throw x`로 적습니다 → [[01-requirements#^r-blk|R-BLK-16]], [[0058-try-block|ADR-0058]]
 
 ### 1.5 호출 블록
 
@@ -206,7 +214,7 @@ type Id = string;  // 예: "d1"(다이어그램), "b17"(블록), "r3"(분기), "
 
 ```ts
 type View = {
-  folded: Id[];        // 접힌 것: 접기 영역(FoldMark · SiteFold), 분기(If · Case · 병렬 처리), 반복 블록 · 무한 반복(본문). 펴 보인 곳의 접힘은 경로를 앞에 붙인다
+  folded: Id[];        // 접힌 것: 접기 영역(FoldMark · SiteFold), 분기(If · Case · 병렬 처리, Try의 catch · finally), 반복 블록 · 무한 반복 · Try(본문). 펴 보인 곳의 접힘은 경로를 앞에 붙인다
   opened: Path[];      // 인라인으로 펴 보인 호출 블록. 중첩해 편 것은 경로로 적는다
   bands: boolean;      // 이름 띠를 보이는가
   resultSymbol: '←' | '=';
@@ -231,7 +239,7 @@ type Path = Id[];      // [바깥 호출 블록 id, 그 안에서 편 호출 블
 | 1 | 다이어그램이 적어도 하나 있다 |
 | 2 | 모든 시퀀스는 비지 않는다 |
 | 3 | 문서 안의 id(다이어그램, 블록, 분기, 접기 영역)는 모두 다르다 |
-| 4 | If는 분기가 둘이다. Case는 분기(default를 포함해)가 적어도 하나 있다. 병렬 처리는 분기가 적어도 하나 있다 |
+| 4 | If는 분기가 둘이다. Case는 분기(default를 포함해)가 적어도 하나 있다. 병렬 처리는 분기가 적어도 하나 있다. Try는 catch가 적어도 하나 있다(finally는 없거나 맨 끝에 하나) |
 | 5 | 접기 영역의 `first`와 `last`는 그 시퀀스의 블록이고, `first`가 `last`보다 앞이거나 같다. 한 시퀀스의 접기 영역들은 서로 떨어져 있거나 하나가 다른 하나를 온전히 품는다(부분 중첩되지 않음). 범위가 똑같은 접기 영역은 둘이 없다 |
 | 6 | `local` 호출 블록이 가리키는 다이어그램은 있고, 그 헤더는 Method다 |
 | 7 | 헤더도 내용도 없는 다이어그램(헤더가 없고 본문이 빈 블록 하나)은 문서에 다이어그램이 그것 하나일 때만 있다 |
@@ -287,7 +295,7 @@ type Place = { to: Id; side: 'after' | 'before'; inside?: Id | null };  // 블�
 삽입 · 붙여넣기 명령(`insertBlock` · `paste` · `insertCall` · `insertNamedCall` · `newMethodAndCall`)은 놓는 곳을 `Target`이 아니라 위치(`Place`)로 받습니다. `moveTo`는 옮길 대상을 `Target`으로, 놓는 곳을 위치로 받습니다. 선택에서 위치를 정하는 것은 `editor`입니다([[03-editor#3.5 조작 규칙의 표를 구현하는 곳]]). `to`가 빈 블록이면 새 블록이 그 자리를 대신하고(처리 블록 삽입은 내용을 바꾸지 않음), `besideEmpty`이면 빈 블록을 남기고 그 곁에 놓습니다.
 
 - **바꿀 것이 없으면** `ok: true`에 받은 `content`를 그대로(같은 객체) 반환합니다(예: 빈 블록에 처리 블록 삽입, 같은 텍스트로 편집). `editor`는 같은 객체이면 undo 스택에 넣지 않습니다.
-- `ReasonCode`는 `notFound` · `wrongKind` · `notContiguous` · `unsupported` · `alreadyEmpty` · `atTop` · `atBottom` · `atLeftmost` · `atRightmost` · `notInBranch` · `defaultBranchFixed` · `tooFewBranches.<종류>`(남길 최소 분기 수에 도달: `tooFewBranches.case` · `tooFewBranches.parallel`) · `ifBranchesFixed` · `emptyLabel` · `defaultLabelFixed` · `cannotWrapWithProcess` · `noControlBlock` · `notConvertible` · `emptyClip` · `intoItself`(끌어 놓은 블록을 그 안쪽에 놓음) · `noHead`(헤더가 없는 다이어그램의 이름을 편집함) · `emptyHeadName` · `duplicateHeadName`(헤더의 이름이 비거나 다른 헤더와 중복됨) · `methodHasCallers`(호출하는 호출 블록이 있는 Method를 Event로 바꿈) · `lastDiagram`(하나뿐인 다이어그램을 삭제함) · `foldExists`(같은 범위의 접기 영역이 이미 있음) · `foldsCross`(접기 영역이 다른 접기 영역의 끝에 걸침) · `notCallable`(같은 문서의 Method를 호출하지 않는 호출 블록을 펴 보거나 풂) · `emptyCallName`(입력한 호출 이름을 비움) · `recursiveMethod`(자기를 호출하는 Method를 풀어 넣고 지움) · `noCallers`(호출하는 곳이 없는 Method를 풀어 넣고 지움)입니다. `askConvertIfToCase`는 If에 분기를 삽입하면 돌아오는 거절입니다. `editor`는 If에서 `insertBranch`를 호출하지 않고 묻지 않은 채 `convertIfToCase`로 바꾼 뒤 분기를 삽입합니다([[ux-decisions#MD4. If ↔ Case는 묻지 않는다|MD4]]).
+- `ReasonCode`는 `notFound` · `wrongKind` · `notContiguous` · `unsupported` · `alreadyEmpty` · `atTop` · `atBottom` · `atLeftmost` · `atRightmost` · `notInBranch` · `defaultBranchFixed` · `tooFewBranches.<종류>`(남길 최소 분기 수에 도달: `tooFewBranches.case` · `tooFewBranches.parallel` · `tooFewBranches.try`) · `ifBranchesFixed` · `emptyLabel` · `defaultLabelFixed` · `cannotWrapWithProcess` · `noControlBlock` · `notConvertible` · `emptyClip` · `intoItself`(끌어 놓은 블록을 그 안쪽에 놓음) · `noHead`(헤더가 없는 다이어그램의 이름을 편집함) · `emptyHeadName` · `duplicateHeadName`(헤더의 이름이 비거나 다른 헤더와 중복됨) · `methodHasCallers`(호출하는 호출 블록이 있는 Method를 Event로 바꿈) · `lastDiagram`(하나뿐인 다이어그램을 삭제함) · `foldExists`(같은 범위의 접기 영역이 이미 있음) · `foldsCross`(접기 영역이 다른 접기 영역의 끝에 걸침) · `notCallable`(같은 문서의 Method를 호출하지 않는 호출 블록을 펴 보거나 풂) · `emptyCallName`(입력한 호출 이름을 비움) · `recursiveMethod`(자기를 호출하는 Method를 풀어 넣고 지움) · `noCallers`(호출하는 곳이 없는 Method를 풀어 넣고 지움)입니다. `askConvertIfToCase`는 If에 분기를 삽입하면 돌아오는 거절입니다. `editor`는 If에서 `insertBranch`를 호출하지 않고 묻지 않은 채 `convertIfToCase`로 바꾼 뒤 분기를 삽입합니다([[ux-decisions#MD4. If ↔ Case는 묻지 않는다|MD4]]).
 - `Note`: `checkCondition`은 If의 분기를 맞바꾼 뒤 조건을 고치라고 알리게 합니다. Case에 분기가 하나 남아도 묻지 않습니다(If로는 `convertCaseToIf` 명령으로 → [[ux-decisions#MD4. If ↔ Case는 묻지 않는다|MD4]]).
 - **undo 스택은 `core`가 아니라 `editor`에 있습니다**(`core`에는 history가 없음). 명령은 새 내용을 반환할 뿐이고, `editor`가 앞의 `Doc`(내용과 뷰 상태)을 스택에 저장합니다. 500단계까지 두고 그보다 오랜 것은 버립니다 → [[03-editor#2. 상태와 선택]]
 - 새 id가 드는 명령은 id 생성기를 인자(`ids`)로 받습니다(1.7).
@@ -311,13 +319,14 @@ type Place = { to: Id; side: 'after' | 'before'; inside?: Id | null };  // 블�
 | | 위치를 지정해 이동 (`moveTo`: 드래그 앤 드롭, 위 · 아래 이동 키) | 블록을 문서의 아무 블록 곁으로 옮긴다. id는 그대로이고 이웃 제어 블록 안으로도 들어간다. 빈 시퀀스에는 빈 블록을 남기고, 놓은 곳이 빈 블록이면 그것을 바꾼다. `besideEmpty`이면 빈 블록을 남기고 그 곁에 놓는다. 제자리에 놓으면(`inside`를 지정했으면 속하는 접기 영역까지 같으면) 바뀌는 것이 없고, 자기 안쪽에 놓으면 `intoItself`로 거절한다 |
 | | 붙여넣기 | [[05-editing-commands#붙여넣기]]. 새 id를 받는다. 클립이 Method의 이름(`names`)을 가지고 있으면 호출 블록은 이 문서에서 이름이 같은 Method를 호출하고, 없으면 그 이름의 `named`가 된다. 이름이 없으면 id가 같은 Method를 호출하고, 없으면 빈 이름의 `named`(불변식 6) |
 | | 다이어그램 붙여넣기 (`pasteDiagram`) | 복사한 다이어그램을 새 다이어그램으로 넣는다. `after`의 다이어그램이 같은 종류면 그 바로 뒤, 아니면 그 종류의 맨 뒤다. 헤더의 이름이 중복되면 이름 뒤에 번호를 붙인다(`sort 2`, 괄호 안은 그대로). 자기를 호출하던 호출 블록은 새 다이어그램을 호출하고, 다른 호출은 붙여넣기와 같다 → [[ux-decisions#HC1. 헤더에서 복사하면 다이어그램\|HC1]] |
-| | 감싸기 | [[05-editing-commands#감싸기 · 풀기]]. 블록은 반복 · 무한 반복의 본문, If의 참 분기, Case · 병렬 처리의 첫 분기로 들어간다(병렬 처리의 둘째 분기는 빈 블록 하나). 새 블록의 텍스트는 비어 있고(`editor`가 바로 편집을 연다), 새 Case의 분기는 `1` · `2` · default다(새로 삽입한 Case도 같음). 처리 · 탈출 블록으로는 감싸지 않는다(`cannotWrapWithProcess`) |
-| | 풀기 (제어 블록) | 내용이 있는 분기를 순서대로 이어 붙인다 |
+| | 감싸기 | [[05-editing-commands#감싸기 · 풀기]]. 블록은 반복 · 무한 반복의 본문, If의 참 분기, Case · 병렬 처리의 첫 분기, Try의 try 본문으로 들어간다(병렬 처리의 둘째 분기, Try의 catch는 빈 블록 하나). 새 블록의 텍스트는 비어 있고(`editor`가 바로 편집을 연다), 새 Case의 분기는 `1` · `2` · default다(새로 삽입한 Case도 같음). 처리 · 탈출 블록으로는 감싸지 않는다(`cannotWrapWithProcess`) |
+| | 풀기 (제어 블록) | 내용이 있는 분기를 순서대로 이어 붙인다. Try는 try 본문의 블록만 남기고 catch · finally는 버린다 |
 | | 풀기 (호출 블록, `inlineCall`) | Method의 블록을 새 id로 깊은 복사해 그 위치에 인라인한다. 이 자리의 접기 영역(`via`가 `[]`)은 보통 접기 영역이 되고(Method의 접기 영역과 걸치거나 같은 범위면 버린다. 그 자리가 Method의 접기 영역을 이미 복사했으면(`ownRegions`, [[0047-copy-method-folds-at-first-open\|ADR-0047]]) Method의 접기 영역은 들어오지 않고 이 자리의 것만 들어온다), 더 안쪽 경로의 것은 그 안쪽 호출 블록의 사본에 한 단계 짧은 `via`로 옮긴다. 같은 문서의 Method를 호출하지 않으면(`named`) `notCallable`. `touched`는 들어온 블록들이고, 원래 id → 사본 id의 표(`renamed`)도 반환한다(`editor`가 뷰 상태를 옮기는 데 쓴다) |
 | | Method 풀어 넣고 지우기 (`inlineMethod`) | Method를 호출하는 `local` 호출 블록마다 문서 순서로 `inlineCall`을 하고(자리마다 `ownRegions`를 따로 묻는다) 그 Method 다이어그램을 지운다. undo 한 단계([[01-requirements#^r-edit\|R-EDIT-27]]). 다이어그램이 없으면 `notFound`, Method가 아니면 `wrongKind`, 그 Method 안에 자기를 호출하는 호출 블록이 있으면 `recursiveMethod`(서로 호출하는 Method는 거절하지 않음), 호출하는 호출 블록이 없으면 `noCallers`. `touched`는 자리마다 들어온 블록들(문서 순서)이고, 자리마다 바뀐 호출 블록 · 들어온 블록 · `renamed`의 목록(`sites`)도 반환한다(`editor`가 자리마다 뷰 상태를 옮기고 선택을 고르는 데 쓴다) |
 | | 새 Method로 빼기 (`extractMethod`) | 한 시퀀스에 이어진 블록(또는 접기 영역 하나)이 새 Method의 본문이 되고, 그 위치에 그 Method를 호출하는 `local` 호출 블록 하나가 남는다(인자 · 결과는 빈 채, 이름에 괄호가 있으면 인자를 채움). 새 Method는 뺀 Method 바로 뒤, Event나 헤더 없는 다이어그램에서 뺐으면 Method의 맨 뒤에 놓인다([[ux-decisions#XM1. 새 Method의 자리\|XM1]]). 이름은 `Method n`, 접기 영역 하나를 뺐으면 그 이름(새 이름이 될 수 있을 때)이고 그 접기 영역은 없어진다. 범위 안의 접기 영역은 따라가고, 범위를 품은 것은 호출 블록을 품으며(규칙 F), 범위의 경계에 걸친 것은 없애고 그 수(`removedFolds`)를 반환한다. 안의 호출 블록은 호출하던 대상을 그대로 호출한다(재귀 포함). `touched`는 새 다이어그램, 호출 블록 |
-| 분기 | 분기 삽입 · 삭제 · 맞바꾸기 | [[03-block-rules#Case 블록]], [[05-editing-commands#이동]], [[04-navigation-and-selection#분기 라벨 선택]]. 병렬 처리의 새 분기는 라벨 없이 빈 블록 하나를 담고, 분기가 둘뿐이면 삭제하지 않는다(`tooFewBranches.parallel`). Case의 default가 아닌 분기는 하나까지 줄인다(`tooFewBranches.case`). default는 삭제하지 않고 항상 맨 오른쪽(배열의 맨 뒤)에 있다("default 오른쪽에 분기 삽입"은 default 바로 왼쪽에 삽입). 새 분기는 빈 블록 하나를 담고, 그 Case에서 아직 쓰지 않은 가장 작은 양의 정수를 라벨로 받는다 |
+| 분기 | 분기 삽입 · 삭제 · 맞바꾸기 | [[03-block-rules#Case 블록]], [[05-editing-commands#이동]], [[04-navigation-and-selection#분기 라벨 선택]]. 병렬 처리의 새 분기는 라벨 없이 빈 블록 하나를 담고, 분기가 둘뿐이면 삭제하지 않는다(`tooFewBranches.parallel`). Case의 default가 아닌 분기는 하나까지 줄인다(`tooFewBranches.case`). default는 삭제하지 않고 항상 맨 오른쪽(배열의 맨 뒤)에 있다("default 오른쪽에 분기 삽입"은 default 바로 왼쪽에 삽입). 새 분기는 빈 블록 하나를 담고, 그 Case에서 아직 쓰지 않은 가장 작은 양의 정수를 라벨로 받는다. Try의 catch는 Case의 분기처럼 삽입 · 삭제 · 맞바꾸기를 하고(새 catch는 라벨이 비어 있음), 하나뿐이면 삭제하지 않는다(`tooFewBranches.try`). finally는 맞바꾸지 않고 늘 맨 끝이며("finally 뒤에 삽입"은 마지막 catch 뒤), 삭제하면 `finally`가 `null`이 된다 |
 | | default 분기 달기 (`addDefaultBranch`) | default가 없는 Case에 빈 default 분기를 단다([[ux-decisions#CD1. default가 없는 Case\|CD1]]). 렌더링해 둔 빈 default 칸에 텍스트를 적거나 삽입하면 `editor`가 그 편집과 함께 undo 한 단계로 실행한다 |
+| | finally 달기 (`addFinally`) | finally가 없는 Try에 빈 블록 하나를 담은 finally를 단다. Try가 아니거나 finally가 이미 있으면 `wrongKind`. `touched`는 새 finally, 그 빈 블록 → [[01-requirements#^r-blk\|R-BLK-16]] |
 | | If 분기 맞바꾸기 | 분기의 id는 블록을 따라가고, 라벨은 제자리(참 · 거짓 슬롯)에 남는다. 조건은 바꾸지 않고 `checkCondition`으로 알린다 |
 | | If를 Case로 · Case를 If로 바꾸기 | 어느 쪽도 바꿀지 묻지 않는다. 분기 라벨을 선택하고 분기를 삽입하려 한 If는 `editor`가 Case로 바꾼 뒤 분기를 삽입하고 상태 표시줄에 알린다(undo 한 단계). 분기를 삭제해 default가 아닌 분기가 하나만 남은 Case는 Case로 남고, If로 바꾸려면 "Case를 If로 바꾸기" 명령을 쓴다(그 분기 하나와 default가 있어야 하고, 아니면 `notConvertible`) → [[ux-decisions#MD4. If ↔ Case는 묻지 않는다\|MD4]]. If → Case는 참 분기가 첫 분기(라벨이 없으면 `1`), 새 빈 분기가 둘째, 거짓 분기가 default(라벨은 버림)가 된다. Case → If는 그 분기가 참(라벨도), default가 거짓이 된다. 블록과 분기의 id는 그대로다. 텍스트를 옮기는 법은 미결정 |
 | 호출 | 호출 블록 삽입 (`insertCall`) | 같은 문서의 Method를 호출하는 호출 블록을 삽입한다(빈 블록이면 그것을 바꾼다). `args`는 그 Method의 괄호 안 텍스트로 시작하고 `result`는 빈 채다. Method가 아니면 `wrongKind`. `touched`는 새 호출 블록 |
@@ -374,7 +383,7 @@ type Place = { to: Id; side: 'after' | 'before'; inside?: Id | null };  // 블�
 - 1장의 타입을 그대로 JSON으로 매핑합니다. `Doc.content`의 `settings` · `diagrams`가 맨 위에, `view`가 그 옆에 놓입니다.
 - 다른 곳은 시퀀스(`Seq`) 하나입니다. 시퀀스는 언제나 한 주인의 하나뿐인 본문이라 파일에서는 객체를 두지 않고, `blocks`를 주인의 `body`에, `folds`를 주인의 `folds`에 펼쳐 둡니다.
 - 객체 키의 순서는 이 문서의 타입에 기술한 순서로 고정합니다(결정적 출력).
-- 생략하는 필드: `Diagram.head`(헤더 없음), `FoldMark.name`(없음), `Branch.label`(없음), `Case.otherwise`(없음), `Call.siteFolds`(빈 목록), `Seq.folds`(빈 목록). 그 밖에는 항상 기록합니다.
+- 생략하는 필드: `Diagram.head`(헤더 없음), `FoldMark.name`(없음), `Branch.label`(없음), `Case.otherwise`(없음), `Try.finally`(없음), `Call.siteFolds`(빈 목록), `Seq.folds`(빈 목록). 그 밖에는 항상 기록합니다.
 - 노드별 필드의 표와 예는 [[01-file-format#3.3 노드별 필드]]에 있습니다.
 
 ## 미결정 사항

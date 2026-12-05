@@ -3,7 +3,13 @@
 // candidate); share and Open from Pasted JSON… are the web's.
 
 import type { CommandSpec } from '../editor-contract';
-import { exportPdf, exportPng, exportSvg } from '../files/export-command';
+import {
+  diagramDisplayName,
+  exportNsd,
+  exportPdf,
+  exportPng,
+  exportSvg,
+} from '../files/export-command';
 import { copyShareLink } from '../files/share-command';
 import type { ShellContext } from './shell-context';
 
@@ -19,6 +25,7 @@ export const shellCommandIds = {
   openPasted: 'file.openPasted',
   exportSvg: 'file.export.svg',
   exportPdf: 'file.export.pdf',
+  exportNsd: 'file.export.nsd',
   print: 'file.print',
   recentPrefix: 'file.recent.',
 } as const;
@@ -135,6 +142,21 @@ export function createShellCommands(ctx: ShellContext, deps: ShellCommandsDeps):
         },
       },
       {
+        id: shellCommandIds.exportNsd,
+        // With several diagrams the label names the one that is exported (R-EXP-05).
+        title: exportNsdTitle,
+        keys: [],
+        menu: { menu: 'file', group: 3, order: 4, submenu: 'export' },
+        edits: false,
+        when: () => true,
+        run: async () => {
+          if (state.editor === null) {
+            return;
+          }
+          await exportNsd(state.editor, state.store.name, exportHost());
+        },
+      },
+      {
         id: shellCommandIds.share,
         title: text('command.share'),
         keys: [],
@@ -167,6 +189,18 @@ export function createShellCommands(ctx: ShellContext, deps: ShellCommandsDeps):
         },
       },
     ];
+  }
+
+  function exportNsdTitle(): string {
+    if (state.editor === null) {
+      return text('command.exportNsd');
+    }
+    const { content, diagramId } = state.editor.exportTarget();
+    return content.diagrams.length > 1
+      ? text('command.exportNsdNamed', {
+          name: diagramDisplayName(content, diagramId, state.store.name),
+        })
+      : text('command.exportNsd');
   }
 
   function exportHost(): Parameters<typeof exportSvg>[2] {

@@ -1,7 +1,7 @@
 // The File System Access API of Chromium browsers (06-web 1). TypeScript's DOM library has the
 // handles but not the pickers or permissions, so the parts we call are typed here.
 
-import { openableExtensions } from './file-name';
+import { openableExtensions, structorizerExtension } from './file-name';
 
 type PickerType = {
   readonly description: string;
@@ -43,13 +43,21 @@ const documentType: PickerType = {
   accept: { 'image/svg+xml': [...openableExtensions] },
 };
 
-/** What "Export ▸" makes (R-EXP-01, R-EXP-02, R-EXP-03). */
-export type ExportKind = 'png' | 'svg' | 'pdf';
+// The open dialog also lists Structorizer files, which are imported (R-EXP-05). The save dialog
+// of a document does not: a document is never saved as `.nsd`.
+const openType: PickerType = {
+  description: 'AriadneNSD · Structorizer',
+  accept: { 'image/svg+xml': [...openableExtensions], 'application/xml': [structorizerExtension] },
+};
+
+/** What "Export ▸" makes (R-EXP-01, R-EXP-02, R-EXP-03, R-EXP-05). */
+export type ExportKind = 'png' | 'svg' | 'pdf' | 'nsd';
 
 const exportTypes: Readonly<Record<ExportKind, PickerType>> = {
   png: { description: 'PNG', accept: { 'image/png': ['.png'] } },
   svg: { description: 'SVG', accept: { 'image/svg+xml': ['.svg'] } },
   pdf: { description: 'PDF', accept: { 'application/pdf': ['.pdf'] } },
+  nsd: { description: 'Structorizer', accept: { 'application/xml': [structorizerExtension] } },
 };
 
 const zipType: PickerType = { description: 'ZIP', accept: { 'application/zip': ['.zip'] } };
@@ -60,11 +68,11 @@ const pickerId = 'ariadne-nsd';
 /** What a picker returns: the handle, or `null` when the user closed it. */
 export type Picked = FileSystemFileHandle | null;
 
-/** Shows the open dialog filtered to `.ns.svg` and `.ns` (R-WEB-02). */
+/** Shows the open dialog filtered to `.ns.svg`, `.ns` and Structorizer's `.nsd` (R-WEB-02). */
 export async function pickFileToOpen(): Promise<Picked> {
   try {
     const [handle] = await (window as unknown as PickerWindow).showOpenFilePicker({
-      types: [documentType],
+      types: [openType],
       multiple: false,
       id: pickerId,
     });

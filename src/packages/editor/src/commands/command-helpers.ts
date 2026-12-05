@@ -415,8 +415,11 @@ export function commandContext(deps: CommandDeps): CommandContext {
       return isConverted;
     }
     const isApplied = session.commit(filled(insertBranch(content(), { branch, side, ids })), after);
+    // After a default or a finally the new branch goes before it, as `O` would put it.
     if (isApplied && place?.isDefault === true && side === 'after') {
-      session.notify('notice.defaultStaysLast');
+      session.notify(
+        place.block.kind === 'try' ? 'notice.finallyStaysLast' : 'notice.defaultStaysLast',
+      );
     }
     return isApplied;
   };

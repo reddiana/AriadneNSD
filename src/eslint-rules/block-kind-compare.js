@@ -4,7 +4,7 @@
 // apart by where the `kind` property is declared, which a name-counting script cannot see.
 import ts from 'typescript';
 
-const defaultUniqueKinds = ['call', 'if', 'case', 'process'];
+const defaultUniqueKinds = ['call', 'if', 'case', 'process', 'try'];
 const defaultSwitchAllowed = [
   'packages/core/src/model/block-kinds.ts',
   'packages/core/src/layout/',

@@ -9,6 +9,7 @@ import type {
   BlockKind,
   Branch,
   Case,
+  Catch,
   Endless,
   Exit,
   DoWhile,
@@ -17,6 +18,7 @@ import type {
   Parallel,
   Process,
   Seq,
+  Try,
   While,
 } from './types';
 
@@ -91,6 +93,12 @@ const newBranch = (ids: BlockIds, body?: Seq): Branch => ({
 });
 
 const newArm = (ids: BlockIds, label: string, body?: Seq): Arm => ({
+  id: ids.next('branch'),
+  label,
+  body: body ?? emptySeq(ids),
+});
+
+const newCatch = (ids: BlockIds, label = '', body?: Seq): Catch => ({
   id: ids.next('branch'),
   label,
   body: body ?? emptySeq(ids),
@@ -187,6 +195,20 @@ export const blockDescriptors = {
       branches: [newBranch(ids, first), newBranch(ids)],
     }),
   },
+  try: {
+    group: 'branching',
+    // No text: `try`, `catch` and `finally` are fixed words in the drawing (R-BLK-16).
+    text: null,
+    branches: { hasLabels: true, isFixed: false, minimum: 1, hasDefault: true },
+    // A new Try has one catch with an empty label and no finally.
+    create: (ids: BlockIds, first?: Seq): Try => ({
+      id: ids.next('block'),
+      kind: 'try',
+      body: first ?? emptySeq(ids),
+      catches: [newCatch(ids)],
+      finally: null,
+    }),
+  },
   call: { group: 'leaf', text: null, branches: null, create: null },
 } as const satisfies Readonly<Record<BlockKind, BlockKindDescriptor>>;
 
@@ -262,7 +284,8 @@ type Checked<T extends true> = T;
 /** The compile-time checks of the table against the model's types. */
 export type BlockKindTableChecks = [
   Checked<Agree<KindsWithTextRole, TextBlock['kind']>>,
-  Checked<Agree<LoopKind, Extract<Block, { readonly body: Seq }>['kind']>>,
+  // A Try holds a body of its own and branches besides: it is branching, not a loop.
+  Checked<Agree<LoopKind | 'try', Extract<Block, { readonly body: Seq }>['kind']>>,
   Checked<Agree<KindsWithBranches, BranchingKind>>,
 ];
 
@@ -379,6 +402,19 @@ export function childSeqs(block: Block): ReadonlyArray<ChildSeq> {
     }
     case 'parallel':
       return block.branches.map((branch, armIndex) => ofBranch(branch, 'parallel', armIndex));
+    case 'try': {
+      const body: ChildSeq = {
+        seq: block.body,
+        owner: block.id,
+        branch: null,
+        slot: 'body',
+        armIndex: -1,
+      };
+      const catches = block.catches.map((item, armIndex) => ofBranch(item, 'arm', armIndex));
+      return block.finally === null
+        ? [body, ...catches]
+        : [body, ...catches, ofBranch(block.finally, 'otherwise')];
+    }
     case 'while':
     case 'doWhile':
     case 'endless':
@@ -432,6 +468,20 @@ export function withChildSeqs(block: Block, change: (child: ChildSeq) => ChildCh
       const branches = mapKeeping(block.branches, (item, at) => branch(item, 'parallel', at));
       return branches === block.branches ? block : { ...block, branches };
     }
+    case 'try': {
+      const body = change({
+        seq: block.body,
+        owner: block.id,
+        branch: null,
+        slot: 'body',
+        armIndex: -1,
+      }).seq;
+      const catches = mapKeeping(block.catches, (item, at) => branch(item, 'arm', at));
+      const last = block.finally === null ? null : branch(block.finally, 'otherwise');
+      return body === block.body && catches === block.catches && last === block.finally
+        ? block
+        : { ...block, body, catches, finally: last };
+    }
     case 'while':
     case 'doWhile':
     case 'endless': {
@@ -476,6 +526,8 @@ export function withBranchList(
       };
     case 'parallel':
       return { ...block, branches: edit(block.branches, (ids) => newBranch(ids)) };
+    case 'try':
+      return { ...block, catches: edit(block.catches, (ids) => newCatch(ids)) };
   }
 }
 
@@ -505,6 +557,9 @@ export function shapeProblem(block: Block): string | null {
     case 'parallel':
       // A parallel block has at least one branch (editing keeps two, UX PB1).
       return block.branches.length === 0 ? `parallel ${block.id} has no branch` : null;
+    case 'try':
+      // A Try has at least one catch (R-BLK-16).
+      return block.catches.length === 0 ? `Try ${block.id} has no catch` : null;
   }
 }
 

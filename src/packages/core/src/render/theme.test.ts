@@ -28,6 +28,7 @@ const blockBackgrounds: ReadonlyArray<ColorToken> = [
   'block.loop',
   'block.event',
   'block.call',
+  'block.try',
   'block.folded',
 ];
 

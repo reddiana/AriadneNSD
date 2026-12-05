@@ -14,6 +14,7 @@ import type {
   Parallel,
   Process,
   Seq,
+  Try,
   While,
 } from '../model/types';
 
@@ -73,6 +74,13 @@ export const parallelBlock = (id: string, text: string, branches: Branch[]): Par
   text,
   branches,
 });
+
+export const tryBlock = (
+  id: string,
+  body: Block[],
+  catches: Arm[],
+  last: Branch | null = null,
+): Try => ({ id, kind: 'try', body: seq(...body), catches, finally: last });
 
 /** A document with one diagram without a header. */
 export const docOf = (...blocks: Block[]): Doc => ({

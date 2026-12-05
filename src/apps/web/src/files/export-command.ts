@@ -1,12 +1,15 @@
-// The "Export ▸" commands (03-editor 5.1): PNG (R-EXP-01), SVG without the model (R-EXP-02) and
-// PDF (R-EXP-03). Each saves next to the document (Chromium: save dialog) or downloads
+// The "Export ▸" commands (03-editor 5.1): PNG (R-EXP-01), SVG without the model (R-EXP-02),
+// PDF (R-EXP-03) and Structorizer's `.nsd` (R-EXP-05). Each saves next to the document (Chromium: save dialog) or downloads
 // (Firefox, Safari).
+
+import type { Content } from '@ariadne-nsd/core';
+import { headName, writeNsd } from '@ariadne-nsd/core';
 
 import type { EditorHandle } from '../editor-contract';
 import type { ShellMessageKey } from '../shell/messages';
 import { defaultPngScale, svgToPng } from './export-png';
 import { download } from './file-fallback';
-import { exportFileName } from './file-name';
+import { baseName, exportFileName, structorizerExtension } from './file-name';
 import type { ExportKind } from './file-system-access';
 import { pickExportToSave, writeToHandle } from './file-system-access';
 
@@ -41,12 +44,14 @@ const mediaTypes: Readonly<Record<ExportKind, string>> = {
   png: 'image/png',
   svg: 'image/svg+xml',
   pdf: 'application/pdf',
+  nsd: 'application/xml',
 };
 
 const failures: Readonly<Record<ExportKind, ShellMessageKey>> = {
   png: 'notice.exportFailed',
   svg: 'notice.exportSvgFailed',
   pdf: 'notice.exportPdfFailed',
+  nsd: 'notice.exportNsdFailed',
 };
 
 /**
@@ -55,11 +60,12 @@ const failures: Readonly<Record<ExportKind, ShellMessageKey>> = {
  */
 async function exportAs(
   kind: ExportKind,
-  documentName: string,
+  name: string,
   make: () => Promise<Blob>,
   host: ExportHost,
+  /** A sentence for the notice after a successful export, once the file is made. */
+  note: () => string | null = () => null,
 ): Promise<void> {
-  const name = exportFileName(documentName, kind);
   try {
     const handle = host.canWriteInPlace ? await pickExportToSave(name, kind) : null;
     if (host.canWriteInPlace && handle === null) {
@@ -71,7 +77,9 @@ async function exportAs(
     } else {
       await writeToHandle(handle, blob);
     }
-    host.notify(host.text('notice.exported', { name: handle?.name ?? name }), 'info');
+    const exported = host.text('notice.exported', { name: handle?.name ?? name });
+    const extra = note();
+    host.notify(extra === null ? exported : `${exported} ${extra}`, 'info');
   } catch (error) {
     host.log(`${kind.toUpperCase()} export failed: ${String(error)}`);
     host.notify(host.text(failures[kind]), 'warn');
@@ -87,7 +95,7 @@ export async function exportPng(
 ): Promise<void> {
   await exportAs(
     'png',
-    documentName,
+    exportFileName(documentName, 'png'),
     async () => svgToPng(await editor.serialize(), pngScaleOf(args)),
     host,
   );
@@ -101,7 +109,7 @@ export async function exportSvg(
 ): Promise<void> {
   await exportAs(
     'svg',
-    documentName,
+    exportFileName(documentName, 'svg'),
     async () => new Blob([await editor.serializeImage()], { type: mediaTypes.svg }),
     host,
   );
@@ -118,7 +126,7 @@ export async function exportPdf(
 ): Promise<void> {
   await exportAs(
     'pdf',
-    documentName,
+    exportFileName(documentName, 'pdf'),
     async () => {
       const [{ makePdf }, ttf] = await Promise.all([import('./export-pdf'), host.fontFile()]);
       const bytes = makePdf(editor.rendering(), ttf, {
@@ -128,5 +136,58 @@ export async function exportPdf(
       return new Blob([bytes], { type: mediaTypes.pdf });
     },
     host,
+  );
+}
+
+/** A diagram's name for a menu or a file: its header's name on one line; the document's if none. */
+export function diagramDisplayName(
+  content: Content,
+  diagramId: string,
+  documentName: string,
+): string {
+  const head = content.diagrams.find((diagram) => diagram.id === diagramId)?.head ?? null;
+  const name = head === null ? '' : headName(head).replaceAll(/\s+/g, ' ').trim();
+  return name === '' ? baseName(documentName) : name;
+}
+
+/**
+ * The name of the exported Structorizer file: the diagram's name when the document has several
+ * diagrams (each goes to a file of its own), otherwise the document's name.
+ */
+export function nsdExportName(content: Content, diagramId: string, documentName: string): string {
+  const stem =
+    content.diagrams.length > 1
+      ? diagramDisplayName(content, diagramId, documentName)
+      : baseName(documentName);
+  return `${stem}${structorizerExtension}`;
+}
+
+/**
+ * Saves the diagram that holds the selection as a Structorizer file (R-EXP-05). One diagram: a
+ * `.nsd` file holds one `<root>`.
+ */
+export async function exportNsd(
+  editor: EditorHandle,
+  documentName: string,
+  host: ExportHost,
+): Promise<void> {
+  const { content, diagramId } = editor.exportTarget();
+  let nestedTries = 0;
+  await exportAs(
+    'nsd',
+    nsdExportName(content, diagramId, documentName),
+    () => {
+      const written = writeNsd(content, diagramId, { documentName: baseName(documentName) });
+      nestedTries = written.nestedTries;
+      return Promise.resolve(new Blob([written.text], { type: mediaTypes.nsd }));
+    },
+    host,
+    // A Try with several catches goes out as nested Try blocks (ADR-0058): said after the export.
+    () =>
+      nestedTries === 0
+        ? null
+        : host.text(nestedTries === 1 ? 'nsd.nestedTries.one' : 'nsd.nestedTries.other', {
+            count: String(nestedTries),
+          }),
   );
 }

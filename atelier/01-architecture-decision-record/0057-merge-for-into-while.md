@@ -10,6 +10,9 @@ superseded-by:
 
 # ADR-0057: For 블록을 While에 합치고 형식 버전을 2로 올린다
 
+> [!NOTE] 이후 변경
+> - 2026-12-05: Try 블록을 더하며 형식 버전이 3이 되었다(v2→v3은 바꿀 것 없음) → [[0058-try-block|ADR-0058]]
+
 ## 배경
 
 반복 블록 For([[requirement-changes|R-BLK-06]], 철회함)는 While과 모양이 같고 머리의 글로만 달랐다([[ux-decisions#FB1. For 블록의 모양|FB1]], DIN 66261의 그림 그대로). 그리기도 While · Do-While · For가 한 코드 길이었고, 필드도 셋이 같았다(`id` · `text` · `body` · `folds`). 툴바에서는 이미 For를 뺐다([[ux-decisions#TB1. 툴바에 For를 두지 않는다|TB1]], 메인테이너: "툴바에서 While과 For가 혼란스럽네요."). 그래도 모델 · 파일 형식 · 키(`a` `f`, `s` `f`) · 메뉴 · 드래그 감싸기 메뉴에는 두 종류가 남아, 같은 그림을 두 종류로 만들 수 있었다. 동영상을 찍던 drag-video 회의실에서 다시 물음이 나왔고, 메인테이너가 따로 정하기로 했다(2026-12-04). 견준 안 → 시안 M104 https://claude.ai/artifact/End2B5SSjdZGxJdK8jsvBJ (사본 `diary/assets/2026-12-04-for-while-merge-study.html`).
