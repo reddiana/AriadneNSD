@@ -5,7 +5,7 @@ aliases:
 tags:
   - architecture
 status: 초안
-updated: 2026-11-29
+updated: 2026-12-05
 ---
 
 # 아키텍처 개요
@@ -987,6 +987,7 @@ sequenceDiagram
 | [[0054-command-target-resolution\|ADR-0054]] | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)\|QA-22]] | 컨테이너 트리 · 대상 해석 · 삽입 위치 |
 | [[0055-block-kind-descriptor\|ADR-0055]] | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]] | 블록 종류 기술자 |
 | [[0056-field-table-and-commit-defaults\|ADR-0056]] | [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)\|QA-22]] | 필드의 표 · `commit`의 기본 규칙 |
+| [[0060-block-structure-facts\|ADR-0060]] | [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]] | 블록 종류 기술자의 값(본문 · 분기 · 배치) · 컨테이너 트리의 노드 |
 
 | 패키지 | 지키는 시나리오 |
 | --- | --- |

@@ -10,6 +10,15 @@ superseded-by:
 
 # ADR-0060: 블록 종류의 구조는 독립된 사실(본문 · 분기 · 배치)로 기술한다
 
+> [!NOTE] 이후 변경
+> - 2026-12-05: 구현했다. 구현하면서 정한 이름과 본문과 다른 점은 다음과 같다.
+>   - 조회 함수와 접근자: 직접 보유한 본문 `ownBody`, 분기의 배치 `hasBranchColumns` · `hasBranchStack`, 마지막 분기 `canHaveLastBranch` · `withLastBranch`. 분류는 `groupOfKind`가 파생한다.
+>   - 배경의 "읽는 곳 세 군데"는 둘이다. `model/doc-index`는 컨테이너 트리가 아니라 `childSeqs`를 읽으므로 해당하지 않고, 필터링한 곳은 `model/shown-index`와 `model/tree-targets`였다.
+>   - 분기 라벨의 렌더링되는 텍스트(`drawnBranchLabel`)와 인라인 에디터의 위치(`branchLabelBox`)를 `core` 레이아웃의 함수로 추가했다. `editor`의 선택 설명과 인라인 에디터 위치에 있던 `try`와의 비교를 대체한다.
+>   - 종류마다 다른 문구는 표에서 파생한 종류 타입을 접미사로 하는 키다(`reason.atLeftmost.try`, `notice.defaultStaysLast.case` 등). 키의 목록이 template literal 타입이라, 종류를 추가하고 카탈로그에 키가 없으면 컴파일되지 않는다.
+>   - lint 규칙의 `uniqueKindFiles` 옵션이 `try`와의 비교를 finally 더하기의 두 파일(`core`의 `commands/branch.ts`, `editor`의 `commands/branch-commands.ts`)로 제한한다.
+>   - 미결정의 `wholeRegion` 후보는 동작을 유지했다: try 본문 전체가 접기 영역 하나일 때 Try를 접으면 그 접기 영역이 아니라 본문의 줄이 접힌다(While은 그 접기 영역이 접힌다). 수정할지는 미결정으로 남는다.
+
 ## 배경
 
 [[0055-block-kind-descriptor|ADR-0055]]는 블록 종류의 사실을 `core`의 기술자 표 하나에 두고, 편집 명령과 `editor`의 로직이 종류를 구분하지 않고 그 표를 읽게 했다. [[03-quality-attribute-scenarios#QA-12 블록 종류 추가|QA-12]]의 응답 측정은 "정해진 곳 밖의 `core` · `editor` 파일의 변경 0개"다.
