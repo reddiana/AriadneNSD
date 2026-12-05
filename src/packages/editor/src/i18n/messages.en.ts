@@ -134,7 +134,7 @@ export const english = {
   'reason.hasFinally': 'This Try already has a finally.',
   'reason.firstCatch': 'This is the first catch.',
   'reason.lastCatch': 'This is the last catch.',
-  'reason.finallyFixed': 'The finally always stays last and cannot be moved.',
+  'reason.finallyFixed': 'The finally branch always stays last and cannot be moved.',
   'reason.noText.endless': 'An endless loop has no text.',
   'reason.branchHasNoLabel.parallel':
     'A parallel branch has no label. Select the parallel block to edit its text.',
@@ -217,7 +217,8 @@ export const english = {
     'The true and false branches were swapped but the condition was not. Fix the condition.',
   'notice.defaultStaysLast':
     'The default branch always stays rightmost, so the new branch went to its left.',
-  'notice.finallyStaysLast': 'The finally always stays last, so the catch was inserted above it.',
+  'notice.finallyStaysLast':
+    'The finally branch always stays last, so the catch was inserted above it.',
   'notice.convertedIfToCase':
     'Converted the If to a Case and inserted a branch. Undo turns it back.',
   'notice.unwrapped.if': 'Unwrapped the If block.',
