@@ -511,8 +511,11 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 계정 `@AriadneNSD`(2026-12-06 가입, 가입 메일 report@ariadnensd.com). 표시 이름 AriadneNSD, 위치 South Korea, 웹사이트 ariadnensd.com, 소개 `Free, open-source Nassi–Shneiderman (Struktogramm) editor in the browser. No install, no sign-up. Solo project – feedback welcome.`(영어: X는 한국어 · 영어 독자도 보므로).
 
+팔로우(2026-12-06): Retrojournal_de(옛 컴퓨터 잡지 보관소) · Computeum(독일 컴퓨터 박물관) · CompSciFact(John D. Cook의 CS 상식). 독일 정보 교육 쪽 계정(GI @informatikradar · @_BWINF · @TilmanMichaeli · @JungeGi)은 2024~2025년 초에 X에서 멈추고 Bluesky · Mastodon으로 옮겨 팔로우하지 않음. 새 계정이 짧은 사이에 많이 팔로우하지 않도록 처음에는 셋만.
+
 - 웹의 글쓰기 창에서는 동영상에 ALT를 넣을 곳이 없음(Edit media가 열리지 않고, 자막 .srt만 있음, 2026-12-06).
 - 새 계정이 링크를 단 답글부터 달면 "스팸일 수 있음"으로 숨겨짐. 링크 없는 글 · 답글로 계정의 이력을 먼저 쌓고, 지우고 다시 올리지 않음.
+- 홍보 답글을 달 만한 글이 드묾: "Struktogramm" · "Nassi-Shneiderman" · "Structorizer" 최신 글이 최근 1년에 열 개 남짓(2026-12-06 검색). 며칠은 링크를 단 답글을 달지 않고 좋아요로 계정 이력을 쌓음.
 
 ### 메일: 메일링 리스트 운영자 · GI 주별 모임 · ZUM
 
