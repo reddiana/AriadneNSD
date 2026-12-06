@@ -91,6 +91,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 메인테이너: M87(조작 원칙 열 개 · F3 ~ F8)을 사이트 https://ariadnensd.com/ 에서 확인(F2는 확인함, Pages 배포 뒤) → [[outbox#확인해 주세요]]의 세션 08 항목. 회의실은 마침(기록 [[2026-11-28-08-ux-principles]])
 - [ ] 메인테이너: 사이트 https://ariadnensd.com/ 에서 블록 셋 · 독일어(브라우저 언어 또는 설정) · 드롭 표시를 써 보고 [[outbox#확인해 주세요]]의 2026-11-28 항목 확인
 - [ ] 독일어권 홍보: Bluesky @ariadnensd.com에 첫 글(#blueLZ, 동영상, 고정, 2026-12-06). 답글에 답하기, 3~4일 뒤 둘째 글. Mastodon(bildung.social)은 가입 승인 대기, 승인되면 프로필 · 첫 글, 그 뒤 메일. Codeforces는 뺌 → [[promotion#Bluesky (`#blueLZ`)]] · [[2026-12-06-05-bluesky-bluelz]]
+- [ ] X @AriadneNSD(2026-12-06 가입, 소개 글 고정). Retrojournal_de의 1986년 Struktogramm 글에 단 링크 답글이 "스팸일 수 있음"으로 내려감 → 며칠은 링크 답글 없이 좋아요로 이력 쌓기, 3~4일 뒤 다시. 팔로우 여섯(Retrojournal_de · Computeum · CompSciFact · ICPCNews · LeetCode · cphof_org), 내일 이후 나눠서 neetcode1 · geeksforgeeks · atcoder · TLE_Eliminators → [[promotion#X]]
 - [ ] 새 회의실 후보: 사용법 세 언어(`src/apps/manual/pages/ref-*.html`)에 "수업에서 쓰기" 꼭지(Referenz의 Claude-Skill 뒤, [[promotion#교사]]의 안 그대로)
 - [ ] 메인테이너: Edge(와 쓰는 다른 브라우저 · 폰)에서 `https://ariadnensd.com/?nocount`를 한 번 열기 → [[06-web#5.2 방문 수]]
 - [ ] 메인테이너: report@로 시험 메일 → 개인 Gmail(라벨 AriadneNSD) 도착과 예약 작업(https://claude.ai/code/routines/trig_01J1zeLEEXPSFnWbga9aaxei) 실행 기록 확인. 커넥터는 개인 Gmail 하나, ariadnensd Gmail은 개인 Gmail로 자동 전달(켜 둠) → [[2026-12-06-06-gmail-connector]]
