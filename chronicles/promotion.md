@@ -2,7 +2,7 @@
 title: 홍보
 tags:
   - plan
-updated: 2026-12-06
+updated: 2026-12-07
 draft: false
 ---
 
@@ -548,6 +548,21 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | **Beispiele:** Über „Beispiele“ in der Symbolleiste stehen zehn Vorlagen bereit, darunter Mergesort, Binäre Suche, Quicksort, Kürzester Weg nach Dijkstra und Getränkeautomat. In der Algorithmengalerie finden Sie unter anderem den euklidischen Algorithmus, Türme von Hanoi, Heapsort, Breiten- und Tiefensuche und Conways Spiel des Lebens. Alle Beispiele öffnen sich als neues Dokument, das Sie für Ihren Unterricht anpassen können. | **예제:** 툴바의 "예제"에 열 개의 틀(병합 정렬, 이진 탐색, 퀵소트, 다익스트라 최단 경로, 자판기 등). 알고리즘 갤러리에는 유클리드 호제법, 하노이의 탑, 힙 정렬, 너비 · 깊이 우선 탐색, 콘웨이의 생명 게임 등. 모든 예제는 새 문서로 열려 수업에 맞게 고칠 수 있습니다. |
 | **Aus Code ein Struktogramm:** Eine KI wie ChatGPT, Gemini oder Claude zeichnet ein Struktogramm aus Ihrem Code (→ Von einer KI zeichnen lassen); das Ergebnis öffnen und korrigieren Sie hier, etwa für eine Musterlösung. Unter Diagramm › Dokumenteinstellungen › Sprache des Blocktexts sorgt die Auswahl von z. B. Python oder Java für farbige Syntaxhervorhebung. | **코드에서 Struktogramm으로:** ChatGPT · Gemini · Claude 같은 AI가 코드로 Struktogramm을 그립니다(→ AI에게 그려 달라고 하기). 결과를 여기서 열어 고쳐 모범 답안으로 씁니다. 다이어그램 › 문서 설정 › 블록 텍스트의 언어에서 Python · Java를 고르면 블록이 코드처럼 색칠됩니다. |
 | AriadneNSD hat Version 1.0 noch nicht erreicht. Bewahren Sie Arbeitsblätter daher zusätzlich als PNG oder PDF auf. | AriadneNSD는 아직 1.0 전입니다. 학습지는 PNG · PDF로도 따로 보관하세요. |
+
+## 소재 후보: 웃긴 순서도
+
+순서도 농담을 NS 차트로 옮긴 그림은 반응이 좋은 갈고리다(→ 올린 기록의 2026-12-06 "NO PROBLEM either way"). 같은 틀로 쓸 후보를 2026-12-07에 웹 검색으로 모았다. **글 본문은 읽지 않았고 제목 · 소개만 본 것**이라, 옮기기 전에 원본을 열어 본다(2026-12-07 메인테이너: "정리하고 보관해주세요").
+
+| 후보 | 왜 어울리나 |
+| --- | --- |
+| [xkcd 518 Flow Charts](https://explainxkcd.com/518) | 순서도로 순서도를 설명하는 자기 참조 농담 |
+| [xkcd 1488 Flowcharts](https://explainxkcd.com/1488) | 자기 자신으로 돌아오는 순서도라 반복 구조를 보여 줄 수 있음 |
+| [xkcd 844 Good Code](https://explainxkcd.com/844) | 순서도를 의사코드로 바꾼 해설이 있어 NS 차트와 비교하기 좋음 |
+| [Datamation 1963 "Programmer's Primer and Coloring Book"](https://homes.luddy.indiana.edu/nensmeng/files/Ensmenger2016.pdf) | 순서도 풍자의 원조 격(1963). 논문에 다룬 글 |
+| [Mental Floss](https://mentalfloss.com/article/24686/10-funny-flowcharts) · [Creately](https://creately.com/blog/culture/5-funny-flowcharts/) · [Edraw](https://edrawsoft.com/fun-flowchart.php) 모음 | 점심 메뉴 · 이름 까먹었을 때 같은 일상 소재 |
+
+- "Does the Darn Thing Work?"(원래 이름 "Did you f\*\*\* with it?")는 이미 올렸다. 출처는 [Boing Boing](https://www.boingboing.net/2007/08/20/flowchart-is-it-fcke.html)(1986년에 이미 흔한 농담). 원작자를 몰라 그림을 베끼지 않고 구조만 따서 새로 그렸다.
+- 욕설이 든 제목은 순화해서 쓴다. 원작자가 있는 그림(xkcd 등)은 구조만 따도 라이선스를 먼저 본다(xkcd는 CC BY-NC 2.5로 알고 있으나 확인 못 함).
 
 ## 올리기 전에 확인할 것
 
