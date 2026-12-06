@@ -881,3 +881,4 @@ inbox가 비어 있던 세션. 메인테이너가 밀린 확인을 하나씩 물
 | 456 | 독일 교사들에게 첫 글 | "Bluesky #twlz 같이 합시다." | Mastodon 가입 승인을 기다리는 동안 Bluesky에 도메인 핸들 `@ariadnensd.com`을 만들고, 독일 교사들이 날마다 쓰는 `#blueLZ`에 사용법의 마우스 조작 동영상을 붙여 첫 글을 올림. Codeforces는 뺌 |
 | 457 | 1986년 잡지의 Struktogramm을 다시 그림 | "캡처의 로직을 공유링크로 만들면 관심있어하지 않을까요?" | X 계정 @AriadneNSD를 만들고, 옛 컴퓨터 잡지 계정이 올린 1986년 PASCAL-International의 Struktogramm 네 개를 공유 링크로 옮겨 답글. 새 계정이라 "스팸일 수 있음"으로 숨겨짐 |
 | 458 | 계정을 Claude가 기억함 | "이제 나도 나이를 먹어서 기억하기 힘드네요. 달님이 저를 도와줘야해요" | Mastodon 가입 메일을 아무도 기억하지 못해 보관된 세션에서 찾음. git에 올리지 않는 계정 기록 파일을 만들고 Claude가 채우기로 함. Mastodon은 mastodon.social로 다시 가입 |
+| 459 | 아스키아트 순서도를 NS 차트로 | "ns차트로 만들 수 있나요?" | 인터넷의 오래된 아스키아트 순서도 "Does the Darn Thing work?"를 Claude 스킬로 NS 차트로 옮기고(되돌아가는 화살표는 Do-While로), 둘을 한 그림에 나란히 붙여 X에 "NO PROBLEM either way"로, Bluesky에 독일어로 올림. 그림마다 ALT를 따로 씀 |

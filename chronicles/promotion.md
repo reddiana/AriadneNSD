@@ -2,7 +2,7 @@
 title: 홍보
 tags:
   - plan
-updated: 2026-12-05
+updated: 2026-12-06
 draft: false
 ---
 
@@ -579,3 +579,5 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | 2026-12-06 07:33 | Bluesky `#blueLZ` | 독일어 | [글](https://bsky.app/profile/ariadnensd.com/post/3n3xeeuqzxk2k) | [[#Bluesky (`#blueLZ`)]]의 글(297자)에 사용법의 독일어 마우스 동영상(`src/apps/manual/video/de/heap-sort-mouse.mp4`, 힙 정렬, 72초)과 그 ALT. 프로필에 고정. 2분 전에 올린 첫 글은 언어가 `ko`(앱 화면 언어가 기본값)로 잡히고 ALT가 비어 지우고 다시 올림 | 공개. 좋아요 1(@hartificial.de, 교사), 답글 0(2026-12-06 저녁) |
 | 2026-12-06 08:29 | Bluesky 답글 (Benjamin Schlegel의 2025-02 STV 튜토리얼 글) | 독일어 | [답글](https://bsky.app/profile/ariadnensd.com/post/3n3xhi5m2tc26) | 걸러진 YouTube 댓글 대신. 영상의 STV Struktogramm 공유 링크, ".nsd도 연다", 가르치는 분의 의견을 청함(Sie). 계정은 10개월째 새 글 없음 | 공개 |
 | 2026-12-06 | X 답글 (@Retrojournal_de의 "Programmieren anno 1986!" 글, 2026-10-27, 조회 4.7천 · 답글 27) | 독일어 | [답글](https://x.com/AriadneNSD/status/2129510733910343877) | 원글은 잡지 PASCAL-International 1986년 11월호의 Struktogramm 네 개(Beispiel · Einlesen · LiesZeichen · Berechne) 사진. 네 개를 메서드 네 개로 옮긴 공유 링크(Claude 스킬로 그림)와 "기억할 뿐 아니라 편집기를 만들었다, 써 주면 기쁘겠다"(du · ihr). 옮기다 찾은 잡지의 실수 둘(Berechne의 ergebnis := ergebnis * ergebnis는 거듭제곱이 아니라 제곱을 거듭함, Einlesen의 LiesZeichen이 반복 밖에 있음)은 글자 수 때문에 적지 않고 원본대로 옮김. 처음에 LiesZeichen을 반복 안에 넣었다가 메인테이너가 짚어 고침 | "스팸일 수 있음" 칸으로 내려감: 몇 분 전 만든 빈 계정(팔로워 0)이 첫 활동으로 긴 링크를 단 답글을 단 데다, 한 번 지우고 다시 올림(추측) |
+| 2026-12-06 | X 글 (@AriadneNSD) | 영어 | [글](https://x.com/AriadneNSD/status/2129585513975943304) | "NO PROBLEM either way": 인터넷의 오래된 아스키아트 순서도 "Does the Darn Thing work?"와 같은 로직을 NS 차트로 옮긴 그림을 나란히 붙인 이미지(Claude 스킬로 그림)와 "화살표가 필요 없다", 공유 링크(타임라인에는 `ariadnensd.com/#ns1.d.lZRNb9M…`로 줄어 보임). 순서도의 "탓을 돌릴 수 있나?"가 NO일 때 되돌아가는 화살표는 Do-While로, 모든 길이 NO PROBLEM으로 모이는 것은 맨 아래 블록으로 옮김. 타임라인에서는 NS 차트의 글자가 작아 이미지를 눌러야 읽힘 | 공개 |
+| 2026-12-06 | Bluesky 글 (`@ariadnensd.com`) | 독일어 | 주소 확인 못 함(메인테이너가 준 두 주소가 같은 X 글이었음) | X 글의 독일어 판: "NO PROBLEM – egal ob ASCII-Flussdiagramm oder Struktogramm"과 같은 두 그림(그림마다 독일어 ALT). 글 언어 `de`로 올렸는지는 확인 못 함 | 공개 |

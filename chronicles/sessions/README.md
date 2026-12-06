@@ -183,3 +183,4 @@ updated: 2026-12-02
 - [[2026-12-06-06-gmail-connector|2026-12-06 회의실: Gmail 커넥터와 메일 전달]]
 - [[2026-12-06-07-bluesky-reply-record|2026-12-06 상황실: Bluesky 답글 기록]]
 - [[2026-12-06-08-x-account-mastodon|2026-12-06 상황실: X 계정과 첫 답글, Mastodon을 mastodon.social로]]
+- [[2026-12-06-09-darn-thing-post|2026-12-06 상황실: 아스키아트 순서도를 NS 차트로, X와 Bluesky에 올림]]
