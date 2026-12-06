@@ -182,3 +182,4 @@ updated: 2026-12-02
 - [[2026-12-06-05-bluesky-bluelz|2026-12-06 회의실: Codeforces를 빼고 Bluesky #blueLZ에 첫 글]]
 - [[2026-12-06-06-gmail-connector|2026-12-06 회의실: Gmail 커넥터와 메일 전달]]
 - [[2026-12-06-07-bluesky-reply-record|2026-12-06 상황실: Bluesky 답글 기록]]
+- [[2026-12-06-08-x-account-mastodon|2026-12-06 상황실: X 계정과 첫 답글, Mastodon을 mastodon.social로]]

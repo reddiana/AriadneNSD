@@ -445,6 +445,8 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 ### Mastodon (bildung.social, `#FediLZ`)
 
+2026-12-06: bildung.social 신청은 메일이 하나도 오지 않아(비밀번호 재설정 메일도) 거절돼 지워진 것으로 보고, mastodon.social에 `@ariadnensd`로 다시 가입함(가입 사유 칸 없음, 메일 확인 뒤 스태프 검사 대기). `#FediLZ`는 서버와 상관없이 bildung.social 교사들에게도 닿는다. 아래 가입 사유는 bildung.social용으로 남겨 둔다.
+
 글 두 개를 스레드로 잇는다. 첫 글은 그림 없이 짧게, 둘째 글(첫 글에 답글)에 그림 한 장. 서버의 글자 제한은 500자(링크는 길이와 상관없이 23자로 셈)이고, 첫 글 454자 · 둘째 글 470자(문단 사이 빈 줄 포함, 2026-12-06 `.nsd`를 더해 다시 셈). 자기소개는 성이 드러나는 직업 이름(Softwareentwickler · -in) 대신 동사로 씀(2026-11-29, 메인테이너가 고름).
 
 **가입 사유** (가입 양식의 사유 칸)
