@@ -27,3 +27,6 @@ playwright/.cache/
 
 # IDE
 .idea/
+
+# 계정 기록(가입 메일 등). 공개하지 않는다
+bureau/private/
