@@ -507,6 +507,13 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 - 하지 않은 것: @bopterror의 "레시피 표가 NS 차트 같다"는 글(영어)에 그 레시피의 NS 차트로 답하기. 그 표(Cooking for Engineers식)는 차례가 아니라 재료가 합쳐지는 트리라, NS 차트로 펴면 원래 표보다 못하다(메인테이너의 지적).
 - 다음: 첫 글의 답글에 답하기(독일 오전, 한국 시간 오후 4시쯤부터), 3~4일 뒤 둘째 글.
 
+### X
+
+계정 `@AriadneNSD`(2026-12-06 가입, 가입 메일 report@ariadnensd.com). 표시 이름 AriadneNSD, 위치 South Korea, 웹사이트 ariadnensd.com, 소개 `Free, open-source Nassi–Shneiderman (Struktogramm) editor in the browser. No install, no sign-up. Solo project – feedback welcome.`(영어: X는 한국어 · 영어 독자도 보므로).
+
+- 웹의 글쓰기 창에서는 동영상에 ALT를 넣을 곳이 없음(Edit media가 열리지 않고, 자막 .srt만 있음, 2026-12-06).
+- 새 계정이 링크를 단 답글부터 달면 "스팸일 수 있음"으로 숨겨짐. 링크 없는 글 · 답글로 계정의 이력을 먼저 쌓고, 지우고 다시 올리지 않음.
+
 ### 메일: 메일링 리스트 운영자 · GI 주별 모임 · ZUM
 
 (존칭 Sie. 받는 곳에 따라 마지막 문단의 "in Ihrer Liste"를 "in Ihrem Newsletter"(3격) · "auf Ihrer ZUM-Seite"로 바꿈. 받는 곳은 [[#독일어권: 채널마다 올리는 법]]의 표)
@@ -565,3 +572,4 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | 2026-12-06 | YouTube 댓글 (Dr. Benjamin Schlegel, 취리히 대학 박사후연구원, 구독 750) | 독일어 | [Algorithmen modellieren - Nassi-Shneiderman Diagramm Tutorial](https://www.youtube.com/watch?v=EsgWiNl6MM8)(2025-02, 조회 889, Structorizer로 STV 선거 알고리즘을 그림) | 메인테이너가 Bluesky에서 찾음. 영상의 STV Struktogramm을 그대로 옮긴 공유 링크(Claude 스킬로 그림)와 함께 "Structorizer 파일(.nsd)도 연다", "독일어는 일부 AI가 옮김" | 단 뒤 새로 고치면 사라짐. 로그아웃 상태에서 댓글 0개: 링크 때문에 YouTube가 걸러 낸 것으로 보임(채널 주인의 검토 대기에 있는지는 모름). 링크 없이 다시 달지는 않기로 함(메인테이너: "이대로 둡시다") |
 | 2026-12-06 07:33 | Bluesky `#blueLZ` | 독일어 | [글](https://bsky.app/profile/ariadnensd.com/post/3n3xeeuqzxk2k) | [[#Bluesky (`#blueLZ`)]]의 글(297자)에 사용법의 독일어 마우스 동영상(`src/apps/manual/video/de/heap-sort-mouse.mp4`, 힙 정렬, 72초)과 그 ALT. 프로필에 고정. 2분 전에 올린 첫 글은 언어가 `ko`(앱 화면 언어가 기본값)로 잡히고 ALT가 비어 지우고 다시 올림 | 공개 |
 | 2026-12-06 08:29 | Bluesky 답글 (Benjamin Schlegel의 2025-02 STV 튜토리얼 글) | 독일어 | [답글](https://bsky.app/profile/ariadnensd.com/post/3n3xhi5m2tc26) | 걸러진 YouTube 댓글 대신. 영상의 STV Struktogramm 공유 링크, ".nsd도 연다", 가르치는 분의 의견을 청함(Sie). 계정은 10개월째 새 글 없음 | 공개 |
+| 2026-12-06 | X 답글 (@Retrojournal_de의 "Programmieren anno 1986!" 글, 2026-10-27, 조회 4.7천 · 답글 27) | 독일어 | [답글](https://x.com/AriadneNSD/status/2129510733910343877) | 원글은 잡지 PASCAL-International 1986년 11월호의 Struktogramm 네 개(Beispiel · Einlesen · LiesZeichen · Berechne) 사진. 네 개를 메서드 네 개로 옮긴 공유 링크(Claude 스킬로 그림)와 "기억할 뿐 아니라 편집기를 만들었다, 써 주면 기쁘겠다"(du · ihr). 옮기다 찾은 잡지의 실수 둘(Berechne의 ergebnis := ergebnis * ergebnis는 거듭제곱이 아니라 제곱을 거듭함, Einlesen의 LiesZeichen이 반복 밖에 있음)은 글자 수 때문에 적지 않고 원본대로 옮김. 처음에 LiesZeichen을 반복 안에 넣었다가 메인테이너가 짚어 고침 | "스팸일 수 있음" 칸으로 내려감: 몇 분 전 만든 빈 계정(팔로워 0)이 첫 활동으로 긴 링크를 단 답글을 단 데다, 한 번 지우고 다시 올림(추측) |
