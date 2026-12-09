@@ -31,6 +31,7 @@ updated: 2026-12-05
 | [[0053-lazy-screen-language-catalogs\|0053]] | 화면 언어의 문구는 영어만 첫 다운로드에 두고, 다른 언어는 쓸 때 받는다(`core`의 `lazyCatalog`). 그림 글자의 카탈로그는 동기 그대로 | 승인 |
 | [[0061-first-download-only-what-first-screen-needs\|0061]] | 첫 다운로드에는 첫 화면이 쓰는 코드만 둔다(`editor` · `core`는 `sideEffects: false`로 갤러리를 걷어 냄, 서브세터는 첫 저장 때, `.nsd` 읽기 · 쓰기는 따로 된 진입점 `@ariadne-nsd/core/nsd`로 열 때 · 내보낼 때) | 승인 |
 | [[0062-obsidian-plugin-build-and-release\|0062]] | Obsidian 플러그인은 글꼴 · wasm을 압축해 `main.js`에 싣고, Vite로 빌드하고, 플러그인만의 번호(0.1.0부터, 태그에 `v` 없음)로 이 저장소에 Release를 낸다(BRAT에서 판 고정). R1의 공통 후보는 웹에 둔다 | 승인 |
+| [[0063-versions-per-shell-and-core\|0063]] | 셸마다 자기 버전을 갖고, 함께 쓰는 `core` · `editor` · `fonts`는 core 버전 하나를 가진다(About에 둘 다). 오를 때는 스크립트가 검사한다. 코드는 한 저장소, Release 전용 저장소는 배포 채널이 요구할 때만 | 제안됨 |
 | [[0050-claude-skill-bundle-and-distribution\|0050]] | Claude skill은 앱의 코드를 Node 스크립트 하나로 번들해 커밋하고, Release의 zip과 플러그인 마켓플레이스로 배포한다 | 승인 |
 | [[0051-cloudflare-web-analytics\|0051]] | 방문 수는 Cloudflare Web Analytics로 쿠키 없이 센다 | 승인 |
 
@@ -88,7 +89,7 @@ updated: 2026-12-05
 | [[0056-field-table-and-commit-defaults\|0056]] | 필드의 사실은 editor의 표 하나에, 명령 뒤의 선택과 실행 취소 묶음은 commit의 기본 규칙으로(`commit(result)`는 명령이 바꾼 것을 선택, 명령이 연 인라인 에디터의 입력은 그 명령의 단계에 합침) | 승인 |
 | [[0060-block-structure-facts\|0060]] | 블록 종류의 구조는 독립된 사실(본문 · 분기 · 배치)로 기술한다(기술자 표의 분류는 본문의 유무와 분기의 규칙에서 파생, 분기의 규칙에 배치와 마지막 분기의 규칙, 컨테이너 트리의 블록 노드는 본문의 항목과 분기를 따로 보유, 블록 종류와의 비교는 고유 기능의 파일에서만. Try를 추가한 결과의 검토에서 정함) | 승인 |
 
-새 결정은 [[0000-template|ADR 템플릿]]을 복사해서 다음 번호(0063부터)로 만들고, 위 목록의 맞는 묶음에 한 줄을 더합니다.
+새 결정은 [[0000-template|ADR 템플릿]]을 복사해서 다음 번호(0064부터)로 만들고, 위 목록의 맞는 묶음에 한 줄을 더합니다.
 
 상태(ADR · DR 같음): **제안됨**(검토 중) → **승인** → (필요하면) **대체됨** / **폐기**. 메인테이너가 결정을 맡겨 Claude가 대신 승인한 것은 **승인(위임)**: 메인테이너가 확인하면 **승인**으로 고친다
 
