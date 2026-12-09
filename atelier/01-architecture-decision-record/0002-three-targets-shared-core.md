@@ -18,6 +18,7 @@ superseded-by:
 > - 2026-10-14: 나중에 만들 배포 대상으로 IDE 플러그인(VSCode 먼저, 그다음 IntelliJ)이 요구사항에 들어갔다. 다른 대상과 달리 `.ns` 파일이 아니라 소스 코드가 원본이다. 그래서 이 ADR의 "대상별로 다른 부분은 파일 입출력"만으로는 모자랄 수 있다 → [[01-requirements#2.7 IDE 플러그인 (나중에)]]
 > - 2026-10-17: 글꼴 패키지 `packages/fonts`(글꼴 파일, advance 폭 테이블, 서브세팅)가 더해졌다 → [[0026-bundled-font-metrics|ADR-0026]]
 > - 2026-10-18: 플랫폼 의존 부분을 셸이 구현하는 필요 인터페이스 둘로 정했다. `DocumentStore`(문서 파일 I/O, 다른 문서 읽기를 더함)와 `SettingsStore`(사용자 설정 영속)다 → [[0031-shell-interfaces|ADR-0031]]
+> - 2026-12-09: 셸마다 자기 버전을 갖고 공유 코어(`core` · `editor` · `fonts`)는 core 버전 하나를 갖게 되었다. 코드는 계속 이 모노레포 하나이고, "저장소의 최신 Release"를 읽는 배포 채널(BRAT, 데스크톱 자동 업데이트)이 요구할 때만 그 셸의 Release 전용 저장소를 둔다 → [[0063-versions-per-shell-and-core|ADR-0063]]
 > - 2026-10-18: 반대 방향으로, 편집기가 명령 레지스트리(`CommandRegistry`)와 설정 스키마(`SettingsSchema`)를 제공 인터페이스로 노출하고, 셸이 그것을 호스트 플랫폼의 메뉴 · 설정 화면에 등록하기로 했다 → [[0033-command-list-for-shells|ADR-0033]]
 > - 2026-10-22: 용어를 SW 엔지니어의 말로 고쳤다(뜻은 그대로). → [[01-architecture]]
 > - 2026-10-25: 코드를 저장소의 `src/` 아래에 두기로 했다. 아래 표의 `packages/…` · `apps/…`는 `src/`에서 본 경로다. 모노레포 도구는 pnpm 워크스페이스, `core`는 패키지 하나(안을 모듈 폴더로), Obsidian의 `manifest.json` 사본은 저장소 맨 위 → [[0036-code-layout|ADR-0036]]
