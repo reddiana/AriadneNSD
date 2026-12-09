@@ -19,13 +19,13 @@ status: 생성됨
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 491 | - | 543 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 319 | - | 354 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 52 | 92 | - | 165 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 57 | 93 | - | 171 |
 | [[#5. 파일\|파일]] | 14 | 172 | 305 | - | 491 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 180 | - | 182 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 295 | 1459 | 5 | 1841 |
+| 합계 | 82 | 300 | 1460 | 5 | 1847 |
 
 ## 읽는 법
 
@@ -1604,7 +1604,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 22개, 테스트 165개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 22개, 테스트 171개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1665,7 +1665,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [통합] `packages/editor/src/ui/editor-app.test.tsx`
 
-메뉴 바 · 툴바의 블록 아이콘 · 툴바의 호출 블록 아이콘 · 툴바의 감싸기 드롭다운 · 명령 팔레트 · 상태 표시줄 · 키 힌트 · 모달 · 캔버스 자리 · 컨텍스트 메뉴 · 셸의 대화상자와 알림 · 피커(조작 규칙 "호출 블록") · 대화상자 모달 · 확대 · 축소 버튼(M76 Z1) · 화면 언어(R-NFR-04). Vitest + happy-dom · 테스트 52개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
+menu bar · toolbar block icons · toolbar call block icon · toolbar wrap dropdown · command palette · status bar · key hint · modals · canvas slot · context menu · dialogs and notices from the shell · picker (interaction rules "호출 블록") · the dialog modal · the zoom buttons (M76 Z1) · screen language (R-NFR-04) · popup list keys by their place on the keyboard. Vitest + happy-dom · 테스트 57개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1721,6 +1721,11 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-1514 | 트랙패드의 작은 움직임은 모여서 한 단계가 되고, 가로로만 굴린 휠은 아무것도 하지 않는다 | - |
 | T-1515 | 한계에서 굴린 휠도 명령을 실행하므로, 상태 표시줄이 까닭을 알린다 | [[ux-decisions\|UX DD1]] |
 | T-1525 | 아직 고르지 않았으면 환경 설정은 브라우저 언어를 보이고, 영어를 고를 수 있다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
+| T-2912 | a menu bar menu moves with j / k by code and goes around; Ctrl+j does not move; the closed title row ignores j | [[ux-decisions\|UX K2]] |
+| T-2913 | in a menu bar menu l opens a submenu and h closes it, by code, like → and ← | [[ux-decisions\|UX K2]] |
+| T-2914 | the toolbar wrap list moves with j / k and goes around | [[ux-decisions\|UX K2]] |
+| T-2915 | the ☰ menu moves with j / k, opens a menu with l and closes it with h | [[ux-decisions\|UX K2]] |
+| T-2916 | the Method picker reads j / k and digits by code, and not with Ctrl | [[ux-decisions\|UX K2]] |
 
 ^t-packages-editor-src-ui-editor-app-test-tsx
 
@@ -1923,7 +1928,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [단위] `packages/editor/src/ui/places-modal.test.tsx`
 
-열기 · 저장 창(R-WEB-09, UX BS1 · BS3 · BS4)과 "브라우저" 딱지(UX BS2). Vitest + happy-dom · 테스트 13개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]], [[ux-decisions|UX BS1]], [[ux-decisions|UX BS2]], [[ux-decisions|UX BS3]].
+열기 · 저장 창(R-WEB-09, UX BS1 · BS3 · BS4)과 "브라우저" 딱지(UX BS2). Vitest + happy-dom · 테스트 14개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]], [[ux-decisions|UX BS1]], [[ux-decisions|UX BS2]], [[ux-decisions|UX BS3]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1931,6 +1936,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0924 | 화살표 키로 두 쪽을 오가고, Esc는 답 없이 닫는다 | [[ux-decisions\|UX BS1]] |
 | T-0925 | 브라우저 쪽은 이름 · 고친 때 · 크기를 보이고, 첫 줄이 선택되어 있다 | [[ux-decisions\|UX BS3]] |
 | T-0926 | j k와 화살표로 선택하고 끝에서 반대쪽 끝으로 순환하며, Enter와 더블클릭으로 연다 | [[ux-decisions\|UX BS3]], [[ux-decisions\|UX K2]] |
+| T-2917 | the document list reads j / k by code (also under a Korean input method) and not with Ctrl or Alt | [[ux-decisions\|UX K2]] |
 | T-0927 | 버튼으로 이름 바꾸기 · 내보내기 · 삭제 · 모두 내보내기 · 가져오기를 한다 | [[ux-decisions\|UX BS3]], [[ux-decisions\|UX BS4]] |
 | T-0928 | 브라우저에 문서가 없으면 그렇다고 알리고, 열기와 내보내기를 막는다 | [[ux-decisions\|UX BS3]] |
 | T-0929 | 저장은 이름을 묻고 경고를 보이며, 줄을 선택하면 그 이름이 채워진다 | [[01-requirements#^r-web\|R-WEB-09]], [[ux-decisions\|UX BS4]] |
