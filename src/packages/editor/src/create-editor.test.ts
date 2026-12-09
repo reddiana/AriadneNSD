@@ -27,6 +27,7 @@ function make(
   document.body.append(host);
   const handle = createEditor({
     host,
+    shellVersion: '0.0.0',
     settings,
     appearance: { scheme: 'light', uiFont: 'sans-serif' },
     doc: { store, text: null, ...doc },
@@ -53,6 +54,7 @@ describe('the shell contract (03-editor 6, QA-10)', () => {
     document.body.append(host);
     const handle = createEditor({
       host,
+      shellVersion: '0.0.0',
       settings: memorySettings(),
       appearance: { scheme: 'light', uiFont: 'sans-serif' },
       doc: { store: memoryStore(), text: null },
@@ -386,6 +388,7 @@ describe('a document pasted as text (R-WEB-11)', () => {
     const opened: string[] = [];
     const handle = createEditor({
       host,
+      shellVersion: '0.0.0',
       settings: memorySettings(),
       appearance: { scheme: 'light', uiFont: 'sans-serif' },
       doc: { store: memoryStore(), text: null },

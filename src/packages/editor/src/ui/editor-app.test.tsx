@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { screenLocale } from '@ariadne-nsd/core';
+import { coreVersion, screenLocale } from '@ariadne-nsd/core';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { useEffect, useState } from 'react';
@@ -546,6 +546,54 @@ describe('modals', () => {
     }
   });
 
+  it('T-2945 · ADR-0063: About shows the shell’s version and core’s, in every language', () => {
+    for (const [locale, title, text] of [
+      ['en', 'About AriadneNSD', `Version 2.5.1 · core ${coreVersion}`],
+      ['ko', 'AriadneNSD에 대하여', `버전 2.5.1 · core ${coreVersion}`],
+      ['de', 'Über AriadneNSD', `Version 2.5.1 · core ${coreVersion}`],
+    ] as const) {
+      const engine = fakeEngine(editCommands);
+      renderApp(engine, { locale });
+      act(() => {
+        engine.handle.commands.run('help.about');
+      });
+      const dialog = screen.getByRole('dialog', { name: title });
+      expect(dialog.querySelector('.ans-about-head .ans-note')?.textContent, locale).toBe(text);
+      cleanup();
+    }
+  });
+
+  it('T-2946 · ADR-0063: Help has What’s New unless the shell turns it off (Obsidian has release notes)', () => {
+    for (const [hasWhatsNew, shown] of [
+      [undefined, true],
+      [true, true],
+      [false, false],
+    ] as const) {
+      const engine = fakeEngine(editCommands);
+      renderApp(engine, hasWhatsNew === undefined ? {} : { hasWhatsNew });
+      fireEvent.click(screen.getByRole('button', { name: 'Help' }));
+      const item = within(screen.getByRole('menu')).queryByRole('menuitem', {
+        name: /^What's New/,
+      });
+      expect(item !== null, String(hasWhatsNew)).toBe(shown);
+      cleanup();
+    }
+  });
+
+  it('T-2947 · ADR-0063: the editor keeps the version the shell gave it', () => {
+    const host = document.createElement('div');
+    const handle = createEditor({
+      host,
+      shellVersion: '3.4.5',
+      settings: memorySettings(),
+      appearance: { scheme: 'light', uiFont: 'sans-serif' },
+      doc: { store: memoryStore(), text: null },
+      fonts: () => Promise.reject(new Error('not saved in this test')),
+      clipboard: memoryClipboard(),
+    });
+    expect(handle.shellVersion).toBe('3.4.5');
+  });
+
   it('T-1493: About shows the picture logo, the word logo and the version in the middle on top, before the rest, in a narrow modal (M74 A1)', async () => {
     const engine = fakeEngine(editCommands);
     renderApp(engine);
@@ -569,7 +617,7 @@ describe('modals', () => {
       '128',
       '128',
     ]);
-    expect(version?.textContent).toMatch(/^Version \d+\.\d+\.\d+/);
+    expect(version?.textContent).toBe(`Version 2.5.1 · core ${coreVersion}`);
     expect(head?.children).toHaveLength(3);
     expect(head?.nextElementSibling?.textContent).toBe('A Nassi-Shneiderman diagram editor.');
   });
@@ -1109,6 +1157,7 @@ describe('screen language (R-NFR-04)', () => {
     const host = document.createElement('div');
     const handle = createEditor({
       host,
+      shellVersion: '0.0.0',
       settings,
       appearance: { scheme: 'light', uiFont: 'sans-serif' },
       doc: { store: memoryStore(), text: null },

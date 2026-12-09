@@ -1,6 +1,5 @@
 // The public API of @ariadne-nsd/editor.
 
-export { editorVersion } from './version';
 export * from './ui';
 
 // The editor engine (03-editor): making an editor and the contracts with the shell (6).

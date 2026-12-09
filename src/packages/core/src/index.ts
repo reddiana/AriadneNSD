@@ -311,3 +311,6 @@ export { pageMargin, paginate, paperForLanguage, papers, pointsPerPixel } from '
 export { checkDrawing } from './format/svg-file';
 
 // Structorizer `.nsd` files (R-EXP-05) are in their own entry, `@ariadne-nsd/core/nsd`.
+
+// The version of core · editor · fonts, which the shells show next to their own (ADR-0063).
+export { coreVersion } from './version';

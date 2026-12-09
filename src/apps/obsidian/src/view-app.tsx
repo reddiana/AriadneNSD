@@ -46,6 +46,7 @@ export function ViewApp(props: ViewAppProps): ReactElement {
       settings={props.settings}
       manualUrl={`${site}manual/${pageFolders[locale]}`}
       galleryUrl={`${site}gallery/${pageFolders[locale]}`}
+      hasWhatsNew={false}
     />
   );
 }

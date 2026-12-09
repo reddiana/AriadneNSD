@@ -76,21 +76,47 @@ pnpm --filter @ariadne-nsd/web exec playwright install chromium   # E2E를 실�
 
 ## 판을 낼 때
 
-`main`에 push할 때마다 웹 앱이 사이트에 올라가지만, 버전은 판을 낼 때만 올립니다. 버전은 SemVer이고 단계(MVP → 웹 베타 → 웹 1.0)는 [DR-0018](../atelier/02-decision-record/dr-0018-release-stages.md)이 정합니다. 파일 형식의 버전(`v1`)과는 따로 갑니다.
+버전은 셸(웹 · skill · Obsidian 플러그인)마다 따로 있고, 셸이 함께 쓰는 `core` · `editor` · `fonts`가 버전 하나(core 버전)를 가집니다([ADR-0063](../atelier/01-architecture-decision-record/0063-versions-per-shell-and-core.md)). 모두 SemVer이고 단계(MVP → 웹 베타 → 웹 1.0)는 [DR-0018](../atelier/02-decision-record/dr-0018-release-stages.md)이 정합니다. 파일 형식의 버전(`v1`)과는 따로 갑니다.
 
-- 1.0 전에는 기능을 더한 판이 `0.y.0`, 고치기만 한 판이 `0.y.z`입니다. 웹 1.0이 `1.0.0`입니다.
-- 같은 버전으로 다른 앱이 배포되면 안 됩니다. 그래서 `z`는 Claude가 묻지 않고 올립니다: push로 배포되는 앱 · 갤러리 · 스킬의 코드(테스트 밖)가 지난 태그와 달라 **앱의 동작이 바뀌면** 그 push에 판을 함께 냅니다. 테스트 · 문서, 사용법의 글 · 그림 · 동영상, 주석 · 촬영 · 녹화 스크립트만 바뀌었으면 내지 않습니다(2026-12-05 메인테이너: "코드가 바뀌어서 앱이 바뀔 경우만 버전을 올립니다").
+| 단위 | 버전을 적은 곳 | 지금의 배포 | 태그 |
+| --- | --- | --- | --- |
+| core | `packages/core` · `editor` · `fonts`의 `package.json`(늘 같음) | 단독 배포 없음 | 없음 |
+| 웹 | `apps/web/package.json` | `main`에 push하면 사이트에 올라감 | `v0.9.1`, Release는 Latest |
+| Claude skill | `skills/ariadne-nsd/package.json` · `plugin/.claude-plugin/plugin.json` | `main`에 push하면 마켓플레이스가 읽음 | `skill-v0.9.1`, Latest 끔, zip은 워크플로가 붙임 |
+| Obsidian | `apps/obsidian/package.json` · `apps/obsidian/manifest.json` · 맨 위 `manifest.json` · `versions.json` | Release를 펴내야 배포됨 | `0.1.0`(`v` 없음), Latest 끔, 플러그인 파일은 워크플로가 붙임 |
+
+`apps/manual` · `apps/gallery`는 사이트의 일부라 버전이 없습니다. 갤러리의 코드가 바뀌어 동작이 바뀌면 웹의 버전이 오릅니다. 앞으로의 셸(데스크톱 등)은 `desktop-v0.1.0`처럼 셸 이름을 앞에 붙인 태그와 `0.1.0`에서 시작하는 자기 버전을 갖고, `scripts/versions.json`에 단위를 더합니다.
+
+- 1.0 전에는 기능을 더한 판이 `0.y.0`, 고치기만 한 판이 `0.y.z`입니다. 웹 1.0이 웹의 `1.0.0`, Obsidian 1.0(커뮤니티 목록)이 Obsidian의 `1.0.0`입니다.
+- 같은 버전으로 다른 앱이 배포되면 안 됩니다. 그래서 `z`는 Claude가 묻지 않고 올립니다: 단위의 번들되는 코드(테스트 밖)가 그 단위의 버전을 마지막으로 바꾼 커밋과 달라 **앱의 동작이 바뀌면** 그 단위를 올립니다. 테스트 · 문서, 사용법의 글 · 그림 · 동영상, 주석 · 촬영 · 녹화 · 성능 스크립트만 바뀌었으면 올리지 않습니다(2026-12-05 메인테이너: "코드가 바뀌어서 앱이 바뀔 경우만 버전을 올립니다").
 - `y`는 메인테이너가 정합니다. 사용자에게 보이는 새 기능(새 명령 · 블록 · 조작 · 화면)이 main에 들어오거나 단계의 문턱([DR-0018](../atelier/02-decision-record/dr-0018-release-stages.md))에 닿으면 Claude가 제안합니다.
-- 패키지 다섯(`apps/web` · `manual`, `packages/core` · `editor` · `fonts`)의 `package.json`과 `packages/editor/src/version.ts`는 늘 같은 버전입니다. 어긋나면 `version.test.ts`가 실패합니다. 이 버전이 도움말 › AriadneNSD에 대하여에 보입니다.
-- Claude skill의 `skills/ariadne-nsd/package.json`과 `skills/ariadne-nsd/plugin/.claude-plugin/plugin.json`도 같은 버전으로 올립니다. 둘이 어긋나면 T-1474가 실패하고, 태그와 `plugin.json`이 다르면 Release 워크플로가 실패합니다. Claude Code의 사용자는 `plugin.json`의 버전이 바뀔 때 업데이트를 받습니다.
+- **올리는 규칙:** `core` · `editor` · `fonts`의 번들되는 코드가 바뀌면 core 버전을 올립니다(세 `package.json`과 `coreVersion`을 함께, 늘 같은 값). 그러면 core를 번들하는 셸(웹 · skill · Obsidian)이 각자의 다음 배포 때 모두 오릅니다. 셸의 코드만 바뀌면 그 셸만 오릅니다. skill은 웹에서 공유 링크 모듈(`apps/web/src/files/share-link.ts`)만 쓰므로 웹의 나머지 코드가 바뀌어도 오르지 않습니다.
+- 단위마다의 번들되는 코드의 범위, 버전 파일, core를 번들하는지, 배포가 push인지 Release인지는 `scripts/versions.json`에 있습니다.
+- **번호가 보이는 곳:** 도움말 › AriadneNSD에 대하여와 문제 알리기 보고서에 셸 번호와 core 번호가 함께 보입니다(`버전 0.9.1 · core 0.9.1`). 셸은 자기 번호를 `createEditor`의 `shellVersion`으로 넘기고(웹은 `apps/web/package.json`, Obsidian은 `apps/obsidian/manifest.json`에서 빌드 때 읽음. 손으로 옮겨 적는 상수는 없음), core 번호는 `packages/core/src/version.ts`의 `coreVersion`입니다. 그래서 core를 올릴 때는 세 `package.json`과 함께 이 상수도 올립니다(`packages/editor/src/version.test.ts`가 맞춥니다). skill은 `nsd.mjs --version`이 `ariadne-nsd 0.9.0 · core 0.9.0`을 냅니다(번들한 `nsd.mjs`를 다시 빌드해 함께 커밋). Obsidian의 설정 › 커뮤니티 플러그인 목록은 `manifest.json`의 번호를 보입니다.
 
-순서:
+### 검사: `pnpm versions`
 
-1. 위 여덟 곳의 버전을 올린다
-2. 도움말 › 이 버전에서 바뀐 것의 문구(`packages/editor/src/ui/messages.ts`의 `whatsNew.body`, 영어 · 한국어)를 고친다. 첫 줄은 문장, `- `로 시작하는 줄은 목록으로 보인다
-3. `pnpm check`, `pnpm e2e`가 통과하면 커밋하고 주석 태그를 단다: `git tag -a v0.2.0 -m "0.2.0"` (`--follow-tags`는 주석 태그만 올린다)
-4. 커밋과 태그를 push한다(`git push --follow-tags`). GitHub의 Releases에 그 태그로 바뀐 것을 영어로 적는다(저장소를 찾아오는 사람은 영어권이 많다). 제목은 태그 이름 그대로(`v0.6.5`), 부제 · 제품 이름을 붙이지 않고 바뀐 것은 본문에만
-5. Release를 펴내면 워크플로(`.github/workflows/release.yml`)가 Claude skill의 `ariadne-nsd.zip`을 그 Release에 업로드한다. Actions에서 끝났는지 확인한다
+- **버전 파일:** 한 단위의 버전 파일이 서로 다르면(Obsidian은 `versions.json`에 그 버전의 키가 없어도) 실패합니다.
+- **올릴 때:** push로 배포하는 단위(core · 웹 · skill)마다, 단위의 버전을 마지막으로 바꾼 커밋(태그가 아니라 첫 버전 파일의 이력에서 찾음) 뒤에 범위의 파일이 바뀌었거나 core를 번들하는 셸에서 core 버전이 바뀌었는데 단위의 버전이 그대로이면 그 단위와 바뀐 파일을 알립니다. Release로 배포하는 Obsidian은 push 때 검사하지 않고 판을 모아 냅니다.
+- **알림과 실패:** 병렬로 하는 작업의 브랜치는 코드를 바꿔도 버전을 올리지 않고 `main`을 push할 때 올리므로, `pnpm versions`(`pnpm check`에 든 것)는 알리기만 하고 끝납니다. CI는 `main`에 push할 때만 `pnpm versions --strict`로 올리지 않은 단위가 있으면 실패시킵니다(Pull Request에서는 하지 않음).
+- **태그:** `pnpm versions --release <태그>`는 태그의 모양으로 단위를 고르고(`v*` 웹, `skill-v*` skill, `x.y.z`뿐이면 Obsidian), 태그가 그 단위의 버전과 같은지, 그 단위의 앞선 태그보다 높은지 봅니다. Release 워크플로가 이것을 먼저 돌립니다. 태그를 달기 전에도 돌려 볼 수 있습니다.
+
+### 순서
+
+공통:
+
+1. 위 규칙대로 올릴 단위를 정하고(`pnpm versions`가 알려 줌) 그 단위의 버전 파일을 모두 올린다. core를 올렸으면 core를 번들하는 셸 가운데 이번에 내는 것을 올린다
+2. 웹이면 도움말 › 이 버전에서 바뀐 것의 문구(`packages/editor/src/ui/messages.*.ts`의 `whatsNew.body`, 영어 · 한국어 · 독일어)를 고친다. 첫 줄은 문장이고 웹의 버전으로 시작해야 한다(T-1161), `- `로 시작하는 줄은 목록으로 보인다. Obsidian의 도움말에는 이 항목이 없고 Release 노트가 대신한다
+3. `pnpm check`, `pnpm e2e`가 통과하면 커밋하고 주석 태그를 단다(`--follow-tags`는 주석 태그만 올린다). 커밋과 태그를 push한다(`git push --follow-tags`)
+4. GitHub의 Releases에 그 태그로 바뀐 것을 영어로 적는다(저장소를 찾아오는 사람은 영어권이 많다). 제목은 태그 이름 그대로, 부제 · 제품 이름을 붙이지 않고 바뀐 것은 본문에만. 첫 줄에 core 버전을 적는다(`core 0.9.0 → 0.9.1`, 바뀌지 않았으면 `core 0.9.1`)
+
+단위마다:
+
+| 단위 | 태그 | Release | 워크플로 |
+| --- | --- | --- | --- |
+| 웹 | `git tag -a v0.9.1 -m "web 0.9.1"` | Latest로 둔다 | 붙일 파일이 없다 |
+| skill | `git tag -a skill-v0.9.1 -m "skill 0.9.1"` | Latest를 끈다 | `ariadne-nsd.zip`을 그 Release에 올린다. Actions에서 끝났는지 확인한다 |
+| Obsidian | `git tag -a 0.1.0 -m "Obsidian 0.1.0"`(`pnpm --filter @ariadne-nsd/obsidian version-plugin 0.1.0`이 버전 파일을 한꺼번에 올린다) | Latest를 끈다 | `main.js` · `manifest.json` · `styles.css`를 올린다. Actions에서 끝났는지 확인한다 |
 
 ## 글꼴을 다시 만들 때
 

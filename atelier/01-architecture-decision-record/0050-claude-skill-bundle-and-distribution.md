@@ -12,6 +12,7 @@ superseded-by:
 
 > [!NOTE] 이후 변경
 > - 2026-11-27: claude.ai의 스킬 설치 자리가 설정의 Skills에서 플러그인 화면으로 옮겨져, claude.ai도 zip 대신 이 플러그인 마켓플레이스로 설치한다(메인테이너가 설치해 써 봄, 샌드박스에서 Node로 `nsd.mjs`가 돎). zip은 Release에 그대로 남는다. 플러그인에 표시 이름 · 아이콘 · README를 더했다(Anthropic Directory 제출 준비) → [[07-claude-skill#7. 배포]]
+> - 2026-12-09: skill은 웹과 따로 자기 번호를 갖고(지금 `0.9.0`에서 이어 감), Release 태그가 `skill-v0.9.1` 모양이 되었다. 웹의 `v` 태그에는 zip을 붙이지 않는다 → [[0063-versions-per-shell-and-core|ADR-0063]]
 
 ## 배경
 

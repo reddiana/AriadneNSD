@@ -814,6 +814,19 @@ sequenceDiagram
 
 코드의 위치와 내보내는 곳은 [[0036-code-layout|ADR-0036]]에 있습니다. 웹은 배포한 사이트의 `/app/`으로, Obsidian 플러그인과 데스크톱은 GitHub Release로 내보냅니다. 빌드 결과(`dist/`)는 저장소에 넣지 않고, GitHub Actions가 빌드해 그곳으로 보냅니다. Claude skill은 GitHub Release의 zip(claude.ai)과 이 저장소의 플러그인 마켓플레이스(Claude Code)로 배포하고, 스킬의 스크립트 `nsd.mjs`는 설치되는 그대로 실행되도록 빌드 결과를 저장소에 넣습니다 → [[07-claude-skill#7. 배포]]
 
+**버전의 단위:** 셸마다 자기 버전을 갖고, 셸이 함께 쓰는 `core` · `editor` · `fonts`는 core 버전 하나를 가집니다(모두 SemVer, 파일 형식의 버전과는 따로) → [[0063-versions-per-shell-and-core|ADR-0063]]
+
+| 단위 | 버전의 원본 | 배포 | 태그 |
+| --- | --- | --- | --- |
+| core(`core` · `editor` · `fonts`) | 세 `package.json`(늘 같음) | 단독 배포 없음, 셸이 번들 | 없음 |
+| 웹 | `apps/web/package.json` | `main`에 push하면 사이트에 올라감 | `v0.9.1`, Release는 Latest |
+| Claude skill | `skills/ariadne-nsd`의 `package.json` · `plugin.json` | `main`에 push하면 마켓플레이스가 읽음 | `skill-v0.9.1`, zip을 붙임 |
+| Obsidian 플러그인 | `apps/obsidian`의 `package.json` · `manifest.json`, 맨 위 `manifest.json` · `versions.json` | Release | `0.1.0`(`v` 없음), 플러그인 파일을 붙임 |
+| 앞으로의 셸 | 그 앱의 `package.json` | 채널에 따라 | `desktop-v0.1.0`처럼 셸 이름을 앞에 |
+
+- core의 번들되는 코드가 바뀌면 core 버전이 오르고, 그것을 번들하는 셸이 각자의 다음 배포 때 오릅니다. 셸의 코드만 바뀌면 그 셸만 오릅니다. `apps/manual` · `apps/gallery`는 사이트의 일부라 버전이 없습니다. 이 규칙을 `pnpm versions`가 검사합니다(단위마다의 범위는 `src/scripts/versions.json`, 순서는 `src/README.md` "판을 낼 때").
+- 코드는 이 저장소 하나에 둡니다. "저장소의 최신 Release"를 읽는 배포 채널(BRAT, 커뮤니티 플러그인 목록, 데스크톱의 자동 업데이트)이 요구할 때만 그 셸의 Release 전용 저장소를 둡니다. 그 저장소에는 코드를 두지 않고, 이 저장소의 워크플로가 빌드한 파일만 올립니다.
+
 **Google Drive**는 따로 된 셸이 아니라 웹 셸에 더하는 연동 모듈입니다(→ [[0012-google-drive-integration|ADR-0012]], [[0014-drive-file-extension|ADR-0014]]).
 
 - 같은 정적 페이지가 Drive에서 파일 ID를 받아 열리면 Drive 모드로 동작합니다. 서버는 여전히 없습니다.

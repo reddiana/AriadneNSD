@@ -53,7 +53,7 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'preferences.note': 'Nur für Sie, in diesem Browser gespeichert.',
   'about.title': 'Über AriadneNSD',
   'about.body': 'Ein Editor für Nassi-Shneiderman-Diagramme (Struktogramme).',
-  'about.version': 'Version {version}',
+  'about.version': 'Version {version} · core {core}',
   'about.preview':
     'Vor Version 1.0 lassen sich gespeicherte Dateien in späteren Versionen möglicherweise nicht öffnen.',
   'about.docs': 'Dokumentation (Englisch)',
@@ -61,13 +61,12 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.9.0 bringt den Try-Block und öffnet und exportiert Structorizer-.nsd-Dateien.\n' +
-    '- Der Try-Block (try / catch / finally): a y fügt ihn darunter ein, A y darüber, s y umschließt die Auswahl damit. o / O auf einem catch fügt ein catch hinzu, „finally hinzufügen“ im Menü oder in der Befehlspalette ein finally\n' +
-    '- Structorizer-.nsd-Dateien öffnen sich (Öffnen oder auf die Seite ziehen) als neues, ungespeichertes Dokument; eine Meldung nennt, was nicht übernommen werden konnte\n' +
-    '- Exportieren › Structorizer (.nsd) speichert ein Diagramm als .nsd-Datei\n' +
-    '- Ein Block ohne Text (Try, Endlosschleife) wählt nach dem Einfügen den leeren Block seines Rumpfs aus, bereit für den nächsten Block\n' +
-    '- Das Dateiformat hat jetzt Version 3. Dateien, Links und Kopien älterer Versionen öffnen sich weiterhin\n' +
-    '- Der erste Download ist kleiner (etwa 231 KB mit gzip), der Editor öffnet sich schneller',
+    '0.10.0 lässt Sie eine Zeile des Tastenhinweises mit der Tastatur wählen, und alle Menüs bewegen sich mit j k h l.\n' +
+    '- Solange der Tastenhinweis angezeigt wird, wählen j / ↓ und k / ↑ eine Zeile, Enter führt sie aus. Diese Tasten zeigen den Tastenhinweis auch sofort an\n' +
+    '- Der Buchstabe des Case-Blocks ist jetzt s (switch): a s fügt ihn darunter ein, A s darüber, s s umschließt die Auswahl damit\n' +
+    '- Die Menüs der Menüleiste, Umschließen ▾ und das ☰-Menü bewegen sich wie das Kontextmenü mit j / k und öffnen und schließen Untermenüs mit l / h\n' +
+    '- Listen und Menüs lesen Buchstabentasten nach ihrer Lage auf der Tastatur, sie funktionieren also mit jeder Eingabesprache\n' +
+    '- Hilfe › Über AriadneNSD zeigt auch die Version von core, dem Editor, den die Web-App und das Obsidian-Plugin gemeinsam nutzen',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',

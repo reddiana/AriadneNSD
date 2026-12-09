@@ -48,6 +48,7 @@ function make(doc: Partial<OpenedDocument> = {}, store = memoryStore()) {
   document.body.append(host);
   const handle = createEditor({
     host,
+    shellVersion: '0.0.0',
     settings: memorySettings(),
     appearance: { scheme: 'light', uiFont: 'sans-serif' },
     doc: { store, text: null, ...doc },

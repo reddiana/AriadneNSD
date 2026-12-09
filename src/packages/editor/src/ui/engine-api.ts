@@ -31,6 +31,7 @@ export type { ContextMenuRequest, Dialog, Picker, PickerItem } from '../contract
 /** The members of the engine's handle that the UI uses. */
 export type EditorHandle = Pick<
   FullEditorHandle,
+  | 'shellVersion'
   | 'commands'
   | 'settingsSchema'
   | 'status'

@@ -1,6 +1,8 @@
 // The command line of `nsd.mjs`, the skill's script (R-SKILL-01). It is written for a language
 // model as much as for a person: every failure says what was wrong in the parser's own words and
 // what to do next, and `--json` gives the same as JSON.
+import { coreVersion } from '@ariadne-nsd/core';
+
 import type { ReadSource, SaveFonts } from './engine';
 import {
   defaultBase,
@@ -20,6 +22,8 @@ export type Io = {
   readonly out: (text: string) => void;
   readonly err: (text: string) => void;
   readonly fonts: () => Promise<SaveFonts>;
+  /** The skill's own version (`package.json`), shown by `--version` next to core's (ADR-0063). */
+  readonly version: string;
 };
 
 export const usage = `nsd.mjs — AriadneNSD's engine for the ariadne-nsd skill (no network needed)
@@ -46,6 +50,7 @@ Options:
                      file's, or the first Method's name + .ns.svg).
   --base <url>       The page links open (default ${defaultBase}).
   --json             Print the result as one JSON object (errors too).
+  -v, --version      The skill's version and core's (e.g. ariadne-nsd 0.9.0 · core 0.9.0).
   -h, --help         This text.
 
 Exit codes: 0 ok, 1 the input is not a valid document (fix it and run again), 2 usage.`;
@@ -62,7 +67,7 @@ type Options = {
 
 class UsageError extends Error {}
 
-function parseArgs(args: ReadonlyArray<string>): Options | 'help' {
+function parseArgs(args: ReadonlyArray<string>): Options | 'help' | 'version' {
   const positional: string[] = [];
   let out: string | null = null;
   let name: string | null = null;
@@ -80,6 +85,9 @@ function parseArgs(args: ReadonlyArray<string>): Options | 'help' {
       return next;
     };
     switch (arg) {
+      case '-v':
+      case '--version':
+        return 'version';
       case '-h':
       case '--help':
         return 'help';
@@ -131,7 +139,7 @@ const hints: Readonly<Record<string, string>> = {
 
 /** Runs one command line. Returns the exit code. */
 export async function run(args: ReadonlyArray<string>, io: Io): Promise<number> {
-  let options: Options | 'help';
+  let options: Options | 'help' | 'version';
   try {
     options = parseArgs(args);
   } catch (error) {
@@ -140,6 +148,11 @@ export async function run(args: ReadonlyArray<string>, io: Io): Promise<number> 
       return 2;
     }
     throw error;
+  }
+  if (options === 'version') {
+    io.out(`ariadne-nsd ${io.version} · core ${coreVersion}
+`);
+    return 0;
   }
   if (options === 'help') {
     io.out(`${usage}\n`);

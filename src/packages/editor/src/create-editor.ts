@@ -60,6 +60,12 @@ export { readDocument } from './read-document';
 export type EditorOptions = {
   /** Where the editor draws. The editor fills it. */
   readonly host: HTMLElement;
+  /**
+   * The shell's own version (ADR-0063): the version of the web page, of the Obsidian plugin ...
+   * Help › About and the problem report show it next to core's (`coreVersion`). Each shell reads
+   * it from its own `package.json` or `manifest.json`, never a number written by hand.
+   */
+  readonly shellVersion: string;
   readonly settings: SettingsStore;
   readonly appearance: Appearance;
   /** The document to show first. */
@@ -445,6 +451,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
   };
 
   const handle: EditorHandle = {
+    shellVersion: options.shellVersion,
     commands: registry,
     settingsSchema,
     open: (opened) => {

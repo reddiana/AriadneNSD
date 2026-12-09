@@ -73,6 +73,11 @@ export type EditorAppProps = {
    */
   readonly privacyUrl?: string;
   /**
+   * Whether Help has "What's New in This Version" (default: yes). The notes are the web's
+   * (ADR-0063); a shell with its own release notes, like Obsidian, turns it off.
+   */
+  readonly hasWhatsNew?: boolean;
+  /**
    * The examples (R-EDIT-25): how the shell opens one as a new document, and whether to welcome
    * a first-time visitor with the examples modal. Without it there are no examples.
    */
@@ -233,6 +238,7 @@ export function EditorApp({
   manualUrl = 'manual/',
   galleryUrl = 'gallery/',
   privacyUrl,
+  hasWhatsNew = true,
   examples,
   viewMode,
   places,
@@ -328,7 +334,9 @@ export function EditorApp({
   // The UI's own commands join the registry so that menus, palette and keys see them (ADR-0033).
   useEffect(() => {
     const commands = uiCommands.filter(
-      (command) => command.open !== 'privacy' || privacyUrl !== undefined,
+      (command) =>
+        (command.open !== 'privacy' || privacyUrl !== undefined) &&
+        (command.open !== 'whatsNew' || hasWhatsNew),
     );
     const unregister = commands.map((command) => {
       const spec: CommandSpec = {
@@ -353,7 +361,7 @@ export function EditorApp({
     return () => {
       for (const remove of unregister) remove();
     };
-  }, [handle, locale, manualUrl, galleryUrl, privacyUrl, openPopup]);
+  }, [handle, locale, manualUrl, galleryUrl, privacyUrl, hasWhatsNew, openPopup]);
 
   const chrome = useMemo<Chrome>(
     () => ({

@@ -317,6 +317,8 @@ export type ToolbarBlockKind = NewBlockKind | 'call';
 /** The editor as the shell sees it (03-editor 6). */
 // eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- a contract the shell implements (coding guide 4)
 export interface EditorHandle {
+  /** The shell's version it gave to `createEditor` (`EditorOptions.shellVersion`). */
+  readonly shellVersion: string;
   readonly commands: CommandRegistry;
   readonly settingsSchema: SettingsSchema;
   /** Shows another document. Undo and the selection are emptied. `false`: it could not be opened. */

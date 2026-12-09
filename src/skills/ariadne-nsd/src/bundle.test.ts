@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { brotliDecompressSync } from 'node:zlib';
 
-import { openSvgFile } from '@ariadne-nsd/core';
+import { coreVersion, openSvgFile } from '@ariadne-nsd/core';
 import { blockFont } from '@ariadne-nsd/fonts';
 import type { Rolldown } from 'vite';
 import { build } from 'vite';
@@ -62,6 +62,12 @@ describe('the built script', () => {
       expect(openSvgFile(readFileSync(join(folder, 'max.ns.svg'), 'utf8'))).toMatchObject({
         ok: true,
       });
+      // ADR-0063: the skill's version (package.json) and core's.
+      const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
+        version: string;
+      };
+      expect(node('--version')).toBe(`ariadne-nsd ${version} · core ${coreVersion}
+`);
       const link = node('link', 'max.ns.svg').trim();
       expect(JSON.parse(node('read', link))).toEqual(JSON.parse(maxModel));
     } finally {
