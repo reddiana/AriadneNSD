@@ -232,7 +232,7 @@ feat(core): 감싸기 명령(R-EDIT-06)
 | 사용자처럼 테스트 | 저장소를 모르는 새 LLM에게 `/llms.txt`만 제공해 다이어그램을 생성하게 하고, 그 링크를 앱의 파서로 검사한다(시안 M56에서 한 실험, 검사 스크립트 `diary/assets/2026-11-09-llm-guide-check.mjs`) → [[02-test-architecture#5.2 새 LLM으로 안내서 테스트하기]] | 출시 전 |
 
 - 생성된 파일은 손으로 고치지 않습니다. 원본을 고칩니다. 생성된 문서(테스트 목록, [[02-model-schema|모델 JSON 스키마]], 아래의 쌍 표)가 원본과 다르면 `pnpm check`가 실패합니다.
-- 값을 견줄 수 있는 것은 쌍의 검사가 아니라 테스트로 검증합니다. 명세 머리말의 형식 버전과 `core`의 상수, 키 표의 키와 [[08-keymap]], 테마 · 화면 색 · 편집 레이어의 색과 [[09-visual-design#3. 디자인 토큰]], 테스트 이름의 요구사항 · UX 결정 ID와 그 정의, 패키지 넷의 버전 번호와 "이 버전에서 바뀐 것", 의존성과 [[01-architecture#9. 기술 스택]]이 그렇습니다 → [[99-test-list#9. 문서와 코드의 정합성]]
+- 값을 견줄 수 있는 것은 쌍의 검사가 아니라 테스트로 검증합니다. 명세 머리말의 형식 버전과 `core`의 상수, 키 표의 키와 [[08-keymap]], 테마 · 화면 색 · 편집 레이어의 색과 [[09-visual-design#3. 디자인 토큰]], 테스트 이름의 요구사항 · UX 결정 ID와 그 정의, 패키지 넷의 버전 번호와 "이 버전에서 바뀐 것", 의존성과 [[01-architecture#9. 기술 스택]]이 그렇습니다 → [[99-test-list#10. 문서와 코드의 정합성]]
 
 ### 13.1 함께 바뀌는 곳의 쌍
 
@@ -260,6 +260,7 @@ Co-change-skip: C2 — 명세에 링크만 더함
 | C8 | `src/scripts/coverage.mjs`<br>`.github/workflows/ci.yml` | [[02-test-architecture]] | CI가 무엇을 언제 실행하는지와 커버리지의 하한은 테스트 아키텍처 5장에 있다 |
 | C9 | `CLAUDE.md`<br>`.claude/rules/**`<br>`.claude/skills/**` | [[how-we-work]] | CLAUDE.md · .claude/rules · .claude/skills의 일하는 규칙은 방문자에게 보이는 how-we-work가 원본이다. 규칙을 바꾸면 거기도 맞춘다 |
 | C10 | `src/apps/web/src/shell/messages*.ts`<br>`src/packages/editor/src/{i18n,ui}/messages*.ts`<br>`src/packages/core/src/i18n/messages.ts` | `docs/02-ux-design/{02-interaction-rules,03-block-rules,04-navigation-and-selection,05-editing-commands,06-folding,07-drag-and-drop}.md`<br>[[03-editor]]<br>[[06-web]]<br>`src/apps/manual/pages/**` | 설계 문서와 사용법이 화면의 문구를 그대로 인용한다. 언어마다의 키와 자리표시는 카탈로그 테스트가 검증하지만 인용은 사람이 검증한다 |
+| C11 | `src/apps/obsidian/src/**`<br>`src/apps/obsidian/{manifest.json,styles.css,vite.config.ts}` | [[04-obsidian-plugin]] | Obsidian 플러그인의 설계는 셸이 무엇을 어떻게 하는지(열기 · 삽입 · 저장 시점 · 외부 변경 · 배포)를 적는다. 테스트는 동작을 검증하지만 설계 문서가 같은 것을 말하는지는 사람이 검증한다 |
 
 <!-- co-change:end -->
 

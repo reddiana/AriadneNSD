@@ -27,6 +27,7 @@ const integrationFiles = new Set([
   'packages/editor/src/session/random-keys.test.ts',
   'apps/web/src/shell/web-shell.test.ts',
   'apps/web/src/files/web-document-store.test.ts',
+  'apps/obsidian/src/ns-view.test.ts',
 ]);
 
 const typeOrder = ['E2E', '통합', '단위', '성능'];
@@ -122,6 +123,12 @@ const areas = [
       'apps/web/e2e/share.spec.ts',
       'apps/web/e2e/export.spec.ts',
     ],
+  },
+  {
+    name: 'Obsidian 플러그인',
+    about:
+      '`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]',
+    paths: ['apps/obsidian/'],
   },
   {
     name: 'Claude skill',

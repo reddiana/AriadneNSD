@@ -1,0 +1,10 @@
+{
+  "id": "ariadne-nsd",
+  "name": "AriadneNSD",
+  "version": "0.1.0",
+  "minAppVersion": "1.8.7",
+  "description": "Edit Nassi–Shneiderman diagrams (NS charts) saved as .ns.svg: pictures that show anywhere, with the diagram inside.",
+  "author": "reddiana",
+  "authorUrl": "https://github.com/reddiana",
+  "isDesktopOnly": true
+}
