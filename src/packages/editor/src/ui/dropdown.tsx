@@ -7,6 +7,7 @@ import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from 'r
 
 import type { CommandView } from './command-view';
 import { displayKey, menuKey } from './keys';
+import { listKeyOf } from './list-keys';
 import { useChrome } from './use-engine';
 
 export type DropdownItem =
@@ -27,8 +28,6 @@ type DropdownProps = {
   readonly onDone: () => void;
   /** Move focus into the first item when it opens (opened by keyboard). */
   readonly isFocusedOnOpen?: boolean;
-  /** `j` / `k` move like ↓ / ↑, `h` / `l` like ← / → (the context menu, 08-keymap UX K2). */
-  readonly hasVimKeys?: boolean;
   /** A submenu beside its item: it turns to the left or moves up to stay in the window. */
   readonly isSubmenu?: boolean;
 };
@@ -51,7 +50,6 @@ export function Dropdown({
   onClose,
   onDone,
   isFocusedOnOpen = false,
-  hasVimKeys = false,
   isSubmenu = false,
 }: DropdownProps): ReactElement {
   const { run } = useChrome();
@@ -97,7 +95,9 @@ export function Dropdown({
       k: 'ArrowUp',
       h: 'ArrowLeft',
     };
-    const key = (hasVimKeys ? vimArrows[event.key] : undefined) ?? event.key;
+    // `j` / `k` move like ↓ / ↑ and `h` like ← (08-keymap UX K2), read by the key's place.
+    const typed = listKeyOf(event);
+    const key = (typed === null ? undefined : vimArrows[typed]) ?? event.key;
     switch (key) {
       case 'ArrowDown':
       case 'ArrowUp': {
@@ -205,7 +205,7 @@ export function Dropdown({
                     event.key === 'ArrowRight' ||
                     event.key === 'Enter' ||
                     event.key === ' ' ||
-                    (hasVimKeys && event.key === 'l');
+                    listKeyOf(event) === 'l';
                   if (isOpenKey) {
                     event.preventDefault();
                     event.stopPropagation();
@@ -225,7 +225,6 @@ export function Dropdown({
                   items={item.items}
                   label={item.title}
                   isFocusedOnOpen={isSubmenuFocused}
-                  hasVimKeys={hasVimKeys}
                   isSubmenu
                   onClose={() => {
                     setOpenSubmenu(null);

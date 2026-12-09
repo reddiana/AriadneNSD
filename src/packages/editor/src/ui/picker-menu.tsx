@@ -6,6 +6,7 @@ import type { KeyboardEvent, ReactElement } from 'react';
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import type { Picker } from './engine-api';
+import { listKeyOf } from './list-keys';
 import { useChrome } from './use-engine';
 
 /** The list at the point the engine gives. Closing it any way answers `null`. */
@@ -53,13 +54,14 @@ export function PickerMenu({ picker }: { readonly picker: Picker }): ReactElemen
     const all = buttons();
     const current = all.indexOf(document.activeElement as HTMLElement);
     const arrows: Readonly<Record<string, number>> = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 };
-    const step = arrows[event.key];
+    const typed = listKeyOf(event);
+    const step = arrows[typed ?? event.key];
     if (step !== undefined) {
       all[(current + step + all.length) % all.length]?.focus();
     } else if (event.key === 'Escape') {
       picker.choose(null);
-    } else if (/^[1-9]$/.test(event.key) && Number(event.key) <= picker.items.length) {
-      picker.choose(Number(event.key) - 1);
+    } else if (typed !== null && /^[1-9]$/.test(typed) && Number(typed) <= picker.items.length) {
+      picker.choose(Number(typed) - 1);
     } else {
       return;
     }

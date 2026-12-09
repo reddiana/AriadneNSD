@@ -7,6 +7,7 @@ import type { Locale } from '@ariadne-nsd/core';
 import type { KeyboardEvent, ReactElement } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
+import { listKeyOf } from './list-keys';
 import { Modal } from './modals';
 import { useChrome } from './use-engine';
 
@@ -188,7 +189,8 @@ export function PlacesModal({
   function onListKey(event: KeyboardEvent<HTMLDivElement>): void {
     const list = documents ?? [];
     const index = list.findIndex((item) => item.key === selected);
-    switch (event.key) {
+    const typed = listKeyOf(event);
+    switch (typed ?? event.key) {
       // Like the other lists (UX K2): j k or the arrows, and past an end to the other end.
       case 'ArrowDown':
       case 'j':
@@ -196,7 +198,7 @@ export function PlacesModal({
       case 'k': {
         event.preventDefault();
         if (list.length === 0) return;
-        const isDown = event.key === 'ArrowDown' || event.key === 'j';
+        const isDown = (typed ?? event.key) === 'ArrowDown' || typed === 'j';
         const from = index < 0 ? (isDown ? -1 : 0) : index;
         const next = list[(from + (isDown ? 1 : -1) + list.length) % list.length];
         if (next !== undefined) choose(next);
