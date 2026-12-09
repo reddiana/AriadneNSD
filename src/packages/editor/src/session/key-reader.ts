@@ -3,7 +3,8 @@
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import type { KeyBinding } from '../input/keys';
-import { readKey } from '../input/keys';
+import type { KeyHintRow } from '../input/keys';
+import { keyHintRows, readKey } from '../input/keys';
 import type { EditorState } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 
@@ -15,6 +16,14 @@ export type Timers = {
 
 /** The key hint shows this long after the first key of a sequence (UX K1). */
 export const keyHintDelay = 400;
+
+/** The keys that move the chosen row of the key hint (the hint's second keys never use them). */
+const hintMoves: Readonly<Record<string, 1 | -1 | undefined>> = {
+  j: 1,
+  ArrowDown: 1,
+  k: -1,
+  ArrowUp: -1,
+};
 
 /** What the key reader reads from and calls on the session. */
 export type KeyReaderHost = {
@@ -42,6 +51,7 @@ export class KeyReader {
   private isAfterEditEsc = false;
   private hintTimer: unknown = null;
   private isHintShownValue = false;
+  private hintIndexValue: number | null = null;
 
   constructor(
     private readonly session: KeyReaderHost,
@@ -56,6 +66,28 @@ export class KeyReader {
   /** Whether the key hint of the waiting first key is shown (after `keyHintDelay`). */
   get isHintShown(): boolean {
     return this.isHintShownValue;
+  }
+
+  /** The row of the key hint that Enter or a click runs, or `null` when none is chosen. */
+  get hintIndex(): number | null {
+    return this.hintIndexValue;
+  }
+
+  /** The rows of the waiting first key's hint in the current mode and selection (none: empty). */
+  hintRows(): ReadonlyArray<KeyHintRow> {
+    const pending = this.current.pendingKeys;
+    if (pending === null) {
+      return [];
+    }
+    return keyHintRows(this.options.keyBindings, pending, this.keyContext());
+  }
+
+  private keyContext(): { mode: 'normal' | 'visual'; selection: Selection['kind'] | null } {
+    const selection = this.current.selection;
+    return {
+      mode: this.current.mode === 'visual' ? 'visual' : 'normal',
+      selection: selection === null ? null : selection.kind,
+    };
   }
 
   /** Calls the listeners again without a change (the hint appeared). */
@@ -77,6 +109,23 @@ export class KeyReader {
     }
     this.isEscArmed = false;
     this.isAfterEditEsc = false;
+    if (this.current.pendingKeys !== null) {
+      const direction = hintMoves[stroke];
+      if (direction !== undefined) {
+        this.moveHint(direction);
+        return true;
+      }
+      if (stroke === 'Enter') {
+        const row = this.hintIndexValue === null ? undefined : this.hintRows()[this.hintIndexValue];
+        if (row !== undefined) {
+          return this.readStroke(row.step);
+        }
+      }
+    }
+    return this.readStroke(stroke);
+  }
+
+  private readStroke(stroke: string): boolean {
     if (this.current.mode === 'visual') {
       const used = this.visualKey(stroke);
       if (used !== null) {
@@ -89,6 +138,42 @@ export class KeyReader {
       selection: selection === null ? null : selection.kind,
     });
     return this.follow(outcome);
+  }
+
+  /**
+   * `j` / `k` / `↓` / `↑` while a first key waits: shows the hint at once and moves the chosen
+   * row, from none to the first (down) or the last (up) row, around at the ends.
+   */
+  private moveHint(direction: 1 | -1): void {
+    const count = this.hintRows().length;
+    if (count === 0) {
+      return;
+    }
+    this.clearHintTimer();
+    this.isHintShownValue = true;
+    const from = this.hintIndexValue;
+    this.hintIndexValue =
+      from === null ? (direction === 1 ? 0 : count - 1) : (from + direction + count) % count;
+    this.touch();
+  }
+
+  /** The pointer is over a row of the key hint (`null`: left it, keeps the chosen row). */
+  hoverHint(index: number | null): void {
+    if (index === null || this.current.pendingKeys === null || this.hintIndexValue === index) {
+      return;
+    }
+    if (index >= 0 && index < this.hintRows().length) {
+      this.hintIndexValue = index;
+      this.touch();
+    }
+  }
+
+  /** A click on a row of the key hint: runs it like Enter on that row. */
+  runHint(index: number): void {
+    const row = this.current.pendingKeys === null ? undefined : this.hintRows()[index];
+    if (row !== undefined) {
+      this.readStroke(row.step);
+    }
   }
 
   private follow(outcome: ReturnType<typeof readKey>): boolean {
@@ -199,6 +284,7 @@ export class KeyReader {
   private setPending(first: string): void {
     this.clearHintTimer();
     this.isHintShownValue = false;
+    this.hintIndexValue = null;
     this.setState({ ...this.current, pendingKeys: first });
     if (this.options.isKeyHintEnabled()) {
       this.hintTimer = this.options.timers.set(() => {
@@ -215,6 +301,7 @@ export class KeyReader {
   clearPending(): void {
     this.clearHintTimer();
     this.isHintShownValue = false;
+    this.hintIndexValue = null;
     if (this.current.pendingKeys !== null) {
       this.setState({ ...this.current, pendingKeys: null });
     }

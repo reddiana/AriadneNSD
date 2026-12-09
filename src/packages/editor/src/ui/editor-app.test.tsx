@@ -436,23 +436,67 @@ describe('status bar', () => {
 });
 
 describe('key hint', () => {
+  const rows = [
+    { step: 'i', command: 'block.insert.if' },
+    { step: 'w', command: 'block.wrap.if' },
+  ];
+
   it('T-0306 · R-EDIT-04: lists the second keys when the engine says the hint is due, and hides after', () => {
     const engine = fakeEngine(editCommands);
     renderApp(engine);
     act(() => {
       engine.setChrome({ pendingKeys: 'a' });
     });
-    expect(screen.queryByRole('note')).toBeNull();
+    expect(screen.queryByRole('listbox')).toBeNull();
     act(() => {
-      engine.setChrome({ isKeyHintShown: true, keyHintTitle: 'keyHint.a' });
+      engine.setChrome({ isKeyHintShown: true, keyHintTitle: 'keyHint.a', keyHintRows: rows });
     });
-    const hint = screen.getByRole('note');
+    const hint = screen.getByRole('listbox');
     expect(hint.textContent).toContain('Insert below');
     expect(hint.textContent).toContain('iInsert If Below');
     act(() => {
-      engine.setChrome({ pendingKeys: null, isKeyHintShown: false });
+      engine.setChrome({ pendingKeys: null, isKeyHintShown: false, keyHintRows: [] });
     });
-    expect(screen.queryByRole('note')).toBeNull();
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
+  it('T-2910 · UX K1: the chosen row is aria-selected, the others are not', () => {
+    const engine = fakeEngine(editCommands);
+    renderApp(engine);
+    act(() => {
+      engine.setChrome({ pendingKeys: 'a', isKeyHintShown: true, keyHintRows: rows });
+    });
+    const options = screen.getAllByRole('option');
+    expect(options.map((option) => option.getAttribute('aria-selected'))).toEqual([
+      'false',
+      'false',
+    ]);
+    act(() => {
+      engine.setChrome({ keyHintIndex: 1 });
+    });
+    expect(screen.getAllByRole('option').map((o) => o.getAttribute('aria-selected'))).toEqual([
+      'false',
+      'true',
+    ]);
+  });
+
+  it('T-2911 · UX K1: the pointer over a row chooses it, a click runs it, and pressing keeps the keys on the diagram', () => {
+    const engine = fakeEngine(editCommands);
+    renderApp(engine);
+    act(() => {
+      engine.setChrome({ pendingKeys: 'a', isKeyHintShown: true, keyHintRows: rows });
+    });
+    const optionAt = (index: number): HTMLElement => {
+      const found = screen.getAllByRole('option')[index];
+      if (found === undefined) throw new Error('no such row');
+      return found;
+    };
+    fireEvent.pointerEnter(optionAt(1));
+    expect(engine.hovered).toEqual([1]);
+    // A mouse down on the hint is default-prevented, so the diagram keeps the focus.
+    expect(fireEvent.mouseDown(optionAt(0))).toBe(false);
+    fireEvent.click(optionAt(1));
+    expect(engine.hintRuns).toEqual([1]);
   });
 });
 
@@ -656,7 +700,7 @@ describe('context menu', () => {
     expect(insert.textContent).toContain('Insert Below');
     // Opened from the keyboard or the mouse, the first item has the focus; j moves down.
     expect(document.activeElement).toBe(cut);
-    fireEvent.keyDown(cut, { key: 'j' });
+    fireEvent.keyDown(cut, { key: 'j', code: 'KeyJ' });
     expect(document.activeElement).toBe(insert);
     fireEvent.click(cut);
     expect(engine.ran).toEqual(['edit.cut']);
@@ -828,9 +872,9 @@ describe('picker (interaction rules "호출 블록")', () => {
       'New Method, and call it3',
     ]);
     expect(document.activeElement).toBe(items[1]);
-    fireEvent.keyDown(menu, { key: 'j' });
+    fireEvent.keyDown(menu, { key: 'j', code: 'KeyJ' });
     expect(document.activeElement).toBe(items[2]);
-    fireEvent.keyDown(menu, { key: 'j' });
+    fireEvent.keyDown(menu, { key: 'j', code: 'KeyJ' });
     expect(document.activeElement).toBe(items[0]);
     const [first] = items;
     if (first === undefined) throw new Error('an item expected');
@@ -846,7 +890,7 @@ describe('picker (interaction rules "호출 블록")', () => {
       engine.setChrome({ picker: pickerOf(answers) });
     });
     const menu = screen.getByRole('menu', { name: 'Method to call' });
-    fireEvent.keyDown(menu, { key: '3' });
+    fireEvent.keyDown(menu, { key: '3', code: 'Digit3' });
     fireEvent.keyDown(menu, { key: 'Escape' });
     expect(answers).toEqual([2, null]);
   });
@@ -1105,5 +1149,131 @@ describe('screen language (R-NFR-04)', () => {
     const after = screen.getByLabelText<HTMLSelectElement>('Screen language');
     expect(after.options[Number(after.value)]?.textContent).toBe('English');
     handle.dispose();
+  });
+});
+
+describe('popup list keys by their place on the keyboard', () => {
+  // A Korean input method makes `key` 'ㅓ' while `code` stays 'KeyJ' (08-keymap).
+  const j = { key: 'ㅓ', code: 'KeyJ' };
+  const k = { key: 'ㅏ', code: 'KeyK' };
+  const l = { key: 'ㅣ', code: 'KeyL' };
+  const h = { key: 'ㅗ', code: 'KeyH' };
+  const at = (list: ReadonlyArray<HTMLElement>, index: number): HTMLElement => {
+    const element = list[index];
+    if (element === undefined) throw new Error(`item ${String(index)} expected`);
+    return element;
+  };
+  const itemsOf = (menu: HTMLElement): HTMLElement[] => within(menu).getAllByRole('menuitem');
+
+  it('T-2912 · UX K2: a menu bar menu moves with j / k by code and goes around; Ctrl+j does not move; the closed title row ignores j', () => {
+    renderApp(fakeEngine(editCommands));
+    const title = screen.getByRole('button', { name: 'Edit' });
+    fireEvent.keyDown(title, { key: 'j', code: 'KeyJ' });
+    expect(screen.queryByRole('menu')).toBeNull();
+    fireEvent.click(title, { detail: 0 });
+    const items = itemsOf(screen.getByRole('menu', { name: 'Edit' }));
+    const last = items.length - 1;
+    expect(document.activeElement).toBe(at(items, 0));
+    fireEvent.keyDown(at(items, 0), j);
+    expect(document.activeElement).toBe(at(items, 1));
+    fireEvent.keyDown(at(items, 1), { ...j, ctrlKey: true });
+    fireEvent.keyDown(at(items, 1), { ...j, altKey: true });
+    expect(document.activeElement).toBe(at(items, 1));
+    fireEvent.keyDown(at(items, 1), k);
+    fireEvent.keyDown(at(items, 0), k);
+    expect(document.activeElement).toBe(at(items, last));
+    fireEvent.keyDown(at(items, last), j);
+    expect(document.activeElement).toBe(at(items, 0));
+  });
+
+  it('T-2913 · UX K2: in a menu bar menu l opens a submenu and h closes it, by code, like → and ←', () => {
+    renderApp(fakeEngine(editCommands));
+    fireEvent.click(screen.getByRole('button', { name: 'Diagram' }), { detail: 0 });
+    const wrap = screen.getByRole('menuitem', { name: /Wrap/ });
+    wrap.focus();
+    fireEvent.keyDown(wrap, { ...l, ctrlKey: true });
+    expect(screen.queryByRole('menu', { name: 'Wrap' })).toBeNull();
+    fireEvent.keyDown(wrap, l);
+    const first = at(itemsOf(screen.getByRole('menu', { name: 'Wrap' })), 0);
+    expect(document.activeElement).toBe(first);
+    fireEvent.keyDown(first, h);
+    expect(screen.queryByRole('menu', { name: 'Wrap' })).toBeNull();
+    expect(document.activeElement).toBe(wrap);
+  });
+
+  it('T-2914 · UX K2: the toolbar wrap list moves with j / k and goes around', () => {
+    const wraps = (['if', 'while'] as const).map((kind, order) =>
+      spec({
+        id: `block.wrap.${kind}`,
+        title: `command.block.wrap.${kind}`,
+        menu: { menu: 'diagram', group: 2, order, submenu: 'wrap' },
+        when: () => true,
+      }),
+    );
+    renderApp(fakeEngine(wraps));
+    fireEvent.click(screen.getByRole('button', { name: 'Wrap' }), { detail: 0 });
+    const items = itemsOf(screen.getByRole('menu', { name: 'Wrap' }));
+    expect(document.activeElement).toBe(at(items, 0));
+    fireEvent.keyDown(at(items, 0), k);
+    expect(document.activeElement).toBe(at(items, 1));
+    fireEvent.keyDown(at(items, 1), j);
+    expect(document.activeElement).toBe(at(items, 0));
+  });
+
+  it('T-2915 · UX K2: the ☰ menu moves with j / k, opens a menu with l and closes it with h', () => {
+    renderApp(fakeEngine(editCommands));
+    const hamburger = document.querySelector('.ans-hamburger');
+    if (hamburger === null) throw new Error('the ☰ button expected');
+    fireEvent.click(hamburger, { detail: 0 });
+    const titles = itemsOf(screen.getByRole('menu', { name: 'Menu', hidden: true }));
+    expect(document.activeElement).toBe(at(titles, 0));
+    fireEvent.keyDown(at(titles, 0), j);
+    expect(document.activeElement).toBe(at(titles, 1));
+    fireEvent.keyDown(at(titles, 1), k);
+    expect(document.activeElement).toBe(at(titles, 0));
+    fireEvent.keyDown(at(titles, 0), l);
+    const submenus = screen.getAllByRole('menu', { hidden: true });
+    expect(submenus).toHaveLength(2);
+    const first = at(itemsOf(at(submenus, 1)), 0);
+    expect(document.activeElement).toBe(first);
+    fireEvent.keyDown(first, h);
+    expect(document.activeElement).toBe(at(titles, 0));
+  });
+
+  it('T-2916 · UX K2: the Method picker reads j / k and digits by code, and not with Ctrl', () => {
+    const engine = fakeEngine(editCommands);
+    renderApp(engine);
+    const answers: (number | null)[] = [];
+    act(() => {
+      engine.setChrome({
+        picker: {
+          id: 1,
+          title: 'picker.callTarget',
+          items: [
+            { title: 'a', isLiteral: true },
+            { title: 'b', isLiteral: true },
+            { title: 'c', isLiteral: true },
+          ],
+          x: 40,
+          y: 50,
+          active: 1,
+          choose: (index: number | null) => answers.push(index),
+        },
+      });
+    });
+    const menu = screen.getByRole('menu');
+    const items = itemsOf(menu);
+    expect(document.activeElement).toBe(at(items, 1));
+    fireEvent.keyDown(menu, { ...j, ctrlKey: true });
+    expect(document.activeElement).toBe(at(items, 1));
+    fireEvent.keyDown(menu, j);
+    expect(document.activeElement).toBe(at(items, 2));
+    fireEvent.keyDown(menu, k);
+    expect(document.activeElement).toBe(at(items, 1));
+    fireEvent.keyDown(menu, { ...j, metaKey: true });
+    fireEvent.keyDown(menu, { key: '@', code: 'Digit2', ctrlKey: true });
+    expect(answers).toEqual([]);
+    fireEvent.keyDown(menu, { key: '3', code: 'Digit3' });
+    expect(answers).toEqual([2]);
   });
 });

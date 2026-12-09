@@ -185,3 +185,5 @@ updated: 2026-12-02
 - [[2026-12-06-08-x-account-mastodon|2026-12-06 상황실: X 계정과 첫 답글, Mastodon을 mastodon.social로]]
 - [[2026-12-06-09-darn-thing-post|2026-12-06 상황실: 아스키아트 순서도를 NS 차트로, X와 Bluesky에 올림]]
 - [[2026-12-07-01-funny-flowchart-candidates|2026-12-07 상황실: 웃긴 순서도 소재 후보 모음]]
+- [[2026-12-09-01-obsidian-plugin-first-version|2026-12-09 회의실: Obsidian 플러그인 첫 판 0.1.0]]
+- [[2026-12-09-02-key-hint-arrows|2026-12-09 회의실: 키 힌트를 화살표 · j/k로 고르기]]

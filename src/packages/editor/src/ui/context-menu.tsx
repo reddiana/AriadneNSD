@@ -96,7 +96,6 @@ export function ContextMenu({
         items={items}
         label={text('contextMenu.label')}
         isFocusedOnOpen
-        hasVimKeys
         onClose={onClose}
         onDone={onClose}
       />

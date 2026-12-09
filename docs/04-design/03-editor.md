@@ -3,7 +3,7 @@ title: 편집기
 tags:
   - design
 status: 초안
-updated: 2026-12-05
+updated: 2026-12-09
 ---
 
 # 편집기
@@ -332,7 +332,8 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 
 - 문자 키는 **자판의 위치**(`KeyboardEvent.code`, 예: `KeyJ`)로 읽습니다. 그래서 한글 입력 상태에서도 `j`가 동작합니다. 대문자는 `Shift`를 함께 본 것입니다 → [[keyboard-keys-and-ime]]
 - 인라인 에디터 · 입력 상자 · 메뉴에 포커스가 있으면 편집 키를 처리하지 않습니다(그 요소가 키를 받음).
-- **키 시퀀스**(두 키 조합: `dd` `za` `a` + 종류 …): 첫 키를 받으면 "대기 중"이 되고, 둘째 키를 기다리는 시간에 끝은 없습니다. 0.4초가 지나면 선택 바로 아래에 키 힌트(이어 누를 키의 목록)를 띄웁니다. 위치는 `EditorHandle.popupAnchor()`(키보드로 연 컨텍스트 메뉴와 같은 위치)에서 받습니다. 맞지 않는 키나 `Esc`, 캔버스의 클릭, 캔버스를 떠나는 것은 대기를 끝냅니다 → [[ux-decisions#K3. 두 키 조합의 안내 자리 (다시)|K3]], [[ux-decisions#K4. 클릭하면 기다리던 키를 버린다|K4]]
+- **키 시퀀스**(두 키 조합: `dd` `za` `a` + 종류 …): 첫 키를 받으면 "대기 중"이 되고, 둘째 키를 기다리는 시간에 끝은 없습니다. 0.4초가 지나면 선택 바로 아래에 키 힌트(이어 누를 키의 목록)를 띄웁니다. 위치는 `EditorHandle.popupAnchor()`(키보드로 연 컨텍스트 메뉴와 같은 위치)에서 받습니다. 대기 중에 `j` `k` `↑` `↓`는 키 힌트의 줄을 고르고(힌트가 아직 없으면 바로 띄움), `Enter`는 고른 줄의 둘째 키를 누른 것으로 읽습니다. 줄은 키 표에서 지금의 모드 · 선택에 맞는 둘째 키를 모은 것(`keyHintRows`, `input/keys.ts`)이고, 키 읽기와 키 힌트가 이 목록 하나를 함께 씁니다. 맞지 않는 키나 `Esc`, 고른 줄 없는 `Enter`, 캔버스의 클릭, 캔버스를 떠나는 것은 대기를 끝냅니다. 키 힌트를 누르는 것은 캔버스의 포커스를 빼앗지 않습니다 → [[ux-decisions#K3. 두 키 조합의 안내 자리 (다시)|K3]], [[ux-decisions#K4. 클릭하면 기다리던 키를 버린다|K4]], [[ux-decisions#K5. 키 힌트에서 줄을 고른다|K5]]
+- 목록과 메뉴(컨텍스트 메뉴, 메뉴 바의 메뉴, 고르는 목록, 브라우저 문서 목록)도 글자 · 숫자 키를 자판의 위치로 읽습니다(`ui/list-keys.ts`가 `strokeOf`를 씀). `Ctrl` · `Alt` · `Meta`와 함께 누른 글자는 읽지 않습니다 → [[ux-decisions#K7. 모든 메뉴에서 j k h l|K7]]
 - 키 표는 데이터(`{ keys: 'd d', command: 'cut' }` 목록) 하나이고, 컨텍스트 메뉴 · 커맨드 팔레트 · 도움말의 키 표가 같은 데이터를 보입니다.
 - `Backspace`는 `Delete`와 같습니다.
 - 다이어그램 영역 안의 키 입력은 어느 배포 대상에서든 `editor`가 처리합니다. 호스트 프로그램(Obsidian, IDE)의 단축키와 충돌하는 키는 그 셸을 설계할 때 정합니다 → [[0033-command-list-for-shells|ADR-0033]]
@@ -527,6 +528,8 @@ interface EditorHandle {
   setDocumentSetting(id: string, value: unknown): void;  // 문서 설정을 바꾼다. 내용에 드는 것이면 undo 대상 (W5)
   startBlockDrag(kind: ToolbarBlockKind, event: PointerEvent): void;  // 툴바의 블록 아이콘에서 드래그를 시작 (4px 넘게 움직인 뒤)
   focus(): void;                                 // 키보드 포커스를 다이어그램에, 편집 중이면 인라인 에디터에 (모달을 닫은 뒤)
+  hoverKeyHint(index: number | null): void;      // 포인터가 키 힌트의 줄 위에 있다: 그 줄을 고른다 (null은 벗어남, 고른 줄은 그대로 → K5)
+  runKeyHint(index: number): void;               // 키 힌트의 줄을 클릭했다: 그 줄의 둘째 키를 누른 것과 같다
   notify(message: Message, level?: 'info' | 'warn'): void;  // 셸의 알림을 상태 표시줄에 (알림은 이곳 하나 → 06-web 7)
   confirm(message: Message, buttons?: { confirm?: Message; cancel?: Message; title?: Message }): Promise<boolean>;  // 모달로 예/아니오를 묻는다. 확인 버튼이면 true. title은 묻지 않고 알리는 모달의 제목 (LG6의 "AriadneNSD")
   choose(message: Message, buttons: { confirm: Message; other: Message; second?: Message; cancel?: Message }): Promise<'confirm' | 'other' | 'second' | 'cancel'>;  // 모달로 답이 셋(second가 있으면 넷)인 것을 묻는다 (US1의 저장 · 브라우저에 저장 · 버리고 열기 · 취소). 확인 버튼이 기본
@@ -543,6 +546,8 @@ type ChromeState = {
   pendingKeys: string | null;                    // 둘째 키를 기다리는 첫 키
   mode: 'normal' | 'editing' | 'visual';
   isKeyHintShown: boolean;                       // 첫 키 뒤 0.4초가 지났고 설정이 켜져 있다 (K1)
+  keyHintRows: { step: string; command: string }[];  // 키 힌트의 줄(둘째 키와 명령). 뜨지 않았으면 빈 목록. 키 읽기가 줄을 옮길 때와 같은 목록
+  keyHintIndex: number | null;                   // 고른 줄 (j k ↑ ↓ · 포인터 → K5). Enter · 클릭이 실행. 없으면 null
   keyHintTitle: Message | null;                  // 키 힌트의 제목 ("아래에 삽입")
   zoom: number;
   dialog: Dialog | null;                         // 셸이 청한 모달(confirm · prompt). 주변 UI가 모달로 보인다

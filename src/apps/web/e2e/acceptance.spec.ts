@@ -102,7 +102,7 @@ test.describe('in-memory files (Chromium: File System Access)', () => {
     page,
   }) => {
     await processBlocks(page, 'read x', '한글 텍스트');
-    await press(page, 'a', 'k');
+    await press(page, 'a', 's');
     await typeText(page, 'x');
     await savedOutline(page);
     const first = await writtenText(page, 'Untitled.ns.svg');
@@ -126,7 +126,7 @@ test.describe('in-memory files (Chromium: File System Access)', () => {
     await processBlocks(page, 'start', 'p1');
     for (const [letter, text] of [
       ['i', 'c1'],
-      ['k', 'k1'],
+      ['s', 'k1'],
       ['w', 'w1'],
       ['d', 'd1'],
     ] as const) {

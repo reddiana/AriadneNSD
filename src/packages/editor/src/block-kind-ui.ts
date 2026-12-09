@@ -21,7 +21,8 @@ export const blockKindUi = {
   // `a p` / `A p` are `o` / `O` written like the other kinds (UX KP1).
   process: { letter: 'p', hasToolbarIcon: true },
   if: { letter: 'i', hasToolbarIcon: true },
-  case: { letter: 'k', hasToolbarIcon: true },
+  // `s`, not `k`: the key hint uses `j` / `k` to move between its rows (the second key is never `j` or `k`).
+  case: { letter: 's', hasToolbarIcon: true },
   while: { letter: 'w', hasToolbarIcon: true },
   doWhile: { letter: 'd', hasToolbarIcon: true },
   // UX EL1 · XB1 · PB1: `e` endless loop, `x` exit, `t` parallel (thread, together).

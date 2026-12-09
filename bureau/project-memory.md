@@ -68,6 +68,7 @@ updated: 2026-11-29
 | NB1 텍스트 없는 블록을 넣으면 본문의 빈 블록 선택, Try로 감싸면 새 Try만 선택, Try의 상자를 본문보다 먼저 칠함 | 메인테이너 (2026-12-06, 5174에서 써 봄) | 사이트에 있음(0.9.0) → [[ux-decisions#NB1. 텍스트가 없는 블록을 넣은 직후\|NB1]] | `5448451` |
 | 테스트 정리(A~D): 중복 · 항진 테스트 29개 지움, 거짓 통과 · 이름과 단언 불일치 · 흔들림을 고침, test-list가 `it.skipIf` 테스트(T-1126 · T-0487)를 놓치던 것 고침. E(`it.each` 합치기) · pngFileName 죽은 코드 · 퍼징의 try 누락은 하지 않음 | 메인테이너 (2026-12-06, 회의실 test-review) | push함(2026-12-06, 앱 동작은 그대로라 판은 내지 않음) → [[2026-12-06-03-test-review]] | `e74e790` |
 | Obsidian 플러그인 첫 판 0.1.0(`src/apps/obsidian`, ADR-0062, UX OB1 ~ OB5) | 메인테이너 (2026-12-09, 회의실 Obsidian 플러그인), 직접 써 보고 좋다고 함 | 브랜치 `claude/obsidian-plugin-9393f7`에 있음(draft PR #8, CI 통과), merge 뒤 0.1.0 Release("latest" 끔) → BRAT 판 고정으로 첫 베타. 커뮤니티 목록에 올릴 때 메인테이너께 상기(backlog) → [[2026-12-09-01-obsidian-plugin-first-version]] | `bd8561b` |
+| 키 힌트를 j/k · 화살표로 고르기, Case 글자 k→s, 모든 메뉴에 j k h l, 원칙 ④ "방향 키는 어디서나 같다" | 메인테이너 (2026-12-09, 회의실 키 힌트), UX K5 ~ K7, 써 보고 좋다고 함 | 브랜치 `claude/key-hint-arrows-e65c75`(draft PR #9, 전체 check 통과, CI 기다림), merge 대기 → [[2026-12-09-02-key-hint-arrows]] | `51554b3` |
 | `CLAUDE.md` 줄이기(35.9KB → 8.3KB): 규칙은 `.claude/rules` · `.claude/skills`(session-start · wrap-up · open-room) · how-we-work로, 시작 절차는 상황실만, 회의실 보고는 첫 세 줄 | 메인테이너 (2026-12-05), [[2026-12-05-08-claude-md-diet]] | push함(2026-12-05) | `ec9b060` `484665b` |
 
 ## 긴 작업 대기열
