@@ -90,9 +90,9 @@ pnpm --filter @ariadne-nsd/web exec playwright install chromium   # E2E를 실�
 - 1.0 전에는 기능을 더한 판이 `0.y.0`, 고치기만 한 판이 `0.y.z`입니다. 웹 1.0이 웹의 `1.0.0`, Obsidian 1.0(커뮤니티 목록)이 Obsidian의 `1.0.0`입니다.
 - 같은 버전으로 다른 앱이 배포되면 안 됩니다. 그래서 `z`는 Claude가 묻지 않고 올립니다: 단위의 번들되는 코드(테스트 밖)가 그 단위의 버전을 마지막으로 바꾼 커밋과 달라 **앱의 동작이 바뀌면** 그 단위를 올립니다. 테스트 · 문서, 사용법의 글 · 그림 · 동영상, 주석 · 촬영 · 녹화 · 성능 스크립트만 바뀌었으면 올리지 않습니다(2026-12-05 메인테이너: "코드가 바뀌어서 앱이 바뀔 경우만 버전을 올립니다").
 - `y`는 메인테이너가 정합니다. 사용자에게 보이는 새 기능(새 명령 · 블록 · 조작 · 화면)이 main에 들어오거나 단계의 문턱([DR-0018](../atelier/02-decision-record/dr-0018-release-stages.md))에 닿으면 Claude가 제안합니다.
-- **올리는 규칙:** `core` · `editor` · `fonts`의 번들되는 코드가 바뀌면 core 버전을 올립니다(세 `package.json`을 함께, 늘 같은 값). 그러면 core를 번들하는 셸(웹 · skill · Obsidian)이 각자의 다음 배포 때 모두 오릅니다. 셸의 코드만 바뀌면 그 셸만 오릅니다. skill은 웹에서 공유 링크 모듈(`apps/web/src/files/share-link.ts`)만 쓰므로 웹의 나머지 코드가 바뀌어도 오르지 않습니다.
+- **올리는 규칙:** `core` · `editor` · `fonts`의 번들되는 코드가 바뀌면 core 버전을 올립니다(세 `package.json`과 `coreVersion`을 함께, 늘 같은 값). 그러면 core를 번들하는 셸(웹 · skill · Obsidian)이 각자의 다음 배포 때 모두 오릅니다. 셸의 코드만 바뀌면 그 셸만 오릅니다. skill은 웹에서 공유 링크 모듈(`apps/web/src/files/share-link.ts`)만 쓰므로 웹의 나머지 코드가 바뀌어도 오르지 않습니다.
 - 단위마다의 번들되는 코드의 범위, 버전 파일, core를 번들하는지, 배포가 push인지 Release인지는 `scripts/versions.json`에 있습니다.
-- 지금은 도움말 › AriadneNSD에 대하여와 문제 알리기 보고서가 `packages/editor/src/version.ts`(`editorVersion`) 하나를 보입니다. 이 값은 웹의 버전이자 core 버전과 같습니다(`version.test.ts`가 core · editor · fonts · web의 `package.json`과 맞춥니다). 셸 번호와 core 번호를 따로 보이는 것은 뒤의 단계입니다. 그때까지 웹을 올릴 때 `version.ts`도 함께 올립니다.
+- **번호가 보이는 곳:** 도움말 › AriadneNSD에 대하여와 문제 알리기 보고서에 셸 번호와 core 번호가 함께 보입니다(`버전 0.9.1 · core 0.9.1`). 셸은 자기 번호를 `createEditor`의 `shellVersion`으로 넘기고(웹은 `apps/web/package.json`, Obsidian은 `apps/obsidian/manifest.json`에서 빌드 때 읽음. 손으로 옮겨 적는 상수는 없음), core 번호는 `packages/core/src/version.ts`의 `coreVersion`입니다. 그래서 core를 올릴 때는 세 `package.json`과 함께 이 상수도 올립니다(`packages/editor/src/version.test.ts`가 맞춥니다). skill은 `nsd.mjs --version`이 `ariadne-nsd 0.9.0 · core 0.9.0`을 냅니다(번들한 `nsd.mjs`를 다시 빌드해 함께 커밋). Obsidian의 설정 › 커뮤니티 플러그인 목록은 `manifest.json`의 번호를 보입니다.
 
 ### 검사: `pnpm versions`
 
@@ -106,7 +106,7 @@ pnpm --filter @ariadne-nsd/web exec playwright install chromium   # E2E를 실�
 공통:
 
 1. 위 규칙대로 올릴 단위를 정하고(`pnpm versions`가 알려 줌) 그 단위의 버전 파일을 모두 올린다. core를 올렸으면 core를 번들하는 셸 가운데 이번에 내는 것을 올린다
-2. 웹이면 도움말 › 이 버전에서 바뀐 것의 문구(`packages/editor/src/ui/messages.ts`의 `whatsNew.body`, 영어 · 한국어)와 `packages/editor/src/version.ts`를 고친다. 첫 줄은 문장, `- `로 시작하는 줄은 목록으로 보인다
+2. 웹이면 도움말 › 이 버전에서 바뀐 것의 문구(`packages/editor/src/ui/messages.*.ts`의 `whatsNew.body`, 영어 · 한국어 · 독일어)를 고친다. 첫 줄은 문장이고 웹의 버전으로 시작해야 한다(T-1161), `- `로 시작하는 줄은 목록으로 보인다. Obsidian의 도움말에는 이 항목이 없고 Release 노트가 대신한다
 3. `pnpm check`, `pnpm e2e`가 통과하면 커밋하고 주석 태그를 단다(`--follow-tags`는 주석 태그만 올린다). 커밋과 태그를 push한다(`git push --follow-tags`)
 4. GitHub의 Releases에 그 태그로 바뀐 것을 영어로 적는다(저장소를 찾아오는 사람은 영어권이 많다). 제목은 태그 이름 그대로, 부제 · 제품 이름을 붙이지 않고 바뀐 것은 본문에만. 첫 줄에 core 버전을 적는다(`core 0.9.0 → 0.9.1`, 바뀌지 않았으면 `core 0.9.1`)
 

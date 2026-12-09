@@ -1,10 +1,10 @@
 // The modals over the editor: the shortcut list (`?`), preferences (Ctrl+,), document settings,
 // About and What's New (06-web 7, UX W4 · W5). Esc or the backdrop closes them.
 
+import { coreVersion } from '@ariadne-nsd/core';
 import type { KeyboardEvent, ReactElement, ReactNode } from 'react';
 import { useEffect, useReducer, useRef, useState } from 'react';
 
-import { editorVersion } from '../version';
 import type { CommandView } from './command-view';
 import type { Dialog, SettingSpec, SettingsStore } from './engine-api';
 import { displayKey, splitKeys } from './keys';
@@ -255,7 +255,7 @@ const productName = 'AriadneNSD';
  * own, so the editor needs no port to the shell for them.
  */
 export function AboutModal({ onClose }: { readonly onClose: () => void }): ReactElement {
-  const { text } = useChrome();
+  const { text, handle } = useChrome();
   // The logo is a module of its own, fetched when the modal opens (about-logo.ts); its box keeps
   // the place meanwhile so nothing moves when it arrives.
   const [logo, setLogo] = useState<{ readonly picture: string; readonly word: string } | null>(
@@ -299,7 +299,9 @@ export function AboutModal({ onClose }: { readonly onClose: () => void }): React
             />
           </>
         )}
-        <p className="ans-note">{text('about.version', { version: editorVersion })}</p>
+        <p className="ans-note">
+          {text('about.version', { version: handle.shellVersion, core: coreVersion })}
+        </p>
       </div>
       <p>{text('about.body')}</p>
       <p className="ans-note">{text('about.preview')}</p>

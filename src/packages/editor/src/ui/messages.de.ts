@@ -53,7 +53,7 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'preferences.note': 'Nur für Sie, in diesem Browser gespeichert.',
   'about.title': 'Über AriadneNSD',
   'about.body': 'Ein Editor für Nassi-Shneiderman-Diagramme (Struktogramme).',
-  'about.version': 'Version {version}',
+  'about.version': 'Version {version} · core {core}',
   'about.preview':
     'Vor Version 1.0 lassen sich gespeicherte Dateien in späteren Versionen möglicherweise nicht öffnen.',
   'about.docs': 'Dokumentation (Englisch)',

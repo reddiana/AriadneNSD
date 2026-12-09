@@ -4,10 +4,11 @@ import { readFile, writeFile } from 'node:fs/promises';
 import type { Io } from './cli';
 import type { SaveFonts } from './engine';
 
-/** Node's files and streams, with the fonts from `loadFonts` (loaded once, when save needs them). */
-export function nodeIo(loadFonts: () => Promise<SaveFonts>): Io {
+/** Node's files and streams, with the skill's `version` and the fonts from `loadFonts` (loaded once, when save needs them). */
+export function nodeIo(version: string, loadFonts: () => Promise<SaveFonts>): Io {
   let fonts: Promise<SaveFonts> | null = null;
   return {
+    version,
     readFile: async (path) => readFile(path, 'utf8'),
     readStdin: async () => {
       const chunks: Buffer[] = [];

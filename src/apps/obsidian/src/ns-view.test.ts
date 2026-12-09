@@ -7,6 +7,7 @@ import { documentSettingIds, settingIds } from '@ariadne-nsd/editor';
 import type { TFile as ObsidianFile, WorkspaceLeaf as ObsidianLeaf } from 'obsidian';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
+import { version as manifestVersion } from '../manifest.json';
 import { createSaveFonts } from './fonts';
 import { NsDiagramView } from './ns-view';
 import { createPluginSettings } from './plugin-settings';
@@ -129,6 +130,19 @@ describe('the NS diagram tab (04-obsidian-plugin 1 · 4)', () => {
     await view.fileModified(viewFile);
     expect(view.handle?.status().dirty).toBe(true);
     expect(notices.join('\n')).toContain('flow.ns.svg');
+    await view.onUnloadFile(viewFile);
+  });
+
+  it('T-2950 · ADR-0063: the editor gets the plugin’s own version, the one in manifest.json, and Help has no What’s New', async () => {
+    const { view, viewFile } = setUp('');
+    await view.onLoadFile(viewFile);
+    expect(view.handle?.shellVersion).toBe(manifestVersion);
+    await vi.waitFor(() => {
+      expect(view.contentEl.querySelector('.ans-app')).not.toBeNull();
+    });
+    const ids = view.handle?.commands.list().map((command) => command.id) ?? [];
+    expect(ids).toContain('help.about');
+    expect(ids).not.toContain('help.whatsNew');
     await view.onUnloadFile(viewFile);
   });
 });

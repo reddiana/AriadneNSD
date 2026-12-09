@@ -19,14 +19,14 @@ status: 생성됨
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 491 | - | 543 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 319 | - | 354 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 57 | 93 | - | 171 |
-| [[#5. 파일\|파일]] | 14 | 172 | 305 | - | 491 |
-| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 5 | 27 | - | 32 |
-| [[#7. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 93 | - | 174 |
+| [[#5. 파일\|파일]] | 14 | 172 | 307 | - | 493 |
+| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 6 | 27 | - | 33 |
+| [[#7. Claude skill\|Claude skill]] | - | - | 20 | - | 20 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 180 | - | 182 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 305 | 1487 | 5 | 1879 |
+| 합계 | 82 | 309 | 1490 | 5 | 1886 |
 
 ## 읽는 법
 
@@ -1605,7 +1605,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 22개, 테스트 171개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 22개, 테스트 174개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1666,7 +1666,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [통합] `packages/editor/src/ui/editor-app.test.tsx`
 
-메뉴 바 · 툴바의 블록 아이콘 · 툴바의 호출 블록 아이콘 · 툴바의 감싸기 드롭다운 · 명령 팔레트 · 상태 표시줄 · 키 힌트 · 모달 · 캔버스 자리 · 컨텍스트 메뉴 · 셸의 대화상자와 알림 · 피커(조작 규칙 "호출 블록") · 대화상자 모달 · 확대 · 축소 버튼(M76 Z1) · 화면 언어(R-NFR-04) · 팝업 목록의 키를 자판의 위치로. Vitest + happy-dom · 테스트 57개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
+메뉴 바 · 툴바의 블록 아이콘 · 툴바의 호출 블록 아이콘 · 툴바의 감싸기 드롭다운 · 명령 팔레트 · 상태 표시줄 · 키 힌트 · 모달 · 캔버스 자리 · 컨텍스트 메뉴 · 셸의 대화상자와 알림 · 피커(조작 규칙 "호출 블록") · 대화상자 모달 · 확대 · 축소 버튼(M76 Z1) · 화면 언어(R-NFR-04) · 팝업 목록의 키를 자판의 위치로. Vitest + happy-dom · 테스트 60개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1697,6 +1697,9 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-2911 | 포인터를 올린 줄이 골라지고 클릭하면 실행하며, 누르는 동안 키는 다이어그램에 남는다 | [[ux-decisions\|UX K1]] |
 | T-0307 | `?`는 Vim 키와 표준 키의 두 열로 된 키 표를 열고, `Esc`가 닫는다 | [[01-requirements#^r-edit\|R-EDIT-21]] |
 | T-1300 | AriadneNSD에 대하여의 문서 · 저장소 링크는 화면 언어로 표시되고 새 탭으로 열린다 | [[ux-decisions\|UX W4]] |
+| T-2945 | ADR-0063: About shows the shell’s version and core’s, in every language | - |
+| T-2946 | ADR-0063: Help has What’s New unless the shell turns it off (Obsidian has release notes) | - |
+| T-2947 | ADR-0063: the editor keeps the version the shell gave it | - |
 | T-1493 | 정보 창은 좁은 모달이고, 맨 위 가운데에 그림 로고 · 문자 로고 · 버전을 나머지보다 먼저 보인다(M74 A1) | - |
 | T-1301 | AriadneNSD에 대하여의 링크는 키보드 포커스를 받고, 링크에서 Esc를 누르면 모달이 닫힌다 | [[ux-decisions\|UX W4]] |
 | T-0308 | 환경 설정은 사용자 설정을 보이고, 바꾼 것을 설정 저장소에 쓴다 | [[ux-decisions\|UX W5]] |
@@ -1966,19 +1969,19 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [단위] `packages/editor/src/version.test.ts`
 
-앱의 버전 번호. Vitest · 테스트 3개.
+versions (ADR-0063). Vitest · 테스트 3개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-0331 | 유의적 버전이다 | - |
-| T-0332 | 모든 패키지의 버전과 같다 | - |
-| T-1161 | “이 버전에서 바뀐 것”이 모든 언어에서 지금 버전으로 시작한다 | - |
+| T-0331 | the core version is a semantic version | - |
+| T-0332 | the core version is the version of core, editor and fonts | - |
+| T-1161 | names the web version first in “What’s New in This Version”, in every language | - |
 
 ^t-packages-editor-src-version-test-ts
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 50개, 테스트 491개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 51개, 테스트 493개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2625,6 +2628,17 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 
 ^t-apps-web-src-storage-settings-store-test-ts
 
+### [단위] `apps/web/src/web-version.test.ts`
+
+the web’s version (ADR-0063). Vitest · 테스트 2개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2948 | is the version in apps/web/package.json | - |
+| T-2949 | the page and the perf page give it to the editor as the shell’s version | - |
+
+^t-apps-web-src-web-version-test-ts
+
 ### [단위] `packages/core/node/export-golden.test.ts`
 
 내보내기의 골든 파일. 골든 파일 · 테스트 2개.
@@ -2923,11 +2937,11 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 
 ## 6. Obsidian 플러그인
 
-`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 8개, 테스트 32개.
+`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 8개, 테스트 33개.
 
 ### [통합] `apps/obsidian/src/ns-view.test.ts`
 
-가짜 Obsidian(src/testing/fake-obsidian.ts)과 진짜 편집기 · 글꼴로 본 NS 다이어그램 탭. Vitest + happy-dom · 테스트 5개.
+가짜 Obsidian(src/testing/fake-obsidian.ts)과 진짜 편집기 · 글꼴로 본 NS 다이어그램 탭. Vitest + happy-dom · 테스트 6개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2936,6 +2950,7 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 | T-2583 | 자동 저장을 꺼도 탭을 닫으면 저장한다 | - |
 | T-2584 | 제가 쓴 것은 바깥 변경이 아니고, 다른 변경은 깨끗한 탭을 다시 읽는다 | - |
 | T-2585 | 저장하지 않은 편집이 있을 때의 바깥 변경은 읽지 않고 사용자에게 알린다 | - |
+| T-2950 | ADR-0063: the editor gets the plugin’s own version, the one in manifest.json, and Help has no What’s New | - |
 
 ^t-apps-obsidian-src-ns-view-test-ts
 
@@ -3031,7 +3046,7 @@ Obsidian에 넣는 편집기의 목록 (ADR-0033). Vitest · 테스트 4개.
 
 ## 7. Claude skill
 
-Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 파일과 공유 링크를 만들고 읽는지, 빌드한 스크립트가 지금의 소스와 같고 Node만으로 실행되는지, SKILL.md의 예제가 열리는지 → [[01-requirements#2.6 Claude skill]]. 파일 5개, 테스트 19개.
+Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 파일과 공유 링크를 만들고 읽는지, 빌드한 스크립트가 지금의 소스와 같고 Node만으로 실행되는지, SKILL.md의 예제가 열리는지 → [[01-requirements#2.6 Claude skill]]. 파일 5개, 테스트 20개.
 
 ### [단위] `skills/ariadne-nsd/src/bundle.test.ts`
 
@@ -3046,7 +3061,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ### [단위] `skills/ariadne-nsd/src/cli.test.ts`
 
-스크립트의 명령줄 (R-SKILL-01). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[01-requirements#^r-skill|R-SKILL-01]].
+스크립트의 명령줄 (R-SKILL-01). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[01-requirements#^r-skill|R-SKILL-01]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3054,6 +3069,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | T-1465 | save는 -o · --name · 첫 Method로 이름 지은 파일을 쓰고, link와 read가 그것을 다시 읽는다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
 | T-1466 | link --json은 주소와 그 길이를 준다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
 | T-1467 | 잘못된 모델은 종료 코드 1과 파서의 오류 내용, 다음에 할 일을 내며 실패한다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
+| T-2951 | ADR-0063: --version prints the skill’s version and core’s | - |
 | T-1468 | 잘못된 명령줄은 종료 코드 2와 사용법을 내며 실패하고, help는 사용법을 출력한다 | - |
 
 ^t-skills-ariadne-nsd-src-cli-test-ts

@@ -78,6 +78,7 @@ src/skills/ariadne-nsd/
 | `--name <name>` | 링크와 파일에 넣는 문서 이름. 없으면 봉투의 이름, 그것도 없으면 첫 헤더(Method · Event)의 이름 + `.ns.svg`, 헤더가 없으면 `diagram.ns.svg` |
 | `--base <url>` | 링크가 여는 페이지. 기본값 `https://ariadnensd.com/` |
 | `--json` | 결과를 JSON 객체 한 줄로(오류도: `{"ok": false, "reason", "detail", "hint"}`) |
+| `-v`, `--version` | 스킬의 버전과 core 버전 한 줄(`ariadne-nsd 0.9.0 · core 0.9.0`, [[0063-versions-per-shell-and-core\|ADR-0063]]). 스킬의 버전은 `package.json`에서 빌드 때 읽는다 |
 | `-h`, `--help` | 사용법 |
 
 | 종료 코드 | 뜻 |

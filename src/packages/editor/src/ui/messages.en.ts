@@ -52,7 +52,7 @@ export const en = {
   'preferences.note': 'Only for you, kept in this browser.',
   'about.title': 'About AriadneNSD',
   'about.body': 'A Nassi-Shneiderman diagram editor.',
-  'about.version': 'Version {version}',
+  'about.version': 'Version {version} · core {core}',
   'about.preview': 'Before version 1.0, files you save may not open in later versions.',
   'about.docs': 'Documentation',
   'about.docsUrl': 'https://ariadnensd.com/about',

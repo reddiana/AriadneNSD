@@ -21,6 +21,7 @@ describe('there is no For block (ADR-0057)', () => {
     document.body.append(host);
     const handle = createEditor({
       host,
+      shellVersion: '0.0.0',
       settings: memorySettings(),
       appearance: { scheme: 'light', uiFont: 'sans-serif' },
       doc: { store: memoryStore(), text: null },

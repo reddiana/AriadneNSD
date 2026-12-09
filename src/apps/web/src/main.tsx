@@ -20,6 +20,7 @@ import { createListeners } from './shell/listeners';
 import { watchFileDrops, watchPageExit } from './shell/page-events';
 import { browserClock } from './shell/timers';
 import { createWebShell } from './shell/web-shell';
+import { webVersion } from './web-version';
 import { openBrowserDb } from './storage/browser-db';
 import { browserLocalStorage, createSettingsStore } from './storage/settings-store';
 import './web.css';
@@ -132,6 +133,7 @@ const canvas = document.createElement('div');
 canvas.className = 'ans-web-canvas';
 const editor = createEditor({
   host: canvas,
+  shellVersion: webVersion,
   settings,
   appearance: appearance.current,
   doc: shell.initialDocument(),

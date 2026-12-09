@@ -1,7 +1,7 @@
 // The script's command line (R-SKILL-01): each command reads any input, prints what a model or a
 // person acts on, and fails with the parser's detail and a next step, exit code 1 for a bad
 // document and 2 for a bad command line.
-import { openSvgFile } from '@ariadne-nsd/core';
+import { coreVersion, openSvgFile } from '@ariadne-nsd/core';
 import { describe, expect, it } from 'vitest';
 
 import type { Io } from './cli';
@@ -25,6 +25,7 @@ async function runWith(
   let out = '';
   let err = '';
   const io: Io = {
+    version: '1.2.3',
     readFile: async (path) => {
       const text = written.get(path);
       if (text === undefined) {
@@ -104,6 +105,18 @@ describe('failures', () => {
       code: 1,
       err: expect.stringContaining('cannot read nothing.json') as unknown,
     });
+  });
+
+  it('T-2951 · ADR-0063: --version prints the skill’s version and core’s', async () => {
+    for (const flag of ['--version', '-v']) {
+      expect(await runWith([flag]), flag).toEqual(
+        expect.objectContaining({
+          code: 0,
+          out: `ariadne-nsd 1.2.3 · core ${coreVersion}
+`,
+        }),
+      );
+    }
   });
 
   it('T-1468: a bad command line fails with exit code 2 and the usage; help prints it', async () => {

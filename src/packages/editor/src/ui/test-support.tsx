@@ -113,6 +113,7 @@ export function fakeEngine(
   };
 
   const handle: EditorHandle = {
+    shellVersion: '2.5.1',
     commands,
     settingsSchema: { list: () => settingSpecs },
     status: () => status,
@@ -205,6 +206,7 @@ export function renderApp(
     readonly manualUrl?: string;
     readonly galleryUrl?: string;
     readonly privacyUrl?: string;
+    readonly hasWhatsNew?: boolean;
   } = {},
 ) {
   const canvas = document.createElement('div');
@@ -222,6 +224,7 @@ export function renderApp(
       {...(options.manualUrl === undefined ? {} : { manualUrl: options.manualUrl })}
       {...(options.galleryUrl === undefined ? {} : { galleryUrl: options.galleryUrl })}
       {...(options.privacyUrl === undefined ? {} : { privacyUrl: options.privacyUrl })}
+      {...(options.hasWhatsNew === undefined ? {} : { hasWhatsNew: options.hasWhatsNew })}
     />,
   );
 }

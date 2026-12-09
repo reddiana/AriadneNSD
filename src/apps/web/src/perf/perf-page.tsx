@@ -10,7 +10,7 @@
 import type { Locale } from '@ariadne-nsd/core';
 import { loadLocale, screenLocale } from '@ariadne-nsd/core';
 import type { Appearance, EditorHandle } from '@ariadne-nsd/editor';
-import { createEditor, EditorApp, editorVersion } from '@ariadne-nsd/editor';
+import { createEditor, EditorApp } from '@ariadne-nsd/editor';
 import type { ReactElement } from 'react';
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -18,6 +18,7 @@ import { createRoot } from 'react-dom/client';
 import { loadBlockFont } from '../fonts/screen-font';
 import { localeSettingKey, watchAppearance } from '../shell/appearance';
 import { browserLocalStorage, createSettingsStore } from '../storage/settings-store';
+import { webVersion } from '../web-version';
 import { perfMessage } from './perf-messages';
 import { memoryClipboard, noSaveFonts, perfDocumentStore, readOnlyStorage } from './perf-ports';
 import type { PerfReport } from './perf-report';
@@ -285,7 +286,7 @@ async function measureReport(
     const samples = await measureEdits({ handle, host, store, phases }, plan, onProgress);
     const places = perfPlaces(plan.blocks).length;
     return {
-      version: editorVersion,
+      version: webVersion,
       date: new Date(),
       device: deviceInfo(navigator, window.screen, window.devicePixelRatio),
       blocks: plan.blocks,
@@ -329,6 +330,7 @@ export async function startPerfMode(root: HTMLElement): Promise<void> {
   const phases = createPhaseRecorder(() => performance.now());
   const editor = createEditor({
     host: canvas,
+    shellVersion: webVersion,
     settings,
     appearance,
     doc: { store: perfDocumentStore('perf.ns.svg'), text: null },

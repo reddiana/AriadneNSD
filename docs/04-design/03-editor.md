@@ -402,6 +402,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 
 - 짝이 되는 항목은 이름의 방향대로 놓습니다: "위에 …"가 "아래에 …"의 위, "왼쪽에 …"가 "오른쪽에 …"의 위입니다(메뉴 바, 하위 메뉴, 컨텍스트 메뉴). 명령 id(`block.insert.*` · `block.insertBefore.*` · `edit.paste` · `edit.pasteBefore` · `branch.insert` · `branch.insertBefore`)는 그대로입니다 → [[ux-decisions#NM1. 위에 · 아래에, 왼쪽에 · 오른쪽에|NM1]], [[ux-decisions#MO1. 메뉴에서 짝의 차례|MO1]]
 - "알고리즘 갤러리"(`help.gallery`)는 사이트의 갤러리를 새 탭으로 엽니다. 화면 언어의 것(셸이 준 갤러리 주소, 웹은 `gallery/` · `gallery/ko/` · `gallery/de/`)입니다 → [[06-web#5.1 알고리즘 갤러리]], [[ux-decisions#GL2. 갤러리로 가는 링크|GL2]]
+- "이 버전에서 바뀐 것"(`help.whatsNew`)은 웹의 글입니다. 자기 Release 노트가 있는 셸(Obsidian)은 `EditorApp`의 `hasWhatsNew`를 꺼 이 명령을 등록하지 않습니다 → [[0063-versions-per-shell-and-core|ADR-0063]]
 - "개인정보 처리방침"(`help.privacy`)은 셸이 주소(`privacyUrl`)를 줄 때만 등록되어 웹에만 있습니다. 사이트의 처리방침을 화면 언어로(`privacy/` · `privacy/ko/` · `privacy/de/`) 새 탭으로 엽니다 → [[06-web#5.3 개인정보 처리방침]]
 - "AI에게 그려 달라고 하기"(`help.askAi`)는 사용법의 "AI에게 그려 달라고 하기" 꼭지(`#ai`)를 새 탭으로 엽니다. 사용법처럼 화면 언어의 것(셸이 준 사용법 주소 + `#ai`)입니다. AI가 화면을 조작하려 할 때 사용자가 할 일(AI에게 공유 링크를 청함)을 찾게 합니다 → [[ux-decisions#LG7. 화면을 조작하는 AI에게도 안내가 보이게|LG7]]
 - 분기 삽입 둘은 Try의 catch · finally를 선택했으면(그 안의 블록도) 이름이 "위에 catch 삽입" · "아래에 catch 삽입"입니다(`title`이 함수, 메시지 `command.branch.insert.catch` · `command.branch.insertBefore.catch`). catch는 위아래로 쌓이기 때문입니다 → [[03-block-rules#Try 블록|Try 블록]]
@@ -451,6 +452,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 // 시작: 셸이 editor를 만든다
 function createEditor(options: {
   host: HTMLElement;                             // editor가 그릴 자리
+  shellVersion: string;                          // 셸의 버전(웹은 apps/web/package.json, Obsidian은 manifest.json에서 빌드 때 읽음). 도움말 › 정보와 문제 알리기 보고서가 core 버전(`coreVersion`)과 함께 보인다 → ADR-0063
   settings: SettingsStore;
   appearance: Appearance;                        // 화면 밝기와 UI 글꼴 (호스트에서 받음)
   doc: OpenedDocument;                           // 처음 보일 문서
@@ -507,6 +509,7 @@ interface SettingsSchema {
   list(): SettingSpec[];                         // id · 표시 이름 · 흐린 한 줄 설명(있으면) · 허용 값(과 그 표시 이름) · 기본값 · 범위('user' | 'document')
 }
 interface EditorHandle {
+  readonly shellVersion: string;                 // createEditor에 준 셸의 버전
   readonly commands: CommandRegistry;
   readonly settingsSchema: SettingsSchema;
   open(doc: OpenedDocument): boolean;            // 문서를 바꾼다. undo · 선택은 비운다. 열 수 없으면 false (문서는 그대로)

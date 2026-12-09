@@ -14,6 +14,7 @@ import type { Autosave } from './autosave';
 import { createAutosave, windowClock } from './autosave';
 import { shellText } from './messages';
 import { withNsSuffix } from './paths';
+import { pluginVersion } from './plugin-version';
 import type { VaultDocumentStore } from './vault-document-store';
 import { createVaultDocumentStore } from './vault-document-store';
 import { ViewApp } from './view-app';
@@ -97,6 +98,7 @@ export class NsDiagramView extends FileView {
     canvas.className = 'ariadne-nsd-canvas';
     handle = createEditor({
       host: canvas,
+      shellVersion: pluginVersion,
       settings: services.settings,
       appearance: services.appearance(),
       // An empty file is a new diagram (R-OBS-01, R-OBS-08).
