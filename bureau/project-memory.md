@@ -67,8 +67,9 @@ updated: 2026-11-29
 | ADR-0061 첫 내려받기에는 첫 화면이 쓰는 코드만(갤러리 걷어 내기, 서브세터 · .nsd는 쓸 때 받기, 249.6 → 231.3 KB, 한도 250 그대로) | 메인테이너 (2026-12-06, 회의실 bundle-budget) | 사이트에 있음(0.9.0) → [[0061-first-download-only-what-first-screen-needs\|ADR-0061]] · [[2026-12-06-01-bundle-budget]] | `5448451` |
 | NB1 텍스트 없는 블록을 넣으면 본문의 빈 블록 선택, Try로 감싸면 새 Try만 선택, Try의 상자를 본문보다 먼저 칠함 | 메인테이너 (2026-12-06, 5174에서 써 봄) | 사이트에 있음(0.9.0) → [[ux-decisions#NB1. 텍스트가 없는 블록을 넣은 직후\|NB1]] | `5448451` |
 | 테스트 정리(A~D): 중복 · 항진 테스트 29개 지움, 거짓 통과 · 이름과 단언 불일치 · 흔들림을 고침, test-list가 `it.skipIf` 테스트(T-1126 · T-0487)를 놓치던 것 고침. E(`it.each` 합치기) · pngFileName 죽은 코드 · 퍼징의 try 누락은 하지 않음 | 메인테이너 (2026-12-06, 회의실 test-review) | push함(2026-12-06, 앱 동작은 그대로라 판은 내지 않음) → [[2026-12-06-03-test-review]] | `e74e790` |
-| Obsidian 플러그인 첫 판 0.1.0(`src/apps/obsidian`, ADR-0062, UX OB1 ~ OB5) | 메인테이너 (2026-12-09, 회의실 Obsidian 플러그인), 직접 써 보고 좋다고 함 | 브랜치 `claude/obsidian-plugin-9393f7`에 있음(draft PR #8, CI 통과), merge 뒤 0.1.0 Release("latest" 끔) → BRAT 판 고정으로 첫 베타. 커뮤니티 목록에 올릴 때 메인테이너께 상기(backlog) → [[2026-12-09-01-obsidian-plugin-first-version]] | `bd8561b` |
-| 키 힌트를 j/k · 화살표로 고르기, Case 글자 k→s, 모든 메뉴에 j k h l, 원칙 ④ "방향 키는 어디서나 같다" | 메인테이너 (2026-12-09, 회의실 키 힌트), UX K5 ~ K7, 써 보고 좋다고 함 | 브랜치 `claude/key-hint-arrows-e65c75`(draft PR #9, 전체 check 통과, CI 기다림), merge 대기 → [[2026-12-09-02-key-hint-arrows]] | `51554b3` |
+| Obsidian 플러그인 첫 판 0.1.0(`src/apps/obsidian`, ADR-0062, UX OB1 ~ OB5) | 메인테이너 (2026-12-09, 회의실 Obsidian 플러그인), 직접 써 보고 좋다고 함 | main에 있음(merge `ca16a95`, push 전), 0.1.0 Release("latest" 끔) → BRAT 판 고정으로 첫 베타. 커뮤니티 목록에 올릴 때 메인테이너께 상기(backlog) → [[2026-12-09-01-obsidian-plugin-first-version]] | `bd8561b` |
+| 키 힌트를 j/k · 화살표로 고르기, Case 글자 k→s, 모든 메뉴에 j k h l, 원칙 ④ "방향 키는 어디서나 같다" | 메인테이너 (2026-12-09, 회의실 키 힌트), UX K5 ~ K7, 써 보고 좋다고 함 | main에 있음(merge `74055b8`, push 전) → [[2026-12-09-02-key-hint-arrows]] | `51554b3` |
+| 셸마다 버전 · core 버전 하나(ADR-0063, `pnpm versions`), About에 셸 · core 버전, core · 웹 0.10.0 · skill 0.9.1 · Obsidian 첫 베타 0.1.0 | 메인테이너 (2026-12-09, 회의실 versioning), 로컬 앱에서 써 보고 좋다고 함 | main에 있음(merge `e5f0d1d`, PR #10 CI 통과, push 전). 남은 것: push, 판 내기 v0.10.0 → skill-v0.9.1 → 0.1.0(Release 워크플로의 새 태그 조건은 그때 처음 돎), 마무리 검사의 `test-list:strict`로 T-2920~2951 한국어 이름 → [[2026-12-09-04-versions-per-shell]] | `2a92f58` |
 | `CLAUDE.md` 줄이기(35.9KB → 8.3KB): 규칙은 `.claude/rules` · `.claude/skills`(session-start · wrap-up · open-room) · how-we-work로, 시작 절차는 상황실만, 회의실 보고는 첫 세 줄 | 메인테이너 (2026-12-05), [[2026-12-05-08-claude-md-diet]] | push함(2026-12-05) | `ec9b060` `484665b` |
 
 ## 긴 작업 대기열
@@ -80,7 +81,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 ## 이번과 다음 세션에 할 것
 
-- [ ] 상황실: 브랜치 `claude/directory-case-8d362a`(`058ed8e`, 세션 기록 한 개)를 `main`에 merge하고 `chronicles/sessions/README.md`에 `2026-12-09-03-directory-verified-case` 줄을 더함(메인테이너의 허락을 받은 뒤). `main` push와 Obsidian 0.1.0 · 웹 v0.10.0 · skill-v0.9.1 Release는 버전 체계 브랜치(`claude/versioning-00b016`)의 CI 뒤에 메인테이너께 여쭘
+- [ ] 상황실: 메인테이너께 `main` push와 Release(웹 v0.10.0 → skill-v0.9.1 → Obsidian 0.1.0, "latest" 끔)의 때를 여쭘. 위 versioning 줄의 남은 것 참고
 - [ ] UX 문서 반영(PR #2)의 뒤: 촬영 스크립트의 선택 테두리를 고친 브랜치 `claude/wizardly-newton-3ikl2s`(PR 아직 없음, 그림 `interaction-drag-call-icon.png` 다시 찍음)를 지켜보고 merge. 메인테이너: PC에서 `pnpm --filter @ariadne-nsd/web doc-shots`를 돌려 클라우드에서 찍은 두 그림의 글꼴을 맞출지 → [[2026-12-05-10-docs-sync-ux]]
 - [ ] 새 `CLAUDE.md` · skill로 여는 첫 상황실: `session-start` skill이 불리는지, 시작 때 실리는 양을 `/context`로 확인 → [[2026-12-05-09-control-room-bureau-trim]]
 
