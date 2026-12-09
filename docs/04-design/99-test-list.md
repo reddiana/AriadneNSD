@@ -2900,105 +2900,105 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 
 ### [통합] `apps/obsidian/src/ns-view.test.ts`
 
-The NS diagram tab with a fake Obsidian (src/testing/fake-obsidian.ts) and the real editor and fonts. Vitest + happy-dom · 테스트 5개.
+가짜 Obsidian(src/testing/fake-obsidian.ts)과 진짜 편집기 · 글꼴로 본 NS 다이어그램 탭. Vitest + happy-dom · 테스트 5개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2581 | an empty file opens as a new diagram with the editor UI, nothing written | - |
-| T-2582 | an edit is saved 2 s later as an .ns.svg, and closing reports the file | - |
-| T-2583 | with auto save off, closing the tab still saves | - |
-| T-2584 | its own write is not a change from outside; another one reloads a clean tab | - |
-| T-2585 | a change from outside while edits are unsaved is not loaded; the user is told | - |
+| T-2581 | 빈 파일은 편집기 화면의 새 다이어그램으로 열리고 아무것도 쓰지 않는다 | - |
+| T-2582 | 편집은 2초 뒤 .ns.svg로 저장되고, 닫으면 그 파일을 알린다 | - |
+| T-2583 | 자동 저장을 꺼도 탭을 닫으면 저장한다 | - |
+| T-2584 | 제가 쓴 것은 바깥 변경이 아니고, 다른 변경은 깨끗한 탭을 다시 읽는다 | - |
+| T-2585 | 저장하지 않은 편집이 있을 때의 바깥 변경은 읽지 않고 사용자에게 알린다 | - |
 
 ^t-apps-obsidian-src-ns-view-test-ts
 
 ### [단위] `apps/obsidian/scripts/release-files.test.ts`
 
-the release files of the plugin (04-obsidian-plugin 6). Vitest · 테스트 2개.
+플러그인의 릴리스 파일 (04-obsidian-plugin 6). Vitest · 테스트 2개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2579 | the manifest at the top is a copy of the original, and versions.json has its version | - |
-| T-2580 | versions are x.y.z only (the release tag, no "v"), each mapped to an Obsidian version | - |
+| T-2579 | 맨 위의 manifest는 원본의 사본이고, versions.json에 그 버전이 있다 | - |
+| T-2580 | 버전은 x.y.z만(릴리스 태그, "v" 없음), 저마다 Obsidian 버전에 대응한다 | - |
 
 ^t-apps-obsidian-scripts-release-files-test-ts
 
 ### [단위] `apps/obsidian/src/autosave.test.ts`
 
-auto save of a diagram tab (04-obsidian-plugin 4). Vitest · 테스트 3개.
+다이어그램 탭의 자동 저장 (04-obsidian-plugin 4). Vitest · 테스트 3개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2561 | saves once, 2 s after the last edit | - |
-| T-2562 | closing the tab saves a waiting edit at once and waits for it | - |
-| T-2563 | saves never overlap: an edit during a save saves after it | - |
+| T-2561 | 마지막 편집 2초 뒤에 한 번 저장한다 | - |
+| T-2562 | 탭을 닫으면 기다리던 편집을 바로 저장하고 끝나길 기다린다 | - |
+| T-2563 | 저장은 겹치지 않는다: 저장 중의 편집은 그 뒤에 저장한다 | - |
 
 ^t-apps-obsidian-src-autosave-test-ts
 
 ### [단위] `apps/obsidian/src/fonts.test.ts`
 
-the fonts inside main.js (ADR-0062). Vitest · 테스트 2개.
+main.js에 실은 글꼴 (ADR-0062). Vitest · 테스트 2개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2577 | the packed TTF, wasm and WOFF2 unpack to the very files of the fonts package | - |
-| T-2578 | saving gets a working subsetter, made once | - |
+| T-2577 | 실은 TTF · wasm · WOFF2를 풀면 fonts 패키지의 파일과 똑같다 | - |
+| T-2578 | 저장은 동작하는 서브세터를 받고, 서브세터는 한 번만 만든다 | - |
 
 ^t-apps-obsidian-src-fonts-test-ts
 
 ### [단위] `apps/obsidian/src/host-lists.test.ts`
 
-the editor's lists in Obsidian (ADR-0033). Vitest · 테스트 4개.
+Obsidian에 넣는 편집기의 목록 (ADR-0033). Vitest · 테스트 4개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2573 | commands go to the palette named in the screen language | - |
-| T-2574 | the settings tab has the user settings only, a toggle for yes/no | - |
-| T-2575 | a dropdown stores the value with its own type | - |
-| T-2576 | the plugin's own words fill their names in every language | - |
+| T-2573 | 명령은 화면 언어의 이름으로 명령 팔레트에 들어간다 | - |
+| T-2574 | 설정 탭에는 사용자 설정만 있고, 예/아니요는 토글이다 | - |
+| T-2575 | 드롭다운은 값을 제 타입으로 저장한다 | - |
+| T-2576 | 플러그인의 문구는 모든 언어에서 자리표시를 채운다 | - |
 
 ^t-apps-obsidian-src-host-lists-test-ts
 
 ### [단위] `apps/obsidian/src/internals.test.ts`
 
-opening .ns.svg in the NS diagram tab (R-OBS-05, R-OBS-06) · pictures in notes follow the file (R-OBS-04). Vitest + happy-dom · 테스트 4개. 파일 전체가 확인하는 것: [[01-requirements#^r-obs|R-OBS-05]], [[01-requirements#^r-obs|R-OBS-06]], [[01-requirements#^r-obs|R-OBS-04]].
+.ns.svg를 NS 다이어그램 탭으로 열기 (R-OBS-05, R-OBS-06) · 노트의 그림이 파일을 따름 (R-OBS-04). Vitest + happy-dom · 테스트 4개. 파일 전체가 확인하는 것: [[01-requirements#^r-obs|R-OBS-05]], [[01-requirements#^r-obs|R-OBS-06]], [[01-requirements#^r-obs|R-OBS-04]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2570 | an .ns.svg opening in a view .svg opens with becomes our view; other states stay | - |
-| T-2571 | the wrapper passes the changed state on, and unloading puts the original back | - |
-| T-2586 | the views .svg opens with are the picture view and the one registered for svg | - |
-| T-2572 | every picture of the changed file in every tab gets the new URL, others stay | - |
+| T-2570 | .svg를 여는 뷰로 열리는 .ns.svg는 우리 뷰가 되고, 다른 상태는 그대로다 | - |
+| T-2571 | 래퍼는 바꾼 상태를 넘기고, 언로드하면 원래 것을 되돌린다 | - |
+| T-2586 | .svg를 여는 뷰는 그림 뷰와 svg에 등록된 뷰다 | - |
+| T-2572 | 모든 탭에서 바뀐 파일의 그림은 새 URL을 받고, 다른 그림은 그대로다 | - |
 
 ^t-apps-obsidian-src-internals-test-ts
 
 ### [단위] `apps/obsidian/src/paths.test.ts`
 
-NS diagram file names in a vault · the embed put into a note (R-OBS-01). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[01-requirements#^r-obs|R-OBS-01]].
+볼트의 NS 다이어그램 파일 이름 · 노트에 넣는 임베드 (R-OBS-01). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[01-requirements#^r-obs|R-OBS-01]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2555 | only names that end in .ns.svg are NS diagrams, in any case (R-OBS-05, R-OBS-06) | - |
-| T-2556 | a new diagram is named after its note and numbered from 1 (04-obsidian-plugin 2) | - |
-| T-2557 | the first number whose name is free is taken | - |
-| T-2558 | Save As keeps or adds the .ns.svg ending | - |
-| T-2559 | a link becomes an embed once | - |
-| T-2560 | the embed goes at the line and column, clamped to the text | - |
+| T-2555 | 대소문자와 상관없이 .ns.svg로 끝나는 이름만 NS 다이어그램이다 (R-OBS-05, R-OBS-06) | - |
+| T-2556 | 새 다이어그램은 노트 이름을 따르고 1부터 번호를 붙인다 (04-obsidian-plugin 2) | - |
+| T-2557 | 이름이 비어 있는 첫 번호를 쓴다 | - |
+| T-2558 | 다른 이름으로 저장은 .ns.svg 끝을 두거나 붙인다 | - |
+| T-2559 | 링크는 한 번만 임베드가 된다 | - |
+| T-2560 | 임베드는 그 줄 · 칸에, 텍스트 안으로 줄여 들어간다 | - |
 
 ^t-apps-obsidian-src-paths-test-ts
 
 ### [단위] `apps/obsidian/src/stores.test.ts`
 
-settings on the plugin data (ADR-0031) · the document store on a vault file (04-obsidian-plugin 4) · new diagrams waiting to be inserted (R-OBS-01, 04-obsidian-plugin 2). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[01-requirements#^r-obs|R-OBS-01]].
+플러그인 데이터의 설정 (ADR-0031) · 볼트 파일의 문서 저장소 (04-obsidian-plugin 4) · 넣기를 기다리는 새 다이어그램 (R-OBS-01, 04-obsidian-plugin 2). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[01-requirements#^r-obs|R-OBS-01]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2564 | reads only an object of settings from the data file | - |
-| T-2565 | a change is written and heard; the same value is not | - |
-| T-2566 | writes in place and remembers its own text | - |
-| T-2567 | a failed write is a value, a cancelled Save As is not an error | - |
-| T-2568 | a drawn diagram is inserted once; an empty one is deleted | - |
-| T-2569 | a new diagram from the file explorer is inserted nowhere (R-OBS-08) | - |
+| T-2564 | 데이터 파일에서 설정 객체만 읽는다 | - |
+| T-2565 | 바뀐 값은 저장되고 알려진다. 같은 값은 아니다 | - |
+| T-2566 | 제자리에 쓰고 제가 쓴 텍스트를 기억한다 | - |
+| T-2567 | 쓰기 실패는 값으로 돌려주고, 취소한 다른 이름으로 저장은 오류가 아니다 | - |
+| T-2568 | 그린 다이어그램은 한 번 넣고, 빈 것은 지운다 | - |
+| T-2569 | 파일 탐색기에서 만든 새 다이어그램은 어디에도 넣지 않는다 (R-OBS-08) | - |
 
 ^t-apps-obsidian-src-stores-test-ts
 
