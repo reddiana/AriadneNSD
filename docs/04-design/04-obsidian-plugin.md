@@ -2,8 +2,8 @@
 title: Obsidian 플러그인
 tags:
   - design
-status: 작성 전
-updated: 2026-11-01
+status: 초안
+updated: 2026-12-09
 ---
 
 # Obsidian 플러그인
@@ -85,7 +85,7 @@ sequenceDiagram
 - 이 요구사항이 나온 이유:
 	- drawio-obsidian은 편집을 마쳐도 노트를 다시 열어야 바뀐 그림이 보인다. 사용자는 이 때문에 [obsidian-refresh-any-view](https://github.com/mnaoumov/obsidian-refresh-any-view) 플러그인을 따로 쓰고 있다. AriadneNSD는 별도 플러그인 없이 갱신되어야 한다.
 
-**그림 컨텍스트 메뉴 ([[01-requirements#^r-obs|R-OBS-02]]):** Obsidian의 공개 API인 `file-menu` 이벤트를 구독해 기존 컨텍스트 메뉴에 항목을 더합니다. 노트의 그림 우클릭은 `source`가 `link-context-menu`, 파일 목록 우클릭은 `file-explorer-context-menu`로 옵니다. 항목은 `setSection('system')`으로 system 구역(기본 앱에서 열기, 폴더에서 보기 …)의 맨 아래에 둡니다. 그 바로 아래가 삭제 항목이 있는 danger 구역입니다.
+**그림 컨텍스트 메뉴 ([[01-requirements#^r-obs|R-OBS-02]]):** Obsidian의 공개 API인 `file-menu` 이벤트를 구독해 기존 컨텍스트 메뉴에 항목을 더합니다. 노트의 그림 우클릭은 `source`가 `link-context-menu`, 파일 목록 우클릭은 `file-explorer-context-menu`로 옵니다. 항목은 구역을 정하지 않고 둡니다. 그러면 Obsidian이 다른 플러그인의 항목과 함께 메뉴의 아래, 삭제 항목이 있는 danger 구역 바로 위에 놓습니다. 노트 편집 화면의 "Insert new NS diagram"(`editor-menu`)도 같은 자리라, 두 메뉴에서 이 플러그인의 항목이 같은 곳에 보입니다 → [[ux-decisions#OB5. 우클릭 메뉴 항목의 자리|OB5]]
 - DOM의 `contextmenu` 이벤트를 가로채면 Obsidian의 기존 메뉴가 모두 사라집니다. 그래서 `file-menu` 이벤트를 씁니다. 이 부분은 비공개 내부 API에 기대지 않습니다.
 - 같은 구역에 항목을 넣는 다른 플러그인이 있으면 우리 항목이 그 뒤로 밀릴 수 있습니다.
 - 메뉴 항목의 위치:
@@ -97,51 +97,83 @@ sequenceDiagram
 
 ## 2. 노트에 새 다이어그램 삽입 ("Insert new NS diagram")
 
-요구사항: [[01-requirements#^r-obs|R-OBS-01]], [[01-requirements#^r-obs|R-OBS-03]]. drawio-obsidian의 흐름을 따른다.
+요구사항: [[01-requirements#^r-obs|R-OBS-01]], [[01-requirements#^r-obs|R-OBS-03]], [[01-requirements#^r-obs-2|R-OBS-08]]. drawio-obsidian의 흐름을 따른다.
 
-> [!info] 미완성
-> - 노트 편집 화면의 컨텍스트 메뉴에 항목을 추가하는 방법
-> - 탭을 닫을 때까지 삽입 대상(어느 노트의 어느 커서 위치)을 유지하는 방법 (그사이 노트가 수정되거나 닫힌 경우 포함)
-> - 새 파일의 이름 규칙과 저장 위치 (제안: 첨부 파일 폴더 설정 따름)
-> - 빈 채로 닫았을 때 처리 (제안: 파일 삭제, 삽입 안 함)
+- **들어가는 곳:** 노트 편집 화면의 컨텍스트 메뉴(공개 API `editor-menu` 이벤트)와 명령 팔레트의 "Insert new NS diagram"(`editorCallback`이라 노트를 편집할 때만 보임). 파일 탐색기에서 폴더를 우클릭하면 "New NS diagram"(R-OBS-08), 명령 팔레트의 "New NS diagram"은 Obsidian의 "새 노트의 위치"에 만든다. 둘 다 노트에 넣지 않는다.
+- **새 파일의 이름과 자리:** Obsidian의 "새 첨부 파일의 위치" 설정을 따르고(`fileManager.getAvailablePathForAttachment`), 이름은 `노트이름-diagram-1.ns.svg`처럼 번호를 올린다. Obsidian은 이름이 겹치면 마지막 점 앞에 번호를 붙이므로(`x.ns 1.svg`), 돌려받은 이름이 요청한 이름과 다르면 다음 번호를 쓴다. 첨부 폴더가 없으면 만든다. 폴더에서 만든 것은 그 폴더에 `diagram-1.ns.svg` → [[ux-decisions#OB1. 새 다이어그램 파일의 이름과 자리|OB1]]
+- **흐름:** 빈 파일(0바이트)을 만들고 새 탭으로 연다. 빈 파일은 새 문서로 열린다. 삽입할 곳(노트의 경로와 우클릭했을 때의 커서 줄 · 칸)은 플러그인이 파일(`TFile`, 이름이 바뀌어도 같은 객체)마다 기억한다(`src/pending-inserts.ts`).
+- **탭을 닫을 때:** 마지막 저장을 마친 뒤 파일이 아직 비어 있으면 휴지통으로 보내고(`fileManager.trashFile`, Obsidian의 휴지통 설정대로) 노트에 넣지 않는다 → [[ux-decisions#OB2. 빈 채로 닫은 새 다이어그램|OB2]]. 그려 저장했으면 기억한 자리에 `![[이름.ns.svg]]`를 넣는다. 링크는 `fileManager.generateMarkdownLink`가 만들어 사용자의 링크 설정(위키링크 · 마크다운 링크, 경로 모양)을 따른다.
+	- 노트가 열려 있으면 그 노트의 에디터로 넣는다(`editor.replaceRange`, 노트의 실행 취소와 저장하지 않은 입력이 그대로). 닫혀 있으면 파일에 넣는다(`vault.process`).
+	- 기억한 줄 · 칸이 노트보다 길면 그 줄의 끝, 노트의 끝으로 줄인다.
+	- 그사이 노트를 고쳐 줄이 밀렸으면 처음 기억한 줄 · 칸에 들어간다(자리를 따라가지 않음). 그사이 노트를 지웠거나 옮겼으면 넣지 못했다고 알린다(Notice).
+	- 기억은 메모리에만 있다. 탭을 닫기 전에 Obsidian을 끄면 파일은 남고 노트에 넣지 않는다.
 
 ## 3. 삽입된 다이어그램 편집 ("Edit NS diagram")
 
 요구사항: [[01-requirements#^r-obs|R-OBS-02]], [[01-requirements#^r-obs-2|R-OBS-09]]
 
-컨텍스트 메뉴와 그림 갱신은 스파이크로 방법을 확인했다. → [[#1. `.ns.svg` 파일 열기]]
+컨텍스트 메뉴와 그림 갱신은 1장의 방법 그대로 구현했다. 그 파일이 이미 탭으로 열려 있으면 새 탭을 열지 않고 그 탭을 보인다.
 
 > [!info] 미완성
-> - `.ns`가 빠진 `.svg`를 내용(모델 요소의 유무)으로 판별해 메뉴를 띄우는 방법 ([[01-requirements#^r-obs-2|R-OBS-09]])
+> - `.ns`가 빠진 `.svg`를 내용(모델 요소의 유무)으로 판별해 메뉴를 띄우는 방법 ([[01-requirements#^r-obs-2|R-OBS-09]]). 첫 판에는 없다.
 
 ## 4. 볼트 입출력
 
-`DocumentStore`의 Obsidian 구현체입니다. 이 문서를 볼트에서 경로로 읽고 씁니다 → [[0031-shell-interfaces|ADR-0031]]
+`DocumentStore`의 Obsidian 구현체(`src/vault-document-store.ts`)입니다. 이 문서를 볼트에서 읽고 씁니다 → [[0031-shell-interfaces|ADR-0031]]
 
-> [!info] 미완성: 읽기/쓰기 구현, 저장 시점(탭 닫을 때 / 자동 저장), 외부 변경(다른 곳에서 파일이 바뀌었을 때)의 충돌 처리
+- **탭:** NS 다이어그램 탭은 Obsidian의 `FileView`(`src/ns-view.ts`)이고 파일 하나에 `editor` 하나다. 다른 파일을 보이면 앞 파일을 저장하고 `editor`를 버린 뒤 새로 만든다.
+- **읽기 · 쓰기:** `vault.read` · `vault.modify`. 볼트에는 늘 쓸 수 있다(`canWriteInPlace: true`). 실패는 값(`WriteResult`)으로 돌려주고 Notice로 알린다.
+- **저장 시점:** 편집이 멈추고 2초 뒤(웹의 자동 저장과 같은 값), 그리고 탭을 닫을 때 바로 저장한다. 저장은 겹치지 않는다(저장하는 동안의 편집은 그 저장이 끝난 뒤 다시). 환경 설정의 "자동 저장"을 끄면 탭을 닫을 때와 `Ctrl`+`S`로만 저장한다 → [[ux-decisions#OB3. 저장 시점|OB3]]
+- **다른 이름으로 저장:** 편집기의 입력 창으로 이름을 묻고 같은 폴더에 새 파일을 만든 뒤 탭이 그 파일로 옮겨 간다(옮길 때 다시 읽으므로 실행 취소 기록은 비워진다). 이름이 `.ns.svg`로 끝나지 않으면 붙인다. 같은 이름이 있으면 쓰지 않고 실패로 알린다.
+- **외부 변경:** 볼트의 `modify` 이벤트에서 탭이 마지막으로 쓰거나 읽은 내용과 다르면 바깥(git pull, 다른 도구, 동기화)의 변경이다. 저장하지 않은 편집이 없으면 새 내용으로 다시 연다. 있으면 다시 열지 않고 "여기서 저장하면 그 변경을 덮어쓴다"고 알린다.
+- 웹의 로컬 백업 · 최근 파일 · 탭 잠금은 없다. 같은 파일을 두 탭에서 열면 각 탭이 따로 저장한다(나중에 쓴 쪽이 남는다). → [[02-use-cases#6. 미결정 사항]]의 1d
 
 ## 5. 테마 연동
 
 정한 것: 편집 화면(화면 색, 오버레이 레이어 포함)은 Obsidian의 밝기를 따르고, 그림(문서의 테마)은 따르지 않는다 → [[09-visual-design#8. 테마]], [[01-requirements#^r-fmt|R-FMT-08]]
 
-> [!info] 미완성: Obsidian의 밝기 변경 이벤트를 받아 화면 색을 바꾸는 방법 ([[01-requirements#^r-obs-3|R-OBS-10]])
+- 밝기는 `<body>`의 `theme-dark` 클래스, UI 글꼴은 CSS 변수 `--font-interface`에서 읽는다(`src/appearance.ts`). Obsidian이 테마나 글꼴을 바꾸면 보내는 `css-change` 이벤트에서 열린 모든 탭에 `setAppearance`로 알린다([[01-requirements#^r-obs-3|R-OBS-10]]).
+- 화면 언어는 환경 설정의 "화면 언어", 정하지 않았으면 Obsidian의 언어(`getLanguage()`)다.
 
-> [!warning] 위험: 번들 글꼴과 서브세팅 wasm을 `main.js`에 인라인하면 플러그인 번들이 커진다 → [[01-architecture#8. 위험과 검증이 필요한 사항]]
+**글꼴과 wasm:** Obsidian은 Release에서 `main.js` · `manifest.json` · `styles.css`만 설치하므로, 블록 글꼴의 WOFF2(화면), 저장 파일의 서브셋 글꼴을 자를 TTF, hb-subset wasm을 `main.js`에 싣는다. TTF와 wasm은 빌드 때 raw deflate해 base64로 싣고 첫 저장 때 `DecompressionStream`으로 푼다. WOFF2는 이미 압축되어 있어 base64 그대로 싣고, 플러그인이 켜질 때 `FontFace`로 등록한다 → [[0062-obsidian-plugin-build-and-release|ADR-0062]]. 그래서 `main.js`는 몇 MB이고, 설치한 뒤에는 네트워크 없이 저장된다.
 
 ## 6. 배포
 
-정한 것 → [[0036-code-layout|ADR-0036]]
+정한 것 → [[0036-code-layout|ADR-0036]], [[0062-obsidian-plugin-build-and-release|ADR-0062]]
 
 - 플러그인 id는 `ariadne-nsd`, 이름은 `AriadneNSD`다. 이름에 설명을 붙여 보여야 하는 곳에서는 `AriadneNSD: NS Diagram Editor`로 표기한다 → [[dr-0005-product-name|DR-0005]]
-- `manifest.json`의 원본은 `src/apps/obsidian/`에 둔다. 저장소 맨 위에 그 사본과 `versions.json`(플러그인 버전 → 최소 Obsidian 버전)을 둔다. Obsidian 커뮤니티 플러그인 목록이 저장소 맨 위의 `manifest.json`을 읽기 때문이다.
-- 버전을 올리는 스크립트가 원본을 맨 위로 복사하고 `versions.json`을 갱신한다. 둘이 다르면 CI가 실패한다.
-- GitHub Actions가 빌드해 GitHub Release에 `main.js` · `manifest.json` · `styles.css`를 올린다. 커뮤니티 플러그인 목록은 Release에서 이 파일을 받아 간다.
+- `manifest.json`의 원본은 `src/apps/obsidian/`에 둔다. 저장소 맨 위에 그 사본과 `versions.json`(플러그인 버전 → 최소 Obsidian 버전)을 둔다. Obsidian 커뮤니티 플러그인 목록이 저장소 맨 위의 `manifest.json`을 읽기 때문이다. 원본 · 사본 · `versions.json` · `package.json`의 버전이 어긋나면 단위 테스트가 실패한다(CI의 `pnpm check`).
+- **빌드:** Vite의 라이브러리 모드로 CommonJS 한 파일 `main.js`를 만든다. `obsidian` · `electron` · `@codemirror/*` · `@lezer/*`는 Obsidian이 주므로 싣지 않는다. `pnpm --filter @ariadne-nsd/obsidian build`가 `src/apps/obsidian/dist/`에 세 파일을 만든다. 써 보려면 `pnpm --filter @ariadne-nsd/obsidian dev "<볼트 폴더>"`가 빌드해 그 볼트의 `.obsidian/plugins/ariadne-nsd/`에 넣는다.
+- **버전:** 플러그인만의 번호(0.1.0부터, SemVer). 제품(웹 · 패키지 · skill)의 번호와 따로 간다. `pnpm --filter @ariadne-nsd/obsidian version-plugin 0.2.0`이 원본 · `package.json` · 맨 위 사본 · `versions.json`을 함께 고친다. 최소 Obsidian 버전은 1.8.7(`getLanguage()`가 이 판부터)이고, 첫 판은 데스크톱 전용(`isDesktopOnly`)이다.
+- **Release:** 태그는 버전 그대로(`0.1.0`, `v` 없음. Obsidian과 BRAT는 태그가 `manifest.json`의 버전과 같은 Release에서 파일을 받는다). Release를 펴내면 워크플로(`.github/workflows/release.yml`)가 `v`로 시작하지 않는 태그에 `main.js` · `manifest.json` · `styles.css`를 올린다. 플러그인의 Release는 "Set as the latest release"를 끄고 낸다.
+- **BRAT 베타:** BRAT는 저장소의 Release 가운데 semver가 가장 높은 것(웹의 `v0.9.x`)을 고르므로, BRAT에 추가할 때 버전 칸에 플러그인의 태그(`0.1.0`)를 적어 판을 고정한다. 새 판은 자동으로 받지 않는다.
 
-> [!info] 미완성: 빌드 도구(esbuild를 후보로), 버전 번호 규칙, 커뮤니티 플러그인 목록에 등록하는 절차
+> [!info] 미완성: 커뮤니티 플러그인 목록에 등록하는 절차. 등록하기로 할 때 플러그인 전용 저장소에 Release를 내는 안을 다시 본다 → [[0062-obsidian-plugin-build-and-release|ADR-0062]]
+
+## 7. Obsidian 새 버전에서 확인할 것
+
+1장의 비공개 내부 API에 기대는 것들입니다. Obsidian을 새 버전으로 올린 뒤 직접 확인합니다.
+
+- 파일 목록에서 `.ns.svg`를 열면 NS 다이어그램 탭으로, 일반 `.svg`는 그림으로 열린다(`setViewState` 래퍼). 다른 플러그인이 `svg` 확장자를 가져간 볼트(drawio-obsidian)에서도 `.ns.svg`는 NS 다이어그램 탭으로, 일반 `.svg`는 그 플러그인으로 열린다(`app.viewRegistry.typeByExtension`).
+- 노트에 넣은 `.ns.svg`를 탭에서 고쳐 저장하면, 그 노트를 다시 열지 않아도 그림이 바뀐다(`.internal-embed`의 `src`와 그 안의 `<img>`).
+- NS 다이어그램 탭에서 우클릭한 메뉴와 대화 상자가 마우스 자리 · 창 가운데에 뜬다. Obsidian은 탭(`.workspace-leaf`)에 `contain: strict`를 주어 `position: fixed`의 기준을 탭으로 바꾸므로, `styles.css`가 우리 탭에서만 그것을 푼다.
+- 노트의 그림과 파일 목록의 `.ns.svg`를 우클릭하면 "Edit NS diagram"이, 노트의 빈 자리를 우클릭하면 "Insert new NS diagram"이 메뉴 아래쪽 삭제 항목 위(플러그인 항목의 자리)에 있다.
+
+## 8. 모듈
+
+`src/apps/obsidian`의 구성입니다. Obsidian의 런타임(`obsidian` 모듈)을 가져오는 것은 `main.ts` · `ns-view.ts` · `settings-tab.ts`뿐이고, 나머지는 순수 함수라 Node에서 테스트한다. `ns-view.ts`는 가짜 `obsidian`(`src/testing/fake-obsidian.ts`)과 진짜 `editor` · 글꼴로 통합 테스트한다.
+
+| 모듈 | 담당 |
+| --- | --- |
+| `main.ts` | 플러그인(`Plugin`): 뷰 · 이벤트 · 메뉴 · 명령 · 설정 탭을 등록하고, 새 다이어그램을 만들고 넣는다(2장) |
+| `ns-view.ts` · `view-app.tsx` | NS 다이어그램 탭(`FileView`)과 그 안의 `EditorApp`: 열기, 자동 저장, 외부 변경(4장) |
+| `internals.ts` | 비공개 내부 API: `setViewState` 래퍼, 노트의 그림 갱신(1장) |
+| `vault-document-store.ts` · `autosave.ts` | `DocumentStore`와 자동 저장 타이머(4장) |
+| `plugin-settings.ts` · `settings-tab.ts` · `host-lists.ts` | `SettingsStore`(플러그인 데이터), 설정 탭, 명령 팔레트와 설정 탭에 넣을 목록(ADR-0033) |
+| `pending-inserts.ts` · `paths.ts` | 넣을 자리의 기억, 파일 이름 · 삽입 텍스트(2장) |
+| `appearance.ts` · `fonts.ts` · `messages.ts` | 밝기와 UI 글꼴(5장), `main.js`에 실은 글꼴과 wasm, 플러그인의 문구(영어 · 한국어 · 독일어) |
+| `scripts/` | 실을 글꼴 · wasm의 가상 모듈(`assets.mjs`), 버전 올리기와 맨 위 사본(`version.mjs` · `release-files.mjs`), 볼트에 넣어 써 보기(`install-to-vault.mjs`) |
 
 ## 미결정 사항
 
-- [ ] 새 파일의 이름과 저장 위치 (제안: Obsidian의 "첨부 파일 폴더" 설정을 따르고, 이름은 `노트이름-diagram-1.ns.svg`처럼 자동 생성)
-- [ ] 아무것도 작성하지 않고 탭을 닫았을 때 (제안: 파일을 삭제하고 노트에 삽입하지 않음)
-- [ ] 편집 중 저장 시점 (탭을 닫을 때만 / 편집할 때마다 자동 저장)
-
+- [ ] 같은 파일을 두 탭(또는 다른 창)에서 열었을 때: 지금은 각 탭이 따로 저장한다. 웹처럼 나중에 연 탭을 보기만 하게 할지 → [[02-use-cases#6. 미결정 사항]]

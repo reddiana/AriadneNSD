@@ -222,7 +222,7 @@ flowchart LR
     web["web/<br/>웹 셸 (Google Drive 연동도 여기)"]
     manual["manual/<br/>사용법 페이지"]
     gallery["gallery/<br/>알고리즘 갤러리 페이지"]
-    obsidian["obsidian/<br/>Obsidian 플러그인 (계획)"]
+    obsidian["obsidian/<br/>Obsidian 플러그인"]
     desktop["desktop/<br/>데스크톱 (계획)"]
     docs["docs/ · atelier/ · diary/ · til/<br/>글"]
     site["site/<br/>문서 사이트 빌드"]
@@ -233,7 +233,7 @@ flowchart LR
     pkgs --> fonts & core & editor
     apps --> web & manual & gallery & obsidian & desktop
     classDef plan stroke-dasharray: 5 4,color:#6b7280
-    class obsidian,desktop plan
+    class desktop plan
 ```
 
 범례: 화살표는 "폴더 안에 있다"(부모 → 자식)입니다. 점선 상자는 아직 없는 폴더(계획)입니다. Obsidian 플러그인의 `manifest.json` · `versions.json`은 Obsidian이 저장소 맨 위에서 읽으므로 그 사본을 저장소 맨 위에 둡니다.

@@ -1,0 +1,86 @@
+// A small stand-in for the `obsidian` module in tests (vitest.config.ts): Obsidian gives the real
+// one to the plugin at run time and the npm package has only types. It has what the NS diagram tab
+// (`ns-view.ts`) uses, and a vault in memory.
+
+/** A file of the fake vault. */
+export class TFile {
+  constructor(
+    public path: string,
+    public parent: { path: string } | null = { path: '' },
+  ) {}
+  get name(): string {
+    return this.path.slice(this.path.lastIndexOf('/') + 1);
+  }
+}
+
+/** A vault in memory: the files' texts and what was written. */
+export class FakeVault {
+  readonly texts = new Map<string, string>();
+  readonly files = new Map<string, TFile>();
+  readonly writes: { readonly path: string; readonly text: string }[] = [];
+
+  add(path: string, text: string): TFile {
+    const file = new TFile(path);
+    this.files.set(path, file);
+    this.texts.set(path, text);
+    return file;
+  }
+  read(file: TFile): Promise<string> {
+    return Promise.resolve(this.texts.get(file.path) ?? '');
+  }
+  modify(file: TFile, text: string): Promise<void> {
+    this.texts.set(file.path, text);
+    this.writes.push({ path: file.path, text });
+    return Promise.resolve();
+  }
+  create(path: string, text: string): Promise<TFile> {
+    const file = this.add(path, text);
+    this.writes.push({ path, text });
+    return Promise.resolve(file);
+  }
+  getAbstractFileByPath(path: string): TFile | null {
+    return this.files.get(path) ?? null;
+  }
+}
+
+/** The app as the tab sees it. */
+export type FakeApp = { readonly vault: FakeVault };
+
+/** A tab's place in the workspace. */
+export class WorkspaceLeaf {
+  readonly opened: TFile[] = [];
+  constructor(readonly app: FakeApp) {}
+  openFile(file: TFile): Promise<void> {
+    this.opened.push(file);
+    return Promise.resolve();
+  }
+}
+
+/** Obsidian's base class of a tab that shows one file. */
+export class FileView {
+  readonly app: FakeApp;
+  readonly contentEl: HTMLElement;
+  file: TFile | null = null;
+  constructor(readonly leaf: WorkspaceLeaf) {
+    this.app = leaf.app;
+    this.contentEl = document.createElement('div');
+  }
+}
+
+/** The messages the fake `Notice` showed. */
+export const notices: string[] = [];
+
+// eslint-disable-next-line @typescript-eslint/no-extraneous-class -- stands in for the real class, which shows a toast
+export class Notice {
+  constructor(message: string) {
+    notices.push(message);
+  }
+}
+
+/** As Obsidian's: forward slashes, no doubled, leading or trailing ones. */
+export function normalizePath(path: string): string {
+  return path
+    .replace(/\\/g, '/')
+    .replace(/\/+/g, '/')
+    .replace(/^\/|\/$/g, '');
+}

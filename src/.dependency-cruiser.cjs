@@ -59,10 +59,10 @@ module.exports = {
     {
       name: 'no-unresolvable',
       comment:
-        'Every import must resolve, so the rules above see real paths. A virtual: module is made by a build (skills/ariadne-nsd/vite.config.ts).',
+        'Every import must resolve, so the rules above see real paths. A virtual: module is made by a build (skills/ariadne-nsd/vite.config.ts). `obsidian` is a types-only package: Obsidian gives the real module to the plugin at run time (apps/obsidian).',
       severity: 'error',
       from: {},
-      to: { couldNotResolve: true, pathNot: '^virtual:' },
+      to: { couldNotResolve: true, pathNot: '^(virtual:|obsidian$)' },
     },
     {
       name: 'no-circular',

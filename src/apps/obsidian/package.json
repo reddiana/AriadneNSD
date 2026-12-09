@@ -1,0 +1,30 @@
+{
+  "name": "@ariadne-nsd/obsidian",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "node scripts/install-to-vault.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "version-plugin": "node scripts/version.mjs"
+  },
+  "dependencies": {
+    "@ariadne-nsd/core": "workspace:*",
+    "@ariadne-nsd/editor": "workspace:*",
+    "@ariadne-nsd/fonts": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "^21.0.4",
+    "obsidian": "1.16.0",
+    "typescript": "6.0.3",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  }
+}
