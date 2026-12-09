@@ -460,7 +460,7 @@ describe('key hint', () => {
     expect(screen.queryByRole('listbox')).toBeNull();
   });
 
-  it('T-2683 · UX K1: the chosen row is aria-selected, the others are not', () => {
+  it('T-2910 · UX K1: the chosen row is aria-selected, the others are not', () => {
     const engine = fakeEngine(editCommands);
     renderApp(engine);
     act(() => {
@@ -480,7 +480,7 @@ describe('key hint', () => {
     ]);
   });
 
-  it('T-2684 · UX K1: the pointer over a row chooses it, a click runs it, and pressing keeps the keys on the diagram', () => {
+  it('T-2911 · UX K1: the pointer over a row chooses it, a click runs it, and pressing keeps the keys on the diagram', () => {
     const engine = fakeEngine(editCommands);
     renderApp(engine);
     act(() => {

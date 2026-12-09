@@ -122,14 +122,14 @@ describe('the second keys of the key hint', () => {
     .filter((binding) => binding.isDisplayOnly !== true && binding.keys.includes(' '))
     .map((binding) => binding.keys.split(' ')[1] ?? '');
 
-  it('T-2680 · UX K1: no second key is j, k, ↑, ↓ or Enter, which move and run the rows of the hint', () => {
+  it('T-2907 · UX K1: no second key is j, k, ↑, ↓ or Enter, which move and run the rows of the hint', () => {
     expect(secondKeys.length).toBeGreaterThan(20);
     for (const second of secondKeys) {
       expect(['j', 'k', 'ArrowUp', 'ArrowDown', 'Enter']).not.toContain(second);
     }
   });
 
-  it('T-2681 · UX K1: Case is `a s`, `A s` and `s s`, and `k` after them is no key', () => {
+  it('T-2908 · UX K1: Case is `a s`, `A s` and `s s`, and `k` after them is no key', () => {
     const blocks = { mode: 'normal' as const, selection: 'blocks' as const };
     const visual = { mode: 'visual' as const, selection: 'blocks' as const };
     for (const [first, command, context] of [
@@ -146,7 +146,7 @@ describe('the second keys of the key hint', () => {
     }
   });
 
-  it('T-2682 · UX K1: the rows of the hint are the second keys that run in that mode and selection, in key order', () => {
+  it('T-2909 · UX K1: the rows of the hint are the second keys that run in that mode and selection, in key order', () => {
     const onHead = { mode: 'normal' as const, selection: 'head' as const };
     const blocks = { mode: 'normal' as const, selection: 'blocks' as const };
     const visual = { mode: 'visual' as const, selection: 'blocks' as const };

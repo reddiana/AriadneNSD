@@ -27,7 +27,7 @@ const bodyKinds = (engine: TestEngine): ReadonlyArray<string> =>
   engine.content().diagrams[0]?.body.blocks.map((block) => block.kind) ?? [];
 
 describe('choosing a row of the key hint (08-keymap, UX K1)', () => {
-  it('T-2613 · UX K1: j / ↓ choose from the top, k / ↑ from the bottom, and both go around at the ends', () => {
+  it('T-2900 · UX K1: j / ↓ choose from the top, k / ↑ from the bottom, and both go around at the ends', () => {
     const engine = testEngine(contentOf([proc('b1')]));
     select(engine, 'b1');
     engine.keys('a', 'j');
@@ -48,7 +48,7 @@ describe('choosing a row of the key hint (08-keymap, UX K1)', () => {
     expect(hint(engine).keyHintIndex).toBeNull();
   });
 
-  it('T-2614 · UX K1: a move key before 0.4 s shows the hint at once, also with the hint setting off', () => {
+  it('T-2901 · UX K1: a move key before 0.4 s shows the hint at once, also with the hint setting off', () => {
     const engine = testEngine(contentOf([proc('b1')]));
     select(engine, 'b1');
     engine.keys('a');
@@ -78,7 +78,7 @@ describe('choosing a row of the key hint (08-keymap, UX K1)', () => {
     expect(off.chrome().keyHintIndex).toBe(off.chrome().keyHintRows.length - 1);
   });
 
-  it('T-2615 · UX K1: Enter runs the chosen row like its second key, so Case is `a s` and nothing is chosen at first', () => {
+  it('T-2902 · UX K1: Enter runs the chosen row like its second key, so Case is `a s` and nothing is chosen at first', () => {
     const engine = testEngine(contentOf([proc('b1')]));
     select(engine, 'b1');
     engine.keys('a');
@@ -101,7 +101,7 @@ describe('choosing a row of the key hint (08-keymap, UX K1)', () => {
     expect(bodyKinds(wrap)).toEqual(['case']);
   });
 
-  it('T-2616 · UX K1: Enter follows the selection: on a header `d` offers the header rows, not the cut', () => {
+  it('T-2903 · UX K1: Enter follows the selection: on a header `d` offers the header rows, not the cut', () => {
     const base = contentOf([proc('b1')]);
     const content = {
       ...base,
@@ -120,7 +120,7 @@ describe('choosing a row of the key hint (08-keymap, UX K1)', () => {
     expect(engine.content().diagrams[0]?.body.blocks).toHaveLength(1);
   });
 
-  it('T-2617 · UX K1: Enter with no row chosen cancels as before; Esc, ← → and a stray key cancel too', () => {
+  it('T-2904 · UX K1: Enter with no row chosen cancels as before; Esc, ← → and a stray key cancel too', () => {
     const engine = testEngine(contentOf([proc('b1')]));
     select(engine, 'b1');
     for (const stroke of ['Enter', 'Escape', 'ArrowLeft', 'ArrowRight', 'q']) {
@@ -135,7 +135,7 @@ describe('choosing a row of the key hint (08-keymap, UX K1)', () => {
     expect(engine.session.state.editing).not.toBeNull();
   });
 
-  it('T-2618 · UX K1: in visual mode `s` waits too: j / k move the rows, Enter wraps the range, and j alone still extends', () => {
+  it('T-2905 · UX K1: in visual mode `s` waits too: j / k move the rows, Enter wraps the range, and j alone still extends', () => {
     const engine = testEngine(contentOf([proc('b1'), proc('b2'), proc('b3')]));
     select(engine, 'b1');
     engine.keys('v', 'j');
@@ -150,7 +150,7 @@ describe('choosing a row of the key hint (08-keymap, UX K1)', () => {
     expect(bodyKinds(engine)[0]).not.toBe('process');
   });
 
-  it('T-2619 · UX K1: a pointer hover chooses a row and a click runs it; both are ignored with no waiting key', () => {
+  it('T-2906 · UX K1: a pointer hover chooses a row and a click runs it; both are ignored with no waiting key', () => {
     const engine = testEngine(contentOf([proc('b1')]));
     select(engine, 'b1');
     engine.session.hoverKeyHint(1);
