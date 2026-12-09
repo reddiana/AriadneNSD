@@ -163,7 +163,8 @@ export const chromeCss = `
   border-left: 3px solid var(--ui-warn); border-radius: 4px; box-shadow: 0 4px 14px var(--ui-shadow);
 }
 .ans-keyhint-title { color: var(--ui-muted); font-size: 12px; }
-.ans-keyhint-row { display: flex; gap: 10px; }
+.ans-keyhint-row { display: flex; gap: 10px; padding: 0 4px; margin: 0 -4px; border-radius: 3px; cursor: default; }
+.ans-keyhint-row[aria-selected='true'] { background: var(--ui-accent-soft); }
 .ans-keyhint-row kbd { min-width: 18px; color: var(--ui-accent); font-weight: 600; }
 
 .ans-backdrop {

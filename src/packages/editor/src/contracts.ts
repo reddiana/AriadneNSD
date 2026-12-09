@@ -231,6 +231,10 @@ export type ChromeState = {
   readonly mode: 'normal' | 'editing' | 'visual';
   /** The key hint is due: 0.4 s passed since the first key (UX K1) and the setting is on. */
   readonly isKeyHintShown: boolean;
+  /** The rows of the key hint (second key and command) while it is shown; empty otherwise. */
+  readonly keyHintRows: ReadonlyArray<{ readonly step: string; readonly command: string }>;
+  /** The row `j` / `k` / `↑` / `↓` or the pointer chose (Enter or a click runs it), or `null`. */
+  readonly keyHintIndex: number | null;
   /** The title of the waiting key's group ("Insert after"), for the key hint. */
   readonly keyHintTitle: Message | null;
   /** The zoom, 0.4 ~ 3. */
@@ -355,6 +359,10 @@ export interface EditorHandle {
   startBlockDrag(kind: ToolbarBlockKind, event: PointerEvent): void;
   /** Gives the keyboard focus to the diagram (after a dialog closes). */
   focus(): void;
+  /** The pointer is over a row of the key hint (`null`: it left); the row becomes the chosen one. */
+  hoverKeyHint(index: number | null): void;
+  /** A click on a row of the key hint: runs it like Enter on the chosen row. */
+  runKeyHint(index: number): void;
   /**
    * Addition: shows a shell's message in the status bar (06-web 7: the status bar is the one
    * place for notices). `warn` stays until the next notice or until closed.

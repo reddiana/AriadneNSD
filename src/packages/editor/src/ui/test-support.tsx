@@ -39,6 +39,10 @@ export type FakeEngine = {
   /** The ids passed to `commands.run`, in order. */
   readonly ran: string[];
   readonly drags: string[];
+  /** The rows the pointer went over in the key hint (`handle.hoverKeyHint`). */
+  readonly hovered: (number | null)[];
+  /** The rows clicked in the key hint (`handle.runKeyHint`). */
+  readonly hintRuns: number[];
   /** How many times the UI gave the keys back to the diagram (`handle.focus`). */
   readonly focused: () => number;
   setStatus(status: Partial<DocStatus>): void;
@@ -60,6 +64,8 @@ export function fakeEngine(
   const documentSettings = new Map<string, unknown>();
   const ran: string[] = [];
   const drags: string[] = [];
+  const hovered: (number | null)[] = [];
+  const hintRuns: number[] = [];
   let focusCount = 0;
   let status: DocStatus = {
     name: 'example.ns.svg',
@@ -74,6 +80,8 @@ export function fakeEngine(
     pendingKeys: null,
     mode: 'normal',
     isKeyHintShown: false,
+    keyHintRows: [],
+    keyHintIndex: null,
     keyHintTitle: null,
     zoom: 1,
     dialog: null,
@@ -134,12 +142,20 @@ export function fakeEngine(
       contextMenuListeners.add(listener);
       return () => contextMenuListeners.delete(listener);
     },
+    hoverKeyHint: (index) => {
+      hovered.push(index);
+    },
+    runKeyHint: (index) => {
+      hintRuns.push(index);
+    },
   };
 
   return {
     handle,
     ran,
     drags,
+    hovered,
+    hintRuns,
     focused: () => focusCount,
     setStatus: (next) => {
       status = { ...status, ...next };

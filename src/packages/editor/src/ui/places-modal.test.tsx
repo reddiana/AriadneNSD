@@ -125,8 +125,8 @@ describe('the open · save modal', () => {
     const places = await openModal();
     const grid = screen.getByRole('grid');
     fireEvent.keyDown(grid, { key: 'ArrowDown' });
-    fireEvent.keyDown(grid, { key: 'j' });
-    fireEvent.keyDown(grid, { key: 'k' });
+    fireEvent.keyDown(grid, { key: 'j', code: 'KeyJ' });
+    fireEvent.keyDown(grid, { key: 'k', code: 'KeyK' });
     fireEvent.keyDown(grid, { key: 'ArrowUp' });
     // Past the first row to the last (UX K2).
     fireEvent.keyDown(grid, { key: 'ArrowUp' });
@@ -135,6 +135,18 @@ describe('the open · save modal', () => {
     places.ask();
     fireEvent.doubleClick(await screen.findByText('Merge Sort'));
     expect(places.answers.at(-1)).toEqual({ kind: 'open', key: 'k1' });
+  });
+
+  it('T-2917 · UX K2: the document list reads j / k by code (also under a Korean input method) and not with Ctrl or Alt', async () => {
+    const places = await openModal();
+    const grid = screen.getByRole('grid');
+    fireEvent.keyDown(grid, { key: 'ㅓ', code: 'KeyJ', ctrlKey: true });
+    fireEvent.keyDown(grid, { key: 'ㅓ', code: 'KeyJ', altKey: true });
+    fireEvent.keyDown(grid, { key: 'ㅓ', code: 'KeyJ' });
+    fireEvent.keyDown(grid, { key: 'ㅏ', code: 'KeyK' });
+    fireEvent.keyDown(grid, { key: 'ㅓ', code: 'KeyJ' });
+    fireEvent.keyDown(grid, { key: 'Enter' });
+    expect(places.answers).toEqual([{ kind: 'open', key: 'k2' }]);
   });
 
   it('T-0927 · UX BS3 · UX BS4: the buttons rename, export, delete, export all and import', async () => {

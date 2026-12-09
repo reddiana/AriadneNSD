@@ -41,6 +41,8 @@ export type EditorHandle = Pick<
   | 'setDocumentSetting'
   | 'startBlockDrag'
   | 'focus'
+  | 'hoverKeyHint'
+  | 'runKeyHint'
   | 'onContextMenu'
   | 'popupAnchor'
 >;
