@@ -59,13 +59,12 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.9.0 adds the Try block and opens and exports Structorizer .nsd files.\n' +
-    '- The Try block (try / catch / finally): a y inserts it below, A y above, and s y wraps the selection in it. o / O on a catch adds a catch, and "Add finally" in the menu or the Command Palette adds a finally\n' +
-    '- Structorizer .nsd files open (Open, or drop them on the page) as a new unsaved document; a notice tells what could not be kept\n' +
-    '- Export › Structorizer (.nsd) saves a diagram as a .nsd file\n' +
-    '- Inserting a block with no text (Try, endless loop) selects the empty block of its body, ready for the next block\n' +
-    '- The file format is now version 3. Files, links and copies from older versions still open\n' +
-    '- The first download is smaller (about 231 KB gzipped), so the editor opens faster',
+    '0.10.0 lets you pick a line of the key hint with the keyboard, and every menu moves with j k h l.\n' +
+    '- While the key hint is shown, j / ↓ and k / ↑ pick a line and Enter runs it. These keys also show the key hint at once\n' +
+    '- The letter of the Case block is now s (switch): a s inserts it below, A s above, and s s wraps the selection in it\n' +
+    '- The menus of the menu bar, Wrap ▾ and the ☰ menu move with j / k and open and close submenus with l / h, like the context menu\n' +
+    '- Lists and menus read letter keys by their place on the keyboard, so they work with any input language\n' +
+    '- Help › About AriadneNSD also shows the version of core, the editor shared by the web app and the Obsidian plugin',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',

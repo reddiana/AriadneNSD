@@ -60,13 +60,12 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub 저장소',
   'whatsNew.title': '이 버전에서 바뀐 것',
   'whatsNew.body':
-    '0.9.0은 Try 블록을 더하고 Structorizer .nsd 파일을 열고 내보냅니다.\n' +
-    '- Try 블록(try / catch / finally): a y는 아래에, A y는 위에 삽입하고 s y는 선택을 감쌈. catch에서 o / O는 catch를 더하고, 메뉴나 커맨드 팔레트의 "finally 더하기"는 finally를 더함\n' +
-    '- Structorizer .nsd 파일을 열기나 페이지에 끌어 놓기로 저장하지 않은 새 문서로 엶. 담지 못한 것은 알림으로 알려 줌\n' +
-    '- 내보내기 › Structorizer (.nsd)로 다이어그램을 .nsd 파일로 저장\n' +
-    '- 텍스트 없는 블록(Try, 무한 반복)을 넣으면 본문의 빈 블록을 선택해 바로 다음 블록을 넣을 수 있음\n' +
-    '- 파일 형식 버전 3. 옛 판의 파일 · 링크 · 복사한 것도 열림\n' +
-    '- 첫 내려받기를 줄여(gzip 약 231 KB) 편집기가 더 빨리 열림',
+    '0.10.0은 키 힌트의 줄을 키보드로 고르고, 모든 메뉴를 j k h l로 움직입니다.\n' +
+    '- 키 힌트가 떠 있는 동안 j / ↓와 k / ↑로 줄을 고르고 Enter로 실행. 이 키를 누르면 키 힌트가 바로 뜸\n' +
+    '- Case 블록의 글자가 s(switch)로 바뀜: a s는 아래에, A s는 위에 삽입하고 s s는 선택을 감쌈\n' +
+    '- 메뉴 바의 메뉴, 감싸기 ▾, ☰ 메뉴도 컨텍스트 메뉴처럼 j / k로 줄을 옮기고 l / h로 하위 메뉴를 열고 닫음\n' +
+    '- 목록과 메뉴가 글자 키를 자판의 위치로 읽어 한글 입력 상태에서도 됨\n' +
+    '- 도움말 › AriadneNSD에 대하여에 core(웹 앱과 Obsidian 플러그인이 함께 쓰는 편집기)의 버전도 보임',
   'modal.close': '닫기',
   'contextMenu.label': '컨텍스트 메뉴',
   'dialog.label': '질문',
