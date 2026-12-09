@@ -91,6 +91,15 @@
         "src/apps/manual/pages/**"
       ],
       "why": "설계 문서와 사용법이 화면의 문구를 그대로 인용한다. 언어마다의 키와 자리표시는 카탈로그 테스트가 검증하지만 인용은 사람이 검증한다"
+    },
+    {
+      "id": "C11",
+      "when": [
+        "src/apps/obsidian/src/**",
+        "src/apps/obsidian/{manifest.json,styles.css,vite.config.ts}"
+      ],
+      "then": ["docs/04-design/04-obsidian-plugin.md"],
+      "why": "Obsidian 플러그인의 설계는 셸이 무엇을 어떻게 하는지(열기 · 삽입 · 저장 시점 · 외부 변경 · 배포)를 적는다. 테스트는 동작을 검증하지만 설계 문서가 같은 것을 말하는지는 사람이 검증한다"
     }
   ]
 }

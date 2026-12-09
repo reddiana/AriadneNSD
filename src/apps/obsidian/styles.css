@@ -1,0 +1,20 @@
+/* The NS diagram tab (04-obsidian-plugin). The editor brings its own styles; this makes it fill
+   the tab and keeps Obsidian's padding and button looks out of it. */
+
+.workspace-leaf-content[data-type='ariadne-nsd-view'] > .view-content.ariadne-nsd-view {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ariadne-nsd-root,
+.ariadne-nsd-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Obsidian styles every button (`button:not(.clickable-icon)`: height, padding, shadow, background).
+   The editor's buttons draw their own, so those declarations are taken back to the browser's. */
+.ariadne-nsd-view .ans-app button:not(.clickable-icon) {
+  height: auto;
+  box-shadow: none;
+}

@@ -1,4 +1,7 @@
-# GitHub Release에 Claude skill의 zip을 붙인다 → docs/04-design/07-claude-skill.md 7장
+# GitHub Release에 파일을 붙인다.
+# - 태그가 v로 시작하는 판(v0.9.1, 제품의 판): Claude skill의 zip → docs/04-design/07-claude-skill.md 7장
+# - 태그가 x.y.z뿐인 판(0.1.0, Obsidian 플러그인만의 번호): main.js · manifest.json · styles.css
+#   → docs/04-design/04-obsidian-plugin.md 6장, ADR-0062
 #
 # claude.ai의 사용자는 Release에서 ariadne-nsd.zip을 받아 Settings › Capabilities › Skills에 올린다.
 # Release를 펴내면(published, 프리릴리스 포함) 그 태그의 코드로 스킬을 빌드하고(pnpm --filter @ariadne-nsd/skill build)
@@ -14,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'zip을 붙일 Release의 태그 (예: v0.4.0)'
+        description: '파일을 붙일 Release의 태그 (예: v0.4.0, 플러그인은 0.1.0)'
         required: true
 
 permissions:
@@ -30,6 +33,7 @@ defaults:
 
 jobs:
   skill-zip:
+    if: startsWith(github.event.release.tag_name || inputs.tag, 'v')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -70,3 +74,46 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$TAG" skills/ariadne-nsd/dist/ariadne-nsd.zip --clobber
+
+  obsidian-plugin:
+    if: ${{ !startsWith(github.event.release.tag_name || inputs.tag, 'v') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: src/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: src/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+
+      # Obsidian과 BRAT는 태그가 manifest.json의 버전과 글자 그대로 같은 Release에서 파일을 받는다
+      - name: 태그와 플러그인의 버전이 같은가
+        run: |
+          version=$(node -p "require('./apps/obsidian/manifest.json').version")
+          top=$(node -p "require('../manifest.json').version")
+          if [ "$version" != "$TAG" ] || [ "$top" != "$TAG" ]; then
+            echo "::error::태그 $TAG, apps/obsidian/manifest.json $version, 맨 위 manifest.json $top이 같아야 한다"
+            exit 1
+          fi
+
+      - name: 플러그인 빌드
+        run: pnpm --filter @ariadne-nsd/obsidian build
+
+      - name: Release에 플러그인 파일 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd apps/obsidian/dist
+          gh release upload "$TAG" main.js manifest.json styles.css --clobber

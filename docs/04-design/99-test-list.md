@@ -21,11 +21,12 @@ status: 생성됨
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 309 | - | 344 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 50 | 92 | - | 163 |
 | [[#5. 파일\|파일]] | 14 | 172 | 305 | - | 491 |
-| [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
-| [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 180 | - | 182 |
-| [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
-| [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 293 | 1449 | 5 | 1829 |
+| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 5 | 26 | - | 31 |
+| [[#7. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
+| [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 180 | - | 182 |
+| [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
+| [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
+| 합계 | 82 | 298 | 1475 | 5 | 1860 |
 
 ## 읽는 법
 
@@ -2893,7 +2894,114 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 
 ^t-packages-editor-src-create-editor-export-test-ts
 
-## 6. Claude skill
+## 6. Obsidian 플러그인
+
+`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 8개, 테스트 31개.
+
+### [통합] `apps/obsidian/src/ns-view.test.ts`
+
+The NS diagram tab with a fake Obsidian (src/testing/fake-obsidian.ts) and the real editor and fonts. Vitest + happy-dom · 테스트 5개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2581 | an empty file opens as a new diagram with the editor UI, nothing written | - |
+| T-2582 | an edit is saved 2 s later as an .ns.svg, and closing reports the file | - |
+| T-2583 | with auto save off, closing the tab still saves | - |
+| T-2584 | its own write is not a change from outside; another one reloads a clean tab | - |
+| T-2585 | a change from outside while edits are unsaved is not loaded; the user is told | - |
+
+^t-apps-obsidian-src-ns-view-test-ts
+
+### [단위] `apps/obsidian/scripts/release-files.test.ts`
+
+the release files of the plugin (04-obsidian-plugin 6). Vitest · 테스트 2개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2579 | the manifest at the top is a copy of the original, and versions.json has its version | - |
+| T-2580 | versions are x.y.z only (the release tag, no "v"), each mapped to an Obsidian version | - |
+
+^t-apps-obsidian-scripts-release-files-test-ts
+
+### [단위] `apps/obsidian/src/autosave.test.ts`
+
+auto save of a diagram tab (04-obsidian-plugin 4). Vitest · 테스트 3개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2561 | saves once, 2 s after the last edit | - |
+| T-2562 | closing the tab saves a waiting edit at once and waits for it | - |
+| T-2563 | saves never overlap: an edit during a save saves after it | - |
+
+^t-apps-obsidian-src-autosave-test-ts
+
+### [단위] `apps/obsidian/src/fonts.test.ts`
+
+the fonts inside main.js (ADR-0062). Vitest · 테스트 2개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2577 | the packed TTF, wasm and WOFF2 unpack to the very files of the fonts package | - |
+| T-2578 | saving gets a working subsetter, made once | - |
+
+^t-apps-obsidian-src-fonts-test-ts
+
+### [단위] `apps/obsidian/src/host-lists.test.ts`
+
+the editor's lists in Obsidian (ADR-0033). Vitest · 테스트 4개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2573 | commands go to the palette named in the screen language | - |
+| T-2574 | the settings tab has the user settings only, a toggle for yes/no | - |
+| T-2575 | a dropdown stores the value with its own type | - |
+| T-2576 | the plugin's own words fill their names in every language | - |
+
+^t-apps-obsidian-src-host-lists-test-ts
+
+### [단위] `apps/obsidian/src/internals.test.ts`
+
+opening .ns.svg in the NS diagram tab (R-OBS-05, R-OBS-06) · pictures in notes follow the file (R-OBS-04). Vitest + happy-dom · 테스트 3개. 파일 전체가 확인하는 것: [[01-requirements#^r-obs|R-OBS-05]], [[01-requirements#^r-obs|R-OBS-06]], [[01-requirements#^r-obs|R-OBS-04]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2570 | the image view of an .ns.svg becomes our view; other states stay | - |
+| T-2571 | the wrapper passes the changed state on, and unloading puts the original back | - |
+| T-2572 | every picture of the changed file in every tab gets the new URL, others stay | - |
+
+^t-apps-obsidian-src-internals-test-ts
+
+### [단위] `apps/obsidian/src/paths.test.ts`
+
+NS diagram file names in a vault · the embed put into a note (R-OBS-01). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[01-requirements#^r-obs|R-OBS-01]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2555 | only names that end in .ns.svg are NS diagrams, in any case (R-OBS-05, R-OBS-06) | - |
+| T-2556 | a new diagram is named after its note and numbered from 1 (04-obsidian-plugin 2) | - |
+| T-2557 | the first number whose name is free is taken | - |
+| T-2558 | Save As keeps or adds the .ns.svg ending | - |
+| T-2559 | a link becomes an embed once | - |
+| T-2560 | the embed goes at the line and column, clamped to the text | - |
+
+^t-apps-obsidian-src-paths-test-ts
+
+### [단위] `apps/obsidian/src/stores.test.ts`
+
+settings on the plugin data (ADR-0031) · the document store on a vault file (04-obsidian-plugin 4) · new diagrams waiting to be inserted (R-OBS-01, 04-obsidian-plugin 2). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[01-requirements#^r-obs|R-OBS-01]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2564 | reads only an object of settings from the data file | - |
+| T-2565 | a change is written and heard; the same value is not | - |
+| T-2566 | writes in place and remembers its own text | - |
+| T-2567 | a failed write is a value, a cancelled Save As is not an error | - |
+| T-2568 | a drawn diagram is inserted once; an empty one is deleted | - |
+| T-2569 | a new diagram from the file explorer is inserted nowhere (R-OBS-08) | - |
+
+^t-apps-obsidian-src-stores-test-ts
+
+## 7. Claude skill
 
 Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 파일과 공유 링크를 만들고 읽는지, 빌드한 스크립트가 지금의 소스와 같고 Node만으로 실행되는지, SKILL.md의 예제가 열리는지 → [[01-requirements#2.6 Claude skill]]. 파일 5개, 테스트 19개.
 
@@ -2961,7 +3069,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ^t-skills-ariadne-nsd-src-skill-doc-test-ts
 
-## 7. 레이아웃 · 그리기 · 글자
+## 8. 레이아웃 · 그리기 · 글자
 
 블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 18개, 테스트 182개.
 
@@ -3309,7 +3417,7 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 
 ^t-packages-fonts-src-glyph-outlines-test-ts
 
-## 8. 성능
+## 9. 성능
 
 렌더링과 파일 열기의 시간 예산(벤치마크), 기준 기기에서 사람이 AT-05를 측정하는 점검 모드(`?perf`) → [[03-quality-attribute-scenarios]]. 파일 5개, 테스트 22개.
 
@@ -3380,7 +3488,7 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 
 ^t-packages-core-src-render-render-bench-ts
 
-## 9. 문서와 코드의 정합성
+## 10. 문서와 코드의 정합성
 
 코드와 문서에 함께 기록된 값을 하나씩 견줍니다: 명세의 형식 버전, 단축키 문서의 키, 시각 디자인의 색 토큰, 기술 스택의 라이브러리, 조작 규칙의 공통 규칙에 있는 표(칸마다 편집기의 동작과 대조). 문서 속 예제(doctest)와 스키마는 "파일" 영역에 있습니다 → [[07-coding-guide#13. 문서와 코드의 정합성]]. 파일 10개, 테스트 38개.
 
@@ -3512,7 +3620,7 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 
 ^t-packages-editor-src-rules-table-targets-test-ts
 
-## 10. 테스트가 없는 ID
+## 11. 테스트가 없는 ID
 
 문서에 정의된 시나리오(`QA-`) · 인수 테스트(`AT-`) · 결함(`BUG-`) 가운데, 이름에 그 ID를 단 테스트가 없는 것입니다. 테스트 파일이 통째로 담당하거나(영역 절의 "파일 전체가 확인하는 것"), 인수 테스트가 담당하거나([[01-requirements#5.2 MVP의 인수 기준]]의 표), 테스트가 아닌 검사가 담당하는 것은 그 경로를 기록합니다. “없음”은 사람이 점검표로 보거나 아직 테스트가 없는 빈 곳입니다.
 
