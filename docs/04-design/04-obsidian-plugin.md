@@ -156,6 +156,7 @@ sequenceDiagram
 
 - 파일 목록에서 `.ns.svg`를 열면 NS 다이어그램 탭으로, 일반 `.svg`는 그림으로 열린다(`setViewState` 래퍼). 다른 플러그인이 `svg` 확장자를 가져간 볼트(drawio-obsidian)에서도 `.ns.svg`는 NS 다이어그램 탭으로, 일반 `.svg`는 그 플러그인으로 열린다(`app.viewRegistry.typeByExtension`).
 - 노트에 넣은 `.ns.svg`를 탭에서 고쳐 저장하면, 그 노트를 다시 열지 않아도 그림이 바뀐다(`.internal-embed`의 `src`와 그 안의 `<img>`).
+- NS 다이어그램 탭에서 우클릭한 메뉴와 대화 상자가 마우스 자리 · 창 가운데에 뜬다. Obsidian은 탭(`.workspace-leaf`)에 `contain: strict`를 주어 `position: fixed`의 기준을 탭으로 바꾸므로, `styles.css`가 우리 탭에서만 그것을 푼다.
 - 노트의 그림과 파일 목록의 `.ns.svg`를 우클릭하면 "Edit NS diagram"이 system 구역의 맨 아래에 있다.
 
 ## 8. 모듈

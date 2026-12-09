@@ -6,6 +6,14 @@
   overflow: hidden;
 }
 
+/* Obsidian gives every tab `contain: strict !important`, which makes the tab the box that
+   `position: fixed` is placed in: the editor's context menu, pickers, dialogs and drag label (at
+   the mouse's place on the screen) then land off by the tab's offset, and are cut at its edges.
+   Our tab drops the containment. */
+.workspace-leaf:has(> .workspace-leaf-content[data-type='ariadne-nsd-view']) {
+  contain: none !important;
+}
+
 .ariadne-nsd-root,
 .ariadne-nsd-canvas {
   width: 100%;
