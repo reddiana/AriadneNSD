@@ -10,6 +10,9 @@ superseded-by:
 
 # ADR-0063: 셸마다 자기 버전을 갖고, 함께 쓰는 패키지는 core 버전 하나를 가지며, 코드는 한 저장소에 둔다
 
+> [!NOTE] 이후 변경
+> - 2026-12-09: 결정 2의 "번호가 그대로면 `pnpm check`가 실패한다"를 구현하면서 바꿨다. 병렬로 일하는 브랜치는 번호를 올리지 않고 main을 push할 때 올리므로, `pnpm check`는 올릴 번호를 알리기만 하고 실패로 막는 검사(`pnpm versions --strict`)는 main에 push할 때 CI에서 돈다 → `src/README.md` "판을 낼 때"
+
 ## 배경
 
 지금은 저장소 전체가 버전 하나를 쓴다(`src/README.md` "판을 낼 때", [[dr-0018-release-stages|DR-0018]] S5). 그 버전이 `0.9.0`이며 여덟 곳에 적혀 있다: `apps/web` · `apps/manual` · `packages/core` · `editor` · `fonts`의 `package.json`, `packages/editor/src/version.ts`, skill의 `package.json` · `plugin.json`. T-0332 · T-1474와 Release 워크플로가 이 여덟 곳을 맞춘다. 태그는 `v0.1.0` ~ `v0.9.0`이고, 웹의 Release가 "Latest"다.
