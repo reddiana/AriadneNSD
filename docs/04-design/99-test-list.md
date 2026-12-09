@@ -1478,9 +1478,9 @@ reading keys (03-editor 4) · the second keys of the key hint. Vitest · 테스�
 | T-0250 | 08-keymap: 범위(`v`)에서 `d`는 바로 잘라내고, `s`는 종류를 기다린다 | - |
 | T-0251 | 03-editor 4: 키 표는 명령마다 보일 키를 준다 | - |
 | T-2310 | 키 표에서 키와 맥락이 같은 바인딩은 둘 이상 없다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2680 | no second key is j, k, ↑, ↓ or Enter, which move and run the rows of the hint | [[ux-decisions\|UX K1]] |
-| T-2681 | Case is `a s`, `A s` and `s s`, and `k` after them is no key | [[ux-decisions\|UX K1]] |
-| T-2682 | the rows of the hint are the second keys that run in that mode and selection, in key order | [[ux-decisions\|UX K1]] |
+| T-2907 | no second key is j, k, ↑, ↓ or Enter, which move and run the rows of the hint | [[ux-decisions\|UX K1]] |
+| T-2908 | Case is `a s`, `A s` and `s s`, and `k` after them is no key | [[ux-decisions\|UX K1]] |
+| T-2909 | the rows of the hint are the second keys that run in that mode and selection, in key order | [[ux-decisions\|UX K1]] |
 
 ^t-packages-editor-src-input-keys-test-ts
 
@@ -1547,13 +1547,13 @@ choosing a row of the key hint (08-keymap, UX K1). Vitest · 테스트 7개. 파
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2613 | j / ↓ choose from the top, k / ↑ from the bottom, and both go around at the ends | [[ux-decisions\|UX K1]] |
-| T-2614 | a move key before 0.4 s shows the hint at once, also with the hint setting off | [[ux-decisions\|UX K1]] |
-| T-2615 | Enter runs the chosen row like its second key, so Case is `a s` and nothing is chosen at first | [[ux-decisions\|UX K1]] |
-| T-2616 | Enter follows the selection: on a header `d` offers the header rows, not the cut | [[ux-decisions\|UX K1]] |
-| T-2617 | Enter with no row chosen cancels as before; Esc, ← → and a stray key cancel too | [[ux-decisions\|UX K1]] |
-| T-2618 | in visual mode `s` waits too: j / k move the rows, Enter wraps the range, and j alone still extends | [[ux-decisions\|UX K1]] |
-| T-2619 | a pointer hover chooses a row and a click runs it; both are ignored with no waiting key | [[ux-decisions\|UX K1]] |
+| T-2900 | j / ↓ choose from the top, k / ↑ from the bottom, and both go around at the ends | [[ux-decisions\|UX K1]] |
+| T-2901 | a move key before 0.4 s shows the hint at once, also with the hint setting off | [[ux-decisions\|UX K1]] |
+| T-2902 | Enter runs the chosen row like its second key, so Case is `a s` and nothing is chosen at first | [[ux-decisions\|UX K1]] |
+| T-2903 | Enter follows the selection: on a header `d` offers the header rows, not the cut | [[ux-decisions\|UX K1]] |
+| T-2904 | Enter with no row chosen cancels as before; Esc, ← → and a stray key cancel too | [[ux-decisions\|UX K1]] |
+| T-2905 | in visual mode `s` waits too: j / k move the rows, Enter wraps the range, and j alone still extends | [[ux-decisions\|UX K1]] |
+| T-2906 | a pointer hover chooses a row and a click runs it; both are ignored with no waiting key | [[ux-decisions\|UX K1]] |
 
 ^t-packages-editor-src-session-key-hint-move-test-ts
 
@@ -1692,8 +1692,8 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-0303 | 06-web 7: 선택한 것과 가장 최근 알림을 보인다 | - |
 | T-0304 | 09-visual-design 7.1: 편집 모드와 줌을 보인다 | - |
 | T-0306 | 엔진이 힌트를 보일 때라고 하면 둘째 키를 보이고, 그 뒤에 숨긴다 | [[01-requirements#^r-edit\|R-EDIT-04]] |
-| T-2683 | the chosen row is aria-selected, the others are not | [[ux-decisions\|UX K1]] |
-| T-2684 | the pointer over a row chooses it, a click runs it, and pressing keeps the keys on the diagram | [[ux-decisions\|UX K1]] |
+| T-2910 | the chosen row is aria-selected, the others are not | [[ux-decisions\|UX K1]] |
+| T-2911 | the pointer over a row chooses it, a click runs it, and pressing keeps the keys on the diagram | [[ux-decisions\|UX K1]] |
 | T-0307 | `?`는 Vim 키와 표준 키의 두 열로 된 키 표를 열고, `Esc`가 닫는다 | [[01-requirements#^r-edit\|R-EDIT-21]] |
 | T-1300 | AriadneNSD에 대하여의 문서 · 저장소 링크는 화면 언어로 표시되고 새 탭으로 열린다 | [[ux-decisions\|UX W4]] |
 | T-1493 | 정보 창은 좁은 모달이고, 맨 위 가운데에 그림 로고 · 문자 로고 · 버전을 나머지보다 먼저 보인다(M74 A1) | - |
