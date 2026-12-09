@@ -137,12 +137,13 @@ describe('the NS diagram tab (04-obsidian-plugin 1 · 4)', () => {
     const { view, viewFile } = setUp('');
     await view.onLoadFile(viewFile);
     expect(view.handle?.shellVersion).toBe(manifestVersion);
+    // The UI registers its own commands (Help among them) in one effect after the editor UI renders,
+    // so wait for that registration itself, not for the UI's element: under load the effect runs later.
+    const ids = (): string[] => view.handle?.commands.list().map((command) => command.id) ?? [];
     await vi.waitFor(() => {
-      expect(view.contentEl.querySelector('.ans-app')).not.toBeNull();
+      expect(ids()).toContain('help.about');
     });
-    const ids = view.handle?.commands.list().map((command) => command.id) ?? [];
-    expect(ids).toContain('help.about');
-    expect(ids).not.toContain('help.whatsNew');
+    expect(ids()).not.toContain('help.whatsNew');
     await view.onUnloadFile(viewFile);
   });
 });
