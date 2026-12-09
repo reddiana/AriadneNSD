@@ -565,6 +565,12 @@ export function createEditor(options: EditorOptions): EditorHandle {
     focus: () => {
       view?.focus();
     },
+    hoverKeyHint: (index) => {
+      session.hoverKeyHint(index);
+    },
+    runKeyHint: (index) => {
+      session.runKeyHint(index);
+    },
     notify: (value, level = 'info') => {
       session.notifyMessage(value, level);
     },

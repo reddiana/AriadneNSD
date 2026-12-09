@@ -321,6 +321,8 @@ export class EditorSession {
       pendingKeys,
       mode: editing !== null ? 'editing' : mode,
       isKeyHintShown: this.keys.isHintShown,
+      keyHintRows: this.keys.isHintShown ? this.keys.hintRows() : [],
+      keyHintIndex: this.keys.hintIndex,
       keyHintTitle: pendingKeys === null ? null : keyHintTitle(pendingKeys),
       zoom,
     };
@@ -737,6 +739,16 @@ export class EditorSession {
   /** Drops a waiting first key. */
   clearPending(): void {
     this.keys.clearPending();
+  }
+
+  /** The pointer is over a row of the key hint. */
+  hoverKeyHint(index: number | null): void {
+    this.keys.hoverHint(index);
+  }
+
+  /** A click on a row of the key hint. */
+  runKeyHint(index: number): void {
+    this.keys.runHint(index);
   }
 
   /** The selection one level out (`Esc`, UX ES1), or `null` when nothing holds it. */

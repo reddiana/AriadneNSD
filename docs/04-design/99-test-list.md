@@ -18,14 +18,14 @@ status: 생성됨
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 491 | - | 543 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 309 | - | 344 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 50 | 92 | - | 163 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 319 | - | 354 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 52 | 92 | - | 165 |
 | [[#5. 파일\|파일]] | 14 | 172 | 305 | - | 491 |
 | [[#6. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#7. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 180 | - | 182 |
 | [[#8. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#9. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 293 | 1449 | 5 | 1829 |
+| 합계 | 82 | 295 | 1459 | 5 | 1841 |
 
 ## 읽는 법
 
@@ -985,7 +985,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 28개, 테스트 344개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 29개, 테스트 354개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1465,7 +1465,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [단위] `packages/editor/src/input/keys.test.ts`
 
-키 읽기(03-editor 4). Vitest · 테스트 9개.
+reading keys (03-editor 4) · the second keys of the key hint. Vitest · 테스트 12개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1478,6 +1478,9 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-0250 | 08-keymap: 범위(`v`)에서 `d`는 바로 잘라내고, `s`는 종류를 기다린다 | - |
 | T-0251 | 03-editor 4: 키 표는 명령마다 보일 키를 준다 | - |
 | T-2310 | 키 표에서 키와 맥락이 같은 바인딩은 둘 이상 없다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-2680 | no second key is j, k, ↑, ↓ or Enter, which move and run the rows of the hint | [[ux-decisions\|UX K1]] |
+| T-2681 | Case is `a s`, `A s` and `s s`, and `k` after them is no key | [[ux-decisions\|UX K1]] |
+| T-2682 | the rows of the hint are the second keys that run in that mode and selection, in key order | [[ux-decisions\|UX K1]] |
 
 ^t-packages-editor-src-input-keys-test-ts
 
@@ -1538,6 +1541,22 @@ Esc는 누를 때마다 한 단계 바깥, 선택한 것을 담은 블록을 선
 
 ^t-packages-editor-src-session-esc-parent-test-ts
 
+### [단위] `packages/editor/src/session/key-hint-move.test.ts`
+
+choosing a row of the key hint (08-keymap, UX K1). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[ux-decisions|UX K1]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-2613 | j / ↓ choose from the top, k / ↑ from the bottom, and both go around at the ends | [[ux-decisions\|UX K1]] |
+| T-2614 | a move key before 0.4 s shows the hint at once, also with the hint setting off | [[ux-decisions\|UX K1]] |
+| T-2615 | Enter runs the chosen row like its second key, so Case is `a s` and nothing is chosen at first | [[ux-decisions\|UX K1]] |
+| T-2616 | Enter follows the selection: on a header `d` offers the header rows, not the cut | [[ux-decisions\|UX K1]] |
+| T-2617 | Enter with no row chosen cancels as before; Esc, ← → and a stray key cancel too | [[ux-decisions\|UX K1]] |
+| T-2618 | in visual mode `s` waits too: j / k move the rows, Enter wraps the range, and j alone still extends | [[ux-decisions\|UX K1]] |
+| T-2619 | a pointer hover chooses a row and a click runs it; both are ignored with no waiting key | [[ux-decisions\|UX K1]] |
+
+^t-packages-editor-src-session-key-hint-move-test-ts
+
 ### [단위] `packages/editor/src/state/selection.test.ts`
 
 선택(03-editor 2). Vitest · 테스트 9개.
@@ -1585,7 +1604,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 22개, 테스트 163개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 22개, 테스트 165개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1646,7 +1665,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [통합] `packages/editor/src/ui/editor-app.test.tsx`
 
-메뉴 바 · 툴바의 블록 아이콘 · 툴바의 호출 블록 아이콘 · 툴바의 감싸기 드롭다운 · 명령 팔레트 · 상태 표시줄 · 키 힌트 · 모달 · 캔버스 자리 · 컨텍스트 메뉴 · 셸의 대화상자와 알림 · 피커(조작 규칙 "호출 블록") · 대화상자 모달 · 확대 · 축소 버튼(M76 Z1) · 화면 언어(R-NFR-04). Vitest + happy-dom · 테스트 50개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
+메뉴 바 · 툴바의 블록 아이콘 · 툴바의 호출 블록 아이콘 · 툴바의 감싸기 드롭다운 · 명령 팔레트 · 상태 표시줄 · 키 힌트 · 모달 · 캔버스 자리 · 컨텍스트 메뉴 · 셸의 대화상자와 알림 · 피커(조작 규칙 "호출 블록") · 대화상자 모달 · 확대 · 축소 버튼(M76 Z1) · 화면 언어(R-NFR-04). Vitest + happy-dom · 테스트 52개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1673,6 +1692,8 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-0303 | 06-web 7: 선택한 것과 가장 최근 알림을 보인다 | - |
 | T-0304 | 09-visual-design 7.1: 편집 모드와 줌을 보인다 | - |
 | T-0306 | 엔진이 힌트를 보일 때라고 하면 둘째 키를 보이고, 그 뒤에 숨긴다 | [[01-requirements#^r-edit\|R-EDIT-04]] |
+| T-2683 | the chosen row is aria-selected, the others are not | [[ux-decisions\|UX K1]] |
+| T-2684 | the pointer over a row chooses it, a click runs it, and pressing keeps the keys on the diagram | [[ux-decisions\|UX K1]] |
 | T-0307 | `?`는 Vim 키와 표준 키의 두 열로 된 키 표를 열고, `Esc`가 닫는다 | [[01-requirements#^r-edit\|R-EDIT-21]] |
 | T-1300 | AriadneNSD에 대하여의 문서 · 저장소 링크는 화면 언어로 표시되고 새 탭으로 열린다 | [[ux-decisions\|UX W4]] |
 | T-1493 | 정보 창은 좁은 모달이고, 맨 위 가운데에 그림 로고 · 문자 로고 · 버전을 나머지보다 먼저 보인다(M74 A1) | - |

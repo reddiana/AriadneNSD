@@ -436,23 +436,67 @@ describe('status bar', () => {
 });
 
 describe('key hint', () => {
+  const rows = [
+    { step: 'i', command: 'block.insert.if' },
+    { step: 'w', command: 'block.wrap.if' },
+  ];
+
   it('T-0306 · R-EDIT-04: lists the second keys when the engine says the hint is due, and hides after', () => {
     const engine = fakeEngine(editCommands);
     renderApp(engine);
     act(() => {
       engine.setChrome({ pendingKeys: 'a' });
     });
-    expect(screen.queryByRole('note')).toBeNull();
+    expect(screen.queryByRole('listbox')).toBeNull();
     act(() => {
-      engine.setChrome({ isKeyHintShown: true, keyHintTitle: 'keyHint.a' });
+      engine.setChrome({ isKeyHintShown: true, keyHintTitle: 'keyHint.a', keyHintRows: rows });
     });
-    const hint = screen.getByRole('note');
+    const hint = screen.getByRole('listbox');
     expect(hint.textContent).toContain('Insert below');
     expect(hint.textContent).toContain('iInsert If Below');
     act(() => {
-      engine.setChrome({ pendingKeys: null, isKeyHintShown: false });
+      engine.setChrome({ pendingKeys: null, isKeyHintShown: false, keyHintRows: [] });
     });
-    expect(screen.queryByRole('note')).toBeNull();
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
+  it('T-2683 · UX K1: the chosen row is aria-selected, the others are not', () => {
+    const engine = fakeEngine(editCommands);
+    renderApp(engine);
+    act(() => {
+      engine.setChrome({ pendingKeys: 'a', isKeyHintShown: true, keyHintRows: rows });
+    });
+    const options = screen.getAllByRole('option');
+    expect(options.map((option) => option.getAttribute('aria-selected'))).toEqual([
+      'false',
+      'false',
+    ]);
+    act(() => {
+      engine.setChrome({ keyHintIndex: 1 });
+    });
+    expect(screen.getAllByRole('option').map((o) => o.getAttribute('aria-selected'))).toEqual([
+      'false',
+      'true',
+    ]);
+  });
+
+  it('T-2684 · UX K1: the pointer over a row chooses it, a click runs it, and pressing keeps the keys on the diagram', () => {
+    const engine = fakeEngine(editCommands);
+    renderApp(engine);
+    act(() => {
+      engine.setChrome({ pendingKeys: 'a', isKeyHintShown: true, keyHintRows: rows });
+    });
+    const optionAt = (index: number): HTMLElement => {
+      const found = screen.getAllByRole('option')[index];
+      if (found === undefined) throw new Error('no such row');
+      return found;
+    };
+    fireEvent.pointerEnter(optionAt(1));
+    expect(engine.hovered).toEqual([1]);
+    // A mouse down on the hint is default-prevented, so the diagram keeps the focus.
+    expect(fireEvent.mouseDown(optionAt(0))).toBe(false);
+    fireEvent.click(optionAt(1));
+    expect(engine.hintRuns).toEqual([1]);
   });
 });
 

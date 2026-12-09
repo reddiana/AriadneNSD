@@ -313,3 +313,34 @@ export function readKey(
   const binding = usable.find((b) => b.keys === stroke);
   return binding === undefined ? { kind: 'unbound', keys: stroke } : { kind: 'command', binding };
 }
+
+/** One row of the key hint: the second key and the command it runs in this context. */
+export type KeyHintRow = { readonly step: string; readonly command: string };
+
+/**
+ * The rows of the key hint of a waiting first key: the second keys that run something in this
+ * mode and selection, in key order. The key reader moves through these rows and the hint draws
+ * them, so both read this one list. Each row runs the same binding `readKey` finds for it.
+ */
+export function keyHintRows(
+  bindings: ReadonlyArray<KeyBinding>,
+  pending: string,
+  context: KeyContext,
+): ReadonlyArray<KeyHintRow> {
+  const rows = new Map<string, KeyHintRow>();
+  for (const binding of bindings) {
+    if (
+      binding.isDisplayOnly === true ||
+      (binding.mode ?? 'normal') !== context.mode ||
+      (binding.selection !== undefined && binding.selection !== context.selection) ||
+      !binding.keys.startsWith(`${pending} `)
+    ) {
+      continue;
+    }
+    const step = binding.keys.slice(pending.length + 1);
+    if (!rows.has(step)) {
+      rows.set(step, { step, command: binding.command });
+    }
+  }
+  return [...rows.values()].sort((a, b) => a.step.localeCompare(b.step));
+}

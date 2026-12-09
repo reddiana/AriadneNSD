@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { KeyInput } from './keys';
-import { keyBindings, keysOf, readKey, strokeOf } from './keys';
+import { keyBindings, keyHintRows, keysOf, readKey, strokeOf } from './keys';
 
 const key = (code: string, modifiers: Partial<KeyInput> = {}): KeyInput => ({
   code,
@@ -112,6 +112,60 @@ describe('reading keys (03-editor 4)', () => {
       } else {
         // A selection-specific binding must come before any general binding of the same key.
         expect(generalKeys.has(modeKey), contextKey).toBe(false);
+      }
+    }
+  });
+});
+
+describe('the second keys of the key hint', () => {
+  const secondKeys = keyBindings
+    .filter((binding) => binding.isDisplayOnly !== true && binding.keys.includes(' '))
+    .map((binding) => binding.keys.split(' ')[1] ?? '');
+
+  it('T-2680 · UX K1: no second key is j, k, ↑, ↓ or Enter, which move and run the rows of the hint', () => {
+    expect(secondKeys.length).toBeGreaterThan(20);
+    for (const second of secondKeys) {
+      expect(['j', 'k', 'ArrowUp', 'ArrowDown', 'Enter']).not.toContain(second);
+    }
+  });
+
+  it('T-2681 · UX K1: Case is `a s`, `A s` and `s s`, and `k` after them is no key', () => {
+    const blocks = { mode: 'normal' as const, selection: 'blocks' as const };
+    const visual = { mode: 'visual' as const, selection: 'blocks' as const };
+    for (const [first, command, context] of [
+      ['a', 'block.insert.case', blocks],
+      ['A', 'block.insertBefore.case', blocks],
+      ['s', 'block.wrap.case', blocks],
+      ['s', 'block.wrap.case', visual],
+    ] as const) {
+      expect(readKey(keyBindings, first, 's', context)).toMatchObject({
+        kind: 'command',
+        binding: { command },
+      });
+      expect(readKey(keyBindings, first, 'k', context)).toMatchObject({ kind: 'cancelled' });
+    }
+  });
+
+  it('T-2682 · UX K1: the rows of the hint are the second keys that run in that mode and selection, in key order', () => {
+    const onHead = { mode: 'normal' as const, selection: 'head' as const };
+    const blocks = { mode: 'normal' as const, selection: 'blocks' as const };
+    const visual = { mode: 'visual' as const, selection: 'blocks' as const };
+    expect(keyHintRows(keyBindings, 'd', onHead)).toEqual([
+      { step: 'd', command: 'diagram.removeHead' },
+      { step: 's', command: 'block.unwrap' },
+    ]);
+    expect(keyHintRows(keyBindings, 'd', blocks)[0]).toEqual({ step: 'd', command: 'edit.cut' });
+    expect(keyHintRows(keyBindings, 's', visual).map((row) => row.step)).not.toContain('p');
+    expect(keyHintRows(keyBindings, 'x', blocks)).toEqual([]);
+    // Every row runs, in readKey, the command the row names.
+    for (const first of ['a', 'A', 's', 'c', 'd', 'y', 'z', 'g', '[', ']']) {
+      for (const context of [blocks, onHead, visual]) {
+        for (const row of keyHintRows(keyBindings, first, context)) {
+          expect(readKey(keyBindings, first, row.step, context)).toMatchObject({
+            kind: 'command',
+            binding: { command: row.command },
+          });
+        }
       }
     }
   });
