@@ -80,7 +80,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 ## 이번과 다음 세션에 할 것
 
-- [ ] 상황실: 브랜치 `claude/directory-case-8d362a`(`058ed8e`, 세션 기록 한 개)를 `main`에 merge하고 `chronicles/sessions/README.md`에 `2026-12-09-02-directory-verified-case` 줄을 더함(메인테이너의 허락을 받은 뒤). `main` push와 Obsidian 0.1.0 · 웹 v0.10.0 · skill-v0.9.1 Release는 버전 체계 브랜치(`claude/versioning-00b016`)의 CI 뒤에 메인테이너께 여쭘
+- [ ] 상황실: 브랜치 `claude/directory-case-8d362a`(`058ed8e`, 세션 기록 한 개)를 `main`에 merge하고 `chronicles/sessions/README.md`에 `2026-12-09-03-directory-verified-case` 줄을 더함(메인테이너의 허락을 받은 뒤). `main` push와 Obsidian 0.1.0 · 웹 v0.10.0 · skill-v0.9.1 Release는 버전 체계 브랜치(`claude/versioning-00b016`)의 CI 뒤에 메인테이너께 여쭘
 - [ ] UX 문서 반영(PR #2)의 뒤: 촬영 스크립트의 선택 테두리를 고친 브랜치 `claude/wizardly-newton-3ikl2s`(PR 아직 없음, 그림 `interaction-drag-call-icon.png` 다시 찍음)를 지켜보고 merge. 메인테이너: PC에서 `pnpm --filter @ariadne-nsd/web doc-shots`를 돌려 클라우드에서 찍은 두 그림의 글꼴을 맞출지 → [[2026-12-05-10-docs-sync-ux]]
 - [ ] 새 `CLAUDE.md` · skill로 여는 첫 상황실: `session-start` skill이 불리는지, 시작 때 실리는 양을 `/context`로 확인 → [[2026-12-05-09-control-room-bureau-trim]]
 
