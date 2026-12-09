@@ -1466,7 +1466,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [단위] `packages/editor/src/input/keys.test.ts`
 
-reading keys (03-editor 4) · the second keys of the key hint. Vitest · 테스트 12개.
+키 읽기(03-editor 4) · 키 힌트의 둘째 키. Vitest · 테스트 12개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1479,9 +1479,9 @@ reading keys (03-editor 4) · the second keys of the key hint. Vitest · 테스�
 | T-0250 | 08-keymap: 범위(`v`)에서 `d`는 바로 잘라내고, `s`는 종류를 기다린다 | - |
 | T-0251 | 03-editor 4: 키 표는 명령마다 보일 키를 준다 | - |
 | T-2310 | 키 표에서 키와 맥락이 같은 바인딩은 둘 이상 없다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
-| T-2907 | no second key is j, k, ↑, ↓ or Enter, which move and run the rows of the hint | [[ux-decisions\|UX K1]] |
-| T-2908 | Case is `a s`, `A s` and `s s`, and `k` after them is no key | [[ux-decisions\|UX K1]] |
-| T-2909 | the rows of the hint are the second keys that run in that mode and selection, in key order | [[ux-decisions\|UX K1]] |
+| T-2907 | 둘째 키에는 키 힌트의 줄을 옮기고 실행하는 `j` · `k` · `↑` · `↓` · `Enter`가 없다 | [[ux-decisions\|UX K1]] |
+| T-2908 | Case는 `a s` · `A s` · `s s`이고, 그 뒤의 `k`는 없는 키다 | [[ux-decisions\|UX K1]] |
+| T-2909 | 키 힌트의 줄은 그 모드와 선택에서 실행되는 둘째 키를 키 순서로 모은 것이다 | [[ux-decisions\|UX K1]] |
 
 ^t-packages-editor-src-input-keys-test-ts
 
@@ -1544,17 +1544,17 @@ Esc는 누를 때마다 한 단계 바깥, 선택한 것을 담은 블록을 선
 
 ### [단위] `packages/editor/src/session/key-hint-move.test.ts`
 
-choosing a row of the key hint (08-keymap, UX K1). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[ux-decisions|UX K1]].
+키 힌트의 줄 고르기(08-keymap, UX K1). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[ux-decisions|UX K1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2900 | j / ↓ choose from the top, k / ↑ from the bottom, and both go around at the ends | [[ux-decisions\|UX K1]] |
-| T-2901 | a move key before 0.4 s shows the hint at once, also with the hint setting off | [[ux-decisions\|UX K1]] |
-| T-2902 | Enter runs the chosen row like its second key, so Case is `a s` and nothing is chosen at first | [[ux-decisions\|UX K1]] |
-| T-2903 | Enter follows the selection: on a header `d` offers the header rows, not the cut | [[ux-decisions\|UX K1]] |
-| T-2904 | Enter with no row chosen cancels as before; Esc, ← → and a stray key cancel too | [[ux-decisions\|UX K1]] |
-| T-2905 | in visual mode `s` waits too: j / k move the rows, Enter wraps the range, and j alone still extends | [[ux-decisions\|UX K1]] |
-| T-2906 | a pointer hover chooses a row and a click runs it; both are ignored with no waiting key | [[ux-decisions\|UX K1]] |
+| T-2900 | `j` / `↓`는 맨 위 줄부터, `k` / `↑`는 맨 아래 줄부터 고르고, 둘 다 끝에서 순환한다 | [[ux-decisions\|UX K1]] |
+| T-2901 | 0.4초 전에 누른 이동 키는 키 힌트를 바로 띄운다. 키 힌트를 끈 설정에서도 같다 | [[ux-decisions\|UX K1]] |
+| T-2902 | `Enter`는 고른 줄을 그 둘째 키처럼 실행한다. Case는 `a s`이고, 처음에는 고른 줄이 없다 | [[ux-decisions\|UX K1]] |
+| T-2903 | `Enter`는 선택을 따른다: 헤더에서 `d`는 잘라내기가 아니라 헤더의 줄을 보인다 | [[ux-decisions\|UX K1]] |
+| T-2904 | 고른 줄 없는 `Enter`는 전처럼 그만두기다. `Esc`, `←` `→`, 맞지 않는 키도 그만두기다 | [[ux-decisions\|UX K1]] |
+| T-2905 | 영역 선택에서도 `s`는 기다린다: `j` / `k`는 줄을 옮기고 `Enter`는 범위를 감싸며, `s` 없는 `j`는 여전히 범위를 넓힌다 | [[ux-decisions\|UX K1]] |
+| T-2906 | 포인터를 올리면 줄을 고르고 클릭하면 실행한다. 기다리는 키가 없으면 둘 다 무시한다 | [[ux-decisions\|UX K1]] |
 
 ^t-packages-editor-src-session-key-hint-move-test-ts
 
@@ -1666,7 +1666,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [통합] `packages/editor/src/ui/editor-app.test.tsx`
 
-menu bar · toolbar block icons · toolbar call block icon · toolbar wrap dropdown · command palette · status bar · key hint · modals · canvas slot · context menu · dialogs and notices from the shell · picker (interaction rules "호출 블록") · the dialog modal · the zoom buttons (M76 Z1) · screen language (R-NFR-04) · popup list keys by their place on the keyboard. Vitest + happy-dom · 테스트 57개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
+메뉴 바 · 툴바의 블록 아이콘 · 툴바의 호출 블록 아이콘 · 툴바의 감싸기 드롭다운 · 명령 팔레트 · 상태 표시줄 · 키 힌트 · 모달 · 캔버스 자리 · 컨텍스트 메뉴 · 셸의 대화상자와 알림 · 피커(조작 규칙 "호출 블록") · 대화상자 모달 · 확대 · 축소 버튼(M76 Z1) · 화면 언어(R-NFR-04) · 팝업 목록의 키를 자판의 위치로. Vitest + happy-dom · 테스트 57개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1693,8 +1693,8 @@ menu bar · toolbar block icons · toolbar call block icon · toolbar wrap dropd
 | T-0303 | 06-web 7: 선택한 것과 가장 최근 알림을 보인다 | - |
 | T-0304 | 09-visual-design 7.1: 편집 모드와 줌을 보인다 | - |
 | T-0306 | 엔진이 힌트를 보일 때라고 하면 둘째 키를 보이고, 그 뒤에 숨긴다 | [[01-requirements#^r-edit\|R-EDIT-04]] |
-| T-2910 | the chosen row is aria-selected, the others are not | [[ux-decisions\|UX K1]] |
-| T-2911 | the pointer over a row chooses it, a click runs it, and pressing keeps the keys on the diagram | [[ux-decisions\|UX K1]] |
+| T-2910 | 고른 줄은 `aria-selected`이고 다른 줄은 아니다 | [[ux-decisions\|UX K1]] |
+| T-2911 | 포인터를 올린 줄이 골라지고 클릭하면 실행하며, 누르는 동안 키는 다이어그램에 남는다 | [[ux-decisions\|UX K1]] |
 | T-0307 | `?`는 Vim 키와 표준 키의 두 열로 된 키 표를 열고, `Esc`가 닫는다 | [[01-requirements#^r-edit\|R-EDIT-21]] |
 | T-1300 | AriadneNSD에 대하여의 문서 · 저장소 링크는 화면 언어로 표시되고 새 탭으로 열린다 | [[ux-decisions\|UX W4]] |
 | T-1493 | 정보 창은 좁은 모달이고, 맨 위 가운데에 그림 로고 · 문자 로고 · 버전을 나머지보다 먼저 보인다(M74 A1) | - |
@@ -1722,11 +1722,11 @@ menu bar · toolbar block icons · toolbar call block icon · toolbar wrap dropd
 | T-1514 | 트랙패드의 작은 움직임은 모여서 한 단계가 되고, 가로로만 굴린 휠은 아무것도 하지 않는다 | - |
 | T-1515 | 한계에서 굴린 휠도 명령을 실행하므로, 상태 표시줄이 까닭을 알린다 | [[ux-decisions\|UX DD1]] |
 | T-1525 | 아직 고르지 않았으면 환경 설정은 브라우저 언어를 보이고, 영어를 고를 수 있다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
-| T-2912 | a menu bar menu moves with j / k by code and goes around; Ctrl+j does not move; the closed title row ignores j | [[ux-decisions\|UX K2]] |
-| T-2913 | in a menu bar menu l opens a submenu and h closes it, by code, like → and ← | [[ux-decisions\|UX K2]] |
-| T-2914 | the toolbar wrap list moves with j / k and goes around | [[ux-decisions\|UX K2]] |
-| T-2915 | the ☰ menu moves with j / k, opens a menu with l and closes it with h | [[ux-decisions\|UX K2]] |
-| T-2916 | the Method picker reads j / k and digits by code, and not with Ctrl | [[ux-decisions\|UX K2]] |
+| T-2912 | 메뉴 바의 메뉴는 자판의 위치로 읽은 `j` / `k`로 옮기고 끝에서 순환한다. `Ctrl`+`j`는 옮기지 않고, 닫힌 메뉴 제목 줄은 `j`를 읽지 않는다 | [[ux-decisions\|UX K2]] |
+| T-2913 | 메뉴 바의 메뉴에서 자판의 위치로 읽은 `l`은 하위 메뉴를 열고 `h`는 닫는다(`→` · `←`와 같음) | [[ux-decisions\|UX K2]] |
+| T-2914 | 툴바의 감싸기 목록은 `j` / `k`로 옮기고 끝에서 순환한다 | [[ux-decisions\|UX K2]] |
+| T-2915 | ☰ 메뉴는 `j` / `k`로 옮기고 `l`로 메뉴를 열고 `h`로 닫는다 | [[ux-decisions\|UX K2]] |
+| T-2916 | Method를 고르는 목록은 `j` / `k`와 숫자를 자판의 위치로 읽고, `Ctrl`과 함께면 읽지 않는다 | [[ux-decisions\|UX K2]] |
 
 ^t-packages-editor-src-ui-editor-app-test-tsx
 
@@ -1937,7 +1937,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0924 | 화살표 키로 두 쪽을 오가고, Esc는 답 없이 닫는다 | [[ux-decisions\|UX BS1]] |
 | T-0925 | 브라우저 쪽은 이름 · 고친 때 · 크기를 보이고, 첫 줄이 선택되어 있다 | [[ux-decisions\|UX BS3]] |
 | T-0926 | j k와 화살표로 선택하고 끝에서 반대쪽 끝으로 순환하며, Enter와 더블클릭으로 연다 | [[ux-decisions\|UX BS3]], [[ux-decisions\|UX K2]] |
-| T-2917 | the document list reads j / k by code (also under a Korean input method) and not with Ctrl or Alt | [[ux-decisions\|UX K2]] |
+| T-2917 | 문서 목록은 `j` / `k`를 자판의 위치로 읽고(한글 입력 상태에서도), `Ctrl` · `Alt`와 함께면 읽지 않는다 | [[ux-decisions\|UX K2]] |
 | T-0927 | 버튼으로 이름 바꾸기 · 내보내기 · 삭제 · 모두 내보내기 · 가져오기를 한다 | [[ux-decisions\|UX BS3]], [[ux-decisions\|UX BS4]] |
 | T-0928 | 브라우저에 문서가 없으면 그렇다고 알리고, 열기와 내보내기를 막는다 | [[ux-decisions\|UX BS3]] |
 | T-0929 | 저장은 이름을 묻고 경고를 보이며, 줄을 선택하면 그 이름이 채워진다 | [[01-requirements#^r-web\|R-WEB-09]], [[ux-decisions\|UX BS4]] |
