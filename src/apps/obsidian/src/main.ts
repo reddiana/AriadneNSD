@@ -130,7 +130,6 @@ export default class AriadneNsdPlugin extends Plugin {
             item
               .setTitle(text('edit'))
               .setIcon('pencil')
-              .setSection('system')
               .onClick(() => {
                 void this.openDiagram(file);
               }),

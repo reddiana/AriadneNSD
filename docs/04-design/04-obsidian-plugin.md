@@ -85,7 +85,7 @@ sequenceDiagram
 - 이 요구사항이 나온 이유:
 	- drawio-obsidian은 편집을 마쳐도 노트를 다시 열어야 바뀐 그림이 보인다. 사용자는 이 때문에 [obsidian-refresh-any-view](https://github.com/mnaoumov/obsidian-refresh-any-view) 플러그인을 따로 쓰고 있다. AriadneNSD는 별도 플러그인 없이 갱신되어야 한다.
 
-**그림 컨텍스트 메뉴 ([[01-requirements#^r-obs|R-OBS-02]]):** Obsidian의 공개 API인 `file-menu` 이벤트를 구독해 기존 컨텍스트 메뉴에 항목을 더합니다. 노트의 그림 우클릭은 `source`가 `link-context-menu`, 파일 목록 우클릭은 `file-explorer-context-menu`로 옵니다. 항목은 `setSection('system')`으로 system 구역(기본 앱에서 열기, 폴더에서 보기 …)의 맨 아래에 둡니다. 그 바로 아래가 삭제 항목이 있는 danger 구역입니다.
+**그림 컨텍스트 메뉴 ([[01-requirements#^r-obs|R-OBS-02]]):** Obsidian의 공개 API인 `file-menu` 이벤트를 구독해 기존 컨텍스트 메뉴에 항목을 더합니다. 노트의 그림 우클릭은 `source`가 `link-context-menu`, 파일 목록 우클릭은 `file-explorer-context-menu`로 옵니다. 항목은 구역을 정하지 않고 둡니다. 그러면 Obsidian이 다른 플러그인의 항목과 함께 메뉴의 아래, 삭제 항목이 있는 danger 구역 바로 위에 놓습니다. 노트 편집 화면의 "Insert new NS diagram"(`editor-menu`)도 같은 자리라, 두 메뉴에서 이 플러그인의 항목이 같은 곳에 보입니다 → [[ux-decisions#OB5. 우클릭 메뉴 항목의 자리|OB5]]
 - DOM의 `contextmenu` 이벤트를 가로채면 Obsidian의 기존 메뉴가 모두 사라집니다. 그래서 `file-menu` 이벤트를 씁니다. 이 부분은 비공개 내부 API에 기대지 않습니다.
 - 같은 구역에 항목을 넣는 다른 플러그인이 있으면 우리 항목이 그 뒤로 밀릴 수 있습니다.
 - 메뉴 항목의 위치:
@@ -157,7 +157,7 @@ sequenceDiagram
 - 파일 목록에서 `.ns.svg`를 열면 NS 다이어그램 탭으로, 일반 `.svg`는 그림으로 열린다(`setViewState` 래퍼). 다른 플러그인이 `svg` 확장자를 가져간 볼트(drawio-obsidian)에서도 `.ns.svg`는 NS 다이어그램 탭으로, 일반 `.svg`는 그 플러그인으로 열린다(`app.viewRegistry.typeByExtension`).
 - 노트에 넣은 `.ns.svg`를 탭에서 고쳐 저장하면, 그 노트를 다시 열지 않아도 그림이 바뀐다(`.internal-embed`의 `src`와 그 안의 `<img>`).
 - NS 다이어그램 탭에서 우클릭한 메뉴와 대화 상자가 마우스 자리 · 창 가운데에 뜬다. Obsidian은 탭(`.workspace-leaf`)에 `contain: strict`를 주어 `position: fixed`의 기준을 탭으로 바꾸므로, `styles.css`가 우리 탭에서만 그것을 푼다.
-- 노트의 그림과 파일 목록의 `.ns.svg`를 우클릭하면 "Edit NS diagram"이 system 구역의 맨 아래에 있다.
+- 노트의 그림과 파일 목록의 `.ns.svg`를 우클릭하면 "Edit NS diagram"이, 노트의 빈 자리를 우클릭하면 "Insert new NS diagram"이 메뉴 아래쪽 삭제 항목 위(플러그인 항목의 자리)에 있다.
 
 ## 8. 모듈
 
