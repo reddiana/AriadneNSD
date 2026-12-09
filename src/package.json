@@ -7,7 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm deps && pnpm test && pnpm test-list:check && pnpm schema-doc:check && pnpm co-change:check",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm deps && pnpm test && pnpm test-list:check && pnpm schema-doc:check && pnpm co-change:check && pnpm versions && pnpm versions:test",
     "coverage": "node scripts/coverage.mjs",
     "coverage:check": "node scripts/coverage.mjs --check",
     "test-list": "node scripts/test-list.mjs",
@@ -18,6 +18,8 @@
     "co-change": "node scripts/co-change.mjs",
     "co-change:write": "node scripts/co-change.mjs --write",
     "co-change:check": "node scripts/co-change.mjs --check",
+    "versions": "node scripts/versions.mjs",
+    "versions:test": "node --test scripts/versions.test.mjs",
     "typecheck": "pnpm -r --parallel typecheck",
     "lint": "eslint . && node --test eslint-rules/block-kind-compare.test.js",
     "format": "prettier --write .",

@@ -1,0 +1,80 @@
+{
+  "about": "버전의 단위(ADR-0063). 단위마다 버전을 적은 파일, 번들되는 소스의 범위(scope), core를 번들하는지, 배포가 push인지 Release인지. 경로는 저장소 맨 위 기준의 glob(*, **, {a,b}). 범위 안의 파일이나 core의 버전이 그 단위의 버전을 마지막으로 바꾼 커밋 뒤에 바뀌었는데 버전이 그대로면 scripts/versions.mjs(pnpm versions)가 알린다. 테스트 · 촬영 · 녹화 · 성능 스크립트처럼 배포되지 않는 것은 범위에서 빠진다(exclude). 사람이 읽는 설명은 src/README.md '판을 낼 때'.",
+  "exclude": [
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/*.bench.*",
+    "**/*.script.*",
+    "**/e2e/**",
+    "**/testing/**",
+    "**/test-support.*"
+  ],
+  "units": [
+    {
+      "id": "core",
+      "about": "함께 쓰는 세 패키지. 번들하는 셸이 이 번호를 따라 오른다. 태그와 Release는 없다",
+      "versionFiles": [
+        "src/packages/core/package.json",
+        "src/packages/editor/package.json",
+        "src/packages/fonts/package.json"
+      ],
+      "scope": [
+        "src/packages/core/{src,schema,nsd,pdf}/**",
+        "src/packages/editor/src/**",
+        "src/packages/fonts/{src,node,browser,assets}/**"
+      ],
+      "bundlesCore": false,
+      "deploy": "push",
+      "tagPrefix": null
+    },
+    {
+      "id": "web",
+      "about": "사이트의 /app/. 갤러리(/gallery/)도 사이트의 일부라 그 코드가 범위에 든다. 사용법(apps/manual)은 문서라 범위 밖",
+      "versionFiles": ["src/apps/web/package.json"],
+      "scope": [
+        "src/apps/web/{src,guide,privacy}/**",
+        "src/apps/web/{index.html,vite.config.ts}",
+        "src/apps/gallery/{pages,generated}/**",
+        "src/apps/gallery/build.mjs"
+      ],
+      "bundlesCore": true,
+      "deploy": "push",
+      "tagPrefix": "v"
+    },
+    {
+      "id": "skill",
+      "about": "Claude skill. 웹의 공유 링크 모듈만 쓰므로 웹 전체가 아니라 그 파일 하나만 범위에 든다. 마켓플레이스 파일은 저장소 맨 위에 있다",
+      "versionFiles": [
+        "src/skills/ariadne-nsd/package.json",
+        "src/skills/ariadne-nsd/plugin/.claude-plugin/plugin.json"
+      ],
+      "scope": [
+        "src/skills/ariadne-nsd/{src,scripts,plugin}/**",
+        "src/skills/ariadne-nsd/vite.config.ts",
+        "src/apps/web/src/files/share-link.ts",
+        ".claude-plugin/**"
+      ],
+      "bundlesCore": true,
+      "deploy": "push",
+      "tagPrefix": "skill-v"
+    },
+    {
+      "id": "obsidian",
+      "about": "Obsidian 플러그인. Release로만 배포하므로 push 때는 검사하지 않고 Release 때 태그를 검사한다. 태그에 v가 없다",
+      "versionFiles": [
+        "src/apps/obsidian/package.json",
+        "src/apps/obsidian/manifest.json",
+        "manifest.json"
+      ],
+      "versionKeyFiles": ["versions.json"],
+      "scope": [
+        "src/apps/obsidian/src/**",
+        "src/apps/obsidian/{styles.css,vite.config.ts}",
+        "src/apps/obsidian/scripts/assets.mjs"
+      ],
+      "bundlesCore": true,
+      "deploy": "release",
+      "tagPrefix": ""
+    }
+  ]
+}
