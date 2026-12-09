@@ -14,20 +14,42 @@ export type SetViewStateHost = {
   setViewState: (this: unknown, state: ViewStateLike, eState?: unknown) => Promise<void>;
 };
 
-/** Obsidian's view type for pictures, the one `.svg` files open with. */
+/** Obsidian's view type for pictures, the one `.svg` files open with by default. */
 export const imageViewType = 'image';
 
+/** The part of `app` that says which view opens each extension (`viewRegistry`, private). */
+export type ViewRegistryHost = {
+  readonly viewRegistry?: { readonly typeByExtension?: Readonly<Record<string, string>> };
+};
+
 /**
- * The state with its type changed to `viewType` when it opens an `.ns.svg` file in the image
- * view; any other state as it is (plain `.svg` keeps opening as a picture, R-OBS-06).
+ * The view types an `.svg` file can be opened with now: Obsidian's picture view, and the view
+ * another plugin put on the `svg` extension in its place (drawio-obsidian does). Read each time,
+ * because plugins load and unload.
+ */
+export function svgViewTypes(app: object): ReadonlySet<string> {
+  const registered = (app as ViewRegistryHost).viewRegistry?.typeByExtension?.svg;
+  return new Set(registered === undefined ? [imageViewType] : [imageViewType, registered]);
+}
+
+/**
+ * The state with its type changed to `viewType` when it opens an `.ns.svg` file in one of the
+ * `svgTypes` (the views `.svg` opens with); any other state as it is. Plain `.svg` keeps opening
+ * as before (R-OBS-06), and side views that name the file (outline, backlinks) are left alone.
  */
 export function redirectedState(
   state: ViewStateLike,
   viewType: string,
   isNsPath: (path: string) => boolean,
+  svgTypes: ReadonlySet<string>,
 ): ViewStateLike {
   const file = state.state?.file;
-  if (state.type === imageViewType && typeof file === 'string' && isNsPath(file)) {
+  if (
+    state.type !== viewType &&
+    svgTypes.has(state.type) &&
+    typeof file === 'string' &&
+    isNsPath(file)
+  ) {
     return { ...state, type: viewType };
   }
   return state;
@@ -35,17 +57,19 @@ export function redirectedState(
 
 /**
  * Wraps `setViewState` so `.ns.svg` opens in our view (R-OBS-05): registering the extension
- * `ns.svg` has no effect, because Obsidian takes only the part after the last dot. Returns the
- * function that puts the original back (on unload).
+ * `ns.svg` has no effect, because Obsidian takes only the part after the last dot. `svgTypes`
+ * gives the views `.svg` opens with at the moment of the call. Returns the function that puts
+ * the original back (on unload).
  */
 export function wrapSetViewState(
   host: SetViewStateHost,
   viewType: string,
   isNsPath: (path: string) => boolean,
+  svgTypes: () => ReadonlySet<string>,
 ): () => void {
   const original = host.setViewState;
   host.setViewState = function (this: unknown, state, eState) {
-    return original.call(this, redirectedState(state, viewType, isNsPath), eState);
+    return original.call(this, redirectedState(state, viewType, isNsPath, svgTypes()), eState);
   };
   return () => {
     host.setViewState = original;

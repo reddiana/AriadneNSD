@@ -2,19 +2,25 @@
 import { describe, expect, it } from 'vitest';
 
 import type { SetViewStateHost, ViewStateLike } from './internals';
-import { redirectedState, refreshEmbeds, wrapSetViewState } from './internals';
+import { redirectedState, refreshEmbeds, svgViewTypes, wrapSetViewState } from './internals';
 import { isNsSvgPath } from './paths';
 
 describe('opening .ns.svg in the NS diagram tab (R-OBS-05, R-OBS-06)', () => {
-  it('T-2570: the image view of an .ns.svg becomes our view; other states stay', () => {
+  const svgTypes = new Set(['image', 'diagrams-view']);
+
+  it('T-2570: an .ns.svg opening in a view .svg opens with becomes our view; other states stay', () => {
     const ns: ViewStateLike = { type: 'image', state: { file: 'a/b.ns.svg' } };
-    expect(redirectedState(ns, 'ns', isNsSvgPath).type).toBe('ns');
-    expect(redirectedState(ns, 'ns', isNsSvgPath).state).toEqual({ file: 'a/b.ns.svg' });
-    const plain: ViewStateLike = { type: 'image', state: { file: 'plain.svg' } };
-    expect(redirectedState(plain, 'ns', isNsSvgPath)).toBe(plain);
-    const markdown: ViewStateLike = { type: 'markdown', state: { file: 'x.ns.svg' } };
-    expect(redirectedState(markdown, 'ns', isNsSvgPath)).toBe(markdown);
-    expect(redirectedState({ type: 'image' }, 'ns', isNsSvgPath).type).toBe('image');
+    expect(redirectedState(ns, 'ns', isNsSvgPath, svgTypes).type).toBe('ns');
+    expect(redirectedState(ns, 'ns', isNsSvgPath, svgTypes).state).toEqual({ file: 'a/b.ns.svg' });
+    // Another plugin's view on the svg extension (drawio-obsidian) is redirected too.
+    const drawio: ViewStateLike = { type: 'diagrams-view', state: { file: 'a.ns.svg' } };
+    expect(redirectedState(drawio, 'ns', isNsSvgPath, svgTypes).type).toBe('ns');
+    const plain: ViewStateLike = { type: 'diagrams-view', state: { file: 'plain.svg' } };
+    expect(redirectedState(plain, 'ns', isNsSvgPath, svgTypes)).toBe(plain);
+    // A side view that names the file (outline, backlinks) stays.
+    const outline: ViewStateLike = { type: 'outline', state: { file: 'x.ns.svg' } };
+    expect(redirectedState(outline, 'ns', isNsSvgPath, svgTypes)).toBe(outline);
+    expect(redirectedState({ type: 'image' }, 'ns', isNsSvgPath, svgTypes).type).toBe('image');
   });
 
   it('T-2571: the wrapper passes the changed state on, and unloading puts the original back', async () => {
@@ -24,12 +30,22 @@ describe('opening .ns.svg in the NS diagram tab (R-OBS-05, R-OBS-06)', () => {
       return Promise.resolve();
     };
     const host: SetViewStateHost = { setViewState: original };
-    const restore = wrapSetViewState(host, 'ns', isNsSvgPath);
+    const restore = wrapSetViewState(host, 'ns', isNsSvgPath, () => svgTypes);
     await host.setViewState({ type: 'image', state: { file: 'a.ns.svg' } });
     await host.setViewState({ type: 'image', state: { file: 'a.svg' } });
     expect(seen).toEqual(['true:ns', 'true:image']);
     restore();
     expect(host.setViewState).toBe(original);
+  });
+
+  it('T-2586: the views .svg opens with are the picture view and the one registered for svg', () => {
+    expect([...svgViewTypes({})]).toEqual(['image']);
+    expect([
+      ...svgViewTypes({ viewRegistry: { typeByExtension: { svg: 'diagrams-view' } } }),
+    ]).toEqual(['image', 'diagrams-view']);
+    expect([...svgViewTypes({ viewRegistry: { typeByExtension: { svg: 'image' } } })]).toEqual([
+      'image',
+    ]);
   });
 });
 

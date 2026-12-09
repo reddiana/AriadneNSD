@@ -21,12 +21,12 @@ status: 생성됨
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 309 | - | 344 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 50 | 92 | - | 163 |
 | [[#5. 파일\|파일]] | 14 | 172 | 305 | - | 491 |
-| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 5 | 26 | - | 31 |
+| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 5 | 27 | - | 32 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 19 | - | 19 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 180 | - | 182 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 298 | 1475 | 5 | 1860 |
+| 합계 | 82 | 298 | 1476 | 5 | 1861 |
 
 ## 읽는 법
 
@@ -2896,7 +2896,7 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 
 ## 6. Obsidian 플러그인
 
-`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 8개, 테스트 31개.
+`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 8개, 테스트 32개.
 
 ### [통합] `apps/obsidian/src/ns-view.test.ts`
 
@@ -2961,12 +2961,13 @@ the editor's lists in Obsidian (ADR-0033). Vitest · 테스트 4개.
 
 ### [단위] `apps/obsidian/src/internals.test.ts`
 
-opening .ns.svg in the NS diagram tab (R-OBS-05, R-OBS-06) · pictures in notes follow the file (R-OBS-04). Vitest + happy-dom · 테스트 3개. 파일 전체가 확인하는 것: [[01-requirements#^r-obs|R-OBS-05]], [[01-requirements#^r-obs|R-OBS-06]], [[01-requirements#^r-obs|R-OBS-04]].
+opening .ns.svg in the NS diagram tab (R-OBS-05, R-OBS-06) · pictures in notes follow the file (R-OBS-04). Vitest + happy-dom · 테스트 4개. 파일 전체가 확인하는 것: [[01-requirements#^r-obs|R-OBS-05]], [[01-requirements#^r-obs|R-OBS-06]], [[01-requirements#^r-obs|R-OBS-04]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2570 | the image view of an .ns.svg becomes our view; other states stay | - |
+| T-2570 | an .ns.svg opening in a view .svg opens with becomes our view; other states stay | - |
 | T-2571 | the wrapper passes the changed state on, and unloading puts the original back | - |
+| T-2586 | the views .svg opens with are the picture view and the one registered for svg | - |
 | T-2572 | every picture of the changed file in every tab gets the new URL, others stay | - |
 
 ^t-apps-obsidian-src-internals-test-ts

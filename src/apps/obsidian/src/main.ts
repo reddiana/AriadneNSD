@@ -20,7 +20,7 @@ import { readAppearance } from './appearance';
 import { createSaveFonts, registerScreenFont } from './fonts';
 import { paletteCommands } from './host-lists';
 import type { EmbedRoot } from './internals';
-import { refreshEmbeds, wrapSetViewState } from './internals';
+import { refreshEmbeds, svgViewTypes, wrapSetViewState } from './internals';
 import { shellText } from './messages';
 import { NsDiagramView, nsViewType } from './ns-view';
 import type { InsertTarget } from './pending-inserts';
@@ -102,8 +102,11 @@ export default class AriadneNsdPlugin extends Plugin {
           fileClosed: (file) => this.fileClosed(file),
         }),
     );
-    // `.ns.svg` opens in our tab, plain `.svg` as a picture (R-OBS-05, R-OBS-06).
-    this.register(wrapSetViewState(Leaf.prototype, nsViewType, isNsSvgPath));
+    // `.ns.svg` opens in our tab, whichever view `.svg` would open with (Obsidian's picture view, or
+    // another plugin's such as drawio-obsidian); plain `.svg` as before (R-OBS-05, R-OBS-06).
+    this.register(
+      wrapSetViewState(Leaf.prototype, nsViewType, isNsSvgPath, () => svgViewTypes(this.app)),
+    );
 
     this.registerEvent(
       this.app.workspace.on('css-change', () => {

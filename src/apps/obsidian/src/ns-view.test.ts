@@ -66,7 +66,9 @@ describe('the NS diagram tab (04-obsidian-plugin 1 · 4)', () => {
     await view.onLoadFile(viewFile);
     expect(view.handle?.status().dirty).toBe(false);
     // React renders the editor UI a tick after `onLoadFile`.
-    await vi.waitFor(() => { expect(view.contentEl.querySelector('.ans-app')).not.toBeNull(); });
+    await vi.waitFor(() => {
+      expect(view.contentEl.querySelector('.ans-app')).not.toBeNull();
+    });
     expect(started).toHaveLength(1);
     expect(vault.writes).toEqual([]);
     await view.onUnloadFile(viewFile);

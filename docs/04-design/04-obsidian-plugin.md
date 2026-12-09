@@ -154,7 +154,7 @@ sequenceDiagram
 
 1장의 비공개 내부 API에 기대는 것들입니다. Obsidian을 새 버전으로 올린 뒤 직접 확인합니다.
 
-- 파일 목록에서 `.ns.svg`를 열면 NS 다이어그램 탭으로, 일반 `.svg`는 그림으로 열린다(`setViewState` 래퍼).
+- 파일 목록에서 `.ns.svg`를 열면 NS 다이어그램 탭으로, 일반 `.svg`는 그림으로 열린다(`setViewState` 래퍼). 다른 플러그인이 `svg` 확장자를 가져간 볼트(drawio-obsidian)에서도 `.ns.svg`는 NS 다이어그램 탭으로, 일반 `.svg`는 그 플러그인으로 열린다(`app.viewRegistry.typeByExtension`).
 - 노트에 넣은 `.ns.svg`를 탭에서 고쳐 저장하면, 그 노트를 다시 열지 않아도 그림이 바뀐다(`.internal-embed`의 `src`와 그 안의 `<img>`).
 - 노트의 그림과 파일 목록의 `.ns.svg`를 우클릭하면 "Edit NS diagram"이 system 구역의 맨 아래에 있다.
 
