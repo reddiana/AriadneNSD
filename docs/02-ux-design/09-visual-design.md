@@ -6,7 +6,7 @@ tags:
   - design
   - ux
 status: 초안
-updated: 2026-12-04
+updated: 2026-12-09
 ---
 
 # 시각 디자인
@@ -500,7 +500,7 @@ flowchart LR
 | 드롭할 수 없는 곳 | 줄을 그리지 않고, 커서가 금지 모양 | 편집 | | 있음 |
 | 빈 분기 | If · Case · 병렬 처리의 분기에 빈 블록 하나만 있으면 칸 가운데에 `∅` | 문서 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#5a6476;border:1px solid #8888;vertical-align:-0.1em"></span> `text.muted` | 있음 |
 | 헤더 모양 "제목처럼" | 모자 · 아치 없이 라벨 + 굵은 이름 + 아랫줄 1px. 선택하면 헤더 전체(라벨부터 아랫줄까지)를 블록 하나처럼 두름. 글자가 다이어그램의 왼쪽 선에 붙어 있으므로 선택 테두리는 왼쪽 · 위 · 오른쪽으로 4px 넓혀(아래는 그대로) 글자를 덮지 않음 | 문서 | `text.*`, `line.structure` | 있음 |
-| 두 키 조합을 기다림 | 첫 키 뒤 0.4초가 지나면 선택 바로 아래(선택의 왼쪽 끝에서 최대 24px 안쪽, 선택 아래 4px → [[ux-decisions#KA1. 키 힌트와 키보드 메뉴의 가로 위치\|KA1]])에 키 힌트. 맨 위에 첫 키와 묶음 이름(`ui.muted`), 그 아래에 한 줄에 하나씩 이어 누를 키(화면 글꼴 굵게 `ui.accent`)와 명령 이름(`ui.text`). 배경 `ui.panel`, 테두리 1px `ui.line`, 왼쪽 띠 3px `ui.warn`, 그림자. 아래에 공간이 모자라면 선택 위로 뒤집고, 뷰포트 밖으로 나가지 않게 밀어 넣음 → [[08-keymap]], [[ux-decisions#K3. 두 키 조합의 안내 자리 (다시)\|K3]] | 편집 (UI) | `ui.*` | 있음 |
+| 두 키 조합을 기다림 | 첫 키 뒤 0.4초가 지나면 선택 바로 아래(선택의 왼쪽 끝에서 최대 24px 안쪽, 선택 아래 4px → [[ux-decisions#KA1. 키 힌트와 키보드 메뉴의 가로 위치\|KA1]])에 키 힌트. 맨 위에 첫 키와 묶음 이름(`ui.muted`), 그 아래에 한 줄에 하나씩 이어 누를 키(화면 글꼴 굵게 `ui.accent`)와 명령 이름(`ui.text`). 키 · 포인터로 고른 줄은 바탕 `ui.accent-soft`(메뉴의 포커스 받은 줄과 같음 → [[ux-decisions#K5. 키 힌트에서 줄을 고른다\|K5]]). 배경 `ui.panel`, 테두리 1px `ui.line`, 왼쪽 띠 3px `ui.warn`, 그림자. 아래에 공간이 모자라면 선택 위로 뒤집고, 뷰포트 밖으로 나가지 않게 밀어 넣음 → [[08-keymap]], [[ux-decisions#K3. 두 키 조합의 안내 자리 (다시)\|K3]] | 편집 (UI) | `ui.*` | 있음 |
 
 **겹칠 때의 규칙:**
 
