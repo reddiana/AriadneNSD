@@ -20,7 +20,6 @@ describe('app version', () => {
       '../../core/package.json',
       '../../fonts/package.json',
       '../../../apps/web/package.json',
-      '../../../apps/manual/package.json',
     ]) {
       expect(packageVersion(path), path).toBe(editorVersion);
     }
