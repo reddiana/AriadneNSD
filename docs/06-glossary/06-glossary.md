@@ -21,7 +21,7 @@ updated: 2026-12-10
 | --- | --- | --- | --- |
 | 문서 | document | `Doc` | 파일 하나. 다이어그램 여러 개와 문서 설정을 담는다 → [[01-requirements#^r-edit\|R-EDIT-18]] |
 | 다이어그램 | diagram | `Diagram` | NS 차트 하나. 헤더(없을 수도 있음)와 본문으로 이루어진다 |
-| NS 차트 | Nassi-Shneiderman diagram | — | 구조적 프로그래밍을 상자 안의 상자로 나타낸 도표. 이 제품이 그리는 것 |
+| NS 차트 | Nassi-Shneiderman diagram (NS diagram) | — | 구조적 프로그래밍을 상자 안의 상자로 나타낸 도표. 이 제품이 그리는 것. 영어로는 NS diagram이라 쓰고 NS chart라 쓰지 않는다. 한국어에서 "NS" 없이 "차트"라고만 쓰지 않고 한 장은 "다이어그램"이라 쓴다 |
 | 헤더 | head | `Head` | 다이어그램 맨 위의 칸. 없거나, Event 헤더이거나, Method 헤더다. 예전에는 "머리"라고 적었다 |
 | Event | event | `kind: 'event'` | 문서 밖에서 시작되는 다이어그램(인터럽트, 타이머, 받은 메시지). 모자 모양 헤더를 단다. 호출 블록으로 호출할 수 없다 → [[0021-event-and-method\|ADR-0021]] |
 | Method | method | `kind: 'method'` | 호출 블록이 호출하는 다이어그램. 폭 전체에 걸친 낮은 아치 헤더를 단다. 헤더의 첫 여는 괄호 앞까지가 이름이고, 괄호 안이 받는 것이다 → [[0022-call-name-follows-head\|ADR-0022]] |
