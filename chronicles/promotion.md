@@ -512,6 +512,9 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 **셋째 글: 학습지의 빈칸 채우기** (2026-12-10 Claude가 씀, 메인테이너가 두 안 가운데 고름. 297자: 메인테이너가 태그를 더하자고 해, 맨 끝에 붙이면 300자를 넘어 본문의 "Struktogramm"을 `#Struktogramm`으로 바꿈(`#NSD`는 독일 교사가 쓰지 않고 뜻이 여럿이라 뺌). Bluesky는 글 속 링크를 `ariadnensd.com/#ns1.d.…`처럼 30자 안으로 줄여 셈. 처음 안은 `ariadnensd.com`만 달았으나 메인테이너가 "교사가 보면 어쩌라는 거지 할 것"이라 짚어, 그림의 문제를 바로 여는 공유 링크로 바꿈. 기능 목록 대신 교사가 바로 해 볼 쓰임새를 그림으로 보이고, 끝의 질문으로 답글을 청한다. 내용은 [[#사용법 꼭지 안: 수업에서 쓰기 (Im Unterricht)]]의 "Arbeitsblätter"와 같아, 그 꼭지를 만들 때의 반응 조사도 겸함. 글 언어를 Deutsch로 고를 것: 앞의 두 글은 `ko`로 잡힘)
 
+> [!note] 글 언어의 기본값 (2026-12-10)
+> 글쓰기 창의 글 언어는 설정 › Sprachen의 **Primäre Sprache**(주 언어, 피드 번역의 목표 언어도 겸함)를 따른다. App-Sprache(화면 언어)는 이미 Deutsch였지만 Primäre Sprache가 Koreanisch여서 글이 `ko`로 잡혔다. 글쓰기 창에서 고른 언어는 다음 글에 이어지지 않는다. 메인테이너의 Chrome에서 Primäre Sprache를 Deutsch로 바꾸고, 새 글쓰기 창의 기본값이 Deutsch인 것을 확인했다. 이 설정은 기기(브라우저 · 앱)마다 따로일 수 있으니, 다른 기기에서 올릴 때는 글 언어를 확인한다.
+
 | 올릴 글 | 한국어 대역 |
 | --- | --- |
 | Idee fürs Arbeitsblatt: #Struktogramm zeichnen, in die Blöcke für die Klasse nur „……“ schreiben, als PNG oder PDF exportieren. | 학습지 아이디어: Struktogramm을 그리고, 학생이 채울 블록에는 „……“만 적고, PNG나 PDF로 내보내기. |
