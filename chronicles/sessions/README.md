@@ -190,3 +190,4 @@ updated: 2026-12-02
 - [[2026-12-09-03-directory-verified-case|2026-12-09 회의실: Directory Verified 요청 CASE-44465F27 확인과 답글]]
 - [[2026-12-09-04-versions-per-shell|2026-12-09 회의실: 셸마다 버전 · core 버전 하나(ADR-0063)]]
 - [[2026-12-10-01-docs-sync|2026-12-10 회의실: README · docs · 사용법 현행화]]
+- [[2026-12-10-02-wrap-up-push|2026-12-10 상황실: push 전 검사, 홍보 글 주소 갱신]]
