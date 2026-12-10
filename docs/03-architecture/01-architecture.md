@@ -246,6 +246,18 @@ flowchart LR
 
 `core`는 패키지 하나이고, 4.1 표의 모듈은 `core` 패키지 안의 폴더입니다(저장소에서는 `src/packages/core/src/model/` …). 나중의 대상(데스크톱, Confluence, IDE 플러그인)은 만들 때 `apps/` 아래에 폴더를 더합니다. 테스트 파일과 골든 파일의 위치는 [[02-test-architecture]], 빌드 도구는 [[0038-build-and-test-tools|ADR-0038]]에 있습니다.
 
+**배포 단위와 패키지.** 배포 단위는 셸(또는 Claude skill) 하나와 그것이 번들하는 패키지입니다. 아래는 어느 배포 단위가 어느 패키지를 번들하는지의 Euler 다이어그램입니다.
+
+![[deploy-units-packages.svg|720]]
+
+범례: 둘러싼 선 하나가 배포 단위이고, 그 안의 것을 번들합니다. 점선은 아직 없는 배포 단위(계획)입니다. 가운데의 둥근 상자가 패키지(`packages/*`)이고, 각 배포 단위의 바깥쪽 끝에 그 셸의 코드를 표시했습니다.
+
+- 화면이 있는 배포 단위(웹, Obsidian 플러그인과 계획된 데스크톱 · Confluence · IDE 플러그인)는 모두 `fonts` · `core` · `editor`를 번들합니다.
+- Claude skill은 `fonts` · `core`와 웹 셸의 공유 링크 모듈(`apps/web/src/files/share-link.ts`) 하나만 번들하고, `editor`는 번들하지 않습니다(→ 4.3).
+- 세 패키지는 함께 core 버전 하나를 가지고, 배포 단위는 저마다 자기 버전을 가집니다(→ 7장, [[0063-versions-per-shell-and-core|ADR-0063]]). 단위마다 번들되는 소스의 범위는 `src/scripts/versions.json`에 있습니다.
+- `apps/gallery`의 코드는 웹 배포 단위에 듭니다(사이트의 `/gallery/`). `apps/manual`은 사이트의 사용법 문서라 배포 단위가 아니어서 그리지 않았습니다.
+- 이 그림은 번들(배포물에 무엇이 들어가는가)입니다. 패키지 사이의 import 방향은 4.1에 있습니다.
+
 ### 4.1 패키지 의존
 
 ```mermaid
@@ -828,7 +840,7 @@ sequenceDiagram
 
 코드의 위치와 내보내는 곳은 [[0036-code-layout|ADR-0036]]에 있습니다. 웹은 배포한 사이트의 `/app/`으로, Obsidian 플러그인과 데스크톱은 GitHub Release로 내보냅니다. 빌드 결과(`dist/`)는 저장소에 넣지 않고, GitHub Actions가 빌드해 그곳으로 보냅니다. Claude skill은 GitHub Release의 zip(claude.ai)과 이 저장소의 플러그인 마켓플레이스(Claude Code)로 배포하고, 스킬의 스크립트 `nsd.mjs`는 설치되는 그대로 실행되도록 빌드 결과를 저장소에 넣습니다 → [[07-claude-skill#7. 배포]]
 
-**버전의 단위:** 셸마다 자기 버전을 갖고, 셸이 함께 쓰는 `core` · `editor` · `fonts`는 core 버전 하나를 가집니다(모두 SemVer, 파일 형식의 버전과는 따로) → [[0063-versions-per-shell-and-core|ADR-0063]]
+**버전의 단위:** 셸마다 자기 버전을 갖고, 셸이 함께 쓰는 `core` · `editor` · `fonts`는 core 버전 하나를 가집니다(모두 SemVer, 파일 형식의 버전과는 따로) → [[0063-versions-per-shell-and-core|ADR-0063]]. 어느 단위가 어느 패키지를 번들하는지는 [[#4. 구성 요소]]의 "배포 단위와 패키지" 그림에 있습니다.
 
 | 단위 | 버전의 원본 | 배포 | 태그 |
 | --- | --- | --- | --- |

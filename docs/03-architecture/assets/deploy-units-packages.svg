@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+<style>
+  text { font-family: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; text-anchor: middle; }
+  .name { font-size: 14px; font-weight: 600; }
+  .path { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10.5px; fill: #5f6878; }
+  .shell { font-size: 11.5px; fill: #3d4555; }
+  .pkg { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 13px; font-weight: 600; fill: #1b2130; }
+  .lg { font-size: 12px; fill: #3d4555; text-anchor: start; }
+  .lgb { font-weight: 600; fill: #1b2130; }
+</style>
+<rect width="800" height="800" fill="#ffffff"/>
+<path d="M363.9 485.3 L634.6 557.6 A66 66 0 0 0 697.9 446.8 L498.2 250.2 A140 140 0 1 0 363.9 485.3 Z" fill="#5c7f2e" fill-opacity="0.035"/>
+<path d="M486.0 447.5 L690.5 267.0 A66 66 0 0 0 629.7 153.8 L366.3 224.4 A130 130 0 1 0 486.0 447.5 Z" fill="#c06a3a" fill-opacity="0.035"/>
+<path d="M516.4 321.0 L460.2 95.0 A62 62 0 0 0 339.8 95.0 L283.6 321.0 A120 120 0 1 0 516.4 321.0 Z" fill="#4f8a8b" fill-opacity="0.035"/>
+<path d="M433.3 245.2 L178.4 164.2 A70 70 0 0 0 117.4 288.5 L337.5 440.5 A110 110 0 1 0 433.3 245.2 Z" fill="#7b4fc9" fill-opacity="0.06"/>
+<path d="M250.6 286.7 L114.5 525.0 A72 72 0 0 0 202.0 628.3 L459.5 533.4 A172 172 0 1 0 250.6 286.7 Z" fill="#2f6fd0" fill-opacity="0.06"/>
+<path d="M333.0 373.1 L286.8 634.3 A74 74 0 0 0 433.0 656.8 L467.4 393.8 A68 68 0 1 0 333.0 373.1 Z" fill="#b07800" fill-opacity="0.06"/>
+<path d="M363.9 485.3 L634.6 557.6 A66 66 0 0 0 697.9 446.8 L498.2 250.2 A140 140 0 1 0 363.9 485.3 Z" fill="none" stroke="#5c7f2e" stroke-width="1.4" stroke-opacity="0.85" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<path d="M486.0 447.5 L690.5 267.0 A66 66 0 0 0 629.7 153.8 L366.3 224.4 A130 130 0 1 0 486.0 447.5 Z" fill="none" stroke="#c06a3a" stroke-width="1.4" stroke-opacity="0.85" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<path d="M516.4 321.0 L460.2 95.0 A62 62 0 0 0 339.8 95.0 L283.6 321.0 A120 120 0 1 0 516.4 321.0 Z" fill="none" stroke="#4f8a8b" stroke-width="1.4" stroke-opacity="0.85" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<path d="M433.3 245.2 L178.4 164.2 A70 70 0 0 0 117.4 288.5 L337.5 440.5 A110 110 0 1 0 433.3 245.2 Z" fill="none" stroke="#7b4fc9" stroke-width="1.8" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M250.6 286.7 L114.5 525.0 A72 72 0 0 0 202.0 628.3 L459.5 533.4 A172 172 0 1 0 250.6 286.7 Z" fill="none" stroke="#2f6fd0" stroke-width="1.8" stroke-opacity="1" stroke-linejoin="round"/>
+<path d="M333.0 373.1 L286.8 634.3 A74 74 0 0 0 433.0 656.8 L467.4 393.8 A68 68 0 1 0 333.0 373.1 Z" fill="none" stroke="#b07800" stroke-width="1.8" stroke-opacity="1" stroke-linejoin="round"/>
+<text class="name" x="177.05655235678174" y="539.7391819076574" fill="#2f6fd0">웹</text>
+<text class="path" x="177.05655235678174" y="554.7391819076574">apps/web</text>
+<text class="shell" x="177.05655235678174" y="574.7391819076574">웹 셸</text>
+<text class="shell" x="177.05655235678174" y="589.7391819076574">Drive 연동 · 갤러리</text>
+<text class="name" x="157.18941196379515" y="209.89532023387994" fill="#7b4fc9">Obsidian 플러그인</text>
+<text class="path" x="157.18941196379515" y="224.89532023387994">apps/obsidian</text>
+<text class="shell" x="157.18941196379515" y="244.89532023387994">Obsidian 셸</text>
+<text class="shell" x="157.18941196379515" y="259.89532023387994">파일 뷰 · 볼트 I/O</text>
+<text class="name" x="400" y="96" fill="#4f8a8b">데스크톱</text>
+<text class="path" x="400" y="111">apps/desktop</text>
+<text class="shell" x="400" y="131">창 · 파일 대화상자</text>
+<text class="path" x="400" y="146">계획</text>
+<text class="name" x="646.817240078565" y="203.50000000000003" fill="#c06a3a">Confluence</text>
+<text class="path" x="646.817240078565" y="218.50000000000003">apps/confluence</text>
+<text class="shell" x="646.817240078565" y="238.50000000000003">Forge 앱 안의 웹 화면</text>
+<text class="path" x="646.817240078565" y="253.50000000000003">계획</text>
+<text class="name" x="651.6400639647942" y="479.7993953939789" fill="#5c7f2e">IDE 플러그인</text>
+<text class="path" x="651.6400639647942" y="494.7993953939789">apps/vscode 등</text>
+<text class="shell" x="651.6400639647942" y="514.7993953939789">코드 ↔ 모델 변환</text>
+<text class="path" x="651.6400639647942" y="529.7993953939789">계획</text>
+<text class="name" x="359.6398007215812" y="626.1777399350553" fill="#b07800">Claude skill</text>
+<text class="path" x="359.6398007215812" y="641.1777399350553">skills/ariadne-nsd</text>
+<text class="shell" x="359.6398007215812" y="661.1777399350553">엔진 · CLI</text>
+<text class="shell" x="359.6398007215812" y="676.1777399350553">nsd.mjs 하나로 빌드</text>
+<rect x="352" y="273" width="96" height="30" rx="15" fill="#f6ecdc" stroke="#b7884a" stroke-width="1.2"/>
+<text class="pkg" x="400" y="293">editor</text>
+<rect x="352" y="351" width="96" height="30" rx="15" fill="#e3ebf8" stroke="#5b77ad" stroke-width="1.2"/>
+<text class="pkg" x="400" y="371">core</text>
+<rect x="352" y="389" width="96" height="30" rx="15" fill="#e2f1e6" stroke="#6f9d7d" stroke-width="1.2"/>
+<text class="pkg" x="400" y="409">fonts</text>
+<rect x="320" y="509" width="100" height="26" rx="13" fill="#fff4d6" stroke="#b07800" stroke-width="1.2"/>
+<text class="pkg" style="font-size:11.5px;font-weight:500" x="370" y="526">share-link.ts</text>
+<path d="M24 736 h30 a8 8 0 0 1 0 16 h-30 a8 8 0 0 1 0 -16 Z" fill="#2f6fd0" fill-opacity=".06" stroke="#2f6fd0" stroke-width="1.8"/><text class="lg" x="68" y="748"><tspan class="lgb">배포 단위</tspan>: 둘러싼 것을 번들한다. 점선은 아직 없는 것(계획)</text>
+<rect x="24" y="762" width="46" height="18" rx="9" fill="#e3ebf8" stroke="#5b77ad" stroke-width="1.2"/><text class="lg" x="80" y="775"><tspan class="lgb">패키지</tspan>(<tspan font-family='"IBM Plex Mono", Consolas, monospace'>packages/</tspan>): 셋이 core 버전 하나를 가진다. editor는 skill 밖</text>
+<rect x="470" y="736" width="46" height="18" rx="9" fill="#fff4d6" stroke="#b07800" stroke-width="1.2"/><text class="lg" x="526" y="749">웹의 파일 하나를 skill도 번들한다</text>
+</svg>
