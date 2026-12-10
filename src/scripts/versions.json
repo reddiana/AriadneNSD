@@ -1,5 +1,5 @@
 {
-  "about": "버전의 단위(ADR-0063). 단위마다 버전을 적은 파일, 번들되는 소스의 범위(scope), core를 번들하는지, 배포가 push인지 Release인지. 경로는 저장소 맨 위 기준의 glob(*, **, {a,b}). 범위 안의 파일이나 core의 버전이 그 단위의 버전을 마지막으로 바꾼 커밋 뒤에 바뀌었는데 버전이 그대로면 scripts/versions.mjs(pnpm versions)가 알린다. 테스트 · 촬영 · 녹화 · 성능 스크립트처럼 배포되지 않는 것은 범위에서 빠진다(exclude). 사람이 읽는 설명은 src/README.md '판을 낼 때'.",
+  "about": "버전의 단위(ADR-0063). 단위마다 버전을 적은 파일, 번들되는 소스의 범위(scope), core를 번들하는지, 배포가 push인지 Release인지. 경로는 저장소 맨 위 기준의 glob(*, **, {a,b}). 범위 안의 파일이나 core의 버전이 그 단위의 버전을 마지막으로 바꾼 커밋 뒤에 바뀌었는데 버전이 그대로면 scripts/versions.mjs(pnpm versions)가 알린다. 테스트 · 촬영 · 녹화 · 성능 스크립트처럼 배포되지 않는 것은 범위에서 빠진다(exclude). 생성 문서의 한국어 설명 파일(model.schema.ko.json)처럼 앱에 번들되지 않는 것도 뺀다. 사람이 읽는 설명은 src/README.md '판을 낼 때'.",
   "exclude": [
     "**/*.test.*",
     "**/*.spec.*",
@@ -7,7 +7,8 @@
     "**/*.script.*",
     "**/e2e/**",
     "**/testing/**",
-    "**/test-support.*"
+    "**/test-support.*",
+    "src/packages/core/schema/model.schema.ko.json"
   ],
   "units": [
     {
