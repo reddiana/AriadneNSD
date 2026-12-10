@@ -199,3 +199,4 @@ updated: 2026-12-02
 - [[2026-12-10-08-quartz-v5-and-site-urls|2026-12-10 회의실: Quartz v5 스파이크와 permalink로 사이트 주소 지키기]]
 - [[2026-12-10-09-roadmap-dates-til-quartz-hub|2026-12-10 상황실: 로드맵 날짜, til 분류와 Quartz v5 두 회의실의 merge]]
 - [[2026-12-10-10-medium-reply|2026-12-10 회의실: Medium 기사에 단 답글]]
+- [[2026-12-10-11-doc-check-args|2026-12-10 회의실: 문서 검사 훅의 경로 인자, 보관 전 백그라운드 명령 확인]]
