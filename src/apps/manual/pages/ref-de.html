@@ -1003,6 +1003,85 @@
   </p>
 </section>
 
+<section id="obsidian">
+  <h2>Obsidian-Plugin (Beta)</h2>
+  <p>
+    Mit dem AriadneNSD-Plugin bearbeiten Sie die <code>.ns.svg</code>-Dateien Ihres Vaults direkt in
+    Obsidian. Bildschirm (Menüleiste, Symbolleiste, Zeichenfläche, Statusleiste) und Tasten sind
+    dieselben wie in dieser App, und ein Bild in einer Notiz ändert sich, sobald das Diagramm
+    gespeichert ist. Es läuft nur im Desktop-Obsidian ab Version 1.8.7 (noch nicht auf
+    Mobilgeräten).
+  </p>
+  <p>
+    Es ist eine Beta (0.1.0) und steht noch nicht in der Liste der Community-Plugins. Installieren
+    Sie es mit dem Plugin BRAT, das Plugins direkt von GitHub installiert.
+  </p>
+  <ol class="steps">
+    <li>
+      Suchen Sie in Obsidian unter Einstellungen › Community-Plugins nach <b>BRAT</b>, installieren
+      Sie es und schalten Sie es ein.
+    </li>
+    <li>
+      Klicken Sie in den Einstellungen von BRAT auf „Add beta plugin“, geben Sie das Repository
+      unten und im Versionsfeld <code>0.1.0</code> ein und fügen Sie es hinzu.
+    </li>
+    <li>Prüfen Sie unter Einstellungen › Community-Plugins, dass AriadneNSD eingeschaltet ist.</li>
+  </ol>
+  <div class="request">
+    <p id="obsidian-repo">reddiana/AriadneNSD</p>
+    <button type="button" data-copy="obsidian-repo" data-copied="Kopiert">Kopieren</button>
+  </div>
+  <p class="tip">
+    Bleibt das Versionsfeld leer, schlägt die Installation fehl: Dieses Repository enthält auch die
+    Releases der Web-App (v0.x), und BRAT würde eines davon wählen. Weil die Version festgelegt ist,
+    kommen neue Versionen nicht von selbst; erscheint eine, ändern Sie die Version in BRAT.
+  </p>
+  <ul>
+    <li>
+      <b>Öffnen:</b> Öffnen Sie eine <code>.ns.svg</code> im Datei-Explorer, und sie öffnet sich in
+      einem NS-Diagramm-Tab. Ein Rechtsklick auf das Bild in einer Notiz oder auf die
+      <code>.ns.svg</code> im Datei-Explorer bietet „NS-Diagramm bearbeiten“. Eine gewöhnliche
+      <code>.svg</code> öffnet sich weiter als Bild.
+    </li>
+    <li>
+      <b>Ein neues Diagramm in eine Notiz einfügen:</b> Beim Bearbeiten einer Notiz Rechtsklick ›
+      „Neues NS-Diagramm einfügen“ (auch in der Befehlspalette). Im Ordner, in den Obsidian neue
+      Anhänge legt (wie eingefügte Bilder), entsteht <code>Notizname-diagram-1.ns.svg</code> und
+      öffnet sich in einem neuen Tab; wenn Sie diesen Tab schließen, kommt das Bild
+      (<code>![[…]]</code>) an die Stelle, an der Sie geklickt haben. Schließen Sie ihn, ohne etwas
+      zu zeichnen, wandert die Datei in den Papierkorb, und nichts wird eingefügt.
+    </li>
+    <li>
+      <b>Nur ein neues Diagramm anlegen:</b> Rechtsklick auf einen Ordner im Datei-Explorer › „Neues
+      NS-Diagramm“ legt dort <code>diagram-1.ns.svg</code> an und öffnet es, ohne es irgendwo
+      einzufügen.
+    </li>
+    <li>
+      <b>Speichern:</b> automatisch, zwei Sekunden nachdem Sie aufhören zu bearbeiten, und beim
+      Schließen des Tabs. Ist „Automatisch speichern“ in den Einstellungen ausgeschaltet, wird nur
+      beim Schließen des Tabs und mit <kbd>Ctrl</kbd>+<kbd>S</kbd> gespeichert. Speichern unter legt
+      eine neue Datei im selben Ordner an.
+    </li>
+    <li>
+      <b>Befehlspalette:</b> Sobald ein NS-Diagramm-Tab einmal geöffnet war, stehen die Befehle des
+      Editors (Blöcke einfügen, umschließen …) als „AriadneNSD: …“ in der Befehlspalette von
+      Obsidian. Sie wirken in einem NS-Diagramm-Tab.
+    </li>
+    <li>
+      <b>Einstellungen:</b> Einstellungen › AriadneNSD in Obsidian und Datei › Einstellungen… in
+      einem Tab sind dieselben Einstellungen. Ist keine Sprache der Oberfläche gewählt, gilt die
+      Sprache von Obsidian; die Farben der Oberfläche folgen dem hellen oder dunklen Modus von
+      Obsidian (die Zeichnung behält das Design ihres Dokuments).
+    </li>
+    <li>
+      <b>Was die Web-App hat und das Plugin nicht:</b> Obsidian öffnet und verwahrt die Dateien,
+      daher gibt es keine Wahl zwischen „Dateien auf diesem Computer“ und „Dieser Browser“ (keine
+      Dokumente im Browser), keine Beispiele, keine lokale Sicherung und keine zuletzt verwendeten
+      Dateien, und im Menü Hilfe fehlt „Neu in dieser Version“.
+    </li>
+  </ul>
+</section>
+
 <section id="commands">
   <h2>Befehlspalette, Kontextmenü</h2>
   <p>

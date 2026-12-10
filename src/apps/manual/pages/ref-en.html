@@ -916,6 +916,77 @@
   </p>
 </section>
 
+<section id="obsidian">
+  <h2>Obsidian plugin (beta)</h2>
+  <p>
+    With the AriadneNSD plugin you edit the <code>.ns.svg</code> files of your vault inside
+    Obsidian. The screen (menu bar, toolbar, canvas, status bar) and the keys are the same as in
+    this app, and a picture in a note changes as soon as the diagram is saved. It runs only in
+    desktop Obsidian 1.8.7 or later (not on mobile yet).
+  </p>
+  <p>
+    It is a beta (0.1.0), not yet in the community plugin list. Install it with the BRAT plugin,
+    which installs plugins straight from GitHub.
+  </p>
+  <ol class="steps">
+    <li>
+      In Obsidian, go to Settings › Community plugins, find <b>BRAT</b>, install it and turn it on.
+    </li>
+    <li>
+      In BRAT's settings, click "Add beta plugin", enter the repository below and, in the version
+      field, <code>0.1.0</code>, then add it.
+    </li>
+    <li>Check in Settings › Community plugins that AriadneNSD is turned on.</li>
+  </ol>
+  <div class="request">
+    <p id="obsidian-repo">reddiana/AriadneNSD</p>
+    <button type="button" data-copy="obsidian-repo" data-copied="Copied">Copy</button>
+  </div>
+  <p class="tip">
+    Leave the version field empty and the install fails: this repository also holds the web app's
+    releases (v0.x), and BRAT would pick one of those. Because the version is pinned, new versions
+    do not come by themselves; when one comes out, change the version in BRAT.
+  </p>
+  <ul>
+    <li>
+      <b>Open:</b> open a <code>.ns.svg</code> in the file explorer and it opens in an NS diagram
+      tab. Right-click the picture in a note, or the <code>.ns.svg</code> in the file explorer, for
+      "Edit NS diagram". A plain <code>.svg</code> still opens as a picture.
+    </li>
+    <li>
+      <b>Insert a new diagram into a note:</b> while editing a note, right-click › "Insert new NS
+      diagram" (also in the command palette). A <code>note-name-diagram-1.ns.svg</code> is made in
+      the folder where Obsidian puts new attachments (where pasted images go) and opens in a new
+      tab; when you close that tab, the picture (<code>![[…]]</code>) goes where you right-clicked.
+      Close it without drawing anything, and the file goes to the trash and nothing is inserted.
+    </li>
+    <li>
+      <b>Only make a new diagram:</b> right-click a folder in the file explorer › "New NS diagram"
+      makes and opens a <code>diagram-1.ns.svg</code> in that folder, without inserting it anywhere.
+    </li>
+    <li>
+      <b>Saving:</b> automatic, two seconds after you stop editing and when the tab closes. With
+      "Save automatically" turned off in Preferences, it saves only when the tab closes and on
+      <kbd>Ctrl</kbd>+<kbd>S</kbd>. Save As makes a new file in the same folder.
+    </li>
+    <li>
+      <b>Command palette:</b> once an NS diagram tab has been opened, the editor's commands
+      (inserting blocks, wrapping …) are in Obsidian's command palette as "AriadneNSD: …". Run them
+      in an NS diagram tab.
+    </li>
+    <li>
+      <b>Settings:</b> Obsidian's Settings › AriadneNSD and File › Preferences… in a tab are the
+      same settings. Without a screen language set, it follows Obsidian's language; the screen
+      colors follow Obsidian's light or dark mode (the drawing keeps its document theme).
+    </li>
+    <li>
+      <b>What the web app has and the plugin does not:</b> Obsidian opens and keeps the files, so
+      there is no "Files on This Computer" / "This Browser" choice (no documents in the browser), no
+      examples, no local backup and no recent files, and Help has no "What's New in This Version".
+    </li>
+  </ul>
+</section>
+
 <section id="commands">
   <h2>Command palette, context menu</h2>
   <p>
