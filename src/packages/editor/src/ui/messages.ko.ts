@@ -59,8 +59,9 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub 저장소',
   'whatsNew.title': '이 버전에서 바뀐 것',
   'whatsNew.body':
-    '0.10.2는 정보 창에 편집기 버전을 따로 보여 줍니다.\n' +
-    '- 도움말 › AriadneNSD에 대하여가 셸 · core · editor의 버전을 따로 보여 줌(버전 0.10.2 · core 0.10.1 · editor 0.10.2)',
+    '0.10.3은 공유 링크로 연 다이어그램을 편집할 수 있다고 알려 줍니다.\n' +
+    '- 공유 링크를 열면 막대에 "편집할 수 있는 다이어그램"과 연필 아이콘의 편집하기가 보이고, 열 때마다 안내 카드가 나옴\n' +
+    '- 보기 모드에서 편집하려 하면 거절 대신 "편집하려면" 말풍선이 편집하기를 가리킴',
   'modal.close': '닫기',
   'contextMenu.label': '컨텍스트 메뉴',
   'dialog.label': '질문',

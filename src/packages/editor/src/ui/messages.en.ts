@@ -58,8 +58,9 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.10.2 shows the editor version separately in the About window.\n' +
-    '- Help › About AriadneNSD now lists the shell, core and editor versions separately (Version 0.10.2 · core 0.10.1 · editor 0.10.2)',
+    '0.10.3 tells you that a diagram opened from a share link can be edited.\n' +
+    '- A share link now shows "Editable diagram" and an Edit button with a pencil icon in the bar, and a card explains it each time the link opens\n' +
+    '- Trying to edit in view mode is no longer refused: a "To change it:" bubble points to Edit',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',

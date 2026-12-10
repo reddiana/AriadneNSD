@@ -59,8 +59,9 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.10.2 zeigt im Info-Fenster die Editor-Version getrennt an.\n' +
-    '- Hilfe › Über AriadneNSD nennt jetzt die Versionen von Shell, core und editor getrennt (Version 0.10.2 · core 0.10.1 · editor 0.10.2)',
+    '0.10.3 zeigt, dass sich ein über einen geteilten Link geöffnetes Diagramm bearbeiten lässt.\n' +
+    '- Ein geteilter Link zeigt in der Leiste „Bearbeitbares Diagramm“ und „Bearbeiten“ mit Stiftsymbol, bei jedem Öffnen erklärt eine Karte das\n' +
+    '- Wer im Ansichtsmodus etwas ändern will, wird nicht mehr abgewiesen: eine Sprechblase „Zum Ändern:“ zeigt auf „Bearbeiten“',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',
