@@ -23,6 +23,15 @@
       "port": 8090
     },
     {
+      "name": "docs",
+      "runtimeExecutable": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "runtimeArgs": [
+        "site/build.sh",
+        "--serve"
+      ],
+      "port": 8080
+    },
+    {
       "name": "gallery",
       "runtimeExecutable": "npx",
       "runtimeArgs": [
