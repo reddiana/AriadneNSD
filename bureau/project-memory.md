@@ -75,6 +75,7 @@ updated: 2026-11-29
 | 아키텍처 4장: 폴더 그림을 `src/`부터, 배포 단위와 패키지의 Euler 그림(시안 M110). 이 그림을 버전업의 기준으로 봄 → 버전 기준 회의실(core 버전 = `packages/core` 자체, skill은 editor 변경으로 오르지 않게) | 메인테이너 (2026-12-10, 회의실 arch-diagrams), 사이트(로컬)에서 보고 좋다고 함 | 사이트에 있음(push함 2026-12-10, 메인테이너가 확인하면 지움) → [[2026-12-10-04-deploy-units-figure]] | `99205fe` |
 | core · editor · fonts 저마다 버전, 셸은 번들하는 패키지를 따라 오름(skill은 editor로 오르지 않음), About에 셸 · core · editor | 메인테이너 (2026-12-10, 회의실 editor-skill), [[0064-version-per-package\|ADR-0064]] | 사이트에 있음([v0.10.2](https://github.com/reddiana/AriadneNSD/releases/tag/v0.10.2): editor · 웹 0.10.2, core 0.10.1 · skill 0.9.2 그대로. core 주석은 되돌려 backlog에) → [[2026-12-10-05-version-per-package]] | `9a3c04e` `2a289af` |
 | `CLAUDE.md` 줄이기(35.9KB → 8.3KB): 규칙은 `.claude/rules` · `.claude/skills`(session-start · wrap-up · open-room) · how-we-work로, 시작 절차는 상황실만, 회의실 보고는 첫 세 줄 | 메인테이너 (2026-12-05), [[2026-12-05-08-claude-md-diet]] | push함(2026-12-05) | `ec9b060` `484665b` |
+| til 목차를 열 묶음으로 다시 나눔(파일은 `til/` 바로 아래 그대로, 주소 그대로) | 메인테이너 (2026-12-10, 회의실 "til 분류 재검토") | 결정 · 로컬에 있음(main `78b8388`) | `fd1c036` |
 
 ## 긴 작업 대기열
 
