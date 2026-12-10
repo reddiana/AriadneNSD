@@ -5,7 +5,7 @@ aliases:
 tags:
   - architecture
 status: 초안
-updated: 2026-12-05
+updated: 2026-12-10
 ---
 
 # 아키텍처 개요
@@ -13,7 +13,7 @@ updated: 2026-12-05
 현재 아키텍처를 한눈에 보여 주는 문서입니다. 각 결정의 근거는 ADR에 있고, 세부 설계는 설계 문서에 있습니다. → [[docs/README|문서 색인]]
 
 > [!info] 이 버전은
-> 초안입니다. 여러 다이어그램, Event와 Method, 호출 블록, Case, 접기 영역, 저장되는 뷰 상태, 다국어, 글꼴 번들을 담고 있습니다. 조작 규칙의 추상화(컨테이너 트리 · 블록 종류 기술자 · 필드의 표와 `commit`의 기본 규칙 → [[0054-command-target-resolution|ADR-0054]] ~ [[0056-field-table-and-commit-defaults|ADR-0056]])까지 반영했습니다.
+> 초안입니다. 여러 다이어그램, Event와 Method, 호출 블록, Case, 예외 처리(Try), 접기 영역, 저장되는 뷰 상태, 다국어, 글꼴 번들, Structorizer `.nsd` 가져오기 · 내보내기, Obsidian 플러그인, 셸마다의 버전을 담고 있습니다. 조작 규칙의 추상화(컨테이너 트리 · 블록 종류 기술자 · 필드의 표와 `commit`의 기본 규칙 → [[0054-command-target-resolution|ADR-0054]] ~ [[0056-field-table-and-commit-defaults|ADR-0056]], [[0060-block-structure-facts|ADR-0060]])까지 반영했습니다.
 >
 > 그림 목록: 시스템 컨텍스트(2장), C&C 뷰 둘(3.1 · 3.2), 코드 배치(4장), 패키지 의존 · `core` 안의 모듈 · `editor` 안의 모듈(4.1), 셸과의 인터페이스(4.2), 문서 모델(4.4), 조작 규칙과 구성 요소(4.6), 흐름 여섯(5장: 편집 · 저장 · 깨진 파일 열기 · 저장 실패 · 초기화 장애 · 렌더링과 내보내기)
 
@@ -83,7 +83,7 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 ## 3. 실행 중의 모습
 
 > [!info] 웹만 그렸습니다
-> 이 장의 다이어그램은 지금 있는 앱인 **웹**만 다룹니다. Obsidian 플러그인과 데스크톱은 아직 만들지 않았고, 만들 때 그 앱의 다이어그램을 더합니다.
+> 이 장의 다이어그램은 **웹**만 다룹니다. Obsidian 플러그인의 C&C 다이어그램은 아직 없고, 그 셸의 모듈과 흐름은 [[04-obsidian-plugin]]에 있습니다. 데스크톱은 만들 때 그 앱의 다이어그램을 더합니다.
 > Claude skill은 셸이 아니라 이 장에 없습니다 → [[07-claude-skill]]
 
 웹 앱이 브라우저 탭 하나에서 실행될 때, 어떤 컴포넌트가 활성 상태이고 컴포넌트끼리 어떤 방식으로 통신하는지를 보여 주는 C&C 뷰(Component & Connector View)입니다. 웹 셸을 기준으로 그렸습니다. 다른 셸(Obsidian · 데스크톱)에서는 웹 셸 모듈과 외부(회색) 상자만 바뀌고, 셸과 `editor` 사이의 커넥터(C-11 · C-12 · C-15 · C-27)는 같습니다.
@@ -175,6 +175,7 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 | C-30 | 함수 호출 | 웹 셸 → 내보내기 (core) | PDF · 인쇄: `paginate(레이아웃 결과, 종이)`, `writePdf(씬, 쪽, 외곽선)` | 동기(PDF 코드는 처음 쓸 때 받음) |
 | C-31 | 함수 호출 | 입력 → 세션 | 명령 레지스트리를 거치지 않는 편집: 더블클릭으로 인라인 에디터를 열고, 인라인 에디터의 텍스트를 확정함(필드의 표의 `writeField` → `commit`) | 동기 |
 | C-32 | 함수 호출 | 주변 UI → 세션 | 명령 레지스트리를 거치지 않는 편집: 문서 설정 창이 고친 설정을 문서에 넣음(`setDocumentSetting` → `commit`, 뷰 상태인 결과 기호는 `setView`) | 동기 |
+| C-33 | 함수 호출 | 웹 셸 → Structorizer `.nsd` (core) | `.nsd`를 열 때 `readNsd(텍스트, 새 문서의 설정)` → 새 문서의 내용과 가져오지 못한 것(`shell/opening.ts`), 내보낼 때 `writeNsd(내용, 선택이 든 다이어그램의 id)` → `.nsd` 텍스트(`files/export-command.ts`) | 동기(코드는 처음 쓸 때 동적 import로 받음) |
 
 ### 3.5 스레드
 
@@ -242,7 +243,7 @@ flowchart LR
 - `fonts` 안: 순수 함수 `src/`, 브라우저에서 wasm을 받는 서브세터 `browser/`, 파일에서 글꼴을 읽는 Node용 `node/`, 글꼴 파일과 화면 글꼴 슬라이스 `assets/`.
 - `apps/manual` · `apps/gallery`는 셸이 아니라 사이트에 올리는 정적 페이지(`/manual/` · `/gallery/`)를 만드는 빌드 스크립트입니다. 다른 패키지를 import하지 않고, 웹 앱의 스크립트가 만들어 둔 그림 · 키 표(`generated/`)를 읽습니다.
 
-`core`는 패키지 하나이고, 4.1 표의 모듈은 `core` 패키지 안의 폴더입니다(저장소에서는 `src/packages/core/src/model/` …). 나중의 대상(Obsidian, 데스크톱, Confluence, IDE 플러그인)은 만들 때 `apps/` 아래에 폴더를 더합니다. 테스트 파일과 골든 파일의 위치는 [[02-test-architecture]], 빌드 도구는 [[0038-build-and-test-tools|ADR-0038]]에 있습니다.
+`core`는 패키지 하나이고, 4.1 표의 모듈은 `core` 패키지 안의 폴더입니다(저장소에서는 `src/packages/core/src/model/` …). 나중의 대상(데스크톱, Confluence, IDE 플러그인)은 만들 때 `apps/` 아래에 폴더를 더합니다. 테스트 파일과 골든 파일의 위치는 [[02-test-architecture]], 빌드 도구는 [[0038-build-and-test-tools|ADR-0038]]에 있습니다.
 
 ### 4.1 패키지 의존
 
@@ -252,7 +253,7 @@ classDiagram
     class fonts["packages/fonts"]
     class core["packages/core"]
     class editor["packages/editor"]
-    class obsidian["apps/obsidian (계획)"]
+    class obsidian["apps/obsidian"]
     class desktop["apps/desktop (계획)"]
     class web["apps/web"]
     class skill["skills/ariadne-nsd"]
@@ -267,15 +268,18 @@ classDiagram
     editor ..> core : «use»
     editor ..> fonts : «use»
     obsidian ..> editor : «use»
+    obsidian ..> core : «use»
+    obsidian ..> fonts : «use»
     desktop ..> editor : «use»
     web ..> editor : «use»
     web ..> core : «use»
+    web ..> fonts : «use»
     skill ..> core : «use»
     skill ..> fonts : «use»
     skill ..> web : «use» 공유 링크 모듈만
 ```
 
-UML 패키지 다이어그램입니다. 점선 열린 화살표(`..>`)는 **의존**(«use»: 화살표 꼬리 쪽이 머리 쪽을 import한다)입니다. 아래의 `packages/*`는 라이브러리, 위의 `apps/*`는 그것을 가져다 쓰는 프로그램입니다. "(계획)"은 아직 없는 패키지입니다. `editor ..> fonts`는 저장할 때의 서브셋 · 글리프 외곽선과 화면 글꼴의 이름, `web ..> core`는 내보내기 · 인쇄(쪽 나누기 · PDF), 브라우저 문서, 셸의 문구 같은 셸의 일입니다. `apps/manual` · `apps/gallery`는 다른 패키지를 import하지 않아 그리지 않았습니다(4장).
+UML 패키지 다이어그램입니다. 점선 열린 화살표(`..>`)는 **의존**(«use»: 화살표 꼬리 쪽이 머리 쪽을 import한다)입니다. 아래의 `packages/*`는 라이브러리, 위의 `apps/*`는 그것을 가져다 쓰는 프로그램입니다. "(계획)"은 아직 없는 패키지입니다. `editor ..> fonts`는 저장할 때의 서브셋 · 글리프 외곽선과 화면 글꼴의 이름, `web ..> core`는 내보내기 · 인쇄(쪽 나누기 · PDF), `.nsd` 가져오기 · 내보내기, 브라우저 문서, 셸의 문구 같은 셸의 일이고, `web ..> fonts`는 화면 글꼴 슬라이스, 저장용 TTF와 서브세터, PDF의 글리프 외곽선입니다. `obsidian ..> core`는 화면 언어(`loadLocale` · `screenLocale`), `obsidian ..> fonts`는 플러그인에 싣는 글꼴과 서브세터입니다(→ [[0062-obsidian-plugin-build-and-release|ADR-0062]]). `apps/manual` · `apps/gallery`는 다른 패키지를 import하지 않아 그리지 않았습니다(4장).
 
 **`core` 안의 모듈.** 테스트를 뺀 소스의 import를 모듈(폴더) 단위로 모은 것입니다(2026-11-29).
 
@@ -443,6 +447,9 @@ classDiagram
     class Endless["Endless (무한 반복)"]
     class Exit["Exit (탈출)"]
     class Parallel["Parallel (병렬 처리)"]
+    class Try["Try (예외 처리)"]
+    class Catch["Catch (catch)"]
+    Catch : label
     class Call["Call (호출 블록)"]
     class Branch["Branch / Arm (분기)"]
     Doc *-- "1" Content
@@ -461,6 +468,7 @@ classDiagram
     Block <|-- Endless
     Block <|-- Exit
     Block <|-- Parallel
+    Block <|-- Try
     Block <|-- Call
     If *-- "2" Branch : yes, no
     Case *-- "0..*" Branch : arms, otherwise
@@ -468,6 +476,10 @@ classDiagram
     Loop *-- "1" Seq : body
     Endless *-- "1" Seq : body
     Parallel *-- "1..*" Branch : branches
+    Try *-- "1" Seq : body
+    Try *-- "1..*" Catch : catches
+    Try *-- "0..1" Branch : finally
+    Catch *-- "1" Seq : body
     Call --> "0..1" Diagram : target (id)
     View ..> Content : id로 참조
 ```
@@ -477,7 +489,7 @@ UML 클래스 다이어그램입니다. 채운 마름모(`*--`)는 **합성**(�
 - **문서**(`Doc`)는 다이어그램의 목록과 문서 설정을 갖는다. 다이어그램은 적어도 하나 있다.
 - **다이어그램**(`Diagram`)은 헤더(`Head`)와 본문(`Seq`)을 갖는다. 헤더가 Event이면 이벤트 핸들러, Method이면 호출할 수 있는 서브루틴이다. → [[0021-event-and-method|ADR-0021]]
 - **시퀀스**(`Seq`)는 블록의 순서 있는 목록이다. 비지 않는다(빈 분기는 빈 처리 블록 하나로 채운다).
-- **제어 블록**은 시퀀스를 하나 이상 합성한다: While · Do-While · 무한 반복은 본문 하나, If는 분기 둘, Case는 분기 여럿과 default, 병렬 처리는 라벨 없는 분기 여럿. 탈출은 처리 블록처럼 텍스트 하나다 → [[0052-endless-exit-parallel-blocks|ADR-0052]]
+- **제어 블록**은 시퀀스를 하나 이상 합성한다: While · Do-While · 무한 반복은 본문 하나, If는 분기 둘, Case는 분기 여럿과 default, 병렬 처리는 라벨 없는 분기 여럿, Try는 try 본문 하나와 catch 하나 이상, 없을 수 있는 finally. 탈출은 처리 블록처럼 텍스트 하나다 → [[0052-endless-exit-parallel-blocks|ADR-0052]], [[0058-try-block|ADR-0058]]
 - **호출 블록**(`Call`)은 호출 대상 Method를 **id로 참조**한다. 이름 문자열을 복사해 갖지 않는다. 한 문서 안에서 헤더의 이름은 유일하다([[03-block-rules#Event 헤더]]). 그래서 헤더의 이름을 바꾸면 호출 블록의 표시가 모두 따라 바뀐다. 문서에 없는 것을 호출하는 호출 블록은 id 대신 이름을 적고, 참조하던 Method가 없어지면 마지막으로 보이던 이름을 입력한 호출 블록이 된다. → [[0022-call-name-follows-head|ADR-0022]], [[0049-call-without-method-is-named|ADR-0049]]
 - **접기 영역**(`FoldMark`)은 한 시퀀스 안의 연속된 블록 범위에 이름을 붙인 마커다. 중첩될 수 있다. 블록을 감싸는 컨테이너 노드가 아니라 시퀀스에 붙은 주석(annotation)이라, 블록 트리는 접기 영역과 무관하게 같다. → [[0017-fold-name-in-model|ADR-0017]]
 - 블록과 다이어그램, 접기 영역은 모두 **안정 id**(문서가 바뀌어도 유지되는 식별자)를 갖는다. 선택, 접힘, 호출 대상은 모두 id로 참조한다.
@@ -784,6 +796,7 @@ sequenceDiagram
 - PNG는 저장 파일(서브셋 글꼴이 든 SVG, C-12)을 브라우저의 canvas에 그려 배율만큼 키운 것이고, 그림 SVG는 저장 파일에서 모델만 뺀 것이다(`serializeImage`).
 - 인쇄는 PDF와 같은 쪽 나누기를 쓰고, 화면의 SVG를 쪽마다 잘라 `@media print`로 보인다. 글꼴은 화면 글꼴 그대로다 → [[06-web#1.6 인쇄]]
 - 쪽 나누기의 규칙은 [[02-layout#5. 인쇄와 PDF의 페이지]]에 있다.
+- Structorizer `.nsd` 내보내기는 렌더링 결과를 쓰지 않는다. 그림이 아니라 블록 구조만 담는 형식이라, 선택이 든 다이어그램 하나의 내용(`EditorHandle.exportTarget`)을 `writeNsd`가 XML 텍스트로 쓴다(C-33, 코드는 처음 쓸 때 받음) → [[0059-structorizer-nsd-import-export|ADR-0059]], [[01-file-format#8. Structorizer `.nsd`]]
 
 ## 6. 공통 관심사
 
@@ -847,8 +860,8 @@ sequenceDiagram
 > 저장되는 그림마다 쓰인 문자의 서브셋 글꼴이 들어갑니다. 번들 글꼴로 측정하면(2026-11-01, [[02-layout#2.2 서브셋 글꼴의 크기]]) 압축하지 않은 TTF로 영어만이면 9.6 KB, 한글 300자면 51 KB, 800자면 118 KB이고, 저장 파일에 넣는 WOFF는 그 절반쯤(800자 61 KB)입니다. 웹 버전은 처음 열 때 화면 글꼴의 슬라이스 0(라틴 · 기호, woff2 24 KB)을 받고 다른 슬라이스(한글 등)는 그 문자가 화면에 나올 때 받으며([[0040-screen-font-slices|ADR-0040]]), 처음 저장할 때 서브세팅 라이브러리(wasm, 667 KB)와 서브셋을 떠낼 TTF(1.34 MB)를 받습니다(2026-11-01 빌드 → [[06-web#5. 배포]]).
 > 대응: 서브셋을 WOFF로 압축해 포함한다(TTF의 절반쯤, 압축 라이브러리의 버전을 고정) → [[0039-woff-subset-font|ADR-0039]], [[02-layout#2.2 서브셋 글꼴의 크기]]
 
-> [!warning] Obsidian 플러그인에 wasm과 글꼴을 포함하기
-> Obsidian 플러그인은 `main.js` 파일 하나로 배포합니다. 글꼴과 wasm을 그 안에 base64로 인라인해야 하고, 그러면 `main.js`가 2 MB쯤 됩니다. 되는지, 플러그인 로드 시간이 얼마나 느는지 확인해야 합니다. → Obsidian 셸을 만들 때 스파이크
+> [!success] Obsidian 플러그인에 wasm과 글꼴을 포함하기
+> Obsidian은 Release에서 `main.js` · `manifest.json` · `styles.css`만 설치하므로, 화면 글꼴(WOFF2), 서브셋을 떠낼 TTF, 서브세팅 wasm을 `main.js` 안에 base64로 싣습니다(TTF와 wasm은 raw deflate로 줄여 첫 저장 때 풂). `main.js`는 약 2.2 MB이고, 설치한 뒤에는 네트워크 없이 저장됩니다 → [[0062-obsidian-plugin-build-and-release|ADR-0062]], [[04-obsidian-plugin#5. 테마 연동]]
 
 > [!success] Obsidian에서 `.ns.svg`만 가로채기 (2026-10-10 스파이크로 확인)
 > 파일을 여는 순간 이미지 뷰를 가로채는 방식으로 `.ns.svg`만 편집기로 열 수 있습니다. 일반 `.svg`는 그대로입니다. 편집 후 노트의 그림 갱신, 그림 컨텍스트 메뉴도 됩니다.
@@ -920,17 +933,18 @@ sequenceDiagram
 | 타입 검사 | TypeScript 6.0.3(`tsc --noEmit`). 7은 typescript-eslint가 아직 받지 않아 6에 머묾 | 패키지마다 | [[0038-build-and-test-tools\|ADR-0038]] |
 | 웹 빌드 · 개발 서버 | Vite 8 (`@vitejs/plugin-react`) | `src/apps/web` | 〃 |
 | Claude skill 빌드 | Vite 8 (Node용 SSR 빌드 하나, 글꼴 · wasm을 포함하는 플러그인 `virtual:nsd-assets`) | `src/skills/ariadne-nsd` | [[0050-claude-skill-bundle-and-distribution\|ADR-0050]] |
-| Obsidian 빌드 | esbuild (Obsidian 공식 견본 플러그인의 설정) | `src/apps/obsidian` | 〃 |
-| 단위 테스트 · 벤치마크 | Vitest 5 | 소스 옆 `*.test.ts`, `*.bench.ts` | 〃 |
+| Obsidian 빌드 | Vite 8 라이브러리 모드(CommonJS 한 파일 `main.js`, 글꼴 · wasm을 싣는 가상 모듈 `scripts/assets.mjs`) | `src/apps/obsidian` | [[0062-obsidian-plugin-build-and-release\|ADR-0062]] |
+| 단위 테스트 · 벤치마크 | Vitest 5 | 소스 옆 `*.test.ts`, `*.bench.ts` | [[0038-build-and-test-tools\|ADR-0038]] |
 | 속성 기반 테스트 · 퍼징 | fast-check 4 (Vitest 안에서) | 소스 옆 | 〃 |
 | 골든 파일 테스트 | Vitest + 저장소의 기대 파일 | 패키지마다 `golden/` | 〃 |
 | `editor`의 화면 테스트 | happy-dom(테스트 더블 DOM) + `@testing-library/react` | `packages/editor` | [[02-test-architecture#2. 계층마다 무엇을 테스트하나]] |
 | 브라우저 E2E · 시각 회귀 | Playwright 1.64 (`@playwright/test`) | `src/apps/web/e2e/` | 〃 |
+| Obsidian 플러그인 테스트 | Vitest 5. `obsidian`은 테스트 더블(`src/testing/fake-obsidian.ts`, vitest의 alias)로 바꾸고, DOM이 필요한 `ns-view` · `internals`의 테스트만 happy-dom | `src/apps/obsidian` | [[04-obsidian-plugin#8. 모듈]] |
 | JSON Schema 검사 | Ajv 8 (draft 2020-12), 테스트에서만. 모델 JSON의 스키마와 골든 파일 · 문서 속 예제가 어긋나지 않는지 검증한다 | `packages/core`, `apps/web`, `skills/ariadne-nsd` | [[06-web#3.1 LLM · 에이전트를 위한 안내서]] |
 | 의존 방향 검사 | dependency-cruiser 18 | `src/` 맨 위 설정(`.dependency-cruiser.cjs`) | [[0038-build-and-test-tools\|ADR-0038]] |
 | 린트 · 포맷 | ESLint 10(typescript-eslint 8, `@eslint/js`, `globals`, React 코드의 `eslint-plugin-react-hooks`) + Prettier 3 | `src/` 맨 위 설정(`eslint.config.js`, `prettier.config.js`) | 〃 |
 | 커버리지 | `@vitest/coverage-v8`(단위 테스트, V8), `monocart-coverage-reports`(E2E에서 측정한 Chromium의 커버리지를 소스 파일에 매핑함) | `src/scripts/coverage.mjs`, `src/apps/web` | [[02-test-architecture#5. 도구와 CI]] |
-| CI · 배포 | GitHub Actions, GitHub Pages(웹 앱은 `/app/`), GitHub Release(Claude skill의 zip은 `release.yml`), Claude Code 플러그인 마켓플레이스(`.claude-plugin/`) | `.github/workflows/` | [[0036-code-layout\|ADR-0036]], [[dr-0013-publish-docs-github-pages\|DR-0013]] |
+| CI · 배포 | GitHub Actions, GitHub Pages(웹 앱은 `/app/`), GitHub Release(Claude skill의 zip과 Obsidian 플러그인 파일은 `release.yml`), Claude Code 플러그인 마켓플레이스(`.claude-plugin/`) | `.github/workflows/` | [[0036-code-layout\|ADR-0036]], [[dr-0013-publish-docs-github-pages\|DR-0013]] |
 
 ## 10. 결정 목록
 
@@ -946,8 +960,8 @@ sequenceDiagram
 | 2. 호환성 · 결정성 | [[03-quality-attribute-scenarios#QA-03 결정적 저장 출력\|QA-03]], [[03-quality-attribute-scenarios#QA-04 저장 왕복 무손실\|QA-04]], [[03-quality-attribute-scenarios#QA-05 하위 호환성\|QA-05]] | [[0005-model-embedded-svg\|ADR-0005]], [[0007-json-serialization\|ADR-0007]], [[0017-fold-name-in-model\|ADR-0017]], [[0018-save-as-shown\|ADR-0018]], [[0026-bundled-font-metrics\|ADR-0026]], [[0035-model-namespace-and-v0\|ADR-0035]], [[0037-two-pass-full-layout\|ADR-0037]], [[0041-drawing-locale-in-document\|ADR-0041]], [[0042-text-kind-keeps-block-font\|ADR-0042]], [[0046-site-folding-in-view\|ADR-0046]], [[0047-copy-method-folds-at-first-open\|ADR-0047]] |
 | 3. 이식성 | [[03-quality-attribute-scenarios#QA-06 렌더링 이식성\|QA-06]] | [[0005-model-embedded-svg\|ADR-0005]], [[0018-save-as-shown\|ADR-0018]], [[0026-bundled-font-metrics\|ADR-0026]], [[0034-default-block-font\|ADR-0034]], [[0039-woff-subset-font\|ADR-0039]], [[0044-document-themes\|ADR-0044]], [[0045-export-pipeline\|ADR-0045]] |
 | 4. 테스트 가능성 | [[03-quality-attribute-scenarios#QA-14 DOM 독립 테스트 용이성\|QA-14]] | [[0030-swappable-drawing\|ADR-0030]], [[0036-code-layout\|ADR-0036]], [[0038-build-and-test-tools\|ADR-0038]], [[dr-0022-test-ids\|DR-0022]] |
-| 5. 성능 | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-08 여는 시간 (제안)\|QA-08]], [[03-quality-attribute-scenarios#QA-09 파일과 번들의 크기 (제안)\|QA-09]], [[03-quality-attribute-scenarios#QA-18 모바일 시작 시간\|QA-18]] | [[0029-immutable-document-undo\|ADR-0029]], [[0037-two-pass-full-layout\|ADR-0037]], [[0039-woff-subset-font\|ADR-0039]], [[0040-screen-font-slices\|ADR-0040]], [[0053-lazy-screen-language-catalogs\|ADR-0053]] |
-| 6. 변경 용이성 | [[03-quality-attribute-scenarios#QA-10 셸 확장성\|QA-10]], [[03-quality-attribute-scenarios#QA-11 렌더링 백엔드 교체 용이성\|QA-11]], [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]], [[03-quality-attribute-scenarios#QA-13 화면 언어 추가\|QA-13]], [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)\|QA-22]] | [[0002-three-targets-shared-core\|ADR-0002]], [[0003-typescript\|ADR-0003]], [[0030-swappable-drawing\|ADR-0030]], [[0031-shell-interfaces\|ADR-0031]], [[0033-command-list-for-shells\|ADR-0033]], [[0036-code-layout\|ADR-0036]], [[0052-endless-exit-parallel-blocks\|ADR-0052]], [[0053-lazy-screen-language-catalogs\|ADR-0053]], [[0054-command-target-resolution\|ADR-0054]], [[0055-block-kind-descriptor\|ADR-0055]], [[0056-field-table-and-commit-defaults\|ADR-0056]] |
+| 5. 성능 | [[03-quality-attribute-scenarios#QA-07 편집 반응 시간\|QA-07]], [[03-quality-attribute-scenarios#QA-08 여는 시간 (제안)\|QA-08]], [[03-quality-attribute-scenarios#QA-09 파일과 번들의 크기 (제안)\|QA-09]], [[03-quality-attribute-scenarios#QA-18 모바일 시작 시간\|QA-18]] | [[0029-immutable-document-undo\|ADR-0029]], [[0037-two-pass-full-layout\|ADR-0037]], [[0039-woff-subset-font\|ADR-0039]], [[0040-screen-font-slices\|ADR-0040]], [[0053-lazy-screen-language-catalogs\|ADR-0053]], [[0061-first-download-only-what-first-screen-needs\|ADR-0061]] |
+| 6. 변경 용이성 | [[03-quality-attribute-scenarios#QA-10 셸 확장성\|QA-10]], [[03-quality-attribute-scenarios#QA-11 렌더링 백엔드 교체 용이성\|QA-11]], [[03-quality-attribute-scenarios#QA-12 블록 종류 추가\|QA-12]], [[03-quality-attribute-scenarios#QA-13 화면 언어 추가\|QA-13]], [[03-quality-attribute-scenarios#QA-22 조작 규칙의 변경 (제안)\|QA-22]] | [[0002-three-targets-shared-core\|ADR-0002]], [[0003-typescript\|ADR-0003]], [[0030-swappable-drawing\|ADR-0030]], [[0031-shell-interfaces\|ADR-0031]], [[0033-command-list-for-shells\|ADR-0033]], [[0036-code-layout\|ADR-0036]], [[0052-endless-exit-parallel-blocks\|ADR-0052]], [[0053-lazy-screen-language-catalogs\|ADR-0053]], [[0054-command-target-resolution\|ADR-0054]], [[0055-block-kind-descriptor\|ADR-0055]], [[0056-field-table-and-commit-defaults\|ADR-0056]], [[0060-block-structure-facts\|ADR-0060]] |
 
 ### 10.2 추적
 
