@@ -19,14 +19,14 @@ status: 생성됨
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 491 | - | 543 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 319 | - | 354 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 93 | - | 174 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 96 | - | 177 |
 | [[#5. 파일\|파일]] | 14 | 172 | 307 | - | 493 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 6 | 27 | - | 33 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 20 | - | 20 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 180 | - | 182 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 309 | 1490 | 5 | 1886 |
+| 합계 | 82 | 309 | 1493 | 5 | 1889 |
 
 ## 읽는 법
 
@@ -1605,7 +1605,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 22개, 테스트 174개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 22개, 테스트 177개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1955,15 +1955,18 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [단위] `packages/editor/src/ui/view-bar.test.tsx`
 
-보기 모드 (R-WEB-06). Vitest + happy-dom · 테스트 5개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-06]].
+보기 모드 (R-WEB-06). Vitest + happy-dom · 테스트 8개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-06]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0887 | 메뉴 바 · 툴바 · 상태 표시줄 대신 막대 하나와 다이어그램을 보인다 | - |
 | T-0888 | "편집하기"는 셸을 호출하고 키를 다이어그램으로 되돌린다 | - |
-| T-0889 | 막대에 마지막 알림(키가 여기서 아무것도 하지 않는 이유 등)을 보인다 | - |
+| T-0889 | shows the latest notice in the bar | - |
 | T-0890 | 컨텍스트 메뉴를 열지 않는다 | - |
 | T-0891 | 보기 모드가 아니면 편집 화면이 있다 | - |
+| T-2980 | says in the bar and in a card over the diagram that the diagram can be edited | - |
+| T-2981 | "Just view", Esc or a press outside closes the card, and the bar's "Edit" pulses | - |
+| T-2982 | an edit refused in view mode shows "Edit" by the selection instead of the refusal in the bar | - |
 
 ^t-packages-editor-src-ui-view-bar-test-tsx
 

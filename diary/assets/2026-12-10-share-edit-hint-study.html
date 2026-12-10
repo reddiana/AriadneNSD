@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M111 공유 링크의 편집 안내</title>
+<meta name="claude:search" content="AriadneNSD 시안 M111: 공유 링크로 연 보기 모드 화면에서 사용자가 편집할 수 있다는 것을 알아차리게 하는 안들을 견주는 페이지. 각 안은 작은 편집기 화면으로 그려져 있고 더블클릭 · 키 입력 · 편집하기 클릭으로 반응을 써 볼 수 있다. 맨 아래에 고를 물음과 추천이 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 작업 문서, 차분하고 정확하게. 결론(추천) 먼저, 고를 것은 맨 아래 물음.
+   IDEA: 앱의 화면을 그대로 축소한 "실물 견본" 넷을 나란히, 직접 만져 보게.
+   PICTURE: 각 안의 미니 편집기 화면(막대 + 캔버스 + NS 차트).
+   COLOUR and TYPE: 앱의 화면 토큰(흰 패널, #2c55c9 accent, 점 바탕), Noto Sans KR.
+   LAYOUT: 머리말 → 지금의 문제 → 안 A~E 카드(두 열, 좁으면 한 열) → 물음. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#101318);--ink:light-dark(#1c2230,#e5e8ee);--muted:light-dark(#5a6476,#9aa3b3);
+ --line:light-dark(#d4dbe6,#2b313c);--accent:light-dark(#2c55c9,#8ba7ff);--accent-ink:light-dark(#ffffff,#0e1320);
+ --soft:light-dark(#e4eafb,#232c45);--uibg:light-dark(#eef1f6,#12151b);--dots:light-dark(#d3d9e4,#262c37);
+ --panel:light-dark(#ffffff,#1a1e26);--warn:light-dark(#ad560f,#f0a560);--block:light-dark(#ffffff,#1d222b);
+ --rec:light-dark(#e7f6ee,#15291f);--rec-ink:light-dark(#11643a,#7fd6a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 10px}
+h3{font-size:17px;margin:0}
+p{max-width:70ch;margin:8px 0}
+.muted{color:var(--muted)}
+.rec{display:inline-block;background:var(--rec);color:var(--rec-ink);font-size:13px;font-weight:600;border-radius:4px;padding:1px 8px;margin-left:6px}
+.toggles{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:18px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:8px}
+.toggles label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:32px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:20px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.opt header{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.opt .tag{font-weight:700;color:var(--accent)}
+.opt .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.opt .note b{color:var(--ink);font-weight:600}
+/* the mini app */
+.scr{position:relative;height:360px;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;background:var(--uibg);font-size:13px;line-height:18px}
+.cv{position:relative;flex:1;background-image:radial-gradient(var(--dots) 1px,transparent 1px);background-size:14px 14px;display:flex;align-items:center;justify-content:center;outline:none}
+.cv svg{width:min(330px,86%);height:auto;user-select:none}
+.bar{display:flex;align-items:center;gap:10px;height:36px;padding:0 8px 0 10px;background:var(--panel);border-bottom:1px solid var(--line);white-space:nowrap;flex:none}
+.brand{font-weight:600}
+.nm{color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.ntc{flex:1;display:flex;justify-content:flex-end;overflow:hidden;color:var(--warn)}
+.vm{color:var(--muted);font-size:12px}
+.eb{font:inherit;font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:4px;padding:4px 14px;cursor:pointer}
+.eb.big{padding:5px 14px 5px 10px;display:inline-flex;gap:6px;align-items:center;font-size:14px}
+.eb.ghost{background:transparent;color:var(--accent)}
+.eb svg{width:15px;height:15px}
+.pulse{animation:pl 1.2s ease-out 2}
+@keyframes pl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+.hint{font-size:12.5px;color:var(--ink)}
+.card{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(400px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(20,30,60,.2);padding:12px 14px}
+.card h4{margin:0 0 4px;font-size:14px}
+.card p{margin:0 0 10px;font-size:13px;line-height:19px}
+.card .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.pop{position:absolute;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;box-shadow:0 4px 14px rgba(20,30,60,.2);padding:7px 10px;display:flex;gap:10px;align-items:center;white-space:nowrap;z-index:3}
+.banner{display:flex;gap:10px;align-items:center;padding:6px 10px;background:var(--soft);border-bottom:1px solid var(--line);flex:none;flex-wrap:wrap}
+.banner span{flex:1}
+.menu{display:flex;gap:2px;align-items:center;height:30px;padding:0 6px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
+.menu i{font-style:normal;padding:2px 8px}
+.tools{display:flex;gap:4px;align-items:center;height:34px;padding:0 6px;background:var(--panel);border-bottom:1px solid var(--line);flex:none;overflow:hidden}
+.tools i{font-style:normal;border:1px solid var(--line);border-radius:4px;padding:1px 8px;white-space:nowrap}
+.status{height:24px;display:flex;align-items:center;gap:12px;padding:0 10px;background:var(--panel);border-top:1px solid var(--line);color:var(--muted);font-size:12px;flex:none}
+.dim .menu,.dim .tools,.dim .status{opacity:.45}
+.reset{position:absolute;right:8px;bottom:8px;font:inherit;font-size:12px;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:4px;padding:2px 8px;cursor:pointer;z-index:4}
+.sel rect.b{stroke:var(--accent);stroke-width:2.5}
+@media(max-width:600px){.scr .brand,.scr .vm,.scr .hint{display:none}}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600}
+ol.q>li{margin:14px 0}
+ol.q ol{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="band">
+<p class="muted">2026-12-10 · 정함: Q1 C · Q2 1 · Q3 2 (UX SH7)</p>
+<h1>M111 공유 링크로 연 화면이 "고칠 수 있는 편집기"로 보이게</h1>
+<p>메인테이너: "공유링크를 열면 사용자는 얼핏 보면 그냥 그림 링크인가보다 라고 느껴져요. '편집하기' 버튼이 있지만 잘 안 보이거든요." 지금의 보기 모드(<a href="https://ariadnensd.com/">ariadnensd.com</a>의 <code>#ns1.…</code>)는 메뉴 바 · 툴바 · 상태 표시줄을 모두 숨기고 36px 막대 하나만 둡니다(UX SH3). 그 막대의 오른쪽 끝 작은 버튼만이 "편집기"라는 단서이고, 블록을 더블클릭하거나 글자를 치면 막대에 "보기만 하는 중: 이 문서는 여기서 바꿀 수 없습니다."가 떠서 오히려 <b>고칠 수 없다</b>고 읽힙니다.</p>
+<p><b>추천:</b> Q1 C · Q2 1 · Q3 1. 아래의 화면들은 모두 만질 수 있습니다: 블록을 <b>더블클릭</b>하거나, 화면을 클릭한 뒤 <b>글자 키</b>를 누르거나, <b>편집하기</b>를 눌러 보세요. 오른쪽 아래 "처음으로"는 화면을 다시 엽니다.</p>
+
+<h2>Q1 처음 보이는 모습</h2>
+<p class="muted">링크를 열었을 때 무엇이 "편집기"임을 알리나. 네 화면 모두 편집을 시도하면 Q2의 추천(말풍선)으로 반응합니다(A만 지금처럼).</p>
+<div class="grid" id="q1"></div>
+<h3 style="margin-top:28px">견준 것</h3>
+<table class="stack">
+<thead><tr><th>안</th><th>무엇이 "편집기"임을 알리나</th><th>그림을 가리나</th><th>고칠 곳</th></tr></thead>
+<tbody>
+<tr><td>A 지금</td><td>작은 버튼 하나, "보기 모드" 흐린 글자</td><td>안 가림</td><td>—</td></tr>
+<tr><td>B 막대만 강화</td><td>연필 아이콘 · 큰 버튼, "고쳐서 내 것으로" 한 줄</td><td>안 가림</td><td>막대(문구 · 스타일)</td></tr>
+<tr><td>C 막대 + 안내 카드</td><td>B + 열 때 캔버스 아래의 카드("그림이 아니라 편집기")</td><td>카드가 아래를 조금, 닫으면 없음</td><td>막대 + 카드 하나</td></tr>
+<tr><td>E 편집 화면을 흐리게</td><td>메뉴 · 툴바가 보여 앱임이 바로 보임, 위에 띠</td><td>위로 세 줄(약 90px)</td><td>보기 모드의 구성 전체(SH3를 뒤집음)</td></tr>
+</tbody></table>
+
+
+<h2>Q2 편집을 시도할 때</h2>
+<p class="muted">더블클릭 · 글자 키 · 붙여넣기 · 끌기처럼 고치려 할 때. 두 화면 모두 Q1의 C입니다. 카드를 닫은 뒤 블록을 더블클릭해 보세요.</p>
+<div class="grid" id="q2"></div>
+
+<h2>Q3 문구</h2>
+<p class="muted">막대의 한 줄, 버튼, 카드, 말풍선의 글. 한국어 기준이고 영어 · 독일어는 고른 뜻으로 옮깁니다. 세 화면 모두 Q1의 C, Q2의 1입니다.</p>
+<div class="grid" id="q3"></div>
+
+<h2>고를 것(정리)</h2>
+<ol class="q">
+<li><b>Q1 처음 보이는 모습</b>
+ <ol><li>B 막대만 강화</li><li>C 막대 강화 + 열 때 안내 카드 <span class="rec">추천</span> — 처음 온 사람에게 한 문장으로 "편집기"라고 말해 주고, 닫으면 그림이 화면을 다 씀. 카드는 링크를 열 때마다 뜨고(링크를 여는 사람은 대개 처음 온 사람), 바깥을 클릭하거나 <code>Esc</code>로 닫음.</li><li>E 편집 화면을 흐리게 + 띠</li></ol></li>
+<li><b>Q2 편집을 시도할 때</b>(더블클릭 · 글자 키 · 붙여넣기 · 끌기)
+ <ol><li>그 자리에 "보기 전용입니다 [편집하기]" 말풍선, 막대의 버튼도 한 번 반짝 <span class="rec">추천</span> — 지금의 "바꿀 수 없습니다"를 "이렇게 하면 바꿀 수 있습니다"로.</li><li>지금처럼 막대의 알림(문구만 "편집하려면 편집하기를 누르세요"로)</li></ol></li>
+<li><b>Q3 문구</b>
+ <ol><li>"그림이 아니라 편집기" <span class="rec">추천</span> — 메인테이너가 짚은 오해("그림 링크인가보다")를 바로 고쳐 말함.</li><li>"편집할 수 있습니다" — 짧고 무난함.</li><li>"내 사본으로 편집" — 원본 링크가 바뀌지 않는다는 걱정을 덜어 줌.</li><li>다른 문구(적어 주세요)</li></ol></li>
+</ol>
+<p class="muted">공유 링크의 형식(<code>ns1</code>)과 Obsidian 플러그인은 바꾸지 않습니다. 편집하기를 누른 뒤의 동작(SH4: 같은 문서, 주소창의 링크 지움)도 그대로입니다.</p>
+</div>
+
+<script>
+{
+const pencil='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M11 2.5l2.5 2.5L6 12.5 3 13l.5-3z"/><path d="M9.5 4l2.5 2.5"/></svg>';
+// NS chart: binary search (header, two statements, while with an if inside, return)
+const nsd=()=>{const L='var(--ink)',F='var(--block)';const r=(x,y,w,h,t,c)=>`<g class="blk"><rect class="b" x="${x}" y="${y}" width="${w}" height="${h}" fill="${c||F}" stroke="${L}" stroke-width="1"/><text x="${x+8}" y="${y+h/2+4}" font-size="11" fill="${L}">${t}</text></g>`;
+return `<svg viewBox="0 0 330 232">
+${r(0,0,330,24,'<tspan font-weight="700">binary_search</tspan>(a, key)','var(--soft)')}
+${r(0,24,330,24,'lo ← 0, hi ← n − 1')}
+<g class="blk"><rect class="b" x="0" y="48" width="330" height="160" fill="${F}" stroke="${L}"/><text x="8" y="64" font-size="11" fill="${L}">while lo ≤ hi</text></g>
+${r(18,72,312,24,'mid ← (lo + hi) / 2')}
+<g class="blk"><rect class="b" x="18" y="96" width="312" height="40" fill="${F}" stroke="${L}"/><path d="M18 96 L174 136 L330 96" fill="none" stroke="${L}"/><text x="140" y="112" font-size="11" fill="${L}">a[mid] = key ?</text><text x="26" y="132" font-size="10" fill="${L}">예</text><text x="314" y="132" font-size="10" fill="${L}">아니오</text></g>
+${r(18,136,156,72,'return mid')}
+<g class="blk"><rect class="b" x="174" y="136" width="156" height="72" fill="${F}" stroke="${L}"/><text x="182" y="166" font-size="11" fill="${L}">a[mid] &lt; key ? lo ← mid+1</text><text x="182" y="182" font-size="11" fill="${L}">: hi ← mid − 1</text></g>
+${r(0,208,330,24,'return −1')}
+</svg>`};
+const W=[
+ {hint:'보기 전용 · 고쳐서 내 것으로 만들 수 있습니다',btn:'편집하기',h:'AriadneNSD로 그린 NS 차트입니다',p:'이 링크는 그림이 아니라 편집기입니다. 바로 고치고, 파일로 저장하고, 다시 링크로 나눌 수 있습니다.',pop:'보기 전용입니다',bar:'보기 전용입니다. 편집하려면 편집하기를 누르세요.'},
+ {hint:'편집할 수 있는 다이어그램',btn:'편집하기',h:'이 다이어그램은 편집할 수 있습니다',p:'편집하기를 누르면 블록을 고치고, 파일로 저장하고, 링크로 나눌 수 있습니다.',pop:'편집하려면',bar:'편집하려면 편집하기를 누르세요.'},
+ {hint:'보기 전용',btn:'내 사본으로 편집',h:'이 차트를 고쳐 보세요',p:'원본 링크는 그대로 두고, 이 브라우저에 사본을 만들어 고칩니다.',pop:'보기 전용입니다',bar:'보기 전용입니다. 내 사본으로 편집을 누르세요.'}];
+const S={
+ q1:[{k:'A',t:'지금',n:'막대의 작은 버튼 하나. 편집 키를 누르면 "바꿀 수 없습니다"가 떠서 그림 링크로 읽힘.'},
+  {k:'B',t:'막대만 강화',n:'<b>바뀌는 것:</b> "보기 모드" 대신 한 문장, 연필 아이콘의 큰 버튼. 처음 보는 사람도 오른쪽 위를 봐야 알아챔.'},
+  {k:'C',t:'막대 강화 + 열 때 안내 카드',r:1,n:'<b>바뀌는 것:</b> B에 더해 링크를 열 때 캔버스 아래에 카드. "그냥 볼게요" · 바깥 클릭 · <code>Esc</code>로 닫으면 막대의 버튼이 한 번 반짝여 자리를 알려 줌.'},
+  {k:'E',t:'편집 화면을 흐리게 + 띠',n:'<b>바뀌는 것:</b> 메뉴 바 · 툴바 · 상태 표시줄을 흐리게 보여 "앱"임이 바로 보임. 대신 그림 자리가 줄고, SH3(그림이 화면을 다 씀)를 뒤집음.'}],
+ q2:[{k:'C',tag:'1',t:'그 자리에 "편집하기" 말풍선',r:1,try:'pop',n:'고치려 한 자리 곁에 말풍선(4초 뒤 사라짐), 막대의 버튼도 한 번 반짝. "바꿀 수 없습니다"가 "이렇게 하면 바꿀 수 있습니다"로.'},
+  {k:'C',tag:'2',t:'막대의 알림',try:'bar',n:'지금처럼 막대 가운데에 알림, 문구만 "편집하려면 편집하기를 누르세요"로. 눈이 캔버스에 있으면 놓치기 쉬움.'}],
+ q3:[{k:'C',tag:'1',t:'"그림이 아니라 편집기"',r:1,w:0,n:'오해("그림 링크인가보다")를 바로 고쳐 말함. 할 수 있는 일(고치기 · 저장 · 다시 나누기)을 셋 적음.'},
+  {k:'C',tag:'2',t:'"편집할 수 있습니다"',w:1,n:'짧고 무난함. 막대의 한 줄이 짧아 좁은 화면에도 남기 쉬움.'},
+  {k:'C',tag:'3',t:'"내 사본으로 편집"',w:2,n:'원본 링크가 바뀌지 않는다는 걱정을 덜어 줌. 버튼 글자가 길어짐.'}]};
+const wd=o=>W[o.w||0];
+const tryMode=o=>o.try||'pop';
+function bar(o){
+ if(o.k==='A')return `<div class="bar"><span class="brand">AriadneNSD</span><span class="nm">이진 탐색</span><span class="ntc"></span><span class="vm">보기 모드</span><button class="eb" data-edit>편집하기</button></div>`;
+ return `<div class="bar"><span class="brand">AriadneNSD</span><span class="nm">이진 탐색</span><span class="ntc"></span><span class="hint">${wd(o).hint}</span><button class="eb big" data-edit>${pencil}${wd(o).btn}</button></div>`}
+function editing(){return `<div class="menu"><i>파일</i><i>편집</i><i>보기</i><i>도움말</i></div><div class="tools"><i>＋ 문장</i><i>if</i><i>while</i><i>for</i><i>접기</i><i>되돌리기</i></div>`}
+function render(el,o){
+ let h='';
+ if(o.k==='E')h=`<div class="banner"><span>공유받은 다이어그램을 보는 중입니다. 고치려면 편집하기를 누르세요.</span><button class="eb big" data-edit>${pencil}편집하기</button></div><div class="dim" style="display:contents">${editing()}</div>`;
+ else h=bar(o);
+ h+=`<div class="cv" tabindex="0">${nsd()}`;
+ if(o.k==='C')h+=`<div class="card" role="dialog"><h4>${wd(o).h}</h4><p>${wd(o).p}</p><div class="row"><button class="eb ghost" data-close>그냥 볼게요</button><button class="eb big" data-edit>${pencil}${wd(o).btn}</button></div></div>`;
+ h+=`</div>`;
+ if(o.k==='E')h+=`<div class="status dim" style="opacity:.45"><span>블록 9개</span><span>100%</span></div>`;
+ h+=`<button class="reset" data-reset>처음으로</button>`;
+ el.innerHTML=h;el.classList.remove('dim');
+ const cv=el.querySelector('.cv'),ntc=el.querySelector('.ntc');
+ const editBtn=()=>el.querySelector('.bar [data-edit],.banner [data-edit]');
+ const closeCard=()=>{const c=el.querySelector('.card');if(c){c.remove();const b=editBtn();b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}};
+ const refuse=(x,y)=>{
+  closeCard();
+  el.querySelectorAll('.pop').forEach(p=>p.remove());
+  if(tryMode(o)==='bar'||o.k==='A'){
+   const msg=o.k==='A'?'보기만 하는 중: 이 문서는 여기서 바꿀 수 없습니다.':wd(o).bar;
+   if(ntc){ntc.textContent=msg;clearTimeout(ntc._t);ntc._t=setTimeout(()=>ntc.textContent='',3500)}
+   else el.querySelector('.banner span').textContent=msg;return}
+  const p=document.createElement('div');p.className='pop';p.innerHTML=`<span>${wd(o).pop}</span><button class="eb big" data-edit>${pencil}${wd(o).btn}</button>`;
+  const r=cv.getBoundingClientRect();cv.appendChild(p);
+  p.style.left=Math.max(6,Math.min(x-r.left-40,r.width-p.offsetWidth-6))+'px';p.style.top=Math.max(6,Math.min(y-r.top+12,r.height-p.offsetHeight-6))+'px';
+  const b=editBtn();b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');
+  setTimeout(()=>p.remove(),4000)};
+ cv.addEventListener('click',e=>{if(e.target.closest('.card,.pop'))return;closeCard();
+  el.querySelectorAll('.sel').forEach(s=>s.classList.remove('sel'));const g=e.target.closest('.blk');if(g)g.classList.add('sel')});
+ cv.addEventListener('dblclick',e=>{if(!e.target.closest('.card,.pop'))refuse(e.clientX,e.clientY)});
+ cv.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCard();return}
+  if(e.key.length===1&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const s=el.querySelector('.sel rect')||cv.querySelector('svg');const r=s.getBoundingClientRect();refuse(r.left+r.width/2,r.top+r.height/2)}});
+ el.addEventListener('click',e=>{
+  if(e.target.closest('[data-reset]')){render(el,o);return}
+  if(e.target.closest('[data-close]')){closeCard();return}
+  if(e.target.closest('[data-edit]')){
+   el.querySelectorAll('.bar,.banner,.menu,.tools,.status,.card,.pop').forEach(n=>n.remove());
+   el.insertAdjacentHTML('afterbegin',editing());
+   const st=document.createElement('div');st.className='status';st.innerHTML='<span>편집 중 · 이 브라우저에만 남음</span><span>저장 안 됨</span>';
+   el.insertBefore(st,el.querySelector('.reset'));
+   const d=el.querySelector('[style*="contents"]');if(d)d.remove()}});
+}
+for(const id in S){const g=document.getElementById(id);
+ g.innerHTML=S[id].map((o,i)=>`<section class="opt"><header><span class="tag">${o.tag||o.k}</span><h3>${o.t}</h3>${o.r?'<span class="rec">추천</span>':''}</header><div class="scr" data-i="${i}"></div><p class="note">${o.n}</p></section>`).join('');
+ g.querySelectorAll('.scr').forEach(el=>render(el,S[id][+el.dataset.i]))}
+}
+</script>
+</body>
+</html>

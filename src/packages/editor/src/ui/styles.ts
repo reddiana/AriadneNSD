@@ -150,12 +150,39 @@ export const chromeCss = `
 .ans-viewbar .ans-brand { margin-right: 0; }
 .ans-view-name { color: var(--ui-muted); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .ans-view-notice { flex: 1; min-width: 0; overflow: hidden; display: flex; justify-content: flex-end; }
-.ans-view-mode { color: var(--ui-muted); font-size: 12px; }
+.ans-view-mode { color: var(--ui-text); font-size: 12px; }
 .ans-view-edit {
-  padding: 4px 14px; border: 1px solid var(--ui-accent); border-radius: 4px; flex: none;
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 14px 3px 9px; flex: none;
+  border: 1px solid var(--ui-accent); border-radius: 4px; font-size: 14px; line-height: 20px;
   background: var(--ui-accent); color: var(--ui-panel) !important; font-weight: 600;
 }
 .ans-view-edit:hover { filter: brightness(1.1); }
+/* Played once when the card closes or an edit is refused: here is the way to edit (UX SH6). */
+.ans-view-edit[data-pulse='true'] { animation: ans-view-pulse 1.2s ease-out 2; }
+@keyframes ans-view-pulse {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ui-accent) 60%, transparent); }
+  to { box-shadow: 0 0 0 12px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ans-view-edit[data-pulse='true'] { animation: none; }
+}
+.ans-view-intro {
+  position: absolute; z-index: 12; left: 50%; bottom: 20px; transform: translateX(-50%);
+  width: min(400px, calc(100% - 24px)); padding: 12px 14px;
+  background: var(--ui-panel); border: 1px solid var(--ui-line); border-radius: 8px;
+  box-shadow: 0 6px 20px var(--ui-shadow);
+}
+.ans-view-intro-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.ans-view-intro p { margin: 0 0 10px; line-height: 19px; }
+.ans-view-intro-buttons { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.ans-view-intro-close {
+  padding: 3px 12px; border: 1px solid var(--ui-line); border-radius: 4px; background: var(--ui-bg);
+}
+.ans-view-try {
+  position: fixed; z-index: 15; display: flex; align-items: center; gap: 10px; white-space: nowrap;
+  padding: 5px 6px 5px 10px; background: var(--ui-panel); border: 1px solid var(--ui-line);
+  border-left: 3px solid var(--ui-accent); border-radius: 4px; box-shadow: 0 4px 14px var(--ui-shadow);
+}
 
 .ans-keyhint {
   position: fixed; z-index: 15; display: grid; gap: 1px; white-space: nowrap;

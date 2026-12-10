@@ -159,6 +159,7 @@ const strokePaths: Readonly<Record<string, string>> = {
   help: 'M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 1-1 1.7v.5 M12 17v.5',
   examples: 'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z',
   chevron: 'M7 10l5 5 5-5',
+  'view.edit': 'M15 5l4 4L8 20H4v-4z M13 7l4 4',
 };
 
 /** Whether the UI has a drawn icon for a toolbar icon id. */
