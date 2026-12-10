@@ -1697,9 +1697,9 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-2911 | 포인터를 올린 줄이 골라지고 클릭하면 실행하며, 누르는 동안 키는 다이어그램에 남는다 | [[ux-decisions\|UX K1]] |
 | T-0307 | `?`는 Vim 키와 표준 키의 두 열로 된 키 표를 열고, `Esc`가 닫는다 | [[01-requirements#^r-edit\|R-EDIT-21]] |
 | T-1300 | AriadneNSD에 대하여의 문서 · 저장소 링크는 화면 언어로 표시되고 새 탭으로 열린다 | [[ux-decisions\|UX W4]] |
-| T-2945 | ADR-0063: About shows the shell’s version and core’s, in every language | - |
-| T-2946 | ADR-0063: Help has What’s New unless the shell turns it off (Obsidian has release notes) | - |
-| T-2947 | ADR-0063: the editor keeps the version the shell gave it | - |
+| T-2945 | ADR-0063: About은 모든 언어에서 셸의 버전과 core의 버전을 보인다 | - |
+| T-2946 | ADR-0063: 셸이 끄지 않으면 도움말에 새 소식이 있다(Obsidian에는 릴리스 노트가 있다) | - |
+| T-2947 | ADR-0063: 편집기는 셸이 준 버전을 그대로 가진다 | - |
 | T-1493 | 정보 창은 좁은 모달이고, 맨 위 가운데에 그림 로고 · 문자 로고 · 버전을 나머지보다 먼저 보인다(M74 A1) | - |
 | T-1301 | AriadneNSD에 대하여의 링크는 키보드 포커스를 받고, 링크에서 Esc를 누르면 모달이 닫힌다 | [[ux-decisions\|UX W4]] |
 | T-0308 | 환경 설정은 사용자 설정을 보이고, 바꾼 것을 설정 저장소에 쓴다 | [[ux-decisions\|UX W5]] |
@@ -1969,13 +1969,13 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [단위] `packages/editor/src/version.test.ts`
 
-versions (ADR-0063). Vitest · 테스트 3개.
+버전 (ADR-0063). Vitest · 테스트 3개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-0331 | the core version is a semantic version | - |
-| T-0332 | the core version is the version of core, editor and fonts | - |
-| T-1161 | names the web version first in “What’s New in This Version”, in every language | - |
+| T-0331 | core 버전은 유의적 버전이다 | - |
+| T-0332 | core 버전은 core · editor · fonts의 버전이다 | - |
+| T-1161 | “이 버전에서 바뀐 것”이 모든 언어에서 지금 웹 버전으로 시작한다 | - |
 
 ^t-packages-editor-src-version-test-ts
 
@@ -2630,12 +2630,12 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 
 ### [단위] `apps/web/src/web-version.test.ts`
 
-the web’s version (ADR-0063). Vitest · 테스트 2개.
+웹의 버전 (ADR-0063). Vitest · 테스트 2개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2948 | is the version in apps/web/package.json | - |
-| T-2949 | the page and the perf page give it to the editor as the shell’s version | - |
+| T-2948 | apps/web/package.json의 버전이다 | - |
+| T-2949 | 앱 페이지와 perf 페이지는 그것을 셸의 버전으로 편집기에 준다 | - |
 
 ^t-apps-web-src-web-version-test-ts
 
@@ -2950,7 +2950,7 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 | T-2583 | 자동 저장을 꺼도 탭을 닫으면 저장한다 | - |
 | T-2584 | 제가 쓴 것은 바깥 변경이 아니고, 다른 변경은 깨끗한 탭을 다시 읽는다 | - |
 | T-2585 | 저장하지 않은 편집이 있을 때의 바깥 변경은 읽지 않고 사용자에게 알린다 | - |
-| T-2950 | ADR-0063: the editor gets the plugin’s own version, the one in manifest.json, and Help has no What’s New | - |
+| T-2950 | ADR-0063: 편집기는 플러그인 자신의 버전(manifest.json의 것)을 받고, 도움말에 새 소식이 없다 | - |
 
 ^t-apps-obsidian-src-ns-view-test-ts
 
@@ -3069,7 +3069,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | T-1465 | save는 -o · --name · 첫 Method로 이름 지은 파일을 쓰고, link와 read가 그것을 다시 읽는다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
 | T-1466 | link --json은 주소와 그 길이를 준다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
 | T-1467 | 잘못된 모델은 종료 코드 1과 파서의 오류 내용, 다음에 할 일을 내며 실패한다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
-| T-2951 | ADR-0063: --version prints the skill’s version and core’s | - |
+| T-2951 | ADR-0063: --version은 skill의 버전과 core의 버전을 출력한다 | - |
 | T-1468 | 잘못된 명령줄은 종료 코드 2와 사용법을 내며 실패하고, help는 사용법을 출력한다 | - |
 
 ^t-skills-ariadne-nsd-src-cli-test-ts
