@@ -35,7 +35,7 @@ draft: false
 | 따로    | LinkedIn                                               | 한국어 + 영어 | 순서와 상관없이. 보는 사람이 1촌(동료 · 지인)이라 다른 곳과 겹치지 않음. 제품이 아니라 "백엔드 개발자가 Claude Code와 처음 만든 프론트엔드 앱"을 앞세움(2026-11-22 메인테이너) → [[#초안 4: LinkedIn]]                                                                                   |
 | 따로    | 페이스북 그룹                                                | 영어       | 순서와 상관없이. 알고리즘 그룹은 영어에만 있어 영어 그룹만(한국어 그룹은 뺌, 아래 "페이스북 그룹 후보"). 그룹 규칙을 먼저 읽고, 한 곳씩 며칠 띄워 올림(2026-11-22 메인테이너). 브랜드 페이스북 페이지는 만들지 않음: 한국어 독자가 페이스북에 없고, 새 페이지는 팔로워가 없어 퍼지지 않음(2026-12-02 메인테이너) → [[#초안 5: 페이스북 그룹]]        |
 | 따로    | Anthropic Directory (Claude 플러그인 디렉터리)                 | 영어       | 순서와 상관없이. 등재되면 Claude 사용자에게 스킬이 보여 그 자체로 홍보가 되리라 기대함(2026-12-05 메인테이너). 스킬의 스크립트(`nsd.mjs`) 때문에 Verified 조직이어야 해서 막혀 있음 → [[2026-11-27-04-skill-directory]], 아래 [[#올린 기록]]                                                |
-| 따로    | 목록 사이트: AlternativeTo, GitHub awesome 목록                  | 영어 · 한국어 | 순서와 상관없이. 글이 아니라 목록에 한 줄을 더하는 것이라 오래 남고 검색으로 찾아옴(2026-12-10 메인테이너: "준비해 주세요") → [[#초안 7: 목록 사이트]] |
+| 따로    | 목록 사이트: AlternativeTo, GitHub awesome 목록                  | 영어 · 독일어 | 순서와 상관없이. 글이 아니라 목록에 한 줄을 더하는 것이라 오래 남고 검색으로 찾아옴(2026-12-10 메인테이너: "준비해 주세요") → [[#초안 7: 목록 사이트]] |
 | 그 뒤   | velog · 블로그, OKKY, X                                   | 한국어 · 영어 | 반응이 좋았던 그림과 이야기로                                                                                                                                                                                                          |
 
 ## 처음 올리는 사람을 위한 단계별 안내
@@ -374,49 +374,45 @@ The requirements, design docs, decision records and session logs are all public 
 
 GitHub의 "awesome-○○" 저장소는 한 주제의 좋은 자료를 사람이 골라 README 한 장에 모은 목록이다. PR로 한 줄을 더하고 관리자가 받거나 거절한다.
 
+한국 개발자는 NS 차트에 관심이 없다(2026-12-10 메인테이너). 그래서 한국어권 목록은 보지 않고, NS 차트를 실제로 쓰는 독일어권 교사의 목록을 고른다.
+
 2026-12-10에 본 후보:
 
 | 목록 | 별 | 활동 | 판단 |
 | --- | --- | --- | --- |
-| [gaerae/awesome-algorithms-education](https://github.com/gaerae/awesome-algorithms-education) | 917 | 2026-10-28에 관리자가 정리(README.ko.md를 새로 둠). 바깥 사람의 PR은 대부분 열린 채 | **고름.** 알고리즘 교육 자료 목록이고 한국어판이 있음. "Visualizations" 절이 갤러리와 맞음 |
+| [jneug/awesome-informatik-tools](https://github.com/jneug/awesome-informatik-tools) | 17 | 마지막 PR 반영 2022, 관리자의 커밋 2025-07. 바깥 PR 둘(2026)은 열린 채 | **고름.** 독일 정보 수업 도구 목록이고, "Algorithmen" 절에 Structorizer · Struktog가 이미 있음. 관리자 Jonas Neugebauer는 정보 교사로 보임(확인 못 함). 별이 적어 그 자체로 오는 사람은 적지만, 관리자에게 알려지는 것이 더 큼 |
 | [shubhamgrg04/awesome-diagramming](https://github.com/shubhamgrg04/awesome-diagramming) | 3,291 | 마지막 반영 2024-08. 2026-11 ~ 12의 PR이 쌓여만 있음 | 뺌. 관리자가 쉬고 있어 PR이 보이지 않음 |
 | [tayllan/awesome-algorithms](https://github.com/tayllan/awesome-algorithms) | 25,683 | 고친 링크만 받고 추가 PR은 닫힘 | 뺌 |
+| [gaerae/awesome-algorithms-education](https://github.com/gaerae/awesome-algorithms-education) | 917 | 2026-10 관리자가 정리. 바깥 PR은 대부분 열린 채 | 뺌. 독자가 주로 한국 개발자 |
 | [zamansky/awesome-cs-education](https://github.com/zamansky/awesome-cs-education) | 126 | 2021년에 멈춤 | 뺌 |
 
-gaerae의 기여 규칙([CONTRIBUTING.md](https://github.com/gaerae/awesome-algorithms-education/blob/main/CONTRIBUTING.md)):
+jneug의 기여 안내([Beitragen.md](https://github.com/jneug/awesome-informatik-tools/blob/master/Beitragen.md)): PR, 또는 GitHub 계정이 없으면 정해진 양식의 메일. 형식은 목록의 다른 줄처럼 `- **[Name](URL)** - Beschreibung.` 자리는 "Algorithmen" 절의 Struktog 다음.
 
-- `README.md`와 `README.ko.md`의 같은 절 · 같은 자리에 함께 더함.
-- 형식 `- [Name](https://link) - Short description.`, 설명은 마침표로 끝냄.
-- "link-building or promotional content"는 받지 않음. 알고리즘을 배우고 연습하는 자료이고 무료로 읽을 수 있어야 함.
-- PR마다 CI가 awesome-lint와 링크 검사를 돌림.
-
-그래서 앱이 아니라 **갤러리**(알고리즘을 NS 차트로 그려 둔 학습 자료)를 올린다. 자리는 "Visualizations" 절의 끝(The Sound of Sorting 다음).
+PR을 고른다(관리자가 메일보다 공개된 PR을 보기 쉽고, 우리 저장소 주소가 남음). 2026년 바깥 PR 둘이 답 없이 열려 있어 받아 줄지는 알 수 없다.
 
 **README.md에 더할 줄**
 
 ```markdown
-- [Algorithm Gallery in NS Diagrams](https://ariadnensd.com/gallery/) - English, Korean, German / 23 well-known algorithms such as binary search, quicksort and Dijkstra drawn as Nassi–Shneiderman diagrams, each opening in a free browser editor.
+- **[AriadneNSD](https://ariadnensd.com/)** - Kostenloser Struktogrammeditor im Browser (angelehnt an DIN 66261), ohne Installation und ohne Anmeldung. Struktogramme bleiben als Dateien auf dem eigenen Rechner, Export als PNG und PDF, Freigabelinks für die Klasse, öffnet und speichert Structorizer-Dateien (.nsd). Deutsche Oberfläche und eine [Galerie](https://ariadnensd.com/gallery/de/) mit bekannten Algorithmen. Freie Software: https://github.com/reddiana/AriadneNSD
 ```
 
-**README.ko.md에 더할 줄**
+(한국어 대역: 브라우저에서 쓰는 무료 Struktogramm 편집기(DIN 66261을 따름), 설치 · 가입 없음. 파일은 내 컴퓨터에, PNG · PDF 내보내기, 반에 보낼 공유 링크, Structorizer 파일을 열고 저장. 독일어 화면과 알려진 알고리즘의 갤러리. 자유 소프트웨어: 저장소 주소. 끝의 "Freie Software: …"는 Struktog 줄과 같은 꼴.)
 
-```markdown
-- [Algorithm Gallery in NS Diagrams](https://ariadnensd.com/gallery/) - 영어, 한국어, 독일어 / 이진 탐색, 퀵 정렬, 다익스트라 같은 알고리즘 23개를 NS 차트(Nassi–Shneiderman diagram)로 그려 두었고, 각각 무료 브라우저 편집기에서 열린다.
-```
-
-**PR 제목:** Add Algorithm Gallery in NS Diagrams to Visualizations
+**PR 제목:** AriadneNSD unter Algorithmen ergänzen (Algorithmen 절에 AriadneNSD를 더함)
 
 **PR 본문**
 
-> Adds the AriadneNSD algorithm gallery to Visualizations, in both README.md and README.ko.md.
+> Hallo,
 >
-> It shows 23 well-known algorithms as Nassi–Shneiderman diagrams (structograms), a way of reading an algorithm by its structure of sequence, branches and loops. Each diagram opens in a free, open-source browser editor with no sign-up. The gallery is available in English, Korean and German.
+> dieser PR ergänzt AriadneNSD unter „Algorithmen“, direkt nach Struktog. AriadneNSD ist ein kostenloser Open-Source-Struktogrammeditor (Apache-2.0), der ohne Installation und Anmeldung im Browser läuft und Structorizer-Dateien öffnen und speichern kann. Die Oberfläche gibt es auf Deutsch.
 >
-> Disclosure: I am the author of the gallery and the editor. If it doesn't fit the list, feel free to close this.
+> Offenlegung: Ich habe AriadneNSD selbst entwickelt. Die deutschen Texte wurden mit einer KI übersetzt. Wenn der Eintrag nicht in die Liste passt, schließen Sie den PR gerne.
+>
+> Viele Grüße
 
-(한국어 대역: 시각화 절에 AriadneNSD 알고리즘 갤러리를 두 README에 더함. 알고리즘 23개를 NS 차트로 보여 주고, 각각 가입 없는 무료 오픈 소스 브라우저 편집기에서 열림. 영어 · 한국어 · 독일어. 밝힘: 갤러리와 편집기를 만든 사람입니다. 목록에 맞지 않으면 닫아 주세요.)
+(한국어 대역: 안녕하세요. 이 PR은 "Algorithmen"의 Struktog 바로 다음에 AriadneNSD를 더합니다. 설치 · 가입 없이 브라우저에서 도는 무료 오픈 소스(Apache-2.0) Struktogramm 편집기이고, Structorizer 파일을 열고 저장합니다. 독일어 화면이 있습니다. 밝힘: 제가 만들었고, 독일어는 AI로 옮겼습니다. 목록에 맞지 않으면 닫아 주세요. 존칭 Sie는 [[#메일: 메일링 리스트 운영자 · GI 주별 모임 · ZUM]]과 같게.)
 
-PR은 메인테이너의 GitHub 계정으로 저장소를 fork해 두 파일을 고치고 연다. 원하면 Claude가 fork · 커밋 · PR 만들기까지 `gh`로 하고, 열기 전에 메인테이너가 확인한다.
+PR은 메인테이너의 GitHub 계정으로 저장소를 fork해 README.md를 고치고 연다. 원하면 Claude가 fork · 커밋 · PR 만들기까지 `gh`로 하고, 열기 전에 메인테이너가 확인한다.
 
 ## 교사
 
