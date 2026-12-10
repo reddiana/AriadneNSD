@@ -51,5 +51,5 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 제품 이름 `AriadneNSD`(글�
 
 ## 훅
 
-- 문서 검사 훅(`.claude/hooks/doc-check.py`)이 고친 문서의 표 칸 수와 `[[문서#제목]]` 링크, 머리말의 YAML 함정(따옴표 없는 값 속의 `: ` 등, 사이트에 올라가는 md 전체: `chronicles/` · 맨 위 README · CONTRIBUTING 포함)을 검사한다(설정 `.claude/settings.json`). 알리면 그 자리에서 고친다. 전체 검사 `python .claude/hooks/doc-check.py --all`.
+- 문서 검사 훅(`.claude/hooks/doc-check.py`)이 고친 문서의 표 칸 수와 `[[문서#제목]]` 링크, 머리말의 YAML 함정(따옴표 없는 값 속의 `: ` 등, 사이트에 올라가는 md 전체: `chronicles/` · 맨 위 README · CONTRIBUTING 포함)을 검사한다(설정 `.claude/settings.json`). 알리면 그 자리에서 고친다. 전체 검사 `python .claude/hooks/doc-check.py --all`, 파일만 검사 `python .claude/hooks/doc-check.py <파일>...`.
 - 함께 바뀌는 곳의 훅(`.claude/hooks/co-change-commit.mjs`, 규칙 `src/scripts/co-change.json`)이 `git commit` 때 함께 고칠 문서가 그대로면 막는다. 문서를 고치거나, 필요 없으면 커밋 메시지에 `Co-change-skip: C3 — 까닭` → [[07-coding-guide#13. 문서와 코드의 정합성]]
