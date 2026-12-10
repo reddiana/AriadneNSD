@@ -82,17 +82,12 @@ ol.q ol{margin:6px 0}
 <p class="muted">시안 M111 · 2026-12-10 · 공유 링크 회의실</p>
 <h1>공유 링크로 연 화면이 "고칠 수 있는 편집기"로 보이게</h1>
 <p>메인테이너: "공유링크를 열면 사용자는 얼핏 보면 그냥 그림 링크인가보다 라고 느껴져요. '편집하기' 버튼이 있지만 잘 안 보이거든요." 지금의 보기 모드(<a href="https://ariadnensd.com/">ariadnensd.com</a>의 <code>#ns1.…</code>)는 메뉴 바 · 툴바 · 상태 표시줄을 모두 숨기고 36px 막대 하나만 둡니다(UX SH3). 그 막대의 오른쪽 끝 작은 버튼만이 "편집기"라는 단서이고, 블록을 더블클릭하거나 글자를 치면 막대에 "보기만 하는 중: 이 문서는 여기서 바꿀 수 없습니다."가 떠서 오히려 <b>고칠 수 없다</b>고 읽힙니다.</p>
-<p><b>추천:</b> 안 C(막대의 문구 · 버튼을 키우고, 열 때 안내 카드 하나) + 편집을 시도하면 그 자리에 "편집하기" 말풍선. 아래의 화면들은 모두 만질 수 있습니다: 블록을 <b>더블클릭</b>하거나, 화면을 클릭한 뒤 <b>글자 키</b>를 누르거나, <b>편집하기</b>를 눌러 보세요.</p>
+<p><b>추천:</b> Q1 C · Q2 1 · Q3 1. 아래의 화면들은 모두 만질 수 있습니다: 블록을 <b>더블클릭</b>하거나, 화면을 클릭한 뒤 <b>글자 키</b>를 누르거나, <b>편집하기</b>를 눌러 보세요. 오른쪽 아래 "처음으로"는 화면을 다시 엽니다.</p>
 
-<div class="toggles">
- <b>편집을 시도할 때(Q2):</b>
- <label><input type="radio" name="try" value="pop" checked> 그 자리에 "편집하기" 말풍선 <span class="rec">추천</span></label>
- <label><input type="radio" name="try" value="bar"> 지금처럼 막대의 알림</label>
-</div>
-
-<div class="grid" id="grid"></div>
-
-<h2>견준 것</h2>
+<h2>Q1 처음 보이는 모습</h2>
+<p class="muted">링크를 열었을 때 무엇이 "편집기"임을 알리나. 네 화면 모두 편집을 시도하면 Q2의 추천(말풍선)으로 반응합니다(A만 지금처럼).</p>
+<div class="grid" id="q1"></div>
+<h3 style="margin-top:28px">견준 것</h3>
 <table class="stack">
 <thead><tr><th>안</th><th>무엇이 "편집기"임을 알리나</th><th>그림을 가리나</th><th>고칠 곳</th></tr></thead>
 <tbody>
@@ -102,14 +97,23 @@ ol.q ol{margin:6px 0}
 <tr><td>E 편집 화면을 흐리게</td><td>메뉴 · 툴바가 보여 앱임이 바로 보임, 위에 띠</td><td>위로 세 줄(약 90px)</td><td>보기 모드의 구성 전체(SH3를 뒤집음)</td></tr>
 </tbody></table>
 
-<h2>고를 것</h2>
+
+<h2>Q2 편집을 시도할 때</h2>
+<p class="muted">더블클릭 · 글자 키 · 붙여넣기 · 끌기처럼 고치려 할 때. 두 화면 모두 Q1의 C입니다. 카드를 닫은 뒤 블록을 더블클릭해 보세요.</p>
+<div class="grid" id="q2"></div>
+
+<h2>Q3 문구</h2>
+<p class="muted">막대의 한 줄, 버튼, 카드, 말풍선의 글. 한국어 기준이고 영어 · 독일어는 고른 뜻으로 옮깁니다. 세 화면 모두 Q1의 C, Q2의 1입니다.</p>
+<div class="grid" id="q3"></div>
+
+<h2>고를 것(정리)</h2>
 <ol class="q">
 <li><b>Q1 처음 보이는 모습</b>
  <ol><li>B 막대만 강화</li><li>C 막대 강화 + 열 때 안내 카드 <span class="rec">추천</span> — 처음 온 사람에게 한 문장으로 "편집기"라고 말해 주고, 닫으면 그림이 화면을 다 씀. 카드는 링크를 열 때마다 뜨고(링크를 여는 사람은 대개 처음 온 사람), 바깥을 클릭하거나 <code>Esc</code>로 닫음.</li><li>E 편집 화면을 흐리게 + 띠</li></ol></li>
 <li><b>Q2 편집을 시도할 때</b>(더블클릭 · 글자 키 · 붙여넣기 · 끌기)
  <ol><li>그 자리에 "보기 전용입니다 [편집하기]" 말풍선, 막대의 버튼도 한 번 반짝 <span class="rec">추천</span> — 지금의 "바꿀 수 없습니다"를 "이렇게 하면 바꿀 수 있습니다"로.</li><li>지금처럼 막대의 알림(문구만 "편집하려면 편집하기를 누르세요"로)</li></ol></li>
-<li><b>Q3 문구</b>(카드 · 막대, 한국어 기준. 영어 · 독일어는 같은 뜻으로)
- <ol><li>막대 "보기 전용 · 고쳐서 내 것으로 만들 수 있습니다" / 버튼 "편집하기" / 카드 "AriadneNSD로 그린 NS 차트입니다 — 이 링크는 그림이 아니라 편집기입니다. 바로 고치고, 파일로 저장하고, 다시 링크로 나눌 수 있습니다." <span class="rec">추천</span></li><li>다른 문구(적어 주세요)</li></ol></li>
+<li><b>Q3 문구</b>
+ <ol><li>"그림이 아니라 편집기" <span class="rec">추천</span> — 메인테이너가 짚은 오해("그림 링크인가보다")를 바로 고쳐 말함.</li><li>"편집할 수 있습니다" — 짧고 무난함.</li><li>"내 사본으로 편집" — 원본 링크가 바뀌지 않는다는 걱정을 덜어 줌.</li><li>다른 문구(적어 주세요)</li></ol></li>
 </ol>
 <p class="muted">공유 링크의 형식(<code>ns1</code>)과 Obsidian 플러그인은 바꾸지 않습니다. 편집하기를 누른 뒤의 동작(SH4: 같은 문서, 주소창의 링크 지움)도 그대로입니다.</p>
 </div>
@@ -129,22 +133,32 @@ ${r(18,136,156,72,'return mid')}
 <g class="blk"><rect class="b" x="174" y="136" width="156" height="72" fill="${F}" stroke="${L}"/><text x="182" y="166" font-size="11" fill="${L}">a[mid] &lt; key ? lo ← mid+1</text><text x="182" y="182" font-size="11" fill="${L}">: hi ← mid − 1</text></g>
 ${r(0,208,330,24,'return −1')}
 </svg>`};
-const opts=[
- {k:'A',t:'지금',n:'막대의 작은 버튼 하나. 편집 키를 누르면 "바꿀 수 없습니다"가 떠서 그림 링크로 읽힘.'},
- {k:'B',t:'막대만 강화',n:'<b>바뀌는 것:</b> "보기 모드" 대신 한 문장, 연필 아이콘의 큰 버튼. 처음 보는 사람도 오른쪽 위를 봐야 알아챔.'},
- {k:'C',t:'막대 강화 + 열 때 안내 카드',r:1,n:'<b>바뀌는 것:</b> B에 더해 링크를 열 때 캔버스 아래에 카드. "그냥 볼게요" · 바깥 클릭 · <code>Esc</code>로 닫으면 막대의 버튼이 한 번 반짝여 자리를 알려 줌.'},
- {k:'E',t:'편집 화면을 흐리게 + 띠',n:'<b>바뀌는 것:</b> 메뉴 바 · 툴바 · 상태 표시줄을 흐리게 보여 "앱"임이 바로 보임. 대신 그림 자리가 줄고, SH3(그림이 화면을 다 씀)를 뒤집음.'}];
-const tryMode=()=>document.querySelector('input[name=try]:checked').value;
+const W=[
+ {hint:'보기 전용 · 고쳐서 내 것으로 만들 수 있습니다',btn:'편집하기',h:'AriadneNSD로 그린 NS 차트입니다',p:'이 링크는 그림이 아니라 편집기입니다. 바로 고치고, 파일로 저장하고, 다시 링크로 나눌 수 있습니다.',pop:'보기 전용입니다',bar:'보기 전용입니다. 편집하려면 편집하기를 누르세요.'},
+ {hint:'편집할 수 있는 다이어그램',btn:'편집하기',h:'이 다이어그램은 편집할 수 있습니다',p:'편집하기를 누르면 블록을 고치고, 파일로 저장하고, 링크로 나눌 수 있습니다.',pop:'편집하려면',bar:'편집하려면 편집하기를 누르세요.'},
+ {hint:'보기 전용',btn:'내 사본으로 편집',h:'이 차트를 고쳐 보세요',p:'원본 링크는 그대로 두고, 이 브라우저에 사본을 만들어 고칩니다.',pop:'보기 전용입니다',bar:'보기 전용입니다. 내 사본으로 편집을 누르세요.'}];
+const S={
+ q1:[{k:'A',t:'지금',n:'막대의 작은 버튼 하나. 편집 키를 누르면 "바꿀 수 없습니다"가 떠서 그림 링크로 읽힘.'},
+  {k:'B',t:'막대만 강화',n:'<b>바뀌는 것:</b> "보기 모드" 대신 한 문장, 연필 아이콘의 큰 버튼. 처음 보는 사람도 오른쪽 위를 봐야 알아챔.'},
+  {k:'C',t:'막대 강화 + 열 때 안내 카드',r:1,n:'<b>바뀌는 것:</b> B에 더해 링크를 열 때 캔버스 아래에 카드. "그냥 볼게요" · 바깥 클릭 · <code>Esc</code>로 닫으면 막대의 버튼이 한 번 반짝여 자리를 알려 줌.'},
+  {k:'E',t:'편집 화면을 흐리게 + 띠',n:'<b>바뀌는 것:</b> 메뉴 바 · 툴바 · 상태 표시줄을 흐리게 보여 "앱"임이 바로 보임. 대신 그림 자리가 줄고, SH3(그림이 화면을 다 씀)를 뒤집음.'}],
+ q2:[{k:'C',tag:'1',t:'그 자리에 "편집하기" 말풍선',r:1,try:'pop',n:'고치려 한 자리 곁에 말풍선(4초 뒤 사라짐), 막대의 버튼도 한 번 반짝. "바꿀 수 없습니다"가 "이렇게 하면 바꿀 수 있습니다"로.'},
+  {k:'C',tag:'2',t:'막대의 알림',try:'bar',n:'지금처럼 막대 가운데에 알림, 문구만 "편집하려면 편집하기를 누르세요"로. 눈이 캔버스에 있으면 놓치기 쉬움.'}],
+ q3:[{k:'C',tag:'1',t:'"그림이 아니라 편집기"',r:1,w:0,n:'오해("그림 링크인가보다")를 바로 고쳐 말함. 할 수 있는 일(고치기 · 저장 · 다시 나누기)을 셋 적음.'},
+  {k:'C',tag:'2',t:'"편집할 수 있습니다"',w:1,n:'짧고 무난함. 막대의 한 줄이 짧아 좁은 화면에도 남기 쉬움.'},
+  {k:'C',tag:'3',t:'"내 사본으로 편집"',w:2,n:'원본 링크가 바뀌지 않는다는 걱정을 덜어 줌. 버튼 글자가 길어짐.'}]};
+const wd=o=>W[o.w||0];
+const tryMode=o=>o.try||'pop';
 function bar(o){
  if(o.k==='A')return `<div class="bar"><span class="brand">AriadneNSD</span><span class="nm">이진 탐색</span><span class="ntc"></span><span class="vm">보기 모드</span><button class="eb" data-edit>편집하기</button></div>`;
- return `<div class="bar"><span class="brand">AriadneNSD</span><span class="nm">이진 탐색</span><span class="ntc"></span><span class="hint">보기 전용 · 고쳐서 내 것으로 만들 수 있습니다</span><button class="eb big" data-edit>${pencil}편집하기</button></div>`}
+ return `<div class="bar"><span class="brand">AriadneNSD</span><span class="nm">이진 탐색</span><span class="ntc"></span><span class="hint">${wd(o).hint}</span><button class="eb big" data-edit>${pencil}${wd(o).btn}</button></div>`}
 function editing(){return `<div class="menu"><i>파일</i><i>편집</i><i>보기</i><i>도움말</i></div><div class="tools"><i>＋ 문장</i><i>if</i><i>while</i><i>for</i><i>접기</i><i>되돌리기</i></div>`}
 function render(el,o){
  let h='';
  if(o.k==='E')h=`<div class="banner"><span>공유받은 다이어그램을 보는 중입니다. 고치려면 편집하기를 누르세요.</span><button class="eb big" data-edit>${pencil}편집하기</button></div><div class="dim" style="display:contents">${editing()}</div>`;
  else h=bar(o);
  h+=`<div class="cv" tabindex="0">${nsd()}`;
- if(o.k==='C')h+=`<div class="card" role="dialog"><h4>AriadneNSD로 그린 NS 차트입니다</h4><p>이 링크는 그림이 아니라 편집기입니다. 바로 고치고, 파일로 저장하고, 다시 링크로 나눌 수 있습니다.</p><div class="row"><button class="eb ghost" data-close>그냥 볼게요</button><button class="eb big" data-edit>${pencil}편집하기</button></div></div>`;
+ if(o.k==='C')h+=`<div class="card" role="dialog"><h4>${wd(o).h}</h4><p>${wd(o).p}</p><div class="row"><button class="eb ghost" data-close>그냥 볼게요</button><button class="eb big" data-edit>${pencil}${wd(o).btn}</button></div></div>`;
  h+=`</div>`;
  if(o.k==='E')h+=`<div class="status dim" style="opacity:.45"><span>블록 9개</span><span>100%</span></div>`;
  h+=`<button class="reset" data-reset>처음으로</button>`;
@@ -155,11 +169,11 @@ function render(el,o){
  const refuse=(x,y)=>{
   closeCard();
   el.querySelectorAll('.pop').forEach(p=>p.remove());
-  if(tryMode()==='bar'||o.k==='A'){
-   const msg=o.k==='A'?'보기만 하는 중: 이 문서는 여기서 바꿀 수 없습니다.':'보기 전용입니다. 편집하려면 편집하기를 누르세요.';
+  if(tryMode(o)==='bar'||o.k==='A'){
+   const msg=o.k==='A'?'보기만 하는 중: 이 문서는 여기서 바꿀 수 없습니다.':wd(o).bar;
    if(ntc){ntc.textContent=msg;clearTimeout(ntc._t);ntc._t=setTimeout(()=>ntc.textContent='',3500)}
    else el.querySelector('.banner span').textContent=msg;return}
-  const p=document.createElement('div');p.className='pop';p.innerHTML=`<span>보기 전용입니다</span><button class="eb big" data-edit>${pencil}편집하기</button>`;
+  const p=document.createElement('div');p.className='pop';p.innerHTML=`<span>${wd(o).pop}</span><button class="eb big" data-edit>${pencil}${wd(o).btn}</button>`;
   const r=cv.getBoundingClientRect();cv.appendChild(p);
   p.style.left=Math.max(6,Math.min(x-r.left-40,r.width-p.offsetWidth-6))+'px';p.style.top=Math.max(6,Math.min(y-r.top+12,r.height-p.offsetHeight-6))+'px';
   const b=editBtn();b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse');
@@ -179,9 +193,9 @@ function render(el,o){
    el.insertBefore(st,el.querySelector('.reset'));
    const d=el.querySelector('[style*="contents"]');if(d)d.remove()}});
 }
-const grid=document.getElementById('grid');
-grid.innerHTML=opts.map(o=>`<section class="opt"><header><span class="tag">${o.k}</span><h3>${o.t}</h3>${o.r?'<span class="rec">추천</span>':''}</header><div class="scr" data-k="${o.k}"></div><p class="note">${o.n}</p></section>`).join('');
-grid.querySelectorAll('.scr').forEach(el=>render(el,opts.find(o=>o.k===el.dataset.k)));
+for(const id in S){const g=document.getElementById(id);
+ g.innerHTML=S[id].map((o,i)=>`<section class="opt"><header><span class="tag">${o.tag||o.k}</span><h3>${o.t}</h3>${o.r?'<span class="rec">추천</span>':''}</header><div class="scr" data-i="${i}"></div><p class="note">${o.n}</p></section>`).join('');
+ g.querySelectorAll('.scr').forEach(el=>render(el,S[id][+el.dataset.i]))}
 }
 </script>
 </body>
