@@ -58,12 +58,9 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.10.0 lets you pick a line of the key hint with the keyboard, and every menu moves with j k h l.\n' +
-    '- While the key hint is shown, j / ↓ and k / ↑ pick a line and Enter runs it. These keys also show the key hint at once\n' +
-    '- The letter of the Case block is now s (switch): a s inserts it below, A s above, and s s wraps the selection in it\n' +
-    '- The menus of the menu bar, Wrap ▾ and the ☰ menu move with j / k and open and close submenus with l / h, like the context menu\n' +
-    '- Lists and menus read letter keys by their place on the keyboard, so they work with any input language\n' +
-    '- Help › About AriadneNSD also shows the version of core, the editor shared by the web app and the Obsidian plugin',
+    '0.10.1 trims the notices in the About and welcome windows and polishes the English wording.\n' +
+    '- Help › About AriadneNSD and the welcome window on a first visit no longer warn that files saved before 1.0 may not open in later versions\n' +
+    '- "NS chart" in the English text is now "NS diagram" (gallery descriptions and more)',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',

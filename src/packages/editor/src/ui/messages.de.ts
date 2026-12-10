@@ -59,12 +59,9 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.10.0 lässt Sie eine Zeile des Tastenhinweises mit der Tastatur wählen, und alle Menüs bewegen sich mit j k h l.\n' +
-    '- Solange der Tastenhinweis angezeigt wird, wählen j / ↓ und k / ↑ eine Zeile, Enter führt sie aus. Diese Tasten zeigen den Tastenhinweis auch sofort an\n' +
-    '- Der Buchstabe des Case-Blocks ist jetzt s (switch): a s fügt ihn darunter ein, A s darüber, s s umschließt die Auswahl damit\n' +
-    '- Die Menüs der Menüleiste, Umschließen ▾ und das ☰-Menü bewegen sich wie das Kontextmenü mit j / k und öffnen und schließen Untermenüs mit l / h\n' +
-    '- Listen und Menüs lesen Buchstabentasten nach ihrer Lage auf der Tastatur, sie funktionieren also mit jeder Eingabesprache\n' +
-    '- Hilfe › Über AriadneNSD zeigt auch die Version von core, dem Editor, den die Web-App und das Obsidian-Plugin gemeinsam nutzen',
+    '0.10.1 kürzt die Hinweise im Info- und im Willkommensfenster und überarbeitet die englischen Texte.\n' +
+    '- Hilfe › Über AriadneNSD und das Willkommensfenster beim ersten Besuch warnen nicht mehr, dass vor 1.0 gespeicherte Dateien in späteren Versionen eventuell nicht geöffnet werden können\n' +
+    '- „NS chart“ in den englischen Texten heißt jetzt „NS diagram“ (Galerie-Beschreibungen u. a.)',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',

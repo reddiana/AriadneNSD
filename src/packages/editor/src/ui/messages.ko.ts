@@ -59,12 +59,9 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub 저장소',
   'whatsNew.title': '이 버전에서 바뀐 것',
   'whatsNew.body':
-    '0.10.0은 키 힌트의 줄을 키보드로 고르고, 모든 메뉴를 j k h l로 움직입니다.\n' +
-    '- 키 힌트가 떠 있는 동안 j / ↓와 k / ↑로 줄을 고르고 Enter로 실행. 이 키를 누르면 키 힌트가 바로 뜸\n' +
-    '- Case 블록의 글자가 s(switch)로 바뀜: a s는 아래에, A s는 위에 삽입하고 s s는 선택을 감쌈\n' +
-    '- 메뉴 바의 메뉴, 감싸기 ▾, ☰ 메뉴도 컨텍스트 메뉴처럼 j / k로 줄을 옮기고 l / h로 하위 메뉴를 열고 닫음\n' +
-    '- 목록과 메뉴가 글자 키를 자판의 위치로 읽어 한글 입력 상태에서도 됨\n' +
-    '- 도움말 › AriadneNSD에 대하여에 core(웹 앱과 Obsidian 플러그인이 함께 쓰는 편집기)의 버전도 보임',
+    '0.10.1은 정보 창과 환영 창의 알림을 줄이고 영어 문구를 다듬습니다.\n' +
+    '- 도움말 › AriadneNSD에 대하여와 처음 방문 때의 환영 창에서 "1.0 전에 저장한 파일은 뒤의 버전에서 열리지 않을 수 있음" 알림을 뺌\n' +
+    '- 영어 문구의 "NS chart"를 "NS diagram"으로 바꿈(예제 갤러리 설명 등)',
   'modal.close': '닫기',
   'contextMenu.label': '컨텍스트 메뉴',
   'dialog.label': '질문',
