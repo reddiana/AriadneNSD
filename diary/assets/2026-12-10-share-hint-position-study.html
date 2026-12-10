@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M112 편집 안내 카드의 자리</title>
+<meta name="claude:search" content="AriadneNSD 시안 M112: 공유 링크로 연 보기 모드에서 편집 안내 카드를 화면의 어디에 띄울지 견주는 페이지. 넓은 창 · 세로로 긴 창 · 휴대폰과 작은 · 큰 다이어그램을 바꿔 가며 네 자리(아래 가운데, 편집하기 버튼 아래, 다이어그램 아래, 위 가운데)를 실제 비율로 축소한 화면에서 본다. 카드를 닫으면 막대의 편집하기가 반짝인다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 작업 문서, 차분하고 정확하게. 결론(추천) 먼저, 고를 것은 맨 아래 물음.
+   IDEA: 실제 창 크기(px)로 그린 앱 화면을 축소해 나란히, 창 모양을 바꿔 가며 보기.
+   PICTURE: 네 자리의 미니 보기 모드 화면(막대 + 점 캔버스 + 다이어그램 + 카드).
+   COLOUR and TYPE: M111과 같은 앱의 화면 토큰(흰 패널, #2c55c9 accent, 점 바탕), Noto Sans KR.
+   LAYOUT: 머리말 → 창 · 다이어그램 고르기 → 네 화면(넓은 창은 두 열, 세로 · 휴대폰은 네 열) → 견준 표 → 물음. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#101318);--ink:light-dark(#1c2230,#e5e8ee);--muted:light-dark(#5a6476,#9aa3b3);
+ --line:light-dark(#d4dbe6,#2b313c);--accent:light-dark(#2c55c9,#8ba7ff);--accent-ink:light-dark(#ffffff,#0e1320);
+ --soft:light-dark(#e4eafb,#232c45);--uibg:light-dark(#eef1f6,#12151b);--dots:light-dark(#d3d9e4,#262c37);
+ --panel:light-dark(#ffffff,#1a1e26);--block:light-dark(#ffffff,#1d222b);
+ --rec:light-dark(#e7f6ee,#15291f);--rec-ink:light-dark(#11643a,#7fd6a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-size:22px;margin:40px 0 10px}
+h3{font-size:17px;margin:0}
+p{max-width:72ch;margin:8px 0}
+.muted{color:var(--muted)}
+.rec{display:inline-block;background:var(--rec);color:var(--rec-ink);font-size:13px;font-weight:600;border-radius:4px;padding:1px 8px;margin-left:6px}
+.toggles{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:18px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;position:sticky;top:0;background:var(--bg);z-index:5}
+.toggles b{font-weight:600;font-size:14px;margin-right:4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg button{font:inherit;font-size:14px;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;gap:24px;margin-top:20px;align-items:start}
+.grid[data-shape=wide]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid[data-shape=tall],.grid[data-shape=phone]{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.grid[data-shape]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid[data-shape=wide]{grid-template-columns:minmax(0,1fr)}}
+.opt header{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.opt .tag{font-weight:700;color:var(--accent)}
+.opt .note{font-size:14px;color:var(--muted);margin:8px 0 0}
+.opt .note b{color:var(--ink);font-weight:600}
+.fit{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--uibg)}
+/* the app at real pixels, scaled down to fit */
+.app{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;flex-direction:column;background:var(--uibg);font-size:13px;line-height:18px}
+.bar{display:flex;align-items:center;gap:10px;height:36px;padding:0 8px 0 10px;background:var(--panel);border-bottom:1px solid var(--line);white-space:nowrap;flex:none}
+.brand{font-weight:600}
+.nm{color:var(--muted);overflow:hidden;text-overflow:ellipsis;flex:1}
+.vm{font-size:12px}
+.narrow .vm{display:none}
+.eb{font:inherit;font-weight:600;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:4px;padding:3px 14px 3px 9px;display:inline-flex;gap:5px;align-items:center;font-size:14px;line-height:20px;cursor:pointer}
+.eb svg{width:15px;height:15px}
+.ghost{font:inherit;padding:3px 12px;border:1px solid var(--line);border-radius:4px;background:var(--uibg);color:var(--ink);cursor:pointer}
+.pulse{animation:pl 1.2s ease-out 2}
+@keyframes pl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+.cv{position:relative;flex:1;background-image:radial-gradient(var(--dots) 1.2px,transparent 1.2px);background-size:16px 16px;overflow:hidden}
+.dg{position:absolute;left:20px;top:24px;background:var(--panel);border-radius:4px;box-shadow:0 1px 4px rgba(20,30,60,.12);padding:28px 24px 24px;font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.dg .k{color:var(--muted);font-size:11px}
+.dg .t{font-weight:700;margin-bottom:6px}
+.dg .r{border:1px solid var(--ink);border-top:0;height:32px;display:flex;align-items:center;padding-left:10px;background:var(--block)}
+.dg .r:first-of-type{border-top:1px solid var(--ink)}
+.dg .h{background:var(--soft)}
+.card{position:absolute;z-index:3;width:min(400px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(20,30,60,.22);padding:12px 14px}
+.card h4{margin:0 0 4px;font-size:14px}
+.card p{margin:0 0 10px;line-height:19px}
+.card .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.card .tail{position:absolute;top:-7px;width:12px;height:12px;background:var(--panel);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.reset{position:absolute;right:6px;bottom:6px;font:inherit;font-size:12px;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:4px;padding:2px 8px;cursor:pointer;z-index:4}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600}
+ol.q>li{margin:14px 0}
+code{overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="band">
+<p class="muted">2026-12-10 · SH7(M111)의 후속 · 아직 정하지 않음</p>
+<h1>M112 편집 안내 카드를 어디에 띄울까</h1>
+<p>메인테이너: "팝업위치가 이상해요." 지금(0.10.3)의 카드는 캔버스의 <b>아래 가운데</b>에 뜹니다. 넓은 창에서는 괜찮아 보였지만, 세로로 긴 창(약 1073×1750)에서는 다이어그램(왼쪽 위)과도, 막대의 <b>편집하기</b>(오른쪽 위)와도 1,500px 넘게 떨어져 눈에 잘 띄지 않고, 카드가 무엇을 가리키는지도 흐려집니다.</p>
+<p><b>추천: B 편집하기 버튼 바로 아래.</b> 카드의 말이 곧 그 버튼에 대한 것이고, 카드를 닫으면 반짝이는 버튼이 바로 위에 있어 눈이 옮겨 갈 곳이 없습니다. 다이어그램은 늘 왼쪽 위에서 시작하므로 넓은 창에서는 그림을 가리지 않습니다. 카드의 문구와 동작(닫는 법, 반짝임)은 SH7 그대로이고 자리만 바뀝니다.</p>
+<p class="muted">화면은 실제 px로 그려 축소한 것입니다. 창 모양과 다이어그램 크기를 바꿔 보세요. 카드의 "그냥 볼게요"를 누르면 막대의 편집하기가 반짝이고, 오른쪽 아래 "처음으로"는 다시 엽니다.</p>
+
+<div class="toggles">
+ <div class="seg" id="shape"><b>창</b>
+  <button data-v="wide">넓은 창 1440×820</button><button data-v="tall" aria-pressed="true">세로로 긴 창 1073×1750</button><button data-v="phone">휴대폰 390×760</button></div>
+ <div class="seg" id="size"><b>다이어그램</b>
+  <button data-v="small" aria-pressed="true">작은 것(ggT)</button><button data-v="big">화면보다 큰 것</button></div>
+</div>
+
+<div class="grid" id="opts" data-shape="tall"></div>
+
+<h2>견준 것</h2>
+<table class="stack">
+<thead><tr><th>자리</th><th>카드 → 편집하기</th><th>다이어그램을 가리나</th><th>휴대폰</th><th>만들기</th></tr></thead>
+<tbody>
+<tr><td>A 아래 가운데(지금)</td><td>창 높이만큼 떨어짐. 세로로 긴 창에서 가장 멂</td><td>작은 것은 안 가림, 큰 것은 아래를 가림</td><td>아래, 엄지에 가까움</td><td>—</td></tr>
+<tr><td>B 편집하기 아래 <span class="rec">추천</span></td><td>바로 붙음, 꼬리가 버튼을 가리킴. 닫으면 그 자리에서 반짝</td><td>넓은 창은 안 가림. 큰 것은 오른쪽 위를 가림</td><td>막대 밑 전체 폭, 작은 다이어그램의 위쪽을 가림(누르면 닫힘)</td><td>CSS만(자리 · 꼬리)</td></tr>
+<tr><td>C 다이어그램 바로 아래</td><td>다이어그램 곁. 넓은 창에서는 버튼과 멂</td><td>안 가림. 화면보다 크면 아래 가운데로 물러남</td><td>다이어그램 밑, 작은 것이면 좋음</td><td>그림의 자리를 엔진에서 받아 다시 잼(확대 · 스크롤 때도)</td></tr>
+<tr><td>D 위 가운데</td><td>막대 밑이라 가까우나 버튼을 가리키지 않음</td><td>넓은 창은 안 가림. 큰 것은 위를 가림</td><td>B와 거의 같음</td><td>CSS만</td></tr>
+</tbody></table>
+
+<h2>고를 것</h2>
+<ol class="q">
+<li><b>카드의 자리</b>
+ <ol type="A"><li>아래 가운데(지금 그대로)</li><li>편집하기 버튼 바로 아래, 꼬리로 버튼을 가리킴 <span class="rec">추천</span> — 카드가 말하는 버튼 곁. 닫으면 같은 자리에서 반짝여 "여기"를 알려 줌. 창 모양에 상관없이 같은 자리.</li><li>다이어그램 바로 아래(화면보다 크면 아래 가운데)</li><li>위 가운데</li><li>다른 자리(적어 주세요)</li></ol></li>
+</ol>
+<p class="muted">바뀌지 않는 것: 카드의 문구, "그냥 볼게요" · <code>Esc</code> · 카드 밖 누르기로 닫힘, 닫으면 막대의 편집하기가 한 번 반짝임, 편집을 시도할 때의 말풍선(모두 SH7).</p>
+</div>
+
+<script>
+{
+const pencil='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M11 2.5l2.5 2.5L6 12.5 3 13l.5-3z"/><path d="M9.5 4l2.5 2.5"/></svg>';
+const SHAPES={wide:[1440,820],tall:[1073,1750],phone:[390,760]};
+const OPTS=[
+ {k:'A',t:'아래 가운데(지금)',n:'캔버스 아래 가운데, 아래에서 20px. 세로로 긴 창에서는 다이어그램과 버튼 모두에서 멂.'},
+ {k:'B',t:'편집하기 버튼 바로 아래',r:1,n:'막대 바로 밑 오른쪽, 꼬리가 버튼을 가리킴. 닫으면 바로 위의 버튼이 반짝임. 좁은 화면은 전체 폭.'},
+ {k:'C',t:'다이어그램 바로 아래',n:'다이어그램의 왼쪽 끝에 맞춰 그 밑 16px. 다이어그램이 화면보다 크면 아래 가운데로.'},
+ {k:'D',t:'위 가운데',n:'막대 바로 밑 가운데. 막대와 가깝지만 버튼을 가리키지는 않음.'}];
+const small=['solange ……','r ← a mod b','a ← b','b ← ……'];
+let shape='tall',size='small';
+function diagram(){
+ if(size==='small')return `<div class="dg" data-dg><div class="k">Methode</div><div class="t">ggT(a, b)</div><div style="width:160px"><div class="r h">${small[0]}</div><div style="border-left:1px solid var(--ink);padding-left:20px;background:var(--soft)">${small.slice(1).map(s=>`<div class="r">${s}</div>`).join('')}</div><div class="r">Rückgabe a</div></div></div>`;
+ const rows=Array.from({length:60},(_,i)=>`<div class="r${i%9===0?' h':''}">${i%9===0?'while i &lt; n':'step '+(i+1)+' ← f(step '+i+')'}</div>`).join('');
+ return `<div class="dg" data-dg><div class="k">Methode</div><div class="t">simulate(n)</div><div style="width:1180px">${rows}</div></div>`}
+function place(app,o){
+ const card=app.querySelector('.card'),cv=app.querySelector('.cv');if(!card)return;
+ const W=cv.clientWidth,H=cv.clientHeight,cw=card.offsetWidth,ch=card.offsetHeight;
+ const narrow=W<=860;let left,top,tail=null;
+ if(o.k==='A'){left=(W-cw)/2;top=H-20-ch}
+ else if(o.k==='B'){left=narrow?12:W-8-cw;top=10;
+  const b=app.querySelector('.bar .eb');tail=(b.offsetLeft+b.offsetWidth/2)-left-6}
+ else if(o.k==='D'){left=(W-cw)/2;top=10}
+ else{const d=app.querySelector('[data-dg]');const bottom=d.offsetTop+d.offsetHeight+16;
+  if(bottom+ch<=H-12){left=Math.min(d.offsetLeft,W-12-cw);top=bottom}else{left=(W-cw)/2;top=H-20-ch}}
+ card.style.left=left+'px';card.style.top=top+'px';
+ const t=card.querySelector('.tail');if(tail===null)t.remove();else t.style.left=tail+'px'}
+function render(sec,o){
+ const [W,H]=SHAPES[shape],fit=sec.querySelector('.fit');
+ fit.innerHTML=`<div class="app${W<=860?' narrow':''}" style="width:${W}px;height:${H}px">
+  <div class="bar"><span class="brand">AriadneNSD</span><span class="nm">ggT-Lueckenaufgabe.ns.svg</span><span class="vm">편집할 수 있는 다이어그램</span><button class="eb" data-edit>${pencil}편집하기</button></div>
+  <div class="cv">${diagram()}<div class="card" role="note"><span class="tail"></span><h4>이 다이어그램은 편집할 수 있습니다</h4><p>편집하기를 누르면 블록을 고치고, 파일로 저장하고, 공유 링크로 나눌 수 있습니다.</p><div class="row"><button class="ghost" data-close>그냥 볼게요</button><button class="eb">${pencil}편집하기</button></div></div></div>
+ </div><button class="reset" data-reset>처음으로</button>`;
+ const app=fit.querySelector('.app');
+ const scale=()=>{const s=fit.clientWidth/W;app.style.transform=`scale(${s})`;fit.style.height=H*s+'px'};
+ scale();place(app,o);
+ if(!fit._ro){fit._ro=new ResizeObserver(()=>{const a=fit.querySelector('.app');if(a)a.style.transform=`scale(${fit.clientWidth/SHAPES[shape][0]})`,fit.style.height=SHAPES[shape][1]*fit.clientWidth/SHAPES[shape][0]+'px'});fit._ro.observe(fit)}
+}
+function closeCard(sec){const c=sec.querySelector('.card');if(!c)return;c.remove();const b=sec.querySelector('.bar .eb');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')}
+const grid=document.getElementById('opts');
+grid.innerHTML=OPTS.map((o,i)=>`<section class="opt" data-i="${i}"><header><span class="tag">${o.k}</span><h3>${o.t}</h3>${o.r?'<span class="rec">추천</span>':''}</header><div class="fit"></div><p class="note">${o.n}</p></section>`).join('');
+const all=()=>{grid.dataset.shape=shape;grid.querySelectorAll('.opt').forEach(s=>render(s,OPTS[+s.dataset.i]))};
+grid.addEventListener('click',e=>{const sec=e.target.closest('.opt');if(!sec)return;
+ if(e.target.closest('[data-reset]')){render(sec,OPTS[+sec.dataset.i]);return}
+ if(e.target.closest('[data-close]')||!e.target.closest('.card'))closeCard(sec)});
+for(const [id,set] of [['shape',v=>shape=v],['size',v=>size=v]]){
+ const g=document.getElementById(id);
+ g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset.v);all()})}
+all();
+document.fonts?.ready.then(all);
+}
+</script>
+</body>
+</html>
