@@ -166,8 +166,9 @@ export const chromeCss = `
 @media (prefers-reduced-motion: reduce) {
   .ans-view-edit[data-pulse='true'] { animation: none; }
 }
+/* Just under the bar, in the middle: near the bar's "Edit" in any window shape (UX SH7, M112). */
 .ans-view-intro {
-  position: absolute; z-index: 12; left: 50%; bottom: 20px; transform: translateX(-50%);
+  position: absolute; z-index: 12; left: 50%; top: 10px; transform: translateX(-50%);
   width: min(400px, calc(100% - 24px)); padding: 12px 14px;
   background: var(--ui-panel); border: 1px solid var(--ui-line); border-radius: 8px;
   box-shadow: 0 6px 20px var(--ui-shadow);
