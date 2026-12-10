@@ -36,7 +36,7 @@ updated: 2026-11-29
 
 **웹 베타 0.3.0을 냈습니다(2026-11-21).** 베타 동안 웹의 `P1`을 다듬고 Obsidian 베타(BRAT)를 시작합니다. 그다음 웹 1.0 → [[backlog#웹 1.0의 문턱]], [[dr-0018-release-stages|DR-0018]]
 
-- 앱 https://ariadnensd.com/ (사용법 `/manual/`, 소개 `/about`), 판 [v0.5.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.5.0)(Pre-release, 웹 베타, Claude skill의 zip 포함). 1.0 전에는 파일 형식이 바뀔 수 있음
+- 앱 https://ariadnensd.com/ (사용법 `/manual/`, 소개 `/about`), 판 [v0.5.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.5.0)(Pre-release, 웹 베타, Claude skill의 zip 포함). 1.0 전 형식의 파일은 열 때만 불러오는 변환기로 연다(구현 전, backlog)
 - 코드 `src/` → `src/README.md`, 규칙 [[07-coding-guide]], 문서 지도 [[docs/README#문서 지도|문서 색인]]
 - 테스트: 단위 · 통합 1,685개, E2E 83개(2026-11-19), 커버리지 → [[test-coverage]], 결함 → [[defects]]
 
@@ -71,6 +71,7 @@ updated: 2026-11-29
 | 키 힌트를 j/k · 화살표로 고르기, Case 글자 k→s, 모든 메뉴에 j k h l, 원칙 ④ "방향 키는 어디서나 같다" | 메인테이너 (2026-12-09, 회의실 키 힌트), UX K5 ~ K7, 써 보고 좋다고 함 | 사이트에 있음(0.10.0, push함 2026-12-10, 메인테이너가 확인하면 지움) → [[2026-12-09-02-key-hint-arrows]] | `51554b3` |
 | 셸마다 버전 · core 버전 하나(ADR-0063, `pnpm versions`), About에 셸 · core 버전, core · 웹 0.10.0 · skill 0.9.1 · Obsidian 첫 베타 0.1.0 | 메인테이너 (2026-12-09, 회의실 versioning), 로컬 앱에서 써 보고 좋다고 함 | push함, Release v0.10.0 · skill-v0.9.1(zip 붙음) · 0.1.0 펴냄, 새 Release 워크플로 정상(2026-12-10) → [[2026-12-09-04-versions-per-shell]] | `2a92f58` |
 | README · docs/ · 사용법을 지금의 앱에 맞춤(Obsidian 베타 설치법 · Try · .nsd · 키 힌트 j/k · 셸마다 버전, 그림 interaction-edit-file-menu 다시 찍음, model.schema.ko.json은 버전 범위 밖) | 메인테이너 (2026-12-10, 회의실 docs-sync) | 사이트에 있음(push함 2026-12-10), 남은 것은 backlog "2026-12-10 문서 현행화에서 남은 것" → [[2026-12-10-01-docs-sync]] | `f89d9c9` |
+| 가격 정책: 유료는 Confluence 앱 하나, 나머지는 1.0 뒤에도 무료(README 가격 절). "1.0 전 파일은 뒤의 버전에서 열리지 않을 수 있음" 알림을 앱 · 문서에서 뺌, 옛 형식은 lazy loading 변환기로(R-FMT-13 `P1`) | 메인테이너 (2026-12-10), [[dr-0027-pricing-policy\|DR-0027]] · [[dr-0018-release-stages\|DR-0018]] | 커밋함(push 전, 앱 화면 확인 안 함). 변환기 구현은 backlog | `980ba70` |
 | `CLAUDE.md` 줄이기(35.9KB → 8.3KB): 규칙은 `.claude/rules` · `.claude/skills`(session-start · wrap-up · open-room) · how-we-work로, 시작 절차는 상황실만, 회의실 보고는 첫 세 줄 | 메인테이너 (2026-12-05), [[2026-12-05-08-claude-md-diet]] | push함(2026-12-05) | `ec9b060` `484665b` |
 
 ## 긴 작업 대기열
