@@ -54,7 +54,6 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.title': 'AriadneNSD에 대하여',
   'about.body': 'NS 차트(Nassi-Shneiderman Diagram) 편집기.',
   'about.version': '버전 {version} · core {core}',
-  'about.preview': '1.0 전에 저장한 파일은 뒤의 버전에서 열리지 않을 수 있습니다.',
   'about.docs': '문서',
   'about.docsUrl': 'https://ariadnensd.com/about/ko',
   'about.repository': 'GitHub 저장소',
@@ -88,8 +87,6 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'examples.welcomeLead':
     '예제를 하나 열어 보세요. 고친 것은 내 문서가 되고, 예제는 나중에 도움말 › 예제에서 다시 열 수 있습니다.',
   'examples.welcomeFoot': '예제는 툴바의 "예제"와 도움말 › 예제…로 다시 열 수 있습니다.',
-  'examples.welcomePreview':
-    'AriadneNSD는 아직 1.0 전입니다. 지금 저장한 파일은 뒤의 버전에서 열리지 않을 수 있습니다.',
   'examples.menuTitle': '예제 열기',
   'examples.menuLead':
     '예제는 새 문서로 열립니다. 지금 문서는 닫힙니다. 파일로 연 문서는 그 파일을 다시 열면 복원할 수 있습니다.',

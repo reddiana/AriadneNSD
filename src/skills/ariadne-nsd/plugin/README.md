@@ -37,7 +37,7 @@ The source is in this repository: the script's entry points are in [`src/skills/
 
 ## Status
 
-AriadneNSD is in beta (0.x). Until 1.0 the file format may change; a later editor may not open a file made now. See the [roadmap](https://github.com/reddiana/AriadneNSD#roadmap).
+AriadneNSD is in beta (0.x). A file made now opens in later versions: when the file format changes, a converter turns an older file into the current format as it is opened. See the [roadmap](https://github.com/reddiana/AriadneNSD#roadmap).
 
 ## Install
 

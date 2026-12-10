@@ -304,7 +304,6 @@ export function AboutModal({ onClose }: { readonly onClose: () => void }): React
         </p>
       </div>
       <p>{text('about.body')}</p>
-      <p className="ans-note">{text('about.preview')}</p>
       <dl className="ans-about-links">
         {(
           [

@@ -22,8 +22,7 @@ An editor for NS charts ([Nassi-Shneiderman diagrams](https://en.wikipedia.org/w
 > This is the web beta. It opens without installing anything and saves to files on your own computer, with no server involved (Chrome and Edge; Firefox and Safari download the file instead). The site counts visits without cookies. The manual is at [ariadnensd.com/manual/](https://ariadnensd.com/manual/), and the keys are listed under Help › Keyboard Shortcuts (`?`).<br>
 > It also opens Structorizer files (`.nsd`) and exports to them.<br>
 > The [algorithm gallery](https://ariadnensd.com/gallery/) collects well-known algorithms drawn as NS charts.<br>
-> If you use Claude, install the [AriadneNSD skill](https://ariadnensd.com/manual/#claude-skill) to make diagrams, draw code, and edit diagrams you receive, all within a conversation.<br>
-> This is still before 1.0, so files you save now may not open in later versions.
+> If you use Claude, install the [AriadneNSD skill](https://ariadnensd.com/manual/#claude-skill) to make diagrams, draw code, and edit diagrams you receive, all within a conversation.
 
 ## Claude skill
 
@@ -83,16 +82,20 @@ The web version gets polished first, then the same editor extends to an Obsidian
 
 | Stage | Version | What | Saved files |
 | --- | --- | --- | --- |
-| Web MVP | 0.1 · 0.2 | Structural editing by selecting and wrapping blocks, Event · Method headers and call blocks, examples, PNG export (0.1). 0.2 already brought in the 1.0 features below. Tried by people who know the link | May not open in later versions |
-| **Web beta** (now) | from 0.3 | Starts spreading the word. Adds a manual and a channel for reporting problems, and adds the 1.0 features below release by release | May not open in later versions |
+| Web MVP | 0.1 · 0.2 | Structural editing by selecting and wrapping blocks, Event · Method headers and call blocks, examples, PNG export (0.1). 0.2 already brought in the 1.0 features below. Tried by people who know the link | Opens in later versions too (a converter updates older formats) |
+| **Web beta** (now) | from 0.3 | Starts spreading the word. Adds a manual and a channel for reporting problems, and adds the 1.0 features below release by release | Opens in later versions too (a converter updates older formats) |
 | **Claude skill beta** (now) | from 0.4 | Out alongside the web beta. Claude draws diagrams, turns code into diagrams, and reads and edits diagrams it is given. Installed from this repository's Claude Code plugin marketplace, or as a zip from the release for claude.ai | Same as the web beta |
-| **Obsidian beta** (now) | from 0.1 | Out alongside the web beta. Installed straight from GitHub with the BRAT plugin | May not open in later versions |
+| **Obsidian beta** (now) | from 0.1 | Out alongside the web beta. Installed straight from GitHub with the BRAT plugin | Opens in later versions too (a converter updates older formats) |
 | Web 1.0 | 1.0 | All web `P1` features, final file names and wording, a fixed key layout, and a manual covering every feature (folding, extract to Method, expanding call blocks, syntax highlighting, themes, share URLs, PDF and printing, and high-contrast display already arrived in 0.2) | **Opens in all later versions** |
 | Obsidian 1.0 | | Listed in Obsidian's community plugins | Opens in all later versions |
 | Desktop app | | Opens and edits `.ns` and `.ns.svg` files on your computer directly | |
 | After that | | Google Drive integration, a Confluence app, IDE plugins (VS Code, IntelliJ) | |
 
 There are no dates. How the stages were decided is in [DR-0018](atelier/02-decision-record/dr-0018-release-stages.md) (in Korean), and the priority of each feature is in the [requirements](docs/01-requirements/01-requirements.md) (in Korean).
+
+## Pricing
+
+Only the Confluence app is paid. Everything else is free, and it stays free after 1.0: the web app, the Obsidian plugin, the desktop app, the Claude skill, the Google Drive integration and the IDE plugins. Nothing that is free now will become paid later. Being free to use is separate from the licenses below, which say what you may do with the code and the writing.
 
 ## How it's being made
 

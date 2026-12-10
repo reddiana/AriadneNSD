@@ -53,7 +53,6 @@ export const en = {
   'about.title': 'About AriadneNSD',
   'about.body': 'A Nassi-Shneiderman diagram editor.',
   'about.version': 'Version {version} · core {core}',
-  'about.preview': 'Before version 1.0, files you save may not open in later versions.',
   'about.docs': 'Documentation',
   'about.docsUrl': 'https://ariadnensd.com/about',
   'about.repository': 'GitHub repository',
@@ -88,8 +87,6 @@ export const en = {
     'Open an example to start. What you change becomes your document, and you can open the examples again from Help › Examples….',
   'examples.welcomeFoot':
     'You can open the examples again from "Examples" in the toolbar or Help › Examples….',
-  'examples.welcomePreview':
-    'AriadneNSD is before version 1.0. Files you save now may not open in later versions.',
   'examples.menuTitle': 'Open an Example',
   'examples.menuLead':
     'An example opens as a new document. This document closes; a document opened from a file can be restored by opening that file again.',

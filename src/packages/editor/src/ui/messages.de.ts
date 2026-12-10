@@ -54,8 +54,6 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.title': 'Über AriadneNSD',
   'about.body': 'Ein Editor für Nassi-Shneiderman-Diagramme (Struktogramme).',
   'about.version': 'Version {version} · core {core}',
-  'about.preview':
-    'Vor Version 1.0 lassen sich gespeicherte Dateien in späteren Versionen möglicherweise nicht öffnen.',
   'about.docs': 'Dokumentation (Englisch)',
   'about.docsUrl': 'https://ariadnensd.com/about',
   'about.repository': 'GitHub-Repository',
@@ -90,8 +88,6 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
     'Öffnen Sie zum Einstieg ein Beispiel. Was Sie ändern, wird Ihr Dokument; die Beispiele öffnen Sie jederzeit wieder über Hilfe › Beispiele….',
   'examples.welcomeFoot':
     'Die Beispiele öffnen Sie wieder über „Beispiele“ in der Symbolleiste oder über Hilfe › Beispiele….',
-  'examples.welcomePreview':
-    'AriadneNSD hat Version 1.0 noch nicht erreicht. Jetzt gespeicherte Dateien lassen sich in späteren Versionen möglicherweise nicht öffnen.',
   'examples.menuTitle': 'Beispiel öffnen',
   'examples.menuLead':
     'Ein Beispiel öffnet sich als neues Dokument. Dieses Dokument wird geschlossen; ein aus einer Datei geöffnetes Dokument stellen Sie wieder her, indem Sie die Datei erneut öffnen.',
