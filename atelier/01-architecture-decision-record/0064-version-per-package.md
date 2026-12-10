@@ -2,7 +2,7 @@
 title: "ADR-0064: core · editor · fonts는 저마다 자기 버전을 갖고, 셸은 번들하는 패키지의 버전을 따라 오른다"
 tags:
   - adr
-status: 제안됨
+status: 승인
 date: 2026-12-10
 supersedes:
 superseded-by:
