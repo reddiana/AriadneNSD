@@ -17,7 +17,8 @@
       <b>Symbolleiste:</b> Neu · Öffnen · Speichern · Exportieren, Rückgängig · Wiederholen,
       Ausschneiden · Kopieren · Einfügen, neun Blocksymbole (Anweisung · Verzweigung · Fallauswahl ·
       While-Schleife · Do-While-Schleife · Endlosschleife · Aussprung · Parallelverarbeitung ·
-      Aufruf), Umschließen, Zoom, Beispiele.
+      Aufruf), Umschließen, Zoom, Beispiele. Der zehnte Block, Try, hat kein Symbol; Sie fügen ihn
+      über die Menüs oder mit Tasten ein.
     </li>
     <li>
       <b>Zeichenfläche:</b> Hier zeichnen Sie. Mehrere Diagramme werden automatisch angeordnet.
@@ -36,7 +37,7 @@
     Verzweigung, einer Fallauswahl oder einer Schleife steht in ihrer Bedingungszelle (oben, bei der
     Do-While-Schleife unten). Text wird nicht von selbst umbrochen; lange Zeilen brechen Sie mit
     <kbd>Shift</kbd>+<kbd>Enter</kbd> um. Das <code>∅</code> in einer leeren Zelle bedeutet „hier
-    steht nichts“. Eine Endlosschleife hat keinen Text.
+    steht nichts“. Eine Endlosschleife und ein Try haben keinen Text.
   </p>
   <div class="pair">
     <figure>
@@ -132,6 +133,15 @@
           haben (oder keinen)
         </td>
         <td><kbd>t</kbd></td>
+      </tr>
+      <tr>
+        <td>Try (Ausnahmebehandlung)</td>
+        <td>
+          Führt den try-Rumpf aus; tritt eine Ausnahme auf, den Rumpf des catch, der sie abfängt; am
+          Ende den finally-Rumpf. Ein catch oder mehrere; finally ist optional (steht, wenn
+          vorhanden, immer ganz unten). Kein Symbol in der Symbolleiste
+        </td>
+        <td><kbd>y</kbd></td>
       </tr>
     </table>
   </div>
@@ -247,6 +257,14 @@
         <td>
           Sein Symbol in der Symbolleiste / <kbd>Shift</kbd>+Klick, oder das Symbol zwischen Blöcke
           ziehen und ablegen
+        </td>
+      </tr>
+      <tr>
+        <td>Einen Try darunter / darüber einfügen (kein Symbol in der Symbolleiste)</td>
+        <td><kbd>a</kbd> <kbd>y</kbd> / <kbd>A</kbd> <kbd>y</kbd></td>
+        <td>
+          Diagramm › Block darunter einfügen ▸ / Block darüber einfügen ▸, das Kontextmenü, die
+          Befehlspalette
         </td>
       </tr>
       <tr>
@@ -434,6 +452,30 @@
     und es bleiben immer mindestens zwei. Beim Umschließen mit einer Parallelverarbeitung kommt die
     Auswahl in ihren ersten Zweig.
   </p>
+  <p>
+    Ein <b>Try</b> stapelt seine Teile von oben nach unten: den try-Rumpf, den Rumpf jedes catch und
+    den finally-Rumpf. Ein neuer Try kommt mit leerem try-Rumpf und einem catch mit leerer
+    Beschriftung, und der leere Block des try-Rumpfs ist ausgewählt, sodass Sie gleich seinen ersten
+    Block schreiben können. Beim Umschließen mit Try (<kbd>s</kbd> <kbd>y</kbd>) kommt die Auswahl
+    in den try-Rumpf; wenn Sie die Umschließung aufheben, bleiben nur die Blöcke des try-Rumpfs,
+    catch und finally entfallen.
+  </p>
+  <p>
+    Die catch-Zweige behandeln Sie wie die Zweige einer Fallauswahl, nur liegen sie übereinander:
+    „daneben“ heißt hier darüber und darunter. Einen catch wählen Sie mit einem Klick auf seinen
+    Streifen aus (auch <kbd>↓</kbd> hält dort an). Ist ein catch ausgewählt, fügt <kbd>o</kbd> /
+    <kbd>O</kbd> einen catch darunter / darüber ein und lässt Sie seine Beschriftung schreiben,
+    <kbd>x</kbd> löscht ihn samt seinen Blöcken, und <kbd>Alt</kbd>+<kbd>↑</kbd>
+    <kbd>↓</kbd> tauscht ihn mit dem catch darüber oder darunter. Mindestens ein catch bleibt. Die
+    Beschriftung nennt die abgefangene Ausnahme (<code>e</code>, <code>IOException e</code>); bleibt
+    sie leer, zeigt der Streifen nur <code>catch</code>.
+  </p>
+  <p class="tip">
+    Ein finally fügen Sie mit „finally hinzufügen“ hinzu (Menü Diagramm, Kontextmenü,
+    Befehlspalette; keine Taste). Es kommt an den nächstgelegenen Try, wo auch immer darin die
+    Auswahl steht. Das finally bleibt immer ganz unten und lässt sich nicht verschieben; zum
+    Entfernen wählen Sie seinen Streifen und löschen ihn.
+  </p>
 </section>
 
 <section id="folds">
@@ -441,10 +483,11 @@
   <p>
     Ein langes Diagramm klappen Sie zum Lesen ein. Wählen Sie einen Kontrollblock und drücken Sie
     <kbd>f</kbd> (oder <kbd>za</kbd>): Sein Inneres wird zu einer Zeile „⋯ n Blöcke“ eingeklappt.
-    Verzweigung und Fallauswahl werden Zweig für Zweig eingeklappt; ein Zweig, der nur aus einer
-    Anweisung besteht, wird nicht eingeklappt. Auf einem Block klappt die Taste das Nächstliegende
-    ein, das ihn enthält (einen Faltbereich, einen Zweig). Wählen Sie eine eingeklappte Zeile und
-    drücken Sie die Taste noch einmal, um sie auszuklappen.
+    Verzweigung und Fallauswahl werden Zweig für Zweig eingeklappt, ein Try nach try-Rumpf, jedem
+    catch und finally; ein Zweig, der nur aus einer Anweisung besteht, wird nicht eingeklappt. Auf
+    einem Block klappt die Taste das Nächstliegende ein, das ihn enthält (einen Faltbereich, einen
+    Zweig). Wählen Sie eine eingeklappte Zeile und drücken Sie die Taste noch einmal, um sie
+    auszuklappen.
   </p>
   <p>
     Ein <b>Faltbereich</b> fasst einige Blöcke unter einem Namen zusammen. Wählen Sie die Blöcke und

@@ -11,7 +11,7 @@
     <li>
       <b>Toolbar:</b> New · Open · Save · Export, Undo · Redo, Cut · Copy · Paste, nine block icons
       (Process · If · Case · While · Do-While · Endless Loop · Exit · Parallel · Call), Wrap, Zoom,
-      Examples.
+      Examples. The tenth block, Try, has no icon; insert it from the menus or with keys.
     </li>
     <li><b>Canvas:</b> where you draw. Several diagrams are laid out automatically.</li>
     <li>
@@ -27,7 +27,7 @@
     Write anything in a block: code or plain sentences. The condition of an If, a Case or a loop
     goes in its condition cell (at the top; at the bottom for a Do-While). Text does not wrap by
     itself; break long lines with <kbd>Shift</kbd>+<kbd>Enter</kbd>. The <code>∅</code> in an empty
-    cell means "nothing here". An Endless Loop has no text.
+    cell means "nothing here". An Endless Loop and a Try have no text.
   </p>
   <div class="pair">
     <figure>
@@ -111,6 +111,15 @@
           have no labels; there are two or more. Its top band may hold text (or none)
         </td>
         <td><kbd>t</kbd></td>
+      </tr>
+      <tr>
+        <td>Try (exception handling)</td>
+        <td>
+          Runs the try body; if an exception comes, runs the body of the catch that takes it; at the
+          end, runs the finally body. One or more catches; the finally is optional (always at the
+          bottom when there is one). No toolbar icon
+        </td>
+        <td><kbd>y</kbd></td>
       </tr>
     </table>
   </div>
@@ -222,6 +231,11 @@
           That icon on the toolbar / <kbd>Shift</kbd>+click, or drag and drop the icon between
           blocks
         </td>
+      </tr>
+      <tr>
+        <td>A Try below / above (no toolbar icon)</td>
+        <td><kbd>a</kbd> <kbd>y</kbd> / <kbd>A</kbd> <kbd>y</kbd></td>
+        <td>Diagram › Insert Below ▸ / Insert Above ▸, the context menu, the command palette</td>
       </tr>
       <tr>
         <td>Call block below / above (select the Method from a list)</td>
@@ -393,15 +407,37 @@
     A Parallel block's branches take the same keys, with the branch selected, and never drop below
     two. Wrapping in a Parallel block puts the selection in its first branch.
   </p>
+  <p>
+    A <b>Try</b> stacks its parts from the top: the try body, the body of each catch, and the
+    finally body. A new Try comes with an empty try body and one catch with an empty label, and the
+    empty block of the try body is selected, so you can write its first block at once. Wrapping in a
+    Try (<kbd>s</kbd> <kbd>y</kbd>) puts the selection in the try body; unwrapping keeps only the
+    blocks of the try body and drops the catches and the finally.
+  </p>
+  <p>
+    Catches work like a Case's branches, except that they are stacked, so "beside" means above and
+    below. To select a catch, click its band (going down with <kbd>↓</kbd> also stops on it). With a
+    catch selected, <kbd>o</kbd> / <kbd>O</kbd> inserts a catch below / above it and lets you write
+    its label, <kbd>x</kbd> deletes it with its blocks, and <kbd>Alt</kbd>+<kbd>↑</kbd>
+    <kbd>↓</kbd> swaps it with the catch above or below. At least one catch stays. The label names
+    the exception it takes (<code>e</code>, <code>IOException e</code>); left empty, the band shows
+    just <code>catch</code>.
+  </p>
+  <p class="tip">
+    Add a finally with "Add finally" (Diagram menu, context menu, command palette; no key). It goes
+    on the nearest Try, wherever inside it you are. The finally always stays at the bottom and
+    cannot be moved; to remove it, select its band and delete it.
+  </p>
 </section>
 
 <section id="folds">
   <h2>Folding</h2>
   <p>
     Fold a long diagram to read it. Select a control block and press <kbd>f</kbd> (or
-    <kbd>za</kbd>): its inside folds into one row "⋯ n blocks". If and Case fold branch by branch; a
-    branch of only one process block does not fold. On a block, the key folds the nearest thing
-    holding it (a fold region, a branch). Select a folded row and press the key again to unfold it.
+    <kbd>za</kbd>): its inside folds into one row "⋯ n blocks". If and Case fold branch by branch, a
+    Try by its try body, each catch and the finally; a branch of only one process block does not
+    fold. On a block, the key folds the nearest thing holding it (a fold region, a branch). Select a
+    folded row and press the key again to unfold it.
   </p>
   <p>
     A <b>fold region</b> groups a few blocks under a name. Select the blocks and press
