@@ -32,6 +32,8 @@ draft: false
 	- [ ] 뺀다
 	- [ ] 둔다(요구사항에는 호환의 약속으로 남김)
 
+- 시안 M110(배포 단위와 패키지) https://claude.ai/artifact/BPDouL4i8xEEjqozJ8RiM4 은 비공개입니다. 공개하려면 artifact의 Share에서(Claude는 공개 범위를 바꿀 수 없음). 라이선스 줄이 없는 시안 페이지 54개에 그 줄을 더할지도 정해 주세요(2026-12-10) → [[2026-12-10-04-deploy-units-figure]]
+
 ## 확인해 주세요
 
 ### 2026-12-06, 0.9.0에서 Claude가 정한 것
