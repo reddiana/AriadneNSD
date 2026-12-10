@@ -3,7 +3,7 @@ title: 웹
 tags:
   - design
 status: 초안
-updated: 2026-11-27
+updated: 2026-12-10
 ---
 
 # 웹
@@ -299,7 +299,7 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 
 ## 5. 배포
 
-웹 버전은 GitHub Pages의 사용자 도메인 `https://ariadnensd.com/`의 첫 화면(`/`)에 놓인다(옛 주소 `reddiana.github.io/AriadneNSD/app/`은 첫 화면으로 리다이렉트한다 → [[dr-0021-domain-and-front-page|DR-0021]]). 같은 사이트에 소개(`/about` 영어, `/about/ko` 한국어. 저장소의 `README.md` · `README.ko.md`로 만든다), 설계 문서(`/docs/`, `/atelier/`)와 사용법(`/manual/` 영어, `/manual/ko/` 한국어 → [[dr-0020-user-guide|DR-0020]]), 알고리즘 갤러리(`/gallery/` 영어, `/gallery/ko/` 한국어, 5.1), 개인정보 처리방침(`/privacy/` 영어, `/privacy/de/` 독일어, `/privacy/ko/` 한국어, 5.3)이 함께 놓이고, 한 GitHub Actions 워크플로(`.github/workflows/pages.yml`)가 모두 빌드해 한 번에 배포한다. 앱 빌드의 base path는 상대 경로 `./`라서(`src/apps/web/vite.config.ts`) 산출물이 서로를 상대 경로로 가리키고, 사이트의 어느 위치에 넣어도 그대로 동작한다. → [[dr-0013-publish-docs-github-pages|DR-0013]]
+웹 버전은 GitHub Pages의 사용자 도메인 `https://ariadnensd.com/`의 첫 화면(`/`)에 놓인다(옛 주소 `reddiana.github.io/AriadneNSD/app/`은 첫 화면으로 리다이렉트한다 → [[dr-0021-domain-and-front-page|DR-0021]]). 같은 사이트에 소개(`/about` 영어, `/about/ko` 한국어. 저장소의 `README.md` · `README.ko.md`로 만든다), 설계 문서(`/docs/`, `/atelier/`)와 사용법(`/manual/` 영어, `/manual/ko/` 한국어, `/manual/de/` 독일어 → [[dr-0020-user-guide|DR-0020]]), 알고리즘 갤러리(`/gallery/` 영어, `/gallery/ko/` 한국어, `/gallery/de/` 독일어, 5.1), 개인정보 처리방침(`/privacy/` 영어, `/privacy/de/` 독일어, `/privacy/ko/` 한국어, 5.3)이 함께 놓이고, 한 GitHub Actions 워크플로(`.github/workflows/pages.yml`)가 모두 빌드해 한 번에 배포한다. 앱 빌드의 base path는 상대 경로 `./`라서(`src/apps/web/vite.config.ts`) 산출물이 서로를 상대 경로로 가리키고, 사이트의 어느 위치에 넣어도 그대로 동작한다. → [[dr-0013-publish-docs-github-pages|DR-0013]]
 
 빌드 산출물(Vite)은 셋으로 나뉘어 내려옵니다.
 
@@ -321,7 +321,9 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 
 CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 것(HTML · JS · CSS · 화면 글꼴의 슬라이스 0, gzip)이 250 KB 안인지 검증합니다(`src/apps/web/scripts/check-size.mjs`, QA-09). 한도는 그것이 필요한 커밋에서 일부러 올리고, 올린 경과는 그 스크립트의 머리 주석에 기록합니다.
 
-> [!info] 미완성: 코드 스플리팅, 캐시 전략
+**웹의 버전.** 웹은 자기 버전을 가지며 원본은 `src/apps/web/package.json`의 `version`입니다(→ [[0063-versions-per-shell-and-core|ADR-0063]], [[01-architecture#7. 배포 구성]]). `src/web-version.ts`가 빌드 때 그 값을 읽고, 시작(`main.tsx`)과 점검 모드(`perf/perf-page.tsx`)가 `editor`에 `shellVersion`으로 넘깁니다. 도움말 › "AriadneNSD에 대하여"(`help.about`)는 이 버전과 core 버전을 함께 보입니다. 도움말 › "이 버전에서 바뀐 것"의 글은 `editor`의 UI 카탈로그(`whatsNew.body`)에 있고, 모든 화면 언어에서 웹 버전으로 시작해야 합니다(T-1161). 그래서 웹 버전을 올리면 그 글도 새로 써야 테스트가 통과합니다.
+
+> [!info] 미완성: 캐시 전략
 
 ### 5.1 알고리즘 갤러리
 
@@ -412,6 +414,7 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 | 위치 | 담당 |
 | --- | --- |
 | `main.tsx` | 시작 순서. 설정 · 데이터베이스 · 편집기 · 셸을 만들어 서로 연결한다 |
+| `web-version.ts` | 웹의 버전: 빌드 때 `package.json`에서 읽어 `editor`에 `shellVersion`으로 넘긴다(5장) |
 | `app.tsx` | 최상위 React 컴포넌트. `EditorApp`과 파일을 끌어 올 때의 안내를 렌더링한다 |
 | `editor-contract.ts` | 셸이 사용하는 `editor`의 좁은 계약. 셸의 모듈은 이 타입만 읽고, `main.tsx`가 실제 `editor`와 연결한다 |
 | `shell/` | 웹 셸. 아래 표의 부분들과 열기 · 저장 창(`places.ts`), 두 탭 잠금(`tab-lock.ts`), 자동 저장 · 로컬 백업의 타이머(`timers.ts`), 페이지 이벤트(`page-events.ts`), 화면 밝기(`appearance.ts`), 셸의 문구(`messages.ts`) |

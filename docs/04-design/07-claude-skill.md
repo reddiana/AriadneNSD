@@ -3,7 +3,7 @@ title: Claude skill
 tags:
   - design
 status: 초안
-updated: 2026-11-27
+updated: 2026-12-10
 ---
 
 # Claude skill
@@ -34,7 +34,7 @@ Claude(claude.ai, Claude Code)가 NS 차트를 그리고 읽고 고치게 하는
 
 ```text
 src/skills/ariadne-nsd/
-  package.json            @ariadne-nsd/skill (version = the product's)
+  package.json            @ariadne-nsd/skill (the skill's own version, same as plugin.json)
   vite.config.ts          builds nsd.mjs
   scripts/build.mjs       vite build + dist/ariadne-nsd.zip
   src/                    engine.ts, cli.ts, node-io.ts, main.ts and their tests

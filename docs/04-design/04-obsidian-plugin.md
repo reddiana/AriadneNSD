@@ -172,7 +172,7 @@ sequenceDiagram
 | `plugin-settings.ts` · `settings-tab.ts` · `host-lists.ts` | `SettingsStore`(플러그인 데이터), 설정 탭, 명령 팔레트와 설정 탭에 넣을 목록(ADR-0033) |
 | `pending-inserts.ts` · `paths.ts` | 넣을 자리의 기억, 파일 이름 · 삽입 텍스트(2장) |
 | `appearance.ts` · `fonts.ts` · `messages.ts` | 밝기와 UI 글꼴(5장), `main.js`에 실은 글꼴과 wasm, 플러그인의 문구(영어 · 한국어 · 독일어) |
-| `plugin-version.ts` | 플러그인의 버전: 빌드 때 `manifest.json`에서 읽어 `editor`에 `shellVersion`으로 넘긴다. 도움말 › 정보(About)에 core 버전과 함께 보인다(6장, [[0063-versions-per-shell-and-core\|ADR-0063]]) |
+| `plugin-version.ts` | 플러그인의 버전: 빌드 때 `manifest.json`에서 읽어 `editor`에 `shellVersion`으로 넘긴다. 도움말 › "AriadneNSD에 대하여"(`help.about`)에 core 버전과 함께 보인다(6장, [[0063-versions-per-shell-and-core\|ADR-0063]]) |
 | `scripts/` | 실을 글꼴 · wasm의 가상 모듈(`assets.mjs`), 버전 올리기와 맨 위 사본(`version.mjs` · `release-files.mjs`), 볼트에 넣어 써 보기(`install-to-vault.mjs`) |
 
 ## 미결정 사항
