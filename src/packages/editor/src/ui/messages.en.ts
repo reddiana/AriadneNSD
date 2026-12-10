@@ -58,9 +58,8 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.10.1 trims the notices in the About and welcome windows and polishes the English wording.\n' +
-    '- Help › About AriadneNSD and the welcome window on a first visit no longer warn that files saved before 1.0 may not open in later versions\n' +
-    '- "NS chart" in the English text is now "NS diagram" (gallery descriptions and more)',
+    '0.10.2 shows the editor version separately in the About window.\n' +
+    '- Help › About AriadneNSD now lists the shell, core and editor versions separately (Version 0.10.2 · core 0.10.1 · editor 0.10.2)',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',

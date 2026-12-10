@@ -59,9 +59,8 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.10.1 kürzt die Hinweise im Info- und im Willkommensfenster und überarbeitet die englischen Texte.\n' +
-    '- Hilfe › Über AriadneNSD und das Willkommensfenster beim ersten Besuch warnen nicht mehr, dass vor 1.0 gespeicherte Dateien in späteren Versionen eventuell nicht geöffnet werden können\n' +
-    '- „NS chart“ in den englischen Texten heißt jetzt „NS diagram“ (Galerie-Beschreibungen u. a.)',
+    '0.10.2 zeigt im Info-Fenster die Editor-Version getrennt an.\n' +
+    '- Hilfe › Über AriadneNSD nennt jetzt die Versionen von Shell, core und editor getrennt (Version 0.10.2 · core 0.10.1 · editor 0.10.2)',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',

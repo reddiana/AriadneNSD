@@ -59,9 +59,8 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub 저장소',
   'whatsNew.title': '이 버전에서 바뀐 것',
   'whatsNew.body':
-    '0.10.1은 정보 창과 환영 창의 알림을 줄이고 영어 문구를 다듬습니다.\n' +
-    '- 도움말 › AriadneNSD에 대하여와 처음 방문 때의 환영 창에서 "1.0 전에 저장한 파일은 뒤의 버전에서 열리지 않을 수 있음" 알림을 뺌\n' +
-    '- 영어 문구의 "NS chart"를 "NS diagram"으로 바꿈(예제 갤러리 설명 등)',
+    '0.10.2는 정보 창에 편집기 버전을 따로 보여 줍니다.\n' +
+    '- 도움말 › AriadneNSD에 대하여가 셸 · core · editor의 버전을 따로 보여 줌(버전 0.10.2 · core 0.10.1 · editor 0.10.2)',
   'modal.close': '닫기',
   'contextMenu.label': '컨텍스트 메뉴',
   'dialog.label': '질문',
