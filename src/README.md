@@ -4,7 +4,7 @@ AriadneNSD의 코드입니다. 이 폴더(`src/`)가 pnpm 워크스페이스의 
 
 ## 폴더 구성
 
-패키지는 일곱입니다. 의존은 `apps/web` → `editor` → `core` → `fonts` 방향으로만 가고, 거꾸로는 가져오지 않습니다(dependency-cruiser가 검사). Claude skill(`skills/ariadne-nsd`)은 셸이 아니어서 `core` · `fonts`와 웹 셸의 공유 링크 모듈만 가져옵니다. 사용법(`apps/manual`)과 알고리즘 갤러리(`apps/gallery`)는 정적 페이지의 빌드라서, 페이지를 만드는 코드는 다른 패키지를 가져오지 않습니다.
+패키지는 여덟입니다. 의존은 셸(`apps/web` · `apps/obsidian`) → `editor` → `core` → `fonts` 방향으로만 가고(셸은 `core` · `fonts`도 직접 가져옴), 거꾸로는 가져오지 않습니다(dependency-cruiser가 검사). Claude skill(`skills/ariadne-nsd`)은 셸이 아니어서 `core` · `fonts`와 웹 셸의 공유 링크 모듈만 가져옵니다. 사용법(`apps/manual`)과 알고리즘 갤러리(`apps/gallery`)는 정적 페이지의 빌드라서, 페이지를 만드는 코드는 다른 패키지를 가져오지 않습니다.
 
 | 폴더 | 패키지 | 하는 일 |
 | --- | --- | --- |
@@ -12,8 +12,9 @@ AriadneNSD의 코드입니다. 이 폴더(`src/`)가 pnpm 워크스페이스의 
 | `packages/fonts` | `@ariadne-nsd/fonts` | 번들 글꼴(D2Coding에서 만든 것), advance 폭 테이블, 저장 파일용 서브셋 글꼴(WOFF) |
 | `packages/editor` | `@ariadne-nsd/editor` | 편집기: 화면, 선택, 키 · 마우스 입력, 명령 목록, 메뉴 · 툴바(React) |
 | `apps/web` | `@ariadne-nsd/web` | 웹 버전(Vite + React): 파일 열기 · 저장, 로컬 백업, 자동 저장, 최근 파일 |
-| `apps/manual` | `@ariadne-nsd/manual` | 사용법 페이지(사이트의 `/manual/`, `/manual/ko/`)를 빌드 |
-| `apps/gallery` | `@ariadne-nsd/gallery` | 알고리즘 갤러리 페이지(사이트의 `/gallery/`, `/gallery/ko/`)를 빌드. 그림과 링크는 `generated/`(아래 `apps/web/scripts/`가 만듦), 그림의 검증은 `verify/`(Python, 배포하지 않음) → [웹 5.1](../docs/04-design/06-web.md) |
+| `apps/obsidian` | `@ariadne-nsd/obsidian` | Obsidian 플러그인(Vite로 `main.js` 한 파일, 글꼴 · wasm을 실음): `.ns.svg` 탭, 노트에 삽입, 볼트 입출력 → [Obsidian 플러그인](../docs/04-design/04-obsidian-plugin.md) |
+| `apps/manual` | `@ariadne-nsd/manual` | 사용법 페이지(사이트의 `/manual/`, `/manual/ko/`, `/manual/de/`)를 빌드 |
+| `apps/gallery` | `@ariadne-nsd/gallery` | 알고리즘 갤러리 페이지(사이트의 `/gallery/`, `/gallery/ko/`, `/gallery/de/`)를 빌드. 그림과 링크는 `generated/`(아래 `apps/web/scripts/`가 만듦), 그림의 검증은 `verify/`(Python, 배포하지 않음) → [웹 5.1](../docs/04-design/06-web.md) |
 | `skills/ariadne-nsd` | `@ariadne-nsd/skill` | Claude skill: 모델 JSON을 검증해 `.ns.svg`와 공유 링크를 만드는 Node 스크립트 하나(`nsd.mjs`)와 `SKILL.md`. 개발하는 법은 [그 폴더의 README](skills/ariadne-nsd/README.md), 설계는 [Claude skill](../docs/04-design/07-claude-skill.md) |
 
 패키지 안의 폴더입니다.
@@ -23,7 +24,9 @@ AriadneNSD의 코드입니다. 이 폴더(`src/`)가 pnpm 워크스페이스의 
 | `packages/core/src/model/`                                | 모델 타입, 블록 종류의 표, id 생성기, 불변식 검사                                      |
 | `packages/core/src/commands/`                             | 편집 명령(순수 함수)                                               |
 | `packages/core/src/text/` · `layout/` · `render/`         | 텍스트 폭, 두 단계 레이아웃, 씬 빌드와 SVG 문자열                            |
-| `packages/core/src/format/`                               | 모델 JSON, SVG 파일의 조립과 열기                                    |
+| `packages/core/src/format/`                               | 모델 JSON, SVG 파일의 조립과 열기, Structorizer `.nsd`의 읽기 · 쓰기   |
+| `packages/core/src/export/`                               | 인쇄 · PDF의 쪽 나누기(`paginate`), PDF 작성기                      |
+| `packages/core/nsd/` · `pdf/`                             | `.nsd` 읽기 · 쓰기와 PDF 작성기의 따로 된 진입점(`@ariadne-nsd/core/nsd` · `/pdf`). 쓸 때만 받게 첫 다운로드에서 뺀다 |
 | `packages/core/src/i18n/`                                 | 그림에 적는 고정 문구(참 · 거짓 …)                                     |
 | `packages/core/schema/`                                   | 모델 JSON의 JSON Schema(`model.schema.json`). 웹 빌드가 사이트의 `/model.schema.json`으로 낸다 |
 | `packages/core/golden/`                                   | 골든 파일(`.ns.svg` 하나가 입력이자 기대 출력), `golden/render/`는 그림만의 골든 |
@@ -36,10 +39,13 @@ AriadneNSD의 코드입니다. 이 폴더(`src/`)가 pnpm 워크스페이스의 
 | `packages/editor/src/commands/` · `save/` · `i18n/`       | 명령 목록, 저장 파일 만들기, 화면 문자열                                   |
 | `packages/editor/src/ui/`                                 | 메뉴 바, 툴바, 상태 표시줄, 커맨드 팔레트, 모달, 컨텍스트 메뉴(React)              |
 | `packages/editor/src/contracts.ts`                        | 셸과의 계약(`EditorHandle`, `DocumentStore` …)                  |
-| `apps/web/src/shell/` · `files/` · `storage/` · `fonts/`  | 웹 셸, 파일 I/O · PNG 내보내기, IndexedDB · 설정, 글꼴 로딩              |
+| `apps/web/src/shell/` · `files/` · `storage/` · `fonts/`  | 웹 셸, 파일 I/O · 내보내기(PNG · SVG · PDF · `.nsd`) · `.nsd` 가져오기, IndexedDB · 설정, 글꼴 로딩 |
 | `apps/web/guide/`                                         | 다른 AI를 위한 안내서의 틀(`llms.txt`). 빌드가 core의 값 목록으로 채워 사이트의 `/llms.txt`로 낸다 |
 | `apps/web/e2e/`                                           | 브라우저 E2E와 인수 테스트(`acceptance.spec.ts`)                     |
 | `apps/web/scripts/`                                       | 번들 사이즈 체크(bundle size budget), 예제 썸네일 · 알고리즘 갤러리의 그림을 만드는 스크립트 |
+| `apps/obsidian/src/`                                      | 플러그인과 NS 다이어그램 탭, 볼트의 `DocumentStore`, 비공개 내부 API(`internals.ts`), `obsidian`의 테스트 더블(`testing/`) |
+| `apps/obsidian/scripts/`                                  | 글꼴 · wasm을 싣는 가상 모듈, 버전 올리기와 맨 위 사본, 볼트에 넣어 써 보기 |
+| `scripts/`                                                | 검사 스크립트: 테스트 목록, 스키마 문서, 함께 바뀌는 곳(`co-change.json`), 버전(`versions.json`), 커버리지 |
 | `skills/ariadne-nsd/src/`                                 | 스킬의 엔진 · 명령줄과 테스트. 빌드하면 `plugin/skills/ariadne-nsd/scripts/nsd.mjs`가 됨 |
 | `skills/ariadne-nsd/plugin/`                              | Claude Code 플러그인(`.claude-plugin/plugin.json`). 그 안의 `skills/ariadne-nsd/`가 설치되는 스킬 폴더이고 claude.ai의 zip도 이것으로 만듦. 빌드한 `nsd.mjs`도 저장소에 넣음 |
 
@@ -61,18 +67,23 @@ pnpm --filter @ariadne-nsd/web exec playwright install chromium   # E2E를 실�
 | 명령                                              | 하는 일                                                        |
 | ----------------------------------------------- | ----------------------------------------------------------- |
 | `pnpm dev`                                      | 웹 앱의 개발 서버(http://localhost:5173)                           |
-| `pnpm build`                                    | 웹 앱을 `apps/web/dist/`에 빌드                                   |
+| `pnpm build`                                    | 빌드 스크립트가 있는 패키지를 모두 빌드(웹 `apps/web/dist/`, Obsidian `apps/obsidian/dist/`, skill, 사용법, 갤러리). 웹만은 `pnpm --filter @ariadne-nsd/web build` |
 | `pnpm --filter @ariadne-nsd/skill build`        | Claude skill의 `nsd.mjs`를 다시 빌드하고 `skills/ariadne-nsd/dist/ariadne-nsd.zip`을 만듦. `core`나 공유 링크를 고친 뒤에도 실행해 함께 커밋함 |
-| `pnpm check`                                    | 타입 검사 → 린트 → 포맷 확인 → 의존 방향 → 단위 테스트 → 뽑아 만든 문서(테스트 목록 등)가 낡지 않았는지. CI도 이것을 실행함 |
+| `pnpm check`                                    | 타입 검사 → 린트 → 포맷 확인 → 의존 방향 → 단위 테스트 → 생성한 문서(테스트 목록, 스키마 문서, 함께 바뀌는 곳의 표)가 최신 상태인지 → 버전 검사(`pnpm versions`)와 그 스크립트의 테스트. CI도 이것을 실행함 |
 | `pnpm test`                                     | 단위 테스트만 (`pnpm --filter @ariadne-nsd/core test`처럼 패키지 하나만도). PC가 바쁠 때는 `SKIP_TIMING=1`(PowerShell `$env:SKIP_TIMING='1'`)로 시간 예산 테스트 T-1126을 skip, 판정은 CI |
 | `pnpm e2e`                                      | 웹 앱을 빌드해 Chromium으로 E2E                                     |
 | `pnpm coverage`                                 | 단위 테스트와 E2E를 커버리지와 함께 돌려 패키지마다의 줄 커버리지(둘을 합침)를 보여 줌 |
 | `pnpm coverage:check`                           | 위와 같고, 한 패키지라도 90%보다 낮거나 테스트가 실패하면 실패. CI의 `coverage` job이 실행함 |
+| `pnpm versions`                                 | 버전 파일이 서로 맞는지, 올려야 할 단위가 있는지(아래 "판을 낼 때"). `--strict`는 올리지 않은 단위가 있으면 실패 |
+| `pnpm test-list`                                | 테스트 이름에서 [테스트 목록](../docs/04-design/99-test-list.md)을 다시 만듦(`test-list:check`는 최신 상태인지만) |
 | `pnpm co-change`                                | 스테이지한 변경에서 함께 바뀌어야 하는 곳의 짝을 검사(`--range A..B`로 커밋 범위, → 코딩 가이드 13.1) |
 | `pnpm schema-doc`                               | 모델 JSON 스키마에서 `docs/05-spec/02-model-schema.md`를 만듦(번역은 `packages/core/schema/model.schema.ko.json`) |
 | `pnpm format`                                   | Prettier로 코드 포맷을 맞춤                                         |
 | `pnpm lint` · `pnpm typecheck` · `pnpm deps`    | 검사를 하나씩                                                     |
 | `pnpm --filter @ariadne-nsd/core golden:update` | 골든 파일을 다시 만듦(의도한 변경일 때만)                                    |
+| `pnpm --filter @ariadne-nsd/obsidian build`     | Obsidian 플러그인을 `apps/obsidian/dist/`(`main.js` · `manifest.json` · `styles.css`)에 빌드 |
+| `pnpm --filter @ariadne-nsd/obsidian dev "<볼트>"` | 빌드해 그 볼트의 `.obsidian/plugins/ariadne-nsd/`에 넣음(써 볼 때) |
+| `pnpm --filter @ariadne-nsd/obsidian version-plugin <버전>` | 플러그인의 버전 파일(원본 `manifest.json` · `package.json` · 맨 위 사본 · `versions.json`)을 함께 올림 |
 
 ## 판을 낼 때
 
@@ -92,7 +103,7 @@ pnpm --filter @ariadne-nsd/web exec playwright install chromium   # E2E를 실�
 - `y`는 메인테이너가 정합니다. 사용자에게 보이는 새 기능(새 명령 · 블록 · 조작 · 화면)이 main에 들어오거나 단계의 문턱([DR-0018](../atelier/02-decision-record/dr-0018-release-stages.md))에 닿으면 Claude가 제안합니다.
 - **올리는 규칙:** `core` · `editor` · `fonts`의 번들되는 코드가 바뀌면 core 버전을 올립니다(세 `package.json`과 `coreVersion`을 함께, 늘 같은 값). 그러면 core를 번들하는 셸(웹 · skill · Obsidian)이 각자의 다음 배포 때 모두 오릅니다. 셸의 코드만 바뀌면 그 셸만 오릅니다. skill은 웹에서 공유 링크 모듈(`apps/web/src/files/share-link.ts`)만 쓰므로 웹의 나머지 코드가 바뀌어도 오르지 않습니다.
 - 단위마다의 번들되는 코드의 범위, 버전 파일, core를 번들하는지, 배포가 push인지 Release인지는 `scripts/versions.json`에 있습니다.
-- **번호가 보이는 곳:** 도움말 › AriadneNSD에 대하여와 문제 알리기 보고서에 셸 번호와 core 번호가 함께 보입니다(`버전 0.9.1 · core 0.9.1`). 셸은 자기 번호를 `createEditor`의 `shellVersion`으로 넘기고(웹은 `apps/web/package.json`, Obsidian은 `apps/obsidian/manifest.json`에서 빌드 때 읽음. 손으로 옮겨 적는 상수는 없음), core 번호는 `packages/core/src/version.ts`의 `coreVersion`입니다. 그래서 core를 올릴 때는 세 `package.json`과 함께 이 상수도 올립니다(`packages/editor/src/version.test.ts`가 맞춥니다). skill은 `nsd.mjs --version`이 `ariadne-nsd 0.9.0 · core 0.9.0`을 냅니다(번들한 `nsd.mjs`를 다시 빌드해 함께 커밋). Obsidian의 설정 › 커뮤니티 플러그인 목록은 `manifest.json`의 번호를 보입니다.
+- **번호가 보이는 곳:** 도움말 › AriadneNSD에 대하여에 셸 번호와 core 번호가 함께 보입니다(`버전 0.9.1 · core 0.9.1`. 문제 알리기 보고서는 아직 없음). 셸은 자기 번호를 `createEditor`의 `shellVersion`으로 넘기고(웹은 `apps/web/package.json`, Obsidian은 `apps/obsidian/manifest.json`에서 빌드 때 읽음. 손으로 옮겨 적는 상수는 없음), core 번호는 `packages/core/src/version.ts`의 `coreVersion`입니다. 그래서 core를 올릴 때는 세 `package.json`과 함께 이 상수도 올립니다(`packages/editor/src/version.test.ts`가 맞춥니다). skill은 `nsd.mjs --version`이 `ariadne-nsd 0.9.0 · core 0.9.0`을 냅니다(번들한 `nsd.mjs`를 다시 빌드해 함께 커밋). Obsidian의 설정 › 커뮤니티 플러그인 목록은 `manifest.json`의 번호를 보입니다.
 
 ### 검사: `pnpm versions`
 
