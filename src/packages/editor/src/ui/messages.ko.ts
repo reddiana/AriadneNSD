@@ -59,9 +59,8 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub 저장소',
   'whatsNew.title': '이 버전에서 바뀐 것',
   'whatsNew.body':
-    '0.10.3은 공유 링크로 연 다이어그램을 편집할 수 있다고 알려 줍니다.\n' +
-    '- 공유 링크를 열면 막대에 "편집할 수 있는 다이어그램"과 연필 아이콘의 편집하기가 보이고, 열 때마다 안내 카드가 나옴\n' +
-    '- 보기 모드에서 편집하려 하면 거절 대신 "편집하려면" 말풍선이 편집하기를 가리킴',
+    '0.10.4는 공유 링크로 열 때 뜨는 안내 카드를 편집하기 가까이로 옮깁니다.\n' +
+    '- "이 다이어그램은 편집할 수 있습니다" 카드가 화면 아래 가운데가 아니라 막대 바로 밑 가운데에 뜸',
   'modal.close': '닫기',
   'contextMenu.label': '컨텍스트 메뉴',
   'dialog.label': '질문',

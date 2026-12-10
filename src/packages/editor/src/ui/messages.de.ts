@@ -59,9 +59,8 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.10.3 zeigt, dass sich ein über einen geteilten Link geöffnetes Diagramm bearbeiten lässt.\n' +
-    '- Ein geteilter Link zeigt in der Leiste „Bearbeitbares Diagramm“ und „Bearbeiten“ mit Stiftsymbol, bei jedem Öffnen erklärt eine Karte das\n' +
-    '- Wer im Ansichtsmodus etwas ändern will, wird nicht mehr abgewiesen: eine Sprechblase „Zum Ändern:“ zeigt auf „Bearbeiten“',
+    '0.10.4 rückt die Karte, die beim Öffnen eines geteilten Links erscheint, näher an „Bearbeiten“.\n' +
+    '- Die Karte „Dieses Diagramm lässt sich bearbeiten“ erscheint jetzt mittig direkt unter der Leiste statt unten in der Bildschirmmitte',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',
