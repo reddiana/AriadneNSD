@@ -89,8 +89,47 @@ Quartz v5의 안내(`docs/customizing components.md`)는 컴포넌트를 바꾸�
 | | 지금(v4.5.2) 그대로 | v5.5.0으로 |
 | --- | --- | --- |
 | 일 | 없음 | 설정 YAML · `quartz.ts`로 다시 쓰기, 패치 5개를 `dist/` 고치기나 fork로, 그래프의 d3 · pixi 받아 두기, 주소 바뀌는 3개 문서와 소개 링크, CI 단계. 쓰고 사이트 전체를 눈으로 확인하기까지 회의실 하루쯤 |
-| 버리는 것 | `self-host-assets.mjs`, 패치 4개 | |
+| 버리는 것 | | `self-host-assets.mjs`, 패치 4개 |
 | 위험 | 더 고쳐지지 않는 버전. 새 버그는 우리 패치로 | 새 버전이 잦다(5.0 → 5.5가 몇 달). 패키지 `dist/` 패치는 Quartz를 올릴 때마다 다시 확인 |
 | 얻는 것 | | 주소가 진짜로 그대로인 `permalink`, 앞으로의 고침과 기능, 패치 몇 개가 줄어듦 |
 
 **Claude의 추천:** 지금은 v4.5.2에 머문다. 문서를 옮겨도 주소를 지키는 일은 v4.5.2의 `permalink`로 된다(옛 주소가 넘겨 준다). v5는 v4에서 고칠 수 없는 문제가 생기거나, 사이트를 다시 손볼 일(모양을 바꾸기 등)이 생길 때 함께 옮긴다. 그때 이 글의 2 · 3절이 할 일의 목록이다.
+
+## 6. 정한 것
+
+2026-12-10 메인테이너가 정했다.
+
+- **v4.5.2에 머문다.** 메인테이너는 v4에서 패치 · 스크립트를 많이 만들어 v5로 옮기는 데 문제가 없을지 물었고(위 3절의 답), 마지막에 "아무것도 하지 않겠습니다"로 v5 이전과 아래 `redirect-from` 둘 다 하지 않기로 했다.
+- **문서를 옮기면 `permalink`로 옛 주소를 지킨다**(규칙은 `docs-writing.md`와 [[how-we-work#3. 문서]]). DR-0028은 승인을 받지 않아 "제안됨"이다.
+- **알고 둔 한계:** 여러 번 옮긴 문서는 처음 주소(`permalink`)와 지금 주소만 남고, 그 사이의 주소는 404가 된다(v4 · v5 모두). 메인테이너가 짚었다: "문서를 여러번 옮기면 permalink: til/old-place 방식은 마지막 주소만 유지되겠네요". 남는 것은 마지막이 아니라 처음 주소다.
+
+## 7. 다시 논의할 때
+
+**다시 열 만한 때:**
+
+- v4.5.2에서 고칠 수 없는 버그나, v4에 없는 기능이 필요할 때
+- 사이트의 모양이나 짜임을 다시 손볼 때(어차피 패치를 다시 보게 되므로)
+- 문서를 여러 번 옮겨 중간 주소가 끊기는 일이 실제로 생길 때(아래 `redirect-from`)
+- Quartz v5가 3절의 다섯 가지(사이트 이름 링크, breadcrumb Home, 폴더 페이지 빼기, 왼쪽 목록에 링크 넣기, 폴더 목록 숨기기)를 옵션으로 주게 될 때. 그러면 비용이 크게 준다
+
+**시작할 때 먼저 볼 것:** 이 글은 v5.5.0 기준이다. 그 뒤의 버전에서는 Quartz 저장소의 `docs/getting-started/upgrading.md`(버전별 바뀐 것)와 3절의 다섯 패키지(`page-title` · `breadcrumbs` · `explorer` · `folder-page`, 그래프의 `graph`)에 새 옵션이 생겼는지부터 본다.
+
+**다시 해 보는 법:** 이 스파이크의 실험은 저장소 밖(scratchpad)에서 했고, 쓴 스크립트는 저장소에 두었다.
+
+1. `git clone --depth 1 --branch <v5 태그> https://github.com/jackyzha0/quartz.git` 한 뒤 그 폴더에서 `npm ci --no-audit --no-fund --ignore-scripts`(30초)
+2. `node diary/assets/2026-12-10-quartz-v5-config.mjs <그 폴더>`로 `quartz.config.yaml`을 만든다
+3. `node site/prepare-content.mjs . <그 폴더>/content` 뒤 그 폴더에서 `npx quartz build`(35초)
+4. 같은 문서를 v4.5.2로 빌드한 `public/`과 `python -I diary/assets/2026-12-10-quartz-v5-compare.py <v4 public> <v5 public>`으로 앵커 · `<br>`을 비교하고, 페이지 경로는 두 `public/`의 `*.html` 목록을 비교한다
+5. `permalink`는 `content/til/new-folder/moved-test.md`에 `permalink: til/old-place`를 단 시험 문서와, 그리로 `[[moved-test]]`를 거는 문서를 넣어 빌드해 본다(4절)
+
+**확인하지 못한 것:**
+
+- v5에서 Mermaid 그림(특히 `<<interface>>`가 든 클래스 그림)이 브라우저에서 제대로 그려지는지. 빌드 결과의 코드만 봤다
+- v5의 `layout.byPageType` · `unlisted-pages`로 `about` 폴더 페이지를 빼거나, README가 있는 폴더의 목록을 숨길 수 있는지
+- 대문자 옛 주소(`/tags/P0` 등)에 넘겨 주는 페이지가 GitHub Pages에서 실제로 생기는지. Windows에서는 v5가 이 기능을 건너뛰어 확인하지 못했다
+- 사이트 전체를 눈으로 본 비교(왼쪽 목록 순서, breadcrumb, 폴더 페이지, 그래프)
+
+**나왔지만 하지 않은 생각:**
+
+- `redirect-from:` 목록: 문서를 또 옮길 때마다 그 전 주소를 더하고, `site/prepare-content.mjs`가 빌드 때 복사본의 `aliases`에 넣는다. Obsidian에서는 속성 하나로만 보이고(다른 이름이 되지 않음), v4 · v5 모두에서 모든 옛 주소가 넘겨 준다. 중간 주소의 404를 없애는 방법이다. 몇 줄이면 되지만 메인테이너가 지금은 하지 않기로 했다
+- 옮긴 문서의 표를 `site/`에 두는 방법은 문서와 표가 따로 놀아 고르지 않았다(→ [[dr-0028-keep-site-url-with-permalink|DR-0028]])
