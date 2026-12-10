@@ -117,7 +117,7 @@ function stageHtml() {
   html, body { margin: 0; width: ${String(width)}px; height: ${String(height)}px; overflow: hidden;
     background: #fbfaf6; font-family: system-ui, 'Segoe UI', sans-serif; }
   #flow { position: absolute; left: 0; top: 0; width: ${String(width)}px; height: ${String(height)}px;
-    background: #fbfaf6; z-index: 2; transition: height 1.1s cubic-bezier(.6,0,.2,1);
+    background: #fbfaf6; z-index: 2; transition: height .8s cubic-bezier(.6,0,.2,1);
     border-bottom: 2px solid #d9d4c7; overflow: hidden; pointer-events: none; }
   #flow.small { height: ${String(top)}px; }
   #title { position: absolute; left: 0; right: 0; top: 150px; text-align: center; color: #2b2b2b;
@@ -127,7 +127,7 @@ function stageHtml() {
   #flow.small #title { opacity: 0; }
   pre { position: absolute; left: 50%; top: 360px; margin: 0; transform-origin: top center;
     transform: translateX(-50%) scale(1); font: 600 19px/1.17 ui-monospace, Consolas, monospace;
-    color: #4a4a4a; transition: transform 1.1s cubic-bezier(.6,0,.2,1), top 1.1s cubic-bezier(.6,0,.2,1); }
+    color: #4a4a4a; transition: transform .8s cubic-bezier(.6,0,.2,1), top .8s cubic-bezier(.6,0,.2,1); }
   #flow.small pre { top: 30px; transform: translateX(-50%) scale(.9); }
   #flow.small #caption { opacity: 0; }
   .n { border-radius: 3px; transition: background .25s, color .25s; }
@@ -357,11 +357,11 @@ try {
   const note = (text) => page.evaluate((t) => window.note(t), text);
 
   // The flowchart alone, then it moves up and the editor shows below it.
-  await wait(1800);
+  await wait(700);
   await page.evaluate(() => document.getElementById('caption').classList.add('on'));
-  await wait(1700);
+  await wait(1000);
   await page.evaluate(() => document.getElementById('flow').classList.add('small'));
-  await wait(1500);
+  await wait(800);
 
   // The Method, then the first question from the top.
   await mark('b1');
