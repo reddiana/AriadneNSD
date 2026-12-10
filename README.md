@@ -20,6 +20,7 @@ An editor for NS charts ([Nassi-Shneiderman diagrams](https://en.wikipedia.org/w
 > **You can try the web beta right in your browser:**<br>
 > <a href="https://ariadnensd.com/" target="_blank" rel="noopener"><img src="diary/assets/2026-11-21-readme-beta-button.svg" height="32" alt="AriadneNSD Beta" align="absmiddle"></a><br>
 > This is the web beta. It opens without installing anything and saves to files on your own computer, with no server involved (Chrome and Edge; Firefox and Safari download the file instead). The site counts visits without cookies. The manual is at [ariadnensd.com/manual/](https://ariadnensd.com/manual/), and the keys are listed under Help › Keyboard Shortcuts (`?`).<br>
+> It also opens Structorizer files (`.nsd`) and exports to them.<br>
 > The [algorithm gallery](https://ariadnensd.com/gallery/) collects well-known algorithms drawn as NS charts.<br>
 > If you use Claude, install the [AriadneNSD skill](https://ariadnensd.com/manual/#claude-skill) to make diagrams, draw code, and edit diagrams you receive, all within a conversation.<br>
 > This is still before 1.0, so files you save now may not open in later versions.
@@ -39,8 +40,19 @@ claude plugin install ariadne-nsd@ariadne-nsd
 
 See the [AI section of the manual](https://ariadnensd.com/manual/#claude-skill) for details.
 
+## Obsidian plugin (beta)
+
+In [Obsidian](https://obsidian.md/), `.ns.svg` files in your vault open in an NS diagram tab with the same editor as the web, and changes are saved on their own. You can also insert a new diagram into a note. It works in desktop Obsidian 1.8.7 or later.
+
+The beta is installed with the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin:
+
+1. Install and enable BRAT from Obsidian's community plugins.
+2. Run "BRAT: Add a beta plugin for testing" from the command palette and enter `reddiana/AriadneNSD`.
+3. Choose version `0.1.0`. This repository also holds the web releases (`v0.x`), so without a fixed version BRAT picks one of those and the install fails.
+4. Turn on AriadneNSD under Community plugins.
+
 > [!NOTE]
-> **This is the web beta.** The code is being written in [`src/`](src/README.md) from the requirements, architecture and detailed design, and each build goes up at the address above. The Obsidian plugin and the desktop app are still in the design stage.
+> **These are betas.** The code is being written in [`src/`](src/README.md) from the requirements, architecture and detailed design, and each web build goes up at the address above. The desktop app is still in the design stage.
 
 ## How to read this repository
 
@@ -57,7 +69,7 @@ The documents in this repository are written in Korean, and they are made to be 
 | Folder                                | Contents                                                |
 | ------------------------------------- | ------------------------------------------------------- |
 | [`docs/`](docs/README.md)             | Application documents: requirements, architecture, UX design, detailed design, file format specification |
-| [`src/`](src/README.md)               | Code: a pnpm monorepo (`core` for the model, layout and file format, `fonts` for fonts, `editor` for the editing UI, the web app, the manual and algorithm gallery pages, and the Claude skill). How to start developing is in [`src/README.md`](src/README.md) |
+| [`src/`](src/README.md)               | Code: a pnpm monorepo (`core` for the model, layout and file format, `fonts` for fonts, `editor` for the editing UI, the web app, the manual and algorithm gallery pages, the Obsidian plugin, and the Claude skill). How to start developing is in [`src/README.md`](src/README.md) |
 | [`atelier/`](atelier/README.md)       | The atelier: decision records (ADRs for architecture, DRs for everything else), the mockup and prototype gallery, spike write-ups, and how we work |
 | [`bureau/`](bureau/README.md)         | The documents kept open on the desk: current status, to-dos, items awaiting an answer, inbox, defects, coverage |
 | [`chronicles/`](chronicles/README.md) | Records of the road so far: session notes, withdrawn requirements, promotion, finished documents, the story behind the name |
@@ -74,7 +86,7 @@ The web version gets polished first, then the same editor extends to an Obsidian
 | Web MVP | 0.1 · 0.2 | Structural editing by selecting and wrapping blocks, Event · Method headers and call blocks, examples, PNG export (0.1). 0.2 already brought in the 1.0 features below. Tried by people who know the link | May not open in later versions |
 | **Web beta** (now) | from 0.3 | Starts spreading the word. Adds a manual and a channel for reporting problems, and adds the 1.0 features below release by release | May not open in later versions |
 | **Claude skill beta** (now) | from 0.4 | Out alongside the web beta. Claude draws diagrams, turns code into diagrams, and reads and edits diagrams it is given. Installed from this repository's Claude Code plugin marketplace, or as a zip from the release for claude.ai | Same as the web beta |
-| Obsidian beta | 0.x | Starts alongside the web beta. Installed straight from GitHub with the BRAT plugin | May not open in later versions |
+| **Obsidian beta** (now) | from 0.1 | Out alongside the web beta. Installed straight from GitHub with the BRAT plugin | May not open in later versions |
 | Web 1.0 | 1.0 | All web `P1` features, final file names and wording, a fixed key layout, and a manual covering every feature (folding, extract to Method, expanding call blocks, syntax highlighting, themes, share URLs, PDF and printing, and high-contrast display already arrived in 0.2) | **Opens in all later versions** |
 | Obsidian 1.0 | | Listed in Obsidian's community plugins | Opens in all later versions |
 | Desktop app | | Opens and edits `.ns` and `.ns.svg` files on your computer directly | |
@@ -89,7 +101,7 @@ This project is also the story of a **backend developer using Claude Code for th
 1. **Design:** Everything from requirements through UX, architecture and detailed design was written down first. The reasons behind decisions are kept as decision records (ADRs and DRs), and what was discussed in each session is kept in session notes.
 2. **Mockups and prototypes:** Things that were hard to compare in words were drawn out first and then chosen, and the requirements were tried out on throwaway prototypes. Each page says what was compared and why one was chosen: [`atelier/03-sketchbook/README.md`](atelier/03-sketchbook/README.md) (in Korean)
 3. **MVP:** The code was written fresh in [`src/`](src/README.md) following that design and released as [v0.1.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.1.0), followed by [v0.2.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.2.0) with some web 1.0 features added.
-4. **Web beta:** From [v0.3.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.3.0) on, it is being shared widely and refined through use. [v0.4.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.4.0) added the Claude skill.
+4. **Web beta:** From [v0.3.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.3.0) on, it is being shared widely and refined through use. [v0.4.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.4.0) added the Claude skill, and the Obsidian plugin beta started at [0.1.0](https://github.com/reddiana/AriadneNSD/releases/tag/0.1.0).
 
 The whole story from the start is in [`diary/timeline.md`](diary/timeline.md), and the notes on learning to work with AI are in [`diary/learning-claude-code.md`](diary/learning-claude-code.md) (both in Korean).
 

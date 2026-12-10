@@ -20,6 +20,7 @@ NS 차트([Nassi-Shneiderman Diagram](https://en.wikipedia.org/wiki/Nassi%E2%80%
 > **웹 베타를 브라우저에서 바로 써 볼 수 있습니다:**<br>
 > <a href="https://ariadnensd.com/" target="_blank" rel="noopener"><img src="diary/assets/2026-11-21-readme-beta-button.svg" height="32" alt="AriadneNSD Beta" align="absmiddle"></a><br>
 > 웹 베타입니다. 설치 없이 열리고, 서버 없이 내 컴퓨터의 파일에 저장합니다(Chrome · Edge. Firefox · Safari는 내려받기). 사이트는 쿠키 없이 방문 수만 셉니다. 사용법은 [ariadnensd.com/manual/ko/](https://ariadnensd.com/manual/ko/), 키는 도움말 › 단축키 목록(`?`)에 있습니다.<br>
+> Structorizer 파일(`.nsd`)도 열고, 그 형식으로 내보낼 수 있습니다.<br>
 > 이름난 알고리즘을 NS 차트로 그려 모은 [알고리즘 갤러리](https://ariadnensd.com/gallery/ko/)도 있습니다.<br>
 > Claude를 쓴다면 [AriadneNSD 스킬](https://ariadnensd.com/manual/ko/#claude-skill)을 설치해 대화 중에 다이어그램을 만들고, 코드를 그리고, 받은 다이어그램을 고칠 수 있습니다.<br>
 > 아직 1.0 전이라, 지금 저장한 파일은 뒤의 버전에서 열리지 않을 수 있습니다.
@@ -39,8 +40,19 @@ claude plugin install ariadne-nsd@ariadne-nsd
 
 자세한 것은 [사용법의 AI 꼭지](https://ariadnensd.com/manual/ko/#claude-skill)에 있습니다.
 
+## Obsidian 플러그인 (베타)
+
+[Obsidian](https://obsidian.md/) 볼트의 `.ns.svg` 파일을 웹과 같은 편집기가 든 NS 다이어그램 탭으로 열고, 고친 것은 알아서 저장합니다. 노트에 새 다이어그램을 넣을 수도 있습니다. 데스크톱 Obsidian 1.8.7 이상에서 동작합니다.
+
+베타는 [BRAT](https://github.com/TfTHacker/obsidian42-brat) 플러그인으로 설치합니다.
+
+1. Obsidian의 커뮤니티 플러그인에서 BRAT를 설치하고 켭니다.
+2. 명령 팔레트에서 "BRAT: Add a beta plugin for testing"을 실행하고 `reddiana/AriadneNSD`를 넣습니다.
+3. 버전은 `0.1.0`을 고릅니다. 이 저장소에는 웹의 Release(`v0.x`)도 있어서, 버전을 정하지 않으면 BRAT가 그것을 골라 설치에 실패합니다.
+4. 커뮤니티 플러그인 목록에서 AriadneNSD를 켭니다.
+
 > [!NOTE]
-> **지금은 웹 베타입니다.** 요구사항 · 아키텍처 · 상세 설계를 바탕으로 코드를 [`src/`](src/README.md)에서 만들고 있고, 만든 것은 위의 주소에 올라갑니다. Obsidian 플러그인과 데스크톱 앱은 아직 설계 단계입니다.
+> **지금은 베타입니다.** 요구사항 · 아키텍처 · 상세 설계를 바탕으로 코드를 [`src/`](src/README.md)에서 만들고 있고, 웹은 만든 것이 위의 주소에 올라갑니다. 데스크톱 앱은 아직 설계 단계입니다.
 
 ## 이 저장소를 읽는 법
 
@@ -57,7 +69,7 @@ claude plugin install ariadne-nsd@ariadne-nsd
 | 폴더                                    | 내용                                                     |
 | ------------------------------------- | ------------------------------------------------------ |
 | [`docs/`](docs/README.md)             | 애플리케이션 문서: 요구사항, 아키텍처, UX 설계, 상세 설계, 파일 형식 명세          |
-| [`src/`](src/README.md)               | 코드: pnpm 모노레포(모델 · 레이아웃 · 파일 형식의 `core`, 글꼴의 `fonts`, 편집 화면의 `editor`, 웹 앱, 사용법 · 알고리즘 갤러리 페이지, Claude 스킬). 개발을 시작하는 법은 [`src/README.md`](src/README.md) |
+| [`src/`](src/README.md)               | 코드: pnpm 모노레포(모델 · 레이아웃 · 파일 형식의 `core`, 글꼴의 `fonts`, 편집 화면의 `editor`, 웹 앱, 사용법 · 알고리즘 갤러리 페이지, Obsidian 플러그인, Claude 스킬). 개발을 시작하는 법은 [`src/README.md`](src/README.md) |
 | [`atelier/`](atelier/README.md)       | 아뜰리에: 결정 기록(아키텍처는 ADR, 그 밖은 DR), 시안 · 프로토타입 목록, 스파이크의 글, 일하는 방식 |
 | [`bureau/`](bureau/README.md)         | 늘 여는 문서: 현재 상태, 할 일, 답을 기다리는 것, inbox, 결함, 커버리지 |
 | [`chronicles/`](chronicles/README.md) | 지나온 기록: 세션 기록, 철회한 요구사항, 홍보, 다 끝난 문서, 이름 이야기 |
@@ -74,7 +86,7 @@ claude plugin install ariadne-nsd@ariadne-nsd
 | 웹 MVP | 0.1 · 0.2 | 블록을 고르고 감싸는 구조 편집, Event · Method 헤더와 호출 블록, 예제, PNG 내보내기(0.1). 0.2에서 아래 1.0의 기능을 이미 더했습니다. 링크를 아는 사람이 써 봅니다 | 뒤의 버전에서 열리지 않을 수 있음 |
 | **웹 베타** (지금) | 0.3부터 | 널리 알리기 시작합니다. 사용법과 문제 알리기 채널을 갖추고, 아래 1.0의 기능을 판마다 더합니다 | 뒤의 버전에서 열리지 않을 수 있음 |
 | **Claude 스킬 베타** (지금) | 0.4부터 | 웹 베타와 함께 냈습니다. Claude가 다이어그램을 그리고, 코드를 다이어그램으로 옮기고, 받은 다이어그램을 읽고 고칩니다. 이 저장소의 Claude Code 플러그인 마켓플레이스에서 설치하거나, claude.ai에는 Release의 zip으로 올립니다 | 웹 베타와 같음 |
-| Obsidian 베타 | 0.x | 웹 베타와 함께 시작합니다. BRAT 플러그인으로 GitHub에서 바로 설치합니다 | 뒤의 버전에서 열리지 않을 수 있음 |
+| **Obsidian 베타** (지금) | 0.1부터 | 웹 베타와 함께 냈습니다. BRAT 플러그인으로 GitHub에서 바로 설치합니다 | 뒤의 버전에서 열리지 않을 수 있음 |
 | 웹 1.0 | 1.0 | 웹의 `P1` 기능 모두, 파일에 남는 이름과 문구, 키 배치를 굳히고, 모든 기능을 다루는 사용법(접기 · Method로 빼기 · 호출 블록 펴 보기 · 구문 강조 · 테마 · 공유 URL · PDF · 인쇄 · 고대비 화면은 0.2에 이미 들어옴) | **뒤의 모든 버전이 엽니다** |
 | Obsidian 1.0 | | Obsidian 커뮤니티 플러그인 목록에 올립니다 | 뒤의 모든 버전이 엽니다 |
 | 데스크톱 앱 | | 내 컴퓨터의 `.ns` · `.ns.svg` 파일을 바로 열어 편집 | |
@@ -89,7 +101,7 @@ claude plugin install ariadne-nsd@ariadne-nsd
 1. **설계:** 요구사항부터 UX · 아키텍처 · 상세 설계까지 문서로 먼저 썼습니다. 결정의 근거는 결정 기록(ADR · DR)으로, 세션마다 의논한 것은 세션 기록으로 남깁니다.
 2. **시안과 프로토타입:** 말로 견주기 어려운 것은 그림으로 그려 놓고 골랐고, 버릴 프로토타입으로 요구사항을 써 보았습니다. 페이지마다 무엇을 견주어 왜 골랐는지 적혀 있습니다: [`atelier/03-sketchbook/README.md`](atelier/03-sketchbook/README.md)
 3. **MVP:** 그 설계대로 코드를 [`src/`](src/README.md)에서 새로 짜서 [v0.1.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.1.0)으로 펴냈고, 웹 1.0의 기능을 더한 [v0.2.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.2.0)까지 냈습니다.
-4. **웹 베타:** [v0.3.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.3.0)부터 널리 알리고 써 보며 다듬습니다. [v0.4.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.4.0)에서 Claude 스킬을 더했습니다.
+4. **웹 베타:** [v0.3.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.3.0)부터 널리 알리고 써 보며 다듬습니다. [v0.4.0](https://github.com/reddiana/AriadneNSD/releases/tag/v0.4.0)에서 Claude 스킬을 더했고, Obsidian 플러그인은 [0.1.0](https://github.com/reddiana/AriadneNSD/releases/tag/0.1.0)부터 베타로 냈습니다.
 
 처음부터 지금까지의 흐름은 [`diary/timeline.md`](diary/timeline.md)에, AI와 일하는 법을 배워 간 기록은 [`diary/learning-claude-code.md`](diary/learning-claude-code.md)에 있습니다.
 
