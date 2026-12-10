@@ -6,7 +6,7 @@ tags:
   - design
   - ux
 status: 초안
-updated: 2026-11-29
+updated: 2026-12-06
 ---
 
 # 블록 규칙
