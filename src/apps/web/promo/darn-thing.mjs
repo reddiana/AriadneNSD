@@ -154,14 +154,13 @@ function stageHtml() {
     background: #f3f5f9; border-radius: 6px; padding: 5px 9px; box-shadow: inset 0 -2px 0 #c4cad6; }
   #keys .plus { opacity: .7; font-weight: 400; }
   #keys .label { margin-left: 4px; font-weight: 500; }
-  #end { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; height: ${String(top)}px;
-    background: rgba(251, 250, 246, .94); opacity: 0; transition: opacity .6s; text-align: center;
-    pointer-events: none; }
+  #end { position: absolute; left: 0; right: 0; top: 1205px; bottom: 44px; z-index: 5;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity .6s; text-align: center; pointer-events: none; }
   #end.on { opacity: 1; }
-  #end .big { font: 800 56px/1.15 system-ui, sans-serif; color: #1b1f2a; }
-  #end .small { font: 600 30px/1.4 system-ui, sans-serif; color: #5b5548; margin-top: 22px; }
-  #end .url { font: 800 44px/1.2 system-ui, sans-serif; color: #b3261e; margin-top: 30px; }
+  #end .big { font: 800 46px/1.15 system-ui, sans-serif; color: #1b1f2a; }
+  #end .small { font: 600 25px/1.4 system-ui, sans-serif; color: #5b5548; margin-top: 16px; }
+  #end .url { font: 800 40px/1.2 system-ui, sans-serif; color: #b3261e; margin-top: 12px; }
 </style></head><body>
 <div id="flow"><div id="title"><div class="kicker">An old flowchart joke, in ASCII</div>
 <div class="big">Arrows everywhere.</div></div>
@@ -171,7 +170,7 @@ function stageHtml() {
 <iframe id="app" src="/"></iframe>
 <div id="keys"></div>
 <div id="end"><div class="big">Same logic.<br>No arrows needed.</div>
-<div class="small">AriadneNSD · free Nassi–Shneiderman editor<br>in your browser</div>
+<div class="small">AriadneNSD · free Nassi–Shneiderman editor in your browser</div>
 <div class="url">ariadnensd.com</div></div>
 <script>
   const box = document.getElementById('keys');
@@ -442,8 +441,12 @@ try {
   await app.locator('.ans-canvas[tabindex]').click({ position: { x: 5, y: 5 } }).catch(() => undefined);
   await wait(800);
   await shot('whole');
-  await page.evaluate(() => document.getElementById('end').classList.add('on'));
-  await wait(4500);
+  // The end: the flowchart as it was above, the diagram below, the words under the diagram.
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll('.n')) el.classList.remove('cur', 'done');
+    document.getElementById('end').classList.add('on');
+  });
+  await wait(5000);
   await shot('end');
   const ended = Date.now() / 1000;
 
