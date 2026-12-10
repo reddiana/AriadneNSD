@@ -321,7 +321,7 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 
 CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 것(HTML · JS · CSS · 화면 글꼴의 슬라이스 0, gzip)이 250 KB 안인지 검증합니다(`src/apps/web/scripts/check-size.mjs`, QA-09). 한도는 그것이 필요한 커밋에서 일부러 올리고, 올린 경과는 그 스크립트의 머리 주석에 기록합니다.
 
-**웹의 버전.** 웹은 자기 버전을 가지며 원본은 `src/apps/web/package.json`의 `version`입니다(→ [[0063-versions-per-shell-and-core|ADR-0063]], [[01-architecture#7. 배포 구성]]). `src/web-version.ts`가 빌드 때 그 값을 읽고, 시작(`main.tsx`)과 점검 모드(`perf/perf-page.tsx`)가 `editor`에 `shellVersion`으로 넘깁니다. 도움말 › "AriadneNSD에 대하여"(`help.about`)는 이 버전과 core 버전을 함께 보입니다. 도움말 › "이 버전에서 바뀐 것"의 글은 `editor`의 UI 카탈로그(`whatsNew.body`)에 있고, 모든 화면 언어에서 웹 버전으로 시작해야 합니다(T-1161). 그래서 웹 버전을 올리면 그 글도 새로 써야 테스트가 통과합니다.
+**웹의 버전.** 웹은 자기 버전을 가지며 원본은 `src/apps/web/package.json`의 `version`입니다(→ [[0063-versions-per-shell-and-core|ADR-0063]], [[01-architecture#7. 배포 구성]]). `src/web-version.ts`가 빌드 때 그 값을 읽고, 시작(`main.tsx`)과 점검 모드(`perf/perf-page.tsx`)가 `editor`에 `shellVersion`으로 넘깁니다. 도움말 › "AriadneNSD에 대하여"(`help.about`)는 이 버전과 core · editor 버전을 함께 보입니다(→ [[0064-version-per-package|ADR-0064]]). 도움말 › "이 버전에서 바뀐 것"의 글은 `editor`의 UI 카탈로그(`whatsNew.body`)에 있고, 모든 화면 언어에서 웹 버전으로 시작해야 합니다(T-1161). 그래서 웹 버전을 올리면 그 글도 새로 써야 테스트가 통과합니다.
 
 > [!info] 미완성: 캐시 전략
 

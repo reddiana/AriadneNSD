@@ -1431,3 +1431,6 @@ Obsidian 플러그인의 첫 판을 만들며 [[04-obsidian-plugin#미결정 사
 ### AL2. 정보 창과 문제 알리기 보고서의 버전 문구
 
 **정함 (2026-12-09, Claude의 추천안 — 문구는 메인테이너의 확인을 받지 않음, 셸마다 번호를 갖는 것은 [[0063-versions-per-shell-and-core|ADR-0063]]을 메인테이너가 승인): 도움말 › AriadneNSD에 대하여의 버전 줄은 `버전 0.9.1 · core 0.9.1`(영어 · 독일어 `Version 0.9.1 · core 0.9.1`)이다. 앞의 번호가 그 셸(웹 · Obsidian …)의 버전이고 뒤가 `core` · `editor` · `fonts`가 함께 쓰는 core 버전이다. "core"는 번역하지 않는다. 문제 알리기 보고서의 실행 환경도 같은 두 번호를 적는다.** 결함 보고만 보고 어느 셸의 어느 판이 어느 core에서 생긴 일인지 알려는 것이다. 파일 형식 버전은 보이지 않는다(필요해지면 따로 정함). "이 버전에서 바뀐 것"은 웹의 것이라 웹의 도움말에만 있고, Obsidian의 도움말에는 없다(Obsidian은 Release 노트). 지금의 규칙 → [[10-screen-layout]], [[02-interaction-rules#문제 알리기 보고서]]
+
+> [!NOTE] 이후 변경
+> 2026-12-10: `core` · `editor` · `fonts`가 저마다 자기 버전을 갖게 되어, 버전 줄은 셸 · core · editor의 세 번호다(`버전 0.10.2 · core 0.10.1 · editor 0.10.2`, "editor"도 번역하지 않음). 문제 알리기 보고서도 같은 세 번호를 적는다 → [[0064-version-per-package|ADR-0064]]

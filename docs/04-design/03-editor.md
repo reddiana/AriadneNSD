@@ -452,7 +452,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 // 시작: 셸이 editor를 만든다
 function createEditor(options: {
   host: HTMLElement;                             // editor가 그릴 자리
-  shellVersion: string;                          // 셸의 버전(웹은 apps/web/package.json, Obsidian은 manifest.json에서 빌드 때 읽음). 도움말 › 정보와 문제 알리기 보고서가 core 버전(`coreVersion`)과 함께 보인다 → ADR-0063
+  shellVersion: string;                          // 셸의 버전(웹은 apps/web/package.json, Obsidian은 manifest.json에서 빌드 때 읽음). 도움말 › 정보와 문제 알리기 보고서가 core 버전(`coreVersion`) · editor 버전(`editorVersion`)과 함께 보인다 → ADR-0063 · ADR-0064
   settings: SettingsStore;
   appearance: Appearance;                        // 화면 밝기와 UI 글꼴 (호스트에서 받음)
   doc: OpenedDocument;                           // 처음 보일 문서
