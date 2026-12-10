@@ -17,7 +17,8 @@
       <b>Symbolleiste:</b> Neu · Öffnen · Speichern · Exportieren, Rückgängig · Wiederholen,
       Ausschneiden · Kopieren · Einfügen, neun Blocksymbole (Anweisung · Verzweigung · Fallauswahl ·
       While-Schleife · Do-While-Schleife · Endlosschleife · Aussprung · Parallelverarbeitung ·
-      Aufruf), Umschließen, Zoom, Beispiele.
+      Aufruf), Umschließen, Zoom, Beispiele. Der zehnte Block, Try, hat kein Symbol; Sie fügen ihn
+      über die Menüs oder mit Tasten ein.
     </li>
     <li>
       <b>Zeichenfläche:</b> Hier zeichnen Sie. Mehrere Diagramme werden automatisch angeordnet.
@@ -36,7 +37,7 @@
     Verzweigung, einer Fallauswahl oder einer Schleife steht in ihrer Bedingungszelle (oben, bei der
     Do-While-Schleife unten). Text wird nicht von selbst umbrochen; lange Zeilen brechen Sie mit
     <kbd>Shift</kbd>+<kbd>Enter</kbd> um. Das <code>∅</code> in einer leeren Zelle bedeutet „hier
-    steht nichts“. Eine Endlosschleife hat keinen Text.
+    steht nichts“. Eine Endlosschleife und ein Try haben keinen Text.
   </p>
   <div class="pair">
     <figure>
@@ -133,6 +134,15 @@
         </td>
         <td><kbd>t</kbd></td>
       </tr>
+      <tr>
+        <td>Try (Ausnahmebehandlung)</td>
+        <td>
+          Führt den try-Rumpf aus; tritt eine Ausnahme auf, den Rumpf des catch, der sie abfängt; am
+          Ende den finally-Rumpf. Ein catch oder mehrere; finally ist optional (steht, wenn
+          vorhanden, immer ganz unten). Kein Symbol in der Symbolleiste
+        </td>
+        <td><kbd>y</kbd></td>
+      </tr>
     </table>
   </div>
   <p class="tip">
@@ -224,7 +234,8 @@
   </div>
   <p class="caption">
     Drücken Sie <kbd>a</kbd> und warten Sie einen Moment: Die möglichen nächsten Buchstaben
-    erscheinen direkt unter der Auswahl.
+    erscheinen direkt unter der Auswahl. Statt eines Buchstabens können Sie auch mit <kbd>j</kbd>
+    <kbd>k</kbd> (<kbd>↓</kbd> <kbd>↑</kbd>) eine Zeile wählen und <kbd>Enter</kbd> drücken.
   </p>
   <div class="tbl">
     <table class="keys">
@@ -247,6 +258,14 @@
         <td>
           Sein Symbol in der Symbolleiste / <kbd>Shift</kbd>+Klick, oder das Symbol zwischen Blöcke
           ziehen und ablegen
+        </td>
+      </tr>
+      <tr>
+        <td>Einen Try darunter / darüber einfügen (kein Symbol in der Symbolleiste)</td>
+        <td><kbd>a</kbd> <kbd>y</kbd> / <kbd>A</kbd> <kbd>y</kbd></td>
+        <td>
+          Diagramm › Block darunter einfügen ▸ / Block darüber einfügen ▸, das Kontextmenü, die
+          Befehlspalette
         </td>
       </tr>
       <tr>
@@ -434,6 +453,30 @@
     und es bleiben immer mindestens zwei. Beim Umschließen mit einer Parallelverarbeitung kommt die
     Auswahl in ihren ersten Zweig.
   </p>
+  <p>
+    Ein <b>Try</b> stapelt seine Teile von oben nach unten: den try-Rumpf, den Rumpf jedes catch und
+    den finally-Rumpf. Ein neuer Try kommt mit leerem try-Rumpf und einem catch mit leerer
+    Beschriftung, und der leere Block des try-Rumpfs ist ausgewählt, sodass Sie gleich seinen ersten
+    Block schreiben können. Beim Umschließen mit Try (<kbd>s</kbd> <kbd>y</kbd>) kommt die Auswahl
+    in den try-Rumpf; wenn Sie die Umschließung aufheben, bleiben nur die Blöcke des try-Rumpfs,
+    catch und finally entfallen.
+  </p>
+  <p>
+    Die catch-Zweige behandeln Sie wie die Zweige einer Fallauswahl, nur liegen sie übereinander:
+    „daneben“ heißt hier darüber und darunter. Einen catch wählen Sie mit einem Klick auf seinen
+    Streifen aus (auch <kbd>↓</kbd> hält dort an). Ist ein catch ausgewählt, fügt <kbd>o</kbd> /
+    <kbd>O</kbd> einen catch darunter / darüber ein und lässt Sie seine Beschriftung schreiben,
+    <kbd>x</kbd> löscht ihn samt seinen Blöcken, und <kbd>Alt</kbd>+<kbd>↑</kbd>
+    <kbd>↓</kbd> tauscht ihn mit dem catch darüber oder darunter. Mindestens ein catch bleibt. Die
+    Beschriftung nennt die abgefangene Ausnahme (<code>e</code>, <code>IOException e</code>); bleibt
+    sie leer, zeigt der Streifen nur <code>catch</code>.
+  </p>
+  <p class="tip">
+    Ein finally fügen Sie mit „finally hinzufügen“ hinzu (Menü Diagramm, Kontextmenü,
+    Befehlspalette; keine Taste). Es kommt an den nächstgelegenen Try, wo auch immer darin die
+    Auswahl steht. Das finally bleibt immer ganz unten und lässt sich nicht verschieben; zum
+    Entfernen wählen Sie seinen Streifen und löschen ihn.
+  </p>
 </section>
 
 <section id="folds">
@@ -441,10 +484,11 @@
   <p>
     Ein langes Diagramm klappen Sie zum Lesen ein. Wählen Sie einen Kontrollblock und drücken Sie
     <kbd>f</kbd> (oder <kbd>za</kbd>): Sein Inneres wird zu einer Zeile „⋯ n Blöcke“ eingeklappt.
-    Verzweigung und Fallauswahl werden Zweig für Zweig eingeklappt; ein Zweig, der nur aus einer
-    Anweisung besteht, wird nicht eingeklappt. Auf einem Block klappt die Taste das Nächstliegende
-    ein, das ihn enthält (einen Faltbereich, einen Zweig). Wählen Sie eine eingeklappte Zeile und
-    drücken Sie die Taste noch einmal, um sie auszuklappen.
+    Verzweigung und Fallauswahl werden Zweig für Zweig eingeklappt, ein Try nach try-Rumpf, jedem
+    catch und finally; ein Zweig, der nur aus einer Anweisung besteht, wird nicht eingeklappt. Auf
+    einem Block klappt die Taste das Nächstliegende ein, das ihn enthält (einen Faltbereich, einen
+    Zweig). Wählen Sie eine eingeklappte Zeile und drücken Sie die Taste noch einmal, um sie
+    auszuklappen.
   </p>
   <p>
     Ein <b>Faltbereich</b> fasst einige Blöcke unter einem Namen zusammen. Wählen Sie die Blöcke und
@@ -737,7 +781,8 @@
   <ul>
     <li>
       <b>Öffnen:</b> über das Menü Datei, die Symbolleiste oder indem Sie eine Datei auf die Seite
-      ziehen und ablegen. Öffnet <code>.ns.svg</code> und <code>.ns</code>.
+      ziehen und ablegen. Öffnet <code>.ns.svg</code> und <code>.ns</code> sowie <code>.nsd</code>
+      von Structorizer.
     </li>
     <li>
       <b>Wohin:</b> Datei › Öffnen…, Speichern unter… und das erste Speichern eines neuen Dokuments
@@ -779,14 +824,28 @@
       diese Datei erneut, fragt die App, ob sie wiederhergestellt werden soll.
     </li>
     <li>
-      <b>Exportieren:</b> Datei › Exportieren ▸ PNG, SVG oder PDF. Jedes sieht genauso aus wie das
-      gespeicherte Bild. <b>SVG (nur Zeichnung)</b> ist das gespeicherte Bild ohne das Modell darin:
-      Es öffnet sich überall als Bild, aber nicht in AriadneNSD; teilen Sie also dieses und behalten
-      Sie die <code>.ns.svg</code> zum Bearbeiten. <b>PDF</b> teilt ein großes Diagramm in Seiten im
-      Druckformat (A4, in den USA und Kanada Letter), wo möglich zwischen Blöcken, und nummeriert
-      sie. Der Text wird als Formen gezeichnet, lässt sich also nicht markieren, und Zeichen, die
-      der mitgelieferten Schrift fehlen (etwa chinesische Schriftzeichen), erscheinen als leere
-      Kästchen; drucken Sie solche Diagramme aus dem Browser als PDF.
+      <b>Exportieren:</b> Datei › Exportieren ▸ PNG, SVG oder PDF (Structorizer: siehe unten). Jedes
+      sieht genauso aus wie das gespeicherte Bild. <b>SVG (nur Zeichnung)</b> ist das gespeicherte
+      Bild ohne das Modell darin: Es öffnet sich überall als Bild, aber nicht in AriadneNSD; teilen
+      Sie also dieses und behalten Sie die <code>.ns.svg</code> zum Bearbeiten. <b>PDF</b> teilt ein
+      großes Diagramm in Seiten im Druckformat (A4, in den USA und Kanada Letter), wo möglich
+      zwischen Blöcken, und nummeriert sie. Der Text wird als Formen gezeichnet, lässt sich also
+      nicht markieren, und Zeichen, die der mitgelieferten Schrift fehlen (etwa chinesische
+      Schriftzeichen), erscheinen als leere Kästchen; drucken Sie solche Diagramme aus dem Browser
+      als PDF.
+    </li>
+    <li>
+      <b>Structorizer-Dateien:</b> <code>.nsd</code>-Dateien von Structorizer öffnen Sie mit Öffnen,
+      per Ziehen und Ablegen oder über die zuletzt verwendeten Dateien. Sie werden als neues, nicht
+      gespeichertes Dokument (<code>name.ns.svg</code>) importiert; die Originaldatei wird nie
+      geschrieben, daher fragt das erste Speichern, wohin. Die Statusleiste meldet den Import und,
+      wenn die Datei etwas enthielt, das AriadneNSD nicht aufnehmen kann (Kommentare, Farben,
+      deaktivierte Elemente, unbekannte Elemente), dazu etwa „Nicht übernommen: 3 Kommentare,
+      Farben.“ Umgekehrt speichert Datei › Exportieren ▸ „Structorizer (.nsd)…“ ein Diagramm (das
+      mit der Auswahl, ohne Auswahl das erste) als <code>.nsd</code>-Datei. Hat das Dokument mehrere
+      Diagramme, zeigt das Menü den Namen dieses Diagramms. Kommentare, Farben, Faltbereiche und die
+      übrigen Diagramme werden nicht geschrieben, und ein Try mit mehreren catch-Zweigen wird als
+      verschachtelte Try-Blöcke geschrieben (das wird gemeldet).
     </li>
     <li>
       <b>Drucken:</b> Datei › Drucken… oder <kbd>Ctrl</kbd>+<kbd>P</kbd>. Dieselben Seiten wie im
@@ -945,12 +1004,99 @@
   </p>
 </section>
 
+<section id="obsidian">
+  <h2>Obsidian-Plugin (Beta)</h2>
+  <p>
+    Mit dem AriadneNSD-Plugin bearbeiten Sie die <code>.ns.svg</code>-Dateien Ihres Vaults direkt in
+    Obsidian. Bildschirm (Menüleiste, Symbolleiste, Zeichenfläche, Statusleiste) und Tasten sind
+    dieselben wie in dieser App, und ein Bild in einer Notiz ändert sich, sobald das Diagramm
+    gespeichert ist. Es läuft nur im Desktop-Obsidian ab Version 1.8.7 (noch nicht auf
+    Mobilgeräten).
+  </p>
+  <p>
+    Es ist eine Beta (0.1.0) und steht noch nicht in der Liste der Community-Plugins. Installieren
+    Sie es mit dem Plugin BRAT, das Plugins direkt von GitHub installiert.
+  </p>
+  <ol class="steps">
+    <li>
+      Suchen Sie in Obsidian unter Einstellungen › Community-Plugins nach <b>BRAT</b>, installieren
+      Sie es und schalten Sie es ein.
+    </li>
+    <li>
+      Klicken Sie in den Einstellungen von BRAT auf „Add beta plugin“, geben Sie das Repository
+      unten und im Versionsfeld <code>0.1.0</code> ein und fügen Sie es hinzu.
+    </li>
+    <li>Prüfen Sie unter Einstellungen › Community-Plugins, dass AriadneNSD eingeschaltet ist.</li>
+  </ol>
+  <div class="request">
+    <p id="obsidian-repo">reddiana/AriadneNSD</p>
+    <button type="button" data-copy="obsidian-repo" data-copied="Kopiert">Kopieren</button>
+  </div>
+  <p class="tip">
+    Bleibt das Versionsfeld leer, schlägt die Installation fehl: Dieses Repository enthält auch die
+    Releases der Web-App (v0.x), und BRAT würde eines davon wählen. Weil die Version festgelegt ist,
+    kommen neue Versionen nicht von selbst; erscheint eine, ändern Sie die Version in BRAT.
+  </p>
+  <ul>
+    <li>
+      <b>Öffnen:</b> Öffnen Sie eine <code>.ns.svg</code> im Datei-Explorer, und sie öffnet sich in
+      einem NS-Diagramm-Tab. Ein Rechtsklick auf das Bild in einer Notiz oder auf die
+      <code>.ns.svg</code> im Datei-Explorer bietet „NS-Diagramm bearbeiten“. Eine gewöhnliche
+      <code>.svg</code> öffnet sich weiter als Bild.
+    </li>
+    <li>
+      <b>Ein neues Diagramm in eine Notiz einfügen:</b> Beim Bearbeiten einer Notiz Rechtsklick ›
+      „Neues NS-Diagramm einfügen“ (auch in der Befehlspalette). Im Ordner, in den Obsidian neue
+      Anhänge legt (wie eingefügte Bilder), entsteht <code>Notizname-diagram-1.ns.svg</code> und
+      öffnet sich in einem neuen Tab; wenn Sie diesen Tab schließen, kommt das Bild
+      (<code>![[…]]</code>) an die Stelle, an der Sie geklickt haben. Schließen Sie ihn, ohne etwas
+      zu zeichnen, wandert die Datei in den Papierkorb, und nichts wird eingefügt.
+    </li>
+    <li>
+      <b>Nur ein neues Diagramm anlegen:</b> Rechtsklick auf einen Ordner im Datei-Explorer › „Neues
+      NS-Diagramm“ legt dort <code>diagram-1.ns.svg</code> an und öffnet es, ohne es irgendwo
+      einzufügen.
+    </li>
+    <li>
+      <b>Speichern:</b> automatisch, zwei Sekunden nachdem Sie aufhören zu bearbeiten, und beim
+      Schließen des Tabs. Ist „Automatisch speichern“ in den Einstellungen ausgeschaltet, wird nur
+      beim Schließen des Tabs und mit <kbd>Ctrl</kbd>+<kbd>S</kbd> gespeichert. Speichern unter legt
+      eine neue Datei im selben Ordner an.
+    </li>
+    <li>
+      <b>Befehlspalette:</b> Sobald ein NS-Diagramm-Tab einmal geöffnet war, stehen die Befehle des
+      Editors (Blöcke einfügen, umschließen …) als „AriadneNSD: …“ in der Befehlspalette von
+      Obsidian. Sie wirken in einem NS-Diagramm-Tab.
+    </li>
+    <li>
+      <b>Einstellungen:</b> Einstellungen › AriadneNSD in Obsidian und Datei › Einstellungen… in
+      einem Tab sind dieselben Einstellungen. Ist keine Sprache der Oberfläche gewählt, gilt die
+      Sprache von Obsidian; die Farben der Oberfläche folgen dem hellen oder dunklen Modus von
+      Obsidian (die Zeichnung behält das Design ihres Dokuments).
+    </li>
+    <li>
+      <b>Was die Web-App hat und das Plugin nicht:</b> Obsidian öffnet und verwahrt die Dateien,
+      daher gibt es keine Wahl zwischen „Dateien auf diesem Computer“ und „Dieser Browser“ (keine
+      Dokumente im Browser), keine Beispiele, keine lokale Sicherung und keine zuletzt verwendeten
+      Dateien. Auch Exportieren (PNG, SVG, PDF, Structorizer), Freigabelink und Drucken gibt es
+      nicht; dafür öffnen Sie die Datei in der Web-App. Im Menü Hilfe fehlt „Neu in dieser Version“.
+    </li>
+  </ul>
+</section>
+
 <section id="commands">
   <h2>Befehlspalette, Kontextmenü</h2>
   <p>
     Wenn Ihnen eine Taste nicht einfällt, tippen Sie einen Teil des Befehlsnamens in die
     Befehlspalette. Jede Zeile zeigt die Taste, die dasselbe tut. Das Kontextmenü zeigt nur die
     Befehle für das, was ausgewählt ist.
+  </p>
+  <p>
+    In den Menüs der Menüleiste, in Umschließen ▾ der Symbolleiste, im Kontextmenü und in der Liste
+    zur Wahl einer Methode wechseln <kbd>j</kbd> <kbd>k</kbd> die Zeile, und <kbd>l</kbd>
+    <kbd>h</kbd> öffnen und schließen ein Untermenü (Block darunter einfügen ▸, Umschließen mit ▸
+    …). Die Befehlspalette hat ein Feld zum Tippen von Namen und bewegt sich daher nur mit
+    <kbd>↓</kbd> <kbd>↑</kbd>.
   </p>
   <div class="pair">
     <figure>
@@ -990,9 +1136,14 @@
         <td>Rechtsklick, <kbd>Shift</kbd>+<kbd>F10</kbd>, die Menütaste</td>
       </tr>
       <tr>
-        <td>In der Liste bewegen / ausführen / schließen</td>
-        <td><kbd>j</kbd> <kbd>k</kbd></td>
+        <td>In einem Menü oder einer Liste bewegen / ausführen / schließen</td>
+        <td><kbd>j</kbd> <kbd>k</kbd> (nicht in der Befehlspalette)</td>
         <td><kbd>↓</kbd> <kbd>↑</kbd> / <kbd>Enter</kbd> / <kbd>Esc</kbd></td>
+      </tr>
+      <tr>
+        <td>Untermenü öffnen / schließen</td>
+        <td><kbd>l</kbd> / <kbd>h</kbd></td>
+        <td><kbd>→</kbd> / <kbd>←</kbd></td>
       </tr>
     </table>
   </div>

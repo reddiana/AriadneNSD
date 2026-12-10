@@ -905,7 +905,7 @@ test('file menu: export and share link', async ({ page, context }) => {
     page,
     'interaction-edit-file-menu.png',
     [
-      { ...menu, caption: '파일 › 내보내기 ▸ PNG · SVG · PDF, 그 아래 공유 링크 복사' },
+      { ...menu, caption: '파일 › 내보내기 ▸ PNG · SVG · PDF · Structorizer(.nsd), 그 아래 공유 링크 복사' },
       { ...after, caption: '문서 전체를 담은 링크가 클립보드에 복사됨', note },
     ],
     [{ label: '공유 링크 복사' }],

@@ -6,7 +6,7 @@ tags:
   - spec
 status: 초안
 format-version: 3
-updated: 2026-12-05
+updated: 2026-12-10
 ---
 
 # 파일 형식 명세
@@ -72,7 +72,7 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="…" height="…" viewBox="…">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="2" drawing-sha256="…"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="…"><![CDATA[
 { "format": "ariadne-nsd", "version": 3, … }
     ]]></ans:document>
   </metadata>

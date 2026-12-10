@@ -3,7 +3,7 @@ title: 코딩 가이드
 tags:
   - coding-guide
 status: 초안
-updated: 2026-12-05
+updated: 2026-12-10
 ---
 
 # 코딩 가이드
@@ -18,7 +18,7 @@ updated: 2026-12-05
 
 ## 1. 도구가 강제하는 것
 
-모든 검사는 `src/`에서 `pnpm check` 하나로 실행되고(타입 검사 → 린트 → 포맷 확인 → 의존 방향 → 테스트 → 생성된 문서가 최신 상태인지 → 13장), CI가 같은 명령을 실행합니다. CI는 이와 나란히 패키지마다의 커버리지가 하한(90%) 이상인지도 검사합니다(`pnpm coverage:check` → [[02-test-architecture#5. 도구와 CI]]). 하나라도 실패하면 병합하지 않습니다.
+모든 검사는 `src/`에서 `pnpm check` 하나로 실행되고(타입 검사 → 린트 → 포맷 확인 → 의존 방향 → 테스트 → 생성된 문서가 최신 상태인지 → 13장 → 버전 검사(`pnpm versions`: 버전 파일이 서로 맞는지, 코드가 바뀌었는데 버전을 올리지 않은 단위가 있는지. 올리지 않은 것은 알림만)와 그 스크립트의 테스트 → [[0063-versions-per-shell-and-core|ADR-0063]], `src/README.md` "판을 낼 때"), CI가 같은 명령을 실행합니다. `main`에 push할 때는 CI가 버전 검사를 엄격하게 한 번 더 실행해, push로 배포하는 단위(core · 웹 · skill)의 버전을 올리지 않았으면 실패합니다(`pnpm versions --strict`). CI는 이와 나란히 패키지마다의 커버리지가 하한(90%) 이상인지도 검사합니다(`pnpm coverage:check` → [[02-test-architecture#5. 도구와 CI]]). 하나라도 실패하면 병합하지 않습니다.
 
 | 도구 | 무엇을 강제하나 | 설정 파일 (`src/` 기준) | 언제 |
 | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Prettier가 손대지 않는 것(`.prettierignore`): Markdown(`*.md`, 저장소�
 | `noImplicitOverride` · `noFallthroughCasesInSwitch` | true | |
 | `verbatimModuleSyntax` | true | 타입만 가져올 때 `import type`을 강제 |
 | `target` · `module` · `moduleResolution` | `ES2022` · `ESNext` · `Bundler` | Vite · esbuild로 묶음 |
-| `lib` | `core` · `fonts`: `["ES2022"]`(DOM 없음), `editor` · 앱: `["ES2022", "DOM", "DOM.Iterable"]`, `skills/ariadne-nsd`: `["ES2023"]`와 `types: ["node"]`(Node에서만 실행) | `core`가 DOM에 기대지 못하게(QA-14 → [[01-architecture#4.3 의존 규칙]]) |
+| `lib` | `core` · `fonts`: `["ES2022"]`(DOM 없음), `editor` · `apps/web`: `["ES2022", "DOM", "DOM.Iterable"]`, `apps/obsidian`: `["ES2023", "DOM", "DOM.Iterable"]`와 `types: ["node"]`, `skills/ariadne-nsd` · `apps/gallery`(빌드 스크립트): `["ES2023"]`와 `types: ["node"]`(Node에서만 실행) | `core`가 DOM에 기대지 못하게(QA-14 → [[01-architecture#4.3 의존 규칙]]) |
 | `types` | `[]` (패키지가 필요한 것만 더함. 예: Node 쪽 코드의 `@types/node`) | 쓰지 않는 전역 타입이 새어 들지 않게 |
 | `isolatedModules` · `esModuleInterop` · `skipLibCheck` · `forceConsistentCasingInFileNames` · `resolveJsonModule` · `noEmit` | true | 묶는 것은 Vite · esbuild가 하고 `tsc`는 검사만 |
 
@@ -209,7 +209,7 @@ feat(core): 감싸기 명령(R-EDIT-06)
 | `docs` | 문서만(`docs/` · `atelier/` · `til/` · `diary/`) |
 | `build` · `ci` · `chore` | 빌드 설정 · CI · 그 밖의 잡일 |
 
-- 범위(괄호 안)는 패키지나 앱 이름입니다: `core`, `fonts`, `editor`, `web`, `obsidian`, `desktop`. 여럿에 걸치면 생략합니다.
+- 범위(괄호 안)는 패키지나 앱 이름입니다: `core`, `fonts`, `editor`, `web`, `obsidian`, `skill`, `gallery`, `manual`, 그리고 사이트 빌드의 `site`. 여럿에 걸치면 생략합니다.
 - 설계(`docs/`)와 코드를 함께 바꾸면 한 커밋으로 합니다(설계와 코드가 같은 것을 말하게).
 - Claude가 만든 커밋은 끝에 `Co-Authored-By` 줄을 답니다.
 - 동작을 바꾸는 커밋은 테스트를 함께 넣습니다.
@@ -232,7 +232,7 @@ feat(core): 감싸기 명령(R-EDIT-06)
 | 사용자처럼 테스트 | 저장소를 모르는 새 LLM에게 `/llms.txt`만 제공해 다이어그램을 생성하게 하고, 그 링크를 앱의 파서로 검사한다(시안 M56에서 한 실험, 검사 스크립트 `diary/assets/2026-11-09-llm-guide-check.mjs`) → [[02-test-architecture#5.2 새 LLM으로 안내서 테스트하기]] | 출시 전 |
 
 - 생성된 파일은 손으로 고치지 않습니다. 원본을 고칩니다. 생성된 문서(테스트 목록, [[02-model-schema|모델 JSON 스키마]], 아래의 쌍 표)가 원본과 다르면 `pnpm check`가 실패합니다.
-- 값을 견줄 수 있는 것은 쌍의 검사가 아니라 테스트로 검증합니다. 명세 머리말의 형식 버전과 `core`의 상수, 키 표의 키와 [[08-keymap]], 테마 · 화면 색 · 편집 레이어의 색과 [[09-visual-design#3. 디자인 토큰]], 테스트 이름의 요구사항 · UX 결정 ID와 그 정의, 패키지 넷의 버전 번호와 "이 버전에서 바뀐 것", 의존성과 [[01-architecture#9. 기술 스택]]이 그렇습니다 → [[99-test-list#10. 문서와 코드의 정합성]]
+- 값을 견줄 수 있는 것은 쌍의 검사가 아니라 테스트로 검증합니다. 명세 머리말의 형식 버전과 `core`의 상수, 키 표의 키와 [[08-keymap]], 테마 · 화면 색 · 편집 레이어의 색과 [[09-visual-design#3. 디자인 토큰]], 테스트 이름의 요구사항 · UX 결정 ID와 그 정의, core 버전(`core` · `editor` · `fonts`의 `package.json`과 `coreVersion`, T-0332), 웹 버전과 "이 버전에서 바뀐 것"의 첫머리(T-1161), 의존성과 [[01-architecture#9. 기술 스택]]이 그렇습니다 → [[99-test-list#10. 문서와 코드의 정합성]]
 
 ### 13.1 함께 바뀌는 곳의 쌍
 

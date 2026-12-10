@@ -3,7 +3,7 @@ title: 편집기
 tags:
   - design
 status: 초안
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 편집기
@@ -430,12 +430,12 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 | 감싸기 · 풀기 | `block.wrap.<kind>` (`if` `case` `while` `doWhile` `endless` `parallel` `try`. 탈출은 감쌀 수 없음), `block.unwrap` |
 | 분기 | `branch.insert` · `branch.insertBefore` · `branch.delete`, `branch.convertIfToCase` · `branch.convertCaseToIf`, `branch.addFinally` |
 | 편집 | `edit.undo` · `edit.redo`, `edit.cut` · `edit.copy` · `edit.paste` · `edit.pasteBefore` · `edit.delete`, `edit.text` · `edit.textStart` · `edit.textClear` · `edit.branchLabel`, `edit.move.up` · `edit.move.down` · `edit.move.left` · `edit.move.right`, `edit.commandPalette`, `edit.drop`(드롭. 목록에 보이지 않음) |
-| 선택 · 이동 | `select.up` · `select.down` · `select.left` · `select.right`, `select.unitUp` · `select.unitDown`, `select.branchLeft` · `select.branchRight`, `select.first` · `select.last`, `select.previousDiagram` · `select.nextDiagram`, `select.extendUp` · `select.extendDown`, `select.visual`, `select.clear` |
+| 선택 · 이동 | `select.up` · `select.down` · `select.left` · `select.right`, `select.unitUp` · `select.unitDown`, `select.branchLeft` · `select.branchRight`, `select.first` · `select.last`, `select.previousDiagram` · `select.nextDiagram`, `select.extendUp` · `select.extendDown`, `select.parent`, `select.visual`, `select.clear` |
 | 호출 | `call.setTarget` · `call.goTo` · `call.makeMethod` |
 | 다이어그램 | `diagram.event` · `diagram.method` · `diagram.removeHead`, `diagram.extractMethod` · `diagram.inlineMethod`, `diagram.newEvent` · `diagram.newMethod` · `diagram.delete`, `diagram.documentSettings` |
 | 접기 · 보기 | `view.fold.toggle` · `view.fold.open` · `view.fold.close`, `fold.make` · `fold.remove`, `view.bands`, `view.zoom.in` · `view.zoom.out` · `view.zoom.reset` |
 | 파일 | `file.save` · `file.saveAs`, `file.preferences`. 웹 셸이 더하는 것: `file.new` · `file.open` · `file.recent.<n>`, `file.export.png` · `file.export.svg` · `file.export.pdf` · `file.export.nsd`, `file.print`, `file.share`, `file.openPasted` |
-| 도움말 | `help.shortcuts` · `help.manual` · `help.askAi` · `help.whatsNew` · `help.about` · `help.examples`, `example.<id>`(예제 하나를 여는 명령. 커맨드 팔레트에 보임) |
+| 도움말 | `help.shortcuts` · `help.manual` · `help.gallery` · `help.askAi` · `help.whatsNew` · `help.privacy` · `help.about` · `help.examples`, `example.<id>`(예제 하나를 여는 명령. 커맨드 팔레트에 보임) |
 
 ## 6. 셸과의 연결
 

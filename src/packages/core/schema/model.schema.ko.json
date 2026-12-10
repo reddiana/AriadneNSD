@@ -86,12 +86,12 @@
     }
   },
   "block.loop": {
-    "title": "반복 블록 (While · Do-While · For)",
+    "title": "반복 블록 (While · Do-While)",
     "about": "조건 칸과 반복할 블록들입니다. While은 조건 칸이 위, Do-While은 아래입니다.",
     "fields": {
       "id": "블록의 id",
       "kind": "블록의 종류",
-      "text": "조건(For는 반복의 머리)",
+      "text": "반복 조건",
       "body": "반복할 블록들",
       "folds": "본문 시퀀스의 접기 영역. 비면 기록하지 않는다"
     }

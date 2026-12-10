@@ -11,7 +11,7 @@
     <li>
       <b>Toolbar:</b> New · Open · Save · Export, Undo · Redo, Cut · Copy · Paste, nine block icons
       (Process · If · Case · While · Do-While · Endless Loop · Exit · Parallel · Call), Wrap, Zoom,
-      Examples.
+      Examples. The tenth block, Try, has no icon; insert it from the menus or with keys.
     </li>
     <li><b>Canvas:</b> where you draw. Several diagrams are laid out automatically.</li>
     <li>
@@ -27,7 +27,7 @@
     Write anything in a block: code or plain sentences. The condition of an If, a Case or a loop
     goes in its condition cell (at the top; at the bottom for a Do-While). Text does not wrap by
     itself; break long lines with <kbd>Shift</kbd>+<kbd>Enter</kbd>. The <code>∅</code> in an empty
-    cell means "nothing here". An Endless Loop has no text.
+    cell means "nothing here". An Endless Loop and a Try have no text.
   </p>
   <div class="pair">
     <figure>
@@ -111,6 +111,15 @@
           have no labels; there are two or more. Its top band may hold text (or none)
         </td>
         <td><kbd>t</kbd></td>
+      </tr>
+      <tr>
+        <td>Try (exception handling)</td>
+        <td>
+          Runs the try body; if an exception comes, runs the body of the catch that takes it; at the
+          end, runs the finally body. One or more catches; the finally is optional (always at the
+          bottom when there is one). No toolbar icon
+        </td>
+        <td><kbd>y</kbd></td>
       </tr>
     </table>
   </div>
@@ -199,7 +208,9 @@
     />
   </div>
   <p class="caption">
-    Press <kbd>a</kbd> and wait a moment: the next letters appear just under the selection.
+    Press <kbd>a</kbd> and wait a moment: the next letters appear just under the selection. Instead
+    of a letter, you can also pick a line with <kbd>j</kbd> <kbd>k</kbd> (<kbd>↓</kbd> <kbd>↑</kbd>)
+    and press <kbd>Enter</kbd>.
   </p>
   <div class="tbl">
     <table class="keys">
@@ -222,6 +233,11 @@
           That icon on the toolbar / <kbd>Shift</kbd>+click, or drag and drop the icon between
           blocks
         </td>
+      </tr>
+      <tr>
+        <td>A Try below / above (no toolbar icon)</td>
+        <td><kbd>a</kbd> <kbd>y</kbd> / <kbd>A</kbd> <kbd>y</kbd></td>
+        <td>Diagram › Insert Below ▸ / Insert Above ▸, the context menu, the command palette</td>
       </tr>
       <tr>
         <td>Call block below / above (select the Method from a list)</td>
@@ -393,15 +409,37 @@
     A Parallel block's branches take the same keys, with the branch selected, and never drop below
     two. Wrapping in a Parallel block puts the selection in its first branch.
   </p>
+  <p>
+    A <b>Try</b> stacks its parts from the top: the try body, the body of each catch, and the
+    finally body. A new Try comes with an empty try body and one catch with an empty label, and the
+    empty block of the try body is selected, so you can write its first block at once. Wrapping in a
+    Try (<kbd>s</kbd> <kbd>y</kbd>) puts the selection in the try body; unwrapping keeps only the
+    blocks of the try body and drops the catches and the finally.
+  </p>
+  <p>
+    Catches work like a Case's branches, except that they are stacked, so "beside" means above and
+    below. To select a catch, click its band (going down with <kbd>↓</kbd> also stops on it). With a
+    catch selected, <kbd>o</kbd> / <kbd>O</kbd> inserts a catch below / above it and lets you write
+    its label, <kbd>x</kbd> deletes it with its blocks, and <kbd>Alt</kbd>+<kbd>↑</kbd>
+    <kbd>↓</kbd> swaps it with the catch above or below. At least one catch stays. The label names
+    the exception it takes (<code>e</code>, <code>IOException e</code>); left empty, the band shows
+    just <code>catch</code>.
+  </p>
+  <p class="tip">
+    Add a finally with "Add finally" (Diagram menu, context menu, command palette; no key). It goes
+    on the nearest Try, wherever inside it you are. The finally always stays at the bottom and
+    cannot be moved; to remove it, select its band and delete it.
+  </p>
 </section>
 
 <section id="folds">
   <h2>Folding</h2>
   <p>
     Fold a long diagram to read it. Select a control block and press <kbd>f</kbd> (or
-    <kbd>za</kbd>): its inside folds into one row "⋯ n blocks". If and Case fold branch by branch; a
-    branch of only one process block does not fold. On a block, the key folds the nearest thing
-    holding it (a fold region, a branch). Select a folded row and press the key again to unfold it.
+    <kbd>za</kbd>): its inside folds into one row "⋯ n blocks". If and Case fold branch by branch, a
+    Try by its try body, each catch and the finally; a branch of only one process block does not
+    fold. On a block, the key folds the nearest thing holding it (a fold region, a branch). Select a
+    folded row and press the key again to unfold it.
   </p>
   <p>
     A <b>fold region</b> groups a few blocks under a name. Select the blocks and press
@@ -675,7 +713,7 @@
   <ul>
     <li>
       <b>Open:</b> the File menu, the toolbar, or drag and drop a file on the page. Opens
-      <code>.ns.svg</code> and <code>.ns</code>.
+      <code>.ns.svg</code> and <code>.ns</code>, and Structorizer's <code>.nsd</code>.
     </li>
     <li>
       <b>Where:</b> File › Open…, Save As… and the first save of a new document ask first: "Files on
@@ -712,13 +750,25 @@
       another one; open that file again and it asks whether to restore it.
     </li>
     <li>
-      <b>Export:</b> File › Export ▸ PNG, SVG or PDF. Each looks the same as the saved picture.
-      <b>SVG (Drawing Only)</b> is the saved picture without the model inside: it opens anywhere as
-      a picture, but not in AriadneNSD, so share it and keep the <code>.ns.svg</code> for editing.
-      <b>PDF</b> cuts a large diagram into pages at print size (A4, or Letter in the US and Canada),
-      between blocks where it can, and numbers them. Its text is drawn as shapes, so it cannot be
-      selected, and characters the bundled font lacks (such as Han characters) show as empty boxes;
-      print to PDF from the browser for those.
+      <b>Export:</b> File › Export ▸ PNG, SVG or PDF (Structorizer: see below). Each looks the same
+      as the saved picture. <b>SVG (Drawing Only)</b> is the saved picture without the model inside:
+      it opens anywhere as a picture, but not in AriadneNSD, so share it and keep the
+      <code>.ns.svg</code> for editing. <b>PDF</b> cuts a large diagram into pages at print size
+      (A4, or Letter in the US and Canada), between blocks where it can, and numbers them. Its text
+      is drawn as shapes, so it cannot be selected, and characters the bundled font lacks (such as
+      Han characters) show as empty boxes; print to PDF from the browser for those.
+    </li>
+    <li>
+      <b>Structorizer files:</b> open Structorizer's <code>.nsd</code> with Open, by drag and drop,
+      or from Recent Files. It comes in as a new, unsaved document (<code>name.ns.svg</code>); the
+      original file is never written, so the first save asks where to save. The status bar shows
+      "Imported “task.nsd”.", followed, when the file held what AriadneNSD cannot keep (comments,
+      colors, the disabled state, unknown elements), by a line such as "Not imported: 3 comments,
+      colors." The other way, File › Export ▸ "Structorizer (.nsd)…" saves one diagram (the one with
+      the selection, or the first one when nothing is selected) as a <code>.nsd</code> file. When
+      the document has several diagrams, the menu shows that diagram's name. Comments, colors, fold
+      regions and the other diagrams are not written, and a Try with several catches is written as
+      nested Try blocks (you are told when that happens).
     </li>
     <li>
       <b>Print:</b> File › Print… or <kbd>Ctrl</kbd>+<kbd>P</kbd>. The same pages as the PDF go to
@@ -868,11 +918,90 @@
   </p>
 </section>
 
+<section id="obsidian">
+  <h2>Obsidian plugin (beta)</h2>
+  <p>
+    With the AriadneNSD plugin you edit the <code>.ns.svg</code> files of your vault inside
+    Obsidian. The screen (menu bar, toolbar, canvas, status bar) and the keys are the same as in
+    this app, and a picture in a note changes as soon as the diagram is saved. It runs only in
+    desktop Obsidian 1.8.7 or later (not on mobile yet).
+  </p>
+  <p>
+    It is a beta (0.1.0), not yet in the community plugin list. Install it with the BRAT plugin,
+    which installs plugins straight from GitHub.
+  </p>
+  <ol class="steps">
+    <li>
+      In Obsidian, go to Settings › Community plugins, find <b>BRAT</b>, install it and turn it on.
+    </li>
+    <li>
+      In BRAT's settings, click "Add beta plugin", enter the repository below and, in the version
+      field, <code>0.1.0</code>, then add it.
+    </li>
+    <li>Check in Settings › Community plugins that AriadneNSD is turned on.</li>
+  </ol>
+  <div class="request">
+    <p id="obsidian-repo">reddiana/AriadneNSD</p>
+    <button type="button" data-copy="obsidian-repo" data-copied="Copied">Copy</button>
+  </div>
+  <p class="tip">
+    Leave the version field empty and the install fails: this repository also holds the web app's
+    releases (v0.x), and BRAT would pick one of those. Because the version is pinned, new versions
+    do not come by themselves; when one comes out, change the version in BRAT.
+  </p>
+  <ul>
+    <li>
+      <b>Open:</b> open a <code>.ns.svg</code> in the file explorer and it opens in an NS diagram
+      tab. Right-click the picture in a note, or the <code>.ns.svg</code> in the file explorer, for
+      "Edit NS diagram". A plain <code>.svg</code> still opens as a picture.
+    </li>
+    <li>
+      <b>Insert a new diagram into a note:</b> while editing a note, right-click › "Insert new NS
+      diagram" (also in the command palette). A <code>note-name-diagram-1.ns.svg</code> is made in
+      the folder where Obsidian puts new attachments (where pasted images go) and opens in a new
+      tab; when you close that tab, the picture (<code>![[…]]</code>) goes where you right-clicked.
+      Close it without drawing anything, and the file goes to the trash and nothing is inserted.
+    </li>
+    <li>
+      <b>Only make a new diagram:</b> right-click a folder in the file explorer › "New NS diagram"
+      makes and opens a <code>diagram-1.ns.svg</code> in that folder, without inserting it anywhere.
+    </li>
+    <li>
+      <b>Saving:</b> automatic, two seconds after you stop editing and when the tab closes. With
+      "Save automatically" turned off in Preferences, it saves only when the tab closes and on
+      <kbd>Ctrl</kbd>+<kbd>S</kbd>. Save As makes a new file in the same folder.
+    </li>
+    <li>
+      <b>Command palette:</b> once an NS diagram tab has been opened, the editor's commands
+      (inserting blocks, wrapping …) are in Obsidian's command palette as "AriadneNSD: …". Run them
+      in an NS diagram tab.
+    </li>
+    <li>
+      <b>Settings:</b> Obsidian's Settings › AriadneNSD and File › Preferences… in a tab are the
+      same settings. Without a screen language set, it follows Obsidian's language; the screen
+      colors follow Obsidian's light or dark mode (the drawing keeps its document theme).
+    </li>
+    <li>
+      <b>What the web app has and the plugin does not:</b> Obsidian opens and keeps the files, so
+      there is no "Files on This Computer" / "This Browser" choice (no documents in the browser), no
+      examples, no local backup and no recent files. There is also no export (PNG, SVG, PDF,
+      Structorizer), no share link and no printing; open the file in the web app for those. Help has
+      no "What's New in This Version".
+    </li>
+  </ul>
+</section>
+
 <section id="commands">
   <h2>Command palette, context menu</h2>
   <p>
     If you cannot remember a key, type part of the command's name in the command palette. Each line
     shows the key that does the same. The context menu shows only the commands for what is selected.
+  </p>
+  <p>
+    In the menu bar's menus, the toolbar's Wrap ▾, the context menu and the list for choosing a
+    Method, <kbd>j</kbd> <kbd>k</kbd> move between lines and <kbd>l</kbd> <kbd>h</kbd> open and
+    close a submenu (Insert Below ▸, Wrap ▸ …). The command palette has a field for typing names, so
+    it moves with <kbd>↓</kbd> <kbd>↑</kbd> only.
   </p>
   <div class="pair">
     <figure>
@@ -912,9 +1041,14 @@
         <td>Right-click, <kbd>Shift</kbd>+<kbd>F10</kbd>, the Menu key</td>
       </tr>
       <tr>
-        <td>Move in the list / run / close</td>
-        <td><kbd>j</kbd> <kbd>k</kbd></td>
+        <td>Move in a menu or list / run / close</td>
+        <td><kbd>j</kbd> <kbd>k</kbd> (not in the command palette)</td>
         <td><kbd>↓</kbd> <kbd>↑</kbd> / <kbd>Enter</kbd> / <kbd>Esc</kbd></td>
+      </tr>
+      <tr>
+        <td>Open / close a submenu</td>
+        <td><kbd>l</kbd> / <kbd>h</kbd></td>
+        <td><kbd>→</kbd> / <kbd>←</kbd></td>
       </tr>
     </table>
   </div>

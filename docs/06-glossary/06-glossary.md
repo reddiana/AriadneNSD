@@ -2,7 +2,7 @@
 title: 용어집
 tags:
   - glossary
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 용어집
@@ -34,7 +34,7 @@ updated: 2026-12-09
 | 용어 | 영어 | 코드 이름 | 뜻 |
 | --- | --- | --- | --- |
 | 블록 | block | `Block` | 다이어그램을 이루는 사각형 하나. 트리의 노드 |
-| 시퀀스 | sequence | `Seq` | 위에서 아래로 차례로 실행되는 블록 목록. 다이어그램 · 분기 · 반복 블록 · 무한 반복의 본문이 모두 시퀀스다. 예전에는 "줄"이라고 적었다 |
+| 시퀀스 | sequence | `Seq` | 위에서 아래로 차례로 실행되는 블록 목록. 다이어그램 · 분기 · 반복 블록 · 무한 반복의 본문, Try 본문과 catch의 본문이 모두 시퀀스다. 예전에는 "줄"이라고 적었다 |
 | 처리 블록 | process | `Process` | 한 단계의 명령 |
 | 제어 블록 | control block | — | 다른 블록을 안에 품는 블록 (If, Case, 반복, 무한 반복, 병렬 처리, Try) |
 | 분기 블록 | branching block | — | 분기를 가진 제어 블록 (If, Case, 병렬 처리, Try). 본문이 하나인 반복 블록(While, Do-While, 무한 반복)과 함께 제어 블록을 이룬다 → [[02-interaction-rules#블록 종류]] |
@@ -107,7 +107,7 @@ updated: 2026-12-09
 | --- | --- | --- |
 | 메뉴 바 | menu bar | 화면 맨 위의 메뉴(파일 · 편집 · 다이어그램 · 보기 · 도움말). 데스크톱은 운영체제의 메뉴 바에 둔다 → [[03-editor#5.1 메뉴 구성]] |
 | 툴바 | toolbar | 메뉴 바 아래의 버튼 한 줄(파일, 되돌리기, 복사, 블록 아이콘, 감싸기, 확대) → [[10-screen-layout\|화면 배치]] |
-| 블록 아이콘 | block icon | 툴바에서 블록의 모양을 줄인 버튼 여섯. 누르면 삽입하고, `Ctrl`+클릭하거나 블록 위에 끌어 놓으면 감싼다 → [[05-editing-commands#블록 아이콘으로 삽입 · 감싸기]] |
+| 블록 아이콘 | block icon | 툴바에서 블록의 모양을 줄인 버튼 아홉(Try 블록은 아이콘이 없음). 누르면 삽입하고, `Ctrl`+클릭하거나 블록 위에 끌어 놓으면 감싼다 → [[05-editing-commands#블록 아이콘으로 삽입 · 감싸기]] |
 | 컨텍스트 메뉴 | context menu | 오른쪽 클릭으로 여는 메뉴. 선택한 것에 적용되는 명령이 나온다 → [[03-editor#1. 화면 구성]] |
 | 커맨드 팔레트 | command palette | 명령 이름의 일부를 쳐서 찾아 실행하는 창. Obsidian에서는 Obsidian의 명령 팔레트(Command palette)에 같은 명령을 올린다 → [[05-editing-commands#커맨드 팔레트]] |
 | 키 힌트 | key hint | 두 키 조합의 첫 키를 누르고 0.4초가 지나면 선택 바로 아래에 뜨는, 이어 누를 키와 명령의 목록. `j` `k` `↑` `↓`로 줄을 골라 `Enter`로 실행할 수도 있다 → [[08-keymap]] |
@@ -148,3 +148,4 @@ updated: 2026-12-09
 | 페이지 나누기 · 인쇄 보기 | pagination · print view | PDF와 인쇄를 위해 그림을 인쇄 크기 그대로 종이 크기의 페이지로 자르는 것(`paginate`, 한 페이지는 `PrintPage`)과, 인쇄할 때만 보이는 그 페이지들의 화면(웹 셸의 `Printer`) → [[02-layout#5. 인쇄와 PDF의 페이지]], [[06-web#1.6 인쇄]] |
 | 셸 | shell | 배포 대상별로 편집기를 감싸는 래퍼 앱 (`src/apps/*` → [[0036-code-layout\|ADR-0036]]) |
 | 코어 | core | 배포 대상과 무관한 공통 로직 (`src/packages/core`) |
+| 셸의 버전 · core 버전 | shell version · core version | 셸(웹 · Obsidian 플러그인 · Claude skill …)마다 자기 SemVer 버전이 있고(셸의 `package.json`, 셸이 `createEditor`에 `shellVersion`으로 전달), 셸이 함께 쓰는 `core` · `editor` · `fonts`는 core 버전 하나(`coreVersion`)를 갖는다. 도움말 › AriadneNSD에 대하여의 버전 줄에 둘을 함께 보인다(`버전 0.10.0 · core 0.10.0`). 파일 형식 버전과는 따로다 → [[0063-versions-per-shell-and-core\|ADR-0063]] |

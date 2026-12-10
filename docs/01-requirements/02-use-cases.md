@@ -5,7 +5,7 @@ aliases:
 tags:
   - requirements
 status: 초안
-updated: 2026-11-21
+updated: 2026-12-10
 ---
 
 # 유즈케이스
@@ -67,7 +67,7 @@ MVP 열은 [[01-requirements#5. MVP 범위|MVP 범위]](웹의 `P0`)에서 그 �
 | --- | --- | --- | --- | --- |
 | UC-01 | 새 다이어그램을 만든다 | 작성자 | 가볍게 | 됨 |
 | UC-02 | 다이어그램을 연다 | 작성자 | 자세히 | 됨(웹의 로컬 파일) |
-| UC-03 | 블록을 편집한다 | 작성자 | 가볍게 | 됨(블록 6종, 드래그 앤 드롭 포함) |
+| UC-03 | 블록을 편집한다 | 작성자 | 가볍게 | 됨(블록 5종과 호출 블록, 드래그 앤 드롭 포함) |
 | UC-04 | 구조를 나눈다 | 작성자 | 가볍게 | 아님(`P1`) |
 | UC-05 | 큰 다이어그램을 훑어본다 | 작성자 | 가볍게 | 확대 · 이동만 |
 | UC-06 | 저장한다 | 작성자 | 자세히 | 됨 |
@@ -109,7 +109,7 @@ MVP 열은 [[01-requirements#5. MVP 범위|MVP 범위]](웹의 `P0`)에서 그 �
 | 주 액터 | 작성자 |
 | 보조 액터 | 호스트 플랫폼 (디스크, 볼트, Drive, 브라우저) |
 | 이해관계자와 관심 | **작성자**: 저장할 때의 모습 그대로 이어서 편집한다. 다른 배포 대상에서 만든 파일도 열린다. **파일의 주인(작성자, 팀의 저장소)**: 열기만 해서는 파일이 바뀌지 않는다 |
-| 사전 조건 | AriadneNSD가 저장한 파일(`.ns` 또는 `.ns.svg`)이나 공유 URL이 있다 |
+| 사전 조건 | AriadneNSD가 저장한 파일(`.ns` 또는 `.ns.svg`)이나 공유 URL, 또는 Structorizer `.nsd` 파일이 있다 |
 | 최소 보장 | 열다가 실패해도 원본 파일은 바뀌지 않는다. 실패한 이유를 알린다 |
 | 성공 보장 | 편집기에 저장할 때와 같은 내용과 뷰 상태(접힘, 펴 보인 호출 블록)가 보인다. 그림은 파일의 그림 부분이 아니라 모델에서 다시 그린 것이다 |
 | 트리거 | 작성자가 파일을 연다 |
@@ -129,6 +129,7 @@ MVP 열은 [[01-requirements#5. MVP 범위|MVP 범위]](웹의 `P0`)에서 그 �
 - 1c. 공유 URL을 열면 보기 모드로 시작하고, 버튼 하나로 편집으로 넘어간다 → [[06-web#3. 공유 URL과 보기 모드]]
 - 1e. 다른 AI가 준 모델 JSON이나 공유 링크를 붙여넣는다(웹: 편집 화면에 붙여넣기, 또는 파일 › 붙여넣은 JSON으로 열기…): 새 문서로 열지 묻고, 편집할 수 있는 새 문서로 연다 → [[06-web#3.2 붙여넣은 문서]]
 - 1d. 같은 파일이 이미 다른 창이나 탭에 열려 있다: 웹은 나중에 연 탭에 알리고 보기만 하게 한다 → [[06-web#2. 로컬 백업과 자동 저장]]. 다른 배포 대상은 미결정(6장)
+- 1f. Structorizer `.nsd` 파일을 연다(웹: 열기 창 · 끌어 놓기 · 최근 파일): 원래 파일이 없는 새 문서로 가져온다. 가져오지 못한 것(주석, 색, 비활성 표시, 알 수 없는 요소)이 있으면 그 수를 알린다. 첫 저장은 저장 창을 띄우고 `.nsd` 파일에는 쓰지 않는다. Structorizer 파일로 읽을 수 없으면 알리고 지금 문서를 바꾸지 않는다 → [[01-file-format#8. Structorizer `.nsd`]], [[06-web#1.7 Structorizer 파일]]
 - 3a. 모델이 없거나 깨진 파일: 편집할 수 없다고 알리고 끝난다. 그림을 거꾸로 읽어 모델을 만들지 않는다
 - 3b. 옛 형식 버전의 파일: 지금 형식으로 바꿔 읽는다. 원본이 언제 새 형식이 되는지는 미결정(6장). 프로토타입이 저장한 `version: 0` 파일은 바꿔 읽지 않고 3a와 같이 다룬다 → [[0035-model-namespace-and-v0|ADR-0035]]
 - 3c. 지금보다 새 형식 버전의 파일: 편집할 수 없다고 알리고 앱 업데이트를 안내한다
@@ -140,7 +141,7 @@ MVP 열은 [[01-requirements#5. MVP 범위|MVP 범위]](웹의 `P0`)에서 그 �
 
 **빈도:** 편집을 시작할 때마다
 
-**요구사항:** [[01-requirements#^r-web|R-WEB-02]], [[01-requirements#^r-all|R-ALL-02]], [[01-requirements#^r-dsk|R-DSK-01]], [[01-requirements#^r-dsk|R-DSK-02]], [[01-requirements#^r-dsk|R-DSK-03]], [[01-requirements#^r-dsk|R-DSK-04]], [[01-requirements#^r-obs-2|R-OBS-05]], [[01-requirements#^r-obs-2|R-OBS-06]], [[01-requirements#^r-obs-2|R-OBS-09]], [[01-requirements#^r-gd|R-GD-01]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-fmt|R-FMT-02]], [[01-requirements#^r-fmt|R-FMT-05]], [[01-requirements#^r-fmt|R-FMT-06]], [[01-requirements#^r-fmt|R-FMT-09]], [[01-requirements#^r-nfr|R-NFR-02]]
+**요구사항:** [[01-requirements#^r-web|R-WEB-02]], [[01-requirements#^r-all|R-ALL-02]], [[01-requirements#^r-dsk|R-DSK-01]], [[01-requirements#^r-dsk|R-DSK-02]], [[01-requirements#^r-dsk|R-DSK-03]], [[01-requirements#^r-dsk|R-DSK-04]], [[01-requirements#^r-obs-2|R-OBS-05]], [[01-requirements#^r-obs-2|R-OBS-06]], [[01-requirements#^r-obs-2|R-OBS-09]], [[01-requirements#^r-gd|R-GD-01]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-fmt|R-FMT-02]], [[01-requirements#^r-fmt|R-FMT-05]], [[01-requirements#^r-fmt|R-FMT-06]], [[01-requirements#^r-fmt|R-FMT-09]], [[01-requirements#^r-exp|R-EXP-05]], [[01-requirements#^r-nfr|R-NFR-02]]
 
 ### UC-03 블록을 편집한다
 
@@ -265,25 +266,25 @@ MVP 열은 [[01-requirements#5. MVP 범위|MVP 범위]](웹의 `P0`)에서 그 �
 
 **기본 성공 시나리오**
 
-1. 플러그인이 볼트에 새 다이어그램 파일을 만든다. 파일의 이름과 폴더는 미결정(6장)
-2. 플러그인이 노트의 커서 자리에 그 파일을 삽입하는 `![[…]]`를 넣는다.
-3. 플러그인이 편집 탭을 연다.
-4. 작성자가 블록을 편집한다 → UC-03
-5. 작성자가 저장한다 → UC-06
-6. 플러그인이 노트의 그림을 새 그림으로 바꾼다.
-7. 독자가 노트를 열어 그림을 본다.
+1. 플러그인이 볼트에 빈 다이어그램 파일을 만든다. 폴더는 Obsidian의 "새 첨부 파일의 위치" 설정을 따르고, 이름은 `노트이름-diagram-1.ns.svg`처럼 번호를 올려 짓는다 → [[04-obsidian-plugin#2. 노트에 새 다이어그램 삽입 ("Insert new NS diagram")|상세]]
+2. 플러그인이 편집 탭을 연다.
+3. 작성자가 블록을 편집한다 → UC-03
+4. 편집이 멈추면 플러그인이 볼트의 파일에 저장한다(자동 저장) → UC-06, [[04-obsidian-plugin#4. 볼트 입출력|상세]]
+5. 작성자가 탭을 닫는다. 플러그인이 마지막 저장을 마치고, 우클릭했던 노트의 커서 위치에 그 파일을 삽입하는 `![[…]]`를 넣는다.
+6. 독자가 노트를 열어 그림을 본다.
 
 **확장**
 
-- 1a. 같은 이름의 파일이 있다: 미결정(6장)
-- 4a. 작성자가 아무것도 그리지 않고 탭을 닫는다: 미결정(6장)
-- 6a. 노트가 이미 열려 있으면 다시 열지 않고 그림만 바뀐다. 같은 그림을 삽입한 다른 노트도 같다
-- 7a. 독자에게 플러그인이 없어도 그림은 보인다(편집 메뉴만 없다)
+- 1a. 같은 이름의 파일이 있으면 다음 번호로 짓는다
+- 4a. 환경 설정의 "자동 저장"을 끄면 탭을 닫을 때와 `Ctrl`+`S`로만 저장한다
+- 5a. 작성자가 아무것도 그리지 않고 탭을 닫으면 만든 파일을 휴지통으로 보내고(Obsidian의 휴지통 설정대로) 노트에 넣지 않는다
+- 5b. 그사이 노트를 지웠거나 옮겼으면 넣지 못했다고 알린다. 탭을 닫기 전에 Obsidian을 끄면 파일만 남고 노트에는 넣지 않는다
+- 6a. 독자에게 플러그인이 없어도 그림은 보인다(편집 메뉴만 없다)
 
 **기술 변형**
 
 - 트리거'. Obsidian의 명령 팔레트(Command palette)에서 실행한다
-- 3'. 이미 삽입한 그림의 컨텍스트 메뉴에서 "Edit NS diagram"을 선택하면 3부터 시작한다
+- 2'. 이미 삽입한 그림의 컨텍스트 메뉴에서 "Edit NS diagram"을 선택하면 2부터 시작한다. 저장할 때마다 노트의 그림이 새 그림으로 바뀌고, 노트가 이미 열려 있어도 다시 열지 않는다. 같은 그림을 삽입한 다른 노트도 같다
 
 **빈도:** 노트에 알고리즘을 설명할 때마다
 
@@ -304,10 +305,11 @@ MVP 열은 [[01-requirements#5. MVP 범위|MVP 범위]](웹의 `P0`)에서 그 �
 
 - 1a. 공유 URL을 만든다(파일 › 공유 링크 복사). 다이어그램 전체가 URL에 담기고, 독자는 링크만으로 연다(보기 모드) → [[06-web#3. 공유 URL과 보기 모드]]
 - 1b. 인쇄한다. 큰 다이어그램은 여러 페이지로 나뉜다
+- 1c. Structorizer `.nsd`로 내보낸다: 선택이 있는 다이어그램 하나만 나가고(다른 다이어그램, 접기 영역, 뷰 상태는 빠짐), catch가 여럿인 Try는 겹친 Try로 나간다고 알린다 → [[01-file-format#8. Structorizer `.nsd`]], [[06-web#1.7 Structorizer 파일]]
 - 3a. 저장 파일(`.ns.svg`) 그대로 GitHub · Drive · 문서 도구에 두어도 그림으로 보인다 → UC-06
 - 3b. 다른 뷰어에서도 글꼴이 똑같이 보이게 텍스트를 외곽선으로 바꿔 저장한다(`P1`)
 
-**요구사항:** [[01-requirements#^r-exp|R-EXP-01]], [[01-requirements#^r-exp|R-EXP-02]], [[01-requirements#^r-exp|R-EXP-03]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-gd|R-GD-04]], [[01-requirements#^r-fmt|R-FMT-10]]
+**요구사항:** [[01-requirements#^r-exp|R-EXP-01]], [[01-requirements#^r-exp|R-EXP-02]], [[01-requirements#^r-exp|R-EXP-03]], [[01-requirements#^r-exp|R-EXP-05]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-gd|R-GD-04]], [[01-requirements#^r-fmt|R-FMT-10]]
 
 ### UC-09 그림의 모양을 정한다
 
@@ -354,7 +356,6 @@ MVP 열은 [[01-requirements#5. MVP 범위|MVP 범위]](웹의 `P0`)에서 그 �
 | 코드와 다이어그램을 오간다 (IDE) | [[01-requirements#^r-ide\|R-IDE-03]], [[01-requirements#^r-ide\|R-IDE-04]], [[01-requirements#^r-ide\|R-IDE-05]], [[01-requirements#^r-ide\|R-IDE-06]], [[01-requirements#^r-code\|R-CODE-01]], [[01-requirements#^r-code\|R-CODE-02]], [[01-requirements#^r-code\|R-CODE-03]], [[01-requirements#^r-skill\|R-SKILL-02]] |
 | 말로 다이어그램을 그린다 (AI) | [[01-requirements#^r-web\|R-WEB-07]], [[01-requirements#^r-skill\|R-SKILL-01]], [[01-requirements#^r-skill\|R-SKILL-03]] |
 | Confluence 페이지에 넣어 보인다 | [[01-requirements#^r-cf\|R-CF-01]] (UC-07과 같은 흐름) |
-| 다른 도구의 파일을 가져온다 | [[01-requirements#^r-exp\|R-EXP-05]] |
 | 실행을 따라가며 본다 (교육용) | [[01-requirements#^r-code\|R-CODE-04]] |
 
 ## 6. 미결정 사항
@@ -371,6 +372,4 @@ MVP 열은 [[01-requirements#5. MVP 범위|MVP 범위]](웹의 `P0`)에서 그 �
 > - 3c. 연 뒤에 파일이 다른 곳에서 바뀌었으면 덮어쓰나, 알리나, 선택하게 하나?
 
 > [!question] 미결정: 노트에 삽입해 보이기 (UC-07)
-> - 1. 새 파일의 이름과 둘 폴더, 4a. 아무것도 그리지 않고 탭을 닫았을 때 → [[04-obsidian-plugin#미결정 사항]]
-> - 1a. 같은 이름의 파일이 있으면 번호를 붙이나, 묻나?
 > - 최소 보장: 편집 중 오류가 나면 이미 있던 그림 파일은 그대로 남는가?

@@ -2,12 +2,12 @@
 title: Design
 aliases:
   - AriadneNSD
-updated: 2026-12-02
+updated: 2026-12-10
 ---
 
 # Design
 
-NS 차트(Nassi-Shneiderman Diagram)를 그리는 프로그램입니다. 웹(정적 페이지), Obsidian 플러그인, 데스크톱 앱을 먼저 만들고, 그 위에 Google Drive · Confluence · IDE 플러그인 · Claude skill이 연동됩니다 → [[01-requirements#2. 배포 대상]]. 지금 나와 있는 것은 웹(베타)과 Claude skill(베타)입니다.
+NS 차트(Nassi-Shneiderman Diagram)를 그리는 프로그램입니다. 웹(정적 페이지), Obsidian 플러그인, 데스크톱 앱을 먼저 만들고, 그 위에 Google Drive · Confluence · IDE 플러그인 · Claude skill이 연동됩니다 → [[01-requirements#2. 배포 대상]]. 지금 나와 있는 것은 웹(베타), Obsidian 플러그인(베타, BRAT로 설치), Claude skill(베타)입니다.
 
 이 폴더에는 **지금의 모습**만 둡니다: 무엇을 만드는지, 사용자에게 어떻게 보이는지, 어떻게 만드는지. 거기에 이르기까지의 결정 기록(아키텍처는 ADR, 그 밖은 DR)과 논의는 `atelier/`에 있습니다. → [[how-we-work]]
 
@@ -64,7 +64,7 @@ flowchart LR
 | [[01-model\|모델]] | 문서 모델(다이어그램 여럿, 뷰 상태), 노드 타입, 불변 조건, 편집 명령은? 구조는 [[01-architecture#4.4 문서 모델]]에 먼저 있음 | 작성 중 | 구현과 함께 |
 | [[02-layout\|레이아웃 · 렌더링]] | 크기와 자리는 어떻게 계산하나? 텍스트 폭(번들 글꼴), SVG 렌더링, 내보내기는? 모습의 값은 [[09-visual-design]] | 작성 중 | 구현과 함께 |
 | [[03-editor\|편집기]] | 화면 레이어, 상태와 선택, 입력→명령, 드래그 앤 드롭 · 클립보드, 메뉴, 셸 인터페이스는? | 초안 | 구현과 함께 |
-| [[04-obsidian-plugin\|Obsidian 플러그인]] | Obsidian 셸은 어떻게 구성하나? | 작성 전 | 구현과 함께 |
+| [[04-obsidian-plugin\|Obsidian 플러그인]] | Obsidian 셸은 어떻게 구성하나? | 초안 | 구현과 함께 |
 | [[05-desktop\|데스크톱 앱]] | 데스크톱 셸은 어떻게 구성하나? | 작성 전 | 구현과 함께 |
 | [[06-web\|웹]] | 웹 셸은 어떻게 구성하나? | 초안 | 구현과 함께 |
 | [[07-claude-skill\|Claude skill]] | Claude skill의 스크립트는 무엇을 입력받아 무엇을 생성하나? 앱과 같은 결과는 어떻게 보장하나? 어떻게 번들하고 배포하나? | 초안 | 구현과 함께 |
