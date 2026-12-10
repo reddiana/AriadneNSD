@@ -1,5 +1,5 @@
 {
-  "about": "버전의 단위(ADR-0063). 단위마다 버전을 적은 파일, 번들되는 소스의 범위(scope), core를 번들하는지, 배포가 push인지 Release인지. 경로는 저장소 맨 위 기준의 glob(*, **, {a,b}). 범위 안의 파일이나 core의 버전이 그 단위의 버전을 마지막으로 바꾼 커밋 뒤에 바뀌었는데 버전이 그대로면 scripts/versions.mjs(pnpm versions)가 알린다. 테스트 · 촬영 · 녹화 · 성능 스크립트처럼 배포되지 않는 것은 범위에서 빠진다(exclude). 생성 문서의 한국어 설명 파일(model.schema.ko.json)처럼 앱에 번들되지 않는 것도 뺀다. 사람이 읽는 설명은 src/README.md '판을 낼 때'.",
+  "about": "버전의 단위(ADR-0064, ADR-0063의 일부를 대신함). 단위마다 버전을 적은 파일, 번들되는 소스의 범위(scope), 번들하는 패키지(bundles), 배포가 push인지 Release인지. core · editor · fonts는 각자 자기 버전을 가지고(core 버전은 core 패키지의 버전만), 패키지의 버전은 자기가 번들하는 소스가 바뀔 때만 오른다. 셸은 자기 소스가 바뀌거나 번들하는 패키지의 버전이 바뀌면 오른다. 경로는 저장소 맨 위 기준의 glob(*, **, {a,b}). 범위 안의 파일이나 번들하는 패키지의 버전이 그 단위의 버전을 마지막으로 바꾼 커밋 뒤에 바뀌었는데 버전이 그대로면 scripts/versions.mjs(pnpm versions)가 알린다. 테스트 · 촬영 · 녹화 · 성능 스크립트처럼 배포되지 않는 것은 범위에서 빠진다(exclude). 생성 문서의 한국어 설명 파일(model.schema.ko.json)처럼 앱에 번들되지 않는 것도 뺀다. 사람이 읽는 설명은 src/README.md '판을 낼 때'.",
   "exclude": [
     "**/*.test.*",
     "**/*.spec.*",
@@ -13,18 +13,25 @@
   "units": [
     {
       "id": "core",
-      "about": "함께 쓰는 세 패키지. 번들하는 셸이 이 번호를 따라 오른다. 태그와 Release는 없다",
-      "versionFiles": [
-        "src/packages/core/package.json",
-        "src/packages/editor/package.json",
-        "src/packages/fonts/package.json"
-      ],
-      "scope": [
-        "src/packages/core/{src,schema,nsd,pdf}/**",
-        "src/packages/editor/src/**",
-        "src/packages/fonts/{src,node,browser,assets}/**"
-      ],
-      "bundlesCore": false,
+      "about": "core 패키지. 자기 버전을 따로 가지고 번들하는 셸이 이 번호를 따라 오른다(ADR-0064). 태그와 Release는 없다",
+      "versionFiles": ["src/packages/core/package.json"],
+      "scope": ["src/packages/core/{src,schema,nsd,pdf}/**"],
+      "deploy": "push",
+      "tagPrefix": null
+    },
+    {
+      "id": "editor",
+      "about": "editor 패키지. core가 올라도 따라 오르지 않고 자기 소스가 바뀔 때만 오른다(ADR-0064). 태그와 Release는 없다",
+      "versionFiles": ["src/packages/editor/package.json"],
+      "scope": ["src/packages/editor/src/**"],
+      "deploy": "push",
+      "tagPrefix": null
+    },
+    {
+      "id": "fonts",
+      "about": "fonts 패키지. 자기 소스가 바뀔 때만 오른다(ADR-0064). 화면에는 보이지 않는다. 태그와 Release는 없다",
+      "versionFiles": ["src/packages/fonts/package.json"],
+      "scope": ["src/packages/fonts/{src,node,browser,assets}/**"],
       "deploy": "push",
       "tagPrefix": null
     },
@@ -38,7 +45,7 @@
         "src/apps/gallery/{pages,generated}/**",
         "src/apps/gallery/build.mjs"
       ],
-      "bundlesCore": true,
+      "bundles": ["core", "editor", "fonts"],
       "deploy": "push",
       "tagPrefix": "v"
     },
@@ -55,7 +62,7 @@
         "src/apps/web/src/files/share-link.ts",
         ".claude-plugin/**"
       ],
-      "bundlesCore": true,
+      "bundles": ["core", "fonts"],
       "deploy": "push",
       "tagPrefix": "skill-v"
     },
@@ -73,7 +80,7 @@
         "src/apps/obsidian/{styles.css,vite.config.ts}",
         "src/apps/obsidian/scripts/assets.mjs"
       ],
-      "bundlesCore": true,
+      "bundles": ["core", "editor", "fonts"],
       "deploy": "release",
       "tagPrefix": ""
     }

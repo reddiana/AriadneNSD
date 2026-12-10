@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { createEditor, settingIds } from '../create-editor';
 import { memoryClipboard, memoryStore } from '../engine-test-support';
+import { editorVersion } from '../version';
 import { paletteRows } from './command-palette';
 import { EditorApp } from './editor-app';
 import type { Dialog } from './engine-api';
@@ -546,11 +547,11 @@ describe('modals', () => {
     }
   });
 
-  it('T-2945 · ADR-0063: About shows the shell’s version and core’s, in every language', () => {
+  it('T-2945 · ADR-0064: About shows the shell’s, core’s and the editor’s version, in every language', () => {
     for (const [locale, title, text] of [
-      ['en', 'About AriadneNSD', `Version 2.5.1 · core ${coreVersion}`],
-      ['ko', 'AriadneNSD에 대하여', `버전 2.5.1 · core ${coreVersion}`],
-      ['de', 'Über AriadneNSD', `Version 2.5.1 · core ${coreVersion}`],
+      ['en', 'About AriadneNSD', `Version 2.5.1 · core ${coreVersion} · editor ${editorVersion}`],
+      ['ko', 'AriadneNSD에 대하여', `버전 2.5.1 · core ${coreVersion} · editor ${editorVersion}`],
+      ['de', 'Über AriadneNSD', `Version 2.5.1 · core ${coreVersion} · editor ${editorVersion}`],
     ] as const) {
       const engine = fakeEngine(editCommands);
       renderApp(engine, { locale });
@@ -617,7 +618,9 @@ describe('modals', () => {
       '128',
       '128',
     ]);
-    expect(version?.textContent).toBe(`Version 2.5.1 · core ${coreVersion}`);
+    expect(version?.textContent).toBe(
+      `Version 2.5.1 · core ${coreVersion} · editor ${editorVersion}`,
+    );
     expect(head?.children).toHaveLength(3);
     expect(head?.nextElementSibling?.textContent).toBe('A Nassi-Shneiderman diagram editor.');
   });

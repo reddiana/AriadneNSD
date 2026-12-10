@@ -2,6 +2,9 @@
 
 export * from './ui';
 
+// The version of the editor package itself (ADR-0064), shown in Help › About.
+export { editorVersion } from './version';
+
 // The editor engine (03-editor): making an editor and the contracts with the shell (6).
 export type { EditorOptions, NewDocumentDefaults, ReadDocument } from './create-editor';
 export {

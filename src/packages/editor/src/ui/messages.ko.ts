@@ -53,7 +53,7 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'preferences.note': '나에게만, 이 브라우저에 남습니다.',
   'about.title': 'AriadneNSD에 대하여',
   'about.body': 'NS 차트(Nassi-Shneiderman Diagram) 편집기.',
-  'about.version': '버전 {version} · core {core}',
+  'about.version': '버전 {version} · core {core} · editor {editor}',
   'about.docs': '문서',
   'about.docsUrl': 'https://ariadnensd.com/about/ko',
   'about.repository': 'GitHub 저장소',

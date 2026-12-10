@@ -1,16 +1,17 @@
-// The version check (ADR-0063): every shell has its own version, and core · editor · fonts have one
-// version together. The units are data, scripts/versions.json: the files that hold a unit's
-// version, the source that ends up in its build (scope), whether it bundles core, and whether a
-// push or a Release deploys it.
+// The version check (ADR-0064, which replaces part of ADR-0063): every shell and each of the
+// packages core · editor · fonts has its own version. The units are data, scripts/versions.json:
+// the files that hold a unit's version, the source that ends up in its build (scope), the units it
+// bundles (`bundles`: ids of other units, none for a package), and whether a push or a Release
+// deploys it.
 //
 // Run in src/ (`pnpm versions`):
 //   node scripts/versions.mjs                  the version files agree; which units need a bump
 //   node scripts/versions.mjs --strict         the same, and a missing bump fails (CI, push to main)
 //   node scripts/versions.mjs --release <tag>  the tag of a Release fits its unit (the Release workflow)
 //
-// A unit that a push deploys (core, web, skill) needs a bump when a file of its scope, or, for a
-// shell that bundles core, the core version, changed after the commit that set the unit's current
-// version. The base is found in the history of the unit's first version file, not from tags.
+// A unit that a push deploys (core, editor, fonts, web, skill) needs a bump when a file of its
+// scope, or the version of a unit it bundles, changed after the commit that set the unit's current
+// version. A package rises only for its own source: editor does not rise because core did. The base is found in the history of the unit's first version file, not from tags.
 // A missing bump is a warning by default and fails with --strict: feature branches of parallel
 // work change code without a bump, and the bumps are made when main is pushed. Version files
 // that disagree always fail.
@@ -142,9 +143,15 @@ export function readUnit(unit, io) {
   return { version, problems };
 }
 
-/** The version problems of every unit: files that disagree or are missing. */
+/** The version problems of every unit: files that disagree or are missing, bundles of no unit. */
 export function consistencyProblems(config, io) {
-  return config.units.flatMap((unit) => readUnit(unit, io).problems);
+  const ids = config.units.map((unit) => unit.id);
+  return config.units.flatMap((unit) => [
+    ...readUnit(unit, io).problems,
+    ...(unit.bundles ?? [])
+      .filter((id) => !ids.includes(id))
+      .map((id) => `${unit.id}: bundles ${id}, but no unit has that id`),
+  ]);
 }
 
 const matchesAny = (path, globs) => globs.some((glob) => globToRegExp(glob).test(path));
@@ -181,11 +188,10 @@ export function findBase(unit, version, io) {
 
 /**
  * The units that need a bump: a unit that a push deploys, whose version is the same as at its base
- * and which has a file of its scope changed since, or bundles core and core changed since.
+ * and which has a file of its scope changed since, or bundles a unit whose version changed since
+ * (`bundleChanges`: `{ unit, from, to }` for each such unit).
  */
 export function bumpReports(config, io) {
-  const core = config.units.find((unit) => unit.id === 'core');
-  const coreNow = core === undefined ? null : readUnit(core, io).version;
   const reports = [];
   for (const unit of config.units) {
     if (unit.deploy !== 'push') continue;
@@ -197,13 +203,18 @@ export function bumpReports(config, io) {
       .changedSince(base)
       .filter((path) => inScope(path, unit, config))
       .sort();
-    let coreChange = null;
-    if (unit.bundlesCore && core !== undefined && coreNow !== null) {
-      const before = versionOfJson(io.showAt(base, core.versionFiles[0]));
-      if (before !== null && before !== coreNow) coreChange = { from: before, to: coreNow };
+    const bundleChanges = [];
+    for (const id of unit.bundles ?? []) {
+      const bundled = config.units.find((other) => other.id === id);
+      if (bundled === undefined) continue;
+      const now = readUnit(bundled, io).version;
+      const before = versionOfJson(io.showAt(base, bundled.versionFiles[0]));
+      if (now !== null && before !== null && before !== now) {
+        bundleChanges.push({ unit: id, from: before, to: now });
+      }
     }
-    if (files.length > 0 || coreChange !== null) {
-      reports.push({ unit: unit.id, version, base, files, coreChange });
+    if (files.length > 0 || bundleChanges.length > 0) {
+      reports.push({ unit: unit.id, version, base, files, bundleChanges });
     }
   }
   return reports;
@@ -219,8 +230,8 @@ export function describeBump(report) {
   if (report.files.length > 0) {
     lines.push(`  ${String(report.files.length)} file(s) of its scope changed: ${shown}${more}`);
   }
-  if (report.coreChange !== null) {
-    lines.push(`  core changed ${report.coreChange.from} → ${report.coreChange.to}`);
+  for (const change of report.bundleChanges) {
+    lines.push(`  ${change.unit} changed ${change.from} → ${change.to}`);
   }
   return lines.join('\n');
 }

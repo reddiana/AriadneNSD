@@ -1,4 +1,4 @@
-// Tests of the version check (scripts/versions.mjs, ADR-0063): the consistency of a unit's version
+// Tests of the version check (scripts/versions.mjs, ADR-0064): the consistency of a unit's version
 // files, the bump check against the history of temporary git repositories, and the tag check of
 // a Release. Run in src/: `node --test scripts/versions.test.mjs`. The real history is not read.
 import assert from 'node:assert/strict';
@@ -29,9 +29,15 @@ const config = {
   units: [
     {
       id: 'core',
-      versionFiles: ['core/package.json', 'editor/package.json'],
-      scope: ['core/src/**', 'editor/src/**'],
-      bundlesCore: false,
+      versionFiles: ['core/package.json'],
+      scope: ['core/src/**'],
+      deploy: 'push',
+      tagPrefix: null,
+    },
+    {
+      id: 'editor',
+      versionFiles: ['editor/package.json'],
+      scope: ['editor/src/**'],
       deploy: 'push',
       tagPrefix: null,
     },
@@ -39,7 +45,7 @@ const config = {
       id: 'web',
       versionFiles: ['web/package.json'],
       scope: ['web/src/**', 'web/index.html'],
-      bundlesCore: true,
+      bundles: ['core', 'editor'],
       deploy: 'push',
       tagPrefix: 'v',
     },
@@ -47,7 +53,7 @@ const config = {
       id: 'skill',
       versionFiles: ['skill/package.json', 'skill/plugin.json'],
       scope: ['skill/src/**', 'web/src/share.ts'],
-      bundlesCore: true,
+      bundles: ['core'],
       deploy: 'push',
       tagPrefix: 'skill-v',
     },
@@ -56,7 +62,7 @@ const config = {
       versionFiles: ['obsidian/package.json', 'manifest.json'],
       versionKeyFiles: ['versions.json'],
       scope: ['obsidian/src/**'],
-      bundlesCore: true,
+      bundles: ['core', 'editor'],
       deploy: 'release',
       tagPrefix: '',
     },
@@ -119,6 +125,7 @@ function started() {
   return repo;
 }
 
+const unitById = (id) => config.units.find((unit) => unit.id === id);
 const reported = (repo) => bumpReports(config, repo.io).map((report) => report.unit);
 
 describe('version numbers', () => {
@@ -137,21 +144,25 @@ describe('the version files of a unit', () => {
   it('T-2921: all files of a unit holding the same version are fine', () => {
     const repo = started();
     assert.deepEqual(consistencyProblems(config, repo.io), []);
-    assert.equal(readUnit(config.units[0], repo.io).version, '0.9.0');
+    assert.equal(readUnit(unitById('core'), repo.io).version, '0.9.0');
   });
 
   it('T-2922: a file with another version, a missing file or a missing version is reported', () => {
     const repo = started();
-    repo.version('editor/package.json', '0.9.1');
+    repo.version('obsidian/package.json', '0.1.1');
     repo.write('skill/plugin.json', '{"name":"x"}');
     repo.write('web/package.json', 'not json');
-    rmSync(join(repo.root, 'manifest.json'));
+    rmSync(join(repo.root, 'versions.json'));
     const problems = consistencyProblems(config, repo.io);
     assert.equal(problems.length, 4);
-    assert.match(problems[0], /editor\/package.json is 0\.9\.1, but core\/package.json is 0\.9\.0/);
+    assert.match(problems[0], /web\/package.json has no x\.y\.z version/);
+    assert.match(
+      problems.join('\n'),
+      /manifest.json is 0\.1\.0, but obsidian\/package.json is 0\.1\.1/,
+    );
+    assert.match(problems.join('\n'), /versions.json does not exist/);
     assert.match(problems.join('\n'), /web\/package.json has no x\.y\.z version/);
     assert.match(problems.join('\n'), /skill\/plugin.json has no x\.y\.z version/);
-    assert.match(problems.join('\n'), /manifest.json does not exist/);
   });
 
   it('T-2923: versions.json needs a key for the manifest version', () => {
@@ -168,7 +179,7 @@ describe('the version files of a unit', () => {
 
 describe('the scope of a unit', () => {
   it('T-2924: counts source in scope, not tests, e2e, version files or other units', () => {
-    const web = config.units[1];
+    const web = unitById('web');
     assert.equal(inScope('web/src/files/a.ts', web, config), true);
     assert.equal(inScope('web/index.html', web, config), true);
     assert.equal(inScope('web/src/files/a.test.ts', web, config), false);
@@ -176,7 +187,7 @@ describe('the scope of a unit', () => {
     assert.equal(inScope('web/package.json', web, config), false);
     assert.equal(inScope('core/src/a.ts', web, config), false);
     // The skill uses one module of web, not all of it.
-    const skill = config.units[2];
+    const skill = unitById('skill');
     assert.equal(inScope('web/src/share.ts', skill, config), true);
     assert.equal(inScope('web/src/main.ts', skill, config), false);
   });
@@ -189,14 +200,14 @@ describe('the commit that set the version', () => {
     const bump = repo.commit('web 0.9.1');
     repo.write('web/package.json', `${JSON.stringify({ version: '0.9.1', private: true })}\n`);
     repo.commit('another edit of the file');
-    const web = config.units[1];
+    const web = unitById('web');
     assert.deepEqual(findBase(web, '0.9.1', repo.io), { base: bump, pending: false });
   });
 
   it('T-2926: a version that no commit holds yet is pending', () => {
     const repo = started();
     repo.version('web/package.json', '0.9.1');
-    assert.deepEqual(findBase(config.units[1], '0.9.1', repo.io), { base: null, pending: true });
+    assert.deepEqual(findBase(unitById('web'), '0.9.1', repo.io), { base: null, pending: true });
   });
 });
 
@@ -268,14 +279,13 @@ describe('the bump check', () => {
     const repo = started();
     repo.write('core/src/a.ts', 'b');
     repo.version('core/package.json', '0.9.1');
-    repo.version('editor/package.json', '0.9.1');
     repo.commit('core 0.9.1');
     const reports = bumpReports(config, repo.io);
     assert.deepEqual(
       reports.map((report) => report.unit),
       ['web', 'skill'],
     );
-    assert.deepEqual(reports[0].coreChange, { from: '0.9.0', to: '0.9.1' });
+    assert.deepEqual(reports[0].bundleChanges, [{ unit: 'core', from: '0.9.0', to: '0.9.1' }]);
     assert.deepEqual(reports[0].files, []);
     // The shell that bumps after the core stops being reported; the other keeps being reported.
     repo.version('web/package.json', '0.9.2');
@@ -303,14 +313,41 @@ describe('the bump check', () => {
       version: '0.9.0',
       base: 'abcdef0123456789',
       files: Array.from({ length: 10 }, (_, n) => `web/src/f${String(n)}.ts`),
-      coreChange: { from: '0.9.0', to: '0.9.1' },
+      bundleChanges: [
+        { unit: 'core', from: '0.9.0', to: '0.9.1' },
+        { unit: 'editor', from: '0.9.0', to: '0.9.2' },
+      ],
     });
     assert.match(text, /^web 0\.9\.0: needs a bump \(the version was set in abcdef0\)/);
     assert.match(
       text,
       /10 file\(s\) of its scope changed: web\/src\/f0\.ts, .*f7\.ts \(\+2 more\)/,
     );
-    assert.match(text, /core changed 0\.9\.0 → 0\.9\.1/);
+    assert.match(
+      text,
+      /\n {2}core changed 0\.9\.0 → 0\.9\.1\n {2}editor changed 0\.9\.0 → 0\.9\.2$/,
+    );
+  });
+
+  it('T-2952: a new editor version asks the web for a bump, not the skill, which does not bundle it', () => {
+    const repo = started();
+    repo.write('editor/src/a.ts', 'b');
+    repo.version('editor/package.json', '0.9.1');
+    repo.commit('editor 0.9.1');
+    const reports = bumpReports(config, repo.io);
+    assert.deepEqual(
+      reports.map((report) => report.unit),
+      ['web'],
+    );
+    assert.deepEqual(reports[0].bundleChanges, [{ unit: 'editor', from: '0.9.0', to: '0.9.1' }]);
+  });
+
+  it('T-2953: a new core version asks the web and the skill, and the editor is not asked for it', () => {
+    const repo = started();
+    repo.write('core/src/a.ts', 'b');
+    repo.version('core/package.json', '0.9.1');
+    repo.commit('core 0.9.1');
+    assert.deepEqual(reported(repo), ['web', 'skill']);
   });
 });
 
@@ -379,6 +416,21 @@ describe('the tag of a Release', () => {
   });
 });
 
+describe('the bundles of a unit', () => {
+  it('T-2954: a bundle that names no unit is a problem', () => {
+    const repo = started();
+    const broken = {
+      ...config,
+      units: config.units.map((unit) =>
+        unit.id === 'web' ? { ...unit, bundles: ['core', 'fonts'] } : unit,
+      ),
+    };
+    assert.deepEqual(consistencyProblems(broken, repo.io), [
+      'web: bundles fonts, but no unit has that id',
+    ]);
+  });
+});
+
 describe('scripts/versions.json', () => {
   const real = loadConfig();
   const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -391,7 +443,10 @@ describe('scripts/versions.json', () => {
     assert.equal(new Set(ids).size, ids.length);
     const prefixes = real.units.map((unit) => unit.tagPrefix).filter((prefix) => prefix !== null);
     assert.equal(new Set(prefixes).size, prefixes.length);
-    assert.equal(real.units[0].id, 'core', 'core comes first: the shells compare with it');
+    const real_ids = new Set(ids);
+    for (const unit of real.units) {
+      for (const id of unit.bundles ?? []) assert.ok(real_ids.has(id), `${unit.id} bundles ${id}`);
+    }
     assert.deepEqual(consistencyProblems(real, gitIo(repoRoot)), []);
   });
 
