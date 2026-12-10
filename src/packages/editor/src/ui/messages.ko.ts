@@ -94,6 +94,12 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'view.label': '보기 모드',
   'view.edit': '편집하기',
   'view.editTip': '이 다이어그램을 편집합니다. 저장하기 전에는 이 브라우저에만 남습니다.',
+  'view.hint': '편집할 수 있는 다이어그램',
+  'view.introTitle': '이 다이어그램은 편집할 수 있습니다',
+  'view.introBody':
+    '편집하기를 누르면 블록을 고치고, 파일로 저장하고, 공유 링크로 나눌 수 있습니다.',
+  'view.introClose': '그냥 볼게요',
+  'view.tryHint': '편집하려면',
   'place.browser': '브라우저',
   'place.browserTip': '파일이 아니라 이 브라우저에 저장된 문서',
   'places.openTitle': '열기',

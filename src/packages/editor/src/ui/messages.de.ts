@@ -96,6 +96,12 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'view.edit': 'Bearbeiten',
   'view.editTip':
     'Dieses Diagramm bearbeiten. Ihre Kopie bleibt in diesem Browser, bis Sie sie speichern.',
+  'view.hint': 'Bearbeitbares Diagramm',
+  'view.introTitle': 'Dieses Diagramm lässt sich bearbeiten',
+  'view.introBody':
+    'Mit „Bearbeiten“ ändern Sie die Blöcke, speichern das Diagramm als Datei und teilen es als Link.',
+  'view.introClose': 'Nur ansehen',
+  'view.tryHint': 'Zum Ändern:',
   'place.browser': 'Browser',
   'place.browserTip': 'In diesem Browser gespeichert, nicht in einer Datei',
   'places.openTitle': 'Öffnen',

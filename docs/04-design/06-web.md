@@ -257,7 +257,7 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 
 **보기 모드**(화면 → [[10-screen-layout#보기 모드]])
 
-- 셸이 보기 모드인지를 가진다(`isViewing`, `onViewMode`). `editor`의 `EditorApp`은 `viewMode`(편집하기 버튼의 처리)를 받으면 메뉴 바 · 툴바 · 상태 표시줄 대신 보기 막대(`ViewBar`)를 렌더링한다. 문서는 읽기 전용(`readOnly`)으로 열리므로 `editor`의 편집 명령은 "보기만 하는 중"의 이유로 거절된다. 선택 이동 · 접기 · 펴기 · 확대 · 스크롤은 된다(뷰 상태라서).
+- 셸이 보기 모드인지를 가진다(`isViewing`, `onViewMode`). `editor`의 `EditorApp`은 `viewMode`(편집하기 버튼의 처리)를 받으면 메뉴 바 · 툴바 · 상태 표시줄 대신 보기 막대(`ViewBar`)와 열 때의 안내 카드를 렌더링한다. 문서는 읽기 전용(`readOnly`)으로 열리므로 `editor`의 편집 명령은 "보기만 하는 중"(`reason.readOnly`)의 이유로 거절된다. `ViewBar`는 그 알림만은 막대에 보이지 않고 `popupAnchor()`의 자리에 "편집하려면 [편집하기]" 말풍선으로 바꿔 보인다(→ [[ux-decisions#SH7. 공유 링크가 편집기로 보이게|SH7]]). 셸은 바꿀 것이 없다. 선택 이동 · 접기 · 펴기 · 확대 · 스크롤은 된다(뷰 상태라서).
 - "편집하기"(`startEditing`)는 같은 문서를 다시 열지 않고 읽기 전용만 해제한다. 그 뒤로는 저장하지 않은 새 문서의 규칙(로컬 백업, [[ux-decisions#US1. 저장하지 않은 새 문서를 두고 다른 문서를 열 때|US1]])을 따른다.
 - 보기 모드가 끝나면(편집하기, 또는 다른 문서를 엶) 주소창에서 fragment를 지운다(`history.replaceState`). 편집한 뒤 새로 고치면 링크가 아니라 로컬 백업을 복원하게 하려는 것이다 → [[ux-decisions#SH4. 편집하기|SH4]]
 

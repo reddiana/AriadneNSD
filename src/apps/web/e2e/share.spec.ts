@@ -29,18 +29,22 @@ test('T-0892: copies a share link that opens in view mode, and "Edit" makes it e
   await expect(reader.locator('.ans-toolbar')).toHaveCount(0);
   await expect(reader.locator('.ans-statusbar')).toHaveCount(0);
   await expect(reader.locator('.ans-backdrop')).toHaveCount(0);
+  // A card over the diagram says it can be edited (UX SH6).
+  await expect(reader.getByTestId('view-intro')).toBeVisible();
   await expect(
     reader.locator('.ans-document text').filter({ hasText: /^shared text$/ }),
   ).toHaveCount(1);
   await expect(reader).toHaveTitle('Untitled.ns.svg – AriadneNSD');
 
-  // Keys that edit do nothing in view mode and say why in the bar.
+  // Keys that edit do nothing in view mode and show "Edit" by the selection instead (UX SH6).
   await reader.locator('.ans-canvas[tabindex]').focus();
   await reader.keyboard.press('j');
   await reader.keyboard.press('Delete');
   await expect(
     reader.locator('.ans-document text').filter({ hasText: /^shared text$/ }),
   ).toHaveCount(1);
+  await expect(reader.getByTestId('view-try')).toBeVisible();
+  await expect(reader.getByTestId('view-intro')).toHaveCount(0);
 
   await reader.getByTestId('view-edit').click();
   await expect(reader.locator('.ans-viewbar')).toHaveCount(0);
