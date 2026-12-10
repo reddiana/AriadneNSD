@@ -8,9 +8,15 @@ Claude가 파일을 고칠 때마다 돌아, 바뀐 마크다운 문서에서 �
    이것만은 사이트에 올라가는 md 전체가 대상(chronicles/ 세션 기록, 맨 위 README · CONTRIBUTING 포함)
 
 찾으면 stderr에 적고 2로 끝난다. Claude Code는 그 글을 Claude에게 보여 주어 바로 고치게 한다.
-손으로도 돌릴 수 있다: python .claude/hooks/doc-check.py --all
+손으로도 돌릴 수 있다:
+  python .claude/hooks/doc-check.py --all          전체
+  python .claude/hooks/doc-check.py <파일>...       그 파일만 (표준 입력을 읽지 않음)
+인자 없이 부르면 훅 입력(stdin의 JSON)을 읽는다. 터미널이거나 입력이 오지 않으면 기다리지 않고
+git이 보기에 바뀐 문서만 검사한다.
 """
-import json, pathlib, re, subprocess, sys
+import json, os, pathlib, re, subprocess, sys, threading
+
+STDIN_TIMEOUT = 5  # 초. 훅은 JSON을 바로 보내고 닫는다
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DIRS = ['docs', 'atelier', 'bureau', 'diary', 'til']
@@ -53,7 +59,7 @@ def changed_files():
     """git이 보기에 바뀌었거나 새로 생긴 문서."""
     try:
         res = subprocess.run(['git', '-C', str(ROOT), 'status', '--porcelain', '-uall', '-z'],
-                             capture_output=True, check=True)
+                             stdin=subprocess.DEVNULL, capture_output=True, check=True)
     except Exception:
         return []
     out = []
@@ -110,15 +116,48 @@ def frontmatter_problems(p, lines):
             yield f"{p}:{i}: 머리말 값에 따옴표 없는 ' #'가 있음 (뒤가 주석으로 잘림): {hint}"
 
 
+def hook_input():
+    """훅이 stdin으로 보낸 JSON. 터미널이거나, 비었거나, 닫히지 않는 입력이면 {}."""
+    if sys.stdin is None or sys.stdin.isatty():
+        return {}
+    chunks = []
+
+    def read():
+        # sys.stdin이 아니라 os.read: 읽다 남은 스레드가 끝날 때 stdin의 lock을 붙들지 않게
+        try:
+            while chunk := os.read(0, 65536):
+                chunks.append(chunk)
+        except OSError:
+            pass
+
+    t = threading.Thread(target=read, daemon=True)
+    t.start()
+    t.join(STDIN_TIMEOUT)
+    if t.is_alive():
+        return {}
+    try:
+        data = json.loads(b''.join(chunks).decode('utf-8'))
+    except Exception:
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
 def main():
     sys.stderr.reconfigure(encoding='utf-8')
+    paths = [a for a in sys.argv[1:] if not a.startswith('--')]
     if '--all' in sys.argv:
         targets = md_files() + fm_md_files()
+    elif paths:
+        targets = [pathlib.Path(a).resolve() for a in paths]
+        missing = [a for a, p in zip(paths, targets) if not p.is_file()]
+        if missing:
+            print('파일이 없음: ' + ', '.join(missing), file=sys.stderr)
+            return 1
+        for a, p in zip(paths, targets):
+            if not (p.is_relative_to(ROOT) and (checked(p) or fm_checked(p))):
+                print(f'검사 대상이 아니라 건너뜀: {a}', file=sys.stderr)
     else:
-        try:
-            data = json.load(sys.stdin)
-        except Exception:
-            data = {}
+        data = hook_input()
         targets = changed_files()
         f = (data.get('tool_input') or {}).get('file_path')
         if f:
