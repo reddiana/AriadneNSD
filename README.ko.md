@@ -8,7 +8,7 @@
   <img src="diary/assets/2026-10-11-wordmark-n1-warm-grey.svg" width="340" alt="AriadneNSD">
 </h1>
 
-NS 차트([Nassi-Shneiderman Diagram](https://en.wikipedia.org/wiki/Nassi%E2%80%93Shneiderman_diagram)) 편집기입니다. 블록을 고르고 감싸는 **구조 편집**으로 차트를 그리면, 레이아웃은 자동으로 맞춰집니다. 저장 파일(`.ns.svg`)은 그냥 SVG라서 README나 블로그에 넣으면 그림으로 보이고, 같은 파일을 편집기에서 다시 열면 고칠 수 있습니다. 그림과 편집용 파일을 따로 챙기지 않아도 됩니다.
+NS 차트([Nassi-Shneiderman Diagram](https://en.wikipedia.org/wiki/Nassi%E2%80%93Shneiderman_diagram)) 편집기입니다. 블록을 고르고 감싸는 **구조 편집**으로 다이어그램을 그리면, 레이아웃은 자동으로 맞춰집니다. 저장 파일(`.ns.svg`)은 그냥 SVG라서 README나 블로그에 넣으면 그림으로 보이고, 같은 파일을 편집기에서 다시 열면 고칠 수 있습니다. 그림과 편집용 파일을 따로 챙기지 않아도 됩니다.
 
 <p align="center" style="display:flex;justify-content:center;align-items:flex-start;gap:16px;flex-wrap:wrap">
   <img src="diary/assets/2026-11-02-readme-dijkstra.ns.svg" width="300" hspace="4" alt="NS 차트 예: 다익스트라 최단 경로">
