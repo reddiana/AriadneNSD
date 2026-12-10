@@ -3,7 +3,7 @@ title: Quartz v5 이전 스파이크
 tags:
   - atelier
   - spike
-status: 스파이크 끝. 옮길지는 메인테이너의 답을 기다림
+status: 스파이크 끝. v4.5.2에 머묾(2026-12-10, 메인테이너). DR-0028은 제안됨
 updated: 2026-12-10
 ---
 
