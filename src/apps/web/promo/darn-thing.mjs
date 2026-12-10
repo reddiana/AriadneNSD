@@ -363,21 +363,13 @@ try {
   await page.evaluate(() => document.getElementById('flow').classList.add('small'));
   await wait(1500);
 
-  // The Method and the end every path meets.
+  // The Method, then the first question from the top.
   await mark('b1');
   await step('m', 'Method…', 700);
   await step('2', 'Add Method header', 500);
   await type('Does the Darn Thing work?');
   await move('j', 'Down');
-  await mark('b12');
-  await note('Every path ends at NO PROBLEM → one block at the bottom');
-  await step('Enter', 'Edit block', 250);
-  await type('NO PROBLEM');
-  await wait(1400);
-  await note('');
-  // The first question.
-  await mark('b1');
-  await step('Shift+A i', 'Insert If above', 500);
+  await step('s i', 'Wrap in If', 500);
   await type('Does the Darn Thing work?');
   await move('j', 'Into the YES branch');
   await mark('b2');
@@ -434,6 +426,14 @@ try {
   await mark('b11');
   await step('Enter', 'Edit block', 250);
   await type('DESTROY THE EVIDENCE');
+  // The end every path meets: one block after the first If.
+  for (let i = 0; i < 3; i += 1) await step('Escape', 'Up to the If', 300);
+  await mark('b12');
+  await note('Every path ends at NO PROBLEM → one block at the bottom');
+  await step('o', 'New block after', 300);
+  await type('NO PROBLEM');
+  await wait(1400);
+  await note('');
   await mark();
   // The whole drawing.
   for (let i = 0; i < 2; i += 1) await step('-', 'Zoom out', 400);
