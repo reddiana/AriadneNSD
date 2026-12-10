@@ -75,8 +75,8 @@ updated: 2026-11-29
 | 아키텍처 4장: 폴더 그림을 `src/`부터, 배포 단위와 패키지의 Euler 그림(시안 M110). 이 그림을 버전업의 기준으로 봄 → 버전 기준 회의실(core 버전 = `packages/core` 자체, skill은 editor 변경으로 오르지 않게) | 메인테이너 (2026-12-10, 회의실 arch-diagrams), 사이트(로컬)에서 보고 좋다고 함 | 사이트에 있음(push함 2026-12-10, 메인테이너가 확인하면 지움) → [[2026-12-10-04-deploy-units-figure]] | `99205fe` |
 | core · editor · fonts 저마다 버전, 셸은 번들하는 패키지를 따라 오름(skill은 editor로 오르지 않음), About에 셸 · core · editor | 메인테이너 (2026-12-10, 회의실 editor-skill), [[0064-version-per-package\|ADR-0064]] | 사이트에 있음([v0.10.2](https://github.com/reddiana/AriadneNSD/releases/tag/v0.10.2): editor · 웹 0.10.2, core 0.10.1 · skill 0.9.2 그대로. core 주석은 되돌려 backlog에) → [[2026-12-10-05-version-per-package]] | `9a3c04e` `2a289af` |
 | `CLAUDE.md` 줄이기(35.9KB → 8.3KB): 규칙은 `.claude/rules` · `.claude/skills`(session-start · wrap-up · open-room) · how-we-work로, 시작 절차는 상황실만, 회의실 보고는 첫 세 줄 | 메인테이너 (2026-12-05), [[2026-12-05-08-claude-md-diet]] | push함(2026-12-05) | `ec9b060` `484665b` |
-| til 목차를 열 묶음으로 다시 나눔(파일은 `til/` 바로 아래 그대로, 주소 그대로) | 메인테이너 (2026-12-10, 회의실 "til 분류 재검토") | 결정 · 로컬에 있음(main `78b8388`) | `fd1c036` |
-| Quartz v5 스파이크 끝, v4.5.2에 머묾. 문서를 옮기면 `permalink`로 옛 사이트 주소를 지키는 규칙 | 메인테이너 (2026-12-10, 회의실 "Quartz v5 이전과 URL 유지"), [[dr-0028-keep-site-url-with-permalink\|DR-0028]] 제안됨 | 결정(v4에 머묾) · 규칙 넣음, DR-0028 승인 기다림 | `79363f4` `fafe5f6` |
+| til 목차를 열 묶음으로 다시 나눔(파일은 `til/` 바로 아래 그대로, 주소 그대로) | 메인테이너 (2026-12-10, 회의실 "til 분류 재검토") | 사이트에 있음(push함 2026-12-10) → [[2026-12-10-07-til-classify]] | `fd1c036` |
+| Quartz v5 스파이크 끝, v4.5.2에 머묾. 문서를 옮기면 `permalink`로 옛 사이트 주소를 지키는 규칙 | 메인테이너 (2026-12-10, 회의실 "Quartz v5 이전과 URL 유지"), [[dr-0028-keep-site-url-with-permalink\|DR-0028]] 제안됨 | 사이트에 있음(push함 2026-12-10), DR-0028 승인 기다림 → [[2026-12-10-08-quartz-v5-and-site-urls]] | `79363f4` `fafe5f6` |
 
 ## 긴 작업 대기열
 
@@ -87,7 +87,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 ## 이번과 다음 세션에 할 것
 
-- [ ] 상황실: 이미 merge한 회의실 세 곳(Obsidian · 키 힌트 · Directory 케이스)의 worktree · 로컬 브랜치 뒷정리. Obsidian 첫 베타(BRAT)를 메인테이너가 설치해 보기
+- [ ] 상황실: 이미 merge한 회의실 다섯 곳(Obsidian · 키 힌트 · Directory 케이스 · til-classify · quartz-v5)의 worktree · 로컬 브랜치 뒷정리. Obsidian 첫 베타(BRAT)를 메인테이너가 설치해 보기
 - [ ] UX 문서 반영(PR #2)의 뒤: 촬영 스크립트의 선택 테두리를 고친 브랜치 `claude/wizardly-newton-3ikl2s`(PR 아직 없음, 그림 `interaction-drag-call-icon.png` 다시 찍음)를 지켜보고 merge. 메인테이너: PC에서 `pnpm --filter @ariadne-nsd/web doc-shots`를 돌려 클라우드에서 찍은 두 그림의 글꼴을 맞출지 → [[2026-12-05-10-docs-sync-ux]]
 - [ ] 새 `CLAUDE.md` · skill로 여는 첫 상황실: `session-start` skill이 불리는지, 시작 때 실리는 양을 `/context`로 확인 → [[2026-12-05-09-control-room-bureau-trim]]
 
