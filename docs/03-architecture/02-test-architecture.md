@@ -3,7 +3,7 @@ title: 테스트 아키텍처
 tags:
   - architecture
 status: 초안
-updated: 2026-11-27
+updated: 2026-12-10
 ---
 
 # 테스트 아키텍처
@@ -16,7 +16,7 @@ AriadneNSD를 어떻게 테스트하는지 정합니다: 테스트 아키텍처(
 
 - [[01-requirements#^r-nfr|R-NFR-06]] (`core`는 DOM 없이 테스트), [[01-requirements#^r-fmt|R-FMT-03]] (같은 모델이면 같은 파일), [[01-requirements#^r-nfr|R-NFR-01]], [[01-requirements#^r-nfr|R-NFR-03]]
 - 인수 테스트 AT-11 ~ AT-17: [[01-requirements#^r-edit|R-EDIT-09]], [[01-requirements#^r-edit|R-EDIT-06]], [[01-requirements#^r-edit|R-EDIT-10]], [[01-requirements#^r-web|R-WEB-03]], [[01-requirements#^r-web|R-WEB-02]], [[01-requirements#^r-exp|R-EXP-04]], [[01-requirements#^r-edit|R-EDIT-24]], [[01-requirements#^r-edit|R-EDIT-21]]
-- 품질 속성 시나리오 QA-01 ~ QA-20 → [[03-quality-attribute-scenarios]]
+- 품질 속성 시나리오 QA-01 ~ QA-22 → [[03-quality-attribute-scenarios]]
 - 유즈케이스 → [[02-use-cases]]
 
 ## 1. 테스트 아키텍처
@@ -28,11 +28,11 @@ AriadneNSD를 어떻게 테스트하는지 정합니다: 테스트 아키텍처(
 | 유형 | 무엇을 확인하나 | 실제 구현을 쓰는 것 | 테스트 더블로 대체하는 것 | 실행 환경 |
 | --- | --- | --- | --- | --- |
 | 단위 | 모듈 하나의 함수와 규칙(명령 하나, 레이아웃 규칙 하나, 파일 이름 짓기) | 그 모듈 | 없음. `core`는 순수 함수라 테스트 더블이 필요 없다 | Node (Vitest) |
-| 통합 | 모듈 여럿이 맞물리는지(`editor`의 키 → 명령 → `core`의 문서, 골든 파일의 열기 → 저장, 웹 셸과 편집기) | 이어지는 모듈 모두 | 셸(메모리 안의 `DocumentStore` · `SettingsStore`), 브라우저 DOM(happy-dom) | Node (Vitest) |
+| 통합 | 모듈 여럿이 맞물리는지(`editor`의 키 → 명령 → `core`의 문서, 골든 파일의 열기 → 저장, 웹 셸과 편집기, Obsidian의 NS 다이어그램 탭과 편집기) | 이어지는 모듈 모두 | 셸(메모리 안의 `DocumentStore` · `SettingsStore`), 브라우저 DOM(happy-dom), Obsidian의 런타임(`obsidian` 모듈) | Node (Vitest) |
 | E2E (사용자 관점) | 사용자가 하듯 했을 때 되는지(클릭 · 키 · 탭 · 드래그로 만들고 저장하고 다시 열기) | 빌드한 웹 앱 전체, 실제 브라우저 | 사용자의 디스크와 파일 선택 창, 휴대폰, 느린 망과 CPU, 브라우저의 고장(1.3) | Chromium (Playwright) |
 | 성능 · 크기 | 재어서 합격 기준과 견줌(편집 반응, 시작 시간, 번들과 저장 파일의 크기) | 측정 대상 | 기준 기기 대신 감속한 CPU와 망 | Node, Chromium |
 | 정적 분석 | 실행하지 않고 코드의 구조를 봄(의존 방향, 타입, 금지한 쓰임) | 소스 코드 | — | Node |
-| 수동 | 자동으로 못 보는 것(실제 휴대폰, Firefox · Safari, GitHub · Drive의 미리보기, Obsidian) | 실제 기기와 프로그램 | — | 사람, 출시 전 점검표(5장) |
+| 수동 | 자동으로 못 보는 것(실제 휴대폰, Firefox · Safari, GitHub · Drive의 미리보기, 실제 Obsidian에서의 회귀: 비공개 내부 API에 기대는 곳 → [[04-obsidian-plugin#7. Obsidian 새 버전에서 확인할 것]]) | 실제 기기와 프로그램 | — | 사람, 출시 전 점검표(5장) |
 
 - 위로 갈수록 느리고 깨지기 쉬우며, 아래로 갈수록 많습니다(테스트 피라미드). 유형마다 몇 개인지는 [[99-test-list|테스트 목록]]의 머리에 있습니다.
 - "통합"은 브라우저를 띄우지 않습니다. 화면을 지나야만 보이는 것(CSS로 가려짐, 실제 포커스, 파일 선택 창, 시작 순서)은 E2E만 검출합니다.
@@ -56,6 +56,7 @@ AriadneNSD를 어떻게 테스트하는지 정합니다: 테스트 아키텍처(
 | 휴대폰 흉내(화면 · 터치 · user agent) | Android의 Chrome | E2E | `src/apps/web/e2e/mobile.spec.ts` |
 | CPU · 망 감속(Chrome DevTools Protocol) | 느린 휴대폰과 모바일 망 | E2E, 성능 | `mobile.spec.ts`, `src/apps/web/scripts/measure-startup.mjs` |
 | 고장 넣기(응답 없는 `indexedDB.open`, 시작 중 오류) | 브라우저의 고장 | E2E | `src/apps/web/e2e/boot.spec.ts` |
+| `obsidian` 모듈의 테스트 더블(메모리 안의 볼트, `FileView` · `Notice` 등 NS 다이어그램 탭이 쓰는 것) | Obsidian의 런타임. npm의 `obsidian` 패키지에는 타입만 있다 | 단위, 통합 | `src/apps/obsidian/src/testing/fake-obsidian.ts`(`vitest.config.ts`의 alias로 `obsidian`을 이것으로 바꿈) |
 
 ### 1.4 추적: 테스트 이름의 ID
 
@@ -91,7 +92,8 @@ AriadneNSD를 어떻게 테스트하는지 정합니다: 테스트 아키텍처(
 | 셸 사이의 약속 | 계약 테스트 | Node | 테스트 더블 `DocumentStore` · `SettingsStore`로 `editor`가 셸 없이 실행된다(QA-10, QA-17). `WriteResult`의 `cancelled` · `denied` · `failed`, `canWriteInPlace = false`인 셸([[03-editor#6. 셸과의 연결]]) |
 | 웹 셸 | E2E, 시각 회귀 | 브라우저 (Playwright, Chromium) | 인수 테스트의 몇 흐름(4장). 키보드만으로(QA-15). 화면과 저장된 렌더링 결과가 같다(QA-06) |
 | 구조 | 정적 분석 | Node | 의존 방향(dependency-cruiser), `core`에 DOM이 없음(`tsconfig`의 `lib`), 화면 텍스트를 코드에 박지 않음(ESLint 규칙, QA-13), 번들 크기(QA-09) |
-| Obsidian · 데스크톱 · 다른 브라우저 | 수동 점검표 | 사람 | 출시 전. MVP(웹)에는 Firefox · Safari에서 열고 저장하기 |
+| Obsidian 셸 | 단위, 통합 | Node (Vitest), `ns-view` · `internals`의 테스트만 happy-dom | 파일 이름과 삽입 텍스트, 자동 저장 타이머, 플러그인 설정, 명령 · 설정 목록, 내부 API 래퍼, 실은 글꼴 · wasm, 버전 파일의 일치. NS 다이어그램 탭은 `obsidian`의 테스트 더블과 실제 구현의 `editor` · 글꼴로 열기 · 자동 저장 · 닫을 때 저장 · 외부 변경을 본다([[04-obsidian-plugin#8. 모듈]]) |
+| 실제 Obsidian · 데스크톱 · 다른 브라우저 | 수동 점검표 | 사람 | 출시 전. Obsidian은 새 버전마다 비공개 내부 API의 회귀([[04-obsidian-plugin#7. Obsidian 새 버전에서 확인할 것]]). MVP(웹)에는 Firefox · Safari에서 열고 저장하기 |
 
 - `core`의 테스트가 가장 많고, 모두 Node에서 실행됩니다. 브라우저 테스트는 화면을 지나야만 확인되는 것만 둡니다.
 - 프로토타입의 테스트(`diary/assets/2026-10-11-ns-prototype-test.mjs`)의 시나리오는 `editor`의 명령 테스트로 옮깁니다. 프로토타입 코드는 옮기지 않습니다.
@@ -128,7 +130,7 @@ MVP를 출시하기 전에 모두 통과해야 하는 인수 테스트(AT-01 ~ A
 
 | 언제 | 무엇을 | 걸리는 시간(목표) |
 | --- | --- | --- |
-| Pull Request와 `main`에 push할 때마다 | `pnpm check`(타입 검사 → ESLint → Prettier → 의존 방향 → 단위 · 속성 · 골든 · 계약 테스트) → 웹 빌드와 번들 사이즈 체크(bundle size budget, 첫 내려받기 250 KB, [[06-web#5. 배포]]) → 웹 E2E(Chromium) | 10분 안 |
+| Pull Request와 `main`에 push할 때마다 | `pnpm check`(타입 검사 → ESLint → Prettier → 의존 방향 → 단위 · 속성 · 골든 · 계약 테스트 → 테스트 목록 · 스키마 문서 · 함께 바뀌는 곳의 규칙 표가 최신인가(`test-list:check` · `schema-doc:check` · `co-change:check`) → 버전 검사(`versions`, 올리지 않은 단위는 알림만)와 그 스크립트의 테스트(`versions:test`)) → `main`에 push할 때만 버전 검사(엄격, `pnpm versions --strict`: push로 배포하는 core · 웹 · skill이 코드는 바뀌었는데 버전이 그대로면 실패 → [[0063-versions-per-shell-and-core\|ADR-0063]]) → 웹 빌드와 번들 사이즈 체크(bundle size budget, 첫 내려받기 250 KB, [[06-web#5. 배포]]) → 웹 E2E(Chromium) | 10분 안 |
 | 같은 때, 위와 나란히 | 함께 바뀌는 곳의 검사: push · Pull Request의 커밋 범위에서 쌍(`src/scripts/co-change.json`)의 한쪽만 바뀌었으면 경고. 실패로 하지 않음 → [[07-coding-guide#13.1 함께 바뀌는 곳의 쌍]] | 1분 안 |
 | 같은 때, 위와 나란히 | 커버리지 하한: `pnpm coverage:check`(단위 테스트와 웹 E2E를 커버리지와 함께 돌려, 패키지마다 합친 줄 커버리지가 90% 이상인지) | 10분 안 |
 | 매일 밤 | 긴 퍼징, 벤치마크 기록(느려지면 알림). 아직 만들지 않음 | — |
@@ -136,12 +138,13 @@ MVP를 출시하기 전에 모두 통과해야 하는 인수 테스트(AT-01 ~ A
 
 - 테스트가 하나라도 실패하면 `main`에 합치지 않습니다.
 - CI는 `.github/workflows/ci.yml`이고 Node 24, `pnpm install --frozen-lockfile`로 실행됩니다. E2E가 실패하면 Playwright 보고서를 7일 남깁니다.
+- CI가 빌드하는 앱은 웹뿐입니다. Obsidian 플러그인과 Claude skill은 `pnpm check` 안에서 타입 검사와 단위 테스트만 실행되고, 빌드는 Release 때(`.github/workflows/release.yml`)만 합니다.
 - 시간 예산을 재는 단위 테스트(T-1126)는 환경 변수 `SKIP_TIMING=1`이면 skip합니다. 다른 일이 도는 개발 PC에서는 느려져 거짓으로 실패하므로, 그때는 skip하고 판정은 이 변수를 두지 않는 CI에 맡깁니다(→ [[how-we-work#2. 세션의 리듬]]). T-0171(QA-01의 property-based 테스트)은 속도를 재지 않고 시간 제한만 60초로 둡니다.
 - 벤치마크는 `pnpm test`에 들지 않습니다. `pnpm --filter @ariadne-nsd/core exec vitest bench --run`으로 따로 실행합니다(`*.bench.ts`).
 - 지금 있는 문서 사이트의 빌드(`.github/workflows/pages.yml`)와는 따로 둡니다.
 - 위 표의 "Pull Request와 `main`에 push할 때"는 테스트에 닿는 파일이 바뀐 때만입니다(`ci.yml`의 `paths`): `src/`, `docs/`, `ci.yml` 자신, 그리고 테스트 · 스크립트가 읽는 `src/` 밖의 몇 파일(`.editorconfig` · `.gitattributes`, 테스트 목록이 ID를 읽는 `bureau/defects.md` · `ux-decisions.md`, 사이트 설정 세 파일, `.claude-plugin/` · `LICENSE` · `NOTICE`, 갤러리가 복사하는 로고 두 개). `docs/`를 넣는 것은 문서와 코드가 맞는지 테스트가 읽어 확인하기 때문입니다(`docs-agree.test.ts`, 문서 속 예제). 그 밖의 문서(`atelier/` · `bureau/` · `chronicles/` · `diary/` · `til/` · `site/`, 맨 위 md)만 바뀌면 CI는 돌지 않습니다.
 - 커버리지(테스트가 실행한 코드 줄의 비율)는 `src/`에서 `pnpm coverage`로 측정합니다. 패키지마다 단위 테스트(Vitest, V8)를 실행하고, 웹 E2E를 소스맵을 넣은 빌드로 실행해 Chromium의 JS 커버리지를 원래 소스 파일에 매핑한 뒤(`apps/web`의 `e2e:coverage`, `monocart-coverage-reports`), 둘을 줄마다 합칩니다. 어느 쪽이든 실행한 줄은 커버된 것으로 집계합니다. 패키지마다의 표와, 테스트가 실행하지 않은 줄이 많은 파일을 보여 줍니다.
-- 커버리지 하한: CI는 `coverage` job(`check`와 나란히)에서 `pnpm coverage:check`를 실행합니다. 패키지마다(`core` · `editor` · `fonts` · `apps/web`) 합친 줄 커버리지가 하한 90%보다 낮거나 테스트가 하나라도 실패하면 실패합니다. 리팩토링이 커버리지를 낮추지 않게 하려는 것입니다. 마지막으로 측정한 수치는 [[test-coverage]]에 있습니다. 하한은 저절로 오르지 않으며, 커버리지가 올라 굳으면 `scripts/coverage.mjs`의 `floors`에서 손으로 올릴 수 있습니다. 커버리지를 측정하는 동안에는 코드가 느려지므로, 시간을 측정하는 E2E(AT-05)는 `pnpm e2e`에서만 실행되고, 시간을 측정하는 단위 테스트(T-0487 · T-1126, QA-07)는 커버리지를 기록할 때 시간 단언만 건너뜁니다(`packages/core/vitest.config.ts`의 `coverageRun`).
+- 커버리지 하한: CI는 `coverage` job(`check`와 나란히)에서 `pnpm coverage:check`를 실행합니다. 패키지마다(`core` · `editor` · `fonts` · `apps/web`. `apps/obsidian`과 Claude skill은 커버리지를 측정하지 않음) 합친 줄 커버리지가 하한 90%보다 낮거나 테스트가 하나라도 실패하면 실패합니다. 리팩토링이 커버리지를 낮추지 않게 하려는 것입니다. 마지막으로 측정한 수치는 [[test-coverage]]에 있습니다. 하한은 저절로 오르지 않으며, 커버리지가 올라 굳으면 `scripts/coverage.mjs`의 `floors`에서 손으로 올릴 수 있습니다. 커버리지를 측정하는 동안에는 코드가 느려지므로, 시간을 측정하는 E2E(AT-05)는 `pnpm e2e`에서만 실행되고, 시간을 측정하는 단위 테스트(T-0487 · T-1126, QA-07)는 커버리지를 기록할 때 시간 단언만 건너뜁니다(`packages/core/vitest.config.ts`의 `coverageRun`).
 
 ### 5.1 기준 기기에서 AT-05 측정하기
 
@@ -167,7 +170,3 @@ MVP를 출시하기 전에 모두 통과해야 하는 인수 테스트(AT-01 ~ A
 1. 이 저장소와 지금 대화의 맥락이 없는 새 대화에서, 크기가 다른 LLM 몇(예: Claude의 haiku · sonnet · opus, ChatGPT, Gemini)에게 배포한 `/llms.txt` 하나만 제공하고 다이어그램을 요청합니다. 조건 · 반복 · Case · 호출이 고루 들게 몇 가지(이진 탐색, 버블 정렬, `switch`)를, 그리고 공유 링크 복사로 만든 링크를 전달하고 고쳐 달라는 것도 합니다.
 2. 답을 그대로 `diary/assets/2026-11-09-llm-guide-runs/`에 `*.md`로 두고, 저장소 맨 위에서 `node diary/assets/2026-11-09-llm-guide-check.mjs`를 실행합니다. 답 속의 링크와 모델 JSON을 앱과 같은 경로(`readShareLink` → `parseModel`)로 열어 보고, 채팅 앱이 자를 문자가 링크에 남았는지도 검증합니다.
 3. 열리지 않은 것이 있으면 앱이 보인 이유를 보고 안내서를 고친 뒤 다시 합니다. 결과(모델마다 열림 · 안 열림과 이유)는 출시 기록(세션 기록)에 남깁니다.
-
-## 미결정 사항
-
-- [ ] Obsidian 플러그인을 자동으로 테스트할 방법이 있는지(Obsidian 셸을 설계할 때) → [[04-obsidian-plugin]]
