@@ -62,7 +62,7 @@ export type EditorOptions = {
   readonly host: HTMLElement;
   /**
    * The shell's own version (ADR-0063): the version of the web page, of the Obsidian plugin ...
-   * Help › About and the problem report show it next to core's (`coreVersion`). Each shell reads
+   * Help › About shows it next to core's (`coreVersion`) and the editor's (`editorVersion`, ADR-0064). Each shell reads
    * it from its own `package.json` or `manifest.json`, never a number written by hand.
    */
   readonly shellVersion: string;

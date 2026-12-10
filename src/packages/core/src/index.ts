@@ -312,5 +312,5 @@ export { checkDrawing } from './format/svg-file';
 
 // Structorizer `.nsd` files (R-EXP-05) are in their own entry, `@ariadne-nsd/core/nsd`.
 
-// The version of core · editor · fonts, which the shells show next to their own (ADR-0063).
+// The version of core itself, which the shells show next to their own (ADR-0064).
 export { coreVersion } from './version';

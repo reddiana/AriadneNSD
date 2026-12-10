@@ -5,6 +5,7 @@ import { coreVersion } from '@ariadne-nsd/core';
 import type { KeyboardEvent, ReactElement, ReactNode } from 'react';
 import { useEffect, useReducer, useRef, useState } from 'react';
 
+import { editorVersion } from '../version';
 import type { CommandView } from './command-view';
 import type { Dialog, SettingSpec, SettingsStore } from './engine-api';
 import { displayKey, splitKeys } from './keys';
@@ -300,7 +301,11 @@ export function AboutModal({ onClose }: { readonly onClose: () => void }): React
           </>
         )}
         <p className="ans-note">
-          {text('about.version', { version: handle.shellVersion, core: coreVersion })}
+          {text('about.version', {
+            version: handle.shellVersion,
+            core: coreVersion,
+            editor: editorVersion,
+          })}
         </p>
       </div>
       <p>{text('about.body')}</p>

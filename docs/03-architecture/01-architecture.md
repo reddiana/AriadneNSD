@@ -252,7 +252,7 @@ flowchart LR
 
 - 화면이 있는 배포 단위(웹, Obsidian 플러그인, 데스크톱, Confluence, IDE 플러그인)는 모두 `fonts` · `core` · `editor`를 번들합니다.
 - Claude skill은 `fonts` · `core`와 웹 셸의 공유 링크 모듈(`apps/web/src/files/share-link.ts`) 하나만 번들하고, `editor`는 번들하지 않습니다(→ 4.3).
-- 세 패키지는 함께 core 버전 하나를 가지고, 배포 단위는 저마다 자기 버전을 가집니다(→ 7장, [[0063-versions-per-shell-and-core|ADR-0063]]). 단위마다 번들되는 소스의 범위는 `src/scripts/versions.json`에 있습니다.
+- 세 패키지와 배포 단위는 저마다 자기 버전을 가집니다. 배포 단위의 버전은 그 셸의 코드나 그것이 번들하는 패키지의 버전이 바뀔 때 오릅니다. 그래서 `editor`만 바뀌면 Claude skill은 오르지 않습니다(→ 7장, [[0063-versions-per-shell-and-core|ADR-0063]] · [[0064-version-per-package|ADR-0064]]). 단위마다 번들되는 소스의 범위는 `src/scripts/versions.json`에 있습니다.
 - `apps/gallery`의 코드는 웹 배포 단위에 듭니다(사이트의 `/gallery/`). `apps/manual`은 사이트의 사용법 문서라 배포 단위가 아니어서 그리지 않았습니다.
 - 이 그림은 번들(배포물에 무엇이 들어가는가)입니다. 패키지 사이의 import 방향은 4.1에 있습니다.
 
@@ -838,17 +838,17 @@ sequenceDiagram
 
 코드의 위치와 내보내는 곳은 [[0036-code-layout|ADR-0036]]에 있습니다. 웹은 배포한 사이트의 `/app/`으로, Obsidian 플러그인과 데스크톱은 GitHub Release로 내보냅니다. 빌드 결과(`dist/`)는 저장소에 넣지 않고, GitHub Actions가 빌드해 그곳으로 보냅니다. Claude skill은 GitHub Release의 zip(claude.ai)과 이 저장소의 플러그인 마켓플레이스(Claude Code)로 배포하고, 스킬의 스크립트 `nsd.mjs`는 설치되는 그대로 실행되도록 빌드 결과를 저장소에 넣습니다 → [[07-claude-skill#7. 배포]]
 
-**버전의 단위:** 셸마다 자기 버전을 갖고, 셸이 함께 쓰는 `core` · `editor` · `fonts`는 core 버전 하나를 가집니다(모두 SemVer, 파일 형식의 버전과는 따로) → [[0063-versions-per-shell-and-core|ADR-0063]]. 어느 단위가 어느 패키지를 번들하는지는 [[#4. 구성 요소]]의 "배포 단위와 패키지" 그림에 있습니다.
+**버전의 단위:** 셸마다 자기 버전을 갖고, 셸이 번들하는 `core` · `editor` · `fonts`도 저마다 자기 버전을 가집니다("core 버전"은 `packages/core`의 것. 모두 SemVer, 파일 형식의 버전과는 따로) → [[0063-versions-per-shell-and-core|ADR-0063]] · [[0064-version-per-package|ADR-0064]]. 어느 단위가 어느 패키지를 번들하는지는 [[#4. 구성 요소]]의 "배포 단위와 패키지" 그림에 있습니다.
 
 | 단위 | 버전의 원본 | 배포 | 태그 |
 | --- | --- | --- | --- |
-| core(`core` · `editor` · `fonts`) | 세 `package.json`(늘 같음) | 단독 배포 없음, 셸이 번들 | 없음 |
+| `core` · `editor` · `fonts` | 저마다의 `package.json` | 단독 배포 없음, 셸이 번들 | 없음 |
 | 웹 | `apps/web/package.json` | `main`에 push하면 사이트에 올라감 | `v0.9.1`, Release는 Latest |
 | Claude skill | `skills/ariadne-nsd`의 `package.json` · `plugin.json` | `main`에 push하면 마켓플레이스가 읽음 | `skill-v0.9.1`, zip을 붙임 |
 | Obsidian 플러그인 | `apps/obsidian`의 `package.json` · `manifest.json`, 맨 위 `manifest.json` · `versions.json` | Release | `0.1.0`(`v` 없음), 플러그인 파일을 붙임 |
 | 앞으로의 셸 | 그 앱의 `package.json` | 채널에 따라 | `desktop-v0.1.0`처럼 셸 이름을 앞에 |
 
-- core의 번들되는 코드가 바뀌면 core 버전이 오르고, 그것을 번들하는 셸이 각자의 다음 배포 때 오릅니다. 셸의 코드만 바뀌면 그 셸만 오릅니다. `apps/manual` · `apps/gallery`는 사이트의 일부라 버전이 없습니다. 이 규칙을 `pnpm versions`가 검사합니다(단위마다의 범위는 `src/scripts/versions.json`, 순서는 `src/README.md` "판을 낼 때").
+- 패키지의 번들되는 코드가 바뀌면 그 패키지의 버전만 오르고(다른 패키지를 쓰는 `editor`도 `core`가 오른다고 오르지 않음), 그 패키지를 번들하는 셸이 각자의 다음 배포 때 오릅니다. 웹 · Obsidian은 세 패키지를, Claude skill은 `core` · `fonts`를 번들합니다. 셸의 코드만 바뀌면 그 셸만 오릅니다. 도움말 › AriadneNSD에 대하여에는 셸 · core · editor의 버전이 보입니다. `apps/manual` · `apps/gallery`는 사이트의 일부라 버전이 없습니다. 이 규칙을 `pnpm versions`가 검사합니다(단위마다의 범위는 `src/scripts/versions.json`, 순서는 `src/README.md` "판을 낼 때").
 - 코드는 이 저장소 하나에 둡니다. "저장소의 최신 Release"를 읽는 배포 채널(BRAT, 커뮤니티 플러그인 목록, 데스크톱의 자동 업데이트)이 요구할 때만 그 셸의 Release 전용 저장소를 둡니다. 그 저장소에는 코드를 두지 않고, 이 저장소의 워크플로가 빌드한 파일만 올립니다.
 
 **Google Drive**는 따로 된 셸이 아니라 웹 셸에 더하는 연동 모듈입니다(→ [[0012-google-drive-integration|ADR-0012]], [[0014-drive-file-extension|ADR-0014]]).

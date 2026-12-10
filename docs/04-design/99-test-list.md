@@ -1697,7 +1697,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-2911 | 포인터를 올린 줄이 골라지고 클릭하면 실행하며, 누르는 동안 키는 다이어그램에 남는다 | [[ux-decisions\|UX K1]] |
 | T-0307 | `?`는 Vim 키와 표준 키의 두 열로 된 키 표를 열고, `Esc`가 닫는다 | [[01-requirements#^r-edit\|R-EDIT-21]] |
 | T-1300 | AriadneNSD에 대하여의 문서 · 저장소 링크는 화면 언어로 표시되고 새 탭으로 열린다 | [[ux-decisions\|UX W4]] |
-| T-2945 | ADR-0063: About은 모든 언어에서 셸의 버전과 core의 버전을 보인다 | - |
+| T-2945 | ADR-0064: About shows the shell’s, core’s and the editor’s version, in every language | - |
 | T-2946 | ADR-0063: 셸이 끄지 않으면 도움말에 새 소식이 있다(Obsidian에는 릴리스 노트가 있다) | - |
 | T-2947 | ADR-0063: 편집기는 셸이 준 버전을 그대로 가진다 | - |
 | T-1493 | 정보 창은 좁은 모달이고, 맨 위 가운데에 그림 로고 · 문자 로고 · 버전을 나머지보다 먼저 보인다(M74 A1) | - |
@@ -1969,12 +1969,12 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [단위] `packages/editor/src/version.test.ts`
 
-버전 (ADR-0063). Vitest · 테스트 3개.
+versions (ADR-0064). Vitest · 테스트 3개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0331 | core 버전은 유의적 버전이다 | - |
-| T-0332 | core 버전은 core · editor · fonts의 버전이다 | - |
+| T-0332 | coreVersion is the version of core, editorVersion that of editor, each on its own | - |
 | T-1161 | “이 버전에서 바뀐 것”이 모든 언어에서 지금 웹 버전으로 시작한다 | - |
 
 ^t-packages-editor-src-version-test-ts

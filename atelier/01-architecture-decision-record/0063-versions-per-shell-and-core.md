@@ -12,6 +12,7 @@ superseded-by:
 
 > [!NOTE] 이후 변경
 > - 2026-12-09: 결정 2의 "번호가 그대로면 `pnpm check`가 실패한다"를 구현하면서 바꿨다. 병렬로 일하는 브랜치는 번호를 올리지 않고 main을 push할 때 올리므로, `pnpm check`는 올릴 번호를 알리기만 하고 실패로 막는 검사(`pnpm versions --strict`)는 main에 push할 때 CI에서 돈다 → `src/README.md` "판을 낼 때"
+> - 2026-12-10: 대안 C2(세 패키지가 core 번호 하나)를 바꿨다. `core` · `editor` · `fonts`는 저마다 자기 버전을 갖고("core 버전"은 `packages/core`의 것), 셸은 번들하는 패키지의 버전이 오를 때 오른다(skill은 editor를 번들하지 않아 editor의 변경으로 오르지 않음). About · 문제 알리기 보고서에는 셸 · core · editor의 번호가 보인다(결정 1 · 2 · 3의 해당 부분) → [[0064-version-per-package|ADR-0064]]
 
 ## 배경
 

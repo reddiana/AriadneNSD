@@ -232,7 +232,7 @@ feat(core): 감싸기 명령(R-EDIT-06)
 | 사용자처럼 테스트 | 저장소를 모르는 새 LLM에게 `/llms.txt`만 제공해 다이어그램을 생성하게 하고, 그 링크를 앱의 파서로 검사한다(시안 M56에서 한 실험, 검사 스크립트 `diary/assets/2026-11-09-llm-guide-check.mjs`) → [[02-test-architecture#5.2 새 LLM으로 안내서 테스트하기]] | 출시 전 |
 
 - 생성된 파일은 손으로 고치지 않습니다. 원본을 고칩니다. 생성된 문서(테스트 목록, [[02-model-schema|모델 JSON 스키마]], 아래의 쌍 표)가 원본과 다르면 `pnpm check`가 실패합니다.
-- 값을 견줄 수 있는 것은 쌍의 검사가 아니라 테스트로 검증합니다. 명세 머리말의 형식 버전과 `core`의 상수, 키 표의 키와 [[08-keymap]], 테마 · 화면 색 · 편집 레이어의 색과 [[09-visual-design#3. 디자인 토큰]], 테스트 이름의 요구사항 · UX 결정 ID와 그 정의, core 버전(`core` · `editor` · `fonts`의 `package.json`과 `coreVersion`, T-0332), 웹 버전과 "이 버전에서 바뀐 것"의 첫머리(T-1161), 의존성과 [[01-architecture#9. 기술 스택]]이 그렇습니다 → [[99-test-list#10. 문서와 코드의 정합성]]
+- 값을 견줄 수 있는 것은 쌍의 검사가 아니라 테스트로 검증합니다. 명세 머리말의 형식 버전과 `core`의 상수, 키 표의 키와 [[08-keymap]], 테마 · 화면 색 · 편집 레이어의 색과 [[09-visual-design#3. 디자인 토큰]], 테스트 이름의 요구사항 · UX 결정 ID와 그 정의, core · editor 버전(`packages/core` · `packages/editor`의 `package.json`과 `coreVersion` · `editorVersion`, T-0332), 웹 버전과 "이 버전에서 바뀐 것"의 첫머리(T-1161), 의존성과 [[01-architecture#9. 기술 스택]]이 그렇습니다 → [[99-test-list#10. 문서와 코드의 정합성]]
 
 ### 13.1 함께 바뀌는 곳의 쌍
 

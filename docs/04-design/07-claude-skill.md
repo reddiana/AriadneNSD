@@ -78,7 +78,7 @@ src/skills/ariadne-nsd/
 | `--name <name>` | 링크와 파일에 넣는 문서 이름. 없으면 봉투의 이름, 그것도 없으면 첫 헤더(Method · Event)의 이름 + `.ns.svg`, 헤더가 없으면 `diagram.ns.svg` |
 | `--base <url>` | 링크가 여는 페이지. 기본값 `https://ariadnensd.com/` |
 | `--json` | 결과를 JSON 객체 한 줄로(오류도: `{"ok": false, "reason", "detail", "hint"}`) |
-| `-v`, `--version` | 스킬의 버전과 core 버전 한 줄(`ariadne-nsd 0.9.0 · core 0.9.0`, [[0063-versions-per-shell-and-core\|ADR-0063]]). 스킬의 버전은 `package.json`에서 빌드 때 읽는다 |
+| `-v`, `--version` | 스킬의 버전과 core 버전 한 줄(`ariadne-nsd 0.9.2 · core 0.10.1`, [[0063-versions-per-shell-and-core\|ADR-0063]]. core 버전은 `packages/core`의 것 → [[0064-version-per-package\|ADR-0064]]). 스킬의 버전은 `package.json`에서 빌드 때 읽는다 |
 | `-h`, `--help` | 사용법 |
 
 | 종료 코드 | 뜻 |
@@ -146,4 +146,4 @@ src/skills/ariadne-nsd/
 
 **플러그인 마켓플레이스:** claude.ai와 Claude Code가 같은 마켓플레이스를 읽습니다. 저장소 맨 위의 `.claude-plugin/marketplace.json`이 마켓플레이스 `ariadne-nsd`를 정의하고, 플러그인 하나 `ariadne-nsd`의 `source`가 `./src/skills/ariadne-nsd/plugin`(저장소 맨 위 기준의 상대 경로)입니다. 플러그인의 manifest는 `plugin/.claude-plugin/plugin.json`이고, Claude Code는 플러그인의 `skills/<이름>/SKILL.md`에서 스킬을 찾습니다. 설치하면 Claude Code가 플러그인 폴더를 자기 캐시로 복사하므로, 스킬이 쓰는 파일은 모두 플러그인 폴더 안에 있어야 합니다. 플러그인 폴더에는 표시 이름 `displayName`(`AriadneNSD`, 없으면 claude.ai가 "Ariadne nsd"로 보임), 아이콘 `.claude-plugin/icon.png`(로고 큰 판의 1024px PNG, `scripts/make-icon.mjs`로 만듦, 시안 M78), Anthropic Directory 심사와 사용자를 위한 영어 안내 `README.md`(실행하는 것, 네트워크와 데이터 수집이 없음, 큰 스크립트의 까닭)가 있습니다.
 
-**버전:** 스킬은 자기 버전을 갖습니다(`package.json`과 `plugin.json`이 같은 값, 웹이나 제품의 버전과 따로 감). 스킬이 번들하는 core가 바뀌었거나 웹의 공유 링크 모듈과 스킬의 코드가 바뀌면 오릅니다(→ [[0063-versions-per-shell-and-core|ADR-0063]], 판을 내는 순서 → `src/README.md`). 버전은 `plugin.json`에만 기록하고 마켓플레이스의 항목에는 기록하지 않습니다(Claude Code는 둘이 다르면 `plugin.json`을 따름). Claude Code의 사용자는 `plugin.json`의 버전이 바뀔 때 업데이트를 받으므로, 같은 버전 안에서 `main`에 들어간 변경은 다음 판까지 사용자에게 전달되지 않습니다.
+**버전:** 스킬은 자기 버전을 갖습니다(`package.json`과 `plugin.json`이 같은 값, 웹이나 제품의 버전과 따로 감). 스킬이 번들하는 `core` · `fonts`의 버전이 바뀌었거나 웹의 공유 링크 모듈과 스킬의 코드가 바뀌면 오릅니다. `editor`는 번들하지 않으므로 그 변경으로는 오르지 않습니다(→ [[0063-versions-per-shell-and-core|ADR-0063]] · [[0064-version-per-package|ADR-0064]], 판을 내는 순서 → `src/README.md`). 버전은 `plugin.json`에만 기록하고 마켓플레이스의 항목에는 기록하지 않습니다(Claude Code는 둘이 다르면 `plugin.json`을 따름). Claude Code의 사용자는 `plugin.json`의 버전이 바뀔 때 업데이트를 받으므로, 같은 버전 안에서 `main`에 들어간 변경은 다음 판까지 사용자에게 전달되지 않습니다.
