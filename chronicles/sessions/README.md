@@ -203,3 +203,6 @@ updated: 2026-12-02
 - [[2026-12-10-12-medium-and-doc-check-hub|2026-12-10 상황실: Medium 답글과 문서 검사 훅, 두 회의실의 merge]]
 - [[2026-12-10-13-promo-check-and-worksheet-post|2026-12-10 회의실: 홍보 반응 점검과 Bluesky 학습지 빈칸 채우기 글]]
 - [[2026-12-10-14-promo-room-hub|2026-12-10 상황실: 홍보 현황 정리와 홍보 회의실의 merge]]
+- [[2026-12-10-15-bluesky-repost|2026-12-10 회의실: Bluesky의 지워진 답글 다시 올리기]]
+- [[2026-12-10-16-share-edit-hint|2026-12-10 회의실: 공유 링크가 편집기로 보이게]]
+- [[2026-12-10-17-share-edit-and-bsky-hub|2026-12-10 상황실: 회의실을 스스로 여는 습관, 두 회의실의 merge]]
