@@ -6,7 +6,7 @@ aliases:
 tags:
   - requirements
 status: 초안
-updated: 2026-12-05
+updated: 2026-12-10
 ---
 
 # 요구사항
@@ -46,7 +46,7 @@ NS 차트(Nassi-Shneiderman Diagram)를 그리는 프로그램의 요구사항�
 | R-TGT-04 | Google Drive | 처음 셋 다음, 웹에 통합 (`P1`) | 무료 | `.ns.svg` | [[#2.4 Google Drive\|2.4]] |
 | R-TGT-05 | Confluence | 나중에 (`P2`) | 유료 | 페이지 안의 다이어그램 | [[#2.5 Confluence (유료, 나중에)\|2.5]] |
 | R-TGT-06 | IDE 플러그인 (VSCode, IntelliJ) | 나중에 (`P2`) | 무료 | 소스 코드 (코드가 원본) | [[#2.7 IDE 플러그인 (나중에)\|2.7]] |
-| R-TGT-07 | Claude skill | 웹 베타 동안 (`0.4.0`, `P2`) | 무료 | `.ns.svg`와 공유 URL | [[#2.6 Claude skill\|2.6]] |
+| R-TGT-07 | Claude skill | 웹 베타 동안 (웹 `0.4.0`부터, `P2`) | 무료 | `.ns.svg`와 공유 URL | [[#2.6 Claude skill\|2.6]] |
 
 ^r-tgt
 
@@ -103,8 +103,10 @@ flowchart LR
 
 ^r-obs-3
 
+새 파일의 이름과 저장 위치, 아무것도 그리지 않고 탭을 닫았을 때 → [[04-obsidian-plugin#2. 노트에 새 다이어그램 삽입 ("Insert new NS diagram")|상세]], 편집 중 저장 시점 → [[04-obsidian-plugin#4. 볼트 입출력|상세]]
+
 > [!question] 미결정
-> 새 파일의 이름과 저장 위치, 아무것도 그리지 않고 탭을 닫았을 때, 편집 중 저장 시점은 설계에서 정한다 → [[04-obsidian-plugin#미결정 사항]]
+> 같은 파일을 두 탭(또는 다른 창)에서 열었을 때의 동작은 설계에서 정한다 → [[04-obsidian-plugin#미결정 사항]]
 
 ### 2.2 데스크톱 애플리케이션
 
@@ -392,7 +394,7 @@ MVP 다음 버전들로 미룬 것: 이름을 입력하는 호출 블록, 호출
 
 - 웹 베타에 들어가기 전에 갖출 것: 주소, 상표 검색, 사용법, 비공개 문제 알리기 채널([[#^r-rep|R-REP-01]]), "1.0 전에 저장한 파일은 열리지 않을 수 있다"는 알림, 브라우저 안의 문서([[#^r-web|R-WEB-09]])
 - 웹 1.0에 들어가기 전에 갖출 것: 웹의 `P1` 기능 모두, 파일에 남는 이름과 문구, 키 표, 모든 기능을 다루는 사용법
-- Obsidian 플러그인은 웹 베타 동안 베타로 시작하고(BRAT로 설치), 커뮤니티 플러그인 목록에는 웹 1.0 뒤에 올린다. 데스크톱은 그 뒤다
+- Obsidian 플러그인은 `0.1.0`부터 베타이고(BRAT로 설치), 커뮤니티 플러그인 목록에는 웹 1.0 뒤에 올린다. 데스크톱은 그 뒤다
 - 버전은 SemVer이고 셸(웹 · Obsidian 플러그인 · Claude skill, 앞으로의 데스크톱 등)마다 자기 버전을 갖습니다. 셸이 함께 쓰는 `core` · `editor` · `fonts`는 core 버전 하나를 가지며, 위 표의 버전은 웹의 것입니다. 파일 형식의 버전([[01-file-format#5. 버전 관리]])과는 따로 갑니다 → [[0063-versions-per-shell-and-core|ADR-0063]]
 
 ### 5.2 MVP의 인수 기준
