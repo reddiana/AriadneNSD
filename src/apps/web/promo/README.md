@@ -4,4 +4,4 @@ LinkedIn에 올릴 화면 동영상(웹 편집기가 빈 문서에서 갤러리�
 
 ## 아스키 순서도를 NS 차트로 (YouTube Shorts)
 
-`node apps/web/promo/darn-thing.mjs`는 세로 동영상(1080x1920)을 찍습니다. 위에는 오래된 순서도 농담 "Does the Darn Thing work?"를 우리가 새로 그린 아스키 순서도, 아래에는 웹 편집기(같은 출처의 iframe)가 같은 로직을 키보드로 NS 차트로 옮겨 가는 모습입니다. 블록을 그리는 동안 순서도의 그 상자가 노랗게, 끝난 상자는 초록으로 남습니다. 포트 5193, 결과는 `diary/assets/2026-12-10-youtube-darn-thing.mp4`와 끝 장면 `…-final.png`(소리 없음). `--shots <폴더>`를 주면 녹화하지 않고 단계마다 스크린숏을 남깁니다.
+`node apps/web/promo/darn-thing.mjs`는 세로 동영상(1080x1920)을 찍습니다. 위에는 오래된 순서도 농담 "Does the Darn Thing work?"의 널리 알려진 아스키아트(고치지 않고 그대로, 복사 때 잃은 첫 줄 들여쓰기만 되살림), 아래에는 웹 편집기(같은 출처의 iframe)가 같은 로직을 키보드로 NS 차트로 옮겨 가는 모습입니다. 블록을 그리는 동안 순서도의 그 상자가 노랗게, 끝난 상자는 초록으로 남습니다. 포트 5193, 결과는 `diary/assets/2026-12-10-youtube-darn-thing.mp4`와 끝 장면 `…-final.png`(소리 없음). `--shots <폴더>`를 주면 녹화하지 않고 단계마다 스크린숏을 남깁니다.

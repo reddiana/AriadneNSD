@@ -1,8 +1,8 @@
 // Records a YouTube Short (1080x1920): an ASCII flowchart of the old "Does the Darn Thing work?"
 // joke on top, and below it the web editor turning the same logic into a Nassi–Shneiderman diagram
 // by keys. Each box of the flowchart lights up while its block is drawn and stays marked once done.
-// The flowchart is our own drawing of the joke's logic (the original's author is unknown), the same
-// logic as the diagram posted on X and Bluesky on 2026-12-08. Not a test: `pnpm e2e` and
+// The flowchart is the joke's well-known ASCII art as it is, the same logic as the diagram posted
+// on X and Bluesky on 2026-12-08. Not a test: `pnpm e2e` and
 // `pnpm check` skip it.
 //
 //   node apps/web/promo/darn-thing.mjs [--shots DIR]   (from src/, ffmpeg with libx264 on PATH or
@@ -37,64 +37,55 @@ const height = 1536;
 const scale = 1.25;
 const top = 640;
 
-/** The flowchart, drawn by a script: boxes are named after the diagram's block ids. */
-const ascii = String.raw`               +---------------------------+
-               | Does the Darn Thing work? |
-               +---------------------------+
-                  |                     |
-                  | YES                 | NO
-                  v                     v
-        +----------------+   +-----------------------+
-        | Don't mess     |   | Did you mess with it? |
-        | with it!       |   +-----------------------+
-        +----------------+      |                 |
-                 |              | YES             | NO
-                 |              v                 v
-                 |       +-----------+  +----------------------+
-                 |       | YOU MORON |  | Will they catch you? |
-                 |       +-----------+  +----------------------+
-                 |             |            |               |
-                 |             v            v NO            | YES
-                 |  +-------------------+ +-----------+     |
-                 |  | Does anyone know? | | DESTROY   |     |
-                 |  +-------------------+ | THE       |     |
-                 |     |            |     | EVIDENCE  |     |
-                 |     | NO         | YES +-----------+     |
-                 |     v            v                |      |
-                 | +---------+ +-------------------+ |      |
-                 | | HIDE IT | | YOU POOR BASTARD! |<|------+
-                 | +---------+ +-------------------+ |
-                 |     |                |         ^  |
-                 |     |                |         |  |
-                 |     |                v         |  |
-                 |     |      +---------------+   |  |
-                 |     |      | Can you blame |NO |  |
-                 |     |      | someone else? |---+  |
-                 |     |      +---------------+      |
-                 |     |                |            |
-                 |     |                | YES        |
-                 v     v                v            v
-        +------------------------------------------------+
-        |                   NO PROBLEM                   |
-        +------------------------------------------------+`;
+/** The flowchart as it goes around the internet, unchanged (only the first line's indent, lost in
+ * copying, is put back). */
+const ascii = String.raw`            YES   =============================   NO
+     +-----------|| Does the Darn Thing work? ||-----------+
+     |            =============================            |
+     V                                                     V
++----------+     +---------+                          +---------+
+|   Don't  |  NO |   Does  |       +-------+     YES  | Did you |
+|   mess   | +---|  anyone |<------|  YOU  |<---------|   mess  |
+| with it! | |   |  know?  |       | MORON |          | with it |
++----------+ |   +---------+       +-------+          +---------+
+     |       V        | YES                                |  NO
+     |    +------+    +-----------+                        |
+     |    | HIDE |                V                        V
+     |    |  IT  |            +--------+             +-----------+
+     |    +------+            |  YOU   |        YES  | WILL THEY |
+     |       |       +------->|  POOR  |<------------| CATCH YOU?|
+     |       |       |        |BASTARD!|             +-----------+
+     |       |       |        |________|                   |  NO
+     |       |       |             |                       |
+     |       |       |             V                       V
+     |       |       |      +---------------+        +-----------+
+     |       |       |  NO  | CAN YOU BLAME |        |DESTROY THE|
+     |       |       +------| SOMEONE ELSE? |        |  EVIDENCE |
+     |       |              +---------------+        +-----------+
+     |       |                     |  YES                  |
+     |       |                     v                       |
+     |       |      ============================           |
+     |       +---->||           N O            ||<---------+
+     +------------>||      P R O B L E M       ||
+                    ============================`;
 /** Each box as [top row, left column, bottom row, right column]; `loop` is the arrow back up. */
 const boxes = {
-  b1: [0, 15, 2, 43],
-  b2: [6, 8, 9, 25],
-  b3: [6, 29, 8, 53],
-  b4: [12, 25, 14, 37],
-  b8: [12, 40, 14, 63],
-  b5: [17, 20, 19, 40],
-  b11: [17, 42, 21, 54],
-  b6: [23, 19, 25, 29],
-  b10: [23, 31, 25, 51],
-  b9: [29, 30, 32, 46],
-  loop: [26, 47, 31, 50],
-  b12: [36, 8, 38, 57],
+  b1: [0, 17, 2, 46],
+  b2: [4, 0, 8, 11],
+  b5: [4, 17, 8, 27],
+  b4: [5, 35, 8, 43],
+  b3: [4, 55, 8, 65],
+  b6: [10, 10, 13, 17],
+  b10: [12, 31, 16, 40],
+  b8: [12, 54, 15, 66],
+  b9: [19, 30, 22, 46],
+  loop: [14, 22, 21, 30],
+  b11: [19, 55, 22, 67],
+  b12: [25, 19, 28, 47],
 };
 
 function stageHtml() {
-  const grid = ascii.split('\n').map((line) => [...line.padEnd(66)]);
+  const grid = ascii.split('\n').map((line) => [...line.padEnd(68)]);
   const owner = grid.map((row) => row.map(() => ''));
   for (const [id, [r1, c1, r2, c2]] of Object.entries(boxes)) {
     for (let r = r1; r <= r2; r += 1) {
@@ -137,7 +128,7 @@ function stageHtml() {
   pre { position: absolute; left: 50%; top: 360px; margin: 0; transform-origin: top center;
     transform: translateX(-50%) scale(1); font: 600 19px/1.17 ui-monospace, Consolas, monospace;
     color: #4a4a4a; transition: transform 1.1s cubic-bezier(.6,0,.2,1), top 1.1s cubic-bezier(.6,0,.2,1); }
-  #flow.small pre { top: 22px; transform: translateX(-50%) scale(.66); }
+  #flow.small pre { top: 30px; transform: translateX(-50%) scale(.9); }
   #flow.small #caption { opacity: 0; }
   .n { border-radius: 3px; transition: background .25s, color .25s; }
   .n.cur { background: #ffe066; color: #1b1f2a; }
@@ -145,7 +136,7 @@ function stageHtml() {
   #caption { position: absolute; left: 0; right: 0; bottom: 36px; text-align: center;
     font: 700 30px/1.3 system-ui, sans-serif; color: #2b2b2b; opacity: 0; transition: opacity .3s; }
   #caption.on { opacity: 1; }
-  #note { position: absolute; left: 24px; right: 24px; top: ${String(top - 76)}px; z-index: 3;
+  #note { position: absolute; left: 24px; right: 24px; bottom: 150px; z-index: 3;
     text-align: center; pointer-events: none; opacity: 0; transform: translateY(6px);
     transition: opacity .25s, transform .25s; }
   #note span { display: inline-block; padding: 10px 18px; border-radius: 12px; background: #1b1f2a;
