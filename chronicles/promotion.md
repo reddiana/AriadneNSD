@@ -510,6 +510,16 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 - 첫 반응(2026-12-06 15:44 한국 시간): JAN H4R7W16(@hartificial.de, 바덴뷔르템베르크의 역사 · 사회 · 윤리 교사, 미디어 센터 지역 상담 교사, #BlueLZ · #LernenmitKI, 팔로워 687)이 첫 글에 좋아요. LLM으로 수업용 동영상을 만드는 글을 자주 씀. 우리도 팔로우하고 그의 글 두 개(LLM이 코드로 만든 철도 · 산업화 동영상 등)에 좋아요. 답글은 달지 않음. 같은 날 저녁까지 두 글 모두 답글 0, 팔로워는 메인테이너 개인 계정과 맞팔로우를 바라는 일본 게임 채널뿐.
 - 다음: 첫 글의 답글에 답하기(독일 오전, 한국 시간 오후 4시쯤부터), 3~4일 뒤 둘째 글.
 
+**셋째 글: 학습지의 빈칸 채우기** (2026-12-10 Claude가 씀, 메인테이너가 두 안 가운데 고름. 284자. 기능 목록 대신 교사가 바로 해 볼 쓰임새를 그림으로 보이고, 끝의 질문으로 답글을 청한다. 내용은 [[#사용법 꼭지 안: 수업에서 쓰기 (Im Unterricht)]]의 "Arbeitsblätter"와 같아, 그 꼭지를 만들 때의 반응 조사도 겸함. 글 언어를 Deutsch로 고를 것: 앞의 두 글은 `ko`로 잡힘)
+
+| 올릴 글 | 한국어 대역 |
+| --- | --- |
+| Idee fürs Arbeitsblatt: Struktogramm zeichnen, in die Blöcke für die Klasse nur „……“ schreiben, als PNG oder PDF exportieren. Im Bild: der euklidische Algorithmus als Lückenaufgabe. | 학습지 아이디어: Struktogramm을 그리고, 학생이 채울 블록에는 „……“만 적고, PNG나 PDF로 내보내기. 그림은 빈칸 채우기로 만든 유클리드 호제법. |
+| Kostenlos, ohne Anmeldung: ariadnensd.com | 무료, 가입 없음 |
+| Was fehlt euch noch für den Unterricht? #blueLZ #Informatik | 수업에 쓰려면 무엇이 더 필요한가요? |
+
+**그림:** `ggT(a, b)`의 While 하나(조건과 `b ← ……`를 비움, 독일어 그림 글자, Claude 스킬로 그림). [공유 링크](https://ariadnensd.com/#ns1.d.fdFNasMwEAXgq5i3akEppD8bXaFdNd2FLMbWxBaRpSDJSUMwZJV1TpFTdNeb-CSt7AQXCtkJ8b55ErOHpZohUZYfk7eGixVbapYl5fxgw0PYlBConWIDucfS-ZoiJMhrUpYnNigIbNgH7SzkVCBwjNqWIcUjf8ZXbRUk1oa0hUCsuK9TvKTGRAhUTGoWdybdRh0NQ8C4gswQQyugNJWe6gA530OncWp6kalmNVTUHCuXnpNqhx_dkcjy-zQid2o38jzxC9tWuu-8qOAM2ZKz7nDuDmf8k4-jXHtXcAij9Vl3PGWU1U5lOVpxNU83DPXmb_r5Rjrv05e3tYsRvdxA799fxSptNKNkFgIbzdthn0axgpwvBNya7fWck1UBMvqGBTyHxsTZrs6d-a3qjie0bfsD)에서 편집하기 › 파일 › 내보내기 ▸ PNG. **대체 텍스트:** `Struktogramm ggT(a, b) als Lückenaufgabe: solange …… / r ← a mod b / a ← b / b ← …… / Rückgabe a. Gezeichnet mit AriadneNSD.` (빈칸 채우기로 만든 ggT(a, b)의 Struktogramm, AriadneNSD로 그림)
+
 ### X
 
 계정 `@AriadneNSD`(2026-12-06 가입, 가입 메일 report@ariadnensd.com). 표시 이름 AriadneNSD, 위치 South Korea, 웹사이트 ariadnensd.com, 소개 `Free, open-source Nassi–Shneiderman (Struktogramm) editor in the browser. No install, no sign-up. Solo project – feedback welcome.`(영어: X는 한국어 · 영어 독자도 보므로).
