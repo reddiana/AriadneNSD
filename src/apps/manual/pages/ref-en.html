@@ -711,7 +711,7 @@
   <ul>
     <li>
       <b>Open:</b> the File menu, the toolbar, or drag and drop a file on the page. Opens
-      <code>.ns.svg</code> and <code>.ns</code>.
+      <code>.ns.svg</code> and <code>.ns</code>, and Structorizer's <code>.nsd</code>.
     </li>
     <li>
       <b>Where:</b> File › Open…, Save As… and the first save of a new document ask first: "Files on
@@ -748,13 +748,25 @@
       another one; open that file again and it asks whether to restore it.
     </li>
     <li>
-      <b>Export:</b> File › Export ▸ PNG, SVG or PDF. Each looks the same as the saved picture.
-      <b>SVG (Drawing Only)</b> is the saved picture without the model inside: it opens anywhere as
-      a picture, but not in AriadneNSD, so share it and keep the <code>.ns.svg</code> for editing.
-      <b>PDF</b> cuts a large diagram into pages at print size (A4, or Letter in the US and Canada),
-      between blocks where it can, and numbers them. Its text is drawn as shapes, so it cannot be
-      selected, and characters the bundled font lacks (such as Han characters) show as empty boxes;
-      print to PDF from the browser for those.
+      <b>Export:</b> File › Export ▸ PNG, SVG or PDF (Structorizer: see below). Each looks the same
+      as the saved picture. <b>SVG (Drawing Only)</b> is the saved picture without the model inside:
+      it opens anywhere as a picture, but not in AriadneNSD, so share it and keep the
+      <code>.ns.svg</code> for editing. <b>PDF</b> cuts a large diagram into pages at print size
+      (A4, or Letter in the US and Canada), between blocks where it can, and numbers them. Its text
+      is drawn as shapes, so it cannot be selected, and characters the bundled font lacks (such as
+      Han characters) show as empty boxes; print to PDF from the browser for those.
+    </li>
+    <li>
+      <b>Structorizer files:</b> open Structorizer's <code>.nsd</code> with Open, by drag and drop,
+      or from Recent Files. It comes in as a new, unsaved document (<code>name.ns.svg</code>); the
+      original file is never written, so the first save asks where to save. The status bar shows
+      "Imported “task.nsd”.", followed, when the file held what AriadneNSD cannot keep (comments,
+      colors, the disabled state, unknown elements), by a line such as "Not imported: 3 comments,
+      colors." The other way, File › Export ▸ "Structorizer (.nsd)…" saves one diagram (the one with
+      the selection, or the first one when nothing is selected) as a <code>.nsd</code> file. When
+      the document has several diagrams, the menu shows that diagram's name. Comments, colors, fold
+      regions and the other diagrams are not written, and a Try with several catches is written as
+      nested Try blocks (you are told when that happens).
     </li>
     <li>
       <b>Print:</b> File › Print… or <kbd>Ctrl</kbd>+<kbd>P</kbd>. The same pages as the PDF go to
