@@ -196,3 +196,4 @@ updated: 2026-12-02
 - [[2026-12-10-05-version-per-package|2026-12-10 회의실: 패키지마다 자기 버전(ADR-0064)]]
 - [[2026-12-10-06-arch-figure-and-versions-hub|2026-12-10 상황실: 아키텍처 4장 그림과 패키지마다 버전, 두 회의실의 merge]]
 - [[2026-12-10-07-til-classify|2026-12-10 회의실: til 목차의 분류 다시 보기]]
+- [[2026-12-10-08-quartz-v5-and-site-urls|2026-12-10 회의실: Quartz v5 스파이크와 permalink로 사이트 주소 지키기]]

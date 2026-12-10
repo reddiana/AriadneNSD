@@ -76,6 +76,7 @@ updated: 2026-11-29
 | core · editor · fonts 저마다 버전, 셸은 번들하는 패키지를 따라 오름(skill은 editor로 오르지 않음), About에 셸 · core · editor | 메인테이너 (2026-12-10, 회의실 editor-skill), [[0064-version-per-package\|ADR-0064]] | 사이트에 있음([v0.10.2](https://github.com/reddiana/AriadneNSD/releases/tag/v0.10.2): editor · 웹 0.10.2, core 0.10.1 · skill 0.9.2 그대로. core 주석은 되돌려 backlog에) → [[2026-12-10-05-version-per-package]] | `9a3c04e` `2a289af` |
 | `CLAUDE.md` 줄이기(35.9KB → 8.3KB): 규칙은 `.claude/rules` · `.claude/skills`(session-start · wrap-up · open-room) · how-we-work로, 시작 절차는 상황실만, 회의실 보고는 첫 세 줄 | 메인테이너 (2026-12-05), [[2026-12-05-08-claude-md-diet]] | push함(2026-12-05) | `ec9b060` `484665b` |
 | til 목차를 열 묶음으로 다시 나눔(파일은 `til/` 바로 아래 그대로, 주소 그대로) | 메인테이너 (2026-12-10, 회의실 "til 분류 재검토") | 결정 · 로컬에 있음(main `78b8388`) | `fd1c036` |
+| Quartz v5 스파이크 끝, v4.5.2에 머묾. 문서를 옮기면 `permalink`로 옛 사이트 주소를 지키는 규칙 | 메인테이너 (2026-12-10, 회의실 "Quartz v5 이전과 URL 유지"), [[dr-0028-keep-site-url-with-permalink\|DR-0028]] 제안됨 | 결정(v4에 머묾) · 규칙 넣음, DR-0028 승인 기다림 | `79363f4` `fafe5f6` |
 
 ## 긴 작업 대기열
 

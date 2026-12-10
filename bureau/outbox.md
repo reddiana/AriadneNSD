@@ -28,6 +28,8 @@ draft: false
 
 ### 문서
 
+- DR-0028(문서를 옮기면 `permalink`로 옛 사이트 주소를 지킴) 승인? 지금은 제안됨, 규칙은 이미 넣음(2026-12-10) → [[dr-0028-keep-site-url-with-permalink|DR-0028]], [[quartz-v5-spike]], [[2026-12-10-08-quartz-v5-and-site-urls]]
+
 - 시안 M110(배포 단위와 패키지) https://claude.ai/artifact/BPDouL4i8xEEjqozJ8RiM4 은 비공개입니다. 공개하려면 artifact의 Share에서(Claude는 공개 범위를 바꿀 수 없음). 라이선스 줄이 없는 시안 페이지 54개에 그 줄을 더할지도 정해 주세요(2026-12-10) → [[2026-12-10-04-deploy-units-figure]]
 
 ## 확인해 주세요
