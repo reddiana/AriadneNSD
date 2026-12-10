@@ -96,7 +96,7 @@ export function ViewBar({ onEdit }: ViewBarProps): ReactElement {
 }
 
 /**
- * The card over the bottom of the diagram when view mode starts: this is an editor, not a
+ * The card just under the bar, in the middle, when view mode starts: this is an editor, not a
  * picture. "Just view", `Esc` or a press anywhere outside it closes it.
  */
 function ViewIntro({
