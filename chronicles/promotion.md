@@ -29,7 +29,7 @@ draft: false
 | 순서    | 곳                                                      | 말        | 메모                                                                                                                                                                                                                        |
 | ----- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1     | GeekNews (news.hada.io) "Show GN"                      | 한국어      | 한국 개발자의 첫 반응. 만든 사람이 직접 소개하는 글은 Show GN으로                                                                                                                                                                                 |
-| ~~2~~ | ~~Hacker News "Show HN"~~                              | 영어       | 뺌(2026-12-05, 메인테이너: "안할래요"). HN 가이드라인이 AI가 쓰거나 다듬은 글을 금지한다("Don't post generated text or AI-edited text."). 메인테이너가 영어로 직접 쓰지 않으면 올릴 수 없음 → [[2026-12-05-15-show-hn]]                                                     |
+| ~~2~~ | ~~Hacker News "Show HN"~~                              | 영어       | 뺌(2026-12-05, 메인테이너: "안할래요"). HN 가이드라인이 AI가 쓰거나 다듬은 글을 금지한다("Don't post generated text or AI-edited text."). 메인테이너가 영어로 직접 쓰지 않으면 올릴 수 없음 → [[2026-12-05-15-show-hn]]. 2026-12-10 muse가 20초 GIF(5분 투어의 While로 감싸기)와 함께 Show HN을 다시 제안했으나 다시 하지 않기로 함(메인테이너: "하지 않기")                                              |
 | 3     | Reddit r/algorithms → r/coolgithubprojects → r/compsci | 영어       | 새 글은 올리지 않고 NS 차트를 묻는 글에 댓글 넷을 달고 멈춤(2026-12-06, NS 차트를 말하는 글이 거의 없음). 새 글을 올린다면 한 곳씩 며칠 띄워, r/computerscience는 뺌(광고 · AI가 쓴 글 금지). 규칙은 2026-12-05에 확인 → [[#3. Reddit (r/algorithms · r/coolgithubprojects · r/compsci)]] |
 | 4     | Reddit r/programming, Lobsters                         | 영어       | Lobsters는 초대가 있어야 글을 씀                                                                                                                                                                                                    |
 | 따로    | LinkedIn                                               | 한국어 + 영어 | 순서와 상관없이. 보는 사람이 1촌(동료 · 지인)이라 다른 곳과 겹치지 않음. 제품이 아니라 "백엔드 개발자가 Claude Code와 처음 만든 프론트엔드 앱"을 앞세움(2026-11-22 메인테이너) → [[#초안 4: LinkedIn]]                                                                                   |
@@ -512,6 +512,9 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 **셋째 글: 학습지의 빈칸 채우기** (2026-12-10 Claude가 씀, 메인테이너가 두 안 가운데 고름. 297자: 메인테이너가 태그를 더하자고 해, 맨 끝에 붙이면 300자를 넘어 본문의 "Struktogramm"을 `#Struktogramm`으로 바꿈(`#NSD`는 독일 교사가 쓰지 않고 뜻이 여럿이라 뺌). Bluesky는 글 속 링크를 `ariadnensd.com/#ns1.d.…`처럼 30자 안으로 줄여 셈. 처음 안은 `ariadnensd.com`만 달았으나 메인테이너가 "교사가 보면 어쩌라는 거지 할 것"이라 짚어, 그림의 문제를 바로 여는 공유 링크로 바꿈. 기능 목록 대신 교사가 바로 해 볼 쓰임새를 그림으로 보이고, 끝의 질문으로 답글을 청한다. 내용은 [[#사용법 꼭지 안: 수업에서 쓰기 (Im Unterricht)]]의 "Arbeitsblätter"와 같아, 그 꼭지를 만들 때의 반응 조사도 겸함. 글 언어를 Deutsch로 고를 것: 앞의 두 글은 `ko`로 잡힘)
 
+> [!note] 글 언어의 기본값 (2026-12-10)
+> 글쓰기 창의 글 언어는 설정 › Sprachen의 **Primäre Sprache**(주 언어, 피드 번역의 목표 언어도 겸함)를 따른다. App-Sprache(화면 언어)는 이미 Deutsch였지만 Primäre Sprache가 Koreanisch여서 글이 `ko`로 잡혔다. 글쓰기 창에서 고른 언어는 다음 글에 이어지지 않는다. 메인테이너의 Chrome에서 Primäre Sprache를 Deutsch로 바꾸고, 새 글쓰기 창의 기본값이 Deutsch인 것을 확인했다. 이 설정은 기기(브라우저 · 앱)마다 따로일 수 있으니, 다른 기기에서 올릴 때는 글 언어를 확인한다.
+
 | 올릴 글 | 한국어 대역 |
 | --- | --- |
 | Idee fürs Arbeitsblatt: #Struktogramm zeichnen, in die Blöcke für die Klasse nur „……“ schreiben, als PNG oder PDF exportieren. | 학습지 아이디어: Struktogramm을 그리고, 학생이 채울 블록에는 „……“만 적고, PNG나 PDF로 내보내기. |
@@ -524,7 +527,7 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 계정 `@AriadneNSD`(2026-12-06 가입, 가입 메일 report@ariadnensd.com). 표시 이름 AriadneNSD, 위치 South Korea, 웹사이트 ariadnensd.com, 소개 `Free, open-source Nassi–Shneiderman (Struktogramm) editor in the browser. No install, no sign-up. Solo project – feedback welcome.`(영어: X는 한국어 · 영어 독자도 보므로).
 
-팔로우(2026-12-06): Retrojournal_de(옛 컴퓨터 잡지 보관소) · Computeum(독일 컴퓨터 박물관) · CompSciFact(John D. Cook의 CS 상식). 독일 정보 교육 쪽 계정(GI @informatikradar · @_BWINF · @TilmanMichaeli · @JungeGi)은 2024~2025년 초에 X에서 멈추고 Bluesky · Mastodon으로 옮겨 팔로우하지 않음. 새 계정이 짧은 사이에 많이 팔로우하지 않도록 처음에는 셋만. 2026-12-10에 보니 freeCodeCamp · geeksforgeeks · andreasklinger · mikebarkmin(Struktogramm 편집기 struktog를 만든 openpatch)도 팔로우해 열 계정. neetcode1 · atcoder · TLE_Eliminators는 아직.
+팔로우(2026-12-06): Retrojournal_de(옛 컴퓨터 잡지 보관소) · Computeum(독일 컴퓨터 박물관) · CompSciFact(John D. Cook의 CS 상식). 독일 정보 교육 쪽 계정(GI @informatikradar · @_BWINF · @TilmanMichaeli · @JungeGi)은 2024~2025년 초에 X에서 멈추고 Bluesky · Mastodon으로 옮겨 팔로우하지 않음. 새 계정이 짧은 사이에 많이 팔로우하지 않도록 처음에는 셋만. 2026-12-10에 보니 freeCodeCamp · geeksforgeeks · andreasklinger · mikebarkmin(Struktogramm 편집기 struktog를 만든 openpatch)도 팔로우해 열 계정. 2026-12-10 저녁에 남은 neetcode1 · atcoder · TLE_Eliminators를 팔로우해 열세 계정(메인테이너의 Chrome, @AriadneNSD로 로그인 확인).
 
 - 웹의 글쓰기 창에서는 동영상에 ALT를 넣을 곳이 없음(Edit media가 열리지 않고, 자막 .srt만 있음, 2026-12-06).
 - 새 계정이 링크를 단 답글부터 달면 "스팸일 수 있음"으로 숨겨짐. 링크 없는 글 · 답글로 계정의 이력을 먼저 쌓고, 지우고 다시 올리지 않음.
