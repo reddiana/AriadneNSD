@@ -1,8 +1,8 @@
 # AriadneNSD skill for Claude
 
-Draw, read, explain and edit Nassi–Shneiderman diagrams (NS charts, structograms) with [AriadneNSD](https://ariadnensd.com/), a free NS diagram editor that runs in the browser.
+Draw, read, explain and edit Nassi–Shneiderman diagrams (NS diagrams, structograms) with [AriadneNSD](https://ariadnensd.com/), a free NS diagram editor that runs in the browser.
 
-Ask Claude to "explain quicksort as an NS chart" or "draw this function as an NS diagram", and it gives you two things:
+Ask Claude to "explain quicksort as an NS diagram" or "draw this function as an NS diagram", and it gives you two things:
 
 - a **`.ns.svg` file**: an SVG picture that shows anywhere (Markdown, GitHub, a browser), with the diagram inside so the AriadneNSD editor opens it for editing;
 - a **share link** (`https://ariadnensd.com/#ns1.d.…`) that opens the diagram in the browser.

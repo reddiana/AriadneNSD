@@ -29,7 +29,7 @@ const text = {
     description: (n) =>
       `${n} algorithms, from binary search to Raft, drawn as Nassi–Shneiderman diagrams. Open any of them in the AriadneNSD editor and change it.`,
     lead: (n) =>
-      `${n} algorithms, from binary search to Raft, drawn as Nassi–Shneiderman diagrams (NS charts). Open any of them in the editor and change it.`,
+      `${n} algorithms, from binary search to Raft, drawn as Nassi–Shneiderman diagrams (NS diagrams). Open any of them in the editor and change it.`,
     category: { classic: 'Classics', hard: 'The hard ones', fun: 'For fun' },
     listLabel: 'Algorithms',
     pick: 'Algorithm',
@@ -43,7 +43,7 @@ const text = {
     editor: 'Editor',
     guide: 'User guide',
     privacy: 'Privacy',
-    made: 'Every diagram here was drawn with AriadneNSD, a free NS chart editor.',
+    made: 'Every diagram here was drawn with AriadneNSD, a free NS diagram editor.',
   },
   ko: {
     title: '알고리즘 갤러리',

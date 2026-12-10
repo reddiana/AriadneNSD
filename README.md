@@ -8,25 +8,25 @@ English | [한국어](README.ko.md)
   <img src="diary/assets/2026-10-11-wordmark-n1-warm-grey.svg" width="340" alt="AriadneNSD">
 </h1>
 
-An editor for NS charts ([Nassi-Shneiderman diagrams](https://en.wikipedia.org/wiki/Nassi%E2%80%93Shneiderman_diagram)). You draw a chart by **structural editing**: you select blocks and wrap them, and the layout adjusts itself. The saved file (`.ns.svg`) is a plain SVG, so it shows as a picture when you put it in a README or a blog post, and the editor can open the same file again to edit it. There is no separate picture and source file to keep in sync.
+An editor for NS diagrams ([Nassi-Shneiderman diagrams](https://en.wikipedia.org/wiki/Nassi%E2%80%93Shneiderman_diagram)). You draw a chart by **structural editing**: you select blocks and wrap them, and the layout adjusts itself. The saved file (`.ns.svg`) is a plain SVG, so it shows as a picture when you put it in a README or a blog post, and the editor can open the same file again to edit it. There is no separate picture and source file to keep in sync.
 
 <p align="center" style="display:flex;justify-content:center;align-items:flex-start;gap:16px;flex-wrap:wrap">
-  <img src="diary/assets/2026-11-22-readme-dijkstra.en.ns.svg" width="300" hspace="4" alt="Example NS chart: Dijkstra's shortest path">
-  <img src="diary/assets/2026-11-22-readme-merge-sort.en.ns.svg" width="286" hspace="4" alt="Example NS chart: merge sort">
+  <img src="diary/assets/2026-11-22-readme-dijkstra.en.ns.svg" width="300" hspace="4" alt="Example NS diagram: Dijkstra's shortest path">
+  <img src="diary/assets/2026-11-22-readme-merge-sort.en.ns.svg" width="286" hspace="4" alt="Example NS diagram: merge sort">
 </p>
-<p align="center"><sub>NS charts drawn with AriadneNSD: Dijkstra's shortest path (left) and merge sort (right)</sub></p>
+<p align="center"><sub>NS diagrams drawn with AriadneNSD: Dijkstra's shortest path (left) and merge sort (right)</sub></p>
 
 > [!TIP]
 > **You can try the web beta right in your browser:**<br>
 > <a href="https://ariadnensd.com/" target="_blank" rel="noopener"><img src="diary/assets/2026-11-21-readme-beta-button.svg" height="32" alt="AriadneNSD Beta" align="absmiddle"></a><br>
 > This is the web beta. It opens without installing anything and saves to files on your own computer, with no server involved (Chrome and Edge; Firefox and Safari download the file instead). The site counts visits without cookies. The manual is at [ariadnensd.com/manual/](https://ariadnensd.com/manual/), and the keys are listed under Help › Keyboard Shortcuts (`?`).<br>
 > It also opens Structorizer files (`.nsd`) and exports to them.<br>
-> The [algorithm gallery](https://ariadnensd.com/gallery/) collects well-known algorithms drawn as NS charts.<br>
+> The [algorithm gallery](https://ariadnensd.com/gallery/) collects well-known algorithms drawn as NS diagrams.<br>
 > If you use Claude, install the [AriadneNSD skill](https://ariadnensd.com/manual/#claude-skill) to make diagrams, draw code, and edit diagrams you receive, all within a conversation.
 
 ## Claude skill
 
-Ask Claude to "draw this function as an NS chart" and it makes a `.ns.svg` file and a share link. It can also turn code into a diagram, and read and edit a diagram you give it. Once installed, Claude uses it on its own when it fits; you don't need to call it.
+Ask Claude to "draw this function as an NS diagram" and it makes a `.ns.svg` file and a share link. It can also turn code into a diagram, and read and edit a diagram you give it. Once installed, Claude uses it on its own when it fits; you don't need to call it.
 
 **Claude Code:** Run these two commands in a terminal, in order (add the marketplace, then install). You can also type `/plugin marketplace add …` in the chat. In the desktop app, `/plugin` opens the plugin window, where you add `reddiana/AriadneNSD`.
 
@@ -110,7 +110,7 @@ The whole story from the start is in [`diary/timeline.md`](diary/timeline.md), a
 
 ## Name
 
-`AriadneNSD` means "Ariadne's NS chart". In Greek myth, [Ariadne](https://en.wikipedia.org/wiki/Ariadne) gave Theseus a ball of thread as he went into the labyrinth, so that he could follow it back out. That is why "Ariadne's thread" means something that keeps you from getting lost in a complicated place. The idea is that an NS chart (NSD) is the thread through the labyrinth of code, and so the wordmark reads `Ariadne’s NSD`. In text, the name is always written `AriadneNSD`.
+`AriadneNSD` means "Ariadne's NS diagram". In Greek myth, [Ariadne](https://en.wikipedia.org/wiki/Ariadne) gave Theseus a ball of thread as he went into the labyrinth, so that he could follow it back out. That is why "Ariadne's thread" means something that keeps you from getting lost in a complicated place. The idea is that an NS diagram (NSD) is the thread through the labyrinth of code, and so the wordmark reads `Ariadne’s NSD`. In text, the name is always written `AriadneNSD`.
 
 The longer story is in [`chronicles/name-story.md`](chronicles/name-story.md) (in Korean).
 

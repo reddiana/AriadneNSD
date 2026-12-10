@@ -1,4 +1,4 @@
-// The two NS charts on the README's first screen, saved as the web app saves them (.ns.svg):
+// The two NS diagrams on the README's first screen, saved as the web app saves them (.ns.svg):
 // the Dijkstra and merge sort examples, header shape "title". Korean for README.ko.md, English
 // (true / false, English comments) for the English README.md.
 // Run again when the drawing changes, then commit the new files:

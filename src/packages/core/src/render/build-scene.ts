@@ -453,7 +453,7 @@ function call(ctx: Painter, node: Extract<LayoutNode, { kind: 'call' }>): void {
   const colors = ctx.colors;
   const { box } = node;
   rect(ctx, node.id, box, colors['block.call']);
-  // The double bars of the NS chart call symbol.
+  // The double bars of the NS diagram call symbol.
   for (const x of [box.x + callBar, box.x + box.width - callBar]) {
     ctx.elements.push({
       kind: 'polyline',

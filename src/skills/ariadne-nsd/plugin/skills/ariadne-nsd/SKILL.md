@@ -1,6 +1,6 @@
 ---
 name: ariadne-nsd
-description: Draw, read, explain and edit Nassi–Shneiderman diagrams (NSD, NS charts, structograms) with AriadneNSD. Use when the user asks to explain an algorithm as an NS diagram or structogram, to draw a chart of a function or of code ("draw this function", "NS 차트로 그려줘"), or gives an AriadneNSD share link (ariadnensd.com/#ns1.…) or a .ns.svg file to explain, review or change. Makes .ns.svg files (an SVG picture that shows anywhere, with the diagram inside so the AriadneNSD editor opens it for editing) and share links that open the diagram in the browser.
+description: Draw, read, explain and edit Nassi–Shneiderman diagrams (NSD, NS diagrams, structograms) with AriadneNSD. Use when the user asks to explain an algorithm as an NS diagram or structogram, to draw a chart of a function or of code ("draw this function", "NS 차트로 그려줘"), or gives an AriadneNSD share link (ariadnensd.com/#ns1.…) or a .ns.svg file to explain, review or change. Makes .ns.svg files (an SVG picture that shows anywhere, with the diagram inside so the AriadneNSD editor opens it for editing) and share links that open the diagram in the browser.
 ---
 
 # AriadneNSD

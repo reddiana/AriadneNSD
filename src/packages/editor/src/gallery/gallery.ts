@@ -1,4 +1,4 @@
-// The algorithm gallery: well-known algorithms drawn as NS charts, for a page that shows them to
+// The algorithm gallery: well-known algorithms drawn as NS diagrams, for a page that shows them to
 // programmers who love algorithms. Not in the Examples menu (R-EDIT-25). The algorithmic examples
 // are in it too, built from their example entries. Text follows the examples: code stays code,
 // comments and fold region names are in the opener's language.
