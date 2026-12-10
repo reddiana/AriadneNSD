@@ -25,5 +25,6 @@ paths:
 - 문서는 한국어, 파일 이름은 영어 kebab-case.
 - 문서의 이름(속성 `title`과 본문 `# 제목`, 둘을 같게)에 제품 이름이나 상위 폴더 이름의 말머리를 붙이지 않는다("UX 설계: 단축키" → "단축키"). 영어 이름이 더 익숙하면 영어("Outbox"). ADR · DR의 "ADR-0001: …"은 그대로.
 - 폴더 번호(두 자리)는 읽는 순서가 있는 문서 폴더(`docs/` · `atelier/`)에만. 기록(`chronicles/` · `diary/`)과 코드 · 빌드(`src/` · `site/`)에는 붙이지 않는다.
+- 펴내는 문서(`docs/` · `atelier/` · `bureau/` · `chronicles/` · `til/`)를 옮기거나 이름을 바꿔 사이트 주소가 바뀌면 머리말에 `permalink: <옮기기 전의 사이트 주소>`를 단다. 앞의 `/`와 `.md` 없이 소문자(`til/old-place`), 폴더의 README는 `<옛 폴더>/index`. 이미 있으면 그대로 둔다. `aliases`는 Obsidian에서 문서의 다른 이름이 되므로 쓰지 않는다(→ [[dr-0028-keep-site-url-with-permalink|DR-0028]]).
 - 위키링크는 파일 이름만으로 건다. 그래서 `docs/` · `atelier/` · `diary/` · `til/` 전체에서 파일 이름이 겹치지 않게 한다(`README.md` 제외, 이것은 경로로: `[[docs/README|문서 색인]]`).
 - `README.md`(영어, GitHub 첫 화면이자 사이트 소개 페이지 `/about`의 원본)와 `README.ko.md`(그 한국어판, `/about/ko`): 둘 다 맨 위에 언어 바꾸기 줄. 위키링크 대신 일반 마크다운 링크. GitHub에서만 맞는 곳은 `<!-- site:skip -->` … `<!-- /site:skip -->`로 감싸 사이트에서 뺀다(→ [[dr-0013-publish-docs-github-pages|DR-0013]]).
