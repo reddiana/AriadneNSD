@@ -201,49 +201,60 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 
 공통 패키지와 배포 대상별 셸(shell: 플랫폼마다 `editor`를 감싸는 호스트 애플리케이션)로 나눈 모노레포입니다. → [[0002-three-targets-shared-core|ADR-0002]]
 
-코드는 저장소의 `src/` 아래에 있고, `src/`가 pnpm 워크스페이스의 루트입니다(→ [[0036-code-layout|ADR-0036]]). `src/` 안은 두 가지입니다.
+코드는 저장소의 `src/` 아래에 있고, `src/`가 pnpm 워크스페이스의 루트입니다(→ [[0036-code-layout|ADR-0036]]). `src/` 안의 코드는 세 가지입니다.
 
 | 폴더 | 뜻 | Java에 빗대면 |
 | --- | --- | --- |
-| `packages/` | **여러 앱이 함께 쓰는 라이브러리.** 혼자서는 실행되지 않고 `apps/`가 가져다 쓴다. npm 패키지 이름은 `@ariadne-nsd/…` | Maven 멀티 모듈의 공통 라이브러리 모듈 |
-| `apps/` | **배포하는 프로그램.** 배포 대상(셸)마다 하나 | 실행 jar · war 모듈 |
+| `packages/` | **여러 앱이 함께 쓰는 라이브러리.** 혼자서는 실행되지 않고 `apps/` · `skills/`가 가져다 쓴다. npm 패키지 이름은 `@ariadne-nsd/…` | Maven 멀티 모듈의 공통 라이브러리 모듈 |
+| `apps/` | **배포하는 프로그램.** 배포 대상(셸)마다 하나. 사이트의 정적 페이지를 만드는 빌드 스크립트(`manual` · `gallery`)도 여기 | 실행 jar · war 모듈 |
+| `skills/` | **Claude skill.** 셸이 아니라 명령줄 스크립트 하나로 빌드되는 배포 단위 | 실행 jar 모듈(CLI) |
 
 `apps` · `packages`라는 폴더 이름은 JavaScript 모노레포의 관례입니다. 이 장의 `packages/…` · `apps/…`는 `src/`에서 본 경로입니다.
 
 ```mermaid
 flowchart LR
-    repo["AriadneNSD/<br/>저장소"]
-    src["src/<br/>코드, pnpm 워크스페이스의 루트"]
+    src["src/<br/>pnpm 워크스페이스의 루트"]
     pkgs["packages/<br/>함께 쓰는 라이브러리"]
-    apps["apps/<br/>배포하는 프로그램"]
-    skill["skills/ariadne-nsd/<br/>Claude skill (셸이 아님)"]
+    apps["apps/<br/>배포하는 프로그램 · 사이트 페이지"]
+    skills["skills/"]
+    scripts["scripts/<br/>검사 스크립트: 테스트 목록 · 버전<br/>함께 바뀌는 곳 · 커버리지"]
+    lint["eslint-rules/<br/>프로젝트 전용 lint 규칙"]
     fonts["fonts/<br/>번들 글꼴 · advance 폭 테이블<br/>서브세팅 · 글리프 외곽선"]
     core["core/<br/>모델 · 명령 · 텍스트 · 레이아웃<br/>렌더러 · 파일 형식 · 내보내기 (DOM 없음)"]
     editor["editor/<br/>화면 편집기 (주변 UI만 React)"]
     web["web/<br/>웹 셸 (Google Drive 연동도 여기)"]
+    obsidian["obsidian/<br/>Obsidian 플러그인"]
     manual["manual/<br/>사용법 페이지"]
     gallery["gallery/<br/>알고리즘 갤러리 페이지"]
-    obsidian["obsidian/<br/>Obsidian 플러그인"]
-    desktop["desktop/<br/>데스크톱 (계획)"]
-    docs["docs/ · atelier/ · diary/ · til/<br/>글"]
-    site["site/<br/>문서 사이트 빌드"]
-    ci[".github/workflows/<br/>CI · 배포"]
-    market[".claude-plugin/<br/>플러그인 마켓플레이스"]
-    repo --> src & docs & site & ci & market
-    src --> pkgs & apps & skill
+    later["desktop/ · confluence/<br/>vscode/ · intellij/"]
+    skill["ariadne-nsd/<br/>Claude skill (셸이 아님)"]
+    src --> pkgs & apps & skills & scripts & lint
     pkgs --> fonts & core & editor
-    apps --> web & manual & gallery & obsidian & desktop
-    classDef plan stroke-dasharray: 5 4,color:#6b7280
-    class desktop plan
+    apps --> web & obsidian & manual & gallery & later
+    skills --> skill
 ```
 
-범례: 화살표는 "폴더 안에 있다"(부모 → 자식)입니다. 점선 상자는 아직 없는 폴더(계획)입니다. Obsidian 플러그인의 `manifest.json` · `versions.json`은 Obsidian이 저장소 맨 위에서 읽으므로 그 사본을 저장소 맨 위에 둡니다.
+범례: 화살표는 "폴더 안에 있다"(부모 → 자식)입니다. `src/` 바로 아래에는 그 밖에 워크스페이스 전체의 설정 파일(`package.json` · `pnpm-workspace.yaml` · `tsconfig.base.json` · `eslint.config.js` · `.dependency-cruiser.cjs`)이 있습니다.
+
+저장소 맨 위에는 코드가 아닌 폴더(`docs/` 등의 문서, 사이트 빌드 `site/`, CI · 배포 `.github/workflows/`)와, 그 위치에서 읽히는 배포 파일의 사본이 있습니다: Obsidian이 저장소 맨 위에서 읽는 플러그인의 `manifest.json` · `versions.json`, Claude Code가 읽는 skill의 마켓플레이스 `.claude-plugin/`.
 
 - `core` 안: `src/`의 모듈 폴더(아래 4.1의 표), PDF 작성기의 따로 된 진입점 `pdf/`(`@ariadne-nsd/core/pdf`, 쓸 때 로드함 → [[0045-export-pipeline|ADR-0045]]), Structorizer `.nsd` 읽기 · 쓰기의 따로 된 진입점 `nsd/`(`@ariadne-nsd/core/nsd`, 같은 까닭 → [[0061-first-download-only-what-first-screen-needs|ADR-0061]]), 골든 파일 `golden/`(저장되는 SVG의 기대값), 모델 JSON의 스키마 `schema/`, 파일을 읽는 Node 전용 테스트(골든 파일 등) `node/`. 테스트는 소스 옆의 `*.test.ts`.
 - `fonts` 안: 순수 함수 `src/`, 브라우저에서 wasm을 받는 서브세터 `browser/`, 파일에서 글꼴을 읽는 Node용 `node/`, 글꼴 파일과 화면 글꼴 슬라이스 `assets/`.
 - `apps/manual` · `apps/gallery`는 셸이 아니라 사이트에 올리는 정적 페이지(`/manual/` · `/gallery/`)를 만드는 빌드 스크립트입니다. 다른 패키지를 import하지 않고, 웹 앱의 스크립트가 만들어 둔 그림 · 키 표(`generated/`)를 읽습니다.
 
 `core`는 패키지 하나이고, 4.1 표의 모듈은 `core` 패키지 안의 폴더입니다(저장소에서는 `src/packages/core/src/model/` …). 나중의 대상(데스크톱, Confluence, IDE 플러그인)은 만들 때 `apps/` 아래에 폴더를 더합니다. 테스트 파일과 골든 파일의 위치는 [[02-test-architecture]], 빌드 도구는 [[0038-build-and-test-tools|ADR-0038]]에 있습니다.
+
+**배포 단위와 패키지.** 배포 단위는 셸(또는 Claude skill) 하나와 그것이 번들하는 패키지입니다. 아래는 어느 배포 단위가 어느 패키지를 번들하는지의 Euler 다이어그램입니다.
+
+![[deploy-units-packages.svg|619]]
+
+범례: 둘러싼 선 하나가 배포 단위이고, 그 안의 것을 번들합니다. 가운데의 상자가 패키지(`packages/*`), 모서리가 접힌 상자가 파일이고, 각 배포 단위의 바깥쪽 끝에 그 셸의 코드를 표시했습니다.
+
+- 화면이 있는 배포 단위(웹, Obsidian 플러그인, 데스크톱, Confluence, IDE 플러그인)는 모두 `fonts` · `core` · `editor`를 번들합니다.
+- Claude skill은 `fonts` · `core`와 웹 셸의 공유 링크 모듈(`apps/web/src/files/share-link.ts`) 하나만 번들하고, `editor`는 번들하지 않습니다(→ 4.3).
+- 세 패키지는 함께 core 버전 하나를 가지고, 배포 단위는 저마다 자기 버전을 가집니다(→ 7장, [[0063-versions-per-shell-and-core|ADR-0063]]). 단위마다 번들되는 소스의 범위는 `src/scripts/versions.json`에 있습니다.
+- `apps/gallery`의 코드는 웹 배포 단위에 듭니다(사이트의 `/gallery/`). `apps/manual`은 사이트의 사용법 문서라 배포 단위가 아니어서 그리지 않았습니다.
+- 이 그림은 번들(배포물에 무엇이 들어가는가)입니다. 패키지 사이의 import 방향은 4.1에 있습니다.
 
 ### 4.1 패키지 의존
 
@@ -254,7 +265,7 @@ classDiagram
     class core["packages/core"]
     class editor["packages/editor"]
     class obsidian["apps/obsidian"]
-    class desktop["apps/desktop (계획)"]
+    class desktop["apps/desktop"]
     class web["apps/web"]
     class skill["skills/ariadne-nsd"]
     <<package>> fonts
@@ -279,7 +290,7 @@ classDiagram
     skill ..> web : «use» 공유 링크 모듈만
 ```
 
-UML 패키지 다이어그램입니다. 점선 열린 화살표(`..>`)는 **의존**(«use»: 화살표 꼬리 쪽이 머리 쪽을 import한다)입니다. 아래의 `packages/*`는 라이브러리, 위의 `apps/*`는 그것을 가져다 쓰는 프로그램입니다. "(계획)"은 아직 없는 패키지입니다. `editor ..> fonts`는 저장할 때의 서브셋 · 글리프 외곽선과 화면 글꼴의 이름, `web ..> core`는 내보내기 · 인쇄(쪽 나누기 · PDF), `.nsd` 가져오기 · 내보내기, 브라우저 문서, 셸의 문구 같은 셸의 일이고, `web ..> fonts`는 화면 글꼴 슬라이스, 저장용 TTF와 서브세터, PDF의 글리프 외곽선입니다. `obsidian ..> core`는 화면 언어(`loadLocale` · `screenLocale`), `obsidian ..> fonts`는 플러그인에 싣는 글꼴과 서브세터입니다(→ [[0062-obsidian-plugin-build-and-release|ADR-0062]]). `apps/manual` · `apps/gallery`는 다른 패키지를 import하지 않아 그리지 않았습니다(4장).
+UML 패키지 다이어그램입니다. 점선 열린 화살표(`..>`)는 **의존**(«use»: 화살표 꼬리 쪽이 머리 쪽을 import한다)입니다. 아래의 `packages/*`는 라이브러리, 위의 `apps/*`는 그것을 가져다 쓰는 프로그램입니다. `editor ..> fonts`는 저장할 때의 서브셋 · 글리프 외곽선과 화면 글꼴의 이름, `web ..> core`는 내보내기 · 인쇄(쪽 나누기 · PDF), `.nsd` 가져오기 · 내보내기, 브라우저 문서, 셸의 문구 같은 셸의 일이고, `web ..> fonts`는 화면 글꼴 슬라이스, 저장용 TTF와 서브세터, PDF의 글리프 외곽선입니다. `obsidian ..> core`는 화면 언어(`loadLocale` · `screenLocale`), `obsidian ..> fonts`는 플러그인에 싣는 글꼴과 서브세터입니다(→ [[0062-obsidian-plugin-build-and-release|ADR-0062]]). `apps/manual` · `apps/gallery`는 다른 패키지를 import하지 않아 그리지 않았습니다(4장).
 
 **`core` 안의 모듈.** 테스트를 뺀 소스의 import를 모듈(폴더) 단위로 모은 것입니다(2026-11-29).
 
@@ -827,7 +838,7 @@ sequenceDiagram
 
 코드의 위치와 내보내는 곳은 [[0036-code-layout|ADR-0036]]에 있습니다. 웹은 배포한 사이트의 `/app/`으로, Obsidian 플러그인과 데스크톱은 GitHub Release로 내보냅니다. 빌드 결과(`dist/`)는 저장소에 넣지 않고, GitHub Actions가 빌드해 그곳으로 보냅니다. Claude skill은 GitHub Release의 zip(claude.ai)과 이 저장소의 플러그인 마켓플레이스(Claude Code)로 배포하고, 스킬의 스크립트 `nsd.mjs`는 설치되는 그대로 실행되도록 빌드 결과를 저장소에 넣습니다 → [[07-claude-skill#7. 배포]]
 
-**버전의 단위:** 셸마다 자기 버전을 갖고, 셸이 함께 쓰는 `core` · `editor` · `fonts`는 core 버전 하나를 가집니다(모두 SemVer, 파일 형식의 버전과는 따로) → [[0063-versions-per-shell-and-core|ADR-0063]]
+**버전의 단위:** 셸마다 자기 버전을 갖고, 셸이 함께 쓰는 `core` · `editor` · `fonts`는 core 버전 하나를 가집니다(모두 SemVer, 파일 형식의 버전과는 따로) → [[0063-versions-per-shell-and-core|ADR-0063]]. 어느 단위가 어느 패키지를 번들하는지는 [[#4. 구성 요소]]의 "배포 단위와 패키지" 그림에 있습니다.
 
 | 단위 | 버전의 원본 | 배포 | 태그 |
 | --- | --- | --- | --- |
