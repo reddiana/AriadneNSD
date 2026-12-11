@@ -299,7 +299,7 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 
 ## 5. 배포
 
-웹 버전은 GitHub Pages의 사용자 도메인 `https://ariadnensd.com/`의 첫 화면(`/`)에 놓인다(옛 주소 `reddiana.github.io/AriadneNSD/app/`은 첫 화면으로 리다이렉트한다 → [[dr-0021-domain-and-front-page|DR-0021]]). 같은 사이트에 소개(`/about` 영어, `/about/ko` 한국어. 저장소의 `README.md` · `README.ko.md`로 만든다), 설계 문서(`/docs/`, `/atelier/`)와 사용법(`/manual/` 영어, `/manual/ko/` 한국어, `/manual/de/` 독일어 → [[dr-0020-user-guide|DR-0020]]), 알고리즘 갤러리(`/gallery/` 영어, `/gallery/ko/` 한국어, `/gallery/de/` 독일어, 5.1), 개인정보 처리방침(`/privacy/` 영어, `/privacy/de/` 독일어, `/privacy/ko/` 한국어, 5.3)이 함께 놓이고, 한 GitHub Actions 워크플로(`.github/workflows/pages.yml`)가 모두 빌드해 한 번에 배포한다. 앱 빌드의 base path는 상대 경로 `./`라서(`src/apps/web/vite.config.ts`) 산출물이 서로를 상대 경로로 가리키고, 사이트의 어느 위치에 넣어도 그대로 동작한다. → [[dr-0013-publish-docs-github-pages|DR-0013]]
+웹 버전은 GitHub Pages의 사용자 도메인 `https://ariadnensd.com/`의 첫 화면(`/`, 독일어 `/de/` · 한국어 `/ko/`도 같은 앱, 5.4)에 놓인다(옛 주소 `reddiana.github.io/AriadneNSD/app/`은 첫 화면으로 리다이렉트한다 → [[dr-0021-domain-and-front-page|DR-0021]]). 같은 사이트에 소개(`/about` 영어, `/about/ko` 한국어. 저장소의 `README.md` · `README.ko.md`로 만든다), 설계 문서(`/docs/`, `/atelier/`)와 사용법(`/manual/` 영어, `/manual/ko/` 한국어, `/manual/de/` 독일어 → [[dr-0020-user-guide|DR-0020]]), 알고리즘 갤러리(`/gallery/` 영어, `/gallery/ko/` 한국어, `/gallery/de/` 독일어, 5.1), 개인정보 처리방침(`/privacy/` 영어, `/privacy/de/` 독일어, `/privacy/ko/` 한국어, 5.3)이 함께 놓이고, 한 GitHub Actions 워크플로(`.github/workflows/pages.yml`)가 모두 빌드해 한 번에 배포한다. 앱 빌드의 base path는 상대 경로 `./`라서(`src/apps/web/vite.config.ts`) 산출물이 서로를 상대 경로로 가리키고, 사이트의 어느 위치에 넣어도 그대로 동작한다. → [[dr-0013-publish-docs-github-pages|DR-0013]]
 
 빌드 산출물(Vite)은 셋으로 나뉘어 내려옵니다.
 
@@ -331,13 +331,15 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 
 | 무엇 | 원본 · 규칙 |
 | --- | --- |
-| 알고리즘 23개 | `editor`의 `gallery`(`src/packages/editor/src/gallery/`): 예제([[01-requirements#^r-edit\|R-EDIT-25]]) 가운데 알고리즘인 6개(예제 항목을 그대로 씀)와 갤러리만의 17개. 칸은 고전 · 어려운 것 · 재미 셋. 예제 모달에는 나오지 않는다. 글은 예제와 같다: 코드는 코드 그대로, 주석과 접기 영역의 이름은 화면 언어 |
-| 그림과 링크 | `pnpm --filter @ariadne-nsd/web gallery-images`(`src/apps/web/scripts/gallery-images.script.ts`)가 항목 · 언어마다 앱이 저장하는 것과 같은 `.ns.svg`(헤더 모양 "제목")와 그것을 여는 공유 링크(`d`, 앱의 공유 링크 모듈)를 `src/apps/gallery/generated/`에 쓰고, 목록 `gallery.json`(이름 · 설명 · 칸 · 파일 · 링크 · 그림 크기)을 함께 쓴다. 갤러리나 그리기가 바뀌면 다시 실행해 커밋한다 |
-| 페이지 | `src/apps/gallery/build.mjs`가 `gallery.json`과 그림을 읽어 `dist/index.html`(`/gallery/`), `dist/ko/index.html`(`/gallery/ko/`), `dist/de/index.html`(`/gallery/de/`)을 만들고, 그림을 `dist/files/`에 복사한다. 스크립트(`pages/gallery.js`)와 스타일(`pages/style.css`)은 HTML에 넣는다. 사용법과 같은 방식이다(→ [[dr-0020-user-guide\|DR-0020]]). 공유 카드용 Open Graph 그림은 `pages/og-image.png`(`scripts/make-og-image.mjs`가 만듦) |
+| 알고리즘 35개 | `editor`의 `gallery`(`src/packages/editor/src/gallery/`): 수업용 12개(`school/`), 예제([[01-requirements#^r-edit\|R-EDIT-25]]) 가운데 알고리즘인 6개(예제 항목을 그대로 씀), 갤러리만의 17개. 칸은 수업용(맨 앞) · 고전 · 어려운 것 · 재미 넷. 예제 모달에는 나오지 않는다. 글은 예제와 같다: 코드는 코드 그대로, 주석과 접기 영역의 이름은 화면 언어. 수업용만은 블록 글도 그 언어의 수업 표기다: 대입 `←`, 인덱스는 1부터, 입력 · 출력 블록(`Eingabe` · `Ausgabe`, `입력` · `출력`), 이름 헤더(`bubbleSort(A, n)`), 돌려주기는 `Rückgabe:` · `반환:` · `Return:`. 수업용 항목은 그림 아래에 보일 "이렇게 동작합니다" 글(`how`)을 언어마다 갖는다 |
+| 그림과 링크 | `pnpm --filter @ariadne-nsd/web gallery-images`(`src/apps/web/scripts/gallery-images.script.ts`)가 항목 · 언어마다 앱이 저장하는 것과 같은 `.ns.svg`(헤더 모양 "제목")와 그것을 여는 공유 링크(`d`, 앱의 공유 링크 모듈)를 `src/apps/gallery/generated/`에 쓰고, 목록 `gallery.json`(이름 · 설명 · 칸 · 파일 · 링크 · 그림 크기, 수업용은 `how`도)을 함께 쓴다. 갤러리나 그리기가 바뀌면 다시 실행해 커밋한다 |
+| 페이지 | `src/apps/gallery/build.mjs`가 `gallery.json`과 그림을 읽어 언어마다 목록 쪽(`/gallery/` · `/gallery/ko/` · `/gallery/de/`)과 알고리즘마다의 쪽(`/gallery/<id>/` · `/gallery/ko/<id>/` · `/gallery/de/<id>/`, 주소의 `<id>`는 언어와 관계없이 같은 영어 이름)을 만들고(35 × 3 + 3 = 108쪽), 그림을 `dist/files/`에 복사한다. 스크립트(`pages/gallery.js`)와 스타일(`pages/style.css`)은 HTML에 넣는다. 사용법과 같은 방식이다(→ [[dr-0020-user-guide\|DR-0020]]). 공유 카드용 Open Graph 그림은 `pages/og-image.png`(`scripts/make-og-image.mjs`가 만듦) |
 | 배포 | 사이트 워크플로(`.github/workflows/pages.yml`)와 로컬 사이트 빌드(`site/build.sh`)가 `dist/`를 사이트의 `/gallery/`에 넣는다 |
-| 그림의 검증 | `src/apps/gallery/verify/`(배포하지 않는 개발 도구): 갤러리만의 17개의 블록 텍스트를 Python으로 한 줄씩 옮겨 실행하고 참조 구현과 견준다. 사용법은 그 폴더의 `README.md` |
+| 그림의 검증 | `src/apps/gallery/verify/`(배포하지 않는 개발 도구): 갤러리만의 17개와 수업용 12개의 블록 텍스트를 Python으로 한 줄씩 옮겨 실행하고 참조 구현과 견준다. 사용법은 그 폴더의 `README.md` |
 
 - **그림의 선:** 갤러리 스크립트는 `.ns.svg`를 받아 `<img>`가 아니라 페이지 안에 `<svg>`로 넣고, 편집기와 같은 규칙(`pages/crisp-lines.js`)으로 곧은 선을 화면 픽셀의 정수 굵기에 맞춥니다. 화면 배율이 바뀌면 다시 맞춥니다. 파일을 읽지 못하면 `<img>`로 보이고, 그림 파일 · 내려받기 · 링크는 그대로입니다.
+- **알고리즘마다의 쪽:** 쪽마다 제목(`<name> as a Nassi–Shneiderman diagram` · `<name> NS 차트` · `<name> als Struktogramm`), 설명, canonical, 세 언어와 `x-default`(영어)의 hreflang이 다르고, 알고리즘 이름이 `h1`이며 그 위에 목록 쪽으로 가는 한 줄이 있다. 스크립트 없이도 그 알고리즘을 보인다. 목록 쪽은 기본으로 버블 정렬을 보인다.
+- **옮겨 다니기:** 목록의 항목은 그 알고리즘 쪽으로 가는 진짜 링크다. 스크립트는 클릭하면 페이지를 다시 읽지 않고 그림 · 글 · 제목만 바꾸고 주소를 그 쪽으로 바꾼다(`pushState`). `↑` `↓` `Home` `End`는 주소만 바꾸고 방문 기록을 쌓지 않는다(`replaceState`). 뒤로 가기는 주소의 알고리즘을 보인다. 언어 링크는 지금 보는 알고리즘의 그 언어 쪽으로 간다. canonical · 설명은 처음 연 쪽의 것 그대로다. 옛 링크 `/gallery/#kmp`는 `/gallery/kmp/`로 넘어간다(`location.replace`).
 - **사용법과의 연결:** 사용법의 예제 항목이 알고리즘 갤러리로 링크하고, 갤러리의 머리에는 편집기 · 사용법 · GitHub · 다른 언어로 가는 링크가 있다.
 
 - **언어:** 사용법과 갤러리는 영어 · 한국어 · 독일어 세 판입니다(`/manual/` · `/manual/ko/` · `/manual/de/`, `/gallery/` · `/gallery/ko/` · `/gallery/de/`). 앱이 여는 주소는 화면 언어마다의 폴더 표(`app.tsx`의 `pageFolders`)에서 나옵니다. 페이지의 머리에는 다른 두 언어로 가는 링크가 있습니다 → [[01-requirements#^r-nfr|R-NFR-04]]
@@ -371,6 +373,18 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 - 메일을 지워 달라고 하면 지운다.
 - 받는 메일함(Gmail)에 필터를 두어 "Datenschutz · DSGVO · GDPR · Auskunft · Löschung · 개인정보 · privacy"가 든 메일에 별표를 단다(메인테이너가 설정).
 - 사이트에 외부 서비스를 더하거나 바꾸면 세 판을 함께 고치고 맨 위 날짜를 바꾼다.
+
+### 5.4 검색과 언어 주소
+
+검색 결과에 앱이 "Struktogramm" · "Nassi–Shneiderman"으로 나오게 하는 장치입니다. 고른 안과 그 그림 → [[ux-decisions#SR1. 첫 화면의 언어 주소와 검색|SR1]]
+
+| 무엇 | 규칙 |
+| --- | --- |
+| 앱의 세 주소 | `/`(영어), `/de/`(독일어), `/ko/`(한국어)가 같은 앱이다. `/de/` · `/ko/`는 빌드(`vite.config.ts`의 `languagePages`)가 `index.html`을 다시 써서 만든 사본으로, `lang` · `<title>` · 설명 · canonical만 그 언어의 것(`site-languages.ts`)이고 `<base href="../">`로 앱 파일을 사이트 맨 위에서 받는다. 개발 서버도 `/de/` · `/ko/`에 같은 것을 낸다 |
+| 제목과 설명 | 영어 `Nassi–Shneiderman diagram editor (Struktogramm) – AriadneNSD`, 독일어 `Struktogramm-Editor online – AriadneNSD`, 한국어 `NS 차트 편집기 – AriadneNSD`. 설명은 무료 · 가입 없음 · 설치 없음 · 내보내기 · Structorizer `.nsd`를 말하고, 끝에 AI에게 `/llms.txt`를 알리는 한 문장([[ux-decisions#LG1. 안내서의 자리와 언어\|LG1]])을 단다. 세 쪽은 서로를 hreflang(en · de · ko, `x-default`는 영어)으로 가리킨다 |
+| 화면 언어 | 환경 설정에서 고른 언어 → 주소의 언어(`/de/` · `/ko/`) → 브라우저 언어 → 영어 순서다(`shell/address-locale.ts`의 `startLocale`). 화면 언어를 바꿔도 주소는 그대로다. 공유 링크는 연 주소를 따른다(`/de/`에서 만들면 `/de/#ns1…`) |
+| 사이트 주소 | 사이트의 맨 위를 가리키는 주소(`/llms.txt` 등)는 `siteRootPath`로 만들어 `/de/` · `/ko/`에서도 맨 위를 가리킨다 |
+| sitemap · robots | 사이트 빌드(`pages.yml`, `site/build.sh`)가 모두 모은 뒤 `site/make-sitemap.mjs`를 돌린다. Quartz의 `sitemap.xml`(설계 문서)에 앱 세 주소, 사용법, 개인정보 처리방침, 갤러리 목록 쪽과 알고리즘마다의 쪽을 더하고(묶음마다 세 언어와 `x-default`의 `xhtml:link`), `robots.txt`(모두 허용, sitemap 주소)를 쓴다. 주소 `https://ariadnensd.com/sitemap.xml`은 Google Search Console에 올라 있다 |
 
 ## 6. PWA
 
@@ -438,7 +452,7 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 
 시작 순서입니다. 단계마다 이름을 남겨, 시작하지 못하면 어느 단계에서 멈췄는지 시작 화면에 표시합니다(7장).
 
-1. 설정: `SettingsStore`를 만들고 화면 언어를 정합니다. `?perf`면 점검 모드로 가고 여기서 끝납니다.
+1. 설정: `SettingsStore`를 만들고 화면 언어를 정합니다(고른 언어 → 주소의 언어 → 브라우저 언어, 5.4). `?perf`면 점검 모드로 가고 여기서 끝납니다.
 2. 데이터베이스: IndexedDB를 엽니다(2장의 3초 제한). 함께 화면 언어의 문자열을 받습니다(`core`의 `loadLocale`, 5장). 받지 못하면 로그를 남기고 영어로 시작합니다.
 3. 편집기와 셸: 공유 링크(URL의 프래그먼트)를 읽고, `editor`와 웹 셸을 만듭니다.
 4. 렌더링: React 화면을 렌더링합니다.
