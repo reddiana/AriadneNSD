@@ -38,8 +38,8 @@ draft: false
 | 따로    | 목록 사이트: AlternativeTo, GitHub awesome 목록                  | 영어 · 독일어 | 순서와 상관없이. 글이 아니라 목록에 한 줄을 더하는 것이라 오래 남고 검색으로 찾아옴(2026-12-10 메인테이너: "준비해 주세요") → [[#초안 7: 목록 사이트]] |
 | ★다음 1 | 검색 기본: 첫 화면의 제목 · 설명, 독일어 첫 화면, sitemap, Google Search Console | 독일어 · 영어 | 코드 일(새 회의실). 글을 올리는 대신 검색으로 찾아오게 함(2026-12-12 메인테이너가 추천대로 고름) → [[#더 할 곳 (2026-12-12)]] |
 | ★다음 2 | 수업용 예제와 알고리즘마다 따로 있는 갤러리 페이지 | 독일어 · 영어 · 한국어 | 코드 일(새 회의실). "Struktogramm Bubblesort" 같은 검색에 걸리게 → [[#더 할 곳 (2026-12-12)]] |
-| ★다음 3 | inf-schule.de "Rückmeldung geben" | 독일어 | 교사용 교재의 도구 목록에 더해 달라고 청함 → [[#더 할 곳 (2026-12-12)]] |
-| ★다음 4 | Claude 스킬 목록: awesome-claude-code, ComposioHQ/awesome-claude-skills, claudemarketplaces.com | 영어 | 무료 목록. Anthropic Directory를 기다리는 동안 → [[#더 할 곳 (2026-12-12)]] |
+| ★다음 3 | inf-schule.de "Rückmeldung geben" | 독일어 | 교사용 교재의 도구 목록을 만드는 사람에게 알리고 의견을 청함 → [[#초안 8: inf-schule 의견 양식]] |
+| 다음 4 | Claude 스킬 목록: awesome-claude-code | 영어 | 추천 글을 사람이 직접 써야 하고 "쓰는 사람이 생긴 뒤에" 내기를 바람. ComposioHQ · claudemarketplaces.com은 뺌(2026-12-12) → [[#더 할 곳 (2026-12-12)]] |
 | 다음 5 | informatik-bg.de 운영자, Struktogramm 강의 YouTube 채널에 메일 | 독일어 | 짧게, 만든 사람임을 밝힘 → [[#더 할 곳 (2026-12-12)]] |
 | 다음 6 | dev.to 교육 글 "NS 차트로 보는 알고리즘", 한국어판은 velog | 영어 · 한국어 | 광고가 아니라 교육 글로, AI로 쓴 것을 밝힘 → [[#더 할 곳 (2026-12-12)]] |
 | 다음 7 | bildungsserver.de "Link vorschlagen" | 독일어 | 제안 길을 먼저 확인 → [[#더 할 곳 (2026-12-12)]] |
@@ -75,8 +75,8 @@ draft: false
 | --- | --- | --- | --- |
 | ★1 | 검색 기본: 첫 화면 제목 · 설명에 Struktogramm · Nassi-Shneiderman, 독일어 첫 화면(`lang="de"`, 독일어 제목 · 설명), sitemap에 앱 · 갤러리 · 사용법(세 언어), Google Search Console(과 Bing Webmaster) 등록 | 위 진단 | 코드는 새 회의실, 등록은 메인테이너 |
 | ★2 | 수업용 예제(버블 정렬 · 선형 탐색 · 최댓값 · 소수 판별 같은 학교 예제)와 알고리즘마다 따로 있는 갤러리 페이지(세 언어) | 학생은 "Struktogramm Bubblesort"처럼 알고리즘 이름으로 찾는다. 지금 갤러리는 앵커뿐 | 새 회의실 |
-| ★3 | [inf-schule.de](https://www.inf-schule.de/)의 "Rückmeldung geben"(의견 보내기) 양식으로 [Softwarewerkzeuge](https://www.inf-schule.de/infschule/softwarewerkzeuge)(소프트웨어 도구) 목록에 더해 달라고 청함 | 라인란트팔츠 주 교사 연수원(PL) · RPTU가 만드는 교사 · 학생용 정보 교재. 목록의 Struktogramm 도구는 Structorizer · Struktog 둘뿐(2026-12-12 Claude가 직접 확인). 양식은 이름 · 메일 · 페이지 · 글 | 초안 Claude, 보내기 메인테이너 |
-| ★4 | Claude 스킬 목록: [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code/blob/main/CONTRIBUTING.md)(웹 이슈 양식으로만, 한 번에 하나, 14일 넘게 커밋이 이어진 것이나 별 100 이상), [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills/blob/master/CONTRIBUTING.md)(PR, SKILL.md가 든 폴더와 README 한 줄, 제목 "Add [Skill Name] skill"), [claudemarketplaces.com](https://claudemarketplaces.com/)(무료 등록, 유료 "priority"는 하지 않음) | AI로 만든 것도 받지만 사람이 직접 제출해야 함. 무료로만 배포한다는 [[#방향]]과 맞음 | 초안 Claude, 제출 메인테이너 |
+| ★3 | [inf-schule.de](https://www.inf-schule.de/)의 "Rückmeldung geben"(의견 보내기) 양식으로 [Softwarewerkzeuge](https://www.inf-schule.de/infschule/softwarewerkzeuge)(소프트웨어 도구) 목록을 만드는 사람에게 알림 | 라인란트팔츠 주 교사 연수원(PL) · RPTU가 만드는 교사 · 학생용 정보 교재. 그 목록은 교재가 쓰는 도구의 소개이고 Struktogramm 도구는 Structorizer · Struktog 둘뿐(2026-12-12 Claude가 직접 확인). 양식은 Name · E-Mail · Seite · Rückmeldung → [[#초안 8: inf-schule 의견 양식]] | 초안 Claude, 보내기 메인테이너 |
+| 4 | Claude 스킬 목록: [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code/blob/main/CONTRIBUTING.md) | 2026-12-12 Claude가 다시 읽음. 웹 이슈 양식으로만, 한 번에 하나, 첫 커밋에서 14일이 지나고 그 뒤로도 커밋이 이어진 것(우리는 2026-10-07부터라 됨) 또는 별 100 이상. "자원은 코딩 에이전트가 썼어도 되지만 **추천은 사람이 써야 한다**", 광고가 아닌 한 줄 설명(1 ~ 3문장, 독자에게 말 걸지 않음, 이모지 없음). 관리자는 "만들고 → 쓰는 사람을 얻고 → 그다음에 내라"고 적었고, 우리 저장소는 별 3이다. 갈래는 "Documentation, Knowledge & Learning > Data Visualization"(다이어그램 스킬 Archify가 있는 곳). Claude가 설명을 써 주면 규칙에 어긋나므로, 메인테이너가 영어로 직접 쓰거나 별이 늘 때까지 미룸. 뺀 곳: [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills)(마지막 merge 2026-05, 열린 PR 200개 넘음), [claudemarketplaces.com](https://claudemarketplaces.com/submit)(이제 일반 등록도 돈을 내야 함) | 메인테이너 |
 | 5 | [informatik-bg.de](https://informatik-bg.de/programmieren/struktogramme) 운영자, Struktogramm 강의 YouTube 채널 몇 곳에 짧은 메일 | informatik-bg.de는 독일어 위키백과 문서의 Weblinks에 있는 교사 사이트로, Java 도구(hus Struktogrammer)와 Structorizer를 추천함. 설치 없이 태블릿 · 휴대폰에서도 도는 대안으로 말을 검. 연락처는 Impressum(아직 읽지 않음). 채널은 아직 고르지 않음 | 초안 Claude |
 | 6 | dev.to 교육 글 "NS 차트로 보는 알고리즘"(갤러리 그림), Hashnode에 같은 글(canonical), 한국어판은 velog | [dev.to의 AI 글 지침](https://dev.to/guidelines-for-ai-assisted-articles-on-dev): AI로 쓴 글은 `#ABotWroteThis` 태그나 본문의 한 줄로 밝히면 받고, 자기 제품 · 강의를 알리는 글은 받지 않음. 그래서 광고가 아니라 교육 글로. 태그는 넷까지(`#showdev` · `#algorithms` · `#opensource`) | 초안 Claude |
 | 7 | [bildungsserver.de 정보 과목](https://www.bildungsserver.de/Informatik-3727-de.html)의 "Link vorschlagen"(링크 제안) | 독일 전국 교사용 포털. 제안 길(`/eintragen.html`)은 에이전트가 보았으나 Claude가 다시 확인하지 못함. 올리기 전에 확인 | 확인부터 |
@@ -469,6 +469,30 @@ PR을 고른다(관리자가 메일보다 공개된 PR을 보기 쉽고, 우리 
 (한국어 대역: 안녕하세요. 이 PR은 "Algorithmen"의 Struktog 바로 다음에 AriadneNSD를 더합니다. 설치 · 가입 없이 브라우저에서 도는 무료 오픈 소스(Apache-2.0) Struktogramm 편집기이고, Structorizer 파일을 열고 저장합니다. 독일어 화면이 있습니다. 밝힘: 제가 만들었고, 독일어는 AI로 옮겼습니다. 목록에 맞지 않으면 닫아 주세요. 존칭 Sie는 [[#메일: 메일링 리스트 운영자 · GI 주별 모임 · ZUM]]과 같게.)
 
 PR은 메인테이너의 GitHub 계정으로 저장소를 fork해 README.md를 고치고 연다. 원하면 Claude가 fork · 커밋 · PR 만들기까지 `gh`로 하고, 열기 전에 메인테이너가 확인한다.
+
+## 초안 8: inf-schule 의견 양식
+
+[inf-schule.de](https://www.inf-schule.de/)는 라인란트팔츠 주 교사 연수원(PL)과 RPTU가 만드는 정보 교재(교사 · 학생용)다. [Software-Werkzeuge](https://www.inf-schule.de/infschule/softwarewerkzeuge)(소프트웨어 도구) 페이지는 "여기 교재에서 쓰는 도구"를 소개하는 목록이고, Struktogramm 도구는 Structorizer · Struktog 둘이다(2026-12-12 Claude가 페이지를 읽어 확인). 교재가 쓰는 도구의 목록이라 바로 더해 주리라 기대하지 않고, 교재를 만드는 사람에게 알리고 의견을 청하는 글로 쓴다.
+
+보내는 곳: 그 페이지 아래의 "Rückmeldung geben"(의견 보내기). 칸은 Name · E-Mail · Seite · Rückmeldung 넷이고 모두 채워야 한다(Seite에는 `infschule/softwarewerkzeuge`가 미리 들어 있음). 존칭 Sie는 [[#메일: 메일링 리스트 운영자 · GI 주별 모임 · ZUM]]과 같게. 학교 컴퓨터 · 설치 금지는 사용법 꼭지 안 [[#사용법 꼭지 안: 수업에서 쓰기 (Im Unterricht)]]과 같은 말이고, 태블릿에서 되는지는 확인하지 않아 넣지 않았다.
+
+| 칸 | 넣을 것 |
+| --- | --- |
+| Name | Seil Suh |
+| E-Mail | report@ariadnensd.com |
+| Seite | `infschule/softwarewerkzeuge` (그대로) |
+
+**Rückmeldung**
+
+| 보낼 글 | 한국어 대역 |
+| --- | --- |
+| Guten Tag, | 안녕하십니까. |
+| auf dieser Seite stellen Sie Structorizer und Struktog als Werkzeuge für Struktogramme vor. Ich möchte Ihnen ein weiteres kostenloses Werkzeug vorstellen, das ich selbst entwickelt habe: AriadneNSD (https://ariadnensd.com/), ein Struktogrammeditor angelehnt an DIN 66261. | 이 페이지는 Struktogramm 도구로 Structorizer와 Struktog를 소개합니다. 제가 직접 만든 무료 도구 하나를 더 알려 드리고 싶습니다. DIN 66261을 참고한 Struktogramm 편집기 AriadneNSD입니다. |
+| – läuft im Browser ohne Installation und ohne Anmeldung, also auch auf Schulrechnern, auf denen nichts installiert werden darf<br>– die Diagramme bleiben auf dem eigenen Rechner (kein Upload)<br>– öffnet Structorizer-Dateien (.nsd) und speichert sie wieder als .nsd, vorhandenes Material bleibt also nutzbar<br>– Export als PNG und PDF für Arbeitsblätter, Freigabelinks für Schülerinnen und Schüler<br>– deutsche Oberfläche und Anleitung: https://ariadnensd.com/manual/de/<br>– Open Source (Apache-2.0): https://github.com/reddiana/AriadneNSD | – 설치 · 가입 없이 브라우저에서 돌아, 아무것도 설치할 수 없는 학교 컴퓨터에서도 씀<br>– 다이어그램은 자기 컴퓨터에 남음(업로드 없음)<br>– Structorizer 파일(.nsd)을 열고 다시 .nsd로 저장하므로, 있던 자료를 그대로 씀<br>– 학습지용 PNG · PDF 내보내기, 학생에게 보낼 공유 링크<br>– 독일어 화면과 사용법<br>– 오픈 소스(Apache-2.0) |
+| Falls es zu Ihren Materialien passt, freue ich mich über eine Erwähnung – ebenso über jede Rückmeldung aus dem Unterricht. Die deutschen Texte wurden mit einer KI übersetzt; für Hinweise auf Fehler bin ich dankbar. | 교재에 맞는다면 소개해 주시면 기쁘겠고, 수업에서 써 보신 의견도 똑같이 반갑습니다. 독일어 문구는 AI로 옮겼기 때문에, 틀린 곳을 알려 주시면 감사하겠습니다. |
+| Mit freundlichen Grüßen<br>Seil Suh | 감사합니다. 서세일 |
+
+보낸 뒤 "올린 기록"에 한 줄. 답이 없으면 다시 보내지 않는다.
 
 ## 교사
 
