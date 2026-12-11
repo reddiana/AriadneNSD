@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="368" height="488" viewBox="0 0 368 488">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="f5a5d35d948441b4def563cd11213f2c1eb486a38375e74bd24100ac7a19c658"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "ko"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "소수 판별"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "입력: 자연수 n"
+        },
+        {
+          "id": "b2",
+          "kind": "if",
+          "text": "n < 2",
+          "yes": {
+            "id": "r1",
+            "body": [
+              {
+                "id": "b3",
+                "kind": "process",
+                "text": "소수 ← 거짓"
+              }
+            ]
+          },
+          "no": {
+            "id": "r2",
+            "body": [
+              {
+                "id": "b4",
+                "kind": "process",
+                "text": "소수 ← 참"
+              },
+              {
+                "id": "b5",
+                "kind": "process",
+                "text": "t ← 2"
+              },
+              {
+                "id": "b6",
+                "kind": "while",
+                "text": "t · t ≤ n인 동안",
+                "body": [
+                  {
+                    "id": "b7",
+                    "kind": "if",
+                    "text": "n mod t = 0",
+                    "yes": {
+                      "id": "r3",
+                      "body": [
+                        {
+                          "id": "b8",
+                          "kind": "process",
+                          "text": "소수 ← 거짓"
+                        },
+                        {
+                          "id": "b9",
+                          "kind": "exit",
+                          "text": "반복을 빠져나간다"
+                        }
+                      ]
+                    },
+                    "no": {
+                      "id": "r4",
+                      "body": [
+                        {
+                          "id": "b10",
+                          "kind": "process",
+                          "text": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "b11",
+                    "kind": "process",
+                    "text": "t ← t + 1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b12",
+          "kind": "if",
+          "text": "소수 = 참",
+          "yes": {
+            "id": "r5",
+            "body": [
+              {
+                "id": "b13",
+                "kind": "process",
+                "text": "출력: \"n은 소수다\""
+              }
+            ]
+          },
+          "no": {
+            "id": "r6",
+            "body": [
+              {
+                "id": "b14",
+                "kind": "process",
+                "text": "출력: \"n은 소수가 아니다\""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">소수 판별</tspan></text>
+<path d="M24 64 L344 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="320" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">입력: 자연수 n</text>
+<rect x="24" y="96" width="320" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 96 L119 144 L344 96" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="119" y="114" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n &lt; 2</text>
+<text x="30" y="139" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="338" y="139" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="24" y="144" width="95" height="240" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="164" font-size="13" fill="#151a22" xml:space="preserve">소수 ← 거짓</text>
+<rect x="119" y="144" width="225" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="129" y="164" font-size="13" fill="#151a22" xml:space="preserve">소수 ← 참</text>
+<rect x="119" y="176" width="225" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="129" y="196" font-size="13" fill="#151a22" xml:space="preserve">t ← 2</text>
+<rect x="119" y="208" width="225" height="176" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="129" y="228" font-size="13" fill="#151a22" xml:space="preserve">t · t ≤ n인 동안</text>
+<rect x="141" y="240" width="203" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M141 240 L290 288 L344 240" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="290" y="258" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n mod t = 0</text>
+<text x="147" y="283" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="338" y="283" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="141" y="288" width="149" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="151" y="308" font-size="13" fill="#151a22" xml:space="preserve">소수 ← 거짓</text>
+<rect x="141" y="320" width="149" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M155 320 L141 336 L155 352" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="165" y="340" font-size="13" fill="#151a22" xml:space="preserve">반복을 빠져나간다</text>
+<rect x="290" y="288" width="54" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="317" cy="320" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M312.5 324.5 L321.5 315.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="141" y="352" width="203" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="151" y="372" font-size="13" fill="#151a22" xml:space="preserve">t ← t + 1</text>
+<rect x="24" y="384" width="320" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 384 L161 432 L344 384" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="161" y="402" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">소수 = 참</text>
+<text x="30" y="427" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="338" y="427" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="24" y="432" width="137" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="452" font-size="13" fill="#151a22" xml:space="preserve">출력: "n은 소수다"</text>
+<rect x="161" y="432" width="183" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="171" y="452" font-size="13" fill="#151a22" xml:space="preserve">출력: "n은 소수가 아니다"</text>
+</g>
+</svg>

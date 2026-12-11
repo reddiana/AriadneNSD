@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="407" height="296" viewBox="0 0 407 296">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="7882d970dc4f72aff56d22373ba2897f8d68ed03e7d595cbf8c8e7b3d9ff04cd"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "en"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Linear search"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Input: array a of n numbers, value x"
+        },
+        {
+          "id": "b2",
+          "kind": "process",
+          "text": "i ← 1"
+        },
+        {
+          "id": "b3",
+          "kind": "while",
+          "text": "while i ≤ n and a[i] ≠ x",
+          "body": [
+            {
+              "id": "b4",
+              "kind": "process",
+              "text": "i ← i + 1"
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "kind": "if",
+          "text": "i ≤ n",
+          "yes": {
+            "id": "r1",
+            "body": [
+              {
+                "id": "b6",
+                "kind": "process",
+                "text": "Output: \"found at position\", i"
+              }
+            ]
+          },
+          "no": {
+            "id": "r2",
+            "body": [
+              {
+                "id": "b7",
+                "kind": "process",
+                "text": "Output: \"not found\""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Linear search</tspan></text>
+<path d="M24 64 L383 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="359" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Input: array a of n numbers, value x</text>
+<rect x="24" y="96" width="359" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">i ← 1</text>
+<rect x="24" y="128" width="359" height="64" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">while i ≤ n and a[i] ≠ x</text>
+<rect x="46" y="160" width="337" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="180" font-size="13" fill="#151a22" xml:space="preserve">i ← i + 1</text>
+<rect x="24" y="192" width="359" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 192 L239 240 L383 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="239" y="210" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i ≤ n</text>
+<text x="30" y="235" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="377" y="235" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="240" width="215" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="260" font-size="13" fill="#151a22" xml:space="preserve">Output: "found at position", i</text>
+<rect x="239" y="240" width="144" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="249" y="260" font-size="13" fill="#151a22" xml:space="preserve">Output: "not found"</text>
+</g>
+</svg>

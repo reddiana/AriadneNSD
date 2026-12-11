@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="662" height="296" viewBox="0 0 662 296">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="7ade8ab2c6537fa547597fdc0151996aa6cdd639955d6eaedc260b9bb80ec651"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "en"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Leap year"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Input: year"
+        },
+        {
+          "id": "b2",
+          "kind": "if",
+          "text": "year mod 4 = 0",
+          "yes": {
+            "id": "r1",
+            "body": [
+              {
+                "id": "b3",
+                "kind": "if",
+                "text": "year mod 100 = 0",
+                "yes": {
+                  "id": "r2",
+                  "body": [
+                    {
+                      "id": "b4",
+                      "kind": "if",
+                      "text": "year mod 400 = 0",
+                      "yes": {
+                        "id": "r3",
+                        "body": [
+                          {
+                            "id": "b5",
+                            "kind": "process",
+                            "text": "Output: \"leap year\""
+                          }
+                        ]
+                      },
+                      "no": {
+                        "id": "r4",
+                        "body": [
+                          {
+                            "id": "b6",
+                            "kind": "process",
+                            "text": "Output: \"no leap year\""
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "no": {
+                  "id": "r5",
+                  "body": [
+                    {
+                      "id": "b7",
+                      "kind": "process",
+                      "text": "Output: \"leap year\""
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "no": {
+            "id": "r6",
+            "body": [
+              {
+                "id": "b8",
+                "kind": "process",
+                "text": "Output: \"no leap year\""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Leap year</tspan></text>
+<path d="M24 64 L638 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="614" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Input: year</text>
+<rect x="24" y="96" width="614" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 96 L475 144 L638 96" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="475" y="114" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">year mod 4 = 0</text>
+<text x="30" y="139" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="632" y="139" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="144" width="451" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 144 L331 192 L475 144" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="331" y="162" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">year mod 100 = 0</text>
+<text x="30" y="187" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="469" y="187" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="192" width="307" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 192 L168 240 L331 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="168" y="210" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">year mod 400 = 0</text>
+<text x="30" y="235" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="325" y="235" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="240" width="144" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="260" font-size="13" fill="#151a22" xml:space="preserve">Output: "leap year"</text>
+<rect x="168" y="240" width="163" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="178" y="260" font-size="13" fill="#151a22" xml:space="preserve">Output: "no leap year"</text>
+<rect x="331" y="192" width="144" height="80" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="341" y="212" font-size="13" fill="#151a22" xml:space="preserve">Output: "leap year"</text>
+<rect x="475" y="144" width="163" height="128" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="485" y="164" font-size="13" fill="#151a22" xml:space="preserve">Output: "no leap year"</text>
+</g>
+</svg>

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="384" height="408" viewBox="0 0 384 408">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="77dfbbf22fa4b6bf9539431383a22960cb1246d2706575aa7b77caea978e7e98"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "ko"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "숫자 맞히기"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "비밀수 ← 1부터 100까지의 난수"
+        },
+        {
+          "id": "b2",
+          "kind": "process",
+          "text": "횟수 ← 0"
+        },
+        {
+          "id": "b3",
+          "kind": "doWhile",
+          "text": "추측 ≠ 비밀수인 동안",
+          "body": [
+            {
+              "id": "b4",
+              "kind": "process",
+              "text": "입력: 추측"
+            },
+            {
+              "id": "b5",
+              "kind": "process",
+              "text": "횟수 ← 횟수 + 1"
+            },
+            {
+              "id": "b6",
+              "kind": "if",
+              "text": "추측 < 비밀수",
+              "yes": {
+                "id": "r1",
+                "body": [
+                  {
+                    "id": "b7",
+                    "kind": "process",
+                    "text": "출력: \"너무 작다\""
+                  }
+                ]
+              },
+              "no": {
+                "id": "r2",
+                "body": [
+                  {
+                    "id": "b8",
+                    "kind": "if",
+                    "text": "추측 > 비밀수",
+                    "yes": {
+                      "id": "r3",
+                      "body": [
+                        {
+                          "id": "b9",
+                          "kind": "process",
+                          "text": "출력: \"너무 크다\""
+                        }
+                      ]
+                    },
+                    "no": {
+                      "id": "r4",
+                      "body": [
+                        {
+                          "id": "b10",
+                          "kind": "process",
+                          "text": ""
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b11",
+          "kind": "process",
+          "text": "출력: \"맞혔다! 시도 횟수:\", 횟수"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">숫자 맞히기</tspan></text>
+<path d="M24 64 L360 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="336" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">비밀수 ← 1부터 100까지의 난수</text>
+<rect x="24" y="96" width="336" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">횟수 ← 0</text>
+<rect x="24" y="128" width="336" height="224" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="340" font-size="13" fill="#151a22" xml:space="preserve">추측 ≠ 비밀수인 동안</text>
+<rect x="46" y="128" width="314" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="148" font-size="13" fill="#151a22" xml:space="preserve">입력: 추측</text>
+<rect x="46" y="160" width="314" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="180" font-size="13" fill="#151a22" xml:space="preserve">횟수 ← 횟수 + 1</text>
+<rect x="46" y="192" width="314" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 192 L177 240 L360 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="177" y="210" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">추측 &lt; 비밀수</text>
+<text x="52" y="235" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="354" y="235" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="46" y="240" width="131" height="80" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="260" font-size="13" fill="#151a22" xml:space="preserve">출력: "너무 작다"</text>
+<rect x="177" y="240" width="183" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M177 240 L308 288 L360 240" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="307.5" y="258" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">추측 &gt; 비밀수</text>
+<text x="183" y="283" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="354" y="283" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="177" y="288" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="187" y="308" font-size="13" fill="#151a22" xml:space="preserve">출력: "너무 크다"</text>
+<rect x="308" y="288" width="52" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="334" cy="304" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M329.5 308.5 L338.5 299.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="352" width="336" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="372" font-size="13" fill="#151a22" xml:space="preserve">출력: "맞혔다! 시도 횟수:", 횟수</text>
+</g>
+</svg>

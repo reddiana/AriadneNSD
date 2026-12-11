@@ -1,6 +1,9 @@
-// Builds the algorithm gallery (M70, option G3) into dist/: the English page dist/index.html
-// (/gallery/), the Korean one dist/ko/index.html (/gallery/ko/) and the German one
-// dist/de/index.html (/gallery/de/), the same split as the user guide (DR-0020). A list of the algorithms on the left, the selected diagram large on the right.
+// Builds the algorithm gallery (M70, option G3; one page per algorithm, M113) into dist/: the
+// English list page dist/index.html (/gallery/), the Korean one dist/ko/index.html (/gallery/ko/)
+// and the German one dist/de/index.html (/gallery/de/), the same split as the user guide
+// (DR-0020), and for every entry its own page <list page>/<id>/index.html (/gallery/kmp/,
+// /gallery/ko/kmp/ ...) so a search for "Struktogramm Bubblesort" finds it. A list of the
+// algorithms on the left, the selected diagram large on the right.
 //
 // The entries come from generated/gallery.json and the pictures from generated/*.ns.svg, which
 // `pnpm --filter @ariadne-nsd/web gallery-images` writes. They are read here at build time, so a
@@ -16,21 +19,32 @@ const diaryAssets = new URL('../../../diary/assets/', root);
 const site = 'https://ariadnensd.com';
 const github = 'https://github.com/reddiana/AriadneNSD';
 /** Selected when the address has no hash (or one that names no entry). */
-const defaultId = 'dijkstra';
-const categories = ['classic', 'hard', 'fun'];
+const defaultId = 'bubble-sort';
+const categories = ['school', 'classic', 'hard', 'fun'];
 /** The page languages, English first; each page links to the others under these names. */
 const langs = ['en', 'ko', 'de'];
 const langNames = { en: 'English', ko: '한국어', de: 'Deutsch' };
 const ogLocales = { en: 'en_US', ko: 'ko_KR', de: 'de_DE' };
 
+/** A sentence for the meta description: `what` may or may not end with its own period. */
+const sentence = (what) => {
+  const trimmed = what.trim();
+  return /[.!?。]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+};
+
 const text = {
   en: {
     title: 'Algorithm Gallery',
     description: (n) =>
-      `${n} algorithms, from binary search to Raft, drawn as Nassi–Shneiderman diagrams. Open any of them in the AriadneNSD editor and change it.`,
+      `${n} algorithms, from bubble sort to Raft, drawn as Nassi–Shneiderman diagrams. Open any of them in the AriadneNSD editor and change it.`,
     lead: (n) =>
-      `${n} algorithms, from binary search to Raft, drawn as Nassi–Shneiderman diagrams (NS diagrams). Open any of them in the editor and change it.`,
-    category: { classic: 'Classics', hard: 'The hard ones', fun: 'For fun' },
+      `${n} algorithms, from bubble sort to Raft, drawn as Nassi–Shneiderman diagrams (NS diagrams). Open any of them in the editor and change it.`,
+    category: {
+      school: 'For the classroom',
+      classic: 'Classics',
+      hard: 'The hard ones',
+      fun: 'For fun',
+    },
     listLabel: 'Algorithms',
     pick: 'Algorithm',
     keys: '↑ ↓ to browse',
@@ -40,6 +54,10 @@ const text = {
       'An .ns.svg file is a picture that shows anywhere, and AriadneNSD opens it again for editing.',
     wide: 'Wide diagram: scroll sideways.',
     alt: (name) => `${name}, as a Nassi–Shneiderman diagram`,
+    heading: (name) => `${name} as a Nassi–Shneiderman diagram`,
+    entryDescription: (name, what) =>
+      `${name} as a Nassi–Shneiderman diagram (NS chart): ${sentence(what)} Open it in the editor and change it, or download it as a picture.`,
+    how: 'How it works',
     editor: 'Editor',
     guide: 'User guide',
     privacy: 'Privacy',
@@ -48,10 +66,10 @@ const text = {
   ko: {
     title: '알고리즘 갤러리',
     description: (n) =>
-      `이진 탐색부터 Raft까지 알고리즘 ${n}개를 NS 차트(Nassi–Shneiderman 다이어그램)로 그렸습니다. 어느 것이든 AriadneNSD 편집기에서 열어 고쳐 볼 수 있습니다.`,
+      `버블 정렬부터 Raft까지 알고리즘 ${n}개를 NS 차트(Nassi–Shneiderman 다이어그램)로 그렸습니다. 어느 것이든 AriadneNSD 편집기에서 열어 고쳐 볼 수 있습니다.`,
     lead: (n) =>
-      `이진 탐색부터 Raft까지 알고리즘 ${n}개를 NS 차트(Nassi–Shneiderman 다이어그램)로 그렸습니다. 어느 것이든 편집기에서 열어 고쳐 볼 수 있습니다.`,
-    category: { classic: '고전', hard: '어려운 것', fun: '재미' },
+      `버블 정렬부터 Raft까지 알고리즘 ${n}개를 NS 차트(Nassi–Shneiderman 다이어그램)로 그렸습니다. 어느 것이든 편집기에서 열어 고쳐 볼 수 있습니다.`,
+    category: { school: '수업용', classic: '고전', hard: '어려운 것', fun: '재미' },
     listLabel: '알고리즘',
     pick: '알고리즘',
     keys: '↑ ↓ 로 넘겨 보기',
@@ -61,6 +79,10 @@ const text = {
       '.ns.svg 파일은 어디서나 보이는 그림이면서, AriadneNSD에서 다시 열어 편집할 수 있습니다.',
     wide: '넓은 그림: 옆으로 스크롤해 보세요.',
     alt: (name) => `${name}의 NS 차트`,
+    heading: (name) => `${name} NS 차트`,
+    entryDescription: (name, what) =>
+      `NS 차트로 그린 ${name}: ${sentence(what)} 편집기에서 열어 고치거나 그림으로 받으세요.`,
+    how: '이렇게 동작합니다',
     editor: '편집기',
     guide: '사용법',
     privacy: '개인정보 처리방침',
@@ -69,10 +91,15 @@ const text = {
   de: {
     title: 'Algorithmengalerie',
     description: (n) =>
-      `${n} Algorithmen, von der binären Suche bis Raft, als Struktogramme (Nassi-Shneiderman-Diagramme) gezeichnet. Öffnen Sie einen beliebigen davon im Editor AriadneNSD und passen Sie ihn an.`,
+      `${n} Algorithmen, von Bubblesort bis Raft, als Struktogramme (Nassi-Shneiderman-Diagramme) gezeichnet. Öffnen Sie einen beliebigen davon im Editor AriadneNSD und passen Sie ihn an.`,
     lead: (n) =>
-      `${n} Algorithmen, von der binären Suche bis Raft, als Struktogramme (Nassi-Shneiderman-Diagramme) gezeichnet. Öffnen Sie einen beliebigen davon im Editor und passen Sie ihn an.`,
-    category: { classic: 'Klassiker', hard: 'Anspruchsvoll', fun: 'Zum Spaß' },
+      `${n} Algorithmen, von Bubblesort bis Raft, als Struktogramme (Nassi-Shneiderman-Diagramme) gezeichnet. Öffnen Sie einen beliebigen davon im Editor und passen Sie ihn an.`,
+    category: {
+      school: 'Für den Unterricht',
+      classic: 'Klassiker',
+      hard: 'Anspruchsvoll',
+      fun: 'Zum Spaß',
+    },
     listLabel: 'Algorithmen',
     pick: 'Algorithmus',
     keys: '↑ ↓ zum Blättern',
@@ -82,6 +109,10 @@ const text = {
       'Eine .ns.svg-Datei ist ein Bild, das überall angezeigt wird, und AriadneNSD öffnet sie wieder zum Bearbeiten.',
     wide: 'Breites Diagramm: seitlich scrollen.',
     alt: (name) => `${name} als Struktogramm`,
+    heading: (name) => `${name} als Struktogramm`,
+    entryDescription: (name, what) =>
+      `${name} als Struktogramm (Nassi-Shneiderman-Diagramm): ${sentence(what)} Im Editor öffnen und anpassen oder als Bild herunterladen.`,
+    how: 'So funktioniert es',
     editor: 'Editor',
     guide: 'Benutzerhandbuch',
     privacy: 'Datenschutz',
@@ -89,39 +120,37 @@ const text = {
   },
 };
 
-/** Where each page sits, relative paths from it, and its absolute address. */
-const pages = [
-  {
-    lang: 'en',
-    out: 'index.html',
-    up: '',
-    app: '../',
-    manual: '../manual/',
-    privacy: '../privacy/',
-    url: `${site}/gallery/`,
-  },
-  {
-    lang: 'ko',
-    out: 'ko/index.html',
-    up: '../',
-    app: '../../',
-    manual: '../../manual/ko/',
-    privacy: '../../privacy/ko/',
-    url: `${site}/gallery/ko/`,
-  },
-  {
-    lang: 'de',
-    out: 'de/index.html',
-    up: '../',
-    app: '../../',
-    manual: '../../manual/de/',
-    privacy: '../../privacy/de/',
-    url: `${site}/gallery/de/`,
-  },
-];
+/** The folder of a language's pages under /gallery/. */
+const langDir = (lang) => (lang === 'en' ? '' : `${lang}/`);
 
-/** The relative address of the page in `lang` from `page`. */
-const pathTo = (page, lang) => `${page.up}${lang === 'en' ? '' : `${lang}/`}` || './';
+/**
+ * Where a page sits, relative paths from it, and its absolute address. A list page (no `entry`)
+ * is /gallery/, /gallery/ko/ or /gallery/de/ and shows the default entry; an algorithm page is
+ * <list page>/<id>/ and one level deeper, so every relative path gets one more `../`.
+ */
+function pageOf(lang, entry) {
+  const up = '../'.repeat((lang === 'en' ? 0 : 1) + (entry === undefined ? 0 : 1));
+  const guide = lang === 'en' ? '' : `${lang}/`;
+  return {
+    lang,
+    entry,
+    out: `${langDir(lang)}${entry === undefined ? '' : `${entry.id}/`}index.html`,
+    up,
+    app: `${up}../`,
+    manual: `${up}../manual/${guide}`,
+    privacy: `${up}../privacy/${guide}`,
+    url: `${site}/gallery/${langDir(lang)}${entry === undefined ? '' : `${entry.id}/`}`,
+  };
+}
+
+/** The absolute address of the page of `entry` (or the list page) in `lang`. */
+const urlOf = (lang, entry) => pageOf(lang, entry).url;
+
+/** The relative address of the list page in `lang` from `page`. */
+const pathTo = (page, lang) => `${page.up}${langDir(lang)}` || './';
+
+/** The relative address of an algorithm page in the language of `page`: its sibling folder. */
+const entryHref = (page, id) => `${page.entry === undefined ? '' : '../'}${id}/`;
 
 const escapeHtml = (value) =>
   String(value)
@@ -145,6 +174,9 @@ async function readEntries() {
           throw new Error(`gallery.json: ${entry.id} has no ${field}.${lang}`);
         }
       }
+      if (entry.how !== undefined && typeof entry.how[lang] !== 'string') {
+        throw new Error(`gallery.json: ${entry.id} has how but no how.${lang}`);
+      }
       if (typeof entry.sizes?.[lang]?.width !== 'number') {
         throw new Error(`gallery.json: ${entry.id} has no sizes.${lang}`);
       }
@@ -165,7 +197,8 @@ function render(page, entries, css, script) {
 
   const item = (entry) => {
     const size = entry.sizes[page.lang];
-    return `<li><a href="#${escapeHtml(entry.id)}" data-id="${escapeHtml(entry.id)}" data-what="${escapeHtml(entry.what[page.lang])}" data-file="${page.up}files/${escapeHtml(entry.files[page.lang])}" data-link="${escapeHtml(entry.links[page.lang])}" data-w="${String(size.width)}" data-h="${String(size.height)}">${escapeHtml(entry.name[page.lang])}</a></li>`;
+    const how = entry.how?.[page.lang];
+    return `<li><a href="${escapeHtml(entryHref(page, entry.id))}" data-id="${escapeHtml(entry.id)}" data-what="${escapeHtml(entry.what[page.lang])}"${how === undefined ? '' : ` data-how="${escapeHtml(how)}"`} data-file="${page.up}files/${escapeHtml(entry.files[page.lang])}" data-link="${escapeHtml(entry.links[page.lang])}" data-w="${String(size.width)}" data-h="${String(size.height)}">${escapeHtml(entry.name[page.lang])}</a></li>`;
   };
   const list = groups
     .map(
@@ -185,36 +218,45 @@ function render(page, entries, css, script) {
     )
     .join('');
 
-  const first = entries.find((entry) => entry.id === defaultId);
+  const algorithm = page.entry !== undefined;
+  const first = page.entry ?? entries.find((entry) => entry.id === defaultId);
+  const firstName = first.name[page.lang];
   const firstSize = first.sizes[page.lang];
   const firstFile = `${page.up}files/${first.files[page.lang]}`;
-  const description = t.description(n);
+  const firstHow = first.how?.[page.lang];
+  const pageTitle = `${algorithm ? t.heading(firstName) : t.title} – AriadneNSD`;
+  const description = algorithm
+    ? t.entryDescription(firstName, first.what[page.lang])
+    : t.description(n);
   const ogImage = `${site}/gallery/og-image.png`;
-  const others = pages.filter((p) => p.lang !== page.lang);
-  const alternates = others
-    .map((p) => `<link rel="alternate" hreflang="${p.lang}" href="${p.url}" />`)
+  const others = langs.filter((lang) => lang !== page.lang);
+  const alternates = langs
+    .map((lang) => `<link rel="alternate" hreflang="${lang}" href="${urlOf(lang, page.entry)}" />`)
+    .concat(`<link rel="alternate" hreflang="x-default" href="${urlOf('en', page.entry)}" />`)
     .join('\n');
   const langLinks = others
-    .map(
-      (p) =>
-        `<a class="lang" href="${pathTo(page, p.lang)}" hreflang="${p.lang}" lang="${p.lang}">${escapeHtml(langNames[p.lang])}</a>`,
-    )
+    .map((lang) => {
+      const base = pathTo(page, lang);
+      const href = algorithm ? `${base}${first.id}/` : base;
+      return `<a class="lang" href="${href}" hreflang="${lang}" lang="${lang}" data-base="${base}">${escapeHtml(langNames[lang])}</a>`;
+    })
     .join('');
+  const listHref = algorithm ? '../' : './';
+  const heading = algorithm ? 'h1' : 'h2';
 
   return `<!doctype html>
 <html lang="${page.lang}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${escapeHtml(t.title)} – AriadneNSD</title>
+<title>${escapeHtml(pageTitle)}</title>
 <meta name="description" content="${escapeHtml(description)}" />
 <link rel="canonical" href="${page.url}" />
-<link rel="alternate" hreflang="${page.lang}" href="${page.url}" />
 ${alternates}
 <link rel="icon" href="${page.up}logo.svg" type="image/svg+xml" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="AriadneNSD" />
-<meta property="og:title" content="${escapeHtml(t.title)} – AriadneNSD" />
+<meta property="og:title" content="${escapeHtml(pageTitle)}" />
 <meta property="og:description" content="${escapeHtml(description)}" />
 <meta property="og:url" content="${page.url}" />
 <meta property="og:image" content="${ogImage}" />
@@ -222,7 +264,7 @@ ${alternates}
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="${ogLocales[page.lang]}" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="${escapeHtml(t.title)} – AriadneNSD" />
+<meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
 <meta name="twitter:description" content="${escapeHtml(description)}" />
 <meta name="twitter:image" content="${ogImage}" />
 <style>
@@ -234,19 +276,18 @@ ${css.trim()}
 <a class="brand" href="${page.app}"><img src="${page.up}logo.svg" width="30" height="30" alt="" /><img class="word" src="${page.up}wordmark.svg" width="149" height="19" alt="AriadneNSD" /></a>
 <nav class="links"><a href="${page.app}">${escapeHtml(t.editor)}</a><a href="${page.manual}">${escapeHtml(t.guide)}</a><a href="${github}">GitHub</a>${langLinks}</nav>
 </header>
-<div class="intro">
-<h1>${escapeHtml(t.title)}</h1>
-<p class="lead">${escapeHtml(t.lead(n))}</p>
+<div class="intro${algorithm ? ' crumb' : ''}" id="intro">
+${algorithm ? `<p><a href="${listHref}">${escapeHtml(t.title)}</a></p>` : `<h1>${escapeHtml(t.title)}</h1>\n<p class="lead">${escapeHtml(t.lead(n))}</p>`}
 </div>
 <div class="split">
 <nav class="list" aria-label="${escapeHtml(t.listLabel)}">
 ${list}
 <p class="keys" aria-hidden="true">${escapeHtml(t.keys)}</p>
 </nav>
-<main class="view">
+<main class="view" data-list="${listHref}">
 <label class="pick"><span>${escapeHtml(t.pick)}</span><select>${options}</select></label>
 <div class="head">
-<h2 id="name">${escapeHtml(first.name[page.lang])}</h2>
+<${heading} id="name">${escapeHtml(algorithm ? t.heading(firstName) : firstName)}</${heading}>
 <p id="what">${escapeHtml(first.what[page.lang])}</p>
 </div>
 <div class="actions">
@@ -258,6 +299,10 @@ ${list}
 <img id="diagram" width="${String(firstSize.width)}" height="${String(firstSize.height)}" alt="${escapeHtml(t.alt(first.name[page.lang]))}" />
 <noscript><img src="${escapeHtml(firstFile)}" width="${String(firstSize.width)}" height="${String(firstSize.height)}" alt="${escapeHtml(t.alt(first.name[page.lang]))}" /></noscript>
 </div>
+<section class="how" id="how"${firstHow === undefined ? ' hidden' : ''}>
+<h2>${escapeHtml(t.how)}</h2>
+<p id="how-text">${escapeHtml(firstHow ?? '')}</p>
+</section>
 <p class="about">${escapeHtml(t.about)}</p>
 </main>
 </div>
@@ -266,7 +311,14 @@ ${list}
 <p><a href="${page.app}">${escapeHtml(t.editor)}</a> · <a href="${page.manual}">${escapeHtml(t.guide)}</a> · <a href="${github}">GitHub</a> · <a href="${page.privacy}">${escapeHtml(t.privacy)}</a></p>
 </footer>
 <script>
-const galleryText = ${JSON.stringify({ title: `${t.title} – AriadneNSD`, alt: t.alt('{name}'), defaultId })};
+const galleryText = ${JSON.stringify({
+    title: t.title,
+    lead: t.lead(n),
+    suffix: ' – AriadneNSD',
+    heading: t.heading('{name}'),
+    alt: t.alt('{name}'),
+    defaultId,
+  })};
 ${script.trim()}
 </script>
 <!-- Cloudflare Web Analytics: counts page views without cookies. Loaded only on the real site, never on localhost or in tests. -->
@@ -307,7 +359,7 @@ await mkdir(dist, { recursive: true });
 for (const name of await readdir(dist)) {
   await rm(new URL(name, dist), { recursive: true, force: true });
 }
-for (const folder of ['ko/', 'de/', 'files/']) {
+for (const folder of ['files/']) {
   await mkdir(new URL(folder, dist), { recursive: true });
 }
 for (const entry of entries) {
@@ -322,9 +374,16 @@ await cp(
   new URL('wordmark.svg', dist),
 );
 await cp(new URL('pages/og-image.png', root), new URL('og-image.png', dist));
-for (const page of pages) {
-  await writeFile(new URL(page.out, dist), render(page, entries, css, script));
+let count = 0;
+for (const lang of langs) {
+  const listed = [undefined, ...entries];
+  for (const entry of listed) {
+    const page = pageOf(lang, entry);
+    await mkdir(new URL('./', new URL(page.out, dist)), { recursive: true });
+    await writeFile(new URL(page.out, dist), render(page, entries, css, script));
+    count += 1;
+  }
 }
 process.stdout.write(
-  `gallery: ${String(entries.length)} entries → dist/index.html (en), dist/ko/index.html (ko), dist/de/index.html (de)\n`,
+  `gallery: ${String(entries.length)} entries → ${String(count)} pages (a list page and an algorithm page per entry, in en, ko and de)\n`,
 );

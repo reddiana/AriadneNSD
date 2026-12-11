@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="472" height="296" viewBox="0 0 472 296">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="f58734ce9cc69545ea53fa6272b2ce992b7b199277c3e05ce6bb55b9bf61d166"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "de"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Lineare Suche"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Eingabe: Feld a mit n Zahlen, gesuchter Wert x"
+        },
+        {
+          "id": "b2",
+          "kind": "process",
+          "text": "i ← 1"
+        },
+        {
+          "id": "b3",
+          "kind": "while",
+          "text": "solange i ≤ n und a[i] ≠ x",
+          "body": [
+            {
+              "id": "b4",
+              "kind": "process",
+              "text": "i ← i + 1"
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "kind": "if",
+          "text": "i ≤ n",
+          "yes": {
+            "id": "r1",
+            "body": [
+              {
+                "id": "b6",
+                "kind": "process",
+                "text": "Ausgabe: \"gefunden an Position\", i"
+              }
+            ]
+          },
+          "no": {
+            "id": "r2",
+            "body": [
+              {
+                "id": "b7",
+                "kind": "process",
+                "text": "Ausgabe: \"nicht gefunden\""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Lineare Suche</tspan></text>
+<path d="M24 64 L448 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="424" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Eingabe: Feld a mit n Zahlen, gesuchter Wert x</text>
+<rect x="24" y="96" width="424" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">i ← 1</text>
+<rect x="24" y="128" width="424" height="64" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">solange i ≤ n und a[i] ≠ x</text>
+<rect x="46" y="160" width="402" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="180" font-size="13" fill="#151a22" xml:space="preserve">i ← i + 1</text>
+<rect x="24" y="192" width="424" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 192 L265 240 L448 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="265" y="210" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i ≤ n</text>
+<text x="30" y="235" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="442" y="235" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="24" y="240" width="241" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="260" font-size="13" fill="#151a22" xml:space="preserve">Ausgabe: "gefunden an Position", i</text>
+<rect x="265" y="240" width="183" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="275" y="260" font-size="13" fill="#151a22" xml:space="preserve">Ausgabe: "nicht gefunden"</text>
+</g>
+</svg>

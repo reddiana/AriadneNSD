@@ -12,6 +12,8 @@ type Entry = {
   name: Record<Lang, string>;
   files: Record<Lang, string>;
   links: Record<Lang, string>;
+  what: Record<Lang, string>;
+  how?: Record<Lang, string>;
 };
 
 const here = new URL('./', import.meta.url);
@@ -25,6 +27,11 @@ const pages: { lang: Lang; path: string }[] = [
   { lang: 'de', path: 'de/index.html' },
 ];
 const html = {} as Record<Lang, string>;
+const langs: Lang[] = ['en', 'ko', 'de'];
+/** The folder of a language's pages under the gallery. */
+const folder = (lang: Lang) => (lang === 'en' ? '' : `${lang}/`);
+const entryHtml = (lang: Lang, id: string) =>
+  readFileSync(new URL(`${folder(lang)}${id}/index.html`, dist), 'utf8');
 
 const decode = (value: string) =>
   value
@@ -49,7 +56,7 @@ describe('gallery build', () => {
     for (const { lang } of pages) {
       for (const entry of entries) {
         const anchor = new RegExp(
-          String.raw`<a href="#${entry.id}" data-id="${entry.id}"[^>]*>([^<]*)</a>`,
+          String.raw`<a href="(?:\.\./)?${entry.id}/" data-id="${entry.id}"[^>]*>([^<]*)</a>`,
         );
         expect(decode(anchor.exec(html[lang])?.[1] ?? ''), `${lang} ${entry.id}`).toBe(
           entry.name[lang],
@@ -123,5 +130,156 @@ describe('gallery build', () => {
     expect(html.en).toContain('<a href="../privacy/">Privacy</a></p>');
     expect(html.ko).toContain('<a href="../../privacy/ko/">개인정보 처리방침</a></p>');
     expect(html.de).toContain('<a href="../../privacy/de/">Datenschutz</a></p>');
+  });
+
+  it('T-3000: every entry has a page of its own in each language, next to the list pages', () => {
+    expect(entries.length).toBeGreaterThanOrEqual(35);
+    let count = 0;
+    for (const entry of entries) {
+      for (const lang of langs) {
+        const file = new URL(`${folder(lang)}${entry.id}/index.html`, dist);
+        expect(existsSync(file), `${lang} ${entry.id}`).toBe(true);
+        count += 1;
+      }
+    }
+    expect(count).toBe(entries.length * 3);
+    for (const { path } of pages) expect(existsSync(new URL(path, dist)), path).toBe(true);
+  });
+
+  it('T-3001: an algorithm page has its own title, h1, description, canonical, hreflang alternates and social tags', () => {
+    const suffix = ' – AriadneNSD';
+    const headings: Record<Lang, (name: string) => string> = {
+      en: (name) => `${name} as a Nassi–Shneiderman diagram`,
+      ko: (name) => `${name} NS 차트`,
+      de: (name) => `${name} als Struktogramm`,
+    };
+    for (const entry of entries) {
+      for (const lang of langs) {
+        const page = entryHtml(lang, entry.id);
+        const heading = headings[lang](entry.name[lang]);
+        const label = `${lang} ${entry.id}`;
+        expect(decode(/<title>([^<]*)<\/title>/.exec(page)?.[1] ?? ''), label).toBe(
+          heading + suffix,
+        );
+        expect(decode(/<h1 id="name">([^<]*)<\/h1>/.exec(page)?.[1] ?? ''), label).toBe(heading);
+        expect(page.match(/<h1[ >]/g), label).toHaveLength(1);
+        const description = decode(/name="description" content="([^"]*)"/.exec(page)?.[1] ?? '');
+        expect(description, label).toContain(entry.name[lang]);
+        expect(description, label).toContain(entry.what[lang].replace(/[.!?]$/, ''));
+        expect(description, label).not.toMatch(/[.!?]\.|:\s*:/);
+        for (const tag of ['og:title', 'twitter:title']) {
+          expect(page, label).toContain(`content="${heading}${suffix}"`);
+          expect(page, label).toContain(tag);
+        }
+        const url = `https://ariadnensd.com/gallery/${folder(lang)}${entry.id}/`;
+        expect(page, label).toContain(`<link rel="canonical" href="${url}" />`);
+        expect(page, label).toContain(`<meta property="og:url" content="${url}" />`);
+        for (const other of langs) {
+          expect(page, label).toContain(
+            `<link rel="alternate" hreflang="${other}" href="https://ariadnensd.com/gallery/${folder(other)}${entry.id}/" />`,
+          );
+        }
+        expect(page, label).toContain(
+          `<link rel="alternate" hreflang="x-default" href="https://ariadnensd.com/gallery/${entry.id}/" />`,
+        );
+        expect(page, label).toContain(
+          '<meta property="og:image" content="https://ariadnensd.com/gallery/og-image.png" />',
+        );
+      }
+    }
+  });
+
+  it('T-3002: the relative paths of the deep pages reach the files, logo, app, user guide, privacy policy and the other pages', () => {
+    for (const entry of entries) {
+      for (const lang of langs) {
+        const label = `${lang} ${entry.id}`;
+        const page = entryHtml(lang, entry.id);
+        const base = new URL(`${folder(lang)}${entry.id}/index.html`, dist);
+        const up = lang === 'en' ? '../' : '../../';
+        expect(page, label).toContain(`<link rel="icon" href="${up}logo.svg"`);
+        expect(page, label).toContain(`<img class="word" src="${up}wordmark.svg"`);
+        expect(page, label).toContain(`data-file="${up}files/${entry.files[lang]}"`);
+        expect(page, label).toContain(`<a class="brand" href="${up}../">`);
+        expect(page, label).toContain(
+          `<a href="${up}../manual/${lang === 'en' ? '' : `${lang}/`}">`,
+        );
+        expect(page, label).toContain(
+          `<a href="${up}../privacy/${lang === 'en' ? '' : `${lang}/`}">`,
+        );
+        // The gallery's own files and pages exist; the app, guide and policy lie outside dist.
+        const targets = [
+          ...attributes(page, 'src'),
+          ...attributes(page, 'href'),
+          ...attributes(page, 'data-file'),
+        ].filter((target) => !/^(https?:|#)/.test(target));
+        for (const target of targets) {
+          const url = new URL(target, base);
+          if (!url.href.startsWith(dist.href)) continue;
+          const file = url.pathname.endsWith('/') ? new URL('index.html', url) : url;
+          expect(existsSync(file), `${label}: ${target}`).toBe(true);
+        }
+        // The list links lead to the sibling folders, the language links to the same entry.
+        expect(page, label).toContain(`<a href="../${entry.id}/" data-id="${entry.id}"`);
+        for (const other of langs.filter((l) => l !== lang)) {
+          expect(page, label).toContain(`<a class="lang" href="${up}${folder(other)}${entry.id}/"`);
+        }
+      }
+    }
+  });
+
+  it('T-3003: the "how it works" section is in the HTML of the pages of the entries that have a "how", and only shown there', () => {
+    const headings: Record<Lang, string> = {
+      en: 'How it works',
+      ko: '이렇게 동작합니다',
+      de: 'So funktioniert es',
+    };
+    expect(entries.filter((entry) => entry.how !== undefined).length).toBeGreaterThan(0);
+    for (const entry of entries) {
+      for (const lang of langs) {
+        const label = `${lang} ${entry.id}`;
+        const page = entryHtml(lang, entry.id);
+        const section =
+          /<section class="how" id="how"( hidden)?>\s*<h2>([^<]*)<\/h2>\s*<p id="how-text">([^<]*)<\/p>/.exec(
+            page,
+          );
+        expect(section, label).not.toBeNull();
+        expect(decode(section?.[2] ?? ''), label).toBe(headings[lang]);
+        if (entry.how === undefined) {
+          expect(section?.[1], label).toBe(' hidden');
+          expect(section?.[3], label).toBe('');
+        } else {
+          expect(section?.[1], label).toBeUndefined();
+          expect(decode(section?.[3] ?? ''), label).toBe(entry.how[lang]);
+          expect(page, label).toContain(
+            `data-how="${entry.how[lang].replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')}"`,
+          );
+        }
+      }
+    }
+  });
+
+  it('T-3004: a list page keeps the intro h1 and shows bubble sort; an algorithm page has the title as a small line back to the list', () => {
+    for (const { lang } of pages) {
+      expect(html[lang].match(/<h1[ >]/g), lang).toHaveLength(1);
+      expect(html[lang]).toContain('<div class="intro" id="intro">\n<h1>');
+      expect(html[lang]).toContain('<h2 id="name">');
+      expect(html[lang]).toContain('data-id="bubble-sort"');
+      expect(html[lang]).toMatch(
+        /bubble sort to Raft|버블 정렬부터 Raft까지|von Bubblesort bis Raft/,
+      );
+      expect(html[lang]).not.toMatch(
+        /binary search to Raft|이진 탐색부터 Raft|von der binären Suche bis Raft/,
+      );
+      const bubble = entries.find((entry) => entry.id === 'bubble-sort');
+      expect(html[lang]).toContain(`id="name">${bubble?.name[lang] ?? ''}</h2>`);
+      const algorithm = entryHtml(lang, 'kmp');
+      expect(algorithm).toContain('<div class="intro crumb" id="intro">\n<p><a href="');
+      expect(algorithm).not.toContain('class="lead"');
+    }
+    expect(entryHtml('de', 'kmp')).toContain(
+      '<div class="intro crumb" id="intro">\n<p><a href="../">Algorithmengalerie</a></p>',
+    );
+    expect(entryHtml('ko', 'kmp')).toContain('<a href="../">알고리즘 갤러리</a>');
+    expect(entryHtml('en', 'kmp')).toContain('<a href="../">Algorithm Gallery</a>');
   });
 });

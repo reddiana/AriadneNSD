@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="485" height="488" viewBox="0 0 485 488">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="27035e328f4b7f4b1d4e6a0265516c67af26e428f49b82e40ad87e18a3e71559"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "de"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Primzahltest"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Eingabe: natürliche Zahl n"
+        },
+        {
+          "id": "b2",
+          "kind": "if",
+          "text": "n < 2",
+          "yes": {
+            "id": "r1",
+            "body": [
+              {
+                "id": "b3",
+                "kind": "process",
+                "text": "prim ← falsch"
+              }
+            ]
+          },
+          "no": {
+            "id": "r2",
+            "body": [
+              {
+                "id": "b4",
+                "kind": "process",
+                "text": "prim ← wahr"
+              },
+              {
+                "id": "b5",
+                "kind": "process",
+                "text": "t ← 2"
+              },
+              {
+                "id": "b6",
+                "kind": "while",
+                "text": "solange t · t ≤ n",
+                "body": [
+                  {
+                    "id": "b7",
+                    "kind": "if",
+                    "text": "n mod t = 0",
+                    "yes": {
+                      "id": "r3",
+                      "body": [
+                        {
+                          "id": "b8",
+                          "kind": "process",
+                          "text": "prim ← falsch"
+                        },
+                        {
+                          "id": "b9",
+                          "kind": "exit",
+                          "text": "Schleife verlassen"
+                        }
+                      ]
+                    },
+                    "no": {
+                      "id": "r4",
+                      "body": [
+                        {
+                          "id": "b10",
+                          "kind": "process",
+                          "text": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "b11",
+                    "kind": "process",
+                    "text": "t ← t + 1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b12",
+          "kind": "if",
+          "text": "prim = wahr",
+          "yes": {
+            "id": "r5",
+            "body": [
+              {
+                "id": "b13",
+                "kind": "process",
+                "text": "Ausgabe: \"n ist eine Primzahl\""
+              }
+            ]
+          },
+          "no": {
+            "id": "r6",
+            "body": [
+              {
+                "id": "b14",
+                "kind": "process",
+                "text": "Ausgabe: \"n ist keine Primzahl\""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Primzahltest</tspan></text>
+<path d="M24 64 L461 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="437" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Eingabe: natürliche Zahl n</text>
+<rect x="24" y="96" width="437" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 96 L163 144 L461 96" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="163" y="114" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n &lt; 2</text>
+<text x="30" y="139" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="455" y="139" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="24" y="144" width="139" height="240" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="164" font-size="13" fill="#151a22" xml:space="preserve">prim ← falsch</text>
+<rect x="163" y="144" width="298" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="173" y="164" font-size="13" fill="#151a22" xml:space="preserve">prim ← wahr</text>
+<rect x="163" y="176" width="298" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="173" y="196" font-size="13" fill="#151a22" xml:space="preserve">t ← 2</text>
+<rect x="163" y="208" width="298" height="176" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="173" y="228" font-size="13" fill="#151a22" xml:space="preserve">solange t · t ≤ n</text>
+<rect x="185" y="240" width="276" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M185 240 L390 288 L461 240" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="390" y="258" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n mod t = 0</text>
+<text x="191" y="283" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="455" y="283" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="185" y="288" width="205" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="195" y="308" font-size="13" fill="#151a22" xml:space="preserve">prim ← falsch</text>
+<rect x="185" y="320" width="205" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M199 320 L185 336 L199 352" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="209" y="340" font-size="13" fill="#151a22" xml:space="preserve">Schleife verlassen</text>
+<rect x="390" y="288" width="71" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="425.5" cy="320" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M421 324.5 L430 315.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="185" y="352" width="276" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="195" y="372" font-size="13" fill="#151a22" xml:space="preserve">t ← t + 1</text>
+<rect x="24" y="384" width="437" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 384 L239 432 L461 384" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="239" y="402" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">prim = wahr</text>
+<text x="30" y="427" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="455" y="427" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="24" y="432" width="215" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="452" font-size="13" fill="#151a22" xml:space="preserve">Ausgabe: "n ist eine Primzahl"</text>
+<rect x="239" y="432" width="222" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="249" y="452" font-size="13" fill="#151a22" xml:space="preserve">Ausgabe: "n ist keine Primzahl"</text>
+</g>
+</svg>

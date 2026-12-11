@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="259" height="376" viewBox="0 0 259 376">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="3441b492cead674e73133c4ef0672bb6516c9c54b06bbe1f9f8ddc5fa02e80a7"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "en"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Insertion sort"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Input: array a of n numbers"
+        },
+        {
+          "id": "b2",
+          "kind": "while",
+          "text": "for i from 2 to n",
+          "body": [
+            {
+              "id": "b3",
+              "kind": "process",
+              "text": "key ← a[i]"
+            },
+            {
+              "id": "b4",
+              "kind": "process",
+              "text": "j ← i - 1"
+            },
+            {
+              "id": "b5",
+              "kind": "while",
+              "text": "while j ≥ 1 and a[j] > key",
+              "body": [
+                {
+                  "id": "b6",
+                  "kind": "process",
+                  "text": "a[j+1] ← a[j]"
+                },
+                {
+                  "id": "b7",
+                  "kind": "process",
+                  "text": "j ← j - 1"
+                }
+              ]
+            },
+            {
+              "id": "b8",
+              "kind": "process",
+              "text": "a[j+1] ← key"
+            }
+          ]
+        },
+        {
+          "id": "b9",
+          "kind": "process",
+          "text": "Output: a (sorted ascending)"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Insertion sort</tspan></text>
+<path d="M24 64 L235 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="211" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Input: array a of n numbers</text>
+<rect x="24" y="96" width="211" height="224" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">for i from 2 to n</text>
+<rect x="46" y="128" width="189" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="148" font-size="13" fill="#151a22" xml:space="preserve">key ← a[i]</text>
+<rect x="46" y="160" width="189" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="180" font-size="13" fill="#151a22" xml:space="preserve">j ← i - 1</text>
+<rect x="46" y="192" width="189" height="96" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="212" font-size="13" fill="#151a22" xml:space="preserve">while j ≥ 1 and a[j] &gt; key</text>
+<rect x="68" y="224" width="167" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="244" font-size="13" fill="#151a22" xml:space="preserve">a[j+1] ← a[j]</text>
+<rect x="68" y="256" width="167" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="276" font-size="13" fill="#151a22" xml:space="preserve">j ← j - 1</text>
+<rect x="46" y="288" width="189" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="308" font-size="13" fill="#151a22" xml:space="preserve">a[j+1] ← key</text>
+<rect x="24" y="320" width="211" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="340" font-size="13" fill="#151a22" xml:space="preserve">Output: a (sorted ascending)</text>
+</g>
+</svg>

@@ -11,6 +11,9 @@ from heapq import heappop, heappush
 from math import gcd as math_gcd
 
 import transpile
+# The classroom examples have their own grammar and checks; importing the classes runs them too.
+from verify_school import (SchoolLocales, SchoolNumberGuessing, SchoolSimple,  # noqa: F401
+                           SchoolSorts)
 
 SPECS = transpile.load()
 INF = float('inf')

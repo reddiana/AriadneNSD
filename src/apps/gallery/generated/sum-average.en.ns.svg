@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="381" height="328" viewBox="0 0 381 328">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="498d2c16e0e7133be284edf3de7401db52830d0b053e6d866b0bf347d4547f8a"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "en"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Sum and average"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Input: array a of n numbers"
+        },
+        {
+          "id": "b2",
+          "kind": "process",
+          "text": "sum ← 0"
+        },
+        {
+          "id": "b3",
+          "kind": "while",
+          "text": "for i from 1 to n",
+          "body": [
+            {
+              "id": "b4",
+              "kind": "process",
+              "text": "sum ← sum + a[i]"
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "kind": "if",
+          "text": "n > 0",
+          "yes": {
+            "id": "r1",
+            "body": [
+              {
+                "id": "b6",
+                "kind": "process",
+                "text": "average ← sum / n"
+              },
+              {
+                "id": "b7",
+                "kind": "process",
+                "text": "Output: sum, average"
+              }
+            ]
+          },
+          "no": {
+            "id": "r2",
+            "body": [
+              {
+                "id": "b8",
+                "kind": "process",
+                "text": "Output: sum, \"no average\""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Sum and average</tspan></text>
+<path d="M24 64 L357 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="333" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Input: array a of n numbers</text>
+<rect x="24" y="96" width="333" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">sum ← 0</text>
+<rect x="24" y="128" width="333" height="64" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">for i from 1 to n</text>
+<rect x="46" y="160" width="311" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="180" font-size="13" fill="#151a22" xml:space="preserve">sum ← sum + a[i]</text>
+<rect x="24" y="192" width="333" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 192 L174 240 L357 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="174" y="210" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n &gt; 0</text>
+<text x="30" y="235" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="351" y="235" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="240" width="150" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="260" font-size="13" fill="#151a22" xml:space="preserve">average ← sum / n</text>
+<rect x="24" y="272" width="150" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="292" font-size="13" fill="#151a22" xml:space="preserve">Output: sum, average</text>
+<rect x="174" y="240" width="183" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="184" y="260" font-size="13" fill="#151a22" xml:space="preserve">Output: sum, "no average"</text>
+</g>
+</svg>

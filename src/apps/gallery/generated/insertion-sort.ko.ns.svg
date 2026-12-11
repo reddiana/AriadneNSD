@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="259" height="376" viewBox="0 0 259 376">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="9fdec643322af28ac540d958f80f4f7896047eb287dbc20f68f7b1017bcb05cd"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "ko"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "삽입 정렬"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "입력: 수 n개가 든 배열 a"
+        },
+        {
+          "id": "b2",
+          "kind": "while",
+          "text": "i를 2부터 n까지",
+          "body": [
+            {
+              "id": "b3",
+              "kind": "process",
+              "text": "키 ← a[i]"
+            },
+            {
+              "id": "b4",
+              "kind": "process",
+              "text": "j ← i - 1"
+            },
+            {
+              "id": "b5",
+              "kind": "while",
+              "text": "j ≥ 1이고 a[j] > 키인 동안",
+              "body": [
+                {
+                  "id": "b6",
+                  "kind": "process",
+                  "text": "a[j+1] ← a[j]"
+                },
+                {
+                  "id": "b7",
+                  "kind": "process",
+                  "text": "j ← j - 1"
+                }
+              ]
+            },
+            {
+              "id": "b8",
+              "kind": "process",
+              "text": "a[j+1] ← 키"
+            }
+          ]
+        },
+        {
+          "id": "b9",
+          "kind": "process",
+          "text": "출력: a (오름차순)"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">삽입 정렬</tspan></text>
+<path d="M24 64 L235 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="211" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">입력: 수 n개가 든 배열 a</text>
+<rect x="24" y="96" width="211" height="224" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">i를 2부터 n까지</text>
+<rect x="46" y="128" width="189" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="148" font-size="13" fill="#151a22" xml:space="preserve">키 ← a[i]</text>
+<rect x="46" y="160" width="189" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="180" font-size="13" fill="#151a22" xml:space="preserve">j ← i - 1</text>
+<rect x="46" y="192" width="189" height="96" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="212" font-size="13" fill="#151a22" xml:space="preserve">j ≥ 1이고 a[j] &gt; 키인 동안</text>
+<rect x="68" y="224" width="167" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="244" font-size="13" fill="#151a22" xml:space="preserve">a[j+1] ← a[j]</text>
+<rect x="68" y="256" width="167" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="276" font-size="13" fill="#151a22" xml:space="preserve">j ← j - 1</text>
+<rect x="46" y="288" width="189" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="308" font-size="13" fill="#151a22" xml:space="preserve">a[j+1] ← 키</text>
+<rect x="24" y="320" width="211" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="340" font-size="13" fill="#151a22" xml:space="preserve">출력: a (오름차순)</text>
+</g>
+</svg>

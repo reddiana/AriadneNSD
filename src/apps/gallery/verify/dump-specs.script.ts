@@ -1,4 +1,5 @@
-// Dumps the gallery specs (both locales) as JSON for the Python harness. Run by run.sh via vitest.
+// Dumps the gallery specs (every locale) as JSON for the Python harness. Run by run.sh via vitest.
+// The classroom examples (school text, not code) go to their own file, school-specs.json.
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 declare const test: (name: string, fn: () => void) => void; // vitest global
@@ -17,6 +18,7 @@ import { maxFlow } from '../../../packages/editor/src/gallery/max-flow';
 import { nQueens } from '../../../packages/editor/src/gallery/n-queens';
 import { producerConsumer } from '../../../packages/editor/src/gallery/producer-consumer';
 import { redBlackTree } from '../../../packages/editor/src/gallery/red-black-tree';
+import { schoolExamples } from '../../../packages/editor/src/gallery/school/school';
 import { segmentTree } from '../../../packages/editor/src/gallery/segment-tree';
 import { topologicalSort } from '../../../packages/editor/src/gallery/topological-sort';
 import { unionFind } from '../../../packages/editor/src/gallery/union-find';
@@ -43,4 +45,8 @@ const all = {
 
 test('dump specs', () => {
   writeFileSync(resolve(__dirname, 'specs.json'), JSON.stringify(all, null, 1));
+  const school = Object.fromEntries(
+    schoolExamples.map((example) => [example.id, example.diagrams]),
+  );
+  writeFileSync(resolve(__dirname, 'school-specs.json'), JSON.stringify(school, null, 1));
 });

@@ -56,7 +56,8 @@ describe('what the privacy pages promise', () => {
     ];
     const loads = [
       /<(?:script|img|iframe|video|audio|source)[^>]*\ssrc="(https?:[^"]+)"/g,
-      /<link[^>]*\shref="(https?:[^"]+)"/g,
+      // (canonical and alternate links name the page's own addresses; the browser loads nothing from them)
+      /<link(?![^>]*\srel="(?:canonical|alternate)")[^>]*\shref="(https?:[^"]+)"/g,
       /\.src\s*=\s*['"](https?:[^'"]+)['"]/g,
       /url\(\s*['"]?(https?:[^'")]+)/g,
       /@import\s+['"](https?:[^'"]+)/g,

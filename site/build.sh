@@ -46,6 +46,7 @@ else
     cp "$REPO/site/app-redirect.html" "$QUARTZ_DIR/public/app/index.html"
     cp -r "$REPO/src/apps/manual/dist/." "$QUARTZ_DIR/public/manual/"
     cp -r "$REPO/src/apps/gallery/dist/." "$QUARTZ_DIR/public/gallery/"
+    node "$REPO/site/make-sitemap.mjs" "$QUARTZ_DIR/public"   # sitemap.xml에 앱 · 사용법 · 갤러리를 더하고 robots.txt를 씀
   fi
   echo "결과: $QUARTZ_DIR/public"
 fi

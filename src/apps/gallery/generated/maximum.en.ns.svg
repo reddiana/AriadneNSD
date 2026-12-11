@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="244" height="296" viewBox="0 0 244 296">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="c2cbbf5b94f2540c6166851296a354a6cf94ed65938818b920de3c13344892d6"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "en"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Find the maximum"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Input: array a of n numbers"
+        },
+        {
+          "id": "b2",
+          "kind": "process",
+          "text": "max ← a[1]"
+        },
+        {
+          "id": "b3",
+          "kind": "while",
+          "text": "for i from 2 to n",
+          "body": [
+            {
+              "id": "b4",
+              "kind": "if",
+              "text": "a[i] > max",
+              "yes": {
+                "id": "r1",
+                "body": [
+                  {
+                    "id": "b5",
+                    "kind": "process",
+                    "text": "max ← a[i]"
+                  }
+                ]
+              },
+              "no": {
+                "id": "r2",
+                "body": [
+                  {
+                    "id": "b6",
+                    "kind": "process",
+                    "text": ""
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b7",
+          "kind": "process",
+          "text": "Output: max"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Find the maximum</tspan></text>
+<path d="M24 64 L220 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="196" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Input: array a of n numbers</text>
+<rect x="24" y="96" width="196" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">max ← a[1]</text>
+<rect x="24" y="128" width="196" height="112" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">for i from 2 to n</text>
+<rect x="46" y="160" width="174" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 160 L154 208 L220 160" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="154" y="178" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">a[i] &gt; max</text>
+<text x="52" y="203" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="214" y="203" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="46" y="208" width="108" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="228" font-size="13" fill="#151a22" xml:space="preserve">max ← a[i]</text>
+<rect x="154" y="208" width="66" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="187" cy="224" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M182.5 228.5 L191.5 219.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="240" width="196" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="260" font-size="13" fill="#151a22" xml:space="preserve">Output: max</text>
+</g>
+</svg>

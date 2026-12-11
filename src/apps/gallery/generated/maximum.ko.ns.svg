@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="245" height="296" viewBox="0 0 245 296">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="2e721770dd3afd6cde8f281999a710c47613b17a48536f4a6bec8940cd8115d3"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "ko"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "최댓값 찾기"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "입력: 수 n개가 든 배열 a"
+        },
+        {
+          "id": "b2",
+          "kind": "process",
+          "text": "최댓값 ← a[1]"
+        },
+        {
+          "id": "b3",
+          "kind": "while",
+          "text": "i를 2부터 n까지",
+          "body": [
+            {
+              "id": "b4",
+              "kind": "if",
+              "text": "a[i] > 최댓값",
+              "yes": {
+                "id": "r1",
+                "body": [
+                  {
+                    "id": "b5",
+                    "kind": "process",
+                    "text": "최댓값 ← a[i]"
+                  }
+                ]
+              },
+              "no": {
+                "id": "r2",
+                "body": [
+                  {
+                    "id": "b6",
+                    "kind": "process",
+                    "text": ""
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b7",
+          "kind": "process",
+          "text": "출력: 최댓값"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">최댓값 찾기</tspan></text>
+<path d="M24 64 L221 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="197" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">입력: 수 n개가 든 배열 a</text>
+<rect x="24" y="96" width="197" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">최댓값 ← a[1]</text>
+<rect x="24" y="128" width="197" height="112" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">i를 2부터 n까지</text>
+<rect x="46" y="160" width="175" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 160 L163 208 L221 160" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="163" y="178" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">a[i] &gt; 최댓값</text>
+<text x="52" y="203" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="215" y="203" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="46" y="208" width="117" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="228" font-size="13" fill="#151a22" xml:space="preserve">최댓값 ← a[i]</text>
+<rect x="163" y="208" width="58" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="192" cy="224" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M187.5 228.5 L196.5 219.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="240" width="197" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="260" font-size="13" fill="#151a22" xml:space="preserve">출력: 최댓값</text>
+</g>
+</svg>

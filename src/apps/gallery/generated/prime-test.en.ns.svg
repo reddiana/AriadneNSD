@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="400" height="488" viewBox="0 0 400 488">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="e8f82bc3dcd9e8836a3c1e09164923f7780062f92fe0ca5961a97f9509097fd5"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "en"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Prime test"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Input: whole number n"
+        },
+        {
+          "id": "b2",
+          "kind": "if",
+          "text": "n < 2",
+          "yes": {
+            "id": "r1",
+            "body": [
+              {
+                "id": "b3",
+                "kind": "process",
+                "text": "prime ← false"
+              }
+            ]
+          },
+          "no": {
+            "id": "r2",
+            "body": [
+              {
+                "id": "b4",
+                "kind": "process",
+                "text": "prime ← true"
+              },
+              {
+                "id": "b5",
+                "kind": "process",
+                "text": "t ← 2"
+              },
+              {
+                "id": "b6",
+                "kind": "while",
+                "text": "while t · t ≤ n",
+                "body": [
+                  {
+                    "id": "b7",
+                    "kind": "if",
+                    "text": "n mod t = 0",
+                    "yes": {
+                      "id": "r3",
+                      "body": [
+                        {
+                          "id": "b8",
+                          "kind": "process",
+                          "text": "prime ← false"
+                        },
+                        {
+                          "id": "b9",
+                          "kind": "exit",
+                          "text": "leave the loop"
+                        }
+                      ]
+                    },
+                    "no": {
+                      "id": "r4",
+                      "body": [
+                        {
+                          "id": "b10",
+                          "kind": "process",
+                          "text": ""
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "b11",
+                    "kind": "process",
+                    "text": "t ← t + 1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "b12",
+          "kind": "if",
+          "text": "prime = true",
+          "yes": {
+            "id": "r5",
+            "body": [
+              {
+                "id": "b13",
+                "kind": "process",
+                "text": "Output: \"n is a prime\""
+              }
+            ]
+          },
+          "no": {
+            "id": "r6",
+            "body": [
+              {
+                "id": "b14",
+                "kind": "process",
+                "text": "Output: \"n is not a prime\""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Prime test</tspan></text>
+<path d="M24 64 L376 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="352" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Input: whole number n</text>
+<rect x="24" y="96" width="352" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 96 L146 144 L376 96" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="146" y="114" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n &lt; 2</text>
+<text x="30" y="139" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="370" y="139" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="144" width="122" height="240" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="164" font-size="13" fill="#151a22" xml:space="preserve">prime ← false</text>
+<rect x="146" y="144" width="230" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="156" y="164" font-size="13" fill="#151a22" xml:space="preserve">prime ← true</text>
+<rect x="146" y="176" width="230" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="156" y="196" font-size="13" fill="#151a22" xml:space="preserve">t ← 2</text>
+<rect x="146" y="208" width="230" height="176" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="156" y="228" font-size="13" fill="#151a22" xml:space="preserve">while t · t ≤ n</text>
+<rect x="168" y="240" width="208" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M168 240 L315 288 L376 240" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="315" y="258" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n mod t = 0</text>
+<text x="174" y="283" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="370" y="283" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="168" y="288" width="147" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="178" y="308" font-size="13" fill="#151a22" xml:space="preserve">prime ← false</text>
+<rect x="168" y="320" width="147" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M182 320 L168 336 L182 352" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="192" y="340" font-size="13" fill="#151a22" xml:space="preserve">leave the loop</text>
+<rect x="315" y="288" width="61" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="345.5" cy="320" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M341 324.5 L350 315.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="168" y="352" width="208" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="178" y="372" font-size="13" fill="#151a22" xml:space="preserve">t ← t + 1</text>
+<rect x="24" y="384" width="352" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 384 L187 432 L376 384" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="187" y="402" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">prime = true</text>
+<text x="30" y="427" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="370" y="427" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="432" width="163" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="452" font-size="13" fill="#151a22" xml:space="preserve">Output: "n is a prime"</text>
+<rect x="187" y="432" width="189" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="197" y="452" font-size="13" fill="#151a22" xml:space="preserve">Output: "n is not a prime"</text>
+</g>
+</svg>

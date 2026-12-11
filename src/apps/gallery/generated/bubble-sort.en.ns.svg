@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="267" height="360" viewBox="0 0 267 360">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="1c4e70acca6742d1991915a84cd125feb54b63d3d4dcb47dd63d449eea2a379d"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "en"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Bubble sort"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Input: array a of n numbers"
+        },
+        {
+          "id": "b2",
+          "kind": "while",
+          "text": "for i from 1 to n - 1",
+          "body": [
+            {
+              "id": "b3",
+              "kind": "while",
+              "text": "for j from 1 to n - i",
+              "body": [
+                {
+                  "id": "b4",
+                  "kind": "if",
+                  "text": "a[j] > a[j+1]",
+                  "yes": {
+                    "id": "r1",
+                    "body": [
+                      {
+                        "id": "b5",
+                        "kind": "process",
+                        "text": "temp ← a[j]"
+                      },
+                      {
+                        "id": "b6",
+                        "kind": "process",
+                        "text": "a[j] ← a[j+1]"
+                      },
+                      {
+                        "id": "b7",
+                        "kind": "process",
+                        "text": "a[j+1] ← temp"
+                      }
+                    ]
+                  },
+                  "no": {
+                    "id": "r2",
+                    "body": [
+                      {
+                        "id": "b8",
+                        "kind": "process",
+                        "text": ""
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b9",
+          "kind": "process",
+          "text": "Output: a (sorted ascending)"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Bubble sort</tspan></text>
+<path d="M24 64 L243 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="219" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Input: array a of n numbers</text>
+<rect x="24" y="96" width="219" height="208" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">for i from 1 to n - 1</text>
+<rect x="46" y="128" width="197" height="176" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="148" font-size="13" fill="#151a22" xml:space="preserve">for j from 1 to n - i</text>
+<rect x="68" y="160" width="175" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M68 160 L185 208 L243 160" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="185" y="178" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">a[j] &gt; a[j+1]</text>
+<text x="74" y="203" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="237" y="203" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="68" y="208" width="117" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="228" font-size="13" fill="#151a22" xml:space="preserve">temp ← a[j]</text>
+<rect x="68" y="240" width="117" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="260" font-size="13" fill="#151a22" xml:space="preserve">a[j] ← a[j+1]</text>
+<rect x="68" y="272" width="117" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="292" font-size="13" fill="#151a22" xml:space="preserve">a[j+1] ← temp</text>
+<rect x="185" y="208" width="58" height="96" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="214" cy="256" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M209.5 260.5 L218.5 251.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="304" width="219" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="324" font-size="13" fill="#151a22" xml:space="preserve">Output: a (sorted ascending)</text>
+</g>
+</svg>
