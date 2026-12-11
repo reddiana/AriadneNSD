@@ -59,8 +59,9 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub 저장소',
   'whatsNew.title': '이 버전에서 바뀐 것',
   'whatsNew.body':
-    '0.10.4는 공유 링크로 열 때 뜨는 안내 카드를 편집하기 가까이로 옮깁니다.\n' +
-    '- "이 다이어그램은 편집할 수 있습니다" 카드가 화면 아래 가운데가 아니라 막대 바로 밑 가운데에 뜸',
+    '0.10.5는 언어별 주소와 수업용 예제를 더합니다.\n' +
+    '- ariadnensd.com/de/는 독일어로, ariadnensd.com/ko/는 한국어로 편집기를 엶(언어를 골라 둔 적이 없을 때)\n' +
+    '- 갤러리에 수업용 예제 12개(버블 정렬, 소수 판별, 윤년 판별 등)가 더해지고, 알고리즘마다 자기 페이지가 생김',
   'modal.close': '닫기',
   'contextMenu.label': '컨텍스트 메뉴',
   'dialog.label': '질문',

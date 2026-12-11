@@ -58,8 +58,9 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.10.4 moves the card shown when a share link opens closer to the Edit button.\n' +
-    '- The "You can edit this diagram" card now appears centered just below the bar instead of at the bottom center of the screen',
+    '0.10.5 adds language addresses and school examples.\n' +
+    '- ariadnensd.com/de/ opens the editor in German and ariadnensd.com/ko/ in Korean, unless you have chosen a language before\n' +
+    '- The gallery has 12 new school examples (bubble sort, prime test, leap year and more), and every algorithm now has its own page',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',

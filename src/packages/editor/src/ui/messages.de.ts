@@ -59,8 +59,9 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.10.4 rückt die Karte, die beim Öffnen eines geteilten Links erscheint, näher an „Bearbeiten“.\n' +
-    '- Die Karte „Dieses Diagramm lässt sich bearbeiten“ erscheint jetzt mittig direkt unter der Leiste statt unten in der Bildschirmmitte',
+    '0.10.5 bringt Sprachadressen und Beispiele für den Unterricht.\n' +
+    '- ariadnensd.com/de/ öffnet den Editor auf Deutsch, ariadnensd.com/ko/ auf Koreanisch, sofern Sie noch keine Sprache gewählt haben\n' +
+    '- Die Galerie hat 12 neue Unterrichtsbeispiele (Bubblesort, Primzahltest, Schaltjahr u. a.), und jeder Algorithmus hat jetzt eine eigene Seite',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',
