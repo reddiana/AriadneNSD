@@ -298,13 +298,31 @@
       "output": 558068
     },
     "2026-12-10": {
-      "sessions": 22,
-      "minutes": 430,
-      "requests": 1829,
-      "input": 4198,
-      "cacheWrite": 5183669,
-      "cacheRead": 283168994,
-      "output": 1006925
+      "sessions": 25,
+      "minutes": 568,
+      "requests": 2449,
+      "input": 5620,
+      "cacheWrite": 6118295,
+      "cacheRead": 406087896,
+      "output": 1272369
+    },
+    "2026-12-11": {
+      "sessions": 6,
+      "minutes": 63,
+      "requests": 189,
+      "input": 446,
+      "cacheWrite": 603072,
+      "cacheRead": 38236237,
+      "output": 80399
+    },
+    "2026-12-12": {
+      "sessions": 5,
+      "minutes": 134,
+      "requests": 553,
+      "input": 1316,
+      "cacheWrite": 1468293,
+      "cacheRead": 86651226,
+      "output": 393610
     }
   }
 }

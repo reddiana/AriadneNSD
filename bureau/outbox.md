@@ -36,6 +36,7 @@ draft: false
 
 ### 2026-12-12, 검색 노출 · 수업용 예제에서 Claude가 정한 것
 
+- 판은 `0.10.5`로 냄(`z`는 Claude가 올림). `/de/` · `/ko/` 첫 화면과 갤러리 페이지는 새 기능이라 `0.11.0`으로 할지는 메인테이너가 정함. 새 소식 세 언어는 상황실이 씀 → [[2026-12-12-04-promo-search-hub]]
 - 성적 등급 예제: en · ko는 A~F, de는 학교 성적 말(sehr gut … ungenügend, 아주 잘함 … 낙제). 분기가 여섯이라 "수우미양가"(다섯)는 쓰지 않음 → [[2026-12-12-03-search-and-school-examples]]
 - `/de/`에서 만든 공유 링크는 `https://ariadnensd.com/de/#ns1…`이 되어 받는 사람에게도 독일어로 열림(받는 사람이 언어를 골라 둔 적이 있으면 그 언어) → [[2026-12-12-03-search-and-school-examples]]
 - 갤러리 목록 안에서 옮겨 다녀도 canonical은 처음 연 페이지의 것 → [[2026-12-12-03-search-and-school-examples]]
