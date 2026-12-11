@@ -518,6 +518,8 @@ PR은 메인테이너의 GitHub 계정으로 저장소를 fork해 README.md를 �
 
 **붙인 것:** 힙 정렬 동영상([[#초안 4: LinkedIn]]과 같은 것). Data Structures and Algorithms + LeetCode Problems for Beginners의 글에서 확인함. 승인 대기인 두 곳의 글은 열리지 않아 확인하지 못함
 
+2026-12-12 확인(메인테이너 로그인, Claude의 브라우저): Algorithms & Data Structures · Coding Questions 두 곳의 글은 20일째 "대기 중"(내 대기 콘텐츠에 있음, Coding Questions의 처음 pending 주소는 이제 "이용할 수 없음"으로 열림). Data Structures and Algorithms + LeetCode의 글은 공감 1 · 댓글 0으로 그대로.
+
 **본문:**
   - 영문:
 AriadneNSD is a web editor for Nassi–Shneiderman diagrams (structograms). An NS diagram shows the same logic as a flowchart in far less space, but drawing one by hand meant lining things up and erasing again and again, so complex logic was hard to draw. With AriadneNSD you can easily draw NS charts of even complex algorithms, WYSIWYG.
