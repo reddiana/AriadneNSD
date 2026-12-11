@@ -55,7 +55,7 @@ draft: false
 - 대상: "알고리즘에 관심 많은 프로그래머"는 NS 차트를 쓸 일이 없다. 한국 개발자는 관심이 없고 영미권은 쓰지 않는다([[#교사]]). NS 차트를 써야만 하는 사람은 독일어권의 학생 · 직업훈련생(Azubi) · 교사다.
 - 채널: 그 사람들은 피드가 아니라 검색("Struktogramm online erstellen")과 교사용 목록에서 도구를 만난다. 지금까지는 거의 다 글 올리기였고, 팔로워가 없는 새 계정이라 퍼지지 않았다(X의 링크 답글은 걸러짐).
 - 사이트(2026-12-12 실제 사이트에서 확인): 첫 화면의 `<title>`이 `AriadneNSD` 하나이고 설명은 영어뿐이라 "Struktogramm" · "Nassi-Shneiderman"이 없다. `sitemap.xml`의 주소 385개는 모두 문서 사이트(Quartz)의 것이고 앱 · 갤러리 · 사용법은 없다. `robots.txt`는 404. 갤러리는 한 페이지에 `#dijkstra` 같은 앵커뿐이라 알고리즘마다의 페이지가 없고, 예제는 Raft · 세그먼트 트리 같은 고급 알고리즘이라 학교의 예제(버블 정렬 · 최댓값 · 소수 판별)가 없다.
-- 이 진단은 방문 통계(Cloudflare Web Analytics의 나라 · Referrer)로 확인한다. 2026-12-12에는 아직 보지 못했다.
+- 방문 통계(Cloudflare Web Analytics, 봇 제외, 2026-12-12 메인테이너가 화면을 보여 줌): 지난 7일(12-05 ~ 12-12) 95회. 한국 52 · 미국 16 · 중국 13 · 아일랜드 4 · 독일 4 · 싱가포르 · 러시아 · 스웨덴 각 2. 지난 72시간은 22회(한국 8 · 미국 5 · 스웨덴 · 아일랜드 · 독일 각 2 · 중국 · 싱가포르 · 러시아 각 1). 한국 방문은 메인테이너가 일한 날(12-05 ~ 12-07)에 몰려 있어 메인테이너 자신의 방문이 섞였을 수 있다(`?nocount` → [[06-web#5.2 방문 수]]). 계산은 2026-11-23부터라 GeekNews 첫날(11-22)은 없다. 지난 30일 화면은 10 단위로 묶어 보여(한국 170 · 미국 30 · 중국 20 …) 몇 번뿐인 독일 · 아일랜드가 빠지므로, 나라를 볼 때는 7일 이하로 본다. 브라우저가 GPC · DNT를 보내면 세지 않는다. 독일어권 글 넷 · PR · 목록 등록 뒤에도 독일어권은 한 주에 독일 4회라, 글 올리기가 데려오는 사람은 아주 적다. 어디서 왔는지(참조자)와 어느 페이지(경로)는 아직 보지 못했다.
 
 검색 "Struktogramm online erstellen" · "Struktogramm Generator Editor online"의 1쪽(2026-12-12, 에이전트의 검색은 미국에서라 독일과 다를 수 있음): GIGA의 Struktogramm 편집기 다운로드 글, studyflix의 설명 두 편, [zap-hosting의 무료 웹 편집기](https://zap-hosting.com/en/tools/developer-tools/structogram-editor)(DIN 66261, 의사코드 → 그림, 가입 없음), SourceForge Struktogrammer, heise의 Structorizer 다운로드, ZUM 학습지 등. Struktog · VisuStruct는 보이지 않았다. 우리와 가장 닮은 경쟁자는 zap-hosting이다.
 
