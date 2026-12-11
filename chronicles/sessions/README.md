@@ -212,3 +212,4 @@ updated: 2026-12-02
 - [[2026-12-10-21-promo-lists-and-youtube|2026-12-10 회의실: 목록 사이트와 YouTube Shorts]]
 - [[2026-12-11-01-github-about-review|2026-12-11 상황실: GitHub 저장소 About 검토]]
 - [[2026-12-12-01-promo-steps|2026-12-12 회의실: YouTube 인증과 대기 중인 곳들 확인]]
+- [[2026-12-12-02-promo-strategy|2026-12-12 회의실: 홍보 전략, 더 할 곳과 방문 통계]]
