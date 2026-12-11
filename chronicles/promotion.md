@@ -518,6 +518,8 @@ PR은 메인테이너의 GitHub 계정으로 저장소를 fork해 README.md를 �
 
 **붙인 것:** 힙 정렬 동영상([[#초안 4: LinkedIn]]과 같은 것). Data Structures and Algorithms + LeetCode Problems for Beginners의 글에서 확인함. 승인 대기인 두 곳의 글은 열리지 않아 확인하지 못함
 
+2026-12-12 확인(메인테이너 로그인, Claude의 브라우저): Algorithms & Data Structures · Coding Questions 두 곳의 글은 20일째 "대기 중"(내 대기 콘텐츠에 있음, Coding Questions의 처음 pending 주소는 이제 "이용할 수 없음"으로 열림). Data Structures and Algorithms + LeetCode의 글은 공감 1 · 댓글 0으로 그대로.
+
 **본문:**
   - 영문:
 AriadneNSD is a web editor for Nassi–Shneiderman diagrams (structograms). An NS diagram shows the same logic as a flowchart in far less space, but drawing one by hand meant lining things up and erasing again and again, so complex logic was hard to draw. With AriadneNSD you can easily draw NS charts of even complex algorithms, WYSIWYG.
@@ -556,6 +558,8 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 ### Mastodon (bildung.social, `#FediLZ`)
 
 2026-12-06: bildung.social 신청은 메일이 하나도 오지 않아(비밀번호 재설정 메일도) 거절돼 지워진 것으로 보고, mastodon.social에 `@ariadnensd`로 다시 가입함(가입 사유 칸 없음, 메일 확인 뒤 스태프 검사 대기). `#FediLZ`는 서버와 상관없이 bildung.social 교사들에게도 닿는다. 아래 가입 사유는 bildung.social용으로 남겨 둔다.
+
+2026-12-12: 메인테이너가 로그인해 봄. 로그인은 되지만 계정 설정 화면에 "가입 신청이 스태프의 검사를 위해 대기 중"(6일째). 승인 메일도 없음. 공개 API로는 계정이 조회되나(글 0, 소개 빈칸) 대기 중인 계정도 그렇게 보이므로 승인의 증거가 아니다. 다른 서버로 옮기지 않고 12-20까지 기다리기로 함(메인테이너). `#FediLZ`는 서버와 상관없이 닿으니 서두를 이득이 적다.
 
 글 두 개를 스레드로 잇는다. 첫 글은 그림 없이 짧게, 둘째 글(첫 글에 답글)에 그림 한 장. 서버의 글자 제한은 500자(링크는 길이와 상관없이 23자로 셈)이고, 첫 글 454자 · 둘째 글 470자(문단 사이 빈 줄 포함, 2026-12-06 `.nsd`를 더해 다시 셈). 자기소개는 성이 드러나는 직업 이름(Softwareentwickler · -in) 대신 동사로 씀(2026-11-29, 메인테이너가 고름).
 
@@ -738,7 +742,8 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 | 2026-12-10 17:52 | Bluesky `#blueLZ` | 독일어 | [글](https://bsky.app/profile/ariadnensd.com/post/3n4citx2cuc2y) | [[#Bluesky (`#blueLZ`)]]의 셋째 글(학습지의 빈칸 채우기, 297자)에 빈칸 유클리드 호제법 PNG(독일어 그림 글자, 머리 "Methode")와 ALT, 그 문제를 여는 공유 링크. 2분 전에 올린 판은 글 언어가 `ko`로 잡혀 지우고 Deutsch로 다시 올림 | 공개, 글 언어 `de` 확인(2026-12-10) |
 | 2026-12-10 22:10 | GitHub PR (jneug/awesome-informatik-tools, 독일 정보 수업 도구 목록) | 독일어 | [PR #6](https://github.com/jneug/awesome-informatik-tools/pull/6) | "Algorithmen" 절의 Struktog 다음에 AriadneNSD 한 줄. 만든 사람이고 독일어는 AI로 옮겼다고 밝힘 → [[#GitHub awesome 목록]] | 열림 |
 | 2026-12-10 23:00 무렵 | AlternativeTo 앱 등록 (계정 AriadneNSD) | 영어 | [AriadneNSD](https://alternativeto.net/software/ariadnensd/) | [[#AlternativeTo]]의 설명 · 태그 6개 · 1024px 아이콘 · 스크린숏 2장(편집기의 Dijkstra, 갤러리) · X · Bluesky. 출시일 2026-11-22. 대안으로 VisuStruct · Structorizer · Flowgorithm을 이음. 유료 검토($25 · $35)는 하지 않음 | 무료 검토 대기열 |
-| 2026-12-10 23:40 무렵 | YouTube 채널 AriadneNSD (@AriadneNSD, 새로 만듦) | 영어 | [키보드](https://youtube.com/shorts/3GU7OnKvWCo) · [마우스](https://youtube.com/shorts/5xz39CizJhE) | 사용법의 힙 정렬 동영상 영어판 둘(44초 · 1분 13초)을 Shorts로 올림. 설명에 사이트 · 소스 주소(휴대폰 인증 전이라 링크는 눌리지 않음). AlternativeTo가 승인되면 앱 페이지에 동영상으로 더할 것 | 공개 |
+| 2026-12-10 23:40 무렵 | YouTube 채널 AriadneNSD (@AriadneNSD, 새로 만듦) | 영어 | [키보드](https://youtube.com/shorts/3GU7OnKvWCo) · [마우스](https://youtube.com/shorts/5xz39CizJhE) | 사용법의 힙 정렬 동영상 영어판 둘(44초 · 1분 13초)을 Shorts로 올림. 설명에 사이트 · 소스 주소(Shorts 설명 · 댓글의 링크는 2023-08-31부터 인증과 상관없이 눌리지 않음. 처음엔 "인증 전이라"로 적었으나 틀림, 2026-12-12 바로잡음). AlternativeTo가 승인되면 앱 페이지에 동영상으로 더할 것 | 공개 |
 | 2026-12-11 00:00 무렵 | YouTube Shorts (@AriadneNSD) | 영어 | [순서도 → NS 차트](https://youtube.com/shorts/1ayU9sVtmKw) | 오래된 아스키아트 순서도 "Does the Darn Thing work?"(원본 그대로)를 위에, 아래 편집기에서 같은 로직을 키보드로 NS 차트로 옮김(43초, 세로). 블록마다 순서도의 상자가 켜지고, 끝에 둘을 나란히 보이며 "Same logic. No arrows needed." · ariadnensd.com. 음악 Kevin MacLeod "Amazing Plan"(CC BY 4.0, 설명에 출처), 끝 효과음 오디오 보관함 "Magic Chime". 검색용으로 제목에 Flowchart · Nassi-Shneiderman Diagram · Structogram, 설명에 공유 링크 · Struktogramm(DIN 66261) · 해시태그 8개, 태그 15개. 저작권 검사 문제 없음. 녹화 `src/apps/web/promo/darn-thing.mjs` | 공개 |
 | 2026-12-11 00:10 무렵 | X 글 (@AriadneNSD) | 영어 | [글](https://x.com/AriadneNSD/status/2131045234893279669) | 같은 Shorts 동영상(소리 넣은 판)을 직접 붙임: "Arrows everywhere → no arrows needed.", 아스키 순서도를 키보드만으로 NS 차트로, 이 그림의 공유 링크(편집기에서 열림), #NassiShneiderman #Flowchart #programming | 공개 |
 | 2026-12-11 00:10 무렵 | Bluesky 글 (`@ariadnensd.com`) | 독일어 | [글](https://bsky.app/profile/ariadnensd.com/post/3n4d6e572kc2k) | X 글의 독일어 판("Pfeile überall → keine Pfeile nötig.", Struktogramm, 공유 링크, #Struktogramm #Informatik #blueLZ)에 같은 동영상과 독일어 ALT(740자). 글 언어 `de` 확인. 동영상은 파일 선택 창 대신 붙여넣기로 붙임. 처음 올린 X · Bluesky 글은 공유 링크가 빠져 몇 분 만에 지우고 다시 올림 | 공개 |
+| 2026-12-12 | YouTube 채널 AriadneNSD (@AriadneNSD) | 영어 | [채널](https://www.youtube.com/@AriadneNSD) | 메인테이너가 휴대폰 인증(중급 기능)을 하고 채널 링크 둘(`https://ariadnensd.com/` · GitHub 저장소)을 넣음. Shorts 설명 · 댓글의 링크는 2023-08-31부터 인증과 상관없이 눌리지 않으므로(YouTube 도움말 "Sharing links with your audiences"), Shorts에서 사이트로 오는 길은 채널 머리의 링크 · 동영상 끝의 주소 · 이름 검색 | 로그아웃 상태에서 확인: 채널 머리에 `ariadnensd.com` 링크가 눌림(YouTube redirect). Shorts 설명의 공유 링크는 글자일 뿐 눌리지 않음 |
