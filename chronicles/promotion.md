@@ -2,7 +2,7 @@
 title: 홍보
 tags:
   - plan
-updated: 2026-12-07
+updated: 2026-12-11
 draft: false
 ---
 
@@ -686,6 +686,19 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 - "Does the Darn Thing Work?"(원래 이름 "Did you f\*\*\* with it?")는 이미 올렸다. 출처는 [Boing Boing](https://www.boingboing.net/2007/08/20/flowchart-is-it-fcke.html)(1986년에 이미 흔한 농담). 원작자를 몰라 그림을 베끼지 않고 구조만 따서 새로 그렸다.
 - 욕설이 든 제목은 순화해서 쓴다. 원작자가 있는 그림(xkcd 등)은 구조만 따도 라이선스를 먼저 본다(xkcd는 CC BY-NC 2.5로 알고 있으나 확인 못 함).
+
+## GitHub 저장소 About
+
+저장소 첫 화면 오른쪽의 About(설명 · Website · topics)이다. 저장소 파일이 아니라 GitHub 설정이라 git에 남지 않으므로 지금 값을 여기에 적는다. 바꿀 때는 메인테이너의 승인 뒤에 `gh repo edit`으로 하고 이 절을 고친다.
+
+- **Description:** `Free, open-source editor for Nassi–Shneiderman diagrams (NS diagrams) in the browser. Draw by structural editing — select blocks and wrap them. Files are .ns.svg: picture and source in one. Obsidian plugin and Claude skill in beta.`
+- **Website:** https://ariadnensd.com
+- **Topics(9):** algorithm-visualization · claude-skill · diagram-editor · nassi-shneiderman · ns-diagram · obsidian-plugin · open-source · structogram · struktogramm
+
+경위(2026-12-11):
+
+- muse(다른 AI)가 메인테이너와 몇 마디 나눈 뒤 브라우저에서 직접 About을 고쳤다(14:38Z, 14:41Z 두 번). 그 전의 값은 기록에 없다.
+- Claude가 README · [[dr-0027-pricing-policy|DR-0027]]과 대 보고 두 곳을 고쳤다. README에서 Claude skill도 베타인데 "beta"가 Obsidian에만 붙어 있던 것, 우리 용어 "NS diagram"이 없던 것(Obsidian manifest · skill plugin.json의 `Nassi–Shneiderman diagrams (NS diagrams)`에 맞춤). 독일어권 교사에게 알리고 있어 topic `struktogramm`을 더했다. 메인테이너: "제안대로 고치기"(14:42Z).
 
 ## 올리기 전에 확인할 것
 
