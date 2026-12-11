@@ -210,3 +210,5 @@ updated: 2026-12-02
 - [[2026-12-10-19-share-hint-position-hub|2026-12-10 상황실: 편집 안내 카드의 자리를 고친 회의실의 merge]]
 - [[2026-12-10-20-promo-bluesky-lang-and-x-follows|2026-12-10 회의실: Bluesky 글 언어와 X 팔로우]]
 - [[2026-12-10-21-promo-lists-and-youtube|2026-12-10 회의실: 목록 사이트와 YouTube Shorts]]
+- [[2026-12-11-01-github-about-review|2026-12-11 상황실: GitHub 저장소 About 검토]]
+- [[2026-12-12-01-promo-steps|2026-12-12 회의실: YouTube 인증과 대기 중인 곳들 확인]]
