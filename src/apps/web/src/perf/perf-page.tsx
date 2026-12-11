@@ -8,7 +8,7 @@
 // store that refuses to save. The measured document is thrown away at the end.
 
 import type { Locale } from '@ariadne-nsd/core';
-import { loadLocale, screenLocale } from '@ariadne-nsd/core';
+import { loadLocale } from '@ariadne-nsd/core';
 import type { Appearance, EditorHandle } from '@ariadne-nsd/editor';
 import { createEditor, EditorApp } from '@ariadne-nsd/editor';
 import type { ReactElement } from 'react';
@@ -17,6 +17,7 @@ import { createRoot } from 'react-dom/client';
 
 import { loadBlockFont } from '../fonts/screen-font';
 import { localeSettingKey, watchAppearance } from '../shell/appearance';
+import { startLocale } from '../shell/address-locale';
 import { browserLocalStorage, createSettingsStore } from '../storage/settings-store';
 import { webVersion } from '../web-version';
 import { perfMessage } from './perf-messages';
@@ -317,7 +318,11 @@ export async function startPerfMode(root: HTMLElement): Promise<void> {
     }
   };
   const settings = createSettingsStore(readOnlyStorage(browserLocalStorage()), log);
-  const locale = screenLocale(settings.get(localeSettingKey), navigator.language);
+  const locale = startLocale(
+    settings.get(localeSettingKey),
+    window.location.pathname,
+    navigator.language,
+  );
   document.documentElement.lang = locale;
   document.title = perfMessage(locale, 'perf.title');
   // The editor's strings in this language, before it shows (core `lazyCatalog`).

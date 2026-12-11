@@ -10,6 +10,7 @@ import type { ShareLinkFailure } from '../files/share-link';
 import { readShareLink } from '../files/share-link';
 import type { ShellMessageKey } from './messages';
 import type { Opening } from './opening';
+import { siteRootPath } from './address-locale';
 import type { Leave, NewStore, ShellContext } from './shell-context';
 import { appName } from './shell-context';
 
@@ -116,7 +117,10 @@ export function createShareView(ctx: ShellContext, deps: ShareViewDeps): ShareVi
     if (!isCopying) {
       return;
     }
-    const guide = new URL('llms.txt', `${options.share.page.origin}${options.share.page.pathname}`);
+    const guide = new URL(
+      'llms.txt',
+      `${options.share.page.origin}${siteRootPath(options.share.page.pathname)}`,
+    );
     const reasonText = `AriadneNSD could not open ${what} (${reason}): ${detail}\nHow to make a link that opens: ${guide.href}`;
     try {
       await options.share.copyText(Promise.resolve(reasonText));

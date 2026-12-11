@@ -1,6 +1,6 @@
 // The web app's entry: builds the shell and the editor and puts them on the page (06-web).
 
-import { loadLocale, screenLocale } from '@ariadne-nsd/core';
+import { loadLocale } from '@ariadne-nsd/core';
 import type { ExamplesHost } from '@ariadne-nsd/editor';
 import { createEditor, examples, rememberedHeadStyle } from '@ariadne-nsd/editor';
 import { StrictMode } from 'react';
@@ -16,6 +16,7 @@ import { isPerfMode } from './perf/is-perf-mode';
 import { createPrinter } from './print/print-view';
 import { loadBlockFont } from './fonts/screen-font';
 import { localeSettingKey, watchAppearance } from './shell/appearance';
+import { startLocale } from './shell/address-locale';
 import { createListeners } from './shell/listeners';
 import { watchFileDrops, watchPageExit } from './shell/page-events';
 import { browserClock } from './shell/timers';
@@ -68,7 +69,11 @@ if (isPerfMode(window.location.search)) {
 }
 
 const settings = createSettingsStore(browserLocalStorage(), log, window);
-let locale = screenLocale(settings.get(localeSettingKey), navigator.language);
+let locale = startLocale(
+  settings.get(localeSettingKey),
+  window.location.pathname,
+  navigator.language,
+);
 document.documentElement.lang = locale;
 bootStep('database');
 // The screen strings of a language other than English are fetched now, with the database, so the
@@ -202,7 +207,7 @@ settings.onChange((key) => {
     return;
   }
   const chosen = (): typeof locale =>
-    screenLocale(settings.get(localeSettingKey), navigator.language);
+    startLocale(settings.get(localeSettingKey), window.location.pathname, navigator.language);
   const wanted = chosen();
   const show = (): void => {
     if (wanted !== chosen() || wanted === locale) {

@@ -1,9 +1,12 @@
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 import { defineConfig, runnerImport } from 'vite';
+
+import { languageOfPath, languagePage, pageLanguages } from './site-languages';
 
 const here = (path: string): string => fileURLToPath(new URL(path, import.meta.url));
 
@@ -97,10 +100,41 @@ function privacy(): Plugin {
   };
 }
 
+/**
+ * The app at `/de/` and `/ko/` (06-web 5.4): the built index.html again, with the language's lang,
+ * title, description and canonical address, and `<base href="../">` so its relative addresses
+ * still reach the site's root. The dev server gives the same page for those paths (the SPA
+ * fallback answers them with index.html; this changes it the same way). The texts are in
+ * site-languages.ts.
+ */
+function languagePages(): Plugin {
+  let outDir = '';
+  return {
+    name: 'ariadne-nsd-language-pages',
+    configResolved(config) {
+      outDir = join(config.root, config.build.outDir);
+    },
+    transformIndexHtml(html, context) {
+      const language =
+        context.server === undefined
+          ? undefined
+          : languageOfPath((context.originalUrl ?? context.path).split('?')[0] ?? '');
+      return language === undefined ? html : languagePage(html, language);
+    },
+    writeBundle() {
+      const english = readFileSync(join(outDir, 'index.html'), 'utf8');
+      for (const language of pageLanguages) {
+        mkdirSync(join(outDir, language.lang), { recursive: true });
+        writeFileSync(join(outDir, language.lang, 'index.html'), languagePage(english, language));
+      }
+    },
+  };
+}
+
 export default defineConfig({
   // Relative asset paths, so the build works under /AriadneNSD/app/ on GitHub Pages (DR-0013).
   base: './',
-  plugins: [react(), guideForAi(), privacy()],
+  plugins: [react(), guideForAi(), privacy(), languagePages()],
   build: {
     outDir: 'dist',
     // Source maps only for measuring the browser tests' coverage (`pnpm e2e:coverage`).
