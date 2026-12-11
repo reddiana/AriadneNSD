@@ -1,7 +1,8 @@
 // The algorithm gallery: well-known algorithms drawn as NS diagrams, for a page that shows them to
 // programmers who love algorithms. Not in the Examples menu (R-EDIT-25). The algorithmic examples
 // are in it too, built from their example entries. Text follows the examples: code stays code,
-// comments and fold region names are in the opener's language.
+// comments and fold region names are in the opener's language. The classroom shelf is the
+// exception (M113): its block text is written in each language, as school textbooks draw it.
 
 import type { Settings } from '@ariadne-nsd/core';
 
@@ -23,15 +24,23 @@ import { maxFlow } from './max-flow';
 import { nQueens } from './n-queens';
 import { producerConsumer } from './producer-consumer';
 import { redBlackTree } from './red-black-tree';
+import type { SchoolExample } from './school/school-example';
+import { schoolExamples } from './school/school';
 import { segmentTree } from './segment-tree';
 import { topologicalSort } from './topological-sort';
 import { unionFind } from './union-find';
 
-/** The shelf of the gallery an algorithm is on. */
-export type GalleryCategory = 'classic' | 'hard' | 'fun';
+/** The shelf of the gallery an algorithm is on, in shelf order: classroom examples first. */
+export type GalleryCategory = 'school' | 'classic' | 'hard' | 'fun';
 
-/** One algorithm of the gallery: an example with the shelf it is on. */
-export type GalleryEntry = ExampleInfo & { readonly category: GalleryCategory };
+/**
+ * One algorithm of the gallery: an example with the shelf it is on. Classroom examples also say
+ * how they work in a few sentences, shown under the picture.
+ */
+export type GalleryEntry = ExampleInfo & {
+  readonly category: GalleryCategory;
+  readonly how?: ExampleText;
+};
 
 function entry(
   id: string,
@@ -50,6 +59,17 @@ function entry(
   };
 }
 
+/** A classroom example, on the school shelf. */
+function fromSchool(example: SchoolExample): GalleryEntry {
+  const { diagrams, ...info } = example;
+  return {
+    ...info,
+    category: 'school',
+    build: (settings: Pick<Settings, 'headStyle' | 'locale'>) =>
+      buildExample(diagrams[settings.locale], settings),
+  };
+}
+
 /** An example of the Examples menu, on a gallery shelf. */
 function fromExample(id: string, category: GalleryCategory): GalleryEntry {
   const example = examples.find((candidate) => candidate.id === id);
@@ -61,6 +81,7 @@ function fromExample(id: string, category: GalleryCategory): GalleryEntry {
 
 /** The gallery's algorithms, shelf by shelf. */
 export const gallery: ReadonlyArray<GalleryEntry> = [
+  ...schoolExamples.map(fromSchool),
   fromExample('binary-search', 'classic'),
   fromExample('quicksort', 'classic'),
   fromExample('merge-sort', 'classic'),

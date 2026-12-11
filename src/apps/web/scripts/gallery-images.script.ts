@@ -1,7 +1,9 @@
 // The algorithm gallery's pictures and links, for the gallery page to come: for each gallery entry
 // and screen language, the diagram saved as the web app saves it (.ns.svg, header shape "title")
 // and a share link that opens it on the site, made by the app's own share link code (R-WEB-05).
-// `gallery.json` lists them. Run again when the gallery or the drawing changes, then commit:
+// `gallery.json` lists them with the shelf, the names, the one-line summary and, for the classroom
+// examples, a few sentences on how they work. Run again when the gallery or the drawing changes,
+// then commit:
 //   pnpm --filter @ariadne-nsd/web gallery-images
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 
@@ -55,6 +57,8 @@ it('writes the gallery images and links', { timeout: 120_000 }, async () => {
       category: entry.category,
       name: entry.name,
       what: entry.what,
+      // Only the classroom examples say how they work (M113 Q3); the others have no key.
+      ...(entry.how === undefined ? {} : { how: entry.how }),
       files,
       sizes,
       links,

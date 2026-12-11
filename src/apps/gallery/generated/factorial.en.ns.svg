@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="311" height="412" viewBox="0 0 311 412">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="7e18a3b6c19eff189a6a07fe4f112a4b4b74e2f0baabaeb2094d8bc43bf53a30"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "en"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "factorial(n)"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "result ← 1"
+        },
+        {
+          "id": "b2",
+          "kind": "while",
+          "text": "for i from 2 to n",
+          "body": [
+            {
+              "id": "b3",
+              "kind": "process",
+              "text": "result ← result · i"
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "kind": "process",
+          "text": "Return: result"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "head": {
+        "kind": "method",
+        "text": "factorialRec(n)"
+      },
+      "body": [
+        {
+          "id": "b5",
+          "kind": "if",
+          "text": "n ≤ 1",
+          "yes": {
+            "id": "r1",
+            "body": [
+              {
+                "id": "b6",
+                "kind": "process",
+                "text": "Return: 1"
+              }
+            ]
+          },
+          "no": {
+            "id": "r2",
+            "body": [
+              {
+                "id": "b7",
+                "kind": "call",
+                "target": {
+                  "kind": "local",
+                  "diagram": "d2"
+                },
+                "args": "n - 1",
+                "result": "r"
+              },
+              {
+                "id": "b8",
+                "kind": "process",
+                "text": "Return: n · r"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">factorial(n)</tspan></text>
+<path d="M24 64 L190 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="166" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">result ← 1</text>
+<rect x="24" y="96" width="166" height="64" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">for i from 2 to n</text>
+<rect x="46" y="128" width="144" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="148" font-size="13" fill="#151a22" xml:space="preserve">result ← result · i</text>
+<rect x="24" y="160" width="166" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="180" font-size="13" fill="#151a22" xml:space="preserve">Return: result</text>
+<text x="24" y="248" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="265" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">factorialRec(n)</tspan></text>
+<path d="M24 276 L287 276" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="276" width="263" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 276 L103 324 L287 276" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="103" y="294" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n ≤ 1</text>
+<text x="30" y="319" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="281" y="319" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="324" width="79" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="344" font-size="13" fill="#151a22" xml:space="preserve">Return: 1</text>
+<rect x="103" y="324" width="184" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M110 324 L110 356" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M280 324 L280 356" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="120" y="344" font-size="13" fill="#151a22" xml:space="preserve">r ← <tspan font-weight="600">factorialRec</tspan>(n - 1)</text>
+<rect x="103" y="356" width="184" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="113" y="376" font-size="13" fill="#151a22" xml:space="preserve">Return: n · r</text>
+</g>
+</svg>

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="403" height="408" viewBox="0 0 403 408">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="4b2c794f01b18d83e75cab783d6c9d408f7db0d6623fdc0e18af2df7d49447fe"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "de"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Zahlenraten"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "geheim ← Zufallszahl von 1 bis 100"
+        },
+        {
+          "id": "b2",
+          "kind": "process",
+          "text": "versuche ← 0"
+        },
+        {
+          "id": "b3",
+          "kind": "doWhile",
+          "text": "solange tipp ≠ geheim",
+          "body": [
+            {
+              "id": "b4",
+              "kind": "process",
+              "text": "Eingabe: tipp"
+            },
+            {
+              "id": "b5",
+              "kind": "process",
+              "text": "versuche ← versuche + 1"
+            },
+            {
+              "id": "b6",
+              "kind": "if",
+              "text": "tipp < geheim",
+              "yes": {
+                "id": "r1",
+                "body": [
+                  {
+                    "id": "b7",
+                    "kind": "process",
+                    "text": "Ausgabe: \"zu klein\""
+                  }
+                ]
+              },
+              "no": {
+                "id": "r2",
+                "body": [
+                  {
+                    "id": "b8",
+                    "kind": "if",
+                    "text": "tipp > geheim",
+                    "yes": {
+                      "id": "r3",
+                      "body": [
+                        {
+                          "id": "b9",
+                          "kind": "process",
+                          "text": "Ausgabe: \"zu groß\""
+                        }
+                      ]
+                    },
+                    "no": {
+                      "id": "r4",
+                      "body": [
+                        {
+                          "id": "b10",
+                          "kind": "process",
+                          "text": ""
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b11",
+          "kind": "process",
+          "text": "Ausgabe: \"richtig! Versuche:\", versuche"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Zahlenraten</tspan></text>
+<path d="M24 64 L379 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="355" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">geheim ← Zufallszahl von 1 bis 100</text>
+<rect x="24" y="96" width="355" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">versuche ← 0</text>
+<rect x="24" y="128" width="355" height="224" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="340" font-size="13" fill="#151a22" xml:space="preserve">solange tipp ≠ geheim</text>
+<rect x="46" y="128" width="333" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="148" font-size="13" fill="#151a22" xml:space="preserve">Eingabe: tipp</text>
+<rect x="46" y="160" width="333" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="180" font-size="13" fill="#151a22" xml:space="preserve">versuche ← versuche + 1</text>
+<rect x="46" y="192" width="333" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 192 L190 240 L379 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="190" y="210" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">tipp &lt; geheim</text>
+<text x="52" y="235" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="373" y="235" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="46" y="240" width="144" height="80" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="260" font-size="13" fill="#151a22" xml:space="preserve">Ausgabe: "zu klein"</text>
+<rect x="190" y="240" width="189" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M190 240 L327 288 L379 240" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="326.5" y="258" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">tipp &gt; geheim</text>
+<text x="196" y="283" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="373" y="283" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="190" y="288" width="137" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="200" y="308" font-size="13" fill="#151a22" xml:space="preserve">Ausgabe: "zu groß"</text>
+<rect x="327" y="288" width="52" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="353" cy="304" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M348.5 308.5 L357.5 299.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="352" width="355" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="372" font-size="13" fill="#151a22" xml:space="preserve">Ausgabe: "richtig! Versuche:", versuche</text>
+</g>
+</svg>

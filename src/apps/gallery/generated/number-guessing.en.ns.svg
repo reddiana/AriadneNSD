@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="397" height="408" viewBox="0 0 397 408">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="bb74cd212a01f933dea7ec990c877980113c7df1408df41a6b898a2de5ee3fde"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "en"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Number guessing"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "secret ← random number from 1 to 100"
+        },
+        {
+          "id": "b2",
+          "kind": "process",
+          "text": "tries ← 0"
+        },
+        {
+          "id": "b3",
+          "kind": "doWhile",
+          "text": "while guess ≠ secret",
+          "body": [
+            {
+              "id": "b4",
+              "kind": "process",
+              "text": "Input: guess"
+            },
+            {
+              "id": "b5",
+              "kind": "process",
+              "text": "tries ← tries + 1"
+            },
+            {
+              "id": "b6",
+              "kind": "if",
+              "text": "guess < secret",
+              "yes": {
+                "id": "r1",
+                "body": [
+                  {
+                    "id": "b7",
+                    "kind": "process",
+                    "text": "Output: \"too small\""
+                  }
+                ]
+              },
+              "no": {
+                "id": "r2",
+                "body": [
+                  {
+                    "id": "b8",
+                    "kind": "if",
+                    "text": "guess > secret",
+                    "yes": {
+                      "id": "r3",
+                      "body": [
+                        {
+                          "id": "b9",
+                          "kind": "process",
+                          "text": "Output: \"too big\""
+                        }
+                      ]
+                    },
+                    "no": {
+                      "id": "r4",
+                      "body": [
+                        {
+                          "id": "b10",
+                          "kind": "process",
+                          "text": ""
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b11",
+          "kind": "process",
+          "text": "Output: \"correct! tries:\", tries"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Number guessing</tspan></text>
+<path d="M24 64 L373 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="349" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">secret ← random number from 1 to 100</text>
+<rect x="24" y="96" width="349" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">tries ← 0</text>
+<rect x="24" y="128" width="349" height="224" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="340" font-size="13" fill="#151a22" xml:space="preserve">while guess ≠ secret</text>
+<rect x="46" y="128" width="327" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="148" font-size="13" fill="#151a22" xml:space="preserve">Input: guess</text>
+<rect x="46" y="160" width="327" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="180" font-size="13" fill="#151a22" xml:space="preserve">tries ← tries + 1</text>
+<rect x="46" y="192" width="327" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 192 L190 240 L373 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="190" y="210" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">guess &lt; secret</text>
+<text x="52" y="235" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="367" y="235" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="46" y="240" width="144" height="80" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="260" font-size="13" fill="#151a22" xml:space="preserve">Output: "too small"</text>
+<rect x="190" y="240" width="183" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M190 240 L321 288 L373 240" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="317.5" y="258" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">guess &gt; secret</text>
+<text x="196" y="283" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="367" y="283" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="190" y="288" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="200" y="308" font-size="13" fill="#151a22" xml:space="preserve">Output: "too big"</text>
+<rect x="321" y="288" width="52" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="347" cy="304" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M342.5 308.5 L351.5 299.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="352" width="349" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="372" font-size="13" fill="#151a22" xml:space="preserve">Output: "correct! tries:", tries</text>
+</g>
+</svg>

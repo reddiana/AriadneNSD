@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="440" height="296" viewBox="0 0 440 296">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="fa3cbb89847b730355584fc0d39a373a7e375c9a7e64d3f318666df38f771335"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "ko"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "윤년 판별"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "입력: 연도"
+        },
+        {
+          "id": "b2",
+          "kind": "if",
+          "text": "연도 mod 4 = 0",
+          "yes": {
+            "id": "r1",
+            "body": [
+              {
+                "id": "b3",
+                "kind": "if",
+                "text": "연도 mod 100 = 0",
+                "yes": {
+                  "id": "r2",
+                  "body": [
+                    {
+                      "id": "b4",
+                      "kind": "if",
+                      "text": "연도 mod 400 = 0",
+                      "yes": {
+                        "id": "r3",
+                        "body": [
+                          {
+                            "id": "b5",
+                            "kind": "process",
+                            "text": "출력: \"윤년\""
+                          }
+                        ]
+                      },
+                      "no": {
+                        "id": "r4",
+                        "body": [
+                          {
+                            "id": "b6",
+                            "kind": "process",
+                            "text": "출력: \"평년\""
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "no": {
+                  "id": "r5",
+                  "body": [
+                    {
+                      "id": "b7",
+                      "kind": "process",
+                      "text": "출력: \"윤년\""
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "no": {
+            "id": "r6",
+            "body": [
+              {
+                "id": "b8",
+                "kind": "process",
+                "text": "출력: \"평년\""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">윤년 판별</tspan></text>
+<path d="M24 64 L416 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="392" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">입력: 연도</text>
+<rect x="24" y="96" width="392" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 96 L318 144 L416 96" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="318" y="114" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">연도 mod 4 = 0</text>
+<text x="30" y="139" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="410" y="139" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="24" y="144" width="294" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 144 L220 192 L318 144" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="220" y="162" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">연도 mod 100 = 0</text>
+<text x="30" y="187" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="312" y="187" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="24" y="192" width="196" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 192 L122 240 L220 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="122" y="210" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">연도 mod 400 = 0</text>
+<text x="30" y="235" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="214" y="235" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="24" y="240" width="98" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="260" font-size="13" fill="#151a22" xml:space="preserve">출력: "윤년"</text>
+<rect x="122" y="240" width="98" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="132" y="260" font-size="13" fill="#151a22" xml:space="preserve">출력: "평년"</text>
+<rect x="220" y="192" width="98" height="80" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="230" y="212" font-size="13" fill="#151a22" xml:space="preserve">출력: "윤년"</text>
+<rect x="318" y="144" width="98" height="128" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="328" y="164" font-size="13" fill="#151a22" xml:space="preserve">출력: "평년"</text>
+</g>
+</svg>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="267" height="360" viewBox="0 0 267 360">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="bf98d5c48b53deb99afba8913dd4aa9c18890e5a233d22d308d60fae66c0f129"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "ko"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "버블 정렬"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "입력: 수 n개가 든 배열 a"
+        },
+        {
+          "id": "b2",
+          "kind": "while",
+          "text": "i를 1부터 n - 1까지",
+          "body": [
+            {
+              "id": "b3",
+              "kind": "while",
+              "text": "j를 1부터 n - i까지",
+              "body": [
+                {
+                  "id": "b4",
+                  "kind": "if",
+                  "text": "a[j] > a[j+1]",
+                  "yes": {
+                    "id": "r1",
+                    "body": [
+                      {
+                        "id": "b5",
+                        "kind": "process",
+                        "text": "임시 ← a[j]"
+                      },
+                      {
+                        "id": "b6",
+                        "kind": "process",
+                        "text": "a[j] ← a[j+1]"
+                      },
+                      {
+                        "id": "b7",
+                        "kind": "process",
+                        "text": "a[j+1] ← 임시"
+                      }
+                    ]
+                  },
+                  "no": {
+                    "id": "r2",
+                    "body": [
+                      {
+                        "id": "b8",
+                        "kind": "process",
+                        "text": ""
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b9",
+          "kind": "process",
+          "text": "출력: a (오름차순)"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">버블 정렬</tspan></text>
+<path d="M24 64 L243 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="219" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">입력: 수 n개가 든 배열 a</text>
+<rect x="24" y="96" width="219" height="208" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">i를 1부터 n - 1까지</text>
+<rect x="46" y="128" width="197" height="176" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="148" font-size="13" fill="#151a22" xml:space="preserve">j를 1부터 n - i까지</text>
+<rect x="68" y="160" width="175" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M68 160 L185 208 L243 160" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="185" y="178" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">a[j] &gt; a[j+1]</text>
+<text x="74" y="203" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="237" y="203" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="68" y="208" width="117" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="228" font-size="13" fill="#151a22" xml:space="preserve">임시 ← a[j]</text>
+<rect x="68" y="240" width="117" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="260" font-size="13" fill="#151a22" xml:space="preserve">a[j] ← a[j+1]</text>
+<rect x="68" y="272" width="117" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="292" font-size="13" fill="#151a22" xml:space="preserve">a[j+1] ← 임시</text>
+<rect x="185" y="208" width="58" height="96" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="214" cy="256" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M209.5 260.5 L218.5 251.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="304" width="219" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="324" font-size="13" fill="#151a22" xml:space="preserve">출력: a (오름차순)</text>
+</g>
+</svg>

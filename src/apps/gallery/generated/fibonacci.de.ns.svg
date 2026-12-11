@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="208" height="344" viewBox="0 0 208 344">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="df55e9e2fa0fae764a53e2422130ad8ef1443821166b2efebf04a543d4707cf2"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "de"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Fibonacci-Zahlen"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Eingabe: Anzahl n"
+        },
+        {
+          "id": "b2",
+          "kind": "process",
+          "text": "a ← 0"
+        },
+        {
+          "id": "b3",
+          "kind": "process",
+          "text": "b ← 1"
+        },
+        {
+          "id": "b4",
+          "kind": "while",
+          "text": "für i von 1 bis n",
+          "body": [
+            {
+              "id": "b5",
+              "kind": "process",
+              "text": "Ausgabe: a"
+            },
+            {
+              "id": "b6",
+              "kind": "process",
+              "text": "neu ← a + b"
+            },
+            {
+              "id": "b7",
+              "kind": "process",
+              "text": "a ← b"
+            },
+            {
+              "id": "b8",
+              "kind": "process",
+              "text": "b ← neu"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,d09GRgABAAAAAAx0AAsAAAAAEcwAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABCAAAAFMAAABgaxaOP2NtYXAAAAFcAAAAegAAAKxFKuOjZ2FzcAAAAdgAAAAQAAAAEAAXAAlnbHlmAAAB6AAABwkAAAkqhKLRhGhlYWQAAAj0AAAANgAAADY67EFKaGhlYQAACSwAAAAfAAAAJAblAr9obXR4AAAJTAAAAEQAAABEBZUDzmxvY2EAAAmQAAAARAAAAEQjwSZNbWF4cAAACdQAAAAcAAAAIABLAYBuYW1lAAAJ8AAAAmwAAAWisvBt9nBvc3QAAAxcAAAAFgAAACD/ewA7eNpjYGb8wjiBgZWBA0h/YWD4PwdGMxgx/OJgYOJm42RiZAQiBgYGZiBWAGIwCPKMcGNwYFBQnMAc9D+LYQFzO1ANBwNIHQMTH9M2sFpGALJxEEIAeNpjYGBgAmJmIBYBkoxgmoVhBpBWYlAAspiApDaDLoMhgxWDI4Mbgy9DFEMmQw5DPkMZQxXDH8UJ//8D1ULUGIDVuILVJALV5DEUwdT8f/j/+v9r/6/8P/P/2P/D//f+3/h/9f+V/1f8X/Z/8X/lexPANhMAADXIK9QAAAAAAAMACAACABAAAf//AAN42mVWW2zb5hX+/58JVd8kURJ1oWzJFC2SkmwpFkVSdizXN1qWLMk3OY6zxKlSb4nXYMCwLh06bG0u3ZZiGAY06y6vA9IHr8uAOk6aAtkaBMGGGEOLJt0wbMOG7WkvHRCgaIuI7qEkt2kDgSIFHJ5zvu983/mFMOLRBH6PBFAHQm5VYRVWYAVVUO8Xt7aKW3j59u2Zu3dnIC6Hu/A1vIoohDDLq/ia+QO8WirB7wSi8J/I28iBAigCWdJe1mMnQiRJ1IzmTmuSKEqU1+uO0D6v1+cWP14/3a1WBpVyhttYzxn7yT7qvj0ZHZnYhwl1L0je3rx+7EJVFKsXjl3frJ9/6ZVIjjOviREy9JNLQpbD+XloAS0jJ94h28iFkK4qjGCnbIKqabrCKOw3f4i7orE405laDRx60VkgdIff67EVPZlA/dcFhAh6HfXgMfwQUPvg/YymWE3TQkRkHnl+PR4OJxLhcHzv/rXWT/xM6wEy7Yc+PoA+bKgT2nILkmAT3D4bpVA4cftI+l768B8yT8z9tkK260e2t8nl+Zj5Z5y2ECzCm+/Cm8B8lGd4tvXB75pn8RnzX7jLfIBjTnK5sFM0rfgTEH8P4tsaE7A+jMDge+Z/sc38+BDZLuzMmjfIZYj0Q+Rfm9xgSqAklhLcitunw5dAqfh0pVhuZ6rBtbX29tpTnqodm+ZHuG1Eqj8kl803NQ3n60cIJUEmETK906wZtabOqzyL8TvmIfykuYNfNW+uFsrEWSjVP7BYHQAl/I5wwEQM4lUbTbMer5IeJVGYjEUrA/TQFrWgDF1XM6IQoW249p1BJRbvTke95v/lBeXwVyoU8ZWTheVi5ReDSrwk/WXIY+sfkBN+KfPvit936pj51mRcLBvGXFfA/qTq64HaY1D7DnkfOa3auidElLTWKGAnrJ4OkT1NWvNhQCSa9goTkv3ZbC7NJ7j2s8pUzOWM53WXyHM0phaWsCv/d16T2KMbp45zCa37b6nZtVS6Vkq1uzhHltwxH/JRYGgc6l4F//RaDLWwjUJxr48VxGb5RjM6vhoypG8913NwZViaDHX2DAnxYcHp7DvYnx98YZ5z/ejF3Pq05AqU/GxYzcvxvNKTAVxJyL+1hwtnkgBij1WVgioAxWLVTjUNN0pwrZ1L8OmckvXHw+6zUt6FlxYoTAcF2aUbssMVm8Kj3VqCO35q4ygraTweifJ4X3046+Bc7cnZWmZgrXQAKseh8m1ARqMouFpRAYytwSRIr8mvrjQQN+ue/59t/RnPucFC0mfetPNaLFqOdEZmtZFDOsdpi3ieOv/SHyO56mB0v2xkQgFuzueVZp4eyZ2Ysng0QGm/J/ctP2JLFqy1ikDggqqAWBp84jfkuChvblaff35xnkux5LuBxEDSMPP4TUMtG20d0xZfuyeBLw550PAeX3sjaDCmqSpto5st6xrwBxujIQ1RUpUQhWuOnkQ3K4YY2hvriwxwHRdnJvsXs/mYw9NvpMVRD6HnvEo11zcf7GwLCSI+yGdjPiY2ORga0yKhRJIxrz691j5DEWnyaCZzeFzEOCIMmc9NfL0ou5mSzdH5hOXmMcC7DXMFvFGBaQkV8CqMZRVgGW8vyRl/IuxaWmLyA4M5ocuJMwtjgf7RqPkfkN+Hvf29Q5WU5Tsr101SB5eykBoWIG9tRPXRvYaTPzXP/fLMihwMytZF7GbeMPCzxma3LHfDZfW0Dnnegp66rCygMZgAyBkyYbGt64VfSfI3yPv1Sx3txoFeMmh8jsL/OArfYyjK+5jCl2Fgc6o3uYfCUvod0JsbhcHBLVU1ksB8pJabLe1/MjKXcrlTlZHhuZTHuo/r+viEplHxmVo2W5uJx2dO6HqtEJ/aWHvq1Mna2gZ0erKxPQPIC1r2jVJfMCgI7Q2aDsbUXn6c6/SN9fbpkqdK7F91yTzrZBYd4MipaB2bkOcgdHmDBBG0rHvBhlZbcMLtaVRIghGhyRDxhajmzgFh5RMrvDI5Xp4wji6LFaGzS5AkRko5+Ewfl4kFItlZOVk9cK47KEjeNN9jqGPTjLvY5uigwyGG8/sdHcG+A2E5Kzhd3QsW71OIxlfIjQbvra3TcIrecI3H8ia+4hnhphc3NqqvvVbxJ5gTY46u6RmsGhfk3xjme3OdbZBnFPJsEbuVxw0+aK6VxkZpGXv0sfGBcnaa88M9JvlsfhhxwPA/IBfIW4ejBg4exf2w4/uHt1aur37vdBI/axI4aH4MkdMQeQUiW6eKW4BThcJXzJ/vPsAru8vGFP62MWm+DJo4Tqr4Z+RW85xu/LNonR6fCRueX/XyvBeuf7bu5Fbj9si1u9tCessloiBCThqFkNUzRpfwA3zX6sSt6j4bHKo+G74Yn8Uvm2dm47gnejFRLJdi6FN7ZskqAAAAAAEAAAABCj2Yg4nBXw889SALA+gAAAAA0ablrQAAAADm5g3p/4H/CQO/A4kAAAAIAAIAAAAAAAB42mNgZGBgDvovxRDA/OJ/4//dzPtBIiiAEQCiCgapAAH0AAAAAAAhAD0AKwBVAK0ABQBSAGIAGAAmAC0AQABBAC4AKgBFAC4AQABAAGQAQAAuAGcAOwBEAD4AGgBGAF8APgABAAAAAAAAABQAIQBcAHsAoAC9ANUA6gEPASYBZAGgAdACDQJEAmgCvALiAwYDHwNFA3QDmAPbA/8EJQQ6BE8EdAR/BJV42mNgZGBgUGT4wiDF0MXAA+YhADMDIwAqNQHMeNqdU0tuE0EQffaYTwJEKFJ2EWpFLEAKQ2wgi2QVMChGCUE4QgGxmfiHFce2xh4CC7YsOAFX4ARIwAI2hhNwCA7AigXv1fSQD5YgqDUzr6urq169qgFwHiMEyBUmiN8X5jzO4UKh4HEeU8EPjwN0gtceFxAGTzw+gaUgu3sS8/nM/xT6+Vcen8Zcvu7xBB7nJz2exChX9vgMSrlpj8/iEr57fA5v8MDjKSxi1vA048wCH2dGb9+9xDLcl4tfZ75tGRp++vzhJ9FTDLn6GGAJV7l6xA100STq8qSDNmpmGfAd0hqjhU3ea9PicMf7OVSJmkR7iOjToCX1OByhTktCXCeOiYeMJN8qKljjd8PnPxh57VCEeVoe2u0B7fJxKJKZnqyatJashph+z3la4z7EDvdHq96zFdI7wjOLLd+YHumtXfJLsG35xUiVOpRRwi3iOuN3qYpjDxr8JqxZGjh2aJVIDNtWcY+nMS19MpA20mmXVuWsW2Vd7pypK+Zp3H274r4gSoxFk7ciosTiDHDZbOLtsGJVR4za5dk98i+zlkemSAtXyDSiEg73jemOZgJ3jWF6vmp9FHPdkVUeVbPpfN24qTcNrmVmWGFXbjOuM02knd7il3bpT7XS+Yi8Di3bD039dE7UOVUgjVKWmfJ/zxaOVWDdznpW/8FOjZun63wWrOqb9GvTU5xKtJX4hxX5XcC1sVnc7zxHJ+J43sr9/8yOk1ka9jlZ8mnZ36HZrdlEKW4RN6hZihb/UX/NYIdL3c2iZjOv/yj2Uy/P/X9d3Va1LeOpurbJSx4bzLrJjBVscV/heQ3hL6Ao6iF42mNgZgCD/xUMVkCKEcJDAAAoAAG2AAA=); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Fibonacci-Zahlen</tspan></text>
+<path d="M24 64 L184 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="160" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Eingabe: Anzahl n</text>
+<rect x="24" y="96" width="160" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">a ← 0</text>
+<rect x="24" y="128" width="160" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">b ← 1</text>
+<rect x="24" y="160" width="160" height="160" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="180" font-size="13" fill="#151a22" xml:space="preserve">für i von 1 bis n</text>
+<rect x="46" y="192" width="138" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="212" font-size="13" fill="#151a22" xml:space="preserve">Ausgabe: a</text>
+<rect x="46" y="224" width="138" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="244" font-size="13" fill="#151a22" xml:space="preserve">neu ← a + b</text>
+<rect x="46" y="256" width="138" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="276" font-size="13" fill="#151a22" xml:space="preserve">a ← b</text>
+<rect x="46" y="288" width="138" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="308" font-size="13" fill="#151a22" xml:space="preserve">b ← neu</text>
+</g>
+</svg>

@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="872" height="244" viewBox="0 0 872 244">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="0f13df532df1321a57ba5491aacc89978c49bcb4c739a0572119c968871ebce7"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "de"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Notenberechnung"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Eingabe: punkte (0 bis 100)"
+        },
+        {
+          "id": "b2",
+          "kind": "case",
+          "text": "punkte div 10",
+          "arms": [
+            {
+              "id": "r1",
+              "label": "10, 9",
+              "body": [
+                {
+                  "id": "b3",
+                  "kind": "process",
+                  "text": "note ← \"sehr gut\""
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "label": "8",
+              "body": [
+                {
+                  "id": "b4",
+                  "kind": "process",
+                  "text": "note ← \"gut\""
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "label": "7",
+              "body": [
+                {
+                  "id": "b5",
+                  "kind": "process",
+                  "text": "note ← \"befriedigend\""
+                }
+              ]
+            },
+            {
+              "id": "r4",
+              "label": "6",
+              "body": [
+                {
+                  "id": "b6",
+                  "kind": "process",
+                  "text": "note ← \"ausreichend\""
+                }
+              ]
+            },
+            {
+              "id": "r5",
+              "label": "5",
+              "body": [
+                {
+                  "id": "b7",
+                  "kind": "process",
+                  "text": "note ← \"mangelhaft\""
+                }
+              ]
+            }
+          ],
+          "otherwise": {
+            "id": "r6",
+            "body": [
+              {
+                "id": "b8",
+                "kind": "process",
+                "text": "note ← \"ungenügend\""
+              }
+            ]
+          }
+        },
+        {
+          "id": "b9",
+          "kind": "process",
+          "text": "Ausgabe: note"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Notenberechnung</tspan></text>
+<path d="M24 64 L848 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="824" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Eingabe: punkte (0 bis 100)</text>
+<rect x="24" y="96" width="824" height="60" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 96 L704 156 L848 96" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M155 107.56 L155 156" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M253 116.21 L253 156" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M410 130.06 L410 156" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M560 143.29 L560 156" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="704" y="114" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">punkte div 10</text>
+<text x="30" y="151" font-size="12" fill="#4b5567" xml:space="preserve">10, 9</text>
+<text x="161" y="151" font-size="12" fill="#4b5567" xml:space="preserve">8</text>
+<text x="259" y="151" font-size="12" fill="#4b5567" xml:space="preserve">7</text>
+<text x="416" y="151" font-size="12" fill="#4b5567" xml:space="preserve">6</text>
+<text x="566" y="151" font-size="12" fill="#4b5567" xml:space="preserve">5</text>
+<text x="842" y="151" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">sonst</text>
+<rect x="24" y="156" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="176" font-size="13" fill="#151a22" xml:space="preserve">note ← "sehr gut"</text>
+<rect x="155" y="156" width="98" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="165" y="176" font-size="13" fill="#151a22" xml:space="preserve">note ← "gut"</text>
+<rect x="253" y="156" width="157" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="263" y="176" font-size="13" fill="#151a22" xml:space="preserve">note ← "befriedigend"</text>
+<rect x="410" y="156" width="150" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="420" y="176" font-size="13" fill="#151a22" xml:space="preserve">note ← "ausreichend"</text>
+<rect x="560" y="156" width="144" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="570" y="176" font-size="13" fill="#151a22" xml:space="preserve">note ← "mangelhaft"</text>
+<rect x="704" y="156" width="144" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="714" y="176" font-size="13" fill="#151a22" xml:space="preserve">note ← "ungenügend"</text>
+<rect x="24" y="188" width="824" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="208" font-size="13" fill="#151a22" xml:space="preserve">Ausgabe: note</text>
+</g>
+</svg>

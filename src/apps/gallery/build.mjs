@@ -17,7 +17,7 @@ const site = 'https://ariadnensd.com';
 const github = 'https://github.com/reddiana/AriadneNSD';
 /** Selected when the address has no hash (or one that names no entry). */
 const defaultId = 'dijkstra';
-const categories = ['classic', 'hard', 'fun'];
+const categories = ['school', 'classic', 'hard', 'fun'];
 /** The page languages, English first; each page links to the others under these names. */
 const langs = ['en', 'ko', 'de'];
 const langNames = { en: 'English', ko: '한국어', de: 'Deutsch' };
@@ -30,7 +30,12 @@ const text = {
       `${n} algorithms, from binary search to Raft, drawn as Nassi–Shneiderman diagrams. Open any of them in the AriadneNSD editor and change it.`,
     lead: (n) =>
       `${n} algorithms, from binary search to Raft, drawn as Nassi–Shneiderman diagrams (NS diagrams). Open any of them in the editor and change it.`,
-    category: { classic: 'Classics', hard: 'The hard ones', fun: 'For fun' },
+    category: {
+      school: 'For the classroom',
+      classic: 'Classics',
+      hard: 'The hard ones',
+      fun: 'For fun',
+    },
     listLabel: 'Algorithms',
     pick: 'Algorithm',
     keys: '↑ ↓ to browse',
@@ -51,7 +56,7 @@ const text = {
       `이진 탐색부터 Raft까지 알고리즘 ${n}개를 NS 차트(Nassi–Shneiderman 다이어그램)로 그렸습니다. 어느 것이든 AriadneNSD 편집기에서 열어 고쳐 볼 수 있습니다.`,
     lead: (n) =>
       `이진 탐색부터 Raft까지 알고리즘 ${n}개를 NS 차트(Nassi–Shneiderman 다이어그램)로 그렸습니다. 어느 것이든 편집기에서 열어 고쳐 볼 수 있습니다.`,
-    category: { classic: '고전', hard: '어려운 것', fun: '재미' },
+    category: { school: '수업용', classic: '고전', hard: '어려운 것', fun: '재미' },
     listLabel: '알고리즘',
     pick: '알고리즘',
     keys: '↑ ↓ 로 넘겨 보기',
@@ -72,7 +77,12 @@ const text = {
       `${n} Algorithmen, von der binären Suche bis Raft, als Struktogramme (Nassi-Shneiderman-Diagramme) gezeichnet. Öffnen Sie einen beliebigen davon im Editor AriadneNSD und passen Sie ihn an.`,
     lead: (n) =>
       `${n} Algorithmen, von der binären Suche bis Raft, als Struktogramme (Nassi-Shneiderman-Diagramme) gezeichnet. Öffnen Sie einen beliebigen davon im Editor und passen Sie ihn an.`,
-    category: { classic: 'Klassiker', hard: 'Anspruchsvoll', fun: 'Zum Spaß' },
+    category: {
+      school: 'Für den Unterricht',
+      classic: 'Klassiker',
+      hard: 'Anspruchsvoll',
+      fun: 'Zum Spaß',
+    },
     listLabel: 'Algorithmen',
     pick: 'Algorithmus',
     keys: '↑ ↓ zum Blättern',

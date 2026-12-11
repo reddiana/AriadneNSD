@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="298" height="412" viewBox="0 0 298 412">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="f76fd01865a93d0bf1cc8a0a606d87188c11a62a0d44df16ab6bb9fa357d7606"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "ko"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "팩토리얼(n)"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "결과 ← 1"
+        },
+        {
+          "id": "b2",
+          "kind": "while",
+          "text": "i를 2부터 n까지",
+          "body": [
+            {
+              "id": "b3",
+              "kind": "process",
+              "text": "결과 ← 결과 · i"
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "kind": "process",
+          "text": "반환: 결과"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "head": {
+        "kind": "method",
+        "text": "재귀팩토리얼(n)"
+      },
+      "body": [
+        {
+          "id": "b5",
+          "kind": "if",
+          "text": "n ≤ 1",
+          "yes": {
+            "id": "r1",
+            "body": [
+              {
+                "id": "b6",
+                "kind": "process",
+                "text": "반환: 1"
+              }
+            ]
+          },
+          "no": {
+            "id": "r2",
+            "body": [
+              {
+                "id": "b7",
+                "kind": "call",
+                "target": {
+                  "kind": "local",
+                  "diagram": "d2"
+                },
+                "args": "n - 1",
+                "result": "r"
+              },
+              {
+                "id": "b8",
+                "kind": "process",
+                "text": "반환: n · r"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">팩토리얼(n)</tspan></text>
+<path d="M24 64 L184 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="160" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">결과 ← 1</text>
+<rect x="24" y="96" width="160" height="64" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">i를 2부터 n까지</text>
+<rect x="46" y="128" width="138" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="148" font-size="13" fill="#151a22" xml:space="preserve">결과 ← 결과 · i</text>
+<rect x="24" y="160" width="160" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="180" font-size="13" fill="#151a22" xml:space="preserve">반환: 결과</text>
+<text x="24" y="248" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="265" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">재귀팩토리얼(n)</tspan></text>
+<path d="M24 276 L274 276" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="276" width="250" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 276 L90 324 L274 276" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="90" y="294" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n ≤ 1</text>
+<text x="30" y="319" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="268" y="319" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="24" y="324" width="66" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="344" font-size="13" fill="#151a22" xml:space="preserve">반환: 1</text>
+<rect x="90" y="324" width="184" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M97 324 L97 356" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M267 324 L267 356" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="107" y="344" font-size="13" fill="#151a22" xml:space="preserve">r ← <tspan font-weight="600">재귀팩토리얼</tspan>(n - 1)</text>
+<rect x="90" y="356" width="184" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="100" y="376" font-size="13" fill="#151a22" xml:space="preserve">반환: n · r</text>
+</g>
+</svg>

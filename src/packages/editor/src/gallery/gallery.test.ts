@@ -5,6 +5,7 @@ import { checkInvariants, childSeqs, hasText, locales, renderDoc } from '@ariadn
 
 import { examples } from '../examples/examples';
 import { gallery } from './gallery';
+import { schoolExamples } from './school/school';
 
 // Hangul syllables and jamo: an English diagram has none, as in the examples.
 const hangul = /[ᄀ-ᇿ㄰-㆏가-힯]/u;
@@ -52,14 +53,14 @@ describe('gallery', () => {
   it('T-1484: lists each algorithm once, on a shelf, named in both languages, with the algorithmic examples', () => {
     const ids = gallery.map((entry) => entry.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toHaveLength(23);
+    expect(ids).toHaveLength(35);
     for (const id of ['binary-search', 'quicksort', 'merge-sort', 'dijkstra', 'maze', 'raft']) {
       expect(gallery.find((entry) => entry.id === id)?.build).toBe(
         examples.find((example) => example.id === id)?.build,
       );
     }
     for (const entry of gallery) {
-      expect(['classic', 'hard', 'fun']).toContain(entry.category);
+      expect(['school', 'classic', 'hard', 'fun']).toContain(entry.category);
       expect(entry.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
       for (const locale of locales) {
         expect(entry.name[locale]).not.toBe('');
@@ -91,5 +92,81 @@ describe('gallery', () => {
       expect(texts(english).filter((text) => hangul.test(text))).toEqual([]);
       expect(shape(korean)).toEqual(shape(english));
     });
+  });
+});
+
+describe('gallery classroom shelf (M113)', () => {
+  const school = gallery.filter((entry) => entry.category === 'school');
+  const ids = [
+    'maximum',
+    'sum-average',
+    'linear-search',
+    'bubble-sort',
+    'selection-sort',
+    'insertion-sort',
+    'prime-test',
+    'factorial',
+    'fibonacci',
+    'leap-year',
+    'number-guessing',
+    'grades',
+  ];
+
+  it('T-2983: the shelves come in the order school, classic, hard, fun, and the school shelf has its 12 examples in order', () => {
+    const order = ['school', 'classic', 'hard', 'fun'];
+    const shelves = gallery.map((entry) => order.indexOf(entry.category));
+    expect(shelves).toEqual([...shelves].sort((a, b) => a - b));
+    expect(school.map((entry) => entry.id)).toEqual(ids);
+  });
+
+  it('T-2984: every classroom example says how it works in two to four sentences in every language, and no other entry does', () => {
+    for (const entry of gallery) {
+      if (entry.category !== 'school') {
+        expect(entry.how, entry.id).toBeUndefined();
+        continue;
+      }
+      for (const locale of locales) {
+        const how = entry.how?.[locale] ?? '';
+        // A sentence ends in . ! ? followed by a space or the end, not in "0, 1, … The".
+        const sentences = how.split(/(?<=[.!?])\s+(?=[\p{Lu}\p{Lo}])/u);
+        expect(sentences.length, `${entry.id} ${locale}`).toBeGreaterThanOrEqual(2);
+        expect(sentences.length, `${entry.id} ${locale}`).toBeLessThanOrEqual(4);
+      }
+    }
+  });
+
+  it.each(school)(
+    'T-2985: $id has the same blocks in the same places in all three languages',
+    (entry) => {
+      const english = shape(entry.build({ headStyle: 'title', locale: 'en' }));
+      for (const locale of locales) {
+        expect(shape(entry.build({ headStyle: 'title', locale }))).toEqual(english);
+      }
+    },
+  );
+
+  it.each(school)('T-2986: $id is written as school text, not as code', (entry) => {
+    const code = /==|!=|<=|>=|:=|\/\/|%|#|\brange\(|\bprint\(|\breturn\b|\bTrue\b|\bFalse\b|−/u;
+    for (const locale of locales) {
+      const words = texts(entry.build({ headStyle: 'title', locale }));
+      expect(words.filter((text) => code.test(text))).toEqual([]);
+    }
+  });
+
+  it('T-2987: each example is a Method named after the algorithm, except the factorial, whose Methods are called', () => {
+    for (const example of schoolExamples) {
+      for (const locale of locales) {
+        const heads = example.diagrams[locale].map((diagram) => diagram.head);
+        expect(heads.every((head) => head.kind === 'method')).toBe(true);
+        if (example.id === 'factorial') {
+          expect(heads.map((head) => head.text.replace(/\(.*$/u, '(n)'))).toEqual(
+            heads.map((head) => head.text),
+          );
+        } else {
+          expect(heads.map((head) => head.text)).toEqual([example.name[locale]]);
+        }
+      }
+    }
+    expect(gallery.find((entry) => entry.id === 'bubble-sort')?.name.de).toBe('Bubblesort');
   });
 });
