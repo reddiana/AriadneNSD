@@ -34,6 +34,12 @@ draft: false
 
 ## 확인해 주세요
 
+### 2026-12-12, 검색 노출 · 수업용 예제에서 Claude가 정한 것
+
+- 성적 등급 예제: en · ko는 A~F, de는 학교 성적 말(sehr gut … ungenügend, 아주 잘함 … 낙제). 분기가 여섯이라 "수우미양가"(다섯)는 쓰지 않음 → [[2026-12-12-03-search-and-school-examples]]
+- `/de/`에서 만든 공유 링크는 `https://ariadnensd.com/de/#ns1…`이 되어 받는 사람에게도 독일어로 열림(받는 사람이 언어를 골라 둔 적이 있으면 그 언어) → [[2026-12-12-03-search-and-school-examples]]
+- 갤러리 목록 안에서 옮겨 다녀도 canonical은 처음 연 페이지의 것 → [[2026-12-12-03-search-and-school-examples]]
+
 ### 2026-12-06, 0.9.0에서 Claude가 정한 것
 
 - 0.9.0의 새 소식(`whatsNew`)에서 독일어 문구를 지시 없이 고침 → `src/packages/editor/src/ui/messages.ts`, [[2026-12-06-04-control-room-release-0-9-0]]

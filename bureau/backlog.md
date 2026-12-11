@@ -224,6 +224,7 @@ M91 · M92에서 정함(2026-11-28, 메인테이너: 규칙과 설계를 함께,
 
 ## 저장소 손질
 
+- [ ] `verify/school-specs.json`(수업용 예제 검증 때 생기고 git이 무시)이 남아 있으면 `pnpm format:check`가 잡음. `.prettierignore`에 넣기 → [[2026-12-12-03-search-and-school-examples]]
 - [ ] (보류) 문서 사이트를 Quartz v5로 옮길지 다시 보기. 2026-12-10에 v4.5.2에 머물기로 함. 다시 열 때와 할 일 · 다시 해 보는 법 → [[quartz-v5-spike#7. 다시 논의할 때]]
 - [ ] (보류) 여러 번 옮긴 문서의 중간 사이트 주소도 지키는 `redirect-from` → [[quartz-v5-spike#7. 다시 논의할 때]]
 - [ ] `diary/assets`의 지난 시안 사본 50여 개에 CC BY 안내가 빠져 있음. 안내 스크립트가 `diary/assets` 전체를 돌아 찾음(2026-12-05 for-while 회의실이 발견)
