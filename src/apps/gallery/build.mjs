@@ -192,6 +192,74 @@ async function readEntries() {
   return entries;
 }
 
+/** JSON for a <script type="application/ld+json">: `<` is escaped so text cannot close the tag. */
+const safeJson = (value) =>
+  JSON.stringify(value)
+    .replaceAll('<', '\\u003c')
+    .replaceAll('\u2028', '\\u2028')
+    .replaceAll('\u2029', '\\u2029');
+
+/** Structured data of what the page shows: the list of algorithms, or one diagram and its trail. */
+function jsonLd(page, entries, first, t) {
+  const context = 'https://schema.org';
+  if (page.entry === undefined) {
+    return safeJson({
+      '@context': context,
+      '@type': 'CollectionPage',
+      '@id': `${page.url}#page`,
+      name: t.title,
+      description: t.description(entries.length),
+      url: page.url,
+      inLanguage: page.lang,
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: entries.length,
+        itemListElement: entries.map((entry, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: entry.name[page.lang],
+          url: urlOf(page.lang, entry),
+        })),
+      },
+    });
+  }
+  const name = t.heading(first.name[page.lang]);
+  const listUrl = urlOf(page.lang, undefined);
+  return safeJson({
+    '@context': context,
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${page.url}#page`,
+        url: page.url,
+        name,
+        inLanguage: page.lang,
+        primaryImageOfPage: { '@id': `${page.url}#diagram` },
+        breadcrumb: { '@id': `${page.url}#breadcrumb` },
+      },
+      {
+        '@type': 'ImageObject',
+        '@id': `${page.url}#diagram`,
+        contentUrl: `${site}/gallery/files/${first.files[page.lang]}`,
+        name,
+        description: first.what[page.lang],
+        encodingFormat: 'image/svg+xml',
+        inLanguage: page.lang,
+        width: first.sizes[page.lang].width,
+        height: first.sizes[page.lang].height,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${page.url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t.title, item: listUrl },
+          { '@type': 'ListItem', position: 2, name: first.name[page.lang], item: page.url },
+        ],
+      },
+    ],
+  });
+}
+
 function render(page, entries, css, script) {
   const t = text[page.lang];
   const n = entries.length;
@@ -271,6 +339,7 @@ ${alternates}
 <meta name="twitter:title" content="${escapeHtml(pageTitle)}" />
 <meta name="twitter:description" content="${escapeHtml(description)}" />
 <meta name="twitter:image" content="${ogImage}" />
+<script type="application/ld+json">${jsonLd(page, entries, first, t)}</script>
 <style>
 ${css.trim()}
 </style>
@@ -300,8 +369,7 @@ ${list}
 </div>
 <p class="wide-note" id="wide" hidden>${escapeHtml(t.wide)}</p>
 <div class="pic" id="pic" tabindex="0">
-<img id="diagram" width="${String(firstSize.width)}" height="${String(firstSize.height)}" alt="${escapeHtml(t.alt(first.name[page.lang]))}" />
-<noscript><img src="${escapeHtml(firstFile)}" width="${String(firstSize.width)}" height="${String(firstSize.height)}" alt="${escapeHtml(t.alt(first.name[page.lang]))}" /></noscript>
+<img id="diagram" src="${escapeHtml(firstFile)}" width="${String(firstSize.width)}" height="${String(firstSize.height)}" alt="${escapeHtml(t.alt(first.name[page.lang]))}" />
 </div>
 <section class="how" id="how"${firstHow === undefined ? ' hidden' : ''}>
 <h2>${escapeHtml(t.how)}</h2>
