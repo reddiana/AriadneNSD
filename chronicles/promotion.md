@@ -24,7 +24,7 @@ draft: false
 
 ## 확인할 것
 
-날짜가 지나면 확인하고, 끝나면 체크하고 결과를 한 줄 적습니다.
+날짜가 지나면 확인하고, 끝나면 체크하고 결과를 한 줄 적습니다. 확인한 뒤에는 결과에서 보이는 시사점과 전략에 대한 Claude의 의견을 메인테이너께 드립니다(2026-12-13, 메인테이너: "확인할 것 체크하면 시사점이나 전략에 대한 의견을 주세요.").
 
 - [x] 2026-12-13 Bing Webmaster 확인 상태: 2026-12-12 Google Search Console에서 가져오기는 "성공"했으나, 먼저 수동으로 추가한 항목 때문에 `https://ariadnensd.com/`이 Not verified로 남음(화면에 그 항목을 지우는 버튼이 없음). 그대로면 Bing이 준 CNAME(이름은 Bing의 Add & verify site 화면에, 값 `verify.bing.com`)을 Cloudflare DNS에 DNS only로 넣고 Verify. 확인되면 Sitemaps에 `https://ariadnensd.com/sitemap.xml` 제출
 	- 2026-12-13: 이미 확인됨(User management에 "You are a verified administrator", Verified by: Imported from GSC). 사이트 목록에는 `ariadnensd.com` 하나만 남아 DNS는 손대지 않음. 메인테이너 승인으로 sitemap을 제출해 "Submitted · Processing"
