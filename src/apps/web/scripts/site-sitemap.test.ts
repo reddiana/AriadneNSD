@@ -1,5 +1,6 @@
 // The site's sitemap.xml and robots.txt (site/make-sitemap.mjs): Quartz's sitemap plus the pages of
-// the app, the manual, the privacy policy, the gallery and the tutorial, each with its language alternates.
+// the app, the manual, the privacy policy, the gallery, the tutorial and the Structorizer
+// alternative, each with its language alternates.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -99,5 +100,28 @@ describe('sitemap.xml and robots.txt', () => {
       'User-agent: *\nAllow: /\n\nSitemap: https://ariadnensd.com/sitemap.xml\n',
     );
     expect(run(dir)).toEqual(first);
+  });
+
+  it('T-3087: the Structorizer alternative is listed in English and German, each with the other as alternate and no Korean page', () => {
+    const { sitemap } = run(fakeSite({ en: [], ko: [], de: [] }));
+    const entryOf = (path: string) =>
+      new RegExp(
+        String.raw`<url>\s*<loc>https://ariadnensd\.com${path}</loc>([\s\S]*?)</url>`,
+      ).exec(sitemap)?.[1] ?? '';
+    for (const path of ['/structorizer-alternative/', '/structorizer-alternative/de/']) {
+      expect(sitemap.split(`<loc>https://ariadnensd.com${path}</loc>`)).toHaveLength(2);
+      const entry = entryOf(path);
+      expect(entry).toContain(
+        '<xhtml:link rel="alternate" hreflang="en" href="https://ariadnensd.com/structorizer-alternative/"/>',
+      );
+      expect(entry).toContain(
+        '<xhtml:link rel="alternate" hreflang="de" href="https://ariadnensd.com/structorizer-alternative/de/"/>',
+      );
+      expect(entry).toContain(
+        '<xhtml:link rel="alternate" hreflang="x-default" href="https://ariadnensd.com/structorizer-alternative/"/>',
+      );
+      expect(entry).not.toContain('hreflang="ko"');
+    }
+    expect(sitemap).not.toContain('/structorizer-alternative/ko/');
   });
 });

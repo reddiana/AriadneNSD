@@ -1,13 +1,19 @@
-// Builds the structogram tutorial ("How to draw a structogram", /tutorial/) into dist/: the
-// English page dist/index.html (/tutorial/), the German one dist/de/index.html (/tutorial/de/)
-// and the Korean one dist/ko/index.html (/tutorial/ko/), the same split as the gallery and the
-// user guide.
+// Builds two static parts of the site into dist/, laid out as on the site:
+// - the structogram tutorial ("How to draw a structogram"): dist/tutorial/index.html (/tutorial/),
+//   dist/tutorial/de/ (/tutorial/de/) and dist/tutorial/ko/ (/tutorial/ko/), the same split as the
+//   gallery and the user guide;
+// - the Structorizer alternative page (UX SR3): dist/structorizer-alternative/index.html
+//   (/structorizer-alternative/) and dist/structorizer-alternative/de/, English and German only.
+// The site build copies dist/tutorial/ to /tutorial/ and dist/structorizer-alternative/ to
+// /structorizer-alternative/.
 //
-// The prose lives in pages/<lang>.html: a body fragment that starts with an <h1>. This script
-// wraps it in the page template (header, meta tags, footer, inlined CSS), builds the table of
-// contents from its <h2 id="…"> headings and fills in the placeholders:
+// The prose lives in pages/<lang>.html (tutorial) and pages/structorizer-alternative.<lang>.html:
+// body fragments that start with an <h1>. This script wraps them in the page template (header,
+// meta tags, JSON-LD, footer, inlined CSS), builds the tutorial's table of contents from its
+// <h2 id="…"> headings and fills in the placeholders:
 //   {{editor}} {{gallery}} {{manual}} {{privacy}}  relative addresses of the app, the gallery, the
 //                                      user guide and the privacy policy
+//   {{alternative}}                    the Structorizer alternative page of the language (en, de)
 //   {{symbol ID|ALT}}                  a symbol picture (generated/symbols.json)
 //   {{example ID|ALT}}                 a gallery diagram (../gallery/generated/gallery.json)
 // An unknown placeholder or id, an <h2> without an id, or a leftover "{{" fails the build.
@@ -36,17 +42,40 @@ const diaryAssets = new URL('../../../diary/assets/', root);
 const site = 'https://ariadnensd.com';
 const github = 'https://github.com/reddiana/AriadneNSD';
 const ogImage = `${site}/gallery/og-image.png`;
-/** The page languages, English first; each page links to the others under these names. */
+/** The tutorial's languages, English first; each page links to the others under these names. */
 const langs = ['en', 'ko', 'de'];
 const langNames = { en: 'English', ko: '한국어', de: 'Deutsch' };
 const ogLocales = { en: 'en_US', ko: 'ko_KR', de: 'de_DE' };
+
+/**
+ * The two parts this script builds: where they go on the site, their languages and fragments.
+ * The Structorizer alternative has no Korean page (UX SR3: Structorizer is little known in Korea).
+ */
+const parts = {
+  tutorial: {
+    folder: 'tutorial',
+    langs,
+    fragment: (lang) => `${lang}.html`,
+    ogType: 'article',
+  },
+  alternative: {
+    folder: 'structorizer-alternative',
+    langs: ['en', 'de'],
+    fragment: (lang) => `structorizer-alternative.${lang}.html`,
+    ogType: 'website',
+  },
+};
 
 const text = {
   en: {
     title: 'How to draw a structogram (Nassi–Shneiderman diagram) – AriadneNSD',
     description:
       'How to draw a structogram (Nassi–Shneiderman diagram): every symbol explained with pictures, classroom examples, and a free structogram editor that runs in your browser – no sign-up, no installation.',
+    alternativeTitle: 'Structorizer alternative in the browser – AriadneNSD',
+    alternativeDescription:
+      'A Structorizer alternative that runs in your browser: AriadneNSD draws Nassi–Shneiderman diagrams with nothing to install, opens Structorizer .nsd files and exports them back as .nsd.',
     editor: 'Editor',
+    tutorial: 'Tutorial',
     gallery: 'Algorithm gallery',
     guide: 'User guide',
     privacy: 'Privacy',
@@ -56,12 +85,18 @@ const text = {
     inGallery: 'In the gallery',
     openEditor: 'Open in the editor',
     made: 'Every diagram here was drawn with AriadneNSD, a free structogram editor.',
+    level: 'Secondary school, vocational training',
+    teaches: 'Nassi–Shneiderman diagrams (structograms)',
   },
   de: {
     title: 'Struktogramm erstellen: Anleitung mit Beispielen – AriadneNSD',
     description:
       'Struktogramm erstellen Schritt für Schritt: die Symbole nach DIN 66261 mit Bildern erklärt, Beispiele aus dem Unterricht und ein kostenloser Struktogramm-Editor im Browser – ohne Anmeldung und ohne Installation.',
+    alternativeTitle: 'Structorizer-Alternative im Browser – AriadneNSD',
+    alternativeDescription:
+      'Eine Structorizer-Alternative im Browser: AriadneNSD zeichnet Struktogramme ohne Installation, öffnet Structorizer-Dateien (.nsd) und exportiert sie wieder als .nsd.',
     editor: 'Editor',
+    tutorial: 'Anleitung',
     gallery: 'Algorithmengalerie',
     guide: 'Benutzerhandbuch',
     privacy: 'Datenschutz',
@@ -71,12 +106,15 @@ const text = {
     inGallery: 'In der Galerie',
     openEditor: 'Im Editor öffnen',
     made: 'Alle Diagramme hier wurden mit AriadneNSD gezeichnet, einem kostenlosen Struktogramm-Editor.',
+    level: 'Sekundarstufe, Berufsausbildung',
+    teaches: 'Struktogramme (Nassi-Shneiderman-Diagramme)',
   },
   ko: {
-    title: 'NS 차트 그리는 법: 기호와 예제 – AriadneNSD',
+    title: 'NS 차트(구조도) 그리는 법: 기호와 예제 – AriadneNSD',
     description:
       'NS 차트(Nassi–Shneiderman 다이어그램, 구조도)를 그리는 법: 기호 하나하나를 그림으로 설명하고, 수업용 예제와 가입 · 설치 없이 브라우저에서 쓰는 무료 NS 차트 편집기를 소개합니다.',
     editor: '편집기',
+    tutorial: '튜토리얼',
     gallery: '알고리즘 갤러리',
     guide: '사용법',
     privacy: '개인정보 처리방침',
@@ -86,24 +124,33 @@ const text = {
     inGallery: '갤러리에서 보기',
     openEditor: '편집기에서 열기',
     made: '여기의 그림은 모두 무료 NS 차트 편집기 AriadneNSD로 그렸습니다.',
+    level: '중등 교육, 직업 교육',
+    teaches: 'NS 차트(Nassi–Shneiderman 다이어그램, 구조도)',
   },
 };
 
-/** The folder of a language's pages under /tutorial/. */
+/** The folder of a language's pages under a part's folder. */
 const langDir = (lang) => (lang === 'en' ? '' : `${lang}/`);
 
 /** Where a page sits: relative paths from it to the files and to the other parts of the site. */
-function pageOf(lang) {
+function pageOf(partName, lang) {
+  const part = parts[partName];
   const up = lang === 'en' ? '' : '../';
+  const top = `${up}../`;
   return {
+    part: partName,
     lang,
-    out: `${langDir(lang)}index.html`,
+    out: `${part.folder}/${langDir(lang)}index.html`,
     up,
-    app: `${up}../`,
-    gallery: `${up}../gallery/${langDir(lang)}`,
-    manual: `${up}../manual/${langDir(lang)}`,
-    privacy: `${up}../privacy/${langDir(lang)}`,
-    url: `${site}/tutorial/${langDir(lang)}`,
+    app: top,
+    tutorial: `${top}tutorial/${langDir(lang)}`,
+    gallery: `${top}gallery/${langDir(lang)}`,
+    manual: `${top}manual/${langDir(lang)}`,
+    privacy: `${top}privacy/${langDir(lang)}`,
+    alternative: parts.alternative.langs.includes(lang)
+      ? `${top}${parts.alternative.folder}/${langDir(lang)}`
+      : undefined,
+    url: `${site}/${part.folder}/${langDir(lang)}`,
   };
 }
 
@@ -113,6 +160,22 @@ const escapeHtml = (value) =>
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
+
+/** The plain text of an HTML snippet: no tags, entities decoded, white space folded. */
+const textOf = (html) =>
+  html
+    .replace(/<[^>]*>/g, '')
+    .replaceAll('&nbsp;', ' ')
+    .replaceAll('&lt;', '<')
+    .replaceAll('&gt;', '>')
+    .replaceAll('&quot;', '"')
+    .replaceAll('&#39;', "'")
+    .replaceAll('&amp;', '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/** JSON for a <script type="application/ld+json">: `<` is escaped so text cannot close the tag. */
+const safeJson = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
 
 const readJson = async (url) => JSON.parse(await readFile(url, 'utf8'));
 
@@ -138,7 +201,7 @@ function figure(page, entry, alt, captionLines) {
 }
 
 /** Replaces the placeholders of a fragment for one page. */
-function fill(fragment, page, symbols, examples, usedExamples) {
+function fill(fragment, page, source, symbols, examples, usedExamples) {
   const t = text[page.lang];
   return fragment.replace(/\{\{([^{}]*)\}\}/g, (match, inner) => {
     const body = String(inner).trim();
@@ -151,10 +214,15 @@ function fill(fragment, page, symbols, examples, usedExamples) {
         return page.manual;
       case 'privacy':
         return page.privacy;
+      case 'alternative':
+        if (page.alternative === undefined) {
+          throw new Error(`${source}: there is no Structorizer alternative page in ${page.lang}`);
+        }
+        return page.alternative;
       default:
     }
     const m = /^(symbol|example)\s+([^|\s]+)\s*\|(.*)$/s.exec(body);
-    if (m === null) throw new Error(`unknown placeholder ${match} in pages/${page.lang}.html`);
+    if (m === null) throw new Error(`unknown placeholder ${match} in ${source}`);
     const [, kind, id, alt] = m;
     if (kind === 'symbol') {
       const symbol = symbols.find((s) => s.id === id);
@@ -168,24 +236,24 @@ function fill(fragment, page, symbols, examples, usedExamples) {
     usedExamples.add(example);
     return figure(page, example, alt.trim(), [
       `<span class="name">${escapeHtml(example.name[page.lang])}</span>`,
-      `<span class="links"><a href="${page.up}../gallery/${langDir(page.lang)}${escapeHtml(example.id)}/">${escapeHtml(t.inGallery)}</a> · <a href="${escapeHtml(example.links[page.lang])}">${escapeHtml(t.openEditor)}</a></span>`,
+      `<span class="links"><a href="${page.gallery}${escapeHtml(example.id)}/">${escapeHtml(t.inGallery)}</a> · <a href="${escapeHtml(example.links[page.lang])}">${escapeHtml(t.openEditor)}</a></span>`,
     ]);
   });
 }
 
 /** Inserts the table of contents after the first paragraph that follows the <h1>. */
-function withToc(html, page) {
+function withToc(html, page, source) {
   const headings = [...html.matchAll(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g)].map((m) => {
     const id = /\sid="([^"]+)"/.exec(m[1])?.[1];
     if (id === undefined) {
-      throw new Error(`pages/${page.lang}.html: an <h2> without an id: ${m[0]}`);
+      throw new Error(`${source}: an <h2> without an id: ${m[0]}`);
     }
     return { id, label: m[2].replace(/<[^>]*>/g, '').trim() };
   });
   if (headings.length === 0) return html;
   const h1End = html.indexOf('</h1>');
   const pEnd = h1End < 0 ? -1 : html.indexOf('</p>', h1End);
-  if (pEnd < 0) throw new Error(`pages/${page.lang}.html: no paragraph after the <h1>`);
+  if (pEnd < 0) throw new Error(`${source}: no paragraph after the <h1>`);
   const at = pEnd + '</p>'.length;
   const items = headings
     .map(({ id, label }) => `<li><a href="#${escapeHtml(id)}">${escapeHtml(label)}</a></li>`)
@@ -194,12 +262,89 @@ function withToc(html, page) {
   return html.slice(0, at) + toc + html.slice(at);
 }
 
-function render(page, body, css) {
+/** The questions and answers of the page's <dl> lists, as plain text (for the FAQPage). */
+function questionsOf(html, source) {
+  const questions = [];
+  for (const [, list] of html.matchAll(/<dl\b[^>]*>([\s\S]*?)<\/dl>/g)) {
+    const pairs = [...list.matchAll(/<dt\b[^>]*>([\s\S]*?)<\/dt>\s*<dd\b[^>]*>([\s\S]*?)<\/dd>/g)];
+    if (pairs.length !== (list.match(/<dt\b/g) ?? []).length) {
+      throw new Error(`${source}: every <dt> of a <dl> needs one <dd> right after it`);
+    }
+    for (const [, question, answer] of pairs) {
+      questions.push({ question: textOf(question), answer: textOf(answer) });
+    }
+  }
+  return questions;
+}
+
+/**
+ * The page's structured data (JSON-LD), only what the page shows: the tutorial is an Article that
+ * is a LearningResource, with a FAQPage from its questions; the alternative page is a WebPage
+ * about AriadneNSD.
+ */
+function jsonLd(page, body, title, description, source) {
   const t = text[page.lang];
-  const others = langs.filter((lang) => lang !== page.lang);
-  const alternates = langs
-    .map((lang) => `<link rel="alternate" hreflang="${lang}" href="${pageOf(lang).url}" />`)
-    .concat(`<link rel="alternate" hreflang="x-default" href="${pageOf('en').url}" />`)
+  const headline = textOf(/<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(body)?.[1] ?? '');
+  if (page.part === 'alternative') {
+    return safeJson({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: title,
+      headline,
+      description,
+      inLanguage: page.lang,
+      url: page.url,
+      about: {
+        '@type': 'SoftwareApplication',
+        name: 'AriadneNSD',
+        url: `${site}/`,
+        applicationCategory: 'DesignApplication',
+        operatingSystem: 'Web browser',
+        isAccessibleForFree: true,
+      },
+    });
+  }
+  const graph = [
+    {
+      '@type': ['Article', 'LearningResource'],
+      headline,
+      description,
+      inLanguage: page.lang,
+      url: page.url,
+      image: ogImage,
+      learningResourceType: 'Tutorial',
+      educationalLevel: t.level,
+      teaches: t.teaches,
+    },
+  ];
+  const questions = questionsOf(body, source);
+  if (questions.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      inLanguage: page.lang,
+      url: page.url,
+      mainEntity: questions.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    });
+  }
+  return safeJson({ '@context': 'https://schema.org', '@graph': graph });
+}
+
+function render(page, body, css, source) {
+  const t = text[page.lang];
+  const part = parts[page.part];
+  const isTutorial = page.part === 'tutorial';
+  const title = isTutorial ? t.title : t.alternativeTitle;
+  const description = isTutorial ? t.description : t.alternativeDescription;
+  const others = part.langs.filter((lang) => lang !== page.lang);
+  const alternates = part.langs
+    .map(
+      (lang) => `<link rel="alternate" hreflang="${lang}" href="${pageOf(page.part, lang).url}" />`,
+    )
+    .concat(`<link rel="alternate" hreflang="x-default" href="${pageOf(page.part, 'en').url}" />`)
     .join('\n');
   const langLinks = others
     .map((lang) => {
@@ -207,29 +352,36 @@ function render(page, body, css) {
       return `<a class="lang" href="${href}" hreflang="${lang}" lang="${lang}">${escapeHtml(langNames[lang])}</a>`;
     })
     .join('');
+  // The alternative page also leads to the tutorial; the tutorial does not lead to itself.
+  const tutorialLink = isTutorial ? '' : `<a href="${page.tutorial}">${escapeHtml(t.tutorial)}</a>`;
+  const tutorialFoot = isTutorial
+    ? ''
+    : ` · <a href="${page.tutorial}">${escapeHtml(t.tutorial)}</a>`;
+  const made = isTutorial ? `<p>${escapeHtml(t.made)}</p>\n` : '';
   return `<!doctype html>
 <html lang="${page.lang}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${escapeHtml(t.title)}</title>
-<meta name="description" content="${escapeHtml(t.description)}" />
+<title>${escapeHtml(title)}</title>
+<meta name="description" content="${escapeHtml(description)}" />
 <link rel="canonical" href="${page.url}" />
 ${alternates}
 <link rel="icon" href="${page.up}logo.svg" type="image/svg+xml" />
-<meta property="og:type" content="article" />
+<meta property="og:type" content="${part.ogType}" />
 <meta property="og:site_name" content="AriadneNSD" />
-<meta property="og:title" content="${escapeHtml(t.title)}" />
-<meta property="og:description" content="${escapeHtml(t.description)}" />
+<meta property="og:title" content="${escapeHtml(title)}" />
+<meta property="og:description" content="${escapeHtml(description)}" />
 <meta property="og:url" content="${page.url}" />
 <meta property="og:image" content="${ogImage}" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="${ogLocales[page.lang]}" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="${escapeHtml(t.title)}" />
-<meta name="twitter:description" content="${escapeHtml(t.description)}" />
+<meta name="twitter:title" content="${escapeHtml(title)}" />
+<meta name="twitter:description" content="${escapeHtml(description)}" />
 <meta name="twitter:image" content="${ogImage}" />
+<script type="application/ld+json">${jsonLd(page, body, title, description, source)}</script>
 <style>
 ${css.trim()}
 </style>
@@ -237,14 +389,13 @@ ${css.trim()}
 <body>
 <header class="top">
 <a class="brand" href="${page.app}"><img src="${page.up}logo-large.svg" width="36" height="36" alt="" /><img class="word" src="${page.up}wordmark.svg" width="149" height="19" alt="AriadneNSD" /></a>
-<nav class="links"><a href="${page.app}">${escapeHtml(t.editor)}</a><a href="${page.gallery}">${escapeHtml(t.gallery)}</a><a href="${page.manual}">${escapeHtml(t.guide)}</a><a href="${github}">GitHub</a>${langLinks}</nav>
+<nav class="links"><a href="${page.app}">${escapeHtml(t.editor)}</a>${tutorialLink}<a href="${page.gallery}">${escapeHtml(t.gallery)}</a><a href="${page.manual}">${escapeHtml(t.guide)}</a><a href="${github}">GitHub</a>${langLinks}</nav>
 </header>
 <main class="article">
 ${body.trim()}
 </main>
 <footer class="foot">
-<p>${escapeHtml(t.made)}</p>
-<p><a href="${page.app}">${escapeHtml(t.editor)}</a> · <a href="${page.gallery}">${escapeHtml(t.gallery)}</a> · <a href="${page.manual}">${escapeHtml(t.guide)}</a> · <a href="${github}">GitHub</a> · <a href="${page.privacy}">${escapeHtml(t.privacy)}</a></p>
+${made}<p><a href="${page.app}">${escapeHtml(t.editor)}</a>${tutorialFoot} · <a href="${page.gallery}">${escapeHtml(t.gallery)}</a> · <a href="${page.manual}">${escapeHtml(t.guide)}</a> · <a href="${github}">GitHub</a> · <a href="${page.privacy}">${escapeHtml(t.privacy)}</a></p>
 </footer>
 <!-- Cloudflare Web Analytics: counts page views without cookies. Loaded only on the real site, never on localhost or in tests. -->
 <script>
@@ -281,16 +432,20 @@ const css = await readFile(new URL('pages/style.css', root), 'utf8');
 // Renders every page first, so a bad fragment fails before dist/ is touched.
 const usedExamples = new Set();
 const pagesOut = [];
-for (const lang of langs) {
-  const page = pageOf(lang);
-  const fragment = await readFile(new URL(`${lang}.html`, pagesDir), 'utf8');
-  if (!fragment.trimStart().startsWith('<h1')) {
-    throw new Error(`pages/${lang}.html must start with an <h1>`);
+for (const [partName, part] of Object.entries(parts)) {
+  for (const lang of part.langs) {
+    const page = pageOf(partName, lang);
+    const source = `pages/${part.fragment(lang)}`;
+    const fragment = await readFile(new URL(part.fragment(lang), pagesDir), 'utf8');
+    if (!fragment.trimStart().startsWith('<h1')) {
+      throw new Error(`${source} must start with an <h1>`);
+    }
+    const filled = fill(fragment, page, source, symbols, examples, usedExamples);
+    const body = partName === 'tutorial' ? withToc(filled, page, source) : filled;
+    const html = render(page, body, css, source);
+    if (html.includes('{{')) throw new Error(`${source}: a "{{" is left in the page`);
+    pagesOut.push({ page, html });
   }
-  const body = withToc(fill(fragment, page, symbols, examples, usedExamples), page);
-  const html = render(page, body, css);
-  if (html.includes('{{')) throw new Error(`pages/${lang}.html: a "{{" is left in the page`);
-  pagesOut.push({ page, html });
 }
 
 // Empties dist/ rather than removing it, so a local server started in it keeps serving.
@@ -298,34 +453,46 @@ await mkdir(dist, { recursive: true });
 for (const name of await readdir(dist)) {
   await rm(new URL(name, dist), { recursive: true, force: true });
 }
-await mkdir(new URL('files/', dist), { recursive: true });
+const tutorialDist = new URL(`${parts.tutorial.folder}/`, dist);
+await mkdir(new URL('files/', tutorialDist), { recursive: true });
 for (const symbol of symbols) {
   for (const lang of langs) {
-    await cp(new URL(symbol.files[lang], generated), new URL(`files/${symbol.files[lang]}`, dist));
+    await cp(
+      new URL(symbol.files[lang], generated),
+      new URL(`files/${symbol.files[lang]}`, tutorialDist),
+    );
   }
 }
 for (const example of usedExamples) {
   for (const lang of langs) {
     await cp(
       new URL(example.files[lang], galleryGenerated),
-      new URL(`files/${example.files[lang]}`, dist),
+      new URL(`files/${example.files[lang]}`, tutorialDist),
     );
   }
 }
+// Each part has its own copy of the logos, so it works wherever the site puts it.
 // The tab icon is the small logo, the header the large one (DR-0006: the small one only below 32px).
-await cp(new URL('2026-10-10-logo-aegean-lady-tiny.svg', diaryAssets), new URL('logo.svg', dist));
-await cp(
-  new URL('2026-12-12-logo-aegean-lady-rounded-min.svg', diaryAssets),
-  new URL('logo-large.svg', dist),
-);
-await cp(
-  new URL('2026-10-11-wordmark-n1-warm-grey.svg', diaryAssets),
-  new URL('wordmark.svg', dist),
-);
+for (const part of Object.values(parts)) {
+  const partDist = new URL(`${part.folder}/`, dist);
+  await mkdir(partDist, { recursive: true });
+  await cp(
+    new URL('2026-10-10-logo-aegean-lady-tiny.svg', diaryAssets),
+    new URL('logo.svg', partDist),
+  );
+  await cp(
+    new URL('2026-12-12-logo-aegean-lady-rounded-min.svg', diaryAssets),
+    new URL('logo-large.svg', partDist),
+  );
+  await cp(
+    new URL('2026-10-11-wordmark-n1-warm-grey.svg', diaryAssets),
+    new URL('wordmark.svg', partDist),
+  );
+}
 for (const { page, html } of pagesOut) {
   await mkdir(new URL('./', new URL(page.out, dist)), { recursive: true });
   await writeFile(new URL(page.out, dist), html);
 }
 process.stdout.write(
-  `tutorial: ${String(symbols.length)} symbols, ${String(usedExamples.size)} gallery examples → ${String(pagesOut.length)} pages (en, ko, de)\n`,
+  `tutorial: ${String(symbols.length)} symbols, ${String(usedExamples.size)} gallery examples → ${String(pagesOut.length)} pages (tutorial en, ko, de; structorizer-alternative en, de)\n`,
 );

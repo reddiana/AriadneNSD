@@ -13,6 +13,7 @@
 #   /manual/     사용법 (src/apps/manual, 영어. 한국어는 /manual/ko/ → DR-0020)
 #   /gallery/    알고리즘 갤러리 (src/apps/gallery, 시안 M70. 영어, 한국어는 /gallery/ko/. 그림 하나는 #kmp처럼)
 #   /tutorial/   구조도 그리는 법 튜토리얼 (src/apps/tutorial. 영어, 독일어는 /tutorial/de/, 한국어는 /tutorial/ko/)
+#   /structorizer-alternative/  Structorizer 대안 페이지 (src/apps/tutorial이 함께 빌드. 영어, 독일어는 /structorizer-alternative/de/)
 #   /sitemap.xml · /robots.txt  검색용 사이트맵(Quartz의 것에 앱 · 사용법 · 갤러리 등을 더함)과 robots (site/make-sitemap.mjs)
 #
 # GitHub Pages는 저장소 하나에 사이트 하나다. 그래서 앱과 매뉴얼이 생기면 따로 올리지 않고
@@ -104,13 +105,14 @@ jobs:
       - name: 웹 앱, 사용법, 갤러리, 튜토리얼 넣기
         run: |
           cp -r src/apps/web/dist/. _site/
-          mkdir -p _site/app _site/manual _site/gallery _site/tutorial
+          mkdir -p _site/app _site/manual _site/gallery _site/tutorial _site/structorizer-alternative
           cp site/app-redirect.html _site/app/index.html
           cp -r src/apps/manual/dist/. _site/manual/
           cp -r src/apps/gallery/dist/. _site/gallery/
-          cp -r src/apps/tutorial/dist/. _site/tutorial/
+          cp -r src/apps/tutorial/dist/tutorial/. _site/tutorial/
+          cp -r src/apps/tutorial/dist/structorizer-alternative/. _site/structorizer-alternative/
 
-      # Quartz의 sitemap.xml에 앱 · 사용법 · 갤러리 · 튜토리얼 주소를 더하고 robots.txt를 쓴다
+      # Quartz의 sitemap.xml에 앱 · 사용법 · 갤러리 · 튜토리얼 · Structorizer 대안 주소를 더하고 robots.txt를 쓴다
       - name: sitemap.xml과 robots.txt
         run: node site/make-sitemap.mjs _site
 
