@@ -60,6 +60,7 @@ const text = {
     how: 'How it works',
     editor: 'Editor',
     guide: 'User guide',
+    tutorial: 'Tutorial',
     privacy: 'Privacy',
     made: 'Every diagram here was drawn with AriadneNSD, a free NS diagram editor.',
   },
@@ -85,6 +86,7 @@ const text = {
     how: '이렇게 동작합니다',
     editor: '편집기',
     guide: '사용법',
+    tutorial: '튜토리얼',
     privacy: '개인정보 처리방침',
     made: '여기의 그림은 모두 무료 NS 차트 편집기 AriadneNSD로 그렸습니다.',
   },
@@ -115,6 +117,7 @@ const text = {
     how: 'So funktioniert es',
     editor: 'Editor',
     guide: 'Benutzerhandbuch',
+    tutorial: 'Anleitung',
     privacy: 'Datenschutz',
     made: 'Alle Diagramme hier wurden mit AriadneNSD gezeichnet, einem kostenlosen Struktogramm-Editor.',
   },
@@ -138,6 +141,7 @@ function pageOf(lang, entry) {
     up,
     app: `${up}../`,
     manual: `${up}../manual/${guide}`,
+    tutorial: `${up}../tutorial/${guide}`,
     privacy: `${up}../privacy/${guide}`,
     url: `${site}/gallery/${langDir(lang)}${entry === undefined ? '' : `${entry.id}/`}`,
   };
@@ -274,7 +278,7 @@ ${css.trim()}
 <body>
 <header class="top">
 <a class="brand" href="${page.app}"><img src="${page.up}logo.svg" width="30" height="30" alt="" /><img class="word" src="${page.up}wordmark.svg" width="149" height="19" alt="AriadneNSD" /></a>
-<nav class="links"><a href="${page.app}">${escapeHtml(t.editor)}</a><a href="${page.manual}">${escapeHtml(t.guide)}</a><a href="${github}">GitHub</a>${langLinks}</nav>
+<nav class="links"><a href="${page.app}">${escapeHtml(t.editor)}</a><a href="${page.manual}">${escapeHtml(t.guide)}</a><a href="${page.tutorial}">${escapeHtml(t.tutorial)}</a><a href="${github}">GitHub</a>${langLinks}</nav>
 </header>
 <div class="intro${algorithm ? ' crumb' : ''}" id="intro">
 ${algorithm ? `<p><a href="${listHref}">${escapeHtml(t.title)}</a></p>` : `<h1>${escapeHtml(t.title)}</h1>\n<p class="lead">${escapeHtml(t.lead(n))}</p>`}
@@ -308,7 +312,7 @@ ${list}
 </div>
 <footer class="foot">
 <p>${escapeHtml(t.made)}</p>
-<p><a href="${page.app}">${escapeHtml(t.editor)}</a> · <a href="${page.manual}">${escapeHtml(t.guide)}</a> · <a href="${github}">GitHub</a> · <a href="${page.privacy}">${escapeHtml(t.privacy)}</a></p>
+<p><a href="${page.app}">${escapeHtml(t.editor)}</a> · <a href="${page.manual}">${escapeHtml(t.guide)}</a> · <a href="${page.tutorial}">${escapeHtml(t.tutorial)}</a> · <a href="${github}">GitHub</a> · <a href="${page.privacy}">${escapeHtml(t.privacy)}</a></p>
 </footer>
 <script>
 const galleryText = ${JSON.stringify({

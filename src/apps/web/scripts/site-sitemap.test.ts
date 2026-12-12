@@ -1,5 +1,5 @@
 // The site's sitemap.xml and robots.txt (site/make-sitemap.mjs): Quartz's sitemap plus the pages of
-// the app, the manual, the privacy policy and the gallery, each with its language alternates.
+// the app, the manual, the privacy policy, the gallery and the tutorial, each with its language alternates.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -44,7 +44,7 @@ afterEach(() => {
 });
 
 describe('sitemap.xml and robots.txt', () => {
-  it('T-3027: the app, manual, privacy and gallery pages join Quartz’s, the front page is not twice', () => {
+  it('T-3027: the app, manual, privacy, gallery and tutorial pages join Quartz’s, the front page is not twice', () => {
     const { sitemap } = run(fakeSite({ en: [], ko: [], de: [] }));
     for (const path of [
       '/',
@@ -59,6 +59,9 @@ describe('sitemap.xml and robots.txt', () => {
       '/gallery/',
       '/gallery/ko/',
       '/gallery/de/',
+      '/tutorial/',
+      '/tutorial/ko/',
+      '/tutorial/de/',
     ]) {
       expect(sitemap.split(`<loc>https://ariadnensd.com${path}</loc>`)).toHaveLength(2);
     }

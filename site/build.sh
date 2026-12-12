@@ -38,15 +38,16 @@ if [ "${1:-}" = "--serve" ]; then
   npx quartz build --serve
 else
   npx quartz build
-  # 웹 앱을 사이트의 첫 화면(/)에, 사용법을 /manual/에, 알고리즘 갤러리를 /gallery/에 넣는다 (pages.yml과 같게 → DR-0021)
+  # 웹 앱을 사이트의 첫 화면(/)에, 사용법을 /manual/에, 알고리즘 갤러리를 /gallery/에, 튜토리얼을 /tutorial/에 넣는다 (pages.yml과 같게 → DR-0021)
   if [ "${SKIP_APP:-}" != "1" ]; then
-    (cd "$REPO/src" && pnpm install --frozen-lockfile && pnpm --filter @ariadne-nsd/web build && pnpm --filter @ariadne-nsd/manual build && pnpm --filter @ariadne-nsd/gallery build)
+    (cd "$REPO/src" && pnpm install --frozen-lockfile && pnpm --filter @ariadne-nsd/web build && pnpm --filter @ariadne-nsd/manual build && pnpm --filter @ariadne-nsd/gallery build && pnpm --filter @ariadne-nsd/tutorial build)
     cp -r "$REPO/src/apps/web/dist/." "$QUARTZ_DIR/public/"
-    mkdir -p "$QUARTZ_DIR/public/app" "$QUARTZ_DIR/public/manual" "$QUARTZ_DIR/public/gallery"
+    mkdir -p "$QUARTZ_DIR/public/app" "$QUARTZ_DIR/public/manual" "$QUARTZ_DIR/public/gallery" "$QUARTZ_DIR/public/tutorial"
     cp "$REPO/site/app-redirect.html" "$QUARTZ_DIR/public/app/index.html"
     cp -r "$REPO/src/apps/manual/dist/." "$QUARTZ_DIR/public/manual/"
     cp -r "$REPO/src/apps/gallery/dist/." "$QUARTZ_DIR/public/gallery/"
-    node "$REPO/site/make-sitemap.mjs" "$QUARTZ_DIR/public"   # sitemap.xml에 앱 · 사용법 · 갤러리를 더하고 robots.txt를 씀
+    cp -r "$REPO/src/apps/tutorial/dist/." "$QUARTZ_DIR/public/tutorial/"
+    node "$REPO/site/make-sitemap.mjs" "$QUARTZ_DIR/public"   # sitemap.xml에 앱 · 사용법 · 갤러리 · 튜토리얼을 더하고 robots.txt를 씀
   fi
   echo "결과: $QUARTZ_DIR/public"
 fi

@@ -132,6 +132,13 @@ describe('gallery build', () => {
     expect(html.de).toContain('<a href="../../privacy/de/">Datenschutz</a></p>');
   });
 
+  it('T-3039: the header and footer of each list page link to the tutorial of its language', () => {
+    expect(html.en).toContain('<a href="../tutorial/">Tutorial</a>');
+    expect(html.ko).toContain('<a href="../../tutorial/ko/">튜토리얼</a>');
+    expect(html.de).toContain('<a href="../../tutorial/de/">Anleitung</a>');
+    for (const lang of langs) expect(html[lang].split('tutorial/').length - 1).toBe(2);
+  });
+
   it('T-3000: every entry has a page of its own in each language, next to the list pages', () => {
     expect(entries.length).toBeGreaterThanOrEqual(35);
     let count = 0;
