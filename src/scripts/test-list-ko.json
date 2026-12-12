@@ -1790,6 +1790,7 @@
   "the header and footer of each list page link to the tutorial of its language": "목록 페이지마다 머리와 바닥글이 그 언어의 튜토리얼로 링크한다",
   "the header of the diagram beside it is selected": "옆 다이어그램의 헤더가 선택된다",
   "the header shape defaults to title and can be passed in (UX HS1)": "헤더 모양의 기본은 \"제목처럼\"이고, 전달할 수도 있다(UX HS1)",
+  "the header shows the large picture logo and the word logo, as the gallery, tutorial and user guide do": "머리에는 갤러리 · 튜토리얼 · 사용법처럼 큰 판의 그림 로고와 문자 로고가 있다",
   "The Help menu's user guide and gallery open in the screen language (06-web 5, DR-0020)": "도움말 메뉴의 사용법과 갤러리는 화면 언어로 열린다(06-web 5, DR-0020)",
   "the hit region of the name band follows the inset frame": "이름 띠의 히트 영역이 들어간 테두리를 따른다",
   "the hover is not drawn on a selected block, nor while a drop place is shown": "선택한 블록에는, 그리고 드롭 위치가 보이는 동안에는 호버를 렌더링하지 않는다",
