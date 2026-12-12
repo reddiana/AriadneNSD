@@ -109,7 +109,7 @@ pnpm --filter @ariadne-nsd/web exec playwright install chromium   # E2E를 실�
 
 - **버전 파일:** 한 단위의 버전 파일이 서로 다르면(Obsidian은 `versions.json`에 그 버전의 키가 없어도) 실패합니다.
 - **올릴 때:** push로 배포하는 단위(core · editor · fonts · 웹 · skill)마다, 단위의 버전을 마지막으로 바꾼 커밋(태그가 아니라 첫 버전 파일의 이력에서 찾음) 뒤에 범위의 파일이 바뀌었거나 셸이 번들하는 패키지(`bundles`)의 버전이 바뀌었는데 단위의 버전이 그대로이면 그 단위와 바뀐 파일 · 패키지를 알립니다. Release로 배포하는 Obsidian은 push 때 검사하지 않고 판을 모아 냅니다.
-- **알림과 실패:** 병렬로 하는 작업의 브랜치는 코드를 바꿔도 버전을 올리지 않고 `main`을 push할 때 올리므로, `pnpm versions`(`pnpm check`에 든 것)는 알리기만 하고 끝납니다. CI는 `main`에 push할 때만 `pnpm versions --strict`로 올리지 않은 단위가 있으면 실패시킵니다(Pull Request에서는 하지 않음).
+- **알림과 실패:** `pnpm versions`(`pnpm check`에 든 것)는 알리기만 하고 끝납니다. 병렬로 하는 작업의 브랜치(회의실)는 merge를 청하기 전에 이것을 돌려 올릴 단위가 있으면 **자기 브랜치에서** 올립니다(아래 "순서"의 1 · 2). 그래야 PR의 CI가 `main`이 받을 그대로의 코드를 검사하고 `main`에서 판을 올려 CI를 다시 돌릴 일이 없습니다(2026-12-12, 메인테이너: "바뀐게 없는데 CI가 돌아가는 것은 엄청난 시간낭비입니다."). 두 브랜치가 같은 버전을 올리면 나중 브랜치가 `main`을 받은 뒤 다시 돌립니다. CI는 `main`에 push할 때만 `pnpm versions --strict`로 올리지 않은 단위가 있으면 실패시킵니다(Pull Request에서는 하지 않음).
 - **태그:** `pnpm versions --release <태그>`는 태그의 모양으로 단위를 고르고(`v*` 웹, `skill-v*` skill, `x.y.z`뿐이면 Obsidian), 태그가 그 단위의 버전과 같은지, 그 단위의 앞선 태그보다 높은지 봅니다. Release 워크플로가 이것을 먼저 돌립니다. 태그를 달기 전에도 돌려 볼 수 있습니다.
 
 ### 순서
@@ -118,7 +118,7 @@ pnpm --filter @ariadne-nsd/web exec playwright install chromium   # E2E를 실�
 
 1. 위 규칙대로 올릴 단위를 정하고(`pnpm versions`가 알려 줌) 그 단위의 버전 파일을 모두 올린다. 패키지를 올렸으면 그 패키지를 번들하는 셸 가운데 이번에 내는 것을 올린다
 2. 웹이면 도움말 › 이 버전에서 바뀐 것의 문구(`packages/editor/src/ui/messages.*.ts`의 `whatsNew.body`, 영어 · 한국어 · 독일어)를 고친다. 첫 줄은 문장이고 웹의 버전으로 시작해야 한다(T-1161), `- `로 시작하는 줄은 목록으로 보인다. Obsidian의 도움말에는 이 항목이 없고 Release 노트가 대신한다
-3. `pnpm check`, `pnpm e2e`가 통과하면 커밋하고 주석 태그를 단다(`--follow-tags`는 주석 태그만 올린다). 커밋과 태그를 push한다(`git push --follow-tags`)
+3. `pnpm check`, `pnpm e2e`가 통과하면 커밋하고 주석 태그를 단다(`--follow-tags`는 주석 태그만 올린다). 커밋과 태그를 push한다(`git push --follow-tags`). 회의실의 브랜치가 1 · 2를 이미 했으면(판을 올린 커밋이 PR의 CI를 통과함) `main`에서는 다시 올리지 않고 merge한 커밋에 태그만 달아 push한다
 4. GitHub의 Releases에 그 태그로 바뀐 것을 영어로 적는다(저장소를 찾아오는 사람은 영어권이 많다). 제목은 태그 이름 그대로, 부제 · 제품 이름을 붙이지 않고 바뀐 것은 본문에만. 첫 줄에 번들한 패키지의 버전을 적는다(`editor 0.10.1 → 0.10.2 · core 0.10.1`처럼 바뀐 것은 화살표로, skill은 editor를 적지 않음)
 
 단위마다:
