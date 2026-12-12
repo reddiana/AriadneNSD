@@ -151,6 +151,7 @@ updated: 2026-11-29
 | M04 | 로고 시안 (2026-10-10. 2026-10-14에 "미소" 단락을 더함) | 그림 로고의 안들, 미소의 선, 문자 로고의 글자 모양 | https://claude.ai/artifact/JZBq5xrGFdfhQzcRNgmiyD | `diary/assets/2026-10-10-logo-concepts.html` |
 | M10 | 문자 로고 바탕 시안 (2026-10-11) | 밝은 화면과 어두운 화면 모두에서 읽히는 문자 로고 | https://claude.ai/artifact/VmPiuJk7cLMYDMA2ePKKs7 | `diary/assets/2026-10-11-wordmark-any-background.html` |
 | M78 | 플러그인 아이콘 (2026-11-27) | Anthropic Directory에 낼 플러그인 `ariadne-nsd`의 아이콘: I1 큰 판, I2 작은 판(추천), I3 작은 판 + NS 차트 배지, I4 NS 차트 기호만. 256 ~ 24px, 밝은 · 어두운 바탕, 목록 줄. 정함(2026-11-27): I1 큰 판 → `src/skills/ariadne-nsd/plugin/.claude-plugin/icon.png` | https://claude.ai/artifact/JdF3GFDwMZ2tXzzc1cXMQz | `diary/assets/2026-11-27-plugin-icon-study.html` |
+| M114 | 사이트 머리의 로고 (2026-12-12) | 알고리즘 갤러리 · 튜토리얼 · 사용법 좌측 상단의 그림 로고: 작은 판과 큰 판, 큰 판의 크기 L1 30px · L2 36px · L3 40px, 사용법에 머리를 두는 자리 U1 목차 맨 위 · U2 머리 줄. 밝은 · 어두운 화면 | https://claude.ai/artifact/EtzvxgikNM4G65ZN3raTny | `diary/assets/2026-12-12-site-header-logo-study.html` |
 
 ## 사용법과 소개
 
