@@ -41,6 +41,7 @@ updated: 2026-10-25
 | [[dr-0021-domain-and-front-page\|0021]] | 사이트는 `ariadnensd.com`, 첫 화면은 앱(소개는 `/about`), 비공개 보고는 `report@ariadnensd.com`, 후원 버튼은 베타 뒤 | 승인 | |
 | [[dr-0013-publish-docs-github-pages\|0013]] | 설계 문서는 GitHub Pages 한 사이트에 Quartz로 펴낸다 (`docs/` + `atelier/`, 앱은 `/app/`, 매뉴얼은 `/manual/`) | 승인 | |
 | [[dr-0028-keep-site-url-with-permalink\|0028]] | 펴낸 문서를 옮기면 머리말 `permalink`에 옛 사이트 주소를 단다 | 제안됨 | |
+| [[dr-0029-lite-skill-for-directory\|0029]] | Anthropic Directory에는 스크립트 없는 가벼운 skill 판 `ariadne-nsd-lite`를 낸다(전체 판은 우리 마켓플레이스) | 승인 | |
 
 ### 조작과 모습
 
