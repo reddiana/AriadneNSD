@@ -204,6 +204,7 @@ describe('gallery build', () => {
         const base = new URL(`${folder(lang)}${entry.id}/index.html`, dist);
         const up = lang === 'en' ? '../' : '../../';
         expect(page, label).toContain(`<link rel="icon" href="${up}logo.svg"`);
+        expect(page, label).toContain(`<img src="${up}logo-large.svg"`);
         expect(page, label).toContain(`<img class="word" src="${up}wordmark.svg"`);
         expect(page, label).toContain(`data-file="${up}files/${entry.files[lang]}"`);
         expect(page, label).toContain(`<a class="brand" href="${up}../">`);

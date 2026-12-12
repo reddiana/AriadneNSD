@@ -277,7 +277,7 @@ ${css.trim()}
 </head>
 <body>
 <header class="top">
-<a class="brand" href="${page.app}"><img src="${page.up}logo.svg" width="30" height="30" alt="" /><img class="word" src="${page.up}wordmark.svg" width="149" height="19" alt="AriadneNSD" /></a>
+<a class="brand" href="${page.app}"><img src="${page.up}logo-large.svg" width="36" height="36" alt="" /><img class="word" src="${page.up}wordmark.svg" width="149" height="19" alt="AriadneNSD" /></a>
 <nav class="links"><a href="${page.app}">${escapeHtml(t.editor)}</a><a href="${page.manual}">${escapeHtml(t.guide)}</a><a href="${page.tutorial}">${escapeHtml(t.tutorial)}</a><a href="${github}">GitHub</a>${langLinks}</nav>
 </header>
 <div class="intro${algorithm ? ' crumb' : ''}" id="intro">
@@ -372,7 +372,12 @@ for (const entry of entries) {
     await cp(new URL(file, generated), new URL(`files/${file}`, dist));
   }
 }
+// The tab icon is the small logo, the header the large one (DR-0006: the small one only below 32px).
 await cp(new URL('2026-10-10-logo-aegean-lady-tiny.svg', diaryAssets), new URL('logo.svg', dist));
+await cp(
+  new URL('2026-12-12-logo-aegean-lady-rounded-min.svg', diaryAssets),
+  new URL('logo-large.svg', dist),
+);
 await cp(
   new URL('2026-10-11-wordmark-n1-warm-grey.svg', diaryAssets),
   new URL('wordmark.svg', dist),

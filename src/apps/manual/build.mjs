@@ -9,6 +9,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 
 const root = new URL('./', import.meta.url);
 const dist = new URL('dist/', root);
+const diaryAssets = new URL('../../../diary/assets/', root);
 
 const pages = [
   { lang: 'en', out: 'index.html' },
@@ -26,6 +27,15 @@ await cp(new URL('video/', root), new URL('video/', dist), {
 });
 await cp(new URL('pages/style.css', root), new URL('style.css', dist));
 await cp(new URL('pages/copy.js', root), new URL('copy.js', dist));
+// The header's logos, as in the gallery and the tutorial (DR-0006).
+await cp(
+  new URL('2026-12-12-logo-aegean-lady-rounded-min.svg', diaryAssets),
+  new URL('logo-large.svg', dist),
+);
+await cp(
+  new URL('2026-10-11-wordmark-n1-warm-grey.svg', diaryAssets),
+  new URL('wordmark.svg', dist),
+);
 
 for (const { lang, out } of pages) {
   const page = await readFile(new URL(`pages/${lang}.html`, root), 'utf8');

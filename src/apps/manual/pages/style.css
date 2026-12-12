@@ -49,11 +49,20 @@ nav {
   display: grid;
   gap: 14px;
 }
+/* The same header as the gallery and the tutorial: the large picture logo and the word logo
+   (DR-0006), then the page title. */
 nav .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+nav .brand img {
+  display: block;
+}
+nav .title {
   font-weight: 600;
   font-size: 15px;
 }
-nav .brand a,
 nav a {
   color: inherit;
   text-decoration: none;
