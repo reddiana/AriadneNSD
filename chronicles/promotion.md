@@ -22,6 +22,14 @@ draft: false
 - GeeksforGeeks는 올릴 곳에서 뺀다. 이야기를 나누는 곳이 아니라 검색해 들어와 튜토리얼을 읽는 곳이고, 기고는 편집부가 검토해 홍보 글을 받지 않는다. 그 독자층(알고리즘을 처음 배우는 사람)에게는 나중에 "NS 차트로 보는 KMP" 같은 글을 velog · dev.to에 써서 검색으로 찾아오게 한다(2026-11-22).
 - Claude 스킬은 무료로만 배포하고 유료 스킬 마켓플레이스에는 올리지 않는다. 2026-11-22에 Agensi.io(AI 에이전트 스킬 마켓플레이스, 판매가의 70%를 받는 조건)에서 등록 제안 메일이 왔고, 메인테이너가 2026-11-24에 같은 까닭으로 거절했다. 비슷한 제안이 다시 오면 같은 답을 한다. 남이 Apache-2.0 조건(라이선스 · `NOTICE`를 함께 넣음)대로 우리 스킬을 다른 곳에 올리거나 팔아도 막지 않는다. 그렇게라도 퍼지는 것이 좋다(2026-11-29, 메인테이너: "그렇게라도 퍼지면 좋겠어요.").
 
+## 확인할 것
+
+날짜가 지나면 확인하고, 끝나면 체크하고 결과를 한 줄 적습니다.
+
+- [ ] 2026-12-13 Bing Webmaster 확인 상태: 2026-12-12 Google Search Console에서 가져오기는 "성공"했으나, 먼저 수동으로 추가한 항목 때문에 `https://ariadnensd.com/`이 Not verified로 남음(화면에 그 항목을 지우는 버튼이 없음). 그대로면 Bing이 준 CNAME(이름은 Bing의 Add & verify site 화면에, 값 `verify.bing.com`)을 Cloudflare DNS에 DNS only로 넣고 Verify. 확인되면 Sitemaps에 `https://ariadnensd.com/sitemap.xml` 제출
+- [ ] 2026-12-15 Google Search Console: 0.10.5의 새 sitemap(앱 /de/ · /ko/, 갤러리 페이지)이 읽혔는지
+- [ ] 튜토리얼 배포 뒤 며칠: Search Console에서 `/tutorial/` · `/tutorial/de/` · `/tutorial/ko/`가 색인되었는지
+
 ## 올릴 곳과 순서
 
 갤러리가 사이트에 올라간 뒤에 올립니다. 한 번에 한 곳씩, 반응(댓글의 물음 · 버그)을 받아 고친 다음 곳으로 갑니다.
@@ -73,7 +81,7 @@ draft: false
 
 | 차례 | 할 일 | 규칙 · 근거 | 누가 |
 | --- | --- | --- | --- |
-| ★1 | 검색 기본: 첫 화면 제목 · 설명에 Struktogramm · Nassi-Shneiderman, 독일어 첫 화면(`lang="de"`, 독일어 제목 · 설명), sitemap에 앱 · 갤러리 · 사용법(세 언어), Google Search Console(과 Bing Webmaster) 등록 | 위 진단. Google Search Console은 2026-12-12 메인테이너가 등록함: 도메인 속성 `ariadnensd.com`, 소유권은 Cloudflare의 자동 확인(Domain Connect, 일회성 권한)으로 DNS에 TXT 레코드 `google-site-verification=…`을 더해 확인(이 레코드를 지우면 확인이 풀림). `https://ariadnensd.com/sitemap.xml`을 제출해 "성공", 발견된 페이지 385(문서 사이트만). 검색어 숫자는 며칠 뒤부터 쌓임. Bing Webmaster는 아직 | 코드는 새 회의실, 등록은 메인테이너 |
+| ★1 | 검색 기본: 첫 화면 제목 · 설명에 Struktogramm · Nassi-Shneiderman, 독일어 첫 화면(`lang="de"`, 독일어 제목 · 설명), sitemap에 앱 · 갤러리 · 사용법(세 언어), Google Search Console(과 Bing Webmaster) 등록 | 위 진단. Google Search Console은 2026-12-12 메인테이너가 등록함: 도메인 속성 `ariadnensd.com`, 소유권은 Cloudflare의 자동 확인(Domain Connect, 일회성 권한)으로 DNS에 TXT 레코드 `google-site-verification=…`을 더해 확인(이 레코드를 지우면 확인이 풀림). `https://ariadnensd.com/sitemap.xml`을 제출해 "성공", 발견된 페이지 385(문서 사이트만). 검색어 숫자는 며칠 뒤부터 쌓임. Bing Webmaster는 2026-12-12 GSC에서 가져옴, 확인 상태는 [[#확인할 것]] | 코드는 새 회의실, 등록은 메인테이너 |
 | ★2 | 수업용 예제(버블 정렬 · 선형 탐색 · 최댓값 · 소수 판별 같은 학교 예제)와 알고리즘마다 따로 있는 갤러리 페이지(세 언어) | 학생은 "Struktogramm Bubblesort"처럼 알고리즘 이름으로 찾는다. 지금 갤러리는 앵커뿐 | 새 회의실 |
 | ★3 | [inf-schule.de](https://www.inf-schule.de/)의 "Rückmeldung geben"(의견 보내기) 양식으로 [Softwarewerkzeuge](https://www.inf-schule.de/infschule/softwarewerkzeuge)(소프트웨어 도구) 목록을 만드는 사람에게 알림 | 라인란트팔츠 주 교사 연수원(PL) · RPTU가 만드는 교사 · 학생용 정보 교재. 그 목록은 교재가 쓰는 도구의 소개이고 Struktogramm 도구는 Structorizer · Struktog 둘뿐(2026-12-12 Claude가 직접 확인). 양식은 Name · E-Mail · Seite · Rückmeldung → [[#초안 8: inf-schule 의견 양식]] | 초안 Claude, 보내기 메인테이너 |
 | 4 (미룸) | Claude 스킬 목록: [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code/blob/main/CONTRIBUTING.md) | 2026-12-12 Claude가 다시 읽음. 웹 이슈 양식으로만, 한 번에 하나, 첫 커밋에서 14일이 지나고 그 뒤로도 커밋이 이어진 것(우리는 2026-10-07부터라 됨) 또는 별 100 이상. "자원은 코딩 에이전트가 썼어도 되지만 **추천은 사람이 써야 한다**", 광고가 아닌 한 줄 설명(1 ~ 3문장, 독자에게 말 걸지 않음, 이모지 없음). 관리자는 "만들고 → 쓰는 사람을 얻고 → 그다음에 내라"고 적었고, 우리 저장소는 별 3이다. 갈래는 "Documentation, Knowledge & Learning > Data Visualization"(다이어그램 스킬 Archify가 있는 곳). Claude가 설명을 써 주면 규칙에 어긋나므로 별이 늘 때까지 미룬다(2026-12-12 메인테이너). 낼 때는 메인테이너가 영어로 직접 쓴다. 뺀 곳: [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills)(마지막 merge 2026-05, 열린 PR 200개 넘음), [claudemarketplaces.com](https://claudemarketplaces.com/submit)(이제 일반 등록도 돈을 내야 함) | 메인테이너 |
