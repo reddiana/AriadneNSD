@@ -12,6 +12,7 @@ superseded-by:
 
 > [!NOTE] 이후 변경
 > - 2026-12-13: 제출한 0.9.3은 보안 스캔을 통과했으나 Directory 정책의 낱말 검사("Files with commands or web addresses": `model.md`의 주소, `SKILL.md`의 설치 안내, `NOTICE`)로 거절됐다. 0.9.4에서 웹 주소를 링크의 시작 하나로 줄이고 설치 안내는 README에만, `NOTICE`는 뺐다. 남는 주소로 다시 거절되면 이의 신청(한 번)을 한다 → [[07-claude-skill#8. 가벼운 판]]
+> - 2026-12-13: 0.9.4도 같은 이유로 거절됐다(`SKILL.md`의 링크 시작, `model.md`). 0.9.5에서 `model.md`의 예시를 코드 글(`f = open(path)` · `f.read()`) 대신 말로, 한 블록의 `\n`은 두 블록으로 바꿨다 → [[07-claude-skill#8. 가벼운 판]]
 
 ## 배경
 
