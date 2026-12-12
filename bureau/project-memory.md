@@ -89,6 +89,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 ## 이번과 다음 세션에 할 것
 
+- [ ] 사이트 머리(갤러리 · 튜토리얼 · 사용법 · 개인정보 처리방침)를 큰 판 36px + 문자 로고로 맞춤, 작은 판은 탭 아이콘만(DR-0006 이후 변경, 시안 M114), 사용법 목차가 스크롤 때 12px 움직이던 것 고침: merge함(`f02e361`), push 전. 남은 것: 사용법에 탭 아이콘 없음 → [[2026-12-12-07-site-header-logo]]
 - [ ] 상황실: 이미 merge한 회의실 다섯 곳(Obsidian · 키 힌트 · Directory 케이스 · til-classify · quartz-v5)의 worktree · 로컬 브랜치 뒷정리. Obsidian 첫 베타(BRAT)를 메인테이너가 설치해 보기
 - [ ] UX 문서 반영(PR #2)의 뒤: 촬영 스크립트의 선택 테두리를 고친 브랜치 `claude/wizardly-newton-3ikl2s`(PR 아직 없음, 그림 `interaction-drag-call-icon.png` 다시 찍음)를 지켜보고 merge. 메인테이너: PC에서 `pnpm --filter @ariadne-nsd/web doc-shots`를 돌려 클라우드에서 찍은 두 그림의 글꼴을 맞출지 → [[2026-12-05-10-docs-sync-ux]]
 - [ ] 새 `CLAUDE.md` · skill로 여는 첫 상황실: `session-start` skill이 불리는지, 시작 때 실리는 양을 `/context`로 확인 → [[2026-12-05-09-control-room-bureau-trim]]
