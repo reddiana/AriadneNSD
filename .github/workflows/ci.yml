@@ -6,9 +6,14 @@
 # coverage job은 check와 나란히 돈다: 단위 테스트와 E2E를 커버리지와 함께 돌려 줄마다 합치고,
 # 패키지마다 합친 줄 커버리지가 하한(90%)보다 낮거나 테스트가 실패하면 실패한다
 # (pnpm coverage:check, scripts/coverage.mjs → docs/03-architecture/02-test-architecture.md 5장).
-# main에 push할 때만 pnpm versions --strict를 한 번 더 돌린다: push로 배포하는 단위(core · web · skill)가 코드는
-# 바뀌었는데 버전이 그대로면 실패한다(→ src/README.md "판을 낼 때", ADR-0063). 병렬 작업의 브랜치는 버전을 올리지 않고
-# main을 push할 때 올리므로 Pull Request에서는 알림(pnpm check 안의 pnpm versions)만 한다.
+# 첫 job gate는 main push 때 두 가지를 한다(Pull Request에서는 아무것도 하지 않고 지나간다).
+# - pnpm versions --strict: push로 배포하는 단위(core · web · skill)가 코드는 바뀌었는데 버전이 그대로면 실패한다
+#   (→ src/README.md "판을 낼 때", ADR-0063). 판은 merge 전에 회의실의 브랜치에서 올리므로, Pull Request에서는
+#   알림(pnpm check 안의 pnpm versions)만 한다.
+# - 이미 검사한 코드인가: 최근에 성공한 Pull Request의 CI 실행 가운데, 그 커밋과 push한 커밋이 on.push.paths의
+#   파일에서 하나도 다르지 않은 것이 있으면 check · coverage · co-change를 건너뛴다. PR이 main의 최신을 받지 않았고
+#   그 사이 main에서 그 파일이 바뀌었으면 merge한 결과가 다르므로 모두 돈다. 견주는 것은 Pull Request의 실행뿐이라
+#   건너뛴 main의 실행이 다음 판정에 끼지 않는다.
 # co-change job은 push · Pull Request의 커밋 범위에서 함께 바뀌어야 하는 곳의 짝(scripts/co-change.json)을
 # 검사한다. 한쪽만 바뀌었으면 경고만 하고 실패로 하지 않는다(→ docs/07-coding-guide 13.1).
 # 문서 사이트의 빌드(pages.yml)와는 따로 실행된다.
@@ -46,6 +51,8 @@ on:
 
 permissions:
   contents: read
+  # gate가 Pull Request의 CI 실행 목록을 읽는다
+  actions: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -56,7 +63,71 @@ defaults:
     working-directory: src
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tested: ${{ steps.tested.outputs.tested }}
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      # 버전을 마지막으로 바꾼 커밋과, 견줄 Pull Request의 커밋을 이력에서 찾으므로 이력 전체가 필요하다
+      - uses: actions/checkout@v4
+        if: github.event_name == 'push'
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        if: github.event_name == 'push'
+        with:
+          node-version: 24
+
+      # 버전을 올리지 않은 단위가 있으면 실패한다(main에 push할 때만, check job의 pnpm check는 알림만 함).
+      # 의존 패키지 없이 node만 쓰므로 pnpm install을 하지 않는다
+      - name: 버전 검사(엄격)
+        if: github.event_name == 'push'
+        working-directory: src
+        run: node scripts/versions.mjs --strict
+
+      # push한 커밋과 on.push.paths의 파일이 같은 커밋을 성공한 Pull Request의 CI 실행에서 찾는다
+      - name: 이미 검사한 코드인가
+        id: tested
+        env:
+          EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$EVENT" != push ]; then
+            echo tested=false >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # on.push.paths(&code-paths)의 목록을 이 파일에서 읽어 git의 pathspec으로
+          mapfile -t paths < <(awk '/paths: &code-paths/ { f = 1; next }
+            f && /^  pull_request:/ { exit }
+            f && /^ *- / { sub(/^ *- /, ""); print ":(glob)" $0 }' .github/workflows/ci.yml)
+          if [ "${#paths[@]}" -eq 0 ]; then
+            echo "::error::ci.yml에서 on.push.paths를 읽지 못했다"
+            exit 1
+          fi
+          shas=$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?event=pull_request&status=success&per_page=100" \
+            --jq '.workflow_runs[].head_sha' | awk '!seen[$0]++') || {
+            echo "::warning::Pull Request의 CI 실행 목록을 읽지 못해 모두 검사한다"
+            shas=
+          }
+          for sha in $shas; do
+            git cat-file -e "$sha^{commit}" 2>/dev/null || git fetch -q --no-tags origin "$sha" 2>/dev/null || continue
+            if git diff --quiet "$sha" HEAD -- "${paths[@]}"; then
+              echo "::notice::Pull Request의 CI가 같은 코드($sha)를 이미 검사했으므로 check · coverage · co-change를 건너뛴다"
+              echo tested=true >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo tested=false >> "$GITHUB_OUTPUT"
+
   check:
+    needs: gate
+    if: needs.gate.outputs.tested != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -80,11 +151,6 @@ jobs:
 
       - run: pnpm check
 
-      # 버전을 올리지 않은 단위가 있으면 실패한다(main에 push할 때만, 위의 pnpm check는 알림만 함)
-      - name: 버전 검사(엄격)
-        if: github.event_name == 'push'
-        run: pnpm versions --strict
-
       - name: 웹 앱 빌드
         run: pnpm --filter @ariadne-nsd/web build
 
@@ -107,6 +173,8 @@ jobs:
           retention-days: 7
 
   coverage:
+    needs: gate
+    if: needs.gate.outputs.tested != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -132,6 +200,8 @@ jobs:
         run: pnpm coverage:check
 
   co-change:
+    needs: gate
+    if: needs.gate.outputs.tested != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
