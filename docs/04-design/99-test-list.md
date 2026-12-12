@@ -19,14 +19,14 @@ status: 생성됨
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 491 | - | 543 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 319 | - | 354 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 130 | - | 211 |
-| [[#5. 파일\|파일]] | 14 | 172 | 311 | - | 497 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 150 | - | 231 |
+| [[#5. 파일\|파일]] | 14 | 172 | 312 | - | 498 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 6 | 27 | - | 33 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 20 | - | 20 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 180 | - | 182 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 309 | 1531 | 5 | 1927 |
+| 합계 | 82 | 309 | 1552 | 5 | 1948 |
 
 ## 읽는 법
 
@@ -1605,7 +1605,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 26개, 테스트 211개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 27개, 테스트 231개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1735,7 +1735,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [단위] `apps/gallery/build.test.ts`
 
-알고리즘 갤러리의 빌드 (M70). Vitest · 테스트 12개.
+알고리즘 갤러리의 빌드 (M70). Vitest · 테스트 16개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1751,6 +1751,10 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-3002 | 깊은 페이지의 상대 경로는 파일, 로고, 앱, 사용 설명서, 개인정보 처리방침과 다른 페이지에 닿는다 | - |
 | T-3003 | "이렇게 동작합니다" 부분은 그 글이 있는 항목의 페이지 HTML에 들어 있고, 거기서만 보인다 | - |
 | T-3004 | 목록 페이지은 소개 h1을 두고 버블 정렬을 보이며, 알고리즘 페이지은 제목을 목록으로 돌아가는 작은 줄로 둔다 | - |
+| T-3060 | the main picture has its src in the HTML on list pages and algorithm pages, without a <noscript> copy | - |
+| T-3061 | a list page has a CollectionPage JSON-LD with an ItemList of every algorithm page | - |
+| T-3062 | an algorithm page has JSON-LD with an ImageObject of its .ns.svg file and a breadcrumb back to the list page | - |
+| T-3063 | the JSON-LD cannot close its script tag: "<" in the text is escaped as \\u003c | - |
 
 ^t-apps-gallery-build-test-ts
 
@@ -1788,7 +1792,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [단위] `apps/tutorial/build.test.ts`
 
-튜토리얼의 빌드. Vitest · 테스트 5개.
+The tutorial's build and the Structorizer alternative page built with it. Vitest · 테스트 12개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1797,6 +1801,13 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-3036 | 공유 링크는 모두 다이어그램을 담아 편집기를 열고, 기호 그림 파일은 모든 언어로 있다 | - |
 | T-3037 | 자리표시자가 링크 달린 그림이 되고, 목차에 h2 제목이 나온다 | - |
 | T-3038 | 모르는 자리표시자, 모르는 id, id 없는 h2, 남은 "{{"가 있으면 빌드가 실패한다 | - |
+| T-3080 | each tutorial page has one JSON-LD Article that is a LearningResource, with the page’s h1, description, language and address | - |
+| T-3081 | the FAQPage holds every question of the page’s list, each answer as plain text | - |
+| T-3082 | a "<" in a question is escaped as \\u003c in the JSON-LD, and a page without a list has no FAQPage | - |
+| T-3083 | the English and German pages have their language, title, description, canonical, hreflang en · de · x-default and social tags | - |
+| T-3084 | every relative link on the alternative pages resolves, and the tutorial’s English and German questions link to them | - |
+| T-3085 | each alternative page has one JSON-LD WebPage about the AriadneNSD application | - |
+| T-3086 | {{alternative}} fails the build on a page whose language has no alternative page | - |
 
 ^t-apps-tutorial-build-test-ts
 
@@ -1812,13 +1823,18 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 
 ### [단위] `apps/web/scripts/site-languages.test.ts`
 
-앱의 첫 페이지을 세 주소로(06-web 5.4). Vitest · 테스트 3개.
+앱의 첫 페이지을 세 주소로(06-web 5.4). Vitest · 테스트 8개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-3024 | 영어 페이지은 제목, 설명, canonical 주소와 모든 hreflang 링크를 가진다 | - |
 | T-3025 | 언어 페이지은 lang, 제목, 설명, canonical 주소를 바꾸고 base를 정한다 | - |
 | T-3026 | 개발 서버와 빌드한 사이트는 /de/ · /ko/에 해당 언어의 페이지으로 답한다 | - |
+| T-3041 | the titles and descriptions of the three front pages are the decided ones, each with the sentence for AI assistants | [[ux-decisions\|UX SR2]] |
+| T-3042 | the English loading screen is the front page introduction of front-intro.ts, with the links and the loading line | [[ux-decisions\|UX SR2]] |
+| T-3043 | /de/ and /ko/ show the introduction, links and loading line in their language, and keep the boot script and the parts for AI | [[ux-decisions\|UX SR2]] |
+| T-3044 | the links of the introduction lead to the tutorial, gallery and user guide in the page’s language, under the base of the language pages | [[ux-decisions\|UX SR2]] |
+| T-3045 | every front page has valid JSON-LD of the app and the site, in its language and with its own address | [[ux-decisions\|UX SR2]] |
 
 ^t-apps-web-scripts-site-languages-test-ts
 
@@ -1838,7 +1854,7 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 
 ### [단위] `apps/web/scripts/site-sitemap.test.ts`
 
-사이트의 sitemap.xml과 robots.txt(site/make-sitemap.mjs). Vitest · 테스트 4개.
+사이트의 sitemap.xml과 robots.txt(site/make-sitemap.mjs). Vitest · 테스트 5개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1846,6 +1862,7 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 | T-3028 | 더한 페이지마다 자기 언어들의 대체 주소를 달고, x-default는 영어 페이지이다 | - |
 | T-3029 | 갤러리 페이지은 세 언어 모두에 있을 때만 목록에 오른다 | - |
 | T-3030 | robots.txt는 모두 허용하고 sitemap을 알리며, 다시 실행해도 달라지지 않는다 | - |
+| T-3087 | the Structorizer alternative is listed in English and German, each with the other as alternate and no Korean page | - |
 
 ^t-apps-web-scripts-site-sitemap-test-ts
 
@@ -1990,6 +2007,18 @@ commandViewSource. Vitest · 테스트 3개.
 
 ^t-packages-editor-src-ui-command-view-test-ts
 
+### [단위] `packages/editor/src/ui/examples-modal.test.tsx`
+
+The examples modal's welcome with the front page introduction (UX SR2, layout W1). Vitest + happy-dom · 테스트 3개. 파일 전체가 확인하는 것: [[ux-decisions|UX SR2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3046 | the welcome with an introduction has its h1, two sentences, links in a new tab, then an h2 and the lead over the examples | [[ux-decisions\|UX SR2]] |
+| T-3047 | without an introduction (Obsidian) the welcome is as before, and the menu mode never shows one | [[ux-decisions\|UX SR2]] |
+| T-3048 | a first visit gets the introduction in the screen language; closed, it is welcomed once and Help › Examples… shows the examples only | [[ux-decisions\|UX SR2]] |
+
+^t-packages-editor-src-ui-examples-modal-test-tsx
+
 ### [단위] `packages/editor/src/ui/menu-model.test.ts`
 
 메뉴 항목(menuEntries). Vitest · 테스트 1개.
@@ -2054,7 +2083,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 52개, 테스트 497개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 53개, 테스트 498개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2533,6 +2562,16 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 | T-0803 | TTF를 받지 못하면 실패하고, 다음에 부를 때 다시 받는다 | - |
 
 ^t-apps-web-src-fonts-save-font-test-ts
+
+### [단위] `apps/web/src/front-intro.test.ts`
+
+The front page introduction (UX SR2). Vitest · 테스트 1개. 파일 전체가 확인하는 것: [[ux-decisions|UX SR2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3049 | every screen language has the introduction for the welcome, its links on the pages the Help menu opens | [[ux-decisions\|UX SR2]] |
+
+^t-apps-web-src-front-intro-test-ts
 
 ### [단위] `apps/web/src/print/print-view.test.ts`
 
