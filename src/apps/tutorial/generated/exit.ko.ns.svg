@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="232" height="276" viewBox="0 0 232 276">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="6ea4562911a90f2dfdb19a1c3b1c48a28a11b05a7ee6b84c507d6efc7e283f01"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "ko"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "명령"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "endless",
+          "body": [
+            {
+              "id": "b2",
+              "kind": "process",
+              "text": "입력: 명령"
+            },
+            {
+              "id": "b3",
+              "kind": "if",
+              "text": "명령 = \"끝\"",
+              "yes": {
+                "id": "r1",
+                "body": [
+                  {
+                    "id": "b4",
+                    "kind": "exit",
+                    "text": "반복을 끝냄"
+                  }
+                ]
+              },
+              "no": {
+                "id": "r2",
+                "body": [
+                  {
+                    "id": "b5",
+                    "kind": "process",
+                    "text": ""
+                  }
+                ]
+              }
+            },
+            {
+              "id": "b6",
+              "kind": "process",
+              "text": "명령 실행"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">명령</tspan></text>
+<path d="M24 64 L208 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="184" height="188" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="46" y="86" width="162" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="106" font-size="13" fill="#151a22" xml:space="preserve">입력: 명령</text>
+<rect x="46" y="118" width="162" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 118 L155 166 L208 118" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="155" y="136" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">명령 = "끝"</text>
+<text x="52" y="161" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="202" y="161" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="46" y="166" width="109" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M60 166 L46 182 L60 198" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="70" y="186" font-size="13" fill="#151a22" xml:space="preserve">반복을 끝냄</text>
+<rect x="155" y="166" width="53" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="181.5" cy="182" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M177 186.5 L186 177.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="46" y="198" width="162" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="218" font-size="13" fill="#151a22" xml:space="preserve">명령 실행</text>
+</g>
+</svg>

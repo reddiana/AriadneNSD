@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="361" height="200" viewBox="0 0 361 200">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="0ed2ad51d5263d837fef693da043af7f7b09c215be47307ae7ce946b270d8cad"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "de"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Vorzeichen"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Eingabe: x"
+        },
+        {
+          "id": "b2",
+          "kind": "if",
+          "text": "x ≥ 0",
+          "yes": {
+            "id": "r1",
+            "body": [
+              {
+                "id": "b3",
+                "kind": "process",
+                "text": "Ausgabe: \"nicht negativ\""
+              }
+            ]
+          },
+          "no": {
+            "id": "r2",
+            "body": [
+              {
+                "id": "b4",
+                "kind": "process",
+                "text": "Ausgabe: \"negativ\""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Vorzeichen</tspan></text>
+<path d="M24 64 L337 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="313" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Eingabe: x</text>
+<rect x="24" y="96" width="313" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 96 L200 144 L337 96" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="200" y="114" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x ≥ 0</text>
+<text x="30" y="139" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="331" y="139" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="24" y="144" width="176" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="164" font-size="13" fill="#151a22" xml:space="preserve">Ausgabe: "nicht negativ"</text>
+<rect x="200" y="144" width="137" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="210" y="164" font-size="13" fill="#151a22" xml:space="preserve">Ausgabe: "negativ"</text>
+</g>
+</svg>

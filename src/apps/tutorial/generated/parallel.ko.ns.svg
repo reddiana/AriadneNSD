@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="208" height="188" viewBox="0 0 208 188">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="a34f1738c923b039a87e54dcf64db7af9f6d60017017cad6e00bdbdab8e8fb82"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "ko"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "케이크 굽기"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "parallel",
+          "text": "",
+          "branches": [
+            {
+              "id": "r1",
+              "body": [
+                {
+                  "id": "b2",
+                  "kind": "process",
+                  "text": "반죽 섞기"
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "body": [
+                {
+                  "id": "b3",
+                  "kind": "process",
+                  "text": "오븐 예열"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "kind": "process",
+          "text": "케이크 굽기"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">케이크 굽기</tspan></text>
+<path d="M24 64 L184 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="160" height="68" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M42 64 L24 82" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M166 64 L184 82" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M24 114 L42 132" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M184 114 L166 132" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="82" width="80" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="102" font-size="13" fill="#151a22" xml:space="preserve">반죽 섞기</text>
+<rect x="104" y="82" width="80" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="114" y="102" font-size="13" fill="#151a22" xml:space="preserve">오븐 예열</text>
+<rect x="24" y="132" width="160" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="152" font-size="13" fill="#151a22" xml:space="preserve">케이크 굽기</text>
+</g>
+</svg>

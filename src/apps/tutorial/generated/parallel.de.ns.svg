@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="251" height="188" viewBox="0 0 251 188">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="109d7b2ce5b5173f7ae1e82a0e892cab4e9da891195fe96f108059f39d93565a"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "de"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Kuchen backen"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "parallel",
+          "text": "",
+          "branches": [
+            {
+              "id": "r1",
+              "body": [
+                {
+                  "id": "b2",
+                  "kind": "process",
+                  "text": "Teig rühren"
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "body": [
+                {
+                  "id": "b3",
+                  "kind": "process",
+                  "text": "Ofen vorheizen"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "kind": "process",
+          "text": "Kuchen backen"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Kuchen backen</tspan></text>
+<path d="M24 64 L227 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="203" height="68" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M42 64 L24 82" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M209 64 L227 82" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M24 114 L42 132" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M227 114 L209 132" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="82" width="92" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="102" font-size="13" fill="#151a22" xml:space="preserve">Teig rühren</text>
+<rect x="116" y="82" width="111" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="126" y="102" font-size="13" fill="#151a22" xml:space="preserve">Ofen vorheizen</text>
+<rect x="24" y="132" width="203" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="152" font-size="13" fill="#151a22" xml:space="preserve">Kuchen backen</text>
+</g>
+</svg>

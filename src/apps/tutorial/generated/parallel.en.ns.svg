@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="283" height="188" viewBox="0 0 283 188">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="00a97e2486937196bf49f2513a3cadf6fad1924f78c91a64646da62a64304ba5"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "en"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Baking a cake"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "parallel",
+          "text": "",
+          "branches": [
+            {
+              "id": "r1",
+              "body": [
+                {
+                  "id": "b2",
+                  "kind": "process",
+                  "text": "mix the batter"
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "body": [
+                {
+                  "id": "b3",
+                  "kind": "process",
+                  "text": "preheat the oven"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "kind": "process",
+          "text": "bake the cake"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Baking a cake</tspan></text>
+<path d="M24 64 L259 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="235" height="68" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M42 64 L24 82" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M241 64 L259 82" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M24 114 L42 132" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M259 114 L241 132" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="82" width="111" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="102" font-size="13" fill="#151a22" xml:space="preserve">mix the batter</text>
+<rect x="135" y="82" width="124" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="145" y="102" font-size="13" fill="#151a22" xml:space="preserve">preheat the oven</text>
+<rect x="24" y="132" width="235" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="152" font-size="13" fill="#151a22" xml:space="preserve">bake the cake</text>
+</g>
+</svg>

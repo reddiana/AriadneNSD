@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="208" height="196" viewBox="0 0 208 196">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="5c053a6f0ea4a8d007197a0f6f63ad1d7b8153b6a8eebfe6efce9d71780dded7"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "ko"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "온도계"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "endless",
+          "body": [
+            {
+              "id": "b2",
+              "kind": "process",
+              "text": "온도 재기"
+            },
+            {
+              "id": "b3",
+              "kind": "process",
+              "text": "온도 보이기"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">온도계</tspan></text>
+<path d="M24 64 L184 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="160" height="108" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="46" y="86" width="138" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="106" font-size="13" fill="#151a22" xml:space="preserve">온도 재기</text>
+<rect x="46" y="118" width="138" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="138" font-size="13" fill="#151a22" xml:space="preserve">온도 보이기</text>
+</g>
+</svg>

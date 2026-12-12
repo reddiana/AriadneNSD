@@ -17,7 +17,8 @@
     "manual-shots": "playwright test -c playwright.manual.config.ts",
     "doc-shots": "playwright test -c playwright.doc-shots.config.ts",
     "thumbnails": "vitest run --config scripts/vitest.scripts.config.ts write-thumbnails",
-    "gallery-images": "vitest run --config scripts/vitest.scripts.config.ts gallery-images"
+    "gallery-images": "vitest run --config scripts/vitest.scripts.config.ts gallery-images",
+    "tutorial-images": "vitest run --config scripts/vitest.scripts.config.ts tutorial-images"
   },
   "dependencies": {
     "@ariadne-nsd/core": "workspace:*",

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="208" height="152" viewBox="0 0 208 152">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="1e122b85efe51d0e5a740b379bef290126b17930ce968d54bf5811d222622274"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "de"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Quadratzahlen"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "while",
+          "text": "für i von 1 bis 10",
+          "body": [
+            {
+              "id": "b2",
+              "kind": "process",
+              "text": "Ausgabe: i · i"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Quadratzahlen</tspan></text>
+<path d="M24 64 L184 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="160" height="64" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">für i von 1 bis 10</text>
+<rect x="46" y="96" width="138" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="116" font-size="13" fill="#151a22" xml:space="preserve">Ausgabe: i · i</text>
+</g>
+</svg>
