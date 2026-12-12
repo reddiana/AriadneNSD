@@ -47,15 +47,20 @@
       .top {
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
         justify-content: space-between;
         gap: 8px 24px;
         font-size: 13.5px;
         color: var(--muted);
       }
+      /* The same header as the gallery, the tutorial and the user guide (DR-0006). */
       .top .brand {
-        font-weight: 600;
-        font-size: 15px;
-        color: var(--fg);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .top .brand img {
+        display: block;
       }
       a {
         color: var(--accent);
@@ -135,7 +140,10 @@
   <body>
     <main>
       <div class="top">
-        <a class="brand" href="../../">AriadneNSD</a>
+        <a class="brand" href="../../">
+          <img src="../logo-large.svg" width="36" height="36" alt="" />
+          <img class="word" src="../wordmark.svg" width="149" height="19" alt="AriadneNSD" />
+        </a>
         <span class="lang">
           <a href="../" hreflang="en">English</a> · <b>한국어</b> ·
           <a href="../de/" hreflang="de">Deutsch</a>

@@ -65,13 +65,15 @@ function guideForAi(): Plugin {
  * The privacy page (06-web 5.3): static pages kept as they are, at /privacy/ (English),
  * /privacy/de/ (German, the one that counts) and /privacy/ko/ (Korean). Each carries its style,
  * so a page opened from the repository shows as on the site. The dev server answers the same
- * addresses.
+ * addresses. The header's logos lie beside them (privacy/logo-large.svg, privacy/wordmark.svg,
+ * copies of the diary's files, checked by a test).
  */
 const privacyPages = [
   { fileName: 'privacy/index.html', path: '/' },
   { fileName: 'privacy/de/index.html', path: '/de/' },
   { fileName: 'privacy/ko/index.html', path: '/ko/' },
 ] as const;
+const privacyAssets = ['logo-large.svg', 'wordmark.svg'] as const;
 
 function privacy(): Plugin {
   return {
@@ -79,6 +81,12 @@ function privacy(): Plugin {
     configureServer(server) {
       server.middlewares.use('/privacy', (request, response, next) => {
         const path = (request.url ?? '/').split('?')[0];
+        const asset = privacyAssets.find((name) => path === `/${name}`);
+        if (asset !== undefined) {
+          response.setHeader('Content-Type', 'image/svg+xml');
+          response.end(readFileSync(here(`privacy/${asset}`)));
+          return;
+        }
         const page = privacyPages.find((entry) => entry.path === path);
         if (page === undefined) {
           next();
@@ -94,6 +102,13 @@ function privacy(): Plugin {
           type: 'asset',
           fileName: page.fileName,
           source: readFileSync(here(page.fileName), 'utf8'),
+        });
+      }
+      for (const name of privacyAssets) {
+        this.emitFile({
+          type: 'asset',
+          fileName: `privacy/${name}`,
+          source: readFileSync(here(`privacy/${name}`), 'utf8'),
         });
       }
     },
