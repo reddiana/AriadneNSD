@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="273" height="276" viewBox="0 0 273 276">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="f9708dd9f952bd32356d265622bfa8e7f9ac366247af03571b5bd06fbf728da3"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "de"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Befehle"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "endless",
+          "body": [
+            {
+              "id": "b2",
+              "kind": "process",
+              "text": "Eingabe: befehl"
+            },
+            {
+              "id": "b3",
+              "kind": "if",
+              "text": "befehl = \"ende\"",
+              "yes": {
+                "id": "r1",
+                "body": [
+                  {
+                    "id": "b4",
+                    "kind": "exit",
+                    "text": "Schleife verlassen"
+                  }
+                ]
+              },
+              "no": {
+                "id": "r2",
+                "body": [
+                  {
+                    "id": "b5",
+                    "kind": "process",
+                    "text": ""
+                  }
+                ]
+              }
+            },
+            {
+              "id": "b6",
+              "kind": "process",
+              "text": "befehl ausführen"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Befehle</tspan></text>
+<path d="M24 64 L249 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="225" height="188" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="46" y="86" width="203" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="106" font-size="13" fill="#151a22" xml:space="preserve">Eingabe: befehl</text>
+<rect x="46" y="118" width="203" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 118 L197 166 L249 118" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="190" y="136" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">befehl = "ende"</text>
+<text x="52" y="161" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="243" y="161" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="46" y="166" width="151" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M60 166 L46 182 L60 198" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="70" y="186" font-size="13" fill="#151a22" xml:space="preserve">Schleife verlassen</text>
+<rect x="197" y="166" width="52" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="223" cy="182" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M218.5 186.5 L227.5 177.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="46" y="198" width="203" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="218" font-size="13" fill="#151a22" xml:space="preserve">befehl ausführen</text>
+</g>
+</svg>

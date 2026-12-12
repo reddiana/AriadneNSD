@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="499" height="212" viewBox="0 0 499 212">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="39790fc41012d5e823bd79014e2725f055653047f43c110ac6cd28d2893b8aaa"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "ko"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "메뉴"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "입력: 선택"
+        },
+        {
+          "id": "b2",
+          "kind": "case",
+          "text": "선택",
+          "arms": [
+            {
+              "id": "r1",
+              "label": "1",
+              "body": [
+                {
+                  "id": "b3",
+                  "kind": "process",
+                  "text": "새 게임 시작"
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "label": "2",
+              "body": [
+                {
+                  "id": "b4",
+                  "kind": "process",
+                  "text": "저장한 게임 불러오기"
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "label": "3",
+              "body": [
+                {
+                  "id": "b5",
+                  "kind": "process",
+                  "text": "끝내기"
+                }
+              ]
+            }
+          ],
+          "otherwise": {
+            "id": "r4",
+            "body": [
+              {
+                "id": "b6",
+                "kind": "process",
+                "text": "출력: \"잘못된 선택\""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">메뉴</tspan></text>
+<path d="M24 64 L475 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="451" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">입력: 선택</text>
+<rect x="24" y="96" width="451" height="60" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 96 L331 156 L475 96" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M122 115.15 L122 156" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M272 144.47 L272 156" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="331" y="114" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">선택</text>
+<text x="30" y="151" font-size="12" fill="#4b5567" xml:space="preserve">1</text>
+<text x="128" y="151" font-size="12" fill="#4b5567" xml:space="preserve">2</text>
+<text x="278" y="151" font-size="12" fill="#4b5567" xml:space="preserve">3</text>
+<text x="469" y="151" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">default</text>
+<rect x="24" y="156" width="98" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="176" font-size="13" fill="#151a22" xml:space="preserve">새 게임 시작</text>
+<rect x="122" y="156" width="150" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="132" y="176" font-size="13" fill="#151a22" xml:space="preserve">저장한 게임 불러오기</text>
+<rect x="272" y="156" width="59" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="282" y="176" font-size="13" fill="#151a22" xml:space="preserve">끝내기</text>
+<rect x="331" y="156" width="144" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="341" y="176" font-size="13" fill="#151a22" xml:space="preserve">출력: "잘못된 선택"</text>
+</g>
+</svg>

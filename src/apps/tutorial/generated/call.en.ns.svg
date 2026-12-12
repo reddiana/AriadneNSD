@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="208" height="348" viewBox="0 0 208 348">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="cb1377471019e6786930d448c34b329566f9a7f07e3dc2953519f6471170b27f"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "en"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Main program"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Input: x, y"
+        },
+        {
+          "id": "b2",
+          "kind": "call",
+          "target": {
+            "kind": "local",
+            "diagram": "d2"
+          },
+          "args": "x, y",
+          "result": "m"
+        },
+        {
+          "id": "b3",
+          "kind": "process",
+          "text": "Output: m"
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "head": {
+        "kind": "method",
+        "text": "larger(a, b)"
+      },
+      "body": [
+        {
+          "id": "b4",
+          "kind": "if",
+          "text": "a > b",
+          "yes": {
+            "id": "r1",
+            "body": [
+              {
+                "id": "b5",
+                "kind": "process",
+                "text": "Return: a"
+              }
+            ]
+          },
+          "no": {
+            "id": "r2",
+            "body": [
+              {
+                "id": "b6",
+                "kind": "process",
+                "text": "Return: b"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Main program</tspan></text>
+<path d="M24 64 L184 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="160" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Input: x, y</text>
+<rect x="24" y="96" width="160" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 96 L31 128" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M177 96 L177 128" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="116" font-size="13" fill="#151a22" xml:space="preserve">m ← <tspan font-weight="600">larger</tspan>(x, y)</text>
+<rect x="24" y="128" width="160" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">Output: m</text>
+<text x="24" y="216" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="233" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">larger(a, b)</tspan></text>
+<path d="M24 244 L184 244" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="244" width="160" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 244 L104 292 L184 244" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="104" y="262" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">a &gt; b</text>
+<text x="30" y="287" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="178" y="287" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="292" width="80" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="312" font-size="13" fill="#151a22" xml:space="preserve">Return: a</text>
+<rect x="104" y="292" width="80" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="114" y="312" font-size="13" fill="#151a22" xml:space="preserve">Return: b</text>
+</g>
+</svg>

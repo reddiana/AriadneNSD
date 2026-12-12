@@ -38,7 +38,7 @@ on:
       - .claude-plugin/**
       - LICENSE
       - NOTICE
-      # apps/gallery/build.mjs(테스트가 실행)가 복사함
+      # apps/gallery/build.mjs · apps/tutorial/build.mjs(테스트가 실행)가 복사함
       - diary/assets/2026-10-10-logo-aegean-lady-tiny.svg
       - diary/assets/2026-10-11-wordmark-n1-warm-grey.svg
   pull_request:

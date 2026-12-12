@@ -1,0 +1,374 @@
+<h1>Struktogramm erstellen: Anleitung mit Beispielen</h1>
+<p class="lead">
+  Ein Struktogramm, auch Nassi-Shneiderman-Diagramm genannt, stellt einen Algorithmus als ineinander
+  geschachtelte Rechtecke dar. Diese Anleitung erklärt jedes Symbol mit einem Bild und zeigt Schritt
+  für Schritt, wie Sie ein Struktogramm erstellen: auf Papier oder mit dem kostenlosen
+  Struktogramm-Editor AriadneNSD direkt im Browser, ohne Anmeldung und ohne Installation.
+</p>
+<p class="actions">
+  <a class="button fill" href="{{editor}}de/">Struktogramm-Editor öffnen</a>
+  <a class="button" href="{{gallery}}">Beispiele ansehen</a>
+</p>
+
+<h2 id="was-ist-ein-struktogramm">Was ist ein Struktogramm?</h2>
+<p>
+  Isaac Nassi und Ben Shneiderman haben das Struktogramm 1973 vorgestellt; in Deutschland sind die
+  Sinnbilder in der Norm DIN 66261 festgelegt. Ein Struktogramm beschreibt, was ein Programm tut,
+  ohne sich auf eine Programmiersprache festzulegen. Deshalb gehört es zum Informatikunterricht und
+  kommt in Klassenarbeiten und Abschlussprüfungen vor.
+</p>
+<p>Drei Regeln genügen, um jedes Struktogramm zu lesen:</p>
+<ul>
+  <li>Man liest von oben nach unten. Jeder Schritt steht in einem Rechteck, dem Strukturblock.</li>
+  <li>
+    Verzweigungen und Schleifen sind ebenfalls Rechtecke, und in ihnen stehen wieder Blöcke. Was
+    zusammengehört, ist ineinander geschachtelt.
+  </li>
+  <li>
+    Es gibt keine Pfeile und keine Sprünge (kein <code>goto</code>). Jeder Block hat einen Eingang
+    oben und einen Ausgang unten. So entsteht von selbst ein strukturiertes Programm.
+  </li>
+</ul>
+
+<h2 id="symbole">Die Symbole im Überblick</h2>
+<p>
+  Mit den folgenden Symbolen lässt sich jeder Algorithmus aufschreiben. Die Tabelle zeigt, was einem
+  Symbol in einer Programmiersprache entspricht; darunter ist jedes Symbol mit einem Bild erklärt.
+  Unter jedem Bild öffnet „Im Editor ausprobieren“ genau dieses Struktogramm im Editor, damit Sie es
+  gleich verändern können.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>Symbol</th>
+      <th>Wofür</th>
+      <th>Im Code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="#anweisung">Anweisung</a></td>
+      <td>ein einzelner Schritt</td>
+      <td><code>summe = a + b</code></td>
+    </tr>
+    <tr>
+      <td><a href="#verzweigung">Verzweigung</a></td>
+      <td>einer von zwei Wegen, je nach Bedingung</td>
+      <td><code>if … else</code></td>
+    </tr>
+    <tr>
+      <td><a href="#fallauswahl">Fallauswahl</a></td>
+      <td>einer von mehreren Wegen, je nach Wert</td>
+      <td><code>switch</code>, <code>match</code></td>
+    </tr>
+    <tr>
+      <td><a href="#kopfgesteuerte-schleife">Kopfgesteuerte Schleife</a></td>
+      <td>wiederholen, Bedingung vor jedem Durchlauf</td>
+      <td><code>while</code>, <code>for</code></td>
+    </tr>
+    <tr>
+      <td><a href="#fussgesteuerte-schleife">Fußgesteuerte Schleife</a></td>
+      <td>wiederholen, Bedingung nach jedem Durchlauf</td>
+      <td><code>do … while</code>, <code>repeat … until</code></td>
+    </tr>
+    <tr>
+      <td><a href="#endlosschleife">Endlosschleife</a></td>
+      <td>wiederholen ohne Bedingung</td>
+      <td><code>while (true)</code></td>
+    </tr>
+    <tr>
+      <td><a href="#aussprung">Aussprung</a></td>
+      <td>eine Schleife vorzeitig verlassen</td>
+      <td><code>break</code></td>
+    </tr>
+    <tr>
+      <td><a href="#aufruf">Aufruf</a></td>
+      <td>ein Unterprogramm ausführen</td>
+      <td>Funktionsaufruf</td>
+    </tr>
+    <tr>
+      <td><a href="#parallelverarbeitung">Parallelverarbeitung</a></td>
+      <td>mehrere Abläufe gleichzeitig</td>
+      <td>Threads</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="anweisung">Anweisung und Sequenz</h3>
+<p>
+  Die Anweisung ist ein einfaches Rechteck mit einem Schritt darin: eine Zuweisung, eine Eingabe,
+  eine Ausgabe oder eine Berechnung. Mehrere Anweisungen untereinander bilden eine Sequenz; sie
+  werden der Reihe nach von oben nach unten ausgeführt. Für die Zuweisung schreibt man meist
+  <code>←</code>, also <code>summe ← a + b</code>: „summe bekommt den Wert a + b“.
+</p>
+{{symbol sequence|Struktogramm einer Sequenz: drei Anweisungen untereinander, Eingabe von a und b,
+summe ← a + b, Ausgabe der Summe}}
+
+<h3 id="verzweigung">Verzweigung (Auswahl)</h3>
+<p>
+  Die Verzweigung entscheidet zwischen zwei Wegen. Oben im Dreieck steht die Bedingung, links
+  darunter der Weg für „ja“, rechts der Weg für „nein“. Danach laufen beide Wege wieder zusammen,
+  und es geht unter der Verzweigung weiter. Man nennt sie auch zweiseitige Auswahl oder
+  <code>if</code>-Anweisung.
+</p>
+{{symbol if|Struktogramm einer Verzweigung: Bedingung x ≥ 0, im Ja-Zweig die Ausgabe „nicht
+negativ“, im Nein-Zweig „negativ“}}
+<p>
+  Ist nur in einem Zweig etwas zu tun, bleibt der andere Zweig leer. Das ist die einseitige Auswahl,
+  im Code ein <code>if</code> ohne <code>else</code>. Der leere Zweig wird trotzdem gezeichnet.
+</p>
+{{symbol if-one-sided|Struktogramm einer einseitigen Auswahl: Ist x < 0, wird x ← -x ausgeführt, der
+Nein-Zweig ist leer}}
+
+<h3 id="fallauswahl">Fallauswahl (Mehrfachauswahl)</h3>
+<p>
+  Die Fallauswahl wählt nach dem Wert eines Ausdrucks einen von mehreren Wegen. Oben steht der
+  Ausdruck, darunter für jeden Wert eine Spalte. Die letzte Spalte, „sonst“, gilt für alle Werte,
+  die keine eigene Spalte haben. Eine Fallauswahl ersetzt eine Kette von Verzweigungen, die alle
+  dieselbe Variable prüfen.
+</p>
+{{symbol case|Struktogramm einer Fallauswahl nach der Variablen wahl: 1 startet ein neues Spiel, 2
+lädt einen Spielstand, 3 beendet das Programm, sonst die Ausgabe „ungültige Wahl“}}
+
+<h3 id="kopfgesteuerte-schleife">Kopfgesteuerte Schleife (while)</h3>
+<p>
+  Eine Schleife wiederholt die Blöcke in ihrem Inneren, den Schleifenrumpf. Bei der kopfgesteuerten
+  Schleife steht die Bedingung oben und wird vor jedem Durchlauf geprüft. Ist sie schon am Anfang
+  falsch, läuft der Rumpf kein einziges Mal. Achten Sie darauf, dass die Bedingung durch den Rumpf
+  irgendwann falsch wird, hier mit <code>i ← i + 1</code>; sonst endet die Schleife nie.
+</p>
+{{symbol while|Struktogramm einer kopfgesteuerten Schleife: i ← 1, dann, solange i ≤ 10, die Ausgabe
+von i und i ← i + 1}}
+
+<h3 id="zaehlschleife">Zählschleife (for)</h3>
+<p>
+  Steht die Anzahl der Durchläufe vorher fest, zeichnet man die Zählschleife mit demselben Symbol
+  wie die kopfgesteuerte Schleife. In den Kopf kommt, welche Variable von welchem Start- bis zu
+  welchem Endwert zählt, zum Beispiel
+  <code>für i von 1 bis 10</code>. Das Hochzählen von <code>i</code> steckt im Kopf und wird nicht
+  als eigene Anweisung gezeichnet.
+</p>
+{{symbol for|Struktogramm einer Zählschleife: für i von 1 bis 10 die Ausgabe von i · i}}
+
+<h3 id="fussgesteuerte-schleife">Fußgesteuerte Schleife (do-while)</h3>
+<p>
+  Bei der fußgesteuerten Schleife steht die Bedingung unten und wird erst nach jedem Durchlauf
+  geprüft. Der Rumpf läuft also mindestens einmal. Das passt, wenn zuerst etwas geschehen muss,
+  bevor es etwas zu prüfen gibt, etwa bei einer Eingabe, die wiederholt wird, bis sie gültig ist.
+  Schreiben Sie die Bedingung eindeutig: als Fortsetzungsbedingung („solange zahl &lt; 0“) oder als
+  Abbruchbedingung („bis zahl ≥ 0“, wie bei <code>repeat … until</code>).
+</p>
+{{symbol do-while|Struktogramm einer fußgesteuerten Schleife: Eingabe von zahl, wiederholt, solange
+zahl < 0, danach die Ausgabe von zahl}}
+
+<h3 id="endlosschleife">Endlosschleife</h3>
+<p>
+  Die Endlosschleife hat keine Bedingung und läuft immer weiter. Sie kommt in Programmen vor, die
+  nie von selbst aufhören sollen, etwa in einem Messgerät oder in der Hauptschleife eines Spiels.
+  Verlassen wird sie, wenn überhaupt, nur mit einem Aussprung.
+</p>
+{{symbol endless|Struktogramm einer Endlosschleife: Temperatur messen und Temperatur anzeigen, ohne
+Ende wiederholt}}
+
+<h3 id="aussprung">Aussprung (break)</h3>
+<p>
+  Der Aussprung verlässt die Schleife, in der er steht, sofort; es geht unter der Schleife weiter.
+  Meist steht er in einer Verzweigung, damit er nur unter einer Bedingung greift. Setzen Sie ihn
+  sparsam ein: Oft lässt sich dieselbe Bedingung klarer in den Kopf der Schleife schreiben.
+</p>
+{{symbol exit|Struktogramm mit Aussprung: In einer Endlosschleife wird ein Befehl eingegeben; ist er
+„ende“, verlässt der Aussprung die Schleife, sonst wird der Befehl ausgeführt}}
+
+<h3 id="aufruf">Aufruf eines Unterprogramms</h3>
+<p>
+  Wird ein Struktogramm zu groß oder kommt derselbe Teil mehrmals vor, lagert man ihn in ein eigenes
+  Struktogramm aus, ein Unterprogramm mit Namen und Parametern. Der Aufruf ist ein Rechteck mit
+  doppelten Seitenlinien. Er führt das Unterprogramm mit den angegebenen Werten aus; das
+  Unterprogramm selbst ist darunter als eigenes Struktogramm gezeichnet.
+</p>
+{{symbol call|Zwei Struktogramme: Das Hauptprogramm liest x und y ein, ruft maximum(a, b) mit x und
+y auf und gibt das Ergebnis m aus; das Unterprogramm maximum(a, b) gibt die größere der beiden
+Zahlen zurück}}
+
+<h3 id="parallelverarbeitung">Parallelverarbeitung</h3>
+<p>
+  Die Parallelverarbeitung zeigt Abläufe, die gleichzeitig oder in beliebiger Reihenfolge geschehen
+  dürfen. Jeder Ablauf steht in einer eigenen Spalte. Erst wenn alle Spalten fertig sind, geht es
+  darunter weiter.
+</p>
+{{symbol parallel|Struktogramm einer Parallelverarbeitung: Teig rühren und Ofen vorheizen
+nebeneinander, danach Kuchen backen}}
+
+<h2 id="schritt-fuer-schritt">Ein Struktogramm erstellen: Schritt für Schritt</h2>
+<p>
+  So kommen Sie von der Aufgabe zum fertigen Struktogramm. Als Beispiel dient die Aufgabe „Berechne
+  die Summe und den Mittelwert von n Zahlen“.
+</p>
+<ol>
+  <li>
+    <strong>Ein- und Ausgabe klären.</strong> Was bekommt das Programm, was soll herauskommen? Hier:
+    ein Feld mit n Zahlen hinein, Summe und Mittelwert heraus.
+  </li>
+  <li>
+    <strong>Die groben Schritte als Sequenz aufschreiben.</strong> Zahlen einlesen, Summe bilden,
+    Mittelwert berechnen, Ergebnis ausgeben.
+  </li>
+  <li>
+    <strong>Wiederholungen und Entscheidungen finden.</strong> „Summe bilden“ heißt: jede Zahl
+    einmal addieren, also eine Schleife. Ist die Anzahl bekannt, nehmen Sie die Zählschleife; muss
+    der Rumpf mindestens einmal laufen, die fußgesteuerte; sonst die kopfgesteuerte. Wo es von einer
+    Bedingung abhängt, was geschieht, steht eine Verzweigung: Bei n = 0 gibt es keinen Mittelwert,
+    denn durch null darf nicht geteilt werden.
+  </li>
+  <li>
+    <strong>Verfeinern.</strong> Ersetzen Sie jeden groben Schritt durch genaue Blöcke und setzen
+    Sie diese in die Schleifen und Zweige, zu denen sie gehören. Variablen, die vor der Schleife
+    einen Anfangswert brauchen, wie <code>summe ← 0</code>, kommen davor.
+  </li>
+  <li>
+    <strong>Mit Werten durchspielen.</strong> Gehen Sie das Struktogramm mit kleinen Zahlen Block
+    für Block durch (Schreibtischtest), auch mit dem Sonderfall n = 0.
+  </li>
+</ol>
+{{example sum-average|Struktogramm für Summe und Mittelwert: summe ← 0, eine Zählschleife addiert
+jede Zahl, eine Verzweigung prüft n > 0 und berechnet nur dann den Mittelwert}}
+
+<h2 id="im-browser">Struktogramm online im Browser zeichnen</h2>
+<p>
+  Mit AriadneNSD zeichnen Sie Struktogramme direkt im Browser. Sie brauchen weder ein Konto noch
+  eine Installation, und Ihre Diagramme bleiben in Ihrem Browser; hochgeladen wird nichts. Das
+  Programm ist kostenlos und quelloffen.
+</p>
+<ol>
+  <li>
+    <strong>Editor öffnen.</strong> Öffnen Sie den <a href="{{editor}}de/">Struktogramm-Editor</a>.
+    Beim ersten Besuch wählen Sie ein Beispiel oder „Mit einem leeren Dokument beginnen“.
+  </li>
+  <li>
+    <strong>Schreiben.</strong> Ein leerer Block ist ausgewählt. Doppelklicken Sie darauf oder
+    drücken Sie Enter, schreiben Sie die erste Anweisung und bestätigen Sie mit Enter.
+  </li>
+  <li>
+    <strong>Symbole einfügen.</strong> Ein Klick auf ein Symbol in der Symbolleiste fügt es unter
+    dem ausgewählten Block ein, Umschalt+Klick darüber. Sie können ein Symbol auch auf das Diagramm
+    ziehen. Bedingungen und Fälle schreiben Sie in die Kopfbereiche der Symbole.
+  </li>
+  <li>
+    <strong>Umschließen.</strong> Wählen Sie Blöcke aus, die in eine Schleife oder Verzweigung
+    gehören, und klicken Sie mit gedrückter Strg-Taste auf das Symbol: Es legt sich um die Blöcke.
+  </li>
+  <li>
+    <strong>Speichern und weitergeben.</strong> „Datei › Speichern“ legt eine
+    <code>.ns.svg</code>-Datei an. Sie ist ein Bild, das überall angezeigt wird, und AriadneNSD
+    öffnet sie wieder zum Bearbeiten. Für Arbeitsblätter und Abgaben gibt es „Als PNG exportieren…“,
+    „Als PDF exportieren…“ und „Drucken…“ im Menü Datei. „Freigabelink kopieren“ packt das ganze
+    Diagramm in einen Link, den Sie per E-Mail verschicken oder im Kurs teilen können.
+  </li>
+</ol>
+<p>
+  Struktogramme aus Structorizer (<code>.nsd</code>-Dateien) öffnen Sie mit „Datei › Öffnen…“. Alle
+  Tastenkürzel und eine kurze Tour stehen im <a href="{{manual}}">Benutzerhandbuch</a>.
+</p>
+
+<h2 id="beispiele">Beispiele aus dem Unterricht</h2>
+<p>
+  Die folgenden Struktogramme stammen aus der <a href="{{gallery}}">Algorithmengalerie</a>, die
+  zwölf Beispiele für den Unterricht und viele bekannte Algorithmen enthält. Jedes lässt sich im
+  Editor öffnen, verändern und als Bild herunterladen.
+</p>
+<p>
+  <strong>Maximum bestimmen</strong> verbindet eine Zählschleife mit einer einseitigen Auswahl: Die
+  bisher größte Zahl wird in max gespeichert.
+</p>
+{{example maximum|Struktogramm „Maximum bestimmen“: max ist zuerst die erste Zahl; eine Zählschleife
+vergleicht jede weitere Zahl mit max und übernimmt sie, wenn sie größer ist}}
+<p>
+  <strong>Schaltjahr</strong> zeigt verschachtelte Verzweigungen: durch 4 teilbar, durch 100
+  teilbare Jahre aber nur, wenn sie auch durch 400 teilbar sind.
+</p>
+{{example leap-year|Struktogramm „Schaltjahr“: Drei verschachtelte Verzweigungen prüfen die
+Teilbarkeit durch 4, 100 und 400}}
+<p><strong>Notenberechnung</strong> nutzt eine Fallauswahl nach der Zehnerstelle der Punkte.</p>
+{{example grades|Struktogramm „Notenberechnung“: Eine Fallauswahl ordnet den Punkten eine Note von
+sehr gut bis ungenügend zu}}
+<p>
+  <strong>Zahlenraten</strong> braucht eine fußgesteuerte Schleife, denn vor dem ersten Tipp gibt es
+  nichts zu prüfen.
+</p>
+{{example number-guessing|Struktogramm „Zahlenraten“: In einer fußgesteuerten Schleife wird geraten,
+bis der Tipp die geheime Zahl trifft; verschachtelte Verzweigungen melden „zu klein“ oder „zu
+groß“}}
+<p>
+  <strong>Bubblesort</strong> besteht aus zwei ineinander geschachtelten Zählschleifen und einer
+  Verzweigung, die zwei benachbarte Elemente vertauscht.
+</p>
+{{example bubble-sort|Struktogramm „Bubblesort“: zwei verschachtelte Zählschleifen, darin eine
+Verzweigung, die a[j] und a[j+1] tauscht, wenn a[j] größer ist}}
+
+<h2 id="tipps">Tipps für gute Struktogramme</h2>
+<ul>
+  <li>
+    <strong>Ein Block, ein Schritt.</strong> Schreiben Sie nicht mehrere Dinge in eine Anweisung.
+  </li>
+  <li>
+    <strong>Zuweisung und Vergleich unterscheiden.</strong> <code>←</code> weist zu,
+    <code>=</code> vergleicht. So ist <code>x ← x + 1</code> eine Anweisung und
+    <code>x = 10</code> eine Bedingung.
+  </li>
+  <li>
+    <strong>Ein- und Ausgabe kennzeichnen.</strong> Mit „Eingabe:“ und „Ausgabe:“ sieht man sofort,
+    wo das Programm mit der Außenwelt spricht.
+  </li>
+  <li>
+    <strong>Bedingungen als Aussage schreiben.</strong> Eine Bedingung ist wahr oder falsch, etwa
+    <code>x ≥ 0</code>, keine Frage wie „x nicht negativ?“.
+  </li>
+  <li>
+    <strong>Leere Zweige stehen lassen.</strong> Hat ein Zweig nichts zu tun, bleibt er leer, wird
+    aber gezeichnet.
+  </li>
+  <li>
+    <strong>Große Struktogramme teilen.</strong> Wird ein Struktogramm länger als eine Seite, lagern
+    Sie Teilaufgaben in Unterprogramme aus.
+  </li>
+</ul>
+
+<h2 id="fragen">Häufige Fragen</h2>
+<dl>
+  <dt>Was ist der Unterschied zwischen Struktogramm und Programmablaufplan?</dt>
+  <dd>
+    Der Programmablaufplan (PAP, Flussdiagramm, DIN 66001) verbindet seine Symbole mit Pfeilen, und
+    ein Pfeil kann überallhin führen. Das Struktogramm hat keine Pfeile: Es kennt nur Sequenz,
+    Auswahl und Wiederholung, die ineinander geschachtelt werden. Deshalb lässt es sich fast Zeile
+    für Zeile in Code übertragen.
+  </dd>
+  <dt>Wie zeichne ich eine for-Schleife im Struktogramm?</dt>
+  <dd>
+    Mit dem Symbol der kopfgesteuerten Schleife; in den Kopf schreiben Sie den Zählbereich, etwa
+    <code>für i von 1 bis n</code>. Siehe <a href="#zaehlschleife">Zählschleife</a>.
+  </dd>
+  <dt>Mit welchem Programm kann ich ein Struktogramm erstellen?</dt>
+  <dd>
+    Zum Beispiel mit AriadneNSD, das ohne Installation im Browser läuft. Verbreitet ist auch das
+    Java-Programm Structorizer; seine <code>.nsd</code>-Dateien öffnet AriadneNSD ebenfalls.
+  </dd>
+  <dt>Ist AriadneNSD kostenlos?</dt>
+  <dd>
+    Ja. Es ist quelloffen (<a href="https://github.com/reddiana/AriadneNSD">GitHub</a>) und braucht
+    kein Konto.
+  </dd>
+  <dt>Werden meine Struktogramme hochgeladen?</dt>
+  <dd>
+    Nein. Sie bleiben in Ihrem Browser, bis Sie sie selbst als Datei speichern oder einen Link
+    teilen. Mehr dazu in der <a href="{{privacy}}">Datenschutzerklärung</a>.
+  </dd>
+  <dt>Kann ich ein Struktogramm in Word oder ein Arbeitsblatt einfügen?</dt>
+  <dd>
+    Ja. Exportieren Sie es als PNG oder PDF, oder fügen Sie die <code>.ns.svg</code>-Datei direkt
+    als Bild ein.
+  </dd>
+</dl>
+
+<p class="actions">
+  <a class="button fill" href="{{editor}}de/">Jetzt ein Struktogramm erstellen</a>
+</p>

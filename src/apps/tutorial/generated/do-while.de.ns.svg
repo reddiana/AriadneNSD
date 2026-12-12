@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="208" height="184" viewBox="0 0 208 184">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="d3ad60479740ae4709277fecb33ee912f082bb49bf5bd62c6cd938882ac019c3"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "de"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Eingabe prüfen"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "doWhile",
+          "text": "solange zahl < 0",
+          "body": [
+            {
+              "id": "b2",
+              "kind": "process",
+              "text": "Eingabe: zahl"
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "kind": "process",
+          "text": "Ausgabe: zahl"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,d09GRgABAAAAAAu0AAsAAAAAEPQAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABCAAAAFIAAABgavZtq2NtYXAAAAFcAAAAbgAAAKQC1QRIZ2FzcAAAAcwAAAAQAAAAEAAXAAlnbHlmAAAB3AAABmYAAAhszT8jFWhlYWQAAAhEAAAANgAAADY67EFKaGhlYQAACHwAAAAfAAAAJAblAr9obXR4AAAInAAAADkAAAA6BbcCrGxvY2EAAAjYAAAAOgAAADod9hwubWF4cAAACRQAAAAcAAAAIABGAYBuYW1lAAAJMAAAAmwAAAWisvBt9nBvc3QAAAucAAAAFgAAACD/ewA7eNpjYGb8wjiBgZWBA0h/YWD4PwdGMxgx/OJgYOJm42RiZAQiBgYGZiCGgyDPCDcGBwYFhj/MQf+zGBYwtwPVcDCA1DEw8TFtA1IKDIwAtO8QbQAAeNpjYGBgAmJmIBYBkoxgmoVhApBWAEIWMG3AYMVgw2DH4MjgyuDLkMSQyZDDUMBQylDF8Of/fywqEhlSgCryGIogKv4//H/p/8n/J/4f/3/0/6H/u/+v+L/8/9L/S/4v/j//vzzYTrwAAMZtKQUAAAAAAAMACAACABAAAf//AAN42m1Wa2/b5hV+z8uYqmRZEiVRlClZMkWLpCRbikSRlFPb842WL7F8U5YgS5wqzRJ7LfZp64ZuwJBLP2wfhgHprj8gHeB1GdDO6wXo1iALtqHY0C1NhmIYOgzYgH1ZgRZFLzHdQ0lug6YgqJcEDs9znnOe531FGFIgDPyRvkqCpJ9kCIlUYnw0QOVMkRpVM1IxVUVRmVgskmGFWEyIKB+cezxpNMr6clXcPjdu99BDzBuBYnZs+hBQ5naCvrrzwukrTUVpXjn9ws7e5aeuZsZF5zdKho5+/2m5JkJ9lRBKniUDMAn3SC8RCLGqpu7CsnJG4e57fjafThcK6XT+YD3ffYXHug8ESHX/I7hLbeIhpEcG0HkAuLvl/B6M884dqPRAGfr9zrvOmxgrY+yNTqwFYOgA8hCMOH89D6POn7Y8oIDf7/zX+YtbYQ8Jwf/pLsb6CYGIrMoeOSJ4GJ2Bws2TlduVE7+rPrTyywbd3Tu5u0uvreacP0MFQ8k6fvk6ftlLSFbiJL57wevORXjCeQv6nHcgF6LXFl5bdNz4OMb/HePD+MLIjMozckSPCBb+yIwBjzcWl31cM7G56fO1Hok2A+A474N3TN27R685L5om1PdOUkbFmkdwlr+iIlacQ2zDw7J8NKZXJmjWMNtt5ZAG67YWZ2tZRlWRM6wHWt8s67l8spKNOW9ra/qJLzUYKiwXF44tNn5S1vNH1bujUc/wiFaIq9V/NeLC1mnn5Zm8smzbK339gS8YwgBiTyL2LXqHhFxsK5qiesVsAwQob1VS9EBVbh85ndNN8yqX0uK12nhFKoi+i/psLhzK162wIoksMGsbEK7/QzJV/tT21hmxYCbfLC1tliqtoyVfWAzW6C3nnpRF3CLiPn+AC9UighywNphKTEAol3WA6Uh6gkLLJxakyrhei+fTkYtqPQwbawywCVkLW7YWDOdmYSJpFsQzW9uneNWUYCwrwaG9I7WgGPYVl1rVkc2jhxE5j8g3aT9hSRZ9oxvI1dNmitPu8Ld03u12B/fy/zznHoteKi8UBeeVgGTmsssZf2bJHPuiJYrmOqwyl5/6Q2a8Wc72aHY11S+uCDF1/tGx8bOzWVSJjSr5LX3D9Qu4Y+N5nZc5vAwdh4nDFXh4Tssr2s5O88kn11fFEk+/1V8YKdpOHV60jWXb2zvn9mv/AvZLJFFy5KBfOKF2ve2OmYbBethOyZaJ/bN0rj06RTX0FAOt4EAhySspjo3lhjIjYu9352eG12v1XDA6bFeUiShlV2J6c3xoNeH3pmQFHpZqOYHLzZRTk2YmVShyzq8f3fTNM1SdOVWtnphSADLyqPON6a8sahHuqCfof8h1xSTy3cW5It+szHWFhHx1zpUydhl2N7RqvJAOb2xw9ZHyuNwXguraZP/wRNb5N8rjvcHhwdFGyfWym+sVuke8hMfUnM5LBorCuH/fgeIPnEs/feK4lkho7k0DTt224Wv2TlLTkni7NZ3DPC9jTX1uFtQYTgCthJlA8fZ952eq9lV6Z+/pXp99eJCW7U9ZxB9kITzAYvkQt/BZGuDMDhYPWLhKv4V6i5A0OqyrqnYSnI/adZur/Q/HVkrhSKkxdmSlFHXXKcuamjZNJj/fqtVa8/n8/FnLai3kZ7c3H9m60Nrcdnu0fx6zJz7XvxEcvoxq0wV9gjlAvOoV8lJl2qzFc6nwt9Xpjo08CUkJW3O5UGTYfut+Fzk3s9J/6M/bJhpeapmlzSVkBeQCdug2soqhhwQ3OwpZVjq4CPkcyyZyxqA0JfqFycEhS402aeDLYU3iQ9x6kE8bs9k9cDDPw9idl7B+TGrF0P5u8Xh2HXhDLuIGgM1JUSHFdPYiFHS9cFzSZ6aWp+1Tx5SG7O+TVZVTS0GpOiRWc/2Z2pJWbB6+lEzIaqwiDdjG5BwXWfQGe9l0ihPj8WBvYuhwWqvJoXByzWUzS1i4Tl9qz7vt/bY8dMNquzXq7glwPTomzq1vbzefeaYRL3BnJ4N9c/Ng2Fe0X9jO31b8XswzgXmepwE3TwT919nO2jtZd0OZeEA2qNjXOrqBAYd+ohsgc9jh65jL69YkGRHZkHgGrjs/3n8Hju8fs2fh6/aM8z3UwBnahB/SG51Tuf1PoHtWfGITfP5RTJJieP+zu9Ib7eW+e3+/W/+NsIKnGwmxRCTkY1qwohAAAAABAAAAAQo9l5MDmV8PPPUgCwPoAAAAANGm5a0AAAAA5uYN6f+B/wkDvwOJAAAACAACAAAAAAAAeNpjYGRgYA76L8UQwPzif+P/3cz7QSIogBEAogoGqQB42mP8wgAC2gxrGUwYlBlYGYIYJBh0GRwY9Bi0GFyBpAMQpoD5DgzpDNYMLgx2DG4M8Qx2ANcPB2UAAAAAAAAAAAAAOwBgAHYAjACpAMEA5gEkAWABnQHUAfgCTAJyApYCrwLVAwQDQANkA6cDywPxBAYEKwQ2AAB42mNgZGBgkGH4wiDF0MXAA+YhADMDIwAprgHHeNqdU0tuE0EQffaYTwJEKFJ2EWpFLEAKQ2wgi2QVMChGCUE4QgGxmfiHFce2xh4CC7YsOAFX4ARIwAI2hhNwCA7AigXv1fSQD5YgqDUzr6urq169qgFwHiMEyBUmiN8X5jzO4UKh4HEeU8EPjwN0gtceFxAGTzw+gaUgu3sS8/nM/xT6+Vcen8Zcvu7xBB7nJz2exChX9vgMSrlpj8/iEr57fA5v8MDjKSxi1vA048wCH2dGb9+9xDLcl4tfZ75tGRp++vzhJ9FTDLn6GGAJV7l6xA100STq8qSDNmpmGfAd0hqjhU3ea9PicMf7OVSJmkR7iOjToCX1OByhTktCXCeOiYeMJN8qKljjd8PnPxh57VCEeVoe2u0B7fJxKJKZnqyatJashph+z3la4z7EDvdHq96zFdI7wjOLLd+YHumtXfJLsG35xUiVOpRRwi3iOuN3qYpjDxr8JqxZGjh2aJVIDNtWcY+nMS19MpA20mmXVuWsW2Vd7pypK+Zp3H274r4gSoxFk7ciosTiDHDZbOLtsGJVR4za5dk98i+zlkemSAtXyDSiEg73jemOZgJ3jWF6vmp9FHPdkVUeVbPpfN24qTcNrmVmWGFXbjOuM02knd7il3bpT7XS+Yi8Di3bD039dE7UOVUgjVKWmfJ/zxaOVWDdznpW/8FOjZun63wWrOqb9GvTU5xKtJX4hxX5XcC1sVnc7zxHJ+J43sr9/8yOk1ka9jlZ8mnZ36HZrdlEKW4RN6hZihb/UX/NYIdL3c2iZjOv/yj2Uy/P/X9d3Va1LeOpurbJSx4bzLrJjBVscV/heQ3hL6Ao6iF42mNgZgCD/xUMVkCKEcJDAAAoAAG2AAA=); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Eingabe prüfen</tspan></text>
+<path d="M24 64 L184 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="160" height="64" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">solange zahl &lt; 0</text>
+<rect x="46" y="64" width="138" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="84" font-size="13" fill="#151a22" xml:space="preserve">Eingabe: zahl</text>
+<rect x="24" y="128" width="160" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">Ausgabe: zahl</text>
+</g>
+</svg>

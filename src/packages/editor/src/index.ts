@@ -68,3 +68,6 @@ export { exampleThumbnailSvg } from './examples/thumbnail';
 // The algorithm gallery's diagrams, for the gallery page's generated images and links.
 export type { GalleryCategory, GalleryEntry } from './gallery/gallery';
 export { gallery } from './gallery/gallery';
+// The structogram tutorial's symbol pictures, for the tutorial page's generated images and links.
+export type { TutorialSymbol } from './tutorial/symbols';
+export { tutorialSymbols } from './tutorial/symbols';

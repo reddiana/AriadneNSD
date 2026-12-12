@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="208" height="184" viewBox="0 0 208 184">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="e5dc18d7cd633ca321e546b3248921799573a4d3522b8a005fc26b7567a5bc4a"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "en"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Sum"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Input: a, b"
+        },
+        {
+          "id": "b2",
+          "kind": "process",
+          "text": "sum ← a + b"
+        },
+        {
+          "id": "b3",
+          "kind": "process",
+          "text": "Output: sum"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Sum</tspan></text>
+<path d="M24 64 L184 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="160" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Input: a, b</text>
+<rect x="24" y="96" width="160" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">sum ← a + b</text>
+<rect x="24" y="128" width="160" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">Output: sum</text>
+</g>
+</svg>

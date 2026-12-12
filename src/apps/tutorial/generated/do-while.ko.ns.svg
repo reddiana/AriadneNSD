@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="208" height="184" viewBox="0 0 208 184">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="8d71ee3218d970da2f5320345a6ce4f632640b7bcd152cf71f33d1b458479075"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "ko"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "입력 확인"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "doWhile",
+          "text": "수 < 0인 동안",
+          "body": [
+            {
+              "id": "b2",
+              "kind": "process",
+              "text": "입력: 수"
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "kind": "process",
+          "text": "출력: 수"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">입력 확인</tspan></text>
+<path d="M24 64 L184 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="160" height="64" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">수 &lt; 0인 동안</text>
+<rect x="46" y="64" width="138" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="84" font-size="13" fill="#151a22" xml:space="preserve">입력: 수</text>
+<rect x="24" y="128" width="160" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">출력: 수</text>
+</g>
+</svg>

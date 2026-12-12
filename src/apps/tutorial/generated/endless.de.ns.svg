@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="214" height="196" viewBox="0 0 214 196">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="457d47f8bc2d45381a0e5965ee14b5d998ce3f20215496151d8e0bd0b09866a9"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "de"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Thermometer"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "endless",
+          "body": [
+            {
+              "id": "b2",
+              "kind": "process",
+              "text": "Temperatur messen"
+            },
+            {
+              "id": "b3",
+              "kind": "process",
+              "text": "Temperatur anzeigen"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Thermometer</tspan></text>
+<path d="M24 64 L190 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="166" height="108" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="46" y="86" width="144" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="106" font-size="13" fill="#151a22" xml:space="preserve">Temperatur messen</text>
+<rect x="46" y="118" width="144" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="138" font-size="13" fill="#151a22" xml:space="preserve">Temperatur anzeigen</text>
+</g>
+</svg>

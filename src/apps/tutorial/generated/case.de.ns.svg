@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="623" height="212" viewBox="0 0 623 212">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="da62f72f13c2ec7f5da76e04259954b68dab68fddc68c8ef7e9ae1c4ba82f0b8"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "de"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Menü"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Eingabe: wahl"
+        },
+        {
+          "id": "b2",
+          "kind": "case",
+          "text": "wahl",
+          "arms": [
+            {
+              "id": "r1",
+              "label": "1",
+              "body": [
+                {
+                  "id": "b3",
+                  "kind": "process",
+                  "text": "neues Spiel starten"
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "label": "2",
+              "body": [
+                {
+                  "id": "b4",
+                  "kind": "process",
+                  "text": "Spielstand laden"
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "label": "3",
+              "body": [
+                {
+                  "id": "b5",
+                  "kind": "process",
+                  "text": "Programm beenden"
+                }
+              ]
+            }
+          ],
+          "otherwise": {
+            "id": "r4",
+            "body": [
+              {
+                "id": "b6",
+                "kind": "process",
+                "text": "Ausgabe: \"ungültige Wahl\""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Menü</tspan></text>
+<path d="M24 64 L599 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="575" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Eingabe: wahl</text>
+<rect x="24" y="96" width="575" height="60" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 96 L416 156 L599 96" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M168 118.04 L168 156" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M292 137.02 L292 156" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="416" y="114" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">wahl</text>
+<text x="30" y="151" font-size="12" fill="#4b5567" xml:space="preserve">1</text>
+<text x="174" y="151" font-size="12" fill="#4b5567" xml:space="preserve">2</text>
+<text x="298" y="151" font-size="12" fill="#4b5567" xml:space="preserve">3</text>
+<text x="593" y="151" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">sonst</text>
+<rect x="24" y="156" width="144" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="176" font-size="13" fill="#151a22" xml:space="preserve">neues Spiel starten</text>
+<rect x="168" y="156" width="124" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="178" y="176" font-size="13" fill="#151a22" xml:space="preserve">Spielstand laden</text>
+<rect x="292" y="156" width="124" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="302" y="176" font-size="13" fill="#151a22" xml:space="preserve">Programm beenden</text>
+<rect x="416" y="156" width="183" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="426" y="176" font-size="13" fill="#151a22" xml:space="preserve">Ausgabe: "ungültige Wahl"</text>
+</g>
+</svg>

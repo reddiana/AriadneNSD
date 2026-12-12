@@ -1,0 +1,299 @@
+[
+  {
+    "id": "sequence",
+    "files": {
+      "en": "sequence.en.ns.svg",
+      "ko": "sequence.ko.ns.svg",
+      "de": "sequence.de.ns.svg"
+    },
+    "links": {
+      "en": "https://ariadnensd.com/#ns1.d.fdA9bgIxEIbhq6y-Ng5SQucbRClSUCIKLx7Aij3eeMYkCG1LzRk5SWJ-hNLQWSM_fkfeg10iWAh9VeIlTVgmsl3DIGVPEXaPVS7JKSxcCc4zPbN4GGypSMgMOzUQUg28lnZd6UffA3tYDNEFhoFu6BzxtHI1Kgw25PxMd7FNNWgkGMS8dOcBMUYDH9y6uCSw8z1Ce86_XGXLfF4SiXST2zotC4tZTQ332e_usG_wCoaSlyRyF288VLWdM12P0dzE6wMhNXWnw7Fz3dM_M31gPqqeM9L2W4wLg22g78v3Rk8edr4wyAPx7dw79gKrpZJBIalRZ7vU5_iXOh2OGMfxFw",
+      "ko": "https://ariadnensd.com/#ns1.d.fZAxbgIxEEWvsvptHKSEzldISYkoZvEAFl6b2LObILRlqGnooihNCi6QA9Em3CF4AaE0dDOjefO-ZgVPFUMj8XPNfsw9n3qpmUKhCoYd9AqTECsSaFC0ZDzf-2Sg0HBMNnjovkJiEeunKa8Lv8qT9QYaC0fWQ0Fm3EkMT6h2AoUZkxnI0uWpWHEMBRfG1A3mAa2CsTSNVCXo4Qo2nzMPZzJr5idFxTILOU7WHvvDdpfhMpjlFSwzeAYWMYw5pSvx-_H28_mlC1JFiVZdkMcbyGG7K_brTUHF3T-mf0vz_d5puoCjdqTQWH45_dcZNtDDkUJYsL_UJXmToCXWrBA51U4Gy6oM7qjarzdo2_YP",
+      "de": "https://ariadnensd.com/#ns1.d.fdA9bgIxEIbhq6y-Ng5SQucuRaqUlGiLWTwsVvxDPLMkCG1LzRk5SWIWhNLQWdY8fkc-IFFkWAh_DZxWPEsyk10Pg5gdB9gD1rlEUlhQ8eQSPydxMNhxEZ8T7NxAWNWnXuq48o9--ORgsQ3kEwx0w5eI4zUNQWGwYXIL3Yd6q14DwyDkFYVpDKOB89QXigK7PMDX59zLVdbM55SIrJtc16lZWCyGGC-8y25_p12lV7ItecUid_PuU08d24ZM02E0N_P6wEjtNOfjqaHm6Z-aP1Bvg0wlmdZsx9Zg5_l7-ufg2MEuW4O85XQ7d5ScwGoZ2KCwDEEX-9jl8Fc7H08Yx_EX"
+    },
+    "sizes": {
+      "en": {
+        "width": 208,
+        "height": 184
+      },
+      "ko": {
+        "width": 208,
+        "height": 184
+      },
+      "de": {
+        "width": 208,
+        "height": 184
+      }
+    }
+  },
+  {
+    "id": "if",
+    "files": {
+      "en": "if.en.ns.svg",
+      "ko": "if.ko.ns.svg",
+      "de": "if.de.ns.svg"
+    },
+    "links": {
+      "en": "https://ariadnensd.com/#ns1.d.jZFBTsMwEEWvEv21qaBl5RsgFiy6bLNw6klq4diRPQmNKm-R2HEJLtaTgNNWESAhdqPR_--N5SOcagkSpl64uIhDA4HWa7KQR9Q-tIohoYJR2tGNixoCA4VovINcCURiNq6JOc504EfjNCQ6q4yDAO9pwmuqVW8ZAntSes2jzVs2bAkC1u_UtCCHJKCNaoJqI-TmCJNx-u7SzJrns6Il3vt8TtZCYm2aqV15Pc7NKjcvjS74HcU4Vx5c17MsDkjiGl_OcVPPyUNxevsobiEw0vTWKR0y_Idv9YfvqedJuIXzXDhqFJuBtkAqk4DzM3j5G3z_P_A3aCpTKTAYejl_p9WkITelgO_IXedKOR0hOfQkECj2ltdjW3n7pT29viOl9Ak",
+      "ko": "https://ariadnensd.com/#ns1.d.lZGxSgMxHIdf5fjNsWjrlFdw7FhvyDX_a0NzSbmktUcJOKgoOrgIHVRc-grF5-na-g4215YDBcEthN_3fTluDiMKAofKW8a13HQAhsJK0uBz5LYshAeHKJWQhk6Mk2CYUumUNeAdBkfeKzNwce5p5i-UkeAYa6EMGPyQar2kXEy0B8OQhOz6Ssdbr7wmMGjbF_XFyCIwSCUGpSgceG8OFXXy7EDGzGifKMgPbXxOzO7Yzer6a_EZ-czKqmGzyB6YcWn75FwDbd9vNx9LnswQ2HHfbvYqb6azZP2wTE7BUFH9ufW6jPYfwc5fwdVrHbzE9u1pe79Iti83m8fFJRDSwGBsY27_Np__w7xXhjSkDFNFV_sfqiVJ8F7KYMdkjudMGOnAfTkhhpLcRPtuVWRW76Lru2eEEL4B",
+      "de": "https://ariadnensd.com/#ns1.d.jZGxTsMwFEV_JbqzqaBl8sbAxFiJpc3gxC_JE45d2W5pqLwisfET_Fi_BNy0CgIJsVnRPefYygFW9QQJbmY2zMKuhUDvNBnIAxrnexUhoTwrbenKBg2BHfnAzkIuBALFyLYNeR5pHx_YakhsjGILgdjRSa-pUVsTIdCR0ss4mPw1cjQEAeNqZcYZkoBm1XrVB8jVAZx1-uZM5szTmOgpdi5fJ2ch8ej8C3Hdkc2Oyulh4qvMn7mNdzWFMIH3bFtVkSz2SOICzCeAm2m7L45vH8U1BAY6vfm09ln_o7j4o3i3DWNxDct1FwtLrYq8WwOpTALWTer5b_XtP9XfpalMpcCO6Xn8sUaThlyVAm5D9nKulNUBMvotCXgKWxOXQ18585U9vr4jpfQJ"
+    },
+    "sizes": {
+      "en": {
+        "width": 348,
+        "height": 200
+      },
+      "ko": {
+        "width": 277,
+        "height": 200
+      },
+      "de": {
+        "width": 361,
+        "height": 200
+      }
+    }
+  },
+  {
+    "id": "if-one-sided",
+    "files": {
+      "en": "if-one-sided.en.ns.svg",
+      "ko": "if-one-sided.ko.ns.svg",
+      "de": "if-one-sided.de.ns.svg"
+    },
+    "links": {
+      "en": "https://ariadnensd.com/#ns1.d.fZGxasMwFEV_xdxZDm3SLqJLx9KhQ8bgQY5eElFZMtKzaxO0Zs435ktaOQ2GFrKJx73nvIeOcKohSJhd6R2V0WjSCxcXsd9DoPGaLOQROx8axZBQwSjtqHRRQ6CnEI13kCuBSMzG7WOOMw38bpyGRGuVcRDgA00iTTvVWYbAgZRe82jzlA1bgoD1WzUNyCEJaKP2QTURcnOEyTj9-NvMms-roiE--LxO1kLitY7edkxFr2xHmVN7Pc6MOjN-u23wW4pxLr-5tmNZDEjiFl_OcbObk0PxUjxAYKTp5ikbMvqPbXXHNhSX07koB6QqCTg_g5b_QU93QBkwb_x8J_nR8e3CKlUCvaGv6xdbTRpyUwn4ltztXSunIySHjgQCxc7yemxqb39El9MZKaVv",
+      "ko": "https://ariadnensd.com/#ns1.d.fZGxTsMwFEV_JbqzU0ELi8UfMHasMjj1S2vVsSvbLYmqjFQMDBWsCHVhZ-KDOlI-Apy2CgKpm_V07znvySsYURI4VJFaQ6lXkmTP-J5fTsBQWkkafIXCulIEcAinhDSUGi_BsCTnlTXgAwZPISgz8TEeqAq3ykhwzLVQBgxhSq1IUiEWOoBhSkIOQ63jNKigCQzajkU7mFk0DFKJiROlBx-toCJOXh6bUTM7KEoKUxvXiVpwfG0f9o_Pn-9PEZFbWXf1PNaPtbmzY_L-V-_1fr9940mFhp3y_S6vii5aJTfJBRhqau9tsy6y_-gGZ3RVsltvkrRCkzUMxnag_n_Q1RlQBHQbX5-78OPldGHWZAxLRXeH79WSJPgoY7BzMqd3Loz04MEtiMGRX-gwrMvc6h_Rbr1B0zTf",
+      "de": "https://ariadnensd.com/#ns1.d.fZG9asMwFIVfxZxZDm3SLqJLC506Zgwe5OjaEZWlIF2nNkFr5jxjnqRVfmpoIZsQ5zvfvdw9nOoIEqYpvaMyGk165uIs7loIdF6Thdyj8aFTDAkVjNKOShc1BHYUovEOciEQidm4NuY408AfxmlIbK0yDgK8obNIU6N6yxDYkNJLHm3-ZcOWIGD9WtlLDElAG9UG1UXI1R4m1-nHK5k1nxdFR7zxeZyshcQbcVBt5muvx4mtM3tltsGvKcYJejeuVTXJYkASN2A-AaaZskPxUjxAYKTztudsyOV_fIs7vqE4HY5FOSBVScD5qWj-v-jpTlEumCZ-vpN87ePvilWqBHaGvi7XtZo05KoS8Ftyt3etnI6QHHoSCBR7y8uxq739MZ0OR6SUvgE"
+    },
+    "sizes": {
+      "en": {
+        "width": 208,
+        "height": 232
+      },
+      "ko": {
+        "width": 208,
+        "height": 232
+      },
+      "de": {
+        "width": 208,
+        "height": 232
+      }
+    }
+  },
+  {
+    "id": "case",
+    "files": {
+      "en": "case.en.ns.svg",
+      "ko": "case.ko.ns.svg",
+      "de": "case.de.ns.svg"
+    },
+    "links": {
+      "en": "https://ariadnensd.com/#ns1.d.fZIxTgMxEEWvsvq1QSIBCt8AIUSRkqSYXQ9ZC68d7NkNUbQtNWfkJGiSQCIipbMsv_e_Pd4iUsewaKjwdSzXZVjCoEuOA-wWryl3JLCg7MlFvorFwWDgXHyKsFODwiI-LoseF_6QRx8dLFaBfISBtLwLcPxKfRAYtExuJpugu-IlMAxCami3wRGjgfO0zNQV2JctvOrczYHUmLd9RMfSJq2jsbB44tgrXSe3OZK1kgdilVPDpRyRh7jqxVZNm3zDGM0vMzky-jJH4HDSgPJpvawhgWp9Nej6X4fphQ5FKEtFVeR1tdRpjIu_Inly4p2ce28veEMiV1FVaGB3Lp6eiKfn4rsL4vfei7oWBklazmtfWMeyF9-ey-4vyJ572Y1gDh8HCt4dhjGHRuxTBs_r_W8Mjh3siyavOP6ua4quwEru2SBz6YPMNl2d9G7fn18Yx_EH",
+      "ko": "https://ariadnensd.com/#ns1.d.fZK9alsxGIZvxbyzGqiddNAtdMyYZNCxvtgiOpKRZKfGHMhfS0o7pNBCBufUQzO0dCglhELvpmN0cg-NfOzYicGbEHre55U-jWBETuBoC08bxm_4QQcMuZWkwUfYty4XARzCKSENvTBegmFAzitrwFsMnkJQpuPT8UBvwmtlJDh6WigDhtClqUDSvujrAIYuCbkdhjrtBhU0gUHbtphuHFgUDFKJjhO5B98ZQaU4-XJGJs1BrcgpdG2qk7QPbPz-Ob6_SXxm5XDBZomdMT1n2-T9AqrKt3FyzRvV2eT-9AoFm0PNBZQeZ4moTzIIt9zQJYsWWXo4pPWzEq11JU7PG3e_P1blWaP6MK7KTyj2Hpu45lJwczV4c13w5Kgqr--_jOfx8fY8fv1ZXX67-_PriaS1JGmtSrbWSOLxVTy5mQXuMdjQJXeoPKVZ1embq4mv1tW-HU-HsouqvIw__saL8WxAu0iS2jNQdFh_Ui1Jgu8kd4_MfJ0JIz14cH1icOT7OmwP88ymK_57d4GiKP4D",
+      "de": "https://ariadnensd.com/#ns1.d.fZKxTisxEEV_ZXVrg_SSQOGO4lVPSEgpKIBiNh52Lbx25JlNiKJtqfkgOv6EL0HOhpeISOms1Zxzrz27RaSOYbEg4csol7JqYNAlxwF2i-eUO1JYUPbkIl9EcTBYcRafIuzUQFjVx0bKuPKr_vPRwWIZyEcYaMu7AMfP1AeFQcvk5roJ5at6DQyDkBYUxjEMBs5Tk6kT2IctfNG5P3uyxLyMER1rm0qdEguLW46fHwWvk9sc0Lqge2SZ04JFDsxfHxuq2VZragMG88NMDkx5mgOwmzOgfNwul4hAdXk0lPOvBtMzDSL3LNV86TlUopSVI4an_03y5Eg9OVXPzqh3UlGKrgrkfnmnR97pqffqjPcup7KerqqZ4977ZJC05bz2wmVHY8jsVHx9RnzTy7iNR_Sx-fwI6huu7qkNjyghY87K83r8OYNjB_tQspccf841RSewmns2yCx90Pmmq1O56dfbO4Zh-AY"
+    },
+    "sizes": {
+      "en": {
+        "width": 531,
+        "height": 212
+      },
+      "ko": {
+        "width": 499,
+        "height": 212
+      },
+      "de": {
+        "width": 623,
+        "height": 212
+      }
+    }
+  },
+  {
+    "id": "while",
+    "files": {
+      "en": "while.en.ns.svg",
+      "ko": "while.ko.ns.svg",
+      "de": "while.de.ns.svg"
+    },
+    "links": {
+      "en": "https://ariadnensd.com/#ns1.d.hZExbgIxEEWvYv02DgohlduUKVJQIgovHthRvPbKnoUgtC1SOg6Rk3GSxAtoI0VK5GY8-n_e18wBwTYEg13NniYhT_J2A40mOvIwB6xjaqzAwCa2LtB9yA4aW0qZY4CZaWQS4bDJRS70Li8cHAxabzlAQ2oaCI7WtvMCjZqsm8vel66weIKGjys7NCig13BsN8k2GWZxAJdxbnp1FszbBdGQ1LHEKVgYPMculChlQhXdfnRXxX11tSmuKOfRxup8PKkpen1TP47qYTGjdvgqVuePTzV9wC_O7A_OaydtJ0bxD9LTv7lY3ZVsy_I0tky7y128IwezWGrElsKtrmxwGUZSRxqJcudlvm-q6L9h5-MJfd9_AQ",
+      "ko": "https://ariadnensd.com/#ns1.d.hZG_TkIxFMZf5eZbrUTEqa_gyEgYeumBe0JvS9oCEnI3Q3SSxcFEEwfdnQzPwyj3IbT8CRoTTZfm5Pv19-V0DqtKgsS0YEMNGxphMoBA6TQZyDn6zpcqQkJ5VtrSqQ0aAhPygZ2FbAkEipHtIKR4pKt4yVZDYmQUWwjEgrYGTX01NhECBSndjjOTppGjIQgY11PbwdChEtCsBl6VAbIzB6fndHNPJs1wpygpFi7VSVpI1Nerj9Vb4nOnZ0c2T-yeGXnXoxCOEGfrxTJrohKH9PkxvV3Lj-ztS9Y8q59W2ebuob6_wS9X6w9X_f64eX6VGX-zXfzbjbOT1K-bjsCEabr7GaNJQ3a6Am5E9nDPldUBMvoxCXgKYxPbszJ35ku2XixRVdUn",
+      "de": "https://ariadnensd.com/#ns1.d.hZE9agMxEIWvIl4bxcRxKnWpU7qLcTFrjXeHaCUjae0Ys60hnQ_hm-QmPkki_7CBQIIaId4332O0g6eWYbBpxPHIp1Fa19Bog2UHs8MyxJYyDCgKWc_3PllorDkmCR5mopE4Z_F1KvHM7_lFvIXBypF4aOSGzwbLS-pchkbDZKd568prluwYGi4syF1i6DWsUB2pTTCzHaSMs-MrWTRvF0XLuQmlTtHC4PXz2Dj2ZUAV7HaAqwJfoVUMC05poESd9gc1Rq9v6cchfd7LkE3Bka9ZiTp9HNX4Ab9Mkz9Mz12qqWKj5Ifs6d9qou5KvXk5GmvhzeVnnGULM5trhBX7270ibxNMjh1rRE6dy9NtWwX3LTvtD-j7_gs"
+    },
+    "sizes": {
+      "en": {
+        "width": 208,
+        "height": 216
+      },
+      "ko": {
+        "width": 208,
+        "height": 216
+      },
+      "de": {
+        "width": 208,
+        "height": 216
+      }
+    }
+  },
+  {
+    "id": "for",
+    "files": {
+      "en": "for.en.ns.svg",
+      "ko": "for.ko.ns.svg",
+      "de": "for.de.ns.svg"
+    },
+    "links": {
+      "en": "https://ariadnensd.com/#ns1.d.ZZA9TgMxEIWvYr3aRAQ6X4GCImWUwhvPZkf4Z7HHCdFqW2puQ89ROAl4E5QCTWM9-XvfaCZEGwgGfcqrWFbleIBGSI48zNTSYAUGNrN1ke5icdA4Ui6cIsyjRiERjofSvgu9yRNHB4PRW47QkIGWfke9rV6gMZB1Gzn7lgqLJ2j4tLdLQBGzhmN7yDYUmO0EbnVufSWb5uWiCCRDaus0LQw2r9VmUrGGjnJpPV1y51tH1zqu7GngRXxF-5QVqz6noNZKklrf4x_9cKPHnPZUyo1_rjJWMYrV16dizLs2Gkem0-WM3pGD2e400kjx793Z6AqM5EoamUr1sjmHLvlf3_f7B-Z5_gE",
+      "ko": "https://ariadnensd.com/#ns1.d.ZZCxTkIxFIZf5eafKxHd-gqOjIShlx64J_S2pO0FCbkJgzEODo4ODCzEVWOCMXHyURwB3wELGEzMWZo__f7v5ExhVUmQ6DnfsKERRn0IlE6TgZymtFQREsqz0pbObNAQGJEP7CzkpUCgGNn2Q_oe6TpesdWQGBrFFgKxoH2_pp6qTIRAQUq34sSkNHI0BAHjumofDBxqAc2q71UZINtTcKrTzSOZNIODoqRYuLRO0kJiu5ivX1-2d4-pInd6csLzhB-xccF755HizfIja25Ws--b56x5vn6_3z7N8K_g4lQw9K5LIfwRr-abxVJmnH2-ZYy6k0ZgxDQ-HNFo0pDtjoAbkv1958rqABl9RQKeQmVia1Lmzvz4vm4fUNf1Dg",
+      "de": "https://ariadnensd.com/#ns1.d.ZZAxTgMxEEWvYv3aRCR07qipUMooxWw82R3htSN7dkOItqXmNjRUcBNOAk6CUiA31mjee5aPiNQzHLYpz2KZlbGFRZ88B7hjnfakcKAs5CPfxOJhMXIukiLcnUVhVYltqevKz_og0cNhF0giLLTjk9_zloagsOiY_FIPoU5VNDAsQtpQOK9hsvBCbaa-wK2OkKrz8wtZM0_nRM_apfqcmoXD40A-k75QFzhWTZP84apoquKC7js5dS_k9usjGzFjimZuGilmfot_-OKK73LacClXwf1QWmrYGTGf70YwreuxGIX3538Mnj3cam2Rdhz_7g1FX-A0D2yRuQxBl4e-SeE3-P36hmmafgA"
+    },
+    "sizes": {
+      "en": {
+        "width": 208,
+        "height": 152
+      },
+      "ko": {
+        "width": 208,
+        "height": 152
+      },
+      "de": {
+        "width": 208,
+        "height": 152
+      }
+    }
+  },
+  {
+    "id": "do-while",
+    "files": {
+      "en": "do-while.en.ns.svg",
+      "ko": "do-while.ko.ns.svg",
+      "de": "do-while.de.ns.svg"
+    },
+    "links": {
+      "en": "https://ariadnensd.com/#ns1.d.fZC7TsNAEEV_xbr1JgLSreioEAVFCoooxToziVfZh7U7drAst9R8I18Cm4csgUQ3Gs25Z2ZGBOMZGhQXp8Y6Xoa8zP0BCj4SO-gR-5i8EWiYZA0FXoRMUOg5ZRsD9Eohs4gNh1zGhd_lxQaCRuuMDVCQhi8S3pvOCRQaNrSWwZWuWHEMBRd35tzggEmBrDkk4zP0ZoQtcXR_JYvmeFF4liaWdYoWGk8N746VNFzZ0HZSgupIwxxSl5ArTPGt3DzT5xdUofM1p-qxusMf-mGm2xR3nPNMPxejvuKYtpO6Uat_qNdOfmFbhd7y6fJ7R0zQm61CbDnc6toEytCSOlZInDsn68HX0f3Yvj4-MU3TNw",
+      "ko": "https://ariadnensd.com/#ns1.d.fZCxTgJBEIZf5fLXC1HpNr6BJYUFodhjB27D3i7ZHUBCrtTQaUMCiRgbX8HwPLac76ArEIgmdpPJfP83M3M4VRIktG9MC2Op6WIzTgYQKL0mCzlH34dSMSRUMEo7arioITChEI13kC2BSMzGDWIaZ7rjG-M0JEZWGQcBLmgvob4aW4ZAQUq3eWZTlw1bgoD1PfXTGHpUAtqoQVBlhOzMYVKcvjyQSTPcK0riwqd1khYS9cv97vUt-1wv6802xeRez04ReYo4oNrfpovP2MUqu84u6s022z2u6-UCf_CrEz4Kvkcx_lbLrF6sUHUrcWRa_zHvz-dMV2BiaLr_utWkITtdAT8id6xz5XSE5DAmgUBxbLk9K3Nvv1UfD0-oquoL",
+      "de": "https://ariadnensd.com/#ns1.d.fZCxTgMxDIZf5fTPaQV0i1gYmBgZGKoOvsa9i8glp9jXUqpbmXkgNt6EJ4FwrSpUic2y_P2f7QMidQwLl2a71geeR5nLtoFBlxwH2AM2KXeksKDsyUWeRXEw2HIWnyLswkBY1cdGyrjyiz746GDRB_IRBtryJOENDUFh0DK5R92H0lWvgWEQ0prCNIbRwHlqMnUCuzzAlzh3fSSL5nlSdKxtKusULSzufWyo5qrPnx8bjiWoTm5_DqlLyBF26ancfKYlBYoNV6_Uhuq2usIFfXOm-5zWLHLhtr84xtVoTtTiH-pukL_UymDreTe9Pjh2sMuVQeo5nuqaohNYzQMbZJYh6OO-q1P4kX29vWMcx28"
+    },
+    "sizes": {
+      "en": {
+        "width": 208,
+        "height": 184
+      },
+      "ko": {
+        "width": 208,
+        "height": 184
+      },
+      "de": {
+        "width": 208,
+        "height": 184
+      }
+    }
+  },
+  {
+    "id": "endless",
+    "files": {
+      "en": "endless.en.ns.svg",
+      "ko": "endless.ko.ns.svg",
+      "de": "endless.de.ns.svg"
+    },
+    "links": {
+      "en": "https://ariadnensd.com/#ns1.d.fZA7bsMwEESvYkzNGEjc8Qopnc5wQZljiwg_ArmSIwhqU-eMOUnCSIYLAwEbgph5b5cTogmEBqP1LGUby7YMFyiEZOmhJ5xTDkagYbIzNvIpFguFgbm4FKF3CoUiLl5KjQs_5NVFC43OGxehIC3_HJZn03uBQktj9zL6-ipOPKHg08n4ZRTMCtaZSzahQB8muIqzz2uzat4XRaC0qY5TtdB4a5lDChTmCmmSHe-ApgLW4rovHjIv90yX02nJrPRAU_rMjbTcCEPHbKTPxKxu7d0_7dKm62P1WI_C4HhdfttbWujDUSF1jLd7Y6It0JJ7KmSW3st-DE3yv9bvzy_M8_wD",
+      "ko": "https://ariadnensd.com/#ns1.d.hZC9TkJBEIVfxZx6JVG6fQVLSkKxlxlgw_6Q3QG9ubkdsdXSRmsLCxMofB5L4CF0-QkxFGabzeR855vdBsF4hgYHcpxzJ-ROXoyh4COxg24wiskbgYZJ1lDg65AJCgtO2cYA3VXILGLDOJe48IPc2UDQmDljAxRkwnsH8cjMnUBhwoZ6UrsyFSuOoeDi0OwH04hWgawZJ-MzdL-BLXV0cySLZnpQeJZJLOsULTR2L-_bp-VmtSwVVaT6jFcFP2LH1-Iic3vOzFIcHjJ_uq92bx-br0-06sR0_2e2q_Xudb3HBuUoLCzfH37XERN0f6AQZxxO98oEytCS5qyQOM-d9GpfRfdr_H58Rtu2Pw",
+      "de": "https://ariadnensd.com/#ns1.d.jZAxTgMxEEWvgn5tIkE6X4EydFGK2cxk18Ier-zZQIi2peaMnATMJkpBg9yMrPf-t-cMpSTwEOUota60ruqxh0PKLBH-jEMuiQweVAKxyr1WhsNRSg1Z4dcOVcyC9rXhJm_2FJThMUYKCgcb5LeD5UBTNDgMQryxU2y3FiwKHGLeU1wwzA4cqC-UKvz2jNDi-OFitpqXpSKJDbk9p9XC43mQknISk9JCusynW0DXAi7i5b_4wzzemLHk_cJc0yWNUsimcpekVlHM7uqt_-eRvkvom7lrx-EY5HVZc2Rh-O3OIY-i17kj5QpvZRKHInWKtjmlLsef0q-PT8zz_A0"
+    },
+    "sizes": {
+      "en": {
+        "width": 240,
+        "height": 196
+      },
+      "ko": {
+        "width": 208,
+        "height": 196
+      },
+      "de": {
+        "width": 214,
+        "height": 196
+      }
+    }
+  },
+  {
+    "id": "exit",
+    "files": {
+      "en": "exit.en.ns.svg",
+      "ko": "exit.ko.ns.svg",
+      "de": "exit.de.ns.svg"
+    },
+    "links": {
+      "en": "https://ariadnensd.com/#ns1.d.fZI_T8MwEMW_SvRmU6kUGCwxMSHGjm0Hp742Fv4T2ZfQqMrKzGfkk4CTlCBVqrxYp_fe7-7sM7xyBAk6GV74tEjtEQIuaLKQZxxCdIohoaJR2tOdTxoCLcVkgodcCSRiNv6YspzpxG_Ga0jUVhkPAa5oAGg6qMYyBCpSes2dzVU2bAkCNuzVUCCPXkAbdYzKJcjNGSbH6eXkzJj3EeGIq5DbyVhIvATnlNcpJ5RBd7O7zO7JRV5bSglXmvtZU8ewHzVT9KuvG5bFfiSgFxfTajaZw6yfhMVzsc3ALSDQ0bCjwReX1_yHfz2eDM9hllRLBVdU2BBq9LtewIc56_466_HGLDlgHuDphjI2fsD-jb3LR6A19DH-DqtJQ252AqEmf7mXwytIjg0JREqN5XXnymB_gd-fX-j7_gc",
+      "ko": "https://ariadnensd.com/#ns1.d.fZK9TkIxGIZvhbxzJUHUoYlX4MgIZyj0Axp6WnJakBNyBiKYGBcn44Jh0MXJxDh4O64H70HKj4dIwtY07_M-39d0DCNiAgeNlC8bV3bDDhhiK0mDj9G2SSw8OESihDR0YpwEw5ASp6wBrzI48l6ZjgtxTyN_pYwER18LZcDgu7QWSGqLgfZg6JKQNZ_qcOuV1wQGbVtifdGzyBikEp1ExA68PoYKdbKyJYOmt1HE5Ls2jBO0KzZ_m-WLr8A3rUwLthnYLUNGanIOB5nTItNPbGuT2RYvn2f54pWX_gQ7qFpAqv1_kNJlqYF8Mm8ADCmtH2iNJZVD_dneiCPl97ren_KPz-V8Wson8_xmiizKGIwt2k4P286PLBMKig0ujiS3ayzvX34e7wIWZRHDUNH15mtoSRK8HjHYPpnduSmMdOA-GRBDQm6gfS2Nm1avdN-3D8iy7Bc",
+      "de": "https://ariadnensd.com/#ns1.d.fZKxasMwFEV_xdxZDSRpOwi6FDp1zJh4kKNnW1SWjCS7MUFr535Qt_5Jv6SV7eBCIJsQ95z7ntAZRjQEDjqpsDJ-5fsKDI2VpMHPKK1rRACHcEpIQ3fGSzD05LyyBnzL4CkEZSqf4oFO4VUZCY5WC2XAEGoaCySVotMBDDUJuQuDTrdBBU1g0PYo9BRDZJBKVE40Hnx_hko6uZ7JVPM2VTQUapvGSbXgeKaSaj0KCiuHBS4SPENkpCbvcZXZLJnW2eOUmc0vylSiIJ4VYwUiu1DbhVLlAky57Ck7pEI6AAwDjW80cm59PcD9vyFPKiyy3bHWpErKenJaeE8GMY8Mxi6-zbXv4cZCSbAs8XgjOW8iOl9-f9Vu6s5jztArep_-iJYkwfc5g23JXM6FMNKDB9cRgyPf6bAbmsLqP-vPxydijL8"
+    },
+    "sizes": {
+      "en": {
+        "width": 258,
+        "height": 276
+      },
+      "ko": {
+        "width": 232,
+        "height": 276
+      },
+      "de": {
+        "width": 273,
+        "height": 276
+      }
+    }
+  },
+  {
+    "id": "call",
+    "files": {
+      "en": "call.en.ns.svg",
+      "ko": "call.ko.ns.svg",
+      "de": "call.de.ns.svg"
+    },
+    "links": {
+      "en": "https://ariadnensd.com/#ns1.d.jZK9TsMwFIVfJToTSAaJ8DN4YEcIIcGIOtzUt62FY0e2U4iqrMw8I08CN_1JBaiwRZbPd76cZAVPNUNjSs6d-nSalnMo1MGwg15hFmJNGRoULRnPJz4ZKCw5Jhs89LlC4pytnye5nvk131pvoNE4sh4KecFDgeEZtS5DYcFkHnPn5DTb7BgKLkxpOGCPXsFYmkeqE_TTClZw5myTlJrndUXNeRFER2qhcUfWF00MEhVKFUw3EiohbJJNDFNOaYze-KbNunhVRYdebRPlmJB95DrFOec9h0EcO2MxLaWboiyCAagQOcm7a9R79PMDPvdtHoRq9JNdwpR_b-BEMB6RKqrjXza4GDvtbExRcV1UUOh4-IzD3Sh7fYtfHlB-4NxGrwsalOHDSCp_kq7-QaqE1E_6icLS8sv6f3SGDfTTRCE07LfPFXmToHNsebv2Y1dXwX11fby9o-_7Tw",
+      "ko": "https://ariadnensd.com/#ns1.d.jZI_TxsxGMa_yumZWslEIvwZPPQLdGREGd6L3yRWfHZkmzSn6AYkQIwdOgQJIRCq1DFTy8Cn6dgk36H4IFxEK2A7WX5-z0-PbwpLBUOiS8a0bGiFcR8ChVNsIKfoOV9QhAR5Tcrylg0KAmP2QTsLuSMQOEZt-yFdjzyJn7VVkBgZ0hYCccB1geIeHZkIgQGTOoilSadRR8MQMK5L9cHQoRJQmvqeigB5OIVOOLX9lEw1w8eKguPAJZ1UC4nl7X22-nayuLn88-tucfUjkXKnyoaSJ8pTeuRdl0PYiF-dLq6_y2wishKVWEfaTSSNlO6T73PcEKnt8ayddNupnHyaBTVQwHNIA0gUG_Sd14R-XtZCBarOc0K13x5idTzPluezDySy_ON_VthtSnWviVH2KcshUHL9mPVdnxZ7Ed97xXkxn60uZjKj2hnWNaT2v6T9d5DyRKo6VUdgrPnL419pFCvIw46AG7Fdf-dkVYCM_ojXcx-URe7MQ9fvs6-oquov",
+      "de": "https://ariadnensd.com/#ns1.d.jZK9btswFIVfRThTCjABYrcZOAToECBAtmYMPFyZ1zJh_ggk5VowtHbuA3Xrm_RJmivFUdAWTjdB4PnOxyMdEcgzNNbk3FXIV3nfQMFHww76iE1Mngo0KFkygS9DNlDYc8o2BuilQuZSbGiyHC98KA82GGi0jmyAQtnyWGB4Q50rUNgymcfSO3lbbHEMBRfX5KZjGBSMpSaRz9BPR1jBmeuXpNTspgrPZRtFR2qhcU9dW9oUJeoFU0fTz4haEC_RNsU15zxn72xoqGZdHVTVY1CnzGLOyEQSoNRweaMxuuNVWmQX0k5JRsEIVEic5foa_g19ecboc5cnI49h9Roxi_d38HSwvvMXpKr6wz92-Di32s0co-q2qqHQ8_gtx7NJNvsj_umM9JefP9a7SZtGbYQ4wxZ_w27-D1YLbFgNK4W95a_Tr-kMG-inlUJsOZyeawomQ5fU8Wn1x97X0T3X_fr2HcMw_AY"
+    },
+    "sizes": {
+      "en": {
+        "width": 208,
+        "height": 348
+      },
+      "ko": {
+        "width": 208,
+        "height": 348
+      },
+      "de": {
+        "width": 232,
+        "height": 348
+      }
+    }
+  },
+  {
+    "id": "parallel",
+    "files": {
+      "en": "parallel.en.ns.svg",
+      "ko": "parallel.ko.ns.svg",
+      "de": "parallel.de.ns.svg"
+    },
+    "links": {
+      "en": "https://ariadnensd.com/#ns1.d.fdGxbsIwFAXQX4nu7CIVOnns2pERZXiOH4kVx0b2I4BQ1s79xn5J6wACtRKbZfmeaz-fEWhgaOwokffsFyEv8thCYYiWPfQZ25gGEmhQcmQDv4RsoTByyi4G6JVCZhEX2lyOCx_lwwVbUE8uQEE6nkssb2nvBQodk13LyZddceIZCj42NG9wwKRgHbWJhgy9OcMVzr5ek6Wmv1QMLF0s1ym10Hin3oW2oqqhngtjoj3dCVOIa_T25HsYCiZRaDp-aE0l8kdZPigpNpzzHRncsZKOK0MinDDVk7pJy__S6om0S9wxyazFsUylftDM25OooZ7n3GUM9VQrjI4Pl__0li30plaIOw63taFgM7SkPSskznsv69Ngov_1vj-_ME3TDw",
+      "ko": "https://ariadnensd.com/#ns1.d.fdG9TkIxGAbgWyHvXEkEp96CIyM5Qw_94DT0tKQtKCEn0cQYRzZZdNHRgQETBrkZRzjeg5afHCIJW_Ol7_P2ZwIjcgLHQDihNem68XU_6oEht5I0-ARd63IRwCGcEtLQhfESDCNyXlkD3mTwFIIyPR-3B7oN18rIiGqhDBhCRtsSSV0x1AEMGQnZCmMdp0EFTWDQtiO2g75FwSCV6DmRe_D2BCpy8nKfjDX9XUVOIbPxOLEWHOXXXfmy-Ln_qK0_V-vlPEqpleNKSaOyTx9uXeXBkDphOhkdFbsY-ac0jhRnO-R9hWzms_JtVSsfXrcnSAp2gBqnUPMMVM7eN8tprZw9lc-LCFVUenUud_IKSZEwjBTd7H5US5Lg7YTBDsgc1qkw0oMHNyQGR36oQ2ucp1b_9X0_TlEUxS8",
+      "de": "https://ariadnensd.com/#ns1.d.fZGxbsMgFEV_JbozjdSkE2PXDB3SLfLwMC8GBUME2Gkaee3cD-rWP-mXtNSJHLVSNoQ45zzgBE8tQ2JPkZxjN_dpnvoGAm3Q7CBP2IbYUoYERUva851PGgI9x2SDh1wKJM7Z-iaV45lf8sp6XaSOrIdANvwb0bylzmUIGCa9zkdXdrPNjiHgQk1uPIZBQFtqIrUJcnOCLTp9fyZLZjcmWs4mlHFKFhKPVO_YF14FfZxYVdgzc7nrREFARfK14atcLMgfy-LKEkPNKU2SZ7bNLH5-mFgGqAZx8Sz-e5Y3PE9b9rM-RMP2dTRNLvVwA1x1tWE_U-cnqIZKoLd8GD_RadaQm0og7Nlf1oq8TpA5diwQOXUur4-tCu4n9vX2jmEYvgE"
+    },
+    "sizes": {
+      "en": {
+        "width": 283,
+        "height": 188
+      },
+      "ko": {
+        "width": 208,
+        "height": 188
+      },
+      "de": {
+        "width": 251,
+        "height": 188
+      }
+    }
+  }
+]

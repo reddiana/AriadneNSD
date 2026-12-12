@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="258" height="276" viewBox="0 0 258 276">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="5d119db526cde690517cd325cc4c40eb394aa69ad8366af820f73a2a040e6cb4"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "en"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "method",
+        "text": "Commands"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "endless",
+          "body": [
+            {
+              "id": "b2",
+              "kind": "process",
+              "text": "Input: command"
+            },
+            {
+              "id": "b3",
+              "kind": "if",
+              "text": "command = \"end\"",
+              "yes": {
+                "id": "r1",
+                "body": [
+                  {
+                    "id": "b4",
+                    "kind": "exit",
+                    "text": "leave the loop"
+                  }
+                ]
+              },
+              "no": {
+                "id": "r2",
+                "body": [
+                  {
+                    "id": "b5",
+                    "kind": "process",
+                    "text": ""
+                  }
+                ]
+              }
+            },
+            {
+              "id": "b6",
+              "kind": "process",
+              "text": "run the command"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Commands</tspan></text>
+<path d="M24 64 L234 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="210" height="188" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="46" y="86" width="188" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="106" font-size="13" fill="#151a22" xml:space="preserve">Input: command</text>
+<rect x="46" y="118" width="188" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 118 L179 166 L234 118" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="175" y="136" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">command = "end"</text>
+<text x="52" y="161" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="228" y="161" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="46" y="166" width="133" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M60 166 L46 182 L60 198" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="70" y="186" font-size="13" fill="#151a22" xml:space="preserve">leave the loop</text>
+<rect x="179" y="166" width="55" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="206.5" cy="182" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M202 186.5 L211 177.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="46" y="198" width="188" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="218" font-size="13" fill="#151a22" xml:space="preserve">run the command</text>
+</g>
+</svg>
