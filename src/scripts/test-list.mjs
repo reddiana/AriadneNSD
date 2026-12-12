@@ -86,7 +86,7 @@ const areas = [
   {
     name: '메뉴 · 화면 · 시작',
     about:
-      '메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]',
+      '메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]',
     paths: [
       'packages/editor/src/ui/',
       'packages/editor/src/i18n/',
@@ -94,6 +94,8 @@ const areas = [
       'packages/editor/src/examples/',
       'packages/editor/src/gallery/',
       'apps/gallery/',
+      'packages/editor/src/tutorial/',
+      'apps/tutorial/',
       'packages/editor/src/version.test.ts',
       'apps/web/src/shell/messages.test.ts',
       'apps/web/e2e/examples.spec.ts',

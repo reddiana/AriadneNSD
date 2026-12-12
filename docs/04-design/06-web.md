@@ -299,7 +299,7 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 
 ## 5. 배포
 
-웹 버전은 GitHub Pages의 사용자 도메인 `https://ariadnensd.com/`의 첫 화면(`/`, 독일어 `/de/` · 한국어 `/ko/`도 같은 앱, 5.4)에 놓인다(옛 주소 `reddiana.github.io/AriadneNSD/app/`은 첫 화면으로 리다이렉트한다 → [[dr-0021-domain-and-front-page|DR-0021]]). 같은 사이트에 소개(`/about` 영어, `/about/ko` 한국어. 저장소의 `README.md` · `README.ko.md`로 만든다), 설계 문서(`/docs/`, `/atelier/`)와 사용법(`/manual/` 영어, `/manual/ko/` 한국어, `/manual/de/` 독일어 → [[dr-0020-user-guide|DR-0020]]), 알고리즘 갤러리(`/gallery/` 영어, `/gallery/ko/` 한국어, `/gallery/de/` 독일어, 5.1), 개인정보 처리방침(`/privacy/` 영어, `/privacy/de/` 독일어, `/privacy/ko/` 한국어, 5.3)이 함께 놓이고, 한 GitHub Actions 워크플로(`.github/workflows/pages.yml`)가 모두 빌드해 한 번에 배포한다. 앱 빌드의 base path는 상대 경로 `./`라서(`src/apps/web/vite.config.ts`) 산출물이 서로를 상대 경로로 가리키고, 사이트의 어느 위치에 넣어도 그대로 동작한다. → [[dr-0013-publish-docs-github-pages|DR-0013]]
+웹 버전은 GitHub Pages의 사용자 도메인 `https://ariadnensd.com/`의 첫 화면(`/`, 독일어 `/de/` · 한국어 `/ko/`도 같은 앱, 5.4)에 놓인다(옛 주소 `reddiana.github.io/AriadneNSD/app/`은 첫 화면으로 리다이렉트한다 → [[dr-0021-domain-and-front-page|DR-0021]]). 같은 사이트에 소개(`/about` 영어, `/about/ko` 한국어. 저장소의 `README.md` · `README.ko.md`로 만든다), 설계 문서(`/docs/`, `/atelier/`)와 사용법(`/manual/` 영어, `/manual/ko/` 한국어, `/manual/de/` 독일어 → [[dr-0020-user-guide|DR-0020]]), 알고리즘 갤러리(`/gallery/` 영어, `/gallery/ko/` 한국어, `/gallery/de/` 독일어, 5.1), 구조도 그리는 법(튜토리얼, `/tutorial/` 영어, `/tutorial/de/` 독일어, `/tutorial/ko/` 한국어, 5.5), 개인정보 처리방침(`/privacy/` 영어, `/privacy/de/` 독일어, `/privacy/ko/` 한국어, 5.3)이 함께 놓이고, 한 GitHub Actions 워크플로(`.github/workflows/pages.yml`)가 모두 빌드해 한 번에 배포한다. 앱 빌드의 base path는 상대 경로 `./`라서(`src/apps/web/vite.config.ts`) 산출물이 서로를 상대 경로로 가리키고, 사이트의 어느 위치에 넣어도 그대로 동작한다. → [[dr-0013-publish-docs-github-pages|DR-0013]]
 
 빌드 산출물(Vite)은 셋으로 나뉘어 내려옵니다.
 
@@ -384,7 +384,20 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 | 제목과 설명 | 영어 `Nassi–Shneiderman diagram editor (Struktogramm) – AriadneNSD`, 독일어 `Struktogramm-Editor online – AriadneNSD`, 한국어 `NS 차트 편집기 – AriadneNSD`. 설명은 무료 · 가입 없음 · 설치 없음 · 내보내기 · Structorizer `.nsd`를 말하고, 끝에 AI에게 `/llms.txt`를 알리는 한 문장([[ux-decisions#LG1. 안내서의 자리와 언어\|LG1]])을 단다. 세 페이지는 서로를 hreflang(en · de · ko, `x-default`는 영어)으로 가리킨다 |
 | 화면 언어 | 환경 설정에서 고른 언어 → 주소의 언어(`/de/` · `/ko/`) → 브라우저 언어 → 영어 순서다(`shell/address-locale.ts`의 `startLocale`). 화면 언어를 바꿔도 주소는 그대로다. 공유 링크는 연 주소를 따른다(`/de/`에서 만들면 `/de/#ns1…`) |
 | 사이트 주소 | 사이트의 맨 위를 가리키는 주소(`/llms.txt` 등)는 `siteRootPath`로 만들어 `/de/` · `/ko/`에서도 맨 위를 가리킨다 |
-| sitemap · robots | 사이트 빌드(`pages.yml`, `site/build.sh`)가 모두 모은 뒤 `site/make-sitemap.mjs`를 돌린다. Quartz의 `sitemap.xml`(설계 문서)에 앱 세 주소, 사용법, 개인정보 처리방침, 갤러리 목록 페이지과 알고리즘마다의 페이지을 더하고(묶음마다 세 언어와 `x-default`의 `xhtml:link`), `robots.txt`(모두 허용, sitemap 주소)를 쓴다. 주소 `https://ariadnensd.com/sitemap.xml`은 Google Search Console에 올라 있다 |
+| sitemap · robots | 사이트 빌드(`pages.yml`, `site/build.sh`)가 모두 모은 뒤 `site/make-sitemap.mjs`를 돌린다. Quartz의 `sitemap.xml`(설계 문서)에 앱 세 주소, 사용법, 개인정보 처리방침, 갤러리 목록 페이지와 알고리즘마다의 페이지, 튜토리얼을 더하고(묶음마다 세 언어와 `x-default`의 `xhtml:link`), `robots.txt`(모두 허용, sitemap 주소)를 쓴다. 주소 `https://ariadnensd.com/sitemap.xml`은 Google Search Console에 올라 있다 |
+
+### 5.5 튜토리얼
+
+NS 차트를 그리는 법을 기호마다 그림으로 설명하는 정적 페이지입니다. AriadneNSD라는 이름을 모르는 사람이 "Struktogramm erstellen" · "structogram editor" · "Nassi–Shneiderman diagram editor"로 찾아오게 하는 자리라서, 갤러리처럼 앱과 따로 빌드합니다. 고른 안 → [[ux-decisions#TU1. 튜토리얼 페이지|TU1]]
+
+| 무엇 | 규칙 |
+| --- | --- |
+| 주소와 제목 | `/tutorial/`(영어) "How to draw a structogram (Nassi–Shneiderman diagram)", `/tutorial/de/`(독일어) "Struktogramm erstellen: Anleitung mit Beispielen", `/tutorial/ko/`(한국어) "NS 차트 그리는 법: 기호와 예제". 제목 · 설명 · canonical · hreflang(세 언어와 `x-default`) · 공유 카드 태그는 `src/apps/tutorial/build.mjs`에 있다 |
+| 본문 | `src/apps/tutorial/pages/<언어>.html`(본문 조각). 무엇인지 · 기호(표와 기호마다의 절) · 그리는 순서 · 브라우저에서 그리기 · 수업 예제 · 요령 · 자주 묻는 것. 검색어는 보이는 글에만, 제목과 첫 문장에 자연스럽게 넣는다(숨긴 글 · 키워드 채우기 없음) |
+| 기호 그림 | `editor`의 `tutorialSymbols`(`src/packages/editor/src/tutorial/symbols.ts`, 기호 11개, 언어마다의 예). `pnpm --filter @ariadne-nsd/web tutorial-images`(`src/apps/web/scripts/tutorial-images.script.ts`)가 갤러리와 같은 방법으로 `.ns.svg`와 공유 링크를 `src/apps/tutorial/generated/`에 쓰고 목록 `symbols.json`을 함께 쓴다. 기호나 그리기가 바뀌면 다시 실행해 커밋한다 |
+| 자리표시자 | `{{editor}}` · `{{gallery}}` · `{{manual}}` · `{{privacy}}`(그 언어의 사이트 주소), `{{symbol ID\|ALT}}`(기호 그림, 누르면 편집기에서 열림), `{{example ID\|ALT}}`(갤러리 수업용 예제의 그림, 그 알고리즘 페이지로 링크). 목차는 h2 제목으로 빌드가 만든다. 모르는 자리표시자 · id, id 없는 h2, 남은 `{{`는 빌드를 실패시킨다 |
+| 연결 | 갤러리의 머리와 바닥글, 사용법의 왼쪽 목차가 그 언어의 튜토리얼로 링크한다. 편집기의 도움말 메뉴에는 넣지 않는다 |
+| 배포 | `pages.yml`과 `site/build.sh`가 `dist/`를 사이트의 `/tutorial/`에 넣고, `site/make-sitemap.mjs`가 sitemap에 더한다 |
 
 ## 6. PWA
 
