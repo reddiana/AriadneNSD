@@ -54,7 +54,13 @@ const encode = (value: string): string =>
 describe('the lite skill', () => {
   it('T-3088 · R-SKILL-01: the lite plugin holds only text and its own SKILL.md, is not in our marketplace, and has the package’s version', () => {
     const manifest = json(join(lite, '.claude-plugin/plugin.json'));
-    expect(manifest).toMatchObject({ name: 'ariadne-nsd-lite', displayName: 'AriadneNSD Lite' });
+    expect(manifest).toMatchObject({
+      name: 'ariadne-nsd-lite',
+      displayName: 'AriadneNSD Lite',
+      // The Directory's listing shows them; its compliance step points at the privacy policy.
+      privacyPolicyUrl: 'https://ariadnensd.com/privacy/',
+      documentationUrl: 'https://ariadnensd.com/manual/#claude-skill',
+    });
     expect(manifest.version).toBe(json(join(pkg, 'package.json')).version);
 
     const skill = text(join(liteSkill, 'SKILL.md'));

@@ -161,7 +161,7 @@ src/skills/ariadne-nsd/
 
 ## 8. 가벼운 판
 
-Anthropic Directory는 스크립트를 Verified 조직에게만 받으므로, Directory에는 스크립트 없는 판을 따로 냅니다(→ [[dr-0029-lite-skill-for-directory|DR-0029]]). 폴더는 `src/skills/ariadne-nsd/lite/`, 플러그인 id와 skill 이름은 `ariadne-nsd-lite`, 표시 이름은 "AriadneNSD Lite"입니다. 우리 마켓플레이스(`.claude-plugin/marketplace.json`)에는 싣지 않습니다.
+Anthropic Directory는 스크립트를 Verified 조직에게만 받으므로, Directory에는 스크립트 없는 판을 따로 냅니다(→ [[dr-0029-lite-skill-for-directory|DR-0029]]). 폴더는 `src/skills/ariadne-nsd/lite/`, 플러그인 id와 skill 이름은 `ariadne-nsd-lite`, 표시 이름은 "AriadneNSD Lite"입니다. 우리 마켓플레이스(`.claude-plugin/marketplace.json`)에는 싣지 않습니다. `plugin.json`에는 Directory의 등록 정보에 보이는 개인정보 처리방침(`privacyPolicyUrl`, 사이트의 `/privacy/` → [[06-web#5.3 개인정보 처리방침]])과 문서(`documentationUrl`, 사용법의 `#claude-skill`) 주소를 둡니다.
 
 | | 전체 판 `ariadne-nsd` | 가벼운 판 `ariadne-nsd-lite` |
 | --- | --- | --- |
