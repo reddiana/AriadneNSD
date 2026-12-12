@@ -117,7 +117,7 @@ negativ“, im Nein-Zweig „negativ“}}
   Ist nur in einem Zweig etwas zu tun, bleibt der andere Zweig leer. Das ist die einseitige Auswahl,
   im Code ein <code>if</code> ohne <code>else</code>. Der leere Zweig wird trotzdem gezeichnet.
 </p>
-{{symbol if-one-sided|Struktogramm einer einseitigen Auswahl: ist x < 0, wird x ← -x ausgeführt, der
+{{symbol if-one-sided|Struktogramm einer einseitigen Auswahl: Ist x < 0, wird x ← -x ausgeführt, der
 Nein-Zweig ist leer}}
 
 <h3 id="fallauswahl">Fallauswahl (Mehrfachauswahl)</h3>
@@ -127,7 +127,7 @@ Nein-Zweig ist leer}}
   die keine eigene Spalte haben. Eine Fallauswahl ersetzt eine Kette von Verzweigungen, die alle
   dieselbe Variable prüfen.
 </p>
-{{symbol case|Struktogramm einer Fallauswahl über die Variable wahl: 1 startet ein neues Spiel, 2
+{{symbol case|Struktogramm einer Fallauswahl nach der Variablen wahl: 1 startet ein neues Spiel, 2
 lädt einen Spielstand, 3 beendet das Programm, sonst die Ausgabe „ungültige Wahl“}}
 
 <h3 id="kopfgesteuerte-schleife">Kopfgesteuerte Schleife (while)</h3>
@@ -176,7 +176,7 @@ Ende wiederholt}}
   Meist steht er in einer Verzweigung, damit er nur unter einer Bedingung greift. Setzen Sie ihn
   sparsam ein: Oft lässt sich dieselbe Bedingung klarer in den Kopf der Schleife schreiben.
 </p>
-{{symbol exit|Struktogramm mit Aussprung: in einer Endlosschleife wird ein Befehl eingegeben; ist er
+{{symbol exit|Struktogramm mit Aussprung: In einer Endlosschleife wird ein Befehl eingegeben; ist er
 „ende“, verlässt der Aussprung die Schleife, sonst wird der Befehl ausgeführt}}
 
 <h3 id="aufruf">Aufruf eines Unterprogramms</h3>
@@ -184,9 +184,9 @@ Ende wiederholt}}
   Wird ein Struktogramm zu groß oder kommt derselbe Teil mehrmals vor, lagert man ihn in ein eigenes
   Struktogramm aus, ein Unterprogramm mit Namen und Parametern. Der Aufruf ist ein Rechteck mit
   doppelten Seitenlinien. Er führt das Unterprogramm mit den angegebenen Werten aus; das
-  Unterprogramm selbst ist daneben als eigenes Struktogramm gezeichnet.
+  Unterprogramm selbst ist darunter als eigenes Struktogramm gezeichnet.
 </p>
-{{symbol call|Zwei Struktogramme: das Hauptprogramm liest x und y ein, ruft maximum(a, b) mit x und
+{{symbol call|Zwei Struktogramme: Das Hauptprogramm liest x und y ein, ruft maximum(a, b) mit x und
 y auf und gibt das Ergebnis m aus; das Unterprogramm maximum(a, b) gibt die größere der beiden
 Zahlen zurück}}
 
@@ -246,12 +246,12 @@ jede Zahl, eine Verzweigung prüft n > 0 und berechnet nur dann den Mittelwert}}
   </li>
   <li>
     <strong>Schreiben.</strong> Ein leerer Block ist ausgewählt. Doppelklicken Sie darauf oder
-    drücken Sie Enter, schreiben Sie die erste Anweisung und beenden Sie mit Enter.
+    drücken Sie Enter, schreiben Sie die erste Anweisung und bestätigen Sie mit Enter.
   </li>
   <li>
     <strong>Symbole einfügen.</strong> Ein Klick auf ein Symbol in der Symbolleiste fügt es unter
     dem ausgewählten Block ein, Umschalt+Klick darüber. Sie können ein Symbol auch auf das Diagramm
-    ziehen. Bedingungen und Fallwerte schreiben Sie in die Kopfzellen der Symbole.
+    ziehen. Bedingungen und Fälle schreiben Sie in die Kopfbereiche der Symbole.
   </li>
   <li>
     <strong>Umschließen.</strong> Wählen Sie Blöcke aus, die in eine Schleife oder Verzweigung
@@ -261,8 +261,8 @@ jede Zahl, eine Verzweigung prüft n > 0 und berechnet nur dann den Mittelwert}}
     <strong>Speichern und weitergeben.</strong> „Datei › Speichern“ legt eine
     <code>.ns.svg</code>-Datei an. Sie ist ein Bild, das überall angezeigt wird, und AriadneNSD
     öffnet sie wieder zum Bearbeiten. Für Arbeitsblätter und Abgaben gibt es „Als PNG exportieren…“,
-    „Als PDF exportieren…“ und „Drucken…“ im Menü Datei. „Freigabelink kopieren“ legt das ganze
-    Diagramm in einen Link, den Sie per Mail oder im Kurs verschicken können.
+    „Als PDF exportieren…“ und „Drucken…“ im Menü Datei. „Freigabelink kopieren“ packt das ganze
+    Diagramm in einen Link, den Sie per E-Mail verschicken oder im Kurs teilen können.
   </li>
 </ol>
 <p>
@@ -286,16 +286,16 @@ vergleicht jede weitere Zahl mit max und übernimmt sie, wenn sie größer ist}}
   <strong>Schaltjahr</strong> zeigt verschachtelte Verzweigungen: durch 4 teilbar, durch 100
   teilbare Jahre aber nur, wenn sie auch durch 400 teilbar sind.
 </p>
-{{example leap-year|Struktogramm „Schaltjahr“: drei verschachtelte Verzweigungen prüfen die
+{{example leap-year|Struktogramm „Schaltjahr“: Drei verschachtelte Verzweigungen prüfen die
 Teilbarkeit durch 4, 100 und 400}}
-<p><strong>Notenberechnung</strong> ist eine Fallauswahl über die Zehnerstelle der Punkte.</p>
-{{example grades|Struktogramm „Notenberechnung“: eine Fallauswahl ordnet den Punkten eine Note von
+<p><strong>Notenberechnung</strong> nutzt eine Fallauswahl nach der Zehnerstelle der Punkte.</p>
+{{example grades|Struktogramm „Notenberechnung“: Eine Fallauswahl ordnet den Punkten eine Note von
 sehr gut bis ungenügend zu}}
 <p>
   <strong>Zahlenraten</strong> braucht eine fußgesteuerte Schleife, denn vor dem ersten Tipp gibt es
   nichts zu prüfen.
 </p>
-{{example number-guessing|Struktogramm „Zahlenraten“: in einer fußgesteuerten Schleife wird geraten,
+{{example number-guessing|Struktogramm „Zahlenraten“: In einer fußgesteuerten Schleife wird geraten,
 bis der Tipp die geheime Zahl trifft; verschachtelte Verzweigungen melden „zu klein“ oder „zu
 groß“}}
 <p>

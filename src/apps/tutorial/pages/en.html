@@ -27,7 +27,7 @@
   </li>
   <li>
     There are no arrows and no jumps (no <code>goto</code>). Every block has one way in at the top
-    and one way out at the bottom, so the program comes out structured by itself.
+    and one way out at the bottom, so the program is structured by construction.
   </li>
 </ul>
 
@@ -57,7 +57,7 @@
       <td><code>if … else</code></td>
     </tr>
     <tr>
-      <td><a href="#case">Case (multiple choice)</a></td>
+      <td><a href="#case">Case (multi-way selection)</a></td>
       <td>one of several paths, depending on a value</td>
       <td><code>switch</code>, <code>match</code></td>
     </tr>
@@ -119,7 +119,7 @@ false branch “negative”}}
 {{symbol if-one-sided|Structogram of a one-sided if: when x < 0, x ← -x runs; the false branch is
 empty}}
 
-<h3 id="case">Case (multiple choice)</h3>
+<h3 id="case">Case (multi-way selection)</h3>
 <p>
   The case block picks one of several paths by the value of an expression. The expression sits at
   the top, with one column for each value below it. The last column, “default”, takes every value
@@ -181,7 +181,7 @@ exit leaves the loop, otherwise the command runs}}
   When a structogram grows too large or the same part appears more than once, you move that part
   into a diagram of its own, a subroutine with a name and parameters. The call block is a box with
   double lines at the sides. It runs the subroutine with the given values; the subroutine itself is
-  drawn next to it as a structogram of its own.
+  drawn below it as a structogram of its own.
 </p>
 {{symbol call|Two structograms: the main program reads x and y, calls larger(a, b) with x and y and
 outputs the result m; the subroutine larger(a, b) returns the larger of the two numbers}}
@@ -255,12 +255,12 @@ number, an if block checks n > 0 and only then computes the average}}
     <strong>Save and share.</strong> File › Save writes an <code>.ns.svg</code> file. It is a
     picture that shows anywhere, and AriadneNSD opens it again for editing. For worksheets and
     homework there are Export as PNG…, Export as PDF… and Print… in the File menu. Copy Share Link
-    puts the whole diagram into a link you can send by mail or post in your course.
+    puts the whole diagram into a link you can send by email or post in your course.
   </li>
 </ol>
 <p>
-  Structorizer diagrams (<code>.nsd</code> files) open with File › Open…. Every keyboard shortcut
-  and a short tour are in the <a href="{{manual}}">user guide</a>.
+  Structorizer diagrams (<code>.nsd</code> files) open with File › Open…. All keyboard shortcuts and
+  a short tour are in the <a href="{{manual}}">user guide</a>.
 </p>
 
 <h2 id="examples">Classroom examples</h2>
@@ -325,8 +325,8 @@ swaps a[j] and a[j+1] when a[j] is larger}}
   <dt>What is the difference between a structogram and a flowchart?</dt>
   <dd>
     A flowchart joins its symbols with arrows, and an arrow can lead anywhere. A structogram has no
-    arrows: it only knows sequence, decision and loop, nested inside each other. That is why it
-    turns into code almost line by line.
+    arrows: it only has sequence, decision and loop, nested inside each other. That is why it turns
+    into code almost line by line.
   </dd>
   <dt>How do I draw a for loop in a structogram?</dt>
   <dd>
