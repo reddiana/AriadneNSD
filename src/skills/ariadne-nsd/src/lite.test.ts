@@ -13,7 +13,7 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import { describe, expect, it } from 'vitest';
 
 import { files } from '../scripts/zip-skill.mjs';
-import { jsonExamples, modelOf } from './doc-examples';
+import { jsonExamples, modelOf } from './test-support';
 
 const pkg = fileURLToPath(new URL('../', import.meta.url));
 const repository = resolve(pkg, '../../..');

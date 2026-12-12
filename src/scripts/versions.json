@@ -51,13 +51,14 @@
     },
     {
       "id": "skill",
-      "about": "Claude skill. 웹의 공유 링크 모듈만 쓰므로 웹 전체가 아니라 그 파일 하나만 범위에 든다. 마켓플레이스 파일은 저장소 맨 위에 있다",
+      "about": "Claude skill(전체 판 plugin/과 Directory용 가벼운 판 lite/, 같은 버전). 웹의 공유 링크 모듈만 쓰므로 웹 전체가 아니라 그 파일 하나만 범위에 든다. 마켓플레이스 파일은 저장소 맨 위에 있다",
       "versionFiles": [
         "src/skills/ariadne-nsd/package.json",
-        "src/skills/ariadne-nsd/plugin/.claude-plugin/plugin.json"
+        "src/skills/ariadne-nsd/plugin/.claude-plugin/plugin.json",
+        "src/skills/ariadne-nsd/lite/.claude-plugin/plugin.json"
       ],
       "scope": [
-        "src/skills/ariadne-nsd/{src,scripts,plugin}/**",
+        "src/skills/ariadne-nsd/{src,scripts,plugin,lite}/**",
         "src/skills/ariadne-nsd/vite.config.ts",
         "src/apps/web/src/files/share-link.ts",
         ".claude-plugin/**"
