@@ -52,7 +52,7 @@ const encode = (value: string): string =>
   );
 
 describe('the lite skill', () => {
-  it('T-3088 · R-SKILL-01: the lite plugin holds only text and its own SKILL.md, is not in our marketplace, and has the package’s version', () => {
+  it('T-3088 · R-SKILL-01: the lite plugin holds only text and its own SKILL.md, has no web address but its links’ start and no install step, is not in our marketplace, and has the package’s version', () => {
     const manifest = json(join(lite, '.claude-plugin/plugin.json'));
     expect(manifest).toMatchObject({
       name: 'ariadne-nsd-lite',
@@ -75,14 +75,23 @@ describe('the lite skill', () => {
     const names = files(lite).map((path: string) =>
       path.slice(lite.length + 1).replaceAll('\\', '/'),
     );
+    expect(names.filter((name: string) => !/\.(md|json|png)$|\/LICENSE$/.test(name))).toEqual([]);
     expect(
-      names.filter((name: string) => !/\.(md|json|png)$|\/(LICENSE|NOTICE)$/.test(name)),
-    ).toEqual([]);
-    for (const name of ['LICENSE', 'NOTICE']) {
-      expect(
-        readFileSync(join(liteSkill, name)).equals(readFileSync(join(repository, name))),
-        name,
-      ).toBe(true);
+      readFileSync(join(liteSkill, 'LICENSE')).equals(readFileSync(join(repository, 'LICENSE'))),
+    ).toBe(true);
+
+    // The Directory's policy check refuses web addresses, install steps and shell commands in a
+    // plugin's files (all but its README and plugin.json's link fields). The skill keeps only the
+    // start of the links it makes, which it cannot do without; NOTICE (a web address) stays out.
+    for (const path of documents) {
+      const body = text(join(liteSkill, path));
+      const addresses = [
+        ...body.matchAll(/https?:\/\/[^\s`")]+|\b[\w-]+\.(?:com|org|io|net)\b/g),
+      ].map((match) => match[0]);
+      expect(new Set(addresses), path).toEqual(
+        new Set(path === 'SKILL.md' ? ['https://ariadnensd.com/#ns1.u.'] : []),
+      );
+      expect(body, path).not.toMatch(/\b(install|download|npm|pnpm|curl|wget)\b|\/plugin /i);
     }
 
     const marketplace = json(join(repository, '.claude-plugin/marketplace.json'));
@@ -130,7 +139,7 @@ describe('the lite skill', () => {
     );
   });
 
-  it('T-3090 · R-SKILL-01 · R-WEB-10: every JSON example in the lite skill opens, and its link is the example’s envelope encoded as SKILL.md says and opens in the app', async () => {
+  it('T-3090 · R-SKILL-01 · R-WEB-10: every JSON example in the lite skill opens, and the example encoded as SKILL.md says is the guide’s example link and opens in the app', async () => {
     const validate = new Ajv2020({ strict: true }).compile(schema);
     let opened = 0;
     for (const path of documents) {
@@ -148,16 +157,17 @@ describe('the lite skill', () => {
     }
     expect(opened).toBe(7);
 
+    // The link SKILL.md's rule makes for its example is the guide's example link (/llms.txt), and
+    // the web shell opens it.
     const skill = text(join(liteSkill, 'SKILL.md'));
-    const links = [...skill.matchAll(/^https:\/\/ariadnensd\.com\/#(ns1\.u\.\S+)$/gm)].map(
-      (match) => match[1] ?? '',
-    );
-    expect(links).toHaveLength(1);
+    const start = /^START = "(.+?)"/m.exec(skill)?.[1] ?? '';
+    expect(start).toBe('https://ariadnensd.com/#ns1.u.');
     const example =
       jsonExamples(section(skill, '### Example: find the largest value'))[0]?.text ?? '';
     const envelope = JSON.stringify({ name: 'max.ns.svg', model: JSON.parse(example) as unknown });
-    expect(links[0]).toBe(`ns1.u.${encode(envelope)}`);
-    const read = await readShareLink(links[0] ?? '', browserDeflate());
+    const link = `${start}${encode(envelope)}`;
+    expect(text(join(repository, 'src/apps/web/guide/llms.txt')).split('\n')).toContain(link);
+    const read = await readShareLink(link.split('#')[1] ?? '', browserDeflate());
     expect(read.ok ? '' : `${read.reason}: ${read.detail}`).toBe('');
     if (read.ok) {
       expect(read.name).toBe('max.ns.svg');

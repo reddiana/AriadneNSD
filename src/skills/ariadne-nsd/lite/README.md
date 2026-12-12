@@ -23,7 +23,7 @@ The plugin holds one skill, `ariadne-nsd-lite`. There are no scripts, hooks, age
 | --- | --- |
 | `skills/ariadne-nsd-lite/SKILL.md` | Instructions for Claude |
 | `skills/ariadne-nsd-lite/references/*.md` | The model JSON format, how code maps to blocks, editing recipes |
-| `skills/ariadne-nsd-lite/LICENSE`, `NOTICE` | License (Apache-2.0) |
+| `skills/ariadne-nsd-lite/LICENSE` | License (Apache-2.0) |
 
 - **Code.** Where code execution is on, the instructions let Claude percent-encode the link with one line of standard Python or JavaScript, and decode a compressed link the user gives it with Python's `zlib`. Nothing else runs.
 - **No network, no data collection.** The skill sends nothing anywhere. A share link keeps the whole diagram in the part after `#`, which browsers do not send to the server, so opening the link does not upload the diagram. The ariadnensd.com site counts visits with Cloudflare Web Analytics (no cookies, and it does not receive the part after `#`).

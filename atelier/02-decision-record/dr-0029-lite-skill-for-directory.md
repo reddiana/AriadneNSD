@@ -10,6 +10,9 @@ superseded-by:
 
 # DR-0029: Anthropic Directory에는 스크립트 없는 가벼운 skill 판 ariadne-nsd-lite를 낸다
 
+> [!NOTE] 이후 변경
+> - 2026-12-13: 제출한 0.9.3은 보안 스캔을 통과했으나 Directory 정책의 낱말 검사("Files with commands or web addresses": `model.md`의 주소, `SKILL.md`의 설치 안내, `NOTICE`)로 거절됐다. 0.9.4에서 웹 주소를 링크의 시작 하나로 줄이고 설치 안내는 README에만, `NOTICE`는 뺐다. 남는 주소로 다시 거절되면 이의 신청(한 번)을 한다 → [[07-claude-skill#8. 가벼운 판]]
+
 ## 배경
 
 Claude skill `ariadne-nsd`([[01-requirements#^r-skill|R-SKILL-01]] ~ [[01-requirements#^r-skill|R-SKILL-03]])는 번들 스크립트 `nsd.mjs`(약 979 KiB: 글꼴 · hb-subset wasm · 앱의 코드)로 모델을 검증하고 `.ns.svg`와 압축 `d` 링크를 만든다(→ [[0050-claude-skill-bundle-and-distribution|ADR-0050]]). 2026-11-27 Anthropic Directory 포털의 검증이 둘로 막았다: "스크립트는 Verified 조직만", "256 KiB가 넘는 파일은 끝까지 검사하지 못함". Verified 요청(CASE-44465F27)은 2주가 넘도록 답이 없다 → [[2026-11-27-04-skill-directory]].

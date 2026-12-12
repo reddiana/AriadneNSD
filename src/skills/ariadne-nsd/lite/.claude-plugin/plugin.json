@@ -1,7 +1,7 @@
 {
   "name": "ariadne-nsd-lite",
   "displayName": "AriadneNSD Lite",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "description": "Draw, read, explain and edit Nassi–Shneiderman diagrams (NS diagrams) as AriadneNSD share links that open in the browser. Instructions only, no scripts.",
   "author": { "name": "reddiana", "url": "https://github.com/reddiana" },
   "homepage": "https://ariadnensd.com/",
