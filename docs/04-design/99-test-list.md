@@ -3218,13 +3218,13 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 
 ### [단위] `skills/ariadne-nsd/src/lite.test.ts`
 
-The lite skill (lite/, plugin ariadne-nsd-lite) for the Anthropic Directory, which takes scripts only from Verified organizations. Vitest · 테스트 3개.
+Anthropic Directory용 가벼운 skill(lite/, 플러그인 ariadne-nsd-lite). Directory는 스크립트를 Verified 조직에게서만 받는다. Vitest · 테스트 3개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3088 | the lite plugin holds only text and its own SKILL.md, has no web address but its links’ start and no install step, is not in our marketplace, and has the package’s version | [[01-requirements#^r-skill\|R-SKILL-01]] |
-| T-3089 | the lite skill’s model JSON, block table, rules and examples are the full skill’s text | [[01-requirements#^r-skill\|R-SKILL-01]] |
-| T-3090 | every JSON example in the lite skill opens, and the example encoded as SKILL.md says is the guide’s example link and opens in the app | [[01-requirements#^r-skill\|R-SKILL-01]], [[01-requirements#^r-web\|R-WEB-10]] |
+| T-3088 | 가벼운 플러그인은 글과 자기 SKILL.md만 담고, 웹 주소는 링크의 시작뿐이며 설치 안내가 없고, 우리 마켓플레이스에 없으며, 패키지와 같은 판이다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
+| T-3089 | 가벼운 skill의 모델 JSON · 블록 표 · 규칙 · 예시는 전체 skill과 같은 글이다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
+| T-3090 | 가벼운 skill의 JSON 예시가 모두 열리고, 예시를 SKILL.md가 말하는 대로 인코딩한 것이 안내(/llms.txt)의 예시 링크와 같으며 앱에서 열린다 | [[01-requirements#^r-skill\|R-SKILL-01]], [[01-requirements#^r-web\|R-WEB-10]] |
 
 ^t-skills-ariadne-nsd-src-lite-test-ts
 
