@@ -58,9 +58,9 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.10.6 adds a tutorial on drawing structograms.\n' +
-    '- The new tutorial (English, German, Korean) explains every NS diagram symbol with a picture you can open in the editor\n' +
-    '- The gallery links to the tutorial',
+    '0.10.7 makes AriadneNSD easier to find.\n' +
+    '- The welcome dialog opens with a short introduction and links to the tutorial, gallery and user guide\n' +
+    '- A new page compares AriadneNSD with Structorizer and shows how to open .nsd files',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',

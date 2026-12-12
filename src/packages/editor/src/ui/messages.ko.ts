@@ -59,9 +59,9 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub 저장소',
   'whatsNew.title': '이 버전에서 바뀐 것',
   'whatsNew.body':
-    '0.10.6은 구조도 그리는 법 튜토리얼을 더합니다.\n' +
-    '- 새 튜토리얼(영어 · 독일어 · 한국어)이 NS 차트의 기호마다 편집기로 열리는 그림과 함께 설명함\n' +
-    '- 갤러리에서 튜토리얼로 가는 링크가 생김',
+    '0.10.7은 AriadneNSD를 검색으로 더 잘 찾게 합니다.\n' +
+    '- 환영 창 맨 위에 짧은 소개와 튜토리얼 · 갤러리 · 사용법 링크가 생김\n' +
+    '- Structorizer와 견주고 .nsd 파일을 여는 법을 알리는 페이지가 생김(영어 · 독일어)',
   'modal.close': '닫기',
   'contextMenu.label': '컨텍스트 메뉴',
   'dialog.label': '질문',

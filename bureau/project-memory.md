@@ -36,7 +36,7 @@ updated: 2026-11-29
 
 **웹 베타 0.3.0을 냈습니다(2026-11-21).** 베타 동안 웹의 `P1`을 다듬고 Obsidian 베타(BRAT)를 시작합니다. 그다음 웹 1.0 → [[backlog#웹 1.0의 문턱]], [[dr-0018-release-stages|DR-0018]]
 
-- 앱 https://ariadnensd.com/ (사용법 `/manual/`, 소개 `/about`), 판 [v0.10.6](https://github.com/reddiana/AriadneNSD/releases/tag/v0.10.6)(웹 베타, skill은 [skill-v0.9.2](https://github.com/reddiana/AriadneNSD/releases/tag/skill-v0.9.2)). 1.0 전 형식의 파일은 열 때만 불러오는 변환기로 연다(구현 전, backlog)
+- 앱 https://ariadnensd.com/ (사용법 `/manual/`, 소개 `/about`), 판 [v0.10.7](https://github.com/reddiana/AriadneNSD/releases/tag/v0.10.7)(웹 베타, skill은 [skill-v0.9.2](https://github.com/reddiana/AriadneNSD/releases/tag/skill-v0.9.2)). 1.0 전 형식의 파일은 열 때만 불러오는 변환기로 연다(구현 전, backlog)
 - 코드 `src/` → `src/README.md`, 규칙 [[07-coding-guide]], 문서 지도 [[docs/README#문서 지도|문서 색인]]
 - 테스트: 단위 · 통합 1,685개, E2E 83개(2026-11-19), 커버리지 → [[test-coverage]], 결함 → [[defects]]
 
@@ -108,7 +108,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 홍보(12-12): YouTube 휴대폰 인증 · 채널 링크(사이트 · GitHub) 끝, Shorts 설명 링크는 2023-08부터 인증과 상관없이 안 눌림(기록 바로잡음). AlternativeTo 검토 대기 · awesome PR #6 반응 없음(1월 초 다시) · mastodon.social 스태프 검사 대기(12-20까지 기다림) · 페이스북 두 곳 20일째 대기 · Bluesky 학습지 글 반응 0 → [[2026-12-12-01-promo-steps]]
 - [ ] 홍보 전략(12-12): 무게를 글 올리기에서 찾아오게 만들기(검색 · 교사용 목록)로. 순서는 [[promotion#올릴 곳과 순서]] ★다음 1~3. 방문 통계(지난 7일 91회, 사람을 데려온 곳은 페이스북 · Bluesky · Google, X · LinkedIn · YouTube는 0), Google Search Console 등록 · sitemap 제출, inf-schule 양식 초안(초안 8). 새 회의실 대기: 검색 노출 · 수업용 예제 페이지(★1 · ★2, 카드 올림). 메인테이너: inf-schule 보내기, 페북 대기 그룹 확인, ?nocount → [[2026-12-12-02-promo-strategy]]
 - [ ] 검색 노출(앱 /de/ · /ko/, 제목 · 설명, sitemap · robots)과 갤러리 수업용 12개 · 알고리즘별 105페이지(SR1 · GL3 · GL4, M113): 사이트에 있음(0.10.5, push함 2026-12-12). → [[2026-12-12-03-search-and-school-examples]]. 검색 쪽 확인할 것(Search Console · Bing)은 [[promotion#확인할 것]]
-- [ ] 검색 노출 둘째 판: 첫 화면 소개 글(환영 창 W1 · 로딩 화면), 세 언어 제목 · 설명, 탭 제목은 시작 문서가 처음 바뀔 때까지 페이지 제목, JSON-LD(첫 화면 · 튜토리얼 · 갤러리), 갤러리 그림 src, `/structorizer-alternative/`(en · de) → UX SR2 · SR3, 시안 M115. merge함(`de8acc8`), push 전, 사이트는 다음 판에서. 판 낼 때 메인테이너: Search Console에서 리치 결과 · 색인 확인 → [[2026-12-12-08-search-front-intro]]
+- [ ] 검색 노출 둘째 판: 첫 화면 소개 글(환영 창 W1 · 로딩 화면), 세 언어 제목 · 설명, 탭 제목은 시작 문서가 처음 바뀔 때까지 페이지 제목, JSON-LD(첫 화면 · 튜토리얼 · 갤러리), 갤러리 그림 src, `/structorizer-alternative/`(en · de) → UX SR2 · SR3, 시안 M115. 사이트에 있음(0.10.7, push함 2026-12-12). 판 낼 때 메인테이너: Search Console에서 리치 결과 · 색인 확인 → [[2026-12-12-08-search-front-intro]]
 - [x] 튜토리얼(구조도 그리는 법) `/tutorial/` · `/tutorial/de/` · `/tutorial/ko/`: 사이트에 있음(0.10.6, push함 2026-12-12). → [[ux-decisions#TU1. 튜토리얼 페이지|TU1]] · [[06-web#5.5 튜토리얼]] · [[2026-12-12-05-struktogramm-tutorial]]
 - [x] GitHub 저장소 About을 muse가 고친 것을 검토해 설명을 고치고 topic struktogramm을 더함(2026-12-11, 지금 값은 [[promotion#GitHub 저장소 About]]) → [[2026-12-11-01-github-about-review]]
 - [ ] X @AriadneNSD(2026-12-06 가입, 소개 글 고정). Retrojournal_de의 1986년 Struktogramm 글에 단 링크 답글이 "스팸일 수 있음"으로 내려감 12-08 J_no_7 링크 답글도 조회 1로 걸러진 듯 → 링크 답글은 당분간 하지 않음. 팔로우 열(Retrojournal_de · Computeum · CompSciFact · ICPCNews · LeetCode · cphof_org · freeCodeCamp · geeksforgeeks · andreasklinger · mikebarkmin) · neetcode1 · atcoder · TLE_Eliminators(12-10) → [[promotion#X]]

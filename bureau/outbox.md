@@ -21,6 +21,9 @@ draft: false
 
 ### 아키텍처 · 기술
 
+- 멈춘 명령을 막는 법(2026-12-12, 회의실의 sed가 6분 멈춤): ① how-we-work 11에 규칙(짧은 명령은 `timeout`, 긴 것은 백그라운드, 출력 없이 1분이면 끊고 원인 보기)과 "회의실이 지킬 것"에 한 줄, ② ①에 더해 시간 제한 없는 Bash 명령을 감싸는 PreToolUse 훅 → [[2026-12-12-09-search-seo-2-hub]]
+	- [ ] ①만
+	- [ ] ① + ②
 - 글자 폭 스파이크 M12를 Firefox(기기가 있으면 Safari)에서 열어 보기. 저장 파일에는 영향 없고, 그 브라우저의 글자 폭이 셈한 폭에서 얼마나 벗어나는지만 봄 → 시안 M12 https://claude.ai/artifact/FNoS6pjV1zjieBgMwN8HxT · 사본 `diary/assets/2026-10-13-text-width-spike.html` ([[atelier/03-sketchbook/README|스케치북]]의 M12)
 	- [ ] 열어 봄: 크게 벗어나지 않음
 	- [ ] 열어 봄: 크게 벗어남(본 것을 아래에)

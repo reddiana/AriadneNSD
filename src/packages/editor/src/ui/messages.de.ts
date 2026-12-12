@@ -59,9 +59,9 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.10.6 bringt eine Anleitung zum Zeichnen von Struktogrammen.\n' +
-    '- Die neue Anleitung (Deutsch, Englisch, Koreanisch) erklärt jedes Struktogramm-Symbol mit einem Bild, das sich im Editor öffnen lässt\n' +
-    '- Die Galerie verlinkt auf die Anleitung',
+    '0.10.7 macht AriadneNSD leichter auffindbar.\n' +
+    '- Das Begrüßungsfenster beginnt mit einer kurzen Einführung und Links zur Anleitung, zur Galerie und zum Benutzerhandbuch\n' +
+    '- Eine neue Seite vergleicht AriadneNSD mit dem Structorizer und zeigt, wie man .nsd-Dateien öffnet',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',
