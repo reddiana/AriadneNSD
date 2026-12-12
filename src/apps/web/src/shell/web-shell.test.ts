@@ -236,6 +236,8 @@ type SetupOptions = {
   isClipboardRefused?: boolean;
   /** The font the PDF export reads. An empty one when absent. */
   fontFile?: () => Promise<Uint8Array>;
+  /** The title the page was served with. */
+  pageTitle?: string;
 };
 
 function setup(options: SetupOptions = {}) {
@@ -263,6 +265,7 @@ function setup(options: SetupOptions = {}) {
     },
     now: () => 1000,
     setTitle: (title) => titles.push(title),
+    ...(options.pageTitle === undefined ? {} : { pageTitle: options.pageTitle }),
     log: (detail) => logs.push(detail),
     share: {
       page: { origin: 'https://ariadnensd.com', pathname: '/' },
@@ -416,6 +419,14 @@ describe('web shell', () => {
     const { shell, editor, titles } = setup();
     await shell.start(editor);
     expect(titles.at(-1)).toBe('Untitled.ns.svg – AriadneNSD');
+    editor.edit();
+    expect(titles.at(-1)).toBe('● Untitled.ns.svg – AriadneNSD');
+  });
+
+  it('T-3050 · UX SR2: a new, unchanged untitled document keeps the page title; an edit shows the name', async () => {
+    const { shell, editor, titles } = setup({ pageTitle: 'Struktogramm online erstellen' });
+    await shell.start(editor);
+    expect(titles.at(-1)).toBe('Struktogramm online erstellen');
     editor.edit();
     expect(titles.at(-1)).toBe('● Untitled.ns.svg – AriadneNSD');
   });

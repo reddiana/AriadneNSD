@@ -28,6 +28,12 @@ export type WebShellOptions = {
   readonly now: () => number;
   /** Sets the browser tab title. */
   readonly setTitle: (title: string) => void;
+  /**
+   * The title the page was served with, the one search engines list (06-web 5.4). The tab keeps it
+   * while the document is a new, unchanged one with the untitled name; any other document shows
+   * its own name.
+   */
+  readonly pageTitle?: string;
   readonly log: (detail: string) => void;
   /** Making share links (R-WEB-05): this page's address, the compressor and the clipboard. */
   readonly share: Pick<ShareHost, 'page' | 'deflate' | 'copyText'>;

@@ -20,13 +20,13 @@ status: 생성됨
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 491 | - | 543 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 319 | - | 354 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 150 | - | 231 |
-| [[#5. 파일\|파일]] | 14 | 172 | 312 | - | 498 |
+| [[#5. 파일\|파일]] | 14 | 173 | 312 | - | 499 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 6 | 27 | - | 33 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 20 | - | 20 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 180 | - | 182 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 309 | 1552 | 5 | 1948 |
+| 합계 | 82 | 310 | 1552 | 5 | 1949 |
 
 ## 읽는 법
 
@@ -2083,7 +2083,7 @@ The examples modal's welcome with the front page introduction (UX SR2, layout W1
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 53개, 테스트 498개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 53개, 테스트 499개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2162,12 +2162,13 @@ The examples modal's welcome with the front page introduction (UX SR2, layout W1
 
 ### [통합] `apps/web/src/shell/web-shell.test.ts`
 
-웹 셸 · 웹 셸: 한 번도 저장하지 않은 새 문서를 떠날 때(UX US1) · 웹 셸: 열기 · 웹 셸: 파일 드롭 · 웹 셸: 최근 파일 · 웹 셸: 저장 · 웹 셸: 내보내기, 언어, 탭 · 웹 셸: 공유 링크와 보기 모드(R-WEB-05, R-WEB-06) · 웹 셸: 브라우저 문서(R-WEB-09) · 웹 셸: 텍스트로 붙여넣은 문서(R-WEB-11) · 웹 셸: Structorizer 파일(R-EXP-05). Vitest · 테스트 90개. 파일 전체가 확인하는 것: [[ux-decisions|UX US1]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-09]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-exp|R-EXP-05]].
+웹 셸 · 웹 셸: 한 번도 저장하지 않은 새 문서를 떠날 때(UX US1) · 웹 셸: 열기 · 웹 셸: 파일 드롭 · 웹 셸: 최근 파일 · 웹 셸: 저장 · 웹 셸: 내보내기, 언어, 탭 · 웹 셸: 공유 링크와 보기 모드(R-WEB-05, R-WEB-06) · 웹 셸: 브라우저 문서(R-WEB-09) · 웹 셸: 텍스트로 붙여넣은 문서(R-WEB-11) · 웹 셸: Structorizer 파일(R-EXP-05). Vitest · 테스트 91개. 파일 전체가 확인하는 것: [[ux-decisions|UX US1]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-09]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-exp|R-EXP-05]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0344 | 03-editor 6.1: 명령 목록에 새로 만들기 · 열기 · 최근 파일 · 내보내기를 더한다 | - |
 | T-0345 | 탭 제목에 이름과 ●를 보인다 | [[ux-decisions\|UX W3]] |
+| T-3050 | a new, unchanged untitled document keeps the page title; an edit shows the name | [[ux-decisions\|UX SR2]] |
 | T-0346 | 모델이 없는 SVG는 문서를 바꾸지 않고, 이유를 알린다 | [[01-requirements#^r-web\|R-WEB-02]] |
 | T-0347 | 저장한 파일을 열고 브라우저 사본으로 목록에 올린다 | [[01-requirements#^r-web\|R-WEB-02]], [[01-requirements#^r-exp\|R-EXP-04]] |
 | T-0348 | 편집하고 0.5초 뒤에 로컬 백업을 쓰고, 저장하면 삭제한다 | [[01-requirements#^r-web\|R-WEB-03]] |

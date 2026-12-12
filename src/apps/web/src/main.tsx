@@ -108,6 +108,8 @@ const shell = createWebShell({
   setTitle: (title) => {
     document.title = title;
   },
+  // Read before the first setTitle: the title of /, /de/ or /ko/ (site-languages.ts).
+  pageTitle: document.title,
   log,
   share: {
     page: window.location,

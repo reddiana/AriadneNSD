@@ -38,7 +38,7 @@ export function createStatus(ctx: ShellContext, deps: StatusDeps): Status {
   const backup: Debounce = createDebounce(writeBackup, backupDelay, options.clock);
 
   function onStatus(status: DocStatus): void {
-    options.setTitle(windowTitle(status.name, status.dirty, appName));
+    options.setTitle(tabTitle(status));
     if (status.revision !== state.lastRevision) {
       state.lastRevision = status.revision;
       if (status.dirty && !status.readOnly) {
@@ -48,6 +48,14 @@ export function createStatus(ctx: ShellContext, deps: StatusDeps): Status {
         }
       }
     }
+  }
+
+  /** The page's own title for a new, unchanged untitled document, otherwise its name (UX W3). */
+  function tabTitle(status: DocStatus): string {
+    const isUntouchedNew = state.store.isNew && !status.dirty && status.name === ctx.untitledName;
+    return isUntouchedNew && options.pageTitle !== undefined
+      ? options.pageTitle
+      : windowTitle(status.name, status.dirty, appName);
   }
 
   function isAutosaveOn(): boolean {
