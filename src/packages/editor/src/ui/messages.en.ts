@@ -58,9 +58,9 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.10.5 adds language addresses and school examples.\n' +
-    '- ariadnensd.com/de/ opens the editor in German and ariadnensd.com/ko/ in Korean, unless you have chosen a language before\n' +
-    '- The gallery has 12 new school examples (bubble sort, prime test, leap year and more), and every algorithm now has its own page',
+    '0.10.6 adds a tutorial on drawing structograms.\n' +
+    '- The new tutorial (English, German, Korean) explains every NS diagram symbol with a picture you can open in the editor\n' +
+    '- The gallery links to the tutorial',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',

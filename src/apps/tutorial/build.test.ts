@@ -197,5 +197,6 @@ describe('tutorial build', () => {
       temp.push(dir);
       expect(result.status, fragment).not.toBe(0);
     }
-  });
+    // 빌드를 다섯 번 띄우므로 전체 검사가 나란히 돌 때 5초를 넘는다(성능 테스트 아님)
+  }, 30_000);
 });

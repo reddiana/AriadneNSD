@@ -59,9 +59,9 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub 저장소',
   'whatsNew.title': '이 버전에서 바뀐 것',
   'whatsNew.body':
-    '0.10.5는 언어별 주소와 수업용 예제를 더합니다.\n' +
-    '- ariadnensd.com/de/는 독일어로, ariadnensd.com/ko/는 한국어로 편집기를 엶(언어를 골라 둔 적이 없을 때)\n' +
-    '- 갤러리에 수업용 예제 12개(버블 정렬, 소수 판별, 윤년 판별 등)가 더해지고, 알고리즘마다 자기 페이지가 생김',
+    '0.10.6은 구조도 그리는 법 튜토리얼을 더합니다.\n' +
+    '- 새 튜토리얼(영어 · 독일어 · 한국어)이 NS 차트의 기호마다 편집기로 열리는 그림과 함께 설명함\n' +
+    '- 갤러리에서 튜토리얼로 가는 링크가 생김',
   'modal.close': '닫기',
   'contextMenu.label': '컨텍스트 메뉴',
   'dialog.label': '질문',

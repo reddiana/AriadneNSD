@@ -59,9 +59,9 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.10.5 bringt Sprachadressen und Beispiele für den Unterricht.\n' +
-    '- ariadnensd.com/de/ öffnet den Editor auf Deutsch, ariadnensd.com/ko/ auf Koreanisch, sofern Sie noch keine Sprache gewählt haben\n' +
-    '- Die Galerie hat 12 neue Unterrichtsbeispiele (Bubblesort, Primzahltest, Schaltjahr u. a.), und jeder Algorithmus hat jetzt eine eigene Seite',
+    '0.10.6 bringt eine Anleitung zum Zeichnen von Struktogrammen.\n' +
+    '- Die neue Anleitung (Deutsch, Englisch, Koreanisch) erklärt jedes Struktogramm-Symbol mit einem Bild, das sich im Editor öffnen lässt\n' +
+    '- Die Galerie verlinkt auf die Anleitung',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',
