@@ -1,0 +1,326 @@
+// Builds the structogram tutorial ("How to draw a structogram", /tutorial/) into dist/: the
+// English page dist/index.html (/tutorial/), the German one dist/de/index.html (/tutorial/de/)
+// and the Korean one dist/ko/index.html (/tutorial/ko/), the same split as the gallery and the
+// user guide.
+//
+// The prose lives in pages/<lang>.html: a body fragment that starts with an <h1>. This script
+// wraps it in the page template (header, meta tags, footer, inlined CSS), builds the table of
+// contents from its <h2 id="…"> headings and fills in the placeholders:
+//   {{editor}} {{gallery}} {{manual}} {{privacy}}  relative addresses of the app, the gallery, the
+//                                      user guide and the privacy policy
+//   {{symbol ID|ALT}}                  a symbol picture (generated/symbols.json)
+//   {{example ID|ALT}}                 a gallery diagram (../gallery/generated/gallery.json)
+// An unknown placeholder or id, an <h2> without an id, or a leftover "{{" fails the build.
+//
+// The pictures come from generated/*.ns.svg, which `pnpm --filter @ariadne-nsd/web
+// tutorial-images` writes.
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+
+const root = new URL('./', import.meta.url);
+// The tests build other texts into other folders: TUTORIAL_PAGES and TUTORIAL_DIST name them.
+const folderUrl = (path) => pathToFileURL(path.endsWith('/') ? path : `${path}/`);
+const pagesDir =
+  process.env.TUTORIAL_PAGES === undefined
+    ? new URL('pages/', root)
+    : folderUrl(process.env.TUTORIAL_PAGES);
+const dist =
+  process.env.TUTORIAL_DIST === undefined
+    ? new URL('dist/', root)
+    : folderUrl(process.env.TUTORIAL_DIST);
+const generated = new URL('generated/', root);
+const galleryGenerated = new URL('../gallery/generated/', root);
+const diaryAssets = new URL('../../../diary/assets/', root);
+
+/** The site's address, for the Open Graph tags (they need absolute URLs). */
+const site = 'https://ariadnensd.com';
+const github = 'https://github.com/reddiana/AriadneNSD';
+const ogImage = `${site}/gallery/og-image.png`;
+/** The page languages, English first; each page links to the others under these names. */
+const langs = ['en', 'ko', 'de'];
+const langNames = { en: 'English', ko: '한국어', de: 'Deutsch' };
+const ogLocales = { en: 'en_US', ko: 'ko_KR', de: 'de_DE' };
+
+const text = {
+  en: {
+    title: 'How to draw a structogram (Nassi–Shneiderman diagram) – AriadneNSD',
+    description:
+      'How to draw a structogram (Nassi–Shneiderman diagram): every symbol explained with pictures, classroom examples, and a free structogram editor that runs in your browser – no sign-up, no installation.',
+    editor: 'Editor',
+    gallery: 'Algorithm gallery',
+    guide: 'User guide',
+    privacy: 'Privacy',
+    contents: 'Contents',
+    tryIt: 'Try it in the editor',
+    download: 'Download .ns.svg',
+    inGallery: 'In the gallery',
+    openEditor: 'Open in the editor',
+    made: 'Every diagram here was drawn with AriadneNSD, a free structogram editor.',
+  },
+  de: {
+    title: 'Struktogramm erstellen: Anleitung mit Beispielen – AriadneNSD',
+    description:
+      'Struktogramm erstellen Schritt für Schritt: alle Symbole nach DIN 66261 mit Bildern erklärt, Beispiele aus dem Unterricht und ein kostenloser Struktogramm-Editor im Browser – ohne Anmeldung und ohne Installation.',
+    editor: 'Editor',
+    gallery: 'Algorithmengalerie',
+    guide: 'Benutzerhandbuch',
+    privacy: 'Datenschutz',
+    contents: 'Inhalt',
+    tryIt: 'Im Editor ausprobieren',
+    download: '.ns.svg herunterladen',
+    inGallery: 'In der Galerie',
+    openEditor: 'Im Editor öffnen',
+    made: 'Alle Diagramme hier wurden mit AriadneNSD gezeichnet, einem kostenlosen Struktogramm-Editor.',
+  },
+  ko: {
+    title: 'NS 차트 그리는 법: 기호와 예제 – AriadneNSD',
+    description:
+      'NS 차트(Nassi–Shneiderman 다이어그램, 구조도)를 그리는 법: 기호 하나하나를 그림으로 설명하고, 수업용 예제와 가입 · 설치 없이 브라우저에서 쓰는 무료 NS 차트 편집기를 소개합니다.',
+    editor: '편집기',
+    gallery: '알고리즘 갤러리',
+    guide: '사용법',
+    privacy: '개인정보 처리방침',
+    contents: '목차',
+    tryIt: '편집기에서 해 보기',
+    download: '.ns.svg 받기',
+    inGallery: '갤러리에서 보기',
+    openEditor: '편집기에서 열기',
+    made: '여기의 그림은 모두 무료 NS 차트 편집기 AriadneNSD로 그렸습니다.',
+  },
+};
+
+/** The folder of a language's pages under /tutorial/. */
+const langDir = (lang) => (lang === 'en' ? '' : `${lang}/`);
+
+/** Where a page sits: relative paths from it to the files and to the other parts of the site. */
+function pageOf(lang) {
+  const up = lang === 'en' ? '' : '../';
+  return {
+    lang,
+    out: `${langDir(lang)}index.html`,
+    up,
+    app: `${up}../`,
+    gallery: `${up}../gallery/${langDir(lang)}`,
+    manual: `${up}../manual/${langDir(lang)}`,
+    privacy: `${up}../privacy/${langDir(lang)}`,
+    url: `${site}/tutorial/${langDir(lang)}`,
+  };
+}
+
+const escapeHtml = (value) =>
+  String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+
+const readJson = async (url) => JSON.parse(await readFile(url, 'utf8'));
+
+/** Checks that a manifest entry has what the page needs in every language. */
+function checkEntry(source, entry, fields) {
+  for (const lang of langs) {
+    for (const field of fields) {
+      if (typeof entry[field]?.[lang] !== 'string') {
+        throw new Error(`${source}: ${entry.id} has no ${field}.${lang}`);
+      }
+    }
+    if (typeof entry.sizes?.[lang]?.width !== 'number') {
+      throw new Error(`${source}: ${entry.id} has no sizes.${lang}`);
+    }
+  }
+}
+
+/** One picture with its caption: `lines` are the caption's parts (HTML), `file` the .ns.svg. */
+function figure(page, entry, alt, captionLines) {
+  const size = entry.sizes[page.lang];
+  const file = entry.files[page.lang];
+  return `<figure class="symbol"><img src="${page.up}files/${escapeHtml(file)}" width="${String(size.width)}" height="${String(size.height)}" alt="${escapeHtml(alt)}" loading="lazy" /><figcaption>${captionLines.join('')}</figcaption></figure>`;
+}
+
+/** Replaces the placeholders of a fragment for one page. */
+function fill(fragment, page, symbols, examples, usedExamples) {
+  const t = text[page.lang];
+  return fragment.replace(/\{\{([^{}]*)\}\}/g, (match, inner) => {
+    const body = String(inner).trim();
+    switch (body) {
+      case 'editor':
+        return page.app;
+      case 'gallery':
+        return page.gallery;
+      case 'manual':
+        return page.manual;
+      case 'privacy':
+        return page.privacy;
+      default:
+    }
+    const m = /^(symbol|example)\s+([^|\s]+)\s*\|(.*)$/s.exec(body);
+    if (m === null) throw new Error(`unknown placeholder ${match} in pages/${page.lang}.html`);
+    const [, kind, id, alt] = m;
+    if (kind === 'symbol') {
+      const symbol = symbols.find((s) => s.id === id);
+      if (symbol === undefined) throw new Error(`unknown symbol id "${id}" in ${match}`);
+      return figure(page, symbol, alt.trim(), [
+        `<span class="links"><a href="${escapeHtml(symbol.links[page.lang])}">${escapeHtml(t.tryIt)}</a> · <a href="${page.up}files/${escapeHtml(symbol.files[page.lang])}" download="${escapeHtml(symbol.id)}.ns.svg">${escapeHtml(t.download)}</a></span>`,
+      ]);
+    }
+    const example = examples.find((e) => e.id === id);
+    if (example === undefined) throw new Error(`unknown example id "${id}" in ${match}`);
+    usedExamples.add(example);
+    return figure(page, example, alt.trim(), [
+      `<span class="name">${escapeHtml(example.name[page.lang])}</span>`,
+      `<span class="links"><a href="${page.up}../gallery/${langDir(page.lang)}${escapeHtml(example.id)}/">${escapeHtml(t.inGallery)}</a> · <a href="${escapeHtml(example.links[page.lang])}">${escapeHtml(t.openEditor)}</a></span>`,
+    ]);
+  });
+}
+
+/** Inserts the table of contents after the first paragraph that follows the <h1>. */
+function withToc(html, page) {
+  const headings = [...html.matchAll(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g)].map((m) => {
+    const id = /\sid="([^"]+)"/.exec(m[1])?.[1];
+    if (id === undefined) {
+      throw new Error(`pages/${page.lang}.html: an <h2> without an id: ${m[0]}`);
+    }
+    return { id, label: m[2].replace(/<[^>]*>/g, '').trim() };
+  });
+  if (headings.length === 0) return html;
+  const h1End = html.indexOf('</h1>');
+  const pEnd = h1End < 0 ? -1 : html.indexOf('</p>', h1End);
+  if (pEnd < 0) throw new Error(`pages/${page.lang}.html: no paragraph after the <h1>`);
+  const at = pEnd + '</p>'.length;
+  const items = headings
+    .map(({ id, label }) => `<li><a href="#${escapeHtml(id)}">${escapeHtml(label)}</a></li>`)
+    .join('\n');
+  const toc = `\n<nav class="toc" aria-label="${escapeHtml(text[page.lang].contents)}">\n<p class="toc-title">${escapeHtml(text[page.lang].contents)}</p>\n<ol>\n${items}\n</ol>\n</nav>`;
+  return html.slice(0, at) + toc + html.slice(at);
+}
+
+function render(page, body, css) {
+  const t = text[page.lang];
+  const others = langs.filter((lang) => lang !== page.lang);
+  const alternates = langs
+    .map((lang) => `<link rel="alternate" hreflang="${lang}" href="${pageOf(lang).url}" />`)
+    .concat(`<link rel="alternate" hreflang="x-default" href="${pageOf('en').url}" />`)
+    .join('\n');
+  const langLinks = others
+    .map((lang) => {
+      const href = `${page.up}${langDir(lang)}` || './';
+      return `<a class="lang" href="${href}" hreflang="${lang}" lang="${lang}">${escapeHtml(langNames[lang])}</a>`;
+    })
+    .join('');
+  return `<!doctype html>
+<html lang="${page.lang}">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>${escapeHtml(t.title)}</title>
+<meta name="description" content="${escapeHtml(t.description)}" />
+<link rel="canonical" href="${page.url}" />
+${alternates}
+<link rel="icon" href="${page.up}logo.svg" type="image/svg+xml" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AriadneNSD" />
+<meta property="og:title" content="${escapeHtml(t.title)}" />
+<meta property="og:description" content="${escapeHtml(t.description)}" />
+<meta property="og:url" content="${page.url}" />
+<meta property="og:image" content="${ogImage}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="${ogLocales[page.lang]}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="${escapeHtml(t.title)}" />
+<meta name="twitter:description" content="${escapeHtml(t.description)}" />
+<meta name="twitter:image" content="${ogImage}" />
+<style>
+${css.trim()}
+</style>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="${page.app}"><img src="${page.up}logo.svg" width="30" height="30" alt="" /><img class="word" src="${page.up}wordmark.svg" width="149" height="19" alt="AriadneNSD" /></a>
+<nav class="links"><a href="${page.app}">${escapeHtml(t.editor)}</a><a href="${page.gallery}">${escapeHtml(t.gallery)}</a><a href="${page.manual}">${escapeHtml(t.guide)}</a><a href="${github}">GitHub</a>${langLinks}</nav>
+</header>
+<main class="article">
+${body.trim()}
+</main>
+<footer class="foot">
+<p>${escapeHtml(t.made)}</p>
+<p><a href="${page.app}">${escapeHtml(t.editor)}</a> · <a href="${page.gallery}">${escapeHtml(t.gallery)}</a> · <a href="${page.manual}">${escapeHtml(t.guide)}</a> · <a href="${github}">GitHub</a> · <a href="${page.privacy}">${escapeHtml(t.privacy)}</a></p>
+</footer>
+<!-- Cloudflare Web Analytics: counts page views without cookies. Loaded only on the real site, never on localhost or in tests. -->
+<script>
+  // ?nocount keeps this browser out of the count, ?count counts it again (06-web 5.2).
+  var cfOff = false;
+  try {
+    var cfKey = 'ariadne-nsd.setting.nocount', cfQuery = new URLSearchParams(location.search);
+    if (cfQuery.has('nocount')) localStorage.setItem(cfKey, 'true');
+    else if (cfQuery.has('count')) localStorage.removeItem(cfKey);
+    cfOff = localStorage.getItem(cfKey) === 'true';
+  } catch (e) {}
+  // Browsers that ask not to be tracked (Global Privacy Control, Do Not Track) are not counted.
+  if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') cfOff = true;
+  if (!cfOff && /(^|[.])ariadnensd[.]com$/.test(location.hostname)) {
+    var cfBeacon = document.createElement('script');
+    cfBeacon.type = 'module';
+    cfBeacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    cfBeacon.setAttribute('data-cf-beacon', '{"token": "b248de05a82341d081728426e6cc5878"}');
+    document.body.appendChild(cfBeacon);
+  }
+</script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>
+`;
+}
+
+const symbols = await readJson(new URL('symbols.json', generated));
+for (const symbol of symbols) checkEntry('symbols.json', symbol, ['files', 'links']);
+const examples = await readJson(new URL('gallery.json', galleryGenerated));
+for (const example of examples) checkEntry('gallery.json', example, ['name', 'files', 'links']);
+const css = await readFile(new URL('pages/style.css', root), 'utf8');
+
+// Renders every page first, so a bad fragment fails before dist/ is touched.
+const usedExamples = new Set();
+const pagesOut = [];
+for (const lang of langs) {
+  const page = pageOf(lang);
+  const fragment = await readFile(new URL(`${lang}.html`, pagesDir), 'utf8');
+  if (!fragment.trimStart().startsWith('<h1')) {
+    throw new Error(`pages/${lang}.html must start with an <h1>`);
+  }
+  const body = withToc(fill(fragment, page, symbols, examples, usedExamples), page);
+  const html = render(page, body, css);
+  if (html.includes('{{')) throw new Error(`pages/${lang}.html: a "{{" is left in the page`);
+  pagesOut.push({ page, html });
+}
+
+// Empties dist/ rather than removing it, so a local server started in it keeps serving.
+await mkdir(dist, { recursive: true });
+for (const name of await readdir(dist)) {
+  await rm(new URL(name, dist), { recursive: true, force: true });
+}
+await mkdir(new URL('files/', dist), { recursive: true });
+for (const symbol of symbols) {
+  for (const lang of langs) {
+    await cp(new URL(symbol.files[lang], generated), new URL(`files/${symbol.files[lang]}`, dist));
+  }
+}
+for (const example of usedExamples) {
+  for (const lang of langs) {
+    await cp(
+      new URL(example.files[lang], galleryGenerated),
+      new URL(`files/${example.files[lang]}`, dist),
+    );
+  }
+}
+await cp(new URL('2026-10-10-logo-aegean-lady-tiny.svg', diaryAssets), new URL('logo.svg', dist));
+await cp(
+  new URL('2026-10-11-wordmark-n1-warm-grey.svg', diaryAssets),
+  new URL('wordmark.svg', dist),
+);
+for (const { page, html } of pagesOut) {
+  await mkdir(new URL('./', new URL(page.out, dist)), { recursive: true });
+  await writeFile(new URL(page.out, dist), html);
+}
+process.stdout.write(
+  `tutorial: ${String(symbols.length)} symbols, ${String(usedExamples.size)} gallery examples → ${String(pagesOut.length)} pages (en, ko, de)\n`,
+);

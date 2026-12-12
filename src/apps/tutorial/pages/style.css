@@ -1,0 +1,270 @@
+/* The structogram tutorial (/tutorial/): one readable article column. Header, footer, colours and
+   type are the gallery's (apps/gallery/pages/style.css), which follow the user guide. */
+:root {
+  --bg: #ffffff;
+  --fg: #1b2129;
+  --muted: #5b6573;
+  --line: #d9dee6;
+  --soft: #f3f5f8;
+  --accent: #2c55c9;
+  --accent-soft: #e6ecfb;
+  --on-accent: #ffffff;
+  --sans: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181d;
+    --fg: #e3e7ee;
+    --muted: #9aa4b2;
+    --line: #2e343d;
+    --soft: #1d2128;
+    --accent: #7d9bf0;
+    --accent-soft: #1f2a44;
+    --on-accent: #10131a;
+    color-scheme: dark;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  overflow-x: hidden;
+}
+body {
+  margin: 0 auto;
+  max-width: 1280px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15.5px/1.6 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a {
+  color: var(--accent);
+}
+p {
+  margin: 0;
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.brand img {
+  display: block;
+}
+.brand img:first-child {
+  border-radius: 6px;
+}
+.links {
+  display: flex;
+  gap: 4px 18px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.links a:hover {
+  color: var(--accent);
+}
+.links .lang {
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 8px;
+}
+.article {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-block: 28px 56px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.article h1 {
+  font-size: 32px;
+  line-height: 1.25;
+  margin: 0 0 14px;
+}
+.article h2 {
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 600;
+  margin: 2.2em 0 0.5em;
+  padding-top: 0.4em;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 12px;
+}
+.article h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 600;
+  margin: 1.6em 0 0.3em;
+}
+.article p {
+  margin: 0 0 1em;
+}
+.article ul,
+.article ol {
+  margin: 0 0 1em;
+  padding-left: 1.4em;
+}
+.article li {
+  margin-bottom: 0.3em;
+}
+.article code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  background: var(--soft);
+  border-radius: 4px;
+  padding: 0.05em 0.3em;
+}
+.article blockquote {
+  margin: 0 0 1em;
+  padding: 0.2em 1em;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+.toc {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin: 0 0 1.5em;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.toc .toc-title {
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.toc ol {
+  margin: 0;
+  padding-left: 1.3em;
+}
+.toc li {
+  margin: 2px 0;
+}
+.toc a {
+  text-decoration: none;
+}
+.toc a:hover {
+  text-decoration: underline;
+}
+/* The diagrams are drawn for a white page, in both themes. */
+figure.symbol {
+  margin: 1.4em 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+figure.symbol img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+figure.symbol figcaption {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+figure.symbol .name {
+  font-weight: 600;
+  color: var(--fg);
+}
+.article table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0 0 1.2em;
+  font-size: 15px;
+  line-height: 1.5;
+  display: block;
+  overflow-x: auto;
+}
+.article th,
+.article td {
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.article th {
+  background: var(--soft);
+  font-weight: 600;
+}
+.article dl {
+  margin: 0 0 1em;
+}
+.article dt {
+  font-weight: 600;
+  margin-top: 1em;
+}
+.article dd {
+  margin: 0.2em 0 0;
+}
+.article .actions {
+  display: flex;
+  gap: 8px 10px;
+  flex-wrap: wrap;
+  margin: 0 0 1em;
+}
+.button {
+  display: inline-block;
+  font-size: 14.5px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 6px;
+  padding: 5px 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.button.fill {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.button:hover {
+  filter: brightness(1.08);
+}
+.foot {
+  border-top: 1px solid var(--line);
+  padding-block: 18px 32px;
+  display: grid;
+  gap: 4px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .article {
+    font-size: 16px;
+    padding-block: 18px 40px;
+  }
+  .article h1 {
+    font-size: 26px;
+  }
+  .article h2 {
+    font-size: 20px;
+  }
+}
