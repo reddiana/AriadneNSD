@@ -60,7 +60,7 @@ const text = {
   de: {
     title: 'Struktogramm erstellen: Anleitung mit Beispielen – AriadneNSD',
     description:
-      'Struktogramm erstellen Schritt für Schritt: alle Symbole nach DIN 66261 mit Bildern erklärt, Beispiele aus dem Unterricht und ein kostenloser Struktogramm-Editor im Browser – ohne Anmeldung und ohne Installation.',
+      'Struktogramm erstellen Schritt für Schritt: die Symbole nach DIN 66261 mit Bildern erklärt, Beispiele aus dem Unterricht und ein kostenloser Struktogramm-Editor im Browser – ohne Anmeldung und ohne Installation.',
     editor: 'Editor',
     gallery: 'Algorithmengalerie',
     guide: 'Benutzerhandbuch',

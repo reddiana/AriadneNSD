@@ -1,0 +1,357 @@
+<h1>How to draw a structogram (Nassi–Shneiderman diagram)</h1>
+<p class="lead">
+  A structogram, also called a Nassi–Shneiderman diagram or NS diagram, shows an algorithm as boxes
+  nested inside each other. This tutorial explains every symbol with a picture and shows, step by
+  step, how to draw a structogram: on paper, or with AriadneNSD, a free structogram editor that runs
+  in your browser with no sign-up and no installation.
+</p>
+<p class="actions">
+  <a class="button fill" href="{{editor}}">Open the structogram editor</a>
+  <a class="button" href="{{gallery}}">See examples</a>
+</p>
+
+<h2 id="what-is-a-structogram">What is a structogram?</h2>
+<p>
+  Isaac Nassi and Ben Shneiderman introduced the diagram in 1973, and the German standard DIN 66261
+  fixed its symbols. A structogram describes what a program does without tying it to a programming
+  language, which is why it is taught in computer science classes and asked for in exams, especially
+  in Germany, Austria and Switzerland, where it is called a
+  <em lang="de">Struktogramm</em>.
+</p>
+<p>Three rules are enough to read any structogram:</p>
+<ul>
+  <li>You read it from top to bottom. Every step is a box, called a block.</li>
+  <li>
+    Decisions and loops are boxes too, and they hold more blocks inside them. What belongs together
+    is nested.
+  </li>
+  <li>
+    There are no arrows and no jumps (no <code>goto</code>). Every block has one way in at the top
+    and one way out at the bottom, so the program comes out structured by itself.
+  </li>
+</ul>
+
+<h2 id="symbols">The symbols at a glance</h2>
+<p>
+  These symbols are enough to write down any algorithm. The table shows what each one means in a
+  programming language; below it, every symbol is explained with a picture. Under each picture, “Try
+  it in the editor” opens that very diagram in the editor, so you can change it right away.
+</p>
+<table>
+  <thead>
+    <tr>
+      <th>Symbol</th>
+      <th>What it does</th>
+      <th>In code</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="#process">Process</a></td>
+      <td>one step</td>
+      <td><code>sum = a + b</code></td>
+    </tr>
+    <tr>
+      <td><a href="#if">If (decision)</a></td>
+      <td>one of two ways, depending on a condition</td>
+      <td><code>if … else</code></td>
+    </tr>
+    <tr>
+      <td><a href="#case">Case (multiple choice)</a></td>
+      <td>one of several ways, depending on a value</td>
+      <td><code>switch</code>, <code>match</code></td>
+    </tr>
+    <tr>
+      <td><a href="#while">While loop</a></td>
+      <td>repeat, checking before every pass</td>
+      <td><code>while</code>, <code>for</code></td>
+    </tr>
+    <tr>
+      <td><a href="#do-while">Do-while loop</a></td>
+      <td>repeat, checking after every pass</td>
+      <td><code>do … while</code>, <code>repeat … until</code></td>
+    </tr>
+    <tr>
+      <td><a href="#endless">Endless loop</a></td>
+      <td>repeat without a condition</td>
+      <td><code>while (true)</code></td>
+    </tr>
+    <tr>
+      <td><a href="#exit">Exit</a></td>
+      <td>leave a loop early</td>
+      <td><code>break</code></td>
+    </tr>
+    <tr>
+      <td><a href="#call">Call</a></td>
+      <td>run a subroutine</td>
+      <td>function call</td>
+    </tr>
+    <tr>
+      <td><a href="#parallel">Parallel</a></td>
+      <td>several flows at the same time</td>
+      <td>threads</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="process">Process and sequence</h3>
+<p>
+  A process block is a plain box with one step in it: an assignment, an input, an output or a
+  calculation. Blocks stacked on top of each other form a sequence and run in order, from top to
+  bottom. Assignments are usually written with an arrow, <code>sum ← a + b</code>: “sum gets the
+  value a + b”.
+</p>
+{{symbol sequence|Structogram of a sequence: three blocks one under the other, input a and b, sum ←
+a + b, output sum}}
+
+<h3 id="if">If (decision)</h3>
+<p>
+  The if block chooses between two ways. The condition sits in the triangle at the top, the way for
+  “true” below it on the left and the way for “false” on the right. Afterwards both ways meet again,
+  and the diagram goes on below the if block.
+</p>
+{{symbol if|Structogram of an if block: condition x ≥ 0, the true branch outputs “not negative”, the
+false branch “negative”}}
+<p>
+  When only one way has something to do, the other branch stays empty: an <code>if</code> without
+  <code>else</code>. The empty branch is still drawn.
+</p>
+{{symbol if-one-sided|Structogram of a one-sided if: when x < 0, x ← -x runs; the false branch is
+empty}}
+
+<h3 id="case">Case (multiple choice)</h3>
+<p>
+  The case block picks one of several ways by the value of an expression. The expression sits at the
+  top, with one column for each value below it. The last column, “default”, takes every value that
+  has no column of its own. One case block replaces a chain of if blocks that all test the same
+  variable.
+</p>
+{{symbol case|Structogram of a case block on the variable choice: 1 starts a new game, 2 loads a
+saved game, 3 quits, default outputs “invalid choice”}}
+
+<h3 id="while">While loop (pre-test loop)</h3>
+<p>
+  A loop repeats the blocks inside it, the loop body. In a while loop the condition sits at the top
+  and is checked before every pass. If it is already false at the start, the body never runs. Make
+  sure the body eventually makes the condition false, here with <code>i ← i + 1</code>; otherwise
+  the loop never ends.
+</p>
+{{symbol while|Structogram of a while loop: i ← 1, then while i ≤ 10 output i and i ← i + 1}}
+
+<h3 id="for">For loop (counting loop)</h3>
+<p>
+  When the number of passes is known in advance, a for loop is drawn with the same symbol as the
+  while loop. The header says what is counted from where to where, for example
+  <code>for i from 1 to 10</code>. Counting up <code>i</code> is part of the header and is not drawn
+  as a block of its own.
+</p>
+{{symbol for|Structogram of a for loop: for i from 1 to 10 output i · i}}
+
+<h3 id="do-while">Do-while loop (post-test loop)</h3>
+<p>
+  In a do-while loop the condition sits at the bottom and is checked after every pass, so the body
+  runs at least once. Use it when something has to happen before there is anything to check, such as
+  an input that is asked for again until it is valid. Write the condition so it cannot be misread:
+  as a condition to go on (“while number &lt; 0”) or to stop (“until number ≥ 0”, as in
+  <code>repeat … until</code>).
+</p>
+{{symbol do-while|Structogram of a do-while loop: input number, repeated while number < 0, then
+output number}}
+
+<h3 id="endless">Endless loop</h3>
+<p>
+  An endless loop has no condition and runs forever. Programs that should never stop by themselves
+  have one, such as a measuring device or the main loop of a game. The only way out is an exit
+  block.
+</p>
+{{symbol endless|Structogram of an endless loop: measure the temperature and show the temperature,
+repeated forever}}
+
+<h3 id="exit">Exit (break)</h3>
+<p>
+  An exit block leaves the loop it is in at once, and the diagram goes on below that loop. It
+  usually sits in an if block, so it only applies under a condition. Use it sparingly: often the
+  same condition reads more clearly in the loop's header.
+</p>
+{{symbol exit|Structogram with an exit block: an endless loop reads a command; if it is “end”, the
+exit leaves the loop, otherwise the command runs}}
+
+<h3 id="call">Call</h3>
+<p>
+  When a structogram grows too large or the same part appears more than once, you move that part
+  into a diagram of its own, a subroutine with a name and parameters. The call block is a box with
+  double lines at the sides. It runs the subroutine with the given values; the subroutine itself is
+  drawn next to it as a structogram of its own.
+</p>
+{{symbol call|Two structograms: the main program reads x and y, calls larger(a, b) with x and y and
+outputs the result m; the subroutine larger(a, b) returns the larger of the two numbers}}
+
+<h3 id="parallel">Parallel</h3>
+<p>
+  The parallel block shows flows that may happen at the same time or in any order. Each flow has a
+  column of its own. Only when all columns are done does the diagram go on below.
+</p>
+{{symbol parallel|Structogram of a parallel block: mix the batter and preheat the oven side by side,
+then bake the cake}}
+
+<h2 id="step-by-step">How to draw a structogram, step by step</h2>
+<p>
+  This is how you get from a task to a finished structogram. The example task is “Compute the sum
+  and the average of n numbers”.
+</p>
+<ol>
+  <li>
+    <strong>Settle the input and the output.</strong> What does the program get, and what should
+    come out? Here: an array of n numbers in, the sum and the average out.
+  </li>
+  <li>
+    <strong>Write the rough steps as a sequence.</strong> Read the numbers, add them up, compute the
+    average, output the result.
+  </li>
+  <li>
+    <strong>Find what repeats and what is decided.</strong> “Add them up” means adding each number
+    once, so it is a loop. If you know the count, use a for loop; if the body must run at least
+    once, a do-while loop; otherwise a while loop. Where what happens depends on a condition, put an
+    if block: when n = 0 there is no average, because you cannot divide by zero.
+  </li>
+  <li>
+    <strong>Refine.</strong> Replace each rough step with exact blocks and put them into the loops
+    and branches they belong to. Variables that need a starting value before a loop, such as
+    <code>sum ← 0</code>, go before it.
+  </li>
+  <li>
+    <strong>Trace it with values.</strong> Go through the structogram block by block with small
+    numbers (a desk check), including the special case n = 0.
+  </li>
+</ol>
+{{example sum-average|Structogram for the sum and the average: sum ← 0, a for loop adds every
+number, an if block checks n > 0 and only then computes the average}}
+
+<h2 id="online-editor">Draw a structogram online in your browser</h2>
+<p>
+  AriadneNSD is a Nassi–Shneiderman diagram editor that runs in your browser. You need no account
+  and no installation, and your diagrams stay in your browser; nothing is uploaded. It is free and
+  open source.
+</p>
+<ol>
+  <li>
+    <strong>Open the editor.</strong> Open the <a href="{{editor}}">structogram editor</a>. On your
+    first visit, pick an example or “Start with a blank document”.
+  </li>
+  <li>
+    <strong>Write.</strong> An empty block is selected. Double-click it or press Enter, type the
+    first step and finish with Enter.
+  </li>
+  <li>
+    <strong>Add symbols.</strong> Clicking a symbol in the toolbar adds it below the selected block;
+    Shift+click adds it above. You can also drag a symbol onto the diagram. Conditions and case
+    values go into the symbols' header cells.
+  </li>
+  <li>
+    <strong>Wrap.</strong> Select the blocks that belong in a loop or an if block and Ctrl+click the
+    symbol: it wraps itself around them.
+  </li>
+  <li>
+    <strong>Save and share.</strong> File › Save writes an <code>.ns.svg</code> file. It is a
+    picture that shows anywhere, and AriadneNSD opens it again for editing. For worksheets and
+    homework there are Export as PNG…, Export as PDF… and Print… in the File menu. Copy Share Link
+    puts the whole diagram into a link you can send by mail or post in your course.
+  </li>
+</ol>
+<p>
+  Structorizer diagrams (<code>.nsd</code> files) open with File › Open…. Every keyboard shortcut
+  and a short tour are in the <a href="{{manual}}">user guide</a>.
+</p>
+
+<h2 id="examples">Classroom examples</h2>
+<p>
+  The structograms below come from the <a href="{{gallery}}">algorithm gallery</a>, which has twelve
+  classroom examples and many well-known algorithms. Each one opens in the editor, where you can
+  change it and download it as a picture.
+</p>
+<p>
+  <strong>Find the maximum</strong> combines a for loop with a one-sided if: it remembers the
+  largest number seen so far.
+</p>
+{{example maximum|Structogram “Find the maximum”: max starts as the first number; a for loop
+compares every other number with max and takes it when it is larger}}
+<p>
+  <strong>Leap year</strong> shows nested if blocks: divisible by 4, but by 100 only if also by 400.
+</p>
+{{example leap-year|Structogram “Leap year”: three nested if blocks test divisibility by 4, 100 and
+400}}
+<p><strong>Grades</strong> is a case block on the tens digit of the points.</p>
+{{example grades|Structogram “Grades”: a case block turns the points into a grade from A to F}}
+<p>
+  <strong>Number guessing</strong> needs a do-while loop, because there is nothing to check before
+  the first guess.
+</p>
+{{example number-guessing|Structogram “Number guessing”: a do-while loop asks for guesses until one
+hits the secret number; nested if blocks say “too small” or “too large”}}
+<p>
+  <strong>Bubble sort</strong> is two nested for loops around an if block that swaps two neighbours.
+</p>
+{{example bubble-sort|Structogram “Bubble sort”: two nested for loops with an if block inside that
+swaps a[j] and a[j+1] when a[j] is larger}}
+
+<h2 id="tips">Tips for good structograms</h2>
+<ul>
+  <li><strong>One block, one step.</strong> Do not put several things into one process block.</li>
+  <li>
+    <strong>Keep assignment and comparison apart.</strong> <code>←</code> assigns,
+    <code>=</code> compares. So <code>x ← x + 1</code> is a step and <code>x = 10</code> is a
+    condition.
+  </li>
+  <li>
+    <strong>Mark input and output.</strong> With “Input:” and “Output:” you see at once where the
+    program talks to the outside world.
+  </li>
+  <li>
+    <strong>Write conditions as statements.</strong> A condition is true or false, such as
+    <code>x ≥ 0</code>, not a question like “x positive?”.
+  </li>
+  <li>
+    <strong>Leave empty branches in place.</strong> A branch with nothing to do stays empty, but it
+    is drawn.
+  </li>
+  <li>
+    <strong>Split large structograms.</strong> When a structogram grows longer than a page, move
+    parts of it into subroutines.
+  </li>
+</ul>
+
+<h2 id="questions">Frequently asked questions</h2>
+<dl>
+  <dt>What is the difference between a structogram and a flowchart?</dt>
+  <dd>
+    A flowchart joins its symbols with arrows, and an arrow can lead anywhere. A structogram has no
+    arrows: it only knows sequence, decision and loop, nested inside each other. That is why it
+    turns into code almost line by line.
+  </dd>
+  <dt>How do I draw a for loop in a structogram?</dt>
+  <dd>
+    With the while loop's symbol; the header holds the range, such as
+    <code>for i from 1 to n</code>. See <a href="#for">For loop</a>.
+  </dd>
+  <dt>What program can I use to draw a structogram?</dt>
+  <dd>
+    AriadneNSD, for one, which runs in the browser without installation. Structorizer, a Java
+    program, is also widely used; AriadneNSD opens its <code>.nsd</code> files too.
+  </dd>
+  <dt>Is AriadneNSD free?</dt>
+  <dd>
+    Yes. It is open source (<a href="https://github.com/reddiana/AriadneNSD">GitHub</a>) and needs
+    no account.
+  </dd>
+  <dt>Are my diagrams uploaded?</dt>
+  <dd>
+    No. They stay in your browser until you save them as a file or share a link yourself. More in
+    the <a href="{{privacy}}">privacy policy</a>.
+  </dd>
+  <dt>Can I put a structogram into Word or a worksheet?</dt>
+  <dd>Yes. Export it as PNG or PDF, or insert the <code>.ns.svg</code> file as a picture.</dd>
+</dl>
+
+<p class="actions">
+  <a class="button fill" href="{{editor}}">Draw a structogram now</a>
+</p>
