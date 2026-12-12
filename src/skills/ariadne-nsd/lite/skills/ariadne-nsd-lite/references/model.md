@@ -4,7 +4,7 @@ The app applies both the shape and the rules (unique ids, no empty bodies, refer
 
 ## Fields
 
-Keys go in this order (the app writes them so; it reads any order). "May be left out" means the key is not written when it has that value.
+Fields go in this order (the app writes them so; it reads any order). "May be left out" means the field is not written when it has that value.
 
 | Node | Fields | May be left out |
 | --- | --- | --- |
@@ -25,16 +25,16 @@ Keys go in this order (the app writes them so; it reads any order). "May be left
 | Try | `id`, `kind: "try"`, `body`, `folds`, `catches` (one or more), `finally` (no `text`) | `finally` when there is none, `folds` when empty |
 | Catch (in `catches`) | `id`, `label` (the exception variable, may be `""`), `body`, `folds` | `folds` when empty |
 | Call | `id`, `kind: "call"`, `target`, `args`, `result`, `siteFolds` | `siteFolds` when empty (leave it to the app) |
-| `target` | `{"kind":"local","diagram":"d2"}` (a Method in this document) or `{"kind":"named","name":"print"}` (anything else) | nothing |
+| `target` | `{"kind":"local","diagram":"d2"}` (a Method in this document) or `{"kind":"named","name":"swap"}` (anything else) | nothing |
 | Fold region (in `folds`) | `id`, `first`, `last`, `name` | `name` when it has none |
 | `view` | `folded`, `opened`, `bands`, `resultSymbol` (`"←"` or `"="`) | nothing (write empty lists too) |
 
 ## Fold regions
 
-A fold region names a run of blocks in one body: `first` and `last` are the ids of its first and last block (the same id for one block). It is a field of the body's owner (the diagram, branch, arm or loop), next to `body`. Put its id in the `folded` list of `view` to show it folded, as one block with its name. The regions in one body must not overlap.
+A fold region names a sequence of blocks in one body: `first` and `last` are the ids of its first and last block (the same id for one block). It is a field of the body's owner (the diagram, branch, arm or loop), next to `body`. Put its id in the `folded` list of `view` to show it folded, as one block with its name. The regions in one body must not overlap.
 
 ```json
-{"format":"ariadne-nsd","version":3,"settings":{"textKind":"plain","theme":"default","headStyle":"title","locale":"en"},"diagrams":[{"id":"d1","head":{"kind":"method","text":"loadSettings(name)"},"body":[{"id":"b1","kind":"process","text":"open the settings file"},{"id":"b2","kind":"process","text":"take all its text"},{"id":"b3","kind":"process","text":"close the file"},{"id":"b4","kind":"process","text":"return the settings in the text"}],"folds":[{"id":"f1","first":"b1","last":"b3","name":"read the file"}]}],"view":{"folded":["f1"],"opened":[],"bands":true,"resultSymbol":"←"}}
+{"format":"ariadne-nsd","version":3,"settings":{"textKind":"plain","theme":"default","headStyle":"title","locale":"en"},"diagrams":[{"id":"d1","head":{"kind":"method","text":"average(scores)"},"body":[{"id":"b1","kind":"process","text":"add up the scores"},{"id":"b2","kind":"process","text":"count the scores"},{"id":"b3","kind":"process","text":"divide the sum by the count"},{"id":"b4","kind":"process","text":"give back the average"}],"folds":[{"id":"f1","first":"b1","last":"b3","name":"work out the average"}]}],"view":{"folded":["f1"],"opened":[],"bands":true,"resultSymbol":"←"}}
 ```
 
 ## Methods that call each other
@@ -50,9 +50,9 @@ Each function is a diagram with a `method` head. A call block with a `local` tar
 Branch labels replace "True"/"False". With `"locale":"ko"` the editor draws Korean words ("참", "거짓"); block text may be Korean in any locale.
 
 ```json
-{"format":"ariadne-nsd","version":3,"settings":{"textKind":"plain","theme":"default","headStyle":"shape","locale":"ko"},"diagrams":[{"id":"d1","head":{"kind":"event","text":"로그인 버튼을 누름"},"body":[{"id":"b1","kind":"if","text":"비밀번호가 맞나?","yes":{"id":"r1","label":"맞음","body":[{"id":"b2","kind":"process","text":"첫 화면으로"}]},"no":{"id":"r2","label":"틀림","body":[{"id":"b3","kind":"process","text":"오류를 보임"}]}}]}],"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}}
+{"format":"ariadne-nsd","version":3,"settings":{"textKind":"plain","theme":"default","headStyle":"shape","locale":"ko"},"diagrams":[{"id":"d1","head":{"kind":"event","text":"제출 버튼을 누름"},"body":[{"id":"b1","kind":"if","text":"답이 맞나?","yes":{"id":"r1","label":"맞음","body":[{"id":"b2","kind":"process","text":"다음 문제로"}]},"no":{"id":"r2","label":"틀림","body":[{"id":"b3","kind":"process","text":"힌트를 보임"}]}}]}],"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}}
 ```
 
 ## The view
 
-Copy `"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}` unless you fold regions (`folded` lists their ids). `opened` lists call blocks the user opened in place to see the callee; leave it as you found it when you edit a diagram you read. `bands: false` hides the colored bands of loops and branches.
+Copy `"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}` unless you fold regions (`folded` lists their ids). `opened` lists call blocks the user opened in place to see the callee; keep it as it was when you change a diagram the user gave you. `bands: false` hides the colored bands of loops and branches.
