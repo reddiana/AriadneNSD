@@ -188,10 +188,10 @@ const specs: ReadonlyArray<{ readonly id: string; readonly diagrams: LocalizedSp
       de: [
         method('Hauptprogramm', [
           'Eingabe: x, y',
-          ['call', 'größere(a, b)', 'x, y', 'm'],
+          ['call', 'maximum(a, b)', 'x, y', 'm'],
           'Ausgabe: m',
         ]),
-        method('größere(a, b)', [['if', 'a > b', ['Rückgabe: a'], ['Rückgabe: b']]]),
+        method('maximum(a, b)', [['if', 'a > b', ['Rückgabe: a'], ['Rückgabe: b']]]),
       ],
       en: [
         method('Main program', ['Input: x, y', ['call', 'larger(a, b)', 'x, y', 'm'], 'Output: m']),
@@ -207,7 +207,7 @@ const specs: ReadonlyArray<{ readonly id: string; readonly diagrams: LocalizedSp
     id: 'parallel',
     diagrams: {
       de: [
-        method('Kuchen backen', [
+        method('Backen', [
           ['parallel', '', [['Teig rühren'], ['Ofen vorheizen']]],
           'Kuchen backen',
         ]),

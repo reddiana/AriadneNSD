@@ -13,9 +13,9 @@
 <h2 id="what-is-a-structogram">What is a structogram?</h2>
 <p>
   Isaac Nassi and Ben Shneiderman introduced the diagram in 1973, and the German standard DIN 66261
-  fixed its symbols. A structogram describes what a program does without tying it to a programming
-  language, which is why it is taught in computer science classes and asked for in exams, especially
-  in Germany, Austria and Switzerland, where it is called a
+  later standardized its symbols (1985). A structogram describes what a program does without tying
+  it to a programming language, which is why it is taught in computer science classes and asked for
+  in exams, especially in Germany, Austria and Switzerland, where it is called a
   <em lang="de">Struktogramm</em>.
 </p>
 <p>Three rules are enough to read any structogram:</p>
@@ -53,12 +53,12 @@
     </tr>
     <tr>
       <td><a href="#if">If (decision)</a></td>
-      <td>one of two ways, depending on a condition</td>
+      <td>one of two paths, depending on a condition</td>
       <td><code>if … else</code></td>
     </tr>
     <tr>
       <td><a href="#case">Case (multiple choice)</a></td>
-      <td>one of several ways, depending on a value</td>
+      <td>one of several paths, depending on a value</td>
       <td><code>switch</code>, <code>match</code></td>
     </tr>
     <tr>
@@ -106,14 +106,14 @@ a + b, output sum}}
 
 <h3 id="if">If (decision)</h3>
 <p>
-  The if block chooses between two ways. The condition sits in the triangle at the top, the way for
-  “true” below it on the left and the way for “false” on the right. Afterwards both ways meet again,
-  and the diagram goes on below the if block.
+  The if block chooses between two paths. The condition sits in the triangle at the top, the path
+  for “true” below it on the left and the path for “false” on the right. Afterwards both paths meet
+  again, and the diagram goes on below the if block.
 </p>
 {{symbol if|Structogram of an if block: condition x ≥ 0, the true branch outputs “not negative”, the
 false branch “negative”}}
 <p>
-  When only one way has something to do, the other branch stays empty: an <code>if</code> without
+  When only one branch has something to do, the other stays empty: an <code>if</code> without
   <code>else</code>. The empty branch is still drawn.
 </p>
 {{symbol if-one-sided|Structogram of a one-sided if: when x < 0, x ← -x runs; the false branch is
@@ -121,9 +121,9 @@ empty}}
 
 <h3 id="case">Case (multiple choice)</h3>
 <p>
-  The case block picks one of several ways by the value of an expression. The expression sits at the
-  top, with one column for each value below it. The last column, “default”, takes every value that
-  has no column of its own. One case block replaces a chain of if blocks that all test the same
+  The case block picks one of several paths by the value of an expression. The expression sits at
+  the top, with one column for each value below it. The last column, “default”, takes every value
+  that has no column of its own. One case block replaces a chain of if blocks that all test the same
   variable.
 </p>
 {{symbol case|Structogram of a case block on the variable choice: 1 starts a new game, 2 loads a
@@ -141,7 +141,7 @@ saved game, 3 quits, default outputs “invalid choice”}}
 <h3 id="for">For loop (counting loop)</h3>
 <p>
   When the number of passes is known in advance, a for loop is drawn with the same symbol as the
-  while loop. The header says what is counted from where to where, for example
+  while loop. The header names the counter and its range, for example
   <code>for i from 1 to 10</code>. Counting up <code>i</code> is part of the header and is not drawn
   as a block of its own.
 </p>
@@ -161,8 +161,8 @@ output number}}
 <h3 id="endless">Endless loop</h3>
 <p>
   An endless loop has no condition and runs forever. Programs that should never stop by themselves
-  have one, such as a measuring device or the main loop of a game. The only way out is an exit
-  block.
+  have one, such as the software in a measuring device or the main loop of a game. The only way out
+  is an exit block.
 </p>
 {{symbol endless|Structogram of an endless loop: measure the temperature and show the temperature,
 repeated forever}}
@@ -201,7 +201,7 @@ then bake the cake}}
 </p>
 <ol>
   <li>
-    <strong>Settle the input and the output.</strong> What does the program get, and what should
+    <strong>Work out the input and the output.</strong> What does the program get, and what should
     come out? Here: an array of n numbers in, the sum and the average out.
   </li>
   <li>
@@ -211,8 +211,8 @@ then bake the cake}}
   <li>
     <strong>Find what repeats and what is decided.</strong> “Add them up” means adding each number
     once, so it is a loop. If you know the count, use a for loop; if the body must run at least
-    once, a do-while loop; otherwise a while loop. Where what happens depends on a condition, put an
-    if block: when n = 0 there is no average, because you cannot divide by zero.
+    once, a do-while loop; otherwise a while loop. Wherever the next step depends on a condition,
+    use an if block: when n = 0 there is no average, because you cannot divide by zero.
   </li>
   <li>
     <strong>Refine.</strong> Replace each rough step with exact blocks and put them into the loops
@@ -289,7 +289,7 @@ compares every other number with max and takes it when it is larger}}
 {{example number-guessing|Structogram “Number guessing”: a do-while loop asks for guesses until one
 hits the secret number; nested if blocks say “too small” or “too large”}}
 <p>
-  <strong>Bubble sort</strong> is two nested for loops around an if block that swaps two neighbours.
+  <strong>Bubble sort</strong> is two nested for loops around an if block that swaps two neighbors.
 </p>
 {{example bubble-sort|Structogram “Bubble sort”: two nested for loops with an if block inside that
 swaps a[j] and a[j+1] when a[j] is larger}}
@@ -308,7 +308,7 @@ swaps a[j] and a[j+1] when a[j] is larger}}
   </li>
   <li>
     <strong>Write conditions as statements.</strong> A condition is true or false, such as
-    <code>x ≥ 0</code>, not a question like “x positive?”.
+    <code>x ≥ 0</code>, not a question like “x not negative?”.
   </li>
   <li>
     <strong>Leave empty branches in place.</strong> A branch with nothing to do stays empty, but it

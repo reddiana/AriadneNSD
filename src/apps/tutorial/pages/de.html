@@ -19,7 +19,7 @@
 </p>
 <p>Drei Regeln genügen, um jedes Struktogramm zu lesen:</p>
 <ul>
-  <li>Man liest von oben nach unten. Jeder Schritt ist ein Rechteck, der Block.</li>
+  <li>Man liest von oben nach unten. Jeder Schritt steht in einem Rechteck, dem Strukturblock.</li>
   <li>
     Verzweigungen und Schleifen sind ebenfalls Rechtecke, und in ihnen stehen wieder Blöcke. Was
     zusammengehört, ist ineinander geschachtelt.
@@ -97,8 +97,8 @@
 <h3 id="anweisung">Anweisung und Sequenz</h3>
 <p>
   Die Anweisung ist ein einfaches Rechteck mit einem Schritt darin: eine Zuweisung, eine Eingabe,
-  eine Ausgabe oder eine Rechnung. Mehrere Anweisungen untereinander bilden eine Sequenz; sie werden
-  der Reihe nach von oben nach unten ausgeführt. Für die Zuweisung schreibt man meist
+  eine Ausgabe oder eine Berechnung. Mehrere Anweisungen untereinander bilden eine Sequenz; sie
+  werden der Reihe nach von oben nach unten ausgeführt. Für die Zuweisung schreibt man meist
   <code>←</code>, also <code>summe ← a + b</code>: „summe bekommt den Wert a + b“.
 </p>
 {{symbol sequence|Struktogramm einer Sequenz: drei Anweisungen untereinander, Eingabe von a und b,
@@ -114,8 +114,8 @@ summe ← a + b, Ausgabe der Summe}}
 {{symbol if|Struktogramm einer Verzweigung: Bedingung x ≥ 0, im Ja-Zweig die Ausgabe „nicht
 negativ“, im Nein-Zweig „negativ“}}
 <p>
-  Braucht nur ein Weg etwas zu tun, bleibt der andere Zweig leer. Das ist die einseitige Auswahl, im
-  Code ein <code>if</code> ohne <code>else</code>. Der leere Zweig wird trotzdem gezeichnet.
+  Ist nur in einem Zweig etwas zu tun, bleibt der andere Zweig leer. Das ist die einseitige Auswahl,
+  im Code ein <code>if</code> ohne <code>else</code>. Der leere Zweig wird trotzdem gezeichnet.
 </p>
 {{symbol if-one-sided|Struktogramm einer einseitigen Auswahl: ist x < 0, wird x ← -x ausgeführt, der
 Nein-Zweig ist leer}}
@@ -132,18 +132,19 @@ lädt einen Spielstand, 3 beendet das Programm, sonst die Ausgabe „ungültige 
 
 <h3 id="kopfgesteuerte-schleife">Kopfgesteuerte Schleife (while)</h3>
 <p>
-  Eine Schleife wiederholt die Blöcke, die in ihr stehen, den Schleifenrumpf. Bei der
-  kopfgesteuerten Schleife steht die Bedingung oben und wird vor jedem Durchlauf geprüft. Ist sie
-  schon am Anfang falsch, läuft der Rumpf kein einziges Mal. Achten Sie darauf, dass der Rumpf die
-  Bedingung irgendwann falsch macht, hier mit <code>i ← i + 1</code>; sonst endet die Schleife nie.
+  Eine Schleife wiederholt die Blöcke in ihrem Inneren, den Schleifenrumpf. Bei der kopfgesteuerten
+  Schleife steht die Bedingung oben und wird vor jedem Durchlauf geprüft. Ist sie schon am Anfang
+  falsch, läuft der Rumpf kein einziges Mal. Achten Sie darauf, dass die Bedingung durch den Rumpf
+  irgendwann falsch wird, hier mit <code>i ← i + 1</code>; sonst endet die Schleife nie.
 </p>
-{{symbol while|Struktogramm einer kopfgesteuerten Schleife: i ← 1, dann solange i ≤ 10 die Ausgabe
+{{symbol while|Struktogramm einer kopfgesteuerten Schleife: i ← 1, dann, solange i ≤ 10, die Ausgabe
 von i und i ← i + 1}}
 
 <h3 id="zaehlschleife">Zählschleife (for)</h3>
 <p>
-  Steht die Anzahl der Durchläufe vorher fest, schreibt man die Zählschleife mit demselben Symbol
-  wie die kopfgesteuerte Schleife. In den Kopf kommt, wovon bis wohin gezählt wird, zum Beispiel
+  Steht die Anzahl der Durchläufe vorher fest, zeichnet man die Zählschleife mit demselben Symbol
+  wie die kopfgesteuerte Schleife. In den Kopf kommt, welche Variable von welchem Start- bis zu
+  welchem Endwert zählt, zum Beispiel
   <code>für i von 1 bis 10</code>. Das Hochzählen von <code>i</code> steckt im Kopf und wird nicht
   als eigene Anweisung gezeichnet.
 </p>
@@ -157,7 +158,7 @@ von i und i ← i + 1}}
   Schreiben Sie die Bedingung eindeutig: als Fortsetzungsbedingung („solange zahl &lt; 0“) oder als
   Abbruchbedingung („bis zahl ≥ 0“, wie bei <code>repeat … until</code>).
 </p>
-{{symbol do-while|Struktogramm einer fußgesteuerten Schleife: Eingabe von zahl, wiederholt solange
+{{symbol do-while|Struktogramm einer fußgesteuerten Schleife: Eingabe von zahl, wiederholt, solange
 zahl < 0, danach die Ausgabe von zahl}}
 
 <h3 id="endlosschleife">Endlosschleife</h3>
@@ -185,8 +186,8 @@ Ende wiederholt}}
   doppelten Seitenlinien. Er führt das Unterprogramm mit den angegebenen Werten aus; das
   Unterprogramm selbst ist daneben als eigenes Struktogramm gezeichnet.
 </p>
-{{symbol call|Zwei Struktogramme: das Hauptprogramm liest x und y ein, ruft größere(a, b) mit x und
-y auf und gibt das Ergebnis m aus; das Unterprogramm größere(a, b) gibt die größere der beiden
+{{symbol call|Zwei Struktogramme: das Hauptprogramm liest x und y ein, ruft maximum(a, b) mit x und
+y auf und gibt das Ergebnis m aus; das Unterprogramm maximum(a, b) gibt die größere der beiden
 Zahlen zurück}}
 
 <h3 id="parallelverarbeitung">Parallelverarbeitung</h3>
@@ -200,8 +201,8 @@ nebeneinander, danach Kuchen backen}}
 
 <h2 id="schritt-fuer-schritt">Ein Struktogramm erstellen: Schritt für Schritt</h2>
 <p>
-  So gehen Sie von einer Aufgabe zum fertigen Struktogramm vor. Als Beispiel dient die Aufgabe
-  „Berechne die Summe und den Mittelwert von n Zahlen“.
+  So kommen Sie von der Aufgabe zum fertigen Struktogramm. Als Beispiel dient die Aufgabe „Berechne
+  die Summe und den Mittelwert von n Zahlen“.
 </p>
 <ol>
   <li>
@@ -277,13 +278,13 @@ jede Zahl, eine Verzweigung prüft n > 0 und berechnet nur dann den Mittelwert}}
 </p>
 <p>
   <strong>Maximum bestimmen</strong> verbindet eine Zählschleife mit einer einseitigen Auswahl: Die
-  größte bisher gesehene Zahl wird gemerkt.
+  bisher größte Zahl wird in max gespeichert.
 </p>
 {{example maximum|Struktogramm „Maximum bestimmen“: max ist zuerst die erste Zahl; eine Zählschleife
 vergleicht jede weitere Zahl mit max und übernimmt sie, wenn sie größer ist}}
 <p>
-  <strong>Schaltjahr</strong> zeigt verschachtelte Verzweigungen: durch 4 teilbar, durch 100 aber
-  nur, wenn auch durch 400.
+  <strong>Schaltjahr</strong> zeigt verschachtelte Verzweigungen: durch 4 teilbar, durch 100
+  teilbare Jahre aber nur, wenn sie auch durch 400 teilbar sind.
 </p>
 {{example leap-year|Struktogramm „Schaltjahr“: drei verschachtelte Verzweigungen prüfen die
 Teilbarkeit durch 4, 100 und 400}}
@@ -299,7 +300,7 @@ bis der Tipp die geheime Zahl trifft; verschachtelte Verzweigungen melden „zu 
 groß“}}
 <p>
   <strong>Bubblesort</strong> besteht aus zwei ineinander geschachtelten Zählschleifen und einer
-  Verzweigung, die zwei Nachbarn tauscht.
+  Verzweigung, die zwei benachbarte Elemente vertauscht.
 </p>
 {{example bubble-sort|Struktogramm „Bubblesort“: zwei verschachtelte Zählschleifen, darin eine
 Verzweigung, die a[j] und a[j+1] tauscht, wenn a[j] größer ist}}
@@ -320,7 +321,7 @@ Verzweigung, die a[j] und a[j+1] tauscht, wenn a[j] größer ist}}
   </li>
   <li>
     <strong>Bedingungen als Aussage schreiben.</strong> Eine Bedingung ist wahr oder falsch, etwa
-    <code>x ≥ 0</code>, keine Frage wie „x positiv?“.
+    <code>x ≥ 0</code>, keine Frage wie „x nicht negativ?“.
   </li>
   <li>
     <strong>Leere Zweige stehen lassen.</strong> Hat ein Zweig nichts zu tun, bleibt er leer, wird
