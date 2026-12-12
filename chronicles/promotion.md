@@ -29,6 +29,7 @@ draft: false
 - [ ] 2026-12-13 Bing Webmaster 확인 상태: 2026-12-12 Google Search Console에서 가져오기는 "성공"했으나, 먼저 수동으로 추가한 항목 때문에 `https://ariadnensd.com/`이 Not verified로 남음(화면에 그 항목을 지우는 버튼이 없음). 그대로면 Bing이 준 CNAME(이름은 Bing의 Add & verify site 화면에, 값 `verify.bing.com`)을 Cloudflare DNS에 DNS only로 넣고 Verify. 확인되면 Sitemaps에 `https://ariadnensd.com/sitemap.xml` 제출
 - [ ] 2026-12-15 Google Search Console: 0.10.5의 새 sitemap(앱 /de/ · /ko/, 갤러리 페이지)이 읽혔는지
 - [ ] 튜토리얼 배포 뒤 며칠: Search Console에서 `/tutorial/` · `/tutorial/de/` · `/tutorial/ko/`가 색인되었는지
+- [ ] 수시로(답이 올 때까지) Anthropic Directory 포털의 [Help and appeals](https://claude.ai/directory/manage/help): 가벼운 판 0.9.6의 이의 신청 CASE-00418125(2026-12-13, 정책 낱말 검사 "Files with commands or web addresses")와 Verified 요청 CASE-44465F27의 답. 답이 메일로 온다는 말은 문서에 없음. 이의 신청 중에는 `main`의 skill 단위를 바꾸지 않음(새 판이 이의 신청을 닫음)
 
 ## 올릴 곳과 순서
 

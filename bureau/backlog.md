@@ -165,7 +165,7 @@ MVP 뒤로 미뤄도 되는 것: 블록 글자의 종류 목록(MVP에서 미룬
 
 ## Claude skill
 
-- [ ] Anthropic Directory에 제출: 전체 판은 포털이 "스크립트는 Verified 조직만" · "256KiB 초과 파일"로 막아(2026-11-27, Verified 요청 CASE-44465F27은 답 없음), 스크립트 없는 가벼운 판 `ariadne-nsd-lite`(`src/skills/ariadne-nsd/lite/`)를 Directory에 내기로 함 → [[dr-0029-lite-skill-for-directory|DR-0029]]. 브랜치에서 포털 검증 7개 통과(2026-12-13). 남은 것: `main`에 merge한 뒤 기본 브랜치를 따르게 해서 제출(메인테이너 계정), 제출 뒤 안전 검사 · 정책 검토 결과 확인
+- [ ] Anthropic Directory에 제출: 전체 판은 포털이 "스크립트는 Verified 조직만" · "256KiB 초과 파일"로 막아(2026-11-27, Verified 요청 CASE-44465F27은 답 없음), 스크립트 없는 가벼운 판 `ariadne-nsd-lite`(`src/skills/ariadne-nsd/lite/`)를 Directory에 내기로 함 → [[dr-0029-lite-skill-for-directory|DR-0029]]. 2026-12-13 `main`에서 제출(자동 게시 켬, 18세 미만 사용자 있음). 보안 스캔은 통과했으나 정책 낱말 검사("Files with commands or web addresses")가 0.9.3~0.9.6을 거절해 0.9.6에 이의 신청 CASE-00418125를 보냄 → [[2026-12-13-01-skill-directory-lite]]. 남은 것: 답을 [Help and appeals](https://claude.ai/directory/manage/help)에서 확인(답이 올 때까지 `main`의 skill 단위를 바꾸지 않음). 받아들여지지 않으면 SKILL.md의 점이 든 이름(`json.dumps` · `max.ns.svg` 등)을 말로 풀어 다시 내 보기
 - [ ] skill references의 낡은 곳(두 판 공통, 테스트가 두 판을 맞춤): `code-to-blocks.md`의 for-each 줄이 없는 블록 종류 `for`를 씀(→ `while`, text `for each x in xs`), `model.md`의 `locale` 값에 `de`가 빠짐
 - [ ] claude.ai의 "플러그인 업로드"가 Release의 zip(스킬 폴더만 든 것)을 받는지 시험. 받지 않으면 zip을 플러그인 모양으로 바꿀지, 없앨지
 - [ ] 사용법 AI 꼭지에 데스크톱 앱의 `/plugin` 창 안내 한 줄
