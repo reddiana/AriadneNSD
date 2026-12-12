@@ -3,12 +3,14 @@ title: Claude skill
 tags:
   - design
 status: 초안
-updated: 2026-12-10
+updated: 2026-12-13
 ---
 
 # Claude skill
 
 Claude(claude.ai, Claude Code)가 NS 차트를 그리고 읽고 고치게 하는 스킬 `ariadne-nsd`입니다. 셸이 아닙니다. `editor`를 감싸지 않고, Claude가 모델 JSON을 쓰면 스킬의 스크립트가 앱의 코드(`core` · `fonts`, 웹 셸의 공유 링크 모듈)로 검증하고 `.ns.svg` 파일과 공유 URL을 생성합니다. 그래서 스킬이 만든 파일과 링크는 앱이 만든 것과 같고, AriadneNSD에서 그대로 열어 편집합니다.
+
+스킬은 두 판으로 배포합니다. 이 문서의 1~7장은 스크립트가 있는 **전체 판** `ariadne-nsd`(우리 플러그인 마켓플레이스)이고, Anthropic Directory에는 스크립트 없이 지시문만 든 **가벼운 판** `ariadne-nsd-lite`를 냅니다(8장).
 
 코드: `src/skills/ariadne-nsd` (→ [[0036-code-layout|ADR-0036]]), 구조와 배포를 정한 과정 → [[0050-claude-skill-bundle-and-distribution|ADR-0050]]
 
@@ -44,6 +46,11 @@ src/skills/ariadne-nsd/
       SKILL.md
       references/         model.md, code-to-blocks.md, editing.md
       scripts/nsd.mjs     built, committed
+  lite/                   the lite plugin for the Anthropic Directory (chapter 8)
+    .claude-plugin/plugin.json
+    skills/ariadne-nsd-lite/
+      SKILL.md
+      references/         model.md, code-to-blocks.md, editing.md
 .claude-plugin/marketplace.json   (repository top) the plugin marketplace
 .github/workflows/release.yml     attaches the zip to each GitHub Release
 ```
@@ -128,6 +135,9 @@ src/skills/ariadne-nsd/
 | 커밋한 `nsd.mjs`가 지금 소스의 빌드이고(압축한 글꼴 · wasm은 디코딩해서 비교), 빈 폴더에서 `node`만으로 실행된다 | [[99-test-list#^t-skills-ariadne-nsd-src-bundle-test-ts\|T-1472]], [[99-test-list#^t-skills-ariadne-nsd-src-bundle-test-ts\|T-1473]] |
 | 마켓플레이스가 플러그인을, 플러그인이 `SKILL.md`를 가리키고, 플러그인의 버전이 패키지의 버전과 같다 | [[99-test-list#^t-skills-ariadne-nsd-src-plugin-test-ts\|T-1474]] |
 | 스킬 폴더의 `OFL.txt` · `LICENSE` · `NOTICE`가 원본과 같은 바이트이고 zip에 들어 있다 | [[99-test-list#^t-skills-ariadne-nsd-src-plugin-test-ts\|T-1475]] |
+| 가벼운 판에 스크립트 · 프로그램이 없고, 우리 마켓플레이스에 실리지 않으며, 버전이 패키지와 같다 | [[99-test-list#^t-skills-ariadne-nsd-src-lite-test-ts\|T-3088]] |
+| 가벼운 판의 모델 JSON 개요 · 블록 표 · 규칙 · 예시와 `code-to-blocks.md`가 전체 판과 같은 글이다 | [[99-test-list#^t-skills-ariadne-nsd-src-lite-test-ts\|T-3089]] |
+| 가벼운 판의 JSON 예제가 앱의 파서로 열리고, 예시 링크가 `SKILL.md`의 인코딩 규칙대로 만든 것과 같으며 웹 셸이 연다 | [[99-test-list#^t-skills-ariadne-nsd-src-lite-test-ts\|T-3090]] |
 
 `core`나 공유 링크 모듈이 바뀌어 `nsd.mjs`가 최신 상태가 아니면 [[99-test-list#^t-skills-ariadne-nsd-src-bundle-test-ts|T-1472]]가 실패합니다. 그때는 `pnpm --filter @ariadne-nsd/skill build`로 다시 빌드해 함께 커밋합니다.
 
@@ -138,6 +148,7 @@ src/skills/ariadne-nsd/
 | claude.ai | 이 저장소가 플러그인 마켓플레이스 `ariadne-nsd` | 플러그인 화면의 추가 › 마켓플레이스 추가 › 저장소에서 추가에 `reddiana/AriadneNSD`, 그다음 AriadneNSD 플러그인을 추가. 설정 › 기능의 "코드 실행 및 파일 생성"이 켜져 있어야 한다 |
 | Claude Code | 이 저장소가 플러그인 마켓플레이스 `ariadne-nsd` | `/plugin marketplace add reddiana/AriadneNSD`, 그다음 `/plugin install ariadne-nsd@ariadne-nsd` |
 | zip | GitHub Release의 파일 `ariadne-nsd.zip`(맨 위에 폴더 `ariadne-nsd/`, 그 안에 `SKILL.md`) | 스킬 폴더를 손으로 설치하는 곳에 쓴다 |
+| Anthropic Directory | 가벼운 판 `lite/`(8장). 포털에 저장소와 폴더를 등록하고, 포털이 기본 브랜치의 새 커밋을 가져와 검사한다 | claude.ai · Claude Code의 플러그인 검색에서 AriadneNSD Lite를 추가 |
 | Claude Code (수동) | 스킬 폴더 그대로 | `plugin/skills/ariadne-nsd/`를 `~/.claude/skills/ariadne-nsd/`(또는 프로젝트의 `.claude/skills/`)에 복사 |
 
 사용자에게는 사용법(`/manual/`, `/manual/ko/`, `/manual/de/`)의 "Claude skill" 꼭지(`#claude-skill`)가 요청의 예(A · B · C마다 하나)와 두 설치 방법, 결과를 AriadneNSD에서 여는 법을 안내합니다(원본 `src/apps/manual/pages/ref-en.html` · `ref-ko.html`).
@@ -147,3 +158,23 @@ src/skills/ariadne-nsd/
 **플러그인 마켓플레이스:** claude.ai와 Claude Code가 같은 마켓플레이스를 읽습니다. 저장소 맨 위의 `.claude-plugin/marketplace.json`이 마켓플레이스 `ariadne-nsd`를 정의하고, 플러그인 하나 `ariadne-nsd`의 `source`가 `./src/skills/ariadne-nsd/plugin`(저장소 맨 위 기준의 상대 경로)입니다. 플러그인의 manifest는 `plugin/.claude-plugin/plugin.json`이고, Claude Code는 플러그인의 `skills/<이름>/SKILL.md`에서 스킬을 찾습니다. 설치하면 Claude Code가 플러그인 폴더를 자기 캐시로 복사하므로, 스킬이 쓰는 파일은 모두 플러그인 폴더 안에 있어야 합니다. 플러그인 폴더에는 표시 이름 `displayName`(`AriadneNSD`, 없으면 claude.ai가 "Ariadne nsd"로 보임), 아이콘 `.claude-plugin/icon.png`(로고 큰 판의 1024px PNG, `scripts/make-icon.mjs`로 만듦, 시안 M78), Anthropic Directory 심사와 사용자를 위한 영어 안내 `README.md`(실행하는 것, 네트워크와 데이터 수집이 없음, 큰 스크립트의 까닭)가 있습니다.
 
 **버전:** 스킬은 자기 버전을 갖습니다(`package.json`과 `plugin.json`이 같은 값, 웹이나 제품의 버전과 따로 감). 스킬이 번들하는 `core` · `fonts`의 버전이 바뀌었거나 웹의 공유 링크 모듈과 스킬의 코드가 바뀌면 오릅니다. `editor`는 번들하지 않으므로 그 변경으로는 오르지 않습니다(→ [[0063-versions-per-shell-and-core|ADR-0063]] · [[0064-version-per-package|ADR-0064]], 판을 내는 순서 → `src/README.md`). 버전은 `plugin.json`에만 기록하고 마켓플레이스의 항목에는 기록하지 않습니다(Claude Code는 둘이 다르면 `plugin.json`을 따름). Claude Code의 사용자는 `plugin.json`의 버전이 바뀔 때 업데이트를 받으므로, 같은 버전 안에서 `main`에 들어간 변경은 다음 판까지 사용자에게 전달되지 않습니다.
+
+## 8. 가벼운 판
+
+Anthropic Directory는 스크립트를 Verified 조직에게만 받으므로, Directory에는 스크립트 없는 판을 따로 냅니다(→ [[dr-0029-lite-skill-for-directory|DR-0029]]). 폴더는 `src/skills/ariadne-nsd/lite/`, 플러그인 id와 skill 이름은 `ariadne-nsd-lite`, 표시 이름은 "AriadneNSD Lite"입니다. 우리 마켓플레이스(`.claude-plugin/marketplace.json`)에는 싣지 않습니다. `plugin.json`에는 Directory의 등록 정보에 보이는 개인정보 처리방침(`privacyPolicyUrl`, 사이트의 `/privacy/` → [[06-web#5.3 개인정보 처리방침]])과 문서(`documentationUrl`, 사용법의 `#claude-skill`) 주소를 둡니다.
+
+| | 전체 판 `ariadne-nsd` | 가벼운 판 `ariadne-nsd-lite` |
+| --- | --- | --- |
+| 들어 있는 것 | `SKILL.md`, references, `nsd.mjs`, 라이선스 | `SKILL.md`, references, 라이선스(프로그램 없음) |
+| 검증 | `check`(앱의 파서) | 없음. `SKILL.md`의 규칙과 "링크를 주기 전에" 목록을 Claude가 따르고, 틀리면 링크를 열 때 앱이 알린다 |
+| 만드는 링크 | `#ns1.d.`(앱과 같은 압축 링크) | `#ns1.u.`(봉투 JSON의 percent-encoding, [[01-requirements#^r-web\|R-WEB-10]]) |
+| 링크의 인코딩 | 스크립트 | 코드를 실행할 수 있으면 한 줄(`urllib.parse.quote(text, safe="-_.!~*'")`, 또는 `encodeURIComponent`에 `(` `)`까지), 없으면 손으로(문자표, 괄호 수 세기) |
+| 읽는 것 | 링크(`d` · `j` · `u`), `.ns.svg`, 모델 JSON | `u` · `j` 링크, `.ns.svg`(`<metadata>`의 모델 JSON), 모델 JSON. `d` 링크는 코드를 실행할 수 있을 때만 `zlib`으로 푼다 |
+| `.ns.svg` | `save`로 만듦 | 만들지 않음. 사용자가 링크를 열어 앱에서 저장한다 |
+| 다음 id | `check`가 출력 | 접두어마다 가장 큰 번호 + 1 |
+
+`(` `)`까지 인코딩하는 것은 링크가 마크다운 링크 `[…](…)` 안에서 끊기지 않게 하기 위해서입니다. 이 규칙으로 만든 예시 링크는 `/llms.txt`의 예시 링크와 같은 글자입니다.
+
+두 판의 `SKILL.md`와 references는 따로 씁니다. 같아야 하는 부분(모델 JSON의 개요, 블록 표, 규칙의 본문, 두 예시, `code-to-blocks.md`)은 [[99-test-list#^t-skills-ariadne-nsd-src-lite-test-ts|T-3089]]가 글자 그대로 비교하므로, 한쪽을 고치면 다른 쪽도 같이 고칩니다. `model.md` · `editing.md`는 `check` 대신 손으로 하는 검사와 다음 id를 적은 가벼운 판의 글입니다. 가벼운 판의 설명과 README는 `.ns.svg` · 검증 · 짧은 링크가 필요한 사용자에게 전체 판(우리 마켓플레이스)을 안내합니다.
+
+버전은 전체 판과 같은 값입니다(`lite/.claude-plugin/plugin.json`, [[99-test-list#^t-skills-ariadne-nsd-src-lite-test-ts|T-3088]]이 비교). Directory는 포털에 등록한 브랜치(`main`)를 약 6시간마다 다시 가져와 검사하므로, 가벼운 판은 `main`에 들어간 때 Directory에 전달됩니다.

@@ -1,0 +1,13 @@
+{
+  "name": "ariadne-nsd-lite",
+  "displayName": "AriadneNSD Lite",
+  "version": "0.9.3",
+  "description": "Draw, read, explain and edit Nassi–Shneiderman diagrams (NS diagrams) as AriadneNSD share links that open in the browser. Instructions only, no scripts.",
+  "author": { "name": "reddiana", "url": "https://github.com/reddiana" },
+  "homepage": "https://ariadnensd.com/",
+  "documentationUrl": "https://ariadnensd.com/manual/#claude-skill",
+  "privacyPolicyUrl": "https://ariadnensd.com/privacy/",
+  "repository": "https://github.com/reddiana/AriadneNSD",
+  "license": "Apache-2.0",
+  "keywords": ["nassi-shneiderman", "ns-diagram", "structogram", "diagram", "flowchart"]
+}

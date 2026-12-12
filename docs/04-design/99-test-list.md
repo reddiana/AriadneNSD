@@ -22,11 +22,11 @@ status: 생성됨
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 150 | - | 231 |
 | [[#5. 파일\|파일]] | 14 | 173 | 312 | - | 499 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 6 | 27 | - | 33 |
-| [[#7. Claude skill\|Claude skill]] | - | - | 20 | - | 20 |
+| [[#7. Claude skill\|Claude skill]] | - | - | 23 | - | 23 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 180 | - | 182 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 310 | 1552 | 5 | 1949 |
+| 합계 | 82 | 310 | 1555 | 5 | 1952 |
 
 ## 읽는 법
 
@@ -3172,7 +3172,7 @@ Obsidian에 넣는 편집기의 목록 (ADR-0033). Vitest · 테스트 4개.
 
 ## 7. Claude skill
 
-Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 파일과 공유 링크를 만들고 읽는지, 빌드한 스크립트가 지금의 소스와 같고 Node만으로 실행되는지, SKILL.md의 예제가 열리는지 → [[01-requirements#2.6 Claude skill]]. 파일 5개, 테스트 20개.
+Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 파일과 공유 링크를 만들고 읽는지, 빌드한 스크립트가 지금의 소스와 같고 Node만으로 실행되는지, SKILL.md의 예제가 열리는지 → [[01-requirements#2.6 Claude skill]]. 파일 6개, 테스트 23개.
 
 ### [단위] `skills/ariadne-nsd/src/bundle.test.ts`
 
@@ -3215,6 +3215,18 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | T-1463 | 문서 이름을 첫 Method에서 짓고 다음 빈 id를 센다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
 
 ^t-skills-ariadne-nsd-src-engine-test-ts
+
+### [단위] `skills/ariadne-nsd/src/lite.test.ts`
+
+The lite skill (lite/, plugin ariadne-nsd-lite) for the Anthropic Directory, which takes scripts only from Verified organizations. Vitest · 테스트 3개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3088 | the lite plugin holds only text and its own SKILL.md, is not in our marketplace, and has the package’s version | [[01-requirements#^r-skill\|R-SKILL-01]] |
+| T-3089 | the lite skill’s model JSON, block table, rules and examples are the full skill’s text | [[01-requirements#^r-skill\|R-SKILL-01]] |
+| T-3090 | every JSON example in the lite skill opens, and its link is the example’s envelope encoded as SKILL.md says and opens in the app | [[01-requirements#^r-skill\|R-SKILL-01]], [[01-requirements#^r-web\|R-WEB-10]] |
+
+^t-skills-ariadne-nsd-src-lite-test-ts
 
 ### [단위] `skills/ariadne-nsd/src/plugin.test.ts`
 
