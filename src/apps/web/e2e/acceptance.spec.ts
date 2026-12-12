@@ -15,6 +15,7 @@ import {
   acceptDownloadName,
   onThisComputer,
   openApp,
+  pageTitle,
   placesModal,
   outline,
   press,
@@ -718,7 +719,8 @@ test.describe('Korean screen', () => {
     page,
   }) => {
     await openApp(page);
-    await expect(page).toHaveTitle('제목 없음.ns.svg – AriadneNSD');
+    // The English page's title stays until the document changes (06-web 5.4).
+    await expect(page).toHaveTitle(pageTitle);
     await expect(selection(page)).toHaveText('빈 블록');
     await press(page, 'a', 'i');
     await typeText(page, '조건');

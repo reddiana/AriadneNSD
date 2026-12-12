@@ -423,7 +423,7 @@ describe('web shell', () => {
     expect(titles.at(-1)).toBe('● Untitled.ns.svg – AriadneNSD');
   });
 
-  it('T-3050 · UX SR2: a new, unchanged untitled document keeps the page title; an edit shows the name', async () => {
+  it('T-3050 · UX SR2: the new document of the start keeps the page title until the first change, and it never comes back', async () => {
     const { shell, editor, titles } = setup({ pageTitle: 'Struktogramm online erstellen' });
     await shell.start(editor);
     expect(titles.at(-1)).toBe('Struktogramm online erstellen');

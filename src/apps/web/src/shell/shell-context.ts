@@ -30,8 +30,7 @@ export type WebShellOptions = {
   readonly setTitle: (title: string) => void;
   /**
    * The title the page was served with, the one search engines list (06-web 5.4). The tab keeps it
-   * while the document is a new, unchanged one with the untitled name; any other document shows
-   * its own name.
+   * until the first change (an edit, a save, another document); after that it shows the name.
    */
   readonly pageTitle?: string;
   readonly log: (detail: string) => void;
