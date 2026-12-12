@@ -1751,10 +1751,10 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-3002 | 깊은 페이지의 상대 경로는 파일, 로고, 앱, 사용 설명서, 개인정보 처리방침과 다른 페이지에 닿는다 | - |
 | T-3003 | "이렇게 동작합니다" 부분은 그 글이 있는 항목의 페이지 HTML에 들어 있고, 거기서만 보인다 | - |
 | T-3004 | 목록 페이지은 소개 h1을 두고 버블 정렬을 보이며, 알고리즘 페이지은 제목을 목록으로 돌아가는 작은 줄로 둔다 | - |
-| T-3060 | the main picture has its src in the HTML on list pages and algorithm pages, without a <noscript> copy | - |
-| T-3061 | a list page has a CollectionPage JSON-LD with an ItemList of every algorithm page | - |
-| T-3062 | an algorithm page has JSON-LD with an ImageObject of its .ns.svg file and a breadcrumb back to the list page | - |
-| T-3063 | the JSON-LD cannot close its script tag: "<" in the text is escaped as \\u003c | - |
+| T-3060 | 목록 페이지와 알고리즘 페이지의 큰 그림은 HTML에 src가 있고, <noscript> 사본은 없다 | - |
+| T-3061 | 목록 페이지에는 모든 알고리즘 페이지의 ItemList를 담은 CollectionPage JSON-LD가 있다 | - |
+| T-3062 | 알고리즘 페이지에는 그 .ns.svg 파일의 ImageObject와 목록 페이지로 가는 경로 줄을 담은 JSON-LD가 있다 | - |
+| T-3063 | JSON-LD는 자기 script 태그를 닫을 수 없다: 글 속의 "<"는 `\\u003c`로 바뀐다 | - |
 
 ^t-apps-gallery-build-test-ts
 
@@ -1792,7 +1792,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [단위] `apps/tutorial/build.test.ts`
 
-The tutorial's build and the Structorizer alternative page built with it. Vitest · 테스트 12개.
+튜토리얼의 빌드와 함께 빌드되는 Structorizer 대안 페이지. Vitest · 테스트 12개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1801,13 +1801,13 @@ The tutorial's build and the Structorizer alternative page built with it. Vitest
 | T-3036 | 공유 링크는 모두 다이어그램을 담아 편집기를 열고, 기호 그림 파일은 모든 언어로 있다 | - |
 | T-3037 | 자리표시자가 링크 달린 그림이 되고, 목차에 h2 제목이 나온다 | - |
 | T-3038 | 모르는 자리표시자, 모르는 id, id 없는 h2, 남은 "{{"가 있으면 빌드가 실패한다 | - |
-| T-3080 | each tutorial page has one JSON-LD Article that is a LearningResource, with the page’s h1, description, language and address | - |
-| T-3081 | the FAQPage holds every question of the page’s list, each answer as plain text | - |
-| T-3082 | a "<" in a question is escaped as \\u003c in the JSON-LD, and a page without a list has no FAQPage | - |
-| T-3083 | the English and German pages have their language, title, description, canonical, hreflang en · de · x-default and social tags | - |
-| T-3084 | every relative link on the alternative pages resolves, and the tutorial’s English and German questions link to them | - |
-| T-3085 | each alternative page has one JSON-LD WebPage about the AriadneNSD application | - |
-| T-3086 | {{alternative}} fails the build on a page whose language has no alternative page | - |
+| T-3080 | 튜토리얼 페이지마다 LearningResource이기도 한 JSON-LD Article이 하나 있고, 페이지의 h1 · 설명 · 언어 · 주소를 담는다 | - |
+| T-3081 | FAQPage는 페이지 목록의 질문을 모두 담고, 답은 저마다 일반 텍스트다 | - |
+| T-3082 | 질문 속의 "<"는 JSON-LD에서 `\\u003c`로 바뀌고, 질문 목록이 없는 페이지에는 FAQPage가 없다 | - |
+| T-3083 | 영어 · 독일어 페이지에 언어 · 제목 · 설명 · canonical · hreflang en · de · x-default와 소셜 태그가 있다 | - |
+| T-3084 | 대안 페이지의 모든 상대 링크가 이어지고, 튜토리얼의 영어 · 독일어 질문이 그 페이지로 링크한다 | - |
+| T-3085 | 대안 페이지마다 AriadneNSD 앱에 관한 JSON-LD WebPage가 하나 있다 | - |
+| T-3086 | 대안 페이지가 없는 언어의 페이지에서 `{{alternative}}`는 빌드를 실패시킨다 | - |
 
 ^t-apps-tutorial-build-test-ts
 
@@ -1830,11 +1830,11 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 | T-3024 | 영어 페이지은 제목, 설명, canonical 주소와 모든 hreflang 링크를 가진다 | - |
 | T-3025 | 언어 페이지은 lang, 제목, 설명, canonical 주소를 바꾸고 base를 정한다 | - |
 | T-3026 | 개발 서버와 빌드한 사이트는 /de/ · /ko/에 해당 언어의 페이지으로 답한다 | - |
-| T-3041 | the titles and descriptions of the three front pages are the decided ones, each with the sentence for AI assistants | [[ux-decisions\|UX SR2]] |
-| T-3042 | the English loading screen is the front page introduction of front-intro.ts, with the links and the loading line | [[ux-decisions\|UX SR2]] |
-| T-3043 | /de/ and /ko/ show the introduction, links and loading line in their language, and keep the boot script and the parts for AI | [[ux-decisions\|UX SR2]] |
-| T-3044 | the links of the introduction lead to the tutorial, gallery and user guide in the page’s language, under the base of the language pages | [[ux-decisions\|UX SR2]] |
-| T-3045 | every front page has valid JSON-LD of the app and the site, in its language and with its own address | [[ux-decisions\|UX SR2]] |
+| T-3041 | 세 첫 화면의 제목 · 설명은 정한 것이고, 저마다 AI 안내 문장이 붙는다 | [[ux-decisions\|UX SR2]] |
+| T-3042 | 영어 로딩 화면은 front-intro.ts의 첫 화면 소개 글이고, 링크와 불러오는 줄이 있다 | [[ux-decisions\|UX SR2]] |
+| T-3043 | `/de/` · `/ko/`는 소개 글 · 링크 · 불러오는 줄을 그 언어로 보이고, 시작 스크립트와 AI를 위한 부분은 그대로 둔다 | [[ux-decisions\|UX SR2]] |
+| T-3044 | 소개 글의 링크는 언어 페이지의 base 아래에서 그 페이지 언어의 튜토리얼 · 갤러리 · 사용법으로 간다 | [[ux-decisions\|UX SR2]] |
+| T-3045 | 첫 화면마다 앱과 사이트의 올바른 JSON-LD가 그 언어와 자기 주소로 있다 | [[ux-decisions\|UX SR2]] |
 
 ^t-apps-web-scripts-site-languages-test-ts
 
@@ -1862,7 +1862,7 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 | T-3028 | 더한 페이지마다 자기 언어들의 대체 주소를 달고, x-default는 영어 페이지이다 | - |
 | T-3029 | 갤러리 페이지은 세 언어 모두에 있을 때만 목록에 오른다 | - |
 | T-3030 | robots.txt는 모두 허용하고 sitemap을 알리며, 다시 실행해도 달라지지 않는다 | - |
-| T-3087 | the Structorizer alternative is listed in English and German, each with the other as alternate and no Korean page | - |
+| T-3087 | Structorizer 대안은 영어 · 독일어로 실리고, 서로를 alternate로 가리키며 한국어 페이지는 없다 | - |
 
 ^t-apps-web-scripts-site-sitemap-test-ts
 
@@ -2009,13 +2009,13 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [단위] `packages/editor/src/ui/examples-modal.test.tsx`
 
-The examples modal's welcome with the front page introduction (UX SR2, layout W1). Vitest + happy-dom · 테스트 3개. 파일 전체가 확인하는 것: [[ux-decisions|UX SR2]].
+첫 화면 소개 글이 든 예제 모달의 환영(UX SR2, 배치 W1). Vitest + happy-dom · 테스트 3개. 파일 전체가 확인하는 것: [[ux-decisions|UX SR2]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3046 | the welcome with an introduction has its h1, two sentences, links in a new tab, then an h2 and the lead over the examples | [[ux-decisions\|UX SR2]] |
-| T-3047 | without an introduction (Obsidian) the welcome is as before, and the menu mode never shows one | [[ux-decisions\|UX SR2]] |
-| T-3048 | a first visit gets the introduction in the screen language; closed, it is welcomed once and Help › Examples… shows the examples only | [[ux-decisions\|UX SR2]] |
+| T-3046 | 소개 글이 든 환영 창에는 h1, 두 문장, 새 탭 링크가 있고, 그 뒤 예제 위에 h2와 안내 문장이 온다 | [[ux-decisions\|UX SR2]] |
+| T-3047 | 소개 글이 없으면(Obsidian) 환영 창은 예전 그대로이고, 메뉴 모드는 소개 글을 보이지 않는다 | [[ux-decisions\|UX SR2]] |
+| T-3048 | 첫 방문은 화면 언어의 소개 글을 받고, 닫으면 환영은 한 번뿐이며 도움말 › 예제…는 예제만 보인다 | [[ux-decisions\|UX SR2]] |
 
 ^t-packages-editor-src-ui-examples-modal-test-tsx
 
@@ -2168,7 +2168,7 @@ The examples modal's welcome with the front page introduction (UX SR2, layout W1
 | --- | --- | :---: |
 | T-0344 | 03-editor 6.1: 명령 목록에 새로 만들기 · 열기 · 최근 파일 · 내보내기를 더한다 | - |
 | T-0345 | 탭 제목에 이름과 ●를 보인다 | [[ux-decisions\|UX W3]] |
-| T-3050 | a new, unchanged untitled document keeps the page title; an edit shows the name | [[ux-decisions\|UX SR2]] |
+| T-3050 | 고치지 않은 "제목 없음" 새 문서는 페이지의 제목을 지키고, 고치면 문서 이름을 보인다 | [[ux-decisions\|UX SR2]] |
 | T-0346 | 모델이 없는 SVG는 문서를 바꾸지 않고, 이유를 알린다 | [[01-requirements#^r-web\|R-WEB-02]] |
 | T-0347 | 저장한 파일을 열고 브라우저 사본으로 목록에 올린다 | [[01-requirements#^r-web\|R-WEB-02]], [[01-requirements#^r-exp\|R-EXP-04]] |
 | T-0348 | 편집하고 0.5초 뒤에 로컬 백업을 쓰고, 저장하면 삭제한다 | [[01-requirements#^r-web\|R-WEB-03]] |
@@ -2566,11 +2566,11 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 
 ### [단위] `apps/web/src/front-intro.test.ts`
 
-The front page introduction (UX SR2). Vitest · 테스트 1개. 파일 전체가 확인하는 것: [[ux-decisions|UX SR2]].
+첫 화면 소개 글(UX SR2). Vitest · 테스트 1개. 파일 전체가 확인하는 것: [[ux-decisions|UX SR2]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3049 | every screen language has the introduction for the welcome, its links on the pages the Help menu opens | [[ux-decisions\|UX SR2]] |
+| T-3049 | 모든 화면 언어에 환영 창의 소개 글이 있고, 그 링크는 도움말 메뉴가 여는 페이지로 간다 | [[ux-decisions\|UX SR2]] |
 
 ^t-apps-web-src-front-intro-test-ts
 
