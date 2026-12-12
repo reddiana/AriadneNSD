@@ -218,3 +218,4 @@ updated: 2026-12-02
 - [[2026-12-12-05-struktogramm-tutorial|2026-12-12 회의실: Struktogramm 튜토리얼 페이지]]
 - [[2026-12-12-06-tutorial-push|2026-12-12 상황실: 튜토리얼의 push 전 검사와 0.10.6]]
 - [[2026-12-12-07-site-header-logo|2026-12-12 사이트 머리의 로고]]
+- [[2026-12-12-08-search-front-intro|2026-12-12 회의실: 검색 노출 둘째 판(첫 화면 소개 · JSON-LD · Structorizer 대안)]]
