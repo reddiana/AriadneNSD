@@ -66,9 +66,6 @@ p {
 .brand img {
   display: block;
 }
-.brand img:first-child {
-  border-radius: 6px;
-}
 .links {
   display: flex;
   gap: 4px 18px;

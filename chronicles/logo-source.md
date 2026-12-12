@@ -48,6 +48,7 @@ AriadneNSD의 로고는 크노소스 궁전의 벽화 "푸른 옷의 여인들"�
 | `diary/assets/2026-10-10-logo-aegean-lady.svg` | 큰 판 (32px부터) |
 | `diary/assets/2026-10-10-logo-aegean-lady-rounded.svg` | 큰 판, 모서리를 둥글게 자른 것 (README용) |
 | `diary/assets/2026-10-10-logo-aegean-lady-tiny.svg` | 작은 판 (16~24px) |
+| `diary/assets/2026-12-12-logo-aegean-lady-rounded-min.svg` | 모서리를 둥글게 자른 큰 판의 좌표를 정수로 줄인 것(`2026-11-26-logo-minify.mjs`, 자릿수 0). 편집기의 정보 창(`about-logo.ts`)의 것과 같고, 사이트의 머리가 쓴다 |
 | `diary/assets/2026-10-10-logo-trace-fresco.py` | 2~3단계를 하는 스크립트 |
 | `diary/assets/2026-10-10-logo-trace-small.py` | 5단계를 하는 스크립트 |
 

@@ -5,6 +5,10 @@ import { describe, expect, it } from 'vitest';
 import privacyDe from '../privacy/de/index.html?raw';
 import privacyEn from '../privacy/index.html?raw';
 import privacyKo from '../privacy/ko/index.html?raw';
+import logoCopy from '../privacy/logo-large.svg?raw';
+import wordmarkCopy from '../privacy/wordmark.svg?raw';
+import logo from '../../../../diary/assets/2026-12-12-logo-aegean-lady-rounded-min.svg?raw';
+import wordmark from '../../../../diary/assets/2026-10-11-wordmark-n1-warm-grey.svg?raw';
 import { privacyUrl } from './app';
 
 const pages = [
@@ -52,6 +56,24 @@ describe('privacy pages', () => {
     expect(flat(pages[0].html)).toContain('the German version prevails');
     expect(flat(pages[1].html)).toContain('maßgeblich ist die deutsche Fassung');
     expect(flat(pages[2].html)).toContain('독일어판이 원본');
+  });
+
+  it('T-3040: the header shows the large picture logo and the word logo, as the gallery, tutorial and user guide do', () => {
+    for (const page of pages) {
+      const up = page.lang === 'en' ? '' : '../';
+      // The brand link as Prettier wraps it: the two pictures, nothing else.
+      const brand = /<a class="brand"[^>]*>([\s\S]*?)<\/a>/.exec(page.html)?.[1] ?? '';
+      const pictures = [...brand.matchAll(/<img\s([^>]*?)\s*\/>/g)].map((match) =>
+        flat(match[1] ?? ''),
+      );
+      expect(pictures).toEqual([
+        `src="${up}logo-large.svg" width="36" height="36" alt=""`,
+        `class="word" src="${up}wordmark.svg" width="149" height="19" alt="AriadneNSD"`,
+      ]);
+    }
+    // The files beside the pages are copies of the logos in diary/assets (DR-0006).
+    expect(logoCopy).toBe(logo);
+    expect(wordmarkCopy).toBe(wordmark);
   });
 
   it('T-2463: the controller is the operator’s name and report@ariadnensd.com, no other address', () => {
