@@ -1,7 +1,7 @@
 // Document Settings (UX W5): the settings saved in the file, such as the language of drawn labels.
 import { expect, test } from './fixtures';
 
-import { canvas, drawnText, openApp, press } from './support';
+import { canvas, drawnText, openApp, pageTitle, press } from './support';
 
 test('T-0812: ADR-0041 · UX Q9: the language of drawn labels redraws the If branches, and undo puts them back', async ({
   page,
@@ -69,7 +69,7 @@ test('T-1370 · R-BLK-08: the result symbol is chosen in Document Settings, mark
   page,
 }) => {
   await openApp(page);
-  await expect(page).toHaveTitle('Untitled.ns.svg – AriadneNSD');
+  await expect(page).toHaveTitle(pageTitle);
   await page.getByRole('button', { name: 'Diagram', exact: true }).click();
   await page.getByRole('menuitem', { name: /Document Settings/ }).click();
   const dialog = page.getByRole('dialog', { name: 'Document Settings' });

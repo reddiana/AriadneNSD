@@ -2,7 +2,7 @@
 // Help › Examples… and the toolbar's "Examples", which open the same modal.
 import { expect, test } from './fixtures';
 
-import { canvas, openApp } from './support';
+import { canvas, openApp, pageTitle } from './support';
 
 const modal = '.ans-backdrop[data-kind="examples"] .ans-modal';
 
@@ -12,7 +12,8 @@ test('T-0280 · R-EDIT-25: a first visit is welcomed with ten examples, a blank 
   await page.goto('./');
   await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
   const dialog = page.locator(modal);
-  await expect(dialog.locator('h2')).toHaveText('Welcome to AriadneNSD');
+  await expect(dialog.locator('h1')).toHaveText('Nassi–Shneiderman diagram maker');
+  await expect(dialog.locator('h2')).toHaveText('Start with an example');
   await expect(dialog.locator('.ans-example-card')).toHaveCount(12);
   await expect(dialog.locator('.ans-example-name').first()).toContainText('Merge sort');
 
@@ -35,7 +36,7 @@ test('T-0281 · UX EX2: closing the welcome with Esc keeps the new document and 
   await expect(page.locator(modal)).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator(modal)).toHaveCount(0);
-  await expect(page).toHaveTitle('Untitled.ns.svg – AriadneNSD');
+  await expect(page).toHaveTitle(pageTitle);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
   await expect(page.locator(modal)).toHaveCount(0);

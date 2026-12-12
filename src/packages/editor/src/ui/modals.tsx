@@ -19,12 +19,18 @@ export function Modal({
   onClose,
   children,
   size,
+  isPageHeading = false,
 }: {
   readonly title: string;
   readonly onClose: () => void;
   readonly children: ReactNode;
   /** `narrow` for a short message such as About; the default fits tables and lists. */
   readonly size?: 'narrow';
+  /**
+   * The title is the page's main heading (an h1, larger): the first visit's welcome with the
+   * front page introduction (UX SR2). Otherwise an h2.
+   */
+  readonly isPageHeading?: boolean;
 }): ReactElement {
   const { text } = useChrome();
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -51,7 +57,7 @@ export function Modal({
       onKeyDown={onKeyDown}
     >
       <header>
-        <h2>{title}</h2>
+        {isPageHeading ? <h1>{title}</h1> : <h2>{title}</h2>}
         <button
           type="button"
           className="ans-close"

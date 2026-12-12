@@ -2,8 +2,9 @@
 //
 // - 모든 것을 _site/에 모은 뒤(pages.yml의 "웹 앱, 사용법, 갤러리 넣기" 다음, build.sh도 같은 자리)에 돈다.
 // - Quartz가 쓴 sitemap.xml(설계 문서 쪽)을 읽어 다시 쓴다: 앱의 첫 화면과 겹치는 항목은 빼고,
-//   앱(/ · /de/ · /ko/), 사용법, 개인정보 처리방침, 갤러리 목록, 튜토리얼, 알고리즘별 갤러리 페이지를 더한다.
-//   더한 묶음은 en · ko · de와 x-default(영어 주소)의 <xhtml:link rel="alternate" hreflang>을 단다.
+//   앱(/ · /de/ · /ko/), 사용법, 개인정보 처리방침, 갤러리 목록, 튜토리얼, Structorizer 대안 페이지(en · de뿐),
+//   알고리즘별 갤러리 페이지를 더한다.
+//   더한 묶음은 그 언어들(대개 en · ko · de)과 x-default(영어 주소)의 <xhtml:link rel="alternate" hreflang>을 단다.
 // - 주소는 그대로 https://ariadnensd.com/sitemap.xml (Search Console에 올라 있음).
 // - 알고리즘별 페이지는 _site/gallery/<id>/index.html과 gallery/ko/<id> · gallery/de/<id>가 모두 있을 때만 넣는다.
 //   없으면 목록만 들어간다.
@@ -30,8 +31,8 @@ const unescapeXml = (text) =>
 
 /** The groups to add: one page in every language. `address(language)` is its path on the site. */
 function groups(siteDir) {
-  const group = (address) =>
-    languages.map((language) => ({ language, path: address(language) }));
+  const group = (address, inLanguages = languages) =>
+    inLanguages.map((language) => ({ language, path: address(language) }));
   const added = [
     // The app: English at /, the others at /de/ and /ko/ (06-web 5.4)
     group((language) => (language === "en" ? "/" : `/${language}/`)),
@@ -39,6 +40,11 @@ function groups(siteDir) {
     group((language) => `/privacy/${folderOf[language]}`),
     group((language) => `/gallery/${folderOf[language]}`),
     group((language) => `/tutorial/${folderOf[language]}`),
+    // English and German only (UX SR3)
+    group(
+      (language) => `/structorizer-alternative/${folderOf[language]}`,
+      ["en", "de"],
+    ),
   ];
   const gallery = join(siteDir, "gallery");
   if (existsSync(gallery)) {

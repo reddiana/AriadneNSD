@@ -38,7 +38,7 @@ export function createStatus(ctx: ShellContext, deps: StatusDeps): Status {
   const backup: Debounce = createDebounce(writeBackup, backupDelay, options.clock);
 
   function onStatus(status: DocStatus): void {
-    options.setTitle(windowTitle(status.name, status.dirty, appName));
+    options.setTitle(tabTitle(status));
     if (status.revision !== state.lastRevision) {
       state.lastRevision = status.revision;
       if (status.dirty && !status.readOnly) {
@@ -48,6 +48,24 @@ export function createStatus(ctx: ShellContext, deps: StatusDeps): Status {
         }
       }
     }
+  }
+
+  // The page's own title (06-web 5.4) stays in the tab until the first change: an edit, a save, or
+  // another document (a file, an example, a share link). It never comes back after that.
+  const firstStore = state.store;
+  let firstRevision: number | undefined;
+  let showsPageTitle = options.pageTitle !== undefined;
+
+  /** The page's title while the start's new document is untouched, otherwise its name (UX W3). */
+  function tabTitle(status: DocStatus): string {
+    if (showsPageTitle && state.store === firstStore && !status.dirty) {
+      firstRevision ??= status.revision;
+      if (status.revision === firstRevision && options.pageTitle !== undefined) {
+        return options.pageTitle;
+      }
+    }
+    showsPageTitle = false;
+    return windowTitle(status.name, status.dirty, appName);
   }
 
   function isAutosaveOn(): boolean {

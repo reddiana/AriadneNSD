@@ -221,6 +221,10 @@ figure.symbol .name {
 .article dd {
   margin: 0.2em 0 0;
 }
+.article .note {
+  font-size: 14.5px;
+  color: var(--muted);
+}
 .article .actions {
   display: flex;
   gap: 8px 10px;

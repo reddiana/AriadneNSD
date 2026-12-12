@@ -5,14 +5,8 @@ import type { ReactElement } from 'react';
 import { useEffect, useState } from 'react';
 
 import type { Appearance, SettingsStore } from './editor-contract';
+import { pageFolders } from './front-intro';
 import { shellMessage } from './shell/messages';
-
-/**
- * The folder of each screen language's pages on the site: English at the root, the others in a
- * folder of their name (`manual/ko/`). A table, so a new screen language must say where its pages
- * are (or that it has none yet).
- */
-const pageFolders: Readonly<Record<Locale, string>> = { en: '', ko: 'ko/', de: 'de/' };
 
 /**
  * The user guide on the same site, in the screen language (06-web 5, DR-0020): the app is the

@@ -1,6 +1,8 @@
 // The examples modal (R-EDIT-25, 10-screen-layout "예제", UX EX2 · EX3): ten examples, then
 // "blank document" and "open file…", on a 4 × 3 grid. It welcomes a first-time visitor once and
-// also opens from the toolbar's "예제" and Help › Examples…, with other words at the top.
+// also opens from the toolbar's "예제" and Help › Examples…, with other words at the top. On the
+// web the welcome starts with the front page introduction (UX SR2, layout W1): a heading, two
+// sentences and links, then the examples under a heading of their own.
 
 import type { Locale } from '@ariadne-nsd/core';
 import { renderDoc } from '@ariadne-nsd/core';
@@ -16,6 +18,44 @@ const openableExtensions = '.ns.svg · .ns';
 
 /** Why the modal is open: the first visit (a welcome), or the toolbar · Help › Examples…. */
 export type ExamplesMode = 'welcome' | 'menu';
+
+/**
+ * The front page introduction the shell puts at the top of the welcome (UX SR2), in the screen
+ * language: what search engines and a first-time visitor read first.
+ */
+export type WelcomeIntro = {
+  /** The page's main heading (h1), in place of the welcome title. */
+  readonly heading: string;
+  /** What AriadneNSD is and does, a sentence each. */
+  readonly paragraphs: ReadonlyArray<string>;
+  /** Pages of the site to read on (tutorial, gallery, user guide), opened in a new tab. */
+  readonly links: ReadonlyArray<{ readonly label: string; readonly href: string }>;
+  /** The heading (h2) over the examples. */
+  readonly examplesHeading: string;
+  /** The line under that heading, in place of the welcome lead. */
+  readonly examplesLead: string;
+};
+
+/** The introduction's sentences and links, above the examples. */
+function Intro({ intro }: { readonly intro: WelcomeIntro }) {
+  return (
+    <>
+      {intro.paragraphs.map((paragraph) => (
+        <p key={paragraph} className="ans-intro-text">
+          {paragraph}
+        </p>
+      ))}
+      <p className="ans-intro-links">
+        {intro.links.map((link) => (
+          <a key={link.href} href={link.href} target="_blank" rel="noopener">
+            {link.label}
+          </a>
+        ))}
+      </p>
+      <h2 className="ans-intro-examples">{intro.examplesHeading}</h2>
+    </>
+  );
+}
 
 /** A picture made ahead of time, loaded and drawn by the browser apart from the page. */
 function ThumbnailImage({ url }: { readonly url: string }) {
@@ -61,8 +101,11 @@ export function ExamplesModal({
   onOpenFile,
   onClose,
   thumbnailUrl,
+  intro,
 }: {
   readonly mode: ExamplesMode;
+  /** The front page introduction for the welcome (UX SR2); the menu mode never shows it. */
+  readonly intro?: WelcomeIntro | undefined;
   readonly examples: ReadonlyArray<ExampleInfo>;
   readonly thumbnailUrl?: ((id: string, locale: Locale) => string | undefined) | undefined;
   readonly onExample: (id: string) => void;
@@ -72,12 +115,19 @@ export function ExamplesModal({
 }): ReactElement {
   const { locale, text } = useChrome();
   const isWelcome = mode === 'welcome';
+  const shownIntro = isWelcome ? intro : undefined;
+  const lead =
+    shownIntro?.examplesLead ?? text(isWelcome ? 'examples.welcomeLead' : 'examples.menuLead');
   return (
     <Modal
-      title={text(isWelcome ? 'examples.welcomeTitle' : 'examples.menuTitle')}
+      title={
+        shownIntro?.heading ?? text(isWelcome ? 'examples.welcomeTitle' : 'examples.menuTitle')
+      }
+      isPageHeading={shownIntro !== undefined}
       onClose={onClose}
     >
-      <p className="ans-note">{text(isWelcome ? 'examples.welcomeLead' : 'examples.menuLead')}</p>
+      {shownIntro !== undefined && <Intro intro={shownIntro} />}
+      <p className="ans-note">{lead}</p>
       <div className="ans-example-grid">
         {examples.map((example, index) => {
           const url = thumbnailUrl?.(example.id, locale);

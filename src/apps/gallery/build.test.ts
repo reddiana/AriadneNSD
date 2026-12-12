@@ -290,4 +290,97 @@ describe('gallery build', () => {
     expect(entryHtml('ko', 'kmp')).toContain('<a href="../">알고리즘 갤러리</a>');
     expect(entryHtml('en', 'kmp')).toContain('<a href="../">Algorithm Gallery</a>');
   });
+
+  /** The JSON-LD blocks of a built page, parsed. */
+  const jsonLd = (source: string) =>
+    [...source.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
+      (match) => JSON.parse(match[1] ?? '') as Record<string, unknown>,
+    );
+  const site = 'https://ariadnensd.com/gallery/';
+
+  it('T-3060: the main picture has its src in the HTML on list pages and algorithm pages, without a <noscript> copy', () => {
+    for (const lang of langs) {
+      const bubble = entries.find((entry) => entry.id === 'bubble-sort');
+      const kmp = entries.find((entry) => entry.id === 'kmp');
+      const cases = [
+        { source: html[lang], up: lang === 'en' ? '' : '../', entry: bubble },
+        { source: entryHtml(lang, 'kmp'), up: lang === 'en' ? '../' : '../../', entry: kmp },
+      ];
+      for (const { source, up, entry } of cases) {
+        const file = entry?.files[lang] ?? '';
+        expect(source).toMatch(new RegExp(`<img id="diagram" src="${up}files/${file}" `));
+        expect(source).not.toContain('<noscript>');
+        expect(existsSync(new URL(`files/${file}`, dist))).toBe(true);
+      }
+    }
+  });
+
+  it('T-3061: a list page has a CollectionPage JSON-LD with an ItemList of every algorithm page', () => {
+    for (const lang of langs) {
+      const blocks = jsonLd(html[lang]);
+      expect(blocks).toHaveLength(1);
+      const block = blocks[0] as Record<string, unknown> & {
+        mainEntity: { itemListElement: { position: number; name: string; url: string }[] };
+      };
+      expect(block['@context']).toBe('https://schema.org');
+      expect(block['@type']).toBe('CollectionPage');
+      expect(block.inLanguage).toBe(lang);
+      expect(block.url).toBe(`${site}${folder(lang)}`);
+      expect(String(block.name).length).toBeGreaterThan(0);
+      expect(String(block.description).length).toBeGreaterThan(0);
+      const items = block.mainEntity.itemListElement;
+      expect(items).toHaveLength(entries.length);
+      items.forEach((item, index) => {
+        const entry = entries[index];
+        expect(item.position).toBe(index + 1);
+        expect(item.name).toBe(entry?.name[lang]);
+        expect(item.url).toBe(`${site}${folder(lang)}${entry?.id ?? ''}/`);
+        expect(existsSync(new URL(`${folder(lang)}${entry?.id ?? ''}/index.html`, dist))).toBe(
+          true,
+        );
+      });
+    }
+  });
+
+  it('T-3062: an algorithm page has JSON-LD with an ImageObject of its .ns.svg file and a breadcrumb back to the list page', () => {
+    for (const lang of langs) {
+      for (const entry of entries) {
+        const blocks = jsonLd(entryHtml(lang, entry.id));
+        expect(blocks).toHaveLength(1);
+        const graph = (blocks[0]?.['@graph'] ?? []) as Record<string, unknown>[];
+        const pageUrl = `${site}${folder(lang)}${entry.id}/`;
+        const image = graph.find((node) => node['@type'] === 'ImageObject');
+        expect(image?.contentUrl).toBe(`${site}files/${entry.files[lang]}`);
+        expect(existsSync(new URL(`files/${entry.files[lang]}`, dist))).toBe(true);
+        expect(image?.encodingFormat).toBe('image/svg+xml');
+        expect(image?.inLanguage).toBe(lang);
+        expect(image?.description).toBe(entry.what[lang]);
+        expect(String(image?.name)).toContain(entry.name[lang]);
+        const web = graph.find((node) => node['@type'] === 'WebPage');
+        expect(web?.url).toBe(pageUrl);
+        expect(web?.name).toBe(image?.name);
+        const crumbs = graph.find((node) => node['@type'] === 'BreadcrumbList') as
+          { itemListElement: { position: number; name: string; item: string }[] } | undefined;
+        expect(crumbs?.itemListElement.map((item) => item.item)).toEqual([
+          `${site}${folder(lang)}`,
+          pageUrl,
+        ]);
+        expect(crumbs?.itemListElement[1]?.name).toBe(entry.name[lang]);
+      }
+    }
+  });
+
+  it('T-3063: the JSON-LD cannot close its script tag: "<" in the text is escaped as \\u003c', () => {
+    for (const lang of langs) {
+      for (const source of [html[lang], entryHtml(lang, 'kmp')]) {
+        const raw =
+          /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(source)?.[1] ?? '';
+        expect(raw).not.toContain('<');
+        expect(raw.length).toBeGreaterThan(0);
+      }
+    }
+    expect(
+      entries.some((entry) => Object.values(entry.what).some((text) => text.includes('<'))),
+    ).toBe(false);
+  });
 });

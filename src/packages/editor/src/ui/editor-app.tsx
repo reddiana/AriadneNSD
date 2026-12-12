@@ -20,7 +20,7 @@ import type {
   MenuPlace,
   SettingsStore,
 } from './engine-api';
-import type { ExamplesMode } from './examples-modal';
+import type { ExamplesMode, WelcomeIntro } from './examples-modal';
 import { ExamplesModal } from './examples-modal';
 import { KeyHint } from './key-hint';
 import { MenuBar } from './menu-bar';
@@ -107,6 +107,12 @@ export type ExamplesHost = {
    * one. Without it the modal draws the example itself, which takes longer.
    */
   readonly thumbnailUrl?: (id: string, locale: Locale) => string | undefined;
+  /**
+   * The front page introduction at the top of the first visit's welcome, in the screen language
+   * (UX SR2): the web's front page has it for people and search engines. Without it (Obsidian) the
+   * welcome is the examples only.
+   */
+  readonly welcomeIntro?: (locale: Locale) => WelcomeIntro;
 };
 
 type Popup =
@@ -404,6 +410,7 @@ export function EditorApp({
             mode={examplesMode}
             examples={exampleList}
             thumbnailUrl={examples?.thumbnailUrl}
+            intro={examplesMode === 'welcome' ? examples?.welcomeIntro?.(locale) : undefined}
             onClose={closeExamples}
             onExample={(id) => {
               closeExamples();

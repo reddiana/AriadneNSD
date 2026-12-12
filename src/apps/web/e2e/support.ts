@@ -14,6 +14,13 @@ export async function skipWelcome(page: Page): Promise<void> {
 }
 
 /** Opens the app and waits until the editor and the block font are ready. */
+/**
+ * The title of the English front page (index.html). The tab keeps it until the start's new
+ * document changes (06-web 5.4); after that it shows the document's name.
+ */
+export const pageTitle =
+  'Nassi–Shneiderman Diagram Maker Online (NS chart, structogram) – AriadneNSD';
+
 export async function openApp(page: Page): Promise<void> {
   await skipWelcome(page);
   await page.goto('./');

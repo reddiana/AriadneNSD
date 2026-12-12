@@ -1,0 +1,91 @@
+<h1>A Structorizer alternative in the browser</h1>
+<p class="lead">
+  Structorizer is the well-known Nassi–Shneiderman diagram editor, a Java program you install.
+  AriadneNSD draws the same diagrams in your browser, with nothing to install, and opens your
+  <code>.nsd</code> files.
+</p>
+
+<h2 id="side-by-side">Structorizer and AriadneNSD side by side</h2>
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>Structorizer</th>
+      <th>AriadneNSD</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Install</td>
+      <td>Java 11 or later, then the program</td>
+      <td>nothing, runs in the browser</td>
+    </tr>
+    <tr>
+      <td>Devices</td>
+      <td>Windows, macOS, Linux; an Android app</td>
+      <td>any current browser, also on iPad, Chromebook and phone</td>
+    </tr>
+    <tr>
+      <td><code>.nsd</code> files</td>
+      <td>its own format</td>
+      <td>open, and export as <code>.nsd</code></td>
+    </tr>
+    <tr>
+      <td>Pictures</td>
+      <td>PNG, SVG, PDF, EMF</td>
+      <td>PNG, SVG, PDF, <code>.ns.svg</code></td>
+    </tr>
+    <tr>
+      <td>Run the diagram step by step</td>
+      <td>yes, with breakpoints</td>
+      <td>no</td>
+    </tr>
+    <tr>
+      <td>Generate code</td>
+      <td>yes: Java, Python, Pascal, C, C++, C#, JavaScript and more</td>
+      <td>no</td>
+    </tr>
+    <tr>
+      <td>Sharing</td>
+      <td>files</td>
+      <td>a file, or a link that carries the diagram</td>
+    </tr>
+    <tr>
+      <td>Price</td>
+      <td>free, open source (GPL 3)</td>
+      <td>free, open source (Apache 2.0)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="open-nsd">Open a .nsd file</h2>
+<ol>
+  <li>
+    Open the <a href="{{editor}}">editor</a>, then File › Open…, or drop the file on the window.
+  </li>
+  <li>
+    The diagram becomes a new document that is not saved yet. Comments, colours and disabled
+    elements are not imported; the status bar tells you what was left out.
+  </li>
+  <li>
+    Save it as <code>.ns.svg</code> (a picture that shows anywhere and opens again for editing), or
+    export it back with File › Export › Structorizer (.nsd)….
+  </li>
+</ol>
+
+<h2 id="when-structorizer">When Structorizer fits better</h2>
+<p>
+  When you want to run the diagram step by step, with breakpoints, or generate code from it in Java,
+  Python, Pascal and many other languages. AriadneNSD does neither. The two work side by side:
+  AriadneNSD opens <code>.nsd</code> files and exports them again.
+</p>
+<p class="note">
+  Structorizer is an independent project by its own authors (<a
+    href="https://structorizer.fisch.lu/"
+    >structorizer.fisch.lu</a
+  >); AriadneNSD is not part of it.
+</p>
+
+<p class="actions">
+  <a class="button fill" href="{{editor}}">Open a .nsd file now</a>
+</p>

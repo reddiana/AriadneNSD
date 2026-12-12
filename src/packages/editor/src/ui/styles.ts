@@ -281,8 +281,19 @@ export const chromeCss = `
 .ans-example-name { font-weight: 600; display: flex; gap: 6px; align-items: baseline; }
 .ans-example-no { color: var(--ui-muted); font-weight: 400; font-size: 12px; }
 .ans-example-what { color: var(--ui-muted); font-size: 12px; }
+/* The web's welcome starts with the front page introduction (UX SR2, layout W1): the title is the
+   page's h1, then two sentences, links to the site's pages and the examples under an h2. */
+.ans-modal header h1 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; flex: 1; }
+.ans-intro-text { margin: 0; font-size: 14px; line-height: 20px; max-width: 75ch; }
+.ans-intro-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
+.ans-intro-links a { color: var(--ui-accent); font-weight: 600; border-radius: 2px; }
+.ans-intro-links a:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+.ans-modal h2.ans-intro-examples {
+  flex: none; font-size: 14px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--ui-line);
+}
 @media (max-width: 760px) {
   .ans-example-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ans-modal header h1 { font-size: 17px; line-height: 22px; }
 }
 .ans-dialog { display: grid; gap: 10px; margin: 0; }
 .ans-dialog p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }

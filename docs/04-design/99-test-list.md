@@ -19,14 +19,14 @@ status: 생성됨
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 491 | - | 543 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 319 | - | 354 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 130 | - | 211 |
-| [[#5. 파일\|파일]] | 14 | 172 | 311 | - | 497 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 150 | - | 231 |
+| [[#5. 파일\|파일]] | 14 | 173 | 312 | - | 499 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 6 | 27 | - | 33 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 20 | - | 20 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 180 | - | 182 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 309 | 1531 | 5 | 1927 |
+| 합계 | 82 | 310 | 1552 | 5 | 1949 |
 
 ## 읽는 법
 
@@ -1605,7 +1605,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 26개, 테스트 211개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 27개, 테스트 231개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1735,7 +1735,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [단위] `apps/gallery/build.test.ts`
 
-알고리즘 갤러리의 빌드 (M70). Vitest · 테스트 12개.
+알고리즘 갤러리의 빌드 (M70). Vitest · 테스트 16개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1751,6 +1751,10 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-3002 | 깊은 페이지의 상대 경로는 파일, 로고, 앱, 사용 설명서, 개인정보 처리방침과 다른 페이지에 닿는다 | - |
 | T-3003 | "이렇게 동작합니다" 부분은 그 글이 있는 항목의 페이지 HTML에 들어 있고, 거기서만 보인다 | - |
 | T-3004 | 목록 페이지은 소개 h1을 두고 버블 정렬을 보이며, 알고리즘 페이지은 제목을 목록으로 돌아가는 작은 줄로 둔다 | - |
+| T-3060 | 목록 페이지와 알고리즘 페이지의 큰 그림은 HTML에 src가 있고, <noscript> 사본은 없다 | - |
+| T-3061 | 목록 페이지에는 모든 알고리즘 페이지의 ItemList를 담은 CollectionPage JSON-LD가 있다 | - |
+| T-3062 | 알고리즘 페이지에는 그 .ns.svg 파일의 ImageObject와 목록 페이지로 가는 경로 줄을 담은 JSON-LD가 있다 | - |
+| T-3063 | JSON-LD는 자기 script 태그를 닫을 수 없다: 글 속의 "<"는 `\\u003c`로 바뀐다 | - |
 
 ^t-apps-gallery-build-test-ts
 
@@ -1788,7 +1792,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [단위] `apps/tutorial/build.test.ts`
 
-튜토리얼의 빌드. Vitest · 테스트 5개.
+튜토리얼의 빌드와 함께 빌드되는 Structorizer 대안 페이지. Vitest · 테스트 12개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1797,6 +1801,13 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-3036 | 공유 링크는 모두 다이어그램을 담아 편집기를 열고, 기호 그림 파일은 모든 언어로 있다 | - |
 | T-3037 | 자리표시자가 링크 달린 그림이 되고, 목차에 h2 제목이 나온다 | - |
 | T-3038 | 모르는 자리표시자, 모르는 id, id 없는 h2, 남은 "{{"가 있으면 빌드가 실패한다 | - |
+| T-3080 | 튜토리얼 페이지마다 LearningResource이기도 한 JSON-LD Article이 하나 있고, 페이지의 h1 · 설명 · 언어 · 주소를 담는다 | - |
+| T-3081 | FAQPage는 페이지 목록의 질문을 모두 담고, 답은 저마다 일반 텍스트다 | - |
+| T-3082 | 질문 속의 "<"는 JSON-LD에서 `\\u003c`로 바뀌고, 질문 목록이 없는 페이지에는 FAQPage가 없다 | - |
+| T-3083 | 영어 · 독일어 페이지에 언어 · 제목 · 설명 · canonical · hreflang en · de · x-default와 소셜 태그가 있다 | - |
+| T-3084 | 대안 페이지의 모든 상대 링크가 이어지고, 튜토리얼의 영어 · 독일어 질문이 그 페이지로 링크한다 | - |
+| T-3085 | 대안 페이지마다 AriadneNSD 앱에 관한 JSON-LD WebPage가 하나 있다 | - |
+| T-3086 | 대안 페이지가 없는 언어의 페이지에서 `{{alternative}}`는 빌드를 실패시킨다 | - |
 
 ^t-apps-tutorial-build-test-ts
 
@@ -1812,13 +1823,18 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 
 ### [단위] `apps/web/scripts/site-languages.test.ts`
 
-앱의 첫 페이지을 세 주소로(06-web 5.4). Vitest · 테스트 3개.
+앱의 첫 페이지을 세 주소로(06-web 5.4). Vitest · 테스트 8개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-3024 | 영어 페이지은 제목, 설명, canonical 주소와 모든 hreflang 링크를 가진다 | - |
 | T-3025 | 언어 페이지은 lang, 제목, 설명, canonical 주소를 바꾸고 base를 정한다 | - |
 | T-3026 | 개발 서버와 빌드한 사이트는 /de/ · /ko/에 해당 언어의 페이지으로 답한다 | - |
+| T-3041 | 세 첫 화면의 제목 · 설명은 정한 것이고, 저마다 AI 안내 문장이 붙는다 | [[ux-decisions\|UX SR2]] |
+| T-3042 | 영어 로딩 화면은 front-intro.ts의 첫 화면 소개 글이고, 링크와 불러오는 줄이 있다 | [[ux-decisions\|UX SR2]] |
+| T-3043 | `/de/` · `/ko/`는 소개 글 · 링크 · 불러오는 줄을 그 언어로 보이고, 시작 스크립트와 AI를 위한 부분은 그대로 둔다 | [[ux-decisions\|UX SR2]] |
+| T-3044 | 소개 글의 링크는 언어 페이지의 base 아래에서 그 페이지 언어의 튜토리얼 · 갤러리 · 사용법으로 간다 | [[ux-decisions\|UX SR2]] |
+| T-3045 | 첫 화면마다 앱과 사이트의 올바른 JSON-LD가 그 언어와 자기 주소로 있다 | [[ux-decisions\|UX SR2]] |
 
 ^t-apps-web-scripts-site-languages-test-ts
 
@@ -1838,7 +1854,7 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 
 ### [단위] `apps/web/scripts/site-sitemap.test.ts`
 
-사이트의 sitemap.xml과 robots.txt(site/make-sitemap.mjs). Vitest · 테스트 4개.
+사이트의 sitemap.xml과 robots.txt(site/make-sitemap.mjs). Vitest · 테스트 5개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1846,6 +1862,7 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 | T-3028 | 더한 페이지마다 자기 언어들의 대체 주소를 달고, x-default는 영어 페이지이다 | - |
 | T-3029 | 갤러리 페이지은 세 언어 모두에 있을 때만 목록에 오른다 | - |
 | T-3030 | robots.txt는 모두 허용하고 sitemap을 알리며, 다시 실행해도 달라지지 않는다 | - |
+| T-3087 | Structorizer 대안은 영어 · 독일어로 실리고, 서로를 alternate로 가리키며 한국어 페이지는 없다 | - |
 
 ^t-apps-web-scripts-site-sitemap-test-ts
 
@@ -1990,6 +2007,18 @@ commandViewSource. Vitest · 테스트 3개.
 
 ^t-packages-editor-src-ui-command-view-test-ts
 
+### [단위] `packages/editor/src/ui/examples-modal.test.tsx`
+
+첫 화면 소개 글이 든 예제 모달의 환영(UX SR2, 배치 W1). Vitest + happy-dom · 테스트 3개. 파일 전체가 확인하는 것: [[ux-decisions|UX SR2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3046 | 소개 글이 든 환영 창에는 h1, 두 문장, 새 탭 링크가 있고, 그 뒤 예제 위에 h2와 안내 문장이 온다 | [[ux-decisions\|UX SR2]] |
+| T-3047 | 소개 글이 없으면(Obsidian) 환영 창은 예전 그대로이고, 메뉴 모드는 소개 글을 보이지 않는다 | [[ux-decisions\|UX SR2]] |
+| T-3048 | 첫 방문은 화면 언어의 소개 글을 받고, 닫으면 환영은 한 번뿐이며 도움말 › 예제…는 예제만 보인다 | [[ux-decisions\|UX SR2]] |
+
+^t-packages-editor-src-ui-examples-modal-test-tsx
+
 ### [단위] `packages/editor/src/ui/menu-model.test.ts`
 
 메뉴 항목(menuEntries). Vitest · 테스트 1개.
@@ -2054,7 +2083,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 52개, 테스트 497개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 53개, 테스트 499개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2133,12 +2162,13 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [통합] `apps/web/src/shell/web-shell.test.ts`
 
-웹 셸 · 웹 셸: 한 번도 저장하지 않은 새 문서를 떠날 때(UX US1) · 웹 셸: 열기 · 웹 셸: 파일 드롭 · 웹 셸: 최근 파일 · 웹 셸: 저장 · 웹 셸: 내보내기, 언어, 탭 · 웹 셸: 공유 링크와 보기 모드(R-WEB-05, R-WEB-06) · 웹 셸: 브라우저 문서(R-WEB-09) · 웹 셸: 텍스트로 붙여넣은 문서(R-WEB-11) · 웹 셸: Structorizer 파일(R-EXP-05). Vitest · 테스트 90개. 파일 전체가 확인하는 것: [[ux-decisions|UX US1]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-09]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-exp|R-EXP-05]].
+웹 셸 · 웹 셸: 한 번도 저장하지 않은 새 문서를 떠날 때(UX US1) · 웹 셸: 열기 · 웹 셸: 파일 드롭 · 웹 셸: 최근 파일 · 웹 셸: 저장 · 웹 셸: 내보내기, 언어, 탭 · 웹 셸: 공유 링크와 보기 모드(R-WEB-05, R-WEB-06) · 웹 셸: 브라우저 문서(R-WEB-09) · 웹 셸: 텍스트로 붙여넣은 문서(R-WEB-11) · 웹 셸: Structorizer 파일(R-EXP-05). Vitest · 테스트 91개. 파일 전체가 확인하는 것: [[ux-decisions|UX US1]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-09]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-exp|R-EXP-05]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0344 | 03-editor 6.1: 명령 목록에 새로 만들기 · 열기 · 최근 파일 · 내보내기를 더한다 | - |
 | T-0345 | 탭 제목에 이름과 ●를 보인다 | [[ux-decisions\|UX W3]] |
+| T-3050 | 시작할 때의 새 문서는 처음 바뀔 때까지 페이지의 제목을 지키고, 그 뒤로는 돌아가지 않는다 | [[ux-decisions\|UX SR2]] |
 | T-0346 | 모델이 없는 SVG는 문서를 바꾸지 않고, 이유를 알린다 | [[01-requirements#^r-web\|R-WEB-02]] |
 | T-0347 | 저장한 파일을 열고 브라우저 사본으로 목록에 올린다 | [[01-requirements#^r-web\|R-WEB-02]], [[01-requirements#^r-exp\|R-EXP-04]] |
 | T-0348 | 편집하고 0.5초 뒤에 로컬 백업을 쓰고, 저장하면 삭제한다 | [[01-requirements#^r-web\|R-WEB-03]] |
@@ -2533,6 +2563,16 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 | T-0803 | TTF를 받지 못하면 실패하고, 다음에 부를 때 다시 받는다 | - |
 
 ^t-apps-web-src-fonts-save-font-test-ts
+
+### [단위] `apps/web/src/front-intro.test.ts`
+
+첫 화면 소개 글(UX SR2). Vitest · 테스트 1개. 파일 전체가 확인하는 것: [[ux-decisions|UX SR2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3049 | 모든 화면 언어에 환영 창의 소개 글이 있고, 그 링크는 도움말 메뉴가 여는 페이지로 간다 | [[ux-decisions\|UX SR2]] |
+
+^t-apps-web-src-front-intro-test-ts
 
 ### [단위] `apps/web/src/print/print-view.test.ts`
 

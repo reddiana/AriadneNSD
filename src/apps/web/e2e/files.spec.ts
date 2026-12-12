@@ -7,7 +7,14 @@ import type { Page } from '@playwright/test';
 import { strFromU8, unzipSync } from 'fflate';
 
 import { expect, test } from './fixtures';
-import { acceptDownloadName, command, onThisComputer, openApp, useDownloads } from './support';
+import {
+  acceptDownloadName,
+  command,
+  onThisComputer,
+  openApp,
+  pageTitle,
+  useDownloads,
+} from './support';
 
 test.describe('download flow (no File System Access)', () => {
   test.beforeEach(async ({ page }) => {
@@ -29,7 +36,7 @@ test.describe('download flow (no File System Access)', () => {
       buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>'),
     });
     await expect(page.getByText('“plain.svg” has no AriadneNSD model in it')).toBeVisible();
-    await expect(page).toHaveTitle('Untitled.ns.svg – AriadneNSD');
+    await expect(page).toHaveTitle(pageTitle);
   });
 });
 

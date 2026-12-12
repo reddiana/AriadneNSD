@@ -69,7 +69,7 @@ test('T-0287 · QA-18: on a slow phone the editor shows within 3 s and the block
 test('T-0288 · QA-20: a first visit on a phone opens an example with a tap', async ({ page }) => {
   await page.goto('./');
   const modal = page.locator('.ans-backdrop[data-kind="examples"] .ans-modal');
-  await expect(modal.locator('h2')).toHaveText('Welcome to AriadneNSD');
+  await expect(modal.locator('h1')).toHaveText('Nassi–Shneiderman diagram maker');
   await modal.locator('[data-example="merge-sort"]').tap();
   await expect(modal).toHaveCount(0);
   await expect(page).toHaveTitle('Merge sort.ns.svg – AriadneNSD');

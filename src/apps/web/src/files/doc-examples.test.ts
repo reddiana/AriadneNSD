@@ -188,7 +188,8 @@ describe('the guide for AI assistants', () => {
   it('T-1136 · R-WEB-10 · UX LG1: the first page points to the guide and keeps the short one hidden in the app’s root', () => {
     expect(page).toMatch(/<link rel="alternate" type="text\/markdown" href="\/llms\.txt"/);
     expect(page).toMatch(/<meta\s+name="description"\s+content="[^"]*\/llms\.txt/);
-    const root = page.slice(page.indexOf('<div id="root">'), page.indexOf('<script'));
+    const start = page.indexOf('<div id="root">');
+    const root = page.slice(start, page.indexOf('<script', start));
     expect(root).toContain('<section id="for-ai" hidden>');
     expect(root).toContain('You cannot operate this editor. Give the user a share link instead');
     expect(root).toContain(`${site}llms.txt`);

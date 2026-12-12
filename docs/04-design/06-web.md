@@ -299,7 +299,7 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 
 ## 5. 배포
 
-웹 버전은 GitHub Pages의 사용자 도메인 `https://ariadnensd.com/`의 첫 화면(`/`, 독일어 `/de/` · 한국어 `/ko/`도 같은 앱, 5.4)에 놓인다(옛 주소 `reddiana.github.io/AriadneNSD/app/`은 첫 화면으로 리다이렉트한다 → [[dr-0021-domain-and-front-page|DR-0021]]). 같은 사이트에 소개(`/about` 영어, `/about/ko` 한국어. 저장소의 `README.md` · `README.ko.md`로 만든다), 설계 문서(`/docs/`, `/atelier/`)와 사용법(`/manual/` 영어, `/manual/ko/` 한국어, `/manual/de/` 독일어 → [[dr-0020-user-guide|DR-0020]]), 알고리즘 갤러리(`/gallery/` 영어, `/gallery/ko/` 한국어, `/gallery/de/` 독일어, 5.1), 구조도 그리는 법(튜토리얼, `/tutorial/` 영어, `/tutorial/de/` 독일어, `/tutorial/ko/` 한국어, 5.5), 개인정보 처리방침(`/privacy/` 영어, `/privacy/de/` 독일어, `/privacy/ko/` 한국어, 5.3)이 함께 놓이고, 한 GitHub Actions 워크플로(`.github/workflows/pages.yml`)가 모두 빌드해 한 번에 배포한다. 앱 빌드의 base path는 상대 경로 `./`라서(`src/apps/web/vite.config.ts`) 산출물이 서로를 상대 경로로 가리키고, 사이트의 어느 위치에 넣어도 그대로 동작한다. → [[dr-0013-publish-docs-github-pages|DR-0013]]
+웹 버전은 GitHub Pages의 사용자 도메인 `https://ariadnensd.com/`의 첫 화면(`/`, 독일어 `/de/` · 한국어 `/ko/`도 같은 앱, 5.4)에 놓인다(옛 주소 `reddiana.github.io/AriadneNSD/app/`은 첫 화면으로 리다이렉트한다 → [[dr-0021-domain-and-front-page|DR-0021]]). 같은 사이트에 소개(`/about` 영어, `/about/ko` 한국어. 저장소의 `README.md` · `README.ko.md`로 만든다), 설계 문서(`/docs/`, `/atelier/`)와 사용법(`/manual/` 영어, `/manual/ko/` 한국어, `/manual/de/` 독일어 → [[dr-0020-user-guide|DR-0020]]), 알고리즘 갤러리(`/gallery/` 영어, `/gallery/ko/` 한국어, `/gallery/de/` 독일어, 5.1), 구조도 그리는 법(튜토리얼, `/tutorial/` 영어, `/tutorial/de/` 독일어, `/tutorial/ko/` 한국어, 5.5), Structorizer 대안 페이지(`/structorizer-alternative/` 영어, `/structorizer-alternative/de/` 독일어, 5.5), 개인정보 처리방침(`/privacy/` 영어, `/privacy/de/` 독일어, `/privacy/ko/` 한국어, 5.3)이 함께 놓이고, 한 GitHub Actions 워크플로(`.github/workflows/pages.yml`)가 모두 빌드해 한 번에 배포한다. 앱 빌드의 base path는 상대 경로 `./`라서(`src/apps/web/vite.config.ts`) 산출물이 서로를 상대 경로로 가리키고, 사이트의 어느 위치에 넣어도 그대로 동작한다. → [[dr-0013-publish-docs-github-pages|DR-0013]]
 
 빌드 산출물(Vite)은 셋으로 나뉘어 내려옵니다.
 
@@ -337,8 +337,9 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 | 배포 | 사이트 워크플로(`.github/workflows/pages.yml`)와 로컬 사이트 빌드(`site/build.sh`)가 `dist/`를 사이트의 `/gallery/`에 넣는다 |
 | 그림의 검증 | `src/apps/gallery/verify/`(배포하지 않는 개발 도구): 갤러리만의 17개와 수업용 12개의 블록 텍스트를 Python으로 한 줄씩 옮겨 실행하고 참조 구현과 견준다. 사용법은 그 폴더의 `README.md` |
 
-- **그림의 선:** 갤러리 스크립트는 `.ns.svg`를 받아 `<img>`가 아니라 페이지 안에 `<svg>`로 넣고, 편집기와 같은 규칙(`pages/crisp-lines.js`)으로 곧은 선을 화면 픽셀의 정수 굵기에 맞춥니다. 화면 배율이 바뀌면 다시 맞춥니다. 파일을 읽지 못하면 `<img>`로 보이고, 그림 파일 · 내려받기 · 링크는 그대로입니다.
+- **그림의 선:** 주 그림은 HTML에 `<img src>`(첫 알고리즘의 `.ns.svg`, 크기와 `alt` 포함)로 들어 있어 스크립트 없이도 보이고 검색 로봇이 그림 주소를 읽는다. 스크립트는 `.ns.svg`를 받아 그 `<img>`를 페이지 안의 `<svg>`로 바꾸고, 편집기와 같은 규칙(`pages/crisp-lines.js`)으로 곧은 선을 화면 픽셀의 정수 굵기에 맞춥니다. 화면 배율이 바뀌면 다시 맞춥니다. 파일을 읽지 못하면 `<img>`가 그대로 남고, 그림 파일 · 내려받기 · 링크는 그대로입니다.
 - **알고리즘마다의 페이지:** 페이지마다 제목(`<name> as a Nassi–Shneiderman diagram` · `<name> NS 차트` · `<name> als Struktogramm`), 설명, canonical, 세 언어와 `x-default`(영어)의 hreflang이 다르고, 알고리즘 이름이 `h1`이며 그 위에 목록 페이지으로 가는 한 줄이 있다. 스크립트 없이도 그 알고리즘을 보인다. 목록 페이지은 기본으로 버블 정렬을 보인다.
+- **구조화 데이터(JSON-LD):** 페이지가 보이는 것만 말한다. 목록 페이지는 `CollectionPage`(`mainEntity`는 알고리즘 35개의 `ItemList`), 알고리즘마다의 페이지는 `WebPage` · `ImageObject`(그림 파일 주소 · 크기 · 설명) · `BreadcrumbList`(목록 › 알고리즘)다(`build.mjs`의 `jsonLd`) → [[ux-decisions#SR3. Structorizer 대안 페이지|SR3]]
 - **옮겨 다니기:** 목록의 항목은 그 알고리즘 페이지으로 가는 진짜 링크다. 스크립트는 클릭하면 페이지를 다시 읽지 않고 그림 · 글 · 제목만 바꾸고 주소를 그 페이지로 바꾼다(`pushState`). `↑` `↓` `Home` `End`는 주소만 바꾸고 방문 기록을 쌓지 않는다(`replaceState`). 뒤로 가기는 주소의 알고리즘을 보인다. 언어 링크는 지금 보는 알고리즘의 그 언어 페이지로 간다. canonical · 설명은 처음 연 페이지의 것 그대로다. 옛 링크 `/gallery/#kmp`는 `/gallery/kmp/`로 넘어간다(`location.replace`).
 - **사용법과의 연결:** 사용법의 예제 항목이 알고리즘 갤러리로 링크하고, 갤러리의 머리에는 편집기 · 사용법 · GitHub · 다른 언어로 가는 링크가 있다.
 - **머리의 로고:** 알고리즘 갤러리 · 튜토리얼(5.5) · 개인정보 처리방침(5.3)의 머리와 사용법의 왼쪽 목차 맨 위는 같은 모양이다. 그림 로고 36px 옆에 문자 로고(149 × 19)가 있고, 누르면 편집기로 간다. 사용법은 그 아래에 페이지 이름("사용법")을 적는다. 그림 로고는 큰 판이다. 정보 창과 같이 좌표를 정수로 줄인 파일(`diary/assets/2026-12-12-logo-aegean-lady-rounded-min.svg`, gzip 9 KB)을 `logo-large.svg`로 둔다. 작은 판은 탭 아이콘(`logo.svg`)에만 쓴다. 개인정보 처리방침은 저장소에서 열어도 같게 보이도록 두 로고의 사본을 페이지 옆(`src/apps/web/privacy/`)에 둔다 → [[dr-0006-logo|DR-0006]], 시안 M114
@@ -382,10 +383,13 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 | 무엇 | 규칙 |
 | --- | --- |
 | 앱의 세 주소 | `/`(영어), `/de/`(독일어), `/ko/`(한국어)가 같은 앱이다. `/de/` · `/ko/`는 빌드(`vite.config.ts`의 `languagePages`)가 `index.html`을 다시 써서 만든 사본으로, `lang` · `<title>` · 설명 · canonical만 그 언어의 것(`site-languages.ts`)이고 `<base href="../">`로 앱 파일을 사이트 맨 위에서 받는다. 개발 서버도 `/de/` · `/ko/`에 같은 것을 낸다 |
-| 제목과 설명 | 영어 `Nassi–Shneiderman diagram editor (Struktogramm) – AriadneNSD`, 독일어 `Struktogramm-Editor online – AriadneNSD`, 한국어 `NS 차트 편집기 – AriadneNSD`. 설명은 무료 · 가입 없음 · 설치 없음 · 내보내기 · Structorizer `.nsd`를 말하고, 끝에 AI에게 `/llms.txt`를 알리는 한 문장([[ux-decisions#LG1. 안내서의 자리와 언어\|LG1]])을 단다. 세 페이지는 서로를 hreflang(en · de · ko, `x-default`는 영어)으로 가리킨다 |
+| 제목과 설명 | 영어 `Nassi–Shneiderman diagram editor (Struktogramm) – AriadneNSD`, 독일어 `Struktogramm online erstellen – kostenloser Editor \| AriadneNSD`, 한국어 `NS 차트 그리기 – 무료 NS차트(구조도) 편집기 \| AriadneNSD`. 설명은 무료 · 가입 없음 · 설치 없음 · 태블릿 · 휴대폰 · 내보내기 · Structorizer `.nsd`를 말하고, 끝에 AI에게 `/llms.txt`를 알리는 한 문장([[ux-decisions#LG1. 안내서의 자리와 언어\|LG1]])을 단다. 세 페이지는 서로를 hreflang(en · de · ko, `x-default`는 영어)으로 가리킨다 |
+| 소개 글 | 세 주소의 맨 위에는 검색어가 든 h1(영어 "Nassi–Shneiderman diagram maker", 독일어 "Struktogramm online erstellen", 한국어 "NS 차트 그리기"), 두 문장, 튜토리얼 · 갤러리 · 사용법 링크가 있다. 글은 `src/apps/web/src/front-intro.ts`(`frontIntro`) 한 곳에 있고 두 곳에 나온다: ① 앱이 뜨기 전의 로딩 화면(`index.html`의 `#ans-boot`, 정적 HTML이라 JS 없이도 읽힌다. `site-languages.ts`의 `bootBox`가 `/de/` · `/ko/` 사본의 것을 그 언어로 만든다), ② 첫 방문의 환영 창의 맨 위(7). 링크는 사이트 맨 위 기준 상대 주소(`tutorial/de/`)다 → [[ux-decisions#SR2. 첫 화면의 소개 글\|SR2]] |
+| 구조화 데이터 | 세 주소의 `index.html`에 JSON-LD `WebApplication`(이름 · 주소 · 소개 두 문장 · 무료 · 언어)과 `WebSite`가 있고, `/de/` · `/ko/`는 `site-languages.ts`의 `structuredData`가 그 언어로 바꾼다 |
+| 탭 제목 | 앱이 뜬 뒤에도, 앱이 시작할 때 만든 새 문서를 아직 바꾸지 않은 동안은 탭 제목이 그 주소의 제목 그대로다(셸 옵션 `pageTitle`, `main.tsx`가 시작할 때의 `document.title`을 넘김, `shell/status.ts`). 검색엔진은 스크립트를 돌린 뒤의 제목을 읽기 때문이다. 고치거나 저장하거나 다른 문서(파일 · 예제 · 공유 링크)를 열면 문서 이름이 나오고([[ux-decisions#W3. 파일 이름과 저장 상태\|W3]]), 그 뒤로는 주소의 제목으로 돌아가지 않는다 |
 | 화면 언어 | 환경 설정에서 고른 언어 → 주소의 언어(`/de/` · `/ko/`) → 브라우저 언어 → 영어 순서다(`shell/address-locale.ts`의 `startLocale`). 화면 언어를 바꿔도 주소는 그대로다. 공유 링크는 연 주소를 따른다(`/de/`에서 만들면 `/de/#ns1…`) |
 | 사이트 주소 | 사이트의 맨 위를 가리키는 주소(`/llms.txt` 등)는 `siteRootPath`로 만들어 `/de/` · `/ko/`에서도 맨 위를 가리킨다 |
-| sitemap · robots | 사이트 빌드(`pages.yml`, `site/build.sh`)가 모두 모은 뒤 `site/make-sitemap.mjs`를 돌린다. Quartz의 `sitemap.xml`(설계 문서)에 앱 세 주소, 사용법, 개인정보 처리방침, 갤러리 목록 페이지와 알고리즘마다의 페이지, 튜토리얼을 더하고(묶음마다 세 언어와 `x-default`의 `xhtml:link`), `robots.txt`(모두 허용, sitemap 주소)를 쓴다. 주소 `https://ariadnensd.com/sitemap.xml`은 Google Search Console에 올라 있다 |
+| sitemap · robots | 사이트 빌드(`pages.yml`, `site/build.sh`)가 모두 모은 뒤 `site/make-sitemap.mjs`를 돌린다. Quartz의 `sitemap.xml`(설계 문서)에 앱 세 주소, 사용법, 개인정보 처리방침, 갤러리 목록 페이지와 알고리즘마다의 페이지, 튜토리얼, Structorizer 대안 페이지(영어 · 독일어)를 더하고(묶음마다 세 언어와 `x-default`의 `xhtml:link`), `robots.txt`(모두 허용, sitemap 주소)를 쓴다. 주소 `https://ariadnensd.com/sitemap.xml`은 Google Search Console에 올라 있다 |
 
 ### 5.5 튜토리얼
 
@@ -393,12 +397,22 @@ NS 차트를 그리는 법을 기호마다 그림으로 설명하는 정적 페�
 
 | 무엇 | 규칙 |
 | --- | --- |
-| 주소와 제목 | `/tutorial/`(영어) "How to draw a structogram (Nassi–Shneiderman diagram)", `/tutorial/de/`(독일어) "Struktogramm erstellen: Anleitung mit Beispielen", `/tutorial/ko/`(한국어) "NS 차트 그리는 법: 기호와 예제". 제목 · 설명 · canonical · hreflang(세 언어와 `x-default`) · 공유 카드 태그는 `src/apps/tutorial/build.mjs`에 있다 |
+| 주소와 제목 | `/tutorial/`(영어) "How to draw a structogram (Nassi–Shneiderman diagram)", `/tutorial/de/`(독일어) "Struktogramm erstellen: Anleitung mit Beispielen", `/tutorial/ko/`(한국어) "NS 차트(구조도) 그리는 법: 기호와 예제". 제목 · 설명 · canonical · hreflang(세 언어와 `x-default`) · 공유 카드 태그는 `src/apps/tutorial/build.mjs`에 있다 |
+| 구조화 데이터 | JSON-LD `Article` 이자 `LearningResource`(h1 · 설명 · 언어 · 주소 · 교육 수준 · `teaches` · 공유 카드 그림)와, 본문의 "자주 묻는 것" `<dl>`의 질문 · 답으로 만든 `FAQPage`. 보이는 글만 넣고, `<`는 `\u003c`로 바꿔 글이 태그를 닫지 못하게 한다 |
 | 본문 | `src/apps/tutorial/pages/<언어>.html`(본문 조각). 무엇인지 · 기호(표와 기호마다의 절) · 그리는 순서 · 브라우저에서 그리기 · 수업 예제 · 요령 · 자주 묻는 것. 검색어는 보이는 글에만, 제목과 첫 문장에 자연스럽게 넣는다(숨긴 글 · 키워드 채우기 없음) |
 | 기호 그림 | `editor`의 `tutorialSymbols`(`src/packages/editor/src/tutorial/symbols.ts`, 기호 11개, 언어마다의 예). `pnpm --filter @ariadne-nsd/web tutorial-images`(`src/apps/web/scripts/tutorial-images.script.ts`)가 갤러리와 같은 방법으로 `.ns.svg`와 공유 링크를 `src/apps/tutorial/generated/`에 쓰고 목록 `symbols.json`을 함께 쓴다. 기호나 그리기가 바뀌면 다시 실행해 커밋한다 |
 | 자리표시자 | `{{editor}}` · `{{gallery}}` · `{{manual}}` · `{{privacy}}`(그 언어의 사이트 주소), `{{symbol ID\|ALT}}`(기호 그림, 누르면 편집기에서 열림), `{{example ID\|ALT}}`(갤러리 수업용 예제의 그림, 그 알고리즘 페이지로 링크). 목차는 h2 제목으로 빌드가 만든다. 모르는 자리표시자 · id, id 없는 h2, 남은 `{{`는 빌드를 실패시킨다 |
 | 연결 | 갤러리의 머리와 바닥글, 사용법의 왼쪽 목차가 그 언어의 튜토리얼로 링크한다. 편집기의 도움말 메뉴에는 넣지 않는다 |
-| 배포 | `pages.yml`과 `site/build.sh`가 `dist/`를 사이트의 `/tutorial/`에 넣고, `site/make-sitemap.mjs`가 sitemap에 더한다 |
+| 배포 | 빌드 결과는 사이트와 같은 모양이다: `dist/tutorial/` · `dist/structorizer-alternative/`. `pages.yml`과 `site/build.sh`가 둘을 사이트의 `/tutorial/` · `/structorizer-alternative/`에 넣고, `site/make-sitemap.mjs`가 sitemap에 더한다 |
+
+**Structorizer 대안 페이지.** 검색어 "Structorizer alternative"로 찾아오는 사람을 위한 페이지로, 같은 패키지(`src/apps/tutorial`)가 같은 틀(머리 · 바닥글 · 스타일)로 함께 빌드한다. 고른 안 → [[ux-decisions#SR3. Structorizer 대안 페이지|SR3]]
+
+| 무엇 | 규칙 |
+| --- | --- |
+| 주소와 제목 | `/structorizer-alternative/`(영어) "Structorizer alternative in the browser", `/structorizer-alternative/de/`(독일어) "Structorizer-Alternative im Browser". 한국어판은 없다(그 언어의 hreflang도 없이 영어 · 독일어 둘과 `x-default`(영어)) |
+| 본문 | `src/apps/tutorial/pages/structorizer-alternative.<언어>.html`(h1로 시작하는 본문 조각, 튜토리얼과 같은 자리표시자). 비교 표, `.nsd`를 열 때 가져오지 않는 것, Structorizer가 더 나은 때, 관계없는 프로젝트라는 말 |
+| 구조화 데이터 | JSON-LD `WebPage`, `about`는 `SoftwareApplication` AriadneNSD |
+| 연결 | 영어 · 독일어 튜토리얼의 FAQ(Structorizer에 관한 질문)가 자리표시자 `{{alternative}}`로 이 페이지에 링크한다. 이 페이지의 머리에는 튜토리얼 링크가 있다. 한국어 페이지에서 `{{alternative}}`를 쓰면 빌드가 실패한다 |
 
 ## 6. PWA
 
@@ -408,9 +422,9 @@ NS 차트를 그리는 법을 기호마다 그림으로 설명하는 정적 페�
 
 편집 화면의 배치(메뉴 바 · 툴바 · 캔버스 · 상태 표시줄, 좁은 화면, 설정 창, 도움말)는 [[10-screen-layout|화면 배치]]에 있습니다. 여기는 웹에서만의 것입니다.
 
-- **시작 화면:** 편집 화면이 뜨기 전에는 "AriadneNSD 불러오는 중…"을 보입니다. 시작하다 오류가 나거나 15초가 지나도 뜨지 않으면, 그 위치에 "시작하지 못했습니다"와 어느 단계에서 멈췄는지, 오류, 브라우저 정보를 표시합니다. 사용자가 그 화면을 찍어 알릴 수 있게 하려는 것입니다(`index.html`)
+- **시작 화면:** 편집 화면이 뜨기 전에는 첫 화면의 소개 글(5.4)과 그 아래 "Loading the editor …"(화면 언어마다의 문구)를 보입니다. 시작하다 오류가 나거나 15초가 지나도 뜨지 않으면, 그 위치에 "시작하지 못했습니다"와 어느 단계에서 멈췄는지, 오류, 브라우저 정보를 표시합니다. 사용자가 그 화면을 찍어 알릴 수 있게 하려는 것입니다(`index.html`)
 - 브라우저 탭 제목에도 파일 이름과 저장 안 됨 표시를 넣습니다(`● 예제.ns.svg – AriadneNSD`).
-- 처음 온 사람에게 예제 모달을 한 번 띄웁니다([[10-screen-layout|화면 배치]]의 예제). 그 브라우저에서 답했는지는 사용자 설정 `examples.welcomed`(localStorage)에 둡니다. 모달이 떠 있는 동안 키보드 포커스는 모달에 있어 `Esc`로 닫힙니다. 예제의 썸네일은 셸이 미리 렌더링해 둔 이미지(`src/apps/web/src/examples/thumbnails/`, 예제 · 화면 언어마다 하나)를 `ExamplesHost.thumbnailUrl`로 전달해, 모달이 예제 열 개를 레이아웃하지 않게 합니다. 첫 방문의 편집 화면이 CPU 6배 느림에서 0.5초 넘게 빨리 뜹니다. 이미지는 렌더러가 생성한 SVG(쓰인 문자의 서브셋 글꼴이 든)를 Chromium으로 WebP로 바꾼 것입니다(최대 440 × 248 픽셀, 노트북 화면의 썸네일 칸의 두 배). SVG를 그대로 두면 브라우저가 그 안의 문자를 메인 스레드에서 배치하고 그려, 썸네일 열 개가 채워지기까지 CPU 6배 느림에서 1.5초쯤 더 걸리고 그동안 글꼴 슬라이스도 늦게 왔습니다. WebP는 메인 스레드 밖에서 풀립니다. 크기는 같습니다(한 언어 열 개에 약 84 KB). 어느 SVG로 만들었는지는 `sources.json`에 해시로 남겨, 예제나 렌더러가 바뀌어 썸네일이 최신 상태가 아니면 테스트가 브라우저 없이 실패하고, `pnpm --filter @ariadne-nsd/web thumbnails`로 다시 만듭니다. 미리 렌더링한 이미지가 없는 셸에서는 모달이 직접 렌더링합니다.
+- 처음 온 사람에게 예제 모달을 한 번 띄웁니다([[10-screen-layout|화면 배치]]의 예제). 웹은 `ExamplesHost.welcomeIntro`로 첫 화면의 소개 글(5.4, `front-intro.ts`)을 화면 언어로 전달해, 환영 창이 그 글로 시작합니다(h1 · 두 문장 · 링크 셋은 새 탭으로 열림, 그 아래 h2 "예제로 시작하기"와 예제). 검색엔진은 저장된 설정이 없어 늘 첫 방문이라 이 창을 봅니다 → [[ux-decisions#SR2. 첫 화면의 소개 글|SR2]]. 그 브라우저에서 답했는지는 사용자 설정 `examples.welcomed`(localStorage)에 둡니다. 모달이 떠 있는 동안 키보드 포커스는 모달에 있어 `Esc`로 닫힙니다. 예제의 썸네일은 셸이 미리 렌더링해 둔 이미지(`src/apps/web/src/examples/thumbnails/`, 예제 · 화면 언어마다 하나)를 `ExamplesHost.thumbnailUrl`로 전달해, 모달이 예제 열 개를 레이아웃하지 않게 합니다. 첫 방문의 편집 화면이 CPU 6배 느림에서 0.5초 넘게 빨리 뜹니다. 이미지는 렌더러가 생성한 SVG(쓰인 문자의 서브셋 글꼴이 든)를 Chromium으로 WebP로 바꾼 것입니다(최대 440 × 248 픽셀, 노트북 화면의 썸네일 칸의 두 배). SVG를 그대로 두면 브라우저가 그 안의 문자를 메인 스레드에서 배치하고 그려, 썸네일 열 개가 채워지기까지 CPU 6배 느림에서 1.5초쯤 더 걸리고 그동안 글꼴 슬라이스도 늦게 왔습니다. WebP는 메인 스레드 밖에서 풀립니다. 크기는 같습니다(한 언어 열 개에 약 84 KB). 어느 SVG로 만들었는지는 `sources.json`에 해시로 남겨, 예제나 렌더러가 바뀌어 썸네일이 최신 상태가 아니면 테스트가 브라우저 없이 실패하고, `pnpm --filter @ariadne-nsd/web thumbnails`로 다시 만듭니다. 미리 렌더링한 이미지가 없는 셸에서는 모달이 직접 렌더링합니다.
 - 저장 안 된 채 브라우저 탭을 닫으려 하면 묻습니다(브라우저의 "나가시겠습니까?"). 로컬 백업이 있어 내용을 잃지는 않습니다.
 - 환경 설정은 그 브라우저의 저장소(`localStorage`)에 남습니다.
 - **툴바 아이콘**은 명령의 `toolbar.icon` id로 고릅니다: `file.new` · `file.open` · `file.save` · `file.export`, `edit.undo` · `edit.redo`, `edit.cut` · `edit.copy` · `edit.paste`, `block.process` · `block.if` · `block.case` · `block.while` · `block.doWhile`, 그리고 드롭다운의 `zoom`과 예제 모달을 여는 `examples`. 블록 아이콘은 블록의 모양과 색을 줄인 22 × 16 그림(`BlockIcon`, 밝은 테마의 색)이고, "감싸기 ▾"의 아이콘(`WrapIcon`)도 같은 방식으로 분기 색의 테두리 안에 처리 색의 블록을 그립니다 → [[ux-decisions#TB2. 감싸기 ▾의 아이콘|TB2]]. 나머지는 24 × 24 격자의 선 아이콘입니다(임시). 아이콘이 없는 id는 명령 이름을 텍스트로 보입니다. 툴팁은 명령 이름과 키이고, 지금 적용되지 않으면 그 이유입니다.

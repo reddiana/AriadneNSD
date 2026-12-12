@@ -3,6 +3,7 @@
 import type { Locale } from '@ariadne-nsd/core';
 import { render } from '@testing-library/react';
 
+import type { ExamplesHost } from './editor-app';
 import { EditorApp } from './editor-app';
 import type { PlacesHost } from './places-modal';
 import type {
@@ -207,6 +208,8 @@ export function renderApp(
     readonly galleryUrl?: string;
     readonly privacyUrl?: string;
     readonly hasWhatsNew?: boolean;
+    /** The examples and the first visit's welcome (R-EDIT-25). */
+    readonly examples?: ExamplesHost;
   } = {},
 ) {
   const canvas = document.createElement('div');
@@ -225,6 +228,7 @@ export function renderApp(
       {...(options.galleryUrl === undefined ? {} : { galleryUrl: options.galleryUrl })}
       {...(options.privacyUrl === undefined ? {} : { privacyUrl: options.privacyUrl })}
       {...(options.hasWhatsNew === undefined ? {} : { hasWhatsNew: options.hasWhatsNew })}
+      {...(options.examples === undefined ? {} : { examples: options.examples })}
     />,
   );
 }
