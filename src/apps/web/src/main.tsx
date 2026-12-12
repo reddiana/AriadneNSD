@@ -9,6 +9,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './app';
 import { hasFileSystemAccess } from './files/file-system-access';
 import { thumbnailUrl } from './examples/thumbnail-urls';
+import { frontIntro } from './front-intro';
 import { browserCopyText } from './files/share-command';
 import { browserDeflate, isShareLink } from './files/share-link';
 import { createSaveFonts } from './fonts/save-font';
@@ -172,6 +173,9 @@ const examplesHost: ExamplesHost = {
     settings.set(welcomedKey, true);
   },
   thumbnailUrl,
+  // The front page introduction at the top of the welcome, for people and search engines (UX SR2).
+  // A search engine's visit is always a first one, so it always reads it.
+  welcomeIntro: (screenLocale) => frontIntro[screenLocale],
 };
 
 bootStep('render');

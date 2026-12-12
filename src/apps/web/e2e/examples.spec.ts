@@ -12,7 +12,8 @@ test('T-0280 · R-EDIT-25: a first visit is welcomed with ten examples, a blank 
   await page.goto('./');
   await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
   const dialog = page.locator(modal);
-  await expect(dialog.locator('h2')).toHaveText('Welcome to AriadneNSD');
+  await expect(dialog.locator('h1')).toHaveText('Nassi–Shneiderman diagram maker');
+  await expect(dialog.locator('h2')).toHaveText('Start with an example');
   await expect(dialog.locator('.ans-example-card')).toHaveCount(12);
   await expect(dialog.locator('.ans-example-name').first()).toContainText('Merge sort');
 

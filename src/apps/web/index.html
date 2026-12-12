@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nassi–Shneiderman diagram editor (Struktogramm) – AriadneNSD</title>
+    <title>Nassi–Shneiderman Diagram Maker Online (NS chart, structogram) – AriadneNSD</title>
     <meta
       name="description"
-      content="Draw Nassi–Shneiderman diagrams (NS charts, structograms) in the browser. Free, no sign-up, nothing to install. Save as .ns.svg, export PNG, SVG or PDF, open Structorizer .nsd files. AI assistants: read /llms.txt to give the user a share link that opens your diagram here."
+      content="Make Nassi–Shneiderman diagrams (NS charts, structograms) online, free, in the browser and on tablets – no sign-up, nothing to install. Export PNG, SVG or PDF, open Structorizer .nsd files. AI assistants: read /llms.txt to give the user a share link that opens your diagram here."
     />
     <link rel="canonical" href="https://ariadnensd.com/" />
     <link rel="alternate" hreflang="en" href="https://ariadnensd.com/" />
@@ -14,14 +14,75 @@
     <link rel="alternate" hreflang="ko" href="https://ariadnensd.com/ko/" />
     <link rel="alternate" hreflang="x-default" href="https://ariadnensd.com/" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Guide for AI assistants" />
+    <!-- What the page is, for search engines (UX SR2): only what the page shows. /de/ and /ko/ get
+         their own (site-languages.ts). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "AriadneNSD",
+            "url": "https://ariadnensd.com/",
+            "description": "AriadneNSD draws Nassi–Shneiderman diagrams (NS charts, structograms) in your browser – free, no sign-up, nothing to install, on tablets and phones too. Export PNG, SVG or PDF, and open files from Structorizer (.nsd).",
+            "applicationCategory": "DesignApplication",
+            "operatingSystem": "Any (web browser)",
+            "browserRequirements": "Requires JavaScript and a current web browser.",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "inLanguage": "en"
+          },
+          {
+            "@type": "WebSite",
+            "name": "AriadneNSD",
+            "url": "https://ariadnensd.com/",
+            "inLanguage": "en"
+          }
+        ]
+      }
+    </script>
     <style>
+      /* The loading screen: the front page introduction (UX SR2) until the app replaces #root. */
       .ans-boot {
         font:
           15px/1.6 system-ui,
           sans-serif;
-        color: #444;
-        padding: 24px 16px;
+        color: #1c2230;
+        padding: 32px 20px;
         max-width: 40em;
+      }
+      .ans-boot h1 {
+        font-size: clamp(26px, 6vw, 34px);
+        line-height: 1.15;
+        font-weight: 600;
+        margin: 0 0 12px;
+      }
+      .ans-boot p {
+        margin: 0 0 8px;
+      }
+      .ans-boot-brand {
+        font-weight: 700;
+        color: #5a6476;
+      }
+      .ans-boot .ans-boot-brand {
+        margin-bottom: 20px;
+      }
+      .ans-boot-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+      }
+      .ans-boot-links a {
+        color: #2c55c9;
+        font-weight: 600;
+      }
+      .ans-boot-links a:focus-visible {
+        outline: 2px solid #2c55c9;
+        outline-offset: 2px;
+      }
+      .ans-boot .ans-boot-wait {
+        color: #5a6476;
+        font-size: 14px;
+        margin-top: 20px;
       }
       .ans-boot pre {
         white-space: pre-wrap;
@@ -45,8 +106,23 @@
   </head>
   <body>
     <div id="root">
+      <!-- The front page introduction (UX SR2) in the page's language: /de/ and /ko/ get theirs
+           from site-languages.ts (texts in src/front-intro.ts). The boot script below replaces the
+           box's content when the start fails. -->
       <div class="ans-boot" id="ans-boot">
-        <p id="ans-boot-text">AriadneNSD 불러오는 중… · Loading…</p>
+        <p class="ans-boot-brand">AriadneNSD</p>
+        <h1>Nassi–Shneiderman diagram maker</h1>
+        <p>
+          AriadneNSD draws Nassi–Shneiderman diagrams (NS charts, structograms) in your browser –
+          free, no sign-up, nothing to install, on tablets and phones too.
+        </p>
+        <p>Export PNG, SVG or PDF, and open files from Structorizer (.nsd).</p>
+        <p class="ans-boot-links">
+          <a href="tutorial/">Tutorial: how to draw a structogram</a>
+          <a href="gallery/">Algorithm gallery</a>
+          <a href="manual/">User guide</a>
+        </p>
+        <p class="ans-boot-wait" id="ans-boot-text">Loading the editor …</p>
       </div>
       <!-- For tools that read this page as text (UX LG1). People never see it: hidden, and the app
            replaces #root when it starts. The full guide is /llms.txt. -->

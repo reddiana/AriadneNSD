@@ -10,6 +10,7 @@
   "include": [
     "vite.config.ts",
     "site-languages.ts",
+    "src/front-intro.ts",
     "vitest.config.ts",
     "playwright.config.ts",
     "playwright.manual.config.ts",
