@@ -173,8 +173,9 @@ Anthropic Directory는 스크립트를 Verified 조직에게만 받으므로, Di
 | `.ns.svg` | `save`로 만듦 | 만들지 않음. 사용자가 링크를 열어 앱에서 저장한다 |
 | 다음 id | `check`가 출력 | 접두어마다 가장 큰 번호 + 1 |
 
-`(` `)`까지 인코딩하는 것은 링크가 마크다운 링크 `[…](…)` 안에서 끊기지 않게 하기 위해서입니다. 이 규칙으로 만든 예시 링크는 `/llms.txt`의 예시 링크와 같은 글자입니다.
+Directory의 정책 검사는 플러그인의 파일(맨 위 README와 `plugin.json`의 링크 필드는 빼고)에 웹 주소 · 설치 안내 · 셸 명령이 있으면 판을 거절합니다(낱말로 맞춤). 그래서 가벼운 판의 `SKILL.md`와 references에는 웹 주소가 링크의 시작 `https://ariadnensd.com/#ns1.u.` 하나뿐이고(Python 예시의 `START`), 전체 판의 설치 방법은 README에만, 저장소의 `NOTICE`는 넣지 않습니다(가벼운 판에는 글꼴이 없음). [[99-test-list#^t-skills-ariadne-nsd-src-lite-test-ts|T-3088]]이 이것을 지킵니다. 예시 링크도 `SKILL.md`에 두지 않고, 예시를 `SKILL.md`의 규칙으로 인코딩한 것이 `/llms.txt`의 예시 링크와 같은지를 [[99-test-list#^t-skills-ariadne-nsd-src-lite-test-ts|T-3090]]이 봅니다.
 
+`(` `)`까지 인코딩하는 것은 링크가 마크다운 링크 `[…](…)` 안에서 끊기지 않게 하기 위해서입니다. 
 두 판의 `SKILL.md`와 references는 따로 씁니다. 같아야 하는 부분(모델 JSON의 개요, 블록 표, 규칙의 본문, 두 예시, `code-to-blocks.md`)은 [[99-test-list#^t-skills-ariadne-nsd-src-lite-test-ts|T-3089]]가 글자 그대로 비교하므로, 한쪽을 고치면 다른 쪽도 같이 고칩니다. `model.md` · `editing.md`는 `check` 대신 손으로 하는 검사와 다음 id를 적은 가벼운 판의 글입니다. 가벼운 판의 설명과 README는 `.ns.svg` · 검증 · 짧은 링크가 필요한 사용자에게 전체 판(우리 마켓플레이스)을 안내합니다.
 
 버전은 전체 판과 같은 값입니다(`lite/.claude-plugin/plugin.json`, [[99-test-list#^t-skills-ariadne-nsd-src-lite-test-ts|T-3088]]이 비교). Directory는 포털에 등록한 브랜치(`main`)를 약 6시간마다 다시 가져와 검사하므로, 가벼운 판은 `main`에 들어간 때 Directory에 전달됩니다.

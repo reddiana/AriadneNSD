@@ -3222,9 +3222,9 @@ The lite skill (lite/, plugin ariadne-nsd-lite) for the Anthropic Directory, whi
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3088 | the lite plugin holds only text and its own SKILL.md, is not in our marketplace, and has the package’s version | [[01-requirements#^r-skill\|R-SKILL-01]] |
+| T-3088 | the lite plugin holds only text and its own SKILL.md, has no web address but its links’ start and no install step, is not in our marketplace, and has the package’s version | [[01-requirements#^r-skill\|R-SKILL-01]] |
 | T-3089 | the lite skill’s model JSON, block table, rules and examples are the full skill’s text | [[01-requirements#^r-skill\|R-SKILL-01]] |
-| T-3090 | every JSON example in the lite skill opens, and its link is the example’s envelope encoded as SKILL.md says and opens in the app | [[01-requirements#^r-skill\|R-SKILL-01]], [[01-requirements#^r-web\|R-WEB-10]] |
+| T-3090 | every JSON example in the lite skill opens, and the example encoded as SKILL.md says is the guide’s example link and opens in the app | [[01-requirements#^r-skill\|R-SKILL-01]], [[01-requirements#^r-web\|R-WEB-10]] |
 
 ^t-skills-ariadne-nsd-src-lite-test-ts
 

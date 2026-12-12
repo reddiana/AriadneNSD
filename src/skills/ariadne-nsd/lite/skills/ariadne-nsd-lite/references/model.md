@@ -1,6 +1,6 @@
 # Model JSON reference
 
-The full format: https://github.com/reddiana/AriadneNSD/blob/main/docs/05-spec/01-file-format.md (Korean). Its JSON Schema: https://ariadnensd.com/model.schema.json. The app applies both the shape and the rules (unique ids, no empty bodies, references that point somewhere) when it opens a link; nothing checks them before that, so follow both.
+The app applies both the shape and the rules (unique ids, no empty bodies, references that point somewhere) when it opens a link; nothing checks them before that, so follow both.
 
 ## Fields
 

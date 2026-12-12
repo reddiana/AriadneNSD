@@ -1,15 +1,15 @@
 ---
 name: ariadne-nsd-lite
-description: Draw, read, explain and edit Nassi–Shneiderman diagrams (NSD, NS diagrams, structograms) with AriadneNSD. Use when the user asks to explain an algorithm as an NS diagram or structogram, to draw a diagram of a function or of code ("draw this function", "NS 차트로 그려줘"), or gives an AriadneNSD share link (ariadnensd.com/#ns1.…) or a .ns.svg file to explain, review or change. Makes share links that open the diagram in the browser, where the user can edit and save it.
+description: Draw, read, explain and edit Nassi–Shneiderman diagrams (NSD, NS diagrams, structograms) with AriadneNSD. Use when the user asks to explain an algorithm as an NS diagram or structogram, to draw a diagram of a function or of code ("draw this function", "NS 차트로 그려줘"), or gives an AriadneNSD share link (one with #ns1. in it) or a .ns.svg file to explain, review or change. Makes share links that open the diagram in the browser, where the user can edit and save it.
 ---
 
 # AriadneNSD Lite
 
-AriadneNSD (https://ariadnensd.com/) is a free Nassi–Shneiderman diagram editor that runs in the browser. You write a diagram as **model JSON** and hand the user a **share link** `https://ariadnensd.com/#ns1.u.…`: the whole diagram is inside the link, percent-encoded. It opens in view mode, and Edit (편집하기) makes it editable. No upload, no account. In the app, File › Save keeps it as a `.ns.svg` file (an SVG picture with the diagram inside) and File › Copy Share Link makes a shorter link.
+AriadneNSD is a free Nassi–Shneiderman diagram editor that runs in the browser. You write a diagram as **model JSON** and hand the user a **share link** that opens it in the editor: the whole diagram is inside the link, percent-encoded. It opens in view mode, and Edit (편집하기) makes it editable. No upload, no account. In the app, File › Save keeps it as a `.ns.svg` file (an SVG picture with the diagram inside) and File › Copy Share Link makes a shorter link.
 
 This skill is instructions only: it has no script, so nothing checks your JSON but you. Follow the rules below exactly.
 
-The full AriadneNSD skill also saves `.ns.svg` files, checks every diagram with the app's own parser and makes the app's short compressed links. It needs code execution and is installed from the AriadneNSD marketplace: in Claude Code `/plugin marketplace add reddiana/AriadneNSD`, then `/plugin install ariadne-nsd@ariadne-nsd`; on claude.ai Plugins › Add › Add marketplace › Add from repository, `reddiana/AriadneNSD`. Tell the user about it when they want files in their repository or ask for many diagrams.
+The full AriadneNSD skill (plugin `ariadne-nsd`, from the AriadneNSD plugin marketplace) also saves `.ns.svg` files, checks every diagram with the app's own parser and makes the app's short compressed links; it needs code execution. Tell the user about it when they want files in their repository or ask for many diagrams. The AriadneNSD user manual, in its Claude skill part, shows how to add it.
 
 ## The link
 
@@ -22,11 +22,12 @@ If you can run code, encode with code: code does not drop brackets, hand encodin
 ```python
 import json, urllib.parse
 envelope = {"name": "max.ns.svg", "model": model}
+START = "https://ariadnensd.com/#ns1.u."  # the start of every link this skill makes
 text = json.dumps(envelope, ensure_ascii=False, separators=(",", ":"))
-link = "https://ariadnensd.com/#ns1.u." + urllib.parse.quote(text, safe="-_.!~*'")
+link = START + urllib.parse.quote(text, safe="-_.!~*'")
 ```
 
-In JavaScript: `"https://ariadnensd.com/#ns1.u." + encodeURIComponent(JSON.stringify(envelope)).replace(/[()]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase())`.
+In JavaScript: `START + encodeURIComponent(JSON.stringify(envelope)).replace(/[()]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase())`.
 
 If you cannot run code, encode by hand, from the exact JSON you wrote, piece by piece:
 
@@ -43,7 +44,7 @@ Letters, digits and `-_.!~*'` stay as they are. Non-ASCII text (Korean, `←`) m
 
 1. Write the model JSON. Text in blocks may be in the user's language or code; set `settings.locale` to `ko` when the user writes Korean, `de` when German, else `en`.
 2. Check it against the rules, then make the link.
-3. Give the link once, as a markdown link (`[max(a, n) in AriadneNSD](https://ariadnensd.com/#ns1.u.…)`). Do not repeat it as plain text: a long plain link gets wrapped and only part of it opens. Say in one or two sentences: the link opens in view mode and Edit makes it editable; File › Copy Share Link in the app makes a new link to keep, share or paste back to you; File › Save keeps it as a file.
+3. Give the link once, as a markdown link whose text names the diagram (for example "max(a, n) in AriadneNSD"). Do not repeat it as plain text: a long plain link gets wrapped and only part of it opens. Say in one or two sentences: the link opens in view mode and Edit makes it editable; File › Copy Share Link in the app makes a new link to keep, share or paste back to you; File › Save keeps it as a file.
 4. If the link is longer than about 8,000 characters, also give the model JSON in a code block: some apps cut long links, and the user can paste the JSON into the app (File › Open from Pasted JSON…, or paste it on the page).
 5. Keep your explanation of the algorithm next to it, short: the diagram is the explanation.
 
@@ -135,10 +136,6 @@ A body is an array of blocks, drawn top to bottom. The block kinds are `process`
 ```json
 {"format":"ariadne-nsd","version":3,"settings":{"textKind":"plain","theme":"default","headStyle":"title","locale":"en"},"diagrams":[{"id":"d1","head":{"kind":"method","text":"max(a, n)"},"body":[{"id":"b1","kind":"process","text":"m = a[0]"},{"id":"b2","kind":"while","text":"for i = 1 to n - 1","body":[{"id":"b3","kind":"if","text":"a[i] > m","yes":{"id":"r1","body":[{"id":"b4","kind":"process","text":"m = a[i]"}]},"no":{"id":"r2","body":[{"id":"b5","kind":"process","text":""}]}}]},{"id":"b6","kind":"process","text":"return m"}]}],"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}}
 ```
-
-Its link (envelope `{"name":"max.ns.svg","model":…}`):
-
-https://ariadnensd.com/#ns1.u.%7B%22name%22%3A%22max.ns.svg%22%2C%22model%22%3A%7B%22format%22%3A%22ariadne-nsd%22%2C%22version%22%3A3%2C%22settings%22%3A%7B%22textKind%22%3A%22plain%22%2C%22theme%22%3A%22default%22%2C%22headStyle%22%3A%22title%22%2C%22locale%22%3A%22en%22%7D%2C%22diagrams%22%3A%5B%7B%22id%22%3A%22d1%22%2C%22head%22%3A%7B%22kind%22%3A%22method%22%2C%22text%22%3A%22max%28a%2C%20n%29%22%7D%2C%22body%22%3A%5B%7B%22id%22%3A%22b1%22%2C%22kind%22%3A%22process%22%2C%22text%22%3A%22m%20%3D%20a%5B0%5D%22%7D%2C%7B%22id%22%3A%22b2%22%2C%22kind%22%3A%22while%22%2C%22text%22%3A%22for%20i%20%3D%201%20to%20n%20-%201%22%2C%22body%22%3A%5B%7B%22id%22%3A%22b3%22%2C%22kind%22%3A%22if%22%2C%22text%22%3A%22a%5Bi%5D%20%3E%20m%22%2C%22yes%22%3A%7B%22id%22%3A%22r1%22%2C%22body%22%3A%5B%7B%22id%22%3A%22b4%22%2C%22kind%22%3A%22process%22%2C%22text%22%3A%22m%20%3D%20a%5Bi%5D%22%7D%5D%7D%2C%22no%22%3A%7B%22id%22%3A%22r2%22%2C%22body%22%3A%5B%7B%22id%22%3A%22b5%22%2C%22kind%22%3A%22process%22%2C%22text%22%3A%22%22%7D%5D%7D%7D%5D%7D%2C%7B%22id%22%3A%22b6%22%2C%22kind%22%3A%22process%22%2C%22text%22%3A%22return%20m%22%7D%5D%7D%5D%2C%22view%22%3A%7B%22folded%22%3A%5B%5D%2C%22opened%22%3A%5B%5D%2C%22bands%22%3Atrue%2C%22resultSymbol%22%3A%22%E2%86%90%22%7D%7D%7D
 
 ### Example: a Case
 
