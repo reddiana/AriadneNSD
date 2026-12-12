@@ -19,7 +19,6 @@ The full AriadneNSD skill also saves `.ns.svg` files, checks every diagram with 
 
 If you can run code, encode with code: code does not drop brackets, hand encoding does. Encode `(` and `)` too, so the link stays whole inside a markdown link.
 
-<!-- doctest: skip: code, not model JSON -->
 ```python
 import json, urllib.parse
 envelope = {"name": "max.ns.svg", "model": model}
