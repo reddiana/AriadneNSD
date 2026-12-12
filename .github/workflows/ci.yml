@@ -24,8 +24,7 @@ name: CI
 
 on:
   push:
-    # 시험용: gate를 브랜치의 push로 시험하는 동안만 이 브랜치를 넣는다. merge 전에 뺀다
-    branches: [main, claude/ci-skip-tested-6a46ec]
+    branches: [main]
     paths: &code-paths
       - src/**
       - docs/**
