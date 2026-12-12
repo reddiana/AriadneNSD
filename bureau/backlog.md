@@ -224,6 +224,7 @@ M91 · M92에서 정함(2026-11-28, 메인테이너: 규칙과 설계를 함께,
 
 ## 저장소 손질
 
+- [ ] GitHub Actions의 Node.js 20 deprecated 경고: `actions/checkout@v4` · `actions/setup-node@v4`를 Node 24를 쓰는 판으로 올림(2026-12-12 CI gate 시험에서 봄) → [[2026-12-12-10-ci-skip-tested]]
 - [ ] `verify/school-specs.json`(수업용 예제 검증 때 생기고 git이 무시)이 남아 있으면 `pnpm format:check`가 잡음. `.prettierignore`에 넣기 → [[2026-12-12-03-search-and-school-examples]]
 - [ ] (보류) 문서 사이트를 Quartz v5로 옮길지 다시 보기. 2026-12-10에 v4.5.2에 머물기로 함. 다시 열 때와 할 일 · 다시 해 보는 법 → [[quartz-v5-spike#7. 다시 논의할 때]]
 - [ ] (보류) 여러 번 옮긴 문서의 중간 사이트 주소도 지키는 `redirect-from` → [[quartz-v5-spike#7. 다시 논의할 때]]
