@@ -308,6 +308,54 @@ Every diagram opens in the editor, so you can change it or use it as a starting 
 >
 > (참고: 끝의 질문은 댓글을 청하는 Reddit의 흔한 마무리. "or worse"를 넣어 비판도 반긴다는 겸손한 어조를 보임)
 
+## 초안 9: Reddit (r/compsci, Medium 글)
+
+(2026-12-13. Medium 글 "Same Logic, Half the Page"를 알리는 글. r/compsci의 7번 "No Software Demos"에 맞춰 도구가 아니라 "NS 다이어그램이 왜 흥미로운가"를 본문에 직접 쓰고, 링크는 끝에 덧붙임. 6번 "No Slop"에 맞춰 만든 사람임과 AI 번역을 밝힘. LinkedIn처럼 "A4 네 장"은 넣지 않음. 글 종류는 Text. 올리는 것은 메인테이너가 손으로 → [[#3. Reddit (r/algorithms · r/coolgithubprojects · r/compsci)]])
+
+**Title:** Same logic, half the page: Nassi–Shneiderman diagrams vs. flowcharts at the same scale
+
+> [!note]- 한국어 번역
+> 같은 로직, 절반의 지면: 같은 축척으로 본 Nassi–Shneiderman 다이어그램과 플로차트
+
+**Body:**
+
+Nassi and Shneiderman proposed their diagrams in 1973 ("Flowchart techniques for structured programming") as a notation for structured programming: sequence, selection and iteration drawn as nested boxes, with no arrows and no goto. Today they are mostly remembered as a teaching aid. I'd like to argue for a more practical property that gets less attention: size.
+
+Leave goto aside and the two notations are equally expressive; anything one can show, the other can too. What differs is how much page they need. I drew the same algorithms both ways at the same scale, and the NS diagram typically needs a third to half of the flowchart's space:
+
+- Merge sort and Dijkstra's shortest path: the flowchart sprawls once every loop needs a back edge and every if needs a merge point.
+- A small vending machine (two event handlers and one method): 0 arrows in the NS diagrams, 41 in the flowchart.
+- Raft consensus, as ten procedures: 0 arrows against 116.
+
+Why does this matter outside the classroom? Twenty-odd years ago I inherited the nightly batch jobs of a pension system; the largest was close to 8,000 lines with very deep nesting. A flowchart of it would never have fit into one view. Drawn as an NS diagram and printed out, it let me see the whole program at once for the first time, and with it the places where the nesting could be untangled. Even if you would rather rewrite code like that, you have to understand it first.
+
+Full write-up with the side-by-side images: https://medium.com/@reddiana/same-logic-half-the-page-d1394c9e1ee0
+
+Disclosure: I made AriadneNSD, the free, open-source (Apache-2.0) browser editor I used to draw the NS diagrams; each one in the article opens in it. I wrote the article in Korean, and AI helped me translate it into English.
+
+Does anyone here still use them? They are common in German CS courses as Struktogramme. And do you think the size argument holds up for real code?
+
+> [!note]- 한국어 번역
+> Nassi와 Shneiderman은 1973년 이 다이어그램을 구조적 프로그래밍의 표기법으로 내놓았습니다("Flowchart techniques for structured programming"). 순차 · 선택 · 반복을 중첩된 상자로 그리고, 화살표도 goto도 없습니다. 지금은 주로 교육용 도구로 기억됩니다. 저는 덜 주목받는, 더 실용적인 성질을 말하고 싶습니다. 바로 크기입니다.
+>
+> goto를 빼면 두 표기법의 표현력은 같습니다. 한쪽이 보여 줄 수 있는 것은 다른 쪽도 보여 줄 수 있습니다. 다른 것은 필요한 지면입니다. 같은 알고리즘을 같은 축척으로 두 가지로 그려 보니, NS 다이어그램은 대개 플로차트 공간의 3분의 1에서 절반이면 됐습니다.
+>
+> - 병합 정렬과 다익스트라 최단 경로: 반복마다 되돌아가는 선, if마다 합쳐지는 점이 필요해지면 플로차트가 넓게 퍼집니다.
+> - 작은 자판기(이벤트 핸들러 둘과 메서드 하나): NS 다이어그램의 화살표 0개, 플로차트 41개.
+> - Raft 합의 알고리즘, 프로시저 열 개: 화살표 0개 대 116개.
+>
+> 이것이 교실 밖에서 왜 중요할까요? 20여 년 전 저는 퇴직연금 시스템의 야간 배치를 넘겨받았습니다. 가장 큰 것은 8,000줄 가까이 됐고 중첩이 아주 깊었습니다. 플로차트로는 결코 한눈에 들어오지 않았을 겁니다. NS 다이어그램으로 그려 뽑아 보니 처음으로 프로그램 전체를 한 번에 볼 수 있었고, 중첩을 풀 수 있는 곳도 함께 보였습니다. 그런 코드를 차라리 재작성하겠다 해도, 먼저 이해해야 합니다.
+>
+> 나란히 놓은 그림이 든 글 전체: (Medium 주소)
+>
+> 밝혀 둘 것: 저는 NS 다이어그램을 그리는 데 쓴 무료 오픈 소스(Apache-2.0) 브라우저 편집기 AriadneNSD를 만든 사람입니다. 글의 NS 다이어그램은 모두 그 편집기에서 열립니다. 글은 한국어로 썼고, 영어 번역에 AI의 도움을 받았습니다.
+>
+> 여기 아직 쓰시는 분이 있나요? 독일의 컴퓨터 과학 수업에서는 Struktogramm이라는 이름으로 흔히 씁니다. 그리고 크기 논거가 실제 코드에서도 통한다고 보시나요?
+>
+> (참고: 끝의 질문은 댓글을 청하는 Reddit의 흔한 마무리. 독일 이야기는 NS 다이어그램이 아직 쓰인다는 근거이자 이야깃거리)
+
+**올리는 순서:** ① `https://old.reddit.com/r/compsci/about/rules`에서 규칙이 2026-12-05와 같은지 봄 ② Create Post → **Text**, 위 제목 · 본문을 붙임(flair를 요구하면 가장 가까운 것) ③ 로그아웃한 창(시크릿 창)에서 글이 보이는지 확인. 안 보이면 다시 올리지 않고 "Message the mods" ④ 2 ~ 3시간은 댓글에 답함. 다른 서브레딧은 며칠 띄워서
+
 ## 초안 4: LinkedIn
 
 (만든 과정을 앞세움, 한국어 위 · 영어 아래. 3,000자 안. 숫자는 2026-11-22 기준. "해 보며 배운 것"은 Claude가 기록에서 고른 것이라 메인테이너의 말로 고쳐 쓰기)
