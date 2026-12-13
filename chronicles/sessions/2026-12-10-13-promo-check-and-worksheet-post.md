@@ -7,7 +7,7 @@ updated: 2026-12-10
 
 # 홍보 반응 점검과 학습지 글
 
-2026-12-10 회의실(Opus 5.5), 브랜치 `claude/promotion-1a5cf4`. 상황실의 지시: 홍보의 남은 일(Bluesky · X · Mastodon · Reddit · 페이스북 · LinkedIn, 사용법의 "수업에서 쓰기" 꼭지)을 메인테이너와 정하고 진행한다. 결과는 [[promotion#올린 기록]]과 [[promotion#Bluesky (`#blueLZ`)]].
+2026-12-10 회의실(Opus 5.5), 브랜치 `claude/promotion-1a5cf4`. 상황실의 지시: 홍보의 남은 일(Bluesky · X · Mastodon · Reddit · 페이스북 · LinkedIn, 사용법의 "수업에서 쓰기" 꼭지)을 메인테이너와 정하고 진행한다. 결과는 [[promotion-log#올린 기록]]과 [[promotion-teachers#Bluesky (`#blueLZ`)]].
 
 ## 흐름
 
@@ -33,7 +33,7 @@ updated: 2026-12-10
 ## 다음 할 일
 
 - [ ] Bluesky 학습지 글의 반응(독일 오후 = 한국 저녁부터). 답글에 답하기
-- [ ] mastodon.social 승인 메일이 오면 프로필 · `#FediLZ` 첫 글(초안 [[promotion#Mastodon (bildung.social, `#FediLZ`)]]), 그 뒤 메일
+- [ ] mastodon.social 승인 메일이 오면 프로필 · `#FediLZ` 첫 글(초안 [[promotion-teachers#Mastodon (bildung.social, `#FediLZ`)]]), 그 뒤 메일
 - [ ] X: neetcode1 · atcoder · TLE_Eliminators 팔로우(나눠서), 링크 답글은 당분간 달지 않음
 - [ ] r/informatik 댓글의 답글은 메인테이너가 봄(Claude의 브라우저에서 Reddit이 막힘)
 - [ ] 사용법의 "수업에서 쓰기" 꼭지: 학습지 글의 반응을 본 뒤 범위를 정함

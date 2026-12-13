@@ -21,7 +21,7 @@ date: 2026-11-22
 	- 메인테이너: "처음 쓸 당시에는 break를 썼겠지요." → 빼기 전 heap_sort 안의 `return`은 정렬을 끝내 버리는 버그. 뺀 뒤는 While이 마지막 블록이라 `break` · `return` 둘 다 맞고, 메인테이너가 "break 그대로 두세요"(`7b0b74d`, 48.8초, 썸네일도 새로).
 4. **첫 줄.** 메인테이너: "첫문장이 제 동료들에게 관심을 못 끌 것 같아요. 은근히 직접 개발하지 않고 claude활용한 것을 낮춰보더라구요." → (선택 창) "숫자로 시작": "6주 반, 테스트 1,768개, 결정 기록 62건. 프론트엔드를 처음 해 본 백엔드 개발자의 사이드 프로젝트입니다." Claude Code 이야기는 둘째 줄로(`996dce5`).
 5. **태그.** `#SideProject`는 영어권에서도 흔한 말이고, 만든 과정을 앞세운 이 글에는 `#DeveloperTools` · `#OpenSource`보다 맞음(PR을 아직 받지 않으니 `#OpenSource`는 뒤에). 메인테이너가 태그는 그대로 둠.
-6. **다시 올림.** https://www.linkedin.com/feed/update/urn:li:activity:7530170940547289088/ → [[promotion#올린 기록]](`1ac2854`)
+6. **다시 올림.** https://www.linkedin.com/feed/update/urn:li:activity:7530170940547289088/ → [[promotion-log#올린 기록]](`1ac2854`)
 
 ## 결정
 

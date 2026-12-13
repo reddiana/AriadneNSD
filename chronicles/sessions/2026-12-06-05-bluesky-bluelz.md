@@ -26,7 +26,7 @@ date: 2026-12-06
 ## 결정
 
 - Codeforces는 올릴 곳에서 뺀다 → [[promotion]]
-- 독일어권 Bluesky는 `#blueLZ`(`#twlz` 아님). Mastodon 승인을 기다리지 않고 Bluesky를 먼저 → [[promotion#Bluesky (`#blueLZ`)]]
+- 독일어권 Bluesky는 `#blueLZ`(`#twlz` 아님). Mastodon 승인을 기다리지 않고 Bluesky를 먼저 → [[promotion-teachers#Bluesky (`#blueLZ`)]]
 - YouTube 댓글은 링크 없이 다시 달지 않는다.
 - 생김새만 NS 차트와 닮은 글에는 NS 차트로 답하지 않는다(원래 그림보다 못하면 홍보로만 보임).
 
@@ -38,6 +38,6 @@ date: 2026-12-06
 
 ## 다음 할 일
 
-- 첫 Bluesky 글에 오는 답글(독일어 지적)에 답하기. 독일 오전인 한국 시간 오후 4시쯤부터 → [[promotion#Bluesky (`#blueLZ`)]]
+- 첫 Bluesky 글에 오는 답글(독일어 지적)에 답하기. 독일 오전인 한국 시간 오후 4시쯤부터 → [[promotion-teachers#Bluesky (`#blueLZ`)]]
 - bildung.social이 승인되면 프로필을 넣고, Bluesky에서 받은 지적을 반영해 첫 글을 올린다. 그 뒤 메일(대학 메일링 리스트, GI 주별 모임, ZUM).
 - 3~4일 뒤 Bluesky 둘째 글.

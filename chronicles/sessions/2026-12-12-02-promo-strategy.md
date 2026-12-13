@@ -7,7 +7,7 @@ updated: 2026-12-12
 
 # 홍보 전략 — 더 할 곳과 방문 통계
 
-2026-12-12 회의실(Opus 5.5, high), 브랜치 `claude/promo-strategy-438171`. 메인테이너의 물음: "AriadneNSD를 알리기 위해 많은 일을 했지만 아직 부족한 게 있을지도 모르겠어요. 뭘 더 할까요?" 결과는 [[promotion#더 할 곳 (2026-12-12)]]과 [[promotion#초안 8: inf-schule 의견 양식]].
+2026-12-12 회의실(Opus 5.5, high), 브랜치 `claude/promo-strategy-438171`. 메인테이너의 물음: "AriadneNSD를 알리기 위해 많은 일을 했지만 아직 부족한 게 있을지도 모르겠어요. 뭘 더 할까요?" 결과는 [[promotion#더 할 곳 (2026-12-12)]]과 [[promotion-teachers#초안 8: inf-schule 의견 양식]].
 
 ## 흐름
 

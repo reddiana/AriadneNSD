@@ -11,7 +11,7 @@ updated: 2026-12-11
 
 ## 흐름
 
-1. **목록 사이트:** 메인테이너가 AlternativeTo와 awesome 목록을 준비하자고 함("준비해 주세요"). 각 곳의 규칙과 최근 활동을 읽고 [[promotion#초안 7: 목록 사이트]]를 씀. 한국 개발자는 NS 차트에 관심이 없다는 메인테이너의 말에 따라, awesome 목록은 독일 정보 수업 도구 목록(jneug/awesome-informatik-tools)으로 고름.
+1. **목록 사이트:** 메인테이너가 AlternativeTo와 awesome 목록을 준비하자고 함("준비해 주세요"). 각 곳의 규칙과 최근 활동을 읽고 [[promotion-listings#초안 7: 목록 사이트]]를 씀. 한국 개발자는 NS 차트에 관심이 없다는 메인테이너의 말에 따라, awesome 목록은 독일 정보 수업 도구 목록(jneug/awesome-informatik-tools)으로 고름.
 2. **awesome 목록 PR:** 메인테이너의 계정으로 [PR #6](https://github.com/jneug/awesome-informatik-tools/pull/6)을 엶(독일어, 만든 사람이고 독일어는 AI로 옮겼다고 밝힘). 이때 메인테이너가 짚음: "항상 한국어 번역을 주세요. 독일어는 전혀 못 합니다." → [[how-we-work#11. 함께 일하는 습관]]에 "외국어 글에는 언제나 한국어 대역".
 3. **AlternativeTo:** 계정을 만들고 앱을 등록함(관리자 검토 대기). 대안으로 VisuStruct · Structorizer · Flowgorithm을 이음. 유료 우선 검토는 하지 않음. 등록 양식에 승인되지 않은 Mastodon 계정을 넣었다가 메인테이너가 짚음 → 습관 "공개되는 링크 · 계정은 넣기 전에 열어 봄".
 4. **YouTube 채널:** 브랜드 채널 @AriadneNSD를 만들고 사용법의 힙 정렬 동영상 영어판 둘을 Shorts로 올림. 휴대폰 인증 전이라 설명의 링크는 눌리지 않음.

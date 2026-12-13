@@ -7,7 +7,7 @@ updated: 2026-12-06
 
 # Reddit에 댓글로 알리기
 
-2026-12-05 ~ 06 회의실(Opus 5.5). 상황실이 Show HN을 뺀 뒤 영어권의 다음 곳인 Reddit을 맡겨 열었다. 기록은 [[promotion#3. Reddit (r/algorithms · r/coolgithubprojects · r/compsci)]]과 [[promotion#올린 기록]].
+2026-12-05 ~ 06 회의실(Opus 5.5). 상황실이 Show HN을 뺀 뒤 영어권의 다음 곳인 Reddit을 맡겨 열었다. 기록은 [[promotion-howto#3. Reddit (r/algorithms · r/coolgithubprojects · r/compsci)]]과 [[promotion-log#올린 기록]].
 
 ## 흐름
 
@@ -26,7 +26,7 @@ updated: 2026-12-06
 ## 정한 것
 
 - Reddit은 새 글보다 NS 차트를 묻는 글에 댓글부터(2026-12-05). 새 글(초안 3)은 올리지 않은 채 멈춤.
-- 댓글에는 그 글이 물은 것만 쓴다. r/informatik 답글에서 메인테이너가 "이제 된다"는 말, Try/Catch, 가져오지 않는 것(주석 · 색)을 차례로 뺐다: "써보면 알게 되겠지요. 미리 알려주고 싶지 않습니다. 써보고 좋아했을 사람이 그런 말을 보고 시도조차 안할지도 모르니까요." → [[promotion#3. Reddit (r/algorithms · r/coolgithubprojects · r/compsci)]]의 콜아웃.
+- 댓글에는 그 글이 물은 것만 쓴다. r/informatik 답글에서 메인테이너가 "이제 된다"는 말, Try/Catch, 가져오지 않는 것(주석 · 색)을 차례로 뺐다: "써보면 알게 되겠지요. 미리 알려주고 싶지 않습니다. 써보고 좋아했을 사람이 그런 말을 보고 시도조차 안할지도 모르니까요." → [[promotion-howto#3. Reddit (r/algorithms · r/coolgithubprojects · r/compsci)]]의 콜아웃.
 - 기록은 댓글마다 하지 않고 끝에 한꺼번에(메인테이너).
 
 ## 발견한 위험

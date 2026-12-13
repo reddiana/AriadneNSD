@@ -16,7 +16,7 @@ tags:
 6. **영어 /about.** "영어 버전도 준비하는거 어떻게 생각해요?" → 앱 · 사용법 · 갤러리는 이미 영어가 기본, 소개만 영어로(`04f7d8b` `fe8a45a` `b7ac6ec`). 명세 영어판은 웹 1.0 때, 나머지는 한국어
 7. **릴리스 글은 영어로.** "앞으로 github release에는 영어로 써주세요." → `src/README` 절차, v0.4.0 글을 영어로 바꿈
 8. **Cloudflare Web Analytics.** 앱 안 브라우저는 Cloudflare 로그인 확인(Turnstile)을 통과하지 못함 → Claude in Chrome. 지난 7일 방문 51(직접 41, GeekNews 8), 한국 34 · 미국 9 · 중국 5, CLS의 원인 둘 → [[web-analytics#Core Web Vitals]]
-9. **교사 홍보.** 독일어권은 Struktogramm(DIN 66261)이 수업 표준, 한국은 확인 못 함 → [[promotion#교사]]
+9. **교사 홍보.** 독일어권은 Struktogramm(DIN 66261)이 수업 표준, 한국은 확인 못 함 → [[promotion-teachers#교사]]
 10. **매듭/푸시.** 정리 에이전트가 `DocumentLayer`가 `canvas-view.ts`에 연결되지 않은 채 커밋된 것을 찾음(`20278da`에 `canvas-view.ts`가 없음). Q4의 "2/8 합격"은 main에서 재현되지 않는 숫자였음. 조용한 PC에서 E2E 87개 모두 통과(지난번 시간 테스트 실패는 PC 부하) → 연결을 다시 하고 재기로
 
 ## 발견한 위험

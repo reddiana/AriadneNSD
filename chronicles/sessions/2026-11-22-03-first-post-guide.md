@@ -12,7 +12,7 @@ date: 2026-11-22
 ## 논의 흐름
 
 1. **GeeksforGeeks.** 이야기를 나누는 곳이 아니라 검색해 들어와 튜토리얼을 읽는 곳이고, 기고는 편집부가 검토해 홍보 글을 받지 않는다. 올릴 곳에서 빼고, 그 독자층에게는 나중에 velog · dev.to의 "NS 차트로 보는 KMP" 같은 글로 → [[promotion#방향]]
-2. **처음 올리는 사람의 단계별 안내.** 메인테이너: "네, 단계별 안내를 promotion.md에 더해 주세요". 세 곳의 안내 페이지(Show HN 규칙, GeekNews 이용법 · Show GN 안내 · 시작하기)를 읽고 계정 미리 만들기, 지킬 것, 곳마다의 차례를 적음(`9d3b2ab`) → [[promotion#처음 올리는 사람을 위한 단계별 안내]]
+2. **처음 올리는 사람의 단계별 안내.** 메인테이너: "네, 단계별 안내를 promotion.md에 더해 주세요". 세 곳의 안내 페이지(Show HN 규칙, GeekNews 이용법 · Show GN 안내 · 시작하기)를 읽고 계정 미리 만들기, 지킬 것, 곳마다의 차례를 적음(`9d3b2ab`) → [[promotion-howto#처음 올리는 사람을 위한 단계별 안내]]
 	- 알게 된 것: GeekNews는 타입을 Show로 고르면 제목 앞에 `Show GN:`이 저절로 붙고, 제목은 "프로젝트 이름 - 핵심 기능". 초안 1의 제목을 고침.
 	- 세 곳 모두 새 계정에 제한이 있다(GeekNews는 일정 기간 글 등록 제한, HN은 2주 동안 초록 이름과 2026년 봄의 새 계정 Show HN 제한 보도, Reddit은 서브레딧마다 karma · 계정 나이). 그래서 계정은 지금 만들어 두기를 추천.
 3. **promotion.md는 사이트에서 뺌.** 메인테이너: "그리고 @atelier/promotion.md 는 publishing에서 뺍시다." → 속성 `draft: true`(Quartz의 RemoveDrafts). status의 링크는 사이트에서 빈 링크로 보인다.
