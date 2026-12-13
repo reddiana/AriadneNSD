@@ -126,8 +126,16 @@ claude plugin install ariadne-nsd@ariadne-nsd
 | 대상                                                                                | 라이선스                                                                                         |
 | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | 코드 (소스 코드, 프로토타입, 스크립트)                                                           | [Apache License 2.0](LICENSE). 가져다 사용한 배포물에 [`NOTICE`](NOTICE) 파일의 글을 함께 실어 주세요              |
-| 글 (`docs/` · `atelier/` · `diary/` · `til/`의 문서, 이 README와 저장소 맨 위의 문서, 시안과 스파이크 페이지) | [CC BY 4.0](LICENSE-docs). 출처를 `AriadneNSD (https://github.com/reddiana/AriadneNSD)`로 밝혀 주세요 |
+| 글 (이 README를 비롯한 저장소의 모든 문서와 그 안의 그림 · 동영상, 시안과 스파이크 페이지) | [CC BY 4.0](LICENSE-docs). 출처를 `AriadneNSD (https://github.com/reddiana/AriadneNSD)`로 밝혀 주세요 |
+| 글꼴 (`src/packages/fonts`와 Claude skill에 들고 `.ns.svg` 파일에 넣는 D2Coding의 서브셋 `AriadneNSD Mono`) | [SIL Open Font License 1.1](src/packages/fonts/assets/OFL.txt). Copyright (c) 2015, NAVER Corporation |
 | 로고 (그림 로고와 문자 로고의 그림 파일)                                                          | 허락하지 않습니다. 이 프로젝트를 가리키는 데에만 사용할 수 있습니다                                                       |
 | 이름 (`AriadneNSD`)                                                                 | 허락하지 않습니다. 가져다 만든 제품에 이 이름을 붙일 수 없습니다. "AriadneNSD를 가져다 사용했다"고 알리는 데에는 사용할 수 있습니다            |
 
-위의 두 라이선스는 코드와 글을 사용할 권리만 줍니다. 이름과 로고를 사용할 권리는 주지 않습니다. 로고의 바탕이 된 메트로폴리탄 미술관의 사진은 CC0로 공개된 것입니다.
+위의 라이선스는 코드와 글과 글꼴을 사용할 권리만 줍니다. 이름과 로고를 사용할 권리는 주지 않습니다.
+
+저장소에는 남의 것도 들어 있습니다. 이것들에는 우리 라이선스가 적용되지 않습니다:
+
+- 로고의 바탕이 된 사진: 메트로폴리탄 미술관이 CC0로 공개한 Emile Gilliéron의 "푸른 옷의 여인들" 모사화 사진.
+- YouTube Shorts 동영상(`diary/assets/2026-12-10-youtube-darn-thing-bgm.mp4`)의 음악: Kevin MacLeod(incompetech.com)의 "Amazing Plan", CC BY 4.0. 끝 효과음 "Magic Chime"은 YouTube 오디오 보관함의 것입니다.
+- 그 동영상과 그것을 찍는 스크립트(`src/apps/web/promo/`)에 든 아스키아트 순서도 "Does the Darn Thing work?": 작자를 알 수 없는, 널리 알려진 오래된 농담입니다. 고치지 않고 그대로 실었습니다.
+- 몇몇 시안과 스파이크 페이지에 넣은 견본 글꼴 조각(Pretendard와 다른 글꼴 후보, 각 글꼴의 SIL Open Font License 1.1). 그 페이지 맨 아래에 적어 두었습니다.
