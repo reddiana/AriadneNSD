@@ -25,6 +25,11 @@ updated: 2026-12-13
 > [!quote]- 대역
 > 시작하기 전에: 이 글은 제가 한국어로 썼고, 영어로 옮기는 데 AI의 도움을 받았습니다.
 
+**TL;DR** Setting goto aside, NS diagrams and flowcharts can express exactly the same logic, but an NS diagram typically needs only a third to a half of the space. More than twenty years ago, that compactness let me fit an 8,000-line batch program onto four sheets of A4 and finally understand it. NS diagrams are not just a teaching aid; the bigger and more tangled the code, the more they help. And they are now easy to draw, with a free, open-source editor that runs in your browser.
+
+> [!quote]- 대역
+> **요약** goto를 빼면 NS 다이어그램과 플로차트는 같은 로직을 똑같이 표현할 수 있지만, NS 다이어그램은 대개 3분의 1에서 절반의 공간이면 됩니다. 20여 년 전, 그 작은 크기 덕분에 저는 8,000줄짜리 배치 프로그램을 A4 네 장에 담아 마침내 이해할 수 있었습니다. NS 다이어그램은 교육용에 그치지 않고, 코드가 크고 얽힐수록 더 도움이 됩니다. 그리고 이제는 브라우저에서 도는 무료 오픈 소스 편집기로 쉽게 그릴 수 있습니다.
+
 When people make the case for Nassi–Shneiderman diagrams, they tend to reach for the same three arguments: the logic lives in neatly nested boxes, there is no goto, and there are no arrows to chase. All true, and you have very likely heard them before. So I'll set them aside.
 
 > [!quote]- 대역
@@ -201,10 +206,3 @@ If you'd like to see how the gap grows, here is the Raft consensus algorithm dra
 
 > [!quote]- 대역
 > Raft 합의. 왼쪽: NS 다이어그램 10개. 오른쪽: 같은 10개를 플로차트로. AriadneNSD 편집기에서 열기 · .ns.svg 파일 받기
-
----
-
-*About the author: I'm a backend developer who has spent more than twenty years reading, and now and then untangling, other people's code. AriadneNSD is my first front-end project, built with the help of Claude Code.*
-
-> [!question] 제안: 글쓴이 소개(Medium 글 끝에 흔히 붙임, 사실과 다르면 고치거나 빼기)
-> 글쓴이 소개: 저는 20년 넘게 남의 코드를 읽고, 때로는 엉킨 것을 풀어 온 백엔드 개발자입니다. AriadneNSD는 제가 처음 만든 프론트엔드 프로젝트이고, Claude Code의 도움을 받아 만들었습니다.
