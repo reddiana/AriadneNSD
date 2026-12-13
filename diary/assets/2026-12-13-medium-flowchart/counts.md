@@ -5,7 +5,7 @@ NS diagram vs auto-laid-out ISO 5807 flowchart for the 10 app examples, `locale:
 | Example | Blocks | Flowchart shapes | Arrows | NS size | Flowchart size | Area ratio |
 | --- | ---: | ---: | ---: | --- | --- | ---: |
 | Merge sort | 15 | 16 | 20 | 318 × 504 | 509 × 938 | 3.0 |
-| Dijkstra's shortest path | 15 | 15 | 21 | 333 × 536 | 496 × 1018 | 2.8 |
+| Dijkstra's shortest path | 15 | 15 | 21 | 333 × 536 | 496 × 1002 | 2.8 |
 | UART commands | 13 | 14 | 19 | 569 × 356 | 790 × 646 | 2.5 |
 | Timer interrupt | 17 | 17 | 23 | 492 × 638 | 697 × 1170 | 2.6 |
 | Binary search | 17 | 20 | 25 | 855 × 376 | 559 × 1266 | 2.2 |
