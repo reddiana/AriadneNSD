@@ -41,6 +41,15 @@
         "8095"
       ],
       "port": 8095
+    },
+    {
+      "name": "blog",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "cd /d C:\\Obsidian\\reddiana-blog && npx quartz build --serve -d reddiana-blog --port 8085"
+      ],
+      "port": 8085
     }
   ]
 }
