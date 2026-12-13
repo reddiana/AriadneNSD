@@ -131,6 +131,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [x] 블로그(reddiana.github.io v5)에 Medium 글 한국어판 "NS 차트는 플로우차트의 절반이면 된다"와 소개 글의 링크 바꿈 push(2026-12-13, `f9c4da5c`). 블로그 회의실의 기록 노트 `2026-12-13-blog-korean-translation.md`는 자리를 못 찾음 → [[2026-12-13-08-patent-spikes-blog-rooms]]
 - [x] Medium 글의 그림 글자 깨짐: Medium은 폭 1400px까지만 보내 넓은 쌍 그림이 읽히지 않음. 자판기는 같은 축척 두 장으로 나누고 Raft 캡션에 원본 링크, 메인테이너가 2026-12-14 다시 공개, 공개 페이지에서 확인 → [[2026-12-14-01-medium-image-blur]]
 - [ ] `bureau/project-memory.md`를 `daedalus-memory.md`로(제목 Daedalus Memory, permalink `bureau/project-memory`). 사이트에 올라간 뒤 옛 주소가 열리는지 확인 → [[2026-12-14-02-rename-daedalus-memory]]
+- [x] 대문 README 라이선스 절이 저장소 전체(모든 문서 · 그림 · 동영상, 글꼴 OFL, 서드파티 출처)를 덮도록 고침. NOTICE는 Directory 이의 신청의 답이 온 뒤(backlog) → [[2026-12-14-03-readme-license]]
 - [ ] 메인테이너: 써 보며 [[outbox#확인해 주세요]]를 확인(바꿀 것만)
 - [ ] 설계 대조의 중 206건 · 하 71건 → [[backlog#설계]]
 - [ ] 메인테이너: C&C 그림(`docs/03-architecture/assets/*.drawio.svg`)을 draw.io로 고침 → 그 뒤 Claude가 [[01-architecture#3. 실행 중의 모습]]의 카탈로그 표와 맞춤

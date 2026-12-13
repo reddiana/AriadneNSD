@@ -231,3 +231,4 @@ updated: 2026-12-02
 - [[2026-12-13-08-patent-spikes-blog-rooms|2026-12-13 상황실: 특허 검색 · 04-spikes 기준 · 블로그 한국어판 회의실]]
 - [[2026-12-14-01-medium-image-blur|2026-12-14 회의실: Medium 글 그림의 글자 깨짐]]
 - [[2026-12-14-02-rename-daedalus-memory|2026-12-14 회의실: project-memory를 daedalus-memory로 이름 바꾸기]]
+- [[2026-12-14-03-readme-license|2026-12-14 회의실: 대문 README 라이선스 절]]
