@@ -127,7 +127,7 @@ That was when I found easyCODE, a commercial tool for drawing NS diagrams. I use
 And I didn't stop at understanding. Once I could see the absurdly deep nesting laid out in front of me, **the ways to untangle it** became obvious too.
 
 > [!quote]- 대역
-> 이해하는 데서 그치지 않았습니다. 어이없을 만큼 깊은 중첩이 눈앞에 펼쳐지자, 그것을 풀 방법도 뻔히 보였습니다.
+> 이해하는 데서 그치지 않았습니다. 어이없을 만큼 깊은 중첩이 눈앞에 펼쳐지자, **그것을 풀 방법도** 뻔히 보였습니다.
 
 So here is my point. NS diagrams are not merely a classroom device; they earn their keep in real work. If they were useless in practice, flowcharts would be too, since the two say the same things. In fact, NS diagrams are the more useful of the two, and the larger and more tangled the logic, the more they pay off.
 
