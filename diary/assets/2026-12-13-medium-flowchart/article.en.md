@@ -135,6 +135,11 @@ And I didn't stop at understanding. Once I could see the absurdly deep nesting l
 > [!quote]- 대역
 > 이해하는 데서 그치지 않았습니다. 어이없을 만큼 깊은 중첩이 눈앞에 펼쳐지자, **그것을 풀 방법도** 뻔히 보였습니다.
 
+Some of you may be thinking that a program like that should simply have been rewritten: broken into small functions, moved onto a modern architecture, wrapped in tests. Perhaps it should. But a rewrite doesn't let you skip the old code; it obliges you to understand it first. Every business rule buried in those nested loops has to be found and carried over, or the new system will quietly get someone's pension wrong. Before you can rewrite 8,000 lines, you have to read them, and for that you need a way to see them.
+
+> [!quote]- 대역
+> 어떤 분은 그런 프로그램이라면 차라리 다시 짜야 했다고 생각하실 수도 있습니다. 작은 함수로 나누고, 요즘의 아키텍처에 올리고, 테스트로 감싸서요. 그래야 했을지도 모릅니다. 하지만 다시 짠다고 옛 코드를 건너뛸 수 있는 것은 아닙니다. 오히려 먼저 이해해야 합니다. 중첩된 반복 속에 묻힌 업무 규칙을 하나하나 찾아 옮기지 않으면, 새 시스템이 누군가의 연금을 조용히 틀리게 계산합니다. 8,000줄을 다시 짜려면 먼저 그 8,000줄을 읽어야 하고, 읽으려면 그것을 볼 방법이 필요합니다.
+
 So here is my point. NS diagrams are not merely a classroom device; they earn their keep in real work. If they were useless in practice, flowcharts would be too, since the two say the same things. In fact, NS diagrams are the more useful of the two, and the larger and more tangled the logic, the more they pay off.
 
 > [!quote]- 대역
