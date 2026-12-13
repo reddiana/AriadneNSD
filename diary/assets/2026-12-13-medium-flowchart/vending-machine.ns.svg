@@ -1,0 +1,316 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="946" height="712" viewBox="0 0 946 712">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="5724f37b3467258e31290e15e1ae69a67a33bddb29f0c307d331991ef56fe8cc"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 3,
+  "settings": {
+    "textKind": "plain",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "en"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "event",
+        "text": "When a coin is inserted"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "Find out which coin it is"
+        },
+        {
+          "id": "b2",
+          "kind": "if",
+          "text": "Accepted coin?",
+          "yes": {
+            "id": "r1",
+            "body": [
+              {
+                "id": "b3",
+                "kind": "process",
+                "text": "Add the coin's value to the balance"
+              },
+              {
+                "id": "b4",
+                "kind": "process",
+                "text": "Show the balance on the display"
+              },
+              {
+                "id": "b5",
+                "kind": "call",
+                "target": {
+                  "kind": "local",
+                  "diagram": "d3"
+                },
+                "args": "",
+                "result": ""
+              }
+            ]
+          },
+          "no": {
+            "id": "r2",
+            "body": [
+              {
+                "id": "b6",
+                "kind": "process",
+                "text": "Send the coin back to the return slot"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "head": {
+        "kind": "event",
+        "text": "When a drink button is pressed"
+      },
+      "body": [
+        {
+          "id": "b7",
+          "kind": "case",
+          "text": "Chosen drink",
+          "arms": [
+            {
+              "id": "r3",
+              "label": "Coffee",
+              "body": [
+                {
+                  "id": "b8",
+                  "kind": "process",
+                  "text": "price = $1.20"
+                }
+              ]
+            },
+            {
+              "id": "r4",
+              "label": "Green tea",
+              "body": [
+                {
+                  "id": "b9",
+                  "kind": "process",
+                  "text": "price = $1.00"
+                }
+              ]
+            },
+            {
+              "id": "r5",
+              "label": "Water",
+              "body": [
+                {
+                  "id": "b10",
+                  "kind": "process",
+                  "text": "price = $0.80"
+                }
+              ]
+            }
+          ],
+          "otherwise": {
+            "id": "r6",
+            "body": [
+              {
+                "id": "b11",
+                "kind": "process",
+                "text": "Beep"
+              },
+              {
+                "id": "b12",
+                "kind": "process",
+                "text": "Stop"
+              }
+            ]
+          }
+        },
+        {
+          "id": "b13",
+          "kind": "if",
+          "text": "balance ≥ price?",
+          "yes": {
+            "id": "r7",
+            "body": [
+              {
+                "id": "b14",
+                "kind": "process",
+                "text": "Dispense the drink"
+              },
+              {
+                "id": "b15",
+                "kind": "process",
+                "text": "Subtract the price from the balance"
+              },
+              {
+                "id": "b16",
+                "kind": "while",
+                "text": "balance > 0",
+                "body": [
+                  {
+                    "id": "b17",
+                    "kind": "process",
+                    "text": "Give change with the largest coin"
+                  },
+                  {
+                    "id": "b18",
+                    "kind": "process",
+                    "text": "Subtract that coin's value from the balance"
+                  }
+                ]
+              },
+              {
+                "id": "b19",
+                "kind": "process",
+                "text": "Reset the display"
+              }
+            ]
+          },
+          "no": {
+            "id": "r8",
+            "body": [
+              {
+                "id": "b20",
+                "kind": "process",
+                "text": "Show \"Not enough money\""
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "head": {
+        "kind": "method",
+        "text": "Light up the drinks you can buy"
+      },
+      "body": [
+        {
+          "id": "b21",
+          "kind": "while",
+          "text": "For each button",
+          "body": [
+            {
+              "id": "b22",
+              "kind": "if",
+              "text": "price ≤ balance and in stock?",
+              "yes": {
+                "id": "r9",
+                "body": [
+                  {
+                    "id": "b23",
+                    "kind": "process",
+                    "text": "Light the button"
+                  }
+                ]
+              },
+              "no": {
+                "id": "r10",
+                "body": [
+                  {
+                    "id": "b24",
+                    "kind": "process",
+                    "text": "Turn the button off"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">When a coin is inserted</tspan></text>
+<path d="M24 64 L533 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="509" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">Find out which coin it is</text>
+<rect x="24" y="96" width="509" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 96 L272 144 L533 96" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="272" y="114" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Accepted coin?</text>
+<text x="30" y="139" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="527" y="139" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="144" width="248" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="164" font-size="13" fill="#151a22" xml:space="preserve">Add the coin's value to the balance</text>
+<rect x="24" y="176" width="248" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="196" font-size="13" fill="#151a22" xml:space="preserve">Show the balance on the display</text>
+<rect x="24" y="208" width="248" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 208 L31 240" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M265 208 L265 240" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="228" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Light up the drinks you can buy</tspan></text>
+<rect x="272" y="144" width="261" height="96" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="282" y="164" font-size="13" fill="#151a22" xml:space="preserve">Send the coin back to the return slot</text>
+<text x="24" y="296" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="313" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">When a drink button is pressed</tspan></text>
+<path d="M24 324 L516 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="324" width="492" height="60" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 324 L438 384 L516 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M162 344 L162 384" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M300 364 L300 384" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="438" y="342" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Chosen drink</text>
+<text x="30" y="379" font-size="12" fill="#4b5567" xml:space="preserve">Coffee</text>
+<text x="168" y="379" font-size="12" fill="#4b5567" xml:space="preserve">Green tea</text>
+<text x="306" y="379" font-size="12" fill="#4b5567" xml:space="preserve">Water</text>
+<text x="510" y="379" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">default</text>
+<rect x="24" y="384" width="138" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="404" font-size="13" fill="#151a22" xml:space="preserve">price = $1.20</text>
+<rect x="162" y="384" width="138" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="172" y="404" font-size="13" fill="#151a22" xml:space="preserve">price = $1.00</text>
+<rect x="300" y="384" width="138" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="310" y="404" font-size="13" fill="#151a22" xml:space="preserve">price = $0.80</text>
+<rect x="438" y="384" width="78" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="448" y="404" font-size="13" fill="#151a22" xml:space="preserve">Beep</text>
+<rect x="438" y="416" width="78" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="448" y="436" font-size="13" fill="#151a22" xml:space="preserve">Stop</text>
+<rect x="24" y="448" width="492" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 448 L346 496 L516 448" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="346" y="466" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">balance ≥ price?</text>
+<text x="30" y="491" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="510" y="491" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="496" width="322" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="516" font-size="13" fill="#151a22" xml:space="preserve">Dispense the drink</text>
+<rect x="24" y="528" width="322" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="548" font-size="13" fill="#151a22" xml:space="preserve">Subtract the price from the balance</text>
+<rect x="24" y="560" width="322" height="96" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="580" font-size="13" fill="#151a22" xml:space="preserve">balance &gt; 0</text>
+<rect x="46" y="592" width="300" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="612" font-size="13" fill="#151a22" xml:space="preserve">Give change with the largest coin</text>
+<rect x="46" y="624" width="300" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="644" font-size="13" fill="#151a22" xml:space="preserve">Subtract that coin's value from the balance</text>
+<rect x="24" y="656" width="322" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="676" font-size="13" fill="#151a22" xml:space="preserve">Reset the display</text>
+<rect x="346" y="496" width="170" height="192" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="356" y="516" font-size="13" fill="#151a22" xml:space="preserve">Show "Not enough money"</text>
+<text x="621" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="621" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Light up the drinks you can buy</tspan></text>
+<path d="M621 64 L922 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="621" y="64" width="301" height="112" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="631" y="84" font-size="13" fill="#151a22" xml:space="preserve">For each button</text>
+<rect x="643" y="96" width="279" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M643 96 L772 144 L922 96" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="772" y="114" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">price ≤ balance and in stock?</text>
+<text x="649" y="139" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="916" y="139" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="643" y="144" width="129" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="653" y="164" font-size="13" fill="#151a22" xml:space="preserve">Light the button</text>
+<rect x="772" y="144" width="150" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="782" y="164" font-size="13" fill="#151a22" xml:space="preserve">Turn the button off</text>
+</g>
+</svg>

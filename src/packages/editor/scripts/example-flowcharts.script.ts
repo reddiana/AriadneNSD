@@ -113,6 +113,12 @@ type Box = {
   readonly arrowIn: number;
   /** False when control never leaves through the bottom (return, continue, break). */
   readonly exits: boolean;
+  /**
+   * True when the exit reaches `cx` from the side on the box's bottom line (a pre-test loop
+   * with no break), so an enclosing loop's line back can carry straight on from there instead
+   * of stepping down first.
+   */
+  readonly flatExit?: boolean;
   /** An empty block: a plain line, no shape. */
   readonly empty: boolean;
   readonly draw: (x: number, y: number, out: Out) => void;
@@ -265,6 +271,7 @@ function stack(kids: ReadonlyArray<Box>): Box {
     cx,
     arrowIn: first.arrowIn,
     exits: last.exits,
+    flatExit: last.flatExit === true,
     empty: false,
     draw: (x, y, out) => {
       let top = y;
@@ -561,6 +568,29 @@ function caseBox(block: Extract<Block, { kind: 'case' }>, ctx: Ctx): Box {
 const loopX = 6;
 const junctionY = 14;
 
+/** A loop's line back: down from the body's exit to `backY` (skipped when they are level), left, up, and in at the junction. */
+function backEdge(
+  out: Out,
+  x: number,
+  y: number,
+  cx: number,
+  bodyBottom: number,
+  backY: number,
+): void {
+  const start: Pt[] = backY === bodyBottom ? [] : [[x + cx, y + bodyBottom]];
+  edge(
+    out,
+    [
+      ...start,
+      [x + cx, y + backY],
+      [x + loopX, y + backY],
+      [x + loopX, y + junctionY],
+      [x + cx, y + junctionY],
+    ],
+    { head: true, loop: true },
+  );
+}
+
 function preTestBox(block: Extract<Block, { kind: 'while' }>, ctx: Ctx): Box {
   const d = diamond(block.text);
   const loop: Loop = {};
@@ -573,7 +603,8 @@ function preTestBox(block: Extract<Block, { kind: 'while' }>, ctx: Ctx): Box {
   const dBottom = dTop + 2 * d.b;
   const bodyTop = dBottom + gap;
   const bodyBottom = bodyTop + body.h;
-  const backY = bodyBottom + 16;
+  const flat = body.flatExit === true;
+  const backY = flat ? bodyBottom : bodyBottom + 16;
   const outY = backY + 18;
   const exitX = cx + Math.max(d.a + 48, body.w - body.cx + 20);
   return {
@@ -582,6 +613,7 @@ function preTestBox(block: Extract<Block, { kind: 'while' }>, ctx: Ctx): Box {
     cx,
     arrowIn: dTop,
     exits: true,
+    flatExit: loop.brk === undefined,
     empty: false,
     draw: (x, y, out) => {
       drawDiamond(out, d, x + cx, y + dTop);
@@ -594,19 +626,7 @@ function preTestBox(block: Extract<Block, { kind: 'while' }>, ctx: Ctx): Box {
         { head: !body.empty },
       );
       body.draw(x + cx - body.cx, y + bodyTop, out);
-      if (body.exits) {
-        edge(
-          out,
-          [
-            [x + cx, y + bodyBottom],
-            [x + cx, y + backY],
-            [x + loopX, y + backY],
-            [x + loopX, y + junctionY],
-            [x + cx, y + junctionY],
-          ],
-          { head: true, loop: true },
-        );
-      }
+      if (body.exits) backEdge(out, x, y, cx, bodyBottom, backY);
       dot(out, x + cx, y + junctionY, true);
       edge(
         out,
@@ -714,7 +734,7 @@ function endlessBox(block: Extract<Block, { kind: 'endless' }>, ctx: Ctx): Box {
   const cx = loopX + 30 + Math.max(body.cx, 40);
   const bodyTop = junctionY + 16;
   const bodyBottom = bodyTop + body.h;
-  const backY = bodyBottom + 16;
+  const backY = body.flatExit === true ? bodyBottom : bodyBottom + 16;
   const outY = backY + 18 + connectorR;
   const leaves = loop.brk !== undefined;
   return {
@@ -734,19 +754,7 @@ function endlessBox(block: Extract<Block, { kind: 'endless' }>, ctx: Ctx): Box {
         { head: !body.empty },
       );
       body.draw(x + cx - body.cx, y + bodyTop, out);
-      if (body.exits) {
-        edge(
-          out,
-          [
-            [x + cx, y + bodyBottom],
-            [x + cx, y + backY],
-            [x + loopX, y + backY],
-            [x + loopX, y + junctionY],
-            [x + cx, y + junctionY],
-          ],
-          { head: true, loop: true },
-        );
-      }
+      if (body.exits) backEdge(out, x, y, cx, bodyBottom, backY);
       dot(out, x + cx, y + junctionY, true);
       if (loop.cont !== undefined) {
         connectorShape(out, x + cx + 36, y + junctionY, loop.cont);
