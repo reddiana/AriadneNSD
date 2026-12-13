@@ -232,3 +232,4 @@ updated: 2026-12-02
 - [[2026-12-14-01-medium-image-blur|2026-12-14 회의실: Medium 글 그림의 글자 깨짐]]
 - [[2026-12-14-02-rename-daedalus-memory|2026-12-14 회의실: project-memory를 daedalus-memory로 이름 바꾸기]]
 - [[2026-12-14-03-readme-license|2026-12-14 회의실: 대문 README 라이선스 절]]
+- [[2026-12-14-04-medium-image-rename-license-rooms|2026-12-14 상황실: Medium 그림 · daedalus-memory · README 라이선스 회의실]]
