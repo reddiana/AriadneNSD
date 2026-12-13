@@ -24,6 +24,9 @@ updated: 2026-12-13
 - 글은 영어가 원문, 한국어 원고는 그 한국어판. 첫 문단에 "AI의 도움으로 옮겼다"를 밝힘(Medium의 AI 규칙: AI 도움은 처음 두 문단 안에 밝혀야 함. 밝히지 않은 AI 글은 배포가 줄고, 홍보 글은 Boost가 덜 됨).
 - 토픽: Programming · Software Engineering · Nassi Shneiderman · AriadneNSD · Struktogramm. 처음엔 Algorithms · Open Source · Software Development를 달았다가 공개 뒤 두 번 바꿈(메인테이너: "태그에 나시 슈나이더만 다이어그램 뭐 이런 거 넣어야 되지 않을까요?", "스트럭토그램"). Nassi Shneiderman 토픽은 글 0개로 있었고 AriadneNSD · Struktogramm은 새로 생김(Medium이 "Ariadnensd"로 보여 줌).
 - 홍보 글의 태그 규칙: 어디에 올리든 #NassiShneiderman · #AriadneNSD · #Struktogramm을 넣고 그 밖은 Claude가 판단(메인테이너: "이 세 개는 꼭 들어가야 돼요"). [[promotion#방향]]에 적음.
+- LinkedIn 글은 영어를 위에, 한국어를 아래에(메인테이너: "관심을 가지는 사람들은 일촌이 아닌 영어 사용자들이었어요"). 페이스북 그룹은 메인테이너 개인 계정으로(AriadneNSD용 페이스북 계정이 없고 1인칭 이야기라서). 둘 다 [[promotion#방향]] · [[promotion-drafts#초안 5: 페이스북 그룹]]에.
+- 홍보 문서를 여섯으로 나눠 `chronicles/promotion/`에 모음(메인테이너: "promotion.md 너무 큰데 적절하게 분할하고 구조화해주세요", "이정도면 promotion 디렉토리를 만들법도 한데요?"). 파일 이름은 그대로 두어 위키링크가 깨지지 않게, 허브의 옛 주소는 `permalink`로.
+- Reddit은 계정 정지가 풀리기 전에는 아무것도 올리지 않음.
 - easyCODE는 자세히 쓰지 않고 "상용 도구도 있지만 이제 무료 오픈 소스 AriadneNSD도 있다"로.
 
 ## 알게 된 것
@@ -32,9 +35,13 @@ updated: 2026-12-13
 - Medium은 SVG 그림을 받지 않는다(JPG · PNG · GIF).
 - 공개 뒤 토픽은 편집 화면의 `···` → Change topics에서 바꾼다. 글이 0개인 토픽은 제안 목록에 안 나오지만, 키 입력으로 치고 Enter를 누르면 들어간다(내장 브라우저의 type 입력이나 `shift+` 키 조합은 이 칸에서 듣지 않음, 대문자는 `N`처럼 키 이름으로).
 
+- LinkedIn · 페이스북 편집기도 합성 `paste` 이벤트를 받는다. LinkedIn은 빈 줄마다 ⠀를 넣은 `<p>`로, 페이스북은 `text/plain`으로 넣으면 링크 카드까지 잡힌다. 페이스북의 공개 그룹 셋은 가입이 바로 되고 글도 승인 없이 공개됐다.
+- Reddit은 계정을 전체에서 정지해도 본인에게 알리지 않는다(shadowban). 글이 "Reddit 필터로 제거"되고 모더레이터에게도 "You can't message that user"로 메시지를 못 보내면, 시크릿 창에서 프로필을 열어 "이용 정지"인지 본다. old.reddit의 메시지 주소는 새 화면으로 넘어가 소용이 없고, 이의 신청은 250자 제한. Claude의 브라우저는 Reddit에 들어가지 못해 메인테이너가 화면을 맡고 Claude가 단계마다 글을 클립보드에 넣었다(→ [[promotion-howto#3. Reddit (r/algorithms · r/coolgithubprojects · r/compsci)]]).
+- 문서 검사 훅은 `site/.quartz/content`의 옛 사본 제목까지 읽어, 문서를 나눈 뒤 깨진 링크를 잡지 못했다. 상황실이 고침.
 - Bluesky 편집기에 여러 줄 글을 한 번에 치면 첫 줄바꿈에서 멈춘다. 줄마다 치고 Return을 따로 누른다. 글 언어는 편집기 아래의 언어 단추로 바꾼다.
 
 ## 다음 할 일
 
 - [[promotion-log#올린 기록]]의 "상태 · 반응"을 반응을 볼 때 고친다.
+- Reddit 이의 신청(2026-12-13)의 답을 기다린다. 풀리면 2026-12-05 ~ 06의 댓글 넷이 보이는지부터 보고, 댓글로 karma를 쌓은 뒤에 r/compsci 글을 다시 생각한다(같은 글을 바로 다시 올리지 않음).
 - 자판기의 `.ns.svg`는 갤러리에 없어 글에는 공유 링크만 달았다.
