@@ -32,7 +32,7 @@ updated: 2026-12-06
 
 ## 바깥의 소개
 
-- YouTube 채널 ICBM의 [AriadneNSD: NS 차트의 현대화](https://www.youtube.com/watch?v=miIJxhm-2AA)(2026-11-22). GeekNews 글을 출처로 AI가 자동으로 만든 것으로 보이는 해설 영상. 메인테이너: "저 사람이 왜 이런걸 만들었는지는 모르겠지만, 어쨌든 저는 반가웠어요. 대사도 마음에 들었어요. AriadneNSD가 우리가 생각하는 것 보다 더 대단한 것 같다는 느낌이 들었어요." 상황실은 영상을 볼 수 없어 내장 브라우저로 자동 자막을 읽었다 → [[promotion#올린 기록]](`b902472`).
+- YouTube 채널 ICBM의 [AriadneNSD: NS 차트의 현대화](https://www.youtube.com/watch?v=miIJxhm-2AA)(2026-11-22). GeekNews 글을 출처로 AI가 자동으로 만든 것으로 보이는 해설 영상. 메인테이너: "저 사람이 왜 이런걸 만들었는지는 모르겠지만, 어쨌든 저는 반가웠어요. 대사도 마음에 들었어요. AriadneNSD가 우리가 생각하는 것 보다 더 대단한 것 같다는 느낌이 들었어요." 상황실은 영상을 볼 수 없어 내장 브라우저로 자동 자막을 읽었다 → [[promotion-log#올린 기록]](`b902472`).
 
 ## 발견
 

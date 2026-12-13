@@ -7,7 +7,7 @@ updated: 2026-12-11
 
 # GitHub 저장소 About 검토
 
-2026-12-11 밤 회의실(Opus 5.5), 브랜치 `claude/relaxed-leavitt-a2155e`. 상황실의 지시: muse(다른 AI)가 고친 저장소 About(설명 · Website · topics)을 메인테이너와 검토해 그대로 둘지 고칠지 정한다. 결과는 [[promotion#GitHub 저장소 About]].
+2026-12-11 밤 회의실(Opus 5.5), 브랜치 `claude/relaxed-leavitt-a2155e`. 상황실의 지시: muse(다른 AI)가 고친 저장소 About(설명 · Website · topics)을 메인테이너와 검토해 그대로 둘지 고칠지 정한다. 결과는 [[promotion-listings#GitHub 저장소 About]].
 
 ## 흐름
 
@@ -21,7 +21,7 @@ updated: 2026-12-11
 ## 결정
 
 - About 설명을 `Free, open-source editor for Nassi–Shneiderman diagrams (NS diagrams) in the browser. Draw by structural editing — select blocks and wrap them. Files are .ns.svg: picture and source in one. Obsidian plugin and Claude skill in beta.`로, topic `struktogramm`을 더함(9개).
-- About은 git에 남지 않으므로 지금 값을 [[promotion#GitHub 저장소 About]]에 적어 두고, 바꿀 때 함께 고친다.
+- About은 git에 남지 않으므로 지금 값을 [[promotion-listings#GitHub 저장소 About]]에 적어 두고, 바꿀 때 함께 고친다.
 
 ## 발견한 위험
 

@@ -7,7 +7,7 @@ updated: 2026-12-13
 
 # Medium에 올린 글 "Same Logic, Half the Page"
 
-2026-12-13 회의실(Opus 5.5), 브랜치 `claude/medium-post-8ece84`. 상황실의 지시: AriadneNSD에 관한 Medium 글 한 편의 주제 · 독자 · 말 · 계정을 메인테이너와 정하고, 초안을 확인받아 올리고, 올린 기록에 적는다. 결과는 [[promotion#올린 기록]]의 2026-12-13 줄, 글은 https://medium.com/@reddiana/same-logic-half-the-page-d1394c9e1ee0
+2026-12-13 회의실(Opus 5.5), 브랜치 `claude/medium-post-8ece84`. 상황실의 지시: AriadneNSD에 관한 Medium 글 한 편의 주제 · 독자 · 말 · 계정을 메인테이너와 정하고, 초안을 확인받아 올리고, 올린 기록에 적는다. 결과는 [[promotion-log#올린 기록]]의 2026-12-13 줄, 글은 https://medium.com/@reddiana/same-logic-half-the-page-d1394c9e1ee0
 
 ## 흐름
 
@@ -36,5 +36,5 @@ updated: 2026-12-13
 
 ## 다음 할 일
 
-- [[promotion#올린 기록]]의 "상태 · 반응"을 반응을 볼 때 고친다.
+- [[promotion-log#올린 기록]]의 "상태 · 반응"을 반응을 볼 때 고친다.
 - 자판기의 `.ns.svg`는 갤러리에 없어 글에는 공유 링크만 달았다.
