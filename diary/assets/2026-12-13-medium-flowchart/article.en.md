@@ -25,10 +25,10 @@ updated: 2026-12-13
 > [!quote]- 대역
 > 시작하기 전에: 이 글은 제가 한국어로 썼고, 영어로 옮기는 데 AI의 도움을 받았습니다.
 
-**TL;DR** Setting goto aside, NS diagrams and flowcharts can express exactly the same logic, but an NS diagram typically needs only a third to a half of the space. More than twenty years ago, that compactness let me fit an 8,000-line batch program onto four sheets of A4 and finally understand it. NS diagrams are not just a teaching aid; the bigger and more tangled the code, the more they help. And they are now easy to draw, with a free, open-source editor that runs in your browser.
+**TL;DR** Setting goto aside, NS diagrams and flowcharts can express exactly the same logic, but an NS diagram typically needs only a third to a half of the space. More than twenty years ago, that compactness let me take in an 8,000-line batch program as a whole and finally understand it. NS diagrams are not just a teaching aid; the bigger and more tangled the code, the more they help. And they are now easy to draw, with a free, open-source editor that runs in your browser.
 
 > [!quote]- 대역
-> **요약** goto를 빼면 NS 다이어그램과 플로차트는 같은 로직을 똑같이 표현할 수 있지만, NS 다이어그램은 대개 3분의 1에서 절반의 공간이면 됩니다. 20여 년 전, 그 작은 크기 덕분에 저는 8,000줄짜리 배치 프로그램을 A4 네 장에 담아 마침내 이해할 수 있었습니다. NS 다이어그램은 교육용에 그치지 않고, 코드가 크고 얽힐수록 더 도움이 됩니다. 그리고 이제는 브라우저에서 도는 무료 오픈 소스 편집기로 쉽게 그릴 수 있습니다.
+> **요약** goto를 빼면 NS 다이어그램과 플로차트는 같은 로직을 똑같이 표현할 수 있지만, NS 다이어그램은 대개 3분의 1에서 절반의 공간이면 됩니다. 20여 년 전, 그 작은 크기 덕분에 저는 8,000줄짜리 배치 프로그램을 한눈에 보고 마침내 이해할 수 있었습니다. NS 다이어그램은 교육용에 그치지 않고, 코드가 크고 얽힐수록 더 도움이 됩니다. 그리고 이제는 브라우저에서 도는 무료 오픈 소스 편집기로 쉽게 그릴 수 있습니다.
 
 When people make the case for Nassi–Shneiderman diagrams, they tend to reach for the same three arguments: the logic lives in neatly nested boxes, there is no goto, and there are no arrows to chase. All true, and you have very likely heard them before. So I'll set them aside.
 
@@ -124,7 +124,7 @@ That was when I found easyCODE, a commercial tool for drawing NS diagrams. I use
 > [!quote]- 대역
 > 그때 NS 다이어그램을 그리는 상용 도구 easyCODE를 만났습니다. 그것으로 8,000줄짜리 프로그램을 NS 다이어그램으로 바꾸고 인쇄했습니다. A4 네 장을 테이프로 이어 붙여야 했지만, 처음으로 프로그램 전체를 한 번에 볼 수 있었습니다. 깊은 중첩이 상자 안의 상자가 되어, 어느 조건이 어느 반복 안에 있는지가 모양 그 자체로 보였습니다. 그렇게 수천 줄짜리 배치를 하나씩 이해해 나갔습니다.
 
-And I didn't stop at understanding. Once I could see the absurdly deep nesting laid out in front of me, the ways to untangle it became obvious too.
+And I didn't stop at understanding. Once I could see the absurdly deep nesting laid out in front of me, **the ways to untangle it** became obvious too.
 
 > [!quote]- 대역
 > 이해하는 데서 그치지 않았습니다. 어이없을 만큼 깊은 중첩이 눈앞에 펼쳐지자, 그것을 풀 방법도 뻔히 보였습니다.
