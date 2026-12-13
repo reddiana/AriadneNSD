@@ -2,7 +2,7 @@
 title: "Medium 글: NS 다이어그램은 플로차트보다 작다 (영어 원고)"
 tags:
   - promotion
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Medium 글: NS 다이어그램은 플로차트보다 작다 (영어 원고)
@@ -89,12 +89,12 @@ Don't take my word for it. Here are three examples, each drawn both ways at the 
 
 ![Vending machine: flowchart|768](vending-machine-flowchart.png)
 
-*A vending machine: two event handlers and one method. Not a single arrow on the left; 41 on the right.*
+*A vending machine: two event handlers and one method. Not a single arrow in the NS diagram; 41 in the flowchart.*
 
-%% Medium에는 vending-machine-pair.png %%
+%% Medium에는 vending-machine-ns-medium.png와 vending-machine-flowchart-medium.png를 위아래로 둘(2026-12-14 나눔). 처음 올린 vending-machine-pair.png는 Medium이 폭 1400px까지만 보내 글자가 너무 작았다 %%
 
 > [!quote]- 대역
-> 자판기: 이벤트 핸들러 둘과 메서드 하나. 왼쪽에는 화살표가 하나도 없고, 오른쪽에는 41개. 이 NS 다이어그램을 AriadneNSD 편집기에서 열기
+> 자판기: 이벤트 핸들러 둘과 메서드 하나. NS 다이어그램에는 화살표가 하나도 없고, 플로차트에는 41개. 이 NS 다이어그램을 AriadneNSD 편집기에서 열기
 
 ## "Fine for teaching, useless in practice"?
 
@@ -214,9 +214,9 @@ If you'd like to see how the gap grows, here is the Raft consensus algorithm dra
 
 ![Raft consensus: flowchart|1340](raft-flowchart.png)
 
-*Raft consensus. Left: ten NS diagrams. Right: the same ten as flowcharts.*
+*Raft consensus. Left: ten NS diagrams. Right: the same ten as flowcharts. Open the [full-size image](https://raw.githubusercontent.com/reddiana/AriadneNSD/main/diary/assets/2026-12-13-medium-flowchart/raft-pair.png) to read them.*
 
-%% Medium에는 raft-pair-overview.png %%
+%% Medium에는 raft-pair-overview.png, 캡션의 "full-size image"에 원본 https://raw.githubusercontent.com/reddiana/AriadneNSD/main/diary/assets/2026-12-13-medium-flowchart/raft-pair.png 링크(2026-12-14 더함). overview는 폭 1400px라 확대해도 글자를 읽을 수 없다 %%
 
 > [!quote]- 대역
-> Raft 합의. 왼쪽: NS 다이어그램 10개. 오른쪽: 같은 10개를 플로차트로. 이 NS 다이어그램들을 AriadneNSD 편집기에서 열기 · .ns.svg 파일 받기
+> Raft 합의. 왼쪽: NS 다이어그램 10개. 오른쪽: 같은 10개를 플로차트로. 읽으려면 원래 크기의 그림을 여세요. 이 NS 다이어그램들을 AriadneNSD 편집기에서 열기 · .ns.svg 파일 받기
