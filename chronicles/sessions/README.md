@@ -227,3 +227,4 @@ updated: 2026-12-02
 - [[2026-12-13-04-medium-article|2026-12-13 회의실: Medium 글 "Same Logic, Half the Page"]]
 - [[2026-12-13-05-medium-room-orchestration|2026-12-13 상황실: Medium 글 회의실의 merge와 문서 검사 훅]]
 - [[2026-12-13-06-patent-search|2026-12-13 회의실: 특허 검색(접기 · 호출 블록 펴 보기)]]
+- [[2026-12-13-07-spikes-folder-rule|2026-12-13 회의실: 04-spikes 폴더의 기준]]
