@@ -225,3 +225,4 @@ updated: 2026-12-02
 - [[2026-12-13-01-skill-directory-lite|2026-12-13 회의실: Anthropic Directory용 가벼운 skill 판과 정책 검사]]
 - [[2026-12-13-02-promo-checks|2026-12-13 회의실: 홍보의 확인할 것 점검과 반응 · 유입 확인]]
 - [[2026-12-13-04-medium-article|2026-12-13 회의실: Medium 글 "Same Logic, Half the Page"]]
+- [[2026-12-13-05-medium-room-orchestration|2026-12-13 상황실: Medium 글 회의실의 merge와 문서 검사 훅]]
