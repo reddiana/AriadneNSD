@@ -31,5 +31,5 @@ updated: 2026-12-02
 | [[atelier/01-architecture-decision-record/README\|01-architecture-decision-record/]] | 아키텍처 결정 기록(ADR): 결정 1건이 파일 1개. 배경, 검토한 대안, 결정, 결과. 목록이 그 폴더의 첫 페이지에 있음 |
 | [[atelier/02-decision-record/README\|02-decision-record/]] | 결정 기록(DR): 아키텍처가 아닌 결정. ADR과 같은 형식. 목록이 그 폴더의 첫 페이지에 있음. 작은 조작 · 화면 결정은 [[ux-decisions\|UX 결정 모음]] |
 | [[atelier/03-sketchbook/README\|03-sketchbook/]] | 스케치북. 시안과 스파이크가 어디 있나: 주소, 저장소의 사본, 거기서 정한 것 |
-| [[atelier/04-spikes/README\|04-spikes/]] | 스파이크 · 검토의 글: 기술 질문에 답한 실험이나 설계 검토의 결과 하나에 문서 하나. 시안 페이지의 목록은 [[atelier/03-sketchbook/README\|스케치북]] |
+| [[atelier/04-spikes/README\|04-spikes/]] | 스파이크와 그에 관련된 글: 기술 질문에 답한 실험 하나에 문서 하나, 스파이크를 낳거나 다시 본 검토의 글. 시안 페이지의 목록은 [[atelier/03-sketchbook/README\|스케치북]] |
 | [[how-we-work]] | 어떻게 일하나: 큰 순서, 세션의 리듬, 문서 · 결정 기록, 그림으로 묻기, 코드와 테스트, 올리기 전에 로컬에서 보기, 커밋과 push |

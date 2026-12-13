@@ -10,7 +10,7 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 제품 이름 `AriadneNSD`(글�
 | `CONTRIBUTING.md` | 기여 안내: MVP 써 보기와 버그 알리기, 설계 읽기, 이슈, 문서 고침. 코드 PR은 아직 받지 않음 |
 | `docs/` | 애플리케이션 문서, **지금의 모습만**: 요구사항 · 아키텍처 · UX 설계 · 상세 설계 · 파일 형식 명세 · 용어집 · 코딩 가이드. 시작점 `docs/README.md` |
 | `src/` | 코드: `packages/core` · `packages/fonts` · `packages/editor`, `apps/web`. 설계(`docs/`)와 코드가 다르면 둘 중 하나가 틀린 것 |
-| `atelier/` | 지금 하는 일과 그 기록: `README.md`, `how-we-work.md`(일하는 방식의 원본, 방문자용), `01-architecture-decision-record/`(ADR), `02-decision-record/`(DR, `ux-decisions.md`), `03-sketchbook/`(시안 목록 `README.md`), `04-spikes/`(스파이크 · 검토의 글) |
+| `atelier/` | 지금 하는 일과 그 기록: `README.md`, `how-we-work.md`(일하는 방식의 원본, 방문자용), `01-architecture-decision-record/`(ADR), `02-decision-record/`(DR, `ux-decisions.md`), `03-sketchbook/`(시안 목록 `README.md`), `04-spikes/`(스파이크와 그에 관련된 글만) |
 | `bureau/` | 늘 여는 문서(책상 위의 서류): `project-memory` · `backlog` · `inbox` · `outbox` · `defects` · `test-coverage`, 그 목차 `README.md`. 이름은 프랑스어 bureau(책상 · 사무실) |
 | `chronicles/` | 지나온 기록: `sessions/`, `requirement-changes.md`, `promotion/`(홍보), `fossils/`(할 일을 다 한 문서), how-we-work의 그림 `assets/` |
 | `diary/` | 이야기하기 위한 여정 기록(타임라인 · 이야기 구성 아이디어 · 스크린샷). 누구나 따라 해 볼 용기를 얻도록 쓴다 |
