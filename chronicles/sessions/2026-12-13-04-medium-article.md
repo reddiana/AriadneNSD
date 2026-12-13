@@ -21,13 +21,14 @@ updated: 2026-12-13
 ## 결정
 
 - 글은 영어가 원문, 한국어 원고는 그 한국어판. 첫 문단에 "AI의 도움으로 옮겼다"를 밝힘(Medium의 AI 규칙: AI 도움은 처음 두 문단 안에 밝혀야 함. 밝히지 않은 AI 글은 배포가 줄고, 홍보 글은 Boost가 덜 됨).
-- 토픽: Programming · Software Engineering · Algorithms · Software Development · Open Source. Legacy Code는 글이 25개뿐이라 뺌.
+- 토픽: Programming · Software Engineering · Software Development · Nassi Shneiderman · Structogram. 처음엔 Algorithms · Open Source를 달았다가 공개 뒤 바꿈(메인테이너: "태그에 나시 슈나이더만 다이어그램 뭐 이런 거 넣어야 되지 않을까요?", "스트럭토그램"). Nassi Shneiderman 토픽은 글 0개로 있었고 Structogram은 없어서 새로 생김. Legacy Code는 팔로워가 25명뿐이라 뺌.
 - easyCODE는 자세히 쓰지 않고 "상용 도구도 있지만 이제 무료 오픈 소스 AriadneNSD도 있다"로.
 
 ## 알게 된 것
 
 - Medium 편집기는 `text/html`을 담은 합성 `paste` 이벤트를 받는다. 처음의 h1 · h2는 제목과 큰 머리글이 되고, 부제는 선택해 작은 T(h4)로 바꾸면 부제로 잡힌다. 붙여 넣은 HTML의 링크는 그대로 링크가 된다(답글 때의 Ctrl+K가 필요 없음).
 - Medium은 SVG 그림을 받지 않는다(JPG · PNG · GIF).
+- 공개 뒤 토픽은 편집 화면의 `···` → Change topics에서 바꾼다. 글이 0개인 토픽은 제안 목록에 안 나오지만, 키 입력으로 치고 Enter를 누르면 들어간다(내장 브라우저의 type 입력이나 `shift+` 키 조합은 이 칸에서 듣지 않음, 대문자는 `N`처럼 키 이름으로).
 
 ## 다음 할 일
 
