@@ -2,7 +2,7 @@
 title: "Medium 글: NS 다이어그램은 플로차트보다 작다 (한국어 원고)"
 tags:
   - promotion
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 # Medium 글: NS 다이어그램은 플로차트보다 작다 (한국어 원고)
@@ -62,9 +62,9 @@ goto를 빼면 두 표기법의 표현력은 같습니다. 플로차트가 보�
 
 ![자판기: 플로차트|768](vending-machine-flowchart.png)
 
-*자판기: 이벤트 핸들러 둘과 메서드 하나. 왼쪽에는 화살표가 하나도 없고, 오른쪽에는 41개.*
+*자판기: 이벤트 핸들러 둘과 메서드 하나. NS 다이어그램에는 화살표가 하나도 없고, 플로차트에는 41개.*
 
-%% Medium에는 vending-machine-pair.png %%
+%% Medium에는 vending-machine-ns-medium.png와 vending-machine-flowchart-medium.png를 위아래로 둘(2026-12-14 나눔). 처음 올린 vending-machine-pair.png는 Medium이 폭 1400px까지만 보내 글자가 너무 작았다 %%
 
 ## "교육용으로는 좋지만 실무에는 쓸모없다"?
 
@@ -118,6 +118,6 @@ easyCODE 같은 상용 도구도 있지만, 이제는 무료 오픈 소스인 Ar
 
 ![Raft 합의: 플로차트|1340](raft-flowchart.png)
 
-*Raft 합의. 왼쪽: NS 다이어그램 10개. 오른쪽: 같은 10개를 플로차트로.*
+*Raft 합의. 왼쪽: NS 다이어그램 10개. 오른쪽: 같은 10개를 플로차트로. 읽으려면 [원래 크기의 그림](https://raw.githubusercontent.com/reddiana/AriadneNSD/main/diary/assets/2026-12-13-medium-flowchart/raft-pair.png)을 여세요.*
 
-%% Medium에는 raft-pair-overview.png %%
+%% Medium에는 raft-pair-overview.png, 캡션의 "full-size image"에 원본 https://raw.githubusercontent.com/reddiana/AriadneNSD/main/diary/assets/2026-12-13-medium-flowchart/raft-pair.png 링크(2026-12-14 더함). overview는 폭 1400px라 확대해도 글자를 읽을 수 없다 %%
