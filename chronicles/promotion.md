@@ -799,12 +799,13 @@ Algorithm gallery: https://ariadnensd.com/gallery/
 
 - **Description:** `Free, open-source editor for Nassi–Shneiderman diagrams (NS diagrams) in the browser. Draw by structural editing — select blocks and wrap them. Files are .ns.svg: picture and source in one. Obsidian plugin and Claude skill in beta.`
 - **Website:** https://ariadnensd.com
-- **Topics(9):** algorithm-visualization · claude-skill · diagram-editor · nassi-shneiderman · ns-diagram · obsidian-plugin · open-source · structogram · struktogramm
+- **Topics(10):** algorithm-visualization · claude-skill · diagram-editor · nassi-shneiderman · nassi-shneiderman-diagrams · ns-diagram · obsidian-plugin · open-source · structogram · struktogramm
 
 경위(2026-12-11):
 
 - muse(다른 AI)가 메인테이너와 몇 마디 나눈 뒤 브라우저에서 직접 About을 고쳤다(14:38Z, 14:41Z 두 번). 그 전의 값은 기록에 없다.
 - Claude가 README · [[dr-0027-pricing-policy|DR-0027]]과 대 보고 두 곳을 고쳤다. README에서 Claude skill도 베타인데 "beta"가 Obsidian에만 붙어 있던 것, 우리 용어 "NS diagram"이 없던 것(Obsidian manifest · skill plugin.json의 `Nassi–Shneiderman diagrams (NS diagrams)`에 맞춤). 독일어권 교사에게 알리고 있어 topic `struktogramm`을 더했다. 메인테이너: "제안대로 고치기"(14:42Z).
+- 2026-12-13: 저장소가 https://github.com/topics/nassi-shneiderman-diagrams 에 나오지 않아, 메인테이너의 허락으로 topic `nassi-shneiderman-diagrams`를 더했다.
 
 ## 올리기 전에 확인할 것
 
