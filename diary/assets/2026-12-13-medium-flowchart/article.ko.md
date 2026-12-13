@@ -10,6 +10,7 @@ updated: 2026-12-13
 > [!info] 이 문서는
 > 영어 원고 [[article.en]]의 한국어판이다. 메인테이너가 처음 한국어로 썼고, 2026-12-13부터는 영어 원고가 원문이라 이 문서는 영어 원고에 맞춰 고친다(메인테이너: "이제는 원문이 영어예요"). 숫자는 `counts.md`, 공유 링크는 `links.md`에서 가져왔다.
 > NS 다이어그램은 AriadneNSD의 `.ns.svg` 파일 그대로이고, 플로차트는 같은 로직에서 스크립트가 배치한 PNG를 NS 다이어그램과 같은 축척으로 넣었다. Medium은 SVG를 받지 않아 Medium에는 `%%` 주석에 적은 PNG를 올린다.
+> 2026-12-13 영어 원고를 Medium에 올림: https://medium.com/@reddiana/same-logic-half-the-page-d1394c9e1ee0
 
 ---
 
