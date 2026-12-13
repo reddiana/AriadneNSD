@@ -2,7 +2,7 @@
 title: Chronicles
 tags:
   - plan
-updated: 2026-11-29
+updated: 2026-12-13
 ---
 
 # Chronicles
@@ -17,4 +17,5 @@ updated: 2026-11-29
 | [[requirement-changes]] | 철회한 요구사항의 원문과 까닭. 요구사항 ID는 다시 쓰지 않음 |
 | `promotion/` | 홍보. 첫 문서 [[promotion]](방향, 할 일, 올릴 곳의 순서)에서 나뉜 문서: [[promotion-drafts\|초안]] · [[promotion-teachers\|교사]] · [[promotion-listings\|목록 사이트]] · [[promotion-howto\|처음 올리는 사람을 위한 안내]] · [[promotion-log\|올린 기록]] |
 | [[name-story]] | 이름 이야기: 왜 `Ariadne’s NSD`인가, 아리아드네의 실, 적는 법 |
+| [[patent-search]] | 특허 검색(2026-12-13): 접기 영역 · 호출 블록 펴 보기에 걸리는 특허가 있나. 살펴본 차례, 찾은 것, 앞으로 조심할 점 |
 | [[logo-source]] | 로고의 바탕 그림(메트로폴리탄 미술관의 CC0 사진)과 로고를 만드는 법. 고른 과정은 로고 시안(M04)에. 그림 파일은 `diary/assets/`에 그대로 |
