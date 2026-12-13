@@ -29,4 +29,4 @@ date: 2026-11-22
 ## 다음 할 일
 
 - [[outbox#확인해 주세요]]의 사용법 동영상 문구
-- [[project-memory#이번과 다음 세션에 할 것]] 그대로
+- [[daedalus-memory#이번과 다음 세션에 할 것|project-memory#이번과 다음 세션에 할 것]] 그대로

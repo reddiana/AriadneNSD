@@ -29,4 +29,4 @@ tags:
 
 ## 다음
 
-[[project-memory]]의 "이번과 다음 세션에 할 것".
+[[daedalus-memory|project-memory]]의 "이번과 다음 세션에 할 것".

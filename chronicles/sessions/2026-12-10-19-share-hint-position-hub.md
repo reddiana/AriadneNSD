@@ -23,4 +23,4 @@ updated: 2026-12-10
 
 ## 다음 할 일
 
-- [[project-memory#이번과 다음 세션에 할 것]] 그대로.
+- [[daedalus-memory#이번과 다음 세션에 할 것|project-memory#이번과 다음 세션에 할 것]] 그대로.
