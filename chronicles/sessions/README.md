@@ -226,3 +226,4 @@ updated: 2026-12-02
 - [[2026-12-13-02-promo-checks|2026-12-13 회의실: 홍보의 확인할 것 점검과 반응 · 유입 확인]]
 - [[2026-12-13-04-medium-article|2026-12-13 회의실: Medium 글 "Same Logic, Half the Page"]]
 - [[2026-12-13-05-medium-room-orchestration|2026-12-13 상황실: Medium 글 회의실의 merge와 문서 검사 훅]]
+- [[2026-12-13-06-patent-search|2026-12-13 회의실: 특허 검색(접기 · 호출 블록 펴 보기)]]
