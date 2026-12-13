@@ -149,17 +149,37 @@ Every NS diagram in this article was made with AriadneNSD. Under each one you'll
 > [!quote]- 대역
 > 이 글의 NS 다이어그램은 모두 AriadneNSD로 만들었습니다. 그림마다 공유 링크가 있고, 누르면 웹 편집기에 그 다이어그램이 열려 바로 고칠 수 있습니다. 블록 한두 개를 옮겨 보세요. 차이를 직접 느끼는 가장 빠른 길입니다.
 
-I'd also love to hear from you. How do you find your way through deeply nested code, and have NS diagrams, or flowcharts, ever helped? Let me know in the comments.
-
-> [!question] 제안: 댓글을 청하는 끝맺음(새로 더한 문단, 빼도 됨)
-> 여러분의 이야기도 듣고 싶습니다. 깊이 중첩된 코드에서 어떻게 길을 찾으시나요? NS 다이어그램이나 플로차트가 도움이 된 적이 있나요? 댓글로 알려 주세요.
-
 - AriadneNSD: https://ariadnensd.com/
 - Algorithm gallery: https://ariadnensd.com/gallery/
 - Source code: https://github.com/reddiana/AriadneNSD
 
 > [!quote]- 대역
 > AriadneNSD · 알고리즘 갤러리 · 소스 코드
+
+## Closing thoughts
+
+> [!quote]- 대역
+> 맺으며
+
+In Greek myth, the princess Ariadne gave Theseus a ball of thread before he entered the Labyrinth. He tied one end at the entrance, unwound it as he made his way in, and after slaying the Minotaur, followed it back out. Ever since, "Ariadne's thread" has stood for whatever leads us through a maze, and it is where AriadneNSD takes its name.
+
+> [!quote]- 대역
+> 그리스 신화에서 공주 아리아드네는 미궁에 들어가는 테세우스에게 실타래를 건넸습니다. 테세우스는 입구에 실 끝을 묶고 풀면서 들어갔고, 미노타우로스를 쓰러뜨린 뒤 그 실을 따라 나왔습니다. 그때부터 "아리아드네의 실"은 미궁을 지나게 해 주는 것을 뜻하게 되었고, AriadneNSD의 이름도 여기서 왔습니다.
+
+Deeply nested code is a labyrinth of its own. A flowchart tries to map every corridor with arrows; an NS diagram simply shows you how the rooms sit one inside another. Twenty-odd years ago, my thread was four sheets of A4 taped together, and it led me out of 8,000 lines I could not otherwise have followed.
+
+> [!quote]- 대역
+> 깊이 중첩된 코드는 그 자체로 하나의 미궁입니다. 플로차트는 모든 통로를 화살표로 그려 내려 하고, NS 다이어그램은 방이 어떻게 서로의 안에 들어 있는지를 그대로 보여 줍니다. 20여 년 전 제게는 테이프로 이어 붙인 A4 네 장이 그 실이었고, 그 실 덕에 달리는 따라갈 수 없었던 8,000줄을 빠져나왔습니다.
+
+So the next time you face code that won't fit in your head, or need to explain an algorithm in a document without surrendering a whole page to it, I hope you'll give NS diagrams a second look. They were never meant only for the classroom.
+
+> [!quote]- 대역
+> 그러니 다음에 머릿속에 다 담기지 않는 코드를 만나거나, 문서에서 한 페이지를 통째로 내주지 않고 알고리즘을 설명해야 할 때, NS 다이어그램을 다시 한번 떠올려 주시면 좋겠습니다. NS 다이어그램은 처음부터 교실만을 위한 것이 아니었습니다.
+
+I'd also love to hear from you. How do you find your way through deeply nested code, and have NS diagrams, or flowcharts, ever helped? Let me know in the comments.
+
+> [!quote]- 대역
+> 여러분의 이야기도 듣고 싶습니다. 깊이 중첩된 코드에서 어떻게 길을 찾으시나요? NS 다이어그램이나 플로차트가 도움이 된 적이 있나요? 댓글로 알려 주세요.
 
 ## P.S. The difference at scale
 
@@ -181,3 +201,10 @@ If you'd like to see how the gap grows, here is the Raft consensus algorithm dra
 
 > [!quote]- 대역
 > Raft 합의. 왼쪽: NS 다이어그램 10개. 오른쪽: 같은 10개를 플로차트로. AriadneNSD 편집기에서 열기 · .ns.svg 파일 받기
+
+---
+
+*About the author: I'm a backend developer who has spent more than twenty years reading, and now and then untangling, other people's code. AriadneNSD is my first front-end project, built with the help of Claude Code.*
+
+> [!question] 제안: 글쓴이 소개(Medium 글 끝에 흔히 붙임, 사실과 다르면 고치거나 빼기)
+> 글쓴이 소개: 저는 20년 넘게 남의 코드를 읽고, 때로는 엉킨 것을 풀어 온 백엔드 개발자입니다. AriadneNSD는 제가 처음 만든 프론트엔드 프로젝트이고, Claude Code의 도움을 받아 만들었습니다.
