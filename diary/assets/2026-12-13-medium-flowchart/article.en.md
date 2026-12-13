@@ -8,7 +8,7 @@ updated: 2026-12-13
 # Medium 글: NS 다이어그램은 플로차트보다 작다 (영어 원고)
 
 > [!info] 이 문서는
-> 한국어 원고 [[article.ko]]를 Claude가 영어 독자에게 맞게 옮겨 쓴 것이다(문장 순서와 어순은 영어 글에 맞게 바꿈). 문단마다 접힌 `대역` 콜아웃에 한국어 대역을 달았다. Medium에 올릴 때는 대역 · 이 콜아웃 · `%%` 주석을 빼고 올린다.
+> 메인테이너의 한국어 원고 [[article.ko]]를 Claude가 영어 독자에게 맞게 옮겨 쓴 것이다(문장 순서와 어순은 영어 글에 맞게 바꿈). 2026-12-13부터는 이 영어 원고가 원문이다(메인테이너: "이제는 원문이 영어예요"). 영어 표현을 위해 한국어 원고와 달라져도 된다. 문단마다 접힌 `대역` 콜아웃에 한국어 대역을 달았다. Medium에 올릴 때는 대역 · 이 콜아웃 · `%%` 주석을 빼고 올린다.
 
 ---
 
@@ -104,10 +104,10 @@ To some of you, 8,000 lines may sound unremarkable, the kind of program you meet
 > [!quote]- 대역
 > 어떤 분께는 8,000줄이 별것 아닌, 흔히 만나는 크기로 들릴 수 있습니다. 저에게는 읽기가 고통스러웠고, 까닭은 중첩이었습니다. 반복 안의 반복, if 안의 if, 그 if 안에 또 반복. 몇 단계를 내려가면 지금 어느 반복 안의 어느 조건에 있는지 놓치곤 했습니다. 코드 속에서 길을 잃은 것입니다.
 
-The original developer had written the program specifications conscientiously, in a kind of natural-language pseudocode: the detailed logic stripped away, the flow laid out top-down in broad strokes. Read on its own, the spec was easy to follow, and I came away believing I understood the program. But set beside the actual code, the two turned out to be written at very different levels of detail, and I struggled to tell where each line of the spec began and ended in the code.
+The original developer had written the program specifications conscientiously, in a kind of natural-language pseudocode: the detailed logic stripped away, the flow laid out top-down in broad strokes. Read on its own, the spec was easy to follow, and I came away believing I understood the program. But set beside the actual code, the two turned out to be written at very different levels of detail, and I found it surprisingly hard to see which part of the code any given line of the spec referred to.
 
 > [!quote]- 대역
-> 원래 개발자는 프로그램 사양서를 성실하게 써 두었습니다. 자연어로 쓴 의사코드 같은 것이었습니다. 세부 로직은 덜어 내고, 흐름을 위에서부터 큰 단위로 적었습니다. 사양서만 읽을 때는 따라가기 쉬웠고, 프로그램을 이해했다고 믿었습니다. 그런데 실제 코드와 나란히 놓고 보니 둘은 구체화 수준이 아주 달랐고, 사양서의 한 줄이 코드의 어디서 시작해 어디서 끝나는지 가려내기가 힘들었습니다.
+> 원래 개발자는 프로그램 사양서를 성실하게 써 두었습니다. 자연어로 쓴 의사코드 같은 것이었습니다. 세부 로직은 덜어 내고, 흐름을 위에서부터 큰 단위로 적었습니다. 사양서만 읽을 때는 따라가기 쉬웠고, 프로그램을 이해했다고 믿었습니다. 그런데 실제 코드와 나란히 놓고 보니 둘은 구체화 수준이 아주 달랐고, 사양서의 어느 한 줄이 코드의 어디를 가리키는지 알아보기가 뜻밖에 어려웠습니다.
 
 So I decided I needed to *see* the logic. My first instinct was a flowchart, and it was hopeless. It would have needed an enormous canvas, and even finished, it would never have fit into a single glance. Having lost my way in the code, I would only have lost it again among the arrows.
 
@@ -148,6 +148,11 @@ Every NS diagram in this article was made with AriadneNSD. Under each one you'll
 
 > [!quote]- 대역
 > 이 글의 NS 다이어그램은 모두 AriadneNSD로 만들었습니다. 그림마다 공유 링크가 있고, 누르면 웹 편집기에 그 다이어그램이 열려 바로 고칠 수 있습니다. 블록 한두 개를 옮겨 보세요. 차이를 직접 느끼는 가장 빠른 길입니다.
+
+I'd also love to hear from you. How do you find your way through deeply nested code, and have NS diagrams, or flowcharts, ever helped? Let me know in the comments.
+
+> [!question] 제안: 댓글을 청하는 끝맺음(새로 더한 문단, 빼도 됨)
+> 여러분의 이야기도 듣고 싶습니다. 깊이 중첩된 코드에서 어떻게 길을 찾으시나요? NS 다이어그램이나 플로차트가 도움이 된 적이 있나요? 댓글로 알려 주세요.
 
 - AriadneNSD: https://ariadnensd.com/
 - Algorithm gallery: https://ariadnensd.com/gallery/
