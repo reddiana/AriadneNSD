@@ -167,8 +167,8 @@ def main():
         return 0
 
     heads = {}
-    # 제목 색인에는 chronicles/ 맨 위의 문서(promotion 등)도 넣는다. site/ 의 빌드 사본은 넣지 않는다
-    for p in md_files() + list((ROOT / 'chronicles').glob('*.md')):
+    # 제목 색인에는 chronicles/의 문서(sessions · fossils 밖, promotion/ 등)도 넣는다. site/ 의 빌드 사본은 넣지 않는다
+    for p in md_files() + [q for q in (ROOT / 'chronicles').rglob('*.md') if not {'sessions', 'fossils', 'assets'} & set(q.relative_to(ROOT / 'chronicles').parts[:-1])]:
         t = p.read_text(encoding='utf-8')
         heads[p.stem] = {m.group(1).strip() for m in re.finditer(r'^#{1,6} (.+)$', t, re.M)}
 
