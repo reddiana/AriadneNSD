@@ -7,7 +7,7 @@ updated: 2026-12-02
 
 # Atelier
 
-메인테이너와 Claude가 일하는 방식과 결정의 근거(ADR과 DR), 시안과 스파이크가 여기에 쌓입니다. 지금 어디에 있는지([[project-memory]]), 무엇이 남았는지([[backlog]]), 메인테이너의 답을 기다리는 것([[outbox]])은 `bureau/`에, 세션 기록은 `chronicles/`에 있습니다. `docs/`가 내놓는 작품이라면 여기는 그것을 만드는 방(atelier)입니다.
+메인테이너와 Claude가 일하는 방식과 결정의 근거(ADR과 DR), 시안과 스파이크가 여기에 쌓입니다. 지금 어디에 있는지([[daedalus-memory]]), 무엇이 남았는지([[backlog]]), 메인테이너의 답을 기다리는 것([[outbox]])은 `bureau/`에, 세션 기록은 `chronicles/`에 있습니다. `docs/`가 내놓는 작품이라면 여기는 그것을 만드는 방(atelier)입니다.
 애플리케이션 자체에 대한 문서(요구사항, 아키텍처, UX 설계, 상세 설계, 명세)는 `docs/`에 있습니다. → [[docs/README|문서 색인]]
 
 ## `docs/`와의 차이
@@ -24,7 +24,7 @@ updated: 2026-12-02
 
 ## 구성
 
-질문 하나에 문서 하나입니다. 한 항목은 한 곳에만 적고, 다른 문서에서는 링크로 가리킵니다. 늘 여는 문서([[backlog]] · [[defects]] · [[test-coverage]] · [[inbox]] · [[outbox]] · [[project-memory]])는 저장소 맨 위의 `bureau/`에, 지나온 기록([[chronicles/sessions/README|세션 기록]] · [[requirement-changes]] · [[promotion]] · [[chronicles/fossils/README|fossils/]])은 맨 위의 `chronicles/`에 있습니다 → [[bureau/README|Bureau]] · [[chronicles/README|Chronicles]].
+질문 하나에 문서 하나입니다. 한 항목은 한 곳에만 적고, 다른 문서에서는 링크로 가리킵니다. 늘 여는 문서([[backlog]] · [[defects]] · [[test-coverage]] · [[inbox]] · [[outbox]] · [[daedalus-memory]])는 저장소 맨 위의 `bureau/`에, 지나온 기록([[chronicles/sessions/README|세션 기록]] · [[requirement-changes]] · [[promotion]] · [[chronicles/fossils/README|fossils/]])은 맨 위의 `chronicles/`에 있습니다 → [[bureau/README|Bureau]] · [[chronicles/README|Chronicles]].
 
 | 위치 | 내용 |
 | --- | --- |

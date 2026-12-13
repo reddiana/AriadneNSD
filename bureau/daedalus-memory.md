@@ -1,11 +1,12 @@
 ---
-title: Project Memory
+title: Daedalus Memory
+permalink: bureau/project-memory
 tags:
   - plan
 updated: 2026-11-29
 ---
 
-# Project Memory
+# Daedalus Memory
 
 > [!abstract] 이 문서는
 > Claude가 세션 사이에 맥락을 이어 가려고 적는 메모리입니다(첫째 목적). **지금 어디에 있는지**를 한 화면으로 보여 줍니다. 남은 일 전체는 [[backlog]], 답을 기다리는 것은 [[outbox]], 프로토타입은 [[prototype]], 지나온 일은 [[chronicles/sessions/README|세션 기록]]에 있습니다.

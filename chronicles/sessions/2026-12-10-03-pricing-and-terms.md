@@ -41,4 +41,4 @@ updated: 2026-12-10
 ## 다음 할 일
 
 - 옛 형식 변환기(lazy loading) 구현(R-FMT-13, 1.0 전)
-- [[project-memory#이번과 다음 세션에 할 것]]
+- [[daedalus-memory#이번과 다음 세션에 할 것|project-memory#이번과 다음 세션에 할 것]]

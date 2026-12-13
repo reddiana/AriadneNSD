@@ -29,7 +29,7 @@ permalink: chronicles/promotion
 ## 방향
 
 - 대상: 알고리즘에 관심이 많은 프로그래머(2026-11-22 메인테이너).
-- 첫 수: 알고리즘 갤러리 `https://ariadnensd.com/gallery/`(M70 G3, 22개)를 만들고 그 페이지를 앞세운 글 한 편. → [[project-memory#정한 것이 어디까지 갔나]]
+- 첫 수: 알고리즘 갤러리 `https://ariadnensd.com/gallery/`(M70 G3, 22개)를 만들고 그 페이지를 앞세운 글 한 편. → [[daedalus-memory#정한 것이 어디까지 갔나]]
 - 갈고리 둘: ① 알고리즘을 구조로 읽기, ② 코드를 주면 그려 주는 Claude 스킬.
 - 태그: 어디에 올리든 `#NassiShneiderman` · `#AriadneNSD` · `#Struktogramm` 셋은 꼭 넣는다. 영어 글에도 Struktogramm은 독일어 철자(mm) 그대로 쓰고, 영어 철자 `#Structogram`은 더할 수 있다. 그 밖의 태그(`#programming` · `#Informatik` · `#Flowchart` 등)는 Claude가 곳과 글에 맞게 판단해 더한다. 토픽 수가 정해진 곳(Medium은 다섯)은 이 셋을 먼저 채운다(2026-12-13, 메인테이너: "라시 슈나이더만, 아리아드네 NSD, 스트럭토그램, 이 세 개는 꼭 들어가야 돼요. 이거 외로 추가로 더 들어가면 좋겠다 싶으면은 그건 판단해서 넣으셔도 좋습니다.")
 - LinkedIn 글은 영어를 위에, 한국어를 아래에 둔다. 1촌은 모두 한국인이지만 관심을 보인 사람은 1촌이 아닌 영어 사용자였다(2026-12-13 메인테이너: "논문 순서를 영어를 먼저 합시다"). 링크는 첫 댓글에.

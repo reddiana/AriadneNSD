@@ -41,4 +41,4 @@ tags:
 
 ## 다음
 
-[[project-memory]]의 "이번과 다음 세션에 할 것": 분신 `datenschutz-page`의 보고 → agy 독일어 검토 → merge → 마무리(번역 6건 · 판 올리기 · push).
+[[daedalus-memory|project-memory]]의 "이번과 다음 세션에 할 것": 분신 `datenschutz-page`의 보고 → agy 독일어 검토 → merge → 마무리(번역 6건 · 판 올리기 · push).

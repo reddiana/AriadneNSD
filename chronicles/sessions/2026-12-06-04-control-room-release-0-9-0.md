@@ -43,7 +43,7 @@ updated: 2026-12-06
 
 - 테스트 목록의 한국어 140개는 에이전트가 옮겼고 사람이 읽지 않았다.
 - 0.9.0의 독일어 `whatsNew`를 지시 없이 고쳤다 → [[outbox]].
-- r/informatik 댓글에서 약속한 사이트의 .nsd 열기를 아직 열어 보지 않았다 → [[project-memory]].
+- r/informatik 댓글에서 약속한 사이트의 .nsd 열기를 아직 열어 보지 않았다 → [[daedalus-memory|project-memory]].
 
 ## 다음
 
