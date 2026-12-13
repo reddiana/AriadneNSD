@@ -104,10 +104,10 @@ To some of you, 8,000 lines may sound unremarkable, the kind of program you meet
 > [!quote]- 대역
 > 어떤 분께는 8,000줄이 별것 아닌, 흔히 만나는 크기로 들릴 수 있습니다. 저에게는 읽기가 고통스러웠고, 까닭은 중첩이었습니다. 반복 안의 반복, if 안의 if, 그 if 안에 또 반복. 몇 단계를 내려가면 지금 어느 반복 안의 어느 조건에 있는지 놓치곤 했습니다. 코드 속에서 길을 잃은 것입니다.
 
-The original developer had written the program specifications conscientiously. But the gap in detail between spec and code was enormous. Reading the spec, I felt I grasped the business logic as a whole; opening the code, that understanding simply didn't carry over.
+The original developer had written the program specifications conscientiously, in a kind of natural-language pseudocode: the detailed logic stripped away, the flow laid out top-down in broad strokes. Read on its own, the spec was easy to follow, and I came away believing I understood the program. But set beside the actual code, the two turned out to be written at very different levels of detail, and I struggled to tell where each line of the spec began and ended in the code.
 
 > [!quote]- 대역
-> 원래 개발자는 프로그램 사양서를 성실하게 써 두었습니다. 하지만 사양서와 코드 사이의 상세함의 차이가 엄청났습니다. 사양서를 읽을 때는 업무 로직 전체를 안다고 느꼈는데, 코드를 열면 그 이해가 이어지지 않았습니다.
+> 원래 개발자는 프로그램 사양서를 성실하게 써 두었습니다. 자연어로 쓴 의사코드 같은 것이었습니다. 세부 로직은 덜어 내고, 흐름을 위에서부터 큰 단위로 적었습니다. 사양서만 읽을 때는 따라가기 쉬웠고, 프로그램을 이해했다고 믿었습니다. 그런데 실제 코드와 나란히 놓고 보니 둘은 구체화 수준이 아주 달랐고, 사양서의 한 줄이 코드의 어디서 시작해 어디서 끝나는지 가려내기가 힘들었습니다.
 
 So I decided I needed to *see* the logic. My first instinct was a flowchart, and it was hopeless. It would have needed an enormous canvas, and even finished, it would never have fit into a single glance. Having lost my way in the code, I would only have lost it again among the arrows.
 
