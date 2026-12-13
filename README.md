@@ -126,8 +126,16 @@ Anyone may take it, use it, change it and sell it. Please let us know if you use
 | What                                                                              | License                                                                                      |
 | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | Code (source code, prototypes, scripts)                                           | [Apache License 2.0](LICENSE). Please include the text of the [`NOTICE`](NOTICE) file in anything you distribute that uses it |
-| Writing (documents in `docs/`, `atelier/`, `diary/` and `til/`, this README and the other documents at the top of the repository, mockup and spike pages) | [CC BY 4.0](LICENSE-docs). Please credit the source as `AriadneNSD (https://github.com/reddiana/AriadneNSD)` |
+| Writing (every document in the repository, this README included, the pictures and videos in them, and the mockup and spike pages) | [CC BY 4.0](LICENSE-docs). Please credit the source as `AriadneNSD (https://github.com/reddiana/AriadneNSD)` |
+| Font (`AriadneNSD Mono`, the subset of D2Coding in `src/packages/fonts`, in the Claude skill and embedded in `.ns.svg` files) | [SIL Open Font License 1.1](src/packages/fonts/assets/OFL.txt). Copyright (c) 2015, NAVER Corporation |
 | Logo (image files of the logo and the wordmark)                                   | Not licensed. It may be used only to refer to this project                                   |
 | Name (`AriadneNSD`)                                                               | Not licensed. You may not give this name to a product you build from it. You may use it to say that you used AriadneNSD |
 
-The two licenses above grant rights to use the code and the writing only. They do not grant any right to use the name or the logo. The Metropolitan Museum of Art photo the logo is based on was released under CC0.
+The licenses above grant rights to use the code, the writing and the font only. They do not grant any right to use the name or the logo.
+
+Some material in the repository belongs to others. Our licenses do not apply to it:
+
+- The photo the logo is based on: Emile Gilliéron's reproduction of "Ladies in Blue", released under CC0 by the Metropolitan Museum of Art.
+- The music in the YouTube Shorts video (`diary/assets/2026-12-10-youtube-darn-thing-bgm.mp4`): "Amazing Plan" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0. The closing sound "Magic Chime" is from the YouTube Audio Library.
+- The ASCII flowchart "Does the Darn Thing work?" in that video and in the script that records it (`src/apps/web/promo/`): a widely shared old joke whose author is unknown. It is shown unchanged.
+- The sample font pieces in some mockup and spike pages (Pretendard and the other font candidates, each under its own SIL Open Font License 1.1), noted at the bottom of each page.
