@@ -15,6 +15,6 @@ updated: 2026-11-29
 | [[chronicles/fossils/README\|fossils/]] | 할 일을 다 해 더 고치지 않는 문서 |
 | `assets/` | [[how-we-work]]의 그림 |
 | [[requirement-changes]] | 철회한 요구사항의 원문과 까닭. 요구사항 ID는 다시 쓰지 않음 |
-| [[promotion]] | 홍보: 방향, 할 일, 올릴 곳의 순서. 거기서 나뉜 문서: [[promotion-drafts\|초안]] · [[promotion-teachers\|교사]] · [[promotion-listings\|목록 사이트]] · [[promotion-howto\|처음 올리는 사람을 위한 안내]] · [[promotion-log\|올린 기록]] |
+| `promotion/` | 홍보. 첫 문서 [[promotion]](방향, 할 일, 올릴 곳의 순서)에서 나뉜 문서: [[promotion-drafts\|초안]] · [[promotion-teachers\|교사]] · [[promotion-listings\|목록 사이트]] · [[promotion-howto\|처음 올리는 사람을 위한 안내]] · [[promotion-log\|올린 기록]] |
 | [[name-story]] | 이름 이야기: 왜 `Ariadne’s NSD`인가, 아리아드네의 실, 적는 법 |
 | [[logo-source]] | 로고의 바탕 그림(메트로폴리탄 미술관의 CC0 사진)과 로고를 만드는 법. 고른 과정은 로고 시안(M04)에. 그림 파일은 `diary/assets/`에 그대로 |
