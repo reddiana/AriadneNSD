@@ -236,3 +236,4 @@ updated: 2026-12-02
 - [[2026-12-14-05-search-console-404|2026-12-14 상황실: Search Console의 404 · 중복 페이지]]
 - [[2026-12-14-06-medium-reply-seventies|2026-12-14 회의실: Medium 두 번째 답글(Fries의 "seventies" 기사)]]
 - [[2026-12-14-07-competitors-list|2026-12-14 회의실: 경쟁 도구 목록]]
+- [[2026-12-15-01-competitor-voices|2026-12-15 회의실: 경쟁 도구의 평판과 도입 후보]]

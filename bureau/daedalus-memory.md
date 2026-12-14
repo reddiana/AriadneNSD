@@ -134,6 +134,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [x] `bureau/project-memory.md`를 `daedalus-memory.md`로(제목 Daedalus Memory, permalink `bureau/project-memory`). 옛 주소가 새 주소로 넘어감을 사이트에서 확인(2026-12-14) → [[2026-12-14-02-rename-daedalus-memory]]
 - [x] Oliver Fries의 "from the seventies" 기사에 Medium 답글(개인 계정, 2026-12-14): 8,000줄 배치 사례와 "진짜 문제는 도구 → AriadneNSD", Medium 글 링크 하나. 같은 답글란에서 경쟁 도구 RigVe를 찾음 → [[promotion-log#올린 기록]] · [[2026-12-14-06-medium-reply-seventies]]
 - [x] 경쟁 도구 목록 [[competitors]](NS 차트 도구 15개 + 주변 3개, 링크는 promotion에만, 요구사항에는 걸지 않기로 메인테이너가 정함) → [[2026-12-14-07-competitors-list]]
+- [x] 경쟁 도구의 평판 조사(2026-12-15): [[competitor-voices]], 도입 후보 C1 코드 생성 · C3 의사코드 → 다이어그램 · C4 임베드 · C5 Abitur 표기법 비교 · C6 iPad Safari를 backlog에 → [[2026-12-15-01-competitor-voices]]
 - [x] 대문 README 라이선스 절이 저장소 전체(모든 문서 · 그림 · 동영상, 글꼴 OFL, 서드파티 출처)를 덮도록 고침. NOTICE는 Directory 이의 신청의 답이 온 뒤(backlog) → [[2026-12-14-03-readme-license]]
 - [ ] 메인테이너: 써 보며 [[outbox#확인해 주세요]]를 확인(바꿀 것만)
 - [ ] 설계 대조의 중 206건 · 하 71건 → [[backlog#설계]]
