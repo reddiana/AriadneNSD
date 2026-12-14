@@ -49,7 +49,3 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 새 회의실 후보: 사용법 세 언어(`src/apps/manual/pages/ref-*.html`)에 "수업에서 쓰기" 꼭지([[promotion-teachers#교사]]의 안 그대로) (2026-12-12)
 - [ ] Directory 가벼운 판 `ariadne-nsd-lite`: 0.9.6(`11bdc7f`)에 이의 신청 CASE-00418125 대기(Verified 요청 CASE-44465F27도 열림). **답이 올 때까지 `main`의 skill 단위(`src/skills/ariadne-nsd/**`)를 바꾸지 않음**(새 판이 잡히면 이의 신청이 닫힘. `git log 11bdc7f..main -- src/skills/ariadne-nsd`가 비어 있어야 함). 답이 오면 먼저 NOTICE(맨 위와 skill 사본)의 D2Coding 문장을 고침 → [[2026-12-14-03-readme-license]], [[2026-12-13-01-skill-directory-lite]] (2026-12-15)
 - [ ] 홍보: Mastodon 승인 · AlternativeTo 검토 · 페이스북 그룹 승인 · Reddit 이의 신청의 답을 기다림, awesome PR #6은 1월 초 다시 봄. Show HN · X 링크 답글은 하지 않고 Reddit 새 글은 정지가 풀리기 전엔 없음 → [[promotion]] (2026-12-13)
-
-## 열린 질문이 있는 곳
-
-원본은 각 문서의 미결정 절입니다: [[01-requirements#6. 미결정 사항]], [[02-interaction-rules#미결정 사항]](정한 것은 [[ux-decisions]]), [[01-architecture#8. 위험과 검증이 필요한 사항]], [[04-obsidian-plugin#미결정 사항]], 제안됨 ADR → [[atelier/01-architecture-decision-record/README|ADR 목록]]
