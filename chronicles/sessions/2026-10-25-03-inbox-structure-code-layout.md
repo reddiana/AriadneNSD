@@ -30,7 +30,7 @@ date: 2026-10-25
 
 ## 한 일
 
-1. **목록을 각 폴더로 (inbox 1~4).** ADR · DR · 세션 기록의 목록을 `atelier/README.md`의 절에서 [[atelier/01-architecture-decision-record/README|adr/README]], [[atelier/02-decision-record/README|decisions/README]], [[atelier/06-chronicles/01-sessions/README|sessions/README]]로 옮기고, 작업 공간의 구성 표에서 링크했다. CLAUDE.md의 "목록을 갱신한다" 규칙도 새 자리로 고쳤다. 사이트에서는 폴더의 README가 폴더 첫 페이지가 된다.
+1. **목록을 각 폴더로 (inbox 1~4).** ADR · DR · 세션 기록의 목록을 `atelier/README.md`의 절에서 [[atelier/01-architecture-decision-record/README|adr/README]], [[atelier/02-decision-record/README|decisions/README]], [[chronicles/sessions/README|sessions/README]]로 옮기고, 작업 공간의 구성 표에서 링크했다. CLAUDE.md의 "목록을 갱신한다" 규칙도 새 자리로 고쳤다. 사이트에서는 폴더의 README가 폴더 첫 페이지가 된다.
 2. **`tech-notes/` → `til/` (inbox 6).** 메인테이너가 고르는 창에서 "til + 풀어 쓴 제목"을 골랐다. 폴더와 태그를 `til`로, 제목은 "Today I Learned (TIL)". 사이트 주소는 `/til/`. 이어서 메인테이너가 "til도 주제별로 분류할 수 있나요?"라고 물어 "목록만 묶기"를 골랐다: [[til/README]]의 노트 목록을 주제 여섯(브라우저, 그림과 글자, 설계와 기술 선택, 배포 대상, git과 GitHub, 오픈소스 운영)으로 묶었고 파일은 그대로 두었다.
 3. **문서 지도 (inbox 5).** 시안 M31에서 메인테이너가 D1 1번(흐름 그림 + 폴더별 표)을 골랐다. [[docs/README#문서 지도]]를 Mermaid 흐름 그림과 폴더마다의 표(문서 · 답하는 질문 · 상태 · 바뀌는 때)로 다시 썼다. 상세 설계 표를 지도 안으로 합쳤다.
 4. **코드의 자리 (inbox 7).** 시안 M32에서 메인테이너가 S1 2번(코드는 모두 `src/` 아래, Claude의 추천은 1번 맨 위 `apps/` · `packages/`), S2 1번(`core`는 패키지 하나, 안을 폴더로), S3 1번(Obsidian의 `manifest.json` 사본은 저장소 맨 위)을 골랐다 → [[0036-code-layout|ADR-0036]]. ADR-0002의 이후 변경, 아키텍처 3장, backlog의 테스트 전략 항목에 반영했다.

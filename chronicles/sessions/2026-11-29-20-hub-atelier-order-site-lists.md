@@ -25,7 +25,7 @@ tags:
 - 사이트의 아뜰리에 목록은 차례를 직접 지정한다(`site/quartz.layout.ts`의 `sortFn` 안 배열). 차례: `adr`, `decisions`, `sketchbook`, `spikes`, `records`, `status`, `backlog`, `how-we-work`, `inbox`, `outbox`, `sessions`, `archive`. [[how-we-work]]의 "구성" 표가 같은 차례이고, 아뜰리에 맨 위에 문서 · 폴더를 더하면 배열에도 더한다(빠뜨리면 폴더 먼저 · 파일 이름순의 기존 규칙으로 끼어듦).
 - `spikes` · `records` · `archive`에 README. 사이트에 보이는 이름은 "스파이크" · "기록" · "아카이브", `defects`는 "결함 목록".
 - README가 있는 폴더의 폴더 페이지에는 Quartz의 자동 목록을 그리지 않는다(`site/patch-quartz.mjs`의 `FolderContent.tsx` 패치). 그래서 README는 그 폴더의 문서 · 하위 폴더를 빠짐없이 링크해야 한다. 지금의 아홉 README는 사이트의 색인과 대조해 빠진 것이 없었다.
-- 세션 기록의 목록([[atelier/06-chronicles/01-sessions/README|세션 기록]])은 달별 절로 나누고, 새 기록은 그 달의 절에 더한다.
+- 세션 기록의 목록([[chronicles/sessions/README|세션 기록]])은 달별 절로 나누고, 새 기록은 그 달의 절에 더한다.
 - 본체는 Sonnet으로 둔다 → `CLAUDE.md` "본체의 모델"
 
 ## 일하는 방식
