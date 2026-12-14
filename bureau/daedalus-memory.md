@@ -35,19 +35,20 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 ## 이번과 다음 세션에 할 것
 
-- [ ] 사이트 머리(큰 판 36px + 문자 로고, 시안 M114): main에 있음(`f02e361`). 남은 것: 사용법에 탭 아이콘 없음 → [[2026-12-12-07-site-header-logo]]
-- [ ] 클라우드 첫 시험(BUG-26, PR #1)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]]
-- [ ] 다음 클라우드 회의실 때: 앱의 PR 감시(`bind_pr` · `set_monitor`)가 CI 통과에도 상황실을 깨우는지, 클라우드가 연 PR에 걸리는지 시험해 [[how-we-work#8. 커밋과 push]]에 적음 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]]
-- [ ] 뒷정리: merge한 회의실 worktree 폴더 `directory-case-8d362a` · `key-hint-arrows-e65c75` · `obsidian-plugin-9393f7`과 로컬 브랜치, 브랜치 `agy/stage2-2-3-4`(권한 검사로 막혀 못 지움)
-- [ ] 브랜치 `claude/wizardly-newton-3ikl2s`(촬영 스크립트의 선택 테두리 수정, PR 아직 없음)를 지켜보고 merge → [[2026-12-05-10-docs-sync-ux]]
-- [ ] C&C 그림을 메인테이너가 고친 뒤 [[01-architecture#3. 실행 중의 모습]]의 카탈로그 표와 맞춤
-- [ ] CI에서 T-0022가 간헐 실패하는지 지켜봄. T-0171은 `convert: expected 48 to be greater than 50`(무작위 생성의 명령 수 하한)으로 한 번 실패(2026-12-10) → 하한을 고정 시드나 더 낮은 값으로 → [[backlog#MVP 개발]]
-- [ ] AT-05: 메인테이너가 기준 기기를 정하면 다시 재고, 남은 여섯 명령을 어떻게 할지 → [[backlog#리팩토링]]
-- [ ] 설계 대조의 중 206건 · 하 71건 → [[backlog#설계]]
-- [ ] 결함 후보: Claude 스킬이 locale "de"로 저장한 .ns.svg 그림의 머리 글자를 "Method"로 그림(사이트에서는 "Methode") → [[2026-12-10-13-promo-check-and-worksheet-post]]
-- [ ] 새 회의실 후보: 사용법 세 언어(`src/apps/manual/pages/ref-*.html`)에 "수업에서 쓰기" 꼭지([[promotion-teachers#교사]]의 안 그대로)
-- [ ] Directory 가벼운 판 `ariadne-nsd-lite`: 0.9.6(`11bdc7f`)에 이의 신청 CASE-00418125 대기(Verified 요청 CASE-44465F27도 열림). **답이 올 때까지 `main`의 skill 단위(`src/skills/ariadne-nsd/**`)를 바꾸지 않음**(새 판이 잡히면 이의 신청이 닫힘). 답이 오면 먼저 NOTICE(맨 위와 skill 사본)의 D2Coding 문장을 고침 → [[2026-12-14-03-readme-license]], [[2026-12-13-01-skill-directory-lite]]
-- [ ] 홍보: Mastodon 승인 · AlternativeTo 검토 · 페이스북 그룹 승인 · Reddit 이의 신청의 답을 기다림, awesome PR #6은 1월 초 다시 봄. Show HN · X 링크 답글은 하지 않고 Reddit 새 글은 정지가 풀리기 전엔 없음 → [[promotion]]
+줄 끝의 날짜는 마지막으로 참임을 확인한 날입니다. 브랜치 · PR · worktree · push 상태는 적힌 대로 믿지 않고 `git branch -a` · `git worktree list` · `gh pr list`로 봅니다.
+
+- [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-15)
+- [ ] 클라우드 첫 시험(BUG-26, PR #1 merge됨)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]] (2026-12-05)
+- [ ] 다음 클라우드 회의실 때: 앱의 PR 감시(`bind_pr` · `set_monitor`)가 CI 통과에도 상황실을 깨우는지, 클라우드가 연 PR에 걸리는지 시험해 [[how-we-work#8. 커밋과 push]]에 적음 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]] (2026-12-15)
+- [ ] 뒷정리: merge한 회의실의 worktree(`git worktree list`의 `.claude/worktrees/` 아래 셋)와 main에 merge된 로컬 브랜치(`git branch --merged main`, `agy/…`는 권한 검사로 막혔던 것) (2026-12-15)
+- [ ] 브랜치 `claude/wizardly-newton-3ikl2s`(촬영 스크립트의 선택 테두리 수정, main에 없는 커밋 셋, PR 없음): 살펴보고 merge하거나 버림 → [[2026-12-05-10-docs-sync-ux]] (2026-12-15)
+- [ ] C&C 그림을 메인테이너가 고친 뒤 [[01-architecture#3. 실행 중의 모습]]의 카탈로그 표와 맞춤 (2026-12-15)
+- [ ] CI에서 T-0022가 간헐 실패하는지 지켜봄. T-0171(`core/src/commands/properties.test.ts`의 `toBeGreaterThan(50)`)이 무작위 생성의 명령 수 하한으로 한 번 실패(2026-12-10) → 하한을 고정 시드나 더 낮은 값으로 → [[backlog#MVP 개발]] (2026-12-15)
+- [ ] AT-05: 메인테이너가 기준 기기를 정하면 다시 재고, 남은 여섯 명령을 어떻게 할지 → [[backlog#리팩토링]] (2026-12-15)
+- [ ] 결함 후보: Claude 스킬이 locale "de"로 저장한 .ns.svg 그림의 머리 글자를 "Method"로 그림(사이트에서는 "Methode"). 재현해 보고 [[defects]]로 → [[2026-12-10-13-promo-check-and-worksheet-post]] (2026-12-10)
+- [ ] 새 회의실 후보: 사용법 세 언어(`src/apps/manual/pages/ref-*.html`)에 "수업에서 쓰기" 꼭지([[promotion-teachers#교사]]의 안 그대로) (2026-12-12)
+- [ ] Directory 가벼운 판 `ariadne-nsd-lite`: 0.9.6(`11bdc7f`)에 이의 신청 CASE-00418125 대기(Verified 요청 CASE-44465F27도 열림). **답이 올 때까지 `main`의 skill 단위(`src/skills/ariadne-nsd/**`)를 바꾸지 않음**(새 판이 잡히면 이의 신청이 닫힘. `git log 11bdc7f..main -- src/skills/ariadne-nsd`가 비어 있어야 함). 답이 오면 먼저 NOTICE(맨 위와 skill 사본)의 D2Coding 문장을 고침 → [[2026-12-14-03-readme-license]], [[2026-12-13-01-skill-directory-lite]] (2026-12-15)
+- [ ] 홍보: Mastodon 승인 · AlternativeTo 검토 · 페이스북 그룹 승인 · Reddit 이의 신청의 답을 기다림, awesome PR #6은 1월 초 다시 봄. Show HN · X 링크 답글은 하지 않고 Reddit 새 글은 정지가 풀리기 전엔 없음 → [[promotion]] (2026-12-13)
 
 ## 열린 질문이 있는 곳
 
