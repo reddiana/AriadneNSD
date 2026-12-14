@@ -9,19 +9,17 @@ updated: 2026-12-15
 # Daedalus Memory
 
 > [!abstract] 이 문서는
-> Claude만 세션 시작에 읽는 메모리로, **지금 어디에 있는지**를 한 화면으로 보여 줍니다. 남은 일 전체는 [[backlog]], 메인테이너의 답을 기다리는 것은 [[outbox]], 지나온 일은 [[chronicles/sessions/README|세션 기록]]에 있습니다.
+> Claude만 세션 시작에 읽는 메모리로, 세션과 세션 사이에서 **지금 어디에 있는지**를 이어 줍니다.
 
 ## 지금 단계
 
 **웹 베타 중(2026-11-21 시작), Obsidian 첫 베타 0.1.0을 냄(2026-12-10, BRAT).** 베타 동안 웹의 `P1`을 다듬고, 그다음 웹 1.0 → [[backlog#웹 1.0의 문턱]], [[dr-0018-release-stages|DR-0018]]
 
 - 앱 https://ariadnensd.com/ (사용법 `/manual/`, 소개 `/about`). 지금의 판 번호는 적지 않고 `git tag --sort=-creatordate`로 본다(낡기 때문). 1.0 전 형식의 파일은 열 때만 불러오는 변환기로 연다(구현 전, backlog)
-- 코드 `src/` → `src/README.md`, 규칙 [[07-coding-guide]], 문서 지도 [[docs/README#문서 지도|문서 색인]]
-- 테스트 커버리지 → [[test-coverage]], 결함 → [[defects]]
 
 ## 정한 것이 어디까지 갔나
 
-사이트에 아직 없는 결정만 적습니다. 사이트에 올라가면 그 줄을 지웁니다(메인테이너가 확인할 것은 [[outbox]]로). 로컬 앱 http://localhost:5173 (`pnpm dev`), 사이트 https://ariadnensd.com/
+사이트에 아직 없는 결정만 적습니다. 사이트에 올라가면 그 줄을 지웁니다(메인테이너가 확인할 것은 [[outbox]]로).
 
 | 결정 | 정한 곳 | 지금 | 커밋 |
 | --- | --- | --- | --- |
@@ -37,6 +35,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 줄 끝의 날짜는 마지막으로 참임을 확인한 날입니다. 브랜치 · PR · worktree · push 상태는 적힌 대로 믿지 않고 `git branch -a` · `git worktree list` · `gh pr list`로 봅니다.
 
+- [ ] 클라우드 회의실 sketch-showcase(시안을 사이트 독자에게 소개하는 `chronicles/` 문서, 2026-12-15 염): 끝나면 자기 `claude/…` 브랜치로 PR을 엶(그 전 마지막 PR은 #14). PR이 생기면 `bind_pr` · `set_monitor`로 묶고, 내용을 보고 merge. 이 회의실로 PR 감시가 CI 통과에도 깨우는지도 시험 (2026-12-15)
 - [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-15)
 - [ ] 클라우드 첫 시험(BUG-26, PR #1 merge됨)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]] (2026-12-05)
 - [ ] 다음 클라우드 회의실 때: 앱의 PR 감시(`bind_pr` · `set_monitor`)가 CI 통과에도 상황실을 깨우는지, 클라우드가 연 PR에 걸리는지 시험해 [[how-we-work#8. 커밋과 push]]에 적음 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]] (2026-12-15)
