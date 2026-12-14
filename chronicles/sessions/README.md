@@ -234,3 +234,5 @@ updated: 2026-12-02
 - [[2026-12-14-03-readme-license|2026-12-14 회의실: 대문 README 라이선스 절]]
 - [[2026-12-14-04-medium-image-rename-license-rooms|2026-12-14 상황실: Medium 그림 · daedalus-memory · README 라이선스 회의실]]
 - [[2026-12-14-05-search-console-404|2026-12-14 상황실: Search Console의 404 · 중복 페이지]]
+- [[2026-12-14-06-medium-reply-seventies|2026-12-14 회의실: Medium 두 번째 답글(Fries의 "seventies" 기사)]]
+- [[2026-12-14-07-competitors-list|2026-12-14 회의실: 경쟁 도구 목록]]
