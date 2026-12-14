@@ -33,6 +33,9 @@
 // - 다른 회사의 서버에서 받던 파일(Quartz v4.5.2 Head.tsx · mermaid.inline.ts). 글꼴 CSS는 사이트의
 //   /static/fonts/fonts.css로, Mermaid는 /static/mermaid/로(받는 것은 self-host-assets.mjs). cdnjs로의
 //   preconnect도 뺀다. 방문자의 IP가 Google · cdnjs로 가지 않게(Datenschutz, 2026-11-30, 메인테이너 → 06-web 5.3)
+// - 모든 문서 페이지의 <link rel="canonical">(Quartz v4.5.2 Head.tsx, 없다). sitemap.xml의 주소 형식(https://ariadnensd.com/<slug>,
+//   폴더 첫 페이지는 끝 / 없이, 맨 위는 /)과 같게 자기 주소를 단다. Search Console의 "사용자가 선택한 표준이 없는 중복 페이지" 대응
+// - 옛 주소(permalink · alias)의 리디렉트 페이지(Quartz v4.5.2 aliases.ts)의 canonical을 상대 주소 대신 대상 페이지의 절대 주소로
 //
 // 고칠 글이 없으면(Quartz를 올려 소스가 달라졌으면) 멈춘다. 그때 이 패치가 아직 필요한지 다시 본다.
 import fs from "node:fs"
@@ -75,6 +78,29 @@ const patches = [
     to:
       "        {/* AriadneNSD: the fonts are on this site (site/self-host-assets.mjs), not on Google */}\n" +
       '        <link rel="stylesheet" href="/static/fonts/fonts.css" />\n',
+  },
+  {
+    file: "quartz/components/Head.tsx",
+    from: '        <link rel="icon" href={iconPath} />\n',
+    to:
+      '        <link rel="icon" href={iconPath} />\n' +
+      "        {/* AriadneNSD: own address as canonical, same form as sitemap.xml */}\n" +
+      "        {cfg.baseUrl && fileData.slug !== \"404\" && (\n" +
+      "          <link\n" +
+      '            rel="canonical"\n' +
+      '            href={`https://${cfg.baseUrl}/${simplifySlug(fileData.slug!) === "/" ? "" : encodeURI(simplifySlug(fileData.slug!))}`}\n' +
+      "          />\n" +
+      "        )}\n",
+  },
+  {
+    file: "quartz/components/Head.tsx",
+    from: "import { FullSlug, getFileExtension, joinSegments, pathToRoot }",
+    to: "import { FullSlug, getFileExtension, joinSegments, pathToRoot, simplifySlug }",
+  },
+  {
+    file: "quartz/plugins/emitters/aliases.ts",
+    from: '<link rel="canonical" href="${redirUrl}">',
+    to: '<link rel="canonical" href="https://${ctx.cfg.configuration.baseUrl}/${ogSlug === "/" ? "" : encodeURI(ogSlug)}">',
   },
   {
     file: "quartz/components/PageTitle.tsx",
