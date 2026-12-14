@@ -2,7 +2,7 @@
 title: 홍보
 tags:
   - plan
-updated: 2026-12-13
+updated: 2026-12-15
 draft: false
 permalink: chronicles/promotion
 ---
@@ -23,6 +23,7 @@ permalink: chronicles/promotion
 | [[promotion-howto]] | 처음 올리는 사람을 위한 안내, 올리기 전에 확인할 것 |
 | [[promotion-drafts]] | 개발자에게 알리는 글의 초안(GeekNews · HN · Reddit · LinkedIn · 페이스북 그룹), 페이스북 그룹 후보, 소재 후보 |
 | [[promotion-listings]] | 목록 사이트(AlternativeTo · awesome 목록)의 글, GitHub 저장소 About |
+| [[competitors]] | 경쟁 도구의 링크 · 가격 · 라이선스 · 활동 상태 · 우리와 다른 점 |
 | [[promotion-teachers]] | 교사에게 알리는 길과 글(독일어권, inf-schule, 사용법의 수업 꼭지) |
 | [[promotion-log]] | 올린 기록 |
 
