@@ -48,7 +48,7 @@ updated: 2026-12-15
 | Java · macOS 설치 문제, 설치 파일 · 자동 업데이트 요청 | Structorizer | [#912](https://github.com/fesch/Structorizer.Desktop/issues/912)(45), #537(31), #871 · #676 |
 | 실행기의 버그(Case, `=` 비교, 변수 형) | Structorizer | #39(17) · #49 · #408 |
 | 코드 가져오기의 한계(C의 구조체 · 증감 연산자, COBOL) | Structorizer | [#354](https://github.com/fesch/Structorizer.Desktop/issues/354)(213), #1081 · #1087 |
-| 다른 페이지에 끼워 넣기(URL에서 불러와 iframe에) | Struktog | [#22](https://gitlab.com/dev-ddi/cs-school-tools/struktog/-/issues/22) |
+| 다른 웹 페이지에 임베드(URL에서 불러와 iframe으로) | Struktog | [#22](https://gitlab.com/dev-ddi/cs-school-tools/struktog/-/issues/22) |
 | 함수, 여러 catch의 try, break, 실행 취소, 단축키, 다국어, 오프라인 | Struktog | #13 · #14 · #31 · #18 · #7 · #19 · #33 · #16 |
 | 작은 프로그램을 넘기 어렵다 | Flowgorithm | HN |
 | 잦은 충돌 | StruktEd, whiledo | supernature-forum, whiledo #8 |
@@ -57,7 +57,7 @@ updated: 2026-12-15
 
 한국에서는 정보처리기사 이론으로만 나오고([itwiki](https://itwiki.kr/w/N-S_%EC%B0%A8%ED%8A%B8)), 그릴 도구를 묻거나 추천하는 글은 찾지 못했습니다.
 
-사용자 목소리를 거의 찾지 못한 도구: VisuStruct(AlternativeTo 좋아요 2, 리뷰 0), ZAP-Hosting, Struktograf, sbide, strukto.io, logsi, EasyCODE, Specman, RigVe, rombik. 함부르크 응용과학대학 학사 논문(Strothmann 2014, [PDF](https://reposit.haw-hamburg.de/bitstream/20.500.12738/6604/1/BA_Strothmann.pdf))은 VHDL 코드 생성을 위해 EasyCODE와 Structorizer를 견준 것이라 학교의 요구는 없습니다. 그 논문은 Structorizer를 고르지 않은 까닭으로, 블록에 자유 글을 적는 방식이 코드 생성에는 너무 느슨하다는 점을 들었습니다.
+사용자 목소리를 거의 찾지 못한 도구: VisuStruct(AlternativeTo 좋아요 2, 리뷰 0), ZAP-Hosting, Struktograf, sbide, strukto.io, logsi, EasyCODE, Specman, RigVe, rombik. 함부르크 응용과학대학 학사 논문(Strothmann 2014, [PDF](https://reposit.haw-hamburg.de/bitstream/20.500.12738/6604/1/BA_Strothmann.pdf))은 VHDL 코드 생성을 위해 EasyCODE와 Structorizer를 비교한 것이라 학교의 요구는 없습니다. 그 논문은 Structorizer를 고르지 않은 까닭으로, 블록에 자유 글을 적는 방식이 코드 생성에는 너무 느슨하다는 점을 들었습니다.
 
 ## 2. 도입 후보
 
@@ -65,12 +65,12 @@ updated: 2026-12-15
 
 | # | 회자되는 것 | AriadneNSD | 도입 비용 | 우리 방향과 | Claude의 소견 |
 | --- | --- | --- | --- | --- | --- |
-| C1 | 그림을 코드로 보기 | 없음. [[01-requirements#^r-code\|R-CODE-02]](P2, "편집기 기본 기능이 안정된 뒤") · [[01-requirements#^r-ide\|R-IDE-04]]. Claude skill은 코드에서 그림을 만듦 | 중: 블록 글자를 그대로 옮긴 뼈대, 블록 텍스트의 언어([[01-requirements#^r-lay\|R-LAY-06]])마다 | 맞음. 실무 문서에도 수업에도 쓰임 | ★ 가장 많이 회자됨. 읽기 전용 "코드로 보기"를 Python 하나로 먼저 |
+| C1 | 다이어그램 → 코드 변환(코드 생성) | 없음. [[01-requirements#^r-code\|R-CODE-02]](P2, "편집기 기본 기능이 안정된 뒤") · [[01-requirements#^r-ide\|R-IDE-04]]. Claude skill은 코드에서 그림을 만듦 | 중: 블록 글자를 그대로 옮긴 뼈대, 블록 텍스트의 언어([[01-requirements#^r-lay\|R-LAY-06]])마다 | 맞음. 실무 문서에도 수업에도 쓰임 | ★ 가장 많이 회자됨. 생성한 코드를 읽기 전용 패널로 보여 주는 것부터, Python 하나로 |
 | C2 | 단계별 실행 · 변수 보기 · 변수 경고 | 없음. [[01-requirements#^r-code\|R-CODE-04]](P2), [[01-requirements#^r-core\|R-CORE-03]]은 교육용 기능을 뒤에 둠 | 큼: 블록 글자를 식으로 읽는 해석기가 필요 | 어긋남. 블록 글자는 자유 글 | 지금처럼 미룸 |
-| C3 | 글(의사코드)로 쓰면 그림 | 비슷: `text/plain` 붙여넣기는 줄마다 처리 블록, AI가 준 텍스트로 열기, Claude skill. [[01-requirements#^r-code\|R-CODE-01]](P2) · [[01-requirements#^r-fmt\|R-FMT-12]](P3) | 중: 들여쓴 `if` · `while` · `else`를 구조로 | 맞음. AI 대화창의 형식, `nschart` 코드 블록과 한 문법으로 묶을 수 있음 | ★ 들여쓰기 붙여넣기만 먼저. 문법은 `nschart`의 미결정과 함께 정함 |
-| C4 | 다른 페이지에 끼워 넣기(LMS · 수업 자료) | 비슷: 공유 링크와 보기 모드([[06-web#3. 공유 URL과 보기 모드]]), `.ns.svg`는 그대로 그림 | 작음 ~ 중: 툴바 없는 끼워 넣기 보기, "AriadneNSD에서 열기" 링크 | 맞음. Confluence · Obsidian과 같은 쪽 | ★ |
-| C5 | 시험 · 교과의 표기(주마다의 Abitur, 고전 If 빗금) | 비슷: DIN 66261 모양, 독일어 `ja` · `nein` · `sonst`, 갤러리의 수업 표기 | 중: 주마다의 시험 자료와 우리 그림을 견주는 점검, 다르면 문서 설정의 선택지 | 맞음. 교사 홍보의 문턱 | ★ 견주는 점검부터 |
-| C6 | 설치 없음 · 태블릿(iPad) | 비슷: 웹, Android Chrome 터치(R-NFR-08, P0). iPad Safari는 확인하지 않음 | 작음 ~ 중: iPad Safari 점검과 고침 | 맞음 | ★ |
+| C3 | 의사코드 → 다이어그램 변환 | 비슷: `text/plain` 붙여넣기는 줄마다 처리 블록, AI가 준 텍스트로 열기, Claude skill. [[01-requirements#^r-code\|R-CODE-01]](P2) · [[01-requirements#^r-fmt\|R-FMT-12]](P3) | 중: 들여쓰기 기반 `if` · `while` · `else`를 파싱해 블록 트리로 | 맞음. AI 대화창의 형식, `nschart` 코드 블록과 한 문법으로 묶을 수 있음 | ★ 붙여넣기 때의 변환부터. 문법은 `nschart`의 미결정과 함께 정함 |
+| C4 | 임베드: iframe으로 다른 웹 페이지(LMS · 학교 홈페이지 · 블로그)에 다이어그램 넣기 | 비슷: 공유 링크와 보기 모드([[06-web#3. 공유 URL과 보기 모드]]), `.ns.svg`는 그대로 그림 | 작음 ~ 중: 툴바 없는 임베드용 뷰와 임베드 코드 복사, "AriadneNSD에서 열기" 링크 | 맞음. Confluence · Obsidian과 같은 쪽 | ★ |
+| C5 | 시험 · 교과서의 표기법 맞춤(주마다의 Abitur, 고전 If 빗금) | 비슷: DIN 66261 모양, 독일어 `ja` · `nein` · `sonst`, 갤러리의 수업 표기 | 중: 주마다의 Abitur 시험 자료와 우리 렌더링을 비교 검토, 다르면 문서 설정에 옵션 추가 | 맞음. 교사 홍보의 문턱 | ★ 비교 검토부터 |
+| C6 | 설치 없음 · 태블릿(iPad) 지원 | 비슷: 웹, Android Chrome 터치(R-NFR-08, P0). iPad Safari는 확인하지 않음 | 작음 ~ 중: iPad Safari 터치 테스트와 수정 | 맞음 | ★ |
 | C7 | 연습 문제 · 퀴즈 | 비슷: 갤러리의 수업용 예제 12개. 퀴즈(logsi)는 교사 계정 · 서버가 필요 | 연습 문제 페이지는 작음, 퀴즈는 큼 | 연습 문제는 맞음, 퀴즈는 어긋남(서버 없음) | 고르셔도 좋음: 연습 문제만 |
 | C8 | 순서도로 바꿔 보기 | 없음 | 중 | 애매. NS 차트 편집기의 일이 아님 | 넣지 않음 |
 | C9 | 코드에서 그림 만들기(가져오기) | 비슷: Claude skill([[01-requirements#^r-skill\|R-SKILL-02]]). [[01-requirements#^r-code\|R-CODE-03]](P2) | 큼: 언어마다 파서 | 맞음, 지금은 Claude skill이 맡음 | 지금대로 |
