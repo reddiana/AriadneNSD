@@ -1,4 +1,16 @@
 {
+  "language": "Korean",
+  "extraKnownMarketplaces": {
+    "ariadne-nsd": {
+      "source": {
+        "source": "github",
+        "repo": "reddiana/AriadneNSD"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "ariadne-nsd@ariadne-nsd": true
+  },
   "permissions": {
     "deny": [
       "mcp__5fea133a-c6a9-45b2-b348-61e059554f1e",
