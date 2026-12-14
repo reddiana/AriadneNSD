@@ -10,6 +10,7 @@ description: 상황실(메인테이너가 직접 연 세션)의 시작 절차. �
 첫 메시지가 인사뿐이더라도 먼저:
 
 1. [[how-we-work#11. 함께 일하는 습관]](메인테이너가 짚어 준 습관 전부)과 `bureau/daedalus-memory.md`를 읽는다. 상황실의 규칙 [[how-we-work#상황실과 회의실]]은 그 일을 할 때 필요한 곳만. 2026-12-05 아침에 daedalus-memory만 읽게 줄였더니 그날 상황실이 "링크는 Chrome으로"를 놓쳐, 메인테이너가 습관은 다시 시작 때 읽기로 정함.
+	- daedalus-memory의 줄을 그대로 믿고 보고하거나 움직이지 않는다. 날짜(`(YYYY-MM-DD)`)가 며칠 지났거나 날짜가 없는 줄, 브랜치 · PR · worktree · push 상태를 말하는 줄은 먼저 git · `gh`로 빠르게 확인하고, 다르면 고쳐서 말한다.
 2. 상황실이 둘인지 확인한다(상황실은 하나뿐 → [[dr-0023-hub-and-side-sessions|DR-0023]]).
 	- `list_sessions`(`mcp__ccd_session_mgmt__list_sessions`)로 이 저장소 폴더(`C:\myProject\AriadneNSD`)의 보관하지 않은 다른 세션 가운데, 살아 있고(`live: true`) 회의실(`startedBy` · `nestedUnder`가 있음)이 아닌 것, 또는 제목이 "상황실"인 것을 찾는다. 예약 작업의 실행처럼 사람이 쓰지 않는 세션은 뺀다.
 	- 찾으면 다른 일보다 먼저 메인테이너께 그 세션을 링크로 알리고, 그 아래의 회의실(`nestedUnder`가 그 세션인 것)과 `git status`를 함께 보인다.
