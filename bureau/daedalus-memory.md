@@ -3,35 +3,13 @@ title: Daedalus Memory
 permalink: bureau/project-memory
 tags:
   - plan
-updated: 2026-11-29
+updated: 2026-12-15
 ---
 
 # Daedalus Memory
 
 > [!abstract] 이 문서는
 > Claude가 세션 사이에 맥락을 이어 가려고 적는 메모리입니다(첫째 목적). **지금 어디에 있는지**를 한 화면으로 보여 줍니다. 남은 일 전체는 [[backlog]], 답을 기다리는 것은 [[outbox]], 프로토타입은 [[prototype]], 지나온 일은 [[chronicles/sessions/README|세션 기록]]에 있습니다.
-
-## 바로 가기
-
-프로토타입과 답을 기다리는 페이지만 둡니다(전체는 [[atelier/03-sketchbook/README|스케치북]]). claude.ai의 시안 페이지는 "링크가 있는 누구나"로 공개되어 있습니다.
-
-| ID | 무엇 | 주소 | 저장소의 사본 |
-| --- | --- | --- | --- |
-| M01 | **프로토타입** | https://claude.ai/artifact/RuUjpc7YmCcbJXAdCeQiRG | `diary/assets/2026-10-10-ns-prototype.html` |
-| M12 | 글자 폭 스파이크 (답을 기다림: Firefox에서 열기) | https://claude.ai/artifact/FNoS6pjV1zjieBgMwN8HxT | `diary/assets/2026-10-13-text-width-spike.html` |
-| M54 | 새 Method로 빼기 (답을 기다림: Claude가 정해 둔 것의 표) | https://claude.ai/artifact/J11wWw9DVKUZkUP2ubT94n | `diary/assets/2026-11-03-extract-method-study.html` |
-| M55 | 브라우저 안의 문서 (답을 기다림: Claude가 정해 둔 것의 표) | https://claude.ai/artifact/CLz2Y1yXLYJfdn6q27Y1PV | `diary/assets/2026-11-03-browser-storage-study.html` |
-| M77 | 리팩토링 범위 (정함: Q1 ②, Q2 ~ Q4 ①) | https://claude.ai/artifact/SzSbNuXyzC1xd9zib347Xf | `diary/assets/2026-11-27-refactoring-scope-study.html` |
-| M79 | 무한 반복 블록의 모양 (정함: E1 1번) | https://claude.ai/artifact/G3TYprDPbqavA6oEHERrK8 | `diary/assets/2026-11-28-endless-loop-study.html` |
-| M80 | 탈출 블록 (정함: X1 ~ X3 모두 1번) | https://claude.ai/artifact/JEnc5ppTHaJhjz9iPNUVDB | `diary/assets/2026-11-28-exit-block-study.html` |
-| M81 | 병렬 처리 블록 (정함: P1 1번, P2 2번, P3 1번) | https://claude.ai/artifact/2WLTn2zLbwddkqphpK1dZU | `diary/assets/2026-11-28-parallel-block-study.html` |
-| M83 | 삽입 · 붙여넣기의 앞 · 뒤 (정함: W1 1번) | https://claude.ai/artifact/A4crRvr8crouTNLy84rMfU | `diary/assets/2026-11-28-before-after-naming-study.html` |
-| M84 | 블록 셋 구현 때 정할 것 (정함: B1 1번, B2 1번, D1 ~ D5 그대로) | https://claude.ai/artifact/U9S8t8Sz8DVPKAee5G52X8 | `diary/assets/2026-11-28-block-impl-study.html` |
-| M85 | 선택한 블록 곁의 드롭 위치 (정함: 2번 + 4번의 드롭 표시) | https://claude.ai/artifact/Psd323PXgcsTTKFWmpZFZ9 | `diary/assets/2026-11-28-drop-indicator-study.html` |
-| M86 | 접기 영역 곁의 드롭 규칙 (정함: N1 · N2 · N3 2번) | https://claude.ai/artifact/TBNJi5Dqn7WhGDEgchHYAb | `diary/assets/2026-11-28-drop-near-fold-study.html` |
-| M87 | 조작 규칙의 원칙 점검 (정함: Q1 1번, F2 ~ F8) | https://claude.ai/artifact/KGGZjKgapKTnDW6aXruM5J | `diary/assets/2026-11-28-ux-principles-audit.html` |
-| M89 | 조작의 대원칙 검토 (정함: Q1 · Q2 1번, G2 ~ G8) | https://claude.ai/artifact/Uy72R6mSrrEaRuaGJyfYCX | `diary/assets/2026-11-28-grand-principles-study.html` |
-| M90 | 공통 규칙 검토 (정함: Q1 · H1 · H2 1번) | https://claude.ai/artifact/QpcEoCXDbGLm2XsJLbgM3L | `diary/assets/2026-11-28-common-rules-study.html` |
 
 ## 지금 단계
 
