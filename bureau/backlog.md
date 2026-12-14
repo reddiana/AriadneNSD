@@ -249,6 +249,7 @@ M91 · M92에서 정함(2026-11-28, 메인테이너: 규칙과 설계를 함께,
 2026-12-15에 경쟁 도구가 사용자 · 교사 사이에서 회자되는 점을 조사하고 메인테이너가 고른 것이다. 근거와 고르지 않은 후보는 [[competitor-voices#2. 도입 후보]].
 
 - [ ] C1 다이어그램 → 코드 변환(코드 생성, [[01-requirements#^r-code|R-CODE-02]]): 생성한 코드를 읽기 전용 패널로 보여 주는 것부터, 언어는 문서의 블록 텍스트 언어([[01-requirements#^r-lay|R-LAY-06]])를 따르고 Python 하나로 시작. 블록 텍스트를 그대로 옮긴 skeleton(If → `if <조건>:`, Method → `def`). 변환은 `core`의 모델 트리 순회로 두어 IDE 플러그인([[01-requirements#^r-ide|R-IDE-04]])이 재사용. 포럼에서 Structorizer를 추천하는 첫째 이유. R-CODE-02의 우선순위(지금 P2)는 아직 정하지 않음
+- [ ] C3 의사코드 → 다이어그램 변환([[01-requirements#^r-code|R-CODE-01]]): 붙여넣기 때의 한 방향 변환부터. 들여쓰기 기반 `if` · `else` · `while` · `repeat` · `case`를 파싱해 블록 트리로(지금은 줄마다 처리 블록). 텍스트 패널의 양방향 동기화는 그 뒤. 문법은 `nschart` 코드 블록([[01-requirements#^r-fmt|R-FMT-12]]) · AI 대화창의 형식(위 "뒤따르는 문서에 반영"의 R-WEB-07 ADR)과 하나로 정하고, 키워드의 언어(영어 · 독일어 · 한국어)도 함께. StruktoLab · ZAP-Hosting · VisuStruct가 내세우는 기능, StruktoLab #5
 
 ## 출시 무렵과 그 뒤
 
