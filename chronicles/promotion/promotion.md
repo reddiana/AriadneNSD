@@ -45,6 +45,7 @@ permalink: chronicles/promotion
 - [x] 2026-12-13 Bing Webmaster 확인 상태: 2026-12-12 Google Search Console에서 가져오기는 "성공"했으나, 먼저 수동으로 추가한 항목 때문에 `https://ariadnensd.com/`이 Not verified로 남음(화면에 그 항목을 지우는 버튼이 없음). 그대로면 Bing이 준 CNAME(이름은 Bing의 Add & verify site 화면에, 값 `verify.bing.com`)을 Cloudflare DNS에 DNS only로 넣고 Verify. 확인되면 Sitemaps에 `https://ariadnensd.com/sitemap.xml` 제출
 	- 2026-12-13: 이미 확인됨(User management에 "You are a verified administrator", Verified by: Imported from GSC). 사이트 목록에는 `ariadnensd.com` 하나만 남아 DNS는 손대지 않음. 메인테이너 승인으로 sitemap을 제출해 "Submitted · Processing"
 - [ ] 2026-12-16 Bing Webmaster Sitemaps: 2026-12-13에 제출한 `sitemap.xml`의 처리 결과(상태 · URLs discovered, 지금 sitemap의 주소는 520개)
+- [ ] 2026-12-28 Google Search Console "수정 결과 확인"(2026-12-14 시작): 404 3건(문서 링크 `d587e2b`) · 중복 페이지 30건(canonical `662facc`)의 결과. 메일로도 옴 → [[2026-12-14-05-search-console-404]]
 - [ ] 2026-12-15 Google Search Console: 0.10.5의 새 sitemap(앱 /de/ · /ko/, 갤러리 페이지)이 읽혔는지
 	- 2026-12-13: 아직 날짜 전. 마지막으로 읽은 날 2026-12-12, 발견된 페이지 385(지금 사이트의 sitemap은 520개라 새 판은 아직 다시 읽히지 않음)
 - [x] 튜토리얼 배포 뒤 며칠: Search Console에서 `/tutorial/` · `/tutorial/de/` · `/tutorial/ko/`가 색인되었는지

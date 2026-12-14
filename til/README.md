@@ -96,3 +96,4 @@ TIL은 Today I Learned("오늘 배운 것")의 줄임말로, 개발자가 배운
 - [[feedback-and-funding-channels]] — 사용자 의견 받기(Issues·Discussions·양식)와 후원·광고 채널 (2026-10-10)
 - [[video-for-sharing]] — 홍보용 동영상: MP4와 WebM, GitHub README의 동영상, LinkedIn 글의 빈 줄 (2026-11-22)
 - [[web-analytics]] — 정적 사이트의 방문 수 세기: 볼 수 있는 숫자들, 쿠키 없는 집계, URL에서 무엇이 나가나 (2026-11-23)
+- [[search-console-and-canonical]] — Search Console의 색인 보고서 읽기, 404 · 중복 페이지와 canonical, "수정 결과 확인" (2026-12-14)
