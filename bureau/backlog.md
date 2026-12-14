@@ -252,6 +252,7 @@ M91 · M92에서 정함(2026-11-28, 메인테이너: 규칙과 설계를 함께,
 - [ ] C3 의사코드 → 다이어그램 변환([[01-requirements#^r-code|R-CODE-01]]): 붙여넣기 때의 한 방향 변환부터. 들여쓰기 기반 `if` · `else` · `while` · `repeat` · `case`를 파싱해 블록 트리로(지금은 줄마다 처리 블록). 텍스트 패널의 양방향 동기화는 그 뒤. 문법은 `nschart` 코드 블록([[01-requirements#^r-fmt|R-FMT-12]]) · AI 대화창의 형식(위 "뒤따르는 문서에 반영"의 R-WEB-07 ADR)과 하나로 정하고, 키워드의 언어(영어 · 독일어 · 한국어)도 함께. StruktoLab · ZAP-Hosting · VisuStruct가 내세우는 기능, StruktoLab #5
 - [ ] C4 임베드: 다른 웹 페이지(LMS · 학교 홈페이지 · 블로그)에 iframe으로 다이어그램을 넣는다. 다이어그램만 폭에 맞춰 보이고 접기 · 펴 보기가 되며 "AriadneNSD에서 열기" 링크가 있는 임베드용 뷰, 공유 메뉴의 "임베드 코드 복사". 보기 모드 · 공유 링크([[06-web#3. 공유 URL과 보기 모드]])를 재사용. 임베드된 페이지의 방문 수 집계는 [[06-web#5.3 개인정보 처리방침]]과 함께 정함. Struktog #22, StruktoLab의 Web Component
 - [ ] C5 Abitur 표기법 비교 검토: 독일 각 주의 Abitur 공식 자료(바이에른 2024 · 바덴뷔르템베르크 · 베를린 등, [[promotion-teachers#어디의 교사가 NS 차트를 쓰나]])와 우리 렌더링을 블록마다 비교한다(If 대각선의 끝 위치, Case의 `sonst`, 반복의 문구 `solange` · `wiederhole bis` · `für i von … bis`, 탈출 · 호출 블록의 모양). 1단계는 비교표와 차이 목록(에이전트), 2단계로 차이를 문서 설정의 옵션으로 넣을지는 그 결과를 보고 정함. 독일어권 교사 홍보 전에. StruktoLab #20, logsi의 BW Abitur 표기
+- [ ] C6 iPad Safari 지원: 1단계 CI에서 Playwright WebKit의 iPad 프로필(화면 크기 · 터치)로 E2E 몇 개, 2단계 실제 iPad로 수동 점검(블록 삽입 · 끌어 놓기 · 텍스트 편집 · 저장 · 내보내기), 나온 문제 수정. [[01-requirements#^r-nfr|R-NFR-08]](지금 Android Chrome만)에 iPad Safari를 더할지와 그 우선순위는 아직 정하지 않음. 교사가 도구를 고르는 기준 가운데 가장 자주 나온 "설치 없음 · 태블릿", logsi의 태블릿 터치, Struktog #11
 
 ## 출시 무렵과 그 뒤
 
