@@ -35,7 +35,24 @@ draft: false
 
 - 시안 M110(배포 단위와 패키지) https://claude.ai/artifact/BPDouL4i8xEEjqozJ8RiM4 은 비공개입니다. 공개하려면 artifact의 Share에서(Claude는 공개 범위를 바꿀 수 없음). 라이선스 줄이 없는 시안 페이지 54개에 그 줄을 더할지도 정해 주세요(2026-12-10) → [[2026-12-10-04-deploy-units-figure]]
 
+### 홍보 · 측정 · 도구
+
+- 영어 페이스북 그룹 세 곳(2026-11-22 올림)의 승인 · 반응을 보고 더 올릴지. 12-10: 두 곳 승인 대기, DSA+LeetCode 반응 1. 한국어 그룹 · 브랜드 페이지는 하지 않음 → [[promotion-log#올린 기록]]
+- inf-schule 양식 보내기(초안 8)와 페이스북 대기 그룹 확인 → [[2026-12-12-02-promo-strategy]]
+- AT-05: 기준 기기를 정하고(`https://ariadnensd.com/?perf`로 가진 기기에서 재기), 남은 여섯 명령(브라우저의 글자 재배치)을 어떻게 할지 → [[01-requirements#5.2 MVP의 인수 기준]] · [[backlog#리팩토링]]
+- Windows 알림 훅을 다시 켤지(`.claude/settings.local.json`의 `hooks`를 비워 둠)
+- `pnpm --filter @ariadne-nsd/web doc-shots`를 PC에서 돌려, 클라우드에서 찍은 두 그림의 글꼴을 맞출지 → [[2026-12-05-10-docs-sync-ux]]
+
 ## 확인해 주세요
+
+### 2026-12-15, 상황실 메모리에서 옮긴 것(써 보며 확인)
+
+- Obsidian 첫 베타(BRAT)를 설치해 보기 → [[2026-12-09-01-obsidian-plugin-first-version]]
+- 사이트에서 새 UX 설계 문서(그림 112장) · 새 아뜰리에 배치 · 앱 0.6.7의 삭제 뒤 선택(BUG-21 · 22) 확인
+- C&C 그림(`docs/03-architecture/assets/*.drawio.svg`)을 draw.io로 고치기. 그 뒤 Claude가 [[01-architecture#3. 실행 중의 모습]]의 카탈로그 표와 맞춤
+- Edge(와 쓰는 다른 브라우저 · 폰)에서 `https://ariadnensd.com/?nocount`를 한 번 열기 → [[06-web#5.2 방문 수]]
+- report@로 시험 메일을 보내 개인 Gmail(라벨 AriadneNSD) 도착과 예약 작업 실행 기록 확인 → [[2026-12-06-06-gmail-connector]]
+- 앱이 "불러오는 중"에서 멈출 때, 주소를 바로 열었는지 사이트 · README 버튼을 거쳤는지 알려 주기 → [[defects]]
 
 ### 2026-12-12, 검색 노출 · 수업용 예제에서 Claude가 정한 것
 

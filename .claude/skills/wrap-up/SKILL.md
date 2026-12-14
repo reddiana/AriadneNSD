@@ -11,7 +11,7 @@ description: 매듭 · 마무리의 정리 절차(0~10번). 메인테이너가 "
 
 0. `bureau/inbox.md`를 본다. 처리를 마친 항목은 묻지 않고 원문을 세션 기록으로 옮기고 지운다. 검토 · 결정하지 못한 항목, "다음에"라고 한 항목은 남긴다. 경계가 애매한 것만 묻는다.
 1. `chronicles/sessions/YYYY-MM-DD-NN-주제.md`(NN은 그날의 순번 `01`, `02` …)에 논의 흐름, 결정, 발견한 위험, 다음 할 일을 적고 `chronicles/sessions/README.md` 목록에 더한다. `node .claude/scripts/session-usage.mjs`로 누적 토큰과 세션 시간(`chronicles/sessions/usage.md`)을 갱신한다(비용은 넣지 않음).
-2. `daedalus-memory.md`의 지금 단계와 "이번과 다음 세션에 할 것", `backlog.md`, `prototype.md`를 갱신한다. 끝난 항목은 세션 기록에 옮긴 뒤 지운다.
+2. `daedalus-memory.md`의 지금 단계와 "이번과 다음 세션에 할 것", `backlog.md`, `prototype.md`를 갱신한다. 끝난 항목(`[x]`)은 남기지 않고 세션 기록에 옮긴 뒤 지운다. 사이트에 올라간 결정의 줄도 지운다(메인테이너가 확인할 것은 `outbox`로). 메인테이너께 드릴 것은 daedalus-memory가 아니라 `outbox`에 쓴다.
 3. `outbox.md`를 갱신한다. 답을 못 받은 결정 요청, 확인받지 못한 것을 빠짐없이 넣는다. 미룬 일은 `backlog.md`, 프로토타입의 구멍 · 시험하지 못한 곳은 `prototype.md`, 그 밖의 보고는 그 대상의 문서로. 답을 받은 항목은 세션 기록에 옮긴 뒤 지운다.
 4. `diary/timeline.md`에 전환점을 더한다. 메인테이너의 요청 원문을 짧게 인용한다. 새 날짜면 `### YYYY-MM-DD` 제목을 새로 달고 맨 위 `updated`를 올린다.
 5. 메인테이너(Claude Code 초보자)가 Claude Code나 AI와 일하는 법을 새로 배웠으면 `diary/learning-claude-code.md`에 더한다.
