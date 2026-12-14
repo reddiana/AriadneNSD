@@ -25,6 +25,3 @@ draft: false
 # 6. 결함
 
 # 7. 기타
-- [Nassi–Shneiderman 도표: 70년대의 것이 오늘날에도 여전히 유용한가? | 올리버 프라이즈 지음 | 매체](https://fries-dotnet-legacy.medium.com/nassi-shneiderman-diagram-is-something-from-the-seventies-still-useful-today-524b2e9cb6d1)
-	- NSD가 교육용 이상이다라는 댓글을 달거에요. 미디엄에 올린 우리의 기사([Same Logic, Half the Page](https://medium.com/@reddiana/same-logic-half-the-page-d1394c9e1ee0))를 링크합시다. 실무에서 얼마나 유용했는지 사례를 알려줍시다.
-	- NSD가 유용하지 않다는 전제는 도구가 불완전하다는 것이네요. 하지만 이제는 AriadneNSD가 있죠.

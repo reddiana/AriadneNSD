@@ -26,6 +26,14 @@ updated: 2026-12-14
 - Medium 답글 칸도 `text/html` 붙여넣기 이벤트를 받아, 링크를 Ctrl+K로 다시 걸 필요가 없다(12-10에는 손으로 붙여 넣어 링크가 안 됐음).
 - 저자가 커스텀 도메인을 쓰면 medium.com의 로그인이 그 도메인에 이어지지 않는다. `medium.com/p/<글 id>`로 열면 로그인된 채 보인다.
 
+## inbox 원문
+
+`bureau/inbox.md` "7. 기타"에서 옮김(2026-12-14).
+
+- [Nassi–Shneiderman 도표: 70년대의 것이 오늘날에도 여전히 유용한가? | 올리버 프라이즈 지음 | 매체](https://fries-dotnet-legacy.medium.com/nassi-shneiderman-diagram-is-something-from-the-seventies-still-useful-today-524b2e9cb6d1)
+	- NSD가 교육용 이상이다라는 댓글을 달거에요. 미디엄에 올린 우리의 기사([Same Logic, Half the Page](https://medium.com/@reddiana/same-logic-half-the-page-d1394c9e1ee0))를 링크합시다. 실무에서 얼마나 유용했는지 사례를 알려줍시다.
+	- NSD가 유용하지 않다는 전제는 도구가 불완전하다는 것이네요. 하지만 이제는 AriadneNSD가 있죠.
+
 ## 다음 할 일
 
 - [[promotion-log#올린 기록]]의 "상태 · 반응"을 반응을 볼 때 고친다.
