@@ -136,6 +136,8 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [x] 경쟁 도구 목록 [[competitors]](NS 차트 도구 15개 + 주변 3개, 링크는 promotion에만, 요구사항에는 걸지 않기로 메인테이너가 정함) → [[2026-12-14-07-competitors-list]]
 - [x] 경쟁 도구의 평판 조사(2026-12-15): [[competitor-voices]], 도입 후보 C1 코드 생성 · C3 의사코드 → 다이어그램 · C4 임베드 · C5 Abitur 표기법 비교 · C6 iPad Safari를 backlog에 → [[2026-12-15-01-competitor-voices]]
 - [x] 대문 README 라이선스 절이 저장소 전체(모든 문서 · 그림 · 동영상, 글꼴 OFL, 서드파티 출처)를 덮도록 고침. NOTICE는 Directory 이의 신청의 답이 온 뒤(backlog) → [[2026-12-14-03-readme-license]]
+- [ ] 다음 클라우드 회의실 때: 앱의 PR 감시(`bind_pr` · `set_monitor`)가 CI 통과에도 상황실을 깨우는지, 클라우드가 연 PR에 걸리는지 시험해 [[how-we-work#8. 커밋과 push]]에 적음 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]]
+- [x] 회의실의 장소(PC · 클라우드)를 상황실이 DR-0026 기준으로 정함, 클라우드 PR 감시는 셋(`1f8c7fb`). 상황실이 시작할 때 다른 상황실을 찾아 알림(`134aaf4`), 옛 상황실 보관 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]]
 - [ ] 메인테이너: 써 보며 [[outbox#확인해 주세요]]를 확인(바꿀 것만)
 - [ ] 설계 대조의 중 206건 · 하 71건 → [[backlog#설계]]
 - [ ] 메인테이너: C&C 그림(`docs/03-architecture/assets/*.drawio.svg`)을 draw.io로 고침 → 그 뒤 Claude가 [[01-architecture#3. 실행 중의 모습]]의 카탈로그 표와 맞춤
