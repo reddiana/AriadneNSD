@@ -16,6 +16,7 @@ updated: 2026-12-15
 | `assets/` | [[how-we-work]]의 그림 |
 | [[requirement-changes]] | 철회한 요구사항의 원문과 까닭. 요구사항 ID는 다시 쓰지 않음 |
 | `promotion/` | 홍보. 첫 문서 [[promotion]](방향, 할 일, 올릴 곳의 순서)에서 나뉜 문서: [[promotion-drafts\|초안]] · [[promotion-teachers\|교사]] · [[promotion-listings\|목록 사이트]] · [[promotion-howto\|처음 올리는 사람을 위한 안내]] · [[promotion-log\|올린 기록]] |
+| [[sketches]] | 시안 둘러보기: 시안 · 스파이크 · 프로토타입을 분야별로 소개하고 먼저 볼 페이지를 추천. 전체 목록은 [[atelier/03-sketchbook/README\|스케치북]] |
 | [[name-story]] | 이름 이야기: 왜 `Ariadne’s NSD`인가, 아리아드네의 실, 적는 법 |
 | [[patent-search]] | 특허 검색(2026-12-13): 접기 영역 · 호출 블록 펴 보기에 걸리는 특허가 있나. 살펴본 차례, 찾은 것, 앞으로 조심할 점 |
 | [[competitors]] | 경쟁 도구: NS 차트를 그리거나 만드는 다른 도구의 링크 · 가격 · 라이선스 · 활동 상태 · 다른 점 |
