@@ -27,6 +27,8 @@ The whole solution fits in one Nassi–Shneiderman diagram (a structured flowcha
 
 [image: two-sum.png]
 
+[Edit](https://ariadnensd.com/#ns1.d.jZJNasMwEIWvIt6qAaWQ_oIhJ-gyS-OFEo0TUWsUpHEaE7ztumfsSVo5CS4NpN0JMe_7ngYdwMYTCshbmKbW33K6Tbs1NHyw1KA4oA7RG0EBE52xTFNOFho7iskFRjHTSCTieJ3yuNBeXhxbFNh2sgkMDdnQILFUm7YRaGzI2IV0zaB20hA0mrAywwUxeg3rzDoan1CUB7jMs7NTMntejw5Psgm5T_Ye37Fo_Q23PmklJq5JJpm2DLYbSctMOhG2MawopRGRiFjN1aFHr8_zd-N8HeI4W4eonFZ75VgRt56iERrsE1xI769Imciq-amxmqr9D_nDmHP1r4hjlftCo6Nh_0Mkzi7tj1fskaSNrMqMKjO30spV6Kteg8OIvbvEPv2xyXJfqblymZVx59jzP9oMBSqNnaO3409sLFkUZaURtsTn89KwTSgktqQRKbWNLDq_DM236PP9A33ffwE) with AriadneNSD
+
 Read it top to bottom:
 1. seen = {}: value → index of every number we have passed.
 2. For each i, x: compute need = target - x.
@@ -53,7 +55,7 @@ class Solution:
 ```
 
 ---
-I drew the diagram with AriadneNSD, a free open-source NS diagram editor I made (https://ariadnensd.com/). You can open this exact diagram and edit it: <share link>. This post was written in Korean and translated with AI.
+This post was written in Korean and translated with AI.
 ~~~~
 
 ## 한국어 대역
@@ -68,6 +70,8 @@ I drew the diagram with AriadneNSD, a free open-source NS diagram editor I made 
 풀이 전체가 NS 차트 한 장에 들어간다(화살표 없는 구조적 순서도: 반복은 몸통을 감싸는 상자, if는 두 칸으로 갈라짐).
 
 [그림: two-sum.png]
+
+AriadneNSD로 [편집하기](https://ariadnensd.com/#ns1.d.jZJNasMwEIWvIt6qAaWQ_oIhJ-gyS-OFEo0TUWsUpHEaE7ztumfsSVo5CS4NpN0JMe_7ngYdwMYTCshbmKbW33K6Tbs1NHyw1KA4oA7RG0EBE52xTFNOFho7iskFRjHTSCTieJ3yuNBeXhxbFNh2sgkMDdnQILFUm7YRaGzI2IV0zaB20hA0mrAywwUxeg3rzDoan1CUB7jMs7NTMntejw5Psgm5T_Ye37Fo_Q23PmklJq5JJpm2DLYbSctMOhG2MawopRGRiFjN1aFHr8_zd-N8HeI4W4eonFZ75VgRt56iERrsE1xI769Imciq-amxmqr9D_nDmHP1r4hjlftCo6Nh_0Mkzi7tj1fskaSNrMqMKjO30spV6Kteg8OIvbvEPv2xyXJfqblymZVx59jzP9oMBSqNnaO3409sLFkUZaURtsTn89KwTSgktqQRKbWNLDq_DM236PP9A33ffwE)
 
 위에서 아래로 읽는다.
 1. seen = {}: 지나온 수마다 값 → 인덱스.
@@ -85,7 +89,7 @@ I drew the diagram with AriadneNSD, a free open-source NS diagram editor I made 
 (위와 같음)
 
 ---
-그림은 제가 만든 무료 오픈 소스 NS 차트 편집기 AriadneNSD(https://ariadnensd.com/)로 그렸습니다. 이 그림을 그대로 열어 고칠 수 있습니다: <공유 링크>. 이 글은 한국어로 쓰고 AI로 옮겼습니다.
+이 글은 한국어로 쓰고 AI로 옮겼습니다.
 ~~~~
 
 ## 고를 것
