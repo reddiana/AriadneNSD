@@ -1,0 +1,93 @@
+---
+title: "Two Sum: LeetCode Discuss 풀이 글 초안"
+tags:
+  - plan
+draft: true
+---
+
+# Two Sum: LeetCode Discuss 풀이 글 초안
+
+[[promotion#리트코드 초보자 (2026-12-15)]]의 첫 시험. 문제 [1. Two Sum](https://leetcode.com/problems/two-sum/)의 Solutions 탭에 메인테이너 계정으로 올린다. 아직 올리지 않음.
+
+- 그림: `two-sum.ns.svg`(이 폴더). Discuss는 SVG를 받지 않을 수 있어, 앱에서 PNG로 내보내 붙인다.
+- 공유 링크: `two-sum.link.txt`(이 폴더).
+- 올리기 전에 확인할 것: 공식 규칙 글(`/discuss/…/1024854/rules-of-leetcode-discuss`)은 2026-12-15 "Post not exist"(410)였고, 고객센터에는 풀이 글의 자기 홍보 · 외부 링크 · AI 글 규칙이 없었다. 글쓰기 화면에 안내가 있으면 메인테이너가 그것을 먼저 읽는다. 풀이 글은 그 문제를 Accept한 뒤에만 쓸 수 있을 수 있다(확인 못 함).
+- 지문은 옮기지 않았다.
+
+## 영어 (올릴 글)
+
+Title: `One-pass hash map, drawn as a single diagram (Python)`
+
+~~~~text
+# Intuition
+For each number x, the partner we need is target - x. If we have already seen that partner, we are done. So keep a map from value to index while scanning once.
+
+# Approach
+The whole solution fits in one Nassi–Shneiderman diagram (a structured flowchart without arrows: a loop is a box that wraps its body, an if splits into two columns):
+
+[image: two-sum.png]
+
+Read it top to bottom:
+1. seen = {}: value → index of every number we have passed.
+2. For each i, x: compute need = target - x.
+3. If need is in seen, the answer is [seen[need], i].
+4. Otherwise remember x: seen[x] = i.
+
+Why check before storing? So a number is never paired with itself (nums = [3, 3], target = 6 still works: the second 3 finds the first).
+
+# Complexity
+- Time: O(n), one pass, each map lookup O(1) on average.
+- Space: O(n) for the map.
+
+# Code
+```python
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+        seen = {}
+        for i, x in enumerate(nums):
+            need = target - x
+            if need in seen:
+                return [seen[need], i]
+            seen[x] = i
+        return []
+```
+
+---
+I drew the diagram with AriadneNSD, a free open-source NS diagram editor I made (https://ariadnensd.com/). You can open this exact diagram and edit it: <share link>. This post was written in Korean and translated with AI.
+~~~~
+
+## 한국어 대역
+
+제목: `해시 맵 한 번 훑기, 한 장의 그림으로 (Python)`
+
+~~~~text
+# 직관
+수 x마다 짝이 될 수는 target - x다. 그 짝을 이미 봤으면 끝이다. 그래서 한 번 훑으면서 값 → 인덱스 맵을 들고 간다.
+
+# 접근
+풀이 전체가 NS 차트 한 장에 들어간다(화살표 없는 구조적 순서도: 반복은 몸통을 감싸는 상자, if는 두 칸으로 갈라짐).
+
+[그림: two-sum.png]
+
+위에서 아래로 읽는다.
+1. seen = {}: 지나온 수마다 값 → 인덱스.
+2. i, x마다 need = target - x를 구한다.
+3. need가 seen에 있으면 답은 [seen[need], i].
+4. 없으면 x를 기억한다: seen[x] = i.
+
+왜 넣기 전에 찾나? 수가 자기 자신과 짝지어지지 않게 하려고(nums = [3, 3], target = 6도 된다: 둘째 3이 첫째 3을 찾는다).
+
+# 복잡도
+- 시간: O(n), 한 번 훑고 맵 조회는 평균 O(1).
+- 공간: 맵에 O(n).
+
+# 코드
+(위와 같음)
+
+---
+그림은 제가 만든 무료 오픈 소스 NS 차트 편집기 AriadneNSD(https://ariadnensd.com/)로 그렸습니다. 이 그림을 그대로 열어 고칠 수 있습니다: <공유 링크>. 이 글은 한국어로 쓰고 AI로 옮겼습니다.
+~~~~
+
+## 고를 것
+
+- 맨 아래 줄의 "written in Korean and translated with AI": 실제로는 Claude가 영어로 쓰고 한국어 대역을 붙였다. 메인테이너가 한국어판을 읽고 고친 뒤 올리면 이 문장이 맞고, 그대로 올리면 "written with AI help"로 바꾼다.
