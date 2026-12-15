@@ -2,7 +2,7 @@
 title: 특허 검색
 tags:
   - diary
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 특허 검색
@@ -113,3 +113,11 @@ Google Patents에서 출원인을 `easycode`, `BKR Software`로 찾았다. EasyC
 - 한국 [KIPRIS](https://www.kipris.or.kr/)와 일본 [J-PlatPat](https://www.j-platpat.inpit.go.jp/). 일본에는 PAD · HCP 같은 NS 차트 비슷한 그림이 따로 있다.
 - 독일 특허청의 DEPATISnet과 유럽 Espacenet을 따로 검색하지 않았다(Google Patents가 대부분을 담지만 빠짐이 있을 수 있다).
 - 청구항 전부를 읽은 것은 US9317257B2뿐이다. 이 특허의 모출원(US 13/530,132, 2012년)은 같은 패밀리로 묶여 따로 보이지 않았고, 그 청구항은 확인하지 못했다.
+
+## 특허를 낼 만한 것이 있나 (2026-12-15)
+
+다른 AI(Muse)와 메인테이너가 거꾸로 AriadneNSD가 특허로 낼 만한 것이 있는지 검토했다. 결정은 없고 결론은 "거의 없음, 출원하지 않음"이다. 법률 자문이 아니다.
+
+- 후보 여섯(구조 편집 · 감싸기, `.ns.svg`의 그림 + 원본 한 파일, 공유 링크, Claude skill, 접기 영역 · 펴 보기 · Method로 빼기, Event/Method 헤더 · Try)에 모두 선행기술이 있다: IDE의 Surround With · 코드 접기 · Extract Method, Blockly · Scratch, draw.io · Excalidraw의 그림에 원본 넣기, Mermaid Live의 URL 조각 공유, Structorizer.
+- 이미 공개했고(GitHub · 사이트 · GeekNews) Apache-2.0 제3조로 특허 라이선스도 준 상태다. 본인 공개 뒤 출원은 한국(특허법 제30조) 12개월, 미국 1년, 유럽 · 중국은 사실상 없다.
+- 막을 경쟁자도 행사할 상대도 없어 비용만 든다. 이름 · 로고 상표가 더 지킬 가치가 있을 수 있어 [[backlog]]에 올렸다. 특허를 진지하게 하려면 변리사의 KIPRIS 선행기술 조사가 첫 단계다.
