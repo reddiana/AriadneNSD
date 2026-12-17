@@ -22,6 +22,7 @@ draft: false
 # 4. 나의 결정
 
 # 5. 질문/요청
+- GitHub 저장소 언어 막대가 HTML(약 1,118만 바이트)이 주 언어이고 TypeScript는 약 400만 바이트라 LibHunt에도 HTML로 나온다. 어느 HTML(시안 · 문서 · 빌드 산출물)이 큰지 확인하고 `.gitattributes`의 `linguist-generated` · `linguist-vendored`로 집계에서 빼 TypeScript가 주 언어로 나오게 할지 검토한다. LibHunt의 언어 칸은 홍월님이 직접 TypeScript로 제안한다(2026-12-17).
 # 6. 결함
 
 # 7. 기타
