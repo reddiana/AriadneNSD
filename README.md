@@ -119,6 +119,10 @@ The longer story is in [`chronicles/name-story.md`](chronicles/name-story.md) (i
 The logo is traced from the woman in the middle of "Ladies in Blue", a fresco from the palace of Knossos. Ariadne was a princess of Knossos, and the one who handed over the thread so that no one would get lost in the labyrinth.
 The base image is a photo of Emile Gilliéron's reproduction, released under CC0 by the Metropolitan Museum of Art. Details are in [`chronicles/logo-source.md`](chronicles/logo-source.md) (in Korean).
 
+## Maintainer
+
+AriadneNSD is made and maintained by Seil Suh, an individual developer. Contact: [report@ariadnensd.com](mailto:report@ariadnensd.com)
+
 ## License
 
 Anyone may take it, use it, change it and sell it. Please let us know if you use it.
