@@ -2,7 +2,7 @@
 title: 경쟁 도구
 tags:
   - promotion
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 경쟁 도구
@@ -31,6 +31,7 @@ NS 차트를 그리거나 만들어 주는 다른 도구를 한곳에 모은 목
 | Specman | [GitHub](https://github.com/j-specman/specman) | 명세용 편집기(NS 차트를 바탕으로 한 actogram) | Java(Windows 설치본, Linux) | 무료 | BSD-3-Clause | v1.6.0(2026-12-10), 활발함 | 2026-12-15 | 단계를 접고 펴는 업무 흐름 명세. 표준 NS 차트는 아님 |
 | RigVe | [Gumroad](https://raghavista2.gumroad.com/l/rigve) · [GitHub(VS Code 확장)](https://github.com/Raghava-Ch/RigVe) | 코드→그림 | Windows · macOS(x86_64), VS Code 확장 | 원하는 값(₩0+) | 앱은 확인 못 함, 확장은 MIT | 개발 일시 중단이라고 적음. 확장 저장소는 2025-11-02 보관 | 2026-12-15 | Java · C(제한) 코드에서 그림을 만들어 보여 줌. 그리고 고치는 편집기는 아님 |
 | rombik | [앱](https://rombik.app/) · [GitHub](https://github.com/OlexiyOdarchuk/rombik) | 코드→그림(순서도 · NS 차트) | 웹, API · CLI · MCP | 보기 무료, 편집 등은 Pro(값 확인 못 함) | 저장소에 라이선스 없음 | 마지막 push 2026-11-28 | 2026-12-15 | 11개 언어의 코드에서 만들어 Word · Visio · draw.io 도형으로 내보냄. 우크라이나 표준(DSTU)에 맞춘 과제용 |
+| Eren Struktogrammer | [사이트](https://struktogrammer.dev) · [GitHub](https://github.com/EraldoReal/Eren-Struktogrammer) · [블로그](https://struktogrammer.dev/en/blog/was-ist-ein-struktogramm-din-66261) | 편집기 | 웹, Windows · macOS · Linux(Java 불필요) | 무료 | PolyForm Noncommercial | 4.1.0(2026-12-16) | 2026-12-17 | DIN 66261의 요소 7종을 툴바와 숫자 키 1~7로 넣음. Python · Java · JavaScript · C# 코드 생성, 변수 값을 보며 단계별로 따라가기, 시험 모드, Structorizer .nsd 가져오기 · 내보내기. 시험 기관(Cambridge · AQA · OCR) 의사코드 스타일 목록 내장. 위의 hus Struktogrammer(struktogrammer.ch)와는 다른 제품 |
 
 ## NS 차트가 주가 아닌 이웃
 
