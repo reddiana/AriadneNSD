@@ -119,6 +119,10 @@ claude plugin install ariadne-nsd@ariadne-nsd
 크노소스 궁전의 벽화 "푸른 옷의 여인들"에서 가운데 여인을 옮겨 그렸습니다. 아리아드네는 크노소스의 공주이고, 미궁에서 길을 잃지 않게 실타래를 건넨 사람입니다.
 바탕 그림은 메트로폴리탄 미술관이 CC0로 공개한 Emile Gilliéron의 모사화 사진입니다. 자세한 것은 [`chronicles/logo-source.md`](chronicles/logo-source.md)에 있습니다.
 
+## 만든 사람
+
+AriadneNSD는 개인 개발자 서세일(Seil Suh)이 만들고 관리합니다. 연락처: [report@ariadnensd.com](mailto:report@ariadnensd.com)
+
 ## 라이선스
 
 누구나 가져다 사용하고, 고치고, 팔 수 있습니다. 가져다 사용했다고 알려 주세요.

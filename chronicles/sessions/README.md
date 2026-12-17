@@ -240,3 +240,4 @@ updated: 2026-12-02
 - [[2026-12-15-02-competitor-room-placement-duplicate-hub|2026-12-15 상황실: 경쟁 도구 평판 회의실 · 회의실의 장소 · 상황실 중복]]
 - [[2026-12-15-03-sketches-tour|2026-12-15 회의실: 시안 둘러보기]]
 - [[2026-12-15-04-working-memory-in-repo|2026-12-15 상황실: 메모리는 저장소에, 늘 맞게]]
+- [[2026-12-17-01-verified-rejection-and-uneed|2026-12-17 회의실: Verified 거절 후속과 Uneed 등록 결정]]
