@@ -127,7 +127,7 @@ function stageHtml() {
     background: #f3f5f9; border-radius: 6px; padding: 5px 9px; box-shadow: inset 0 -2px 0 #c4cad6; }
   #keys .plus { opacity: .7; font-weight: 400; }
   #keys .label { margin-left: 4px; font-weight: 500; }
-  #end { position: absolute; left: 0; right: 0; top: 1205px; bottom: 44px; z-index: 5;
+  #end { position: absolute; left: 0; right: 0; top: 1270px; bottom: 44px; z-index: 5;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     opacity: 0; transition: opacity .6s; text-align: center; pointer-events: none; }
   #end.on { opacity: 1; }
@@ -269,7 +269,7 @@ try {
   await dialog.getByLabel('Language of drawn labels').selectOption({ label: 'English' });
   await page.keyboard.press('Escape');
   await app.locator('.ans-canvas[tabindex]').focus();
-  await page.keyboard.press('NumpadAdd');
+  for (let i = 0; i < 3; i += 1) await page.keyboard.press('NumpadAdd');
   await page.mouse.move(width - 2, height - 300);
   await page.waitForTimeout(800);
 
