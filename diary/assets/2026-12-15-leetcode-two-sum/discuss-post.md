@@ -22,6 +22,11 @@ Title: `One-pass hash map, drawn as a single diagram (Python)`
 # Intuition
 For each number x, the partner we need is target - x. If we have already seen that partner, we are done. So keep a map from value to index while scanning once.
 
+# Variables
+- `x`: the number we are looking at now, `i`: its index.
+- `need`: the number that would pair with `x`, that is `target - x`.
+- `seen`: a dict (hash map) from each number we have already passed to its index. It answers "have I seen `need` before, and where?" in O(1).
+
 # Approach
 The whole solution fits in one Nassi–Shneiderman diagram (a structured flowchart without arrows: a loop is a box that wraps its body, an if splits into two columns):
 
@@ -65,6 +70,11 @@ This post was written in Korean and translated with AI.
 ~~~~text
 # 직관
 수 x마다 짝이 될 수는 target - x다. 그 짝을 이미 봤으면 끝이다. 그래서 한 번 훑으면서 값 → 인덱스 맵을 들고 간다.
+
+# 변수
+- `x`: 지금 보는 수, `i`: 그 인덱스.
+- `need`: `x`와 짝이 될 수, 곧 `target - x`.
+- `seen`: 이미 지나온 수마다 그 인덱스를 담는 dict(해시 맵). "`need`를 전에 봤나, 봤다면 어디서?"에 O(1)로 답한다.
 
 # 접근
 풀이 전체가 NS 차트 한 장에 들어간다(화살표 없는 구조적 순서도: 반복은 몸통을 감싸는 상자, if는 두 칸으로 갈라짐).
