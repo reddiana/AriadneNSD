@@ -58,9 +58,9 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.10.7 makes AriadneNSD easier to find.\n' +
-    '- The welcome dialog opens with a short introduction and links to the tutorial, gallery and user guide\n' +
-    '- A new page compares AriadneNSD with Structorizer and shows how to open .nsd files',
+    '0.11.0 makes long text easier to work with.\n' +
+    '- The diagram widens to fit the text while you type in a block\n' +
+    '- Drag the right edge of a diagram to set its width; long text then wraps inside it (“Automatic Width” in the menu undoes it)',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',

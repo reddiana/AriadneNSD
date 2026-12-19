@@ -59,9 +59,9 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.10.7 macht AriadneNSD leichter auffindbar.\n' +
-    '- Das Begrüßungsfenster beginnt mit einer kurzen Einführung und Links zur Anleitung, zur Galerie und zum Benutzerhandbuch\n' +
-    '- Eine neue Seite vergleicht AriadneNSD mit dem Structorizer und zeigt, wie man .nsd-Dateien öffnet',
+    '0.11.0 erleichtert die Arbeit mit langem Text.\n' +
+    '- Das Diagramm wird beim Tippen in einem Block sofort breiter, passend zum Text\n' +
+    '- Ziehen Sie den rechten Rand eines Diagramms, um seine Breite festzulegen; langer Text wird dann darin umbrochen („Automatische Breite“ im Menü stellt sie zurück)',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',
