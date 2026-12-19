@@ -2019,7 +2019,7 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 
 ### [단위] `packages/editor/src/gallery/gallery.test.ts`
 
-gallery · $id · gallery and example comments (UX GL5) · gallery classroom shelf (M113). Vitest · 테스트 10개. 파일 전체가 확인하는 것: [[ux-decisions|UX GL5]].
+갤러리 · $id · 갤러리와 예제의 주석(UX GL5) · 갤러리의 수업용 칸(M113). Vitest · 테스트 10개. 파일 전체가 확인하는 것: [[ux-decisions|UX GL5]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2027,7 +2027,7 @@ gallery · $id · gallery and example comments (UX GL5) · gallery classroom she
 | T-1485 | 모든 언어에서 두 헤더 모양 모두로 만들어지고 모든 불변식을 지킨다 | - |
 | T-1486 | 모든 언어에서 렌더링된다 | - |
 | T-1487 | 영어판에는 한글이 없고, 한국어판은 같은 자리에 같은 블록이 있다 | - |
-| T-3129 | a comment is on its own line above the code, and a diagram with comments is highlighted in its language | - |
+| T-3129 | 주석은 코드 위의 따로 한 줄에 있고, 주석이 있는 다이어그램은 그 언어로 구문 강조된다 | - |
 | T-2983 | 칸은 수업용, 고전, 어려운 것, 재미 순서이고, 수업용 칸에는 예제 12개가 차례로 있다 | - |
 | T-2984 | 수업용 예제는 모두 모든 언어에서 2~4문장으로 "이렇게 동작합니다"를 설명하고, 다른 항목에는 없다 | - |
 | T-2985 | $id는 세 언어 모두에서 같은 블록이 같은 자리에 있다 | - |
