@@ -2,12 +2,11 @@
 title: "Two Sum: LeetCode Discuss 풀이 글 초안"
 tags:
   - plan
-draft: true
 ---
 
 # Two Sum: LeetCode Discuss 풀이 글 초안
 
-[[promotion#리트코드 초보자 (2026-12-15)]]의 첫 시험. 문제 [1. Two Sum](https://leetcode.com/problems/two-sum/)의 Solutions 탭에 메인테이너 계정으로 올린다. 아직 올리지 않음.
+[[promotion#리트코드 초보자 (2026-12-15)]]의 첫 시험. 문제 [1. Two Sum](https://leetcode.com/problems/two-sum/)의 Solutions 탭에 메인테이너 계정(reddiana)으로 2026-12-20에 올림: https://leetcode.com/problems/two-sum/solutions/8654140/one-pass-hash-map-drawn-as-a-single-diag-5iky/
 
 - 그림: `two-sum-pair.png`(이 폴더, 왼쪽 NS 차트 · 오른쪽 같은 로직의 플로차트, 같은 축척). NS 차트는 `two-sum.ns.svg`, 플로차트는 Claude가 손으로 그린 `two-sum-flowchart.svg`(색 · 기호는 M72와 같게). PNG는 `node render-pair.mjs <src/apps/web/node_modules/@playwright/test/index.mjs의 절대 경로>`로 다시 만든다. NS 차트만 쓸 때는 `two-sum-ns.png`.
 - 공유 링크: `two-sum.link.txt`(이 폴더).
