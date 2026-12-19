@@ -18,7 +18,7 @@ status: 생성됨
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 491 | - | 543 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 319 | - | 354 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 325 | - | 360 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 150 | - | 231 |
 | [[#5. 파일\|파일]] | 14 | 173 | 312 | - | 499 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 6 | 27 | - | 33 |
@@ -26,7 +26,7 @@ status: 생성됨
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 180 | - | 182 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 310 | 1555 | 5 | 1952 |
+| 합계 | 82 | 310 | 1561 | 5 | 1958 |
 
 ## 읽는 법
 
@@ -986,7 +986,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 29개, 테스트 354개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 30개, 테스트 360개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1075,7 +1075,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [단위] `packages/editor/src/dom/canvas-view.test.ts`
 
-다이어그램 영역(03-editor 1, 3). Vitest + happy-dom · 테스트 79개. 파일 전체가 확인하는 것: [[ux-decisions|UX Q2]], [[01-requirements#^r-edit|R-EDIT-09]].
+다이어그램 영역(03-editor 1, 3). Vitest + happy-dom · 테스트 80개. 파일 전체가 확인하는 것: [[ux-decisions|UX Q2]], [[01-requirements#^r-edit|R-EDIT-09]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1111,6 +1111,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-0613 | 캔버스를 떠나면 기다리던 첫 키를 버린다 | - |
 | T-0614 | DR-0009: `Esc`는 `Enter`처럼 적은 대로 편집을 완료하고, 포커스를 캔버스로 되돌린다 | - |
 | T-2546 | Esc로 편집을 마친 뒤 캔버스의 다음 Esc는 알리기만 한다 | [[ux-decisions\|UX ES1]] |
+| T-3091 | typing in the editor changes the layout the session draws, not the document | [[ux-decisions\|UX LT2]] |
 | T-0615 | `Shift`+`Enter`는 줄바꿈이고, IME 조합을 끝내는 `Enter`는 편집 완료가 아니다 | - |
 | T-0616 | 편집기에서 친 키는 캔버스로 전달되지 않는다 | - |
 | T-0617 | 텍스트를 입력하는 중의 `F1`은 편집을 완료하고 커맨드 팔레트를 연다 | - |
@@ -1557,6 +1558,20 @@ Esc는 누를 때마다 한 단계 바깥, 선택한 것을 담은 블록을 선
 | T-2906 | 포인터를 올리면 줄을 고르고 클릭하면 실행한다. 기다리는 키가 없으면 둘 다 무시한다 | [[ux-decisions\|UX K1]] |
 
 ^t-packages-editor-src-session-key-hint-move-test-ts
+
+### [단위] `packages/editor/src/session/preview-editing.test.ts`
+
+While the inline editor is open, the diagram grows with the typed text (UX LT2). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3092 | typing a long text widens the block and the diagram, and changes nothing in the document | [[ux-decisions\|UX LT2]] |
+| T-3093 | accepting the text gives one undo step and the layout that was previewed | [[ux-decisions\|UX LT2]] |
+| T-3094 | closing with the text as it opened draws the document again | [[ux-decisions\|UX LT2]] |
+| T-3095 | a header name that clashes keeps the last drawing; closing draws the document | [[ux-decisions\|UX LT2]] |
+| T-3096 | the empty default cell is not previewed | [[ux-decisions\|UX LT2]] |
+
+^t-packages-editor-src-session-preview-editing-test-ts
 
 ### [단위] `packages/editor/src/state/selection.test.ts`
 
