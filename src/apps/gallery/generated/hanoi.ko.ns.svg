@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="839" height="264" viewBox="0 0 839 264">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="561" height="282" viewBox="0 0 561 282">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="6e4bdffb594146ffd88ca9301842ca6bf2e52ef565fdb5835161f85094462803"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="b09c48fdcb81bb742025459bef73e0a560a19ecbbad556255bcffc0a10bab1aa"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "ko"
@@ -21,7 +21,7 @@
         {
           "id": "b1",
           "kind": "process",
-          "text": "n = 3    # 2**3 - 1 = 7번 옮긴다"
+          "text": "# 2**3 - 1 = 7번 옮긴다\nn = 3"
         },
         {
           "id": "b2",
@@ -80,7 +80,7 @@
         {
           "id": "b7",
           "kind": "process",
-          "text": "print(f\"원반 {n}: {src} -> {dst}\")    # 위의 n - 1개는 via에 비켜 있다"
+          "text": "# 위의 n - 1개는 via에 비켜 있다\nprint(f\"원반 {n}: {src} -> {dst}\")"
         },
         {
           "id": "b8",
@@ -111,36 +111,38 @@
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">main()</tspan></text>
-<path d="M24 64 L252 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">n = 3    # 2**3 - 1 = 7번 옮긴다</text>
-<rect x="24" y="96" width="228" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M31 96 L31 128" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M245 96 L245 128" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="41" y="116" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">hanoi</tspan>(n, "A", "C", "B")</text>
-<text x="340" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="340" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">hanoi(n, src, dst, via)</tspan></text>
-<path d="M340 64 L815 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="340" y="64" width="475" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M340 64 L617 112 L815 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="617" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n == 0</text>
-<text x="346" y="107" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="809" y="107" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="340" y="112" width="277" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M354 112 L340 128 L354 144" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="364" y="132" font-size="13" fill="#151a22" xml:space="preserve">return</text>
-<rect x="617" y="112" width="198" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="716" cy="128" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M711.5 132.5 L720.5 123.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="340" y="144" width="475" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M347 144 L347 176" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M808 144 L808 176" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="357" y="164" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">hanoi</tspan>(n - 1, src, via, dst)</text>
-<rect x="340" y="176" width="475" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="350" y="196" font-size="13" fill="#151a22" xml:space="preserve">print(f"원반 {n}: {src} -&gt; {dst}")    # 위의 n - 1개는 via에 비켜 있다</text>
-<rect x="340" y="208" width="475" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M347 208 L347 240" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M808 208 L808 240" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="357" y="228" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">hanoi</tspan>(n - 1, via, dst, src)</text>
+<path d="M24 64 L208 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="184" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 2**3 - 1 = 7번 옮긴다</tspan></text>
+<text x="34" y="102" font-size="13" fill="#151a22" xml:space="preserve">n = <tspan fill="#8a5a00">3</tspan></text>
+<rect x="24" y="114" width="184" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 114 L31 146" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M201 114 L201 146" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="134" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">hanoi</tspan>(n, "A", "C", "B")</text>
+<text x="296" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="296" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">hanoi(n, src, dst, via)</tspan></text>
+<path d="M296 64 L537 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="296" y="64" width="241" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M296 64 L437 112 L537 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="437" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n == <tspan fill="#8a5a00">0</tspan></text>
+<text x="302" y="107" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="531" y="107" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="296" y="112" width="141" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M310 112 L296 128 L310 144" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="320" y="132" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan></text>
+<rect x="437" y="112" width="100" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="487" cy="128" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M482.5 132.5 L491.5 123.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="296" y="144" width="241" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M303 144 L303 176" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M530 144 L530 176" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="313" y="164" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">hanoi</tspan>(n - 1, src, via, dst)</text>
+<rect x="296" y="176" width="241" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="306" y="196" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 위의 n - 1개는 via에 비켜 있다</tspan></text>
+<text x="306" y="214" font-size="13" fill="#151a22" xml:space="preserve">print(<tspan fill="#8a5a00">f"원반 {n}: {src} -&gt; {dst}"</tspan>)</text>
+<rect x="296" y="226" width="241" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M303 226 L303 258" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M530 226 L530 258" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="313" y="246" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">hanoi</tspan>(n - 1, via, dst, src)</text>
 </g>
 </svg>

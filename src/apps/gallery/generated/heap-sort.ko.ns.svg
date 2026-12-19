@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="767" height="500" viewBox="0 0 767 500">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="621" height="518" viewBox="0 0 621 518">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="b1eea5392d7661293a063db0ca7df1b558fd2c44f95257afd0674881d55de8d6"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="b036e7677470e7f9e3c3684962e762a7d4b07fe9a9f8dd03eeebf0c73eef4785"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "ko"
@@ -48,7 +48,7 @@
             {
               "id": "b5",
               "kind": "process",
-              "text": "a[0], a[end] = a[end], a[0]    # 가장 큰 것을 맨 뒤로"
+              "text": "# 가장 큰 것을 맨 뒤로\na[0], a[end] = a[end], a[0]"
             },
             {
               "id": "b6",
@@ -159,7 +159,7 @@
                   {
                     "id": "b17",
                     "kind": "exit",
-                    "text": "return    # 힙 조건을 지킴"
+                    "text": "# 힙 조건을 지킴\nreturn"
                   }
                 ]
               },
@@ -205,71 +205,73 @@
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">heap_sort(a)</tspan></text>
-<path d="M24 64 L411 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="387" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 64 L265 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="241" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">n = len(a)</text>
-<rect x="24" y="114" width="387" height="64" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve">for i in range(n // 2 - 1, -1, -1)</text>
-<rect x="46" y="146" width="365" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="24" y="114" width="241" height="64" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> i <tspan fill="#1f45d6">in</tspan> range(n // <tspan fill="#8a5a00">2</tspan> - <tspan fill="#8a5a00">1</tspan>, -<tspan fill="#8a5a00">1</tspan>, -<tspan fill="#8a5a00">1</tspan>)</text>
+<rect x="46" y="146" width="219" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <path d="M53 146 L53 178" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M404 146 L404 178" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M258 146 L258 178" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <text x="63" y="166" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">sift_down</tspan>(a, i, n)</text>
-<rect x="24" y="96" width="387" height="18" fill="#e6ecfb" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="24" y="96" width="241" height="18" fill="#e6ecfb" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="44" y="109" font-size="12" fill="#2c55c9" xml:space="preserve"><tspan font-weight="600">최대 힙 만들기</tspan></text>
-<rect x="25" y="97" width="385" height="80" fill="none" stroke="#4f74d6" stroke-width="3" shape-rendering="crispEdges"/>
-<rect x="24" y="198" width="387" height="96" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="218" font-size="13" fill="#151a22" xml:space="preserve">for end in range(n - 1, 0, -1)</text>
-<rect x="46" y="230" width="365" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="250" font-size="13" fill="#151a22" xml:space="preserve">a[0], a[end] = a[end], a[0]    # 가장 큰 것을 맨 뒤로</text>
-<rect x="46" y="262" width="365" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M53 262 L53 294" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M404 262 L404 294" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="63" y="282" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">sift_down</tspan>(a, 0, end)</text>
-<rect x="24" y="180" width="387" height="18" fill="#e6ecfb" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="25" y="97" width="239" height="80" fill="none" stroke="#4f74d6" stroke-width="3" shape-rendering="crispEdges"/>
+<rect x="24" y="198" width="241" height="114" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="218" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> end <tspan fill="#1f45d6">in</tspan> range(n - <tspan fill="#8a5a00">1</tspan>, <tspan fill="#8a5a00">0</tspan>, -<tspan fill="#8a5a00">1</tspan>)</text>
+<rect x="46" y="230" width="219" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="250" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 가장 큰 것을 맨 뒤로</tspan></text>
+<text x="56" y="268" font-size="13" fill="#151a22" xml:space="preserve">a[<tspan fill="#8a5a00">0</tspan>], a[end] = a[end], a[<tspan fill="#8a5a00">0</tspan>]</text>
+<rect x="46" y="280" width="219" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M53 280 L53 312" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M258 280 L258 312" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="63" y="300" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">sift_down</tspan>(a, 0, end)</text>
+<rect x="24" y="180" width="241" height="18" fill="#e6ecfb" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="44" y="193" font-size="12" fill="#2c55c9" xml:space="preserve"><tspan font-weight="600">하나씩 꺼내 뒤에 놓기</tspan></text>
-<rect x="25" y="181" width="385" height="112" fill="none" stroke="#4f74d6" stroke-width="3" shape-rendering="crispEdges"/>
-<text x="455" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="455" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">sift_down(a, i, n)</tspan></text>
-<path d="M455 64 L743 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="455" y="64" width="288" height="412" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<rect x="477" y="86" width="266" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="487" y="106" font-size="13" fill="#151a22" xml:space="preserve">largest = i</text>
-<rect x="477" y="118" width="266" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="487" y="138" font-size="13" fill="#151a22" xml:space="preserve">l, r = 2 * i + 1, 2 * i + 2</text>
-<rect x="477" y="150" width="266" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M477 150 L647 198 L743 150" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="645" y="168" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">l &lt; n and a[l] &gt; a[largest]</text>
-<text x="483" y="193" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="737" y="193" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="477" y="198" width="170" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="487" y="218" font-size="13" fill="#151a22" xml:space="preserve">largest = l</text>
-<rect x="647" y="198" width="96" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="695" cy="214" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M690.5 218.5 L699.5 209.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="477" y="230" width="266" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M477 230 L647 278 L743 230" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="645" y="248" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r &lt; n and a[r] &gt; a[largest]</text>
-<text x="483" y="273" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="737" y="273" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="477" y="278" width="170" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="487" y="298" font-size="13" fill="#151a22" xml:space="preserve">largest = r</text>
-<rect x="647" y="278" width="96" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="695" cy="294" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M690.5 298.5 L699.5 289.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="477" y="310" width="266" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M477 310 L689 358 L743 310" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="689" y="328" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">largest == i</text>
-<text x="483" y="353" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="737" y="353" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="477" y="358" width="212" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M491 358 L477 374 L491 390" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="501" y="378" font-size="13" fill="#151a22" xml:space="preserve">return    # 힙 조건을 지킴</text>
-<rect x="689" y="358" width="54" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="716" cy="374" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M711.5 378.5 L720.5 369.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="477" y="390" width="266" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="487" y="410" font-size="13" fill="#151a22" xml:space="preserve">a[i], a[largest] = a[largest], a[i]</text>
-<rect x="477" y="422" width="266" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="487" y="442" font-size="13" fill="#151a22" xml:space="preserve">i = largest</text>
+<rect x="25" y="181" width="239" height="130" fill="none" stroke="#4f74d6" stroke-width="3" shape-rendering="crispEdges"/>
+<text x="309" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="309" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">sift_down(a, i, n)</tspan></text>
+<path d="M309 64 L597 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="309" y="64" width="288" height="430" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="331" y="86" width="266" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="341" y="106" font-size="13" fill="#151a22" xml:space="preserve">largest = i</text>
+<rect x="331" y="118" width="266" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="341" y="138" font-size="13" fill="#151a22" xml:space="preserve">l, r = <tspan fill="#8a5a00">2</tspan> * i + <tspan fill="#8a5a00">1</tspan>, <tspan fill="#8a5a00">2</tspan> * i + <tspan fill="#8a5a00">2</tspan></text>
+<rect x="331" y="150" width="266" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M331 150 L501 198 L597 150" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="499" y="168" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">l &lt; n <tspan fill="#1f45d6">and</tspan> a[l] &gt; a[largest]</text>
+<text x="337" y="193" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="591" y="193" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="331" y="198" width="170" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="341" y="218" font-size="13" fill="#151a22" xml:space="preserve">largest = l</text>
+<rect x="501" y="198" width="96" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="549" cy="214" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M544.5 218.5 L553.5 209.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="331" y="230" width="266" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M331 230 L501 278 L597 230" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="499" y="248" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r &lt; n <tspan fill="#1f45d6">and</tspan> a[r] &gt; a[largest]</text>
+<text x="337" y="273" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="591" y="273" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="331" y="278" width="170" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="341" y="298" font-size="13" fill="#151a22" xml:space="preserve">largest = r</text>
+<rect x="501" y="278" width="96" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="549" cy="294" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M544.5 298.5 L553.5 289.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="331" y="310" width="266" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M331 310 L524 358 L597 310" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="524" y="328" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">largest == i</text>
+<text x="337" y="353" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="591" y="353" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="331" y="358" width="193" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M345 358 L331 383 L345 408" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="355" y="378" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 힙 조건을 지킴</tspan></text>
+<text x="355" y="396" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan></text>
+<rect x="524" y="358" width="73" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="560.5" cy="383" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M556 387.5 L565 378.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="331" y="408" width="266" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="341" y="428" font-size="13" fill="#151a22" xml:space="preserve">a[i], a[largest] = a[largest], a[i]</text>
+<rect x="331" y="440" width="266" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="341" y="460" font-size="13" fill="#151a22" xml:space="preserve">i = largest</text>
 </g>
 </svg>

@@ -95,6 +95,28 @@ describe('gallery', () => {
   });
 });
 
+describe('gallery comments (UX GL5)', () => {
+  // A comment is a line of its own above the code, so it does not widen the code's line.
+  const endOfLine = /\S {2,}# /u;
+  const commentLine = /^# /mu;
+
+  it('T-3129: a comment is on its own line above the code, and a diagram with comments is highlighted as Python', () => {
+    for (const entry of gallery) {
+      for (const locale of locales) {
+        const doc = entry.build({ headStyle: 'title', locale });
+        const all = texts(doc);
+        expect(
+          all.filter((text) => endOfLine.test(text)),
+          `${entry.id} ${locale}`,
+        ).toEqual([]);
+        if (all.some((text) => commentLine.test(text))) {
+          expect(doc.content.settings.textKind, `${entry.id} ${locale}`).toBe('python');
+        }
+      }
+    }
+  });
+});
+
 describe('gallery classroom shelf (M113)', () => {
   const school = gallery.filter((entry) => entry.category === 'school');
   const ids = [

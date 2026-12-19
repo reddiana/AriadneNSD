@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="731" height="676" viewBox="0 0 731 676">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="866" height="394" viewBox="0 0 866 394">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="7ddd86c86248419aeeb08c594c976d8cdae85baf77a38fc3328e7b8f181f2211"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="e761570900f9e5ce33e773ffa8099f6c127ac34b00746654e4f350fbc6891dd8"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "ko"
@@ -26,12 +26,12 @@
         {
           "id": "b2",
           "kind": "process",
-          "text": "empty = Semaphore(N)    # 빈 칸 수"
+          "text": "# 빈 칸 수\nempty = Semaphore(N)"
         },
         {
           "id": "b3",
           "kind": "process",
-          "text": "full = Semaphore(0)     # 찬 칸 수"
+          "text": "# 찬 칸 수\nfull = Semaphore(0)"
         },
         {
           "id": "b4",
@@ -96,12 +96,12 @@
             {
               "id": "b10",
               "kind": "process",
-              "text": "item = produce()    # 다 만들면 None"
+              "text": "# 다 만들면 None\nitem = produce()"
             },
             {
               "id": "b11",
               "kind": "process",
-              "text": "empty.acquire()     # 빈 칸이 날 때까지 기다린다"
+              "text": "# 빈 칸이 날 때까지 기다린다\nempty.acquire()"
             },
             {
               "id": "b12",
@@ -123,7 +123,7 @@
                   {
                     "id": "b15",
                     "kind": "exit",
-                    "text": "break    # 끝 표시까지 넣었다"
+                    "text": "# 끝 표시까지 넣었다\nbreak"
                   }
                 ]
               },
@@ -156,7 +156,7 @@
             {
               "id": "b18",
               "kind": "process",
-              "text": "full.acquire()    # 찬 칸이 생길 때까지 기다린다"
+              "text": "# 찬 칸이 생길 때까지 기다린다\nfull.acquire()"
             },
             {
               "id": "b19",
@@ -178,7 +178,7 @@
                   {
                     "id": "b22",
                     "kind": "exit",
-                    "text": "break    # 끝 표시를 받았다"
+                    "text": "# 끝 표시를 받았다\nbreak"
                   }
                 ]
               },
@@ -219,75 +219,82 @@
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">main()</tspan></text>
-<path d="M24 64 L265 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="241" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 64 L222 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="198" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">buf = deque()</text>
-<rect x="24" y="96" width="241" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">empty = Semaphore(N)    # 빈 칸 수</text>
-<rect x="24" y="128" width="241" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">full = Semaphore(0)     # 찬 칸 수</text>
-<rect x="24" y="160" width="241" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="180" font-size="13" fill="#151a22" xml:space="preserve">mutex = Lock()</text>
-<rect x="24" y="192" width="241" height="68" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M42 192 L24 210" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M247 192 L265 210" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M24 242 L42 260" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M265 242 L247 260" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="210" width="121" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M31 210 L31 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M138 210 L138 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="41" y="230" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer</tspan>()</text>
-<rect x="145" y="210" width="120" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M152 210 L152 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M258 210 L258 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="162" y="230" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer</tspan>()</text>
-<rect x="24" y="260" width="241" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="280" font-size="13" fill="#151a22" xml:space="preserve">print("둘 다 끝남")</text>
-<text x="353" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="353" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer()</tspan></text>
-<path d="M353 64 L707 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="353" y="64" width="354" height="252" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<rect x="375" y="86" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="385" y="106" font-size="13" fill="#151a22" xml:space="preserve">item = produce()    # 다 만들면 None</text>
-<rect x="375" y="118" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="385" y="138" font-size="13" fill="#151a22" xml:space="preserve">empty.acquire()     # 빈 칸이 날 때까지 기다린다</text>
-<rect x="375" y="150" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="385" y="170" font-size="13" fill="#151a22" xml:space="preserve">with mutex: buf.append(item)</text>
-<rect x="375" y="182" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="385" y="202" font-size="13" fill="#151a22" xml:space="preserve">full.release()</text>
-<rect x="375" y="214" width="332" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M375 214 L644 262 L707 214" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="644" y="232" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item is None</text>
-<text x="381" y="257" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="701" y="257" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="375" y="262" width="269" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M389 262 L375 278 L389 294" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="399" y="282" font-size="13" fill="#151a22" xml:space="preserve">break    # 끝 표시까지 넣었다</text>
-<rect x="644" y="262" width="63" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="675.5" cy="278" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M671 282.5 L680 273.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<text x="353" y="372" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="353" y="389" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer()</tspan></text>
-<path d="M353 400 L707 400" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="353" y="400" width="354" height="252" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<rect x="375" y="422" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="385" y="442" font-size="13" fill="#151a22" xml:space="preserve">full.acquire()    # 찬 칸이 생길 때까지 기다린다</text>
-<rect x="375" y="454" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="385" y="474" font-size="13" fill="#151a22" xml:space="preserve">with mutex: item = buf.popleft()</text>
-<rect x="375" y="486" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="385" y="506" font-size="13" fill="#151a22" xml:space="preserve">empty.release()</text>
-<rect x="375" y="518" width="332" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M375 518 L641 566 L707 518" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="641" y="536" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item is None</text>
-<text x="381" y="561" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="701" y="561" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="375" y="566" width="266" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M389 566 L375 582 L389 598" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="399" y="586" font-size="13" fill="#151a22" xml:space="preserve">break    # 끝 표시를 받았다</text>
-<rect x="641" y="566" width="66" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="674" cy="582" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M669.5 586.5 L678.5 577.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="375" y="598" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="385" y="618" font-size="13" fill="#151a22" xml:space="preserve">consume(item)</text>
+<rect x="24" y="96" width="198" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 빈 칸 수</tspan></text>
+<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve">empty = Semaphore(N)</text>
+<rect x="24" y="146" width="198" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="166" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 찬 칸 수</tspan></text>
+<text x="34" y="184" font-size="13" fill="#151a22" xml:space="preserve">full = Semaphore(<tspan fill="#8a5a00">0</tspan>)</text>
+<rect x="24" y="196" width="198" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="216" font-size="13" fill="#151a22" xml:space="preserve">mutex = Lock()</text>
+<rect x="24" y="228" width="198" height="68" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M42 228 L24 246" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M204 228 L222 246" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M24 278 L42 296" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M222 278 L204 296" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="246" width="99" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 246 L31 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M116 246 L116 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="266" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer</tspan>()</text>
+<rect x="123" y="246" width="99" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M130 246 L130 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M215 246 L215 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="140" y="266" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer</tspan>()</text>
+<rect x="24" y="296" width="198" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="316" font-size="13" fill="#151a22" xml:space="preserve">print(<tspan fill="#8a5a00">"둘 다 끝남"</tspan>)</text>
+<text x="310" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="310" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer()</tspan></text>
+<path d="M310 64 L548 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="310" y="64" width="238" height="306" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="332" y="86" width="216" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="342" y="106" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 다 만들면 None</tspan></text>
+<text x="342" y="124" font-size="13" fill="#151a22" xml:space="preserve">item = produce()</text>
+<rect x="332" y="136" width="216" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="342" y="156" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 빈 칸이 날 때까지 기다린다</tspan></text>
+<text x="342" y="174" font-size="13" fill="#151a22" xml:space="preserve">empty.acquire()</text>
+<rect x="332" y="186" width="216" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="342" y="206" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">with</tspan> mutex: buf.append(item)</text>
+<rect x="332" y="218" width="216" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="342" y="238" font-size="13" fill="#151a22" xml:space="preserve">full.release()</text>
+<rect x="332" y="250" width="216" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M332 250 L496 298 L548 250" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="496" y="268" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item <tspan fill="#1f45d6">is</tspan> <tspan fill="#1f45d6">None</tspan></text>
+<text x="338" y="293" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="542" y="293" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="332" y="298" width="164" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M346 298 L332 323 L346 348" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="356" y="318" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 끝 표시까지 넣었다</tspan></text>
+<text x="356" y="336" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">break</tspan></text>
+<rect x="496" y="298" width="52" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="522" cy="323" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M517.5 327.5 L526.5 318.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<text x="592" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="592" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer()</tspan></text>
+<path d="M592 64 L842 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="592" y="64" width="250" height="288" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="614" y="86" width="228" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="624" y="106" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 찬 칸이 생길 때까지 기다린다</tspan></text>
+<text x="624" y="124" font-size="13" fill="#151a22" xml:space="preserve">full.acquire()</text>
+<rect x="614" y="136" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="624" y="156" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">with</tspan> mutex: item = buf.popleft()</text>
+<rect x="614" y="168" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="624" y="188" font-size="13" fill="#151a22" xml:space="preserve">empty.release()</text>
+<rect x="614" y="200" width="228" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M614 200 L784 248 L842 200" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="784" y="218" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item <tspan fill="#1f45d6">is</tspan> <tspan fill="#1f45d6">None</tspan></text>
+<text x="620" y="243" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="836" y="243" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="614" y="248" width="170" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M628 248 L614 273 L628 298" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="638" y="268" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 끝 표시를 받았다</tspan></text>
+<text x="638" y="286" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">break</tspan></text>
+<rect x="784" y="248" width="58" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="813" cy="273" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M808.5 277.5 L817.5 268.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="614" y="298" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="624" y="318" font-size="13" fill="#151a22" xml:space="preserve">consume(item)</text>
 </g>
 </svg>

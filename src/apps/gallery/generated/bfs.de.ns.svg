@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="561" height="504" viewBox="0 0 561 504">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="398" height="540" viewBox="0 0 398 540">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="cb30676a4ec8d73293d7e9de517397cae9bf54cc7611af0f7be3e1e4ee6b1ad5"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="f34d55380b5b9bc7a4ac2ee01ccd192e0e96c3d7a850bcbc4ac7b5a27930dbf7"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "de"
@@ -83,7 +83,7 @@
                       {
                         "id": "b11",
                         "kind": "process",
-                        "text": "dist[n] = dist[p] + 1    # die erste Ankunft ist die kürzeste"
+                        "text": "# die erste Ankunft ist die kürzeste\ndist[n] = dist[p] + 1"
                       },
                       {
                         "id": "b12",
@@ -110,7 +110,7 @@
         {
           "id": "b14",
           "kind": "process",
-          "text": "return -1    # unerreichbar"
+          "text": "# unerreichbar\nreturn -1"
         }
       ]
     }
@@ -131,43 +131,45 @@
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">bfs(grid, start, goal)</tspan></text>
-<path d="M24 64 L537 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="513" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">dist = {start: 0}</text>
-<rect x="24" y="96" width="513" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 64 L374 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="350" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">dist = {start: <tspan fill="#8a5a00">0</tspan>}</text>
+<rect x="24" y="96" width="350" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">q = deque([start])</text>
-<rect x="24" y="128" width="513" height="320" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="24" y="128" width="350" height="338" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">q</text>
-<rect x="46" y="160" width="491" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="46" y="160" width="328" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="56" y="180" font-size="13" fill="#151a22" xml:space="preserve">p = q.popleft()</text>
-<rect x="46" y="192" width="491" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 192 L393 240 L537 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="393" y="210" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">p == goal</text>
+<rect x="46" y="192" width="328" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 192 L278 240 L374 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="278" y="210" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">p == goal</text>
 <text x="52" y="235" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
-<text x="531" y="235" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
-<rect x="46" y="240" width="347" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="368" y="235" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="46" y="240" width="232" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <path d="M60 240 L46 256 L60 272" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="70" y="260" font-size="13" fill="#151a22" xml:space="preserve">return dist[p]</text>
-<rect x="393" y="240" width="144" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="465" cy="256" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M460.5 260.5 L469.5 251.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="46" y="272" width="491" height="176" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="292" font-size="13" fill="#151a22" xml:space="preserve">for d in (N, E, S, W)</text>
-<rect x="68" y="304" width="469" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="70" y="260" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> dist[p]</text>
+<rect x="278" y="240" width="96" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="326" cy="256" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M321.5 260.5 L330.5 251.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="46" y="272" width="328" height="194" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="292" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> d <tspan fill="#1f45d6">in</tspan> (N, E, S, W)</text>
+<rect x="68" y="304" width="306" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="78" y="324" font-size="13" fill="#151a22" xml:space="preserve">n = p + d</text>
-<rect x="68" y="336" width="469" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M68 336 L485 384 L537 336" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="429.5" y="354" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">grid.open(n) and n not in dist</text>
+<rect x="68" y="336" width="306" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M68 336 L322 384 L374 336" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="266.5" y="354" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">grid.open(n) <tspan fill="#1f45d6">and</tspan> n <tspan fill="#1f45d6">not</tspan> <tspan fill="#1f45d6">in</tspan> dist</text>
 <text x="74" y="379" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
-<text x="531" y="379" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
-<rect x="68" y="384" width="417" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="404" font-size="13" fill="#151a22" xml:space="preserve">dist[n] = dist[p] + 1    # die erste Ankunft ist die kürzeste</text>
-<rect x="68" y="416" width="417" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="436" font-size="13" fill="#151a22" xml:space="preserve">q.append(n)</text>
-<rect x="485" y="384" width="52" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="511" cy="416" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M506.5 420.5 L515.5 411.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="24" y="448" width="513" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="468" font-size="13" fill="#151a22" xml:space="preserve">return -1    # unerreichbar</text>
+<text x="368" y="379" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="68" y="384" width="254" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="404" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># die erste Ankunft ist die kürzeste</tspan></text>
+<text x="78" y="422" font-size="13" fill="#151a22" xml:space="preserve">dist[n] = dist[p] + <tspan fill="#8a5a00">1</tspan></text>
+<rect x="68" y="434" width="254" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="454" font-size="13" fill="#151a22" xml:space="preserve">q.append(n)</text>
+<rect x="322" y="384" width="52" height="82" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="348" cy="425" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M343.5 429.5 L352.5 420.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="466" width="350" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="486" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># unerreichbar</tspan></text>
+<text x="34" y="504" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> -<tspan fill="#8a5a00">1</tspan></text>
 </g>
 </svg>

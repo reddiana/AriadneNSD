@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="790" height="676" viewBox="0 0 790 676">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="886" height="394" viewBox="0 0 886 394">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="02225c38abf9599f98084c9909e95a7589157985eadbbd389e65157777974f7d"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="182487fd8d9c81761edd1aa4fd9e3874dc1a2db5c7ab292c4d22379125ac2c88"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "de"
@@ -26,12 +26,12 @@
         {
           "id": "b2",
           "kind": "process",
-          "text": "empty = Semaphore(N)    # freie Plätze"
+          "text": "# freie Plätze\nempty = Semaphore(N)"
         },
         {
           "id": "b3",
           "kind": "process",
-          "text": "full = Semaphore(0)     # belegte Plätze"
+          "text": "# belegte Plätze\nfull = Semaphore(0)"
         },
         {
           "id": "b4",
@@ -96,12 +96,12 @@
             {
               "id": "b10",
               "kind": "process",
-              "text": "item = produce()    # None am Ende"
+              "text": "# None am Ende\nitem = produce()"
             },
             {
               "id": "b11",
               "kind": "process",
-              "text": "empty.acquire()     # auf einen freien Platz warten"
+              "text": "# auf einen freien Platz warten\nempty.acquire()"
             },
             {
               "id": "b12",
@@ -123,7 +123,7 @@
                   {
                     "id": "b15",
                     "kind": "exit",
-                    "text": "break    # die Endmarke ist drin"
+                    "text": "# die Endmarke ist drin\nbreak"
                   }
                 ]
               },
@@ -156,7 +156,7 @@
             {
               "id": "b18",
               "kind": "process",
-              "text": "full.acquire()    # auf ein Element warten"
+              "text": "# auf ein Element warten\nfull.acquire()"
             },
             {
               "id": "b19",
@@ -178,7 +178,7 @@
                   {
                     "id": "b22",
                     "kind": "exit",
-                    "text": "break    # Endmarke erhalten"
+                    "text": "# Endmarke erhalten\nbreak"
                   }
                 ]
               },
@@ -219,75 +219,82 @@
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Ereignis</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">main()</tspan></text>
-<path d="M24 64 L304 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="280" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 64 L222 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="198" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">buf = deque()</text>
-<rect x="24" y="96" width="280" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">empty = Semaphore(N)    # freie Plätze</text>
-<rect x="24" y="128" width="280" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">full = Semaphore(0)     # belegte Plätze</text>
-<rect x="24" y="160" width="280" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="180" font-size="13" fill="#151a22" xml:space="preserve">mutex = Lock()</text>
-<rect x="24" y="192" width="280" height="68" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M42 192 L24 210" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M286 192 L304 210" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M24 242 L42 260" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M304 242 L286 260" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="210" width="140" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M31 210 L31 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M157 210 L157 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="41" y="230" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer</tspan>()</text>
-<rect x="164" y="210" width="140" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M171 210 L171 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M297 210 L297 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="181" y="230" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer</tspan>()</text>
-<rect x="24" y="260" width="280" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="280" font-size="13" fill="#151a22" xml:space="preserve">print("beide fertig")</text>
-<text x="392" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
-<text x="392" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer()</tspan></text>
-<path d="M392 64 L766 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="392" y="64" width="374" height="252" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<rect x="414" y="86" width="352" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="106" font-size="13" fill="#151a22" xml:space="preserve">item = produce()    # None am Ende</text>
-<rect x="414" y="118" width="352" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="138" font-size="13" fill="#151a22" xml:space="preserve">empty.acquire()     # auf einen freien Platz warten</text>
-<rect x="414" y="150" width="352" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="170" font-size="13" fill="#151a22" xml:space="preserve">with mutex: buf.append(item)</text>
-<rect x="414" y="182" width="352" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="202" font-size="13" fill="#151a22" xml:space="preserve">full.release()</text>
-<rect x="414" y="214" width="352" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M414 214 L704 262 L766 214" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="704" y="232" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item is None</text>
-<text x="420" y="257" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
-<text x="760" y="257" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
-<rect x="414" y="262" width="290" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M428 262 L414 278 L428 294" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="438" y="282" font-size="13" fill="#151a22" xml:space="preserve">break    # die Endmarke ist drin</text>
-<rect x="704" y="262" width="62" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="735" cy="278" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M730.5 282.5 L739.5 273.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<text x="392" y="372" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
-<text x="392" y="389" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer()</tspan></text>
-<path d="M392 400 L707 400" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="392" y="400" width="315" height="252" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<rect x="414" y="422" width="293" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="442" font-size="13" fill="#151a22" xml:space="preserve">full.acquire()    # auf ein Element warten</text>
-<rect x="414" y="454" width="293" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="474" font-size="13" fill="#151a22" xml:space="preserve">with mutex: item = buf.popleft()</text>
-<rect x="414" y="486" width="293" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="506" font-size="13" fill="#151a22" xml:space="preserve">empty.release()</text>
-<rect x="414" y="518" width="293" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M414 518 L650 566 L707 518" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="650" y="536" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item is None</text>
-<text x="420" y="561" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
-<text x="701" y="561" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
-<rect x="414" y="566" width="236" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M428 566 L414 582 L428 598" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="438" y="586" font-size="13" fill="#151a22" xml:space="preserve">break    # Endmarke erhalten</text>
-<rect x="650" y="566" width="57" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="678.5" cy="582" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M674 586.5 L683 577.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="414" y="598" width="293" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="618" font-size="13" fill="#151a22" xml:space="preserve">consume(item)</text>
+<rect x="24" y="96" width="198" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># freie Plätze</tspan></text>
+<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve">empty = Semaphore(N)</text>
+<rect x="24" y="146" width="198" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="166" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># belegte Plätze</tspan></text>
+<text x="34" y="184" font-size="13" fill="#151a22" xml:space="preserve">full = Semaphore(<tspan fill="#8a5a00">0</tspan>)</text>
+<rect x="24" y="196" width="198" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="216" font-size="13" fill="#151a22" xml:space="preserve">mutex = Lock()</text>
+<rect x="24" y="228" width="198" height="68" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M42 228 L24 246" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M204 228 L222 246" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M24 278 L42 296" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M222 278 L204 296" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="246" width="99" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 246 L31 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M116 246 L116 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="266" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer</tspan>()</text>
+<rect x="123" y="246" width="99" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M130 246 L130 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M215 246 L215 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="140" y="266" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer</tspan>()</text>
+<rect x="24" y="296" width="198" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="316" font-size="13" fill="#151a22" xml:space="preserve">print(<tspan fill="#8a5a00">"beide fertig"</tspan>)</text>
+<text x="310" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="310" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer()</tspan></text>
+<path d="M310 64 L568 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="310" y="64" width="258" height="306" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="332" y="86" width="236" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="342" y="106" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># None am Ende</tspan></text>
+<text x="342" y="124" font-size="13" fill="#151a22" xml:space="preserve">item = produce()</text>
+<rect x="332" y="136" width="236" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="342" y="156" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># auf einen freien Platz warten</tspan></text>
+<text x="342" y="174" font-size="13" fill="#151a22" xml:space="preserve">empty.acquire()</text>
+<rect x="332" y="186" width="236" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="342" y="206" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">with</tspan> mutex: buf.append(item)</text>
+<rect x="332" y="218" width="236" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="342" y="238" font-size="13" fill="#151a22" xml:space="preserve">full.release()</text>
+<rect x="332" y="250" width="236" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M332 250 L516 298 L568 250" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="516" y="268" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item <tspan fill="#1f45d6">is</tspan> <tspan fill="#1f45d6">None</tspan></text>
+<text x="338" y="293" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="562" y="293" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="332" y="298" width="184" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M346 298 L332 323 L346 348" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="356" y="318" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># die Endmarke ist drin</tspan></text>
+<text x="356" y="336" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">break</tspan></text>
+<rect x="516" y="298" width="52" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="542" cy="323" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M537.5 327.5 L546.5 318.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<text x="612" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="612" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer()</tspan></text>
+<path d="M612 64 L862 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="612" y="64" width="250" height="288" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="634" y="86" width="228" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="644" y="106" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># auf ein Element warten</tspan></text>
+<text x="644" y="124" font-size="13" fill="#151a22" xml:space="preserve">full.acquire()</text>
+<rect x="634" y="136" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="644" y="156" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">with</tspan> mutex: item = buf.popleft()</text>
+<rect x="634" y="168" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="644" y="188" font-size="13" fill="#151a22" xml:space="preserve">empty.release()</text>
+<rect x="634" y="200" width="228" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M634 200 L806 248 L862 200" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="806" y="218" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item <tspan fill="#1f45d6">is</tspan> <tspan fill="#1f45d6">None</tspan></text>
+<text x="640" y="243" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="856" y="243" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="634" y="248" width="172" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M648 248 L634 273 L648 298" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="658" y="268" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># Endmarke erhalten</tspan></text>
+<text x="658" y="286" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">break</tspan></text>
+<rect x="806" y="248" width="56" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="834" cy="273" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M829.5 277.5 L838.5 268.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="634" y="298" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="644" y="318" font-size="13" fill="#151a22" xml:space="preserve">consume(item)</text>
 </g>
 </svg>

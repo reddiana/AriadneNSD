@@ -15,12 +15,12 @@ type MaxFlowWords = {
 function maxFlowWith(words: MaxFlowWords): ReadonlyArray<DiagramSpec> {
   return [
     method('max_flow(cap, s, t)', [
-      `flow = 0    # ${words.residual}`,
+      `# ${words.residual}\nflow = 0`,
       [
         'endless',
         [
           ['call', 'bfs_path(cap, s, t)', 'cap, s, t', 'parent'],
-          ['if', 't not in parent', [['exit', `return flow    # ${words.noPath}`]], ['']],
+          ['if', 't not in parent', [['exit', `# ${words.noPath}\nreturn flow`]], ['']],
           [
             'range',
             words.bottleneck,
@@ -37,7 +37,7 @@ function maxFlowWith(words: MaxFlowWords): ReadonlyArray<DiagramSpec> {
               [
                 'while',
                 'v != s',
-                ['u = parent[v]', 'cap[u][v] -= b', `cap[v][u] += b    # ${words.undo}`, 'v = u'],
+                ['u = parent[v]', 'cap[u][v] -= b', `# ${words.undo}\ncap[v][u] += b`, 'v = u'],
               ],
             ],
           ],
@@ -46,7 +46,7 @@ function maxFlowWith(words: MaxFlowWords): ReadonlyArray<DiagramSpec> {
       ],
     ]),
     method('bfs_path(cap, s, t)', [
-      `parent = {s: s}    # ${words.shortest}`,
+      `# ${words.shortest}\nparent = {s: s}`,
       'q = deque([s])',
       [
         'while',

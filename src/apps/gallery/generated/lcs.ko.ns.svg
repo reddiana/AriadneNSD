@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="629" height="574" viewBox="0 0 629 574">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="575" height="610" viewBox="0 0 575 610">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="f8ef4e4861c9d131a22db3ac94f72e38c14f7f5000c357624c274a73c60c62c6"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="6fac9d0d19d19dbefd11b23a3fb186617ccad13f31336255db0d3ed36e9edb32"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "ko"
@@ -26,7 +26,7 @@
         {
           "id": "b2",
           "kind": "process",
-          "text": "L = [[0] * (m + 1) for _ in range(n + 1)]    # a[:i]와 b[:j]의 LCS 길이"
+          "text": "# a[:i]와 b[:j]의 LCS 길이\nL = [[0] * (m + 1) for _ in range(n + 1)]"
         },
         {
           "id": "b3",
@@ -87,7 +87,7 @@
                   {
                     "id": "b11",
                     "kind": "process",
-                    "text": "out.append(a[i - 1])    # 둘 다에 있는 글자"
+                    "text": "# 둘 다에 있는 글자\nout.append(a[i - 1])"
                   },
                   {
                     "id": "b12",
@@ -172,55 +172,57 @@
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">lcs(a, b)</tspan></text>
-<path d="M24 64 L605 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="581" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 64 L551 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="527" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">n, m = len(a), len(b)</text>
-<rect x="24" y="96" width="581" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">L = [[0] * (m + 1) for _ in range(n + 1)]    # a[:i]와 b[:j]의 LCS 길이</text>
-<rect x="24" y="146" width="581" height="144" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="166" font-size="13" fill="#151a22" xml:space="preserve">for i in range(1, n + 1)</text>
-<rect x="46" y="178" width="559" height="112" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="198" font-size="13" fill="#151a22" xml:space="preserve">for j in range(1, m + 1)</text>
-<rect x="68" y="210" width="537" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M68 210 L300 258 L605 210" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="300" y="228" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">a[i - 1] == b[j - 1]</text>
-<text x="74" y="253" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="599" y="253" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="68" y="258" width="232" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="278" font-size="13" fill="#151a22" xml:space="preserve">L[i][j] = L[i - 1][j - 1] + 1</text>
-<rect x="300" y="258" width="305" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="310" y="278" font-size="13" fill="#151a22" xml:space="preserve">L[i][j] = max(L[i - 1][j], L[i][j - 1])</text>
-<rect x="24" y="128" width="581" height="18" fill="#e6ecfb" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="44" y="141" font-size="12" fill="#2c55c9" xml:space="preserve"><tspan font-weight="600">표 채우기</tspan></text>
-<rect x="25" y="129" width="579" height="160" fill="none" stroke="#4f74d6" stroke-width="3" shape-rendering="crispEdges"/>
-<rect x="24" y="310" width="581" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="330" font-size="13" fill="#151a22" xml:space="preserve">i, j, out = n, m, []</text>
-<rect x="24" y="342" width="581" height="176" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="362" font-size="13" fill="#151a22" xml:space="preserve">i &gt; 0 and j &gt; 0</text>
-<rect x="46" y="374" width="559" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 374 L346 422 L605 374" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="346" y="392" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">a[i - 1] == b[j - 1]</text>
-<text x="52" y="417" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="599" y="417" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="46" y="422" width="300" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="442" font-size="13" fill="#151a22" xml:space="preserve">out.append(a[i - 1])    # 둘 다에 있는 글자</text>
-<rect x="46" y="454" width="300" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="474" font-size="13" fill="#151a22" xml:space="preserve">i -= 1</text>
-<rect x="46" y="486" width="300" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="506" font-size="13" fill="#151a22" xml:space="preserve">j -= 1</text>
-<rect x="346" y="422" width="259" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M346 422 L476 470 L605 422" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="476" y="440" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">L[i - 1][j] &gt;= L[i][j - 1]</text>
-<text x="352" y="465" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="599" y="465" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="346" y="470" width="130" height="48" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="356" y="490" font-size="13" fill="#151a22" xml:space="preserve">i -= 1</text>
-<rect x="476" y="470" width="129" height="48" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="486" y="490" font-size="13" fill="#151a22" xml:space="preserve">j -= 1</text>
-<rect x="24" y="292" width="581" height="18" fill="#e6ecfb" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="44" y="305" font-size="12" fill="#2c55c9" xml:space="preserve"><tspan font-weight="600">표를 거꾸로 따라가기</tspan></text>
-<rect x="25" y="293" width="579" height="224" fill="none" stroke="#4f74d6" stroke-width="3" shape-rendering="crispEdges"/>
-<rect x="24" y="518" width="581" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="538" font-size="13" fill="#151a22" xml:space="preserve">return ''.join(reversed(out))</text>
+<rect x="24" y="96" width="527" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># a[:i]와 b[:j]의 LCS 길이</tspan></text>
+<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve">L = [[<tspan fill="#8a5a00">0</tspan>] * (m + <tspan fill="#8a5a00">1</tspan>) <tspan fill="#1f45d6">for</tspan> _ <tspan fill="#1f45d6">in</tspan> range(n + <tspan fill="#8a5a00">1</tspan>)]</text>
+<rect x="24" y="164" width="527" height="144" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="184" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> i <tspan fill="#1f45d6">in</tspan> range(<tspan fill="#8a5a00">1</tspan>, n + <tspan fill="#8a5a00">1</tspan>)</text>
+<rect x="46" y="196" width="505" height="112" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="216" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> j <tspan fill="#1f45d6">in</tspan> range(<tspan fill="#8a5a00">1</tspan>, m + <tspan fill="#8a5a00">1</tspan>)</text>
+<rect x="68" y="228" width="483" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M68 228 L277 276 L551 228" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="277" y="246" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">a[i - <tspan fill="#8a5a00">1</tspan>] == b[j - <tspan fill="#8a5a00">1</tspan>]</text>
+<text x="74" y="271" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="545" y="271" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="68" y="276" width="209" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="296" font-size="13" fill="#151a22" xml:space="preserve">L[i][j] = L[i - <tspan fill="#8a5a00">1</tspan>][j - <tspan fill="#8a5a00">1</tspan>] + <tspan fill="#8a5a00">1</tspan></text>
+<rect x="277" y="276" width="274" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="287" y="296" font-size="13" fill="#151a22" xml:space="preserve">L[i][j] = max(L[i - <tspan fill="#8a5a00">1</tspan>][j], L[i][j - <tspan fill="#8a5a00">1</tspan>])</text>
+<rect x="24" y="146" width="527" height="18" fill="#e6ecfb" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="44" y="159" font-size="12" fill="#2c55c9" xml:space="preserve"><tspan font-weight="600">표 채우기</tspan></text>
+<rect x="25" y="147" width="525" height="160" fill="none" stroke="#4f74d6" stroke-width="3" shape-rendering="crispEdges"/>
+<rect x="24" y="328" width="527" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="348" font-size="13" fill="#151a22" xml:space="preserve">i, j, out = n, m, []</text>
+<rect x="24" y="360" width="527" height="194" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="380" font-size="13" fill="#151a22" xml:space="preserve">i &gt; <tspan fill="#8a5a00">0</tspan> <tspan fill="#1f45d6">and</tspan> j &gt; <tspan fill="#8a5a00">0</tspan></text>
+<rect x="46" y="392" width="505" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 392 L231 440 L551 392" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="231" y="410" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">a[i - <tspan fill="#8a5a00">1</tspan>] == b[j - <tspan fill="#8a5a00">1</tspan>]</text>
+<text x="52" y="435" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="545" y="435" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="46" y="440" width="185" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="460" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 둘 다에 있는 글자</tspan></text>
+<text x="56" y="478" font-size="13" fill="#151a22" xml:space="preserve">out.append(a[i - <tspan fill="#8a5a00">1</tspan>])</text>
+<rect x="46" y="490" width="185" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="510" font-size="13" fill="#151a22" xml:space="preserve">i -= <tspan fill="#8a5a00">1</tspan></text>
+<rect x="46" y="522" width="185" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="542" font-size="13" fill="#151a22" xml:space="preserve">j -= <tspan fill="#8a5a00">1</tspan></text>
+<rect x="231" y="440" width="320" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M231 440 L391 488 L551 440" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="391" y="458" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">L[i - <tspan fill="#8a5a00">1</tspan>][j] &gt;= L[i][j - <tspan fill="#8a5a00">1</tspan>]</text>
+<text x="237" y="483" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="545" y="483" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="231" y="488" width="160" height="66" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="241" y="508" font-size="13" fill="#151a22" xml:space="preserve">i -= <tspan fill="#8a5a00">1</tspan></text>
+<rect x="391" y="488" width="160" height="66" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="401" y="508" font-size="13" fill="#151a22" xml:space="preserve">j -= <tspan fill="#8a5a00">1</tspan></text>
+<rect x="24" y="310" width="527" height="18" fill="#e6ecfb" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="44" y="323" font-size="12" fill="#2c55c9" xml:space="preserve"><tspan font-weight="600">표를 거꾸로 따라가기</tspan></text>
+<rect x="25" y="311" width="525" height="242" fill="none" stroke="#4f74d6" stroke-width="3" shape-rendering="crispEdges"/>
+<rect x="24" y="554" width="527" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="574" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#8a5a00">''</tspan>.join(reversed(out))</text>
 </g>
 </svg>

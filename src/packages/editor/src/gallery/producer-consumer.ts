@@ -19,8 +19,8 @@ function producerConsumerWith(words: ProducerConsumerWords): ReadonlyArray<Diagr
   return [
     event('main()', [
       'buf = deque()',
-      `empty = Semaphore(N)    # ${words.freeSlots}`,
-      `full = Semaphore(0)     # ${words.fullSlots}`,
+      `# ${words.freeSlots}\nempty = Semaphore(N)`,
+      `# ${words.fullSlots}\nfull = Semaphore(0)`,
       'mutex = Lock()',
       ['parallel', '', [[['call', 'producer()']], [['call', 'consumer()']]]],
       `print("${words.bothDone}")`,
@@ -29,11 +29,11 @@ function producerConsumerWith(words: ProducerConsumerWords): ReadonlyArray<Diagr
       [
         'endless',
         [
-          `item = produce()    # ${words.noneAtEnd}`,
-          `empty.acquire()     # ${words.waitFree}`,
+          `# ${words.noneAtEnd}\nitem = produce()`,
+          `# ${words.waitFree}\nempty.acquire()`,
           'with mutex: buf.append(item)',
           'full.release()',
-          ['if', 'item is None', [['exit', `break    # ${words.markerSent}`]], ['']],
+          ['if', 'item is None', [['exit', `# ${words.markerSent}\nbreak`]], ['']],
         ],
       ],
     ]),
@@ -41,10 +41,10 @@ function producerConsumerWith(words: ProducerConsumerWords): ReadonlyArray<Diagr
       [
         'endless',
         [
-          `full.acquire()    # ${words.waitFull}`,
+          `# ${words.waitFull}\nfull.acquire()`,
           'with mutex: item = buf.popleft()',
           'empty.release()',
-          ['if', 'item is None', [['exit', `break    # ${words.markerSeen}`]], ['']],
+          ['if', 'item is None', [['exit', `# ${words.markerSeen}\nbreak`]], ['']],
           'consume(item)',
         ],
       ],

@@ -15,7 +15,7 @@ function lifeWith(words: LifeWords): ReadonlyArray<DiagramSpec> {
   return [
     method('life_step(grid)', [
       'rows, cols = len(grid), len(grid[0])',
-      `nxt = [[0] * cols for _ in range(rows)]    # ${words.newBoard}`,
+      `# ${words.newBoard}\nnxt = [[0] * cols for _ in range(rows)]`,
       [
         'while',
         'for r in range(rows)',
@@ -29,9 +29,9 @@ function lifeWith(words: LifeWords): ReadonlyArray<DiagramSpec> {
                 'case',
                 'n',
                 [
-                  ['2', [`nxt[r][c] = grid[r][c]    # ${words.survives}`]],
-                  ['3', [`nxt[r][c] = 1    # ${words.born}`]],
-                  ['default', [`nxt[r][c] = 0    # ${words.dies}`]],
+                  ['2', [`# ${words.survives}\nnxt[r][c] = grid[r][c]`]],
+                  ['3', [`# ${words.born}\nnxt[r][c] = 1`]],
+                  ['default', [`# ${words.dies}\nnxt[r][c] = 0`]],
                 ],
               ],
             ],
@@ -54,7 +54,7 @@ function lifeWith(words: LifeWords): ReadonlyArray<DiagramSpec> {
               [
                 'if',
                 '(dr, dc) != (0, 0)',
-                [`n += grid[(r + dr) % rows][(c + dc) % cols]    # ${words.torus}`],
+                [`# ${words.torus}\nn += grid[(r + dr) % rows][(c + dc) % cols]`],
                 [''],
               ],
             ],

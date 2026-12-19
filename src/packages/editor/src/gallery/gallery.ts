@@ -54,8 +54,9 @@ function entry(
     category,
     name,
     what,
+    // The gallery's own algorithms are written in Python, so they are highlighted as Python.
     build: (settings: Pick<Settings, 'headStyle' | 'locale'>) =>
-      buildExample(diagrams[settings.locale], settings),
+      buildExample(diagrams[settings.locale], settings, 'python'),
   };
 }
 

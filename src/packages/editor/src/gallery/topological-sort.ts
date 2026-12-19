@@ -19,7 +19,7 @@ function topologicalSortWith(words: TopologicalSortWords): ReadonlyArray<Diagram
           ['while', 'for u in graph', [['while', 'for v in graph[u]', ['indeg[v] += 1']]]],
         ],
       ],
-      `q = deque(v for v in graph if indeg[v] == 0)    # ${words.noIncoming}`,
+      `# ${words.noIncoming}\nq = deque(v for v in graph if indeg[v] == 0)`,
       'order = []',
       [
         'while',
@@ -34,7 +34,7 @@ function topologicalSortWith(words: TopologicalSortWords): ReadonlyArray<Diagram
           ],
         ],
       ],
-      ['if', 'len(order) < len(graph)', [['exit', `return None    # ${words.cycle}`]], ['']],
+      ['if', 'len(order) < len(graph)', [['exit', `# ${words.cycle}\nreturn None`]], ['']],
       'return order',
     ]),
   ];

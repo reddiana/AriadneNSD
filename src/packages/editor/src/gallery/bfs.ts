@@ -26,14 +26,14 @@ function bfsWith(words: BfsWords): ReadonlyArray<DiagramSpec> {
               [
                 'if',
                 'grid.open(n) and n not in dist',
-                [`dist[n] = dist[p] + 1    # ${words.firstArrival}`, 'q.append(n)'],
+                [`# ${words.firstArrival}\ndist[n] = dist[p] + 1`, 'q.append(n)'],
                 [''],
               ],
             ],
           ],
         ],
       ],
-      `return -1    # ${words.unreachable}`,
+      `# ${words.unreachable}\nreturn -1`,
     ]),
   ];
 }

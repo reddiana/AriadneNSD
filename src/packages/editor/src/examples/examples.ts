@@ -4,7 +4,7 @@
 // it (sentences, comments, messages, header names), the block text too. Code stays code.
 // Maintainer, 2026-11-03: "영어판은 영어가 나와야지요".
 
-import type { Doc, Locale, Settings } from '@ariadne-nsd/core';
+import type { Doc, Locale, Settings, TextKind } from '@ariadne-nsd/core';
 
 import { binarySearch } from './binary-search';
 import type { DiagramSpec, LocalizedSpec } from './build-example';
@@ -50,12 +50,13 @@ function example(
   name: ExampleText,
   what: ExampleText,
   diagrams: ReadonlyArray<DiagramSpec> | LocalizedSpec,
+  textKind: TextKind = 'plain',
 ): ExampleInfo {
   return {
     id,
     name,
     what,
-    build: (settings) => buildExample(diagramsFor(diagrams, settings.locale), settings),
+    build: (settings) => buildExample(diagramsFor(diagrams, settings.locale), settings, textKind),
   };
 }
 
@@ -130,6 +131,7 @@ export const examples: ReadonlyArray<ExampleInfo> = [
     },
     { ko: '되추적 · 재귀', en: 'Backtracking · recursion', de: 'Backtracking · Rekursion' },
     maze,
+    'python',
   ),
   example(
     'vending-machine',

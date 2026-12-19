@@ -13,7 +13,7 @@ function lcsWith(words: LcsWords): ReadonlyArray<DiagramSpec> {
   return [
     method('lcs(a, b)', [
       'n, m = len(a), len(b)',
-      `L = [[0] * (m + 1) for _ in range(n + 1)]    # ${words.cell}`,
+      `# ${words.cell}\nL = [[0] * (m + 1) for _ in range(n + 1)]`,
       [
         'range',
         words.table,
@@ -50,7 +50,7 @@ function lcsWith(words: LcsWords): ReadonlyArray<DiagramSpec> {
               [
                 'if',
                 'a[i - 1] == b[j - 1]',
-                [`out.append(a[i - 1])    # ${words.common}`, 'i -= 1', 'j -= 1'],
+                [`# ${words.common}\nout.append(a[i - 1])`, 'i -= 1', 'j -= 1'],
                 [['if', 'L[i - 1][j] >= L[i][j - 1]', ['i -= 1'], ['j -= 1']]],
               ],
             ],

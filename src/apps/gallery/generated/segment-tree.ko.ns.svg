@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1136" height="912" viewBox="0 0 1136 912">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="988" height="948" viewBox="0 0 988 948">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="fc897c4c3c3c18f635f5633f29672d13e63676e5ef487f52fd26569888049ca6"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="6452d5c3df36860a2bb38ec4c0950a4ee6b50f70a93148722f8ee12bc91866cb"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "ko"
@@ -31,7 +31,7 @@
         {
           "id": "b3",
           "kind": "process",
-          "text": "tree = [0] * (4 * n)    # 노드 k의 자식은 2k와 2k + 1"
+          "text": "# 노드 k의 자식은 2k와 2k + 1\ntree = [0] * (4 * n)"
         },
         {
           "id": "b4",
@@ -56,7 +56,7 @@
         {
           "id": "b6",
           "kind": "process",
-          "text": "print(s)    # 18"
+          "text": "# 18\nprint(s)"
         },
         {
           "id": "b7",
@@ -81,7 +81,7 @@
         {
           "id": "b9",
           "kind": "process",
-          "text": "print(s)    # 25"
+          "text": "# 25\nprint(s)"
         }
       ]
     },
@@ -161,7 +161,7 @@
               {
                 "id": "b17",
                 "kind": "exit",
-                "text": "return 0    # 겹치지 않는다"
+                "text": "# 겹치지 않는다\nreturn 0"
               }
             ]
           },
@@ -186,7 +186,7 @@
               {
                 "id": "b20",
                 "kind": "exit",
-                "text": "return tree[node]    # 구간 안에 다 들어온다"
+                "text": "# 구간 안에 다 들어온다\nreturn tree[node]"
               }
             ]
           },
@@ -324,118 +324,123 @@
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">main()</tspan></text>
-<path d="M24 64 L389 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="365" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">a = [5, 8, 6, 3, 2, 7, 2, 6]</text>
-<rect x="24" y="96" width="365" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 64 L241 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="217" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">a = [<tspan fill="#8a5a00">5</tspan>, <tspan fill="#8a5a00">8</tspan>, <tspan fill="#8a5a00">6</tspan>, <tspan fill="#8a5a00">3</tspan>, <tspan fill="#8a5a00">2</tspan>, <tspan fill="#8a5a00">7</tspan>, <tspan fill="#8a5a00">2</tspan>, <tspan fill="#8a5a00">6</tspan>]</text>
+<rect x="24" y="96" width="217" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">n = len(a)</text>
-<rect x="24" y="128" width="365" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">tree = [0] * (4 * n)    # 노드 k의 자식은 2k와 2k + 1</text>
-<rect x="24" y="160" width="365" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M31 160 L31 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M382 160 L382 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="41" y="180" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build</tspan>(1, 0, n - 1)</text>
-<rect x="24" y="192" width="365" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M31 192 L31 224" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M382 192 L382 224" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="41" y="212" font-size="13" fill="#151a22" xml:space="preserve">s ← <tspan font-weight="600">query</tspan>(1, 0, n - 1, 2, 5)</text>
-<rect x="24" y="224" width="365" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="244" font-size="13" fill="#151a22" xml:space="preserve">print(s)    # 18</text>
-<rect x="24" y="256" width="365" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M31 256 L31 288" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M382 256 L382 288" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="41" y="276" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">update</tspan>(1, 0, n - 1, 3, 10)</text>
-<rect x="24" y="288" width="365" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M31 288 L31 320" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M382 288 L382 320" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="41" y="308" font-size="13" fill="#151a22" xml:space="preserve">s ← <tspan font-weight="600">query</tspan>(1, 0, n - 1, 2, 5)</text>
-<rect x="24" y="320" width="365" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="340" font-size="13" fill="#151a22" xml:space="preserve">print(s)    # 25</text>
-<text x="477" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="477" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build(node, lo, hi)</tspan></text>
-<path d="M477 64 L946 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="477" y="64" width="469" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M477 64 L614 112 L946 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="614" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">lo == hi</text>
-<text x="483" y="107" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="940" y="107" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="477" y="112" width="137" height="128" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="487" y="132" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = a[lo]</text>
-<rect x="614" y="112" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="624" y="132" font-size="13" fill="#151a22" xml:space="preserve">mid = (lo + hi) // 2</text>
-<rect x="614" y="144" width="332" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M621 144 L621 176" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M939 144 L939 176" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="631" y="164" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build</tspan>(2 * node, lo, mid)</text>
-<rect x="614" y="176" width="332" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M621 176 L621 208" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M939 176 L939 208" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="631" y="196" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build</tspan>(2 * node + 1, mid + 1, hi)</text>
-<rect x="614" y="208" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="624" y="228" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = tree[2 * node] + tree[2 * node + 1]</text>
-<text x="477" y="296" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="477" y="313" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">query(node, lo, hi, l, r)</tspan></text>
-<path d="M477 324 L849 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="477" y="324" width="372" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M477 324 L775 372 L849 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="775" y="342" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r &lt; lo or hi &lt; l</text>
-<text x="483" y="367" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="843" y="367" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="477" y="372" width="298" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M491 372 L477 388 L491 404" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="501" y="392" font-size="13" fill="#151a22" xml:space="preserve">return 0    # 겹치지 않는다</text>
-<rect x="775" y="372" width="74" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="812" cy="388" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M807.5 392.5 L816.5 383.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="477" y="404" width="372" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M477 404 L797 452 L849 404" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="777" y="422" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">l &lt;= lo and hi &lt;= r</text>
-<text x="483" y="447" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="843" y="447" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="477" y="452" width="320" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M491 452 L477 468 L491 484" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="501" y="472" font-size="13" fill="#151a22" xml:space="preserve">return tree[node]    # 구간 안에 다 들어온다</text>
-<rect x="797" y="452" width="52" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="823" cy="468" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M818.5 472.5 L827.5 463.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="477" y="484" width="372" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="487" y="504" font-size="13" fill="#151a22" xml:space="preserve">mid = (lo + hi) // 2</text>
-<rect x="477" y="516" width="372" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M484 516 L484 548" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M842 516 L842 548" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="494" y="536" font-size="13" fill="#151a22" xml:space="preserve">left ← <tspan font-weight="600">query</tspan>(2 * node, lo, mid, l, r)</text>
-<rect x="477" y="548" width="372" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M484 548 L484 580" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M842 548 L842 580" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="494" y="568" font-size="13" fill="#151a22" xml:space="preserve">right ← <tspan font-weight="600">query</tspan>(2 * node + 1, mid + 1, hi, l, r)</text>
-<rect x="477" y="580" width="372" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="487" y="600" font-size="13" fill="#151a22" xml:space="preserve">return left + right</text>
-<text x="477" y="668" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="477" y="685" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">update(node, lo, hi, i, x)</tspan></text>
-<path d="M477 696 L1112 696" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="477" y="696" width="635" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M477 696 L588 744 L1112 696" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="588" y="714" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">lo == hi</text>
-<text x="483" y="739" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="1106" y="739" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="477" y="744" width="111" height="144" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="487" y="764" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = x</text>
-<rect x="588" y="744" width="524" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="598" y="764" font-size="13" fill="#151a22" xml:space="preserve">mid = (lo + hi) // 2</text>
-<rect x="588" y="776" width="524" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M588 776 L824 824 L1112 776" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="824" y="794" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i &lt;= mid</text>
-<text x="594" y="819" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="1106" y="819" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="588" y="824" width="236" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M595 824 L595 856" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M817 824 L817 856" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="605" y="844" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">update</tspan>(2 * node, lo, mid, i, x)</text>
-<rect x="824" y="824" width="288" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M831 824 L831 856" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M1105 824 L1105 856" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="841" y="844" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">update</tspan>(2 * node + 1, mid + 1, hi, i, x)</text>
-<rect x="588" y="856" width="524" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="598" y="876" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = tree[2 * node] + tree[2 * node + 1]</text>
+<rect x="24" y="128" width="217" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 노드 k의 자식은 2k와 2k + 1</tspan></text>
+<text x="34" y="166" font-size="13" fill="#151a22" xml:space="preserve">tree = [<tspan fill="#8a5a00">0</tspan>] * (<tspan fill="#8a5a00">4</tspan> * n)</text>
+<rect x="24" y="178" width="217" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 178 L31 210" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M234 178 L234 210" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="198" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build</tspan>(1, 0, n - 1)</text>
+<rect x="24" y="210" width="217" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 210 L31 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M234 210 L234 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="230" font-size="13" fill="#151a22" xml:space="preserve">s ← <tspan font-weight="600">query</tspan>(1, 0, n - 1, 2, 5)</text>
+<rect x="24" y="242" width="217" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="262" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 18</tspan></text>
+<text x="34" y="280" font-size="13" fill="#151a22" xml:space="preserve">print(s)</text>
+<rect x="24" y="292" width="217" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 292 L31 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M234 292 L234 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="312" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">update</tspan>(1, 0, n - 1, 3, 10)</text>
+<rect x="24" y="324" width="217" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 324 L31 356" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M234 324 L234 356" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="344" font-size="13" fill="#151a22" xml:space="preserve">s ← <tspan font-weight="600">query</tspan>(1, 0, n - 1, 2, 5)</text>
+<rect x="24" y="356" width="217" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="376" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 25</tspan></text>
+<text x="34" y="394" font-size="13" fill="#151a22" xml:space="preserve">print(s)</text>
+<text x="329" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="329" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build(node, lo, hi)</tspan></text>
+<path d="M329 64 L798 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="329" y="64" width="469" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M329 64 L466 112 L798 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="466" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">lo == hi</text>
+<text x="335" y="107" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="792" y="107" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="329" y="112" width="137" height="128" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="339" y="132" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = a[lo]</text>
+<rect x="466" y="112" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="476" y="132" font-size="13" fill="#151a22" xml:space="preserve">mid = (lo + hi) // <tspan fill="#8a5a00">2</tspan></text>
+<rect x="466" y="144" width="332" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M473 144 L473 176" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M791 144 L791 176" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="483" y="164" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build</tspan>(2 * node, lo, mid)</text>
+<rect x="466" y="176" width="332" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M473 176 L473 208" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M791 176 L791 208" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="483" y="196" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build</tspan>(2 * node + 1, mid + 1, hi)</text>
+<rect x="466" y="208" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="476" y="228" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = tree[<tspan fill="#8a5a00">2</tspan> * node] + tree[<tspan fill="#8a5a00">2</tspan> * node + <tspan fill="#8a5a00">1</tspan>]</text>
+<text x="329" y="296" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="329" y="313" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">query(node, lo, hi, l, r)</tspan></text>
+<path d="M329 324 L663 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="329" y="324" width="334" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M329 324 L569 372 L663 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="569" y="342" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r &lt; lo <tspan fill="#1f45d6">or</tspan> hi &lt; l</text>
+<text x="335" y="367" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="657" y="367" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="329" y="372" width="240" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M343 372 L329 397 L343 422" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="353" y="392" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 겹치지 않는다</tspan></text>
+<text x="353" y="410" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#8a5a00">0</tspan></text>
+<rect x="569" y="372" width="94" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="616" cy="397" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M611.5 401.5 L620.5 392.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="329" y="422" width="334" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M329 422 L589 470 L663 422" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="589" y="440" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">l &lt;= lo <tspan fill="#1f45d6">and</tspan> hi &lt;= r</text>
+<text x="335" y="465" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="657" y="465" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="329" y="470" width="260" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M343 470 L329 495 L343 520" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="353" y="490" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 구간 안에 다 들어온다</tspan></text>
+<text x="353" y="508" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> tree[node]</text>
+<rect x="589" y="470" width="74" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="626" cy="495" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M621.5 499.5 L630.5 490.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="329" y="520" width="334" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="339" y="540" font-size="13" fill="#151a22" xml:space="preserve">mid = (lo + hi) // <tspan fill="#8a5a00">2</tspan></text>
+<rect x="329" y="552" width="334" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M336 552 L336 584" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M656 552 L656 584" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="346" y="572" font-size="13" fill="#151a22" xml:space="preserve">left ← <tspan font-weight="600">query</tspan>(2 * node, lo, mid, l, r)</text>
+<rect x="329" y="584" width="334" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M336 584 L336 616" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M656 584 L656 616" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="346" y="604" font-size="13" fill="#151a22" xml:space="preserve">right ← <tspan font-weight="600">query</tspan>(2 * node + 1, mid + 1, hi, l, r)</text>
+<rect x="329" y="616" width="334" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="339" y="636" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> left + right</text>
+<text x="329" y="704" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="329" y="721" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">update(node, lo, hi, i, x)</tspan></text>
+<path d="M329 732 L964 732" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="329" y="732" width="635" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M329 732 L440 780 L964 732" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="440" y="750" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">lo == hi</text>
+<text x="335" y="775" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="958" y="775" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="329" y="780" width="111" height="144" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="339" y="800" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = x</text>
+<rect x="440" y="780" width="524" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="450" y="800" font-size="13" fill="#151a22" xml:space="preserve">mid = (lo + hi) // <tspan fill="#8a5a00">2</tspan></text>
+<rect x="440" y="812" width="524" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M440 812 L676 860 L964 812" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="676" y="830" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i &lt;= mid</text>
+<text x="446" y="855" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="958" y="855" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="440" y="860" width="236" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M447 860 L447 892" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M669 860 L669 892" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="457" y="880" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">update</tspan>(2 * node, lo, mid, i, x)</text>
+<rect x="676" y="860" width="288" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M683 860 L683 892" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M957 860 L957 892" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="693" y="880" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">update</tspan>(2 * node + 1, mid + 1, hi, i, x)</text>
+<rect x="440" y="892" width="524" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="450" y="912" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = tree[<tspan fill="#8a5a00">2</tspan> * node] + tree[<tspan fill="#8a5a00">2</tspan> * node + <tspan fill="#8a5a00">1</tspan>]</text>
 </g>
 </svg>

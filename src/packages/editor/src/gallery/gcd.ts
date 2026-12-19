@@ -11,18 +11,18 @@ function gcdWith(words: GcdWords): ReadonlyArray<DiagramSpec> {
   return [
     event('main()', [
       ['call', 'gcd(a, b)', '240, 46', 'g'],
-      'print(g)    # 2',
+      '# 2\nprint(g)',
       ['call', 'ext_gcd(a, b)', '240, 46', 'g, x, y'],
-      'print(x, y)    # -9 47: 240·(-9) + 46·47 = 2',
+      '# -9 47: 240·(-9) + 46·47 = 2\nprint(x, y)',
     ]),
     method('gcd(a, b)', [
-      ['while', 'b != 0', ['a, b = b, a % b    # gcd(a, b) = gcd(b, a mod b)']],
+      ['while', 'b != 0', ['# gcd(a, b) = gcd(b, a mod b)\na, b = b, a % b']],
       'return a',
     ]),
     method('ext_gcd(a, b)', [
       ['if', 'b == 0', [['exit', 'return a, 1, 0']], ['']],
       ['call', 'ext_gcd(a, b)', 'b, a % b', 'g, x, y'],
-      `return g, y, x - (a // b) * y    # ${words.backSubstitute}`,
+      `# ${words.backSubstitute}\nreturn g, y, x - (a // b) * y`,
     ]),
   ];
 }

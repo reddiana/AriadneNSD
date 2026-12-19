@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="762" height="500" viewBox="0 0 762 500">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="621" height="518" viewBox="0 0 621 518">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="b182e2e88cdba2145118b95bf5ccc372a1a0685245e92279ca6fdd855eea0b3a"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="8f4dbdd52cd3b0dd9e7de1ede6f113e9fc09ce07471a9d8c7540f6b4fbc92c6d"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "en"
@@ -48,7 +48,7 @@
             {
               "id": "b5",
               "kind": "process",
-              "text": "a[0], a[end] = a[end], a[0]    # largest to the back"
+              "text": "# largest to the back\na[0], a[end] = a[end], a[0]"
             },
             {
               "id": "b6",
@@ -159,7 +159,7 @@
                   {
                     "id": "b17",
                     "kind": "exit",
-                    "text": "return    # heap order holds"
+                    "text": "# heap order holds\nreturn"
                   }
                 ]
               },
@@ -205,71 +205,73 @@
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">heap_sort(a)</tspan></text>
-<path d="M24 64 L404 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="380" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 64 L265 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="241" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">n = len(a)</text>
-<rect x="24" y="114" width="380" height="64" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve">for i in range(n // 2 - 1, -1, -1)</text>
-<rect x="46" y="146" width="358" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="24" y="114" width="241" height="64" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> i <tspan fill="#1f45d6">in</tspan> range(n // <tspan fill="#8a5a00">2</tspan> - <tspan fill="#8a5a00">1</tspan>, -<tspan fill="#8a5a00">1</tspan>, -<tspan fill="#8a5a00">1</tspan>)</text>
+<rect x="46" y="146" width="219" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <path d="M53 146 L53 178" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M397 146 L397 178" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M258 146 L258 178" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <text x="63" y="166" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">sift_down</tspan>(a, i, n)</text>
-<rect x="24" y="96" width="380" height="18" fill="#e6ecfb" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="24" y="96" width="241" height="18" fill="#e6ecfb" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="44" y="109" font-size="12" fill="#2c55c9" xml:space="preserve"><tspan font-weight="600">Build a max-heap</tspan></text>
-<rect x="25" y="97" width="378" height="80" fill="none" stroke="#4f74d6" stroke-width="3" shape-rendering="crispEdges"/>
-<rect x="24" y="198" width="380" height="96" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="218" font-size="13" fill="#151a22" xml:space="preserve">for end in range(n - 1, 0, -1)</text>
-<rect x="46" y="230" width="358" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="250" font-size="13" fill="#151a22" xml:space="preserve">a[0], a[end] = a[end], a[0]    # largest to the back</text>
-<rect x="46" y="262" width="358" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M53 262 L53 294" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M397 262 L397 294" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="63" y="282" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">sift_down</tspan>(a, 0, end)</text>
-<rect x="24" y="180" width="380" height="18" fill="#e6ecfb" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="25" y="97" width="239" height="80" fill="none" stroke="#4f74d6" stroke-width="3" shape-rendering="crispEdges"/>
+<rect x="24" y="198" width="241" height="114" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="218" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> end <tspan fill="#1f45d6">in</tspan> range(n - <tspan fill="#8a5a00">1</tspan>, <tspan fill="#8a5a00">0</tspan>, -<tspan fill="#8a5a00">1</tspan>)</text>
+<rect x="46" y="230" width="219" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="250" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># largest to the back</tspan></text>
+<text x="56" y="268" font-size="13" fill="#151a22" xml:space="preserve">a[<tspan fill="#8a5a00">0</tspan>], a[end] = a[end], a[<tspan fill="#8a5a00">0</tspan>]</text>
+<rect x="46" y="280" width="219" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M53 280 L53 312" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M258 280 L258 312" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="63" y="300" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">sift_down</tspan>(a, 0, end)</text>
+<rect x="24" y="180" width="241" height="18" fill="#e6ecfb" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="44" y="193" font-size="12" fill="#2c55c9" xml:space="preserve"><tspan font-weight="600">Take them out one by one</tspan></text>
-<rect x="25" y="181" width="378" height="112" fill="none" stroke="#4f74d6" stroke-width="3" shape-rendering="crispEdges"/>
-<text x="448" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="448" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">sift_down(a, i, n)</tspan></text>
-<path d="M448 64 L738 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="448" y="64" width="290" height="412" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<rect x="470" y="86" width="268" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="480" y="106" font-size="13" fill="#151a22" xml:space="preserve">largest = i</text>
-<rect x="470" y="118" width="268" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="480" y="138" font-size="13" fill="#151a22" xml:space="preserve">l, r = 2 * i + 1, 2 * i + 2</text>
-<rect x="470" y="150" width="268" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M470 150 L641 198 L738 150" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="640" y="168" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">l &lt; n and a[l] &gt; a[largest]</text>
-<text x="476" y="193" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="732" y="193" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="470" y="198" width="171" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="480" y="218" font-size="13" fill="#151a22" xml:space="preserve">largest = l</text>
-<rect x="641" y="198" width="97" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="689.5" cy="214" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M685 218.5 L694 209.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="470" y="230" width="268" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M470 230 L641 278 L738 230" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="640" y="248" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r &lt; n and a[r] &gt; a[largest]</text>
-<text x="476" y="273" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="732" y="273" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="470" y="278" width="171" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="480" y="298" font-size="13" fill="#151a22" xml:space="preserve">largest = r</text>
-<rect x="641" y="278" width="97" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="689.5" cy="294" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M685 298.5 L694 289.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="470" y="310" width="268" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M470 310 L686 358 L738 310" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="686" y="328" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">largest == i</text>
-<text x="476" y="353" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="732" y="353" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="470" y="358" width="216" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M484 358 L470 374 L484 390" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="494" y="378" font-size="13" fill="#151a22" xml:space="preserve">return    # heap order holds</text>
-<rect x="686" y="358" width="52" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="712" cy="374" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M707.5 378.5 L716.5 369.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="470" y="390" width="268" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="480" y="410" font-size="13" fill="#151a22" xml:space="preserve">a[i], a[largest] = a[largest], a[i]</text>
-<rect x="470" y="422" width="268" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="480" y="442" font-size="13" fill="#151a22" xml:space="preserve">i = largest</text>
+<rect x="25" y="181" width="239" height="130" fill="none" stroke="#4f74d6" stroke-width="3" shape-rendering="crispEdges"/>
+<text x="309" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="309" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">sift_down(a, i, n)</tspan></text>
+<path d="M309 64 L597 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="309" y="64" width="288" height="430" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="331" y="86" width="266" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="341" y="106" font-size="13" fill="#151a22" xml:space="preserve">largest = i</text>
+<rect x="331" y="118" width="266" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="341" y="138" font-size="13" fill="#151a22" xml:space="preserve">l, r = <tspan fill="#8a5a00">2</tspan> * i + <tspan fill="#8a5a00">1</tspan>, <tspan fill="#8a5a00">2</tspan> * i + <tspan fill="#8a5a00">2</tspan></text>
+<rect x="331" y="150" width="266" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M331 150 L501 198 L597 150" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="499" y="168" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">l &lt; n <tspan fill="#1f45d6">and</tspan> a[l] &gt; a[largest]</text>
+<text x="337" y="193" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="591" y="193" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="331" y="198" width="170" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="341" y="218" font-size="13" fill="#151a22" xml:space="preserve">largest = l</text>
+<rect x="501" y="198" width="96" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="549" cy="214" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M544.5 218.5 L553.5 209.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="331" y="230" width="266" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M331 230 L501 278 L597 230" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="499" y="248" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r &lt; n <tspan fill="#1f45d6">and</tspan> a[r] &gt; a[largest]</text>
+<text x="337" y="273" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="591" y="273" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="331" y="278" width="170" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="341" y="298" font-size="13" fill="#151a22" xml:space="preserve">largest = r</text>
+<rect x="501" y="278" width="96" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="549" cy="294" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M544.5 298.5 L553.5 289.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="331" y="310" width="266" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M331 310 L529 358 L597 310" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="529" y="328" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">largest == i</text>
+<text x="337" y="353" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="591" y="353" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="331" y="358" width="198" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M345 358 L331 383 L345 408" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="355" y="378" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># heap order holds</tspan></text>
+<text x="355" y="396" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan></text>
+<rect x="529" y="358" width="68" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="563" cy="383" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M558.5 387.5 L567.5 378.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="331" y="408" width="266" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="341" y="428" font-size="13" fill="#151a22" xml:space="preserve">a[i], a[largest] = a[largest], a[i]</text>
+<rect x="331" y="440" width="266" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="341" y="460" font-size="13" fill="#151a22" xml:space="preserve">i = largest</text>
 </g>
 </svg>

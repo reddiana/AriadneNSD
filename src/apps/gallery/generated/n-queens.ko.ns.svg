@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="848" height="472" viewBox="0 0 848 472">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="848" height="544" viewBox="0 0 848 544">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="9e7ce9f5556b4c27270000c630e725267878b5c3e640ac2fe0901545985b1b32"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="e0705f77ee26d21e155d0ee598b702d169f928f24bc1b4eaca94ebd7fb819298"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "ko"
@@ -46,7 +46,7 @@
         {
           "id": "b5",
           "kind": "process",
-          "text": "print(len(solutions))    # 92가지"
+          "text": "# 92가지\nprint(len(solutions))"
         }
       ]
     },
@@ -67,7 +67,7 @@
               {
                 "id": "b7",
                 "kind": "process",
-                "text": "solutions.append(board[:])    # 여왕을 다 놓았다"
+                "text": "# 여왕을 다 놓았다\nsolutions.append(board[:])"
               },
               {
                 "id": "b8",
@@ -102,7 +102,7 @@
                   {
                     "id": "b12",
                     "kind": "exit",
-                    "text": "continue    # 공격받는 칸"
+                    "text": "# 공격받는 칸\ncontinue"
                   }
                 ]
               },
@@ -120,7 +120,7 @@
             {
               "id": "b14",
               "kind": "process",
-              "text": "board.append(c)    # 놓아 본다"
+              "text": "# 놓아 본다\nboard.append(c)"
             },
             {
               "id": "b15",
@@ -140,7 +140,7 @@
             {
               "id": "b17",
               "kind": "process",
-              "text": "board.pop()    # 되돌린다"
+              "text": "# 되돌린다\nboard.pop()"
             },
             {
               "id": "b18",
@@ -170,7 +170,7 @@
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">main()</tspan></text>
 <path d="M24 64 L304 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="280" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">n = 8</text>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">n = <tspan fill="#8a5a00">8</tspan></text>
 <rect x="24" y="96" width="280" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">board, solutions = [], []</text>
 <rect x="24" y="128" width="280" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
@@ -179,48 +179,53 @@
 <path d="M31 160 L31 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <path d="M297 160 L297 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <text x="41" y="180" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">place</tspan>(0)</text>
-<rect x="24" y="192" width="280" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="212" font-size="13" fill="#151a22" xml:space="preserve">print(len(solutions))    # 92가지</text>
+<rect x="24" y="192" width="280" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="212" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 92가지</tspan></text>
+<text x="34" y="230" font-size="13" fill="#151a22" xml:space="preserve">print(len(solutions))</text>
 <text x="392" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
 <text x="392" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">place(row)</tspan></text>
 <path d="M392 64 L824 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="392" y="64" width="432" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M392 64 L766 112 L824 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="766" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">row == n</text>
+<path d="M392 64 L731 112 L824 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="731" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">row == n</text>
 <text x="398" y="107" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
 <text x="818" y="107" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="392" y="112" width="374" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="402" y="132" font-size="13" fill="#151a22" xml:space="preserve">solutions.append(board[:])    # 여왕을 다 놓았다</text>
-<rect x="392" y="144" width="374" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M406 144 L392 160 L406 176" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="416" y="164" font-size="13" fill="#151a22" xml:space="preserve">return</text>
-<rect x="766" y="112" width="58" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="795" cy="144" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M790.5 148.5 L799.5 139.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="392" y="176" width="432" height="272" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="402" y="196" font-size="13" fill="#151a22" xml:space="preserve">for c in range(n)</text>
-<rect x="414" y="208" width="410" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M414 208 L738 256 L824 208" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="654.5" y="226" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">c in cols or row - c in diag1 or row + c in diag2</text>
-<text x="420" y="251" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="818" y="251" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="414" y="256" width="324" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M428 256 L414 272 L428 288" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="438" y="276" font-size="13" fill="#151a22" xml:space="preserve">continue    # 공격받는 칸</text>
-<rect x="738" y="256" width="86" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="781" cy="272" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M776.5 276.5 L785.5 267.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="414" y="288" width="410" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="308" font-size="13" fill="#151a22" xml:space="preserve">board.append(c)    # 놓아 본다</text>
-<rect x="414" y="320" width="410" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="340" font-size="13" fill="#151a22" xml:space="preserve">cols.add(c); diag1.add(row - c); diag2.add(row + c)</text>
-<rect x="414" y="352" width="410" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M421 352 L421 384" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M817 352 L817 384" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="431" y="372" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">place</tspan>(row + 1)</text>
-<rect x="414" y="384" width="410" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="404" font-size="13" fill="#151a22" xml:space="preserve">board.pop()    # 되돌린다</text>
-<rect x="414" y="416" width="410" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="436" font-size="13" fill="#151a22" xml:space="preserve">cols.remove(c); diag1.remove(row - c); diag2.remove(row + c)</text>
+<rect x="392" y="112" width="339" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="402" y="132" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 여왕을 다 놓았다</tspan></text>
+<text x="402" y="150" font-size="13" fill="#151a22" xml:space="preserve">solutions.append(board[:])</text>
+<rect x="392" y="162" width="339" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M406 162 L392 178 L406 194" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="416" y="182" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan></text>
+<rect x="731" y="112" width="93" height="82" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="777.5" cy="153" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M773 157.5 L782 148.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="392" y="194" width="432" height="326" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="402" y="214" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> c <tspan fill="#1f45d6">in</tspan> range(n)</text>
+<rect x="414" y="226" width="410" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M414 226 L699 274 L824 226" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="654.5" y="244" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">c <tspan fill="#1f45d6">in</tspan> cols <tspan fill="#1f45d6">or</tspan> row - c <tspan fill="#1f45d6">in</tspan> diag1 <tspan fill="#1f45d6">or</tspan> row + c <tspan fill="#1f45d6">in</tspan> diag2</text>
+<text x="420" y="269" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="818" y="269" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="414" y="274" width="285" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M428 274 L414 299 L428 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="438" y="294" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 공격받는 칸</tspan></text>
+<text x="438" y="312" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">continue</tspan></text>
+<rect x="699" y="274" width="125" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="761.5" cy="299" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M757 303.5 L766 294.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="414" y="324" width="410" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="424" y="344" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 놓아 본다</tspan></text>
+<text x="424" y="362" font-size="13" fill="#151a22" xml:space="preserve">board.append(c)</text>
+<rect x="414" y="374" width="410" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="424" y="394" font-size="13" fill="#151a22" xml:space="preserve">cols.add(c); diag1.add(row - c); diag2.add(row + c)</text>
+<rect x="414" y="406" width="410" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M421 406 L421 438" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M817 406 L817 438" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="431" y="426" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">place</tspan>(row + 1)</text>
+<rect x="414" y="438" width="410" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="424" y="458" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 되돌린다</tspan></text>
+<text x="424" y="476" font-size="13" fill="#151a22" xml:space="preserve">board.pop()</text>
+<rect x="414" y="488" width="410" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="424" y="508" font-size="13" fill="#151a22" xml:space="preserve">cols.remove(c); diag1.remove(row - c); diag2.remove(row + c)</text>
 </g>
 </svg>

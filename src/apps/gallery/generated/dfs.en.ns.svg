@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="406" height="524" viewBox="0 0 406 524">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="524" height="300" viewBox="0 0 524 300">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="a73a5fd3d08d9619993246ef26a2ef6b503d296c25f51c8c02bd16d1a5d88843"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="7bbefa74ae7172f3d464036f596ce8fff9e78e695a4efbe25c9077a3df13dd13"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "en"
@@ -26,7 +26,7 @@
         {
           "id": "b2",
           "kind": "while",
-          "text": "for v in graph    # every component",
+          "text": "# every component\nfor v in graph",
           "body": [
             {
               "id": "b3",
@@ -63,7 +63,7 @@
         {
           "id": "b6",
           "kind": "process",
-          "text": "return order[::-1]    # a topological order of a DAG"
+          "text": "# a topological order of a DAG\nreturn order[::-1]"
         }
       ]
     },
@@ -77,7 +77,7 @@
         {
           "id": "b7",
           "kind": "process",
-          "text": "visited.add(u)    # on entry (pre-order)"
+          "text": "# on entry (pre-order)\nvisited.add(u)"
         },
         {
           "id": "b8",
@@ -119,7 +119,7 @@
         {
           "id": "b12",
           "kind": "process",
-          "text": "order.append(u)    # on exit (post-order)"
+          "text": "# on exit (post-order)\norder.append(u)"
         }
       ]
     }
@@ -140,45 +140,49 @@
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs_all(graph)</tspan></text>
-<path d="M24 64 L382 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="358" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 64 L240 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="216" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">visited, order = set(), []</text>
-<rect x="24" y="96" width="358" height="112" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">for v in graph    # every component</text>
-<rect x="46" y="128" width="336" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 128 L280 176 L382 128" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="280" y="146" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v not in visited</text>
-<text x="52" y="171" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="376" y="171" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="46" y="176" width="234" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M53 176 L53 208" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M273 176 L273 208" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="63" y="196" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs</tspan>(graph, v)</text>
-<rect x="280" y="176" width="102" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="331" cy="192" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M326.5 196.5 L335.5 187.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="24" y="208" width="358" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="228" font-size="13" fill="#151a22" xml:space="preserve">return order[::-1]    # a topological order of a DAG</text>
-<text x="24" y="296" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="24" y="313" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs(graph, u)</tspan></text>
-<path d="M24 324 L311 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="324" width="287" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="344" font-size="13" fill="#151a22" xml:space="preserve">visited.add(u)    # on entry (pre-order)</text>
-<rect x="24" y="356" width="287" height="112" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="376" font-size="13" fill="#151a22" xml:space="preserve">for v in graph[u]</text>
-<rect x="46" y="388" width="265" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 388 L230 436 L311 388" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="230" y="406" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v not in visited</text>
-<text x="52" y="431" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="305" y="431" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="46" y="436" width="184" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M53 436 L53 468" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M223 436 L223 468" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="63" y="456" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs</tspan>(graph, v)</text>
-<rect x="230" y="436" width="81" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="270.5" cy="452" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M266 456.5 L275 447.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="24" y="468" width="287" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="488" font-size="13" fill="#151a22" xml:space="preserve">order.append(u)    # on exit (post-order)</text>
+<rect x="24" y="96" width="216" height="130" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># every component</tspan></text>
+<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> v <tspan fill="#1f45d6">in</tspan> graph</text>
+<rect x="46" y="146" width="194" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 146 L181 194 L240 146" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="178" y="164" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v <tspan fill="#1f45d6">not</tspan> <tspan fill="#1f45d6">in</tspan> visited</text>
+<text x="52" y="189" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="234" y="189" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="46" y="194" width="135" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M53 194 L53 226" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M174 194 L174 226" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="63" y="214" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs</tspan>(graph, v)</text>
+<rect x="181" y="194" width="59" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="210.5" cy="210" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M206 214.5 L215 205.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="226" width="216" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="246" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># a topological order of a DAG</tspan></text>
+<text x="34" y="264" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> order[::-<tspan fill="#8a5a00">1</tspan>]</text>
+<text x="284" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="284" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs(graph, u)</tspan></text>
+<path d="M284 64 L500 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="284" y="64" width="216" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="294" y="84" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># on entry (pre-order)</tspan></text>
+<text x="294" y="102" font-size="13" fill="#151a22" xml:space="preserve">visited.add(u)</text>
+<rect x="284" y="114" width="216" height="112" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="294" y="134" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> v <tspan fill="#1f45d6">in</tspan> graph[u]</text>
+<rect x="306" y="146" width="194" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M306 146 L441 194 L500 146" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="438" y="164" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v <tspan fill="#1f45d6">not</tspan> <tspan fill="#1f45d6">in</tspan> visited</text>
+<text x="312" y="189" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="494" y="189" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="306" y="194" width="135" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M313 194 L313 226" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M434 194 L434 226" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="323" y="214" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs</tspan>(graph, v)</text>
+<rect x="441" y="194" width="59" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="470.5" cy="210" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M466 214.5 L475 205.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="284" y="226" width="216" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="294" y="246" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># on exit (post-order)</tspan></text>
+<text x="294" y="264" font-size="13" fill="#151a22" xml:space="preserve">order.append(u)</text>
 </g>
 </svg>
