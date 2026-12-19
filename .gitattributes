@@ -7,5 +7,6 @@ src/packages/core/golden/** -text
 # 스킬의 스크립트는 빌드 결과다(src/skills/ariadne-nsd/scripts/build.mjs). 한 줄이 수백 KB라 diff로 보지 않는다
 src/skills/*/plugin/skills/*/scripts/nsd.mjs -diff linguist-generated=true
 
-# 시안 · 스파이크 페이지의 사본은 기록이라 GitHub 언어 집계에서 뺀다(HTML이 주 언어로 보이지 않게)
-diary/assets/** linguist-documentation
+# GitHub 언어 집계에는 제품의 소스(src/)만 넣는다. 문서 · 기록 · 시안 사본 · 사이트 설정 · 도구 스크립트는 뺀다
+* linguist-documentation
+src/** -linguist-documentation
