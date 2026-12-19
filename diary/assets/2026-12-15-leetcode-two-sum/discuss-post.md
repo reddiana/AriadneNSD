@@ -23,7 +23,7 @@ Title: `One-pass hash map, drawn as a single diagram (Python)`
 For each number x, the partner we need is target - x. If we have already seen that partner, we are done. So keep a map from value to index while scanning once.
 
 # Variables
-- `x`: the number we are looking at now, `i`: its index.
+- `x`: the number we are looking at now, `i`: its index (`enumerate(nums)` gives each index with its value).
 - `need`: the number that would pair with `x`, that is `target - x`.
 - `seen`: a dict (hash map) from each number we have already passed to its index. It answers "have I seen `need` before, and where?" in O(1).
 
@@ -79,7 +79,7 @@ This post was written in Korean and translated with AI.
 수 x마다 짝이 될 수는 target - x다. 그 짝을 이미 봤으면 끝이다. 그래서 한 번 훑으면서 값 → 인덱스 맵을 들고 간다.
 
 # 변수
-- `x`: 지금 보는 수, `i`: 그 인덱스.
+- `x`: 지금 보는 수, `i`: 그 인덱스(`enumerate(nums)`가 인덱스와 값을 함께 내줌).
 - `need`: `x`와 짝이 될 수, 곧 `target - x`.
 - `seen`: 이미 지나온 수마다 그 인덱스를 담는 dict(해시 맵). "`need`를 전에 봤나, 봤다면 어디서?"에 O(1)로 답한다.
 
