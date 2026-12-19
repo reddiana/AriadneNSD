@@ -9,7 +9,7 @@ draft: true
 
 [[promotion#리트코드 초보자 (2026-12-15)]]의 첫 시험. 문제 [1. Two Sum](https://leetcode.com/problems/two-sum/)의 Solutions 탭에 메인테이너 계정으로 올린다. 아직 올리지 않음.
 
-- 그림: `two-sum.ns.svg`(이 폴더). Discuss는 SVG를 받지 않을 수 있어, 앱에서 PNG로 내보내 붙인다.
+- 그림: `two-sum-pair.png`(이 폴더, 왼쪽 NS 차트 · 오른쪽 같은 로직의 플로차트, 같은 축척). NS 차트는 `two-sum.ns.svg`, 플로차트는 Claude가 손으로 그린 `two-sum-flowchart.svg`(색 · 기호는 M72와 같게). PNG는 `node render-pair.mjs <src/apps/web/node_modules/@playwright/test/index.mjs의 절대 경로>`로 다시 만든다. NS 차트만 쓸 때는 `two-sum-ns.png`.
 - 공유 링크: `two-sum.link.txt`(이 폴더).
 - 올리기 전에 확인할 것: 공식 규칙 글(`/discuss/…/1024854/rules-of-leetcode-discuss`)은 2026-12-15 "Post not exist"(410)였고, 고객센터에는 풀이 글의 자기 홍보 · 외부 링크 · AI 글 규칙이 없었다. 글쓰기 화면의 안내는 로그인해야 보여, 메인테이너가 Claude의 브라우저에서 로그인하면 Claude가 읽는다. Two Sum의 풀이 글은 이미 아주 많아(맨 위 글의 추천 1.5천 ~ 1.2만, 2026-12-20) 새 글이 묻히기 쉽다. 풀이 글은 그 문제를 Accept한 뒤에만 쓸 수 있을 수 있다(확인 못 함).
 - 지문은 옮기지 않았다.
@@ -28,9 +28,11 @@ For each number x, the partner we need is target - x. If we have already seen th
 - `seen`: a dict (hash map) from each number we have already passed to its index. It answers "have I seen `need` before, and where?" in O(1).
 
 # Approach
-The whole solution fits in one Nassi–Shneiderman diagram (a structured flowchart without arrows: a loop is a box that wraps its body, an if splits into two columns):
+The whole solution fits in one Nassi–Shneiderman diagram (left; a structured flowchart without arrows: a loop is a box that wraps its body, an if splits into two columns):
 
-[image: two-sum.png]
+[image: two-sum-pair.png]
+
+The same logic as a flowchart is on the right, at the same scale.
 
 [Edit](https://ariadnensd.com/#ns1.d.jZJNasMwEIWvIt6qAaWQ_oIhJ-gyS-OFEo0TUWsUpHEaE7ztumfsSVo5CS4NpN0JMe_7ngYdwMYTCshbmKbW33K6Tbs1NHyw1KA4oA7RG0EBE52xTFNOFho7iskFRjHTSCTieJ3yuNBeXhxbFNh2sgkMDdnQILFUm7YRaGzI2IV0zaB20hA0mrAywwUxeg3rzDoan1CUB7jMs7NTMntejw5Psgm5T_Ye37Fo_Q23PmklJq5JJpm2DLYbSctMOhG2MawopRGRiFjN1aFHr8_zd-N8HeI4W4eonFZ75VgRt56iERrsE1xI769Imciq-amxmqr9D_nDmHP1r4hjlftCo6Nh_0Mkzi7tj1fskaSNrMqMKjO30spV6Kteg8OIvbvEPv2xyXJfqblymZVx59jzP9oMBSqNnaO3409sLFkUZaURtsTn89KwTSgktqQRKbWNLDq_DM236PP9A33ffwE) with AriadneNSD
 
@@ -84,9 +86,11 @@ I made AriadneNSD, the free NS diagram editor used above. This post was written 
 - `seen`: 이미 지나온 수마다 그 인덱스를 담는 dict(해시 맵). "`need`를 전에 봤나, 봤다면 어디서?"에 O(1)로 답한다.
 
 ### 접근
-풀이 전체가 NS 차트 한 장에 들어간다(화살표 없는 구조적 순서도: 반복은 몸통을 감싸는 상자, if는 두 칸으로 갈라짐).
+풀이 전체가 NS 차트 한 장에 들어간다(왼쪽. 화살표 없는 구조적 순서도: 반복은 몸통을 감싸는 상자, if는 두 칸으로 갈라짐).
 
-[그림: two-sum.png]
+[그림: two-sum-pair.png]
+
+오른쪽은 같은 로직의 플로차트입니다(같은 축척).
 
 AriadneNSD로 [편집하기](https://ariadnensd.com/#ns1.d.jZJNasMwEIWvIt6qAaWQ_oIhJ-gyS-OFEo0TUWsUpHEaE7ztumfsSVo5CS4NpN0JMe_7ngYdwMYTCshbmKbW33K6Tbs1NHyw1KA4oA7RG0EBE52xTFNOFho7iskFRjHTSCTieJ3yuNBeXhxbFNh2sgkMDdnQILFUm7YRaGzI2IV0zaB20hA0mrAywwUxeg3rzDoan1CUB7jMs7NTMntejw5Psgm5T_Ye37Fo_Q23PmklJq5JJpm2DLYbSctMOhG2MawopRGRiFjN1aFHr8_zd-N8HeI4W4eonFZ75VgRt56iERrsE1xI769Imciq-amxmqr9D_nDmHP1r4hjlftCo6Nh_0Mkzi7tj1fskaSNrMqMKjO30spV6Kteg8OIvbvEPv2xyXJfqblymZVx59jzP9oMBSqNnaO3409sLFkUZaURtsTn89KwTSgktqQRKbWNLDq_DM236PP9A33ffwE)
 
