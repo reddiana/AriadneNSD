@@ -17,6 +17,7 @@ import { extendPeekTo, extendTo, foldPath, selectedBlocks } from '../state/selec
 import type { CanvasDrag } from './canvas-drag';
 import { dragThreshold } from './canvas-drag';
 import type { InlineEditor } from './inline-editor';
+import type { WidthDrag } from './width-drag';
 
 /** How long the canvas focus outline shows after a focus, a click or a key that did nothing. */
 const focusFlashMs = 1000;
@@ -47,6 +48,8 @@ export type InputHost = {
   readonly run: (id: string, args?: unknown) => void;
   readonly contextMenu: (request: ContextMenuRequest) => void;
   readonly drag: CanvasDrag;
+  /** The width handles on the diagrams' right edges (UX LT3). */
+  readonly widthDrag: WidthDrag;
   readonly inlineEditor: InlineEditor;
   readonly focus: () => void;
   readonly toDrawing: (clientX: number, clientY: number) => Point;
@@ -121,13 +124,15 @@ export class CanvasInput {
       () => {
         this.press = null;
         this.host.drag.endDrag(false);
+        this.host.widthDrag.end(false);
       },
       { signal },
     );
     canvas.addEventListener(
       'pointerleave',
       () => {
-        if (this.host.hover() !== null) {
+        const isHandleChanged = !this.host.widthDrag.isDragging && this.host.widthDrag.leave();
+        if (this.host.hover() !== null || isHandleChanged) {
           this.host.setHover(null);
           this.host.schedule();
         }
@@ -173,6 +178,14 @@ export class CanvasInput {
       if (event.key === 'Escape') {
         event.preventDefault();
         this.host.drag.endDrag(false);
+      }
+      return;
+    }
+    if (this.host.widthDrag.isDragging) {
+      // Esc puts the width back as it was (UX LT3).
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        this.host.widthDrag.end(false);
       }
       return;
     }
@@ -269,6 +282,11 @@ export class CanvasInput {
       this.host.inlineEditor.commit(false);
     }
     this.host.focus();
+    // The width handle is over the diagram's right edge: it takes the press (UX LT3).
+    if (this.host.widthDrag.press(event)) {
+      this.press = null;
+      return;
+    }
     const state = this.session.state;
     const index = this.session.index();
     const shown = this.session.shown();
@@ -333,6 +351,10 @@ export class CanvasInput {
       drag.moveDrag(event.clientX, event.clientY);
       return;
     }
+    if (this.host.widthDrag.isDragging) {
+      this.host.widthDrag.move(event);
+      return;
+    }
     const press = this.press;
     if (press !== null && press.pointerId === event.pointerId) {
       const distance = Math.hypot(event.clientX - press.x, event.clientY - press.y);
@@ -358,7 +380,8 @@ export class CanvasInput {
       this.host.toDrawing(event.clientX, event.clientY),
     );
     const hover = this.hoverOf(hit);
-    if (hover !== this.host.hover()) {
+    const isHandleChanged = this.host.widthDrag.hover(event.clientX, event.clientY);
+    if (hover !== this.host.hover() || isHandleChanged) {
       this.host.setHover(hover);
       this.host.schedule();
     }
@@ -380,7 +403,9 @@ export class CanvasInput {
 
   private onPointerUp(event: PointerEvent): void {
     const current = this.host.drag.current;
-    if (current !== null && current.stop === null) {
+    if (this.host.widthDrag.isDragging) {
+      this.host.widthDrag.end(true);
+    } else if (current !== null && current.stop === null) {
       this.host.drag.endDrag(true);
     } else if (
       this.press !== null &&
@@ -393,6 +418,11 @@ export class CanvasInput {
   }
 
   private onDoubleClick(event: MouseEvent): void {
+    // A double click on a width handle returns the diagram to the automatic width (UX LT3).
+    if (this.host.widthDrag.reset(event.clientX, event.clientY)) {
+      event.preventDefault();
+      return;
+    }
     const state = this.session.state;
     const shown = this.session.shown();
     const hit = hitTest(

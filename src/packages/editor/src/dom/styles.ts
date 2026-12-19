@@ -46,6 +46,7 @@ export function editorCss(screenFontUrl: string | null): string {
 }
 .ans-canvas.ans-is-dragging, .ans-canvas.ans-is-dragging * { cursor: grabbing; }
 .ans-canvas.ans-cannot-drop, .ans-canvas.ans-cannot-drop * { cursor: not-allowed; }
+.ans-canvas.ans-on-width-handle, .ans-canvas.ans-on-width-handle * { cursor: ew-resize; }
 .ans-sizer { position: relative; }
 .ans-stage { position: absolute; left: ${String(canvasMargin)}px; top: ${String(canvasMargin)}px; transform-origin: 0 0; }
 .ans-document, .ans-overlay { position: absolute; left: 0; top: 0; }
