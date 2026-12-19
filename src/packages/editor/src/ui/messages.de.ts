@@ -59,9 +59,10 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.11.0 erleichtert die Arbeit mit langem Text.\n' +
-    '- Das Diagramm wird beim Tippen in einem Block sofort breiter, passend zum Text\n' +
-    '- Ziehen Sie den rechten Rand eines Diagramms, um seine Breite festzulegen; langer Text wird dann darin umbrochen („Automatische Breite“ im Menü stellt sie zurück)',
+    '0.11.1 macht die als Code geschriebenen Beispiele leichter lesbar.\n' +
+    '- Mergesort, Dijkstra, Quicksort und Labyrinth werden als Python hervorgehoben, UART-Befehle, Timer-Interrupt und Binäre Suche als C, sodass Kommentare und Schlüsselwörter farbig sind\n' +
+    '- Die Kommentare in Labyrinth und Timer-Interrupt stehen in einer eigenen Zeile über dem Code statt am Zeilenende\n' +
+    '- Der Code in der Algorithmen-Galerie ebenso: Kommentare über dem Code, daher sind die Diagramme schmaler',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',

@@ -58,9 +58,10 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.11.0 makes long text easier to work with.\n' +
-    '- The diagram widens to fit the text while you type in a block\n' +
-    '- Drag the right edge of a diagram to set its width; long text then wraps inside it (“Automatic Width” in the menu undoes it)',
+    '0.11.1 makes the examples written as code easier to read.\n' +
+    '- Merge sort, Dijkstra, Quicksort and Maze are highlighted as Python, UART commands, Timer interrupt and Binary search as C, so comments and keywords are coloured\n' +
+    '- The comments in Maze and Timer interrupt sit on their own line above the code instead of at the end of it\n' +
+    '- The code in the algorithm gallery does the same: comments above the code, so the diagrams are narrower',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',
