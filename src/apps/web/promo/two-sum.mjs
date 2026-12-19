@@ -14,7 +14,7 @@
 // frame of the end next to it.
 /* global window, document -- the stage's scripts run in the page */
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,6 +27,8 @@ const port = 5193;
 const url = `http://localhost:${String(port)}/`;
 const stageUrl = `${url}__two-sum.html`;
 const webDir = fileURLToPath(new URL('..', import.meta.url));
+/** The rounded logo of the site's header, beside the address at the end. */
+const logo = readFileSync(join(webDir, 'privacy/logo-large.svg'), 'utf8');
 const assets = fileURLToPath(new URL('../../../../diary/assets/', import.meta.url));
 const name = '2026-12-20-youtube-two-sum';
 const fps = 30;
@@ -133,7 +135,10 @@ function stageHtml() {
   #end.on { opacity: 1; }
   #end .big { font: 800 46px/1.15 system-ui, sans-serif; color: #1b1f2a; }
   #end .small { font: 600 25px/1.4 system-ui, sans-serif; color: #5b5548; margin-top: 16px; }
-  #end .url { font: 800 40px/1.2 system-ui, sans-serif; color: #b3261e; margin-top: 12px; }
+  #end .url { font: 800 40px/1.2 system-ui, sans-serif; color: #b3261e; margin-top: 12px;
+    display: flex; align-items: center; gap: 14px; }
+  #end .url svg { width: 48px; height: 48px; flex: none; }
+  #end .url span { position: relative; top: -5px; }
 </style></head><body>
 <div id="flow"><div id="title"><div class="kicker">LeetCode 1. Two Sum, as a flowchart</div>
 <div class="big">Arrows everywhere.</div></div>
@@ -144,7 +149,7 @@ function stageHtml() {
 <div id="keys"></div>
 <div id="end"><div class="big">Same logic.<br>No arrows needed.</div>
 <div class="small">AriadneNSD · free Nassi–Shneiderman editor in your browser</div>
-<div class="url">ariadnensd.com</div></div>
+<div class="url">${logo}<span>ariadnensd.com</span></div></div>
 <script>
   const box = document.getElementById('keys');
   let timer = 0;
