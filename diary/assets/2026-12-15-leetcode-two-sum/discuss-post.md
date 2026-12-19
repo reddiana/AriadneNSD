@@ -40,12 +40,13 @@ Read it top to bottom:
 3. If need is in seen, the answer is [seen[need], i].
 4. Otherwise remember x: seen[x] = i.
 
-Example: nums = [2, 7, 11, 15], target = 9
+Example: nums = [2, 7, 11, 15], target = 13
 
 | step | i | x | need | in seen? | what happens |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 0 | 2 | 7 | no | seen = {2: 0} |
-| 2 | 1 | 7 | 2 | yes (index 0) | return [0, 1] |
+| 1 | 0 | 2 | 11 | no | seen = {2: 0} |
+| 2 | 1 | 7 | 6 | no | seen = {2: 0, 7: 1} |
+| 3 | 2 | 11 | 2 | yes (index 0) | return [0, 2] |
 
 Why check before storing? So a number is never paired with itself (nums = [3, 3], target = 6 still works: the second 3 finds the first).
 
@@ -95,12 +96,13 @@ AriadneNSD로 [편집하기](https://ariadnensd.com/#ns1.d.jZJNasMwEIWvIt6qAaWQ_
 3. need가 seen에 있으면 답은 [seen[need], i].
 4. 없으면 x를 기억한다: seen[x] = i.
 
-예: nums = [2, 7, 11, 15], target = 9
+예: nums = [2, 7, 11, 15], target = 13
 
-| 단계 | i | x | need | seen에 있나 | 한 일 |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 0 | 2 | 7 | 없음 | seen = {2: 0} |
-| 2 | 1 | 7 | 2 | 있음(0번) | [0, 1]을 돌려줌 |
+| 단계  | i   | x   | need | seen에 있나 | 한 일                 |
+| --- | --- | --- | ---- | -------- | ------------------- |
+| 1   | 0   | 2   | 11   | 없음       | seen = {2: 0}       |
+| 2   | 1   | 7   | 6    | 없음       | seen = {2: 0, 7: 1} |
+| 3   | 2   | 11  | 2    | 있음(0번)   | [0, 2]를 돌려줌         |
 
 왜 넣기 전에 찾나? 수가 자기 자신과 짝지어지지 않게 하려고(nums = [3, 3], target = 6도 된다: 둘째 3이 첫째 3을 찾는다).
 
