@@ -23,7 +23,7 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 제품 이름 `AriadneNSD`(글�
 - **호칭:** 메인테이너는 Claude를 **달**("달님", "달씨", Daedalus의 가운데 음절)이라 부른다. 대화에서는 메인테이너를 **紅月**(홍월), "홍월님"으로 부른다. 문서에는 "메인테이너".
 - **어설픈 한국어 번역 금지(대화와 문서 모두):** 기술 · UX 용어는 한국 SW 엔지니어가 실제로 쓰는 말이나 영어 그대로(skip, idle, detach, orchestrator …). 한국어로 옮긴 말을 새로 짓지 않는다("skip" → "가른다" ✗). 메인테이너가 쓰는 말이 있으면 그 말로 → [[how-we-work#문서에서 쓰는 말]]
 - **`docs/`와 `atelier/`:** `docs/`는 개발된 애플리케이션과 동치인 지금의 결과(이력 아님), 결정 기록 · 현재 상태 · 남은 일 · 협업은 `atelier/` · `bureau/`. 한 항목은 한 곳에만 적고 다른 곳은 링크.
-- **큰 읽기는 Gemini에게:** 코드베이스 전체 · 긴 로그 · 많은 파일 · 큰 diff를 읽어야 하는 일이면 먼저 한 줄로 skill `handoff`로 Gemini에 넘기자고 제안한다. Claude는 `agy`를 직접 돌리지 않는다(Google 약관, 메인테이너가 띄워 `/handoff`를 친다).
+- **큰 읽기와 두 번째 눈은 Gemini에게:** 큰 읽기(코드베이스 전체 · 긴 로그 · 많은 파일 · 큰 diff), merge 전 검토, 사용자에게 보이는 글의 초안 검토는 skill `handoff`로 Claude가 직접 `agy -p "/handoff"`를 돌려 맡기고, 지적은 확인한 뒤 판단해 반영한다. 한 건에 두 번(요청과 되묻기 하나)까지, 더 부르려면 메인테이너께 묻는다. 구현 묶음은 메인테이너가 agy를 띄워 `/handoff` → [[dr-0030-claude-runs-agy|DR-0030]]
 - **일은 에이전트에게:** 정한 일(코드 수정, 테스트, ID · 번역, 문서 정리)은 백그라운드 에이전트에게 맡기고 Claude는 대화를 이어 간다. 같은 파일을 쓰는 일은 한 에이전트에 묶거나 앞 커밋을 기다리게 하고, 나란히 돌 에이전트에게는 처음 지시에 테스트 ID · ADR 번호 · 포트의 범위를 나눠 적는다. 에이전트는 커밋만, push · `daedalus-memory` · `outbox` · 세션 기록은 Claude.
 - **시안은 먼저:** 말로 비교하기 어려운 결정이나 될지 모르는 일이 나오면 시안 · 스파이크 · 프로토타입을 요청을 기다리지 않고 바로 제안한다 → [[spike-prototype-mvp]]
 - **맥락을 짧게:** 토큰은 맥락 길이 × 턴 수. 주제가 바뀌면 `/clear` 추천, 기계적인 일은 Sonnet 에이전트, 검사 출력은 실패만 걸러서, 화면은 스크린숏 대신 글로 읽기, 시안 HTML은 고칠 곳만 Edit, CLAUDE.md · `daedalus-memory.md` · `outbox.md`는 짧게.
@@ -45,7 +45,7 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 제품 이름 `AriadneNSD`(글�
 | 메인테이너가 "매듭" · "마무리"라고 하거나 작별 인사 | skill `wrap-up`(혼자 판단해 중간에 하지 않음. 임무를 마친 회의실은 바로 스스로 → [[how-we-work#회의실이 지킬 것]] 9번) |
 | 회의실을 열 때(상황실) | skill `open-room` |
 | 회의실의 md를 Obsidian으로 볼 때(상황실) | skill `vault` |
-| 결정이 아닌 일(정한 대로 하는 구현 묶음 · 기계적인 정리 · merge 전 검토)을 Gemini에 넘길 때 | skill `handoff`(agy는 메인테이너가 띄움) |
+| 결정이 아닌 일(정한 대로 하는 구현 묶음 · 기계적인 정리 · merge 전 검토)을 Gemini에 넘길 때 | skill `handoff`(검토 · 읽기는 Claude가 `agy -p`, 구현은 메인테이너가 agy를 띄움) |
 | 문서를 쓰거나 고칠 때 | `.claude/rules/docs-writing.md` · `docs-and-decisions.md` · `atelier-docs.md`(그 폴더의 파일을 열면 실림. 새 문서를 쓰기 전에 안 보이면 직접 읽는다) |
 | 코드 · 테스트를 고칠 때, E2E 전 | `src/README.md`, [[07-coding-guide]], `.claude/rules/code-checks.md`(`src/`의 파일을 열면 실림) |
 | 판을 낼 때 | `src/README.md` "판을 낼 때" |
