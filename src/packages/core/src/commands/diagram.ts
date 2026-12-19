@@ -1,6 +1,7 @@
 // Commands on diagrams, headers and document settings (01-model 4.1 "다이어그램", "문서 설정").
 import { drawingMessage } from '../i18n/messages';
 import { headName, headParams } from '../model/head';
+import { isDiagramWidth } from '../model/invariants';
 import type { IdGenerator } from '../model/id';
 import type { Call, Content, Diagram, Head, Id, Settings } from '../model/types';
 import { done, fail, failWith, idsFor, unchanged } from './common';
@@ -191,6 +192,38 @@ export function moveDiagram(content: Content, args: MoveDiagramArgs): Result {
   diagrams[at] = swapWith;
   diagrams[other] = diagram;
   return done({ ...content, diagrams }, [diagram.id]);
+}
+
+/** Arguments of `setDiagramWidth`. */
+export type SetDiagramWidthArgs = {
+  readonly diagram: Id;
+  /** The width in drawing px, a positive integer; `null` for the automatic width. */
+  readonly width: number | null;
+};
+
+/**
+ * Sets the width of a diagram, or returns it to the automatic width with `null` (UX LT3,
+ * ADR-0065). The width is content: it is saved, copied with the diagram and undone in one step.
+ * Any positive integer is kept as given; the layout draws a diagram narrower than its smallest
+ * width at that smallest width. A width that is not a positive integer is refused
+ * (`unsupported`). The same width as before leaves the content as it is. Touched: the diagram.
+ */
+export function setDiagramWidth(content: Content, args: SetDiagramWidthArgs): Result {
+  const diagram = content.diagrams.find((d) => d.id === args.diagram);
+  if (diagram === undefined) {
+    return fail('notFound', args.diagram);
+  }
+  if (args.width !== null && !isDiagramWidth(args.width)) {
+    return fail('unsupported', diagram.id);
+  }
+  if ((diagram.width ?? null) === args.width) {
+    return unchanged(content, [diagram.id]);
+  }
+  const next: Diagram =
+    args.width === null
+      ? { id: diagram.id, head: diagram.head, body: diagram.body }
+      : { ...diagram, width: args.width };
+  return done(replaceDiagram(content, diagram.id, next), [diagram.id]);
 }
 
 /** Arguments of `setSettings`: the settings to change. Those left out stay. */

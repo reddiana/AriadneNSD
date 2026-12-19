@@ -43,4 +43,6 @@ export const migrations: ReadonlyMap<number, Migration> = new Map<number, Migrat
   [1, (json) => withVersion(forToWhile(json), 2)],
   // Version 2 → 3: the Try block is new (R-BLK-16). Nothing in a version 2 file changes.
   [2, (json) => withVersion(json, 3)],
+  // Version 3 → 4: a diagram may have a set width (ADR-0065). Nothing in a version 3 file changes.
+  [3, (json) => withVersion(json, 4)],
 ]);

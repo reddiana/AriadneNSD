@@ -79,6 +79,11 @@ export type LayoutNode =
       readonly kind: 'call';
       readonly id: Id;
       readonly box: Box;
+      /**
+       * The lines, each with its part of the words, when the text wraps in a diagram with a set
+       * width (ADR-0065). Left out when it is one line: the words above.
+       */
+      readonly lines?: ReadonlyArray<CallWords>;
     })
   | {
       readonly kind: 'loop';
