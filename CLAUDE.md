@@ -44,7 +44,7 @@ NS 차트(Nassi-Shneiderman Diagram) 편집기. 제품 이름 `AriadneNSD`(글�
 | 세션의 첫 메시지(인사뿐이어도, 상황실) | skill `session-start` |
 | 메인테이너가 "매듭" · "마무리"라고 하거나 작별 인사 | skill `wrap-up`(혼자 판단해 중간에 하지 않음. 임무를 마친 회의실은 바로 스스로 → [[how-we-work#회의실이 지킬 것]] 9번) |
 | 회의실을 열 때(상황실) | skill `open-room` |
-| 회의실의 md를 Obsidian으로 볼 때(상황실) | skill `vault` |
+| 회의실의 md를 Obsidian으로 볼 때(상황실) | skill `obsidian` |
 | 결정이 아닌 일(정한 대로 하는 구현 묶음 · 기계적인 정리 · merge 전 검토)을 Gemini에 넘길 때 | skill `handoff`(검토 · 읽기는 Claude가 `agy -p`, 구현은 메인테이너가 agy를 띄움) |
 | 문서를 쓰거나 고칠 때 | `.claude/rules/docs-writing.md` · `docs-and-decisions.md` · `atelier-docs.md`(그 폴더의 파일을 열면 실림. 새 문서를 쓰기 전에 안 보이면 직접 읽는다) |
 | 코드 · 테스트를 고칠 때, E2E 전 | `src/README.md`, [[07-coding-guide]], `.claude/rules/code-checks.md`(`src/`의 파일을 열면 실림) |
