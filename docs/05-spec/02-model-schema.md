@@ -5,7 +5,7 @@ aliases:
 tags:
   - spec
 status: 생성됨
-format-version: 3
+format-version: 4
 ---
 
 # 모델 JSON 스키마
@@ -38,6 +38,7 @@ classDiagram
   }
   class Diagram {
     id
+    width
   }
   class Head {
     kind
@@ -169,7 +170,7 @@ classDiagram
 | 필드 | 타입 | 필수 | 허용 값 | 설명 |
 | --- | --- | :---: | --- | --- |
 | `format` | string | 필수 | `"ariadne-nsd"`만 | 형식의 이름. 항상 `"ariadne-nsd"` |
-| `version` | integer | 필수 | `3`만 | 형식 버전. 이 버전은 3이다. 더 높으면 앱이 새 버전을 받으라고 알리고, 0은 프로토타입의 파일이라 열지 않는다 |
+| `version` | integer | 필수 | `4`만 | 형식 버전. 이 버전은 4이다. 더 높으면 앱이 새 버전을 받으라고 알리고, 0은 프로토타입의 파일이라 열지 않는다 |
 | `settings` | [[#2.2 settings (문서 설정)\|settings]] | 필수 | - | 문서 설정 |
 | `diagrams` | [[#2.3 다이어그램\|다이어그램]]의 배열, 1개 이상 | 필수 | - | 다이어그램의 목록. 렌더링하는 순서다 |
 | `view` | [[#2.5 view (뷰 상태)\|view]] | 필수 | - | 뷰 상태. 모두 실행 취소의 대상이다 |
@@ -194,6 +195,7 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `d1`, `d2` … (`^d[1-9][0-9]*$`) | 다이어그램의 id |
 | `head` | [[#2.4 head (헤더)\|head]] | 생략 가능 | - | 헤더. 헤더가 없는 다이어그램은 이 키를 기록하지 않는다 |
+| `width` | integer | 생략 가능 | - | 정한 폭(그림의 px, 양의 정수). 긴 텍스트는 이 폭 안에서 줄을 바꾼다. 자동 폭(가장 긴 줄만큼)이면 기록하지 않는다 |
 | `body` | [[#2.6 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 본문의 블록들. 위에서 아래로 렌더링한다 |
 | `folds` | [[#2.20 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 본문 시퀀스의 접기 영역. 비면 기록하지 않는다 |
 
@@ -435,7 +437,7 @@ Case에서 값 하나의 분기입니다.
 거꾸로 파서가 스키마보다 너그러운 곳도 있습니다. 뒤의 버전이 쓴 파일을 이 버전이 열 수 있게 하려는 것입니다 → [[01-file-format#3.3 노드별 필드]]
 
 - `textKind` · `locale`이 이 버전이 지원하지 않는 문자열이면 파서는 일반 텍스트 · 연 사람의 화면 언어로 그리고, 받은 값은 저장할 때 그대로 기록한다. `theme`이 지원하지 않는 이름이면 기본 테마로 그리고 값은 그대로 둔다. 스키마는 이 버전이 지원하는 값만 받는다.
-- `version`이 3보다 낮으면 파서는 마이그레이션해 읽는다(0은 프로토타입이라 열지 않음). 스키마는 지금 판(3)만 받는다.
+- `version`이 4보다 낮으면 파서는 마이그레이션해 읽는다(0은 프로토타입이라 열지 않음). 스키마는 지금 판(4)만 받는다.
 - 블록을 가리키는 id(접기 영역의 `first` · `last`, `via`, `view`의 목록)는 꼴만 본다. `view`와 펴 보인 곳의 접기 영역은 없는 id를 가리켜도 된다(약한 참조).
 
 ## 4. 스키마 원문
@@ -445,14 +447,14 @@ Case에서 값 하나의 분기입니다.
 > {
 >   "$schema": "https://json-schema.org/draft/2020-12/schema",
 >   "$id": "https://ariadnensd.com/model.schema.json",
->   "title": "AriadneNSD model JSON, format version 3",
+>   "title": "AriadneNSD model JSON, format version 4",
 >   "description": "The shape of an AriadneNSD document's model JSON: the JSON inside a saved .ns.svg file and inside a share link. Spec: https://github.com/reddiana/AriadneNSD/blob/main/docs/05-spec/01-file-format.md (section 3). How to make a share link from it: https://ariadnensd.com/llms.txt. This schema checks the shape only, with the values this version knows; the app also checks the invariants: every id is used once in the whole document, a local call names a Method diagram, a fold's first and last blocks are in its sequence in that order, and a diagram with neither a header nor blocks is the only diagram.",
 >   "type": "object",
 >   "additionalProperties": false,
 >   "required": ["format", "version", "settings", "diagrams", "view"],
 >   "properties": {
 >     "format": { "const": "ariadne-nsd" },
->     "version": { "const": 3 },
+>     "version": { "const": 4 },
 >     "settings": {
 >       "type": "object",
 >       "additionalProperties": false,
@@ -495,6 +497,11 @@ Case에서 값 하나의 분기입니다.
 >               "kind": { "enum": ["method", "event"] },
 >               "text": { "type": "string" }
 >             }
+>           },
+>           "width": {
+>             "description": "The set width in drawing px; long text wraps inside it. Left out for the automatic width (as wide as the longest line).",
+>             "type": "integer",
+>             "minimum": 1
 >           },
 >           "body": { "$ref": "#/$defs/body" },
 >           "folds": { "$ref": "#/$defs/folds" }

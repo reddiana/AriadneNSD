@@ -120,6 +120,45 @@ PR을 고른다(관리자가 메일보다 공개된 PR을 보기 쉽고, 우리 
 
 PR은 메인테이너의 GitHub 계정으로 저장소를 fork해 README.md를 고치고 연다. 원하면 Claude가 fork · 커밋 · PR 만들기까지 `gh`로 하고, 열기 전에 메인테이너가 확인한다.
 
+### Uneed
+
+2026-12-17 메인테이너가 무료 출시로 등록하기로 정했습니다("Uneed는 무료로 등록해요"). Muse의 제안을 Claude가 [uneed.best의 글](https://www.uneed.best/blog/where-to-promote-open-source-project) · [가격 페이지](https://www.uneed.best/pricing) · [제출 페이지](https://www.uneed.best/submit-a-tool)로 확인했습니다. 제출은 메인테이너가 직접 하고, 새 계정이 생기면 `bureau/private/accounts.md`에 적습니다.
+
+규칙(2026-12-17 읽음):
+
+- 무료는 출시일이 **최소 50일 뒤**로 배정됩니다. 출시일에 업보트(추천) **10점**을 받아야 게시가 유지되고, **20점**이면 dofollow 링크가 남습니다. 따라서 업보트가 모자라면 게시가 내려갑니다.
+- 유료는 $19.99(약 2주 뒤 배정, 10점부터 dofollow)와 $39.99(날짜 선택)입니다. 하지 않기로 했습니다.
+- 오픈소스 카테고리는 출시일 뒤에도 목록에 남는다고 합니다. 주간 베스트는 구독자 34,000명 뉴스레터에 실립니다(Uneed가 밝힌 숫자).
+- 자체 도메인이 있어야 합니다(`ariadnensd.com`). GitHub 링크만이면 거절됩니다. 제출 페이지의 첫 칸은 제품 이름과 주소 둘이고 "계정 없이 시작"이라 되어 있으나, 이름 · 소개 · 이미지 칸의 규격(글자 수 · 크기)은 그 뒤 화면에서 보이므로 제출하며 확인합니다.
+- 2026-12-18 제출했습니다(무료 "Join the line"). 도구 페이지 https://www.uneed.best/tool/ariadnensd , 배정된 출시일 **2027-09-16**, 카테고리 Development, 태그 Development · Open Source · Productivity. 유료는 거절했습니다. 출시일에 업보트 10점 이상(게시 유지), 20점 이상(dofollow 유지)이 필요합니다 → [[promotion#확인할 것]]
+- 2026-12-17(제출 전) 현재 AriadneNSD는 등록되어 있지 않습니다(`/tool/ariadnensd`는 404, 오픈소스 태그 목록에도 없음. 사이트 검색창은 확인하지 못함).
+
+준비물:
+
+| 준비물 | 상태 | 메모 |
+| --- | --- | --- |
+| 영어 한 줄 소개 | 초안 아래 | 글자 수 한도는 폼에서 확인 |
+| 영어 설명(두세 문장) | 초안 아래 | |
+| 태그 · 카테고리 | 초안 아래 | Open Source를 고름 |
+| 스크린샷 3장 | 안 찍음 | ① 편집 화면(알고리즘 하나를 그린 모습), ② 갤러리, ③ Obsidian 또는 Claude 스킬 중 하나. 크기는 폼에서 확인 |
+| 20초 데모 GIF | 안 찍음 | Muse 제안: 5분 투어의 "While로 감싸기". 기존 Shorts 녹화 스크립트(`src/apps/web/promo/`)를 쓸 수 있는지 먼저 확인 |
+| 로고 | 있음 | `diary/assets/2026-10-10-logo-aegean-lady-rounded.svg`(PNG로 바꿔야 할 수 있음) |
+
+한 줄 소개 후보(영어, 한국어 대역):
+
+1. `Draw Nassi–Shneiderman diagrams in your browser by selecting and wrapping blocks` — 브라우저에서 블록을 골라 감싸는 것으로 NS 차트를 그립니다.
+2. `A free, open-source NS diagram (structogram) editor with a Claude skill` — 무료 오픈소스 NS 차트(Struktogramm) 편집기, Claude 스킬 포함.
+
+설명 초안:
+
+> AriadneNSD is a free, open-source editor for Nassi–Shneiderman diagrams (structograms). You build a diagram by structural editing: select blocks, wrap them in a loop or a branch, and the layout adjusts itself. The saved `.ns.svg` is a plain SVG that shows as a picture anywhere and opens again in the editor. It runs in the browser without installing anything and also comes as an Obsidian plugin (beta) and a Claude skill.
+
+한국어 대역: AriadneNSD는 NS 차트(Nassi–Shneiderman 다이어그램, Struktogramm)를 그리는 무료 오픈소스 편집기입니다. 블록을 골라 반복이나 분기로 감싸는 구조 편집으로 그리면 배치가 알아서 맞춰집니다. 저장되는 `.ns.svg`는 어디서나 그림으로 보이는 보통의 SVG이고 편집기에서 다시 열립니다. 설치 없이 브라우저에서 돌고, Obsidian 플러그인(베타)과 Claude 스킬로도 씁니다.
+
+태그 후보: `nassi-shneiderman`, `structogram`, `diagram-editor`, `open-source`, `education`.
+
+지킬 것: 출시일에 업보트를 부탁하더라도 대가를 걸지 않고 과장하지 않습니다(목록 사이트 공통 규칙). 설명은 AI가 도와 쓴 글이므로, 폼이 묻거나 규칙이 있으면 밝힙니다.
+
 ## GitHub 저장소 About
 
 저장소 첫 화면 오른쪽의 About(설명 · Website · topics)이다. 저장소 파일이 아니라 GitHub 설정이라 git에 남지 않으므로 지금 값을 여기에 적는다. 바꿀 때는 메인테이너의 승인 뒤에 `gh repo edit`으로 하고 이 절을 고친다.

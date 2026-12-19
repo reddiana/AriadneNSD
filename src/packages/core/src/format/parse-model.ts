@@ -2,7 +2,7 @@
 // The input comes from outside (a file), so it is `unknown` until checked (coding guide 5).
 import type { Locale } from '../i18n/messages';
 import { isLocale } from '../i18n/messages';
-import { checkInvariants } from '../model/invariants';
+import { checkInvariants, isDiagramWidth } from '../model/invariants';
 import type {
   Arm,
   Block,
@@ -302,7 +302,7 @@ function knownLocale(value: string): Locale | null {
 }
 
 function readDiagram(reader: Reader, at: string, value: unknown): Diagram | null {
-  const fields = readObject(reader, at, value, ['id', 'head', 'body', 'folds']);
+  const fields = readObject(reader, at, value, ['id', 'head', 'width', 'body', 'folds']);
   if (fields === null) {
     return null;
   }
@@ -310,11 +310,22 @@ function readDiagram(reader: Reader, at: string, value: unknown): Diagram | null
   // A diagram without a header leaves `head` out (3.3).
   const hasHead = 'head' in fields;
   const head = hasHead ? readHead(reader, `${at}.head`, fields.head) : null;
+  // The automatic width leaves `width` out (ADR-0065).
+  const hasWidth = 'width' in fields;
+  const width = hasWidth ? readDiagramWidth(reader, `${at}.width`, fields.width) : null;
   const body = readSeq(reader, at, fields);
-  if (id === null || (hasHead && head === null) || body === null) {
+  if (id === null || (hasHead && head === null) || (hasWidth && width === null) || body === null) {
     return null;
   }
-  return { id, head, body };
+  return width === null ? { id, head, body } : { id, head, width, body };
+}
+
+/** A diagram's set width: a positive integer (ADR-0065). */
+function readDiagramWidth(reader: Reader, at: string, value: unknown): number | null {
+  if (typeof value !== 'number' || !isDiagramWidth(value)) {
+    return fail(reader, at, 'is not a positive integer');
+  }
+  return value;
 }
 
 function readHead(reader: Reader, at: string, value: unknown): Head | null {

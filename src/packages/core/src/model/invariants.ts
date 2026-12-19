@@ -4,7 +4,7 @@ import type { Block, Content, Diagram, Id, Seq } from './types';
 
 /** One broken invariant. `invariant` is its number in 01-model 3. */
 export type Violation = {
-  readonly invariant: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+  readonly invariant: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
   /** Where: the id of the node the problem is on, when there is one. */
   readonly node?: Id;
   /** A developer-facing description, in English. */
@@ -12,7 +12,7 @@ export type Violation = {
 };
 
 /**
- * Checks invariants 1–7 of 01-model 3 and lists every violation (empty when the content is
+ * Checks invariants 1–8 of 01-model 3 and lists every violation (empty when the content is
  * valid). Header name rules are not invariants and are not checked here.
  */
 export function checkInvariants(content: Content): ReadonlyArray<Violation> {
@@ -90,6 +90,10 @@ export function checkInvariants(content: Content): ReadonlyArray<Violation> {
     if (content.diagrams.length > 1 && isBlank(diagram)) {
       report(7, `diagram ${diagram.id} has neither a header nor content`, diagram.id);
     }
+    // 8. A set width is a positive integer (ADR-0065).
+    if (diagram.width !== undefined && !isDiagramWidth(diagram.width)) {
+      report(8, `diagram ${diagram.id} has the width ${String(diagram.width)}`, diagram.id);
+    }
   }
   return found;
 }
@@ -104,6 +108,11 @@ export function assertInvariants(content: Content): void {
     const lines = violations.map((v) => `invariant ${String(v.invariant)}: ${v.message}`);
     throw new Error(`Document invariants broken:\n${lines.join('\n')}`);
   }
+}
+
+/** Whether a value can be a diagram's set width: a positive whole number of px (ADR-0065). */
+export function isDiagramWidth(value: number): boolean {
+  return Number.isInteger(value) && value > 0;
 }
 
 /** Whether a diagram has neither a header nor content: no header and one empty block. */

@@ -63,6 +63,11 @@ export type Diagram = {
   readonly id: Id;
   /** `null` means no header: the diagram has no kind and cannot be called. */
   readonly head: Head | null;
+  /**
+   * The set width in drawing px, a positive integer; left out for the automatic width (the
+   * widest line). A diagram is never drawn narrower than its smallest width (ADR-0065, UX LT3).
+   */
+  readonly width?: number;
   readonly body: Seq;
 };
 

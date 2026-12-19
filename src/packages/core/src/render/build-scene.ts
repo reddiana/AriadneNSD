@@ -468,21 +468,28 @@ function call(ctx: Painter, node: Extract<LayoutNode, { kind: 'call' }>): void {
       isRoundCap: false,
     });
   }
-  const runs: TextRun[] = [
-    { text: node.before, weight: 400 },
-    { text: node.name, weight: 600 },
-    { text: node.after, weight: 400 },
-  ].filter((run): run is TextRun => run.text !== '');
-  ctx.elements.push({
-    kind: 'text',
-    blockId: node.id,
-    x: box.x + padX + callBar,
-    y: baseline(box.y + padY, 0),
-    anchor: 'start',
-    fontSize: fontSizes.body,
-    fill: ctx.colors['text.primary'],
-    runs,
-    halo: null,
+  // A wrapped call has a line for each part of its words (ADR-0065).
+  const lines = node.lines ?? [node];
+  lines.forEach((words, index) => {
+    const runs: TextRun[] = [
+      { text: words.before, weight: 400 },
+      { text: words.name, weight: 600 },
+      { text: words.after, weight: 400 },
+    ].filter((run): run is TextRun => run.text !== '');
+    if (runs.length === 0) {
+      return;
+    }
+    ctx.elements.push({
+      kind: 'text',
+      blockId: node.id,
+      x: box.x + padX + callBar,
+      y: baseline(box.y + padY, index),
+      anchor: 'start',
+      fontSize: fontSizes.body,
+      fill: ctx.colors['text.primary'],
+      runs,
+      halo: null,
+    });
   });
 }
 

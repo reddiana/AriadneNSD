@@ -59,9 +59,9 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub 저장소',
   'whatsNew.title': '이 버전에서 바뀐 것',
   'whatsNew.body':
-    '0.10.7은 AriadneNSD를 검색으로 더 잘 찾게 합니다.\n' +
-    '- 환영 창 맨 위에 짧은 소개와 튜토리얼 · 갤러리 · 사용법 링크가 생김\n' +
-    '- Structorizer와 견주고 .nsd 파일을 여는 법을 알리는 페이지가 생김(영어 · 독일어)',
+    '0.11.0은 긴 글을 다루기 쉽게 합니다.\n' +
+    '- 블록에 글을 입력하는 동안 다이어그램이 글에 맞춰 바로 넓어짐\n' +
+    '- 다이어그램의 오른쪽 가장자리를 끌어 폭을 정하면 긴 글이 그 폭 안에서 줄바꿈됨(메뉴의 “자동 폭으로”로 되돌림)',
   'modal.close': '닫기',
   'contextMenu.label': '컨텍스트 메뉴',
   'dialog.label': '질문',

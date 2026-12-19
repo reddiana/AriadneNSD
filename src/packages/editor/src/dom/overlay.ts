@@ -11,6 +11,7 @@ import { screenIdIn } from '../model/shown-index';
 import type { EditField } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { selectedBlocks, selectedScreenIds } from '../state/selection';
+import type { WidthHandle } from './width-drag';
 
 /** The edit layer color tokens (visual design 3.4). */
 export type EditColors = Readonly<
@@ -74,6 +75,8 @@ export type OverlayInput = {
   readonly paper: string;
   /** The edit layer colors for the document's theme (`editColorsFor`). Default: light paper. */
   readonly edit?: EditColors;
+  /** The width handle to draw on a diagram's right edge (UX LT3). Default: none. */
+  readonly widthHandle?: WidthHandle | null;
 };
 
 /** The box a selection is drawn around, or `null`. */
@@ -372,6 +375,28 @@ function dropBar(
   ].join('');
 }
 
+/** The grip of a width handle: 4 x 28 px, 3px right of the diagram's right edge line. */
+const gripWidth = 4;
+const gripHeight = 28;
+
+/**
+ * A diagram's width handle (UX LT3, visual design 7.1): a rounded grip right of its right edge,
+ * vertically centered, in the muted color while the pointer is over the diagram; in the select
+ * color, with the right edge drawn 2px thick, while the pointer is on it or it is held.
+ */
+function widthGrip(box: Box, isActive: boolean, colors: EditColors): string {
+  const right = box.x + box.width;
+  const height = Math.min(gripHeight, box.height);
+  const color = isActive ? colors['edit.select'] : colors['edit.toggle'];
+  const grip = `<rect x="${n(right + 3)}" y="${n(box.y + (box.height - height) / 2)}" width="${n(gripWidth)}" height="${n(height)}" rx="2" fill="${color}"/>`;
+  if (!isActive) {
+    return grip;
+  }
+  // The edge line fills the pixel past `x + width` (visual design 9.1): 2px over it.
+  const edge = `<line x1="${n(right + 0.5)}" y1="${n(box.y)}" x2="${n(right + 0.5)}" y2="${n(box.y + box.height + 1)}" stroke="${color}" stroke-width="2"/>`;
+  return edge + grip;
+}
+
 /** The overlay's SVG content (the inside of the overlay `<svg>`). */
 export function overlayContent(input: OverlayInput): string {
   const parts: string[] = [];
@@ -412,6 +437,12 @@ export function overlayContent(input: OverlayInput): string {
   // The inline editor has its own outline: two are not drawn in one place (visual design 7.1).
   if (box !== null && input.isDragging !== true && (field === null || !overlaps(box, field))) {
     parts.push(insetRect(box, 0, 3, colors['edit.select']));
+  }
+  const handle = input.widthHandle ?? null;
+  const handleBox =
+    handle === null ? undefined : layout.diagrams.find((each) => each.id === handle.diagram)?.box;
+  if (handle !== null && handleBox !== undefined && input.isDragging !== true) {
+    parts.push(widthGrip(handleBox, handle.isActive, colors));
   }
   const drop = input.drop;
   if (drop !== null) {

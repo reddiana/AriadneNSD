@@ -121,7 +121,13 @@ export {
   sitePrefix,
 } from './model/site-folded';
 export { geometry } from './layout/geometry';
-export { defaultFoldName, foldLabel, headLabel, layout } from './layout/layout';
+export {
+  defaultFoldName,
+  foldLabel,
+  headLabel,
+  layout,
+  smallestDiagramWidth,
+} from './layout/layout';
 export type { ShownAt, ShownFold, ShownItem, ShownView, SiteRange } from './layout/shown';
 export {
   countBlocks,
@@ -231,6 +237,7 @@ export type {
   HeadKind,
   MoveDiagramArgs,
   NewDiagramArgs,
+  SetDiagramWidthArgs,
   SetHeadArgs,
   SetSettingsArgs,
 } from './commands/diagram';
@@ -240,6 +247,7 @@ export {
   editHead,
   moveDiagram,
   newDiagram,
+  setDiagramWidth,
   setHead,
   setSettings,
 } from './commands/diagram';

@@ -1,6 +1,6 @@
 // The inline editor (03-editor 3.4): the text area over a field of the diagram while its text is
 // edited, kept in step with the session's `editing`, and its keys.
-import type { Box, Locale } from '@ariadne-nsd/core';
+import type { Box, LayoutResult, Locale } from '@ariadne-nsd/core';
 import { blockTextPlace } from '@ariadne-nsd/core';
 
 import { formatMessage } from '../i18n/messages';
@@ -35,6 +35,8 @@ export type InlineEditorHost = {
 export class InlineEditor {
   readonly element: HTMLTextAreaElement;
   private shownEditing: Editing | null = null;
+  /** The layout the text area was placed by. */
+  private shownLayout: LayoutResult | null = null;
 
   constructor(
     document: Document,
@@ -60,9 +62,17 @@ export class InlineEditor {
     this.element.focus({ preventScroll: true });
   }
 
-  /** Shows, moves or hides the text area for the session's `editing`. */
+  /**
+   * Shows, moves or hides the text area for the session's `editing`. While the same field stays
+   * open, a new layout (the diagram grown with the typed text, UX LT2) only moves and sizes it.
+   */
   sync(editing: Editing | null): void {
+    const layout = this.host.session.state.layout;
     if (editing === this.shownEditing) {
+      if (editing !== null && layout !== this.shownLayout) {
+        this.place(editing.field);
+        this.fit();
+      }
       return;
     }
     this.shownEditing = editing;
@@ -75,20 +85,14 @@ export class InlineEditor {
       }
       return;
     }
-    const state = this.host.session.state;
-    const box = fieldBox(state.layout, editing.field) ?? { x: 0, y: 0, width: 120, height: 32 };
+    const box = this.place(editing.field);
     const style = editor.style;
-    style.left = `${String(box.x)}px`;
-    style.top = `${String(box.y)}px`;
-    style.width = `${String(Math.max(box.width, 60))}px`;
-    style.height = `${String(box.height)}px`;
     style.textAlign = this.isCentered(editing.field) ? 'center' : 'left';
     style.display = 'block';
     // A refused header name is drawn as an input that cannot be accepted (visual design 7.1).
     editor.classList.toggle('ans-is-rejected', editing.isRejected === true);
     editor.placeholder = this.placeholderOf(editing.field);
     editor.value = editing.text;
-    editor.dataset.minHeight = String(box.height);
     editor.focus({ preventScroll: true });
     switch (editing.caret) {
       case 'selectAll':
@@ -122,10 +126,30 @@ export class InlineEditor {
     return node !== undefined && blockTextPlace(node)?.align === 'center';
   }
 
+  /** Puts the text area over the field's box in the session's layout now. */
+  private place(field: EditField): Box {
+    const layout = this.host.session.state.layout;
+    this.shownLayout = layout;
+    const box = fieldBox(layout, field) ?? { x: 0, y: 0, width: 120, height: 32 };
+    const editor = this.element;
+    editor.style.left = `${String(box.x)}px`;
+    editor.style.top = `${String(box.y)}px`;
+    editor.dataset.minWidth = String(Math.max(box.width, 60));
+    editor.dataset.minHeight = String(box.height);
+    return box;
+  }
+
+  /**
+   * At least the field's box, and as large as the text: what the layout does not grow ahead (the
+   * empty default cell, a clashing header name) still shows whole while it is typed.
+   */
   private fit(): void {
     const editor = this.element;
+    const minWidth = Number(editor.dataset.minWidth ?? '0');
     const minHeight = Number(editor.dataset.minHeight ?? '0');
+    editor.style.width = `${String(minWidth)}px`;
     editor.style.height = `${String(minHeight)}px`;
+    editor.style.width = `${String(Math.max(minWidth, editor.scrollWidth))}px`;
     editor.style.height = `${String(Math.max(minHeight, editor.scrollHeight))}px`;
   }
 
@@ -191,6 +215,8 @@ export class InlineEditor {
       'input',
       () => {
         this.fit();
+        // The diagram grows with the text while it is typed (UX LT2); the next frame draws it.
+        session.previewEditing(editor.value);
       },
       { signal },
     );

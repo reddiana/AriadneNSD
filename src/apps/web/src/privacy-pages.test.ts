@@ -95,7 +95,9 @@ describe('privacy pages', () => {
     expect(styles[0]).not.toMatch(/url\(|@import/);
     for (const page of pages) {
       expect(page.html).not.toMatch(/<script/i);
-      expect(page.html).not.toMatch(/<(img|iframe|link)[^>]+(src|href)="https?:/i);
+      // rel="canonical" names the page's own address for search engines; the browser fetches nothing.
+      const fetched = page.html.replace(/<link rel="canonical"[^>]*>/g, '');
+      expect(fetched).not.toMatch(/<(img|iframe|link)[^>]+(src|href)="https?:/i);
       expect(page.html).not.toMatch(/<link rel="stylesheet"/);
     }
   });

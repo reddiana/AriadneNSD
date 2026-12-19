@@ -60,6 +60,7 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'command.diagram.newEvent': 'Neues Ereignisdiagramm',
   'command.diagram.newMethod': 'Neues Methodendiagramm',
   'command.diagram.delete': 'Diagramm löschen',
+  'command.diagram.autoWidth': 'Automatische Breite',
   'command.block.wrap.if': 'Mit Verzweigung umschließen',
   'command.block.wrap.case': 'Mit Fallauswahl umschließen',
   'command.block.wrap.while': 'Mit While-Schleife umschließen',
@@ -156,6 +157,8 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'reason.methodHasCallers':
     'Diese Methode wird noch aufgerufen und lässt sich daher nicht in ein Ereignis umwandeln.',
   'reason.lastDiagram': 'Das ist das einzige Diagramm und lässt sich nicht löschen.',
+  'reason.autoWidth':
+    'Dieses Diagramm hat schon die automatische Breite. Ziehen Sie den rechten Rand, um eine festzulegen.',
   'reason.readOnly': 'Nur ansehen: Dieses Dokument lässt sich hier nicht ändern.',
   'reason.nothingSelected': 'Wählen Sie zuerst einen Block.',
   'reason.selectOneBlock': 'Wählen Sie einen einzelnen Block.',

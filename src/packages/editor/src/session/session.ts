@@ -27,8 +27,10 @@ import {
   headName,
   pathSeparator,
   renderDoc,
+  setDiagramWidth,
   settleSiteFolds,
   siteFoldOf,
+  smallestDiagramWidth,
   untimed,
 } from '@ariadne-nsd/core';
 
@@ -58,7 +60,7 @@ import type { After, Opening } from './after';
 import { parentSelection } from '../navigation/shown-selection';
 import { touchedSelection } from './after';
 import { callName, callParts } from './call-names';
-import { blockField, createdBodyCell, createdField, fieldText } from './fields';
+import { blockField, createdBodyCell, createdField, fieldText, writeField } from './fields';
 import type { Timers } from './key-reader';
 import { KeyReader, keyHintTitle } from './key-reader';
 import { TextEditing } from './text-editing';
@@ -121,6 +123,16 @@ function settled(doc: Doc): Doc {
 export class EditorSession {
   private current: EditorState;
   private rendered: Rendering;
+  /**
+   * The rendering of the text being typed (`previewEditing`), not of the document, or `null`. It
+   * is drawn until the inline editor closes; then the document is drawn again.
+   */
+  private previewed: Rendering | null = null;
+  /**
+   * Whether what is drawn is a diagram width being dragged (`previewDiagramWidth`), not the
+   * document. It stays until the drag ends (`commitDiagramWidth`, `cancelDiagramWidth`).
+   */
+  private isWidthPreviewed = false;
   private indexed: DocIndex;
   private treeCache: ContainerTree | null = null;
   private shownCache: ShownIndex | null = null;
@@ -227,7 +239,16 @@ export class EditorSession {
     };
   }
 
-  private setState(state: EditorState): void {
+  private setState(next: EditorState): void {
+    let state = next;
+    if (this.previewed !== null && state.editing === null) {
+      // The inline editor closed: what is drawn is the document again, not the typed text.
+      if (this.rendered === this.previewed) {
+        this.rendered = this.render(state.doc);
+        state = { ...state, layout: this.rendered.layout };
+      }
+      this.previewed = null;
+    }
     this.current = state;
     this.time('notify', () => {
       for (const listener of [...this.listeners]) {
@@ -724,6 +745,85 @@ export class EditorSession {
   /** Closes the inline editor without running anything. */
   cancelEditing(): void {
     this.text.cancelEditing();
+  }
+
+  /**
+   * While typing, lays out and draws the document as if the inline editor's text were taken, so
+   * the block and the diagram grow with it (UX LT2). Nothing is committed: no undo step, no dirty
+   * mark. A text the field would refuse (a clashing header name) leaves the last drawing.
+   */
+  previewEditing(text: string): void {
+    const editing = this.current.editing;
+    // The empty default cell makes a branch with new ids when it closes; it is not drawn ahead.
+    if (editing === null || this.current.readOnly || editing.field.kind === 'missingDefault') {
+      return;
+    }
+    const result = writeField(this.current.doc.content, editing, text, () => this.ids());
+    if (result !== null && !result.ok) {
+      return;
+    }
+    const doc =
+      result === null ? this.current.doc : { ...this.current.doc, content: result.content };
+    this.previewed = this.render(doc);
+    this.rendered = this.previewed;
+    this.setState({ ...this.current, layout: this.rendered.layout });
+  }
+
+  // The width of a diagram (UX LT3, ADR-0065).
+
+  /**
+   * The narrowest a diagram can be drawn (every text cell holds six characters), or `null` when
+   * there is no such diagram. Dragging its edge stops here.
+   */
+  smallestDiagramWidth(diagram: Id): number | null {
+    return smallestDiagramWidth(this.current.doc, diagram);
+  }
+
+  /**
+   * While the edge of a diagram is dragged, lays out and draws the document as if the diagram
+   * were `width` wide (`null`: the automatic width). Nothing is committed: no undo step, no dirty
+   * mark (like `previewEditing`, UX LT2).
+   */
+  previewDiagramWidth(diagram: Id, width: number | null): void {
+    if (this.current.readOnly) {
+      return;
+    }
+    const result = setDiagramWidth(this.current.doc.content, { diagram, width });
+    if (!result.ok) {
+      return;
+    }
+    this.rendered = this.render({ ...this.current.doc, content: result.content });
+    this.isWidthPreviewed = true;
+    this.setState({ ...this.current, layout: this.rendered.layout });
+  }
+
+  /**
+   * Sets a diagram's width in one undo step (`null`: the automatic width), ending a drag's
+   * preview. The width it already has leaves no step. Returns whether the content changed.
+   */
+  commitDiagramWidth(diagram: Id, width: number | null): boolean {
+    const wasPreviewed = this.isWidthPreviewed;
+    this.isWidthPreviewed = false;
+    const result = setDiagramWidth(this.current.doc.content, { diagram, width });
+    if (result.ok && result.content === this.current.doc.content) {
+      if (wasPreviewed) {
+        this.rerender();
+      }
+      return false;
+    }
+    const isApplied = this.commit(result, { selection: 'keep' });
+    if (!isApplied && wasPreviewed) {
+      this.rerender();
+    }
+    return isApplied;
+  }
+
+  /** Ends a drag's preview without changing anything: the document is drawn again. */
+  cancelDiagramWidth(): void {
+    if (this.isWidthPreviewed) {
+      this.isWidthPreviewed = false;
+      this.rerender();
+    }
   }
 
   // Keys (03-editor 4), in `key-reader.ts`.

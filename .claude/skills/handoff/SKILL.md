@@ -1,13 +1,18 @@
 ---
 name: handoff
-description: Hand a reading-heavy task to Gemini (Antigravity CLI, run by the user themself) through files in ~/ai-handoff, then read Gemini's answer — to save Claude tokens. Use when the user says "제미나이에게 넘겨", "핸드오프", "handoff", "agy한테 시켜", "답 왔어", "제미나이 답 왔어", or when you are about to read very large material (a whole codebase, long logs, thousands of lines, many files) — then offer this first.
+description: Hand a reading-heavy task or a review to Gemini (Antigravity CLI) through files in ~/ai-handoff — you run `agy -p "/handoff"` yourself (headless) and read Gemini's answer; implementation batches are still run by the user. Saves Claude tokens and gives a second opinion from another model family. Use when the user says "제미나이에게 넘겨", "핸드오프", "handoff", "agy한테 시켜", "답 왔어", "제미나이 답 왔어", or when you are about to read very large material (a whole codebase, long logs, thousands of lines, many files), before merging a branch, or after drafting text users will read — then run it.
 ---
 
-# Handoff to Gemini (user-operated agy)
+# Handoff to Gemini (agy)
 
-The user pays for Google AI Pro and wants to save Claude tokens by letting Gemini do bulk reading. Google's terms do
-not allow third-party tools to drive agy on consumer plans, so **never run `agy` yourself** (no Bash/PowerShell, no
-terminal tab, no scheduled job, no watcher). You only write and read files; the user runs agy and types `/handoff`.
+The user pays for Google AI Pro and wants to save Claude tokens by letting Gemini do bulk reading, and to get a second
+opinion from another model family. Antigravity's terms (§6, read 2026-12-19) allow using the unmodified CLI in headless
+mode and calling it from another harness, so for `summarize` · `review` · `question` **you run agy yourself** with
+`agy -p "/handoff"` (→ "Running agy" below). For `mode: implement` the user still runs agy and types `/handoff`.
+
+Never: read or reuse agy's credentials (OAuth tokens, files under `~/.gemini` other than the handoff skill), modify or
+bypass agy, use `--dangerously-skip-permissions`, run agy in a loop, from a scheduled job or a watcher, or use it as a
+raw model proxy (a request is always a task through the handoff files).
 
 Shared folder: `~/ai-handoff/`
 - `request.md` — what you ask; `response.md` — Gemini's answer; `attachments\` — diffs/logs; `archive\` — finished pairs.
@@ -17,9 +22,14 @@ What Gemini reads goes to Google. Ask before handing over personal/customer data
 
 ## When to offer it
 
-Offer (one line, e.g. "이건 Gemini에게 넘기면 토큰을 아낄 수 있어요. 넘길까요?") when the next step means reading a lot:
-summarizing a codebase or many files, long logs, long documents, a first pass review of a big diff. Don't offer it for
-small reads, for anything that needs running code, or for writing/editing — those stay with you.
+Without asking, run it for (one line to the user, e.g. "Gemini에게 검토를 맡깁니다"):
+- a review of a branch before merge (a different model family looks at the diff);
+- text users will read (README, site, guides, promotion, foreign-language text) once your draft is done;
+- bulk reading: summarizing a codebase or many files, long logs, long documents, a first pass over a big diff.
+Don't use it for small reads, for anything that needs running code, or for writing/editing — those stay with you.
+
+Limit: **at most 2 agy calls per task** — the request and one follow-up (`--conversation`). Re-reviewing after your
+fixes, a third call, or more than 5 calls in one session: ask the user first.
 
 Exception, `mode: implement`: offer it when an implementation batch is already **decided** (an ADR or spike doc exists,
 the steps are mechanical) and writing it would cost many Claude tokens. agy then writes code in a separate git worktree.
@@ -29,11 +39,12 @@ cleanup of large docs (keep that for a Claude-side Sonnet session), and tell agy
 Ask the user for the remaining quota (`/usage`) before sizing it. (One 2-5 request with code + four big docs used 70%
 of the 5-hour limit on Gemini 4 Carbon.)
 
-## Choosing the model (the user switches it in agy with `/model`)
+## Choosing the model
 
-agy's model is a per-session setting: the agy-side skill cannot switch it, and you cannot see the quota (you never run
-agy). So you recommend a model in the request and in your message; the user picks it with `/model` and checks quota
-with `/usage` (it can lag; restarting agy refreshes it). Claude models in agy use a separate Google quota pool from
+When you run agy, you pick the model with `--model <id>` (`agy models` lists ids, e.g. `gemini-4-hydrogen-low`,
+`gemini-4-neon-medium`, `gemini-4-carbon-high`) and check the quota first with `agy usage` (if the Gemini five-hour
+limit is under 20%, tell the user and wait or do it Claude-side). For `mode: implement` the user picks the model in agy
+with `/model` and checks `/usage`; you recommend it in the request and in your message. Claude models in agy use a separate Google quota pool from
 the Gemini models, but that pool is small and Claude tokens cost far more of it: one small request (a single test
 file) on Claude Sonnet 5.5 medium used 60% of the 5-hour limit and 30% of the weekly limit, while a much bigger request
 on Gemini 4 Carbon used 70% of the 5-hour limit. So **use only Gemini models in agy**; work that needs a Claude model
@@ -98,16 +109,37 @@ quota level, take it into account.
    Before handing over, create the worktree (reuse it if it already exists):
    `git -C <project> worktree add <project>\.claude\worktrees\agy-<short-name> -b <branch> main`.
    Path form: `<project>\.claude\worktrees\agy-<short-name>`. Check that `git -C <worktree> status` is clean.
-5. Delete any old `response.md`, then put `/handoff` on the clipboard: `Set-Clipboard '/handoff'`.
-6. Tell the user, briefly, naming the model:
+5. Delete any old `response.md`.
+6. `summarize` · `review` · `question`: run agy (→ "Running agy"), then go on to "Receiving the answer".
+7. `implement` only: put `/handoff` on the clipboard (`Set-Clipboard '/handoff'`) and tell the user, briefly, naming
+   the model:
    "agy에서 `/model` → **<model>** 선택(Gemini 쿼타가 부족하면 <alternative>) 후 `/handoff` 를 붙여넣어 실행하세요
    (클립보드에 복사해 뒀어요). 끝나면 '답 왔어'라고 알려주세요."
-   For a review say "Claude 모델은 고르지 마세요" instead of offering a Claude alternative.
    Then end your turn; don't wait or poll.
+
+## Running agy
+
+Run it with the **PowerShell** tool (Git Bash rewrites `"/handoff"` into a Windows path; in Bash prefix
+`MSYS_NO_PATHCONV=1`), from `~/ai-handoff`, giving the project folder as a workspace:
+
+```powershell
+Set-Location $HOME\ai-handoff; agy -p "/handoff" --model <id> --mode accept-edits --output-format json --print-timeout 900s --add-dir <project> > attachments\<request-id>-stdout.json
+```
+
+- `--mode accept-edits` lets agy write `response.md` without a prompt; the agy-side skill keeps the project read-only.
+- A review of a small file took about 40 s (2026-12-19, Gemini 4 Neon low). For long reads use `run_in_background` and
+  wait for the exit notice; don't poll.
+- stdout is one JSON object: `status` (`SUCCESS` or an error), `conversation_id`, `response` (agy's chat line only —
+  the answer is in `response.md`), `duration_seconds`, `usage`. If `status` isn't `SUCCESS` or `response.md` is
+  missing, tell the user and stop; don't retry on your own.
+- If agy asks to sign in, the user runs `agy login` themself.
+- Follow-up (the second and last call): ask a short question about the answer in the same conversation; the answer
+  comes in stdout `response`, not in a file:
+  `agy -p "<question; answer in Korean, at most N lines>" --conversation <conversation_id> --model <id> --output-format json`
 
 ## Receiving the answer ("답 왔어")
 
-1. Read `response.md`. If missing, or its `request-id` differs from request.md, say so and stop. If it has only
+1. After agy exits (or the user says "답 왔어" for implement), read `response.md`. If missing, or its `request-id` differs from request.md, say so and stop. If it has only
    `status: in-progress`, agy is still working (or was cut off): say so and stop. (agy writes that line first and
    refuses a second `/handoff` for the same request-id, so a rerun does not redo the task.)
    Note its `model:` line (self-reported by the model, so approximate). If a review was done by a Claude model, tell
