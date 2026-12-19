@@ -286,15 +286,15 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 
 ### [단위] `packages/core/src/commands/diagram-width.test.ts`
 
-The set width of a diagram (ADR-0065, UX LT3). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT3]].
+다이어그램의 정한 폭(ADR-0065, UX LT3). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT3]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3097 | sets a width, and null returns to the automatic width by leaving the key out | [[ux-decisions\|UX LT3]] |
-| T-3098 | the same width leaves the content as it is | [[ux-decisions\|UX LT3]] |
-| T-3099 | a width that is not a positive integer, or a diagram that is not there, is refused | - |
-| T-3100 | 01-model 3: invariant 8 holds a set width to a positive integer | - |
-| T-3101 | a pasted diagram keeps the width of the copy | [[ux-decisions\|UX HC1]] |
+| T-3097 | 폭을 정하고, null이면 키를 빼서 자동 폭으로 돌아간다 | [[ux-decisions\|UX LT3]] |
+| T-3098 | 같은 폭이면 내용은 그대로 둔다 | [[ux-decisions\|UX LT3]] |
+| T-3099 | 양의 정수가 아닌 폭이나 없는 다이어그램은 거절한다 | - |
+| T-3100 | 01-model 3: 불변식 8은 정한 폭을 양의 정수로 제한한다 | - |
+| T-3101 | 붙여넣은 다이어그램은 복사한 것의 폭을 지킨다 | [[ux-decisions\|UX HC1]] |
 
 ^t-packages-core-src-commands-diagram-width-test-ts
 
@@ -1125,7 +1125,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-0613 | 캔버스를 떠나면 기다리던 첫 키를 버린다 | - |
 | T-0614 | DR-0009: `Esc`는 `Enter`처럼 적은 대로 편집을 완료하고, 포커스를 캔버스로 되돌린다 | - |
 | T-2546 | Esc로 편집을 마친 뒤 캔버스의 다음 Esc는 알리기만 한다 | [[ux-decisions\|UX ES1]] |
-| T-3091 | typing in the editor changes the layout the session draws, not the document | [[ux-decisions\|UX LT2]] |
+| T-3091 | 편집기에서 입력하면 세션이 그리는 레이아웃이 바뀌고, 문서는 바뀌지 않는다 | [[ux-decisions\|UX LT2]] |
 | T-0615 | `Shift`+`Enter`는 줄바꿈이고, IME 조합을 끝내는 `Enter`는 편집 완료가 아니다 | - |
 | T-0616 | 편집기에서 친 키는 캔버스로 전달되지 않는다 | - |
 | T-0617 | 텍스트를 입력하는 중의 `F1`은 편집을 완료하고 커맨드 팔레트를 연다 | - |
@@ -1259,14 +1259,14 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [단위] `packages/editor/src/dom/width-drag.test.ts`
 
-The width handle on a diagram's right edge (UX LT3) as DOM events. Vitest + happy-dom · 테스트 4개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT3]].
+다이어그램 오른쪽 가장자리의 폭 핸들(UX LT3), DOM 이벤트로. Vitest + happy-dom · 테스트 4개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT3]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3125 | over the right edge the cursor resizes; dragging it narrows the diagram, and letting go is one undo step | [[ux-decisions\|UX LT3]] |
-| T-3126 | the drag stops at the smallest width, and Esc puts the width back | [[ux-decisions\|UX LT3]] |
-| T-3127 | a double click on the handle returns to the automatic width | [[ux-decisions\|UX LT3]] |
-| T-3128 | the overlay draws the grip in the muted color on hover, in the select color with the edge when active | [[ux-decisions\|UX LT3]] |
+| T-3125 | 오른쪽 가장자리 위에서는 커서가 크기 조절로 바뀌고, 끌면 다이어그램이 좁아지며, 놓으면 실행 취소 한 단계다 | [[ux-decisions\|UX LT3]] |
+| T-3126 | 드래그는 최소 폭에서 멈추고, `Esc`를 누르면 폭이 되돌아간다 | [[ux-decisions\|UX LT3]] |
+| T-3127 | 핸들을 더블 클릭하면 자동 폭으로 돌아간다 | [[ux-decisions\|UX LT3]] |
+| T-3128 | 오버레이는 마우스를 올리면 그립을 흐린 색으로, 활성이면 가장자리와 함께 선택 색으로 그린다 | [[ux-decisions\|UX LT3]] |
 
 ^t-packages-editor-src-dom-width-drag-test-ts
 
@@ -1555,16 +1555,16 @@ The width handle on a diagram's right edge (UX LT3) as DOM events. Vitest + happ
 
 ### [단위] `packages/editor/src/session/diagram-width.test.ts`
 
-Setting a diagram's width by dragging its edge (UX LT3). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT3]].
+가장자리를 끌어 다이어그램의 폭 정하기(UX LT3). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT3]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3119 | dragging previews the width and changes nothing in the document | [[ux-decisions\|UX LT3]] |
-| T-3120 | letting go sets the width in one undo step; undo gives the automatic width back | [[ux-decisions\|UX LT3]] |
-| T-3121 | cancelling a drag, or letting go at the same width, draws the document again with no step | [[ux-decisions\|UX LT3]] |
-| T-3122 | typing in a diagram with a set width wraps inside it instead of widening (UX LT2) | [[ux-decisions\|UX LT3]] |
-| T-3123 | "Automatic Width" removes a set width and is refused without one | [[ux-decisions\|UX LT3]] |
-| T-3124 | the smallest width stops a drag; a read-only document is not previewed | [[ux-decisions\|UX LT3]] |
+| T-3119 | 드래그하는 동안 폭을 미리 보이고, 문서는 바꾸지 않는다 | [[ux-decisions\|UX LT3]] |
+| T-3120 | 놓으면 실행 취소 한 단계로 폭이 정해지고, 실행 취소하면 자동 폭으로 돌아간다 | [[ux-decisions\|UX LT3]] |
+| T-3121 | 드래그를 취소하거나 같은 폭에서 놓으면 단계 없이 문서대로 다시 그린다 | [[ux-decisions\|UX LT3]] |
+| T-3122 | 폭을 정한 다이어그램에서 입력하면 넓어지는 대신 그 안에서 줄바꿈한다(UX LT2) | [[ux-decisions\|UX LT3]] |
+| T-3123 | "자동 폭으로"는 정한 폭을 없애고, 정한 폭이 없으면 거절한다 | [[ux-decisions\|UX LT3]] |
+| T-3124 | 최소 폭에서 드래그가 멈추고, 보기 전용 문서는 미리 보이지 않는다 | [[ux-decisions\|UX LT3]] |
 
 ^t-packages-editor-src-session-diagram-width-test-ts
 
@@ -1603,15 +1603,15 @@ Esc는 누를 때마다 한 단계 바깥, 선택한 것을 담은 블록을 선
 
 ### [단위] `packages/editor/src/session/preview-editing.test.ts`
 
-While the inline editor is open, the diagram grows with the typed text (UX LT2). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT2]].
+인라인 편집기가 열린 동안 다이어그램이 입력한 텍스트에 맞춰 넓어진다(UX LT2). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT2]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3092 | typing a long text widens the block and the diagram, and changes nothing in the document | [[ux-decisions\|UX LT2]] |
-| T-3093 | accepting the text gives one undo step and the layout that was previewed | [[ux-decisions\|UX LT2]] |
-| T-3094 | closing with the text as it opened draws the document again | [[ux-decisions\|UX LT2]] |
-| T-3095 | a header name that clashes keeps the last drawing; closing draws the document | [[ux-decisions\|UX LT2]] |
-| T-3096 | the empty default cell is not previewed | [[ux-decisions\|UX LT2]] |
+| T-3092 | 긴 텍스트를 입력하면 블록과 다이어그램이 넓어지고, 문서는 바꾸지 않는다 | [[ux-decisions\|UX LT2]] |
+| T-3093 | 텍스트를 확정하면 실행 취소 한 단계가 되고, 미리 보던 레이아웃이 그대로 쓰인다 | [[ux-decisions\|UX LT2]] |
+| T-3094 | 연 때와 같은 텍스트로 닫으면 문서대로 다시 그린다 | [[ux-decisions\|UX LT2]] |
+| T-3095 | 이름이 중복되는 헤더는 마지막 렌더링을 유지하고, 닫으면 문서대로 다시 그린다 | [[ux-decisions\|UX LT2]] |
+| T-3096 | 빈 default 칸은 미리 보이지 않는다 | [[ux-decisions\|UX LT2]] |
 
 ^t-packages-editor-src-session-preview-editing-test-ts
 
@@ -2908,14 +2908,14 @@ Structorizer의 쉼표 텍스트. 속성 기반 (fast-check) · 테스트 7개.
 
 ### [단위] `packages/core/src/format/diagram-width.test.ts`
 
-A diagram's set width in the model file. Vitest · 테스트 4개.
+모델 파일에 적는 다이어그램의 정한 폭. Vitest · 테스트 4개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3102 | 01-file-format 3.3: a set width reads into the model and is written between head and body | - |
-| T-3103 | 01-file-format 3.3: without a width the key is left out and the model has none | - |
-| T-3104 | 01-file-format 3.3: a width that is not a positive integer is refused as damaged | - |
-| T-3105 | 01-file-format 5: the migration from version 3 to 4 changes only the version, and a version 3 file opens | - |
+| T-3102 | 01-file-format 3.3: 정한 폭은 모델로 읽고, head와 body 사이에 쓴다 | - |
+| T-3103 | 01-file-format 3.3: 폭이 없으면 키를 쓰지 않고, 모델에도 폭이 없다 | - |
+| T-3104 | 01-file-format 3.3: 양의 정수가 아닌 폭은 손상된 파일로 거절한다 | - |
+| T-3105 | 01-file-format 5: 버전 3에서 4로의 마이그레이션은 버전만 바꾸고, 버전 3 파일도 열린다 | - |
 
 ^t-packages-core-src-format-diagram-width-test-ts
 
@@ -3089,7 +3089,7 @@ SVG 파일 · 순수 SVG(R-EXP-02) · 그림 지문 검사(R-FMT-09). Vitest · 
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2769 | the current format version is 3 or later, which knows the Try block | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2769 | 현재 파일 형식 버전은 Try 블록을 아는 3 이상이다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2770 | catch들과 finally를 가진 Try는 파싱하고 직렬화하면 같은 JSON이 된다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2771 | finally가 없는 Try는 finally를 쓰지 않고, 다시 읽으면 없음이다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2772 | 잘못된 모양의 Try는 거절된다 | [[01-requirements#^r-blk\|R-BLK-16]] |
@@ -3376,23 +3376,23 @@ Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. V
 
 ### [단위] `packages/core/src/layout/diagram-width.test.ts`
 
-Layout of a diagram with a set width (ADR-0065, UX LT3). Vitest · 테스트 13개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT3]].
+폭을 정한 다이어그램의 레이아웃(ADR-0065, UX LT3). Vitest · 테스트 13개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT3]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3106 | text wraps between words, and a continuation line starts two spaces in | [[ux-decisions\|UX LT3]] |
-| T-3107 | a word wider than the cap breaks between characters | [[ux-decisions\|UX LT3]] |
-| T-3108 | the user’s line breaks stay, a short line is not touched, no cap wraps nothing | [[ux-decisions\|UX LT3]] |
-| T-3109 | wrapped pieces point back into the line, spaces at a break dropped | - |
-| T-3110 | a set width as wide as the automatic one changes nothing | [[01-requirements#^r-fmt\|R-FMT-03]] |
-| T-3111 | the diagram is exactly the set width and its text wraps inside it | [[ux-decisions\|UX LT3]] |
-| T-3112 | a set width wider than the text leaves room, as a fixed width (M116 F1) | [[ux-decisions\|UX LT3]] |
-| T-3113 | narrowing an If shrinks the wider branch first (M116 D1) | [[ux-decisions\|UX LT3]] |
-| T-3114 | the width is shared widest first among the columns of a Case | [[ux-decisions\|UX LT3]] |
-| T-3115 | water-filling cuts the widest down to a level and hands out the px left one by one | - |
-| T-3116 | a set width below the smallest draws the diagram at its smallest width | [[ux-decisions\|UX LT3]] |
-| T-3117 | a call block wraps, keeping the bold name in its line | [[ux-decisions\|UX LT3]] |
-| T-3118 | a branch label does not wrap but is cut with an ellipsis | [[ux-decisions\|UX LT3]] |
+| T-3106 | 텍스트는 단어 사이에서 줄바꿈하고, 이어지는 줄은 두 칸 들여 시작한다 | [[ux-decisions\|UX LT3]] |
+| T-3107 | 상한보다 넓은 단어는 글자 사이에서 줄바꿈한다 | [[ux-decisions\|UX LT3]] |
+| T-3108 | 사용자가 넣은 줄바꿈은 남고, 짧은 줄은 건드리지 않으며, 상한이 없으면 줄바꿈하지 않는다 | [[ux-decisions\|UX LT3]] |
+| T-3109 | 줄바꿈한 조각은 원래 줄의 위치를 가리키고, 줄바꿈 자리의 공백은 버린다 | - |
+| T-3110 | 자동 폭과 같은 정한 폭은 아무것도 바꾸지 않는다 | [[01-requirements#^r-fmt\|R-FMT-03]] |
+| T-3111 | 다이어그램은 정한 폭 그대로이고, 텍스트는 그 안에서 줄바꿈한다 | [[ux-decisions\|UX LT3]] |
+| T-3112 | 텍스트보다 넓게 정한 폭은 고정 폭으로서 남는 공간을 둔다(M116 F1) | [[ux-decisions\|UX LT3]] |
+| T-3113 | If를 좁히면 더 넓은 분기부터 줄어든다(M116 D1) | [[ux-decisions\|UX LT3]] |
+| T-3114 | 폭은 Case의 열 사이에서 가장 넓은 열부터 나눈다 | [[ux-decisions\|UX LT3]] |
+| T-3115 | 워터필링은 가장 넓은 것을 한 수준까지 깎고, 남는 px를 하나씩 나눠 준다 | - |
+| T-3116 | 최소 폭보다 좁게 정한 폭은 다이어그램을 최소 폭으로 그린다 | [[ux-decisions\|UX LT3]] |
+| T-3117 | 호출 블록은 줄바꿈하되, 굵은 이름은 그 줄에 그대로 둔다 | [[ux-decisions\|UX LT3]] |
+| T-3118 | 분기 라벨은 줄바꿈하지 않고 말줄임표로 자른다 | [[ux-decisions\|UX LT3]] |
 
 ^t-packages-core-src-layout-diagram-width-test-ts
 
