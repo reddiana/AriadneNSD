@@ -2,12 +2,11 @@
 title: "Two Sum: X · Bluesky 글 초안"
 tags:
   - plan
-draft: true
 ---
 
 # Two Sum: X · Bluesky 글 초안
 
-지난 순서도 Shorts(2026-12-11)처럼 같은 동영상을 X(영어)와 Bluesky(독일어)에 직접 붙여 올린다. 아직 올리지 않음. 첫 시험의 계획([[promotion#리트코드 초보자 (2026-12-15)]])에는 Shorts와 풀이 글만 있었으나, 메인테이너가 이 영상은 X · Bluesky에도 올리려던 것이라고 짚음(2026-12-20).
+지난 순서도 Shorts(2026-12-11)처럼 같은 동영상을 X(영어)와 Bluesky(독일어)에 직접 붙여 올렸다(2026-12-20, [X](https://x.com/AriadneNSD/status/2134370207145869614) · [Bluesky](https://bsky.app/profile/ariadnensd.com/post/3n52an3efls2f)). 첫 시험의 계획([[promotion#리트코드 초보자 (2026-12-15)]])에는 Shorts와 풀이 글만 있었으나, 메인테이너가 이 영상은 X · Bluesky에도 올리려던 것이라고 짚음(2026-12-20).
 
 - 동영상: `diary/assets/2026-12-20-youtube-two-sum-bgm.mp4`(소리 넣은 판, 27.4초). Bluesky는 지난번처럼 파일 선택 창 대신 붙여넣기로 붙인다
 - 공유 링크는 지난번에 빠뜨려 다시 올렸던 일이 있으니 꼭 넣는다. X는 주소를 23자로 센다. Bluesky 웹은 긴 주소를 줄여 보이고 줄인 것으로 센다(지난 글들에서 확인)
