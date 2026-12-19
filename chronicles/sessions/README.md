@@ -247,3 +247,4 @@ updated: 2026-12-02
 - [[2026-12-19-02-muse-mail-and-0-11-release|2026-12-19 상황실: 뮤즈 메일 검토와 0.11.0 릴리즈]]
 - [[2026-12-20-01-leetcode-two-sum|2026-12-20 회의실: 리트코드 초보자 시험(Two Sum) 올림]]
 - [[2026-12-20-02-vault-cleanup-and-account-check|2026-12-20 상황실: 보관함 정리, 계정 기기 확인, 리트코드 merge]]
+- [[2026-12-20-04-gemini-mail-and-comment-room|2026-12-20 상황실: Gemini의 정리 메일, 주석을 코드 위로 옮기는 회의실]]

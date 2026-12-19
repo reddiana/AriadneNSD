@@ -2,7 +2,7 @@
 title: Outbox
 tags:
   - plan
-updated: 2026-12-19
+updated: 2026-12-20
 draft: false
 ---
 
@@ -50,6 +50,11 @@ draft: false
 - `pnpm --filter @ariadne-nsd/web doc-shots`를 PC에서 돌려, 클라우드에서 찍은 두 그림의 글꼴을 맞출지 → [[2026-12-05-10-docs-sync-ux]]
 
 ## 확인해 주세요
+
+### 2026-12-20, 주무시는 동안 맡기신 것
+
+- 갤러리 주석을 코드 위 줄로 옮긴 것과, 갤러리 17개 · 미로 찾기의 블록 텍스트 언어를 Python으로 둔 것(상황실이 정함): 개발 서버로 써 보시고 좋다고 하시면 merge합니다. 서버는 상황실이 띄워 드립니다 → [[2026-12-20-04-gemini-mail-and-comment-room]]
+- Gemini의 정리 메일: agentchattr 같은 자동 왕복은 쓰지 않고 지금의 `handoff` 방식을 그대로 두기로 추천 → [[2026-12-20-04-gemini-mail-and-comment-room]]
 
 ### 2026-12-19, 다이어그램의 폭(LT3)을 만들며 에이전트가 정한 것
 
