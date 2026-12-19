@@ -90,7 +90,7 @@ I made AriadneNSD, the free NS diagram editor used above. This post was written 
 
 [그림: two-sum-pair.png]
 
-오른쪽은 같은 로직의 플로차트입니다(같은 축척).
+오른쪽은 같은 로직의 플로차트다(같은 축척).
 
 AriadneNSD로 [편집하기](https://ariadnensd.com/#ns1.d.jZJNasMwEIWvIt6qAaWQ_oIhJ-gyS-OFEo0TUWsUpHEaE7ztumfsSVo5CS4NpN0JMe_7ngYdwMYTCshbmKbW33K6Tbs1NHyw1KA4oA7RG0EBE52xTFNOFho7iskFRjHTSCTieJ3yuNBeXhxbFNh2sgkMDdnQILFUm7YRaGzI2IV0zaB20hA0mrAywwUxeg3rzDoan1CUB7jMs7NTMntejw5Psgm5T_Ye37Fo_Q23PmklJq5JJpm2DLYbSctMOhG2MawopRGRiFjN1aFHr8_zd-N8HeI4W4eonFZ75VgRt56iERrsE1xI769Imciq-amxmqr9D_nDmHP1r4hjlftCo6Nh_0Mkzi7tj1fskaSNrMqMKjO30spV6Kteg8OIvbvEPv2xyXJfqblymZVx59jzP9oMBSqNnaO3409sLFkUZaURtsTn89KwTSgktqQRKbWNLDq_DM236PP9A33ffwE)
 
