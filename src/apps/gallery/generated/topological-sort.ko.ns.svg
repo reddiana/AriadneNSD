@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="556" height="650" viewBox="0 0 556 650">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="354" height="686" viewBox="0 0 354 686">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="32d85bde4a96f8a6f60a73ec4bd83c1296eba37bb99a151d2f82767d23e71359"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="8ac6fb252dcec1ee94597d3dfa0fe36a30793f1f774324d5226e4996a33fb828"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "ko"
@@ -45,7 +45,7 @@
         {
           "id": "b5",
           "kind": "process",
-          "text": "q = deque(v for v in graph if indeg[v] == 0)    # 들어오는 간선이 없는 정점"
+          "text": "# 들어오는 간선이 없는 정점\nq = deque(v for v in graph if indeg[v] == 0)"
         },
         {
           "id": "b6",
@@ -116,7 +116,7 @@
               {
                 "id": "b16",
                 "kind": "exit",
-                "text": "return None    # 사이클이 있다"
+                "text": "# 사이클이 있다\nreturn None"
               }
             ]
           },
@@ -163,54 +163,56 @@
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">topo_sort(graph)</tspan></text>
-<path d="M24 64 L532 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="82" width="508" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="102" font-size="13" fill="#151a22" xml:space="preserve">indeg = {v: 0 for v in graph}</text>
-<rect x="24" y="114" width="508" height="96" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve">for u in graph</text>
-<rect x="46" y="146" width="486" height="64" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="166" font-size="13" fill="#151a22" xml:space="preserve">for v in graph[u]</text>
-<rect x="68" y="178" width="464" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="198" font-size="13" fill="#151a22" xml:space="preserve">indeg[v] += 1</text>
-<rect x="24" y="64" width="508" height="18" fill="#e6ecfb" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 64 L330 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="82" width="306" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="102" font-size="13" fill="#151a22" xml:space="preserve">indeg = {v: <tspan fill="#8a5a00">0</tspan> <tspan fill="#1f45d6">for</tspan> v <tspan fill="#1f45d6">in</tspan> graph}</text>
+<rect x="24" y="114" width="306" height="96" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> u <tspan fill="#1f45d6">in</tspan> graph</text>
+<rect x="46" y="146" width="284" height="64" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="166" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> v <tspan fill="#1f45d6">in</tspan> graph[u]</text>
+<rect x="68" y="178" width="262" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="198" font-size="13" fill="#151a22" xml:space="preserve">indeg[v] += <tspan fill="#8a5a00">1</tspan></text>
+<rect x="24" y="64" width="306" height="18" fill="#e6ecfb" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="44" y="77" font-size="12" fill="#2c55c9" xml:space="preserve"><tspan font-weight="600">들어오는 간선 세기</tspan></text>
-<rect x="25" y="65" width="506" height="144" fill="none" stroke="#4f74d6" stroke-width="3" shape-rendering="crispEdges"/>
-<rect x="24" y="210" width="508" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="230" font-size="13" fill="#151a22" xml:space="preserve">q = deque(v for v in graph if indeg[v] == 0)    # 들어오는 간선이 없는 정점</text>
-<rect x="24" y="242" width="508" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="262" font-size="13" fill="#151a22" xml:space="preserve">order = []</text>
-<rect x="24" y="274" width="508" height="240" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="294" font-size="13" fill="#151a22" xml:space="preserve">q</text>
-<rect x="46" y="306" width="486" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="326" font-size="13" fill="#151a22" xml:space="preserve">u = q.popleft()</text>
-<rect x="46" y="338" width="486" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="358" font-size="13" fill="#151a22" xml:space="preserve">order.append(u)</text>
-<rect x="46" y="370" width="486" height="144" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="390" font-size="13" fill="#151a22" xml:space="preserve">for v in graph[u]</text>
-<rect x="68" y="402" width="464" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="422" font-size="13" fill="#151a22" xml:space="preserve">indeg[v] -= 1</text>
-<rect x="68" y="434" width="464" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M68 434 L364 482 L532 434" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="364" y="452" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">indeg[v] == 0</text>
-<text x="74" y="477" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="526" y="477" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="68" y="482" width="296" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="502" font-size="13" fill="#151a22" xml:space="preserve">q.append(v)</text>
-<rect x="364" y="482" width="168" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="448" cy="498" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M443.5 502.5 L452.5 493.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="24" y="514" width="508" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M24 514 L438 562 L532 514" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="438" y="532" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">len(order) &lt; len(graph)</text>
-<text x="30" y="557" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="526" y="557" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="24" y="562" width="414" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M38 562 L24 578 L38 594" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="48" y="582" font-size="13" fill="#151a22" xml:space="preserve">return None    # 사이클이 있다</text>
-<rect x="438" y="562" width="94" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="485" cy="578" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M480.5 582.5 L489.5 573.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="24" y="594" width="508" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="614" font-size="13" fill="#151a22" xml:space="preserve">return order</text>
+<rect x="25" y="65" width="304" height="144" fill="none" stroke="#4f74d6" stroke-width="3" shape-rendering="crispEdges"/>
+<rect x="24" y="210" width="306" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="230" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 들어오는 간선이 없는 정점</tspan></text>
+<text x="34" y="248" font-size="13" fill="#151a22" xml:space="preserve">q = deque(v <tspan fill="#1f45d6">for</tspan> v <tspan fill="#1f45d6">in</tspan> graph <tspan fill="#1f45d6">if</tspan> indeg[v] == <tspan fill="#8a5a00">0</tspan>)</text>
+<rect x="24" y="260" width="306" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="280" font-size="13" fill="#151a22" xml:space="preserve">order = []</text>
+<rect x="24" y="292" width="306" height="240" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="312" font-size="13" fill="#151a22" xml:space="preserve">q</text>
+<rect x="46" y="324" width="284" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="344" font-size="13" fill="#151a22" xml:space="preserve">u = q.popleft()</text>
+<rect x="46" y="356" width="284" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="376" font-size="13" fill="#151a22" xml:space="preserve">order.append(u)</text>
+<rect x="46" y="388" width="284" height="144" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="408" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> v <tspan fill="#1f45d6">in</tspan> graph[u]</text>
+<rect x="68" y="420" width="262" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="440" font-size="13" fill="#151a22" xml:space="preserve">indeg[v] -= <tspan fill="#8a5a00">1</tspan></text>
+<rect x="68" y="452" width="262" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M68 452 L235 500 L330 452" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="235" y="470" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">indeg[v] == <tspan fill="#8a5a00">0</tspan></text>
+<text x="74" y="495" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="324" y="495" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="68" y="500" width="167" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="520" font-size="13" fill="#151a22" xml:space="preserve">q.append(v)</text>
+<rect x="235" y="500" width="95" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="282.5" cy="516" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M278 520.5 L287 511.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="532" width="306" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 532 L244 580 L330 532" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="244" y="550" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">len(order) &lt; len(graph)</text>
+<text x="30" y="575" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="324" y="575" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="24" y="580" width="220" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M38 580 L24 605 L38 630" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="48" y="600" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 사이클이 있다</tspan></text>
+<text x="48" y="618" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">None</tspan></text>
+<rect x="244" y="580" width="86" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="287" cy="605" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M282.5 609.5 L291.5 600.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="630" width="306" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="650" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> order</text>
 </g>
 </svg>

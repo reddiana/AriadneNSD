@@ -18,13 +18,13 @@ function nQueensWith(words: NQueensWords): ReadonlyArray<DiagramSpec> {
       'board, solutions = [], []',
       'cols, diag1, diag2 = set(), set(), set()',
       ['call', 'place(row)', '0'],
-      `print(len(solutions))    # ${words.solutions}`,
+      `# ${words.solutions}\nprint(len(solutions))`,
     ]),
     method('place(row)', [
       [
         'if',
         'row == n',
-        [`solutions.append(board[:])    # ${words.allPlaced}`, ['exit', 'return']],
+        [`# ${words.allPlaced}\nsolutions.append(board[:])`, ['exit', 'return']],
         [''],
       ],
       [
@@ -34,13 +34,13 @@ function nQueensWith(words: NQueensWords): ReadonlyArray<DiagramSpec> {
           [
             'if',
             'c in cols or row - c in diag1 or row + c in diag2',
-            [['exit', `continue    # ${words.attacked}`]],
+            [['exit', `# ${words.attacked}\ncontinue`]],
             [''],
           ],
-          `board.append(c)    # ${words.place}`,
+          `# ${words.place}\nboard.append(c)`,
           'cols.add(c); diag1.add(row - c); diag2.add(row + c)',
           ['call', 'place(row)', 'row + 1'],
-          `board.pop()    # ${words.undo}`,
+          `# ${words.undo}\nboard.pop()`,
           'cols.remove(c); diag1.remove(row - c); diag2.remove(row + c)',
         ],
       ],

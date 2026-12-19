@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1809" height="1054" viewBox="0 0 1809 1054">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1648" height="1012" viewBox="0 0 1648 1012">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="6000c78b09f45ea89d53a8b260a2a7bc6e24394673567e3e154a5754d4856bb3"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="37dd775d0e429933e904e81402f066ca4f21f997e58d17c9d3296093fc69da25"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "ko"
@@ -167,7 +167,7 @@
                   {
                     "id": "b19",
                     "kind": "process",
-                    "text": "y = z.parent.parent.right    # 삼촌"
+                    "text": "# 삼촌\ny = z.parent.parent.right"
                   },
                   {
                     "id": "b20",
@@ -179,7 +179,7 @@
                         {
                           "id": "b21",
                           "kind": "process",
-                          "text": "z.parent.color = BLACK    # 경우 1: 삼촌이 빨강"
+                          "text": "# 경우 1: 삼촌이 빨강\nz.parent.color = BLACK"
                         },
                         {
                           "id": "b22",
@@ -211,7 +211,7 @@
                               {
                                 "id": "b26",
                                 "kind": "process",
-                                "text": "z = z.parent    # 경우 2: 꺾인 모양을 편다"
+                                "text": "# 경우 2: 꺾인 모양을 편다\nz = z.parent"
                               },
                               {
                                 "id": "b27",
@@ -239,7 +239,7 @@
                         {
                           "id": "b29",
                           "kind": "process",
-                          "text": "z.parent.color = BLACK    # 경우 3"
+                          "text": "# 경우 3\nz.parent.color = BLACK"
                         },
                         {
                           "id": "b30",
@@ -267,7 +267,7 @@
                   {
                     "id": "b32",
                     "kind": "process",
-                    "text": "y = z.parent.parent.left    # 삼촌"
+                    "text": "# 삼촌\ny = z.parent.parent.left"
                   },
                   {
                     "id": "b33",
@@ -279,7 +279,7 @@
                         {
                           "id": "b34",
                           "kind": "process",
-                          "text": "z.parent.color = BLACK    # 경우 1: 삼촌이 빨강"
+                          "text": "# 경우 1: 삼촌이 빨강\nz.parent.color = BLACK"
                         },
                         {
                           "id": "b35",
@@ -311,7 +311,7 @@
                               {
                                 "id": "b39",
                                 "kind": "process",
-                                "text": "z = z.parent    # 경우 2: 꺾인 모양을 편다"
+                                "text": "# 경우 2: 꺾인 모양을 편다\nz = z.parent"
                               },
                               {
                                 "id": "b40",
@@ -339,7 +339,7 @@
                         {
                           "id": "b42",
                           "kind": "process",
-                          "text": "z.parent.color = BLACK    # 경우 3"
+                          "text": "# 경우 3\nz.parent.color = BLACK"
                         },
                         {
                           "id": "b43",
@@ -367,7 +367,7 @@
         {
           "id": "b45",
           "kind": "process",
-          "text": "T.root.color = BLACK    # 뿌리는 늘 검정"
+          "text": "# 뿌리는 늘 검정\nT.root.color = BLACK"
         }
       ]
     },
@@ -643,169 +643,178 @@
 <path d="M31 514 L31 546" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <path d="M279 514 L279 546" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <text x="41" y="534" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">rb_insert_fixup</tspan>(T, z)</text>
-<text x="24" y="602" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="24" y="619" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">rb_insert_fixup(T, z)</tspan></text>
-<path d="M24 630 L1388 630" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="630" width="1364" height="368" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="650" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color == RED</text>
-<rect x="46" y="662" width="1342" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 662 L717 710 L1388 662" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="717" y="680" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">z.parent == z.parent.parent.left</text>
-<text x="52" y="705" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="1382" y="705" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="46" y="710" width="671" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="730" font-size="13" fill="#151a22" xml:space="preserve">y = z.parent.parent.right    # 삼촌</text>
-<rect x="46" y="742" width="671" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 742 L372 790 L717 742" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="372" y="760" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.color == RED</text>
-<text x="52" y="785" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="711" y="785" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="46" y="790" width="326" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="810" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK    # 경우 1: 삼촌이 빨강</text>
-<rect x="46" y="842" width="326" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="862" font-size="13" fill="#151a22" xml:space="preserve">y.color = BLACK</text>
-<rect x="46" y="894" width="326" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="914" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
-<rect x="46" y="946" width="326" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="966" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent.parent</text>
-<rect x="372" y="790" width="345" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M372 790 L665 838 L717 790" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="645" y="808" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">z == z.parent.right</text>
-<text x="378" y="833" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="711" y="833" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="372" y="838" width="293" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="382" y="858" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent    # 경우 2: 꺾인 모양을 편다</text>
-<rect x="372" y="870" width="293" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M379 870 L379 902" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M658 870 L658 902" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="389" y="890" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">left_rotate</tspan>(T, z)</text>
-<rect x="665" y="838" width="52" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="691" cy="870" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M686.5 874.5 L695.5 865.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="372" y="902" width="345" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="382" y="922" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK    # 경우 3</text>
-<rect x="372" y="934" width="345" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="382" y="954" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
-<rect x="372" y="966" width="345" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M379 966 L379 998" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M710 966 L710 998" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="389" y="986" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">right_rotate</tspan>(T, z.parent.parent)</text>
-<rect x="717" y="710" width="671" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="727" y="730" font-size="13" fill="#151a22" xml:space="preserve">y = z.parent.parent.left    # 삼촌</text>
-<rect x="717" y="742" width="671" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M717 742 L1043 790 L1388 742" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1043" y="760" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.color == RED</text>
-<text x="723" y="785" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="1382" y="785" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="717" y="790" width="326" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="727" y="810" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK    # 경우 1: 삼촌이 빨강</text>
-<rect x="717" y="842" width="326" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="727" y="862" font-size="13" fill="#151a22" xml:space="preserve">y.color = BLACK</text>
-<rect x="717" y="894" width="326" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="727" y="914" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
-<rect x="717" y="946" width="326" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="727" y="966" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent.parent</text>
-<rect x="1043" y="790" width="345" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1043 790 L1336 838 L1388 790" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1319.5" y="808" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">z == z.parent.left</text>
-<text x="1049" y="833" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="1382" y="833" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="1043" y="838" width="293" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1053" y="858" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent    # 경우 2: 꺾인 모양을 편다</text>
-<rect x="1043" y="870" width="293" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1050 870 L1050 902" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M1329 870 L1329 902" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1060" y="890" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">right_rotate</tspan>(T, z)</text>
-<rect x="1336" y="838" width="52" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="1362" cy="870" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M1357.5 874.5 L1366.5 865.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="1043" y="902" width="345" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1053" y="922" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK    # 경우 3</text>
-<rect x="1043" y="934" width="345" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1053" y="954" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
-<rect x="1043" y="966" width="345" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1050 966 L1050 998" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M1381 966 L1381 998" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1060" y="986" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">left_rotate</tspan>(T, z.parent.parent)</text>
-<rect x="24" y="998" width="1364" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="1018" font-size="13" fill="#151a22" xml:space="preserve">T.root.color = BLACK    # 뿌리는 늘 검정</text>
-<text x="1432" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="1432" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">left_rotate(T, x)</tspan></text>
-<path d="M1432 64 L1785 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="1432" y="64" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1442" y="84" font-size="13" fill="#151a22" xml:space="preserve">y = x.right</text>
-<rect x="1432" y="96" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1442" y="116" font-size="13" fill="#151a22" xml:space="preserve">x.right = y.left</text>
-<rect x="1432" y="128" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1432 128 L1685 176 L1785 128" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1685" y="146" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.left != T.nil</text>
-<text x="1438" y="171" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="1779" y="171" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="1432" y="176" width="253" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1442" y="196" font-size="13" fill="#151a22" xml:space="preserve">y.left.parent = x</text>
-<rect x="1685" y="176" width="100" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="1735" cy="192" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M1730.5 196.5 L1739.5 187.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="1432" y="208" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1442" y="228" font-size="13" fill="#151a22" xml:space="preserve">y.parent = x.parent</text>
-<rect x="1432" y="240" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1432 240 L1517 288 L1785 240" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1517" y="258" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x.parent == T.nil</text>
-<text x="1438" y="283" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="1779" y="283" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="1432" y="288" width="85" height="80" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1442" y="308" font-size="13" fill="#151a22" xml:space="preserve">T.root = y</text>
-<rect x="1517" y="288" width="268" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1517 288 L1648 336 L1785 288" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1648" y="306" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x == x.parent.left</text>
-<text x="1523" y="331" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="1779" y="331" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="1517" y="336" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1527" y="356" font-size="13" fill="#151a22" xml:space="preserve">x.parent.left = y</text>
-<rect x="1648" y="336" width="137" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1658" y="356" font-size="13" fill="#151a22" xml:space="preserve">x.parent.right = y</text>
-<rect x="1432" y="368" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1442" y="388" font-size="13" fill="#151a22" xml:space="preserve">y.left = x</text>
-<rect x="1432" y="400" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1442" y="420" font-size="13" fill="#151a22" xml:space="preserve">x.parent = y</text>
-<text x="1432" y="488" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="1432" y="505" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">right_rotate(T, x)</tspan></text>
-<path d="M1432 516 L1785 516" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="1432" y="516" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1442" y="536" font-size="13" fill="#151a22" xml:space="preserve">y = x.left</text>
-<rect x="1432" y="548" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1442" y="568" font-size="13" fill="#151a22" xml:space="preserve">x.left = y.right</text>
-<rect x="1432" y="580" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1432 580 L1688 628 L1785 580" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1688" y="598" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.right != T.nil</text>
-<text x="1438" y="623" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="1779" y="623" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="1432" y="628" width="256" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1442" y="648" font-size="13" fill="#151a22" xml:space="preserve">y.right.parent = x</text>
-<rect x="1688" y="628" width="97" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="1736.5" cy="644" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M1732 648.5 L1741 639.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="1432" y="660" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1442" y="680" font-size="13" fill="#151a22" xml:space="preserve">y.parent = x.parent</text>
-<rect x="1432" y="692" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1432 692 L1517 740 L1785 692" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1517" y="710" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x.parent == T.nil</text>
-<text x="1438" y="735" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="1779" y="735" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="1432" y="740" width="85" height="80" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1442" y="760" font-size="13" fill="#151a22" xml:space="preserve">T.root = y</text>
-<rect x="1517" y="740" width="268" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1517 740 L1648 788 L1785 740" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1648" y="758" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x == x.parent.left</text>
-<text x="1523" y="783" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="1779" y="783" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="1517" y="788" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1527" y="808" font-size="13" fill="#151a22" xml:space="preserve">x.parent.left = y</text>
-<rect x="1648" y="788" width="137" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1658" y="808" font-size="13" fill="#151a22" xml:space="preserve">x.parent.right = y</text>
-<rect x="1432" y="820" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1442" y="840" font-size="13" fill="#151a22" xml:space="preserve">y.right = x</text>
-<rect x="1432" y="852" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1442" y="872" font-size="13" fill="#151a22" xml:space="preserve">x.parent = y</text>
+<text x="330" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="330" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">rb_insert_fixup(T, z)</tspan></text>
+<path d="M330 64 L1227 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="330" y="64" width="897" height="422" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="84" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color == RED</text>
+<rect x="352" y="96" width="875" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M352 96 L790 144 L1227 96" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="790" y="114" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">z.parent == z.parent.parent.left</text>
+<text x="358" y="139" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="1221" y="139" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="352" y="144" width="438" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="362" y="164" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 삼촌</tspan></text>
+<text x="362" y="182" font-size="13" fill="#151a22" xml:space="preserve">y = z.parent.parent.right</text>
+<rect x="352" y="194" width="438" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M352 194 L548 242 L790 194" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="548" y="212" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.color == RED</text>
+<text x="358" y="237" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="784" y="237" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="352" y="242" width="196" height="74" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="362" y="262" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 경우 1: 삼촌이 빨강</tspan></text>
+<text x="362" y="280" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK</text>
+<rect x="352" y="316" width="196" height="56" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="362" y="336" font-size="13" fill="#151a22" xml:space="preserve">y.color = BLACK</text>
+<rect x="352" y="372" width="196" height="56" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="362" y="392" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
+<rect x="352" y="428" width="196" height="58" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="362" y="448" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent.parent</text>
+<rect x="548" y="242" width="242" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M548 242 L738 290 L790 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="718" y="260" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">z == z.parent.right</text>
+<text x="554" y="285" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="784" y="285" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="548" y="290" width="190" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="558" y="310" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 경우 2: 꺾인 모양을 편다</tspan></text>
+<text x="558" y="328" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent</text>
+<rect x="548" y="340" width="190" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M555 340 L555 372" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M731 340 L731 372" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="565" y="360" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">left_rotate</tspan>(T, z)</text>
+<rect x="738" y="290" width="52" height="82" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="764" cy="331" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M759.5 335.5 L768.5 326.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="548" y="372" width="242" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="558" y="392" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 경우 3</tspan></text>
+<text x="558" y="410" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK</text>
+<rect x="548" y="422" width="242" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="558" y="442" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
+<rect x="548" y="454" width="242" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M555 454 L555 486" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M783 454 L783 486" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="565" y="474" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">right_rotate</tspan>(T, z.parent.parent)</text>
+<rect x="790" y="144" width="437" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="800" y="164" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 삼촌</tspan></text>
+<text x="800" y="182" font-size="13" fill="#151a22" xml:space="preserve">y = z.parent.parent.left</text>
+<rect x="790" y="194" width="437" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M790 194 L986 242 L1227 194" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="986" y="212" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.color == RED</text>
+<text x="796" y="237" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="1221" y="237" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="790" y="242" width="196" height="74" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="800" y="262" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 경우 1: 삼촌이 빨강</tspan></text>
+<text x="800" y="280" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK</text>
+<rect x="790" y="316" width="196" height="56" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="800" y="336" font-size="13" fill="#151a22" xml:space="preserve">y.color = BLACK</text>
+<rect x="790" y="372" width="196" height="56" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="800" y="392" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
+<rect x="790" y="428" width="196" height="58" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="800" y="448" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent.parent</text>
+<rect x="986" y="242" width="241" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M986 242 L1175 290 L1227 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="1158.5" y="260" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">z == z.parent.left</text>
+<text x="992" y="285" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="1221" y="285" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="986" y="290" width="189" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="996" y="310" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 경우 2: 꺾인 모양을 편다</tspan></text>
+<text x="996" y="328" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent</text>
+<rect x="986" y="340" width="189" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M993 340 L993 372" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M1168 340 L1168 372" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="1003" y="360" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">right_rotate</tspan>(T, z)</text>
+<rect x="1175" y="290" width="52" height="82" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="1201" cy="331" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M1196.5 335.5 L1205.5 326.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="986" y="372" width="241" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="996" y="392" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 경우 3</tspan></text>
+<text x="996" y="410" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK</text>
+<rect x="986" y="422" width="241" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="996" y="442" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
+<rect x="986" y="454" width="241" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M993 454 L993 486" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M1220 454 L1220 486" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="1003" y="474" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">left_rotate</tspan>(T, z.parent.parent)</text>
+<rect x="330" y="486" width="897" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="506" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 뿌리는 늘 검정</tspan></text>
+<text x="340" y="524" font-size="13" fill="#151a22" xml:space="preserve">T.root.color = BLACK</text>
+<text x="330" y="592" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="330" y="609" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">left_rotate(T, x)</tspan></text>
+<path d="M330 620 L683 620" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="330" y="620" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="640" font-size="13" fill="#151a22" xml:space="preserve">y = x.right</text>
+<rect x="330" y="652" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="672" font-size="13" fill="#151a22" xml:space="preserve">x.right = y.left</text>
+<rect x="330" y="684" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M330 684 L583 732 L683 684" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="583" y="702" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.left != T.nil</text>
+<text x="336" y="727" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="677" y="727" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="330" y="732" width="253" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="752" font-size="13" fill="#151a22" xml:space="preserve">y.left.parent = x</text>
+<rect x="583" y="732" width="100" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="633" cy="748" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M628.5 752.5 L637.5 743.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="330" y="764" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="784" font-size="13" fill="#151a22" xml:space="preserve">y.parent = x.parent</text>
+<rect x="330" y="796" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M330 796 L415 844 L683 796" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="415" y="814" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x.parent == T.nil</text>
+<text x="336" y="839" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="677" y="839" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="330" y="844" width="85" height="80" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="864" font-size="13" fill="#151a22" xml:space="preserve">T.root = y</text>
+<rect x="415" y="844" width="268" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M415 844 L546 892 L683 844" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="546" y="862" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x == x.parent.left</text>
+<text x="421" y="887" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="677" y="887" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="415" y="892" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="425" y="912" font-size="13" fill="#151a22" xml:space="preserve">x.parent.left = y</text>
+<rect x="546" y="892" width="137" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="556" y="912" font-size="13" fill="#151a22" xml:space="preserve">x.parent.right = y</text>
+<rect x="330" y="924" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="944" font-size="13" fill="#151a22" xml:space="preserve">y.left = x</text>
+<rect x="330" y="956" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="976" font-size="13" fill="#151a22" xml:space="preserve">x.parent = y</text>
+<text x="1271" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="1271" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">right_rotate(T, x)</tspan></text>
+<path d="M1271 64 L1624 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="1271" y="64" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1281" y="84" font-size="13" fill="#151a22" xml:space="preserve">y = x.left</text>
+<rect x="1271" y="96" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1281" y="116" font-size="13" fill="#151a22" xml:space="preserve">x.left = y.right</text>
+<rect x="1271" y="128" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M1271 128 L1527 176 L1624 128" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="1527" y="146" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.right != T.nil</text>
+<text x="1277" y="171" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="1618" y="171" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="1271" y="176" width="256" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1281" y="196" font-size="13" fill="#151a22" xml:space="preserve">y.right.parent = x</text>
+<rect x="1527" y="176" width="97" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="1575.5" cy="192" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M1571 196.5 L1580 187.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="1271" y="208" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1281" y="228" font-size="13" fill="#151a22" xml:space="preserve">y.parent = x.parent</text>
+<rect x="1271" y="240" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M1271 240 L1356 288 L1624 240" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="1356" y="258" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x.parent == T.nil</text>
+<text x="1277" y="283" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="1618" y="283" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="1271" y="288" width="85" height="80" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1281" y="308" font-size="13" fill="#151a22" xml:space="preserve">T.root = y</text>
+<rect x="1356" y="288" width="268" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M1356 288 L1487 336 L1624 288" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="1487" y="306" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x == x.parent.left</text>
+<text x="1362" y="331" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="1618" y="331" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="1356" y="336" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1366" y="356" font-size="13" fill="#151a22" xml:space="preserve">x.parent.left = y</text>
+<rect x="1487" y="336" width="137" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1497" y="356" font-size="13" fill="#151a22" xml:space="preserve">x.parent.right = y</text>
+<rect x="1271" y="368" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1281" y="388" font-size="13" fill="#151a22" xml:space="preserve">y.right = x</text>
+<rect x="1271" y="400" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1281" y="420" font-size="13" fill="#151a22" xml:space="preserve">x.parent = y</text>
 </g>
 </svg>

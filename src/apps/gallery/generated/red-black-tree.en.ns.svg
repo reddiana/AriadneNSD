@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1849" height="1054" viewBox="0 0 1849 1054">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1713" height="1012" viewBox="0 0 1713 1012">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="7c9517f06248309740394100bc7c79ee7f95bda5ab17cdd34a1292e94e0939ae"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="4481cb11400ce0fd5a5ed41482edd7e64269b3efa7055dcc0d72be2689fade55"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "en"
@@ -167,7 +167,7 @@
                   {
                     "id": "b19",
                     "kind": "process",
-                    "text": "y = z.parent.parent.right    # uncle"
+                    "text": "# uncle\ny = z.parent.parent.right"
                   },
                   {
                     "id": "b20",
@@ -179,7 +179,7 @@
                         {
                           "id": "b21",
                           "kind": "process",
-                          "text": "z.parent.color = BLACK    # case 1: red uncle"
+                          "text": "# case 1: red uncle\nz.parent.color = BLACK"
                         },
                         {
                           "id": "b22",
@@ -211,7 +211,7 @@
                               {
                                 "id": "b26",
                                 "kind": "process",
-                                "text": "z = z.parent    # case 2: straighten the zigzag"
+                                "text": "# case 2: straighten the zigzag\nz = z.parent"
                               },
                               {
                                 "id": "b27",
@@ -239,7 +239,7 @@
                         {
                           "id": "b29",
                           "kind": "process",
-                          "text": "z.parent.color = BLACK    # case 3"
+                          "text": "# case 3\nz.parent.color = BLACK"
                         },
                         {
                           "id": "b30",
@@ -267,7 +267,7 @@
                   {
                     "id": "b32",
                     "kind": "process",
-                    "text": "y = z.parent.parent.left    # uncle"
+                    "text": "# uncle\ny = z.parent.parent.left"
                   },
                   {
                     "id": "b33",
@@ -279,7 +279,7 @@
                         {
                           "id": "b34",
                           "kind": "process",
-                          "text": "z.parent.color = BLACK    # case 1: red uncle"
+                          "text": "# case 1: red uncle\nz.parent.color = BLACK"
                         },
                         {
                           "id": "b35",
@@ -311,7 +311,7 @@
                               {
                                 "id": "b39",
                                 "kind": "process",
-                                "text": "z = z.parent    # case 2: straighten the zigzag"
+                                "text": "# case 2: straighten the zigzag\nz = z.parent"
                               },
                               {
                                 "id": "b40",
@@ -339,7 +339,7 @@
                         {
                           "id": "b42",
                           "kind": "process",
-                          "text": "z.parent.color = BLACK    # case 3"
+                          "text": "# case 3\nz.parent.color = BLACK"
                         },
                         {
                           "id": "b43",
@@ -367,7 +367,7 @@
         {
           "id": "b45",
           "kind": "process",
-          "text": "T.root.color = BLACK    # the root is always black"
+          "text": "# the root is always black\nT.root.color = BLACK"
         }
       ]
     },
@@ -643,169 +643,178 @@
 <path d="M31 514 L31 546" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <path d="M279 514 L279 546" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <text x="41" y="534" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">rb_insert_fixup</tspan>(T, z)</text>
-<text x="24" y="602" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="24" y="619" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">rb_insert_fixup(T, z)</tspan></text>
-<path d="M24 630 L1428 630" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="630" width="1404" height="368" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="650" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color == RED</text>
-<rect x="46" y="662" width="1382" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 662 L737 710 L1428 662" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="737" y="680" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">z.parent == z.parent.parent.left</text>
-<text x="52" y="705" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1422" y="705" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="46" y="710" width="691" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="730" font-size="13" fill="#151a22" xml:space="preserve">y = z.parent.parent.right    # uncle</text>
-<rect x="46" y="742" width="691" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 742 L359 790 L737 742" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="359" y="760" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.color == RED</text>
-<text x="52" y="785" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="731" y="785" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="46" y="790" width="313" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="810" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK    # case 1: red uncle</text>
-<rect x="46" y="842" width="313" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="862" font-size="13" fill="#151a22" xml:space="preserve">y.color = BLACK</text>
-<rect x="46" y="894" width="313" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="914" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
-<rect x="46" y="946" width="313" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="966" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent.parent</text>
-<rect x="359" y="790" width="378" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M359 790 L685 838 L737 790" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="665" y="808" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">z == z.parent.right</text>
-<text x="365" y="833" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="731" y="833" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="359" y="838" width="326" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="369" y="858" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent    # case 2: straighten the zigzag</text>
-<rect x="359" y="870" width="326" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M366 870 L366 902" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M678 870 L678 902" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="376" y="890" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">left_rotate</tspan>(T, z)</text>
-<rect x="685" y="838" width="52" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="711" cy="870" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M706.5 874.5 L715.5 865.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="359" y="902" width="378" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="369" y="922" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK    # case 3</text>
-<rect x="359" y="934" width="378" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="369" y="954" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
-<rect x="359" y="966" width="378" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M366 966 L366 998" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M730 966 L730 998" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="376" y="986" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">right_rotate</tspan>(T, z.parent.parent)</text>
-<rect x="737" y="710" width="691" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="747" y="730" font-size="13" fill="#151a22" xml:space="preserve">y = z.parent.parent.left    # uncle</text>
-<rect x="737" y="742" width="691" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M737 742 L1050 790 L1428 742" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1050" y="760" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.color == RED</text>
-<text x="743" y="785" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1422" y="785" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="737" y="790" width="313" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="747" y="810" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK    # case 1: red uncle</text>
-<rect x="737" y="842" width="313" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="747" y="862" font-size="13" fill="#151a22" xml:space="preserve">y.color = BLACK</text>
-<rect x="737" y="894" width="313" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="747" y="914" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
-<rect x="737" y="946" width="313" height="52" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="747" y="966" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent.parent</text>
-<rect x="1050" y="790" width="378" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1050 790 L1376 838 L1428 790" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1359.5" y="808" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">z == z.parent.left</text>
-<text x="1056" y="833" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1422" y="833" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="1050" y="838" width="326" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1060" y="858" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent    # case 2: straighten the zigzag</text>
-<rect x="1050" y="870" width="326" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1057 870 L1057 902" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M1369 870 L1369 902" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1067" y="890" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">right_rotate</tspan>(T, z)</text>
-<rect x="1376" y="838" width="52" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="1402" cy="870" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M1397.5 874.5 L1406.5 865.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="1050" y="902" width="378" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1060" y="922" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK    # case 3</text>
-<rect x="1050" y="934" width="378" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1060" y="954" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
-<rect x="1050" y="966" width="378" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1057 966 L1057 998" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M1421 966 L1421 998" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1067" y="986" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">left_rotate</tspan>(T, z.parent.parent)</text>
-<rect x="24" y="998" width="1404" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="1018" font-size="13" fill="#151a22" xml:space="preserve">T.root.color = BLACK    # the root is always black</text>
-<text x="1472" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="1472" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">left_rotate(T, x)</tspan></text>
-<path d="M1472 64 L1825 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="1472" y="64" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1482" y="84" font-size="13" fill="#151a22" xml:space="preserve">y = x.right</text>
-<rect x="1472" y="96" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1482" y="116" font-size="13" fill="#151a22" xml:space="preserve">x.right = y.left</text>
-<rect x="1472" y="128" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1472 128 L1725 176 L1825 128" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1725" y="146" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.left != T.nil</text>
-<text x="1478" y="171" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1819" y="171" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="1472" y="176" width="253" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1482" y="196" font-size="13" fill="#151a22" xml:space="preserve">y.left.parent = x</text>
-<rect x="1725" y="176" width="100" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="1775" cy="192" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M1770.5 196.5 L1779.5 187.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="1472" y="208" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1482" y="228" font-size="13" fill="#151a22" xml:space="preserve">y.parent = x.parent</text>
-<rect x="1472" y="240" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1472 240 L1557 288 L1825 240" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1557" y="258" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x.parent == T.nil</text>
-<text x="1478" y="283" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1819" y="283" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="1472" y="288" width="85" height="80" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1482" y="308" font-size="13" fill="#151a22" xml:space="preserve">T.root = y</text>
-<rect x="1557" y="288" width="268" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1557 288 L1688 336 L1825 288" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1688" y="306" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x == x.parent.left</text>
-<text x="1563" y="331" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1819" y="331" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="1557" y="336" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1567" y="356" font-size="13" fill="#151a22" xml:space="preserve">x.parent.left = y</text>
-<rect x="1688" y="336" width="137" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1698" y="356" font-size="13" fill="#151a22" xml:space="preserve">x.parent.right = y</text>
-<rect x="1472" y="368" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1482" y="388" font-size="13" fill="#151a22" xml:space="preserve">y.left = x</text>
-<rect x="1472" y="400" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1482" y="420" font-size="13" fill="#151a22" xml:space="preserve">x.parent = y</text>
-<text x="1472" y="488" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="1472" y="505" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">right_rotate(T, x)</tspan></text>
-<path d="M1472 516 L1825 516" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="1472" y="516" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1482" y="536" font-size="13" fill="#151a22" xml:space="preserve">y = x.left</text>
-<rect x="1472" y="548" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1482" y="568" font-size="13" fill="#151a22" xml:space="preserve">x.left = y.right</text>
-<rect x="1472" y="580" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1472 580 L1728 628 L1825 580" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1728" y="598" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.right != T.nil</text>
-<text x="1478" y="623" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1819" y="623" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="1472" y="628" width="256" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1482" y="648" font-size="13" fill="#151a22" xml:space="preserve">y.right.parent = x</text>
-<rect x="1728" y="628" width="97" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="1776.5" cy="644" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M1772 648.5 L1781 639.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="1472" y="660" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1482" y="680" font-size="13" fill="#151a22" xml:space="preserve">y.parent = x.parent</text>
-<rect x="1472" y="692" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1472 692 L1557 740 L1825 692" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1557" y="710" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x.parent == T.nil</text>
-<text x="1478" y="735" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1819" y="735" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="1472" y="740" width="85" height="80" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1482" y="760" font-size="13" fill="#151a22" xml:space="preserve">T.root = y</text>
-<rect x="1557" y="740" width="268" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1557 740 L1688 788 L1825 740" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1688" y="758" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x == x.parent.left</text>
-<text x="1563" y="783" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1819" y="783" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="1557" y="788" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1567" y="808" font-size="13" fill="#151a22" xml:space="preserve">x.parent.left = y</text>
-<rect x="1688" y="788" width="137" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1698" y="808" font-size="13" fill="#151a22" xml:space="preserve">x.parent.right = y</text>
-<rect x="1472" y="820" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1482" y="840" font-size="13" fill="#151a22" xml:space="preserve">y.right = x</text>
-<rect x="1472" y="852" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1482" y="872" font-size="13" fill="#151a22" xml:space="preserve">x.parent = y</text>
+<text x="330" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="330" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">rb_insert_fixup(T, z)</tspan></text>
+<path d="M330 64 L1292 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="330" y="64" width="962" height="422" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="84" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color == RED</text>
+<rect x="352" y="96" width="940" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M352 96 L822 144 L1292 96" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="822" y="114" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">z.parent == z.parent.parent.left</text>
+<text x="358" y="139" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="1286" y="139" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="352" y="144" width="470" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="362" y="164" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># uncle</tspan></text>
+<text x="362" y="182" font-size="13" fill="#151a22" xml:space="preserve">y = z.parent.parent.right</text>
+<rect x="352" y="194" width="470" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M352 194 L548 242 L822 194" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="548" y="212" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.color == RED</text>
+<text x="358" y="237" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="816" y="237" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="352" y="242" width="196" height="74" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="362" y="262" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># case 1: red uncle</tspan></text>
+<text x="362" y="280" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK</text>
+<rect x="352" y="316" width="196" height="56" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="362" y="336" font-size="13" fill="#151a22" xml:space="preserve">y.color = BLACK</text>
+<rect x="352" y="372" width="196" height="56" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="362" y="392" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
+<rect x="352" y="428" width="196" height="58" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="362" y="448" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent.parent</text>
+<rect x="548" y="242" width="274" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M548 242 L770 290 L822 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="750" y="260" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">z == z.parent.right</text>
+<text x="554" y="285" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="816" y="285" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="548" y="290" width="222" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="558" y="310" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># case 2: straighten the zigzag</tspan></text>
+<text x="558" y="328" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent</text>
+<rect x="548" y="340" width="222" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M555 340 L555 372" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M763 340 L763 372" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="565" y="360" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">left_rotate</tspan>(T, z)</text>
+<rect x="770" y="290" width="52" height="82" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="796" cy="331" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M791.5 335.5 L800.5 326.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="548" y="372" width="274" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="558" y="392" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># case 3</tspan></text>
+<text x="558" y="410" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK</text>
+<rect x="548" y="422" width="274" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="558" y="442" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
+<rect x="548" y="454" width="274" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M555 454 L555 486" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M815 454 L815 486" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="565" y="474" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">right_rotate</tspan>(T, z.parent.parent)</text>
+<rect x="822" y="144" width="470" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="832" y="164" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># uncle</tspan></text>
+<text x="832" y="182" font-size="13" fill="#151a22" xml:space="preserve">y = z.parent.parent.left</text>
+<rect x="822" y="194" width="470" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M822 194 L1018 242 L1292 194" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="1018" y="212" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.color == RED</text>
+<text x="828" y="237" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="1286" y="237" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="822" y="242" width="196" height="74" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="832" y="262" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># case 1: red uncle</tspan></text>
+<text x="832" y="280" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK</text>
+<rect x="822" y="316" width="196" height="56" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="832" y="336" font-size="13" fill="#151a22" xml:space="preserve">y.color = BLACK</text>
+<rect x="822" y="372" width="196" height="56" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="832" y="392" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
+<rect x="822" y="428" width="196" height="58" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="832" y="448" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent.parent</text>
+<rect x="1018" y="242" width="274" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M1018 242 L1240 290 L1292 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="1223.5" y="260" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">z == z.parent.left</text>
+<text x="1024" y="285" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="1286" y="285" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="1018" y="290" width="222" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1028" y="310" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># case 2: straighten the zigzag</tspan></text>
+<text x="1028" y="328" font-size="13" fill="#151a22" xml:space="preserve">z = z.parent</text>
+<rect x="1018" y="340" width="222" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M1025 340 L1025 372" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M1233 340 L1233 372" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="1035" y="360" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">right_rotate</tspan>(T, z)</text>
+<rect x="1240" y="290" width="52" height="82" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="1266" cy="331" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M1261.5 335.5 L1270.5 326.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="1018" y="372" width="274" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1028" y="392" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># case 3</tspan></text>
+<text x="1028" y="410" font-size="13" fill="#151a22" xml:space="preserve">z.parent.color = BLACK</text>
+<rect x="1018" y="422" width="274" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1028" y="442" font-size="13" fill="#151a22" xml:space="preserve">z.parent.parent.color = RED</text>
+<rect x="1018" y="454" width="274" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M1025 454 L1025 486" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M1285 454 L1285 486" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="1035" y="474" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">left_rotate</tspan>(T, z.parent.parent)</text>
+<rect x="330" y="486" width="962" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="506" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># the root is always black</tspan></text>
+<text x="340" y="524" font-size="13" fill="#151a22" xml:space="preserve">T.root.color = BLACK</text>
+<text x="330" y="592" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="330" y="609" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">left_rotate(T, x)</tspan></text>
+<path d="M330 620 L683 620" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="330" y="620" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="640" font-size="13" fill="#151a22" xml:space="preserve">y = x.right</text>
+<rect x="330" y="652" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="672" font-size="13" fill="#151a22" xml:space="preserve">x.right = y.left</text>
+<rect x="330" y="684" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M330 684 L583 732 L683 684" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="583" y="702" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.left != T.nil</text>
+<text x="336" y="727" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="677" y="727" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="330" y="732" width="253" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="752" font-size="13" fill="#151a22" xml:space="preserve">y.left.parent = x</text>
+<rect x="583" y="732" width="100" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="633" cy="748" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M628.5 752.5 L637.5 743.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="330" y="764" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="784" font-size="13" fill="#151a22" xml:space="preserve">y.parent = x.parent</text>
+<rect x="330" y="796" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M330 796 L415 844 L683 796" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="415" y="814" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x.parent == T.nil</text>
+<text x="336" y="839" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="677" y="839" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="330" y="844" width="85" height="80" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="864" font-size="13" fill="#151a22" xml:space="preserve">T.root = y</text>
+<rect x="415" y="844" width="268" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M415 844 L546 892 L683 844" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="546" y="862" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x == x.parent.left</text>
+<text x="421" y="887" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="677" y="887" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="415" y="892" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="425" y="912" font-size="13" fill="#151a22" xml:space="preserve">x.parent.left = y</text>
+<rect x="546" y="892" width="137" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="556" y="912" font-size="13" fill="#151a22" xml:space="preserve">x.parent.right = y</text>
+<rect x="330" y="924" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="944" font-size="13" fill="#151a22" xml:space="preserve">y.left = x</text>
+<rect x="330" y="956" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="340" y="976" font-size="13" fill="#151a22" xml:space="preserve">x.parent = y</text>
+<text x="1336" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="1336" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">right_rotate(T, x)</tspan></text>
+<path d="M1336 64 L1689 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="1336" y="64" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1346" y="84" font-size="13" fill="#151a22" xml:space="preserve">y = x.left</text>
+<rect x="1336" y="96" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1346" y="116" font-size="13" fill="#151a22" xml:space="preserve">x.left = y.right</text>
+<rect x="1336" y="128" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M1336 128 L1592 176 L1689 128" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="1592" y="146" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">y.right != T.nil</text>
+<text x="1342" y="171" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="1683" y="171" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="1336" y="176" width="256" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1346" y="196" font-size="13" fill="#151a22" xml:space="preserve">y.right.parent = x</text>
+<rect x="1592" y="176" width="97" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="1640.5" cy="192" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M1636 196.5 L1645 187.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="1336" y="208" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1346" y="228" font-size="13" fill="#151a22" xml:space="preserve">y.parent = x.parent</text>
+<rect x="1336" y="240" width="353" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M1336 240 L1421 288 L1689 240" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="1421" y="258" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x.parent == T.nil</text>
+<text x="1342" y="283" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="1683" y="283" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="1336" y="288" width="85" height="80" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1346" y="308" font-size="13" fill="#151a22" xml:space="preserve">T.root = y</text>
+<rect x="1421" y="288" width="268" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M1421 288 L1552 336 L1689 288" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="1552" y="306" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">x == x.parent.left</text>
+<text x="1427" y="331" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="1683" y="331" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="1421" y="336" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1431" y="356" font-size="13" fill="#151a22" xml:space="preserve">x.parent.left = y</text>
+<rect x="1552" y="336" width="137" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1562" y="356" font-size="13" fill="#151a22" xml:space="preserve">x.parent.right = y</text>
+<rect x="1336" y="368" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1346" y="388" font-size="13" fill="#151a22" xml:space="preserve">y.right = x</text>
+<rect x="1336" y="400" width="353" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="1346" y="420" font-size="13" fill="#151a22" xml:space="preserve">x.parent = y</text>
 </g>
 </svg>

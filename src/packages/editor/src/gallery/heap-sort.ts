@@ -32,7 +32,7 @@ function heapSortWith(words: HeapSortWords): ReadonlyArray<DiagramSpec> {
             'while',
             'for end in range(n - 1, 0, -1)',
             [
-              `a[0], a[end] = a[end], a[0]    # ${words.largestToBack}`,
+              `# ${words.largestToBack}\na[0], a[end] = a[end], a[0]`,
               ['call', 'sift_down(a, i, n)', 'a, 0, end'],
             ],
           ],
@@ -47,7 +47,7 @@ function heapSortWith(words: HeapSortWords): ReadonlyArray<DiagramSpec> {
           'l, r = 2 * i + 1, 2 * i + 2',
           ['if', 'l < n and a[l] > a[largest]', ['largest = l'], ['']],
           ['if', 'r < n and a[r] > a[largest]', ['largest = r'], ['']],
-          ['if', 'largest == i', [['exit', `return    # ${words.heapOrderHolds}`]], ['']],
+          ['if', 'largest == i', [['exit', `# ${words.heapOrderHolds}\nreturn`]], ['']],
           'a[i], a[largest] = a[largest], a[i]',
           'i = largest',
         ],

@@ -15,7 +15,7 @@ function knapsackWith(words: KnapsackWords): ReadonlyArray<DiagramSpec> {
   return [
     method('knapsack(w, v, W)', [
       'n = len(w)',
-      `dp = [[0] * (W + 1) for _ in range(n + 1)]    # ${words.cell}`,
+      `# ${words.cell}\ndp = [[0] * (W + 1) for _ in range(n + 1)]`,
       [
         'range',
         words.table,
@@ -28,12 +28,12 @@ function knapsackWith(words: KnapsackWords): ReadonlyArray<DiagramSpec> {
                 'while',
                 'for c in range(W + 1)',
                 [
-                  `dp[i][c] = dp[i - 1][c]    # ${words.leaveOut}`,
+                  `# ${words.leaveOut}\ndp[i][c] = dp[i - 1][c]`,
                   [
                     'if',
                     'w[i - 1] <= c',
                     [
-                      `take = dp[i - 1][c - w[i - 1]] + v[i - 1]    # ${words.putIn}`,
+                      `# ${words.putIn}\ntake = dp[i - 1][c - w[i - 1]] + v[i - 1]`,
                       ['if', 'take > dp[i][c]', ['dp[i][c] = take'], ['']],
                     ],
                     [''],
@@ -56,7 +56,7 @@ function knapsackWith(words: KnapsackWords): ReadonlyArray<DiagramSpec> {
               [
                 'if',
                 'dp[i][c] != dp[i - 1][c]',
-                [`items.append(i - 1)    # ${words.itemTaken}`, 'c -= w[i - 1]'],
+                [`# ${words.itemTaken}\nitems.append(i - 1)`, 'c -= w[i - 1]'],
                 [''],
               ],
             ],

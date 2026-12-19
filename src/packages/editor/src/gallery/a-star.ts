@@ -12,7 +12,7 @@ type AStarWords = {
 function aStarWith(words: AStarWords): ReadonlyArray<DiagramSpec> {
   return [
     method('a_star(graph, start, goal, h)', [
-      `g = {start: 0}    # ${words.costSoFar}`,
+      `# ${words.costSoFar}\ng = {start: 0}`,
       'came_from = {}',
       'open = [(h(start), start)]',
       [
@@ -20,7 +20,7 @@ function aStarWith(words: AStarWords): ReadonlyArray<DiagramSpec> {
         'open',
         [
           'f, u = heappop(open)',
-          ['if', 'f > g[u] + h(u)', [['exit', `continue    # ${words.stale}`]], ['']],
+          ['if', 'f > g[u] + h(u)', [['exit', `# ${words.stale}\ncontinue`]], ['']],
           [
             'if',
             'u == goal',
@@ -39,7 +39,7 @@ function aStarWith(words: AStarWords): ReadonlyArray<DiagramSpec> {
                 'if',
                 'tentative < g.get(v, INF)',
                 [
-                  `came_from[v] = u    # ${words.better}`,
+                  `# ${words.better}\ncame_from[v] = u`,
                   'g[v] = tentative',
                   'heappush(open, (tentative + h(v), v))',
                 ],
@@ -49,7 +49,7 @@ function aStarWith(words: AStarWords): ReadonlyArray<DiagramSpec> {
           ],
         ],
       ],
-      `return None    # ${words.noPath}`,
+      `# ${words.noPath}\nreturn None`,
     ]),
     method('reconstruct(came_from, u)', [
       'path = [u]',

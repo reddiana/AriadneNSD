@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Block, Doc, Head, Locale, Seq } from '@ariadne-nsd/core';
+import type { Block, Doc, Head, Locale, Seq, TextKind } from '@ariadne-nsd/core';
 import {
   assembleSvgFile,
   checkInvariants,
@@ -41,18 +41,22 @@ const expected: ReadonlyArray<{
   readonly heads: Readonly<Record<Locale, ReadonlyArray<Head>>>;
   readonly blocks: number;
   readonly spec: LocalizedSpec;
+  /** The block text language, when the example is code in one language (UX GL5). */
+  readonly textKind?: TextKind;
 }> = [
   {
     id: 'merge-sort',
     heads: same([{ kind: 'method', text: 'merge_sort(a, lo, hi)' }]),
     blocks: 15,
     spec: same(mergeSort),
+    textKind: 'python',
   },
   {
     id: 'dijkstra',
     heads: same([{ kind: 'method', text: 'dijkstra(graph, s)' }]),
     blocks: 15,
     spec: same(dijkstra),
+    textKind: 'python',
   },
   {
     id: 'uart-case',
@@ -63,6 +67,7 @@ const expected: ReadonlyArray<{
     },
     blocks: 13,
     spec: uartCase,
+    textKind: 'c',
   },
   {
     id: 'timer-interrupt',
@@ -73,6 +78,7 @@ const expected: ReadonlyArray<{
     },
     blocks: 17,
     spec: timerInterrupt,
+    textKind: 'c',
   },
   {
     id: 'binary-search',
@@ -82,6 +88,7 @@ const expected: ReadonlyArray<{
     ]),
     blocks: 17,
     spec: binarySearch,
+    textKind: 'c',
   },
   {
     id: 'quicksort',
@@ -91,6 +98,7 @@ const expected: ReadonlyArray<{
     ]),
     blocks: 16,
     spec: same(quicksort),
+    textKind: 'python',
   },
   {
     id: 'maze',
@@ -100,6 +108,7 @@ const expected: ReadonlyArray<{
     ]),
     blocks: 20,
     spec: maze,
+    textKind: 'python',
   },
   {
     id: 'vending-machine',
@@ -375,10 +384,13 @@ describe('examples', () => {
     it('T-0323 · R-EDIT-25: uses the given header shape and the settings and view of a new document', () => {
       // The drawing language is passed in too, like the header shape (ADR-0041).
       const shape = example.build({ headStyle: 'shape', locale: 'ko' });
+      const textKind = entry.textKind ?? 'plain';
       expect(shape.content.settings).toEqual(
-        createDoc({ headStyle: 'shape', locale: 'ko' }).content.settings,
+        createDoc({ headStyle: 'shape', locale: 'ko', textKind }).content.settings,
       );
-      expect(doc.content.settings).toEqual(createDoc({ headStyle: 'title' }).content.settings);
+      expect(doc.content.settings).toEqual(
+        createDoc({ headStyle: 'title', textKind }).content.settings,
+      );
       expect(doc.view).toEqual(createDoc().view);
     });
 

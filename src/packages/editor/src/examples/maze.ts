@@ -21,7 +21,7 @@ function mazeWith(words: MazeWords): ReadonlyArray<DiagramSpec> {
       ['if', 'p == maze.exit', [['exit', 'return True']], ['']],
       ['if', 'maze.wall(p) or p in visited', [['exit', 'return False']], ['']],
       'visited.add(p)',
-      `path.append(p)    # ${words.unwind}`,
+      `# ${words.unwind}\npath.append(p)`,
       [
         'while',
         'for d in (N, E, S, W)',
@@ -30,7 +30,7 @@ function mazeWith(words: MazeWords): ReadonlyArray<DiagramSpec> {
           ['if', 'ok', [['exit', 'return True']], ['']],
         ],
       ],
-      `path.pop()        # ${words.windBack}`,
+      `# ${words.windBack}\npath.pop()`,
       'return False',
     ]),
   ];

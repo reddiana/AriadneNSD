@@ -17,12 +17,12 @@ function kmpWith(words: KmpWords): ReadonlyArray<DiagramSpec> {
         'while',
         'for i, c in enumerate(text)',
         [
-          ['while', 'k > 0 and c != pat[k]', [`k = pi[k - 1]    # ${words.fallBack}`]],
+          ['while', 'k > 0 and c != pat[k]', [`# ${words.fallBack}\nk = pi[k - 1]`]],
           ['if', 'c == pat[k]', ['k += 1'], ['']],
           [
             'if',
             'k == len(pat)',
-            [`matches.append(i - k + 1)    # ${words.found}`, 'k = pi[k - 1]'],
+            [`# ${words.found}\nmatches.append(i - k + 1)`, 'k = pi[k - 1]'],
             [''],
           ],
         ],
@@ -30,7 +30,7 @@ function kmpWith(words: KmpWords): ReadonlyArray<DiagramSpec> {
       'return matches',
     ]),
     method('prefix_function(p)', [
-      `pi = [0] * len(p)    # ${words.longestBorder}`,
+      `# ${words.longestBorder}\npi = [0] * len(p)`,
       'k = 0',
       [
         'while',

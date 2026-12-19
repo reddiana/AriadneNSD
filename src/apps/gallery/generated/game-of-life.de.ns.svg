@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1154" height="696" viewBox="0 0 1154 696">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="770" height="750" viewBox="0 0 770 750">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="c5984ccf05637261f8a6d74553df6112ba19c3975720eb3bd996a41db7b30bbc"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="58881e4c97d9ff0256062e1212c609735240604c77f65492ce272562f29624d9"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "de"
@@ -26,7 +26,7 @@
         {
           "id": "b2",
           "kind": "process",
-          "text": "nxt = [[0] * cols for _ in range(rows)]    # die nächste Generation auf ein neues Feld"
+          "text": "# die nächste Generation auf ein neues Feld\nnxt = [[0] * cols for _ in range(rows)]"
         },
         {
           "id": "b3",
@@ -60,7 +60,7 @@
                         {
                           "id": "b7",
                           "kind": "process",
-                          "text": "nxt[r][c] = grid[r][c]    # bleibt, wie sie ist"
+                          "text": "# bleibt, wie sie ist\nnxt[r][c] = grid[r][c]"
                         }
                       ]
                     },
@@ -71,7 +71,7 @@
                         {
                           "id": "b8",
                           "kind": "process",
-                          "text": "nxt[r][c] = 1    # wird geboren oder überlebt"
+                          "text": "# wird geboren oder überlebt\nnxt[r][c] = 1"
                         }
                       ]
                     }
@@ -82,7 +82,7 @@
                       {
                         "id": "b9",
                         "kind": "process",
-                        "text": "nxt[r][c] = 0    # stirbt an Vereinsamung oder Überbevölkerung"
+                        "text": "# stirbt an Vereinsamung oder Überbevölkerung\nnxt[r][c] = 0"
                       }
                     ]
                   }
@@ -135,7 +135,7 @@
                       {
                         "id": "b16",
                         "kind": "process",
-                        "text": "n += grid[(r + dr) % rows][(c + dc) % cols]    # die Ränder sind miteinander verbunden"
+                        "text": "# die Ränder sind miteinander verbunden\nn += grid[(r + dr) % rows][(c + dc) % cols]"
                       }
                     ]
                   },
@@ -178,56 +178,61 @@
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">life_step(grid)</tspan></text>
-<path d="M24 64 L1130 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="1106" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">rows, cols = len(grid), len(grid[0])</text>
-<rect x="24" y="96" width="1106" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">nxt = [[0] * cols for _ in range(rows)]    # die nächste Generation auf ein neues Feld</text>
-<rect x="24" y="128" width="1106" height="188" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">for r in range(rows)</text>
-<rect x="46" y="160" width="1084" height="156" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="180" font-size="13" fill="#151a22" xml:space="preserve">for c in range(cols)</text>
-<rect x="68" y="192" width="1062" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M75 192 L75 224" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M1123 192 L1123 224" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="85" y="212" font-size="13" fill="#151a22" xml:space="preserve">n ← <tspan font-weight="600">live_neighbors</tspan>(grid, r, c)</text>
-<rect x="68" y="224" width="1062" height="60" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M68 224 L707 284 L1130 224" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M394 254.61 L394 284" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="707" y="242" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n</text>
-<text x="74" y="279" font-size="12" fill="#4b5567" xml:space="preserve">2</text>
-<text x="400" y="279" font-size="12" fill="#4b5567" xml:space="preserve">3</text>
-<text x="1124" y="279" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">sonst</text>
-<rect x="68" y="284" width="326" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="304" font-size="13" fill="#151a22" xml:space="preserve">nxt[r][c] = grid[r][c]    # bleibt, wie sie ist</text>
-<rect x="394" y="284" width="313" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="404" y="304" font-size="13" fill="#151a22" xml:space="preserve">nxt[r][c] = 1    # wird geboren oder überlebt</text>
-<rect x="707" y="284" width="423" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="717" y="304" font-size="13" fill="#151a22" xml:space="preserve">nxt[r][c] = 0    # stirbt an Vereinsamung oder Überbevölkerung</text>
-<rect x="24" y="316" width="1106" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="336" font-size="13" fill="#151a22" xml:space="preserve">return nxt</text>
-<text x="24" y="404" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
-<text x="24" y="421" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">live_neighbors(grid, r, c)</tspan></text>
-<path d="M24 432 L699 432" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="432" width="675" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="452" font-size="13" fill="#151a22" xml:space="preserve">rows, cols = len(grid), len(grid[0])</text>
-<rect x="24" y="464" width="675" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="484" font-size="13" fill="#151a22" xml:space="preserve">n = 0</text>
-<rect x="24" y="496" width="675" height="144" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="516" font-size="13" fill="#151a22" xml:space="preserve">for dr in (-1, 0, 1)</text>
-<rect x="46" y="528" width="653" height="112" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="548" font-size="13" fill="#151a22" xml:space="preserve">for dc in (-1, 0, 1)</text>
-<rect x="68" y="560" width="631" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M68 560 L647 608 L699 560" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="630.5" y="578" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(dr, dc) != (0, 0)</text>
-<text x="74" y="603" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
-<text x="693" y="603" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
-<rect x="68" y="608" width="579" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="628" font-size="13" fill="#151a22" xml:space="preserve">n += grid[(r + dr) % rows][(c + dc) % cols]    # die Ränder sind miteinander verbunden</text>
-<rect x="647" y="608" width="52" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="673" cy="624" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M668.5 628.5 L677.5 619.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="24" y="640" width="675" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="660" font-size="13" fill="#151a22" xml:space="preserve">return n</text>
+<path d="M24 64 L746 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="722" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">rows, cols = len(grid), len(grid[<tspan fill="#8a5a00">0</tspan>])</text>
+<rect x="24" y="96" width="722" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># die nächste Generation auf ein neues Feld</tspan></text>
+<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve">nxt = [[<tspan fill="#8a5a00">0</tspan>] * cols <tspan fill="#1f45d6">for</tspan> _ <tspan fill="#1f45d6">in</tspan> range(rows)]</text>
+<rect x="24" y="146" width="722" height="206" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="166" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> r <tspan fill="#1f45d6">in</tspan> range(rows)</text>
+<rect x="46" y="178" width="700" height="174" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="198" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> c <tspan fill="#1f45d6">in</tspan> range(cols)</text>
+<rect x="68" y="210" width="678" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M75 210 L75 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M739 210 L739 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="85" y="230" font-size="13" fill="#151a22" xml:space="preserve">n ← <tspan font-weight="600">live_neighbors</tspan>(grid, r, c)</text>
+<rect x="68" y="242" width="678" height="60" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M68 242 L433 302 L746 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M231 268.79 L231 302" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="433" y="260" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">n</text>
+<text x="74" y="297" font-size="12" fill="#4b5567" xml:space="preserve">2</text>
+<text x="237" y="297" font-size="12" fill="#4b5567" xml:space="preserve">3</text>
+<text x="740" y="297" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">sonst</text>
+<rect x="68" y="302" width="163" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="322" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># bleibt, wie sie ist</tspan></text>
+<text x="78" y="340" font-size="13" fill="#151a22" xml:space="preserve">nxt[r][c] = grid[r][c]</text>
+<rect x="231" y="302" width="202" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="241" y="322" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># wird geboren oder überlebt</tspan></text>
+<text x="241" y="340" font-size="13" fill="#151a22" xml:space="preserve">nxt[r][c] = <tspan fill="#8a5a00">1</tspan></text>
+<rect x="433" y="302" width="313" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="443" y="322" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># stirbt an Vereinsamung oder Überbevölkerung</tspan></text>
+<text x="443" y="340" font-size="13" fill="#151a22" xml:space="preserve">nxt[r][c] = <tspan fill="#8a5a00">0</tspan></text>
+<rect x="24" y="352" width="722" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="372" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> nxt</text>
+<text x="24" y="440" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="24" y="457" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">live_neighbors(grid, r, c)</tspan></text>
+<path d="M24 468 L420 468" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="468" width="396" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="488" font-size="13" fill="#151a22" xml:space="preserve">rows, cols = len(grid), len(grid[<tspan fill="#8a5a00">0</tspan>])</text>
+<rect x="24" y="500" width="396" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="520" font-size="13" fill="#151a22" xml:space="preserve">n = <tspan fill="#8a5a00">0</tspan></text>
+<rect x="24" y="532" width="396" height="162" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="552" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> dr <tspan fill="#1f45d6">in</tspan> (-<tspan fill="#8a5a00">1</tspan>, <tspan fill="#8a5a00">0</tspan>, <tspan fill="#8a5a00">1</tspan>)</text>
+<rect x="46" y="564" width="374" height="130" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="584" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> dc <tspan fill="#1f45d6">in</tspan> (-<tspan fill="#8a5a00">1</tspan>, <tspan fill="#8a5a00">0</tspan>, <tspan fill="#8a5a00">1</tspan>)</text>
+<rect x="68" y="596" width="352" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M68 596 L368 644 L420 596" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="351.5" y="614" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(dr, dc) != (<tspan fill="#8a5a00">0</tspan>, <tspan fill="#8a5a00">0</tspan>)</text>
+<text x="74" y="639" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="414" y="639" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="68" y="644" width="300" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="664" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># die Ränder sind miteinander verbunden</tspan></text>
+<text x="78" y="682" font-size="13" fill="#151a22" xml:space="preserve">n += grid[(r + dr) % rows][(c + dc) % cols]</text>
+<rect x="368" y="644" width="52" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="394" cy="669" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M389.5 673.5 L398.5 664.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="694" width="396" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="714" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> n</text>
 </g>
 </svg>

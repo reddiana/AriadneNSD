@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="701" height="680" viewBox="0 0 701 680">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="623" height="752" viewBox="0 0 623 752">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="0aa03986169785ad4f14d189f85a073516ce116327029e1d20bae327d451d7ef"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="b75b1d4ab639a30a920a93ba59de695933d0089d9296b355a2c6749680268f59"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "ko"
@@ -21,7 +21,7 @@
         {
           "id": "b1",
           "kind": "process",
-          "text": "g = {start: 0}    # 출발점에서 온 비용"
+          "text": "# 출발점에서 온 비용\ng = {start: 0}"
         },
         {
           "id": "b2",
@@ -53,7 +53,7 @@
                   {
                     "id": "b7",
                     "kind": "exit",
-                    "text": "continue    # 낡은 항목: 그 뒤에 더 짧은 길을 찾았다"
+                    "text": "# 낡은 항목: 그 뒤에 더 짧은 길을 찾았다\ncontinue"
                   }
                 ]
               },
@@ -123,7 +123,7 @@
                       {
                         "id": "b16",
                         "kind": "process",
-                        "text": "came_from[v] = u    # 더 짧은 길을 찾았다"
+                        "text": "# 더 짧은 길을 찾았다\ncame_from[v] = u"
                       },
                       {
                         "id": "b17",
@@ -155,7 +155,7 @@
         {
           "id": "b20",
           "kind": "process",
-          "text": "return None    # 길이 없다"
+          "text": "# 길이 없다\nreturn None"
         }
       ]
     },
@@ -212,75 +212,79 @@
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">a_star(graph, start, goal, h)</tspan></text>
-<path d="M24 64 L470 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="446" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">g = {start: 0}    # 출발점에서 온 비용</text>
-<rect x="24" y="96" width="446" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">came_from = {}</text>
-<rect x="24" y="128" width="446" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">open = [(h(start), start)]</text>
-<rect x="24" y="160" width="446" height="464" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="180" font-size="13" fill="#151a22" xml:space="preserve">open</text>
-<rect x="46" y="192" width="424" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="212" font-size="13" fill="#151a22" xml:space="preserve">f, u = heappop(open)</text>
-<rect x="46" y="224" width="424" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 224 L418 272 L470 224" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="411" y="242" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">f &gt; g[u] + h(u)</text>
-<text x="52" y="267" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="464" y="267" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="46" y="272" width="372" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M60 272 L46 288 L60 304" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="70" y="292" font-size="13" fill="#151a22" xml:space="preserve">continue    # 낡은 항목: 그 뒤에 더 짧은 길을 찾았다</text>
-<rect x="418" y="272" width="52" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="444" cy="288" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M439.5 292.5 L448.5 283.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="46" y="304" width="424" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 304 L395 352 L470 304" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="395" y="322" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">u == goal</text>
-<text x="52" y="347" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="464" y="347" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="46" y="352" width="349" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M53 352 L53 384" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M388 352 L388 384" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="63" y="372" font-size="13" fill="#151a22" xml:space="preserve">path ← <tspan font-weight="600">reconstruct</tspan>(came_from, u)</text>
-<rect x="46" y="384" width="349" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M60 384 L46 400 L60 416" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="70" y="404" font-size="13" fill="#151a22" xml:space="preserve">return path</text>
-<rect x="395" y="352" width="75" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="432.5" cy="384" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M428 388.5 L437 379.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="46" y="416" width="424" height="208" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="436" font-size="13" fill="#151a22" xml:space="preserve">for v, w in graph[u]</text>
-<rect x="68" y="448" width="402" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="468" font-size="13" fill="#151a22" xml:space="preserve">tentative = g[u] + w</text>
-<rect x="68" y="480" width="402" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M68 480 L408 528 L470 480" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="378.5" y="498" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">tentative &lt; g.get(v, INF)</text>
-<text x="74" y="523" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="464" y="523" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="68" y="528" width="340" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="548" font-size="13" fill="#151a22" xml:space="preserve">came_from[v] = u    # 더 짧은 길을 찾았다</text>
-<rect x="68" y="560" width="340" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="580" font-size="13" fill="#151a22" xml:space="preserve">g[v] = tentative</text>
-<rect x="68" y="592" width="340" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="612" font-size="13" fill="#151a22" xml:space="preserve">heappush(open, (tentative + h(v), v))</text>
-<rect x="408" y="528" width="62" height="96" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="439" cy="576" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M434.5 580.5 L443.5 571.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="24" y="624" width="446" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="644" font-size="13" fill="#151a22" xml:space="preserve">return None    # 길이 없다</text>
-<text x="514" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="514" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">reconstruct(came_from, u)</tspan></text>
-<path d="M514 64 L677 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="514" y="64" width="163" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="524" y="84" font-size="13" fill="#151a22" xml:space="preserve">path = [u]</text>
-<rect x="514" y="96" width="163" height="96" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="524" y="116" font-size="13" fill="#151a22" xml:space="preserve">u in came_from</text>
-<rect x="536" y="128" width="141" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="546" y="148" font-size="13" fill="#151a22" xml:space="preserve">u = came_from[u]</text>
-<rect x="536" y="160" width="141" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="546" y="180" font-size="13" fill="#151a22" xml:space="preserve">path.append(u)</text>
-<rect x="514" y="192" width="163" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="524" y="212" font-size="13" fill="#151a22" xml:space="preserve">return path[::-1]</text>
+<path d="M24 64 L392 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="368" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 출발점에서 온 비용</tspan></text>
+<text x="34" y="102" font-size="13" fill="#151a22" xml:space="preserve">g = {start: <tspan fill="#8a5a00">0</tspan>}</text>
+<rect x="24" y="114" width="368" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve">came_from = {}</text>
+<rect x="24" y="146" width="368" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="166" font-size="13" fill="#151a22" xml:space="preserve">open = [(h(start), start)]</text>
+<rect x="24" y="178" width="368" height="500" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="198" font-size="13" fill="#151a22" xml:space="preserve">open</text>
+<rect x="46" y="210" width="346" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="230" font-size="13" fill="#151a22" xml:space="preserve">f, u = heappop(open)</text>
+<rect x="46" y="242" width="346" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 242 L340 290 L392 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="333" y="260" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">f &gt; g[u] + h(u)</text>
+<text x="52" y="285" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="386" y="285" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="46" y="290" width="294" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M60 290 L46 315 L60 340" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="70" y="310" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 낡은 항목: 그 뒤에 더 짧은 길을 찾았다</tspan></text>
+<text x="70" y="328" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">continue</tspan></text>
+<rect x="340" y="290" width="52" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="366" cy="315" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M361.5 319.5 L370.5 310.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="46" y="340" width="346" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 340 L331 388 L392 340" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="331" y="358" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">u == goal</text>
+<text x="52" y="383" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="386" y="383" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="46" y="388" width="285" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M53 388 L53 420" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M324 388 L324 420" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="63" y="408" font-size="13" fill="#151a22" xml:space="preserve">path ← <tspan font-weight="600">reconstruct</tspan>(came_from, u)</text>
+<rect x="46" y="420" width="285" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M60 420 L46 436 L60 452" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="70" y="440" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> path</text>
+<rect x="331" y="388" width="61" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="361.5" cy="420" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M357 424.5 L366 415.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="46" y="452" width="346" height="226" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="472" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> v, w <tspan fill="#1f45d6">in</tspan> graph[u]</text>
+<rect x="68" y="484" width="324" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="504" font-size="13" fill="#151a22" xml:space="preserve">tentative = g[u] + w</text>
+<rect x="68" y="516" width="324" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M68 516 L338 564 L392 516" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="300.5" y="534" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">tentative &lt; g.get(v, INF)</text>
+<text x="74" y="559" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="386" y="559" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="68" y="564" width="270" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="584" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 더 짧은 길을 찾았다</tspan></text>
+<text x="78" y="602" font-size="13" fill="#151a22" xml:space="preserve">came_from[v] = u</text>
+<rect x="68" y="614" width="270" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="634" font-size="13" fill="#151a22" xml:space="preserve">g[v] = tentative</text>
+<rect x="68" y="646" width="270" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="666" font-size="13" fill="#151a22" xml:space="preserve">heappush(open, (tentative + h(v), v))</text>
+<rect x="338" y="564" width="54" height="114" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="365" cy="621" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M360.5 625.5 L369.5 616.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="678" width="368" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="698" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 길이 없다</tspan></text>
+<text x="34" y="716" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">None</tspan></text>
+<text x="436" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="436" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">reconstruct(came_from, u)</tspan></text>
+<path d="M436 64 L599 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="436" y="64" width="163" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="446" y="84" font-size="13" fill="#151a22" xml:space="preserve">path = [u]</text>
+<rect x="436" y="96" width="163" height="96" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="446" y="116" font-size="13" fill="#151a22" xml:space="preserve">u <tspan fill="#1f45d6">in</tspan> came_from</text>
+<rect x="458" y="128" width="141" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="468" y="148" font-size="13" fill="#151a22" xml:space="preserve">u = came_from[u]</text>
+<rect x="458" y="160" width="141" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="468" y="180" font-size="13" fill="#151a22" xml:space="preserve">path.append(u)</text>
+<rect x="436" y="192" width="163" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="446" y="212" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> path[::-<tspan fill="#8a5a00">1</tspan>]</text>
 </g>
 </svg>

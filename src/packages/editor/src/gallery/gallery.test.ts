@@ -95,6 +95,33 @@ describe('gallery', () => {
   });
 });
 
+describe('gallery and example comments (UX GL5)', () => {
+  // A comment is a line of its own above the code, so it does not widen the code's line.
+  const endOfLine = /\S {2,}(#|\/\/) /u;
+  const pythonComment = /^# /mu;
+  const cComment = /^\/\/ /mu;
+
+  it('T-3129: a comment is on its own line above the code, and a diagram with comments is highlighted in its language', () => {
+    for (const entry of [...gallery, ...examples]) {
+      for (const locale of locales) {
+        const doc = entry.build({ headStyle: 'title', locale });
+        const all = texts(doc);
+        const where = `${entry.id} ${locale}`;
+        expect(
+          all.filter((text) => endOfLine.test(text)),
+          where,
+        ).toEqual([]);
+        if (all.some((text) => pythonComment.test(text))) {
+          expect(doc.content.settings.textKind, where).toBe('python');
+        }
+        if (all.some((text) => cComment.test(text))) {
+          expect(doc.content.settings.textKind, where).toBe('c');
+        }
+      }
+    }
+  });
+});
+
 describe('gallery classroom shelf (M113)', () => {
   const school = gallery.filter((entry) => entry.category === 'school');
   const ids = [

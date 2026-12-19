@@ -14,13 +14,13 @@ function segmentTreeWith(words: SegmentTreeWords): ReadonlyArray<DiagramSpec> {
     event('main()', [
       'a = [5, 8, 6, 3, 2, 7, 2, 6]',
       'n = len(a)',
-      `tree = [0] * (4 * n)    # ${words.children}`,
+      `# ${words.children}\ntree = [0] * (4 * n)`,
       ['call', 'build(node, lo, hi)', '1, 0, n - 1'],
       ['call', 'query(node, lo, hi, l, r)', '1, 0, n - 1, 2, 5', 's'],
-      'print(s)    # 18',
+      '# 18\nprint(s)',
       ['call', 'update(node, lo, hi, i, x)', '1, 0, n - 1, 3, 10'],
       ['call', 'query(node, lo, hi, l, r)', '1, 0, n - 1, 2, 5', 's'],
-      'print(s)    # 25',
+      '# 25\nprint(s)',
     ]),
     method('build(node, lo, hi)', [
       [
@@ -36,8 +36,8 @@ function segmentTreeWith(words: SegmentTreeWords): ReadonlyArray<DiagramSpec> {
       ],
     ]),
     method('query(node, lo, hi, l, r)', [
-      ['if', 'r < lo or hi < l', [['exit', `return 0    # ${words.outside}`]], ['']],
-      ['if', 'l <= lo and hi <= r', [['exit', `return tree[node]    # ${words.inside}`]], ['']],
+      ['if', 'r < lo or hi < l', [['exit', `# ${words.outside}\nreturn 0`]], ['']],
+      ['if', 'l <= lo and hi <= r', [['exit', `# ${words.inside}\nreturn tree[node]`]], ['']],
       'mid = (lo + hi) // 2',
       ['call', 'query(node, lo, hi, l, r)', '2 * node, lo, mid, l, r', 'left'],
       ['call', 'query(node, lo, hi, l, r)', '2 * node + 1, mid + 1, hi, l, r', 'right'],

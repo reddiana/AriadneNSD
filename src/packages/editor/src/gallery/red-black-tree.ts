@@ -20,12 +20,12 @@ const other: Readonly<Record<Side, Side>> = { left: 'right', right: 'left' };
 function fixupCases(side: Side, words: RedBlackWords): ReadonlyArray<BlockSpec> {
   const far = other[side];
   return [
-    `y = z.parent.parent.${far}    # ${words.uncle}`,
+    `# ${words.uncle}\ny = z.parent.parent.${far}`,
     [
       'if',
       'y.color == RED',
       [
-        `z.parent.color = BLACK    # ${words.case1}`,
+        `# ${words.case1}\nz.parent.color = BLACK`,
         'y.color = BLACK',
         'z.parent.parent.color = RED',
         'z = z.parent.parent',
@@ -34,10 +34,10 @@ function fixupCases(side: Side, words: RedBlackWords): ReadonlyArray<BlockSpec> 
         [
           'if',
           `z == z.parent.${far}`,
-          [`z = z.parent    # ${words.case2}`, ['call', `${side}_rotate(T, x)`, 'T, z']],
+          [`# ${words.case2}\nz = z.parent`, ['call', `${side}_rotate(T, x)`, 'T, z']],
           [''],
         ],
-        `z.parent.color = BLACK    # ${words.case3}`,
+        `# ${words.case3}\nz.parent.color = BLACK`,
         'z.parent.parent.color = RED',
         ['call', `${far}_rotate(T, x)`, 'T, z.parent.parent'],
       ],
@@ -104,7 +104,7 @@ function redBlackWith(words: RedBlackWords): ReadonlyArray<DiagramSpec> {
           ],
         ],
       ],
-      `T.root.color = BLACK    # ${words.rootBlack}`,
+      `# ${words.rootBlack}\nT.root.color = BLACK`,
     ]),
     rotate('left'),
     rotate('right'),

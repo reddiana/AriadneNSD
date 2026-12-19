@@ -16,7 +16,7 @@ function unionFindWith(words: UnionFindWords): ReadonlyArray<DiagramSpec> {
       'mst = []',
       [
         'while',
-        `for w, u, v in sorted(edges)    # ${words.lightestFirst}`,
+        `# ${words.lightestFirst}\nfor w, u, v in sorted(edges)`,
         [
           ['call', 'union(x, y)', 'u, v', 'merged'],
           ['if', 'merged', ['mst.append((u, v, w))'], ['']],
@@ -29,10 +29,7 @@ function unionFindWith(words: UnionFindWords): ReadonlyArray<DiagramSpec> {
       [
         'if',
         'parent[x] != x',
-        [
-          ['call', 'find(x)', 'parent[x]', 'root'],
-          `parent[x] = root    # ${words.pathCompression}`,
-        ],
+        [['call', 'find(x)', 'parent[x]', 'root'], `# ${words.pathCompression}\nparent[x] = root`],
         [''],
       ],
       'return parent[x]',
@@ -40,9 +37,9 @@ function unionFindWith(words: UnionFindWords): ReadonlyArray<DiagramSpec> {
     method('union(x, y)', [
       ['call', 'find(x)', 'x', 'rx'],
       ['call', 'find(x)', 'y', 'ry'],
-      ['if', 'rx == ry', [['exit', `return False    # ${words.sameSet}`]], ['']],
+      ['if', 'rx == ry', [['exit', `# ${words.sameSet}\nreturn False`]], ['']],
       ['if', 'rank[rx] < rank[ry]', ['rx, ry = ry, rx'], ['']],
-      `parent[ry] = rx    # ${words.lowerUnderHigher}`,
+      `# ${words.lowerUnderHigher}\nparent[ry] = rx`,
       ['if', 'rank[rx] == rank[ry]', ['rank[rx] += 1'], ['']],
       'return True',
     ]),

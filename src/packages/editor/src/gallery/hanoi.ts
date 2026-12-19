@@ -11,13 +11,13 @@ type HanoiWords = {
 function hanoiWith(words: HanoiWords): ReadonlyArray<DiagramSpec> {
   return [
     event('main()', [
-      `n = 3    # ${words.moves}`,
+      `# ${words.moves}\nn = 3`,
       ['call', 'hanoi(n, src, dst, via)', 'n, "A", "C", "B"'],
     ]),
     method('hanoi(n, src, dst, via)', [
       ['if', 'n == 0', [['exit', 'return']], ['']],
       ['call', 'hanoi(n, src, dst, via)', 'n - 1, src, via, dst'],
-      `print(f"${words.move}")    # ${words.outOfTheWay}`,
+      `# ${words.outOfTheWay}\nprint(f"${words.move}")`,
       ['call', 'hanoi(n, src, dst, via)', 'n - 1, via, dst, src'],
     ]),
   ];

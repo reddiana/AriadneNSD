@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="857" height="680" viewBox="0 0 857 680">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="779" height="752" viewBox="0 0 779 752">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="0c78349bcdcc2b11254cdaa0e16d1f605d3fea1e4c968096dc49194d75b2859d"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="4647f021da1e92642e5236e461cfc73af850bf82897a7197b239747b3707e284"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": {
-    "textKind": "plain",
+    "textKind": "python",
     "theme": "default",
     "headStyle": "title",
     "locale": "de"
@@ -21,7 +21,7 @@
         {
           "id": "b1",
           "kind": "process",
-          "text": "g = {start: 0}    # Kosten vom Start"
+          "text": "# Kosten vom Start\ng = {start: 0}"
         },
         {
           "id": "b2",
@@ -53,7 +53,7 @@
                   {
                     "id": "b7",
                     "kind": "exit",
-                    "text": "continue    # veralteter Eintrag: inzwischen wurde ein kürzerer Weg gefunden"
+                    "text": "# veralteter Eintrag: inzwischen wurde ein kürzerer Weg gefunden\ncontinue"
                   }
                 ]
               },
@@ -123,7 +123,7 @@
                       {
                         "id": "b16",
                         "kind": "process",
-                        "text": "came_from[v] = u    # kürzeren Weg gefunden"
+                        "text": "# kürzeren Weg gefunden\ncame_from[v] = u"
                       },
                       {
                         "id": "b17",
@@ -155,7 +155,7 @@
         {
           "id": "b20",
           "kind": "process",
-          "text": "return None    # kein Weg"
+          "text": "# kein Weg\nreturn None"
         }
       ]
     },
@@ -212,75 +212,79 @@
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">a_star(graph, start, goal, h)</tspan></text>
-<path d="M24 64 L626 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="602" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">g = {start: 0}    # Kosten vom Start</text>
-<rect x="24" y="96" width="602" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">came_from = {}</text>
-<rect x="24" y="128" width="602" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">open = [(h(start), start)]</text>
-<rect x="24" y="160" width="602" height="464" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="180" font-size="13" fill="#151a22" xml:space="preserve">open</text>
-<rect x="46" y="192" width="580" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="212" font-size="13" fill="#151a22" xml:space="preserve">f, u = heappop(open)</text>
-<rect x="46" y="224" width="580" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 224 L574 272 L626 224" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="567" y="242" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">f &gt; g[u] + h(u)</text>
-<text x="52" y="267" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
-<text x="620" y="267" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
-<rect x="46" y="272" width="528" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M60 272 L46 288 L60 304" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="70" y="292" font-size="13" fill="#151a22" xml:space="preserve">continue    # veralteter Eintrag: inzwischen wurde ein kürzerer Weg gefunden</text>
-<rect x="574" y="272" width="52" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="600" cy="288" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M595.5 292.5 L604.5 283.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="46" y="304" width="580" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 304 L524 352 L626 304" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="524" y="322" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">u == goal</text>
-<text x="52" y="347" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
-<text x="620" y="347" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
-<rect x="46" y="352" width="478" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M53 352 L53 384" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M517 352 L517 384" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="63" y="372" font-size="13" fill="#151a22" xml:space="preserve">path ← <tspan font-weight="600">reconstruct</tspan>(came_from, u)</text>
-<rect x="46" y="384" width="478" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M60 384 L46 400 L60 416" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="70" y="404" font-size="13" fill="#151a22" xml:space="preserve">return path</text>
-<rect x="524" y="352" width="102" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="575" cy="384" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M570.5 388.5 L579.5 379.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="46" y="416" width="580" height="208" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="436" font-size="13" fill="#151a22" xml:space="preserve">for v, w in graph[u]</text>
-<rect x="68" y="448" width="558" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="468" font-size="13" fill="#151a22" xml:space="preserve">tentative = g[u] + w</text>
-<rect x="68" y="480" width="558" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M68 480 L544 528 L626 480" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="534.5" y="498" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">tentative &lt; g.get(v, INF)</text>
-<text x="74" y="523" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
-<text x="620" y="523" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
-<rect x="68" y="528" width="476" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="548" font-size="13" fill="#151a22" xml:space="preserve">came_from[v] = u    # kürzeren Weg gefunden</text>
-<rect x="68" y="560" width="476" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="580" font-size="13" fill="#151a22" xml:space="preserve">g[v] = tentative</text>
-<rect x="68" y="592" width="476" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="612" font-size="13" fill="#151a22" xml:space="preserve">heappush(open, (tentative + h(v), v))</text>
-<rect x="544" y="528" width="82" height="96" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="585" cy="576" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M580.5 580.5 L589.5 571.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="24" y="624" width="602" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="644" font-size="13" fill="#151a22" xml:space="preserve">return None    # kein Weg</text>
-<text x="670" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
-<text x="670" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">reconstruct(came_from, u)</tspan></text>
-<path d="M670 64 L833 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="670" y="64" width="163" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="680" y="84" font-size="13" fill="#151a22" xml:space="preserve">path = [u]</text>
-<rect x="670" y="96" width="163" height="96" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="680" y="116" font-size="13" fill="#151a22" xml:space="preserve">u in came_from</text>
-<rect x="692" y="128" width="141" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="702" y="148" font-size="13" fill="#151a22" xml:space="preserve">u = came_from[u]</text>
-<rect x="692" y="160" width="141" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="702" y="180" font-size="13" fill="#151a22" xml:space="preserve">path.append(u)</text>
-<rect x="670" y="192" width="163" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="680" y="212" font-size="13" fill="#151a22" xml:space="preserve">return path[::-1]</text>
+<path d="M24 64 L548 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="524" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># Kosten vom Start</tspan></text>
+<text x="34" y="102" font-size="13" fill="#151a22" xml:space="preserve">g = {start: <tspan fill="#8a5a00">0</tspan>}</text>
+<rect x="24" y="114" width="524" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve">came_from = {}</text>
+<rect x="24" y="146" width="524" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="166" font-size="13" fill="#151a22" xml:space="preserve">open = [(h(start), start)]</text>
+<rect x="24" y="178" width="524" height="500" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="198" font-size="13" fill="#151a22" xml:space="preserve">open</text>
+<rect x="46" y="210" width="502" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="230" font-size="13" fill="#151a22" xml:space="preserve">f, u = heappop(open)</text>
+<rect x="46" y="242" width="502" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 242 L496 290 L548 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="489" y="260" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">f &gt; g[u] + h(u)</text>
+<text x="52" y="285" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="542" y="285" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="46" y="290" width="450" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M60 290 L46 315 L60 340" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="70" y="310" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># veralteter Eintrag: inzwischen wurde ein kürzerer Weg gefunden</tspan></text>
+<text x="70" y="328" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">continue</tspan></text>
+<rect x="496" y="290" width="52" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="522" cy="315" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M517.5 319.5 L526.5 310.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="46" y="340" width="502" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 340 L460 388 L548 340" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="460" y="358" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">u == goal</text>
+<text x="52" y="383" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="542" y="383" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="46" y="388" width="414" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M53 388 L53 420" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M453 388 L453 420" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="63" y="408" font-size="13" fill="#151a22" xml:space="preserve">path ← <tspan font-weight="600">reconstruct</tspan>(came_from, u)</text>
+<rect x="46" y="420" width="414" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M60 420 L46 436 L60 452" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="70" y="440" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> path</text>
+<rect x="460" y="388" width="88" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="504" cy="420" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M499.5 424.5 L508.5 415.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="46" y="452" width="502" height="226" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="472" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> v, w <tspan fill="#1f45d6">in</tspan> graph[u]</text>
+<rect x="68" y="484" width="480" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="504" font-size="13" fill="#151a22" xml:space="preserve">tentative = g[u] + w</text>
+<rect x="68" y="516" width="480" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M68 516 L468 564 L548 516" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="456.5" y="534" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">tentative &lt; g.get(v, INF)</text>
+<text x="74" y="559" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="542" y="559" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="68" y="564" width="400" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="584" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># kürzeren Weg gefunden</tspan></text>
+<text x="78" y="602" font-size="13" fill="#151a22" xml:space="preserve">came_from[v] = u</text>
+<rect x="68" y="614" width="400" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="634" font-size="13" fill="#151a22" xml:space="preserve">g[v] = tentative</text>
+<rect x="68" y="646" width="400" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="666" font-size="13" fill="#151a22" xml:space="preserve">heappush(open, (tentative + h(v), v))</text>
+<rect x="468" y="564" width="80" height="114" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="508" cy="621" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M503.5 625.5 L512.5 616.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="678" width="524" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="698" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># kein Weg</tspan></text>
+<text x="34" y="716" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">None</tspan></text>
+<text x="592" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="592" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">reconstruct(came_from, u)</tspan></text>
+<path d="M592 64 L755 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="592" y="64" width="163" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="602" y="84" font-size="13" fill="#151a22" xml:space="preserve">path = [u]</text>
+<rect x="592" y="96" width="163" height="96" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="602" y="116" font-size="13" fill="#151a22" xml:space="preserve">u <tspan fill="#1f45d6">in</tspan> came_from</text>
+<rect x="614" y="128" width="141" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="624" y="148" font-size="13" fill="#151a22" xml:space="preserve">u = came_from[u]</text>
+<rect x="614" y="160" width="141" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="624" y="180" font-size="13" fill="#151a22" xml:space="preserve">path.append(u)</text>
+<rect x="592" y="192" width="163" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="602" y="212" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> path[::-<tspan fill="#8a5a00">1</tspan>]</text>
 </g>
 </svg>

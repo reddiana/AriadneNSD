@@ -15,19 +15,19 @@ function dfsWith(words: DfsWords): ReadonlyArray<DiagramSpec> {
       'visited, order = set(), []',
       [
         'while',
-        `for v in graph    # ${words.everyComponent}`,
+        `# ${words.everyComponent}\nfor v in graph`,
         [['if', 'v not in visited', [['call', 'dfs(graph, u)', 'graph, v']], ['']]],
       ],
-      `return order[::-1]    # ${words.reversed}`,
+      `# ${words.reversed}\nreturn order[::-1]`,
     ]),
     method('dfs(graph, u)', [
-      `visited.add(u)    # ${words.onEnter}`,
+      `# ${words.onEnter}\nvisited.add(u)`,
       [
         'while',
         'for v in graph[u]',
         [['if', 'v not in visited', [['call', 'dfs(graph, u)', 'graph, v']], ['']]],
       ],
-      `order.append(u)    # ${words.onLeave}`,
+      `# ${words.onLeave}\norder.append(u)`,
     ]),
   ];
 }
