@@ -1,11 +1,12 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 import { defineConfig, runnerImport } from 'vite';
 
+import { galleryAnswer } from './dev-gallery';
 import { languageOfPath, languagePage, pageLanguages } from './site-languages';
 
 const here = (path: string): string => fileURLToPath(new URL(path, import.meta.url));
@@ -146,10 +147,44 @@ function languagePages(): Plugin {
   };
 }
 
+/**
+ * The gallery on the dev server only (06-web 5.1): `/gallery/` answers from the gallery app's
+ * built dist/, as it does on the site, so the app's gallery link opens it. No effect on the build.
+ */
+function galleryDev(): Plugin {
+  const dist = here('../gallery/dist');
+  return {
+    name: 'ariadne-nsd-gallery-dev',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/gallery', (request, response, next) => {
+        const path = request.url ?? '/';
+        // A folder without its closing slash would resolve the page's relative links wrongly.
+        const original = request.originalUrl ?? `/gallery${path}`;
+        const [pathname = '', query = ''] = original.split('?');
+        if (!pathname.endsWith('/') && extname(pathname) === '') {
+          response.statusCode = 302;
+          response.setHeader('Location', `${pathname}/${query === '' ? '' : `?${query}`}`);
+          response.end();
+          return;
+        }
+        const answer = galleryAnswer(dist, path);
+        if (answer === null) {
+          next();
+          return;
+        }
+        response.statusCode = answer.status;
+        response.setHeader('Content-Type', answer.type);
+        response.end(answer.body);
+      });
+    },
+  };
+}
+
 export default defineConfig({
   // Relative asset paths, so the build works under /AriadneNSD/app/ on GitHub Pages (DR-0013).
   base: './',
-  plugins: [react(), guideForAi(), privacy(), languagePages()],
+  plugins: [react(), guideForAi(), privacy(), galleryDev(), languagePages()],
   build: {
     outDir: 'dist',
     // Source maps only for measuring the browser tests' coverage (`pnpm e2e:coverage`).

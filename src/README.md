@@ -66,7 +66,7 @@ pnpm --filter @ariadne-nsd/web exec playwright install chromium   # E2E를 실�
 
 | 명령                                              | 하는 일                                                        |
 | ----------------------------------------------- | ----------------------------------------------------------- |
-| `pnpm dev`                                      | 웹 앱의 개발 서버(http://localhost:5173)                           |
+| `pnpm dev`                                      | 웹 앱의 개발 서버(http://localhost:5173). `/gallery/`는 빌드한 갤러리(`pnpm --filter @ariadne-nsd/gallery build`)를 내줌 |
 | `pnpm build`                                    | 빌드 스크립트가 있는 패키지를 모두 빌드(웹 `apps/web/dist/`, Obsidian `apps/obsidian/dist/`, skill, 사용법, 갤러리). 웹만은 `pnpm --filter @ariadne-nsd/web build` |
 | `pnpm --filter @ariadne-nsd/skill build`        | Claude skill의 `nsd.mjs`를 다시 빌드하고 `skills/ariadne-nsd/dist/ariadne-nsd.zip`을 만듦. `core`나 공유 링크를 고친 뒤에도 실행해 함께 커밋함 |
 | `pnpm check`                                    | 타입 검사 → 린트 → 포맷 확인 → 의존 방향 → 단위 테스트 → 생성한 문서(테스트 목록, 스키마 문서, 함께 바뀌는 곳의 표)가 최신 상태인지 → 버전 검사(`pnpm versions`)와 그 스크립트의 테스트. CI도 이것을 실행함 |
