@@ -28,6 +28,14 @@ updated: 2026-12-19
 - skill: core를 묶어 쓰므로 함께 올려야 했다. 새 웹이 모든 파일을 버전 4로 저장하는데 옛 skill의 core는 새 버전 파일을 `newerVersion`으로 거부한다. 메인테이너가 Directory 이의 신청(CASE-00418125)이 닫히는 것을 알고 "함께 릴리즈해요"를 골라 skill 0.10.0으로 다시 빌드했다(예제 JSON도 버전 4로).
 - E2E는 draft PR #16의 CI에서 통과, main push 뒤 Pages 배포 성공. main CI 실행은 같은 커밋의 PR CI와 겹쳐 취소됐다. Release `v0.11.0`(Latest) · `skill-v0.10.0`(zip은 워크플로가 붙임).
 
+## inbox
+
+원문:
+
+> GitHub 저장소 언어 막대가 HTML(약 1,118만 바이트)이 주 언어이고 TypeScript는 약 400만 바이트라 LibHunt에도 HTML로 나온다. 어느 HTML(시안 · 문서 · 빌드 산출물)이 큰지 확인하고 `.gitattributes`의 `linguist-generated` · `linguist-vendored`로 집계에서 빼 TypeScript가 주 언어로 나오게 할지 검토한다. LibHunt의 언어 칸은 홍월님이 직접 TypeScript로 제안한다(2026-12-17).
+
+추적하는 HTML 약 1,120만 바이트 가운데 1,084만이 `diary/assets/`(시안 · 스파이크 사본)였다. 메인테이너: "더하고 push해요" → `.gitattributes`에 `diary/assets/** linguist-documentation`.
+
 ## 다음 할 일
 
 - 메인테이너: ADR-0065 승인, LT3를 만들며 정한 것 확인([[outbox]]).
