@@ -55,7 +55,7 @@ permalink: chronicles/promotion
 - [ ] 2026-12-30부터 Anthropic Directory Verified 다시 요청(CASE-44465F27은 2026-12-15 거절로 닫힘, 이의 신청은 2027-06-15까지). 그 전에 `/about` 두 판의 이름 표기가 배포되었는지 확인(2026-12-17 README에 더함, 첫 화면(앱)에는 없음). 수시로(답이 올 때까지) 포털의 [Help and appeals](https://claude.ai/directory/manage/help)에서 가벼운 판 0.9.6의 이의 신청 CASE-00418125(2026-12-13, 정책 낱말 검사 "Files with commands or web addresses")의 답. 이의 신청 중에는 `main`의 skill 단위를 바꾸지 않음(새 판이 이의 신청을 닫음)
 	- 2026-12-13 당시: 둘 다 "열림", Anthropic의 답 없음. 이후 Verified 요청은 2026-12-15 거절로 닫힘
 - [ ] 2027-09-16 Uneed 출시일: 업보트를 청하고 점수를 봄(10점 이상이면 게시 유지, 20점 이상이면 dofollow 링크 유지). 도구 페이지 https://www.uneed.best/tool/ariadnensd → [[promotion-listings#Uneed]]
-- [ ] 수시로: [[promotion-log#올린 기록]]의 곳마다 계정의 알림과 올린 글의 반응(댓글 · 답글 · 좋아요 · 승인 여부)을 보고, 그 표의 "상태 · 반응" 칸을 고치고 본 날짜를 적음. 물음 · 버그가 달렸으면 답할지 메인테이너께 여쭘(2026-12-13, 메인테이너: "'확인할 것'에 올린 곳 플랫폼 계정의 알림과 올린 게시물의 반응을 체크하는 것도 넣어주세요."). 곳: GeekNews, LinkedIn, 페이스북 그룹 셋(둘은 승인 대기), PS 마이너 갤러리, Reddit 댓글 넷, YouTube(@AriadneNSD · 댓글), Bluesky · X(@AriadneNSD), Medium, GitHub PR(jneug/awesome-informatik-tools), AlternativeTo
+- [ ] 수시로: [[promotion-log#올린 기록]]의 곳마다 계정의 알림과 올린 글의 반응(댓글 · 답글 · 좋아요 · 승인 여부)을 보고, 그 표의 "상태 · 반응" 칸을 고치고 본 날짜를 적음. 물음 · 버그가 달렸으면 답할지 메인테이너께 여쭘(2026-12-13, 메인테이너: "'확인할 것'에 올린 곳 플랫폼 계정의 알림과 올린 게시물의 반응을 체크하는 것도 넣어주세요."). 곳: GeekNews, LinkedIn, 페이스북 그룹 셋(둘은 승인 대기), PS 마이너 갤러리, Reddit 댓글 넷, YouTube(@AriadneNSD · 댓글), LeetCode(풀이 글의 추천 · 댓글 · 조회), Bluesky · X(@AriadneNSD), Medium, GitHub PR(jneug/awesome-informatik-tools), AlternativeTo
 	- 2026-12-13: 물음 · 버그는 없음. 새 반응은 PS 마이너 갤러리(처음 확인: 조회 269 · 추천 2)와 YouTube Shorts 조회수뿐. 나머지는 2026-12-10과 같음. Gmail에 댓글 · 답글 알림 메일 없음. 페이스북 두 그룹의 글은 여전히 승인 대기(거절된 글 없음), 알림에 관련된 것 없음. X 알림은 한 계정의 팔로우 · 좋아요뿐(팔로워 1). 보지 못한 곳: Reddit(Claude의 브라우저에서 막힘). X는 Google이 아니라 가입 메일로 로그인해야 함(Google로 계속하면 새 계정 만들기로 넘어감). 곳마다의 숫자는 [[promotion-log#올린 기록]]에
 - [ ] 주마다(2026-12-20부터): Google Search Console 실적(검색결과)의 클릭 · 노출 · 평균 게재순위 추이, 인기 검색어, 페이지, 나라. NS 차트 · Struktogramm 같은 검색어로 노출되는지, 갤러리 · 튜토리얼 페이지가 노출되는지 봄(2026-12-13, 메인테이너: "Search Console 실적 칸도 확인할 것에 넣어주세요")
 	- 2026-12-13: 데이터는 12-10 하루뿐. 클릭 0, 노출 8, 평균 게재순위 15.8. 검색어 셋(chronos legacies, 코드 주석 영어로, github crlf)은 모두 AriadneNSD와 상관없는 말로, 사이트의 다른 문서가 노출된 것으로 보임
@@ -85,6 +85,7 @@ permalink: chronicles/promotion
 | ~~다음 4~~ | Claude 스킬 목록: awesome-claude-code | 영어 | 미룸: 저장소의 별이 늘 때까지(2026-12-12 메인테이너: "별 늘 때까지 미룸"). 추천 글을 사람이 직접 써야 하고 "쓰는 사람이 생긴 뒤에" 내기를 바람. ComposioHQ · claudemarketplaces.com은 뺌(2026-12-12) → [[#더 할 곳 (2026-12-12)]] |
 | 다음 5 | informatik-bg.de 운영자, Struktogramm 강의 YouTube 채널에 메일 | 독일어 | 짧게, 만든 사람임을 밝힘 → [[#더 할 곳 (2026-12-12)]] |
 | 다음 6 | dev.to 교육 글 "NS 차트로 보는 알고리즘", 한국어판은 velog | 영어 · 한국어 | 광고가 아니라 교육 글로, AI로 쓴 것을 밝힘 → [[#더 할 곳 (2026-12-12)]] |
+| 다음 6a | 리트코드 풀이 시험: Two Sum 하나로 YouTube Shorts + LeetCode Discuss 풀이 글 | 영어 | "다음 6"을 리트코드 초보자 쪽으로 좁힌 시험 한 번. 반응을 본 뒤 넓힘 → [[#리트코드 초보자 (2026-12-15)]] |
 | 다음 7 | bildungsserver.de "Link vorschlagen" | 독일어 | 제안 길을 먼저 확인 → [[#더 할 곳 (2026-12-12)]] |
 | 나중 | Obsidian 공식 플러그인 목록 → 포럼 Share & showcase, 독일어 위키백과 토론 페이지 | 영어 · 독일어 | 플러그인이 안정된 뒤, 다른 곳의 소개가 생긴 뒤 → [[#더 할 곳 (2026-12-12)]] |
 | 그 뒤   | velog · 블로그, OKKY, X                                   | 한국어 · 영어 | 반응이 좋았던 그림과 이야기로                                                                                                                                                                                                          |
@@ -136,3 +137,15 @@ permalink: chronicles/promotion
 보류(규칙을 확인하지 못함, Reddit은 에이전트가 읽지 못함. 올리려면 메인테이너가 사이드바를 먼저 봄): r/InternetIsBeautiful("I made a website for …" 꼴, 갤러리 링크) · r/SideProject · r/webdev Showoff Saturday · r/ObsidianMD · r/ClaudeAI · r/ClaudeCode · r/fachinformatiker · OKKY 홍보 게시판 · disquiet.io. [fachinformatiker.de](https://www.fachinformatiker.de/guidelines/)는 웹사이트 홍보 글은 받지 않고(7번) 글의 주제에 맞는 링크는 괜찮다고 해서, 실제 Struktogramm 질문에 만든 사람임을 밝혀 답할 때만.
 
 알아 둘 것: IHK 직업훈련(Fachinformatiker) 필기시험에는 요즘 의사코드가 주로 나오고 Struktogramm · PAP는 예전 시험에서 요구했다는 말이 있다(한 팟캐스트의 의견, 공식 규정은 확인 못 함). 시험 대비 책에는 Struktogramm 장이 있다. 그래서 "시험용 도구"가 아니라 "배우고 준비하는 도구"로 말한다.
+
+## 리트코드 초보자 (2026-12-15)
+
+뮤즈(다른 AI)가 메인테이너와 논의해 메일로 보낸 제안(2026-12-15)을 Claude가 검토하고, 메인테이너가 추천대로 시험 한 번을 골랐습니다(메인테이너: "추천대로 시험 한 번").
+
+- 제안: "그리는 도구"가 아니라 "풀이 패턴을 한 장으로 정리하는 도구"로. 유명 문제 다섯(Two Sum · Valid Parentheses · Binary Search · Climbing Stairs · Merge Two Sorted Lists)의 NS 차트와 공유 링크를 먼저 만들고, LeetCode Discuss 풀이 글 · YouTube Shorts에 함께 씀. 채널 후보는 Discuss 풀이 탭, Shorts, Discord DSA 서버(Tortoise Programming Community · SDE Skills), 페이스북 그룹, 한국어 velog · 티스토리 연재와 Code Seoul 스터디.
+- 정한 것: 새 주 방향이 아니라 "다음 6"(교육 글)을 좁힌 시험으로 본다. [[#반응이 작았던 까닭 (Claude의 진단)]]대로 알고리즘 프로그래머는 NS 차트를 쓸 일이 적고, LeetCode 페이스북 그룹의 반응도 1이었기 때문이다. 본 줄기는 여전히 독일어권 검색(★1 · ★2).
+- 첫 시험: Two Sum 하나로 Shorts와 Discuss 풀이 글을 함께 낸다. Shorts는 팔로워 없이도 조회가 가장 많았던 곳(28일 104)이고 녹화는 `src/apps/web/promo/darn-thing.mjs`를 본뜬다. Discuss는 그 문제를 푸는 사람이 보는 곳이다. 풀이 글은 광고가 아니라 완결된 풀이(차트 · 설명 · 코드)로, 도구 이름 · 링크는 맨 아래에 작게, 만든 사람임과 AI로 옮긴 것을 밝힌다. 문제 지문은 옮기지 않고 문제 이름과 링크만.
+- 올리기 전에 확인한 것(2026-12-20): 공식 규칙 글은 없어졌고(410), 글쓰기 화면에도 자기 홍보 · 링크 · AI의 안내는 없음(마크다운 안내뿐). 풀이 글은 그 문제의 AC가 있어야 올릴 수 있음.
+- 2026-12-20 Two Sum 풀이 글을 올림. 같은 날 Shorts도 올림 → [[promotion-log#올린 기록]]. 그림은 NS 차트 옆에 같은 축척의 플로차트를 둔 쌍(메인테이너의 제안), 코드는 Java · Python 둘.
+- 그 뒤(반응을 보고): 나머지 네 문제, velog 한국어 연재, Discord는 서버 규칙을 먼저 읽고 막힌 문제에 차트로 답하는 식으로. 페이스북 그룹은 이미 세 번 올린 곳이라 당분간 쉰다.
+- 메일의 말 가운데 확인한 것(2026-12-15): Shorts의 검색 유입은 맞으나(12-13 스튜디오, YouTube 검색 14.4%) 검색어는 flowgorithm · flowchart · nassi로 리트코드는 없었다. "LeetCode Problem Solve(약 4.4만) · DSA 리트코드 그룹(약 6.6만)에 이미 가입됨"은 기록과 다르다: 가입한 곳은 [[promotion-drafts#초안 5: 페이스북 그룹]]의 세 그룹이고, "Leetcode Problem Solving Group"(1.3만)은 후보뿐. Discord 서버의 인원은 확인하지 않음.

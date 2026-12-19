@@ -11,3 +11,13 @@ LinkedIn에 올릴 화면 동영상(웹 편집기가 빈 문서에서 갤러리�
 ```
 ffmpeg -i 2026-12-10-youtube-darn-thing.mp4 -i amazing-plan.mp3 -i magic-chime.mp3 -filter_complex "[1:a]atrim=0:43.3,volume=0.7,afade=t=out:st=37.4:d=3.2[m];[2:a]volume=15dB,adelay=36420|36420[c];[m][c]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]" -map 0:v -map "[a]" -t 43.3 -c:v copy -c:a aac -b:a 192k -movflags +faststart 2026-12-10-youtube-darn-thing-bgm.mp4
 ```
+
+## LeetCode Two Sum을 NS 차트로 (YouTube Shorts)
+
+`node apps/web/promo/two-sum.mjs`는 darn-thing.mjs와 같은 틀로 세로 동영상(1080x1920)을 찍습니다. 위에는 LeetCode 1. Two Sum의 한 번 훑는 해시맵 풀이를 손으로 그린 순서도(2026-12-20 LeetCode 풀이 글의 그림과 같은 것, `diary/assets/2026-12-15-leetcode-two-sum/`), 아래에는 웹 편집기가 같은 로직을 키보드로 NS 차트로 그려 가는 모습입니다. 반복은 While로 감싸고 그 칸에 `for i = 0 to nums.length - 1`을 적습니다(키로 넣는 For 블록이 없음). 끝 장면의 주소 왼쪽에는 사이트 머리의 둥근 로고(`privacy/logo-large.svg`)를 둡니다. 포트 5193, 결과는 `diary/assets/2026-12-20-youtube-two-sum.mp4`와 `…-final.png`(소리 없음), `--shots <폴더>`는 단계마다 스크린숏.
+
+올릴 판은 `diary/assets/2026-12-20-youtube-two-sum-bgm.mp4`(27.4초)입니다. YouTube 오디오 보관함의 Quincas Moreira "Sand Castle"(저작자 표시 필요 없음)을 깔고 끝 3초 동안 줄였고, 끝 문구가 나오는 22.8초에 맞춰 음향 효과 "Magic Chime"을 21.6초에 넣었습니다(녹화를 다시 하면 끝 문구의 때를 재어 숫자를 맞춤).
+
+```
+ffmpeg -i 2026-12-20-youtube-two-sum.mp4 -i sand-castle.mp3 -i magic-chime.mp3 -filter_complex "[1:a]atrim=0:27.4,volume=0.7,afade=t=out:st=24.4:d=3[m];[2:a]volume=15dB,adelay=21600|21600[c];[m][c]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]" -map 0:v -map "[a]" -t 27.4 -c:v copy -c:a aac -b:a 192k -movflags +faststart 2026-12-20-youtube-two-sum-bgm.mp4
+```
