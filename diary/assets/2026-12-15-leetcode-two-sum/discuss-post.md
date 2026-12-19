@@ -11,7 +11,7 @@ draft: true
 
 - 그림: `two-sum.ns.svg`(이 폴더). Discuss는 SVG를 받지 않을 수 있어, 앱에서 PNG로 내보내 붙인다.
 - 공유 링크: `two-sum.link.txt`(이 폴더).
-- 올리기 전에 확인할 것: 공식 규칙 글(`/discuss/…/1024854/rules-of-leetcode-discuss`)은 2026-12-15 "Post not exist"(410)였고, 고객센터에는 풀이 글의 자기 홍보 · 외부 링크 · AI 글 규칙이 없었다. 글쓰기 화면에 안내가 있으면 메인테이너가 그것을 먼저 읽는다. 풀이 글은 그 문제를 Accept한 뒤에만 쓸 수 있을 수 있다(확인 못 함).
+- 올리기 전에 확인할 것: 공식 규칙 글(`/discuss/…/1024854/rules-of-leetcode-discuss`)은 2026-12-15 "Post not exist"(410)였고, 고객센터에는 풀이 글의 자기 홍보 · 외부 링크 · AI 글 규칙이 없었다. 글쓰기 화면의 안내는 로그인해야 보여, 메인테이너가 Claude의 브라우저에서 로그인하면 Claude가 읽는다. Two Sum의 풀이 글은 이미 아주 많아(맨 위 글의 추천 1.5천 ~ 1.2만, 2026-12-20) 새 글이 묻히기 쉽다. 풀이 글은 그 문제를 Accept한 뒤에만 쓸 수 있을 수 있다(확인 못 함).
 - 지문은 옮기지 않았다.
 
 ## 영어 (올릴 글)
@@ -115,7 +115,3 @@ AriadneNSD로 [편집하기](https://ariadnensd.com/#ns1.d.jZJNasMwEIWvIt6qAaWQ_
 
 ---
 위에서 쓴 무료 NS 차트 편집기 AriadneNSD는 제가 만들었습니다. 이 글은 한국어로 쓰고 AI로 옮겼습니다.
-
-## 고를 것
-
-- 맨 아래 줄의 "written in Korean and translated with AI": 실제로는 Claude가 영어로 쓰고 한국어 대역을 붙였다. 메인테이너가 한국어판을 읽고 고친 뒤 올리면 이 문장이 맞고, 그대로 올리면 "written with AI help"로 바꾼다.
