@@ -22,7 +22,7 @@ function timerInterruptWith(words: TimerWords): ReadonlyArray<DiagramSpec> {
           [
             'if',
             'debounce_cnt >= 20',
-            [`led_toggle(LED1);  // ${words.pressed}`, 'debounce_cnt = 0;'],
+            [`// ${words.pressed}\nled_toggle(LED1);`, 'debounce_cnt = 0;'],
             [''],
           ],
         ],

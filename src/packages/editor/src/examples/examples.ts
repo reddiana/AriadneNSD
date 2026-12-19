@@ -71,6 +71,7 @@ export const examples: ReadonlyArray<ExampleInfo> = [
       de: 'Eine Methode · ruft sich selbst auf',
     },
     mergeSort,
+    'python',
   ),
   example(
     'dijkstra',
@@ -85,12 +86,14 @@ export const examples: ReadonlyArray<ExampleInfo> = [
       de: 'Verschachtelte Schleifen und Verzweigungen',
     },
     dijkstra,
+    'python',
   ),
   example(
     'uart-case',
     { ko: 'UART 명령', en: 'UART commands', de: 'UART-Befehle' },
     { ko: '분기 넷의 Case', en: 'Case with four branches', de: 'Fallauswahl mit vier Zweigen' },
     uartCase,
+    'c',
   ),
   example(
     'timer-interrupt',
@@ -101,6 +104,7 @@ export const examples: ReadonlyArray<ExampleInfo> = [
       de: 'Ereigniskopf · Do-While-Schleife',
     },
     timerInterrupt,
+    'c',
   ),
   example(
     'binary-search',
@@ -111,6 +115,7 @@ export const examples: ReadonlyArray<ExampleInfo> = [
       de: 'Ereignis und Methode · Aufruf mit Ergebnis',
     },
     binarySearch,
+    'c',
   ),
   example(
     'quicksort',
@@ -121,6 +126,7 @@ export const examples: ReadonlyArray<ExampleInfo> = [
       de: 'Zwei Methoden rufen einander auf',
     },
     quicksort,
+    'python',
   ),
   example(
     'maze',

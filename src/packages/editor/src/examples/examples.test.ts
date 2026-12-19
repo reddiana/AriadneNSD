@@ -49,12 +49,14 @@ const expected: ReadonlyArray<{
     heads: same([{ kind: 'method', text: 'merge_sort(a, lo, hi)' }]),
     blocks: 15,
     spec: same(mergeSort),
+    textKind: 'python',
   },
   {
     id: 'dijkstra',
     heads: same([{ kind: 'method', text: 'dijkstra(graph, s)' }]),
     blocks: 15,
     spec: same(dijkstra),
+    textKind: 'python',
   },
   {
     id: 'uart-case',
@@ -65,6 +67,7 @@ const expected: ReadonlyArray<{
     },
     blocks: 13,
     spec: uartCase,
+    textKind: 'c',
   },
   {
     id: 'timer-interrupt',
@@ -75,6 +78,7 @@ const expected: ReadonlyArray<{
     },
     blocks: 17,
     spec: timerInterrupt,
+    textKind: 'c',
   },
   {
     id: 'binary-search',
@@ -84,6 +88,7 @@ const expected: ReadonlyArray<{
     ]),
     blocks: 17,
     spec: binarySearch,
+    textKind: 'c',
   },
   {
     id: 'quicksort',
@@ -93,6 +98,7 @@ const expected: ReadonlyArray<{
     ]),
     blocks: 16,
     spec: same(quicksort),
+    textKind: 'python',
   },
   {
     id: 'maze',
