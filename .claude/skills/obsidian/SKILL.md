@@ -7,6 +7,8 @@ description: 회의실(서브 세션)의 worktree를 Obsidian 보관함으로 �
 
 Obsidian은 점(.)으로 시작하는 폴더를 보여 주지 않아, 회의실이 `.claude/worktrees/<폴더>/`에서 고친 md를 보관함에서 볼 수 없다. 스크립트 `.claude/scripts/open-worktree-vault.ps1`이 worktree를 보관함으로 등록한다. 이 스킬은 상황실이 그 스크립트를 대신 부르는 절차다.
 
+스크립트는 `%APPDATA%\obsidian\obsidian.json`을 고친다. 앱 안 셸에서 고치면 앱만 보는 사본이 바뀔 수 있으니, 터미널 탭(`run_in_terminal`)에서 실행하고 결과를 거기서 확인한다.
+
 ## 열기
 
 "/obsidian <회의실 이름 일부>", "○○ 회의실 옵시디언으로 열어 줘", "보관함으로 열어" 등의 요청에 쓴다.
