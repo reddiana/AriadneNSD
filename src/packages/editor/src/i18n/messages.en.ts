@@ -62,6 +62,7 @@ export const english = {
   'command.diagram.newEvent': 'New Event Diagram',
   'command.diagram.newMethod': 'New Method Diagram',
   'command.diagram.delete': 'Delete Diagram',
+  'command.diagram.autoWidth': 'Automatic Width',
   'command.block.wrap.if': 'Wrap in If',
   'command.block.wrap.case': 'Wrap in Case',
   'command.block.wrap.while': 'Wrap in While',
@@ -155,6 +156,8 @@ export const english = {
   'reason.duplicateHeadName': 'Another header already has this name. Write another name.',
   'reason.methodHasCallers': 'Call blocks call this Method, so it cannot become an Event.',
   'reason.lastDiagram': 'This is the only diagram, so it cannot be deleted.',
+  'reason.autoWidth':
+    'This diagram already has the automatic width. Drag its right edge to set one.',
   // Refusals: the editor's own.
   'reason.readOnly': 'View only: this document cannot be changed here.',
   'reason.nothingSelected': 'Select a block first.',

@@ -20,12 +20,15 @@ export type TextSize = {
   readonly width: number;
   /** Number of lines × `space.line`. */
   readonly height: number;
-  /** The lines, split only at `\n` (UX LT1). An empty text is one empty line. */
+  /**
+   * The lines: split at `\n`, and, with a width cap, wrapped inside it (ADR-0065, UX LT3). An
+   * empty text is one empty line.
+   */
   readonly lines: ReadonlyArray<string>;
 };
 
 /**
- * Splits a text into lines at `\n` only. Long lines are never wrapped (UX LT1).
+ * Splits a text into lines at `\n` only (UX LT1).
  * An empty text is one empty line, so an empty block is not flat (02-layout 1.2).
  */
 export function splitLines(text: string): ReadonlyArray<string> {
@@ -72,14 +75,152 @@ function advanceCache(table: AdvanceTable): Map<number, number> {
   return cache;
 }
 
+/** How many characters of `0` a text cell holds at least when its diagram is narrowed (UX LT3). */
+const minimumCharacters = 6;
+
+/**
+ * The narrowest width text is wrapped to: six `0` characters (UX LT3). A cap below this is raised
+ * to it, so a continuation line (two spaces in) still holds a few characters.
+ */
+export function minimumTextWidth(fontSize: number = fontSizes.body): number {
+  return minimumCharacters * measureLine('0', fontSize);
+}
+
 /**
  * Measures a possibly multi-line text (R-LAY-01): the longest line's width and lines × line height.
+ * With a finite `cap`, lines wider than the cap wrap (ADR-0065): between words at spaces, or
+ * between characters when a word alone is wider than the cap (M116 W1); a continuation line starts
+ * with two spaces (M116 S1). A cap below `minimumTextWidth` counts as that. Without a cap the text
+ * breaks at `\n` only, as when its diagram has no set width (UX LT1).
  */
-export function measureText(text: string, fontSize: number = fontSizes.body): TextSize {
-  const lines = splitLines(text);
+export function measureText(
+  text: string,
+  fontSize: number = fontSizes.body,
+  cap: number = Number.POSITIVE_INFINITY,
+): TextSize {
+  const lines: string[] = [];
+  const limit = Math.max(cap, minimumTextWidth(fontSize));
+  for (const line of splitLines(text)) {
+    if (cap === Number.POSITIVE_INFINITY) {
+      lines.push(line);
+    } else {
+      for (const piece of wrapLine(line, limit, fontSize)) {
+        lines.push(piece.text);
+      }
+    }
+  }
   let width = 0;
   for (const line of lines) {
     width = Math.max(width, measureLine(line, fontSize));
   }
   return { width, height: lines.length * lineHeight, lines };
+}
+
+/** The indent of a continuation line: two spaces (M116 S1). */
+export const continuationIndent = '  ';
+
+/**
+ * One line of wrapped text: the characters `start` to `end` (code point offsets, end excluded) of
+ * the source line, after `continuationIndent` when `isContinuation`.
+ */
+export type WrappedPiece = {
+  readonly text: string;
+  readonly start: number;
+  readonly end: number;
+  readonly isContinuation: boolean;
+};
+
+/**
+ * Wraps one line (no `\n` in it) to `cap` px (ADR-0065): each piece takes as many characters as
+ * fit, then goes back to just after the last space when there is one; spaces at a break are
+ * dropped. A piece holds at least one character, so a character wider than the cap is not lost.
+ */
+export function wrapLine(
+  line: string,
+  cap: number,
+  fontSize: number = fontSizes.body,
+  table: AdvanceTable = blockFont.advances,
+): ReadonlyArray<WrappedPiece> {
+  const characters = Array.from(line);
+  if (measureLine(line, fontSize, table) <= cap) {
+    return [{ text: line, start: 0, end: characters.length, isContinuation: false }];
+  }
+  const advances = advanceCache(table);
+  const unitsOf = (character: string): number => {
+    const codePoint = character.codePointAt(0) ?? 0;
+    let advance = advances.get(codePoint);
+    if (advance === undefined) {
+      advance = advanceOf(table, codePoint);
+      advances.set(codePoint, advance);
+    }
+    return advance;
+  };
+  const fits = (units: number): boolean => Math.ceil((units * fontSize) / table.unitsPerEm) <= cap;
+  const indentUnits = Array.from(continuationIndent).reduce((total, c) => total + unitsOf(c), 0);
+  const pieces: WrappedPiece[] = [];
+  let start = 0;
+  while (start < characters.length) {
+    const isContinuation = pieces.length > 0;
+    let units = isContinuation ? indentUnits : 0;
+    let end = start;
+    while (end < characters.length && fits(units + unitsOf(characters[end] ?? ''))) {
+      units += unitsOf(characters[end] ?? '');
+      end += 1;
+    }
+    if (end < characters.length) {
+      if (end === start) {
+        end = start + 1;
+      } else {
+        // Back to just after the last space, so a word moves to the next line whole (M116 W1).
+        // Spaces before the first word (the line's own indent) are not a place to break.
+        let firstWord = start;
+        while (firstWord < end && characters[firstWord] === ' ') {
+          firstWord += 1;
+        }
+        for (let space = end; space > firstWord; space -= 1) {
+          if (characters[space] === ' ') {
+            end = space + 1;
+            break;
+          }
+        }
+      }
+    }
+    let last = end;
+    while (last > start && characters[last - 1] === ' ' && end < characters.length) {
+      last -= 1;
+    }
+    const body = characters.slice(start, last).join('');
+    pieces.push({
+      text: isContinuation ? continuationIndent + body : body,
+      start,
+      end: last,
+      isContinuation,
+    });
+    start = end;
+    while (start < characters.length && characters[start] === ' ' && pieces.length > 0) {
+      start += 1;
+    }
+  }
+  return pieces;
+}
+
+/** The mark put after text cut to fit. */
+export const cutMark = '…';
+
+/**
+ * Cuts a one-line text to `cap` px with `…` at the end, for one-line texts that do not wrap (branch
+ * labels, band names) in a diagram with a set width (ADR-0065). A cap below `minimumTextWidth`
+ * counts as that. A text that fits is returned as it is.
+ */
+export function fitLine(text: string, cap: number, fontSize: number = fontSizes.body): string {
+  if (measureLine(text, fontSize) <= cap) {
+    return text;
+  }
+  const limit = Math.max(cap, minimumTextWidth(fontSize));
+  const characters = Array.from(text);
+  let end = characters.length;
+  while (end > 0 && measureLine(characters.slice(0, end).join('') + cutMark, fontSize) > limit) {
+    end -= 1;
+  }
+  return characters.slice(0, end).join('') + cutMark;
 }

@@ -94,7 +94,8 @@ export type PasteDiagramArgs = WithIds & {
 /**
  * Pastes a copied diagram as a new one (R-EDIT-10, UX HC1), placed by `insertDiagramAt` after
  * the diagram holding the selection (UX NP1). A name another header already has gets a number after it (`sort 2`). Calls of the copied diagram to
- * itself call the new one; its other calls are linked as `paste` links them.
+ * itself call the new one; its other calls are linked as `paste` links them. The set width goes
+ * with it (ADR-0065).
  * Touched: the new diagram.
  */
 export function pasteDiagram(content: Content, args: PasteDiagramArgs): Result {
@@ -108,7 +109,13 @@ export function pasteDiagram(content: Content, args: PasteDiagramArgs): Result {
   const methods: Methods = (called) =>
     called === source.id ? { kind: 'local', diagram: id } : others(called);
   const head = freeHead(content, source.head);
-  const diagram: Diagram = { id, head, body: renewSeq(source.body, ids, methods) };
+  // The set width is content and goes with the copy (ADR-0065).
+  const diagram: Diagram = {
+    id,
+    head,
+    ...(source.width === undefined ? {} : { width: source.width }),
+    body: renewSeq(source.body, ids, methods),
+  };
   return done(insertDiagramAt(content, diagram, args.after), [id]);
 }
 

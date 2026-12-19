@@ -165,6 +165,26 @@ export function methodCommands(ctx: CommandContext) {
     context: ['head'],
   });
 
+  // The automatic width again (UX LT3): what a double click on the width handle does.
+  const autoWidthSpec = spec('diagram.autoWidth', {
+    edits: true,
+    when: (state) => {
+      const diagram = diagramOf(index(), state.selection);
+      if (diagram === null) {
+        return 'reason.nothingSelected';
+      }
+      return index().diagrams.get(diagram)?.width === undefined ? 'reason.autoWidth' : true;
+    },
+    run: (state) => {
+      const diagram = diagramOf(index(), state.selection);
+      if (diagram !== null) {
+        session.commitDiagramWidth(diagram, null);
+      }
+    },
+    menu: { menu: 'diagram', group: 6, order: 4 },
+    context: ['head'],
+  });
+
   const diagramSpecs: ReadonlyArray<CommandSpec> = [
     headKindSpec('event', 1),
     headKindSpec('method', 2),
@@ -173,6 +193,7 @@ export function methodCommands(ctx: CommandContext) {
     newDiagramSpec('event', 'diagram.newEvent', 1),
     newDiagramSpec('method', 'diagram.newMethod', 2),
     deleteDiagramSpec,
+    autoWidthSpec,
   ];
 
   return { diagramSpecs };

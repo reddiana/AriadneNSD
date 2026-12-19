@@ -556,6 +556,16 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
     expect(made.engine.session.state.selection).toMatchObject({ anchor: 'w' });
   });
 
+  it('T-3091 · UX LT2: typing in the editor changes the layout the session draws, not the document', () => {
+    const made = make(three());
+    const textarea = editing(made);
+    const before = made.engine.session.state.layout;
+    textarea.value = 'a long text typed into the first block of the diagram';
+    textarea.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(made.engine.session.state.layout).not.toBe(before);
+    expect(made.engine.session.state.undo).toHaveLength(0);
+  });
+
   it('T-0615: Shift+Enter is a new line and an Enter that ends an IME composition does not accept', () => {
     const made = make(three());
     const textarea = editing(made);

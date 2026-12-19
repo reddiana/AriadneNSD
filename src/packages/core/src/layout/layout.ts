@@ -2,6 +2,8 @@
 // the inside out, then place from the outside in, giving each child its real box.
 // The whole document is laid out again on every edit; there is no incremental layout.
 // What is folded, opened and banded comes from the view state (02-layout 1.6, `shown.ts`).
+// A diagram with a set width is measured with a width cap handed from the outside in, so its
+// text wraps inside it (ADR-0065); without one every cap is infinite and nothing wraps.
 import type { Locale } from '../i18n/messages';
 import { drawingMessage } from '../i18n/messages';
 import type {
@@ -20,7 +22,16 @@ import type {
   Try,
   While,
 } from '../model/types';
-import { fontSizes, measureLine, measureText } from '../text/measure-text';
+import {
+  continuationIndent,
+  cutMark,
+  fitLine,
+  fontSizes,
+  measureLine,
+  measureText,
+  minimumTextWidth,
+  wrapLine,
+} from '../text/measure-text';
 import type { TextSize } from '../text/measure-text';
 import type { CallTextContext } from './call-text';
 import { callParts, callText } from './call-text';
@@ -142,7 +153,12 @@ type Size = { readonly width: number; readonly height: number };
 
 type Measure =
   | (Size & { readonly kind: 'process'; readonly text: TextSize })
-  | (Size & CallWords & { readonly kind: 'call' })
+  | (Size &
+      CallWords & {
+        readonly kind: 'call';
+        /** The lines when the text wraps in a diagram with a set width (ADR-0065). */
+        readonly lines?: ReadonlyArray<CallWords>;
+      })
   | (Size & { readonly kind: 'loop'; readonly text: TextSize; readonly headHeight: number })
   | (Size & { readonly kind: 'endless' })
   | (Size & {
@@ -151,6 +167,8 @@ type Measure =
       readonly bandHeights: ReadonlyArray<number>;
       /** The measured band texts, in the same order. */
       readonly bandTexts: ReadonlyArray<TextSize>;
+      /** The catch labels as drawn: one line, cut to fit a set width (ADR-0065). */
+      readonly catchLabels: ReadonlyArray<string>;
       /** The heights of the bodies, in the same order. */
       readonly bodyHeights: ReadonlyArray<number>;
     })
@@ -202,7 +220,12 @@ type Context = {
   readonly boxes: Map<Id, Box>;
   readonly regions: HitRegion[];
   readonly nodes: LayoutNode[];
+  /** Natural and smallest widths of branch bodies, by mode and screen id (ADR-0065). */
+  readonly probes: Map<string, number>;
 };
+
+/** No width cap: the text breaks at `\n` only (UX LT1). */
+const noCap = Number.POSITIVE_INFINITY;
 
 /**
  * Lays out a document: every block's bounding box, the click regions and what to draw
@@ -212,19 +235,7 @@ type Context = {
  * view state (02-layout 1.6); ids the view names that are gone are ignored.
  */
 export function layout(doc: Doc): LayoutResult {
-  const diagrams = new Map(doc.content.diagrams.map((diagram) => [diagram.id, diagram]));
-  const context: Context = {
-    locale: doc.content.settings.locale,
-    shown: shownView(doc.view),
-    words: { locale: doc.content.settings.locale, resultSymbol: doc.view.resultSymbol, diagrams },
-    calls: callsOf(doc.content.diagrams),
-    measures: new Map(),
-    folds: new Map(),
-    items: new Map(),
-    boxes: new Map(),
-    regions: [],
-    nodes: [],
-  };
+  const context = contextOf(doc);
 
   const headStyle = doc.content.settings.headStyle;
   const measuredDiagrams = doc.content.diagrams.map((diagram) =>
@@ -266,6 +277,36 @@ export function layout(doc: Doc): LayoutResult {
   };
 }
 
+function contextOf(doc: Doc): Context {
+  const diagrams = new Map(doc.content.diagrams.map((diagram) => [diagram.id, diagram]));
+  return {
+    locale: doc.content.settings.locale,
+    shown: shownView(doc.view),
+    words: { locale: doc.content.settings.locale, resultSymbol: doc.view.resultSymbol, diagrams },
+    calls: callsOf(doc.content.diagrams),
+    measures: new Map(),
+    folds: new Map(),
+    items: new Map(),
+    boxes: new Map(),
+    regions: [],
+    nodes: [],
+    probes: new Map(),
+  };
+}
+
+/**
+ * The smallest width a diagram can be drawn at: every text cell holds six characters (UX LT3,
+ * ADR-0065). A set width below it is drawn at this width; the editor stops a drag here. `null`
+ * when the document has no such diagram.
+ */
+export function smallestDiagramWidth(doc: Doc, diagramId: Id): number | null {
+  const diagram = doc.content.diagrams.find((each) => each.id === diagramId);
+  if (diagram === undefined) {
+    return null;
+  }
+  return measureDiagramAt(contextOf(doc), diagram, doc.content.settings.headStyle, 0).width;
+}
+
 function callsOf(diagrams: ReadonlyArray<Diagram>): ReadonlyMap<Id, Call> {
   const calls = new Map<Id, Call>();
   const visit = (seq: Seq): void => {
@@ -294,26 +335,48 @@ type DiagramMeasure = {
   readonly headText: TextSize | null;
 };
 
+/**
+ * Measures a diagram. With a set width (ADR-0065) it is first measured at its smallest width, then
+ * at the set width (never below the smallest) as the cap, and is drawn exactly that wide (M116 F1).
+ */
 function measureDiagram(
   context: Context,
   diagram: Diagram,
   headStyle: 'shape' | 'title',
 ): DiagramMeasure {
-  const body = measureSeq(context, diagram.body, topLevel, noInsets);
+  if (diagram.width === undefined) {
+    return measureDiagramAt(context, diagram, headStyle, noCap);
+  }
+  const smallest = measureDiagramAt(context, diagram, headStyle, 0).width;
+  const width = Math.max(diagram.width, smallest);
+  const measure = measureDiagramAt(context, diagram, headStyle, width);
+  return { ...measure, width: Math.max(width, measure.width) };
+}
+
+function measureDiagramAt(
+  context: Context,
+  diagram: Diagram,
+  headStyle: 'shape' | 'title',
+  cap: number,
+): DiagramMeasure {
+  const body = measureSeq(context, diagram.body, topLevel, noInsets, cap);
   let width = Math.max(body.width, diagramMinWidth);
   if (diagram.head === null) {
     return { diagram, width, headHeight: 0, bodyHeight: body.height, headText: null };
   }
-  const text = measureText(diagram.head.text);
   let headHeight: number;
+  let text: TextSize;
   if (headStyle === 'title') {
     // A label line, the bold name, and a gap above the rule. The text lines up with the
     // diagram's left edge, so no padding is added (visual design 5).
+    text = measureText(diagram.head.text, fontSizes.body, cap);
     const label = measureLine(headLabel(context.locale, diagram.head.kind), fontSizes.secondary);
     width = Math.max(width, text.width, label);
     headHeight = geometry['size.title-tag'] + text.height + geometry['size.title-gap'];
   } else {
-    width = Math.max(width, text.width + 2 * padX + geometry['size.hat-room']);
+    const room = 2 * padX + geometry['size.hat-room'];
+    text = measureText(diagram.head.text, fontSizes.body, cap - room);
+    width = Math.max(width, text.width + room);
     headHeight = geometry['size.hat'] + text.height + 2 * padY;
   }
   return { diagram, width, headHeight, bodyHeight: body.height, headText: text };
@@ -424,6 +487,17 @@ function openedInside(context: Context, block: Call, at: ShownAt): ShownAt | nul
   return insideCall(at, block, id, method, outermost);
 }
 
+/**
+ * Whether an item will be drawn with a border, known before it is measured: an unfolded fold
+ * region, or a call block that is opened.
+ */
+function willBeFramed(context: Context, item: ShownItem, at: ShownAt): boolean {
+  if (item.kind === 'fold') {
+    return !item.fold.isFolded;
+  }
+  return item.block.kind === 'call' && openedInside(context, item.block, at) !== null;
+}
+
 /** Whether an item is drawn with a border: an unfolded fold region's frame, an opened call. */
 function isFramed(context: Context, item: ShownItem, at: ShownAt): boolean {
   if (item.kind === 'fold') {
@@ -498,22 +572,25 @@ function foldedWords(context: Context, seq: Seq): string {
  * however many control blocks lie between: they are inset at the sides the sequence reaches, and
  * two framed items in a row keep a gap (02-layout 1.6).
  */
-function measureSeq(context: Context, seq: Seq, at: ShownAt, insets: Insets): Size {
-  return measureItems(context, itemsOf(context, seq, at), at, insets);
+function measureSeq(context: Context, seq: Seq, at: ShownAt, insets: Insets, cap: number): Size {
+  return measureItems(context, itemsOf(context, seq, at), at, insets, cap);
 }
 
+/** `cap` is the widest the sequence may be: its items wrap their text inside it (ADR-0065). */
 function measureItems(
   context: Context,
   items: ReadonlyArray<ShownItem>,
   at: ShownAt,
   insets: Insets,
+  cap: number,
 ): Size {
   let width = 0;
   let height = 0;
   let wasFramed = false;
   items.forEach((item, index) => {
     const isLast = index === items.length - 1;
-    const size = measureItem(context, item, at, insetsOfItem(insets, isLast));
+    const itemCap = willBeFramed(context, item, at) ? cap - insets.left - insets.right : cap;
+    const size = measureItem(context, item, at, insetsOfItem(insets, isLast), itemCap);
     const framed = isFramed(context, item, at);
     width = Math.max(width, size.width + (framed ? insets.left + insets.right : 0));
     height += size.height + (framed && wasFramed ? gapBetweenFrames : 0);
@@ -528,11 +605,17 @@ function measureItems(
 /** Two frames in a row: the shared line splits into two, with a 1px gap between (02-layout 1.6). */
 const gapBetweenFrames = 1 + nestGap;
 
-function measureItem(context: Context, item: ShownItem, at: ShownAt, insets: Insets): Size {
+function measureItem(
+  context: Context,
+  item: ShownItem,
+  at: ShownAt,
+  insets: Insets,
+  cap: number,
+): Size {
   if (item.kind === 'block') {
-    return measureBlock(context, item.block, at, insets);
+    return measureBlock(context, item.block, at, insets, cap);
   }
-  return measureFold(context, item.fold, item.items, at);
+  return measureFold(context, item.fold, item.items, at, cap);
 }
 
 function measureFold(
@@ -540,11 +623,12 @@ function measureFold(
   fold: ShownFold,
   items: ReadonlyArray<ShownItem>,
   at: ShownAt,
+  cap: number,
 ): Size {
   const label = foldLabel(context.words, fold);
   let measure: FoldMeasure;
   if (fold.isFolded) {
-    const name = measureText(label.text);
+    const name = measureText(label.text, fontSizes.body, cap - 2 * padX - foldIconRoom);
     measure = {
       kind: 'cell',
       name,
@@ -553,8 +637,9 @@ function measureFold(
       height: name.height + 2 * padY + foldExtraHeight,
     };
   } else {
-    const inner = measureItems(context, items, at, insetsOfFrame(nestInset));
-    const text = oneLine(label.text);
+    const inner = measureItems(context, items, at, insetsOfFrame(nestInset), cap);
+    // The band holds one line: cut to fit a set width (ADR-0065).
+    const text = fitLine(oneLine(label.text), cap - bandTextWidth(0), fontSizes.secondary);
     const nameWidth = measureLine(text, fontSizes.secondary);
     measure = {
       kind: 'frame',
@@ -577,16 +662,28 @@ function oneLine(text: string): string {
   return text.replace(/\r\n|\r|\n/g, ' ');
 }
 
-function measureBlock(context: Context, block: Block, at: ShownAt, insets: Insets): Measure {
-  const measure = measureBlockOnce(context, block, at, insets);
+function measureBlock(
+  context: Context,
+  block: Block,
+  at: ShownAt,
+  insets: Insets,
+  cap: number,
+): Measure {
+  const measure = measureBlockOnce(context, block, at, insets, cap);
   context.measures.set(screenId(at.prefix, block.id), measure);
   return measure;
 }
 
-function measureBlockOnce(context: Context, block: Block, at: ShownAt, insets: Insets): Measure {
+function measureBlockOnce(
+  context: Context,
+  block: Block,
+  at: ShownAt,
+  insets: Insets,
+  cap: number,
+): Measure {
   switch (block.kind) {
     case 'process': {
-      const text = measureText(block.text);
+      const text = measureText(block.text, fontSizes.body, cap - 2 * padX);
       return {
         kind: 'process',
         text,
@@ -595,7 +692,7 @@ function measureBlockOnce(context: Context, block: Block, at: ShownAt, insets: I
       };
     }
     case 'exit': {
-      const text = measureText(block.text);
+      const text = measureText(block.text, fontSizes.body, cap - exitWedge - 2 * padX);
       return {
         kind: 'exit',
         text,
@@ -604,20 +701,20 @@ function measureBlockOnce(context: Context, block: Block, at: ShownAt, insets: I
       };
     }
     case 'call':
-      return measureCall(context, block, at);
+      return measureCall(context, block, at, cap);
     case 'while':
     case 'doWhile':
-      return measureLoop(context, block, at, insets);
+      return measureLoop(context, block, at, insets, cap);
     case 'endless':
-      return measureEndless(context, block, at, insets);
+      return measureEndless(context, block, at, insets, cap);
     case 'parallel':
-      return measureParallel(context, block, at, insets);
+      return measureParallel(context, block, at, insets, cap);
     case 'try':
-      return measureTry(context, block, at, insets);
+      return measureTry(context, block, at, insets, cap);
     case 'if':
-      return measureIf(context, block, at, insets);
+      return measureIf(context, block, at, insets, cap);
     case 'case':
-      return measureCase(context, block, at, insets);
+      return measureCase(context, block, at, insets, cap);
   }
 }
 
@@ -625,7 +722,14 @@ function measureBlockOnce(context: Context, block: Block, at: ShownAt, insets: I
  * Measures the body of a branch or loop: one row "⋯ n blocks" when it is folded (R-EDIT-13),
  * otherwise its sequence.
  */
-function measureBody(context: Context, owner: Id, seq: Seq, at: ShownAt, insets: Insets): Size {
+function measureBody(
+  context: Context,
+  owner: Id,
+  seq: Seq,
+  at: ShownAt,
+  insets: Insets,
+  cap: number,
+): Size {
   if (isFoldedAt(context.shown.folded, at.prefix, owner)) {
     return {
       width:
@@ -633,7 +737,146 @@ function measureBody(context: Context, owner: Id, seq: Seq, at: ShownAt, insets:
       height: line + 2 * padY,
     };
   }
-  return measureSeq(context, seq, at, insets);
+  return measureSeq(context, seq, at, insets, cap);
+}
+
+/** One column of an If, Case or parallel block, for sharing a width cap among them. */
+type ColumnSpec = {
+  /** The branch's id; `null` for the drawn default cell of a Case without one. */
+  readonly owner: Id | null;
+  readonly seq: Seq | null;
+  readonly insets: Insets;
+  /** The label above the column, or `null` for a parallel block's column. */
+  readonly label: string | null;
+};
+
+/**
+ * The width of a branch body at no cap (`natural`) or at its smallest (`smallest`), worked out
+ * once per layout (ADR-0065).
+ */
+function probeBody(
+  context: Context,
+  column: ColumnSpec,
+  at: ShownAt,
+  mode: 'natural' | 'smallest',
+): number {
+  if (column.owner === null || column.seq === null) {
+    return emptyBlockSize.width;
+  }
+  const key = `${mode}:${screenId(at.prefix, column.owner)}`;
+  let width = context.probes.get(key);
+  if (width === undefined) {
+    const cap = mode === 'natural' ? noCap : 0;
+    width = measureBody(context, column.owner, column.seq, at, column.insets, cap).width;
+    context.probes.set(key, width);
+  }
+  return width;
+}
+
+/** The smallest width of a column at a cap: its body, and its label (cut to fit) plus room. */
+function capColumnWidth(bodyWidth: number, label: string | null, cap: number): number {
+  if (label === null) {
+    return bodyWidth;
+  }
+  return columnWidth(bodyWidth, fitLine(label, cap - labelRoom, fontSizes.secondary));
+}
+
+/**
+ * Shares a width cap among the columns of a block (ADR-0065, M116 D1): when their natural widths
+ * do not fit, the widest columns are narrowed first (water-filling), none below its smallest
+ * width. `isNarrowed` says the caps were cut, so each column is placed at its cap.
+ */
+function columnCaps(
+  context: Context,
+  columns: ReadonlyArray<ColumnSpec>,
+  at: ShownAt,
+  cap: number,
+): { readonly caps: ReadonlyArray<number>; readonly isNarrowed: boolean } {
+  if (cap === noCap) {
+    return { caps: columns.map(() => noCap), isNarrowed: false };
+  }
+  const smallest = columns.map((column) =>
+    capColumnWidth(probeBody(context, column, at, 'smallest'), column.label, 0),
+  );
+  if (sum(smallest) >= cap) {
+    return { caps: smallest, isNarrowed: true };
+  }
+  const natural = columns.map((column) =>
+    capColumnWidth(probeBody(context, column, at, 'natural'), column.label, noCap),
+  );
+  if (sum(natural) <= cap) {
+    return { caps: natural, isNarrowed: false };
+  }
+  return { caps: waterFill(cap, natural, smallest), isNarrowed: true };
+}
+
+/**
+ * Widths no wider than a level and no narrower than their smallest, adding up to `total`: the
+ * highest whole level that fits, then the px left over one by one to the columns at that level,
+ * from the left (M116 D1). The caller makes sure `sum(smallest) < total < sum(natural)`.
+ */
+export function waterFill(
+  total: number,
+  natural: ReadonlyArray<number>,
+  smallest: ReadonlyArray<number>,
+): number[] {
+  const at = (level: number): number[] =>
+    natural.map((width, index) => Math.max(smallest[index] ?? 0, Math.min(width, level)));
+  let low = 0;
+  let high = Math.max(0, ...natural);
+  while (low < high) {
+    const middle = Math.ceil((low + high) / 2);
+    if (sum(at(middle)) <= total) {
+      low = middle;
+    } else {
+      high = middle - 1;
+    }
+  }
+  const widths = at(low);
+  let left = total - sum(widths);
+  widths.forEach((width, index) => {
+    if (left > 0 && width === low && (natural[index] ?? 0) > low) {
+      widths[index] = width + 1;
+      left -= 1;
+    }
+  });
+  return widths;
+}
+
+/**
+ * Measures the columns at their caps. A narrowed column is placed at its cap, so the columns fill
+ * the width they were given (M116 D1).
+ */
+function measureColumns(
+  context: Context,
+  columns: ReadonlyArray<ColumnSpec>,
+  at: ShownAt,
+  cap: number,
+): {
+  readonly widths: ReadonlyArray<number>;
+  readonly labels: ReadonlyArray<string>;
+  readonly bodyHeight: number;
+} {
+  const { caps, isNarrowed } = columnCaps(context, columns, at, cap);
+  const widths: number[] = [];
+  const labels: string[] = [];
+  let bodyHeight = 0;
+  columns.forEach((column, index) => {
+    const columnCap = caps[index] ?? noCap;
+    const size =
+      column.owner === null || column.seq === null
+        ? emptyBlockSize
+        : measureBody(context, column.owner, column.seq, at, column.insets, columnCap);
+    const label =
+      column.label === null
+        ? ''
+        : fitLine(column.label, columnCap - labelRoom, fontSizes.secondary);
+    const width = column.label === null ? size.width : columnWidth(size.width, label);
+    widths.push(isNarrowed ? Math.max(width, columnCap) : width);
+    labels.push(label);
+    bodyHeight = Math.max(bodyHeight, size.height);
+  });
+  return { widths, labels, bodyHeight };
 }
 
 function measureLoop(
@@ -641,10 +884,18 @@ function measureLoop(
   block: While | DoWhile,
   at: ShownAt,
   insets: Insets,
+  cap: number,
 ): Measure {
-  const text = measureText(block.text);
+  const text = measureText(block.text, fontSizes.body, cap - 2 * padX);
   const headHeight = text.height + 2 * padY;
-  const body = measureBody(context, block.id, block.body, at, insetsOfLoopBody(insets, block));
+  const body = measureBody(
+    context,
+    block.id,
+    block.body,
+    at,
+    insetsOfLoopBody(insets, block),
+    cap - loopStrip,
+  );
   return {
     kind: 'loop',
     text,
@@ -654,8 +905,21 @@ function measureLoop(
   };
 }
 
-function measureEndless(context: Context, block: Endless, at: ShownAt, insets: Insets): Measure {
-  const body = measureBody(context, block.id, block.body, at, insetsOfEndlessBody(insets));
+function measureEndless(
+  context: Context,
+  block: Endless,
+  at: ShownAt,
+  insets: Insets,
+  cap: number,
+): Measure {
+  const body = measureBody(
+    context,
+    block.id,
+    block.body,
+    at,
+    insetsOfEndlessBody(insets),
+    cap - loopStrip,
+  );
   return {
     kind: 'endless',
     width: loopStrip + body.width,
@@ -664,21 +928,28 @@ function measureEndless(context: Context, block: Endless, at: ShownAt, insets: I
 }
 
 /** The words of a Try's bands, in order: `try`, `catch label` for each catch, `finally`. */
-function tryBandWords(block: Try): ReadonlyArray<string> {
+function tryBandWords(block: Try, catchLabels: ReadonlyArray<string>): ReadonlyArray<string> {
   return [
     'try',
-    ...block.catches.map((item) => catchWords(item.label)),
+    ...catchLabels.map((label) => (label === '' ? 'catch' : `catch ${label}`)),
     ...(block.finally === null ? [] : ['finally']),
   ];
 }
 
-/** `catch`, and the label after it when there is one; a label is one line. */
-function catchWords(label: string): string {
-  return label === '' ? 'catch' : `catch ${oneLine(label)}`;
+/** A catch label as drawn: one line, cut to fit after `catch ` in a set width (ADR-0065). */
+function catchLabelLine(label: string, cap: number): string {
+  return fitLine(oneLine(label), cap - 2 * padX - measureLine('catch '));
 }
 
-function measureTry(context: Context, block: Try, at: ShownAt, insets: Insets): Measure {
-  const bandTexts = tryBandWords(block).map((words) => measureText(words));
+function measureTry(
+  context: Context,
+  block: Try,
+  at: ShownAt,
+  insets: Insets,
+  cap: number,
+): Measure {
+  const catchLabels = block.catches.map((item) => catchLabelLine(item.label, cap));
+  const bandTexts = tryBandWords(block, catchLabels).map((words) => measureText(words));
   const bandHeights = bandTexts.map((text) => text.height + 2 * padY);
   const bodies: (readonly [Id, Seq])[] = [
     [block.id, block.body],
@@ -694,6 +965,7 @@ function measureTry(context: Context, block: Try, at: ShownAt, insets: Insets): 
       seq,
       at,
       insetsOfTryBody(insets, index === bodies.length - 1),
+      cap - loopStrip,
     );
     bodyHeights.push(size.height);
     bodyWidth = Math.max(bodyWidth, size.width);
@@ -703,25 +975,33 @@ function measureTry(context: Context, block: Try, at: ShownAt, insets: Insets): 
     kind: 'try',
     bandHeights,
     bandTexts,
+    catchLabels,
     bodyHeights,
     width: Math.max(textWidth, loopStrip + bodyWidth),
     height: sum(bandHeights) + sum(bodyHeights),
   };
 }
 
-function measureParallel(context: Context, block: Parallel, at: ShownAt, insets: Insets): Measure {
-  const text = measureText(block.text);
+function measureParallel(
+  context: Context,
+  block: Parallel,
+  at: ShownAt,
+  insets: Insets,
+  cap: number,
+): Measure {
+  const text = measureText(block.text, fontSizes.body, cap - 2 * padX - 2 * parallelBand);
   // The top band is thin without text, as high as a condition cell with it (sketch M84 D2).
   const topHeight = block.text === '' ? parallelBand : text.height + 2 * padY;
   const count = block.branches.length;
-  const columnWidths: number[] = [];
-  let bodyHeight = 0;
-  block.branches.forEach((branch, column) => {
-    const columnInsets = insetsOfParallelColumn(insets, column, count);
-    const size = measureBody(context, branch.id, branch.body, at, columnInsets);
-    columnWidths.push(size.width);
-    bodyHeight = Math.max(bodyHeight, size.height);
-  });
+  const columns = block.branches.map((branch, column): ColumnSpec => ({
+    owner: branch.id,
+    seq: branch.body,
+    insets: insetsOfParallelColumn(insets, column, count),
+    label: null,
+  }));
+  const measured = measureColumns(context, columns, at, cap);
+  const columnWidths = measured.widths;
+  const bodyHeight = measured.bodyHeight;
   // The text keeps clear of the cut ends of the top band.
   const textWidth = block.text === '' ? 0 : text.width + 2 * padX + 2 * parallelBand;
   return {
@@ -739,20 +1019,28 @@ function columnWidth(sequenceWidth: number, label: string): number {
   return Math.max(sequenceWidth, measureLine(label, fontSizes.secondary) + labelRoom);
 }
 
-function measureIf(context: Context, block: If, at: ShownAt, insets: Insets): Measure {
-  const text = measureText(block.text);
+function measureIf(context: Context, block: If, at: ShownAt, insets: Insets, cap: number): Measure {
+  const extra = 2 * padX + geometry['size.if-head-extra'];
+  const text = measureText(block.text, fontSizes.body, cap - extra);
   const headHeight = text.height + 2 * padY + geometry['size.if-label'];
-  const headWidth = text.width + 2 * padX + geometry['size.if-head-extra'];
-  const labels = [
-    block.yes.label ?? drawingMessage(context.locale, 'if.yes'),
-    block.no.label ?? drawingMessage(context.locale, 'if.no'),
-  ] as const;
-  const yes = measureBody(context, block.yes.id, block.yes.body, at, insetsOfColumn(insets, 0, 2));
-  const no = measureBody(context, block.no.id, block.no.body, at, insetsOfColumn(insets, 1, 2));
-  const branchWidths = [
-    columnWidth(yes.width, labels[0]),
-    columnWidth(no.width, labels[1]),
-  ] as const;
+  const headWidth = text.width + extra;
+  const columns: ReadonlyArray<ColumnSpec> = [
+    {
+      owner: block.yes.id,
+      seq: block.yes.body,
+      insets: insetsOfColumn(insets, 0, 2),
+      label: block.yes.label ?? drawingMessage(context.locale, 'if.yes'),
+    },
+    {
+      owner: block.no.id,
+      seq: block.no.body,
+      insets: insetsOfColumn(insets, 1, 2),
+      label: block.no.label ?? drawingMessage(context.locale, 'if.no'),
+    },
+  ];
+  const measured = measureColumns(context, columns, at, cap);
+  const labels = [measured.labels[0] ?? '', measured.labels[1] ?? ''] as const;
+  const branchWidths = [measured.widths[0] ?? 0, measured.widths[1] ?? 0] as const;
   return {
     kind: 'if',
     text,
@@ -760,39 +1048,39 @@ function measureIf(context: Context, block: If, at: ShownAt, insets: Insets): Me
     labels,
     branchWidths,
     width: Math.max(headWidth, branchWidths[0] + branchWidths[1]),
-    height: headHeight + Math.max(yes.height, no.height),
+    height: headHeight + measured.bodyHeight,
   };
 }
 
-function measureCase(context: Context, block: Case, at: ShownAt, insets: Insets): Measure {
-  const text = measureText(block.text);
+function measureCase(
+  context: Context,
+  block: Case,
+  at: ShownAt,
+  insets: Insets,
+  cap: number,
+): Measure {
+  const extra = 2 * padX + geometry['size.case-head-extra'];
+  const text = measureText(block.text, fontSizes.body, cap - extra);
   const headHeight = text.height + 2 * padY + geometry['size.case-label'];
-  const headWidth = text.width + 2 * padX + geometry['size.case-head-extra'];
-  const labels: string[] = [];
-  const columnWidths: number[] = [];
-  let bodyHeight = 0;
+  const headWidth = text.width + extra;
   // The default column is always drawn, also empty, so it is the last one (UX CD1).
-  const columns = block.arms.length + 1;
-  block.arms.forEach((arm, column) => {
-    const armInsets = insetsOfColumn(insets, column, columns);
-    const size = measureBody(context, arm.id, arm.body, at, armInsets);
-    labels.push(arm.label);
-    columnWidths.push(columnWidth(size.width, arm.label));
-    bodyHeight = Math.max(bodyHeight, size.height);
+  const count = block.arms.length + 1;
+  const columns: ColumnSpec[] = block.arms.map((arm, column) => ({
+    owner: arm.id,
+    seq: arm.body,
+    insets: insetsOfColumn(insets, column, count),
+    label: arm.label,
+  }));
+  columns.push({
+    owner: block.otherwise?.id ?? null,
+    seq: block.otherwise?.body ?? null,
+    insets: insetsOfColumn(insets, count - 1, count),
+    label: block.otherwise?.label ?? drawingMessage(context.locale, 'case.default'),
   });
-  const defaultLabel = block.otherwise?.label ?? drawingMessage(context.locale, 'case.default');
-  const defaultSize = block.otherwise
-    ? measureBody(
-        context,
-        block.otherwise.id,
-        block.otherwise.body,
-        at,
-        insetsOfColumn(insets, columns - 1, columns),
-      )
-    : emptyBlockSize;
-  labels.push(defaultLabel);
-  columnWidths.push(columnWidth(defaultSize.width, defaultLabel));
-  bodyHeight = Math.max(bodyHeight, defaultSize.height);
+  const measured = measureColumns(context, columns, at, cap);
+  const labels = measured.labels;
+  const columnWidths = measured.widths;
+  const bodyHeight = measured.bodyHeight;
   return {
     kind: 'case',
     text,
@@ -804,17 +1092,20 @@ function measureCase(context: Context, block: Case, at: ShownAt, insets: Insets)
   };
 }
 
-function measureCall(context: Context, block: Call, at: ShownAt): Measure {
+function measureCall(context: Context, block: Call, at: ShownAt, cap: number): Measure {
   const parts = callParts(context.words, block);
   const inside = openedInside(context, block, at);
   if (inside !== null && block.target.kind === 'local') {
     const method = context.words.diagrams.get(block.target.diagram);
     if (method !== undefined) {
-      const inner = measureSeq(context, method.body, inside, insetsOfFrame(peekInset));
-      const words = measureLine(parts.before + parts.name + parts.after, fontSizes.secondary);
+      // The called Method wraps inside the calling diagram's width (ADR-0065).
+      const inner = measureSeq(context, method.body, inside, insetsOfFrame(peekInset), cap);
+      // The band holds one line: cut to fit a set width.
+      const shown = fitWords(parts, cap - bandTextWidth(0), fontSizes.secondary);
+      const words = measureLine(shown.before + shown.name + shown.after, fontSizes.secondary);
       return {
         kind: 'peek',
-        ...parts,
+        ...shown,
         inside,
         body: method.body,
         width: Math.max(inner.width, bandTextWidth(words)),
@@ -822,13 +1113,63 @@ function measureCall(context: Context, block: Call, at: ShownAt): Measure {
       };
     }
   }
+  const room = 2 * padX + 2 * callBar;
   const width =
-    measureLine(parts.before) +
-    measureLine(parts.name) +
-    measureLine(parts.after) +
-    2 * padX +
-    2 * callBar;
-  return { kind: 'call', ...parts, width, height: line + 2 * padY };
+    measureLine(parts.before) + measureLine(parts.name) + measureLine(parts.after) + room;
+  if (width <= cap) {
+    return { kind: 'call', ...parts, width, height: line + 2 * padY };
+  }
+  // Wrapped like other text, each line keeping the bold name where it falls (ADR-0065).
+  const whole = parts.before + parts.name + parts.after;
+  const limit = Math.max(cap - room, minimumTextWidth());
+  const lines = wrapLine(whole, limit).map((piece) => {
+    const words = sliceWords(parts, piece.start, piece.end);
+    return piece.isContinuation
+      ? { ...words, before: `${continuationIndent}${words.before}` }
+      : words;
+  });
+  const widest = Math.max(
+    ...lines.map((each) => measureLine(each.before + each.name + each.after)),
+  );
+  return {
+    kind: 'call',
+    ...parts,
+    lines,
+    width: Math.max(widest + room, blockMinWidth),
+    height: lines.length * line + 2 * padY,
+  };
+}
+
+/** The characters `start` to `end` (code points) of a call's words, keeping the three parts. */
+function sliceWords(parts: CallWords, start: number, end: number): CallWords {
+  const before = Array.from(parts.before);
+  const name = Array.from(parts.name);
+  const after = Array.from(parts.after);
+  const cut = (characters: ReadonlyArray<string>, offset: number): string =>
+    characters
+      .slice(Math.max(0, start - offset), Math.max(0, Math.min(characters.length, end - offset)))
+      .join('');
+  return {
+    before: cut(before, 0),
+    name: cut(name, before.length),
+    after: cut(after, before.length + name.length),
+  };
+}
+
+/** A call's words cut with `…` to fit one line of `cap` px (ADR-0065). */
+function fitWords(parts: CallWords, cap: number, fontSize: number): CallWords {
+  const whole = parts.before + parts.name + parts.after;
+  const fitted = fitLine(whole, cap, fontSize);
+  if (fitted === whole) {
+    return parts;
+  }
+  const kept = sliceWords(parts, 0, Array.from(fitted).length - 1);
+  if (kept.after !== '') {
+    return { ...kept, after: `${kept.after}${cutMark}` };
+  }
+  return kept.name !== ''
+    ? { ...kept, name: `${kept.name}${cutMark}` }
+    : { ...kept, before: `${kept.before}${cutMark}` };
 }
 
 // Pass 2: place (outside in).
@@ -1038,6 +1379,7 @@ function placeBlock(
           before: measure.before,
           name: measure.name,
           after: measure.after,
+          ...(measure.lines === undefined ? {} : { lines: measure.lines }),
         });
         context.regions.push({ kind: 'block', blockId: id, box });
       } else if (measure.kind === 'peek') {
@@ -1261,10 +1603,9 @@ function placeTry(
     const bandHeight = measure.bandHeights[index] ?? 0;
     const keyword = index === 0 ? 'try' : body.key === 'f' ? 'finally' : 'catch';
     const bandBox: Box = { x: box.x, y, width: box.width, height: bandHeight };
-    const label = keyword === 'catch' ? (block.catches[index - 1]?.label ?? '') : '';
-    const keywordWidth = measureLine(keyword === 'catch' && label !== '' ? 'catch ' : keyword);
+    const labelLine = keyword === 'catch' ? (measure.catchLabels[index - 1] ?? '') : '';
+    const keywordWidth = measureLine(keyword === 'catch' && labelLine !== '' ? 'catch ' : keyword);
     const labelX = box.x + padX + keywordWidth;
-    const labelLine = oneLine(label);
     bands.push({
       keyword,
       branchId: body.branch === null ? null : screenId(at.prefix, body.branch.id),
