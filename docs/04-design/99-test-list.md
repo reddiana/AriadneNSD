@@ -1870,13 +1870,13 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [단위] `apps/web/scripts/dev-gallery.test.ts`
 
-The gallery on the dev server (06-web 5.1). Vitest · 테스트 3개.
+개발 서버의 갤러리(06-web 5.1). Vitest · 테스트 3개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3140 | without a built gallery the answer says how to build it | - |
-| T-3141 | a folder answers with its index.html and a file with its type | - |
-| T-3142 | a path never leaves dist/ | - |
+| T-3140 | 갤러리가 빌드되어 있지 않으면 빌드하는 법을 알린다 | - |
+| T-3141 | 폴더는 그 index.html로, 파일은 그 형식으로 답한다 | - |
+| T-3142 | 경로는 dist/ 밖으로 나가지 않는다 | - |
 
 ^t-apps-web-scripts-dev-gallery-test-ts
 
