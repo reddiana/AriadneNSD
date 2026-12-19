@@ -6,7 +6,7 @@ tags:
 
 # Two Sum: YouTube Shorts 제목 · 설명 초안
 
-[[promotion#리트코드 초보자 (2026-12-15)]]의 첫 시험 가운데 Shorts. 2026-12-20 채널 @AriadneNSD에 올림: https://youtube.com/shorts/wsUOaaC0qtU
+[[promotion#리트코드 초보자 (2026-12-15)]]의 첫 시험 가운데 Shorts. 2026-12-20 채널 @AriadneNSD에 올림: https://youtube.com/shorts/56j7dgqo-N8
 
 - 영상: `diary/assets/2026-12-20-youtube-two-sum-bgm.mp4`(27.4초, 1080x1920). 만드는 법은 `src/apps/web/promo/README.md`의 "LeetCode Two Sum을 NS 차트로"
 - 음악: YouTube 오디오 보관함의 Quincas Moreira "Sand Castle"(저작자 표시 필요 없음), 끝 효과음 "Magic Chime". 그래서 설명에 음악 출처를 적지 않는다
