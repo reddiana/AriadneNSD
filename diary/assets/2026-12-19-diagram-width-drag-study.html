@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M116 다이어그램의 폭을 끌어 좁히기</title>
+<style>
+  :root {
+    --text: #151a22; --muted: #5a6476; --line: #d5dae3; --panel: #f6f7f9;
+    --accent: #c2410c; --accent-soft: #fff1e8; --ink: #46546f; --head: #f7ead9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); background: #fff;
+    font: 15px/1.6 "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  p { margin: 6px 0; }
+  .stage {
+    border: 1px solid var(--line); border-radius: 8px; background:
+      radial-gradient(circle, #d9dee7 1px, transparent 1px) 0 0 / 16px 16px, #f3f5f8;
+    padding: 24px; overflow-x: auto; min-height: 200px; position: relative;
+  }
+  .diagram { position: relative; display: inline-block; }
+  .diagram svg { display: block; background: #fff; box-shadow: 0 1px 3px rgba(20, 30, 50, .12); }
+  .handle {
+    position: absolute; top: 0; bottom: 0; width: 12px; right: -8px; cursor: ew-resize;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .handle::before {
+    content: ""; width: 4px; height: 36px; border-radius: 2px; background: var(--ink); opacity: .35;
+    transition: opacity .1s;
+  }
+  .handle:hover::before, .handle.dragging::before { opacity: 1; background: var(--accent); }
+  .handle.fixed::before { opacity: .9; background: var(--accent); }
+  .readout { margin-top: 10px; color: var(--muted); font-size: 13px; }
+  .readout b { color: var(--text); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+  button {
+    font: inherit; font-size: 14px; padding: 4px 12px; border: 1px solid var(--line);
+    border-radius: 6px; background: #fff; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  label.edit { display: flex; gap: 8px; align-items: center; flex: 1; min-width: 320px; }
+  label.edit input { flex: 1; font: 13px D2Coding, Consolas, monospace; padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; }
+  .q { border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+  .q h3 { margin: 0 0 6px; font-size: 16px; }
+  .opts { display: grid; gap: 8px; margin-top: 8px; }
+  .opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 6px; cursor: pointer; border: 1px solid transparent; }
+  .opt:hover { background: var(--panel); }
+  .opt.on { background: var(--accent-soft); border-color: #f3c3a5; }
+  .opt input { margin-top: 5px; }
+  .tag { font-size: 12px; color: var(--accent); font-weight: 600; margin-left: 6px; }
+  .note { color: var(--muted); font-size: 14px; }
+  .fixedq { background: var(--panel); border-radius: 8px; padding: 12px 18px; }
+  .fixedq li { margin: 4px 0; }
+  code { font-family: D2Coding, Consolas, monospace; font-size: 13px; background: var(--panel); padding: 1px 4px; border-radius: 3px; }
+  .picked { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 10px 0; margin-top: 24px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>M116 다이어그램의 폭을 끌어 좁히기</h1>
+  <p class="sub">2026-12-19 · 메인테이너: "사용자가 다이어그램의 폭을 마우스로 조정하는 방법도 생각해보고 싶어요." → 좁히기(자동 줄바꿈)를 골랐다.</p>
+
+  <p>지금은 블록 글자가 저절로 줄을 바꾸지 않고, 가장 긴 줄만큼 블록이 넓어진다(LT1). 아래 그림의 <b>오른쪽 가장자리 손잡이를 끌어</b> 다이어그램을 좁혀 보면, 넘치는 글자가 줄을 바꾼다. 손잡이를 <b>더블클릭</b>하면 지금처럼 자동 폭으로 돌아간다. 아래의 물음에서 고르면 그림이 바로 바뀐다.</p>
+
+  <div class="stage" id="stage">
+    <div class="diagram" id="diagram">
+      <svg id="svg"></svg>
+      <div class="handle" id="handle" title="끌어서 폭 조정 · 더블클릭하면 자동 폭"></div>
+    </div>
+    <div class="readout" id="readout"></div>
+  </div>
+  <div class="row">
+    <button id="reset">자동 폭으로</button>
+    <button id="narrow">좁게 (240px)</button>
+    <label class="edit">마지막 블록의 글자 고쳐 보기 <input id="lastText"></label>
+  </div>
+
+  <h2>정해 두고 시작한 것</h2>
+  <div class="fixedq">
+    <ul>
+      <li><b>끄는 것은 다이어그램 전체의 오른쪽 가장자리</b>다. NS 차트는 다이어그램 안의 블록이 모두 같은 폭에 맞붙으므로 블록 하나의 폭만 바꿀 수는 없다. 갈래 사이 경계를 끌어 갈래의 폭 비율을 바꾸는 것은 따로 물을 일로 남긴다.</li>
+      <li><b>폭을 정하지 않은 다이어그램은 지금과 똑같다</b>(자동 폭, 줄바꿈 없음). 이미 저장한 파일은 한 픽셀도 바뀌지 않는다.</li>
+      <li>정한 폭은 그 다이어그램과 함께 파일에 저장한다. 파일 형식이 바뀌므로 정한 뒤 ADR을 쓴다.</li>
+      <li>가장 좁은 폭은 맨 안쪽 블록이 글자 약 6자를 담을 수 있는 폭이다. 더 좁게는 끌리지 않는다.</li>
+      <li>폭을 정한 다이어그램에서 입력하면(LT2) 넓어지는 대신 그 폭 안에서 줄이 바뀌고 높아진다.</li>
+    </ul>
+  </div>
+
+  <h2>물음</h2>
+
+  <div class="q" data-q="wrap">
+    <h3>Q1. 줄을 어디서 바꾸나</h3>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="wrap" value="word" checked><div><b>W1 낱말 사이(공백)에서</b><span class="tag">추천</span><br><span class="note">낱말을 가르지 않는다. 한 낱말이 폭보다 길 때만 글자 사이에서 자른다. 코드의 <code>items[i].price</code> 같은 이름이 둘로 갈라지지 않는다.</span></div></label>
+      <label class="opt"><input type="radio" name="wrap" value="char"><div><b>W2 아무 글자 사이에서</b><br><span class="note">줄을 끝까지 채운다. 높이가 가장 낮지만 낱말과 이름이 중간에서 갈라진다.</span></div></label>
+    </div>
+  </div>
+
+  <div class="q" data-q="split">
+    <h3>Q2. 좁힐 때 If의 두 갈래가 폭을 어떻게 나누나</h3>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="split" value="widest" checked><div><b>D1 넓은 갈래부터 줄인다</b><span class="tag">추천</span><br><span class="note">짧은 갈래(<code>discount = 0</code>)는 줄을 바꾸지 않을 수 있는 한 그대로 두고, 넓은 갈래만 좁힌다. 줄바꿈이 꼭 필요한 곳에만 생긴다.</span></div></label>
+      <label class="opt"><input type="radio" name="split" value="ratio"><div><b>D2 두 갈래를 같은 비율로 줄인다</b><br><span class="note">자동 폭일 때의 비율을 지킨다. 그림의 모양은 덜 바뀌지만 짧은 갈래도 줄을 바꾼다.</span></div></label>
+    </div>
+  </div>
+
+  <div class="q" data-q="mode">
+    <h3>Q3. 끌어 정한 폭의 뜻</h3>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="mode" value="fixed" checked><div><b>F1 그 폭 그대로 (고정 폭)</b><span class="tag">추천</span><br><span class="note">글이 짧아져도 다이어그램은 정한 폭이다. 글보다 넓게 끌면 남는 자리가 생긴다. 끄는 대로 보이고, 여러 다이어그램의 폭을 맞출 수도 있다.</span></div></label>
+      <label class="opt"><input type="radio" name="mode" value="max"><div><b>F2 가장 넓은 폭 (최대 폭)</b><br><span class="note">글이 짧으면 지금처럼 좁아지고, 정한 폭을 넘을 때만 줄이 바뀐다. 글보다 넓게 끌어도 아무 일이 없다. 아래 입력 칸의 글을 줄여 보면 차이가 보인다.</span></div></label>
+    </div>
+  </div>
+
+  <div class="q" data-q="cont">
+    <h3>Q4. 저절로 바뀐 줄을 사용자가 바꾼 줄(<code>Shift</code>+<code>Enter</code>)과 구별하나</h3>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="cont" value="indent" checked><div><b>S1 이어지는 줄을 두 칸 들여 쓴다</b><span class="tag">추천</span><br><span class="note">코드 편집기의 관례. 한 문장이 이어진다는 것이 보이고, 사용자가 바꾼 줄은 들여 쓰지 않는다.</span></div></label>
+      <label class="opt"><input type="radio" name="cont" value="none"><div><b>S2 구별하지 않는다</b><br><span class="note">가장 깔끔하지만, 그림만 봐서는 어디가 원래의 줄바꿈인지 모른다.</span></div></label>
+    </div>
+  </div>
+
+  <div class="picked" id="picked"></div>
+</main>
+
+<script>
+(() => {
+  const FONT = '13px D2Coding, "AriadneNSD Mono", Consolas, "Malgun Gothic", monospace';
+  const LINE = 18, PADX = 8, PADY = 6, IF_EXTRA = 70, LABEL_H = 18, WHILE_BAR = 20;
+  const MIN_CHARS = 6;
+  const ctx = document.createElement('canvas').getContext('2d');
+  ctx.font = FONT;
+  const tw = (s) => Math.ceil(ctx.measureText(s).width);
+  const CH = tw('0');
+  const MIN_LEAF = CH * MIN_CHARS + 2 * PADX;
+
+  const opts = { wrap: 'word', split: 'widest', mode: 'fixed', cont: 'indent' };
+  let userWidth = null; // null: 자동 폭
+
+  const last = { kind: 'proc', text: '출력: 결제 금액 = total - discount + shippingFee(total, region)' };
+  const diagram = [
+    { kind: 'proc', text: '입력: 상품 목록 items, 회원 등급 grade' },
+    { kind: 'proc', text: 'total = 0, i = 0' },
+    { kind: 'while', cond: 'i < items.length', body: [
+      { kind: 'proc', text: 'total = total + items[i].price * items[i].quantity' },
+      { kind: 'proc', text: 'i = i + 1' },
+    ] },
+    { kind: 'if', cond: 'grade == VIP and total >= 50000', yes: [
+      { kind: 'proc', text: 'discount = total * 0.1' },
+      { kind: 'proc', text: '알림: 회원 할인이 적용되었습니다' },
+    ], no: [
+      { kind: 'proc', text: 'discount = 0' },
+    ] },
+    last,
+  ];
+
+  // ---- 줄 나누기 ----
+  function wrapLine(line, width) {
+    if (width === Infinity || tw(line) <= width) return [line];
+    const indent = opts.cont === 'indent' ? '  ' : '';
+    const out = [];
+    let rest = line;
+    let first = true;
+    while (rest.length > 0) {
+      const prefix = first ? '' : indent;
+      const avail = width;
+      if (tw(prefix + rest) <= avail) { out.push(prefix + rest); break; }
+      // 가장 길게 들어가는 글자 수
+      let n = 0;
+      while (n < rest.length && tw(prefix + rest.slice(0, n + 1)) <= avail) n++;
+      n = Math.max(1, n);
+      let cut = n;
+      if (opts.wrap === 'word') {
+        const sp = rest.lastIndexOf(' ', n);
+        if (sp > 0) cut = sp + 1;
+      }
+      out.push(prefix + rest.slice(0, cut).replace(/ +$/, ''));
+      rest = rest.slice(cut).replace(/^ +/, '');
+      first = false;
+    }
+    return out;
+  }
+  function wrapText(text, width) {
+    return text.split('\n').flatMap((l) => wrapLine(l, width));
+  }
+
+  // ---- 자연 폭 · 최소 폭 ----
+  const textW = (t) => Math.max(...t.split('\n').map(tw), CH);
+  function natural(n) {
+    switch (n.kind) {
+      case 'proc': return textW(n.text) + 2 * PADX;
+      case 'if': return Math.max(textW(n.cond) + IF_EXTRA, seqNat(n.yes) + seqNat(n.no));
+      case 'while': return Math.max(textW(n.cond) + 2 * PADX, WHILE_BAR + seqNat(n.body));
+    }
+  }
+  const seqNat = (s) => Math.max(...s.map(natural));
+  function minimum(n) {
+    switch (n.kind) {
+      case 'proc': return MIN_LEAF;
+      case 'if': return Math.max(MIN_LEAF + IF_EXTRA, seqMin(n.yes) + seqMin(n.no));
+      case 'while': return WHILE_BAR + seqMin(n.body);
+    }
+  }
+  const seqMin = (s) => Math.max(...s.map(minimum));
+
+  // 두 갈래에 폭 w를 나눈다
+  function splitWidth(yes, no, w) {
+    const ny = seqNat(yes), nn = seqNat(no), my = seqMin(yes), mn = seqMin(no);
+    if (w >= ny + nn) {
+      // 남는 자리는 자연 폭에 비례
+      const wy = Math.round(w * ny / (ny + nn));
+      return [wy, w - wy];
+    }
+    let wy;
+    if (opts.split === 'ratio') {
+      wy = Math.round(w * ny / (ny + nn));
+    } else {
+      // 넓은 갈래부터: 둘 다 cap 이하가 되게 (water filling)
+      let lo = 0, hi = Math.max(ny, nn);
+      for (let k = 0; k < 40; k++) {
+        const c = (lo + hi) / 2;
+        const sum = Math.max(my, Math.min(ny, c)) + Math.max(mn, Math.min(nn, c));
+        if (sum > w) hi = c; else lo = c;
+      }
+      wy = Math.round(Math.max(my, Math.min(ny, lo)));
+      // 나머지를 다른 갈래에
+      if (w - wy < mn) wy = w - mn;
+    }
+    wy = Math.min(Math.max(wy, my), w - mn);
+    return [wy, w - wy];
+  }
+
+  // ---- 배치: 폭 w에서 높이와 그리기 명령 ----
+  function measure(n, w) {
+    switch (n.kind) {
+      case 'proc': {
+        const lines = wrapText(n.text, w - 2 * PADX);
+        return { h: lines.length * LINE + 2 * PADY, lines };
+      }
+      case 'if': {
+        const condLines = wrapText(n.cond, w - IF_EXTRA);
+        const headH = condLines.length * LINE + 2 * PADY + LABEL_H;
+        const [wy, wn] = splitWidth(n.yes, n.no, w);
+        const ys = seqMeasure(n.yes, wy), ns = seqMeasure(n.no, wn);
+        return { h: headH + Math.max(ys.h, ns.h), condLines, headH, wy, wn, ys, ns };
+      }
+      case 'while': {
+        const condLines = wrapText(n.cond, w - 2 * PADX);
+        const headH = condLines.length * LINE + 2 * PADY;
+        const bs = seqMeasure(n.body, w - WHILE_BAR);
+        return { h: headH + bs.h, condLines, headH, bs };
+      }
+    }
+  }
+  function seqMeasure(seq, w) {
+    const items = seq.map((n) => ({ n, m: measure(n, w) }));
+    return { items, h: items.reduce((a, b) => a + b.m.h, 0), w };
+  }
+
+  // ---- 그리기 ----
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  function textLines(lines, x, y, anchor) {
+    return lines.map((l, i) =>
+      `<text x="${x}" y="${y + i * LINE + 13}" text-anchor="${anchor}" xml:space="preserve">${esc(l)}</text>`).join('');
+  }
+  function drawSeq(sm, x, y, h) {
+    let out = '', cy = y;
+    sm.items.forEach((it, i) => {
+      // 짧은 갈래: 남는 높이는 마지막 블록에
+      const bh = i === sm.items.length - 1 ? y + h - cy : it.m.h;
+      out += drawNode(it.n, it.m, x, cy, sm.w, bh);
+      cy += bh;
+    });
+    return out;
+  }
+  function drawNode(n, m, x, y, w, h) {
+    let out = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="var(--ink)"/>`;
+    switch (n.kind) {
+      case 'proc':
+        out += textLines(m.lines, x + PADX, y + PADY, 'start');
+        break;
+      case 'if': {
+        const hy = y + m.headH, sx = x + m.wy;
+        out += `<rect x="${x}" y="${y}" width="${w}" height="${m.headH}" fill="var(--head)" stroke="var(--ink)"/>`;
+        out += `<line x1="${x}" y1="${y}" x2="${sx}" y2="${hy}" stroke="var(--ink)"/>`;
+        out += `<line x1="${x + w}" y1="${y}" x2="${sx}" y2="${hy}" stroke="var(--ink)"/>`;
+        out += textLines(m.condLines, x + w / 2, y + PADY, 'middle').replace(/<text /g, '<text paint-order="stroke" stroke="var(--head)" stroke-width="3" ');
+        out += `<text x="${x + 4}" y="${hy - 5}" class="lab">참</text>`;
+        out += `<text x="${x + w - 4}" y="${hy - 5}" class="lab" text-anchor="end">거짓</text>`;
+        const bh = h - m.headH;
+        out += drawSeq(m.ys, x, hy, bh) + drawSeq(m.ns, sx, hy, bh);
+        break;
+      }
+      case 'while':
+        out += textLines(m.condLines, x + PADX, y + PADY, 'start');
+        out += drawSeq(m.bs, x + WHILE_BAR, y + m.headH, h - m.headH);
+        break;
+    }
+    return out;
+  }
+
+  const svg = document.getElementById('svg');
+  const handle = document.getElementById('handle');
+  const readout = document.getElementById('readout');
+
+  function render() {
+    const nat = seqNat(diagram), min = seqMin(diagram);
+    let w;
+    if (userWidth === null) w = nat;
+    else if (opts.mode === 'max') w = Math.max(min, Math.min(userWidth, nat));
+    else w = Math.max(min, userWidth);
+    // 자동 폭이면 줄바꿈 없음
+    const sm = userWidth === null ? seqMeasure(diagram, w) : seqMeasure(diagram, w);
+    const h = sm.h;
+    svg.setAttribute('width', w + 1);
+    svg.setAttribute('height', h + 1);
+    svg.setAttribute('viewBox', `-0.5 -0.5 ${w + 1} ${h + 1}`);
+    svg.innerHTML = `<style>text{font:${FONT};fill:#151a22}.lab{font-size:11px;fill:#5a6476}</style>` +
+      drawSeq(sm, 0, 0, h);
+    handle.classList.toggle('fixed', userWidth !== null);
+    readout.innerHTML = userWidth === null
+      ? `자동 폭 <b>${w}px</b> (가장 긴 줄). 손잡이를 왼쪽으로 끌어 보세요.`
+      : `정한 폭 <b>${userWidth}px</b> → 그린 폭 <b>${w}px</b> · 자동 폭이면 ${nat}px · 가장 좁게 ${min}px`;
+    const names = {
+      wrap: { word: 'W1', char: 'W2' }, split: { widest: 'D1', ratio: 'D2' },
+      mode: { fixed: 'F1', max: 'F2' }, cont: { indent: 'S1', none: 'S2' },
+    };
+    document.getElementById('picked').textContent =
+      `고른 것: Q1 ${names.wrap[opts.wrap]} · Q2 ${names.split[opts.split]} · Q3 ${names.mode[opts.mode]} · Q4 ${names.cont[opts.cont]}`;
+    document.querySelectorAll('.opt').forEach((o) => {
+      o.classList.toggle('on', o.querySelector('input').checked);
+    });
+  }
+
+  // 끌기
+  let drag = null;
+  handle.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    handle.setPointerCapture(e.pointerId);
+    drag = { x: e.clientX, w: svg.getBoundingClientRect().width - 1 };
+    handle.classList.add('dragging');
+  });
+  handle.addEventListener('pointermove', (e) => {
+    if (drag === null) return;
+    userWidth = Math.max(seqMin(diagram), Math.round(drag.w + e.clientX - drag.x));
+    render();
+  });
+  const end = () => { drag = null; handle.classList.remove('dragging'); };
+  handle.addEventListener('pointerup', end);
+  handle.addEventListener('pointercancel', end);
+  handle.addEventListener('dblclick', () => { userWidth = null; render(); });
+  document.getElementById('reset').addEventListener('click', () => { userWidth = null; render(); });
+  document.getElementById('narrow').addEventListener('click', () => { userWidth = 240; render(); });
+
+  const input = document.getElementById('lastText');
+  input.value = last.text;
+  input.addEventListener('input', () => { last.text = input.value; render(); });
+
+  document.querySelectorAll('input[type=radio]').forEach((r) => {
+    r.addEventListener('change', () => { opts[r.name] = r.value; render(); });
+  });
+
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { ctx.font = FONT; render(); });
+  render();
+})();
+</script>
+</body>
+</html>
