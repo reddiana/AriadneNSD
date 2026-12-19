@@ -49,3 +49,4 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 홍보: Mastodon 승인 · AlternativeTo 검토 · 페이스북 그룹 승인 · Reddit 이의 신청의 답을 기다림, awesome PR #6은 1월 초 다시 봄. Show HN · X 링크 답글은 하지 않고 Reddit 새 글은 정지가 풀리기 전엔 없음 → [[promotion]] (2026-12-13)
 - [ ] Uneed: 무료 출시로 등록하기로 정함. 메인테이너가 제출, 준비물은 [[promotion-listings]]의 Uneed 절(스크린샷 · GIF 아직 안 찍음) (2026-12-17)
 - [ ] Search Console "사용자가 선택한 표준이 없는 중복 페이지" 30개는 canonical을 넣기 전(12-07~12-12)에 크롤링된 것이라 해결된 것으로 봄. manual · privacy에도 canonical을 더함(배포 뒤). 2026-12-24 즈음 보고서를 다시 확인 → [[2026-12-17-02-search-console-duplicate]] (2026-12-17)
+- [ ] 검토 · 큰 읽기는 Claude가 `agy -p "/handoff"`로 직접 돌림(한 건 2번까지), 구현 묶음은 메인테이너가 띄움 → [[dr-0030-claude-runs-agy|DR-0030]]. 구현도 넘길지는 몇 번 써 본 뒤 정함 (2026-12-19)

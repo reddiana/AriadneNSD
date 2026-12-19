@@ -243,3 +243,4 @@ updated: 2026-12-02
 - [[2026-12-17-01-verified-rejection-and-uneed|2026-12-17 회의실: Verified 거절 후속과 Uneed 등록 결정]]
 - [[2026-12-17-02-search-console-duplicate|2026-12-17 회의실: Search Console 중복 페이지 알림]]
 - [[2026-12-17-03-libhunt-logo|2026-12-17 회의실: LibHunt 로고 확인]]
+- [[2026-12-19-01-agy-headless|2026-12-19 회의실: Claude가 agy를 직접 돌리기]]
