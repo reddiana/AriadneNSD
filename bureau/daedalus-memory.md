@@ -51,4 +51,3 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] Uneed: 무료 줄에 등록됨(2026-12-18, 뮤즈). 출시일 2027-09-16에 업보트 10 이상이면 게시 유지, 20 이상이면 do-follow → [[promotion-listings]] (2026-12-20)
 - [ ] Search Console "사용자가 선택한 표준이 없는 중복 페이지" 30개는 canonical을 넣기 전(12-07~12-12)에 크롤링된 것이라 해결된 것으로 봄. manual · privacy에도 canonical을 더함(배포 뒤). 2026-12-24 즈음 보고서를 다시 확인 → [[2026-12-17-02-search-console-duplicate]] (2026-12-17)
 - [ ] 검토 · 큰 읽기는 Claude가 `agy -p "/handoff"`로 직접 돌림(한 건 2번까지), 구현 묶음은 메인테이너가 띄움 → [[dr-0030-claude-runs-agy|DR-0030]]. 구현도 넘길지는 몇 번 써 본 뒤 정함 (2026-12-19)
-- [ ] 갤러리 주석을 코드 위 줄로 옮기고 갤러리 코드를 Python으로 강조(GL5): 회의실 "예제 · 갤러리의 주석을 코드 위로"의 브랜치(`git worktree list`), 커밋까지 끝. 메인테이너가 개발 서버로 갤러리와 예제 모달의 미로 찾기를 써 본 뒤 merge, merge 전 회의실이 `main` 받기 · `pnpm versions` · 테스트 목록 번역 · 전체 check, e2e는 draft PR로. merge 뒤 세션 기록 03을 목록에 → [[2026-12-20-04-gemini-mail-and-comment-room]] (2026-12-20)
