@@ -191,6 +191,7 @@ type Extracted = { call: Id; count: number };        // 그 위치에 남은 호
 | `select(selection)` | 선택을 바꿉니다. 없어진 id를 가리키는 선택은 버립니다(`validSelection`) |
 | `handleKey(stroke)` | 다이어그램 영역의 키 하나를 읽습니다. 처리했는지를 반환합니다(4장) |
 | `startEditing` · `commitEditing` · `cancelEditing` · `switchCallPart` | 인라인 에디터를 열고, 닫고, 호출 블록의 칸을 바꿉니다(3.4) |
+| `previewDiagramWidth` · `commitDiagramWidth` · `cancelDiagramWidth` · `smallestDiagramWidth` | 폭 손잡이를 끄는 동안 새 폭의 문서를 그리기만 하고, 놓으면 `setDiagramWidth` 한 번(undo 한 단계), 취소하면 문서를 다시 그립니다. 가장 좁은 폭은 `core`의 `smallestDiagramWidth`(3.2) |
 | `history(direction)` | 실행 취소 · 다시 하기. 스냅숏의 내용과 뷰 상태로 돌아갑니다 |
 | `load(doc, options)` | 문서를 전체 교체합니다. undo를 비우고 선택은 옵션의 값으로 둡니다 |
 | `notify(message, level?)` · `refuse(reason)` · `ask(question, choices)` | 상태 표시줄의 알림, 명령이 거절한 이유, 버튼이 달린 물음 |
@@ -280,6 +281,15 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 - 드래그하는 동안 오버레이 레이어에 놓을 결과를 렌더링합니다: 사이면 테두리를 깐 가로줄 + 양 끝 화살촉, 블록 위면 테두리를 깐 그 블록의 안쪽 테두리 + 커서 곁의 텍스트("If로 감싸기"). 드래그하는 동안(`overlayContent`의 `isDragging`)에는 선택 하이라이트를 그리지 않습니다 → [[ux-decisions#DI1. 드롭 표시와 선택|DI1]] 드롭할 수 없으면 아무것도 렌더링하지 않고 커서를 금지 모양으로 바꿉니다.
 - 놓으면 `runDrop`이 명령 `edit.drop`을 명령 목록의 `run`으로 실행합니다(인자는 `DropAction`). 그래서 읽기 전용 검사, 인라인 에디터 닫기, 예외 처리가 다른 명령과 같은 곳입니다(3장). `edit.drop`은 `put`이면 삽입 · 붙여넣기와 같은 `putAt`으로 실행하고(새 블록은 `insertBlock`, 드래그하는 블록은 `moveTo`). `putAt`은 블록이 접힌 본문 · 분기 안에 들어가면 그 접힘을 같은 실행 취소 단계 안에서 펴므로(접힌 줄 곁의 드롭 · 키보드의 삽입 · 붙여넣기 모두, 새 블록의 인라인 에디터가 보이는 곳에서 열리게) 접힌 줄에 놓은 결과가 보입니다([[ux-decisions#DF5. 접힌 줄에 놓으면 넣고 편다|DF5]]), `wrap`이면 `wrap`으로 실행합니다. 포인터가 인자를 주어야 실행되는 명령이라 `isHidden`으로 명령 목록의 `list`에서 빠집니다(메뉴 · 커맨드 팔레트 · 키 표에 보이지 않음 → 5장). 드래그하는 블록의 바로 앞뒤에 놓으면 `isSamePlace`(`model/tree-place.ts`)가 화면에 보이는 컨테이너가 지금과 같은지 판정하고, 같으면 `moveTo`에 `inside`를 전달하지 않아 아무것도 바뀌지 않습니다. 다르거나 위치가 빈 블록을 교체하면 그 위치로 옮깁니다([[ux-decisions#TG5. 끄는 블록의 바로 곁에 놓아도 보이는 접기 영역의 안팎이 다르면 옮긴다|TG5]]). 드래그 자체는 명령이 아니라서, 놓기 전에 `Esc`를 누르면 아무 일도 없습니다.
 - 캔버스 가장자리 32px 안으로 드래그하면 그쪽으로 자동 스크롤합니다.
+
+**다이어그램의 폭 손잡이**(`dom/width-drag.ts`) → [[ux-decisions#LT3. 다이어그램의 폭을 끌어 정한다|LT3]], [[0065-diagram-width-and-wrap|ADR-0065]]
+
+- 포인터가 다이어그램 위에 있으면 오버레이 레이어에 그 다이어그램의 오른쪽 가장자리 손잡이를 그립니다(`overlayContent`의 `widthHandle`, 모습은 [[09-visual-design#7.1 상태 표]]). 손잡이의 히트 영역은 오른쪽 선의 안쪽 4px부터 바깥쪽 6px까지, 다이어그램의 높이 전체입니다(`widthHandleZone`). 그 위에서는 캔버스에 `ans-on-width-handle`을 붙여 커서가 `ew-resize`입니다. 읽기 전용이면 손잡이가 없습니다.
+- 손잡이에서 누르면(`pointerdown`) 블록 드래그 · 선택보다 먼저 폭 끌기가 시작됩니다. 누른 점과 오른쪽 선의 거리를 두고, 움직일 때마다 폭 = max(가장 좁은 폭, 포인터 x − 그 거리 − 다이어그램의 왼쪽 x)를 정수로 반올림해 세션의 `previewDiagramWidth`로 그립니다(`state.layout`만 바뀌고 `doc` · 실행 취소 · 저장 표시는 그대로). 커서 곁에 폭(`N px`)을 보입니다.
+- 놓으면(`pointerup`) 움직였을 때만 `commitDiagramWidth`(`core`의 `setDiagramWidth`, undo 한 단계, 선택은 그대로). 움직이지 않았거나 `Esc` · `pointercancel`이면 `cancelDiagramWidth`로 문서를 다시 그립니다.
+- 손잡이를 더블클릭하면 자동 폭으로 돌아갑니다(`setDiagramWidth`의 `null`). 다이어그램 메뉴와 헤더의 컨텍스트 메뉴의 "자동 폭으로"(`diagram.autoWidth`)도 같습니다. 폭을 정하지 않은 다이어그램이면 `reason.autoWidth`로 거절합니다.
+- 끄는 동안 다이어그램의 넓이가 바뀌어 여러 다이어그램의 배치([[02-layout#1.7 여러 다이어그램의 배치]])가 다시 고를 수 있습니다. 폭은 늘 지금 레이아웃의 다이어그램 왼쪽 x에서 셉니다.
+- 정한 폭의 다이어그램에서 입력하면(3.4의 `previewEditing`) 다이어그램이 넓어지지 않고 그 폭 안에서 줄을 바꿉니다.
 
 ### 3.3 클립보드
 
@@ -397,7 +407,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 | --- | --- |
 | 파일 | 새로 · 열기… · 붙여넣은 JSON으로 열기…(웹 → [[06-web#3.2 붙여넣은 문서]]) · 최근 파일 ▸ ／ 저장 · 다른 이름으로 저장… ／ 내보내기 ▸ (PNG · SVG(그림만) · PDF · Structorizer(.nsd) → [[06-web#1.7 Structorizer 파일]]) · 인쇄… · 공유 링크 복사(웹 → [[06-web#3. 공유 URL과 보기 모드]]) ／ 환경 설정… |
 | 편집 | 실행 취소 · 다시 하기 ／ 잘라내기 · 복사 · 위에 붙여넣기 · 아래에 붙여넣기 · 삭제 ／ 텍스트 편집 ／ 위로 · 아래로 · 왼쪽으로 · 오른쪽으로 이동 ／ 커맨드 팔레트… |
-| 다이어그램 | 위에 삽입 ▸ · 아래에 삽입 ▸ (둘 다 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · Try · 호출…) ／ 감싸기 ▸ (If · Case · While · Do-While · 무한 반복 · 병렬 처리 · Try) · 풀기 ／ 왼쪽에 분기 삽입 · 오른쪽에 분기 삽입 · 분기 삭제 · Case를 If로 바꾸기 · finally 더하기 ／ 호출할 Method 바꾸기… · 새 Method로 빼기 · 호출하는 Method로 가기 · Method 만들기 · Method 풀어 넣고 지우기 ／ Event 헤더 · Method 헤더 · 헤더 제거 ／ 새 Event 다이어그램 · 새 Method 다이어그램 · 다이어그램 삭제 ／ 문서 설정… |
+| 다이어그램 | 위에 삽입 ▸ · 아래에 삽입 ▸ (둘 다 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · Try · 호출…) ／ 감싸기 ▸ (If · Case · While · Do-While · 무한 반복 · 병렬 처리 · Try) · 풀기 ／ 왼쪽에 분기 삽입 · 오른쪽에 분기 삽입 · 분기 삭제 · Case를 If로 바꾸기 · finally 더하기 ／ 호출할 Method 바꾸기… · 새 Method로 빼기 · 호출하는 Method로 가기 · Method 만들기 · Method 풀어 넣고 지우기 ／ Event 헤더 · Method 헤더 · 헤더 제거 ／ 새 Event 다이어그램 · 새 Method 다이어그램 · 다이어그램 삭제 · 자동 폭으로 ／ 문서 설정… |
 | 보기 | 접기 · 펴기 · 모두 접기 · 모두 펴기 ／ 접기 영역 만들기 · 접기 영역 풀기 ／ 접기 영역 보기 ✓ ／ 확대 · 축소 · 100% |
 | 도움말 | 사용법 · 알고리즘 갤러리 · AI에게 그려 달라고 하기 · 단축키 목록 · 예제… ／ 이 버전에서 바뀐 것 · 개인정보 처리방침(웹) · AriadneNSD에 대하여 |
 
@@ -433,7 +443,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 | 편집 | `edit.undo` · `edit.redo`, `edit.cut` · `edit.copy` · `edit.paste` · `edit.pasteBefore` · `edit.delete`, `edit.text` · `edit.textStart` · `edit.textClear` · `edit.branchLabel`, `edit.move.up` · `edit.move.down` · `edit.move.left` · `edit.move.right`, `edit.commandPalette`, `edit.drop`(드롭. 목록에 보이지 않음) |
 | 선택 · 이동 | `select.up` · `select.down` · `select.left` · `select.right`, `select.unitUp` · `select.unitDown`, `select.branchLeft` · `select.branchRight`, `select.first` · `select.last`, `select.previousDiagram` · `select.nextDiagram`, `select.extendUp` · `select.extendDown`, `select.parent`, `select.visual`, `select.clear` |
 | 호출 | `call.setTarget` · `call.goTo` · `call.makeMethod` |
-| 다이어그램 | `diagram.event` · `diagram.method` · `diagram.removeHead`, `diagram.extractMethod` · `diagram.inlineMethod`, `diagram.newEvent` · `diagram.newMethod` · `diagram.delete`, `diagram.documentSettings` |
+| 다이어그램 | `diagram.event` · `diagram.method` · `diagram.removeHead`, `diagram.extractMethod` · `diagram.inlineMethod`, `diagram.newEvent` · `diagram.newMethod` · `diagram.delete` · `diagram.autoWidth`, `diagram.documentSettings` |
 | 접기 · 보기 | `view.fold.toggle` · `view.fold.open` · `view.fold.close`, `fold.make` · `fold.remove`, `view.bands`, `view.zoom.in` · `view.zoom.out` · `view.zoom.reset` |
 | 파일 | `file.save` · `file.saveAs`, `file.preferences`. 웹 셸이 더하는 것: `file.new` · `file.open` · `file.recent.<n>`, `file.export.png` · `file.export.svg` · `file.export.pdf` · `file.export.nsd`, `file.print`, `file.share`, `file.openPasted` |
 | 도움말 | `help.shortcuts` · `help.manual` · `help.gallery` · `help.askAi` · `help.whatsNew` · `help.privacy` · `help.about` · `help.examples`, `example.<id>`(예제 하나를 여는 명령. 커맨드 팔레트에 보임) |

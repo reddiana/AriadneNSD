@@ -5,7 +5,7 @@ aliases:
 tags:
   - spec
 status: 초안
-format-version: 3
+format-version: 4
 updated: 2026-12-10
 ---
 
@@ -19,7 +19,7 @@ updated: 2026-12-10
 - 모델의 구조는 [[01-architecture#4.4 문서 모델]]과 [[01-architecture#4.5 내용과 뷰 상태]]를 따릅니다. 필드 이름과 스키마는 [[01-model]] 설계에서 굳혔습니다(v1, 3장).
 
 > [!warning] 지금 상태
-> 이 명세(현재 버전 3)는 MVP의 코드(`src/packages/core/src/format/`)에 구현되어 있습니다. 웹 1.0 전까지는 형식을 고칠 수 있습니다([[dr-0018-release-stages|DR-0018]]). 버전 2는 For를 While에 합치며([[0057-merge-for-into-while|ADR-0057]]), 버전 3은 예외 처리(Try) 블록을 더하며([[0058-try-block|ADR-0058]]) 올렸습니다. 프로토타입이 쓰는 파일(`version: 0`)은 이 형식과 다릅니다(7장).
+> 이 명세(현재 버전 4)는 MVP의 코드(`src/packages/core/src/format/`)에 구현되어 있습니다. 웹 1.0 전까지는 형식을 고칠 수 있습니다([[dr-0018-release-stages|DR-0018]]). 버전 2는 For를 While에 합치며([[0057-merge-for-into-while|ADR-0057]]), 버전 3은 예외 처리(Try) 블록을 더하며([[0058-try-block|ADR-0058]]), 버전 4는 다이어그램의 정한 폭(`width`)을 더하며([[0065-diagram-width-and-wrap|ADR-0065]]) 올렸습니다. 프로토타입이 쓰는 파일(`version: 0`)은 이 형식과 다릅니다(7장).
 
 ## 1. 확장자와 판별
 
@@ -72,8 +72,8 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="…" height="…" viewBox="…">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="3" drawing-sha256="…"><![CDATA[
-{ "format": "ariadne-nsd", "version": 3, … }
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="…"><![CDATA[
+{ "format": "ariadne-nsd", "version": 4, … }
     ]]></ans:document>
   </metadata>
   <style>
@@ -102,7 +102,7 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
 ```json
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": { "textKind": "plain", "theme": "default", "headStyle": "shape", "locale": "ko", "textOutlines": true },
   "diagrams": [
     {
@@ -170,7 +170,7 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 | --- | --- | --- |
 | 문서 | `format`(항상 `"ariadne-nsd"`) · `version` · `settings` · `diagrams` · `view` | 없음 |
 | `settings` | `textKind` · `theme` · `headStyle`(`"shape"` \| `"title"`) · `locale`(`"en"` \| `"ko"` \| `"de"`) · `textOutlines`(`true`) | `textOutlines`는 끔(`false`)이면 (읽을 때는 `locale`이 없어도 받고, `textOutlines: false`도 받는다) |
-| 다이어그램 | `id` · `head` · `body` · `folds` | `head`는 헤더가 없으면, `folds`는 비면 |
+| 다이어그램 | `id` · `head` · `width` · `body` · `folds` | `head`는 헤더가 없으면, `width`는 자동 폭이면, `folds`는 비면 |
 | `head` | `kind`(`"event"` \| `"method"`) · `text` | 없음 |
 | 처리 | `id` · `kind: "process"` · `text` | 없음 (빈 블록은 `text: ""`) |
 | If | `id` · `kind: "if"` · `text` · `yes` · `no` | 없음 |
@@ -200,6 +200,7 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 	- 지원하지 않는 값(뒤의 버전이 더한 언어)은 연 사람의 화면 언어로 그리고, 받은 값은 `textKind`처럼 모델 밖에 따로 보존한다. 사용자가 그 문서의 그림 문구의 언어를 바꾸지 않았으면 저장할 때 보존한 값을 그대로 기록한다.
 	- 문자열이 아니면 깨진 파일이다.
 - **`textOutlines`**: 텍스트를 외곽선으로 저장(4.3). `true`일 때만 기록한다. `true` · `false`가 아니면 깨진 파일이다.
+- **`width`**(다이어그램): 정한 폭. 그림 좌표의 px로 양의 정수다(아니면 깨진 파일). 없으면 자동 폭(가장 긴 줄만큼 넓음)이다. 있으면 다이어그램을 그 폭으로 그리고 긴 텍스트는 그 안에서 줄을 바꾼다. 다이어그램의 가장 좁은 폭보다 작으면 가장 좁은 폭으로 그리고 값은 그대로 둔다 → [[02-layout#1.2 텍스트의 크기]], [[0065-diagram-width-and-wrap|ADR-0065]]
 - 헤더 · 호출 블록 · 여러 다이어그램 · 접기 영역도 이 형식에 들어 있다. 이것들의 뜻이 바뀌면 버전을 올리고 마이그레이션을 둔다(5장).
 - 무한 반복 · 탈출 · 병렬 처리는 버전을 올리지 않고 v1에 더했다. 예전 파일은 그대로 열리고, 새 블록이 든 파일은 그 전의 앱에서 모르는 `kind`라 깨진 파일이다 → [[0052-endless-exit-parallel-blocks|ADR-0052]]
 
@@ -208,7 +209,7 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 ```json
 {
   "format": "ariadne-nsd",
-  "version": 3,
+  "version": 4,
   "settings": { "textKind": "plain", "theme": "default", "headStyle": "shape", "locale": "ko" },
   "diagrams": [
     {
@@ -261,9 +262,10 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 - 읽기: 이전 버전 파일은 버전별 마이그레이션 함수(v1→v2→…)를 차례로 적용해 현재 버전의 모델로 바꾼다.
 - 쓰기: 항상 현재 버전으로 직렬화한다.
 - 현재보다 **새 버전** 파일을 만나면(전방 호환 없음) 편집 불가로 처리하고, 앱 업데이트를 안내한다.
-- **현재 버전은 3이다.** 마이그레이션은 다음과 같다.
+- **현재 버전은 4다.** 마이그레이션은 다음과 같다.
 	- v1→v2: 모든 블록의 `"kind": "for"`를 `"while"`로 바꾼다. 다른 필드는 그대로다. 횟수 반복(For)을 While에 합쳤고, 세는 반복은 While의 텍스트에 `for i ← 0 to n − 1`처럼 적는다 → [[0057-merge-for-into-while|ADR-0057]]. 버전 2의 스키마 · 파서는 `"for"`를 받지 않는다.
 	- v2→v3: 바꿀 것이 없다(`version`만 3이 된다). 버전 3은 예외 처리 블록(`"try"`)을 더했다. 새 앱이 쓴 파일을 이전 판이 모르는 `kind`로 "손상"이라 하지 않고 "앱 업데이트"로 안내하도록 버전을 올렸다 → [[0058-try-block|ADR-0058]]
+	- v3→v4: 바꿀 것이 없다(`version`만 4가 된다). 버전 4는 다이어그램의 `width`를 더했다. 이전 판이 `width`를 모르는 키로 "손상"이라 하지 않고 "앱 업데이트"로 안내하도록 버전을 올렸다 → [[0065-diagram-width-and-wrap|ADR-0065]]
 - 클립보드의 모델 JSON도 버전이 든 같은 형식이라, 옛 판에서 복사한 `"for"`도 같은 마이그레이션으로 `"while"`이 된다.
 - 공유 링크가 담는 모델 JSON도 같은 버전을 따른다(옛 링크는 같은 마이그레이션으로 열린다).
 

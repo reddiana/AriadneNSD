@@ -17,16 +17,16 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 491 | - | 543 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 325 | - | 360 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 496 | - | 548 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 335 | - | 370 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 150 | - | 231 |
-| [[#5. 파일\|파일]] | 14 | 173 | 312 | - | 499 |
+| [[#5. 파일\|파일]] | 14 | 173 | 316 | - | 503 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 6 | 27 | - | 33 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 23 | - | 23 |
-| [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 180 | - | 182 |
+| [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 193 | - | 195 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 310 | 1561 | 5 | 1958 |
+| 합계 | 82 | 310 | 1593 | 5 | 1990 |
 
 ## 읽는 법
 
@@ -79,7 +79,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 40개, 테스트 543개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 41개, 테스트 548개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -283,6 +283,20 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 | T-0101 | 다른 블록과 함께 있는 빈 블록은 삭제할 수 있다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
 
 ^t-packages-core-src-commands-delete-test-ts
+
+### [단위] `packages/core/src/commands/diagram-width.test.ts`
+
+The set width of a diagram (ADR-0065, UX LT3). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT3]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3097 | sets a width, and null returns to the automatic width by leaving the key out | [[ux-decisions\|UX LT3]] |
+| T-3098 | the same width leaves the content as it is | [[ux-decisions\|UX LT3]] |
+| T-3099 | a width that is not a positive integer, or a diagram that is not there, is refused | - |
+| T-3100 | 01-model 3: invariant 8 holds a set width to a positive integer | - |
+| T-3101 | a pasted diagram keeps the width of the copy | [[ux-decisions\|UX HC1]] |
+
+^t-packages-core-src-commands-diagram-width-test-ts
 
 ### [단위] `packages/core/src/commands/diagram.test.ts`
 
@@ -986,7 +1000,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 30개, 테스트 360개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 32개, 테스트 370개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1242,6 +1256,19 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-0671 | 쓰기 바로 뒤의 읽기는 쓴 것이 클립보드에 반영되기를 기다린다(`yyp`) | - |
 
 ^t-packages-editor-src-dom-system-clipboard-test-ts
+
+### [단위] `packages/editor/src/dom/width-drag.test.ts`
+
+The width handle on a diagram's right edge (UX LT3) as DOM events. Vitest + happy-dom · 테스트 4개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT3]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3125 | over the right edge the cursor resizes; dragging it narrows the diagram, and letting go is one undo step | [[ux-decisions\|UX LT3]] |
+| T-3126 | the drag stops at the smallest width, and Esc puts the width back | [[ux-decisions\|UX LT3]] |
+| T-3127 | a double click on the handle returns to the automatic width | [[ux-decisions\|UX LT3]] |
+| T-3128 | the overlay draws the grip in the muted color on hover, in the select color with the edge when active | [[ux-decisions\|UX LT3]] |
+
+^t-packages-editor-src-dom-width-drag-test-ts
 
 ### [단위] `packages/editor/src/input/drop-branch-edges.test.ts`
 
@@ -1525,6 +1552,21 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-2412 | 빈 default 칸의 필드를 닫아도 다른 곳으로 옮긴 선택은 유지된다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
 
 ^t-packages-editor-src-session-after-test-ts
+
+### [단위] `packages/editor/src/session/diagram-width.test.ts`
+
+Setting a diagram's width by dragging its edge (UX LT3). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT3]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3119 | dragging previews the width and changes nothing in the document | [[ux-decisions\|UX LT3]] |
+| T-3120 | letting go sets the width in one undo step; undo gives the automatic width back | [[ux-decisions\|UX LT3]] |
+| T-3121 | cancelling a drag, or letting go at the same width, draws the document again with no step | [[ux-decisions\|UX LT3]] |
+| T-3122 | typing in a diagram with a set width wraps inside it instead of widening (UX LT2) | [[ux-decisions\|UX LT3]] |
+| T-3123 | "Automatic Width" removes a set width and is refused without one | [[ux-decisions\|UX LT3]] |
+| T-3124 | the smallest width stops a drag; a read-only document is not previewed | [[ux-decisions\|UX LT3]] |
+
+^t-packages-editor-src-session-diagram-width-test-ts
 
 ### [단위] `packages/editor/src/session/esc-parent.test.ts`
 
@@ -2098,7 +2140,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 53개, 테스트 499개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 54개, 테스트 503개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2864,6 +2906,19 @@ Structorizer의 쉼표 텍스트. 속성 기반 (fast-check) · 테스트 7개.
 
 ^t-packages-core-src-format-comma-text-test-ts
 
+### [단위] `packages/core/src/format/diagram-width.test.ts`
+
+A diagram's set width in the model file. Vitest · 테스트 4개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3102 | 01-file-format 3.3: a set width reads into the model and is written between head and body | - |
+| T-3103 | 01-file-format 3.3: without a width the key is left out and the model has none | - |
+| T-3104 | 01-file-format 3.3: a width that is not a positive integer is refused as damaged | - |
+| T-3105 | 01-file-format 5: the migration from version 3 to 4 changes only the version, and a version 3 file opens | - |
+
+^t-packages-core-src-format-diagram-width-test-ts
+
 ### [단위] `packages/core/src/format/migrations.test.ts`
 
 형식 마이그레이션(ADR-0057). Vitest · 테스트 3개.
@@ -3034,7 +3089,7 @@ SVG 파일 · 순수 SVG(R-EXP-02) · 그림 지문 검사(R-FMT-09). Vitest · 
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2769 | 지금 파일 형식 버전은 3이다 | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-2769 | the current format version is 3 or later, which knows the Try block | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2770 | catch들과 finally를 가진 Try는 파싱하고 직렬화하면 같은 JSON이 된다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2771 | finally가 없는 Try는 finally를 쓰지 않고, 다시 읽으면 없음이다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2772 | 잘못된 모양의 Try는 거절된다 | [[01-requirements#^r-blk\|R-BLK-16]] |
@@ -3268,7 +3323,7 @@ Anthropic Directory용 가벼운 skill(lite/, 플러그인 ariadne-nsd-lite). Di
 
 ## 8. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 18개, 테스트 182개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 19개, 테스트 195개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -3318,6 +3373,28 @@ Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. V
 | T-2896 | branchLabelBox는 catch 띠의 labelBox, If나 Case의 라벨 줄, 라벨 없는 분기의 띠 부분, 또는 null을 돌려준다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-core-src-layout-branch-label-test-ts
+
+### [단위] `packages/core/src/layout/diagram-width.test.ts`
+
+Layout of a diagram with a set width (ADR-0065, UX LT3). Vitest · 테스트 13개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT3]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3106 | text wraps between words, and a continuation line starts two spaces in | [[ux-decisions\|UX LT3]] |
+| T-3107 | a word wider than the cap breaks between characters | [[ux-decisions\|UX LT3]] |
+| T-3108 | the user’s line breaks stay, a short line is not touched, no cap wraps nothing | [[ux-decisions\|UX LT3]] |
+| T-3109 | wrapped pieces point back into the line, spaces at a break dropped | - |
+| T-3110 | a set width as wide as the automatic one changes nothing | [[01-requirements#^r-fmt\|R-FMT-03]] |
+| T-3111 | the diagram is exactly the set width and its text wraps inside it | [[ux-decisions\|UX LT3]] |
+| T-3112 | a set width wider than the text leaves room, as a fixed width (M116 F1) | [[ux-decisions\|UX LT3]] |
+| T-3113 | narrowing an If shrinks the wider branch first (M116 D1) | [[ux-decisions\|UX LT3]] |
+| T-3114 | the width is shared widest first among the columns of a Case | [[ux-decisions\|UX LT3]] |
+| T-3115 | water-filling cuts the widest down to a level and hands out the px left one by one | - |
+| T-3116 | a set width below the smallest draws the diagram at its smallest width | [[ux-decisions\|UX LT3]] |
+| T-3117 | a call block wraps, keeping the bold name in its line | [[ux-decisions\|UX LT3]] |
+| T-3118 | a branch label does not wrap but is cut with an ellipsis | [[ux-decisions\|UX LT3]] |
+
+^t-packages-core-src-layout-diagram-width-test-ts
 
 ### [단위] `packages/core/src/layout/fold-layout.test.ts`
 
