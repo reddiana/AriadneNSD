@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="325" height="296" viewBox="0 0 325 296">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="364" height="296" viewBox="0 0 364 296">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="169b7292b190c8123682dc8d0202fe9ea6575dae8507f69ad6974e5542102bdc"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="1" drawing-sha256="28099e8b2648626bd5d37358fe9e6416ef65044d75564ab3719c144dcfd42613"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 1,
   "settings": {
-    "textKind": "python",
+    "textKind": "plain",
     "theme": "default",
     "headStyle": "title",
     "locale": "en"
@@ -21,17 +21,17 @@
         {
           "id": "b1",
           "kind": "process",
-          "text": "seen = {}"
+          "text": "seen = empty map"
         },
         {
           "id": "b2",
           "kind": "for",
-          "text": "for i, x in enumerate(nums)",
+          "text": "for i = 0 to nums.length - 1",
           "body": [
             {
               "id": "b3",
               "kind": "process",
-              "text": "need = target - x"
+              "text": "need = target - nums[i]"
             },
             {
               "id": "b4",
@@ -53,7 +53,7 @@
                   {
                     "id": "b6",
                     "kind": "process",
-                    "text": "seen[x] = i"
+                    "text": "seen[nums[i]] = i"
                   }
                 ]
               }
@@ -78,29 +78,29 @@
     ]]></ans:document>
   </metadata>
   <style>
-    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">twoSum(nums, target)</tspan></text>
-<path d="M24 64 L301 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="277" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">seen = {}</text>
-<rect x="24" y="96" width="277" height="144" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> i, x <tspan fill="#1f45d6">in</tspan> enumerate(nums)</text>
-<rect x="46" y="128" width="255" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="148" font-size="13" fill="#151a22" xml:space="preserve">need = target - x</text>
-<rect x="46" y="160" width="255" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 160 L209 208 L301 160" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="209" y="178" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">need <tspan fill="#1f45d6">in</tspan> seen</text>
+<path d="M24 64 L340 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="316" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">seen = empty map</text>
+<rect x="24" y="96" width="316" height="144" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">for i = 0 to nums.length - 1</text>
+<rect x="46" y="128" width="294" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="148" font-size="13" fill="#151a22" xml:space="preserve">need = target - nums[i]</text>
+<rect x="46" y="160" width="294" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 160 L209 208 L340 160" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="209" y="178" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">need in seen</text>
 <text x="52" y="203" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="295" y="203" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<text x="334" y="203" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
 <rect x="46" y="208" width="163" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="228" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> [seen[need], i]</text>
-<rect x="209" y="208" width="92" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="219" y="228" font-size="13" fill="#151a22" xml:space="preserve">seen[x] = i</text>
-<rect x="24" y="240" width="277" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="260" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> []</text>
+<text x="56" y="228" font-size="13" fill="#151a22" xml:space="preserve">return [seen[need], i]</text>
+<rect x="209" y="208" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="219" y="228" font-size="13" fill="#151a22" xml:space="preserve">seen[nums[i]] = i</text>
+<rect x="24" y="240" width="316" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="260" font-size="13" fill="#151a22" xml:space="preserve">return []</text>
 </g>
 </svg>
