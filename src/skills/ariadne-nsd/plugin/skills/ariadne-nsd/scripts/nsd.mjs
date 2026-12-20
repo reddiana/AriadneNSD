@@ -2953,7 +2953,8 @@ var noCap = Number.POSITIVE_INFINITY;
 function layout(doc) {
 	const context = contextOf(doc);
 	const headStyle = doc.content.settings.headStyle;
-	const arrangement = arrange(doc.content.diagrams.map((diagram) => measureDiagram(context, diagram, headStyle)));
+	const measuredDiagrams = doc.content.diagrams.map((diagram) => measureDiagram(context, diagram, headStyle));
+	const arrangement = doc.content.diagrams.some((d) => d.position !== void 0) ? arrangeByHand(measuredDiagrams) : arrange(measuredDiagrams);
 	const placed = [];
 	for (const { measure, x, y } of arrangement.placed) {
 		const { diagram, width, headHeight, bodyHeight, headText } = measure;
@@ -3131,6 +3132,91 @@ function arrange(measures) {
 			...p,
 			x: p.x + shift
 		}))]
+	};
+}
+/**
+* Pushes diagrams apart so none overlaps another (ADR-0066). Two boxes overlap when they are
+* closer than `space.diagram` on both axes (the gap counts as part of the box). The items are
+* placed one by one: `first` (when given) first, then by wanted y, then x, then the given order.
+* An item that overlaps one already placed moves right (to its right edge + the gap) or down
+* (to its bottom edge + the gap), whichever is the shorter way (a tie goes down), and again until
+* it overlaps none. Pure and deterministic. The result has the place of every item by id.
+*/
+function resolveDiagramOverlaps(items, first) {
+	const order = items.map((item, index) => ({
+		item,
+		index
+	})).sort((a, b) => {
+		return (a.item.id === first ? 0 : 1) - (b.item.id === first ? 0 : 1) || a.item.y - b.item.y || a.item.x - b.item.x || a.index - b.index;
+	});
+	const placed = [];
+	const result = /* @__PURE__ */ new Map();
+	for (const { item } of order) {
+		let x = item.x;
+		let y = item.y;
+		for (;;) {
+			const hit = placed.find((p) => x < p.x + p.width + diagramGap && p.x < x + item.width + diagramGap && y < p.y + p.height + diagramGap && p.y < y + item.height + diagramGap);
+			if (hit === void 0) break;
+			const right = hit.x + hit.width + diagramGap - x;
+			const down = hit.y + hit.height + diagramGap - y;
+			if (right < down) x += right;
+			else y += down;
+		}
+		placed.push({
+			...item,
+			x,
+			y
+		});
+		result.set(item.id, {
+			x,
+			y
+		});
+	}
+	return result;
+}
+/**
+* Places the diagrams of a document arranged by hand (ADR-0066): each at its `position`, a
+* diagram without one directly below the one before it in the document (the first at 0, 0).
+* Overlaps are pushed apart (`resolveDiagramOverlaps`). Events and Methods are not separated.
+* Coordinates are relative to the paper margin, so the leftmost and topmost diagram sit on it.
+*/
+function arrangeByHand(measures) {
+	const wanted = [];
+	let previous = null;
+	for (const measure of measures) {
+		const height = measure.headHeight + measure.bodyHeight;
+		const at = measure.diagram.position ?? (previous === null ? {
+			x: 0,
+			y: 0
+		} : {
+			x: previous.x,
+			y: previous.y + previous.height + diagramGap
+		});
+		const box = {
+			id: measure.diagram.id,
+			...at,
+			width: measure.width,
+			height
+		};
+		wanted.push(box);
+		previous = box;
+	}
+	const resolved = resolveDiagramOverlaps(wanted);
+	const at = (measure) => resolved.get(measure.diagram.id) ?? {
+		x: 0,
+		y: 0
+	};
+	const minX = Math.min(...measures.map((m) => at(m).x));
+	const minY = Math.min(...measures.map((m) => at(m).y));
+	const placed = measures.map((measure) => ({
+		measure,
+		x: at(measure).x - minX,
+		y: at(measure).y - minY
+	}));
+	return {
+		width: Math.max(...placed.map((p) => p.x + p.measure.width)),
+		height: Math.max(...placed.map((p) => p.y + p.measure.headHeight + p.measure.bodyHeight)),
+		placed
 	};
 }
 /** Stacks one group in columns no taller than `limit` (the first diagram of a column may be). */
@@ -5450,7 +5536,7 @@ function savedDrawing(rendering, outlines) {
 }
 // ../../packages/core/src/model/invariants.ts
 /**
-* Checks invariants 1–8 of 01-model 3 and lists every violation (empty when the content is
+* Checks invariants 1–9 of 01-model 3 and lists every violation (empty when the content is
 * valid). Header name rules are not invariants and are not checked here.
 */
 function checkInvariants(content) {
@@ -5500,12 +5586,17 @@ function checkInvariants(content) {
 		checkSeq(diagram.body, diagram.id);
 		if (content.diagrams.length > 1 && isBlank(diagram)) report(7, `diagram ${diagram.id} has neither a header nor content`, diagram.id);
 		if (diagram.width !== void 0 && !isDiagramWidth(diagram.width)) report(8, `diagram ${diagram.id} has the width ${String(diagram.width)}`, diagram.id);
+		if (diagram.position !== void 0 && !isDiagramPosition(diagram.position)) report(9, `diagram ${diagram.id} has a position that is not two non-negative integers`, diagram.id);
 	}
 	return found;
 }
 /** Whether a value can be a diagram's set width: a positive whole number of px (ADR-0065). */
 function isDiagramWidth(value) {
 	return Number.isInteger(value) && value > 0;
+}
+/** Whether a value can be a diagram's position: x and y are non-negative whole px (ADR-0066). */
+function isDiagramPosition(value) {
+	return Number.isInteger(value.x) && value.x >= 0 && Number.isInteger(value.y) && value.y >= 0;
 }
 /** Whether a diagram has neither a header nor content: no header and one empty block. */
 function isBlank(diagram) {
@@ -5553,7 +5644,7 @@ function modelJson(doc, kept) {
 	const locale = kept.locale?.drawnIn === settings.locale ? kept.locale.written : settings.locale;
 	return {
 		format: formatName,
-		version: 4,
+		version: 5,
 		settings: {
 			textKind,
 			theme: settings.theme,
@@ -5571,6 +5662,10 @@ function diagramJson(diagram) {
 		...diagram.head === null ? {} : { head: {
 			kind: diagram.head.kind,
 			text: diagram.head.text
+		} },
+		...diagram.position === void 0 ? {} : { position: {
+			x: diagram.position.x,
+			y: diagram.position.y
 		} },
 		...diagram.width === void 0 ? {} : { width: diagram.width },
 		...seqJson(diagram.body)
@@ -5729,7 +5824,8 @@ function withVersion(json, version) {
 var migrations = /* @__PURE__ */ new Map([
 	[1, (json) => withVersion(forToWhile(json), 2)],
 	[2, (json) => withVersion(json, 3)],
-	[3, (json) => withVersion(json, 4)]
+	[3, (json) => withVersion(json, 4)],
+	[4, (json) => withVersion(json, 5)]
 ]);
 // ../../packages/core/src/format/model-values.ts
 var headKindSet = {
@@ -5782,9 +5878,9 @@ function parseModel(value, options = {}) {
 	const { version } = value;
 	if (!Number.isInteger(version) || typeof version !== "number" || version < 0) return openFailure("damaged", "\"version\" is not a whole number");
 	if (version === 0) return openFailure("prototype", "version 0 is the prototype format (ADR-0035)");
-	if (version > 4) return openFailure("newerVersion", `version ${String(version)} is newer than ${String(4)}`);
+	if (version > 5) return openFailure("newerVersion", `version ${String(version)} is newer than ${String(5)}`);
 	let migrated = value;
-	for (let from = version; from < 4; from += 1) {
+	for (let from = version; from < 5; from += 1) {
 		const migrate = migrations.get(from);
 		if (migrate === void 0) return openFailure("damaged", `no migration from version ${String(from)}`);
 		migrated = migrate(migrated);
@@ -5916,6 +6012,7 @@ function readDiagram(reader, at, value) {
 	const fields = readObject(reader, at, value, [
 		"id",
 		"head",
+		"position",
 		"width",
 		"body",
 		"folds"
@@ -5926,17 +6023,30 @@ function readDiagram(reader, at, value) {
 	const head = hasHead ? readHead(reader, `${at}.head`, fields.head) : null;
 	const hasWidth = "width" in fields;
 	const width = hasWidth ? readDiagramWidth(reader, `${at}.width`, fields.width) : null;
+	const hasPosition = "position" in fields;
+	const position = hasPosition ? readDiagramPosition(reader, `${at}.position`, fields.position) : null;
 	const body = readSeq(reader, at, fields);
-	if (id === null || hasHead && head === null || hasWidth && width === null || body === null) return null;
-	return width === null ? {
+	if (id === null || hasHead && head === null || hasWidth && width === null || hasPosition && position === null || body === null) return null;
+	return {
 		id,
 		head,
+		...position === null ? {} : { position },
+		...width === null ? {} : { width },
 		body
-	} : {
-		id,
-		head,
-		width,
-		body
+	};
+}
+/** A diagram's position: `{ x, y }`, two non-negative integers and nothing else (ADR-0066). */
+function readDiagramPosition(reader, at, value) {
+	const fields = readObject(reader, at, value, ["x", "y"]);
+	if (fields === null) return null;
+	const { x, y } = fields;
+	if (typeof x !== "number" || typeof y !== "number" || !isDiagramPosition({
+		x,
+		y
+	})) return fail$1(reader, at, "is not two non-negative integers x and y");
+	return {
+		x,
+		y
 	};
 }
 /** A diagram's set width: a positive integer (ADR-0065). */
@@ -6709,7 +6819,7 @@ function assembleSvgFile(parts) {
 	const fingerprint = sha256Hex(assembleImageSvg(parts.drawing, parts.fonts));
 	return assemble(parts.drawing, parts.fonts, [
 		"  <metadata>",
-		`    <ans:document xmlns:ans="${modelNamespace}" version="${String(4)}" drawing-sha256="${fingerprint}"><![CDATA[`,
+		`    <ans:document xmlns:ans="${modelNamespace}" version="${String(5)}" drawing-sha256="${fingerprint}"><![CDATA[`,
 		escapeCdata(serializeModelJson(parts.doc, parts.kept)),
 		"    ]]></ans:document>",
 		"  </metadata>"
