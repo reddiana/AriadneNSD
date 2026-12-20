@@ -23,8 +23,6 @@ updated: 2026-12-20
 
 | 결정 | 정한 곳 | 지금 | 커밋 |
 | --- | --- | --- | --- |
-| DIN 66261: 튜토리얼 세 언어 FAQ와 `/de/` 검색 설명에 "angelehnt an DIN 66261"(준수라 쓰지 않음, 원문 미대조). 호출 블록이 표준인지는 출처끼리 달라 R-BLK-07을 고치지 않음 | [[2026-12-20-06-din-66261]] | merge, push 전 (2026-12-20) | `b2635a3` |
-| 다이어그램 끌어 옮기기(DG1, ADR-0066 제안됨, 형식 v5, 판 core · editor · web 0.12.0 · skill 0.11.0). ADR-0066 승인은 메인테이너 확인 남음 | [[2026-12-20-07-diagram-drag]] | merge, push 전 (2026-12-20) | `a66c0ba` |
 
 ## 긴 작업 대기열
 
@@ -40,6 +38,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-15)
 - [ ] 클라우드 첫 시험(BUG-26, PR #1 merge됨)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]] (2026-12-05)
 - [ ] 다음 클라우드 회의실 때: 앱의 PR 감시(`bind_pr` · `set_monitor`)가 CI 통과에도 상황실을 깨우는지, 클라우드가 연 PR에 걸리는지 시험해 [[how-we-work#8. 커밋과 push]]에 적음 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]] (2026-12-15)
+- [ ] GitHub OAuth 앱 Lounge(12-20 05:38): 뮤즈에게 메일로 물음. 뮤즈가 한 것이면 홍보 기록 · `bureau/private/accounts.md`에 적고, 아니면 메인테이너가 연결을 끊음 → [[2026-12-20-08-din-drag-and-archive-rule]] (2026-12-20)
 - [ ] 뒷정리: worktree `key-hint-arrows-e65c75`(브랜치는 main에 merge됨, 원격에도 있음)에 커밋하지 않은 변경 7개(사용법 6쪽 · `context-menu.tsx`)가 있어 남겨 둠. 살펴보고 버리거나 살림. 로컬 브랜치는 `git branch`로 (2026-12-20)
 - [ ] 브랜치 `claude/wizardly-newton-3ikl2s`(원격에만 있음, 촬영 스크립트의 선택 테두리 수정, main에 없는 커밋 셋, PR 없음): 살펴보고 merge하거나 버림 → [[2026-12-05-10-docs-sync-ux]] (2026-12-20)
 - [ ] C&C 그림을 메인테이너가 고친 뒤 [[01-architecture#3. 실행 중의 모습]]의 카탈로그 표와 맞춤 (2026-12-15)
