@@ -4,7 +4,7 @@ import type { Block, Content, Diagram, Id, Seq } from './types';
 
 /** One broken invariant. `invariant` is its number in 01-model 3. */
 export type Violation = {
-  readonly invariant: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  readonly invariant: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
   /** Where: the id of the node the problem is on, when there is one. */
   readonly node?: Id;
   /** A developer-facing description, in English. */
@@ -12,7 +12,7 @@ export type Violation = {
 };
 
 /**
- * Checks invariants 1–8 of 01-model 3 and lists every violation (empty when the content is
+ * Checks invariants 1–9 of 01-model 3 and lists every violation (empty when the content is
  * valid). Header name rules are not invariants and are not checked here.
  */
 export function checkInvariants(content: Content): ReadonlyArray<Violation> {
@@ -94,6 +94,14 @@ export function checkInvariants(content: Content): ReadonlyArray<Violation> {
     if (diagram.width !== undefined && !isDiagramWidth(diagram.width)) {
       report(8, `diagram ${diagram.id} has the width ${String(diagram.width)}`, diagram.id);
     }
+    // 9. A set position has non-negative integers x and y (ADR-0066).
+    if (diagram.position !== undefined && !isDiagramPosition(diagram.position)) {
+      report(
+        9,
+        `diagram ${diagram.id} has a position that is not two non-negative integers`,
+        diagram.id,
+      );
+    }
   }
   return found;
 }
@@ -113,6 +121,11 @@ export function assertInvariants(content: Content): void {
 /** Whether a value can be a diagram's set width: a positive whole number of px (ADR-0065). */
 export function isDiagramWidth(value: number): boolean {
   return Number.isInteger(value) && value > 0;
+}
+
+/** Whether a value can be a diagram's position: x and y are non-negative whole px (ADR-0066). */
+export function isDiagramPosition(value: { readonly x: number; readonly y: number }): boolean {
+  return Number.isInteger(value.x) && value.x >= 0 && Number.isInteger(value.y) && value.y >= 0;
 }
 
 /** Whether a diagram has neither a header nor content: no header and one empty block. */

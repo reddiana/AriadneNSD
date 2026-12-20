@@ -17,16 +17,16 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 496 | - | 548 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 335 | - | 370 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 503 | - | 555 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 346 | - | 381 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 154 | - | 235 |
-| [[#5. 파일\|파일]] | 14 | 173 | 316 | - | 503 |
+| [[#5. 파일\|파일]] | 14 | 173 | 320 | - | 507 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 6 | 27 | - | 33 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 23 | - | 23 |
-| [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 193 | - | 195 |
+| [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 202 | - | 204 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 310 | 1597 | 5 | 1994 |
+| 합계 | 82 | 310 | 1628 | 5 | 2025 |
 
 ## 읽는 법
 
@@ -79,7 +79,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 41개, 테스트 548개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 42개, 테스트 555개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -283,6 +283,22 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 | T-0101 | 다른 블록과 함께 있는 빈 블록은 삭제할 수 있다 | [[01-requirements#^r-edit\|R-EDIT-01]] |
 
 ^t-packages-core-src-commands-delete-test-ts
+
+### [단위] `packages/core/src/commands/diagram-position.test.ts`
+
+다이어그램의 자리 (ADR-0066, UX DG1). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[ux-decisions|UX DG1]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3143 | 자리를 정하고 반올림하며, 가장 작은 x · y가 0이 되게 모두 옮긴다 | [[ux-decisions\|UX DG1]] |
+| T-3144 | 같은 자리면 내용이 그대로다 | [[ux-decisions\|UX DG1]] |
+| T-3145 | 없는 다이어그램이나 수가 아닌 자리는 거절한다 | - |
+| T-3146 | 01-model 3: 불변식 9는 자리를 0 이상의 정수 둘로 묶는다 | - |
+| T-3147 | 모든 자리를 없애고, 자리가 없으면 거절한다 | [[ux-decisions\|UX DG1]] |
+| T-3148 | 폭을 자동으로 되돌려도 자리는 그대로다 | - |
+| T-3149 | 붙여 넣은 다이어그램은 복사한 것의 자리를 가져가지 않는다 | [[ux-decisions\|UX HC1]] |
+
+^t-packages-core-src-commands-diagram-position-test-ts
 
 ### [단위] `packages/core/src/commands/diagram-width.test.ts`
 
@@ -1000,7 +1016,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 32개, 테스트 370개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 34개, 테스트 381개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1202,6 +1218,20 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-1521 | 옮겨진 줄에는 픽셀에 새로 맞춘 선 굵기를 주고, 속성이 다른 요소는 교체한다 | - |
 
 ^t-packages-editor-src-dom-document-layer-test-ts
+
+### [단위] `packages/editor/src/dom/move-drag.test.ts`
+
+다이어그램 위 끝 왼쪽의 옮기기 손잡이 (UX DG1), DOM 이벤트로. Vitest + happy-dom · 테스트 5개. 파일 전체가 확인하는 것: [[ux-decisions|UX DG1]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3169 | 손잡이 위에서는 커서가 grab이고, 끌면 다이어그램이 옮겨지며 놓으면 실행 취소 한 단계다 | [[ux-decisions\|UX DG1]] |
+| T-3170 | 움직이지 않고 놓으면 아무것도 커밋하지 않고, Esc는 다이어그램을 되돌린다 | [[ux-decisions\|UX DG1]] |
+| T-3171 | 보기만 하는 문서에는 누를 손잡이가 없다 | [[ux-decisions\|UX DG1]] |
+| T-3172 | 다른 다이어그램의 같은 가장자리에서 6px 안의 가장자리는 안내선과 함께 붙고, Alt로 끈다 | [[ux-decisions\|UX DG1]] |
+| T-3173 | 오버레이가 점 여섯과 안내선을 그린다 | [[ux-decisions\|UX DG1]] |
+
+^t-packages-editor-src-dom-move-drag-test-ts
 
 ### [단위] `packages/editor/src/dom/overlay.test.ts`
 
@@ -1552,6 +1582,21 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-2412 | 빈 default 칸의 필드를 닫아도 다른 곳으로 옮긴 선택은 유지된다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
 
 ^t-packages-editor-src-session-after-test-ts
+
+### [단위] `packages/editor/src/session/diagram-position.test.ts`
+
+다이어그램 옮기기 (UX DG1, ADR-0066). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[ux-decisions|UX DG1]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3163 | 끄는 동안은 자리를 미리 그리기만 하고 문서는 바꾸지 않는다 | [[ux-decisions\|UX DG1]] |
+| T-3164 | 놓으면 모든 자리를 실행 취소 한 단계로 정하고, 실행 취소하면 자동 배치로 돌아간다 | [[ux-decisions\|UX DG1]] |
+| T-3165 | 취소하거나 시작한 곳에서 놓으면 실행 취소 단계 없이 문서를 다시 그린다 | [[ux-decisions\|UX DG1]] |
+| T-3166 | 다른 다이어그램 위에 놓으면 그것을 밀어내고, 잡은 다이어그램은 제자리에 있다 | [[ux-decisions\|UX DG1]] |
+| T-3167 | 자동 배치로는 자리를 한 단계로 없애고, 이미 자동이면 거절한다 | [[ux-decisions\|UX DG1]] |
+| T-3168 | 수동 배치에서 헤더의 Alt+방향키는 다이어그램을 8px 옮기고, 아니면 순서를 바꾼다 | [[ux-decisions\|UX DG1]] |
+
+^t-packages-editor-src-session-diagram-position-test-ts
 
 ### [단위] `packages/editor/src/session/diagram-width.test.ts`
 
@@ -2153,7 +2198,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 54개, 테스트 503개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 55개, 테스트 507개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2919,6 +2964,19 @@ Structorizer의 쉼표 텍스트. 속성 기반 (fast-check) · 테스트 7개.
 
 ^t-packages-core-src-format-comma-text-test-ts
 
+### [단위] `packages/core/src/format/diagram-position.test.ts`
+
+모델 파일의 다이어그램 자리. Vitest · 테스트 4개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3150 | 01-file-format 3.3: 자리는 모델로 읽히고 head와 width 사이에 쓰인다 | - |
+| T-3151 | 01-file-format 3.3: 자리가 없으면 키를 쓰지 않는다 | - |
+| T-3152 | 01-file-format 3.3: x · y가 0 이상의 정수가 아닌 자리는 깨진 파일이다 | - |
+| T-3153 | 01-file-format 5: 버전 4에서 5로의 마이그레이션은 버전만 바꾸고, 버전 4 파일이 열린다 | - |
+
+^t-packages-core-src-format-diagram-position-test-ts
+
 ### [단위] `packages/core/src/format/diagram-width.test.ts`
 
 모델 파일에 적는 다이어그램의 정한 폭. Vitest · 테스트 4개.
@@ -3336,7 +3394,7 @@ Anthropic Directory용 가벼운 skill(lite/, 플러그인 ariadne-nsd-lite). Di
 
 ## 8. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 19개, 테스트 195개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 20개, 테스트 204개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -3386,6 +3444,24 @@ Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. V
 | T-2896 | branchLabelBox는 catch 띠의 labelBox, If나 Case의 라벨 줄, 라벨 없는 분기의 띠 부분, 또는 null을 돌려준다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-core-src-layout-branch-label-test-ts
+
+### [단위] `packages/core/src/layout/diagram-position.test.ts`
+
+수동 배치 문서의 레이아웃 (ADR-0066, UX DG1). Vitest · 테스트 9개. 파일 전체가 확인하는 것: [[ux-decisions|UX DG1]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3154 | ADR-0066: 멀리 떨어진 항목은 그대로이고, 사이 간격은 상자의 일부로 센다 | - |
+| T-3155 | ADR-0066: 겹친 항목은 오른쪽 · 아래 가운데 짧은 쪽으로 가고, 같으면 아래로 간다 | - |
+| T-3156 | ADR-0066: 맨 먼저 놓는 항목은 제자리에 있고 다른 것을 밀며, 결정적이다 | - |
+| T-3157 | 한 항목을 피해 밀면 다른 항목에 부딪힐 수 있고, 겹치는 것이 없을 때까지 계속 민다 | - |
+| T-3158 | ADR-0066: 다이어그램마다 종이 여백 안쪽의 자기 자리에 있다 | - |
+| T-3159 | ADR-0066: 자리가 없는 다이어그램은 앞 다이어그램 바로 아래에 놓인다 | - |
+| T-3160 | ADR-0066: 커진 다이어그램은 이웃을 밀고, 줄면 이웃이 돌아온다 | - |
+| T-3161 | ADR-0066: 같은 문서는 같은 그림이다 | - |
+| T-3162 | ADR-0066: 자리가 하나도 없는 문서는 전처럼 배치된다 | - |
+
+^t-packages-core-src-layout-diagram-position-test-ts
 
 ### [단위] `packages/core/src/layout/diagram-width.test.ts`
 

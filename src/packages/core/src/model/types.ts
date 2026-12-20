@@ -68,6 +68,12 @@ export type Diagram = {
    * widest line). A diagram is never drawn narrower than its smallest width (ADR-0065, UX LT3).
    */
   readonly width?: number;
+  /**
+   * Where the diagram is drawn, in drawing px inside the paper margin (non-negative integers).
+   * Left out for the automatic place. A document with this on any diagram is arranged by hand
+   * (ADR-0066, UX DG1).
+   */
+  readonly position?: { readonly x: number; readonly y: number };
   readonly body: Seq;
 };
 

@@ -27,6 +27,7 @@ import {
   headName,
   pathSeparator,
   renderDoc,
+  setDiagramPositions,
   setDiagramWidth,
   settleSiteFolds,
   siteFoldOf,
@@ -64,6 +65,8 @@ import { blockField, createdBodyCell, createdField, fieldText, writeField } from
 import type { Timers } from './key-reader';
 import { KeyReader, keyHintTitle } from './key-reader';
 import { TextEditing } from './text-editing';
+import type { Place } from './diagram-places';
+import { drawnBoxes, placesAfterMove } from './diagram-places';
 
 export type { Timers } from './key-reader';
 export { keyHintDelay, keyHintTitle } from './key-reader';
@@ -133,6 +136,8 @@ export class EditorSession {
    * document. It stays until the drag ends (`commitDiagramWidth`, `cancelDiagramWidth`).
    */
   private isWidthPreviewed = false;
+  /** Like `isWidthPreviewed`, for diagrams being moved (`previewDiagramPositions`). */
+  private isPositionPreviewed = false;
   private indexed: DocIndex;
   private treeCache: ContainerTree | null = null;
   private shownCache: ShownIndex | null = null;
@@ -824,6 +829,70 @@ export class EditorSession {
       this.isWidthPreviewed = false;
       this.rerender();
     }
+  }
+
+  // The place of a diagram (UX DG1, ADR-0066).
+
+  /**
+   * While a diagram is dragged, lays out and draws the document with these places. Nothing is
+   * committed: no undo step, no dirty mark (like `previewDiagramWidth`).
+   */
+  previewDiagramPositions(positions: ReadonlyMap<Id, Place>): void {
+    if (this.current.readOnly) {
+      return;
+    }
+    const result = setDiagramPositions(this.current.doc.content, { positions });
+    if (!result.ok) {
+      return;
+    }
+    this.rendered = this.render({ ...this.current.doc, content: result.content });
+    this.isPositionPreviewed = true;
+    this.setState({ ...this.current, layout: this.rendered.layout });
+  }
+
+  /**
+   * Sets the places of diagrams in one undo step, ending a drag's preview. The places it already
+   * has leave no step. Returns whether the content changed.
+   */
+  commitDiagramPositions(positions: ReadonlyMap<Id, Place>): boolean {
+    const wasPreviewed = this.isPositionPreviewed;
+    this.isPositionPreviewed = false;
+    const result = setDiagramPositions(this.current.doc.content, { positions });
+    if (result.ok && result.content === this.current.doc.content) {
+      if (wasPreviewed) {
+        this.rerender();
+      }
+      return false;
+    }
+    const isApplied = this.commit(result, { selection: 'keep' });
+    if (!isApplied && wasPreviewed) {
+      this.rerender();
+    }
+    return isApplied;
+  }
+
+  /** Ends a drag's preview without changing anything: the document is drawn again. */
+  cancelDiagramPositions(): void {
+    if (this.isPositionPreviewed) {
+      this.isPositionPreviewed = false;
+      this.rerender();
+    }
+  }
+
+  /**
+   * Moves a diagram by `dx`, `dy` drawing px from where it is drawn now, in one undo step: the
+   * others stay where they are drawn and are pushed apart if it runs into them (the keyboard's
+   * way, UX DG1). Returns whether the content changed.
+   */
+  moveDiagramBy(diagram: Id, dx: number, dy: number): boolean {
+    const boxes = drawnBoxes(this.current.layout);
+    const box = boxes.get(diagram);
+    if (box === undefined) {
+      return false;
+    }
+    return this.commitDiagramPositions(
+      placesAfterMove(boxes, diagram, { x: box.x + dx, y: box.y + dy }),
+    );
   }
 
   // Keys (03-editor 4), in `key-reader.ts`.

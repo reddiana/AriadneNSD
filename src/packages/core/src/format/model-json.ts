@@ -18,7 +18,7 @@ import type {
 export const formatName = 'ariadne-nsd';
 
 /** The file format version this code writes (01-file-format 5). */
-export const currentFormatVersion = 4;
+export const currentFormatVersion = 5;
 
 /**
  * Setting values read from a file that this version does not know, kept so that saving writes
@@ -80,6 +80,10 @@ function diagramJson(diagram: Diagram): unknown {
     ...(diagram.head === null
       ? {}
       : { head: { kind: diagram.head.kind, text: diagram.head.text } }),
+    // Left out for the automatic place, so such diagrams are written as before (ADR-0066).
+    ...(diagram.position === undefined
+      ? {}
+      : { position: { x: diagram.position.x, y: diagram.position.y } }),
     // Left out for the automatic width, so such diagrams are written as before (ADR-0065).
     ...(diagram.width === undefined ? {} : { width: diagram.width }),
     ...seqJson(diagram.body),

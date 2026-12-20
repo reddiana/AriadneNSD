@@ -32,6 +32,7 @@ const objects = [
   { pointer: '/properties/settings', key: 'settings', name: 'Settings' },
   { pointer: '/properties/diagrams/items', key: 'diagram', name: 'Diagram' },
   { pointer: '/properties/diagrams/items/properties/head', key: 'head', name: 'Head' },
+  { pointer: '/properties/diagrams/items/properties/position', key: 'position', name: 'Position' },
   { pointer: '/properties/view', key: 'view', name: 'View' },
   { pointer: '/$defs/block', key: 'block', name: 'Block', union: true },
   { pointer: '/$defs/block/oneOf/0', key: 'block.process', name: 'ProcessBlock' },

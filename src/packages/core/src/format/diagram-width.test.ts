@@ -49,7 +49,7 @@ describe('diagram width in the model file', () => {
   });
 
   it('T-3105: 01-file-format 5: the migration from version 3 to 4 changes only the version, and a version 3 file opens', () => {
-    expect(currentFormatVersion).toBe(4);
+    expect(currentFormatVersion).toBeGreaterThanOrEqual(4);
     const input = file({ id: 'd1', body }, 3);
     expect(migrations.get(3)?.(input)).toEqual({ ...(input as object), version: 4 });
     const read = parseModel(input);

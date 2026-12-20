@@ -17,6 +17,7 @@ import { extendPeekTo, extendTo, foldPath, selectedBlocks } from '../state/selec
 import type { CanvasDrag } from './canvas-drag';
 import { dragThreshold } from './canvas-drag';
 import type { InlineEditor } from './inline-editor';
+import type { MoveDrag } from './move-drag';
 import type { WidthDrag } from './width-drag';
 
 /** How long the canvas focus outline shows after a focus, a click or a key that did nothing. */
@@ -50,6 +51,8 @@ export type InputHost = {
   readonly drag: CanvasDrag;
   /** The width handles on the diagrams' right edges (UX LT3). */
   readonly widthDrag: WidthDrag;
+  /** The grips that move a diagram (UX DG1). */
+  readonly moveDrag: MoveDrag;
   readonly inlineEditor: InlineEditor;
   readonly focus: () => void;
   readonly toDrawing: (clientX: number, clientY: number) => Point;
@@ -125,13 +128,17 @@ export class CanvasInput {
         this.press = null;
         this.host.drag.endDrag(false);
         this.host.widthDrag.end(false);
+        this.host.moveDrag.end(false);
       },
       { signal },
     );
     canvas.addEventListener(
       'pointerleave',
       () => {
-        const isHandleChanged = !this.host.widthDrag.isDragging && this.host.widthDrag.leave();
+        const isLeft = !this.host.widthDrag.isDragging && !this.host.moveDrag.isDragging;
+        // Both leave, so neither is skipped.
+        const isHandleChanged =
+          isLeft && [this.host.widthDrag.leave(), this.host.moveDrag.leave()].includes(true);
         if (this.host.hover() !== null || isHandleChanged) {
           this.host.setHover(null);
           this.host.schedule();
@@ -178,6 +185,14 @@ export class CanvasInput {
       if (event.key === 'Escape') {
         event.preventDefault();
         this.host.drag.endDrag(false);
+      }
+      return;
+    }
+    if (this.host.moveDrag.isDragging) {
+      // Esc puts the diagram back where it was (UX DG1).
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        this.host.moveDrag.end(false);
       }
       return;
     }
@@ -282,6 +297,11 @@ export class CanvasInput {
       this.host.inlineEditor.commit(false);
     }
     this.host.focus();
+    // The move grip is left of the diagram's top edge: it takes the press (UX DG1).
+    if (this.host.moveDrag.press(event)) {
+      this.press = null;
+      return;
+    }
     // The width handle is over the diagram's right edge: it takes the press (UX LT3).
     if (this.host.widthDrag.press(event)) {
       this.press = null;
@@ -351,6 +371,10 @@ export class CanvasInput {
       drag.moveDrag(event.clientX, event.clientY);
       return;
     }
+    if (this.host.moveDrag.isDragging) {
+      this.host.moveDrag.move(event);
+      return;
+    }
     if (this.host.widthDrag.isDragging) {
       this.host.widthDrag.move(event);
       return;
@@ -380,7 +404,9 @@ export class CanvasInput {
       this.host.toDrawing(event.clientX, event.clientY),
     );
     const hover = this.hoverOf(hit);
-    const isHandleChanged = this.host.widthDrag.hover(event.clientX, event.clientY);
+    const isWidthChanged = this.host.widthDrag.hover(event.clientX, event.clientY);
+    const isMoveChanged = this.host.moveDrag.hover(event.clientX, event.clientY);
+    const isHandleChanged = isWidthChanged || isMoveChanged;
     if (hover !== this.host.hover() || isHandleChanged) {
       this.host.setHover(hover);
       this.host.schedule();
@@ -403,7 +429,9 @@ export class CanvasInput {
 
   private onPointerUp(event: PointerEvent): void {
     const current = this.host.drag.current;
-    if (this.host.widthDrag.isDragging) {
+    if (this.host.moveDrag.isDragging) {
+      this.host.moveDrag.end(true);
+    } else if (this.host.widthDrag.isDragging) {
       this.host.widthDrag.end(true);
     } else if (current !== null && current.stop === null) {
       this.host.drag.endDrag(true);

@@ -2,7 +2,7 @@
 // The input comes from outside (a file), so it is `unknown` until checked (coding guide 5).
 import type { Locale } from '../i18n/messages';
 import { isLocale } from '../i18n/messages';
-import { checkInvariants, isDiagramWidth } from '../model/invariants';
+import { checkInvariants, isDiagramPosition, isDiagramWidth } from '../model/invariants';
 import type {
   Arm,
   Block,
@@ -302,7 +302,14 @@ function knownLocale(value: string): Locale | null {
 }
 
 function readDiagram(reader: Reader, at: string, value: unknown): Diagram | null {
-  const fields = readObject(reader, at, value, ['id', 'head', 'width', 'body', 'folds']);
+  const fields = readObject(reader, at, value, [
+    'id',
+    'head',
+    'position',
+    'width',
+    'body',
+    'folds',
+  ]);
   if (fields === null) {
     return null;
   }
@@ -313,11 +320,45 @@ function readDiagram(reader: Reader, at: string, value: unknown): Diagram | null
   // The automatic width leaves `width` out (ADR-0065).
   const hasWidth = 'width' in fields;
   const width = hasWidth ? readDiagramWidth(reader, `${at}.width`, fields.width) : null;
+  // The automatic place leaves `position` out (ADR-0066).
+  const hasPosition = 'position' in fields;
+  const position = hasPosition
+    ? readDiagramPosition(reader, `${at}.position`, fields.position)
+    : null;
   const body = readSeq(reader, at, fields);
-  if (id === null || (hasHead && head === null) || (hasWidth && width === null) || body === null) {
+  if (
+    id === null ||
+    (hasHead && head === null) ||
+    (hasWidth && width === null) ||
+    (hasPosition && position === null) ||
+    body === null
+  ) {
     return null;
   }
-  return width === null ? { id, head, body } : { id, head, width, body };
+  return {
+    id,
+    head,
+    ...(position === null ? {} : { position }),
+    ...(width === null ? {} : { width }),
+    body,
+  };
+}
+
+/** A diagram's position: `{ x, y }`, two non-negative integers and nothing else (ADR-0066). */
+function readDiagramPosition(
+  reader: Reader,
+  at: string,
+  value: unknown,
+): { readonly x: number; readonly y: number } | null {
+  const fields = readObject(reader, at, value, ['x', 'y']);
+  if (fields === null) {
+    return null;
+  }
+  const { x, y } = fields;
+  if (typeof x !== 'number' || typeof y !== 'number' || !isDiagramPosition({ x, y })) {
+    return fail(reader, at, 'is not two non-negative integers x and y');
+  }
+  return { x, y };
 }
 
 /** A diagram's set width: a positive integer (ADR-0065). */

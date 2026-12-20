@@ -58,10 +58,11 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.11.1 makes the examples written as code easier to read.\n' +
-    '- Merge sort, Dijkstra, Quicksort and Maze are highlighted as Python, UART commands, Timer interrupt and Binary search as C, so comments and keywords are coloured\n' +
-    '- The comments in Maze and Timer interrupt sit on their own line above the code instead of at the end of it\n' +
-    '- The code in the algorithm gallery does the same: comments above the code, so the diagrams are narrower',
+    '0.12.0 lets you place the diagrams of a document where you want them.\n' +
+    '- Drag the grip (six dots) that shows at the top left of a diagram under the pointer to put the diagram anywhere. The place is saved in the file\n' +
+    '- Neighbours that would overlap are pushed aside or down. Edges close to another diagram snap to it (hold Alt to not snap)\n' +
+    '- Diagram › Auto Layout goes back to the automatic arrangement\n' +
+    '- Files saved by this version do not open in earlier versions (file format version 5)',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',

@@ -13,6 +13,7 @@ import { clampZoom } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { CanvasDrag } from './canvas-drag';
 import { CanvasInput } from './canvas-input';
+import { MoveDrag } from './move-drag';
 import { WidthDrag } from './width-drag';
 import type { EditColors } from './overlay';
 import { editColorsFor, overlayContent, selectionBox } from './overlay';
@@ -50,6 +51,7 @@ export class CanvasView {
   private readonly dragLabel: HTMLDivElement;
   private readonly drag: CanvasDrag;
   private readonly widthDrag: WidthDrag;
+  private readonly moveDrag: MoveDrag;
   private readonly input: CanvasInput;
   private readonly events = new AbortController();
   private readonly unsubscribe: () => void;
@@ -131,6 +133,15 @@ export class CanvasView {
         this.schedule();
       },
     });
+    this.moveDrag = new MoveDrag({
+      canvas: this.canvas,
+      session: options.session,
+      toDrawing: (clientX, clientY) => this.toDrawing(clientX, clientY),
+      schedule: () => {
+        this.schedule();
+      },
+      isOtherDragging: () => this.drag.current !== null || this.widthDrag.isDragging,
+    });
     this.input = new CanvasInput({
       canvas: this.canvas,
       session: options.session,
@@ -138,6 +149,7 @@ export class CanvasView {
       contextMenu: options.contextMenu,
       drag: this.drag,
       widthDrag: this.widthDrag,
+      moveDrag: this.moveDrag,
       inlineEditor: this.inlineEditor,
       focus: () => {
         this.focus();
@@ -302,6 +314,8 @@ export class CanvasView {
       paper: svg.paper,
       edit: this.editColors,
       widthHandle: this.widthDrag.handle,
+      moveHandle: this.moveDrag.handle,
+      guides: this.moveDrag.guides,
     });
     if (overlayMarkup !== this.overlayMarkup) {
       this.overlay.innerHTML = overlayMarkup;

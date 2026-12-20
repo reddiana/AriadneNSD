@@ -61,6 +61,7 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'command.diagram.newMethod': '새 Method 다이어그램',
   'command.diagram.delete': '다이어그램 삭제',
   'command.diagram.autoWidth': '자동 폭으로',
+  'command.diagram.autoArrange': '자동 배치로',
   'command.block.wrap.if': 'If로 감싸기',
   'command.block.wrap.case': 'Case로 감싸기',
   'command.block.wrap.while': 'While로 감싸기',
@@ -149,6 +150,8 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'reason.methodHasCallers': '이 Method를 호출하는 호출 블록이 있어 Event로 바꿀 수 없습니다.',
   'reason.lastDiagram': '하나뿐인 다이어그램이라 삭제할 수 없습니다.',
   'reason.autoWidth': '이 다이어그램은 이미 자동 폭입니다. 폭을 정하려면 오른쪽 가장자리를 끄세요.',
+  'reason.autoArrange':
+    '다이어그램이 이미 자동으로 배치되어 있습니다. 직접 놓으려면 다이어그램의 손잡이를 끄세요.',
   'reason.readOnly': '보기만 하는 중: 이 문서는 여기서 바꿀 수 없습니다.',
   'reason.nothingSelected': '먼저 블록을 선택하세요.',
   'reason.selectOneBlock': '블록 하나를 선택하세요.',

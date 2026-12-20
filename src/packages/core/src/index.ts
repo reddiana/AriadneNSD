@@ -126,6 +126,7 @@ export {
   foldLabel,
   headLabel,
   layout,
+  resolveDiagramOverlaps,
   smallestDiagramWidth,
 } from './layout/layout';
 export type { ShownAt, ShownFold, ShownItem, ShownView, SiteRange } from './layout/shown';
@@ -237,6 +238,7 @@ export type {
   HeadKind,
   MoveDiagramArgs,
   NewDiagramArgs,
+  SetDiagramPositionsArgs,
   SetDiagramWidthArgs,
   SetHeadArgs,
   SetSettingsArgs,
@@ -247,7 +249,9 @@ export {
   editHead,
   moveDiagram,
   newDiagram,
+  setDiagramPositions,
   setDiagramWidth,
+  clearDiagramPositions,
   setHead,
   setSettings,
 } from './commands/diagram';
