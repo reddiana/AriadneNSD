@@ -286,17 +286,17 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 
 ### [단위] `packages/core/src/commands/diagram-position.test.ts`
 
-The place of a diagram (ADR-0066, UX DG1). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[ux-decisions|UX DG1]].
+다이어그램의 자리 (ADR-0066, UX DG1). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[ux-decisions|UX DG1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3143 | sets places, rounds them, and moves all so the smallest x and y are 0 | [[ux-decisions\|UX DG1]] |
-| T-3144 | the same places leave the content as it is | [[ux-decisions\|UX DG1]] |
-| T-3145 | a diagram that is not there, or a place that is not a number, is refused | - |
-| T-3146 | 01-model 3: invariant 9 holds a place to two non-negative integers | - |
-| T-3147 | takes every place away, and is refused when there is none | [[ux-decisions\|UX DG1]] |
-| T-3148 | setting a width back to automatic keeps the place | - |
-| T-3149 | a pasted diagram does not take the place of the copy | [[ux-decisions\|UX HC1]] |
+| T-3143 | 자리를 정하고 반올림하며, 가장 작은 x · y가 0이 되게 모두 옮긴다 | [[ux-decisions\|UX DG1]] |
+| T-3144 | 같은 자리면 내용이 그대로다 | [[ux-decisions\|UX DG1]] |
+| T-3145 | 없는 다이어그램이나 수가 아닌 자리는 거절한다 | - |
+| T-3146 | 01-model 3: 불변식 9는 자리를 0 이상의 정수 둘로 묶는다 | - |
+| T-3147 | 모든 자리를 없애고, 자리가 없으면 거절한다 | [[ux-decisions\|UX DG1]] |
+| T-3148 | 폭을 자동으로 되돌려도 자리는 그대로다 | - |
+| T-3149 | 붙여 넣은 다이어그램은 복사한 것의 자리를 가져가지 않는다 | [[ux-decisions\|UX HC1]] |
 
 ^t-packages-core-src-commands-diagram-position-test-ts
 
@@ -1221,15 +1221,15 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [단위] `packages/editor/src/dom/move-drag.test.ts`
 
-The move grip left of a diagram's top edge (UX DG1) as DOM events. Vitest + happy-dom · 테스트 5개. 파일 전체가 확인하는 것: [[ux-decisions|UX DG1]].
+다이어그램 위 끝 왼쪽의 옮기기 손잡이 (UX DG1), DOM 이벤트로. Vitest + happy-dom · 테스트 5개. 파일 전체가 확인하는 것: [[ux-decisions|UX DG1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3169 | over the grip the cursor grabs; dragging moves the diagram and letting go is one undo step | [[ux-decisions\|UX DG1]] |
-| T-3170 | a release without movement commits nothing; Esc puts the diagram back | [[ux-decisions\|UX DG1]] |
-| T-3171 | no grip to press in a view-only document | [[ux-decisions\|UX DG1]] |
-| T-3172 | an edge within 6 px of the same edge of another diagram snaps to it, with a guide; Alt turns it off | [[ux-decisions\|UX DG1]] |
-| T-3173 | the overlay draws the six dots, and the guide lines | [[ux-decisions\|UX DG1]] |
+| T-3169 | 손잡이 위에서는 커서가 grab이고, 끌면 다이어그램이 옮겨지며 놓으면 실행 취소 한 단계다 | [[ux-decisions\|UX DG1]] |
+| T-3170 | 움직이지 않고 놓으면 아무것도 커밋하지 않고, Esc는 다이어그램을 되돌린다 | [[ux-decisions\|UX DG1]] |
+| T-3171 | 보기만 하는 문서에는 누를 손잡이가 없다 | [[ux-decisions\|UX DG1]] |
+| T-3172 | 다른 다이어그램의 같은 가장자리에서 6px 안의 가장자리는 안내선과 함께 붙고, Alt로 끈다 | [[ux-decisions\|UX DG1]] |
+| T-3173 | 오버레이가 점 여섯과 안내선을 그린다 | [[ux-decisions\|UX DG1]] |
 
 ^t-packages-editor-src-dom-move-drag-test-ts
 
@@ -1585,16 +1585,16 @@ The move grip left of a diagram's top edge (UX DG1) as DOM events. Vitest + happ
 
 ### [단위] `packages/editor/src/session/diagram-position.test.ts`
 
-Moving diagrams (UX DG1, ADR-0066). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[ux-decisions|UX DG1]].
+다이어그램 옮기기 (UX DG1, ADR-0066). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[ux-decisions|UX DG1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3163 | dragging previews the places and changes nothing in the document | [[ux-decisions\|UX DG1]] |
-| T-3164 | letting go sets every place in one undo step, and undo gives the automatic arrangement back | [[ux-decisions\|UX DG1]] |
-| T-3165 | cancelling, or letting go where it started, draws the document again with no step | [[ux-decisions\|UX DG1]] |
-| T-3166 | a diagram put on another pushes it away, and the held one keeps its place | [[ux-decisions\|UX DG1]] |
-| T-3167 | Auto Layout takes the places away in one step, and is refused when automatic | [[ux-decisions\|UX DG1]] |
-| T-3168 | in a document arranged by hand Alt+arrows on a header move the diagram 8 px; otherwise they reorder | [[ux-decisions\|UX DG1]] |
+| T-3163 | 끄는 동안은 자리를 미리 그리기만 하고 문서는 바꾸지 않는다 | [[ux-decisions\|UX DG1]] |
+| T-3164 | 놓으면 모든 자리를 실행 취소 한 단계로 정하고, 실행 취소하면 자동 배치로 돌아간다 | [[ux-decisions\|UX DG1]] |
+| T-3165 | 취소하거나 시작한 곳에서 놓으면 실행 취소 단계 없이 문서를 다시 그린다 | [[ux-decisions\|UX DG1]] |
+| T-3166 | 다른 다이어그램 위에 놓으면 그것을 밀어내고, 잡은 다이어그램은 제자리에 있다 | [[ux-decisions\|UX DG1]] |
+| T-3167 | 자동 배치로는 자리를 한 단계로 없애고, 이미 자동이면 거절한다 | [[ux-decisions\|UX DG1]] |
+| T-3168 | 수동 배치에서 헤더의 Alt+방향키는 다이어그램을 8px 옮기고, 아니면 순서를 바꾼다 | [[ux-decisions\|UX DG1]] |
 
 ^t-packages-editor-src-session-diagram-position-test-ts
 
@@ -2966,14 +2966,14 @@ Structorizer의 쉼표 텍스트. 속성 기반 (fast-check) · 테스트 7개.
 
 ### [단위] `packages/core/src/format/diagram-position.test.ts`
 
-A diagram's place in the model file. Vitest · 테스트 4개.
+모델 파일의 다이어그램 자리. Vitest · 테스트 4개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3150 | 01-file-format 3.3: a place reads into the model and is written between head and width | - |
-| T-3151 | 01-file-format 3.3: without a place the key is left out | - |
-| T-3152 | 01-file-format 3.3: a place that is not x and y, non-negative whole numbers, is damaged | - |
-| T-3153 | 01-file-format 5: the migration from version 4 to 5 changes only the version, and a version 4 file opens | - |
+| T-3150 | 01-file-format 3.3: 자리는 모델로 읽히고 head와 width 사이에 쓰인다 | - |
+| T-3151 | 01-file-format 3.3: 자리가 없으면 키를 쓰지 않는다 | - |
+| T-3152 | 01-file-format 3.3: x · y가 0 이상의 정수가 아닌 자리는 깨진 파일이다 | - |
+| T-3153 | 01-file-format 5: 버전 4에서 5로의 마이그레이션은 버전만 바꾸고, 버전 4 파일이 열린다 | - |
 
 ^t-packages-core-src-format-diagram-position-test-ts
 
@@ -3447,19 +3447,19 @@ Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. V
 
 ### [단위] `packages/core/src/layout/diagram-position.test.ts`
 
-Layout of a document arranged by hand (ADR-0066, UX DG1). Vitest · 테스트 9개. 파일 전체가 확인하는 것: [[ux-decisions|UX DG1]].
+수동 배치 문서의 레이아웃 (ADR-0066, UX DG1). Vitest · 테스트 9개. 파일 전체가 확인하는 것: [[ux-decisions|UX DG1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3154 | ADR-0066: items that are far apart stay; the gap counts as part of the box | - |
-| T-3155 | ADR-0066: an overlapping item goes the shorter way, right or down, a tie down | - |
-| T-3156 | ADR-0066: the first item keeps its place and pushes the others; it is deterministic | - |
-| T-3157 | pushing past one item can run into another, and goes on until none overlaps | - |
-| T-3158 | ADR-0066: each diagram is at its place inside the paper margin | - |
-| T-3159 | ADR-0066: a diagram without a place goes directly below the one before it | - |
-| T-3160 | ADR-0066: a diagram that grows pushes its neighbour, and shrinking brings it back | - |
-| T-3161 | ADR-0066: the same document gives the same picture | - |
-| T-3162 | ADR-0066: a document without any place is arranged as before | - |
+| T-3154 | ADR-0066: 멀리 떨어진 항목은 그대로이고, 사이 간격은 상자의 일부로 센다 | - |
+| T-3155 | ADR-0066: 겹친 항목은 오른쪽 · 아래 가운데 짧은 쪽으로 가고, 같으면 아래로 간다 | - |
+| T-3156 | ADR-0066: 맨 먼저 놓는 항목은 제자리에 있고 다른 것을 밀며, 결정적이다 | - |
+| T-3157 | 한 항목을 피해 밀면 다른 항목에 부딪힐 수 있고, 겹치는 것이 없을 때까지 계속 민다 | - |
+| T-3158 | ADR-0066: 다이어그램마다 종이 여백 안쪽의 자기 자리에 있다 | - |
+| T-3159 | ADR-0066: 자리가 없는 다이어그램은 앞 다이어그램 바로 아래에 놓인다 | - |
+| T-3160 | ADR-0066: 커진 다이어그램은 이웃을 밀고, 줄면 이웃이 돌아온다 | - |
+| T-3161 | ADR-0066: 같은 문서는 같은 그림이다 | - |
+| T-3162 | ADR-0066: 자리가 하나도 없는 문서는 전처럼 배치된다 | - |
 
 ^t-packages-core-src-layout-diagram-position-test-ts
 

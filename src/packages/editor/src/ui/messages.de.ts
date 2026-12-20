@@ -59,10 +59,11 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.11.1 macht die als Code geschriebenen Beispiele leichter lesbar.\n' +
-    '- Mergesort, Dijkstra, Quicksort und Labyrinth werden als Python hervorgehoben, UART-Befehle, Timer-Interrupt und Binäre Suche als C, sodass Kommentare und Schlüsselwörter farbig sind\n' +
-    '- Die Kommentare in Labyrinth und Timer-Interrupt stehen in einer eigenen Zeile über dem Code statt am Zeilenende\n' +
-    '- Der Code in der Algorithmen-Galerie ebenso: Kommentare über dem Code, daher sind die Diagramme schmaler',
+    '0.12.0 lässt die Diagramme eines Dokuments dort platzieren, wo man sie haben will.\n' +
+    '- Den Griff (sechs Punkte) oben links am Diagramm unter dem Zeiger ziehen, um das Diagramm an eine beliebige Stelle zu legen. Die Stelle wird in der Datei gespeichert\n' +
+    '- Nachbarn, die sich überlappen würden, werden zur Seite oder nach unten geschoben. Kanten nahe an einem anderen Diagramm rasten ein (mit Alt nicht)\n' +
+    '- Diagramm › Automatisch anordnen kehrt zur automatischen Anordnung zurück\n' +
+    '- Mit dieser Version gespeicherte Dateien öffnen sich nicht in früheren Versionen (Dateiformat Version 5)',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',
