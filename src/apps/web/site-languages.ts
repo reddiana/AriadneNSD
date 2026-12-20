@@ -24,7 +24,7 @@ export const pageLanguages: ReadonlyArray<PageLanguage> = [
   {
     lang: 'de',
     title: 'Struktogramm online erstellen – kostenloser Editor | AriadneNSD',
-    description: `Struktogramme (Nassi-Shneiderman-Diagramme) kostenlos im Browser erstellen, auch auf Tablet und Handy – ohne Anmeldung und ohne Installation. Export als PNG, SVG oder PDF, Structorizer-Dateien (.nsd) öffnen. ${aiSentence}`,
+    description: `Struktogramme (Nassi-Shneiderman-Diagramme, angelehnt an DIN 66261) kostenlos im Browser erstellen, auch auf Tablet und Handy – ohne Anmeldung und ohne Installation. Export als PNG, SVG oder PDF, Structorizer-Dateien (.nsd) öffnen. ${aiSentence}`,
   },
   {
     lang: 'ko',
