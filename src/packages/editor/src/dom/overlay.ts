@@ -11,6 +11,8 @@ import { screenIdIn } from '../model/shown-index';
 import type { EditField } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { selectedBlocks, selectedScreenIds } from '../state/selection';
+import type { MoveHandle, SnapGuide } from './move-drag';
+import { moveHandleZone } from './move-drag';
 import type { WidthHandle } from './width-drag';
 
 /** The edit layer color tokens (visual design 3.4). */
@@ -77,6 +79,10 @@ export type OverlayInput = {
   readonly edit?: EditColors;
   /** The width handle to draw on a diagram's right edge (UX LT3). Default: none. */
   readonly widthHandle?: WidthHandle | null;
+  /** The move grip to draw left of a diagram's top edge (UX DG1). Default: none. */
+  readonly moveHandle?: MoveHandle | null;
+  /** The guide lines of a diagram snapping to another while it is moved. Default: none. */
+  readonly guides?: ReadonlyArray<SnapGuide>;
 };
 
 /** The box a selection is drawn around, or `null`. */
@@ -397,6 +403,25 @@ function widthGrip(box: Box, isActive: boolean, colors: EditColors): string {
   return edge + grip;
 }
 
+/**
+ * A diagram's move grip (UX DG1): six dots in a 12 x 20 px zone left of its top edge, in the
+ * muted color while the pointer is over the diagram, in the select color while it is on the
+ * grip or the diagram is held.
+ */
+function moveGrip(box: Box, isActive: boolean, colors: EditColors): string {
+  const zone = moveHandleZone(box);
+  const color = isActive ? colors['edit.select'] : colors['edit.toggle'];
+  const dots: string[] = [];
+  for (const column of [3.5, 8.5]) {
+    for (const row of [0.25, 0.5, 0.75]) {
+      dots.push(
+        `<circle cx="${n(zone.x + column)}" cy="${n(zone.y + zone.height * row)}" r="1.5" fill="${color}"/>`,
+      );
+    }
+  }
+  return dots.join('');
+}
+
 /** The overlay's SVG content (the inside of the overlay `<svg>`). */
 export function overlayContent(input: OverlayInput): string {
   const parts: string[] = [];
@@ -443,6 +468,17 @@ export function overlayContent(input: OverlayInput): string {
     handle === null ? undefined : layout.diagrams.find((each) => each.id === handle.diagram)?.box;
   if (handle !== null && handleBox !== undefined && input.isDragging !== true) {
     parts.push(widthGrip(handleBox, handle.isActive, colors));
+  }
+  const move = input.moveHandle ?? null;
+  const moveBox =
+    move === null ? undefined : layout.diagrams.find((each) => each.id === move.diagram)?.box;
+  if (move !== null && moveBox !== undefined) {
+    parts.push(moveGrip(moveBox, move.isActive, colors));
+  }
+  for (const guide of input.guides ?? []) {
+    parts.push(
+      `<line x1="${n(guide.x1 + 0.5)}" y1="${n(guide.y1)}" x2="${n(guide.x2 + 0.5)}" y2="${n(guide.y2)}" stroke="${colors['edit.select']}" stroke-width="1"/>`,
+    );
   }
   const drop = input.drop;
   if (drop !== null) {

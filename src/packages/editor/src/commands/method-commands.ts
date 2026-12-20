@@ -2,12 +2,18 @@
 import type { CommandSpec } from '../contracts';
 import { message } from '../i18n/messages';
 import type { EditorSession } from '../session/session';
-import { created } from '../session/session';
+import { created, keep } from '../session/session';
 import type { Selection } from '../state/selection';
 import { diagramOf } from '../state/selection';
 import { always, commandTitle, spec } from './spec';
 import type { Content, HeadKind, Id, Target } from '@ariadne-nsd/core';
-import { deleteDiagram, extractMethod, newDiagram, setHead } from '@ariadne-nsd/core';
+import {
+  clearDiagramPositions,
+  deleteDiagram,
+  extractMethod,
+  newDiagram,
+  setHead,
+} from '@ariadne-nsd/core';
 import type { Found, CommandContext } from './command-helpers';
 import { afterDelete, isKeyArg, appliesIf, headAction } from './command-helpers';
 import { blocksOf, rows, take } from './command-table';
@@ -185,6 +191,18 @@ export function methodCommands(ctx: CommandContext) {
     context: ['head'],
   });
 
+  // The automatic arrangement again (UX DG1): every place of every diagram is taken away.
+  const autoArrangeSpec = spec('diagram.autoArrange', {
+    edits: true,
+    when: () =>
+      content().diagrams.some((each) => each.position !== undefined) ? true : 'reason.autoArrange',
+    run: () => {
+      session.commit(clearDiagramPositions(content()), keep);
+    },
+    menu: { menu: 'diagram', group: 6, order: 5 },
+    context: ['head'],
+  });
+
   const diagramSpecs: ReadonlyArray<CommandSpec> = [
     headKindSpec('event', 1),
     headKindSpec('method', 2),
@@ -194,6 +212,7 @@ export function methodCommands(ctx: CommandContext) {
     newDiagramSpec('method', 'diagram.newMethod', 2),
     deleteDiagramSpec,
     autoWidthSpec,
+    autoArrangeSpec,
   ];
 
   return { diagramSpecs };

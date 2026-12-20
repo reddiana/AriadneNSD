@@ -63,6 +63,7 @@ export const english = {
   'command.diagram.newMethod': 'New Method Diagram',
   'command.diagram.delete': 'Delete Diagram',
   'command.diagram.autoWidth': 'Automatic Width',
+  'command.diagram.autoArrange': 'Auto Layout',
   'command.block.wrap.if': 'Wrap in If',
   'command.block.wrap.case': 'Wrap in Case',
   'command.block.wrap.while': 'Wrap in While',
@@ -158,6 +159,8 @@ export const english = {
   'reason.lastDiagram': 'This is the only diagram, so it cannot be deleted.',
   'reason.autoWidth':
     'This diagram already has the automatic width. Drag its right edge to set one.',
+  'reason.autoArrange':
+    'The diagrams are already arranged automatically. Drag a diagram by its grip to place it yourself.',
   // Refusals: the editor's own.
   'reason.readOnly': 'View only: this document cannot be changed here.',
   'reason.nothingSelected': 'Select a block first.',

@@ -26,6 +26,15 @@ import type { BranchPlace } from '../model/doc-index';
 import type { Selection } from '../state/selection';
 import { branchOfSelection } from './command-helpers';
 
+/** How far a header's key moves a diagram placed by hand, in drawing px (UX DG1). */
+const diagramStepPx = 8;
+const diagramStep = {
+  up: { x: 0, y: -diagramStepPx },
+  down: { x: 0, y: diagramStepPx },
+  left: { x: -diagramStepPx, y: 0 },
+  right: { x: diagramStepPx, y: 0 },
+} as const;
+
 export function cursorCommands(ctx: CommandContext) {
   const { deps, session, index, content } = ctx;
 
@@ -80,10 +89,19 @@ export function cursorCommands(ctx: CommandContext) {
     // it as left and right move a branch of columns.
     const isVertical = direction === 'up' || direction === 'down';
     const row = isVertical ? rows.moveVertical : rows.moveSideways;
+    // In a document arranged by hand a selected header moves its diagram by 8 px (UX DG1).
+    const handMoved = (selection: Selection | null): Id | null =>
+      selection?.kind === 'head' && content().diagrams.some((each) => each.position !== undefined)
+        ? selection.diagram
+        : null;
+    const handStep = diagramStep[direction];
     return spec(`edit.move.${direction}`, {
       edits: true,
       row,
       when: (state) => {
+        if (handMoved(state.selection) !== null) {
+          return true;
+        }
         const stacked = isVertical ? selectedStackBranch(state.selection) : null;
         if (stacked === null) {
           return applies(row, session.tree(), state.selection);
@@ -95,6 +113,11 @@ export function cursorCommands(ctx: CommandContext) {
       },
       run: (state) => {
         const selection = state.selection;
+        const byHand = handMoved(selection);
+        if (byHand !== null) {
+          session.moveDiagramBy(byHand, handStep.x, handStep.y);
+          return;
+        }
         // On a stacked branch, up is towards the first of the list (core's `left`) and down
         // towards the last (`right`).
         const onStack = isVertical ? selectedStackBranch(selection) : null;

@@ -5,7 +5,7 @@ aliases:
 tags:
   - spec
 status: 생성됨
-format-version: 4
+format-version: 5
 ---
 
 # 모델 JSON 스키마
@@ -43,6 +43,10 @@ classDiagram
   class Head {
     kind
     text
+  }
+  class Position {
+    x
+    y
   }
   class View {
     folded
@@ -121,6 +125,7 @@ classDiagram
   Document *-- "1..*" Diagram : diagrams
   Document *-- "1" View : view
   Diagram *-- "0..1" Head : head
+  Diagram *-- "0..1" Position : position
   Diagram *-- "1..*" Block : body
   Diagram *-- "*" Fold : folds
   Block <|-- ProcessBlock
@@ -170,10 +175,10 @@ classDiagram
 | 필드 | 타입 | 필수 | 허용 값 | 설명 |
 | --- | --- | :---: | --- | --- |
 | `format` | string | 필수 | `"ariadne-nsd"`만 | 형식의 이름. 항상 `"ariadne-nsd"` |
-| `version` | integer | 필수 | `4`만 | 형식 버전. 이 버전은 4이다. 더 높으면 앱이 새 버전을 받으라고 알리고, 0은 프로토타입의 파일이라 열지 않는다 |
+| `version` | integer | 필수 | `5`만 | 형식 버전. 이 버전은 5이다. 더 높으면 앱이 새 버전을 받으라고 알리고, 0은 프로토타입의 파일이라 열지 않는다 |
 | `settings` | [[#2.2 settings (문서 설정)\|settings]] | 필수 | - | 문서 설정 |
 | `diagrams` | [[#2.3 다이어그램\|다이어그램]]의 배열, 1개 이상 | 필수 | - | 다이어그램의 목록. 렌더링하는 순서다 |
-| `view` | [[#2.5 view (뷰 상태)\|view]] | 필수 | - | 뷰 상태. 모두 실행 취소의 대상이다 |
+| `view` | [[#2.6 view (뷰 상태)\|view]] | 필수 | - | 뷰 상태. 모두 실행 취소의 대상이다 |
 
 ### 2.2 settings (문서 설정)
 
@@ -195,9 +200,10 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `d1`, `d2` … (`^d[1-9][0-9]*$`) | 다이어그램의 id |
 | `head` | [[#2.4 head (헤더)\|head]] | 생략 가능 | - | 헤더. 헤더가 없는 다이어그램은 이 키를 기록하지 않는다 |
+| `position` | [[#2.5 position (자리)\|position]] | 생략 가능 | - | 다이어그램을 그리는 자리(종이 여백 안쪽의 그림 px, 0 이상의 정수 `x` · `y`). 자동 배치의 자리면 기록하지 않는다. 하나라도 있으면 문서 전체가 손으로 배치한 것이다 |
 | `width` | integer | 생략 가능 | - | 정한 폭(그림의 px, 양의 정수). 긴 텍스트는 이 폭 안에서 줄을 바꾼다. 자동 폭(가장 긴 줄만큼)이면 기록하지 않는다 |
-| `body` | [[#2.6 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 본문의 블록들. 위에서 아래로 렌더링한다 |
-| `folds` | [[#2.20 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 본문 시퀀스의 접기 영역. 비면 기록하지 않는다 |
+| `body` | [[#2.7 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 본문의 블록들. 위에서 아래로 렌더링한다 |
+| `folds` | [[#2.21 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 본문 시퀀스의 접기 영역. 비면 기록하지 않는다 |
 
 ### 2.4 head (헤더)
 
@@ -208,7 +214,16 @@ classDiagram
 | `kind` | string | 필수 | `"method"` · `"event"` | 헤더의 종류 |
 | `text` | string | 필수 | - | 헤더의 이름. Method면 그것을 호출하는 호출 블록이 이 이름을 보인다 |
 
-### 2.5 view (뷰 상태)
+### 2.5 position (자리)
+
+다이어그램을 그리는 자리입니다. 둘 다 있어야 하고 다른 키는 없습니다.
+
+| 필드 | 타입 | 필수 | 허용 값 | 설명 |
+| --- | --- | :---: | --- | --- |
+| `x` | integer | 필수 | - | 왼쪽에서의 거리(그림의 px, 0 이상의 정수) |
+| `y` | integer | 필수 | - | 위에서의 거리(그림의 px, 0 이상의 정수) |
+
+### 2.6 view (뷰 상태)
 
 문서를 어떻게 보고 있었는지입니다. 문서의 id를 약하게 가리켜, 없는 id가 있어도 깨진 파일이 아닙니다. 새 문서는 `{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}`입니다.
 
@@ -219,13 +234,13 @@ classDiagram
 | `bands` | boolean | 필수 | - | 접기 영역 · 펴 보기의 이름 띠를 보이는가 |
 | `resultSymbol` | string | 필수 | `"←"` · `"="` | 호출 블록에서 결과와 호출 사이에 렌더링하는 기호 |
 
-### 2.6 블록
+### 2.7 블록
 
 `kind`로 가르는 여덟 꼴 가운데 하나입니다. 블록의 배열(`body`)은 비지 않습니다: 빈 분기에도 빈 처리 블록이 하나 있습니다.
 
-꼴: [[#2.7 처리 블록|처리 블록]] · [[#2.8 If 블록|If 블록]] · [[#2.9 Case 블록|Case 블록]] · [[#2.10 반복 블록 (While · Do-While)|반복 블록]] · [[#2.11 무한 반복 블록|무한 반복 블록]] · [[#2.12 탈출 블록|탈출 블록]] · [[#2.13 병렬 처리 블록|병렬 처리 블록]] · [[#2.14 예외 처리(Try) 블록|예외 처리(Try) 블록]] · [[#2.15 호출 블록|호출 블록]]
+꼴: [[#2.8 처리 블록|처리 블록]] · [[#2.9 If 블록|If 블록]] · [[#2.10 Case 블록|Case 블록]] · [[#2.11 반복 블록 (While · Do-While)|반복 블록]] · [[#2.12 무한 반복 블록|무한 반복 블록]] · [[#2.13 탈출 블록|탈출 블록]] · [[#2.14 병렬 처리 블록|병렬 처리 블록]] · [[#2.15 예외 처리(Try) 블록|예외 처리(Try) 블록]] · [[#2.16 호출 블록|호출 블록]]
 
-### 2.7 처리 블록
+### 2.8 처리 블록
 
 텍스트를 한 줄 이상 담는 상자입니다.
 
@@ -235,7 +250,7 @@ classDiagram
 | `kind` | string | 필수 | `"process"`만 | 블록의 종류 |
 | `text` | string | 필수 | - | 블록의 텍스트. 빈 블록은 `""` |
 
-### 2.8 If 블록
+### 2.9 If 블록
 
 조건과 두 분기입니다.
 
@@ -244,10 +259,10 @@ classDiagram
 | `id` | string | 필수 | `b1`, `b2` … (`^b[1-9][0-9]*$`) | 블록의 id |
 | `kind` | string | 필수 | `"if"`만 | 블록의 종류 |
 | `text` | string | 필수 | - | 조건 |
-| `yes` | [[#2.16 분기 (yes · no · otherwise)\|분기]] | 필수 | - | 조건이 참일 때의 분기 |
-| `no` | [[#2.16 분기 (yes · no · otherwise)\|분기]] | 필수 | - | 조건이 거짓일 때의 분기 |
+| `yes` | [[#2.17 분기 (yes · no · otherwise)\|분기]] | 필수 | - | 조건이 참일 때의 분기 |
+| `no` | [[#2.17 분기 (yes · no · otherwise)\|분기]] | 필수 | - | 조건이 거짓일 때의 분기 |
 
-### 2.9 Case 블록
+### 2.10 Case 블록
 
 가를 값과 값마다의 분기, 그리고 default 분기입니다.
 
@@ -256,10 +271,10 @@ classDiagram
 | `id` | string | 필수 | `b1`, `b2` … (`^b[1-9][0-9]*$`) | 블록의 id |
 | `kind` | string | 필수 | `"case"`만 | 블록의 종류 |
 | `text` | string | 필수 | - | 가를 값 |
-| `arms` | [[#2.17 Case의 분기 (arms의 원소)\|Case의 분기]]의 배열 | 필수 | - | 값마다의 분기. 왼쪽부터 렌더링한다 |
-| `otherwise` | [[#2.16 분기 (yes · no · otherwise)\|분기]] | 생략 가능 | - | default 분기. 없으면 기록하지 않는다 |
+| `arms` | [[#2.18 Case의 분기 (arms의 원소)\|Case의 분기]]의 배열 | 필수 | - | 값마다의 분기. 왼쪽부터 렌더링한다 |
+| `otherwise` | [[#2.17 분기 (yes · no · otherwise)\|분기]] | 생략 가능 | - | default 분기. 없으면 기록하지 않는다 |
 
-### 2.10 반복 블록 (While · Do-While)
+### 2.11 반복 블록 (While · Do-While)
 
 조건 칸과 반복할 블록들입니다. While은 조건 칸이 위, Do-While은 아래입니다.
 
@@ -268,10 +283,10 @@ classDiagram
 | `id` | string | 필수 | `b1`, `b2` … (`^b[1-9][0-9]*$`) | 블록의 id |
 | `kind` | string | 필수 | `"while"` · `"doWhile"` | 블록의 종류 |
 | `text` | string | 필수 | - | 반복 조건 |
-| `body` | [[#2.6 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 반복할 블록들 |
-| `folds` | [[#2.20 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 본문 시퀀스의 접기 영역. 비면 기록하지 않는다 |
+| `body` | [[#2.7 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 반복할 블록들 |
+| `folds` | [[#2.21 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 본문 시퀀스의 접기 영역. 비면 기록하지 않는다 |
 
-### 2.11 무한 반복 블록
+### 2.12 무한 반복 블록
 
 조건 없이 본문을 끝없이 반복합니다. 위 · 왼쪽 · 아래의 빈 띠로 그리고 텍스트가 없습니다.
 
@@ -279,10 +294,10 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `b1`, `b2` … (`^b[1-9][0-9]*$`) | 블록의 id |
 | `kind` | string | 필수 | `"endless"`만 | 블록의 종류 |
-| `body` | [[#2.6 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 반복할 블록들 |
-| `folds` | [[#2.20 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 본문 시퀀스의 접기 영역. 비면 기록하지 않는다 |
+| `body` | [[#2.7 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 반복할 블록들 |
+| `folds` | [[#2.21 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 본문 시퀀스의 접기 영역. 비면 기록하지 않는다 |
 
-### 2.12 탈출 블록
+### 2.13 탈출 블록
 
 반복이나 Method를 중간에 끝냅니다. 왼쪽의 쐐기 오른쪽에 텍스트를 적습니다. 놓인 자리는 검사하지 않습니다.
 
@@ -292,7 +307,7 @@ classDiagram
 | `kind` | string | 필수 | `"exit"`만 | 블록의 종류 |
 | `text` | string | 필수 | - | 탈출의 텍스트(`break`, `return x` …) |
 
-### 2.13 병렬 처리 블록
+### 2.14 병렬 처리 블록
 
 분기 여럿을 동시에 실행하고, 모두 끝나면 다음 블록으로 갑니다. 위 · 아래 띠의 양 끝을 빗금으로 자른 모양입니다.
 
@@ -301,9 +316,9 @@ classDiagram
 | `id` | string | 필수 | `b1`, `b2` … (`^b[1-9][0-9]*$`) | 블록의 id |
 | `kind` | string | 필수 | `"parallel"`만 | 블록의 종류 |
 | `text` | string | 필수 | - | 위 띠의 텍스트. 비울 수 있다 |
-| `branches` | [[#2.19 병렬 처리의 분기 (branches의 원소)\|병렬 처리의 분기]]의 배열, 1개 이상 | 필수 | - | 분기들. 왼쪽부터 렌더링한다 |
+| `branches` | [[#2.20 병렬 처리의 분기 (branches의 원소)\|병렬 처리의 분기]]의 배열, 1개 이상 | 필수 | - | 분기들. 왼쪽부터 렌더링한다 |
 
-### 2.14 예외 처리(Try) 블록
+### 2.15 예외 처리(Try) 블록
 
 본문을 실행하고, 예외가 나면 catch가 처리하고, finally는 끝에 늘 실행합니다. 왼쪽 띠 하나와 try · catch · finally 띠로 그리고 텍스트가 없습니다.
 
@@ -311,12 +326,12 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `b1`, `b2` … (`^b[1-9][0-9]*$`) | 블록의 id |
 | `kind` | string | 필수 | `"try"`만 | 블록의 종류 |
-| `body` | [[#2.6 블록\|블록]]의 배열, 1개 이상 | 필수 | - | try 본문의 블록들 |
-| `folds` | [[#2.20 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 본문 시퀀스의 접기 영역. 비면 기록하지 않는다 |
-| `catches` | [[#2.18 Try의 catch (catches의 원소)\|Try의 catch]]의 배열, 1개 이상 | 필수 | - | catch들. 위부터 렌더링한다. 하나 이상 |
-| `finally` | [[#2.16 분기 (yes · no · otherwise)\|분기]] | 생략 가능 | - | finally 분기. 없을 수 있고, 있으면 마지막이다 |
+| `body` | [[#2.7 블록\|블록]]의 배열, 1개 이상 | 필수 | - | try 본문의 블록들 |
+| `folds` | [[#2.21 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 본문 시퀀스의 접기 영역. 비면 기록하지 않는다 |
+| `catches` | [[#2.19 Try의 catch (catches의 원소)\|Try의 catch]]의 배열, 1개 이상 | 필수 | - | catch들. 위부터 렌더링한다. 하나 이상 |
+| `finally` | [[#2.17 분기 (yes · no · otherwise)\|분기]] | 생략 가능 | - | finally 분기. 없을 수 있고, 있으면 마지막이다 |
 
-### 2.15 호출 블록
+### 2.16 호출 블록
 
 다른 흐름을 호출하는 블록입니다. 호출 대상의 이름은 복사해 갖지 않고 대상으로 가리킵니다.
 
@@ -324,12 +339,12 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `b1`, `b2` … (`^b[1-9][0-9]*$`) | 블록의 id |
 | `kind` | string | 필수 | `"call"`만 | 블록의 종류 |
-| `target` | [[#2.22 호출 대상\|호출 대상]] | 필수 | - | 호출 대상 |
+| `target` | [[#2.23 호출 대상\|호출 대상]] | 필수 | - | 호출 대상 |
 | `args` | string | 필수 | - | 인자 |
 | `result` | string | 필수 | - | 반환값을 받는 곳. 없으면 `""` |
-| `siteFolds` | [[#2.21 펴 보인 곳의 접기 영역 (siteFolds의 원소)\|펴 보인 곳의 접기 영역]]의 배열 | 생략 가능 | - | 이 호출 블록을 펴 보인 곳(안에 보이는 Method의 블록) 위의 접기 영역. 처음 펼 때 복사한 Method의 접기 영역도 여기 있다. 비면 기록하지 않는다 |
+| `siteFolds` | [[#2.22 펴 보인 곳의 접기 영역 (siteFolds의 원소)\|펴 보인 곳의 접기 영역]]의 배열 | 생략 가능 | - | 이 호출 블록을 펴 보인 곳(안에 보이는 Method의 블록) 위의 접기 영역. 처음 펼 때 복사한 Method의 접기 영역도 여기 있다. 비면 기록하지 않는다 |
 
-### 2.16 분기 (yes · no · otherwise)
+### 2.17 분기 (yes · no · otherwise)
 
 If의 두 분기와 Case의 default 분기입니다.
 
@@ -337,10 +352,10 @@ If의 두 분기와 Case의 default 분기입니다.
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `r1`, `r2` … (`^r[1-9][0-9]*$`) | 분기의 id |
 | `label` | string | 생략 가능 | - | 렌더링되는 참 · 거짓이나 default 대신 쓰는 이름. 편집하지 않았으면 기록하지 않는다 |
-| `body` | [[#2.6 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 분기의 블록들 |
-| `folds` | [[#2.20 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 분기 시퀀스의 접기 영역. 비면 기록하지 않는다 |
+| `body` | [[#2.7 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 분기의 블록들 |
+| `folds` | [[#2.21 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 분기 시퀀스의 접기 영역. 비면 기록하지 않는다 |
 
-### 2.17 Case의 분기 (arms의 원소)
+### 2.18 Case의 분기 (arms의 원소)
 
 Case에서 값 하나의 분기입니다.
 
@@ -348,10 +363,10 @@ Case에서 값 하나의 분기입니다.
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `r1`, `r2` … (`^r[1-9][0-9]*$`) | 분기의 id |
 | `label` | string | 필수 | - | 분기의 값. 그 분기의 라벨로 렌더링한다 |
-| `body` | [[#2.6 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 분기의 블록들 |
-| `folds` | [[#2.20 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 분기 시퀀스의 접기 영역. 비면 기록하지 않는다 |
+| `body` | [[#2.7 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 분기의 블록들 |
+| `folds` | [[#2.21 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 분기 시퀀스의 접기 영역. 비면 기록하지 않는다 |
 
-### 2.18 Try의 catch (catches의 원소)
+### 2.19 Try의 catch (catches의 원소)
 
 예외 처리 블록의 catch 하나입니다.
 
@@ -359,20 +374,20 @@ Case에서 값 하나의 분기입니다.
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `r1`, `r2` … (`^r[1-9][0-9]*$`) | 분기의 id |
 | `label` | string | 필수 | - | 예외 변수나 선언(`e`, `IOException e`). 비울 수 있다. catch 뒤에 렌더링한다 |
-| `body` | [[#2.6 블록\|블록]]의 배열, 1개 이상 | 필수 | - | catch의 블록들 |
-| `folds` | [[#2.20 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 분기 시퀀스의 접기 영역. 비면 기록하지 않는다 |
+| `body` | [[#2.7 블록\|블록]]의 배열, 1개 이상 | 필수 | - | catch의 블록들 |
+| `folds` | [[#2.21 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 분기 시퀀스의 접기 영역. 비면 기록하지 않는다 |
 
-### 2.19 병렬 처리의 분기 (branches의 원소)
+### 2.20 병렬 처리의 분기 (branches의 원소)
 
 병렬 처리 블록의 분기 하나입니다. 라벨이 없습니다.
 
 | 필드 | 타입 | 필수 | 허용 값 | 설명 |
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `r1`, `r2` … (`^r[1-9][0-9]*$`) | 분기의 id |
-| `body` | [[#2.6 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 분기의 블록들 |
-| `folds` | [[#2.20 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 분기 시퀀스의 접기 영역. 비면 기록하지 않는다 |
+| `body` | [[#2.7 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 분기의 블록들 |
+| `folds` | [[#2.21 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 분기 시퀀스의 접기 영역. 비면 기록하지 않는다 |
 
-### 2.20 접기 영역 (folds의 원소)
+### 2.21 접기 영역 (folds의 원소)
 
 한 시퀀스 안의 연속된 블록 범위와 그 이름입니다.
 
@@ -383,7 +398,7 @@ Case에서 값 하나의 분기입니다.
 | `last` | string | 필수 | `b1`, `b2` … (`^b[1-9][0-9]*$`) | 범위의 끝 블록의 id |
 | `name` | string | 생략 가능 | - | 이름. 없으면 기록하지 않는다 |
 
-### 2.21 펴 보인 곳의 접기 영역 (siteFolds의 원소)
+### 2.22 펴 보인 곳의 접기 영역 (siteFolds의 원소)
 
 펴 보인 호출 블록 안에 보이는 Method의 블록 위에 만든 접기 영역입니다. 가장 바깥의 호출 블록에 속합니다.
 
@@ -395,13 +410,13 @@ Case에서 값 하나의 분기입니다.
 | `last` | string | 필수 | `b1`, `b2` … (`^b[1-9][0-9]*$`) | 범위의 끝 블록의 id |
 | `name` | string | 생략 가능 | - | 이름. 없으면 기록하지 않는다 |
 
-### 2.22 호출 대상
+### 2.23 호출 대상
 
 `kind`로 가르는 네 꼴 가운데 하나입니다.
 
-꼴: [[#2.23 호출 대상: local|호출 대상: local]] · [[#2.24 호출 대상: named|호출 대상: named]]
+꼴: [[#2.24 호출 대상: local|호출 대상: local]] · [[#2.25 호출 대상: named|호출 대상: named]]
 
-### 2.23 호출 대상: local
+### 2.24 호출 대상: local
 
 이 문서 안의 Method 다이어그램입니다.
 
@@ -410,7 +425,7 @@ Case에서 값 하나의 분기입니다.
 | `kind` | string | 필수 | `"local"`만 | 대상의 종류 |
 | `diagram` | string | 필수 | `d1`, `d2` … (`^d[1-9][0-9]*$`) | 호출하는 Method 다이어그램의 id |
 
-### 2.24 호출 대상: named
+### 2.25 호출 대상: named
 
 다이어그램이 아니라 블록에 적은 이름입니다(라이브러리 함수, 아직 그리지 않은 서브루틴, 지워진 Method의 이름 등).
 
@@ -437,7 +452,7 @@ Case에서 값 하나의 분기입니다.
 거꾸로 파서가 스키마보다 너그러운 곳도 있습니다. 뒤의 버전이 쓴 파일을 이 버전이 열 수 있게 하려는 것입니다 → [[01-file-format#3.3 노드별 필드]]
 
 - `textKind` · `locale`이 이 버전이 지원하지 않는 문자열이면 파서는 일반 텍스트 · 연 사람의 화면 언어로 그리고, 받은 값은 저장할 때 그대로 기록한다. `theme`이 지원하지 않는 이름이면 기본 테마로 그리고 값은 그대로 둔다. 스키마는 이 버전이 지원하는 값만 받는다.
-- `version`이 4보다 낮으면 파서는 마이그레이션해 읽는다(0은 프로토타입이라 열지 않음). 스키마는 지금 판(4)만 받는다.
+- `version`이 5보다 낮으면 파서는 마이그레이션해 읽는다(0은 프로토타입이라 열지 않음). 스키마는 지금 판(5)만 받는다.
 - 블록을 가리키는 id(접기 영역의 `first` · `last`, `via`, `view`의 목록)는 꼴만 본다. `view`와 펴 보인 곳의 접기 영역은 없는 id를 가리켜도 된다(약한 참조).
 
 ## 4. 스키마 원문
@@ -447,14 +462,14 @@ Case에서 값 하나의 분기입니다.
 > {
 >   "$schema": "https://json-schema.org/draft/2020-12/schema",
 >   "$id": "https://ariadnensd.com/model.schema.json",
->   "title": "AriadneNSD model JSON, format version 4",
+>   "title": "AriadneNSD model JSON, format version 5",
 >   "description": "The shape of an AriadneNSD document's model JSON: the JSON inside a saved .ns.svg file and inside a share link. Spec: https://github.com/reddiana/AriadneNSD/blob/main/docs/05-spec/01-file-format.md (section 3). How to make a share link from it: https://ariadnensd.com/llms.txt. This schema checks the shape only, with the values this version knows; the app also checks the invariants: every id is used once in the whole document, a local call names a Method diagram, a fold's first and last blocks are in its sequence in that order, and a diagram with neither a header nor blocks is the only diagram.",
 >   "type": "object",
 >   "additionalProperties": false,
 >   "required": ["format", "version", "settings", "diagrams", "view"],
 >   "properties": {
 >     "format": { "const": "ariadne-nsd" },
->     "version": { "const": 4 },
+>     "version": { "const": 5 },
 >     "settings": {
 >       "type": "object",
 >       "additionalProperties": false,
@@ -496,6 +511,16 @@ Case에서 값 하나의 분기입니다.
 >             "properties": {
 >               "kind": { "enum": ["method", "event"] },
 >               "text": { "type": "string" }
+>             }
+>           },
+>           "position": {
+>             "description": "Where the diagram is drawn, in drawing px inside the paper margin. Left out for the automatic place. When any diagram has one, the document is arranged by hand.",
+>             "type": "object",
+>             "additionalProperties": false,
+>             "required": ["x", "y"],
+>             "properties": {
+>               "x": { "type": "integer", "minimum": 0 },
+>               "y": { "type": "integer", "minimum": 0 }
 >             }
 >           },
 >           "width": {
