@@ -34,7 +34,7 @@ describe('model JSON serialization', () => {
       [
         '{',
         '  "format": "ariadne-nsd",',
-        '  "version": 4,',
+        '  "version": 5,',
         '  "settings": {',
         '    "textKind": "plain",',
         '    "theme": "default",',

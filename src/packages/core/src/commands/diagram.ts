@@ -220,10 +220,82 @@ export function setDiagramWidth(content: Content, args: SetDiagramWidthArgs): Re
     return unchanged(content, [diagram.id]);
   }
   const next: Diagram =
-    args.width === null
-      ? { id: diagram.id, head: diagram.head, body: diagram.body }
-      : { ...diagram, width: args.width };
+    args.width === null ? withoutWidth(diagram) : { ...diagram, width: args.width };
   return done(replaceDiagram(content, diagram.id, next), [diagram.id]);
+}
+
+function withoutWidth(diagram: Diagram): Diagram {
+  return {
+    id: diagram.id,
+    head: diagram.head,
+    ...(diagram.position === undefined ? {} : { position: diagram.position }),
+    body: diagram.body,
+  };
+}
+
+/** Arguments of `setDiagramPositions`. */
+export type SetDiagramPositionsArgs = {
+  /** The new place of each diagram named, in drawing px. */
+  readonly positions: ReadonlyMap<Id, { readonly x: number; readonly y: number }>;
+};
+
+/**
+ * Sets the places of diagrams in one result (UX DG1, ADR-0066). The places are rounded to whole
+ * px. Then every diagram that has a place is moved so the smallest x and the smallest y among
+ * them are 0, so dragging a diagram left or up only makes the paper wider. A diagram id that is
+ * not there, or a place that is not a finite number, is refused. The same places as before leave
+ * the content as it is (no undo step). Touched: the diagrams named.
+ */
+export function setDiagramPositions(content: Content, args: SetDiagramPositionsArgs): Result {
+  const named = [...args.positions.keys()];
+  for (const id of named) {
+    if (!content.diagrams.some((d) => d.id === id)) {
+      return fail('notFound', id);
+    }
+  }
+  const rounded = new Map<Id, { x: number; y: number }>();
+  for (const [id, at] of args.positions) {
+    if (!Number.isFinite(at.x) || !Number.isFinite(at.y)) {
+      return fail('unsupported', id);
+    }
+    rounded.set(id, { x: Math.round(at.x), y: Math.round(at.y) });
+  }
+  const placed = content.diagrams.map((d) => ({ d, at: rounded.get(d.id) ?? d.position }));
+  const withPlace = placed.flatMap(({ at }) => (at === undefined ? [] : [at]));
+  const minX = Math.min(...withPlace.map((at) => at.x));
+  const minY = Math.min(...withPlace.map((at) => at.y));
+  const diagrams = placed.map(({ d, at }) => {
+    if (at === undefined) {
+      return d;
+    }
+    const position = { x: at.x - minX, y: at.y - minY };
+    return d.position?.x === position.x && d.position.y === position.y ? d : { ...d, position };
+  });
+  if (diagrams.every((d, i) => d === content.diagrams[i])) {
+    return unchanged(content, named);
+  }
+  return done({ ...content, diagrams }, named);
+}
+
+/**
+ * Takes every diagram's place away: the document is arranged automatically again (UX DG1).
+ * Refused (`unsupported`) when no diagram has a place. Touched: the diagrams that had one.
+ */
+export function clearDiagramPositions(content: Content): Result {
+  const had = content.diagrams.filter((d) => d.position !== undefined);
+  if (had.length === 0) {
+    return fail('unsupported');
+  }
+  const diagrams = content.diagrams.map((d): Diagram => ({
+    id: d.id,
+    head: d.head,
+    ...(d.width === undefined ? {} : { width: d.width }),
+    body: d.body,
+  }));
+  return done(
+    { ...content, diagrams },
+    had.map((d) => d.id),
+  );
 }
 
 /** Arguments of `setSettings`: the settings to change. Those left out stay. */

@@ -241,7 +241,9 @@ export function layout(doc: Doc): LayoutResult {
   const measuredDiagrams = doc.content.diagrams.map((diagram) =>
     measureDiagram(context, diagram, headStyle),
   );
-  const arrangement = arrange(measuredDiagrams);
+  const arrangement = doc.content.diagrams.some((d) => d.position !== undefined)
+    ? arrangeByHand(measuredDiagrams)
+    : arrange(measuredDiagrams);
 
   const placed: DiagramLayout[] = [];
   for (const { measure, x, y } of arrangement.placed) {
@@ -428,6 +430,101 @@ function arrange(measures: ReadonlyArray<DiagramMeasure>): Stacked {
     width: best.width,
     height: best.height,
     placed: [...best.a.placed, ...best.b.placed.map((p) => ({ ...p, x: p.x + shift }))],
+  };
+}
+
+/** A diagram's box for `resolveDiagramOverlaps`: where it wants to be and how big it is. */
+export type DiagramBox = {
+  readonly id: Id;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+};
+
+/**
+ * Pushes diagrams apart so none overlaps another (ADR-0066). Two boxes overlap when they are
+ * closer than `space.diagram` on both axes (the gap counts as part of the box). The items are
+ * placed one by one: `first` (when given) first, then by wanted y, then x, then the given order.
+ * An item that overlaps one already placed moves right (to its right edge + the gap) or down
+ * (to its bottom edge + the gap), whichever is the shorter way (a tie goes down), and again until
+ * it overlaps none. Pure and deterministic. The result has the place of every item by id.
+ */
+export function resolveDiagramOverlaps(
+  items: ReadonlyArray<DiagramBox>,
+  first?: Id,
+): Map<Id, { x: number; y: number }> {
+  const order = items
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => {
+      const aFirst = a.item.id === first ? 0 : 1;
+      const bFirst = b.item.id === first ? 0 : 1;
+      return aFirst - bFirst || a.item.y - b.item.y || a.item.x - b.item.x || a.index - b.index;
+    });
+  const placed: DiagramBox[] = [];
+  const result = new Map<Id, { x: number; y: number }>();
+  for (const { item } of order) {
+    let x = item.x;
+    let y = item.y;
+    for (;;) {
+      const hit = placed.find(
+        (p) =>
+          x < p.x + p.width + diagramGap &&
+          p.x < x + item.width + diagramGap &&
+          y < p.y + p.height + diagramGap &&
+          p.y < y + item.height + diagramGap,
+      );
+      if (hit === undefined) {
+        break;
+      }
+      const right = hit.x + hit.width + diagramGap - x;
+      const down = hit.y + hit.height + diagramGap - y;
+      if (right < down) {
+        x += right;
+      } else {
+        y += down;
+      }
+    }
+    placed.push({ ...item, x, y });
+    result.set(item.id, { x, y });
+  }
+  return result;
+}
+
+/**
+ * Places the diagrams of a document arranged by hand (ADR-0066): each at its `position`, a
+ * diagram without one directly below the one before it in the document (the first at 0, 0).
+ * Overlaps are pushed apart (`resolveDiagramOverlaps`). Events and Methods are not separated.
+ * Coordinates are relative to the paper margin, so the leftmost and topmost diagram sit on it.
+ */
+function arrangeByHand(measures: ReadonlyArray<DiagramMeasure>): Stacked {
+  const wanted: DiagramBox[] = [];
+  let previous: DiagramBox | null = null;
+  for (const measure of measures) {
+    const height = measure.headHeight + measure.bodyHeight;
+    const at: { x: number; y: number } =
+      measure.diagram.position ??
+      (previous === null
+        ? { x: 0, y: 0 }
+        : { x: previous.x, y: previous.y + previous.height + diagramGap });
+    const box: DiagramBox = { id: measure.diagram.id, ...at, width: measure.width, height };
+    wanted.push(box);
+    previous = box;
+  }
+  const resolved = resolveDiagramOverlaps(wanted);
+  const at = (measure: DiagramMeasure): { x: number; y: number } =>
+    resolved.get(measure.diagram.id) ?? { x: 0, y: 0 };
+  const minX = Math.min(...measures.map((m) => at(m).x));
+  const minY = Math.min(...measures.map((m) => at(m).y));
+  const placed: Placed[] = measures.map((measure) => ({
+    measure,
+    x: at(measure).x - minX,
+    y: at(measure).y - minY,
+  }));
+  return {
+    width: Math.max(...placed.map((p) => p.x + p.measure.width)),
+    height: Math.max(...placed.map((p) => p.y + p.measure.headHeight + p.measure.bodyHeight)),
+    placed,
   };
 }
 

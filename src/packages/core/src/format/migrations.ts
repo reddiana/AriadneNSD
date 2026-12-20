@@ -45,4 +45,6 @@ export const migrations: ReadonlyMap<number, Migration> = new Map<number, Migrat
   [2, (json) => withVersion(json, 3)],
   // Version 3 → 4: a diagram may have a set width (ADR-0065). Nothing in a version 3 file changes.
   [3, (json) => withVersion(json, 4)],
+  // Version 4 → 5: a diagram may have a position (ADR-0066). Nothing in a version 4 file changes.
+  [4, (json) => withVersion(json, 5)],
 ]);

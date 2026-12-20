@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ariadnensd.com/model.schema.json",
-  "title": "AriadneNSD model JSON, format version 4",
+  "title": "AriadneNSD model JSON, format version 5",
   "description": "The shape of an AriadneNSD document's model JSON: the JSON inside a saved .ns.svg file and inside a share link. Spec: https://github.com/reddiana/AriadneNSD/blob/main/docs/05-spec/01-file-format.md (section 3). How to make a share link from it: https://ariadnensd.com/llms.txt. This schema checks the shape only, with the values this version knows; the app also checks the invariants: every id is used once in the whole document, a local call names a Method diagram, a fold's first and last blocks are in its sequence in that order, and a diagram with neither a header nor blocks is the only diagram.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "version", "settings", "diagrams", "view"],
   "properties": {
     "format": { "const": "ariadne-nsd" },
-    "version": { "const": 4 },
+    "version": { "const": 5 },
     "settings": {
       "type": "object",
       "additionalProperties": false,
@@ -50,6 +50,16 @@
             "properties": {
               "kind": { "enum": ["method", "event"] },
               "text": { "type": "string" }
+            }
+          },
+          "position": {
+            "description": "Where the diagram is drawn, in drawing px inside the paper margin. Left out for the automatic place. When any diagram has one, the document is arranged by hand.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["x", "y"],
+            "properties": {
+              "x": { "type": "integer", "minimum": 0 },
+              "y": { "type": "integer", "minimum": 0 }
             }
           },
           "width": {
