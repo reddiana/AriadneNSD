@@ -58,11 +58,10 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.12.0 lets you place the diagrams of a document where you want them.\n' +
-    '- Drag the grip (six dots) that shows at the top left of a diagram under the pointer to put the diagram anywhere. The place is saved in the file\n' +
-    '- Neighbours that would overlap are pushed aside or down. Edges close to another diagram snap to it (hold Alt to not snap)\n' +
-    '- Diagram › Auto Layout goes back to the automatic arrangement\n' +
-    '- Files saved by this version do not open in earlier versions (file format version 5)',
+    '0.12.1 has a clearer privacy policy and larger site icons.\n' +
+    '- The site has a larger icon (512 pixels), and one for the home screen of iPhone and iPad\n' +
+    '- The privacy policy has the same content in English, German and Korean, with a part for where you live\n' +
+    '- The tutorial says that the diagrams you draw are yours, and under which license you may use its text and pictures',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'dialog.label': 'Question',

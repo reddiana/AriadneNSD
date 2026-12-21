@@ -59,11 +59,10 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.12.0 lässt die Diagramme eines Dokuments dort platzieren, wo man sie haben will.\n' +
-    '- Den Griff (sechs Punkte) oben links am Diagramm unter dem Zeiger ziehen, um das Diagramm an eine beliebige Stelle zu legen. Die Stelle wird in der Datei gespeichert\n' +
-    '- Nachbarn, die sich überlappen würden, werden zur Seite oder nach unten geschoben. Kanten nahe an einem anderen Diagramm rasten ein (mit Alt nicht)\n' +
-    '- Diagramm › Automatisch anordnen kehrt zur automatischen Anordnung zurück\n' +
-    '- Mit dieser Version gespeicherte Dateien öffnen sich nicht in früheren Versionen (Dateiformat Version 5)',
+    '0.12.1 bringt eine klarere Datenschutzerklärung und größere Symbole für die Website.\n' +
+    '- Die Website hat ein größeres Symbol (512 Pixel) und eines für den Home-Bildschirm von iPhone und iPad\n' +
+    '- Die Datenschutzerklärung hat auf Deutsch, Englisch und Koreanisch denselben Inhalt, mit einem eigenen Teil je nach Wohnort\n' +
+    '- Die Anleitung sagt, dass Ihre Struktogramme Ihnen gehören und unter welcher Lizenz Sie ihre Texte und Bilder verwenden dürfen',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'dialog.label': 'Frage',
