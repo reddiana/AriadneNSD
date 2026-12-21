@@ -59,7 +59,7 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.12.1 bringt eine klarere Datenschutzerklärung und größere Symbole für die Website.\n' +
+    '0.12.2 bringt eine klarere Datenschutzerklärung und größere Symbole für die Website.\n' +
     '- Die Website hat ein größeres Symbol (512 Pixel) und eines für den Home-Bildschirm von iPhone und iPad\n' +
     '- Die Datenschutzerklärung hat auf Deutsch, Englisch und Koreanisch denselben Inhalt, mit einem eigenen Teil je nach Wohnort\n' +
     '- Die Anleitung sagt, dass Ihre Struktogramme Ihnen gehören und unter welcher Lizenz Sie ihre Texte und Bilder verwenden dürfen',

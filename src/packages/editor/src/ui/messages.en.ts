@@ -58,7 +58,7 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.12.1 has a clearer privacy policy and larger site icons.\n' +
+    '0.12.2 has a clearer privacy policy and larger site icons.\n' +
     '- The site has a larger icon (512 pixels), and one for the home screen of iPhone and iPad\n' +
     '- The privacy policy has the same content in English, German and Korean, with a part for where you live\n' +
     '- The tutorial says that the diagrams you draw are yours, and under which license you may use its text and pictures',
