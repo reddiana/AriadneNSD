@@ -49,7 +49,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] Directory 가벼운 판 `ariadne-nsd-lite`: 0.9.6의 이의 신청 CASE-00418125는 skill 0.10.0(형식 버전 4, 0.11.0 릴리즈와 함께)을 내며 닫힘(메인테이너가 정함). 새 판이 포털에 잡히면 자동 심사 결과를 보고, 같은 까닭으로 거절되면 메인테이너가 새 판에 이의 신청을 다시 냄(글은 [[2026-12-13-01-skill-directory-lite]]). Verified 요청 CASE-44465F27은 거절로 닫힘(2026-12-15), 다시 요청은 2026-12-30 이후, 초안 [[2026-12-17-01-verified-rejection-and-uneed]]. NOTICE(맨 위와 skill 사본)의 D2Coding 문장 고치기가 남음 → [[2026-12-14-03-readme-license]] (2026-12-19)
 - [ ] 홍보: Mastodon 승인 · AlternativeTo 검토 · 페이스북 그룹 승인 · Reddit 이의 신청의 답을 기다림, awesome PR #6은 1월 초 다시 봄. Show HN · X 링크 답글은 하지 않고 Reddit 새 글은 정지가 풀리기 전엔 없음 → [[promotion]] (2026-12-13)
 - [ ] 리트코드 초보자 시험(Two Sum)을 LeetCode 풀이 글 · YouTube Shorts(AriadneNSD 채널) · X · Bluesky에 2026-12-20 올림. 다음은 네 곳의 반응을 보고 나머지 네 문제 · velog로 갈지 정함, Shorts 저작권 검사 결과도 확인 → [[promotion#리트코드 초보자 (2026-12-15)]] (2026-12-20)
-- [ ] 튜토리얼의 CC BY 4.0 표기와 "사용자 다이어그램에 권리를 주장하지 않음"([[dr-0031-user-diagrams-and-tutorial-license|DR-0031]])이 사이트에 올라가면 뮤즈에게 메일로 알림(보내기 전에 메인테이너의 승인). 뮤즈가 OER Commons 제출 자료를 준비하고, 제출은 메인테이너 (2026-12-21)
+- [ ] OER Commons: 튜토리얼 라이선스가 사이트에 올라간 것을 뮤즈에게 알림. 뮤즈가 제출 자료를 준비하면 메인테이너가 가입 · 제출하고 [[promotion-log]]에 적음 (2026-12-22)
 - [ ] Uneed: 무료 줄에 등록됨(2026-12-18, 뮤즈). 출시일 2027-09-16에 업보트 10 이상이면 게시 유지, 20 이상이면 do-follow → [[promotion-listings]] (2026-12-20)
 - [ ] Search Console "사용자가 선택한 표준이 없는 중복 페이지" 30개는 canonical을 넣기 전(12-07~12-12)에 크롤링된 것이라 해결된 것으로 봄. manual · privacy에도 canonical을 더함(배포 뒤). 2026-12-24 즈음 보고서를 다시 확인 → [[2026-12-17-02-search-console-duplicate]] (2026-12-17)
 - [ ] 검토 · 큰 읽기는 Claude가 `agy -p "/handoff"`로 직접 돌림(한 건 2번까지), 구현 묶음은 메인테이너가 띄움 → [[dr-0030-claude-runs-agy|DR-0030]]. 구현도 넘길지는 몇 번 써 본 뒤 정함 (2026-12-19)
