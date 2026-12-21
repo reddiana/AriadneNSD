@@ -344,6 +344,7 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 - **옮겨 다니기:** 목록의 항목은 그 알고리즘 페이지으로 가는 진짜 링크다. 스크립트는 클릭하면 페이지를 다시 읽지 않고 그림 · 글 · 제목만 바꾸고 주소를 그 페이지로 바꾼다(`pushState`). `↑` `↓` `Home` `End`는 주소만 바꾸고 방문 기록을 쌓지 않는다(`replaceState`). 뒤로 가기는 주소의 알고리즘을 보인다. 언어 링크는 지금 보는 알고리즘의 그 언어 페이지로 간다. canonical · 설명은 처음 연 페이지의 것 그대로다. 옛 링크 `/gallery/#kmp`는 `/gallery/kmp/`로 넘어간다(`location.replace`).
 - **사용법과의 연결:** 사용법의 예제 항목이 알고리즘 갤러리로 링크하고, 갤러리의 머리에는 편집기 · 사용법 · GitHub · 다른 언어로 가는 링크가 있다.
 - **머리의 로고:** 알고리즘 갤러리 · 튜토리얼(5.5) · 개인정보 처리방침(5.3)의 머리와 사용법의 왼쪽 목차 맨 위는 같은 모양이다. 그림 로고 36px 옆에 문자 로고(149 × 19)가 있고, 누르면 편집기로 간다. 사용법은 그 아래에 페이지 이름("사용법")을 적는다. 그림 로고는 큰 판이다. 정보 창과 같이 좌표를 정수로 줄인 파일(`diary/assets/2026-12-12-logo-aegean-lady-rounded-min.svg`, gzip 9 KB)을 `logo-large.svg`로 둔다. 작은 판은 탭 아이콘(`logo.svg`)에만 쓴다. 개인정보 처리방침은 저장소에서 열어도 같게 보이도록 두 로고의 사본을 페이지 옆(`src/apps/web/privacy/`)에 둔다 → [[dr-0006-logo|DR-0006]], 시안 M114
+- **사이트의 아이콘:** 앱의 첫 화면과 `/about`(Quartz)의 머리는 탭용 작은 판(`site/icon.png` 96px, `favicon.ico`)과 큰 판의 `icon-512.png`(512px) · `apple-touch-icon.png`(180px)를 모두 선언하고 `sizes`를 적어, 브라우저가 탭에 큰 것을 고르지 않게 한다. 등록 사이트 · 홈 화면 추가는 큰 것을 가져간다. 세 PNG는 `site/make-icon.mjs`로 다시 만들고 `site/build.sh` · `pages.yml`이 `/static/`에 둔다. 갤러리 · 튜토리얼은 SVG 아이콘(작은 판)을 쓴다 → [[dr-0006-logo|DR-0006]]
 
 - **언어:** 사용법과 갤러리는 영어 · 한국어 · 독일어 세 판입니다(`/manual/` · `/manual/ko/` · `/manual/de/`, `/gallery/` · `/gallery/ko/` · `/gallery/de/`). 앱이 여는 주소는 화면 언어마다의 폴더 표(`app.tsx`의 `pageFolders`)에서 나옵니다. 페이지의 머리에는 다른 두 언어로 가는 링크가 있습니다 → [[01-requirements#^r-nfr|R-NFR-04]]
 
@@ -402,10 +403,11 @@ NS 차트를 그리는 법을 기호마다 그림으로 설명하는 정적 페�
 | 무엇 | 규칙 |
 | --- | --- |
 | 주소와 제목 | `/tutorial/`(영어) "How to draw a structogram (Nassi–Shneiderman diagram)", `/tutorial/de/`(독일어) "Struktogramm erstellen: Anleitung mit Beispielen", `/tutorial/ko/`(한국어) "NS 차트(구조도) 그리는 법: 기호와 예제". 제목 · 설명 · canonical · hreflang(세 언어와 `x-default`) · 공유 카드 태그는 `src/apps/tutorial/build.mjs`에 있다 |
-| 구조화 데이터 | JSON-LD `Article` 이자 `LearningResource`(h1 · 설명 · 언어 · 주소 · 교육 수준 · `teaches` · 공유 카드 그림)와, 본문의 "자주 묻는 것" `<dl>`의 질문 · 답으로 만든 `FAQPage`. 보이는 글만 넣고, `<`는 `\u003c`로 바꿔 글이 태그를 닫지 못하게 한다 |
+| 구조화 데이터 | JSON-LD `Article` 이자 `LearningResource`(h1 · 설명 · 언어 · 주소 · 교육 수준 · `teaches` · 공유 카드 그림 · 라이선스 주소)와, 본문의 "자주 묻는 것" `<dl>`의 질문 · 답으로 만든 `FAQPage`. 보이는 글만 넣고, `<`는 `\u003c`로 바꿔 글이 태그를 닫지 못하게 한다 |
 | 본문 | `src/apps/tutorial/pages/<언어>.html`(본문 조각). 무엇인지 · 기호(표와 기호마다의 절) · 그리는 순서 · 브라우저에서 그리기 · 수업 예제 · 요령 · 자주 묻는 것. 검색어는 보이는 글에만, 제목과 첫 문장에 자연스럽게 넣는다(숨긴 글 · 키워드 채우기 없음) |
 | 기호 그림 | `editor`의 `tutorialSymbols`(`src/packages/editor/src/tutorial/symbols.ts`, 기호 11개, 언어마다의 예). `pnpm --filter @ariadne-nsd/web tutorial-images`(`src/apps/web/scripts/tutorial-images.script.ts`)가 갤러리와 같은 방법으로 `.ns.svg`와 공유 링크를 `src/apps/tutorial/generated/`에 쓰고 목록 `symbols.json`을 함께 쓴다. 기호나 그리기가 바뀌면 다시 실행해 커밋한다 |
 | 자리표시자 | `{{editor}}` · `{{gallery}}` · `{{manual}}` · `{{privacy}}`(그 언어의 사이트 주소), `{{symbol ID\|ALT}}`(기호 그림, 누르면 편집기에서 열림), `{{example ID\|ALT}}`(갤러리 수업용 예제의 그림, 그 알고리즘 페이지로 링크). 목차는 h2 제목으로 빌드가 만든다. 모르는 자리표시자 · id, id 없는 h2, 남은 `{{`는 빌드를 실패시킨다 |
+| 라이선스 | 바닥글에 글과 그림이 CC BY 4.0이라는 것, 출처를 밝히는 법(README와 같은 `AriadneNSD (https://github.com/reddiana/AriadneNSD)`), 이름 · 로고는 들지 않는다는 것, 파일에 든 글꼴 때문에 그림에 더 붙는 조건은 없다는 것을 적는다. 사용자가 그린 다이어그램에 아무 권리도 주장하지 않는다는 것은 "자주 묻는 것"과 README의 라이선스 절에 있다 → [[dr-0031-user-diagrams-and-tutorial-license\|DR-0031]] |
 | 연결 | 갤러리의 머리와 바닥글, 사용법의 왼쪽 목차가 그 언어의 튜토리얼로 링크한다. 편집기의 도움말 메뉴에는 넣지 않는다 |
 | 배포 | 빌드 결과는 사이트와 같은 모양이다: `dist/tutorial/` · `dist/structorizer-alternative/`. `pages.yml`과 `site/build.sh`가 둘을 사이트의 `/tutorial/` · `/structorizer-alternative/`에 넣고, `site/make-sitemap.mjs`가 sitemap에 더한다 |
 

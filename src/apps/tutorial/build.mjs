@@ -42,6 +42,10 @@ const diaryAssets = new URL('../../../diary/assets/', root);
 const site = 'https://ariadnensd.com';
 const github = 'https://github.com/reddiana/AriadneNSD';
 const ogImage = `${site}/gallery/og-image.png`;
+/** The license of the tutorial's text and diagrams, and how to credit them (as in README.md). */
+const licenseUrl = 'https://creativecommons.org/licenses/by/4.0/';
+const credit = `<strong>AriadneNSD (${github})</strong>`;
+const licenseLink = (deed) => `<a rel="license" href="${licenseUrl}${deed}">CC BY 4.0</a>`;
 /** The tutorial's languages, English first; each page links to the others under these names. */
 const langs = ['en', 'ko', 'de'];
 const langNames = { en: 'English', ko: '한국어', de: 'Deutsch' };
@@ -85,6 +89,7 @@ const text = {
     inGallery: 'In the gallery',
     openEditor: 'Open in the editor',
     made: 'Every diagram here was drawn with AriadneNSD, a free structogram editor.',
+    license: `The text and diagrams of this tutorial are licensed under ${licenseLink('')}. Please credit the source as ${credit}. The license does not cover the AriadneNSD name or logo. The font inside the diagram files (SIL Open Font License 1.1) puts no extra conditions on using the diagrams.`,
     level: 'Secondary school, vocational training',
     teaches: 'Nassi–Shneiderman diagrams (structograms)',
   },
@@ -106,6 +111,7 @@ const text = {
     inGallery: 'In der Galerie',
     openEditor: 'Im Editor öffnen',
     made: 'Alle Diagramme hier wurden mit AriadneNSD gezeichnet, einem kostenlosen Struktogramm-Editor.',
+    license: `Texte und Diagramme dieser Anleitung stehen unter der Lizenz ${licenseLink('deed.de')}. Bitte geben Sie als Quelle ${credit} an. Die Lizenz gilt nicht für Name und Logo von AriadneNSD. Die Schrift in den Diagrammdateien (SIL Open Font License 1.1) bringt für die Nutzung der Diagramme keine weiteren Bedingungen mit sich.`,
     level: 'Sekundarstufe, Berufsausbildung',
     teaches: 'Struktogramme (Nassi-Shneiderman-Diagramme)',
   },
@@ -124,6 +130,7 @@ const text = {
     inGallery: '갤러리에서 보기',
     openEditor: '편집기에서 열기',
     made: '여기의 그림은 모두 무료 NS 차트 편집기 AriadneNSD로 그렸습니다.',
+    license: `이 튜토리얼의 글과 그림은 ${licenseLink('deed.ko')}으로 사용할 수 있습니다. 출처를 ${credit}로 밝혀 주세요. 이 라이선스에 AriadneNSD의 이름과 로고는 들지 않습니다. 그림 파일에 든 글꼴(SIL Open Font License 1.1) 때문에 그림에 더 붙는 조건은 없습니다.`,
     level: '중등 교육, 직업 교육',
     teaches: 'NS 차트(Nassi–Shneiderman 다이어그램, 구조도)',
   },
@@ -312,6 +319,7 @@ function jsonLd(page, body, title, description, source) {
       inLanguage: page.lang,
       url: page.url,
       image: ogImage,
+      license: licenseUrl,
       learningResourceType: 'Tutorial',
       educationalLevel: t.level,
       teaches: t.teaches,
@@ -357,7 +365,7 @@ function render(page, body, css, source) {
   const tutorialFoot = isTutorial
     ? ''
     : ` · <a href="${page.tutorial}">${escapeHtml(t.tutorial)}</a>`;
-  const made = isTutorial ? `<p>${escapeHtml(t.made)}</p>\n` : '';
+  const made = isTutorial ? `<p>${escapeHtml(t.made)}</p>\n<p>${t.license}</p>\n` : '';
   return `<!doctype html>
 <html lang="${page.lang}">
 <head>
