@@ -42,6 +42,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 브랜치 `claude/wizardly-newton-3ikl2s`(원격에만 있음, 촬영 스크립트의 선택 테두리 수정, main에 없는 커밋 셋, PR 없음): 살펴보고 merge하거나 버림 → [[2026-12-05-10-docs-sync-ux]] (2026-12-22)
 - [ ] C&C 그림을 메인테이너가 고친 뒤 [[01-architecture#3. 실행 중의 모습]]의 카탈로그 표와 맞춤 (2026-12-15)
 - [ ] CI에서 T-0022가 간헐 실패하는지 지켜봄(2026-12-17에도 한 번). T-0171(`core/src/commands/properties.test.ts`의 `toBeGreaterThan(50)`)이 무작위 생성의 명령 수 하한으로 한 번 실패(2026-12-10) → 하한을 고정 시드나 더 낮은 값으로 → [[backlog#MVP 개발]] (2026-12-19)
+- [ ] T-2582(`src/apps/obsidian/src/ns-view.test.ts`)가 웹 테스트와 나란히 돌 때 한 번 실패(저장을 `vi.waitFor`의 기본 1초로 기다림, 홀로는 세 번 통과). 또 실패하면 기다리는 시간을 늘림 (2026-12-22)
 - [ ] AT-05: 메인테이너가 기준 기기를 정하면 다시 재고, 남은 여섯 명령을 어떻게 할지 → [[backlog#리팩토링]] (2026-12-15)
 - [ ] 결함 후보: Claude 스킬이 locale "de"로 저장한 .ns.svg 그림의 머리 글자를 "Method"로 그림(사이트에서는 "Methode"). 재현해 보고 [[defects]]로 → [[2026-12-10-13-promo-check-and-worksheet-post]] (2026-12-10)
 - [ ] 새 회의실 후보: 사용법 세 언어(`src/apps/manual/pages/ref-*.html`)에 "수업에서 쓰기" 꼭지([[promotion-teachers#교사]]의 안 그대로) (2026-12-12)
