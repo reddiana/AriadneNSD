@@ -3,7 +3,7 @@ title: Daedalus Memory
 permalink: bureau/project-memory
 tags:
   - plan
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 # Daedalus Memory
@@ -38,7 +38,6 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-15)
 - [ ] 클라우드 첫 시험(BUG-26, PR #1 merge됨)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]] (2026-12-05)
 - [ ] 다음 클라우드 회의실 때: 앱의 PR 감시(`bind_pr` · `set_monitor`)가 CI 통과에도 상황실을 깨우는지, 클라우드가 연 PR에 걸리는지 시험해 [[how-we-work#8. 커밋과 push]]에 적음 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]] (2026-12-15)
-- [ ] GitHub OAuth 앱 Lounge(12-20 05:38): 뮤즈에게 메일로 물음. 뮤즈가 한 것이면 홍보 기록 · `bureau/private/accounts.md`에 적고, 아니면 메인테이너가 연결을 끊음 → [[2026-12-20-08-din-drag-and-archive-rule]] (2026-12-20)
 - [ ] 뒷정리: worktree `key-hint-arrows-e65c75`(브랜치는 main에 merge됨, 원격에도 있음)에 커밋하지 않은 변경 7개(사용법 6쪽 · `context-menu.tsx`)가 있어 남겨 둠. 살펴보고 버리거나 살림. 로컬 브랜치는 `git branch`로 (2026-12-20)
 - [ ] 브랜치 `claude/wizardly-newton-3ikl2s`(원격에만 있음, 촬영 스크립트의 선택 테두리 수정, main에 없는 커밋 셋, PR 없음): 살펴보고 merge하거나 버림 → [[2026-12-05-10-docs-sync-ux]] (2026-12-20)
 - [ ] C&C 그림을 메인테이너가 고친 뒤 [[01-architecture#3. 실행 중의 모습]]의 카탈로그 표와 맞춤 (2026-12-15)
@@ -49,6 +48,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] Directory 가벼운 판 `ariadne-nsd-lite`: 0.9.6의 이의 신청 CASE-00418125는 skill 0.10.0(형식 버전 4, 0.11.0 릴리즈와 함께)을 내며 닫힘(메인테이너가 정함). 새 판이 포털에 잡히면 자동 심사 결과를 보고, 같은 까닭으로 거절되면 메인테이너가 새 판에 이의 신청을 다시 냄(글은 [[2026-12-13-01-skill-directory-lite]]). Verified 요청 CASE-44465F27은 거절로 닫힘(2026-12-15), 다시 요청은 2026-12-30 이후, 초안 [[2026-12-17-01-verified-rejection-and-uneed]]. NOTICE(맨 위와 skill 사본)의 D2Coding 문장 고치기가 남음 → [[2026-12-14-03-readme-license]] (2026-12-19)
 - [ ] 홍보: Mastodon 승인 · AlternativeTo 검토 · 페이스북 그룹 승인 · Reddit 이의 신청의 답을 기다림, awesome PR #6은 1월 초 다시 봄. Show HN · X 링크 답글은 하지 않고 Reddit 새 글은 정지가 풀리기 전엔 없음 → [[promotion]] (2026-12-13)
 - [ ] 리트코드 초보자 시험(Two Sum)을 LeetCode 풀이 글 · YouTube Shorts(AriadneNSD 채널) · X · Bluesky에 2026-12-20 올림. 다음은 네 곳의 반응을 보고 나머지 네 문제 · velog로 갈지 정함, Shorts 저작권 검사 결과도 확인 → [[promotion#리트코드 초보자 (2026-12-15)]] (2026-12-20)
+- [ ] 튜토리얼의 CC BY 4.0 표기와 "사용자 다이어그램에 권리를 주장하지 않음"([[dr-0031-user-diagrams-and-tutorial-license|DR-0031]])이 사이트에 올라가면 뮤즈에게 메일로 알림(보내기 전에 메인테이너의 승인). 뮤즈가 OER Commons 제출 자료를 준비하고, 제출은 메인테이너 (2026-12-21)
 - [ ] Uneed: 무료 줄에 등록됨(2026-12-18, 뮤즈). 출시일 2027-09-16에 업보트 10 이상이면 게시 유지, 20 이상이면 do-follow → [[promotion-listings]] (2026-12-20)
 - [ ] Search Console "사용자가 선택한 표준이 없는 중복 페이지" 30개는 canonical을 넣기 전(12-07~12-12)에 크롤링된 것이라 해결된 것으로 봄. manual · privacy에도 canonical을 더함(배포 뒤). 2026-12-24 즈음 보고서를 다시 확인 → [[2026-12-17-02-search-console-duplicate]] (2026-12-17)
 - [ ] 검토 · 큰 읽기는 Claude가 `agy -p "/handoff"`로 직접 돌림(한 건 2번까지), 구현 묶음은 메인테이너가 띄움 → [[dr-0030-claude-runs-agy|DR-0030]]. 구현도 넘길지는 몇 번 써 본 뒤 정함 (2026-12-19)

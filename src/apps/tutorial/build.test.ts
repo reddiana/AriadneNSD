@@ -254,7 +254,7 @@ describe('tutorial build', () => {
 });
 
 describe('tutorial structured data', () => {
-  it('T-3080: each tutorial page has one JSON-LD Article that is a LearningResource, with the page’s h1, description, language and address', () => {
+  it('T-3080: each tutorial page has one JSON-LD Article that is a LearningResource, with the page’s h1, description, language, address and license, and the footer names that license and the source', () => {
     for (const lang of langs) {
       const page = htmlOf(lang);
       const data = jsonLdOf(page);
@@ -268,6 +268,11 @@ describe('tutorial structured data', () => {
       expect(article.inLanguage).toBe(lang);
       expect(article.url).toBe(pageUrl(lang));
       expect(article.image).toBe(`${site}/gallery/og-image.png`);
+      const footer = /<footer class="foot">([\s\S]*?)<\/footer>/.exec(page)?.[1] ?? '';
+      expect(article.license).toBe('https://creativecommons.org/licenses/by/4.0/');
+      expect(footer).toContain(`<a rel="license" href="${String(article.license)}`);
+      expect(textOf(footer)).toContain('CC BY 4.0');
+      expect(textOf(footer)).toContain('AriadneNSD (https://github.com/reddiana/AriadneNSD)');
       expect(String(article.educationalLevel).length).toBeGreaterThan(5);
       expect(String(article.teaches)).toMatch(/Nassi/);
     }
