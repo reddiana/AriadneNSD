@@ -344,6 +344,7 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 - **옮겨 다니기:** 목록의 항목은 그 알고리즘 페이지으로 가는 진짜 링크다. 스크립트는 클릭하면 페이지를 다시 읽지 않고 그림 · 글 · 제목만 바꾸고 주소를 그 페이지로 바꾼다(`pushState`). `↑` `↓` `Home` `End`는 주소만 바꾸고 방문 기록을 쌓지 않는다(`replaceState`). 뒤로 가기는 주소의 알고리즘을 보인다. 언어 링크는 지금 보는 알고리즘의 그 언어 페이지로 간다. canonical · 설명은 처음 연 페이지의 것 그대로다. 옛 링크 `/gallery/#kmp`는 `/gallery/kmp/`로 넘어간다(`location.replace`).
 - **사용법과의 연결:** 사용법의 예제 항목이 알고리즘 갤러리로 링크하고, 갤러리의 머리에는 편집기 · 사용법 · GitHub · 다른 언어로 가는 링크가 있다.
 - **머리의 로고:** 알고리즘 갤러리 · 튜토리얼(5.5) · 개인정보 처리방침(5.3)의 머리와 사용법의 왼쪽 목차 맨 위는 같은 모양이다. 그림 로고 36px 옆에 문자 로고(149 × 19)가 있고, 누르면 편집기로 간다. 사용법은 그 아래에 페이지 이름("사용법")을 적는다. 그림 로고는 큰 판이다. 정보 창과 같이 좌표를 정수로 줄인 파일(`diary/assets/2026-12-12-logo-aegean-lady-rounded-min.svg`, gzip 9 KB)을 `logo-large.svg`로 둔다. 작은 판은 탭 아이콘(`logo.svg`)에만 쓴다. 개인정보 처리방침은 저장소에서 열어도 같게 보이도록 두 로고의 사본을 페이지 옆(`src/apps/web/privacy/`)에 둔다 → [[dr-0006-logo|DR-0006]], 시안 M114
+- **사이트의 아이콘:** 앱의 첫 화면과 `/about`(Quartz)의 머리는 탭용 작은 판(`site/icon.png` 96px, `favicon.ico`)과 큰 판의 `icon-512.png`(512px) · `apple-touch-icon.png`(180px)를 모두 선언하고 `sizes`를 적어, 브라우저가 탭에 큰 것을 고르지 않게 한다. 등록 사이트 · 홈 화면 추가는 큰 것을 가져간다. 세 PNG는 `site/make-icon.mjs`로 다시 만들고 `site/build.sh` · `pages.yml`이 `/static/`에 둔다. 갤러리 · 튜토리얼은 SVG 아이콘(작은 판)을 쓴다 → [[dr-0006-logo|DR-0006]]
 
 - **언어:** 사용법과 갤러리는 영어 · 한국어 · 독일어 세 판입니다(`/manual/` · `/manual/ko/` · `/manual/de/`, `/gallery/` · `/gallery/ko/` · `/gallery/de/`). 앱이 여는 주소는 화면 언어마다의 폴더 표(`app.tsx`의 `pageFolders`)에서 나옵니다. 페이지의 머리에는 다른 두 언어로 가는 링크가 있습니다 → [[01-requirements#^r-nfr|R-NFR-04]]
 

@@ -83,7 +83,10 @@ const patches = [
     file: "quartz/components/Head.tsx",
     from: '        <link rel="icon" href={iconPath} />\n',
     to:
-      '        <link rel="icon" href={iconPath} />\n' +
+      "        {/* AriadneNSD: the tab takes the small icon; the 512px one and the apple-touch-icon are for sites and home screens that show it large (sizes keeps the browser from taking the large one for the tab) */}\n" +
+      '        <link rel="icon" href={iconPath} type="image/png" sizes="96x96" />\n' +
+      '        <link rel="icon" href={iconPath.replace("icon.png", "icon-512.png")} type="image/png" sizes="512x512" />\n' +
+      '        <link rel="apple-touch-icon" href={iconPath.replace("icon.png", "apple-touch-icon.png")} sizes="180x180" />\n' +
       "        {/* AriadneNSD: own address as canonical, same form as sitemap.xml */}\n" +
       "        {cfg.baseUrl && fileData.slug !== \"404\" && (\n" +
       "          <link\n" +
