@@ -1987,8 +1987,8 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-2461 | the three pages have the same sections in the same order, and one on the law by place of residence | - |
-| T-2462 | 각 페이지는 자기 언어를 밝히고, 다른 두 페이지와 편집기로 가는 링크를 두며, 독일어 본문이 기준임을 알린다 | - |
-| T-3174 | every page carries the parts for the EU, the UK, Switzerland and Korea, with the same number of items in each section | - |
+| T-2462 | each page names its language, links the other two and the editor, and says the English text counts | - |
+| T-3174 | every page carries the parts for the EU, Germany, the UK, Switzerland and Korea, with the same number of items in each section | - |
 | T-3040 | 머리에는 갤러리 · 튜토리얼 · 사용법처럼 큰 판의 그림 로고와 문자 로고가 있다 | - |
 | T-2463 | the controller is the operator’s name and report@ariadnensd.com; the only other addresses are GitHub’s and Cloudflare’s | - |
 | T-2464 | 페이지는 다른 서버에 아무것도 요청하지 않고 방문 수 신호기도 싣지 않는다 | - |
