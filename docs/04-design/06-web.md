@@ -399,10 +399,11 @@ NS 차트를 그리는 법을 기호마다 그림으로 설명하는 정적 페�
 | 무엇 | 규칙 |
 | --- | --- |
 | 주소와 제목 | `/tutorial/`(영어) "How to draw a structogram (Nassi–Shneiderman diagram)", `/tutorial/de/`(독일어) "Struktogramm erstellen: Anleitung mit Beispielen", `/tutorial/ko/`(한국어) "NS 차트(구조도) 그리는 법: 기호와 예제". 제목 · 설명 · canonical · hreflang(세 언어와 `x-default`) · 공유 카드 태그는 `src/apps/tutorial/build.mjs`에 있다 |
-| 구조화 데이터 | JSON-LD `Article` 이자 `LearningResource`(h1 · 설명 · 언어 · 주소 · 교육 수준 · `teaches` · 공유 카드 그림)와, 본문의 "자주 묻는 것" `<dl>`의 질문 · 답으로 만든 `FAQPage`. 보이는 글만 넣고, `<`는 `\u003c`로 바꿔 글이 태그를 닫지 못하게 한다 |
+| 구조화 데이터 | JSON-LD `Article` 이자 `LearningResource`(h1 · 설명 · 언어 · 주소 · 교육 수준 · `teaches` · 공유 카드 그림 · 라이선스 주소)와, 본문의 "자주 묻는 것" `<dl>`의 질문 · 답으로 만든 `FAQPage`. 보이는 글만 넣고, `<`는 `\u003c`로 바꿔 글이 태그를 닫지 못하게 한다 |
 | 본문 | `src/apps/tutorial/pages/<언어>.html`(본문 조각). 무엇인지 · 기호(표와 기호마다의 절) · 그리는 순서 · 브라우저에서 그리기 · 수업 예제 · 요령 · 자주 묻는 것. 검색어는 보이는 글에만, 제목과 첫 문장에 자연스럽게 넣는다(숨긴 글 · 키워드 채우기 없음) |
 | 기호 그림 | `editor`의 `tutorialSymbols`(`src/packages/editor/src/tutorial/symbols.ts`, 기호 11개, 언어마다의 예). `pnpm --filter @ariadne-nsd/web tutorial-images`(`src/apps/web/scripts/tutorial-images.script.ts`)가 갤러리와 같은 방법으로 `.ns.svg`와 공유 링크를 `src/apps/tutorial/generated/`에 쓰고 목록 `symbols.json`을 함께 쓴다. 기호나 그리기가 바뀌면 다시 실행해 커밋한다 |
 | 자리표시자 | `{{editor}}` · `{{gallery}}` · `{{manual}}` · `{{privacy}}`(그 언어의 사이트 주소), `{{symbol ID\|ALT}}`(기호 그림, 누르면 편집기에서 열림), `{{example ID\|ALT}}`(갤러리 수업용 예제의 그림, 그 알고리즘 페이지로 링크). 목차는 h2 제목으로 빌드가 만든다. 모르는 자리표시자 · id, id 없는 h2, 남은 `{{`는 빌드를 실패시킨다 |
+| 라이선스 | 바닥글에 글과 그림이 CC BY 4.0이라는 것, 출처를 밝히는 법(README와 같은 `AriadneNSD (https://github.com/reddiana/AriadneNSD)`), 이름 · 로고는 들지 않는다는 것, 파일에 든 글꼴 때문에 그림에 더 붙는 조건은 없다는 것을 적는다. 사용자가 그린 다이어그램에 아무 권리도 주장하지 않는다는 것은 "자주 묻는 것"과 README의 라이선스 절에 있다 → [[dr-0031-user-diagrams-and-tutorial-license\|DR-0031]] |
 | 연결 | 갤러리의 머리와 바닥글, 사용법의 왼쪽 목차가 그 언어의 튜토리얼로 링크한다. 편집기의 도움말 메뉴에는 넣지 않는다 |
 | 배포 | 빌드 결과는 사이트와 같은 모양이다: `dist/tutorial/` · `dist/structorizer-alternative/`. `pages.yml`과 `site/build.sh`가 둘을 사이트의 `/tutorial/` · `/structorizer-alternative/`에 넣고, `site/make-sitemap.mjs`가 sitemap에 더한다 |
 

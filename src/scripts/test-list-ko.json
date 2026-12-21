@@ -952,7 +952,7 @@
   "each segment has its own p95 over the runs": "구간마다 실행들에 걸친 제 p95가 있다",
   "each selection and side gives one place, a new branch, the default cell, or none": "선택과 방향마다 자리가 하나(새 분기, default 칸) 나오거나 없다",
   "each theme gives every token the color of its table in the document": "테마(밝은 기본 · 어두운 · 고대비)마다 모든 토큰의 색이 문서의 그 테마 표와 같다",
-  "each tutorial page has one JSON-LD Article that is a LearningResource, with the page’s h1, description, language and address": "튜토리얼 페이지마다 LearningResource이기도 한 JSON-LD Article이 하나 있고, 페이지의 h1 · 설명 · 언어 · 주소를 담는다",
+  "each tutorial page has one JSON-LD Article that is a LearningResource, with the page’s h1, description, language, address and license, and the footer names that license and the source": "튜토리얼 페이지마다 LearningResource이기도 한 JSON-LD Article이 하나 있고, 페이지의 h1 · 설명 · 언어 · 주소 · 라이선스를 담으며, 바닥글에 그 라이선스와 출처가 있다",
   "editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod": "editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod",
   "editHead · setHead · newDiagram · deleteDiagram · moveDiagram · setSettings · defaultHeadName · empty parentheses receive nothing (R-BLK-07, UX CB18)": "헤더와 다이어그램의 명령(editHead · setHead · newDiagram · deleteDiagram · moveDiagram · setSettings · defaultHeadName) · 빈 괄호는 받는 것이 없다(R-BLK-07, UX CB18)",
   "editing again later is a step of its own": "나중에 다시 편집한 것은 따로 한 단계다",
