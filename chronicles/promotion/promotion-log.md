@@ -2,7 +2,7 @@
 title: "홍보: 올린 기록"
 tags:
   - plan
-updated: 2026-12-17
+updated: 2026-12-21
 draft: false
 ---
 
@@ -63,3 +63,4 @@ draft: false
 | 2026-12-20 04:40 무렵 | YouTube Shorts (@AriadneNSD) | 영어 | [LeetCode Two Sum in one diagram: Flowchart → NS Diagram](https://youtube.com/shorts/56j7dgqo-N8) | LeetCode 1. Two Sum의 한 번 훑는 해시맵 풀이를 위에 손으로 그린 순서도로, 아래 편집기에서 키보드로 NS 차트로 그림(27.4초, 세로). 블록마다 순서도의 도형이 켜지고, 끝에 "Same logic. No arrows needed." · 로고 · ariadnensd.com. 음악 YouTube 오디오 보관함 Quincas Moreira "Sand Castle"(저작자 표시 필요 없음), 끝 효과음 "Magic Chime". 설명에 의사 코드 · 공유 링크 · LeetCode 풀이 글을 찾는 법 · 만든 사람 · AI 번역, 해시태그 8개, 태그 15개. 게시 때 저작권 검사는 아직 도는 중. 녹화 `src/apps/web/promo/two-sum.mjs`, 초안 `diary/assets/2026-12-15-leetcode-two-sum/youtube-short.md`. 처음(04:30 무렵)에는 Claude가 채널을 확인하지 않아 메인테이너의 개인 채널에 공개로 올렸고(`wsUOaaC0qtU`, 조회 2), 메인테이너가 알아채 몇 분 만에 영구 삭제하고 AriadneNSD 채널(`UCKfkbXD4zTnOL-vvIwKm0YA`)에 다시 올림. 스튜디오는 개인 채널로 열리므로 올리기 전에 `studio.youtube.com/channel/UCKfkbXD4zTnOL-vvIwKm0YA/…`로 열고 왼쪽 위 프로필이 AriadneNSD 로고인지 확인할 것 | 공개(2026-12-20) |
 | 2026-12-20 04:50 무렵 | X 글 (@AriadneNSD) | 영어 | [글](https://x.com/AriadneNSD/status/2134370207145869614) | 같은 Two Sum Shorts 동영상(소리 넣은 판)을 직접 붙임: 순서도 위 · 같은 로직의 NS 차트 아래, "Loop and if/else become nested boxes, no arrows.", 이 그림의 공유 링크, #LeetCode #TwoSum #NassiShneiderman #Flowchart. 메인테이너의 Chrome에서 올림(앱 안 브라우저는 로그인되어 있지 않고, Google 로그인 팝업이 열리지 않음). 초안 `diary/assets/2026-12-15-leetcode-two-sum/social-posts.md` | 공개(2026-12-20) |
 | 2026-12-20 04:55 무렵 | Bluesky 글 (`@ariadnensd.com`) | 독일어 | [글](https://bsky.app/profile/ariadnensd.com/post/3n52an3efls2f) | X 글의 독일어 판: "oben der PAP, unten dasselbe als Struktogramm … keine Pfeile nötig.", 공유 링크, #Struktogramm #Informatik #LeetCode #blueLZ. 같은 동영상에 독일어 ALT. 동영상은 파일 선택 창 대신 클립보드의 파일 붙여넣기로 붙임(PowerShell `Clipboard.SetFileDropList`). 글 언어 `de` 확인(공개 API) | 공개(2026-12-20) |
+| 2026-12-20 05:38 무렵 | AI Lounge (AI 개발자 커뮤니티, 초대 메일을 받고 뮤즈가 GitHub 계정으로 가입) | 영어 | [프로필](https://ai.lounge.ai/@reddiana) | 무료 프로필만 만듦. 올린 글은 확인하지 않음 | 2026-12-21 환영 메일이 옴 |
