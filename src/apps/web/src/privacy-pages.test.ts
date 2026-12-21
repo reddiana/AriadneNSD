@@ -24,7 +24,7 @@ const sectionIds = (html: string): string[] =>
   [...html.matchAll(/<h2 id="([a-z]+)">/g)].map((match) => match[1] ?? '');
 
 describe('privacy pages', () => {
-  it('T-2461: the three pages have the same sections in the same order, and one on their own country’s law', () => {
+  it('T-2461: the three pages have the same sections in the same order, and one on the law by place of residence', () => {
     const [en, ...rest] = pages.map((page) => sectionIds(page.html));
     expect(en).toEqual([
       'controller',
@@ -42,7 +42,7 @@ describe('privacy pages', () => {
     for (const ids of rest) expect(ids).toEqual(en);
   });
 
-  it('T-2462: each page names its language, links the other two and the editor, and says the German text counts', () => {
+  it('T-2462: each page names its language, links the other two and the editor, and says the English text counts', () => {
     for (const page of pages) {
       expect(page.html).toContain(`<html lang="${page.lang}">`);
       for (const other of page.others) {
@@ -53,9 +53,27 @@ describe('privacy pages', () => {
         page.lang === 'en' ? '<a class="brand" href="../">' : '<a class="brand" href="../../">',
       );
     }
-    expect(flat(pages[0].html)).toContain('the German version prevails');
-    expect(flat(pages[1].html)).toContain('maßgeblich ist die deutsche Fassung');
-    expect(flat(pages[2].html)).toContain('독일어판이 원본');
+    expect(flat(pages[0].html)).toContain('this English version prevails');
+    expect(flat(pages[1].html)).toContain('ist die englische Fassung maßgeblich');
+    expect(flat(pages[2].html)).toContain('영어판이 원본');
+  });
+
+  it('T-3174: every page carries the parts for the EU, Germany, the UK, Switzerland and Korea, with the same number of items in each section', () => {
+    // What applies depends on where the visitor lives, not on the language they read.
+    const shape = (html: string): string[] =>
+      html
+        .slice(html.indexOf('<h2 id="controller">'))
+        .split(/(?=<h[23] id=)/)
+        .map((part) => {
+          const id = /id="([a-z]+)"/.exec(part)?.[1] ?? '';
+          const count = (tag: string): number => part.split(`<${tag}>`).length - 1;
+          return `${id}: ${String(count('li'))} items, ${String(count('tr'))} rows`;
+        });
+    for (const page of pages) {
+      const regions = [...page.html.matchAll(/<h3 id="([a-z]+)">/g)].map((match) => match[1]);
+      expect(regions).toEqual(['eu', 'de', 'uk', 'ch', 'kr']);
+      expect(shape(page.html)).toEqual(shape(privacyEn));
+    }
   });
 
   it('T-3040: the header shows the large picture logo and the word logo, as the gallery, tutorial and user guide do', () => {
@@ -76,10 +94,12 @@ describe('privacy pages', () => {
     expect(wordmarkCopy).toBe(wordmark);
   });
 
-  it('T-2463: the controller is the operator’s name and report@ariadnensd.com, no other address', () => {
+  it('T-2463: the controller is the operator’s name and report@ariadnensd.com; the only other addresses are GitHub’s and Cloudflare’s', () => {
     for (const page of pages) {
       expect(page.html).toMatch(new RegExp(`(Name|이름): ${page.name}<br />`));
-      expect([...new Set(page.html.match(/[\w.+-]+@[\w-]+\.[\w.]+/g))]).toEqual([
+      expect([...new Set(page.html.match(/[\w.+-]+@[\w-]+\.[\w.]+/g))].sort()).toEqual([
+        'dpo@cloudflare.com',
+        'dpo@github.com',
         'report@ariadnensd.com',
       ]);
       expect(page.html).not.toMatch(/gmail\.com/i);

@@ -135,8 +135,10 @@
     <link rel="alternate" hreflang="de" href="de/" />
     <link rel="alternate" hreflang="ko" href="ko/" />
   </head>
-  <!-- The privacy page (06-web 5.3), a translation of de.html, which is the one that counts.
-       No analytics beacon here, and no file from another server. -->
+  <!-- The privacy page (06-web 5.3), which counts; de/index.html and ko/index.html
+       say the same. German counts for the parts on Germany and Switzerland, Korean for the Republic of
+       Korea. No analytics beacon here, and no file from
+       another server. -->
   <body>
     <main>
       <div class="top">
@@ -150,7 +152,7 @@
         </span>
       </div>
       <h1>Privacy Policy</h1>
-      <p class="date">Last updated: 30 November 2026</p>
+      <p class="date">Last updated: 22 December 2026</p>
       <div class="summary">
         <ul>
           <li>Your diagrams never leave your browser. I do not receive them.</li>
@@ -163,11 +165,15 @@
             The pages are hosted on GitHub Pages. GitHub stores your IP address for security
             purposes.
           </li>
+          <li>
+            Sections 1 to 9 apply to everyone. What the law of the place where you live adds is in
+            <a href="#country">section 10</a>.
+          </li>
         </ul>
       </div>
-      <h2 id="controller">1. Controller</h2>
+      <h2 id="controller">1. Controller and scope</h2>
       <p>
-        AriadneNSD is a non-commercial open source project that I run as a private individual. The
+        AriadneNSD is a non-commercial open-source project that I run as a private individual. The
         controller for the processing of data on <code>ariadnensd.com</code> is:
       </p>
       <p class="contact">
@@ -178,6 +184,16 @@
         Please use this address for any question about privacy and to exercise your rights (section
         9).
       </p>
+      <p>This policy covers the website <code>ariadnensd.com</code>. Outside the website:</p>
+      <ul>
+        <li><b>Obsidian plugin:</b> it sends me no data.</li>
+        <li>
+          <b>Claude skill:</b> it sends me no data. When you use it, your diagrams are part of your
+          conversation with Claude, and
+          <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a> applies
+          to them.
+        </li>
+      </ul>
       <h2 id="browser">2. Your diagrams stay in your browser</h2>
       <p>The editor runs entirely in your browser. Nothing you draw is sent to any server.</p>
       <ul>
@@ -192,9 +208,10 @@
         </li>
       </ul>
       <p>
-        None of this reaches me. To delete it, clear the site data for
-        <code>ariadnensd.com</code> in your browser. Storing it on your device is strictly necessary
-        to provide the features you explicitly request (§ 25(2) no. 2 of the German TDDDG).
+        None of this reaches me. To delete what is stored in your browser (IndexedDB and
+        <code>localStorage</code>), clear the site data for <code>ariadnensd.com</code>; files you
+        saved on your device stay there until you delete them. The data is stored in your browser
+        because the features you use could not work without it.
       </p>
       <p>
         <b>Share links:</b> A share link carries the diagram after the <code>#</code> sign. Browsers
@@ -207,13 +224,12 @@
         The pages are served by GitHub Pages, a service of GitHub, Inc. (USA). When your browser
         requests a page, GitHub, as a recipient, receives technically necessary data: your IP
         address, the date and time, the requested address, information about your browser (user
-        agent) and the page you came from (referrer). GitHub states that it logs and stores the IP
-        address of every visitor for security purposes, but not for how long. I have no access to
-        these logs.
+        agent) and, depending on your browser's settings, the page you came from (referrer). GitHub
+        states that it logs and stores the IP address of every visitor for security purposes, but
+        not for how long. I have no access to these logs.
       </p>
       <p>
-        The purpose is to deliver the website securely. The legal basis is Art. 6(1)(f) GDPR; my
-        legitimate interest is to provide the website and protect it from abuse. More information:
+        The purpose is to provide the website securely and protect it from abuse. More information:
         <a
           href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
           >GitHub's privacy statement</a
@@ -228,17 +244,18 @@
       </p>
       <h2 id="statistics">4. Visitor statistics: Cloudflare Web Analytics</h2>
       <p>
-        To see how many people use the website and which pages they open, I use Cloudflare Web
-        Analytics by Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA, as a
-        recipient. A script from <code>static.cloudflareinsights.com</code> sends to
-        <code>cloudflareinsights.com</code> on each page view:
+        To see how many people use the website and which pages they open, and to improve the
+        website, I use Cloudflare Web Analytics. The recipient is Cloudflare, Inc., 101 Townsend St,
+        San Francisco, CA 94107, USA. A script from
+        <code>static.cloudflareinsights.com</code> sends to <code>cloudflareinsights.com</code> on
+        each page view:
       </p>
       <ul>
         <li>
           the address of the page without the part after <code>?</code> and <code>#</code> (so a
           shared diagram is not sent),
         </li>
-        <li>the page you came from (referrer),</li>
+        <li>the page you came from (referrer), if your browser passes it on,</li>
         <li>load times and page metrics (such as Core Web Vitals),</li>
         <li>
           and, as with any web request, your IP address and user agent, from which Cloudflare
@@ -249,54 +266,67 @@
         Cloudflare states that it uses neither cookies nor <code>localStorage</code> for this and
         does not fingerprint visitors by IP address or user agent. I only see totals (page views,
         visits, referrers, countries, devices), no individual people. Cloudflare keeps the
-        individual measurements for 7 days and then reduces them to a sample of about 10%;
-        statistics for the last six months are available.
+        individual measurements for 7 days and then reduces them to a sample of about 10%.
+        Statistics for the last six months can be viewed; Cloudflare does not say when it deletes
+        the sample.
       </p>
       <p>
-        The legal basis is Art. 6(1)(f) GDPR; my legitimate interest is to understand how the
-        website is used and to improve it. You can object: add <code>?nocount</code> to an address
-        of this website (for example <a href="../?nocount"><code>ariadnensd.com/?nocount</code></a
-        >). Your browser remembers this in
-        <code>localStorage</code> (<code>ariadne-nsd.setting.nocount</code>) and no longer loads the
-        script; <code>?count</code> undoes it. An ad or script blocker has the same effect. If your
-        browser sends a Global Privacy Control or Do Not Track signal, the script is not loaded
-        either. Page views of this privacy policy itself are not counted. More information:
+        <b>Monthly totals:</b> To compare one year with another, I separately store the monthly
+        totals per page, per country and per referrer, without linking these to one another. I
+        delete them after 24 months. A private dashboard in the AI assistant Muse also keeps the
+        totals of the last 30 days, including visits per day; older values are dropped at each
+        update.
+      </p>
+      <p>
+        <b>AI assistants:</b> AI assistants (Muse by Meta and Claude by Anthropic) help me analyze
+        the totals. For this they receive only the totals. These contain no IP addresses, and I do
+        not combine them in a way that could single you out.
+      </p>
+      <p>
+        <b>How not to be counted:</b> Open
+        <a href="../?nocount"><code>ariadnensd.com/?nocount</code></a> once. Your browser remembers
+        this in <code>localStorage</code> (<code>ariadne-nsd.setting.nocount</code>) and no longer
+        loads the script on any page of this website;
+        <a href="../?count"><code>ariadnensd.com/?count</code></a> undoes it. An ad or script
+        blocker has the same effect. If your browser sends a Global Privacy Control or Do Not Track
+        signal, the script is not loaded either. Page views of this privacy policy itself are not
+        counted. More information:
         <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.
       </p>
       <h2 id="email">5. Email</h2>
       <p>
-        When you write to <code>report@ariadnensd.com</code>, Cloudflare Email Routing forwards the
-        message to a Gmail mailbox (Google LLC, USA) as a recipient. I use your email address and
-        your message only to handle your request and reply to you, and keep them only as long as
-        needed for that. I delete them on request. The legal basis is Art. 6(1)(f) GDPR; my
-        legitimate interest is to answer your message. More information:
+        When you write to <code>report@ariadnensd.com</code>, Cloudflare Email Routing (Cloudflare,
+        Inc., USA) forwards the message to a Gmail mailbox at Google LLC (USA). Both companies are
+        recipients. I use your email address and your message only to handle your request and reply
+        to you. I delete the correspondence six months after the last message, or without delay if
+        you ask. I also empty the trash, so that I cannot restore the emails. More information:
         <a href="https://policies.google.com/privacy?hl=en">Google's privacy policy</a>.
       </p>
-      <h2 id="transfers">6. Transfers outside the EU</h2>
+      <h2 id="transfers">6. Where data is processed</h2>
       <ul>
+        <li><b>USA:</b> GitHub, Cloudflare and Google process data in the USA.</li>
         <li>
-          <b>USA:</b> GitHub, Cloudflare and Google process data in the USA. All three are certified
-          under the EU-U.S. Data Privacy Framework; the European Commission's adequacy decision of
-          10 July 2023 applies to them (Art. 45 GDPR).
-        </li>
-        <li>
-          <b>Republic of Korea:</b> I live in the Republic of Korea and view the statistics and read
-          the emails there. The adequacy decision (EU) 2022/254 of 17 December 2021 applies to the
-          Republic of Korea (Art. 45 GDPR).
+          <b>Republic of Korea:</b> I live in the Republic of Korea and view the totals of the
+          statistics and read the emails there.
         </li>
       </ul>
-      <h2 id="not">7. What I do not do</h2>
       <p>
-        I set no cookies, have no user accounts, show no ads, and do not sell data. Data goes only
-        to the recipients named in sections 3 to 5 (GitHub, Cloudflare, Google). These pages load no
-        fonts or scripts from other servers, except the statistics script (section 4). There is no
-        automated decision-making and no profiling (Art. 22 GDPR). Providing personal data is not
-        required by law or by contract; however, your browser cannot fetch the pages without sending
-        your IP address.
+        Section 10 states, for the place where you live, on what basis the data may be transferred
+        there.
+      </p>
+      <h2 id="not">7. What I do not do, and how I protect data</h2>
+      <p>
+        I set no cookies, have no user accounts, show no ads, and do not sell data. Personal data
+        goes only to the recipients named in sections 3 to 5 (GitHub, Cloudflare, Google). These
+        pages load no fonts or scripts from other servers, except the statistics script (section 4).
+        There is no automated decision-making and no profiling. You are not obliged to provide me
+        with personal data; however, your browser cannot fetch the pages without sending your IP
+        address.
       </p>
       <p>
-        <b>Security:</b> Only I have access to the visitor statistics and the emails. My accounts at
-        GitHub, Cloudflare and Google are protected with two-factor authentication.
+        <b>Security:</b> Only I have access to the mailbox, and I do not let AI assistants read the
+        emails you send me. Of the visitor statistics, they too see only totals (section 4). My
+        accounts at GitHub and Cloudflare are protected with two-factor authentication.
       </p>
       <p>
         If you follow links to other websites (such as GitHub for the source code and bug reports),
@@ -308,65 +338,285 @@
           Documents, backups and settings in your browser (section 2): I do not keep them. They stay
           on your device until you clear the site data in your browser.
         </li>
-        <li>GitHub's logs: as GitHub determines (section 3).</li>
+        <li>GitHub's logs: as GitHub determines; GitHub does not state a period (section 3).</li>
         <li>
-          Visitor statistics: individual measurements for 7 days, then as a sample for up to six
-          months (section 4).
+          DNS queries at Cloudflare: as Cloudflare determines; I have found no published period
+          (section 3).
         </li>
-        <li>Emails: as long as needed to handle your request (section 5).</li>
+        <li>
+          Visitor statistics at Cloudflare: individual measurements for 7 days, then a sample of
+          which the last six months can be viewed (section 4).
+        </li>
+        <li>
+          My own totals of the visitor statistics: monthly totals 24 months, the dashboard 30 days
+          (section 4).
+        </li>
+        <li>Emails: six months after the last message, or less if you ask (section 5).</li>
+        <li>
+          Cloudflare's records of forwarded emails (such as sender, recipient and subject): 31 days,
+          as Cloudflare states (section 5).
+        </li>
       </ul>
       <h2 id="rights">9. Your rights</h2>
-      <p>You have the following rights:</p>
+      <p>
+        You can ask me for access to your data, have it corrected or deleted, have its processing
+        restricted, and object to the processing. To do so, write to
+        <a href="mailto:report@ariadnensd.com">report@ariadnensd.com</a>. The legal provisions, the
+        time limit for my reply and the competent authority for the place where you live are in
+        section 10.
+      </p>
+      <p>
+        I can see Cloudflare's records of forwarded emails (section 8), so you can ask me about
+        them. I cannot identify you from the visitor statistics, and I have no access to GitHub's
+        logs or to Cloudflare's records of individual page views and DNS queries; for those, please
+        contact these providers directly:
+      </p>
       <ul>
-        <li>access to your data (Art. 15 GDPR),</li>
-        <li>rectification (Art. 16 GDPR),</li>
-        <li>erasure (Art. 17 GDPR),</li>
-        <li>restriction of processing (Art. 18 GDPR),</li>
-        <li>data portability (Art. 20 GDPR).</li>
+        <li>GitHub: <a href="mailto:dpo@github.com">dpo@github.com</a></li>
+        <li>Cloudflare: <a href="mailto:dpo@cloudflare.com">dpo@cloudflare.com</a></li>
+        <li>
+          Google:
+          <a href="https://support.google.com/policies?p=privpol_privts&amp;hl=en"
+            >Privacy Help Center</a
+          >
+        </li>
+      </ul>
+      <h2 id="country">10. Additional information by place of residence</h2>
+      <p>
+        What matters is where you live, not the language in which you read this policy. All parts of
+        this section are in all three language versions: <a href="#eu">European Union and EEA</a>,
+        <a href="#de">Germany</a>, <a href="#uk">United Kingdom</a>, <a href="#ch">Switzerland</a>,
+        <a href="#kr">Republic of Korea</a>.
+      </p>
+      <h3 id="eu">European Union and European Economic Area</h3>
+      <p>The General Data Protection Regulation (GDPR) applies.</p>
+      <ul>
+        <li>
+          <b>Legal basis:</b> Art. 6(1)(f) GDPR. My legitimate interests are to provide the website
+          and protect it from abuse (section 3), to understand how it is used and to improve it
+          (section 4), and to answer your message (section 5).
+        </li>
+        <li>
+          <b>Storage on your device (sections 2 and 4):</b> It is strictly necessary to provide the
+          features you explicitly request.
+        </li>
+        <li>
+          <b>Transfer to the USA:</b> GitHub, Cloudflare and Google are certified under the EU-U.S.
+          Data Privacy Framework; the European Commission's adequacy decision of 10 July 2023
+          applies to them (Art. 45 GDPR).
+        </li>
+        <li>
+          <b>Transfer to the Republic of Korea:</b> The adequacy decision (EU) 2022/254 of 17
+          December 2021 applies (Art. 45 GDPR).
+        </li>
+        <li>
+          <b>Rights:</b> access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17) and
+          restriction of processing (Art. 18). The right to data portability (Art. 20) exists only
+          for processing based on consent or a contract. It does not apply here, because the legal
+          basis is Art. 6(1)(f) GDPR.
+        </li>
+        <li>
+          <b>Time limit:</b> I reply within one month of receiving your request (Art. 12(3) GDPR).
+        </li>
       </ul>
       <p class="objection">
         <b>Right to object (Art. 21 GDPR):</b> on grounds relating to your particular situation, you
         have the right to object at any time to the processing of your data based on Art. 6(1)(f)
-        GDPR.
+        GDPR. You can object to the visitor statistics without giving any reason, with
+        <code>?nocount</code> (section 4).
       </p>
       <p>
-        To exercise them, write to <a href="mailto:report@ariadnensd.com">report@ariadnensd.com</a>.
-        I cannot identify you from the visitor statistics, and I have no access to GitHub's and
-        Cloudflare's logs; for those, please contact these providers directly.
+        <b>Complaint:</b> You have the right to lodge a complaint with a data protection supervisory
+        authority, in particular in the member state of your habitual residence, your place of work
+        or the place of the alleged infringement (Art. 77 GDPR).
       </p>
+      <h3 id="de">Germany</h3>
+      <p>The information on the European Union above applies. In addition:</p>
+      <ul>
+        <li>
+          <b>Storage on your device (sections 2 and 4):</b> The legal basis is § 25(2) no. 2 TDDDG
+          (strictly necessary storage).
+        </li>
+        <li>
+          <b>Complaint:</b> The competent authority is usually the data protection authority of your
+          federal state.
+        </li>
+      </ul>
+      <h3 id="uk">United Kingdom</h3>
       <p>
-        You also have the right to lodge a complaint with a data protection supervisory authority,
-        in particular in the member state of your habitual residence, your place of work or the
-        place of the alleged infringement (Art. 77 GDPR). In Germany, this is usually the data
-        protection authority of your federal state.
-      </p>
-      <h2 id="country">10. For visitors in the United Kingdom</h2>
-      <p>
-        For people in the United Kingdom, the UK GDPR applies; everything stated above for the GDPR
-        applies equally under the UK GDPR.
+        The UK GDPR applies. The legal basis, the legitimate interests, your rights and the time
+        limit are the same as stated above for the European Union, including the right to object
+        (Art. 21 UK GDPR).
       </p>
       <ul>
         <li>
-          <b>USA:</b> GitHub, Cloudflare and Google take part in the UK Extension to the EU-U.S.
-          Data Privacy Framework (the UK-US data bridge, in force since 12 October 2023).
+          <b>Transfer to the USA:</b> GitHub, Cloudflare and Google take part in the UK Extension to
+          the EU-U.S. Data Privacy Framework (the UK-US data bridge, in force since 12 October
+          2023).
         </li>
         <li>
-          <b>Republic of Korea:</b> The Data Protection (Adequacy) (Republic of Korea) Regulations
-          2022 apply (in force since 19 December 2022).
+          <b>Transfer to the Republic of Korea:</b> The Data Protection (Adequacy) (Republic of
+          Korea) Regulations 2022 apply (in force since 19 December 2022).
         </li>
         <li>
-          <b>Supervisory authority:</b> you can complain to the Information Commissioner's Office
-          (ICO, <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>).
+          <b>Complaint:</b> You can complain to me and to the supervisory authority, the Information
+          Commission (ICO,
+          <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>).
+        </li>
+      </ul>
+      <h3 id="ch">Switzerland</h3>
+      <p>
+        The Federal Act on Data Protection (FADP) applies. The controller and contact are in section
+        1, the purposes and the recipients (GitHub, Cloudflare, Google) in sections 3 to 5.
+      </p>
+      <ul>
+        <li>
+          <b>Disclosure abroad (Art. 19(4) FADP):</b> The data goes to the USA, and I view it in the
+          Republic of Korea. GitHub, Cloudflare and Google are certified under the Swiss-U.S. Data
+          Privacy Framework, which the Federal Council has recognized as adequate since 15 September
+          2024. The Republic of Korea is not on the list of countries with adequate data protection
+          (Annex 1 of the Data Protection Ordinance, DPO); there, the only personal data I view is
+          in the emails you send me yourself, and I pass none on to third parties in Korea. Of the
+          statistics I view only totals there (section 4).
+        </li>
+        <li>
+          <b>Rights:</b> access (Art. 25 FADP), correction (Art. 32(1)), and deletion or destruction
+          and the prohibition of a specific processing (Art. 32(2)).
+        </li>
+        <li>
+          <b>Time limit:</b> I answer a request for access within 30 days (Art. 25 FADP, Art. 18
+          DPO).
+        </li>
+        <li>
+          <b>Supervision:</b> You can report a violation of data protection regulations to the
+          Federal Data Protection and Information Commissioner (FDPIC,
+          <a href="https://www.edoeb.admin.ch">edoeb.admin.ch</a>).
+        </li>
+      </ul>
+      <h3 id="kr">Republic of Korea</h3>
+      <p>The Personal Information Protection Act (PIPA) applies.</p>
+      <ul>
+        <li>
+          <b>Data processed and purposes:</b> IP address, information about the browser, requested
+          address, date and time, the page you came from (providing and securing the website,
+          visitor statistics; sections 3 and 4); email address and content of the email (handling
+          and answering requests; section 5).
+        </li>
+        <li><b>Retention:</b> see section 8.</li>
+        <li>
+          <b>Provision to third parties:</b> I provide no personal data to third parties. Outsourced
+          processing is in the table below.
+        </li>
+        <li>
+          <b>Automatic collection and how to refuse it:</b> There are no cookies. Settings and
+          documents in your browser (section 2) are not transmitted and are deleted when you clear
+          the site data. You can refuse the statistics script with <code>?nocount</code> (stored as
+          <code>ariadne-nsd.setting.nocount</code>; section 4).
+        </li>
+        <li>
+          <b>Destruction:</b> I delete emails from the mailbox and its trash, so that I cannot
+          restore them, when the period ends, or without delay if you ask, and the monthly totals
+          after 24 months. GitHub and Cloudflare delete their logs according to their own rules.
+        </li>
+        <li><b>Security measures:</b> see section 7.</li>
+        <li>
+          <b>Rights and time limit:</b> You or your legal representative can request access,
+          correction, deletion and suspension of processing (Art. 35 to 38 PIPA). I tell you the
+          result within 10 days.
+        </li>
+        <li>
+          <b>Privacy officer:</b> Seil Suh (<a href="mailto:report@ariadnensd.com"
+            >report@ariadnensd.com</a
+          >)
+        </li>
+      </ul>
+      <p>
+        <b>Outsourced processing and transfer abroad:</b> To provide the website, the visitor
+        statistics and the forwarding of emails, data is transferred abroad as follows. The basis is
+        Art. 28-8(1) no. 3 PIPA (outsourced processing and storage, disclosed in this policy).
+      </p>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>Recipient (country), contact</th>
+              <th>When and how</th>
+              <th>Data</th>
+              <th>Purpose and retention</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GitHub, Inc. (USA)<br /><a href="mailto:dpo@github.com">dpo@github.com</a></td>
+              <td>when you open a page, over the network</td>
+              <td>
+                IP address, information about the browser, requested address, date and time, the
+                page you came from
+              </td>
+              <td>providing and securing the website; period set by GitHub</td>
+            </tr>
+            <tr>
+              <td>
+                Cloudflare, Inc. (USA)<br /><a href="mailto:dpo@cloudflare.com"
+                  >dpo@cloudflare.com</a
+                >
+              </td>
+              <td>when you open a page or send an email, over the network</td>
+              <td>
+                page address, the page you came from, page metrics, IP address, information about
+                the browser; email address, content of the email
+              </td>
+              <td>
+                visitor statistics: individual measurements 7 days, then a sample for a period set
+                by Cloudflare; DNS: period set by Cloudflare; forwarding of emails: records 31 days
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Google LLC (USA)<br /><a
+                  href="https://support.google.com/policies?p=privpol_privts&amp;hl=en"
+                  >Privacy Help Center</a
+                >
+              </td>
+              <td>when you send an email, over the network</td>
+              <td>email address, content of the email</td>
+              <td>storing the emails; six months after the last message</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        You can refuse the transfer for the visitor statistics with <code>?nocount</code> or a
+        blocker (section 4), and the transfer of emails by not sending any. Neither has any
+        disadvantage for using the editor. Without the transfer to GitHub you cannot use the
+        website.
+      </p>
+      <p><b>Help with infringements in the Republic of Korea:</b></p>
+      <ul>
+        <li>
+          Personal Information Infringement Report Center (<a href="https://privacy.kisa.or.kr"
+            >privacy.kisa.or.kr</a
+          >, phone 118)
+        </li>
+        <li>
+          Personal Information Dispute Mediation Committee (<a href="https://www.kopico.go.kr"
+            >kopico.go.kr</a
+          >, phone 1833-6972)
+        </li>
+        <li>Supreme Prosecutors' Office (phone 1301)</li>
+        <li>
+          Korean National Police Agency (<a href="https://ecrm.police.go.kr">ecrm.police.go.kr</a>,
+          phone 182)
         </li>
       </ul>
       <h2 id="changes">11. Changes</h2>
       <p>
-        When the website changes, I update this policy. The version dated above applies. This policy
-        is also available in <a href="de/" hreflang="de">German</a> and
-        <a href="ko/" hreflang="ko">Korean</a>; in case of any discrepancy, the German version
-        prevails, except for the country-specific section 10 of each version: it covers Switzerland
-        in the German version, the United Kingdom in this one and the Republic of Korea in the
-        Korean one.
+        When the website or the processing changes, I update this policy. The version dated above
+        applies. This policy is also available, with the same content, in
+        <a href="de/" hreflang="de">German</a> and <a href="ko/" hreflang="ko">Korean</a>. In case
+        of any discrepancy, this English version prevails, with these exceptions in section 10: the
+        German version prevails for the parts on Germany and Switzerland, and the Korean version for
+        the part on the Republic of Korea.
       </p>
     </main>
   </body>
