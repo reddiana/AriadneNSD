@@ -213,9 +213,11 @@
         </li>
       </ul>
       <p>
-        Diese Daten erreichen mich nicht. Sie löschen sie, indem Sie die Websitedaten von
-        <code>ariadnensd.com</code> in Ihrem Browser löschen. Sie werden auf Ihrem Gerät
-        gespeichert, weil die von Ihnen genutzten Funktionen sonst nicht arbeiten könnten.
+        Nichts davon erreicht mich. Was in Ihrem Browser gespeichert ist (IndexedDB und
+        <code>localStorage</code>), löschen Sie über die Websitedaten von
+        <code>ariadnensd.com</code>; Dateien, die Sie auf Ihrem Gerät gespeichert haben, bleiben
+        dort, bis Sie sie löschen. Die Daten werden in Ihrem Browser gespeichert, weil die von Ihnen
+        genutzten Funktionen sonst nicht funktionieren würden.
       </p>
       <p>
         <b>Links zum Teilen:</b> Ein Link zum Teilen enthält das Diagramm hinter dem Zeichen
@@ -250,8 +252,8 @@
       <h2 id="statistics">4. Besuchsstatistik: Cloudflare Web Analytics</h2>
       <p>
         Um zu sehen, wie viele Menschen die Website nutzen und welche Seiten sie aufrufen, und um
-        die Website zu verbessern, binde ich Cloudflare Web Analytics der Cloudflare, Inc., 101
-        Townsend St, San Francisco, CA 94107, USA als Empfänger ein. Ein Skript von
+        die Website zu verbessern, setze ich Cloudflare Web Analytics ein. Empfänger ist die
+        Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. Ein Skript von
         <code>static.cloudflareinsights.com</code> schickt bei jedem Seitenaufruf an
         <code>cloudflareinsights.com</code>:
       </p>
@@ -286,14 +288,14 @@
         IP-Adressen und nichts, woran Sie zu erkennen wären.
       </p>
       <p>
-        <b>Nicht mitgezählt werden:</b> Hängen Sie <code>?nocount</code> an eine Adresse dieser
-        Website an (zum Beispiel <a href="../../?nocount"><code>ariadnensd.com/?nocount</code></a
-        >). Ihr Browser merkt sich das im
-        <code>localStorage</code> (<code>ariadne-nsd.setting.nocount</code>) und lädt das Skript
-        danach nicht mehr; <code>?count</code> hebt das wieder auf. Ein Werbe- oder Skriptblocker
-        hat dieselbe Wirkung. Sendet Ihr Browser das Signal „Global Privacy Control“ oder „Do Not
-        Track“, wird das Skript ebenfalls nicht geladen. Auf dieser Datenschutzerklärung selbst
-        werden keine Seitenaufrufe gezählt. Weitere Informationen:
+        <b>Nicht mitgezählt werden:</b> Rufen Sie einmal
+        <a href="../../?nocount"><code>ariadnensd.com/?nocount</code></a> auf. Ihr Browser merkt
+        sich das im <code>localStorage</code> (<code>ariadne-nsd.setting.nocount</code>) und lädt
+        das Skript danach auf keiner Seite dieser Website mehr;
+        <a href="../../?count"><code>ariadnensd.com/?count</code></a> hebt das wieder auf. Ein
+        Werbe- oder Skriptblocker hat dieselbe Wirkung. Sendet Ihr Browser das Signal „Global
+        Privacy Control“ oder „Do Not Track“, wird das Skript ebenfalls nicht geladen. Auf dieser
+        Datenschutzerklärung selbst werden keine Seitenaufrufe gezählt. Weitere Informationen:
         <a href="https://www.cloudflare.com/de-de/privacypolicy/"
           >Datenschutzerklärung von Cloudflare</a
         >.
@@ -301,18 +303,18 @@
       <h2 id="email">5. E-Mail</h2>
       <p>
         Wenn Sie an <code>report@ariadnensd.com</code> schreiben, leitet Cloudflare Email Routing
-        die Nachricht an ein Postfach bei Gmail (Google LLC, USA) als Empfänger weiter. Ich verwende
-        Ihre E-Mail-Adresse und Ihre Nachricht nur, um Ihr Anliegen zu bearbeiten und Ihnen zu
-        antworten. Ich lösche den Schriftwechsel sechs Monate nach der letzten Nachricht, auf Ihren
-        Wunsch auch früher. Weitere Informationen:
+        (Cloudflare, Inc., USA) die Nachricht an ein Gmail-Postfach bei der Google LLC (USA) weiter.
+        Beide Unternehmen sind Empfänger. Ich verwende Ihre E-Mail-Adresse und Ihre Nachricht nur,
+        um Ihr Anliegen zu bearbeiten und Ihnen zu antworten. Ich lösche den Schriftwechsel sechs
+        Monate nach der letzten Nachricht, auf Ihren Wunsch unverzüglich. Weitere Informationen:
         <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.
       </p>
       <h2 id="transfers">6. Wo die Daten verarbeitet werden</h2>
       <ul>
         <li><b>USA:</b> GitHub, Cloudflare und Google verarbeiten Daten in den USA.</li>
         <li>
-          <b>Republik Korea:</b> Ich lebe in der Republik Korea und sehe dort die Statistik und die
-          E-Mails ein.
+          <b>Republik Korea:</b> Ich lebe in der Republik Korea und sehe dort die Summen der
+          Statistik und die E-Mails ein.
         </li>
       </ul>
       <p>
@@ -330,8 +332,8 @@
         die Seiten jedoch technisch nicht abrufen.
       </p>
       <p>
-        <b>Sicherheit:</b> Auf die E-Mails habe nur ich Zugriff. Von der Besuchsstatistik sehen auch
-        die KI-Assistenten nur zusammengefasste Zahlen (Abschnitt 4). Meine Konten bei GitHub,
+        <b>Sicherheit:</b> Auf das Postfach habe nur ich Zugriff. Von der Besuchsstatistik sehen
+        auch die KI-Assistenten nur zusammengefasste Zahlen (Abschnitt 4). Meine Konten bei GitHub,
         Cloudflare und Google sind mit Zwei-Faktor-Authentifizierung geschützt.
       </p>
       <p>
@@ -358,6 +360,10 @@
         </li>
         <li>Meine Monatssummen der Besuchsstatistik: 24 Monate (Abschnitt 4).</li>
         <li>E-Mails: sechs Monate nach der letzten Nachricht, auf Wunsch kürzer (Abschnitt 5).</li>
+        <li>
+          Aufzeichnungen von Cloudflare über weitergeleitete E-Mails (etwa Absender, Empfänger und
+          Betreff): nach Angabe von Cloudflare 31 Tage (Abschnitt 5).
+        </li>
       </ul>
       <h2 id="rights">9. Ihre Rechte</h2>
       <p>
@@ -414,8 +420,8 @@
         <li>
           <b>Rechte:</b> Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17) und
           Einschränkung der Verarbeitung (Art. 18). Das Recht auf Datenübertragbarkeit (Art. 20)
-          besteht nur bei einer Verarbeitung aufgrund einer Einwilligung oder eines Vertrags; eine
-          solche Verarbeitung gibt es hier nicht.
+          besteht nur bei einer Verarbeitung aufgrund einer Einwilligung oder eines Vertrags. Es
+          gilt hier nicht, weil Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO ist.
         </li>
         <li>
           <b>Antwortfrist:</b> Ich antworte innerhalb eines Monats nach Eingang Ihres Antrags (Art.
@@ -478,8 +484,13 @@
           von mir in der Republik Korea eingesehen. GitHub, Cloudflare und Google sind nach dem
           Swiss-U.S. Data Privacy Framework zertifiziert, das der Bundesrat seit dem 15. September
           2024 als angemessen anerkennt. Die Republik Korea steht nicht auf der Liste der Staaten
-          mit angemessenem Datenschutz (Anhang 1 DSV); dort sehe nur ich personenbezogene Daten ein,
-          an Dritte in Korea gebe ich sie nicht weiter.
+          mit angemessenem Datenschutz (Anhang 1 der Datenschutzverordnung, DSV); dort sehe ich
+          personenbezogene Daten nur in den E-Mails ein, die Sie mir selbst senden, und gebe sie
+          nicht an Dritte in Korea weiter.
+        </li>
+        <li>
+          <b>Rechte:</b> Auskunft (Art. 25 DSG), Berichtigung (Art. 32 Abs. 1) sowie Löschung oder
+          Vernichtung und das Verbot einer bestimmten Datenbearbeitung (Art. 32 Abs. 2).
         </li>
         <li>
           <b>Antwortfrist:</b> Auskunft erteile ich innerhalb von 30 Tagen (Art. 25 DSG, Art. 18
@@ -488,8 +499,8 @@
         <li>
           <b>Aufsicht:</b> Sie können dem Eidgenössischen Datenschutz- und
           Öffentlichkeitsbeauftragten (EDÖB,
-          <a href="https://www.edoeb.admin.ch">edoeb.admin.ch</a>) eine Verletzung des Datenschutzes
-          melden.
+          <a href="https://www.edoeb.admin.ch">edoeb.admin.ch</a>) eine Verletzung der
+          Datenschutzvorschriften melden.
         </li>
       </ul>
       <h3 id="kr">Republik Korea</h3>
@@ -511,7 +522,7 @@
         </li>
         <li>
           <b>Automatische Erfassung und wie Sie sie ablehnen:</b> Es gibt keine Cookies.
-          Einstellungen und Dokumente auf Ihrem Gerät (Abschnitt 2) werden nicht übertragen und
+          Einstellungen und Dokumente in Ihrem Browser (Abschnitt 2) werden nicht übertragen und
           verschwinden, wenn Sie die Websitedaten löschen. Das Skript der Besuchsstatistik lehnen
           Sie mit <code>?nocount</code> ab (gespeichert unter
           <code>ariadne-nsd.setting.nocount</code>; Abschnitt 4).
@@ -567,12 +578,13 @@
               </td>
               <td>beim Aufruf einer Seite und beim Senden einer E-Mail, über das Netz</td>
               <td>
-                Adresse der Seite, zuvor besuchte Seite, Messwerte, IP-Adresse, Angaben zum Browser,
-                E-Mail
+                Adresse der Seite, zuvor besuchte Seite, Messwerte, IP-Adresse, Angaben zum Browser;
+                E-Mail-Adresse, Inhalt der E-Mail
               </td>
               <td>
-                Besuchsstatistik, DNS und Weiterleitung der E-Mails; einzelne Messwerte 7 Tage,
-                danach von Cloudflare festgelegte Dauer
+                Besuchsstatistik: einzelne Messwerte 7 Tage, danach eine Stichprobe für eine von
+                Cloudflare festgelegte Dauer; DNS: von Cloudflare festgelegte Dauer; Weiterleitung
+                der E-Mails: Aufzeichnungen 31 Tage
               </td>
             </tr>
             <tr>
@@ -619,8 +631,8 @@
         die Fassung mit dem Datum oben. Diese Erklärung gibt es mit demselben Inhalt auch auf
         <a href="../" hreflang="en">Englisch</a> und <a href="../ko/" hreflang="ko">Koreanisch</a>.
         Bei Abweichungen ist die englische Fassung maßgeblich, mit diesen Ausnahmen in Abschnitt 10:
-        für Deutschland und die Schweiz diese deutsche Fassung, für die Republik Korea die
-        koreanische.
+        für die Teile zu Deutschland und zur Schweiz diese deutsche Fassung, für den Teil zur
+        Republik Korea die koreanische.
       </p>
     </main>
   </body>
