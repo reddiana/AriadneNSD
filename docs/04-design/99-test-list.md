@@ -1986,11 +1986,11 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2461 | the three pages have the same sections in the same order, and one on the law by place of residence | - |
-| T-2462 | each page names its language, links the other two and the editor, and says the English text counts | - |
-| T-3174 | every page carries the parts for the EU, Germany, the UK, Switzerland and Korea, with the same number of items in each section | - |
+| T-2461 | 세 페이지는 같은 절을 같은 순서로 가지며, 사는 곳에 따른 법에 관한 절이 하나 있다 | - |
+| T-2462 | 각 페이지는 자기 언어를 밝히고, 다른 두 페이지와 편집기로 가는 링크를 두며, 영어 본문이 기준임을 알린다 | - |
+| T-3174 | 모든 페이지에 EU · 독일 · 영국 · 스위스 · 대한민국 부분이 있고, 절마다 항목 수가 같다 | - |
 | T-3040 | 머리에는 갤러리 · 튜토리얼 · 사용법처럼 큰 판의 그림 로고와 문자 로고가 있다 | - |
-| T-2463 | the controller is the operator’s name and report@ariadnensd.com; the only other addresses are GitHub’s and Cloudflare’s | - |
+| T-2463 | 책임자는 운영자의 이름과 report@ariadnensd.com이고, 다른 주소는 GitHub와 Cloudflare의 것뿐이다 | - |
 | T-2464 | 페이지는 다른 서버에 아무것도 요청하지 않고 방문 수 신호기도 싣지 않는다 | - |
 | T-2465 | 세 페이지는 같은 날짜를 단다 | - |
 | T-2460 | 도움말 › 개인정보 처리방침은 화면 언어의 페이지를 연다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
