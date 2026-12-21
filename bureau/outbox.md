@@ -2,7 +2,7 @@
 title: Outbox
 tags:
   - plan
-updated: 2026-12-20
+updated: 2026-12-22
 draft: false
 ---
 
@@ -54,6 +54,11 @@ draft: false
 - `pnpm --filter @ariadne-nsd/web doc-shots`를 PC에서 돌려, 클라우드에서 찍은 두 그림의 글꼴을 맞출지 → [[2026-12-05-10-docs-sync-ux]]
 
 ## 확인해 주세요
+
+### 2026-12-22, 0.12.1을 내며 Claude가 정한 것
+
+- 도움말 › 이 버전에서 바뀐 것의 0.12.1 문구(세 언어)를 여쭙지 않고 씀: 분명해진 개인정보 처리방침, 사이트의 큰 아이콘, 튜토리얼의 권리 · 라이선스 → `src/packages/editor/src/ui/messages.*.ts`, [[2026-12-21-03-muse-mails-license-privacy-hub]]
+- 아이폰 · 아이패드가 있으면 사이트를 홈 화면에 추가해 새 아이콘이 또렷한지 보기
 
 ### 2026-12-20, 주무시는 동안 맡기신 것
 
