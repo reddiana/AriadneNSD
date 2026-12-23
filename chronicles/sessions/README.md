@@ -257,3 +257,4 @@ updated: 2026-12-02
 - [[2026-12-21-02-privacy-policy|2026-12-21 회의실: 개인정보 처리방침을 실제 운영과 맞추기]]
 - [[2026-12-21-03-muse-mails-license-privacy-hub|2026-12-21 상황실: 뮤즈의 메일 다섯 통, 튜토리얼 라이선스와 개인정보 처리방침, 0.12.2]]
 - [[2026-12-23-01-mail-herdr-oer-commons|2026-12-23 상황실: 메일, herdr 검토, OER Commons 게재]]
+- [[2026-12-23-02-claude-skills-hunt|2026-12-23 상황실: Claude Skills Hunt 무료 런치]]
