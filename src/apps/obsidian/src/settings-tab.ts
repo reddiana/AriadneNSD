@@ -22,6 +22,10 @@ export class NsSettingTab extends PluginSettingTab {
 
   // `display` is the stable hook across supported Obsidian versions; `getSettingDefinitions` needs 1.13.
   override display(): void {
+    this.draw();
+  }
+
+  private draw(): void {
     const { containerEl } = this;
     containerEl.empty();
     const locale = this.locale();
@@ -46,8 +50,7 @@ export class NsSettingTab extends PluginSettingTab {
           dropdown.setValue(row.value).onChange((text) => {
             this.settings.set(row.id, settingValue(spec, text));
             // The screen language names the rows: draw them again in it.
-            // eslint-disable-next-line @typescript-eslint/no-deprecated -- see `display` above
-            this.display();
+            this.draw();
           });
         });
       }

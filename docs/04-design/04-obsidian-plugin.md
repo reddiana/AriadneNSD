@@ -3,7 +3,7 @@ title: Obsidian 플러그인
 tags:
   - design
 status: 초안
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 # Obsidian 플러그인
@@ -143,12 +143,14 @@ sequenceDiagram
 
 - 플러그인 id는 `ariadne-nsd`, 이름은 `AriadneNSD`다. 이름에 설명을 붙여 보여야 하는 곳에서는 `AriadneNSD: NS Diagram Editor`로 표기한다 → [[dr-0005-product-name|DR-0005]]
 - `manifest.json`의 원본은 `src/apps/obsidian/`에 둔다. 저장소 맨 위에 그 사본과 `versions.json`(플러그인 버전 → 최소 Obsidian 버전)을 둔다. Obsidian 커뮤니티 플러그인 목록이 저장소 맨 위의 `manifest.json`을 읽기 때문이다. 원본 · 사본 · `versions.json` · `package.json`의 버전이 어긋나면 단위 테스트가 실패한다(CI의 `pnpm check`).
-- **빌드:** Vite의 라이브러리 모드로 CommonJS 한 파일 `main.js`를 만든다. `obsidian` · `electron` · `@codemirror/*` · `@lezer/*`는 Obsidian이 주므로 싣지 않는다. `pnpm --filter @ariadne-nsd/obsidian build`가 `src/apps/obsidian/dist/`에 세 파일을 만든다. 써 보려면 `pnpm --filter @ariadne-nsd/obsidian dev "<볼트 폴더>"`가 빌드해 그 볼트의 `.obsidian/plugins/ariadne-nsd/`에 넣는다.
+- **빌드:** Vite의 라이브러리 모드로 CommonJS 한 파일 `main.js`를 만든다. `obsidian` · `electron` · `@codemirror/*` · `@lezer/*`는 Obsidian이 주므로 싣지 않는다. `pnpm --filter @ariadne-nsd/obsidian build`가 `src/apps/obsidian/dist/`에 세 파일을 만든다. Release에는 세 파일뿐이라, 번들한 소프트웨어(React · fflate · HarfBuzz)와 글꼴의 라이선스 전문은 `main.js` 맨 위의 주석에 넣는다(`scripts/licenses.mjs`). 써 보려면 `pnpm --filter @ariadne-nsd/obsidian dev "<볼트 폴더>"`가 빌드해 그 볼트의 `.obsidian/plugins/ariadne-nsd/`에 넣는다.
 - **버전:** 플러그인만의 번호(0.1.0부터, SemVer). 셸마다 자기 번호를 가지므로 웹 · skill의 번호, 번들하는 패키지(`core` · `editor` · `fonts`)의 버전과 따로 가고, 그 패키지의 버전이 오르면 다음 판에 오른다 → [[0063-versions-per-shell-and-core|ADR-0063]] · [[0064-version-per-package|ADR-0064]]. `pnpm --filter @ariadne-nsd/obsidian version-plugin 0.2.0`이 원본 · `package.json` · 맨 위 사본 · `versions.json`을 함께 고친다. 최소 Obsidian 버전은 1.8.7(`getLanguage()`가 이 판부터)이고, 첫 판은 데스크톱 전용(`isDesktopOnly`)이다.
 - **Release:** 태그는 버전 그대로(`0.1.0`, `v` 없음. Obsidian과 BRAT는 태그가 `manifest.json`의 버전과 같은 Release에서 파일을 받는다). Release를 펴내면 워크플로(`.github/workflows/release.yml`)가 `v`로 시작하지 않는 태그에 `main.js` · `manifest.json` · `styles.css`를 올린다. 플러그인의 Release는 "Set as the latest release"를 끄고 낸다.
 - **BRAT 베타:** BRAT는 저장소의 Release 가운데 semver가 가장 높은 것(웹의 `v0.9.x`)을 고르므로, BRAT에 추가할 때 버전 칸에 플러그인의 태그(`0.1.0`)를 적어 판을 고정한다. 새 판은 자동으로 받지 않는다.
 
-> [!info] 미완성: 커뮤니티 플러그인 목록에 등록하는 절차. 등록하기로 할 때 플러그인 전용 저장소에 Release를 내는 안을 다시 본다 → [[0062-obsidian-plugin-build-and-release|ADR-0062]]
+- **커뮤니티 플러그인 목록의 자동 검토:** 목록은 Release마다 manifest · 소스 코드 · 빌드를 검사하고, 오류가 있으면 Obsidian 안에서 설치되지 않는다. 그래서 콘솔에는 `warn` · `error` · `debug`만 쓰고, ESLint 규칙을 주석으로 끄지 않고 설정(`src/eslint.config.js`)에서 허용한다.
+
+> [!info] 미완성: 커뮤니티 플러그인 목록에 아직 등록하지 않았다. 베타로 등록한다 → [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]. Release를 플러그인 전용 저장소에 낼지는 등록하기 전에 정한다 → [[0062-obsidian-plugin-build-and-release|ADR-0062]]
 
 ## 7. Obsidian 새 버전에서 확인할 것
 
@@ -173,7 +175,7 @@ sequenceDiagram
 | `pending-inserts.ts` · `paths.ts` | 넣을 자리의 기억, 파일 이름 · 삽입 텍스트(2장) |
 | `appearance.ts` · `fonts.ts` · `messages.ts` | 밝기와 UI 글꼴(5장), `main.js`에 실은 글꼴과 wasm, 플러그인의 문구(영어 · 한국어 · 독일어) |
 | `plugin-version.ts` | 플러그인의 버전: 빌드 때 `manifest.json`에서 읽어 `editor`에 `shellVersion`으로 넘긴다. 도움말 › "AriadneNSD에 대하여"(`help.about`)에 core · editor 버전과 함께 보인다(6장, [[0063-versions-per-shell-and-core\|ADR-0063]] · [[0064-version-per-package\|ADR-0064]]) |
-| `scripts/` | 실을 글꼴 · wasm의 가상 모듈(`assets.mjs`), 버전 올리기와 맨 위 사본(`version.mjs` · `release-files.mjs`), 볼트에 넣어 써 보기(`install-to-vault.mjs`) |
+| `scripts/` | 실을 글꼴 · wasm의 가상 모듈(`assets.mjs`), 라이선스 주석(`licenses.mjs`), 버전 올리기와 맨 위 사본(`version.mjs` · `release-files.mjs`), 볼트에 넣어 써 보기(`install-to-vault.mjs`) |
 
 ## 미결정 사항
 

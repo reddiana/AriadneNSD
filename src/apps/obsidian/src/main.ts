@@ -196,7 +196,6 @@ export default class AriadneNsdPlugin extends Plugin {
       this.logLines.shift();
     }
     // Obsidian's developer console is where a plugin's user can look (Ctrl+Shift+I).
-    // eslint-disable-next-line no-console -- the only log a plugin has
     console.warn(`[AriadneNSD] ${line}`);
   }
 

@@ -8,6 +8,7 @@ import type { Plugin } from 'vite';
 import { defineConfig } from 'vite';
 
 import { embeddedAssets } from './scripts/assets.mjs';
+import { licenseComment } from './scripts/licenses.mjs';
 
 const here = (path: string): string => fileURLToPath(new URL(path, import.meta.url));
 
@@ -24,11 +25,26 @@ function releaseFiles(): Plugin {
   };
 }
 
+/** Puts the licenses of the bundled software and font at the top of main.js, after minifying. */
+function licenses(): Plugin {
+  return {
+    name: 'ariadne-nsd-obsidian-licenses',
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      for (const file of Object.values(bundle)) {
+        if (file.type === 'chunk') {
+          file.code = licenseComment() + file.code;
+        }
+      }
+    },
+  };
+}
+
 /** Obsidian gives these to the plugin at run time; they are not bundled. */
 const external = ['obsidian', 'electron', /^@codemirror\//, /^@lezer\//];
 
 export default defineConfig({
-  plugins: [embeddedAssets(), releaseFiles()],
+  plugins: [embeddedAssets(), licenses(), releaseFiles()],
   logLevel: 'warn',
   define: { 'process.env.NODE_ENV': JSON.stringify('production') },
   build: {
