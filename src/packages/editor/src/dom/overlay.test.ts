@@ -405,13 +405,20 @@ describe('fieldBox: where the inline editor opens', () => {
       caseBlock('c1', [arm('a1', '1', [proc('p3')])], null),
     ]);
 
-  it('T-0658: a process block covers its box; a control block covers only its header', () => {
+  it('T-0658: a process block covers its box; an If only the room around its condition', () => {
     const { layout } = overlayOf(content());
     expect(fieldBox(layout, { kind: 'block', block: 'p0' })).toEqual(boxOf(layout, 'p0'));
     const node = layout.nodes.find((n) => n.kind === 'if' && n.id === 'i1');
     const head = node !== undefined && 'head' in node ? node.head : null;
-    expect(head).not.toBeNull();
-    expect(fieldBox(layout, { kind: 'block', block: 'i1' })).toEqual(head);
+    if (head === null) throw new Error('no header');
+    const field = fieldBox(layout, { kind: 'block', block: 'i1' });
+    if (field === null) throw new Error('no field');
+    expect(field.x).toBeGreaterThan(head.x);
+    expect(field.x + field.width).toBeLessThan(head.x + head.width);
+    // The label row under the condition stays in sight.
+    expect(field.y + field.height).toBeLessThanOrEqual(
+      head.y + head.height - geometry['size.if-label'],
+    );
     expect(fieldBox(layout, { kind: 'block', block: 'nope' })).toBeNull();
   });
 

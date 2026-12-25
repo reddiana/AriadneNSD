@@ -4,6 +4,7 @@ import { blockFont } from '@ariadne-nsd/fonts';
 
 import { geometry } from '../layout/geometry';
 import { foldedDotsRoom } from '../layout/layout';
+import { centeredTextAt } from '../layout/text-place';
 import type { Box, BranchLabel, LayoutNode, LayoutResult, PlacedText } from '../layout/types';
 import type { Id, TextKind } from '../model/types';
 import { fontSizes, lineHeight } from '../text/measure-text';
@@ -36,8 +37,6 @@ const structureWidth = 1;
 /** The radius of the `∅` circle: 7px across, the slash 1px beyond it on each side (UX E1). */
 const emptyRadius = 3.5;
 const emptyStrokeWidth = 1.1;
-/** The condition text sits this much higher than block text (the prototype's drawing). */
-const conditionRaise = 2;
 const band = geometry['size.band'];
 const bandTextX = geometry['size.band-text-x'] + geometry['size.band-icon-room'];
 const foldEdge = geometry['size.fold-edge'];
@@ -539,7 +538,7 @@ function parallel(ctx: Painter, node: Extract<LayoutNode, { kind: 'parallel' }>)
     [right, bottom.y],
     [right - cut, end],
   ]);
-  const x = box.x + box.width / 2;
+  const at = centeredTextAt(node);
   highlightedLines(ctx, node.text).forEach((runs, index) => {
     if (runs.length === 0) {
       return;
@@ -547,8 +546,8 @@ function parallel(ctx: Painter, node: Extract<LayoutNode, { kind: 'parallel' }>)
     ctx.elements.push({
       kind: 'text',
       blockId: node.id,
-      x,
-      y: baseline(top.y + padY, index),
+      x: at.x,
+      y: baseline(at.top, index),
       anchor: 'middle',
       fontSize: fontSizes.body,
       fill: ctx.colors['text.primary'],
@@ -567,7 +566,7 @@ function ifHead(ctx: Painter, node: Extract<LayoutNode, { kind: 'if' }>): void {
     [node.splitX, head.y + head.height],
     [head.x + head.width, head.y],
   ]);
-  condition(ctx, node.id, node.text, head, node.splitX, ctx.colors['text.primary']);
+  condition(ctx, node);
   branchLabel(ctx, node.id, node.yes, head, 'start');
   branchLabel(ctx, node.id, node.no, head, 'end');
 }
@@ -600,7 +599,7 @@ function caseHead(ctx: Painter, node: Extract<LayoutNode, { kind: 'case' }>): vo
       ]);
     }
   }
-  condition(ctx, node.id, node.text, head, defaultX, ctx.colors['text.primary']);
+  condition(ctx, node);
   for (const column of columns) {
     // Arm labels go on the left of their cell, the default's on the right (UX Q25).
     branchLabel(ctx, node.id, column.label, head, column.isDefault ? 'end' : 'start');
@@ -611,30 +610,21 @@ function caseHead(ctx: Painter, node: Extract<LayoutNode, { kind: 'case' }>): vo
  * The condition is centered over the diagonals' vertex but kept inside the header's padding.
  * A background-colored halo hides the diagonals where a long condition touches them (UX BH1).
  */
-function condition(
-  ctx: Painter,
-  blockId: Id,
-  text: PlacedText,
-  head: Box,
-  vertexX: number,
-  fill: string,
-): void {
+function condition(ctx: Painter, node: Extract<LayoutNode, { kind: 'if' | 'case' }>): void {
   const colors = ctx.colors;
-  const half = text.width / 2;
-  const x = Math.min(Math.max(vertexX, head.x + half + padX), head.x + head.width - half - padX);
-  const top = head.y + padY - conditionRaise;
-  highlightedLines(ctx, text).forEach((runs, index) => {
+  const { x, top } = centeredTextAt(node);
+  highlightedLines(ctx, node.text).forEach((runs, index) => {
     if (runs.length === 0) {
       return;
     }
     ctx.elements.push({
       kind: 'text',
-      blockId,
+      blockId: node.id,
       x,
       y: baseline(top, index),
       anchor: 'middle',
       fontSize: fontSizes.body,
-      fill,
+      fill: colors['text.primary'],
       runs,
       halo: { color: colors['block.branch'], width: geometry['size.text-halo'] },
     });

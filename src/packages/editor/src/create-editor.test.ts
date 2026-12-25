@@ -565,7 +565,9 @@ describe('the inline editor on headers and call blocks (03-editor 3.4)', () => {
     key(textarea, { key: 'Enter' });
     await tick();
     expect(handle.state().editing?.isRejected).toBe(true);
-    expect(textarea.classList.contains('ans-is-rejected')).toBe(true);
+    expect(host.querySelector('.ans-field-frame')?.classList.contains('ans-is-rejected')).toBe(
+      true,
+    );
     expect(textarea.style.display).toBe('block');
     key(textarea, { key: 'Escape' });
     await tick();
