@@ -50,6 +50,9 @@ const opNames = [
   'insertBranch',
   'deleteBranch',
   'moveBranch',
+  // Twice: it succeeds only on an If or a one-arm Case with a default, about one try in eight,
+  // and listed once it sometimes fell under the floor of T-0171 (50 successes in 300 runs).
+  'convert',
   'convert',
   'addFold',
   'addFold',
