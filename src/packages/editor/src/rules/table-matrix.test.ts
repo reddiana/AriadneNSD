@@ -8,8 +8,8 @@ import type { TestEngine } from '../engine-test-support';
 import { arm, caseBlock, contentOf, proc, testEngine } from '../engine-test-support';
 import type { SelectionKind } from '../state/selection';
 import { defaultFormatter, viewCommands } from '../ui/command-view';
-import { contextMenuItems } from '../ui/context-menu';
-import type { DropdownItem } from '../ui/dropdown';
+import type { ContextLine } from '../ui/context-menu-model';
+import { contextMenuModel, shownMoves, stripKinds } from '../ui/context-menu-model';
 import {
   after,
   bodyOf,
@@ -591,26 +591,60 @@ function shownFor(row: string, words: string): ReadonlyArray<string> {
   if (words === '거절' || words.startsWith('거절(')) {
     return [];
   }
-  // Above a header nothing is inserted; a copied diagram is pasted there all the same.
-  if (words.includes('(위는 거절)') && !words.includes('다이어그램을 복사했으면')) {
+  // Above a header nothing is inserted or pasted. A copied diagram goes in the same place with
+  // either paste, so the menu has the one.
+  if (words.includes('(위는 거절)')) {
     return all.filter((id) => !isAbove(id));
   }
   return all;
 }
 
-/** The ids of the commands of a context menu, those of its submenus too. */
-const idsIn = (items: ReadonlyArray<DropdownItem>): ReadonlyArray<string> =>
-  items.flatMap((item) => (item.kind === 'command' ? [item.command.id] : idsIn(item.items)));
+/** The ids of the commands of a line of the context menu, those of its submenu too. */
+const idsIn = (line: ContextLine): ReadonlyArray<string> => {
+  switch (line.kind) {
+    case 'command':
+      return [line.command.id];
+    case 'move':
+      return line.commands.map((command) => command.id);
+    case 'submenu':
+      return line.items.flatMap((item) => (item.kind === 'command' ? [item.command.id] : []));
+  }
+};
 
-/** The commands the context menu shows for a kind of selection, as the UI builds it. */
-const menuFor = (engine: TestEngine, kind: SelectionKind): ReadonlyArray<string> =>
-  idsIn(
-    contextMenuItems(
-      viewCommands(engine.registry, defaultFormatter('en')),
+/**
+ * The commands the context menu has for a kind of selection, as the UI builds it: its icons, its
+ * buttons and its lines. Every command is taken to apply, since the menu leaves out the others.
+ */
+const menuFor = (engine: TestEngine, kind: SelectionKind): ReadonlyArray<string> => {
+  const commands = viewCommands(engine.registry, defaultFormatter('en')).map((command) => ({
+    ...command,
+    isEnabled: true,
+  }));
+  return [false, true].flatMap((isAbove) => {
+    const { strip, tiles, groups } = contextMenuModel({
+      commands,
       kind,
-      (submenu) => submenu,
-    ),
-  );
+      faces: new Map(),
+      isAbove,
+      moves: shownMoves(commands, kind),
+      submenuTitle: (submenu) => submenu,
+      wrapTitle: '',
+    });
+    const icons = stripKinds.flatMap((one) =>
+      (['below', 'above', 'wrap'] as const).flatMap(
+        (mode) => strip?.commandOf(one, mode, false)?.id ?? [],
+      ),
+    );
+    return [...icons, ...tiles.map((command) => command.id), ...groups.flat().flatMap(idsIn)];
+  });
+};
+
+/**
+ * On a branch label a block to insert makes a new branch. The menu has the two buttons for a new
+ * branch in place of the icons (UX CM2); a control block goes in with the toolbar and the keys.
+ */
+const hasBranchButtons = (row: string, column: string): boolean =>
+  row.startsWith('삽입') && column === '분기 라벨';
 
 const menuCases = Object.keys(commandsOf).flatMap((row) =>
   Object.keys(kindOf).map((column) => ({ row, column, name: `${row} × ${column}` })),
@@ -627,8 +661,15 @@ describe('the context menu shows the commands of the matrix (UX TG6)', () => {
     ({ row, column }) => {
       const engine = rulesEngine();
       const kind = kindOf[column];
+      // The moves a label shows depend on how its branches lie (UX CM2): here side by side.
+      if (kind === 'branchLabel') engine.select({ kind, branch: id('k1r') });
       const shown = shownFor(row, cellOf(matrix, row, column));
       const menu = kind === undefined ? [] : menuFor(engine, kind);
+      if (hasBranchButtons(row, column)) {
+        expect(menu).toEqual(expect.arrayContaining(['branch.insertBefore', 'branch.insert']));
+        expect(menu.filter((one) => one.startsWith('block.insert'))).toEqual([]);
+        return;
+      }
       for (const id of commandsOf[row] ?? []) {
         expect(engine.registry.has(id), id).toBe(true);
         expect(menu.includes(id), `${id} on ${column}`).toBe(shown.includes(id));

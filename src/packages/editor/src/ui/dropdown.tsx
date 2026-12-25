@@ -6,12 +6,20 @@ import type { KeyboardEvent, ReactElement } from 'react';
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 
 import type { CommandView } from './command-view';
+import type { ToolbarBlockKind } from './engine-api';
+import { BlockIcon } from './icons';
 import { displayKey, menuKey } from './keys';
 import { listKeyOf } from './list-keys';
 import { useChrome } from './use-engine';
 
 export type DropdownItem =
-  | { readonly kind: 'command'; readonly group: number; readonly command: CommandView }
+  | {
+      readonly kind: 'command';
+      readonly group: number;
+      readonly command: CommandView;
+      /** The block whose picture stands before the title, in place of the check mark (UX TB5). */
+      readonly icon?: ToolbarBlockKind | null;
+    }
   | {
       readonly kind: 'submenu';
       readonly group: number;
@@ -166,9 +174,13 @@ export function Dropdown({
                     onDone();
                   }}
                 >
-                  <span className="ans-check" aria-hidden="true">
-                    {command.checked === true ? '✓' : ''}
-                  </span>
+                  {item.icon ? (
+                    <BlockIcon kind={item.icon} />
+                  ) : (
+                    <span className="ans-check" aria-hidden="true">
+                      {command.checked === true ? '✓' : ''}
+                    </span>
+                  )}
                   <span className="ans-title">{command.title}</span>
                   {key !== null && <kbd>{displayKey(key)}</kbd>}
                 </button>

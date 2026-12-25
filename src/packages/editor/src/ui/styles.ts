@@ -93,6 +93,9 @@ export const chromeCss = `
 }
 .ans-item .ans-check { width: 12px; flex: none; }
 .ans-item .ans-title { flex: 1; white-space: nowrap; }
+/* A block's picture in place of the check mark (UX TB5); the title keeps its place near it. */
+.ans-item > .ans-block-icon { flex: none; margin-right: -8px; }
+.ans-item[aria-disabled='true'] > .ans-block-icon { opacity: 0.45; }
 .ans-item kbd, .ans-item .ans-more { margin-left: auto; white-space: nowrap; }
 
 .ans-toolbar {
@@ -259,6 +262,70 @@ export const chromeCss = `
 
 .ans-context-menu { position: fixed; z-index: 25; }
 .ans-context-menu > .ans-dropdown { top: 0; left: 0; margin: 0; }
+/* The strip of block icons and the list of the context menu, one on each side of the pointer. Both
+   are in one grid cell, so the menu's box goes round them; what is between them is the diagram's. */
+.ans-context-menu[role='menu'] {
+  display: grid; justify-items: start; align-items: start; pointer-events: none;
+}
+.ans-context-menu > :is(.ans-strip, .ans-context-list) {
+  position: relative; grid-area: 1 / 1; pointer-events: auto;
+}
+.ans-context-menu > .ans-context-list { width: max-content; min-width: 300px; max-width: calc(100vw - 8px); }
+.ans-context-menu > .ans-strip { width: min(372px, 100vw - 8px); min-width: 0; }
+.ans-context-group { list-style: none; margin: 0; padding: 0; }
+.ans-context-list .ans-item { min-height: 26px; }
+.ans-context-list .ans-item:focus { background: var(--ui-accent-soft); outline: none; }
+.ans-strip-icons { display: grid; gap: 2px; }
+.ans-context-menu .ans-strip-icon {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  height: 34px; min-width: 0; padding: 2px; background: none; border: 0; border-radius: 4px;
+  font-size: 12px; line-height: 14px; cursor: default; touch-action: none;
+}
+/* A long German name goes on in a second line. */
+.ans-strip-icon span { max-width: 100%; hyphens: auto; overflow-wrap: anywhere; }
+/* The pointer moves the focus, so what has it is lit however it got there. */
+.ans-context-menu :is(.ans-strip-icon, .ans-tile):focus {
+  background: var(--ui-accent-soft); outline: 1px solid var(--ui-accent); outline-offset: -1px;
+}
+.ans-strip-icon[aria-disabled='true'] { opacity: 0.35; }
+.ans-strip-foot { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 2px; }
+.ans-strip-hint {
+  display: flex; gap: 8px; margin-left: auto; padding-right: 6px; min-width: 0;
+  color: var(--ui-muted); font-size: 12px; white-space: nowrap;
+}
+.ans-strip-note { padding-left: 6px; color: var(--ui-muted); font-size: 12px; }
+.ans-switch {
+  display: inline-flex; flex: none; border: 1px solid var(--ui-line); border-radius: 5px; overflow: hidden;
+}
+.ans-switch button {
+  height: 24px; padding: 0 9px; background: none; border: 0; font-size: 12px; white-space: nowrap; cursor: default;
+}
+.ans-switch button + button { border-left: 1px solid var(--ui-line); }
+.ans-switch button:hover { background: var(--ui-accent-soft); }
+.ans-switch button:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: -2px; }
+.ans-switch button[aria-checked='true'] { background: var(--ui-accent); color: var(--ui-panel); }
+.ans-move { display: flex; align-items: center; gap: 4px; min-height: 26px; padding: 0 8px; }
+.ans-move .ans-title { flex: 1; }
+.ans-move > div { display: flex; gap: 4px; }
+.ans-way {
+  width: 32px; height: 24px; padding: 0; background: none; border: 1px solid var(--ui-line);
+  border-radius: 4px; cursor: default;
+}
+.ans-way:focus {
+  background: var(--ui-accent-soft); border-color: var(--ui-accent); outline: none;
+}
+.ans-way[aria-disabled='true'] { opacity: 0.35; }
+.ans-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.ans-context-menu .ans-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px;
+  background: none; border: 0; border-radius: 4px; font-size: 12px; line-height: 16px; cursor: default;
+}
+@media (pointer: coarse) {
+  .ans-context-menu .ans-strip-icon { height: auto; min-height: 46px; justify-content: start; padding: 6px 0 2px; font-size: 11px; }
+  .ans-context-list .ans-item { min-height: 36px; }
+  .ans-switch button { height: 32px; padding: 0 12px; }
+  .ans-way { width: 40px; height: 32px; }
+}
 .ans-picker-title { padding: 4px 8px 6px; color: var(--ui-muted); font-size: 12px; }
 
 .ans-backdrop[data-kind='dialog'] .ans-modal { width: min(460px, 100%); }

@@ -3,7 +3,7 @@ title: Daedalus Memory
 permalink: bureau/project-memory
 tags:
   - plan
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 # Daedalus Memory
@@ -23,6 +23,7 @@ updated: 2026-12-25
 
 | 결정 | 정한 곳 | 지금 | 커밋 |
 | --- | --- | --- | --- |
+| 우클릭 메뉴의 블록 아이콘 띠와 감싸기 ▾ 목록의 아이콘(web 0.13.1). 남은 확인(스크린 리더 · 손가락 끌기 · Obsidian)은 [[backlog]] | [[ux-decisions\|CM2 · TB5]] | main에 있음, push 전 (2026-12-26) | `e343b66` |
 
 ## 긴 작업 대기열
 

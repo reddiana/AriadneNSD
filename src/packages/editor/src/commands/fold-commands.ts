@@ -12,7 +12,7 @@ import {
   removeFold,
 } from '@ariadne-nsd/core';
 
-import type { CommandSpec } from '../contracts';
+import type { CommandSpec, ContextTitle } from '../contracts';
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import type { DocIndex } from '../model/doc-index';
@@ -170,6 +170,26 @@ function foldNotice(session: EditorSession, target: FoldTarget, close: boolean):
   }
 }
 
+/** What the context menu calls folding or unfolding a target: it says what, as it goes up (C1). */
+function foldTitle(index: DocIndex, view: View, target: FoldTarget): ContextTitle | null {
+  const way = target.items.some((item) => isClosed(view, item)) ? 'open' : 'close';
+  const { of, isSelected } = target;
+  switch (of.kind) {
+    case 'call':
+      return { title: `command.view.fold.${way}.call` };
+    case 'branch':
+      return { title: `command.view.fold.${way}.branch` };
+    case 'fold':
+      return { title: `command.view.fold.${way}.${isSelected ? 'region' : 'outerRegion'}` };
+    case 'block': {
+      const kind = index.blocks.get(of.block)?.block.kind;
+      return kind === undefined || !isControlKind(kind)
+        ? null
+        : { title: `command.view.fold.${way}.${isSelected ? 'named' : 'outer'}`, of: kind };
+    }
+  }
+}
+
 /** Makes the fold commands. */
 export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
   const { session } = deps;
@@ -244,6 +264,10 @@ export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
     },
     menu: { menu: 'view', group: 1, order: 1 },
     row: rows.fold,
+    contextTitle: (state) => {
+      const [target] = targetsOf(state.selection);
+      return target === undefined ? null : foldTitle(index(), state.doc.view, target);
+    },
   });
 
   const openSpec = spec('view.fold.open', {

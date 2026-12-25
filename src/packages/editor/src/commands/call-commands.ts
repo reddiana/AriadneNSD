@@ -409,6 +409,8 @@ export function callCommands(ctx: CommandContext) {
     context: ['blocks', 'peek'],
     // On a call by name the context menu has "Method 만들기" instead.
     inContext: (state) => !isNamedCall(state),
+    contextTitle: ({ selection }) =>
+      selection?.kind === 'peek' ? { title: 'command.call.goTo.edit' } : null,
   });
 
   return { insertCallSpecs, setTargetSpec, makeMethodSpec, inlineMethodSpec, goToSpec };
