@@ -10,6 +10,8 @@
 // elements.
 import type { RenderedSvg } from '@ariadne-nsd/core';
 
+import { parseMarkup, parseSvgParts } from './parse-markup';
+
 const svgNamespace = 'http://www.w3.org/2000/svg';
 
 /** The whole markup of a rendering, as the document layer holds it. */
@@ -117,7 +119,9 @@ export class DocumentLayer {
   }
 
   private drawWhole(svg: RenderedSvg, parts: { head: string; lines: string[] } | null): void {
-    this.container.innerHTML = drawingMarkup(svg);
+    this.container.replaceChildren(
+      ...parseMarkup(this.container.ownerDocument, drawingMarkup(svg)),
+    );
     this.content = svg.content;
     this.drawn = null;
     const root = this.container.firstElementChild;
@@ -251,9 +255,7 @@ export class DocumentLayer {
     if (lines.length === 0) {
       return [];
     }
-    const scratch = this.container.ownerDocument.createElementNS(svgNamespace, 'g');
-    scratch.innerHTML = lines.join('\n');
-    const elements = [...scratch.children];
+    const elements = parseSvgParts(this.container.ownerDocument, lines.join('\n'));
     return elements.length === lines.length ? elements : null;
   }
 }
