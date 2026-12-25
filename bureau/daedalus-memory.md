@@ -50,7 +50,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 홍보: Mastodon 승인 · AlternativeTo 검토 · 페이스북 그룹 승인 · Reddit 이의 신청의 답을 기다림, awesome PR #6은 1월 초 다시 봄. Show HN · X 링크 답글은 하지 않고 Reddit 새 글은 정지가 풀리기 전엔 없음 → [[promotion]] (2026-12-13)
 - [ ] 리트코드 초보자 시험(Two Sum)을 LeetCode 풀이 글 · YouTube Shorts(AriadneNSD 채널) · X · Bluesky에 2026-12-20 올림. 다음은 네 곳의 반응을 보고 나머지 네 문제 · velog로 갈지 정함, Shorts 저작권 검사 결과도 확인 → [[promotion#리트코드 초보자 (2026-12-15)]] (2026-12-20)
 - [ ] YouTube Shorts: 영상 인증(관련 동영상에 필요)이 검토 중(보통 24시간, 승인되면 메일). 승인되면 관련 동영상을 고리로 걸기(힙 정렬 키보드 → 마우스 → 순서도 → Two Sum → 키보드). 다음 Shorts의 절차는 `src/apps/web/promo/README.md` → [[2026-12-25-01-shorts-comments-short-links]] (2026-12-25)
-- [ ] Claude Skills Hunt: 무료 런치를 2026-12-23 제출, 심사 중, 런치 날 2026-12-25(UTC). 심사 결과 메일을 보고, 런치 날 댓글을 확인 → [[promotion-log]] (2026-12-23)
+- [ ] Claude Skills Hunt: 2026-12-25 공개, 제작자 댓글 하나 올림. 런치가 끝난 뒤(2026-12-26 09:00 KST) 달린 댓글 · 추천 수를 확인 → [[promotion-log]] (2026-12-25)
 - [ ] ISTE 디렉터리(2026-12-22 뮤즈가 제출, 심사 대기, 승인 전엔 아무도 편집하지 않음) · MERLOT(뮤즈가 튜토리얼 등록 마침)이 [[promotion-log]]에 없음. 뮤즈에게 날짜 · 주소를 받아 적음 (2026-12-23)
 - [ ] Uneed: 무료 줄에 등록됨(2026-12-18, 뮤즈). 출시일 2027-09-16에 업보트 10 이상이면 게시 유지, 20 이상이면 do-follow → [[promotion-listings]] (2026-12-20)
 - [ ] Search Console "사용자가 선택한 표준이 없는 중복 페이지" 30개는 canonical을 넣기 전(12-07~12-12)에 크롤링된 것이라 해결된 것으로 봄. manual · privacy에도 canonical을 더함(배포 뒤). 2026-12-24 즈음 보고서를 다시 확인 → [[2026-12-17-02-search-console-duplicate]] (2026-12-17)
