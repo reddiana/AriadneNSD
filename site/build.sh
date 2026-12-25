@@ -46,6 +46,11 @@ else
     cp -r "$REPO/src/apps/web/dist/." "$QUARTZ_DIR/public/"
     mkdir -p "$QUARTZ_DIR/public/app" "$QUARTZ_DIR/public/manual" "$QUARTZ_DIR/public/gallery" "$QUARTZ_DIR/public/tutorial" "$QUARTZ_DIR/public/structorizer-alternative"
     cp "$REPO/site/app-redirect.html" "$QUARTZ_DIR/public/app/index.html"
+    for page in "$REPO"/site/short/*.html; do   # 짧은 주소 /s/<이름>
+      name=$(basename "$page" .html)
+      mkdir -p "$QUARTZ_DIR/public/s/$name"
+      cp "$page" "$QUARTZ_DIR/public/s/$name/index.html"
+    done
     cp -r "$REPO/src/apps/manual/dist/." "$QUARTZ_DIR/public/manual/"
     cp -r "$REPO/src/apps/gallery/dist/." "$QUARTZ_DIR/public/gallery/"
     cp -r "$REPO/src/apps/tutorial/dist/tutorial/." "$QUARTZ_DIR/public/tutorial/"
