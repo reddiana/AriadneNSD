@@ -18,15 +18,15 @@ status: 생성됨
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 503 | - | 555 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 346 | - | 381 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 347 | - | 382 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 155 | - | 236 |
 | [[#5. 파일\|파일]] | 14 | 173 | 320 | - | 507 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 6 | 27 | - | 33 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 23 | - | 23 |
-| [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 202 | - | 204 |
+| [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 206 | - | 208 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 310 | 1629 | 5 | 2026 |
+| 합계 | 82 | 310 | 1634 | 5 | 2031 |
 
 ## 읽는 법
 
@@ -1016,7 +1016,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 34개, 테스트 381개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 34개, 테스트 382개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1105,7 +1105,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [단위] `packages/editor/src/dom/canvas-view.test.ts`
 
-다이어그램 영역(03-editor 1, 3). Vitest + happy-dom · 테스트 80개. 파일 전체가 확인하는 것: [[ux-decisions|UX Q2]], [[01-requirements#^r-edit|R-EDIT-09]].
+다이어그램 영역(03-editor 1, 3). Vitest + happy-dom · 테스트 81개. 파일 전체가 확인하는 것: [[ux-decisions|UX Q2]], [[01-requirements#^r-edit|R-EDIT-09]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1151,6 +1151,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-0621 | IME 조합 중의 `Tab`은 입력란을 바꾸지 않는다 | - |
 | T-0622 | 편집기를 떠나면 편집이 완료된다 | - |
 | T-0623 | If의 조건은 가운데에 놓이고, 새 블록에서 커서는 끝으로 간다 | - |
+| T-3303 | an If condition is typed around its text only, and a text wider than its box grows both ways | [[ux-decisions\|UX IE2]] |
 | T-0624 | focus()는 열린 인라인 편집기로, 없으면 캔버스로 간다 | - |
 | T-1302 | 인라인 에디터가 열리면 선택 하이라이트가 사라지고, 편집을 완료하면 같은 선택에 다시 보인다 | - |
 | T-1303 | 편집을 취소하면 선택 하이라이트가 다시 보인다 | - |
@@ -1258,7 +1259,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-0655 | 분기 라벨과 빈 default 칸은 클릭 영역대로 테두리를 두른다 | - |
 | T-0656 | "제목처럼" 헤더는 그 바깥 4px에 테두리를 두르고(아래는 빼고), 모양이 있는 헤더는 그 상자에 두른다 | - |
 | T-0657 | 헤더 없는 다이어그램, 접기, 선택 없음에는 테두리가 없다 | - |
-| T-0658 | 처리 블록은 그 상자 전체를, 제어 블록은 조건 칸만 덮는다 | - |
+| T-0658 | a process block covers its box; an If only the room around its condition | - |
 | T-0659 | 분기 라벨과 빈 default 칸은 클릭 영역을 쓴다 | - |
 | T-0660 | "제목처럼" 헤더의 이름 줄은 라벨 아래에, 모양이 있는 헤더의 이름 줄은 모자 아래에 놓인다 | - |
 | T-0661 | 호출 블록의 입력란은 이중 막대의 안쪽을 덮는다 | - |
@@ -3395,7 +3396,7 @@ Anthropic Directory용 가벼운 skill(lite/, 플러그인 ariadne-nsd-lite). Di
 
 ## 8. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 20개, 테스트 204개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 21개, 테스트 208개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -3568,6 +3569,19 @@ Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. V
 | T-0475 | 블록 500개 문서의 레이아웃 | - |
 
 ^t-packages-core-src-layout-layout-test-ts
+
+### [단위] `packages/core/src/layout/text-place.test.ts`
+
+Where a centered text and the box of its inline editor sit (UX IE2). Vitest · 테스트 4개. 파일 전체가 확인하는 것: [[ux-decisions|UX IE2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3300 | an If: the box is around the drawn condition and inside the header | [[ux-decisions\|UX IE2]] |
+| T-3301 | a Case: the box is around the drawn text and inside the header | [[ux-decisions\|UX IE2]] |
+| T-3302 | a parallel block: the box is around the drawn text and inside the top band | [[ux-decisions\|UX IE2]] |
+| T-3304 | without text the box is one line high and wide enough to be seen | [[ux-decisions\|UX IE2]] |
+
+^t-packages-core-src-layout-text-place-test-ts
 
 ### [단위] `packages/core/src/layout/try-block.test.ts`
 

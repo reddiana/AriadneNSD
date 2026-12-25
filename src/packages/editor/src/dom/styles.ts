@@ -1,6 +1,6 @@
 // The editor area's own CSS: the canvas, the layers and the inline editor (03-editor 1).
 // Colors are the screen tokens of visual design 3.4 (light and dark) and the edit tokens.
-import { geometry } from '@ariadne-nsd/core';
+import { centeredTextInset, geometry } from '@ariadne-nsd/core';
 import { blockFont } from '@ariadne-nsd/fonts';
 
 import { editColors } from './overlay';
@@ -9,6 +9,9 @@ import { editColors } from './overlay';
 export const canvasMargin = 24;
 
 const styleId = 'ariadne-nsd-editor-style';
+
+/** The border of a refused field (px); it lies inside the field's padding. */
+const refusedBorder = 2;
 
 /** The CSS of the editor area. `screenFontUrl` adds the block font for the screen (WOFF2). */
 export function editorCss(screenFontUrl: string | null): string {
@@ -62,13 +65,23 @@ export function editorCss(screenFontUrl: string | null): string {
 .ans-inline-editor {
   position: absolute; box-sizing: border-box; margin: 0; z-index: 1;
   user-select: text; -webkit-user-select: text;
-  border: 2px solid var(--ans-edit-field, ${editColors['edit.field']}); border-radius: 0; outline: none;
+  /* No outline: the paper color and the caret show the field (UX IE3). The clear border leaves
+     the block's own lines on the left and the top in sight. */
+  border: 0 solid transparent; border-width: 1px 0 0 1px; background-clip: padding-box;
+  border-radius: 0; outline: none;
   background: var(--ans-field-paper, #ffffff); color: var(--ans-field-text, #151a22);
   resize: none; overflow: hidden; white-space: pre;
   font: 13px/18px "${blockFont.familyName}", D2Coding, Consolas, "Malgun Gothic", monospace;
-  padding: ${String(padY - 2)}px ${String(padX - 2)}px;
+  padding: ${String(padY - 1)}px ${String(padX)}px ${String(padY)}px ${String(padX - 1)}px;
 }
-.ans-inline-editor.ans-is-rejected { border-color: var(--ans-edit-error, ${editColors['edit.error']}); }
+/* Only around the text, so the lines that show the block's kind stay in sight (UX IE2). */
+.ans-inline-editor.ans-is-around-text {
+  border-width: 0; padding: ${String(centeredTextInset.y)}px ${String(centeredTextInset.x)}px;
+}
+.ans-inline-editor.ans-is-rejected {
+  border: ${String(refusedBorder)}px solid var(--ans-edit-error, ${editColors['edit.error']});
+  padding: ${String(padY - refusedBorder)}px ${String(padX - refusedBorder)}px;
+}
 .ans-inline-editor::placeholder { color: var(--ans-field-muted, #5a6476); }
 .ans-drag-label {
   position: fixed; z-index: 10; pointer-events: none; padding: 2px 6px; border-radius: 4px;

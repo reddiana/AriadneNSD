@@ -1,6 +1,6 @@
 // The inline editor (03-editor 3.4): the text area over a field of the diagram while its text is
 // edited, kept in step with the session's `editing`, and its keys.
-import type { Box, LayoutResult, Locale } from '@ariadne-nsd/core';
+import type { Box, LayoutResult, Locale, TextPlace } from '@ariadne-nsd/core';
 import { blockTextPlace } from '@ariadne-nsd/core';
 
 import { formatMessage } from '../i18n/messages';
@@ -37,6 +37,10 @@ export class InlineEditor {
   private shownEditing: Editing | null = null;
   /** The layout the text area was placed by. */
   private shownLayout: LayoutResult | null = null;
+  /** The field's box in that layout: the smallest size of the text area. */
+  private box: Box = { x: 0, y: 0, width: 120, height: 32 };
+  /** For a centered text, the header it is in: the text area grows both ways inside it. */
+  private cell: Box | null = null;
 
   constructor(
     document: Document,
@@ -87,7 +91,7 @@ export class InlineEditor {
     }
     const box = this.place(editing.field);
     const style = editor.style;
-    style.textAlign = this.isCentered(editing.field) ? 'center' : 'left';
+    style.textAlign = this.cell === null ? 'left' : 'center';
     style.display = 'block';
     // A refused header name is drawn as an input that cannot be accepted (visual design 7.1).
     editor.classList.toggle('ans-is-rejected', editing.isRejected === true);
@@ -115,28 +119,27 @@ export class InlineEditor {
     return key === null ? '' : formatMessage(this.host.locale(), key);
   }
 
-  /** Whether the field's text is drawn centered, as the layout places it; other text starts at the left. */
-  private isCentered(field: EditField): boolean {
+  /** Where the layout places a block's own text; `null` for the other fields. */
+  private textPlace(field: EditField): TextPlace | null {
     if (field.kind !== 'block') {
-      return false;
+      return null;
     }
     const node = this.host.session.state.layout.nodes.find(
       (n) => n.kind !== 'missingDefault' && n.id === field.block,
     );
-    return node !== undefined && blockTextPlace(node)?.align === 'center';
+    return node === undefined ? null : blockTextPlace(node);
   }
 
   /** Puts the text area over the field's box in the session's layout now. */
   private place(field: EditField): Box {
     const layout = this.host.session.state.layout;
     this.shownLayout = layout;
-    const box = fieldBox(layout, field) ?? { x: 0, y: 0, width: 120, height: 32 };
-    const editor = this.element;
-    editor.style.left = `${String(box.x)}px`;
-    editor.style.top = `${String(box.y)}px`;
-    editor.dataset.minWidth = String(Math.max(box.width, 60));
-    editor.dataset.minHeight = String(box.height);
-    return box;
+    const place = this.textPlace(field);
+    this.box = fieldBox(layout, field) ?? { x: 0, y: 0, width: 120, height: 32 };
+    this.cell = place?.align === 'center' ? place.cell : null;
+    this.element.classList.toggle('ans-is-around-text', this.cell !== null);
+    this.element.style.top = `${String(this.box.y)}px`;
+    return this.box;
   }
 
   /**
@@ -145,12 +148,17 @@ export class InlineEditor {
    */
   private fit(): void {
     const editor = this.element;
-    const minWidth = Number(editor.dataset.minWidth ?? '0');
-    const minHeight = Number(editor.dataset.minHeight ?? '0');
+    const { box, cell } = this;
+    const minWidth = Math.max(box.width, 60);
     editor.style.width = `${String(minWidth)}px`;
-    editor.style.height = `${String(minHeight)}px`;
-    editor.style.width = `${String(Math.max(minWidth, editor.scrollWidth))}px`;
-    editor.style.height = `${String(Math.max(minHeight, editor.scrollHeight))}px`;
+    editor.style.height = `${String(box.height)}px`;
+    const width = minWidth + Math.max(0, editor.scrollWidth - editor.clientWidth);
+    editor.style.width = `${String(width)}px`;
+    editor.style.height = `${String(Math.max(box.height, editor.scrollHeight))}px`;
+    // A centered text keeps its middle, but the text area does not leave the header on the left.
+    const left =
+      cell === null ? box.x : Math.max(box.x - (width - minWidth) / 2, Math.min(box.x, cell.x));
+    editor.style.left = `${String(left)}px`;
   }
 
   /** Accepts the typed text; from a key, the focus goes back to the diagram first. */

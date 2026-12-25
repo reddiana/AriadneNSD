@@ -727,7 +727,7 @@ describe('rarer parts of the shell contract (03-editor 6)', () => {
     expect(canvas?.dataset.theme).toBe('dark');
     expect(paper()).toBe('#171a21');
     expect(canvas?.style.getPropertyValue('--ans-field-paper')).toBe('#171a21');
-    expect(canvas?.style.getPropertyValue('--ans-edit-field')).toBe('#f08a4b');
+    expect(canvas?.style.getPropertyValue('--ans-edit-error')).toBe('#ff7b72');
   });
 
   it('T-0979 · R-LAY-08: the document settings list every theme, light first', () => {

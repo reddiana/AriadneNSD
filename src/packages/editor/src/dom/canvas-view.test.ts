@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 // The diagram area (03-editor 1, 3): clicks, drag and drop, wheel, focus, scrolling and the inline editor as DOM events.
 import type { Box, Content } from '@ariadne-nsd/core';
+import { blockTextPlace } from '@ariadne-nsd/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { ContextMenuRequest } from '../contracts';
@@ -655,6 +656,27 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
     made.engine.session.startEditing({ kind: 'block', block: 'p1' }, 'start');
     expect(textarea.style.textAlign).toBe('left');
     expect(textarea.selectionEnd).toBe(0);
+  });
+
+  it('T-3303 · UX IE2: an If condition is typed around its text only, and a text wider than its box grows both ways', () => {
+    const made = make(
+      contentOf([ifBlock('i1', branch('y', [proc('p1')]), branch('n', [proc('p2')]))]),
+    );
+    const textarea = editorOf(made);
+    // happy-dom measures no widths, so the field is given one, wider than its box by 10.
+    Object.defineProperty(textarea, 'scrollWidth', { get: () => 10 });
+    made.engine.session.startEditing({ kind: 'block', block: 'i1' }, 'end');
+    const node = made.engine.session.state.layout.nodes.find((n) => n.kind === 'if');
+    if (node?.kind !== 'if') throw new Error('no If');
+    const place = blockTextPlace(node);
+    if (place === null) throw new Error('no text place');
+    expect(textarea.classList.contains('ans-is-around-text')).toBe(true);
+    expect(parseFloat(textarea.style.width)).toBeCloseTo(place.box.width + 10);
+    expect(parseFloat(textarea.style.left)).toBeCloseTo(place.box.x - 5);
+    key(textarea, { key: 'Enter' });
+    made.engine.session.startEditing({ kind: 'block', block: 'p1' }, 'start');
+    expect(textarea.classList.contains('ans-is-around-text')).toBe(false);
+    expect(parseFloat(textarea.style.left)).toBe(boxOf(made, 'p1').x);
   });
 
   it('T-0624: focus() goes to the open inline editor, otherwise to the canvas', () => {

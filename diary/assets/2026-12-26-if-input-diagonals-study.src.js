@@ -31,6 +31,11 @@ const samples = {
     }],
     text: 'grade',
   },
+  process: {
+    name: '처리 블록',
+    make: (t) => [p('읽기 x'), { id: 'T', kind: 'process', text: t }, p('출력 y')],
+    text: 'y = x * 2',
+  },
   parallel: {
     name: '병렬 처리',
     make: (t) => [{ id: 'T', kind: 'parallel', text: t, branches: [br(p('메일 보내기')), br(p('기록 남기기'))] }],
@@ -42,6 +47,7 @@ const options = {
   A: '지금: 칸 전체를 종이 색으로 덮음',
   B: '블록 색 그대로 + 사선 · 라벨',
   C: '글자 둘레만 작은 입력 칸',
+  C0: 'C에서 테두리 없음',
   D: '종이 색 바탕 + 사선 · 라벨',
 };
 
@@ -76,7 +82,8 @@ function mount(host, option, sample, theme) {
     const orange = themeFor(theme).kind === 'dark' ? '#f08a4b' : '#d0500b';
     const { scene, layout } = render(sample, area.value, theme);
     const node = layout.nodes.find((n) => n.id === 'T');
-    const head = node.kind === 'parallel' ? node.top : node.head;
+    const isProcess = node.kind === 'process';
+    const head = isProcess ? node.box : node.kind === 'parallel' ? node.top : node.head;
     const isBand = node.kind === 'parallel';
     const elements = option === 'S' || option === 'A' ? scene.elements : scene.elements.flatMap((e) => {
       if (e.blockId !== 'T') return [e];
@@ -104,6 +111,16 @@ function mount(host, option, sample, theme) {
     }
     area.style.color = colors['text.primary'];
     area.style.caretColor = colors['text.primary'];
+    if (isProcess) {
+      // 칸 전체가 입력 칸: 테두리가 없으면 블록의 선이 보이게 1px 안쪽에 둔다.
+      const none = option === 'C0' ? 1 : 0;
+      frame.style.display = 'none';
+      place(area, head.x + none, head.y + none, head.width - none, head.height - none);
+      Object.assign(area.style, {
+        background: colors.paper, textAlign: 'left', border: none ? '0' : `2px solid ${orange}`, padding: none ? '6px 9px' : '5px 8px',
+      });
+      return;
+    }
     if (option === 'A') {
       frame.style.display = 'none';
       place(area, head.x, head.y, head.width, head.height);
@@ -117,12 +134,12 @@ function mount(host, option, sample, theme) {
     const cx = Math.min(Math.max(vertex, head.x + half + PADX), head.x + head.width - half - PADX);
     const top = head.y + PADY - (isBand ? 0 : 2);
     const lines = area.value.split('\n').length;
-    if (option === 'C') {
+    if (option === 'C' || option === 'C0') {
       frame.style.display = 'none';
       const w = Math.max(node.text.width + 14, 56);
       const x = Math.min(Math.max(cx - w / 2, head.x + 2), head.x + head.width - w - 2);
       place(area, x, top - 3, w, lines * LINE + 6);
-      Object.assign(area.style, { background: colors.paper, border: `2px solid ${orange}`, padding: '1px 0' });
+      Object.assign(area.style, { background: colors.paper, border: option === 'C0' ? '0' : `2px solid ${orange}`, padding: option === 'C0' ? '3px 0' : '1px 0' });
       return;
     }
     const halo = option === 'D' ? colors.paper : isBand ? colors['block.loop'] : colors['block.branch'];
@@ -142,7 +159,7 @@ function mount(host, option, sample, theme) {
   return area;
 }
 
-const state = { option: 'D', sample: 'uneven', theme: 'default' };
+const state = { option: 'C0', sample: 'short', theme: 'default' };
 const $ = (q) => document.querySelector(q);
 
 function playground() {
@@ -155,7 +172,7 @@ function playground() {
 function gallery() {
   const host = $('#gallery');
   host.replaceChildren();
-  for (const key of Object.keys(samples)) {
+  for (const key of Object.keys(samples).filter((k) => k !== 'process')) {
     const h = document.createElement('h3');
     h.textContent = samples[key].name;
     const row = document.createElement('div');
@@ -168,6 +185,29 @@ function gallery() {
       cell.append(cap, box);
       row.append(cell);
       mount(box, o, key, state.theme);
+    }
+    host.append(h, row);
+  }
+}
+const themeNames = [['default', '밝은 테마'], ['dark', '어두운 테마'], ['high-contrast', '고대비'], ['print', '흑백 인쇄']];
+function borders() {
+  const host = $('#borders');
+  for (const [theme, name] of themeNames) {
+    const h = document.createElement('h3');
+    h.textContent = name;
+    const row = document.createElement('div');
+    row.className = 'cells';
+    for (const [sample, option, label] of [
+      ['short', 'C', 'If · 주황 테두리'], ['short', 'C0', 'If · 테두리 없음'], ['empty', 'C0', '빈 If · 테두리 없음'],
+      ['process', 'C', '처리 · 주황 테두리(지금)'], ['process', 'C0', '처리 · 테두리 없음'],
+    ]) {
+      const cell = document.createElement('figure');
+      const cap = document.createElement('figcaption');
+      cap.textContent = label;
+      const box = document.createElement('div');
+      cell.append(cap, box);
+      row.append(cell);
+      mount(box, option, sample, theme);
     }
     host.append(h, row);
   }
@@ -193,5 +233,5 @@ function radios(q, name, entries) {
 }
 radios('#options', 'option', Object.entries(options).map(([k, v]) => [k, `${k} ${v}${k === 'D' ? ' ★' : ''}`]));
 radios('#samples', 'sample', Object.entries(samples).map(([k, v]) => [k, v.name]));
-radios('#themes', 'theme', [['default', '밝은 테마'], ['dark', '어두운 테마'], ['high-contrast', '고대비'], ['print', '흑백 인쇄']]);
-document.fonts.ready.then(() => { gallery(); playground(); });
+radios('#themes', 'theme', themeNames);
+document.fonts.ready.then(() => { borders(); gallery(); playground(); });
