@@ -111,8 +111,8 @@
 <blockquote>
   “다이어그램에서 마우스 우클릭 메뉴가 되게 장황하면서도 그 블록을 삽입하는 기능이 제일 많이 쓸 것 같은데 뭐 한참 중간에 밑에 있고 … 툴바 있는 아이콘들이 그 툴바 메뉴 상단에 뭐 2줄이나 3줄로 … 있으면은 우클릭한 다음에 마우스 이동이 짧아지니까 되게 편리하고 직관적일 것 같아요.”
 </blockquote>
-<p><b>정함(메인테이너, 2026-12-26): Q1 D 떠 있는 띠, Q2 전환 단추, Q3 숨김, Q4 빈 캔버스에 만들기를 더함.</b> 우클릭하면 포인터 위에 블록 아이콘의 띠, 아래에 나머지 메뉴가 뜹니다. 기본은 툴바와 같이 <b>아래에 삽입</b>이고, 띠의 [위에 · 아래에 · 감싸기]로 바꿉니다. <kbd>Shift</kbd> · <kbd>Ctrl</kbd>을 누르고 있어도 툴바와 똑같이 바뀝니다.</p>
-<p><b>새 물음: 메뉴의 아이콘도 끌어 놓기(<a href="#q5">Q5</a>).</b> 아래 편집기에서 우클릭한 뒤 띠의 아이콘을 끌어 보세요. 띠를 벗어나면 메뉴가 사라지고 놓일 곳이 보입니다.</p>
+<p><b>정함(메인테이너, 2026-12-26): Q1 D 떠 있는 띠, Q2 전환 단추, Q3 숨김, Q4 빈 캔버스에 만들기를 더함, Q5 띠를 벗어나면 끌기 시작.</b> 우클릭하면 포인터 위에 블록 아이콘의 띠, 아래에 나머지 메뉴가 뜹니다. 기본은 툴바와 같이 <b>아래에 삽입</b>이고, 띠의 [위에 · 아래에 · 감싸기]로 바꿉니다. <kbd>Shift</kbd> · <kbd>Ctrl</kbd>을 누르고 있어도 툴바와 똑같이 바뀝니다.</p>
+<p>띠의 아이콘은 끌어 놓을 수도 있습니다. 띠를 벗어나면 메뉴가 사라지고 놓일 곳이 보입니다.</p>
 
 <h2>써 보기</h2>
 <div class="bar"><b>모양</b>
@@ -142,18 +142,17 @@
   <tbody id="picks"></tbody>
 </table></div>
 
-<h2>정해 주실 것</h2>
-<p class="note">고르면 위의 편집기에 바로 반영됩니다.</p>
+<h2>정한 것</h2>
+<p class="note">다른 것을 고르면 위의 편집기에 바로 반영됩니다.</p>
 <section class="q" id="q5">
-  <h3>Q5. 우클릭 메뉴의 아이콘도 끌어 놓을 수 있게 할까요?</h3>
+  <h3>Q5. 우클릭 메뉴의 아이콘도 끌어 놓을 수 있게 할까요? (둘째 판에서 더함)</h3>
   <p class="note">놓는 규칙은 툴바의 아이콘과 완전히 같습니다. 블록 사이면 삽입, 제어 블록 아이콘을 블록 위에 놓으면 감싸기, 빈 곳이면 새 Method. 끄는 동안 [위에 · 아래에 · 감싸기]는 상관없고 놓는 곳이 정합니다.</p>
   <div class="opts">
-    <label class="opt" data-choice="drag" data-value="leave"><input type="radio" name="drag"><span>1. 된다. 띠를 벗어나면 끌기가 시작된다 <span class="tag">추천</span><small>띠 안에서 손이 조금 흔들려도 그냥 클릭입니다. 벗어나는 순간 메뉴가 사라져 놓을 곳이 가려지지 않습니다.</small></span></label>
+    <label class="opt" data-choice="drag" data-value="leave"><input type="radio" name="drag"><span>1. 된다. 띠를 벗어나면 끌기가 시작된다 <span class="tag">정함</span><small>띠 안에서 손이 조금 흔들려도 그냥 클릭입니다. 벗어나는 순간 메뉴가 사라져 놓을 곳이 가려지지 않습니다.</small></span></label>
     <label class="opt" data-choice="drag" data-value="toolbar"><input type="radio" name="drag"><span>2. 된다. 툴바처럼 4px만 움직이면 시작된다<small>툴바와 똑같지만 메뉴는 그림 위에 떠 있습니다. 그래서 클릭하다 미끄러지면 메뉴 밑에 있던 블록에 놓입니다. 이 시안에서 If를 누르다 8px 미끄러뜨려 보니 While 전체가 If로 감싸졌습니다.</small></span></label>
     <label class="opt" data-choice="drag" data-value="none"><input type="radio" name="drag"><span>3. 안 된다. 클릭만</span></label>
   </div>
 </section>
-<h3>정한 것</h3>
 <section class="q">
   <h3>Q1. 블록 아이콘을 어떤 모양으로 놓을까요?</h3>
   <div class="opts">
