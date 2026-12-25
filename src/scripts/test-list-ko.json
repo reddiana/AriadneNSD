@@ -2279,5 +2279,7 @@
   "zoom with keys, Ctrl+wheel and the zoom buttons": "키 · `Ctrl`+휠 · 확대 · 축소 버튼으로 줌",
   "zooming keeps the middle of the canvas in place when nothing is selected": "선택한 것이 없으면 줌해도 캔버스의 가운데가 제자리에 있다",
   "zooming keeps the middle of the selection in place": "줌해도 선택의 가운데가 제자리에 있다",
-  "zooming to the same step, or past the limits, does nothing more": "같은 단계나 한계 너머로의 줌은 더 아무 일도 하지 않는다"
+  "zooming to the same step, or past the limits, does nothing more": "같은 단계나 한계 너머로의 줌은 더 아무 일도 하지 않는다",
+  "one comment names every bundled package and font with its copyright and license": "번들한 패키지와 글꼴마다 저작권과 라이선스가 주석 하나에 들어 있다",
+  "the licenses at the top of main.js (04-obsidian-plugin 6)": "main.js 맨 위의 라이선스 (04-obsidian-plugin 6)"
 }
