@@ -1,5 +1,13 @@
 # 홍보 동영상
 
+## YouTube Shorts를 올릴 때
+
+- Shorts 설명의 링크는 눌리지 않습니다(2023-08-31부터, 인증과 상관없음). 보는 사람이 옮겨 적으므로 긴 공유 링크는 넣지 않고 짧은 주소 `https://ariadnensd.com/s/<이름>`을 씁니다. `site/short/<이름>.html`을 하나 더하면 됩니다(`two-sum.html`을 본뜸, 사이트는 push 뒤에 실림).
+- 관련 동영상으로 채널의 Shorts를 올린 순서대로 고리로 잇습니다(옛것 → 새것, 가장 새것 → 가장 옛것). 새 Shorts는 그 고리의 끝에 끼웁니다: 지금 가장 새것의 관련 동영상을 새것으로 바꾸고, 새것의 관련 동영상은 가장 옛것으로.
+- 시청자층은 "아동용 아님"(아동용이면 댓글이 꺼짐).
+
+## 힙 정렬 (LinkedIn)
+
 LinkedIn에 올릴 화면 동영상(웹 편집기가 빈 문서에서 갤러리의 힙 정렬(영어)을 키보드로 그려 가는 모습)을 녹화하는 스크립트입니다. 테스트가 아니어서 `pnpm e2e` · `pnpm check`는 이 폴더를 보지 않습니다. `src/`에서 `node apps/web/promo/record.mjs`로 실행하면 포트 5190에 개발 서버를 띄우고(이미 떠 있으면 그것을 씀) `diary/assets/2026-11-22-linkedin-heap-sort.mp4`(H.264, 1080x1080, 30 fps)와 끝 장면 `…-final.png`를 만듭니다. libx264가 든 ffmpeg가 필요합니다(`PATH`에 있거나 환경 변수 `FFMPEG`).
 
 ## 아스키 순서도를 NS 차트로 (YouTube Shorts)
