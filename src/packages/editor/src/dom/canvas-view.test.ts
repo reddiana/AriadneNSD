@@ -613,7 +613,7 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
   it('T-0620: typing keeps the editor at least as high as its field', () => {
     const made = make(three());
     const textarea = editing(made);
-    const minHeight = `${String(boxOf(made, 'b1').height)}px`;
+    const minHeight = `${String(boxOf(made, 'b1').height + 1)}px`;
     expect(textarea.style.height).toBe(minHeight);
     // happy-dom measures no scroll height, so the field is given one.
     let scrollHeight = 5;
@@ -677,6 +677,17 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
     made.engine.session.startEditing({ kind: 'block', block: 'p1' }, 'start');
     expect(textarea.classList.contains('ans-is-around-text')).toBe(false);
     expect(parseFloat(textarea.style.left)).toBe(boxOf(made, 'p1').x);
+  });
+
+  it('T-3306 · UX IE3: the border lies on the lines of the block on all four sides', () => {
+    const made = make(three());
+    const { style } = editing(made);
+    const box = boxOf(made, 'b1');
+    // The lines are 1px wide, from the edges of the box to the right and down.
+    expect(parseFloat(style.left)).toBe(box.x);
+    expect(parseFloat(style.top)).toBe(box.y);
+    expect(parseFloat(style.left) + parseFloat(style.width)).toBe(box.x + box.width + 1);
+    expect(parseFloat(style.top) + parseFloat(style.height)).toBe(box.y + box.height + 1);
   });
 
   it('T-3305 · UX IE2 · UX LT3: where a set width wraps a condition, it wraps in the text area too', () => {

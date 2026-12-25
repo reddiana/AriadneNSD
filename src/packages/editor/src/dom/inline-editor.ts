@@ -135,8 +135,11 @@ export class InlineEditor {
     const layout = this.host.session.state.layout;
     this.shownLayout = layout;
     const place = this.textPlace(field);
-    this.box = fieldBox(layout, field) ?? { x: 0, y: 0, width: 120, height: 32 };
+    const box = fieldBox(layout, field) ?? { x: 0, y: 0, width: 120, height: 32 };
     this.cell = place?.align === 'center' ? place.cell : null;
+    // A cell's right and bottom lines are drawn just outside its box: 1px more covers them, so
+    // the border lies on the block's lines on all four sides (UX IE3).
+    this.box = this.cell === null ? { ...box, width: box.width + 1, height: box.height + 1 } : box;
     this.element.classList.toggle('ans-is-around-text', this.cell !== null);
     // Where a set width wraps the text, it wraps in the text area too and stays in the header.
     this.element.classList.toggle(
