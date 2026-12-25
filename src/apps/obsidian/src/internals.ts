@@ -23,13 +23,14 @@ export type ViewRegistryHost = {
 };
 
 /**
- * The view types an `.svg` file can be opened with now: Obsidian's picture view, and the view
- * another plugin put on the `svg` extension in its place (drawio-obsidian does). Read each time,
- * because plugins load and unload.
+ * The view types an `.svg` file can be opened with now: Obsidian's picture view, the view another
+ * plugin put on the `svg` extension in its place (drawio-obsidian does), and draw.io's editor (on
+ * the `drawio` extension), which its "Edit diagram" menu item opens for every `.svg` and which can
+ * only say "Not a diagram file" for ours. Read each time, because plugins load and unload.
  */
 export function svgViewTypes(app: object): ReadonlySet<string> {
-  const registered = (app as ViewRegistryHost).viewRegistry?.typeByExtension?.svg;
-  return new Set(registered === undefined ? [imageViewType] : [imageViewType, registered]);
+  const types = (app as ViewRegistryHost).viewRegistry?.typeByExtension;
+  return new Set([imageViewType, types?.svg, types?.drawio].filter((type) => type !== undefined));
 }
 
 /**
