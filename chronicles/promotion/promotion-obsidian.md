@@ -13,12 +13,10 @@ draft: false
 
 ## 결론 (2026-12-26)
 
-`0.1.0` 그대로 신청하면 두 가지에 걸립니다.
+새 버전 `0.2.0`을 먼저 내고 신청합니다 → [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]. `0.1.0` 그대로는 두 가지에 걸립니다.
 
 1. **지금 웹에서 저장한 파일을 편집하지 못합니다.** `0.1.0`이 읽는 파일 형식은 버전 3까지이고, 웹은 버전 5로 저장합니다. 아래 "0.1.0으로 파일 열기".
-2. **자동 검토의 오류가 예상됩니다.** 검토기가 오류로 다루는 코드가 `editor`에 있고, 오류가 남아 있으면 Obsidian 안에서 설치되지 않습니다. 아래 "규정 대조"의 ★.
-
-둘 다 코드를 고쳐 새 버전을 내야 풀립니다. 검토기를 직접 실행한 것이 아니라 공개된 규칙 문서와 코드를 비교한 것이라, 2번은 예상입니다.
+2. **자동 검토에서 오류가 납니다.** 오류가 남아 있으면 Obsidian 안에서 설치되지 않습니다. 아래 "규정 대조"의 ★.
 
 ## 절차
 
@@ -56,22 +54,24 @@ draft: false
 
 ### 고칠 것
 
+2026-12-26에 공식 ESLint 플러그인(`eslint-plugin-obsidianmd` 0.6.0)을 검토기와 같은 설정으로 실행한 결과입니다. 코드는 그날의 브랜치이고, `0.1.0`의 태그에는 실행하지 않았습니다.
+
 | 규정 | 우리 것 | 고치는 법 |
 | --- | --- | --- |
 | ★ `innerHTML`에 값을 대입하지 않음(`no-unsanitized/property`, 보안 오류) | `packages/editor`의 `canvas-view.ts` 1곳, `document-layer.ts` 2곳. `0.1.0`에도 같은 세 곳 | `DOMParser`로 파싱해 노드를 넣음. 편집할 때마다 도는 코드라 성능(AT-05)을 다시 측정 |
 | ★ `<style>`을 만들지 않음(`no-forbidden-elements`, 오류) | `packages/editor`의 `styles.ts`. `0.1.0`에도 있음 | `adoptedStyleSheets`를 쓰거나 플러그인의 `styles.css`에 실음 |
 | ★ 고정된 스타일 값을 코드로 넣지 않음(`no-static-styles-assignment`, 새로 신청하는 플러그인에는 오류) | `packages/editor`의 `style.display = 'none'` 등 6곳 | CSS 클래스로 |
-| 설명에 특수 문자를 피함 | `Nassi–Shneiderman`의 en dash(–) | 하이픈(`Nassi-Shneiderman`) |
-| 사용한 코드의 라이선스를 지킴 | `main.js`에서 React(MIT)와 글꼴(OFL)의 고지 문구를 찾지 못함. 글꼴의 라이선스는 README에 있음 | 빌드가 고지를 `main.js`의 첫 주석으로 넣음 |
+| ★ 검토 규칙을 주석으로 끄지 않음(`eslint-comments/no-restricted-disable`, 새로 신청하는 플러그인에는 오류) | `apps/obsidian`의 `main.ts`(`no-console`) · `settings-tab.ts`(`no-deprecated`) | 고침(2026-12-26) |
+| 설명에 특수 문자를 피함 | `Nassi–Shneiderman`의 en dash(–) | 고침(2026-12-26): 하이픈으로, 문구도 아래 "짧은 설명"으로 |
+| 사용한 코드의 라이선스를 지킴 | `main.js`에서 React(MIT)와 글꼴(OFL)의 고지 문구를 찾지 못함. 글꼴의 라이선스는 README에 있음 | 고침(2026-12-26): 빌드가 라이선스 전문을 `main.js`의 첫 주석으로 넣음 |
 | README가 설치법을 설명함 | BRAT로 `0.1.0`을 고르는 설명 | 등록된 뒤 커뮤니티 플러그인에서 설치하는 설명으로 |
 
 ### 확인 못 함
 
-- **검토기의 실제 결과.** 공식 ESLint 플러그인을 우리 코드에 실행하지 않았습니다. 신청한 뒤에는 관리 화면의 Review branch로 Release 없이 미리 볼 수 있습니다.
-- **모노레포를 어떻게 검토하는지.** 맨 위에 `package.json`이 없어 빌드 검증이 `build` 명령을 찾지 못할 수 있습니다. 저장소 전체를 본다면 웹의 `print-view.ts` · `perf-page.tsx`와 `diary/assets/`의 스파이크 코드에도 같은 규칙이 걸립니다.
+- **ESLint 밖의 검토.** manifest · Release · 빌드 검증은 신청해야 결과를 봅니다. 신청한 뒤에는 관리 화면의 Review branch로 Release 없이 미리 볼 수 있습니다. 경고(`activeDocument` · `window.setTimeout`을 쓰라는 것 등)는 40개쯤 있고 등록을 막지 않습니다.
+- **모노레포를 어떻게 검토하는지.** 맨 위에 `package.json`이 없어 빌드 검증이 `build` 명령을 찾지 못할 수 있습니다. 저장소 전체를 본다면 웹의 `print-view.ts`(`innerHTML`) · `perf-page.tsx`(`<style>`) · `file-fallback.ts`(고정 스타일 3곳)에서도 오류가 납니다.
 - **새 버전을 찾는 방법.** 문서에는 주기적으로 새 Release를 확인한다고만 있습니다. 웹 · skill의 Release가 섞인 저장소에서도 되는지는 적혀 있지 않습니다. 설치는 태그로 찾으므로 BRAT의 문제(가장 높은 버전을 고름)는 없습니다.
 - **`main.js`의 크기 한도.** 2.2MB입니다. 문서에서 한도를 찾지 못했습니다.
-- **주석으로 끈 ESLint 규칙이 허용되는지.** 끄면 안 되는 규칙의 목록을 확인하지 않았습니다.
 
 ## 0.1.0으로 파일 열기
 
