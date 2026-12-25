@@ -4428,6 +4428,28 @@ function sum(values) {
 	for (const value of values) total += value;
 	return total;
 }
+// ../../packages/core/src/layout/text-place.ts
+/** The condition text sits this much higher than block text (the prototype's drawing). */
+var conditionRaise = 2;
+/**
+* The middle and the top of a centered text. A condition is centered over the diagonals' vertex
+* but kept inside the header's padding; a parallel block's text is centered in its top band.
+*/
+function centeredTextAt(node) {
+	const padX = geometry["space.pad-x"];
+	const padY = geometry["space.pad-y"];
+	if (node.kind === "parallel") return {
+		x: node.box.x + node.box.width / 2,
+		top: node.top.y + padY
+	};
+	const { head } = node;
+	const vertex = node.kind === "if" ? node.splitX : node.columns[node.columns.length - 1]?.label.column.x ?? head.x;
+	const half = node.text.width / 2;
+	return {
+		x: Math.min(Math.max(vertex, head.x + half + padX), head.x + head.width - half - padX),
+		top: head.y + padY - conditionRaise
+	};
+}
 // ../../packages/core/src/render/build-scene.ts
 /**
 * The font family list of the drawing: the bundled block font first, then fonts likely to be
@@ -4452,8 +4474,6 @@ var structureWidth = 1;
 /** The radius of the `∅` circle: 7px across, the slash 1px beyond it on each side (UX E1). */
 var emptyRadius = 3.5;
 var emptyStrokeWidth = 1.1;
-/** The condition text sits this much higher than block text (the prototype's drawing). */
-var conditionRaise = 2;
 var band = geometry["size.band"];
 var bandTextX = geometry["size.band-text-x"] + geometry["size.band-icon-room"];
 var foldEdge = geometry["size.fold-edge"];
@@ -4938,14 +4958,14 @@ function parallel(ctx, node) {
 	polyline(ctx, node.id, [[right - cut, box.y], [right, top.y + top.height]]);
 	polyline(ctx, node.id, [[box.x, bottom.y], [box.x + cut, end]]);
 	polyline(ctx, node.id, [[right, bottom.y], [right - cut, end]]);
-	const x = box.x + box.width / 2;
+	const at = centeredTextAt(node);
 	highlightedLines(ctx, node.text).forEach((runs, index) => {
 		if (runs.length === 0) return;
 		ctx.elements.push({
 			kind: "text",
 			blockId: node.id,
-			x,
-			y: baseline(top.y + padY, index),
+			x: at.x,
+			y: baseline(at.top, index),
 			anchor: "middle",
 			fontSize: fontSizes.body,
 			fill: ctx.colors["text.primary"],
@@ -4963,7 +4983,7 @@ function ifHead(ctx, node) {
 		[node.splitX, head.y + head.height],
 		[head.x + head.width, head.y]
 	]);
-	condition(ctx, node.id, node.text, head, node.splitX, ctx.colors["text.primary"]);
+	condition(ctx, node);
 	branchLabel(ctx, node.id, node.yes, head, "start");
 	branchLabel(ctx, node.id, node.no, head, "end");
 }
@@ -4986,28 +5006,26 @@ function caseHead(ctx, node) {
 			polyline(ctx, node.id, [[x, y], [x, bottom]]);
 		}
 	}
-	condition(ctx, node.id, node.text, head, defaultX, ctx.colors["text.primary"]);
+	condition(ctx, node);
 	for (const column of columns) branchLabel(ctx, node.id, column.label, head, column.isDefault ? "end" : "start");
 }
 /**
 * The condition is centered over the diagonals' vertex but kept inside the header's padding.
 * A background-colored halo hides the diagonals where a long condition touches them (UX BH1).
 */
-function condition(ctx, blockId, text, head, vertexX, fill) {
+function condition(ctx, node) {
 	const colors = ctx.colors;
-	const half = text.width / 2;
-	const x = Math.min(Math.max(vertexX, head.x + half + padX), head.x + head.width - half - padX);
-	const top = head.y + padY - conditionRaise;
-	highlightedLines(ctx, text).forEach((runs, index) => {
+	const { x, top } = centeredTextAt(node);
+	highlightedLines(ctx, node.text).forEach((runs, index) => {
 		if (runs.length === 0) return;
 		ctx.elements.push({
 			kind: "text",
-			blockId,
+			blockId: node.id,
 			x,
 			y: baseline(top, index),
 			anchor: "middle",
 			fontSize: fontSizes.body,
-			fill,
+			fill: colors["text.primary"],
 			runs,
 			halo: {
 				color: colors["block.branch"],

@@ -10,8 +10,10 @@ export const canvasMargin = 24;
 
 const styleId = 'ariadne-nsd-editor-style';
 
-/** The inline editor's border (px); it lies inside the field's padding. */
-const fieldBorder = 2;
+/** The inline editor's border (px), thin (UX IE3); it lies inside the field's padding. */
+const fieldBorder = 1;
+/** The border of a refused field (px): an error stands out more. */
+const refusedBorder = 2;
 
 /** The CSS of the editor area. `screenFontUrl` adds the block font for the screen (WOFF2). */
 export function editorCss(screenFontUrl: string | null): string {
@@ -80,7 +82,10 @@ export function editorCss(screenFontUrl: string | null): string {
   white-space: pre-wrap; overflow-wrap: anywhere;
   padding-left: ${String(centeredTextInset.x - fieldBorder - 1)}px; padding-right: ${String(centeredTextInset.x - fieldBorder - 1)}px;
 }
-.ans-inline-editor.ans-is-rejected { border-color: var(--ans-edit-error, ${editColors['edit.error']}); }
+.ans-inline-editor.ans-is-rejected {
+  border: ${String(refusedBorder)}px solid var(--ans-edit-error, ${editColors['edit.error']});
+  padding: ${String(padY - refusedBorder)}px ${String(padX - refusedBorder)}px;
+}
 .ans-inline-editor::placeholder { color: var(--ans-field-muted, #5a6476); }
 .ans-drag-label {
   position: fixed; z-index: 10; pointer-events: none; padding: 2px 6px; border-radius: 4px;

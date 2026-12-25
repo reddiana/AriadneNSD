@@ -30,8 +30,7 @@ export type EditColors = Readonly<
 export const editColors: EditColors = {
   'edit.select': primitiveColors['orange.600'],
   'edit.hover': primitiveColors['orange.600'],
-  // Dark, not the selection's orange: the input field is not a selection (UX IE3).
-  'edit.field': primitiveColors['ink.900'],
+  'edit.field': primitiveColors['orange.600'],
   'edit.drop': primitiveColors['orange.600'],
   'edit.error': primitiveColors['red.700'],
   // The fold triangles are on the editing layer in the muted text color (visual design 3.3).
@@ -45,7 +44,7 @@ export const editColors: EditColors = {
 export const editColorsOnDark: EditColors = {
   'edit.select': '#f08a4b',
   'edit.hover': '#f08a4b',
-  'edit.field': primitiveColors['ink.50'],
+  'edit.field': '#f08a4b',
   'edit.drop': '#f08a4b',
   'edit.error': '#ff7b72',
   // The muted text color of the dark theme.
