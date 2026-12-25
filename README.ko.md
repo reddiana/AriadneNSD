@@ -87,7 +87,7 @@ claude plugin install ariadne-nsd@ariadne-nsd
 | **Claude 스킬 베타** (지금) | 0.4 (2026-11-22)부터 | 웹 베타와 함께 냈습니다. Claude가 다이어그램을 그리고, 코드를 다이어그램으로 옮기고, 받은 다이어그램을 읽고 고칩니다. 이 저장소의 Claude Code 플러그인 마켓플레이스에서 설치하거나, claude.ai에는 Release의 zip으로 올립니다 |
 | **Obsidian 베타** (지금) | 0.1 (2026-12-09)부터 | 웹 베타와 함께 냈습니다. BRAT 플러그인으로 GitHub에서 바로 설치합니다 |
 | 웹 1.0 | 1.0 | 웹의 `P1` 기능 모두, 파일에 남는 이름과 문구, 키 배치를 굳히고, 모든 기능을 다루는 사용법(접기 · Method로 빼기 · 호출 블록 펴 보기 · 구문 강조 · 테마 · 공유 URL · PDF · 인쇄 · 고대비 화면은 0.2에 이미 들어옴) |
-| Obsidian 1.0 | | Obsidian 커뮤니티 플러그인 목록에 올립니다 |
+| Obsidian 1.0 | | 웹 1.0 뒤에 내는 안정판입니다. 커뮤니티 플러그인 목록에는 그 전에 베타로 올립니다 |
 | 데스크톱 앱 | | 내 컴퓨터의 `.ns` · `.ns.svg` 파일을 바로 열어 편집 |
 | 그 뒤 | | Google Drive 연동, Confluence 앱, IDE 플러그인(VSCode · IntelliJ) |
 

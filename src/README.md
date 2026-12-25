@@ -98,7 +98,7 @@ pnpm --filter @ariadne-nsd/web exec playwright install chromium   # E2E를 실�
 
 `apps/manual` · `apps/gallery`는 사이트의 일부라 버전이 없습니다. 갤러리의 코드가 바뀌어 동작이 바뀌면 웹의 버전이 오릅니다. 앞으로의 셸(데스크톱 등)은 `desktop-v0.1.0`처럼 셸 이름을 앞에 붙인 태그와 `0.1.0`에서 시작하는 자기 버전을 갖고, `scripts/versions.json`에 단위를 더합니다.
 
-- 1.0 전에는 기능을 더한 판이 `0.y.0`, 고치기만 한 판이 `0.y.z`입니다. 웹 1.0이 웹의 `1.0.0`, Obsidian 1.0(커뮤니티 목록)이 Obsidian의 `1.0.0`입니다.
+- 1.0 전에는 기능을 더한 판이 `0.y.0`, 고치기만 한 판이 `0.y.z`입니다. 웹 1.0이 웹의 `1.0.0`, Obsidian 1.0(웹 1.0 뒤의 안정판, [DR-0032](../atelier/02-decision-record/dr-0032-obsidian-community-listing-in-beta.md))이 Obsidian의 `1.0.0`입니다.
 - 같은 버전으로 다른 앱이 배포되면 안 됩니다. 그래서 `z`는 Claude가 묻지 않고 올립니다: 단위의 번들되는 코드(테스트 밖)가 그 단위의 버전을 마지막으로 바꾼 커밋과 달라 **앱의 동작이 바뀌면** 그 단위를 올립니다. 테스트 · 문서, 사용법의 글 · 그림 · 동영상, 주석 · 촬영 · 녹화 · 성능 스크립트만 바뀌었으면 올리지 않습니다(2026-12-05 메인테이너: "코드가 바뀌어서 앱이 바뀔 경우만 버전을 올립니다").
 - `y`는 메인테이너가 정합니다. 사용자에게 보이는 새 기능(새 명령 · 블록 · 조작 · 화면)이 main에 들어오거나 단계의 문턱([DR-0018](../atelier/02-decision-record/dr-0018-release-stages.md))에 닿으면 Claude가 제안합니다.
 - **올리는 규칙:** 패키지의 번들되는 코드가 바뀌면 그 패키지의 버전만 올립니다(editor는 core가 올라도 오르지 않음). 그러면 그 패키지를 번들하는 셸이 각자의 다음 배포 때 오릅니다: 웹 · Obsidian은 core · editor · fonts를, skill은 core · fonts를 번들하므로 editor만 바뀌면 skill은 오르지 않습니다. 셸의 코드만 바뀌면 그 셸만 오릅니다. skill은 웹에서 공유 링크 모듈(`apps/web/src/files/share-link.ts`)만 쓰므로 웹의 나머지 코드가 바뀌어도 오르지 않습니다.

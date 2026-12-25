@@ -234,7 +234,7 @@ describe('the shell contract (03-editor 6, QA-10)', () => {
     canvas?.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyI', bubbles: true }));
     await tick();
     const textarea = host.querySelector('textarea');
-    expect(textarea?.style.display).toBe('block');
+    expect(textarea?.classList.contains('ans-is-hidden')).toBe(false);
     if (textarea !== null) {
       textarea.value = 'read n';
       textarea.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
@@ -243,7 +243,7 @@ describe('the shell contract (03-editor 6, QA-10)', () => {
     expect(handle.state().editing).toBeNull();
     const block = handle.state().doc.content.diagrams[0]?.body.blocks[0];
     expect(block?.kind === 'process' ? block.text : null).toBe('read n');
-    expect(textarea?.style.display).toBe('none');
+    expect(textarea?.classList.contains('ans-is-hidden')).toBe(true);
     expect(host.querySelector('.ans-overlay')?.innerHTML).toContain('stroke-width="3"');
   });
 
@@ -568,7 +568,7 @@ describe('the inline editor on headers and call blocks (03-editor 3.4)', () => {
     expect(host.querySelector('.ans-field-frame')?.classList.contains('ans-is-rejected')).toBe(
       true,
     );
-    expect(textarea.style.display).toBe('block');
+    expect(textarea.classList.contains('ans-is-hidden')).toBe(false);
     key(textarea, { key: 'Escape' });
     await tick();
     expect(handle.state().editing).toBeNull();

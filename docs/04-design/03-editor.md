@@ -33,6 +33,7 @@ updated: 2026-12-10
 | 팝업 레이어 | 컨텍스트 메뉴, 키 힌트, 커맨드 팔레트, 모달 | React | 열고 닫을 때 |
 
 - 문서 레이어와 오버레이 레이어는 같은 좌표계(문서 좌표, px)를 씁니다. 오버레이 레이어는 문서 레이어 위에 같은 크기로 겹친 SVG이고, 저장할 때는 문서 레이어만 씁니다. 그래서 "편집 중에만 뜨는 표시는 저장되는 그림에 넣지 않는다"([[0018-save-as-shown|ADR-0018]])가 구조로 지켜집니다.
+- 렌더러와 오버레이가 만든 마크업은 `DOMParser`로 파싱해 요소로 넣습니다(`dom/parse-markup.ts`). 캔버스의 CSS는 문서(창)마다 한 번 `adoptedStyleSheets`로 넣고(`installStyles`), 숨기고 보이는 것은 `ans-is-hidden` 클래스로 합니다. `innerHTML` · `<style>` 요소 · 고정 인라인 스타일은 Obsidian 커뮤니티 플러그인 목록의 자동 검토가 오류로 보므로 쓰지 않습니다 → [[04-obsidian-plugin#6. 배포]]
 - 화면 색(라이트 · 다크, 고대비)은 팝업 레이어와 캔버스의 바깥에 적용됩니다. 문서 레이어는 문서의 테마로 렌더링합니다. 오버레이와 인라인 에디터는 종이 위에 렌더링하므로 화면 색이 아니라 테마의 종류(`Theme.kind`: 밝음 · 어두움)를 따릅니다: `CanvasView`가 문서의 테마 설정이 바뀔 때 `editColorsFor(kind)`를 정해 오버레이에 전달하고, 인라인 에디터의 색(테마의 `paper` · `text.primary` · `text.muted`, `edit.field` · `edit.error`)을 캔버스의 CSS 변수로 둡니다 → [[09-visual-design#2. 레이어와 출력]], [[09-visual-design#3.4 화면 색]], [[0044-document-themes|ADR-0044]]
 - 오버레이 레이어의 색과 굵기는 시각 디자인의 편집 레이어 토큰(`edit.*`, 밝은 종이용과 어두운 종이용)을 씁니다 → [[09-visual-design#7.1 상태 표]]
 - 문서 레이어의 둘레에는 화면에서만 그림자를 두릅니다(모서리 반지름 4px, CSS `box-shadow`). 저장 파일에는 들어가지 않습니다 → [[09-visual-design#원칙 4. 문서는 종이다]]

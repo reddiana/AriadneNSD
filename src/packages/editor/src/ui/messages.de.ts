@@ -59,7 +59,7 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.13.3 bringt ein neues Kontextmenü für das Diagramm.\n' +
+    '0.13.4 bringt ein neues Kontextmenü für das Diagramm.\n' +
     '- Rechtsklick auf einen Block zeigt die Blocksymbole direkt über dem Mauszeiger: Klick fügt darunter ein, Umschalt+Klick darüber, Strg+Klick umschließt\n' +
     '- Die Symbole des Kontextmenüs lassen sich wie die der Symbolleiste auf das Diagramm ziehen\n' +
     '- Das Menü zeigt nur Befehle, die gerade möglich sind, und ein Rechtsklick auf die leere Zeichenfläche kann ein neues Diagramm anlegen\n' +

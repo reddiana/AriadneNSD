@@ -12,7 +12,7 @@ export function chooseFileWithInput(): Promise<File | null> {
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = [...importableExtensions, 'image/svg+xml'].join(',');
-    input.style.display = 'none';
+    input.hidden = true;
     const finish = (file: File | null): void => {
       input.remove();
       resolve(file);
@@ -38,7 +38,7 @@ export function chooseFilesWithInput(accept: ReadonlyArray<string>): Promise<Rea
     input.type = 'file';
     input.multiple = true;
     input.accept = accept.join(',');
-    input.style.display = 'none';
+    input.hidden = true;
     const finish = (files: ReadonlyArray<File>): void => {
       input.remove();
       resolve(files);
@@ -61,7 +61,7 @@ export function download(name: string, data: string | Blob, type: string): void 
   const link = document.createElement('a');
   link.href = url;
   link.download = name;
-  link.style.display = 'none';
+  link.hidden = true;
   document.body.append(link);
   link.click();
   link.remove();

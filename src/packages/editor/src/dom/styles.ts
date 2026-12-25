@@ -8,7 +8,8 @@ import { editColors } from './overlay';
 /** The space around the paper inside the canvas (px, unzoomed). */
 export const canvasMargin = 24;
 
-const styleId = 'ariadne-nsd-editor-style';
+/** The documents that have the editor's CSS. */
+const styledDocuments = new WeakSet<Document>();
 
 /** The CSS of the editor area. `screenFontUrl` adds the block font for the screen (WOFF2). */
 export function editorCss(screenFontUrl: string | null): string {
@@ -91,16 +92,21 @@ export function editorCss(screenFontUrl: string | null): string {
   background: var(--ans-ui-panel); color: var(--ans-ui-text); border: 1px solid var(--ans-ui-line);
   font-size: 12px; white-space: nowrap;
 }
+/* The inline editor, its frame and the drag label while they are not in use. */
+.ans-canvas .ans-is-hidden { display: none; }
 `;
 }
 
-/** Puts the editor's CSS into a document once. */
+/**
+ * Puts the editor's CSS into a document once. A shell whose tab can move to another window calls it
+ * for that window's document too: a constructed style sheet belongs to one document.
+ */
 export function installStyles(document: Document, screenFontUrl: string | null): void {
-  if (document.getElementById(styleId) !== null) {
+  if (styledDocuments.has(document)) {
     return;
   }
-  const style = document.createElement('style');
-  style.id = styleId;
-  style.textContent = editorCss(screenFontUrl);
-  document.head.append(style);
+  const sheet = new (document.defaultView ?? globalThis).CSSStyleSheet();
+  sheet.replaceSync(editorCss(screenFontUrl));
+  document.adoptedStyleSheets.push(sheet);
+  styledDocuments.add(document);
 }

@@ -64,6 +64,22 @@ export class FileView {
   constructor(readonly leaf: WorkspaceLeaf) {
     this.app = leaf.app;
     this.contentEl = document.createElement('div');
+    // Obsidian adds this to every element.
+    this.contentEl.onWindowMigrated = (listener) => {
+      this.migrated.add(listener);
+      return () => {
+        this.migrated.delete(listener);
+      };
+    };
+  }
+
+  private readonly migrated = new Set<(win: Window) => unknown>();
+
+  /** Tells the tab that it is in another window now. */
+  moveToWindow(win: Window): void {
+    for (const listener of [...this.migrated]) {
+      listener(win);
+    }
   }
 }
 

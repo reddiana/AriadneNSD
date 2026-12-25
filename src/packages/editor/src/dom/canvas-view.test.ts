@@ -139,7 +139,7 @@ describe('CanvasView: the layers', () => {
       made.engine.session.rendering.svg.paper,
     );
     expect(made.host.querySelector('.ans-overlay')?.getAttribute('aria-hidden')).toBe('true');
-    expect(editorOf(made).style.display).toBe('none');
+    expect(editorOf(made).classList.contains('ans-is-hidden')).toBe(true);
   });
 
   it('T-0587: follows the host appearance', () => {
@@ -357,7 +357,7 @@ describe('CanvasView: double click (UX Q2)', () => {
       caret: 'selectAll',
     });
     const textarea = editorOf(made);
-    expect(textarea.style.display).toBe('block');
+    expect(textarea.classList.contains('ans-is-hidden')).toBe(false);
     expect(textarea.value).toBe('b2');
     expect(document.activeElement).toBe(textarea);
     expect(textarea.selectionStart).toBe(0);
@@ -542,7 +542,7 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
     expect(made.engine.session.state.editing).toBeNull();
     const first = made.engine.content().diagrams[0]?.body.blocks[0];
     expect(first?.kind === 'process' ? first.text : null).toBe('x');
-    expect(textarea.style.display).toBe('none');
+    expect(textarea.classList.contains('ans-is-hidden')).toBe(true);
     expect(document.activeElement).toBe(made.canvas);
   });
 
@@ -686,7 +686,7 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
     const rect = frame?.querySelector('rect');
     if (frame === null || !rect) throw new Error('no frame');
     const box = boxOf(made, 'b1');
-    expect(frame.style.display).toBe('block');
+    expect(frame.classList.contains('ans-is-hidden')).toBe(false);
     expect(Number(rect.getAttribute('x'))).toBe(box.x + 3.5);
     expect(Number(rect.getAttribute('width'))).toBe(box.width - 6);
     made.view.zoomTo(1.5);
@@ -694,7 +694,7 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
     expect(Number(rect.getAttribute('stroke-width'))).toBeCloseTo(2 / 1.5);
     key(editorOf(made), { key: 'Escape' });
     made.view.draw();
-    expect(frame.style.display).toBe('none');
+    expect(frame.classList.contains('ans-is-hidden')).toBe(true);
   });
 
   it('T-3310 · UX IE3: a field is as wide as a narrow block, and covers the drawn label of a branch', () => {
@@ -1039,12 +1039,12 @@ describe('CanvasView: dragging blocks (03-editor 3.2, R-EDIT-09)', () => {
     expect(overlay).toContain('<line');
     const label = made.host.querySelector<HTMLElement>('.ans-drag-label');
     expect(label?.textContent).toBe('b1');
-    expect(label?.style.display).toBe('block');
+    expect(label?.classList.contains('ans-is-hidden')).toBe(false);
     pointer(made.canvas, 'pointerup', below(made, 'b3'));
     expect(blockIds(made)).toEqual(['b2', 'b3', 'b1']);
     expect(made.engine.session.state.undo).toHaveLength(1);
     expect(made.canvas.classList.contains('ans-is-dragging')).toBe(false);
-    expect(label?.style.display).toBe('none');
+    expect(label?.classList.contains('ans-is-hidden')).toBe(true);
   });
 
   it('T-0634: a move of 4px or less is still a click', () => {

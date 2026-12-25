@@ -11,6 +11,7 @@ superseded-by:
 # ADR-0062: Obsidian 플러그인은 글꼴 · wasm을 main.js에 싣고, Vite로 빌드하고, 자기 번호로 낸다
 
 > [!NOTE] 이후 변경
+> - 2026-12-26: 커뮤니티 목록에 등록하면서 B(전용 저장소)를 다시 보았고, Release는 이 저장소에 계속 내기로 했다. 결정 3은 그대로다 → [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]
 > - 2026-12-09: Obsidian만이 아니라 모든 셸이 자기 번호를 갖고, 함께 쓰는 `core` · `editor` · `fonts`는 core 번호 하나를 갖게 되었다. 첫 베타는 `0.1.0` · core `0.9.0`. 결정 3(태그에 `v` 없음, Latest 끔, BRAT에서 판 고정)은 그대로이고, 커뮤니티 목록 때 B(전용 저장소)를 다시 보는 것은 "Release 전용 저장소는 배포 채널이 요구할 때"로 일반화되었다 → [[0063-versions-per-shell-and-core|ADR-0063]]
 
 ## 배경

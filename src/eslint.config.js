@@ -117,6 +117,12 @@ export default tseslint.config(
     rules: { 'no-console': 'off' },
   },
   {
+    // The developer console is the only log an Obsidian plugin has. Allowed here and not with a
+    // disable comment, because Obsidian's community plugin review rejects those for `no-console`.
+    files: ['apps/obsidian/src/**/*.ts'],
+    rules: { 'no-console': ['error', { allow: ['warn'] }] },
+  },
+  {
     // Tool config files must use a default export.
     files: configFiles,
     rules: { 'no-restricted-syntax': 'off' },

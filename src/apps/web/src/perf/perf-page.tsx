@@ -348,9 +348,9 @@ export async function startPerfMode(root: HTMLElement): Promise<void> {
     time: phases.time,
   });
   const plan = perfPlanFrom(window.location.search);
-  const style = document.createElement('style');
-  style.textContent = perfCss;
-  document.head.append(style);
+  const styles = new CSSStyleSheet();
+  styles.replaceSync(perfCss);
+  document.adoptedStyleSheets.push(styles);
   createRoot(root).render(
     <StrictMode>
       <EditorApp

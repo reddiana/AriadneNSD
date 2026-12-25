@@ -223,10 +223,7 @@ for (const a of links) {
   a.addEventListener(
     'pointerenter',
     () => {
-      const hint = document.createElement('link');
-      hint.rel = 'prefetch';
-      hint.href = a.dataset.file;
-      document.head.append(hint);
+      void readDiagram(a.dataset.file);
     },
     { once: true },
   );

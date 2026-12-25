@@ -237,7 +237,7 @@ export class CanvasDrag {
     const labelKey = dropLabelKey(drag.drop);
     const label = labelKey === null ? drag.label : formatMessage(this.host.locale(), labelKey);
     dragLabel.textContent = label;
-    dragLabel.style.display = label === '' ? 'none' : 'block';
+    dragLabel.classList.toggle('ans-is-hidden', label === '');
     dragLabel.style.left = `${String(clientX + 14)}px`;
     dragLabel.style.top = `${String(clientY + 14)}px`;
     if (isInside && drag.scrollFrame === null) {
@@ -285,7 +285,7 @@ export class CanvasDrag {
       cancelAnimationFrame(drag.scrollFrame);
     }
     this.host.canvas.classList.remove('ans-is-dragging', 'ans-cannot-drop');
-    this.host.dragLabel.style.display = 'none';
+    this.host.dragLabel.classList.add('ans-is-hidden');
     if (isDrop && drag.drop !== null) {
       runDrop(this.host.session, { ...drag.drop.action, at: drag.client });
       this.host.focus();

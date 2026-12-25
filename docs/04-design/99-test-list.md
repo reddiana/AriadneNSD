@@ -18,15 +18,15 @@ status: 생성됨
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 503 | - | 555 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 360 | - | 397 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 361 | - | 398 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 61 | 190 | - | 272 |
 | [[#5. 파일\|파일]] | 16 | 173 | 320 | - | 509 |
-| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 6 | 27 | - | 33 |
+| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 7 | 28 | - | 35 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 23 | - | 23 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 206 | - | 208 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 86 | 311 | 1682 | 5 | 2084 |
+| 합계 | 86 | 312 | 1684 | 5 | 2087 |
 
 ## 읽는 법
 
@@ -1016,7 +1016,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 36개, 테스트 397개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 37개, 테스트 398개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1301,6 +1301,16 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-0975 | 선택과 호버를 받은 색으로 렌더링한다 | - |
 
 ^t-packages-editor-src-dom-overlay-test-ts
+
+### [단위] `packages/editor/src/dom/styles.test.ts`
+
+문서에 넣는 편집 영역의 CSS (03-editor 1). Vitest + happy-dom · 테스트 1개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3501 | 문서에 CSS를 <style> 요소 없이 한 번만 넣고, 쓰지 않는 것을 숨긴다 | - |
+
+^t-packages-editor-src-dom-styles-test-ts
 
 ### [단위] `packages/editor/src/dom/system-clipboard.test.ts`
 
@@ -2782,7 +2792,7 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 
 ### [단위] `apps/web/src/print/print-view.test.ts`
 
-인쇄 보기. Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-03]].
+인쇄 보기. Vitest + happy-dom · 테스트 7개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-03]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3295,15 +3305,16 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 
 ## 6. Obsidian 플러그인
 
-`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 8개, 테스트 33개.
+`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 9개, 테스트 35개.
 
 ### [통합] `apps/obsidian/src/ns-view.test.ts`
 
-가짜 Obsidian(src/testing/fake-obsidian.ts)과 진짜 편집기 · 글꼴로 본 NS 다이어그램 탭. Vitest + happy-dom · 테스트 6개.
+가짜 Obsidian(src/testing/fake-obsidian.ts)과 진짜 편집기 · 글꼴로 본 NS 다이어그램 탭. Vitest + happy-dom · 테스트 7개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-2581 | 빈 파일은 편집기 화면의 새 다이어그램으로 열리고 아무것도 쓰지 않는다 | - |
+| T-3502 | 새 창으로 옮긴 탭은 그 창에 편집기의 CSS를 한 번만 넣는다 | - |
 | T-2582 | 편집은 2초 뒤 .ns.svg로 저장되고, 닫으면 그 파일을 알린다 | - |
 | T-2583 | 자동 저장을 꺼도 탭을 닫으면 저장한다 | - |
 | T-2584 | 제가 쓴 것은 바깥 변경이 아니고, 다른 변경은 깨끗한 탭을 다시 읽는다 | - |
@@ -3311,6 +3322,16 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 | T-2950 | ADR-0063: 편집기는 플러그인 자신의 버전(manifest.json의 것)을 받고, 도움말에 새 소식이 없다 | - |
 
 ^t-apps-obsidian-src-ns-view-test-ts
+
+### [단위] `apps/obsidian/scripts/licenses.test.ts`
+
+main.js 맨 위의 라이선스 (04-obsidian-plugin 6). Vitest · 테스트 1개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3500 | 번들한 패키지와 글꼴마다 저작권과 라이선스가 주석 하나에 들어 있다 | - |
+
+^t-apps-obsidian-scripts-licenses-test-ts
 
 ### [단위] `apps/obsidian/scripts/release-files.test.ts`
 

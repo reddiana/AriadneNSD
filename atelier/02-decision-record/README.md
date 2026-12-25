@@ -28,6 +28,7 @@ updated: 2026-10-25
 | [[dr-0002-development-order\|0002]] | 개발 순서: 웹 → Obsidian → 데스크톱 | 승인 | ADR-0011 |
 | [[dr-0015-mvp-scope\|0015]] | MVP는 `P0`에 매일 쓰는 편집(Case · For · 감싸기 · 복사 · 갈래)을 더한 범위, 우선순위 태그는 기능의 우선순위 | 승인 | |
 | [[dr-0018-release-stages\|0018]] | MVP 다음의 단계: 웹 베타와 1.0의 문턱, 파일 형식을 약속하는 때, Obsidian을 시작하는 때, 버전 번호 | 제안됨 | |
+| [[dr-0032-obsidian-community-listing-in-beta\|0032]] | Obsidian 플러그인은 베타(`0.x`)로 커뮤니티 목록에 등록하고, Obsidian 1.0은 웹 1.0 뒤의 안정판 | 승인 | |
 | [[dr-0023-hub-and-side-sessions\|0023]] | 서브 세션은 허브 하나가 주제마다 열고, 긴 작업(push · E2E · 전체 검사)은 허브가 허락한다 | 승인 | |
 | [[dr-0026-cloud-for-settled-work\|0026]] | 정한 일과 긴 일만 클라우드 회의실에 맡기고, 판단하는 일은 PC에 둔다 (메모리를 저장소로 합친 뒤 작은 결함 하나로 시험) | 승인 | |
 | [[dr-0030-claude-runs-agy\|0030]] | 검토와 큰 읽기는 Claude가 agy를 직접 돌려(`agy -p`) Gemini에게 맡기고, 구현 묶음은 메인테이너가 띄운다 | 승인 | |
@@ -67,6 +68,6 @@ updated: 2026-10-25
 | [[dr-0011-repo-name\|0011]] | GitHub 저장소 이름은 `AriadneNSD`로 한다 (패키지 · 플러그인 id는 `ariadne-nsd` 그대로) | 승인 | ADR-0028 |
 | [[dr-0019-bundled-font-name\|0019]] | 번들 글꼴의 이름은 `AriadneNSD Mono` (D2Coding은 OFL의 예약 이름, 비례폭은 `AriadneNSD Sans`) | 승인 | |
 
-새 결정은 [[dr-0000-template|DR 템플릿]]을 복사해서 다음 번호(0032부터)로 만들고, 위 목록의 맞는 묶음에 한 줄을 더합니다.
+새 결정은 [[dr-0000-template|DR 템플릿]]을 복사해서 다음 번호(0033부터)로 만들고, 위 목록의 맞는 묶음에 한 줄을 더합니다.
 
 상태(ADR · DR 같음): **제안됨**(검토 중) → **승인** → (필요하면) **대체됨** / **폐기**
