@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M118 If 조건을 입력하는 동안의 사선</title>
+<meta name="claude:search" content="NS 차트 편집기에서 If · Case · 병렬 처리 블록의 글을 입력하는 동안 사선과 라벨을 어떻게 보일지 견주는 시안. 네 가지 안을 상황과 테마마다 직접 입력해 볼 수 있다.">
+<style>
+@font-face { font-family: "AriadneNSD Mono"; src: url("data:font/woff2;base64,@@FONT@@") format("woff2"); }
+:root { --text:#151a22; --muted:#5a6476; --line:#d5dae3; --panel:#f3f5f8; }
+* { box-sizing: border-box; }
+body { margin:0; color:var(--text); background:#fff; font:15px/1.6 "Pretendard","Malgun Gothic",system-ui,sans-serif; }
+main { max-width:1320px; margin:0 auto; padding:28px 24px 64px; }
+h1 { font-size:24px; margin:0 0 4px; } h2 { font-size:19px; margin:32px 0 8px; } h3 { font-size:15px; margin:20px 0 6px; }
+p { margin:6px 0; max-width:900px; } .sub { color:var(--muted); }
+.row { display:flex; flex-wrap:wrap; gap:4px 18px; margin:6px 0; } .row b { min-width:44px; }
+.row > div { display:flex; flex-wrap:wrap; gap:4px 16px; } label { cursor:pointer; }
+#play { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; min-height:270px; overflow:auto; }
+#play .stage { zoom:1.6; }
+.cells { display:flex; flex-wrap:wrap; gap:12px; }
+figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px; max-width:100%; overflow:auto; }
+figcaption { font-size:13px; color:var(--muted); margin-bottom:4px; }
+body[data-theme=dark] #play, body[data-theme=dark] figure, body[data-theme=high-contrast] #play, body[data-theme=high-contrast] figure { background:#2b303a; }
+body[data-theme=dark] figcaption, body[data-theme=high-contrast] figcaption { color:#d7dce6; }
+.stage { position:relative; } .stage svg { display:block; }
+.frame { position:absolute; pointer-events:none; }
+.area { position:absolute; margin:0; resize:none; overflow:hidden; white-space:pre; text-align:center; border-radius:0; outline:none;
+  font:13px/18px "AriadneNSD Mono",D2Coding,Consolas,"Malgun Gothic",monospace; }
+table { border-collapse:collapse; margin:8px 0; } th,td { border:1px solid var(--line); padding:5px 10px; text-align:left; vertical-align:top; } th { background:var(--panel); }
+</style>
+</head>
+<body data-theme="default">
+<main>
+<h1>M118 If 조건을 입력하는 동안의 사선</h1>
+<p class="sub">2026-12-26 · 메인테이너: "입력하는 동안에도 그 사선이 보이면 좋겠어요."</p>
+<p>아래 그림은 앱의 그리기 코드를 그대로 쓴 것이고 모든 입력 칸에 직접 입력할 수 있습니다. 한글도 입력해 보세요.</p>
+
+<h2>써 보기</h2>
+<div class="row"><b>안</b><div id="options"></div></div>
+<div class="row"><b>상황</b><div id="samples"></div></div>
+<div class="row"><b>테마</b><div id="themes"></div></div>
+<div id="play"></div>
+
+<h2>견준 안</h2>
+<table>
+<tr><th>안</th><th>좋은 점</th><th>아쉬운 점</th></tr>
+<tr><td>A 지금</td><td>글자 뒤에 아무것도 없음</td><td>사선 · 라벨 · 색이 모두 사라져 처리 블록처럼 보임. 갈래 폭이 다르면 입력을 시작할 때 글자가 옆으로 움직임</td></tr>
+<tr><td>B 블록 색 그대로</td><td>블록이 거의 그대로임</td><td>선택만 한 모습과 비슷함(주황 테두리 3px과 2px, 커서의 차이). 다른 블록은 입력할 때 종이 색이 됨</td></tr>
+<tr><td>C 작은 입력 칸</td><td>블록이 그대로이고 입력 칸도 분명함</td><td>If 안에 상자가 하나 더 생김. 글이 길면 칸이 사선을 가로지름</td></tr>
+<tr><td>D 종이 색 + 사선 ★</td><td>If임이 보이고, 종이 색이 "지금 입력 중"을 알림. 다른 블록의 입력 모습과 같은 규칙</td><td>입력하는 동안 If의 모래색은 보이지 않음</td></tr>
+</table>
+
+<h2>B · C · D에서 똑같이 하는 것</h2>
+<ul>
+<li>글자는 입력 전 · 중 · 후에 같은 자리에 있습니다(사선이 만나는 점 위).</li>
+<li>글자가 사선에 닿으면 글자 둘레의 사선을 바탕색으로 지웁니다. 다이어그램이 지금 하는 방법과 같습니다.</li>
+<li>글이 길어지거나 줄이 늘면 칸과 사선이 함께 커집니다.</li>
+<li>Case와 병렬 처리도 같은 문제가 있어 같은 방법으로 고칩니다.</li>
+<li>빈 조건에는 지금처럼 안내 글자를 넣지 않습니다.</li>
+</ul>
+
+<h2>상황마다 나란히</h2>
+<div id="gallery"></div>
+</main>
+<script>@@SCRIPT@@</script>
+</body>
+</html>
