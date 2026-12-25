@@ -26,7 +26,7 @@ updated: 2026-12-26
 | 우클릭 메뉴의 블록 아이콘 띠와 감싸기 ▾ 목록의 아이콘(web 0.13.1). 남은 확인(스크린 리더 · 손가락 끌기 · Obsidian)은 [[backlog]] | [[ux-decisions\|CM2 · TB5]] | main에 있음, push 전 (2026-12-26) | `e343b66` |
 | 공유 링크의 "편집하기"가 안내 카드가 떠 있어도 첫 클릭에 눌림(web 0.13.2) | 결함 고침, T-3400 | main에 있음, push 전 (2026-12-26) | `ada7c70` |
 | If · Case · 병렬 처리는 글자 둘레만 덮는 입력 칸, 모든 입력 칸의 테두리는 선 안쪽 3px의 주황 1px(web 0.13.3). 남은 확인(한글 조합 입력, 라벨의 칸이 아래 글자를 가림)은 [[backlog]] | [[ux-decisions\|IE2 · IE3]] | main에 있음, push 전 (2026-12-26) | `c8e1c88` |
-| 등록 검토가 오류로 보는 코드를 없앰(web · editor 0.13.4), 플러그인 0.2.0. 남은 것: 메인테이너가 Obsidian에서 써 보기 → 태그 `0.2.0`과 Release(push하는 마무리 때, 허락 뒤) → 등록 신청 | [[dr-0032-obsidian-community-listing-in-beta\|DR-0032]] | main에 있음, push 전 (2026-12-26) | `a7acaa8` |
+| 등록 검토가 오류로 보는 코드를 없앰(web · editor 0.13.4), 플러그인 0.2.0. 남은 것: 메인테이너가 Obsidian에서 써 보기 → 태그 `0.2.0`과 Release(push하는 마무리 때, 허락 뒤. 설치 안내를 0.2.0으로 바꾼 `claude/obsidian-community-listing-a95ac0`의 6e7706c는 Release를 낼 때만 함께 merge) → 등록 신청 | [[dr-0032-obsidian-community-listing-in-beta\|DR-0032]] | main에 있음, push 전 (2026-12-26) | `a7acaa8` |
 
 ## 긴 작업 대기열
 
