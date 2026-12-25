@@ -36,6 +36,17 @@ export function ViewBar({ onEdit }: ViewBarProps): ReactElement {
   // Bumped to play the button's pulse once more: when the card closes, when an edit is refused.
   const [pulse, setPulse] = useState(0);
   const [tryHintId, setTryHintId] = useState<number | null>(null);
+  const editRef = useRef<HTMLButtonElement>(null);
+
+  // Taking the attribute off and on again restarts the animation on the same button. A new button
+  // (a key) would lose the press that closed the card, and the focus.
+  useLayoutEffect(() => {
+    const button = editRef.current;
+    if (!button || pulse === 0) return;
+    button.removeAttribute('data-pulse');
+    button.getBoundingClientRect(); // Flushes the style in between, or nothing restarts.
+    button.setAttribute('data-pulse', 'true');
+  }, [pulse]);
 
   const isRefusal = notice?.message === readOnlyMessage;
   useEffect(() => {
@@ -78,7 +89,7 @@ export function ViewBar({ onEdit }: ViewBarProps): ReactElement {
         <span className="ans-view-mode">{text('view.hint')}</span>
         <button
           type="button"
-          key={pulse}
+          ref={editRef}
           className="ans-view-edit"
           data-testid="view-edit"
           data-pulse={pulse > 0 ? 'true' : undefined}

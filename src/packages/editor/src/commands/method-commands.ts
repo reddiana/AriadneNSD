@@ -27,9 +27,11 @@ export function methodCommands(ctx: CommandContext) {
     return spec(id, {
       edits: true,
       title: (ctx) => {
-        const action = headAction(index(), ctx.state.selection, kind);
+        const { selection } = ctx.state;
+        const action = headAction(index(), selection, kind);
         if (!('value' in action)) {
-          return commandTitle(id);
+          // A header that is of this kind already: still the words of changing it.
+          return commandTitle(selection?.kind === 'head' ? `${id}.change` : id);
         }
         switch (action.value.kind) {
           case 'add':
@@ -129,8 +131,8 @@ export function methodCommands(ctx: CommandContext) {
       const diagram = state.selection.diagram;
       session.commit(setHead(content(), { diagram, kind: null }));
     },
+    // Not in the context menu: Delete there does the same and shows its key (UX CM2).
     menu: { menu: 'diagram', group: 5, order: 3 },
-    context: ['head'],
   });
 
   const newDiagramSpec = (kind: HeadKind, id: string, order: number): CommandSpec =>

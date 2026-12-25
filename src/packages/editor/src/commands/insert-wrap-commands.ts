@@ -135,6 +135,27 @@ export function insertWrapCommands(ctx: CommandContext) {
       runUnwrap(block, found.isSelected);
     },
     menu: { menu: 'diagram', group: 2, order: 10 },
+    // It goes up to the block around the selection, so the context menu says which one it takes.
+    contextTitle: (state) => {
+      const found = take(rows.unwrap, session.tree(), state.selection);
+      const block = 'link' in found && found.link.kind === 'block' ? found.link.node.block : null;
+      if ('reason' in found || block === null) {
+        return null;
+      }
+      if (!isControlBlock(block)) {
+        return { title: 'command.block.unwrap.call' };
+      }
+      // A label and the empty default cell are drawn as parts of their block: it is not around them.
+      const isItsPart =
+        state.selection?.kind === 'branchLabel' || state.selection?.kind === 'missingDefault';
+      return {
+        title:
+          found.isSelected || isItsPart
+            ? 'command.block.unwrap.named'
+            : 'command.block.unwrap.outer',
+        of: block.kind,
+      };
+    },
   });
 
   /**

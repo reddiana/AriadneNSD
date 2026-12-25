@@ -14,6 +14,7 @@ import type {
   ContextMenuRequest,
   DocStatus,
   EditorHandle,
+  InsertPreview,
   SettingSpec,
   SettingsStore,
 } from './engine-api';
@@ -40,6 +41,8 @@ export type FakeEngine = {
   /** The ids passed to `commands.run`, in order. */
   readonly ran: string[];
   readonly drags: string[];
+  /** What the context menu asked to mark on the diagram (`handle.previewInsert`), in order. */
+  readonly previews: (InsertPreview | null)[];
   /** The rows the pointer went over in the key hint (`handle.hoverKeyHint`). */
   readonly hovered: (number | null)[];
   /** The rows clicked in the key hint (`handle.runKeyHint`). */
@@ -65,6 +68,7 @@ export function fakeEngine(
   const documentSettings = new Map<string, unknown>();
   const ran: string[] = [];
   const drags: string[] = [];
+  const previews: (InsertPreview | null)[] = [];
   const hovered: (number | null)[] = [];
   const hintRuns: number[] = [];
   let focusCount = 0;
@@ -137,6 +141,9 @@ export function fakeEngine(
     startBlockDrag: (kind) => {
       drags.push(kind);
     },
+    previewInsert: (preview) => {
+      previews.push(preview);
+    },
     focus: () => {
       focusCount += 1;
     },
@@ -156,6 +163,7 @@ export function fakeEngine(
     handle,
     ran,
     drags,
+    previews,
     hovered,
     hintRuns,
     focused: () => focusCount,

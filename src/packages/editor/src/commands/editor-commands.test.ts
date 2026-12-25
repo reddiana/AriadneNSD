@@ -270,7 +270,12 @@ const refusals: Readonly<Record<string, Partial<Record<Place, string>>>> = {
     head: 'reason.selectCall',
   },
   'diagram.event': { none: 'reason.nothingSelected', p6: 'reason.eventNotExtracted' },
-  'diagram.method': { none: 'reason.nothingSelected', p6: 'reason.hasHead' },
+  // The header is a Method's: it cannot be changed to what it is.
+  'diagram.method': {
+    none: 'reason.nothingSelected',
+    p6: 'reason.hasHead',
+    head: 'reason.alreadyMethod',
+  },
   'diagram.extractMethod': {
     none: 'reason.nothingSelected',
     missing: 'reason.selectBlocksToExtract',

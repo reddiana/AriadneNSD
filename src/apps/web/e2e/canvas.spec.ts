@@ -63,7 +63,7 @@ test('T-0205 · BUG-09: dragging a block does not select the drawn text', async 
   await page.mouse.up();
 });
 
-test('T-0206 · UX CM1: a right click on the empty canvas shows the File and Help menus', async ({
+test('T-0206 · UX CM1 · UX CM2: a right click on the empty canvas offers a new diagram, then the File and Help menus', async ({
   page,
 }) => {
   await openApp(page);
@@ -77,6 +77,7 @@ test('T-0206 · UX CM1: a right click on the empty canvas shows the File and Hel
   await expect(menu).toBeVisible();
   await expect(menu.getByRole('menuitem', { name: /^Save/ }).first()).toBeVisible();
   await expect(menu.getByRole('menuitem', { name: /^Examples/ })).toBeVisible();
+  await expect(menu.getByRole('menuitem', { name: 'New Method Diagram' })).toBeFocused();
   // The Edit menu's Copy is not there (the File menu's "Copy Share Link" is).
   await expect(menu.getByRole('menuitem', { name: /^Copy(?! Share Link)/ })).toHaveCount(0);
   await page.keyboard.press('Escape');
@@ -89,16 +90,16 @@ test('T-0522: a submenu near the right edge stays in the window, and h / l close
   // Narrow, so the submenu has no room on the right of the context menu.
   await page.setViewportSize({ width: 480, height: 700 });
   await openApp(page);
-  await press(page, 'a', 'p');
+  await press(page, 'a', 'i');
   await page.keyboard.type('edge');
   await page.keyboard.press('Escape');
-  await drawnText(page, 'edge').click({ button: 'right' });
+  await drawnText(page, 'false').click({ button: 'right' });
   const menu = page.getByRole('menu', { name: 'Context menu' });
   await expect(menu).toBeVisible();
-  const insert = menu.getByRole('menuitem', { name: 'Insert Below', exact: true });
-  await insert.focus();
+  const wrap = menu.getByRole('menuitem', { name: 'Wrap Branch Contents', exact: true });
+  await wrap.focus();
   await page.keyboard.press('l');
-  const submenu = page.getByRole('menu', { name: 'Insert Below', exact: true });
+  const submenu = page.getByRole('menu', { name: 'Wrap Branch Contents', exact: true });
   await expect(submenu).toBeVisible();
   const box = await submenu.boundingBox();
   expect(box).not.toBeNull();
@@ -106,5 +107,75 @@ test('T-0522: a submenu near the right edge stays in the window, and h / l close
   expect(box?.x ?? -1).toBeGreaterThanOrEqual(0);
   await page.keyboard.press('h');
   await expect(submenu).toHaveCount(0);
-  await expect(insert).toBeFocused();
+  await expect(wrap).toBeFocused();
+});
+
+test('T-3175 · UX CM2 · UX W2: the icons of the context menu insert below, above with Shift, and wrap with the mode button', async ({
+  page,
+}) => {
+  await openApp(page);
+  await press(page, 'a', 'p');
+  await page.keyboard.type('here');
+  await page.keyboard.press('Escape');
+  const menu = page.getByRole('menu', { name: 'Context menu' });
+
+  await drawnText(page, 'here').click({ button: 'right' });
+  await menu.getByRole('menuitem', { name: 'Insert Process Below' }).click();
+  await page.keyboard.type('under');
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveCount(0);
+
+  await drawnText(page, 'here').click({ button: 'right' });
+  await page.keyboard.down('Shift');
+  await expect(menu.getByRole('menuitemradio', { name: 'Above' })).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
+  await menu.getByRole('menuitem', { name: 'Insert Process Above' }).click();
+  await page.keyboard.up('Shift');
+  await page.keyboard.type('over');
+  await page.keyboard.press('Escape');
+
+  await drawnText(page, 'here').click({ button: 'right' });
+  await menu.getByRole('menuitemradio', { name: 'Wrap' }).click();
+  await menu.getByRole('menuitem', { name: 'Wrap in While' }).click();
+  await page.keyboard.type('loop');
+  await page.keyboard.press('Escape');
+
+  const heights = await Promise.all(
+    ['over', 'loop', 'here', 'under'].map(
+      async (text) => (await middleOf(drawnText(page, text))).y,
+    ),
+  );
+  expect(heights).toEqual([...heights].sort((a, b) => a - b));
+});
+
+test('T-3176: UX CM2 Q5: an icon of the context menu is dragged onto the diagram; the menu closes when the drag starts', async ({
+  page,
+}) => {
+  await openApp(page);
+  await press(page, 'a', 'p');
+  await page.keyboard.type('first');
+  await page.keyboard.press('Escape');
+  await press(page, 'o');
+  await page.keyboard.type('second');
+  await page.keyboard.press('Escape');
+  await drawnText(page, 'first').click({ button: 'right' });
+  const menu = page.getByRole('menu', { name: 'Context menu' });
+  const icon = await middleOf(menu.getByRole('menuitem', { name: 'Insert While Below' }));
+  const second = await middleOf(drawnText(page, 'second'));
+  await page.mouse.move(icon.x, icon.y);
+  await page.mouse.down();
+  // Up to 4 px is no drag yet, as on the toolbar.
+  await page.mouse.move(icon.x + 3, icon.y);
+  await expect(menu).toBeVisible();
+  await page.mouse.move(second.x, second.y, { steps: 8 });
+  await expect(menu).toHaveCount(0);
+  await expect(page.locator('.ans-drag-label')).toHaveText('Wrap in While');
+  await page.mouse.up();
+  await page.keyboard.type('loop');
+  await page.keyboard.press('Escape');
+  const loop = await middleOf(drawnText(page, 'loop'));
+  expect(loop.y).toBeGreaterThan((await middleOf(drawnText(page, 'first'))).y);
+  expect(loop.y).toBeLessThan((await middleOf(drawnText(page, 'second'))).y);
 });

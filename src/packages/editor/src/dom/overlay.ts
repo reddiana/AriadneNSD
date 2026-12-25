@@ -65,7 +65,8 @@ export type OverlayInput = {
   readonly editing?: EditField | null;
   /** The block under the pointer, or the unlabeled branch whose part of the top band is, or `null`. */
   readonly hover: Id | null;
-  readonly drop: Drop | null;
+  /** The drop place of a drag, or the place an icon of the context menu points at (UX CM2). */
+  readonly drop: Drop | Pick<Drop, 'mark'> | null;
   /** Blocks being dragged: drawn faded in place (visual design 7.1). */
   readonly dragged: ReadonlyArray<Id>;
   /**

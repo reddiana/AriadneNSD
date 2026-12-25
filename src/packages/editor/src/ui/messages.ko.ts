@@ -59,12 +59,28 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub 저장소',
   'whatsNew.title': '이 버전에서 바뀐 것',
   'whatsNew.body':
-    '0.12.2는 개인정보 처리방침을 더 분명하게 하고 사이트의 큰 아이콘을 더합니다.\n' +
-    '- 사이트에 더 큰 아이콘(512픽셀)과, iPhone · iPad의 홈 화면에 쓰이는 아이콘을 더함\n' +
-    '- 개인정보 처리방침이 영어 · 독일어 · 한국어로 같은 내용을 담고, 사는 곳에 따른 안내를 따로 둠\n' +
-    '- 그린 다이어그램의 권리는 그린 사람에게 있다는 것과, 튜토리얼의 글 · 그림을 사용하는 조건을 튜토리얼에 적음',
+    '0.13.2에서는 다이어그램의 우클릭 메뉴가 새로워집니다.\n' +
+    '- 블록을 우클릭하면 포인터 바로 위에 블록 아이콘이 뜸: 클릭하면 아래에 삽입, Shift+클릭은 위에, Ctrl+클릭은 감싸기\n' +
+    '- 우클릭 메뉴의 아이콘도 툴바처럼 다이어그램에 끌어 놓을 수 있음\n' +
+    '- 메뉴에는 지금 할 수 있는 명령만 보이고, 빈 캔버스를 우클릭하면 새 다이어그램을 바로 만들 수 있음\n' +
+    '- 툴바의 감싸기 목록에 블록마다 아이콘을 더함\n' +
+    '- 공유 링크를 열었을 때 "편집하기"가 첫 클릭에 눌림',
   'modal.close': '닫기',
   'contextMenu.label': '컨텍스트 메뉴',
+  'contextMenu.insert': '블록 삽입',
+  'contextMenu.where': '삽입할 위치',
+  'contextMenu.above': '위에',
+  'contextMenu.below': '아래에',
+  'contextMenu.wrap': '감싸기',
+  'contextMenu.aboveTip': 'Shift를 누르고 있어도 됩니다',
+  'contextMenu.wrapTip': 'Ctrl을 누르고 있어도 됩니다',
+  'contextMenu.cannotWrap': '{name}: 감쌀 수 없음',
+  'contextMenu.onHead': '본문의 맨 앞에 삽입',
+  'contextMenu.onDefault': 'default 분기를 만들어 삽입',
+  'contextMenu.move': '이동',
+  'contextMenu.moveBranch': '분기 이동',
+  'contextMenu.moveDiagram': '다이어그램 이동',
+  'contextMenu.wrapBranch': '분기 안을 감싸기',
   'dialog.label': '질문',
   'notice.close': '알림 닫기',
   'value.on': '켬',

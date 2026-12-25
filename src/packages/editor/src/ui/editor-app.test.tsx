@@ -11,6 +11,8 @@ import { editorVersion } from '../version';
 import { paletteRows } from './command-palette';
 import { EditorApp } from './editor-app';
 import type { Dialog } from './engine-api';
+import { wrapKinds } from './engine-api';
+import { BlockIcon } from './icons';
 import type { CommandView } from './command-view';
 import { fakeEngine, memorySettings, renderApp, spec } from './test-support';
 
@@ -341,6 +343,33 @@ describe('toolbar wrap dropdown', () => {
     const menu = screen.getByRole('menu', { name: 'Wrap' });
     expect(within(menu).getAllByRole('menuitem')).toHaveLength(2);
     expect(engine.ran).toEqual([]);
+  });
+
+  it('T-3208 · UX TB5: every command of the list has the picture of its block before the title', () => {
+    renderApp(
+      fakeEngine(
+        wrapKinds.map((kind, order) =>
+          spec({
+            id: `block.wrap.${kind}`,
+            title: `command.block.wrap.${kind}`,
+            menu: { menu: 'diagram', group: 2, order, submenu: 'wrap' },
+            when: () => true,
+          }),
+        ),
+      ),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Wrap' }));
+    const items = within(screen.getByRole('menu', { name: 'Wrap' })).getAllByRole('menuitem');
+    expect(items).toHaveLength(7);
+    const pictures = items.map((item) => item.querySelector('svg.ans-block-icon')?.innerHTML);
+    for (const [index, kind] of wrapKinds.entries()) {
+      const { container, unmount } = render(<BlockIcon kind={kind} />);
+      expect(pictures[index]).toBe(container.querySelector('svg')?.innerHTML);
+      unmount();
+    }
+    expect(new Set(pictures).size).toBe(7);
+    // The picture is for the eye only: the item's name stays the command's title.
+    expect(items[0]?.textContent).toBe('Wrap in If');
   });
 });
 
@@ -731,28 +760,29 @@ describe('canvas slot', () => {
 describe('context menu', () => {
   const contextCommands = [
     ...editCommands.map((command) =>
-      command.id === 'edit.cut' || command.id === 'block.insert.if'
+      command.id === 'edit.cut' || command.id === 'edit.undo'
         ? { ...command, context: ['blocks' as const] }
         : command,
     ),
   ];
 
-  it('T-0311: 03-editor 5: lists the commands for the selection in menu order, with submenus', () => {
+  it('T-0311: 03-editor 5: lists the commands for the selection', () => {
     const engine = fakeEngine(contextCommands);
     renderApp(engine);
     act(() => {
       engine.openContextMenu({ x: 40, y: 50 });
     });
     const menu = screen.getByRole('menu', { name: 'Context menu' });
-    const [cut, insert, ...others] = within(menu).getAllByRole('menuitem');
-    if (cut === undefined || insert === undefined) throw new Error('two items expected');
+    const [cut, undo, ...others] = within(menu).getAllByRole('menuitem');
+    if (cut === undefined || undo === undefined) throw new Error('two items expected');
     expect(others).toEqual([]);
     expect(cut.textContent).toContain('Cut');
-    expect(insert.textContent).toContain('Insert Below');
+    // A command with no line of its own in the menu's table still shows, at the end.
+    expect(undo.textContent).toContain('Undo');
     // Opened from the keyboard or the mouse, the first item has the focus; j moves down.
     expect(document.activeElement).toBe(cut);
     fireEvent.keyDown(cut, { key: 'j', code: 'KeyJ' });
-    expect(document.activeElement).toBe(insert);
+    expect(document.activeElement).toBe(undo);
     fireEvent.click(cut);
     expect(engine.ran).toEqual(['edit.cut']);
     expect(screen.queryByRole('menu', { name: 'Context menu' })).toBeNull();
