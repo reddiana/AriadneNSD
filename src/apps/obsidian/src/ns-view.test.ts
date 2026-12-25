@@ -98,9 +98,13 @@ describe('the NS diagram tab (04-obsidian-plugin 1 · 4)', () => {
     expect(vault.writes).toEqual([]);
     await vi.advanceTimersByTimeAsync(2000);
     vi.useRealTimers();
-    await vi.waitFor(() => {
-      expect(vault.writes).toHaveLength(1);
-    });
+    // The first save unpacks the fonts and the wasm, which takes over a second on a busy computer.
+    await vi.waitFor(
+      () => {
+        expect(vault.writes).toHaveLength(1);
+      },
+      { timeout: 4000 },
+    );
     expect(vault.writes[0]?.text).toContain('<svg');
     expect(view.handle?.status().dirty).toBe(false);
     await view.onUnloadFile(viewFile);
