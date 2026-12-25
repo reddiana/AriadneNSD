@@ -11,7 +11,7 @@ const built = await build({
   configFile: false,
   logLevel: 'warn',
   resolve: { alias: { '@ariadne-nsd/core': `${root}src/packages/core/src/index.ts` } },
-  build: { write: false, lib: { entry: `${name}.src.js`, formats: ['iife'], name: 'M118' } },
+  build: { write: false, lib: { entry: `${name}.src.mjs`, formats: ['iife'], name: 'M118' } },
 });
 const chunk = (Array.isArray(built) ? built[0] : built).output.find((o) => o.type === 'chunk');
 const font = readFileSync(`${root}src/packages/fonts/assets/ariadne-nsd-mono-regular.woff2`).toString('base64');

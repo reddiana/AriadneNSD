@@ -15,7 +15,7 @@ const notices=[];
 class TFile{constructor(p){this.path=p;this.parent={path:''}} get name(){return this.path.split('/').pop()}}
 class TFolder{} class MarkdownView{} class PluginSettingTab{} class Setting{}
 class WorkspaceLeaf{constructor(app){this.app=app} setViewState(){}}
-class FileView{constructor(l){this.leaf=l;this.app=l.app;this.contentEl=w.document.createElement('div');w.document.body.append(this.contentEl);this.file=null}}
+class FileView{constructor(l){this.leaf=l;this.app=l.app;this.contentEl=w.document.createElement('div');this.contentEl.onWindowMigrated=()=>()=>{};w.document.body.append(this.contentEl);this.file=null}}
 class Plugin{constructor(app){this.app=app} async loadData(){return null} async saveData(){} register(){} registerEvent(){} addCommand(){} addSettingTab(){} registerView(t,f){this.factory=f}}
 const ob={TFile,TFolder,MarkdownView,PluginSettingTab,Setting,WorkspaceLeaf,FileView,Plugin,Notice:class{constructor(m){notices.push(m)}},getLanguage:()=>'en',normalizePath:p=>p};
 const load=Module._load; Module._load=function(r,...a){return r==='obsidian'?ob:load.call(this,r,...a)};
