@@ -103,11 +103,17 @@ export class CanvasView {
       scrollIntoView: (box) => {
         this.scrollIntoView(box);
       },
+      scale: () => this.session.state.zoom * this.pixelRatio(),
     });
     this.dragLabel = document.createElement('div');
     this.dragLabel.className = 'ans-drag-label';
     this.dragLabel.style.display = 'none';
-    this.stage.append(this.documentLayer, this.overlay, this.inlineEditor.element);
+    this.stage.append(
+      this.documentLayer,
+      this.overlay,
+      this.inlineEditor.frame,
+      this.inlineEditor.element,
+    );
     this.sizer.append(this.stage);
     this.canvas.append(this.sizer, this.dragLabel);
     options.host.append(this.canvas);

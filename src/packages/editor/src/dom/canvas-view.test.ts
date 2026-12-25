@@ -1,6 +1,7 @@
 // @vitest-environment happy-dom
 // The diagram area (03-editor 1, 3): clicks, drag and drop, wheel, focus, scrolling and the inline editor as DOM events.
 import type { Box, Content } from '@ariadne-nsd/core';
+import { blockTextPlace } from '@ariadne-nsd/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { ContextMenuRequest } from '../contracts';
@@ -655,6 +656,105 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
     made.engine.session.startEditing({ kind: 'block', block: 'p1' }, 'start');
     expect(textarea.style.textAlign).toBe('left');
     expect(textarea.selectionEnd).toBe(0);
+  });
+
+  it('T-3303 · UX IE2: an If condition is typed around its text only, and a text wider than its box grows both ways', () => {
+    const made = make(
+      contentOf([ifBlock('i1', branch('y', [proc('p1')]), branch('n', [proc('p2')]))]),
+    );
+    const textarea = editorOf(made);
+    // happy-dom measures no widths, so the field is given one, wider than its box by 10.
+    Object.defineProperty(textarea, 'scrollWidth', { get: () => 10 });
+    made.engine.session.startEditing({ kind: 'block', block: 'i1' }, 'end');
+    const node = made.engine.session.state.layout.nodes.find((n) => n.kind === 'if');
+    if (node?.kind !== 'if') throw new Error('no If');
+    const place = blockTextPlace(node);
+    if (place === null) throw new Error('no text place');
+    expect(textarea.classList.contains('ans-is-around-text')).toBe(true);
+    expect(parseFloat(textarea.style.width)).toBeCloseTo(place.box.width + 10);
+    expect(parseFloat(textarea.style.left)).toBeCloseTo(place.box.x - 5);
+    key(textarea, { key: 'Enter' });
+    made.engine.session.startEditing({ kind: 'block', block: 'p1' }, 'start');
+    expect(textarea.classList.contains('ans-is-around-text')).toBe(false);
+    expect(parseFloat(textarea.style.left)).toBe(boxOf(made, 'p1').x);
+  });
+
+  it('T-3308 · UX IE3: the border is drawn around the field, again at another zoom, and hidden with it', () => {
+    const made = make(three());
+    editing(made);
+    const frame = made.host.querySelector<SVGSVGElement>('.ans-field-frame');
+    const rect = frame?.querySelector('rect');
+    if (frame === null || !rect) throw new Error('no frame');
+    const box = boxOf(made, 'b1');
+    expect(frame.style.display).toBe('block');
+    expect(Number(rect.getAttribute('x'))).toBe(box.x + 3.5);
+    expect(Number(rect.getAttribute('width'))).toBe(box.width - 6);
+    made.view.zoomTo(1.5);
+    made.view.draw();
+    expect(Number(rect.getAttribute('stroke-width'))).toBeCloseTo(2 / 1.5);
+    key(editorOf(made), { key: 'Escape' });
+    made.view.draw();
+    expect(frame.style.display).toBe('none');
+  });
+
+  it('T-3310 · UX IE3: a field is as wide as a narrow block, and covers the drawn label of a branch', () => {
+    const made = make(
+      contentOf([
+        ifBlock('i1', branch('y', [proc('p1', 'a')]), branch('n', [proc('p2', 'b'.repeat(40))])),
+      ]),
+    );
+    const textarea = editorOf(made);
+    const rect = made.host.querySelector('.ans-field-frame rect');
+    made.engine.session.startEditing({ kind: 'block', block: 'p1' }, 'end');
+    expect(boxOf(made, 'p1').width).toBeLessThan(60);
+    expect(parseFloat(textarea.style.width)).toBe(boxOf(made, 'p1').width);
+    key(textarea, { key: 'Enter' });
+    made.engine.session.startEditing({ kind: 'branchLabel', branch: 'y' }, 'end');
+    expect(Number(rect?.getAttribute('y'))).toBe(parseFloat(textarea.style.top) + 0.5);
+  });
+
+  it('T-3311 · UX IE3: a narrow empty field keeps room for its hint, and is as wide as its box once typed in', () => {
+    const call = {
+      id: 'c1',
+      kind: 'call',
+      target: { kind: 'named', name: 'lib' },
+      args: '',
+      result: '',
+      siteFolds: [],
+    } as const;
+    const made = make(
+      contentOf([
+        caseBlock(
+          'k1',
+          [arm('r1', '1', [call]), arm('r2', '2', [proc('p2')])],
+          branch('d1', [proc('p3')]),
+        ),
+      ]),
+    );
+    const textarea = editorOf(made);
+    made.engine.session.startEditing({ kind: 'call', block: call.id, part: 'result' }, 'end');
+    expect(boxOf(made, call.id).width - 14).toBeLessThan(60);
+    expect(parseFloat(textarea.style.width)).toBe(60);
+    textarea.value = 'x';
+    textarea.dispatchEvent(new Event('input'));
+    made.view.draw();
+    // The inside of the call block's bars, 7 wide on each side.
+    expect(parseFloat(textarea.style.width)).toBe(boxOf(made, call.id).width - 14);
+  });
+
+  it('T-3305 · UX IE2 · UX LT3: where a set width wraps a condition, it wraps in the text area too', () => {
+    const base = contentOf([ifBlock('i1', branch('y', [proc('p1')]), branch('n', [proc('p2')]))]);
+    const made = make({
+      ...base,
+      diagrams: base.diagrams.map((diagram) => ({ ...diagram, width: 200 })),
+    });
+    made.engine.session.startEditing({ kind: 'block', block: 'i1' }, 'end');
+    const textarea = editorOf(made);
+    expect(textarea.classList.contains('ans-is-wrapped')).toBe(false);
+    textarea.value = 'a condition that is much longer than the set width';
+    textarea.dispatchEvent(new Event('input'));
+    made.view.draw();
+    expect(textarea.classList.contains('ans-is-wrapped')).toBe(true);
   });
 
   it('T-0624: focus() goes to the open inline editor, otherwise to the canvas', () => {

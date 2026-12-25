@@ -166,6 +166,12 @@ export async function openModel(page: Page, m: Model, name = '예제.ns.svg'): P
   await page.goto('about:blank');
   await page.goto(`./#ns1.u.${encodeURIComponent(envelope)}`);
   await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
+  // In a window as narrow as a phone's, the card about view mode lies over the bar's button.
+  const intro = page.getByTestId('view-intro');
+  if (await intro.isVisible()) {
+    await intro.locator('.ans-view-intro-close').click();
+    await expect(intro).toBeHidden();
+  }
   await page.locator('.ans-viewbar').getByRole('button', { name: '편집하기' }).click();
   await expect(page.locator('.ans-toolbar')).toBeVisible();
   await settle(page);

@@ -143,6 +143,7 @@ updated: 2026-12-26
 | M68 | 툴바의 감싸기 버튼 (2026-11-21, 결정함: WS1 2번(안쪽 네모는 실선으로) · WS2 1번) | inbox의 두 건. WS1 감싸기 아이콘을 블록 아이콘 크기로(1 22×16 테두리 · 글자색 · 2 블록 아이콘처럼 색을 칠함 · 3 지금 그림을 키움). WS2 감쌀 것이 선택되지 않았을 때(1 흐리게, 누르면 이유 · 2 흐리게, 메뉴는 열림 · 3 반응 없음). 앱의 CSS와 아이콘을 옮긴 툴바 그림 | https://claude.ai/artifact/JuCtRXh9hjqwPAVA635fA6 | `diary/assets/2026-11-21-wrap-button-study.html` |
 | M74 | 흐린 메뉴와 정보 창의 로고 (2026-11-26) | 쓸 수 없는 메뉴 항목이 흐리다는 것이 한눈에 보이게(D1~D3: 더 옅은 글자색, 흐린 항목의 hover 배경, 까닭 툴팁, 고대비 기준), 도움말 › "AriadneNSD에 대하여" 창의 로고 자리(A1~A3). 라이트 · 다크 나란히 | https://claude.ai/artifact/JHosVr1MGzmc8ZkYfSegUU | `diary/assets/2026-11-26-disabled-and-about-study.html` |
 | M76 | 확대 · 축소 버튼 (2026-11-27) | 툴바의 "확대 ▾" 드롭다운 대신 바로 누르는 버튼: Z1 [−] 100% [+](숫자는 100%로), Z2 [−] [100% ▾] [+], Z3 [−] [+]만(숫자는 상태 표시줄) | https://claude.ai/artifact/Fz3ttWwSbTiwsjshA18ubn | `diary/assets/2026-11-27-zoom-buttons-study.html` |
+| M118 | If 조건을 입력하는 동안의 사선 (2026-12-26, 결정함: C → [[ux-decisions#IE2. 조건은 글자 둘레의 작은 칸에서 입력한다\|IE2]]) | 메인테이너: "입력하는 동안에도 그 사선이 보이면 좋겠어요". 지금은 인라인 에디터의 바탕이 머리 칸 전체를 덮어 사선 · 라벨 · 블록 색이 사라짐(Case · 병렬 처리도 같음). 직접 입력해 보는 네 안: A 지금, B 블록 색 그대로 + 사선 · 라벨, C 글자 둘레만 작은 입력 칸, D 종이 색 바탕 + 사선 · 라벨(추천). 상황 여덟(긴 글 · 여러 줄 · 빈 조건 · 좁은 칸 등)과 테마 넷. 뒤에 더한 비교(결정함: 안쪽 3px → [[ux-decisions#IE3. 입력 칸의 테두리는 블록의 선 안쪽에 가는 주황\|IE3]]): 블록 전체가 입력 칸일 때 주황 테두리의 자리와 굵기(선 위에 겹치기 1 · 2px(2px 추천), 1px로 안쪽 1 · 2 · 3px)와 배포된 2px 테두리 | https://claude.ai/artifact/CdVMboTc4SjUrkXWqxp7qU | `diary/assets/2026-12-26-if-input-diagonals-study.html` |
 
 ## 로고와 아이콘
 
