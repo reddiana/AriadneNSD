@@ -1,6 +1,6 @@
 // The interfaces between the editor and a shell (03-editor 6, ADR-0031, ADR-0033).
 // Required interfaces (ports) are implemented by the shell; provided ones by the editor.
-import type { Content, Doc, Id, NewBlockKind, Rendering } from '@ariadne-nsd/core';
+import type { Content, Doc, Id, NewBlockKind, Rendering, WrapKind } from '@ariadne-nsd/core';
 import type { Subsetter } from '@ariadne-nsd/fonts';
 
 import type { Message } from './i18n/messages';
@@ -130,6 +130,28 @@ export type ToolbarPlace = {
   readonly icon: string;
 };
 
+/** A command's title in the context menu (`CommandSpec.contextTitle`). */
+export type ContextTitle = {
+  readonly title: Message;
+  /** The kind of block it acts on: its name on the screen fills the title's `{name}`. */
+  readonly of?: WrapKind;
+  /** The picture on its button, for a command the menu shows as a button at its top. */
+  readonly icon?: ContextIcon;
+};
+
+/** The pictures of the context menu's buttons: the side of the branch a new one goes in at. */
+export type ContextIcon = 'branch.left' | 'branch.right' | 'branch.above' | 'branch.below';
+
+/** The place an icon of the context menu would put a new block at (UX CM2). */
+export type InsertPreview = {
+  readonly kind: ToolbarBlockKind;
+  /** Below the selection, above it, or around it. */
+  readonly mode: InsertMode;
+};
+
+/** What a block icon does with its kind: insert below or above, or wrap (UX W2). */
+export type InsertMode = 'below' | 'above' | 'wrap';
+
 /**
  * One command (03-editor 5). Menus, the toolbar, the context menu, the command palette and the
  * key table are all made from the list of these (ADR-0033).
@@ -150,6 +172,11 @@ export type CommandSpec = {
    * out, it always does ("Method 만들기" only on a call by name, UX CB15).
    */
   inContext?(ctx: CommandContext): boolean;
+  /**
+   * Addition: the title in the context menu, where it says what the command acts on now
+   * ("바깥 While 풀기", UX CM2). Left out, or `null`: `title`.
+   */
+  contextTitle?(ctx: CommandContext): ContextTitle | null;
   /** Whether it changes the document. Read-only documents refuse these (03-editor 6.4). */
   readonly edits: boolean;
   /**
@@ -310,7 +337,6 @@ export type PromptOptions = {
 /** Where the context menu opens, in page (client) coordinates. */
 export type ContextMenuRequest = { readonly x: number; readonly y: number };
 
-/** The block kinds of the toolbar's block icons. */
 /** The block kinds of the toolbar's block icons: the creatable kinds, then the call block. */
 export type ToolbarBlockKind = NewBlockKind | 'call';
 
@@ -354,11 +380,16 @@ export interface EditorHandle {
   /** Changes a document setting; undoable when it is part of the content (UX W5). */
   setDocumentSetting(id: string, value: unknown): void;
   /**
-   * Starts dragging a new block from a toolbar icon (R-EDIT-09). Call it once the pointer has
-   * moved past 4 px; the editor follows the pointer, shows the drop place and runs the insert or
-   * wrap on release. Esc cancels.
+   * Starts dragging a new block from a block icon (R-EDIT-09). Call it once the pointer has moved
+   * past 4 px on the toolbar, or has left the icon strip of the context menu (UX CM2); the editor
+   * follows the pointer, shows the drop place and runs the insert or wrap on release. Esc cancels.
    */
   startBlockDrag(kind: ToolbarBlockKind, event: PointerEvent): void;
+  /**
+   * Addition: marks on the diagram where a block icon of the context menu would put its block, like
+   * a drop place (UX CM2). `null` takes the mark away.
+   */
+  previewInsert(preview: InsertPreview | null): void;
   /** Gives the keyboard focus to the diagram (after a dialog closes). */
   focus(): void;
   /** The pointer is over a row of the key hint (`null`: it left); the row becomes the chosen one. */

@@ -40,7 +40,14 @@ updated: 2026-12-10
 
 **컨텍스트 메뉴**(팝업 레이어)는 블록 위의 오른쪽 클릭, `Shift`+`F10`, 메뉴 키(`ContextMenu`)로 엽니다. 규칙 → [[05-editing-commands#컨텍스트 메뉴]]
 
-- 항목은 명령 목록에서 `CommandSpec.context`에 지금 선택의 종류(`Selection.kind`)가 든 명령입니다(5장). 순서와 하위 메뉴(삽입 ▸ · 감싸기 ▸)는 메뉴 바(5.1)를 따르고, 메뉴마다 묶음 사이에 가로줄을 둡니다. 메뉴와 하위 메뉴는 창 안에 둡니다. 하위 메뉴는 오른쪽에 공간이 없으면 왼쪽으로 열고, 양쪽 모두 없으면 메뉴 위로 겹쳐 엽니다.
+- 두 부분입니다: 블록 아이콘의 띠(`ui/block-strip.tsx`)와 명령의 목록(`ui/context-menu.tsx`). 무엇을 보일지는 `ui/context-menu-model.ts`의 `contextMenuModel` 하나가 정합니다 → [[ux-decisions#CM2. 컨텍스트 메뉴에 블록 아이콘의 띠|CM2]]
+	- 항목은 명령 목록에서 `CommandSpec.context`에 지금 선택의 종류(`Selection.kind`)가 있고 `when`이 `true`인 명령입니다(5장). 잘라내기 · 복사 · 붙여넣기는 `when`이 이유를 반환해도 비활성으로 보입니다.
+	- 순서와 묶음은 메뉴 바(5.1)가 아니라 이 모듈의 표(`lineTable`)를 따릅니다. `context`가 있는데 표에 없는 명령은 구조 묶음의 끝에 옵니다. 그래서 새 명령이 표에서 빠져도 메뉴에는 나옵니다.
+	- 띠의 아이콘은 삽입 · 감싸기 명령(`block.insert.*` · `block.insertBefore.*` · `block.wrap.*`)을 실행합니다. 띠를 두는 것은 선택한 것의 아래에 블록을 삽입할 수 있을 때입니다(분기 라벨은 제외).
+	- 이름은 `CommandSpec.contextTitle`이 있으면 그것을 씁니다("바깥 While 풀기").
+	- 아이콘에 포인터나 포커스가 있으면 `EditorHandle.previewInsert`로 다이어그램에 삽입할 위치를 표시합니다. 위치는 `dom/insert-preview.ts`가 삽입 명령과 같은 규칙(3.5의 `spotOf`)으로 구하고, 드롭 표시와 같은 모양으로 오버레이에 렌더링합니다.
+	- 아이콘의 끌기는 포인터가 띠를 벗어날 때 `startBlockDrag`로 시작하고 메뉴를 닫습니다(3.2).
+- 띠는 포인터 위, 목록은 포인터 아래에 둡니다. 아래에 공간이 없고 포인터가 창의 아래쪽 반에 있으면 뒤집습니다(`placeMenu`). 목록과 하위 메뉴는 창 안에 둡니다. 하위 메뉴는 오른쪽에 공간이 없으면 왼쪽으로 열고, 양쪽 모두 없으면 메뉴 위로 겹쳐 엽니다.
 - 다이어그램(React 밖)이 오른쪽 클릭 · 키를 받아 선택을 정한 뒤 `onContextMenu`로 열 위치(페이지 좌표)를 알리고, 주변 UI(React)가 메뉴를 렌더링합니다(6장). `Shift`+`F10` · 메뉴 키의 위치는 선택한 것의 아래, 왼쪽 끝에서 최대 24px 안쪽입니다.
 - 창 밖으로 나갈 자리면 왼쪽 · 위로 당겨 창 안에 둡니다. 닫으면 키보드 포커스가 다이어그램으로 돌아갑니다.
 
@@ -373,6 +380,7 @@ type CommandSpec = {
   toolbar?: { group: number; order: number; icon: string };  // icon: 툴바 아이콘의 id ('file.save', 'block.if' …)
   context?: SelectionKind[];          // 컨텍스트 메뉴에 보일 선택의 종류
   inContext?(ctx: CommandContext): boolean;    // 그 종류 가운데서도 지금 선택에 컨텍스트 메뉴로 보일지. 없으면 늘 ("Method 만들기"는 이름을 입력하는 호출 블록에서만)
+  contextTitle?(ctx: CommandContext): ContextTitle | null;  // 컨텍스트 메뉴에서의 이름: 지금 적용될 대상을 말한다 ("바깥 While 풀기"). 없거나 null이면 title
   edits: boolean;                     // 문서를 바꾸는가. 읽기 전용이면 적용되지 않는다 → 6.4
   isHidden?: true;                    // 목록(list)에 나오지 않는다: 인자를 주는 제스처로만 실행되는 명령(드롭의 edit.drop → 3.2)
   when(ctx: CommandContext): true | Message;   // 적용되는가, 아니면 이유
@@ -382,10 +390,11 @@ type CommandSpec = {
 type MenuPlace = { menu: MenuId; group: number; order: number; submenu?: SubmenuId };  // 같은 group이 가로줄 사이의 한 묶음
 type MenuId = 'file' | 'edit' | 'diagram' | 'view' | 'help';
 type SubmenuId = 'recent' | 'export' | 'insert' | 'insertBefore' | 'wrap';  // 최근 파일 ▸ · 내보내기 ▸ · 아래에 삽입 ▸ · 위에 삽입 ▸ · 감싸기 ▸
+type ContextTitle = { title: Message; of?: WrapKind; icon?: ContextIcon };  // of: 이름의 {name}에 넣을 블록 종류. icon: 목록 맨 위 단추의 그림(새 분기가 생길 쪽)
 type CommandContext = { state: EditorState; store: DocumentStore; settings: SettingsStore };
 ```
 
-- 메뉴 · 커맨드 팔레트의 흐린 항목(`when`이 이유를 반환함)도 누를 수 있습니다. 누르면 실행하지 않고 그 이유를 상태 표시줄에 알립니다. 메뉴(컨텍스트 메뉴 포함)의 흐린 항목은 마우스를 올리면 같은 이유를 툴팁으로 바로 보이고(`@media (hover: hover)`일 때만, 브라우저의 `title`이 아니라 `aria-describedby`로 연결한 요소), 제목과 키를 `ui.disabled`로 칠하며 hover 배경은 없습니다(키보드 포커스의 배경은 유지). 커맨드 팔레트는 글자 색만, 툴바 버튼은 글자 색만 흐립니다("막지 않고 알린다" → [[02-interaction-rules#디자인 원칙]]).
+- 메뉴 · 커맨드 팔레트의 흐린 항목(`when`이 이유를 반환함)도 누를 수 있습니다. 누르면 실행하지 않고 그 이유를 상태 표시줄에 알립니다. 메뉴(컨텍스트 메뉴에 비활성으로 보이는 잘라내기 · 복사 · 붙여넣기 포함)의 흐린 항목은 마우스를 올리면 같은 이유를 툴팁으로 바로 보이고(`@media (hover: hover)`일 때만, 브라우저의 `title`이 아니라 `aria-describedby`로 연결한 요소), 제목과 키를 `ui.disabled`로 칠하며 hover 배경은 없습니다(키보드 포커스의 배경은 유지). 커맨드 팔레트는 글자 색만, 툴바 버튼은 글자 색만 흐립니다("막지 않고 알린다" → [[02-interaction-rules#디자인 원칙]]).
 - `Modal`의 `size="narrow"`는 짧은 안내를 위한 좁은 창(폭 440px)이고 정보 창이 씁니다. 정보 창의 로고(그림 · 문자)는 `ui/about-logo.ts`의 별도 모듈이라 창을 열 때 동적 `import`로 받고(첫 다운로드에 들지 않음), 오기 전에는 같은 크기의 빈 상자가 자리를 지킵니다. 그림 로고는 장식(`alt=""`), 문자 로고의 대체 글자가 "AriadneNSD"입니다 → [[ux-decisions#AL1. 정보 창의 로고|AL1]]
 - UI의 한 부분을 여는 명령(환경 설정 · 커맨드 팔레트 · 문서 설정 · 사용법 · 알고리즘 갤러리 · AI에게 그려 달라고 하기 · 단축키 목록 · 이 버전에서 바뀐 것 · 개인정보 처리방침 · AriadneNSD에 대하여)은 그 UI(`editor`의 React 주변 UI)가 직접 등록합니다. 메뉴의 `group`을 90으로 두어 같은 메뉴의 다른 묶음 뒤에 옵니다. 키(`Ctrl`+`,` · `Ctrl`+`Shift`+`P` · `F1` · `?`)는 4장의 키 표가 이 명령 id로 보냅니다.
 
@@ -417,7 +426,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 | --- | --- |
 | 파일 | 새로 · 열기… · 붙여넣은 JSON으로 열기…(웹 → [[06-web#3.2 붙여넣은 문서]]) · 최근 파일 ▸ ／ 저장 · 다른 이름으로 저장… ／ 내보내기 ▸ (PNG · SVG(그림만) · PDF · Structorizer(.nsd) → [[06-web#1.7 Structorizer 파일]]) · 인쇄… · 공유 링크 복사(웹 → [[06-web#3. 공유 URL과 보기 모드]]) ／ 환경 설정… |
 | 편집 | 실행 취소 · 다시 하기 ／ 잘라내기 · 복사 · 위에 붙여넣기 · 아래에 붙여넣기 · 삭제 ／ 텍스트 편집 ／ 위로 · 아래로 · 왼쪽으로 · 오른쪽으로 이동 ／ 커맨드 팔레트… |
-| 다이어그램 | 위에 삽입 ▸ · 아래에 삽입 ▸ (둘 다 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · Try · 호출…) ／ 감싸기 ▸ (If · Case · While · Do-While · 무한 반복 · 병렬 처리 · Try) · 풀기 ／ 왼쪽에 분기 삽입 · 오른쪽에 분기 삽입 · 분기 삭제 · Case를 If로 바꾸기 · finally 더하기 ／ 호출할 Method 바꾸기… · 새 Method로 빼기 · 호출하는 Method로 가기 · Method 만들기 · Method 풀어 넣고 지우기 ／ Event 헤더 · Method 헤더 · 헤더 제거 ／ 새 Event 다이어그램 · 새 Method 다이어그램 · 다이어그램 삭제 · 자동 폭으로 ／ 문서 설정… |
+| 다이어그램 | 위에 삽입 ▸ · 아래에 삽입 ▸ (둘 다 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 호출… · 병렬 처리 · Try) ／ 감싸기 ▸ (If · Case · While · Do-While · 무한 반복 · 병렬 처리 · Try) · 풀기 ／ 왼쪽에 분기 삽입 · 오른쪽에 분기 삽입 · 분기 삭제 · Case를 If로 바꾸기 · finally 더하기 ／ 호출할 Method 바꾸기… · 새 Method로 빼기 · 호출하는 Method로 가기 · Method 만들기 · Method 풀어 넣고 지우기 ／ Event 헤더 · Method 헤더 · 헤더 제거 ／ 새 Event 다이어그램 · 새 Method 다이어그램 · 다이어그램 삭제 · 자동 폭으로 · 자동 배치로 ／ 문서 설정… |
 | 보기 | 접기 · 펴기 · 모두 접기 · 모두 펴기 ／ 접기 영역 만들기 · 접기 영역 풀기 ／ 접기 영역 보기 ✓ ／ 확대 · 축소 · 100% |
 | 도움말 | 사용법 · 알고리즘 갤러리 · AI에게 그려 달라고 하기 · 단축키 목록 · 예제… ／ 이 버전에서 바뀐 것 · 개인정보 처리방침(웹) · AriadneNSD에 대하여 |
 
@@ -550,7 +559,8 @@ interface EditorHandle {
   setAppearance(a: Appearance): void;            // 호스트의 밝기가 바뀌었을 때
   documentSetting(id: string): unknown;          // 문서 설정(scope: 'document')의 지금 값
   setDocumentSetting(id: string, value: unknown): void;  // 문서 설정을 바꾼다. 내용에 드는 것이면 undo 대상 (W5)
-  startBlockDrag(kind: ToolbarBlockKind, event: PointerEvent): void;  // 툴바의 블록 아이콘에서 드래그를 시작 (4px 넘게 움직인 뒤)
+  startBlockDrag(kind: ToolbarBlockKind, event: PointerEvent): void;  // 블록 아이콘에서 드래그를 시작 (툴바는 4px 넘게 움직인 뒤, 컨텍스트 메뉴의 띠는 포인터가 띠를 벗어난 뒤)
+  previewInsert(preview: InsertPreview | null): void;  // 컨텍스트 메뉴의 블록 아이콘이 블록을 넣을 위치를 다이어그램에 표시한다. null이면 지운다 → 1장
   focus(): void;                                 // 키보드 포커스를 다이어그램에, 편집 중이면 인라인 에디터에 (모달을 닫은 뒤)
   hoverKeyHint(index: number | null): void;      // 포인터가 키 힌트의 줄 위에 있다: 그 줄을 고른다 (null은 벗어남, 고른 줄은 그대로 → K5)
   runKeyHint(index: number): void;               // 키 힌트의 줄을 클릭했다: 그 줄의 둘째 키를 누른 것과 같다
@@ -600,7 +610,9 @@ type Dialog = {
   answerSecond?(): void;                         // 사용자가 넷째 버튼을 눌렀다
 };
 type ContextMenuRequest = { x: number; y: number };  // 컨텍스트 메뉴를 열 자리 (페이지 좌표)
-type ToolbarBlockKind = 'process' | 'if' | 'case' | 'while' | 'doWhile';
+type InsertPreview = { kind: ToolbarBlockKind; mode: InsertMode };
+type InsertMode = 'below' | 'above' | 'wrap';    // 블록 아이콘이 하는 일: 아래에 삽입 · 위에 삽입 · 감싸기 (W2)
+type ToolbarBlockKind = NewBlockKind | 'call';   // 새로 만들 수 있는 블록의 종류와 호출
 ```
 
 - 읽기 · 쓰기는 비동기(`Promise`)입니다. 파일 · 네트워크 · 권한 묻기가 끼기 때문입니다. 설정 읽기는 시작할 때 다 읽어 두어 동기입니다(렌더링해야 할 때 기다리지 않게).

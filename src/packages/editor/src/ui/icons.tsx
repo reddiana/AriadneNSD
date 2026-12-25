@@ -4,7 +4,7 @@
 
 import type { ReactElement } from 'react';
 
-import type { ToolbarBlockKind } from './engine-api';
+import type { ContextIcon, ToolbarBlockKind } from './engine-api';
 
 // The default light theme's colours (09-visual-design 3.3): the icon shows the block as drawn.
 const fill = {
@@ -137,6 +137,41 @@ export function WrapIcon(): ReactElement {
     >
       {frame(fill.branch)}
       <rect x="5.5" y="4.5" width="11" height="7" fill={fill.process} stroke={line} />
+    </svg>
+  );
+}
+
+// The new branch in a block's corner of each side, and where its plus sign is.
+const branchPlaces = {
+  'branch.left': { x: 0.5, y: 0.5, width: 10, height: 15 },
+  'branch.right': { x: 11.5, y: 0.5, width: 10, height: 15 },
+  'branch.above': { x: 0.5, y: 0.5, width: 21, height: 7 },
+  'branch.below': { x: 0.5, y: 8.5, width: 21, height: 7 },
+} as const satisfies Readonly<
+  Record<ContextIcon, { x: number; y: number; width: number; height: number }>
+>;
+
+/** The icon of a new branch in the context menu: a block with the new branch on its side. */
+export function BranchIcon({ icon }: { readonly icon: ContextIcon }): ReactElement {
+  const place = branchPlaces[icon];
+  const x = place.x + place.width / 2;
+  const y = place.y + place.height / 2;
+  return (
+    <svg
+      className="ans-block-icon"
+      width={width}
+      height={height}
+      viewBox={`0 0 ${String(width)} ${String(height)}`}
+      aria-hidden="true"
+    >
+      {frame(fill.process)}
+      <rect {...place} fill={fill.branch} stroke={line} />
+      <path
+        d={`M${String(x - 2.5)} ${String(y)} h5 M${String(x)} ${String(y - 2.5)} v5`}
+        fill="none"
+        stroke={line}
+        strokeWidth="1.4"
+      />
     </svg>
   );
 }

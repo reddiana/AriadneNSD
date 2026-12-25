@@ -1,5 +1,5 @@
 // The move, text editing, undo, selection and view commands.
-import type { CommandSpec, MenuPlace } from '../contracts';
+import type { CommandSpec, ContextTitle, MenuPlace } from '../contracts';
 import type { Navigation } from '../navigation/navigate';
 import { navigate } from '../navigation/navigate';
 import { fromShown, shownLastSelected, toShown } from '../navigation/shown-selection';
@@ -34,6 +34,23 @@ const diagramStep = {
   left: { x: -diagramStepPx, y: 0 },
   right: { x: diagramStepPx, y: 0 },
 } as const;
+
+/** What the context menu calls editing the text: by the field the selection has. */
+function textTitle(selection: Selection | null): ContextTitle | null {
+  switch (selection?.kind) {
+    case 'branchLabel':
+      return { title: 'command.edit.text.label' };
+    case 'head':
+    case 'fold':
+      return { title: 'command.edit.text.name' };
+    case 'missingDefault':
+      return { title: 'command.edit.text.default' };
+    case 'blocks':
+    case 'peek':
+    case undefined:
+      return null;
+  }
+}
 
 export function cursorCommands(ctx: CommandContext) {
   const { deps, session, index, content } = ctx;
@@ -201,6 +218,7 @@ export function cursorCommands(ctx: CommandContext) {
       },
       ...(menu === undefined ? {} : { menu }),
       context: ['blocks', 'branchLabel', 'missingDefault', 'head', 'fold'],
+      contextTitle: ({ selection }) => textTitle(selection),
       // The name of a fold region of an opened call site is edited there (R-EDIT-16).
       onPeek: true,
     });

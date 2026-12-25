@@ -102,9 +102,11 @@ async function notice(page: Page): Promise<string | undefined> {
   return ((await at.textContent()) ?? '').trim();
 }
 
+/** The strip of block icons and the list: the menu itself is only what holds the two. */
 async function menuBoxes(page: Page): Promise<Box[]> {
-  const box = await page.getByRole('menu').first().boundingBox();
-  return box === null ? [] : [box];
+  const parts = await page.locator('.ans-context-menu > .ans-dropdown').all();
+  const boxes = await Promise.all(parts.map((part) => part.boundingBox()));
+  return boxes.filter((box) => box !== null);
 }
 
 // ---------------------------------------------------------------------------------------------

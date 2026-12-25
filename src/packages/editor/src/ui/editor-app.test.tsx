@@ -731,28 +731,29 @@ describe('canvas slot', () => {
 describe('context menu', () => {
   const contextCommands = [
     ...editCommands.map((command) =>
-      command.id === 'edit.cut' || command.id === 'block.insert.if'
+      command.id === 'edit.cut' || command.id === 'edit.undo'
         ? { ...command, context: ['blocks' as const] }
         : command,
     ),
   ];
 
-  it('T-0311: 03-editor 5: lists the commands for the selection in menu order, with submenus', () => {
+  it('T-0311: 03-editor 5: lists the commands for the selection', () => {
     const engine = fakeEngine(contextCommands);
     renderApp(engine);
     act(() => {
       engine.openContextMenu({ x: 40, y: 50 });
     });
     const menu = screen.getByRole('menu', { name: 'Context menu' });
-    const [cut, insert, ...others] = within(menu).getAllByRole('menuitem');
-    if (cut === undefined || insert === undefined) throw new Error('two items expected');
+    const [cut, undo, ...others] = within(menu).getAllByRole('menuitem');
+    if (cut === undefined || undo === undefined) throw new Error('two items expected');
     expect(others).toEqual([]);
     expect(cut.textContent).toContain('Cut');
-    expect(insert.textContent).toContain('Insert Below');
+    // A command with no line of its own in the menu's table still shows, at the end.
+    expect(undo.textContent).toContain('Undo');
     // Opened from the keyboard or the mouse, the first item has the focus; j moves down.
     expect(document.activeElement).toBe(cut);
     fireEvent.keyDown(cut, { key: 'j', code: 'KeyJ' });
-    expect(document.activeElement).toBe(insert);
+    expect(document.activeElement).toBe(undo);
     fireEvent.click(cut);
     expect(engine.ran).toEqual(['edit.cut']);
     expect(screen.queryByRole('menu', { name: 'Context menu' })).toBeNull();

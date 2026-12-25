@@ -284,7 +284,9 @@ export function headAction(
     return { reason: 'reason.nothingSelected' };
   }
   if (selection.kind === 'head') {
-    return { value: { kind: 'change', diagram: selection.diagram } };
+    return index.diagrams.get(selection.diagram)?.head?.kind === kind
+      ? { reason: kind === 'method' ? 'reason.alreadyMethod' : 'reason.alreadyEvent' }
+      : { value: { kind: 'change', diagram: selection.diagram } };
   }
   const diagram = diagramOf(index, selection);
   if (diagram === null) {
