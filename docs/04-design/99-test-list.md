@@ -19,14 +19,14 @@ status: 생성됨
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 503 | - | 555 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 346 | - | 381 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 155 | - | 236 |
-| [[#5. 파일\|파일]] | 14 | 173 | 320 | - | 507 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 156 | - | 237 |
+| [[#5. 파일\|파일]] | 16 | 173 | 320 | - | 509 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 6 | 27 | - | 33 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 23 | - | 23 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 202 | - | 204 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 310 | 1629 | 5 | 2026 |
+| 합계 | 84 | 310 | 1630 | 5 | 2029 |
 
 ## 읽는 법
 
@@ -1707,7 +1707,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 28개, 테스트 236개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 28개, 테스트 237개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -2170,7 +2170,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [단위] `packages/editor/src/ui/view-bar.test.tsx`
 
-보기 모드 (R-WEB-06). Vitest + happy-dom · 테스트 8개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-06]].
+보기 모드 (R-WEB-06). Vitest + happy-dom · 테스트 9개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-06]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2181,6 +2181,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0891 | 보기 모드가 아니면 편집 화면이 있다 | - |
 | T-2980 | 다이어그램을 편집할 수 있다고 바와 다이어그램 위의 카드에서 알린다 | - |
 | T-2981 | "그냥 보기", `Esc`, 카드 밖을 누르면 카드가 닫히고, 바의 "편집하기"가 깜빡인다 | - |
+| T-3402 | a press on the bar's "Edit" that closes the card keeps the button and its focus | - |
 | T-2982 | 보기 모드에서 거절된 편집은 바의 거절 문구 대신 선택 옆에 "편집하기"를 보인다 | - |
 
 ^t-packages-editor-src-ui-view-bar-test-tsx
@@ -2199,7 +2200,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 55개, 테스트 507개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 55개, 테스트 509개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2230,11 +2231,13 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [E2E] `apps/web/e2e/share.spec.ts`
 
-브라우저에서의 공유 링크와 보기 모드 (R-WEB-05, R-WEB-06). Playwright · 테스트 5개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]].
+브라우저에서의 공유 링크와 보기 모드 (R-WEB-05, R-WEB-06). Playwright · 테스트 7개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0892 | 보기 모드로 열리는 공유 링크를 복사하고, "편집하기"로 편집할 수 있게 된다 | - |
+| T-3400 | with the card still up, the first click on the bar’s "Edit" starts editing | [[01-requirements#^r-web\|R-WEB-06]], [[ux-decisions\|UX SH6]] |
+| T-3401 | the bar’s "Edit" pulses again when an edit is refused after the card closed | [[ux-decisions\|UX SH6]] |
 | T-0893 | 손상된 공유 링크는 이유를 말하고 평소처럼 편집 화면을 연다 | - |
 | T-1128 | 다른 AI가 손으로 쓴 링크(`u`)는 보기 모드로 열리고, 깨진 링크는 이유를 보이고 복사한다 | [[01-requirements#^r-web\|R-WEB-10]], [[ux-decisions\|UX LG2]], [[ux-decisions\|UX LG6]] |
 | T-0894 | 열린 페이지의 주소창에 붙여 넣은 공유 링크는 보기 모드로 열린다 | - |
