@@ -849,7 +849,7 @@ sequenceDiagram
 | 앞으로의 셸 | 그 앱의 `package.json` | 채널에 따라 | `desktop-v0.1.0`처럼 셸 이름을 앞에 |
 
 - 패키지의 번들되는 코드가 바뀌면 그 패키지의 버전만 오르고(다른 패키지를 쓰는 `editor`도 `core`가 오른다고 오르지 않음), 그 패키지를 번들하는 셸이 각자의 다음 배포 때 오릅니다. 웹 · Obsidian은 세 패키지를, Claude skill은 `core` · `fonts`를 번들합니다. 셸의 코드만 바뀌면 그 셸만 오릅니다. 도움말 › AriadneNSD에 대하여에는 셸 · core · editor의 버전이 보입니다. `apps/manual` · `apps/gallery`는 사이트의 일부라 버전이 없습니다. 이 규칙을 `pnpm versions`가 검사합니다(단위마다의 범위는 `src/scripts/versions.json`, 순서는 `src/README.md` "판을 낼 때").
-- 코드는 이 저장소 하나에 둡니다. "저장소의 최신 Release"를 읽는 배포 채널(BRAT, 커뮤니티 플러그인 목록, 데스크톱의 자동 업데이트)이 요구할 때만 그 셸의 Release 전용 저장소를 둡니다. 그 저장소에는 코드를 두지 않고, 이 저장소의 워크플로가 빌드한 파일만 올립니다.
+- 코드는 이 저장소 하나에 둡니다. "저장소의 최신 Release"를 읽는 배포 채널(BRAT의 자동 업데이트, 데스크톱의 자동 업데이트)이 요구할 때만 그 셸의 Release 전용 저장소를 둡니다. 그 저장소에는 코드를 두지 않고, 이 저장소의 워크플로가 빌드한 파일만 올립니다.
 
 **Google Drive**는 따로 된 셸이 아니라 웹 셸에 더하는 연동 모듈입니다(→ [[0012-google-drive-integration|ADR-0012]], [[0014-drive-file-extension|ADR-0014]]).
 

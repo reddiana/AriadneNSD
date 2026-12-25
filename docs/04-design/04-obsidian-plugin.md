@@ -148,9 +148,9 @@ sequenceDiagram
 - **Release:** 태그는 버전 그대로(`0.1.0`, `v` 없음. Obsidian과 BRAT는 태그가 `manifest.json`의 버전과 같은 Release에서 파일을 받는다). Release를 펴내면 워크플로(`.github/workflows/release.yml`)가 `v`로 시작하지 않는 태그에 `main.js` · `manifest.json` · `styles.css`를 올린다. 플러그인의 Release는 "Set as the latest release"를 끄고 낸다.
 - **BRAT 베타:** BRAT는 저장소의 Release 가운데 semver가 가장 높은 것(웹의 `v0.9.x`)을 고르므로, BRAT에 추가할 때 버전 칸에 플러그인의 태그(`0.1.0`)를 적어 판을 고정한다. 새 판은 자동으로 받지 않는다.
 
-- **커뮤니티 플러그인 목록의 자동 검토:** 목록은 Release마다 manifest · 소스 코드 · 빌드를 검사하고, 오류가 있으면 Obsidian 안에서 설치되지 않는다. 그래서 콘솔에는 `warn` · `error` · `debug`만 쓰고, ESLint 규칙을 주석으로 끄지 않고 설정(`src/eslint.config.js`)에서 허용한다.
+- **커뮤니티 플러그인 목록의 자동 검토:** 목록은 Release마다 manifest · 소스 코드 · 빌드를 검사하고, 오류가 있으면 Obsidian 안에서 설치되지 않는다. Release를 이 저장소에 내므로(→ [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]) 웹과 갤러리의 코드도 검사에 들 수 있다. 그래서 콘솔에는 `warn` · `error` · `debug`만 쓰고, ESLint 규칙을 주석으로 끄지 않고 설정(`src/eslint.config.js`)에서 허용한다.
 
-> [!info] 미완성: 커뮤니티 플러그인 목록에 아직 등록하지 않았다. 베타로 등록한다 → [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]. Release를 플러그인 전용 저장소에 낼지는 등록하기 전에 정한다 → [[0062-obsidian-plugin-build-and-release|ADR-0062]]
+> [!info] 미완성: 커뮤니티 플러그인 목록에 아직 등록하지 않았다. 베타로 등록한다 → [[dr-0032-obsidian-community-listing-in-beta|DR-0032]].
 
 ## 7. Obsidian 새 버전에서 확인할 것
 

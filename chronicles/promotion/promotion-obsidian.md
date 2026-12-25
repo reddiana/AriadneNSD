@@ -58,10 +58,11 @@ draft: false
 
 | 규정 | 우리 것 | 고치는 법 |
 | --- | --- | --- |
-| ★ `innerHTML`에 값을 대입하지 않음(`no-unsanitized/property`, 보안 오류) | `packages/editor`의 `canvas-view.ts` 1곳, `document-layer.ts` 2곳. `0.1.0`에도 같은 세 곳 | `DOMParser`로 파싱해 노드를 넣음. 편집할 때마다 도는 코드라 성능(AT-05)을 다시 측정 |
+| ★ `innerHTML`에 값을 대입하지 않음(`no-unsanitized/property`, 보안 오류) | `packages/editor`의 `canvas-view.ts` 1곳, `document-layer.ts` 2곳. `0.1.0`에도 같은 세 곳 | `DOMParser`로 파싱해 노드를 넣음. `document-layer.ts`는 고침(2026-12-26). 편집할 때마다 도는 코드라 성능(AT-05)을 다시 측정 |
 | ★ `<style>`을 만들지 않음(`no-forbidden-elements`, 오류) | `packages/editor`의 `styles.ts`. `0.1.0`에도 있음 | `adoptedStyleSheets`를 쓰거나 플러그인의 `styles.css`에 실음 |
 | ★ 고정된 스타일 값을 코드로 넣지 않음(`no-static-styles-assignment`, 새로 신청하는 플러그인에는 오류) | `packages/editor`의 `style.display = 'none'` 등 6곳 | CSS 클래스로 |
 | ★ 검토 규칙을 주석으로 끄지 않음(`eslint-comments/no-restricted-disable`, 새로 신청하는 플러그인에는 오류) | `apps/obsidian`의 `main.ts`(`no-console`) · `settings-tab.ts`(`no-deprecated`) | 고침(2026-12-26) |
+| ★ 저장소의 나머지 코드에도 같은 규칙 | 웹의 `print-view.ts` · `perf-page.tsx` · `file-fallback.ts`, 갤러리의 `gallery.js` · `crisp-lines.js`, `diary/assets/`의 스파이크 `vanilla.js` | 고침(2026-12-26). 스파이크는 내용은 그대로 두고, 검토에서 빠지는 `.mjs`로 이름을 바꿈 |
 | 설명에 특수 문자를 피함 | `Nassi–Shneiderman`의 en dash(–) | 고침(2026-12-26): 하이픈으로, 문구도 아래 "짧은 설명"으로 |
 | 사용한 코드의 라이선스를 지킴 | `main.js`에서 React(MIT)와 글꼴(OFL)의 고지 문구를 찾지 못함. 글꼴의 라이선스는 README에 있음 | 고침(2026-12-26): 빌드가 라이선스 전문을 `main.js`의 첫 주석으로 넣음 |
 | README가 설치법을 설명함 | BRAT로 `0.1.0`을 고르는 설명 | 등록된 뒤 커뮤니티 플러그인에서 설치하는 설명으로 |
@@ -69,7 +70,7 @@ draft: false
 ### 확인 못 함
 
 - **ESLint 밖의 검토.** manifest · Release · 빌드 검증은 신청해야 결과를 봅니다. 신청한 뒤에는 관리 화면의 Review branch로 Release 없이 미리 볼 수 있습니다. 경고(`activeDocument` · `window.setTimeout`을 쓰라는 것 등)는 40개쯤 있고 등록을 막지 않습니다.
-- **모노레포를 어떻게 검토하는지.** 맨 위에 `package.json`이 없어 빌드 검증이 `build` 명령을 찾지 못할 수 있습니다. 저장소 전체를 본다면 웹의 `print-view.ts`(`innerHTML`) · `perf-page.tsx`(`<style>`) · `file-fallback.ts`(고정 스타일 3곳)에서도 오류가 납니다.
+- **모노레포를 어떻게 검토하는지.** 맨 위에 `package.json`이 없어 빌드 검증이 `build` 명령을 찾지 못할 수 있습니다. 검토기의 설명에는 제외하는 폴더만 있고 플러그인의 폴더만 본다는 말이 없습니다. 그래서 저장소 전체를 본다고 치고 나머지 코드의 오류도 고쳤습니다.
 - **새 버전을 찾는 방법.** 문서에는 주기적으로 새 Release를 확인한다고만 있습니다. 웹 · skill의 Release가 섞인 저장소에서도 되는지는 적혀 있지 않습니다. 설치는 태그로 찾으므로 BRAT의 문제(가장 높은 버전을 고름)는 없습니다.
 - **`main.js`의 크기 한도.** 2.2MB입니다. 문서에서 한도를 찾지 못했습니다.
 

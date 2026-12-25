@@ -21,7 +21,7 @@ Obsidian 플러그인은 GitHub Release에 올린 `main.js` · `manifest.json` �
 ## AriadneNSD에서 어디에 쓰나
 
 - 플러그인의 첫 베타는 이 저장소에 플러그인만의 번호로 Release를 내고("Set as the latest release"는 끔), BRAT에서 판을 고정해 쓴다 → [[0062-obsidian-plugin-build-and-release|ADR-0062]], [[04-obsidian-plugin#6. 배포]]
-- 커뮤니티 목록에 올릴 때는 플러그인 전용 저장소에 Release를 내는 안을 다시 본다(backlog의 "Obsidian 플러그인").
+- 커뮤니티 목록에 올린 뒤에도 Release는 이 저장소에 낸다. 목록은 BRAT와 달리 가장 높은 버전을 고르지 않고 `manifest.json`의 버전과 같은 태그를 받기 때문이다 → [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]
 
 ## 더 읽을거리
 
