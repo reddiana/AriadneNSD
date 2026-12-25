@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M118 If 조건을 입력하는 동안의 사선</title>
-<meta name="claude:search" content="NS 차트 편집기에서 If · Case · 병렬 처리 블록의 글을 입력하는 동안 사선과 라벨을 어떻게 보일지 견주는 시안. 네 가지 안을 상황과 테마마다 직접 입력해 볼 수 있다.">
+<meta name="claude:search" content="NS 차트 편집기에서 If · Case · 병렬 처리 블록의 글을 입력하는 동안 사선과 라벨을 어떻게 보일지 견주는 시안. 네 가지 안을 상황과 테마마다 직접 입력해 볼 수 있다. 입력 칸의 주황 테두리를 블록의 선 위에 둘지 안쪽 1 · 2 · 3px에 둘지도 견준다.">
 <style>
 @font-face { font-family: "AriadneNSD Mono"; src: url("data:font/woff2;base64,@@FONT@@") format("woff2"); }
 :root { --text:#151a22; --muted:#5a6476; --line:#d5dae3; --panel:#f3f5f8; }
@@ -26,6 +26,13 @@ body[data-theme=dark] figcaption, body[data-theme=high-contrast] figcaption { co
 .frame { position:absolute; pointer-events:none; }
 .area { position:absolute; margin:0; resize:none; overflow:hidden; white-space:pre; text-align:center; border-radius:0; outline:none;
   font:13px/18px "AriadneNSD Mono",D2Coding,Consolas,"Malgun Gothic",monospace; }
+.cells + .cells { margin-top:12px; }
+.cells.dark figure { background:#2b303a; } .cells.dark figcaption { color:#d7dce6; }
+.lenses { display:flex; gap:8px; } .lens { position:relative; width:168px; height:96px; overflow:hidden; border:1px solid var(--line); background:#fff; }
+.lens > div { position:absolute; left:0; top:0; transform-origin:0 0; pointer-events:none; }
+#border-play { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; min-height:170px; overflow:auto; }
+#border-play[data-theme=dark], #border-play[data-theme=high-contrast] { background:#2b303a; }
+.past { margin-top:48px; padding-top:24px; border-top:1px solid var(--line); }
 table { border-collapse:collapse; margin:8px 0; } th,td { border:1px solid var(--line); padding:5px 10px; text-align:left; vertical-align:top; } th { background:var(--panel); }
 </style>
 </head>
@@ -35,15 +42,38 @@ table { border-collapse:collapse; margin:8px 0; } th,td { border:1px solid var(-
 <p class="sub">2026-12-26 · 메인테이너: "입력하는 동안에도 그 사선이 보이면 좋겠어요."</p>
 <p>아래 그림은 앱의 그리기 코드를 그대로 쓴 것이고 모든 입력 칸에 직접 입력할 수 있습니다. 한글도 입력해 보세요.</p>
 
+<h2>지금 고를 것: 테두리의 자리</h2>
+<p>처리 블록이나 반복 조건처럼 <b>블록 전체가 입력 칸</b>일 때, 가는 주황 테두리(1px)를 원래의 파란 선에서 얼마나 안쪽에 둘지 견줍니다. 글자 자리는 넷 다 같습니다. If · Case · 병렬 처리의 작은 칸은 어느 안에서도 바뀌지 않습니다.</p>
+
+<h3>실제 크기</h3>
+<div id="border-light" class="cells"></div>
+<h3>모서리를 6배로(왼쪽 위 · 오른쪽 아래)</h3>
+<div id="border-zoom" class="cells"></div>
+
+<h3>한자리에서 바꿔 보기</h3>
+<div class="row"><b>자리</b><div id="border-insets"></div></div>
+<div class="row"><b>블록</b><div id="border-samples"></div></div>
+<div class="row"><b>테마</b><div id="border-themes"></div></div>
+<div id="border-play"></div>
+
+<table>
+<tr><th>안</th><th>보이는 모습</th><th>좋은 점</th><th>아쉬운 점</th></tr>
+<tr><td>선 위에 겹치기</td><td>주황 한 줄</td><td>선이 가장 적음</td><td>입력하는 동안 블록의 파란 선이 주황으로 바뀜</td></tr>
+<tr><td>안쪽 1px</td><td>파랑과 주황이 맞붙은 두 줄</td><td>블록의 선이 남음</td><td>두 줄이 붙어 굵고 탁해 보임</td></tr>
+<tr><td>안쪽 2px ★</td><td>파랑, 1px 틈, 주황</td><td>블록의 선이 남고 입력 칸이 따로 놓인 것으로 보임</td><td>선이 두 줄</td></tr>
+<tr><td>안쪽 3px</td><td>파랑, 2px 틈, 주황</td><td>틈이 더 또렷함</td><td>입력 칸이 작아 보이고 테두리가 글자에 가까워짐</td></tr>
+</table>
+
+<h3>다른 블록과 테마</h3>
+<div id="border-loop" class="cells"></div>
+<div id="border-dark" class="cells dark"></div>
+
+<h1 class="past">앞서 고른 것: 조건의 입력 칸(C)</h1>
 <h2>써 보기</h2>
 <div class="row"><b>안</b><div id="options"></div></div>
 <div class="row"><b>상황</b><div id="samples"></div></div>
 <div class="row"><b>테마</b><div id="themes"></div></div>
 <div id="play"></div>
-
-<h2>C의 테두리</h2>
-<p>메인테이너(2026-12-26): "테두리가 아예 없는 건 어떨까요? 왜냐면은 이미 입력 필드는 색깔로 구분이 가니까." 테마 넷에서 견줍니다. 어느 칸이든 클릭하면 커서가 보입니다.</p>
-<div id="borders"></div>
 
 <h2>견준 안</h2>
 <table>

@@ -1,5 +1,5 @@
 // M118의 화면 코드. 앱의 core(레이아웃 · 그리기)를 그대로 묶어 쓰고, 입력 칸만 안마다 다르게 둔다.
-import { createDoc, renderDoc, themeFor, toSvg } from '@ariadne-nsd/core';
+import { blockTextPlace, createDoc, renderDoc, themeFor, toSvg } from '@ariadne-nsd/core';
 
 const PADX = 10;
 const PADY = 7;
@@ -10,6 +10,8 @@ const id = () => `s${++count}`;
 const p = (text) => ({ id: id(), kind: 'process', text });
 const br = (...b) => ({ id: id(), body: seq(...b) });
 const If = (text, yes, no) => ({ id: 'T', kind: 'if', text, yes: br(...yes), no: br(...no) });
+
+const If2 = (text, yes, no) => ({ ...If(text, yes, no), id: id() });
 
 const samples = {
   short: { name: '보통', make: (t) => [p('읽기 x'), If(t, [p('y = 1')], [p('y = -1')]), p('출력 y')], text: 'x > 0' },
@@ -33,8 +35,13 @@ const samples = {
   },
   process: {
     name: '처리 블록',
-    make: (t) => [p('읽기 x'), { id: 'T', kind: 'process', text: t }, p('출력 y')],
-    text: 'y = x * 2',
+    make: (t) => [p('준비'), { id: 'T', kind: 'process', text: t }, If2('cmd > 0', [p('실행')], [p('끝내기')])],
+    text: 'cmd = 읽기()',
+  },
+  loop: {
+    name: '반복 조건',
+    make: (t) => [p('i = 0'), { id: 'T', kind: 'while', text: t, body: seq(p('i = i + 1')) }, p('출력 i')],
+    text: 'i < n',
   },
   parallel: {
     name: '병렬 처리',
@@ -47,8 +54,15 @@ const options = {
   A: '지금: 칸 전체를 종이 색으로 덮음',
   B: '블록 색 그대로 + 사선 · 라벨',
   C: '글자 둘레만 작은 입력 칸',
-  C0: 'C에서 테두리 없음',
   D: '종이 색 바탕 + 사선 · 라벨',
+};
+
+/** 블록 전체를 쓰는 입력 칸의 테두리가 원래 선에서 몇 px 안쪽인가. */
+const insets = {
+  0: '선 위에 겹치기',
+  1: '안쪽 1px',
+  2: '안쪽 2px ★',
+  3: '안쪽 3px',
 };
 
 function render(sample, text, theme) {
@@ -82,10 +96,10 @@ function mount(host, option, sample, theme) {
     const orange = themeFor(theme).kind === 'dark' ? '#f08a4b' : '#d0500b';
     const { scene, layout } = render(sample, area.value, theme);
     const node = layout.nodes.find((n) => n.id === 'T');
-    const isProcess = node.kind === 'process';
-    const head = isProcess ? node.box : node.kind === 'parallel' ? node.top : node.head;
+    const head = node.kind === 'parallel' ? node.top : node.head;
     const isBand = node.kind === 'parallel';
-    const elements = option === 'S' || option === 'A' ? scene.elements : scene.elements.flatMap((e) => {
+    const inset = option.startsWith('I') ? Number(option.slice(1)) : null;
+    const elements = inset !== null || option === 'S' || option === 'A' ? scene.elements : scene.elements.flatMap((e) => {
       if (e.blockId !== 'T') return [e];
       if (e.kind === 'text' && e.fontSize === 13) return [];
       if (option === 'D' && e.kind === 'rect') {
@@ -111,13 +125,13 @@ function mount(host, option, sample, theme) {
     }
     area.style.color = colors['text.primary'];
     area.style.caretColor = colors['text.primary'];
-    if (isProcess) {
-      // 칸 전체가 입력 칸: 테두리가 없으면 블록의 선이 보이게 1px 안쪽에 둔다.
-      const none = option === 'C0' ? 1 : 0;
+    if (inset !== null) {
+      // 앱과 같은 셈: 왼쪽 · 위 선은 box 안의 첫 1px, 오른쪽 · 아래 선은 box 바로 밖의 1px. 글자 자리는 그대로.
+      const { box } = blockTextPlace(node);
       frame.style.display = 'none';
-      place(area, head.x + none, head.y + none, head.width - none, head.height - none);
+      place(area, box.x + inset, box.y + inset, box.width - 2 * inset + 1, box.height - 2 * inset + 1);
       Object.assign(area.style, {
-        background: colors.paper, textAlign: 'left', border: none ? '0' : `2px solid ${orange}`, padding: none ? '6px 9px' : '5px 8px',
+        background: colors.paper, textAlign: 'left', border: `1px solid ${orange}`, padding: `${PADY - 1 - inset}px ${PADX - 1 - inset}px`,
       });
       return;
     }
@@ -134,12 +148,12 @@ function mount(host, option, sample, theme) {
     const cx = Math.min(Math.max(vertex, head.x + half + PADX), head.x + head.width - half - PADX);
     const top = head.y + PADY - (isBand ? 0 : 2);
     const lines = area.value.split('\n').length;
-    if (option === 'C' || option === 'C0') {
+    if (option === 'C') {
       frame.style.display = 'none';
       const w = Math.max(node.text.width + 14, 56);
       const x = Math.min(Math.max(cx - w / 2, head.x + 2), head.x + head.width - w - 2);
       place(area, x, top - 3, w, lines * LINE + 6);
-      Object.assign(area.style, { background: colors.paper, border: option === 'C0' ? '0' : `2px solid ${orange}`, padding: option === 'C0' ? '3px 0' : '1px 0' });
+      Object.assign(area.style, { background: colors.paper, border: `2px solid ${orange}`, padding: '1px 0' });
       return;
     }
     const halo = option === 'D' ? colors.paper : isBand ? colors['block.loop'] : colors['block.branch'];
@@ -159,7 +173,9 @@ function mount(host, option, sample, theme) {
   return area;
 }
 
-const state = { option: 'C0', sample: 'short', theme: 'default' };
+/** 블록 전체가 입력 칸인 상황. 테두리 자리의 비교에만 쓴다. */
+const whole = ['process', 'loop'];
+const state = { option: 'C', sample: 'short', theme: 'default' };
 const $ = (q) => document.querySelector(q);
 
 function playground() {
@@ -172,7 +188,7 @@ function playground() {
 function gallery() {
   const host = $('#gallery');
   host.replaceChildren();
-  for (const key of Object.keys(samples).filter((k) => k !== 'process')) {
+  for (const key of Object.keys(samples).filter((k) => !whole.includes(k))) {
     const h = document.createElement('h3');
     h.textContent = samples[key].name;
     const row = document.createElement('div');
@@ -190,39 +206,62 @@ function gallery() {
   }
 }
 const themeNames = [['default', '밝은 테마'], ['dark', '어두운 테마'], ['high-contrast', '고대비'], ['print', '흑백 인쇄']];
-function borders() {
-  const host = $('#borders');
-  for (const [theme, name] of themeNames) {
-    const h = document.createElement('h3');
-    h.textContent = name;
-    const row = document.createElement('div');
-    row.className = 'cells';
-    for (const [sample, option, label] of [
-      ['short', 'C', 'If · 주황 테두리'], ['short', 'C0', 'If · 테두리 없음'], ['empty', 'C0', '빈 If · 테두리 없음'],
-      ['process', 'C', '처리 · 주황 테두리(지금)'], ['process', 'C0', '처리 · 테두리 없음'],
-    ]) {
-      const cell = document.createElement('figure');
-      const cap = document.createElement('figcaption');
-      cap.textContent = label;
-      const box = document.createElement('div');
-      cell.append(cap, box);
-      row.append(cell);
-      mount(box, option, sample, theme);
-    }
-    host.append(h, row);
-  }
+function figure(row, label) {
+  const cell = document.createElement('figure');
+  const cap = document.createElement('figcaption');
+  cap.textContent = label;
+  const box = document.createElement('div');
+  cell.append(cap, box);
+  row.append(cell);
+  return box;
 }
-function radios(q, name, entries) {
+/** 모서리 하나를 6배로: 왼쪽 위 또는 오른쪽 아래. */
+function lens(host, inset, sample, theme, corner) {
+  const view = document.createElement('div');
+  view.className = 'lens';
+  const inner = document.createElement('div');
+  view.append(inner);
+  host.append(view);
+  const area = mount(inner, `I${inset}`, sample, theme);
+  area.tabIndex = -1;
+  const at = (name) => parseFloat(area.style[name]);
+  const x = corner === 'start' ? at('left') - inset - 5 : at('left') + at('width') + inset - 23;
+  const y = corner === 'start' ? at('top') - inset - 5 : at('top') + at('height') + inset - 11;
+  inner.style.transform = `scale(6) translate(${-x}px, ${-y}px)`;
+}
+const border = { inset: '2', sample: 'process', theme: 'default' };
+function borderPlay() {
+  const host = $('#border-play');
+  host.dataset.theme = border.theme;
+  const at = scrollY;
+  host.replaceChildren();
+  mount(host, `I${border.inset}`, border.sample, border.theme).focus({ preventScroll: true });
+  scrollTo(0, at);
+}
+function borders() {
+  for (const [q, theme, sample] of [['#border-light', 'default', 'process'], ['#border-loop', 'default', 'loop'], ['#border-dark', 'dark', 'process']]) {
+    for (const [inset, name] of Object.entries(insets)) mount(figure($(q), name), `I${inset}`, sample, theme);
+  }
+  for (const [inset, name] of Object.entries(insets)) {
+    const box = figure($('#border-zoom'), name);
+    box.className = 'lenses';
+    lens(box, Number(inset), 'process', 'default', 'start');
+    lens(box, Number(inset), 'process', 'default', 'end');
+  }
+  borderPlay();
+}
+function radios(q, name, entries, on = state, change = null) {
   const host = $(q);
   for (const [value, label] of entries) {
     const l = document.createElement('label');
     const i = document.createElement('input');
     i.type = 'radio';
-    i.name = name;
+    i.name = q;
     i.value = value;
-    i.checked = state[name] === value;
+    i.checked = on[name] === value;
     i.addEventListener('change', () => {
-      state[name] = value;
+      on[name] = value;
+      if (change) return change();
       document.body.dataset.theme = state.theme;
       playground();
       if (name === 'theme') gallery();
@@ -232,6 +271,9 @@ function radios(q, name, entries) {
   }
 }
 radios('#options', 'option', Object.entries(options).map(([k, v]) => [k, `${k} ${v}${k === 'D' ? ' ★' : ''}`]));
-radios('#samples', 'sample', Object.entries(samples).map(([k, v]) => [k, v.name]));
+radios('#samples', 'sample', Object.entries(samples).filter(([k]) => !whole.includes(k)).map(([k, v]) => [k, v.name]));
 radios('#themes', 'theme', themeNames);
-document.fonts.ready.then(() => { borders(); gallery(); playground(); });
+radios('#border-insets', 'inset', Object.entries(insets), border, borderPlay);
+radios('#border-samples', 'sample', whole.map((k) => [k, samples[k].name]), border, borderPlay);
+radios('#border-themes', 'theme', themeNames, border, borderPlay);
+document.fonts.ready.then(() => { gallery(); playground(); borders(); });
