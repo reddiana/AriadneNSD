@@ -30,6 +30,19 @@ draft: false
 
 목록은 `main`의 맨 위 `manifest.json`을 읽고, 설치할 때는 그 `version`과 태그가 같은 Release의 파일을 받습니다. id는 등록한 뒤 바꿀 수 없습니다. `1.0.0` 전의 버전을 금지하는 규정은 찾지 못했습니다(형식은 `x.y.z`이기만 하면 됨).
 
+### 남은 순서 (2026-12-26)
+
+아직 신청 페이지를 열지 않았습니다. 신청은 Claude가 하고, 로그인 · 연결 승인 · 동의와 제출의 허락은 메인테이너의 몫입니다.
+
+1. 메인테이너가 실제 Obsidian에서 `.ns.svg` 탭을 "새 창으로 이동"해 보고 화면이 깨지지 않는지 봅니다. 깨지면 고친 새 버전을 먼저 냅니다.
+2. 메인테이너가 아래 "신청에 넣을 글"을 확인합니다. id `ariadne-nsd`는 등록한 뒤 바꿀 수 없습니다.
+3. Claude가 신청 페이지를 열고, 메인테이너가 Obsidian 계정으로 로그인해 GitHub 연결을 승인합니다.
+4. Claude가 저장소 주소와 Owner를 채웁니다. 개발자 정책과 계속 지원하겠다는 확인은 메인테이너가 읽고 동의합니다.
+5. Claude가 제출해도 되는지 여쭙고, 허락을 받은 뒤 Submit을 누릅니다.
+6. 자동 검토의 결과를 봅니다. 오류가 있으면 고친 새 버전을 냅니다. 맨 위에 `package.json`이 없는 것이 빌드 검증에 걸리는지를 먼저 봅니다.
+7. Edit listing에 긴 설명 · 분류 · 결제 · 스크린숏을 넣습니다. 스크린숏은 아직 찍지 않았습니다.
+8. 등록되면 README와 사용법의 설치 설명을 커뮤니티 플러그인에서 설치하는 것으로 바꿉니다.
+
 ## 규정 대조
 
 근거: [제출 요건](https://docs.obsidian.md/community-directory/submission-requirements-for-plugins) · [개발자 정책](https://docs.obsidian.md/community-directory/developer-policies) · [Manifest](https://docs.obsidian.md/Reference/Manifest) · [플러그인 가이드라인](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines) · [공식 ESLint 플러그인의 검토기 설정](https://github.com/obsidianmd/eslint-plugin/blob/master/docs/configuration.md#community-plugin-scanner-configuration). ★는 등록을 막을 수 있는 것입니다.
