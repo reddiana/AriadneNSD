@@ -52,7 +52,7 @@ test('T-0976 · R-LAY-08 · R-NFR-07: the theme recolors the drawing and the inl
   await press(page, 'a', 'i');
   const field = page.locator('.ans-inline-editor');
   await expect(field).toBeVisible();
-  await expect(field).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+  await expect(page.locator('.ans-field-frame rect')).toHaveCSS('fill', 'rgb(0, 0, 0)');
   await expect(field).toHaveCSS('color', 'rgb(255, 255, 255)');
   await page.keyboard.press('Escape');
   await page.keyboard.press('Escape');

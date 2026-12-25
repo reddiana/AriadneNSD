@@ -59,11 +59,13 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.13.1 bringt ein neues Kontextmenü für das Diagramm.\n' +
+    '0.13.2 bringt ein neues Kontextmenü für das Diagramm, und ein If behält seine Form, während Sie die Bedingung eingeben.\n' +
     '- Rechtsklick auf einen Block zeigt die Blocksymbole direkt über dem Mauszeiger: Klick fügt darunter ein, Umschalt+Klick darüber, Strg+Klick umschließt\n' +
     '- Die Symbole des Kontextmenüs lassen sich wie die der Symbolleiste auf das Diagramm ziehen\n' +
     '- Das Menü zeigt nur Befehle, die gerade möglich sind, und ein Rechtsklick auf die leere Zeichenfläche kann ein neues Diagramm anlegen\n' +
-    '- Die Liste „Umschließen“ in der Symbolleiste zeigt zu jedem Block ein Symbol',
+    '- Die Liste „Umschließen“ in der Symbolleiste zeigt zu jedem Block ein Symbol\n' +
+    '- Beim Eingeben in If, Case und Parallel bleiben die schrägen Linien und die Zweigbeschriftungen sichtbar\n' +
+    '- Das Eingabefeld hat einen dünneren Rahmen mit gleichem Abstand auf allen vier Seiten',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'contextMenu.insert': 'Block einfügen',

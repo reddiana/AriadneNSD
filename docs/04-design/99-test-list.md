@@ -1153,9 +1153,9 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-0621 | IME 조합 중의 `Tab`은 입력란을 바꾸지 않는다 | - |
 | T-0622 | 편집기를 떠나면 편집이 완료된다 | - |
 | T-0623 | If의 조건은 가운데에 놓이고, 새 블록에서 커서는 끝으로 간다 | - |
-| T-3303 | an If condition is typed around its text only, and a text wider than its box grows both ways | [[ux-decisions\|UX IE2]] |
-| T-3308 | the border is drawn around the field, again at another zoom, and hidden with it | [[ux-decisions\|UX IE3]] |
-| T-3305 | where a set width wraps a condition, it wraps in the text area too | [[ux-decisions\|UX IE2]], [[ux-decisions\|UX LT3]] |
+| T-3303 | If의 조건은 글자 둘레에서만 입력하고, 상자보다 넓은 글은 양쪽으로 넓어진다 | [[ux-decisions\|UX IE2]] |
+| T-3308 | 테두리를 입력 칸에 맞춰 그리고, 배율이 바뀌면 다시 그리고, 칸과 함께 숨긴다 | [[ux-decisions\|UX IE3]] |
+| T-3305 | 정한 폭 때문에 조건의 줄이 바뀌면 입력 칸에서도 줄이 바뀐다 | [[ux-decisions\|UX IE2]], [[ux-decisions\|UX LT3]] |
 | T-0624 | focus()는 열린 인라인 편집기로, 없으면 캔버스로 간다 | - |
 | T-1302 | 인라인 에디터가 열리면 선택 하이라이트가 사라지고, 편집을 완료하면 같은 선택에 다시 보인다 | - |
 | T-1303 | 편집을 취소하면 선택 하이라이트가 다시 보인다 | - |
@@ -1226,12 +1226,12 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [단위] `packages/editor/src/dom/field-frame.test.ts`
 
-fieldFrame. Vitest · 테스트 2개.
+입력 칸의 테두리와 바탕 (fieldFrame). Vitest · 테스트 2개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3306 | the border is as many whole pixels inside the lines of the block on all four sides | [[ux-decisions\|UX IE3]] |
-| T-3307 | UX IE2 · IE3: around a text the border is the edge of the box; a refused field has a thicker one | - |
+| T-3306 | 테두리는 네 변 모두 블록의 선에서 같은 수의 화면 픽셀만큼 안쪽에 있다 | [[ux-decisions\|UX IE3]] |
+| T-3307 | 글자 둘레의 칸은 상자의 가장자리가 테두리이고, 거절된 칸의 테두리는 더 굵다 | - |
 
 ^t-packages-editor-src-dom-field-frame-test-ts
 
@@ -1289,7 +1289,7 @@ fieldFrame. Vitest · 테스트 2개.
 | T-0655 | 분기 라벨과 빈 default 칸은 클릭 영역대로 테두리를 두른다 | - |
 | T-0656 | "제목처럼" 헤더는 그 바깥 4px에 테두리를 두르고(아래는 빼고), 모양이 있는 헤더는 그 상자에 두른다 | - |
 | T-0657 | 헤더 없는 다이어그램, 접기, 선택 없음에는 테두리가 없다 | - |
-| T-0658 | a process block covers its box; an If only the room around its condition | - |
+| T-0658 | 처리 블록은 그 상자 전체를, If는 조건의 글자 둘레만 덮는다 | - |
 | T-0659 | 분기 라벨과 빈 default 칸은 클릭 영역을 쓴다 | - |
 | T-0660 | "제목처럼" 헤더의 이름 줄은 라벨 아래에, 모양이 있는 헤더의 이름 줄은 모자 아래에 놓인다 | - |
 | T-0661 | 호출 블록의 입력란은 이중 막대의 안쪽을 덮는다 | - |
@@ -3655,14 +3655,14 @@ Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. V
 
 ### [단위] `packages/core/src/layout/text-place.test.ts`
 
-Where a centered text and the box of its inline editor sit (UX IE2). Vitest · 테스트 4개. 파일 전체가 확인하는 것: [[ux-decisions|UX IE2]].
+가운데 정렬 글자와 그 인라인 에디터의 상자가 놓이는 자리 (UX IE2). Vitest · 테스트 4개. 파일 전체가 확인하는 것: [[ux-decisions|UX IE2]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3300 | an If: the box is around the drawn condition and inside the header | [[ux-decisions\|UX IE2]] |
-| T-3301 | a Case: the box is around the drawn text and inside the header | [[ux-decisions\|UX IE2]] |
-| T-3302 | a parallel block: the box is around the drawn text and inside the top band | [[ux-decisions\|UX IE2]] |
-| T-3304 | without text the box is one line high and wide enough to be seen | [[ux-decisions\|UX IE2]] |
+| T-3300 | If: 상자가 그린 조건을 둘러싸고 머리 칸 안에 있다 | [[ux-decisions\|UX IE2]] |
+| T-3301 | Case: 상자가 그린 글자를 둘러싸고 머리 칸 안에 있다 | [[ux-decisions\|UX IE2]] |
+| T-3302 | 병렬 처리: 상자가 그린 글자를 둘러싸고 위 띠 안에 있다 | [[ux-decisions\|UX IE2]] |
+| T-3304 | 글이 없으면 상자는 한 줄 높이이고 눈에 보일 만큼 넓다 | [[ux-decisions\|UX IE2]] |
 
 ^t-packages-core-src-layout-text-place-test-ts
 
