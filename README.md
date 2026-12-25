@@ -47,7 +47,7 @@ The beta is installed with the [BRAT](https://github.com/TfTHacker/obsidian42-br
 
 1. Install and enable BRAT from Obsidian's community plugins.
 2. Run "BRAT: Add a beta plugin for testing" from the command palette and enter `reddiana/AriadneNSD`.
-3. Choose version `0.1.0`. This repository also holds the web releases (`v0.x`), so without a fixed version BRAT picks one of those and the install fails.
+3. Choose version `0.2.0`. This repository also holds the web releases (`v0.x`), so without a fixed version BRAT picks one of those and the install fails.
 4. Turn on AriadneNSD under Community plugins.
 
 > [!NOTE]

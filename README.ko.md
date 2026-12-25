@@ -47,7 +47,7 @@ claude plugin install ariadne-nsd@ariadne-nsd
 
 1. Obsidian의 커뮤니티 플러그인에서 BRAT를 설치하고 켭니다.
 2. 명령 팔레트에서 "BRAT: Add a beta plugin for testing"을 실행하고 `reddiana/AriadneNSD`를 넣습니다.
-3. 버전은 `0.1.0`을 고릅니다. 이 저장소에는 웹의 Release(`v0.x`)도 있어서, 버전을 정하지 않으면 BRAT가 그것을 골라 설치에 실패합니다.
+3. 버전은 `0.2.0`을 고릅니다. 이 저장소에는 웹의 Release(`v0.x`)도 있어서, 버전을 정하지 않으면 BRAT가 그것을 골라 설치에 실패합니다.
 4. 커뮤니티 플러그인 목록에서 AriadneNSD를 켭니다.
 
 > [!NOTE]
