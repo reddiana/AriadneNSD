@@ -11,6 +11,8 @@ import { editorVersion } from '../version';
 import { paletteRows } from './command-palette';
 import { EditorApp } from './editor-app';
 import type { Dialog } from './engine-api';
+import { wrapKinds } from './engine-api';
+import { BlockIcon } from './icons';
 import type { CommandView } from './command-view';
 import { fakeEngine, memorySettings, renderApp, spec } from './test-support';
 
@@ -341,6 +343,33 @@ describe('toolbar wrap dropdown', () => {
     const menu = screen.getByRole('menu', { name: 'Wrap' });
     expect(within(menu).getAllByRole('menuitem')).toHaveLength(2);
     expect(engine.ran).toEqual([]);
+  });
+
+  it('T-3208 · UX TB5: every command of the list has the picture of its block before the title', () => {
+    renderApp(
+      fakeEngine(
+        wrapKinds.map((kind, order) =>
+          spec({
+            id: `block.wrap.${kind}`,
+            title: `command.block.wrap.${kind}`,
+            menu: { menu: 'diagram', group: 2, order, submenu: 'wrap' },
+            when: () => true,
+          }),
+        ),
+      ),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Wrap' }));
+    const items = within(screen.getByRole('menu', { name: 'Wrap' })).getAllByRole('menuitem');
+    expect(items).toHaveLength(7);
+    const pictures = items.map((item) => item.querySelector('svg.ans-block-icon')?.innerHTML);
+    for (const [index, kind] of wrapKinds.entries()) {
+      const { container, unmount } = render(<BlockIcon kind={kind} />);
+      expect(pictures[index]).toBe(container.querySelector('svg')?.innerHTML);
+      unmount();
+    }
+    expect(new Set(pictures).size).toBe(7);
+    // The picture is for the eye only: the item's name stays the command's title.
+    expect(items[0]?.textContent).toBe('Wrap in If');
   });
 });
 

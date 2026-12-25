@@ -999,6 +999,7 @@
   "every call block calling the same name calls the new Method": "같은 이름을 호출하는 호출 블록은 모두 새 Method를 호출한다",
   "every claim succeeds without BroadcastChannel": "BroadcastChannel이 없으면 모든 점유가 성공한다",
   "every classroom example says how it works in two to four sentences in every language, and no other entry does": "수업용 예제는 모두 모든 언어에서 2~4문장으로 \"이렇게 동작합니다\"를 설명하고, 다른 항목에는 없다",
+  "every command of the list has the picture of its block before the title": "목록의 명령마다 그 블록의 그림이 이름 앞에 있다",
   "every creatable block kind has its command titles, drag label and toolbar name": "만들 수 있는 블록 종류마다 명령 제목, 드래그 라벨, 툴바 이름이 있다",
   "every document setting can be read; unknown ones and unknown values do nothing": "문서 설정은 모두 읽을 수 있고, 정의되지 않은 설정과 지원하지 않는 값은 아무 일도 하지 않는다",
   "every element of the scene names its block (ADR-0030)": "장면의 모든 요소가 그 블록을 가리킨다(ADR-0030)",

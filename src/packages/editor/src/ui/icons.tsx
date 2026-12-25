@@ -98,7 +98,8 @@ function blockShape(kind: ToolbarBlockKind): ReactElement {
         </>
       );
     case 'try':
-      // A left strip and three bands (R-BLK-16). The toolbar has no Try icon (ADR-0058).
+      // A left strip and three bands (R-BLK-16). The toolbar has no Try button (ADR-0058): the
+      // context menu's strip and the list of "감싸기 ▾" show this one.
       return (
         <>
           {frame(fill.try)}

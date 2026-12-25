@@ -93,6 +93,9 @@ export const chromeCss = `
 }
 .ans-item .ans-check { width: 12px; flex: none; }
 .ans-item .ans-title { flex: 1; white-space: nowrap; }
+/* A block's picture in place of the check mark (UX TB5); the title keeps its place near it. */
+.ans-item > .ans-block-icon { flex: none; margin-right: -8px; }
+.ans-item[aria-disabled='true'] > .ans-block-icon { opacity: 0.45; }
 .ans-item kbd, .ans-item .ans-more { margin-left: auto; white-space: nowrap; }
 
 .ans-toolbar {
