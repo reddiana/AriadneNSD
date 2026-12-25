@@ -58,11 +58,12 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.13.1 has a new right-click menu for the diagram.\n' +
+    '0.13.2 has a new right-click menu for the diagram.\n' +
     '- Right-click a block, and the block icons appear just above the pointer: click to insert below, Shift+click above, Ctrl+click to wrap\n' +
     '- The icons of the right-click menu can be dragged onto the diagram, like those on the toolbar\n' +
     '- The menu shows only the commands you can use now, and a right-click on the empty canvas can start a new diagram\n' +
-    '- The Wrap list on the toolbar shows an icon for each block',
+    '- The Wrap list on the toolbar shows an icon for each block\n' +
+    '- On an opened share link, “Edit” now works on the first click',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'contextMenu.insert': 'Insert block',
