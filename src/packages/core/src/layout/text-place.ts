@@ -13,7 +13,13 @@ import type { Box, LayoutNode, LayoutResult } from './types';
  */
 export type TextPlace =
   | { readonly align: 'left'; readonly box: Box }
-  | { readonly align: 'center'; readonly box: Box; readonly cell: Box };
+  | {
+      readonly align: 'center';
+      readonly box: Box;
+      readonly cell: Box;
+      /** The drawn lines: more than the text has where a set width wraps it (ADR-0065). */
+      readonly lineCount: number;
+    };
 
 /** The room between a centered text and the edge of its box, on each side. */
 export const centeredTextInset = { x: 7, y: 3 } as const;
@@ -70,6 +76,7 @@ function centeredTextPlace(node: CenteredNode): TextPlace {
       height,
     },
     cell,
+    lineCount: node.text.lines.length,
   };
 }
 

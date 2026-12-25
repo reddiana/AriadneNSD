@@ -89,6 +89,7 @@ export class InlineEditor {
       }
       return;
     }
+    editor.value = editing.text;
     const box = this.place(editing.field);
     const style = editor.style;
     style.textAlign = this.cell === null ? 'left' : 'center';
@@ -96,7 +97,6 @@ export class InlineEditor {
     // A refused header name is drawn as an input that cannot be accepted (visual design 7.1).
     editor.classList.toggle('ans-is-rejected', editing.isRejected === true);
     editor.placeholder = this.placeholderOf(editing.field);
-    editor.value = editing.text;
     editor.focus({ preventScroll: true });
     switch (editing.caret) {
       case 'selectAll':
@@ -138,6 +138,11 @@ export class InlineEditor {
     this.box = fieldBox(layout, field) ?? { x: 0, y: 0, width: 120, height: 32 };
     this.cell = place?.align === 'center' ? place.cell : null;
     this.element.classList.toggle('ans-is-around-text', this.cell !== null);
+    // Where a set width wraps the text, it wraps in the text area too and stays in the header.
+    this.element.classList.toggle(
+      'ans-is-wrapped',
+      place?.align === 'center' && place.lineCount > this.element.value.split('\n').length,
+    );
     this.element.style.top = `${String(this.box.y)}px`;
     return this.box;
   }

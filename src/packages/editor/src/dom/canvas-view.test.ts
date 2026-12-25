@@ -679,6 +679,21 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
     expect(parseFloat(textarea.style.left)).toBe(boxOf(made, 'p1').x);
   });
 
+  it('T-3305 · UX IE2 · UX LT3: where a set width wraps a condition, it wraps in the text area too', () => {
+    const base = contentOf([ifBlock('i1', branch('y', [proc('p1')]), branch('n', [proc('p2')]))]);
+    const made = make({
+      ...base,
+      diagrams: base.diagrams.map((diagram) => ({ ...diagram, width: 200 })),
+    });
+    made.engine.session.startEditing({ kind: 'block', block: 'i1' }, 'end');
+    const textarea = editorOf(made);
+    expect(textarea.classList.contains('ans-is-wrapped')).toBe(false);
+    textarea.value = 'a condition that is much longer than the set width';
+    textarea.dispatchEvent(new Event('input'));
+    made.view.draw();
+    expect(textarea.classList.contains('ans-is-wrapped')).toBe(true);
+  });
+
   it('T-0624: focus() goes to the open inline editor, otherwise to the canvas', () => {
     const made = make(three());
     const textarea = editing(made);

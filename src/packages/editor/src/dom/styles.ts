@@ -10,8 +10,8 @@ export const canvasMargin = 24;
 
 const styleId = 'ariadne-nsd-editor-style';
 
-/** The border of a refused field (px); it lies inside the field's padding. */
-const refusedBorder = 2;
+/** The inline editor's border (px); it lies inside the field's padding. */
+const fieldBorder = 2;
 
 /** The CSS of the editor area. `screenFontUrl` adds the block font for the screen (WOFF2). */
 export function editorCss(screenFontUrl: string | null): string {
@@ -65,23 +65,22 @@ export function editorCss(screenFontUrl: string | null): string {
 .ans-inline-editor {
   position: absolute; box-sizing: border-box; margin: 0; z-index: 1;
   user-select: text; -webkit-user-select: text;
-  /* No outline: the paper color and the caret show the field (UX IE3). The clear border leaves
-     the block's own lines on the left and the top in sight. */
-  border: 0 solid transparent; border-width: 1px 0 0 1px; background-clip: padding-box;
-  border-radius: 0; outline: none;
+  border: ${String(fieldBorder)}px solid var(--ans-edit-field, ${editColors['edit.field']}); border-radius: 0; outline: none;
   background: var(--ans-field-paper, #ffffff); color: var(--ans-field-text, #151a22);
   resize: none; overflow: hidden; white-space: pre;
   font: 13px/18px "${blockFont.familyName}", D2Coding, Consolas, "Malgun Gothic", monospace;
-  padding: ${String(padY - 1)}px ${String(padX)}px ${String(padY)}px ${String(padX - 1)}px;
+  padding: ${String(padY - fieldBorder)}px ${String(padX - fieldBorder)}px;
 }
 /* Only around the text, so the lines that show the block's kind stay in sight (UX IE2). */
 .ans-inline-editor.ans-is-around-text {
-  border-width: 0; padding: ${String(centeredTextInset.y)}px ${String(centeredTextInset.x)}px;
+  padding: ${String(centeredTextInset.y - fieldBorder)}px ${String(centeredTextInset.x - fieldBorder)}px;
 }
-.ans-inline-editor.ans-is-rejected {
-  border: ${String(refusedBorder)}px solid var(--ans-edit-error, ${editColors['edit.error']});
-  padding: ${String(padY - refusedBorder)}px ${String(padX - refusedBorder)}px;
+/* 1px of slack on each side, so a line as wide as the box does not wrap for a rounded pixel. */
+.ans-inline-editor.ans-is-wrapped {
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  padding-left: ${String(centeredTextInset.x - fieldBorder - 1)}px; padding-right: ${String(centeredTextInset.x - fieldBorder - 1)}px;
 }
+.ans-inline-editor.ans-is-rejected { border-color: var(--ans-edit-error, ${editColors['edit.error']}); }
 .ans-inline-editor::placeholder { color: var(--ans-field-muted, #5a6476); }
 .ans-drag-label {
   position: fixed; z-index: 10; pointer-events: none; padding: 2px 6px; border-radius: 4px;

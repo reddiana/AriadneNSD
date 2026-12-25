@@ -212,6 +212,7 @@ export class CanvasView {
     const theme = themeFor(setting);
     this.editColors = editColorsFor(theme.kind);
     const style = this.canvas.style;
+    style.setProperty('--ans-edit-field', this.editColors['edit.field']);
     style.setProperty('--ans-edit-error', this.editColors['edit.error']);
     style.setProperty('--ans-field-paper', theme.colors.paper);
     style.setProperty('--ans-field-text', theme.colors['text.primary']);
