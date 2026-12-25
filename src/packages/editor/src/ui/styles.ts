@@ -272,7 +272,6 @@ export const chromeCss = `
 }
 /* A long German name goes on in a second line. */
 .ans-strip-icon span { max-width: 100%; hyphens: auto; overflow-wrap: anywhere; }
-.ans-strip-body[data-grabbed='true'], .ans-strip-body[data-grabbed='true'] .ans-strip-icon { cursor: grabbing; }
 .ans-context-menu :is(.ans-strip-icon, .ans-tile):is(:hover, :focus-visible) {
   background: var(--ui-accent-soft); outline: 1px solid var(--ui-accent); outline-offset: -1px;
 }

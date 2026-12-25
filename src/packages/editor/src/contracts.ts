@@ -381,7 +381,7 @@ export interface EditorHandle {
   setDocumentSetting(id: string, value: unknown): void;
   /**
    * Starts dragging a new block from a block icon (R-EDIT-09). Call it once the pointer has moved
-   * past 4 px on the toolbar, or has left the icon strip of the context menu (UX CM2); the editor
+   * past 4 px, on the toolbar and on the icon strip of the context menu (UX CM2); the editor
    * follows the pointer, shows the drop place and runs the insert or wrap on release. Esc cancels.
    */
   startBlockDrag(kind: ToolbarBlockKind, event: PointerEvent): void;

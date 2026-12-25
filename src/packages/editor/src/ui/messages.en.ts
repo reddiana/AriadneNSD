@@ -72,7 +72,6 @@ export const en = {
   'contextMenu.aboveTip': 'Or hold Shift',
   'contextMenu.wrapTip': 'Or hold Ctrl',
   'contextMenu.cannotWrap': '{name}: cannot wrap',
-  'contextMenu.drag': 'Drag to a place',
   'contextMenu.onHead': 'Inserts at the start of the body',
   'contextMenu.onDefault': 'Makes the default branch and inserts',
   'contextMenu.move': 'Move',

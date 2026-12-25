@@ -46,7 +46,7 @@ updated: 2026-12-10
 	- 띠의 아이콘은 삽입 · 감싸기 명령(`block.insert.*` · `block.insertBefore.*` · `block.wrap.*`)을 실행합니다. 띠를 두는 것은 선택한 것의 아래에 블록을 삽입할 수 있을 때입니다(분기 라벨은 제외).
 	- 이름은 `CommandSpec.contextTitle`이 있으면 그것을 씁니다("바깥 While 풀기").
 	- 아이콘에 포인터나 포커스가 있으면 `EditorHandle.previewInsert`로 다이어그램에 삽입할 위치를 표시합니다. 위치는 `dom/insert-preview.ts`가 삽입 명령과 같은 규칙(3.5의 `spotOf`)으로 구하고, 드롭 표시와 같은 모양으로 오버레이에 렌더링합니다.
-	- 아이콘의 끌기는 포인터가 띠를 벗어날 때 `startBlockDrag`로 시작하고 메뉴를 닫습니다(3.2).
+	- 아이콘의 끌기는 툴바처럼 4px 넘게 움직이면 `startBlockDrag`로 시작하고 메뉴를 닫습니다(3.2).
 - 띠는 포인터 위, 목록은 포인터 아래에 둡니다. 아래에 공간이 없고 포인터가 창의 아래쪽 반에 있으면 뒤집습니다(`placeMenu`). 목록과 하위 메뉴는 창 안에 둡니다. 하위 메뉴는 오른쪽에 공간이 없으면 왼쪽으로 열고, 양쪽 모두 없으면 메뉴 위로 겹쳐 엽니다.
 - 다이어그램(React 밖)이 오른쪽 클릭 · 키를 받아 선택을 정한 뒤 `onContextMenu`로 열 위치(페이지 좌표)를 알리고, 주변 UI(React)가 메뉴를 렌더링합니다(6장). `Shift`+`F10` · 메뉴 키의 위치는 선택한 것의 아래, 왼쪽 끝에서 최대 24px 안쪽입니다.
 - 창 밖으로 나갈 자리면 왼쪽 · 위로 당겨 창 안에 둡니다. 닫으면 키보드 포커스가 다이어그램으로 돌아갑니다.
@@ -559,7 +559,7 @@ interface EditorHandle {
   setAppearance(a: Appearance): void;            // 호스트의 밝기가 바뀌었을 때
   documentSetting(id: string): unknown;          // 문서 설정(scope: 'document')의 지금 값
   setDocumentSetting(id: string, value: unknown): void;  // 문서 설정을 바꾼다. 내용에 드는 것이면 undo 대상 (W5)
-  startBlockDrag(kind: ToolbarBlockKind, event: PointerEvent): void;  // 블록 아이콘에서 드래그를 시작 (툴바는 4px 넘게 움직인 뒤, 컨텍스트 메뉴의 띠는 포인터가 띠를 벗어난 뒤)
+  startBlockDrag(kind: ToolbarBlockKind, event: PointerEvent): void;  // 툴바나 컨텍스트 메뉴의 띠의 블록 아이콘에서 드래그를 시작 (4px 넘게 움직인 뒤)
   previewInsert(preview: InsertPreview | null): void;  // 컨텍스트 메뉴의 블록 아이콘이 블록을 넣을 위치를 다이어그램에 표시한다. null이면 지운다 → 1장
   focus(): void;                                 // 키보드 포커스를 다이어그램에, 편집 중이면 인라인 에디터에 (모달을 닫은 뒤)
   hoverKeyHint(index: number | null): void;      // 포인터가 키 힌트의 줄 위에 있다: 그 줄을 고른다 (null은 벗어남, 고른 줄은 그대로 → K5)

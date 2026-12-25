@@ -73,7 +73,6 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'contextMenu.aboveTip': 'Oder Umschalt gedrückt halten',
   'contextMenu.wrapTip': 'Oder Strg gedrückt halten',
   'contextMenu.cannotWrap': '{name}: kann nicht umschließen',
-  'contextMenu.drag': 'An eine Stelle ziehen',
   'contextMenu.onHead': 'Fügt am Anfang des Rumpfs ein',
   'contextMenu.onDefault': 'Legt den sonst-Zweig an und fügt ein',
   'contextMenu.move': 'Verschieben',

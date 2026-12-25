@@ -150,7 +150,7 @@ test('T-3175 · UX CM2 · UX W2: the icons of the context menu insert below, abo
   expect(heights).toEqual([...heights].sort((a, b) => a - b));
 });
 
-test('T-3176: UX CM2 Q5: an icon of the context menu is dragged onto the diagram; the menu closes when the pointer leaves the icons', async ({
+test('T-3176: UX CM2 Q5: an icon of the context menu is dragged onto the diagram; the menu closes when the drag starts', async ({
   page,
 }) => {
   await openApp(page);
@@ -160,15 +160,14 @@ test('T-3176: UX CM2 Q5: an icon of the context menu is dragged onto the diagram
   await press(page, 'o');
   await page.keyboard.type('second');
   await page.keyboard.press('Escape');
-  // The icons stand over the block, the list under it: the way to the second block leaves them.
   await drawnText(page, 'first').click({ button: 'right' });
   const menu = page.getByRole('menu', { name: 'Context menu' });
   const icon = await middleOf(menu.getByRole('menuitem', { name: 'Insert While Below' }));
   const second = await middleOf(drawnText(page, 'second'));
   await page.mouse.move(icon.x, icon.y);
   await page.mouse.down();
-  // A slip inside the icons is no drag.
-  await page.mouse.move(icon.x + 12, icon.y, { steps: 3 });
+  // Up to 4 px is no drag yet, as on the toolbar.
+  await page.mouse.move(icon.x + 3, icon.y);
   await expect(menu).toBeVisible();
   await page.mouse.move(second.x, second.y, { steps: 8 });
   await expect(menu).toHaveCount(0);

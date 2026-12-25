@@ -127,38 +127,26 @@ describe('the strip of block icons (UX CM2)', () => {
 });
 
 describe('dragging an icon off the strip (UX CM2 Q5)', () => {
-  /** The strip as if it stood at x 200 – 572, y 100 – 170. */
-  function withBox(menu: HTMLElement): void {
-    const body = menu.querySelector('.ans-strip-body');
-    if (body === null) throw new Error('no strip');
-    vi.spyOn(body, 'getBoundingClientRect').mockReturnValue(new DOMRect(200, 100, 372, 70));
-  }
-
-  it('T-3200: UX CM2 Q5: the drag starts where the pointer leaves the strip, and the menu closes', () => {
+  it('T-3200: UX CM2 Q5: the drag starts past 4px, as on the toolbar, and the menu closes', () => {
     const { engine, menu } = openMenu();
-    withBox(menu);
     const held = icon(menu, 'Insert If Below');
     fireEvent.pointerDown(held, { button: 0, pointerId: 1, clientX: 240, clientY: 150 });
-    fireEvent.pointerMove(held, { pointerId: 1, clientX: 300, clientY: 160 });
+    fireEvent.pointerMove(held, { pointerId: 1, clientX: 244, clientY: 150 });
     expect(engine.drags).toEqual([]);
-    expect(menu.textContent).toContain('Drag to a place');
-    fireEvent.pointerMove(held, { pointerId: 1, clientX: 300, clientY: 171 });
+    expect(isOpen()).toBe(true);
+    fireEvent.pointerMove(held, { pointerId: 1, clientX: 245, clientY: 150 });
     expect(engine.drags).toEqual(['if']);
     expect(engine.ran).toEqual([]);
     expect(isOpen()).toBe(false);
   });
 
-  it('T-3201: UX CM2 Q5: a slip inside the strip is a click on the same icon and nothing on another one', () => {
+  it('T-3201: UX CM2 Q5: a slip of up to 4px is a click', () => {
     const { engine, menu } = openMenu();
-    withBox(menu);
     const held = icon(menu, 'Insert If Below');
-    const under = vi.spyOn(document, 'elementFromPoint');
-    under.mockReturnValue(icon(menu, 'Insert While Below'));
-    fireEvent.click(held, { detail: 1, clientX: 270, clientY: 150 });
-    expect(engine.ran).toEqual([]);
-    expect(isOpen()).toBe(true);
-    under.mockReturnValue(held);
-    fireEvent.click(held, { detail: 1, clientX: 245, clientY: 150 });
+    fireEvent.pointerDown(held, { button: 0, pointerId: 1, clientX: 240, clientY: 150 });
+    fireEvent.pointerMove(held, { pointerId: 1, clientX: 243, clientY: 152 });
+    fireEvent.pointerUp(held, { pointerId: 1, clientX: 243, clientY: 152 });
+    fireEvent.click(held, { detail: 1, clientX: 243, clientY: 152 });
     expect(engine.ran).toEqual(['block.insert.if']);
     expect(engine.drags).toEqual([]);
   });

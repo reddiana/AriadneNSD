@@ -143,7 +143,7 @@ export class CanvasDrag {
     this.beginDrag({ kind: 'blocks', target: { kind: 'fold', fold }, blocks }, label, null, event);
   }
 
-  /** Starts dragging a new block from a toolbar icon (the UI calls this after 4 px). */
+  /** Starts dragging a new block from a block icon (the UI calls this after 4 px). */
   startNewBlockDrag(source: DragSource, label: string, event: PointerEvent): void {
     if (this.host.session.state.readOnly) {
       this.host.session.notify('reason.readOnly', 'warn');

@@ -73,7 +73,6 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'contextMenu.aboveTip': 'Shift를 누르고 있어도 됩니다',
   'contextMenu.wrapTip': 'Ctrl을 누르고 있어도 됩니다',
   'contextMenu.cannotWrap': '{name}: 감쌀 수 없음',
-  'contextMenu.drag': '놓을 곳으로 끌기',
   'contextMenu.onHead': '본문의 맨 앞에 삽입',
   'contextMenu.onDefault': 'default 분기를 만들어 삽입',
   'contextMenu.move': '이동',

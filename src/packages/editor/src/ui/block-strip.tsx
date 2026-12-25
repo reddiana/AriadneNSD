@@ -3,7 +3,7 @@
 // buttons do the same without a key. An icon can also be dragged onto the diagram.
 
 import type { PointerEvent as ReactPointerEvent, ReactElement } from 'react';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 
 import type { CommandView } from './command-view';
 import type { StripModel } from './context-menu-model';
@@ -13,8 +13,8 @@ import { BlockIcon } from './icons';
 import { displayKey, menuKey } from './keys';
 import { useChrome } from './use-engine';
 
-/** How far a held pointer moves before the strip says that the icon can be dragged. */
-const grabThreshold = 4;
+/** How far the pointer moves before a press on an icon is a drag, as on the toolbar. */
+const dragThreshold = 4;
 
 const modes = ['above', 'below', 'wrap'] as const satisfies ReadonlyArray<InsertMode>;
 
@@ -33,7 +33,7 @@ type BlockStripProps = {
   /** Whether the strip is under the pointer: its icons are then the row nearest to it. */
   readonly isUnder: boolean;
   readonly onRun: (id: string) => void;
-  /** The pointer left the strip with an icon held: it is a drag from here on. */
+  /** The pointer moved with an icon held: it is a drag from here on. */
   readonly onDrag: (kind: ToolbarBlockKind, event: PointerEvent) => void;
 };
 
@@ -51,27 +51,18 @@ export function BlockStrip({
   onDrag,
 }: BlockStripProps): ReactElement {
   const { text } = useChrome();
-  const rootRef = useRef<HTMLDivElement>(null);
   const press = useRef<{ readonly x: number; readonly y: number } | null>(null);
-  const [isGrabbed, setIsGrabbed] = useState(false);
   const now = held ?? mode;
   const commandOf = (kind: ToolbarBlockKind): CommandView | undefined =>
     strip.commandOf(kind, now, held !== null);
 
-  // The toolbar's icons start a drag after 4 px. These lie over the diagram, so a click with a
-  // small slip would drop on what is under them: the drag starts where the pointer leaves the
-  // strip, and until then letting go on the same icon is a click (UX CM2 Q5).
   function onPointerMove(
     kind: ToolbarBlockKind,
     event: ReactPointerEvent<HTMLButtonElement>,
   ): void {
     const start = press.current;
-    const box = rootRef.current?.getBoundingClientRect();
-    if (start === null || box === undefined) return;
-    const { clientX: x, clientY: y } = event;
-    if (Math.hypot(x - start.x, y - start.y) > grabThreshold) setIsGrabbed(true);
-    const isInside = x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
-    if (isInside) return;
+    if (start === null) return;
+    if (Math.hypot(event.clientX - start.x, event.clientY - start.y) <= dragThreshold) return;
     press.current = null;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
@@ -81,7 +72,6 @@ export function BlockStrip({
 
   function letGo(): void {
     press.current = null;
-    setIsGrabbed(false);
   }
 
   const columns = isNamed ? stripKinds.length / 2 : stripKinds.length;
@@ -116,14 +106,9 @@ export function BlockStrip({
             onPointerUp={letGo}
             onPointerCancel={letGo}
             onClick={(event) => {
-              // The held pointer is this icon's wherever it is let go. A key press has no place.
-              const { clientX, clientY } = event;
-              const isHere =
-                event.detail === 0 ||
-                event.currentTarget.contains(document.elementFromPoint(clientX, clientY));
               const key = heldMode(event);
               const clicked = key === null ? command : strip.commandOf(kind, key, true);
-              if (isHere && clicked !== undefined) onRun(clicked.id);
+              if (clicked !== undefined) onRun(clicked.id);
             }}
           >
             <BlockIcon kind={kind} />
@@ -159,7 +144,7 @@ export function BlockStrip({
         <span className="ans-strip-note">{note}</span>
       )}
       <span className="ans-strip-hint" aria-hidden="true">
-        {isGrabbed ? text('contextMenu.drag') : hintOf(pointed)}
+        {hintOf(pointed)}
       </span>
     </div>
   );
@@ -180,7 +165,7 @@ export function BlockStrip({
   }
 
   return (
-    <div className="ans-strip-body" ref={rootRef} data-grabbed={isGrabbed}>
+    <div className="ans-strip-body">
       {isUnder ? icons : foot}
       {isUnder ? foot : icons}
     </div>
