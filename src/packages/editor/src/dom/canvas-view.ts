@@ -5,7 +5,7 @@
 import type { Box, Id, Locale } from '@ariadne-nsd/core';
 import { themeFor } from '@ariadne-nsd/core';
 
-import type { Appearance, ContextMenuRequest } from '../contracts';
+import type { Appearance, ContextMenuRequest, InsertPreview } from '../contracts';
 import type { DragSource } from '../input/drop';
 import type { Point } from '../input/hit-test';
 import type { EditorSession } from '../session/session';
@@ -13,6 +13,7 @@ import { clampZoom } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { CanvasDrag } from './canvas-drag';
 import { CanvasInput } from './canvas-input';
+import { previewMark } from './insert-preview';
 import { MoveDrag } from './move-drag';
 import { WidthDrag } from './width-drag';
 import type { EditColors } from './overlay';
@@ -73,6 +74,8 @@ export class CanvasView {
   /** The overlay's markup now: an unchanged overlay is not parsed again (hover, drag). */
   private overlayMarkup: string | null = null;
   private hover: Id | null = null;
+  /** The block icon of the context menu that is pointed at (UX CM2). */
+  private preview: InsertPreview | null = null;
   private editColors: EditColors = editColorsFor('light');
 
   constructor(private readonly options: ViewOptions) {
@@ -308,13 +311,23 @@ export class CanvasView {
       snapCrispElements(changed, scale);
     }
     const drag = this.drag.current;
+    const mark =
+      this.preview === null
+        ? null
+        : previewMark(
+            state.layout,
+            this.session.index(),
+            this.session.tree(),
+            state.selection,
+            this.preview,
+          );
     const overlayMarkup = overlayContent({
       layout: state.layout,
       index: this.session.index(),
       selection: state.selection,
       editing: state.editing?.field ?? null,
       hover: this.hover,
-      drop: drag?.drop ?? null,
+      drop: drag === null ? (mark === null ? null : { mark }) : drag.drop,
       dragged: drag?.source.kind === 'blocks' ? drag.source.blocks : [],
       isDragging: drag !== null,
       paper: svg.paper,
@@ -435,7 +448,13 @@ export class CanvasView {
     return { x: rect.left + canvasMargin, y: rect.top + canvasMargin };
   }
 
-  /** Starts dragging a new block from a toolbar icon (the UI calls this after 4 px). */
+  /** Marks where a block icon of the context menu would put its block; `null` takes it away. */
+  previewInsert(preview: InsertPreview | null): void {
+    this.preview = preview;
+    this.schedule();
+  }
+
+  /** Starts dragging a new block from a block icon (the UI calls this once it is a drag). */
   startNewBlockDrag(source: DragSource, label: string, event: PointerEvent): void {
     this.drag.startNewBlockDrag(source, label, event);
   }

@@ -1,5 +1,11 @@
 // Building command specs (03-editor 5): the shared parts of the editor's command lists.
-import type { CommandContext, CommandSpec, MenuPlace, ToolbarPlace } from '../contracts';
+import type {
+  CommandContext,
+  CommandSpec,
+  ContextTitle,
+  MenuPlace,
+  ToolbarPlace,
+} from '../contracts';
 import type { EditorMessage, Message } from '../i18n/messages';
 import { isMessageKey } from '../i18n/messages';
 import type { EditorState } from '../state/editor-state';
@@ -31,6 +37,8 @@ export type SpecParts = {
   readonly context?: ReadonlyArray<SelectionKind>;
   /** Whether the context menu shows it for the selection now (`CommandSpec.inContext`). */
   readonly inContext?: (state: EditorState) => boolean;
+  /** Its title in the context menu for the selection now (`CommandSpec.contextTitle`). */
+  readonly contextTitle?: (state: EditorState) => ContextTitle | null;
   readonly title?: Message | ((ctx: CommandContext) => Message);
   readonly checked?: (state: EditorState) => boolean;
   /** No list of commands shows it (`CommandSpec.isHidden`). */
@@ -54,6 +62,7 @@ export function isInsidePeek(selection: Selection | null): boolean {
 export function spec(id: string, parts: SpecParts): CommandSpec {
   const checked = parts.checked;
   const inContext = parts.inContext;
+  const contextTitle = parts.contextTitle;
   // A command that only looks, or says so, also acts inside an opened call block (C5).
   const context =
     parts.context ??
@@ -78,6 +87,9 @@ export function spec(id: string, parts: SpecParts): CommandSpec {
     ...(inContext === undefined
       ? {}
       : { inContext: (ctx: CommandContext) => inContext(ctx.state) }),
+    ...(contextTitle === undefined
+      ? {}
+      : { contextTitle: (ctx: CommandContext) => contextTitle(ctx.state) }),
   };
 }
 

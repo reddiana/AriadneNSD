@@ -12,7 +12,10 @@ export type {
   CommandContext,
   CommandRegistry,
   CommandSpec,
+  ContextIcon,
   DocStatus,
+  InsertMode,
+  InsertPreview,
   MenuId,
   MenuPlace,
   Notice,
@@ -23,7 +26,7 @@ export type {
   ToolbarBlockKind,
   ToolbarPlace,
 } from '../contracts';
-export { blockKinds, toolbarKinds } from '../block-kind-ui';
+export { blockKindUi, blockKinds, toolbarKinds, wrapKinds } from '../block-kind-ui';
 export type { Message } from '../i18n/messages';
 export type { SelectionKind } from '../state/selection';
 export type { ContextMenuRequest, Dialog, Picker, PickerItem } from '../contracts';
@@ -41,6 +44,7 @@ export type EditorHandle = Pick<
   | 'documentSetting'
   | 'setDocumentSetting'
   | 'startBlockDrag'
+  | 'previewInsert'
   | 'focus'
   | 'hoverKeyHint'
   | 'runKeyHint'

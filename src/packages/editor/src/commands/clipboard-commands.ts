@@ -9,12 +9,13 @@ import {
   diagramToJson,
   diagramToText,
 } from '../clipboard/clip-format';
-import type { CommandSpec, ToolbarPlace } from '../contracts';
+import type { CommandSpec, ContextTitle, ToolbarPlace } from '../contracts';
 import type { EditorMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import { branchTarget } from '../model/doc-index';
 import { pasteKinds, spotOf } from '../model/tree-place';
 import type { EditorState } from '../state/editor-state';
+import type { Selection } from '../state/selection';
 import { diagramOf } from '../state/selection';
 import type { Row, Taken } from './command-table';
 import { applies, blockIdsOf, blocksOf, rows, take } from './command-table';
@@ -23,6 +24,25 @@ import type { CallTextContext, Clip, Diagram, Id, Side } from '@ariadne-nsd/core
 import { copy, cut, deleteBlocks, deleteBranch, paste, pasteDiagram } from '@ariadne-nsd/core';
 import type { CommandContext } from './command-helpers';
 import { afterDelete, currentDiagram } from './command-helpers';
+
+/**
+ * What the context menu calls a paste: "below" and "above" only beside blocks. A header, the empty
+ * default cell and the empty canvas have one place, a branch label makes a new branch (UX BL2).
+ */
+function pasteTitle(selection: Selection | null): ContextTitle | null {
+  switch (selection?.kind) {
+    case 'blocks':
+    case 'fold':
+    case 'peek':
+      return null;
+    case 'branchLabel':
+      return { title: 'command.edit.paste.newBranch' };
+    case 'head':
+    case 'missingDefault':
+    case undefined:
+      return { title: 'command.edit.paste.here' };
+  }
+}
 
 export function clipboardCommands(ctx: CommandContext) {
   const { deps, session, index, content, putAt, pasting } = ctx;
@@ -83,6 +103,8 @@ export function clipboardCommands(ctx: CommandContext) {
       await writeClip(copied.clip, message('notice.copied', { count: copied.clip.blocks.length }));
     },
     menu: { menu: 'edit', group: 2, order: 2 },
+    contextTitle: ({ selection }) =>
+      selection?.kind === 'head' ? { title: 'command.edit.copy.diagram' } : null,
     toolbar: { group: 3, order: 2, icon: 'edit.copy' },
   });
 
@@ -234,6 +256,7 @@ export function clipboardCommands(ctx: CommandContext) {
       menu: { menu: 'edit', group: 2, order },
       ...(toolbar === undefined ? {} : { toolbar }),
       context: pasteKinds,
+      contextTitle: ({ selection }) => pasteTitle(selection),
     });
 
   const deleteSpec = spec('edit.delete', {
@@ -265,6 +288,12 @@ export function clipboardCommands(ctx: CommandContext) {
       );
     },
     menu: { menu: 'edit', group: 2, order: 5 },
+    contextTitle: ({ selection }) =>
+      selection?.kind === 'head'
+        ? { title: 'command.diagram.removeHead' }
+        : selection?.kind === 'branchLabel'
+          ? { title: 'command.branch.delete' }
+          : null,
   });
 
   return { cutSpec, copySpec, pasteSpec, deleteSpec };

@@ -11,6 +11,7 @@ import {
   blockKindOfIcon,
   canWrap,
   uiCommandIds,
+  wrapKindOfCommand,
   zoomCommandIds,
 } from './command-ids';
 import type { CommandView } from './command-view';
@@ -186,7 +187,12 @@ export function DropdownButton({
   const first = commands[0];
   if (first === undefined) return null;
   const isDimmed = isDimmedWhenNoneApply && commands.every((command) => !command.isEnabled);
-  const items: DropdownItem[] = commands.map((command) => ({ kind: 'command', group: 0, command }));
+  const items: DropdownItem[] = commands.map((command) => ({
+    kind: 'command',
+    group: 0,
+    command,
+    icon: wrapKindOfCommand(command.id),
+  }));
   return (
     <div className={`ans-tool-root ${className}`} ref={rootRef}>
       <button
