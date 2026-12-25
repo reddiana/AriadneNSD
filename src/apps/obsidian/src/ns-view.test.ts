@@ -75,6 +75,21 @@ describe('the NS diagram tab (04-obsidian-plugin 1 · 4)', () => {
     await view.onUnloadFile(viewFile);
   });
 
+  it('T-3502: a tab moved to a window of its own takes the editor’s CSS there, once', async () => {
+    const { view, viewFile } = setUp('');
+    await view.onLoadFile(viewFile);
+    const styledHere = document.adoptedStyleSheets.length;
+    expect(styledHere).toBeGreaterThan(0);
+    const other = document.implementation.createHTMLDocument('popout');
+    const popout = { document: other } as unknown as Window;
+    const tab = view as unknown as { moveToWindow: (win: Window) => void };
+    tab.moveToWindow(popout);
+    tab.moveToWindow(popout);
+    expect(other.adoptedStyleSheets).toHaveLength(1);
+    expect(document.adoptedStyleSheets).toHaveLength(styledHere);
+    await view.onUnloadFile(viewFile);
+  });
+
   it('T-2582: an edit is saved 2 s later as an .ns.svg, and closing reports the file', async () => {
     const { view, viewFile, vault, closed } = setUp('');
     await view.onLoadFile(viewFile);

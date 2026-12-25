@@ -58,9 +58,9 @@ draft: false
 
 | 규정 | 우리 것 | 고치는 법 |
 | --- | --- | --- |
-| ★ `innerHTML`에 값을 대입하지 않음(`no-unsanitized/property`, 보안 오류) | `packages/editor`의 `canvas-view.ts` 1곳, `document-layer.ts` 2곳. `0.1.0`에도 같은 세 곳 | `DOMParser`로 파싱해 노드를 넣음. `document-layer.ts`는 고침(2026-12-26). 편집할 때마다 도는 코드라 성능(AT-05)을 다시 측정 |
-| ★ `<style>`을 만들지 않음(`no-forbidden-elements`, 오류) | `packages/editor`의 `styles.ts`. `0.1.0`에도 있음 | `adoptedStyleSheets`를 쓰거나 플러그인의 `styles.css`에 실음 |
-| ★ 고정된 스타일 값을 코드로 넣지 않음(`no-static-styles-assignment`, 새로 신청하는 플러그인에는 오류) | `packages/editor`의 `style.display = 'none'` 등 6곳 | CSS 클래스로 |
+| ★ `innerHTML`에 값을 대입하지 않음(`no-unsanitized/property`, 보안 오류) | `packages/editor`의 `canvas-view.ts` 1곳, `document-layer.ts` 2곳. `0.1.0`에도 같은 세 곳 | `DOMParser`로 파싱해 노드를 넣음. 고침(2026-12-26). 블록 500개 문서에서 글자 하나를 입력해 다시 그리는 시간의 중앙값이 2.0ms에서 2.2ms |
+| ★ `<style>`을 만들지 않음(`no-forbidden-elements`, 오류) | `packages/editor`의 `styles.ts`. `0.1.0`에도 있음 | 고침(2026-12-26): `adoptedStyleSheets`로. 탭을 새 창으로 옮기면 그 창에도 넣음 |
+| ★ 고정된 스타일 값을 코드로 넣지 않음(`no-static-styles-assignment`, 새로 신청하는 플러그인에는 오류) | `packages/editor`의 `style.display = 'none'` 등 6곳 | 고침(2026-12-26): CSS 클래스로 |
 | ★ 검토 규칙을 주석으로 끄지 않음(`eslint-comments/no-restricted-disable`, 새로 신청하는 플러그인에는 오류) | `apps/obsidian`의 `main.ts`(`no-console`) · `settings-tab.ts`(`no-deprecated`) | 고침(2026-12-26) |
 | ★ 저장소의 나머지 코드에도 같은 규칙 | 웹의 `print-view.ts` · `perf-page.tsx` · `file-fallback.ts`, 갤러리의 `gallery.js` · `crisp-lines.js`, `diary/assets/`의 스파이크 `vanilla.js` | 고침(2026-12-26). 스파이크는 내용은 그대로 두고, 검토에서 빠지는 `.mjs`로 이름을 바꿈 |
 | 설명에 특수 문자를 피함 | `Nassi–Shneiderman`의 en dash(–) | 고침(2026-12-26): 하이픈으로, 문구도 아래 "짧은 설명"으로 |
@@ -86,6 +86,8 @@ GitHub Release `0.1.0`의 `main.js`를 그대로 받아, Obsidian 대신 테스�
 | 버전 5 (웹 0.12.0부터) | 같음 |
 
 편집하지 못할 뿐 파일은 바뀌지 않습니다(탭을 열고 닫는 동안 쓰기 0번). 노트의 그림은 Obsidian이 SVG로 보이므로 그대로 보입니다. 다만 안내대로 업데이트하려 해도 `0.1.0`보다 새 버전이 없습니다.
+
+같은 스크립트로 `0.2.0`의 빌드(2026-12-26, 아직 내지 않음)를 실행하면 빈 파일과 버전 1 · 3 · 4 · 5가 모두 보기 전용이 아닌 상태로 열립니다. 실제 Obsidian에서는 아직 확인하지 않았습니다.
 
 ## 신청에 넣을 글 (초안)
 

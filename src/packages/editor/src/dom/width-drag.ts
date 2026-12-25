@@ -179,7 +179,7 @@ export class WidthDrag {
       return;
     }
     this.held = null;
-    this.host.dragLabel.style.display = 'none';
+    this.host.dragLabel.classList.add('ans-is-hidden');
     this.host.canvas.classList.toggle('ans-on-width-handle', this.onHandle !== null);
     if (isCommit && held.hasMoved) {
       this.host.session.commitDiagramWidth(held.diagram, held.width);
@@ -210,7 +210,7 @@ export class WidthDrag {
   private showLabel(clientX: number, clientY: number, width: number): void {
     const label = this.host.dragLabel;
     label.textContent = `${String(width)} px`;
-    label.style.display = 'block';
+    label.classList.remove('ans-is-hidden');
     label.style.left = `${String(clientX + 14)}px`;
     label.style.top = `${String(clientY + 14)}px`;
   }

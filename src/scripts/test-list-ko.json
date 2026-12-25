@@ -609,6 +609,7 @@
   "a submenu near the right edge stays in the window, and h / l close and open it": "오른쪽 끝 가까이의 하위 메뉴는 창 안에 머물고, `h` / `l`이 닫고 연다",
   "a summary has the median, p95 and max, and passes at p95 ≤ 100 ms": "요약에는 중앙값 · p95 · 최댓값이 있고, p95 ≤ 100ms이면 합격이다",
   "a t inserts a parallel block with two empty branches and opens its text (UX PB1, M84 D4)": "`a` `t`는 빈 분기 둘을 가진 병렬 처리 블록을 삽입하고 그 텍스트를 연다(UX PB1, M84 D4)",
+  "a tab moved to a window of its own takes the editor’s CSS there, once": "새 창으로 옮긴 탭은 그 창에 편집기의 CSS를 한 번만 넣는다",
   "a taken name asks to replace it; no asks again for a name": "이미 있는 이름이면 바꿀지 묻고, 아니면 이름을 다시 묻는다",
   "a taken name gets the next free number": "이미 있는 이름에는 비어 있는 다음 번호를 붙인다",
   "a text box of several lines keeps Enter for a new line and answers with Ctrl+Enter": "여러 줄 입력 칸은 Enter로 줄을 바꾸고 Ctrl+Enter로 답한다",
@@ -645,6 +646,7 @@
   "acting on what is selected says only that it folded": "선택한 것에 적용하면 알림은 접었다고만 말한다",
   "adding parentheses fills empty arguments with the text inside them": "괄호를 더하면 빈 인자가 괄호 안의 텍스트로 채워진다",
   "adds \"Copy Share Link\" to the file menu and copies a link that opens the document": "파일 메뉴에 \"공유 링크 복사\"를 더하고, 그 문서를 여는 링크를 복사한다",
+  "adds the CSS to a document once, without a <style> element, and hides what is not in use": "문서에 CSS를 <style> 요소 없이 한 번만 넣고, 쓰지 않는 것을 숨긴다",
   "ADR-0010: puts the engine element between the toolbar and the status bar": "ADR-0010: 엔진 요소를 툴바와 상태 표시줄 사이에 둔다",
   "ADR-0026: reads the subset TTF that per-document subsets start from": "ADR-0026: 문서마다의 서브셋이 시작하는 서브셋 TTF를 읽는다",
   "ADR-0026: rounds the line width up to a whole px": "ADR-0026: 줄의 폭을 정수 px로 올림한다",
@@ -1476,6 +1478,7 @@
   "on the empty default cell, m tells to select blocks": "빈 default 칸에서 `m`은 뺄 블록을 선택하라고 알린다",
   "on the label of a branch that is all one region, the region around the branch goes": "전체가 영역 하나인 분기의 라벨에서는 분기를 둘러싼 영역이 간다",
   "on the name band of an open region the drop goes before it, outside it; the triangle takes nothing": "펼친 접기 영역의 이름 띠에서는 드롭이 그 앞, 그 밖에 가고, 삼각형은 아무것도 받지 않는다",
+  "one comment names every bundled package and font with its copyright and license": "번들한 패키지와 글꼴마다 저작권과 라이선스가 주석 하나에 들어 있다",
   "one slow command fails the whole check, in both screen languages": "느린 명령 하나가 점검 전체를 불합격으로 만든다(두 화면 언어 모두)",
   "one undo brings the loop back": "실행 취소 한 번으로 반복이 돌아온다",
   "only a Case with exactly one branch and a default converts": "분기가 꼭 하나이고 default가 있는 Case만 바뀐다",
@@ -1863,6 +1866,7 @@
   "the drop shows a ghost of the new Method beside the pointer, no larger than its limits": "포인터 곁에 새 Method의 점선 상자를 한도 안의 크기로 보인다",
   "the edit layer colors are the table of 3.4, on light and on dark paper": "편집 레이어의 색이 밝은 종이 · 어두운 종이 모두 3.4절의 표와 같다",
   "the editor appears when indexedDB.open never answers": "`indexedDB.open`이 끝내 답하지 않아도 편집기가 뜬다",
+  "The editor area's CSS in a document (03-editor 1)": "문서에 넣는 편집 영역의 CSS (03-editor 1)",
   "the editor's lists in Obsidian (ADR-0033)": "Obsidian에 넣는 편집기의 목록 (ADR-0033)",
   "The editor's message catalogs (coding guide 8, QA-13)": "편집기의 메시지 카탈로그(코딩 가이드 8)",
   "the embed goes at the line and column, clamped to the text": "임베드는 그 줄 · 칸에, 텍스트 안으로 줄여 들어간다",
@@ -1949,6 +1953,7 @@
   "the last block of its sequence selects the one before it": "시퀀스의 마지막 블록은 그 앞의 블록을 선택한다",
   "The left and right edges of a branch label mean \"a new branch beside it\" (interaction rules 7, M101 Q1)": "분기 라벨의 왼쪽 · 오른쪽 가장자리는 \"그 옆에 새 분기\"를 뜻한다(조작 규칙 7, M101 Q1)",
   "the left edge is before the branch, the right edge after it, for every icon": "모든 아이콘에서 왼쪽 가장자리는 분기 앞, 오른쪽 가장자리는 분기 뒤다",
+  "the licenses at the top of main.js (04-obsidian-plugin 6)": "main.js 맨 위의 라이선스 (04-obsidian-plugin 6)",
   "the line is upright at the edge the new branch is made at, over label and column": "선은 새 분기를 만드는 가장자리에서 라벨과 열 위로 세워 그린다",
   "the links of the introduction lead to the tutorial, gallery and user guide in the page’s language, under the base of the language pages": "소개 글의 링크는 언어 페이지의 base 아래에서 그 페이지 언어의 튜토리얼 · 갤러리 · 사용법으로 간다",
   "the list has the new Method and the written name, as when the key inserts a call": "목록에는 키로 호출 블록을 삽입할 때처럼 새 Method와 입력한 이름이 있다",
@@ -2293,7 +2298,5 @@
   "zoom with keys, Ctrl+wheel and the zoom buttons": "키 · `Ctrl`+휠 · 확대 · 축소 버튼으로 줌",
   "zooming keeps the middle of the canvas in place when nothing is selected": "선택한 것이 없으면 줌해도 캔버스의 가운데가 제자리에 있다",
   "zooming keeps the middle of the selection in place": "줌해도 선택의 가운데가 제자리에 있다",
-  "zooming to the same step, or past the limits, does nothing more": "같은 단계나 한계 너머로의 줌은 더 아무 일도 하지 않는다",
-  "one comment names every bundled package and font with its copyright and license": "번들한 패키지와 글꼴마다 저작권과 라이선스가 주석 하나에 들어 있다",
-  "the licenses at the top of main.js (04-obsidian-plugin 6)": "main.js 맨 위의 라이선스 (04-obsidian-plugin 6)"
+  "zooming to the same step, or past the limits, does nothing more": "같은 단계나 한계 너머로의 줌은 더 아무 일도 하지 않는다"
 }

@@ -121,7 +121,7 @@ sequenceDiagram
 
 `DocumentStore`의 Obsidian 구현체(`src/vault-document-store.ts`)입니다. 이 문서를 볼트에서 읽고 씁니다 → [[0031-shell-interfaces|ADR-0031]]
 
-- **탭:** NS 다이어그램 탭은 Obsidian의 `FileView`(`src/ns-view.ts`)이고 파일 하나에 `editor` 하나다. 다른 파일을 보이면 앞 파일을 저장하고 `editor`를 버린 뒤 새로 만든다.
+- **탭:** NS 다이어그램 탭은 Obsidian의 `FileView`(`src/ns-view.ts`)이고 파일 하나에 `editor` 하나다. 다른 파일을 보이면 앞 파일을 저장하고 `editor`를 버린 뒤 새로 만든다. 탭이 다른 창으로 옮겨 가면(`onWindowMigrated`) 그 창의 문서에도 캔버스의 CSS를 넣는다(`installStyles`).
 - **읽기 · 쓰기:** `vault.read` · `vault.modify`. 볼트에는 늘 쓸 수 있다(`canWriteInPlace: true`). 실패는 값(`WriteResult`)으로 돌려주고 Notice로 알린다.
 - **저장 시점:** 편집이 멈추고 2초 뒤(웹의 자동 저장과 같은 값), 그리고 탭을 닫을 때 바로 저장한다. 저장은 겹치지 않는다(저장하는 동안의 편집은 그 저장이 끝난 뒤 다시). 환경 설정의 "자동 저장"을 끄면 탭을 닫을 때와 `Ctrl`+`S`로만 저장한다 → [[ux-decisions#OB3. 저장 시점|OB3]]
 - **다른 이름으로 저장:** 편집기의 입력 창으로 이름을 묻고 같은 폴더에 새 파일을 만든 뒤 탭이 그 파일로 옮겨 간다(옮길 때 다시 읽으므로 실행 취소 기록은 비워진다). 이름이 `.ns.svg`로 끝나지 않으면 붙인다. 같은 이름이 있으면 쓰지 않고 실패로 알린다.
@@ -148,7 +148,7 @@ sequenceDiagram
 - **Release:** 태그는 버전 그대로(`0.1.0`, `v` 없음. Obsidian과 BRAT는 태그가 `manifest.json`의 버전과 같은 Release에서 파일을 받는다). Release를 펴내면 워크플로(`.github/workflows/release.yml`)가 `v`로 시작하지 않는 태그에 `main.js` · `manifest.json` · `styles.css`를 올린다. 플러그인의 Release는 "Set as the latest release"를 끄고 낸다.
 - **BRAT 베타:** BRAT는 저장소의 Release 가운데 semver가 가장 높은 것(웹의 `v0.9.x`)을 고르므로, BRAT에 추가할 때 버전 칸에 플러그인의 태그(`0.1.0`)를 적어 판을 고정한다. 새 판은 자동으로 받지 않는다.
 
-- **커뮤니티 플러그인 목록의 자동 검토:** 목록은 Release마다 manifest · 소스 코드 · 빌드를 검사하고, 오류가 있으면 Obsidian 안에서 설치되지 않는다. Release를 이 저장소에 내므로(→ [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]) 웹과 갤러리의 코드도 검사에 들 수 있다. 그래서 콘솔에는 `warn` · `error` · `debug`만 쓰고, ESLint 규칙을 주석으로 끄지 않고 설정(`src/eslint.config.js`)에서 허용한다.
+- **커뮤니티 플러그인 목록의 자동 검토:** 목록은 Release마다 manifest · 소스 코드 · 빌드를 검사하고, 오류가 있으면 Obsidian 안에서 설치되지 않는다. Release를 이 저장소에 내므로(→ [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]) 웹과 갤러리의 코드도 검사에 들 수 있다. 그래서 저장소의 코드에는 `innerHTML` 대입 · `<style>` 요소 만들기 · 고정 인라인 스타일을 두지 않는다. 콘솔에는 `warn` · `error` · `debug`만 쓰고, ESLint 규칙을 주석으로 끄지 않고 설정(`src/eslint.config.js`)에서 허용한다.
 
 > [!info] 미완성: 커뮤니티 플러그인 목록에 아직 등록하지 않았다. 베타로 등록한다 → [[dr-0032-obsidian-community-listing-in-beta|DR-0032]].
 

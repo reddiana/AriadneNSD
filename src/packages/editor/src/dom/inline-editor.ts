@@ -61,13 +61,11 @@ export class InlineEditor {
     private readonly host: InlineEditorHost,
   ) {
     this.element = document.createElement('textarea');
-    this.element.className = 'ans-inline-editor';
+    this.element.className = 'ans-inline-editor ans-is-hidden';
     this.element.spellcheck = false;
-    this.element.style.display = 'none';
     this.frame = document.createElementNS(svgNamespace, 'svg');
-    this.frame.setAttribute('class', 'ans-field-frame');
+    this.frame.setAttribute('class', 'ans-field-frame ans-is-hidden');
     this.frame.setAttribute('aria-hidden', 'true');
-    this.frame.style.display = 'none';
     this.frameRect = document.createElementNS(svgNamespace, 'rect');
     this.frameRect.setAttribute('shape-rendering', 'crispEdges');
     this.frame.append(this.frameRect);
@@ -106,8 +104,7 @@ export class InlineEditor {
     const editor = this.element;
     if (editing === null) {
       const hadFocus = editor.ownerDocument.activeElement === editor;
-      editor.style.display = 'none';
-      this.frame.style.display = 'none';
+      this.setHidden(true);
       if (hadFocus) {
         this.host.focus();
       }
@@ -115,10 +112,8 @@ export class InlineEditor {
     }
     editor.value = editing.text;
     const box = this.place(editing.field);
-    const style = editor.style;
-    style.textAlign = this.cell === null ? 'left' : 'center';
-    style.display = 'block';
-    this.frame.style.display = 'block';
+    editor.style.textAlign = this.cell === null ? 'left' : 'center';
+    this.setHidden(false);
     // A refused header name is drawn as an input that cannot be accepted (visual design 7.1).
     this.frame.classList.toggle('ans-is-rejected', editing.isRejected === true);
     editor.placeholder = this.placeholderOf(editing.field);
@@ -136,6 +131,11 @@ export class InlineEditor {
     }
     this.fit();
     this.host.scrollIntoView(box);
+  }
+
+  private setHidden(isHidden: boolean): void {
+    this.element.classList.toggle('ans-is-hidden', isHidden);
+    this.frame.classList.toggle('ans-is-hidden', isHidden);
   }
 
   /** A call block's field says which one it is while empty: "Arguments", "Result". */

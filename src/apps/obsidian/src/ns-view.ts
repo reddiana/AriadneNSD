@@ -3,7 +3,7 @@
 // the tab closes) and follows changes made outside the tab.
 import type { Locale } from '@ariadne-nsd/core';
 import type { Appearance, EditorHandle, SaveFonts, SettingsStore } from '@ariadne-nsd/editor';
-import { createEditor, settingIds } from '@ariadne-nsd/editor';
+import { createEditor, installStyles, settingIds } from '@ariadne-nsd/editor';
 import type { TFile, WorkspaceLeaf } from 'obsidian';
 import { FileView, Notice, normalizePath } from 'obsidian';
 import { createElement } from 'react';
@@ -114,6 +114,10 @@ export class NsDiagramView extends FileView {
         autosave.poke();
       }
     });
+    // A tab moved to a window of its own is in another document, without the editor's CSS.
+    const stopMigrated = this.contentEl.onWindowMigrated((win) => {
+      installStyles(win.document, null);
+    });
     const rootEl = doc.createElement('div');
     rootEl.className = 'ariadne-nsd-root';
     this.contentEl.replaceChildren(rootEl);
@@ -130,7 +134,11 @@ export class NsDiagramView extends FileView {
         onAppearance: services.onAppearance,
       }),
     );
-    this.session = { file, handle, store, root, autosave, stop: stopStatus };
+    const stop = (): void => {
+      stopStatus();
+      stopMigrated();
+    };
+    this.session = { file, handle, store, root, autosave, stop };
     services.editorStarted(handle);
     handle.focus();
   }

@@ -21,6 +21,7 @@ import { editColorsFor, overlayContent, selectionBox } from './overlay';
 import { InlineEditor } from './inline-editor';
 import { snapCrispElements, snapCrispStrokes } from './crisp-lines';
 import { DocumentLayer } from './document-layer';
+import { parseSvgParts } from './parse-markup';
 import { canvasMargin } from './styles';
 
 export { autoScrollEdge, dragThreshold } from './canvas-drag';
@@ -106,8 +107,7 @@ export class CanvasView {
       scale: () => this.session.state.zoom * this.pixelRatio(),
     });
     this.dragLabel = document.createElement('div');
-    this.dragLabel.className = 'ans-drag-label';
-    this.dragLabel.style.display = 'none';
+    this.dragLabel.className = 'ans-drag-label ans-is-hidden';
     this.stage.append(
       this.documentLayer,
       this.overlay,
@@ -337,7 +337,7 @@ export class CanvasView {
       guides: this.moveDrag.guides,
     });
     if (overlayMarkup !== this.overlayMarkup) {
-      this.overlay.innerHTML = overlayMarkup;
+      this.overlay.replaceChildren(...parseSvgParts(this.overlay.ownerDocument, overlayMarkup));
       this.overlayMarkup = overlayMarkup;
     }
     this.canvas.classList.toggle('ans-has-selection', state.selection !== null);
