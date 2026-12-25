@@ -294,15 +294,15 @@ export function ContextMenu({
     (part) => part !== null,
   );
 
+  // The menu's own box goes round both parts, so that assistive technology knows where it is.
+  const top = place === null ? 0 : Math.min(place.listTop, place.stripTop);
   return (
     <div
       className="ans-context-menu"
       role="menu"
       aria-label={text('contextMenu.label')}
       ref={rootRef}
-      style={
-        place === null ? { left: 0, top: 0, visibility: 'hidden' } : { left: place.left, top: 0 }
-      }
+      style={place === null ? { left: 0, top, visibility: 'hidden' } : { left: place.left, top }}
       onKeyDown={onKeyDown}
       onContextMenu={(event) => {
         event.preventDefault();
@@ -326,7 +326,11 @@ export function ContextMenu({
       }}
     >
       {strip !== null && (
-        <div className="ans-dropdown ans-strip" ref={stripRef} style={{ top: place?.stripTop }}>
+        <div
+          className="ans-dropdown ans-strip"
+          ref={stripRef}
+          style={{ marginTop: (place?.stripTop ?? 0) - top }}
+        >
           <BlockStrip
             strip={strip}
             mode={mode}
@@ -354,7 +358,7 @@ export function ContextMenu({
         className="ans-dropdown ans-context-list"
         role="presentation"
         ref={listRef}
-        style={{ top: place?.listTop }}
+        style={{ marginTop: (place?.listTop ?? 0) - top }}
       >
         {parts.map((part, index) => (
           <div role="presentation" key={part.key}>

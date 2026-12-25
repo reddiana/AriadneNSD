@@ -262,7 +262,14 @@ export const chromeCss = `
 
 .ans-context-menu { position: fixed; z-index: 25; }
 .ans-context-menu > .ans-dropdown { top: 0; left: 0; margin: 0; }
-/* The strip of block icons and the list of the context menu, one on each side of the pointer. */
+/* The strip of block icons and the list of the context menu, one on each side of the pointer. Both
+   are in one grid cell, so the menu's box goes round them; what is between them is the diagram's. */
+.ans-context-menu[role='menu'] {
+  display: grid; justify-items: start; align-items: start; pointer-events: none;
+}
+.ans-context-menu > :is(.ans-strip, .ans-context-list) {
+  position: relative; grid-area: 1 / 1; pointer-events: auto;
+}
 .ans-context-menu > .ans-context-list { width: max-content; min-width: 300px; max-width: calc(100vw - 8px); }
 .ans-context-menu > .ans-strip { width: min(372px, 100vw - 8px); min-width: 0; }
 .ans-context-group { list-style: none; margin: 0; padding: 0; }
