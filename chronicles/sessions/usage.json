@@ -407,12 +407,21 @@
     },
     "2026-12-25": {
       "sessions": 4,
-      "minutes": 63,
-      "requests": 182,
-      "input": 448,
-      "cacheWrite": 926091,
-      "cacheRead": 29272726,
-      "output": 82889
+      "minutes": 65,
+      "requests": 187,
+      "input": 460,
+      "cacheWrite": 932231,
+      "cacheRead": 30188620,
+      "output": 84795
+    },
+    "2026-12-26": {
+      "sessions": 4,
+      "minutes": 241,
+      "requests": 810,
+      "input": 1854,
+      "cacheWrite": 4931748,
+      "cacheRead": 176817138,
+      "output": 929515
     }
   }
 }

@@ -61,6 +61,14 @@ draft: false
 
 ## 확인해 주세요
 
+### 2026-12-26, 플러그인 0.2.0 · 웹 0.13.4를 낸 뒤
+
+- Obsidian에서 NS 다이어그램 탭을 우클릭해 "새 창으로 이동"했을 때 화면이 그대로인지 보기. 0.2.0에서 스타일을 넣는 방법이 바뀌었고, 실제 Obsidian에서 확인하지 못함
+- BRAT으로 설치한 볼트에서 AriadneNSD의 버전을 `0.2.0`으로 바꾸기
+- If의 조건에 한글을 조합해 입력해 보기(칸이 넓어지는 동안 글자가 끊기지 않는지)
+- Obsidian 커뮤니티 목록 신청: Obsidian 계정 로그인, GitHub 연결 승인, 약관 동의는 직접 하셔야 함. 신청 글은 [[promotion-obsidian]]
+- 웹 0.13.4 · skill 0.11.1의 Release 노트는 여쭙지 않고 씀(맡기고 주무심) → [[2026-12-26-04-menu-diagonals-plugin-hub]]
+
 ### 2026-12-25, Shorts의 관련 동영상
 
 - YouTube 영상 인증의 승인 메일이 오면 알려 주세요. 관련 동영상 넷을 고리로 겁니다(힙 정렬 키보드 → 마우스 → 순서도 → Two Sum → 키보드)
@@ -81,7 +89,6 @@ draft: false
 
 ### 2026-12-15, 상황실 메모리에서 옮긴 것(써 보며 확인)
 
-- Obsidian 첫 베타(BRAT)를 설치해 보기 → [[2026-12-09-01-obsidian-plugin-first-version]]
 - 사이트에서 새 UX 설계 문서(그림 112장) · 새 아뜰리에 배치 · 앱 0.6.7의 삭제 뒤 선택(BUG-21 · 22) 확인
 - C&C 그림(`docs/03-architecture/assets/*.drawio.svg`)을 draw.io로 고치기. 그 뒤 Claude가 [[01-architecture#3. 실행 중의 모습]]의 카탈로그 표와 맞춤
 - Edge(와 쓰는 다른 브라우저 · 폰)에서 `https://ariadnensd.com/?nocount`를 한 번 열기 → [[06-web#5.2 방문 수]]

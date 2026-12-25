@@ -260,3 +260,7 @@ updated: 2026-12-02
 - [[2026-12-23-02-claude-skills-hunt|2026-12-23 상황실: Claude Skills Hunt 무료 런치]]
 - [[2026-12-25-01-shorts-comments-short-links|2026-12-25 상황실: Shorts의 댓글, 짧은 주소, 관련 동영상]]
 - [[2026-12-25-02-inbox-agent-team|2026-12-25 상황실: inbox의 에이전트 팀 소개 메일]]
+- [[2026-12-26-01-context-menu-study|2026-12-26 회의실: 다이어그램의 우클릭 메뉴]]
+- [[2026-12-26-02-if-diagonals-editing|2026-12-26 회의실: If의 조건을 입력하는 동안의 사선]]
+- [[2026-12-26-03-obsidian-community-listing|2026-12-26 회의실: Obsidian 커뮤니티 목록 등록 준비와 플러그인 0.2.0]]
+- [[2026-12-26-04-menu-diagonals-plugin-hub|2026-12-26 상황실: 우클릭 메뉴와 If의 사선, 웹 0.13.4와 플러그인 0.2.0]]

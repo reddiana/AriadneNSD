@@ -23,10 +23,6 @@ updated: 2026-12-26
 
 | 결정 | 정한 곳 | 지금 | 커밋 |
 | --- | --- | --- | --- |
-| 우클릭 메뉴의 블록 아이콘 띠와 감싸기 ▾ 목록의 아이콘(web 0.13.1). 남은 확인(스크린 리더 · 손가락 끌기 · Obsidian)은 [[backlog]] | [[ux-decisions\|CM2 · TB5]] | push함 (2026-12-26) | `e343b66` |
-| 공유 링크의 "편집하기"가 안내 카드가 떠 있어도 첫 클릭에 눌림(web 0.13.2) | 결함 고침, T-3400 | push함 (2026-12-26) | `ada7c70` |
-| If · Case · 병렬 처리는 글자 둘레만 덮는 입력 칸, 모든 입력 칸의 테두리는 선 안쪽 3px의 주황 1px(web 0.13.3). 남은 확인(한글 조합 입력, 라벨의 칸이 아래 글자를 가림)은 [[backlog]] | [[ux-decisions\|IE2 · IE3]] | push함 (2026-12-26) | `c8e1c88` |
-| 등록 검토가 오류로 보는 코드를 없앰(web · editor 0.13.4), 플러그인 0.2.0의 태그와 Release를 냄. 남은 것: 커뮤니티 목록 신청(메인테이너의 허락 뒤), 실제 Obsidian에서 "새 창으로 이동" 확인. 웹 0.13.4 · skill 0.11.1의 태그와 Release는 아직 | [[dr-0032-obsidian-community-listing-in-beta\|DR-0032]] | push함 (2026-12-26) | `a7acaa8` |
 
 ## 긴 작업 대기열
 
@@ -43,10 +39,11 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 클라우드 첫 시험(BUG-26, PR #1 merge됨)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]] (2026-12-05)
 - [ ] 다음 클라우드 회의실 때: 앱의 PR 감시(`bind_pr` · `set_monitor`)가 CI 통과에도 상황실을 깨우는지, 클라우드가 연 PR에 걸리는지 시험해 [[how-we-work#8. 커밋과 push]]에 적음 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]] (2026-12-15)
 - [ ] 뒷정리: worktree `key-hint-arrows-e65c75`(브랜치는 main에 merge됨, 원격에도 있음)에 커밋하지 않은 변경 7개(사용법 6쪽 · `context-menu.tsx`)가 있어 남겨 둠. 살펴보고 버리거나 살림. 로컬 브랜치는 `git branch`로 (2026-12-25)
+- [ ] 뒷정리: merge된 에이전트 worktree(`.claude/worktrees/agent-*`)와 `tutorial-license-e8ae43`이 남음. 커밋하지 않은 변경은 없음, git이 무시하는 빌드 결과만 있음 (2026-12-26)
+- [ ] Obsidian 커뮤니티 목록 신청: 회의실 "Obsidian 커뮤니티 목록 등록 준비"를 보관하지 않고 남겨 둠. 메인테이너의 로그인 · 약관 동의 · 제출 허락이 있어야 이어 감 → [[outbox]], [[dr-0032-obsidian-community-listing-in-beta|DR-0032]] (2026-12-26)
 - [ ] 브랜치 `claude/wizardly-newton-3ikl2s`(원격에만 있음, 촬영 스크립트의 선택 테두리 수정, main에 없는 커밋 셋, PR 없음): 살펴보고 merge하거나 버림 → [[2026-12-05-10-docs-sync-ux]] (2026-12-25)
 - [ ] C&C 그림을 메인테이너가 고친 뒤 [[01-architecture#3. 실행 중의 모습]]의 카탈로그 표와 맞춤 (2026-12-15)
 - [ ] CI에서 T-0022가 간헐 실패하는지 지켜봄(2026-12-17, 2026-12-26에도 한 번씩, 다시 돌면 통과) → [[backlog]] (2026-12-26)
-- [ ] T-2582(`src/apps/obsidian/src/ns-view.test.ts`)가 웹 테스트와 나란히 돌 때 한 번 실패(저장을 `vi.waitFor`의 기본 1초로 기다림, 홀로는 세 번 통과). 또 실패하면 기다리는 시간을 늘림 (2026-12-22)
 - [ ] AT-05: 메인테이너가 기준 기기를 정하면 다시 재고, 남은 여섯 명령을 어떻게 할지 → [[backlog#리팩토링]] (2026-12-15)
 - [ ] 결함 후보: Claude 스킬이 locale "de"로 저장한 .ns.svg 그림의 머리 글자를 "Method"로 그림(사이트에서는 "Methode"). 재현해 보고 [[defects]]로 → [[2026-12-10-13-promo-check-and-worksheet-post]] (2026-12-10)
 - [ ] 새 회의실 후보: 사용법 세 언어(`src/apps/manual/pages/ref-*.html`)에 "수업에서 쓰기" 꼭지([[promotion-teachers#교사]]의 안 그대로) (2026-12-12)
