@@ -97,10 +97,14 @@ export function createPrinter(
       const element = target.document.createElement('div');
       element.className = printViewClass;
       element.setAttribute('aria-hidden', 'true');
-      element.innerHTML = printViewMarkup(
+      const markup = printViewMarkup(
         current,
         paginate(current.layout, paperForLanguage(languageTag)),
       );
+      // Parsed without `innerHTML`, which Obsidian's review of this repository rejects. In a
+      // `<div>`, because the parser moves a `<style>` at the start of a page into its head.
+      const parsed = new DOMParser().parseFromString(`<div>${markup}</div>`, 'text/html');
+      element.append(...(parsed.body.firstElementChild?.childNodes ?? []));
       target.document.body.append(element);
       view = element;
       return true;

@@ -51,7 +51,7 @@ function snapCrispStroke(shape, scale) {
         shape.getAttribute('fill') === 'none' &&
         isAxisAlignedPath(shape.getAttribute('d') ?? '')));
   if (!isSnapped) return;
-  if (!isCrisp) shape.style.shapeRendering = 'crispEdges';
+  shape.style.shapeRendering = isCrisp ? '' : 'crispEdges';
   const snapped = crispStrokeWidth(width, scale);
   shape.style.strokeWidth = snapped === width ? '' : `${String(snapped)}px`;
 }

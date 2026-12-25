@@ -1,8 +1,9 @@
+// @vitest-environment happy-dom
 // The print view (R-EXP-03): the pages of the drawing, shown only when printing.
 
 import type { Block } from '@ariadne-nsd/core';
 import { createDoc, paginate, papers, renderDoc } from '@ariadne-nsd/core';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import type { PrintTarget } from './print-view';
 import { createPrinter, printViewMarkup } from './print-view';
@@ -60,36 +61,23 @@ describe('printViewMarkup', () => {
   });
 });
 
-/** A page that records what the printer does. */
+beforeEach(() => {
+  document.body.replaceChildren();
+});
+
+/** The test's page, with a print dialog and print events that only record what the printer does. */
 function fakeTarget() {
   const listeners = new Map<string, () => void>();
-  const children: { className: string; innerHTML: string; removed: boolean }[] = [];
   let prints = 0;
-  const fakeDocument = {
-    createElement: () => {
-      const element = {
-        className: '',
-        innerHTML: '',
-        removed: false,
-        setAttribute: () => undefined,
-        remove: () => {
-          element.removed = true;
-        },
-      };
-      children.push(element);
-      return element;
-    },
-    body: { append: () => undefined },
-  };
   const target: PrintTarget = {
-    document: fakeDocument as unknown as PrintTarget['document'],
+    document,
     print: () => {
       prints += 1;
     },
     addEventListener: (type, listener) => listeners.set(type, listener),
     removeEventListener: (type) => listeners.delete(type),
   };
-  return { target, listeners, children, prints: () => prints };
+  return { target, listeners, prints: () => prints };
 }
 
 describe('createPrinter', () => {
@@ -103,10 +91,12 @@ describe('createPrinter', () => {
     );
     expect(printer.print()).toBe(true);
     expect(page.prints()).toBe(1);
-    expect(page.children[0]?.className).toBe('ans-print');
-    expect(page.children[0]?.innerHTML).toContain('595.28pt 841.89pt');
+    const view = document.querySelector('body > .ans-print');
+    // The paper's style stays in the view, before the pages, so it goes away with them.
+    expect([...(view?.children ?? [])].map((part) => part.localName)).toEqual(['style', 'section']);
+    expect(view?.innerHTML).toContain('595.28pt 841.89pt');
     page.listeners.get('afterprint')?.();
-    expect(page.children[0]?.removed).toBe(true);
+    expect(document.querySelector('.ans-print')).toBeNull();
   });
 
   it("T-1006: prepares the same pages when the browser's own Print is used", () => {
@@ -118,8 +108,8 @@ describe('createPrinter', () => {
       () => undefined,
     );
     page.listeners.get('beforeprint')?.();
-    expect(page.children).toHaveLength(1);
-    expect(page.children[0]?.innerHTML).toContain('612pt 792pt');
+    expect(document.querySelectorAll('body > .ans-print')).toHaveLength(1);
+    expect(document.querySelector('.ans-print')?.innerHTML).toContain('612pt 792pt');
     expect(page.prints()).toBe(0);
   });
 

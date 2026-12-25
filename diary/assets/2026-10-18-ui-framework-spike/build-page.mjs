@@ -9,7 +9,7 @@ const OBS = 2 * 1024 * 1024;
 const max = Math.max(...sizes.map((s) => s.min));
 const rows = sizes.map((s) => `<tr><td>${esc(s.name)}</td><td class="n">${kb(s.min)}</td><td class="n">${kb(s.gz)}</td><td class="n">+${(s.min / OBS * 100).toFixed(1)}%</td><td><div class="bar" style="width:${Math.max(1, s.min / max * 100).toFixed(1)}%"></div></td></tr>`).join('\n');
 let html = readFileSync('page-template.html', 'utf8')
-  .replace('{{vanilla}}', src('vanilla.js'))
+  .replace('{{vanilla}}', src('vanilla.mjs'))
   .replace('{{svelte}}', src('Toolbar.svelte'))
   .replace('{{react}}', src('react.jsx'))
   .replace('{{preact}}', src('preact.jsx'))

@@ -15,7 +15,7 @@ const svelte = { name: 'svelte', setup(b) {
   b.onLoad({ filter: /\.svelte$/ }, (a) => ({ contents: compile(readFileSync(a.path, 'utf8'), { filename: a.path }).js.code, loader: 'js' }));
 } };
 const runs = [
-  ['1 프레임워크 없음', 'vanilla.js', {}],
+  ['1 프레임워크 없음', 'vanilla.mjs', {}],
   ['2 Svelte ' + ver('svelte'), 'svelte-main.js', { plugins: [svelte], conditions: ['browser', 'production'] }],
   ['3 React ' + ver('react'), 'react.jsx', { jsx: 'automatic' }],
   ['4 Preact ' + ver('preact'), 'preact.jsx', { jsx: 'automatic', jsxImportSource: 'preact' }],
