@@ -6,7 +6,7 @@ import { ancestorsOf } from '../model/doc-index';
 import { selectedBlocks } from '../state/selection';
 import type { Applies } from './spec';
 import { spec } from './spec';
-import type { Id, Side } from '@ariadne-nsd/core';
+import type { Id, Side, StackBranchingKind } from '@ariadne-nsd/core';
 import {
   addFinally,
   convertCaseToIf,
@@ -33,8 +33,20 @@ export function branchCommands(ctx: CommandContext) {
     side: Side,
     id: 'branch.insert' | 'branch.insertBefore',
     order: number,
-  ): CommandSpec =>
-    spec(id, {
+  ): CommandSpec => {
+    /** The kind of the block whose branches are stacked, when the selection is in one of them. */
+    const stackOf = (state: EditorState): StackBranchingKind | null => {
+      const branch = branchOfSelection(session.tree(), index(), state.selection);
+      const block = 'value' in branch ? index().branches.get(branch.value)?.block : undefined;
+      return block !== undefined && hasBranchStack(block) ? block.kind : null;
+    };
+    // Stacked branches run downwards: on one the command says so in the words of its kind
+    // (a Try: "catch below", "catch above").
+    const titleOf = (state: EditorState): EditorMessage => {
+      const stack = stackOf(state);
+      return stack === null ? `command.${id}` : `command.${id}.${stack}`;
+    };
+    return spec(id, {
       edits: true,
       when: (state) => appliesIf(branchOfSelection(session.tree(), index(), state.selection)),
       run: (state) => {
@@ -45,16 +57,20 @@ export function branchCommands(ctx: CommandContext) {
       },
       menu: { menu: 'diagram', group: 3, order },
       context: ['branchLabel'],
-      // Stacked branches run downwards: on one the command says so in the words of its kind
-      // (a Try: "catch below", "catch above").
-      title: ({ state }): EditorMessage => {
-        const branch = branchOfSelection(session.tree(), index(), state.selection);
-        const block = 'value' in branch ? index().branches.get(branch.value)?.block : undefined;
-        return block !== undefined && hasBranchStack(block)
-          ? `command.${id}.${block.kind}`
-          : `command.${id}`;
-      },
+      title: ({ state }) => titleOf(state),
+      contextTitle: (state) => ({
+        title: titleOf(state),
+        icon:
+          stackOf(state) === null
+            ? side === 'before'
+              ? 'branch.left'
+              : 'branch.right'
+            : side === 'before'
+              ? 'branch.above'
+              : 'branch.below',
+      }),
     });
+  };
 
   const branchDeleteSpec = spec('branch.delete', {
     edits: true,
@@ -70,8 +86,8 @@ export function branchCommands(ctx: CommandContext) {
         afterDelete(index(), state.doc.view, { kind: 'branch', place }),
       );
     },
+    // Not in the context menu: Delete there does the same and shows its key (UX CM2).
     menu: { menu: 'diagram', group: 3, order: 3 },
-    context: ['branchLabel'],
   });
 
   /** The If or Case a convert command acts on: the argument, the selected block or label. */

@@ -244,7 +244,7 @@ export class CanvasInput {
 
   /**
    * Right click: selects what is under the pointer unless it is inside the selection, then asks
-   * for the context menu (03-editor 5: `CommandSpec.context`). The empty canvas has no menu.
+   * for the context menu (03-editor 5: `CommandSpec.context`). The empty canvas has its own (UX CM1).
    */
   private onContextMenu(event: MouseEvent): void {
     event.preventDefault();

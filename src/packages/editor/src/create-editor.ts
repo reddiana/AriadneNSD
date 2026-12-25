@@ -569,6 +569,9 @@ export function createEditor(options: EditorOptions): EditorHandle {
         event,
       );
     },
+    previewInsert: (preview) => {
+      view?.previewInsert(preview);
+    },
     focus: () => {
       view?.focus();
     },
