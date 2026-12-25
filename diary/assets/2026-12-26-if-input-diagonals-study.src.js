@@ -63,9 +63,10 @@ const options = {
  */
 const places = {
   now: { name: '지금 배포된 것', inset: 0, line: 2, short: 1 },
-  over: { name: '선 위에 겹치기', inset: 0, line: 1, short: 0 },
+  over2: { name: '겹치기 2px ★', inset: 0, line: 2, short: 0 },
+  over: { name: '겹치기 1px', inset: 0, line: 1, short: 0 },
   in1: { name: '안쪽 1px', inset: 1, line: 1, short: 0 },
-  in2: { name: '안쪽 2px ★', inset: 2, line: 1, short: 0 },
+  in2: { name: '안쪽 2px', inset: 2, line: 1, short: 0 },
   in3: { name: '안쪽 3px', inset: 3, line: 1, short: 0 },
 };
 const placeNames = Object.entries(places).map(([key, { name }]) => [key, name]);
@@ -232,11 +233,11 @@ function lens(host, key, sample, theme, corner) {
   const area = mount(inner, key, sample, theme);
   area.tabIndex = -1;
   const at = (name) => parseFloat(area.style[name]);
-  const x = corner === 'start' ? at('left') - inset - 5 : at('left') + at('width') + inset + short - 13;
+  const x = corner === 'start' ? at('left') - inset - 5 : at('left') + at('width') + inset + short - 11;
   const y = corner === 'start' ? at('top') - inset - 5 : at('top') + at('height') + inset + short - 11;
   inner.style.transform = `scale(6) translate(${-x}px, ${-y}px)`;
 }
-const border = { place: 'in2', sample: 'process', theme: 'default' };
+const border = { place: 'over2', sample: 'process', theme: 'default' };
 function borderPlay() {
   const host = $('#border-play');
   host.dataset.theme = border.theme;
