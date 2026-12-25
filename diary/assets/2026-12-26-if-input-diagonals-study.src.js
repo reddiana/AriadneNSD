@@ -57,13 +57,18 @@ const options = {
   D: '종이 색 바탕 + 사선 · 라벨',
 };
 
-/** 블록 전체를 쓰는 입력 칸의 테두리가 원래 선에서 몇 px 안쪽인가. */
-const insets = {
-  0: '선 위에 겹치기',
-  1: '안쪽 1px',
-  2: '안쪽 2px ★',
-  3: '안쪽 3px',
+/**
+ * 블록 전체를 쓰는 입력 칸의 테두리: 원래 선에서 몇 px 안쪽(`inset`), 굵기(`line`).
+ * `short`는 배포된 버전(a453373)처럼 칸이 오른쪽 · 아래 선에 1px 모자란 것.
+ */
+const places = {
+  now: { name: '지금 배포된 것', inset: 0, line: 2, short: 1 },
+  over: { name: '선 위에 겹치기', inset: 0, line: 1, short: 0 },
+  in1: { name: '안쪽 1px', inset: 1, line: 1, short: 0 },
+  in2: { name: '안쪽 2px ★', inset: 2, line: 1, short: 0 },
+  in3: { name: '안쪽 3px', inset: 3, line: 1, short: 0 },
 };
+const placeNames = Object.entries(places).map(([key, { name }]) => [key, name]);
 
 function render(sample, text, theme) {
   const base = createDoc();
@@ -98,8 +103,8 @@ function mount(host, option, sample, theme) {
     const node = layout.nodes.find((n) => n.id === 'T');
     const head = node.kind === 'parallel' ? node.top : node.head;
     const isBand = node.kind === 'parallel';
-    const inset = option.startsWith('I') ? Number(option.slice(1)) : null;
-    const elements = inset !== null || option === 'S' || option === 'A' ? scene.elements : scene.elements.flatMap((e) => {
+    const border = places[option];
+    const elements = border || option === 'S' || option === 'A' ? scene.elements : scene.elements.flatMap((e) => {
       if (e.blockId !== 'T') return [e];
       if (e.kind === 'text' && e.fontSize === 13) return [];
       if (option === 'D' && e.kind === 'rect') {
@@ -125,13 +130,14 @@ function mount(host, option, sample, theme) {
     }
     area.style.color = colors['text.primary'];
     area.style.caretColor = colors['text.primary'];
-    if (inset !== null) {
+    if (border) {
+      const { inset, line, short } = border;
       // 앱과 같은 셈: 왼쪽 · 위 선은 box 안의 첫 1px, 오른쪽 · 아래 선은 box 바로 밖의 1px. 글자 자리는 그대로.
       const { box } = blockTextPlace(node);
       frame.style.display = 'none';
-      place(area, box.x + inset, box.y + inset, box.width - 2 * inset + 1, box.height - 2 * inset + 1);
+      place(area, box.x + inset, box.y + inset, box.width - 2 * inset + 1 - short, box.height - 2 * inset + 1 - short);
       Object.assign(area.style, {
-        background: colors.paper, textAlign: 'left', border: `1px solid ${orange}`, padding: `${PADY - 1 - inset}px ${PADX - 1 - inset}px`,
+        background: colors.paper, textAlign: 'left', border: `${line}px solid ${orange}`, padding: `${PADY - line - inset}px ${PADX - line - inset}px`,
       });
       return;
     }
@@ -216,37 +222,38 @@ function figure(row, label) {
   return box;
 }
 /** 모서리 하나를 6배로: 왼쪽 위 또는 오른쪽 아래. */
-function lens(host, inset, sample, theme, corner) {
+function lens(host, key, sample, theme, corner) {
+  const { inset, short } = places[key];
   const view = document.createElement('div');
   view.className = 'lens';
   const inner = document.createElement('div');
   view.append(inner);
   host.append(view);
-  const area = mount(inner, `I${inset}`, sample, theme);
+  const area = mount(inner, key, sample, theme);
   area.tabIndex = -1;
   const at = (name) => parseFloat(area.style[name]);
-  const x = corner === 'start' ? at('left') - inset - 5 : at('left') + at('width') + inset - 23;
-  const y = corner === 'start' ? at('top') - inset - 5 : at('top') + at('height') + inset - 11;
+  const x = corner === 'start' ? at('left') - inset - 5 : at('left') + at('width') + inset + short - 13;
+  const y = corner === 'start' ? at('top') - inset - 5 : at('top') + at('height') + inset + short - 11;
   inner.style.transform = `scale(6) translate(${-x}px, ${-y}px)`;
 }
-const border = { inset: '2', sample: 'process', theme: 'default' };
+const border = { place: 'in2', sample: 'process', theme: 'default' };
 function borderPlay() {
   const host = $('#border-play');
   host.dataset.theme = border.theme;
   const at = scrollY;
   host.replaceChildren();
-  mount(host, `I${border.inset}`, border.sample, border.theme).focus({ preventScroll: true });
+  mount(host, border.place, border.sample, border.theme).focus({ preventScroll: true });
   scrollTo(0, at);
 }
 function borders() {
   for (const [q, theme, sample] of [['#border-light', 'default', 'process'], ['#border-loop', 'default', 'loop'], ['#border-dark', 'dark', 'process']]) {
-    for (const [inset, name] of Object.entries(insets)) mount(figure($(q), name), `I${inset}`, sample, theme);
+    for (const [key, name] of placeNames) mount(figure($(q), name), key, sample, theme);
   }
-  for (const [inset, name] of Object.entries(insets)) {
+  for (const [key, name] of placeNames) {
     const box = figure($('#border-zoom'), name);
     box.className = 'lenses';
-    lens(box, Number(inset), 'process', 'default', 'start');
-    lens(box, Number(inset), 'process', 'default', 'end');
+    lens(box, key, 'process', 'default', 'start');
+    lens(box, key, 'process', 'default', 'end');
   }
   borderPlay();
 }
@@ -273,7 +280,7 @@ function radios(q, name, entries, on = state, change = null) {
 radios('#options', 'option', Object.entries(options).map(([k, v]) => [k, `${k} ${v}${k === 'D' ? ' ★' : ''}`]));
 radios('#samples', 'sample', Object.entries(samples).filter(([k]) => !whole.includes(k)).map(([k, v]) => [k, v.name]));
 radios('#themes', 'theme', themeNames);
-radios('#border-insets', 'inset', Object.entries(insets), border, borderPlay);
+radios('#border-insets', 'place', placeNames, border, borderPlay);
 radios('#border-samples', 'sample', whole.map((k) => [k, samples[k].name]), border, borderPlay);
 radios('#border-themes', 'theme', themeNames, border, borderPlay);
 document.fonts.ready.then(() => { gallery(); playground(); borders(); });
