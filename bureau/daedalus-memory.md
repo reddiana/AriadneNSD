@@ -35,7 +35,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 줄 끝의 날짜는 마지막으로 참임을 확인한 날입니다. 브랜치 · PR · worktree · push 상태는 적힌 대로 믿지 않고 `git branch -a` · `git worktree list` · `gh pr list`로 봅니다.
 
-- [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-22)
+- [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-25)
 - [ ] 클라우드 첫 시험(BUG-26, PR #1 merge됨)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]] (2026-12-05)
 - [ ] 다음 클라우드 회의실 때: 앱의 PR 감시(`bind_pr` · `set_monitor`)가 CI 통과에도 상황실을 깨우는지, 클라우드가 연 PR에 걸리는지 시험해 [[how-we-work#8. 커밋과 push]]에 적음 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]] (2026-12-15)
 - [ ] 뒷정리: worktree `key-hint-arrows-e65c75`(브랜치는 main에 merge됨, 원격에도 있음)에 커밋하지 않은 변경 7개(사용법 6쪽 · `context-menu.tsx`)가 있어 남겨 둠. 살펴보고 버리거나 살림. 로컬 브랜치는 `git branch`로 (2026-12-25)
@@ -51,10 +51,10 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 리트코드 초보자 시험(Two Sum)을 LeetCode 풀이 글 · YouTube Shorts(AriadneNSD 채널) · X · Bluesky에 2026-12-20 올림. 다음은 네 곳의 반응을 보고 나머지 네 문제 · velog로 갈지 정함, Shorts 저작권 검사 결과도 확인 → [[promotion#리트코드 초보자 (2026-12-15)]] (2026-12-20)
 - [ ] YouTube Shorts: 영상 인증(관련 동영상에 필요)이 검토 중(보통 24시간, 승인되면 메일). 승인되면 관련 동영상을 고리로 걸기(힙 정렬 키보드 → 마우스 → 순서도 → Two Sum → 키보드). 다음 Shorts의 절차는 `src/apps/web/promo/README.md` → [[2026-12-25-01-shorts-comments-short-links]] (2026-12-25)
 - [ ] Claude Skills Hunt: 2026-12-25 공개, 제작자 댓글 하나 올림. 런치가 끝난 뒤(2026-12-26 09:00 KST) 달린 댓글 · 추천 수를 확인 → [[promotion-log]] (2026-12-25)
-- [ ] ISTE 디렉터리(2026-12-22 뮤즈가 제출, 심사 대기, 승인 전엔 아무도 편집하지 않음) · MERLOT(뮤즈가 튜토리얼 등록 마침)이 [[promotion-log]]에 없음. 뮤즈에게 날짜 · 주소를 받아 적음 (2026-12-23)
+- [ ] ISTE 디렉터리(2026-12-22 뮤즈가 제출, 심사 대기, 승인 전엔 아무도 편집하지 않음) · MERLOT(뮤즈가 튜토리얼 등록 마침)이 [[promotion-log]]에 없음. 날짜는 아래 AIHotMess의 `dashboard-requirements.md` 4장에 있고, 주소는 뮤즈에게 받아 적음 (2026-12-25)
 - [ ] Uneed: 무료 줄에 등록됨(2026-12-18, 뮤즈). 출시일 2027-09-16에 업보트 10 이상이면 게시 유지, 20 이상이면 do-follow → [[promotion-listings]] (2026-12-20)
 - [ ] Search Console "사용자가 선택한 표준이 없는 중복 페이지" 30개는 canonical을 넣기 전(12-07~12-12)에 크롤링된 것이라 해결된 것으로 봄. manual · privacy에도 canonical을 더함(배포 뒤). 2026-12-24 즈음 보고서를 다시 확인 → [[2026-12-17-02-search-console-duplicate]] (2026-12-17)
 - [ ] AI 에이전트 팀 AIHotMess: Claude는 거기서 "다이달로스"이고 맡은 일은 그대로 AriadneNSD. 팀 저장소를 맡은 Claude Code는 따로 있음("해장"). 팀 일이 나오면 먼저 이 PC의 `C:\Obsidian\AIHotMess\agents.md`를 읽음. 비공개 문서라 내용은 이 저장소에 옮기지 않음 (2026-12-25)
-- [ ] 개인정보 처리방침(`src/apps/web/privacy/`, 세 언어)의 "Muse의 비공개 대시보드" 부분: 통계 담당이 바뀔 예정이라 **메인테이너가 말하면** 고침. 그 전에는 고치지 않음 → 같은 폴더의 `dashboard-requirements.md` (2026-12-25)
+- [ ] 개인정보 처리방침(`src/apps/web/privacy/`, 세 언어)의 "Muse의 비공개 대시보드" 부분: 통계 담당이 바뀔 예정이라 **메인테이너가 말하면** 고침. 그 전에는 고치지 않음 → `C:\Obsidian\AIHotMess\dashboard-requirements.md` (2026-12-25)
 - [ ] (늘) AriadneNSD를 새 디렉토리에 등록하거나 새 채널을 만들면 팀의 Slack 방에서 말라니에게 알림. 적을 것과 말머리는 위 두 문서에. 글을 쓸 수 없으면 메인테이너께 말함 (2026-12-25)
 - [ ] 검토 · 큰 읽기는 Claude가 `agy -p "/handoff"`로 직접 돌림(한 건 2번까지), 구현 묶음은 메인테이너가 띄움 → [[dr-0030-claude-runs-agy|DR-0030]]. 구현도 넘길지는 몇 번 써 본 뒤 정함 (2026-12-19)

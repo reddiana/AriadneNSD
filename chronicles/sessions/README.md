@@ -259,3 +259,4 @@ updated: 2026-12-02
 - [[2026-12-23-01-mail-herdr-oer-commons|2026-12-23 상황실: 메일, herdr 검토, OER Commons 게재]]
 - [[2026-12-23-02-claude-skills-hunt|2026-12-23 상황실: Claude Skills Hunt 무료 런치]]
 - [[2026-12-25-01-shorts-comments-short-links|2026-12-25 상황실: Shorts의 댓글, 짧은 주소, 관련 동영상]]
+- [[2026-12-25-02-inbox-agent-team|2026-12-25 상황실: inbox의 에이전트 팀 소개 메일]]
