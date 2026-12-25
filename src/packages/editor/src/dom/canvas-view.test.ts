@@ -697,6 +697,51 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
     expect(frame.style.display).toBe('none');
   });
 
+  it('T-3310 · UX IE3: a field is as wide as a narrow block, and covers the drawn label of a branch', () => {
+    const made = make(
+      contentOf([
+        ifBlock('i1', branch('y', [proc('p1', 'a')]), branch('n', [proc('p2', 'b'.repeat(40))])),
+      ]),
+    );
+    const textarea = editorOf(made);
+    const rect = made.host.querySelector('.ans-field-frame rect');
+    made.engine.session.startEditing({ kind: 'block', block: 'p1' }, 'end');
+    expect(boxOf(made, 'p1').width).toBeLessThan(60);
+    expect(parseFloat(textarea.style.width)).toBe(boxOf(made, 'p1').width);
+    key(textarea, { key: 'Enter' });
+    made.engine.session.startEditing({ kind: 'branchLabel', branch: 'y' }, 'end');
+    expect(Number(rect?.getAttribute('y'))).toBe(parseFloat(textarea.style.top) + 0.5);
+  });
+
+  it('T-3311 · UX IE3: a narrow empty field keeps room for its hint, and is as wide as its box once typed in', () => {
+    const call = {
+      id: 'c1',
+      kind: 'call',
+      target: { kind: 'named', name: 'lib' },
+      args: '',
+      result: '',
+      siteFolds: [],
+    } as const;
+    const made = make(
+      contentOf([
+        caseBlock(
+          'k1',
+          [arm('r1', '1', [call]), arm('r2', '2', [proc('p2')])],
+          branch('d1', [proc('p3')]),
+        ),
+      ]),
+    );
+    const textarea = editorOf(made);
+    made.engine.session.startEditing({ kind: 'call', block: call.id, part: 'result' }, 'end');
+    expect(boxOf(made, call.id).width - 14).toBeLessThan(60);
+    expect(parseFloat(textarea.style.width)).toBe(60);
+    textarea.value = 'x';
+    textarea.dispatchEvent(new Event('input'));
+    made.view.draw();
+    // The inside of the call block's bars, 7 wide on each side.
+    expect(parseFloat(textarea.style.width)).toBe(boxOf(made, call.id).width - 14);
+  });
+
   it('T-3305 · UX IE2 · UX LT3: where a set width wraps a condition, it wraps in the text area too', () => {
     const base = contentOf([ifBlock('i1', branch('y', [proc('p1')]), branch('n', [proc('p2')]))]);
     const made = make({

@@ -180,9 +180,9 @@ function grow(box: Box, by: number): Box {
 }
 
 /**
- * The box the inline editor covers for a field: a process block's box, a control block's
- * header, a branch label row, the empty default cell, the name line of a diagram's header, the
- * inside of a call block's bars.
+ * The box the inline editor covers for a field: a process block's box, a loop's header, the room
+ * around the text in the header of an If, a Case or a parallel block, a branch label row, the
+ * empty default cell, the name line of a diagram's header, the inside of a call block's bars.
  */
 export function fieldBox(layout: LayoutResult, field: EditField): Box | null {
   switch (field.kind) {

@@ -24,11 +24,21 @@ export type FieldFrame = Box & { readonly strokeWidth: number };
  *
  * @param isInCell - The field fills a cell: the border lies inside the cell's lines. Otherwise the
  * field is a small box around its text, and the border is its edge.
+ * @param isTopOpen - The cell has no line above it (a branch label's row): the border is its edge
+ * there, so the drawn label does not show above the paper.
  */
 export function fieldFrame(
   box: Box,
   scale: number,
-  { isInCell, isRejected }: { readonly isInCell: boolean; readonly isRejected: boolean },
+  {
+    isInCell,
+    isRejected,
+    isTopOpen = false,
+  }: {
+    readonly isInCell: boolean;
+    readonly isRejected: boolean;
+    readonly isTopOpen?: boolean;
+  },
 ): FieldFrame {
   const pixels = (length: number): number => Math.max(1, Math.round(length * scale));
   const border = pixels(isRejected ? refusedBorder : fieldBorder);
@@ -37,11 +47,12 @@ export function fieldFrame(
     (isInCell ? pixels(blockLine) / 2 + pixels(fieldGap) + border / 2 : border / 2) / scale;
   // A cell's lines are 1 wide, from the edges of its box to the right and down.
   const middle = isInCell ? blockLine / 2 : 0;
+  const top = isTopOpen ? border / 2 / scale : middle + inset;
   return {
     x: box.x + middle + inset,
-    y: box.y + middle + inset,
+    y: box.y + top,
     width: Math.max(0, box.width - 2 * inset),
-    height: Math.max(0, box.height - 2 * inset),
+    height: Math.max(0, box.height + middle - inset - top),
     strokeWidth: border / scale,
   };
 }

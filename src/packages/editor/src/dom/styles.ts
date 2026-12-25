@@ -69,7 +69,9 @@ export function editorCss(screenFontUrl: string | null): string {
   padding: ${String(padY)}px ${String(padX)}px;
 }
 /* The paper and the border behind the text (field-frame.ts). */
-.ans-field-frame { left: 0; top: 0; pointer-events: none; overflow: visible; }
+.ans-field-frame {
+  left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; overflow: visible;
+}
 .ans-field-frame rect {
   fill: var(--ans-field-paper, #ffffff); stroke: var(--ans-edit-field, ${editColors['edit.field']});
 }

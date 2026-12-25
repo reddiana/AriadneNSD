@@ -1,7 +1,7 @@
 // The inline editor (03-editor 3.4): the text area over a field of the diagram while its text is
 // edited, kept in step with the session's `editing`, and its keys.
 import type { Box, LayoutResult, Locale, TextPlace } from '@ariadne-nsd/core';
-import { blockTextPlace } from '@ariadne-nsd/core';
+import { blockTextPlace, lineHeight } from '@ariadne-nsd/core';
 
 import { formatMessage } from '../i18n/messages';
 import { strokeOf } from '../input/keys';
@@ -12,6 +12,8 @@ import { fieldFrame } from './field-frame';
 import { fieldBox } from './overlay';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
+/** The least width of a field that shows its hint ("Arguments"). */
+const hintMinWidth = 60;
 
 /**
  * The keys that still run their command while the inline editor is open: they do not type
@@ -178,7 +180,9 @@ export class InlineEditor {
   private fit(): void {
     const editor = this.element;
     const { box, cell } = this;
-    const minWidth = Math.max(box.width, 60);
+    // An empty field's hint is not in `scrollWidth`, so a narrow field makes room for it.
+    const isHintShown = editor.value === '' && editor.placeholder !== '';
+    const minWidth = isHintShown ? Math.max(box.width, hintMinWidth) : box.width;
     editor.style.width = `${String(minWidth)}px`;
     editor.style.height = `${String(box.height)}px`;
     const width = minWidth + Math.max(0, editor.scrollWidth - editor.clientWidth);
@@ -199,6 +203,8 @@ export class InlineEditor {
     this.shownScale = scale;
     const frame = fieldFrame(this.area, scale, {
       isInCell: this.cell === null,
+      // Only the row of a branch label is lower than a line of text.
+      isTopOpen: this.cell === null && this.box.height < lineHeight,
       isRejected: this.shownEditing?.isRejected === true,
     });
     for (const name of ['x', 'y', 'width', 'height'] as const) {

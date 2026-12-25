@@ -166,12 +166,6 @@ export async function openModel(page: Page, m: Model, name = '예제.ns.svg'): P
   await page.goto('about:blank');
   await page.goto(`./#ns1.u.${encodeURIComponent(envelope)}`);
   await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
-  // While the card about view mode is open, the first click on the bar only closes the card.
-  const intro = page.getByTestId('view-intro');
-  if (await intro.isVisible()) {
-    await intro.locator('.ans-view-intro-close').click();
-    await expect(intro).toBeHidden();
-  }
   await page.locator('.ans-viewbar').getByRole('button', { name: '편집하기' }).click();
   await expect(page.locator('.ans-toolbar')).toBeVisible();
   await settle(page);

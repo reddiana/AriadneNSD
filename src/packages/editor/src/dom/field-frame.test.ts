@@ -41,4 +41,14 @@ describe('fieldFrame', () => {
     });
     expect(fieldFrame(box, 1, { isInCell: true, isRejected: true }).strokeWidth).toBe(2);
   });
+
+  it('T-3309 · UX IE3: in a row without a line above, the border goes up to the edge and the other sides stay', () => {
+    for (const scale of scales) {
+      const closed = fieldFrame(box, scale, { isInCell: true, isRejected: false });
+      const open = fieldFrame(box, scale, { isInCell: true, isRejected: false, isTopOpen: true });
+      expect(open.y - open.strokeWidth / 2).toBeCloseTo(box.y);
+      expect(open.y + open.height).toBeCloseTo(closed.y + closed.height);
+      expect([open.x, open.width]).toEqual([closed.x, closed.width]);
+    }
+  });
 });
