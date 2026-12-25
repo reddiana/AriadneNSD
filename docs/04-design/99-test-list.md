@@ -18,7 +18,7 @@ status: 생성됨
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 503 | - | 555 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 349 | - | 384 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 5 | 30 | 351 | - | 386 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 60 | 155 | - | 236 |
 | [[#5. 파일\|파일]] | 14 | 173 | 320 | - | 507 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 6 | 27 | - | 33 |
@@ -26,7 +26,7 @@ status: 생성됨
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 206 | - | 208 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 82 | 310 | 1636 | 5 | 2033 |
+| 합계 | 82 | 310 | 1638 | 5 | 2035 |
 
 ## 읽는 법
 
@@ -1016,7 +1016,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 34개, 테스트 384개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 35개, 테스트 386개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1152,7 +1152,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-0622 | 편집기를 떠나면 편집이 완료된다 | - |
 | T-0623 | If의 조건은 가운데에 놓이고, 새 블록에서 커서는 끝으로 간다 | - |
 | T-3303 | an If condition is typed around its text only, and a text wider than its box grows both ways | [[ux-decisions\|UX IE2]] |
-| T-3306 | the border lies on the lines of the block on all four sides | [[ux-decisions\|UX IE3]] |
+| T-3308 | the border is drawn around the field, again at another zoom, and hidden with it | [[ux-decisions\|UX IE3]] |
 | T-3305 | where a set width wraps a condition, it wraps in the text area too | [[ux-decisions\|UX IE2]], [[ux-decisions\|UX LT3]] |
 | T-0624 | focus()는 열린 인라인 편집기로, 없으면 캔버스로 간다 | - |
 | T-1302 | 인라인 에디터가 열리면 선택 하이라이트가 사라지고, 편집을 완료하면 같은 선택에 다시 보인다 | - |
@@ -1221,6 +1221,17 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-1521 | 옮겨진 줄에는 픽셀에 새로 맞춘 선 굵기를 주고, 속성이 다른 요소는 교체한다 | - |
 
 ^t-packages-editor-src-dom-document-layer-test-ts
+
+### [단위] `packages/editor/src/dom/field-frame.test.ts`
+
+fieldFrame. Vitest · 테스트 2개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3306 | the border is as many whole pixels inside the lines of the block on all four sides | [[ux-decisions\|UX IE3]] |
+| T-3307 | UX IE2 · IE3: around a text the border is the edge of the box; a refused field has a thicker one | - |
+
+^t-packages-editor-src-dom-field-frame-test-ts
 
 ### [단위] `packages/editor/src/dom/move-drag.test.ts`
 

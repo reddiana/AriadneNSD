@@ -8,7 +8,10 @@ import { strokeOf } from '../input/keys';
 import { fieldName, fieldRules } from '../session/fields';
 import type { EditorSession } from '../session/session';
 import type { Editing, EditField } from '../state/editor-state';
+import { fieldFrame } from './field-frame';
 import { fieldBox } from './overlay';
+
+const svgNamespace = 'http://www.w3.org/2000/svg';
 
 /**
  * The keys that still run their command while the inline editor is open: they do not type
@@ -29,18 +32,27 @@ export type InlineEditorHost = {
   /** Gives the focus back to the diagram (or to the inline editor while it is open). */
   readonly focus: () => void;
   readonly scrollIntoView: (box: Box) => void;
+  /** Device pixels per drawing unit now: the zoom and the device pixel ratio. */
+  readonly scale: () => number;
 };
 
 /** The inline editor of one canvas view. */
 export class InlineEditor {
   readonly element: HTMLTextAreaElement;
+  /** The paper and the border behind the text area. */
+  readonly frame: SVGSVGElement;
+  private readonly frameRect: SVGRectElement;
   private shownEditing: Editing | null = null;
   /** The layout the text area was placed by. */
   private shownLayout: LayoutResult | null = null;
+  /** The scale the frame was drawn for. */
+  private shownScale = 0;
   /** The field's box in that layout: the smallest size of the text area. */
   private box: Box = { x: 0, y: 0, width: 120, height: 32 };
   /** For a centered text, the header it is in: the text area grows both ways inside it. */
   private cell: Box | null = null;
+  /** The text area's place and size now. */
+  private area: Box = this.box;
 
   constructor(
     document: Document,
@@ -50,6 +62,13 @@ export class InlineEditor {
     this.element.className = 'ans-inline-editor';
     this.element.spellcheck = false;
     this.element.style.display = 'none';
+    this.frame = document.createElementNS(svgNamespace, 'svg');
+    this.frame.setAttribute('class', 'ans-field-frame');
+    this.frame.setAttribute('aria-hidden', 'true');
+    this.frame.style.display = 'none';
+    this.frameRect = document.createElementNS(svgNamespace, 'rect');
+    this.frameRect.setAttribute('shape-rendering', 'crispEdges');
+    this.frame.append(this.frameRect);
   }
 
   /** The `editing` the text area shows now, or `null` while it is hidden. */
@@ -76,6 +95,8 @@ export class InlineEditor {
       if (editing !== null && layout !== this.shownLayout) {
         this.place(editing.field);
         this.fit();
+      } else if (editing !== null && this.host.scale() !== this.shownScale) {
+        this.drawFrame();
       }
       return;
     }
@@ -84,6 +105,7 @@ export class InlineEditor {
     if (editing === null) {
       const hadFocus = editor.ownerDocument.activeElement === editor;
       editor.style.display = 'none';
+      this.frame.style.display = 'none';
       if (hadFocus) {
         this.host.focus();
       }
@@ -94,8 +116,9 @@ export class InlineEditor {
     const style = editor.style;
     style.textAlign = this.cell === null ? 'left' : 'center';
     style.display = 'block';
+    this.frame.style.display = 'block';
     // A refused header name is drawn as an input that cannot be accepted (visual design 7.1).
-    editor.classList.toggle('ans-is-rejected', editing.isRejected === true);
+    this.frame.classList.toggle('ans-is-rejected', editing.isRejected === true);
     editor.placeholder = this.placeholderOf(editing.field);
     editor.focus({ preventScroll: true });
     switch (editing.caret) {
@@ -137,9 +160,7 @@ export class InlineEditor {
     const place = this.textPlace(field);
     const box = fieldBox(layout, field) ?? { x: 0, y: 0, width: 120, height: 32 };
     this.cell = place?.align === 'center' ? place.cell : null;
-    // A cell's right and bottom lines are drawn just outside its box: 1px more covers them, so
-    // the border lies on the block's lines on all four sides (UX IE3).
-    this.box = this.cell === null ? { ...box, width: box.width + 1, height: box.height + 1 } : box;
+    this.box = box;
     this.element.classList.toggle('ans-is-around-text', this.cell !== null);
     // Where a set width wraps the text, it wraps in the text area too and stays in the header.
     this.element.classList.toggle(
@@ -161,12 +182,29 @@ export class InlineEditor {
     editor.style.width = `${String(minWidth)}px`;
     editor.style.height = `${String(box.height)}px`;
     const width = minWidth + Math.max(0, editor.scrollWidth - editor.clientWidth);
+    const height = Math.max(box.height, editor.scrollHeight);
     editor.style.width = `${String(width)}px`;
-    editor.style.height = `${String(Math.max(box.height, editor.scrollHeight))}px`;
+    editor.style.height = `${String(height)}px`;
     // A centered text keeps its middle, but the text area does not leave the header on the left.
     const left =
       cell === null ? box.x : Math.max(box.x - (width - minWidth) / 2, Math.min(box.x, cell.x));
     editor.style.left = `${String(left)}px`;
+    this.area = { x: left, y: box.y, width, height };
+    this.drawFrame();
+  }
+
+  /** Draws the paper and the border for the text area's size and the scale now. */
+  private drawFrame(): void {
+    const scale = this.host.scale();
+    this.shownScale = scale;
+    const frame = fieldFrame(this.area, scale, {
+      isInCell: this.cell === null,
+      isRejected: this.shownEditing?.isRejected === true,
+    });
+    for (const name of ['x', 'y', 'width', 'height'] as const) {
+      this.frameRect.setAttribute(name, String(frame[name]));
+    }
+    this.frameRect.setAttribute('stroke-width', String(frame.strokeWidth));
   }
 
   /** Accepts the typed text; from a key, the focus goes back to the diagram first. */

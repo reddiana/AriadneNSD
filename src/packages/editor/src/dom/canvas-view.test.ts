@@ -613,7 +613,7 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
   it('T-0620: typing keeps the editor at least as high as its field', () => {
     const made = make(three());
     const textarea = editing(made);
-    const minHeight = `${String(boxOf(made, 'b1').height + 1)}px`;
+    const minHeight = `${String(boxOf(made, 'b1').height)}px`;
     expect(textarea.style.height).toBe(minHeight);
     // happy-dom measures no scroll height, so the field is given one.
     let scrollHeight = 5;
@@ -679,15 +679,22 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
     expect(parseFloat(textarea.style.left)).toBe(boxOf(made, 'p1').x);
   });
 
-  it('T-3306 · UX IE3: the border lies on the lines of the block on all four sides', () => {
+  it('T-3308 · UX IE3: the border is drawn around the field, again at another zoom, and hidden with it', () => {
     const made = make(three());
-    const { style } = editing(made);
+    editing(made);
+    const frame = made.host.querySelector<SVGSVGElement>('.ans-field-frame');
+    const rect = frame?.querySelector('rect');
+    if (frame === null || !rect) throw new Error('no frame');
     const box = boxOf(made, 'b1');
-    // The lines are 1px wide, from the edges of the box to the right and down.
-    expect(parseFloat(style.left)).toBe(box.x);
-    expect(parseFloat(style.top)).toBe(box.y);
-    expect(parseFloat(style.left) + parseFloat(style.width)).toBe(box.x + box.width + 1);
-    expect(parseFloat(style.top) + parseFloat(style.height)).toBe(box.y + box.height + 1);
+    expect(frame.style.display).toBe('block');
+    expect(Number(rect.getAttribute('x'))).toBe(box.x + 3.5);
+    expect(Number(rect.getAttribute('width'))).toBe(box.width - 6);
+    made.view.zoomTo(1.5);
+    made.view.draw();
+    expect(Number(rect.getAttribute('stroke-width'))).toBeCloseTo(2 / 1.5);
+    key(editorOf(made), { key: 'Escape' });
+    made.view.draw();
+    expect(frame.style.display).toBe('none');
   });
 
   it('T-3305 · UX IE2 · UX LT3: where a set width wraps a condition, it wraps in the text area too', () => {
