@@ -13,7 +13,7 @@ updated: 2026-12-26
 
 ## 지금 단계
 
-**웹 베타 중(2026-11-21 시작), Obsidian 첫 베타 0.1.0을 냄(2026-12-10, BRAT).** 베타 동안 웹의 `P1`을 다듬고, 그다음 웹 1.0 → [[backlog#웹 1.0의 문턱]], [[dr-0018-release-stages|DR-0018]]
+**웹 베타 중(2026-11-21 시작), Obsidian 베타 0.1.0(2026-12-10) · 0.2.0(2026-12-26)을 냄(BRAT).** 베타 동안 웹의 `P1`을 다듬고, 그다음 웹 1.0 → [[backlog#웹 1.0의 문턱]], [[dr-0018-release-stages|DR-0018]]
 
 - 앱 https://ariadnensd.com/ (사용법 `/manual/`, 소개 `/about`). 지금의 판 번호는 적지 않고 `git tag --sort=-creatordate`로 본다(낡기 때문). 1.0 전 형식의 파일은 열 때만 불러오는 변환기로 연다(구현 전, backlog)
 
@@ -23,10 +23,10 @@ updated: 2026-12-26
 
 | 결정 | 정한 곳 | 지금 | 커밋 |
 | --- | --- | --- | --- |
-| 우클릭 메뉴의 블록 아이콘 띠와 감싸기 ▾ 목록의 아이콘(web 0.13.1). 남은 확인(스크린 리더 · 손가락 끌기 · Obsidian)은 [[backlog]] | [[ux-decisions\|CM2 · TB5]] | main에 있음, push 전 (2026-12-26) | `e343b66` |
-| 공유 링크의 "편집하기"가 안내 카드가 떠 있어도 첫 클릭에 눌림(web 0.13.2) | 결함 고침, T-3400 | main에 있음, push 전 (2026-12-26) | `ada7c70` |
-| If · Case · 병렬 처리는 글자 둘레만 덮는 입력 칸, 모든 입력 칸의 테두리는 선 안쪽 3px의 주황 1px(web 0.13.3). 남은 확인(한글 조합 입력, 라벨의 칸이 아래 글자를 가림)은 [[backlog]] | [[ux-decisions\|IE2 · IE3]] | main에 있음, push 전 (2026-12-26) | `c8e1c88` |
-| 등록 검토가 오류로 보는 코드를 없앰(web · editor 0.13.4), 플러그인 0.2.0. 남은 것: 메인테이너가 Obsidian에서 써 보기 → 태그 `0.2.0`과 Release(push하는 마무리 때, 허락 뒤. 설치 안내를 0.2.0으로 바꾼 `claude/obsidian-community-listing-a95ac0`의 6e7706c는 Release를 낼 때만 함께 merge) → 등록 신청 | [[dr-0032-obsidian-community-listing-in-beta\|DR-0032]] | main에 있음, push 전 (2026-12-26) | `a7acaa8` |
+| 우클릭 메뉴의 블록 아이콘 띠와 감싸기 ▾ 목록의 아이콘(web 0.13.1). 남은 확인(스크린 리더 · 손가락 끌기 · Obsidian)은 [[backlog]] | [[ux-decisions\|CM2 · TB5]] | push함 (2026-12-26) | `e343b66` |
+| 공유 링크의 "편집하기"가 안내 카드가 떠 있어도 첫 클릭에 눌림(web 0.13.2) | 결함 고침, T-3400 | push함 (2026-12-26) | `ada7c70` |
+| If · Case · 병렬 처리는 글자 둘레만 덮는 입력 칸, 모든 입력 칸의 테두리는 선 안쪽 3px의 주황 1px(web 0.13.3). 남은 확인(한글 조합 입력, 라벨의 칸이 아래 글자를 가림)은 [[backlog]] | [[ux-decisions\|IE2 · IE3]] | push함 (2026-12-26) | `c8e1c88` |
+| 등록 검토가 오류로 보는 코드를 없앰(web · editor 0.13.4), 플러그인 0.2.0의 태그와 Release를 냄. 남은 것: 커뮤니티 목록 신청(메인테이너의 허락 뒤), 실제 Obsidian에서 "새 창으로 이동" 확인. 웹 0.13.4 · skill 0.11.1의 태그와 Release는 아직 | [[dr-0032-obsidian-community-listing-in-beta\|DR-0032]] | push함 (2026-12-26) | `a7acaa8` |
 
 ## 긴 작업 대기열
 
