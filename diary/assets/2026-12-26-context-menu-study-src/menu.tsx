@@ -1,6 +1,6 @@
 // The context menu of the study. It takes the place of the editor's ui/context-menu.tsx (see
 // build.mjs); everything it runs is the editor's own command list.
-import type { CSSProperties, KeyboardEvent, ReactElement, ReactNode } from 'react';
+import type { CSSProperties, KeyboardEvent, PointerEvent as ReactPointerEvent, ReactElement, ReactNode } from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { foldTargets } from '@editor/model/tree-targets';
@@ -107,9 +107,11 @@ function NewMenu({ request, onClose, choices }: Props & { readonly choices: Choi
     const left = Math.max(margin, Math.min(request.x, window.innerWidth - full - margin));
     const fits = request.y + height <= window.innerHeight - margin;
     const isUp = !fits && request.y > window.innerHeight / 2;
+    // The strip stands above the menu, so the menu leaves room for it at the top of the window.
+    const above = strip === undefined ? margin : strip.height + 8 + margin;
     const top = isUp
       ? Math.max(margin, request.y - height)
-      : Math.max(margin, Math.min(request.y, window.innerHeight - height - margin));
+      : Math.max(above, Math.min(request.y, window.innerHeight - height - margin));
     setPlace({ left, top, isUp });
   }, [request.x, request.y]);
   useEffect(() => {
@@ -243,9 +245,11 @@ function NewMenu({ request, onClose, choices }: Props & { readonly choices: Choi
     held === 'wrap' && byId.get(idOf(one, 'wrap')) === undefined ? idOf(one, 'below') : idOf(one, now);
   const isUp = place?.isUp === true;
   const isStrip = choices.layout === 'strip' && hasPalette;
+  // A finger cannot hover, so on a touch screen the strip shows the names (two rows).
+  const isCoarse = window.matchMedia('(pointer: coarse)').matches;
   const palette = hasPalette ? (
     <Palette
-      layout={choices.layout === 'name' || choices.layout === 'three' ? choices.layout : choices.layout === 'strip' ? 'strip' : 'icon'}
+      layout={choices.layout === 'name' || choices.layout === 'three' ? choices.layout : choices.layout === 'strip' ? (isCoarse ? 'name' : 'strip') : 'icon'}
       mode={now}
       onMode={canSwitch ? setMode : null}
       note={
@@ -255,6 +259,11 @@ function NewMenu({ request, onClose, choices }: Props & { readonly choices: Choi
       pointed={pointed}
       find={(one) => byId.get(idFor(one))}
       onRun={done}
+      drag={choices.drag}
+      onDrag={(one, event) => {
+        handle.startBlockDrag(one as Parameters<typeof handle.startBlockDrag>[0], event);
+        onClose();
+      }}
     />
   ) : null;
   const tiles =
@@ -371,7 +380,7 @@ function NewMenu({ request, onClose, choices }: Props & { readonly choices: Choi
         // One thing is lit at a time: the pointer moves the focus, as in the menus of the system.
         onMouseOver={(event) => { if (event.target instanceof Element && event.target.closest('.ans-dropdown .ans-dropdown') === null) event.target.closest<HTMLElement>('[data-row]')?.focus(); }}
         onFocus={(event) => setPointed((event.target.dataset.kind as Kind | undefined) ?? null)}>
-        {isStrip && <div className="ans-dropdown st-strip" data-up={isUp} style={isUp ? { top: Math.min(request.y + 8, window.innerHeight - 80) - (place?.top ?? 0) } : { bottom: 8 }}>{palette}</div>}
+        {isStrip && <div className="ans-dropdown st-strip" data-up={isUp} style={isUp ? { top: Math.min(request.y + 8, window.innerHeight - (isCoarse ? 150 : 80)) - (place?.top ?? 0) } : { bottom: 8 }}>{palette}</div>}
         <div className={`ans-dropdown st-menu st-is-${choices.layout}`} role="menu" aria-label={text('contextMenu.label')}>
           {separated(isUp ? [...list, top] : [top, ...list])}
         </div>
@@ -382,7 +391,7 @@ function NewMenu({ request, onClose, choices }: Props & { readonly choices: Choi
 }
 
 /** The block icons of the toolbar inside the menu. */
-function Palette({ layout, mode, onMode, note, isFootFirst, pointed, find, onRun }: {
+function Palette({ layout, mode, onMode, note, isFootFirst, pointed, find, onRun, drag, onDrag }: {
   readonly layout: 'name' | 'icon' | 'three' | 'strip';
   readonly mode: Mode;
   readonly onMode: ((mode: Mode) => void) | null;
@@ -391,8 +400,32 @@ function Palette({ layout, mode, onMode, note, isFootFirst, pointed, find, onRun
   readonly pointed: Kind | null;
   readonly find: (kind: Kind) => CommandView | undefined;
   readonly onRun: (id: string) => void;
+  readonly drag: Choices['drag'];
+  readonly onDrag: (kind: Kind, event: PointerEvent) => void;
 }): ReactElement {
   const { text } = useChrome();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const press = useRef<{ x: number; y: number } | null>(null);
+  const [isGrabbed, setIsGrabbed] = useState(false);
+  // The toolbar's icons start a drag after 4 px. Here the icons lie over the diagram, so a click
+  // with a small slip would drop on what is below: the drag starts when the pointer leaves the
+  // icons, and until then the release is still a click.
+  const onMove = (kind: Kind, event: ReactPointerEvent<HTMLButtonElement>): void => {
+    const start = press.current;
+    const box = rootRef.current?.getBoundingClientRect();
+    if (start === null || box === undefined || drag === 'none') return;
+    const { clientX: x, clientY: y } = event;
+    const isFar = Math.hypot(x - start.x, y - start.y) > 4;
+    if (isFar) setIsGrabbed(true);
+    if (drag === 'toolbar' ? !isFar : x >= box.left && x <= box.right && y >= box.top && y <= box.bottom) return;
+    press.current = null;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+    onDrag(kind, event.nativeEvent);
+  };
+  const letGo = (): void => {
+    press.current = null;
+    setIsGrabbed(false);
+  };
   const columns = layout === 'three' ? 3 : layout === 'strip' ? 10 : 5;
   const isNamed = layout === 'name' || layout === 'three';
   const cells = (
@@ -404,7 +437,17 @@ function Palette({ layout, mode, onMode, note, isFootFirst, pointed, find, onRun
           <button key={kind} type="button" role="menuitem" className="st-cell" data-row={`p${String(Math.floor(index / columns))}`} {...(index === 0 ? { 'data-first': true } : {})}
             aria-label={command?.title ?? `${name}: 감쌀 수 없음`} aria-disabled={command === undefined || !command.isEnabled}
             data-kind={kind}
-            onClick={() => { if (command !== undefined) onRun(command.id); }}>
+            onPointerDown={(event) => {
+              if (event.button !== 0) return;
+              press.current = { x: event.clientX, y: event.clientY };
+              event.currentTarget.setPointerCapture(event.pointerId);
+            }}
+            onPointerMove={(event) => onMove(kind, event)} onPointerUp={letGo} onPointerCancel={letGo}
+            onClick={(event) => {
+              // The press holds the pointer, so a release on another icon also comes here.
+              const isHere = event.detail === 0 || event.currentTarget.contains(document.elementFromPoint(event.clientX, event.clientY));
+              if (isHere && command !== undefined) onRun(command.id);
+            }}>
             <BlockIcon kind={kind} />
             {isNamed && <span>{name}</span>}
           </button>
@@ -414,7 +457,7 @@ function Palette({ layout, mode, onMode, note, isFootFirst, pointed, find, onRun
   );
   const shown = pointed === null ? undefined : find(pointed);
   const key = shown === undefined ? '' : displayKey(menuKey(shown.keys) ?? '');
-  const hint = pointed !== null && shown === undefined ? '감쌀 수 없음' : isNamed ? key : shown === undefined ? '' : `${text(`block.${pointed ?? 'process'}`)}  ${key}`;
+  const hint = isGrabbed ? '놓을 곳으로 끌기' : pointed !== null && shown === undefined ? '감쌀 수 없음' : isNamed ? key : shown === undefined ? '' : `${text(`block.${pointed ?? 'process'}`)}  ${key}`;
   const titles: Readonly<Record<Mode, string>> = { above: '위에', below: '아래에', wrap: '감싸기' };
   const foot = (
     <div className="st-foot">
@@ -433,7 +476,7 @@ function Palette({ layout, mode, onMode, note, isFootFirst, pointed, find, onRun
       {hint !== '' && <span className="st-key" aria-hidden="true">{hint}</span>}
     </div>
   );
-  return <div role="group" aria-label={mode === 'wrap' ? '감싸기' : '블록 삽입'}>{isFootFirst ? <>{foot}{cells}</> : <>{cells}{foot}</>}</div>;
+  return <div ref={rootRef} className={isGrabbed ? 'st-grabbed' : ''} role="group" aria-label={mode === 'wrap' ? '감싸기' : '블록 삽입'}>{isFootFirst ? <>{foot}{cells}</> : <>{cells}{foot}</>}</div>;
 }
 
 function TileIcon({ id }: { readonly id: string }): ReactElement {

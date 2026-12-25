@@ -64,6 +64,8 @@
     font: inherit; font-size: 12px; line-height: 14px; white-space: nowrap; cursor: default;
   }
   .st-named .st-cell { height: 46px; }
+  .st-cell { touch-action: none; }
+  .st-grabbed, .st-grabbed .st-cell { cursor: grabbing; }
   .st-cell:hover, .st-cell:focus-visible { background: var(--ui-accent-soft); outline: 1px solid var(--ui-accent); outline-offset: -1px; }
   .st-cell[aria-disabled='true'] { opacity: .35; }
   .st-foot { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 2px 2px; }
@@ -95,6 +97,7 @@
   .st-mark-line { height: 4px; border-radius: 2px; background: #d0500b; }
   .st-mark-box { border: 3px solid #d0500b; border-radius: 3px; }
   @media (pointer: coarse) {
+    .ans-context-menu > .ans-dropdown.st-strip { width: 300px; }
     .st-menu .ans-item { min-height: 36px; }
     .st-switch button { height: 32px; padding: 0 12px; }
     .st-way { width: 40px; height: 32px; }
@@ -108,15 +111,16 @@
 <blockquote>
   “다이어그램에서 마우스 우클릭 메뉴가 되게 장황하면서도 그 블록을 삽입하는 기능이 제일 많이 쓸 것 같은데 뭐 한참 중간에 밑에 있고 … 툴바 있는 아이콘들이 그 툴바 메뉴 상단에 뭐 2줄이나 3줄로 … 있으면은 우클릭한 다음에 마우스 이동이 짧아지니까 되게 편리하고 직관적일 것 같아요.”
 </blockquote>
-<p><b>추천: A 아이콘 + 이름.</b> 말씀하신 대로 블록 아이콘을 메뉴 맨 위에 두 줄로 놓고, 아이콘 밑에 이름을 붙였습니다. 기본은 툴바와 같이 <b>아래에 삽입</b>이고, 바로 밑의 [위에 · 아래에 · 감싸기]로 바꿉니다. <kbd>Shift</kbd> · <kbd>Ctrl</kbd>을 누르고 있어도 툴바와 똑같이 바뀝니다.</p>
+<p><b>정함(메인테이너, 2026-12-26): Q1 D 떠 있는 띠, Q2 전환 단추, Q3 숨김, Q4 빈 캔버스에 만들기를 더함.</b> 우클릭하면 포인터 위에 블록 아이콘의 띠, 아래에 나머지 메뉴가 뜹니다. 기본은 툴바와 같이 <b>아래에 삽입</b>이고, 띠의 [위에 · 아래에 · 감싸기]로 바꿉니다. <kbd>Shift</kbd> · <kbd>Ctrl</kbd>을 누르고 있어도 툴바와 똑같이 바뀝니다.</p>
+<p><b>새 물음: 메뉴의 아이콘도 끌어 놓기(<a href="#q5">Q5</a>).</b> 아래 편집기에서 우클릭한 뒤 띠의 아이콘을 끌어 보세요. 띠를 벗어나면 메뉴가 사라지고 놓일 곳이 보입니다.</p>
 
 <h2>써 보기</h2>
 <div class="bar"><b>모양</b>
   <button data-choice="layout" data-value="now">지금 메뉴</button>
-  <button data-choice="layout" data-value="name">A 아이콘 + 이름 (추천)</button>
+  <button data-choice="layout" data-value="name">A 아이콘 + 이름</button>
   <button data-choice="layout" data-value="icon">B 아이콘만</button>
   <button data-choice="layout" data-value="three">C 세 칸씩</button>
-  <button data-choice="layout" data-value="strip">D 떠 있는 띠</button>
+  <button data-choice="layout" data-value="strip">D 떠 있는 띠 (정함)</button>
 </div>
 <div class="bar"><b>바로 열기</b>
   <button data-open="process">블록</button>
@@ -140,34 +144,44 @@
 
 <h2>정해 주실 것</h2>
 <p class="note">고르면 위의 편집기에 바로 반영됩니다.</p>
+<section class="q" id="q5">
+  <h3>Q5. 우클릭 메뉴의 아이콘도 끌어 놓을 수 있게 할까요?</h3>
+  <p class="note">놓는 규칙은 툴바의 아이콘과 완전히 같습니다. 블록 사이면 삽입, 제어 블록 아이콘을 블록 위에 놓으면 감싸기, 빈 곳이면 새 Method. 끄는 동안 [위에 · 아래에 · 감싸기]는 상관없고 놓는 곳이 정합니다.</p>
+  <div class="opts">
+    <label class="opt" data-choice="drag" data-value="leave"><input type="radio" name="drag"><span>1. 된다. 띠를 벗어나면 끌기가 시작된다 <span class="tag">추천</span><small>띠 안에서 손이 조금 흔들려도 그냥 클릭입니다. 벗어나는 순간 메뉴가 사라져 놓을 곳이 가려지지 않습니다.</small></span></label>
+    <label class="opt" data-choice="drag" data-value="toolbar"><input type="radio" name="drag"><span>2. 된다. 툴바처럼 4px만 움직이면 시작된다<small>툴바와 똑같지만 메뉴는 그림 위에 떠 있습니다. 그래서 클릭하다 미끄러지면 메뉴 밑에 있던 블록에 놓입니다. 이 시안에서 If를 누르다 8px 미끄러뜨려 보니 While 전체가 If로 감싸졌습니다.</small></span></label>
+    <label class="opt" data-choice="drag" data-value="none"><input type="radio" name="drag"><span>3. 안 된다. 클릭만</span></label>
+  </div>
+</section>
+<h3>정한 것</h3>
 <section class="q">
   <h3>Q1. 블록 아이콘을 어떤 모양으로 놓을까요?</h3>
   <div class="opts">
-    <label class="opt" data-choice="layout" data-value="name"><input type="radio" name="layout"><span>A. 아이콘 + 이름, 다섯 칸 두 줄 <span class="tag">추천</span><small>아이콘을 아직 못 외운 사람도 바로 고릅니다. 이름이 붙어 칸이 커지니 맞히기도 쉽습니다. B보다 24px 높습니다.</small></span></label>
+    <label class="opt" data-choice="layout" data-value="name"><input type="radio" name="layout"><span>A. 아이콘 + 이름, 다섯 칸 두 줄<small>아이콘을 아직 못 외운 사람도 바로 고릅니다. 이름이 붙어 칸이 커지니 맞히기도 쉽습니다. B보다 24px 높습니다.</small></span></label>
     <label class="opt" data-choice="layout" data-value="icon"><input type="radio" name="layout"><span>B. 아이콘만, 다섯 칸 두 줄<small>툴바와 똑같고 가장 작습니다. 이름은 마우스를 올려야 아래 줄에 나옵니다. 터치에서는 볼 방법이 없습니다.</small></span></label>
     <label class="opt" data-choice="layout" data-value="three"><input type="radio" name="layout"><span>C. 아이콘 + 이름, 세 칸씩 네 줄<small>칸이 넓어 독일어처럼 긴 이름도 들어갑니다. 열 종류라 마지막 줄에 Try 하나만 남고, 메뉴가 A보다 길어집니다.</small></span></label>
-    <label class="opt" data-choice="layout" data-value="strip"><input type="radio" name="layout"><span>D. 메뉴와 따로 떠 있는 한 줄 띠<small>Word의 우클릭처럼 포인터 위에 띠, 아래에 메뉴. 삽입과 나머지가 뚜렷이 나뉘지만, 띠가 고칠 블록의 윗부분을 가리고 끝 칸은 멀어집니다.</small></span></label>
+    <label class="opt" data-choice="layout" data-value="strip"><input type="radio" name="layout"><span>D. 메뉴와 따로 떠 있는 한 줄 띠 <span class="tag">정함</span><small>Word의 우클릭처럼 포인터 위에 띠, 아래에 메뉴. 삽입과 나머지가 뚜렷이 나뉘지만, 띠가 고칠 블록의 윗부분을 가리고 끝 칸은 멀어집니다. 이름은 B처럼 마우스를 올려야 띠에 나오므로, 터치 화면에서는 띠를 두 줄로 하고 이름을 붙입니다.</small></span></label>
   </div>
 </section>
 <section class="q">
   <h3>Q2. “위에 삽입”과 “감싸기”는 어떻게 고를까요?</h3>
   <p class="note">툴바의 규칙(클릭 = 아래에, <kbd>Shift</kbd> = 위에, <kbd>Ctrl</kbd> = 감싸기)은 어느 쪽이든 메뉴의 아이콘에서도 똑같이 됩니다.</p>
   <div class="opts">
-    <label class="opt" data-choice="more" data-value="switch"><input type="radio" name="more"><span>1. 아이콘 옆의 전환 단추 [위에 · 아래에 · 감싸기] <span class="tag">추천</span><small>같은 아이콘 한 벌로 셋을 합니다. <kbd>Shift</kbd>를 누르면 단추도 같이 움직여서 툴바의 규칙을 저절로 배웁니다. 터치에서도 됩니다. 열 때마다 “아래에”로 돌아갑니다.</small></span></label>
+    <label class="opt" data-choice="more" data-value="switch"><input type="radio" name="more"><span>1. 아이콘 옆의 전환 단추 [위에 · 아래에 · 감싸기] <span class="tag">정함</span><small>같은 아이콘 한 벌로 셋을 합니다. <kbd>Shift</kbd>를 누르면 단추도 같이 움직여서 툴바의 규칙을 저절로 배웁니다. 터치에서도 됩니다. 열 때마다 “아래에”로 돌아갑니다.</small></span></label>
     <label class="opt" data-choice="more" data-value="submenu"><input type="radio" name="more"><span>2. 지금처럼 하위 메뉴 “위에 삽입 ▸”, “감싸기 ▸”<small>익숙하지만 줄이 둘 늘고, 하위 메뉴로 마우스를 옆으로 옮겨야 합니다.</small></span></label>
   </div>
 </section>
 <section class="q">
   <h3>Q3. 지금 할 수 없는 항목은요?</h3>
   <div class="opts">
-    <label class="opt" data-choice="unusable" data-value="hide"><input type="radio" name="unusable"><span>1. 숨긴다 <span class="tag">추천</span><small>지금은 블록 하나에서 22줄 가운데 9줄이 비활성입니다. 숨기면 할 수 있는 것만 남습니다. 잘라내기 · 복사 · 붙여넣기는 늘 보입니다. 왜 안 되는지는 메뉴 바와 명령 팔레트가 계속 말해 줍니다.</small></span></label>
+    <label class="opt" data-choice="unusable" data-value="hide"><input type="radio" name="unusable"><span>1. 숨긴다 <span class="tag">정함</span><small>지금은 블록 하나에서 22줄 가운데 9줄이 비활성입니다. 숨기면 할 수 있는 것만 남습니다. 잘라내기 · 복사 · 붙여넣기는 늘 보입니다. 왜 안 되는지는 메뉴 바와 명령 팔레트가 계속 말해 줍니다.</small></span></label>
     <label class="opt" data-choice="unusable" data-value="dim"><input type="radio" name="unusable"><span>2. 지금처럼 비활성으로 보인다<small>항목의 위치가 덜 바뀌고 이런 기능이 있다는 것은 알 수 있지만, 메뉴가 길어집니다.</small></span></label>
   </div>
 </section>
 <section class="q">
   <h3>Q4. 빈 캔버스의 메뉴에도 만들기를 맨 위에 둘까요?</h3>
   <div class="opts">
-    <label class="opt" data-choice="canvas" data-value="add"><input type="radio" name="canvas"><span>1. 새 Method · 새 Event 다이어그램과 붙여넣기를 맨 위에 더한다 <span class="tag">추천</span><small>빈 곳에서 할 일은 대개 새로 그리기입니다. 파일 · 도움말은 전에 정하신 대로 그 아래에 그대로 둡니다.</small></span></label>
+    <label class="opt" data-choice="canvas" data-value="add"><input type="radio" name="canvas"><span>1. 새 Method · 새 Event 다이어그램과 붙여넣기를 맨 위에 더한다 <span class="tag">정함</span><small>빈 곳에서 할 일은 대개 새로 그리기입니다. 파일 · 도움말은 전에 정하신 대로 그 아래에 그대로 둡니다.</small></span></label>
     <label class="opt" data-choice="canvas" data-value="now"><input type="radio" name="canvas"><span>2. 지금 그대로(파일 · 도움말만)</span></label>
   </div>
 </section>
@@ -189,13 +203,13 @@
   <thead><tr><th>메뉴</th><th class="n">화면 위쪽에서 열 때</th><th class="n">아래쪽에서 열 때</th><th class="n">가장 먼 칸</th><th class="n">누를 곳의 크기</th><th class="n">메뉴의 높이</th></tr></thead>
   <tbody>
     <tr><td>지금 메뉴</td><td class="n">759px</td><td class="n">416px</td><td class="n">하위 메뉴의 끝</td><td class="n">높이 26px의 줄을 두 번</td><td class="n">714px</td></tr>
-    <tr><td><b>A 아이콘 + 이름</b> <span class="tag">추천</span></td><td class="n"><b>164px</b></td><td class="n"><b>164px</b></td><td class="n">277px</td><td class="n">56×46px</td><td class="n">394px</td></tr>
+    <tr><td>A 아이콘 + 이름</td><td class="n">164px</td><td class="n">164px</td><td class="n">277px</td><td class="n">56×46px</td><td class="n">394px</td></tr>
     <tr><td>B 아이콘만</td><td class="n">136px</td><td class="n">136px</td><td class="n">231px</td><td class="n">47×34px</td><td class="n">370px</td></tr>
     <tr><td>C 세 칸씩</td><td class="n">157px</td><td class="n">172px</td><td class="n">269px</td><td class="n">79×46px</td><td class="n">490px</td></tr>
-    <tr><td>D 떠 있는 띠</td><td class="n">190px</td><td class="n">190px</td><td class="n">351px</td><td class="n">34×34px</td><td class="n">265px + 띠</td></tr>
+    <tr><td><b>D 떠 있는 띠</b> <span class="tag">정함</span></td><td class="n"><b>190px</b></td><td class="n"><b>190px</b></td><td class="n">351px</td><td class="n">34×34px</td><td class="n">265px + 띠</td></tr>
   </tbody>
 </table></div>
-<p class="note">지금 메뉴의 759px는 “아래에 삽입 ▸”까지 내려가기 367px, 하위 메뉴로 건너가기 233px, 하위 메뉴 안에서 159px입니다. A는 위쪽에서 열 때 지금의 약 1/5, 아래쪽에서 열 때 약 2/5입니다. 화면 오른쪽 끝에서 열면 메뉴가 왼쪽으로 밀려 조금 달라집니다.</p>
+<p class="note">지금 메뉴의 759px는 “아래에 삽입 ▸”까지 내려가기 367px, 하위 메뉴로 건너가기 233px, 하위 메뉴 안에서 159px입니다. D는 위쪽에서 열 때 지금의 약 1/4, 아래쪽에서 열 때 약 절반입니다. 화면 오른쪽 끝에서 열면 메뉴가 왼쪽으로 밀려 조금 달라집니다.</p>
 
 <h2>근거로 삼은 이론과 다른 도구</h2>
 <div class="wide"><table class="t">
@@ -206,7 +220,7 @@
     <tr><td>자주 쓰는 것을 위로 떼어 놓기(split menu)<br><a href="https://drum.lib.umd.edu/handle/1903/386">Sears · Shneiderman 1994</a></td><td>자주 쓰는 항목을 위로 올렸더니 현장에서 고르는 시간이 17% · 58% 줄었다(초록만 확인).</td><td>메뉴 바의 순서를 버리고 삽입을 맨 위로.</td></tr>
     <tr><td><a href="https://blogs.windows.com/windowsdeveloper/2021/07/19/extending-the-context-menu-and-share-dialog-in-windows-11/">Windows 11의 새 우클릭 메뉴(2021)</a></td><td>흔한 명령이 포인터에서 멀고 메뉴가 계속 길어진 것을 문제로 보고, 흔한 명령을 여는 곳 옆으로 옮겼다.</td><td>같은 문제, 같은 처방. 화면 아래쪽에서 열려도 아이콘을 포인터 쪽에.</td></tr>
     <tr><td><b>반례:</b> <a href="https://www.windowscentral.com/microsoft/windows-11/microsoft-admits-windows-11s-context-menus-are-cluttered-and-sluggish-announces-major-upgrades-to-the-right-click-menu-that-increases-performance-and-customizability">Windows 11의 되돌림(2026-08)</a></td><td>잘라내기 · 복사 · 붙여넣기를 글자 없는 아이콘 줄로 바꾼 것은 불만이 많아, 글자 항목으로 되돌리는 선택지를 내놓았다.</td><td>모양이 곧 뜻인 블록만 아이콘으로, 잘라내기 · 복사 같은 동작은 글로 둠.</td></tr>
-    <tr><td>아이콘에는 늘 보이는 이름<br><a href="https://www.nngroup.com/articles/icon-usability/">NN/g</a></td><td>이름은 늘 보여야 하고 마우스를 올려야 나오는 것에 기대지 말 것. 터치에서는 안 나온다.</td><td>Q1에서 B가 아니라 A를 추천하는 까닭.</td></tr>
+    <tr><td>아이콘에는 늘 보이는 이름<br><a href="https://www.nngroup.com/articles/icon-usability/">NN/g</a></td><td>이름은 늘 보여야 하고 마우스를 올려야 나오는 것에 기대지 말 것. 터치에서는 안 나온다.</td><td>Q1에서 Claude가 A를 추천한 까닭. D에서는 띠에 이름이 나오는 곳을 두고, 터치 화면에서는 이름을 늘 보임.</td></tr>
     <tr><td><a href="https://developer.apple.com/design/human-interface-guidelines/context-menus">Apple의 우클릭 메뉴 지침</a></td><td>묶음은 셋 정도까지, 자주 쓰는 것 먼저, 할 수 없는 항목은 비활성이 아니라 숨김(잘라내기 · 복사 · 붙여넣기는 예외). 위로 열리면 순서를 뒤집는다.</td><td>Q3의 1번, 화면 아래쪽에서 뒤집기.</td></tr>
     <tr><td><a href="https://help.structorizer.fisch.lu/index.php?menu=60&amp;page=">Structorizer</a> (같은 분야)</td><td>우클릭 “Add ▸ Before / After”에서 종류를 고른다. 툴바는 <kbd>Shift</kbd>+클릭이 앞에 삽입.</td><td>툴바 규칙은 우리와 같은 생각. 메뉴는 우리의 지금처럼 하위 메뉴가 깊습니다.</td></tr>
     <tr><td><a href="https://www.drawio.com/docs/manual/shapes/quick-add-shapes/">draw.io</a></td><td>도형 옆 화살표에 마우스를 올리면 흔한 도형의 격자가 떠서 그 방향에 바로 더한다.</td><td>“모양을 격자로 보여 주고 바로 고르기”가 이 분야에서 이미 익숙한 방식.</td></tr>
@@ -219,19 +233,19 @@
 <p class="note">다르게 하고 싶으시면 말씀해 주세요. 모두 시안에서 됩니다.</p>
 <ul>
   <li><b>들어갈 곳을 미리 보여 줍니다.</b> 아이콘에 마우스를 올리면 그림에 주황 선(감싸기는 테두리)이 나옵니다. 끌어서 놓을 때와 같은 표시입니다.</li>
-  <li><b>아이콘은 늘 포인터 쪽에 있습니다.</b> 화면 아래쪽에서 열면 메뉴가 위로 열리고 순서가 뒤집혀 아이콘이 맨 아래로 옵니다.</li>
+  <li><b>아이콘은 늘 포인터 쪽에 있습니다.</b> 화면 아래쪽에서 열면 메뉴가 위로 열리고 띠는 포인터 아래로 옵니다. 창의 맨 위에서는 띠가 잘리지 않게 메뉴를 조금 내립니다.</li>
   <li><b>이동은 한 줄로 모았습니다.</b> ↑ ↓(분기는 ← →) 단추를 누르면 메뉴가 닫히지 않아 여러 번 옮길 수 있습니다.</li>
   <li><b>이름이 대상을 말합니다.</b> “While 풀기”, “바깥 While 풀기”, “While 접기”.</li>
   <li><b>붙여넣기는 한 줄입니다.</b> “위에”를 고르면 그 줄도 “위에 붙여넣기”가 됩니다.</li>
   <li><b>분기 라벨 · 헤더는 결과대로 말합니다.</b> 라벨에서는 블록 아이콘 대신 왼쪽 · 오른쪽에 분기 단추, 헤더에서는 “본문의 맨 앞에 삽입”.</li>
   <li><b>키보드.</b> 열리면 첫 아이콘에 포커스가 가고 화살표나 <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd>로 가로세로 움직입니다. 지금 쓰는 종류 글자(<kbd>i</kbd> If, <kbd>w</kbd> While …)를 누르면 바로 들어가고, <kbd>Shift</kbd>와 함께면 위에 들어갑니다.</li>
-  <li><b>Try도 넣었습니다.</b> 툴바에는 아홉 종류만 있지만 격자는 열 칸이라 마지막 칸에 들어갑니다.</li>
+  <li><b>Try도 넣었습니다.</b> 툴바에는 아홉 종류만 있지만 우클릭 메뉴에는 전부터 있던 것이라 띠의 마지막 칸에 둡니다.</li>
 </ul>
 
 <h2>아직 확인하지 않은 것</h2>
 <ul>
-  <li>스크린 리더로 읽혀 보지 않았습니다. 휴대폰 · 태블릿의 길게 누르기도 이 시안으로는 해 보지 않았습니다.</li>
-  <li>독일어는 “Parallelverarbeitung”처럼 긴 이름이 A의 칸에 들어가지 않아 짧은 이름을 따로 정해야 합니다.</li>
+  <li>스크린 리더로 읽혀 보지 않았습니다. 휴대폰 · 태블릿의 길게 누르기와 손가락으로 끌기도 이 시안으로는 해 보지 않았습니다.</li>
+  <li>독일어는 “Parallelverarbeitung”처럼 긴 이름이 터치 화면의 칸에 들어가지 않아 짧은 이름을 따로 정해야 합니다.</li>
   <li>Obsidian 플러그인은 같은 메뉴를 쓰므로 함께 바뀝니다. Obsidian 안에서 띄워 보지는 않았습니다.</li>
 </ul>
 </main>

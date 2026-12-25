@@ -10,6 +10,8 @@ export type Choices = {
   readonly unusable: 'hide' | 'dim';
   /** Q4: the empty canvas. */
   readonly canvas: 'add' | 'now';
+  /** Q5: dragging an icon of the menu: once it leaves the icons, after 4 px like the toolbar, or not. */
+  readonly drag: 'leave' | 'toolbar' | 'none';
 };
 export type Pick = {
   readonly layout: Layout;
@@ -21,7 +23,7 @@ export type Pick = {
 type State = { readonly choices: Choices; readonly picks: ReadonlyArray<Pick> };
 
 let state: State = {
-  choices: { layout: 'name', more: 'switch', unusable: 'hide', canvas: 'add' },
+  choices: { layout: 'strip', more: 'switch', unusable: 'hide', canvas: 'add', drag: 'leave' },
   picks: [],
 };
 const listeners = new Set<() => void>();
