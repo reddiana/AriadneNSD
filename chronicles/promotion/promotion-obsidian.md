@@ -131,3 +131,32 @@ GitHub Release `0.1.0`의 `main.js`를 그대로 받아, Obsidian 대신 테스�
 > 네트워크 요청을 하지 않고, 계정이 필요 없고, 아무것도 수집하지 않습니다. 도움말 메뉴의 링크는 브라우저에서 열립니다. 데스크톱 전용입니다. 무료이고 오픈 소스(Apache-2.0)입니다.
 
 `0.1.0`에는 "같은 파일을 웹에서도 연다"가 한쪽으로만 맞습니다(웹에서 저장하면 `0.1.0`이 편집하지 못함). 이 글은 새 버전을 기준으로 합니다.
+
+## 0.2.0의 Release 노트 (초안)
+
+태그와 제목은 `0.2.0`, "Set as the latest release"는 끕니다. 낸 뒤에는 이 절을 지웁니다.
+
+```markdown
+core 0.10.0 → 0.12.1 · editor 0.10.0 → 0.13.4 · fonts 0.10.0 → 0.10.1
+
+- Opens files saved by the current web app (file format versions 4 and 5). Files saved by this version cannot be edited in plugin 0.1.0, so update it in all your vaults
+- The diagram grows with the text while you type, and the input field keeps the slanted lines and branch labels of If, Case and Parallel blocks in sight
+- Drag the right edge of a diagram to set its width; long text wraps inside it
+- Drag the grip at the top left of a diagram to put it anywhere in the document. Diagram › Auto Layout goes back to the automatic arrangement
+- New right-click menu with block icons: click to insert below, Shift+click above, Ctrl+click to wrap, or drag an icon onto the diagram
+- With the draw.io plugin installed, its "Edit diagram" menu item opens `.ns.svg` files in the NS diagram tab instead of failing with "Not a diagram file"
+- The licenses of the bundled software and font are at the top of `main.js`
+
+With BRAT, change the version of `reddiana/AriadneNSD` to `0.2.0`.
+```
+
+> [!note]- 한국어 번역
+> - 지금의 웹이 저장한 파일(파일 형식 버전 4 · 5)을 엽니다. 이 버전에서 저장한 파일은 플러그인 0.1.0에서 편집할 수 없으니 모든 볼트에서 업데이트해 주세요
+> - 입력하는 동안 다이어그램이 텍스트와 함께 커지고, If · Case · Parallel 블록의 사선과 분기 라벨이 입력 칸에 가려지지 않습니다
+> - 다이어그램의 오른쪽 변을 끌어 폭을 정합니다. 긴 텍스트는 그 안에서 줄이 바뀝니다
+> - 다이어그램 왼쪽 위의 손잡이를 끌어 문서 어디에나 놓습니다. 메뉴의 "다이어그램 › 자동 배치로"를 고르면 자동 배치로 돌아갑니다
+> - 블록 아이콘이 있는 새 우클릭 메뉴: 클릭하면 아래에, `Shift`+클릭은 위에 삽입하고, `Ctrl`+클릭은 감쌉니다. 아이콘을 다이어그램으로 끌어도 됩니다
+> - draw.io 플러그인을 함께 쓸 때, draw.io의 "Edit diagram"을 골라도 `.ns.svg`는 "Not a diagram file" 오류 없이 NS 다이어그램 탭으로 열립니다
+> - 번들한 소프트웨어와 글꼴의 라이선스를 `main.js` 맨 위에 넣었습니다
+>
+> BRAT에서는 `reddiana/AriadneNSD`의 버전을 `0.2.0`으로 바꿉니다.

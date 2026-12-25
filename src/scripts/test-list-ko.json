@@ -2298,5 +2298,6 @@
   "zoom with keys, Ctrl+wheel and the zoom buttons": "키 · `Ctrl`+휠 · 확대 · 축소 버튼으로 줌",
   "zooming keeps the middle of the canvas in place when nothing is selected": "선택한 것이 없으면 줌해도 캔버스의 가운데가 제자리에 있다",
   "zooming keeps the middle of the selection in place": "줌해도 선택의 가운데가 제자리에 있다",
-  "zooming to the same step, or past the limits, does nothing more": "같은 단계나 한계 너머로의 줌은 더 아무 일도 하지 않는다"
+  "zooming to the same step, or past the limits, does nothing more": "같은 단계나 한계 너머로의 줌은 더 아무 일도 하지 않는다",
+  "“Edit diagram” of drawio-obsidian opens an .ns.svg in our view, a draw.io file as before": "drawio-obsidian의 \"Edit diagram\"은 .ns.svg를 우리 탭으로 열고, draw.io 파일은 전처럼 연다"
 }

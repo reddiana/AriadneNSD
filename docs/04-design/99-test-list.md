@@ -21,12 +21,12 @@ status: 생성됨
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 361 | - | 398 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 21 | 61 | 190 | - | 272 |
 | [[#5. 파일\|파일]] | 16 | 173 | 320 | - | 509 |
-| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 7 | 28 | - | 35 |
+| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 7 | 29 | - | 36 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 23 | - | 23 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 206 | - | 208 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 86 | 312 | 1684 | 5 | 2087 |
+| 합계 | 86 | 312 | 1685 | 5 | 2088 |
 
 ## 읽는 법
 
@@ -3305,7 +3305,7 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 
 ## 6. Obsidian 플러그인
 
-`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 9개, 테스트 35개.
+`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 9개, 테스트 36개.
 
 ### [통합] `apps/obsidian/src/ns-view.test.ts`
 
@@ -3382,13 +3382,14 @@ Obsidian에 넣는 편집기의 목록 (ADR-0033). Vitest · 테스트 4개.
 
 ### [단위] `apps/obsidian/src/internals.test.ts`
 
-.ns.svg를 NS 다이어그램 탭으로 열기 (R-OBS-05, R-OBS-06) · 노트의 그림이 파일을 따름 (R-OBS-04). Vitest + happy-dom · 테스트 4개. 파일 전체가 확인하는 것: [[01-requirements#^r-obs|R-OBS-05]], [[01-requirements#^r-obs|R-OBS-06]], [[01-requirements#^r-obs|R-OBS-04]].
+.ns.svg를 NS 다이어그램 탭으로 열기 (R-OBS-05, R-OBS-06) · 노트의 그림이 파일을 따름 (R-OBS-04). Vitest + happy-dom · 테스트 5개. 파일 전체가 확인하는 것: [[01-requirements#^r-obs|R-OBS-05]], [[01-requirements#^r-obs|R-OBS-06]], [[01-requirements#^r-obs|R-OBS-04]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-2570 | .svg를 여는 뷰로 열리는 .ns.svg는 우리 뷰가 되고, 다른 상태는 그대로다 | - |
 | T-2571 | 래퍼는 바꾼 상태를 넘기고, 언로드하면 원래 것을 되돌린다 | - |
 | T-2586 | .svg를 여는 뷰는 그림 뷰와 svg에 등록된 뷰다 | - |
+| T-3503 | drawio-obsidian의 "Edit diagram"은 .ns.svg를 우리 탭으로 열고, draw.io 파일은 전처럼 연다 | - |
 | T-2572 | 모든 탭에서 바뀐 파일의 그림은 새 URL을 받고, 다른 그림은 그대로다 | - |
 
 ^t-apps-obsidian-src-internals-test-ts

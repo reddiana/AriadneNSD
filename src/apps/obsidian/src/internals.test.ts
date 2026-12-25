@@ -47,6 +47,17 @@ describe('opening .ns.svg in the NS diagram tab (R-OBS-05, R-OBS-06)', () => {
       'image',
     ]);
   });
+
+  it('T-3503: “Edit diagram” of drawio-obsidian opens an .ns.svg in our view, a draw.io file as before', () => {
+    const types = svgViewTypes({
+      viewRegistry: { typeByExtension: { svg: 'diagram', drawio: 'diagram-edit' } },
+    });
+    const typeFor = (file: string): string =>
+      redirectedState({ type: 'diagram-edit', state: { file } }, 'ns', isNsSvgPath, types).type;
+    expect(typeFor('a/b.ns.svg')).toBe('ns');
+    expect(typeFor('a/b.drawio.svg')).toBe('diagram-edit');
+    expect(typeFor('a/b.drawio')).toBe('diagram-edit');
+  });
 });
 
 describe('pictures in notes follow the file (R-OBS-04)', () => {

@@ -103,7 +103,8 @@ export default class AriadneNsdPlugin extends Plugin {
         }),
     );
     // `.ns.svg` opens in our tab, whichever view `.svg` would open with (Obsidian's picture view, or
-    // another plugin's such as drawio-obsidian); plain `.svg` as before (R-OBS-05, R-OBS-06).
+    // another plugin's such as drawio-obsidian), also from draw.io's "Edit diagram" menu item; plain
+    // `.svg` as before (R-OBS-05, R-OBS-06).
     this.register(
       wrapSetViewState(Leaf.prototype, nsViewType, isNsSvgPath, () => svgViewTypes(this.app)),
     );
