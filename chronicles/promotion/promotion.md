@@ -23,6 +23,7 @@ permalink: chronicles/promotion
 | [[promotion-howto]] | 처음 올리는 사람을 위한 안내, 올리기 전에 확인할 것 |
 | [[promotion-drafts]] | 개발자에게 알리는 글의 초안(GeekNews · HN · Reddit · LinkedIn · 페이스북 그룹), 페이스북 그룹 후보, 소재 후보 |
 | [[promotion-listings]] | 목록 사이트(AlternativeTo · awesome 목록)의 글, GitHub 저장소 About |
+| [[promotion-obsidian]] | Obsidian 커뮤니티 플러그인 목록: 절차, 규정 대조, 신청에 넣을 글 |
 | [[competitors]] | 경쟁 도구의 링크 · 가격 · 라이선스 · 활동 상태 · 우리와 다른 점 |
 | [[promotion-teachers]] | 교사에게 알리는 길과 글(독일어권, inf-schule, 사용법의 수업 꼭지) |
 | [[promotion-log]] | 올린 기록 |
@@ -124,7 +125,7 @@ permalink: chronicles/promotion
 | 5 | [informatik-bg.de](https://informatik-bg.de/programmieren/struktogramme) 운영자, Struktogramm 강의 YouTube 채널 몇 곳에 짧은 메일 | informatik-bg.de는 독일어 위키백과 문서의 Weblinks에 있는 교사 사이트로, Java 도구(hus Struktogrammer)와 Structorizer를 추천함. 설치 없이 태블릿 · 휴대폰에서도 도는 대안으로 말을 검. 연락처는 Impressum(아직 읽지 않음). 채널은 아직 고르지 않음 | 초안 Claude |
 | 6 | dev.to 교육 글 "NS 차트로 보는 알고리즘"(갤러리 그림), Hashnode에 같은 글(canonical), 한국어판은 velog | [dev.to의 AI 글 지침](https://dev.to/guidelines-for-ai-assisted-articles-on-dev): AI로 쓴 글은 `#ABotWroteThis` 태그나 본문의 한 줄로 밝히면 받고, 자기 제품 · 강의를 알리는 글은 받지 않음. 그래서 광고가 아니라 교육 글로. 태그는 넷까지(`#showdev` · `#algorithms` · `#opensource`) | 초안 Claude |
 | 7 | [bildungsserver.de 정보 과목](https://www.bildungsserver.de/Informatik-3727-de.html)의 "Link vorschlagen"(링크 제안) | 독일 전국 교사용 포털. 제안 길(`/eintragen.html`)은 에이전트가 보았으나 Claude가 다시 확인하지 못함. 올리기 전에 확인 | 확인부터 |
-| 나중 | Obsidian [공식 플러그인 목록](https://docs.obsidian.md/community-directory/submission-requirements-for-plugins) → [포럼 Share & showcase](https://forum.obsidian.md/c/share-showcase/9) | README · LICENSE · main.js와 manifest.json이 든 Release, 250자 안의 설명(동사로 시작, 마침표로 끝, 이모지 없음), 자동 검토. 0.1.0 BRAT 베타(2026-12-10)가 안정된 뒤 | 그때 |
+| 나중 | Obsidian [공식 플러그인 목록](https://docs.obsidian.md/community-directory/submission-requirements-for-plugins) → [포럼 Share & showcase](https://forum.obsidian.md/c/share-showcase/9) | README · LICENSE · main.js와 manifest.json이 든 Release, 250자 안의 설명(동사로 시작, 마침표로 끝, 이모지 없음), 자동 검토. 0.1.0 BRAT 베타(2026-12-10)가 안정된 뒤. 2026-12-26 등록 준비 시작 → [[promotion-obsidian]] | 그때 |
 | 나중 | 독일어 위키백과 [Nassi-Shneiderman-Diagramm](https://de.wikipedia.org/wiki/Nassi-Shneiderman-Diagramm)의 "Freie Struktogramm-Editoren"(무료 편집기) 절 | 편집기 일곱(Struktog · sbide · Structorizer · Struktograf · Struktogrammer · whiledo · HaSE)이 올라 있음. 만든 사람이 문서를 직접 고치지 않고(이해충돌), 토론 페이지에 만든 사람임을 밝혀 청함. 다른 곳의 소개(독립 출처)가 생긴 뒤에 | 그때 |
 
 뺀 곳(2026-12-12):
