@@ -13,7 +13,7 @@ draft: false
 
 ## 결론 (2026-12-26)
 
-새 버전 `0.2.0`을 먼저 내고 신청합니다 → [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]. `0.1.0` 그대로는 두 가지에 걸립니다.
+새 버전 `0.2.0`을 먼저 내고 신청합니다 → [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]. `0.2.0`은 2026-12-26에 냈습니다([Release](https://github.com/reddiana/AriadneNSD/releases/tag/0.2.0)). `0.1.0`으로 신청하지 않은 까닭은 두 가지입니다.
 
 1. **지금 웹에서 저장한 파일을 편집하지 못합니다.** `0.1.0`이 읽는 파일 형식은 버전 3까지이고, 웹은 버전 5로 저장합니다. 아래 "0.1.0으로 파일 열기".
 2. **자동 검토에서 오류가 납니다.** 오류가 남아 있으면 Obsidian 안에서 설치되지 않습니다. 아래 "규정 대조"의 ★.
@@ -30,6 +30,19 @@ draft: false
 
 목록은 `main`의 맨 위 `manifest.json`을 읽고, 설치할 때는 그 `version`과 태그가 같은 Release의 파일을 받습니다. id는 등록한 뒤 바꿀 수 없습니다. `1.0.0` 전의 버전을 금지하는 규정은 찾지 못했습니다(형식은 `x.y.z`이기만 하면 됨).
 
+### 남은 순서 (2026-12-26)
+
+아직 신청 페이지를 열지 않았습니다. 신청은 Claude가 하고, 로그인 · 연결 승인 · 동의와 제출의 허락은 메인테이너의 몫입니다.
+
+1. 메인테이너가 실제 Obsidian에서 `.ns.svg` 탭을 "새 창으로 이동"해 보고 화면이 깨지지 않는지 봅니다. 깨지면 고친 새 버전을 먼저 냅니다.
+2. 메인테이너가 아래 "신청에 넣을 글"을 확인합니다. id `ariadne-nsd`는 등록한 뒤 바꿀 수 없습니다.
+3. Claude가 신청 페이지를 열고, 메인테이너가 Obsidian 계정으로 로그인해 GitHub 연결을 승인합니다.
+4. Claude가 저장소 주소와 Owner를 채웁니다. 개발자 정책과 계속 지원하겠다는 확인은 메인테이너가 읽고 동의합니다.
+5. Claude가 제출해도 되는지 여쭙고, 허락을 받은 뒤 Submit을 누릅니다.
+6. 자동 검토의 결과를 봅니다. 오류가 있으면 고친 새 버전을 냅니다. 맨 위에 `package.json`이 없는 것이 빌드 검증에 걸리는지를 먼저 봅니다.
+7. Edit listing에 긴 설명 · 분류 · 결제 · 스크린숏을 넣습니다. 스크린숏은 아직 찍지 않았습니다.
+8. 등록되면 README와 사용법의 설치 설명을 커뮤니티 플러그인에서 설치하는 것으로 바꿉니다.
+
 ## 규정 대조
 
 근거: [제출 요건](https://docs.obsidian.md/community-directory/submission-requirements-for-plugins) · [개발자 정책](https://docs.obsidian.md/community-directory/developer-policies) · [Manifest](https://docs.obsidian.md/Reference/Manifest) · [플러그인 가이드라인](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines) · [공식 ESLint 플러그인의 검토기 설정](https://github.com/obsidianmd/eslint-plugin/blob/master/docs/configuration.md#community-plugin-scanner-configuration). ★는 등록을 막을 수 있는 것입니다.
@@ -42,12 +55,12 @@ draft: false
 | id: 소문자와 하이픈만, `obsidian`이 없고 `plugin`으로 끝나지 않음 | `ariadne-nsd` |
 | 이름: 기본 라틴 문자, `Obsidian` · `Plugin`이 없음, 유일함 | `AriadneNSD`. `obsidian-releases`의 목록에 같은 id · 이름이 없음 |
 | 설명: 250자 이하, 마침표로 끝남, 동사로 시작 | 맞음(문자는 아래 "고칠 것") |
-| `version`이 `x.y.z`이고 Release의 태그와 같음 | `0.1.0`, 태그 `0.1.0` |
+| `version`이 `x.y.z`이고 Release의 태그와 같음 | `0.2.0`, 태그 `0.2.0` |
 | Release에 `main.js` · `manifest.json` · `styles.css` | 셋 다 있음 |
-| `versions.json` | `0.1.0` → `1.8.7` |
+| `versions.json` | `0.1.0` · `0.2.0` → `1.8.7` |
 | 후원을 받지 않으면 `fundingUrl`을 두지 않음 | 없음 |
 | GitHub이 알아보는 라이선스 | Apache-2.0으로 표시됨 |
-| 네트워크를 쓰면 README에 밝힘 | `0.1.0`의 `main.js`에 `fetch` · `XMLHttpRequest` · `WebSocket` · `sendBeacon`이 없음. 도움말의 링크가 브라우저를 열 뿐임 |
+| 네트워크를 쓰면 README에 밝힘 | `0.1.0`과 `0.2.0`의 `main.js`에 `fetch` · `XMLHttpRequest` · `WebSocket` · `sendBeacon`이 없음. 도움말의 링크가 브라우저를 열 뿐임 |
 | 텔레메트리 · 광고 · 자체 업데이트 · 난독화 금지 | 없음 |
 | 명령 id에 플러그인 id를 넣지 않음, 기본 단축키를 두지 않음 | `insert-new-diagram` · `new-diagram`, 단축키 없음 |
 | 리소스 정리: `registerEvent` · `register` | 사용함 |
@@ -65,7 +78,7 @@ draft: false
 | ★ 저장소의 나머지 코드에도 같은 규칙 | 웹의 `print-view.ts` · `perf-page.tsx` · `file-fallback.ts`, 갤러리의 `gallery.js` · `crisp-lines.js`, `diary/assets/`의 스파이크 `vanilla.js` | 고침(2026-12-26). 스파이크는 내용은 그대로 두고, 검토에서 빠지는 `.mjs`로 이름을 바꿈 |
 | 설명에 특수 문자를 피함 | `Nassi–Shneiderman`의 en dash(–) | 고침(2026-12-26): 하이픈으로, 문구도 아래 "짧은 설명"으로 |
 | 사용한 코드의 라이선스를 지킴 | `main.js`에서 React(MIT)와 글꼴(OFL)의 고지 문구를 찾지 못함. 글꼴의 라이선스는 README에 있음 | 고침(2026-12-26): 빌드가 라이선스 전문을 `main.js`의 첫 주석으로 넣음 |
-| README가 설치법을 설명함 | BRAT로 `0.1.0`을 고르는 설명 | 등록된 뒤 커뮤니티 플러그인에서 설치하는 설명으로 |
+| README가 설치법을 설명함 | BRAT로 `0.2.0`을 고르는 설명 | 등록된 뒤 커뮤니티 플러그인에서 설치하는 설명으로 |
 
 ### 확인 못 함
 
@@ -87,7 +100,7 @@ GitHub Release `0.1.0`의 `main.js`를 그대로 받아, Obsidian 대신 테스�
 
 편집하지 못할 뿐 파일은 바뀌지 않습니다(탭을 열고 닫는 동안 쓰기 0번). 노트의 그림은 Obsidian이 SVG로 보이므로 그대로 보입니다. 다만 안내대로 업데이트하려 해도 `0.1.0`보다 새 버전이 없습니다.
 
-같은 스크립트로 `0.2.0`의 빌드(2026-12-26, 아직 내지 않음)를 실행하면 빈 파일과 버전 1 · 3 · 4 · 5가 모두 보기 전용이 아닌 상태로 열립니다. 실제 Obsidian에서는 아직 확인하지 않았습니다.
+같은 스크립트로 `0.2.0`의 빌드를 실행하면 빈 파일과 버전 1 · 3 · 4 · 5가 모두 보기 전용이 아닌 상태로 열립니다. 실제 Obsidian에서는 버전 4 파일 하나를 열어 버전 5로 저장하는 것까지 확인했습니다(2026-12-26).
 
 ## 신청에 넣을 글 (초안)
 
@@ -131,32 +144,3 @@ GitHub Release `0.1.0`의 `main.js`를 그대로 받아, Obsidian 대신 테스�
 > 네트워크 요청을 하지 않고, 계정이 필요 없고, 아무것도 수집하지 않습니다. 도움말 메뉴의 링크는 브라우저에서 열립니다. 데스크톱 전용입니다. 무료이고 오픈 소스(Apache-2.0)입니다.
 
 `0.1.0`에는 "같은 파일을 웹에서도 연다"가 한쪽으로만 맞습니다(웹에서 저장하면 `0.1.0`이 편집하지 못함). 이 글은 새 버전을 기준으로 합니다.
-
-## 0.2.0의 Release 노트 (초안)
-
-태그와 제목은 `0.2.0`, "Set as the latest release"는 끕니다. 낸 뒤에는 이 절을 지웁니다.
-
-```markdown
-core 0.10.0 → 0.12.1 · editor 0.10.0 → 0.13.4 · fonts 0.10.0 → 0.10.1
-
-- Opens files saved by the current web app (file format versions 4 and 5). Files saved by this version cannot be edited in plugin 0.1.0, so update it in all your vaults
-- The diagram grows with the text while you type, and the input field keeps the slanted lines and branch labels of If, Case and Parallel blocks in sight
-- Drag the right edge of a diagram to set its width; long text wraps inside it
-- Drag the grip at the top left of a diagram to put it anywhere in the document. Diagram › Auto Layout goes back to the automatic arrangement
-- New right-click menu with block icons: click to insert below, Shift+click above, Ctrl+click to wrap, or drag an icon onto the diagram
-- With the draw.io plugin installed, its "Edit diagram" menu item opens `.ns.svg` files in the NS diagram tab instead of failing with "Not a diagram file"
-- The licenses of the bundled software and font are at the top of `main.js`
-
-With BRAT, change the version of `reddiana/AriadneNSD` to `0.2.0`.
-```
-
-> [!note]- 한국어 번역
-> - 지금의 웹이 저장한 파일(파일 형식 버전 4 · 5)을 엽니다. 이 버전에서 저장한 파일은 플러그인 0.1.0에서 편집할 수 없으니 모든 볼트에서 업데이트해 주세요
-> - 입력하는 동안 다이어그램이 텍스트와 함께 커지고, If · Case · Parallel 블록의 사선과 분기 라벨이 입력 칸에 가려지지 않습니다
-> - 다이어그램의 오른쪽 변을 끌어 폭을 정합니다. 긴 텍스트는 그 안에서 줄이 바뀝니다
-> - 다이어그램 왼쪽 위의 손잡이를 끌어 문서 어디에나 놓습니다. 메뉴의 "다이어그램 › 자동 배치로"를 고르면 자동 배치로 돌아갑니다
-> - 블록 아이콘이 있는 새 우클릭 메뉴: 클릭하면 아래에, `Shift`+클릭은 위에 삽입하고, `Ctrl`+클릭은 감쌉니다. 아이콘을 다이어그램으로 끌어도 됩니다
-> - draw.io 플러그인을 함께 쓸 때, draw.io의 "Edit diagram"을 골라도 `.ns.svg`는 "Not a diagram file" 오류 없이 NS 다이어그램 탭으로 열립니다
-> - 번들한 소프트웨어와 글꼴의 라이선스를 `main.js` 맨 위에 넣었습니다
->
-> BRAT에서는 `reddiana/AriadneNSD`의 버전을 `0.2.0`으로 바꿉니다.
