@@ -156,6 +156,13 @@ export function ContextMenu({
   useEffect(() => {
     function onKey(event: globalThis.KeyboardEvent): void {
       setHeld(heldMode(event));
+      // Esc closes the menu even when the focus was lost (what had it is gone from the menu).
+      const isOutside = rootRef.current?.contains(document.activeElement) === false;
+      if (event.type === 'keydown' && event.key === 'Escape' && isOutside) {
+        event.preventDefault();
+        event.stopPropagation();
+        onClose();
+      }
     }
     function onBlur(): void {
       setHeld(null);
@@ -168,7 +175,7 @@ export function ContextMenu({
       window.removeEventListener('keyup', onKey, true);
       window.removeEventListener('blur', onBlur);
     };
-  }, []);
+  }, [onClose]);
 
   // Mark on the diagram where the icon pointed at would put its block.
   const target =
@@ -188,6 +195,11 @@ export function ContextMenu({
     [handle],
   );
 
+  /** An open submenu belongs to its line: it closes when another cell has the focus. */
+  function onCell(cell: HTMLElement): void {
+    setSubmenu((open) => (open !== null && open.row !== cell.dataset.row ? null : open));
+  }
+
   function finish(id: string): void {
     run(id);
     onClose();
@@ -204,6 +216,8 @@ export function ContextMenu({
       return; // the key belongs to a submenu
     } else if (key === 'ArrowDown' || key === 'ArrowUp') {
       nextRow(all, at, key === 'ArrowDown' ? 1 : -1)?.focus();
+    } else if (key === 'ArrowLeft' && at.getAttribute('aria-expanded') === 'true') {
+      setSubmenu(null);
     } else if (key === 'ArrowRight' && at.getAttribute('aria-haspopup') === 'menu') {
       setSubmenu({ row: at.dataset.row ?? '', isFocused: true });
     } else if (key === 'ArrowRight' || key === 'ArrowLeft') {
@@ -214,8 +228,15 @@ export function ContextMenu({
       const chosen = modeOf(next);
       if (chosen !== null) setMode(chosen);
     } else {
-      const typed = letter === null ? undefined : kindOfLetter(letter.toLowerCase());
-      const command = typed === undefined ? undefined : strip?.commandOf(typed, now, held !== null);
+      // With Shift the letter inserts above, as the strip shows while the key is down.
+      const { code, ctrlKey, metaKey, altKey } = event;
+      const plain = listKeyOf({ code, ctrlKey, metaKey, altKey, shiftKey: false });
+      const typed = plain === null ? undefined : kindOfLetter(plain);
+      const pressed = heldMode(event);
+      const command =
+        typed === undefined
+          ? undefined
+          : strip?.commandOf(typed, pressed ?? mode, pressed !== null);
       if (command === undefined) return;
       finish(command.id);
     }
@@ -288,10 +309,19 @@ export function ContextMenu({
       }}
       // One thing is lit at a time: the pointer moves the focus, as in the menus of the system.
       onMouseOver={(event) => {
-        if (event.target instanceof Element)
-          event.target.closest<HTMLElement>('[data-row]')?.focus();
+        const cell =
+          event.target instanceof Element ? event.target.closest<HTMLElement>('[data-row]') : null;
+        if (cell === null) return;
+        onCell(cell);
+        cell.focus();
+      }}
+      // A click between the buttons does not take the focus out of the menu.
+      onMouseDown={(event) => {
+        if (event.target instanceof Element && event.target.closest('button') === null)
+          event.preventDefault();
       }}
       onFocus={(event) => {
+        if (event.target.dataset.row !== undefined) onCell(event.target);
         setPointed(stripKinds.find((one) => one === event.target.dataset.kind) ?? null);
       }}
     >
@@ -450,9 +480,6 @@ function Line({
             aria-disabled={!command.isEnabled}
             aria-describedby={tip ?? undefined}
             data-row={row}
-            onMouseEnter={() => {
-              onSubmenu(null);
-            }}
             onClick={() => {
               onRun(command.id);
             }}
@@ -490,9 +517,11 @@ function Line({
                     (key === null ? command.title : `${command.title} (${displayKey(key)})`)
                   }
                   data-row={row}
-                  // The menu stays: a move is often made more than once.
-                  onClick={() => {
+                  // The menu stays: a move is often made more than once. Running a command gives
+                  // the keys to the diagram, so the button takes them back.
+                  onClick={(event) => {
                     onMove(command.id);
+                    event.currentTarget.focus();
                   }}
                 >
                   {wayArrows[command.id]}
@@ -513,14 +542,15 @@ function Line({
             aria-expanded={submenu !== null}
             data-row={row}
             ref={openerRef}
-            onMouseEnter={() => {
-              onSubmenu({ isFocused: false });
+            // A finger cannot hover: opened by the touch itself, the submenu could come up under the
+            // finger and its click would run a command of it.
+            onPointerEnter={(event) => {
+              if (event.pointerType !== 'touch') onSubmenu({ isFocused: false });
             }}
             onClick={(event) => {
-              // Enter and Space open it with the focus inside; a click keeps the pointer's place.
-              onSubmenu(
-                submenu === null || event.detail === 0 ? { isFocused: event.detail === 0 } : null,
-              );
+              // Enter and Space open it with the focus inside. A click leaves it open: the pointer
+              // has opened it just before.
+              onSubmenu({ isFocused: event.detail === 0 });
             }}
           >
             <span className="ans-title">{line.title}</span>

@@ -4,7 +4,15 @@ import { loadLocale } from '@ariadne-nsd/core';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import type { TestEngine } from '../engine-test-support';
-import { contentOf, proc, testEngine, whileBlock } from '../engine-test-support';
+import {
+  arm,
+  caseBlock,
+  contentOf,
+  proc,
+  seq,
+  testEngine,
+  whileBlock,
+} from '../engine-test-support';
 import { id, rulesEngine } from '../rules/rules-fixture';
 import type { Selection } from '../state/selection';
 import { selectBlock, selectFold } from '../state/selection';
@@ -125,6 +133,38 @@ describe('the lines of the context menu (UX CM2)', () => {
     const [edit] = linesOf(menuOf(engine, block(engine, 'a'), { isAbove: true }));
     expect(edit).toContain('위에 붙여넣기');
     expect(edit).not.toContain('아래에 붙여넣기');
+    // A header has one place to paste: above it nothing can go, so Shift changes nothing there.
+    const head = menuOf(engine, { kind: 'head', diagram: 'd1' }, { isAbove: true });
+    const ids = head.groups.flat().flatMap((one) => (one.kind === 'command' ? one.command.id : []));
+    expect(ids).toContain('edit.paste');
+    expect(ids).not.toContain('edit.pasteBefore');
+  });
+
+  it('T-3210 · UX CM2 · R-BLK-16: a catch moves up and down, other branches sideways, and the last branch not at all', () => {
+    const engine = testEngine(
+      contentOf([
+        {
+          id: 't',
+          kind: 'try',
+          body: seq([proc('b1')]),
+          catches: [arm('c1', 'e', [proc('b2')]), arm('c2', 'f', [proc('b3')])],
+          finally: { id: 'z', body: seq([proc('b4')]) },
+        },
+        caseBlock('k', [arm('k1', '1', [proc('b5')]), arm('k2', '2', [proc('b6')])], {
+          id: 'kd',
+          body: seq([proc('b7')]),
+        }),
+      ]),
+    );
+    const movesOn = (branch: string): ReadonlyArray<string> =>
+      menuOf(engine, { kind: 'branchLabel', branch })
+        .groups.flat()
+        .filter((one) => one.kind === 'move')
+        .map(words);
+    expect(movesOn('c2')).toEqual(['up down']);
+    expect(movesOn('k1')).toEqual(['left right']);
+    expect(movesOn('z')).toEqual([]);
+    expect(movesOn('kd')).toEqual([]);
   });
 
   it('T-3190 · UX CM1 · UX CM2: the empty canvas makes a diagram or pastes first', () => {

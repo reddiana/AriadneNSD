@@ -57,13 +57,17 @@ export function previewMark(
         to !== undefined &&
         isEmptyBlock(to) &&
         !(isBeside && preview.kind === 'process');
-      // Below a header the place is at the first block; beside a selection, at its edge.
-      const box = selection.kind === 'head' ? layout.boxes.get(place.to) : selected;
-      if (box === undefined) {
-        // The first block is hidden in something folded: just under the header.
-        return lineAt(selected, 'after');
+      if (selection.kind !== 'head') {
+        return isFilled ? { kind: 'outline', box: selected } : lineAt(selected, place.side);
       }
-      return isFilled ? { kind: 'outline', box } : lineAt(box, place.side);
+      // Below a header the place is at the start of the body, before a fold region that starts
+      // with the first block (UX HD1).
+      const first = layout.boxes.get(place.to);
+      if (isFilled && first !== undefined) {
+        return { kind: 'outline', box: first };
+      }
+      const body = layout.diagrams.find((each) => each.id === selection.diagram)?.body;
+      return body === undefined ? null : lineAt(body, 'before');
     }
   }
 }

@@ -110,6 +110,13 @@ describe('the strip of block icons (UX CM2)', () => {
     expect(isOpen()).toBe(false);
   });
 
+  it('T-3211 · UX CM2 · UX K2: with Shift held a letter inserts above, as the strip shows', () => {
+    const { engine, menu } = openMenu();
+    const shiftW = { key: 'W', code: 'KeyW', shiftKey: true };
+    fireEvent.keyDown(icon(menu, 'Insert Process Below'), shiftW);
+    expect(engine.ran).toEqual(['block.insertBefore.while']);
+  });
+
   it('T-3199 · UX CM2: the diagram marks the place of the icon pointed at, until the menu closes', () => {
     const { engine, menu } = openMenu();
     expect(engine.previews.at(-1)).toEqual({ kind: 'process', mode: 'below' });
@@ -169,6 +176,99 @@ describe('the list of the context menu (UX CM2)', () => {
     fireEvent.click(up);
     expect(engine.ran).toEqual(['edit.move.up', 'edit.move.up']);
     expect(isOpen()).toBe(true);
+  });
+
+  it('T-3212 · UX CM2: a move leaves the focus on its button, though a command gives the keys to the diagram', () => {
+    const { engine, menu } = openMenu();
+    const up = within(menu).getByRole('menuitem', { name: 'Move Up' });
+    vi.spyOn(engine.handle, 'focus').mockImplementation(() => {
+      up.blur();
+    });
+    up.focus();
+    fireEvent.click(up);
+    expect(document.activeElement).toBe(up);
+  });
+
+  it('T-3213 · UX CM2: Esc closes the menu even when nothing in it has the focus', () => {
+    openMenu();
+    (document.activeElement as HTMLElement).blur();
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    expect(isOpen()).toBe(false);
+  });
+});
+
+describe('a branch label and a header (UX CM2)', () => {
+  function openOn(selection: object, specs: ReadonlyArray<CommandSpec>): HTMLElement {
+    const engine = fakeEngine(specs);
+    vi.spyOn(engine.handle.commands, 'context').mockReturnValue({
+      state: { selection },
+    } as unknown as ReturnType<CommandRegistry['context']>);
+    renderApp(engine);
+    act(() => {
+      engine.openContextMenu({ x: 10, y: 10 });
+    });
+    return screen.getByRole('menu', { name: 'Context menu' });
+  }
+  const onLabel = { context: ['branchLabel' as const] };
+  const openOnLabel = (): HTMLElement =>
+    openOn({ kind: 'branchLabel' }, [
+      spec({ id: 'branch.insertBefore', title: 'command.branch.insertBefore', ...onLabel }),
+      spec({ id: 'edit.cut', title: 'command.edit.cut', ...onLabel }),
+      spec({ id: 'edit.move.left', title: 'command.edit.move.left', ...onLabel }),
+      spec({ id: 'block.wrap.if', title: 'command.block.wrap.if', ...onLabel }),
+    ]);
+  const wrapLine = (menu: HTMLElement): HTMLElement =>
+    within(menu).getByRole('menuitem', { name: 'Wrap Branch Contents' });
+  const isSubmenuOpen = (): boolean =>
+    screen.queryByRole('menu', { name: 'Wrap Branch Contents' }) !== null;
+
+  it('T-3214 · UX CM2: a finger opens a submenu with the tap, not before it, so the tap runs nothing', () => {
+    const wrap = wrapLine(openOnLabel());
+    fireEvent.pointerEnter(wrap, { pointerType: 'touch' });
+    fireEvent.mouseOver(wrap);
+    expect(isSubmenuOpen()).toBe(false);
+    fireEvent.click(wrap, { detail: 1 });
+    expect(isSubmenuOpen()).toBe(true);
+  });
+
+  it('T-3215 · UX CM2: a click on a line whose submenu the pointer opened keeps it open', () => {
+    const wrap = wrapLine(openOnLabel());
+    fireEvent.pointerEnter(wrap, { pointerType: 'mouse' });
+    fireEvent.mouseOver(wrap);
+    expect(isSubmenuOpen()).toBe(true);
+    fireEvent.click(wrap, { detail: 1 });
+    expect(isSubmenuOpen()).toBe(true);
+  });
+
+  it('T-3216 · UX CM2: a submenu closes when a button, the moves or another line is pointed at or focused', () => {
+    const menu = openOnLabel();
+    const wrap = wrapLine(menu);
+    for (const name of [/^Insert Branch/, 'Move Left', /^Cut/]) {
+      fireEvent.pointerEnter(wrap, { pointerType: 'mouse' });
+      fireEvent.mouseOver(wrap);
+      expect(isSubmenuOpen()).toBe(true);
+      fireEvent.mouseOver(within(menu).getByRole('menuitem', { name }));
+      expect(isSubmenuOpen(), String(name)).toBe(false);
+    }
+    for (const code of ['KeyK', 'KeyH']) {
+      fireEvent.pointerEnter(wrap, { pointerType: 'mouse' });
+      fireEvent.mouseOver(wrap);
+      fireEvent.keyDown(wrap, { key: code.slice(3).toLowerCase(), code });
+      expect(isSubmenuOpen(), code).toBe(false);
+    }
+    expect(isOpen()).toBe(true);
+  });
+
+  it('T-3217 · UX CM2: on a header each icon is described by where it inserts', () => {
+    const menu = openOn({ kind: 'head' }, [
+      spec({
+        id: 'block.insert.if',
+        title: 'command.block.insert.if',
+        context: ['head' as const],
+      }),
+    ]);
+    const note = icon(menu, 'Insert If Below').getAttribute('aria-describedby') ?? '';
+    expect(document.getElementById(note)?.textContent).toMatch(/start of the body/i);
   });
 });
 

@@ -591,8 +591,9 @@ function shownFor(row: string, words: string): ReadonlyArray<string> {
   if (words === '거절' || words.startsWith('거절(')) {
     return [];
   }
-  // Above a header nothing is inserted; a copied diagram is pasted there all the same.
-  if (words.includes('(위는 거절)') && !words.includes('다이어그램을 복사했으면')) {
+  // Above a header nothing is inserted or pasted. A copied diagram goes in the same place with
+  // either paste, so the menu has the one.
+  if (words.includes('(위는 거절)')) {
     return all.filter((id) => !isAbove(id));
   }
   return all;
@@ -660,6 +661,8 @@ describe('the context menu shows the commands of the matrix (UX TG6)', () => {
     ({ row, column }) => {
       const engine = rulesEngine();
       const kind = kindOf[column];
+      // The moves a label shows depend on how its branches lie (UX CM2): here side by side.
+      if (kind === 'branchLabel') engine.select({ kind, branch: id('k1r') });
       const shown = shownFor(row, cellOf(matrix, row, column));
       const menu = kind === undefined ? [] : menuFor(engine, kind);
       if (hasBranchButtons(row, column)) {

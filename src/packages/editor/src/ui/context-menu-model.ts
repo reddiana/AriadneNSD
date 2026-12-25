@@ -243,7 +243,8 @@ export function contextMenuModel(input: ContextMenuInput): ContextMenuModel {
             ];
       }
       case pasteLine: {
-        const above = input.isAbove ? shown('edit.pasteBefore') : undefined;
+        // A header has one place to paste, whatever the strip says.
+        const above = input.isAbove && kind !== 'head' ? shown('edit.pasteBefore') : undefined;
         const command = above ?? shown('edit.paste');
         return command === undefined ? [] : [line(command)];
       }

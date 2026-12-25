@@ -3,7 +3,7 @@
 // buttons do the same without a key. An icon can also be dragged onto the diagram.
 
 import type { PointerEvent as ReactPointerEvent, ReactElement } from 'react';
-import { useRef } from 'react';
+import { useId, useRef } from 'react';
 
 import type { CommandView } from './command-view';
 import type { StripModel } from './context-menu-model';
@@ -51,6 +51,7 @@ export function BlockStrip({
   onDrag,
 }: BlockStripProps): ReactElement {
   const { text } = useChrome();
+  const noteId = useId();
   const press = useRef<{ readonly x: number; readonly y: number } | null>(null);
   const now = held ?? mode;
   const commandOf = (kind: ToolbarBlockKind): CommandView | undefined =>
@@ -93,6 +94,7 @@ export function BlockStrip({
             role="menuitem"
             aria-label={command?.title ?? text('contextMenu.cannotWrap', { name })}
             aria-disabled={command?.isEnabled !== true}
+            aria-describedby={note === null ? undefined : noteId}
             data-row={`strip-${String(Math.floor(index / columns))}`}
             data-kind={kind}
             onPointerDown={(event) => {
@@ -141,7 +143,9 @@ export function BlockStrip({
           ))}
         </div>
       ) : (
-        <span className="ans-strip-note">{note}</span>
+        <span className="ans-strip-note" id={noteId}>
+          {note}
+        </span>
       )}
       <span className="ans-strip-hint" aria-hidden="true">
         {hintOf(pointed)}

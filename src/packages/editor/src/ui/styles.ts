@@ -264,9 +264,10 @@ export const chromeCss = `
 .ans-context-menu > .ans-dropdown { top: 0; left: 0; margin: 0; }
 /* The strip of block icons and the list of the context menu, one on each side of the pointer. */
 .ans-context-menu > .ans-context-list { width: max-content; min-width: 300px; max-width: calc(100vw - 8px); }
-.ans-context-menu > .ans-strip { width: 372px; min-width: 0; }
+.ans-context-menu > .ans-strip { width: min(372px, 100vw - 8px); min-width: 0; }
 .ans-context-group { list-style: none; margin: 0; padding: 0; }
 .ans-context-list .ans-item { min-height: 26px; }
+.ans-context-list .ans-item:focus { background: var(--ui-accent-soft); outline: none; }
 .ans-strip-icons { display: grid; gap: 2px; }
 .ans-context-menu .ans-strip-icon {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
@@ -275,7 +276,8 @@ export const chromeCss = `
 }
 /* A long German name goes on in a second line. */
 .ans-strip-icon span { max-width: 100%; hyphens: auto; overflow-wrap: anywhere; }
-.ans-context-menu :is(.ans-strip-icon, .ans-tile):is(:hover, :focus-visible) {
+/* The pointer moves the focus, so what has it is lit however it got there. */
+.ans-context-menu :is(.ans-strip-icon, .ans-tile):focus {
   background: var(--ui-accent-soft); outline: 1px solid var(--ui-accent); outline-offset: -1px;
 }
 .ans-strip-icon[aria-disabled='true'] { opacity: 0.35; }
@@ -302,7 +304,7 @@ export const chromeCss = `
   width: 32px; height: 24px; padding: 0; background: none; border: 1px solid var(--ui-line);
   border-radius: 4px; cursor: default;
 }
-.ans-way:hover, .ans-way:focus-visible {
+.ans-way:focus {
   background: var(--ui-accent-soft); border-color: var(--ui-accent); outline: none;
 }
 .ans-way[aria-disabled='true'] { opacity: 0.35; }
@@ -312,7 +314,6 @@ export const chromeCss = `
   background: none; border: 0; border-radius: 4px; font-size: 12px; line-height: 16px; cursor: default;
 }
 @media (pointer: coarse) {
-  .ans-context-menu > .ans-strip { width: min(372px, 100vw - 8px); }
   .ans-context-menu .ans-strip-icon { height: auto; min-height: 46px; justify-content: start; padding: 6px 0 2px; font-size: 11px; }
   .ans-context-list .ans-item { min-height: 36px; }
   .ans-switch button { height: 32px; padding: 0 12px; }

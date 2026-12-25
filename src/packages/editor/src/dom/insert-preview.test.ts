@@ -77,6 +77,27 @@ describe('previewMark (UX CM2)', () => {
     ).toEqual({ kind: 'line', x: first.x, y: first.y, width: first.width });
   });
 
+  it('T-3209 · UX CM2 · UX HD1: on a header, the line is before a fold region that starts the body', () => {
+    const content = contentOf([proc('b1'), proc('b2')]);
+    const [diagram] = content.diagrams;
+    if (diagram === undefined) throw new Error('no diagram');
+    const folds = [{ id: 'f', name: 'part', first: 'b1', last: 'b1' }];
+    const engine = testEngine({
+      ...content,
+      diagrams: [
+        { ...diagram, head: { kind: 'method', text: 'm' }, body: { ...diagram.body, folds } },
+      ],
+    });
+    const mark = markOf(
+      engine,
+      { kind: 'head', diagram: diagram.id },
+      { kind: 'if', mode: 'below' },
+    );
+    const body = engine.session.state.layout.diagrams[0]?.body;
+    expect(mark).toEqual({ kind: 'line', x: body?.x, y: body?.y, width: body?.width });
+    expect(boxOf(engine, 'b1').y).toBeGreaterThan(body?.y ?? Infinity);
+  });
+
   it('T-3181 · UX CM2: the empty default cell is outlined; nothing is marked with nothing selected', () => {
     const engine = rulesEngine();
     const cell: Selection = { kind: 'missingDefault', block: id('k') };
