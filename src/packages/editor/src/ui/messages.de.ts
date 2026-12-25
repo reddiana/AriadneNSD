@@ -59,10 +59,11 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.12.2 bringt eine klarere Datenschutzerklärung und größere Symbole für die Website.\n' +
-    '- Die Website hat ein größeres Symbol (512 Pixel) und eines für den Home-Bildschirm von iPhone und iPad\n' +
-    '- Die Datenschutzerklärung hat auf Deutsch, Englisch und Koreanisch denselben Inhalt, mit einem eigenen Teil je nach Wohnort\n' +
-    '- Die Anleitung sagt, dass Ihre Struktogramme Ihnen gehören und unter welcher Lizenz Sie ihre Texte und Bilder verwenden dürfen',
+    '0.13.0 bringt ein neues Kontextmenü für das Diagramm.\n' +
+    '- Rechtsklick auf einen Block zeigt die Blocksymbole direkt über dem Mauszeiger: Klick fügt darunter ein, Umschalt+Klick darüber, Strg+Klick umschließt\n' +
+    '- Die Symbole des Kontextmenüs lassen sich wie die der Symbolleiste auf das Diagramm ziehen\n' +
+    '- Das Menü zeigt nur Befehle, die gerade möglich sind, und ein Rechtsklick auf die leere Zeichenfläche kann ein neues Diagramm anlegen\n' +
+    '- Die Liste „Umschließen“ in der Symbolleiste zeigt zu jedem Block ein Symbol',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'contextMenu.insert': 'Block einfügen',

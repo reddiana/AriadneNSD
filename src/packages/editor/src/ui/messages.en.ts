@@ -58,10 +58,11 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.12.2 has a clearer privacy policy and larger site icons.\n' +
-    '- The site has a larger icon (512 pixels), and one for the home screen of iPhone and iPad\n' +
-    '- The privacy policy has the same content in English, German and Korean, with a part for where you live\n' +
-    '- The tutorial says that the diagrams you draw are yours, and under which license you may use its text and pictures',
+    '0.13.0 has a new right-click menu for the diagram.\n' +
+    '- Right-click a block, and the block icons appear just above the pointer: click to insert below, Shift+click above, Ctrl+click to wrap\n' +
+    '- The icons of the right-click menu can be dragged onto the diagram, like those on the toolbar\n' +
+    '- The menu shows only the commands you can use now, and a right-click on the empty canvas can start a new diagram\n' +
+    '- The Wrap list on the toolbar shows an icon for each block',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'contextMenu.insert': 'Insert block',
