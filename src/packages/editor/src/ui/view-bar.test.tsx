@@ -103,6 +103,18 @@ describe('view mode', () => {
     expect(screen.queryByTestId('view-intro')).toBeNull();
   });
 
+  it('T-3402: a press on the bar\'s "Edit" that closes the card keeps the button and its focus', () => {
+    const engine = fakeEngine(commands);
+    renderApp(engine, { onEdit: () => undefined });
+    const button = within(screen.getByRole('toolbar')).getByTestId('view-edit');
+    button.focus();
+    fireEvent.pointerDown(button);
+    expect(screen.queryByTestId('view-intro')).toBeNull();
+    expect(button.isConnected).toBe(true);
+    expect(button.ownerDocument.activeElement).toBe(button);
+    expect(button.getAttribute('data-pulse')).toBe('true');
+  });
+
   it('T-2982: an edit refused in view mode shows "Edit" by the selection instead of the refusal in the bar', () => {
     vi.useFakeTimers();
     try {

@@ -58,6 +58,53 @@ test('T-0892: copies a share link that opens in view mode, and "Edit" makes it e
   await expect(reader).toHaveTitle('● Untitled.ns.svg – AriadneNSD');
 });
 
+test('T-3400 · R-WEB-06 · UX SH6: with the card still up, the first click on the bar’s "Edit" starts editing', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await openApp(page);
+  await page.getByRole('button', { name: 'File' }).click();
+  await page.getByRole('menuitem', { name: 'Copy Share Link' }).click();
+  await expect(page.locator('.ans-statusbar')).toContainText('Copied the share link.');
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  await page.evaluate((hash) => {
+    window.location.hash = hash;
+  }, new URL(link).hash);
+  await expect(page.getByTestId('view-intro')).toBeVisible();
+
+  // A real press: the card closes on the way down, and the button must live until the way up.
+  await page.locator('.ans-viewbar').getByTestId('view-edit').click();
+  await expect(page.locator('.ans-viewbar')).toHaveCount(0);
+  await expect(page.locator('.ans-menubar')).toBeVisible();
+});
+
+test('T-3401 · UX SH6: the bar’s "Edit" pulses again when an edit is refused after the card closed', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await openApp(page);
+  await page.getByRole('button', { name: 'File' }).click();
+  await page.getByRole('menuitem', { name: 'Copy Share Link' }).click();
+  await expect(page.locator('.ans-statusbar')).toContainText('Copied the share link.');
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  await page.evaluate((hash) => {
+    window.location.hash = hash;
+  }, new URL(link).hash);
+
+  const edit = page.locator('.ans-viewbar').getByTestId('view-edit');
+  const playing = (): Promise<number> => edit.evaluate((button) => button.getAnimations().length);
+  await page.getByRole('button', { name: 'Just view' }).click();
+  await expect.poll(playing).toBe(1);
+  await expect.poll(playing).toBe(0);
+
+  await page.locator('.ans-canvas[tabindex]').focus();
+  await page.keyboard.press('Delete');
+  await expect(page.getByTestId('view-try')).toBeVisible();
+  await expect.poll(playing).toBe(1);
+});
+
 test('T-0893: a damaged share link says why and opens the editor as usual', async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem('ariadne-nsd.setting.examples.welcomed', 'true');
