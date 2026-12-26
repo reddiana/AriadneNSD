@@ -39,7 +39,7 @@ updated: 2026-12-26
 - 문서 레이어의 둘레에는 화면에서만 그림자를 두릅니다(모서리 반지름 4px, CSS `box-shadow`). 저장 파일에는 들어가지 않습니다 → [[09-visual-design#원칙 4. 문서는 종이다]]
 - 다이어그램 영역은 React 밖의 `CanvasView`(`dom/canvas-view.ts`)입니다(→ [[0010-ui-framework|ADR-0010]]). 문서 · 오버레이 레이어, 줌, 스크롤을 맡고, 세 부분을 둡니다: 입력(`dom/canvas-input.ts`: 키 · 포커스 · 컨텍스트 메뉴 · 포인터 · 더블클릭 · 휠, 3장), 드래그 앤 드롭(`dom/canvas-drag.ts`, 3.2), 인라인 에디터(`dom/inline-editor.ts`, 3.4). 부분들은 DOM 이벤트를 옮길 뿐이고, 정하는 것은 모두 세션이나 명령 목록을 거칩니다.
 
-**컨텍스트 메뉴**(팝업 레이어)는 블록 위의 오른쪽 클릭, `Shift`+`F10`, 메뉴 키(`ContextMenu`)로 엽니다. 규칙 → [[05-editing-commands#컨텍스트 메뉴]]
+**컨텍스트 메뉴**(팝업 레이어)는 블록 위의 오른쪽 클릭, `Shift`+`F10`, 메뉴 키(`ContextMenu`)로 엽니다. 규칙 → [[10-screen-layout#컨텍스트 메뉴]]
 
 - 두 부분입니다: 블록 아이콘의 띠(`ui/block-strip.tsx`)와 명령의 목록(`ui/context-menu.tsx`). 무엇을 보일지는 `ui/context-menu-model.ts`의 `contextMenuModel` 하나가 정합니다 → [[ux-decisions#CM2. 컨텍스트 메뉴에 블록 아이콘의 띠|CM2]]
 	- 항목은 명령 목록에서 `CommandSpec.context`에 지금 선택의 종류(`Selection.kind`)가 있고 `when`이 `true`인 명령입니다(5장). 잘라내기 · 복사 · 붙여넣기는 `when`이 이유를 반환해도 비활성으로 보입니다.
