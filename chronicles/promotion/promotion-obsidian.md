@@ -40,38 +40,36 @@ draft: false
 2. (됨) Edit listing: 긴 설명, 분류(Drawing · Visualization · Code), Free, 스크린숏 다섯 장, 아이콘. 아이콘은 그림을 올릴 수 없고 준비된 것(Lucide)에서 고르게 되어 있어, 메인테이너가 A처럼 보이는 제도용 컴퍼스 `drafting-compass`로 골랐습니다. Lucide의 새 아이콘(`lambda`, `letter-a` 등)은 이 목록에 없습니다.
 3. (됨) 공개. 메인테이너가 "공개해요"라고 해서 2026-12-26에 Publish를 눌렀습니다 → <https://community.obsidian.md/plugins/ariadne-nsd>
 4. (됨) 검색에 나옵니다. 사이트에는 공개하고 몇 분 뒤부터, 앱에는 2026-12-26 14:21에 목록(`obsidian-releases`의 `community-plugins.json`)이 갱신된 뒤부터 나옵니다. 이 목록은 한 시간에 한 번쯤, 매시 20분 무렵 갱신됩니다. 앱에서 검색해 설치하고 켜는 것까지 임시 볼트에서 확인했습니다(`0.2.2`가 설치됨).
-5. README와 사용법의 설치 설명을 커뮤니티 플러그인에서 설치하는 것으로 바꿉니다.
-6. 공개 목록의 짧은 설명을 검색되는 말이 많은 문구로 바꿉니다. `0.2.2`를 냈지만 목록의 설명은 바뀌지 않았습니다. 신청할 때만 `manifest.json`에서 가져오고, 그 뒤에는 Edit listing의 Short description(200자까지)에서 따로 고치는 것으로 보입니다.
+5. (됨) README와 사용법의 설치 설명을 커뮤니티 플러그인에서 설치하는 것으로 바꿨습니다.
+6. (됨) 공개 목록의 짧은 설명을 검색되는 말이 많은 문구로 바꿨습니다(2026-12-26, 메인테이너: "바꿔요"). `0.2.2`를 냈지만 목록의 설명은 바뀌지 않았습니다. 신청할 때만 `manifest.json`에서 가져오고, 그 뒤에는 Edit listing의 Short description(200자까지)에서 따로 고칩니다. 저장하면 공개 페이지에는 바로, 사이트의 검색에는 30분 안에, 앱에는 목록의 다음 갱신 때 반영됐습니다.
 
 ### 검색어마다의 결과
 
 2026-12-26에 쟀습니다. 앱과 사이트 모두 긴 설명은 찾지 않습니다. 앱은 이름 · 만든 사람 · 짧은 설명에서 찾고, 긴 설명에만 있는 `apache`는 사이트에서 나오지 않았습니다. 그래서 검색어를 늘리려면 Edit listing의 짧은 설명을 고칩니다.
 
-앱의 순위는 처음에 임시 Obsidian이 받은 목록에 우리 항목을 끼워 넣고 쟀고, 목록에 오른 뒤 다시 재니 같았습니다("지금 설명"). 앱은 찾은 것을 다운로드 순으로 보이므로 새 플러그인은 맨 뒤입니다. "새 설명"은 아래 짧은 설명을 넣고 잰 것입니다. 숫자는 순위 / 찾은 수입니다.
+"전"은 `0.2.1`까지의 짧은 설명, "지금"은 아래의 189자입니다. 숫자는 순위 / 찾은 수입니다. 앱은 찾은 것을 다운로드 순으로 보이므로 새 플러그인은 맨 뒤이고, 다운로드가 늘어야 오릅니다.
 
-| 검색어 | 사이트 | 앱(지금 설명) | 앱(새 설명) |
-| --- | --- | --- | --- |
-| `AriadneNSD` · `structogram` · `nassi shneiderman` | 1 / 1 | 1 / 1 | 1 / 1 |
-| `nassi` | 1 / 1 | 3 / 3 | 3 / 3 |
-| `struktogramm` | 1 / 1 | 없음 | 1 / 1 |
-| `shneiderman` | 없음 | 1 / 1 | 1 / 1 |
-| `nassi shneiderman diagram` | 209 / 211 | 1 / 1 | 1 / 1 |
-| `ns diagram` | 209 / 211 | 62 / 62 | 62 / 62 |
-| `nsd` | 없음 | 12 / 12 | 12 / 12 |
-| `ns chart` | 없음 | 없음 | 58 / 58 |
-| `structured flowchart` | 없음(앞 54개) | 없음 | 1 / 1 |
-| `control flow` | 없음 | 없음 | 3 / 3 |
-| `pseudocode` | 없음 | 없음 | 6 / 6 |
-| `algorithm` | 없음 | 없음 | 23 / 23 |
-| `flowchart` | 없음 | 없음 | 25 / 25 |
-| `draw diagram` | 16 / 16 | 33 / 33 | 33 / 33 |
-| `svg diagram` | 19 / 19 | 24 / 24 | 24 / 24 |
-| `diagram` | 없음(앞 54개) | 210 / 210 | 210 / 210 |
-| `nassi schneiderman`(흔한 오타) | 없음 | 없음 | 없음 |
+| 검색어 | 사이트(전) | 사이트(지금) | 앱(전) | 앱(지금) |
+| --- | --- | --- | --- | --- |
+| `structogram` | 1 / 1 | 1 / 1 | 1 / 1 | 1 / 1 |
+| `nassi` | 1 / 1 | 1 / 1 | 3 / 3 | 3 / 3 |
+| `struktogramm` | 1 / 1 | 1 / 1 | 없음 | 1 / 1 |
+| `ns diagram` | 209 / 211 | 1 / 1 | 62 / 62 | 62 / 62 |
+| `ns chart` | 없음 | 1 / 1 | 없음 | 58 / 58 |
+| `structured flowchart` | 없음 | 1 / 1 | 없음 | 1 / 1 |
+| `control flow` | 없음 | 2 / 2 | 없음 | 3 / 3 |
+| `pseudocode` | 없음 | 6 / 6 | 없음 | 6 / 6 |
+| `algorithm` | 없음 | 23 / 23 | 없음 | 23 / 23 |
+| `flowchart` | 없음 | 25 / 25 | 없음 | 25 / 25 |
+| `nassi shneiderman diagram` | 209 / 211 | 209 / 211 | 1 / 1 | 1 / 1 |
+| `shneiderman` | 없음 | 없음 | 1 / 1 | 1 / 1 |
+| `nsd` | 없음 | 없음 | 12 / 12 | 12 / 12 |
+| `diagram editor` | 없음 | 없음 | 14 / 14 | 14 / 14 |
+| `draw diagram` | 16 / 16 | 16 / 16 | 33 / 33 | 33 / 33 |
+| `svg diagram` | 19 / 19 | 19 / 19 | 24 / 24 | 24 / 24 |
+| `diagram` | 앞 54개에 없음 | 209 / 211 | 210 / 210 | 210 / 210 |
 
-`0.2.2`의 `manifest.json`에 넣은 249자는 목록의 한도(200자)를 넘습니다. 목록에 넣을 189자의 문구로 다시 재도 "새 설명"과 같은 결과입니다 → 아래 "신청에 넣을 글"의 짧은 설명.
-
-새 설명이 사이트의 순위를 바꾸는지는 목록에 넣기 전에는 잴 수 없습니다.
+`AriadneNSD`는 어디서나 1위입니다. 흔한 오타 `schneiderman`은 바꾸기 전에 어디에서도 나오지 않았고, 새 설명에도 없는 말입니다.
 
 공개 페이지의 Scorecard는 Health "Excellent", Review "Caution"입니다. Caution은 자동 검토의 경고(54개) 때문입니다.
 
@@ -149,7 +147,7 @@ GitHub Release `0.1.0`의 `main.js`를 그대로 받아, Obsidian 대신 테스�
 | Icon | `drafting-compass`, 빨강 |
 | Screenshots | 데스크톱 1200×800, 5장까지. `chronicles/promotion/assets/`의 `obsidian-listing-1`부터 `5`까지(플러그인 0.2.1, Obsidian 1.16.2, 예시 볼트). 공개한 날 한 번 바꿈: 창을 840×560으로 줄여 내용을 크게, 왼쪽 리본은 보이게, 다섯 장을 병합 정렬 하나로 |
 
-**짧은 설명** (Edit listing의 Short description, 189자, 아직 넣지 않음)
+**짧은 설명** (Edit listing의 Short description, 189자)
 
 > Draw NS diagrams (Nassi-Shneiderman diagrams, structograms, Struktogramme): structured flowcharts for algorithms, pseudocode and control flow. A visual editor that saves plain SVG pictures.
 
