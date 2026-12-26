@@ -10,3 +10,26 @@ export function listKeyOf(event: KeyInput): string | null {
   const stroke = strokeOf(event);
   return stroke !== null && /^[a-z0-9]$/.test(stroke) ? stroke : null;
 }
+
+/** The four ways a move key goes in a popup menu. */
+export type MoveKey = 'ArrowUp' | 'ArrowDown' | 'ArrowLeft' | 'ArrowRight';
+
+const letterMoves: Readonly<Record<string, MoveKey | undefined>> = {
+  KeyH: 'ArrowLeft',
+  KeyJ: 'ArrowDown',
+  KeyK: 'ArrowUp',
+  KeyL: 'ArrowRight',
+};
+
+/**
+ * The move of a key in every popup menu (UX MI2): an arrow key, or `h` `j` `k` `l` by its place,
+ * which mean the same. Shift changes nothing: it can still be down from the key before.
+ */
+export function moveKeyOf(event: KeyInput & { readonly key: string }): MoveKey | null {
+  const { key } = event;
+  if (key === 'ArrowUp' || key === 'ArrowDown' || key === 'ArrowLeft' || key === 'ArrowRight') {
+    return key;
+  }
+  if (event.ctrlKey || event.metaKey || event.altKey) return null;
+  return letterMoves[event.code] ?? null;
+}

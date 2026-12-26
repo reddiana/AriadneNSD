@@ -115,7 +115,10 @@ export function MenuBar(): ReactElement {
         items={items}
         label={label}
         isFocusedOnOpen={open.byKeyboard}
-        onClose={close}
+        onClose={() => {
+          close();
+          handle.focus(); // like the other popups: `j` `k` work on the diagram again
+        }}
         onDone={close}
       />
     );

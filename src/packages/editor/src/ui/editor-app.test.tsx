@@ -11,7 +11,7 @@ import { editorVersion } from '../version';
 import { paletteRows } from './command-palette';
 import { EditorApp } from './editor-app';
 import type { Dialog } from './engine-api';
-import { wrapKinds } from './engine-api';
+import { wrapKinds } from '../block-kind-ui';
 import { BlockIcon } from './icons';
 import type { CommandView } from './command-view';
 import { fakeEngine, memorySettings, renderApp, spec } from './test-support';
@@ -417,6 +417,23 @@ describe('command palette', () => {
     expect(screen.queryByRole('combobox')).toBeNull();
   });
 
+  it('T-3527 · UX MI1: a row of a block kind has its icon before the name; the others keep its place empty', () => {
+    const engine = fakeEngine(editCommands);
+    renderApp(engine);
+    act(() => {
+      engine.handle.commands.run('edit.commandPalette');
+    });
+    const rows = screen.getAllByRole('option');
+    const hasIcon = (row: HTMLElement): boolean => row.querySelector('.ans-block-icon') !== null;
+    expect(rows.every((row) => row.firstElementChild?.className === 'ans-palette-icon')).toBe(true);
+    expect(rows.filter(hasIcon).map((row) => row.querySelector('.ans-title')?.textContent)).toEqual(
+      rows
+        .map((row) => row.querySelector('.ans-title')?.textContent ?? '')
+        .filter((title) => /^(Insert|Wrap in) /.test(title)),
+    );
+    expect(rows.some(hasIcon)).toBe(true);
+  });
+
   it('T-0302 · R-EDIT-24: moves with ↑ ↓ and closes with Esc without running', () => {
     const engine = fakeEngine(editCommands);
     renderApp(engine);
@@ -507,6 +524,30 @@ describe('key hint', () => {
     expect(screen.getAllByRole('option').map((o) => o.getAttribute('aria-selected'))).toEqual([
       'false',
       'true',
+    ]);
+  });
+
+  it('T-3526 · UX MI1: a row of a block kind has its icon between the key and the name, other rows have none', () => {
+    const engine = fakeEngine(editCommands);
+    renderApp(engine);
+    act(() => {
+      engine.setChrome({
+        pendingKeys: 'a',
+        isKeyHintShown: true,
+        keyHintRows: [
+          { step: 'i', command: 'block.insert.if' },
+          { step: 'c', command: 'block.insertBefore.call' },
+          { step: 'd', command: 'edit.cut' },
+        ],
+      });
+    });
+    const parts = screen
+      .getAllByRole('option')
+      .map((row) => [...row.children].map((child) => child.tagName.toLowerCase()));
+    expect(parts).toEqual([
+      ['kbd', 'svg', 'span'],
+      ['kbd', 'svg', 'span'],
+      ['kbd', 'span'],
     ]);
   });
 
@@ -1320,6 +1361,88 @@ describe('popup list keys by their place on the keyboard', () => {
     expect(document.activeElement).toBe(first);
     fireEvent.keyDown(first, h);
     expect(document.activeElement).toBe(at(titles, 0));
+  });
+
+  it('T-3528 · UX MI2: a menu opened with the mouse takes j / k and the arrows at once: down to the first item, up to the last', () => {
+    renderApp(fakeEngine(editCommands));
+    for (const [down, up] of [
+      [j, k],
+      [{ key: 'ArrowDown' }, { key: 'ArrowUp' }],
+    ] as const) {
+      fireEvent.click(screen.getByRole('button', { name: 'Edit' }), { detail: 1 });
+      const menu = screen.getByRole('menu', { name: 'Edit' });
+      const items = itemsOf(menu);
+      expect(document.activeElement).toBe(menu);
+      fireEvent.keyDown(menu, up);
+      expect(document.activeElement).toBe(at(items, items.length - 1));
+      menu.focus();
+      fireEvent.keyDown(menu, down);
+      expect(document.activeElement).toBe(at(items, 0));
+      // The pointer moves the focus, and the keys go on from there.
+      fireEvent.mouseMove(at(items, 1));
+      expect(document.activeElement).toBe(at(items, 1));
+      fireEvent.keyDown(at(items, 1), up);
+      expect(document.activeElement).toBe(at(items, 0));
+      fireEvent.keyDown(at(items, 0), { key: 'Escape' });
+      expect(screen.queryByRole('menu')).toBeNull();
+    }
+  });
+
+  it('T-3529 · UX MI2: a submenu the pointer opened: l goes in, h on its item closes it only, a move leaves it', () => {
+    renderApp(fakeEngine(editCommands));
+    fireEvent.click(screen.getByRole('button', { name: 'Diagram' }), { detail: 1 });
+    const wrap = screen.getByRole('menuitem', { name: /Wrap/ });
+    const isOpen = (): boolean => screen.queryByRole('menu', { name: 'Wrap' }) !== null;
+    const point = (): void => {
+      fireEvent.mouseEnter(wrap);
+      fireEvent.mouseMove(wrap);
+    };
+    point();
+    expect([isOpen(), document.activeElement]).toEqual([true, wrap]);
+    fireEvent.keyDown(wrap, l);
+    const first = at(itemsOf(screen.getByRole('menu', { name: 'Wrap' })), 0);
+    expect(document.activeElement).toBe(first);
+    expect(first.querySelector('.ans-block-icon')).not.toBeNull();
+    fireEvent.keyDown(first, h);
+    expect([isOpen(), document.activeElement]).toEqual([false, wrap]);
+    point();
+    fireEvent.keyDown(wrap, h);
+    expect(isOpen()).toBe(false);
+    expect(screen.queryByRole('menu', { name: 'Diagram' })).not.toBeNull();
+    point();
+    fireEvent.keyDown(wrap, j);
+    expect(isOpen()).toBe(false);
+  });
+
+  it('T-3530 · UX MI2: in the Method picker the keys to the side move nothing, and Shift+j moves like j', () => {
+    const engine = fakeEngine(editCommands);
+    renderApp(engine);
+    const answers: (number | null)[] = [];
+    act(() => {
+      engine.setChrome({
+        picker: {
+          id: 1,
+          title: 'picker.callTarget',
+          items: [
+            { title: 'a', isLiteral: true },
+            { title: 'b', isLiteral: true },
+          ],
+          x: 40,
+          y: 50,
+          active: 0,
+          choose: (index: number | null) => answers.push(index),
+        },
+      });
+    });
+    const menu = screen.getByRole('menu');
+    const items = itemsOf(menu);
+    for (const key of [h, l, { key: 'ArrowLeft' }, { key: 'ArrowRight' }]) {
+      expect(fireEvent.keyDown(at(items, 0), key)).toBe(false);
+      expect(document.activeElement).toBe(at(items, 0));
+    }
+    fireEvent.keyDown(at(items, 0), { ...j, shiftKey: true });
+    expect(document.activeElement).toBe(at(items, 1));
+    expect(answers).toEqual([]);
   });
 
   it('T-2916 · UX K2: the Method picker reads j / k and digits by code, and not with Ctrl', () => {

@@ -2,14 +2,14 @@
 // the narrow screen's ☰. Items that do not apply are dimmed but still run, so the registry can
 // tell why in the status bar (03-editor 3: "막지 않고 알린다").
 
-import type { KeyboardEvent, ReactElement } from 'react';
+import type { KeyboardEvent, MouseEvent, ReactElement } from 'react';
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 
 import type { CommandView } from './command-view';
-import type { ToolbarBlockKind } from './engine-api';
+import { blockKindOfCommand } from './engine-api';
 import { BlockIcon } from './icons';
 import { displayKey, menuKey } from './keys';
-import { listKeyOf } from './list-keys';
+import { moveKeyOf } from './list-keys';
 import { useChrome } from './use-engine';
 
 export type DropdownItem =
@@ -17,8 +17,6 @@ export type DropdownItem =
       readonly kind: 'command';
       readonly group: number;
       readonly command: CommandView;
-      /** The block whose picture stands before the title, in place of the check mark (UX TB5). */
-      readonly icon?: ToolbarBlockKind | null;
     }
   | {
       readonly kind: 'submenu';
@@ -30,11 +28,14 @@ export type DropdownItem =
 type DropdownProps = {
   readonly items: ReadonlyArray<DropdownItem>;
   readonly label: string;
-  /** Closes this dropdown (and, for a submenu, only the submenu). */
+  /** Closes this dropdown by a key (and, for a submenu, only the submenu). */
   readonly onClose: () => void;
   /** Called after a command ran: closes the whole tree. */
   readonly onDone: () => void;
-  /** Move focus into the first item when it opens (opened by keyboard). */
+  /**
+   * Move focus into the first item when it opens (opened by keyboard). Otherwise the list itself
+   * takes the keys with no item chosen (opened by mouse); a submenu leaves them on its item.
+   */
   readonly isFocusedOnOpen?: boolean;
   /** A submenu beside its item: it turns to the left or moves up to stay in the window. */
   readonly isSubmenu?: boolean;
@@ -49,6 +50,14 @@ function menuItems(list: HTMLElement): HTMLElement[] {
       ':scope > li > [role="menuitem"], :scope > li > [role="menuitemcheckbox"]',
     ),
   ];
+}
+
+/**
+ * The pointer moves the focus, so the keys go on from there and one item is lit at a time, as in
+ * the context menu. On a move, not on entering: a menu may open under a pointer that rests.
+ */
+function focusUnderPointer(event: MouseEvent<HTMLElement>): void {
+  if (document.activeElement !== event.currentTarget) event.currentTarget.focus();
 }
 
 /** A list of commands and submenus that opens under (or beside) its button. */
@@ -73,8 +82,10 @@ export function Dropdown({
   });
 
   useEffect(() => {
-    if (isFocusedOnOpen && listRef.current) menuItems(listRef.current)[0]?.focus();
-  }, [isFocusedOnOpen]);
+    const list = listRef.current;
+    if (isFocusedOnOpen && list) menuItems(list)[0]?.focus();
+    else if (!isSubmenu) list?.focus();
+  }, [isFocusedOnOpen, isSubmenu]);
 
   // A submenu that would stick out of the window opens to the left of its item when there is
   // room there, otherwise moves left over its menu; one that would stick out below moves up.
@@ -97,23 +108,24 @@ export function Dropdown({
     if (!list) return;
     const buttons = menuItems(list);
     const current = buttons.indexOf(document.activeElement as HTMLElement);
-    if (current === -1) return; // the key belongs to a submenu below
-    const vimArrows: Readonly<Record<string, string>> = {
-      j: 'ArrowDown',
-      k: 'ArrowUp',
-      h: 'ArrowLeft',
-    };
-    // `j` / `k` move like ↓ / ↑ and `h` like ← (08-keymap UX K2), read by the key's place.
-    const typed = listKeyOf(event);
-    const key = (typed === null ? undefined : vimArrows[typed]) ?? event.key;
+    // The key belongs to a submenu below, unless the list itself has the focus (no item chosen).
+    if (current === -1 && document.activeElement !== list) return;
+    const key = moveKeyOf(event) ?? event.key;
     switch (key) {
       case 'ArrowDown':
       case 'ArrowUp': {
         const step = key === 'ArrowDown' ? 1 : -1;
-        buttons[(current + step + buttons.length) % buttons.length]?.focus();
+        const from = current === -1 && step === -1 ? 0 : current;
+        setOpenSubmenu(null); // one the pointer opened belongs to the item left
+        buttons[(from + step + buttons.length) % buttons.length]?.focus();
         break;
       }
       case 'ArrowLeft':
+        if (openSubmenu === null) onClose();
+        else setOpenSubmenu(null);
+        break;
+      case 'ArrowRight':
+        break; // an item with a submenu has opened it
       case 'Escape':
         onClose();
         break;
@@ -128,6 +140,7 @@ export function Dropdown({
     <ul
       className={place.flip ? 'ans-dropdown ans-flipped' : 'ans-dropdown'}
       role="menu"
+      tabIndex={-1}
       aria-label={label}
       ref={listRef}
       style={
@@ -150,6 +163,7 @@ export function Dropdown({
           ) : null;
         if (item.kind === 'command') {
           const { command } = item;
+          const kind = blockKindOfCommand(command.id);
           const key = menuKey(command.keys);
           // A dimmed item tells why in an editor tooltip that shows at once (M74 D3), not in the
           // browser's slow `title`; aria-describedby gives the same words to a screen reader.
@@ -169,13 +183,14 @@ export function Dropdown({
                   onMouseEnter={() => {
                     setOpenSubmenu(null);
                   }}
+                  onMouseMove={focusUnderPointer}
                   onClick={() => {
                     run(command.id);
                     onDone();
                   }}
                 >
-                  {item.icon ? (
-                    <BlockIcon kind={item.icon} />
+                  {kind !== null ? (
+                    <BlockIcon kind={kind} />
                   ) : (
                     <span className="ans-check" aria-hidden="true">
                       {command.checked === true ? '✓' : ''}
@@ -208,16 +223,14 @@ export function Dropdown({
                   setOpenSubmenu(index);
                   setIsSubmenuFocused(false);
                 }}
+                onMouseMove={focusUnderPointer}
                 onClick={() => {
                   setOpenSubmenu(isOpen ? null : index);
                   setIsSubmenuFocused(false);
                 }}
                 onKeyDown={(event) => {
                   const isOpenKey =
-                    event.key === 'ArrowRight' ||
-                    event.key === 'Enter' ||
-                    event.key === ' ' ||
-                    listKeyOf(event) === 'l';
+                    moveKeyOf(event) === 'ArrowRight' || event.key === 'Enter' || event.key === ' ';
                   if (isOpenKey) {
                     event.preventDefault();
                     event.stopPropagation();

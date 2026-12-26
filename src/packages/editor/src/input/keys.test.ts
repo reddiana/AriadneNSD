@@ -122,10 +122,10 @@ describe('the second keys of the key hint', () => {
     .filter((binding) => binding.isDisplayOnly !== true && binding.keys.includes(' '))
     .map((binding) => binding.keys.split(' ')[1] ?? '');
 
-  it('T-2907 · UX K1: no second key is j, k, ↑, ↓ or Enter, which move and run the rows of the hint', () => {
+  it('T-2907 · UX K1: no second key is h, j, k, l, an arrow or Enter, which move and run the rows of the hint', () => {
     expect(secondKeys.length).toBeGreaterThan(20);
     for (const second of secondKeys) {
-      expect(['j', 'k', 'ArrowUp', 'ArrowDown', 'Enter']).not.toContain(second);
+      expect(second).not.toMatch(/^([hjkl]|Arrow(Up|Down|Left|Right)|Enter)$/i);
     }
   });
 
@@ -146,7 +146,22 @@ describe('the second keys of the key hint', () => {
     }
   });
 
-  it('T-2909 · UX K1: the rows of the hint are the second keys that run in that mode and selection, in key order', () => {
+  it('T-3525 · UX MI1: the rows of block kinds are in the toolbar’s order, Try last; other rows in key order', () => {
+    const blocks = { mode: 'normal' as const, selection: 'blocks' as const };
+    const visual = { mode: 'visual' as const, selection: 'blocks' as const };
+    const stepsOf = (first: string, context: typeof blocks | typeof visual): string =>
+      keyHintRows(keyBindings, first, context)
+        .map((row) => row.step)
+        .join(' ');
+    // Process, If, Case, While, Do-While, endless loop, exit, parallel, call, Try.
+    expect(stepsOf('a', blocks)).toBe('p i s w d e x t c y');
+    expect(stepsOf('A', blocks)).toBe('p i s w d e x t c y');
+    expect(stepsOf('s', blocks)).toBe('i s w d e t y');
+    expect(stepsOf('s', visual)).toBe('i s w d e t y');
+    expect(stepsOf('z', blocks)).toBe('a c d f o');
+  });
+
+  it('T-2909 · UX K1: the rows of the hint are the second keys that run in that mode and selection', () => {
     const onHead = { mode: 'normal' as const, selection: 'head' as const };
     const blocks = { mode: 'normal' as const, selection: 'blocks' as const };
     const visual = { mode: 'visual' as const, selection: 'blocks' as const };

@@ -6,7 +6,7 @@ import type { KeyboardEvent, ReactElement } from 'react';
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import type { Picker } from './engine-api';
-import { listKeyOf } from './list-keys';
+import { listKeyOf, moveKeyOf } from './list-keys';
 import { useChrome } from './use-engine';
 
 /** The list at the point the engine gives. Closing it any way answers `null`. */
@@ -53,10 +53,11 @@ export function PickerMenu({ picker }: { readonly picker: Picker }): ReactElemen
   function onKeyDown(event: KeyboardEvent<HTMLUListElement>): void {
     const all = buttons();
     const current = all.indexOf(document.activeElement as HTMLElement);
-    const arrows: Readonly<Record<string, number>> = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 };
     const typed = listKeyOf(event);
-    const step = arrows[typed ?? event.key];
-    if (step !== undefined) {
+    const move = moveKeyOf(event);
+    if (move !== null) {
+      // One column: a key to the side moves nothing (UX MI2).
+      const step = move === 'ArrowDown' ? 1 : move === 'ArrowUp' ? -1 : 0;
       all[(current + step + all.length) % all.length]?.focus();
     } else if (event.key === 'Escape') {
       picker.choose(null);

@@ -11,7 +11,6 @@ import {
   blockKindOfIcon,
   canWrap,
   uiCommandIds,
-  wrapKindOfCommand,
   zoomCommandIds,
 } from './command-ids';
 import type { CommandView } from './command-view';
@@ -177,7 +176,7 @@ export function DropdownButton({
    */
   readonly isDimmedWhenNoneApply?: boolean;
 }): ReactElement | null {
-  const { run } = useChrome();
+  const { handle, run } = useChrome();
   const [open, setOpen] = useState<{ byKeyboard: boolean } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const close = useRef(() => {
@@ -191,7 +190,6 @@ export function DropdownButton({
     kind: 'command',
     group: 0,
     command,
-    icon: wrapKindOfCommand(command.id),
   }));
   return (
     <div className={`ans-tool-root ${className}`} ref={rootRef}>
@@ -221,7 +219,10 @@ export function DropdownButton({
           items={items}
           label={label}
           isFocusedOnOpen={open.byKeyboard}
-          onClose={close}
+          onClose={() => {
+            close();
+            handle.focus(); // like the other popups: `j` `k` work on the diagram again
+          }}
           onDone={close}
         />
       )}

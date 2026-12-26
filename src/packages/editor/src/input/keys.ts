@@ -2,7 +2,13 @@
 // list, the command palette and the menus show the same entries as the dispatcher uses.
 import { isControlKind } from '@ariadne-nsd/core';
 
-import { blockKindUi, blockKinds, wrapKinds } from '../block-kind-ui';
+import {
+  blockKindOfCommand,
+  blockKindOrder,
+  blockKindUi,
+  blockKinds,
+  wrapKinds,
+} from '../block-kind-ui';
 import type { SelectionKind } from '../state/selection';
 
 /**
@@ -319,7 +325,8 @@ export type KeyHintRow = { readonly step: string; readonly command: string };
 
 /**
  * The rows of the key hint of a waiting first key: the second keys that run something in this
- * mode and selection, in key order. The key reader moves through these rows and the hint draws
+ * mode and selection. The rows of block kinds are in the toolbar's order (UX MI1), the others in
+ * key order. The key reader moves through these rows and the hint draws
  * them, so both read this one list. Each row runs the same binding `readKey` finds for it.
  */
 export function keyHintRows(
@@ -342,5 +349,9 @@ export function keyHintRows(
       rows.set(step, { step, command: binding.command });
     }
   }
-  return [...rows.values()].sort((a, b) => a.step.localeCompare(b.step));
+  const placeOf = (row: KeyHintRow): number => {
+    const kind = blockKindOfCommand(row.command);
+    return kind === null ? blockKindOrder.length : blockKindOrder.indexOf(kind);
+  };
+  return [...rows.values()].sort((a, b) => placeOf(a) - placeOf(b) || a.step.localeCompare(b.step));
 }

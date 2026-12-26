@@ -7,6 +7,8 @@ import { useId, useState } from 'react';
 
 import { uiCommandIds } from './command-ids';
 import type { CommandView } from './command-view';
+import { blockKindOfCommand } from './engine-api';
+import { BlockIcon } from './icons';
 import { displayKey } from './keys';
 import { useChrome, useCommands } from './use-engine';
 
@@ -98,30 +100,37 @@ export function CommandPalette({
         <p className="ans-empty">{text('palette.empty')}</p>
       ) : (
         <ul id={listId} role="listbox" aria-label={text('palette.label')}>
-          {rows.map((command, index) => (
-            <li
-              key={command.id}
-              id={`${listId}-${command.id}`}
-              role="option"
-              aria-selected={index === activeIndex}
-              aria-disabled={!command.isEnabled}
-              title={command.reason ?? undefined}
-              onMouseMove={() => {
-                setActive(index);
-              }}
-              onClick={() => {
-                choose(command);
-              }}
-            >
-              <span className="ans-title">{command.title}</span>
-              {command.reason !== null && <span className="ans-reason">{command.reason}</span>}
-              <span>
-                {command.keys.map((key) => (
-                  <kbd key={key}>{displayKey(key)}</kbd>
-                ))}
-              </span>
-            </li>
-          ))}
+          {rows.map((command, index) => {
+            const kind = blockKindOfCommand(command.id);
+            return (
+              <li
+                key={command.id}
+                id={`${listId}-${command.id}`}
+                role="option"
+                aria-selected={index === activeIndex}
+                aria-disabled={!command.isEnabled}
+                title={command.reason ?? undefined}
+                onMouseMove={() => {
+                  setActive(index);
+                }}
+                onClick={() => {
+                  choose(command);
+                }}
+              >
+                {/* Every row keeps the icon's place, so the titles stay in one line. */}
+                <span className="ans-palette-icon">
+                  {kind !== null && <BlockIcon kind={kind} />}
+                </span>
+                <span className="ans-title">{command.title}</span>
+                {command.reason !== null && <span className="ans-reason">{command.reason}</span>}
+                <span>
+                  {command.keys.map((key) => (
+                    <kbd key={key}>{displayKey(key)}</kbd>
+                  ))}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

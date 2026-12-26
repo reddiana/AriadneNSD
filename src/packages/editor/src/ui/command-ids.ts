@@ -2,7 +2,7 @@
 // (ADR-0033); these are the few places where the UI attaches its own behaviour to an id.
 
 import type { ToolbarBlockKind } from './engine-api';
-import { isControlKind, toolbarKinds, wrapKinds } from './engine-api';
+import { isControlKind, toolbarKinds } from './engine-api';
 import type { NewBlockKind } from '@ariadne-nsd/core';
 
 /**
@@ -39,11 +39,6 @@ export function blockIconCommand(
 /** Whether a block icon's kind can wrap blocks: a kind that holds nothing cannot. */
 export function canWrap(kind: ToolbarBlockKind): boolean {
   return kind !== 'call' && isControlKind(kind satisfies NewBlockKind);
-}
-
-/** Returns the block kind a wrap command wraps in (`block.wrap.<kind>`), or `null` for others. */
-export function wrapKindOfCommand(id: string): ToolbarBlockKind | null {
-  return wrapKinds.find((kind) => `block.wrap.${kind}` === id) ?? null;
 }
 
 /** The toolbar's zoom buttons, as [zoom out] [NN%] [zoom in] (06-web 7, M76 Z1). */
