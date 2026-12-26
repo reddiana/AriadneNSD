@@ -120,7 +120,7 @@ GitHub Release `0.1.0`의 `main.js`를 그대로 받아, Obsidian 대신 테스�
 | Payment type | Free |
 | Categories | Drawing(대표), Visualization, Code |
 | Icon | `drafting-compass`, 빨강 |
-| Screenshots | 데스크톱 1200×800, 5장까지. `chronicles/promotion/assets/`의 `obsidian-listing-1`부터 `5`까지(플러그인 0.2.1, Obsidian 1.16.2, 예시 볼트) |
+| Screenshots | 데스크톱 1200×800, 5장까지. `chronicles/promotion/assets/`의 `obsidian-listing-1`부터 `5`까지(플러그인 0.2.1, Obsidian 1.16.2, 예시 볼트). 공개한 날 한 번 바꿈: 창을 840×560으로 줄여 내용을 크게, 왼쪽 리본은 보이게, 다섯 장을 병합 정렬 하나로 |
 
 **짧은 설명** (`manifest.json`의 `description`, 168자)
 
