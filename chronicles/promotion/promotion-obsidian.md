@@ -42,9 +42,37 @@ draft: false
 4. 검색에 나오는지 봅니다. 사이트의 검색에는 공개하고 몇 분 뒤부터 나옵니다(2026-12-26). Obsidian 앱 안의 목록에는 공개한 직후에 없었고, 다시 볼 것입니다.
 5. 앱 안에서 검색되면, 고쳐 둔 README와 사용법의 설치 설명(커뮤니티 플러그인에서 설치)을 `main`에 넣습니다.
 
-앱 안의 검색은 이름 · 만든 사람 · 짧은 설명에서 찾습니다(검색한 말이 그 셋에 강조되는 것으로 확인). 태그 칸은 없습니다.
+### 검색어마다의 결과
 
-사이트의 검색(2026-12-26): `AriadneNSD` · `structogram` · `struktogramm`에는 이것 하나만, `nassi`에도 나옵니다. `flowchart` · `algorithm`에는 나오지 않습니다(두 말은 소개 글에 없음). `NS diagram`은 결과가 211개라 앞쪽에 보이지 않습니다.
+2026-12-26에 쟀습니다. 앱과 사이트 모두 긴 설명은 찾지 않습니다. 앱은 이름 · 만든 사람 · 짧은 설명에서 찾고, 긴 설명에만 있는 `apache`는 사이트에서 나오지 않았습니다. 그래서 검색어를 늘리려면 `manifest.json`의 `description`을 고쳐 새 버전을 내야 합니다.
+
+앱의 목록에는 아직 우리 것이 없어, 임시 Obsidian이 받은 목록에 우리 항목을 끼워 넣고 쟀습니다. 앱은 찾은 것을 다운로드 순으로 보이므로 새 플러그인은 맨 뒤입니다. "새 설명"은 아래 문구 안을 넣고 잰 것입니다. 숫자는 순위 / 찾은 수입니다.
+
+| 검색어 | 사이트 | 앱(지금 설명) | 앱(새 설명) |
+| --- | --- | --- | --- |
+| `AriadneNSD` · `structogram` · `nassi shneiderman` | 1 / 1 | 1 / 1 | 1 / 1 |
+| `nassi` | 1 / 1 | 3 / 3 | 3 / 3 |
+| `struktogramm` | 1 / 1 | 없음 | 1 / 1 |
+| `shneiderman` | 없음 | 1 / 1 | 1 / 1 |
+| `nassi shneiderman diagram` | 209 / 211 | 1 / 1 | 1 / 1 |
+| `ns diagram` | 209 / 211 | 62 / 62 | 62 / 62 |
+| `nsd` | 없음 | 12 / 12 | 12 / 12 |
+| `ns chart` | 없음 | 없음 | 58 / 58 |
+| `structured flowchart` | 없음(앞 54개) | 없음 | 1 / 1 |
+| `control flow` | 없음 | 없음 | 3 / 3 |
+| `pseudocode` | 없음 | 없음 | 6 / 6 |
+| `algorithm` | 없음 | 없음 | 23 / 23 |
+| `flowchart` | 없음 | 없음 | 25 / 25 |
+| `draw diagram` | 16 / 16 | 33 / 33 | 33 / 33 |
+| `svg diagram` | 19 / 19 | 24 / 24 | 24 / 24 |
+| `diagram` | 없음(앞 54개) | 210 / 210 | 210 / 210 |
+| `nassi schneiderman`(흔한 오타) | 없음 | 없음 | 없음 |
+
+새 설명의 안(249자, 한도 250자, 정하지 않음):
+
+> Draw NS diagrams (Nassi-Shneiderman diagrams, structograms, Struktogramme): structured flowcharts for algorithms, pseudocode and program control flow. A visual editor that saves SVG files, so diagrams show as pictures even where it is not installed.
+
+새 설명이 사이트의 순위를 바꾸는지는 새 버전을 내기 전에는 잴 수 없습니다.
 
 공개 페이지의 Scorecard는 Health "Excellent", Review "Caution"입니다. Caution은 자동 검토의 경고(54개) 때문입니다.
 
