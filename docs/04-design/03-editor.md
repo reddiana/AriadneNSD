@@ -217,9 +217,7 @@ type Extracted = { call: Id; count: number };        // 그 위치에 남은 호
 
 ### 2.6 조작 상태
 
-> [!info] 미완성: `Interaction`과 `openOverlay` · `closeOverlay`는 아직 코드에 없습니다. 지금은 아래 표의 "파생하는 값"을 읽는 곳마다 따로 조합하고, 팝업과 모달은 `ui/editor-app.tsx`의 `Popup` 한 타입에 함께 있습니다 → [[0067-interaction-concepts-as-types|ADR-0067]]
-
-조작 규칙의 상태 일곱([[02-interaction-rules#상태]])은 코드에서 값 하나로 읽습니다. 엔진이 `interaction()`으로 지금의 상태를 제공합니다. 이 값은 따로 보유하지 않고, 이미 있는 값에서 파생합니다.
+조작 규칙의 상태 일곱([[02-interaction-rules#상태]])은 코드에서 값 하나로 읽습니다. 엔진이 `EditorHandle.interaction()`으로 지금의 상태를 제공합니다. 이 값은 따로 보유하지 않고, 이미 있는 값에서 `interactionOf`가 파생합니다(`state/interaction.ts`). 바뀐 것을 알리는 이벤트는 없고, 필요할 때 읽습니다.
 
 ```ts
 type Interaction =
@@ -230,6 +228,10 @@ type Interaction =
   | { kind: 'popup'; popup: PopupKind }     // 팝업 → [[10-screen-layout#팝업]]의 표의 한 줄
   | { kind: 'modal'; modal: ModalKind }     // 모달 → [[10-screen-layout#모달]]의 표의 한 줄
   | { kind: 'drag'; what: DragKind };       // 드래그: 블록 · 아이콘, 다이어그램 옮기기, 폭
+
+type PopupKind = 'menuBar' | 'toolbarList' | 'contextMenu' | 'palette' | 'picker';
+type ModalKind = 'dialog' | 'places' | 'preferences' | 'documentSettings' | 'shortcuts' | 'examples' | 'about' | 'whatsNew';
+type DragKind = 'blocks' | 'diagram' | 'width';
 ```
 
 | 상태 | `kind` | 파생하는 값 |
@@ -243,9 +245,11 @@ type Interaction =
 | 드래그 | `drag` | `dom/`의 드래그 객체 셋(`canvas-drag.ts` · `move-drag.ts` · `width-drag.ts`) 가운데 끌고 있는 것 |
 
 - 여러 값이 함께 있으면 가장 안쪽 상태를 반환합니다(S3). 안쪽부터 드래그, 모달, 팝업, 텍스트 편집, 두 키 조합 대기, 영역 선택, 선택의 순서입니다.
-- 팝업과 모달은 타입을 구분합니다(`PopupKind` · `ModalKind`). 닫는 규칙이 다르기 때문입니다(팝업은 O1 ~ O4, 모달은 O5 ~ O8). 주변 UI는 열 때 `openOverlay`, 닫을 때 `closeOverlay`로 엔진에 알립니다.
+- 팝업과 모달은 타입을 구분합니다(`PopupKind` · `ModalKind`). 닫는 규칙이 다르기 때문입니다(팝업은 O1 ~ O4, 모달은 O5 ~ O8). 주변 UI는 열 때 `openOverlay`, 닫을 때 `closeOverlay`로 엔진에 알립니다(React에서는 `useOverlay`, `ui/use-engine.ts`). 확인 · 입력 모달이나 열기 · 저장 창 때문에 가려진 모달은 닫힌 것으로 알립니다.
 - 키의 라우팅은 DOM 포커스가 담당합니다. `Interaction`은 읽는 값이고 키를 전달하지 않습니다. 텍스트 입력 · IME와 접근성의 포커스 이동을 브라우저에 맡기기 위해서입니다. 그래서 파생한 값이 실제 포커스와 같은지를 테스트로 확인합니다.
-- 읽는 곳: 상태 표시줄의 상태 표시(`-- 편집 --` · `-- 영역 --`), 캔버스가 키를 처리할지의 판단(팝업이나 모달이 열려 있으면 처리하지 않음), 상태 표의 줄마다 `Esc` 뒤의 상태를 단언하는 표 테스트(3.5).
+- 읽는 곳: 캔버스가 키를 처리할지의 판단(`dom/canvas-input.ts`: 드래그 중이면 `Esc`만 처리하고, 팝업이나 모달이 열려 있으면 처리하지 않음), 상태 표의 줄마다 `Esc` 앞뒤의 상태와 포커스를 단언하는 표 테스트(`ui/states-escape.test.tsx`).
+- 상태 표시줄의 `-- 편집 --` · `-- 영역 --`은 `Interaction`이 아니라 `ChromeState.mode`를 읽습니다. `Interaction`은 가장 안쪽 상태 하나라서, 영역 선택 중에 컨텍스트 메뉴를 열거나 두 키 조합의 첫 키를 누르면 바깥 상태인 영역 선택을 알 수 없기 때문입니다.
+- 키 힌트는 두 키 조합 대기를 보이는 화면이라 `PopupKind`에 없습니다.
 - 읽기 전용은 상태가 아니라 문서와 대상의 성질이라 `Interaction`에 없습니다(6.4).
 
 ### 2.7 알림의 종류
@@ -639,6 +643,9 @@ interface EditorHandle {
   setDocumentSetting(id: string, value: unknown): void;  // 문서 설정을 바꾼다. 내용에 드는 것이면 undo 대상 (W5)
   startBlockDrag(kind: ToolbarBlockKind, event: PointerEvent): void;  // 툴바나 컨텍스트 메뉴의 띠의 블록 아이콘에서 드래그를 시작 (4px 넘게 움직인 뒤)
   previewInsert(preview: InsertPreview | null): void;  // 컨텍스트 메뉴의 블록 아이콘이 블록을 넣을 위치를 다이어그램에 표시한다. null이면 지운다 → 1장
+  interaction(): Interaction;                    // 지금의 조작 상태, 가장 안쪽 하나 (2.6)
+  openOverlay(overlay: PopupKind | ModalKind): void;   // 주변 UI가 팝업이나 모달을 열었다 (2.6)
+  closeOverlay(overlay: PopupKind | ModalKind): void;  // 닫았다
   focus(): void;                                 // 키보드 포커스를 다이어그램에, 편집 중이면 인라인 에디터에 (모달을 닫은 뒤)
   hoverKeyHint(index: number | null): void;      // 포인터가 키 힌트의 줄 위에 있다: 그 줄을 고른다 (null은 벗어남, 고른 줄은 그대로 → K5)
   runKeyHint(index: number): void;               // 키 힌트의 줄을 클릭했다: 그 줄의 둘째 키를 누른 것과 같다

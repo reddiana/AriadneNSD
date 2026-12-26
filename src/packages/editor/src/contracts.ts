@@ -5,6 +5,7 @@ import type { Subsetter } from '@ariadne-nsd/fonts';
 
 import type { Message, NoticeKind } from './i18n/messages';
 import type { EditorState } from './state/editor-state';
+import type { Interaction, OverlayKind } from './state/interaction';
 import type { SelectionKind } from './state/selection';
 
 // Required interfaces: the shell implements these and passes them in.
@@ -403,6 +404,18 @@ export interface EditorHandle {
    * a drop place (UX CM2). `null` takes the mark away.
    */
   previewInsert(preview: InsertPreview | null): void;
+  /**
+   * The state of the interaction now, the innermost one (03-editor 2.6). Read it when it is
+   * needed: nothing tells that it changed.
+   */
+  interaction(): Interaction;
+  /**
+   * The surrounding UI tells that it opened a popup or a modal, and with `closeOverlay` that it
+   * closed it. The canvas takes no keys in between. The editor's own (`dialog`, `picker`) are
+   * known without it.
+   */
+  openOverlay(overlay: OverlayKind): void;
+  closeOverlay(overlay: OverlayKind): void;
   /** Gives the keyboard focus to the diagram (after a dialog closes). */
   focus(): void;
   /** The pointer is over a row of the key hint (`null`: it left); the row becomes the chosen one. */

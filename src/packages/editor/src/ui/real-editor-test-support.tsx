@@ -91,5 +91,22 @@ export function openEditor(blocks: ReadonlyArray<Block>) {
       selectedBlocks(indexDoc(handle.state().doc.content), handle.state().selection),
     notice: (): unknown => handle.chromeState().notice?.message,
     isOnCanvas: (): boolean => document.activeElement === canvas,
+    /** The state of the interaction: its kind, and which popup, modal or drag it is. */
+    interaction: (): string => {
+      const now = handle.interaction();
+      switch (now.kind) {
+        case 'popup':
+          return `popup ${now.popup}`;
+        case 'modal':
+          return `modal ${now.modal}`;
+        case 'drag':
+          return `drag ${now.what}`;
+        case 'edit':
+        case 'pendingKeys':
+        case 'range':
+        case 'select':
+          return now.kind;
+      }
+    },
   };
 }

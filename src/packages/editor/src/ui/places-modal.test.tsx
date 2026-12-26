@@ -105,6 +105,23 @@ describe('the open · save modal', () => {
     expect(places.answers).toEqual([null]);
   });
 
+  it('T-3704: 03-editor 2.6: the engine is told while the modal is open, and for the modal under it only when that shows', async () => {
+    const engine = fakeEngine([]);
+    const places = fakeHost();
+    renderApp(engine, { places: places.host });
+    act(() => {
+      engine.handle.commands.run('help.about');
+    });
+    expect(engine.overlays).toEqual(['about']);
+    places.ask({ side: 'computer' });
+    await screen.findByRole('tab', { name: 'This Browser' });
+    expect(engine.overlays).toEqual(['places']);
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    expect(engine.overlays).toEqual(['about']);
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    expect(engine.overlays).toEqual([]);
+  });
+
   it('T-0925 · UX BS3: the browser side lists name, modified and size, with the first row selected', async () => {
     await openModal({ currentKey: 'k2' });
     const grid = screen.getByRole('grid', { name: 'Documents in this browser' });

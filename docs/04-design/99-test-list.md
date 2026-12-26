@@ -18,15 +18,15 @@ status: 생성됨
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 513 | - | 565 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 393 | - | 430 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 90 | 206 | - | 319 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 394 | - | 431 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 92 | 207 | - | 322 |
 | [[#5. 파일\|파일]] | 15 | 227 | 322 | - | 564 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 22 | 30 | - | 52 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 23 | - | 23 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 205 | - | 207 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 87 | 410 | 1745 | 5 | 2247 |
+| 합계 | 87 | 412 | 1747 | 5 | 2251 |
 
 ## 읽는 법
 
@@ -1026,7 +1026,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 44개, 테스트 430개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 45개, 테스트 431개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1813,6 +1813,16 @@ Esc는 누를 때마다 한 단계 바깥, 선택한 것을 담은 블록을 선
 
 ^t-packages-editor-src-session-preview-editing-test-ts
 
+### [단위] `packages/editor/src/state/interaction.test.ts`
+
+The state of the interaction as one value (interaction rules "상태", 03-editor 2.6). Vitest · 테스트 1개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3701 | 03-editor 2.6: each source gives its state, and the innermost of several is the one | - |
+
+^t-packages-editor-src-state-interaction-test-ts
+
 ### [단위] `packages/editor/src/state/selection.test.ts`
 
 선택(03-editor 2). Vitest · 테스트 5개.
@@ -1856,7 +1866,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 38개, 테스트 319개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 38개, 테스트 322개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -2037,7 +2047,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [통합] `packages/editor/src/ui/states-escape.test.tsx`
 
-상태 표의 `Esc` 열(조작 규칙 "상태", S1 · S3). Vitest + happy-dom · 테스트 8개.
+상태 표의 `Esc` 열(조작 규칙 "상태", S1 · S3). Vitest + happy-dom · 테스트 10개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2049,6 +2059,8 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-3605 | 10-screen-layout O5: Esc 한 번은 모달만 취소한다. 선택은 그대로이고 키가 다이어그램으로 돌아온다 | - |
 | T-3606 | 블록이나 새 블록 아이콘을 드래그하는 동안 Esc는 드래그만 취소한다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
 | T-3607 | 다이어그램이나 폭을 드래그하는 동안 Esc는 드래그만 취소한다 | [[ux-decisions\|UX DG1]], [[ux-decisions\|UX LT3]] |
+| T-3702 | 03-editor 2.6: a popup opened over another state is the state, and closing it brings the other back | - |
+| T-3703 | 03-editor 2.6: a question over a modal is the state until it is answered | - |
 
 ^t-packages-editor-src-ui-states-escape-test-tsx
 
@@ -2468,12 +2480,13 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [단위] `packages/editor/src/ui/places-modal.test.tsx`
 
-열기 · 저장 창(R-WEB-09, UX BS1 · BS3 · BS4)과 "브라우저" 딱지(UX BS2). Vitest + happy-dom · 테스트 14개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]], [[ux-decisions|UX BS1]], [[ux-decisions|UX BS2]], [[ux-decisions|UX BS3]].
+열기 · 저장 창(R-WEB-09, UX BS1 · BS3 · BS4)과 "브라우저" 딱지(UX BS2). Vitest + happy-dom · 테스트 15개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]], [[ux-decisions|UX BS1]], [[ux-decisions|UX BS2]], [[ux-decisions|UX BS3]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0923 | 열기는 어디서 열지 묻고, 이 컴퓨터 쪽은 운영체제의 파일 창으로 전달한다 | [[01-requirements#^r-web\|R-WEB-09]], [[ux-decisions\|UX BS1]] |
 | T-0924 | 화살표 키로 두 쪽을 오가고, Esc는 답 없이 닫는다 | [[ux-decisions\|UX BS1]] |
+| T-3704 | 03-editor 2.6: the engine is told while the modal is open, and for the modal under it only when that shows | - |
 | T-0925 | 브라우저 쪽은 이름 · 고친 때 · 크기를 보이고, 첫 줄이 선택되어 있다 | [[ux-decisions\|UX BS3]] |
 | T-0926 | j k와 화살표로 선택하고 끝에서 반대쪽 끝으로 순환하며, Enter와 더블클릭으로 연다 | [[ux-decisions\|UX BS3]], [[ux-decisions\|UX K2]] |
 | T-2917 | 문서 목록은 `j` / `k`를 자판의 위치로 읽고(한글 입력 상태에서도), `Ctrl` · `Alt`와 함께면 읽지 않는다 | [[ux-decisions\|UX K2]] |

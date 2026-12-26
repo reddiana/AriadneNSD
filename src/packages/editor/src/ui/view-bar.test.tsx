@@ -60,6 +60,8 @@ describe('view mode', () => {
     });
     expect(container.querySelector('.ans-context-menu')).toBeNull();
     expect(screen.queryByRole('menu')).toBeNull();
+    // The canvas goes on taking the keys (03-editor 2.6).
+    expect(engine.overlays).toEqual([]);
   });
 
   it('T-0891: without view mode, the editing UI is there', () => {

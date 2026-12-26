@@ -37,6 +37,7 @@ import { createSystemClipboard } from './dom/system-clipboard';
 import type { BlockCommandTitleKey, EditorMessage, Message } from './i18n/messages';
 import { formatMessage } from './i18n/messages';
 import { indexDoc } from './model/doc-index';
+import type { OverlayKind } from './state/interaction';
 import { diagramOf } from './state/selection';
 import { keyBindings } from './input/keys';
 import { cachedFonts, serializeDocument, serializeImage, snapshotDocument } from './save/serialize';
@@ -337,6 +338,15 @@ export function createEditor(options: EditorOptions): EditorHandle {
     });
   };
 
+  /** The popups and modals the surrounding UI has open, the last opened last. */
+  let openedByUi: ReadonlyArray<OverlayKind> = [];
+  /** Those and the editor's own. */
+  const overlays = (): ReadonlyArray<OverlayKind> => [
+    ...openedByUi,
+    ...(picker === null ? [] : (['picker'] as const)),
+    ...(dialog === null ? [] : (['dialog'] as const)),
+  ];
+
   // Saving (03-editor 6, 6.3).
   const saveSource = (): { doc: Doc; kept: KeptSettings; rendering: typeof session.rendering } => ({
     doc: session.state.doc,
@@ -444,6 +454,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
         listener(request);
       }
     },
+    overlays,
     locale,
     appearance: options.appearance,
     isFocusOutlineKept: () => settings.get<boolean>(settingIds.focusOutline) === true,
@@ -626,6 +637,14 @@ export function createEditor(options: EditorOptions): EditorHandle {
     prompt: async (value, initial, promptOptions = {}) => {
       const answer = await ask(value, initial, promptOptions);
       return answer === null || typeof answer === 'string' ? null : answer.text;
+    },
+    interaction: () => view?.interaction() ?? { kind: 'select' },
+    openOverlay: (overlay) => {
+      openedByUi = [...openedByUi, overlay];
+    },
+    closeOverlay: (overlay) => {
+      const at = openedByUi.lastIndexOf(overlay);
+      openedByUi = openedByUi.filter((_, index) => index !== at);
     },
     popupAnchor: () => {
       const at = view?.selectionAnchor() ?? view?.canvasAnchor() ?? { x: 0, y: 0 };

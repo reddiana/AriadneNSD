@@ -18,6 +18,8 @@ import type {
   ContextMenuRequest,
   EditorHandle,
   MenuPlace,
+  ModalKind,
+  PopupKind,
   SettingsStore,
 } from './engine-api';
 import type { ExamplesMode, WelcomeIntro } from './examples-modal';
@@ -42,7 +44,7 @@ import { chromeCss } from './styles';
 import { Toolbar } from './toolbar';
 import { ViewBar } from './view-bar';
 import type { Chrome } from './use-engine';
-import { ChromeContext, textOf, useChromeState } from './use-engine';
+import { ChromeContext, textOf, useChromeState, useOverlay } from './use-engine';
 
 /** How many recently run commands the palette puts first. */
 const recentLimit = 8;
@@ -120,8 +122,8 @@ export type ExamplesHost = {
   readonly opensNewFile?: boolean;
 };
 
-type Popup =
-  'palette' | 'shortcuts' | 'preferences' | 'documentSettings' | 'about' | 'whatsNew' | 'examples';
+/** The popup and the modals this component opens itself. One is open at a time. */
+type OwnOverlay = Extract<PopupKind, 'palette'> | Exclude<ModalKind, 'dialog' | 'places'>;
 
 type UiCommand = {
   readonly id: string;
@@ -129,7 +131,7 @@ type UiCommand = {
   readonly keys: ReadonlyArray<string>;
   readonly menu: MenuPlace;
   /** `manual` opens the user guide, `manualAi` its part on asking an AI (`#ai`), `gallery` the algorithm gallery, `privacy` the privacy policy, in a new tab. */
-  readonly open: Popup | 'manual' | 'manualAi' | 'gallery' | 'privacy';
+  readonly open: OwnOverlay | 'manual' | 'manualAi' | 'gallery' | 'privacy';
 };
 
 // Group 90 puts these after the engine's own groups of the same menu (03-editor 5.1).
@@ -254,7 +256,7 @@ export function EditorApp({
   viewMode,
   places,
 }: EditorAppProps): ReactElement {
-  const [popup, setPopup] = useState<Popup | null>(
+  const [overlay, setOverlay] = useState<OwnOverlay | null>(
     examples?.isFirstVisit === true ? 'examples' : null,
   );
   const [examplesMode, setExamplesMode] = useState<ExamplesMode>(
@@ -290,12 +292,12 @@ export function EditorApp({
     handle.focus();
   }, [handle]);
 
-  const openPopup = useCallback((next: Popup) => {
-    setPopup(next);
+  const openOwn = useCallback((next: OwnOverlay) => {
+    setOverlay(next);
   }, []);
 
-  const closePopup = useCallback(() => {
-    setPopup(null);
+  const closeOwn = useCallback(() => {
+    setOverlay(null);
     // Give the keys back to the diagram, so `j` `k` work again.
     handle.focus();
   }, [handle]);
@@ -306,8 +308,8 @@ export function EditorApp({
       examples?.onWelcomed();
       setExamplesMode('menu');
     }
-    closePopup();
-  }, [closePopup, examples, examplesMode]);
+    closeOwn();
+  }, [closeOwn, examples, examplesMode]);
 
   // Help › Examples… (also the toolbar's "예제") and one command per example (palette), R-EDIT-25.
   useEffect(() => {
@@ -322,7 +324,7 @@ export function EditorApp({
         when: () => true,
         run: () => {
           setExamplesMode('menu');
-          setPopup('examples');
+          setOverlay('examples');
         },
       },
       ...exampleList.map((example): CommandSpec => ({
@@ -364,7 +366,7 @@ export function EditorApp({
           else if (command.open === 'privacy') window.open(privacyUrl, '_blank', 'noopener');
           else if (command.open === 'manualAi') {
             window.open(`${manualUrl}#ai`, '_blank', 'noopener');
-          } else openPopup(command.open);
+          } else openOwn(command.open);
         },
       };
       return handle.commands.register(spec);
@@ -372,7 +374,7 @@ export function EditorApp({
     return () => {
       for (const remove of unregister) remove();
     };
-  }, [handle, locale, manualUrl, galleryUrl, privacyUrl, hasWhatsNew, openPopup]);
+  }, [handle, locale, manualUrl, galleryUrl, privacyUrl, hasWhatsNew, openOwn]);
 
   const chrome = useMemo<Chrome>(
     () => ({
@@ -393,22 +395,22 @@ export function EditorApp({
     [handle, locale, formatMessage],
   );
 
-  function popupContent(): ReactElement | null {
-    switch (popup) {
+  function ownContent(): ReactElement | null {
+    switch (overlay) {
       case null:
         return null;
       case 'palette':
-        return <CommandPalette recent={recent} onClose={closePopup} />;
+        return <CommandPalette recent={recent} onClose={closeOwn} />;
       case 'shortcuts':
-        return <ShortcutsModal onClose={closePopup} />;
+        return <ShortcutsModal onClose={closeOwn} />;
       case 'preferences':
-        return <PreferencesModal settings={settings} onClose={closePopup} />;
+        return <PreferencesModal settings={settings} onClose={closeOwn} />;
       case 'documentSettings':
-        return <DocumentSettingsModal onClose={closePopup} />;
+        return <DocumentSettingsModal onClose={closeOwn} />;
       case 'about':
-        return <AboutModal onClose={closePopup} />;
+        return <AboutModal onClose={closeOwn} />;
       case 'whatsNew':
-        return <WhatsNewModal onClose={closePopup} />;
+        return <WhatsNewModal onClose={closeOwn} />;
       case 'examples':
         return (
           <ExamplesModal
@@ -435,7 +437,12 @@ export function EditorApp({
     }
   }
 
-  const content = popupContent();
+  // A question or the open · save window hides them until it is answered.
+  const shownOwn = dialog === null && placesRequest === null ? overlay : null;
+  useOverlay(handle, shownOwn);
+  useOverlay(handle, places && placesRequest ? 'places' : null);
+  useOverlay(handle, contextMenu && !viewMode ? 'contextMenu' : null);
+
   return (
     <ChromeContext.Provider value={chrome}>
       <div
@@ -477,15 +484,15 @@ export function EditorApp({
             <DialogModal key={dialog.id} dialog={dialog} />
           </div>
         )}
-        {!dialog && !placesRequest && content && (
+        {shownOwn && (
           <div
             className="ans-backdrop"
-            data-kind={popup}
+            data-kind={overlay}
             onPointerDown={(event) => {
-              if (event.target === event.currentTarget) closePopup();
+              if (event.target === event.currentTarget) closeOwn();
             }}
           >
-            {content}
+            {ownContent()}
           </div>
         )}
       </div>

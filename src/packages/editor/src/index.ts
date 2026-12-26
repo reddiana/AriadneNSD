@@ -54,6 +54,7 @@ export { installStyles } from './dom/styles';
 // State and selection (03-editor 2).
 export type { Caret, EditField, Editing, EditorState } from './state/editor-state';
 export { clampZoom, zoomRange } from './state/editor-state';
+export type { DragKind, Interaction, ModalKind, OverlayKind, PopupKind } from './state/interaction';
 export type { SeqRef, Selection, SelectionKind } from './state/selection';
 
 // Messages (coding guide 8). The UI and the shells format the editor's messages with these.

@@ -15,7 +15,7 @@ import type { Chrome } from './use-engine';
 
 /** The product name on the menu bar. A name, so it is not translated. */
 const productName = 'AriadneNSD';
-import { useChrome, useCommands, useDocStatus } from './use-engine';
+import { useChrome, useCommands, useDocStatus, useOverlay } from './use-engine';
 
 function dropdownItems(entries: ReadonlyArray<MenuEntry>, text: Chrome['text']): DropdownItem[] {
   return entries.map((entry) =>
@@ -84,6 +84,7 @@ export function MenuBar(): ReactElement {
     handle.focus(); // like the other popups: `j` `k` work on the diagram again
   }, [close, handle]);
   useCloseMenu(rootRef, open !== null, close, closeByKey);
+  useOverlay(handle, open === null ? null : 'menuBar');
 
   function button(menu: MenuId | 'all', title: ReactElement | string, isIcon = false) {
     const isOpen = open?.menu === menu;

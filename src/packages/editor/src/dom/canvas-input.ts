@@ -14,6 +14,7 @@ import { extendTo } from '../navigation/extend-selection';
 import { toShown } from '../navigation/shown-selection';
 import type { EditorSession } from '../session/session';
 import type { EditField } from '../state/editor-state';
+import type { DragKind, Interaction } from '../state/interaction';
 import type { Selection } from '../state/selection';
 import { foldBlocks, foldPath, selectedBlocks } from '../state/selection';
 import type { CanvasDrag } from './canvas-drag';
@@ -50,6 +51,7 @@ export type InputHost = {
   readonly session: EditorSession;
   readonly run: (id: string, args?: unknown) => void;
   readonly contextMenu: (request: ContextMenuRequest) => void;
+  readonly interaction: () => Interaction;
   readonly drag: CanvasDrag;
   /** The width handles on the diagrams' right edges (UX LT3). */
   readonly widthDrag: WidthDrag;
@@ -197,28 +199,24 @@ export class CanvasInput {
     if (event.target !== this.host.canvas) {
       return;
     }
-    if (this.host.drag.current !== null) {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        this.host.drag.endDrag(false);
-      }
-      return;
-    }
-    if (this.host.moveDrag.isDragging) {
-      // Esc puts the diagram back where it was (UX DG1).
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        this.host.moveDrag.end(false);
-      }
-      return;
-    }
-    if (this.host.widthDrag.isDragging) {
-      // Esc puts the width back as it was (UX LT3).
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        this.host.widthDrag.end(false);
-      }
-      return;
+    const interaction = this.host.interaction();
+    switch (interaction.kind) {
+      case 'drag':
+        // Only Esc: it puts everything back where it was (UX DG1, LT3).
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          this.cancelDrag(interaction.what);
+        }
+        return;
+      case 'popup':
+      case 'modal':
+        // What is open takes the keys, wherever the focus is (S3).
+        return;
+      case 'edit':
+      case 'pendingKeys':
+      case 'range':
+      case 'select':
+        break;
     }
     if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
       // The context menu from the keyboard opens at the selection (or the canvas corner).
@@ -236,6 +234,20 @@ export class CanvasInput {
       if (after.selection === null && after.editing === null && after.pendingKeys === null) {
         this.flashFocus();
       }
+    }
+  }
+
+  private cancelDrag(what: DragKind): void {
+    switch (what) {
+      case 'blocks':
+        this.host.drag.endDrag(false);
+        return;
+      case 'diagram':
+        this.host.moveDrag.end(false);
+        return;
+      case 'width':
+        this.host.widthDrag.end(false);
+        return;
     }
   }
 

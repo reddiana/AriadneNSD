@@ -21,7 +21,7 @@ import { Dropdown } from './dropdown';
 import type { ToolbarBlockKind } from './engine-api';
 import { BlockIcon, hasStrokeIcon, StrokeIcon, WrapIcon } from './icons';
 import { displayKey, menuKey } from './keys';
-import { useChrome, useChromeState, useCommands } from './use-engine';
+import { useChrome, useChromeState, useCommands, useOverlay } from './use-engine';
 
 /** How far the pointer must move before a press on a block icon becomes a drag (03-editor 3.2). */
 const dragThreshold = 4;
@@ -175,9 +175,10 @@ export function DropdownButton({
     setOpen(null);
   }).current;
   useOutsideClose(rootRef, open !== null, close);
+  const isDimmed = isDimmedWhenNoneApply && commands.every((command) => !command.isEnabled);
+  useOverlay(handle, open === null || isDimmed || commands.length === 0 ? null : 'toolbarList');
   const first = commands[0];
   if (first === undefined) return null;
-  const isDimmed = isDimmedWhenNoneApply && commands.every((command) => !command.isEnabled);
   const items: DropdownItem[] = commands.map((command) => ({
     kind: 'command',
     group: 0,

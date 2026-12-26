@@ -28,6 +28,7 @@ export type {
 } from '../contracts';
 export { blockKindOfCommand, blockKindOrder, blockKindUi, toolbarKinds } from '../block-kind-ui';
 export type { Message } from '../i18n/messages';
+export type { Interaction, ModalKind, OverlayKind, PopupKind } from '../state/interaction';
 export type { SelectionKind } from '../state/selection';
 export type { ContextMenuRequest, Dialog, Picker, PickerItem } from '../contracts';
 
@@ -46,6 +47,9 @@ export type EditorHandle = Pick<
   | 'startBlockDrag'
   | 'previewInsert'
   | 'focus'
+  | 'interaction'
+  | 'openOverlay'
+  | 'closeOverlay'
   | 'hoverKeyHint'
   | 'runKeyHint'
   | 'onContextMenu'
