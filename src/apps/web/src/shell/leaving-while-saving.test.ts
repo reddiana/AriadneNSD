@@ -11,9 +11,10 @@ import {
   serializeModelJson,
 } from '@ariadne-nsd/core';
 import type { EditorHandle, SaveFonts } from '@ariadne-nsd/editor';
-import { createEditor } from '@ariadne-nsd/editor';
-import { afterEach, describe, expect, it } from 'vitest';
+import { createEditor, loadExamples } from '@ariadne-nsd/editor';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { createExampleOpener } from '../examples/open-example';
 import { browserDeflate, writeShareLink } from '../files/share-link';
 import type { BrowserDb } from '../storage/browser-db';
 import { memoryDb } from '../storage/browser-db';
@@ -672,6 +673,24 @@ describe('a share link’s document right after "Edit" (BUG-28)', () => {
     dialog?.answer(null);
     await leaving;
     expect(editor.status()).toMatchObject({ name: 'Shared.ns.svg', dirty: true });
+    // An example too, whose diagrams are fetched first (R-EDIT-25).
+    const openExample = createExampleOpener({
+      load: loadExamples,
+      settings: () => ({ headStyle: 'title', locale: 'en' }),
+      openDocument: shell.openDocument,
+      onFailed: (id, error) => {
+        throw new Error(id, { cause: error });
+      },
+    });
+    const opening = openExample('raft');
+    await vi.waitFor(() => {
+      expect(editor.chromeState().dialog?.message).toContain('“Shared.ns.svg” is a new document');
+    });
+    expect(editor.status().name).toBe('Shared.ns.svg');
+    editor.chromeState().dialog?.dismiss();
+    await opening;
+    expect(editor.status()).toMatchObject({ name: 'Shared.ns.svg', dirty: true });
+    expect(await db.backups()).toHaveLength(1);
   });
 
   it('T-3549 · BUG-28 · UX UM2: saved as a file while viewing, it is not unsaved after "Edit"', async () => {

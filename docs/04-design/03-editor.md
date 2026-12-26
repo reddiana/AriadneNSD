@@ -813,7 +813,7 @@ type ExamplesHost = {
   onWelcomed(): void;               // 환영 모달을 닫았다
   welcomeIntro?(locale: Locale): WelcomeIntro;  // 환영 모달의 맨 위에 놓을 소개 글(웹). 없으면 예제만. 메뉴에서 연 모달에는 없다
   opensNewFile?: boolean;           // 셸이 예제를 새 파일로 연다(Obsidian). 모달의 안내가 바뀌고 "빈 문서" · "파일 열기…" 카드가 없다
-  thumbnailUrl?(id: string, locale: Locale): string | undefined;  // 미리 렌더링한 썸네일. 없으면 모달이 직접 렌더링
+  thumbnailUrl?(id: string, locale: Locale): string | undefined;  // 미리 렌더링한 썸네일. 없으면 모달이 `loadExamples`로 내용을 받아 직접 렌더링
 };
 type PlaceSide = 'computer' | 'browser';
 type BrowserDocumentInfo = { key: string; name: string; savedAt: number; size: number };

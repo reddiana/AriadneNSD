@@ -10,7 +10,7 @@ import { exampleCommandPrefix, uiCommandIds } from './command-ids';
 import type { MessageFormatter } from './command-view';
 import { defaultFormatter } from './command-view';
 import { CommandPalette } from './command-palette';
-import { examples as exampleList } from '../examples/examples';
+import { exampleList } from '../examples/example-list';
 import { ContextMenu } from './context-menu';
 import type {
   Appearance,
