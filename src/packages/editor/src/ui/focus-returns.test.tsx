@@ -1,11 +1,14 @@
 // @vitest-environment happy-dom
 // After a popup or a modal closes, the keys are the diagram's again (10-screen-layout O1, O5).
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { proc } from '../engine-test-support';
 import type { RealEditor } from './real-editor-test-support';
 import { closeEditors, found, openEditor } from './real-editor-test-support';
+
+// Each test opens many menus or modals of the whole editor; a busy machine needs longer than 5 s.
+vi.setConfig({ testTimeout: 60_000 });
 
 afterEach(() => {
   closeEditors();

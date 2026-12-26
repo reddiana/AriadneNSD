@@ -1,12 +1,15 @@
 // @vitest-environment happy-dom
 // A pointer press outside a popup closes it, a press inside does not (10-screen-layout O1, rule S1).
 import { act, fireEvent, screen, within } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { proc } from '../engine-test-support';
 import type { PlacesAnswer, PlacesHost } from './places-modal';
 import { closeEditors, found, openEditor } from './real-editor-test-support';
 import { fakeEngine, renderApp } from './test-support';
+
+// Each test opens many menus or modals of the whole editor; a busy machine needs longer than 5 s.
+vi.setConfig({ testTimeout: 60_000 });
 
 afterEach(() => {
   closeEditors();

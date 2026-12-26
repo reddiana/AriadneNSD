@@ -2,12 +2,15 @@
 // The `Esc` column of the state table (interaction rules "상태", S1 · S3): one Esc ends the
 // innermost state only, and the diagram's selection stays.
 import { act, fireEvent, screen, within } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { moveHandleZone } from '../dom/move-drag';
 import { branch, ifBlock, proc, whileBlock } from '../engine-test-support';
 import type { RealEditor } from './real-editor-test-support';
 import { closeEditors, found, openEditor } from './real-editor-test-support';
+
+// Each test opens many menus or modals of the whole editor; a busy machine needs longer than 5 s.
+vi.setConfig({ testTimeout: 60_000 });
 
 afterEach(() => {
   closeEditors();

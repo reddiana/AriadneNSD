@@ -1,25 +1,12 @@
-# Mutants no unit test caught, 2026-12-26, code of commit 7a3c481. S: tests run the line but none fails; -: no unit test runs the line.
-# E2E was not run with the mutants. Many lines are equivalent mutants (null guards, clean-up).
+# Mutants no unit test caught, 2026-12-27, after the new tests, app code of commit 7a3c481. S: tests run the line but none fails; -: no unit test runs the line.
+# E2E was not run with the mutants. Many lines are equivalent mutants (null guards, clean-up). 2B: the table test reads the source, so this tool cannot see it; it tells all 91 apart.
 
 == 4B
 
 # packages/editor/src/ui/command-ids.ts
-34 | if ((modifiers.ctrlKey || modifiers.metaKey) && canWrap(kind)) return `block.wrap.${kind}`;
-      S operand→false «modifiers.metaKey»
 41 | return kind !== 'call' && isControlKind(kind satisfies NewBlockKind);
       S operand→true «kind !== 'call'»
       S string changed «'call'»
-
-# packages/editor/src/ui/context-menu-model.ts
-33 | return keys.ctrlKey || keys.metaKey ? 'wrap' : keys.shiftKey ? 'above' : null;
-      S operand→false «keys.metaKey»
-
-# packages/editor/src/ui/context-menu.tsx
-397 | : id.startsWith('block.insertBefore.')
-      S cond→false «id.startsWith('block.insertBefore.')»
-      S string changed «'block.insertBefore.'»
-398 | ? 'above'
-      S string changed «'above'»
 
 == 2B
 
@@ -224,15 +211,12 @@
 == 3B
 
 # apps/web/src/files/web-document-store.ts
-115 | if (this.#origin.kind === 'browser') {
-      S cond→true «this.#origin.kind === 'browser'»
 138 | if (!this.#hasWritePermission) {
       S cond→true «!this.#hasWritePermission»
 150 | this.#isQuiet = false;
       S statement removed
       S false→true «false»
 176 | if (this.canWriteInPlace || (this.isNew && this.#host.chooseSavePlace !== undefined)) {
-      S operand→true «this.isNew»
       S operand→true «this.#host.chooseSavePlace !== undefined»
 230 | this.#hasWritePermission = true;
       S statement removed
@@ -241,28 +225,16 @@
       S operand→true «this.handle === handle»
 250 | this.#hasWritePermission = false;
       S statement removed
-      S false→true «false»
 255 | if (error instanceof DOMException && error.name === 'NotAllowedError') {
       S operand→true «error instanceof DOMException»
       S operand→true «error.name === 'NotAllowedError'»
-256 | this.#hasWritePermission = false;
-      S statement removed
-      S false→true «false»
-262 | this.#hasWritePermission = true;
-      S statement removed
-      S true→false «true»
 288 | const isRenamed = key === previousKey && this.#name !== nameBefore;
       S operand→true «key === previousKey»
       S operand→true «this.#name !== nameBefore»
 
 # apps/web/src/shell/opening.ts
 77 | if (origin.kind === 'handle' && entry.source.kind === 'handle') {
-      S operand→true «origin.kind === 'handle'»
       S operand→true «entry.source.kind === 'handle'»
-81 | } else if (origin.kind === 'copy' && entry.source.kind === 'copy' && entry.name === name) {
-      S operand→true «origin.kind === 'copy'»
-      S operand→true «entry.source.kind === 'copy'»
-      S operand→true «entry.name === name»
 102 | notices.show(text('notice.readFailed', { name }), 'warn');
       - statement removed
 103 | return false;
@@ -273,13 +245,6 @@
       S false→true «false»
 135 | if (imported) {
       S cond→true «imported»
-165 | if (state.pendingNotice !== null) {
-      S cond→true «state.pendingNotice !== null»
-      S cond→false «state.pendingNotice !== null»
-166 | notices.show(state.pendingNotice, 'info');
-      - statement removed
-167 | state.pendingNotice = null;
-      - statement removed
 183 | origin.kind === 'handle'
       S cond→true «origin.kind === 'handle'»
 200 | if (editor === null) {
@@ -288,41 +253,18 @@
       S statement removed
 223 | state.autosave.dispose();
       S statement removed
-225 | state.lastRevision = -1;
-      S statement removed
-231 | ...(readOnlyReason === undefined ? {} : { readOnlyReason }),
-      S cond→false «readOnlyReason === undefined»
 232 | ...(restored === undefined ? {} : { restored }),
       S cond→false «restored === undefined»
 233 | ...(doc === undefined ? {} : { doc }),
       S cond→false «doc === undefined»
-243 | state.pendingNotice = null;
-      S statement removed
-244 | deps.onStatus(editor.status());
-      S statement removed
-253 | if (state.editor === null) {
-      S cond→false «state.editor === null»
 258 | backup.cancel();
       S statement removed
-263 | return status.dirty && !status.readOnly && leave === 'keep'
-      S operand→true «!status.readOnly»
 276 | if (editor === null || !state.store.isNew) {
       S operand→false «editor === null»
-280 | if (!status.dirty || status.readOnly) {
-      S operand→false «status.readOnly»
-298 | state.isNextSaveToBrowser = false;
-      S statement removed
-      S false→true «false»
 309 | if (state.editor === null) {
       S cond→false «state.editor === null»
 352 | isDownload: false,
       S false→true «false»
-354 | if (answer === null || answer.kind === 'save') {
-      S operand→false «answer.kind === 'save'»
-363 | deps.rememberSide('computer');
-      S statement removed
-415 | if (item === undefined) {
-      S cond→false «item === undefined»
 419 | const handlePromise = options.canWriteInPlace ? droppedHandle(item) : null;
       S cond→true «options.canWriteInPlace»
 425 | } else if (file !== null) {
@@ -331,13 +273,10 @@
 # apps/web/src/shell/status.ts
 40 | return opened.ok ? serializeModelJson(opened.value.doc, opened.value.kept) : null;
       S cond→true «opened.ok»
-50 | if (status.revision !== state.lastRevision) {
-      S cond→true «status.revision !== state.lastRevision»
 51 | state.lastRevision = status.revision;
       S statement removed
 52 | if (status.dirty && !status.readOnly) {
       S operand→true «status.dirty»
-      S operand→true «!status.readOnly»
 54 | if (isAutosaveOn()) {
       S cond→true «isAutosaveOn()»
 69 | if (showsPageTitle && state.store === firstStore && !status.dirty) {
@@ -345,11 +284,9 @@
       S operand→true «state.store === firstStore»
       S operand→true «!status.dirty»
 71 | if (status.revision === firstRevision && options.pageTitle !== undefined) {
-      S operand→true «status.revision === firstRevision»
       S operand→true «options.pageTitle !== undefined»
 75 | showsPageTitle = false;
       S statement removed
-      S false→true «false»
 81 | state.store.place === 'browser' || (options.canWriteInPlace && state.store.handle !== null);
       S operand→true «options.canWriteInPlace»
       S operand→true «state.store.handle !== null»
@@ -363,39 +300,13 @@
       S cond→false «handle === null»
 106 | if (editor === null || !editor.status().dirty || state.isReadOnly || !isAutosaveOn()) {
       S operand→false «editor === null»
-      S operand→false «!editor.status().dirty»
       S operand→false «state.isReadOnly»
-      S operand→false «!isAutosaveOn()»
-109 | if (!(await store.canAutosave())) {
-      S cond→false «!(await store.canAutosave())»
-113 | if (state.store !== store) {
-      S cond→false «state.store !== store»
-122 | if (state.store === store) {
-      S cond→true «state.store === store»
-135 | state.autosave.resume();
-      S statement removed
 138 | if (written.key !== written.previousKey) {
       S cond→true «written.key !== written.previousKey»
-      S cond→false «written.key !== written.previousKey»
-139 | deleting.push(db.deleteBackup(written.key));
-      S statement removed
-140 | deps.lock.rename(written.previousKey, written.key);
-      S statement removed
 142 | await Promise.all(deleting);
       S statement removed
-151 | written.isBrowser === true
-      S cond→true «written.isBrowser === true»
 153 | : written.handle === undefined
-      S cond→true «written.handle === undefined»
       S cond→false «written.handle === undefined»
-168 | if (key !== previousKey && key !== state.store.key) {
-      S operand→true «key !== state.store.key»
-169 | await db.deleteBackup(key);
-      S statement removed
-171 | if (left === undefined || previousKey === state.store.key) {
-      S operand→false «left === undefined»
-178 | await db.putBackup({ key, name, snapshot, savedAt, ...(handle ? { handle } : {}) });
-      S cond→true «handle»
 
 # apps/web/src/shell/share-view.ts
 64 | viewListeners.delete(listener);
@@ -403,13 +314,7 @@
 108 | if (editor === null) {
       S cond→false «editor === null»
 159 | if (!state.isViewing || editor === null) {
-      S operand→false «!state.isViewing»
       S operand→false «editor === null»
-164 | state.isReadOnly = false;
-      S statement removed
-      S false→true «false»
-165 | state.readOnlyReason = undefined;
-      S statement removed
 
 # packages/editor/src/ui/menu-bar.tsx
 51 | if (!isOpen) return;
@@ -469,12 +374,8 @@
       S cond→false «this.current.mode === 'visual'»
 103 | selection: selection === null ? null : selection.kind,
       S cond→true «selection === null»
-109 | this.setState(this.current);
-      S statement removed
 122 | return true;
       S true→false «true»
-125 | this.isAfterEditEsc = false;
-      S statement removed
 132 | if (stroke === 'Enter') {
       S cond→true «stroke === 'Enter'»
 133 | const row = this.hintIndexValue === null ? undefined : this.hintRows()[this.hintIndexValue];
@@ -510,7 +411,6 @@
       S true→false «true»
 227 | if (this.current.pendingKeys === null && (stroke === 'v' || stroke === 'V')) {
       S operand→true «this.current.pendingKeys === null»
-      S operand→false «stroke === 'V'»
 229 | return true;
       S true→false «true»
 234 | selection: selection === null ? null : selection.kind,
@@ -524,15 +424,9 @@
       S cond→false «selection === null»
 266 | if (this.current.selection === null) {
       S cond→false «this.current.selection === null»
-274 | this.isEscArmed = false;
-      S statement removed
-      S false→true «false»
 281 | this.isAfterEditEsc = false;
       S statement removed
-      S false→true «false»
 288 | this.session.clearNotice();
-      S statement removed
-295 | this.isEscArmed = false;
       S statement removed
 300 | this.clearHintTimer();
       S statement removed
@@ -544,17 +438,10 @@
       S statement removed
 307 | if (this.current.pendingKeys === first) {
       S cond→true «this.current.pendingKeys === first»
-309 | this.touch();
-      S statement removed
 317 | this.clearHintTimer();
       S statement removed
-320 | if (this.current.pendingKeys !== null) {
-      S cond→true «this.current.pendingKeys !== null»
 327 | if (this.hintTimer !== null) {
       S cond→true «this.hintTimer !== null»
-      S cond→false «this.hintTimer !== null»
-328 | this.options.timers.clear(this.hintTimer);
-      S statement removed
 329 | this.hintTimer = null;
       S statement removed
 
@@ -570,10 +457,6 @@
 276 | hadPlaces.current = false;
       S statement removed
       S false→true «false»
-290 | handle.focus();
-      S statement removed
-300 | handle.focus();
-      S statement removed
 305 | if (examplesMode === 'welcome') {
       S cond→true «examplesMode === 'welcome'»
 307 | setExamplesMode('menu');
@@ -601,23 +484,16 @@
       S statement removed
 384 | setRecent((previous) =>
       S statement removed
-389 | handle.focus();
-      S statement removed
 460 | {contextMenu && !viewMode && (
       S operand→true «!viewMode»
 464 | {places && placesRequest && (
       S operand→true «places»
 469 | if (event.target === event.currentTarget && !dialog) places.answer(null);
-      S operand→true «event.target === event.currentTarget»
       S operand→true «!dialog»
 480 | {!dialog && !placesRequest && content && (
       S operand→true «!dialog»
       S operand→true «!placesRequest»
       S operand→true «content»
-485 | if (event.target === event.currentTarget) closePopup();
-      - cond→true «event.target === event.currentTarget»
-      - cond→false «event.target === event.currentTarget»
-      - statement removed
 
 # packages/editor/src/create-editor.ts
 179 | if (session.state.editing !== null && view !== null) {
@@ -625,58 +501,19 @@
       S operand→true «view !== null»
 180 | session.commitEditing(view.editorText());
       S statement removed
-199 | ...(session.state.readOnly && readOnlyReason !== undefined ? { readOnlyReason } : {}),
-      S operand→true «session.state.readOnly»
-      S operand→true «readOnlyReason !== undefined»
-208 | next.name !== lastStatus.name ||
-      S operand→false «next.name !== lastStatus.name»
-210 | next.readOnly !== lastStatus.readOnly ||
-      S operand→false «next.readOnly !== lastStatus.readOnly»
-211 | next.readOnlyReason !== lastStatus.readOnlyReason ||
-      S operand→false «next.readOnlyReason !== lastStatus.readOnlyReason»
-212 | next.revision !== lastStatus.revision ||
-      S operand→false «next.revision !== lastStatus.revision»
-213 | next.place !== lastStatus.place
-      S operand→false «next.place !== lastStatus.place»
-215 | lastStatus = next;
-      S statement removed
-267 | emitChrome();
-      S statement removed
-268 | view?.focus();
-      S statement removed
 292 | ...(buttons.second === undefined
       S cond→false «buttons.second === undefined»
-301 | emitChrome();
-      S statement removed
 315 | picker?.choose(null);
       S statement removed
 327 | if (picker?.id !== id) {
       S cond→false «picker?.id !== id»
-331 | emitChrome();
-      S statement removed
-332 | view?.focus();
-      S statement removed
 333 | resolve(index !== null && index >= 0 && index < items.length ? index : null);
       S operand→true «index !== null»
       S operand→true «index >= 0»
-336 | emitChrome();
-      S statement removed
-352 | if (!isQuiet) {
-      S cond→true «!isQuiet»
-365 | if (result.message === undefined) {
-      S cond→true «result.message === undefined»
-368 | session.notifyMessage(result.message, 'warn');
-      - statement removed
-491 | readOnlyReason = opened.readOnlyReason;
-      S statement removed
 502 | emitStatus();
       S statement removed
 540 | readOnlyReason = readOnly ? reason : undefined;
-      S statement removed
       S cond→true «readOnly»
-      S cond→false «readOnly»
-542 | emitStatus();
-      S statement removed
 642 | picker?.choose(null);
       S statement removed
 643 | contextMenuListeners.clear();
@@ -684,10 +521,6 @@
 644 | stopSettings();
       S statement removed
 645 | view?.dispose();
-      S statement removed
-646 | view = null;
-      S statement removed
-647 | session.dispose();
       S statement removed
 648 | statusListeners.clear();
       S statement removed
@@ -702,17 +535,8 @@
       S cond→false «this.focusFlash !== null»
 192 | clearTimeout(this.focusFlash);
       S statement removed
-209 | if (event.key === 'Escape') {
-      S cond→true «event.key === 'Escape'»
-210 | event.preventDefault();
-      S statement removed
-217 | if (event.key === 'Escape') {
-      S cond→true «event.key === 'Escape'»
-218 | event.preventDefault();
-      S statement removed
 223 | if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
       S operand→true «event.shiftKey»
-      S operand→true «event.key === 'F10'»
 225 | event.preventDefault();
       S statement removed
 230 | if (stroke !== null && this.session.handleKey(stroke)) {
@@ -828,18 +652,12 @@
       S statement removed
 160 | this.moveDrag(e.clientX, e.clientY);
       S statement removed
-181 | if (e.key === 'Escape') {
-      S cond→true «e.key === 'Escape'»
-183 | e.stopPropagation();
-      S statement removed
 187 | { signal: stop.signal, capture: true },
       S true→false «true»
 198 | this.endDrag(false);
       S statement removed
       S false→true «false»
 199 | this.host.clearHover();
-      S statement removed
-283 | drag.stop?.abort();
       S statement removed
 284 | if (drag.scrollFrame !== null) {
       S cond→true «drag.scrollFrame !== null»
@@ -860,47 +678,29 @@
       S cond→false «box === undefined»
 171 | return false;
       - false→true «false»
-183 | this.host.canvas.classList.add('ans-on-move-handle', 'ans-is-moving');
-      S statement removed
 184 | this.host.canvas.setPointerCapture(event.pointerId);
       S statement removed
 185 | this.host.schedule();
       S statement removed
-186 | return true;
-      S true→false «true»
 224 | if (held === null) {
       S cond→false «held === null»
-228 | this.host.canvas.classList.remove('ans-is-moving');
-      S statement removed
-229 | this.host.canvas.classList.toggle('ans-on-move-handle', this.onHandle !== null);
-      S statement removed
 230 | if (isCommit && held.places !== null && differs(startPlaces(held.starts), held.places)) {
       S operand→true «differs(startPlaces(held.starts), held.places)»
 235 | this.host.schedule();
       S statement removed
 
 # packages/editor/src/dom/width-drag.ts
-123 | if (session.state.readOnly) {
-      S cond→false «session.state.readOnly»
 133 | if (diagram === null || box === null) {
       S operand→false «diagram === null»
       S operand→false «box === null»
 143 | hasMoved: false,
       S false→true «false»
-145 | this.host.canvas.classList.add('ans-on-width-handle');
-      S statement removed
 146 | this.host.canvas.setPointerCapture(event.pointerId);
       S statement removed
 147 | this.host.schedule();
       S statement removed
-148 | return true;
-      S true→false «true»
 178 | if (held === null) {
       S cond→false «held === null»
-182 | this.host.dragLabel.classList.add('ans-is-hidden');
-      S statement removed
-183 | this.host.canvas.classList.toggle('ans-on-width-handle', this.onHandle !== null);
-      S statement removed
 184 | if (isCommit && held.hasMoved) {
       S operand→true «held.hasMoved»
 189 | this.host.schedule();
@@ -983,12 +783,9 @@
 # packages/editor/src/ui/context-menu.tsx
 138 | if (event.target instanceof Node && rootRef.current?.contains(event.target) === false)
       S operand→true «event.target instanceof Node»
-139 | onClose();
-      - statement removed
 153 | if (event.type === 'keydown' && event.key === 'Escape' && isOutside) {
       S operand→true «event.type === 'keydown'»
       S operand→true «event.key === 'Escape'»
-      S operand→true «isOutside»
 154 | event.preventDefault();
       S statement removed
 155 | event.stopPropagation();
@@ -1004,9 +801,6 @@
       S operand→true «at.getAttribute('aria-expanded') === 'true'»
 212 | } else if (key === 'ArrowRight' && at.getAttribute('aria-haspopup') === 'menu') {
       S operand→true «key === 'ArrowRight'»
-213 | setSubmenu({ row: at.dataset.row ?? '', isFocused: true });
-      - statement removed
-      - true→false «true»
 214 | } else if (key === 'ArrowRight' || key === 'ArrowLeft') {
       S operand→false «key === 'ArrowLeft'»
 216 | const step = key === 'ArrowRight' ? 1 : -1;
@@ -1030,10 +824,6 @@
       - operand→true «rootRef.current»
 37 | event.target instanceof Node &&
       - operand→true «event.target instanceof Node»
-38 | !rootRef.current.contains(event.target)
-      - operand→true «!rootRef.current.contains(event.target)»
-40 | picker.choose(null);
-      - statement removed
 64 | } else if (typed !== null && /^[1-9]$/.test(typed) && Number(typed) <= picker.items.length) {
       S operand→true «typed !== null»
       S operand→true «/^[1-9]$/.test(typed)»
@@ -1045,9 +835,6 @@
 150 | if (root.current && event.target instanceof Node && !root.current.contains(event.target))
       - operand→true «root.current»
       - operand→true «event.target instanceof Node»
-      - operand→true «!root.current.contains(event.target)»
-151 | close();
-      - statement removed
 
 # packages/editor/src/ui/command-palette.tsx
 61 | if (rows.length === 0) break;
@@ -1073,6 +860,3 @@
       S cond→false «!list»
 140 | event.preventDefault();
       S statement removed
-141 | event.stopPropagation();
-      S statement removed
-
