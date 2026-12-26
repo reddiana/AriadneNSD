@@ -37,7 +37,7 @@
     },
     {
       "id": "web",
-      "about": "사이트의 /app/. 갤러리(/gallery/)도 사이트의 일부라 그 코드가 범위에 든다. 사용법(apps/manual)과 개인정보 처리방침(apps/web/privacy)은 글이라 범위 밖",
+      "about": "사이트의 맨 위(/). 갤러리(/gallery/)도 사이트의 일부라 그 코드가 범위에 든다. 사용법(apps/manual)과 개인정보 처리방침(apps/web/privacy)은 글이라 범위 밖",
       "versionFiles": ["src/apps/web/package.json"],
       "scope": [
         "src/apps/web/{src,guide}/**",
