@@ -341,7 +341,7 @@ function jsonLd(page, body, title, description, source) {
   return safeJson({ '@context': 'https://schema.org', '@graph': graph });
 }
 
-function render(page, body, css, source) {
+function render(page, body, css, script, source) {
   const t = text[page.lang];
   const part = parts[page.part];
   const isTutorial = page.part === 'tutorial';
@@ -405,7 +405,7 @@ ${body.trim()}
 <footer class="foot">
 ${made}<p><a href="${page.app}">${escapeHtml(t.editor)}</a>${tutorialFoot} · <a href="${page.gallery}">${escapeHtml(t.gallery)}</a> · <a href="${page.manual}">${escapeHtml(t.guide)}</a> · <a href="${github}">GitHub</a> · <a href="${page.privacy}">${escapeHtml(t.privacy)}</a></p>
 </footer>
-<!-- Cloudflare Web Analytics: counts page views without cookies. Loaded only on the real site, never on localhost or in tests. -->
+${script === '' ? '' : `<script>\n${script.trim()}\n</script>\n`}<!-- Cloudflare Web Analytics: counts page views without cookies. Loaded only on the real site, never on localhost or in tests. -->
 <script>
   // ?nocount keeps this browser out of the count, ?count counts it again (06-web 5.2).
   var cfOff = false;
@@ -436,6 +436,11 @@ for (const symbol of symbols) checkEntry('symbols.json', symbol, ['files', 'link
 const examples = await readJson(new URL('gallery.json', galleryGenerated));
 for (const example of examples) checkEntry('gallery.json', example, ['name', 'files', 'links']);
 const css = await readFile(new URL('pages/style.css', root), 'utf8');
+// The tutorial's pictures get even lines at any display scale, by the gallery's rule.
+const script = [
+  await readFile(new URL('../gallery/pages/crisp-lines.js', root), 'utf8'),
+  await readFile(new URL('pages/crisp-pictures.js', root), 'utf8'),
+].join('\n');
 
 // Renders every page first, so a bad fragment fails before dist/ is touched.
 const usedExamples = new Set();
@@ -450,7 +455,7 @@ for (const [partName, part] of Object.entries(parts)) {
     }
     const filled = fill(fragment, page, source, symbols, examples, usedExamples);
     const body = partName === 'tutorial' ? withToc(filled, page, source) : filled;
-    const html = render(page, body, css, source);
+    const html = render(page, body, css, partName === 'tutorial' ? script : '', source);
     if (html.includes('{{')) throw new Error(`${source}: a "{{" is left in the page`);
     pagesOut.push({ page, html });
   }

@@ -55,3 +55,13 @@ function snapCrispStroke(shape, scale) {
   const snapped = crispStrokeWidth(width, scale);
   shape.style.strokeWidth = snapped === width ? '' : `${String(snapped)}px`;
 }
+
+/**
+ * Moves the drawing by a twentieth of a pixel. At a scale such as 120% an edge can fall exactly
+ * between two device pixels, and a line and the fill beside it then round to different sides, which
+ * makes that line a pixel thicker or thinner. Off the tie, both round the same way.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- the pages' scripts call it
+function avoidPixelTies(svg) {
+  svg.querySelector('g.ans-render')?.setAttribute('transform', 'translate(.55 .55)');
+}
