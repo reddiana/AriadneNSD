@@ -1,4 +1,4 @@
-// The level of every notice of the editor and the web shell, read from the source (N1 of
+// The level of every notice of the editor and the web shell, read from the source (ADR-0067 2B,
 // bureau/test-diagnosis.md). The refactoring will take the level from the key's prefix: this table
 // shows which message then changes its level.
 import { readFileSync, readdirSync } from 'node:fs';

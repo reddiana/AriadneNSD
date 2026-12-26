@@ -216,7 +216,7 @@ describe('keys and focus around a drag', () => {
     }
   });
 
-  it('T-3623 · UX O1: after a drop and after Esc the focus and the cursor are as before the drag', () => {
+  it('T-3623 · 10-screen-layout O1: after a drop and after Esc the focus and the cursor are as before the drag', () => {
     for (const drag of drags) {
       for (const end of ['drop', 'Esc'] as const) {
         const made = make();

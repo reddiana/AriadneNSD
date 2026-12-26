@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
-// A pointer press outside a popup closes it, a press inside does not (UX O1, rule S1).
+// A pointer press outside a popup closes it, a press inside does not (10-screen-layout O1, rule S1).
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { proc } from '../engine-test-support';
 import type { PlacesAnswer, PlacesHost } from './places-modal';
-import { closeEditors, found, openEditor } from './real-editor-support';
+import { closeEditors, found, openEditor } from './real-editor-test-support';
 import { fakeEngine, renderApp } from './test-support';
 
 afterEach(() => {
@@ -58,7 +58,7 @@ function pressInsideThenOutside(popup: () => Element | null, inside: Element): v
 }
 
 describe('a press outside a popup', () => {
-  it('T-3608 · UX O1: closes a menu bar menu and a toolbar list; a press inside does not', () => {
+  it('T-3608 · 10-screen-layout O1: closes a menu bar menu and a toolbar list; a press inside does not', () => {
     const editor = onB();
     fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
     const edit = () => screen.queryByRole('menu', { name: 'Edit' });
@@ -73,7 +73,7 @@ describe('a press outside a popup', () => {
     expect(editor.selected()).toEqual(['b']);
   });
 
-  it('T-3609 · UX O1: closes a picker menu without choosing; a press on its title does not', () => {
+  it('T-3609 · 10-screen-layout O1: closes a picker menu without choosing; a press on its title does not', () => {
     const editor = onB();
     const before = editor.handle.state().doc.content;
     editor.run('block.insert.call');
@@ -84,7 +84,7 @@ describe('a press outside a popup', () => {
     expect(editor.selected()).toEqual(['b']);
   });
 
-  it('T-3610 · UX O1: closes the context menu; a press inside does not', () => {
+  it('T-3610 · 10-screen-layout O1: closes the context menu; a press inside does not', () => {
     const editor = onB();
     editor.press('F10', { shiftKey: true });
     const popup = () => screen.queryByRole('menu', { name: 'Context menu' });
@@ -92,7 +92,7 @@ describe('a press outside a popup', () => {
     expect(editor.selected()).toEqual(['b']);
   });
 
-  it('T-3611 · UX O1 · UX O6: closes the command palette by its backdrop; a press inside does not, and a question stays', () => {
+  it('T-3611 · 10-screen-layout O1 · O6: closes the command palette by its backdrop; a press inside does not, and a question stays', () => {
     const editor = onB();
     editor.press('p', { ctrlKey: true, shiftKey: true });
     const palette = () => screen.queryByRole('combobox');

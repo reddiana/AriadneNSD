@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
-// After a popup or a modal closes, the keys are the diagram's again (UX O1, O5).
+// After a popup or a modal closes, the keys are the diagram's again (10-screen-layout O1, O5).
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { proc } from '../engine-test-support';
-import type { RealEditor } from './real-editor-support';
-import { closeEditors, found, openEditor } from './real-editor-support';
+import type { RealEditor } from './real-editor-test-support';
+import { closeEditors, found, openEditor } from './real-editor-test-support';
 
 afterEach(() => {
   closeEditors();
@@ -64,7 +64,7 @@ const hasMenu = (): boolean => screen.queryByRole('menu') !== null;
 const button = (name: string | RegExp): HTMLElement => screen.getByRole('button', { name });
 
 describe('the focus after closing', () => {
-  it('T-3612 · UX O5: a question closed by Esc, ✕, Cancel or OK gives the keys back to the diagram', () => {
+  it('T-3612 · 10-screen-layout O5: a question closed by Esc, ✕, Cancel or OK gives the keys back to the diagram', () => {
     const editor = onA();
     const ask = () => {
       act(() => {
@@ -109,7 +109,7 @@ describe('the focus after closing', () => {
     );
   });
 
-  it('T-3613 · UX O1: a picker menu closed by Esc, a digit, a click or a press outside gives the keys back', async () => {
+  it('T-3613 · 10-screen-layout O1: a picker menu closed by Esc, a digit, a click or a press outside gives the keys back', async () => {
     const editor = onA();
     const pick = () => {
       editor.run('block.insert.call');
@@ -157,7 +157,7 @@ describe('the focus after closing', () => {
     }
   });
 
-  it('T-3614 · UX O5: a modal closed by Esc, ✕ or its backdrop gives the keys back', () => {
+  it('T-3614 · 10-screen-layout O5: a modal closed by Esc, ✕ or its backdrop gives the keys back', () => {
     const editor = onA();
     for (const id of [
       'file.preferences',
@@ -201,7 +201,7 @@ describe('the focus after closing', () => {
     }
   });
 
-  it('T-3615 · UX O1: a menu bar menu or a toolbar list closed by Esc or by a chosen line gives the keys back', async () => {
+  it('T-3615 · 10-screen-layout O1: a menu bar menu or a toolbar list closed by Esc or by a chosen line gives the keys back', async () => {
     const editor = onA();
     const openEdit = () => {
       const title = button('Edit');
@@ -247,7 +247,7 @@ describe('the focus after closing', () => {
     await finishNewField(editor, 'list line');
   });
 
-  it('T-3616 · UX O1: the context menu and the command palette closed by Esc or by a chosen line give the keys back', () => {
+  it('T-3616 · 10-screen-layout O1: the context menu and the command palette closed by Esc or by a chosen line give the keys back', () => {
     const editor = onA();
     const openContext = () => {
       editor.press('F10', { shiftKey: true });

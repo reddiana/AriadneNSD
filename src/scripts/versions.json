@@ -7,7 +7,8 @@
     "**/*.script.*",
     "**/e2e/**",
     "**/testing/**",
-    "**/test-support.*",
+    "**/*test-support.*",
+    "src/packages/editor/src/rules/**",
     "src/packages/core/schema/model.schema.ko.json"
   ],
   "units": [

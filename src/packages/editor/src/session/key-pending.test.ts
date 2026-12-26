@@ -4,7 +4,7 @@ import { act, fireEvent, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { proc, whileBlock } from '../engine-test-support';
-import { closeEditors, found, openEditor } from '../ui/real-editor-support';
+import { closeEditors, found, openEditor } from '../ui/real-editor-test-support';
 
 afterEach(() => {
   closeEditors();

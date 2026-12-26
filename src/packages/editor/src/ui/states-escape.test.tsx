@@ -6,8 +6,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { moveHandleZone } from '../dom/move-drag';
 import { branch, ifBlock, proc, whileBlock } from '../engine-test-support';
-import type { RealEditor } from './real-editor-support';
-import { closeEditors, found, openEditor } from './real-editor-support';
+import type { RealEditor } from './real-editor-test-support';
+import { closeEditors, found, openEditor } from './real-editor-test-support';
 
 afterEach(() => {
   closeEditors();
@@ -74,7 +74,7 @@ describe('Esc per state (interaction rules, state table)', () => {
     expect(editor.selected()).toEqual(['b']);
   });
 
-  it('T-3604 · UX O1: one Esc closes each popup and goes no further: the selection stays and the keys return', () => {
+  it('T-3604 · 10-screen-layout O1: one Esc closes each popup and goes no further: the selection stays and the keys return', () => {
     const editor = onB();
     const closeByEsc = (name: string, popup: () => Element | null): void => {
       expect(popup(), name).not.toBeNull();
@@ -140,7 +140,7 @@ describe('Esc per state (interaction rules, state table)', () => {
     expect(labelled.isOnCanvas()).toBe(true);
   });
 
-  it('T-3605 · UX O5: one Esc cancels each modal and goes no further: the selection stays and the keys return', async () => {
+  it('T-3605 · 10-screen-layout O5: one Esc cancels each modal and goes no further: the selection stays and the keys return', async () => {
     const editor = onB();
     const before = editor.handle.state().doc.content;
     const closeByEsc = (name: string): void => {

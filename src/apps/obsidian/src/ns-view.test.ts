@@ -334,7 +334,7 @@ describe('Save As, saving and reopening in the NS diagram tab (04-obsidian-plugi
     ['d/flow.ns.svg', 'd/copy.ns.svg'],
     ['flow.ns.svg', 'copy.ns.svg'],
   ])(
-    'T-3690 · R-OBS: Save As makes a new file beside %s and the tab opens it; the old file is not written',
+    'T-3690 · 04-obsidian-plugin 4: Save As makes a new file beside %s and the tab opens it; the old file is not written',
     async (path, target) => {
       const { view, viewFile, vault, leaf } = await editedTab(path);
       const head = view.handle?.documentSetting(documentSettingIds.headStyle);
@@ -353,20 +353,23 @@ describe('Save As, saving and reopening in the NS diagram tab (04-obsidian-plugi
   it.each([
     ['an empty name', '  '],
     ['Cancel', null],
-  ])('T-3690 · R-OBS: Save As with %s writes nothing and reports no failure', async (_, answer) => {
-    const { view, viewFile, vault, leaf } = await editedTab('d/flow.ns.svg');
-    const notice = view.handle?.chromeState().notice;
-    await saveAs(view, answer);
-    expect(vault.writes).toEqual([]);
-    expect([...vault.files.keys()]).toEqual(['d/flow.ns.svg']);
-    expect(leaf.opened).toEqual([]);
-    expect(view.handle?.chromeState().notice).toEqual(notice);
-    expect(notices).toEqual([]);
-    expect(view.handle?.status().dirty).toBe(true);
-    await view.onUnloadFile(viewFile);
-  });
+  ])(
+    'T-3696 · 04-obsidian-plugin 4: Save As with %s writes nothing and reports no failure',
+    async (_, answer) => {
+      const { view, viewFile, vault, leaf } = await editedTab('d/flow.ns.svg');
+      const notice = view.handle?.chromeState().notice;
+      await saveAs(view, answer);
+      expect(vault.writes).toEqual([]);
+      expect([...vault.files.keys()]).toEqual(['d/flow.ns.svg']);
+      expect(leaf.opened).toEqual([]);
+      expect(view.handle?.chromeState().notice).toEqual(notice);
+      expect(notices).toEqual([]);
+      expect(view.handle?.status().dirty).toBe(true);
+      await view.onUnloadFile(viewFile);
+    },
+  );
 
-  it('T-3690 · R-OBS: Save As with a name that is taken is a failure and leaves that file as it was', async () => {
+  it('T-3697 · 04-obsidian-plugin 4: Save As with a name that is taken is a failure and leaves that file as it was', async () => {
     const { view, viewFile, vault, leaf } = await editedTab('d/flow.ns.svg');
     vault.add('d/taken.ns.svg', 'kept');
     expect(view.handle?.chromeState().notice?.level).not.toBe('warn');
