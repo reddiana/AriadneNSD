@@ -40,7 +40,10 @@ function bfsWith(words: BfsWords): ReadonlyArray<DiagramSpec> {
 
 /** BFS on a grid: the first time a cell is reached is by the fewest steps. */
 export const bfs: LocalizedSpec = {
-  ko: bfsWith({ firstArrival: '처음 닿을 때가 가장 가깝다', unreachable: '갈 수 없다' }),
-  en: bfsWith({ firstArrival: 'first arrival is the shortest', unreachable: 'unreachable' }),
-  de: bfsWith({ firstArrival: 'die erste Ankunft ist die kürzeste', unreachable: 'unerreichbar' }),
+  ko: bfsWith({ firstArrival: '처음 닿은 길이 가장 짧다', unreachable: '갈 수 없다' }),
+  en: bfsWith({ firstArrival: 'the first way here is the shortest', unreachable: 'unreachable' }),
+  de: bfsWith({
+    firstArrival: 'der erste Weg hierher ist der kürzeste',
+    unreachable: 'unerreichbar',
+  }),
 };

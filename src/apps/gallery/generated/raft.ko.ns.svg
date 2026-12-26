@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="746" height="2714" viewBox="0 0 746 2714">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="798" height="2780" viewBox="0 0 798 2780">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="e1a2feac807e37f6cf3e5e11b75d8f54192cc9823d5c5c85661bf8a6eb205762"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="edd7b4e32e9210e807e8ffd63196696dcf61b402f45d1fcb446c35e2f7a4129c"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 5,
@@ -555,46 +555,66 @@
               {
                 "id": "b54",
                 "kind": "if",
-                "text": "성공인가?",
+                "text": "나는 아직 리더이고\n이번 임기의 응답인가?",
                 "yes": {
                   "id": "r31",
                   "body": [
                     {
                       "id": "b55",
-                      "kind": "process",
-                      "text": "그 피어의 맞춘 번호와 다음 번호를 올린다"
-                    },
-                    {
-                      "id": "b56",
                       "kind": "if",
-                      "text": "과반이 가진 이번 임기의 항목 가운데\n아직 커밋하지 않은 것이 있는가?",
+                      "text": "성공인가?",
                       "yes": {
                         "id": "r32",
                         "body": [
                           {
-                            "id": "b57",
+                            "id": "b56",
                             "kind": "process",
-                            "text": "커밋 번호를 거기까지 올린다"
+                            "text": "그 피어의 맞춘 번호와 다음 번호를 올린다"
                           },
                           {
-                            "id": "b58",
-                            "kind": "call",
-                            "target": {
-                              "kind": "local",
-                              "diagram": "d9"
+                            "id": "b57",
+                            "kind": "if",
+                            "text": "과반이 가진 이번 임기의 항목 가운데\n아직 커밋하지 않은 것이 있는가?",
+                            "yes": {
+                              "id": "r33",
+                              "body": [
+                                {
+                                  "id": "b58",
+                                  "kind": "process",
+                                  "text": "커밋 번호를 거기까지 올린다"
+                                },
+                                {
+                                  "id": "b59",
+                                  "kind": "call",
+                                  "target": {
+                                    "kind": "local",
+                                    "diagram": "d9"
+                                  },
+                                  "args": "",
+                                  "result": ""
+                                }
+                              ]
                             },
-                            "args": "",
-                            "result": ""
+                            "no": {
+                              "id": "r34",
+                              "body": [
+                                {
+                                  "id": "b60",
+                                  "kind": "process",
+                                  "text": ""
+                                }
+                              ]
+                            }
                           }
                         ]
                       },
                       "no": {
-                        "id": "r33",
+                        "id": "r35",
                         "body": [
                           {
-                            "id": "b59",
+                            "id": "b61",
                             "kind": "process",
-                            "text": ""
+                            "text": "그 피어의 다음 번호를 하나 줄인다\n(다음 하트비트 때 다시 보낸다)"
                           }
                         ]
                       }
@@ -602,12 +622,12 @@
                   ]
                 },
                 "no": {
-                  "id": "r34",
+                  "id": "r36",
                   "body": [
                     {
-                      "id": "b60",
+                      "id": "b62",
                       "kind": "process",
-                      "text": "그 피어의 다음 번호를 하나 줄인다\n(다음 하트비트 때 다시 보낸다)"
+                      "text": ""
                     }
                   ]
                 }
@@ -625,21 +645,21 @@
       },
       "position": {
         "x": 0,
-        "y": 2234
+        "y": 2300
       },
       "body": [
         {
-          "id": "b61",
+          "id": "b63",
           "kind": "while",
           "text": "아직 보내지 않은 피어가 있는 동안",
           "body": [
             {
-              "id": "b62",
+              "id": "b64",
               "kind": "process",
               "text": "그 피어에게 보낼 항목을 고른다\n(다음 번호부터 끝까지, 없으면 빈 하트비트)"
             },
             {
-              "id": "b63",
+              "id": "b65",
               "kind": "process",
               "text": "로그 복제 요청을 보낸다\n(임기, 앞 항목의 번호와 임기, 항목들, 커밋 번호)"
             }
@@ -655,43 +675,43 @@
       },
       "position": {
         "x": 0,
-        "y": 2450
+        "y": 2516
       },
       "body": [
         {
-          "id": "b64",
+          "id": "b66",
           "kind": "while",
           "text": "적용한 번호 < 커밋 번호",
           "body": [
             {
-              "id": "b65",
+              "id": "b67",
               "kind": "process",
               "text": "적용한 번호를 하나 올린다"
             },
             {
-              "id": "b66",
+              "id": "b68",
               "kind": "process",
               "text": "그 항목의 명령을 상태 기계에 적용한다"
             },
             {
-              "id": "b67",
+              "id": "b69",
               "kind": "if",
               "text": "내가 리더인가?",
               "yes": {
-                "id": "r35",
+                "id": "r37",
                 "body": [
                   {
-                    "id": "b68",
+                    "id": "b70",
                     "kind": "process",
                     "text": "클라이언트에게 결과를 답한다"
                   }
                 ]
               },
               "no": {
-                "id": "r36",
+                "id": "r38",
                 "body": [
                   {
-                    "id": "b69",
+                    "id": "b71",
                     "kind": "process",
                     "text": ""
                   }
@@ -710,33 +730,33 @@
       },
       "position": {
         "x": 327,
-        "y": 2450
+        "y": 2516
       },
       "body": [
         {
-          "id": "b70",
+          "id": "b72",
           "kind": "if",
           "text": "상대의 임기 > 내 임기?",
           "yes": {
-            "id": "r37",
+            "id": "r39",
             "body": [
               {
-                "id": "b71",
+                "id": "b73",
                 "kind": "process",
                 "text": "내 임기를 상대의 임기로 올린다"
               },
               {
-                "id": "b72",
+                "id": "b74",
                 "kind": "process",
                 "text": "이번 임기의 투표 기록을 지운다"
               }
             ]
           },
           "no": {
-            "id": "r38",
+            "id": "r40",
             "body": [
               {
-                "id": "b73",
+                "id": "b75",
                 "kind": "process",
                 "text": ""
               }
@@ -744,7 +764,7 @@
           }
         },
         {
-          "id": "b74",
+          "id": "b76",
           "kind": "process",
           "text": "팔로워가 된다"
         }
@@ -959,87 +979,96 @@
 <text x="529" y="1666" font-size="13" fill="#151a22" xml:space="preserve">실패라고 답한다</text>
 <text x="24" y="1928" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
 <text x="24" y="1945" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">로그 복제 응답을 받으면</tspan></text>
-<path d="M24 1956 L722 1956" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="1956" width="698" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M24 1956 L169 2004 L722 1956" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M24 1956 L774 1956" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="1956" width="750" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 1956 L169 2004 L774 1956" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <text x="169" y="1974" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">응답의 임기 &gt; 내 임기?</text>
 <text x="30" y="1999" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="716" y="1999" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="24" y="2004" width="145" height="210" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M31 2004 L31 2214" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M162 2004 L162 2214" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="768" y="1999" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="24" y="2004" width="145" height="276" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 2004 L31 2280" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M162 2004 L162 2280" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <text x="41" y="2024" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">팔로워로 물러난다</tspan></text>
-<rect x="169" y="2004" width="553" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M169 2004 L487 2052 L722 2004" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="487" y="2022" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">성공인가?</text>
-<text x="175" y="2047" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="716" y="2047" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="169" y="2052" width="318" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="179" y="2072" font-size="13" fill="#151a22" xml:space="preserve">그 피어의 맞춘 번호와 다음 번호를 올린다</text>
-<rect x="169" y="2084" width="318" height="66" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M169 2084 L433 2150 L487 2084" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="363" y="2102" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">과반이 가진 이번 임기의 항목 가운데</text>
-<text x="363" y="2120" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">아직 커밋하지 않은 것이 있는가?</text>
-<text x="175" y="2145" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="481" y="2145" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="169" y="2150" width="264" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="179" y="2170" font-size="13" fill="#151a22" xml:space="preserve">커밋 번호를 거기까지 올린다</text>
-<rect x="169" y="2182" width="264" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M176 2182 L176 2214" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M426 2182 L426 2214" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="186" y="2202" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">커밋된 항목을 상태 기계에 적용한다</tspan></text>
-<rect x="433" y="2150" width="54" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="460" cy="2182" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M455.5 2186.5 L464.5 2177.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="487" y="2052" width="235" height="162" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="497" y="2072" font-size="13" fill="#151a22" xml:space="preserve">그 피어의 다음 번호를 하나 줄인다</text>
-<text x="497" y="2090" font-size="13" fill="#151a22" xml:space="preserve">(다음 하트비트 때 다시 보낸다)</text>
-<text x="24" y="2270" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="24" y="2287" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">모든 피어에게 로그를 보낸다</tspan></text>
-<path d="M24 2298 L378 2298" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="2298" width="354" height="132" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="2318" font-size="13" fill="#151a22" xml:space="preserve">아직 보내지 않은 피어가 있는 동안</text>
-<rect x="46" y="2330" width="332" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="2350" font-size="13" fill="#151a22" xml:space="preserve">그 피어에게 보낼 항목을 고른다</text>
-<text x="56" y="2368" font-size="13" fill="#151a22" xml:space="preserve">(다음 번호부터 끝까지, 없으면 빈 하트비트)</text>
-<rect x="46" y="2380" width="332" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="2400" font-size="13" fill="#151a22" xml:space="preserve">로그 복제 요청을 보낸다</text>
-<text x="56" y="2418" font-size="13" fill="#151a22" xml:space="preserve">(임기, 앞 항목의 번호와 임기, 항목들, 커밋 번호)</text>
-<text x="24" y="2486" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="24" y="2503" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">커밋된 항목을 상태 기계에 적용한다</tspan></text>
-<path d="M24 2514 L307 2514" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="2514" width="283" height="176" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="2534" font-size="13" fill="#151a22" xml:space="preserve">적용한 번호 &lt; 커밋 번호</text>
-<rect x="46" y="2546" width="261" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="2566" font-size="13" fill="#151a22" xml:space="preserve">적용한 번호를 하나 올린다</text>
-<rect x="46" y="2578" width="261" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="2598" font-size="13" fill="#151a22" xml:space="preserve">그 항목의 명령을 상태 기계에 적용한다</text>
-<rect x="46" y="2610" width="261" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 2610 L254 2658 L307 2610" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="251.5" y="2628" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">내가 리더인가?</text>
-<text x="52" y="2653" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="301" y="2653" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="46" y="2658" width="208" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="2678" font-size="13" fill="#151a22" xml:space="preserve">클라이언트에게 결과를 답한다</text>
-<rect x="254" y="2658" width="53" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="280.5" cy="2674" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M276 2678.5 L285 2669.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<text x="351" y="2486" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="351" y="2503" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">팔로워로 물러난다</tspan></text>
-<path d="M351 2514 L618 2514" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="351" y="2514" width="267" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M351 2514 L566 2562 L618 2514" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="536.5" y="2532" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">상대의 임기 &gt; 내 임기?</text>
-<text x="357" y="2557" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="612" y="2557" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="351" y="2562" width="215" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="361" y="2582" font-size="13" fill="#151a22" xml:space="preserve">내 임기를 상대의 임기로 올린다</text>
-<rect x="351" y="2594" width="215" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="361" y="2614" font-size="13" fill="#151a22" xml:space="preserve">이번 임기의 투표 기록을 지운다</text>
-<rect x="566" y="2562" width="52" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="592" cy="2594" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M587.5 2598.5 L596.5 2589.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="351" y="2626" width="267" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="361" y="2646" font-size="13" fill="#151a22" xml:space="preserve">팔로워가 된다</text>
+<rect x="169" y="2004" width="605" height="66" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M169 2004 L722 2070 L774 2004" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="695.5" y="2022" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">나는 아직 리더이고</text>
+<text x="695.5" y="2040" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">이번 임기의 응답인가?</text>
+<text x="175" y="2065" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="768" y="2065" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="169" y="2070" width="553" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M169 2070 L487 2118 L722 2070" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="487" y="2088" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">성공인가?</text>
+<text x="175" y="2113" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="716" y="2113" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="169" y="2118" width="318" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="179" y="2138" font-size="13" fill="#151a22" xml:space="preserve">그 피어의 맞춘 번호와 다음 번호를 올린다</text>
+<rect x="169" y="2150" width="318" height="66" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M169 2150 L433 2216 L487 2150" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="363" y="2168" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">과반이 가진 이번 임기의 항목 가운데</text>
+<text x="363" y="2186" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">아직 커밋하지 않은 것이 있는가?</text>
+<text x="175" y="2211" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="481" y="2211" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="169" y="2216" width="264" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="179" y="2236" font-size="13" fill="#151a22" xml:space="preserve">커밋 번호를 거기까지 올린다</text>
+<rect x="169" y="2248" width="264" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M176 2248 L176 2280" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M426 2248 L426 2280" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="186" y="2268" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">커밋된 항목을 상태 기계에 적용한다</tspan></text>
+<rect x="433" y="2216" width="54" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="460" cy="2248" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M455.5 2252.5 L464.5 2243.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="487" y="2118" width="235" height="162" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="497" y="2138" font-size="13" fill="#151a22" xml:space="preserve">그 피어의 다음 번호를 하나 줄인다</text>
+<text x="497" y="2156" font-size="13" fill="#151a22" xml:space="preserve">(다음 하트비트 때 다시 보낸다)</text>
+<rect x="722" y="2070" width="52" height="210" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="748" cy="2175" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M743.5 2179.5 L752.5 2170.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<text x="24" y="2336" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="2353" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">모든 피어에게 로그를 보낸다</tspan></text>
+<path d="M24 2364 L378 2364" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="2364" width="354" height="132" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="2384" font-size="13" fill="#151a22" xml:space="preserve">아직 보내지 않은 피어가 있는 동안</text>
+<rect x="46" y="2396" width="332" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="2416" font-size="13" fill="#151a22" xml:space="preserve">그 피어에게 보낼 항목을 고른다</text>
+<text x="56" y="2434" font-size="13" fill="#151a22" xml:space="preserve">(다음 번호부터 끝까지, 없으면 빈 하트비트)</text>
+<rect x="46" y="2446" width="332" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="2466" font-size="13" fill="#151a22" xml:space="preserve">로그 복제 요청을 보낸다</text>
+<text x="56" y="2484" font-size="13" fill="#151a22" xml:space="preserve">(임기, 앞 항목의 번호와 임기, 항목들, 커밋 번호)</text>
+<text x="24" y="2552" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="2569" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">커밋된 항목을 상태 기계에 적용한다</tspan></text>
+<path d="M24 2580 L307 2580" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="2580" width="283" height="176" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="2600" font-size="13" fill="#151a22" xml:space="preserve">적용한 번호 &lt; 커밋 번호</text>
+<rect x="46" y="2612" width="261" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="2632" font-size="13" fill="#151a22" xml:space="preserve">적용한 번호를 하나 올린다</text>
+<rect x="46" y="2644" width="261" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="2664" font-size="13" fill="#151a22" xml:space="preserve">그 항목의 명령을 상태 기계에 적용한다</text>
+<rect x="46" y="2676" width="261" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 2676 L254 2724 L307 2676" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="251.5" y="2694" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">내가 리더인가?</text>
+<text x="52" y="2719" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="301" y="2719" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="46" y="2724" width="208" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="2744" font-size="13" fill="#151a22" xml:space="preserve">클라이언트에게 결과를 답한다</text>
+<rect x="254" y="2724" width="53" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="280.5" cy="2740" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M276 2744.5 L285 2735.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<text x="351" y="2552" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="351" y="2569" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">팔로워로 물러난다</tspan></text>
+<path d="M351 2580 L618 2580" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="351" y="2580" width="267" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M351 2580 L566 2628 L618 2580" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="536.5" y="2598" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">상대의 임기 &gt; 내 임기?</text>
+<text x="357" y="2623" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="612" y="2623" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="351" y="2628" width="215" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="361" y="2648" font-size="13" fill="#151a22" xml:space="preserve">내 임기를 상대의 임기로 올린다</text>
+<rect x="351" y="2660" width="215" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="361" y="2680" font-size="13" fill="#151a22" xml:space="preserve">이번 임기의 투표 기록을 지운다</text>
+<rect x="566" y="2628" width="52" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="592" cy="2660" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M587.5 2664.5 L596.5 2655.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="351" y="2692" width="267" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="361" y="2712" font-size="13" fill="#151a22" xml:space="preserve">팔로워가 된다</text>
 </g>
 </svg>

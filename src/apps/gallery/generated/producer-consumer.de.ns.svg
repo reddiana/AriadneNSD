@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="886" height="394" viewBox="0 0 886 394">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="601" height="766" viewBox="0 0 601 766">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="182487fd8d9c81761edd1aa4fd9e3874dc1a2db5c7ab292c4d22379125ac2c88"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="0570b5001d5a9d05e2191cec797e5dffe546faa9e06bac1cb97843934f5db171"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 5,
@@ -21,25 +21,30 @@
         {
           "id": "b1",
           "kind": "process",
-          "text": "buf = deque()"
+          "text": "global buf, empty, full, mutex"
         },
         {
           "id": "b2",
           "kind": "process",
-          "text": "# freie Plätze\nempty = Semaphore(N)"
+          "text": "buf = deque()"
         },
         {
           "id": "b3",
           "kind": "process",
-          "text": "# belegte Plätze\nfull = Semaphore(0)"
+          "text": "# freie Plätze\nempty = Semaphore(N)"
         },
         {
           "id": "b4",
           "kind": "process",
-          "text": "mutex = Lock()"
+          "text": "# belegte Plätze\nfull = Semaphore(0)"
         },
         {
           "id": "b5",
+          "kind": "process",
+          "text": "mutex = Lock()"
+        },
+        {
+          "id": "b6",
           "kind": "parallel",
           "text": "",
           "branches": [
@@ -47,7 +52,7 @@
               "id": "r1",
               "body": [
                 {
-                  "id": "b6",
+                  "id": "b7",
                   "kind": "call",
                   "target": {
                     "kind": "local",
@@ -62,7 +67,7 @@
               "id": "r2",
               "body": [
                 {
-                  "id": "b7",
+                  "id": "b8",
                   "kind": "call",
                   "target": {
                     "kind": "local",
@@ -76,7 +81,7 @@
           ]
         },
         {
-          "id": "b8",
+          "id": "b9",
           "kind": "process",
           "text": "print(\"beide fertig\")"
         }
@@ -90,40 +95,40 @@
       },
       "body": [
         {
-          "id": "b9",
+          "id": "b10",
           "kind": "endless",
           "body": [
             {
-              "id": "b10",
-              "kind": "process",
-              "text": "# None am Ende\nitem = produce()"
-            },
-            {
               "id": "b11",
               "kind": "process",
-              "text": "# auf einen freien Platz warten\nempty.acquire()"
+              "text": "# None, wenn alles erzeugt ist\nitem = produce()"
             },
             {
               "id": "b12",
               "kind": "process",
-              "text": "with mutex: buf.append(item)"
+              "text": "# auf einen freien Platz warten\nempty.acquire()"
             },
             {
               "id": "b13",
               "kind": "process",
-              "text": "full.release()"
+              "text": "with mutex: buf.append(item)"
             },
             {
               "id": "b14",
+              "kind": "process",
+              "text": "full.release()"
+            },
+            {
+              "id": "b15",
               "kind": "if",
               "text": "item is None",
               "yes": {
                 "id": "r3",
                 "body": [
                   {
-                    "id": "b15",
+                    "id": "b16",
                     "kind": "exit",
-                    "text": "# die Endmarke ist drin\nbreak"
+                    "text": "# Endmarke eingereiht\nbreak"
                   }
                 ]
               },
@@ -131,7 +136,7 @@
                 "id": "r4",
                 "body": [
                   {
-                    "id": "b16",
+                    "id": "b17",
                     "kind": "process",
                     "text": ""
                   }
@@ -150,33 +155,33 @@
       },
       "body": [
         {
-          "id": "b17",
+          "id": "b18",
           "kind": "endless",
           "body": [
             {
-              "id": "b18",
+              "id": "b19",
               "kind": "process",
               "text": "# auf ein Element warten\nfull.acquire()"
             },
             {
-              "id": "b19",
+              "id": "b20",
               "kind": "process",
               "text": "with mutex: item = buf.popleft()"
             },
             {
-              "id": "b20",
+              "id": "b21",
               "kind": "process",
               "text": "empty.release()"
             },
             {
-              "id": "b21",
+              "id": "b22",
               "kind": "if",
               "text": "item is None",
               "yes": {
                 "id": "r5",
                 "body": [
                   {
-                    "id": "b22",
+                    "id": "b23",
                     "kind": "exit",
                     "text": "# Endmarke erhalten\nbreak"
                   }
@@ -186,7 +191,7 @@
                 "id": "r6",
                 "body": [
                   {
-                    "id": "b23",
+                    "id": "b24",
                     "kind": "process",
                     "text": ""
                   }
@@ -194,7 +199,7 @@
               }
             },
             {
-              "id": "b24",
+              "id": "b25",
               "kind": "process",
               "text": "consume(item)"
             }
@@ -213,88 +218,90 @@
     ]]></ans:document>
   </metadata>
   <style>
-    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Ereignis</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">main()</tspan></text>
-<path d="M24 64 L222 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="198" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">buf = deque()</text>
-<rect x="24" y="96" width="198" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># freie Plätze</tspan></text>
-<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve">empty = Semaphore(N)</text>
-<rect x="24" y="146" width="198" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="166" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># belegte Plätze</tspan></text>
-<text x="34" y="184" font-size="13" fill="#151a22" xml:space="preserve">full = Semaphore(<tspan fill="#8a5a00">0</tspan>)</text>
-<rect x="24" y="196" width="198" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="216" font-size="13" fill="#151a22" xml:space="preserve">mutex = Lock()</text>
-<rect x="24" y="228" width="198" height="68" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M42 228 L24 246" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M204 228 L222 246" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M24 278 L42 296" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M222 278 L204 296" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="246" width="99" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M31 246 L31 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M116 246 L116 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="41" y="266" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer</tspan>()</text>
-<rect x="123" y="246" width="99" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M130 246 L130 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M215 246 L215 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="140" y="266" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer</tspan>()</text>
-<rect x="24" y="296" width="198" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="316" font-size="13" fill="#151a22" xml:space="preserve">print(<tspan fill="#8a5a00">"beide fertig"</tspan>)</text>
-<text x="310" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
-<text x="310" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer()</tspan></text>
-<path d="M310 64 L568 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="310" y="64" width="258" height="306" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<rect x="332" y="86" width="236" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="342" y="106" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># None am Ende</tspan></text>
-<text x="342" y="124" font-size="13" fill="#151a22" xml:space="preserve">item = produce()</text>
-<rect x="332" y="136" width="236" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="342" y="156" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># auf einen freien Platz warten</tspan></text>
-<text x="342" y="174" font-size="13" fill="#151a22" xml:space="preserve">empty.acquire()</text>
-<rect x="332" y="186" width="236" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="342" y="206" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">with</tspan> mutex: buf.append(item)</text>
-<rect x="332" y="218" width="236" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="342" y="238" font-size="13" fill="#151a22" xml:space="preserve">full.release()</text>
-<rect x="332" y="250" width="236" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M332 250 L516 298 L568 250" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="516" y="268" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item <tspan fill="#1f45d6">is</tspan> <tspan fill="#1f45d6">None</tspan></text>
-<text x="338" y="293" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
-<text x="562" y="293" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
-<rect x="332" y="298" width="184" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M346 298 L332 323 L346 348" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="356" y="318" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># die Endmarke ist drin</tspan></text>
-<text x="356" y="336" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">break</tspan></text>
-<rect x="516" y="298" width="52" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="542" cy="323" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M537.5 327.5 L546.5 318.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<text x="612" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
-<text x="612" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer()</tspan></text>
-<path d="M612 64 L862 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="612" y="64" width="250" height="288" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<rect x="634" y="86" width="228" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="644" y="106" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># auf ein Element warten</tspan></text>
-<text x="644" y="124" font-size="13" fill="#151a22" xml:space="preserve">full.acquire()</text>
-<rect x="634" y="136" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="644" y="156" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">with</tspan> mutex: item = buf.popleft()</text>
-<rect x="634" y="168" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="644" y="188" font-size="13" fill="#151a22" xml:space="preserve">empty.release()</text>
-<rect x="634" y="200" width="228" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M634 200 L806 248 L862 200" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="806" y="218" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item <tspan fill="#1f45d6">is</tspan> <tspan fill="#1f45d6">None</tspan></text>
-<text x="640" y="243" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
-<text x="856" y="243" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
-<rect x="634" y="248" width="172" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M648 248 L634 273 L648 298" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="658" y="268" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># Endmarke erhalten</tspan></text>
-<text x="658" y="286" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">break</tspan></text>
-<rect x="806" y="248" width="56" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="834" cy="273" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M829.5 277.5 L838.5 268.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="634" y="298" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="644" y="318" font-size="13" fill="#151a22" xml:space="preserve">consume(item)</text>
+<path d="M24 64 L239 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="215" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">global</tspan> buf, empty, full, mutex</text>
+<rect x="24" y="96" width="215" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">buf = deque()</text>
+<rect x="24" y="128" width="215" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># freie Plätze</tspan></text>
+<text x="34" y="166" font-size="13" fill="#151a22" xml:space="preserve">empty = Semaphore(N)</text>
+<rect x="24" y="178" width="215" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="198" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># belegte Plätze</tspan></text>
+<text x="34" y="216" font-size="13" fill="#151a22" xml:space="preserve">full = Semaphore(<tspan fill="#8a5a00">0</tspan>)</text>
+<rect x="24" y="228" width="215" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="248" font-size="13" fill="#151a22" xml:space="preserve">mutex = Lock()</text>
+<rect x="24" y="260" width="215" height="68" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M42 260 L24 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M221 260 L239 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M24 310 L42 328" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M239 310 L221 328" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="278" width="108" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 278 L31 310" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M125 278 L125 310" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="298" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer</tspan>()</text>
+<rect x="132" y="278" width="107" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M139 278 L139 310" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M232 278 L232 310" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="149" y="298" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer</tspan>()</text>
+<rect x="24" y="328" width="215" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="348" font-size="13" fill="#151a22" xml:space="preserve">print(<tspan fill="#8a5a00">"beide fertig"</tspan>)</text>
+<text x="327" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="327" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer()</tspan></text>
+<path d="M327 64 L572 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="327" y="64" width="245" height="306" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="349" y="86" width="223" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="359" y="106" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># None, wenn alles erzeugt ist</tspan></text>
+<text x="359" y="124" font-size="13" fill="#151a22" xml:space="preserve">item = produce()</text>
+<rect x="349" y="136" width="223" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="359" y="156" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># auf einen freien Platz warten</tspan></text>
+<text x="359" y="174" font-size="13" fill="#151a22" xml:space="preserve">empty.acquire()</text>
+<rect x="349" y="186" width="223" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="359" y="206" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">with</tspan> mutex: buf.append(item)</text>
+<rect x="349" y="218" width="223" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="359" y="238" font-size="13" fill="#151a22" xml:space="preserve">full.release()</text>
+<rect x="349" y="250" width="223" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M349 250 L520 298 L572 250" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="520" y="268" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item <tspan fill="#1f45d6">is</tspan> <tspan fill="#1f45d6">None</tspan></text>
+<text x="355" y="293" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="566" y="293" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="349" y="298" width="171" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M363 298 L349 323 L363 348" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="373" y="318" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># Endmarke eingereiht</tspan></text>
+<text x="373" y="336" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">break</tspan></text>
+<rect x="520" y="298" width="52" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="546" cy="323" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M541.5 327.5 L550.5 318.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<text x="327" y="426" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="327" y="443" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer()</tspan></text>
+<path d="M327 454 L577 454" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="327" y="454" width="250" height="288" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="349" y="476" width="228" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="359" y="496" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># auf ein Element warten</tspan></text>
+<text x="359" y="514" font-size="13" fill="#151a22" xml:space="preserve">full.acquire()</text>
+<rect x="349" y="526" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="359" y="546" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">with</tspan> mutex: item = buf.popleft()</text>
+<rect x="349" y="558" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="359" y="578" font-size="13" fill="#151a22" xml:space="preserve">empty.release()</text>
+<rect x="349" y="590" width="228" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M349 590 L521 638 L577 590" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="521" y="608" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item <tspan fill="#1f45d6">is</tspan> <tspan fill="#1f45d6">None</tspan></text>
+<text x="355" y="633" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="571" y="633" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="349" y="638" width="172" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M363 638 L349 663 L363 688" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="373" y="658" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># Endmarke erhalten</tspan></text>
+<text x="373" y="676" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">break</tspan></text>
+<rect x="521" y="638" width="56" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="549" cy="663" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M544.5 667.5 L553.5 658.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="349" y="688" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="359" y="708" font-size="13" fill="#151a22" xml:space="preserve">consume(item)</text>
 </g>
 </svg>

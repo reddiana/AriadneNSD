@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="683" height="588" viewBox="0 0 683 588">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="d77862b065fe2fe062af36b35f714457685755fb5ccff083fc2ad0e1849d927c"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="1a65181b96aaeadc60a3ffd37bb521fafa3fb0af4485bdbfceb58d41086ef97d"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 5,
@@ -21,15 +21,20 @@
         {
           "id": "b1",
           "kind": "process",
-          "text": "path, visited = [], set()"
+          "text": "global path, visited"
         },
         {
           "id": "b2",
           "kind": "process",
-          "text": "maze = read_maze()"
+          "text": "path, visited = [], set()"
         },
         {
           "id": "b3",
+          "kind": "process",
+          "text": "maze = read_maze()"
+        },
+        {
+          "id": "b4",
           "kind": "call",
           "target": {
             "kind": "local",
@@ -39,14 +44,14 @@
           "result": "found"
         },
         {
-          "id": "b4",
+          "id": "b5",
           "kind": "if",
           "text": "found",
           "yes": {
             "id": "r1",
             "body": [
               {
-                "id": "b5",
+                "id": "b6",
                 "kind": "process",
                 "text": "draw_thread(path)"
               }
@@ -56,7 +61,7 @@
             "id": "r2",
             "body": [
               {
-                "id": "b6",
+                "id": "b7",
                 "kind": "process",
                 "text": "print(\"no way out\")"
               }
@@ -73,19 +78,19 @@
       },
       "body": [
         {
-          "id": "b7",
+          "id": "b8",
           "kind": "if",
           "text": "p == maze.exit",
           "yes": {
             "id": "r3",
             "body": [
               {
-                "id": "b8",
+                "id": "b9",
                 "kind": "process",
                 "text": "path.append(p)"
               },
               {
-                "id": "b9",
+                "id": "b10",
                 "kind": "exit",
                 "text": "return True"
               }
@@ -95,7 +100,7 @@
             "id": "r4",
             "body": [
               {
-                "id": "b10",
+                "id": "b11",
                 "kind": "process",
                 "text": ""
               }
@@ -103,14 +108,14 @@
           }
         },
         {
-          "id": "b11",
+          "id": "b12",
           "kind": "if",
           "text": "maze.wall(p) or p in visited",
           "yes": {
             "id": "r5",
             "body": [
               {
-                "id": "b12",
+                "id": "b13",
                 "kind": "exit",
                 "text": "return False"
               }
@@ -120,7 +125,7 @@
             "id": "r6",
             "body": [
               {
-                "id": "b13",
+                "id": "b14",
                 "kind": "process",
                 "text": ""
               }
@@ -128,22 +133,22 @@
           }
         },
         {
-          "id": "b14",
+          "id": "b15",
           "kind": "process",
           "text": "visited.add(p)"
         },
         {
-          "id": "b15",
+          "id": "b16",
           "kind": "process",
           "text": "# unwind the thread\npath.append(p)"
         },
         {
-          "id": "b16",
+          "id": "b17",
           "kind": "while",
           "text": "for d in (N, E, S, W)",
           "body": [
             {
-              "id": "b17",
+              "id": "b18",
               "kind": "call",
               "target": {
                 "kind": "local",
@@ -153,14 +158,14 @@
               "result": "ok"
             },
             {
-              "id": "b18",
+              "id": "b19",
               "kind": "if",
               "text": "ok",
               "yes": {
                 "id": "r7",
                 "body": [
                   {
-                    "id": "b19",
+                    "id": "b20",
                     "kind": "exit",
                     "text": "return True"
                   }
@@ -170,7 +175,7 @@
                 "id": "r8",
                 "body": [
                   {
-                    "id": "b20",
+                    "id": "b21",
                     "kind": "process",
                     "text": ""
                   }
@@ -180,12 +185,12 @@
           ]
         },
         {
-          "id": "b21",
+          "id": "b22",
           "kind": "process",
           "text": "# wind it back\npath.pop()"
         },
         {
-          "id": "b22",
+          "id": "b23",
           "kind": "process",
           "text": "return False"
         }
@@ -202,7 +207,7 @@
     ]]></ans:document>
   </metadata>
   <style>
-    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,d09GRgABAAAAAA8UAAsAAAAAFVwAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABCAAAAFEAAABgaxSOP2NtYXAAAAFcAAAAhgAAALQDNiU3Z2FzcAAAAeQAAAAQAAAAEAAXAAlnbHlmAAAB9AAACXIAAAyCdl5VUWhlYWQAAAtoAAAANgAAADY67EFKaGhlYQAAC6AAAAAfAAAAJAblAr9obXR4AAALwAAAAFcAAABcBs4FF2xvY2EAAAwYAAAAXAAAAFxAUkPNbWF4cAAADHQAAAAcAAAAIABXAYBuYW1lAAAMkAAAAmwAAAWisvBt9nBvc3QAAA78AAAAFgAAACD/ewA7eNpjYGb8wjiBgZWBA0h/YWD4PwdGMxgx/OJgYOJm42RiZAQiBgYGEFYAYjAI8oxwY3BgUFCcwBz0P4thAXM7UA0HWA0DEx/TNrBaRgCyCxBAAAAAeNpjYGBgAmJmIBYBkoxgmoVhAZBWYVAAsliApDKDJoMOgx6DLYMbgx9DCEM4QzRDLEM8QyZDAUOV4oT//4GqFRiUGDQYtMGqXBl8GYLhqhIZshmKQKr+P/z/4P+d/7f/3/p/5v/R//v/7/6/8/+2/1v/b/m/+f+m/xvvzQHbTxAAAAu9LXMAAAAAAAMACAACABAAAf//AAN42m1Wa4wT1xWeewdsvA/b49fY48d6PLbHj13vrscz44W12Ydn7X3D7vLoAguGZWHbKJUojwgSKJBGTdQfqRKJNr/yC9oEZRuxoQWiVIpQCgJFoCS0TR9KaeEHv6oioSbBsz13vItIk7WuZ1Y+8517vnu+bw6FqVlsRT/HDymaMlOUUzILKqzZvWtK78z5NPzw3r17FEQ1Ul70AJ+n/FSLESVBFMQZS1CNpUpksfDTrzX3nHvAM2fZ69tjng1pwTlYM+ad3Ixlx7rAs358/syZM11Xum7BH1yUDz+kEHVi6TB6B39NsYDvCmHWLWRoOVfEquS20n8OKuNSWd7czfPdm+WyNK4EUaFw/NC+eEN075HTpb6TB/dEG+KzB44B0gAgHaojoVwGi7IUot0uKzYLcpFG/u+EOnZgFqD2HDzZVzp9ZC9A7Tt0HB6neKoPfYJ9UD/llCW35BbcgizInw0tLg4tok1Xr1Zu3KhA3PTSEVSh3qU8FMVmi1jOxcV4XM4pUtZDUgvTYTXJ+pobHeGIIMeLY+JWRzDmYl2WNS6HJ9nVna7IQZLvHBVC/dRlkk9dftokROLnMuFwhqxn6pcMOZMotYBuoYX6ySE3L6+GhW7pU+g8rIVS6f1SiWBOUHZ0G18kmDGe4d3LH3RbP4kO61+gZv0hStrx2cGbQzqJ3w3xn0K8xUAlH0Zg0Kf6v5BZ/3Izvjh4c1i/jM9CpBci/wSRDoikBVp004JTcrIqfAm0jJ4ZGxptYKb8MzMNDdVdrikr0vX/Iku3WHuMz+qXFAWVa9OYFgEpD0jvA5IN9kiLAgsZAUgSGYlB699qoPHEC8a3Hftyau0BPlu7LymYrU3DszGKRh/jD6lW4EyWPB4pqxD+6+0DFEIrxYWIye3ysKQRCJ+xpo4t7X2V/qw60uHmu4aSqW1R68BEVzGfKm6S2WM/7Nq1brsQkbvT/awv3ZGPtfYkXXZusjPVkcoxnKQUonO7QpDbA/v+O+wbTiAmMILMuwUU23wJXbtkxzsGByECQ8R/IMIOHDmBGcKTGb6gPCeKDtPxaW3HRtOqyemBbQI9giP60TF0szaNXuJ5/SjQlBtDL5FTObV0FL2JH9XPGtiBU0FvXrum38WPemumXvp5iJmCmAPLMQwvS7AhdEC/e+0afvT4xV78VS/EpEAd15cuQNdQRr9c16ujhQLppzbg8TeYo5qoJFQjm02EMgm6OSYrRisygiiYCH3Q2KoKHAOrZlR9rlNKpgLZmEf/d2KjtHXbGI3Z0czgpqGxX3RKqRHxj10uc2tbIu0Vc/8Y87L7d+hX+lPxUU0bb/ZZ18tsEHL3QO6P8B1gCXKroP/6IQoRK3ar2RA2RBQBMYPVQE9IivIaE0p48/lClk9zDSelUtJhT5VVR5znTIjeOIkc5b/yiujePr9/J5dWAp+3D8+0Z6sj7Q0OzpbHH+mP+Riw0Qt53wN9h6Fi93JtT5qmnt7YjIreC2nij44E121ZK/aHmoJdQmqtYLdH17WWO09s4Bw//XFhdkB0+Ea87ha5nEiVpWAO6soA/uJKXcSN6o1IWJVpyAKlEFatNCmOpEbVBi7NZwtS3ptqcZ4Uyw40uZFGJr+QcKhawuZIllAxoKS5nfvnt7tFhUfdMR6tqq3N2zhHQ2a4mmubGemAzCnIfBUqM4E+wLFlKMZsMAmCrvMLzkoqruc9/cA8+wPXqc7BDKt/YOWVZGw00hQZVro3qxynTKAN9OmfXIsUpjpjqxNaLuTjxlmPWNnTXdhdIjxq0OW/x58ZnmuIjVgliFiQpboLsm50IZGKJ95+e+ro0YkNXLsbH/Ol2zKaXkaXNHlUszQOEL6W9gFfHOWi1q7wtXIEBmOKLJvMpvqWVQX4UyXGaI24YfOoagumA+54iDF5ktFIG9f4cqW/dSJfTtpcrVo2XnRh07hHmipEN/ibLCEhjtbx+STLJPs7Qz1KJJTOMPp7e2YaKjQW+7fnclt74whFhC79SN/3hxJOZsRsa1pD1NgD9V6Ec4V6QffLjUpMiyFSAZbRxclEzptucUxOMuW2zoLQbEe5jT2+1mJM/ye036Nwa7hrrJ3ojmB9gGvgt26iW1C2odyn/R9lXtVP/fLwloTfnyALW/WypqGD2tuBRCIAi+xpCHAewp7A55FTEM3EJRhVQt6/zL/VPzl5ez9ar9/+cuACZN98F+JnIf4KxDeTrNCTcGLQ/sQz4pbmE2+IiWfxndrrjQ1aRxh3aiRDwPB7P5WGf+plQskrh/TNW4k1PAO5faUWkbWM0musjR6/bfUY3DS5/HbzaAVbs2wqhv4w5WkfkvTfopFYNtDEJpWQfh3uO4KNvqQS0G8gXQkLpMfqnHu/zbmR6hucj65iBv+fdKSXwpkVzokuPwJ1OMk8oy5rwACBbhKXvYco9avu8XaHs32se+14u4tce1W1t09R6FSlms9XK6lUZbeqVgdTpfmZXfv3VWfmyYkuzQG6/zvdzAmtCkME7Foq0isZX7OwKT7bp+S9yZDjebGvLnqzn4871IGk3dmqffG05vWrMf4+/pUh+dbhqtI+MwxVIWqf8eb2kSnEyRL0p2wMUl4wmfxJOcz3ck1sTziqiq4pbN3rSPBuOzNhA98qxWpIB5x1wM5l2D+Aqk/epyvzjDGZGeTAlFafrAz5ldNbeKm/d7RP274pPiY0NQuiyIjtNj4X5XJJXyQ/nMhMdZwK+AXRk+WDmtwzwDiHLLZGU0uI4bxeW6M/2tGSyAt2R2AjqaZEmdACvmyc97I3G36iGt7iIg6GFlzd3MDE/PzUuXNj3jSzu8fWPFBBsvZi4rymfzLeZAGcIuAsYqsxWYJb1M3X8N1l+yt+q21AXzfrfYOCOn7SN4jigOG/ARaYgFp/mUvOx43Hty5u+d33Xngmgw7qGIacnz1571uN2cgYiZ568atOFNZMpuz4xOT4qlXjkxMbOsxr+tF9/eP1RbQNIEYCAX0RgM6XNQSzHqKCgPY5oK1oW3CKEgvaTi9UTxzf+c656qHndiGnXrt+HdFfG/M0Dz14B57wwkS6PBWpaj25RJP3TXx9k9VnCUZtzJWZE2bzga3v2lpibUFGeLW02sylCuie/gbHobma3rY+4VhFdjEAu1gATJgMY+BSTjLv0GhBP7P0EG1Z2qSV0CGtX38FIhH1OnqIbpBIp6yyZhgiWTN6OTWMXtEPD6dQMPZyemh0JEn9D+xkip8AAAABAAAAAQo9/U2lhV8PPPUgCwPoAAAAANGm5a0AAAAA5uYN6f+B/wkDvwOJAAAACAACAAAAAAAAeNpjYGRgYA76L8UQwPzif+P/3cz7QSIogBEAogoGqQB42mP8wgACKQzcDPUMbgyKDFEMyxlUGIIYkhgkGCwYVBnEGJgYmhhCGLQYdBkcGBwZ9IAsVyDpAIReQH0yQBrES2ewZnBhsGOQAqqXBZrjxsAIAC0XCucAAAAAAAAAABMARABpAI8AowDHAN0A8QEJAR4BQwFhAZ8BsAHUAeYB+AIFAkMCfwKvAuwDIwNHA5sDwQPlA/0EFgRVBHsEqgTmBQoFTQVxBZcFrAXTBewGFgYrBkF42mNgZGBg0GX4wiDF0MXAA+YhADMDIwAreQHYeNqdU0tuE0EQffaYTwJEKFJ2EWpFLEAKQ2wgi2QVMChGCUE4QgGxmfiHFce2xh4CC7YsOAFX4ARIwAI2hhNwCA7AigXv1fSQD5YgqDUzr6urq169qgFwHiMEyBUmiN8X5jzO4UKh4HEeU8EPjwN0gtceFxAGTzw+gaUgu3sS8/nM/xT6+Vcen8Zcvu7xBB7nJz2exChX9vgMSrlpj8/iEr57fA5v8MDjKSxi1vA048wCH2dGb9+9xDLcl4tfZ75tGRp++vzhJ9FTDLn6GGAJV7l6xA100STq8qSDNmpmGfAd0hqjhU3ea9PicMf7OVSJmkR7iOjToCX1OByhTktCXCeOiYeMJN8qKljjd8PnPxh57VCEeVoe2u0B7fJxKJKZnqyatJashph+z3la4z7EDvdHq96zFdI7wjOLLd+YHumtXfJLsG35xUiVOpRRwi3iOuN3qYpjDxr8JqxZGjh2aJVIDNtWcY+nMS19MpA20mmXVuWsW2Vd7pypK+Zp3H274r4gSoxFk7ciosTiDHDZbOLtsGJVR4za5dk98i+zlkemSAtXyDSiEg73jemOZgJ3jWF6vmp9FHPdkVUeVbPpfN24qTcNrmVmWGFXbjOuM02knd7il3bpT7XS+Yi8Di3bD039dE7UOVUgjVKWmfJ/zxaOVWDdznpW/8FOjZun63wWrOqb9GvTU5xKtJX4hxX5XcC1sVnc7zxHJ+J43sr9/8yOk1ka9jlZ8mnZ36HZrdlEKW4RN6hZihb/UX/NYIdL3c2iZjOv/yj2Uy/P/X9d3Va1LeOpurbJSx4bzLrJjBVscV/heQ3hL6Ao6iF42mNgZgCD/xUMVkCKEcJDAAAoAAG2AAA=); }
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
@@ -210,22 +215,24 @@
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">main()</tspan></text>
 <path d="M24 64 L299 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="275" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">path, visited = [], set()</text>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">global</tspan> path, visited</text>
 <rect x="24" y="96" width="275" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">maze = read_maze()</text>
-<rect x="24" y="128" width="275" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M31 128 L31 160" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M292 128 L292 160" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="41" y="148" font-size="13" fill="#151a22" xml:space="preserve">found ← <tspan font-weight="600">solve</tspan>(maze, maze.entrance)</text>
-<rect x="24" y="160" width="275" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M24 160 L155 208 L299 160" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="155" y="178" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">found</text>
-<text x="30" y="203" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="293" y="203" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="24" y="208" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="228" font-size="13" fill="#151a22" xml:space="preserve">draw_thread(path)</text>
-<rect x="155" y="208" width="144" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="165" y="228" font-size="13" fill="#151a22" xml:space="preserve">print(<tspan fill="#8a5a00">"no way out"</tspan>)</text>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">path, visited = [], set()</text>
+<rect x="24" y="128" width="275" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">maze = read_maze()</text>
+<rect x="24" y="160" width="275" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 160 L31 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M292 160 L292 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="180" font-size="13" fill="#151a22" xml:space="preserve">found ← <tspan font-weight="600">solve</tspan>(maze, maze.entrance)</text>
+<rect x="24" y="192" width="275" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 192 L155 240 L299 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="155" y="210" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">found</text>
+<text x="30" y="235" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="293" y="235" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="240" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="260" font-size="13" fill="#151a22" xml:space="preserve">draw_thread(path)</text>
+<rect x="155" y="240" width="144" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="165" y="260" font-size="13" fill="#151a22" xml:space="preserve">print(<tspan fill="#8a5a00">"no way out"</tspan>)</text>
 <text x="387" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
 <text x="387" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">solve(maze, p)</tspan></text>
 <path d="M387 64 L659 64" fill="none" stroke="#5b77ad" stroke-width="1"/>

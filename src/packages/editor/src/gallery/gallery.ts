@@ -243,7 +243,7 @@ export const gallery: ReadonlyArray<GalleryEntry> = [
     {
       ko: '만들기 · 구간 합 · 값 바꾸기',
       en: 'Build · range sum · point update',
-      de: 'Aufbau · Bereichssumme · Punktänderung',
+      de: 'Aufbau · Bereichssumme · Aktualisierung eines Elements',
     },
     segmentTree,
   ),
@@ -276,8 +276,8 @@ export const gallery: ReadonlyArray<GalleryEntry> = [
     { ko: '콘웨이의 생명 게임', en: "Conway's Game of Life", de: 'Conways Spiel des Lebens' },
     {
       ko: '한 세대 · 이웃 수의 Case',
-      en: 'One generation · a Case on the neighbours',
-      de: 'Eine Generation · Fallauswahl über die Nachbarn',
+      en: 'One generation · a Case on the number of neighbours',
+      de: 'Eine Generation · Fallauswahl nach der Zahl der Nachbarn',
     },
     gameOfLife,
   ),

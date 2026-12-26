@@ -13,6 +13,7 @@ type MazeWords = {
 function mazeWith(words: MazeWords): ReadonlyArray<DiagramSpec> {
   return [
     event('main()', [
+      'global path, visited',
       'path, visited = [], set()',
       'maze = read_maze()',
       ['call', 'solve(maze, p)', 'maze, maze.entrance', 'found'],

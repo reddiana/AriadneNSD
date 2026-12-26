@@ -18,6 +18,7 @@ type ProducerConsumerWords = {
 function producerConsumerWith(words: ProducerConsumerWords): ReadonlyArray<DiagramSpec> {
   return [
     event('main()', [
+      'global buf, empty, full, mutex',
       'buf = deque()',
       `# ${words.freeSlots}\nempty = Semaphore(N)`,
       `# ${words.fullSlots}\nfull = Semaphore(0)`,
@@ -77,10 +78,10 @@ export const producerConsumer: LocalizedSpec = {
   de: producerConsumerWith({
     freeSlots: 'freie Plätze',
     fullSlots: 'belegte Plätze',
-    noneAtEnd: 'None am Ende',
+    noneAtEnd: 'None, wenn alles erzeugt ist',
     waitFree: 'auf einen freien Platz warten',
     waitFull: 'auf ein Element warten',
-    markerSent: 'die Endmarke ist drin',
+    markerSent: 'Endmarke eingereiht',
     markerSeen: 'Endmarke erhalten',
     bothDone: 'beide fertig',
   }),

@@ -5,7 +5,7 @@
   "format": "ariadne-nsd",
   "version": 5,
   "settings": {
-    "textKind": "python",
+    "textKind": "c",
     "theme": "default",
     "headStyle": "title",
     "locale": "ko"

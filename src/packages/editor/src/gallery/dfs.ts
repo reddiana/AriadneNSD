@@ -3,7 +3,7 @@ import type { DiagramSpec, LocalizedSpec } from '../examples/build-example';
 import { method } from '../examples/build-example';
 
 type DfsWords = {
-  readonly everyComponent: string;
+  readonly everyUnvisited: string;
   readonly onEnter: string;
   readonly onLeave: string;
   readonly reversed: string;
@@ -12,10 +12,11 @@ type DfsWords = {
 function dfsWith(words: DfsWords): ReadonlyArray<DiagramSpec> {
   return [
     method('dfs_all(graph)', [
+      'global visited, order',
       'visited, order = set(), []',
       [
         'while',
-        `# ${words.everyComponent}\nfor v in graph`,
+        `# ${words.everyUnvisited}\nfor v in graph`,
         [['if', 'v not in visited', [['call', 'dfs(graph, u)', 'graph, v']], ['']]],
       ],
       `# ${words.reversed}\nreturn order[::-1]`,
@@ -35,19 +36,19 @@ function dfsWith(words: DfsWords): ReadonlyArray<DiagramSpec> {
 /** DFS: go deep first; the reversed finishing order is a topological order of a DAG. */
 export const dfs: LocalizedSpec = {
   ko: dfsWith({
-    everyComponent: '떨어진 조각마다',
+    everyUnvisited: '아직 방문하지 않은 정점마다',
     onEnter: '들어갈 때 (전위)',
     onLeave: '나올 때 (후위)',
     reversed: 'DAG라면 위상 순서',
   }),
   en: dfsWith({
-    everyComponent: 'every component',
+    everyUnvisited: 'every vertex not visited yet',
     onEnter: 'on entry (pre-order)',
     onLeave: 'on exit (post-order)',
     reversed: 'a topological order of a DAG',
   }),
   de: dfsWith({
-    everyComponent: 'jede Zusammenhangskomponente',
+    everyUnvisited: 'jeder noch nicht besuchte Knoten',
     onEnter: 'beim Betreten (Preorder)',
     onLeave: 'beim Verlassen (Postorder)',
     reversed: 'bei einem DAG eine topologische Ordnung',

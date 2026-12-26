@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="848" height="544" viewBox="0 0 848 544">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="887" height="544" viewBox="0 0 887 544">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="f42d2fbfba82f4e2700293628736ca56793e5ae6c4a1f76a9f1a89bbe48f36c9"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="d7d8986cb0f79fda110b2b68c63009d43b54f283809feb811a92ece836e05ef4"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 5,
@@ -21,20 +21,25 @@
         {
           "id": "b1",
           "kind": "process",
-          "text": "n = 8"
+          "text": "global n, board, solutions, cols, diag1, diag2"
         },
         {
           "id": "b2",
           "kind": "process",
-          "text": "board, solutions = [], []"
+          "text": "n = 8"
         },
         {
           "id": "b3",
           "kind": "process",
-          "text": "cols, diag1, diag2 = set(), set(), set()"
+          "text": "board, solutions = [], []"
         },
         {
           "id": "b4",
+          "kind": "process",
+          "text": "cols, diag1, diag2 = set(), set(), set()"
+        },
+        {
+          "id": "b5",
           "kind": "call",
           "target": {
             "kind": "local",
@@ -44,7 +49,7 @@
           "result": ""
         },
         {
-          "id": "b5",
+          "id": "b6",
           "kind": "process",
           "text": "# 92 solutions\nprint(len(solutions))"
         }
@@ -58,19 +63,19 @@
       },
       "body": [
         {
-          "id": "b6",
+          "id": "b7",
           "kind": "if",
           "text": "row == n",
           "yes": {
             "id": "r1",
             "body": [
               {
-                "id": "b7",
+                "id": "b8",
                 "kind": "process",
                 "text": "# every queen placed\nsolutions.append(board[:])"
               },
               {
-                "id": "b8",
+                "id": "b9",
                 "kind": "exit",
                 "text": "return"
               }
@@ -80,7 +85,7 @@
             "id": "r2",
             "body": [
               {
-                "id": "b9",
+                "id": "b10",
                 "kind": "process",
                 "text": ""
               }
@@ -88,19 +93,19 @@
           }
         },
         {
-          "id": "b10",
+          "id": "b11",
           "kind": "while",
           "text": "for c in range(n)",
           "body": [
             {
-              "id": "b11",
+              "id": "b12",
               "kind": "if",
               "text": "c in cols or row - c in diag1 or row + c in diag2",
               "yes": {
                 "id": "r3",
                 "body": [
                   {
-                    "id": "b12",
+                    "id": "b13",
                     "kind": "exit",
                     "text": "# attacked square\ncontinue"
                   }
@@ -110,7 +115,7 @@
                 "id": "r4",
                 "body": [
                   {
-                    "id": "b13",
+                    "id": "b14",
                     "kind": "process",
                     "text": ""
                   }
@@ -118,17 +123,17 @@
               }
             },
             {
-              "id": "b14",
+              "id": "b15",
               "kind": "process",
               "text": "# try it here\nboard.append(c)"
             },
             {
-              "id": "b15",
+              "id": "b16",
               "kind": "process",
               "text": "cols.add(c); diag1.add(row - c); diag2.add(row + c)"
             },
             {
-              "id": "b16",
+              "id": "b17",
               "kind": "call",
               "target": {
                 "kind": "local",
@@ -138,12 +143,12 @@
               "result": ""
             },
             {
-              "id": "b17",
+              "id": "b18",
               "kind": "process",
               "text": "# take it back\nboard.pop()"
             },
             {
-              "id": "b18",
+              "id": "b19",
               "kind": "process",
               "text": "cols.remove(c); diag1.remove(row - c); diag2.remove(row + c)"
             }
@@ -168,64 +173,66 @@
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">main()</tspan></text>
-<path d="M24 64 L304 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="280" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">n = <tspan fill="#8a5a00">8</tspan></text>
-<rect x="24" y="96" width="280" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">board, solutions = [], []</text>
-<rect x="24" y="128" width="280" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">cols, diag1, diag2 = set(), set(), set()</text>
-<rect x="24" y="160" width="280" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M31 160 L31 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M297 160 L297 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="41" y="180" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">place</tspan>(0)</text>
-<rect x="24" y="192" width="280" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="212" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 92 solutions</tspan></text>
-<text x="34" y="230" font-size="13" fill="#151a22" xml:space="preserve">print(len(solutions))</text>
-<text x="392" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="392" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">place(row)</tspan></text>
-<path d="M392 64 L824 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="392" y="64" width="432" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M392 64 L731 112 L824 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="731" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">row == n</text>
-<text x="398" y="107" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="818" y="107" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="392" y="112" width="339" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="402" y="132" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># every queen placed</tspan></text>
-<text x="402" y="150" font-size="13" fill="#151a22" xml:space="preserve">solutions.append(board[:])</text>
-<rect x="392" y="162" width="339" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M406 162 L392 178 L406 194" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="416" y="182" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan></text>
-<rect x="731" y="112" width="93" height="82" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="777.5" cy="153" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M773 157.5 L782 148.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="392" y="194" width="432" height="326" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="402" y="214" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> c <tspan fill="#1f45d6">in</tspan> range(n)</text>
-<rect x="414" y="226" width="410" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M414 226 L716 274 L824 226" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="654.5" y="244" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">c <tspan fill="#1f45d6">in</tspan> cols <tspan fill="#1f45d6">or</tspan> row - c <tspan fill="#1f45d6">in</tspan> diag1 <tspan fill="#1f45d6">or</tspan> row + c <tspan fill="#1f45d6">in</tspan> diag2</text>
-<text x="420" y="269" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="818" y="269" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="414" y="274" width="302" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M428 274 L414 299 L428 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="438" y="294" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># attacked square</tspan></text>
-<text x="438" y="312" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">continue</tspan></text>
-<rect x="716" y="274" width="108" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="770" cy="299" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M765.5 303.5 L774.5 294.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="414" y="324" width="410" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="344" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># try it here</tspan></text>
-<text x="424" y="362" font-size="13" fill="#151a22" xml:space="preserve">board.append(c)</text>
-<rect x="414" y="374" width="410" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="394" font-size="13" fill="#151a22" xml:space="preserve">cols.add(c); diag1.add(row - c); diag2.add(row + c)</text>
-<rect x="414" y="406" width="410" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M421 406 L421 438" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M817 406 L817 438" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="431" y="426" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">place</tspan>(row + 1)</text>
-<rect x="414" y="438" width="410" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="458" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># take it back</tspan></text>
-<text x="424" y="476" font-size="13" fill="#151a22" xml:space="preserve">board.pop()</text>
-<rect x="414" y="488" width="410" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="424" y="508" font-size="13" fill="#151a22" xml:space="preserve">cols.remove(c); diag1.remove(row - c); diag2.remove(row + c)</text>
+<path d="M24 64 L343 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="319" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">global</tspan> n, board, solutions, cols, diag1, diag2</text>
+<rect x="24" y="96" width="319" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">n = <tspan fill="#8a5a00">8</tspan></text>
+<rect x="24" y="128" width="319" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">board, solutions = [], []</text>
+<rect x="24" y="160" width="319" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="180" font-size="13" fill="#151a22" xml:space="preserve">cols, diag1, diag2 = set(), set(), set()</text>
+<rect x="24" y="192" width="319" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 192 L31 224" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M336 192 L336 224" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="212" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">place</tspan>(0)</text>
+<rect x="24" y="224" width="319" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="244" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 92 solutions</tspan></text>
+<text x="34" y="262" font-size="13" fill="#151a22" xml:space="preserve">print(len(solutions))</text>
+<text x="431" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="431" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">place(row)</tspan></text>
+<path d="M431 64 L863 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="431" y="64" width="432" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M431 64 L770 112 L863 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="770" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">row == n</text>
+<text x="437" y="107" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="857" y="107" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="431" y="112" width="339" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="441" y="132" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># every queen placed</tspan></text>
+<text x="441" y="150" font-size="13" fill="#151a22" xml:space="preserve">solutions.append(board[:])</text>
+<rect x="431" y="162" width="339" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M445 162 L431 178 L445 194" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="455" y="182" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan></text>
+<rect x="770" y="112" width="93" height="82" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="816.5" cy="153" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M812 157.5 L821 148.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="431" y="194" width="432" height="326" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="441" y="214" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> c <tspan fill="#1f45d6">in</tspan> range(n)</text>
+<rect x="453" y="226" width="410" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M453 226 L755 274 L863 226" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="693.5" y="244" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">c <tspan fill="#1f45d6">in</tspan> cols <tspan fill="#1f45d6">or</tspan> row - c <tspan fill="#1f45d6">in</tspan> diag1 <tspan fill="#1f45d6">or</tspan> row + c <tspan fill="#1f45d6">in</tspan> diag2</text>
+<text x="459" y="269" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="857" y="269" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="453" y="274" width="302" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M467 274 L453 299 L467 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="477" y="294" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># attacked square</tspan></text>
+<text x="477" y="312" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">continue</tspan></text>
+<rect x="755" y="274" width="108" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="809" cy="299" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M804.5 303.5 L813.5 294.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="453" y="324" width="410" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="463" y="344" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># try it here</tspan></text>
+<text x="463" y="362" font-size="13" fill="#151a22" xml:space="preserve">board.append(c)</text>
+<rect x="453" y="374" width="410" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="463" y="394" font-size="13" fill="#151a22" xml:space="preserve">cols.add(c); diag1.add(row - c); diag2.add(row + c)</text>
+<rect x="453" y="406" width="410" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M460 406 L460 438" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M856 406 L856 438" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="470" y="426" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">place</tspan>(row + 1)</text>
+<rect x="453" y="438" width="410" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="463" y="458" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># take it back</tspan></text>
+<text x="463" y="476" font-size="13" fill="#151a22" xml:space="preserve">board.pop()</text>
+<rect x="453" y="488" width="410" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="463" y="508" font-size="13" fill="#151a22" xml:space="preserve">cols.remove(c); diag1.remove(row - c); diag2.remove(row + c)</text>
 </g>
 </svg>

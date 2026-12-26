@@ -38,6 +38,6 @@ export const hanoi: LocalizedSpec = {
   de: hanoiWith({
     move: 'Scheibe {n}: {src} -> {dst}',
     moves: '2**3 - 1 = 7 Züge',
-    outOfTheWay: 'die n - 1 oberen warten auf via',
+    outOfTheWay: 'die oberen n - 1 liegen solange auf via',
   }),
 };

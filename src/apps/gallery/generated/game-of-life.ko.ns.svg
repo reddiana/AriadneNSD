@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="621" height="750" viewBox="0 0 621 750">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="621" height="768" viewBox="0 0 621 768">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="558d979deeacc14c74ea7c346ee58bf380d1edc931e4d03dd37543c5a49177b3"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="905dbe37f3d5a67b188d2a42cf981396abcfdfd43117291a8b08a667dfe02c30"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 5,
@@ -82,7 +82,7 @@
                       {
                         "id": "b9",
                         "kind": "process",
-                        "text": "# 외로움이나 과밀로 죽는다\nnxt[r][c] = 0"
+                        "text": "# 외로움이나 과밀로 죽는다\n# (빈 칸은 그대로)\nnxt[r][c] = 0"
                       }
                     ]
                   }
@@ -184,9 +184,9 @@
 <rect x="24" y="96" width="573" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 다음 세대는 새 판에</tspan></text>
 <text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve">nxt = [[<tspan fill="#8a5a00">0</tspan>] * cols <tspan fill="#1f45d6">for</tspan> _ <tspan fill="#1f45d6">in</tspan> range(rows)]</text>
-<rect x="24" y="146" width="573" height="206" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="24" y="146" width="573" height="224" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="166" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> r <tspan fill="#1f45d6">in</tspan> range(rows)</text>
-<rect x="46" y="178" width="551" height="174" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="46" y="178" width="551" height="192" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="56" y="198" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> c <tspan fill="#1f45d6">in</tspan> range(cols)</text>
 <rect x="68" y="210" width="529" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <path d="M75 210 L75 242" fill="none" stroke="#5b77ad" stroke-width="1"/>
@@ -199,40 +199,41 @@
 <text x="74" y="297" font-size="12" fill="#4b5567" xml:space="preserve">2</text>
 <text x="283" y="297" font-size="12" fill="#4b5567" xml:space="preserve">3</text>
 <text x="591" y="297" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">default</text>
-<rect x="68" y="302" width="209" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="68" y="302" width="209" height="68" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="78" y="322" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 산 칸은 살고 빈 칸은 그대로</tspan></text>
 <text x="78" y="340" font-size="13" fill="#151a22" xml:space="preserve">nxt[r][c] = grid[r][c]</text>
-<rect x="277" y="302" width="131" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="277" y="302" width="131" height="68" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="287" y="322" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 태어나거나 산다</tspan></text>
 <text x="287" y="340" font-size="13" fill="#151a22" xml:space="preserve">nxt[r][c] = <tspan fill="#8a5a00">1</tspan></text>
-<rect x="408" y="302" width="189" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="408" y="302" width="189" height="68" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="418" y="322" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 외로움이나 과밀로 죽는다</tspan></text>
-<text x="418" y="340" font-size="13" fill="#151a22" xml:space="preserve">nxt[r][c] = <tspan fill="#8a5a00">0</tspan></text>
-<rect x="24" y="352" width="573" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="372" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> nxt</text>
-<text x="24" y="440" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="24" y="457" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">live_neighbors(grid, r, c)</tspan></text>
-<path d="M24 468 L420 468" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="468" width="396" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="488" font-size="13" fill="#151a22" xml:space="preserve">rows, cols = len(grid), len(grid[<tspan fill="#8a5a00">0</tspan>])</text>
-<rect x="24" y="500" width="396" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="520" font-size="13" fill="#151a22" xml:space="preserve">n = <tspan fill="#8a5a00">0</tspan></text>
-<rect x="24" y="532" width="396" height="162" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="552" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> dr <tspan fill="#1f45d6">in</tspan> (-<tspan fill="#8a5a00">1</tspan>, <tspan fill="#8a5a00">0</tspan>, <tspan fill="#8a5a00">1</tspan>)</text>
-<rect x="46" y="564" width="374" height="130" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="56" y="584" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> dc <tspan fill="#1f45d6">in</tspan> (-<tspan fill="#8a5a00">1</tspan>, <tspan fill="#8a5a00">0</tspan>, <tspan fill="#8a5a00">1</tspan>)</text>
-<rect x="68" y="596" width="352" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M68 596 L368 644 L420 596" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="351.5" y="614" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(dr, dc) != (<tspan fill="#8a5a00">0</tspan>, <tspan fill="#8a5a00">0</tspan>)</text>
-<text x="74" y="639" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="414" y="639" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="68" y="644" width="300" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="78" y="664" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 가장자리는 맞은편과 이어진다</tspan></text>
-<text x="78" y="682" font-size="13" fill="#151a22" xml:space="preserve">n += grid[(r + dr) % rows][(c + dc) % cols]</text>
-<rect x="368" y="644" width="52" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="394" cy="669" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M389.5 673.5 L398.5 664.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="24" y="694" width="396" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="714" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> n</text>
+<text x="418" y="340" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># (빈 칸은 그대로)</tspan></text>
+<text x="418" y="358" font-size="13" fill="#151a22" xml:space="preserve">nxt[r][c] = <tspan fill="#8a5a00">0</tspan></text>
+<rect x="24" y="370" width="573" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="390" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> nxt</text>
+<text x="24" y="458" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="475" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">live_neighbors(grid, r, c)</tspan></text>
+<path d="M24 486 L420 486" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="486" width="396" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="506" font-size="13" fill="#151a22" xml:space="preserve">rows, cols = len(grid), len(grid[<tspan fill="#8a5a00">0</tspan>])</text>
+<rect x="24" y="518" width="396" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="538" font-size="13" fill="#151a22" xml:space="preserve">n = <tspan fill="#8a5a00">0</tspan></text>
+<rect x="24" y="550" width="396" height="162" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="570" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> dr <tspan fill="#1f45d6">in</tspan> (-<tspan fill="#8a5a00">1</tspan>, <tspan fill="#8a5a00">0</tspan>, <tspan fill="#8a5a00">1</tspan>)</text>
+<rect x="46" y="582" width="374" height="130" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="602" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> dc <tspan fill="#1f45d6">in</tspan> (-<tspan fill="#8a5a00">1</tspan>, <tspan fill="#8a5a00">0</tspan>, <tspan fill="#8a5a00">1</tspan>)</text>
+<rect x="68" y="614" width="352" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M68 614 L368 662 L420 614" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="351.5" y="632" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">(dr, dc) != (<tspan fill="#8a5a00">0</tspan>, <tspan fill="#8a5a00">0</tspan>)</text>
+<text x="74" y="657" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="414" y="657" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="68" y="662" width="300" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="78" y="682" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 가장자리는 맞은편과 이어진다</tspan></text>
+<text x="78" y="700" font-size="13" fill="#151a22" xml:space="preserve">n += grid[(r + dr) % rows][(c + dc) % cols]</text>
+<rect x="368" y="662" width="52" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="394" cy="687" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M389.5 691.5 L398.5 682.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="712" width="396" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="732" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> n</text>
 </g>
 </svg>

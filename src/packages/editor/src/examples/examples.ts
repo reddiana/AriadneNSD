@@ -43,7 +43,7 @@ const sources: Readonly<Record<ExampleId, ExampleSource>> = {
   'uart-case': { diagrams: uartCase, textKind: 'c' },
   'timer-interrupt': { diagrams: timerInterrupt, textKind: 'c' },
   'binary-search': { diagrams: binarySearch, textKind: 'c' },
-  quicksort: { diagrams: quicksort, textKind: 'python' },
+  quicksort: { diagrams: quicksort, textKind: 'c' },
   maze: { diagrams: maze, textKind: 'python' },
   'vending-machine': { diagrams: vendingMachine, textKind: 'plain' },
   elevator: { diagrams: elevator, textKind: 'plain' },

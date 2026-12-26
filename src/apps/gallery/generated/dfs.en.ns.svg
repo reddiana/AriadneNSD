@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="524" height="300" viewBox="0 0 524 300">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="524" height="332" viewBox="0 0 524 332">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="7bbefa74ae7172f3d464036f596ce8fff9e78e695a4efbe25c9077a3df13dd13"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="83736b2fe343d12735380b9cc5bb86b76850f95141ff41bad1f68f03e7f72e70"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 5,
@@ -21,22 +21,27 @@
         {
           "id": "b1",
           "kind": "process",
-          "text": "visited, order = set(), []"
+          "text": "global visited, order"
         },
         {
           "id": "b2",
+          "kind": "process",
+          "text": "visited, order = set(), []"
+        },
+        {
+          "id": "b3",
           "kind": "while",
-          "text": "# every component\nfor v in graph",
+          "text": "# every vertex not visited yet\nfor v in graph",
           "body": [
             {
-              "id": "b3",
+              "id": "b4",
               "kind": "if",
               "text": "v not in visited",
               "yes": {
                 "id": "r1",
                 "body": [
                   {
-                    "id": "b4",
+                    "id": "b5",
                     "kind": "call",
                     "target": {
                       "kind": "local",
@@ -51,7 +56,7 @@
                 "id": "r2",
                 "body": [
                   {
-                    "id": "b5",
+                    "id": "b6",
                     "kind": "process",
                     "text": ""
                   }
@@ -61,7 +66,7 @@
           ]
         },
         {
-          "id": "b6",
+          "id": "b7",
           "kind": "process",
           "text": "# a topological order of a DAG\nreturn order[::-1]"
         }
@@ -75,24 +80,24 @@
       },
       "body": [
         {
-          "id": "b7",
+          "id": "b8",
           "kind": "process",
           "text": "# on entry (pre-order)\nvisited.add(u)"
         },
         {
-          "id": "b8",
+          "id": "b9",
           "kind": "while",
           "text": "for v in graph[u]",
           "body": [
             {
-              "id": "b9",
+              "id": "b10",
               "kind": "if",
               "text": "v not in visited",
               "yes": {
                 "id": "r3",
                 "body": [
                   {
-                    "id": "b10",
+                    "id": "b11",
                     "kind": "call",
                     "target": {
                       "kind": "local",
@@ -107,7 +112,7 @@
                 "id": "r4",
                 "body": [
                   {
-                    "id": "b11",
+                    "id": "b12",
                     "kind": "process",
                     "text": ""
                   }
@@ -117,7 +122,7 @@
           ]
         },
         {
-          "id": "b12",
+          "id": "b13",
           "kind": "process",
           "text": "# on exit (post-order)\norder.append(u)"
         }
@@ -134,7 +139,7 @@
     ]]></ans:document>
   </metadata>
   <style>
-    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
@@ -142,25 +147,27 @@
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs_all(graph)</tspan></text>
 <path d="M24 64 L240 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="216" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">visited, order = set(), []</text>
-<rect x="24" y="96" width="216" height="130" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># every component</tspan></text>
-<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> v <tspan fill="#1f45d6">in</tspan> graph</text>
-<rect x="46" y="146" width="194" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 146 L181 194 L240 146" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="178" y="164" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v <tspan fill="#1f45d6">not</tspan> <tspan fill="#1f45d6">in</tspan> visited</text>
-<text x="52" y="189" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="234" y="189" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="46" y="194" width="135" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M53 194 L53 226" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M174 194 L174 226" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="63" y="214" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs</tspan>(graph, v)</text>
-<rect x="181" y="194" width="59" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="210.5" cy="210" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M206 214.5 L215 205.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="24" y="226" width="216" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="246" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># a topological order of a DAG</tspan></text>
-<text x="34" y="264" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> order[::-<tspan fill="#8a5a00">1</tspan>]</text>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">global</tspan> visited, order</text>
+<rect x="24" y="96" width="216" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">visited, order = set(), []</text>
+<rect x="24" y="128" width="216" height="130" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># every vertex not visited yet</tspan></text>
+<text x="34" y="166" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> v <tspan fill="#1f45d6">in</tspan> graph</text>
+<rect x="46" y="178" width="194" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 178 L181 226 L240 178" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="178" y="196" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v <tspan fill="#1f45d6">not</tspan> <tspan fill="#1f45d6">in</tspan> visited</text>
+<text x="52" y="221" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="234" y="221" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="46" y="226" width="135" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M53 226 L53 258" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M174 226 L174 258" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="63" y="246" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs</tspan>(graph, v)</text>
+<rect x="181" y="226" width="59" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="210.5" cy="242" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M206 246.5 L215 237.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="258" width="216" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="278" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># a topological order of a DAG</tspan></text>
+<text x="34" y="296" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> order[::-<tspan fill="#8a5a00">1</tspan>]</text>
 <text x="284" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
 <text x="284" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs(graph, u)</tspan></text>
 <path d="M284 64 L500 64" fill="none" stroke="#5b77ad" stroke-width="1"/>

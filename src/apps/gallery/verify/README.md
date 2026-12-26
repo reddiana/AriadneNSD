@@ -23,9 +23,8 @@ python src/apps/gallery/verify/verify.py -v   # only the checks, if specs.json i
 python src/apps/gallery/verify/verify.py MaxFlow   # one class
 ```
 
-Assumptions the diagrams leave implicit (the harness supplies them): module-level shared state
-(`visited`/`order`, `parent`/`rank`, the N-Queens sets, the segment tree's `a`/`tree`), a
-`defaultdict`-of-`defaultdict(int)` capacity map for max flow with `s != t`, a non-empty
+The diagrams declare the names their Methods share with `global`; the harness adds none.
+Assumptions the diagrams leave implicit (the harness supplies them): a `defaultdict`-of-`defaultdict(int)` capacity map for max flow with `s != t`, a non-empty
 pattern for KMP, and for producer–consumer the buffer size `N`, `Semaphore`, `Lock`, `produce()`
 and `consume()`. A parallel block's branches run as threads that are joined before the next block.
 

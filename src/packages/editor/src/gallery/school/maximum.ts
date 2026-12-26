@@ -18,7 +18,7 @@ export const maximum: SchoolExample = {
   diagrams: {
     ko: [
       method('최댓값 찾기', [
-        '입력: 수 n개가 든 배열 a',
+        '입력: 수 n개가 든 배열 a (n ≥ 1)',
         '최댓값 ← a[1]',
         ['while', 'i를 2부터 n까지', [['if', 'a[i] > 최댓값', ['최댓값 ← a[i]'], ['']]]],
         '출력: 최댓값',
@@ -26,7 +26,7 @@ export const maximum: SchoolExample = {
     ],
     en: [
       method('Find the maximum', [
-        'Input: array a of n numbers',
+        'Input: array a of n numbers (n ≥ 1)',
         'max ← a[1]',
         ['while', 'for i from 2 to n', [['if', 'a[i] > max', ['max ← a[i]'], ['']]]],
         'Output: max',
@@ -34,7 +34,7 @@ export const maximum: SchoolExample = {
     ],
     de: [
       method('Maximum bestimmen', [
-        'Eingabe: Feld a mit n Zahlen',
+        'Eingabe: Feld a mit n Zahlen (n ≥ 1)',
         'max ← a[1]',
         ['while', 'für i von 2 bis n', [['if', 'a[i] > max', ['max ← a[i]'], ['']]]],
         'Ausgabe: max',
