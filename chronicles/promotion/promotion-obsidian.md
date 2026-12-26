@@ -32,14 +32,19 @@ draft: false
 
 ### 남은 순서 (2026-12-26)
 
-2026-12-26에 `0.2.0`으로 신청했습니다. 지금은 초안(draft)이라 목록에 보이지 않고, 관리 화면에서 Publish를 눌러야 공개됩니다.
+2026-12-26에 `0.2.0`으로 신청했습니다. 같은 날 공개했습니다.
 
 자동 검토의 결과는 "Failed"이고 오류는 하나입니다: `src/apps/web/doc-shots/support.ts`의 `no-console`을 끄는 주석. 신청 전에 저장소 전체를 본 검사에 이 규칙을 넣지 않아 놓쳤습니다. 같은 주석을 저장소에서 모두 없애고 `src/eslint.config.js`에서 끄도록 고쳤습니다. 빌드 검증은 맨 위에 `package.json`이 없어 돌지 않았지만 추천(Recommendation)이라 막지 않습니다.
 
 1. (됨) `0.2.1`의 Release. 자동 검토가 오류 없이 끝났습니다("Completed").
 2. (됨) Edit listing: 긴 설명, 분류(Drawing · Visualization · Code), Free, 스크린숏 다섯 장, 아이콘. 아이콘은 그림을 올릴 수 없고 준비된 것(Lucide)에서 고르게 되어 있어, 메인테이너가 A처럼 보이는 제도용 컴퍼스 `drafting-compass`로 골랐습니다. Lucide의 새 아이콘(`lambda`, `letter-a` 등)은 이 목록에 없습니다.
-3. 메인테이너가 공개를 허락하고, Publish를 누릅니다. id `ariadne-nsd`는 바꿀 수 없습니다.
-4. 등록되면 README와 사용법의 설치 설명을 커뮤니티 플러그인에서 설치하는 것으로 바꿉니다.
+3. (됨) 공개. 메인테이너가 "공개해요"라고 해서 2026-12-26에 Publish를 눌렀습니다 → <https://community.obsidian.md/plugins/ariadne-nsd>
+4. 사이트의 검색과 Obsidian 앱 안의 목록에 나오는지 봅니다. 공개한 직후에는 둘 다 나오지 않았습니다.
+5. 앱 안에서 검색되면, 고쳐 둔 README와 사용법의 설치 설명(커뮤니티 플러그인에서 설치)을 `main`에 넣습니다.
+
+앱 안의 검색은 이름 · 만든 사람 · 짧은 설명에서 찾습니다(검색한 말이 그 셋에 강조되는 것으로 확인). 태그 칸은 없습니다. 짧은 설명에 없는 말(flowchart, Struktogramm, 한국어)로는 나오지 않습니다.
+
+공개 페이지의 Scorecard는 Health "Excellent", Review "Caution"입니다. Caution은 자동 검토의 경고(54개) 때문입니다.
 
 막지 않는 추천으로, Release 파일의 출처 증명(GitHub artifact attestation)과 맨 위의 `package.json`이 있습니다.
 
