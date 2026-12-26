@@ -303,3 +303,176 @@ describe('the examples in the NS diagram tab (R-EDIT-25, 04-obsidian-plugin 2)',
     await view.onUnloadFile(viewFile);
   });
 });
+
+describe('Save As, saving and reopening in the NS diagram tab (04-obsidian-plugin 2.1 · 4)', () => {
+  /** A tab with auto save off and one unsaved edit, on a file at `path`. */
+  async function editedTab(path: string) {
+    const made = setUp('', { [settingIds.autoSave]: false });
+    const file = made.vault.add(path, '');
+    (made.view as unknown as { file: TFile }).file = file;
+    const viewFile = file as unknown as ObsidianFile;
+    await made.view.onLoadFile(viewFile);
+    edit(made.view);
+    return { ...made, file, viewFile };
+  }
+
+  /** Runs File › Save As and gives the name field's answer (`null` is Cancel). */
+  async function saveAs(view: NsDiagramView, answer: string | null): Promise<void> {
+    view.handle?.commands.run('file.saveAs');
+    await vi.waitFor(
+      () => {
+        expect(view.handle?.chromeState().dialog).not.toBeNull();
+      },
+      { timeout: 4000 },
+    );
+    view.handle?.chromeState().dialog?.answer(answer);
+    // The rest of the save and the tab's move to the new file.
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  }
+
+  it.each([
+    ['d/flow.ns.svg', 'd/copy.ns.svg'],
+    ['flow.ns.svg', 'copy.ns.svg'],
+  ])(
+    'T-3690 · R-OBS: Save As makes a new file beside %s and the tab opens it; the old file is not written',
+    async (path, target) => {
+      const { view, viewFile, vault, leaf } = await editedTab(path);
+      const head = view.handle?.documentSetting(documentSettingIds.headStyle);
+      await saveAs(view, ' copy ');
+      expect(vault.writes.map((write) => write.path)).toEqual([target]);
+      const opened = openSvgFile(vault.texts.get(target) ?? '');
+      expect(opened.ok && opened.value.doc.content.settings.headStyle).toBe(head);
+      expect(leaf.opened).toEqual([vault.files.get(target)]);
+      expect(vault.texts.get(path)).toBe('');
+      expect(view.handle?.status().dirty).toBe(false);
+      await view.onUnloadFile(viewFile);
+      expect(vault.writes).toHaveLength(1);
+    },
+  );
+
+  it.each([
+    ['an empty name', '  '],
+    ['Cancel', null],
+  ])('T-3690 · R-OBS: Save As with %s writes nothing and reports no failure', async (_, answer) => {
+    const { view, viewFile, vault, leaf } = await editedTab('d/flow.ns.svg');
+    const notice = view.handle?.chromeState().notice;
+    await saveAs(view, answer);
+    expect(vault.writes).toEqual([]);
+    expect([...vault.files.keys()]).toEqual(['d/flow.ns.svg']);
+    expect(leaf.opened).toEqual([]);
+    expect(view.handle?.chromeState().notice).toEqual(notice);
+    expect(notices).toEqual([]);
+    expect(view.handle?.status().dirty).toBe(true);
+    await view.onUnloadFile(viewFile);
+  });
+
+  it('T-3690 · R-OBS: Save As with a name that is taken is a failure and leaves that file as it was', async () => {
+    const { view, viewFile, vault, leaf } = await editedTab('d/flow.ns.svg');
+    vault.add('d/taken.ns.svg', 'kept');
+    expect(view.handle?.chromeState().notice?.level).not.toBe('warn');
+    await saveAs(view, 'taken');
+    expect(view.handle?.chromeState().notice?.level).toBe('warn');
+    expect(vault.writes).toEqual([]);
+    expect(vault.texts.get('d/taken.ns.svg')).toBe('kept');
+    expect(leaf.opened).toEqual([]);
+    expect(view.handle?.status().dirty).toBe(true);
+    await view.onUnloadFile(viewFile);
+  });
+
+  it('T-3691 · UX OB3: with auto save off, an edit is not saved 2 s later', async () => {
+    const { view, viewFile, vault } = setUp('', { [settingIds.autoSave]: false });
+    await view.onLoadFile(viewFile);
+    const { handle } = view;
+    if (handle === null) throw new Error('no editor');
+    const save = vi.spyOn(handle, 'save');
+    vi.useFakeTimers();
+    edit(view);
+    await vi.advanceTimersByTimeAsync(2500);
+    expect(save).not.toHaveBeenCalled();
+    expect(vault.writes).toEqual([]);
+    expect(view.handle?.status().dirty).toBe(true);
+    vi.useRealTimers();
+    await view.onUnloadFile(viewFile);
+  });
+
+  it('T-3692: a second file shown in the same view gets only its own edits, and the closed tab follows no window', async () => {
+    const { view, viewFile, vault, file } = setUp('');
+    await view.onLoadFile(viewFile);
+    edit(view);
+    await view.onUnloadFile(viewFile);
+    const first = vault.texts.get(file.path);
+    const other = document.implementation.createHTMLDocument('popout');
+    const tab = view as unknown as { moveToWindow: (win: Window) => void };
+    tab.moveToWindow({ document: other } as unknown as Window);
+    expect(other.adoptedStyleSheets).toHaveLength(0);
+    const next = vault.add('d/next.ns.svg', '');
+    (view as unknown as { file: TFile }).file = next;
+    await view.onLoadFile(next as unknown as ObsidianFile);
+    vi.useFakeTimers();
+    edit(view);
+    await vi.advanceTimersByTimeAsync(2000);
+    vi.useRealTimers();
+    await vi.waitFor(
+      () => {
+        expect(vault.writes).toHaveLength(2);
+      },
+      { timeout: 4000 },
+    );
+    expect(vault.writes.map((write) => write.path)).toEqual([file.path, next.path]);
+    expect(vault.texts.get(file.path)).toBe(first);
+    await view.onUnloadFile(next as unknown as ObsidianFile);
+  });
+
+  it('T-3693 · R-EDIT-25: while the first example is still being written, another example goes to a new file', async () => {
+    let loaded = (): void => undefined;
+    const loading = new Promise<void>((resolve) => {
+      loaded = resolve;
+    });
+    const { view, viewFile, vault, newFiles } = setUp('', {}, null, async () => {
+      await loading;
+      return fonts();
+    });
+    await view.onLoadFile(viewFile);
+    const first = view.openExample('merge-sort');
+    expect(vault.writes).toEqual([]);
+    const second = view.openExample('quicksort');
+    loaded();
+    await Promise.all([first, second]);
+    expect(newFiles).toEqual([{ name: 'Quicksort', beside: 'd/flow.ns.svg' }]);
+    expect(vault.writes).toHaveLength(1);
+    expect(vault.writes[0]?.text).toContain('merge');
+    await view.onUnloadFile(viewFile);
+  });
+
+  it('T-3694: a change from outside that empties the file shows a new empty diagram without an error', async () => {
+    const { view, viewFile, vault, file } = setUp('');
+    await view.onLoadFile(viewFile);
+    await view.openExample('merge-sort');
+    const content = (): string => JSON.stringify(view.handle?.state().doc.content);
+    expect(content()).toContain('merge');
+    vault.texts.set(file.path, '');
+    await view.fileModified(viewFile);
+    expect(content()).not.toContain('merge');
+    expect(view.handle?.status().dirty).toBe(false);
+    expect(view.handle?.chromeState().notice?.level).not.toBe('warn');
+    expect(notices).toEqual([]);
+    await view.onUnloadFile(viewFile);
+    expect(vault.texts.get(file.path)).toBe('');
+  });
+
+  it('T-3695: a change from outside with another drawing shows that drawing in a clean tab', async () => {
+    const { view, viewFile, vault, file } = setUp('');
+    await view.onLoadFile(viewFile);
+    await view.openExample('merge-sort');
+    const pulled = vault.texts.get(file.path) ?? '';
+    await view.onUnloadFile(viewFile);
+    vault.texts.set(file.path, '');
+    await view.onLoadFile(viewFile);
+    const content = (): string => JSON.stringify(view.handle?.state().doc.content);
+    expect(content()).not.toContain('merge');
+    vault.texts.set(file.path, pulled);
+    await view.fileModified(viewFile);
+    expect(content()).toContain('merge');
+    await view.onUnloadFile(viewFile);
+  });
+});
