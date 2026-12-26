@@ -58,7 +58,7 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.13.7 fixes ways a diagram could be lost.\n' +
+    '0.13.8 fixes ways a diagram could be lost.\n' +
     '- Opening another document while one was still being saved could write the old diagram into the newly opened file. Each document now always goes to its own file\n' +
     '- Local backups no longer get mixed up or removed when you open another document during a save\n' +
     '- After “Edit” on a share link, the diagram is kept in this browser right away, so reloading the page does not lose it\n' +
