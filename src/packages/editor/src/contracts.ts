@@ -325,6 +325,11 @@ export type Dialog = {
   answerOther(): void;
   /** The user pressed the fourth button (`second`). */
   answerSecond?: () => void;
+  /**
+   * Esc or the close button: the modal closes without an answer (UX US2). Only `confirm` tells it
+   * apart from the cancel button; `choose` and `prompt` end as cancelled.
+   */
+  dismiss(): void;
 };
 
 /** Addition: how `prompt` looks (UX JP3). */
@@ -408,8 +413,8 @@ export interface EditorHandle {
   notify(message: Message, level?: Notice['level']): void;
   /**
    * Addition: asks a yes/no question in a modal. Resolves `true` for the confirm button, `false`
-   * for the other one (Esc, the close button), and `null` when nobody answered: another modal
-   * replaced it, or the editor closed. `title` replaces "Question" in the title bar, for a modal
+   * for the other one, and `null` without an answer: Esc or the close button (UX US2), another
+   * modal in its place, or the editor closed. `title` replaces "Question" in the title bar, for a modal
    * that reports rather than asks (UX LG6).
    */
   confirm(

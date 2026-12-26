@@ -55,8 +55,8 @@ export type Opening = {
   /** UX US1: how to leave the current document, or `null` to stay. */
   readonly mayLeave: () => Promise<Leave | null>;
   /**
-   * "Restore last time's changes?" in the editor's modal. `null` when nobody answered (another
-   * modal replaced it, or the page closed): the backup must stay.
+   * "Restore last time's changes?" in the editor's modal. `null` without an answer (Esc, another
+   * modal in its place, or the page closed): the backup must stay (UX US2).
    */
   readonly askRestore: (name: string) => Promise<boolean | null>;
   readonly newDocument: () => Promise<void>;

@@ -550,7 +550,7 @@ describe('a document or its backup changes while a question is open', () => {
     expect(editor.status()).toMatchObject({ name: 'Renamed', dirty: false });
   });
 
-  it('T-3597 · BUG-39: "Restore them?" that another question replaces keeps the backup and opens nothing', async () => {
+  it('T-3597 · BUG-39 · UX US2: "Restore them?" closed with Esc or replaced by another question keeps the backup and opens nothing', async () => {
     const { start, open, edit, editor, clock, db } = setup();
     const a = fileOf('a.ns.svg', savedFile('A'));
     const b = fileOf('b.ns.svg', savedFile('B'));
@@ -568,6 +568,12 @@ describe('a document or its backup changes while a question is open', () => {
     expect(editor.status().name).toBe('b.ns.svg');
     editor.chromeState().dialog?.answer(null);
     expect(await other).toBe(false);
+    // Esc or the close button: not an answer either.
+    await open(a);
+    editor.chromeState().dialog?.dismiss();
+    await settle();
+    expect((await db.backups()).map(({ snapshot }) => snapshot)).toEqual([latest]);
+    expect(editor.status().name).toBe('b.ns.svg');
     // Opening it again asks again, and "Discard" still removes the backup.
     await open(a);
     editor.chromeState().dialog?.answer(null);
@@ -591,6 +597,13 @@ describe('a document or its backup changes while a question is open', () => {
     expect(replaced.editor.chromeState().dialog?.message).toContain('left.ns.svg');
     void replaced.editor.confirm('Another question');
     await starting;
+    expect(await db.backups()).toEqual([backup]);
+    // Closed with Esc or the close button.
+    const dismissed = setup(undefined, db);
+    const leaving = dismissed.start();
+    await settle();
+    dismissed.editor.chromeState().dialog?.dismiss();
+    await leaving;
     expect(await db.backups()).toEqual([backup]);
     // The page closes with the question still open.
     const closed = setup(undefined, db);

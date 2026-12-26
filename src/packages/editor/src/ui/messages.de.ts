@@ -64,7 +64,7 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
     '- Lokale Sicherungen werden nicht mehr vertauscht oder gelöscht, wenn Sie während des Speicherns ein anderes Dokument öffnen\n' +
     '- Nach „Bearbeiten“ bei einem Freigabelink wird das Diagramm sofort in diesem Browser gesichert und geht beim Neuladen der Seite nicht verloren\n' +
     '- Beim Umbenennen eines Dokuments in diesem Browser gehen Änderungen, die während der Eingabe des Namens gespeichert wurden, nicht mehr verloren\n' +
-    '- Die aufbewahrten Änderungen werden nicht mehr gelöscht, wenn statt der Frage nach dem Wiederherstellen eine andere Frage erscheint oder die Seite geschlossen wird',
+    '- Bei der Frage nach dem Wiederherstellen werden die aufbewahrten Änderungen nur noch mit „Verwerfen“ gelöscht. Schließen Sie die Frage mit Esc, bleiben sie bis zum nächsten Mal erhalten',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'contextMenu.insert': 'Block einfügen',

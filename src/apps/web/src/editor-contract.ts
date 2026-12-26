@@ -121,8 +121,8 @@ export type EditorHandle = {
   /** Shows a message in the editor's status bar (the one place for notices, 06-web 7). */
   notify(message: Message, level?: 'info' | 'warn'): void;
   /**
-   * Asks a yes/no question in the editor's modal. `null` when nobody answered: another modal
-   * replaced it, or the editor closed.
+   * Asks a yes/no question in the editor's modal. `null` without an answer: Esc or the
+   * close button (UX US2), another modal in its place, or the editor closed.
    */
   confirm(
     message: Message,

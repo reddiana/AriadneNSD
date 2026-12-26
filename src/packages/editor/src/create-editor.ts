@@ -241,7 +241,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
   let nextDialogId = 1;
   /**
    * The answer of a dialog: the text (`''` for a question), the third or fourth button, cancelled
-   * (`null`), or `'unanswered'` when another dialog replaced it or the editor closed.
+   * (`null`), or `'unanswered'`: Esc, another dialog replaced it, or the editor closed.
    */
   type Answer = { readonly text: string } | 'other' | 'second' | 'unanswered' | null;
   const ask = (
@@ -285,6 +285,9 @@ export function createEditor(options: EditorOptions): EditorHandle {
         },
         answerOther: () => {
           close('other');
+        },
+        dismiss: () => {
+          close('unanswered');
         },
         ...(buttons.second === undefined
           ? {}

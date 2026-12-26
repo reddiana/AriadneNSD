@@ -284,6 +284,6 @@ updated: 2026-12-26
 ## BUG-39
 
 - **찾은 사람:** Claude(2026-12-26, [[#BUG-27]]의 고침을 검토하던 에이전트가 일회용 테스트로 재현). 실제 브라우저에서 사용자가 겪은 보고는 없음
-- **원인:** 편집기의 모달은 한 번에 하나라 새 모달이 앞 모달을 취소합니다. `confirm`은 이것과 사용자가 고른 "버리기"를 모두 `false`로 돌려주어, 셸이 답을 받지 못한 물음에도 로컬 백업을 지웠습니다. 편집기가 닫힐 때도 같았습니다
+- **원인:** 편집기의 모달은 한 번에 하나라 새 모달이 앞 모달을 취소합니다. `confirm`은 이것과 사용자가 고른 "버리기"를 모두 `false`로 돌려주어, 셸이 답을 받지 못한 물음에도 로컬 백업을 지웠습니다. 편집기가 닫힐 때도 같았습니다. `Esc`와 닫기 버튼도 "버리기"와 같았는데, 이것은 그렇게 만든 동작이라 메인테이너가 새로 정했습니다 → [[ux-decisions#US2. “복원할까요?”를 답하지 않고 닫을 때|US2]]
 - **고친 곳:** `confirm`이 답을 받지 못하면 `null`을 돌려줍니다(`packages/editor/src/create-editor.ts`). 셸은 그때 아무것도 열지 않고 백업을 남겨 다음에 다시 묻습니다. 문서를 열 때(`opening.ts`의 `openText`)와 시작할 때(`web-shell.ts`의 `restoreLastBackup`) 모두입니다 → [[06-web#2. 로컬 백업과 자동 저장]]
-- **회귀 테스트:** T-0373(단위, `packages/editor/src/create-editor.test.ts`), T-3597 · T-3598(진짜 편집기와 웹 셸, `apps/web/src/shell/leaving-while-saving.test.ts`)
+- **회귀 테스트:** T-0373(단위, `packages/editor/src/create-editor.test.ts`), T-0314(`packages/editor/src/ui/editor-app.test.tsx`), T-3597 · T-3598(진짜 편집기와 웹 셸, `apps/web/src/shell/leaving-while-saving.test.ts`)

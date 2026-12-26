@@ -858,6 +858,7 @@ describe('dialogs and notices from the shell', () => {
           other: null,
           answer: (value) => answers.push(value),
           answerOther: () => answers.push('other'),
+          dismiss: () => answers.push('dismissed'),
         },
       });
     });
@@ -881,6 +882,7 @@ describe('dialogs and notices from the shell', () => {
           other: null,
           answer: () => undefined,
           answerOther: () => undefined,
+          dismiss: () => undefined,
         },
       });
     });
@@ -891,7 +893,7 @@ describe('dialogs and notices from the shell', () => {
     expect(screen.queryByRole('dialog', { name: 'Question' })).toBeNull();
   });
 
-  it('T-0314: 06-web 1: a text dialog answers the typed text, Esc cancels', () => {
+  it('T-0314 · UX US2: a text dialog answers the typed text; Cancel answers, Esc and the close button only dismiss', () => {
     const engine = fakeEngine(editCommands);
     renderApp(engine);
     const answers: (string | null)[] = [];
@@ -906,14 +908,17 @@ describe('dialogs and notices from the shell', () => {
           other: null,
           answer: (value) => answers.push(value),
           answerOther: () => answers.push('other'),
+          dismiss: () => answers.push('dismissed'),
         },
       });
     });
     const box = screen.getByRole('textbox');
     fireEvent.change(box, { target: { value: 'b.ns.svg' } });
     fireEvent.click(screen.getByRole('button', { name: 'OK' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
-    expect(answers).toEqual(['b.ns.svg', null]);
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    expect(answers).toEqual(['b.ns.svg', null, 'dismissed', 'dismissed']);
   });
 
   it('T-0825: US1: a question with three answers shows the third button before cancel', () => {
@@ -931,6 +936,7 @@ describe('dialogs and notices from the shell', () => {
           other: 'Discard and Open',
           answer: (value) => answers.push(value),
           answerOther: () => answers.push('other'),
+          dismiss: () => answers.push('dismissed'),
         },
       });
     });
@@ -1028,6 +1034,7 @@ describe('the dialog modal', () => {
     other: null,
     answer: (value) => answers.push(value),
     answerOther: () => answers.push('other'),
+    dismiss: () => answers.push('dismissed'),
     answerSecond: () => answers.push('second'),
     ...fields,
   });
