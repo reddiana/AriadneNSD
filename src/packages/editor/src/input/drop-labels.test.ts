@@ -68,8 +68,10 @@ function dropOnLabel(engine: TestEngine, branchId: string, source: DragSource): 
   runDrop(engine.session, drop.action);
 }
 
-const caseOf = (engine: TestEngine) => {
-  const made = engine.content().diagrams[0]?.body.blocks[0];
+/** The Case with this id, or the first block when none is given. */
+const caseOf = (engine: TestEngine, block?: string) => {
+  const blocks = engine.content().diagrams[0]?.body.blocks ?? [];
+  const made = block === undefined ? blocks[0] : blocks.find((each) => each.id === block);
   if (made?.kind !== 'case') {
     throw new Error('not a Case');
   }
@@ -115,8 +117,10 @@ describe('a drop on a branch label (UX BL5)', () => {
       expect(added?.endsWith(`: ${held}`), added).toBe(true);
       expect(last).toBe('2: k3 k4]');
       expect(undoSteps(engine)).toBe(steps + 1);
-      // The new block is selected.
-      expect(engine.session.state.selection?.kind).toBe('blocks');
+      // The label of the new branch opens, as when a key inserts it (UX UM2).
+      const branch = caseOf(engine, id('k')).arms[1]?.id;
+      expect(engine.session.state.selection).toEqual({ kind: 'branchLabel', branch });
+      expect(engine.session.state.editing?.field).toEqual({ kind: 'branchLabel', branch });
     }
   });
 

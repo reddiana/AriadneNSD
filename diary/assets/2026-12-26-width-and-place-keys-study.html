@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M121 다이어그램의 폭과 자리를 키로</title>
+<meta name="claude:search" content="AriadneNSD 편집기에서 다이어그램의 폭을 정하고 자동 배치에서 수동 배치로 바꾸는 키를 고르는 시안. 작은 캔버스의 다이어그램 셋을 클릭하고 키를 눌러 폭과 자리를 바꿔 본다. 물음 셋과 안마다의 장단점이 있다.">
+<style>
+:root { color-scheme: light; --text: #151a22; --muted: #5a6476; --line: #d5dae3; --panel: #f6f7f9; --accent: #c2410c; --blue: #2c55c9; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; color: var(--text); background: #fff; font: 16px/1.6 "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 48px; }
+h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 36px 0 8px; }
+p { margin: 6px 0; max-width: 70ch; }
+.rec { color: var(--accent); font-size: 14px; font-weight: 600; }
+.note { color: var(--muted); font-size: 14px; }
+kbd { font: 13px D2Coding, Consolas, monospace; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; white-space: nowrap; }
+li { margin: 10px 0; max-width: 72ch; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 8px; }
+fieldset { border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px 8px; margin: 0; }
+legend { font-size: 14px; font-weight: 600; padding: 0 4px; }
+label { display: block; min-height: 28px; font-size: 14px; cursor: pointer; }
+button { font: inherit; font-size: 14px; min-height: 36px; padding: 4px 12px; border: 1px solid #9aa5b8; border-radius: 4px; background: #fff; color: inherit; cursor: pointer; }
+button:hover { background: var(--panel); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+#stage { position: relative; height: 400px; overflow: auto; border: 1px solid #aab3c4; background: #eef1f6; outline: none; }
+#stage:focus { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue); }
+.d { position: absolute; border: 1.5px solid #5b77ad; background: #edf0f5; font: 14px/20px D2Coding, Consolas, "Malgun Gothic", monospace; color: #1c2230; cursor: pointer; }
+.d div { padding: 5px 9px; border-top: 1px solid #5b77ad; overflow-wrap: anywhere; padding-left: 25px; text-indent: -16px; }
+.d div:first-child { border-top: 0; }
+.d .h { background: #dce6f6; font-weight: 700; }
+.d .on { outline: 3px solid #d2691e; outline-offset: -2px; position: relative; }
+.d.all { outline: 3px solid #d2691e; }
+#status { display: flex; justify-content: space-between; gap: 16px; border: 1px solid #aab3c4; border-top: 0; padding: 5px 10px; font-size: 14px; background: var(--panel); min-height: 34px; }
+#mode { color: var(--muted); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+<h1>M121 다이어그램의 폭과 자리를 키로</h1>
+<p>폭을 정하는 것과 자동 배치에서 처음 수동 배치로 바꾸는 것은 지금 마우스로만 됩니다. 둘 다 키로 하는 방법을 고릅니다. 정할 것은 셋입니다.</p>
+
+<h2>눌러 보기</h2>
+<p>블록이나 헤더를 클릭하고 키를 누릅니다. <kbd>↑</kbd> <kbd>↓</kbd>는 선택을 옮기고 <kbd>Esc</kbd>는 본문 전부, 그다음 헤더를 선택합니다. 아래에서 안을 바꾸면 키도 바뀝니다.</p>
+<div class="bar">
+<fieldset><legend>Q1 폭</legend>
+<label><input type="radio" name="q1" value="1" checked> 1번 <kbd>&lt;</kbd> <kbd>&gt;</kbd></label>
+<label><input type="radio" name="q1" value="2"> 2번 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd></label></fieldset>
+<fieldset><legend>Q2 수동 배치의 시작</legend>
+<label><input type="radio" name="q2" value="1" checked> 1번 "수동 배치로" 명령, 그 뒤 <kbd>Alt</kbd>+방향키</label>
+<label><input type="radio" name="q2" value="2"> 2번 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+방향키</label></fieldset>
+<fieldset><legend>다이어그램 메뉴</legend>
+<button id="manual">수동 배치로</button> <button id="auto">자동 배치로</button> <button id="autow">자동 폭으로</button></fieldset>
+</div>
+<div id="stage" tabindex="0" role="application" aria-label="다이어그램 셋이 있는 작은 캔버스"></div>
+<div id="status"><span id="said" aria-live="polite"></span><span id="mode"></span></div>
+<p class="note">흉내 낸 화면입니다. 앱에 있는 겹칠 때 이웃을 미는 동작과 실행 취소는 넣지 않았습니다.</p>
+
+<h2>Q1. 폭을 좁히고 넓히는 키</h2>
+<p>어느 안이든 무엇을 선택했든 그 다이어그램의 폭이 8px씩 바뀌고, 누르고 있으면 이어집니다. "폭 좁히기 · 폭 넓히기"는 다이어그램 메뉴에도 들어가고, 자동 폭으로 돌아가는 것은 지금 있는 메뉴 명령을 그대로 씁니다.</p>
+<ol>
+<li><b><kbd>&lt;</kbd> 좁히기, <kbd>&gt;</kbd> 넓히기</b> <span class="rec">추천</span><br>Vim에서 창의 폭을 바꾸는 <kbd>Ctrl</kbd>+<kbd>W</kbd> <kbd>&lt;</kbd> <kbd>&gt;</kbd>와 같은 글자이고, 모양이 곧 방향입니다. 지금 비어 있는 키입니다. Vim에서 이 키만 누르면 들여쓰기인데, 블록에는 들여쓰기가 없습니다.</li>
+<li><b><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd></b><br>옮기는 키(<kbd>Alt</kbd>+방향키)와 나란해 외우기 쉽습니다. 다만 Windows에서 <kbd>Alt</kbd>+<kbd>Shift</kbd>는 입력 언어를 바꾸는 키라, 언어를 둘 이상 쓰는 사람은 입력 언어가 바뀔 수 있습니다.</li>
+<li><b>키 없이 "폭 정하기…"</b><br>메뉴와 커맨드 팔레트에서 열어 px을 숫자로 적습니다. 정확하지만 눈으로 보며 맞추기 어렵습니다. 위 캔버스에는 없습니다.</li>
+</ol>
+
+<h2>Q2. 처음 수동 배치로 바꾸는 방법</h2>
+<p>자동 배치에서 헤더의 <kbd>Alt</kbd>+방향키는 다이어그램의 순서를 바꿉니다. 이것은 그대로 둡니다.</p>
+<ol>
+<li><b>"수동 배치로" 명령을 "자동 배치로" 옆에</b> <span class="rec">추천</span><br>모든 다이어그램이 지금 자리에 머물고, 그때부터 이미 있는 <kbd>Alt</kbd>+방향키가 8px씩 옮깁니다. 오가는 명령이 짝을 이루고 새 키가 없습니다. 자주 하는 일이 아니라 메뉴와 커맨드 팔레트로 충분하다고 보았습니다.</li>
+<li><b><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+방향키로 바로 옮기기</b><br>드래그처럼 처음 누를 때 수동 배치가 되고, 무엇을 선택했든 됩니다. 대신 수동 배치에서는 옮기는 키가 둘이 되고, Linux(GNOME)와 일부 그래픽 드라이버가 이 조합을 먼저 받습니다.</li>
+</ol>
+
+<h2>Q3. 헤더 없는 다이어그램 옮기기 (Q2가 1번일 때)</h2>
+<p>옮기는 키는 헤더를 선택했을 때만 됩니다. 헤더 없는 다이어그램은 수동 배치에서도 키로 옮길 수 없습니다. 위 캔버스의 오른쪽 아래 다이어그램입니다.</p>
+<ol>
+<li><b>본문 전부를 선택하고 <kbd>Alt</kbd>+방향키</b> <span class="rec">추천</span><br><kbd>Esc</kbd>로 맨 바깥까지 가면 본문 전부가 선택되므로 헤더의 자리를 대신합니다. 지금은 더 옮길 곳이 없다고 거절하는 키라 잃는 동작이 없습니다. 수동 배치에서만 이렇습니다.</li>
+<li><b>그대로 둔다</b><br>키로 옮기려면 헤더를 먼저 답니다. 키로 할 수 없는 일이 하나 남습니다.</li>
+</ol>
+</main>
+<script>
+{
+const $ = (id) => document.getElementById(id), stage = $('stage');
+const ds = [
+  { name: 'Method search', rows: ['search(names, wanted)', 'found ← 0', 'compare every name with the wanted name', 'return found'], head: true, x: 330, y: 20, w: null },
+  { name: 'Event Click', rows: ['Click', 'names ← read the list of names', 'n ← search(names, wanted)', 'show n'], head: true, x: 20, y: 20, w: null },
+  { name: '헤더 없는 다이어그램', rows: ['open the file', 'write one line for every name found'], head: false, x: 330, y: 230, w: null },
+];
+const start = ds.map(({ x, y }) => ({ x, y }));
+let at = { d: 0, r: 2, all: false }, manual = false;
+const opt = (q) => document.querySelector(`input[name=${q}]:checked`).value;
+const say = (t) => { $('said').textContent = t; };
+const width = (i) => stage.children[i].offsetWidth;
+const draw = () => {
+  stage.replaceChildren(...ds.map((d, i) => {
+    const box = document.createElement('div');
+    box.className = 'd' + (at.d === i && at.all ? ' all' : '');
+    box.style.cssText = `left:${d.x}px;top:${d.y}px;width:${d.w === null ? 'max-content' : d.w + 'px'}`;
+    box.append(...d.rows.map((t, r) => {
+      const row = document.createElement('div');
+      row.textContent = t;
+      row.className = (d.head && r === 0 ? 'h' : '') + (at.d === i && !at.all && at.r === r ? ' on' : '');
+      row.addEventListener('click', () => { at = { d: i, r, all: false }; draw(); say(''); });
+      return row;
+    }));
+    return box;
+  }));
+  $('mode').textContent = `${manual ? '수동' : '자동'} 배치 · ${ds[at.d].w === null ? '자동 폭' : '폭 ' + ds[at.d].w + 'px'}`;
+};
+const toManual = () => { if (manual) return say('이미 수동 배치입니다.'); manual = true; draw(); say('수동 배치로 바꿨습니다. 헤더를 선택하고 Alt+방향키로 옮깁니다.'); };
+const widen = (by) => {
+  const d = ds[at.d], now = width(at.d), next = Math.max(96, now + by);
+  if (next === now) return say('더 좁힐 수 없습니다.');
+  d.w = next; draw(); say(`${d.name}의 폭: ${next}px`);
+};
+const move = (dx, dy) => { const d = ds[at.d]; d.x = Math.max(0, d.x + dx * 8); d.y = Math.max(0, d.y + dy * 8); draw(); say(`옮겼습니다: ${d.name}`); };
+const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1], KeyH: [-1, 0], KeyL: [1, 0], KeyK: [0, -1], KeyJ: [0, 1] };
+stage.addEventListener('keydown', (e) => {
+  const a = arrows[e.code], d = ds[at.d];
+  if (opt('q1') === '1' && e.shiftKey && !e.altKey && !e.ctrlKey && (e.code === 'Comma' || e.code === 'Period')) { e.preventDefault(); return widen(e.code === 'Comma' ? -8 : 8); }
+  if (e.code === 'Escape') {
+    e.preventDefault();
+    if (at.all) { if (d.head) at = { ...at, r: 0, all: false }; else say('더 바깥이 없습니다.'); }
+    else if (!(d.head && at.r === 0)) at.all = true;
+    return draw();
+  }
+  if (!a) return;
+  e.preventDefault();
+  if (e.altKey && e.shiftKey) { if (opt('q1') === '2' && a[0]) widen(a[0] * 8); return; }
+  if (e.altKey && e.ctrlKey) { if (opt('q2') === '2') { manual = true; move(...a); } return; }
+  if (e.altKey) {
+    const isWhole = (d.head && at.r === 0 && !at.all) || (!d.head && at.all);
+    if (!isWhole) return say('이 시안에서는 헤더(헤더가 없으면 본문 전부)만 옮깁니다.');
+    return manual ? move(...a) : say(d.head ? '자동 배치입니다. 여기서는 순서를 바꾸는 키입니다.' : '자동 배치에서는 더 옮길 곳이 없습니다.');
+  }
+  if (a[1]) { at = { d: at.d, r: at.all ? (a[1] > 0 ? d.rows.length - 1 : 0) : Math.min(d.rows.length - 1, Math.max(0, at.r + a[1])), all: false }; draw(); say(''); }
+});
+const press = (id, run) => $(id).addEventListener('click', () => { run(); stage.focus({ preventScroll: true }); });
+press('manual', toManual);
+press('auto', () => { if (!manual) return say('이미 자동 배치입니다.'); manual = false; ds.forEach((d, i) => Object.assign(d, start[i])); draw(); say('자동 배치로 돌아왔습니다.'); });
+press('autow', () => { if (ds[at.d].w === null) return say('이미 자동 폭입니다.'); ds[at.d].w = null; draw(); say('자동 폭으로 돌아왔습니다.'); });
+document.querySelectorAll('input').forEach((i) => i.addEventListener('change', () => stage.focus({ preventScroll: true })));
+draw(); say('블록을 클릭하고 키를 눌러 보세요.');
+}
+</script>
+</body>
+</html>
+
+<footer data-license-note style="max-width:1240px;margin:32px auto 0;padding:14px 20px 40px;font-size:13px;line-height:1.6;opacity:.8;border-top:1px solid currentColor">이 페이지는 <a href="https://github.com/reddiana/AriadneNSD" style="color:inherit">AriadneNSD</a>의 시안입니다. 글과 그림은 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" style="color:inherit">CC BY 4.0</a>으로 공개합니다. 출처를 "AriadneNSD (https://github.com/reddiana/AriadneNSD)"로 밝히면 옮기거나 고쳐 쓸 수 있습니다. <span lang="en">A design study from the AriadneNSD project. Text and figures are licensed under CC BY 4.0.</span></footer>

@@ -17,16 +17,16 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 503 | - | 555 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 364 | - | 401 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 69 | 197 | - | 289 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 514 | - | 566 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 386 | - | 423 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 69 | 198 | - | 290 |
 | [[#5. 파일\|파일]] | 16 | 176 | 339 | - | 531 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 14 | 30 | - | 44 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 23 | - | 23 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 206 | - | 208 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 330 | 1715 | 5 | 2138 |
+| 합계 | 88 | 330 | 1749 | 5 | 2172 |
 
 ## 읽는 법
 
@@ -79,7 +79,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 42개, 테스트 555개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 42개, 테스트 566개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -316,7 +316,7 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 
 ### [단위] `packages/core/src/commands/diagram.test.ts`
 
-헤더와 다이어그램의 명령(editHead · setHead · newDiagram · deleteDiagram · moveDiagram · setSettings · defaultHeadName) · 빈 괄호는 받는 것이 없다(R-BLK-07, UX CB18). Vitest · 테스트 35개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-07]], [[ux-decisions|UX CB18]].
+헤더와 다이어그램의 명령(editHead · setHead · newDiagram · deleteDiagram · moveDiagram · setSettings · defaultHeadName) · 빈 괄호는 받는 것이 없다(R-BLK-07, UX CB18) · Method가 없어진 호출 블록은 보이던 것을 간직한다(ADR-0049). Vitest · 테스트 38개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-07]], [[ux-decisions|UX CB18]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -355,6 +355,9 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 | T-0132 | "Event n"이나 "Method n"이고, n은 쓰이지 않은 가장 작은 수다 | [[01-requirements#^r-blk\|R-BLK-10]] |
 | T-2442 | 문서의 그림 문구 언어로 쓴다: 독일어는 Ereignis와 Methode라고 한다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-1800 | 괄호 안을 비우면 인자를 지우고, 아무것도 채우지 않는다 | [[ux-decisions\|UX CB18]] |
+| T-3566 | Method를 지우거나 헤더를 없애도 빈 괄호가 남는다 | [[defects#BUG-34\|BUG-34]], [[01-requirements#^r-blk\|R-BLK-08]] |
+| T-3567 | 나중에 적은 인자가 빈 괄호의 자리를 대신하고, Method를 다시 만들면 reset()으로 돌아온다 | [[defects#BUG-34\|BUG-34]], [[01-requirements#^r-edit\|R-EDIT-26]] |
+| T-3582 | 처음 적은 인자만 빈 괄호의 자리를 대신하고, 이름이 비는 일은 없다 | [[defects#BUG-34\|BUG-34]], [[01-requirements#^r-blk\|R-BLK-08]] |
 
 ^t-packages-core-src-commands-diagram-test-ts
 
@@ -415,7 +418,7 @@ extractMethod(새 Method로 빼기). Vitest · 테스트 13개.
 
 ### [단위] `packages/core/src/commands/inline.test.ts`
 
-호출 블록. Vitest · 테스트 13개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-08]], [[01-requirements#^r-blk|R-BLK-08]].
+호출 블록. Vitest · 테스트 14개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-08]], [[01-requirements#^r-blk|R-BLK-08]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -432,6 +435,7 @@ extractMethod(새 Method로 빼기). Vitest · 테스트 13개.
 | T-1084 | named call: 어느 호출 블록이든 적은 이름을 호출하게 바꿀 수 있다 | - |
 | T-1085 | paste: 호출 블록은 id와 상관없이 이 문서에서 이름이 같은 Method를 호출한다 | - |
 | T-1086 | paste: 이 문서에 그 이름이 없으면 "(이름 없음)"이 아니라 보이던 이름을 간직한다 | - |
+| T-3568 | 붙여넣기: 빈 괄호를 보이던 호출은 그대로 간직한다 | [[defects#BUG-34\|BUG-34]] |
 
 ^t-packages-core-src-commands-inline-test-ts
 
@@ -675,7 +679,7 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/commands/call-commands.test.ts`
 
-펴 보인 호출 블록, 그 위치의 접기 영역, 호출 블록을 Method로 바꾸기, 이름을 입력하는 호출 블록 (R-EDIT-15, R-EDIT-16, R-EDIT-08, R-BLK-08). Vitest · 테스트 42개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-15]], [[01-requirements#^r-edit|R-EDIT-16]], [[01-requirements#^r-edit|R-EDIT-08]], [[01-requirements#^r-blk|R-BLK-08]], [[ux-decisions|UX CB14]], [[ux-decisions|UX CB13]], [[01-requirements#^r-edit|R-EDIT-26]], [[ux-decisions|UX CB15]].
+펴 보인 호출 블록, 그 위치의 접기 영역, 호출 블록을 Method로 바꾸기, 이름을 입력하는 호출 블록 (R-EDIT-15, R-EDIT-16, R-EDIT-08, R-BLK-08). Vitest · 테스트 46개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-15]], [[01-requirements#^r-edit|R-EDIT-16]], [[01-requirements#^r-edit|R-EDIT-08]], [[01-requirements#^r-blk|R-BLK-08]], [[ux-decisions|UX CB14]], [[ux-decisions|UX CB13]], [[01-requirements#^r-edit|R-EDIT-26]], [[ux-decisions|UX CB15]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -713,10 +717,14 @@ id. Vitest · 테스트 5개.
 | T-1093 | inline: 호출 블록에서 ds는 그 위치에 Method의 블록을 접힌 모습 그대로 넣는다 | - |
 | T-1094 | named call: "이름을 입력해 호출하기"는 호출 블록을 삽입하고 이름을 입력하게 하며, Tab은 칸을 돈다 | - |
 | T-1095 | named call: 호출할 Method를 적은 이름으로 바꾸면 보이던 이름에서 시작한다 | - |
+| T-3581 | 이름을 입력해 호출하기는 호출이 보이던 빈 괄호까지 든 이름에서 시작한다 | [[defects#BUG-34\|BUG-34]], [[ux-decisions\|UX CB6]] |
 | T-1096 | paste: 복사한 호출 블록은 id가 아니라 이름으로 Method를 잇는다 | - |
 | T-1438 | 이름 호출에서 gd는 그 Method를 만들고, 같은 이름의 호출을 이은 뒤 그리로 간다 | [[01-requirements#^r-edit\|R-EDIT-26]] |
 | T-1439 | 컨텍스트 메뉴의 "Method 만들기"는 이름 호출에만, Method로 가기 대신 보인다 | [[01-requirements#^r-edit\|R-EDIT-26]] |
 | T-1440 | 커맨드 팔레트에서도 Method를 만든다. 보기만 하는 문서는 gd를 거절한다 | [[01-requirements#^r-edit\|R-EDIT-26]] |
+| T-3564 | 펴 보인 호출의 접기 영역에서 gd를 누르면 Method의 같은 영역으로, 거기에 영역이 없으면 그 블록들로 간다 | [[defects#BUG-32\|BUG-32]], [[ux-decisions\|UX CB9]] |
+| T-3580 | gd는 그 영역에서 그려진 것으로 간다: 이름 띠를 끄면 그 블록들, 접힌 것 안에 있으면 그 접힌 칸 | [[defects#BUG-32\|BUG-32]], [[ux-decisions\|UX CB9]] |
+| T-3565 | 이름이 아직 없는 호출은 Method를 만들 수 없고, 이름이 없다고 알린다 | [[defects#BUG-35\|BUG-35]] |
 | T-1452 | 컨텍스트 메뉴에서 이 문서의 Method를 호출하는 블록과 Method 헤더에 보이고, 호출하는 곳이 없으면 흐리다 | [[01-requirements#^r-edit\|R-EDIT-27]], [[ux-decisions\|UX CB16]] |
 | T-1453 | 호출 블록에서 부르면 모든 호출 자리가 블록들이 되고(접힘은 그대로), Method는 지워지며, 실행 취소 한 번으로 모두 돌아온다 | [[01-requirements#^r-edit\|R-EDIT-27]], [[ux-decisions\|UX CB16]] |
 | T-1454 | Method 헤더에서(커맨드 팔레트로) 부르면 첫 호출 자리의 블록들을 선택한다 | [[01-requirements#^r-edit\|R-EDIT-27]], [[ux-decisions\|UX CB16]] |
@@ -726,7 +734,7 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/commands/call-icon.test.ts`
 
-툴바의 호출 블록 아이콘(R-BLK-07). Vitest · 테스트 10개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-07]].
+툴바의 호출 블록 아이콘(R-BLK-07). Vitest · 테스트 11개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-07]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -738,6 +746,7 @@ id. Vitest · 테스트 5개.
 | T-2623 | 목록에는 키로 호출 블록을 삽입할 때처럼 새 Method와 입력한 이름이 있다 | - |
 | T-2624 | 빈 블록에 드롭하면 그 자리를 차지한다 | - |
 | T-2625 | 빈 곳에 놓으면 호출 블록이 그 블록의 새 Method에 들어간다 | - |
+| T-3563 | 새로 만든 그 Method의 이름 입력을 닫으면 그 안의 호출 블록을 선택한다 | [[defects#BUG-31\|BUG-31]] |
 | T-2626 | 빈 곳에 드롭한 뒤 목록에서 `Esc`를 누르면 Method를 만들지 않는다 | - |
 | T-2627 | 드롭 자리는 처리 블록처럼 찾고, 커서 옆의 라벨도 같은 꼴의 글이다 | - |
 
@@ -979,7 +988,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [단위] `packages/editor/src/try-block.test.ts`
 
-편집기의 Try 블록(R-BLK-16, ADR-0058). Vitest · 테스트 28개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
+편집기의 Try 블록(R-BLK-16, ADR-0058). Vitest · 테스트 30개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1005,6 +1014,8 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-2868 | finally에서 `o`는 마지막 catch 뒤에 catch를 삽입하고 그것이 finally 위에 들어갔다고 알리며, `O`는 아무 말도 하지 않는다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2877 | 위 · 아래는 왼쪽 · 오른쪽처럼 catch를 catch들 사이에서 이동한다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2878 | finally는 위 · 아래 · 옆으로 이동하지 않고, 그 까닭을 말한다 | [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-3561 | 옆으로 옮길 수 없는 것은 비활성이다: finally, default, 그 안의 블록 | [[defects#BUG-33\|BUG-33]] |
+| T-3560 | catch나 finally의 띠에서 →는 알림 없이 그대로다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2879 | catch들의 양 끝에서 왼쪽 · 오른쪽은 첫 catch, 마지막 catch라고 알린다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2880 | Case 라벨에서 위 · 아래는 여전히 거절되고, catch 안에서는 블록을 이동한다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2869 | 하나뿐인 catch의 삭제는 알림과 함께 거절되고, 둘이면 된다 | [[01-requirements#^r-blk\|R-BLK-16]] |
@@ -1016,7 +1027,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 37개, 테스트 401개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 42개, 테스트 423개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1302,6 +1313,16 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ^t-packages-editor-src-dom-overlay-test-ts
 
+### [단위] `packages/editor/src/dom/range-with-region.test.ts`
+
+선택한 범위에 든 접기 영역 누르기(UX T2). Vitest + happy-dom · 테스트 1개. 파일 전체가 확인하는 것: [[ux-decisions|UX T2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3583 | 범위 전체를 끌고, 컨텍스트 메뉴에서도 범위가 그대로이며, 클릭하면 그 영역을 선택한다 | [[defects#BUG-29\|BUG-29]], [[ux-decisions\|UX T2]] |
+
+^t-packages-editor-src-dom-range-with-region-test-ts
+
 ### [단위] `packages/editor/src/dom/styles.test.ts`
 
 문서에 넣는 편집 영역의 CSS (03-editor 1). Vitest + happy-dom · 테스트 1개.
@@ -1331,6 +1352,16 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ^t-packages-editor-src-dom-system-clipboard-test-ts
 
+### [단위] `packages/editor/src/dom/view-mode-drag.test.ts`
+
+보기 모드에서 블록 끌기(UX SH7). Vitest + happy-dom · 테스트 1개. 파일 전체가 확인하는 것: [[ux-decisions|UX SH7]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3569 | 끌면 한 번 거절하고, 클릭이나 빈 캔버스에서는 알리지 않는다 | [[defects#BUG-30\|BUG-30]], [[ux-decisions\|UX SH7]] |
+
+^t-packages-editor-src-dom-view-mode-drag-test-ts
+
 ### [단위] `packages/editor/src/dom/width-drag.test.ts`
 
 다이어그램 오른쪽 가장자리의 폭 핸들(UX LT3), DOM 이벤트로. Vitest + happy-dom · 테스트 4개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT3]].
@@ -1346,7 +1377,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [단위] `packages/editor/src/input/drop-branch-edges.test.ts`
 
-분기 라벨의 왼쪽 · 오른쪽 가장자리는 "그 옆에 새 분기"를 뜻한다(조작 규칙 7, M101 Q1). Vitest · 테스트 14개.
+분기 라벨의 왼쪽 · 오른쪽 가장자리는 "그 옆에 새 분기"를 뜻한다(조작 규칙 7, M101 Q1). Vitest · 테스트 15개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1354,6 +1385,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-2511 | 가운데는 그대로다. 오른쪽에 새 분기를 만들거나 제어 블록이 감싼다 | - |
 | T-2512 | 모든 아이콘에서 왼쪽 가장자리는 분기 앞, 오른쪽 가장자리는 분기 뒤다 | - |
 | T-2513 | 가장자리에 아이콘을 드롭하는 것은 라벨 앞 또는 뒤의 키 조작과 같다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
+| T-3562 | 변에 놓은 뒤에 키로 했을 때와 같은 필드가 열린다 | [[01-requirements#^r-edit\|R-EDIT-11]] |
 | T-2514 | 제어 블록은 새 분기에 들어가고 아무것도 감싸지 않는다 | - |
 | T-2515 | 끈 블록은 그 쪽의 새 분기로 옮겨 가고, 실행 취소는 한 단계다 | - |
 | T-2516 | 가장자리로 끈 범위는 통째로 들어간다 | - |
@@ -1588,6 +1620,30 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ^t-packages-editor-src-input-keys-test-ts
 
+### [단위] `packages/editor/src/navigation/extend-selection.test.ts`
+
+접힌 것을 지나거나 접기 영역에서 시작해 범위 넓히기(R-EDIT-05, UX T2, UM2). Vitest · 테스트 15개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-05]], [[ux-decisions|UX T2]], [[ux-decisions|UX UM2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3550 | Shift+↓와 Shift+↑가 접힌 영역을 통째로 담고, 삭제도 그렇다 | [[defects#BUG-29\|BUG-29]] |
+| T-3551 | 가장 바깥의 접힌 영역이 기준이고, 펼친 영역은 블록 하나씩 지나간다 | [[defects#BUG-29\|BUG-29]] |
+| T-3552 | 접힌 반복 본문은 한 행이라, 그 안에서 범위가 늘거나 줄지 않는다 | - |
+| T-3553 | Shift+화살표가 영역 전체와 그 옆 블록을 선택한다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
+| T-3554 | 접힌 영역까지 다시 줄이면 그 영역을 선택한다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
+| T-3555 | 접기 영역에서 v로 시작하고 j k로 넓힌다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
+| T-3556 | 나란한 두 영역이 한 범위로 이어지고, 바깥 접기 영역으로 묶인다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
+| T-3557 | 펴 보인 호출 블록 안에서도 그 자리의 접기 영역이 똑같이 넓혀진다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
+| T-3576 | 접힌 영역에서 범위 선택을 마치면 그 안의 보이지 않는 블록이 아니라 그 영역을 선택한다 | [[defects#BUG-29\|BUG-29]] |
+| T-3577 | 펼친 접기 영역에서 시작한 범위는 언제나 그 전체를 담는다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
+| T-3578 | 한쪽이 다른 쪽 안에 있으면 Shift+클릭이 둘 다 담는다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
+| T-0264 | 더 깊은 곳을 `Shift`+클릭하면 가장 가까운 공통의 줄까지 넓힌다(ADR-0008) | [[01-requirements#^r-edit\|R-EDIT-05]] |
+| T-0265 | 다른 다이어그램을 `Shift`+클릭하면 그 블록만 선택한다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
+| T-0266 | `Shift`+`↓`는 한 부모 아래에 머문다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
+| T-0679 | 블록 범위가 아닌 선택에서 `Shift`+클릭하면 그 블록만 선택한다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
+
+^t-packages-editor-src-navigation-extend-selection-test-ts
+
 ### [단위] `packages/editor/src/navigation/navigate.test.ts`
 
 키보드 이동(03-editor 2.2). Vitest · 테스트 17개.
@@ -1627,6 +1683,20 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-2412 | 빈 default 칸의 필드를 닫아도 다른 곳으로 옮긴 선택은 유지된다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
 
 ^t-packages-editor-src-session-after-test-ts
+
+### [단위] `packages/editor/src/session/diagram-keys.test.ts`
+
+포인터 없이 바꾸는 다이어그램의 폭과 위치(UX UM2, 시안 M121). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[ux-decisions|UX UM2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3571 | <와 >가 다이어그램 안의 무엇을 선택했든 폭을 8px씩 바꾼다 | [[01-requirements#^r-nfr\|R-NFR-05]] |
+| T-3572 | <는 가장 좁은 폭에서 멈추고 알린다 | [[01-requirements#^r-nfr\|R-NFR-05]] |
+| T-3573 | 수동 배치로는 모든 다이어그램을 그려진 자리에 두고, 되돌리기 한 번으로 돌아온다 | [[01-requirements#^r-nfr\|R-NFR-05]] |
+| T-3574 | 수동 배치에서 본문 전체를 선택하고 Alt+화살표를 누르면 헤더 없는 다이어그램이 옮겨진다 | [[01-requirements#^r-nfr\|R-NFR-05]] |
+| T-3575 | 헤더 있는 다이어그램의 본문 전체는 전과 같이 블록으로 다룬다 | [[01-requirements#^r-nfr\|R-NFR-05]] |
+
+^t-packages-editor-src-session-diagram-keys-test-ts
 
 ### [단위] `packages/editor/src/session/diagram-position.test.ts`
 
@@ -1693,6 +1763,18 @@ Esc는 누를 때마다 한 단계 바깥, 선택한 것을 담은 블록을 선
 
 ^t-packages-editor-src-session-key-hint-move-test-ts
 
+### [단위] `packages/editor/src/session/last-selected.test.ts`
+
+선택을 해제한 뒤 이동 키가 시작하는 곳(상호작용 규칙, UX UM2). Vitest · 테스트 3개. 파일 전체가 확인하는 것: [[ux-decisions|UX UM2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3558 | 분기 라벨, 접기 영역, 펴 보인 호출 안의 블록이 다시 선택된다 | [[01-requirements#^r-edit\|R-EDIT-03]] |
+| T-3559 | 선택한 것이 없으면 마지막에 해제한 라벨이나 영역의 다이어그램에 블록이 들어간다 | - |
+| T-3579 | 더는 그려지지 않는 접기 영역은 그 블록들로, 접혀 있으면 그것이 든 접힌 칸으로 돌아간다 | [[01-requirements#^r-edit\|R-EDIT-03]] |
+
+^t-packages-editor-src-session-last-selected-test-ts
+
 ### [단위] `packages/editor/src/session/preview-editing.test.ts`
 
 인라인 편집기가 열린 동안 다이어그램이 입력한 텍스트에 맞춰 넓어진다(UX LT2). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[ux-decisions|UX LT2]].
@@ -1709,19 +1791,15 @@ Esc는 누를 때마다 한 단계 바깥, 선택한 것을 담은 블록을 선
 
 ### [단위] `packages/editor/src/state/selection.test.ts`
 
-선택(03-editor 2). Vitest · 테스트 9개.
+선택(03-editor 2). Vitest · 테스트 5개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-0264 | 더 깊은 곳을 `Shift`+클릭하면 가장 가까운 공통의 줄까지 넓힌다(ADR-0008) | [[01-requirements#^r-edit\|R-EDIT-05]] |
-| T-0265 | 다른 다이어그램을 `Shift`+클릭하면 그 블록만 선택한다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
-| T-0266 | `Shift`+`↓`는 한 부모 아래에 머문다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
 | T-0267 | 03-editor 2: id가 사라진 선택은 버린다 | - |
 | T-0268 | 블록 범위를 명령의 대상으로 바꾼다 | - |
 | T-0676 | 03-editor 2: 선택한 범위의 블록들이 다른 블록 목록으로 이동하면, 선택도 그 새 위치를 가리킨다 | - |
 | T-0677 | 03-editor 2: 헤더 · 라벨 · 빈 default 칸의 선택은 그것이 있는 동안만 남는다 | - |
 | T-0678 | 선택의 종류마다 다이어그램과 중심 블록 | - |
-| T-0679 | 블록 범위가 아닌 선택에서 `Shift`+클릭하면 그 블록만 선택한다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
 
 ^t-packages-editor-src-state-selection-test-ts
 
@@ -1754,7 +1832,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 31개, 테스트 289개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 32개, 테스트 290개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -2270,6 +2348,16 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0330 | 03-editor 5.1: 메뉴를 묶음과 순서로 정렬하고 하위 메뉴를 제자리에 모은다 | - |
 
 ^t-packages-editor-src-ui-menu-model-test-ts
+
+### [단위] `packages/editor/src/ui/openable-extensions.test.ts`
+
+어떤 파일이 열리는지 적은 문구(R-EXP-05, UX UM2). Vitest · 테스트 1개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-05]], [[ux-decisions|UX UM2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3570 | 열기 창과 "파일 열기" 카드가 모든 언어에서 .ns.svg, .ns, .nsd를 적는다 | - |
+
+^t-packages-editor-src-ui-openable-extensions-test-ts
 
 ### [단위] `packages/editor/src/ui/places-modal.test.tsx`
 

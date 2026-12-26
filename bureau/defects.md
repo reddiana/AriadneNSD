@@ -45,6 +45,13 @@ updated: 2026-12-26
 | [[#BUG-26\|BUG-26]] | 2026-11-29 | 한국어 알림에서 이름 뒤 조사가 "을(를)" · "이(가)" 그대로 나옴(재귀 펴 보기: "재귀을(를) 3번째 폈습니다") | 고침 |
 | [[#BUG-27\|BUG-27]] | 2026-12-26 | 저장이 끝나기 전에 다른 문서를 열면 앞 문서의 내용이 새로 연 파일에 써지고 앞 문서는 저장되지 않음 | 고침 |
 | [[#BUG-28\|BUG-28]] | 2026-12-26 | 공유 링크로 연 문서에서 편집하기를 클릭하고 편집하기 전에 새로 고치면 다이어그램이 사라짐 | 고침 |
+| [[#BUG-29\|BUG-29]] | 2026-12-26 | 접힌 칸 앞에서 `Shift`+`↓`로 범위를 넓히면 접힌 칸 안의 블록 하나만 범위에 들어감(그대로 삭제하면 보이지 않는 블록만 삭제됨) | 고침 |
+| [[#BUG-30\|BUG-30]] | 2026-12-26 | 보기 모드에서 블록을 드래그하면 아무 알림 없이 무시됨 | 고침 |
+| [[#BUG-31\|BUG-31]] | 2026-12-26 | 호출 아이콘을 빈 곳에 놓아 새 Method를 만들고 이름 입력을 마치면 호출 블록이 아니라 새 Method의 헤더가 선택된 채로 남음 | 고침 |
+| [[#BUG-32\|BUG-32]] | 2026-12-26 | 펴 보인 호출 블록 안의 접기 영역에서 "호출하는 Method로 가기"를 하면 Method의 그 접기 영역으로 가지 않음 | 고침 |
+| [[#BUG-33\|BUG-33]] | 2026-12-26 | 늘 맨 끝인 default · finally에서 분기 옮기기 메뉴가 비활성이 아님 | 고침 |
+| [[#BUG-34\|BUG-34]] | 2026-12-26 | Method를 삭제하거나 헤더를 제거하면 호출 블록에 보이던 빈 괄호(`reset()`)가 사라짐 | 고침 |
+| [[#BUG-35\|BUG-35]] | 2026-12-26 | 이름을 적지 않은 호출 블록에서 Method 만들기를 하면 헤더에 대한 문구로 거절하고 메뉴는 비활성이 아님 | 고침 |
 | [[#BUG-38\|BUG-38]] | 2026-12-26 | 브라우저 문서의 이름을 적는 사이에 자동 저장된 편집이, 이름을 바꾸면 사라짐 | 고침 |
 | [[#BUG-39\|BUG-39]] | 2026-12-26 | "복원할까요?"에 답하기 전에 다른 모달이 뜨면 버린 것으로 다뤄 로컬 백업을 지움 | 고침 |
 
@@ -273,6 +280,55 @@ updated: 2026-12-26
 - **원인:** 편집하기는 주소창의 링크를 지우는데, 문서는 첫 편집 전까지 저장됨으로 남아 로컬 백업이 없었습니다. 같은 까닭으로 다른 문서를 열 때 확인도 요청하지 않았습니다
 - **고친 곳:** 편집하기를 클릭하면 바로 저장 안 됨으로 하고 로컬 백업을 씁니다. `apps/web/src/shell/share-view.ts`의 `startEditing`, `EditorHandle.markUnsaved`. 보기 모드에서 이미 다른 이름으로 저장한 문서는 그대로 저장됨입니다
 - **회귀 테스트:** T-3540(단위, `packages/editor/src/create-editor.test.ts`), T-3548 · T-3549 · T-3595(진짜 편집기와 웹 셸, `apps/web/src/shell/leaving-while-saving.test.ts`)
+
+## BUG-29
+
+- **찾은 사람:** Claude(2026-12-26, UX 문서와 코드를 대조하며 코드를 읽어 찾음. 목록 `diary/assets/2026-12-26-ux-docs-mismatch-list.md`의 C3)
+- **원인:** 범위를 넓히는 함수(`packages/editor/src/state/selection.ts`의 `extendBy` · `extendTo`)가 모델의 시퀀스를 블록 하나씩 옮기고 접기 영역을 보지 않았습니다. 접힌 컨테이너는 블록 하나처럼 다룬다는 규칙(T2)에 어긋납니다
+- **고친 곳:** 컨테이너 트리로 다시 써서(`packages/editor/src/navigation/extend-selection.ts`) 접힌 접기 영역을 한 칸으로 셉니다. 접기 영역을 선택한 채 넓히는 것([[ux-decisions#UM2. 문서와 코드를 대조하며 나온 물음 여덟|UM2]]의 C4)도 같은 함수입니다. 같은 까닭의 둘도 고쳤습니다(고친 코드를 검토하다 찾음): 접힌 칸에서 범위 선택(`v`)을 마치면 그 안의 보이지 않는 블록 하나가 선택되던 것(`session/key-reader.ts`), 범위에 든 접힌 칸을 끌거나 오른쪽 클릭하면 범위가 풀리던 것(`dom/canvas-input.ts`)
+- **회귀 테스트:** [[99-test-list#^t-packages-editor-src-navigation-extend-selection-test-ts|T-3550]] ~ [[99-test-list#^t-packages-editor-src-navigation-extend-selection-test-ts|T-3557]](단위, `packages/editor/src/navigation/extend-selection.test.ts`), [[99-test-list#^t-packages-editor-src-navigation-extend-selection-test-ts|T-3576]](단위, 같은 파일), [[99-test-list#^t-packages-editor-src-dom-range-with-region-test-ts|T-3583]](단위, `packages/editor/src/dom/range-with-region.test.ts`)
+
+## BUG-30
+
+- **찾은 사람:** Claude(2026-12-26, UX 문서와 코드를 대조하며 코드를 읽어 찾음. 목록 `diary/assets/2026-12-26-ux-docs-mismatch-list.md`의 C5)
+- **원인:** 드래그를 시작하는 조건(`packages/editor/src/dom/canvas-input.ts`)이 보기 모드이면 그냥 지나갔습니다
+- **고친 곳:** 보기 모드에서 끌 수 있는 것(블록 · 접기 영역 · 접힌 줄)을 4px 넘게 끌면 드래그를 시작하지 않고 `reason.readOnly`를 한 번 알립니다. 편집할 수 있는 문서이면 보기 막대가 그 알림을 편집하기 안내로 바꿔 보입니다
+- **회귀 테스트:** [[99-test-list#^t-packages-editor-src-dom-view-mode-drag-test-ts|T-3569]](단위, `packages/editor/src/dom/view-mode-drag.test.ts`)
+
+## BUG-31
+
+- **찾은 사람:** Claude(2026-12-26, UX 문서와 코드를 대조하며 코드를 읽어 찾음. 목록 `diary/assets/2026-12-26-ux-docs-mismatch-list.md`의 C9)
+- **원인:** 새 Method의 이름 입력을 마친 뒤의 선택을 정하는 값(`extracted`)을 블록을 빈 곳에 놓을 때만 넘기고 호출 아이콘에서는 넘기지 않았습니다(`packages/editor/src/commands/call-commands.ts`의 `putCallInNewMethod`)
+- **고친 곳:** 호출 블록의 id를 넘겨, 이름 입력을 마치면 새 Method 안의 호출 블록을 선택합니다(XM4)
+- **회귀 테스트:** [[99-test-list#^t-packages-editor-src-commands-call-icon-test-ts|T-3563]](단위, `packages/editor/src/commands/call-icon.test.ts`)
+
+## BUG-32
+
+- **찾은 사람:** Claude(2026-12-26, UX 문서와 코드를 대조하며 코드를 읽어 찾음. 목록 `diary/assets/2026-12-26-ux-docs-mismatch-list.md`의 C10)
+- **원인:** 펴 보인 곳의 접기 영역은 Method에서 복사한 그 위치의 것이라 id가 다른데, 문서 전체에서 같은 id를 찾았습니다(`goToTarget`)
+- **고친 곳:** Method의 시퀀스에서 같은 블록을 묶은 접기 영역을 찾아 선택하고, 없으면(펴 보인 곳에서만 만든 영역) 그 블록들을 범위로 선택합니다. Method에서 그것이 접힌 것 안에 있으면 그 접힌 칸을 선택합니다
+- **회귀 테스트:** [[99-test-list#^t-packages-editor-src-commands-call-commands-test-ts|T-3564]](단위, `packages/editor/src/commands/call-commands.test.ts`), [[99-test-list#^t-packages-editor-src-commands-call-commands-test-ts|T-3580]](단위, 같은 파일)
+
+## BUG-33
+
+- **찾은 사람:** Claude(2026-12-26, UX 문서와 코드를 대조하며 코드를 읽어 찾음. 목록 `diary/assets/2026-12-26-ux-docs-mismatch-list.md`의 C14)
+- **원인:** 좌우 이동의 `when`이 분기 안에 있는지만 보고, 실행한 뒤에야 거절했습니다(`packages/editor/src/commands/cursor-commands.ts`)
+- **고친 곳:** 옮길 분기가 default · finally이면 `when`이 그 이유를 답해 메뉴가 비활성이고 툴팁에 이유가 나옵니다. 처음 찾은 finally의 좌우 이동뿐 아니라 default도 같습니다
+- **회귀 테스트:** [[99-test-list#^t-packages-editor-src-try-block-test-ts|T-3561]](단위, `packages/editor/src/try-block.test.ts`), [[99-test-list#^t-packages-editor-src-commands-editor-commands-test-ts|T-0558]](단위, `packages/editor/src/commands/editor-commands.test.ts`)
+
+## BUG-34
+
+- **찾은 사람:** Claude(2026-12-26, UX 문서와 코드를 대조하며 코드를 읽어 찾음. 목록 `diary/assets/2026-12-26-ux-docs-mismatch-list.md`의 C21)
+- **원인:** Method를 잃은 호출 블록에 헤더의 이름만 남기고, 헤더에 빈 괄호를 적었는지는 버렸습니다(`packages/core/src/commands/diagram.ts`의 `nameCalls`). 다른 문서에 붙여 넣을 때도 같습니다
+- **고친 곳:** 보이던 이름에 `()`까지 남깁니다(`packages/core/src/model/head.ts`의 `writtenName`). 나중에 인자를 적으면 빈 괄호 대신 들어가고, Method 만들기는 `()` 유무와 관계없이 같은 이름으로 봅니다. 파일 형식은 그대로입니다
+- **회귀 테스트:** [[99-test-list#^t-packages-core-src-commands-diagram-test-ts|T-3566]] · [[99-test-list#^t-packages-core-src-commands-diagram-test-ts|T-3567]](단위, `packages/core/src/commands/diagram.test.ts`), [[99-test-list#^t-packages-core-src-commands-inline-test-ts|T-3568]](단위, `packages/core/src/commands/inline.test.ts`), [[99-test-list#^t-packages-core-src-commands-diagram-test-ts|T-3582]](단위, `packages/core/src/commands/diagram.test.ts`), [[99-test-list#^t-packages-editor-src-commands-call-commands-test-ts|T-3581]](단위, `packages/editor/src/commands/call-commands.test.ts`)
+
+## BUG-35
+
+- **찾은 사람:** Claude(2026-12-26, UX 문서와 코드를 대조하며 코드를 읽어 찾음. 목록 `diary/assets/2026-12-26-ux-docs-mismatch-list.md`의 C22)
+- **원인:** 이름이 비었는지를 명령의 `when`이 보지 않고, core의 헤더 이름 거절(`emptyHeadName`)이 그대로 나왔습니다
+- **고친 곳:** `when`이 `reason.noCallName`을 답합니다(메뉴 비활성, 키로 누르면 "호출할 이름이 비어 있어 Method를 만들 수 없습니다. 이름을 먼저 입력하세요."). 이름 호출에서 Method를 만드는 "호출하는 Method로 가기"도 같습니다
+- **회귀 테스트:** [[99-test-list#^t-packages-editor-src-commands-call-commands-test-ts|T-3565]](단위, `packages/editor/src/commands/call-commands.test.ts`)
 
 ## BUG-38
 

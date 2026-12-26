@@ -14,7 +14,7 @@ import { Modal } from './modals';
 import { useChrome } from './use-engine';
 
 /** The file extensions the open card names. Not translated. */
-const openableExtensions = '.ns.svg · .ns';
+export const openableExtensions = '.ns.svg · .ns · .nsd';
 
 /** Why the modal is open: the first visit (a welcome), or the toolbar · Help › Examples…. */
 export type ExamplesMode = 'welcome' | 'menu';

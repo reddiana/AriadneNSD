@@ -59,12 +59,17 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub 저장소',
   'whatsNew.title': '이 버전에서 바뀐 것',
   'whatsNew.body':
-    '0.13.9에서는 다이어그램을 잃을 수 있던 문제들을 고쳤습니다.\n' +
+    '0.13.9에서는 다이어그램을 잃을 수 있던 문제들을 고쳤습니다. 다이어그램의 폭과 위치를 키로 바꾸고, 접힌 영역에서도 선택을 넓힐 수 있습니다.\n' +
     '- 저장이 끝나기 전에 다른 문서를 열면 앞 다이어그램이 새로 연 파일에 저장될 수 있던 문제를 고침. 이제 문서마다 언제나 자기 파일에 저장됨\n' +
     '- 저장하는 사이에 다른 문서를 열어도 로컬 백업이 섞이거나 지워지지 않음\n' +
     '- 공유 링크에서 편집하기를 클릭하면 다이어그램을 바로 이 브라우저에 보관해, 페이지를 새로 고쳐도 사라지지 않음\n' +
     '- 브라우저에 저장한 문서의 이름을 적는 사이에 저장된 편집이, 이름을 바꾸면 사라지던 문제를 고침\n' +
-    '- “복원할까요?”는 “버리기”를 클릭할 때만 보관된 내용을 지움. Esc로 닫으면 남겨 두고 다음에 다시 물음',
+    '- “복원할까요?”는 “버리기”를 클릭할 때만 보관된 내용을 지움. Esc로 닫으면 남겨 두고 다음에 다시 물음\n' +
+    '- < 와 > 로 선택한 다이어그램의 폭을 8px씩 줄이고 늘림\n' +
+    '- 다이어그램 메뉴에 "수동 배치로"를 더함: 모든 다이어그램을 지금 보이는 위치에 두고, 그 뒤로는 Alt+화살표로 옮김\n' +
+    '- 접힌 영역에서 Shift+화살표, v, Shift+클릭으로 선택을 넓히고, 접힌 영역이 든 범위를 끌어 옮길 수 있음\n' +
+    '- 선택을 해제한 뒤 이동 키를 누르면 분기 라벨, 접기 영역, 펴 보인 호출 안에서도 해제한 위치로 돌아감\n' +
+    '- 호출한 Method를 지우거나 헤더를 없애도 호출 이름의 빈 괄호가 그대로 남음',
   'modal.close': '닫기',
   'contextMenu.label': '컨텍스트 메뉴',
   'contextMenu.insert': '블록 삽입',
@@ -127,7 +132,7 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'places.sides': '어디에서',
   'places.computer': '이 컴퓨터의 파일',
   'places.browser': '이 브라우저',
-  'places.computerOpenLead': '이 컴퓨터의 .ns.svg · .ns 파일을 엽니다.',
+  'places.computerOpenLead': '이 컴퓨터의 .ns.svg · .ns · .nsd 파일을 엽니다.',
   'places.chooseFile': '파일 고르기…',
   'places.computerSaveLead': '이 컴퓨터에 .ns.svg 파일로 저장합니다.',
   'places.computerDownloadLead':

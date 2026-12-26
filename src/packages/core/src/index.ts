@@ -83,7 +83,7 @@ export {
 } from './model/block-kinds';
 export type { IdGenerator, IdKind } from './model/id';
 export { contentIds, createIdGenerator, parseId } from './model/id';
-export { headName, headParams } from './model/head';
+export { headName, headParams, writtenName } from './model/head';
 
 // Text, layout and rendering (02-layout).
 export type {

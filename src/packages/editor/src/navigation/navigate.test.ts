@@ -128,7 +128,7 @@ describe('keyboard navigation (03-editor 2.2)', () => {
   });
 
   it('T-0262: interaction rules 2: with nothing selected, a move key starts at the last selected block', () => {
-    expect(navigate(index, null, 'e', step('down'))).toEqual({
+    expect(navigate(index, null, selectBlock(index, 'e'), step('down'))).toEqual({
       kind: 'select',
       selection: selectBlock(index, 'e'),
     });
@@ -185,7 +185,7 @@ describe('keyboard navigation (03-editor 2.2)', () => {
       selection: selectBlock(heads, 'c'),
     });
     // With nothing selected, a header selected last is selected again.
-    expect(navigate(heads, null, 'd2', step('down'))).toEqual({
+    expect(navigate(heads, null, { kind: 'head', diagram: 'd2' }, step('down'))).toEqual({
       kind: 'select',
       selection: { kind: 'head', diagram: 'd2' },
     });

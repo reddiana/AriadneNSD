@@ -1,13 +1,14 @@
 // The move, text editing, undo, selection and view commands.
 import type { CommandSpec, ContextTitle, MenuPlace } from '../contracts';
 import type { Navigation } from '../navigation/navigate';
+import { extendBy } from '../navigation/extend-selection';
 import { navigate } from '../navigation/navigate';
-import { fromShown, shownLastSelected, toShown } from '../navigation/shown-selection';
+import { drawnSelection, fromShown, toShown } from '../navigation/shown-selection';
 import { fieldOfSelection } from '../session/fields';
 import { keep } from '../session/session';
 import type { Caret } from '../state/editor-state';
-import { zoomRange } from '../state/editor-state';
-import { extendBy } from '../state/selection';
+import { isRangeable, zoomRange } from '../state/editor-state';
+import { diagramOf, selectedBlocks, validSelection } from '../state/selection';
 import { applies, blocksOf, contextOf, rows, take } from './command-table';
 import { always, spec } from './spec';
 import type { Id, StackBranchingKind } from '@ariadne-nsd/core';
@@ -24,7 +25,7 @@ import { moveStep } from '../model/tree-place';
 import type { CommandContext } from './command-helpers';
 import type { BranchPlace } from '../model/doc-index';
 import type { Selection } from '../state/selection';
-import { branchOfSelection } from './command-helpers';
+import { branchOfSelection, isArrangedByHand } from './command-helpers';
 
 /** How far a header's key moves a diagram placed by hand, in drawing px (UX DG1). */
 const diagramStepPx = 8;
@@ -99,6 +100,32 @@ export function cursorCommands(ctx: CommandContext) {
       : null;
   };
 
+  /** Whether a branch moves among its list: the last one, a default or a finally, never does. */
+  const sidewaysApplies = (selection: Selection | null): true | EditorMessage => {
+    const found = take(rows.moveSideways, session.tree(), selection);
+    if ('reason' in found) {
+      return found.reason;
+    }
+    const { link } = found;
+    const branch = link.kind === 'body' ? link.node.ref : null;
+    if (branch === null || index().branches.get(branch)?.isDefault !== true) {
+      return true;
+    }
+    return stackRefusal(branch, 'defaultBranchFixed') ?? 'reason.defaultBranchFixed';
+  };
+
+  /** The diagram without a header whose whole body is selected, or `null`. */
+  const headlessOf = (selection: Selection | null): Id | null => {
+    const id = diagramOf(index(), selection);
+    const diagram = id === null ? undefined : index().diagrams.get(id);
+    if (diagram?.head !== null) {
+      return null;
+    }
+    const { blocks } = diagram.body;
+    const selected = selectedBlocks(index(), selection);
+    return selected.length === blocks.length && selected[0] === blocks[0]?.id ? id : null;
+  };
+
   const moveSpec = (direction: 'up' | 'down' | 'left' | 'right', order: number): CommandSpec => {
     // Up and down the selected blocks move; sideways it is the branch that moves, going up to
     // the nearest one (table 2). On a header the diagram moves among its kind either way.
@@ -106,11 +133,14 @@ export function cursorCommands(ctx: CommandContext) {
     // it as left and right move a branch of columns.
     const isVertical = direction === 'up' || direction === 'down';
     const row = isVertical ? rows.moveVertical : rows.moveSideways;
-    // In a document arranged by hand a selected header moves its diagram by 8 px (UX DG1).
-    const handMoved = (selection: Selection | null): Id | null =>
-      selection?.kind === 'head' && content().diagrams.some((each) => each.position !== undefined)
-        ? selection.diagram
-        : null;
+    // In a document arranged by hand a selected header moves its diagram by 8 px (UX DG1); a
+    // diagram without a header moves with its whole body selected (UX UM2).
+    const handMoved = (selection: Selection | null): Id | null => {
+      if (!isArrangedByHand(content())) {
+        return null;
+      }
+      return selection?.kind === 'head' ? selection.diagram : headlessOf(selection);
+    };
     const handStep = diagramStep[direction];
     return spec(`edit.move.${direction}`, {
       edits: true,
@@ -131,14 +161,10 @@ export function cursorCommands(ctx: CommandContext) {
         if (handMoved(state.selection) !== null) {
           return true;
         }
-        const stacked = isVertical ? selectedStackBranch(state.selection) : null;
-        if (stacked === null) {
-          return applies(row, session.tree(), state.selection);
-        }
-        const sideways = applies(rows.moveSideways, session.tree(), state.selection);
-        return sideways === true && stacked.place.isDefault
-          ? `reason.defaultBranchFixed.${stacked.kind}`
-          : sideways;
+        const isAlongBlocks = isVertical && selectedStackBranch(state.selection) === null;
+        return isAlongBlocks
+          ? applies(row, session.tree(), state.selection)
+          : sidewaysApplies(state.selection);
       },
       run: (state) => {
         const selection = state.selection;
@@ -275,6 +301,18 @@ export function cursorCommands(ctx: CommandContext) {
   });
 
   // Selection (no menu; keys, the palette and the shortcut list show them).
+  /**
+   * What was selected last, in the shown tree. A fold region that is no longer drawn is its
+   * blocks, or what they are folded into.
+   */
+  const lastShown = (last: Selection | null): Selection | null => {
+    const shown = session.shown();
+    const valid = validSelection(index(), last, last?.kind === 'fold' ? undefined : shown);
+    const drawn =
+      valid?.kind === 'fold' ? drawnSelection(shown, index(), session.tree(), valid) : valid;
+    return toShown(shown, index(), drawn);
+  };
+
   const navigationSpec = (id: string, navigation: Navigation): CommandSpec =>
     spec(id, {
       edits: false,
@@ -285,7 +323,7 @@ export function cursorCommands(ctx: CommandContext) {
         const result = navigate(
           shown.index,
           toShown(shown, index(), state.selection),
-          shownLastSelected(shown, state.lastSelected),
+          lastShown(state.lastSelected),
           navigation,
         );
         if (result.kind === 'select') {
@@ -305,7 +343,7 @@ export function cursorCommands(ctx: CommandContext) {
           session.runCommand(direction === 'up' ? 'select.up' : 'select.down');
           return;
         }
-        const extended = extendBy(index(), state.selection, direction);
+        const extended = extendBy(session.tree(), state.selection, direction);
         if (extended === null) {
           session.notify('notice.sameParentOnly');
         } else {
@@ -331,11 +369,8 @@ export function cursorCommands(ctx: CommandContext) {
     navigationSpec('select.nextDiagram', { kind: 'diagram', direction: 'next' }),
     spec('select.visual', {
       edits: false,
-      // Blocks shown inside an opened call block widen the same way (interaction rules 2).
-      when: (state) =>
-        state.selection?.kind === 'blocks' || state.selection?.kind === 'peek'
-          ? true
-          : 'reason.nothingSelected',
+      // Fold regions and blocks shown inside an opened call block widen the same way.
+      when: (state) => (isRangeable(state.selection) ? true : 'reason.nothingSelected'),
       run: () => {
         session.setMode('visual');
         session.notify('notice.visual');
