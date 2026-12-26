@@ -58,3 +58,4 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 개인정보 처리방침(`src/apps/web/privacy/`, 세 언어)의 "Muse의 비공개 대시보드" 부분: 통계 담당이 바뀔 예정이라 **메인테이너가 말하면** 고침. 그 전에는 고치지 않음 → `C:\Obsidian\AIHotMess\dashboard-requirements.md` (2026-12-25)
 - [ ] (늘) AriadneNSD를 새 디렉토리에 등록하거나 새 채널을 만들면 팀의 Slack 방에서 말라니에게 알림. 적을 것과 말머리는 위 두 문서에. 글을 쓸 수 없으면 메인테이너께 말함 (2026-12-25)
 - [ ] 검토 · 큰 읽기는 Claude가 `agy -p "/handoff"`로 직접 돌림(한 건 2번까지), 구현 묶음은 메인테이너가 띄움 → [[dr-0030-claude-runs-agy|DR-0030]]. 구현도 넘길지는 몇 번 써 본 뒤 정함 (2026-12-19)
+- [ ] agy에서 GPT 모델도 필요하면 쓴다(메인테이너, 2026-12-27). 지금 `agy models`에는 GPT가 없음. 생기면 [[dr-0030-claude-runs-agy|DR-0030]] · [[how-we-work]] · skill `handoff`의 "Gemini 모델만"을 고친다 (2026-12-27)
