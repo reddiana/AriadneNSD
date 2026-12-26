@@ -43,12 +43,10 @@ See the [AI section of the manual](https://ariadnensd.com/manual/#claude-skill) 
 
 In [Obsidian](https://obsidian.md/), `.ns.svg` files in your vault open in an NS diagram tab with the same editor as the web, and changes are saved on their own. You can also insert a new diagram into a note. It works in desktop Obsidian 1.8.7 or later.
 
-The beta is installed with the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin:
+The beta is in [Obsidian's community plugin list](https://community.obsidian.md/plugins/ariadne-nsd):
 
-1. Install and enable BRAT from Obsidian's community plugins.
-2. Run "BRAT: Add a beta plugin for testing" from the command palette and enter `reddiana/AriadneNSD`.
-3. Choose version `0.2.0`. This repository also holds the web releases (`v0.x`), so without a fixed version BRAT picks one of those and the install fails.
-4. Turn on AriadneNSD under Community plugins.
+1. In Obsidian, open Settings › Community plugins and click Browse.
+2. Search for "AriadneNSD", install it and turn it on.
 
 > [!NOTE]
 > **These are betas.** The code is being written in [`src/`](src/README.md) from the requirements, architecture and detailed design, and each web build goes up at the address above. The desktop app is still in the design stage.
@@ -85,7 +83,7 @@ The web version gets polished first, then the same editor extends to an Obsidian
 | Web MVP | 0.1 (2026-11-02) · 0.2 (2026-11-04) | Structural editing by selecting and wrapping blocks, Event · Method headers and call blocks, examples, PNG export (0.1). 0.2 already brought in the 1.0 features below. Tried by people who know the link |
 | **Web beta** (now) | from 0.3 (2026-11-21) | Starts spreading the word. Adds a manual and a channel for reporting problems, and adds the 1.0 features below release by release |
 | **Claude skill beta** (now) | from 0.4 (2026-11-22) | Out alongside the web beta. Claude draws diagrams, turns code into diagrams, and reads and edits diagrams it is given. Installed from this repository's Claude Code plugin marketplace, or as a zip from the release for claude.ai |
-| **Obsidian beta** (now) | from 0.1 (2026-12-09) | Out alongside the web beta. Installed straight from GitHub with the BRAT plugin |
+| **Obsidian beta** (now) | from 0.1 (2026-12-09) | Out alongside the web beta. Installed from Obsidian's community plugin list |
 | Web 1.0 | 1.0 | All web `P1` features, final file names and wording, a fixed key layout, and a manual covering every feature (folding, extract to Method, expanding call blocks, syntax highlighting, themes, share URLs, PDF and printing, and high-contrast display already arrived in 0.2) |
 | Obsidian 1.0 | | The stable release, after web 1.0. The beta will be listed in Obsidian's community plugins before that |
 | Desktop app | | Opens and edits `.ns` and `.ns.svg` files on your computer directly |

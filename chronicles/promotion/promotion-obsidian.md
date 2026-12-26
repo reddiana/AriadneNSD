@@ -32,14 +32,48 @@ draft: false
 
 ### 남은 순서 (2026-12-26)
 
-2026-12-26에 `0.2.0`으로 신청했습니다. 지금은 초안(draft)이라 목록에 보이지 않고, 관리 화면에서 Publish를 눌러야 공개됩니다.
+2026-12-26에 `0.2.0`으로 신청했습니다. 같은 날 공개했습니다.
 
 자동 검토의 결과는 "Failed"이고 오류는 하나입니다: `src/apps/web/doc-shots/support.ts`의 `no-console`을 끄는 주석. 신청 전에 저장소 전체를 본 검사에 이 규칙을 넣지 않아 놓쳤습니다. 같은 주석을 저장소에서 모두 없애고 `src/eslint.config.js`에서 끄도록 고쳤습니다. 빌드 검증은 맨 위에 `package.json`이 없어 돌지 않았지만 추천(Recommendation)이라 막지 않습니다.
 
-1. `0.2.1`의 Release를 냅니다. 자동으로 다시 검토됩니다.
-2. 오류가 없으면 메인테이너가 공개를 허락하고, Publish를 누릅니다. id `ariadne-nsd`는 바꿀 수 없습니다.
-3. Edit listing에 긴 설명 · 분류 · 결제 · 스크린숏을 넣습니다. 스크린숏은 아직 찍지 않았습니다.
-4. 등록되면 README와 사용법의 설치 설명을 커뮤니티 플러그인에서 설치하는 것으로 바꿉니다.
+1. (됨) `0.2.1`의 Release. 자동 검토가 오류 없이 끝났습니다("Completed").
+2. (됨) Edit listing: 긴 설명, 분류(Drawing · Visualization · Code), Free, 스크린숏 다섯 장, 아이콘. 아이콘은 그림을 올릴 수 없고 준비된 것(Lucide)에서 고르게 되어 있어, 메인테이너가 A처럼 보이는 제도용 컴퍼스 `drafting-compass`로 골랐습니다. Lucide의 새 아이콘(`lambda`, `letter-a` 등)은 이 목록에 없습니다.
+3. (됨) 공개. 메인테이너가 "공개해요"라고 해서 2026-12-26에 Publish를 눌렀습니다 → <https://community.obsidian.md/plugins/ariadne-nsd>
+4. (됨) 검색에 나옵니다. 사이트에는 공개하고 몇 분 뒤부터, 앱에는 2026-12-26 14:21에 목록(`obsidian-releases`의 `community-plugins.json`)이 갱신된 뒤부터 나옵니다. 이 목록은 한 시간에 한 번쯤, 매시 20분 무렵 갱신됩니다. 앱에서 검색해 설치하고 켜는 것까지 임시 볼트에서 확인했습니다(`0.2.2`가 설치됨).
+5. README와 사용법의 설치 설명을 커뮤니티 플러그인에서 설치하는 것으로 바꿉니다.
+6. 공개 목록의 짧은 설명을 검색되는 말이 많은 문구로 바꿉니다. `0.2.2`를 냈지만 목록의 설명은 바뀌지 않았습니다. 신청할 때만 `manifest.json`에서 가져오고, 그 뒤에는 Edit listing의 Short description(200자까지)에서 따로 고치는 것으로 보입니다.
+
+### 검색어마다의 결과
+
+2026-12-26에 쟀습니다. 앱과 사이트 모두 긴 설명은 찾지 않습니다. 앱은 이름 · 만든 사람 · 짧은 설명에서 찾고, 긴 설명에만 있는 `apache`는 사이트에서 나오지 않았습니다. 그래서 검색어를 늘리려면 Edit listing의 짧은 설명을 고칩니다.
+
+앱의 순위는 처음에 임시 Obsidian이 받은 목록에 우리 항목을 끼워 넣고 쟀고, 목록에 오른 뒤 다시 재니 같았습니다("지금 설명"). 앱은 찾은 것을 다운로드 순으로 보이므로 새 플러그인은 맨 뒤입니다. "새 설명"은 아래 짧은 설명을 넣고 잰 것입니다. 숫자는 순위 / 찾은 수입니다.
+
+| 검색어 | 사이트 | 앱(지금 설명) | 앱(새 설명) |
+| --- | --- | --- | --- |
+| `AriadneNSD` · `structogram` · `nassi shneiderman` | 1 / 1 | 1 / 1 | 1 / 1 |
+| `nassi` | 1 / 1 | 3 / 3 | 3 / 3 |
+| `struktogramm` | 1 / 1 | 없음 | 1 / 1 |
+| `shneiderman` | 없음 | 1 / 1 | 1 / 1 |
+| `nassi shneiderman diagram` | 209 / 211 | 1 / 1 | 1 / 1 |
+| `ns diagram` | 209 / 211 | 62 / 62 | 62 / 62 |
+| `nsd` | 없음 | 12 / 12 | 12 / 12 |
+| `ns chart` | 없음 | 없음 | 58 / 58 |
+| `structured flowchart` | 없음(앞 54개) | 없음 | 1 / 1 |
+| `control flow` | 없음 | 없음 | 3 / 3 |
+| `pseudocode` | 없음 | 없음 | 6 / 6 |
+| `algorithm` | 없음 | 없음 | 23 / 23 |
+| `flowchart` | 없음 | 없음 | 25 / 25 |
+| `draw diagram` | 16 / 16 | 33 / 33 | 33 / 33 |
+| `svg diagram` | 19 / 19 | 24 / 24 | 24 / 24 |
+| `diagram` | 없음(앞 54개) | 210 / 210 | 210 / 210 |
+| `nassi schneiderman`(흔한 오타) | 없음 | 없음 | 없음 |
+
+`0.2.2`의 `manifest.json`에 넣은 249자는 목록의 한도(200자)를 넘습니다. 목록에 넣을 189자의 문구로 다시 재도 "새 설명"과 같은 결과입니다 → 아래 "신청에 넣을 글"의 짧은 설명.
+
+새 설명이 사이트의 순위를 바꾸는지는 목록에 넣기 전에는 잴 수 없습니다.
+
+공개 페이지의 Scorecard는 Health "Excellent", Review "Caution"입니다. Caution은 자동 검토의 경고(54개) 때문입니다.
 
 막지 않는 추천으로, Release 파일의 출처 증명(GitHub artifact attestation)과 맨 위의 `package.json`이 있습니다.
 
@@ -104,21 +138,29 @@ GitHub Release `0.1.0`의 `main.js`를 그대로 받아, Obsidian 대신 테스�
 
 ## 신청에 넣을 글 (초안)
 
-양식이 신청할 때 받는 것은 저장소 주소와 Owner뿐입니다. 짧은 설명은 `manifest.json`에서 오고, 긴 설명 · 분류 · 결제 · 스크린숏은 관리 화면의 Edit listing에서 넣습니다. 분류의 선택지는 로그인해야 보여 확인하지 못했습니다.
+양식이 신청할 때 받는 것은 저장소 주소와 Owner뿐입니다. 짧은 설명은 신청할 때 `manifest.json`에서 오고, 그 뒤의 짧은 설명과 긴 설명 · 분류 · 결제 · 스크린숏은 관리 화면의 Edit listing에서 고칩니다. 분류는 정해진 목록에서 3개까지 고릅니다.
 
 | 칸 | 넣을 값 |
 | --- | --- |
 | GitHub repository URL | `https://github.com/reddiana/AriadneNSD` |
 | Owner | 본인(조직 아님) |
 | Payment type | Free |
-| Screenshots | 데스크톱 1200×800, 5장까지. 새 버전의 화면으로 찍음 |
+| Categories | Drawing(대표), Visualization, Code |
+| Icon | `drafting-compass`, 빨강 |
+| Screenshots | 데스크톱 1200×800, 5장까지. `chronicles/promotion/assets/`의 `obsidian-listing-1`부터 `5`까지(플러그인 0.2.1, Obsidian 1.16.2, 예시 볼트). 공개한 날 한 번 바꿈: 창을 840×560으로 줄여 내용을 크게, 왼쪽 리본은 보이게, 다섯 장을 병합 정렬 하나로 |
 
-**짧은 설명** (`manifest.json`의 `description`, 168자)
+**짧은 설명** (Edit listing의 Short description, 189자, 아직 넣지 않음)
 
-> Draw and edit Nassi-Shneiderman diagrams (structograms) in your notes. Diagrams are saved as SVG files, so they show as pictures even where the editor is not installed.
+> Draw NS diagrams (Nassi-Shneiderman diagrams, structograms, Struktogramme): structured flowcharts for algorithms, pseudocode and control flow. A visual editor that saves plain SVG pictures.
+
+**`manifest.json`의 `description`** (`0.2.2`부터, 249자)
+
+> Draw NS diagrams (Nassi-Shneiderman diagrams, structograms, Struktogramme): structured flowcharts for algorithms, pseudocode and program control flow. A visual editor that saves SVG files, so diagrams show as pictures even where it is not installed.
 
 > [!note]- 한국어 번역
-> 노트에서 Nassi-Shneiderman 다이어그램(Struktogramm)을 그리고 편집합니다. 다이어그램은 SVG 파일로 저장되어, 편집기를 설치하지 않은 곳에서도 그림으로 보입니다.
+> NS 다이어그램(Nassi-Shneiderman 다이어그램, structogram, Struktogramm)을 그립니다. 알고리즘, 의사 코드, 프로그램의 제어 흐름을 나타내는 구조적 순서도입니다. SVG 파일로 저장하는 시각 편집기라서, 설치하지 않은 곳에서도 다이어그램이 그림으로 보입니다.
+
+`0.2.1`까지의 문구는 검색되는 말이 적어 바꿨습니다(→ "검색어마다의 결과"). "Draw and edit Nassi-Shneiderman diagrams (structograms) in your notes. Diagrams are saved as SVG files, so they show as pictures even where the editor is not installed."
 
 **긴 설명**
 
