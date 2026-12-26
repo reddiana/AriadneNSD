@@ -50,7 +50,6 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 새 회의실 후보: 사용법 세 언어(`src/apps/manual/pages/ref-*.html`)에 "수업에서 쓰기" 꼭지([[promotion-teachers#교사]]의 안 그대로) (2026-12-12)
 - [ ] Directory 가벼운 판 `ariadne-nsd-lite`: 0.9.6의 이의 신청 CASE-00418125는 skill 0.10.0(형식 버전 4, 0.11.0 릴리즈와 함께)을 내며 닫힘(메인테이너가 정함). 새 판이 포털에 잡히면 자동 심사 결과를 보고, 같은 까닭으로 거절되면 메인테이너가 새 판에 이의 신청을 다시 냄(글은 [[2026-12-13-01-skill-directory-lite]]). Verified 요청 CASE-44465F27은 거절로 닫힘(2026-12-15), 다시 요청은 2026-12-30 이후, 초안 [[2026-12-17-01-verified-rejection-and-uneed]]. NOTICE(맨 위와 skill 사본)의 D2Coding 문장 고치기가 남음 → [[2026-12-14-03-readme-license]] (2026-12-19)
 - [ ] 홍보: Mastodon 승인 · AlternativeTo 검토 · 페이스북 그룹 승인 · Reddit 이의 신청의 답을 기다림, awesome PR #6은 1월 초 다시 봄. Show HN · X 링크 답글은 하지 않고 Reddit 새 글은 정지가 풀리기 전엔 없음 → [[promotion]] (2026-12-13)
-- [ ] YouTube Shorts: 영상 인증(관련 동영상에 필요)이 검토 중(보통 24시간, 승인되면 메일). 승인되면 관련 동영상을 고리로 걸기(힙 정렬 키보드 → 마우스 → 순서도 → Two Sum → 키보드). 다음 Shorts의 절차는 `src/apps/web/promo/README.md` → [[2026-12-25-01-shorts-comments-short-links]] (2026-12-25)
 - [ ] Claude Skills Hunt: 2026-12-25 공개, 제작자 댓글 하나 올림. 런치가 끝난 뒤(2026-12-26 09:00 KST) 달린 댓글 · 추천 수를 확인 → [[promotion-log]] (2026-12-25)
 - [ ] ISTE 디렉터리(2026-12-22 뮤즈가 제출, 심사 대기, 승인 전엔 아무도 편집하지 않음) · MERLOT(뮤즈가 튜토리얼 등록 마침)이 [[promotion-log]]에 없음. 날짜는 아래 AIHotMess의 `dashboard-requirements.md` 4장에 있고, 주소는 뮤즈에게 받아 적음 (2026-12-25)
 - [ ] Uneed: 무료 줄에 등록됨(2026-12-18, 뮤즈). 출시일 2027-09-16에 업보트 10 이상이면 게시 유지, 20 이상이면 do-follow → [[promotion-listings]] (2026-12-20)
