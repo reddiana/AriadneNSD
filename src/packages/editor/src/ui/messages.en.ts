@@ -58,11 +58,10 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.13.6 shows block icons in every menu and uses the same keys everywhere.\n' +
-    '- Every command that inserts or wraps a block now has the block’s icon: in the key hint, the menu bar, the right-click menu and the command palette\n' +
-    '- The key hint and the menus list the blocks in the order of the toolbar\n' +
-    '- The arrow keys and h j k l move in every menu, also right after you open it with the mouse (in the command palette, only ↑ ↓)\n' +
-    '- In the key hint, h, l, ← and → no longer close it, and j / k work even with Shift still down after A',
+    '0.13.7 fixes two ways a diagram could be lost.\n' +
+    '- Opening another document while one was still being saved could write the old diagram into the newly opened file. Each document now always goes to its own file\n' +
+    '- Local backups no longer get mixed up or removed when you open another document during a save\n' +
+    '- After “Edit” on a share link, the diagram is kept in this browser right away, so reloading the page does not lose it',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'contextMenu.insert': 'Insert block',

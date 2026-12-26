@@ -59,11 +59,10 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.13.6 zeigt in allen Menüs die Blocksymbole und nutzt überall dieselben Tasten.\n' +
-    '- Jeder Befehl, der einen Block einfügt oder umschließt, hat jetzt das Symbol des Blocks: im Tastenhinweis, in der Menüleiste, im Kontextmenü und in der Befehlspalette\n' +
-    '- Tastenhinweis und Menüs führen die Blöcke in der Reihenfolge der Symbolleiste auf\n' +
-    '- Die Pfeiltasten und h j k l bewegen die Auswahl in jedem Menü, auch direkt nach dem Öffnen mit der Maus (in der Befehlspalette nur ↑ ↓)\n' +
-    '- Der Tastenhinweis schließt sich bei h, l, ← und → nicht mehr, und j / k wirken auch, wenn Umschalt nach A noch gedrückt ist',
+    '0.13.7 behebt zwei Fälle, in denen ein Diagramm verloren gehen konnte.\n' +
+    '- Wurde während des Speicherns ein anderes Dokument geöffnet, konnte das alte Diagramm in die neu geöffnete Datei geschrieben werden. Jetzt landet jedes Dokument immer in seiner eigenen Datei\n' +
+    '- Lokale Sicherungen werden nicht mehr vertauscht oder gelöscht, wenn Sie während des Speicherns ein anderes Dokument öffnen\n' +
+    '- Nach „Bearbeiten“ bei einem Freigabelink wird das Diagramm sofort in diesem Browser gesichert und geht beim Neuladen der Seite nicht verloren',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'contextMenu.insert': 'Block einfügen',
