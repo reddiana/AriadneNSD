@@ -27,10 +27,6 @@ const full = {
 };
 
 describe('Try in the model file', () => {
-  it('T-2769 · R-BLK-16: the current format version is 3 or later, which knows the Try block', () => {
-    expect(currentFormatVersion).toBeGreaterThanOrEqual(3);
-  });
-
   it('T-2770 · R-BLK-16: a Try with catches and a finally parses and serializes to the same JSON', () => {
     const input = file([full]);
     const read = parseModel(input);

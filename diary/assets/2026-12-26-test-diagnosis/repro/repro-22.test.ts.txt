@@ -1,0 +1,22 @@
+import { describe, expect, it } from 'vitest';
+import { contentOf, testEngine } from './engine-test-support';
+import { korean } from './i18n/messages.ko';
+import type { Block } from '@ariadne-nsd/core';
+
+const named = (name: string): Block => ({ id: 'q', kind: 'call', target: { kind: 'named', name }, args: '', result: '', siteFolds: [] });
+
+describe('C22', () => {
+  for (const command of ['call.makeMethod', 'call.goTo']) {
+    for (const name of ['', '  ', '(a)', 'ok']) {
+      it(`${command} on a name ${JSON.stringify(name)}`, () => {
+        const e = testEngine(contentOf([named(name)]));
+        e.select({ kind: 'blocks', seq: { owner: 'd1', slot: 'body' }, anchor: 'q', focus: 'q' });
+        const before = e.content();
+        e.run(command);
+        const n = e.session.chrome().notice?.message;
+        const key = typeof n === 'string' ? n : n?.key;
+        console.log(command, JSON.stringify(name), { changed: before !== e.content(), key, ko: key && (korean as Record<string, string>)[key], editing: e.session.state.editing?.field });
+      });
+    }
+  }
+});

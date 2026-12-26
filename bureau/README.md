@@ -2,7 +2,7 @@
 title: Bureau
 tags:
   - plan
-updated: 2026-11-29
+updated: 2026-12-26
 ---
 
 # Bureau
@@ -14,6 +14,7 @@ updated: 2026-11-29
 | [[backlog]] | 아직 하지 않은 일 전체, 미뤄 둔 일 |
 | [[defects]] | 결함 목록 |
 | [[test-coverage]] | 마지막으로 잰 커버리지 |
+| [[test-diagnosis]] | 리팩토링(ADR-0067) 전의 안전망: 묶음마다 지금의 동작을 지키는 테스트, 남은 위험과 결함 후보 |
 | [[inbox]] | 세션 사이에 메인테이너가 생각을 적어 두는 페이지. 세션을 시작할 때 함께 검토 |
 | [[outbox]] | 메인테이너가 답할 것: 정해 주세요, 확인해 주세요, 알아만 두세요 |
 | [[daedalus-memory]] | Claude만 읽는 세션 사이의 메모리: 지금 단계, 사이트에 아직 없는 결정, Claude가 할 남은 일 |

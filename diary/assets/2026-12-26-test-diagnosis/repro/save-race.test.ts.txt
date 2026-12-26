@@ -1,0 +1,65 @@
+// @vitest-environment happy-dom
+import type { Block, Doc, Locale } from '@ariadne-nsd/core';
+
+import { afterEach, expect, it } from 'vitest';
+
+import type { EditorHandle, OpenedDocument, SaveFonts, SettingsStore } from './contracts';
+import { createEditor, settingIds } from './create-editor';
+import { memoryClipboard, memorySettings, memoryStore } from './engine-test-support';
+
+const fakeFonts: SaveFonts = () =>
+  Promise.resolve({
+    subsetter: {
+      subsetTtf: (ttf) => ttf,
+      subsetToWoff: () => new Uint8Array([119, 79, 70, 70]),
+    },
+    ttf: new Uint8Array([0]),
+  });
+
+const handles: EditorHandle[] = [];
+
+function make(
+  doc: Partial<OpenedDocument> = {},
+  store = memoryStore(),
+  settings = memorySettings(),
+) {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const handle = createEditor({
+    host,
+    shellVersion: '0.0.0',
+    settings,
+    appearance: { scheme: 'light', uiFont: 'sans-serif' },
+    doc: { store, text: null, ...doc },
+    fonts: fakeFonts,
+    clipboard: memoryClipboard(),
+  });
+  handles.push(handle);
+  return { handle, host, store };
+}
+
+const tick = () => new Promise((resolve) => setTimeout(resolve, 30));
+
+afterEach(() => {
+  for (const handle of handles.splice(0)) {
+    handle.dispose();
+  }
+  document.body.innerHTML = '';
+});
+it('save then open another at once', async () => {
+  const a = memoryStore(); const b = memoryStore();
+  const { handle } = make({}, a);
+  handle.commands.run('block.insert.while');
+  const saving = handle.save();
+  handle.open({ store: b, text: null });
+  const r = await saving;
+  expect(JSON.stringify({ r, a: a.written.length, b: b.written.length, bHasWhile: (b.written[0] ?? '').includes('while'), dirty: handle.status().dirty })).toBe('?');
+});
+it('control: save, wait, open', async () => {
+  const a = memoryStore(); const b = memoryStore();
+  const { handle } = make({}, a);
+  handle.commands.run('block.insert.while');
+  await handle.save();
+  handle.open({ store: b, text: null });
+  expect([a.written.length, b.written.length]).toEqual([1, 0]);
+});

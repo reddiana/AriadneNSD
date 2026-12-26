@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest';
+import { deleteDiagram, setHead } from './commands/diagram';
+import { callText } from './layout/call-text';
+import type { Call, Content } from './model/types';
+
+const call = (id: string, args = ''): Call => ({ id, kind: 'call', target: { kind: 'local', diagram: 'd2' }, args, result: '', siteFolds: [] });
+const make = (head: string, args = ''): Content => ({
+  settings: { textKind: 'plain', theme: 'default', headStyle: 'title', locale: 'en' },
+  diagrams: [
+    { id: 'd1', head: { kind: 'method', text: 'main' }, body: { blocks: [call('b1', args)], folds: [] } },
+    { id: 'd2', head: { kind: 'method', text: head }, body: { blocks: [{ id: 'p', kind: 'process', text: 'x' }], folds: [] } },
+  ],
+});
+const text = (c: Content) => callText({ locale: 'en', resultSymbol: '←', diagrams: new Map(c.diagrams.map((d) => [d.id, d])) }, c.diagrams[0]!.body.blocks[0] as Call);
+
+describe('C21', () => {
+  for (const [label, head, args] of [['empty parens', 'reset()', ''], ['params, no args', 'sort(a)', ''], ['control: no parens', 'reset', ''], ['control: args', 'sort(a)', 'xs']] as const) {
+    for (const how of ['deleteDiagram', 'removeHeader'] as const) {
+      it(`${label} ${how}`, () => {
+        const content = make(head, args);
+        const before = text(content);
+        const r = how === 'deleteDiagram' ? deleteDiagram(content, { diagram: 'd2' }) : setHead(content, { diagram: 'd2', kind: null });
+        if (!r.ok) throw new Error(r.reason.code);
+        console.log(label, how, JSON.stringify([before, text(r.content)]), JSON.stringify(r.content.diagrams[0]!.body.blocks[0]));
+        expect(text(r.content)).toBe(before);
+      });
+    }
+  }
+});

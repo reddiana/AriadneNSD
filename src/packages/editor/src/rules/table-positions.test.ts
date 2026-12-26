@@ -19,6 +19,7 @@ import {
   refusesAll,
   rulesEngine,
   select,
+  tryContent,
 } from './rules-fixture';
 import type { Selector } from './rules-fixture';
 import { caseKeys, cellOf, ruleTable, tableKeys, withNames } from './rules-table';
@@ -182,6 +183,46 @@ async function besideBranch(way: Way): Promise<void> {
   expect(converted.session.chrome().notice).not.toBeNull();
 }
 
+/** The Try of `tryContent` after an insert or a paste (of the block `a`) on one of its labels. */
+async function onTry(
+  branch: string,
+  way: Way,
+  what: 'process' | 'while' | 'paste',
+): Promise<TestEngine> {
+  const label = select.label(branch);
+  return what === 'paste'
+    ? pasted(select.block('a'), label, PASTE[way], tryContent)
+    : after(label, `${INSERT[way]}.${what}`, tryContent);
+}
+
+const HOLDING = { process: '∅', while: 'while\\(\\)\\[∅\\]', paste: 'a' } as const;
+
+/**
+ * The Try with a new catch holding `what` at `at` among the catches. The new label is empty; the
+ * finally stays last.
+ */
+const caughtAt = (at: 0 | 1 | 2, what: keyof typeof HOLDING): RegExp => {
+  const parts = ['IO: t2', 'Other: t3'];
+  parts.splice(at, 0, `: ${HOLDING[what]}`);
+  return new RegExp(`^try\\[t1 \\| ${parts.join(' \\| ')} \\| default: t4\\]$`);
+};
+
+const KINDS = ['process', 'while', 'paste'] as const;
+
+/** A new catch below or above a catch; below or above the finally it goes above the finally. */
+async function besideCatch(way: Way): Promise<void> {
+  for (const what of KINDS) {
+    const beside = await onTry('c1r', way, what);
+    expect(outlineOf(beside, 'tr'), what).toMatch(caughtAt(way === 'after' ? 1 : 0, what));
+    const atFinally = await onTry('fin', way, what);
+    expect(outlineOf(atFinally, 'tr'), what).toMatch(caughtAt(2, what));
+    // Only what was asked for below it is told that it went above.
+    expect(atFinally.session.chrome().notice?.message, what).toBe(
+      way === 'after' ? 'notice.defaultStaysLast.try' : undefined,
+    );
+  }
+}
+
 type Entry = Pick<CellCase, 'doc' | 'check'>;
 const cell = (doc: string, check?: () => void | Promise<void>): Entry =>
   check === undefined ? { doc } : { doc, check };
@@ -206,9 +247,10 @@ const rows: Readonly<Record<string, readonly [after: Entry, before: Entry]>> = {
   ],
   '분기 라벨': [
     {
-      doc: '그 분기의 오른쪽에 새 분기(처리 삽입은 빈 블록 하나를, 그 밖의 블록 삽입과 붙여넣기는 삽입하거나 붙인 블록을 담는다). default 분기의 오른쪽이면 그 왼쪽에 놓고 알린다. If는 Case로 바꾸고 알린다',
+      doc: '그 분기의 오른쪽(catch는 아래)에 새 분기(처리 삽입은 빈 블록 하나를, 그 밖의 블록 삽입과 붙여넣기는 삽입하거나 붙인 블록을 담는다). default 분기의 오른쪽이면 그 왼쪽에, finally의 아래면 그 위에 놓고 알린다. If는 Case로 바꾸고 알린다',
       check: async () => {
         await besideBranch('after');
+        await besideCatch('after');
         const atDefault = await after(select.label('gd'), 'block.insert.process');
         expect(outlineOf(atDefault, 'kd')).toMatch(/\| [^|]*: ∅ \| default: gd1\]$/);
         expect(atDefault.session.chrome().notice).not.toBeNull();
@@ -220,7 +262,10 @@ const rows: Readonly<Record<string, readonly [after: Entry, before: Entry]>> = {
         expect(branches(drop)).toMatch(/^case\(k\)\[1: k1 k2 \| [^|]*: ∅ \| 2: k3 k4\]$/);
       },
     },
-    cell('그 분기의 왼쪽에 새 분기', () => besideBranch('before')),
+    cell('그 분기의 왼쪽(catch · finally는 위)에 새 분기', async () => {
+      await besideBranch('before');
+      await besideCatch('before');
+    }),
   ],
   '접기 영역(이름 띠 · 접힌 칸)': [
     cell('영역 밖의 아래', async () => {

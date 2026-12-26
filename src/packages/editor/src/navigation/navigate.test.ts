@@ -110,6 +110,9 @@ describe('keyboard navigation (03-editor 2.2)', () => {
     expect(from('d', { kind: 'branch', direction: 'right' })).toBe('e');
     expect(from('e', { kind: 'branch', direction: 'right' })).toBe('stay');
     expect(from('a', { kind: 'branch', direction: 'right' })).toBe('b1');
+    expect(from('e', { kind: 'branch', direction: 'left' })).toBe('c');
+    expect(from('c', { kind: 'branch', direction: 'left' })).toBe('stay');
+    expect(from('f', { kind: 'branch', direction: 'left' })).toBe('d');
   });
 
   it('T-0260 · R-EDIT-03: gg and G select the first and last block of the diagram', () => {
@@ -125,6 +128,15 @@ describe('keyboard navigation (03-editor 2.2)', () => {
       direction: 'next',
     });
     expect(result).toEqual({ kind: 'select', selection: selectBlock(two, 'b') });
+    const previous = { kind: 'diagram', direction: 'previous' } as const;
+    expect(navigate(two, selectBlock(two, 'b'), null, previous)).toEqual({
+      kind: 'select',
+      selection: selectBlock(two, 'a'),
+    });
+    expect(navigate(two, selectBlock(two, 'a'), null, previous)).toEqual({
+      kind: 'stay',
+      reason: 'noDiagramThere',
+    });
   });
 
   it('T-0262: interaction rules 2: with nothing selected, a move key starts at the last selected block', () => {

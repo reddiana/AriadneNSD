@@ -306,7 +306,10 @@ describe('the edges of a branch label (M101 Q1)', () => {
         null,
         engine.session.tree(),
       );
-      expect(found?.action).toMatchObject({ spot: { kind: 'defaultCell', block: 'c1' } });
+      expect(found?.action).toMatchObject({
+        kind: 'put',
+        spot: { kind: 'defaultCell', block: 'c1' },
+      });
     }
   });
 

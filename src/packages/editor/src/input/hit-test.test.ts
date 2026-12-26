@@ -186,23 +186,6 @@ describe('drop place (03-editor 3.2)', () => {
       findDrop(result, index, middle(boxOf('p2')), source, null, containerTreeOf(docOf(content))),
     ).toBeNull();
   });
-
-  it('T-0240 · UX CD1: a drop on the empty default cell makes the default branch', () => {
-    const cell = result.regions.find((r) => r.kind === 'missingDefault');
-    const point = cell === undefined ? { x: -1, y: -1 } : middle(cell.box);
-    const drop = findDrop(
-      result,
-      index,
-      point,
-      { kind: 'new', blockKind: 'process' },
-      null,
-      containerTreeOf(docOf(content)),
-    );
-    expect(drop?.action).toMatchObject({
-      kind: 'put',
-      spot: { kind: 'defaultCell', block: 'k1' },
-    });
-  });
 });
 
 describe('diagram headers (R-BLK-10, R-BLK-11)', () => {

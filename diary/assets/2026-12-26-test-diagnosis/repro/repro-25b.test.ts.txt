@@ -1,0 +1,30 @@
+// @vitest-environment happy-dom
+import { describe, expect, it } from 'vitest';
+import { contentOf, proc, testEngine } from './engine-test-support';
+import { CanvasView } from './dom/canvas-view';
+
+const draw = (second: string, select: boolean) => {
+  const c = contentOf([proc('a')], [proc('b')]);
+  const content = { ...c, diagrams: c.diagrams.map((d, i) => ({ ...d, head: { kind: 'method' as const, text: i === 0 ? 'foo' : second } })) };
+  const engine = testEngine(content);
+  const host = document.createElement('div');
+  document.body.append(host);
+  const view = new CanvasView({ host, session: engine.session, run: () => undefined, locale: () => 'en',
+    appearance: { scheme: 'light', uiFont: 'sans-serif' }, contextMenu: () => undefined, isFocusOutlineKept: () => false });
+  if (select) engine.select({ kind: 'head', diagram: 'd2' });
+  view.draw();
+  const out = { overlay: host.querySelector('.ans-overlay')!.innerHTML, notice: engine.session.chrome().notice ?? null,
+    elements: [...host.querySelectorAll('.ans-document *')].map((e) => `${e.tagName} ${e.getAttribute('class') ?? ''}`).join(';') };
+  view.dispose();
+  return out;
+};
+
+describe('C25 canvas', () => {
+  it('duplicate headers draw something extra', () => {
+    const control = draw('bar', true);
+    const dup = draw('foo', true);
+    console.log('control', control.overlay, control.notice);
+    console.log('dup', dup.overlay, dup.notice, 'same elements', control.elements === dup.elements);
+    expect(dup.overlay, 'overlay differs').not.toBe(control.overlay);
+  });
+});

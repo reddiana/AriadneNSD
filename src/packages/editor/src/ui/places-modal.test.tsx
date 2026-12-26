@@ -138,7 +138,11 @@ describe('the open · save modal', () => {
   });
 
   it('T-2917 · UX K2: the document list reads j / k by code (also under a Korean input method) and not with Ctrl or Alt', async () => {
-    const places = await openModal();
+    // Three rows: with two, taking both of Ctrl+J and Alt+J would end on the same row.
+    const places = await openModal({}, [
+      ...documents,
+      { key: 'k3', name: 'Binary Search', savedAt: now, size: 1024 },
+    ]);
     const grid = screen.getByRole('grid');
     fireEvent.keyDown(grid, { key: 'ㅓ', code: 'KeyJ', ctrlKey: true });
     fireEvent.keyDown(grid, { key: 'ㅓ', code: 'KeyJ', altKey: true });

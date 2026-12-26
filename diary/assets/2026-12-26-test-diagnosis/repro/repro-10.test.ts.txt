@@ -1,0 +1,39 @@
+import { describe, expect, it } from 'vitest';
+import { contentOf, proc, testEngine } from './engine-test-support';
+import { call } from './rules/rules-fixture';
+import { selectBlock } from './state/selection';
+
+const content = () => {
+  const c = contentOf([proc('a'), call('q', 'd2')], [proc('h1'), proc('h2'), proc('h3')]);
+  return { ...c, diagrams: [
+    { ...c.diagrams[0]!, head: { kind: 'method' as const, text: 'main' } },
+    { ...c.diagrams[1]!, head: { kind: 'method' as const, text: 'helper' }, body: { ...c.diagrams[1]!.body, folds: [{ id: 'f1', first: 'h1', last: 'h2', name: 'reg' }] } },
+  ] };
+};
+const opened = () => {
+  const e = testEngine(content());
+  e.select(selectBlock(e.session.index(), 'q'));
+  e.run('view.fold.open');
+  const q = e.session.index().blocks.get('q')!.block as { siteFolds: { id: string }[] };
+  console.log('view', JSON.stringify(e.session.state.doc.view), 'siteFolds', JSON.stringify(q.siteFolds));
+  return { e, site: q.siteFolds[0]?.id };
+};
+const notice = (e: ReturnType<typeof testEngine>) => e.session.chrome().notice?.message;
+
+describe('C10', () => {
+  it('control: gd on a shown block goes to the Method block', () => {
+    const { e } = opened();
+    e.select({ kind: 'peek', path: ['q'], anchor: 'h3', focus: 'h3' });
+    e.run('call.goTo');
+    console.log('peek', JSON.stringify(e.session.state.selection), notice(e));
+    expect(e.session.state.selection).toMatchObject({ kind: 'blocks', anchor: 'h3' });
+  });
+  it('gd on a fold region of the opened call goes to the Method region', () => {
+    const { e, site } = opened();
+    e.select({ kind: 'fold', fold: site!, path: ['q'] });
+    console.log('before', JSON.stringify(e.session.state.selection), e.keys('g', 'd'), JSON.stringify(e.session.state.selection), notice(e));
+    e.run('call.goTo');
+    console.log('after run', JSON.stringify(e.session.state.selection), notice(e));
+    expect(e.session.state.selection).toEqual({ kind: 'fold', fold: 'f1' });
+  });
+});

@@ -21,8 +21,8 @@ export const body = (blocks: ReadonlyArray<Block>, folds: Seq['folds'] = []): Se
  * (`b2`, `r1`, `f1`), so that what is copied can be read back.
  */
 const names = {
-  b: 'a w w1 w2 c y1 y2 n1 n2 k k1 k2 k3 k4 kd g1 g2 g3 gd1 p pa pb q f1 f2 z h1 hw h3 h4 o1 e',
-  r: 'ry rn k1r k2r gr gd p1r p2r',
+  b: 'a w w1 w2 c y1 y2 n1 n2 k k1 k2 k3 k4 kd g1 g2 g3 gd1 p pa pb q f1 f2 z h1 hw h3 h4 o1 e tr t1 t2 t3 t4',
+  r: 'ry rn k1r k2r gr gd p1r p2r c1r c2r fin',
   f: 'F G H',
 };
 const ids = new Map(
@@ -125,6 +125,31 @@ export const rulesContent: Content = withIds({
     ),
     method('d2', 'helper()', body([proc('h1'), whileBlock('hw', [proc('h3'), proc('h4')])])),
     method('d3', 'other()', body([proc('o1'), empty('e')])),
+  ],
+});
+
+/**
+ * One Method with a Try between two blocks: `try[t1 | catch c1r: t2 | catch c2r: t3 | finally: t4]`.
+ * A second document, so that the cells on `rulesContent` stay as they are.
+ */
+export const tryContent: Content = withIds({
+  settings: contentOf().settings,
+  diagrams: [
+    method(
+      'd1',
+      'main()',
+      body([
+        proc('a'),
+        {
+          id: 'tr',
+          kind: 'try',
+          body: body([proc('t1')]),
+          catches: [arm('c1r', 'IO', [proc('t2')]), arm('c2r', 'Other', [proc('t3')])],
+          finally: { id: 'fin', body: body([proc('t4')]) },
+        },
+        proc('z'),
+      ]),
+    ),
   ],
 });
 
@@ -282,8 +307,12 @@ export async function refusesAll(selector: Selector, ...commands: string[]): Pro
 }
 
 /** A fresh engine after one command on a selection. */
-export async function after(selector: Selector, command: string): Promise<TestEngine> {
-  const engine = rulesEngine();
+export async function after(
+  selector: Selector,
+  command: string,
+  content: Content = rulesContent,
+): Promise<TestEngine> {
+  const engine = rulesEngine(content);
   await perform(engine, selector, command);
   return engine;
 }
@@ -293,9 +322,62 @@ export async function pasted(
   copied: Selector,
   selector: Selector,
   command: 'edit.paste' | 'edit.pasteBefore',
+  content: Content = rulesContent,
 ): Promise<TestEngine> {
-  const engine = rulesEngine();
+  const engine = rulesEngine(content);
   await perform(engine, copied, 'edit.copy');
   await perform(engine, selector, command);
   return engine;
+}
+
+/**
+ * A fresh engine arranged by hand, the diagrams far apart so that a move pushes none of them.
+ * `edit.delete` on a header first, to have a diagram without one.
+ */
+export async function arrangedByHand(headless?: string): Promise<TestEngine> {
+  const engine = rulesEngine();
+  if (headless !== undefined) {
+    await perform(engine, select.head(headless), 'edit.delete');
+  }
+  const places = engine.content().diagrams.map((d, i) => [d.id, { x: i * 3000, y: 0 }] as const);
+  expect(engine.session.commitDiagramPositions(new Map(places))).toBe(true);
+  return engine;
+}
+
+const STEPS = {
+  'edit.move.up': { x: 0, y: -8 },
+  'edit.move.down': { x: 0, y: 8 },
+  'edit.move.left': { x: -8, y: 0 },
+  'edit.move.right': { x: 8, y: 0 },
+} as const;
+
+/**
+ * Each of the four moves on the selection moves `diagram` 8 px that way, measured from the
+ * diagram `other` (the drawing as a whole keeps to its margin), and changes no order or block.
+ */
+export async function movesPlace(
+  selector: Selector,
+  diagram: string,
+  other: string,
+  headless?: string,
+): Promise<void> {
+  for (const [command, step] of Object.entries(STEPS)) {
+    const engine = await arrangedByHand(headless);
+    const offset = (): { x: number; y: number } => {
+      const [at, from] = [diagram, other].map(
+        (name) => engine.session.state.layout.diagrams.find((d) => d.id === name)?.box,
+      );
+      return { x: (at?.x ?? NaN) - (from?.x ?? NaN), y: (at?.y ?? NaN) - (from?.y ?? NaN) };
+    };
+    const start = offset();
+    const names = diagramNames(engine);
+    const bodies = engine.content().diagrams.map((d) => seqOutline(d.body));
+    await perform(engine, selector, command);
+    expect(offset(), command).toEqual({ x: start.x + step.x, y: start.y + step.y });
+    expect(diagramNames(engine), command).toEqual(names);
+    expect(
+      engine.content().diagrams.map((d) => seqOutline(d.body)),
+      command,
+    ).toEqual(bodies);
+  }
 }

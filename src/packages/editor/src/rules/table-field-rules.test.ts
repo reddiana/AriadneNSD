@@ -40,6 +40,9 @@ const fieldOf: Readonly<Record<string, FieldName | null>> = {
   'Case의 분기 라벨 · 라벨(필수 필드)': 'branchLabel',
   'default 분기의 라벨 · 없다': null,
   '병렬 처리의 분기 · 없다': null,
+  'Try · 없다': null,
+  'Try의 catch · 라벨': 'branchLabel',
+  'finally · 없다': null,
   '헤더 · 이름(필수 필드. Method는 괄호 안의 받는 것까지)': 'head',
   '호출 블록 · 인자(받는 것이 있는 Method를 호출하면 필수 필드)': 'call.args',
   '호출 블록 · 결과': 'call.result',
@@ -76,8 +79,16 @@ const openNothing: ReadonlyArray<string> = [
   '빈 default 칸 · 입력한 텍스트',
 ];
 
+/**
+ * A new catch's label is empty: there is nothing to select or to go behind, so its cell says no
+ * caret. The empty editor is checked in T-2423.
+ */
+const opensEmpty: ReadonlyArray<string> = ['Try의 catch · 라벨'];
+
 /** The cells that name a field and a caret: the ones the table of values can be held to. */
-const stated = withNames(cases.filter((c) => c.field !== null && c.caret !== null));
+const stated = withNames(
+  cases.filter((c) => c.field !== null && c.caret !== null && !opensEmpty.includes(c.row)),
+);
 
 const onBlock = (engine: TestEngine, id: string): void => {
   engine.select(selectBlock(indexDoc(engine.content()), id));
@@ -131,6 +142,14 @@ describe('the table of text fields, column "새로 만든 직후", and `fieldRul
       field: { kind: 'branchLabel' },
       text: '2',
       caret: fieldRules.branchLabel.created,
+    });
+
+    // The label of a new catch.
+    const caught = testEngine(around(blockOf.try));
+    await perform(caught, () => ({ kind: 'branchLabel', branch: 'r1' }), 'branch.insert');
+    expect(caught.session.state.editing).toMatchObject({
+      field: { kind: 'branchLabel' },
+      text: '',
     });
 
     // A new call by a written name has no name yet.

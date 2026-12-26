@@ -17,16 +17,16 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 514 | - | 566 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 386 | - | 423 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 69 | 199 | - | 291 |
-| [[#5. 파일\|파일]] | 16 | 176 | 341 | - | 533 |
-| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 14 | 30 | - | 44 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 513 | - | 565 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 393 | - | 430 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 89 | 205 | - | 317 |
+| [[#5. 파일\|파일]] | 15 | 226 | 322 | - | 563 |
+| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 22 | 30 | - | 52 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 23 | - | 23 |
-| [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 206 | - | 208 |
+| [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 205 | - | 207 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 330 | 1752 | 5 | 2175 |
+| 합계 | 87 | 408 | 1744 | 5 | 2244 |
 
 ## 읽는 법
 
@@ -79,7 +79,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 42개, 테스트 566개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 42개, 테스트 565개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -793,7 +793,7 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/commands/editor-commands.test.ts`
 
-명령을 쓸 수 있는지와 거절(03-editor 5, 02-interaction-rules). Vitest · 테스트 56개. 파일 전체가 확인하는 것: [[ux-decisions|UX BL2]], [[ux-decisions|UX HC1]], [[ux-decisions|UX PS1]], [[ux-decisions|UX Q8]], [[01-requirements#^r-web|R-WEB-11]], [[ux-decisions|UX JP1]], [[ux-decisions|UX BL3]], [[ux-decisions|UX UN3]], [[ux-decisions|UX CB18]].
+명령을 쓸 수 있는지와 거절(03-editor 5, 02-interaction-rules). Vitest · 테스트 55개. 파일 전체가 확인하는 것: [[ux-decisions|UX BL2]], [[ux-decisions|UX HC1]], [[ux-decisions|UX PS1]], [[ux-decisions|UX Q8]], [[01-requirements#^r-web|R-WEB-11]], [[ux-decisions|UX JP1]], [[ux-decisions|UX BL3]], [[ux-decisions|UX UN3]], [[ux-decisions|UX CB18]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -802,7 +802,6 @@ id. Vitest · 테스트 5개.
 | T-0797 | 빈 default 칸에서 복사 · 잘라내기를 하면 삭제할 default가 없다가 아니라 거기에 블록이 없다고 알린다 | [[defects#BUG-10\|BUG-10]] |
 | T-0798 | 헤더에서 붙여넣기 · 감싸기 · 풀기를 하면 선택한 것이 없다가 아니라 헤더라서 안 된다고 알린다 | [[defects#BUG-11\|BUG-11]] |
 | T-0560 | 할 일이 없으면 실행 취소 · 다시 실행 · 줌 초기화를 거절한다 | - |
-| T-0561 | 하나뿐인 다이어그램은 삭제를 거절한다 | - |
 | T-1604 | `o` · `a` 다음의 블록 종류와 툴바는 본문의 맨 앞, 그 자리에서 시작하는 접기 영역들 밖에 삽입한다 | - |
 | T-1605 | 헤더 아래에 삽입한 호출 블록도 본문의 맨 앞에 간다 | - |
 | T-1606 | `p`는 본문의 맨 앞에 붙여넣고, 헤더 위에서는 여전히 삽입과 붙여넣기를 거절한다 | - |
@@ -1027,7 +1026,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 42개, 테스트 423개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 44개, 테스트 430개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1236,6 +1235,19 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-1521 | 옮겨진 줄에는 픽셀에 새로 맞춘 선 굵기를 주고, 속성이 다른 요소는 교체한다 | - |
 
 ^t-packages-editor-src-dom-document-layer-test-ts
+
+### [단위] `packages/editor/src/dom/drag-keys.test.ts`
+
+드래그 앞뒤의 키와 포커스(상태 표의 "드래그"). Vitest + happy-dom · 테스트 4개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3621 | 블록이나 새 블록 아이콘을 드래그하는 동안 다른 키는 드래그를 취소하지도, 실행되지도 않는다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
+| T-3622 | 다이어그램이나 폭을 드래그하는 동안 다른 키는 드래그를 취소하지도, 실행되지도 않는다 | [[ux-decisions\|UX DG1]], [[ux-decisions\|UX LT3]] |
+| T-3623 | 10-screen-layout O1: 드롭한 뒤와 Esc로 취소한 뒤 포커스와 커서가 드래그 전과 같다 | - |
+| T-3624 | 읽기 전용 문서에서는 폭의 손잡이를 누르거나 폭을 되돌릴 수 없다 | [[ux-decisions\|UX LT3]], [[ux-decisions\|UX SH7]] |
+
+^t-packages-editor-src-dom-drag-keys-test-ts
 
 ### [단위] `packages/editor/src/dom/field-frame.test.ts`
 
@@ -1577,7 +1589,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [단위] `packages/editor/src/input/hit-test.test.ts`
 
-클릭이 맞는 위치(03-editor 3.1) · 드롭 위치(03-editor 3.2) · 다이어그램 헤더. Vitest · 테스트 14개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-10]], [[01-requirements#^r-blk|R-BLK-11]].
+클릭이 맞는 위치(03-editor 3.1) · 드롭 위치(03-editor 3.2) · 다이어그램 헤더. Vitest · 테스트 13개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-10]], [[01-requirements#^r-blk|R-BLK-11]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1591,7 +1603,6 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-0237 | 선택한 블록 가운데 하나에서 하면 선택 전체를 감싼다 | [[01-requirements#^r-edit\|R-EDIT-09]] |
 | T-0238 | 드래그하는 블록은 블록 사이로, 제어 블록 안으로도 간다 | [[01-requirements#^r-edit\|R-EDIT-09]] |
 | T-0239 | 빈 블록은 드롭한 것을 통째로 받고, 드래그하는 블록 안에는 아무것도 드롭되지 않는다 | [[01-requirements#^r-edit\|R-EDIT-09]] |
-| T-0240 | 빈 default 칸에 드롭하면 default 분기가 생긴다 | [[ux-decisions\|UX CD1]] |
 | T-0241 | 헤더를 클릭하면 헤더에 맞고 헤더가 선택된다 | [[01-requirements#^r-blk\|R-BLK-10]] |
 | T-0242 | 시각 디자인 7.1: 선택한 헤더는 통째로 테두리를 두르고, 그 위에는 아무것도 드롭되지 않는다 | - |
 | T-0243 | 03-editor 3.4: 헤더 이름의 입력란은 헤더 안에 있다 | - |
@@ -1763,6 +1774,19 @@ Esc는 누를 때마다 한 단계 바깥, 선택한 것을 담은 블록을 선
 
 ^t-packages-editor-src-session-key-hint-move-test-ts
 
+### [단위] `packages/editor/src/session/key-pending.test.ts`
+
+두 키 조합 대기와 Esc의 경계(UX K1, ES1), 실제 편집기의 키로. Vitest + happy-dom · 테스트 4개. 파일 전체가 확인하는 것: [[ux-decisions|UX K1]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3617 | 키 힌트가 나오기 전에 끝난 대기는 나중에 힌트를 보이지 않고, 새 대기는 시간을 처음부터 센다 | [[ux-decisions\|UX K1]] |
+| T-3618 | Esc 두 번 사이에 다른 키를 누르면 처음부터 다시 센다 | [[ux-decisions\|UX ES1]] |
+| T-3619 | V는 v처럼 영역 선택을 시작하고 끝낸다 | [[01-requirements#^r-edit\|R-EDIT-04]] |
+| T-3620 | 텍스트 편집을 끝낸 Esc 바로 다음의 Esc는 한 번 알리기만 한다 | [[ux-decisions\|UX ES1]] |
+
+^t-packages-editor-src-session-key-pending-test-ts
+
 ### [단위] `packages/editor/src/session/last-selected.test.ts`
 
 선택을 해제한 뒤 이동 키가 시작하는 곳(상호작용 규칙, UX UM2). Vitest · 테스트 3개. 파일 전체가 확인하는 것: [[ux-decisions|UX UM2]].
@@ -1832,7 +1856,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 32개, 테스트 291개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 38개, 테스트 317개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1971,6 +1995,62 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ^t-packages-editor-src-ui-editor-app-test-tsx
 
+### [통합] `packages/editor/src/ui/focus-returns.test.tsx`
+
+팝업이나 모달을 닫으면 키는 다시 다이어그램이 받는다(10-screen-layout O1, O5). Vitest + happy-dom · 테스트 5개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3612 | 10-screen-layout O5: 확인 요청을 Esc · ✕ · 취소 · 확인으로 닫으면 키가 다이어그램으로 돌아온다 | - |
+| T-3613 | 10-screen-layout O1: 선택 메뉴를 Esc · 숫자 · 클릭 · 바깥 누르기로 닫으면 키가 다이어그램으로 돌아온다 | - |
+| T-3614 | 10-screen-layout O5: 모달을 Esc · ✕ · 바깥 누르기로 닫으면 키가 다이어그램으로 돌아온다 | - |
+| T-3615 | 10-screen-layout O1: 메뉴 바의 메뉴와 툴바의 목록을 Esc나 줄 선택으로 닫으면 키가 다이어그램으로 돌아온다 | - |
+| T-3616 | 10-screen-layout O1: 컨텍스트 메뉴와 커맨드 팔레트를 Esc나 줄 선택으로 닫으면 키가 다이어그램으로 돌아온다 | - |
+
+^t-packages-editor-src-ui-focus-returns-test-tsx
+
+### [통합] `packages/editor/src/ui/insert-modifiers.test.tsx`
+
+10-screen-layout "진입점"의 규칙 E3. Vitest + happy-dom · 테스트 3개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3670 | 수식 키를 누른 채 클릭하면 툴바와 띠에서 같은 명령을 실행한다 | [[ux-decisions\|UX W2]], [[ux-decisions\|UX CM2]] |
+| T-3671 | 수식 키를 누르는 동안 띠가 보이는 표시는 클릭이 실행할 명령의 것이다 | [[ux-decisions\|UX CM2]] |
+| T-3672 | 감싸지 못하는 블록은 Ctrl · Cmd에서 아래에 삽입된다. 툴바 · 띠 · 삽입될 위치의 표시가 같다 | [[ux-decisions\|UX W2]] |
+
+^t-packages-editor-src-ui-insert-modifiers-test-tsx
+
+### [통합] `packages/editor/src/ui/menus-close.test.tsx`
+
+팝업은 바깥을 누르면 닫히고 안쪽을 누르면 닫히지 않는다(10-screen-layout O1, 규칙 S1). Vitest + happy-dom · 테스트 4개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3608 | 10-screen-layout O1: 바깥을 누르면 메뉴 바의 메뉴와 툴바의 목록이 닫히고, 안쪽을 누르면 닫히지 않는다 | - |
+| T-3609 | 10-screen-layout O1: 바깥을 누르면 선택 메뉴가 아무것도 고르지 않고 닫히고, 제목을 누르면 닫히지 않는다 | - |
+| T-3610 | 10-screen-layout O1: 바깥을 누르면 컨텍스트 메뉴가 닫히고, 안쪽을 누르면 닫히지 않는다 | - |
+| T-3611 | 10-screen-layout O1 · O6: 커맨드 팔레트는 바깥을 누르면 닫히고 안쪽을 누르면 닫히지 않으며, 확인 요청은 바깥을 눌러도 남는다 | - |
+
+^t-packages-editor-src-ui-menus-close-test-tsx
+
+### [통합] `packages/editor/src/ui/states-escape.test.tsx`
+
+상태 표의 `Esc` 열(조작 규칙 "상태", S1 · S3). Vitest + happy-dom · 테스트 8개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3600 | 선택 상태에서 Esc는 한 단계 바깥을 선택하고, 가장 바깥에서는 알리기만 하고, 한 번 더 누르면 선택을 해제한다 | [[ux-decisions\|UX ES1]] |
+| T-3601 | 영역 선택에서 Esc는 영역 선택만 끝내고 마지막에 이동한 블록을 선택한 채로 둔다 | [[01-requirements#^r-edit\|R-EDIT-04]] |
+| T-3602 | 텍스트 편집에서 Esc는 편집만 끝내고, 입력한 것을 남기고, 키를 다이어그램으로 되돌린다 | [[ux-decisions\|UX Q3]] |
+| T-3603 | 둘째 키를 기다리는 동안 Esc는 조합만 버리고 선택은 그대로다 | [[ux-decisions\|UX K1]] |
+| T-3604 | 10-screen-layout O1: Esc 한 번은 팝업만 닫는다. 선택은 그대로이고 키가 다이어그램으로 돌아온다 | - |
+| T-3605 | 10-screen-layout O5: Esc 한 번은 모달만 취소한다. 선택은 그대로이고 키가 다이어그램으로 돌아온다 | - |
+| T-3606 | 블록이나 새 블록 아이콘을 드래그하는 동안 Esc는 드래그만 취소한다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
+| T-3607 | 다이어그램이나 폭을 드래그하는 동안 Esc는 드래그만 취소한다 | [[ux-decisions\|UX DG1]], [[ux-decisions\|UX LT3]] |
+
+^t-packages-editor-src-ui-states-escape-test-tsx
+
 ### [단위] `apps/gallery/build.test.ts`
 
 알고리즘 갤러리의 빌드 (M70). Vitest · 테스트 16개.
@@ -2070,6 +2150,18 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 | T-0529 | 예제 모달의 썸네일이 낡지 않았다 | - |
 
 ^t-apps-web-scripts-example-thumbnails-test-ts
+
+### [단위] `apps/web/scripts/notice-levels.test.ts`
+
+편집기와 웹 셸의 모든 알림의 level을 소스에서 읽어 확인(ADR-0067 2B, bureau/test-diagnosis.md). Vitest · 테스트 3개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3660 | 편집기의 알림마다 표의 level과 같다 | - |
+| T-3661 | 웹 셸의 알림마다 표의 level과 같다 | - |
+| T-3662 | 표는 새 호출, 한 키의 두 level, 조건 분기, 바뀐 기본값을 드러낸다 | - |
+
+^t-apps-web-scripts-notice-levels-test-ts
 
 ### [단위] `apps/web/scripts/site-languages.test.ts`
 
@@ -2350,6 +2442,18 @@ commandViewSource. Vitest · 테스트 3개.
 
 ^t-packages-editor-src-ui-menu-model-test-ts
 
+### [단위] `packages/editor/src/ui/notice-level.test.tsx`
+
+실제 편집기에서 알림의 level과, 상태 표시줄이 그것을 다루는 방법(06-web 7). Vitest + happy-dom · 테스트 3개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3663 | 06-web 7: 다른 이름으로 저장의 결과는 info로 알린다 | - |
+| T-3664 | 06-web 7: 저장 실패는 모두 경고로 알린다 | - |
+| T-3665 | 06-web 7: 상태 표시줄은 편집기의 경고를 남겨 두고 info는 6초 뒤 지운다 | - |
+
+^t-packages-editor-src-ui-notice-level-test-tsx
+
 ### [단위] `packages/editor/src/ui/openable-extensions.test.ts`
 
 어떤 파일이 열리는지 적은 문구(R-EXP-05, UX UM2). Vitest · 테스트 1개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-05]], [[ux-decisions|UX UM2]].
@@ -2415,7 +2519,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 57개, 테스트 533개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 59개, 테스트 563개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2446,7 +2550,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [E2E] `apps/web/e2e/share.spec.ts`
 
-브라우저에서의 공유 링크와 보기 모드 (R-WEB-05, R-WEB-06). Playwright · 테스트 7개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]].
+브라우저에서의 공유 링크와 보기 모드 (R-WEB-05, R-WEB-06). Playwright · 테스트 6개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2455,14 +2559,13 @@ commandViewSource. Vitest · 테스트 3개.
 | T-3401 | 카드를 닫은 뒤 편집이 거절되면 바의 "편집하기"가 다시 깜빡인다 | [[ux-decisions\|UX SH6]] |
 | T-0893 | 손상된 공유 링크는 이유를 말하고 평소처럼 편집 화면을 연다 | - |
 | T-1128 | 다른 AI가 손으로 쓴 링크(`u`)는 보기 모드로 열리고, 깨진 링크는 이유를 보이고 복사한다 | [[01-requirements#^r-web\|R-WEB-10]], [[ux-decisions\|UX LG2]], [[ux-decisions\|UX LG6]] |
-| T-0894 | 열린 페이지의 주소창에 붙여 넣은 공유 링크는 보기 모드로 열린다 | - |
 | T-1173 | 앱이 뜬 뒤에도 AI 도구를 위한 글이 `#root` 밖에 보이지 않게 남고, 도움말은 사용법의 AI 꼭지를 연다 | [[01-requirements#^r-web\|R-WEB-10]], [[ux-decisions\|UX LG7]] |
 
 ^t-apps-web-e2e-share-spec-ts
 
 ### [통합] `apps/web/src/files/web-document-store.test.ts`
 
-웹 문서 저장소 · 웹 문서 저장소: Chromium · 웹 문서 저장소: 다른 브라우저 · 웹 문서 저장소: 브라우저 문서(R-WEB-09). Vitest · 테스트 25개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]].
+웹 문서 저장소 · 웹 문서 저장소: Chromium · 웹 문서 저장소: 다른 브라우저 · 웹 문서 저장소: 브라우저 문서(R-WEB-09). Vitest · 테스트 29개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2479,6 +2582,10 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0685 | 06-web 1: "다른 이름으로 저장"은 문서의 확장자가 붙은 이름을 제안한다 | - |
 | T-0686 | 06-web 2: 거절한 권한은 거절된 저장이다 | - |
 | T-0687 | 06-web 2: 브라우저가 허용하지 않는 쓰기는 거절이고, 다른 쓰기 오류는 실패다 | - |
+| T-3642 | 06-web 2: 쓰기가 거절되면 다음 저장에서 권한을 다시 요청한다 | - |
+| T-3643 | 06-web 2: 권한이 허용되면 그 뒤의 저장은 요청하지 않고 쓴다 | - |
+| T-3644 | 06-web 2: 자동 저장은 권한을 허용한 저장이 있을 때까지 기다리고, 권한을 잃으면 다시 기다린다 | - |
+| T-3645 | 06-web 1: 다른 파일로 "다른 이름으로 저장"한 뒤에는 Ctrl+S가 그 파일에 쓰고 키를 유지한다 | - |
 | T-0688 | 자기를 연 파일을 읽는다 | - |
 | T-0689 | 06-web 1: 내려받을 때마다 먼저 셸에 알린다 | - |
 | T-0690 | 06-web 1: 취소한 "다른 이름으로 내려받기"는 아무것도 바꾸지 않는다 | - |
@@ -2494,9 +2601,62 @@ commandViewSource. Vitest · 테스트 3개.
 
 ^t-apps-web-src-files-web-document-store-test-ts
 
+### [통합] `apps/web/src/shell/document-kinds.test.ts`
+
+문서의 종류(11-documents-and-files "문서의 종류와 생애"), 실제 편집기로. Vitest + happy-dom · 테스트 12개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3630 | 새 문서(%s): 저장은 위치를 묻고, 편집하면 ●를 보이고, 떠날 때 묻고, 자동 저장하지 않는다 | [[01-requirements#^r-all\|R-ALL-03]], [[ux-decisions\|UX US1]] |
+| T-3631 | 파일 문서: 저장은 그 파일에 쓰고, 떠날 때 묻지 않고, 자동 저장한다 | [[01-requirements#^r-web\|R-WEB-02]] |
+| T-3632 | 파일에 쓸 수 없는 브라우저의 파일 문서: 저장은 내려받고, 떠날 때 묻지 않고, 자동 저장하지 않는다 | [[01-requirements#^r-web\|R-WEB-02]] |
+| T-3633 | 브라우저 문서(파일에 쓸 수 있음: %s): 저장과 자동 저장이 이 브라우저에 쓰고, 떠날 때 묻지 않는다 | [[01-requirements#^r-web\|R-WEB-09]], [[ux-decisions\|UX BS2]] |
+| T-3634 | 보기 모드의 공유 링크는 이유 없는 읽기 전용이다. 편집 · 로컬 백업 · 자동 저장이 없고, 떠날 때 묻지 않는다 | [[01-requirements#^r-web\|R-WEB-06]] |
+| T-3635 | 다른 탭이 편집 중인 파일은 그 탭이 놓을 때까지 읽기 전용이고 이유를 알린다 | [[01-requirements#^r-web\|R-WEB-02]], [[ux-decisions\|UX RO1]] |
+| T-3636 | 공유 링크를 편집해 이 %s에 저장하면 다음 편집부터 자동 저장한다 | [[ux-decisions\|UX SH4]] |
+| T-3637 | 자동 저장은 읽기 전용 문서를 쓰지 않는다. 복원한 편집이 있어도 같다 | [[01-requirements#^r-web\|R-WEB-02]] |
+| T-3638 | UX W3-b: 자동 저장을 끄면 아무것도 쓰지 않는다. 기다리는 동안 꺼도 같다 | - |
+| T-3639 | 06-web 2: 쓰기 권한이 없으면 자동 저장은 쓰지도 요청하지도 않고, 권한이 있는 저장 뒤에 다시 시작한다 | - |
+| T-3640 | 다른 파일로 다른 이름으로 저장하면 옛 로컬 백업을 삭제하고 탭 잠금을 옮긴다 | [[01-requirements#^r-web\|R-WEB-03]], [[defects#BUG-18\|BUG-18]] |
+| T-3641 | 06-web 2: 그사이 저장된 것을 자동 저장이 다시 쓰지 않는다 | - |
+
+^t-apps-web-src-shell-document-kinds-test-ts
+
+### [통합] `apps/web/src/shell/leaving-while-saving.test.ts`
+
+실제 편집기를 붙인 웹 셸. Vitest + happy-dom · 테스트 23개. 파일 전체가 확인하는 것: [[defects#BUG-27|BUG-27]], [[defects#BUG-28|BUG-28]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3541 | 아직 끝나지 않은 자동 저장은 그사이 연 파일이 아니라 시작할 때의 파일에 쓴다 | [[defects#BUG-27\|BUG-27]] |
+| T-3542 | 저장이 시작된 뒤의 편집은 다른 문서로 가도 로컬 백업에 남는다 | [[defects#BUG-27\|BUG-27]] |
+| T-3543 | 다음 문서가 나올 때까지 셸과 편집기는 모두 화면에 있는 문서를 가리킨다 | [[defects#BUG-27\|BUG-27]] |
+| T-3544 | 다른 문서로 간 뒤에 끝난 저장은 지금 연 문서의 로컬 백업을 건드리지 않는다 | [[defects#BUG-27\|BUG-27]] |
+| T-3545 | 계속 열려 있는 문서를 저장하는 동안의 편집은 다시 로컬 백업에 들어간다 | [[defects#BUG-27\|BUG-27]] |
+| T-3546 | 다른 문서로 간 뒤에 끝난 다른 이름으로 저장은 제 문서의 나중 편집을 지키고, 지금 연 문서는 탭 잠금을 지킨다 | [[defects#BUG-27\|BUG-27]] |
+| T-3547 | 파일이 화면에 나오기 직전에 새 문서에서 누른 저장은 그 파일에 쓰이지 않는다 | [[defects#BUG-27\|BUG-27]] |
+| T-3590 | 다른 문서를 열기 전에 "저장"을 골라도 탭 잠금은 새로 연 문서의 것이다 | [[defects#BUG-27\|BUG-27]] |
+| T-3591 | 아직 끝나지 않은 저장이 그사이 삭제한 브라우저 문서를 되살리지 않는다 | [[defects#BUG-27\|BUG-27]] |
+| T-3592 | 읽을 수 없는 로컬 백업은 아무것도 바꾸지 않는다. 지금 연 문서는 제 저장 위치를 지킨다 | [[defects#BUG-27\|BUG-27]] |
+| T-3593 | 같은 파일을 다시 연 뒤에 끝난 다른 이름으로 저장은 그 파일의 로컬 백업을 그대로 둔다 | [[defects#BUG-27\|BUG-27]] |
+| T-3594 | 편집한 직후 열려 있는 파일을 다시 열면 그 편집을 복원할지 묻는다 | [[defects#BUG-27\|BUG-27]] |
+| T-3653 | 자동 저장이 권한을 확인하는 사이에 연 다른 문서에는 쓰지 않는다 | [[defects#BUG-27\|BUG-27]] |
+| T-3654 | 문서를 떠난 뒤에 거절된 자동 저장은 지금 연 문서에 대해 아무것도 알리지 않는다 | [[defects#BUG-27\|BUG-27]] |
+| T-3655 | 브라우저 문서를 덮어쓰는 다른 이름으로 저장은 그 문서의 로컬 백업을 삭제한다 | [[01-requirements#^r-web\|R-WEB-09]] |
+| T-3656 | 문서를 떠난 뒤 끝난 다른 이름으로 저장은 덮어쓴 문서의 옛 로컬 백업을 삭제하고, 지금 쓰는 것은 남긴다 | [[defects#BUG-27\|BUG-27]] |
+| T-3657 | 복원한 편집이 있는 읽기 전용 새 문서를 떠날 때 묻지도 알리지도 않는다 | [[ux-decisions\|UX RO1]] |
+| T-3596 | 브라우저 문서의 이름을 바꿔도 이름을 적는 사이에 저장된 내용을 지킨다 | [[defects#BUG-38\|BUG-38]] |
+| T-3597 | "복원할까요?"를 Esc로 닫거나 그 자리에 다른 질문이 뜨면 로컬 백업을 지키고 아무것도 열지 않는다 | [[defects#BUG-39\|BUG-39]], [[ux-decisions\|UX US2]] |
+| T-3598 | 시작할 때의 "복원할까요?"에 답하지 않으면 로컬 백업을 지킨다 | [[defects#BUG-39\|BUG-39]] |
+| T-3548 | "편집하기"는 문서를 저장 안 됨으로 만들고 곧바로 로컬 백업에 넣으며, 다른 문서로 가려면 먼저 묻는다 | [[defects#BUG-28\|BUG-28]], [[ux-decisions\|UX UM2]] |
+| T-3549 | 보기 모드에서 파일로 저장했으면 "편집하기" 뒤에도 저장 안 됨이 아니다 | [[defects#BUG-28\|BUG-28]], [[ux-decisions\|UX UM2]] |
+| T-3595 | 보기 모드의 다른 이름으로 저장이 끝나기 전에 "편집하기"를 눌러도, 끝나면 저장됨이 된다 | [[defects#BUG-28\|BUG-28]] |
+
+^t-apps-web-src-shell-leaving-while-saving-test-ts
+
 ### [통합] `apps/web/src/shell/web-shell.test.ts`
 
-웹 셸 · 웹 셸: 한 번도 저장하지 않은 새 문서를 떠날 때(UX US1) · 웹 셸: 열기 · 웹 셸: 파일 드롭 · 웹 셸: 최근 파일 · 웹 셸: 저장 · 웹 셸: 내보내기, 언어, 탭 · 웹 셸: 공유 링크와 보기 모드(R-WEB-05, R-WEB-06) · 웹 셸: 브라우저 문서(R-WEB-09) · 웹 셸: 텍스트로 붙여넣은 문서(R-WEB-11) · 웹 셸: Structorizer 파일(R-EXP-05). Vitest · 테스트 91개. 파일 전체가 확인하는 것: [[ux-decisions|UX US1]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-09]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-exp|R-EXP-05]].
+웹 셸 · 웹 셸: 한 번도 저장하지 않은 새 문서를 떠날 때(UX US1) · 웹 셸: 열기 · 웹 셸: 파일 드롭 · 웹 셸: 최근 파일 · 웹 셸: 다시 연 파일의 키(R-EXP-04, R-WEB-03) · 웹 셸: 저장 · 웹 셸: 내보내기, 언어, 탭 · 웹 셸: 공유 링크와 보기 모드(R-WEB-05, R-WEB-06) · 웹 셸: 브라우저 문서(R-WEB-09) · 웹 셸: "브라우저에 저장"과 그 알림, 한 번만(UX US1) · 웹 셸: 텍스트로 붙여넣은 문서(R-WEB-11) · 웹 셸: Structorizer 파일(R-EXP-05). Vitest · 테스트 99개. 파일 전체가 확인하는 것: [[ux-decisions|UX US1]], [[01-requirements#^r-exp|R-EXP-04]], [[01-requirements#^r-web|R-WEB-03]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-09]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-exp|R-EXP-05]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2537,6 +2697,9 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0711 | 이동되거나 삭제된 최근 파일은 없음으로 표시한다 | [[01-requirements#^r-exp\|R-EXP-04]] |
 | T-0712 | 읽기 권한이 없는 최근 파일은 열지 않는다 | [[01-requirements#^r-exp\|R-EXP-04]] |
 | T-0713 | 최근 파일을 그 핸들로 연다 | [[01-requirements#^r-exp\|R-EXP-04]] |
+| T-3646 | 최근 파일에 있는 파일을 다시 열면 키를 유지하고 로컬 백업을 찾는다 | [[01-requirements#^r-exp\|R-EXP-04]] |
+| T-3647 | 내려받은 사본을 다시 열면 이름이 같은 최근 항목의 키를 쓴다 | [[01-requirements#^r-exp\|R-EXP-04]] |
+| T-3648 | 이름이 같은 다른 파일은 자기 키를 새로 받는다 | [[01-requirements#^r-exp\|R-EXP-04]] |
 | T-0714 | 06-web 1: 이 브라우저는 파일에 쓰지 않고 내려받는다고 한 번 알린다 | - |
 | T-0715 | 06-web 1: "다른 이름으로 내려받기"는 편집기 안에서 이름을 묻는다 | - |
 | T-0716 | 06-web 2: 편집하고 2초 뒤에 파일에 자동 저장한다 | - |
@@ -2570,6 +2733,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0945 | 저장 공간이 모자라면 그렇다고 알리고 문서는 저장 안 됨으로 남는다 | [[01-requirements#^r-web\|R-WEB-09]] |
 | T-0946 | 06-web 1.3: 브라우저에 처음 저장할 때 한 번, 저장 공간을 지우지 않게 브라우저에 요청한다 | - |
 | T-0947 | 열기…는 브라우저 문서를 열고, 고른 쪽을 기억한다 | [[01-requirements#^r-web\|R-WEB-09]], [[ux-decisions\|UX BS1]] |
+| T-3658 | 이 브라우저를 고른 뒤에도, "열기…"는 "이 컴퓨터의 파일"을 고른 것을 기억한다 | [[ux-decisions\|UX BS1]] |
 | T-0948 | 문서의 이름을 바꾼다. 지금 연 문서와 그 최근 파일 항목도 | [[ux-decisions\|UX BS3]] |
 | T-0949 | 묻고 나서 삭제한다. 지금 연 문서는 저장하지 않은 새 문서로 남는다 | [[ux-decisions\|UX BS3]] |
 | T-0950 | 삭제를 확인하지 않으면 문서가 남는다 | [[ux-decisions\|UX BS3]] |
@@ -2580,6 +2744,10 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0955 | "브라우저에 저장"이 실패하면 새 문서에 머문다 | [[ux-decisions\|UX US1]] |
 | T-0956 | 브라우저 문서의 로컬 백업은 그 브라우저 문서로 복원된다 | [[01-requirements#^r-web\|R-WEB-03]] |
 | T-0957 | 다른 탭에서 연 브라우저 문서는 이 탭에서 보기만 한다 | [[01-requirements#^r-web\|R-WEB-09]] |
+| T-3649 | 어디에 저장할지 묻기 전에 실패한 "브라우저에 저장"은 다음 저장을 브라우저로 보내지 않는다 | [[ux-decisions\|UX US1]] |
+| T-3650 | "브라우저에 저장"을 쓴 뒤에도, 다음 새 문서는 어디에 저장할지 묻는다 | [[ux-decisions\|UX US1]], [[ux-decisions\|UX BS1]] |
+| T-3651 | "이 브라우저에 저장했습니다"는 한 번만 보이고, 다음 문서에서 다시 보이지 않는다 | [[ux-decisions\|UX US1]] |
+| T-3652 | "복원할까요?"에 답하지 않고 닫으면 "이 브라우저에 저장했습니다"를 그때만 알린다 | [[ux-decisions\|UX US1]], [[ux-decisions\|UX US2]] |
 | T-1396 | 붙여넣은 텍스트 가운데 무엇이 문서인지 편집기에 알린다 | [[01-requirements#^r-web\|R-WEB-11]], [[ux-decisions\|UX JP1]] |
 | T-1397 | 모델 JSON은 제목 없는 새 문서로(편집할 수 있고 저장 안 됨이 아님), 봉투는 그 이름으로 연다 | [[01-requirements#^r-web\|R-WEB-11]], [[ux-decisions\|UX JP2]] |
 | T-1398 | 붙여넣은 공유 링크는 편집할 수 있는 새 문서로 열리고, 편집한 새 문서가 있으면 먼저 묻는다 | [[01-requirements#^r-web\|R-WEB-11]], [[ux-decisions\|UX JP2]] |
@@ -2606,6 +2774,18 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0355 | 서로 다른 한글 음절 300자가 든 블록 100개를 저장하면 300 KB 이하다 | [[03-quality-attribute-scenarios#1. 목록\|QA-09]] |
 
 ^t-packages-core-node-golden-test-ts
+
+### [통합] `packages/editor/src/create-editor-status.test.ts`
+
+`onStatus`가 셸에 알리는 것(03-editor 6.2). Vitest + happy-dom · 테스트 3개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3666 | 03-editor 6.2: 문서를 열거나 다른 위치에 저장하면 새 이름 · 위치 · 읽기 전용을 한 번 알린다 | - |
+| T-3667 | 03-editor 6.4: 읽기 전용이나 그 이유가 바뀌면 한 번 알리고, 같은 값이면 알리지 않는다 | - |
+| T-3668 | 03-editor 6.2: 저장 안 됨이 바뀌면 한 번 알리고, 바뀌지 않았거나 구독을 해제한 뒤에는 알리지 않는다 | - |
+
+^t-packages-editor-src-create-editor-status-test-ts
 
 ### [통합] `packages/editor/src/create-editor.test.ts`
 
@@ -2961,33 +3141,6 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 | T-0805 | 브라우저의 밝기가 바뀌면 알리고, 그만 보라고 하면 멈춘다 | - |
 
 ^t-apps-web-src-shell-appearance-test-ts
-
-### [단위] `apps/web/src/shell/leaving-while-saving.test.ts`
-
-실제 편집기를 붙인 웹 셸. Vitest + happy-dom · 테스트 18개. 파일 전체가 확인하는 것: [[defects#BUG-27|BUG-27]], [[defects#BUG-28|BUG-28]].
-
-| ID | 테스트 | 확인하는 것 |
-| --- | --- | :---: |
-| T-3541 | 아직 끝나지 않은 자동 저장은 그사이 연 파일이 아니라 시작할 때의 파일에 쓴다 | [[defects#BUG-27\|BUG-27]] |
-| T-3542 | 저장이 시작된 뒤의 편집은 다른 문서로 가도 로컬 백업에 남는다 | [[defects#BUG-27\|BUG-27]] |
-| T-3543 | 다음 문서가 나올 때까지 셸과 편집기는 모두 화면에 있는 문서를 가리킨다 | [[defects#BUG-27\|BUG-27]] |
-| T-3544 | 다른 문서로 간 뒤에 끝난 저장은 지금 연 문서의 로컬 백업을 건드리지 않는다 | [[defects#BUG-27\|BUG-27]] |
-| T-3545 | 계속 열려 있는 문서를 저장하는 동안의 편집은 다시 로컬 백업에 들어간다 | [[defects#BUG-27\|BUG-27]] |
-| T-3546 | 다른 문서로 간 뒤에 끝난 다른 이름으로 저장은 제 문서의 나중 편집을 지키고, 지금 연 문서는 탭 잠금을 지킨다 | [[defects#BUG-27\|BUG-27]] |
-| T-3547 | 파일이 화면에 나오기 직전에 새 문서에서 누른 저장은 그 파일에 쓰이지 않는다 | [[defects#BUG-27\|BUG-27]] |
-| T-3590 | 다른 문서를 열기 전에 "저장"을 골라도 탭 잠금은 새로 연 문서의 것이다 | [[defects#BUG-27\|BUG-27]] |
-| T-3591 | 아직 끝나지 않은 저장이 그사이 삭제한 브라우저 문서를 되살리지 않는다 | [[defects#BUG-27\|BUG-27]] |
-| T-3592 | 읽을 수 없는 로컬 백업은 아무것도 바꾸지 않는다. 지금 연 문서는 제 저장 위치를 지킨다 | [[defects#BUG-27\|BUG-27]] |
-| T-3593 | 같은 파일을 다시 연 뒤에 끝난 다른 이름으로 저장은 그 파일의 로컬 백업을 그대로 둔다 | [[defects#BUG-27\|BUG-27]] |
-| T-3594 | 편집한 직후 열려 있는 파일을 다시 열면 그 편집을 복원할지 묻는다 | [[defects#BUG-27\|BUG-27]] |
-| T-3596 | 브라우저 문서의 이름을 바꿔도 이름을 적는 사이에 저장된 내용을 지킨다 | [[defects#BUG-38\|BUG-38]] |
-| T-3597 | "복원할까요?"를 Esc로 닫거나 그 자리에 다른 질문이 뜨면 로컬 백업을 지키고 아무것도 열지 않는다 | [[defects#BUG-39\|BUG-39]], [[ux-decisions\|UX US2]] |
-| T-3598 | 시작할 때의 "복원할까요?"에 답하지 않으면 로컬 백업을 지킨다 | [[defects#BUG-39\|BUG-39]] |
-| T-3548 | "편집하기"는 문서를 저장 안 됨으로 만들고 곧바로 로컬 백업에 넣으며, 다른 문서로 가려면 먼저 묻는다 | [[defects#BUG-28\|BUG-28]], [[ux-decisions\|UX UM2]] |
-| T-3549 | 보기 모드에서 파일로 저장했으면 "편집하기" 뒤에도 저장 안 됨이 아니다 | [[defects#BUG-28\|BUG-28]], [[ux-decisions\|UX UM2]] |
-| T-3595 | 보기 모드의 다른 이름으로 저장이 끝나기 전에 "편집하기"를 눌러도, 끝나면 저장됨이 된다 | [[defects#BUG-28\|BUG-28]] |
-
-^t-apps-web-src-shell-leaving-while-saving-test-ts
 
 ### [단위] `apps/web/src/shell/listeners.test.ts`
 
@@ -3417,11 +3570,10 @@ SVG 파일 · 순수 SVG(R-EXP-02) · 그림 지문 검사(R-FMT-09). Vitest · 
 
 ### [단위] `packages/core/src/format/try-block.test.ts`
 
-모델 파일의 Try 블록. Vitest · 테스트 5개.
+모델 파일의 Try 블록. Vitest · 테스트 4개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-2769 | 현재 파일 형식 버전은 Try 블록을 아는 3 이상이다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2770 | catch들과 finally를 가진 Try는 파싱하고 직렬화하면 같은 JSON이 된다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2771 | finally가 없는 Try는 finally를 쓰지 않고, 다시 읽으면 없음이다 | [[01-requirements#^r-blk\|R-BLK-16]] |
 | T-2772 | 잘못된 모양의 Try는 거절된다 | [[01-requirements#^r-blk\|R-BLK-16]] |
@@ -3465,11 +3617,11 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 
 ## 6. Obsidian 플러그인
 
-`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 9개, 테스트 44개.
+`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 9개, 테스트 52개.
 
 ### [통합] `apps/obsidian/src/ns-view.test.ts`
 
-가짜 Obsidian(src/testing/fake-obsidian.ts)과 진짜 편집기 · 글꼴로 본 NS 다이어그램 탭. Vitest + happy-dom · 테스트 14개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-25]].
+가짜 Obsidian(src/testing/fake-obsidian.ts)과 진짜 편집기 · 글꼴로 본 NS 다이어그램 탭. Vitest + happy-dom · 테스트 22개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-25]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3487,6 +3639,14 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 | T-3520 | 예제로 만든 새 파일은 그 예제로 열리고, 편집하지 않아도 탭이 닫혔다고 알리기 전에 저장된다 | - |
 | T-3521 | 예제를 저장하지 못하면 사용자에게 알리고, 탭을 닫을 때 다시 저장한다 | - |
 | T-3522 | 도움말 › 예제…는 탭에서 모달을 열고, 예제 열 개만 있고 환영은 없다 | - |
+| T-3690 | 04-obsidian-plugin 4: 다른 이름으로 저장은 %s 옆에 새 파일을 만들고 탭이 그 파일을 연다. 옛 파일에는 쓰지 않는다 | - |
+| T-3696 | 04-obsidian-plugin 4: %s(으)로 끝난 다른 이름으로 저장은 아무것도 쓰지 않고 실패를 알리지 않는다 | - |
+| T-3697 | 04-obsidian-plugin 4: 이미 있는 이름으로 다른 이름으로 저장하면 실패이고, 있던 파일은 그대로다 | - |
+| T-3691 | 자동 저장을 끄면 편집한 지 2초가 지나도 저장하지 않는다 | [[ux-decisions\|UX OB3]] |
+| T-3692 | 같은 탭에서 연 두 번째 파일에는 그 파일의 편집만 저장되고, 닫은 탭은 창 이동을 따라가지 않는다 | - |
+| T-3693 | 첫 예제를 아직 쓰고 있으면, 다른 예제는 새 파일로 간다 | [[01-requirements#^r-edit\|R-EDIT-25]] |
+| T-3694 | 외부에서 파일이 비워지면 오류 없이 빈 새 다이어그램을 보인다 | - |
+| T-3695 | 외부에서 다른 그림으로 바뀌면, 저장하지 않은 편집이 없는 탭에 그 그림을 보인다 | - |
 
 ^t-apps-obsidian-src-ns-view-test-ts
 
@@ -3675,7 +3835,7 @@ Anthropic Directory용 가벼운 skill(lite/, 플러그인 ariadne-nsd-lite). Di
 
 ## 8. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 21개, 테스트 208개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 21개, 테스트 207개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -3728,7 +3888,7 @@ Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. V
 
 ### [단위] `packages/core/src/layout/diagram-position.test.ts`
 
-수동 배치 문서의 레이아웃 (ADR-0066, UX DG1). Vitest · 테스트 9개. 파일 전체가 확인하는 것: [[ux-decisions|UX DG1]].
+수동 배치 문서의 레이아웃 (ADR-0066, UX DG1). Vitest · 테스트 8개. 파일 전체가 확인하는 것: [[ux-decisions|UX DG1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3740,7 +3900,6 @@ Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. V
 | T-3159 | ADR-0066: 자리가 없는 다이어그램은 앞 다이어그램 바로 아래에 놓인다 | - |
 | T-3160 | ADR-0066: 커진 다이어그램은 이웃을 밀고, 줄면 이웃이 돌아온다 | - |
 | T-3161 | ADR-0066: 같은 문서는 같은 그림이다 | - |
-| T-3162 | ADR-0066: 자리가 하나도 없는 문서는 전처럼 배치된다 | - |
 
 ^t-packages-core-src-layout-diagram-position-test-ts
 

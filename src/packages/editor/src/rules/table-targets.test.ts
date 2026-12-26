@@ -18,6 +18,7 @@ import {
   bodyOf,
   diagramNames,
   foldedNames,
+  movesPlace,
   noticeKey,
   outlineOf,
   perform,
@@ -28,6 +29,7 @@ import {
   seqOutline,
   call,
   body,
+  tryContent,
 } from './rules-fixture';
 import type { Selector } from './rules-fixture';
 import { caseKeys, cellOf, ruleTable, tableKeys, withNames } from './rules-table';
@@ -277,15 +279,31 @@ const targetRows: Readonly<Record<string, Pair>> = {
     cell('아니오', () => refusesAll(missingK, 'edit.delete')),
   ],
   '이동(위 · 아래)': [
-    cell('블록 범위, 접기 영역, 다이어그램(순서)', async () => {
+    cell('블록 범위, catch, 접기 영역, 다이어그램(순서. 수동 배치에서는 위치)', async () => {
+      const lower = await after(select.label('c1r'), 'edit.move.down', tryContent);
+      expect(outlineOf(lower, 'tr')).toBe('try[t1 | Other: t3 | IO: t2 | default: t4]');
+      const upper = await after(select.label('c2r'), 'edit.move.up', tryContent);
+      expect(outlineOf(upper, 'tr')).toBe('try[t1 | Other: t3 | IO: t2 | default: t4]');
+      // Arranged by hand, the place moves, from a header or the whole body of a headless diagram.
+      await movesPlace(head, 'd1', 'd2');
+      await movesPlace(select.range('o1', 'e'), 'd3', 'd1', 'd3');
+
       expect(bodyOf(await after(select.range('a', 'w'), 'edit.move.down'))).toMatch(/^if\(c\)/);
       expect(bodyOf(await after(foldF, 'edit.move.down'))).toMatch(/z <F: f1 f2>$/);
       expect(diagramNames(await after(head, 'edit.move.down'))[0]).toBe('helper()');
     }),
-    cell('아니오', () => refusesAll(labelK, 'edit.move.up', 'edit.move.down')),
+    cell('아니오', async () => {
+      await refusesAll(labelK, 'edit.move.up', 'edit.move.down');
+      // Nor does the finally take the Try around it.
+      for (const command of ['edit.move.up', 'edit.move.down']) {
+        await refused(rulesEngine(tryContent), select.label('fin'), command);
+      }
+    }),
   ],
   '이동(왼쪽 · 오른쪽)': [
-    cell('분기. 헤더에서는 다이어그램(순서)', async () => {
+    cell('분기. 헤더에서는 다이어그램(순서. 수동 배치에서는 위치)', async () => {
+      await movesPlace(head, 'd1', 'd2');
+
       expect(outlineOf(await after(labelK, 'edit.move.right'), 'k')).toBe(
         'case(k)[2: k3 k4 | 1: k1 k2]',
       );
@@ -432,14 +450,15 @@ const coded: ReadonlyArray<{
   },
   {
     name: '이동(위 · 아래)',
-    takes: '블록 범위, 접기 영역, 다이어그램(순서)',
+    takes: '블록 범위, catch, 접기 영역, 다이어그램(순서. 수동 배치에서는 위치)',
     climbs: '아니오',
+    // A catch is moved by the sideways row: its branches lie in a stack.
     row: rows.moveVertical,
     is: { takes: ['range', 'region', 'diagram'], up: [] },
   },
   {
     name: '이동(왼쪽 · 오른쪽)',
-    takes: '분기. 헤더에서는 다이어그램(순서)',
+    takes: '분기. 헤더에서는 다이어그램(순서. 수동 배치에서는 위치)',
     climbs: '예',
     row: rows.moveSideways,
     is: { takes: ['branch', 'diagram'], up: ['branch'] },

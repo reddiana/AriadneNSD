@@ -11,6 +11,6 @@
   "exclude": [
     "../../packages/editor/src/**/*.test.ts",
     "../../packages/editor/src/**/*.test.tsx",
-    "../../packages/editor/src/ui/test-support.tsx"
+    "../../packages/editor/src/ui/*test-support.tsx"
   ]
 }

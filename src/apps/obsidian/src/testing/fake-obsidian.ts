@@ -20,7 +20,9 @@ export class FakeVault {
   readonly writes: { readonly path: string; readonly text: string }[] = [];
 
   add(path: string, text: string): TFile {
-    const file = new TFile(path);
+    const slash = path.lastIndexOf('/');
+    // As Obsidian's: the root folder's path is '/'.
+    const file = new TFile(path, { path: slash < 0 ? '/' : path.slice(0, slash) });
     this.files.set(path, file);
     this.texts.set(path, text);
     return file;

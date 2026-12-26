@@ -286,6 +286,72 @@ const rows: Readonly<Record<string, Row>> = {
       expect(open(engine)).toBeUndefined();
     }),
   ],
+  'Try · 없다': [
+    cell('첫 catch의 라벨을 편집한다', () =>
+      opens(engineOn(blockOf.try), x, { kind: 'branchLabel', branch: 'r1' }),
+    ),
+    blank,
+    cell('try 본문의 빈 블록을 선택한다', async () => {
+      const engine = await madeWith('block.insert.try');
+      expect(open(engine)).toBeUndefined();
+      const inner = engine.session.index().blocks.get(focusOf(engine));
+      expect(inner?.block).toMatchObject({ kind: 'process', text: '' });
+      const made = blockIn(engine, inner?.owner ?? '');
+      expect(made.kind === 'try' ? made.body.blocks.map((b) => b.id) : []).toEqual([
+        focusOf(engine),
+      ]);
+    }),
+  ],
+  'Try의 catch · 라벨': [
+    cell('할 수 있다', () =>
+      opens(engineOn(blockOf.try), onLabel('r1'), { kind: 'branchLabel', branch: 'r1' }),
+    ),
+    cell('빈 채로 둔다', async () => {
+      const engine = engineOn(blockOf.try);
+      expect(labelOf(engine, 'r1')).toBe('e');
+      await emptied(engine, onLabel('r1'));
+      expect(labelOf(engine, 'r1')).toBe('');
+      expect(noticeKey(engine)).toBe('');
+    }),
+    cell('새 catch의 라벨 인라인 에디터를 연다. Try와 함께 생긴 catch는 빈 채로 둔다', async () => {
+      const engine = engineOn(blockOf.try);
+      await perform(engine, onLabel('r1'), 'branch.insert');
+      const selection = engine.session.state.selection;
+      const branch = selection?.kind === 'branchLabel' ? selection.branch : '';
+      expect(branch).not.toBe('r1');
+      expect(open(engine)).toEqual({ kind: 'branchLabel', branch });
+      expect(engine.session.state.editing?.text).toBe('');
+      // The catch that comes with a new Try: empty, and no editor opens on it.
+      const inserted = await madeWith('block.insert.try');
+      const owner = inserted.session.index().blocks.get(focusOf(inserted))?.owner ?? '';
+      const made = blockIn(inserted, owner);
+      expect(made.kind === 'try' ? made.catches.map((c) => c.label) : []).toEqual(['']);
+      expect(open(inserted)).toBeUndefined();
+    }),
+  ],
+  'finally · 없다': [
+    cell('"finally에는 라벨이 없습니다."라고 알리고 거절한다', () =>
+      refusedWith(
+        engineOn({
+          ...blockOf.try,
+          finally: { id: 'r2', body: { blocks: [proc('i3')], folds: [] } },
+        }),
+        onLabel('r2'),
+        'reason.defaultLabelFixed.try',
+        'finally에는 라벨이 없습니다.',
+      ),
+    ),
+    blank,
+    cell('그 안의 빈 블록을 선택한다', async () => {
+      const engine = engineOn(blockOf.try);
+      await perform(engine, x, 'branch.addFinally');
+      const made = blockIn(engine);
+      const inside = made.kind === 'try' ? (made.finally?.body.blocks ?? []) : [];
+      expect(inside).toMatchObject([{ kind: 'process', text: '' }]);
+      expect(focusOf(engine)).toBe(inside[0]?.id);
+      expect(open(engine)).toBeUndefined();
+    }),
+  ],
   '헤더 · 이름(필수 필드. Method는 괄호 안의 받는 것까지)': [
     cell('할 수 있다', () =>
       opens(engineOn(blockOf.process), onHead, { kind: 'head', diagram: 'd1' }),

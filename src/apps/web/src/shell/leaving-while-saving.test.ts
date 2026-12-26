@@ -18,6 +18,7 @@ import { createExampleOpener } from '../examples/open-example';
 import { browserDeflate, writeShareLink } from '../files/share-link';
 import type { BrowserDb } from '../storage/browser-db';
 import { memoryDb } from '../storage/browser-db';
+import type { PlacesAnswer } from '../editor-contract';
 import { createSettingsStore } from '../storage/settings-store';
 import type { TabMessage } from './tab-lock';
 import type { Clock } from './timers';
@@ -27,9 +28,18 @@ import { createWebShell } from './web-shell';
 /** Something the test holds back: `wait` resolves at once until `hold`, then after `release`. */
 function gate() {
   let held: Promise<void> | null = null;
+  let waiting = 0;
   let open = (): void => undefined;
   return {
-    wait: (): Promise<void> => held ?? Promise.resolve(),
+    wait: (): Promise<void> => {
+      if (held === null) {
+        return Promise.resolve();
+      }
+      waiting += 1;
+      return held;
+    },
+    /** How many calls have been held back: whether the shell has got this far. */
+    waiting: (): number => waiting,
     hold: (): void => {
       held = new Promise((resolve) => {
         open = resolve;
@@ -65,7 +75,14 @@ function manualClock(): Clock & { advance: (milliseconds: number) => void } {
   };
 }
 
+/** A fixed wait, only before a check that nothing happened. */
 const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
+
+/** Waits for a result, however slow the machine is. */
+const until = (check: () => unknown) => vi.waitFor(check, { timeout: 10_000, interval: 5 });
+
+// Above `until`'s limit: a slow machine must not fail on time either.
+vi.setConfig({ testTimeout: 60_000 });
 
 /** A file on the computer, as Chromium gives it, with the write permission granted. */
 function fileOf(name: string, text: string) {
@@ -142,7 +159,8 @@ function slowDb(): BrowserDb {
   return Object.fromEntries(later) as BrowserDb;
 }
 
-function setup(fragment?: string, db = memoryDb()) {
+/** `heldKey`: a document another tab answers that it is editing. */
+function setup(fragment?: string, db = memoryDb(), heldKey?: string) {
   const clock = manualClock();
   const fonts = gate();
   const lockAnswer = gate();
@@ -156,7 +174,12 @@ function setup(fragment?: string, db = memoryDb()) {
     locale: 'en',
     canWriteInPlace: true,
     channel: {
-      postMessage: (message) => posted.push(message),
+      postMessage: (message) => {
+        posted.push(message);
+        if (message.type === 'who' && message.key === heldKey) {
+          hear({ data: { type: 'mine', key: heldKey, from: 'other tab' } });
+        }
+      },
       addEventListener: (_type, listener) => {
         hear = listener;
       },
@@ -203,15 +226,36 @@ function setup(fragment?: string, db = memoryDb()) {
     fonts: saveFonts,
   });
   editors.push(editor);
-  /** Opens a file as a drop of one file does. */
+  /** Waits until the editor asks a question with `part` in it. */
+  const asked = (part: string) =>
+    until(() => {
+      expect(editor.chromeState().dialog?.message).toContain(part);
+    });
+  /** Answers the open · save window once it asks. */
+  const answerPlaces = async (answer: PlacesAnswer): Promise<void> => {
+    await until(() => {
+      expect(shell.places.request()).not.toBeNull();
+    });
+    shell.places.answer(answer);
+  };
+  /**
+   * Opens a file as a drop of one file does. Returns once the shell asks something, waits for the
+   * other tabs or shows the file; a file that is already shown needs a wait of its own.
+   */
   const open = async (file: { handle: FileSystemFileHandle }): Promise<void> => {
     const item = {
       kind: 'file',
       getAsFile: () => null,
       getAsFileSystemHandle: () => Promise.resolve(file.handle),
     };
+    const held = lockAnswer.waiting();
     shell.openDropped({ items: [item] } as unknown as DataTransfer);
-    await settle();
+    await until(async () => {
+      if (editor.chromeState().dialog === null && lockAnswer.waiting() === held) {
+        expect(editor.status().name).toBe(file.handle.name);
+        expect((await db.recentFiles())[0]?.name).toBe(file.handle.name);
+      }
+    });
   };
   return {
     shell,
@@ -221,6 +265,8 @@ function setup(fragment?: string, db = memoryDb()) {
     fonts,
     lockAnswer,
     open,
+    asked,
+    answerPlaces,
     /** Whether this tab answers another one that it is editing the document `key`. */
     holdsLock: (key: string | undefined): boolean => {
       posted.length = 0;
@@ -250,9 +296,15 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     edit();
     fonts.hold();
     clock.advance(autosaveDelay);
-    await settle();
+    await until(() => {
+      expect(fonts.waiting()).toBe(1);
+    });
     await open(b);
     fonts.release();
+    await until(async () => {
+      expect(gist(a.state.text)).toBe('A while');
+      expect(await db.backups()).toEqual([]);
+    });
     await settle();
     expect(gist(a.state.text)).toBe('A while');
     expect(b.state).toEqual({ text: savedFile('B'), writes: 0 });
@@ -297,8 +349,13 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     edit();
     const latest = editor.snapshot();
     clock.advance(backupDelay);
-    await settle();
+    await until(async () => {
+      expect(await db.backups()).toHaveLength(1);
+    });
     lockAnswer.release();
+    await until(() => {
+      expect(editor.status().name).toBe('b.ns.svg');
+    });
     await settle();
     expect(editor.status()).toMatchObject({ name: 'b.ns.svg', dirty: false });
     const backups = await db.backups();
@@ -325,7 +382,9 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     await saving;
     await settle();
     clock.advance(backupDelay);
-    await settle();
+    await until(async () => {
+      expect((await db.backups()).map(({ name }) => name)).toEqual(['b.ns.svg']);
+    });
     const backups = await db.backups();
     expect(backups.map(({ name, snapshot }) => ({ name, snapshot }))).toEqual([
       { name: 'b.ns.svg', snapshot: latest },
@@ -346,14 +405,16 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     fonts.release();
     await saving;
     clock.advance(backupDelay);
-    await settle();
+    await until(async () => {
+      expect((await db.backups()).map(({ snapshot }) => snapshot)).toEqual([latest]);
+    });
     expect(gist(a.state.text)).toBe('A while');
     expect(editor.status().dirty).toBe(true);
     expect((await db.backups()).map(({ snapshot }) => snapshot)).toEqual([latest]);
   });
 
   it('T-3546 · BUG-27: Save As that ends after leaving keeps its own later edits, and the open document keeps its tab lock', async () => {
-    const { shell, start, open, edit, editor, fonts, db, holdsLock } = setup();
+    const { start, open, edit, editor, fonts, db, holdsLock, answerPlaces } = setup();
     const a = fileOf('a.ns.svg', savedFile('A'));
     const b = fileOf('b.ns.svg', savedFile('B'));
     const copy = fileOf('copy.ns.svg', '');
@@ -363,14 +424,21 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     edit();
     fonts.hold();
     editor.commands.run('file.saveAs');
-    await settle();
+    await until(() => {
+      expect(fonts.waiting()).toBe(1);
+    });
     edit();
     const latest = editor.snapshot();
     await open(b);
     fonts.release();
-    await settle();
+
     // The open · save modal, now about A: "Files on This Computer".
-    shell.places.answer({ kind: 'computer' });
+    await answerPlaces({ kind: 'computer' });
+    await until(async () => {
+      expect(gist(copy.state.text)).toBe('A while');
+      expect((await db.recentFiles()).map(({ name }) => name)).toContain('copy.ns.svg');
+      expect((await db.backups()).map(({ name }) => name)).toEqual(['copy.ns.svg']);
+    });
     await settle();
     expect(gist(copy.state.text)).toBe('A while');
     expect([a.state.writes, b.state.writes]).toEqual([0, 0]);
@@ -398,15 +466,23 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     fonts.hold();
     void editor.save();
     lockAnswer.release();
-    await settle();
+    await until(() => {
+      expect(editor.status().name).toBe('a.ns.svg');
+    });
     expect(editor.status().name).toBe('a.ns.svg');
     fonts.release();
+    await until(() => {
+      expect(shell.places.request()).not.toBeNull();
+    });
     await settle();
     expect(a.state).toEqual({ text: savedFile('A'), writes: 0 });
   });
 
   it('T-3590 · BUG-27: "Save" before another document opens leaves the tab lock with the one that opened', async () => {
-    const { shell, start, open, edit, editor, db, holdsLock } = setup(undefined, slowDb());
+    const { start, open, edit, editor, db, holdsLock, asked, answerPlaces } = setup(
+      undefined,
+      slowDb(),
+    );
     const b = fileOf('b.ns.svg', savedFile('B'));
     const copy = fileOf('copy.ns.svg', '');
     Object.assign(window, { showSaveFilePicker: () => Promise.resolve(copy.handle) });
@@ -414,10 +490,16 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     edit();
     await open(b);
     // "Save it first?", then where: "Files on This Computer".
+    await asked('has never been saved');
     editor.chromeState().dialog?.answer('');
-    await settle();
-    shell.places.answer({ kind: 'computer' });
-    await settle();
+
+    await answerPlaces({ kind: 'computer' });
+
+    await until(async () => {
+      expect(editor.status().name).toBe('b.ns.svg');
+      const names = (await db.recentFiles()).map(({ name }) => name);
+      expect(names).toEqual(expect.arrayContaining(['b.ns.svg', 'copy.ns.svg']));
+    });
     await settle();
     expect(editor.status().name).toBe('b.ns.svg');
     const recent = await db.recentFiles();
@@ -427,21 +509,26 @@ describe('another document opens while one is being saved (BUG-27)', () => {
   });
 
   it('T-3591 · BUG-27: a save still running does not bring back a browser document deleted meanwhile', async () => {
-    const { shell, start, edit, editor, fonts, clock, db } = setup();
+    const { shell, start, edit, editor, fonts, clock, db, asked, answerPlaces } = setup();
     const text = savedFile('Doc');
     await db.putDocument({ key: 'doc', name: 'Doc', text, savedAt: 1, size: text.length });
     await start();
     editor.commands.run('file.open');
-    await settle();
-    shell.places.answer({ kind: 'open', key: 'doc' });
-    await settle();
+
+    await answerPlaces({ kind: 'open', key: 'doc' });
+    await until(() => {
+      expect(editor.status()).toMatchObject({ name: 'Doc', place: 'browser' });
+    });
     expect(editor.status()).toMatchObject({ name: 'Doc', place: 'browser' });
     edit();
     const latest = editor.snapshot();
     fonts.hold();
     clock.advance(autosaveDelay);
     const removing = shell.places.remove('doc');
-    await settle();
+    await until(() => {
+      expect(fonts.waiting()).toBe(1);
+    });
+    await asked('Delete “Doc”');
     editor.chromeState().dialog?.answer('');
     await removing;
     clock.advance(backupDelay);
@@ -454,7 +541,7 @@ describe('another document opens while one is being saved (BUG-27)', () => {
   });
 
   it('T-3592 · BUG-27: a backup that cannot be read changes nothing: the open document keeps its own place', async () => {
-    const { start, open, edit, editor, clock, db } = setup();
+    const { start, open, edit, editor, clock, db, asked } = setup();
     const a = fileOf('a.ns.svg', savedFile('A'));
     const b = fileOf('b.ns.svg', savedFile('B'));
     await start();
@@ -464,13 +551,19 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     const unreadable = { key, name: 'b.ns.svg', snapshot: '{}', savedAt: 1, handle: b.handle };
     await db.putBackup(unreadable);
     await open(b);
+    await asked('b.ns.svg');
     editor.chromeState().dialog?.answer('');
-    await settle();
+    await until(() => {
+      expect(editor.chromeState().notice?.message).toContain('b.ns.svg');
+    });
     expect(editor.status().name).toBe('a.ns.svg');
     const notice = editor.chromeState().notice?.message;
     edit();
     clock.advance(backupDelay);
-    await settle();
+    await until(async () => {
+      const names = (await db.backups()).map(({ name }) => name);
+      expect(names).toContain('a.ns.svg');
+    });
     const backups = await db.backups();
     expect(backups).toContainEqual(unreadable);
     expect(backups.find(({ name }) => name === 'a.ns.svg')?.handle).toBe(a.handle);
@@ -480,7 +573,7 @@ describe('another document opens while one is being saved (BUG-27)', () => {
   });
 
   it('T-3593 · BUG-27: Save As that ends after the same file was opened again leaves the backup of that one', async () => {
-    const { shell, start, open, edit, editor, fonts, clock, db } = setup();
+    const { start, open, edit, editor, fonts, clock, db, asked, answerPlaces } = setup();
     const a = fileOf('a.ns.svg', savedFile('A'));
     const copy = fileOf('copy.ns.svg', '');
     Object.assign(window, { showSaveFilePicker: () => Promise.resolve(copy.handle) });
@@ -489,17 +582,27 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     edit();
     fonts.hold();
     editor.commands.run('file.saveAs');
-    await settle();
+    await until(() => {
+      expect(fonts.waiting()).toBe(1);
+    });
     await open(a);
     // "Restore them?"
+    await asked('a.ns.svg');
     editor.chromeState().dialog?.answer('');
-    await settle();
+    await until(() => {
+      expect(editor.chromeState().dialog).toBeNull();
+      expect(editor.state().selection).toBeNull();
+    });
     edit();
     const latest = editor.snapshot();
     clock.advance(backupDelay);
     fonts.release();
-    await settle();
-    shell.places.answer({ kind: 'computer' });
+
+    await answerPlaces({ kind: 'computer' });
+    await until(async () => {
+      expect(gist(copy.state.text)).toBe('A while');
+      expect((await db.recentFiles()).map(({ name }) => name)).toContain('copy.ns.svg');
+    });
     await settle();
     expect(gist(copy.state.text)).toBe('A while');
     expect(editor.status()).toMatchObject({ name: 'a.ns.svg', dirty: true });
@@ -510,18 +613,188 @@ describe('another document opens while one is being saved (BUG-27)', () => {
   });
 
   it('T-3594 · BUG-27: opening the open file again right after an edit offers that edit', async () => {
-    const { start, open, edit, editor } = setup();
+    const { start, open, edit, editor, asked } = setup();
     const a = fileOf('a.ns.svg', savedFile('A'));
     await start();
     await open(a);
     edit();
     const latest = editor.snapshot();
     await open(a);
-    expect(editor.chromeState().dialog?.message).toContain('a.ns.svg');
+    await asked('a.ns.svg');
     editor.chromeState().dialog?.answer('');
-    await settle();
+    await until(() => {
+      expect(editor.chromeState().dialog).toBeNull();
+      expect(editor.state().selection).toBeNull();
+    });
     expect(editor.status()).toMatchObject({ name: 'a.ns.svg', dirty: true });
     expect(editor.snapshot()).toBe(latest);
+  });
+});
+
+describe('what a save leaves alone once its document is left, or Save As replaces another', () => {
+  /** A document "Mine" in this browser with a backup of its own, put in after the start. */
+  async function putMine(db: BrowserDb): Promise<void> {
+    const text = savedFile('Mine');
+    await db.putDocument({ key: 'mine', name: 'Mine', text, savedAt: 1, size: text.length });
+    const snapshot = serializeModelJson(headed('Stale'));
+    await db.putBackup({ key: 'mine', name: 'Mine', snapshot, savedAt: 1 });
+  }
+
+  /** Save As "Mine" in this browser, and yes to "Replace it?". */
+  async function replaceMine(context: ReturnType<typeof setup>): Promise<void> {
+    await context.answerPlaces({ kind: 'save', name: 'Mine' });
+    await context.asked('“Mine” already exists');
+    context.editor.chromeState().dialog?.answer('');
+  }
+
+  it('T-3653 · BUG-27: another document that opens while auto save asks for permission is not written', async () => {
+    const { start, open, edit, editor, clock } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const b = fileOf('b.ns.svg', savedFile('B'));
+    const permission = gate();
+    const asked = vi.fn(async () => {
+      await permission.wait();
+      return 'granted';
+    });
+    Object.assign(a.handle, { queryPermission: asked });
+    await start();
+    await open(a);
+    edit();
+    permission.hold();
+    clock.advance(autosaveDelay);
+    await until(() => {
+      expect(asked).toHaveBeenCalled();
+    });
+    await open(b);
+    permission.release();
+    await settle();
+    expect([a.state.writes, b.state.writes]).toEqual([0, 0]);
+    expect(editor.status()).toMatchObject({ name: 'b.ns.svg', dirty: false });
+  });
+
+  it('T-3654 · BUG-27: an auto save denied after its document was left says nothing about the open one', async () => {
+    const { start, open, edit, editor, clock, fonts } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const b = fileOf('b.ns.svg', savedFile('B'));
+    const createWritable = vi.fn(() => Promise.reject(new DOMException('lost', 'NotAllowedError')));
+    Object.assign(a.handle, { createWritable });
+    await start();
+    await open(a);
+    edit();
+    fonts.hold();
+    clock.advance(autosaveDelay);
+    await until(() => {
+      expect(fonts.waiting()).toBe(1);
+    });
+    await open(b);
+    fonts.release();
+    await until(() => {
+      expect(createWritable).toHaveBeenCalledTimes(1);
+    });
+    await settle();
+    expect(createWritable).toHaveBeenCalledTimes(1);
+    // The shell's own notice: it would be read as being about b.
+    expect(editor.chromeState().notice?.message).not.toEqual(
+      expect.stringContaining('Auto save stopped'),
+    );
+    expect(editor.status().name).toBe('b.ns.svg');
+  });
+
+  it('T-3655 · R-WEB-09: Save As over a browser document drops the backup that document had', async () => {
+    const context = setup();
+    const { start, open, editor, db } = context;
+    await start();
+    await open(fileOf('a.ns.svg', savedFile('A')));
+    await putMine(db);
+    editor.commands.run('file.saveAs');
+
+    await replaceMine(context);
+    await until(async () => {
+      expect(editor.status()).toMatchObject({ name: 'Mine', place: 'browser', dirty: false });
+      expect(await db.backups()).toEqual([]);
+    });
+    expect(gist((await db.document('mine'))?.text ?? '')).toBe('A process');
+  });
+
+  it('T-3656 · BUG-27: Save As that ends after leaving drops the replaced document’s old backup, not one in use', async () => {
+    // Left for another file: the backup of the replaced document is out of date.
+    const left = setup();
+    await left.start();
+    await left.open(fileOf('a.ns.svg', savedFile('A')));
+    await putMine(left.db);
+    left.fonts.hold();
+    left.editor.commands.run('file.saveAs');
+    await until(() => {
+      expect(left.fonts.waiting()).toBe(1);
+    });
+    await left.open(fileOf('b.ns.svg', savedFile('B')));
+    left.fonts.release();
+
+    await replaceMine(left);
+    await until(async () => {
+      expect(await left.db.backups()).toEqual([]);
+      expect((await left.db.recentFiles())[0]?.name).toBe('Mine');
+    });
+    // Left for the very document that gets replaced: its backup holds what is on the screen.
+    const opened = setup();
+    const { shell, editor, db, fonts, clock, edit } = opened;
+    await opened.start();
+    await opened.open(fileOf('a.ns.svg', savedFile('A')));
+    const text = savedFile('Mine');
+    await db.putDocument({ key: 'mine', name: 'Mine', text, savedAt: 1, size: text.length });
+    fonts.hold();
+    editor.commands.run('file.saveAs');
+    await until(() => {
+      expect(fonts.waiting()).toBe(1);
+    });
+    const opening = shell.openFromPicker();
+
+    await opened.answerPlaces({ kind: 'open', key: 'mine' });
+    await opening;
+    await until(() => {
+      expect(editor.status().name).toBe('Mine');
+    });
+    expect(editor.status().name).toBe('Mine');
+    edit();
+    const latest = editor.snapshot();
+    clock.advance(backupDelay);
+    fonts.release();
+
+    await replaceMine(opened);
+    await until(async () => {
+      expect(gist((await db.document('mine'))?.text ?? '')).toBe('A process');
+    });
+    await settle();
+    expect((await db.backups()).map(({ snapshot }) => snapshot)).toEqual([latest]);
+  });
+
+  it('T-3657 · UX RO1: leaving a read-only new document with restored changes asks and says nothing', async () => {
+    const db = memoryDb();
+    await db.putBackup({
+      key: 'held',
+      name: 'held.ns.svg',
+      snapshot: serializeModelJson(headed('Held')),
+      savedAt: 1,
+    });
+    // Another tab holds the document of that backup.
+    const second = setup(undefined, db, 'held');
+    const starting = second.start();
+
+    await second.asked('Restore them?');
+    second.editor.chromeState().dialog?.answer('');
+    await starting;
+    await until(() => {
+      expect(second.editor.status()).toMatchObject({ readOnly: true, dirty: true });
+    });
+    expect(second.editor.status()).toMatchObject({ readOnly: true, dirty: true });
+    await second.shell.newDocument();
+    await until(() => {
+      expect(second.editor.status().name).toBe('Untitled.ns.svg');
+    });
+    await settle();
+    expect(second.editor.chromeState().dialog).toBeNull();
+    expect(second.editor.status()).toMatchObject({ name: 'Untitled.ns.svg', readOnly: false });
+    expect(second.editor.chromeState().notice).toBeNull();
   });
 });
 
@@ -530,7 +803,7 @@ describe('a document or its backup changes while a question is open', () => {
     // The answer to a write can be held back, as when another transaction waits behind it.
     const base = slowDb();
     const answer = gate();
-    const { shell, start, edit, editor, clock, db } = setup(undefined, {
+    const { shell, start, edit, editor, clock, db, asked, answerPlaces } = setup(undefined, {
       ...base,
       putDocument: async (document) => {
         const result = await base.putDocument(document);
@@ -542,15 +815,19 @@ describe('a document or its backup changes while a question is open', () => {
     await db.putDocument({ key: 'doc', name: 'Doc', text, savedAt: 1, size: text.length });
     await start();
     editor.commands.run('file.open');
-    await settle();
-    shell.places.answer({ kind: 'open', key: 'doc' });
-    await settle();
-    await settle();
+    await answerPlaces({ kind: 'open', key: 'doc' });
+    await until(async () => {
+      expect(editor.status()).toMatchObject({ name: 'Doc', place: 'browser' });
+      expect((await db.recentFiles())[0]?.name).toBe('Doc');
+    });
     edit();
     const renaming = shell.places.rename('doc');
-    await settle();
+    await asked('New name:');
     clock.advance(autosaveDelay);
-    await settle();
+    await until(async () => {
+      expect(gist((await db.document('doc'))?.text ?? '')).toBe('Doc while');
+      expect(editor.status().dirty).toBe(false);
+    });
     expect(gist((await db.document('doc'))?.text ?? '')).toBe('Doc while');
     editor.chromeState().dialog?.answer('Renamed');
     await renaming;
@@ -563,17 +840,24 @@ describe('a document or its backup changes while a question is open', () => {
     edit();
     answer.hold();
     clock.advance(autosaveDelay);
-    await settle();
+    await until(() => {
+      expect(answer.waiting()).toBe(1);
+    });
     const again = shell.places.rename('doc');
-    await settle();
+    await asked('New name:');
     editor.chromeState().dialog?.answer('Again');
     await again;
     answer.release();
-    await settle();
+    await until(() => {
+      expect(editor.status()).toMatchObject({ name: 'Again', dirty: false });
+    });
     expect(editor.status()).toMatchObject({ name: 'Again', dirty: false });
     edit();
     clock.advance(autosaveDelay);
-    await settle();
+    await until(async () => {
+      expect(editor.status().dirty).toBe(false);
+      expect((await db.recentFiles())[0]?.name).toBe('Again');
+    });
     expect((await db.document('doc'))?.name).toBe('Again');
     expect((await db.recentFiles())[0]?.name).toBe('Again');
   });
@@ -605,7 +889,9 @@ describe('a document or its backup changes while a question is open', () => {
     // Opening it again asks again, and "Discard" still removes the backup.
     await open(a);
     editor.chromeState().dialog?.answer(null);
-    await settle();
+    await until(() => {
+      expect(editor.status()).toMatchObject({ name: 'a.ns.svg', dirty: false });
+    });
     expect(editor.status()).toMatchObject({ name: 'a.ns.svg', dirty: false });
     expect(await db.backups()).toEqual([]);
   });
@@ -621,7 +907,9 @@ describe('a document or its backup changes while a question is open', () => {
     await db.putBackup(backup);
     const replaced = setup(undefined, db);
     const starting = replaced.start();
-    await settle();
+    await until(() => {
+      expect(replaced.editor.chromeState().dialog?.message).toContain('left.ns.svg');
+    });
     expect(replaced.editor.chromeState().dialog?.message).toContain('left.ns.svg');
     void replaced.editor.confirm('Another question');
     await starting;
@@ -629,14 +917,18 @@ describe('a document or its backup changes while a question is open', () => {
     // Closed with Esc or the close button.
     const dismissed = setup(undefined, db);
     const leaving = dismissed.start();
-    await settle();
+    await until(() => {
+      expect(dismissed.editor.chromeState().dialog).not.toBeNull();
+    });
     dismissed.editor.chromeState().dialog?.dismiss();
     await leaving;
     expect(await db.backups()).toEqual([backup]);
     // The page closes with the question still open.
     const closed = setup(undefined, db);
     const closing = closed.start();
-    await settle();
+    await until(() => {
+      expect(closed.editor.chromeState().dialog?.message).toContain('left.ns.svg');
+    });
     expect(closed.editor.chromeState().dialog?.message).toContain('left.ns.svg');
     closed.editor.dispose();
     await closing;
@@ -649,12 +941,14 @@ describe('a share link’s document right after "Edit" (BUG-28)', () => {
     writeShareLink(serializeModelJson(headed('Shared')), 'Shared.ns.svg', browserDeflate());
 
   it('T-3548 · BUG-28 · UX UM2: "Edit" makes it unsaved and backs it up at once, and leaving it asks first', async () => {
-    const { shell, start, editor, db } = setup(await link());
+    const { shell, start, editor, db, asked } = setup(await link());
     await start();
     expect(editor.status().dirty).toBe(false);
     expect(await db.backups()).toEqual([]);
     shell.startEditing();
-    await settle();
+    await until(async () => {
+      expect(await db.backups()).toHaveLength(1);
+    });
     expect(editor.status()).toMatchObject({
       name: 'Shared.ns.svg',
       dirty: true,
@@ -665,7 +959,9 @@ describe('a share link’s document right after "Edit" (BUG-28)', () => {
       { name: 'Shared.ns.svg', snapshot: editor.snapshot() },
     ]);
     const leaving = shell.newDocument();
-    await settle();
+    await until(() => {
+      expect(editor.chromeState().dialog).not.toBeNull();
+    });
     const { dialog } = editor.chromeState();
     expect(dialog?.message).toContain(
       '“Shared.ns.svg” is a new document that has never been saved',
@@ -683,9 +979,7 @@ describe('a share link’s document right after "Edit" (BUG-28)', () => {
       },
     });
     const opening = openExample('raft');
-    await vi.waitFor(() => {
-      expect(editor.chromeState().dialog?.message).toContain('“Shared.ns.svg” is a new document');
-    });
+    await asked('“Shared.ns.svg” is a new document');
     expect(editor.status().name).toBe('Shared.ns.svg');
     editor.chromeState().dialog?.dismiss();
     await opening;
@@ -694,34 +988,46 @@ describe('a share link’s document right after "Edit" (BUG-28)', () => {
   });
 
   it('T-3549 · BUG-28 · UX UM2: saved as a file while viewing, it is not unsaved after "Edit"', async () => {
-    const { shell, start, editor, db } = setup(await link());
+    const { shell, start, editor, db, answerPlaces } = setup(await link());
     const copy = fileOf('copy.ns.svg', '');
     Object.assign(window, { showSaveFilePicker: () => Promise.resolve(copy.handle) });
     await start();
     editor.commands.run('file.saveAs');
-    await settle();
-    shell.places.answer({ kind: 'computer' });
-    await settle();
+
+    await answerPlaces({ kind: 'computer' });
+    await until(() => {
+      expect(gist(copy.state.text)).toBe('Shared process');
+    });
     expect(gist(copy.state.text)).toBe('Shared process');
     shell.startEditing();
+    await until(() => {
+      expect(editor.status()).toMatchObject({ name: 'copy.ns.svg', readOnly: false });
+    });
     await settle();
     expect(editor.status()).toMatchObject({ name: 'copy.ns.svg', dirty: false, readOnly: false });
     expect(await db.backups()).toEqual([]);
   });
 
   it('T-3595 · BUG-28: "Edit" while Save As from view mode is still running ends up saved', async () => {
-    const { shell, start, editor, fonts, db } = setup(await link());
+    const { shell, start, editor, fonts, db, answerPlaces } = setup(await link());
     const copy = fileOf('copy.ns.svg', '');
     Object.assign(window, { showSaveFilePicker: () => Promise.resolve(copy.handle) });
     await start();
     fonts.hold();
     editor.commands.run('file.saveAs');
-    await settle();
+    await until(() => {
+      expect(fonts.waiting()).toBe(1);
+    });
     shell.startEditing();
     await settle();
     fonts.release();
-    await settle();
-    shell.places.answer({ kind: 'computer' });
+
+    await answerPlaces({ kind: 'computer' });
+    await until(async () => {
+      expect(gist(copy.state.text)).toBe('Shared process');
+      expect(editor.status()).toMatchObject({ name: 'copy.ns.svg', dirty: false });
+      expect(await db.backups()).toEqual([]);
+    });
     await settle();
     expect(gist(copy.state.text)).toBe('Shared process');
     expect(editor.status()).toMatchObject({ name: 'copy.ns.svg', dirty: false });

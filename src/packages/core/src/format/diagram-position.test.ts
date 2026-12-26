@@ -59,7 +59,7 @@ describe('diagram position in the model file', () => {
       [1, 2],
     ]) {
       const read = parseModel(file([{ id: 'd1', position, body }]));
-      expect(read.ok).toBe(false);
+      expect(read, JSON.stringify(position)).toMatchObject({ ok: false, reason: 'damaged' });
     }
   });
 

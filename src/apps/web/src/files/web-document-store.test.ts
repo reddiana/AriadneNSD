@@ -233,6 +233,90 @@ describe('web document store: Chromium', () => {
     expect(written).toEqual([]);
   });
 
+  /** A handle whose write permission the test takes away and whose user refuses when told to. */
+  function askingHandle(name: string) {
+    const made = fakeHandle(name, 'prompt');
+    const user = { refuses: false, asked: 0 };
+    Object.assign(made.handle, {
+      requestPermission: () => {
+        user.asked += 1;
+        made.state.permission = user.refuses ? 'denied' : 'granted';
+        return Promise.resolve(made.state.permission);
+      },
+    });
+    return { ...made, user };
+  }
+
+  const fileStore = (handle: FileSystemFileHandle, written: Written[] = []) =>
+    new WebDocumentStore(host(true, written), 'k', handle.name, { kind: 'handle', handle });
+
+  it('T-3642 · 06-web 2: after a denied write the next save asks for permission again', async () => {
+    const { handle, state, user } = askingHandle('a.ns.svg');
+    const store = fileStore(handle);
+    user.refuses = true;
+    expect(await store.write('<svg/>')).toMatchObject({ ok: false, reason: 'denied' });
+    user.refuses = false;
+    expect(await store.write('<svg>1</svg>')).toMatchObject({ ok: true });
+    expect(user.asked).toBe(2);
+    // Lost after a save: the browser refuses the write itself.
+    const createWritable = handle.createWritable.bind(handle);
+    Object.assign(handle, {
+      createWritable: () => Promise.reject(new DOMException('lost', 'NotAllowedError')),
+    });
+    state.permission = 'prompt';
+    expect(await store.write('<svg>2</svg>')).toMatchObject({ ok: false, reason: 'denied' });
+    expect(user.asked).toBe(2);
+    Object.assign(handle, { createWritable });
+    expect(await store.write('<svg>3</svg>')).toMatchObject({ ok: true });
+    expect(user.asked).toBe(3);
+    expect(state.text).toBe('<svg>3</svg>');
+  });
+
+  it('T-3643 · 06-web 2: once the permission is granted, later saves write without asking', async () => {
+    const { handle, state, user } = askingHandle('a.ns.svg');
+    const store = fileStore(handle);
+    await store.write('<svg>1</svg>');
+    expect(user.asked).toBe(1);
+    // Even if a query no longer answers "granted", a write that works needs no question.
+    state.permission = 'prompt';
+    expect(await store.write('<svg>2</svg>')).toMatchObject({ ok: true });
+    expect(user.asked).toBe(1);
+    expect(state.text).toBe('<svg>2</svg>');
+  });
+
+  it('T-3644 · 06-web 2: auto save waits for a save that grants the permission, and again once it is lost', async () => {
+    const { handle, state, user } = askingHandle('a.ns.svg');
+    const store = fileStore(handle);
+    expect(await store.canAutosave()).toBe(false);
+    await store.write('<svg/>');
+    expect(await store.canAutosave()).toBe(true);
+    const createWritable = () => Promise.reject(new DOMException('lost', 'NotAllowedError'));
+    Object.assign(handle, { createWritable });
+    state.permission = 'prompt';
+    await store.quietly(() => store.write('<svg/>'));
+    expect(await store.canAutosave()).toBe(false);
+    expect(user.asked).toBe(1);
+  });
+
+  it('T-3645 · 06-web 1: after "save as" to another file, Ctrl+S writes that file and keeps its key', async () => {
+    const written: Written[] = [];
+    const first = fakeHandle('a.ns.svg', 'granted');
+    const second = fakeHandle('b.ns.svg', 'granted');
+    stubSavePicker({ handle: second.handle });
+    const store = fileStore(first.handle, written);
+    await store.writeAs('<svg>1</svg>', 'a.ns.svg');
+    await store.write('<svg>2</svg>');
+    expect([first.state.text, second.state.text]).toEqual(['', '<svg>2</svg>']);
+    expect(written.map(({ previousKey, key }) => [previousKey, key])).toEqual([
+      ['k', 'new-key'],
+      ['new-key', 'new-key'],
+    ]);
+    // The same file picked again: the key stays.
+    await store.writeAs('<svg>3</svg>', 'b.ns.svg');
+    expect(written.at(-1)).toMatchObject({ previousKey: 'new-key', key: 'new-key' });
+    expect(store.key).toBe('new-key');
+  });
+
   it('T-0688: reads the file it was opened from', async () => {
     const { handle, state } = fakeHandle('a.ns.svg', 'granted');
     state.text = '<svg>file</svg>';

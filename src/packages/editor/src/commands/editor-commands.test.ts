@@ -391,12 +391,6 @@ describe('why a command is not available (03-editor 5)', () => {
     expect(engine.session.state.zoom).toBe(0.9);
     expect(applies(engine, 'view.zoom.reset')).toBe(true);
   });
-
-  it('T-0561: deleting the only diagram is refused', () => {
-    const engine = testEngine(contentOf([proc('b1')]));
-    engine.select(selectBlock(indexDoc(engine.content()), 'b1'));
-    expect(applies(engine, 'diagram.delete')).toBe('reason.lastDiagram');
-  });
 });
 
 describe('inserting and pasting below a header (M87 F4)', () => {

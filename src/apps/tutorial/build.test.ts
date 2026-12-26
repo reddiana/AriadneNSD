@@ -193,8 +193,10 @@ describe('tutorial build', () => {
   it('T-3036: every share link opens the editor with a diagram, and the symbol files exist in every language', () => {
     for (const lang of langs) {
       const links = attributes(htmlOf(lang), 'href').filter((href) => href.startsWith(site));
-      for (const href of links) {
-        if (href.includes('#ns1.')) expect(href).toMatch(/^https:\/\/ariadnensd\.com\/#ns1\./);
+      const shares = links.filter((href) => href.includes('#ns1.'));
+      expect(shares.length, lang).toBeGreaterThan(0);
+      for (const href of shares) {
+        expect(href).toMatch(/^https:\/\/ariadnensd\.com\/#ns1\./);
       }
     }
     for (const symbol of symbols) {

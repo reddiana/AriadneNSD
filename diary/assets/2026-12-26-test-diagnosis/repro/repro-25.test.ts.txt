@@ -1,0 +1,61 @@
+// @vitest-environment happy-dom
+import { openSvgFile } from '@ariadne-nsd/core';
+import { afterEach, describe, expect, it } from 'vitest';
+import type { EditorHandle, SaveFonts } from './contracts';
+import { createEditor } from './create-editor';
+import { contentOf, memoryClipboard, memorySettings, memoryStore, proc } from './engine-test-support';
+
+const fonts: SaveFonts = () => Promise.resolve({ subsetter: { subsetTtf: (t) => t, subsetToWoff: () => new Uint8Array([119, 79, 70, 70]) }, ttf: new Uint8Array([0]) });
+const handles: EditorHandle[] = [];
+afterEach(() => { for (const h of handles.splice(0)) h.dispose(); document.body.innerHTML = ''; });
+function make(text: string | null) {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const handle = createEditor({ host, shellVersion: '0.0.0', settings: memorySettings(), appearance: { scheme: 'light', uiFont: 'sans-serif' },
+    doc: { store: memoryStore(), text }, fonts, clipboard: memoryClipboard() });
+  handles.push(handle);
+  return { handle, host };
+}
+const tick = () => new Promise((r) => setTimeout(r, 50));
+
+describe('C25', () => {
+  it('opening a file with duplicate header names shows a mark or a notice', async () => {
+    // Two distinct names are written by the editor, then one is edited by hand in the file.
+    const a = make(null);
+    await tick();
+    a.handle.commands.run('diagram.newMethod'); await tick(); a.host.querySelector('textarea')?.blur(); await tick(); a.handle.commands.run('diagram.newMethod');
+    const ids = a.handle.commands.list().filter((s) => s.id.startsWith('diagram.')).map((s) => s.id);
+    console.log('diagram commands', ids);
+    await tick();
+    const svg = await a.handle.serialize();
+    console.log('heads', a.handle.state().doc.content.diagrams.map((d) => d.head));
+    const names = a.handle.state().doc.content.diagrams.map((d) => d.head?.text).filter(Boolean) as string[];
+    console.log('names', names, svg.includes('Method 2'));
+    const dup = svg.split(names[1]!).join(names[0]!);
+    const results: Record<string, unknown> = {};
+    for (const [label, text] of [['control', svg], ['duplicate', dup]] as const) {
+      const b = make(text);
+      await tick();
+      const overlay = b.host.querySelector('.ans-overlay')!;
+      results[label] = {
+        heads: b.handle.state().doc.content.diagrams.map((d) => d.head?.text),
+        notice: b.handle.chromeState().notice, readOnly: b.handle.status().readOnly, dirty: b.handle.status().dirty,
+        overlay: overlay.innerHTML.slice(0, 800), documentRects: b.host.querySelectorAll('.ans-document rect').length,
+        opened: openSvgFile(text).ok,
+      };
+    }
+    console.log(JSON.stringify(results, null, 1));
+    // The same duplicate saved again by the editor, so the drawing agrees with the model.
+    const c = make(dup);
+    await tick();
+    const again = await c.handle.serialize();
+    const e = make(again);
+    await tick();
+    console.log('resaved', JSON.stringify({ heads: e.handle.state().doc.content.diagrams.map((x) => x.head?.text), notice: e.handle.chromeState().notice,
+      overlay: e.host.querySelector('.ans-overlay')!.innerHTML, warnings: e.host.querySelector('.ans-document')!.innerHTML.match(/class="[^"]*(dup|warn|error)[^"]*"/g) }));
+    expect(e.handle.chromeState().notice, 'notice after resave').toBeTruthy();
+    const d = results.duplicate as { notice: unknown };
+    expect((results.duplicate as { heads: string[] }).heads[0]).toBe((results.duplicate as { heads: string[] }).heads[1]);
+    expect(d.notice, 'a notice about duplicate names').toBeTruthy();
+  });
+});
