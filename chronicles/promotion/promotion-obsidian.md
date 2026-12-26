@@ -39,10 +39,12 @@ draft: false
 1. (됨) `0.2.1`의 Release. 자동 검토가 오류 없이 끝났습니다("Completed").
 2. (됨) Edit listing: 긴 설명, 분류(Drawing · Visualization · Code), Free, 스크린숏 다섯 장, 아이콘. 아이콘은 그림을 올릴 수 없고 준비된 것(Lucide)에서 고르게 되어 있어, 메인테이너가 A처럼 보이는 제도용 컴퍼스 `drafting-compass`로 골랐습니다. Lucide의 새 아이콘(`lambda`, `letter-a` 등)은 이 목록에 없습니다.
 3. (됨) 공개. 메인테이너가 "공개해요"라고 해서 2026-12-26에 Publish를 눌렀습니다 → <https://community.obsidian.md/plugins/ariadne-nsd>
-4. 사이트의 검색과 Obsidian 앱 안의 목록에 나오는지 봅니다. 공개한 직후에는 둘 다 나오지 않았습니다.
+4. 검색에 나오는지 봅니다. 사이트의 검색에는 공개하고 몇 분 뒤부터 나옵니다(2026-12-26). Obsidian 앱 안의 목록에는 공개한 직후에 없었고, 다시 볼 것입니다.
 5. 앱 안에서 검색되면, 고쳐 둔 README와 사용법의 설치 설명(커뮤니티 플러그인에서 설치)을 `main`에 넣습니다.
 
-앱 안의 검색은 이름 · 만든 사람 · 짧은 설명에서 찾습니다(검색한 말이 그 셋에 강조되는 것으로 확인). 태그 칸은 없습니다. 짧은 설명에 없는 말(flowchart, Struktogramm, 한국어)로는 나오지 않습니다.
+앱 안의 검색은 이름 · 만든 사람 · 짧은 설명에서 찾습니다(검색한 말이 그 셋에 강조되는 것으로 확인). 태그 칸은 없습니다.
+
+사이트의 검색(2026-12-26): `AriadneNSD` · `structogram` · `struktogramm`에는 이것 하나만, `nassi`에도 나옵니다. `flowchart` · `algorithm`에는 나오지 않습니다(두 말은 소개 글에 없음). `NS diagram`은 결과가 211개라 앞쪽에 보이지 않습니다.
 
 공개 페이지의 Scorecard는 Health "Excellent", Review "Caution"입니다. Caution은 자동 검토의 경고(54개) 때문입니다.
 
