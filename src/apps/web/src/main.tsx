@@ -2,12 +2,13 @@
 
 import { loadLocale } from '@ariadne-nsd/core';
 import type { ExamplesHost } from '@ariadne-nsd/editor';
-import { createEditor, examples, rememberedHeadStyle } from '@ariadne-nsd/editor';
+import { createEditor, exampleList, loadExamples, rememberedHeadStyle } from '@ariadne-nsd/editor';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { App } from './app';
 import { hasFileSystemAccess } from './files/file-system-access';
+import { createExampleOpener } from './examples/open-example';
 import { thumbnailUrl } from './examples/thumbnail-urls';
 import { frontIntro } from './front-intro';
 import { browserCopyText } from './files/share-command';
@@ -19,6 +20,7 @@ import { loadBlockFont } from './fonts/screen-font';
 import { localeSettingKey, watchAppearance } from './shell/appearance';
 import { startLocale } from './shell/address-locale';
 import { createListeners } from './shell/listeners';
+import { shellMessage } from './shell/messages';
 import { watchFileDrops, watchPageExit } from './shell/page-events';
 import { browserClock } from './shell/timers';
 import { createWebShell } from './shell/web-shell';
@@ -157,17 +159,21 @@ const editor = createEditor({
 // The examples (R-EDIT-25): open as a new document named after the example; the welcome shows
 // once per browser (UX EX2).
 const welcomedKey = 'examples.welcomed';
+const openExample = createExampleOpener({
+  load: loadExamples,
+  // In the header shape the user chose last (UX HS1), drawn in the screen language (ADR-0041).
+  settings: () => ({ headStyle: rememberedHeadStyle(settings), locale }),
+  openDocument: shell.openDocument,
+  // Said like a file that could not be read, as for the .nsd reader.
+  onFailed: (id, error) => {
+    log(`Loading the example ${id} failed: ${describe(error)}`);
+    const name = exampleList.find((item) => item.id === id)?.name[locale] ?? id;
+    editor.notify(shellMessage(locale, 'notice.readFailed', { name }), 'warn');
+  },
+});
 const examplesHost: ExamplesHost = {
   open: (id) => {
-    const example = examples.find((item) => item.id === id);
-    if (example === undefined) {
-      return;
-    }
-    // In the header shape the user chose last (UX HS1), drawn in the screen language (ADR-0041).
-    void shell.openDocument(
-      example.build({ headStyle: rememberedHeadStyle(settings), locale }),
-      `${example.name[locale]}.ns.svg`,
-    );
+    void openExample(id);
   },
   // A share link shows its diagram: the welcome waits for a visit without one.
   isFirstVisit: settings.get(welcomedKey) !== true && sharedAtStart === undefined,

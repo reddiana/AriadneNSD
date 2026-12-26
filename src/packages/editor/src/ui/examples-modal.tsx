@@ -7,9 +7,10 @@
 import type { Locale } from '@ariadne-nsd/core';
 import { renderDoc } from '@ariadne-nsd/core';
 import type { ReactElement } from 'react';
-import { useMemo } from 'react';
+import { useEffect, useState } from 'react';
 
-import type { ExampleInfo } from '../examples/examples';
+import type { ExampleCard } from '../examples/example-list';
+import { loadExamples } from '../examples/load-examples';
 import { Modal } from './modals';
 import { useChrome } from './use-engine';
 
@@ -66,29 +67,41 @@ function ThumbnailImage({ url }: { readonly url: string }) {
   );
 }
 
-/** A drawing of an example, scaled into its card by the SVG's own viewBox. */
-function Thumbnail({
-  example,
-  locale,
-}: {
-  readonly example: ExampleInfo;
-  readonly locale: Locale;
-}) {
-  const svg = useMemo(
-    () => renderDoc(example.build({ headStyle: 'title', locale })).svg,
-    [example, locale],
-  );
+type Drawing = ReturnType<typeof renderDoc>['svg'];
+
+/**
+ * A drawing of an example, scaled into its card by the SVG's own viewBox. The card keeps its place
+ * empty until the diagrams are there.
+ */
+function Thumbnail({ id, locale }: { readonly id: string; readonly locale: Locale }) {
+  const [svg, setSvg] = useState<Drawing | null>(null);
+  useEffect(() => {
+    let isShown = true;
+    const draw = async (): Promise<void> => {
+      const example = (await loadExamples()).find((item) => item.id === id);
+      if (isShown && example !== undefined) {
+        setSvg(renderDoc(example.build({ headStyle: 'title', locale })).svg);
+      }
+    };
+    // Without the diagrams (offline) the card has its name and summary only.
+    draw().catch(() => undefined);
+    return () => {
+      isShown = false;
+    };
+  }, [id, locale]);
   return (
     <span className="ans-example-thumb">
-      <svg
-        viewBox={svg.viewBox}
-        role="img"
-        aria-hidden="true"
-        // The drawing is our own renderer's output: escaped text, no scripts (ADR-0030).
-        dangerouslySetInnerHTML={{
-          __html: `<rect width="100%" height="100%" fill="${svg.paper}"/>${svg.content}`,
-        }}
-      />
+      {svg !== null && (
+        <svg
+          viewBox={svg.viewBox}
+          role="img"
+          aria-hidden="true"
+          // The drawing is our own renderer's output: escaped text, no scripts (ADR-0030).
+          dangerouslySetInnerHTML={{
+            __html: `<rect width="100%" height="100%" fill="${svg.paper}"/>${svg.content}`,
+          }}
+        />
+      )}
     </span>
   );
 }
@@ -107,7 +120,7 @@ export function ExamplesModal({
   readonly mode: ExamplesMode;
   /** The front page introduction for the welcome (UX SR2); the menu mode never shows it. */
   readonly intro?: WelcomeIntro | undefined;
-  readonly examples: ReadonlyArray<ExampleInfo>;
+  readonly examples: ReadonlyArray<ExampleCard>;
   readonly thumbnailUrl?: ((id: string, locale: Locale) => string | undefined) | undefined;
   /** An example opens as a new file: another note, and no blank · open file cards. */
   readonly opensNewFile?: boolean;
@@ -117,6 +130,10 @@ export function ExamplesModal({
   readonly onClose: () => void;
 }): ReactElement {
   const { locale, text } = useChrome();
+  // Fetched now, so that picking an example does not wait. A failure is told when one is picked.
+  useEffect(() => {
+    loadExamples().catch(() => undefined);
+  }, []);
   const isWelcome = mode === 'welcome';
   const shownIntro = isWelcome ? intro : undefined;
   const menuLead = opensNewFile ? 'examples.menuLeadNewFile' : 'examples.menuLead';
@@ -145,7 +162,7 @@ export function ExamplesModal({
               }}
             >
               {url === undefined ? (
-                <Thumbnail example={example} locale={locale} />
+                <Thumbnail id={example.id} locale={locale} />
               ) : (
                 <ThumbnailImage url={url} />
               )}
