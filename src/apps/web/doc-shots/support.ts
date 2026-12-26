@@ -451,7 +451,6 @@ export function report(
   width: number;
   height: number;
 } {
-  // eslint-disable-next-line no-console -- the doc-shot run tells the picture sizes for the document
   console.log(`SIZE ${name} ${String(Math.ceil(box.width))} x ${String(Math.ceil(box.height))}`);
   return { width: box.width, height: box.height };
 }

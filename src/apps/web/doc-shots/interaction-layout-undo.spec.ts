@@ -282,7 +282,6 @@ test('folding is undone one step at a time', async ({ page }) => {
   await settle(page);
   const undone = await drawingPng(page);
   const unsaved = await page.locator('.ans-statusbar').innerText();
-  // eslint-disable-next-line no-console -- the doc-shot run tells the status bar
   console.log(`STATUS ${unsaved.replace(/\n/g, ' / ')}`);
   await stepStrip(
     page,
