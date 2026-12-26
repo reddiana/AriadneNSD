@@ -1815,11 +1815,11 @@ Esc는 누를 때마다 한 단계 바깥, 선택한 것을 담은 블록을 선
 
 ### [단위] `packages/editor/src/state/interaction.test.ts`
 
-The state of the interaction as one value (interaction rules "상태", 03-editor 2.6). Vitest · 테스트 1개.
+조작 상태를 값 하나로 (조작 규칙 "상태", 03-editor 2.6). Vitest · 테스트 1개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3701 | 03-editor 2.6: each source gives its state, and the innermost of several is the one | - |
+| T-3701 | 03-editor 2.6: 파생하는 값마다 자기 상태가 되고, 여럿이면 가장 안쪽이 지금의 상태다 | - |
 
 ^t-packages-editor-src-state-interaction-test-ts
 
@@ -1950,7 +1950,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-1385 | 감싸기 아이콘은 블록 아이콘처럼 그린 22 × 16 그림이고 안쪽 네모는 실선이다 | [[ux-decisions\|UX TB2]] |
 | T-1386 | 감쌀 것이 없으면 버튼이 흐리고 툴팁이 이유이며, 누르면 목록 대신 감싸기 명령을 실행한다 | [[ux-decisions\|UX TB3]] |
 | T-1387 | 감쌀 것이 있으면 버튼이 감싸기 명령의 목록을 연다 | [[ux-decisions\|UX TB3]] |
-| T-3709 | 03-editor 2.6: a list that disappears because nothing applies any more is not open | - |
+| T-3709 | 03-editor 2.6: 적용할 명령이 없어져 사라진 목록은 열린 것으로 두지 않는다 | - |
 | T-3208 | 목록의 명령마다 그 블록의 그림이 이름 앞에 있다 | [[ux-decisions\|UX TB5]] |
 | T-0300 | 이름의 일부로 명령을 찾고, 최근에 쓴 것을 먼저 보인다 | [[01-requirements#^r-edit\|R-EDIT-24]] |
 | T-0301 | 명령으로 열고, Vim 키를 보이며, 고른 줄을 `Enter`로 실행한다 | [[01-requirements#^r-edit\|R-EDIT-24]] |
@@ -2029,7 +2029,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-3670 | 수식 키를 누른 채 클릭하면 툴바와 띠에서 같은 명령을 실행한다 | [[ux-decisions\|UX W2]], [[ux-decisions\|UX CM2]] |
 | T-3671 | 수식 키를 누르는 동안 띠가 보이는 표시는 클릭이 실행할 명령의 것이다 | [[ux-decisions\|UX CM2]] |
 | T-3672 | 감싸지 못하는 블록은 Ctrl · Cmd에서 아래에 삽입된다. 툴바 · 띠 · 삽입될 위치의 표시가 같다 | [[ux-decisions\|UX W2]] |
-| T-3698 | one function gives the mode of the keys, one the command of a kind in that mode | [[ux-decisions\|UX W2]] |
+| T-3698 | 수식 키의 삽입 방식을 정하는 함수가 하나, 그 방식에서 블록 종류의 명령을 정하는 함수가 하나다 | [[ux-decisions\|UX W2]] |
 
 ^t-packages-editor-src-ui-insert-modifiers-test-tsx
 
@@ -2060,9 +2060,9 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-3605 | 10-screen-layout O5: Esc 한 번은 모달만 취소한다. 선택은 그대로이고 키가 다이어그램으로 돌아온다 | - |
 | T-3606 | 블록이나 새 블록 아이콘을 드래그하는 동안 Esc는 드래그만 취소한다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
 | T-3607 | 다이어그램이나 폭을 드래그하는 동안 Esc는 드래그만 취소한다 | [[ux-decisions\|UX DG1]], [[ux-decisions\|UX LT3]] |
-| T-3702 | 03-editor 2.6: a popup opened over another state is the state, and closing it brings the other back | - |
-| T-3703 | 03-editor 2.6: a question over a modal is the state until it is answered | - |
-| T-3705 | 03-editor 2.6: Esc closes a question over the context menu before the menu | - |
+| T-3702 | 03-editor 2.6: 다른 상태 위에 연 팝업이 지금의 상태이고, 닫으면 앞의 상태로 돌아온다 | - |
+| T-3703 | 03-editor 2.6: 모달 위의 확인 모달은 답할 때까지 지금의 상태다 | - |
+| T-3705 | 03-editor 2.6: `Esc`는 컨텍스트 메뉴 위의 확인 모달을 메뉴보다 먼저 닫는다 | - |
 
 ^t-packages-editor-src-ui-states-escape-test-tsx
 
@@ -2334,7 +2334,7 @@ src/examples/thumbnails의 썸네일이 예제와 렌더러에 맞는다. Vitest
 | T-0533 | 엔진 카탈로그는 모든 언어에 모든 키가 있고 자리표시가 같음 | [[03-quality-attribute-scenarios#1. 목록\|QA-13]], [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-0534 | UI 카탈로그는 모든 언어에 모든 키가 있고 자리표시가 같음 | [[03-quality-attribute-scenarios#1. 목록\|QA-13]], [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-0535 | 키 하나는 한 카탈로그에만 있다(UI는 제 카탈로그로 먼저 옮김) | [[03-quality-attribute-scenarios#1. 목록\|QA-13]] |
-| T-3700 | 03-editor 2.7: the first part of a key is the kind of the notice, and the kind gives the level | - |
+| T-3700 | 03-editor 2.7: 문구 키의 접두어가 알림의 종류이고, 종류가 수준을 정한다 | - |
 | T-2301 | 만들 수 있는 블록 종류마다 명령 제목, 드래그 라벨, 툴바 이름이 있다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-2320 | 독일어의 풀기 · 접기 알림은 툴바처럼 If와 Case를 Verzweigung과 Fallauswahl로 부른다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-2321 | 독일어에서는 블록 종류마다 풀기 · 접기 알림이 툴바의 이름을 그대로 쓴다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
@@ -2425,7 +2425,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-3216 | 단추 · 이동 줄 · 다른 줄에 포인터나 포커스가 가면 하위 메뉴가 닫힌다 | [[ux-decisions\|UX CM2]] |
 | T-3217 | 헤더에서는 아이콘마다 어디에 삽입하는지가 설명으로 붙는다 | [[ux-decisions\|UX CM2]] |
 | T-3207 | 목록이 위로 열리면 맨 위의 단추는 포인터 곁으로 내려오고, 줄의 순서는 그대로다 | [[ux-decisions\|UX CM2]] |
-| T-3706 | 03-editor 2.6: a menu with nothing to show is not open | - |
+| T-3706 | 03-editor 2.6: 보여 줄 항목이 없는 메뉴는 열린 것으로 두지 않는다 | - |
 | T-3204 | 띠는 포인터 위에, 목록은 포인터 아래에 있다 | [[ux-decisions\|UX CM2]] |
 | T-3205 | 창의 아래쪽에서는 목록이 위로, 띠가 포인터 아래로 가고 둘이 겹치지 않는다 | [[ux-decisions\|UX CM2]] |
 | T-3206 | 창의 위쪽과 오른쪽 끝에서도 띠와 목록이 창 안에 있다 | [[ux-decisions\|UX CM2]] |
@@ -2489,9 +2489,9 @@ commandViewSource. Vitest · 테스트 3개.
 | --- | --- | :---: |
 | T-0923 | 열기는 어디서 열지 묻고, 이 컴퓨터 쪽은 운영체제의 파일 창으로 전달한다 | [[01-requirements#^r-web\|R-WEB-09]], [[ux-decisions\|UX BS1]] |
 | T-0924 | 화살표 키로 두 쪽을 오가고, Esc는 답 없이 닫는다 | [[ux-decisions\|UX BS1]] |
-| T-3704 | 03-editor 2.6: the engine is told while the modal is open, and for the modal under it only when that shows | - |
-| T-3707 | 03-editor 2.6: when the modal closes, the focus goes to the modal under it, not to the diagram | - |
-| T-3708 | 03-editor 2.6: a question over the modal gives the focus back to it when it closes | - |
+| T-3704 | 03-editor 2.6: 열기 · 저장 창이 열려 있는 동안 엔진에 알리고, 그 아래의 모달은 보일 때만 알린다 | - |
+| T-3707 | 03-editor 2.6: 열기 · 저장 창이 닫히면 포커스는 다이어그램이 아니라 그 아래의 모달로 간다 | - |
+| T-3708 | 03-editor 2.6: 열기 · 저장 창 위의 확인 모달이 닫히면 포커스가 그 창으로 돌아온다 | - |
 | T-0925 | 브라우저 쪽은 이름 · 고친 때 · 크기를 보이고, 첫 줄이 선택되어 있다 | [[ux-decisions\|UX BS3]] |
 | T-0926 | j k와 화살표로 선택하고 끝에서 반대쪽 끝으로 순환하며, Enter와 더블클릭으로 연다 | [[ux-decisions\|UX BS3]], [[ux-decisions\|UX K2]] |
 | T-2917 | 문서 목록은 `j` / `k`를 자판의 위치로 읽고(한글 입력 상태에서도), `Ctrl` · `Alt`와 함께면 읽지 않는다 | [[ux-decisions\|UX K2]] |
@@ -2611,7 +2611,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0690 | 06-web 1: 취소한 "다른 이름으로 내려받기"는 아무것도 바꾸지 않는다 | - |
 | T-0691 | 실패한 내려받기는 실패한 저장이다 | - |
 | T-0692 | 새 문서에는 읽을 파일이 없다 | - |
-| T-3699 | the kind of a document comes from where it lives (11-documents-and-files) | [[01-requirements#^r-web\|R-WEB-02]] |
+| T-3699 | 문서의 종류는 문서가 있는 곳에서 정해진다 (11-documents-and-files) | [[01-requirements#^r-web\|R-WEB-02]] |
 | T-0936 | 브라우저 문서는 그 문서 키로 브라우저에 저장되고 자동 저장된다 | [[ux-decisions\|UX BS2]] |
 | T-0937 | 다른 이름으로 저장은 어디에 저장할지 묻고, 이 브라우저를 고르면 받은 키로 문서를 옮긴다 | [[ux-decisions\|UX BS1]] |
 | T-0938 | 이 컴퓨터로 다른 이름으로 저장하면 내려받고, 창을 닫으면 취소한다 | [[ux-decisions\|UX BS1]] |
@@ -2632,7 +2632,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-3631 | 파일 문서: 저장은 그 파일에 쓰고, 떠날 때 묻지 않고, 자동 저장한다 | [[01-requirements#^r-web\|R-WEB-02]] |
 | T-3632 | 파일에 쓸 수 없는 브라우저의 파일 문서: 저장은 내려받고, 떠날 때 묻지 않고, 자동 저장하지 않는다 | [[01-requirements#^r-web\|R-WEB-02]] |
 | T-3633 | 브라우저 문서(파일에 쓸 수 있음: %s): 저장과 자동 저장이 이 브라우저에 쓰고, 떠날 때 묻지 않는다 | [[01-requirements#^r-web\|R-WEB-09]], [[ux-decisions\|UX BS2]] |
-| T-3634 | a share link in view mode is read only because of view mode: no edit, backup or auto save, and leaving does not ask | [[01-requirements#^r-web\|R-WEB-06]] |
+| T-3634 | 보기 모드의 공유 링크는 보기 모드라는 이유로 읽기 전용이다. 편집 · 로컬 백업 · 자동 저장이 없고, 떠날 때 묻지 않는다 | [[01-requirements#^r-web\|R-WEB-06]] |
 | T-3635 | 다른 탭이 편집 중인 파일은 그 탭이 놓을 때까지 읽기 전용이고 이유를 알린다 | [[01-requirements#^r-web\|R-WEB-02]], [[ux-decisions\|UX RO1]] |
 | T-3636 | 공유 링크를 편집해 이 %s에 저장하면 다음 편집부터 자동 저장한다 | [[ux-decisions\|UX SH4]] |
 | T-3637 | 자동 저장은 읽기 전용 문서를 쓰지 않는다. 복원한 편집이 있어도 같다 | [[01-requirements#^r-web\|R-WEB-02]] |
@@ -2802,7 +2802,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3666 | 03-editor 6.2: opening a document, or saving it to another place, tells the new name, kind and read-only once | - |
+| T-3666 | 03-editor 6.2: 문서를 열거나 다른 위치에 저장하면 새 이름 · 종류 · 읽기 전용을 한 번 알린다 | - |
 | T-3667 | 03-editor 6.4: 읽기 전용이나 그 이유가 바뀌면 한 번 알리고, 같은 값이면 알리지 않는다 | - |
 | T-3668 | 03-editor 6.2: 저장 안 됨이 바뀌면 한 번 알리고, 바뀌지 않았거나 구독을 해제한 뒤에는 알리지 않는다 | - |
 
@@ -2832,7 +2832,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0368 | 03-editor 3.4: 텍스트를 입력하는 중의 `Ctrl`+`S`는 편집을 완료하고 저장한다 | - |
 | T-0369 | 03-editor 5: 블록을 오른쪽 클릭하면 그 블록을 선택하고 컨텍스트 메뉴를 청한다 | - |
 | T-0370 | 06-web 7: 셸의 알림이 상태 표시줄에 보인다 | - |
-| T-3710 | 03-editor 2.7: a shell message without a kind is a notice that goes away | - |
+| T-3710 | 03-editor 2.7: 종류를 정하지 않은 셸의 알림은 저절로 사라진다 | - |
 | T-0371 | 06-web 2: confirm은 대화 상자를 보이고 답으로 끝난다 | - |
 | T-1131 | `confirm`은 모달에 제목을 따로 줄 수 있다 | [[ux-decisions\|UX LG6]] |
 | T-0372 | 06-web 1: prompt는 입력한 텍스트로, 취소하면 null로 끝난다 | - |
