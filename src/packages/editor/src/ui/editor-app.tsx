@@ -440,9 +440,9 @@ export function EditorApp({
 
   // A question or the open · save window hides them until it is answered.
   const shownOwn = dialog === null && placesRequest === null ? overlay : null;
-  useOverlay(handle, shownOwn);
-  useOverlay(handle, places && placesRequest ? 'places' : null);
-  useOverlay(handle, contextMenu && !viewMode ? 'contextMenu' : null);
+  useOverlay(handle, shownOwn, shownOwn === 'examples' ? closeExamples : closeOwn);
+  useOverlay(handle, places && placesRequest ? 'places' : null, () => places?.answer(null));
+  useOverlay(handle, contextMenu && !viewMode ? 'contextMenu' : null, closeContextMenu);
 
   return (
     <ChromeContext.Provider value={chrome}>

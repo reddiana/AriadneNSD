@@ -278,7 +278,6 @@ describe('Esc per state (interaction rules, state table)', () => {
     expect(editor.interaction()).toBe('popup contextMenu');
     // Keys that reach the canvas anyway do nothing while the menu is open (S3).
     fireEvent.keyDown(editor.canvas, { key: 'j', code: 'KeyJ' });
-    fireEvent.keyDown(editor.canvas, { key: 'Escape', code: 'Escape' });
     expect(editor.selected()).toEqual(['b', 'c']);
     expect(editor.handle.state().mode).toBe('visual');
     editor.press('Escape');
@@ -313,5 +312,60 @@ describe('Esc per state (interaction rules, state table)', () => {
     expect(editor.interaction()).toBe('select');
     expect(editor.selected()).toEqual(['b']);
     expect(editor.isOnCanvas()).toBe(true);
+  });
+
+  it('T-3711: 03-editor 2.6: with the focus on the diagram, Esc closes what is open, and no other key does anything', () => {
+    const editor = onB();
+    const opened: ReadonlyArray<readonly [string, () => void]> = [
+      ['popup menuBar', () => fireEvent.click(screen.getByRole('button', { name: 'Edit' }))],
+      ['popup toolbarList', () => fireEvent.click(screen.getByRole('button', { name: 'Wrap' }))],
+      [
+        'popup contextMenu',
+        () => {
+          editor.press('F10', { shiftKey: true });
+        },
+      ],
+      [
+        'popup palette',
+        () => {
+          editor.press('p', { ctrlKey: true, shiftKey: true });
+        },
+      ],
+      [
+        'modal about',
+        () => {
+          editor.run('help.about');
+        },
+      ],
+      [
+        'modal examples',
+        () => {
+          editor.run('help.examples');
+        },
+      ],
+      [
+        'modal dialog',
+        () => {
+          act(() => {
+            void editor.handle.confirm('choice.ok');
+          });
+        },
+      ],
+    ];
+    for (const [state, open] of opened) {
+      open();
+      expect(editor.interaction(), state).toBe(state);
+      // As after many Tabs.
+      act(() => {
+        editor.canvas.focus();
+      });
+      editor.keys('j', 'x', 'Delete', 'Enter');
+      expect(editor.interaction(), state).toBe(state);
+      expect(editor.selected(), state).toEqual(['b']);
+      editor.press('Escape');
+      expect(editor.interaction(), state).toBe('select');
+      expect(editor.selected(), state).toEqual(['b']);
+      expect(editor.isOnCanvas(), state).toBe(true);
+    }
   });
 });

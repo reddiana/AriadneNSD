@@ -246,9 +246,10 @@ type DragKind = 'blocks' | 'diagram' | 'width';
 
 - 여러 값이 함께 있으면 가장 안쪽 상태를 반환합니다(S3). 안쪽부터 드래그, 모달, 팝업, 텍스트 편집, 두 키 조합 대기, 영역 선택, 선택의 순서입니다.
 - 팝업과 모달은 타입을 구분합니다(`PopupKind` · `ModalKind`). 닫는 규칙이 다르기 때문입니다(팝업은 O1 ~ O4, 모달은 O5 ~ O8). 주변 UI는 열 때 `openOverlay`, 닫을 때 `closeOverlay`로 엔진에 알립니다(React에서는 `useOverlay`, `ui/use-engine.ts`). 확인 · 입력 모달이나 열기 · 저장 창 때문에 가려진 모달은 닫힌 것으로 알립니다. 열기 · 저장 창은 확인 모달이 위에 열려도 화면에 남아 열린 것으로 둡니다.
-- 팝업이나 모달이 닫힐 때, 다른 팝업이나 모달이 아직 열려 있으면 포커스는 다이어그램이 아니라 그쪽으로 돌아갑니다. 다이어그램이 포커스를 받아도 키를 처리하지 않기 때문입니다.
+- 팝업이나 모달이 닫힐 때, 다른 팝업이나 모달이 아직 열려 있으면 포커스는 다이어그램이 아니라 그쪽으로 돌아갑니다. 다이어그램이 포커스를 받아도 `Esc`밖에 처리하지 않기 때문입니다.
+- `openOverlay`는 닫는 함수도 받습니다. 포커스가 다이어그램에 있을 때의 `Esc`가 그것을 호출합니다(S1).
 - 키의 라우팅은 DOM 포커스가 담당합니다. `Interaction`은 읽는 값이고 키를 전달하지 않습니다. 텍스트 입력 · IME와 접근성의 포커스 이동을 브라우저에 맡기기 위해서입니다. 그래서 파생한 값이 실제 포커스와 같은지를 테스트로 확인합니다.
-- 읽는 곳: 캔버스가 키를 처리할지의 판단(`dom/canvas-input.ts`: 드래그 중이면 `Esc`만 처리하고, 팝업이나 모달이 열려 있으면 처리하지 않음), 상태 표의 줄마다 `Esc` 앞뒤의 상태와 포커스를 단언하는 표 테스트(`ui/states-escape.test.tsx`).
+- 읽는 곳: 캔버스가 키를 처리할지의 판단(`dom/canvas-input.ts`: 드래그 중이면 `Esc`만 처리하고, 팝업이나 모달이 열려 있으면 `Esc`로 가장 안쪽 것을 닫을 뿐 다른 키는 처리하지 않음), 상태 표의 줄마다 `Esc` 앞뒤의 상태와 포커스를 단언하는 표 테스트(`ui/states-escape.test.tsx`).
 - 상태 표시줄의 `-- 편집 --` · `-- 영역 --`은 `Interaction`이 아니라 `ChromeState.mode`를 읽습니다. `Interaction`은 가장 안쪽 상태 하나라서, 영역 선택 중에 컨텍스트 메뉴를 열거나 두 키 조합의 첫 키를 누르면 바깥 상태인 영역 선택을 알 수 없기 때문입니다.
 - 키 힌트는 두 키 조합 대기를 보이는 화면이라 `PopupKind`에 없습니다.
 - 읽기 전용은 상태가 아니라 문서와 대상의 성질이라 `Interaction`에 없습니다(6.4).
@@ -645,7 +646,7 @@ interface EditorHandle {
   startBlockDrag(kind: ToolbarBlockKind, event: PointerEvent): void;  // 툴바나 컨텍스트 메뉴의 띠의 블록 아이콘에서 드래그를 시작 (4px 넘게 움직인 뒤)
   previewInsert(preview: InsertPreview | null): void;  // 컨텍스트 메뉴의 블록 아이콘이 블록을 넣을 위치를 다이어그램에 표시한다. null이면 지운다 → 1장
   interaction(): Interaction;                    // 지금의 조작 상태, 가장 안쪽 하나 (2.6)
-  openOverlay(overlay: PopupKind | ModalKind): void;   // 주변 UI가 팝업이나 모달을 열었다 (2.6)
+  openOverlay(overlay: PopupKind | ModalKind, close: () => void): void; // 주변 UI가 팝업이나 모달을 열었다 (2.6)
   closeOverlay(overlay: PopupKind | ModalKind): void;  // 닫았다
   focus(): void;                                 // 키보드 포커스를 다이어그램에, 편집 중이면 인라인 에디터에 (모달을 닫은 뒤)
   hoverKeyHint(index: number | null): void;      // 포인터가 키 힌트의 줄 위에 있다: 그 줄을 고른다 (null은 벗어남, 고른 줄은 그대로 → K5)

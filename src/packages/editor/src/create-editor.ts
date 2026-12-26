@@ -339,13 +339,26 @@ export function createEditor(options: EditorOptions): EditorHandle {
   };
 
   /** The popups and modals the surrounding UI has open, the last opened last. */
-  let openedByUi: ReadonlyArray<OverlayKind> = [];
+  let openedByUi: ReadonlyArray<{ readonly kind: OverlayKind; readonly close: () => void }> = [];
   /** Those and the editor's own. */
   const overlays = (): ReadonlyArray<OverlayKind> => [
-    ...openedByUi,
+    ...openedByUi.map((one) => one.kind),
     ...(picker === null ? [] : (['picker'] as const)),
     ...(dialog === null ? [] : (['dialog'] as const)),
   ];
+
+  /** Closes the innermost popup or modal, as Esc in it does. */
+  const closeInnermost = (): void => {
+    const now = view?.interaction();
+    const kind = now?.kind === 'modal' ? now.modal : now?.kind === 'popup' ? now.popup : null;
+    if (kind === 'dialog') dialog?.dismiss();
+    else if (kind === 'picker') picker?.choose(null);
+    else
+      [...openedByUi]
+        .reverse()
+        .find((one) => one.kind === kind)
+        ?.close();
+  };
 
   /** Gives the keys back to the diagram, unless another popup or modal is still open. */
   const focusIfFree = (): void => {
@@ -460,6 +473,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
       }
     },
     overlays,
+    closeInnermost,
     locale,
     appearance: options.appearance,
     isFocusOutlineKept: () => settings.get<boolean>(settingIds.focusOutline) === true,
@@ -644,11 +658,11 @@ export function createEditor(options: EditorOptions): EditorHandle {
       return answer === null || typeof answer === 'string' ? null : answer.text;
     },
     interaction: () => view?.interaction() ?? { kind: 'select' },
-    openOverlay: (overlay) => {
-      openedByUi = [...openedByUi, overlay];
+    openOverlay: (overlay, close) => {
+      openedByUi = [...openedByUi, { kind: overlay, close }];
     },
     closeOverlay: (overlay) => {
-      const at = openedByUi.lastIndexOf(overlay);
+      const at = openedByUi.map((one) => one.kind).lastIndexOf(overlay);
       openedByUi = openedByUi.filter((_, index) => index !== at);
     },
     popupAnchor: () => {

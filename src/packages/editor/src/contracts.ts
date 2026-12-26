@@ -411,10 +411,10 @@ export interface EditorHandle {
   interaction(): Interaction;
   /**
    * The surrounding UI tells that it opened a popup or a modal, and with `closeOverlay` that it
-   * closed it. The canvas takes no keys in between. The editor's own (`dialog`, `picker`) are
-   * known without it.
+   * closed it. The canvas takes no keys in between but Esc, which calls `close` of the innermost
+   * one. The editor's own (`dialog`, `picker`) are known without it.
    */
-  openOverlay(overlay: OverlayKind): void;
+  openOverlay(overlay: OverlayKind, close: () => void): void;
   closeOverlay(overlay: OverlayKind): void;
   /** Gives the keyboard focus to the diagram (after a dialog closes). */
   focus(): void;

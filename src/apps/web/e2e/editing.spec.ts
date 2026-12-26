@@ -124,7 +124,8 @@ test('T-1384 · UX TB3: with nothing selected Wrap ▾ is dimmed and a click tel
   await expect(page.getByRole('menu', { name: 'Wrap' })).toBeVisible();
   // Each of the seven has the picture of its block (UX TB5).
   await expect(page.getByRole('menu', { name: 'Wrap' }).locator('.ans-block-icon')).toHaveCount(7);
-  // Esc closes the list and gives the keys back to the diagram; the next two deselect.
+  // With the focus on the diagram too, Esc closes the list first; the next two deselect.
+  await canvas(page).focus();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('menu', { name: 'Wrap' })).toHaveCount(0);
   await page.keyboard.press('Escape');

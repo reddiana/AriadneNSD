@@ -176,7 +176,8 @@ export function DropdownButton({
   }).current;
   useOutsideClose(rootRef, open !== null, close);
   const isDimmed = isDimmedWhenNoneApply && commands.every((command) => !command.isEnabled);
-  useOverlay(handle, open === null || isDimmed || commands.length === 0 ? null : 'toolbarList');
+  const isShown = open !== null && !isDimmed && commands.length > 0;
+  useOverlay(handle, isShown ? 'toolbarList' : null, close);
   const first = commands[0];
   if (first === undefined) return null;
   const items: DropdownItem[] = commands.map((command) => ({

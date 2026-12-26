@@ -84,7 +84,7 @@ export function MenuBar(): ReactElement {
     handle.focus(); // like the other popups: `j` `k` work on the diagram again
   }, [close, handle]);
   useCloseMenu(rootRef, open !== null, close, closeByKey);
-  useOverlay(handle, open === null ? null : 'menuBar');
+  useOverlay(handle, open === null ? null : 'menuBar', closeByKey);
 
   function button(menu: MenuId | 'all', title: ReactElement | string, isIcon = false) {
     const isOpen = open?.menu === menu;

@@ -39,6 +39,8 @@ export type ViewOptions = {
   readonly contextMenu: (request: ContextMenuRequest) => void;
   /** The popups and modals open over the canvas, the last opened last. None when left out. */
   readonly overlays?: () => ReadonlyArray<OverlayKind>;
+  /** Closes the innermost of them (Esc on the canvas). */
+  readonly closeInnermost?: () => void;
   /** The preference: keep the canvas focus outline while nothing is selected (UX CF2). */
   readonly isFocusOutlineKept: () => boolean;
 };
@@ -161,6 +163,7 @@ export class CanvasView {
       run: options.run,
       contextMenu: options.contextMenu,
       interaction: () => this.interaction(),
+      closeInnermost: () => this.options.closeInnermost?.(),
       drag: this.drag,
       widthDrag: this.widthDrag,
       moveDrag: this.moveDrag,

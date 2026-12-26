@@ -157,6 +157,22 @@ describe('the open · save modal', () => {
     expect(editor.isOnCanvas()).toBe(true);
   });
 
+  it('T-3712: 03-editor 2.6: Esc on the diagram closes the modal, and the one under it only with the next', async () => {
+    const places = fakeHost();
+    const editor = openEditor([proc('a')], places.host);
+    editor.run('help.about');
+    places.ask({ side: 'computer' });
+    await screen.findByRole('tab', { name: 'This Browser' });
+    for (const left of ['modal about', 'select']) {
+      act(() => {
+        editor.canvas.focus();
+      });
+      editor.press('Escape');
+      expect(editor.interaction()).toBe(left);
+    }
+    expect(places.answers).toEqual([null]);
+  });
+
   it('T-0925 · UX BS3: the browser side lists name, modified and size, with the first row selected', async () => {
     await openModal({ currentKey: 'k2' });
     const grid = screen.getByRole('grid', { name: 'Documents in this browser' });

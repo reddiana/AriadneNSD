@@ -52,6 +52,8 @@ export type InputHost = {
   readonly run: (id: string, args?: unknown) => void;
   readonly contextMenu: (request: ContextMenuRequest) => void;
   readonly interaction: () => Interaction;
+  /** Closes the innermost popup or modal. */
+  readonly closeInnermost: () => void;
   readonly drag: CanvasDrag;
   /** The width handles on the diagrams' right edges (UX LT3). */
   readonly widthDrag: WidthDrag;
@@ -210,7 +212,11 @@ export class CanvasInput {
         return;
       case 'popup':
       case 'modal':
-        // What is open takes the keys, wherever the focus is (S3).
+        // Not the diagram's keys, wherever the focus is: Esc ends the innermost state (S1, S3).
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          this.host.closeInnermost();
+        }
         return;
       case 'edit':
       case 'pendingKeys':
