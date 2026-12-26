@@ -909,6 +909,71 @@ describe('web shell: recent files', () => {
   });
 });
 
+describe('web shell: the key of a file opened again (R-EXP-04, R-WEB-03)', () => {
+  /** A file of its own: another one of the same name is not the same entry. */
+  function ownFile(name: string): FileSystemHandle {
+    const { handle } = fakeHandle(name, savedFile);
+    Object.assign(handle, {
+      isSameEntry: (other: unknown) => Promise.resolve(other === handle),
+    });
+    return handle;
+  }
+
+  async function started() {
+    const context = setup({ canWriteInPlace: true });
+    await context.shell.start(context.editor);
+    const drop = async (handle: FileSystemHandle): Promise<void> => {
+      context.shell.openDropped(dropOf([{ file: null, handle }]));
+      await settle();
+    };
+    const copy = async (name: string): Promise<void> => {
+      await context.shell.openFile(new File([savedFile], name));
+      await settle();
+    };
+    const keys = async () => (await context.db.recentFiles()).map((e) => [e.name, e.key]);
+    /** The key of the document on the screen: where its backup goes. */
+    const openKey = () => (context.editor.opened.at(-1)?.store as { key?: string }).key;
+    return { ...context, drop, copy, keys, openKey };
+  }
+
+  it('T-3646 · R-EXP-04: a file in the recent list opened again keeps its key and finds its backup', async () => {
+    const { editor, db, drop, copy, keys, openKey } = await started();
+    const file = ownFile('a.ns.svg');
+    await drop(file);
+    const key = openKey() ?? '';
+    await copy('other.ns.svg');
+    await db.putBackup({ key, name: 'a.ns.svg', snapshot: snapshotNamed('a'), savedAt: 5 });
+    await drop(file);
+    expect(openKey()).toBe(key);
+    expect(editor.opened.at(-1)?.restored).toBe(snapshotNamed('a'));
+    expect((await keys()).filter(([name]) => name === 'a.ns.svg')).toEqual([['a.ns.svg', key]]);
+  });
+
+  it('T-3647 · R-EXP-04: a downloaded copy opened again takes the key of the entry with its name', async () => {
+    const { copy, keys, openKey } = await started();
+    await copy('a.ns.svg');
+    const key = openKey();
+    await copy('b.ns.svg');
+    expect(openKey()).not.toBe(key);
+    await copy('a.ns.svg');
+    expect(openKey()).toBe(key);
+    expect(await keys()).toHaveLength(2);
+  });
+
+  it('T-3648 · R-EXP-04: another file of the same name gets a key of its own', async () => {
+    const { drop, copy, keys, openKey } = await started();
+    await drop(ownFile('a.ns.svg'));
+    const first = openKey();
+    await drop(ownFile('a.ns.svg'));
+    const second = openKey();
+    expect(second).not.toBe(first);
+    // A downloaded copy is not the file on the computer either.
+    await copy('a.ns.svg');
+    expect([first, second]).not.toContain(openKey());
+    expect(await keys()).toHaveLength(3);
+  });
+});
+
 describe('web shell: saving', () => {
   it('T-0714: 06-web 1: tells once that this browser downloads instead of writing the file', async () => {
     const { shell, editor } = setup();
@@ -1685,6 +1750,69 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     second.placeAnswers.push({ kind: 'open', key: 'b1' });
     await second.shell.openFromPicker();
     expect(second.editor.opened.at(-1)?.readOnly).toBe(true);
+  });
+});
+
+describe('web shell: "Save in Browser" and its notice, once (UX US1)', () => {
+  async function edited() {
+    const context = setup();
+    await context.shell.start(context.editor);
+    context.editor.edit();
+    context.editor.choices.push('second');
+    return context;
+  }
+  const saved = 'Saved “Untitled” in this browser.';
+
+  it('T-3649 · UX US1: "Save in Browser" that fails before asking where does not send the next save there', async () => {
+    const { shell, editor, db, placeRequests } = await edited();
+    const save = editor.save.bind(editor);
+    editor.save = () => Promise.resolve({ ok: false, reason: 'failed' });
+    await shell.newDocument();
+    expect(editor.asked).toHaveLength(1);
+    editor.save = save;
+    await editor.save();
+    expect(placeRequests).toHaveLength(1);
+    expect(await db.documents()).toEqual([]);
+  });
+
+  it('T-3650 · UX US1 · UX BS1: after "Save in Browser", the next new document is asked where to save', async () => {
+    const { shell, editor, db, placeRequests, placeAnswers } = await edited();
+    await shell.newDocument();
+    expect(await db.documents()).toHaveLength(1);
+    expect(placeRequests).toEqual([]);
+    editor.edit();
+    placeAnswers.push(null);
+    expect(await editor.save()).toMatchObject({ ok: false, reason: 'cancelled' });
+    expect(placeRequests).toHaveLength(1);
+    expect(await db.documents()).toHaveLength(1);
+  });
+
+  it('T-3651 · UX US1: "Saved in this browser" shows once, not again at the next document', async () => {
+    const { shell, editor } = await edited();
+    await shell.newDocument();
+    await shell.openDocument(newDoc, 'Quicksort.ns.svg');
+    await shell.newDocument();
+    expect(editor.notices.filter((notice) => notice === saved)).toHaveLength(1);
+  });
+
+  it('T-3652 · UX US1 · UX US2: "Saved in this browser" is told when "Restore them?" goes unanswered, and only then', async () => {
+    const { shell, editor, db } = await edited();
+    await shell.openFile(new File([savedFile], 'a.ns.svg'));
+    await settle();
+    await shell.newDocument();
+    const key = (await db.recentFiles()).find((entry) => entry.name === 'a.ns.svg')?.key ?? '';
+    await db.putBackup({ key, name: 'a.ns.svg', snapshot: snapshotNamed('a'), savedAt: 5 });
+    editor.edit();
+    editor.choices.push('second');
+    // No answer: Esc, or another question in its place.
+    editor.confirm = () => Promise.resolve(null as unknown as boolean);
+    editor.notices.length = 0;
+    editor.levels.length = 0;
+    await shell.openFile(new File([savedFile], 'a.ns.svg'));
+    expect(editor.notices).toEqual(['Saved “Untitled (2)” in this browser.']);
+    expect(editor.levels).toEqual(['info']);
+    await shell.openDocument(newDoc, 'Quicksort.ns.svg');
+    expect(editor.notices).toHaveLength(1);
   });
 });
 
