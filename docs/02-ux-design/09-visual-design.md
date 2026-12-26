@@ -6,7 +6,7 @@ tags:
   - design
   - ux
 status: 초안
-updated: 2026-12-09
+updated: 2026-12-26
 ---
 
 # 시각 디자인
@@ -61,7 +61,7 @@ NS 차트를 읽는 사람이 알고 싶은 것은 조건과 처리입니다. �
 | Event 헤더 | 왼쪽에 솟은 모자 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#e2efdf;border:1px solid #8888;vertical-align:-0.1em"></span> `block.event` |
 | Method 헤더 | 폭 전체에 걸친 낮은 아치 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#ebe7f4;border:1px solid #8888;vertical-align:-0.1em"></span> `block.call` ("호출하는 것과 호출되는 것"이라 같은 색) |
 
-- **빈 분기:** If · Case의 분기에 빈 블록 하나만 있으면 칸 가운데에 `∅`를 `text.muted`로 표시합니다. 저장되는 그림에도 들어가고, 텍스트를 입력하면 사라집니다. 기호는 도형(path)으로 그립니다(2장). 반복의 빈 본문에는 넣지 않습니다. → [[01-requirements#^r-lay|R-LAY-09]], [[ux-decisions#E1. 빈 갈래의 기호|E1]]
+- **빈 분기:** If · Case · 병렬 처리의 분기에 빈 블록 하나만 있으면 칸 가운데에 `∅`를 `text.muted`로 표시합니다. 저장되는 그림에도 들어가고, 텍스트를 입력하면 사라집니다. 기호는 도형(path)으로 그립니다(2장). 반복의 빈 본문에는 넣지 않습니다. → [[01-requirements#^r-lay|R-LAY-09]], [[ux-decisions#E1. 빈 갈래의 기호|E1]]
 - **헤더 모양 "제목처럼":** 문서 설정에서 헤더 모양을 "제목처럼"으로 선택하면 Event 모자와 Method 아치를 그리지 않습니다. 이름을 굵게 쓰고, 그 위에 흐린 작은 텍스트 `Event` · `Method` 라벨(그림 문구의 언어를 따름. 독일어는 `Ereignis` · `Methode` → [[ux-decisions#DL3. 독일어의 머리글 라벨과 새 헤더의 기본 이름|DL3]])을, 아래에 가는 줄 하나를 둡니다. 배경은 칠하지 않습니다(종이 그대로). 헤더는 여전히 블록이라 선택하고 편집할 수 있습니다. 타이포그래피는 4.2절, 치수는 5장에 있습니다. 문서 설정의 위치는 [[01-model]]의 `settings.headStyle`입니다. → [[01-requirements#^r-lay|R-LAY-10]], [[ux-decisions#H1. 머리 모양 제목처럼|H1]]
 
   > [!example] 헤더 모양 설정: "모자 · 아치"(왼쪽)와 "제목처럼"(오른쪽)
@@ -592,7 +592,7 @@ flowchart LR
 
 ### 9.4 움직임
 
-움직임은 두지 않습니다. 접기와 펴기, 펴 보기, 선택은 바로 바뀝니다. 편집기는 키보드로 빠르게 다루는 도구라, 움직임이 입력을 기다리게 해서는 안 됩니다.
+움직임은 두지 않습니다. 접기와 펴기, 펴 보기, 선택은 바로 바뀝니다. 편집기는 키보드로 빠르게 다루는 도구라, 움직임이 입력을 기다리게 해서는 안 됩니다. 예외: 캔버스 포커스 테두리는 0.3초에 걸쳐 사라지고, 보기 모드의 편집하기 버튼은 반짝입니다(둘 다 "움직임 줄이기" 설정에서는 없습니다).
 
 - 상태 표시줄의 알림은 나타날 때 색을 바꾸지 않습니다 → [[ux-decisions#NT1. 상태 표시줄의 알림은 나타날 때 색을 바꾸지 않는다|NT1]]. `info` 알림은 6초 뒤 사라지고, `warn` 알림은 닫거나 다음 알림이 올 때까지 남습니다.
 - 키 힌트는 0.4초를 기다렸다가 한 번에 나타나고 한 번에 사라집니다(서서히 나타나지 않음). 기다리는 것은 키를 잘 아는 사람의 화면이 깜박이지 않게 하려는 것입니다.
