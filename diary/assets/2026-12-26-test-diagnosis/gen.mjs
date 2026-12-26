@@ -14,8 +14,10 @@ const F={
  [E+'dom/inline-editor.ts',['listen','commit']],[E+'ui/view-bar.tsx'],
  ...['context-menu','menu-bar','picker-menu','toolbar','command-palette','modals','dropdown','places-modal'].map(x=>E+'ui/'+x+'.tsx').filter(f=>fs.existsSync(SRC+'/'+f)&&true).map(f=>[f,KEYS])],
  '2B':[]};
+// TARGET=obsidian: the Obsidian shell instead (obsidian.mjs runs it)
+if(process.env.TARGET==='obsidian'){for(const k of Object.keys(F))delete F[k];const O='apps/obsidian/src/';F['3B']=['ns-view.ts','autosave.ts','vault-document-store.ts'].map(f=>[O+f]);F['2B']=[];}
 const walk=(d)=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):[d+'/'+e.name]);
-for(const r of [E,W]) for(const f of walk(SRC+'/'+r.slice(0,-1))) if(/\.tsx?$/.test(f)&&!/\.test\.|test-support|\.d\.ts/.test(f)&&/(notify|notifyMessage|notices\.show|refuse)\(/.test(fs.readFileSync(f,'utf8'))) F['2B'].push([f.slice(SRC.length+1)]);
+if(process.env.TARGET!=='obsidian') for(const r of [E,W]) for(const f of walk(SRC+'/'+r.slice(0,-1))) if(/\.tsx?$/.test(f)&&!/\.test\.|test-support|\.d\.ts/.test(f)&&/(notify|notifyMessage|notices\.show|refuse)\(/.test(fs.readFileSync(f,'utf8'))) F['2B'].push([f.slice(SRC.length+1)]);
 const out=[];let n=0;
 for(const [g,files] of Object.entries(F)) for(const [file,fns] of files){
  const code=fs.readFileSync(SRC+'/'+file,'utf8'); const sf=ts.createSourceFile(file,code,ts.ScriptTarget.Latest,true,file.endsWith('x')?ts.ScriptKind.TSX:ts.ScriptKind.TS);
@@ -33,7 +35,7 @@ for(const [g,files] of Object.entries(F)) for(const [file,fns] of files){
     if(ts.isIfStatement(node)) cond(node.expression);
     else if(ts.isConditionalExpression(node)) cond(node.condition);
     else if(ts.isBinaryExpression(node)&&[K.AmpersandAmpersandToken,K.BarBarToken].includes(node.operatorToken.kind)&&!(function up(p,c){while(p&&(ts.isBinaryExpression(p)&&[K.AmpersandAmpersandToken,K.BarBarToken].includes(p.operatorToken.kind)||ts.isParenthesizedExpression(p))){c=p;p=p.parent;}return p&&((ts.isIfStatement(p)&&p.expression===c)||(ts.isConditionalExpression(p)&&p.condition===c))||false;})(node.parent,node)&&!(ts.isBinaryExpression(node.parent)&&[K.AmpersandAmpersandToken,K.BarBarToken].includes(node.parent.operatorToken.kind))) cond(node);
-    if(ts.isExpressionStatement(node)&&!/^(options\.log|log|this\.#host\.log)\(/.test(node.getText(sf))) add(node,';','statement removed',true);
+    if(ts.isExpressionStatement(node)&&!/^super\(/.test(node.getText(sf))&&!/^(options\.log|log|this\.#host\.log)\(/.test(node.getText(sf))) add(node,';','statement removed',true);
     if(node.kind===K.TrueKeyword&&!ts.isLiteralTypeNode(node.parent)) add(node,'false','true→false');
     if(node.kind===K.FalseKeyword&&!ts.isLiteralTypeNode(node.parent)) add(node,'true','false→true');
     if(g==='4B'&&ts.isStringLiteral(node)&&!ts.isPropertyAssignment(node.parent.parent??node)) add(node,"'x'",'string changed');

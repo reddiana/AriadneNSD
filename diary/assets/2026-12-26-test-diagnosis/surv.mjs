@@ -1,4 +1,4 @@
 import fs from 'node:fs'; import {all,S,SRC} from './lib.mjs'; const g=process.argv[2],f=process.argv[3];
-const r=new Map([0,1,2].flatMap(s=>fs.readFileSync(S+`/results-${s}.jsonl`,'utf8').trim().split('\n').map(JSON.parse)).map(x=>[x.id,x]));
+const r=new Map([0,1,2,'carried'].filter(s=>fs.existsSync(S+`/results-${s}.jsonl`)).flatMap(s=>fs.readFileSync(S+`/results-${s}.jsonl`,'utf8').trim().split('\n').map(JSON.parse)).map(x=>[x.id,x]));
 const by=new Map(); for(const m of all){const x=r.get(m.id); if(m.g!==g||(f&&!m.file.includes(f))||x.res==='killed')continue; const k=m.file+':'+m.line; if(!by.has(k))by.set(k,[]); by.get(k).push((x.res==='survived'?'S':'-')+' '+m.op+(m.stmt?'':' «'+m.text.replace(/\s+/g,' ').slice(0,60)+'»'));}
 let last='';const lines={};for(const [k,v] of by){const i=k.lastIndexOf(':');const file=k.slice(0,i),l=+k.slice(i+1); if(file!==last){console.log('\n# '+file);last=file;} lines[file]??=fs.readFileSync(SRC+file,'utf8').split('\n'); console.log(l+' | '+lines[file][l-1].trim().slice(0,120)); for(const x of v)console.log('      '+x);}
