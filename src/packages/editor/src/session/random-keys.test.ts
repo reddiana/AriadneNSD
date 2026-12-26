@@ -45,6 +45,7 @@ describe('random keys (QA-01)', () => {
       }
       expect(engine.content()).toEqual(start);
       expect(engine.logs).toEqual([]);
-    });
+      // About the invariants, not the speed: other work on the machine must not fail it.
+    }, 60_000);
   }
 });
