@@ -36,9 +36,9 @@ draft: false
 
 자동 검토의 결과는 "Failed"이고 오류는 하나입니다: `src/apps/web/doc-shots/support.ts`의 `no-console`을 끄는 주석. 신청 전에 저장소 전체를 본 검사에 이 규칙을 넣지 않아 놓쳤습니다. 같은 주석을 저장소에서 모두 없애고 `src/eslint.config.js`에서 끄도록 고쳤습니다. 빌드 검증은 맨 위에 `package.json`이 없어 돌지 않았지만 추천(Recommendation)이라 막지 않습니다.
 
-1. `0.2.1`의 Release를 냅니다. 자동으로 다시 검토됩니다.
-2. 오류가 없으면 메인테이너가 공개를 허락하고, Publish를 누릅니다. id `ariadne-nsd`는 바꿀 수 없습니다.
-3. Edit listing에 긴 설명 · 분류 · 결제 · 스크린숏을 넣습니다. 스크린숏은 아직 찍지 않았습니다.
+1. (됨) `0.2.1`의 Release. 자동 검토가 오류 없이 끝났습니다("Completed").
+2. (됨) Edit listing: 긴 설명, 분류(Drawing · Visualization · Code), Free, 스크린숏 다섯 장, 아이콘. 아이콘은 그림을 올릴 수 없고 준비된 것(Lucide)에서 고르게 되어 있어, NS 차트와 닮은 `panels-top-left`로 했습니다.
+3. 메인테이너가 공개를 허락하고, Publish를 누릅니다. id `ariadne-nsd`는 바꿀 수 없습니다.
 4. 등록되면 README와 사용법의 설치 설명을 커뮤니티 플러그인에서 설치하는 것으로 바꿉니다.
 
 막지 않는 추천으로, Release 파일의 출처 증명(GitHub artifact attestation)과 맨 위의 `package.json`이 있습니다.
@@ -104,14 +104,16 @@ GitHub Release `0.1.0`의 `main.js`를 그대로 받아, Obsidian 대신 테스�
 
 ## 신청에 넣을 글 (초안)
 
-양식이 신청할 때 받는 것은 저장소 주소와 Owner뿐입니다. 짧은 설명은 `manifest.json`에서 오고, 긴 설명 · 분류 · 결제 · 스크린숏은 관리 화면의 Edit listing에서 넣습니다. 분류의 선택지는 로그인해야 보여 확인하지 못했습니다.
+양식이 신청할 때 받는 것은 저장소 주소와 Owner뿐입니다. 짧은 설명은 `manifest.json`에서 오고, 긴 설명 · 분류 · 결제 · 스크린숏은 관리 화면의 Edit listing에서 넣습니다. 분류는 정해진 목록에서 3개까지 고릅니다.
 
 | 칸 | 넣을 값 |
 | --- | --- |
 | GitHub repository URL | `https://github.com/reddiana/AriadneNSD` |
 | Owner | 본인(조직 아님) |
 | Payment type | Free |
-| Screenshots | 데스크톱 1200×800, 5장까지. 새 버전의 화면으로 찍음 |
+| Categories | Drawing(대표), Visualization, Code |
+| Icon | `panels-top-left`, 빨강 |
+| Screenshots | 데스크톱 1200×800, 5장까지. `chronicles/promotion/assets/`의 `obsidian-listing-1`부터 `5`까지(플러그인 0.2.1, Obsidian 1.16.2, 예시 볼트) |
 
 **짧은 설명** (`manifest.json`의 `description`, 168자)
 
