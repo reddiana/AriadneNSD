@@ -308,6 +308,12 @@ describe('the shell asks through the editor (03-editor 6 additions)', () => {
     });
   });
 
+  it('T-3710: 03-editor 2.7: a shell message without a kind is a notice that goes away', () => {
+    const { handle } = make();
+    handle.notify('Copied.');
+    expect(handle.chromeState().notice).toMatchObject({ message: 'Copied.', level: 'info' });
+  });
+
   it('T-0371: 06-web 2: confirm shows a dialog and resolves with the answer', async () => {
     const { handle } = make();
     const answer = handle.confirm('Restore them?', { confirm: 'Restore' });
