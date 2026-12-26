@@ -23,15 +23,18 @@ export type WriteResult =
       readonly message?: Message;
     };
 
-/** Where a document lives: a file, or a document kept in this browser (R-WEB-09). */
-export type DocumentPlace = 'file' | 'browser';
+/**
+ * What a document is, by its original place (11-documents-and-files, ADR-0067): `new` was never
+ * saved, `file` is a file, `browser` is kept in this browser (R-WEB-09).
+ */
+export type DocumentKind = 'new' | 'file' | 'browser';
 
 /** One document's reading and writing, implemented by the shell (03-editor 6). */
 export type DocumentStore = {
   readonly name: string;
   readonly canWriteInPlace: boolean;
   /** `browser`: the editor shows a "Browser" chip next to the name (UX BS2). */
-  readonly place?: DocumentPlace;
+  readonly kind: DocumentKind;
   read(): Promise<string>;
   write(svg: string): Promise<WriteResult>;
   writeAs(svg: string, suggestedName: string): Promise<WriteResult>;
@@ -45,8 +48,8 @@ export type SettingsStore = {
   onChange(listener: (key: string) => void): () => void;
 };
 
-/** Why a document is view only: another tab holds the file (06-web 2). */
-export type ReadOnlyReason = 'otherTab';
+/** Why a document is view only: view mode (R-WEB-06), or another tab holds it (06-web 2). */
+export type ReadOnlyReason = 'view' | 'otherTab';
 
 /** What the shell gives `open` (03-editor 6). */
 export type OpenedDocument = {

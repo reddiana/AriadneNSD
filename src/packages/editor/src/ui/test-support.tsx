@@ -77,7 +77,7 @@ export function fakeEngine(
     dirty: false,
     readOnly: false,
     revision: 0,
-    place: 'file',
+    kind: 'file',
   };
   let chrome: ChromeState = {
     selection: null,

@@ -592,7 +592,7 @@ type SaveFonts = () => Promise<{ subsetter: Subsetter; ttf: Uint8Array }>;  // �
 interface DocumentStore {
   readonly name: string;                         // 파일 이름 (화면의 "예제.ns.svg"). 다른 이름으로 저장하면 바뀐다
   readonly canWriteInPlace: boolean;             // 원래 파일에 쓸 수 있는가 (웹의 Firefox · Safari는 false)
-  readonly place?: 'file' | 'browser';           // 문서가 사는 곳. 'browser'면 이름 옆에 "브라우저" 딱지 (웹의 브라우저 문서 → 06-web 1.3). 없으면 파일
+  readonly kind: DocumentKind;                   // 문서의 종류. 'browser'면 이름 옆에 "브라우저" 딱지 (웹의 브라우저 문서 → 06-web 1.3)
   read(): Promise<string>;                       // .ns.svg 문자열
   write(svg: string): Promise<WriteResult>;      // 원래 자리에. 못 쓰면 셸이 내려받기 등으로 대신한다
   writeAs(svg: string, suggestedName: string): Promise<WriteResult>;
@@ -651,8 +651,9 @@ interface EditorHandle {
   popupAnchor(): { x: number; y: number; top: number };  // 키보드로 여는 팝업의 위치(페이지 좌표): 선택한 것의 바로 아래, 선택이 없으면 캔버스의 왼쪽 위. top은 선택의 위쪽 끝으로, 아래에 공간이 없는 팝업은 이 위로 뒤집는다
   dispose(): void;
 }
-type DocStatus = { name: string; dirty: boolean; readOnly: boolean; readOnlyReason?: ReadOnlyReason; revision: number; place: 'file' | 'browser' };  // readOnlyReason: 셸이 알린 까닭(보기만 할 때만). revision: 내용 · 뷰 상태가 바뀔 때마다 1씩 오름. place: store의 place
-type ReadOnlyReason = 'otherTab';               // 다른 탭이 같은 문서를 편집하고 있음 (웹 → 06-web 2)
+type DocStatus = { name: string; dirty: boolean; readOnly: boolean; readOnlyReason?: ReadOnlyReason; revision: number; kind: DocumentKind };  // readOnlyReason: 셸이 알린 까닭(보기만 할 때만). revision: 내용 · 뷰 상태가 바뀔 때마다 1씩 오름. kind: store의 kind
+type DocumentKind = 'new' | 'file' | 'browser';   // 한 번도 저장하지 않은 문서 · 파일 문서 · 브라우저 문서 (→ 06-web 1.8)
+type ReadOnlyReason = 'view' | 'otherTab';      // 보기 모드(웹 → 06-web 3) · 다른 탭이 같은 문서를 편집하고 있음(웹 → 06-web 2)
 type ChromeState = {
   selection: Message | null;                     // 선택한 것 ("If 블록", "블록 3개")
   notice: Notice | null;                         // 상태 표시줄의 알림 { id, message, level: 'info' | 'warn' }
@@ -782,9 +783,7 @@ sequenceDiagram
 
 - 웹: 같은 파일을 다른 탭이 편집하고 있으면 셸이 까닭과 함께 `setReadOnly(true, 'otherTab')`를 호출합니다(처음 열 때는 `open`의 `readOnly` · `readOnlyReason`). 그 탭이 닫히면 `false`로 되돌리고 알립니다 → [[06-web#2. 로컬 백업과 자동 저장]]
 - 메뉴 바 오른쪽(이름 뒤)과 상태 표시줄 오른쪽에 "보기만 하는 중"을 둡니다. 까닭이 `otherTab`이면(`DocStatus.readOnlyReason`) 메뉴 바의 라벨은 "보기만 하는 중 · 다른 탭에서 편집 중"이고 툴팁은 "그 탭을 닫으면 여기서 편집할 수 있습니다."입니다 → [[ux-decisions#RO1. 다른 탭이 편집 중일 때의 보기만 하는 중|RO1]]
-- 읽기 전용의 이유는 `ReadOnlyReason = 'view' | 'otherTab'`입니다. `view`는 보기 모드(공유 링크로 연 문서 → [[06-web#3. 공유 URL과 보기 모드]]), `otherTab`은 다른 탭이 편집 중인 문서입니다. 메뉴 바의 라벨, 편집하기 버튼, 말풍선이 이 값에서 나옵니다.
-
-> [!info] 미완성: 지금의 `ReadOnlyReason`은 `'otherTab'` 하나입니다. 보기 모드는 이유 없이 셸의 `isViewing`과 `EditorApp`의 `viewMode`로 표현합니다 → [[0067-interaction-concepts-as-types|ADR-0067]]
+- 읽기 전용의 이유는 `ReadOnlyReason = 'view' | 'otherTab'`입니다. `view`는 보기 모드(공유 링크로 연 문서 → [[06-web#3. 공유 URL과 보기 모드]]), `otherTab`은 다른 탭이 편집 중인 문서입니다. 메뉴 바의 라벨은 `DocStatus`의 이 값에서 나옵니다. 보기 막대(편집하기 버튼)는 셸이 `EditorApp`의 `viewMode`로 요청하고, 셸은 이 값이 `view`인지로 판단합니다 → [[0067-interaction-concepts-as-types|ADR-0067]]
 
 ### 6.5 주변 UI와 셸의 계약
 

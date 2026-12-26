@@ -198,7 +198,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
     readOnly: session.state.readOnly,
     ...(session.state.readOnly && readOnlyReason !== undefined ? { readOnlyReason } : {}),
     revision: session.state.revision,
-    place: store.place ?? 'file',
+    kind: store.kind,
   });
   const statusListeners = new Set<(s: DocStatus) => void>();
   let lastStatus = status();
@@ -210,7 +210,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
       next.readOnly !== lastStatus.readOnly ||
       next.readOnlyReason !== lastStatus.readOnlyReason ||
       next.revision !== lastStatus.revision ||
-      next.place !== lastStatus.place
+      next.kind !== lastStatus.kind
     ) {
       lastStatus = next;
       for (const listener of [...statusListeners]) {

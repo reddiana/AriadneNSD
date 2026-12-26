@@ -16,11 +16,8 @@ export interface DocumentStore {
   readonly name: string;
   /** Whether the original file can be written (false in Firefox and Safari on the web). */
   readonly canWriteInPlace: boolean;
-  /**
-   * Addition: where the document lives when it is not a file. `browser`: a document kept in this
-   * browser (R-WEB-09); the UI shows a chip next to its name. Absent: a file.
-   */
-  readonly place?: DocumentPlace;
+  /** What the document is now. `browser`: the UI shows a chip next to its name (UX BS2). */
+  readonly kind: DocumentKind;
   read(): Promise<string>;
   /** Writes to the original place. If it cannot, the shell does something else (download). */
   write(svg: string): Promise<WriteResult>;
@@ -41,8 +38,11 @@ export type WriteResult =
       readonly message?: Message;
     };
 
-/** Where a document lives: a file, or a document kept in this browser (R-WEB-09). */
-export type DocumentPlace = 'file' | 'browser';
+/**
+ * What a document is, by its original place (11-documents-and-files, ADR-0067): `new` was never
+ * saved, `file` is a file, `browser` is kept in this browser (R-WEB-09).
+ */
+export type DocumentKind = 'new' | 'file' | 'browser';
 
 /** The user settings the shell keeps (03-editor 6). Reading is synchronous. */
 // eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- a contract the shell implements (coding guide 4)
@@ -55,8 +55,11 @@ export interface SettingsStore {
   onChange(listener: (key: string) => void): () => void;
 }
 
-/** Why a document is view only, when the shell knows: another tab holds the file (06-web 2). */
-export type ReadOnlyReason = 'otherTab';
+/**
+ * Why a document is view only: opened from a share link in view mode (R-WEB-06), or another tab
+ * holds it (06-web 2).
+ */
+export type ReadOnlyReason = 'view' | 'otherTab';
 
 /** A document to open (03-editor 6). */
 export type OpenedDocument = {
@@ -236,8 +239,8 @@ export type DocStatus = {
   readonly readOnlyReason?: ReadOnlyReason;
   /** Grows by one whenever the content or the view state changes. */
   readonly revision: number;
-  /** Addition: the store's `place` (`file` when it has none). */
-  readonly place: DocumentPlace;
+  /** Addition: the store's `kind`. */
+  readonly kind: DocumentKind;
 };
 
 /** A short message in the status bar (03-editor 3: "막지 않고 알린다"). */

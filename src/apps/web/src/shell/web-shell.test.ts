@@ -1242,8 +1242,8 @@ describe('web shell: share links and view mode (R-WEB-05, R-WEB-06)', () => {
     expect(editor.opened.at(-1)).toMatchObject({ text: null, readOnly: true });
     expect(editor.opened.at(-1)?.doc?.content).toEqual(newDoc.content);
     expect(editor.status()).toMatchObject({ name: 'Shared.ns.svg', readOnly: true, dirty: false });
-    // A link in view mode is not locked by another tab, so there is no reason to tell (BUG-18).
-    expect(editor.status().readOnlyReason).toBeUndefined();
+    // The reason is view mode, not another tab (BUG-18).
+    expect(editor.status().readOnlyReason).toBe('view');
     expect(shell.isViewing()).toBe(true);
     expect(heard.at(-1)).toBe(true);
     // The backup is kept for another time.
@@ -1417,7 +1417,7 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     const [saved] = await db.documents();
     expect(saved).toMatchObject({ name: 'Merge Sort', text: editor.file, savedAt: 1000 });
     expect(saved?.size).toBe(new TextEncoder().encode(editor.file).length);
-    expect(editor.opened.at(-1)?.store.place).toBe('browser');
+    expect(editor.opened.at(-1)?.store.kind).toBe('browser');
     expect(titles.at(-1)).toBe('Merge Sort – AriadneNSD');
     await settle();
     expect(editor.commands.specs.get('file.recent.1')?.title).toBe('Merge Sort (Browser)');
@@ -1524,7 +1524,7 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     await shell.openFromPicker();
     expect(placeRequests[0]).toMatchObject({ mode: 'open', side: 'computer', currentKey: null });
     expect(editor.opened.at(-1)?.text).toBe(savedFile);
-    expect(editor.opened.at(-1)?.store.place).toBe('browser');
+    expect(editor.opened.at(-1)?.store.kind).toBe('browser');
     expect(editor.status().name).toBe('Merge Sort');
     expect(settings.get(placeSideKey)).toBe('browser');
     placeAnswers.push(null);
@@ -1596,7 +1596,7 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     expect(await db.documents()).toEqual([]);
     const reopened = editor.opened.at(-1);
     expect(reopened?.restored).toBe('{"snapshot":true}');
-    expect(reopened?.store.place).toBe('file');
+    expect(reopened?.store.kind).toBe('new');
     expect(reopened?.store.name).toBe('Merge Sort.ns.svg');
     expect(editor.status().dirty).toBe(true);
     expect(editor.notices.at(-1)).toContain('“Merge Sort” was deleted from this browser.');
@@ -1756,7 +1756,7 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     const { shell, editor } = setup({ db, confirm: true });
     await shell.start(editor);
     expect(editor.opened.at(-1)?.restored).toBe(snapshotNamed('edited'));
-    expect(editor.opened.at(-1)?.store.place).toBe('browser');
+    expect(editor.opened.at(-1)?.store.kind).toBe('browser');
   });
 
   it('T-0957 · R-WEB-09: a browser document open in another tab is view only here', async () => {

@@ -75,11 +75,11 @@ export type ShellState = {
   /** Recent files that could not be found when opened. */
   readonly missingKeys: Set<string>;
   lastRevision: number;
-  isReadOnly: boolean;
-  /** Why it is view only, when another tab holds the file (a share link has no reason to tell). */
-  readOnlyReason: ReadOnlyReason | undefined;
-  /** View mode (R-WEB-06): a share link's document, read only, without the editing UI. */
-  isViewing: boolean;
+  /**
+   * Why the document is view only, or `null` when it can be edited. `view`: a share link's
+   * document in view mode, without the editing UI (R-WEB-06).
+   */
+  readOnlyReason: ReadOnlyReason | null;
   /** A notice to show after the next document opens (it empties the status bar). */
   pendingNotice: string | null;
   /** US1 "Save in Browser": the next save goes to this browser without the modal. */

@@ -576,12 +576,12 @@ C&C 뷰에 상자가 따로 없는 것이 셋입니다. C&C 뷰는 실행 중에
 | 텍스트 필드의 표 | `editor`의 `session/fields`: 값의 표(`fieldRules`)와 접근자(`fieldOfSelection` · `createdField` · `fieldText` · `writeField`). 비웠을 때의 규칙은 `core`의 편집 명령에 있고 `writeField`가 호출한다 | 요소 하나 |
 | 상태(S1 ~ S4) | 지금은 값이 네 곳(`EditorState`, 주변 UI의 상태, 엔진의 `dialog` · `picker`, `dom/`의 드래그 객체)에 있고 `Esc`와 키를 받는 곳은 DOM 포커스로 성립한다. 읽는 값 하나(`Interaction`)를 둔다 → [[03-editor#2.6 조작 상태]] | 미완성 |
 | 알림의 종류(F1 ~ F4) | 지금은 호출하는 곳마다 `level`을 정한다. 문구 키의 접두어에서 `level`을 파생하는 함수 하나를 둔다 → [[03-editor#2.7 알림의 종류]] | 미완성 |
-| 문서의 종류와 읽기 전용의 이유 | 지금은 셸의 `isNew` · `place`의 조합과 `isViewing`으로 판단한다. 셸이 `DocumentKind`와 `ReadOnlyReason`을 제공한다 → [[06-web#1.8 문서의 종류]], [[03-editor#6.4 읽기 전용]] | 미완성 |
+| 문서의 종류와 읽기 전용의 이유 | 셸의 `DocumentStore.kind`(`DocumentKind`)와 `ReadOnlyReason`. 웹 셸은 문서의 원래 위치에서 종류를 파생하고, 보기 모드도 이유 하나(`view`)로 가진다 → [[06-web#1.8 문서의 종류]], [[03-editor#6.4 읽기 전용]] | 요소 하나 |
 | 수식 키의 뜻(E3) | `editor`의 `ui/command-ids`: 수식 키를 삽입 방식으로 바꾸는 `insertModeOf`와 방식을 명령 id로 바꾸는 `commandFor`. 툴바와 컨텍스트 메뉴가 함께 쓴다 → [[03-editor#5.4 삽입 방식]] | 요소 하나 |
 
 "요소 하나"인 개념은 구성 요소 하나로 구현되었습니다. 요소와 컨테이너, C1, C2는 컨테이너 트리 · 선택의 사슬 · 명령의 표 · 위치의 타입으로(→ [[0054-command-target-resolution|ADR-0054]]), 블록 종류의 표는 블록 종류 기술자와 키 · 툴바 표로(→ [[0055-block-kind-descriptor|ADR-0055]]), 텍스트 필드와 C3 · C4는 `editor`의 필드의 모듈과 `commit`의 기본 규칙으로 맞췄습니다(→ [[0056-field-table-and-commit-defaults|ADR-0056]]). 구현하는 곳은 [[03-editor#3.5 조작 규칙의 표를 구현하는 곳]], 근거와 남은 일은 [[interaction-abstraction-review]]와 [[backlog#조작 규칙과 설계의 추상화]]에 있습니다.
 
-> [!info] 미완성: 표의 "미완성" 셋(상태, 알림의 종류, 문서의 종류와 읽기 전용의 이유)은 설계만 정했고 코드는 아직 여러 곳에 나뉘어 있습니다 → [[0067-interaction-concepts-as-types|ADR-0067]]
+> [!info] 미완성: 표의 "미완성" 둘(상태, 알림의 종류)은 설계만 정했고 코드는 아직 여러 곳에 나뉘어 있습니다 → [[0067-interaction-concepts-as-types|ADR-0067]]
 
 ## 5. 주요 흐름
 

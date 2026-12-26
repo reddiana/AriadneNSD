@@ -38,6 +38,7 @@ export function perfDocumentStore(name: string): DocumentStore {
   return {
     name,
     canWriteInPlace: false,
+    kind: 'new',
     read: () => Promise.resolve(''),
     write: () => Promise.resolve(notSaved),
     writeAs: () => Promise.resolve(notSaved),

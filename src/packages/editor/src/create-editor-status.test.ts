@@ -49,18 +49,18 @@ afterEach(() => {
 });
 
 describe('the status told to the shell', () => {
-  it('T-3666 · 03-editor 6.2: opening a document, or saving it to another place, tells the new name, place and read-only once', async () => {
+  it('T-3666 · 03-editor 6.2: opening a document, or saving it to another place, tells the new name, kind and read-only once', async () => {
     const { handle, store, during } = make();
     const text = await handle.serialize();
 
     const other = memoryStore('other.ns.svg');
     const opened = await during(() => handle.open({ store: other, text }));
     expect(opened).toEqual([handle.status()]);
-    expect(opened[0]).toMatchObject({ name: 'other.ns.svg', place: 'file', readOnly: false });
+    expect(opened[0]).toMatchObject({ name: 'other.ns.svg', kind: 'file', readOnly: false });
 
     const held = await during(() =>
       handle.open({
-        store: { ...other, place: 'browser' },
+        store: { ...other, kind: 'browser' },
         text,
         readOnly: true,
         readOnlyReason: 'otherTab',
@@ -68,7 +68,7 @@ describe('the status told to the shell', () => {
     );
     expect(held).toEqual([handle.status()]);
     expect(held[0]).toMatchObject({
-      place: 'browser',
+      kind: 'browser',
       readOnly: true,
       readOnlyReason: 'otherTab',
     });
@@ -81,7 +81,7 @@ describe('the status told to the shell', () => {
     // Saving a clean document changes only where it lives: the name alone, then the place alone.
     const saveTo = async (change: {
       readonly name?: string;
-      readonly place?: 'browser';
+      readonly kind?: 'browser';
     }): Promise<DocStatus[]> => {
       let isWritten = false;
       store.writeAs = () => {
@@ -103,10 +103,10 @@ describe('the status told to the shell', () => {
     };
     const renamed = await saveTo({ name: 'copy.ns.svg' });
     expect(renamed).toEqual([handle.status()]);
-    expect(renamed[0]).toMatchObject({ name: 'copy.ns.svg', place: 'file' });
-    const moved = await saveTo({ place: 'browser' });
+    expect(renamed[0]).toMatchObject({ name: 'copy.ns.svg', kind: 'file' });
+    const moved = await saveTo({ kind: 'browser' });
     expect(moved).toEqual([handle.status()]);
-    expect(moved[0]).toMatchObject({ name: 'copy.ns.svg', place: 'browser' });
+    expect(moved[0]).toMatchObject({ name: 'copy.ns.svg', kind: 'browser' });
     expect(await saveTo({})).toEqual([]);
   });
 

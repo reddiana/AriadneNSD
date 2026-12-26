@@ -190,8 +190,9 @@ export function createBrowserDocuments(
 
   /** Refreshes the name and chip in the editor after the store changed under it. */
   function refreshStatus(): void {
-    // setReadOnly emits the status again, which reads the store's name and place.
-    state.editor?.setReadOnly(state.isReadOnly, state.readOnlyReason);
+    // setReadOnly emits the status again, which reads the store's name and kind.
+    const { readOnlyReason } = state;
+    state.editor?.setReadOnly(readOnlyReason !== null, readOnlyReason ?? undefined);
   }
 
   async function renameBrowserDocument(key: string): Promise<void> {
@@ -296,7 +297,7 @@ export function createBrowserDocuments(
     await db.forgetRecent(key);
     state.recent = await db.recentFiles();
     deps.registerRecent();
-    if (state.store.key !== key || state.store.place !== 'browser') {
+    if (state.store.key !== key || state.store.kind !== 'browser') {
       await db.deleteBackup(key);
       return;
     }

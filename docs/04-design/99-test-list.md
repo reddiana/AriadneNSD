@@ -19,14 +19,14 @@ status: 생성됨
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 513 | - | 565 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 393 | - | 430 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 89 | 205 | - | 317 |
-| [[#5. 파일\|파일]] | 15 | 226 | 322 | - | 563 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 90 | 205 | - | 318 |
+| [[#5. 파일\|파일]] | 15 | 227 | 322 | - | 564 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 22 | 30 | - | 52 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 23 | - | 23 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 205 | - | 207 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 87 | 408 | 1744 | 5 | 2244 |
+| 합계 | 87 | 410 | 1744 | 5 | 2246 |
 
 ## 읽는 법
 
@@ -1856,7 +1856,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 38개, 테스트 317개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 38개, 테스트 318개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -2011,13 +2011,14 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [통합] `packages/editor/src/ui/insert-modifiers.test.tsx`
 
-10-screen-layout "진입점"의 규칙 E3. Vitest + happy-dom · 테스트 3개.
+10-screen-layout "진입점"의 규칙 E3. Vitest + happy-dom · 테스트 4개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-3670 | 수식 키를 누른 채 클릭하면 툴바와 띠에서 같은 명령을 실행한다 | [[ux-decisions\|UX W2]], [[ux-decisions\|UX CM2]] |
 | T-3671 | 수식 키를 누르는 동안 띠가 보이는 표시는 클릭이 실행할 명령의 것이다 | [[ux-decisions\|UX CM2]] |
 | T-3672 | 감싸지 못하는 블록은 Ctrl · Cmd에서 아래에 삽입된다. 툴바 · 띠 · 삽입될 위치의 표시가 같다 | [[ux-decisions\|UX W2]] |
+| T-3698 | one function gives the mode of the keys, one the command of a kind in that mode | [[ux-decisions\|UX W2]] |
 
 ^t-packages-editor-src-ui-insert-modifiers-test-tsx
 
@@ -2519,7 +2520,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 59개, 테스트 563개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 59개, 테스트 564개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2565,7 +2566,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [통합] `apps/web/src/files/web-document-store.test.ts`
 
-웹 문서 저장소 · 웹 문서 저장소: Chromium · 웹 문서 저장소: 다른 브라우저 · 웹 문서 저장소: 브라우저 문서(R-WEB-09). Vitest · 테스트 29개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]].
+웹 문서 저장소 · 웹 문서 저장소: Chromium · 웹 문서 저장소: 다른 브라우저 · 웹 문서 저장소: 브라우저 문서(R-WEB-09). Vitest · 테스트 30개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2591,6 +2592,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0690 | 06-web 1: 취소한 "다른 이름으로 내려받기"는 아무것도 바꾸지 않는다 | - |
 | T-0691 | 실패한 내려받기는 실패한 저장이다 | - |
 | T-0692 | 새 문서에는 읽을 파일이 없다 | - |
+| T-3699 | the kind of a document comes from where it lives (11-documents-and-files) | [[01-requirements#^r-web\|R-WEB-02]] |
 | T-0936 | 브라우저 문서는 그 문서 키로 브라우저에 저장되고 자동 저장된다 | [[ux-decisions\|UX BS2]] |
 | T-0937 | 다른 이름으로 저장은 어디에 저장할지 묻고, 이 브라우저를 고르면 받은 키로 문서를 옮긴다 | [[ux-decisions\|UX BS1]] |
 | T-0938 | 이 컴퓨터로 다른 이름으로 저장하면 내려받고, 창을 닫으면 취소한다 | [[ux-decisions\|UX BS1]] |
@@ -2611,7 +2613,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-3631 | 파일 문서: 저장은 그 파일에 쓰고, 떠날 때 묻지 않고, 자동 저장한다 | [[01-requirements#^r-web\|R-WEB-02]] |
 | T-3632 | 파일에 쓸 수 없는 브라우저의 파일 문서: 저장은 내려받고, 떠날 때 묻지 않고, 자동 저장하지 않는다 | [[01-requirements#^r-web\|R-WEB-02]] |
 | T-3633 | 브라우저 문서(파일에 쓸 수 있음: %s): 저장과 자동 저장이 이 브라우저에 쓰고, 떠날 때 묻지 않는다 | [[01-requirements#^r-web\|R-WEB-09]], [[ux-decisions\|UX BS2]] |
-| T-3634 | 보기 모드의 공유 링크는 이유 없는 읽기 전용이다. 편집 · 로컬 백업 · 자동 저장이 없고, 떠날 때 묻지 않는다 | [[01-requirements#^r-web\|R-WEB-06]] |
+| T-3634 | a share link in view mode is read only because of view mode: no edit, backup or auto save, and leaving does not ask | [[01-requirements#^r-web\|R-WEB-06]] |
 | T-3635 | 다른 탭이 편집 중인 파일은 그 탭이 놓을 때까지 읽기 전용이고 이유를 알린다 | [[01-requirements#^r-web\|R-WEB-02]], [[ux-decisions\|UX RO1]] |
 | T-3636 | 공유 링크를 편집해 이 %s에 저장하면 다음 편집부터 자동 저장한다 | [[ux-decisions\|UX SH4]] |
 | T-3637 | 자동 저장은 읽기 전용 문서를 쓰지 않는다. 복원한 편집이 있어도 같다 | [[01-requirements#^r-web\|R-WEB-02]] |
@@ -2781,7 +2783,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3666 | 03-editor 6.2: 문서를 열거나 다른 위치에 저장하면 새 이름 · 위치 · 읽기 전용을 한 번 알린다 | - |
+| T-3666 | 03-editor 6.2: opening a document, or saving it to another place, tells the new name, kind and read-only once | - |
 | T-3667 | 03-editor 6.4: 읽기 전용이나 그 이유가 바뀌면 한 번 알리고, 같은 값이면 알리지 않는다 | - |
 | T-3668 | 03-editor 6.2: 저장 안 됨이 바뀌면 한 번 알리고, 바뀌지 않았거나 구독을 해제한 뒤에는 알리지 않는다 | - |
 

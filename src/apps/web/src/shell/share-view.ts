@@ -5,6 +5,7 @@
 import type { Doc } from '@ariadne-nsd/core';
 import { parseModel } from '@ariadne-nsd/core';
 
+import type { ReadOnlyReason } from '../editor-contract';
 import { documentFileName } from '../files/file-name';
 import type { ShareLinkFailure } from '../files/share-link';
 import { readShareLink } from '../files/share-link';
@@ -24,7 +25,8 @@ export type ShareViewDeps = Pick<Opening, 'switchTo' | 'mayLeave'> & {
 };
 
 export type ShareView = {
-  readonly setViewing: (next: boolean) => void;
+  /** Whether and why the document is view only; view mode starts and ends with `view`. */
+  readonly setReadOnlyReason: (reason: ReadOnlyReason | null) => void;
   /** Hears when view mode starts or ends. Returns the unsubscribe. */
   readonly onViewMode: (listener: (isViewing: boolean) => void) => () => void;
   /** Tells every listener whether view mode is on, changed or not. */
@@ -48,13 +50,11 @@ export function createShareView(ctx: ShellContext, deps: ShareViewDeps): ShareVi
   const { options, state, text, notices } = ctx;
   const viewListeners = new Set<(isViewing: boolean) => void>();
 
-  function setViewing(next: boolean): void {
-    if (next === state.isViewing) {
-      return;
-    }
-    state.isViewing = next;
-    for (const listener of [...viewListeners]) {
-      listener(next);
+  function setReadOnlyReason(reason: ReadOnlyReason | null): void {
+    const wasViewing = state.readOnlyReason === 'view';
+    state.readOnlyReason = reason;
+    if (wasViewing !== (reason === 'view')) {
+      tellViewMode();
     }
   }
 
@@ -67,7 +67,7 @@ export function createShareView(ctx: ShellContext, deps: ShareViewDeps): ShareVi
 
   function tellViewMode(): void {
     for (const listener of [...viewListeners]) {
-      listener(state.isViewing);
+      listener(state.readOnlyReason === 'view');
     }
   }
 
@@ -156,15 +156,13 @@ export function createShareView(ctx: ShellContext, deps: ShareViewDeps): ShareVi
 
   function startEditing(): void {
     const { editor } = state;
-    if (!state.isViewing || editor === null) {
+    if (state.readOnlyReason !== 'view' || editor === null) {
       return;
     }
-    setViewing(false);
     // A share link's document has a key of its own, so no other tab holds it.
-    state.isReadOnly = false;
-    state.readOnlyReason = undefined;
+    setReadOnlyReason(null);
     editor.setReadOnly(false);
-    if (state.store.isNew) {
+    if (state.store.kind === 'new') {
       // The link has left the address bar, so the document is only on the screen (UX UM2, BUG-28):
       // unsaved, and in the backup at once, for a reload right after. (Save As in view mode has
       // already put it somewhere.)
@@ -175,7 +173,7 @@ export function createShareView(ctx: ShellContext, deps: ShareViewDeps): ShareVi
   }
 
   return {
-    setViewing,
+    setReadOnlyReason,
     onViewMode,
     tellViewMode,
     readShared,

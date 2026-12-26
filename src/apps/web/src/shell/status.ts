@@ -1,5 +1,5 @@
 // Status: the window title, the local backup and auto save (03-editor 6.2). Any shell needs
-// this (common candidate); only "can it write" reads the web store's place and handle.
+// this (common candidate); only "can it write" reads the web store's kind and handle.
 
 import { openSvgFile, serializeModelJson } from '@ariadne-nsd/core';
 
@@ -76,10 +76,21 @@ export function createStatus(ctx: ShellContext, deps: StatusDeps): Status {
     return windowTitle(status.name, status.dirty, appName);
   }
 
+  /** Whether the document has an original place that auto save can write to (06-web 2). */
+  function canAutosaveKind(): boolean {
+    const { kind, handle } = state.store;
+    switch (kind) {
+      case 'new':
+        return false;
+      case 'file':
+        return options.canWriteInPlace && handle !== null;
+      case 'browser':
+        return true;
+    }
+  }
+
   function isAutosaveOn(): boolean {
-    const canWrite =
-      state.store.place === 'browser' || (options.canWriteInPlace && state.store.handle !== null);
-    return canWrite && settings.get<boolean>(autosaveSettingKey) !== false;
+    return canAutosaveKind() && settings.get<boolean>(autosaveSettingKey) !== false;
   }
 
   function writeBackup(): void {
@@ -103,7 +114,12 @@ export function createStatus(ctx: ShellContext, deps: StatusDeps): Status {
 
   async function autosaveOnce(): Promise<AutosaveOutcome> {
     const { editor, store } = state;
-    if (editor === null || !editor.status().dirty || state.isReadOnly || !isAutosaveOn()) {
+    if (
+      editor === null ||
+      !editor.status().dirty ||
+      state.readOnlyReason !== null ||
+      !isAutosaveOn()
+    ) {
       return 'skipped';
     }
     if (!(await store.canAutosave())) {

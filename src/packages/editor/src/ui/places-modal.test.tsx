@@ -261,7 +261,7 @@ describe('the place chip and the fourth button', () => {
     renderApp(engine);
     expect(screen.getByTestId('file-name').textContent).toBe('example.ns.svg');
     act(() => {
-      engine.setStatus({ name: 'Merge Sort', place: 'browser' });
+      engine.setStatus({ name: 'Merge Sort', kind: 'browser' });
     });
     expect(screen.getByTestId('file-name').textContent).toBe('Merge SortBrowser');
   });

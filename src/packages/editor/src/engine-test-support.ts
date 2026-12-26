@@ -117,6 +117,7 @@ export function memoryStore(
   const store = {
     name,
     canWriteInPlace,
+    kind: 'file' as const,
     written: [] as string[],
     result: null as WriteResult | null,
     read: () => Promise.resolve(store.written.at(-1) ?? ''),

@@ -18,14 +18,10 @@ import { expect, it } from 'vitest';
 import { wrapKinds } from '../../../packages/editor/src/block-kind-ui';
 import { editorCommands } from '../../../packages/editor/src/commands/editor-commands';
 import { korean as editorKorean } from '../../../packages/editor/src/i18n/messages.ko';
-import { uiCommandIds } from '../../../packages/editor/src/ui/command-ids';
+import { commandFor, uiCommandIds } from '../../../packages/editor/src/ui/command-ids';
 import type { CommandView } from '../../../packages/editor/src/ui/command-view';
 import { defaultFormatter, viewCommands } from '../../../packages/editor/src/ui/command-view';
-import {
-  contextMenuModel,
-  stripCommandId,
-  stripKinds,
-} from '../../../packages/editor/src/ui/context-menu-model';
+import { contextMenuModel, stripKinds } from '../../../packages/editor/src/ui/context-menu-model';
 import { menuEntries, menuOrder } from '../../../packages/editor/src/ui/menu-model';
 import { ko as uiKorean } from '../../../packages/editor/src/ui/messages.ko';
 import { App } from '../src/app';
@@ -205,7 +201,7 @@ function contextPlaces(views: ReadonlyArray<CommandView>): ReadonlyMap<string, s
       for (const block of stripKinds) {
         for (const mode of ['below', 'above', 'wrap'] as const) {
           const view = model.strip?.commandOf(block, mode, false);
-          if (view?.id === stripCommandId(block, mode)) shown.push(view.id);
+          if (view?.id === commandFor(block, mode)) shown.push(view.id);
         }
       }
       for (const line of model.groups.flat()) {

@@ -1,6 +1,6 @@
 // The web shell's `DocumentStore` (03-editor 6, 06-web 1). One store per open document.
 
-import type { DocumentPlace, DocumentStore, WriteResult } from '../editor-contract';
+import type { DocumentKind, DocumentStore, WriteResult } from '../editor-contract';
 import { documentMediaType, download } from './file-fallback';
 import { documentFileName } from './file-name';
 import { ensurePermission, pickDocumentToSave, writeToHandle } from './file-system-access';
@@ -100,19 +100,22 @@ export class WebDocumentStore implements DocumentStore {
     return this.#key;
   }
 
-  /** Whether the document was never saved: a new document (or an example), not a file (UX US1). */
-  get isNew(): boolean {
-    return this.#origin.kind === 'none';
-  }
-
-  /** A document in this browser is "the original file" of its own kind (UX BS2). */
-  get place(): DocumentPlace {
-    return this.#origin.kind === 'browser' ? 'browser' : 'file';
+  /** The kind of the document, from where it lives (06-web 1.8). */
+  get kind(): DocumentKind {
+    switch (this.#origin.kind) {
+      case 'none':
+        return 'new';
+      case 'handle':
+      case 'copy':
+        return 'file';
+      case 'browser':
+        return 'browser';
+    }
   }
 
   /** A browser document's new name (renamed in the list). Changes nothing else. */
   renameBrowser(name: string): void {
-    if (this.#origin.kind === 'browser') {
+    if (this.kind === 'browser') {
       this.#name = name;
     }
   }
@@ -127,7 +130,7 @@ export class WebDocumentStore implements DocumentStore {
    * (by a save, or still granted from earlier) (06-web 2).
    */
   async canAutosave(): Promise<boolean> {
-    if (this.#origin.kind === 'browser') {
+    if (this.kind === 'browser') {
       // No permission is needed, so every browser auto saves a browser document (UX BS2).
       return true;
     }
@@ -170,10 +173,10 @@ export class WebDocumentStore implements DocumentStore {
     if (handle !== null) {
       return this.#writeHandle(handle, svg);
     }
-    if (this.#origin.kind === 'browser') {
+    if (this.kind === 'browser') {
       return this.#writeBrowser(this.#key, this.#name, svg);
     }
-    if (this.canWriteInPlace || (this.isNew && this.#host.chooseSavePlace !== undefined)) {
+    if (this.canWriteInPlace || (this.kind === 'new' && this.#host.chooseSavePlace !== undefined)) {
       // A new document's first save asks where, like Save As (06-web 1 table, UX BS1).
       return this.#isQuiet ? { ok: false, reason: 'denied' } : this.#saveAs(svg, this.#name);
     }
@@ -195,7 +198,7 @@ export class WebDocumentStore implements DocumentStore {
         key: this.#key,
         name: this.#name,
         svg,
-        isBrowser: this.#origin.kind === 'browser',
+        isBrowser: this.kind === 'browser',
       });
       if (place === null) {
         return { ok: false, reason: 'cancelled' };

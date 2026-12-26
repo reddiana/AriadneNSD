@@ -89,9 +89,7 @@ export function createWebShell(options: WebShellOptions): WebShell {
     recent: [],
     missingKeys: new Set<string>(),
     lastRevision: -1,
-    isReadOnly: false,
-    readOnlyReason: undefined,
-    isViewing: false,
+    readOnlyReason: null,
     pendingNotice: null,
     isNextSaveToBrowser: false,
     autosave: createAutosave(autosaveOnce, autosaveDelay, options.clock),
@@ -114,8 +112,7 @@ export function createWebShell(options: WebShellOptions): WebShell {
     options.tabId,
     {
       regained: () => {
-        state.isReadOnly = false;
-        state.readOnlyReason = undefined;
+        shareView.setReadOnlyReason(null);
         state.editor?.setReadOnly(false);
         notices.show(text('notice.otherTabClosed'), 'info');
       },
@@ -142,8 +139,8 @@ export function createWebShell(options: WebShellOptions): WebShell {
     backup: status.backup,
     autosaveOnce: status.autosaveOnce,
     onStatus: status.onStatus,
-    setViewing: (next) => {
-      shareView.setViewing(next);
+    setReadOnlyReason: (reason) => {
+      shareView.setReadOnlyReason(reason);
     },
     newStore,
     remember: (entry) => recentFiles.remember(entry),
@@ -223,10 +220,9 @@ export function createWebShell(options: WebShellOptions): WebShell {
     state.recent = await db.recentFiles();
     recentFiles.registerRecent();
     const claimed = await lock.claim(state.store.key);
-    state.isReadOnly = !claimed;
-    state.readOnlyReason = claimed ? undefined : 'otherTab';
-    if (state.isReadOnly) {
-      handle.setReadOnly(true, state.readOnlyReason);
+    if (!claimed) {
+      shareView.setReadOnlyReason('otherTab');
+      handle.setReadOnly(true, 'otherTab');
     }
     status.onStatus(handle.status());
     const shared = fragment === undefined ? null : await shareView.readShared(fragment);
@@ -280,7 +276,7 @@ export function createWebShell(options: WebShellOptions): WebShell {
     openDropped: opening.openDropped,
     openShareLink: shareView.openShareLink,
     pastedDocument: { isDocument: pasteOpen.isPastedDocument, open: pasteOpen.openPasted },
-    isViewing: () => state.isViewing,
+    isViewing: () => state.readOnlyReason === 'view',
     onViewMode: shareView.onViewMode,
     startEditing: shareView.startEditing,
     suspend: () => {

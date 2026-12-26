@@ -24,6 +24,7 @@ export type {
   ContextIcon,
   ContextTitle,
   DocStatus,
+  DocumentKind,
   DocumentStore,
   EditorHandle,
   InsertMode,

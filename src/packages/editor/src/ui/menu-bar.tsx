@@ -150,7 +150,7 @@ export function MenuBar(): ReactElement {
       </nav>
       <span className="ans-file-name" data-testid="file-name">
         {status.name}
-        {status.place === 'browser' && (
+        {status.kind === 'browser' && (
           <span className="ans-place-chip" title={text('place.browserTip')}>
             {text('place.browser')}
           </span>
