@@ -16,6 +16,7 @@ import {
   diagramNames,
   foldedNames as folded,
   id,
+  movesPlace,
   nameOf,
   outlineOf,
   pasted,
@@ -25,6 +26,7 @@ import {
   rulesEngine,
   select,
   seqOutline,
+  tryContent,
 } from './rules-fixture';
 import type { Selector } from './rules-fixture';
 import { caseKeys, cellOf, ruleTable, tableKeys, withNames } from './rules-table';
@@ -107,11 +109,30 @@ const defaultOfK = (engine: TestEngine): string => {
 
 const REGION = '<F: f1 f2>';
 
+/** The catches of `tryContent` with a new one (an empty label) holding `holding`, below or above the first. */
+async function catchBeside(holding: string, command: string): Promise<void> {
+  const label = select.label('c1r');
+  const engine = command.startsWith('edit.paste')
+    ? await pasted(select.block('a'), label, command as 'edit.paste', tryContent)
+    : await after(label, command, tryContent);
+  const isAbove = command.includes('Before');
+  const catches = isAbove ? [`: ${holding}`, 'IO: t2'] : ['IO: t2', `: ${holding}`];
+  expect(outlineOf(engine, 'tr'), command).toBe(
+    `try[t1 | ${catches.join(' | ')} | Other: t3 | default: t4]`,
+  );
+}
+
+const MOVES = ['edit.move.up', 'edit.move.down', 'edit.move.left', 'edit.move.right'] as const;
+
 const rows: Readonly<Record<string, Row>> = {
   '텍스트 편집': [
     cell('텍스트', () => opens(block.a, { kind: 'block', block: id('a') })),
-    cell('라벨(default 분기와 병렬 처리의 분기는 거절)', async () => {
+    cell('라벨(default 분기 · finally와 병렬 처리의 분기는 거절)', async () => {
       await opens(block.label, { kind: 'branchLabel', branch: id('k1r') });
+      await opens(select.label('ry'), { kind: 'branchLabel', branch: id('ry') });
+      const caught = await after(select.label('c1r'), 'edit.text', tryContent);
+      expect(editing(caught)).toEqual({ kind: 'branchLabel', branch: id('c1r') });
+      await refused(rulesEngine(tryContent), select.label('fin'), 'edit.text');
       await refusesAll(select.label('gd'), 'edit.text');
       await refusesAll(select.label('p1r'), 'edit.text');
     }),
@@ -132,7 +153,9 @@ const rows: Readonly<Record<string, Row>> = {
       starts(await after(block.a, 'block.insert.process'), 'a ∅ while(w)');
       starts(await after(block.a, 'block.insertBefore.process'), '∅ a while(w)');
     }),
-    cell('분기를 오른쪽 · 왼쪽에', async () => {
+    cell('분기를 오른쪽 · 왼쪽에(catch는 아래 · 위)', async () => {
+      await catchBeside('∅', 'block.insert.process');
+      await catchBeside('∅', 'block.insertBefore.process');
       const right = await after(block.label, 'block.insert.process');
       expect(outlineOf(right, 'k')).toMatch(/^case\(k\)\[1: k1 k2 \| [^|]*: ∅ \| 2: k3 k4\]$/);
       const left = await after(block.label, 'block.insertBefore.process');
@@ -167,7 +190,9 @@ const rows: Readonly<Record<string, Row>> = {
         expect(bodyOf(await after(select.block('e'), command), 'd3')).toBe('o1 while()[∅]');
       }
     }),
-    cell('새 분기를 오른쪽 · 왼쪽에 만들어 그 안에', async () => {
+    cell('새 분기를 오른쪽 · 왼쪽(catch는 아래 · 위)에 만들어 그 안에', async () => {
+      await catchBeside('while()[∅]', 'block.insert.while');
+      await catchBeside('while()[∅]', 'block.insertBefore.while');
       const engine = await after(block.label, 'block.insert.while');
       expect(outlineOf(engine, 'k')).toMatch(
         /^case\(k\)\[1: k1 k2 \| [^|]*: while\(\)\[∅\] \| 2: k3 k4\]$/,
@@ -200,7 +225,9 @@ const rows: Readonly<Record<string, Row>> = {
         expect(bodyOf(await pasted(block.a, select.block('e'), command), 'd3')).toBe('o1 a');
       }
     }),
-    cell('새 분기를 오른쪽 · 왼쪽에 만들어 그 안에', async () => {
+    cell('새 분기를 오른쪽 · 왼쪽(catch는 아래 · 위)에 만들어 그 안에', async () => {
+      await catchBeside('a', 'edit.paste');
+      await catchBeside('a', 'edit.pasteBefore');
       const right = await pasted(block.a, block.label, 'edit.paste');
       expect(outlineOf(right, 'k')).toMatch(/^case\(k\)\[1: k1 k2 \| [^|]*: a \| 2: k3 k4\]$/);
       const left = await pasted(block.a, block.label, 'edit.pasteBefore');
@@ -312,14 +339,34 @@ const rows: Readonly<Record<string, Row>> = {
       const back = await after(select.block('k3'), 'edit.move.left');
       expect(outlineOf(back, 'k')).toBe('case(k)[2: k3 k4 | 1: k1 k2]');
     }),
-    cell('분기를 좌우로(위 · 아래는 거절)', async () => {
-      const right = await after(block.label, 'edit.move.right');
-      expect(outlineOf(right, 'k')).toBe('case(k)[2: k3 k4 | 1: k1 k2]');
-      const left = await after(select.label('k2r'), 'edit.move.left');
-      expect(outlineOf(left, 'k')).toBe('case(k)[2: k3 k4 | 1: k1 k2]');
-      await refusesAll(block.label, 'edit.move.up', 'edit.move.down');
-    }),
-    cell('다이어그램의 순서', async () => {
+    cell(
+      '분기를 좌우로, catch는 위 · 아래로도(default 분기 · finally와 그 밖의 위 · 아래는 거절)',
+      async () => {
+        const swapped = 'try[t1 | Other: t3 | IO: t2 | default: t4]';
+        for (const command of ['edit.move.down', 'edit.move.right']) {
+          const engine = await after(select.label('c1r'), command, tryContent);
+          expect(outlineOf(engine, 'tr'), command).toBe(swapped);
+        }
+        for (const command of ['edit.move.up', 'edit.move.left']) {
+          const engine = await after(select.label('c2r'), command, tryContent);
+          expect(outlineOf(engine, 'tr'), command).toBe(swapped);
+        }
+        for (const command of MOVES) {
+          await refused(rulesEngine(tryContent), select.label('fin'), command);
+        }
+        await refusesAll(select.label('gd'), ...MOVES);
+        await refusesAll(select.label('ry'), 'edit.move.up', 'edit.move.down');
+        const sides = await after(select.label('ry'), 'edit.move.right');
+        expect(outlineOf(sides, 'c')).toBe('if(c)[n1 n2 | y1 y2]');
+        const right = await after(block.label, 'edit.move.right');
+        expect(outlineOf(right, 'k')).toBe('case(k)[2: k3 k4 | 1: k1 k2]');
+        const left = await after(select.label('k2r'), 'edit.move.left');
+        expect(outlineOf(left, 'k')).toBe('case(k)[2: k3 k4 | 1: k1 k2]');
+        await refusesAll(block.label, 'edit.move.up', 'edit.move.down');
+      },
+    ),
+    cell('다이어그램의 순서(수동 배치에서는 위치)', async () => {
+      await movesPlace(block.head, 'd1', 'd2');
       const down = await after(block.head, 'edit.move.down');
       expect(diagramNames(down)).toEqual(['helper()', 'main()', 'other()']);
       const up = await after(select.head('d3'), 'edit.move.up');
@@ -585,7 +632,7 @@ const isAbove = (id: string): boolean => id.includes('Before');
 /** The commands of a row a cell says apply: all of them, unless the cell refuses some. */
 function shownFor(row: string, words: string): ReadonlyArray<string> {
   const all = commandsOf[row] ?? [];
-  if (words.startsWith('거절(좌우는') || words.includes('(위 · 아래는 거절)')) {
+  if (words.startsWith('거절(좌우는') || words.includes('위 · 아래는 거절)')) {
     return all.filter(isSideways);
   }
   if (words === '거절' || words.startsWith('거절(')) {
