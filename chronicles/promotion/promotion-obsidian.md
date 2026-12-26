@@ -39,14 +39,15 @@ draft: false
 1. (됨) `0.2.1`의 Release. 자동 검토가 오류 없이 끝났습니다("Completed").
 2. (됨) Edit listing: 긴 설명, 분류(Drawing · Visualization · Code), Free, 스크린숏 다섯 장, 아이콘. 아이콘은 그림을 올릴 수 없고 준비된 것(Lucide)에서 고르게 되어 있어, 메인테이너가 A처럼 보이는 제도용 컴퍼스 `drafting-compass`로 골랐습니다. Lucide의 새 아이콘(`lambda`, `letter-a` 등)은 이 목록에 없습니다.
 3. (됨) 공개. 메인테이너가 "공개해요"라고 해서 2026-12-26에 Publish를 눌렀습니다 → <https://community.obsidian.md/plugins/ariadne-nsd>
-4. 검색에 나오는지 봅니다. 사이트의 검색에는 공개하고 몇 분 뒤부터 나옵니다(2026-12-26). Obsidian 앱 안의 목록에는 공개한 직후에 없었고, 다시 볼 것입니다.
-5. 앱 안에서 검색되면, 고쳐 둔 README와 사용법의 설치 설명(커뮤니티 플러그인에서 설치)을 `main`에 넣습니다.
+4. (됨) 검색에 나옵니다. 사이트에는 공개하고 몇 분 뒤부터, 앱에는 2026-12-26 14:21에 목록(`obsidian-releases`의 `community-plugins.json`)이 갱신된 뒤부터 나옵니다. 이 목록은 한 시간에 한 번쯤, 매시 20분 무렵 갱신됩니다. 앱에서 검색해 설치하고 켜는 것까지 임시 볼트에서 확인했습니다(`0.2.2`가 설치됨).
+5. README와 사용법의 설치 설명을 커뮤니티 플러그인에서 설치하는 것으로 바꿉니다.
+6. 공개 목록의 짧은 설명을 검색되는 말이 많은 문구로 바꿉니다. `0.2.2`를 냈지만 목록의 설명은 바뀌지 않았습니다. 신청할 때만 `manifest.json`에서 가져오고, 그 뒤에는 Edit listing의 Short description(200자까지)에서 따로 고치는 것으로 보입니다.
 
 ### 검색어마다의 결과
 
-2026-12-26에 쟀습니다. 앱과 사이트 모두 긴 설명은 찾지 않습니다. 앱은 이름 · 만든 사람 · 짧은 설명에서 찾고, 긴 설명에만 있는 `apache`는 사이트에서 나오지 않았습니다. 그래서 검색어를 늘리려면 `manifest.json`의 `description`을 고쳐 새 버전을 내야 합니다.
+2026-12-26에 쟀습니다. 앱과 사이트 모두 긴 설명은 찾지 않습니다. 앱은 이름 · 만든 사람 · 짧은 설명에서 찾고, 긴 설명에만 있는 `apache`는 사이트에서 나오지 않았습니다. 그래서 검색어를 늘리려면 Edit listing의 짧은 설명을 고칩니다.
 
-앱의 목록에는 아직 우리 것이 없어, 임시 Obsidian이 받은 목록에 우리 항목을 끼워 넣고 쟀습니다. 앱은 찾은 것을 다운로드 순으로 보이므로 새 플러그인은 맨 뒤입니다. "새 설명"은 아래 짧은 설명을 넣고 잰 것입니다. 숫자는 순위 / 찾은 수입니다.
+앱의 순위는 처음에 임시 Obsidian이 받은 목록에 우리 항목을 끼워 넣고 쟀고, 목록에 오른 뒤 다시 재니 같았습니다("지금 설명"). 앱은 찾은 것을 다운로드 순으로 보이므로 새 플러그인은 맨 뒤입니다. "새 설명"은 아래 짧은 설명을 넣고 잰 것입니다. 숫자는 순위 / 찾은 수입니다.
 
 | 검색어 | 사이트 | 앱(지금 설명) | 앱(새 설명) |
 | --- | --- | --- | --- |
@@ -68,9 +69,9 @@ draft: false
 | `diagram` | 없음(앞 54개) | 210 / 210 | 210 / 210 |
 | `nassi schneiderman`(흔한 오타) | 없음 | 없음 | 없음 |
 
-새 설명(249자, 한도 250자)은 `0.2.2`에 넣었습니다 → 아래 "신청에 넣을 글"의 짧은 설명.
+`0.2.2`의 `manifest.json`에 넣은 249자는 목록의 한도(200자)를 넘습니다. 목록에 넣을 189자의 문구로 다시 재도 "새 설명"과 같은 결과입니다 → 아래 "신청에 넣을 글"의 짧은 설명.
 
-새 설명이 사이트의 순위를 바꾸는지는 새 버전을 내기 전에는 잴 수 없습니다.
+새 설명이 사이트의 순위를 바꾸는지는 목록에 넣기 전에는 잴 수 없습니다.
 
 공개 페이지의 Scorecard는 Health "Excellent", Review "Caution"입니다. Caution은 자동 검토의 경고(54개) 때문입니다.
 
@@ -137,7 +138,7 @@ GitHub Release `0.1.0`의 `main.js`를 그대로 받아, Obsidian 대신 테스�
 
 ## 신청에 넣을 글 (초안)
 
-양식이 신청할 때 받는 것은 저장소 주소와 Owner뿐입니다. 짧은 설명은 `manifest.json`에서 오고, 긴 설명 · 분류 · 결제 · 스크린숏은 관리 화면의 Edit listing에서 넣습니다. 분류는 정해진 목록에서 3개까지 고릅니다.
+양식이 신청할 때 받는 것은 저장소 주소와 Owner뿐입니다. 짧은 설명은 신청할 때 `manifest.json`에서 오고, 그 뒤의 짧은 설명과 긴 설명 · 분류 · 결제 · 스크린숏은 관리 화면의 Edit listing에서 고칩니다. 분류는 정해진 목록에서 3개까지 고릅니다.
 
 | 칸 | 넣을 값 |
 | --- | --- |
@@ -148,7 +149,11 @@ GitHub Release `0.1.0`의 `main.js`를 그대로 받아, Obsidian 대신 테스�
 | Icon | `drafting-compass`, 빨강 |
 | Screenshots | 데스크톱 1200×800, 5장까지. `chronicles/promotion/assets/`의 `obsidian-listing-1`부터 `5`까지(플러그인 0.2.1, Obsidian 1.16.2, 예시 볼트). 공개한 날 한 번 바꿈: 창을 840×560으로 줄여 내용을 크게, 왼쪽 리본은 보이게, 다섯 장을 병합 정렬 하나로 |
 
-**짧은 설명** (`manifest.json`의 `description`, `0.2.2`부터, 249자)
+**짧은 설명** (Edit listing의 Short description, 189자, 아직 넣지 않음)
+
+> Draw NS diagrams (Nassi-Shneiderman diagrams, structograms, Struktogramme): structured flowcharts for algorithms, pseudocode and control flow. A visual editor that saves plain SVG pictures.
+
+**`manifest.json`의 `description`** (`0.2.2`부터, 249자)
 
 > Draw NS diagrams (Nassi-Shneiderman diagrams, structograms, Struktogramme): structured flowcharts for algorithms, pseudocode and program control flow. A visual editor that saves SVG files, so diagrams show as pictures even where it is not installed.
 
