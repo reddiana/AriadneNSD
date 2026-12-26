@@ -10,6 +10,7 @@ import type { StoreOrigin, WebDocumentStore } from '../files/web-document-store'
 import type { BrowserDb } from '../storage/browser-db';
 import type { RecentFile } from '../storage/recent-files';
 import type { ShellMessageKey } from './messages';
+import type { Notices } from './notices';
 import type { Channel } from './tab-lock';
 import type { Autosave, Clock } from './timers';
 
@@ -75,11 +76,11 @@ export type ShellState = {
   /** Recent files that could not be found when opened. */
   readonly missingKeys: Set<string>;
   lastRevision: number;
-  isReadOnly: boolean;
-  /** Why it is view only, when another tab holds the file (a share link has no reason to tell). */
-  readOnlyReason: ReadOnlyReason | undefined;
-  /** View mode (R-WEB-06): a share link's document, read only, without the editing UI. */
-  isViewing: boolean;
+  /**
+   * Why the document is view only, or `null` when it can be edited. `view`: a share link's
+   * document in view mode, without the editing UI (R-WEB-06).
+   */
+  readOnlyReason: ReadOnlyReason | null;
   /** A notice to show after the next document opens (it empties the status bar). */
   pendingNotice: string | null;
   /** US1 "Save in Browser": the next save goes to this browser without the modal. */
@@ -92,8 +93,8 @@ export type ShellContext = {
   readonly state: ShellState;
   /** The shell's message in the screen language. */
   readonly text: (key: ShellMessageKey, values?: Readonly<Record<string, string>>) => string;
-  /** Tells the user in the editor's status bar (06-web 7: one place for notices). */
-  readonly notices: { readonly show: (message: string, level: 'info' | 'warn') => void };
+  /** Tells the user in the editor's status bar. */
+  readonly notices: Notices;
   /** A new document's file name, in the screen language when the shell was made. */
   readonly untitledName: string;
 };

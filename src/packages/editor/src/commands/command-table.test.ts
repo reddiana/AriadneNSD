@@ -151,7 +151,7 @@ describe('a move to the side says which branch it moved (C1, UX TG7)', () => {
     );
     swapped.select(blockOf(swapped, 'p1'));
     swapped.run('edit.move.right');
-    expect(notice(swapped)).toBe('notice.checkCondition');
+    expect(notice(swapped)).toBe('warning.checkCondition');
   });
 
   it('T-2114 · UX TG7: from the empty default cell the branch holding its Case moves; a Case in no branch refuses', () => {

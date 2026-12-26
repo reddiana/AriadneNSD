@@ -3,8 +3,9 @@
 import type { Content, Doc, Id, NewBlockKind, Rendering, WrapKind } from '@ariadne-nsd/core';
 import type { Subsetter } from '@ariadne-nsd/fonts';
 
-import type { Message } from './i18n/messages';
+import type { Message, NoticeKind } from './i18n/messages';
 import type { EditorState } from './state/editor-state';
+import type { Interaction, OverlayKind } from './state/interaction';
 import type { SelectionKind } from './state/selection';
 
 // Required interfaces: the shell implements these and passes them in.
@@ -16,11 +17,8 @@ export interface DocumentStore {
   readonly name: string;
   /** Whether the original file can be written (false in Firefox and Safari on the web). */
   readonly canWriteInPlace: boolean;
-  /**
-   * Addition: where the document lives when it is not a file. `browser`: a document kept in this
-   * browser (R-WEB-09); the UI shows a chip next to its name. Absent: a file.
-   */
-  readonly place?: DocumentPlace;
+  /** What the document is now. `browser`: the UI shows a chip next to its name (UX BS2). */
+  readonly kind: DocumentKind;
   read(): Promise<string>;
   /** Writes to the original place. If it cannot, the shell does something else (download). */
   write(svg: string): Promise<WriteResult>;
@@ -41,8 +39,11 @@ export type WriteResult =
       readonly message?: Message;
     };
 
-/** Where a document lives: a file, or a document kept in this browser (R-WEB-09). */
-export type DocumentPlace = 'file' | 'browser';
+/**
+ * What a document is, by its original place (11-documents-and-files, ADR-0067): `new` was never
+ * saved, `file` is a file, `browser` is kept in this browser (R-WEB-09).
+ */
+export type DocumentKind = 'new' | 'file' | 'browser';
 
 /** The user settings the shell keeps (03-editor 6). Reading is synchronous. */
 // eslint-disable-next-line @typescript-eslint/consistent-type-definitions -- a contract the shell implements (coding guide 4)
@@ -55,8 +56,11 @@ export interface SettingsStore {
   onChange(listener: (key: string) => void): () => void;
 }
 
-/** Why a document is view only, when the shell knows: another tab holds the file (06-web 2). */
-export type ReadOnlyReason = 'otherTab';
+/**
+ * Why a document is view only: opened from a share link in view mode (R-WEB-06), or another tab
+ * holds it (06-web 2).
+ */
+export type ReadOnlyReason = 'view' | 'otherTab';
 
 /** A document to open (03-editor 6). */
 export type OpenedDocument = {
@@ -236,8 +240,8 @@ export type DocStatus = {
   readonly readOnlyReason?: ReadOnlyReason;
   /** Grows by one whenever the content or the view state changes. */
   readonly revision: number;
-  /** Addition: the store's `place` (`file` when it has none). */
-  readonly place: DocumentPlace;
+  /** Addition: the store's `kind`. */
+  readonly kind: DocumentKind;
 };
 
 /** A short message in the status bar (03-editor 3: "막지 않고 알린다"). */
@@ -400,6 +404,18 @@ export interface EditorHandle {
    * a drop place (UX CM2). `null` takes the mark away.
    */
   previewInsert(preview: InsertPreview | null): void;
+  /**
+   * The state of the interaction now, the innermost one (03-editor 2.6). Read it when it is
+   * needed: nothing tells that it changed.
+   */
+  interaction(): Interaction;
+  /**
+   * The surrounding UI tells that it opened a popup or a modal, and with `closeOverlay` that it
+   * closed it. The canvas takes no keys in between but Esc, which calls `close` of the innermost
+   * one. The editor's own (`dialog`, `picker`) are known without it.
+   */
+  openOverlay(overlay: OverlayKind, close: () => void): void;
+  closeOverlay(overlay: OverlayKind): void;
   /** Gives the keyboard focus to the diagram (after a dialog closes). */
   focus(): void;
   /** The pointer is over a row of the key hint (`null`: it left); the row becomes the chosen one. */
@@ -408,9 +424,10 @@ export interface EditorHandle {
   runKeyHint(index: number): void;
   /**
    * Addition: shows a shell's message in the status bar (06-web 7: the status bar is the one
-   * place for notices). `warn` stays until the next notice or until closed.
+   * place for notices). The shell passes text, so it says which kind the notice is; without a
+   * kind it is a `notice`.
    */
-  notify(message: Message, level?: Notice['level']): void;
+  notify(message: Message, kind?: NoticeKind): void;
   /**
    * Addition: asks a yes/no question in a modal. Resolves `true` for the confirm button, `false`
    * for the other one, and `null` without an answer: Esc or the close button (UX US2), another

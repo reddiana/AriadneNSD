@@ -9,7 +9,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { listKeyOf } from './list-keys';
 import { Modal } from './modals';
-import { useChrome } from './use-engine';
+import { useChrome, useChromeState } from './use-engine';
 
 /** The two sides of the modal. */
 export type PlaceSide = 'computer' | 'browser';
@@ -103,7 +103,8 @@ export function PlacesModal({
   readonly host: PlacesHost;
   readonly request: PlacesRequest;
 }): ReactElement {
-  const { locale, text } = useChrome();
+  const { handle, locale, text } = useChrome();
+  const { dialog } = useChromeState(handle);
   const [side, setSide] = useState<PlaceSide>(request.side);
   const [documents, setDocuments] = useState<ReadonlyArray<BrowserDocumentInfo> | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -152,6 +153,13 @@ export function PlacesModal({
   useEffect(() => {
     focusSide(request.side);
   }, [focusSide, request.side]);
+
+  // A question over this modal took the keys; they come back when it closes.
+  const hadDialog = useRef(false);
+  useEffect(() => {
+    if (dialog === null && hadDialog.current) focusSide(side);
+    hadDialog.current = dialog !== null;
+  }, [dialog, focusSide, side]);
 
   const close = (): void => {
     host.answer(null);

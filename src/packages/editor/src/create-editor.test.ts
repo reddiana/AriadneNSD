@@ -85,7 +85,7 @@ describe('the shell contract (03-editor 6, QA-10)', () => {
       dirty: false,
       readOnly: false,
       revision: 0,
-      place: 'file',
+      kind: 'file',
     });
     expect(handle.state().selection).toMatchObject({ kind: 'blocks', anchor: 'b1' });
     expect(handle.chromeState().selection).toBe('selection.empty');
@@ -121,7 +121,7 @@ describe('the shell contract (03-editor 6, QA-10)', () => {
     store.result = { ok: false, reason: 'denied' };
     await handle.save();
     expect(handle.status().dirty).toBe(true);
-    expect(handle.chromeState().notice?.message).toBe('notice.saveDenied');
+    expect(handle.chromeState().notice?.message).toBe('warning.saveDenied');
     store.result = { ok: false, reason: 'cancelled' };
     handle.commands.run('select.clear');
     await handle.save();
@@ -143,7 +143,7 @@ describe('the shell contract (03-editor 6, QA-10)', () => {
     const before = handle.state().doc;
     expect(handle.open({ store: memoryStore('bad.svg'), text: '<svg></svg>' })).toBe(false);
     expect(handle.state().doc).toBe(before);
-    expect(handle.chromeState().notice?.message).toBe('notice.openNoModel');
+    expect(handle.chromeState().notice?.message).toBe('warning.openNoModel');
   });
 
   it('T-0362: coding guide 5: a broken first file opens view only, so the original is not overwritten', () => {
@@ -301,11 +301,17 @@ describe('the shell contract (03-editor 6, QA-10)', () => {
 describe('the shell asks through the editor (03-editor 6 additions)', () => {
   it('T-0370: 06-web 7: a shell message shows in the status bar', () => {
     const { handle } = make();
-    handle.notify('Downloaded instead.', 'warn');
+    handle.notify('Downloaded instead.', 'warning');
     expect(handle.chromeState().notice).toMatchObject({
       message: 'Downloaded instead.',
       level: 'warn',
     });
+  });
+
+  it('T-3710: 03-editor 2.7: a shell message without a kind is a notice that goes away', () => {
+    const { handle } = make();
+    handle.notify('Copied.');
+    expect(handle.chromeState().notice).toMatchObject({ message: 'Copied.', level: 'info' });
   });
 
   it('T-0371: 06-web 2: confirm shows a dialog and resolves with the answer', async () => {
@@ -644,9 +650,9 @@ describe('rarer parts of the shell contract (03-editor 6)', () => {
   };
 
   it.each([
-    ['{"format":"ariadne-nsd","version":0}', 'notice.openPrototype'],
-    ['{"format":"ariadne-nsd","version":999}', 'notice.openNewerVersion'],
-    ['not json', 'notice.openDamaged'],
+    ['{"format":"ariadne-nsd","version":0}', 'warning.openPrototype'],
+    ['{"format":"ariadne-nsd","version":999}', 'warning.openNewerVersion'],
+    ['not json', 'warning.openDamaged'],
   ])('T-0728: 01-file-format 5: a local backup %s is refused with %s', (restored, expected) => {
     const { handle } = make();
     const before = handle.state().doc;
@@ -668,7 +674,7 @@ describe('rarer parts of the shell contract (03-editor 6)', () => {
     store.result = { ok: false, reason: 'failed', detail: 'disk full' };
     await handle.save();
     expect(handle.status().dirty).toBe(true);
-    expect(handle.chromeState().notice?.message).toBe('notice.saveFailed');
+    expect(handle.chromeState().notice?.message).toBe('warning.saveFailed');
   });
 
   it('T-0731: 03-editor 6: Save As writes, marks the document saved and names the file', async () => {

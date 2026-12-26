@@ -6,14 +6,14 @@ import type { Doc, OpenFailureReason } from '@ariadne-nsd/core';
 import { createDoc, openSvgFile, parseModelJson } from '@ariadne-nsd/core';
 import type * as NsdModule from '@ariadne-nsd/core/nsd';
 
-import type { DocStatus, PlaceSide } from '../editor-contract';
+import type { DocStatus, DocumentKind, PlaceSide, ReadOnlyReason } from '../editor-contract';
 import { chooseFileWithInput } from '../files/file-fallback';
 import { importedDocumentName, isStructorizerName } from '../files/file-name';
 import { nsdImportNotice } from '../files/nsd-import';
 import { droppedHandle, isFileHandle, pickFileToOpen } from '../files/file-system-access';
 import type { StoreOrigin, WebDocumentStore } from '../files/web-document-store';
 import type { RecentFile } from '../storage/recent-files';
-import type { ShellMessageKey } from './messages';
+import type { NoticeKey } from './notices';
 import type { Places } from './places';
 import type { Leave, NewStore, ShellContext } from './shell-context';
 import type { TabLock } from './tab-lock';
@@ -25,7 +25,7 @@ export type OpeningDeps = {
   readonly backup: Debounce;
   readonly autosaveOnce: () => Promise<AutosaveOutcome>;
   readonly onStatus: (status: DocStatus) => void;
-  readonly setViewing: (next: boolean) => void;
+  readonly setReadOnlyReason: (reason: ReadOnlyReason | null) => void;
   readonly newStore: NewStore;
   readonly remember: (entry: RecentFile) => Promise<void>;
   /** File › Open…'s modal and its "Documents in This Browser" side (UX BS1). Web only. */
@@ -99,13 +99,13 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       nsd = await import('@ariadne-nsd/core/nsd');
     } catch (error) {
       options.log(`Loading the .nsd reader for ${name} failed: ${String(error)}`);
-      notices.show(text('notice.readFailed', { name }), 'warn');
+      notices.show('warning.readFailed', { name });
       return false;
     }
     const read = nsd.readNsd(fileText, settings);
     if (!read.ok) {
       options.log(`Cannot import ${name}: ${read.reason}`);
-      notices.show(text('open.nsdUnreadable', { name }), 'warn');
+      notices.show('warning.nsdUnreadable', { name });
       return false;
     }
     const leave = await mayLeave();
@@ -145,7 +145,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     const opened = openSvgFile(fileText);
     if (!opened.ok) {
       options.log(`Cannot open ${name}: ${opened.reason}: ${opened.detail}`);
-      notices.show(text(openFailureMessage(opened.reason), { name }), 'warn');
+      notices.show(openFailureMessage(opened.reason), { name });
       return;
     }
     const leave = await mayLeave();
@@ -163,7 +163,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
         // Not an answer, so nothing opens and the backup is asked about next time. What was done
         // before the question (saved in this browser) is still told.
         if (state.pendingNotice !== null) {
-          notices.show(state.pendingNotice, 'info');
+          notices.tell(state.pendingNotice, 'notice');
           state.pendingNotice = null;
         }
         return;
@@ -207,7 +207,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       if (!read.ok) {
         options.log(`Cannot restore ${next.name}: ${read.reason}: ${read.detail}`);
         state.pendingNotice = null;
-        notices.show(text(openFailureMessage(read.reason), { name: next.name }), 'warn');
+        notices.show(openFailureMessage(read.reason), { name: next.name });
         return;
       }
     }
@@ -217,28 +217,26 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     const isOwner = await lock.claim(next.key);
     const leaving = leaveCurrent(leave);
     state.store = next;
-    state.isReadOnly = !isOwner || isView;
-    state.readOnlyReason = isOwner ? undefined : 'otherTab';
-    deps.setViewing(isView);
+    // A share link's document has a key of its own, so no other tab holds it.
+    const readOnlyReason = isView ? 'view' : isOwner ? null : 'otherTab';
+    deps.setReadOnlyReason(readOnlyReason);
     state.autosave.dispose();
     state.autosave = createAutosave(deps.autosaveOnce, autosaveDelay, options.clock);
     state.lastRevision = -1;
-    const { isReadOnly, readOnlyReason } = state;
     editor.open({
       store: next,
       text: fileText,
-      ...(isReadOnly ? { readOnly: true } : {}),
-      ...(readOnlyReason === undefined ? {} : { readOnlyReason }),
+      ...(readOnlyReason === null ? {} : { readOnly: true, readOnlyReason }),
       ...(restored === undefined ? {} : { restored }),
       ...(doc === undefined ? {} : { doc }),
     });
     // Told after `open`, which empties the status bar.
     if (!isOwner) {
-      notices.show(text('notice.otherTab'), 'warn');
+      notices.show('warning.otherTab');
     } else if (leaving !== null) {
-      notices.show(leaving, 'info');
+      notices.tell(leaving, 'notice');
     } else if (state.pendingNotice !== null) {
-      notices.show(state.pendingNotice, 'info');
+      notices.tell(state.pendingNotice, 'notice');
     }
     state.pendingNotice = null;
     deps.onStatus(editor.status());
@@ -273,7 +271,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
    */
   async function mayLeave(): Promise<Leave | null> {
     const { editor } = state;
-    if (editor === null || !state.store.isNew) {
+    if (editor === null || !losesEditsWhenLeft(state.store.kind)) {
       return 'keep';
     }
     const status = editor.status();
@@ -348,7 +346,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       mode: 'open',
       side: deps.placeSide(),
       name: '',
-      currentKey: state.store.place === 'browser' ? state.store.key : null,
+      currentKey: state.store.kind === 'browser' ? state.store.key : null,
       isDownload: false,
     });
     if (answer === null || answer.kind === 'save') {
@@ -385,7 +383,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       fileText = await (await handle.getFile()).text();
     } catch (error) {
       options.log(`Reading ${handle.name} failed: ${String(error)}`);
-      notices.show(text('notice.readFailed', { name: handle.name }), 'warn');
+      notices.show('warning.readFailed', { name: handle.name });
       return;
     }
     await openText(fileText, null, handle.name, { kind: 'handle', handle });
@@ -397,7 +395,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       fileText = await file.text();
     } catch (error) {
       options.log(`Reading ${file.name} failed: ${String(error)}`);
-      notices.show(text('notice.readFailed', { name: file.name }), 'warn');
+      notices.show('warning.readFailed', { name: file.name });
       return;
     }
     await openText(fileText, null, file.name, { kind: 'copy', text: fileText });
@@ -407,7 +405,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     const items = [...transfer.items].filter((item) => item.kind === 'file');
     if (items.length !== 1) {
       if (items.length > 1) {
-        notices.show(text('notice.dropOne'), 'info');
+        notices.show('reason.dropOne');
       }
       return;
     }
@@ -441,15 +439,29 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
   };
 }
 
-function openFailureMessage(reason: OpenFailureReason): ShellMessageKey {
+/**
+ * Whether opening another document could lose the edits of a document of this kind: a new one's
+ * local backup could not be opened again (11-documents-and-files "문서의 종류와 생애").
+ */
+function losesEditsWhenLeft(kind: DocumentKind): boolean {
+  switch (kind) {
+    case 'new':
+      return true;
+    case 'file':
+    case 'browser':
+      return false;
+  }
+}
+
+function openFailureMessage(reason: OpenFailureReason): NoticeKey {
   switch (reason) {
     case 'noModel':
-      return 'open.noModel';
+      return 'warning.openNoModel';
     case 'prototype':
-      return 'open.prototype';
+      return 'warning.openPrototype';
     case 'damaged':
-      return 'open.damaged';
+      return 'warning.openDamaged';
     case 'newerVersion':
-      return 'open.newerVersion';
+      return 'warning.openNewerVersion';
   }
 }

@@ -24,6 +24,7 @@ export type {
   ContextIcon,
   ContextTitle,
   DocStatus,
+  DocumentKind,
   DocumentStore,
   EditorHandle,
   InsertMode,
@@ -53,10 +54,17 @@ export { installStyles } from './dom/styles';
 // State and selection (03-editor 2).
 export type { Caret, EditField, Editing, EditorState } from './state/editor-state';
 export { clampZoom, zoomRange } from './state/editor-state';
+export type { DragKind, Interaction, ModalKind, OverlayKind, PopupKind } from './state/interaction';
 export type { SeqRef, Selection, SelectionKind } from './state/selection';
 
 // Messages (coding guide 8). The UI and the shells format the editor's messages with these.
-export type { EditorMessage, Message, MessageKey, MessageParams } from './i18n/messages';
+export type {
+  EditorMessage,
+  Message,
+  MessageKey,
+  MessageParams,
+  NoticeKind,
+} from './i18n/messages';
 export { formatMessage, isMessageKey, message } from './i18n/messages';
 
 // The key table (08-keymap) and the clipboard formats (03-editor 3.3).

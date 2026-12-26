@@ -6,7 +6,7 @@
 // the matrix changes here, and nowhere else in `commands/`.
 import type { Id, Target } from '@ariadne-nsd/core';
 
-import type { EditorMessage } from '../i18n/messages';
+import type { RefusalMessage } from '../i18n/messages';
 import type { ContainerNode, ContainerTree } from '../model/container-tree';
 import { ownerOf } from '../model/container-tree';
 import { isControl } from '../model/doc-index';
@@ -44,8 +44,8 @@ export type Row = {
    * Why it does not apply, by what is selected: the "거절" cells of the matrix, and `otherwise`
    * for the rest.
    */
-  readonly refusal: Readonly<Partial<Record<Element, EditorMessage>>> & {
-    readonly otherwise: EditorMessage;
+  readonly refusal: Readonly<Partial<Record<Element, RefusalMessage>>> & {
+    readonly otherwise: RefusalMessage;
   };
 };
 
@@ -100,7 +100,7 @@ export function take(
   row: Row,
   tree: ContainerTree,
   selection: Selection | null,
-): Taken | { readonly reason: EditorMessage } {
+): Taken | { readonly reason: RefusalMessage } {
   return takenBy(row, chainOf(tree, selection)) ?? { reason: whyNot(row, selection) };
 }
 
@@ -109,13 +109,13 @@ export function applies(
   row: Row,
   tree: ContainerTree,
   selection: Selection | null,
-): true | EditorMessage {
+): true | RefusalMessage {
   const found = take(row, tree, selection);
   return 'reason' in found ? found.reason : true;
 }
 
 /** Why a row does not apply to a selection. */
-export function whyNot(row: Row, selection: Selection | null): EditorMessage {
+export function whyNot(row: Row, selection: Selection | null): RefusalMessage {
   return row.refusal[selection?.kind ?? 'none'] ?? row.refusal.otherwise;
 }
 

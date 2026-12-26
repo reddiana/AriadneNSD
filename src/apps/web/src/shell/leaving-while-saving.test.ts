@@ -517,9 +517,9 @@ describe('another document opens while one is being saved (BUG-27)', () => {
 
     await answerPlaces({ kind: 'open', key: 'doc' });
     await until(() => {
-      expect(editor.status()).toMatchObject({ name: 'Doc', place: 'browser' });
+      expect(editor.status()).toMatchObject({ name: 'Doc', kind: 'browser' });
     });
-    expect(editor.status()).toMatchObject({ name: 'Doc', place: 'browser' });
+    expect(editor.status()).toMatchObject({ name: 'Doc', kind: 'browser' });
     edit();
     const latest = editor.snapshot();
     fonts.hold();
@@ -710,7 +710,7 @@ describe('what a save leaves alone once its document is left, or Save As replace
 
     await replaceMine(context);
     await until(async () => {
-      expect(editor.status()).toMatchObject({ name: 'Mine', place: 'browser', dirty: false });
+      expect(editor.status()).toMatchObject({ name: 'Mine', kind: 'browser', dirty: false });
       expect(await db.backups()).toEqual([]);
     });
     expect(gist((await db.document('mine'))?.text ?? '')).toBe('A process');
@@ -817,7 +817,7 @@ describe('a document or its backup changes while a question is open', () => {
     editor.commands.run('file.open');
     await answerPlaces({ kind: 'open', key: 'doc' });
     await until(async () => {
-      expect(editor.status()).toMatchObject({ name: 'Doc', place: 'browser' });
+      expect(editor.status()).toMatchObject({ name: 'Doc', kind: 'browser' });
       expect((await db.recentFiles())[0]?.name).toBe('Doc');
     });
     edit();

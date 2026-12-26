@@ -208,7 +208,7 @@ type Extracted = { call: Id; count: number };        // 그 위치에 남은 호
 | `previewDiagramPositions` · `commitDiagramPositions` · `cancelDiagramPositions` · `moveDiagramBy` | 옮기기 손잡이를 끄는 동안 새 자리의 문서를 그리기만 하고, 놓으면 `setDiagramPositions` 한 번(undo 한 단계), 취소하면 문서를 다시 그립니다. `moveDiagramBy`는 키보드로 8px씩 옮깁니다(3.2) |
 | `history(direction)` | 실행 취소 · 다시 하기. 스냅숏의 내용과 뷰 상태로 돌아갑니다 |
 | `load(doc, options)` | 문서를 전체 교체합니다. undo를 비우고 선택은 옵션의 값으로 둡니다 |
-| `notify(message, level?)` · `refuse(reason)` | 상태 표시줄의 알림, 명령이 거절한 이유 |
+| `notify(message)` · `refuse(reason)` | 상태 표시줄의 알림, 명령이 거절한 이유(2.7) |
 | `index()` · `tree()` · `shown()` | 모델의 색인, 컨테이너 트리, 보이는 나무(2.2)를 계산합니다. 문서가 바뀔 때까지 재사용합니다 |
 
 세션의 부분 둘은 따로 된 모듈이고, 상태는 세션이 보유하며 부분은 세션을 통해 읽고 씁니다: 인라인 에디터의 텍스트 흐름(`TextEditing`, `session/text-editing.ts`: 칸을 열 때의 텍스트, 호출 블록의 칸 사이 이동, 닫을 때의 텍스트 편집 명령 하나 → 3.4)과 다이어그램 영역의 키 읽기(`KeyReader`, `session/key-reader.ts`: 두 키 대기, 키 힌트, 범위 선택 키, `Esc`, 상태 표시줄의 물음에 답하는 키 → 4장). 호출 블록의 칸과 이름을 내용의 색인에서 읽는 것은 `session/call-names.ts`입니다. 그 밖에 모듈 둘이 규칙을 한 곳에 둡니다: 필드의 표와 접근자(`session/fields.ts`, 3.4 · 3.5)와 명령이 끝난 뒤의 처리(`session/after.ts`: `After`의 타입, `created` · `keep`, `touchedSelection`, 2.3).
@@ -217,9 +217,7 @@ type Extracted = { call: Id; count: number };        // 그 위치에 남은 호
 
 ### 2.6 조작 상태
 
-> [!info] 미완성: `Interaction`과 `openOverlay` · `closeOverlay`는 아직 코드에 없습니다. 지금은 아래 표의 "파생하는 값"을 읽는 곳마다 따로 조합하고, 팝업과 모달은 `ui/editor-app.tsx`의 `Popup` 한 타입에 함께 있습니다 → [[0067-interaction-concepts-as-types|ADR-0067]]
-
-조작 규칙의 상태 일곱([[02-interaction-rules#상태]])은 코드에서 값 하나로 읽습니다. 엔진이 `interaction()`으로 지금의 상태를 제공합니다. 이 값은 따로 보유하지 않고, 이미 있는 값에서 파생합니다.
+조작 규칙의 상태 일곱([[02-interaction-rules#상태]])은 코드에서 값 하나로 읽습니다. 엔진이 `EditorHandle.interaction()`으로 지금의 상태를 제공합니다. 이 값은 따로 보유하지 않고, 이미 있는 값에서 `interactionOf`가 파생합니다(`state/interaction.ts`). 바뀐 것을 알리는 이벤트는 없고, 필요할 때 읽습니다.
 
 ```ts
 type Interaction =
@@ -230,6 +228,10 @@ type Interaction =
   | { kind: 'popup'; popup: PopupKind }     // 팝업 → [[10-screen-layout#팝업]]의 표의 한 줄
   | { kind: 'modal'; modal: ModalKind }     // 모달 → [[10-screen-layout#모달]]의 표의 한 줄
   | { kind: 'drag'; what: DragKind };       // 드래그: 블록 · 아이콘, 다이어그램 옮기기, 폭
+
+type PopupKind = 'menuBar' | 'toolbarList' | 'contextMenu' | 'palette' | 'picker';
+type ModalKind = 'dialog' | 'places' | 'preferences' | 'documentSettings' | 'shortcuts' | 'examples' | 'about' | 'whatsNew';
+type DragKind = 'blocks' | 'diagram' | 'width';
 ```
 
 | 상태 | `kind` | 파생하는 값 |
@@ -243,26 +245,29 @@ type Interaction =
 | 드래그 | `drag` | `dom/`의 드래그 객체 셋(`canvas-drag.ts` · `move-drag.ts` · `width-drag.ts`) 가운데 끌고 있는 것 |
 
 - 여러 값이 함께 있으면 가장 안쪽 상태를 반환합니다(S3). 안쪽부터 드래그, 모달, 팝업, 텍스트 편집, 두 키 조합 대기, 영역 선택, 선택의 순서입니다.
-- 팝업과 모달은 타입을 구분합니다(`PopupKind` · `ModalKind`). 닫는 규칙이 다르기 때문입니다(팝업은 O1 ~ O4, 모달은 O5 ~ O8). 주변 UI는 열 때 `openOverlay`, 닫을 때 `closeOverlay`로 엔진에 알립니다.
+- 팝업과 모달은 타입을 구분합니다(`PopupKind` · `ModalKind`). 닫는 규칙이 다르기 때문입니다(팝업은 O1 ~ O4, 모달은 O5 ~ O8). 주변 UI는 열 때 `openOverlay`, 닫을 때 `closeOverlay`로 엔진에 알립니다(React에서는 `useOverlay`, `ui/use-engine.ts`). 확인 · 입력 모달이나 열기 · 저장 창 때문에 가려진 모달은 닫힌 것으로 알립니다. 열기 · 저장 창은 확인 모달이 위에 열려도 화면에 남아 열린 것으로 둡니다.
+- 팝업이나 모달이 닫힐 때, 다른 팝업이나 모달이 아직 열려 있으면 포커스는 다이어그램이 아니라 그쪽으로 돌아갑니다. 다이어그램이 포커스를 받아도 `Esc`밖에 처리하지 않기 때문입니다.
+- `openOverlay`는 닫는 함수도 받습니다. 포커스가 다이어그램에 있을 때의 `Esc`가 그것을 호출합니다(S1).
 - 키의 라우팅은 DOM 포커스가 담당합니다. `Interaction`은 읽는 값이고 키를 전달하지 않습니다. 텍스트 입력 · IME와 접근성의 포커스 이동을 브라우저에 맡기기 위해서입니다. 그래서 파생한 값이 실제 포커스와 같은지를 테스트로 확인합니다.
-- 읽는 곳: 상태 표시줄의 상태 표시(`-- 편집 --` · `-- 영역 --`), 캔버스가 키를 처리할지의 판단(팝업이나 모달이 열려 있으면 처리하지 않음), 상태 표의 줄마다 `Esc` 뒤의 상태를 단언하는 표 테스트(3.5).
+- 읽는 곳: 캔버스가 키를 처리할지의 판단(`dom/canvas-input.ts`: 드래그 중이면 `Esc`만 처리하고, 팝업이나 모달이 열려 있으면 `Esc`로 가장 안쪽 것을 닫을 뿐 다른 키는 처리하지 않음), 상태 표의 줄마다 `Esc` 앞뒤의 상태와 포커스를 단언하는 표 테스트(`ui/states-escape.test.tsx`).
+- 상태 표시줄의 `-- 편집 --` · `-- 영역 --`은 `Interaction`이 아니라 `ChromeState.mode`를 읽습니다. `Interaction`은 가장 안쪽 상태 하나라서, 영역 선택 중에 컨텍스트 메뉴를 열거나 두 키 조합의 첫 키를 누르면 바깥 상태인 영역 선택을 알 수 없기 때문입니다.
+- 키 힌트는 두 키 조합 대기를 보이는 화면이라 `PopupKind`에 없습니다.
 - 읽기 전용은 상태가 아니라 문서와 대상의 성질이라 `Interaction`에 없습니다(6.4).
 
 ### 2.7 알림의 종류
 
-> [!info] 미완성: 지금의 `notify(message, level?)`는 `level`을 호출하는 곳에서 받고, 접두어 `warning.*`은 없습니다. 접두어와 `level`이 다른 호출이 열 곳 남짓 있습니다 → [[0067-interaction-concepts-as-types|ADR-0067]]
-
-알림의 종류([[02-interaction-rules#피드백]])는 문구 키의 접두어가 정합니다. `notify`는 `level`을 받지 않고 접두어에서 파생하며, 그 대응은 함수 하나에 둡니다.
+알림의 종류([[02-interaction-rules#피드백]])는 문구 키의 접두어가 정합니다. 접두어를 종류로 읽는 것은 `noticeKindOf`, 종류에서 `level`을 정하는 것은 `noticeLevel` 하나입니다(`i18n/messages.ts`).
 
 | 접두어 | 알림의 종류 | `level` |
 | --- | --- | --- |
 | `reason.*` | 거절 | `warn` |
-| `notice.*` | 결과, 다른 대상에 적용, 대신 한 작업, 의미의 변경, 다음 입력의 안내 | `info` |
-| `warning.*` | 경고 | `warn` |
+| `notice.*` | 결과, 다른 대상에 적용, 대신 한 작업, 다음 입력의 안내 | `info` |
+| `warning.*` | 의미의 변경, 경고 | `warn` |
 
-- 호출하는 곳은 문구 키만 전달합니다. 접두어와 다른 `level`이 필요한 문구는 키를 맞는 접두어로 옮깁니다.
-- 셸은 번역한 문자열을 전달하므로 셸의 `notify`는 문구 키 대신 종류를 인자로 받습니다.
-- `Notice`의 모양(`{ id, message, level }`)은 그대로입니다. `notice.*`의 다섯 종류는 화면에서 같게 보여 타입으로 구분하지 않습니다.
+- 세션의 `notify`는 문구 키만 받습니다(`NoticeMessage`: 세 접두어의 키). 접두어와 다른 `level`이 필요한 문구는 키를 맞는 접두어로 옮깁니다.
+- 명령이 적용되지 않는 이유(`Applies`, 편집할 칸을 찾지 못한 이유 등)의 타입은 `RefusalMessage`라 `reason.*`의 키만 쓸 수 있습니다.
+- 셸은 번역한 문자열을 전달하므로 `EditorHandle.notify`는 종류(`NoticeKind`)를 인자로 받습니다. 웹 셸은 자기 문구 키의 접두어에서 종류를 정합니다(`shell/notices.ts` → [[06-web#10. 모듈과 시작 순서|웹 10]]).
+- `Notice`의 모양(`{ id, message, level }`)은 그대로입니다. `notice.*`의 네 종류와 `warning.*`의 두 종류는 저마다 화면에서 같게 보여 타입으로 구분하지 않습니다.
 - 문구의 목록은 종류별로 [[99-command-and-notice-list]]에 생성합니다.
 
 ## 3. 입력에서 명령까지
@@ -311,7 +316,7 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 - 실행하면 안 되는 상태(펴 보인 블록에 내용 명령)는 명령이 아니라 `when`이 차단하고, 이유를 알립니다("막지 않고 알린다" → [[02-interaction-rules#디자인 원칙]]).
 - `run` 앞뒤의 처리입니다.
 	- **앞(`beforeRun`):** 인라인 에디터가 열려 있으면 먼저 입력한 대로 편집을 완료합니다. 그래서 명령은 항상 편집이 끝난 문서에서 실행됩니다.
-	- **내용을 바꾸기 전(`apply`):** 새 내용의 불변식을 검사합니다(`checkInvariants`). 위반이면 버그이므로 문서를 그대로 두고, 로그에 남기고 "내부 오류" 알림(`notice.internalError`)을 보입니다.
+	- **내용을 바꾸기 전(`apply`):** 새 내용의 불변식을 검사합니다(`checkInvariants`). 위반이면 버그이므로 문서를 그대로 두고, 로그에 남기고 "내부 오류" 알림(`warning.internalError`)을 보입니다.
 	- **예외(`onError`):** 명령이 던진 예외(비동기 명령의 거부 포함)를 받아 로그에 남기고 같은 알림을 보입니다 → [[07-coding-guide#5. 오류 처리]]
 
 ### 3.1 히트 테스트
@@ -531,18 +536,17 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 
 ### 5.4 삽입 방식
 
-> [!info] 미완성: 지금은 수식 키를 삽입 방식으로 바꾸는 코드가 두 곳에 있습니다(`ui/command-ids.ts`의 `blockIconCommand`, `ui/context-menu-model.ts`의 `heldMode`) → [[0067-interaction-concepts-as-types|ADR-0067]]
-
-블록 아이콘에서 수식 키의 뜻([[10-screen-layout#진입점|E3]])은 함수 둘이 정합니다.
+블록 아이콘에서 수식 키의 뜻([[10-screen-layout#진입점|E3]])은 `ui/command-ids.ts`의 함수 둘이 정합니다 → [[0067-interaction-concepts-as-types|ADR-0067]]
 
 ```ts
 type InsertMode = 'below' | 'above' | 'wrap';
-insertModeOf(modifiers: { shiftKey: boolean; ctrlKey: boolean; metaKey: boolean }): InsertMode;
+insertModeOf(keys: { shiftKey: boolean; ctrlKey: boolean; metaKey: boolean }): InsertMode;
 commandFor(kind: ToolbarBlockKind, mode: InsertMode): string;   // block.insert.* · block.insertBefore.* · block.wrap.*
 ```
 
 - `insertModeOf`: `Ctrl`(macOS는 `Cmd`)이면 `wrap`, `Shift`이면 `above`, 수식 키가 없으면 `below`입니다. 둘을 함께 누르면 `wrap`입니다.
-- `commandFor`: 감쌀 수 없는 종류(처리 · 탈출 · 호출 → `canWrap`)는 `wrap`을 받아도 삽입 명령을 반환합니다.
+- `commandFor`: 감쌀 수 없는 종류(처리 · 탈출 · 호출 → `canWrap`)는 `wrap`을 받아도 아래에 삽입하는 명령을 반환합니다. 그래서 이 종류의 아이콘은 `Ctrl`+`Shift`+클릭도 아래에 삽입합니다.
+- 컨텍스트 메뉴의 띠에서는 누른 수식 키가 전환 단추보다 앞섭니다. 수식 키가 없으면 전환 단추의 방식입니다(`heldMode`). 전환 단추가 "감싸기"이면 감쌀 수 없는 종류는 비활성입니다.
 - 툴바의 블록 아이콘, 컨텍스트 메뉴의 띠와 그 미리 보기, 컨텍스트 메뉴의 붙여넣기 줄이 같은 함수를 씁니다. 붙여넣기에는 감싸기가 없어 `below` · `above`만 씁니다.
 - 명령 id는 방식마다 따로인 그대로입니다(5.3). 키 표는 방식을 키의 글자로 구분하므로 이 함수를 쓰지 않습니다(4장).
 
@@ -593,7 +597,7 @@ type SaveFonts = () => Promise<{ subsetter: Subsetter; ttf: Uint8Array }>;  // �
 interface DocumentStore {
   readonly name: string;                         // 파일 이름 (화면의 "예제.ns.svg"). 다른 이름으로 저장하면 바뀐다
   readonly canWriteInPlace: boolean;             // 원래 파일에 쓸 수 있는가 (웹의 Firefox · Safari는 false)
-  readonly place?: 'file' | 'browser';           // 문서가 사는 곳. 'browser'면 이름 옆에 "브라우저" 딱지 (웹의 브라우저 문서 → 06-web 1.3). 없으면 파일
+  readonly kind: DocumentKind;                   // 문서의 종류. 'browser'면 이름 옆에 "브라우저" 딱지 (웹의 브라우저 문서 → 06-web 1.3)
   read(): Promise<string>;                       // .ns.svg 문자열
   write(svg: string): Promise<WriteResult>;      // 원래 자리에. 못 쓰면 셸이 내려받기 등으로 대신한다
   writeAs(svg: string, suggestedName: string): Promise<WriteResult>;
@@ -641,10 +645,13 @@ interface EditorHandle {
   setDocumentSetting(id: string, value: unknown): void;  // 문서 설정을 바꾼다. 내용에 드는 것이면 undo 대상 (W5)
   startBlockDrag(kind: ToolbarBlockKind, event: PointerEvent): void;  // 툴바나 컨텍스트 메뉴의 띠의 블록 아이콘에서 드래그를 시작 (4px 넘게 움직인 뒤)
   previewInsert(preview: InsertPreview | null): void;  // 컨텍스트 메뉴의 블록 아이콘이 블록을 넣을 위치를 다이어그램에 표시한다. null이면 지운다 → 1장
+  interaction(): Interaction;                    // 지금의 조작 상태, 가장 안쪽 하나 (2.6)
+  openOverlay(overlay: PopupKind | ModalKind, close: () => void): void; // 주변 UI가 팝업이나 모달을 열었다 (2.6)
+  closeOverlay(overlay: PopupKind | ModalKind): void;  // 닫았다
   focus(): void;                                 // 키보드 포커스를 다이어그램에, 편집 중이면 인라인 에디터에 (모달을 닫은 뒤)
   hoverKeyHint(index: number | null): void;      // 포인터가 키 힌트의 줄 위에 있다: 그 줄을 고른다 (null은 벗어남, 고른 줄은 그대로 → K5)
   runKeyHint(index: number): void;               // 키 힌트의 줄을 클릭했다: 그 줄의 둘째 키를 누른 것과 같다
-  notify(message: Message, level?: 'info' | 'warn'): void;  // 셸의 알림을 상태 표시줄에 (알림은 이곳 하나 → 06-web 7)
+  notify(message: Message, kind?: 'reason' | 'notice' | 'warning'): void;  // 셸의 알림을 상태 표시줄에 (알림은 이곳 하나 → 06-web 7). kind는 알림의 종류이고 없으면 notice (2.7)
   confirm(message: Message, buttons?: { confirm?: Message; cancel?: Message; title?: Message }): Promise<boolean | null>;  // 모달로 예/아니오를 묻는다. 확인 버튼이면 true, 취소 버튼이면 false, 답이 없으면(Esc나 닫기 버튼, 다른 모달이 그 자리에 뜸, 편집기가 닫힘) null. title은 묻지 않고 알리는 모달의 제목 (LG6의 "AriadneNSD")
   choose(message: Message, buttons: { confirm: Message; other: Message; second?: Message; cancel?: Message }): Promise<'confirm' | 'other' | 'second' | 'cancel'>;  // 모달로 답이 셋(second가 있으면 넷)인 것을 묻는다 (US1의 저장 · 브라우저에 저장 · 버리고 열기 · 취소). 확인 버튼이 기본
   prompt(message: Message, value: string, options?: { title?: Message; confirm?: Message; isMultiline?: boolean }): Promise<string | null>;  // 모달로 텍스트를 묻는다 (value로 시작). 취소하면 null. options는 제목 · 확인 버튼의 이름 · 여러 줄 입력 칸 (JP3의 "붙여넣은 JSON으로 열기")
@@ -652,8 +659,9 @@ interface EditorHandle {
   popupAnchor(): { x: number; y: number; top: number };  // 키보드로 여는 팝업의 위치(페이지 좌표): 선택한 것의 바로 아래, 선택이 없으면 캔버스의 왼쪽 위. top은 선택의 위쪽 끝으로, 아래에 공간이 없는 팝업은 이 위로 뒤집는다
   dispose(): void;
 }
-type DocStatus = { name: string; dirty: boolean; readOnly: boolean; readOnlyReason?: ReadOnlyReason; revision: number; place: 'file' | 'browser' };  // readOnlyReason: 셸이 알린 까닭(보기만 할 때만). revision: 내용 · 뷰 상태가 바뀔 때마다 1씩 오름. place: store의 place
-type ReadOnlyReason = 'otherTab';               // 다른 탭이 같은 문서를 편집하고 있음 (웹 → 06-web 2)
+type DocStatus = { name: string; dirty: boolean; readOnly: boolean; readOnlyReason?: ReadOnlyReason; revision: number; kind: DocumentKind };  // readOnlyReason: 셸이 알린 까닭(보기만 할 때만). revision: 내용 · 뷰 상태가 바뀔 때마다 1씩 오름. kind: store의 kind
+type DocumentKind = 'new' | 'file' | 'browser';   // 한 번도 저장하지 않은 문서 · 파일 문서 · 브라우저 문서 (→ 06-web 1.8)
+type ReadOnlyReason = 'view' | 'otherTab';      // 보기 모드(웹 → 06-web 3) · 다른 탭이 같은 문서를 편집하고 있음(웹 → 06-web 2)
 type ChromeState = {
   selection: Message | null;                     // 선택한 것 ("If 블록", "블록 3개")
   notice: Notice | null;                         // 상태 표시줄의 알림 { id, message, level: 'info' | 'warn' }
@@ -783,9 +791,7 @@ sequenceDiagram
 
 - 웹: 같은 파일을 다른 탭이 편집하고 있으면 셸이 까닭과 함께 `setReadOnly(true, 'otherTab')`를 호출합니다(처음 열 때는 `open`의 `readOnly` · `readOnlyReason`). 그 탭이 닫히면 `false`로 되돌리고 알립니다 → [[06-web#2. 로컬 백업과 자동 저장]]
 - 메뉴 바 오른쪽(이름 뒤)과 상태 표시줄 오른쪽에 "보기만 하는 중"을 둡니다. 까닭이 `otherTab`이면(`DocStatus.readOnlyReason`) 메뉴 바의 라벨은 "보기만 하는 중 · 다른 탭에서 편집 중"이고 툴팁은 "그 탭을 닫으면 여기서 편집할 수 있습니다."입니다 → [[ux-decisions#RO1. 다른 탭이 편집 중일 때의 보기만 하는 중|RO1]]
-- 읽기 전용의 이유는 `ReadOnlyReason = 'view' | 'otherTab'`입니다. `view`는 보기 모드(공유 링크로 연 문서 → [[06-web#3. 공유 URL과 보기 모드]]), `otherTab`은 다른 탭이 편집 중인 문서입니다. 메뉴 바의 라벨, 편집하기 버튼, 말풍선이 이 값에서 나옵니다.
-
-> [!info] 미완성: 지금의 `ReadOnlyReason`은 `'otherTab'` 하나입니다. 보기 모드는 이유 없이 셸의 `isViewing`과 `EditorApp`의 `viewMode`로 표현합니다 → [[0067-interaction-concepts-as-types|ADR-0067]]
+- 읽기 전용의 이유는 `ReadOnlyReason = 'view' | 'otherTab'`입니다. `view`는 보기 모드(공유 링크로 연 문서 → [[06-web#3. 공유 URL과 보기 모드]]), `otherTab`은 다른 탭이 편집 중인 문서입니다. 메뉴 바의 라벨은 `DocStatus`의 이 값에서 나옵니다. 보기 막대(편집하기 버튼)는 셸이 `EditorApp`의 `viewMode`로 요청하고, 셸은 이 값이 `view`인지로 판단합니다 → [[0067-interaction-concepts-as-types|ADR-0067]]
 
 ### 6.5 주변 UI와 셸의 계약
 

@@ -37,6 +37,7 @@ import { createSystemClipboard } from './dom/system-clipboard';
 import type { BlockCommandTitleKey, EditorMessage, Message } from './i18n/messages';
 import { formatMessage } from './i18n/messages';
 import { indexDoc } from './model/doc-index';
+import type { OverlayKind } from './state/interaction';
 import { diagramOf } from './state/selection';
 import { keyBindings } from './input/keys';
 import { cachedFonts, serializeDocument, serializeImage, snapshotDocument } from './save/serialize';
@@ -162,9 +163,9 @@ export function createEditor(options: EditorOptions): EditorHandle {
   );
   if (!first.ok) {
     log(`Could not open ${store.name}`, first.detail);
-    session.notify(first.message, 'warn');
+    session.notify(first.message);
   } else if (first.isDrawingEdited) {
-    session.notify({ key: 'notice.drawingEdited', params: { name: store.name } }, 'warn');
+    session.notify({ key: 'warning.drawingEdited', params: { name: store.name } });
   }
 
   const context = (): CommandContext => ({ state: session.state, store, settings });
@@ -173,7 +174,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
     context,
     keyBindings,
     refuse: (reason) => {
-      session.notifyMessage(reason, 'warn');
+      session.notifyMessage(reason, 'reason');
     },
     beforeRun: () => {
       if (session.state.editing !== null && view !== null) {
@@ -182,7 +183,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
     },
     onError: (error, id) => {
       log(`Command ${id} threw`, error);
-      session.notify('notice.internalError', 'warn');
+      session.notify('warning.internalError');
     },
     time: session.time,
   });
@@ -198,7 +199,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
     readOnly: session.state.readOnly,
     ...(session.state.readOnly && readOnlyReason !== undefined ? { readOnlyReason } : {}),
     revision: session.state.revision,
-    place: store.place ?? 'file',
+    kind: store.kind,
   });
   const statusListeners = new Set<(s: DocStatus) => void>();
   let lastStatus = status();
@@ -210,7 +211,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
       next.readOnly !== lastStatus.readOnly ||
       next.readOnlyReason !== lastStatus.readOnlyReason ||
       next.revision !== lastStatus.revision ||
-      next.place !== lastStatus.place
+      next.kind !== lastStatus.kind
     ) {
       lastStatus = next;
       for (const listener of [...statusListeners]) {
@@ -265,7 +266,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
         }
         dialog = null;
         emitChrome();
-        view?.focus();
+        focusIfFree();
         resolve(answer);
       };
       endUnanswered = () => {
@@ -329,12 +330,39 @@ export function createEditor(options: EditorOptions): EditorHandle {
           }
           picker = null;
           emitChrome();
-          view?.focus();
+          focusIfFree();
           resolve(index !== null && index >= 0 && index < items.length ? index : null);
         },
       };
       emitChrome();
     });
+  };
+
+  /** The popups and modals the surrounding UI has open, the last opened last. */
+  let openedByUi: ReadonlyArray<{ readonly kind: OverlayKind; readonly close: () => void }> = [];
+  /** Those and the editor's own. */
+  const overlays = (): ReadonlyArray<OverlayKind> => [
+    ...openedByUi.map((one) => one.kind),
+    ...(picker === null ? [] : (['picker'] as const)),
+    ...(dialog === null ? [] : (['dialog'] as const)),
+  ];
+
+  /** Closes the innermost popup or modal, as Esc in it does. */
+  const closeInnermost = (): void => {
+    const now = view?.interaction();
+    const kind = now?.kind === 'modal' ? now.modal : now?.kind === 'popup' ? now.popup : null;
+    if (kind === 'dialog') dialog?.dismiss();
+    else if (kind === 'picker') picker?.choose(null);
+    else
+      [...openedByUi]
+        .reverse()
+        .find((one) => one.kind === kind)
+        ?.close();
+  };
+
+  /** Gives the keys back to the diagram, unless another popup or modal is still open. */
+  const focusIfFree = (): void => {
+    if (overlays().length === 0) view?.focus();
   };
 
   // Saving (03-editor 6, 6.3).
@@ -358,14 +386,14 @@ export function createEditor(options: EditorOptions): EditorHandle {
       case 'cancelled':
         return;
       case 'denied':
-        session.notify('notice.saveDenied', 'warn');
+        session.notify('warning.saveDenied');
         return;
       case 'failed':
         log('Saving failed', result.detail);
         if (result.message === undefined) {
-          session.notify('notice.saveFailed', 'warn');
+          session.notify('warning.saveFailed');
         } else {
-          session.notifyMessage(result.message, 'warn');
+          session.notifyMessage(result.message, 'warning');
         }
         return;
     }
@@ -444,6 +472,8 @@ export function createEditor(options: EditorOptions): EditorHandle {
         listener(request);
       }
     },
+    overlays,
+    closeInnermost,
     locale,
     appearance: options.appearance,
     isFocusOutlineKept: () => settings.get<boolean>(settingIds.focusOutline) === true,
@@ -483,7 +513,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
       const read = readDocument(opened, defaults());
       if (!read.ok) {
         log(`Could not open ${opened.store.name}`, read.detail);
-        session.notify(read.message, 'warn');
+        session.notify(read.message);
         return false;
       }
       store = opened.store;
@@ -497,7 +527,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
       });
       if (read.isDrawingEdited) {
         // After `load`, which empties the status bar (R-FMT-09).
-        session.notify({ key: 'notice.drawingEdited', params: { name: store.name } }, 'warn');
+        session.notify({ key: 'warning.drawingEdited', params: { name: store.name } });
       }
       emitStatus();
       return true;
@@ -567,7 +597,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
       const content = session.state.doc.content;
       const next = changedSettings(content.settings, id, value);
       if (session.state.readOnly) {
-        session.notify('reason.readOnly', 'warn');
+        session.notify('reason.readOnly');
         return;
       }
       if (id === documentSettingIds.resultSymbol) {
@@ -609,8 +639,8 @@ export function createEditor(options: EditorOptions): EditorHandle {
     runKeyHint: (index) => {
       session.runKeyHint(index);
     },
-    notify: (value, level = 'info') => {
-      session.notifyMessage(value, level);
+    notify: (value, kind = 'notice') => {
+      session.notifyMessage(value, kind);
     },
     confirm: async (value, buttons = {}) => {
       const answer = await ask(value, null, buttons);
@@ -626,6 +656,14 @@ export function createEditor(options: EditorOptions): EditorHandle {
     prompt: async (value, initial, promptOptions = {}) => {
       const answer = await ask(value, initial, promptOptions);
       return answer === null || typeof answer === 'string' ? null : answer.text;
+    },
+    interaction: () => view?.interaction() ?? { kind: 'select' },
+    openOverlay: (overlay, close) => {
+      openedByUi = [...openedByUi, { kind: overlay, close }];
+    },
+    closeOverlay: (overlay) => {
+      const at = openedByUi.map((one) => one.kind).lastIndexOf(overlay);
+      openedByUi = openedByUi.filter((_, index) => index !== at);
     },
     popupAnchor: () => {
       const at = view?.selectionAnchor() ?? view?.canvasAnchor() ?? { x: 0, y: 0 };

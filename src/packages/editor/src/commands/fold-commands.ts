@@ -13,7 +13,7 @@ import {
 } from '@ariadne-nsd/core';
 
 import type { CommandSpec, ContextTitle } from '../contracts';
-import type { EditorMessage } from '../i18n/messages';
+import type { NoticeMessage, RefusalMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import type { DocIndex } from '../model/doc-index';
 import type { ContainerTree } from '../model/container-tree';
@@ -93,7 +93,7 @@ function depthOf(
 }
 
 /** The region a "remove" acts on, or why there is none. */
-type ToRemove = { readonly fold: Id } | { readonly reason: EditorMessage };
+type ToRemove = { readonly fold: Id } | { readonly reason: RefusalMessage };
 
 /**
  * What "접기 영역 풀기" takes (interaction rules "접기 · 펼치기" 풀기; table 2: a fold region, going
@@ -106,7 +106,7 @@ function regionTaken(
   tree: ContainerTree,
   index: DocIndex,
   selection: Selection | null,
-): Taken | { readonly reason: EditorMessage } {
+): Taken | { readonly reason: RefusalMessage } {
   if (
     selection?.kind === 'fold' &&
     foldPath(selection).length > 0 &&
@@ -136,7 +136,7 @@ export function regionToRemove(
  * What the status bar says after folding or unfolding: just that it did, or, when it acted on
  * something other than what was selected, on what (interaction rules C1 and T4).
  */
-function foldNotice(session: EditorSession, target: FoldTarget, close: boolean): EditorMessage {
+function foldNotice(session: EditorSession, target: FoldTarget, close: boolean): NoticeMessage {
   const index = session.index();
   const of = target.of;
   if (of.kind === 'call' || target.isSelected) {
@@ -243,10 +243,7 @@ export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
     const depth = depthOf(index(), path);
     const head = depth === null ? null : (index().diagrams.get(depth.method)?.head ?? null);
     if (depth !== null && head !== null && depth.count >= 3) {
-      session.notify(
-        message('notice.openedAgain', { name: headName(head), count: depth.count }),
-        'warn',
-      );
+      session.notify(message('warning.openedAgain', { name: headName(head), count: depth.count }));
       return;
     }
     session.notify('notice.opened');

@@ -33,6 +33,7 @@ export function createVaultDocumentStore(port: VaultFilePort): VaultDocumentStor
       return port.name();
     },
     canWriteInPlace: true,
+    kind: 'file',
     async read() {
       const text = await port.read();
       lastText = text;

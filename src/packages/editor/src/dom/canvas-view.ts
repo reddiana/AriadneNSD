@@ -10,6 +10,8 @@ import type { DragSource } from '../input/drop';
 import type { Point } from '../input/hit-test';
 import type { EditorSession } from '../session/session';
 import { clampZoom } from '../state/editor-state';
+import type { DragKind, Interaction, OverlayKind } from '../state/interaction';
+import { interactionOf } from '../state/interaction';
 import type { Selection } from '../state/selection';
 import { CanvasDrag } from './canvas-drag';
 import { CanvasInput } from './canvas-input';
@@ -35,6 +37,10 @@ export type ViewOptions = {
   readonly appearance: Appearance;
   /** Opens the context menu at a page point (the UI draws it). */
   readonly contextMenu: (request: ContextMenuRequest) => void;
+  /** The popups and modals open over the canvas, the last opened last. None when left out. */
+  readonly overlays?: () => ReadonlyArray<OverlayKind>;
+  /** Closes the innermost of them (Esc on the canvas). */
+  readonly closeInnermost?: () => void;
   /** The preference: keep the canvas focus outline while nothing is selected (UX CF2). */
   readonly isFocusOutlineKept: () => boolean;
 };
@@ -156,6 +162,8 @@ export class CanvasView {
       session: options.session,
       run: options.run,
       contextMenu: options.contextMenu,
+      interaction: () => this.interaction(),
+      closeInnermost: () => this.options.closeInnermost?.(),
       drag: this.drag,
       widthDrag: this.widthDrag,
       moveDrag: this.moveDrag,
@@ -192,6 +200,26 @@ export class CanvasView {
 
   private get session(): EditorSession {
     return this.options.session;
+  }
+
+  /** The state of the interaction now, the innermost one (03-editor 2.6). */
+  interaction(): Interaction {
+    return interactionOf({
+      state: this.session.state,
+      overlays: this.options.overlays?.() ?? [],
+      drag: this.dragging(),
+    });
+  }
+
+  /** What the pointer drags now, or `null`. */
+  private dragging(): DragKind | null {
+    if (this.drag.current !== null) {
+      return 'blocks';
+    }
+    if (this.moveDrag.isDragging) {
+      return 'diagram';
+    }
+    return this.widthDrag.isDragging ? 'width' : null;
   }
 
   /** The inline editor's text now (to close it from outside, 03-editor 3.4). */

@@ -5,10 +5,13 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import type { BrowserDocumentInfo, PlacesAnswer, PlacesHost, PlacesRequest } from './places-modal';
 import { formatSavedAt, formatSize } from './places-modal';
+import { proc } from '../engine-test-support';
+import { closeEditors, openEditor } from './real-editor-test-support';
 import { fakeEngine, renderApp } from './test-support';
 
 afterEach(() => {
   cleanup();
+  closeEditors();
 });
 
 const now = Date.now();
@@ -102,6 +105,71 @@ describe('the open · save modal', () => {
     fireEvent.keyDown(screen.getByRole('tab', { name: 'This Browser' }), { key: 'ArrowLeft' });
     expect(screen.getByRole('button', { name: 'Choose a File…' })).toBeTruthy();
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    expect(places.answers).toEqual([null]);
+  });
+
+  it('T-3704: 03-editor 2.6: the engine is told while the modal is open, and for the modal under it only when that shows', async () => {
+    const engine = fakeEngine([]);
+    const places = fakeHost();
+    renderApp(engine, { places: places.host });
+    act(() => {
+      engine.handle.commands.run('help.about');
+    });
+    expect(engine.overlays).toEqual(['about']);
+    places.ask({ side: 'computer' });
+    await screen.findByRole('tab', { name: 'This Browser' });
+    expect(engine.overlays).toEqual(['places']);
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    expect(engine.overlays).toEqual(['about']);
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    expect(engine.overlays).toEqual([]);
+  });
+
+  it('T-3707: 03-editor 2.6: when the modal closes, the focus goes to the modal under it, not to the diagram', async () => {
+    const places = fakeHost();
+    const editor = openEditor([proc('a')], places.host);
+    editor.run('help.about');
+    places.ask({ side: 'computer' });
+    await screen.findByRole('tab', { name: 'This Browser' });
+    expect(editor.interaction()).toBe('modal places');
+    editor.press('Escape');
+    expect(editor.interaction()).toBe('modal about');
+    expect(editor.isOnCanvas()).toBe(false);
+    editor.press('Escape');
+    expect(editor.interaction()).toBe('select');
+    expect(editor.isOnCanvas()).toBe(true);
+  });
+
+  it('T-3708: 03-editor 2.6: a question over the modal gives the focus back to it when it closes', async () => {
+    const places = fakeHost();
+    const editor = openEditor([proc('a')], places.host);
+    places.ask({ side: 'computer' });
+    const choose = await screen.findByRole('button', { name: 'Choose a File…' });
+    act(() => {
+      void editor.handle.confirm('choice.ok');
+    });
+    expect(editor.interaction()).toBe('modal dialog');
+    editor.press('Escape');
+    expect(editor.interaction()).toBe('modal places');
+    expect(document.activeElement).toBe(choose);
+    editor.press('Escape');
+    expect(places.answers).toEqual([null]);
+    expect(editor.isOnCanvas()).toBe(true);
+  });
+
+  it('T-3712: 03-editor 2.6: Esc on the diagram closes the modal, and the one under it only with the next', async () => {
+    const places = fakeHost();
+    const editor = openEditor([proc('a')], places.host);
+    editor.run('help.about');
+    places.ask({ side: 'computer' });
+    await screen.findByRole('tab', { name: 'This Browser' });
+    for (const left of ['modal about', 'select']) {
+      act(() => {
+        editor.canvas.focus();
+      });
+      editor.press('Escape');
+      expect(editor.interaction()).toBe(left);
+    }
     expect(places.answers).toEqual([null]);
   });
 
@@ -261,7 +329,7 @@ describe('the place chip and the fourth button', () => {
     renderApp(engine);
     expect(screen.getByTestId('file-name').textContent).toBe('example.ns.svg');
     act(() => {
-      engine.setStatus({ name: 'Merge Sort', place: 'browser' });
+      engine.setStatus({ name: 'Merge Sort', kind: 'browser' });
     });
     expect(screen.getByTestId('file-name').textContent).toBe('Merge SortBrowser');
   });

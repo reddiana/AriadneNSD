@@ -3,7 +3,7 @@ import type { Doc, KeptSettings, Locale, Settings } from '@ariadne-nsd/core';
 import { checkDrawing, createDoc, openSvgFile, parseModelJson } from '@ariadne-nsd/core';
 
 import type { OpenedDocument } from './contracts';
-import type { EditorMessage } from './i18n/messages';
+import type { NoticeMessage } from './i18n/messages';
 import { indexDoc } from './model/doc-index';
 import type { Selection } from './state/selection';
 import { selectBlock } from './state/selection';
@@ -22,7 +22,7 @@ export type ReadDocument =
        */
       readonly isDrawingEdited: boolean;
     }
-  | { readonly ok: false; readonly message: EditorMessage; readonly detail: string };
+  | { readonly ok: false; readonly message: NoticeMessage; readonly detail: string };
 
 /** What a new document starts with, and the drawing language of a file without one. */
 export type NewDocumentDefaults = {
@@ -83,15 +83,15 @@ export function readDocument(
     : { ok: false, message: openMessage(result.reason), detail: result.detail };
 }
 
-function openMessage(reason: 'noModel' | 'prototype' | 'damaged' | 'newerVersion'): EditorMessage {
+function openMessage(reason: 'noModel' | 'prototype' | 'damaged' | 'newerVersion'): NoticeMessage {
   switch (reason) {
     case 'noModel':
-      return 'notice.openNoModel';
+      return 'warning.openNoModel';
     case 'prototype':
-      return 'notice.openPrototype';
+      return 'warning.openPrototype';
     case 'damaged':
-      return 'notice.openDamaged';
+      return 'warning.openDamaged';
     case 'newerVersion':
-      return 'notice.openNewerVersion';
+      return 'warning.openNewerVersion';
   }
 }

@@ -1,6 +1,6 @@
 // The level of every notice of the editor and the web shell, read from the source (ADR-0067 2B,
-// bureau/test-diagnosis.md). The refactoring will take the level from the key's prefix: this table
-// shows which message then changes its level.
+// bureau/test-diagnosis.md). The first part of a key is the kind of the notice, and the kind gives
+// the level: this table shows which message changes its level when a key or a call changes.
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -34,26 +34,23 @@ const expectTable = (folder: string, table: ReadonlyArray<string>): void => {
 };
 
 const editorNotices = [
-  '`notice.${note.kind}` (session/session.ts) -> warn',
   '`notice.${result.reason}` (commands/cursor-commands.ts) -> info',
   '`notice.defaultStaysLast.${block.kind}` (commands/command-helpers.ts) -> info',
   '`notice.unwrapped.${block.kind}` (commands/insert-wrap-commands.ts) -> info',
+  '`reason.${reason.code}` (session/session.ts) -> warn',
+  '`warning.${note.kind}` (session/session.ts) -> warn',
   'applies (commands/registry.ts) -> warn',
   'copied.reason (commands/clipboard-commands.ts) -> warn',
-  "default level of notify (create-editor.ts) -> 'info'",
-  "default level of notify (session/session.ts) -> 'info'",
-  "default level of notifyMessage (session/session.ts) -> 'info'",
+  "default kind of notify (create-editor.ts) -> 'notice'",
   'deleted.reason (commands/clipboard-commands.ts) -> warn',
-  'first.message (create-editor.ts) -> warn',
-  'key (session/session.ts) -> warn',
-  'notice (commands/clipboard-commands.ts) -> info',
-  'notice (commands/cursor-commands.ts) -> info',
-  'notice (commands/fold-commands.ts) -> info',
+  'first.message (create-editor.ts) -> by its key',
+  'notice (commands/clipboard-commands.ts) -> by its key',
+  'notice (commands/cursor-commands.ts) -> by its key',
+  'notice (commands/fold-commands.ts) -> by its key',
   'notice.clipboardLocal -> info',
   'notice.closed -> info',
   'notice.convertedIfToCase -> info',
   'notice.diagramDeleted -> info',
-  'notice.drawingEdited -> warn',
   'notice.escAgain -> info',
   'notice.escParentAgain -> info',
   'notice.extracted -> info',
@@ -62,28 +59,24 @@ const editorNotices = [
   'notice.foldMade -> info',
   'notice.foldRemoved -> info',
   'notice.inlined -> info',
-  'notice.internalError -> warn',
   'notice.keyCancelled -> info',
   'notice.methodInlined -> info',
   'notice.noParent -> info',
   'notice.opened -> info',
-  'notice.openedAgain -> warn',
   'notice.sameParentOnly -> info',
-  'notice.saveDenied -> warn',
-  'notice.saveFailed -> warn',
   'notice.saved -> info',
   'notice.selectionCleared -> info',
   'notice.siteFoldMade -> info',
   'notice.unknownKey -> info',
   'notice.visual -> info',
-  'read.message (create-editor.ts) -> warn',
+  'read.message (create-editor.ts) -> by its key',
   'reason (create-editor.ts) -> warn',
   'reason.cannotPasteOnHead -> warn',
   'reason.emptyClip -> warn',
   'reason.nothingSelected -> warn',
   'reason.nothingToCopy -> warn',
-  'reason.nothingToRedo -> info',
-  'reason.nothingToUndo -> info',
+  'reason.nothingToRedo -> warn',
+  'reason.nothingToUndo -> warn',
   'reason.peekReadOnly -> warn',
   'reason.readOnly -> warn',
   'result.message (create-editor.ts) -> warn',
@@ -93,45 +86,51 @@ const editorNotices = [
   'result.reason (commands/method-commands.ts) -> warn',
   'result.reason (session/session.ts) -> warn',
   'result.reason (session/text-editing.ts) -> warn',
-  'stackRefusal(branch, moved.reason.code) (commands/cursor-commands.ts) -> warn',
-  'started (commands/cursor-commands.ts) -> warn',
-  'started (dom/canvas-input.ts) -> warn',
+  'stackRefusal(branch, moved.reason.code) (commands/cursor-commands.ts) -> by its key',
+  'started (commands/cursor-commands.ts) -> by its key',
+  'started (dom/canvas-input.ts) -> by its key',
   'value (create-editor.ts) -> passed on',
-  'value (session/session.ts) -> passed on',
+  'value (session/session.ts) -> noticeKindOf(value)',
+  'warning.drawingEdited -> warn',
+  'warning.internalError -> warn',
+  'warning.openedAgain -> warn',
+  'warning.saveDenied -> warn',
+  'warning.saveFailed -> warn',
   '{ code: step.reason } (commands/cursor-commands.ts) -> warn',
 ];
 
 const webNotices = [
-  'failures[kind] (files/export-command.ts) -> warn',
+  'failures[kind] (files/export-command.ts) -> by its key',
   'file.recent.missing -> warn',
   'leaving (shell/opening.ts) -> info',
-  'message (shell/web-shell.ts) -> passed on',
-  'notice.autosaveStopped -> warn',
-  'notice.browserFull -> warn',
-  'notice.browserMissing -> warn',
   'notice.deletedOpen -> info',
-  'notice.downloadInstead -> warn',
-  'notice.dropOne -> info',
-  'notice.exportDocumentFailed -> warn',
+  'reason.dropOne -> warn',
   'notice.exported -> info',
   'notice.exportedAll -> info',
-  "notice.importSkipped -> skipped.length === 0 ? 'info' : 'warn'",
-  "notice.imported -> skipped.length === 0 ? 'info' : 'warn'",
-  'notice.nameTaken -> warn',
-  'notice.otherTab -> warn',
+  'notice.imported -> info',
+  'notice.imported -> warn',
   'notice.otherTabClosed -> info',
   'notice.pasteReasonCopied -> info',
-  'notice.printFailed -> warn',
-  'notice.readFailed -> warn',
   'notice.reasonCopied -> info',
   'notice.shareCopied -> info',
-  'notice.shareFailed -> warn',
-  'notice.shareLong -> warn',
-  'notice.shareTooLong -> warn',
-  'open.nsdUnreadable -> warn',
-  'openFailureMessage(opened.reason) (shell/opening.ts) -> warn',
-  'openFailureMessage(read.reason) (shell/opening.ts) -> warn',
+  'openFailureMessage(opened.reason) (shell/opening.ts) -> by its key',
+  'openFailureMessage(read.reason) (shell/opening.ts) -> by its key',
+  'reason.nameTaken -> warn',
+  'reason.shareTooLong -> warn',
+  'sentence (shell/web-shell.ts) -> passed on',
   'state.pendingNotice (shell/opening.ts) -> info',
+  'warning.autosaveStopped -> warn',
+  'warning.browserFull -> warn',
+  'warning.browserMissing -> warn',
+  'warning.downloadInstead -> warn',
+  'warning.exportDocumentFailed -> warn',
+  'warning.importSkipped -> warn',
+  'warning.nsdUnreadable -> warn',
+  'warning.otherTab -> warn',
+  'warning.printFailed -> warn',
+  'warning.readFailed -> warn',
+  'warning.shareFailed -> warn',
+  'warning.shareLong -> warn',
 ];
 
 describe('the level of every notice', () => {
@@ -147,19 +146,24 @@ describe('the level of every notice', () => {
     const before = "session.notify('notice.a');";
     expect(scanNotices('a.ts', before)).toEqual(['notice.a -> info']);
     const after = `
-      session.notify('notice.a', 'warn');
+      session.notifyMessage('notice.a', 'warning');
       session.notify('notice.a');
-      notices.show(text(ok ? 'notice.b' : 'notice.c'), 'info');
+      notices.show(ok ? 'notice.b' : 'warning.c', { name });
+      notices.tell(\`\${text('notice.d')} \${text('notice.e')}\`, 'warning');
+      session.notify(found.reason);
       session.refuse(result.reason);
-      const notify = (value, level = 'warn') => value;
+      const notify = (value, kind = 'warning') => value;
     `;
     expect(noticeTable([['a.ts', after]])).toEqual([
-      "default level of notify (a.ts) -> 'warn'",
+      "default kind of notify (a.ts) -> 'warning'",
+      'found.reason (a.ts) -> by its key',
       'notice.a -> info',
       'notice.a -> warn',
       'notice.b -> info',
-      'notice.c -> info',
+      'notice.d -> warn',
+      'notice.e -> warn',
       'result.reason (a.ts) -> warn',
+      'warning.c -> warn',
     ]);
   });
 });

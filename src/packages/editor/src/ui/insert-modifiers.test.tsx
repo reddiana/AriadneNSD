@@ -4,6 +4,8 @@
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { canWrap, commandFor, insertModeOf, modeOfCommand } from './command-ids';
+import { stripKinds } from './context-menu-model';
 import type { CommandSpec, InsertMode } from './engine-api';
 import type { FakeEngine } from './test-support';
 import { fakeEngine, renderApp, spec } from './test-support';
@@ -120,11 +122,30 @@ describe('the modifier keys of a block icon (10-screen-layout E3)', () => {
       for (const [name, keys] of [
         ['Ctrl', { ctrlKey: true }],
         ['Cmd', { metaKey: true }],
+        // The wrap of Ctrl comes before the "above" of Shift, here as for the other kinds.
+        ['Ctrl+Shift', { ctrlKey: true, shiftKey: true }],
+        ['Cmd+Shift', { metaKey: true, shiftKey: true }],
       ] as const) {
         const id = commandOf(kind, 'below');
         expect(clicks(kind, keys), `${name} ${kind}`).toEqual({ toolbar: [id], strip: [id] });
         expect(preview(kind, keys), `${name} ${kind}`).toEqual({ kind, mode: 'below' });
       }
     }
+  });
+
+  it('T-3698 · UX W2: one function gives the mode of the keys, one the command of a kind in that mode', () => {
+    const none = { shiftKey: false, ctrlKey: false, metaKey: false };
+    for (const [name, keys, mode] of table) {
+      expect(insertModeOf({ ...none, ...keys }), name).toBe(mode);
+    }
+    for (const kind of stripKinds) {
+      const wrap = canWrap(kind) ? 'wrap' : 'insert';
+      expect(commandFor(kind, 'below')).toBe(`block.insert.${kind}`);
+      expect(commandFor(kind, 'above')).toBe(`block.insertBefore.${kind}`);
+      expect(commandFor(kind, 'wrap')).toBe(`block.${wrap}.${kind}`);
+      expect(modeOfCommand(kind, commandFor(kind, 'above'))).toBe('above');
+      expect(modeOfCommand(kind, commandFor(kind, 'wrap'))).toBe(canWrap(kind) ? 'wrap' : 'below');
+    }
+    expect(stripKinds.filter((kind) => !canWrap(kind))).toEqual(['process', 'exit', 'call']);
   });
 });

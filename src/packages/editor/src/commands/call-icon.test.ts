@@ -12,7 +12,7 @@ import { indexDoc } from '../model/doc-index';
 import { findDrop } from '../input/drop';
 import type { DragSource } from '../input/drop';
 import { viewCommands } from '../ui/command-view';
-import { blockIconCommand, toolbarBlockKinds } from '../ui/command-ids';
+import { commandFor, toolbarBlockKinds } from '../ui/command-ids';
 import { runDrop } from './drop-command';
 
 // d1: p1, p2; d2: Method "m(x)" { p3 }
@@ -45,10 +45,9 @@ describe('the call block icon of the toolbar', () => {
     expect(icons.at(-1)?.toolbar?.icon).toBe('block.call');
     expect(icons.at(-2)?.toolbar?.icon).toBe('block.parallel');
     expect(toolbarBlockKinds.at(-1)).toBe('call');
-    const none = { shiftKey: false, ctrlKey: false, metaKey: false };
-    expect(blockIconCommand('call', none)).toBe('block.insert.call');
-    expect(blockIconCommand('call', { ...none, shiftKey: true })).toBe('block.insertBefore.call');
-    expect(blockIconCommand('call', { ...none, ctrlKey: true })).toBe('block.insert.call');
+    expect(commandFor('call', 'below')).toBe('block.insert.call');
+    expect(commandFor('call', 'above')).toBe('block.insertBefore.call');
+    expect(commandFor('call', 'wrap')).toBe('block.insert.call');
   });
 
   it('T-2621: dropping between blocks asks for the Method there, and the choice goes in as a call, in one undo step', async () => {

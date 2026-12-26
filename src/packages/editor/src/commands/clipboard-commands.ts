@@ -10,7 +10,7 @@ import {
   diagramToText,
 } from '../clipboard/clip-format';
 import type { CommandSpec, ContextTitle, ToolbarPlace } from '../contracts';
-import type { EditorMessage } from '../i18n/messages';
+import type { NoticeMessage, RefusalMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import { branchTarget } from '../model/doc-index';
 import { pasteKinds, spotOf } from '../model/tree-place';
@@ -47,7 +47,7 @@ function pasteTitle(selection: Selection | null): ContextTitle | null {
 export function clipboardCommands(ctx: CommandContext) {
   const { deps, session, index, content, putAt, pasting } = ctx;
   /** What a row of the table of commands takes for the selection now, or why nothing (C1). */
-  const taken = (row: Row, state: EditorState): Taken | { readonly reason: EditorMessage } =>
+  const taken = (row: Row, state: EditorState): Taken | { readonly reason: RefusalMessage } =>
     take(row, session.tree(), state.selection);
 
   // Clipboard and delete.
@@ -58,11 +58,11 @@ export function clipboardCommands(ctx: CommandContext) {
     resultSymbol: session.state.doc.view.resultSymbol,
     diagrams: new Map(content().diagrams.map((diagram) => [diagram.id, diagram])),
   });
-  const write = async (text: string, json: string, notice: EditorMessage): Promise<void> => {
+  const write = async (text: string, json: string, notice: NoticeMessage): Promise<void> => {
     const where = await deps.clipboard.write({ text, json });
     session.notify(where === 'memory' ? 'notice.clipboardLocal' : notice);
   };
-  const writeClip = (clip: Clip, notice: EditorMessage): Promise<void> =>
+  const writeClip = (clip: Clip, notice: NoticeMessage): Promise<void> =>
     write(clipToText(clip, drawn()), clipToJson(clip, index().diagrams), notice);
   /** Copy on a header takes the whole diagram (UX HC1). */
   const writeDiagram = (diagram: Diagram): Promise<void> =>
@@ -92,7 +92,7 @@ export function clipboardCommands(ctx: CommandContext) {
       }
       const target = blocksOf(found.link);
       if (target === null) {
-        session.notify('reason.nothingToCopy', 'warn');
+        session.notify('reason.nothingToCopy');
         return;
       }
       const copied = copy(content(), { target });
@@ -198,7 +198,7 @@ export function clipboardCommands(ctx: CommandContext) {
       (data.json === null ? null : clipFromJson(data.json)) ??
       (data.text === null ? null : clipFromText(data.text));
     if (clip === null) {
-      session.notify('reason.emptyClip', 'warn');
+      session.notify('reason.emptyClip');
       return;
     }
     // The names of the Methods the copied calls called: another document links by name.
@@ -206,7 +206,7 @@ export function clipboardCommands(ctx: CommandContext) {
     // The selection may have changed while the clipboard was read.
     const state = session.state;
     if (state.readOnly) {
-      session.notify('reason.readOnly', 'warn');
+      session.notify('reason.readOnly');
       return;
     }
     const selection = state.selection;
@@ -224,7 +224,7 @@ export function clipboardCommands(ctx: CommandContext) {
     const spot = spotOf(session.tree(), selection, side, current);
     if (spot.kind === 'nowhere') {
       if (spot.reason === 'aboveHead') {
-        session.notify('reason.cannotPasteOnHead', 'warn');
+        session.notify('reason.cannotPasteOnHead');
       }
       return;
     }

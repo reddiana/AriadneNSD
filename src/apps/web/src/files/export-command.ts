@@ -7,6 +7,7 @@ import { headName } from '@ariadne-nsd/core';
 
 import type { EditorHandle } from '../editor-contract';
 import type { ShellMessageKey } from '../shell/messages';
+import type { NoticeKey, Notices } from '../shell/notices';
 import { defaultPngScale, svgToPng } from './export-png';
 import { download } from './file-fallback';
 import { baseName, exportFileName, structorizerExtension } from './file-name';
@@ -28,7 +29,7 @@ export function pngScaleOf(args: unknown): number {
 export type ExportHost = {
   readonly canWriteInPlace: boolean;
   /** Tells the user in the status bar. */
-  readonly notify: (text: string, level: 'info' | 'warn') => void;
+  readonly notices: Notices;
   readonly text: (key: ShellMessageKey, values?: Readonly<Record<string, string>>) => string;
   readonly log: (detail: string) => void;
 };
@@ -47,11 +48,11 @@ const mediaTypes: Readonly<Record<ExportKind, string>> = {
   nsd: 'application/xml',
 };
 
-const failures: Readonly<Record<ExportKind, ShellMessageKey>> = {
-  png: 'notice.exportFailed',
-  svg: 'notice.exportSvgFailed',
-  pdf: 'notice.exportPdfFailed',
-  nsd: 'notice.exportNsdFailed',
+const failures: Readonly<Record<ExportKind, NoticeKey>> = {
+  png: 'warning.exportFailed',
+  svg: 'warning.exportSvgFailed',
+  pdf: 'warning.exportPdfFailed',
+  nsd: 'warning.exportNsdFailed',
 };
 
 /**
@@ -79,10 +80,10 @@ async function exportAs(
     }
     const exported = host.text('notice.exported', { name: handle?.name ?? name });
     const extra = note();
-    host.notify(extra === null ? exported : `${exported} ${extra}`, 'info');
+    host.notices.tell(extra === null ? exported : `${exported} ${extra}`, 'notice');
   } catch (error) {
     host.log(`${kind.toUpperCase()} export failed: ${String(error)}`);
-    host.notify(host.text(failures[kind]), 'warn');
+    host.notices.show(failures[kind]);
   }
 }
 

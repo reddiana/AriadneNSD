@@ -1,6 +1,6 @@
 // The key reader of the diagram area (03-editor 4): key sequences, the key hint, the range
 // selection keys and Esc (one level out, UX ES1).
-import type { EditorMessage } from '../i18n/messages';
+import type { EditorMessage, NoticeMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import type { KeyBinding } from '../input/keys';
 import type { KeyHintRow } from '../input/keys';
@@ -48,7 +48,7 @@ export type KeyReaderHost = {
   /** The focus end of a range, as it is drawn. */
   drawnFocus(selection: Selection): Selection;
   setMode(mode: 'normal' | 'visual'): void;
-  notify(value: EditorMessage): void;
+  notify(value: NoticeMessage): void;
   clearNotice(): void;
 };
 

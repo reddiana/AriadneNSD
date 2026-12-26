@@ -7,9 +7,10 @@ import type { PointerEvent as ReactPointerEvent, ReactElement, ReactNode, RefObj
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import {
-  blockIconCommand,
   blockKindOfIcon,
   canWrap,
+  commandFor,
+  insertModeOf,
   uiCommandIds,
   zoomCommandIds,
 } from './command-ids';
@@ -20,7 +21,7 @@ import { Dropdown } from './dropdown';
 import type { ToolbarBlockKind } from './engine-api';
 import { BlockIcon, hasStrokeIcon, StrokeIcon, WrapIcon } from './icons';
 import { displayKey, menuKey } from './keys';
-import { useChrome, useChromeState, useCommands } from './use-engine';
+import { useChrome, useChromeState, useCommands, useOverlay } from './use-engine';
 
 /** How far the pointer must move before a press on a block icon becomes a drag (03-editor 3.2). */
 const dragThreshold = 4;
@@ -46,18 +47,9 @@ function BlockButton({
   const name = text(`block.${kind}`);
   const tip = text(canWrap(kind) ? 'toolbar.blockTip' : 'toolbar.processTip', {
     name,
-    after: keyText(
-      commands,
-      blockIconCommand(kind, { shiftKey: false, ctrlKey: false, metaKey: false }),
-    ),
-    before: keyText(
-      commands,
-      blockIconCommand(kind, { shiftKey: true, ctrlKey: false, metaKey: false }),
-    ),
-    wrap: keyText(
-      commands,
-      blockIconCommand(kind, { shiftKey: false, ctrlKey: true, metaKey: false }),
-    ),
+    after: keyText(commands, commandFor(kind, 'below')),
+    before: keyText(commands, commandFor(kind, 'above')),
+    wrap: keyText(commands, commandFor(kind, 'wrap')),
   });
 
   function onPointerMove(event: ReactPointerEvent<HTMLButtonElement>): void {
@@ -98,7 +90,7 @@ function BlockButton({
           hasDragged.current = false;
           return;
         }
-        run(blockIconCommand(kind, event));
+        run(commandFor(kind, insertModeOf(event)));
       }}
     >
       <BlockIcon kind={kind} />
@@ -183,9 +175,11 @@ export function DropdownButton({
     setOpen(null);
   }).current;
   useOutsideClose(rootRef, open !== null, close);
+  const isDimmed = isDimmedWhenNoneApply && commands.every((command) => !command.isEnabled);
+  const isShown = open !== null && !isDimmed && commands.length > 0;
+  useOverlay(handle, isShown ? 'toolbarList' : null, close);
   const first = commands[0];
   if (first === undefined) return null;
-  const isDimmed = isDimmedWhenNoneApply && commands.every((command) => !command.isEnabled);
   const items: DropdownItem[] = commands.map((command) => ({
     kind: 'command',
     group: 0,

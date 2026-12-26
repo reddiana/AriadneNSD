@@ -4,7 +4,15 @@ import { describe, expect, it } from 'vitest';
 
 import { blockKinds, wrapKinds } from '../block-kind-ui';
 import { isUiMessageKey, uiCatalogEntries } from '../ui/messages';
-import { catalogEntries, formatMessage, isMessageKey } from './messages';
+import type { NoticeKey } from './messages';
+import {
+  catalogEntries,
+  formatMessage,
+  isMessageKey,
+  message,
+  noticeKindOf,
+  noticeLevel,
+} from './messages';
 
 describe('the editor catalogs (coding guide 8)', () => {
   it('T-0533 · QA-13 · R-NFR-04: the engine catalog has every key in every language, same placeholders', () => {
@@ -18,6 +26,25 @@ describe('the editor catalogs (coding guide 8)', () => {
   it('T-0535 · QA-13: a key lives in one catalog only (the UI formats with its own catalog first)', () => {
     const engine = new Set(catalogEntries().map((entry) => entry.key));
     expect(uiCatalogEntries().filter((entry) => engine.has(entry.key))).toEqual([]);
+  });
+
+  it('T-3700: 03-editor 2.7: the first part of a key is the kind of the notice, and the kind gives the level', () => {
+    const levels = new Map<string, Set<string>>();
+    const keys = catalogEntries()
+      .map((entry) => entry.key)
+      .filter((key): key is NoticeKey => /^(reason|notice|warning)\./.test(key));
+    for (const key of keys) {
+      const prefix = key.slice(0, key.indexOf('.'));
+      expect(noticeKindOf(key), key).toBe(prefix);
+      // The same with values for the placeholders.
+      expect(noticeKindOf(message(key, { count: 1 })), key).toBe(prefix);
+      levels.set(prefix, (levels.get(prefix) ?? new Set()).add(noticeLevel(noticeKindOf(key))));
+    }
+    expect(Object.fromEntries([...levels].map(([prefix, found]) => [prefix, [...found]]))).toEqual({
+      reason: ['warn'],
+      notice: ['info'],
+      warning: ['warn'],
+    });
   });
 
   it('T-2301 · QA-12: every creatable block kind has its command titles, drag label and toolbar name', () => {
@@ -58,7 +85,7 @@ describe('the editor catalogs (coding guide 8)', () => {
 describe('Korean particles in the engine notices (BUG-26)', () => {
   it('T-2638 · BUG-26: the recursive-open notice names the Method with the right particle: 재귀를, 합병정렬을', () => {
     const text = (name: string): string =>
-      formatMessage('ko', { key: 'notice.openedAgain', params: { name, count: 3 } });
+      formatMessage('ko', { key: 'warning.openedAgain', params: { name, count: 3 } });
     expect(text('재귀')).toBe(
       '재귀를 3번째 폈습니다. 자기를 호출하는 Method는 끝없이 펼 수 있습니다.',
     );

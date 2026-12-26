@@ -7,28 +7,28 @@ export const english = {
   'file.recent.browser': 'Browser',
   'file.recent.missing': 'The file was moved or deleted.',
   'file.untitled': 'Untitled',
-  'notice.downloadInstead':
+  'warning.downloadInstead':
     'This browser cannot write to the original file, so saving downloads a copy to your Downloads folder.',
   'notice.askName': 'File name to download:',
   'notice.restore': 'There are unsaved changes from last time in “{name}”. Restore them?',
   'notice.notSavedToFile':
     'The changes to “{name}” were not saved to the file. They are kept in this browser.',
-  'notice.otherTab': 'Another tab is editing this file. This tab is view only.',
+  'warning.otherTab': 'Another tab is editing this file. This tab is view only.',
   'notice.otherTabClosed': 'The other tab closed. You can edit this file now.',
-  'notice.autosaveStopped':
+  'warning.autosaveStopped':
     'Auto save stopped: no permission to write the file. Press Ctrl+S to save and allow it again.',
   'notice.exported': 'Exported “{name}”.',
-  'notice.exportFailed': 'Could not export the PNG.',
-  'notice.exportSvgFailed': 'Could not export the SVG.',
-  'notice.exportPdfFailed': 'Could not export the PDF.',
-  'notice.printFailed': 'Could not prepare the pages to print.',
-  'notice.readFailed': 'Could not read “{name}”.',
-  'notice.dropOne': 'Drop one file at a time.',
-  'open.noModel': '“{name}” has no AriadneNSD model in it, so it cannot be edited.',
-  'open.prototype':
+  'warning.exportFailed': 'Could not export the PNG.',
+  'warning.exportSvgFailed': 'Could not export the SVG.',
+  'warning.exportPdfFailed': 'Could not export the PDF.',
+  'warning.printFailed': 'Could not prepare the pages to print.',
+  'warning.readFailed': 'Could not read “{name}”.',
+  'reason.dropOne': 'Drop one file at a time.',
+  'warning.openNoModel': '“{name}” has no AriadneNSD model in it, so it cannot be edited.',
+  'warning.openPrototype':
     '“{name}” was made by the AriadneNSD prototype. Its format cannot be opened by this version.',
-  'open.damaged': '“{name}” is damaged and cannot be edited. The file was not changed.',
-  'open.newerVersion':
+  'warning.openDamaged': '“{name}” is damaged and cannot be edited. The file was not changed.',
+  'warning.openNewerVersion':
     '“{name}” was saved by a newer version of AriadneNSD. Reload the page and open it again.',
   'notice.saveNewFirst':
     '“{name}” is a new document that has never been saved. Once another document opens, it cannot be brought back. Save it first?',
@@ -39,11 +39,11 @@ export const english = {
   'drop.hint': 'Drop a .ns.svg, .ns or .nsd file to open it',
   'command.share': 'Copy Share Link',
   'notice.shareCopied': 'Copied the share link. Anyone with the link can view this diagram.',
-  'notice.shareLong':
+  'warning.shareLong':
     'Copied the share link, but it is long ({size} KB): some apps cut long links. Sharing the file is safer.',
-  'notice.shareTooLong':
+  'reason.shareTooLong':
     'This diagram is too large for a link ({size} KB). Share the file instead (File › Save).',
-  'notice.shareFailed': 'Could not make the share link.',
+  'warning.shareFailed': 'Could not make the share link.',
   'share.copyManually': 'The clipboard is not available. Copy this share link:',
   'link.newerVersion':
     'This share link was made by a newer version of AriadneNSD. Reload the page to open it.',
@@ -59,8 +59,8 @@ export const english = {
   'choice.close': 'Close',
   'command.exportNsd': 'Structorizer (.nsd)…',
   'command.exportNsdNamed': 'Structorizer (.nsd) — {name}…',
-  'notice.exportNsdFailed': 'Could not export the Structorizer file.',
-  'open.nsdUnreadable': '“{name}” cannot be read as a Structorizer file.',
+  'warning.exportNsdFailed': 'Could not export the Structorizer file.',
+  'warning.nsdUnreadable': '“{name}” cannot be read as a Structorizer file.',
   'nsd.imported': 'Imported “{name}”.',
   'nsd.notImported': 'Not imported: {items}.',
   'nsd.loss.comments.one': '{count} comment',
@@ -84,20 +84,20 @@ export const english = {
   'notice.pasteReasonCopied': 'Copied the reason. Paste it to the AI that wrote the text.',
   'paste.failed':
     '{message}\nReason: {detail}\nIf an AI wrote this text, copy the reason and paste it to that AI: it can fix the JSON.',
-  'notice.browserFull':
+  'warning.browserFull':
     'The browser’s storage is full, so it could not be saved. Save it to a file instead.',
   'notice.replace': '“{name}” already exists in this browser. Replace it?',
   'notice.deleteBrowser': 'Delete “{name}” from this browser? This cannot be undone.',
   'notice.renamePrompt': 'New name:',
-  'notice.nameTaken': '“{name}” already exists in this browser.',
-  'notice.browserMissing': '“{name}” is no longer in this browser.',
+  'reason.nameTaken': '“{name}” already exists in this browser.',
+  'warning.browserMissing': '“{name}” is no longer in this browser.',
   'notice.savedInBrowser': 'Saved “{name}” in this browser.',
   'notice.deletedOpen':
     '“{name}” was deleted from this browser. The diagram on the screen is now a new document that is not saved.',
   'notice.exportedAll': 'Exported {count} documents to “{name}”.',
-  'notice.exportDocumentFailed': 'Could not export “{name}”.',
+  'warning.exportDocumentFailed': 'Could not export “{name}”.',
   'notice.imported': 'Imported {count} documents into this browser.',
-  'notice.importSkipped': 'Not imported, as they cannot be edited: {names}',
+  'warning.importSkipped': 'Not imported, as they cannot be edited: {names}',
   'choice.replace': 'Replace',
   'choice.delete': 'Delete',
   'choice.saveInBrowser': 'Save in Browser',

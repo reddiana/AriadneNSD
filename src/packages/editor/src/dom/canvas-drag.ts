@@ -146,7 +146,7 @@ export class CanvasDrag {
   /** Starts dragging a new block from a block icon (the UI calls this after 4 px). */
   startNewBlockDrag(source: DragSource, label: string, event: PointerEvent): void {
     if (this.host.session.state.readOnly) {
-      this.host.session.notify('reason.readOnly', 'warn');
+      this.host.session.notify('reason.readOnly');
       return;
     }
     const stop = new AbortController();

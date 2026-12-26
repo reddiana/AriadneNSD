@@ -345,6 +345,25 @@ describe('toolbar wrap dropdown', () => {
     expect(engine.ran).toEqual([]);
   });
 
+  it('T-3709: 03-editor 2.6: a list that disappears because nothing applies any more is not open', () => {
+    let applies = true;
+    const engine = fakeEngine(
+      wrapSpecs(true).map((command) => ({
+        ...command,
+        when: () => (applies ? (true as const) : ('reason.nothingSelected' as const)),
+      })),
+    );
+    renderApp(engine);
+    fireEvent.click(screen.getByRole('button', { name: 'Wrap' }));
+    expect(engine.overlays).toEqual(['toolbarList']);
+    applies = false;
+    act(() => {
+      engine.changeCommands();
+    });
+    expect(screen.queryByRole('menu')).toBeNull();
+    expect(engine.overlays).toEqual([]);
+  });
+
   it('T-3208 · UX TB5: every command of the list has the picture of its block before the title', () => {
     renderApp(
       fakeEngine(

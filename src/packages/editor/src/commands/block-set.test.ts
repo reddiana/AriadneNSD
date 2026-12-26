@@ -11,7 +11,7 @@ import type { TestEngine } from '../engine-test-support';
 import { hitTest } from '../input/hit-test';
 import { indexDoc } from '../model/doc-index';
 import { selectBlock, selectedBlocks } from '../state/selection';
-import { blockIconCommand } from '../ui/command-ids';
+import { commandFor } from '../ui/command-ids';
 
 const parallel = (id: string, branches: ReadonlyArray<Branch>, text = ''): Parallel => ({
   id,
@@ -116,9 +116,7 @@ describe('inserting the new blocks', () => {
       'p1',
     ]);
     expect(other.registry.has('block.wrap.exit')).toBe(false);
-    expect(blockIconCommand('exit', { shiftKey: false, ctrlKey: true, metaKey: false })).toBe(
-      'block.insert.exit',
-    );
+    expect(commandFor('exit', 'wrap')).toBe('block.insert.exit');
   });
 });
 

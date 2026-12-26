@@ -313,6 +313,16 @@ describe('where the context menu stands (UX CM2)', () => {
   const list = { width: 300, height: 400 };
   const strip = { width: 372, height: 70 };
 
+  it('T-3706: 03-editor 2.6: a menu with nothing to show is not open', () => {
+    const engine = fakeEngine([]);
+    renderApp(engine);
+    act(() => {
+      engine.openContextMenu({ x: 10, y: 10 });
+    });
+    expect(screen.queryByRole('menu', { name: 'Context menu' })).toBeNull();
+    expect(engine.overlays).toEqual([]);
+  });
+
   it('T-3204 · UX CM2: the strip above the pointer, the list under it', () => {
     expect(placeMenu({ x: 200, y: 300 }, list, strip, view)).toEqual({
       left: 200,

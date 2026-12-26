@@ -9,6 +9,9 @@ import type { Content, Doc, Id, Rendering } from '@ariadne-nsd/core';
 export type Message =
   string | { readonly key: string; readonly params?: Readonly<Record<string, string | number>> };
 
+/** What a notice is (03-editor 2.7): the editor shows a `reason` and a `warning` until closed. */
+export type NoticeKind = 'reason' | 'notice' | 'warning';
+
 /** The host's brightness and UI font (03-editor 6). */
 export type Appearance = { readonly scheme: 'light' | 'dark'; readonly uiFont: string };
 
@@ -23,15 +26,18 @@ export type WriteResult =
       readonly message?: Message;
     };
 
-/** Where a document lives: a file, or a document kept in this browser (R-WEB-09). */
-export type DocumentPlace = 'file' | 'browser';
+/**
+ * What a document is, by its original place (11-documents-and-files, ADR-0067): `new` was never
+ * saved, `file` is a file, `browser` is kept in this browser (R-WEB-09).
+ */
+export type DocumentKind = 'new' | 'file' | 'browser';
 
 /** One document's reading and writing, implemented by the shell (03-editor 6). */
 export type DocumentStore = {
   readonly name: string;
   readonly canWriteInPlace: boolean;
   /** `browser`: the editor shows a "Browser" chip next to the name (UX BS2). */
-  readonly place?: DocumentPlace;
+  readonly kind: DocumentKind;
   read(): Promise<string>;
   write(svg: string): Promise<WriteResult>;
   writeAs(svg: string, suggestedName: string): Promise<WriteResult>;
@@ -45,8 +51,8 @@ export type SettingsStore = {
   onChange(listener: (key: string) => void): () => void;
 };
 
-/** Why a document is view only: another tab holds the file (06-web 2). */
-export type ReadOnlyReason = 'otherTab';
+/** Why a document is view only: view mode (R-WEB-06), or another tab holds it (06-web 2). */
+export type ReadOnlyReason = 'view' | 'otherTab';
 
 /** What the shell gives `open` (03-editor 6). */
 export type OpenedDocument = {
@@ -119,7 +125,7 @@ export type EditorHandle = {
   setReadOnly(readOnly: boolean, reason?: ReadOnlyReason): void;
   setAppearance(appearance: Appearance): void;
   /** Shows a message in the editor's status bar (the one place for notices, 06-web 7). */
-  notify(message: Message, level?: 'info' | 'warn'): void;
+  notify(message: Message, kind?: NoticeKind): void;
   /**
    * Asks a yes/no question in the editor's modal. `null` without an answer: Esc or the
    * close button (UX US2), another modal in its place, or the editor closed.

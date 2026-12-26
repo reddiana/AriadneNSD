@@ -1,7 +1,7 @@
 // What the command groups share: the dependencies, the small closures several groups use, and
 // the helpers that look at the selection.
 import type { PastedDocumentPort, PickerItem, WriteResult } from '../contracts';
-import type { EditorMessage } from '../i18n/messages';
+import type { EditorMessage, RefusalMessage } from '../i18n/messages';
 import type { BranchPlace, DocIndex } from '../model/doc-index';
 import { branchesOf, indexDoc, isBranching, placeOf, seqOfBlock } from '../model/doc-index';
 import type { ContainerNode, ContainerTree } from '../model/container-tree';
@@ -94,7 +94,7 @@ export function isKeyArg(args: unknown): boolean {
 }
 
 /** Something found, or why not. */
-export type Found<T> = { readonly value: T } | { readonly reason: EditorMessage };
+export type Found<T> = { readonly value: T } | { readonly reason: RefusalMessage };
 
 /** The only selected block, or why there is none. */
 export function oneBlock(index: DocIndex, selection: Selection | null): Found<Id> {

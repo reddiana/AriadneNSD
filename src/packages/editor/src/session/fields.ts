@@ -17,7 +17,7 @@ import {
   ownBody,
 } from '@ariadne-nsd/core';
 
-import type { EditorMessage, MessageKey } from '../i18n/messages';
+import type { MessageKey, RefusalMessage } from '../i18n/messages';
 import type { DocIndex } from '../model/doc-index';
 import { branchesOf } from '../model/doc-index';
 import type { CallPart, Caret, EditField, Editing } from '../state/editor-state';
@@ -73,7 +73,7 @@ export type FieldHost = {
 };
 
 /** A field, or why there is none. */
-export type FoundField = { readonly value: EditField } | { readonly reason: EditorMessage };
+export type FoundField = { readonly value: EditField } | { readonly reason: RefusalMessage };
 
 /**
  * The first branch label of a block that has no text of its own while its branches have labels,
@@ -215,7 +215,7 @@ function madeField(index: DocIndex, selection: Selection | null): EditField | nu
 export function fieldText(
   host: FieldHost,
   field: EditField,
-): { readonly text: string } | { readonly reason: EditorMessage } {
+): { readonly text: string } | { readonly reason: RefusalMessage } {
   const index = host.index();
   switch (field.kind) {
     case 'block': {

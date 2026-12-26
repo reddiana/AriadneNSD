@@ -8,32 +8,33 @@ export const german: Record<ShellMessageKey, string> = {
   'file.recent.browser': 'Browser',
   'file.recent.missing': 'Die Datei wurde verschoben oder gelöscht.',
   'file.untitled': 'Unbenannt',
-  'notice.downloadInstead':
+  'warning.downloadInstead':
     'Dieser Browser kann nicht in die Originaldatei schreiben, daher lädt Speichern eine Kopie in Ihren Download-Ordner herunter.',
   'notice.askName': 'Dateiname für den Download:',
   'notice.restore':
     'In „{name}“ gibt es nicht gespeicherte Änderungen vom letzten Mal. Wiederherstellen?',
   'notice.notSavedToFile':
     'Die Änderungen an „{name}“ wurden nicht in der Datei gespeichert. Sie bleiben in diesem Browser erhalten.',
-  'notice.otherTab':
+  'warning.otherTab':
     'Ein anderer Tab bearbeitet diese Datei. In diesem Tab können Sie sie nur ansehen.',
   'notice.otherTabClosed':
     'Der andere Tab wurde geschlossen. Sie können diese Datei jetzt bearbeiten.',
-  'notice.autosaveStopped':
+  'warning.autosaveStopped':
     'Automatisches Speichern angehalten: keine Berechtigung zum Schreiben der Datei. Drücken Sie Strg+S, um zu speichern und es wieder zu erlauben.',
   'notice.exported': '„{name}“ exportiert.',
-  'notice.exportFailed': 'PNG konnte nicht exportiert werden.',
-  'notice.exportSvgFailed': 'SVG konnte nicht exportiert werden.',
-  'notice.exportPdfFailed': 'PDF konnte nicht exportiert werden.',
-  'notice.printFailed': 'Die Seiten konnten nicht für den Druck vorbereitet werden.',
-  'notice.readFailed': '„{name}“ konnte nicht gelesen werden.',
-  'notice.dropOne': 'Legen Sie jeweils nur eine Datei ab.',
-  'open.noModel': '„{name}“ enthält kein AriadneNSD-Modell und lässt sich daher nicht bearbeiten.',
-  'open.prototype':
+  'warning.exportFailed': 'PNG konnte nicht exportiert werden.',
+  'warning.exportSvgFailed': 'SVG konnte nicht exportiert werden.',
+  'warning.exportPdfFailed': 'PDF konnte nicht exportiert werden.',
+  'warning.printFailed': 'Die Seiten konnten nicht für den Druck vorbereitet werden.',
+  'warning.readFailed': '„{name}“ konnte nicht gelesen werden.',
+  'reason.dropOne': 'Legen Sie jeweils nur eine Datei ab.',
+  'warning.openNoModel':
+    '„{name}“ enthält kein AriadneNSD-Modell und lässt sich daher nicht bearbeiten.',
+  'warning.openPrototype':
     '„{name}“ wurde mit dem AriadneNSD-Prototyp erstellt. Diese Version kann sein Format nicht öffnen.',
-  'open.damaged':
+  'warning.openDamaged':
     '„{name}“ ist beschädigt und lässt sich nicht bearbeiten. Die Datei wurde nicht verändert.',
-  'open.newerVersion':
+  'warning.openNewerVersion':
     '„{name}“ wurde mit einer neueren Version von AriadneNSD gespeichert. Laden Sie die Seite neu und öffnen Sie die Datei erneut.',
   'notice.saveNewFirst':
     '„{name}“ ist ein neues Dokument, das noch nie gespeichert wurde. Sobald ein anderes Dokument geöffnet wird, lässt es sich nicht zurückholen. Zuerst speichern?',
@@ -44,11 +45,11 @@ export const german: Record<ShellMessageKey, string> = {
   'drop.hint': 'Legen Sie eine .ns.svg-, .ns- oder .nsd-Datei ab, um sie zu öffnen',
   'command.share': 'Freigabelink kopieren',
   'notice.shareCopied': 'Freigabelink kopiert. Jeder mit dem Link kann dieses Diagramm ansehen.',
-  'notice.shareLong':
+  'warning.shareLong':
     'Freigabelink kopiert, aber er ist lang ({size} KB): Manche Apps kürzen lange Links. Die Datei zu teilen ist sicherer.',
-  'notice.shareTooLong':
+  'reason.shareTooLong':
     'Dieses Diagramm ist zu groß für einen Link ({size} KB). Teilen Sie stattdessen die Datei (Datei › Speichern).',
-  'notice.shareFailed': 'Der Freigabelink konnte nicht erstellt werden.',
+  'warning.shareFailed': 'Der Freigabelink konnte nicht erstellt werden.',
   'share.copyManually': 'Die Zwischenablage ist nicht verfügbar. Kopieren Sie diesen Freigabelink:',
   'link.newerVersion':
     'Dieser Freigabelink wurde mit einer neueren Version von AriadneNSD erstellt. Laden Sie die Seite neu, um ihn zu öffnen.',
@@ -65,8 +66,8 @@ export const german: Record<ShellMessageKey, string> = {
   'choice.close': 'Schließen',
   'command.exportNsd': 'Structorizer (.nsd)…',
   'command.exportNsdNamed': 'Structorizer (.nsd) — {name}…',
-  'notice.exportNsdFailed': 'Die Structorizer-Datei konnte nicht exportiert werden.',
-  'open.nsdUnreadable': '„{name}“ lässt sich nicht als Structorizer-Datei lesen.',
+  'warning.exportNsdFailed': 'Die Structorizer-Datei konnte nicht exportiert werden.',
+  'warning.nsdUnreadable': '„{name}“ lässt sich nicht als Structorizer-Datei lesen.',
   'nsd.imported': '„{name}“ importiert.',
   'nsd.notImported': 'Nicht übernommen: {items}.',
   'nsd.loss.comments.one': '{count} Kommentar',
@@ -93,21 +94,21 @@ export const german: Record<ShellMessageKey, string> = {
     'Grund kopiert. Fügen Sie ihn bei der KI ein, die den Text geschrieben hat.',
   'paste.failed':
     '{message}\nGrund: {detail}\nWenn eine KI diesen Text geschrieben hat, kopieren Sie den Grund und fügen Sie ihn bei dieser KI ein: Sie kann das JSON korrigieren.',
-  'notice.browserFull':
+  'warning.browserFull':
     'Der Speicher des Browsers ist voll, daher konnte nicht gespeichert werden. Speichern Sie stattdessen in einer Datei.',
   'notice.replace': '„{name}“ existiert bereits in diesem Browser. Ersetzen?',
   'notice.deleteBrowser':
     '„{name}“ aus diesem Browser löschen? Das lässt sich nicht rückgängig machen.',
   'notice.renamePrompt': 'Neuer Name:',
-  'notice.nameTaken': '„{name}“ existiert bereits in diesem Browser.',
-  'notice.browserMissing': '„{name}“ ist nicht mehr in diesem Browser.',
+  'reason.nameTaken': '„{name}“ existiert bereits in diesem Browser.',
+  'warning.browserMissing': '„{name}“ ist nicht mehr in diesem Browser.',
   'notice.savedInBrowser': '„{name}“ in diesem Browser gespeichert.',
   'notice.deletedOpen':
     '„{name}“ wurde aus diesem Browser gelöscht. Das Diagramm auf dem Bildschirm ist jetzt ein neues, nicht gespeichertes Dokument.',
   'notice.exportedAll': 'Dokumente nach „{name}“ exportiert: {count}.',
-  'notice.exportDocumentFailed': '„{name}“ konnte nicht exportiert werden.',
+  'warning.exportDocumentFailed': '„{name}“ konnte nicht exportiert werden.',
   'notice.imported': 'Dokumente in diesen Browser importiert: {count}.',
-  'notice.importSkipped': 'Nicht importiert, da nicht bearbeitbar: {names}',
+  'warning.importSkipped': 'Nicht importiert, da nicht bearbeitbar: {names}',
   'choice.replace': 'Ersetzen',
   'choice.delete': 'Löschen',
   'choice.saveInBrowser': 'Im Browser speichern',

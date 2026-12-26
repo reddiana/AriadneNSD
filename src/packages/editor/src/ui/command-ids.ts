@@ -1,7 +1,7 @@
 // The command ids the UI knows by name. Everything else comes from the registry as data
 // (ADR-0033); these are the few places where the UI attaches its own behaviour to an id.
 
-import type { ToolbarBlockKind } from './engine-api';
+import type { InsertMode, ToolbarBlockKind } from './engine-api';
 import { isControlKind, toolbarKinds } from './engine-api';
 import type { NewBlockKind } from '@ariadne-nsd/core';
 
@@ -22,18 +22,41 @@ export function blockKindOfIcon(icon: string): ToolbarBlockKind | null {
   return toolbarBlockKinds.find((kind) => blockIconId(kind) === icon) ?? null;
 }
 
+/** The modifier keys of a click or a key press. */
+export type ModifierKeys = {
+  readonly shiftKey: boolean;
+  readonly ctrlKey: boolean;
+  readonly metaKey: boolean;
+};
+
 /**
- * The commands a block icon runs: click inserts after, Shift+click before, Ctrl+click wraps
- * (05-editing-commands "블록 아이콘으로 삽입 · 감싸기", UX W2). A process or exit block cannot
- * wrap, so its Ctrl+click inserts.
+ * What the modifier keys mean on a block icon, wherever it is (10-screen-layout E3, UX W2): below
+ * without a key, above with Shift, around with Ctrl or Cmd. Ctrl wins when both are down.
  */
-export function blockIconCommand(
-  kind: ToolbarBlockKind,
-  modifiers: { readonly shiftKey: boolean; readonly ctrlKey: boolean; readonly metaKey: boolean },
-): string {
-  if ((modifiers.ctrlKey || modifiers.metaKey) && canWrap(kind)) return `block.wrap.${kind}`;
-  if (modifiers.shiftKey) return `block.insertBefore.${kind}`;
-  return `block.insert.${kind}`;
+export function insertModeOf(keys: ModifierKeys): InsertMode {
+  if (keys.ctrlKey || keys.metaKey) return 'wrap';
+  return keys.shiftKey ? 'above' : 'below';
+}
+
+/**
+ * The command that puts in a block of a kind in a mode (05-editing-commands "블록 아이콘으로 삽입 ·
+ * 감싸기"). A kind that cannot wrap goes in below instead.
+ */
+export function commandFor(kind: ToolbarBlockKind, mode: InsertMode): string {
+  switch (mode) {
+    case 'wrap':
+      return canWrap(kind) ? `block.wrap.${kind}` : `block.insert.${kind}`;
+    case 'above':
+      return `block.insertBefore.${kind}`;
+    case 'below':
+      return `block.insert.${kind}`;
+  }
+}
+
+/** The mode a command of `commandFor` puts its block in: `below` for a wrap that inserts instead. */
+export function modeOfCommand(kind: ToolbarBlockKind, id: string): InsertMode {
+  const modes = ['below', 'above', 'wrap'] as const;
+  return modes.find((mode) => commandFor(kind, mode) === id) ?? 'below';
 }
 
 /** Whether a block icon's kind can wrap blocks: a kind that holds nothing cannot. */

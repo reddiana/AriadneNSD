@@ -9,6 +9,7 @@ import type { EditorHandle } from '../contracts';
 import { selectedBlocks } from '../state/selection';
 import { indexDoc } from '../model/doc-index';
 import { EditorApp } from './editor-app';
+import type { PlacesHost } from './places-modal';
 import { memorySettings } from './test-support';
 
 const handles: EditorHandle[] = [];
@@ -36,7 +37,7 @@ function codeOf(key: string): string {
 export type RealEditor = ReturnType<typeof openEditor>;
 
 /** An editor on one headless diagram with these blocks, nothing selected, the canvas focused. */
-export function openEditor(blocks: ReadonlyArray<Block>) {
+export function openEditor(blocks: ReadonlyArray<Block>, places?: PlacesHost) {
   const host = document.createElement('div');
   const handle = createEditor({
     host,
@@ -56,6 +57,7 @@ export function openEditor(blocks: ReadonlyArray<Block>) {
       appearance={{ scheme: 'light', uiFont: 'sans-serif' }}
       settings={memorySettings()}
       examples={{ open: () => undefined, isFirstVisit: false, onWelcomed: () => undefined }}
+      {...(places ? { places } : {})}
     />,
   );
   const canvas = host.querySelector<HTMLDivElement>('.ans-canvas');
@@ -91,5 +93,22 @@ export function openEditor(blocks: ReadonlyArray<Block>) {
       selectedBlocks(indexDoc(handle.state().doc.content), handle.state().selection),
     notice: (): unknown => handle.chromeState().notice?.message,
     isOnCanvas: (): boolean => document.activeElement === canvas,
+    /** The state of the interaction: its kind, and which popup, modal or drag it is. */
+    interaction: (): string => {
+      const now = handle.interaction();
+      switch (now.kind) {
+        case 'popup':
+          return `popup ${now.popup}`;
+        case 'modal':
+          return `modal ${now.modal}`;
+        case 'drag':
+          return `drag ${now.what}`;
+        case 'edit':
+        case 'pendingKeys':
+        case 'range':
+        case 'select':
+          return now.kind;
+      }
+    },
   };
 }

@@ -395,12 +395,23 @@ describe('web document store: documents in this browser (R-WEB-09)', () => {
     return { value, writes, subjects };
   }
 
+  it('T-3699 · R-WEB-02: the kind of a document comes from where it lives (11-documents-and-files)', () => {
+    const { value } = browserHost([], null);
+    const { handle } = fakeHandle('a.ns.svg', 'granted');
+    const kinds = [
+      { kind: 'none' as const },
+      { kind: 'handle' as const, handle },
+      { kind: 'copy' as const, text: '' },
+      { kind: 'browser' as const, text: '' },
+    ].map((origin) => new WebDocumentStore(value, 'k', 'a.ns.svg', origin).kind);
+    expect(kinds).toEqual(['new', 'file', 'file', 'browser']);
+  });
+
   it('T-0936 · UX BS2: a browser document saves to this browser under its key and auto saves', async () => {
     const written: Written[] = [];
     const { value, writes } = browserHost(written, null);
     const store = new WebDocumentStore(value, 'k', 'Merge Sort', { kind: 'browser', text: 'old' });
-    expect(store.place).toBe('browser');
-    expect(store.isNew).toBe(false);
+    expect(store.kind).toBe('browser');
     expect(await store.canAutosave()).toBe(true);
     expect(await store.read()).toBe('old');
     expect(await store.write('<svg/>')).toEqual({ ok: true, name: 'Merge Sort' });
@@ -414,6 +425,10 @@ describe('web document store: documents in this browser (R-WEB-09)', () => {
     });
     store.renameBrowser('Quick Sort');
     expect(store.name).toBe('Quick Sort');
+    // A file keeps its own name.
+    const file = new WebDocumentStore(value, 'k', 'a.ns.svg', { kind: 'copy', text: '' });
+    file.renameBrowser('Quick Sort');
+    expect(file.name).toBe('a.ns.svg');
   });
 
   it('T-0937 · UX BS1: Save As asks where; this browser moves the document there under the given key', async () => {
@@ -427,7 +442,7 @@ describe('web document store: documents in this browser (R-WEB-09)', () => {
     expect(await store.writeAs('<svg/>', 'a.ns.svg')).toEqual({ ok: true, name: 'Merge Sort' });
     expect(subjects).toEqual([{ key: 'k', name: 'a.ns.svg', svg: '<svg/>', isBrowser: false }]);
     expect(store.key).toBe('k2');
-    expect(store.place).toBe('browser');
+    expect(store.kind).toBe('browser');
     expect(written[0]).toMatchObject({ previousKey: 'k', key: 'k2' });
   });
 
@@ -443,7 +458,7 @@ describe('web document store: documents in this browser (R-WEB-09)', () => {
       ok: true,
       name: 'renamed-Merge Sort.ns.svg',
     });
-    expect(store.place).toBe('file');
+    expect(store.kind).toBe('file');
     const closed = new WebDocumentStore(browserHost([], null).value, 'k', 'Untitled.ns.svg', {
       kind: 'none',
     });
@@ -470,7 +485,7 @@ describe('web document store: documents in this browser (R-WEB-09)', () => {
     };
     const store = new WebDocumentStore(cancelling, 'k', 'Untitled.ns.svg', { kind: 'none' });
     expect(await store.write('<svg/>')).toEqual({ ok: false, reason: 'cancelled' });
-    expect(store.isNew).toBe(true);
+    expect(store.kind).toBe('new');
     expect(written).toEqual([]);
   });
 
@@ -485,7 +500,7 @@ describe('web document store: documents in this browser (R-WEB-09)', () => {
     );
     expect(await store.writeAs('<svg/>', 'a.ns.svg')).toEqual(failure);
     expect(store.key).toBe('k');
-    expect(store.isNew).toBe(true);
+    expect(store.kind).toBe('new');
     expect(written).toEqual([]);
   });
 

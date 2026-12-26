@@ -2,11 +2,25 @@
 // (coding guide 9: subscribe to the editor's state, run commands through the registry).
 
 import type { Locale } from '@ariadne-nsd/core';
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 
 import type { CommandView, CommandViewSource, MessageFormatter } from './command-view';
 import { commandViewSource } from './command-view';
-import type { ChromeState, CommandRegistry, DocStatus, EditorHandle } from './engine-api';
+import type {
+  ChromeState,
+  CommandRegistry,
+  DocStatus,
+  EditorHandle,
+  OverlayKind,
+} from './engine-api';
 import type { UiMessageKey } from './messages';
 import { uiMessage } from './messages';
 
@@ -66,6 +80,31 @@ export function useChromeState(handle: EditorHandle): ChromeState {
     [handle],
   );
   return useSubscription(read, subscribe);
+}
+
+/**
+ * Tells the engine which popup or modal of the UI is open (03-editor 2.6), from the moment it is
+ * on the screen until it is gone. `null`: none. `close` is what Esc in it does, for an Esc on the
+ * diagram.
+ */
+export function useOverlay(
+  handle: EditorHandle,
+  overlay: OverlayKind | null,
+  close: () => void,
+): void {
+  const latest = useRef(close);
+  useLayoutEffect(() => {
+    latest.current = close;
+  });
+  useLayoutEffect(() => {
+    if (overlay === null) return;
+    handle.openOverlay(overlay, () => {
+      latest.current();
+    });
+    return () => {
+      handle.closeOverlay(overlay);
+    };
+  }, [handle, overlay]);
 }
 
 const sources = new WeakMap<

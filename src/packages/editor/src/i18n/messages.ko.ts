@@ -237,7 +237,7 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'notice.copied': '블록 {count}개를 복사했습니다.',
   'notice.copiedDiagram': '다이어그램을 복사했습니다.',
   'notice.cut': '블록 {count}개를 잘라냈습니다.',
-  'notice.checkCondition':
+  'warning.checkCondition':
     '참 · 거짓 분기의 블록을 맞바꿨습니다. 조건은 그대로라 뜻이 바뀌었습니다. 조건을 수정하세요.',
   'notice.defaultStaysLast.case': 'default 분기는 늘 맨 오른쪽이라 그 왼쪽에 삽입했습니다.',
   'notice.defaultStaysLast.try': 'finally는 늘 맨 아래라 그 위에 catch를 삽입했습니다.',
@@ -251,16 +251,16 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'notice.unwrapped.try': 'Try 블록을 풀었습니다.',
   'notice.unwrapped.parallel': '병렬 처리 블록을 풀었습니다.',
   'notice.saved': '{name}(으)로 저장했습니다.',
-  'notice.saveDenied': '저장하지 못했습니다: 권한이 없습니다.',
-  'notice.saveFailed': '저장하지 못했습니다. 문서는 그대로 있으니 다시 해 보세요.',
-  'notice.openNoModel': '이 파일에는 AriadneNSD 모델이 없어 편집할 수 없습니다.',
-  'notice.drawingEdited':
+  'warning.saveDenied': '저장하지 못했습니다: 권한이 없습니다.',
+  'warning.saveFailed': '저장하지 못했습니다. 문서는 그대로 있으니 다시 해 보세요.',
+  'warning.openNoModel': '이 파일에는 AriadneNSD 모델이 없어 편집할 수 없습니다.',
+  'warning.drawingEdited':
     '“{name}”의 그림이 다른 도구로 고쳐져 모델과 다를 수 있습니다. 편집기는 모델을 보여 줍니다. 저장하면 그림을 모델로 다시 그리므로, 그림에서만 고친 것은 사라집니다.',
-  'notice.openPrototype': '프로토타입이 만든 파일이라 열 수 없습니다.',
-  'notice.openDamaged': '파일이 깨져 편집할 수 없습니다. 파일은 바꾸지 않았습니다.',
-  'notice.openNewerVersion':
+  'warning.openPrototype': '프로토타입이 만든 파일이라 열 수 없습니다.',
+  'warning.openDamaged': '파일이 깨져 편집할 수 없습니다. 파일은 바꾸지 않았습니다.',
+  'warning.openNewerVersion':
     '더 새 버전의 AriadneNSD가 만든 파일입니다. 편집하려면 앱을 업데이트하세요.',
-  'notice.internalError': '문제가 생겨 문서를 그대로 두었습니다.',
+  'warning.internalError': '문제가 생겨 문서를 그대로 두었습니다.',
   'notice.clipboardLocal': '시스템 클립보드를 쓸 수 없어 이 탭 안에만 복사했습니다.',
   'notice.diagramDeleted': '다이어그램을 삭제했습니다. 실행 취소로 되돌릴 수 있습니다.',
   'notice.extracted': '블록 {count}개를 새 Method로 뺐습니다. 이름을 입력하세요.',
@@ -296,7 +296,7 @@ export const korean: Readonly<Record<MessageKey, string>> = {
     '이 호출 블록 자리에만 있는 접기 영역입니다. Method는 그대로입니다. 이름을 입력하세요.',
   'notice.foldRemoved': '접기 영역 "{name}"을(를) 풀었습니다. 블록은 그대로입니다.',
   'notice.opened': '펴 보였습니다. 보기만 바뀌고 내용은 그대로입니다.',
-  'notice.openedAgain':
+  'warning.openedAgain':
     '{name}을(를) {count}번째 폈습니다. 자기를 호출하는 Method는 끝없이 펼 수 있습니다.',
   'notice.closed': '호출 블록을 접었습니다.',
   'notice.inlined': '호출 블록을 {name}의 블록들로 바꿨습니다.',

@@ -257,7 +257,7 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'notice.copied': 'Blöcke kopiert: {count}.',
   'notice.copiedDiagram': 'Diagramm kopiert.',
   'notice.cut': 'Blöcke ausgeschnitten: {count}.',
-  'notice.checkCondition':
+  'warning.checkCondition':
     'Der ja- und der nein-Zweig wurden vertauscht, die Bedingung aber nicht. Passen Sie die Bedingung an.',
   'notice.defaultStaysLast.case':
     'Der sonst-Zweig bleibt immer ganz rechts, daher wurde der neue Zweig links davon eingefügt.',
@@ -273,20 +273,20 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'notice.unwrapped.try': 'Umschließung des Try-Blocks aufgehoben.',
   'notice.unwrapped.parallel': 'Umschließung der Parallelverarbeitung aufgehoben.',
   'notice.saved': 'Gespeichert als {name}.',
-  'notice.saveDenied': 'Speichern nicht möglich: Zugriff verweigert.',
-  'notice.saveFailed':
+  'warning.saveDenied': 'Speichern nicht möglich: Zugriff verweigert.',
+  'warning.saveFailed':
     'Speichern nicht möglich. Das Dokument ist noch da; versuchen Sie es erneut.',
-  'notice.openNoModel':
+  'warning.openNoModel':
     'Diese Datei enthält kein AriadneNSD-Modell und lässt sich daher nicht bearbeiten.',
-  'notice.drawingEdited':
+  'warning.drawingEdited':
     'Die Zeichnung in „{name}“ wurde mit einem anderen Werkzeug geändert und passt möglicherweise nicht zum Modell. Der Editor zeigt das Modell. Beim Speichern wird die Zeichnung aus dem Modell neu erstellt; Änderungen, die nur an der Zeichnung vorgenommen wurden, gehen verloren.',
-  'notice.openPrototype':
+  'warning.openPrototype':
     'Diese Datei wurde mit dem Prototyp erstellt und lässt sich nicht öffnen.',
-  'notice.openDamaged':
+  'warning.openDamaged':
     'Diese Datei ist beschädigt und lässt sich nicht bearbeiten. Die Datei wurde nicht verändert.',
-  'notice.openNewerVersion':
+  'warning.openNewerVersion':
     'Diese Datei wurde mit einer neueren Version von AriadneNSD erstellt. Aktualisieren Sie die App, um sie zu bearbeiten.',
-  'notice.internalError': 'Etwas ist schiefgegangen; das Dokument blieb unverändert.',
+  'warning.internalError': 'Etwas ist schiefgegangen; das Dokument blieb unverändert.',
   'notice.clipboardLocal':
     'Die Systemzwischenablage ist nicht verfügbar, daher wurden die Blöcke nur in diesem Tab abgelegt.',
   'notice.diagramDeleted': 'Diagramm gelöscht. Rückgängig stellt es wieder her.',
@@ -325,7 +325,7 @@ export const german: Readonly<Record<MessageKey, string>> = {
     'Faltbereich nur an diesem Aufruf erstellt; die Methode bleibt unverändert. Geben Sie seinen Namen ein.',
   'notice.foldRemoved': 'Faltbereich „{name}“ entfernt. Die Blöcke bleiben.',
   'notice.opened': 'Aufruf geöffnet: Nur die Ansicht hat sich geändert, nicht der Inhalt.',
-  'notice.openedAgain':
+  'warning.openedAgain':
     '{name} zum {count}. Mal geöffnet. Eine Methode, die sich selbst aufruft, lässt sich endlos öffnen.',
   'notice.closed': 'Aufruf geschlossen.',
   'notice.inlined': 'Aufruf durch die Blöcke von {name} ersetzt.',

@@ -15,6 +15,7 @@ import type {
   DocStatus,
   EditorHandle,
   InsertPreview,
+  OverlayKind,
   SettingSpec,
   SettingsStore,
 } from './engine-api';
@@ -47,6 +48,8 @@ export type FakeEngine = {
   readonly hovered: (number | null)[];
   /** The rows clicked in the key hint (`handle.runKeyHint`). */
   readonly hintRuns: number[];
+  /** The popups and modals the UI says are open (`handle.openOverlay`). */
+  readonly overlays: OverlayKind[];
   /** How many times the UI gave the keys back to the diagram (`handle.focus`). */
   readonly focused: () => number;
   setStatus(status: Partial<DocStatus>): void;
@@ -71,13 +74,14 @@ export function fakeEngine(
   const previews: (InsertPreview | null)[] = [];
   const hovered: (number | null)[] = [];
   const hintRuns: number[] = [];
+  const overlays: OverlayKind[] = [];
   let focusCount = 0;
   let status: DocStatus = {
     name: 'example.ns.svg',
     dirty: false,
     readOnly: false,
     revision: 0,
-    place: 'file',
+    kind: 'file',
   };
   let chrome: ChromeState = {
     selection: null,
@@ -127,6 +131,14 @@ export function fakeEngine(
       return () => statusListeners.delete(listener);
     },
     chromeState: () => chrome,
+    interaction: () => ({ kind: 'select' }),
+    openOverlay: (overlay) => {
+      overlays.push(overlay);
+    },
+    closeOverlay: (overlay) => {
+      const at = overlays.lastIndexOf(overlay);
+      if (at >= 0) overlays.splice(at, 1);
+    },
     popupAnchor: () => ({ x: 40, y: 120, top: 90 }),
     onChromeState: (listener) => {
       chromeListeners.add(listener);
@@ -166,6 +178,7 @@ export function fakeEngine(
     previews,
     hovered,
     hintRuns,
+    overlays,
     focused: () => focusCount,
     setStatus: (next) => {
       status = { ...status, ...next };

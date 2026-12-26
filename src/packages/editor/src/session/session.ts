@@ -37,7 +37,14 @@ import {
 
 import type { ClipboardData } from '../clipboard/clip-format';
 import type { ChromeState, Notice } from '../contracts';
-import type { EditorMessage, Message, MessageKey } from '../i18n/messages';
+import type {
+  EditorMessage,
+  Message,
+  NoticeKind,
+  NoticeMessage,
+  RefusalMessage,
+} from '../i18n/messages';
+import { noticeKindOf, noticeLevel } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import type { KeyBinding } from '../input/keys';
 import type { DocIndex } from '../model/doc-index';
@@ -325,14 +332,14 @@ export class EditorSession {
 
   // Notices (the status bar).
 
-  /** Shows a message of the editor's catalog in the status bar. */
-  notify(value: EditorMessage, level: Notice['level'] = 'info'): void {
-    this.notifyMessage(value, level);
+  /** Shows a message of the editor's catalog in the status bar; its key says which kind it is. */
+  notify(value: NoticeMessage): void {
+    this.notifyMessage(value, noticeKindOf(value));
   }
 
   /** Shows any message in the status bar, also one from a shell's or the UI's catalog. */
-  notifyMessage(value: Message, level: Notice['level'] = 'info'): void {
-    this.noticeValue = { id: this.nextId++, message: value, level };
+  notifyMessage(value: Message, kind: NoticeKind): void {
+    this.noticeValue = { id: this.nextId++, message: value, level: noticeLevel(kind) };
     this.touch();
   }
 
@@ -607,7 +614,7 @@ export class EditorSession {
       const violations = this.time('check', () => checkInvariants(content));
       if (violations.length > 0) {
         this.options.log('A command broke the model invariants', violations);
-        this.notify('notice.internalError', 'warn');
+        this.notify('warning.internalError');
         return false;
       }
     }
@@ -648,13 +655,12 @@ export class EditorSession {
 
   /** Tells why a command did not run. */
   refuse(reason: Reason): void {
-    const key: MessageKey = `reason.${reason.code}`;
-    this.notify(key, 'warn');
+    this.notify(`reason.${reason.code}`);
   }
 
   /** A note of a command: the only one now is `checkCondition`. */
   private handleNote(note: Note): void {
-    this.notify(`notice.${note.kind}`, 'warn');
+    this.notify(`warning.${note.kind}`);
   }
 
   /** Undo or redo one step. The selection stays if what it names is still there (UX Q19). */
@@ -724,7 +730,7 @@ export class EditorSession {
   }
 
   /** The text a field opens with, or why it cannot be edited. */
-  fieldText(field: EditField): { readonly text: string } | { readonly reason: EditorMessage } {
+  fieldText(field: EditField): { readonly text: string } | { readonly reason: RefusalMessage } {
     return fieldText(this, field);
   }
 
@@ -733,7 +739,7 @@ export class EditorSession {
     field: EditField,
     caret: Caret | 'clear',
     opened: { readonly extracted?: Extracted; readonly joins?: Doc } = {},
-  ): true | EditorMessage {
+  ): true | RefusalMessage {
     return this.text.startEditing(field, caret, opened);
   }
 

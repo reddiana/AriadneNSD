@@ -6,7 +6,7 @@ import type {
   MenuPlace,
   ToolbarPlace,
 } from '../contracts';
-import type { EditorMessage, Message } from '../i18n/messages';
+import type { Message, RefusalMessage } from '../i18n/messages';
 import { isMessageKey } from '../i18n/messages';
 import type { EditorState } from '../state/editor-state';
 import type { Selection, SelectionKind } from '../state/selection';
@@ -20,7 +20,7 @@ export function commandTitle(id: string): Message {
 }
 
 /** `true` when a command applies, otherwise why not. */
-export type Applies = true | EditorMessage;
+export type Applies = true | RefusalMessage;
 
 /** What a command is made of. */
 export type SpecParts = {

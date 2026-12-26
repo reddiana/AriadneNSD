@@ -312,7 +312,7 @@ describe('the kinds of document (11-documents-and-files)', () => {
       const picker = savePicker(fileOf('new.ns.svg', ''));
       await start();
       await make(context);
-      expect(editor.status()).toMatchObject({ dirty: false, readOnly: false, place: 'file' });
+      expect(editor.status()).toMatchObject({ dirty: false, readOnly: false, kind: 'new' });
       edit();
       expect(editor.status().dirty).toBe(true);
       expect(titles.at(-1)).toMatch(/^● /);
@@ -341,7 +341,7 @@ describe('the kinds of document (11-documents-and-files)', () => {
     const picker = savePicker(fileOf('other.ns.svg', ''));
     await start();
     await open(file);
-    expect(editor.status()).toMatchObject({ dirty: false, readOnly: false, place: 'file' });
+    expect(editor.status()).toMatchObject({ dirty: false, readOnly: false, kind: 'file' });
     edit();
     expect(titles.at(-1)).toBe('● a.ns.svg – AriadneNSD');
     await editor.save();
@@ -377,7 +377,7 @@ describe('the kinds of document (11-documents-and-files)', () => {
     await until(async () => {
       expect((await db.recentFiles())[0]?.name).toBe('a.ns.svg');
     });
-    expect(editor.status()).toMatchObject({ dirty: false, place: 'file' });
+    expect(editor.status()).toMatchObject({ dirty: false, kind: 'file' });
     edit();
     await wait();
     expect(download).not.toHaveBeenCalled();
@@ -414,7 +414,7 @@ describe('the kinds of document (11-documents-and-files)', () => {
       await until(async () => {
         expect((await db.recentFiles())[0]?.name).toBe('Mine');
       });
-      expect(editor.status()).toMatchObject({ dirty: false, place: 'browser' });
+      expect(editor.status()).toMatchObject({ dirty: false, kind: 'browser' });
       edit();
       expect(titles.at(-1)).toBe('● Mine – AriadneNSD');
       await editor.save();
@@ -424,21 +424,21 @@ describe('the kinds of document (11-documents-and-files)', () => {
       await wait();
       await until(async () => {
         expect(await stored()).toBe('A while while');
-        expect(editor.status()).toMatchObject({ dirty: false, place: 'browser' });
+        expect(editor.status()).toMatchObject({ dirty: false, kind: 'browser' });
       });
       expect(download).not.toHaveBeenCalled();
       edit();
       clock.advance(backupDelay);
       await shell.newDocument();
       await until(async () => {
-        expect(editor.status()).toMatchObject({ name: 'Untitled.ns.svg', place: 'file' });
+        expect(editor.status()).toMatchObject({ name: 'Untitled.ns.svg', kind: 'new' });
         expect(await db.backups()).toHaveLength(1);
       });
       expect(dialog()).toBeNull();
     },
   );
 
-  it('T-3634 · R-WEB-06: a share link in view mode is read only with no reason: no edit, backup or auto save, and leaving does not ask', async () => {
+  it('T-3634 · R-WEB-06: a share link in view mode is read only because of view mode: no edit, backup or auto save, and leaving does not ask', async () => {
     const link = await writeShareLink(
       serializeModelJson(headed('Shared')),
       'Shared.ns.svg',
@@ -448,8 +448,8 @@ describe('the kinds of document (11-documents-and-files)', () => {
     const picker = savePicker(fileOf('copy.ns.svg', ''));
     await start(link);
     const before = editor.snapshot();
-    expect(editor.status()).toMatchObject({ readOnly: true, dirty: false, place: 'file' });
-    expect(editor.status().readOnlyReason).toBeUndefined();
+    expect(editor.status()).toMatchObject({ readOnly: true, dirty: false, kind: 'new' });
+    expect(editor.status().readOnlyReason).toBe('view');
     editor.commands.run('move.down');
     editor.commands.run('block.insert.while');
     expect(editor.snapshot()).toBe(before);

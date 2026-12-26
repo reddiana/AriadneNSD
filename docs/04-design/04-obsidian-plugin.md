@@ -129,7 +129,7 @@ sequenceDiagram
 
 ## 4. 볼트 입출력
 
-`DocumentStore`의 Obsidian 구현체(`src/vault-document-store.ts`)입니다. 이 문서를 볼트에서 읽고 씁니다 → [[0031-shell-interfaces|ADR-0031]]
+`DocumentStore`의 Obsidian 구현체(`src/vault-document-store.ts`)입니다. 문서의 종류(`kind`)는 언제나 `'file'`입니다. 이 문서를 볼트에서 읽고 씁니다 → [[0031-shell-interfaces|ADR-0031]]
 
 - **탭:** NS 다이어그램 탭은 Obsidian의 `FileView`(`src/ns-view.ts`)이고 파일 하나에 `editor` 하나다. 다른 파일을 보이면 앞 파일을 저장하고 `editor`를 버린 뒤 새로 만든다. 탭이 다른 창으로 옮겨 가면(`onWindowMigrated`) 그 창의 문서에도 캔버스의 CSS를 넣는다(`installStyles`).
 - **읽기 · 쓰기:** `vault.read` · `vault.modify`. 언제나 그 `editor`를 만든 파일에 쓴다. 탭이 이미 다른 파일을 보일 때 늦게 끝난 저장도 자기 파일에 들어간다 → [[defects#BUG-27|BUG-27]]. 볼트에는 늘 쓸 수 있다(`canWriteInPlace: true`). 실패는 값(`WriteResult`)으로 돌려주고 Notice로 알린다.

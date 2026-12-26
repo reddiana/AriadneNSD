@@ -117,6 +117,7 @@ export function memoryStore(
   const store = {
     name,
     canWriteInPlace,
+    kind: 'file' as const,
     written: [] as string[],
     result: null as WriteResult | null,
     read: () => Promise.resolve(store.written.at(-1) ?? ''),
@@ -212,7 +213,7 @@ export function testEngine(
     context: () => ({ state: session.state, store, settings }),
     keyBindings,
     refuse: (reason) => {
-      session.notifyMessage(reason, 'warn');
+      session.notifyMessage(reason, 'reason');
     },
     beforeRun: () => undefined,
     onError: (error) => {

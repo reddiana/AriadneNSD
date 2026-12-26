@@ -169,7 +169,7 @@ export function createShellCommands(ctx: ShellContext, deps: ShellCommandsDeps):
           }
           await copyShareLink(state.editor, state.store.name, {
             ...options.share,
-            notify: notices.show,
+            notices,
             text,
             log: options.log,
           });
@@ -184,7 +184,7 @@ export function createShellCommands(ctx: ShellContext, deps: ShellCommandsDeps):
         when: () => true,
         run: () => {
           if (!options.print()) {
-            notices.show(text('notice.printFailed'), 'warn');
+            notices.show('warning.printFailed');
           }
         },
       },
@@ -206,7 +206,7 @@ export function createShellCommands(ctx: ShellContext, deps: ShellCommandsDeps):
   function exportHost(): Parameters<typeof exportSvg>[2] {
     return {
       canWriteInPlace: options.canWriteInPlace,
-      notify: notices.show,
+      notices,
       text,
       log: options.log,
     };

@@ -14,6 +14,7 @@ import type { StoreOrigin } from '../files/web-document-store';
 import { WebDocumentStore } from '../files/web-document-store';
 import { createBrowserDocuments } from './browser-documents';
 import { shellMessage } from './messages';
+import { createNotices } from './notices';
 import { createOpening } from './opening';
 import { createPasteOpen } from './paste-open';
 import type { Places } from './places';
@@ -89,22 +90,19 @@ export function createWebShell(options: WebShellOptions): WebShell {
     recent: [],
     missingKeys: new Set<string>(),
     lastRevision: -1,
-    isReadOnly: false,
-    readOnlyReason: undefined,
-    isViewing: false,
+    readOnlyReason: null,
     pendingNotice: null,
     isNextSaveToBrowser: false,
     autosave: createAutosave(autosaveOnce, autosaveDelay, options.clock),
   };
+  const translate: ShellContext['text'] = (key, values) => shellMessage(state.locale, key, values);
   const ctx: ShellContext = {
     options,
     state,
-    text: (key, values) => shellMessage(state.locale, key, values),
-    notices: {
-      show: (message, level) => {
-        state.editor?.notify(message, level);
-      },
-    },
+    text: translate,
+    notices: createNotices(translate, (sentence, kind) => {
+      state.editor?.notify(sentence, kind);
+    }),
     untitledName,
   };
   const { text, notices } = ctx;
@@ -114,10 +112,9 @@ export function createWebShell(options: WebShellOptions): WebShell {
     options.tabId,
     {
       regained: () => {
-        state.isReadOnly = false;
-        state.readOnlyReason = undefined;
+        shareView.setReadOnlyReason(null);
         state.editor?.setReadOnly(false);
-        notices.show(text('notice.otherTabClosed'), 'info');
+        notices.show('notice.otherTabClosed');
       },
     },
     options.wait,
@@ -142,8 +139,8 @@ export function createWebShell(options: WebShellOptions): WebShell {
     backup: status.backup,
     autosaveOnce: status.autosaveOnce,
     onStatus: status.onStatus,
-    setViewing: (next) => {
-      shareView.setViewing(next);
+    setReadOnlyReason: (reason) => {
+      shareView.setReadOnlyReason(reason);
     },
     newStore,
     remember: (entry) => recentFiles.remember(entry),
@@ -207,7 +204,7 @@ export function createWebShell(options: WebShellOptions): WebShell {
       return;
     }
     settings.set(downloadNoticeKey, true);
-    notices.show(text('notice.downloadInstead'), 'warn');
+    notices.show('warning.downloadInstead');
   }
 
   function autosaveOnce(): Promise<AutosaveOutcome> {
@@ -223,10 +220,9 @@ export function createWebShell(options: WebShellOptions): WebShell {
     state.recent = await db.recentFiles();
     recentFiles.registerRecent();
     const claimed = await lock.claim(state.store.key);
-    state.isReadOnly = !claimed;
-    state.readOnlyReason = claimed ? undefined : 'otherTab';
-    if (state.isReadOnly) {
-      handle.setReadOnly(true, state.readOnlyReason);
+    if (!claimed) {
+      shareView.setReadOnlyReason('otherTab');
+      handle.setReadOnly(true, 'otherTab');
     }
     status.onStatus(handle.status());
     const shared = fragment === undefined ? null : await shareView.readShared(fragment);
@@ -280,7 +276,7 @@ export function createWebShell(options: WebShellOptions): WebShell {
     openDropped: opening.openDropped,
     openShareLink: shareView.openShareLink,
     pastedDocument: { isDocument: pasteOpen.isPastedDocument, open: pasteOpen.openPasted },
-    isViewing: () => state.isViewing,
+    isViewing: () => state.readOnlyReason === 'view',
     onViewMode: shareView.onViewMode,
     startEditing: shareView.startEditing,
     suspend: () => {
