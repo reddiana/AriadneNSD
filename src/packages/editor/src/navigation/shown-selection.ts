@@ -4,6 +4,8 @@
 import type { Id } from '@ariadne-nsd/core';
 
 import type { DocIndex } from '../model/doc-index';
+import type { ContainerTree } from '../model/container-tree';
+import { ownerOf } from '../model/container-tree';
 import type { ShownIndex } from '../model/shown-index';
 import { screenIdIn } from '../model/shown-index';
 import type { Selection } from '../state/selection';
@@ -11,6 +13,7 @@ import {
   diagramOf,
   foldPath,
   selectBlock,
+  focusOnly,
   selectedBlocks,
   selectFold,
   selectRange,
@@ -191,4 +194,43 @@ export function parentSelection(
     return selectRange(real, first.id, last.id);
   }
   return body.head === null ? null : { kind: 'head', diagram };
+}
+
+/**
+ * A selection as it can be drawn: blocks inside something folded are the folded cell or row, and
+ * a fold region that is not drawn (its band is off, or it is inside something folded) is its
+ * blocks. `null` when nothing of it is shown.
+ */
+export function drawnSelection(
+  shown: ShownIndex,
+  real: DocIndex,
+  tree: ContainerTree,
+  selection: Selection,
+): Selection | null {
+  if (selection.kind !== 'fold') {
+    return fromShown(shown, real, toShown(shown, real, selection));
+  }
+  const path = foldPath(selection);
+  const screenId = screenIdIn(path, selection.fold);
+  if (shown.meanings.has(screenId)) {
+    return selection;
+  }
+  const node = tree.nodes.get(screenId);
+  const blocks = (node === undefined ? null : ownerOf(node))?.seq?.blocks ?? [];
+  const first = blocks[node?.lo ?? 0]?.id;
+  const last = blocks[node?.hi ?? 0]?.id;
+  if (first === undefined || last === undefined) {
+    return null;
+  }
+  const range: Selection =
+    path.length === 0
+      ? selectRange(real, first, last)
+      : { kind: 'peek', path, anchor: first, focus: last };
+  return fromShown(shown, real, toShown(shown, real, range));
+}
+
+/** The focus end of a range as it is drawn: a block inside a folded region is the region. */
+export function drawnFocus(shown: ShownIndex, real: DocIndex, selection: Selection): Selection {
+  const focus = focusOnly(selection);
+  return fromShown(shown, real, toShown(shown, real, focus)) ?? focus;
 }

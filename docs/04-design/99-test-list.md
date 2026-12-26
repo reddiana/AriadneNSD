@@ -17,8 +17,8 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 511 | - | 563 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 381 | - | 418 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 514 | - | 566 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 386 | - | 423 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 69 | 198 | - | 290 |
 | [[#5. 파일\|파일]] | 16 | 173 | 320 | - | 509 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 13 | 30 | - | 43 |
@@ -26,7 +26,7 @@ status: 생성됨
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 206 | - | 208 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 326 | 1722 | 5 | 2141 |
+| 합계 | 88 | 326 | 1730 | 5 | 2149 |
 
 ## 읽는 법
 
@@ -79,7 +79,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 42개, 테스트 563개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 42개, 테스트 566개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -316,7 +316,7 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 
 ### [단위] `packages/core/src/commands/diagram.test.ts`
 
-editHead · setHead · newDiagram · deleteDiagram · moveDiagram · setSettings · defaultHeadName · empty parentheses receive nothing (R-BLK-07, UX CB18) · a call block whose Method went away keeps what it showed (ADR-0049). Vitest · 테스트 37개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-07]], [[ux-decisions|UX CB18]].
+editHead · setHead · newDiagram · deleteDiagram · moveDiagram · setSettings · defaultHeadName · empty parentheses receive nothing (R-BLK-07, UX CB18) · a call block whose Method went away keeps what it showed (ADR-0049). Vitest · 테스트 38개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-07]], [[ux-decisions|UX CB18]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -357,6 +357,7 @@ editHead · setHead · newDiagram · deleteDiagram · moveDiagram · setSettings
 | T-1800 | 괄호 안을 비우면 인자를 지우고, 아무것도 채우지 않는다 | [[ux-decisions\|UX CB18]] |
 | T-3566 | deleting the Method or removing its header keeps the empty parentheses | [[defects#BUG-34\|BUG-34]], [[01-requirements#^r-blk\|R-BLK-08]] |
 | T-3567 | arguments written later take the place of the empty parentheses, and making the Method again gives reset() back | [[defects#BUG-34\|BUG-34]], [[01-requirements#^r-edit\|R-EDIT-26]] |
+| T-3582 | only the first arguments take the place of the empty parentheses, and no name is left empty | [[defects#BUG-34\|BUG-34]], [[01-requirements#^r-blk\|R-BLK-08]] |
 
 ^t-packages-core-src-commands-diagram-test-ts
 
@@ -678,7 +679,7 @@ id. Vitest · 테스트 5개.
 
 ### [단위] `packages/editor/src/commands/call-commands.test.ts`
 
-펴 보인 호출 블록, 그 위치의 접기 영역, 호출 블록을 Method로 바꾸기, 이름을 입력하는 호출 블록 (R-EDIT-15, R-EDIT-16, R-EDIT-08, R-BLK-08). Vitest · 테스트 44개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-15]], [[01-requirements#^r-edit|R-EDIT-16]], [[01-requirements#^r-edit|R-EDIT-08]], [[01-requirements#^r-blk|R-BLK-08]], [[ux-decisions|UX CB14]], [[ux-decisions|UX CB13]], [[01-requirements#^r-edit|R-EDIT-26]], [[ux-decisions|UX CB15]].
+펴 보인 호출 블록, 그 위치의 접기 영역, 호출 블록을 Method로 바꾸기, 이름을 입력하는 호출 블록 (R-EDIT-15, R-EDIT-16, R-EDIT-08, R-BLK-08). Vitest · 테스트 46개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-15]], [[01-requirements#^r-edit|R-EDIT-16]], [[01-requirements#^r-edit|R-EDIT-08]], [[01-requirements#^r-blk|R-BLK-08]], [[ux-decisions|UX CB14]], [[ux-decisions|UX CB13]], [[01-requirements#^r-edit|R-EDIT-26]], [[ux-decisions|UX CB15]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -716,11 +717,13 @@ id. Vitest · 테스트 5개.
 | T-1093 | inline: 호출 블록에서 ds는 그 위치에 Method의 블록을 접힌 모습 그대로 넣는다 | - |
 | T-1094 | named call: "이름을 입력해 호출하기"는 호출 블록을 삽입하고 이름을 입력하게 하며, Tab은 칸을 돈다 | - |
 | T-1095 | named call: 호출할 Method를 적은 이름으로 바꾸면 보이던 이름에서 시작한다 | - |
+| T-3581 | the written name starts with the empty parentheses the call showed | [[defects#BUG-34\|BUG-34]], [[ux-decisions\|UX CB6]] |
 | T-1096 | paste: 복사한 호출 블록은 id가 아니라 이름으로 Method를 잇는다 | - |
 | T-1438 | 이름 호출에서 gd는 그 Method를 만들고, 같은 이름의 호출을 이은 뒤 그리로 간다 | [[01-requirements#^r-edit\|R-EDIT-26]] |
 | T-1439 | 컨텍스트 메뉴의 "Method 만들기"는 이름 호출에만, Method로 가기 대신 보인다 | [[01-requirements#^r-edit\|R-EDIT-26]] |
 | T-1440 | 커맨드 팔레트에서도 Method를 만든다. 보기만 하는 문서는 gd를 거절한다 | [[01-requirements#^r-edit\|R-EDIT-26]] |
 | T-3564 | gd on a fold region of an opened call goes to the region of the Method, or to its blocks when the Method has none there | [[defects#BUG-32\|BUG-32]], [[ux-decisions\|UX CB9]] |
+| T-3580 | gd goes to what is drawn of that region: its blocks with the bands off, the folded cell around it | [[defects#BUG-32\|BUG-32]], [[ux-decisions\|UX CB9]] |
 | T-3565 | a call without a name yet cannot make a Method, and says the name is missing | [[defects#BUG-35\|BUG-35]] |
 | T-1452 | 컨텍스트 메뉴에서 이 문서의 Method를 호출하는 블록과 Method 헤더에 보이고, 호출하는 곳이 없으면 흐리다 | [[01-requirements#^r-edit\|R-EDIT-27]], [[ux-decisions\|UX CB16]] |
 | T-1453 | 호출 블록에서 부르면 모든 호출 자리가 블록들이 되고(접힘은 그대로), Method는 지워지며, 실행 취소 한 번으로 모두 돌아온다 | [[01-requirements#^r-edit\|R-EDIT-27]], [[ux-decisions\|UX CB16]] |
@@ -1024,7 +1027,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 41개, 테스트 418개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 42개, 테스트 423개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1309,6 +1312,16 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-0975 | 선택과 호버를 받은 색으로 렌더링한다 | - |
 
 ^t-packages-editor-src-dom-overlay-test-ts
+
+### [단위] `packages/editor/src/dom/range-with-region.test.ts`
+
+Pressing a fold region that lies in the selected range (UX T2). Vitest + happy-dom · 테스트 1개. 파일 전체가 확인하는 것: [[ux-decisions|UX T2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3583 | drags the whole range, keeps it for the context menu, and a click selects the region | [[defects#BUG-29\|BUG-29]], [[ux-decisions\|UX T2]] |
+
+^t-packages-editor-src-dom-range-with-region-test-ts
 
 ### [단위] `packages/editor/src/dom/styles.test.ts`
 
@@ -1609,7 +1622,7 @@ Dragging a block in view mode (UX SH7). Vitest + happy-dom · 테스트 1개. �
 
 ### [단위] `packages/editor/src/navigation/extend-selection.test.ts`
 
-Widening a range over folded things and from a fold region (R-EDIT-05, UX T2, UM2). Vitest · 테스트 12개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-05]], [[ux-decisions|UX T2]], [[ux-decisions|UX UM2]].
+Widening a range over folded things and from a fold region (R-EDIT-05, UX T2, UM2). Vitest · 테스트 15개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-05]], [[ux-decisions|UX T2]], [[ux-decisions|UX UM2]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1621,6 +1634,9 @@ Widening a range over folded things and from a fold region (R-EDIT-05, UX T2, UM
 | T-3555 | v starts on a region, and j k widen it | [[01-requirements#^r-edit\|R-EDIT-05]] |
 | T-3556 | the two regions side by side join in one range that folds as an outer region | [[01-requirements#^r-edit\|R-EDIT-05]] |
 | T-3557 | inside an opened call block a region of that place widens the same way | [[01-requirements#^r-edit\|R-EDIT-05]] |
+| T-3576 | ending the range on a folded region selects the region, not a block hidden in it | [[defects#BUG-29\|BUG-29]] |
+| T-3577 | a range from an unfolded region always holds all of it | [[01-requirements#^r-edit\|R-EDIT-05]] |
+| T-3578 | Shift+click holds both when one is inside the other | [[01-requirements#^r-edit\|R-EDIT-05]] |
 | T-0264 | 더 깊은 곳을 `Shift`+클릭하면 가장 가까운 공통의 줄까지 넓힌다(ADR-0008) | [[01-requirements#^r-edit\|R-EDIT-05]] |
 | T-0265 | 다른 다이어그램을 `Shift`+클릭하면 그 블록만 선택한다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
 | T-0266 | `Shift`+`↓`는 한 부모 아래에 머문다 | [[01-requirements#^r-edit\|R-EDIT-05]] |
@@ -1749,12 +1765,13 @@ Esc는 누를 때마다 한 단계 바깥, 선택한 것을 담은 블록을 선
 
 ### [단위] `packages/editor/src/session/last-selected.test.ts`
 
-Where a move key starts after the selection was cleared (interaction rules, UX UM2). Vitest · 테스트 2개. 파일 전체가 확인하는 것: [[ux-decisions|UX UM2]].
+Where a move key starts after the selection was cleared (interaction rules, UX UM2). Vitest · 테스트 3개. 파일 전체가 확인하는 것: [[ux-decisions|UX UM2]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-3558 | a branch label, a fold region and a block shown in an opened call are selected again | [[01-requirements#^r-edit\|R-EDIT-03]] |
 | T-3559 | with nothing selected, a block goes into the diagram of the label or region cleared last | - |
+| T-3579 | a region that is no longer drawn is its blocks, or what they are folded into | [[01-requirements#^r-edit\|R-EDIT-03]] |
 
 ^t-packages-editor-src-session-last-selected-test-ts
 

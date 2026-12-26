@@ -10,6 +10,7 @@ import { spotKinds, spotOf } from '../model/tree-place';
 import { diagramOf, foldPath, selectBlock, selectFold, selectRange } from '../state/selection';
 import { ownerOf } from '../model/container-tree';
 import { screenIdIn } from '../model/shown-index';
+import { drawnSelection } from '../navigation/shown-selection';
 import type { Applies } from './spec';
 import { spec } from './spec';
 import type { Diagram, Id, Side, View } from '@ariadne-nsd/core';
@@ -381,7 +382,8 @@ export function callCommands(ctx: CommandContext) {
 
   /**
    * What a fold region shown in an opened call is in its Method: the region the Method has on the
-   * same blocks (UX CB9), or those blocks, since the one shown is this place's own (UX CB14).
+   * same blocks (UX CB9), or those blocks, since the one shown is this place's own (UX CB14). When
+   * they are inside something folded there, it is the folded cell.
    */
   const methodRegion = (selection: Extract<Selection, { kind: 'fold' }>): Selection | null => {
     const node = session.tree().nodes.get(screenIdIn(foldPath(selection), selection.fold));
@@ -392,7 +394,12 @@ export function callCommands(ctx: CommandContext) {
       return null;
     }
     const own = seq.folds.find((fold) => fold.first === first && fold.last === last);
-    return own === undefined ? selectRange(index(), first, last) : selectFold(own.id, []);
+    return drawnSelection(
+      session.shown(),
+      index(),
+      session.tree(),
+      own === undefined ? selectRange(index(), first, last) : selectFold(own.id, []),
+    );
   };
 
   /**

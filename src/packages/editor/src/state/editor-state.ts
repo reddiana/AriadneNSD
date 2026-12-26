@@ -2,6 +2,7 @@
 import type { Content, Doc, Id, LayoutResult, Path, View } from '@ariadne-nsd/core';
 
 import type { Selection } from './selection';
+import { focusOnly } from './selection';
 
 /** A text field the inline editor can open (03-editor 3.4). */
 export type EditField =
@@ -111,13 +112,6 @@ export function clampZoom(zoom: number): number {
   return Math.min(zoomRange.max, Math.max(zoomRange.min, stepped));
 }
 
-/** What a selection leaves behind for "start here next time": a range leaves its focus block. */
-function remembered(selection: Selection): Selection {
-  return selection.kind === 'blocks' || selection.kind === 'peek'
-    ? { ...selection, anchor: selection.focus }
-    : selection;
-}
-
 /** Whether a selection can be widened to a range: blocks or a fold region (R-EDIT-05). */
 export function isRangeable(selection: Selection | null): boolean {
   return selection?.kind === 'blocks' || selection?.kind === 'peek' || selection?.kind === 'fold';
@@ -130,7 +124,7 @@ export function withSelection(state: EditorState, selection: Selection | null): 
     selection,
     lastSelected:
       selection === null && state.selection !== null
-        ? remembered(state.selection)
+        ? focusOnly(state.selection)
         : state.lastSelected,
     mode: isRangeable(selection) ? state.mode : 'normal',
   };

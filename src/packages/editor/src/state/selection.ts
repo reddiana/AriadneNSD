@@ -25,7 +25,14 @@ export type SeqRef = { readonly owner: Id; readonly slot: string };
  *   branch of the If or Case `anchor` is what is selected (UX CB13).
  */
 export type Selection =
-  | { readonly kind: 'blocks'; readonly seq: SeqRef; readonly anchor: Id; readonly focus: Id }
+  | {
+      readonly kind: 'blocks';
+      readonly seq: SeqRef;
+      readonly anchor: Id;
+      readonly focus: Id;
+      /** The fold region the range was widened from: the range always holds all of it (UX UM2). */
+      readonly anchorFold?: Id;
+    }
   | { readonly kind: 'head'; readonly diagram: Id }
   | { readonly kind: 'branchLabel'; readonly branch: Id }
   | { readonly kind: 'fold'; readonly fold: Id; readonly path?: Path }
@@ -36,6 +43,8 @@ export type Selection =
       readonly anchor: Id;
       readonly focus: Id;
       readonly branch?: Id;
+      /** As for `blocks`. */
+      readonly anchorFold?: Id;
     };
 
 /** The kinds of selection, for the context menu (03-editor 5 `context`). */
@@ -205,6 +214,34 @@ export function selectedBlocks(index: DocIndex, selection: Selection | null): Re
   const lo = Math.min(anchor.index, focus.index);
   const hi = Math.max(anchor.index, focus.index);
   return seq.blocks.slice(lo, hi + 1).map((block) => block.id);
+}
+
+/** Only the focus end of a range of blocks; any other selection as it is. */
+export function focusOnly(selection: Selection): Selection {
+  switch (selection.kind) {
+    case 'blocks':
+      return {
+        kind: 'blocks',
+        seq: selection.seq,
+        anchor: selection.focus,
+        focus: selection.focus,
+      };
+    case 'peek': {
+      const { path, focus, branch } = selection;
+      return {
+        kind: 'peek',
+        path,
+        anchor: focus,
+        focus,
+        ...(branch === undefined ? {} : { branch }),
+      };
+    }
+    case 'head':
+    case 'branchLabel':
+    case 'fold':
+    case 'missingDefault':
+      return selection;
+  }
 }
 
 /** The blocks of a fold region marked on a sequence, in order (`[]` if it is not there). */

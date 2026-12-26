@@ -46,7 +46,11 @@ export function writtenName(head: Head, args: string): string {
   return name !== '' && args === '' && head.text.includes('(') ? `${name}()` : name;
 }
 
-/** A written call name without the empty parentheses at its end: arguments bring their own. */
+/**
+ * A written call name without the empty parentheses at its end: arguments bring their own.
+ * Parentheses alone are the name.
+ */
 export function bareCallName(name: string): string {
-  return name.replace(emptyParentheses, '').trim();
+  const bare = name.replace(emptyParentheses, '').trim();
+  return bare === '' ? name : bare;
 }

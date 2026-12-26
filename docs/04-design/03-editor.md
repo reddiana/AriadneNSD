@@ -93,12 +93,12 @@ type EditorState = {
 };
 
 type Selection =
-  | { kind: 'blocks'; seq: SeqRef; anchor: Id; focus: Id }   // 같은 시퀀스 안의 연속 범위 → ADR-0008
+  | { kind: 'blocks'; seq: SeqRef; anchor: Id; focus: Id; anchorFold?: Id } // 같은 시퀀스 안의 연속 범위 → ADR-0008. `anchorFold`는 범위가 시작한 접기 영역 → 2.1
   | { kind: 'head'; diagram: Id }
   | { kind: 'branchLabel'; branch: Id }                      // 분기 라벨 (If · Case), 병렬 처리의 분기 칸 전체 → 조작 규칙 "분기 라벨 선택"
   | { kind: 'fold'; fold: Id; path?: Path }                  // 접기 영역 전체 (이름 띠나 접힌 칸). 펴 보인 호출 블록 안이면 그 경로
   | { kind: 'missingDefault'; block: Id }                    // default가 없는 Case에 그려 둔 빈 default 칸 (UX CD1)
-  | { kind: 'peek'; path: Path; anchor: Id; focus: Id; branch?: Id }; // 펴 보인 호출 블록 안의 블록들: 경로와 Method의 한 시퀀스 안의 범위. `branch`는 If · Case `anchor`의 분기 라벨을 선택한 것
+  | { kind: 'peek'; path: Path; anchor: Id; focus: Id; branch?: Id; anchorFold?: Id }; // 펴 보인 호출 블록 안의 블록들: 경로와 Method의 한 시퀀스 안의 범위. `branch`는 If · Case `anchor`의 분기 라벨을 선택한 것
 type SeqRef = { owner: Id; slot: string };                   // 그 시퀀스를 가진 노드(다이어그램 · 블록 · 분기)와 자리
 ```
 
@@ -116,7 +116,8 @@ type SeqRef = { owner: Id; slot: string };                   // 그 시퀀스를
 
 - `Shift`+클릭은 `extendTo`입니다. 두 위치의 조상을 견주어 둘을 함께 담는 가장 가까운 시퀀스까지 범위를 넓힙니다(깊이가 달라도 됩니다).
 - `Shift`+`↑` `↓`(와 범위 선택의 `j` `k`)는 `extendBy`입니다. 지금 시퀀스 안에서 범위의 끝을 한 칸 옮기고, 시퀀스의 끝이면 넓히지 않고 "같은 부모 안에서만 영역을 넓힐 수 있습니다."를 알립니다.
-- 둘 다 컨테이너 트리(2.2)를 읽습니다. 넓힐 수 있는 선택은 `blocks` · `peek` · `fold`이고, 접기 영역(`fold`)은 그 영역의 블록 전체에서 시작합니다. 접힌 접기 영역은 한 칸으로 셉니다: 범위의 끝이 그 안에 들면 영역 전체를 담고(`wholeCells`), 범위가 접힌 영역 하나로 돌아오면 그 영역을 선택합니다 → [[ux-decisions#UM2. 문서와 코드를 대조하며 나온 물음 여덟|UM2]]
+- 둘 다 컨테이너 트리(2.2)를 읽습니다. 넓힐 수 있는 선택은 `blocks` · `peek` · `fold`이고, 접기 영역(`fold`)은 그 영역의 블록 전체에서 시작합니다. 범위는 시작한 영역을 `anchorFold`로 기억해 언제나 그 전체를 담고, 거기까지 다시 줄이면 그 영역을 선택합니다. 한쪽이 다른 쪽을 담으면(영역과 그 안의 블록) 담는 쪽을 선택합니다. 접힌 접기 영역은 한 칸으로 셉니다: 범위의 끝이 그 안에 들면 영역 전체를 담고(`wholeCells`), 범위가 접힌 영역 하나로 돌아오면 그 영역을 선택합니다 → [[ux-decisions#UM2. 문서와 코드를 대조하며 나온 물음 여덟|UM2]]
+- 화면에 없는 것을 선택으로 남기지 않습니다(`navigation/shown-selection.ts`의 `drawnSelection` · `drawnFocus`). 범위 선택(`v`)을 마칠 때, 해제한 위치로 돌아갈 때, 펴 보인 접기 영역에서 Method로 갈 때 접힌 영역 안의 블록은 그 영역으로, 그려지지 않는 접기 영역(이름 띠를 끔)은 그 블록들로 바꿉니다.
 
 1. 처음 선택한 것과 새로 가리킨 것을 각각 시퀀스(`owner`)와 그 안의 구간(`lo` ~ `hi`)으로 구합니다(`endsOf`). 구간이 없는 선택(헤더, 분기 라벨)이거나 호출 경로가 다르면 넓히지 않고 새로 가리킨 것만 선택합니다.
 2. 두 구간에서 바깥으로 가며(자기, 그것을 담은 블록, …) 처음 만나는 **같은 시퀀스**를 찾습니다(`outwards`).

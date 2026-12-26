@@ -3,7 +3,7 @@ import type { CommandSpec, ContextTitle, MenuPlace } from '../contracts';
 import type { Navigation } from '../navigation/navigate';
 import { extendBy } from '../navigation/extend-selection';
 import { navigate } from '../navigation/navigate';
-import { fromShown, toShown } from '../navigation/shown-selection';
+import { drawnSelection, fromShown, toShown } from '../navigation/shown-selection';
 import { fieldOfSelection } from '../session/fields';
 import { keep } from '../session/session';
 import type { Caret } from '../state/editor-state';
@@ -301,6 +301,18 @@ export function cursorCommands(ctx: CommandContext) {
   });
 
   // Selection (no menu; keys, the palette and the shortcut list show them).
+  /**
+   * What was selected last, in the shown tree. A fold region that is no longer drawn is its
+   * blocks, or what they are folded into.
+   */
+  const lastShown = (last: Selection | null): Selection | null => {
+    const shown = session.shown();
+    const valid = validSelection(index(), last, last?.kind === 'fold' ? undefined : shown);
+    const drawn =
+      valid?.kind === 'fold' ? drawnSelection(shown, index(), session.tree(), valid) : valid;
+    return toShown(shown, index(), drawn);
+  };
+
   const navigationSpec = (id: string, navigation: Navigation): CommandSpec =>
     spec(id, {
       edits: false,
@@ -311,7 +323,7 @@ export function cursorCommands(ctx: CommandContext) {
         const result = navigate(
           shown.index,
           toShown(shown, index(), state.selection),
-          toShown(shown, index(), validSelection(index(), state.lastSelected, shown)),
+          lastShown(state.lastSelected),
           navigation,
         );
         if (result.kind === 'select') {

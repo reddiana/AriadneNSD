@@ -7,6 +7,7 @@ import type { ContextMenuRequest } from '../contracts';
 import type { Hit, Point } from '../input/hit-test';
 import { hitTest, selectionOfHit } from '../input/hit-test';
 import { strokeOf } from '../input/keys';
+import type { DocIndex } from '../model/doc-index';
 import { ancestorsOf, isUnlabeledBranch } from '../model/doc-index';
 import { hasFurther } from '../navigation/navigate';
 import { extendTo } from '../navigation/extend-selection';
@@ -14,7 +15,7 @@ import { toShown } from '../navigation/shown-selection';
 import type { EditorSession } from '../session/session';
 import type { EditField } from '../state/editor-state';
 import type { Selection } from '../state/selection';
-import { foldPath, selectedBlocks } from '../state/selection';
+import { foldBlocks, foldPath, selectedBlocks } from '../state/selection';
 import type { CanvasDrag } from './canvas-drag';
 import { dragThreshold } from './canvas-drag';
 import type { InlineEditor } from './inline-editor';
@@ -64,6 +65,20 @@ export type InputHost = {
   readonly hover: () => Id | null;
   readonly setHover: (block: Id | null) => void;
 };
+
+/** The first block of a fold region that lies in the selected range of blocks, or `null`. */
+function regionInRange(
+  index: DocIndex,
+  selection: Selection | null,
+  clicked: Selection | null,
+): Id | null {
+  if (selection?.kind !== 'blocks' || clicked?.kind !== 'fold' || foldPath(clicked).length > 0) {
+    return null;
+  }
+  const selected = selectedBlocks(index, selection);
+  const blocks = foldBlocks(index, clicked.fold);
+  return blocks.every((id) => selected.includes(id)) ? (blocks[0] ?? null) : null;
+}
 
 /** The input of one canvas view. */
 export class CanvasInput {
@@ -271,12 +286,15 @@ export class CanvasInput {
       return;
     }
     const selected = selectedBlocks(index, state.selection);
+    const clicked = selectionOfHit(shown, index, hit);
+    const pressed =
+      hit.kind === 'block' && index.blocks.has(hit.block)
+        ? hit.block
+        : regionInRange(index, state.selection, clicked);
     const isInSelection =
-      hit.kind === 'block' &&
-      index.blocks.has(hit.block) &&
-      ancestorsOf(index, hit.block).some((id) => selected.includes(id));
+      pressed !== null && ancestorsOf(index, pressed).some((id) => selected.includes(id));
     if (!isInSelection) {
-      this.session.select(selectionOfHit(shown, index, hit));
+      this.session.select(clicked);
     }
     this.host.contextMenu({ x: event.clientX, y: event.clientY });
   }
@@ -341,10 +359,12 @@ export class CanvasInput {
       shown.meanings.get(hit.block)?.kind === 'row' &&
       clicked?.kind === 'blocks';
     const selected = selectedBlocks(index, state.selection);
+    // A fold region inside the selected range is dragged with it, like any block of it (UX T2).
+    const pressed = isModelBlock ? hit.block : regionInRange(index, state.selection, clicked);
     const isInRange =
-      isModelBlock &&
+      pressed !== null &&
       selected.length > 1 &&
-      ancestorsOf(index, hit.block).some((id) => selected.includes(id));
+      ancestorsOf(index, pressed).some((id) => selected.includes(id));
     if (event.shiftKey && clicked !== null) {
       this.session.select(extendTo(this.session.tree(), state.selection, clicked));
     } else if (!isInRange) {
@@ -354,8 +374,8 @@ export class CanvasInput {
       pointerId: event.pointerId,
       x: event.clientX,
       y: event.clientY,
-      block: isModelBlock ? hit.block : null,
-      fold: event.shiftKey ? null : fold,
+      block: isModelBlock || !event.shiftKey ? pressed : null,
+      fold: event.shiftKey || pressed !== null ? null : fold,
       row: isModelRow && !event.shiftKey ? clicked : null,
       deferred: isInRange && !event.shiftKey ? clicked : null,
     };

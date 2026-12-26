@@ -258,8 +258,8 @@ updated: 2026-12-26
 
 - **찾은 사람:** Claude(2026-12-26, UX 문서와 코드를 대조하며 코드를 읽어 찾음. 목록 `diary/assets/2026-12-26-ux-docs-mismatch-list.md`의 C3)
 - **원인:** 범위를 넓히는 함수(`packages/editor/src/state/selection.ts`의 `extendBy` · `extendTo`)가 모델의 시퀀스를 블록 하나씩 옮기고 접기 영역을 보지 않았습니다. 접힌 컨테이너는 블록 하나처럼 다룬다는 규칙(T2)에 어긋납니다
-- **고친 곳:** 컨테이너 트리로 다시 써서(`packages/editor/src/navigation/extend-selection.ts`) 접힌 접기 영역을 한 칸으로 셉니다. 접기 영역을 선택한 채 넓히는 것([[ux-decisions#UM2. 문서와 코드를 대조하며 나온 물음 여덟|UM2]]의 C4)도 같은 함수입니다
-- **회귀 테스트:** [[99-test-list#^t-packages-editor-src-navigation-extend-selection-test-ts|T-3550]] ~ [[99-test-list#^t-packages-editor-src-navigation-extend-selection-test-ts|T-3557]](단위, `packages/editor/src/navigation/extend-selection.test.ts`)
+- **고친 곳:** 컨테이너 트리로 다시 써서(`packages/editor/src/navigation/extend-selection.ts`) 접힌 접기 영역을 한 칸으로 셉니다. 접기 영역을 선택한 채 넓히는 것([[ux-decisions#UM2. 문서와 코드를 대조하며 나온 물음 여덟|UM2]]의 C4)도 같은 함수입니다. 같은 까닭의 둘도 고쳤습니다(고친 코드를 검토하다 찾음): 접힌 칸에서 범위 선택(`v`)을 마치면 그 안의 보이지 않는 블록 하나가 선택되던 것(`session/key-reader.ts`), 범위에 든 접힌 칸을 끌거나 오른쪽 클릭하면 범위가 풀리던 것(`dom/canvas-input.ts`)
+- **회귀 테스트:** [[99-test-list#^t-packages-editor-src-navigation-extend-selection-test-ts|T-3550]] ~ [[99-test-list#^t-packages-editor-src-navigation-extend-selection-test-ts|T-3557]](단위, `packages/editor/src/navigation/extend-selection.test.ts`), [[99-test-list#^t-packages-editor-src-navigation-extend-selection-test-ts|T-3576]](단위, 같은 파일), [[99-test-list#^t-packages-editor-src-dom-range-with-region-test-ts|T-3583]](단위, `packages/editor/src/dom/range-with-region.test.ts`)
 
 ## BUG-30
 
@@ -279,8 +279,8 @@ updated: 2026-12-26
 
 - **찾은 사람:** Claude(2026-12-26, UX 문서와 코드를 대조하며 코드를 읽어 찾음. 목록 `diary/assets/2026-12-26-ux-docs-mismatch-list.md`의 C10)
 - **원인:** 펴 보인 곳의 접기 영역은 Method에서 복사한 그 위치의 것이라 id가 다른데, 문서 전체에서 같은 id를 찾았습니다(`goToTarget`)
-- **고친 곳:** Method의 시퀀스에서 같은 블록을 묶은 접기 영역을 찾아 선택하고, 없으면(펴 보인 곳에서만 만든 영역) 그 블록들을 범위로 선택합니다
-- **회귀 테스트:** [[99-test-list#^t-packages-editor-src-commands-call-commands-test-ts|T-3564]](단위, `packages/editor/src/commands/call-commands.test.ts`)
+- **고친 곳:** Method의 시퀀스에서 같은 블록을 묶은 접기 영역을 찾아 선택하고, 없으면(펴 보인 곳에서만 만든 영역) 그 블록들을 범위로 선택합니다. Method에서 그것이 접힌 것 안에 있으면 그 접힌 칸을 선택합니다
+- **회귀 테스트:** [[99-test-list#^t-packages-editor-src-commands-call-commands-test-ts|T-3564]](단위, `packages/editor/src/commands/call-commands.test.ts`), [[99-test-list#^t-packages-editor-src-commands-call-commands-test-ts|T-3580]](단위, 같은 파일)
 
 ## BUG-33
 
@@ -294,7 +294,7 @@ updated: 2026-12-26
 - **찾은 사람:** Claude(2026-12-26, UX 문서와 코드를 대조하며 코드를 읽어 찾음. 목록 `diary/assets/2026-12-26-ux-docs-mismatch-list.md`의 C21)
 - **원인:** Method를 잃은 호출 블록에 헤더의 이름만 남기고, 헤더에 빈 괄호를 적었는지는 버렸습니다(`packages/core/src/commands/diagram.ts`의 `nameCalls`). 다른 문서에 붙여 넣을 때도 같습니다
 - **고친 곳:** 보이던 이름에 `()`까지 남깁니다(`packages/core/src/model/head.ts`의 `writtenName`). 나중에 인자를 적으면 빈 괄호 대신 들어가고, Method 만들기는 `()` 유무와 관계없이 같은 이름으로 봅니다. 파일 형식은 그대로입니다
-- **회귀 테스트:** [[99-test-list#^t-packages-core-src-commands-diagram-test-ts|T-3566]] · [[99-test-list#^t-packages-core-src-commands-diagram-test-ts|T-3567]](단위, `packages/core/src/commands/diagram.test.ts`), [[99-test-list#^t-packages-core-src-commands-inline-test-ts|T-3568]](단위, `packages/core/src/commands/inline.test.ts`)
+- **회귀 테스트:** [[99-test-list#^t-packages-core-src-commands-diagram-test-ts|T-3566]] · [[99-test-list#^t-packages-core-src-commands-diagram-test-ts|T-3567]](단위, `packages/core/src/commands/diagram.test.ts`), [[99-test-list#^t-packages-core-src-commands-inline-test-ts|T-3568]](단위, `packages/core/src/commands/inline.test.ts`), [[99-test-list#^t-packages-core-src-commands-diagram-test-ts|T-3582]](단위, `packages/core/src/commands/diagram.test.ts`), [[99-test-list#^t-packages-editor-src-commands-call-commands-test-ts|T-3581]](단위, `packages/editor/src/commands/call-commands.test.ts`)
 
 ## BUG-35
 

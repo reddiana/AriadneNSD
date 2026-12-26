@@ -168,7 +168,63 @@ describe('widening from a fold region (UX UM2)', () => {
       path: ['c1'],
       anchor: 'b',
       focus: 'd',
+      anchorFold: site,
     });
+    engine.keys('Shift+ArrowUp');
+    expect(engine.session.state.selection).toEqual(selectFold(site, ['c1']));
+  });
+
+  it('T-3576 · BUG-29: ending the range on a folded region selects the region, not a block hidden in it', () => {
+    for (const key of ['v', 'Escape']) {
+      const engine = engineWith(true);
+      select(engine, 'a');
+      engine.keys('v', 'j', key);
+      expect(engine.session.state.mode).toBe('normal');
+      expect(engine.session.state.selection).toEqual(selectFold('f1', []));
+      engine.keys('x');
+      expect(engine.content().diagrams[0]?.body.blocks.map((block) => block.id)).toEqual([
+        'a',
+        'd',
+        'e',
+      ]);
+    }
+  });
+
+  it('T-3577 · R-EDIT-05: a range from an unfolded region always holds all of it', () => {
+    const wide = { id: 'f1', first: 'b', last: 'd', name: '' };
+    const engine = testEngine(withFolds(letters, wide));
+    engine.select(selectFold('f1', []));
+    engine.keys('Shift+ArrowDown');
+    expect(selected(engine)).toEqual(['b', 'c', 'd', 'e']);
+    engine.keys('Shift+ArrowUp');
+    expect(engine.session.state.selection).toEqual(selectFold('f1', []));
+    engine.keys('Shift+ArrowUp');
+    expect(selected(engine)).toEqual(['a', 'b', 'c', 'd']);
+    engine.keys('Shift+ArrowDown', 'Shift+ArrowDown');
+    expect(selected(engine)).toEqual(['b', 'c', 'd', 'e']);
+    // The other way round, by Shift+click.
+    const { session } = engine;
+    const other = extendTo(
+      session.tree(),
+      session.state.selection,
+      selectBlock(session.index(), 'a'),
+    );
+    expect(selectedBlocks(session.index(), other)).toEqual(['a', 'b', 'c', 'd']);
+  });
+
+  it('T-3578 · R-EDIT-05: Shift+click holds both when one is inside the other', () => {
+    const wide = { id: 'f1', first: 'b', last: 'd', name: '' };
+    const engine = testEngine(withFolds(letters, wide));
+    const { session } = engine;
+    const at = (id: string) => selectBlock(session.index(), id);
+    const fold = selectFold('f1', []);
+    // From a block in the region to its band, and from the band to a block in it.
+    for (const id of ['b', 'c', 'd']) {
+      expect(extendTo(session.tree(), at(id), fold)).toEqual(fold);
+      expect(extendTo(session.tree(), fold, at(id))).toEqual(fold);
+    }
+    const all = extendTo(session.tree(), extendTo(session.tree(), at('a'), at('c')), fold);
+    expect(selectedBlocks(session.index(), all)).toEqual(['a', 'b', 'c', 'd']);
   });
 });
 

@@ -437,4 +437,15 @@ describe('a call block whose Method went away keeps what it showed (ADR-0049)', 
       expect(shown(made, id)).toBe('reset()');
     }
   });
+
+  it('T-3582 · BUG-34 · R-BLK-08: only the first arguments take the place of the empty parentheses, and no name is left empty', () => {
+    const named = (name: string, args = '') =>
+      contentWith(diagram('d1', event('Main'), [{ ...call('b1', { kind: 'named', name }), args }]));
+    // Parentheses alone are the name.
+    const alone = runOk(editCall, named('()'), { block: 'b1', args: 'x' }).content;
+    expect(blockOf(alone, 'b1')).toMatchObject({ target: { name: '()' }, args: 'x' });
+    // A name that has its own parentheses beside arguments stays as it is written.
+    const result = runOk(editCall, named('make()', 'x'), { block: 'b1', result: 'y' }).content;
+    expect(blockOf(result, 'b1')).toMatchObject({ target: { name: 'make()' }, result: 'y' });
+  });
 });

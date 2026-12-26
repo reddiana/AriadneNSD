@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { branch, contentOf, ifBlock, proc, seq, testEngine } from '../engine-test-support';
 import type { TestEngine } from '../engine-test-support';
 import { indexDoc } from '../model/doc-index';
-import { selectBlock, selectFold, selectedBlocks } from '../state/selection';
+import { selectBlock, selectFold, selectRange, selectedBlocks } from '../state/selection';
 import { viewCommands } from '../ui/command-view';
 
 const call = (id: string, diagram: string, args = ''): Block => ({
@@ -821,6 +821,22 @@ describe('calls by a written name (R-BLK-08)', () => {
     });
     expect(engine.session.state.editing).toMatchObject({ field: { part: 'name' }, text: 'm' });
   });
+
+  it('T-3581 · BUG-34 · UX CB6: the written name starts with the empty parentheses the call showed', async () => {
+    const base = contentOf([call('c1', 'd2')], [proc('z')]);
+    const engine = testEngine({
+      ...base,
+      diagrams: base.diagrams.map((each) =>
+        each.id === 'd2' ? { ...each, head: { kind: 'method', text: 'reset()' } } : each,
+      ),
+    });
+    select(engine, 'c1');
+    engine.run('call.setTarget');
+    const picker = engine.picker();
+    picker?.choose(picker.items.length - 1);
+    await engine.settle();
+    expect(blockOf(engine, 'c1')).toMatchObject({ target: { kind: 'named', name: 'reset()' } });
+  });
 });
 
 describe('pasting calls into another document', () => {
@@ -944,6 +960,36 @@ describe('what gd and Method 만들기 say and where they go', () => {
       'p6',
       'p7',
     ]);
+  });
+
+  it('T-3580 · BUG-32 · UX CB9: gd goes to what is drawn of that region: its blocks with the bands off, the folded cell around it', () => {
+    const bands = testEngine(sample());
+    openCall(bands, 'c1');
+    const [site] = bands.session.index().siteFolds.keys();
+    bands.select(selectFold(site ?? '', ['c1']));
+    bands.run('view.fold.close');
+    bands.run('view.bands');
+    bands.keys('g', 'd');
+    expect(selectedBlocks(bands.session.index(), bands.session.state.selection)).toEqual([
+      'p6',
+      'p7',
+    ]);
+
+    // In the Method the region is inside another one, which is folded.
+    const nested = testEngine(sample());
+    openCall(nested, 'c1');
+    const [inner] = nested.session.index().siteFolds.keys();
+    const body = nested.content().diagrams.find((each) => each.id === 'd2')?.body.blocks ?? [];
+    nested.select(selectRange(nested.session.index(), body[0]?.id ?? '', body.at(-1)?.id ?? ''));
+    nested.run('fold.make');
+    nested.session.cancelEditing();
+    const folds = nested.content().diagrams.find((each) => each.id === 'd2')?.body.folds ?? [];
+    const outer = folds.find((each) => each.id !== 'f1')?.id ?? '';
+    nested.select(selectFold(outer, []));
+    nested.run('view.fold.close');
+    nested.select(selectFold(inner ?? '', ['c1']));
+    nested.keys('g', 'd');
+    expect(nested.session.state.selection).toEqual(selectFold(outer, []));
   });
 
   it('T-3565 · BUG-35: a call without a name yet cannot make a Method, and says the name is missing', () => {

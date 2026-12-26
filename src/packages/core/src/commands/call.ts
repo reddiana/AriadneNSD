@@ -53,8 +53,9 @@ export function editCall(content: Content, args: EditCallArgs): Result {
     }
     target = name === target.name ? target : { kind: 'named', name };
   }
-  // Written arguments bring their own parentheses, in place of the empty ones a name kept.
-  if (target.kind === 'named' && newArgs !== '' && bareCallName(target.name) !== target.name) {
+  // The first arguments bring their own parentheses, in place of the empty ones a name kept.
+  const isFirstArgs = call.args === '' && newArgs !== '';
+  if (target.kind === 'named' && isFirstArgs && bareCallName(target.name) !== target.name) {
     target = { kind: 'named', name: bareCallName(target.name) };
   }
   if (newArgs === call.args && newResult === call.result && target === call.target) {

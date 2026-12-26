@@ -10,7 +10,13 @@ import type { Selection } from '../state/selection';
 import { foldPath, selectFold } from '../state/selection';
 
 /** Neighbouring blocks `lo..hi` of the sequence `owner` owns. */
-type Span = { readonly owner: ContainerNode; readonly lo: number; readonly hi: number };
+type Span = {
+  readonly owner: ContainerNode;
+  readonly lo: number;
+  readonly hi: number;
+  /** The fold region these blocks are, when the range starts from it. */
+  readonly region?: Id | null;
+};
 
 /** The two ends of what is selected, on one sequence: where it started and where it grows. */
 type Ends = {
@@ -25,19 +31,30 @@ function spanOf(node: ContainerNode | undefined): Span | null {
   return node === undefined || owner === null ? null : { owner, lo: node.lo, hi: node.hi };
 }
 
-/** The first and last screen things of a selection that is blocks or a fold region, by model id. */
-function rangeOf(
-  selection: Selection | null,
-): { readonly path: Path; readonly from: Id; readonly to: Id } | null {
-  if (selection?.kind === 'blocks') {
-    return { path: [], from: selection.anchor, to: selection.focus };
-  }
-  if (selection?.kind === 'peek') {
-    // A branch label selected there is its If or Case itself once the range grows.
-    return { path: selection.path, from: selection.anchor, to: selection.focus };
+/** The ids of what is selected when it is blocks or a fold region, by model id. */
+function rangeOf(selection: Selection | null): {
+  readonly path: Path;
+  readonly from: Id;
+  readonly to: Id;
+  /** The fold region the range starts from, if it does. */
+  readonly region: Id | null;
+} | null {
+  if (selection?.kind === 'blocks' || selection?.kind === 'peek') {
+    // A branch label selected in an opened call is its If or Case itself once the range grows.
+    return {
+      path: selection.kind === 'peek' ? selection.path : [],
+      from: selection.anchor,
+      to: selection.focus,
+      region: selection.anchorFold ?? null,
+    };
   }
   return selection?.kind === 'fold'
-    ? { path: foldPath(selection), from: selection.fold, to: selection.fold }
+    ? {
+        path: foldPath(selection),
+        from: selection.fold,
+        to: selection.fold,
+        region: selection.fold,
+      }
     : null;
 }
 
@@ -47,9 +64,11 @@ function endsOf(tree: ContainerTree, selection: Selection | null): Ends | null {
   if (range === null) {
     return null;
   }
-  const { path, from, to } = range;
-  const anchor = spanOf(tree.nodes.get(screenIdIn(path, from)));
-  const focus = spanOf(tree.nodes.get(screenIdIn(path, to)));
+  const { path, from, to, region } = range;
+  const spanAt = (id: Id): Span | null => spanOf(tree.nodes.get(screenIdIn(path, id)));
+  const start = region === null ? null : spanAt(region);
+  const anchor = start === null ? spanAt(from) : { ...start, region };
+  const focus = spanAt(to);
   return anchor === null || focus?.owner !== anchor.owner
     ? null
     : { path, owner: anchor.owner, anchor, focus };
@@ -68,28 +87,41 @@ function wholeCells(span: Span): Span {
   return { owner: span.owner, lo, hi };
 }
 
-/** The selection from `anchor` to `focus`, both on one sequence, seen through `path`. */
+/** Whether `outer` holds all blocks of `inner`, a span of the same sequence. */
+function holds(outer: Span, inner: Span): boolean {
+  return outer.lo <= inner.lo && outer.hi >= inner.hi;
+}
+
+/**
+ * The selection from `anchor` to `focus`, both on one sequence, seen through `path`. It holds all
+ * of both. The region it starts from is kept with it, so that it can be narrowed back to it.
+ */
 function rangeBetween(path: Path, anchor: Span, focus: Span): Selection | null {
   const { owner } = anchor;
   const start = wholeCells(anchor);
   const end = wholeCells(focus);
-  // Back to one folded cell: that is its region, as a move key selects it.
-  const cell = regionsOn(owner).find(
-    (region) => region.isFolded && region.lo === start.lo && region.hi === start.hi,
-  );
-  if (cell !== undefined && end.lo === start.lo && end.hi === start.hi) {
-    return selectFold(cell.ref, path);
+  if (holds(start, end)) {
+    // Back to what it started from: a folded cell is its region, as a move key selects it.
+    const cell = regionsOn(owner).find(
+      (region) => region.isFolded && region.lo === start.lo && region.hi === start.hi,
+    );
+    const region = cell?.ref ?? anchor.region ?? null;
+    if (region !== null) {
+      return selectFold(region, path);
+    }
   }
-  const isDown = end.lo >= start.lo;
+  const isDown = end.hi > start.hi || holds(start, end);
   const blocks = owner.seq?.blocks ?? [];
-  const from = blocks[isDown ? start.lo : start.hi]?.id;
-  const to = blocks[isDown ? end.hi : end.lo]?.id;
+  const from = blocks[isDown ? Math.min(start.lo, end.lo) : start.hi]?.id;
+  const to = blocks[isDown ? Math.max(start.hi, end.hi) : end.lo]?.id;
   if (from === undefined || to === undefined) {
     return null;
   }
+  const region = anchor.region ?? null;
+  const ends = { anchor: from, focus: to, ...(region === null ? {} : { anchorFold: region }) };
   return path.length === 0
-    ? { kind: 'blocks', seq: { owner: owner.ref, slot: 'body' }, anchor: from, focus: to }
-    : { kind: 'peek', path, anchor: from, focus: to };
+    ? { kind: 'blocks', seq: { owner: owner.ref, slot: 'body' }, ...ends }
+    : { kind: 'peek', path, ...ends };
 }
 
 /**
@@ -154,11 +186,8 @@ export function extendTo(
     hi: Math.max(target.anchor.hi, target.focus.hi),
   };
   const { anchor } = from;
-  if (
-    anchor.owner === targetSpan.owner &&
-    anchor.lo === targetSpan.lo &&
-    anchor.hi === targetSpan.hi
-  ) {
+  // What was clicked holds the start already (a region around it, or the block itself).
+  if (anchor.owner === targetSpan.owner && holds(targetSpan, wholeCells(anchor))) {
     return to;
   }
   const around = outwards(target.path, targetSpan);

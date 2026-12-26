@@ -58,7 +58,7 @@ import {
 import type { Selection } from '../state/selection';
 import { peekBlocks, selectedBlocks, validSelection } from '../state/selection';
 import type { After, Opening } from './after';
-import { parentSelection } from '../navigation/shown-selection';
+import { drawnFocus, parentSelection } from '../navigation/shown-selection';
 import { touchedSelection } from './after';
 import { callName, callParts } from './call-names';
 import { blockField, createdBodyCell, createdField, fieldText, writeField } from './fields';
@@ -934,6 +934,11 @@ export class EditorSession {
   /** The selection one level out (`Esc`, UX ES1), or `null` when nothing holds it. */
   parentSelection(): Selection | null {
     return parentSelection(this.shown(), this.index(), this.current.selection);
+  }
+
+  /** The focus end of a range as it is drawn: inside a folded region, the region (UX T2). */
+  drawnFocus(selection: Selection): Selection {
+    return drawnFocus(this.shown(), this.index(), selection);
   }
 
   /** The inline editor closed on Esc: the next Esc only tells (UX ES1). */
