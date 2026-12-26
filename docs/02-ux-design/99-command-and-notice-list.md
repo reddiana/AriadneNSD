@@ -100,7 +100,10 @@ tags:
 | 새 Event 다이어그램 | `E` | 다이어그램 | | 선택 없음 | `diagram.newEvent` |
 | 새 Method 다이어그램 | `M` | 다이어그램 | | 선택 없음 | `diagram.newMethod` |
 | 다이어그램 삭제 | `Shift`+`Delete` · `Shift`+`Backspace` | 다이어그램 | | 헤더 | `diagram.delete` |
+| 폭 좁히기 | `<` | 다이어그램 | | 헤더 | `diagram.narrower` |
+| 폭 넓히기 | `>` | 다이어그램 | | 헤더 | `diagram.wider` |
 | 자동 폭으로 | | 다이어그램 | | 헤더 | `diagram.autoWidth` |
+| 수동 배치로 | | 다이어그램 | | 헤더 | `diagram.manualArrange` |
 | 자동 배치로 | | 다이어그램 | | 헤더 | `diagram.autoArrange` |
 | 문서 설정… | | 다이어그램 | | | `diagram.documentSettings` |
 
@@ -210,8 +213,10 @@ tags:
 | 같은 이름의 헤더가 이미 있습니다. 다른 이름을 입력하세요. | `reason.duplicateHeadName` |
 | 이 Method를 호출하는 호출 블록이 있어 Event로 바꿀 수 없습니다. | `reason.methodHasCallers` |
 | 하나뿐인 다이어그램이라 삭제할 수 없습니다. | `reason.lastDiagram` |
-| 이 다이어그램은 이미 자동 폭입니다. 폭을 정하려면 오른쪽 가장자리를 끄세요. | `reason.autoWidth` |
-| 다이어그램이 이미 자동으로 배치되어 있습니다. 직접 놓으려면 다이어그램의 손잡이를 끄세요. | `reason.autoArrange` |
+| 다이어그램을 더 좁힐 수 없습니다. 칸마다 여섯 글자는 들어가야 합니다. | `reason.narrowestWidth` |
+| 다이어그램이 이미 수동 배치입니다. 헤더를 선택하고 Alt+방향키로 옮기세요. | `reason.manualArrange` |
+| 이 다이어그램은 이미 자동 폭입니다. 폭을 정하려면 < > 키를 누르거나 오른쪽 가장자리를 끄세요. | `reason.autoWidth` |
+| 다이어그램이 이미 자동으로 배치되어 있습니다. 직접 놓으려면 다이어그램의 손잡이를 끌거나 “수동 배치로”를 고르세요. | `reason.autoArrange` |
 | 보기만 하는 중: 이 문서는 여기서 바꿀 수 없습니다. | `reason.readOnly` |
 | 먼저 블록을 선택하세요. | `reason.nothingSelected` |
 | 블록 하나를 선택하세요. | `reason.selectOneBlock` |
@@ -243,6 +248,7 @@ tags:
 | 같은 범위의 접기 영역이 이미 있습니다. | `reason.foldExists` |
 | 다른 접기 영역의 끝에 걸칩니다. 그 안쪽이나 그 전체를 선택하세요. | `reason.foldsCross` |
 | 이 문서에 없는 것을 호출하는 블록이라 펴 보거나 풀 수 없습니다. | `reason.notCallable` |
+| 호출할 이름이 비어 있어 Method를 만들 수 없습니다. 이름을 먼저 입력하세요. | `reason.noCallName` |
 | 호출할 이름은 비울 수 없어 원래 이름으로 되돌렸습니다. | `reason.emptyCallName` |
 | 접을 것이 없습니다. | `reason.nothingToFold` |
 | 펼 것이 없습니다. | `reason.nothingToUnfold` |

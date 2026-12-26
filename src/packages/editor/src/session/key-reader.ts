@@ -45,6 +45,8 @@ export type KeyReaderHost = {
   select(selection: Selection | null): void;
   /** The selection one level out, or `null` at the top (UX ES1). */
   parentSelection(): Selection | null;
+  /** The focus end of a range, as it is drawn. */
+  drawnFocus(selection: Selection): Selection;
   setMode(mode: 'normal' | 'visual'): void;
   notify(value: EditorMessage): void;
   clearNotice(): void;
@@ -246,10 +248,8 @@ export class KeyReader {
     this.setState({
       ...this.current,
       mode: 'normal',
-      selection:
-        selection?.kind === 'blocks' || selection?.kind === 'peek'
-          ? { ...selection, anchor: selection.focus }
-          : selection,
+      // A range ends at its focus; inside a folded region that is the whole region (UX T2).
+      selection: selection === null ? null : this.session.drawnFocus(selection),
     });
   }
 

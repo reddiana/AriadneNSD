@@ -81,7 +81,7 @@ type EditorState = {
   doc: Doc;                       // 내용 + 뷰 상태 → [[01-model]]
   undo: Doc[]; redo: Doc[];       // 내용과 뷰 상태의 스냅숏 → [[0048-folding-is-undoable|ADR-0048]]. 500단계까지
   selection: Selection | null;
-  lastSelected: Id | null;        // 선택한 것을 푼 뒤 이동 키를 누르면 여기서 시작
+  lastSelected: Selection | null; // 선택한 것을 푼 뒤 이동 키를 누르면 이것을 다시 선택. 범위는 focus 블록 하나로 남김
   editing: Editing | null;        // 인라인 에디터가 열려 있으면
   dirty: boolean;                 // 마지막 저장 뒤 내용이나 뷰 상태가 바뀌었는가 (저장 안 됨 표시 ●)
   readOnly: boolean;              // 보기만 함 (웹: 같은 파일을 다른 탭이 편집하고 있을 때) → 6.4
@@ -93,12 +93,12 @@ type EditorState = {
 };
 
 type Selection =
-  | { kind: 'blocks'; seq: SeqRef; anchor: Id; focus: Id }   // 같은 시퀀스 안의 연속 범위 → ADR-0008
+  | { kind: 'blocks'; seq: SeqRef; anchor: Id; focus: Id; anchorFold?: Id } // 같은 시퀀스 안의 연속 범위 → ADR-0008. `anchorFold`는 범위가 시작한 접기 영역 → 2.1
   | { kind: 'head'; diagram: Id }
   | { kind: 'branchLabel'; branch: Id }                      // 분기 라벨 (If · Case), 병렬 처리의 분기 칸 전체 → 조작 규칙 "분기 라벨 선택"
   | { kind: 'fold'; fold: Id; path?: Path }                  // 접기 영역 전체 (이름 띠나 접힌 칸). 펴 보인 호출 블록 안이면 그 경로
   | { kind: 'missingDefault'; block: Id }                    // default가 없는 Case에 그려 둔 빈 default 칸 (UX CD1)
-  | { kind: 'peek'; path: Path; anchor: Id; focus: Id; branch?: Id }; // 펴 보인 호출 블록 안의 블록들: 경로와 Method의 한 시퀀스 안의 범위. `branch`는 If · Case `anchor`의 분기 라벨을 선택한 것
+  | { kind: 'peek'; path: Path; anchor: Id; focus: Id; branch?: Id; anchorFold?: Id }; // 펴 보인 호출 블록 안의 블록들: 경로와 Method의 한 시퀀스 안의 범위. `branch`는 If · Case `anchor`의 분기 라벨을 선택한 것
 type SeqRef = { owner: Id; slot: string };                   // 그 시퀀스를 가진 노드(다이어그램 · 블록 · 분기)와 자리
 ```
 
@@ -114,21 +114,23 @@ type SeqRef = { owner: Id; slot: string };                   // 그 시퀀스를
 
 `Shift`+클릭과 `Shift`+`↑` `↓`는 다른 함수를 씁니다. 둘 다 결과는 한 시퀀스에 이어진 범위입니다 → [[0008-contiguous-selection|ADR-0008]], [[04-navigation-and-selection#여러 블록 선택]]
 
-- `Shift`+클릭은 `extendTo`입니다. 두 블록의 조상을 견주어 둘을 함께 담는 가장 가까운 시퀀스까지 범위를 넓힙니다(깊이가 달라도 됩니다).
-- `Shift`+`↑` `↓`(와 범위 선택의 `j` `k`)는 `extendBy`입니다. 지금 시퀀스 안에서 범위의 끝을 한 블록 옮기고, 시퀀스의 끝이면 넓히지 않고 "같은 부모 안에서만 영역을 넓힐 수 있습니다."를 알립니다.
+- `Shift`+클릭은 `extendTo`입니다. 두 위치의 조상을 견주어 둘을 함께 담는 가장 가까운 시퀀스까지 범위를 넓힙니다(깊이가 달라도 됩니다).
+- `Shift`+`↑` `↓`(와 범위 선택의 `j` `k`)는 `extendBy`입니다. 지금 시퀀스 안에서 범위의 끝을 한 칸 옮기고, 시퀀스의 끝이면 넓히지 않고 "같은 부모 안에서만 영역을 넓힐 수 있습니다."를 알립니다.
+- 둘 다 컨테이너 트리(2.2)를 읽습니다. 넓힐 수 있는 선택은 `blocks` · `peek` · `fold`이고, 접기 영역(`fold`)은 그 영역의 블록 전체에서 시작합니다. 범위는 시작한 영역을 `anchorFold`로 기억해 언제나 그 전체를 담고, 거기까지 다시 줄이면 그 영역을 선택합니다. 한쪽이 다른 쪽을 담으면(영역과 그 안의 블록) 담는 쪽을 선택합니다. 접힌 접기 영역은 한 칸으로 셉니다: 범위의 끝이 그 안에 들면 영역 전체를 담고(`wholeCells`), 범위가 접힌 영역 하나로 돌아오면 그 영역을 선택합니다 → [[ux-decisions#UM2. 문서와 코드를 대조하며 나온 물음 여덟|UM2]]
+- 화면에 없는 것을 선택으로 남기지 않습니다(`navigation/shown-selection.ts`의 `drawnSelection` · `drawnFocus`). 범위 선택(`v`)을 마칠 때, 해제한 위치로 돌아갈 때, 펴 보인 접기 영역에서 Method로 갈 때 접힌 영역 안의 블록은 그 영역으로, 그려지지 않는 접기 영역(이름 띠를 끔)은 그 블록들로 바꿉니다.
 
-1. 처음 선택한 블록 `a`와 새로 가리킨 블록 `b`의 조상 목록(자기부터 다이어그램까지, 블록과 줄이 번갈아)을 구합니다.
-2. 두 목록이 처음 엇갈리는 곳 바로 위의 **같은 시퀀스**를 찾습니다.
-3. 그 시퀀스 안에서 `a` 쪽 조상과 `b` 쪽 조상이 범위의 두 끝입니다(`anchor`, `focus`).
-4. 둘이 다른 다이어그램이면 넓히지 않고 `b`만 선택합니다.
+1. 처음 선택한 것과 새로 가리킨 것을 각각 시퀀스(`owner`)와 그 안의 구간(`lo` ~ `hi`)으로 구합니다(`endsOf`). 구간이 없는 선택(헤더, 분기 라벨)이거나 호출 경로가 다르면 넓히지 않고 새로 가리킨 것만 선택합니다.
+2. 두 구간에서 바깥으로 가며(자기, 그것을 담은 블록, …) 처음 만나는 **같은 시퀀스**를 찾습니다(`outwards`).
+3. 그 시퀀스 안의 두 구간이 범위의 두 끝입니다(`anchor`, `focus`).
+4. 같은 시퀀스가 없으면(다른 다이어그램) 새로 가리킨 것만 선택합니다.
 
-`extendTo`의 흐름입니다(`editor/src/state/selection.ts`). 조상 목록은 자기부터 바깥으로 가므로, `a` 쪽 조상을 안에서부터 차례로 보며 같은 시퀀스(`owner`)에 든 `b` 쪽 조상을 처음 찾은 곳이 가장 가까운 시퀀스입니다.
+`extendTo`의 흐름입니다(`editor/src/navigation/extend-selection.ts`). 처음 선택한 쪽을 안에서부터 차례로 보며 같은 시퀀스에 든 새로 가리킨 쪽을 처음 찾은 곳이 가장 가까운 시퀀스입니다.
 
 ![[extend-to.ns.svg]]
 
 AriadneNSD로 그린 NS 차트입니다. 왼쪽 쐐기가 있는 칸은 탈출 블록(여기서는 `return`), `∅`는 빈 분기입니다. 파일을 AriadneNSD에서 열면 편집할 수 있습니다.
 
-접기 영역은 시퀀스에 붙은 표시라(→ [[0017-fold-name-in-model|ADR-0017]]) 조상 목록에 들어가지 않습니다. 접힌 접기 영역 안을 가리키면 그 접힌 칸 전체가 끝이 됩니다.
+접기 영역은 시퀀스에 붙은 표시라(→ [[0017-fold-name-in-model|ADR-0017]]) 바깥으로 가는 목록에 들어가지 않습니다.
 
 ### 2.2 이동
 
@@ -350,6 +352,7 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 - 손잡이에서 누르면(`pointerdown`) 블록 드래그 · 선택보다 먼저 폭 끌기가 시작됩니다. 누른 점과 오른쪽 선의 거리를 두고, 움직일 때마다 폭 = max(가장 좁은 폭, 포인터 x − 그 거리 − 다이어그램의 왼쪽 x)를 정수로 반올림해 세션의 `previewDiagramWidth`로 그립니다(`state.layout`만 바뀌고 `doc` · 실행 취소 · 저장 표시는 그대로). 커서 곁에 폭(`N px`)을 보입니다.
 - 놓으면(`pointerup`) 움직였을 때만 `commitDiagramWidth`(`core`의 `setDiagramWidth`, undo 한 단계, 선택은 그대로). 움직이지 않았거나 `Esc` · `pointercancel`이면 `cancelDiagramWidth`로 문서를 다시 그립니다.
 - 손잡이를 더블클릭하면 자동 폭으로 돌아갑니다(`setDiagramWidth`의 `null`). 다이어그램 메뉴와 헤더의 컨텍스트 메뉴의 "자동 폭으로"(`diagram.autoWidth`)도 같습니다. 폭을 정하지 않은 다이어그램이면 `reason.autoWidth`로 거절합니다.
+- 키 `<` `>`와 메뉴의 "폭 좁히기" · "폭 넓히기"(`diagram.narrower` · `diagram.wider`)는 `state.layout`에 그려진 폭을 반올림한 값에서 8px을 빼고 더해 `commitDiagramWidth`로 실행합니다. `smallestDiagramWidth`보다 좁아지지 않고, 이미 그 폭이면 `reason.narrowestWidth`로 거절합니다 → [[ux-decisions#WK1. 폭과 수동 배치를 키로|WK1]]
 - 끄는 동안 다이어그램의 넓이가 바뀌어 여러 다이어그램의 배치([[02-layout#1.7 여러 다이어그램의 배치]])가 다시 고를 수 있습니다(수동 배치에서는 오른쪽 · 아래 이웃이 밀림). 폭은 늘 지금 레이아웃의 다이어그램 왼쪽 x에서 셉니다.
 - 정한 폭의 다이어그램에서 입력하면(3.4의 `previewEditing`) 다이어그램이 넓어지지 않고 그 폭 안에서 줄을 바꿉니다.
 
@@ -359,7 +362,8 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 - 손잡이에서 누르면 블록 드래그 · 선택보다 먼저 옮기기가 시작됩니다. 그때 그려진 모든 다이어그램의 상자(종이 여백을 뺀 좌표, `drawnBoxes`)를 시작 자리로 두므로, 자동 배치였던 문서는 그 자리에서 수동 배치가 됩니다.
 - 움직일 때마다 잡은 다이어그램이 포인터를 따라가고(누른 점과의 거리를 둠), 다른 다이어그램의 시작 자리와 같은 가장자리(왼쪽 · 오른쪽 · 위 · 아래)가 화면에서 6px(`snapDistance` ÷ 줌) 안이면 거기에 붙이고 안내선을 오버레이에 그립니다(`snap`). `Alt`를 누르고 있으면 붙이지 않습니다. 그 자리로 `placesAfterMove`가 `core`의 `resolveDiagramOverlaps`를 잡은 다이어그램을 맨 먼저 놓게 해 돌리고, 세션의 `previewDiagramPositions`로 그립니다(`doc` · 실행 취소 · 저장 표시는 그대로).
 - 놓으면 시작 자리에서 움직였을 때만 `commitDiagramPositions`(`core`의 `setDiagramPositions`에 모든 다이어그램의 자리, undo 한 단계). `Esc` · `pointercancel`이면 `cancelDiagramPositions`로 문서를 다시 그립니다. 왼쪽 · 위로 0을 넘겨 끌면 `setDiagramPositions`가 모두를 옮겨 맞추므로, 화면에서는 다른 다이어그램이 오른쪽 · 아래로 밀려 보입니다.
-- 수동 배치에서 헤더를 선택하고 `Alt`+방향키(`h` `j` `k` `l`)를 누르면 세션의 `moveDiagramBy`가 그 다이어그램을 8px 옮깁니다(같은 겹침 풀기, undo 한 단계). 자동 배치에서는 지금처럼 순서를 바꿉니다.
+- 수동 배치에서 헤더를 선택하고 `Alt`+방향키(`h` `j` `k` `l`)를 누르면 세션의 `moveDiagramBy`가 그 다이어그램을 8px 옮깁니다(같은 겹침 풀기, undo 한 단계). 자동 배치에서는 순서를 바꿉니다. 헤더 없는 다이어그램은 본문의 블록을 모두 선택했을 때 같은 길로 갑니다(`cursor-commands.ts`의 `headlessOf`).
+- 다이어그램 메뉴와 헤더의 컨텍스트 메뉴의 "수동 배치로"(`diagram.manualArrange`)는 세션의 `arrangeByHand`로 지금 그려진 자리를 모든 다이어그램에 기록하고, 이미 수동 배치면 `reason.manualArrange`로 거절합니다 → [[ux-decisions#WK1. 폭과 수동 배치를 키로|WK1]]
 - 다이어그램 메뉴와 헤더의 컨텍스트 메뉴의 "자동 배치로"(`diagram.autoArrange`)는 `clearDiagramPositions`이고, 이미 자동 배치면 `reason.autoArrange`로 거절합니다.
 
 ### 3.3 클립보드
@@ -484,7 +488,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 | --- | --- |
 | 파일 | 새로 · 열기… · 붙여넣은 JSON으로 열기…(웹 → [[06-web#3.2 붙여넣은 문서]]) · 최근 파일 ▸ ／ 저장 · 다른 이름으로 저장… ／ 내보내기 ▸ (PNG · SVG(그림만) · PDF · Structorizer(.nsd) → [[06-web#1.7 Structorizer 파일]]) · 인쇄… · 공유 링크 복사(웹 → [[06-web#3. 공유 URL과 보기 모드]]) ／ 환경 설정… |
 | 편집 | 실행 취소 · 다시 하기 ／ 잘라내기 · 복사 · 위에 붙여넣기 · 아래에 붙여넣기 · 삭제 ／ 텍스트 편집 ／ 위로 · 아래로 · 왼쪽으로 · 오른쪽으로 이동 ／ 커맨드 팔레트… |
-| 다이어그램 | 위에 삽입 ▸ · 아래에 삽입 ▸ (둘 다 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · 호출… · Try) ／ 감싸기 ▸ (If · Case · While · Do-While · 무한 반복 · 병렬 처리 · Try) · 풀기 ／ 왼쪽에 분기 삽입 · 오른쪽에 분기 삽입 · 분기 삭제 · Case를 If로 바꾸기 · finally 더하기 ／ 호출할 Method 바꾸기… · 새 Method로 빼기 · 호출하는 Method로 가기 · Method 만들기 · Method 풀어 넣고 지우기 ／ Event 헤더 · Method 헤더 · 헤더 제거 ／ 새 Event 다이어그램 · 새 Method 다이어그램 · 다이어그램 삭제 · 자동 폭으로 · 자동 배치로 ／ 문서 설정… |
+| 다이어그램 | 위에 삽입 ▸ · 아래에 삽입 ▸ (둘 다 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · 호출… · Try) ／ 감싸기 ▸ (If · Case · While · Do-While · 무한 반복 · 병렬 처리 · Try) · 풀기 ／ 왼쪽에 분기 삽입 · 오른쪽에 분기 삽입 · 분기 삭제 · Case를 If로 바꾸기 · finally 더하기 ／ 호출할 Method 바꾸기… · 새 Method로 빼기 · 호출하는 Method로 가기 · Method 만들기 · Method 풀어 넣고 지우기 ／ Event 헤더 · Method 헤더 · 헤더 제거 ／ 새 Event 다이어그램 · 새 Method 다이어그램 · 다이어그램 삭제 · 폭 좁히기 · 폭 넓히기 · 자동 폭으로 · 수동 배치로 · 자동 배치로 ／ 문서 설정… |
 | 보기 | 접기 · 펴기 ／ 접기 영역 만들기 · 접기 영역 풀기 ／ 접기 영역 보기 ✓ ／ 확대 · 축소 · 100% |
 | 도움말 | 사용법 · 알고리즘 갤러리 · AI에게 그려 달라고 하기 · 단축키 목록 · 예제… ／ 이 버전에서 바뀐 것 · 개인정보 처리방침(웹) · AriadneNSD에 대하여 |
 
@@ -806,7 +810,7 @@ type ExamplesHost = {
   onWelcomed(): void;               // 환영 모달을 닫았다
   welcomeIntro?(locale: Locale): WelcomeIntro;  // 환영 모달의 맨 위에 놓을 소개 글(웹). 없으면 예제만. 메뉴에서 연 모달에는 없다
   opensNewFile?: boolean;           // 셸이 예제를 새 파일로 연다(Obsidian). 모달의 안내가 바뀌고 "빈 문서" · "파일 열기…" 카드가 없다
-  thumbnailUrl?(id: string, locale: Locale): string | undefined;  // 미리 렌더링한 썸네일. 없으면 모달이 직접 렌더링
+  thumbnailUrl?(id: string, locale: Locale): string | undefined;  // 미리 렌더링한 썸네일. 없으면 모달이 `loadExamples`로 내용을 받아 직접 렌더링
 };
 type PlaceSide = 'computer' | 'browser';
 type BrowserDocumentInfo = { key: string; name: string; savedAt: number; size: number };

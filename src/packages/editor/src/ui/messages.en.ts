@@ -58,11 +58,12 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.13.6 shows block icons in every menu and uses the same keys everywhere.\n' +
-    '- Every command that inserts or wraps a block now has the block’s icon: in the key hint, the menu bar, the right-click menu and the command palette\n' +
-    '- The key hint and the menus list the blocks in the order of the toolbar\n' +
-    '- The arrow keys and h j k l move in every menu, also right after you open it with the mouse (in the command palette, only ↑ ↓)\n' +
-    '- In the key hint, h, l, ← and → no longer close it, and j / k work even with Shift still down after A',
+    '0.13.8 lets you change the width and position of a diagram with the keyboard, and extend a selection from a folded region.\n' +
+    '- < and > make the selected diagram 8 px narrower or wider\n' +
+    '- New in the Diagram menu: Manual Layout keeps every diagram where it is now, and Alt+arrow keys then move them\n' +
+    '- Shift+arrow keys, v and Shift+click now extend a selection from a folded region, and a range with a folded region in it can be dragged\n' +
+    '- After you clear the selection, a move key goes back to where you were, also on a branch label, a fold region or inside an opened call\n' +
+    '- A call keeps the empty parentheses in its name when you delete its Method or remove the Method’s header',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'contextMenu.insert': 'Insert block',
@@ -125,7 +126,7 @@ export const en = {
   'places.sides': 'Where',
   'places.computer': 'Files on This Computer',
   'places.browser': 'This Browser',
-  'places.computerOpenLead': 'Open a .ns.svg or .ns file on this computer.',
+  'places.computerOpenLead': 'Open a .ns.svg, .ns or .nsd file on this computer.',
   'places.chooseFile': 'Choose a File…',
   'places.computerSaveLead': 'Save as a .ns.svg file on this computer.',
   'places.computerDownloadLead':

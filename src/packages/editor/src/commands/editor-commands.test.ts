@@ -176,6 +176,8 @@ const refusals: Readonly<Record<string, Partial<Record<Place, string>>>> = {
     k2: 'reason.notInBranch',
     c1: 'reason.notInBranch',
     missing: 'reason.notInBranch',
+    // The default branch is always the last one: it never moves (BUG-33).
+    defaultLabel: 'reason.defaultBranchFixed',
   },
   // Nothing refuses these two (UX BL3). The rows stay: T-0558 checks only the commands listed here.
   'block.insert.if': {},

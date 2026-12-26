@@ -428,6 +428,44 @@ describe('the Try block: catches as branches and the finally (R-BLK-16)', () => 
     expect(engine.session.state.undo).toHaveLength(0);
   });
 
+  it('T-3561 · BUG-33: what cannot move sideways is disabled: the finally, the default, and a block in them', () => {
+    const when = (engine: ReturnType<typeof testEngine>, id: string): unknown =>
+      engine.registry
+        .list()
+        .find((spec) => spec.id === id)
+        ?.when(engine.registry.context());
+    const engine = testEngine(
+      contentOf([
+        tryBlock(true),
+        caseBlock('k', [arm('r1', '1', [proc('q1')])], branch('r2', [proc('q2')])),
+      ]),
+    );
+    for (const id of ['edit.move.left', 'edit.move.right']) {
+      engine.select(labelOf('f1'));
+      expect(when(engine, id)).toBe('reason.defaultBranchFixed.try');
+      selectOnly(engine, 'p4');
+      expect(when(engine, id)).toBe('reason.defaultBranchFixed.try');
+      engine.select(labelOf('r2'));
+      expect(when(engine, id)).toBe('reason.defaultBranchFixed');
+      selectOnly(engine, 'q2');
+      expect(when(engine, id)).toBe('reason.defaultBranchFixed');
+      engine.select(labelOf('r1'));
+      expect(when(engine, id)).toBe(true);
+      engine.select(labelOf('c1'));
+      expect(when(engine, id)).toBe(true);
+    }
+  });
+
+  it('T-3560 · R-BLK-16: Right on the band of a catch or the finally stays without a word', () => {
+    const engine = testEngine(sample(true));
+    for (const id of ['c1', 'c2', 'f1']) {
+      engine.select(labelOf(id));
+      engine.keys('ArrowRight');
+      expect(engine.session.state.selection).toEqual(labelOf(id));
+      expect(engine.session.chrome().notice).toBeNull();
+    }
+  });
+
   it('T-2879 · R-BLK-16: left and right at the ends of the catches say first and last catch', () => {
     const engine = testEngine(sample(false));
     const notice = (): unknown => engine.session.chrome().notice?.message;

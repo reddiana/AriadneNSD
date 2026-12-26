@@ -4,7 +4,7 @@
 // While blocks (`for i from 1 to n - 1`), and the algorithm's name as the Method header. The three
 // languages have the same blocks in the same places.
 import type { LocalizedSpec } from '../../examples/build-example';
-import type { ExampleText } from '../../examples/examples';
+import type { ExampleText } from '../../examples/example-list';
 
 /** One classroom example: its name, a one-line summary, a few sentences on how it works, the diagrams. */
 export type SchoolExample = {
