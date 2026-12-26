@@ -73,9 +73,12 @@ module.exports = {
     {
       name: 'no-deep-import',
       comment:
-        'Import another package only through its index.ts (coding guide 3.2). The gallery check (apps/gallery/verify, a dev tool that is not shipped) reads the block specs of the gallery diagrams, which the index does not export.',
+        'Import another package only through its index.ts (coding guide 3.2). The gallery check (apps/gallery/verify, a dev tool that is not shipped) reads the block specs of the gallery diagrams, which the index does not export. The scripts that write documents from the code (apps/web/scripts, also not shipped) read the catalogs and the command list the same way.',
       severity: 'error',
-      from: { path: '^(packages|apps)/([^/]+)/', pathNot: '^apps/gallery/verify/' },
+      from: {
+        path: '^(packages|apps)/([^/]+)/',
+        pathNot: ['^apps/gallery/verify/', '^apps/web/scripts/'],
+      },
       to: {
         path: '^packages/([^/]+)/src/',
         pathNot: ['^packages/$2/src/', '^packages/[^/]+/src/index\\.ts$'],

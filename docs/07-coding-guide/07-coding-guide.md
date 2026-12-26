@@ -100,7 +100,7 @@ Prettier가 손대지 않는 것(`.prettierignore`): Markdown(`*.md`, 저장소�
 | `apps-independent` | 앱이 다른 앱을 가져오는 것 |
 | `skill-is-not-a-shell` | `skills/`가 `apps/*` · `packages/editor`를 가져오는 것. 예외는 웹 셸의 공유 링크(`apps/web/src/files/share-link.ts`) 하나로, 스킬이 만드는 링크가 앱의 링크와 같게 한다 → [[07-claude-skill#4. 앱과 공유하는 코드]] |
 | `no-circular` | 모든 순환 의존 |
-| `no-deep-import` | 다른 패키지의 `src/` 안쪽을 직접 가져오는 것(그 패키지의 `index.ts`로만) |
+| `no-deep-import` | 다른 패키지의 `src/` 안쪽을 직접 가져오는 것(그 패키지의 `index.ts`로만). 배포하지 않는 개발 도구 둘은 예외: 갤러리 검사(`apps/gallery/verify`), 코드에서 문서를 생성하는 스크립트(`apps/web/scripts`) |
 | `no-unresolvable` | 찾을 수 없는 모듈을 가져오는 것. 모든 가져오기가 실제 경로로 해석되어야 위 규칙들이 그 경로를 검증한다 |
 
 ### 1.6 테스트 도구
