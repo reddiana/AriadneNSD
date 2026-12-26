@@ -483,7 +483,7 @@
     "what": {
       "ko": "점수를 10점 단위로 나누어 고르는 Case",
       "en": "A Case on the points in steps of ten",
-      "de": "Eine Fallauswahl über die Punkte in Zehnerschritten"
+      "de": "Eine Fallauswahl nach den Punkten in Zehnerschritten"
     },
     "how": {
       "ko": "점수 div 10은 점수에서 일의 자리를 뗀 값입니다: 87 div 10 = 8, 100 div 10 = 10. Case는 그 값의 분기로 가므로, 블록 하나가 겹친 If 다섯 개를 대신합니다. 100점과 90점대는 \"10, 9\" 분기를 함께 씁니다. 50점보다 낮은 점수는 모두 default 분기로 갑니다. 등급을 나누는 점수는 예일 뿐입니다.",
@@ -543,14 +543,14 @@
         "height": 376
       },
       "de": {
-        "width": 902,
+        "width": 909,
         "height": 376
       }
     },
     "links": {
       "en": "https://ariadnensd.com/#ns1.d.jZTBjtowFEV_5fVJlRiNmZIAQ5tO-gNdzqILiEYGP4iFYyPHMBOhbLvuN_ZLWiehCSVKK7GIotxzn--75oyaZ4QRrqXmthjnxO0mfdD5Q37aIcPMCFIYnXFrbMYdRsit5ELTWOcCGZ7I5tJojOYMc3JO6l3uP3f05r5KLTDCDTJ0KVUugrb8qBwyTImLZ1co_9ZJpwgZKrPh1QvSWDIUku8sz3KMlmeUHiWCRukt9jWeTqQ90DtihBmXenTn5Wsjila69tJGcrBmQ3neiqR2wJcJxHAOGUwZzBksGAQBg2DKIFiUn7FkF1LYkoT5lspq9oa0pwLexTDBG__pgL9XxWCJixep3eiu6zZrdRuulBdxuyPXiaDKDf8E5ucKfQLc-mUgrw6zpwIZWsp9_hHKjsW8tZDbTirwpT5JQdVOq49tcHu0x4GjHazUbjta4dYctQDu4L1YrfQKGUh_zqRkqE2LD2_xi__Ba-OgsqjgNblMPP7SnfC2Oxm51IiWVl-Cl_oSjDgDXeXWV6ePA0MpAzFMukv8NPB1KiEGDWMIuopg0kperzumDDzFkMrbpIKhkmdSQAzKwD2MUgljUOYOPkB45Rr2V4EvMykSiOOmRleNmPYM0mk7vcnO_bTkjlZDJkXP8mc9pNngRE99A817MPN_7cvHc1_t4O-pHntwQ5WvFupx4wZX_9qQhwrd5DOulQnDk6TX-g9YCRIYLROG5kD68rzmWuQYOXuky_V-LrK1Ub-tfn7_gWVZ_gI",
       "ko": "https://ariadnensd.com/#ns1.d.jVSxbtswEP2V6wEFHIROIzmOWzXqD3TM0MEWAto8W4Qp0qAYJ4KhNejQIVum9uM6-yNaSnal1IJaQANB8L139-6ddqh5RhjhXGpui2FO3C7SC51f5NsVMsyMIIXRDpfGZtxhhNxKLjQNdS6Q4ZZsLo3GaMwwJ-ekXuX-uaNH91lqgREukKFLqVIRtOT3yiHDlLi4dYXyt046RchQmQWvLtYGS4ZC8pXlWY7RdIfSU4nggPQS65qetqQ9oVfECDMu9eDMw-dGFA107qEHyMaaBeV5A5LaAZ8mEMMuZDBiMGYwYRAEDIIRg2BSfsSSHZnChkmYL6msaj8wramANzFc4on-qEffo2KwxMWd1G5w1la7anALrpQHcbsi17Kg8g3_GObrCr0D3PphIK-aWVOBDC3l3v8IZUti3EjIZcsV-FR3UlA10-qxDU5bu-5pbWOldsvBDPn0rUj2L8-w__F1__3bbKZnyED6XpOSoTaNRHgqMfkfif3L05G5pi0Tz30MT3ganoxcakRDVW_BXb0FA85AV8Z15el9T0XKQAyX7Sl-6HmdSohBwxCCNiK4bCAPr0OmDNzEkMpTm4K-lGdSQAzKwDkMUglDUOYM3kH4SjXszgKfZlIkEMeHHL2KxKijkFbc6VG2FtSSu7caMik6Jn_VwXTVW9FNV0HjDprxv-bl7TmvZvB3VdcddH2Zrwbq6YYHuvprTO5L88GfYY1MGG4lPdR_YCVIYDRNGJoN6eN5zrXIMXL2no77fVtkc6N-S_18esayLH8B",
-      "de": "https://ariadnensd.com/#ns1.d.jVTBjtowEP2V6UiVWK3ZkrBAm256r3rcQw-AVgYPxFrHRrZhiVCuPfcb-yWtE2iyJU0r5RBF896befMmJ9Q8J0xwJTW3xdARt-vsTrs7d9giw9wIUpiccGNszj0myK3kQtNQO4EMD2SdNBqTCUNH3ku9daHc09F_kVpggmtk6DOqVARt-F55ZJgRF4--UOGrl14RMlRmzVVdhiVDIfnW8txhMj-hDFQiOiODxHNNTwfSgTAoYoI5l3pwE-A746SvejvhEZMRwwKTUclwZUTRcK4C55lrZ82anGvYpPbA50tI4RQzGDOYMJgxiCIG0ZhBNCs_YskuTHHDJMzXTFZDnZmeqYA3KYzwSn_cox9QKVji4klqP7hpq903uDVXKoC43ZJveVMZir-dDH3FwRpuw5aQV8M8U4EMLbmwmARlS2LSSMhNyxX4VE9SULXsqthG16NNe0bbWan9ZrDALW32WpAGruGzFnSEt2Kx0AtkIMPAy5KhNo1OfK0z-x8dLdeZh4tapVDTl8ugcYlYfB2xnHxmRENZ38pTfSsDzkBXLnalbhJN_5a79z1NKwMpjNrb_tBTnUlIQcMQojYiGjWQl9dhVAYeUsjktZNR3zXkUkAKysAtDDIJQ1DmBt5B_Eo17s4Mn-dSLCFNz3l7FZ1xRyOts6CjbF24Jb-3GnIpOsJx38F039vRQ1dDkw6ayb_2Fey5rXbwZ1fTDrq-26gWGuiGZ7r6aUzuC_zZn2GNXDI8SHqpf-FKkMBkvmRodqQv7yuuhcPE2z1d_gOPRb4y6pfUj2_fsSzLnw"
+      "de": "https://ariadnensd.com/#ns1.d.jVTBjtowEP2V6UiVWK3ZkrAsbbrpvepxDz0AWhk8EAvHRrZhiVCuPfcb-yWtE2iyJU0r5RBF896befMmJ9Q8J0xwKTW3xdARt6vsTrs7d9ggw9wIUpiccG1szj0myK3kQtNQO4EMD2SdNBqTCUNH3ku9caHc09F_kVpggitk6DOqVASt-V55ZJgRF0--UOGrl14RMlRmxVVdhiVDIfnG8txhMjuhDFQiOiODxLampwPpQBgUMcGcSz24CfCdcdJXvZ3wiMmIYYHJqGS4NKJoOJeB88y1s2ZFzjVsUnvgswWkcIoZjBlMGEwZRBGDaMwgmpYfsWQXprhhEuZrJquhzkxbKuBNCiO80h_36AdUCpa4eJbaD27aavcNbsWVCiBuN-Rb3lSG4m8nQ19xsIbbsCXk1TBbKpChJRcWk6BsSUwaCbluuQKf6kkKqpZdFdvoerSHntF2Vmq_HsxxQ-u9FqRhSRI-a0FHeCvmcz1HBjJMvCgZatMIxddC0_8R0nKVebjIVQo1fbkIGpeMxdcZy8lnRjSU9bE818cy4Ax0ZWNX7Cbx-G_Be9_TtDKQwqi97g891ZmEFDQMIWojolEDeXmdRmXgMYVMXjsZ9Z1DLgWkoAzcwiCTMARlbuAdxK9U4-7Q8FkuxQLS9By4V9kZdzTSugs6ytaJW_J7qyGXoiMc9x1M970dPXY1NOmgmfxrX8Ge22oHf3b10EHXdxzVQgPd8ExXP43JfYE_-zOskQuGB0kv9T9cCRKYzBYMzY705X3JtXCYeLuny4_gqciXRv2S-vHtO5Zl-RM"
     }
   },
   {
@@ -1227,14 +1227,14 @@
         "height": 282
       },
       "de": {
-        "width": 607,
+        "width": 626,
         "height": 282
       }
     },
     "links": {
       "en": "https://ariadnensd.com/#ns1.d.rVO7btswFP2Vi9PFCeigsZukIOACbceOGSMPtHltEZEuDZJWYghaO_cb-yUt5YfcpMjSTiQInuclW4ipGRqlEe-uJF7FZg2F2luuoFusfKhNgoYJzljhsUQLhYZDdF6gbxQip-RkHfP1xM_pmxMLjc0ulV6gkEruJSyvzLZKUCjZ2Pu0q_JpcqliKFR-afoDFnQK1pl1MHWEfmjhMp-9PiCzzuNegxuWTJhloVEbJ6OLDF94uxugiww9QDbBLznGAfSOJpeXUxrTNc3ojmrfcCxEaEZTdOrIMBkYlqaqMtyENaczM30CnKxny5PsxYTcDURRgc8F8vJ1v3wpAIXAMdeigW5-ErST12lrTqW3g_N-ZiNRFMNSkY1JUePM3_JPB_duNRAIzWb0Hgo77qfXXw65rBf4DwOen91Z44HTNkhvHOIHjslrjps3ZpAJhq5v_73rPM5DL40zfTl_Nn0Su3vzaaSSqScjs_AN05Nxibxk0kI2wUkarQpYFx-plU5TG8Oyo_Enam1MXYGLM6WP_yvWMVEf8OUDmis0jp_2f7eybKEf5gp-w3LcL4zYCJ3Clo_g-1298NVvlz-__0DXdb8A",
       "ko": "https://ariadnensd.com/#ns1.d.rVM9bxMxGP4r1sOSVk5FE0rRSUECRsaOvQxO_CaxemdHtnM0Ot1WoQqWDEhEamBiRhViAIlfw9jcjwBfPi60qAtMPll-Pt_3cmiREiKMhDbqQLsDlw3BkRpJCaIcA2NT4RFBWCWkpqZ2EhwZWaeMRnTE4ch7pYcuPPd07l8qLRFhPPUjo8HhR1RJSBqISeLBMSIhT_w0Cbde-YTAkZi-qC7ODAoOqcTQitQhOs2hAp88XCODztlKgzLSgTDIIkIqlG7sBXjPyGkN7QXoGjK2pk_O1aAHrLW_32ZNdsg67Hj55ZKV8883374u336KtWYd1kbBN0StmqgvkiSwCDskv-OpCoJtguC8FSwJGyqC5izGsxjheLE6nscAhyUX2omAorsVlK27oVPyIyPrANXoGpozZ_ucSec5y5T4Ww3t2r0a1ASadTrsITimVA2xemxDZ7fwj2o8naud4i35idWVcWhTc7TuchzdM4pAUHf9-N-7DlNd95IpUZXzZ9NbseN7N6RcXJQf5qziu7leLN-8C3zl-xlbfr8ofyxY-fGy2pexVdo3BjHKq9nyes5yXUQsd7ZfsOZTlkvnixh7O7pP_lfITb4q7u116nJkil6tfuhEkkR02uUwY9Kb757Q0iHydkIb8Mk07Znkt8ufr2coiuIX",
-      "de": "https://ariadnensd.com/#ns1.d.rVO7btswFP0V4nRxAjpo7KYpBLhA27Gjt0YeKPFaIkpdGiStxhC0du4Hdeuf9Etayg-5SZElmUgI9zwv1YFVQ8hQK3bmisNVaCtINE6TRdZh7XyjIjIob5RmmnLQkGjJB-MY2Y1EoBgNVyGNR7qPnw1rZNjsYu0YErGmQULTWm1thERNSi_jzqav0URLkLCuVHY_hl5CG1V51QRkdx1M4tPXB2TS-brXoJY4ESZZZGiU4clFghdO70ZokaAHyMa7kkIYQa_E7PJyLqbiWizErfjy62dFObNYiDl6eWSYjQylsjbBla8onpkZEuBkPVmeJS_Kp27AUuT4kCMdn_bHxxyQ8BRSLRnQr06CevY4bUOxdnp0PuxswlIEX0qhQ5SiNep_-eeje7MeCVgsFuI1JHY0bG8Y9qmsB_g3I57uzVnjnuLW82Ac7EaO2WOOmyd2kAjGrt8-v-u0zkMvrVFDOf82fRK7ffJpaEPCFeSJxcAprKGKWARnFVck1HadBHLeeMNxss6xLGsyBYmO-0x0wZe9mL4XnQ6xz3FxJvzupVIeAw55H76nlURr6Nv-V7aaNLK7lYTbEB_vhWIdkEW_pSN4uWsKZ_-6_P39B_q-_wM"
+      "de": "https://ariadnensd.com/#ns1.d.rVPLjtMwFP0V67DpjNwR0zIMslQkYMmyOyZdOPFtYpFcV7abmRJly5oPYsef8CXg9JEyg2YDK1vRPc_rdGDdEBQqzc5ecbgKbQmJxhmqoTqsnW90hIL2VhumKQcDiZZ8sI6hbiQCxWi5DGk80kP8aNlAYbOLlWNIxIoGCUNrva0jJCrSZhl3dfoabawJErUrdL0fQy9hrC69bgLUXQeb-Mz1AZl0Pu81qCVOhEkWCo22PLlI8NyZ3QjNE_QA2XhXUAgj6IWYXV7OxVRci4W4FZ9-fC8pYxYLMUcvjwyzkaHQdZ3g2pcUz8wMCXCynizPkhftUzdgKTK8y5COD_vjfQZIeAqpFgX0q5OgmT1N21CsnBmdDzubsBTBF1KYEKVorf5b_vno3q5HAhaLhXgJiR0N2xuGfSrrEf7ViKcHe9a4p7j1PBgHu5Fj9pTj5pkdJIKx69f_3nVa56GX1uqhnD-bPondPvs0jCXhcvLEYuAUtaWSWFj-cm9DURELvV0njYw33nKcrDMsi4psTqLjXoku-KIX07eiMyH2GS7OtN_8r6DHjEPkx09qJdFaut__zbUhA3W3knAb4uM912wCVPRbOoKXuyZ39W-XP79-Q9_3vwA"
     }
   },
   {

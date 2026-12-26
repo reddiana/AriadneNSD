@@ -42,5 +42,5 @@ function binarySearchWith(found: string, notFound: string): ReadonlyArray<Diagra
 export const binarySearch: LocalizedSpec = {
   ko: binarySearchWith('printf("a[%d]에 있음\\n", i);', 'printf("없음\\n");'),
   en: binarySearchWith('printf("found at %d\\n", i);', 'printf("not found\\n");'),
-  de: binarySearchWith('printf("gefunden an Index %d\\n", i);', 'printf("nicht gefunden\\n");'),
+  de: binarySearchWith('printf("gefunden bei Index %d\\n", i);', 'printf("nicht gefunden\\n");'),
 };

@@ -34,7 +34,7 @@ export const grades: SchoolExample = {
   what: {
     ko: '점수를 10점 단위로 나누어 고르는 Case',
     en: 'A Case on the points in steps of ten',
-    de: 'Eine Fallauswahl über die Punkte in Zehnerschritten',
+    de: 'Eine Fallauswahl nach den Punkten in Zehnerschritten',
   },
   how: {
     ko: '점수 div 10은 점수에서 일의 자리를 뗀 값입니다: 87 div 10 = 8, 100 div 10 = 10. Case는 그 값의 분기로 가므로, 블록 하나가 겹친 If 다섯 개를 대신합니다. 100점과 90점대는 "10, 9" 분기를 함께 씁니다. 50점보다 낮은 점수는 모두 default 분기로 갑니다. 등급을 나누는 점수는 예일 뿐입니다.',
