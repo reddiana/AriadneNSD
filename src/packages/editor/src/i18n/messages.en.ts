@@ -219,6 +219,8 @@ export const english = {
     'This would cross the end of another fold region. Select inside it, or all of it.',
   'reason.notCallable':
     'This call block calls nothing in this document, so it cannot be opened or replaced.',
+  'reason.noCallName':
+    'This call has no name yet, so there is no Method to make. Type its name first.',
   'reason.emptyCallName': 'A call needs a name. The name was put back.',
   'reason.nothingToFold': 'Nothing here can be folded.',
   'reason.nothingToUnfold': 'Nothing here is folded.',

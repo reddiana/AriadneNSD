@@ -7,7 +7,9 @@ import type { EditorState } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import type { PutSpot } from '../model/tree-place';
 import { spotKinds, spotOf } from '../model/tree-place';
-import { diagramOf, selectBlock } from '../state/selection';
+import { diagramOf, foldPath, selectBlock, selectFold, selectRange } from '../state/selection';
+import { ownerOf } from '../model/container-tree';
+import { screenIdIn } from '../model/shown-index';
 import type { Applies } from './spec';
 import { spec } from './spec';
 import type { Diagram, Id, Side, View } from '@ariadne-nsd/core';
@@ -106,7 +108,15 @@ export function callPutting(ctx: CommandContext) {
     if (!filled.ok) {
       return;
     }
-    session.commit({ ...filled, touched: [diagram, ...filled.touched] }, created);
+    const call = filled.touched.at(-1);
+    if (call === undefined) {
+      return;
+    }
+    // Closing the name of the new Method selects the call in it, as for a dropped block (XM4).
+    session.commit(
+      { ...filled, touched: [diagram, ...filled.touched] },
+      { edit: 'created', extracted: { call, count: 0 } },
+    );
   };
 
   return { pickMethod, putCall, putCallInNewMethod };
@@ -226,6 +236,17 @@ export function callCommands(ctx: CommandContext) {
       : { reason: 'reason.callHasMethod' };
   };
 
+  /** Whether Method 만들기 applies: a call by a written name that has a name (UX CB15). */
+  const makeMethodApplies = (state: EditorState): Applies => {
+    const found = selectedNamedCall(state);
+    if (!('value' in found)) {
+      return found.reason;
+    }
+    const block = index().blocks.get(found.value)?.block;
+    const name = block === undefined ? '' : session.callName(block);
+    return headName({ kind: 'method', text: name }) === '' ? 'reason.noCallName' : true;
+  };
+
   /** Whether the selection is one call block calling by a written name. */
   const isNamedCall = (state: EditorState): boolean => 'value' in selectedNamedCall(state);
 
@@ -239,7 +260,7 @@ export function callCommands(ctx: CommandContext) {
 
   const makeMethodSpec = spec('call.makeMethod', {
     edits: true,
-    when: (state) => appliesIf(selectedNamedCall(state)),
+    when: makeMethodApplies,
     run: (state) => {
       const found = selectedNamedCall(state);
       if ('value' in found) {
@@ -359,6 +380,22 @@ export function callCommands(ctx: CommandContext) {
   });
 
   /**
+   * What a fold region shown in an opened call is in its Method: the region the Method has on the
+   * same blocks (UX CB9), or those blocks, since the one shown is this place's own (UX CB14).
+   */
+  const methodRegion = (selection: Extract<Selection, { kind: 'fold' }>): Selection | null => {
+    const node = session.tree().nodes.get(screenIdIn(foldPath(selection), selection.fold));
+    const seq = node === undefined ? null : (ownerOf(node)?.seq ?? null);
+    const first = seq?.blocks[node?.lo ?? 0]?.id;
+    const last = seq?.blocks[node?.hi ?? 0]?.id;
+    if (seq === null || first === undefined || last === undefined) {
+      return null;
+    }
+    const own = seq.folds.find((fold) => fold.first === first && fold.last === last);
+    return own === undefined ? selectRange(index(), first, last) : selectFold(own.id, []);
+  };
+
+  /**
    * `gd` (08-keymap): from a call block to the header of the Method it calls; from a block shown
    * in an opened call to the Method's own block (interaction rules "호출 블록 펴 보기"). On a
    * call by a written name it makes the Method first (Method 만들기, UX CB15).
@@ -369,12 +406,9 @@ export function callCommands(ctx: CommandContext) {
     if (selection?.kind === 'peek') {
       return { value: selectBlock(ix, selection.focus) };
     }
-    if (
-      selection?.kind === 'fold' &&
-      selection.path !== undefined &&
-      ix.folds.has(selection.fold)
-    ) {
-      return { value: { kind: 'fold', fold: selection.fold } };
+    if (selection?.kind === 'fold' && foldPath(selection).length > 0) {
+      const own = methodRegion(selection);
+      return own === null ? { reason: 'reason.selectCall' } : { value: own };
     }
     const found = selectedCall(state);
     if (!('value' in found)) {
@@ -391,7 +425,7 @@ export function callCommands(ctx: CommandContext) {
     edits: false,
     when: (state) => {
       if (isNamedCall(state)) {
-        return state.readOnly ? 'reason.readOnly' : true;
+        return state.readOnly ? 'reason.readOnly' : makeMethodApplies(state);
       }
       return appliesIf(goToTarget(state));
     },

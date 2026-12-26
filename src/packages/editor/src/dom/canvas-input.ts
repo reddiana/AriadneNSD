@@ -9,11 +9,12 @@ import { hitTest, selectionOfHit } from '../input/hit-test';
 import { strokeOf } from '../input/keys';
 import { ancestorsOf, isUnlabeledBranch } from '../model/doc-index';
 import { hasFurther } from '../navigation/navigate';
+import { extendTo } from '../navigation/extend-selection';
 import { toShown } from '../navigation/shown-selection';
 import type { EditorSession } from '../session/session';
 import type { EditField } from '../state/editor-state';
 import type { Selection } from '../state/selection';
-import { extendPeekTo, extendTo, foldPath, selectedBlocks } from '../state/selection';
+import { foldPath, selectedBlocks } from '../state/selection';
 import type { CanvasDrag } from './canvas-drag';
 import { dragThreshold } from './canvas-drag';
 import type { InlineEditor } from './inline-editor';
@@ -328,8 +329,8 @@ export class CanvasInput {
       this.host.run('view.fold.toggle');
       return;
     }
-    // Blocks, folded rows (UX DF4) and fold regions (M87 F2) of the model are dragged; blocks and
-    // the blocks shown in an opened call widen a range with Shift.
+    // Blocks, folded rows (UX DF4) and fold regions (M87 F2) of the model are dragged. With Shift
+    // a press widens the range to what it is on.
     const fold =
       clicked?.kind === 'fold' && foldPath(clicked).length === 0 && index.folds.has(clicked.fold)
         ? clicked.fold
@@ -344,11 +345,8 @@ export class CanvasInput {
       isModelBlock &&
       selected.length > 1 &&
       ancestorsOf(index, hit.block).some((id) => selected.includes(id));
-    if (event.shiftKey && isModelBlock) {
-      this.session.select(extendTo(index, state.selection, hit.block));
-    } else if (event.shiftKey && clicked?.kind === 'peek') {
-      // Inside an opened call block the range widens the same way, at that call path.
-      this.session.select(extendPeekTo(index, state.selection, clicked));
+    if (event.shiftKey && clicked !== null) {
+      this.session.select(extendTo(this.session.tree(), state.selection, clicked));
     } else if (!isInRange) {
       this.session.select(clicked);
     }
@@ -382,9 +380,16 @@ export class CanvasInput {
     const press = this.press;
     if (press !== null && press.pointerId === event.pointerId) {
       const distance = Math.hypot(event.clientX - press.x, event.clientY - press.y);
-      if (distance > dragThreshold && !this.session.state.readOnly) {
-        // The press becomes the drag.
-        if (press.block !== null) {
+      if (distance > dragThreshold) {
+        // The press becomes the drag. In a document that is view only it is refused, once.
+        const isDraggable = press.block !== null || press.fold !== null || press.row !== null;
+        if (this.session.state.readOnly) {
+          if (!isDraggable) {
+            return;
+          }
+          this.press = null;
+          this.session.notify('reason.readOnly', 'warn');
+        } else if (press.block !== null) {
           this.press = null;
           drag.startBlocksDrag(press.block, event);
         } else if (press.fold !== null) {

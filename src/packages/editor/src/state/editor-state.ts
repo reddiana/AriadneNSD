@@ -78,10 +78,10 @@ export type EditorState = {
   readonly redo: ReadonlyArray<Doc>;
   readonly selection: Selection | null;
   /**
-   * After the selection is cleared, a move key starts here (interaction rules 2): a block, or a
-   * diagram whose header was selected.
+   * After the selection is cleared, a move key selects this again (interaction rules 2): the
+   * thing that was selected, or the focus block of a range.
    */
-  readonly lastSelected: Id | null;
+  readonly lastSelected: Selection | null;
   readonly editing: Editing | null;
   /** Changed since the last save (the unsaved mark ●). */
   readonly dirty: boolean;
@@ -111,34 +111,28 @@ export function clampZoom(zoom: number): number {
   return Math.min(zoomRange.max, Math.max(zoomRange.min, stepped));
 }
 
-/** The block a selection leaves behind for "start here next time" when it is cleared. */
-function rememberedBlock(selection: Selection | null): Id | null {
-  if (selection === null) {
-    return null;
-  }
-  switch (selection.kind) {
-    case 'blocks':
-      return selection.focus;
-    case 'missingDefault':
-      return selection.block;
-    case 'head':
-      // A move key after clearing starts at this header again.
-      return selection.diagram;
-    case 'branchLabel':
-    case 'fold':
-    case 'peek':
-      return null;
-  }
+/** What a selection leaves behind for "start here next time": a range leaves its focus block. */
+function remembered(selection: Selection): Selection {
+  return selection.kind === 'blocks' || selection.kind === 'peek'
+    ? { ...selection, anchor: selection.focus }
+    : selection;
+}
+
+/** Whether a selection can be widened to a range: blocks or a fold region (R-EDIT-05). */
+export function isRangeable(selection: Selection | null): boolean {
+  return selection?.kind === 'blocks' || selection?.kind === 'peek' || selection?.kind === 'fold';
 }
 
 /** Changes the selection only. Clearing it remembers where it was. */
 export function withSelection(state: EditorState, selection: Selection | null): EditorState {
-  const remembered = rememberedBlock(state.selection);
   return {
     ...state,
     selection,
-    lastSelected: selection === null && remembered !== null ? remembered : state.lastSelected,
-    mode: selection?.kind === 'blocks' || selection?.kind === 'peek' ? state.mode : 'normal',
+    lastSelected:
+      selection === null && state.selection !== null
+        ? remembered(state.selection)
+        : state.lastSelected,
+    mode: isRangeable(selection) ? state.mode : 'normal',
   };
 }
 

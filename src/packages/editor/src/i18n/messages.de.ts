@@ -222,6 +222,8 @@ export const german: Readonly<Record<MessageKey, string>> = {
     'Das würde das Ende eines anderen Faltbereichs überschneiden. Wählen Sie innerhalb davon oder den ganzen Bereich.',
   'reason.notCallable':
     'Zu diesem Aufruf gibt es in diesem Dokument keine Methode, daher lässt er sich weder öffnen noch ersetzen.',
+  'reason.noCallName':
+    'Dieser Aufruf hat noch keinen Namen, daher lässt sich keine Method anlegen. Geben Sie zuerst den Namen ein.',
   'reason.emptyCallName':
     'Ein Aufruf braucht einen Namen. Der vorherige Name wurde wiederhergestellt.',
   'reason.nothingToFold': 'Hier gibt es nichts zum Einklappen.',

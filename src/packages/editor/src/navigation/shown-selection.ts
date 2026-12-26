@@ -25,14 +25,6 @@ export function visibleId(shown: ShownIndex, id: Id): Id | null {
   return shown.hiddenBy.get(id) ?? null;
 }
 
-/** The place a move key starts from when nothing is selected: the last selected, as shown. */
-export function shownLastSelected(shown: ShownIndex, last: Id | null): Id | null {
-  if (last === null || shown.index.diagrams.has(last)) {
-    return last;
-  }
-  return visibleId(shown, last);
-}
-
 /** A model selection as a selection of the shown tree, or `null` when nothing of it is shown. */
 export function toShown(
   shown: ShownIndex,

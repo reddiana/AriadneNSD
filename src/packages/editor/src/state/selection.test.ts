@@ -12,8 +12,6 @@ import {
 import { indexDoc } from '../model/doc-index';
 import {
   diagramOf,
-  extendBy,
-  extendTo,
   focusBlock,
   selectBlock,
   selectRange,
@@ -34,27 +32,6 @@ const content = contentOf(
 const index = indexDoc(content);
 
 describe('selection (03-editor 2)', () => {
-  it('T-0264 · R-EDIT-05 (ADR-0008): Shift+click deeper widens to the nearest common sequence', () => {
-    const widened = extendTo(index, selectBlock(index, 'a'), 'c');
-    expect(selectedBlocks(index, widened)).toEqual(['a', 'w1']);
-    const across = extendTo(index, selectBlock(index, 'e'), 'f');
-    expect(selectedBlocks(index, across)).toEqual(['b1']);
-  });
-
-  it('T-0265 · R-EDIT-05: Shift+click in another diagram selects only that block', () => {
-    expect(extendTo(index, selectBlock(index, 'a'), 'z')).toEqual(selectBlock(index, 'z'));
-  });
-
-  it('T-0266 · R-EDIT-05: Shift+Down stays under one parent', () => {
-    const one = extendBy(index, selectBlock(index, 'c'), 'down');
-    expect(selectedBlocks(index, one)).toEqual(['c', 'd']);
-    expect(extendBy(index, one, 'down')).toBeNull();
-    expect(selectedBlocks(index, extendBy(index, selectBlock(index, 'w1'), 'up'))).toEqual([
-      'a',
-      'w1',
-    ]);
-  });
-
   it('T-0267: 03-editor 2: a selection whose ids are gone is dropped', () => {
     const later = indexDoc(contentOf([proc('a')]));
     expect(validSelection(later, selectBlock(index, 'c'))).toBeNull();
@@ -106,20 +83,5 @@ describe('selection (03-editor 2)', () => {
     expect(focusBlock(index, { kind: 'branchLabel', branch: 'r1' })).toBe('b1');
     expect(focusBlock(index, { kind: 'missingDefault', block: 'b1' })).toBe('b1');
     expect(focusBlock(index, { kind: 'head', diagram: 'd2' })).toBeNull();
-  });
-
-  it('T-0679 · R-EDIT-05: Shift+click from a selection that is not a block range selects only that block', () => {
-    expect(extendTo(index, null, 'c')).toEqual(selectBlock(index, 'c'));
-    expect(extendTo(index, { kind: 'branchLabel', branch: 'r1' }, 'c')).toEqual(
-      selectBlock(index, 'c'),
-    );
-    const gone = {
-      kind: 'blocks',
-      seq: { owner: 'd1', slot: 'body' },
-      anchor: 'x',
-      focus: 'x',
-    } as const;
-    expect(extendTo(index, gone, 'c')).toEqual(selectBlock(index, 'c'));
-    expect(extendBy(index, { kind: 'head', diagram: 'd1' }, 'down')).toBeNull();
   });
 });

@@ -128,7 +128,7 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'places.sides': 'Ort',
   'places.computer': 'Dateien auf diesem Computer',
   'places.browser': 'Dieser Browser',
-  'places.computerOpenLead': 'Eine .ns.svg- oder .ns-Datei auf diesem Computer öffnen.',
+  'places.computerOpenLead': 'Eine .ns.svg-, .ns- oder .nsd-Datei auf diesem Computer öffnen.',
   'places.chooseFile': 'Datei auswählen…',
   'places.computerSaveLead': 'Als .ns.svg-Datei auf diesem Computer speichern.',
   'places.computerDownloadLead':

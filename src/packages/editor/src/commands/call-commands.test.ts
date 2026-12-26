@@ -926,6 +926,54 @@ describe('Method 만들기 (R-EDIT-26, UX CB15)', () => {
   });
 });
 
+describe('what gd and Method 만들기 say and where they go', () => {
+  it('T-3564 · BUG-32 · UX CB9: gd on a fold region of an opened call goes to the region of the Method, or to its blocks when the Method has none there', () => {
+    const engine = testEngine(sample());
+    openCall(engine, 'c1');
+    const [site] = engine.session.index().siteFolds.keys();
+    engine.select(selectFold(site ?? '', ['c1']));
+    engine.keys('g', 'd');
+    expect(engine.session.state.selection).toEqual(selectFold('f1', []));
+
+    // The Method's own region goes: the one at the call site stays (UX CB14).
+    engine.run('fold.remove');
+    engine.select(selectFold(site ?? '', ['c1']));
+    engine.keys('g', 'd');
+    expect(engine.session.state.selection?.kind).toBe('blocks');
+    expect(selectedBlocks(engine.session.index(), engine.session.state.selection)).toEqual([
+      'p6',
+      'p7',
+    ]);
+  });
+
+  it('T-3565 · BUG-35: a call without a name yet cannot make a Method, and says the name is missing', () => {
+    const base = contentOf([
+      {
+        id: 'n0',
+        kind: 'call',
+        target: { kind: 'named', name: '' },
+        args: '',
+        result: '',
+        siteFolds: [],
+      },
+    ]);
+    const engine = testEngine(base);
+    select(engine, 'n0');
+    for (const run of [
+      () => {
+        engine.keys('g', 'd');
+      },
+      () => {
+        engine.run('call.makeMethod');
+      },
+    ]) {
+      run();
+      expect(notice(engine)).toBe('reason.noCallName');
+      expect(engine.content()).toBe(base);
+    }
+  });
+});
+
 describe('Method 풀어 넣고 지우기', () => {
   /** d1: p1, c1 → d2, c3 → d2. d2: Method "m(x)" { p6, p7 } with f1 on p6..p7. d3: Method "free". */
   const callers = (): Content => {

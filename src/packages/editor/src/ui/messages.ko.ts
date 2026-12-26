@@ -126,7 +126,7 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'places.sides': '어디에서',
   'places.computer': '이 컴퓨터의 파일',
   'places.browser': '이 브라우저',
-  'places.computerOpenLead': '이 컴퓨터의 .ns.svg · .ns 파일을 엽니다.',
+  'places.computerOpenLead': '이 컴퓨터의 .ns.svg · .ns · .nsd 파일을 엽니다.',
   'places.chooseFile': '파일 고르기…',
   'places.computerSaveLead': '이 컴퓨터에 .ns.svg 파일로 저장합니다.',
   'places.computerDownloadLead':

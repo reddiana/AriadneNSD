@@ -3,7 +3,7 @@
 import type { Id, Path, Target } from '@ariadne-nsd/core';
 
 import type { DocIndex } from '../model/doc-index';
-import { ancestorsOf, placeOf, seqOfBlock } from '../model/doc-index';
+import { placeOf, seqOfBlock } from '../model/doc-index';
 import type { ShownIndex } from '../model/shown-index';
 import { screenIdIn } from '../model/shown-index';
 
@@ -284,92 +284,4 @@ export function focusBlock(index: DocIndex, selection: Selection | null): Id | n
     case 'peek':
       return null;
   }
-}
-
-/**
- * Widens a selection to also hold block `to` (03-editor 2.1, ADR-0008). Shift+click uses it;
- * Shift+↑ ↓ use `extendBy`. The two blocks' ancestor lists are compared; the nearest sequence
- * that holds an ancestor of both gives the two ends. Blocks in different diagrams: only `to` is
- * selected.
- */
-export function extendTo(index: DocIndex, selection: Selection | null, to: Id): Selection {
-  const from = selection?.kind === 'blocks' ? selection.anchor : null;
-  if (from === null || !index.blocks.has(from)) {
-    return selectBlock(index, to);
-  }
-  if (placeOf(index, from).diagram !== placeOf(index, to).diagram) {
-    return selectBlock(index, to);
-  }
-  const toAncestors = ancestorsOf(index, to);
-  for (const a of ancestorsOf(index, from)) {
-    const owner = placeOf(index, a).owner;
-    const b = toAncestors.find((id) => placeOf(index, id).owner === owner);
-    if (b !== undefined) {
-      return selectRange(index, a, b);
-    }
-  }
-  return selectBlock(index, to);
-}
-
-/**
- * Widens a selection inside an opened call block to also hold `to`, a selection made there by a
- * click (Shift+click, interaction rules "여러 블록 선택"). It works as `extendTo` within the
- * called Method when both are at the same call path; otherwise only `to` is selected.
- */
-export function extendPeekTo(
-  index: DocIndex,
-  selection: Selection | null,
-  to: Selection,
-): Selection {
-  if (
-    to.kind !== 'peek' ||
-    selection?.kind !== 'peek' ||
-    !samePath(selection.path, to.path) ||
-    !index.blocks.has(selection.anchor) ||
-    !index.blocks.has(to.focus)
-  ) {
-    return to;
-  }
-  const toAncestors = ancestorsOf(index, to.focus);
-  for (const a of ancestorsOf(index, selection.anchor)) {
-    const owner = placeOf(index, a).owner;
-    const b = toAncestors.find((id) => placeOf(index, id).owner === owner);
-    if (b !== undefined) {
-      return { kind: 'peek', path: selection.path, anchor: a, focus: b };
-    }
-  }
-  return to;
-}
-
-function samePath(a: Path, b: Path): boolean {
-  return a.length === b.length && a.every((id, at) => id === b[at]);
-}
-
-/**
- * Moves the focus end of a block range one block up or down in its sequence (Shift+↑ ↓, `v`
- * then `j` `k`), also a range shown inside an opened call block. Returns `null` at the end of the
- * sequence: a range stays under one parent.
- */
-export function extendBy(
-  index: DocIndex,
-  selection: Selection | null,
-  direction: 'up' | 'down',
-): Selection | null {
-  if (selection?.kind !== 'blocks' && selection?.kind !== 'peek') {
-    return null;
-  }
-  if (!index.blocks.has(selection.focus)) {
-    return null;
-  }
-  const focus = placeOf(index, selection.focus);
-  const seq = seqOfBlock(index, selection.focus).seq;
-  const next = seq.blocks[focus.index + (direction === 'down' ? 1 : -1)];
-  if (next === undefined) {
-    return null;
-  }
-  if (selection.kind === 'peek') {
-    // A branch label selected is the If or Case itself once the range grows.
-    return { kind: 'peek', path: selection.path, anchor: selection.anchor, focus: next.id };
-  }
-  return { ...selection, focus: next.id };
 }

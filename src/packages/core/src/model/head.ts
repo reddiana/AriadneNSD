@@ -33,3 +33,20 @@ export function headParams(head: Head): string | null {
   const inside = close > open ? head.text.slice(open + 1, close) : head.text.slice(open + 1);
   return inside.trim() === '' ? null : inside.trim();
 }
+
+/** The empty parentheses a written call name can end with (`reset()`). */
+const emptyParentheses = /\(\s*\)$/;
+
+/**
+ * The written name of a call block that called a Method with this header, so that it goes on
+ * showing the same text (ADR-0049): the name, with `()` when it showed empty parentheses.
+ */
+export function writtenName(head: Head, args: string): string {
+  const name = headName(head);
+  return name !== '' && args === '' && head.text.includes('(') ? `${name}()` : name;
+}
+
+/** A written call name without the empty parentheses at its end: arguments bring their own. */
+export function bareCallName(name: string): string {
+  return name.replace(emptyParentheses, '').trim();
+}

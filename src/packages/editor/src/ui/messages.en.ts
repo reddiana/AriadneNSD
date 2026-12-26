@@ -125,7 +125,7 @@ export const en = {
   'places.sides': 'Where',
   'places.computer': 'Files on This Computer',
   'places.browser': 'This Browser',
-  'places.computerOpenLead': 'Open a .ns.svg or .ns file on this computer.',
+  'places.computerOpenLead': 'Open a .ns.svg, .ns or .nsd file on this computer.',
   'places.chooseFile': 'Choose a File…',
   'places.computerSaveLead': 'Save as a .ns.svg file on this computer.',
   'places.computerDownloadLead':

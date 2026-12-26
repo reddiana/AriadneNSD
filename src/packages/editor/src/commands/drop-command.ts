@@ -119,8 +119,8 @@ export function dropCommands(ctx: CommandContext) {
       return;
     }
     // The spot is a row of the table of places, put at as an insert or a paste is (C2). A drop
-    // on a branch label is always beside it on the right (UX BL5). What is dropped is selected,
-    // not the label of a new branch.
+    // on a branch label is always beside it on the right (UX BL5). A new block there opens the
+    // label of its new branch, as the insert commands do (UX UM2); dragged blocks stay selected.
     const { source, spot } = action;
     if (source.kind === 'newCall') {
       return runCall(spot, action.at);
@@ -132,7 +132,6 @@ export function dropCommands(ctx: CommandContext) {
         'after',
         (made, place, ids) => insertBlock(made, { ...place, kind, ids }),
         created,
-        'filled',
       );
       return;
     }

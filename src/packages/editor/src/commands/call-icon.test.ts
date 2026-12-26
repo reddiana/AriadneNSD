@@ -137,6 +137,27 @@ describe('the call block icon of the toolbar', () => {
     expect(engine.session.state.undo).toHaveLength(1);
   });
 
+  it('T-3563 · BUG-31: closing the name of that new Method selects the call block in it', async () => {
+    // An existing Method, a new one, and a written name.
+    for (const choice of [0, 1, 2]) {
+      const engine = testEngine(sample());
+      runDrop(engine.session, { kind: 'newMethodCall' });
+      engine.picker()?.choose(choice);
+      await engine.settle();
+      expect(engine.session.state.editing?.field.kind).toBe('head');
+      engine.session.commitEditing('outer');
+      const made = engine.content().diagrams.find((d) => d.head?.text === 'outer');
+      const block = made?.body.blocks[0];
+      expect(block?.kind).toBe('call');
+      expect(engine.session.state.selection).toMatchObject({
+        kind: 'blocks',
+        anchor: block?.id,
+        focus: block?.id,
+      });
+      expect(engine.session.state.undo).toHaveLength(1);
+    }
+  });
+
   it('T-2626: Esc on the list after a drop on the empty space makes no Method', async () => {
     const engine = testEngine(sample());
     const before = engine.content();

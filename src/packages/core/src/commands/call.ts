@@ -1,5 +1,5 @@
 // Commands on call blocks (01-model 1.5, 4.1 "호출", interaction rules "호출 블록").
-import { headName, headParams } from '../model/head';
+import { bareCallName, headName, headParams } from '../model/head';
 import type { Call, Content, Diagram, Id } from '../model/types';
 import { done, fail, failWith, idsFor, unchanged } from './common';
 import { addDiagram, calls, checkHeadName, filledArgs } from './diagram';
@@ -52,6 +52,10 @@ export function editCall(content: Content, args: EditCallArgs): Result {
       return fail('emptyCallName', args.block);
     }
     target = name === target.name ? target : { kind: 'named', name };
+  }
+  // Written arguments bring their own parentheses, in place of the empty ones a name kept.
+  if (target.kind === 'named' && newArgs !== '' && bareCallName(target.name) !== target.name) {
+    target = { kind: 'named', name: bareCallName(target.name) };
   }
   if (newArgs === call.args && newResult === call.result && target === call.target) {
     return unchanged(content, [call.id]);
@@ -266,8 +270,9 @@ export function makeMethod(content: Content, args: MakeMethodArgs): Result {
   if (call.kind !== 'call' || call.target.kind !== 'named') {
     return fail('wrongKind', args.block);
   }
-  const name = call.target.name.trim();
-  const text = call.args.trim() === '' ? name : `${name}(${call.args})`;
+  const written = call.target.name.trim();
+  const name = bareCallName(written);
+  const text = call.args.trim() === '' ? written : `${name}(${call.args})`;
   const head = { kind: 'method', text } as const;
   const existing = content.diagrams.find(
     (d) => d.head?.kind === 'method' && headName(d.head) === headName(head),
@@ -292,7 +297,7 @@ export function makeMethod(content: Content, args: MakeMethodArgs): Result {
   const params = paramsOf(method);
   const linked: Id[] = [];
   next = mapCalls(next, (other) => {
-    if (other.target.kind !== 'named' || other.target.name.trim() !== name) {
+    if (other.target.kind !== 'named' || bareCallName(other.target.name) !== name) {
       return other;
     }
     linked.push(other.id);
