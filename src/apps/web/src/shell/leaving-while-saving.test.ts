@@ -404,7 +404,7 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     expect(a.state).toEqual({ text: savedFile('A'), writes: 0 });
   });
 
-  it('T-NEW1 · BUG-27: "Save" before another document opens leaves the tab lock with the one that opened', async () => {
+  it('T-3590 · BUG-27: "Save" before another document opens leaves the tab lock with the one that opened', async () => {
     const { shell, start, open, edit, editor, db, holdsLock } = setup(undefined, slowDb());
     const b = fileOf('b.ns.svg', savedFile('B'));
     const copy = fileOf('copy.ns.svg', '');
@@ -425,7 +425,7 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     expect(holdsLock(keyOf('copy.ns.svg'))).toBe(false);
   });
 
-  it('T-NEW2 · BUG-27: a save still running does not bring back a browser document deleted meanwhile', async () => {
+  it('T-3591 · BUG-27: a save still running does not bring back a browser document deleted meanwhile', async () => {
     const { shell, start, edit, editor, fonts, clock, db } = setup();
     const text = savedFile('Doc');
     await db.putDocument({ key: 'doc', name: 'Doc', text, savedAt: 1, size: text.length });
@@ -452,7 +452,7 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     expect((await db.backups()).map(({ snapshot }) => snapshot)).toEqual([latest]);
   });
 
-  it('T-NEW3 · BUG-27: a backup that cannot be read changes nothing: the open document keeps its own place', async () => {
+  it('T-3592 · BUG-27: a backup that cannot be read changes nothing: the open document keeps its own place', async () => {
     const { start, open, edit, editor, clock, db } = setup();
     const a = fileOf('a.ns.svg', savedFile('A'));
     const b = fileOf('b.ns.svg', savedFile('B'));
@@ -478,7 +478,7 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     expect(notice).toContain('b.ns.svg');
   });
 
-  it('T-NEW4 · BUG-27: Save As that ends after the same file was opened again leaves the backup of that one', async () => {
+  it('T-3593 · BUG-27: Save As that ends after the same file was opened again leaves the backup of that one', async () => {
     const { shell, start, open, edit, editor, fonts, clock, db } = setup();
     const a = fileOf('a.ns.svg', savedFile('A'));
     const copy = fileOf('copy.ns.svg', '');
@@ -508,7 +508,7 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     expect(backup?.handle).toBe(a.handle);
   });
 
-  it('T-NEW5 · BUG-27: opening the open file again right after an edit offers that edit', async () => {
+  it('T-3594 · BUG-27: opening the open file again right after an edit offers that edit', async () => {
     const { start, open, edit, editor } = setup();
     const a = fileOf('a.ns.svg', savedFile('A'));
     await start();
@@ -571,7 +571,7 @@ describe('a share link’s document right after "Edit" (BUG-28)', () => {
     expect(await db.backups()).toEqual([]);
   });
 
-  it('T-NEW6 · BUG-28: "Edit" while Save As from view mode is still running ends up saved', async () => {
+  it('T-3595 · BUG-28: "Edit" while Save As from view mode is still running ends up saved', async () => {
     const { shell, start, editor, fonts, db } = setup(await link());
     const copy = fileOf('copy.ns.svg', '');
     Object.assign(window, { showSaveFilePicker: () => Promise.resolve(copy.handle) });

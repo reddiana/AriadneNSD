@@ -263,11 +263,11 @@ updated: 2026-12-26
 	- Obsidian: 저장이 끝나기 전에 탭이 다른 파일로 바뀌면 그 파일에 썼습니다(편집 없이 `Ctrl`+`S`를 누른 직후. 편집이 있으면 탭이 저장을 기다림)
 - **E2E T-0002 · T-0022:** 가끔 빈 문서가 저장되던 원인으로 봅니다. 두 테스트는 "새로"를 클릭한 뒤 새 문서가 보이기를 기다리지 않아, 화면에 남은 앞 그림을 다시 연 그림으로 보고 `Ctrl`+`S`를 누를 수 있었습니다. 그때가 빈 새 문서가 보이는 순간이면 빈 문서가 다시 연 파일에 써집니다. 이 순서를 T-3547로 재현했습니다(브라우저에서 흔들린 실행 자체를 잡은 것은 아님). 두 테스트도 새 문서를 기다리게 고쳤습니다
 - **고친 곳:** `packages/editor/src/create-editor.ts`의 `writeShown`(내용과 쓸 곳을 함께 잡음), `apps/web/src/shell/opening.ts`의 `switchTo`(셸과 편집기를 한 번에 바꿈), `apps/web/src/shell/status.ts`의 `onWritten` · `settleLeftBackup` · `autosaveOnce`, `tab-lock.ts`의 `rename`, `browser-documents.ts`의 `writeBrowser`(저장 중에 삭제한 브라우저 문서를 되살리지 않음), `apps/obsidian/src/ns-view.ts`(언제나 자기 파일에 씀) → [[03-editor#6.3 자동 저장과 로컬 백업은 셸이 담당한다]], [[06-web#2. 로컬 백업과 자동 저장]]
-- **회귀 테스트:** T-3537 · T-3539(단위, `packages/editor/src/create-editor.test.ts`), T-3538(단위, `apps/obsidian/src/ns-view.test.ts`), T-3541 ~ T-3547(진짜 편집기와 웹 셸, `apps/web/src/shell/leaving-while-saving.test.ts`)
+- **회귀 테스트:** T-3537 · T-3539(단위, `packages/editor/src/create-editor.test.ts`), T-3538(단위, `apps/obsidian/src/ns-view.test.ts`), T-3541 ~ T-3547 · T-3590 ~ T-3594(진짜 편집기와 웹 셸, `apps/web/src/shell/leaving-while-saving.test.ts`)
 
 ## BUG-28
 
 - **찾은 사람:** Claude(2026-12-26, UX 문서와 코드의 대조, `diary/assets/2026-12-26-ux-docs-mismatch-list.md`의 C1). 어떻게 할지는 메인테이너가 정함 → [[ux-decisions#UM2. 문서와 코드를 대조하며 나온 물음 여덟|UM2]]
 - **원인:** 편집하기는 주소창의 링크를 지우는데, 문서는 첫 편집 전까지 저장됨으로 남아 로컬 백업이 없었습니다. 같은 까닭으로 다른 문서를 열 때 확인도 요청하지 않았습니다
 - **고친 곳:** 편집하기를 클릭하면 바로 저장 안 됨으로 하고 로컬 백업을 씁니다. `apps/web/src/shell/share-view.ts`의 `startEditing`, `EditorHandle.markUnsaved`. 보기 모드에서 이미 다른 이름으로 저장한 문서는 그대로 저장됨입니다
-- **회귀 테스트:** T-3540(단위, `packages/editor/src/create-editor.test.ts`), T-3548 · T-3549(진짜 편집기와 웹 셸, `apps/web/src/shell/leaving-while-saving.test.ts`)
+- **회귀 테스트:** T-3540(단위, `packages/editor/src/create-editor.test.ts`), T-3548 · T-3549 · T-3595(진짜 편집기와 웹 셸, `apps/web/src/shell/leaving-while-saving.test.ts`)
