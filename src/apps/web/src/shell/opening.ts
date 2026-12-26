@@ -3,7 +3,7 @@
 // (common candidate). File › Open…'s modal, the open dialog and drops below it are the web's.
 
 import type { Doc, OpenFailureReason } from '@ariadne-nsd/core';
-import { createDoc, openSvgFile } from '@ariadne-nsd/core';
+import { createDoc, openSvgFile, parseModelJson } from '@ariadne-nsd/core';
 import type * as NsdModule from '@ariadne-nsd/core/nsd';
 
 import type { DocStatus, PlaceSide } from '../editor-contract';
@@ -150,6 +150,8 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       return;
     }
     const key = knownKey ?? (await keyOf(origin, name));
+    // The file may be the open one: its last edits must be in the backup that is read now.
+    backup.flush();
     const saved = await db.backup(key);
     const restored = saved !== undefined && (await askRestore(name)) ? saved.snapshot : undefined;
     if (saved !== undefined && restored === undefined) {
@@ -180,6 +182,16 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     const { editor } = state;
     if (editor === null) {
       return;
+    }
+    if (restored !== undefined) {
+      // The one thing not checked yet. A backup that cannot be read changes nothing: otherwise the
+      // shell would go on with `next` while the editor keeps the current document (BUG-27).
+      const read = parseModelJson(restored, { locale: state.locale });
+      if (!read.ok) {
+        options.log(`Cannot restore ${next.name}: ${read.reason}: ${read.detail}`);
+        notices.show(text(openFailureMessage(read.reason), { name: next.name }), 'warn');
+        return;
+      }
     }
     // The current document stays on the screen, and in `state.store`, while the other tabs are
     // asked. From here to `editor.open` nothing waits: the store and the editor change together,

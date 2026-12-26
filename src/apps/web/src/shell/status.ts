@@ -133,11 +133,13 @@ export function createStatus(ctx: ShellContext, deps: StatusDeps): Status {
       // Not cancelled: edits made while it was being written are only on the screen (BUG-27).
       backup.poke();
       state.autosave.resume();
-      await db.deleteBackup(written.previousKey);
+      // All before the first wait: another document can open during it.
+      const deleting = [db.deleteBackup(written.previousKey)];
       if (written.key !== written.previousKey) {
-        await db.deleteBackup(written.key);
-        deps.lock.rename(written.key);
+        deleting.push(db.deleteBackup(written.key));
+        deps.lock.rename(written.previousKey, written.key);
       }
+      await Promise.all(deleting);
     } else {
       await settleLeftBackup(written);
     }
@@ -157,15 +159,16 @@ export function createStatus(ctx: ShellContext, deps: StatusDeps): Status {
   /**
    * A document was left while it was being written (BUG-27): its backup goes, unless it holds
    * edits made after that save began. Those stay, under the file the document is in now, so
-   * opening that file offers them. The timer, auto save and tab lock belong to the open document.
+   * opening that file offers them. The timer, auto save and tab lock belong to the open document,
+   * and so does the backup under its key (this file opened again, or its browser document deleted).
    */
   async function settleLeftBackup(written: Written): Promise<void> {
     const { previousKey, key, name, svg, handle } = written;
     const left = await db.backup(previousKey);
-    if (key !== previousKey) {
+    if (key !== previousKey && key !== state.store.key) {
       await db.deleteBackup(key);
     }
-    if (left === undefined) {
+    if (left === undefined || previousKey === state.store.key) {
       return;
     }
     if (left.snapshot === snapshotOf(svg)) {

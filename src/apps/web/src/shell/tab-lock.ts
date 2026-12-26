@@ -32,8 +32,11 @@ export type TabLock = {
   readonly claim: (key: string) => Promise<boolean>;
   /** Lets go of the current key (the document closes or the tab hides). */
   readonly release: () => void;
-  /** Moves an owned claim to a new key without asking (after "save as" to a new file). */
-  readonly rename: (key: string) => void;
+  /**
+   * Moves the claim of `previousKey` to a new key without asking (after "save as" to a new file).
+   * Nothing when this tab has gone on to claim another document meanwhile (BUG-27).
+   */
+  readonly rename: (previousKey: string, key: string) => void;
   readonly dispose: () => void;
 };
 
@@ -125,7 +128,10 @@ export function createTabLock(
       return false;
     },
     release,
-    rename(newKey) {
+    rename(previousKey, newKey) {
+      if (key !== previousKey) {
+        return;
+      }
       const owned = isOwner && key !== newKey ? key : null;
       key = newKey;
       isOwner = true;

@@ -15,6 +15,7 @@ import { createEditor } from '@ariadne-nsd/editor';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { browserDeflate, writeShareLink } from '../files/share-link';
+import type { BrowserDb } from '../storage/browser-db';
 import { memoryDb } from '../storage/browser-db';
 import { createSettingsStore } from '../storage/settings-store';
 import type { TabMessage } from './tab-lock';
@@ -127,8 +128,20 @@ afterEach(() => {
   Reflect.deleteProperty(window, 'showSaveFilePicker');
 });
 
-function setup(fragment?: string) {
-  const db = memoryDb();
+/** A database that answers a moment later, as IndexedDB does. */
+function slowDb(): BrowserDb {
+  const base = memoryDb();
+  const later = Object.entries(base).map(([name, method]) => [
+    name,
+    async (...args: unknown[]): Promise<unknown> => {
+      await new Promise((resolve) => setTimeout(resolve, 1));
+      return (method as (...given: unknown[]) => Promise<unknown>)(...args);
+    },
+  ]);
+  return Object.fromEntries(later) as BrowserDb;
+}
+
+function setup(fragment?: string, db = memoryDb()) {
   const clock = manualClock();
   const fonts = gate();
   const lockAnswer = gate();
@@ -390,6 +403,125 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     await settle();
     expect(a.state).toEqual({ text: savedFile('A'), writes: 0 });
   });
+
+  it('T-NEW1 · BUG-27: "Save" before another document opens leaves the tab lock with the one that opened', async () => {
+    const { shell, start, open, edit, editor, db, holdsLock } = setup(undefined, slowDb());
+    const b = fileOf('b.ns.svg', savedFile('B'));
+    const copy = fileOf('copy.ns.svg', '');
+    Object.assign(window, { showSaveFilePicker: () => Promise.resolve(copy.handle) });
+    await start();
+    edit();
+    await open(b);
+    // "Save it first?", then where: "Files on This Computer".
+    editor.chromeState().dialog?.answer('');
+    await settle();
+    shell.places.answer({ kind: 'computer' });
+    await settle();
+    await settle();
+    expect(editor.status().name).toBe('b.ns.svg');
+    const recent = await db.recentFiles();
+    const keyOf = (name: string) => recent.find((entry) => entry.name === name)?.key;
+    expect(holdsLock(keyOf('b.ns.svg'))).toBe(true);
+    expect(holdsLock(keyOf('copy.ns.svg'))).toBe(false);
+  });
+
+  it('T-NEW2 · BUG-27: a save still running does not bring back a browser document deleted meanwhile', async () => {
+    const { shell, start, edit, editor, fonts, clock, db } = setup();
+    const text = savedFile('Doc');
+    await db.putDocument({ key: 'doc', name: 'Doc', text, savedAt: 1, size: text.length });
+    await start();
+    editor.commands.run('file.open');
+    await settle();
+    shell.places.answer({ kind: 'open', key: 'doc' });
+    await settle();
+    expect(editor.status()).toMatchObject({ name: 'Doc', place: 'browser' });
+    edit();
+    const latest = editor.snapshot();
+    fonts.hold();
+    clock.advance(autosaveDelay);
+    const removing = shell.places.remove('doc');
+    await settle();
+    editor.chromeState().dialog?.answer('');
+    await removing;
+    clock.advance(backupDelay);
+    fonts.release();
+    await settle();
+    expect(await db.documents()).toEqual([]);
+    // It stays on the screen as an unsaved new document, with its backup.
+    expect(editor.status()).toMatchObject({ name: 'Doc.ns.svg', dirty: true });
+    expect((await db.backups()).map(({ snapshot }) => snapshot)).toEqual([latest]);
+  });
+
+  it('T-NEW3 · BUG-27: a backup that cannot be read changes nothing: the open document keeps its own place', async () => {
+    const { start, open, edit, editor, clock, db } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const b = fileOf('b.ns.svg', savedFile('B'));
+    await start();
+    await open(b);
+    const key = (await db.recentFiles())[0]?.key ?? '';
+    await open(a);
+    const unreadable = { key, name: 'b.ns.svg', snapshot: '{}', savedAt: 1, handle: b.handle };
+    await db.putBackup(unreadable);
+    await open(b);
+    editor.chromeState().dialog?.answer('');
+    await settle();
+    expect(editor.status().name).toBe('a.ns.svg');
+    const notice = editor.chromeState().notice?.message;
+    edit();
+    clock.advance(backupDelay);
+    await settle();
+    const backups = await db.backups();
+    expect(backups).toContainEqual(unreadable);
+    expect(backups.find(({ name }) => name === 'a.ns.svg')?.handle).toBe(a.handle);
+    await editor.save();
+    expect([gist(a.state.text), b.state.writes]).toEqual(['A while', 0]);
+    expect(notice).toContain('b.ns.svg');
+  });
+
+  it('T-NEW4 · BUG-27: Save As that ends after the same file was opened again leaves the backup of that one', async () => {
+    const { shell, start, open, edit, editor, fonts, clock, db } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const copy = fileOf('copy.ns.svg', '');
+    Object.assign(window, { showSaveFilePicker: () => Promise.resolve(copy.handle) });
+    await start();
+    await open(a);
+    edit();
+    fonts.hold();
+    editor.commands.run('file.saveAs');
+    await settle();
+    await open(a);
+    // "Restore them?"
+    editor.chromeState().dialog?.answer('');
+    await settle();
+    edit();
+    const latest = editor.snapshot();
+    clock.advance(backupDelay);
+    fonts.release();
+    await settle();
+    shell.places.answer({ kind: 'computer' });
+    await settle();
+    expect(gist(copy.state.text)).toBe('A while');
+    expect(editor.status()).toMatchObject({ name: 'a.ns.svg', dirty: true });
+    const [backup, ...others] = await db.backups();
+    expect(others).toEqual([]);
+    expect(backup).toMatchObject({ name: 'a.ns.svg', snapshot: latest });
+    expect(backup?.handle).toBe(a.handle);
+  });
+
+  it('T-NEW5 · BUG-27: opening the open file again right after an edit offers that edit', async () => {
+    const { start, open, edit, editor } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    await start();
+    await open(a);
+    edit();
+    const latest = editor.snapshot();
+    await open(a);
+    expect(editor.chromeState().dialog?.message).toContain('a.ns.svg');
+    editor.chromeState().dialog?.answer('');
+    await settle();
+    expect(editor.status()).toMatchObject({ name: 'a.ns.svg', dirty: true });
+    expect(editor.snapshot()).toBe(latest);
+  });
 });
 
 describe('a share link’s document right after "Edit" (BUG-28)', () => {
@@ -436,6 +568,25 @@ describe('a share link’s document right after "Edit" (BUG-28)', () => {
     shell.startEditing();
     await settle();
     expect(editor.status()).toMatchObject({ name: 'copy.ns.svg', dirty: false, readOnly: false });
+    expect(await db.backups()).toEqual([]);
+  });
+
+  it('T-NEW6 · BUG-28: "Edit" while Save As from view mode is still running ends up saved', async () => {
+    const { shell, start, editor, fonts, db } = setup(await link());
+    const copy = fileOf('copy.ns.svg', '');
+    Object.assign(window, { showSaveFilePicker: () => Promise.resolve(copy.handle) });
+    await start();
+    fonts.hold();
+    editor.commands.run('file.saveAs');
+    await settle();
+    shell.startEditing();
+    await settle();
+    fonts.release();
+    await settle();
+    shell.places.answer({ kind: 'computer' });
+    await settle();
+    expect(gist(copy.state.text)).toBe('Shared process');
+    expect(editor.status()).toMatchObject({ name: 'copy.ns.svg', dirty: false });
     expect(await db.backups()).toEqual([]);
   });
 });

@@ -40,6 +40,15 @@ function fileOf(doc: Doc): string {
   return assembleSvgFile({ doc, drawing: renderDoc(doc).svg, fonts: [] });
 }
 
+/** A local backup the shell can read: a new document whose diagram has the header `head`. */
+function snapshotNamed(head: string): string {
+  const diagrams = newDoc.content.diagrams.map((diagram) => ({
+    ...diagram,
+    head: { kind: 'method' as const, text: head },
+  }));
+  return serializeModelJson({ ...newDoc, content: { ...newDoc.content, diagrams } });
+}
+
 /** An editor that only keeps the status, enough to drive the shell. */
 type FakeEditor = EditorHandle & {
   edit: () => void;
@@ -474,17 +483,17 @@ describe('web shell', () => {
 
   it('T-0349 · R-WEB-03: at start, offers to restore the newest backup and opens it as unsaved', async () => {
     const db = memoryDb();
-    await db.putBackup({ key: 'old', name: 'a.ns.svg', snapshot: '{"a":1}', savedAt: 1 });
-    await db.putBackup({ key: 'new', name: 'b.ns.svg', snapshot: '{"b":2}', savedAt: 2 });
+    await db.putBackup({ key: 'old', name: 'a.ns.svg', snapshot: snapshotNamed('a'), savedAt: 1 });
+    await db.putBackup({ key: 'new', name: 'b.ns.svg', snapshot: snapshotNamed('b'), savedAt: 2 });
     const { shell, editor } = setup({ db });
     await shell.start(editor);
-    expect(editor.opened.at(-1)?.restored).toBe('{"b":2}');
+    expect(editor.opened.at(-1)?.restored).toBe(snapshotNamed('b'));
     expect(editor.status()).toMatchObject({ name: 'b.ns.svg', dirty: true });
   });
 
   it('T-0350 · R-WEB-03: a declined restore removes that backup', async () => {
     const db = memoryDb();
-    await db.putBackup({ key: 'old', name: 'a.ns.svg', snapshot: '{"a":1}', savedAt: 1 });
+    await db.putBackup({ key: 'old', name: 'a.ns.svg', snapshot: snapshotNamed('a'), savedAt: 1 });
     const { shell, editor } = setup({ db, confirm: false });
     await shell.start(editor);
     expect(editor.opened.at(-1)?.restored).toBeUndefined();
@@ -648,7 +657,7 @@ describe('web shell: opening', () => {
     await shell.openFile(new File([savedFile], 'if.ns.svg'));
     const [entry] = await db.recentFiles();
     const key = entry?.key ?? '';
-    await db.putBackup({ key, name: 'if.ns.svg', snapshot: '{"x":1}', savedAt: 5 });
+    await db.putBackup({ key, name: 'if.ns.svg', snapshot: snapshotNamed('x'), savedAt: 5 });
     await shell.newDocument();
     await shell.openFile(new File([savedFile], 'if.ns.svg'));
     // Declined: the backup is removed, and the recent entry keeps its key.
@@ -660,11 +669,17 @@ describe('web shell: opening', () => {
   it('T-0697 · R-WEB-03: a restored backup with a file handle keeps writing to that file', async () => {
     const db = memoryDb();
     const { handle, state } = fakeHandle('h.ns.svg', '');
-    await db.putBackup({ key: 'k', name: 'h.ns.svg', snapshot: '{"h":1}', savedAt: 1, handle });
+    await db.putBackup({
+      key: 'k',
+      name: 'h.ns.svg',
+      snapshot: snapshotNamed('h'),
+      savedAt: 1,
+      handle,
+    });
     const { shell, editor } = setup({ db, canWriteInPlace: true });
     await shell.start(editor);
     expect(editor.opened.at(-1)?.store.name).toBe('h.ns.svg');
-    expect(editor.opened.at(-1)?.restored).toBe('{"h":1}');
+    expect(editor.opened.at(-1)?.restored).toBe(snapshotNamed('h'));
     expect(await editor.save()).toEqual({ ok: true, name: 'h.ns.svg' });
     expect(state.text).toBe(savedFile);
   });
@@ -677,7 +692,7 @@ describe('web shell: opening', () => {
       usedAt: 1,
       source: { kind: 'copy', text: savedFile },
     });
-    await db.putBackup({ key: 'c', name: 'c.ns.svg', snapshot: '{"c":1}', savedAt: 1 });
+    await db.putBackup({ key: 'c', name: 'c.ns.svg', snapshot: snapshotNamed('c'), savedAt: 1 });
     const { shell, editor } = setup({ db });
     await shell.start(editor);
     expect(editor.opened.at(-1)?.store.name).toBe('c.ns.svg');
@@ -1098,7 +1113,7 @@ describe('web shell: share links and view mode (R-WEB-05, R-WEB-06)', () => {
 
   it('T-0896 · BUG-18: opens the link at start in view mode, as a new document, without asking to restore', async () => {
     const db = memoryDb();
-    await db.putBackup({ key: 'old', name: 'a.ns.svg', snapshot: '{"a":1}', savedAt: 1 });
+    await db.putBackup({ key: 'old', name: 'a.ns.svg', snapshot: snapshotNamed('a'), savedAt: 1 });
     const { shell, editor } = setup({ db });
     const heard: boolean[] = [];
     shell.onViewMode((isViewing) => heard.push(isViewing));
@@ -1139,7 +1154,7 @@ describe('web shell: share links and view mode (R-WEB-05, R-WEB-06)', () => {
 
   it('T-0898: a damaged link at start says why and starts as usual', async () => {
     const db = memoryDb();
-    await db.putBackup({ key: 'old', name: 'a.ns.svg', snapshot: '{"a":1}', savedAt: 1 });
+    await db.putBackup({ key: 'old', name: 'a.ns.svg', snapshot: snapshotNamed('a'), savedAt: 1 });
     const { shell, editor, logs } = setup({ db });
     const heard: boolean[] = [];
     shell.onViewMode((isViewing) => heard.push(isViewing));
@@ -1151,7 +1166,7 @@ describe('web shell: share links and view mode (R-WEB-05, R-WEB-06)', () => {
     );
     expect(editor.confirmed[1]?.message).toMatch(/Restore them\?$/);
     expect(logs.some((line) => line.startsWith('Cannot open the share link: damaged'))).toBe(true);
-    expect(editor.opened.at(-1)?.restored).toBe('{"a":1}');
+    expect(editor.opened.at(-1)?.restored).toBe(snapshotNamed('a'));
     expect(shell.isViewing()).toBe(false);
     expect(heard).toEqual([false]);
   });
@@ -1588,10 +1603,15 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
   it('T-0956 · R-WEB-03: the backup of a browser document is restored as that browser document', async () => {
     const db = memoryDb();
     await db.putDocument(browserDocument('b1', 'Merge Sort'));
-    await db.putBackup({ key: 'b1', name: 'Merge Sort', snapshot: '{"edited":1}', savedAt: 5 });
+    await db.putBackup({
+      key: 'b1',
+      name: 'Merge Sort',
+      snapshot: snapshotNamed('edited'),
+      savedAt: 5,
+    });
     const { shell, editor } = setup({ db, confirm: true });
     await shell.start(editor);
-    expect(editor.opened.at(-1)?.restored).toBe('{"edited":1}');
+    expect(editor.opened.at(-1)?.restored).toBe(snapshotNamed('edited'));
     expect(editor.opened.at(-1)?.store.place).toBe('browser');
   });
 

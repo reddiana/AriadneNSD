@@ -257,9 +257,12 @@ updated: 2026-12-26
 	- 웹 셸은 문서를 바꿀 때 탭 잠금의 응답(최대 150ms)을 기다리는 동안 이미 새 문서의 자리를 가리켰습니다. 그 사이 앞 문서를 편집하면 백업이 앞 내용에 새 파일의 핸들을 달고 남아, 복원해 저장하면 새 파일을 덮어쓸 수 있었습니다
 	- 앞 문서의 저장이 늦게 끝나면 지금 연 문서의 백업 타이머를 취소하고, 다른 이름으로 저장이었으면 탭 잠금도 앞 문서로 옮겼습니다. 저장을 시작한 뒤 앞 문서에 더한 편집의 백업은 지웠습니다
 	- 문서를 바꾸지 않아도, 저장하는 사이에 더한 편집은 다음 편집 때까지 백업이 없었습니다
+	- 새 문서를 "저장"하고 다른 문서를 열 때, 새 문서의 탭 잠금이 먼저 저장한 파일로 되돌아갔습니다. 연 문서를 다른 탭에서도 편집할 수 있었습니다
+	- 읽을 수 없는 백업을 복원하려 하면 셸만 새 문서로 넘어가, 화면에 남은 앞 문서의 백업이 새 문서의 키로 들어갔습니다
+	- 편집하고 0.5초 안에 같은 파일을 다시 열면 그 편집을 복원할지 묻지 않았습니다
 	- Obsidian: 저장이 끝나기 전에 탭이 다른 파일로 바뀌면 그 파일에 썼습니다(편집 없이 `Ctrl`+`S`를 누른 직후. 편집이 있으면 탭이 저장을 기다림)
 - **E2E T-0002 · T-0022:** 가끔 빈 문서가 저장되던 원인으로 봅니다. 두 테스트는 "새로"를 클릭한 뒤 새 문서가 보이기를 기다리지 않아, 화면에 남은 앞 그림을 다시 연 그림으로 보고 `Ctrl`+`S`를 누를 수 있었습니다. 그때가 빈 새 문서가 보이는 순간이면 빈 문서가 다시 연 파일에 써집니다. 이 순서를 T-3547로 재현했습니다(브라우저에서 흔들린 실행 자체를 잡은 것은 아님). 두 테스트도 새 문서를 기다리게 고쳤습니다
-- **고친 곳:** `packages/editor/src/create-editor.ts`의 `writeShown`(내용과 쓸 곳을 함께 잡음), `apps/web/src/shell/opening.ts`의 `switchTo`(셸과 편집기를 한 번에 바꿈), `apps/web/src/shell/status.ts`의 `onWritten` · `settleLeftBackup` · `autosaveOnce`, `apps/obsidian/src/ns-view.ts`(언제나 자기 파일에 씀) → [[03-editor#6.3 자동 저장과 로컬 백업은 셸이 담당한다]], [[06-web#2. 로컬 백업과 자동 저장]]
+- **고친 곳:** `packages/editor/src/create-editor.ts`의 `writeShown`(내용과 쓸 곳을 함께 잡음), `apps/web/src/shell/opening.ts`의 `switchTo`(셸과 편집기를 한 번에 바꿈), `apps/web/src/shell/status.ts`의 `onWritten` · `settleLeftBackup` · `autosaveOnce`, `tab-lock.ts`의 `rename`, `browser-documents.ts`의 `writeBrowser`(저장 중에 삭제한 브라우저 문서를 되살리지 않음), `apps/obsidian/src/ns-view.ts`(언제나 자기 파일에 씀) → [[03-editor#6.3 자동 저장과 로컬 백업은 셸이 담당한다]], [[06-web#2. 로컬 백업과 자동 저장]]
 - **회귀 테스트:** T-3537 · T-3539(단위, `packages/editor/src/create-editor.test.ts`), T-3538(단위, `apps/obsidian/src/ns-view.test.ts`), T-3541 ~ T-3547(진짜 편집기와 웹 셸, `apps/web/src/shell/leaving-while-saving.test.ts`)
 
 ## BUG-28

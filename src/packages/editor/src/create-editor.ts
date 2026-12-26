@@ -364,11 +364,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
    * shell may open another document meanwhile, so the place is taken together with the content,
    * before the wait (BUG-27). Only the document that was written becomes saved.
    */
-  const writeShown = async (
-    write: (target: DocumentStore, svg: string) => Promise<WriteResult>,
-    isQuiet: boolean,
-  ): Promise<WriteResult> => {
-    const isViewOnly = session.state.readOnly;
+  const writeShown = async (how: 'save' | 'saveAs'): Promise<WriteResult> => {
     const target = store;
     const shown = shownCount;
     const saved = await serialize();
@@ -376,11 +372,14 @@ export function createEditor(options: EditorOptions): EditorHandle {
       // The same place shows a newer content (changed outside): the old one must not replace it.
       return { ok: false, reason: 'cancelled', detail: 'the document was replaced' };
     }
-    const result = await write(target, saved.svg);
-    if (result.ok && shown === shownCount && !isViewOnly) {
+    const result = await (how === 'save'
+      ? target.write(saved.svg)
+      : target.writeAs(saved.svg, target.name));
+    // A copy of a view-only document leaves its mark alone, unless it became editable meanwhile.
+    if (result.ok && shown === shownCount && (how === 'save' || !session.state.readOnly)) {
       session.markSaved(saved.doc);
     }
-    tellWrite(result, isQuiet);
+    tellWrite(result, how === 'save');
     emitStatus();
     return result;
   };
@@ -388,10 +387,9 @@ export function createEditor(options: EditorOptions): EditorHandle {
     if (session.state.readOnly) {
       return { ok: false, reason: 'denied', detail: 'view only' };
     }
-    return writeShown((target, svg) => target.write(svg), true);
+    return writeShown('save');
   };
-  const saveAs = (): Promise<WriteResult> =>
-    writeShown((target, svg) => target.writeAs(svg, target.name), false);
+  const saveAs = (): Promise<WriteResult> => writeShown('saveAs');
 
   for (const spec of editorCommands({
     session,
