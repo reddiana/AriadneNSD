@@ -1,6 +1,6 @@
 // What a call block's fields and name are, read from the lookup tables of the content.
 import type { Block } from '@ariadne-nsd/core';
-import { headName, headParams } from '@ariadne-nsd/core';
+import { headParams, writtenName } from '@ariadne-nsd/core';
 
 import type { DocIndex } from '../model/doc-index';
 import type { CallPart } from '../state/editor-state';
@@ -21,7 +21,7 @@ export function callParts(index: DocIndex, block: Block): ReadonlyArray<CallPart
   return head !== null && headParams(head) !== null ? ['args', 'result'] : ['result'];
 }
 
-/** The name a call block shows now, without the "no name" word (empty then). */
+/** The name a call block shows now, with the empty parentheses it shows and without the "no name" word (empty then). */
 export function callName(index: DocIndex, block: Block): string {
   if (block.kind !== 'call') {
     return '';
@@ -30,7 +30,7 @@ export function callName(index: DocIndex, block: Block): string {
   switch (target.kind) {
     case 'local': {
       const head = index.diagrams.get(target.diagram)?.head ?? null;
-      return head === null ? '' : headName(head);
+      return head === null ? '' : writtenName(head, block.args);
     }
     case 'named':
       return target.name;

@@ -8,7 +8,8 @@ import type { Settings } from '@ariadne-nsd/core';
 
 import type { LocalizedSpec } from '../examples/build-example';
 import { buildExample } from '../examples/build-example';
-import type { ExampleInfo, ExampleText } from '../examples/examples';
+import type { ExampleText } from '../examples/example-list';
+import type { ExampleInfo } from '../examples/examples';
 import { examples } from '../examples/examples';
 import { aStar } from './a-star';
 import { bfs } from './bfs';

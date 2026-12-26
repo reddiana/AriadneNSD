@@ -7,7 +7,6 @@ import {
   contentIds,
   createDoc,
   drawingMessage,
-  headName,
   parseId,
   parseModelJson,
   serializeModelJson,
@@ -252,7 +251,7 @@ export function clipFromJson(json: string): Clip | null {
 }
 
 /**
- * The names of the Methods a clip's call blocks call, by Method id (`clipToJson`,
+ * The header texts of the Methods a clip's call blocks call, by Method id (`clipToJson`,
  * `diagramToJson`).
  */
 export function clipNamesFromJson(json: string): ReadonlyMap<Id, string> {
@@ -261,7 +260,7 @@ export function clipNamesFromJson(json: string): ReadonlyMap<Id, string> {
   if (opened.ok) {
     for (const diagram of opened.value.doc.content.diagrams.slice(1)) {
       if (diagram.head?.kind === 'method') {
-        names.set(diagram.id, headName(diagram.head));
+        names.set(diagram.id, diagram.head.text);
       }
     }
   }

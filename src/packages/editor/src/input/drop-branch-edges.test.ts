@@ -192,6 +192,19 @@ describe('the edges of a branch label (M101 Q1)', () => {
     }
   });
 
+  it('T-3562 · R-EDIT-11: after a drop on an edge the same field is open as after the key', () => {
+    for (const kind of ['process', 'exit', 'if', 'case', 'while', 'parallel'] as const) {
+      const keyed = caseEngine();
+      const dropped = caseEngine();
+      byKey(keyed, 'a1', kind, 'after');
+      drop(rightOf(dropped, 'a1', newBlock(kind)), dropped);
+      const { editing, selection } = dropped.session.state;
+      expect(editing?.field.kind, kind).toBe('branchLabel');
+      expect(editing?.field).toEqual(keyed.session.state.editing?.field);
+      expect(selection).toEqual(keyed.session.state.selection);
+    }
+  });
+
   it('T-2514: a control block goes into the new branch, it does not wrap anything', () => {
     const engine = caseEngine();
     drop(rightOf(engine, 'a1', newBlock('while')), engine);

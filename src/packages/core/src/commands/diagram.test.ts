@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { callText } from '../layout/call-text';
 import { createIdGenerator } from '../model/id';
+import type { Content } from '../model/types';
+import { editCall, makeMethod } from './call';
 import {
   defaultHeadName,
   deleteDiagram,
@@ -384,5 +387,65 @@ describe('empty parentheses receive nothing (R-BLK-07, UX CB18)', () => {
     expect(blockOf(emptied.content, 'b1')).toEqual(call('b1', 'd2', '', 'r'));
     const added = runOk(editHead, content, { diagram: 'd3', text: 'swap()' });
     expect(blockOf(added.content, 'b2')).toBe(blockOf(content, 'b2'));
+  });
+});
+
+describe('a call block whose Method went away keeps what it showed (ADR-0049)', () => {
+  const content = contentWith(
+    diagram('d1', event('Main'), [
+      call('b1', 'd2'),
+      call('b2', 'd3', 'x'),
+      call('b3', { kind: 'named', name: 'reset' }),
+    ]),
+    diagram('d2', method('reset()'), [proc('b4')]),
+    diagram('d3', method('log(x)'), [proc('b5')]),
+  );
+  const shown = (from: Content, id: string): string => {
+    const block = blockOf(from, id);
+    if (block.kind !== 'call') {
+      throw new Error('not a call');
+    }
+    const diagrams = new Map(from.diagrams.map((each) => [each.id, each]));
+    return callText({ locale: 'en', resultSymbol: '←', diagrams }, block);
+  };
+
+  it('T-3566 · BUG-34 · R-BLK-08: deleting the Method or removing its header keeps the empty parentheses', () => {
+    expect(shown(content, 'b1')).toBe('reset()');
+    const deleted = runOk(deleteDiagram, content, { diagram: 'd2' }).content;
+    expect(shown(deleted, 'b1')).toBe('reset()');
+    const headless = runOk(setHead, content, { diagram: 'd2', kind: null }).content;
+    expect(shown(headless, 'b1')).toBe('reset()');
+    // Arguments already show the parentheses.
+    const other = runOk(deleteDiagram, content, { diagram: 'd3' }).content;
+    expect(blockOf(other, 'b2')).toMatchObject({ target: { kind: 'named', name: 'log' } });
+    expect(shown(other, 'b2')).toBe('log(x)');
+  });
+
+  it('T-3567 · BUG-34 · R-EDIT-26: arguments written later take the place of the empty parentheses, and making the Method again gives reset() back', () => {
+    const deleted = runOk(deleteDiagram, content, { diagram: 'd2' }).content;
+    const written = runOk(editCall, deleted, { block: 'b1', args: 'now' }).content;
+    expect(shown(written, 'b1')).toBe('reset(now)');
+
+    const made = runOk(makeMethod, deleted, {
+      block: 'b1',
+      ids: createIdGenerator(deleted),
+    }).content;
+    expect(made.diagrams.at(-1)?.head).toEqual(method('reset()'));
+    // The other call of that name, written without parentheses, calls it too.
+    for (const id of ['b1', 'b3']) {
+      expect(blockOf(made, id)).toMatchObject({ target: { kind: 'local' } });
+      expect(shown(made, id)).toBe('reset()');
+    }
+  });
+
+  it('T-3582 · BUG-34 · R-BLK-08: only the first arguments take the place of the empty parentheses, and no name is left empty', () => {
+    const named = (name: string, args = '') =>
+      contentWith(diagram('d1', event('Main'), [{ ...call('b1', { kind: 'named', name }), args }]));
+    // Parentheses alone are the name.
+    const alone = runOk(editCall, named('()'), { block: 'b1', args: 'x' }).content;
+    expect(blockOf(alone, 'b1')).toMatchObject({ target: { name: '()' }, args: 'x' });
+    // A name that has its own parentheses beside arguments stays as it is written.
+    const result = runOk(editCall, named('make()', 'x'), { block: 'b1', result: 'y' }).content;
+    expect(blockOf(result, 'b1')).toMatchObject({ target: { name: 'make()' }, result: 'y' });
   });
 });

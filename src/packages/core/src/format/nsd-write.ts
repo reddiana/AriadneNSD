@@ -2,7 +2,7 @@
 // writes it. Folds, view state and the other diagrams are not written. The model's `←` is written
 // as Structorizer's `<-`.
 import { isEmptyBlock } from '../model/block-kinds';
-import { headName } from '../model/head';
+import { bareCallName, headName } from '../model/head';
 import type { Block, Branch, Content, Seq, Try } from '../model/types';
 import { encodeCommaText, escapeAttribute } from './comma-text';
 
@@ -222,7 +222,9 @@ function writeBranchOrPlaceholder(
 /** `result <- name(args)`, or `name(args)` without a result. */
 function callText(content: Content, block: Extract<Block, { readonly kind: 'call' }>): string {
   const name =
-    block.target.kind === 'named' ? block.target.name : localName(content, block.target.diagram);
+    block.target.kind === 'named'
+      ? bareCallName(block.target.name)
+      : localName(content, block.target.diagram);
   const call = `${name}(${block.args})`;
   return block.result === '' ? call : `${block.result} <- ${call}`;
 }

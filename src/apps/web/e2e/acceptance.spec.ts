@@ -110,6 +110,8 @@ test.describe('in-memory files (Chromium: File System Access)', () => {
     const drawn = await page.locator('.ans-document').innerHTML();
 
     await command(page, 'file.new').click();
+    // Until then the drawing on the screen is still the old one, not the reopened file's.
+    await expect(drawnText(page, 'read x')).toHaveCount(0);
     await command(page, 'file.open').click();
     await onThisComputer(page);
     await expect(drawnText(page, 'read x')).toBeVisible();
@@ -612,6 +614,8 @@ test.describe('downloads (Firefox and Safari: no File System Access)', () => {
     const first = await readFile(await (await downloading).path(), 'utf8');
 
     await command(page, 'file.new').click();
+    // Until then the drawing on the screen is still the old one, not the reopened file's.
+    await expect(drawnText(page, 'download')).toHaveCount(0);
     const choosing = page.waitForEvent('filechooser');
     await command(page, 'file.open').click();
     await onThisComputer(page);

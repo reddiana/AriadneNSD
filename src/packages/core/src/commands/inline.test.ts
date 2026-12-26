@@ -308,4 +308,29 @@ describe('pasting call blocks with the names of their Methods', () => {
       target: { kind: 'named', name: 'merge' },
     });
   });
+
+  it('T-3568 · BUG-34: paste: a call that showed empty parentheses keeps them', () => {
+    const other = contentWith(diagram('d1', null, [proc('b1')]));
+    const result = runOk(paste, other, {
+      to: 'b1',
+      side: 'after',
+      clip: { blocks: [call('b9', 'd5')], folds: [] },
+      names: new Map([['d5', 'reset()']]),
+    });
+    const [, pasted] = result.content.diagrams[0]?.body.blocks ?? [];
+    expect(pasted).toMatchObject({ target: { kind: 'named', name: 'reset()' } });
+    const known = contentWith(
+      diagram('d1', null, [proc('b1')]),
+      diagram('d2', method('reset(x)'), [proc('b2')]),
+    );
+    const found = runOk(paste, known, {
+      to: 'b1',
+      side: 'after',
+      clip: { blocks: [call('b9', 'd5')], folds: [] },
+      names: new Map([['d5', 'reset()']]),
+    });
+    expect(found.content.diagrams[0]?.body.blocks[1]).toMatchObject({
+      target: { kind: 'local', diagram: 'd2' },
+    });
+  });
 });

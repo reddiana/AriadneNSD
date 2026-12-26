@@ -13,12 +13,14 @@ import type { Opening } from './opening';
 import { siteRootPath } from './address-locale';
 import type { Leave, NewStore, ShellContext } from './shell-context';
 import { appName } from './shell-context';
+import type { Debounce } from './timers';
 
 /** A document read from a share link or a pasted text, with its file name. */
 export type SharedDocument = { doc: Doc; name: string };
 
 export type ShareViewDeps = Pick<Opening, 'switchTo' | 'mayLeave'> & {
   readonly newStore: NewStore;
+  readonly backup: Debounce;
 };
 
 export type ShareView = {
@@ -162,6 +164,14 @@ export function createShareView(ctx: ShellContext, deps: ShareViewDeps): ShareVi
     state.isReadOnly = false;
     state.readOnlyReason = undefined;
     editor.setReadOnly(false);
+    if (state.store.isNew) {
+      // The link has left the address bar, so the document is only on the screen (UX UM2, BUG-28):
+      // unsaved, and in the backup at once, for a reload right after. (Save As in view mode has
+      // already put it somewhere.)
+      editor.markUnsaved();
+      deps.backup.poke();
+      deps.backup.flush();
+    }
   }
 
   return {

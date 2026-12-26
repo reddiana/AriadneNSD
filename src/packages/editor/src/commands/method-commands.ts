@@ -3,6 +3,7 @@ import type { CommandSpec } from '../contracts';
 import { message } from '../i18n/messages';
 import type { EditorSession } from '../session/session';
 import { created, keep } from '../session/session';
+import type { EditorState } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { diagramOf } from '../state/selection';
 import { always, commandTitle, spec } from './spec';
@@ -15,8 +16,11 @@ import {
   setHead,
 } from '@ariadne-nsd/core';
 import type { Found, CommandContext } from './command-helpers';
-import { afterDelete, isKeyArg, appliesIf, headAction } from './command-helpers';
+import { afterDelete, appliesIf, headAction, isArrangedByHand, isKeyArg } from './command-helpers';
 import { blocksOf, rows, take } from './command-table';
+
+/** How far one press of a width key goes, in drawing px (UX UM2). */
+const widthStep = 8;
 
 export function methodCommands(ctx: CommandContext) {
   const { deps, session, index, content } = ctx;
@@ -173,6 +177,34 @@ export function methodCommands(ctx: CommandContext) {
     context: ['head'],
   });
 
+  // The width by key (UX UM2, M121): 8 px at a time from the width it is drawn with.
+  const drawnWidthOf = (state: EditorState): { diagram: Id; width: number } | null => {
+    const diagram = diagramOf(index(), state.selection);
+    const drawn = state.layout.diagrams.find((each) => each.id === diagram);
+    return drawn === undefined ? null : { diagram: drawn.id, width: Math.round(drawn.box.width) };
+  };
+  const widthSpec = (id: string, step: number, order: number): CommandSpec =>
+    spec(id, {
+      edits: true,
+      when: (state) => {
+        const drawn = drawnWidthOf(state);
+        if (drawn === null) {
+          return 'reason.nothingSelected';
+        }
+        const smallest = session.smallestDiagramWidth(drawn.diagram) ?? 0;
+        return step < 0 && drawn.width <= smallest ? 'reason.narrowestWidth' : true;
+      },
+      run: (state) => {
+        const drawn = drawnWidthOf(state);
+        if (drawn !== null) {
+          const smallest = session.smallestDiagramWidth(drawn.diagram) ?? 0;
+          session.commitDiagramWidth(drawn.diagram, Math.max(smallest, drawn.width + step));
+        }
+      },
+      menu: { menu: 'diagram', group: 6, order },
+      context: ['head'],
+    });
+
   // The automatic width again (UX LT3): what a double click on the width handle does.
   const autoWidthSpec = spec('diagram.autoWidth', {
     edits: true,
@@ -189,19 +221,30 @@ export function methodCommands(ctx: CommandContext) {
         session.commitDiagramWidth(diagram, null);
       }
     },
-    menu: { menu: 'diagram', group: 6, order: 4 },
+    menu: { menu: 'diagram', group: 6, order: 6 },
+    context: ['head'],
+  });
+
+  // Arranged by hand from here on (UX UM2, M121): every diagram stays where it is drawn, and
+  // Alt+arrows move the selected one.
+  const manualArrangeSpec = spec('diagram.manualArrange', {
+    edits: true,
+    when: () => (isArrangedByHand(content()) ? 'reason.manualArrange' : true),
+    run: () => {
+      session.arrangeByHand();
+    },
+    menu: { menu: 'diagram', group: 6, order: 7 },
     context: ['head'],
   });
 
   // The automatic arrangement again (UX DG1): every place of every diagram is taken away.
   const autoArrangeSpec = spec('diagram.autoArrange', {
     edits: true,
-    when: () =>
-      content().diagrams.some((each) => each.position !== undefined) ? true : 'reason.autoArrange',
+    when: () => (isArrangedByHand(content()) ? true : 'reason.autoArrange'),
     run: () => {
       session.commit(clearDiagramPositions(content()), keep);
     },
-    menu: { menu: 'diagram', group: 6, order: 5 },
+    menu: { menu: 'diagram', group: 6, order: 8 },
     context: ['head'],
   });
 
@@ -213,7 +256,10 @@ export function methodCommands(ctx: CommandContext) {
     newDiagramSpec('event', 'diagram.newEvent', 1),
     newDiagramSpec('method', 'diagram.newMethod', 2),
     deleteDiagramSpec,
+    widthSpec('diagram.narrower', -widthStep, 4),
+    widthSpec('diagram.wider', widthStep, 5),
     autoWidthSpec,
+    manualArrangeSpec,
     autoArrangeSpec,
   ];
 

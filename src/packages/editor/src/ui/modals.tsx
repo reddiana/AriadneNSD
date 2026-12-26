@@ -360,7 +360,7 @@ export function WhatsNewModal({ onClose }: { readonly onClose: () => void }): Re
 
 /**
  * A shell's question (03-editor 6 addition): "Restore last time's changes?" or a file name.
- * Enter answers with the confirm button, Esc and the close button cancel.
+ * Enter answers with the confirm button; Esc and the close button close it without an answer.
  */
 export function DialogModal({ dialog }: { readonly dialog: Dialog }): ReactElement {
   const { format, text } = useChrome();
@@ -386,7 +386,9 @@ export function DialogModal({ dialog }: { readonly dialog: Dialog }): ReactEleme
   return (
     <Modal
       title={dialog.title === undefined ? text('dialog.label') : format(dialog.title)}
-      onClose={cancel}
+      onClose={() => {
+        dialog.dismiss();
+      }}
     >
       <form
         className="ans-dialog"

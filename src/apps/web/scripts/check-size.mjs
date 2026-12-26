@@ -13,7 +13,8 @@
 // 250 KB, about 6% over that. On 2026-12-06 the .nsd import and export, the Try block and ADR-0060
 // took it to 249.6 KB; instead of raising the budget, code the first screen does not use left the
 // first download (ADR-0061: the gallery, the subsetter, the .nsd reader and writer): 231.3 KB,
-// about 7.5% under the budget. It was 540 KB before (450 KB at the first
+// about 7.5% under the budget. On 2026-12-26 it was 250.1 KB, and the examples' diagrams left it the
+// same way (only their names are in it): 242.6 KB, about 3% under. It was 540 KB before (450 KB at the first
 // build, 2026-11-01). The design has no number for the web bundle yet; raise it on purpose, in
 // the commit that needs more.
 import { readdirSync, readFileSync } from 'node:fs';

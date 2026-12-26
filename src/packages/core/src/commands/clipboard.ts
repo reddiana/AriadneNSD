@@ -1,7 +1,17 @@
 import { withChildSeqs } from '../model/block-kinds';
 import type { IdGenerator } from '../model/id';
-import { headName } from '../model/head';
-import type { Block, CallTarget, Content, Diagram, FoldMark, Head, Id, Seq } from '../model/types';
+import { headName, writtenName } from '../model/head';
+import type {
+  Block,
+  Call,
+  CallTarget,
+  Content,
+  Diagram,
+  FoldMark,
+  Head,
+  Id,
+  Seq,
+} from '../model/types';
 import { done, fail, failWith, idsFor, isReason, resolveTarget } from './common';
 import { insertDiagramAt } from './diagram';
 import { deleteBlocks } from './delete';
@@ -51,8 +61,8 @@ export type PasteArgs = WithIds &
     /** As in `InsertBlockArgs`. */
     readonly besideEmpty?: boolean;
     /**
-     * The names of the Methods the copied call blocks called, by Method id, as the clip remembers
-     * them (03-editor 3.3). With them a call block calls the Method of that name here, or loses
+     * The header texts of the Methods the copied call blocks called, by Method id, as the clip
+     * remembers them (03-editor 3.3). With them a call block calls the Method of that name here, or loses
      * its target keeping the name; without them it calls the Method with the same id.
      */
     readonly names?: ReadonlyMap<Id, string>;
@@ -106,8 +116,8 @@ export function pasteDiagram(content: Content, args: PasteDiagramArgs): Result {
   const ids = idsFor(content, args);
   const id = ids.next('diagram');
   const others = methodsOf(content, args.names);
-  const methods: Methods = (called) =>
-    called === source.id ? { kind: 'local', diagram: id } : others(called);
+  const methods: Methods = (called, callArgs) =>
+    called === source.id ? { kind: 'local', diagram: id } : others(called, callArgs);
   const head = freeHead(content, source.head);
   // The set width is content and goes with the copy (ADR-0065).
   const diagram: Diagram = {
@@ -143,7 +153,7 @@ function freeHead(content: Content, head: Head): Head {
  * call goes to the Method of the same name in this document (whatever its id), or calls by that
  * name (ADR-0049); without names, to the Method with the same id.
  */
-type Methods = (id: Id) => CallTarget;
+type Methods = (id: Id, args: string) => CallTarget;
 
 function methodsOf(content: Content, names: ReadonlyMap<Id, string> | undefined): Methods {
   const methods = content.diagrams.filter((diagram) => diagram.head?.kind === 'method');
@@ -153,13 +163,16 @@ function methodsOf(content: Content, names: ReadonlyMap<Id, string> | undefined)
     ),
   );
   const ids = new Set(methods.map((diagram) => diagram.id));
-  return (id) => {
-    const name = names?.get(id);
-    if (name === undefined) {
+  return (id, args) => {
+    const text = names?.get(id);
+    if (text === undefined) {
       return ids.has(id) ? { kind: 'local', diagram: id } : { kind: 'named', name: '' };
     }
-    const found = byName.get(name);
-    return found === undefined ? { kind: 'named', name } : { kind: 'local', diagram: found };
+    const head = { kind: 'method', text } as const;
+    const found = byName.get(headName(head));
+    return found === undefined
+      ? { kind: 'named', name: writtenName(head, args) }
+      : { kind: 'local', diagram: found };
   };
 }
 
@@ -211,7 +224,7 @@ function renewBlock(block: Block, ids: IdGenerator, methods: Methods): Block {
     return {
       ...block,
       id,
-      target: keepTarget(block.target, methods),
+      target: keepTarget(block, methods),
       siteFolds: block.siteFolds.map((fold) => ({ ...fold, id: ids.next('fold') })),
     };
   }
@@ -224,6 +237,7 @@ function renewBlock(block: Block, ids: IdGenerator, methods: Methods): Block {
 }
 
 /** A local target must name a Method of this document (invariant 6); otherwise it is named. */
-function keepTarget(target: CallTarget, methods: Methods): CallTarget {
-  return target.kind === 'local' ? methods(target.diagram) : target;
+function keepTarget(call: Pick<Call, 'target' | 'args'>, methods: Methods): CallTarget {
+  const { target, args } = call;
+  return target.kind === 'local' ? methods(target.diagram, args) : target;
 }

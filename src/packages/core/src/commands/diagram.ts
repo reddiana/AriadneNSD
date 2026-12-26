@@ -1,6 +1,6 @@
 // Commands on diagrams, headers and document settings (01-model 4.1 "다이어그램", "문서 설정").
 import { drawingMessage } from '../i18n/messages';
-import { headName, headParams } from '../model/head';
+import { headName, headParams, writtenName } from '../model/head';
 import { isDiagramWidth } from '../model/invariants';
 import type { IdGenerator } from '../model/id';
 import type { Call, Content, Diagram, Head, Id, Settings } from '../model/types';
@@ -91,7 +91,7 @@ export function setHead(content: Content, args: SetHeadArgs): Result {
     const touched: Id[] = [diagram.id];
     let next = replaceDiagram(content, diagram.id, { ...diagram, head: null });
     if (old?.kind === 'method') {
-      next = nameCalls(next, diagram.id, headName(old), touched);
+      next = nameCalls(next, diagram.id, old, touched);
     }
     return done(next, touched);
   }
@@ -152,7 +152,7 @@ export function deleteDiagram(content: Content, args: DeleteDiagramArgs): Result
     diagrams: content.diagrams.filter((d) => d.id !== diagram.id),
   };
   if (diagram.head?.kind === 'method') {
-    next = nameCalls(next, diagram.id, headName(diagram.head), touched);
+    next = nameCalls(next, diagram.id, diagram.head, touched);
   }
   return done(next, touched);
 }
@@ -416,13 +416,13 @@ function callersOf(content: Content, diagram: Id): ReadonlyArray<Id> {
  * Turns the call blocks calling `diagram` into calls by `name`, the name they showed (01-model
  * 1.5, ADR-0049). What they keep of an opened call site stays: it names nothing now.
  */
-function nameCalls(content: Content, diagram: Id, name: string, touched: Id[]): Content {
+function nameCalls(content: Content, diagram: Id, head: Head, touched: Id[]): Content {
   return mapCalls(content, (call) => {
     if (!calls(call, diagram)) {
       return call;
     }
     touched.push(call.id);
-    return { ...call, target: { kind: 'named', name } };
+    return { ...call, target: { kind: 'named', name: writtenName(head, call.args) } };
   });
 }
 

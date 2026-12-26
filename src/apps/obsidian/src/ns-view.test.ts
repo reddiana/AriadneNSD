@@ -27,7 +27,12 @@ afterEach(() => {
   notices.length = 0;
 });
 
-function setUp(text: string, stored: Record<string, unknown> = {}, example: Doc | null = null) {
+function setUp(
+  text: string,
+  stored: Record<string, unknown> = {},
+  example: Doc | null = null,
+  saveFonts = fonts,
+) {
   const vault = new FakeVault();
   const file = vault.add('d/flow.ns.svg', text);
   const leaf = new WorkspaceLeaf({ vault });
@@ -40,7 +45,7 @@ function setUp(text: string, stored: Record<string, unknown> = {}, example: Doc 
     onLocale: () => () => undefined,
     appearance: () => appearance,
     onAppearance: () => () => undefined,
-    fonts,
+    fonts: saveFonts,
     log: () => undefined,
     editorStarted: (handle) => started.push(handle),
     fileClosed: (closedFile) => {
@@ -157,6 +162,29 @@ describe('the NS diagram tab (04-obsidian-plugin 1 · 4)', () => {
     expect(view.handle?.status().dirty).toBe(true);
     expect(notices.join('\n')).toContain('flow.ns.svg');
     await view.onUnloadFile(viewFile);
+  });
+
+  it('T-3538 · BUG-27: a save still running when the tab shows another file writes its own file', async () => {
+    let loaded = (): void => undefined;
+    const loading = new Promise<void>((resolve) => {
+      loaded = resolve;
+    });
+    const { view, viewFile, vault, file } = setUp('', {}, null, async () => {
+      await loading;
+      return fonts();
+    });
+    await view.onLoadFile(viewFile);
+    // Ctrl+S without an edit: closing has nothing to save, so it does not wait for this one.
+    const saving = view.handle?.save();
+    await view.onUnloadFile(viewFile);
+    const next = vault.add('d/next.ns.svg', '');
+    (view as unknown as { file: TFile }).file = next;
+    await view.onLoadFile(next as unknown as ObsidianFile);
+    loaded();
+    expect(await saving).toEqual({ ok: true, name: 'flow.ns.svg' });
+    expect(vault.writes.map((write) => write.path)).toEqual([file.path]);
+    expect(vault.texts.get(next.path)).toBe('');
+    await view.onUnloadFile(next as unknown as ObsidianFile);
   });
 
   it('T-2950 · ADR-0063: the editor gets the plugin’s own version, the one in manifest.json, and Help has no What’s New', async () => {

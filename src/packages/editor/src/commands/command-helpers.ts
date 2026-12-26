@@ -247,16 +247,9 @@ export function selectTouched(content: Content, touched: ReadonlyArray<Id>): Sel
 
 /** The diagram to insert into when nothing is selected: the last used one, or the first. */
 export function currentDiagram(index: DocIndex, state: EditorState): Id | null {
-  const last = state.lastSelected;
-  if (last !== null) {
-    const place = index.blocks.get(last);
-    if (place !== undefined) {
-      return place.diagram;
-    }
-    if (index.diagrams.has(last)) {
-      // A header was selected last.
-      return last;
-    }
+  const last = diagramOf(index, state.lastSelected);
+  if (last !== null && index.diagrams.has(last)) {
+    return last;
   }
   return diagramOf(index, state.selection) ?? index.content.diagrams[0]?.id ?? null;
 }
@@ -489,4 +482,9 @@ export function commandContext(deps: CommandDeps): CommandContext {
     putAt,
     pasting: { pending: Promise.resolve() },
   };
+}
+
+/** Whether the diagrams are arranged by hand (UX DG1): one with a place is enough. */
+export function isArrangedByHand(content: Content): boolean {
+  return content.diagrams.some((each) => each.position !== undefined);
 }

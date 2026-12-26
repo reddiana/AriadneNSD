@@ -2,9 +2,10 @@
 // The examples modal's welcome with the front page introduction (UX SR2, layout W1): the shell
 // gives the introduction, the welcome shows it above the examples, the menu mode never does.
 import type { Locale } from '@ariadne-nsd/core';
-import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { loadExamples } from '../examples/load-examples';
 import { uiCommandIds } from './command-ids';
 import type { ExamplesHost } from './editor-app';
 import type { WelcomeIntro } from './examples-modal';
@@ -120,6 +121,27 @@ describe('the welcome with the front page introduction (UX SR2)', () => {
 });
 
 describe('the examples modal from the toolbar and Help (UX EX2 · EX3)', () => {
+  it('T-3586 · R-EDIT-25: without pictures of its own the modal draws every example, and with them it draws none', async () => {
+    renderApp(fakeEngine([]), { examples: host({ isFirstVisit: true }) });
+    // The cards have their names before the diagrams are there (ADR-0061).
+    expect(dialog().querySelectorAll('[data-example="raft"]')).toHaveLength(1);
+    await waitFor(() => {
+      expect(dialog().querySelectorAll('.ans-example-thumb > svg > rect')).toHaveLength(10);
+    });
+    cleanup();
+
+    const examples = {
+      ...host({ isFirstVisit: true }),
+      thumbnailUrl: (id: string) => `${id}.webp`,
+    };
+    renderApp(fakeEngine([]), { examples });
+    await act(async () => {
+      await loadExamples();
+    });
+    expect(dialog().querySelectorAll('.ans-example-thumb > img')).toHaveLength(10);
+    expect(dialog().querySelectorAll('.ans-example-thumb > svg')).toHaveLength(0);
+  });
+
   const leads: Readonly<Record<Locale, string>> = {
     en: 'An example opens as a new document. This document closes; a document opened from a file can be restored by opening that file again.',
     ko: '예제는 새 문서로 열립니다. 지금 문서는 닫힙니다. 파일로 연 문서는 그 파일을 다시 열면 복원할 수 있습니다.',

@@ -45,6 +45,8 @@ export type BrowserDb = {
   readonly document: (key: string) => Promise<BrowserDocument | undefined>;
   /** Adds or replaces a document. Unlike the other writes it says how it went (a full quota). */
   readonly putDocument: (document: BrowserDocument) => Promise<PutResult>;
+  /** Changes only the name, in one step, so a save at the same time keeps its text. */
+  readonly renameDocument: (key: string, name: string) => Promise<PutResult | 'missing'>;
   readonly deleteDocument: (key: string) => Promise<void>;
 };
 
@@ -118,6 +120,25 @@ export async function openBrowserDb(onError: (detail: string) => void): Promise<
         return isQuotaError(error) ? 'full' : 'failed';
       }
     },
+    renameDocument: async (key, name) => {
+      let result = 'missing' as 'ok' | 'missing';
+      try {
+        await commit(database, documentStore, (objects) => {
+          const reading = objects.get(key);
+          reading.onsuccess = () => {
+            const document = reading.result as BrowserDocument | undefined;
+            if (document !== undefined) {
+              result = 'ok';
+              objects.put({ ...document, name });
+            }
+          };
+        });
+        return result;
+      } catch (error) {
+        onError(`IndexedDB rename document failed: ${String(error)}`);
+        return isQuotaError(error) ? 'full' : 'failed';
+      }
+    },
     deleteDocument: (key) => guard('delete document', undefined, () => remove(documentStore, key)),
   };
 }
@@ -165,6 +186,14 @@ export function memoryDb(): BrowserDb {
     document: (key) => Promise.resolve(documents.get(key)),
     putDocument: (document) => {
       documents.set(document.key, document);
+      return Promise.resolve('ok');
+    },
+    renameDocument: (key, name) => {
+      const document = documents.get(key);
+      if (document === undefined) {
+        return Promise.resolve('missing');
+      }
+      documents.set(key, { ...document, name });
       return Promise.resolve('ok');
     },
     deleteDocument: (key) => {

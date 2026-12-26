@@ -68,7 +68,10 @@ export const english = {
   'command.diagram.newEvent': 'New Event Diagram',
   'command.diagram.newMethod': 'New Method Diagram',
   'command.diagram.delete': 'Delete Diagram',
+  'command.diagram.narrower': 'Make Narrower',
+  'command.diagram.wider': 'Make Wider',
   'command.diagram.autoWidth': 'Automatic Width',
+  'command.diagram.manualArrange': 'Manual Layout',
   'command.diagram.autoArrange': 'Auto Layout',
   'command.block.wrap.if': 'Wrap in If',
   'command.block.wrap.case': 'Wrap in Case',
@@ -179,10 +182,14 @@ export const english = {
   'reason.duplicateHeadName': 'Another header already has this name. Write another name.',
   'reason.methodHasCallers': 'Call blocks call this Method, so it cannot become an Event.',
   'reason.lastDiagram': 'This is the only diagram, so it cannot be deleted.',
+  'reason.narrowestWidth':
+    'The diagram cannot be narrower: every cell needs room for six characters.',
+  'reason.manualArrange':
+    'The diagrams are already placed by hand. Select a header and move it with Alt+arrow keys.',
   'reason.autoWidth':
-    'This diagram already has the automatic width. Drag its right edge to set one.',
+    'This diagram already has the automatic width. Press < or >, or drag its right edge, to set one.',
   'reason.autoArrange':
-    'The diagrams are already arranged automatically. Drag a diagram by its grip to place it yourself.',
+    'The diagrams are already arranged automatically. Drag a diagram by its grip or choose “Manual Layout” to place it yourself.',
   // Refusals: the editor's own.
   'reason.readOnly': 'View only: this document cannot be changed here.',
   'reason.nothingSelected': 'Select a block first.',
@@ -219,6 +226,8 @@ export const english = {
     'This would cross the end of another fold region. Select inside it, or all of it.',
   'reason.notCallable':
     'This call block calls nothing in this document, so it cannot be opened or replaced.',
+  'reason.noCallName':
+    'This call has no name yet, so there is no Method to make. Type its name first.',
   'reason.emptyCallName': 'A call needs a name. The name was put back.',
   'reason.nothingToFold': 'Nothing here can be folded.',
   'reason.nothingToUnfold': 'Nothing here is folded.',

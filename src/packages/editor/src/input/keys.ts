@@ -119,6 +119,9 @@ export const keyBindings: ReadonlyArray<KeyBinding> = [
   { keys: 'Alt+ArrowUp', command: 'edit.move.up' },
   { keys: 'Alt+l', command: 'edit.move.right' },
   { keys: 'Alt+ArrowRight', command: 'edit.move.right' },
+  // The width of the diagram that holds the selection (UX UM2).
+  { keys: '<', command: 'diagram.narrower' },
+  { keys: '>', command: 'diagram.wider' },
   // Clipboard and delete. On a header, dd removes the header (08-keymap).
   { keys: 'd d', command: 'diagram.removeHead', selection: 'head' },
   { keys: 'y y', command: 'edit.copy' },

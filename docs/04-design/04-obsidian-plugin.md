@@ -132,7 +132,7 @@ sequenceDiagram
 `DocumentStore`의 Obsidian 구현체(`src/vault-document-store.ts`)입니다. 이 문서를 볼트에서 읽고 씁니다 → [[0031-shell-interfaces|ADR-0031]]
 
 - **탭:** NS 다이어그램 탭은 Obsidian의 `FileView`(`src/ns-view.ts`)이고 파일 하나에 `editor` 하나다. 다른 파일을 보이면 앞 파일을 저장하고 `editor`를 버린 뒤 새로 만든다. 탭이 다른 창으로 옮겨 가면(`onWindowMigrated`) 그 창의 문서에도 캔버스의 CSS를 넣는다(`installStyles`).
-- **읽기 · 쓰기:** `vault.read` · `vault.modify`. 볼트에는 늘 쓸 수 있다(`canWriteInPlace: true`). 실패는 값(`WriteResult`)으로 돌려주고 Notice로 알린다.
+- **읽기 · 쓰기:** `vault.read` · `vault.modify`. 언제나 그 `editor`를 만든 파일에 쓴다. 탭이 이미 다른 파일을 보일 때 늦게 끝난 저장도 자기 파일에 들어간다 → [[defects#BUG-27|BUG-27]]. 볼트에는 늘 쓸 수 있다(`canWriteInPlace: true`). 실패는 값(`WriteResult`)으로 돌려주고 Notice로 알린다.
 - **저장 시점:** 편집이 멈추고 2초 뒤(웹의 자동 저장과 같은 값), 그리고 탭을 닫을 때 바로 저장한다. 저장은 겹치지 않는다(저장하는 동안의 편집은 그 저장이 끝난 뒤 다시). 환경 설정의 "자동 저장"을 끄면 탭을 닫을 때와 `Ctrl`+`S`로만 저장한다 → [[ux-decisions#OB3. 저장 시점|OB3]]
 - **다른 이름으로 저장:** 편집기의 입력 창으로 이름을 묻고 같은 폴더에 새 파일을 만든 뒤 탭이 그 파일로 옮겨 간다(옮길 때 다시 읽으므로 실행 취소 기록은 비워진다). 이름이 `.ns.svg`로 끝나지 않으면 붙인다. 같은 이름이 있으면 쓰지 않고 실패로 알린다.
 - **외부 변경:** 볼트의 `modify` 이벤트에서 탭이 마지막으로 쓰거나 읽은 내용과 다르면 바깥(git pull, 다른 도구, 동기화)의 변경이다. 저장하지 않은 편집이 없으면 새 내용으로 다시 연다. 있으면 다시 열지 않고 "여기서 저장하면 그 변경을 덮어쓴다"고 알린다.

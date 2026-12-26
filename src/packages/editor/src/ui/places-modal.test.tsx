@@ -278,6 +278,7 @@ describe('the place chip and the fourth button', () => {
           second: 'Save in Browser',
           answer: () => answers.push('answer'),
           answerOther: () => answers.push('other'),
+          dismiss: () => answers.push('dismissed'),
           answerSecond: () => answers.push('second'),
         },
       });

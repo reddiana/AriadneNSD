@@ -45,23 +45,19 @@ const stay: NavigationResult = { kind: 'stay' };
 
 /**
  * Where a navigation key goes from the selection. With nothing selected, any navigation key
- * selects the last selected block (or header) again, or the top of the first diagram drawn: its
+ * selects what was selected last again, or the top of the first diagram drawn: its
  * header, or its first block when it has none (interaction rules 2).
  */
 export function navigate(
   index: DocIndex,
   selection: Selection | null,
-  lastSelected: Id | null,
+  lastSelected: Selection | null,
   navigation: Navigation,
 ): NavigationResult {
   if (selection === null) {
-    if (lastSelected !== null && index.blocks.has(lastSelected)) {
-      return select(index, lastSelected);
-    }
-    if (lastSelected !== null && hasHead(index, lastSelected)) {
-      return selectHead(lastSelected);
-    }
-    return topOf(index, drawnDiagrams(index)[0] ?? null);
+    return lastSelected !== null
+      ? { kind: 'select', selection: lastSelected }
+      : topOf(index, drawnDiagrams(index)[0] ?? null);
   }
   if (selection.kind === 'head') {
     return fromHead(index, selection.diagram, navigation);
@@ -427,7 +423,8 @@ function stepFromBand(
     case 'left':
       return select(index, block.id);
     case 'right':
-      return { kind: 'stay', reason: 'rightmostBranch' };
+      // The bands lie one below the other: there is no last one on the right to tell of (UM2).
+      return stay;
   }
 }
 
