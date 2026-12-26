@@ -7,9 +7,10 @@ import type { PointerEvent as ReactPointerEvent, ReactElement, ReactNode, RefObj
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import {
-  blockIconCommand,
   blockKindOfIcon,
   canWrap,
+  commandFor,
+  insertModeOf,
   uiCommandIds,
   zoomCommandIds,
 } from './command-ids';
@@ -46,18 +47,9 @@ function BlockButton({
   const name = text(`block.${kind}`);
   const tip = text(canWrap(kind) ? 'toolbar.blockTip' : 'toolbar.processTip', {
     name,
-    after: keyText(
-      commands,
-      blockIconCommand(kind, { shiftKey: false, ctrlKey: false, metaKey: false }),
-    ),
-    before: keyText(
-      commands,
-      blockIconCommand(kind, { shiftKey: true, ctrlKey: false, metaKey: false }),
-    ),
-    wrap: keyText(
-      commands,
-      blockIconCommand(kind, { shiftKey: false, ctrlKey: true, metaKey: false }),
-    ),
+    after: keyText(commands, commandFor(kind, 'below')),
+    before: keyText(commands, commandFor(kind, 'above')),
+    wrap: keyText(commands, commandFor(kind, 'wrap')),
   });
 
   function onPointerMove(event: ReactPointerEvent<HTMLButtonElement>): void {
@@ -98,7 +90,7 @@ function BlockButton({
           hasDragged.current = false;
           return;
         }
-        run(blockIconCommand(kind, event));
+        run(commandFor(kind, insertModeOf(event)));
       }}
     >
       <BlockIcon kind={kind} />

@@ -531,18 +531,17 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 
 ### 5.4 삽입 방식
 
-> [!info] 미완성: 지금은 수식 키를 삽입 방식으로 바꾸는 코드가 두 곳에 있습니다(`ui/command-ids.ts`의 `blockIconCommand`, `ui/context-menu-model.ts`의 `heldMode`) → [[0067-interaction-concepts-as-types|ADR-0067]]
-
-블록 아이콘에서 수식 키의 뜻([[10-screen-layout#진입점|E3]])은 함수 둘이 정합니다.
+블록 아이콘에서 수식 키의 뜻([[10-screen-layout#진입점|E3]])은 `ui/command-ids.ts`의 함수 둘이 정합니다 → [[0067-interaction-concepts-as-types|ADR-0067]]
 
 ```ts
 type InsertMode = 'below' | 'above' | 'wrap';
-insertModeOf(modifiers: { shiftKey: boolean; ctrlKey: boolean; metaKey: boolean }): InsertMode;
+insertModeOf(keys: { shiftKey: boolean; ctrlKey: boolean; metaKey: boolean }): InsertMode;
 commandFor(kind: ToolbarBlockKind, mode: InsertMode): string;   // block.insert.* · block.insertBefore.* · block.wrap.*
 ```
 
 - `insertModeOf`: `Ctrl`(macOS는 `Cmd`)이면 `wrap`, `Shift`이면 `above`, 수식 키가 없으면 `below`입니다. 둘을 함께 누르면 `wrap`입니다.
-- `commandFor`: 감쌀 수 없는 종류(처리 · 탈출 · 호출 → `canWrap`)는 `wrap`을 받아도 삽입 명령을 반환합니다.
+- `commandFor`: 감쌀 수 없는 종류(처리 · 탈출 · 호출 → `canWrap`)는 `wrap`을 받아도 아래에 삽입하는 명령을 반환합니다. 그래서 이 종류의 아이콘은 `Ctrl`+`Shift`+클릭도 아래에 삽입합니다.
+- 컨텍스트 메뉴의 띠에서는 누른 수식 키가 전환 단추보다 앞섭니다. 수식 키가 없으면 전환 단추의 방식입니다(`heldMode`). 전환 단추가 "감싸기"이면 감쌀 수 없는 종류는 비활성입니다.
 - 툴바의 블록 아이콘, 컨텍스트 메뉴의 띠와 그 미리 보기, 컨텍스트 메뉴의 붙여넣기 줄이 같은 함수를 씁니다. 붙여넣기에는 감싸기가 없어 `below` · `above`만 씁니다.
 - 명령 id는 방식마다 따로인 그대로입니다(5.3). 키 표는 방식을 키의 글자로 구분하므로 이 함수를 쓰지 않습니다(4장).
 

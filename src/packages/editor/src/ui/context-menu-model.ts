@@ -2,6 +2,8 @@
 // block icons of its strip, the buttons at its top and the lines of its list. The order of the
 // lines is one table for every kind of selection, so a command keeps its place among the others.
 
+import type { ModifierKeys } from './command-ids';
+import { canWrap, commandFor, insertModeOf } from './command-ids';
 import type { CommandView, MessageFormatter } from './command-view';
 import type { DropdownItem } from './dropdown';
 import type {
@@ -18,19 +20,13 @@ import { menuEntries } from './menu-model';
 /** The block kinds of the strip: the toolbar's, then those with no toolbar icon (Try). */
 export const stripKinds: ReadonlyArray<ToolbarBlockKind> = blockKindOrder;
 
-/** The command of a block icon in a mode. A kind that cannot wrap has none for `wrap`. */
-export function stripCommandId(kind: ToolbarBlockKind, mode: InsertMode): string {
-  const prefix = { below: 'insert', above: 'insertBefore', wrap: 'wrap' }[mode];
-  return `block.${prefix}.${kind}`;
-}
+/** The kinds of the strip that can wrap. */
+const wrapKinds = stripKinds.filter(canWrap);
 
-/** The mode of the keys held down, as on the toolbar (UX W2): Shift above, Ctrl around. */
-export function heldMode(keys: {
-  readonly shiftKey: boolean;
-  readonly ctrlKey: boolean;
-  readonly metaKey: boolean;
-}): InsertMode | null {
-  return keys.ctrlKey || keys.metaKey ? 'wrap' : keys.shiftKey ? 'above' : null;
+/** The mode of the keys held down; `null` without a key, when the mode buttons decide. */
+export function heldMode(keys: ModifierKeys): InsertMode | null {
+  const mode = insertModeOf(keys);
+  return mode === 'below' ? null : mode;
 }
 
 /** One line of the list. */
@@ -123,7 +119,7 @@ const canvasMenus: ReadonlyArray<MenuId> = ['file', 'help'];
 
 const stripIds: ReadonlySet<string> = new Set(
   stripKinds.flatMap((kind) =>
-    (['below', 'above', 'wrap'] as const).map((mode) => stripCommandId(kind, mode)),
+    (['below', 'above', 'wrap'] as const).map((mode) => commandFor(kind, mode)),
   ),
 );
 
@@ -229,7 +225,7 @@ export function contextMenuModel(input: ContextMenuInput): ContextMenuModel {
         // Where the strip has the mode "감싸기" the menu needs no list of its own.
         const wraps =
           kind === 'branchLabel'
-            ? stripKinds.flatMap((one) => shown(stripCommandId(one, 'wrap')) ?? [])
+            ? wrapKinds.flatMap((one) => shown(commandFor(one, 'wrap')) ?? [])
             : [];
         return wraps.length === 0
           ? []
@@ -277,14 +273,17 @@ function stripOf(
 ): StripModel | null {
   // Beside a branch label a branch goes in, not a block: the menu has its two buttons for that.
   const hasPlace = stripKinds.some(
-    (one) => inContext(stripCommandId(one, 'below'))?.isEnabled === true,
+    (one) => inContext(commandFor(one, 'below'))?.isEnabled === true,
   );
   if (kind === 'branchLabel' || !hasPlace) return null;
   return {
-    hasModes: stripKinds.some((one) => inContext(stripCommandId(one, 'wrap')) !== undefined),
-    commandOf: (one, mode, isHeld) =>
-      inContext(stripCommandId(one, mode)) ??
-      (isHeld ? inContext(stripCommandId(one, 'below')) : undefined),
+    hasModes: wrapKinds.some((one) => inContext(commandFor(one, 'wrap')) !== undefined),
+    commandOf: (one, mode, isHeld) => {
+      // The mode button "감싸기" turns off a kind that cannot wrap; the key inserts it.
+      if (mode === 'wrap' && !isHeld && !canWrap(one)) return undefined;
+      const command = inContext(commandFor(one, mode));
+      return command ?? (isHeld ? inContext(commandFor(one, 'below')) : undefined);
+    },
   };
 }
 

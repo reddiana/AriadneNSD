@@ -8,6 +8,7 @@ import type { KeyboardEvent, ReactElement } from 'react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { BlockStrip } from './block-strip';
+import { modeOfCommand } from './command-ids';
 import type { CommandView } from './command-view';
 import type { ContextFace, ContextLine } from './context-menu-model';
 import {
@@ -177,7 +178,7 @@ export function ContextMenu({
     handle.previewInsert(
       pointed === null || previewId === null
         ? null
-        : { kind: pointed, mode: modeOfCommand(previewId) },
+        : { kind: pointed, mode: modeOfCommand(pointed, previewId) },
     );
   }, [handle, pointed, previewId]);
   useEffect(
@@ -388,15 +389,6 @@ function nextRow(
 function modeOf(cell: HTMLElement | undefined): InsertMode | null {
   const mode = cell?.dataset.mode;
   return mode === 'above' || mode === 'below' || mode === 'wrap' ? mode : null;
-}
-
-/** What a strip command does: with a key held an icon that cannot wrap inserts. */
-function modeOfCommand(id: string): InsertMode {
-  return id.startsWith('block.wrap.')
-    ? 'wrap'
-    : id.startsWith('block.insertBefore.')
-      ? 'above'
-      : 'below';
 }
 
 function lineKey(line: ContextLine): string {
