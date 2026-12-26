@@ -35,6 +35,8 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 줄 끝의 날짜는 마지막으로 참임을 확인한 날입니다. 브랜치 · PR · worktree · push 상태는 적힌 대로 믿지 않고 `git branch -a` · `git worktree list` · `gh pr list`로 봅니다.
 
+- [ ] UX 문서의 보완 · 추상화와 정합성 회의실(`claude/ux-docs-abstraction-00be62`)이 팝업 메뉴의 merge를 기다림. merge되면 깨우고, 끝나면 테스트 정비 → 리팩토링 → [[backlog#리팩토링]] (2026-12-26)
+- [ ] 동영상 음악 "Sand Castle" · "Magic Chime"을 `bureau/private/music/`에 받기(Chrome의 저장 창은 메인테이너가 누름) → `src/apps/web/promo/README.md` (2026-12-26)
 - [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-25)
 - [ ] 클라우드 첫 시험(BUG-26, PR #1 merge됨)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]] (2026-12-05)
 - [ ] 다음 클라우드 회의실 때: 앱의 PR 감시(`bind_pr` · `set_monitor`)가 CI 통과에도 상황실을 깨우는지, 클라우드가 연 PR에 걸리는지 시험해 [[how-we-work#8. 커밋과 push]]에 적음 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]] (2026-12-15)
