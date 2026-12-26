@@ -526,7 +526,17 @@ describe('another document opens while one is being saved (BUG-27)', () => {
 
 describe('a document or its backup changes while a question is open', () => {
   it('T-3596 · BUG-38: renaming a browser document keeps what was saved while the name was typed', async () => {
-    const { shell, start, edit, editor, clock, db } = setup(undefined, slowDb());
+    // The answer to a write can be held back, as when another transaction waits behind it.
+    const base = slowDb();
+    const answer = gate();
+    const { shell, start, edit, editor, clock, db } = setup(undefined, {
+      ...base,
+      putDocument: async (document) => {
+        const result = await base.putDocument(document);
+        await answer.wait();
+        return result;
+      },
+    });
     const text = savedFile('Doc');
     await db.putDocument({ key: 'doc', name: 'Doc', text, savedAt: 1, size: text.length });
     await start();
@@ -548,6 +558,23 @@ describe('a document or its backup changes while a question is open', () => {
     expect(gist(renamed?.text ?? '')).toBe('Doc while');
     expect(renamed?.savedAt).not.toBe(1);
     expect(editor.status()).toMatchObject({ name: 'Renamed', dirty: false });
+    // A save that began under the old name and hears back after the rename keeps the new name.
+    edit();
+    answer.hold();
+    clock.advance(autosaveDelay);
+    await settle();
+    const again = shell.places.rename('doc');
+    await settle();
+    editor.chromeState().dialog?.answer('Again');
+    await again;
+    answer.release();
+    await settle();
+    expect(editor.status()).toMatchObject({ name: 'Again', dirty: false });
+    edit();
+    clock.advance(autosaveDelay);
+    await settle();
+    expect((await db.document('doc'))?.name).toBe('Again');
+    expect((await db.recentFiles())[0]?.name).toBe('Again');
   });
 
   it('T-3597 · BUG-39 · UX US2: "Restore them?" closed with Esc or replaced by another question keeps the backup and opens nothing', async () => {

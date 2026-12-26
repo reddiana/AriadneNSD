@@ -422,7 +422,10 @@ export function createEditor(options: EditorOptions): EditorHandle {
               second: 'choice.pasteAsText',
               title: productName,
             });
-            return answer === null ? 'cancel' : answer === 'second' ? 'text' : 'open';
+            if (answer === null || answer === 'unanswered') {
+              return 'cancel';
+            }
+            return answer === 'second' ? 'text' : 'open';
           },
         }),
   })) {

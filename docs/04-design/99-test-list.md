@@ -2547,7 +2547,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0372 | 06-web 1: prompt는 입력한 텍스트로, 취소하면 null로 끝난다 | - |
 | T-0373 | 둘째 모달이 뜨면 첫째는 답 없이 끝난다 | - |
 | T-0834 | US1: choose는 누른 버튼을 반환한다: 확인, 셋째, 취소 | - |
-| T-1402 | 문서를 붙여넣으면 제목이 AriadneNSD인 모달로 묻고, "새 문서로 열기"는 그것을 연다 | [[ux-decisions\|UX JP2]] |
+| T-1402 | 문서를 붙여넣으면 제목이 AriadneNSD인 모달로 묻고, "새 문서로 열기"만 문서를 연다 | [[ux-decisions\|UX JP2]] |
 | T-1403 | 선택한 것이 없어도 같은 물음이 나오고, "텍스트로 붙여넣기"가 그에 답한다 | [[ux-decisions\|UX JP2]], [[ux-decisions\|UX PS1]] |
 | T-1404 | prompt는 제목, 확인 버튼, 여러 줄 입력 칸을 받을 수 있다 | [[ux-decisions\|UX JP3]] |
 | T-0374 | 마지막에 고른 모양을 기억하고 새 문서가 그 모양으로 시작한다 | [[ux-decisions\|UX HS1]] |

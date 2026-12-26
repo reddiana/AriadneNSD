@@ -278,7 +278,7 @@ updated: 2026-12-26
 
 - **찾은 사람:** Claude(2026-12-26, [[#BUG-27]]의 고침을 검토하던 에이전트가 일회용 테스트로 재현). 실제 브라우저에서 사용자가 겪은 보고는 없음
 - **원인:** 이름 바꾸기는 새 이름을 묻기 전에 읽은 문서를 통째로 다시 썼습니다. 이름을 적는 사이에 자동 저장이 새 내용을 쓰면 옛 내용이 그것을 덮었고, 화면은 저장됨이라 알 수 없었습니다
-- **고친 곳:** 저장소에서 이름만 한 트랜잭션에서 바꿉니다(`apps/web/src/storage/browser-db.ts`의 `renameDocument`). 지금 연 문서면 그보다 먼저 새 이름을 쓰게 해, 겹친 저장이 옛 이름을 되돌리지 않습니다(`browser-documents.ts`의 `renameBrowserDocument`). 묻는 사이에 삭제된 문서는 되살리지 않습니다 → [[06-web#1.3 브라우저 문서]]
+- **고친 곳:** 저장소에서 이름만 한 트랜잭션에서 바꿉니다(`apps/web/src/storage/browser-db.ts`의 `renameDocument`). 지금 연 문서면 그보다 먼저 새 이름을 쓰게 해, 겹친 저장이 옛 이름을 되돌리지 않습니다(`browser-documents.ts`의 `renameBrowserDocument`, 저장이 끝날 때는 `web-document-store.ts`의 `#writeBrowser`). 묻는 사이에 삭제된 문서는 되살리지 않습니다 → [[06-web#1.3 브라우저 문서]]
 - **회귀 테스트:** T-3596(진짜 편집기와 웹 셸, `apps/web/src/shell/leaving-while-saving.test.ts`), T-3599(단위, `apps/web/src/storage/browser-db.test.ts`)
 
 ## BUG-39

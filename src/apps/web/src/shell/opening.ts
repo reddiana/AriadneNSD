@@ -160,8 +160,12 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     if (saved !== undefined) {
       const isRestoring = await askRestore(name);
       if (isRestoring === null) {
-        // Not an answer, so nothing opens and the backup is asked about next time.
-        state.pendingNotice = null;
+        // Not an answer, so nothing opens and the backup is asked about next time. What was done
+        // before the question (saved in this browser) is still told.
+        if (state.pendingNotice !== null) {
+          notices.show(state.pendingNotice, 'info');
+          state.pendingNotice = null;
+        }
         return;
       }
       if (isRestoring) {

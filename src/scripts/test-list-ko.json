@@ -1569,7 +1569,7 @@
   "paste: without that name here the call keeps the name it showed, not \"(no name)\"": "paste: 이 문서에 그 이름이 없으면 \"(이름 없음)\"이 아니라 보이던 이름을 간직한다",
   "pasted, below or above and on any selection, it is a new diagram after the selected one, under a new name, its header selected": "붙여넣으면 아래든 위든 어떤 선택에서든 선택한 다이어그램 뒤에 새 이름의 새 다이어그램이 되고, 그 헤더가 선택된다",
   "pastes copied blocks as blocks, and plain text as one process block per line": "복사한 블록은 블록으로, 일반 텍스트는 한 줄에 처리 블록 하나로 붙여넣는다",
-  "pasting a document asks in a modal titled AriadneNSD; \"Open as New Document\" opens it": "문서를 붙여넣으면 제목이 AriadneNSD인 모달로 묻고, \"새 문서로 열기\"는 그것을 연다",
+  "pasting a document asks in a modal titled AriadneNSD; only \"Open as New Document\" opens it": "문서를 붙여넣으면 제목이 AriadneNSD인 모달로 묻고, \"새 문서로 열기\"만 문서를 연다",
   "pasting an empty clipboard says so": "빈 클립보드를 붙여넣으면 그렇다고 알린다",
   "pasting by key on a folded row unfolds it too": "접힌 줄에서 키로 붙여넣어도 펴진다",
   "pasting on the empty default cell makes the default branch with the pasted blocks": "빈 default 칸에 붙여넣으면 붙여넣은 블록을 담은 default 분기가 생긴다",

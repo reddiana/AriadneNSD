@@ -407,7 +407,7 @@ describe('a document pasted as text (R-WEB-11)', () => {
     return { handle, opened };
   }
 
-  it('T-1402 · UX JP2: pasting a document asks in a modal titled AriadneNSD; "Open as New Document" opens it', async () => {
+  it('T-1402 · UX JP2: pasting a document asks in a modal titled AriadneNSD; only "Open as New Document" opens it', async () => {
     const { handle, opened } = makePasting('{"format":"ariadne-nsd"}');
     handle.commands.run('edit.paste');
     await tick();
@@ -418,6 +418,22 @@ describe('a document pasted as text (R-WEB-11)', () => {
       second: 'choice.pasteAsText',
       cancel: 'choice.cancel',
     });
+    const before = JSON.stringify(handle.exportTarget().content);
+    // Cancel, Esc or the close button, and another question in its place: nothing happens.
+    const closings = [
+      () => handle.chromeState().dialog?.answer(null),
+      () => handle.chromeState().dialog?.dismiss(),
+      () => void handle.confirm('Another question'),
+    ];
+    for (const close of closings) {
+      close();
+      await tick();
+      expect(opened).toEqual([]);
+      expect(JSON.stringify(handle.exportTarget().content)).toBe(before);
+      handle.commands.run('edit.paste');
+      await tick();
+      expect(handle.chromeState().dialog?.message).toBe('question.pastedDocument');
+    }
     handle.chromeState().dialog?.answer('');
     await tick();
     expect(opened).toEqual(['{"format":"ariadne-nsd"}']);
