@@ -2880,9 +2880,9 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 | T-3592 | 읽을 수 없는 로컬 백업은 아무것도 바꾸지 않는다. 지금 연 문서는 제 저장 위치를 지킨다 | [[defects#BUG-27\|BUG-27]] |
 | T-3593 | 같은 파일을 다시 연 뒤에 끝난 다른 이름으로 저장은 그 파일의 로컬 백업을 그대로 둔다 | [[defects#BUG-27\|BUG-27]] |
 | T-3594 | 편집한 직후 열려 있는 파일을 다시 열면 그 편집을 복원할지 묻는다 | [[defects#BUG-27\|BUG-27]] |
-| T-3596 | BUG-N1: renaming a browser document keeps what was saved while the name was typed | - |
-| T-3597 | BUG-N2: "Restore them?" that another question replaces keeps the backup and opens nothing | - |
-| T-3598 | BUG-N2: "Restore them?" at the start keeps the backup when nobody answers it | - |
+| T-3596 | 브라우저 문서의 이름을 바꿔도 이름을 적는 사이에 저장된 내용을 지킨다 | [[defects#BUG-38\|BUG-38]] |
+| T-3597 | "복원할까요?" 자리에 다른 질문이 뜨면 로컬 백업을 지키고 아무것도 열지 않는다 | [[defects#BUG-39\|BUG-39]] |
+| T-3598 | 시작할 때의 "복원할까요?"에 답하지 않으면 로컬 백업을 지킨다 | [[defects#BUG-39\|BUG-39]] |
 | T-3548 | "편집하기"는 문서를 저장 안 됨으로 만들고 곧바로 로컬 백업에 넣으며, 다른 문서로 가려면 먼저 묻는다 | [[defects#BUG-28\|BUG-28]], [[ux-decisions\|UX UM2]] |
 | T-3549 | 보기 모드에서 파일로 저장했으면 "편집하기" 뒤에도 저장 안 됨이 아니다 | [[defects#BUG-28\|BUG-28]], [[ux-decisions\|UX UM2]] |
 | T-3595 | 보기 모드의 다른 이름으로 저장이 끝나기 전에 "편집하기"를 눌러도, 끝나면 저장됨이 된다 | [[defects#BUG-28\|BUG-28]] |
@@ -2974,7 +2974,7 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 | T-0963 | 06-web 1.3: 버전 2는 브라우저 문서를 더하고 버전 1의 로컬 백업과 최근 파일을 지킨다 | - |
 | T-0964 | 페이지를 다시 열어도 문서가 남고, 최신순이며, 삭제할 수 있다 | [[ux-decisions\|UX BS3]] |
 | T-0965 | 저장 공간이 모자란 것을 다른 실패와 구분한다 | [[01-requirements#^r-web\|R-WEB-09]] |
-| T-3599 | BUG-N1: a rename changes only the name, and says when the document is gone or the storage is full | - |
+| T-3599 | 이름 바꾸기는 이름만 바꾸고, 문서가 없거나 저장 공간이 모자라면 그렇다고 알린다 | [[defects#BUG-38\|BUG-38]] |
 | T-0966 | 메모리는 이 페이지 동안 문서를 지킨다 | [[01-requirements#^r-web\|R-WEB-09]] |
 | T-0782 | 06-web 2: IndexedDB가 없으면 메모리를 쓴다 | - |
 | T-0783 | 06-web 2: 다른 탭이 데이터베이스를 막으면 메모리를 쓴다 | - |

@@ -299,7 +299,7 @@ describe('browser database: documents in this browser (R-WEB-09)', () => {
     expect(errors[0]).toContain('IndexedDB write document failed: QuotaExceededError');
   });
 
-  it('T-3599 · BUG-N1: a rename changes only the name, and says when the document is gone or the storage is full', async () => {
+  it('T-3599 · BUG-38: a rename changes only the name, and says when the document is gone or the storage is full', async () => {
     const fake = fakeIndexedDb();
     const errors: string[] = [];
     for (const db of [await openWith(fake, errors), memoryDb()]) {

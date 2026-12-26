@@ -525,7 +525,7 @@ describe('another document opens while one is being saved (BUG-27)', () => {
 });
 
 describe('a document or its backup changes while a question is open', () => {
-  it('T-3596 · BUG-N1: renaming a browser document keeps what was saved while the name was typed', async () => {
+  it('T-3596 · BUG-38: renaming a browser document keeps what was saved while the name was typed', async () => {
     const { shell, start, edit, editor, clock, db } = setup(undefined, slowDb());
     const text = savedFile('Doc');
     await db.putDocument({ key: 'doc', name: 'Doc', text, savedAt: 1, size: text.length });
@@ -550,7 +550,7 @@ describe('a document or its backup changes while a question is open', () => {
     expect(editor.status()).toMatchObject({ name: 'Renamed', dirty: false });
   });
 
-  it('T-3597 · BUG-N2: "Restore them?" that another question replaces keeps the backup and opens nothing', async () => {
+  it('T-3597 · BUG-39: "Restore them?" that another question replaces keeps the backup and opens nothing', async () => {
     const { start, open, edit, editor, clock, db } = setup();
     const a = fileOf('a.ns.svg', savedFile('A'));
     const b = fileOf('b.ns.svg', savedFile('B'));
@@ -576,7 +576,7 @@ describe('a document or its backup changes while a question is open', () => {
     expect(await db.backups()).toEqual([]);
   });
 
-  it('T-3598 · BUG-N2: "Restore them?" at the start keeps the backup when nobody answers it', async () => {
+  it('T-3598 · BUG-39: "Restore them?" at the start keeps the backup when nobody answers it', async () => {
     const db = memoryDb();
     const backup = {
       key: 'left',
