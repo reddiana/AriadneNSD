@@ -59,14 +59,11 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.13.5 funktioniert genauso wie 0.13.4, das ein neues Kontextmenü für das Diagramm brachte.\n' +
-    '- Rechtsklick auf einen Block zeigt die Blocksymbole direkt über dem Mauszeiger: Klick fügt darunter ein, Umschalt+Klick darüber, Strg+Klick umschließt\n' +
-    '- Die Symbole des Kontextmenüs lassen sich wie die der Symbolleiste auf das Diagramm ziehen\n' +
-    '- Das Menü zeigt nur Befehle, die gerade möglich sind, und ein Rechtsklick auf die leere Zeichenfläche kann ein neues Diagramm anlegen\n' +
-    '- Die Liste „Umschließen“ in der Symbolleiste zeigt zu jedem Block ein Symbol\n' +
-    '- Bei einem geöffneten Freigabelink wirkt „Bearbeiten“ jetzt schon beim ersten Klick\n' +
-    '- Beim Eingeben in If, Case und Parallel bleiben die schrägen Linien und die Zweigbeschriftungen sichtbar\n' +
-    '- Das Eingabefeld hat einen dünneren Rahmen mit gleichem Abstand auf allen vier Seiten',
+    '0.13.6 zeigt in allen Menüs die Blocksymbole und nutzt überall dieselben Tasten.\n' +
+    '- Jeder Befehl, der einen Block einfügt oder umschließt, hat jetzt das Symbol des Blocks: im Tastenhinweis, in der Menüleiste, im Kontextmenü und in der Befehlspalette\n' +
+    '- Tastenhinweis und Menüs führen die Blöcke in der Reihenfolge der Symbolleiste auf\n' +
+    '- Die Pfeiltasten und h j k l bewegen die Auswahl in jedem Menü, auch direkt nach dem Öffnen mit der Maus (in der Befehlspalette nur ↑ ↓)\n' +
+    '- Der Tastenhinweis schließt sich bei h, l, ← und → nicht mehr, und j / k wirken auch, wenn Umschalt nach A noch gedrückt ist',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'contextMenu.insert': 'Block einfügen',
