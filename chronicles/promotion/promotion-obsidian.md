@@ -46,7 +46,7 @@ draft: false
 
 2026-12-26에 쟀습니다. 앱과 사이트 모두 긴 설명은 찾지 않습니다. 앱은 이름 · 만든 사람 · 짧은 설명에서 찾고, 긴 설명에만 있는 `apache`는 사이트에서 나오지 않았습니다. 그래서 검색어를 늘리려면 `manifest.json`의 `description`을 고쳐 새 버전을 내야 합니다.
 
-앱의 목록에는 아직 우리 것이 없어, 임시 Obsidian이 받은 목록에 우리 항목을 끼워 넣고 쟀습니다. 앱은 찾은 것을 다운로드 순으로 보이므로 새 플러그인은 맨 뒤입니다. "새 설명"은 아래 문구 안을 넣고 잰 것입니다. 숫자는 순위 / 찾은 수입니다.
+앱의 목록에는 아직 우리 것이 없어, 임시 Obsidian이 받은 목록에 우리 항목을 끼워 넣고 쟀습니다. 앱은 찾은 것을 다운로드 순으로 보이므로 새 플러그인은 맨 뒤입니다. "새 설명"은 아래 짧은 설명을 넣고 잰 것입니다. 숫자는 순위 / 찾은 수입니다.
 
 | 검색어 | 사이트 | 앱(지금 설명) | 앱(새 설명) |
 | --- | --- | --- | --- |
@@ -68,9 +68,7 @@ draft: false
 | `diagram` | 없음(앞 54개) | 210 / 210 | 210 / 210 |
 | `nassi schneiderman`(흔한 오타) | 없음 | 없음 | 없음 |
 
-새 설명의 안(249자, 한도 250자, 정하지 않음):
-
-> Draw NS diagrams (Nassi-Shneiderman diagrams, structograms, Struktogramme): structured flowcharts for algorithms, pseudocode and program control flow. A visual editor that saves SVG files, so diagrams show as pictures even where it is not installed.
+새 설명(249자, 한도 250자)은 `0.2.2`에 넣었습니다 → 아래 "신청에 넣을 글"의 짧은 설명.
 
 새 설명이 사이트의 순위를 바꾸는지는 새 버전을 내기 전에는 잴 수 없습니다.
 
@@ -150,12 +148,14 @@ GitHub Release `0.1.0`의 `main.js`를 그대로 받아, Obsidian 대신 테스�
 | Icon | `drafting-compass`, 빨강 |
 | Screenshots | 데스크톱 1200×800, 5장까지. `chronicles/promotion/assets/`의 `obsidian-listing-1`부터 `5`까지(플러그인 0.2.1, Obsidian 1.16.2, 예시 볼트). 공개한 날 한 번 바꿈: 창을 840×560으로 줄여 내용을 크게, 왼쪽 리본은 보이게, 다섯 장을 병합 정렬 하나로 |
 
-**짧은 설명** (`manifest.json`의 `description`, 168자)
+**짧은 설명** (`manifest.json`의 `description`, `0.2.2`부터, 249자)
 
-> Draw and edit Nassi-Shneiderman diagrams (structograms) in your notes. Diagrams are saved as SVG files, so they show as pictures even where the editor is not installed.
+> Draw NS diagrams (Nassi-Shneiderman diagrams, structograms, Struktogramme): structured flowcharts for algorithms, pseudocode and program control flow. A visual editor that saves SVG files, so diagrams show as pictures even where it is not installed.
 
 > [!note]- 한국어 번역
-> 노트에서 Nassi-Shneiderman 다이어그램(Struktogramm)을 그리고 편집합니다. 다이어그램은 SVG 파일로 저장되어, 편집기를 설치하지 않은 곳에서도 그림으로 보입니다.
+> NS 다이어그램(Nassi-Shneiderman 다이어그램, structogram, Struktogramm)을 그립니다. 알고리즘, 의사 코드, 프로그램의 제어 흐름을 나타내는 구조적 순서도입니다. SVG 파일로 저장하는 시각 편집기라서, 설치하지 않은 곳에서도 다이어그램이 그림으로 보입니다.
+
+`0.2.1`까지의 문구는 검색되는 말이 적어 바꿨습니다(→ "검색어마다의 결과"). "Draw and edit Nassi-Shneiderman diagrams (structograms) in your notes. Diagrams are saved as SVG files, so they show as pictures even where the editor is not installed."
 
 **긴 설명**
 
