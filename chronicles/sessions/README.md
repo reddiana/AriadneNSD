@@ -265,3 +265,4 @@ updated: 2026-12-02
 - [[2026-12-26-03-obsidian-community-listing|2026-12-26 회의실: Obsidian 커뮤니티 목록 등록 준비와 플러그인 0.2.0]]
 - [[2026-12-26-04-menu-diagonals-plugin-hub|2026-12-26 상황실: 우클릭 메뉴와 If의 사선, 웹 0.13.4와 플러그인 0.2.0 ~ 0.2.2]]
 - [[2026-12-26-05-leetcode-series-deferred|2026-12-26 회의실: 리트코드 시리즈의 반응 확인과 미룸]]
+- [[2026-12-26-06-obsidian-examples|2026-12-26 회의실: Obsidian 플러그인의 예제]]
