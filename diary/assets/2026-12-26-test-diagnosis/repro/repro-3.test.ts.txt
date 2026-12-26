@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest';
+import { contentOf, proc, seq, testEngine } from './engine-test-support';
+import { selectionBox } from './dom/overlay';
+import { selectedBlocks, selectedScreenIds, selectBlock } from './state/selection';
+
+const content = () => {
+  const c = contentOf([proc('a'), proc('r1'), proc('r2'), proc('r3'), proc('z')]);
+  return {
+    ...c,
+    diagrams: [{ ...c.diagrams[0]!, body: { ...c.diagrams[0]!.body, folds: [{ id: 'f1', first: 'r1', last: 'r3', name: 'reg' }] } }],
+  };
+};
+const make = (folded: boolean) => {
+  const engine = testEngine(content());
+  const view = engine.session.state.doc.view;
+  engine.session.setView({ ...view, folded: folded ? ['f1'] : [] });
+  return engine;
+};
+const sel = (engine: ReturnType<typeof make>) => ({
+  selection: engine.session.state.selection,
+  blocks: selectedBlocks(engine.session.index(), engine.session.state.selection),
+  screen: selectedScreenIds(engine.session.index(), engine.session.state.selection!),
+  box: selectionBox(engine.session.state.layout, engine.session.index(), engine.session.state.selection),
+});
+
+describe('C3', () => {
+  it('control: plain Down from a stops once on the folded cell', () => {
+    const engine = make(true);
+    engine.select(selectBlock(engine.session.index(), 'a'));
+    engine.keys('ArrowDown');
+    console.log('down', JSON.stringify(sel(engine)));
+    engine.keys('ArrowDown');
+    console.log('down down', JSON.stringify(sel(engine)));
+  });
+  for (const [from, key] of [['a', 'Shift+ArrowDown'], ['z', 'Shift+ArrowUp']] as const) {
+    it(`${key} takes the whole folded region`, async () => {
+      const engine = make(true);
+      engine.select(selectBlock(engine.session.index(), from));
+      console.log(key, engine.keys(key), JSON.stringify(sel(engine)));
+      const got = sel(engine).blocks;
+      engine.run('edit.delete');
+      console.log('after delete', JSON.stringify(engine.content().diagrams[0]!.body));
+      expect(got).toEqual(from === 'a' ? ['a', 'r1', 'r2', 'r3'] : ['r1', 'r2', 'r3', 'z']);
+    });
+  }
+  it('copy after one Shift+Down', async () => {
+    const engine = make(true);
+    engine.select(selectBlock(engine.session.index(), 'a'));
+    engine.keys('Shift+ArrowDown');
+    engine.run('edit.copy');
+    await engine.settle();
+    console.log('clip', engine.clipboard.data.text);
+  });
+});

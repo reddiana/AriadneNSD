@@ -1,0 +1,50 @@
+// @vitest-environment happy-dom
+import { afterEach, describe, expect, it } from 'vitest';
+import { contentOf, proc, testEngine } from './engine-test-support';
+import { CanvasView } from './dom/canvas-view';
+
+const views: CanvasView[] = [];
+afterEach(() => { for (const v of views.splice(0)) v.dispose(); document.body.innerHTML = ''; });
+function make(readOnly: boolean) {
+  const engine = testEngine(contentOf([proc('b1'), proc('b2'), proc('b3')]), { readOnly });
+  const host = document.createElement('div');
+  document.body.append(host);
+  const view = new CanvasView({ host, session: engine.session, run: (id, a) => engine.run(id, a), locale: () => 'en',
+    appearance: { scheme: 'light', uiFont: 'sans-serif' }, contextMenu: () => undefined, isFocusOutlineKept: () => false });
+  views.push(view);
+  const canvas = view.canvas;
+  canvas.getBoundingClientRect = () => new DOMRect(0, 0, 1000, 600);
+  Object.defineProperty(canvas, 'clientWidth', { value: 1000, configurable: true });
+  Object.defineProperty(canvas, 'clientHeight', { value: 600, configurable: true });
+  return { engine, view, canvas };
+}
+function drag(m: ReturnType<typeof make>) {
+  const box = (id: string) => m.engine.session.state.layout.boxes.get(id)!;
+  const at = (id: string, f = 0.5) => ({ clientX: box(id).x + box(id).width / 2, clientY: box(id).y + box(id).height * f });
+  const fire = (type: string, p: object) => m.canvas.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 1, button: 0, ...p }));
+  fire('pointerdown', at('b1'));
+  fire('pointermove', at('b3', 0.9));
+  fire('pointerup', at('b3', 0.9));
+}
+const notice = (m: ReturnType<typeof make>) => m.engine.session.chrome().notice?.message;
+const order = (m: ReturnType<typeof make>) => m.engine.content().diagrams[0]!.body.blocks.map((b) => b.id);
+
+describe('C5', () => {
+  it('control: editable drag moves', () => {
+    const m = make(false); drag(m);
+    console.log('editable', order(m));
+    expect(order(m)).not.toEqual(['b1', 'b2', 'b3']);
+  });
+  it('control: a key in view mode is refused with a notice', () => {
+    const m = make(true);
+    m.engine.select({ kind: 'blocks', seq: { owner: 'd1', slot: 'body' }, anchor: 'b1', focus: 'b1' });
+    m.canvas.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', code: 'Delete', bubbles: true, cancelable: true }));
+    console.log('key notice', notice(m));
+    expect(notice(m)).toBe('reason.readOnly');
+  });
+  it('block drag in view mode is refused with a notice', () => {
+    const m = make(true); drag(m);
+    console.log('view drag', { notice: notice(m), order: order(m), drag: m.engine.session.state.selection });
+    expect(notice(m)).toBe('reason.readOnly');
+  });
+});

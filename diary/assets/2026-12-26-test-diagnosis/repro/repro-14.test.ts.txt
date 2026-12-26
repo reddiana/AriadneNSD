@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest';
+import { message } from './i18n/messages';
+import { arm, branch, caseBlock, contentOf, proc, testEngine } from './engine-test-support';
+import type { Block } from '@ariadne-nsd/core';
+
+const tryBlock = {
+  id: 't', kind: 'try', body: { blocks: [proc('b')], folds: [] },
+  catches: [branch('c1', [proc('x')], 'e1'), branch('c2', [proc('y')], 'e2')],
+  finally: branch('fin', [proc('z')]),
+} as unknown as Block;
+const content = () => contentOf([tryBlock, caseBlock('k', [arm('k1', '1', [proc('p')]), arm('k2', '2', [proc('q')])], branch('kd', [proc('r')]))]);
+
+describe('C14', () => {
+  for (const [label, id] of [['finally', 'fin'], ['default', 'kd'], ['control: last catch', 'c2'], ['control: last arm', 'k2'], ['control: first arm', 'k1']] as const) {
+    it(label, () => {
+      const out: Record<string, unknown> = {};
+      for (const dir of ['up', 'down', 'left', 'right']) {
+        const e = testEngine(content());
+        e.select({ kind: 'branchLabel', branch: id });
+        const spec = e.registry.list().find((s) => s.id === `edit.move.${dir}`)!;
+        const when = spec.when(e.registry.context());
+        const before = e.content();
+        e.run(spec.id);
+        out[dir] = { when, moved: before !== e.content(), notice: e.session.chrome().notice?.message };
+      }
+      console.log(label, JSON.stringify(out));
+      if (id === 'fin' || id === 'kd') {
+        for (const dir of Object.keys(out)) expect((out[dir] as { when: unknown }).when, dir).not.toBe(true);
+      }
+    });
+  }
+});

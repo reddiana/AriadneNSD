@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest';
+import { contentOf, proc, testEngine, caseBlock } from './engine-test-support';
+import { runDrop } from './commands/drop-command';
+
+const sample = () => {
+  const c = contentOf([proc('p1'), proc('p2')], [proc('p3')]);
+  return { ...c, diagrams: c.diagrams.map((d, i) => ({ ...d, head: { kind: 'method' as const, text: i === 0 ? 'main()' : 'helper' } })) };
+};
+const dump = (e: ReturnType<typeof testEngine>) => JSON.stringify({ editing: e.session.state.editing?.field, sel: e.session.state.selection,
+  diagrams: e.content().diagrams.map((d) => [d.id, d.head?.text, d.body.blocks.map((b) => `${b.id}:${b.kind}`)]) });
+
+describe('C9', () => {
+  it('control: block icon on the empty space selects the block after closing the name', () => {
+    const e = testEngine(sample());
+    runDrop(e.session, { kind: 'newMethod', blockKind: 'process' });
+    console.log('block opened', dump(e));
+    e.session.commitEditing('named');
+    console.log('block closed', dump(e));
+    expect(e.session.state.selection?.kind).toBe('blocks');
+  });
+  for (const [name, pick] of [['existing', 1], ['new', 2], ['written', 3]] as const) {
+    for (const close of ['commit', 'cancel'] as const) {
+      it(`call icon, ${name}, ${close}`, async () => {
+        const e = testEngine(sample());
+        runDrop(e.session, { kind: 'newMethodCall' });
+        console.log('items', e.picker()?.items.map((i) => i.title));
+        e.picker()?.choose(pick);
+        await e.settle();
+        console.log(name, 'opened', dump(e));
+        for (let n = 0; n < 3 && e.session.state.editing !== null; n += 1) {
+          if (close === 'commit') e.session.commitEditing(`x${n}`); else e.session.cancelEditing();
+          console.log(name, close, 'closed', n + 1, dump(e));
+        }
+        expect(e.session.state.selection?.kind).toBe('blocks');
+      });
+    }
+  }
+});
