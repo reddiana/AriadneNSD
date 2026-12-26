@@ -2,7 +2,7 @@
 title: 홍보
 tags:
   - plan
-updated: 2026-12-17
+updated: 2026-12-26
 draft: false
 permalink: chronicles/promotion
 ---
@@ -86,7 +86,7 @@ permalink: chronicles/promotion
 | ~~다음 4~~ | Claude 스킬 목록: awesome-claude-code | 영어 | 미룸: 저장소의 별이 늘 때까지(2026-12-12 메인테이너: "별 늘 때까지 미룸"). 추천 글을 사람이 직접 써야 하고 "쓰는 사람이 생긴 뒤에" 내기를 바람. ComposioHQ · claudemarketplaces.com은 뺌(2026-12-12) → [[#더 할 곳 (2026-12-12)]] |
 | 다음 5 | informatik-bg.de 운영자, Struktogramm 강의 YouTube 채널에 메일 | 독일어 | 짧게, 만든 사람임을 밝힘 → [[#더 할 곳 (2026-12-12)]] |
 | 다음 6 | dev.to 교육 글 "NS 차트로 보는 알고리즘", 한국어판은 velog | 영어 · 한국어 | 광고가 아니라 교육 글로, AI로 쓴 것을 밝힘 → [[#더 할 곳 (2026-12-12)]] |
-| 다음 6a | 리트코드 풀이 시험: Two Sum 하나로 YouTube Shorts + LeetCode Discuss 풀이 글 | 영어 | "다음 6"을 리트코드 초보자 쪽으로 좁힌 시험 한 번. 반응을 본 뒤 넓힘 → [[#리트코드 초보자 (2026-12-15)]] |
+| 다음 6a | 리트코드 풀이 시험: Two Sum 하나로 YouTube Shorts + LeetCode Discuss 풀이 글 | 영어 | "다음 6"을 리트코드 초보자 쪽으로 좁힌 시험 한 번. 2026-12-26 반응이 작아 미룸 → [[#리트코드 초보자 (2026-12-15)]] |
 | 다음 7 | bildungsserver.de "Link vorschlagen" | 독일어 | 제안 길을 먼저 확인 → [[#더 할 곳 (2026-12-12)]] |
 | 나중 | Obsidian 공식 플러그인 목록 → 포럼 Share & showcase, 독일어 위키백과 토론 페이지 | 영어 · 독일어 | 플러그인이 안정된 뒤, 다른 곳의 소개가 생긴 뒤 → [[#더 할 곳 (2026-12-12)]] |
 | 그 뒤   | velog · 블로그, OKKY, X                                   | 한국어 · 영어 | 반응이 좋았던 그림과 이야기로                                                                                                                                                                                                          |
@@ -148,5 +148,6 @@ permalink: chronicles/promotion
 - 첫 시험: Two Sum 하나로 Shorts와 Discuss 풀이 글을 함께 낸다. Shorts는 팔로워 없이도 조회가 가장 많았던 곳(28일 104)이고 녹화는 `src/apps/web/promo/darn-thing.mjs`를 본뜬다. Discuss는 그 문제를 푸는 사람이 보는 곳이다. 풀이 글은 광고가 아니라 완결된 풀이(차트 · 설명 · 코드)로, 도구 이름 · 링크는 맨 아래에 작게, 만든 사람임과 AI로 옮긴 것을 밝힌다. 문제 지문은 옮기지 않고 문제 이름과 링크만.
 - 올리기 전에 확인한 것(2026-12-20): 공식 규칙 글은 없어졌고(410), 글쓰기 화면에도 자기 홍보 · 링크 · AI의 안내는 없음(마크다운 안내뿐). 풀이 글은 그 문제의 AC가 있어야 올릴 수 있음.
 - 2026-12-20 Two Sum 풀이 글을 올림. 같은 날 Shorts도 올림 → [[promotion-log#올린 기록]]. 그림은 NS 차트 옆에 같은 축척의 플로차트를 둔 쌍(메인테이너의 제안), 코드는 Java · Python 둘.
-- 그 뒤(반응을 보고): 나머지 네 문제, velog 한국어 연재, Discord는 서버 규칙을 먼저 읽고 막힌 문제에 차트로 답하는 식으로. 페이스북 그룹은 이미 세 번 올린 곳이라 당분간 쉰다.
+- 2026-12-26 반응을 보고 **미룸**: 네 곳에서 조회 17(LeetCode) · 243(Shorts, 유효 29) · 15(X), 반응은 Bluesky 좋아요 1뿐 → [[promotion-log#올린 기록]]. 12-20 ~ 26의 사이트 방문 46 가운데 네 곳에서 온 것으로 잡힌 것은 0(참조자 없음 43). 홍보 효과로는 이어 갈 까닭이 약하고, 메인테이너가 리트코드를 공부하며 재미삼아 하나씩 하는 뜻은 있어 나중에 다시 엶(메인테이너: "지금 당장은 안하고 미룰래요"). 다시 열 때의 Claude 추천(정하지 않음): 글 중심, 다음은 Binary Search, velog 한국어 먼저(독일어권 검색용 글로 다시 쓸 수 있음), LeetCode는 AC를 받을 때만, Shorts는 쉼, 2주 동안 반응이 없으면 접음.
+- 다시 열면 할 것(후보): 나머지 네 문제, velog 한국어 연재, Discord는 서버 규칙을 먼저 읽고 막힌 문제에 차트로 답하는 식으로. 페이스북 그룹은 이미 세 번 올린 곳이라 당분간 쉰다.
 - 메일의 말 가운데 확인한 것(2026-12-15): Shorts의 검색 유입은 맞으나(12-13 스튜디오, YouTube 검색 14.4%) 검색어는 flowgorithm · flowchart · nassi로 리트코드는 없었다. "LeetCode Problem Solve(약 4.4만) · DSA 리트코드 그룹(약 6.6만)에 이미 가입됨"은 기록과 다르다: 가입한 곳은 [[promotion-drafts#초안 5: 페이스북 그룹]]의 세 그룹이고, "Leetcode Problem Solving Group"(1.3만)은 후보뿐. Discord 서버의 인원은 확인하지 않음.
