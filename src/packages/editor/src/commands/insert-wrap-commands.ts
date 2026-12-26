@@ -1,7 +1,7 @@
 // The insert, wrap, unwrap and inline commands.
 import type { BlockCommandTitleKey } from '../i18n/messages';
 import { message } from '../i18n/messages';
-import { blockKindUi } from '../block-kind-ui';
+import { blockKindOrder, blockKindUi } from '../block-kind-ui';
 import { isOpenable } from '../model/doc-index';
 import { spotKinds, spotOf } from '../model/tree-place';
 import { created, keep } from '../session/session';
@@ -58,6 +58,8 @@ export function insertWrapCommands(ctx: CommandContext) {
     );
   };
 
+  // The menus keep the one order of the block kinds (UX MI1), the call block's place included.
+  const placeOf = (kind: NewBlockKind): number => blockKindOrder.indexOf(kind);
   const insertSpecs = blockKinds.flatMap((kind, order) => [
     spec(`block.insert.${kind}`, {
       title: `command.block.insert.${kind}` satisfies BlockCommandTitleKey,
@@ -66,7 +68,7 @@ export function insertWrapCommands(ctx: CommandContext) {
       run: () => {
         runInsert(kind, 'after');
       },
-      menu: { menu: 'diagram', group: 1, order: order + 11, submenu: 'insert' },
+      menu: { menu: 'diagram', group: 1, order: placeOf(kind) + 11, submenu: 'insert' },
       ...(blockKindUi[kind].hasToolbarIcon
         ? { toolbar: { group: 4, order: order + 1, icon: `block.${kind}` } }
         : {}),
@@ -79,7 +81,7 @@ export function insertWrapCommands(ctx: CommandContext) {
       run: () => {
         runInsert(kind, 'before');
       },
-      menu: { menu: 'diagram', group: 1, order: order + 1, submenu: 'insertBefore' },
+      menu: { menu: 'diagram', group: 1, order: placeOf(kind) + 1, submenu: 'insertBefore' },
       context: spotKinds('before'),
     }),
   ]);

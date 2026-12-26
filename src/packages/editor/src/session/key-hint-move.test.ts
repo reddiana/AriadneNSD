@@ -120,10 +120,10 @@ describe('choosing a row of the key hint (08-keymap, UX K1)', () => {
     expect(engine.content().diagrams[0]?.body.blocks).toHaveLength(1);
   });
 
-  it('T-2904 · UX K1: Enter with no row chosen cancels as before; Esc, ← → and a stray key cancel too', () => {
+  it('T-2904 · UX K1: Enter with no row chosen cancels as before; Esc and a stray key cancel too', () => {
     const engine = testEngine(contentOf([proc('b1')]));
     select(engine, 'b1');
-    for (const stroke of ['Enter', 'Escape', 'ArrowLeft', 'ArrowRight', 'q']) {
+    for (const stroke of ['Enter', 'Escape', 'q']) {
       engine.keys('a');
       engine.timers.runAll();
       engine.keys(stroke);
@@ -133,6 +133,35 @@ describe('choosing a row of the key hint (08-keymap, UX K1)', () => {
     // Enter outside a waiting key still edits the text.
     engine.keys('Enter');
     expect(engine.session.state.editing).not.toBeNull();
+  });
+
+  it('T-3523 · UX MI2: h l ← → keep the hint and its chosen row, and show it at once like j', () => {
+    const engine = testEngine(contentOf([proc('b1')]));
+    select(engine, 'b1');
+    for (const stroke of ['h', 'l', 'ArrowLeft', 'ArrowRight']) {
+      engine.keys('a');
+      expect(engine.keys(stroke), stroke).toEqual([true]);
+      expect(hint(engine), stroke).toMatchObject({
+        pendingKeys: 'a',
+        isKeyHintShown: true,
+        keyHintIndex: null,
+      });
+      engine.keys('j', 'j', stroke);
+      expect(hint(engine), stroke).toMatchObject({ pendingKeys: 'a', keyHintIndex: 1 });
+      engine.keys('Escape');
+    }
+    expect(bodyKinds(engine)).toEqual(['process']);
+  });
+
+  it('T-3524 · UX MI2: Shift still down after `A` moves the rows all the same', () => {
+    const engine = testEngine(contentOf([proc('b1')]));
+    select(engine, 'b1');
+    engine.keys('A', 'J');
+    expect(hint(engine)).toMatchObject({ pendingKeys: 'A', keyHintIndex: 0 });
+    engine.keys('Shift+ArrowDown');
+    expect(hint(engine).keyHintIndex).toBe(1);
+    engine.keys('K', 'H', 'L', 'Shift+ArrowLeft');
+    expect(hint(engine)).toMatchObject({ pendingKeys: 'A', keyHintIndex: 0 });
   });
 
   it('T-2905 · UX K1: in visual mode `s` waits too: j / k move the rows, Enter wraps the range, and j alone still extends', () => {

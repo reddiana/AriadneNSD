@@ -6,6 +6,8 @@
 import type { ReactElement } from 'react';
 import { useLayoutEffect, useRef, useState } from 'react';
 
+import { blockKindOfCommand } from './engine-api';
+import { BlockIcon } from './icons';
 import { displayKey } from './keys';
 import { useChrome, useChromeState, useCommands } from './use-engine';
 
@@ -82,23 +84,27 @@ export function KeyHint(): ReactElement | null {
         <kbd>{displayKey(pendingKeys)}</kbd>{' '}
         {keyHintTitle === null ? text('hint.label') : format(keyHintTitle)}
       </span>
-      {keyHintRows.map((row, index) => (
-        <span
-          className="ans-keyhint-row"
-          key={row.step}
-          role="option"
-          aria-selected={index === keyHintIndex}
-          onPointerEnter={() => {
-            handle.hoverKeyHint(index);
-          }}
-          onClick={() => {
-            handle.runKeyHint(index);
-          }}
-        >
-          <kbd>{displayKey(row.step)}</kbd>
-          <span>{titles.get(row.command) ?? row.command}</span>
-        </span>
-      ))}
+      {keyHintRows.map((row, index) => {
+        const kind = blockKindOfCommand(row.command);
+        return (
+          <span
+            className="ans-keyhint-row"
+            key={row.step}
+            role="option"
+            aria-selected={index === keyHintIndex}
+            onPointerEnter={() => {
+              handle.hoverKeyHint(index);
+            }}
+            onClick={() => {
+              handle.runKeyHint(index);
+            }}
+          >
+            <kbd>{displayKey(row.step)}</kbd>
+            {kind !== null && <BlockIcon kind={kind} />}
+            <span>{titles.get(row.command) ?? row.command}</span>
+          </span>
+        );
+      })}
     </div>
   );
 }

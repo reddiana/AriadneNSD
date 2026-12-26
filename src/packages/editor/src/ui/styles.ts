@@ -68,18 +68,20 @@ export const chromeCss = `
 }
 .ans-dropdown .ans-dropdown { top: -5px; left: 100%; margin: 0 0 0 2px; }
 .ans-dropdown .ans-dropdown.ans-flipped { left: auto; right: 100%; margin-left: 0; margin-right: 2px; }
+.ans-dropdown:focus { outline: none; }
 .ans-dropdown li { position: relative; }
 .ans-dropdown hr { border: 0; border-top: 1px solid var(--ui-line); margin: 4px 2px; }
 .ans-item {
   display: flex; align-items: center; gap: 16px; width: 100%; padding: 4px 8px;
   background: none; border: 0; border-radius: 4px; text-align: left; cursor: default;
 }
-.ans-item:hover, .ans-item:focus-visible, .ans-item[aria-expanded='true'] {
+/* The pointer moves the focus (dropdown.tsx, context-menu.tsx), so one item is lit at a time. */
+.ans-item:focus, .ans-item[aria-expanded='true'], .ans-picker .ans-item:hover {
   background: var(--ui-accent-soft); outline: none;
 }
 .ans-item[aria-disabled='true'], .ans-item[aria-disabled='true'] kbd { color: var(--ui-disabled); }
-/* A dimmed item takes no hover background; the keyboard's focus still shows where it is (M74 D3). */
-.ans-item[aria-disabled='true']:hover:not(:focus-visible) { background: none; }
+/* A dimmed item takes no background from the pointer; the keyboard's focus still shows where it is (M74 D3). */
+.ans-by-pointer > li > .ans-item[aria-disabled='true']:focus { background: none; }
 /* Why a dimmed item does not apply, at once under its title while the mouse is on it (M74 D3).
    Always in the page, so the item's aria-describedby reads it to keyboard users too. */
 .ans-tip {
@@ -194,7 +196,7 @@ export const chromeCss = `
   border-left: 3px solid var(--ui-warn); border-radius: 4px; box-shadow: 0 4px 14px var(--ui-shadow);
 }
 .ans-keyhint-title { color: var(--ui-muted); font-size: 12px; }
-.ans-keyhint-row { display: flex; gap: 10px; padding: 0 4px; margin: 0 -4px; border-radius: 3px; cursor: default; }
+.ans-keyhint-row { display: flex; align-items: center; gap: 10px; padding: 0 4px; margin: 0 -4px; border-radius: 3px; cursor: default; }
 .ans-keyhint-row[aria-selected='true'] { background: var(--ui-accent-soft); }
 .ans-keyhint-row kbd { min-width: 18px; color: var(--ui-accent); font-weight: 600; }
 
@@ -255,6 +257,8 @@ export const chromeCss = `
 .ans-palette li[aria-selected='true'] { background: var(--ui-accent-soft); }
 .ans-palette li[aria-disabled='true'] .ans-title,
 .ans-palette li[aria-disabled='true'] kbd { color: var(--ui-disabled); }
+.ans-palette-icon { display: flex; flex: none; width: 22px; }
+.ans-palette li[aria-disabled='true'] .ans-block-icon { opacity: 0.45; }
 .ans-palette .ans-title { flex: 1; }
 .ans-palette .ans-reason { color: var(--ui-muted); font-size: 12px; }
 .ans-palette kbd { margin-left: 6px; }

@@ -231,6 +231,15 @@ describe('a branch label and a header (UX CM2)', () => {
     expect(isSubmenuOpen()).toBe(true);
   });
 
+  it('T-3531 · UX MI1: the submenu that wraps a branch’s contents has the block icons', () => {
+    const menu = openOnLabel();
+    fireEvent.click(wrapLine(menu), { detail: 0 });
+    const items = within(screen.getByRole('menu', { name: 'Wrap Branch Contents' })).getAllByRole(
+      'menuitem',
+    );
+    expect(items.map((item) => item.querySelector('.ans-block-icon') !== null)).toEqual([true]);
+  });
+
   it('T-3215 · UX CM2: a click on a line whose submenu the pointer opened keeps it open', () => {
     const wrap = wrapLine(openOnLabel());
     fireEvent.pointerEnter(wrap, { pointerType: 'mouse' });

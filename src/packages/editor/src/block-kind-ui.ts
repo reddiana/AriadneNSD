@@ -45,3 +45,25 @@ export const toolbarKinds: ReadonlyArray<NewBlockKind> = blockKinds.filter(
 export const wrapKinds: ReadonlyArray<WrapKind> = blockKinds.filter((kind): kind is WrapKind =>
   isControlKind(kind),
 );
+
+/** A block kind the UI can put in: the creatable kinds and the call block. */
+type InsertKind = NewBlockKind | 'call';
+
+/**
+ * The one order of the block kinds wherever the UI lists them (UX MI1): the toolbar's icons, with
+ * the call block last, then the kinds without a toolbar icon (Try).
+ */
+export const blockKindOrder: ReadonlyArray<InsertKind> = [
+  ...toolbarKinds,
+  'call',
+  ...blockKinds.filter((kind) => !toolbarKinds.includes(kind)),
+];
+
+/**
+ * The block kind a command puts in or wraps in (`block.insert.<kind>`, `block.insertBefore.<kind>`,
+ * `block.wrap.<kind>`), or `null` for the others. Its row in a popup menu has the kind's icon.
+ */
+export function blockKindOfCommand(id: string): InsertKind | null {
+  const name = /^block\.(?:insert|insertBefore|wrap)\.(\w+)$/.exec(id)?.[1];
+  return blockKindOrder.find((kind) => kind === name) ?? null;
+}

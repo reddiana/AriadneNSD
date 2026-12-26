@@ -17,13 +17,25 @@ export type Timers = {
 /** The key hint shows this long after the first key of a sequence (UX K1). */
 export const keyHintDelay = 400;
 
-/** The keys that move the chosen row of the key hint (the hint's second keys never use them). */
-const hintMoves: Readonly<Record<string, 1 | -1 | undefined>> = {
+/**
+ * The move keys in the key hint (the hint's second keys never use them). The hint is one column, so
+ * the keys to the side move nothing and keep the hint (UX MI2).
+ */
+const hintMoves: Readonly<Record<string, 1 | -1 | 0 | undefined>> = {
   j: 1,
   ArrowDown: 1,
   k: -1,
   ArrowUp: -1,
+  h: 0,
+  ArrowLeft: 0,
+  l: 0,
+  ArrowRight: 0,
 };
+
+/** The move of a key, also while Shift is still down from the `A` before it. */
+function hintMoveOf(stroke: string): 1 | -1 | 0 | undefined {
+  return hintMoves[/^[HJKL]$/.test(stroke) ? stroke.toLowerCase() : stroke.replace(/^Shift\+/, '')];
+}
 
 /** What the key reader reads from and calls on the session. */
 export type KeyReaderHost = {
@@ -110,7 +122,7 @@ export class KeyReader {
     this.isEscArmed = false;
     this.isAfterEditEsc = false;
     if (this.current.pendingKeys !== null) {
-      const direction = hintMoves[stroke];
+      const direction = hintMoveOf(stroke);
       if (direction !== undefined) {
         this.moveHint(direction);
         return true;
@@ -142,9 +154,10 @@ export class KeyReader {
 
   /**
    * `j` / `k` / `↓` / `↑` while a first key waits: shows the hint at once and moves the chosen
-   * row, from none to the first (down) or the last (up) row, around at the ends.
+   * row, from none to the first (down) or the last (up) row, around at the ends. `0` (a key to the
+   * side) only shows the hint.
    */
-  private moveHint(direction: 1 | -1): void {
+  private moveHint(direction: 1 | -1 | 0): void {
     const count = this.hintRows().length;
     if (count === 0) {
       return;
@@ -152,8 +165,10 @@ export class KeyReader {
     this.clearHintTimer();
     this.isHintShownValue = true;
     const from = this.hintIndexValue;
-    this.hintIndexValue =
-      from === null ? (direction === 1 ? 0 : count - 1) : (from + direction + count) % count;
+    if (direction !== 0) {
+      this.hintIndexValue =
+        from === null ? (direction === 1 ? 0 : count - 1) : (from + direction + count) % count;
+    }
     this.touch();
   }
 

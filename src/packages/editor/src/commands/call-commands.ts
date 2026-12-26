@@ -1,6 +1,6 @@
 // The call block commands (R-BLK-07, interaction rules "호출 블록").
 import type { CommandSpec, PickerItem } from '../contracts';
-import { toolbarKinds } from '../block-kind-ui';
+import { blockKindOrder, toolbarKinds } from '../block-kind-ui';
 import { message } from '../i18n/messages';
 import { created, keep } from '../session/session';
 import type { EditorState } from '../state/editor-state';
@@ -134,12 +134,13 @@ export function callCommands(ctx: CommandContext) {
     putCall(picked, spot, side, diagramOf(index(), selection));
   };
 
+  const callPlace = blockKindOrder.indexOf('call');
   const insertCallSpecs: ReadonlyArray<CommandSpec> = [
     spec('block.insert.call', {
       edits: true,
       when: insertWhen('after'),
       run: () => runInsertCall('after'),
-      menu: { menu: 'diagram', group: 1, order: 17, submenu: 'insert' },
+      menu: { menu: 'diagram', group: 1, order: callPlace + 11, submenu: 'insert' },
       toolbar: { group: 4, order: toolbarKinds.length + 1, icon: 'block.call' },
       context: spotKinds('after'),
     }),
@@ -147,7 +148,7 @@ export function callCommands(ctx: CommandContext) {
       edits: true,
       when: insertWhen('before'),
       run: () => runInsertCall('before'),
-      menu: { menu: 'diagram', group: 1, order: 7, submenu: 'insertBefore' },
+      menu: { menu: 'diagram', group: 1, order: callPlace + 1, submenu: 'insertBefore' },
       context: spotKinds('before'),
     }),
   ];
