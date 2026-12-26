@@ -1,9 +1,9 @@
 {
   "id": "ariadne-nsd",
   "name": "AriadneNSD",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "minAppVersion": "1.8.7",
-  "description": "Draw and edit Nassi-Shneiderman diagrams (structograms) in your notes. Diagrams are saved as SVG files, so they show as pictures even where the editor is not installed.",
+  "description": "Draw NS diagrams (Nassi-Shneiderman diagrams, structograms, Struktogramme): structured flowcharts for algorithms, pseudocode and program control flow. A visual editor that saves SVG files, so diagrams show as pictures even where it is not installed.",
   "author": "reddiana",
   "authorUrl": "https://github.com/reddiana",
   "isDesktopOnly": true
