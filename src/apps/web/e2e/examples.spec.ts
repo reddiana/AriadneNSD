@@ -2,7 +2,7 @@
 // Help › Examples… and the toolbar's "Examples", which open the same modal.
 import { expect, test } from './fixtures';
 
-import { canvas, openApp, pageTitle } from './support';
+import { canvas, openApp, pageTitle, placesModal } from './support';
 
 const modal = '.ans-backdrop[data-kind="examples"] .ans-modal';
 
@@ -66,6 +66,29 @@ test('T-0283 · UX EX3: the toolbar\'s "Examples" opens the examples modal', asy
   await dialog.locator('[data-example="dijkstra"]').click();
   await expect(dialog).toHaveCount(0);
   await expect(page).toHaveTitle("Dijkstra's shortest path.ns.svg – AriadneNSD");
+});
+
+test('T-3513 · UX EX2: the blank document card replaces the example with an empty new document', async ({
+  page,
+}) => {
+  await openApp(page);
+  const examples = page.getByRole('toolbar').getByRole('button', { name: 'Examples' });
+  await examples.click();
+  await page.locator(`${modal} [data-example="merge-sort"]`).click();
+  await expect(page).toHaveTitle('Merge sort.ns.svg – AriadneNSD');
+  await examples.click();
+  await page.locator(`${modal} [data-example="blank"]`).click();
+  await expect(page.locator(modal)).toHaveCount(0);
+  await expect(page).not.toHaveTitle(/Merge sort/);
+  await expect(page.locator('.ans-canvas svg text', { hasText: 'merge' })).toHaveCount(0);
+});
+
+test('T-3514 · UX EX2 · BS1: the open file card shows the open modal', async ({ page }) => {
+  await openApp(page);
+  await page.getByRole('toolbar').getByRole('button', { name: 'Examples' }).click();
+  await page.locator(`${modal} [data-example="open"]`).click();
+  await expect(page.locator(modal)).toHaveCount(0);
+  await expect(placesModal(page)).toBeVisible();
 });
 
 test("T-0284 · BUG-02: the toolbar's dropdown opens over the canvas, not inside the toolbar", async ({

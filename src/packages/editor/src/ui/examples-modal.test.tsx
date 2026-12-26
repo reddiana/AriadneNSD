@@ -118,3 +118,56 @@ describe('the welcome with the front page introduction (UX SR2)', () => {
     expect(within(dialog()).getByRole('heading', { level: 2 }).textContent).toBe('예제 열기');
   });
 });
+
+describe('the examples modal from the toolbar and Help (UX EX2 · EX3)', () => {
+  const leads: Readonly<Record<Locale, string>> = {
+    en: 'An example opens as a new document. This document closes; a document opened from a file can be restored by opening that file again.',
+    ko: '예제는 새 문서로 열립니다. 지금 문서는 닫힙니다. 파일로 연 문서는 그 파일을 다시 열면 복원할 수 있습니다.',
+    de: 'Ein Beispiel öffnet sich als neues Dokument. Dieses Dokument wird geschlossen; ein aus einer Datei geöffnetes Dokument stellen Sie wieder her, indem Sie die Datei erneut öffnen.',
+  };
+
+  function openMenuMode(examples: ExamplesHost, locale: Locale = 'en') {
+    const engine = fakeEngine([]);
+    renderApp(engine, { locale, examples });
+    act(() => {
+      engine.handle.commands.run(uiCommandIds.examples);
+    });
+    return engine;
+  }
+  const card = (id: string): HTMLElement => {
+    const found = dialog().querySelector<HTMLElement>(`[data-example="${id}"]`);
+    if (found === null) throw new Error(`no card ${id}`);
+    return found;
+  };
+
+  it.each(['en', 'ko', 'de'] as const)(
+    'T-3510 · UX EX3: on the web (%s) it has the whole note about the current document, ten examples, then blank and open file',
+    (locale) => {
+      openMenuMode(host({ isFirstVisit: false }), locale);
+      expect(dialog().querySelector('.ans-note')?.textContent).toBe(leads[locale]);
+      const ids = [...dialog().querySelectorAll<HTMLElement>('.ans-example-card')].map(
+        (element) => element.dataset.example,
+      );
+      expect(ids).toHaveLength(12);
+      expect(ids.slice(-2)).toEqual(['blank', 'open']);
+    },
+  );
+
+  it.each([
+    ['blank', 'file.new'],
+    ['open', 'file.open'],
+  ])('T-3511 · UX EX2: the card "%s" closes the modal and runs %s', (id, command) => {
+    const engine = openMenuMode(host({ isFirstVisit: false }));
+    fireEvent.click(card(id));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(engine.ran.at(-1)).toBe(command);
+  });
+
+  it('T-3512 · R-EDIT-25: an example card closes the modal and asks the shell to open that example, once', () => {
+    const open = vi.fn<(id: string) => void>();
+    openMenuMode({ ...host({ isFirstVisit: false }), open });
+    fireEvent.click(card('quicksort'));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(open.mock.calls).toEqual([['quicksort']]);
+  });
+});
