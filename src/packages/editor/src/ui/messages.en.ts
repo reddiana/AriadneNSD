@@ -58,7 +58,7 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.13.4 has a new right-click menu for the diagram.\n' +
+    '0.13.5 works the same as 0.13.4, which brought a new right-click menu for the diagram.\n' +
     '- Right-click a block, and the block icons appear just above the pointer: click to insert below, Shift+click above, Ctrl+click to wrap\n' +
     '- The icons of the right-click menu can be dragged onto the diagram, like those on the toolbar\n' +
     '- The menu shows only the commands you can use now, and a right-click on the empty canvas can start a new diagram\n' +
@@ -106,6 +106,8 @@ export const en = {
   'examples.menuTitle': 'Open an Example',
   'examples.menuLead':
     'An example opens as a new document. This document closes; a document opened from a file can be restored by opening that file again.',
+  'examples.menuLeadNewFile':
+    'An example opens as a new file in the same folder. If this diagram is still empty, it opens here.',
   'examples.blankWelcome': 'Start with a blank document',
   'examples.blankWelcomeWhat': 'Will not ask again',
   'examples.blank': 'Blank document',

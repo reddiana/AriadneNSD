@@ -1,9 +1,10 @@
 // @vitest-environment happy-dom
 // The NS diagram tab with a fake Obsidian (src/testing/fake-obsidian.ts) and the real editor and
 // fonts: opening, auto save, saving on close, and changes made outside the tab (04-obsidian-plugin 4).
-import { loadAllLocales } from '@ariadne-nsd/core';
+import type { Doc } from '@ariadne-nsd/core';
+import { loadAllLocales, openSvgFile } from '@ariadne-nsd/core';
 import type { Appearance } from '@ariadne-nsd/editor';
-import { documentSettingIds, settingIds } from '@ariadne-nsd/editor';
+import { documentSettingIds, examples, settingIds } from '@ariadne-nsd/editor';
 import type { TFile as ObsidianFile, WorkspaceLeaf as ObsidianLeaf } from 'obsidian';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -26,12 +27,13 @@ afterEach(() => {
   notices.length = 0;
 });
 
-function setUp(text: string, stored: Record<string, unknown> = {}) {
+function setUp(text: string, stored: Record<string, unknown> = {}, example: Doc | null = null) {
   const vault = new FakeVault();
   const file = vault.add('d/flow.ns.svg', text);
   const leaf = new WorkspaceLeaf({ vault });
   const closed: string[] = [];
   const started: unknown[] = [];
+  const newFiles: { readonly name: string; readonly beside: string }[] = [];
   const view = new NsDiagramView(leaf as unknown as ObsidianLeaf, {
     settings: createPluginSettings({ settings: stored }, () => undefined),
     locale: () => 'en',
@@ -45,10 +47,15 @@ function setUp(text: string, stored: Record<string, unknown> = {}) {
       closed.push(closedFile.path);
       return Promise.resolve();
     },
+    openExample: (_doc, name, beside) => {
+      newFiles.push({ name, beside: beside.path });
+      return Promise.resolve();
+    },
+    takeExample: () => example,
   });
   const viewFile = file as unknown as ObsidianFile;
   (view as unknown as { file: TFile }).file = file;
-  return { vault, file, viewFile, view, closed, started, leaf };
+  return { vault, file, viewFile, view, closed, started, leaf, newFiles };
 }
 
 /** An edit that marks the document dirty: the drawing's header shape. */
@@ -163,6 +170,108 @@ describe('the NS diagram tab (04-obsidian-plugin 1 · 4)', () => {
       expect(ids()).toContain('help.about');
     });
     expect(ids()).not.toContain('help.whatsNew');
+    await view.onUnloadFile(viewFile);
+  });
+});
+
+describe('the examples in the NS diagram tab (R-EDIT-25, 04-obsidian-plugin 2)', () => {
+  const mergeSort = (): Doc => {
+    const example = examples.find((item) => item.id === 'merge-sort');
+    if (example === undefined) throw new Error('no example');
+    return example.build({ headStyle: 'title', locale: 'en' });
+  };
+
+  /** A saved merge sort, as a file the user already has. */
+  async function savedText(): Promise<string> {
+    const { view, viewFile, vault, file } = setUp('');
+    await view.onLoadFile(viewFile);
+    await view.openExample('merge-sort');
+    await view.onUnloadFile(viewFile);
+    return vault.texts.get(file.path) ?? '';
+  }
+
+  it('T-3517: in a diagram nothing was drawn in, the example fills that file and is written at once, also with auto save off', async () => {
+    const { view, viewFile, vault, newFiles } = setUp('', { [settingIds.autoSave]: false });
+    await view.onLoadFile(viewFile);
+    await view.openExample('merge-sort');
+    expect(newFiles).toEqual([]);
+    expect(vault.writes.map((write) => write.path)).toEqual(['d/flow.ns.svg']);
+    expect(openSvgFile(vault.writes[0]?.text ?? '').ok).toBe(true);
+    expect(vault.writes[0]?.text).toContain('merge');
+    expect(view.handle?.status().dirty).toBe(false);
+    await view.onUnloadFile(viewFile);
+    expect(vault.writes).toHaveLength(1);
+  });
+
+  it('T-3518: in a file with a drawing, the example becomes a new file beside it, and this one is neither shown differently nor written', async () => {
+    const text = await savedText();
+    const { view, viewFile, vault, newFiles } = setUp(text);
+    await view.onLoadFile(viewFile);
+    const before = view.handle?.status();
+    await view.openExample('quicksort');
+    expect(newFiles).toEqual([{ name: 'Quicksort', beside: 'd/flow.ns.svg' }]);
+    expect(view.handle?.status()).toEqual(before);
+    await view.onUnloadFile(viewFile);
+    expect(vault.writes).toEqual([]);
+    expect(vault.texts.get('d/flow.ns.svg')).toBe(text);
+  });
+
+  it('T-3519: edits not saved yet count as a drawing: the example goes to a new file and the edits are saved', async () => {
+    const { view, viewFile, vault, newFiles } = setUp('', { [settingIds.autoSave]: false });
+    await view.onLoadFile(viewFile);
+    edit(view);
+    await view.openExample('merge-sort');
+    expect(newFiles).toHaveLength(1);
+    expect(view.handle?.status().dirty).toBe(true);
+    await view.onUnloadFile(viewFile);
+    expect(vault.writes).toHaveLength(1);
+    expect(vault.writes[0]?.text).not.toContain('merge');
+  });
+
+  it('T-3520: a new file made for an example opens with it and is written without an edit, before its tab reports that it closed', async () => {
+    const { view, viewFile, vault, closed } = setUp('', {}, mergeSort());
+    await view.onLoadFile(viewFile);
+    // Closed at once, while the first write still runs: an empty file would go to the trash.
+    const unloading = view.onUnloadFile(viewFile);
+    expect(closed).toEqual([]);
+    await unloading;
+    expect(closed).toEqual(['d/flow.ns.svg']);
+    expect(vault.writes).toHaveLength(1);
+    expect(vault.texts.get('d/flow.ns.svg')).toContain('merge');
+  });
+
+  it('T-3521: when writing the example fails, the user is told and closing the tab tries again', async () => {
+    const { view, viewFile, vault } = setUp('');
+    await view.onLoadFile(viewFile);
+    const modify = vi.spyOn(vault, 'modify').mockRejectedValueOnce(new Error('disk full'));
+    await view.openExample('merge-sort');
+    expect(notices.join('\n')).toContain('flow.ns.svg');
+    expect(vault.writes).toEqual([]);
+    await view.onUnloadFile(viewFile);
+    expect(modify).toHaveBeenCalledTimes(2);
+    expect(vault.texts.get('d/flow.ns.svg')).toContain('merge');
+  });
+
+  it('T-3522: Help › Examples… opens the modal in the tab, with the ten examples and no welcome', async () => {
+    const { view, viewFile, vault } = setUp('');
+    await view.onLoadFile(viewFile);
+    await vi.waitFor(() => {
+      expect(view.handle?.commands.list().map((command) => command.id)).toContain('help.examples');
+    });
+    const root = view.contentEl;
+    expect(root.querySelectorAll('.ans-example-card')).toHaveLength(0);
+    view.handle?.commands.run('help.examples');
+    await vi.waitFor(() => {
+      expect(root.querySelectorAll('.ans-example-card')).toHaveLength(10);
+    });
+    root.querySelector<HTMLElement>('[data-example="merge-sort"]')?.click();
+    await vi.waitFor(
+      () => {
+        expect(vault.writes).toHaveLength(1);
+      },
+      { timeout: 4000 },
+    );
+    expect(root.querySelectorAll('.ans-example-card')).toHaveLength(0);
     await view.onUnloadFile(viewFile);
   });
 });

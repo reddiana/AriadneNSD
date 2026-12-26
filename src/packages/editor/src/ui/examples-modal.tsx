@@ -102,12 +102,15 @@ export function ExamplesModal({
   onClose,
   thumbnailUrl,
   intro,
+  opensNewFile = false,
 }: {
   readonly mode: ExamplesMode;
   /** The front page introduction for the welcome (UX SR2); the menu mode never shows it. */
   readonly intro?: WelcomeIntro | undefined;
   readonly examples: ReadonlyArray<ExampleInfo>;
   readonly thumbnailUrl?: ((id: string, locale: Locale) => string | undefined) | undefined;
+  /** An example opens as a new file: another note, and no blank · open file cards. */
+  readonly opensNewFile?: boolean;
   readonly onExample: (id: string) => void;
   readonly onBlank: () => void;
   readonly onOpenFile: () => void;
@@ -116,8 +119,8 @@ export function ExamplesModal({
   const { locale, text } = useChrome();
   const isWelcome = mode === 'welcome';
   const shownIntro = isWelcome ? intro : undefined;
-  const lead =
-    shownIntro?.examplesLead ?? text(isWelcome ? 'examples.welcomeLead' : 'examples.menuLead');
+  const menuLead = opensNewFile ? 'examples.menuLeadNewFile' : 'examples.menuLead';
+  const lead = shownIntro?.examplesLead ?? text(isWelcome ? 'examples.welcomeLead' : menuLead);
   return (
     <Modal
       title={
@@ -154,24 +157,38 @@ export function ExamplesModal({
             </button>
           );
         })}
-        <button type="button" className="ans-example-card" data-example="blank" onClick={onBlank}>
-          <span className="ans-example-thumb ans-example-plain" aria-hidden="true">
-            +
-          </span>
-          <span className="ans-example-name">
-            {text(isWelcome ? 'examples.blankWelcome' : 'examples.blank')}
-          </span>
-          <span className="ans-example-what">
-            {text(isWelcome ? 'examples.blankWelcomeWhat' : 'examples.blankWhat')}
-          </span>
-        </button>
-        <button type="button" className="ans-example-card" data-example="open" onClick={onOpenFile}>
-          <span className="ans-example-thumb ans-example-plain" aria-hidden="true">
-            ↥
-          </span>
-          <span className="ans-example-name">{text('examples.openFile')}</span>
-          <span className="ans-example-what">{openableExtensions}</span>
-        </button>
+        {!opensNewFile && (
+          <>
+            <button
+              type="button"
+              className="ans-example-card"
+              data-example="blank"
+              onClick={onBlank}
+            >
+              <span className="ans-example-thumb ans-example-plain" aria-hidden="true">
+                +
+              </span>
+              <span className="ans-example-name">
+                {text(isWelcome ? 'examples.blankWelcome' : 'examples.blank')}
+              </span>
+              <span className="ans-example-what">
+                {text(isWelcome ? 'examples.blankWelcomeWhat' : 'examples.blankWhat')}
+              </span>
+            </button>
+            <button
+              type="button"
+              className="ans-example-card"
+              data-example="open"
+              onClick={onOpenFile}
+            >
+              <span className="ans-example-thumb ans-example-plain" aria-hidden="true">
+                ↥
+              </span>
+              <span className="ans-example-name">{text('examples.openFile')}</span>
+              <span className="ans-example-what">{openableExtensions}</span>
+            </button>
+          </>
+        )}
       </div>
       {isWelcome && <p className="ans-note ans-example-foot">{text('examples.welcomeFoot')}</p>}
     </Modal>

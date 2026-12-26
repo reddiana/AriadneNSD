@@ -108,6 +108,16 @@ sequenceDiagram
 	- 그사이 노트를 고쳐 줄이 밀렸으면 처음 기억한 줄 · 칸에 들어간다(자리를 따라가지 않음). 그사이 노트를 지웠거나 옮겼으면 넣지 못했다고 알린다(Notice).
 	- 기억은 메모리에만 있다. 탭을 닫기 전에 Obsidian을 끄면 파일은 남고 노트에 넣지 않는다.
 
+### 2.1 예제
+
+요구사항: [[01-requirements#^r-edit|R-EDIT-25]], [[01-requirements#^r-obs-2|R-OBS-11]]. 예제의 목록 · 모달 · 명령은 `editor`의 것이고([[10-screen-layout]]의 "예제"), 여는 방식만 웹과 다르다 → [[ux-decisions#OB6. Obsidian의 예제는 볼트의 새 파일로 열린다|OB6]]
+
+- **탭에 그린 것이 있으면:** 지금 파일과 같은 폴더에 예제 이름의 새 파일을 만들어 새 탭으로 연다. 이름은 화면 언어를 따르고(`병합 정렬.ns.svg`), 있으면 `-2`부터 번호를 붙인다. 지금 탭과 파일은 그대로다. 저장하지 않은 편집도 그린 것이다. 노트에는 넣지 않는다.
+- **탭이 비어 있으면**(파일이 0바이트이고 편집하지 않음): 그 파일에 예제를 채운다. 파일 이름은 그대로이고, "Insert new NS diagram"으로 만든 것이면 탭을 닫을 때 노트에 들어간다.
+- **바로 저장한다:** 연 예제는 편집기에서 저장 안 됨이 아니므로(`doc` → [[03-editor#6. 셸과의 연결]]) 자동 저장이 걸리지 않는다. 그래서 `hasUnwrittenExample`로 표시해 두고 열자마자 쓴다. 자동 저장과 같은 줄에 서므로 저장이 겹치지 않고, 탭을 닫으면 그 저장을 기다린다. 자동 저장을 꺼도 쓴다. 실패하면 Notice로 알리고 탭을 닫을 때 다시 쓴다.
+- **새 파일로 여는 흐름:** `main.ts`가 빈 파일을 만들고 예제 문서를 파일(`TFile`)마다 기억한 뒤 탭을 연다. 탭은 `takeExample`로 그 문서를 한 번 가져가 열고 쓴다. 끝내 쓰지 못한 빈 파일은 탭을 닫을 때 휴지통으로 간다.
+- **모달:** `ExamplesHost.opensNewFile`을 켜서 "빈 문서" · "파일 열기…" 카드가 없고 안내 문구가 다르다. 환영은 없다(`isFirstVisit: false`). 썸네일은 `main.js`에 싣지 않고 모달이 그린다. Obsidian의 `button` 스타일이 카드의 배치를 바꾸므로 `styles.css`가 카드에서 되돌린다.
+
 ## 3. 삽입된 다이어그램 편집 ("Edit NS diagram")
 
 요구사항: [[01-requirements#^r-obs|R-OBS-02]], [[01-requirements#^r-obs-2|R-OBS-09]]
@@ -151,8 +161,6 @@ sequenceDiagram
 
 - **커뮤니티 플러그인 목록의 자동 검토:** 목록은 Release마다 manifest · 소스 코드 · 빌드를 검사하고, 오류가 있으면 Obsidian 안에서 설치되지 않는다. Release를 이 저장소에 내므로(→ [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]) 웹과 갤러리의 코드도 검사에 들 수 있다. 그래서 저장소의 코드에는 `innerHTML` 대입 · `<style>` 요소 만들기 · 고정 인라인 스타일을 두지 않는다. 콘솔에는 `warn` · `error` · `debug`만 쓰고, ESLint 규칙을 주석으로 끄지 않고 설정(`src/eslint.config.js`)에서 허용한다.
 
-> [!info] 미완성: 커뮤니티 플러그인 목록에 아직 등록하지 않았다. 베타로 등록한다 → [[dr-0032-obsidian-community-listing-in-beta|DR-0032]].
-
 ## 7. Obsidian 새 버전에서 확인할 것
 
 1장의 비공개 내부 API에 기대는 것들입니다. Obsidian을 새 버전으로 올린 뒤 직접 확인합니다.
@@ -169,8 +177,8 @@ sequenceDiagram
 
 | 모듈 | 담당 |
 | --- | --- |
-| `main.ts` | 플러그인(`Plugin`): 뷰 · 이벤트 · 메뉴 · 명령 · 설정 탭을 등록하고, 새 다이어그램을 만들고 넣는다(2장) |
-| `ns-view.ts` · `view-app.tsx` | NS 다이어그램 탭(`FileView`)과 그 안의 `EditorApp`: 열기, 자동 저장, 외부 변경(4장) |
+| `main.ts` | 플러그인(`Plugin`): 뷰 · 이벤트 · 메뉴 · 명령 · 설정 탭을 등록하고, 새 다이어그램과 예제 파일을 만들고 넣는다(2장) |
+| `ns-view.ts` · `view-app.tsx` | NS 다이어그램 탭(`FileView`)과 그 안의 `EditorApp`: 열기, 예제(2.1), 자동 저장, 외부 변경(4장) |
 | `internals.ts` | 비공개 내부 API: `setViewState` 래퍼, 노트의 그림 갱신(1장) |
 | `vault-document-store.ts` · `autosave.ts` | `DocumentStore`와 자동 저장 타이머(4장) |
 | `plugin-settings.ts` · `settings-tab.ts` · `host-lists.ts` | `SettingsStore`(플러그인 데이터), 설정 탭, 명령 팔레트와 설정 탭에 넣을 목록(ADR-0033) |

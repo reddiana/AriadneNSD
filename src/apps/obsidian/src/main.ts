@@ -1,6 +1,6 @@
 // The Obsidian plugin AriadneNSD (04-obsidian-plugin): opens `.ns.svg` files of the vault in the
 // NS diagram tab, inserts new diagrams into notes, and keeps the notes' pictures fresh.
-import type { Locale } from '@ariadne-nsd/core';
+import type { Doc, Locale } from '@ariadne-nsd/core';
 import { loadLocale, screenLocale } from '@ariadne-nsd/core';
 import type { Appearance, EditorHandle, SettingsStore } from '@ariadne-nsd/editor';
 import { settingIds } from '@ariadne-nsd/editor';
@@ -26,7 +26,15 @@ import { NsDiagramView, nsViewType } from './ns-view';
 import type { InsertTarget } from './pending-inserts';
 import { createPendingInserts } from './pending-inserts';
 import { createPluginSettings, readPluginData } from './plugin-settings';
-import { embedText, fileNameOf, freeDiagramPath, insertAt, isNsSvgPath } from './paths';
+import {
+  diagramFileName,
+  embedText,
+  exampleFileName,
+  fileNameOf,
+  freeDiagramPath,
+  insertAt,
+  isNsSvgPath,
+} from './paths';
 import { NsSettingTab } from './settings-tab';
 
 /** Listeners of one kind of change. */
@@ -55,6 +63,8 @@ function listeners<T>(): {
 export default class AriadneNsdPlugin extends Plugin {
   private store!: SettingsStore;
   private readonly pending = createPendingInserts<TFile>();
+  /** The examples that new empty files start with, until their tabs open (R-EDIT-25). */
+  private readonly newExamples = new Map<TFile, Doc>();
   private readonly appearanceChanged = listeners<Appearance>();
   private readonly localeChanged = listeners<Locale>();
   private readonly logLines: string[] = [];
@@ -100,6 +110,12 @@ export default class AriadneNsdPlugin extends Plugin {
             this.addPaletteCommands(handle);
           },
           fileClosed: (file) => this.fileClosed(file),
+          openExample: (doc, name, beside) => this.openExample(doc, name, beside),
+          takeExample: (file) => {
+            const doc = this.newExamples.get(file) ?? null;
+            this.newExamples.delete(file);
+            return doc;
+          },
         }),
     );
     // `.ns.svg` opens in our tab, whichever view `.svg` would open with (Obsidian's picture view, or
@@ -292,10 +308,16 @@ export default class AriadneNsdPlugin extends Plugin {
     const cursor = editor.getCursor();
     let file: TFile;
     try {
-      const path = await freeDiagramPath(note.basename, async (name) => {
-        const candidate = await this.app.fileManager.getAvailablePathForAttachment(name, note.path);
-        return fileNameOf(candidate) === name ? candidate : null;
-      });
+      const path = await freeDiagramPath(
+        (n) => diagramFileName(note.basename, n),
+        async (name) => {
+          const candidate = await this.app.fileManager.getAvailablePathForAttachment(
+            name,
+            note.path,
+          );
+          return fileNameOf(candidate) === name ? candidate : null;
+        },
+      );
       file = await this.createEmptyFile(path);
     } catch (error) {
       this.log('Creating a diagram failed', error);
@@ -308,22 +330,45 @@ export default class AriadneNsdPlugin extends Plugin {
 
   /** "New NS diagram" in a folder (R-OBS-08): made and opened, inserted nowhere. */
   private async newDiagram(folder: TFolder): Promise<void> {
-    let file: TFile;
+    const file = await this.createIn(folder, (n) => diagramFileName(null, n));
+    if (file !== null) {
+      await this.openDiagram(file);
+    }
+  }
+
+  /**
+   * An example as a new file next to `beside`, in its own tab (R-EDIT-25). The file is made empty
+   * like any new diagram; its tab takes the example and writes it.
+   */
+  private async openExample(doc: Doc, name: string, beside: TFile): Promise<void> {
+    const folder = beside.parent ?? this.app.vault.getRoot();
+    const file = await this.createIn(folder, (n) => exampleFileName(name, n));
+    if (file !== null) {
+      this.newExamples.set(file, doc);
+      await this.openDiagram(file);
+    }
+  }
+
+  /**
+   * Makes an empty diagram in a folder under the first free name, inserted into no note; if it is
+   * still empty when its tab closes, it goes to the trash. `null`: it could not be made.
+   */
+  private async createIn(folder: TFolder, nameOf: (n: number) => string): Promise<TFile | null> {
     try {
-      const path = await freeDiagramPath(null, (name) => {
+      const path = await freeDiagramPath(nameOf, (name) => {
         const candidate = normalizePath(folder.isRoot() ? name : `${folder.path}/${name}`);
         return Promise.resolve(
           this.app.vault.getAbstractFileByPath(candidate) === null ? candidate : null,
         );
       });
-      file = await this.createEmptyFile(path);
+      const file = await this.createEmptyFile(path);
+      this.pending.add(file, null);
+      return file;
     } catch (error) {
       this.log('Creating a diagram failed', error);
       new Notice(shellText(this.locale(), 'createFailed'));
-      return;
+      return null;
     }
-    this.pending.add(file, null);
-    await this.openDiagram(file);
   }
 
   /**

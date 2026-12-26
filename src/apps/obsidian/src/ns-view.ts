@@ -1,9 +1,21 @@
 // The NS diagram tab (04-obsidian-plugin 1 · 4): an Obsidian `FileView` that holds one editor for
 // one `.ns.svg` file of the vault, saves it as the user edits (2 s after the last edit, and when
 // the tab closes) and follows changes made outside the tab.
-import type { Locale } from '@ariadne-nsd/core';
-import type { Appearance, EditorHandle, SaveFonts, SettingsStore } from '@ariadne-nsd/editor';
-import { createEditor, installStyles, settingIds } from '@ariadne-nsd/editor';
+import type { Doc, Locale } from '@ariadne-nsd/core';
+import type {
+  Appearance,
+  EditorHandle,
+  ExamplesHost,
+  SaveFonts,
+  SettingsStore,
+} from '@ariadne-nsd/editor';
+import {
+  createEditor,
+  examples,
+  installStyles,
+  rememberedHeadStyle,
+  settingIds,
+} from '@ariadne-nsd/editor';
 import type { TFile, WorkspaceLeaf } from 'obsidian';
 import { FileView, Notice, normalizePath } from 'obsidian';
 import { createElement } from 'react';
@@ -35,6 +47,10 @@ export type ViewServices = {
   readonly editorStarted: (handle: EditorHandle) => void;
   /** A file's tab let it go (closed, or showed another file), after its last save. */
   readonly fileClosed: (file: TFile) => Promise<void>;
+  /** Opens an example in a tab of its own, as a new file named after it, next to `beside`. */
+  readonly openExample: (doc: Doc, name: string, beside: TFile) => Promise<void>;
+  /** The example a new empty file starts with (`openExample`), once; `null` for other files. */
+  readonly takeExample: (file: TFile) => Doc | null;
 };
 
 /** One open diagram: the editor and what was made for it. */
@@ -45,6 +61,11 @@ type Session = {
   readonly root: Root;
   readonly autosave: Autosave;
   readonly stop: () => void;
+  /**
+   * An example fills the file but is not written yet. The editor calls it clean (nothing was
+   * edited), so without this it would never be saved and the file would stay empty.
+   */
+  hasUnwrittenExample: boolean;
 };
 
 export class NsDiagramView extends FileView {
@@ -93,6 +114,7 @@ export class NsDiagramView extends FileView {
       },
     });
     const text = await store.read();
+    const example = services.takeExample(file);
     const doc = this.contentEl.ownerDocument;
     const canvas = doc.createElement('div');
     canvas.className = 'ariadne-nsd-canvas';
@@ -102,13 +124,15 @@ export class NsDiagramView extends FileView {
       settings: services.settings,
       appearance: services.appearance(),
       // An empty file is a new diagram (R-OBS-01, R-OBS-08).
-      doc: { store, text: text === '' ? null : text },
+      doc:
+        text === '' && example !== null
+          ? { store, text: null, doc: example }
+          : { store, text: text === '' ? null : text },
       fonts: services.fonts,
       locale: services.locale(),
       log: services.log,
     });
-    const started = handle;
-    const autosave = createAutosave(() => this.saveNow(started), windowClock);
+    const autosave = createAutosave(() => this.saveNow(session), windowClock);
     const stopStatus = handle.onStatus((status) => {
       if (status.dirty && services.settings.get(settingIds.autoSave) !== false) {
         autosave.poke();
@@ -132,15 +156,73 @@ export class NsDiagramView extends FileView {
         onLocale: services.onLocale,
         appearance: services.appearance(),
         onAppearance: services.onAppearance,
+        examples: this.examplesHost(),
       }),
     );
     const stop = (): void => {
       stopStatus();
       stopMigrated();
     };
-    this.session = { file, handle, store, root, autosave, stop };
+    const session: Session = {
+      file,
+      handle,
+      store,
+      root,
+      autosave,
+      stop,
+      hasUnwrittenExample: text === '' && example !== null,
+    };
+    this.session = session;
     services.editorStarted(handle);
     handle.focus();
+    if (session.hasUnwrittenExample) {
+      void this.writeExample(session);
+    }
+  }
+
+  /** The examples modal and commands (R-EDIT-25). No welcome: a tab opens to show its file. */
+  private examplesHost(): ExamplesHost {
+    return {
+      open: (id) => {
+        void this.openExample(id);
+      },
+      isFirstVisit: false,
+      onWelcomed: () => undefined,
+      opensNewFile: true,
+    };
+  }
+
+  /**
+   * Opens an example (04-obsidian-plugin 2). A tab is one file of the vault and saves itself, so
+   * the example never replaces a drawing: it fills this file only while nothing was drawn in it,
+   * and otherwise becomes a new file in its own tab.
+   */
+  async openExample(id: string): Promise<void> {
+    const session = this.session;
+    const example = examples.find((item) => item.id === id);
+    if (session === null || example === undefined) {
+      return;
+    }
+    const { services } = this;
+    const locale = services.locale();
+    const doc = example.build({ headStyle: rememberedHeadStyle(services.settings), locale });
+    const isEmpty =
+      session.store.lastText() === '' &&
+      !session.handle.status().dirty &&
+      !session.hasUnwrittenExample;
+    if (!isEmpty) {
+      await services.openExample(doc, example.name[locale], session.file);
+      return;
+    }
+    session.hasUnwrittenExample = true;
+    session.handle.open({ store: session.store, text: null, doc });
+    await this.writeExample(session);
+  }
+
+  /** Writes the example now, in line with the auto saves, which closing the tab waits for. */
+  private async writeExample(session: Session): Promise<void> {
+    session.autosave.poke();
+    await session.autosave.flush();
   }
 
   override async onUnloadFile(file: TFile): Promise<void> {
@@ -152,7 +234,7 @@ export class NsDiagramView extends FileView {
     session.stop();
     await session.autosave.flush();
     // With auto save off, closing the tab still saves (04-obsidian-plugin 4).
-    await this.saveNow(session.handle);
+    await this.saveNow(session);
     session.root.unmount();
     session.handle.dispose();
     this.contentEl.replaceChildren();
@@ -180,12 +262,16 @@ export class NsDiagramView extends FileView {
     session.handle.open({ store: session.store, text: text === '' ? null : text });
   }
 
-  private async saveNow(handle: EditorHandle): Promise<void> {
+  private async saveNow(session: Session): Promise<void> {
+    const { handle } = session;
     const status = handle.status();
-    if (!status.dirty || status.readOnly) {
+    if ((!status.dirty && !session.hasUnwrittenExample) || status.readOnly) {
       return;
     }
     const result = await handle.save();
+    if (result.ok) {
+      session.hasUnwrittenExample = false;
+    }
     if (!result.ok && result.reason !== 'cancelled') {
       this.services.log('Saving failed', result);
       new Notice(shellText(this.services.locale(), 'saveFailed', { name: status.name }));

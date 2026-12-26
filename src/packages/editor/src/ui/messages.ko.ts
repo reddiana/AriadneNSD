@@ -59,7 +59,7 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub 저장소',
   'whatsNew.title': '이 버전에서 바뀐 것',
   'whatsNew.body':
-    '0.13.4에서는 다이어그램의 우클릭 메뉴가 새로워집니다.\n' +
+    '0.13.5는 0.13.4와 똑같이 동작합니다. 0.13.4에서는 다이어그램의 우클릭 메뉴가 새로워졌습니다.\n' +
     '- 블록을 우클릭하면 포인터 바로 위에 블록 아이콘이 뜸: 클릭하면 아래에 삽입, Shift+클릭은 위에, Ctrl+클릭은 감싸기\n' +
     '- 우클릭 메뉴의 아이콘도 툴바처럼 다이어그램에 끌어 놓을 수 있음\n' +
     '- 메뉴에는 지금 할 수 있는 명령만 보이고, 빈 캔버스를 우클릭하면 새 다이어그램을 바로 만들 수 있음\n' +
@@ -106,6 +106,8 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'examples.menuTitle': '예제 열기',
   'examples.menuLead':
     '예제는 새 문서로 열립니다. 지금 문서는 닫힙니다. 파일로 연 문서는 그 파일을 다시 열면 복원할 수 있습니다.',
+  'examples.menuLeadNewFile':
+    '예제는 같은 폴더에 새 파일로 열립니다. 지금 다이어그램이 비어 있으면 여기에 열립니다.',
   'examples.blankWelcome': '빈 문서로 시작',
   'examples.blankWelcomeWhat': '다시 묻지 않습니다',
   'examples.blank': '빈 문서',

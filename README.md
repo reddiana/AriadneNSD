@@ -78,18 +78,20 @@ The documents in this repository are written in Korean, and they are made to be 
 
 The web version gets polished first, then the same editor extends to an Obsidian plugin and a desktop app. The web version goes through MVP, beta and 1.0.
 
-| Stage | Version | What |
+| Milestone | Status | What |
 | --- | --- | --- |
-| Web MVP | 0.1 (2026-11-02) · 0.2 (2026-11-04) | Structural editing by selecting and wrapping blocks, Event · Method headers and call blocks, examples, PNG export (0.1). 0.2 already brought in the 1.0 features below. Tried by people who know the link |
-| **Web beta** (now) | from 0.3 (2026-11-21) | Starts spreading the word. Adds a manual and a channel for reporting problems, and adds the 1.0 features below release by release |
-| **Claude skill beta** (now) | from 0.4 (2026-11-22) | Out alongside the web beta. Claude draws diagrams, turns code into diagrams, and reads and edits diagrams it is given. Installed from this repository's Claude Code plugin marketplace, or as a zip from the release for claude.ai |
-| **Obsidian beta** (now) | from 0.1 (2026-12-09) | Out alongside the web beta. Installed from Obsidian's community plugin list |
-| Web 1.0 | 1.0 | All web `P1` features, final file names and wording, a fixed key layout, and a manual covering every feature (folding, extract to Method, expanding call blocks, syntax highlighting, themes, share URLs, PDF and printing, and high-contrast display already arrived in 0.2) |
-| Obsidian 1.0 | | The stable release, after web 1.0. The beta will be listed in Obsidian's community plugins before that |
-| Desktop app | | Opens and edits `.ns` and `.ns.svg` files on your computer directly |
-| After that | | Google Drive integration, a Confluence app, IDE plugins (VS Code, IntelliJ) |
+| Web MVP | Done | Structural editing by selecting and wrapping blocks, Event · Method headers and call blocks, examples, PNG export (0.1). 0.2 already brought in the 1.0 features below. Tried by people who know the link |
+| **Web beta** | **In progress** (0.13) | Starts spreading the word. Adds a manual and a channel for reporting problems, and adds the 1.0 features below release by release |
+| **Claude skill beta** | **In progress** (0.11) | Out alongside the web beta. Claude draws diagrams, turns code into diagrams, and reads and edits diagrams it is given. Installed from this repository's Claude Code plugin marketplace, or as a zip from the release for claude.ai |
+| **Obsidian beta** | **In progress** (0.2) | Out alongside the web beta. Installed from Obsidian's community plugin list |
+| Web 1.0 | Planned | All web `P1` features, final file names and wording, a fixed key layout, and a manual covering every feature (folding, extract to Method, expanding call blocks, syntax highlighting, themes, share URLs, PDF and printing, and high-contrast display already arrived in 0.2) |
+| Obsidian 1.0 | Planned | The stable release, after web 1.0. The beta is already in Obsidian's community plugin list |
+| Desktop app | Planned | Opens and edits `.ns` and `.ns.svg` files on your computer directly |
+| After that | Planned | Google Drive integration, a Confluence app, IDE plugins (VS Code, IntelliJ) |
 
-The dates are when each stage started; the stages ahead have no dates. How the stages were decided is in [DR-0018](atelier/02-decision-record/dr-0018-release-stages.md) (in Korean), and the priority of each feature is in the [requirements](docs/01-requirements/01-requirements.md) (in Korean).
+The number in parentheses is the current version. The web app, the Claude skill and the Obsidian plugin each have their own version number. The web app and the Obsidian plugin are built with the same editor, even though their numbers differ. The exact numbers are in [Releases](https://github.com/reddiana/AriadneNSD/releases).
+
+Planned milestones have no dates. How the stages were decided is in [DR-0018](atelier/02-decision-record/dr-0018-release-stages.md) (in Korean), and the priority of each feature is in the [requirements](docs/01-requirements/01-requirements.md) (in Korean).
 
 ## Pricing
 

@@ -1,8 +1,10 @@
+import { examples } from '@ariadne-nsd/editor';
 import { describe, expect, it } from 'vitest';
 
 import {
   diagramFileName,
   embedText,
+  exampleFileName,
   fileNameOf,
   freeDiagramPath,
   insertAt,
@@ -26,11 +28,20 @@ describe('NS diagram file names in a vault', () => {
 
   it('T-2557: the first number whose name is free is taken', async () => {
     const taken = new Set(['att/Note-diagram-1.ns.svg', 'att/Note-diagram-2.ns.svg']);
-    const path = await freeDiagramPath('Note', (name) =>
+    const nameOf = (n: number): string => diagramFileName('Note', n);
+    const path = await freeDiagramPath(nameOf, (name) =>
       Promise.resolve(taken.has(`att/${name}`) ? null : `att/${name}`),
     );
     expect(path).toBe('att/Note-diagram-3.ns.svg');
-    await expect(freeDiagramPath('Note', () => Promise.resolve(null), 5)).rejects.toThrow();
+    await expect(freeDiagramPath(nameOf, () => Promise.resolve(null), 5)).rejects.toThrow();
+  });
+
+  it("T-3516 · R-EDIT-25: an example's file has its name, numbered from the second, in every language a name Obsidian can link to", () => {
+    expect(exampleFileName('Merge sort', 1)).toBe('Merge sort.ns.svg');
+    expect(exampleFileName('Merge sort', 2)).toBe('Merge sort-2.ns.svg');
+    // Not allowed in file names (Windows), or in the target of a wikilink (`# ^ [ ] |`).
+    const names = examples.flatMap((example) => Object.values(example.name));
+    expect(names.filter((name) => /[\\/:*?"<>|#^[\]]/u.test(name))).toEqual([]);
   });
 
   it('T-2558: Save As keeps or adds the .ns.svg ending', () => {

@@ -113,6 +113,11 @@ export type ExamplesHost = {
    * welcome is the examples only.
    */
   readonly welcomeIntro?: (locale: Locale) => WelcomeIntro;
+  /**
+   * The shell opens an example as a new file and leaves the current one alone (Obsidian): the
+   * modal says so, and has no "blank document" and "open file…" cards, which are the host's own.
+   */
+  readonly opensNewFile?: boolean;
 };
 
 type Popup =
@@ -411,6 +416,7 @@ export function EditorApp({
             examples={exampleList}
             thumbnailUrl={examples?.thumbnailUrl}
             intro={examplesMode === 'welcome' ? examples?.welcomeIntro?.(locale) : undefined}
+            opensNewFile={examples?.opensNewFile === true}
             onClose={closeExamples}
             onExample={(id) => {
               closeExamples();

@@ -6,7 +6,7 @@ aliases:
 tags:
   - requirements
 status: 초안
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 # 요구사항
@@ -92,6 +92,7 @@ flowchart LR
 | R-OBS-07 | 노트에 삽입된 `![[이름.ns.svg]]`는 플러그인이 없어도 그림으로 보임 | P0  |
 | R-OBS-08 | 파일 탐색기 컨텍스트 메뉴에서 새 NS 다이어그램 만들기 (노트에 삽입하지 않음) | P1  |
 | R-OBS-09 | 이름 변경으로 `.ns`가 빠졌지만 모델이 들어 있는 `.svg` 파일은 내용으로 감지해서 "Edit NS diagram" 메뉴 제공 | P1  |
+| R-OBS-11 | 예제([[#^r-edit\|R-EDIT-25]])를 고르면 볼트의 새 파일로 열고, 그리던 파일은 바꾸지 않는다 → [[04-obsidian-plugin#2.1 예제\|상세]] | P1  |
 
 ^r-obs-2
 
@@ -249,7 +250,7 @@ Claude와 대화하며 NS 다이어그램을 만들고 읽는다. 알고리즘�
 | R-EDIT-22 | 여러 블록 선택은 언제나 **같은 부모 아래에서 연속으로 붙어 있는 블록 범위**다 → [[0008-contiguous-selection\|ADR-0008]] → [[04-navigation-and-selection#여러 블록 선택\|상세]] | P0   |
 | R-EDIT-23 | 접기 영역에 이름을 붙인다 → [[0017-fold-name-in-model\|ADR-0017]], [[06-folding#접기 · 펼치기\|상세]]                                                                                                        | P1   |
 | R-EDIT-24 | 커맨드 팔레트: 명령 이름의 일부를 쳐서 명령을 찾아 실행한다(VS Code의 Command Palette, IntelliJ의 Find Action). 찾은 명령마다 같은 일을 하는 키를 함께 보인다 → 상세 [[05-editing-commands#커맨드 팔레트\|커맨드 팔레트]] | P0  |
-| R-EDIT-25 | 예제: 만들어 둔 예제 다이어그램을 골라 연다. 처음 온 사람에게는 예제를 볼지 묻는다 → [[10-screen-layout\|상세]] | P0  |
+| R-EDIT-25 | 예제: 만들어 둔 예제 다이어그램을 골라 연다. 처음 온 사람에게는 예제를 볼지 묻는다(웹) → [[10-screen-layout\|상세]] | P0  |
 | R-EDIT-26 | Method 만들기: 이름을 입력하는 호출 블록([[#^r-blk\|R-BLK-08]])에서 그 이름의 Method 다이어그램을 만들어 잇는다 → [[03-block-rules#호출 블록\|상세]] | P1  |
 | R-EDIT-27 | Method 풀어 넣고 지우기: Method를 호출하는 모든 호출 블록을 그 Method의 블록들로 바꾸고 Method를 지운다 → [[05-editing-commands#감싸기 · 풀기\|상세]] | P1  |
 
