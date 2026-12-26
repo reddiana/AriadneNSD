@@ -119,7 +119,7 @@ pnpm --filter @ariadne-nsd/web exec playwright install chromium   # E2E를 실�
 1. 위 규칙대로 올릴 단위를 정하고(`pnpm versions`가 알려 줌) 그 단위의 버전 파일을 모두 올린다. 패키지를 올렸으면 그 패키지를 번들하는 셸 가운데 이번에 내는 것을 올린다
 2. 웹이면 도움말 › 이 버전에서 바뀐 것의 문구(`packages/editor/src/ui/messages.*.ts`의 `whatsNew.body`, 영어 · 한국어 · 독일어)를 고친다. 첫 줄은 문장이고 웹의 버전으로 시작해야 한다(T-1161), `- `로 시작하는 줄은 목록으로 보인다. Obsidian의 도움말에는 이 항목이 없고 Release 노트가 대신한다
 3. `pnpm check`, `pnpm e2e`가 통과하면 커밋하고 주석 태그를 단다(`--follow-tags`는 주석 태그만 올린다). 커밋과 태그를 push한다(`git push --follow-tags`). 회의실의 브랜치가 1 · 2를 이미 했으면(판을 올린 커밋이 PR의 CI를 통과함) `main`에서는 다시 올리지 않고 merge한 커밋에 태그만 달아 push한다
-4. `y`가 오른 셸이 있으면 맨 위 `README.md` · `README.ko.md`의 단계 표에서 "지금" 버전(`0.13`처럼 `0.y`까지)을 고친다
+4. `y`가 오른 셸이 있으면 맨 위 `README.md` · `README.ko.md`의 단계 표에서 "지금 버전"(`0.13`처럼 `0.y`까지)을 고친다
 5. GitHub의 Releases에 그 태그로 바뀐 것을 영어로 적는다(저장소를 찾아오는 사람은 영어권이 많다). 제목은 태그 이름 그대로, 부제 · 제품 이름을 붙이지 않고 바뀐 것은 본문에만. 첫 줄에 번들한 패키지의 버전을 적는다(`editor 0.10.1 → 0.10.2 · core 0.10.1`처럼 바뀐 것은 화살표로, skill은 editor를 적지 않음)
 
 단위마다:
