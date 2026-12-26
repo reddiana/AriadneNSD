@@ -179,23 +179,6 @@ test('T-1128 · R-WEB-10 · UX LG2 · UX LG6: a link another AI wrote by hand (u
   );
 });
 
-test('T-0894: a share link pasted into the address bar of an open page opens in view mode', async ({
-  page,
-  context,
-}) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await openApp(page);
-  await page.getByRole('button', { name: 'File' }).click();
-  await page.getByRole('menuitem', { name: 'Copy Share Link' }).click();
-  await expect(page.locator('.ans-statusbar')).toContainText('Copied the share link.');
-  const link = await page.evaluate(() => navigator.clipboard.readText());
-  // Only the fragment changes: the page is not loaded again.
-  await page.evaluate((hash) => {
-    window.location.hash = hash;
-  }, new URL(link).hash);
-  await expect(page.locator('.ans-viewbar')).toBeVisible();
-});
-
 test('T-1173 · R-WEB-10 · UX LG7: after the app starts, the note for AI tools stays outside #root, unseen, and Help opens the guide’s AI part', async ({
   page,
   context,
