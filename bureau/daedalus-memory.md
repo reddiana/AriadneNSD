@@ -13,7 +13,7 @@ updated: 2026-12-26
 
 ## 지금 단계
 
-**웹 베타 중(2026-11-21 시작), Obsidian 베타 0.1.0(2026-12-10) · 0.2.1(2026-12-26)을 냄(BRAT).** 베타 동안 웹의 `P1`을 다듬고, 그다음 웹 1.0 → [[backlog#웹 1.0의 문턱]], [[dr-0018-release-stages|DR-0018]]
+**웹 베타 중(2026-11-21 시작), Obsidian 베타 0.1.0(2026-12-10) · 0.2.2(2026-12-26)를 냄(커뮤니티 플러그인 목록에서 설치).** 베타 동안 웹의 `P1`을 다듬고, 그다음 웹 1.0 → [[backlog#웹 1.0의 문턱]], [[dr-0018-release-stages|DR-0018]]
 
 - 앱 https://ariadnensd.com/ (사용법 `/manual/`, 소개 `/about`). 지금의 판 번호는 적지 않고 `git tag --sort=-creatordate`로 본다(낡기 때문). 1.0 전 형식의 파일은 열 때만 불러오는 변환기로 연다(구현 전, backlog)
 
@@ -40,7 +40,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 다음 클라우드 회의실 때: 앱의 PR 감시(`bind_pr` · `set_monitor`)가 CI 통과에도 상황실을 깨우는지, 클라우드가 연 PR에 걸리는지 시험해 [[how-we-work#8. 커밋과 push]]에 적음 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]] (2026-12-15)
 - [ ] 뒷정리: worktree `key-hint-arrows-e65c75`(브랜치는 main에 merge됨, 원격에도 있음)에 커밋하지 않은 변경 7개(사용법 6쪽 · `context-menu.tsx`)가 있어 남겨 둠. 살펴보고 버리거나 살림. 로컬 브랜치는 `git branch`로 (2026-12-25)
 - [ ] 뒷정리: merge된 에이전트 worktree(`.claude/worktrees/agent-*`)와 `tutorial-license-e8ae43`이 남음. 커밋하지 않은 변경은 없음, git이 무시하는 빌드 결과만 있음 (2026-12-26)
-- [ ] Obsidian 커뮤니티 목록: 신청이 접수됨(2026-12-26). 자동 검토가 거절한 주석을 없앤 0.2.1의 검토 결과를 회의실 "Obsidian 커뮤니티 목록 등록 준비"가 봄. 남은 것: 통과한 뒤 목록에 공개(Publish)할 허락, 소개 화면의 글 · 스크린숏 → [[promotion-obsidian]], [[dr-0032-obsidian-community-listing-in-beta|DR-0032]] (2026-12-26)
+- [ ] Obsidian 커뮤니티 목록: 공개됨, 앱 안에서도 검색 · 설치됨. 남은 것은 목록의 짧은 설명 바꾸기 → [[promotion-obsidian]]의 "남은 순서", [[dr-0032-obsidian-community-listing-in-beta|DR-0032]] (2026-12-26)
 - [ ] 브랜치 `claude/wizardly-newton-3ikl2s`(원격에만 있음, 촬영 스크립트의 선택 테두리 수정, main에 없는 커밋 셋, PR 없음): 살펴보고 merge하거나 버림 → [[2026-12-05-10-docs-sync-ux]] (2026-12-25)
 - [ ] C&C 그림을 메인테이너가 고친 뒤 [[01-architecture#3. 실행 중의 모습]]의 카탈로그 표와 맞춤 (2026-12-15)
 - [ ] CI에서 T-0022가 간헐 실패하는지 지켜봄(2026-12-17, 2026-12-26에도 한 번씩, 다시 돌면 통과) → [[backlog]] (2026-12-26)
