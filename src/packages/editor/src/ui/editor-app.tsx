@@ -269,14 +269,15 @@ export function EditorApp({
   const slotRef = useMountedCanvas(canvas);
   const { dialog, picker } = useChromeState(handle);
   const placesRequest = usePlacesRequest(places);
-  // When the open · save modal closes, the keys go back to the diagram, as after other popups.
+  // When the open · save modal closes, the keys go back to the diagram, as after other popups. A
+  // modal that shows in its place (a question, or the one it hid) has taken them already.
   const hadPlaces = useRef(false);
   useEffect(() => {
     if (placesRequest !== null) {
       hadPlaces.current = true;
     } else if (hadPlaces.current) {
       hadPlaces.current = false;
-      handle.focus();
+      if (handle.interaction().kind !== 'modal') handle.focus();
     }
   }, [placesRequest, handle]);
 

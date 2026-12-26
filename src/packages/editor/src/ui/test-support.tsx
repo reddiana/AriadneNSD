@@ -136,7 +136,8 @@ export function fakeEngine(
       overlays.push(overlay);
     },
     closeOverlay: (overlay) => {
-      overlays.splice(overlays.lastIndexOf(overlay), 1);
+      const at = overlays.lastIndexOf(overlay);
+      if (at >= 0) overlays.splice(at, 1);
     },
     popupAnchor: () => ({ x: 40, y: 120, top: 90 }),
     onChromeState: (listener) => {

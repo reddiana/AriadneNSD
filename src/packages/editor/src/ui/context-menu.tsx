@@ -149,8 +149,11 @@ export function ContextMenu({
   useEffect(() => {
     function onKey(event: globalThis.KeyboardEvent): void {
       setHeld(heldMode(event));
-      // Esc closes the menu even when the focus was lost (what had it is gone from the menu).
-      const isOutside = rootRef.current?.contains(document.activeElement) === false;
+      // Esc closes the menu even when the focus was lost (what had it is gone from the menu), but
+      // not under a modal: that one is the innermost (S3).
+      const isOutside =
+        rootRef.current?.contains(document.activeElement) === false &&
+        handle.interaction().kind !== 'modal';
       if (event.type === 'keydown' && event.key === 'Escape' && isOutside) {
         event.preventDefault();
         event.stopPropagation();
@@ -168,7 +171,7 @@ export function ContextMenu({
       window.removeEventListener('keyup', onKey, true);
       window.removeEventListener('blur', onBlur);
     };
-  }, [onClose]);
+  }, [handle, onClose]);
 
   // Mark on the diagram where the icon pointed at would put its block.
   const target =
@@ -187,6 +190,12 @@ export function ContextMenu({
     },
     [handle],
   );
+
+  // With nothing to show no menu is open, and the diagram keeps the keys.
+  const isEmpty = strip === null && tiles.length === 0 && groups.length === 0;
+  useEffect(() => {
+    if (isEmpty) onClose();
+  }, [isEmpty, onClose]);
 
   /** An open submenu belongs to its line: it closes when another cell has the focus. */
   function onCell(cell: HTMLElement): void {
@@ -236,7 +245,7 @@ export function ContextMenu({
     event.stopPropagation();
   }
 
-  if (strip === null && tiles.length === 0 && groups.length === 0) return null;
+  if (isEmpty) return null;
 
   const tileRow =
     tiles.length === 0 ? null : (

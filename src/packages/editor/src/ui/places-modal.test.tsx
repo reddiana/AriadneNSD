@@ -5,10 +5,13 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import type { BrowserDocumentInfo, PlacesAnswer, PlacesHost, PlacesRequest } from './places-modal';
 import { formatSavedAt, formatSize } from './places-modal';
+import { proc } from '../engine-test-support';
+import { closeEditors, openEditor } from './real-editor-test-support';
 import { fakeEngine, renderApp } from './test-support';
 
 afterEach(() => {
   cleanup();
+  closeEditors();
 });
 
 const now = Date.now();
@@ -120,6 +123,38 @@ describe('the open · save modal', () => {
     expect(engine.overlays).toEqual(['about']);
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
     expect(engine.overlays).toEqual([]);
+  });
+
+  it('T-3707: 03-editor 2.6: when the modal closes, the focus goes to the modal under it, not to the diagram', async () => {
+    const places = fakeHost();
+    const editor = openEditor([proc('a')], places.host);
+    editor.run('help.about');
+    places.ask({ side: 'computer' });
+    await screen.findByRole('tab', { name: 'This Browser' });
+    expect(editor.interaction()).toBe('modal places');
+    editor.press('Escape');
+    expect(editor.interaction()).toBe('modal about');
+    expect(editor.isOnCanvas()).toBe(false);
+    editor.press('Escape');
+    expect(editor.interaction()).toBe('select');
+    expect(editor.isOnCanvas()).toBe(true);
+  });
+
+  it('T-3708: 03-editor 2.6: a question over the modal gives the focus back to it when it closes', async () => {
+    const places = fakeHost();
+    const editor = openEditor([proc('a')], places.host);
+    places.ask({ side: 'computer' });
+    const choose = await screen.findByRole('button', { name: 'Choose a File…' });
+    act(() => {
+      void editor.handle.confirm('choice.ok');
+    });
+    expect(editor.interaction()).toBe('modal dialog');
+    editor.press('Escape');
+    expect(editor.interaction()).toBe('modal places');
+    expect(document.activeElement).toBe(choose);
+    editor.press('Escape');
+    expect(places.answers).toEqual([null]);
+    expect(editor.isOnCanvas()).toBe(true);
   });
 
   it('T-0925 · UX BS3: the browser side lists name, modified and size, with the first row selected', async () => {

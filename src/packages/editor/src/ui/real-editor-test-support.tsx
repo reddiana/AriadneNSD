@@ -9,6 +9,7 @@ import type { EditorHandle } from '../contracts';
 import { selectedBlocks } from '../state/selection';
 import { indexDoc } from '../model/doc-index';
 import { EditorApp } from './editor-app';
+import type { PlacesHost } from './places-modal';
 import { memorySettings } from './test-support';
 
 const handles: EditorHandle[] = [];
@@ -36,7 +37,7 @@ function codeOf(key: string): string {
 export type RealEditor = ReturnType<typeof openEditor>;
 
 /** An editor on one headless diagram with these blocks, nothing selected, the canvas focused. */
-export function openEditor(blocks: ReadonlyArray<Block>) {
+export function openEditor(blocks: ReadonlyArray<Block>, places?: PlacesHost) {
   const host = document.createElement('div');
   const handle = createEditor({
     host,
@@ -56,6 +57,7 @@ export function openEditor(blocks: ReadonlyArray<Block>) {
       appearance={{ scheme: 'light', uiFont: 'sans-serif' }}
       settings={memorySettings()}
       examples={{ open: () => undefined, isFirstVisit: false, onWelcomed: () => undefined }}
+      {...(places ? { places } : {})}
     />,
   );
   const canvas = host.querySelector<HTMLDivElement>('.ans-canvas');

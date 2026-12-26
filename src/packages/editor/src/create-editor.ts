@@ -266,7 +266,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
         }
         dialog = null;
         emitChrome();
-        view?.focus();
+        focusIfFree();
         resolve(answer);
       };
       endUnanswered = () => {
@@ -330,7 +330,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
           }
           picker = null;
           emitChrome();
-          view?.focus();
+          focusIfFree();
           resolve(index !== null && index >= 0 && index < items.length ? index : null);
         },
       };
@@ -346,6 +346,11 @@ export function createEditor(options: EditorOptions): EditorHandle {
     ...(picker === null ? [] : (['picker'] as const)),
     ...(dialog === null ? [] : (['dialog'] as const)),
   ];
+
+  /** Gives the keys back to the diagram, unless another popup or modal is still open. */
+  const focusIfFree = (): void => {
+    if (overlays().length === 0) view?.focus();
+  };
 
   // Saving (03-editor 6, 6.3).
   const saveSource = (): { doc: Doc; kept: KeptSettings; rendering: typeof session.rendering } => ({

@@ -299,4 +299,19 @@ describe('Esc per state (interaction rules, state table)', () => {
     expect(editor.interaction()).toBe('select');
     expect(editor.isOnCanvas()).toBe(true);
   });
+
+  it('T-3705: 03-editor 2.6: Esc closes a question over the context menu before the menu', () => {
+    const editor = onB();
+    editor.press('F10', { shiftKey: true });
+    act(() => {
+      void editor.handle.confirm('choice.ok');
+    });
+    expect(editor.interaction()).toBe('modal dialog');
+    editor.press('Escape');
+    expect(editor.interaction()).toBe('popup contextMenu');
+    editor.press('Escape');
+    expect(editor.interaction()).toBe('select');
+    expect(editor.selected()).toEqual(['b']);
+    expect(editor.isOnCanvas()).toBe(true);
+  });
 });
