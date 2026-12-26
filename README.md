@@ -89,6 +89,8 @@ The web version gets polished first, then the same editor extends to an Obsidian
 | Desktop app | | Opens and edits `.ns` and `.ns.svg` files on your computer directly |
 | After that | | Google Drive integration, a Confluence app, IDE plugins (VS Code, IntelliJ) |
 
+The web app, the Claude skill and the Obsidian plugin each have their own version number. The web app and the Obsidian plugin are built with the same editor, even though their numbers differ. The exact numbers are in [Releases](https://github.com/reddiana/AriadneNSD/releases).
+
 The dates are when each stage started; the stages ahead have no dates. How the stages were decided is in [DR-0018](atelier/02-decision-record/dr-0018-release-stages.md) (in Korean), and the priority of each feature is in the [requirements](docs/01-requirements/01-requirements.md) (in Korean).
 
 ## Pricing

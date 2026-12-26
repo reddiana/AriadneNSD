@@ -89,6 +89,8 @@ claude plugin install ariadne-nsd@ariadne-nsd
 | 데스크톱 앱 | | 내 컴퓨터의 `.ns` · `.ns.svg` 파일을 바로 열어 편집 |
 | 그 뒤 | | Google Drive 연동, Confluence 앱, IDE 플러그인(VSCode · IntelliJ) |
 
+버전은 웹 · Claude 스킬 · Obsidian 플러그인마다 따로 매깁니다. 웹과 Obsidian 플러그인은 번호가 달라도 같은 편집기로 만듭니다. 정확한 번호는 [Releases](https://github.com/reddiana/AriadneNSD/releases)에 있습니다.
+
 날짜는 그 판을 낸 날이고, 앞으로의 단계에는 날짜를 정하지 않았습니다. 단계를 정한 과정은 [DR-0018](atelier/02-decision-record/dr-0018-release-stages.md)에, 기능마다의 우선순위는 [요구사항](docs/01-requirements/01-requirements.md)에 있습니다.
 
 ## 가격
