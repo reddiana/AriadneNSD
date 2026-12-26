@@ -2,7 +2,7 @@
 // unsaved mark ● (06-web 7, UX W3). On narrow screens the menus fold into ☰ (UX MB1).
 
 import type { ReactElement, RefObject } from 'react';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { CommandView } from './command-view';
 import type { DropdownItem } from './dropdown';
@@ -39,12 +39,13 @@ function useMenus(commands: ReadonlyArray<CommandView>, text: Chrome['text']) {
 
 /**
  * Closes an open menu when the pointer goes down outside `root`, or on Escape wherever the focus
- * is. A menu opened with the mouse leaves the focus on its title button, not in the menu (BUG-05).
+ * is: Tab may have taken it out of the menu (BUG-05). Escape gives the keys back to the diagram.
  */
 function useCloseMenu(
   root: RefObject<HTMLElement | null>,
   isOpen: boolean,
   close: () => void,
+  closeByKey: () => void,
 ): void {
   useEffect(() => {
     if (!isOpen) return;
@@ -53,7 +54,7 @@ function useCloseMenu(
         close();
     }
     function onKeyDown(event: KeyboardEvent): void {
-      if (event.key === 'Escape') close();
+      if (event.key === 'Escape') closeByKey();
     }
     document.addEventListener('pointerdown', onPointerDown);
     document.addEventListener('keydown', onKeyDown);
@@ -61,7 +62,7 @@ function useCloseMenu(
       document.removeEventListener('pointerdown', onPointerDown);
       document.removeEventListener('keydown', onKeyDown);
     };
-  }, [root, isOpen, close]);
+  }, [root, isOpen, close, closeByKey]);
 }
 
 type OpenMenu = { readonly menu: MenuId | 'all'; readonly byKeyboard: boolean };
@@ -78,7 +79,11 @@ export function MenuBar(): ReactElement {
   const close = useRef(() => {
     setOpen(null);
   }).current;
-  useCloseMenu(rootRef, open !== null, close);
+  const closeByKey = useCallback(() => {
+    close();
+    handle.focus(); // like the other popups: `j` `k` work on the diagram again
+  }, [close, handle]);
+  useCloseMenu(rootRef, open !== null, close, closeByKey);
 
   function button(menu: MenuId | 'all', title: ReactElement | string, isIcon = false) {
     const isOpen = open?.menu === menu;
@@ -115,10 +120,7 @@ export function MenuBar(): ReactElement {
         items={items}
         label={label}
         isFocusedOnOpen={open.byKeyboard}
-        onClose={() => {
-          close();
-          handle.focus(); // like the other popups: `j` `k` work on the diagram again
-        }}
+        onClose={closeByKey}
         onDone={close}
       />
     );

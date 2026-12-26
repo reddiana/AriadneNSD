@@ -1,6 +1,7 @@
 // How the popup lists read a letter or digit key: by its place on the keyboard
 // (`KeyboardEvent.code`), so `j` is still `j` while a Korean input method is on, like the canvas
-// (03-editor 4, 08-keymap). A key with Ctrl, Alt or Meta is no move key.
+// (03-editor 4, 08-keymap). A letter with Ctrl, Alt or Meta is no list key; an arrow
+// is: Ctrl held down in the context menu means wrap, and Alt+← must not leave the page.
 import { strokeOf } from '../input/keys';
 import type { KeyInput } from '../input/keys';
 

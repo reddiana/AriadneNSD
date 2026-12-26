@@ -75,6 +75,8 @@ export function Dropdown({
   const listRef = useRef<HTMLUListElement>(null);
   const [openSubmenu, setOpenSubmenu] = useState<number | null>(null);
   const [isSubmenuFocused, setIsSubmenuFocused] = useState(false);
+  /** The pointer, not a key, moved the focus last: a dimmed item under it is not lit (M74 D3). */
+  const [isByPointer, setIsByPointer] = useState(false);
 
   const [place, setPlace] = useState<{ flip: boolean; shift: number; lift: number }>({
     flip: false,
@@ -106,6 +108,7 @@ export function Dropdown({
   }, [isSubmenu]);
 
   function onKeyDown(event: KeyboardEvent<HTMLUListElement>): void {
+    setIsByPointer(false);
     const list = listRef.current;
     if (!list) return;
     const buttons = menuItems(list);
@@ -140,7 +143,7 @@ export function Dropdown({
 
   return (
     <ul
-      className={place.flip ? 'ans-dropdown ans-flipped' : 'ans-dropdown'}
+      className={`ans-dropdown${place.flip ? ' ans-flipped' : ''}${isByPointer ? ' ans-by-pointer' : ''}`}
       role="menu"
       tabIndex={-1}
       aria-label={label}
@@ -154,6 +157,9 @@ export function Dropdown({
           : undefined
       }
       onKeyDown={onKeyDown}
+      onMouseMove={() => {
+        setIsByPointer(true);
+      }}
     >
       {items.map((item, index) => {
         const previous = items[index - 1];

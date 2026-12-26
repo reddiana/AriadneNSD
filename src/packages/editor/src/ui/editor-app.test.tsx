@@ -1400,6 +1400,32 @@ describe('popup list keys by their place on the keyboard', () => {
     }
   });
 
+  it('T-3535 · UX MI2: the pointer does not light a dimmed item, even after a move key; a key does', () => {
+    renderApp(fakeEngine(editCommands));
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }), { detail: 1 });
+    const menu = screen.getByRole('menu', { name: 'Edit' });
+    // The class takes the background from a focused dimmed item (styles.ts).
+    const isByPointer = (): boolean => menu.classList.contains('ans-by-pointer');
+    fireEvent.keyDown(menu, j);
+    expect(isByPointer()).toBe(false);
+    fireEvent.mouseMove(at(itemsOf(menu), 1));
+    expect(isByPointer()).toBe(true);
+    fireEvent.keyDown(at(itemsOf(menu), 1), k);
+    expect(isByPointer()).toBe(false);
+  });
+
+  it('T-3536 · UX MI2: Esc gives the keys back to the diagram also when the focus had left the menu', () => {
+    const engine = fakeEngine(editCommands);
+    renderApp(engine);
+    const focus = vi.spyOn(engine.handle, 'focus');
+    const title = screen.getByRole('button', { name: 'Edit' });
+    fireEvent.click(title, { detail: 1 });
+    title.focus();
+    fireEvent.keyDown(title, { key: 'Escape' });
+    expect(screen.queryByRole('menu')).toBeNull();
+    expect(focus).toHaveBeenCalledTimes(1);
+  });
+
   it('T-3529 · UX MI2: a submenu the pointer opened: l goes in, h on its item closes it only, a move leaves it', () => {
     renderApp(fakeEngine(editCommands));
     fireEvent.click(screen.getByRole('button', { name: 'Diagram' }), { detail: 1 });

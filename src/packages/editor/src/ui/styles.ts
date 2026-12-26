@@ -81,7 +81,7 @@ export const chromeCss = `
 }
 .ans-item[aria-disabled='true'], .ans-item[aria-disabled='true'] kbd { color: var(--ui-disabled); }
 /* A dimmed item takes no background from the pointer; the keyboard's focus still shows where it is (M74 D3). */
-.ans-item[aria-disabled='true']:focus:not(:focus-visible) { background: none; }
+.ans-by-pointer > li > .ans-item[aria-disabled='true']:focus { background: none; }
 /* Why a dimmed item does not apply, at once under its title while the mouse is on it (M74 D3).
    Always in the page, so the item's aria-describedby reads it to keyboard users too. */
 .ans-tip {
