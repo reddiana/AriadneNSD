@@ -3,7 +3,7 @@ title: 화면 배치
 tags:
   - ux
 status: 초안
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 # 화면 배치

@@ -3,7 +3,7 @@ title: 편집기
 tags:
   - design
 status: 초안
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 # 편집기

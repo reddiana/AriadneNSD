@@ -161,8 +161,6 @@ sequenceDiagram
 
 - **커뮤니티 플러그인 목록의 자동 검토:** 목록은 Release마다 manifest · 소스 코드 · 빌드를 검사하고, 오류가 있으면 Obsidian 안에서 설치되지 않는다. Release를 이 저장소에 내므로(→ [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]) 웹과 갤러리의 코드도 검사에 들 수 있다. 그래서 저장소의 코드에는 `innerHTML` 대입 · `<style>` 요소 만들기 · 고정 인라인 스타일을 두지 않는다. 콘솔에는 `warn` · `error` · `debug`만 쓰고, ESLint 규칙을 주석으로 끄지 않고 설정(`src/eslint.config.js`)에서 허용한다.
 
-> [!info] 미완성: 커뮤니티 플러그인 목록에 아직 등록하지 않았다. 베타로 등록한다 → [[dr-0032-obsidian-community-listing-in-beta|DR-0032]].
-
 ## 7. Obsidian 새 버전에서 확인할 것
 
 1장의 비공개 내부 API에 기대는 것들입니다. Obsidian을 새 버전으로 올린 뒤 직접 확인합니다.

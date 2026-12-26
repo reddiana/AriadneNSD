@@ -6,7 +6,7 @@ aliases:
 tags:
   - requirements
 status: 초안
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 # 요구사항
