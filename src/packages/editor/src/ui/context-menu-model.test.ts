@@ -1,4 +1,4 @@
-// What the context menu holds for each kind of selection (05-editing-commands "컨텍스트 메뉴", UX
+// What the context menu holds for each kind of selection (10-screen-layout "컨텍스트 메뉴", UX
 // CM2), with the editor's real commands: which lines show, in what order, and what they say.
 import { loadLocale } from '@ariadne-nsd/core';
 import { beforeAll, describe, expect, it } from 'vitest';

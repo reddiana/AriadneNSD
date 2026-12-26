@@ -1,5 +1,5 @@
-// The status bar: what is selected, the latest notice, and a question with buttons such as
-// "Case로 바꿀까요?" (06-web 7: "선택한 것과 알림만", UX MD3).
+// The status bar: what is selected and the latest notice, with a close button on a warning
+// (06-web 7: "선택한 것과 알림만", UX MD3). Questions are asked in a modal, never here.
 
 import type { ReactElement } from 'react';
 import { useEffect, useState } from 'react';

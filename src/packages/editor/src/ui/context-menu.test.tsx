@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// The context menu on the screen (05-editing-commands "컨텍스트 메뉴", UX CM2): the strip of block
+// The context menu on the screen (10-screen-layout "컨텍스트 메뉴", UX CM2): the strip of block
 // icons with its modes, keys and drag, the arrow buttons of the moves, and where the menu stands.
 import { act, cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';

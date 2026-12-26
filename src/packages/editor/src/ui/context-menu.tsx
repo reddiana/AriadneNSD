@@ -1,4 +1,4 @@
-// The context menu (03-editor 1 "팝업 레이어", 5; 05-editing-commands "컨텍스트 메뉴", UX CM2): a
+// The context menu (03-editor 1 "팝업 레이어", 5; 10-screen-layout "컨텍스트 메뉴", UX CM2): a
 // right click on the diagram, or Shift+F10 and the context menu key. The strip of block icons is on
 // one side of the pointer and the list of commands on the other; a command that does not apply is
 // left out. A right click on the empty canvas offers new diagrams and the File and Help menus (UX
