@@ -372,6 +372,11 @@ export interface EditorHandle {
   exportTarget(): { readonly content: Content; readonly diagramId: Id };
   /** "Save": serialize → `store.write` → on success the document is no longer dirty. */
   save(): Promise<WriteResult>;
+  /**
+   * Addition: the document shown is kept nowhere (a share link's after "Edit", UX UM2): it counts
+   * as unsaved without an edit, until it is saved.
+   */
+  markUnsaved(): void;
   /** `reason` tells the user why (the top-right label); it is dropped when `readOnly` is false. */
   setReadOnly(readOnly: boolean, reason?: ReadOnlyReason): void;
   setAppearance(appearance: Appearance): void;

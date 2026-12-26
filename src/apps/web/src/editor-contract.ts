@@ -114,6 +114,8 @@ export type EditorHandle = {
   /** The content and the diagram the Structorizer export writes: the selected one, or the first. */
   exportTarget(): { readonly content: Content; readonly diagramId: Id };
   save(): Promise<WriteResult>;
+  /** The document shown is kept nowhere (a share link's after "Edit"): unsaved until saved. */
+  markUnsaved(): void;
   setReadOnly(readOnly: boolean, reason?: ReadOnlyReason): void;
   setAppearance(appearance: Appearance): void;
   /** Shows a message in the editor's status bar (the one place for notices, 06-web 7). */

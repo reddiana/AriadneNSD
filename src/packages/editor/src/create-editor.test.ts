@@ -22,6 +22,7 @@ function make(
   doc: Partial<OpenedDocument> = {},
   store = memoryStore(),
   settings = memorySettings(),
+  fonts = fakeFonts,
 ) {
   const host = document.createElement('div');
   document.body.append(host);
@@ -31,7 +32,7 @@ function make(
     settings,
     appearance: { scheme: 'light', uiFont: 'sans-serif' },
     doc: { store, text: null, ...doc },
-    fonts: fakeFonts,
+    fonts,
     clipboard: memoryClipboard(),
   });
   handles.push(handle);
@@ -947,5 +948,70 @@ describe('the drawing language in the document (ADR-0041)', () => {
     handle.commands.run('block.insert.case');
     handle.commands.run('select.clear');
     expect(await handle.serialize()).toContain('>sonst</text>');
+  });
+});
+
+describe('another document opens while one is being saved (BUG-27)', () => {
+  /** An editor whose first save waits for the fonts until `loaded` is called. */
+  function makeSlowToSave() {
+    let loaded = (): void => undefined;
+    const loading = new Promise<void>((resolve) => {
+      loaded = resolve;
+    });
+    const made = make({}, memoryStore('a.ns.svg'), memorySettings(), async () => {
+      await loading;
+      return fakeFonts();
+    });
+    return { ...made, loaded };
+  }
+
+  const contentOf = (svg: string | undefined) => {
+    const opened = openSvgFile(svg ?? '');
+    return opened.ok ? opened.value.doc.content : null;
+  };
+
+  it('T-3537 · BUG-27: a save writes to the place of the document it began with, and the new one stays as it was', async () => {
+    const { handle, store, loaded } = makeSlowToSave();
+    handle.commands.run('block.insert.if');
+    const edited = handle.state().doc.content;
+    const saving = handle.save();
+    const next = memoryStore('b.ns.svg');
+    handle.open({ store: next, text: null });
+    loaded();
+    expect(await saving).toEqual({ ok: true, name: 'a.ns.svg' });
+    expect(next.written).toEqual([]);
+    expect(store.written).toHaveLength(1);
+    expect(contentOf(store.written[0])).toEqual(edited);
+    // The new document is neither saved nor changed by it.
+    expect(handle.status()).toMatchObject({ name: 'b.ns.svg', dirty: false });
+    handle.commands.run('block.insert.while');
+    expect(handle.status().dirty).toBe(true);
+  });
+
+  it('T-3539 · BUG-27: when the same place shows another content by then, the older content is not written over it', async () => {
+    const { handle, store, loaded } = makeSlowToSave();
+    const saving = handle.save();
+    // As when the file changed outside and the shell shows it again.
+    handle.open({ store, text: null });
+    loaded();
+    expect(await saving).toMatchObject({ ok: false, reason: 'cancelled' });
+    expect(store.written).toEqual([]);
+    expect(handle.status().dirty).toBe(false);
+  });
+});
+
+describe('a document that is only on the screen (BUG-28)', () => {
+  it('T-3540 · BUG-28: markUnsaved makes an unedited document unsaved until it is saved; undo does not take it back', async () => {
+    const { handle } = make();
+    const seen: boolean[] = [];
+    handle.onStatus((status) => seen.push(status.dirty));
+    handle.markUnsaved();
+    expect(handle.status().dirty).toBe(true);
+    expect(seen).toEqual([true]);
+    handle.commands.run('block.insert.while');
+    handle.commands.run('edit.undo');
+    expect(handle.status().dirty).toBe(true);
+    await handle.save();
+    expect(handle.status().dirty).toBe(false);
   });
 });

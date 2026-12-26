@@ -1,6 +1,8 @@
 // Status: the window title, the local backup and auto save (03-editor 6.2). Any shell needs
 // this (common candidate); only "can it write" reads the web store's place and handle.
 
+import { openSvgFile, serializeModelJson } from '@ariadne-nsd/core';
+
 import type { DocStatus } from '../editor-contract';
 import type { Written } from '../files/web-document-store';
 import { windowTitle } from '../files/file-name';
@@ -28,9 +30,15 @@ export type Status = {
   readonly onStatus: (status: DocStatus) => void;
   /** One auto save, for `createAutosave`. */
   readonly autosaveOnce: () => Promise<AutosaveOutcome>;
-  /** The store wrote the document. */
-  readonly onWritten: (written: Written) => Promise<void>;
+  /** A store wrote its document. `isOpen`: that document is still the open one. */
+  readonly onWritten: (written: Written, isOpen: boolean) => Promise<void>;
 };
+
+/** The editor's `snapshot()` of a saved file's document, or `null` when it cannot be read. */
+function snapshotOf(svg: string): string | null {
+  const opened = openSvgFile(svg);
+  return opened.ok ? serializeModelJson(opened.value.doc, opened.value.kept) : null;
+}
 
 export function createStatus(ctx: ShellContext, deps: StatusDeps): Status {
   const { options, state, text, notices } = ctx;
@@ -94,34 +102,44 @@ export function createStatus(ctx: ShellContext, deps: StatusDeps): Status {
   }
 
   async function autosaveOnce(): Promise<AutosaveOutcome> {
-    const { editor } = state;
+    const { editor, store } = state;
     if (editor === null || !editor.status().dirty || state.isReadOnly || !isAutosaveOn()) {
       return 'skipped';
     }
-    if (!(await state.store.canAutosave())) {
+    if (!(await store.canAutosave())) {
       // Not granted yet (opened, never saved) or lost: wait for Ctrl+S (06-web 2).
       return 'skipped';
     }
-    const current = editor;
-    const result = await state.store.quietly(() => current.save());
+    if (state.store !== store) {
+      // Another document opened meanwhile (BUG-27); the edits of this one are in its backup.
+      return 'skipped';
+    }
+    const result = await store.quietly(() => editor.save());
     if (result.ok) {
       return 'saved';
     }
     if (result.reason === 'denied') {
-      notices.show(text('notice.autosaveStopped'), 'warn');
+      if (state.store === store) {
+        notices.show(text('notice.autosaveStopped'), 'warn');
+      }
       return 'stop';
     }
     options.log(`Auto save failed: ${result.reason} ${result.detail ?? ''}`);
     return 'stop';
   }
 
-  async function onWritten(written: Written): Promise<void> {
-    backup.cancel();
-    state.autosave.resume();
-    await db.deleteBackup(written.previousKey);
-    if (written.key !== written.previousKey) {
-      await db.deleteBackup(written.key);
-      deps.lock.rename(written.key);
+  async function onWritten(written: Written, isOpen: boolean): Promise<void> {
+    if (isOpen) {
+      // Not cancelled: edits made while it was being written are only on the screen (BUG-27).
+      backup.poke();
+      state.autosave.resume();
+      await db.deleteBackup(written.previousKey);
+      if (written.key !== written.previousKey) {
+        await db.deleteBackup(written.key);
+        deps.lock.rename(written.key);
+      }
+    } else {
+      await settleLeftBackup(written);
     }
     await deps.remember({
       key: written.key,
@@ -134,6 +152,29 @@ export function createStatus(ctx: ShellContext, deps: StatusDeps): Status {
             ? { kind: 'copy', text: written.svg }
             : { kind: 'handle', handle: written.handle },
     });
+  }
+
+  /**
+   * A document was left while it was being written (BUG-27): its backup goes, unless it holds
+   * edits made after that save began. Those stay, under the file the document is in now, so
+   * opening that file offers them. The timer, auto save and tab lock belong to the open document.
+   */
+  async function settleLeftBackup(written: Written): Promise<void> {
+    const { previousKey, key, name, svg, handle } = written;
+    const left = await db.backup(previousKey);
+    if (key !== previousKey) {
+      await db.deleteBackup(key);
+    }
+    if (left === undefined) {
+      return;
+    }
+    if (left.snapshot === snapshotOf(svg)) {
+      await db.deleteBackup(previousKey);
+    } else if (key !== previousKey) {
+      const { snapshot, savedAt } = left;
+      await db.putBackup({ key, name, snapshot, savedAt, ...(handle ? { handle } : {}) });
+      await db.deleteBackup(previousKey);
+    }
   }
 
   return { backup, onStatus, autosaveOnce, onWritten };

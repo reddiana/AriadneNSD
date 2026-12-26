@@ -133,6 +133,8 @@ export function createEditor(options: EditorOptions): EditorHandle {
   const clipboard = options.clipboard ?? createSystemClipboard(log);
   const fonts = cachedFonts(options.fonts);
   let store: DocumentStore = options.doc.store;
+  /** Counts the documents shown: a save that waited knows whether its document was replaced. */
+  let shownCount = 0;
 
   const defaults = (): NewDocumentDefaults => ({
     headStyle: rememberedHeadStyle(settings),
@@ -357,29 +359,39 @@ export function createEditor(options: EditorOptions): EditorHandle {
         return;
     }
   };
+  /**
+   * Writes the document shown now to its own place. Making the file waits (the fonts), and the
+   * shell may open another document meanwhile, so the place is taken together with the content,
+   * before the wait (BUG-27). Only the document that was written becomes saved.
+   */
+  const writeShown = async (
+    write: (target: DocumentStore, svg: string) => Promise<WriteResult>,
+    isQuiet: boolean,
+  ): Promise<WriteResult> => {
+    const isViewOnly = session.state.readOnly;
+    const target = store;
+    const shown = shownCount;
+    const saved = await serialize();
+    if (shown !== shownCount && target === store) {
+      // The same place shows a newer content (changed outside): the old one must not replace it.
+      return { ok: false, reason: 'cancelled', detail: 'the document was replaced' };
+    }
+    const result = await write(target, saved.svg);
+    if (result.ok && shown === shownCount && !isViewOnly) {
+      session.markSaved(saved.doc);
+    }
+    tellWrite(result, isQuiet);
+    emitStatus();
+    return result;
+  };
   const save = async (): Promise<WriteResult> => {
     if (session.state.readOnly) {
       return { ok: false, reason: 'denied', detail: 'view only' };
     }
-    const saved = await serialize();
-    const result = await store.write(saved.svg);
-    if (result.ok) {
-      session.markSaved(saved.doc);
-    }
-    tellWrite(result, true);
-    emitStatus();
-    return result;
+    return writeShown((target, svg) => target.write(svg), true);
   };
-  const saveAs = async (): Promise<WriteResult> => {
-    const saved = await serialize();
-    const result = await store.writeAs(saved.svg, store.name);
-    if (result.ok && !session.state.readOnly) {
-      session.markSaved(saved.doc);
-    }
-    tellWrite(result, false);
-    emitStatus();
-    return result;
-  };
+  const saveAs = (): Promise<WriteResult> =>
+    writeShown((target, svg) => target.writeAs(svg, target.name), false);
 
   for (const spec of editorCommands({
     session,
@@ -463,6 +475,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
         return false;
       }
       store = opened.store;
+      shownCount += 1;
       readOnlyReason = opened.readOnlyReason;
       session.load(read.doc, {
         kept: read.kept,
@@ -508,6 +521,9 @@ export function createEditor(options: EditorOptions): EditorHandle {
       return { content, diagramId: selected ?? content.diagrams[0]?.id ?? '' };
     },
     save,
+    markUnsaved: () => {
+      session.markUnsaved();
+    },
     setReadOnly: (readOnly, reason) => {
       readOnlyReason = readOnly ? reason : undefined;
       session.setReadOnly(readOnly);

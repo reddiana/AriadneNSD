@@ -21,7 +21,7 @@ import type { AutosaveOutcome, Debounce } from './timers';
 import { autosaveDelay, createAutosave } from './timers';
 
 export type OpeningDeps = {
-  readonly lock: Pick<TabLock, 'claim' | 'release'>;
+  readonly lock: Pick<TabLock, 'claim'>;
   readonly backup: Debounce;
   readonly autosaveOnce: () => Promise<AutosaveOutcome>;
   readonly onStatus: (status: DocStatus) => void;
@@ -181,9 +181,12 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     if (editor === null) {
       return;
     }
+    // The current document stays on the screen, and in `state.store`, while the other tabs are
+    // asked. From here to `editor.open` nothing waits: the store and the editor change together,
+    // so a backup or a save never pairs one document with the other's place (BUG-27).
+    const isOwner = await lock.claim(next.key);
     const leaving = leaveCurrent(leave);
     state.store = next;
-    const isOwner = await lock.claim(next.key);
     state.isReadOnly = !isOwner || isView;
     state.readOnlyReason = isOwner ? undefined : 'otherTab';
     deps.setViewing(isView);
@@ -227,7 +230,6 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     } else {
       backup.flush();
     }
-    lock.release();
     return status.dirty && !status.readOnly && leave === 'keep'
       ? text('notice.notSavedToFile', { name: status.name })
       : null;

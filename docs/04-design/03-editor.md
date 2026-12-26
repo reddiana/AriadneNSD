@@ -629,7 +629,8 @@ interface EditorHandle {
   rendering(): Rendering;                        // 지금 그린 것(레이아웃 · 장면 · 그림): 셸의 인쇄 · PDF가 쓴다 (R-EXP-03)
   exportTarget(): { content: Content; diagramId: Id };  // Structorizer로 내보낼 것 (R-EXP-05): 지금 내용과, 선택이 있는 다이어그램(선택이 없으면 첫 다이어그램)
   snapshot(): string;                            // 지금 문서의 모델 JSON (로컬 백업에 씀. 서브셋 글꼴을 만들지 않아 가볍다)
-  save(): Promise<WriteResult>;                  // "저장" 명령과 같음: serialize → store.write → 성공하면 dirty를 끈다
+  save(): Promise<WriteResult>;                  // "저장" 명령과 같음: serialize → store.write → 성공하면 dirty를 끈다. 쓸 곳은 내용과 함께 처음에 정한다 → 6.3
+  markUnsaved(): void;                           // 지금 문서가 화면에만 있음(공유 링크의 "편집하기" 직후, UX UM2): 편집이 없어도 저장할 때까지 저장 안 됨
   setReadOnly(readOnly: boolean, reason?: ReadOnlyReason): void;  // reason은 메뉴 바 오른쪽 라벨에 보일 까닭. readOnly가 false면 버린다 → 6.4
   setAppearance(a: Appearance): void;            // 호스트의 밝기가 바뀌었을 때
   documentSetting(id: string): unknown;          // 문서 설정(scope: 'document')의 지금 값
@@ -767,6 +768,7 @@ sequenceDiagram
 
 - 웹의 자동 저장: `dirty`가 켜진 뒤 2초 동안 더 바뀌지 않으면 `save()`. 저장하는 사이에 또 바뀌면 끝난 뒤 다시 2초를 기다립니다 → [[06-web#2. 로컬 백업과 자동 저장]]
 - 웹의 로컬 백업: `revision`이 바뀌면 0.5초 안의 것을 모아 `snapshot()`을 IndexedDB에 씁니다. `save()`가 성공하면 그 칸을 삭제합니다.
+- 저장하는 사이에 다른 문서를 열 수 있습니다. 저장할 내용을 만드는 동안(처음에는 글꼴도 받음) 기다리기 때문입니다. 그래서 `save()` · 다른 이름으로 저장은 기다리기 전에 문서와 그 `DocumentStore`를 함께 잡아, 끝까지 그 문서를 그 자리에 씁니다. 저장됨이 되는 것도 그 문서뿐이고, 새로 연 문서의 상태는 그대로입니다. 같은 `DocumentStore`에 새 내용을 다시 열었으면(바깥에서 바뀐 파일) 앞의 내용은 쓰지 않습니다(`cancelled`) → [[defects#BUG-27|BUG-27]]
 - 복원: 셸이 시작할 때 로컬 백업 칸을 찾으면 묻고, 복원하기로 하면 `open({ store, text, restored })`로 엽니다. 그 문서는 `dirty`로 열립니다.
 - 로컬 백업이 `serialize()`가 아니라 `snapshot()`을 쓰는 이유: 저장 텍스트는 서브셋 글꼴을 만들어 넣어 무겁고([[02-layout#2.2 서브셋 글꼴의 크기]]), 로컬 백업은 편집할 때마다 씁니다.
 

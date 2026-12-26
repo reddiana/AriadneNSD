@@ -179,6 +179,9 @@ function fakeEditor(answer: boolean): FakeEditor {
       }
       return result;
     },
+    markUnsaved: () => {
+      update({ dirty: true });
+    },
     setReadOnly: (readOnly, reason) => {
       // The engine's status reads the store's name, so a renamed store shows here too.
       update({

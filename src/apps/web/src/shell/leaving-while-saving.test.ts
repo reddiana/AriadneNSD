@@ -1,0 +1,441 @@
+// @vitest-environment happy-dom
+// The web shell with the real editor: another document opens while one is being saved (BUG-27),
+// and a share link's document right after "Edit" (BUG-28). web-shell.test.ts drives the shell with
+// a fake editor, which saves at once; here the fonts and the tab lock's answer are held back.
+import type { Doc } from '@ariadne-nsd/core';
+import {
+  assembleSvgFile,
+  createDoc,
+  openSvgFile,
+  renderDoc,
+  serializeModelJson,
+} from '@ariadne-nsd/core';
+import type { EditorHandle, SaveFonts } from '@ariadne-nsd/editor';
+import { createEditor } from '@ariadne-nsd/editor';
+import { afterEach, describe, expect, it } from 'vitest';
+
+import { browserDeflate, writeShareLink } from '../files/share-link';
+import { memoryDb } from '../storage/browser-db';
+import { createSettingsStore } from '../storage/settings-store';
+import type { TabMessage } from './tab-lock';
+import type { Clock } from './timers';
+import { autosaveDelay, backupDelay } from './timers';
+import { createWebShell } from './web-shell';
+
+/** Something the test holds back: `wait` resolves at once until `hold`, then after `release`. */
+function gate() {
+  let held: Promise<void> | null = null;
+  let open = (): void => undefined;
+  return {
+    wait: (): Promise<void> => held ?? Promise.resolve(),
+    hold: (): void => {
+      held = new Promise((resolve) => {
+        open = resolve;
+      });
+    },
+    release: (): void => {
+      held = null;
+      open();
+    },
+  };
+}
+
+function manualClock(): Clock & { advance: (milliseconds: number) => void } {
+  const timers = new Map<number, { at: number; callback: () => void }>();
+  let now = 0;
+  let next = 0;
+  return {
+    setTimeout(callback, milliseconds) {
+      next += 1;
+      timers.set(next, { at: now + milliseconds, callback });
+      return next;
+    },
+    clearTimeout: (handle) => timers.delete(handle as number),
+    advance(milliseconds) {
+      now += milliseconds;
+      for (const [id, timer] of [...timers]) {
+        if (timer.at <= now) {
+          timers.delete(id);
+          timer.callback();
+        }
+      }
+    },
+  };
+}
+
+const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
+
+/** A file on the computer, as Chromium gives it, with the write permission granted. */
+function fileOf(name: string, text: string) {
+  const state = { text, writes: 0 };
+  const handle = {
+    kind: 'file',
+    name,
+    getFile: () => Promise.resolve({ text: () => Promise.resolve(state.text) }),
+    createWritable: () =>
+      Promise.resolve({
+        write: (data: string) => {
+          state.text = data;
+          state.writes += 1;
+          return Promise.resolve();
+        },
+        close: () => Promise.resolve(),
+      }),
+    isSameEntry: (other: unknown) => Promise.resolve(other === handle),
+    queryPermission: () => Promise.resolve('granted'),
+    requestPermission: () => Promise.resolve('granted'),
+  };
+  return { handle: handle as unknown as FileSystemFileHandle, state };
+}
+
+/** A saved file whose only diagram has the header `head`. */
+function savedFile(head: string): string {
+  const doc = headed(head);
+  return assembleSvgFile({ doc, drawing: renderDoc(doc).svg, fonts: [] });
+}
+
+function headed(head: string): Doc {
+  const doc = createDoc();
+  const [diagram] = doc.content.diagrams;
+  if (diagram === undefined) {
+    throw new Error('a new document has a diagram');
+  }
+  return {
+    ...doc,
+    content: {
+      ...doc.content,
+      diagrams: [{ ...diagram, head: { kind: 'method', text: head } }],
+    },
+  };
+}
+
+/** What a file holds, in short: the header of its first diagram and the kinds of its blocks. */
+function gist(svg: string): string {
+  const opened = openSvgFile(svg);
+  const diagram = opened.ok ? opened.value.doc.content.diagrams[0] : undefined;
+  const kinds = diagram?.body.blocks.map((block) => block.kind) ?? [];
+  return [diagram?.head?.text ?? '-', ...kinds].join(' ');
+}
+
+const editors: EditorHandle[] = [];
+
+afterEach(() => {
+  for (const editor of editors.splice(0)) {
+    editor.dispose();
+  }
+  document.body.replaceChildren();
+  Reflect.deleteProperty(window, 'showSaveFilePicker');
+});
+
+function setup(fragment?: string) {
+  const db = memoryDb();
+  const clock = manualClock();
+  const fonts = gate();
+  const lockAnswer = gate();
+  const settings = createSettingsStore(null, () => undefined);
+  const posted: TabMessage[] = [];
+  let hear: (event: { readonly data: unknown }) => void = () => undefined;
+  let keys = 0;
+  const shell = createWebShell({
+    db,
+    settings,
+    locale: 'en',
+    canWriteInPlace: true,
+    channel: {
+      postMessage: (message) => posted.push(message),
+      addEventListener: (_type, listener) => {
+        hear = listener;
+      },
+      close: () => undefined,
+    },
+    tabId: 'tab',
+    wait: lockAnswer.wait,
+    clock,
+    newKey: () => {
+      keys += 1;
+      return `key-${String(keys)}`;
+    },
+    now: () => 1000 + keys,
+    setTitle: () => undefined,
+    log: () => undefined,
+    share: {
+      page: { origin: 'https://ariadnensd.com', pathname: '/' },
+      deflate: browserDeflate(),
+      copyText: () => Promise.resolve(),
+    },
+    fontFile: () => Promise.resolve(new Uint8Array()),
+    languageTag: 'en-US',
+    print: () => true,
+  });
+  // The first save loads the fonts: the one step of a save that waits here.
+  const saveFonts: SaveFonts = async () => {
+    await fonts.wait();
+    return {
+      subsetter: {
+        subsetTtf: (ttf) => ttf,
+        subsetToWoff: () => new Uint8Array([119, 79, 70, 70]),
+      },
+      ttf: new Uint8Array([0]),
+    };
+  };
+  const host = document.createElement('div');
+  document.body.append(host);
+  const editor = createEditor({
+    host,
+    shellVersion: '0.0.0',
+    settings,
+    appearance: { scheme: 'light', uiFont: 'sans-serif' },
+    doc: shell.initialDocument(),
+    fonts: saveFonts,
+  });
+  editors.push(editor);
+  /** Opens a file as a drop of one file does. */
+  const open = async (file: { handle: FileSystemFileHandle }): Promise<void> => {
+    const item = {
+      kind: 'file',
+      getAsFile: () => null,
+      getAsFileSystemHandle: () => Promise.resolve(file.handle),
+    };
+    shell.openDropped({ items: [item] } as unknown as DataTransfer);
+    await settle();
+  };
+  return {
+    shell,
+    editor,
+    db,
+    clock,
+    fonts,
+    lockAnswer,
+    open,
+    /** Whether this tab answers another one that it is editing the document `key`. */
+    holdsLock: (key: string | undefined): boolean => {
+      posted.length = 0;
+      hear({ data: { type: 'who', key, from: 'other tab' } });
+      return posted.some((message) => message.type === 'mine');
+    },
+    start: () => shell.start(editor, fragment),
+    /** An edit: the first makes the empty block of a new diagram a While, the next adds to it. */
+    edit: () => {
+      const before = editor.status().revision;
+      if (editor.state().selection === null) {
+        editor.commands.run('move.down');
+      }
+      editor.commands.run('block.insert.while');
+      expect(editor.status().revision).toBeGreaterThan(before);
+    },
+  };
+}
+
+describe('another document opens while one is being saved (BUG-27)', () => {
+  it('T-3541 · BUG-27: an auto save still running writes the file it began with, not the one opened meanwhile', async () => {
+    const { start, open, edit, clock, fonts, editor, db } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const b = fileOf('b.ns.svg', savedFile('B'));
+    await start();
+    await open(a);
+    edit();
+    fonts.hold();
+    clock.advance(autosaveDelay);
+    await settle();
+    await open(b);
+    fonts.release();
+    await settle();
+    expect(gist(a.state.text)).toBe('A while');
+    expect(b.state).toEqual({ text: savedFile('B'), writes: 0 });
+    expect(editor.status()).toMatchObject({ name: 'b.ns.svg', dirty: false });
+    // Everything of A is in its file, so nothing is left to restore.
+    expect(await db.backups()).toEqual([]);
+  });
+
+  it('T-3542 · BUG-27: edits made after the save began stay in the backup when the document is left', async () => {
+    const { start, open, edit, editor, fonts, db } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const b = fileOf('b.ns.svg', savedFile('B'));
+    await start();
+    await open(a);
+    edit();
+    fonts.hold();
+    const saving = editor.save();
+    edit();
+    const latest = editor.snapshot();
+    await open(b);
+    fonts.release();
+    await saving;
+    await settle();
+    expect(gist(a.state.text)).toBe('A while');
+    expect(b.state.writes).toBe(0);
+    const backups = await db.backups();
+    expect(backups.map(({ name, snapshot }) => ({ name, snapshot }))).toEqual([
+      { name: 'a.ns.svg', snapshot: latest },
+    ]);
+  });
+
+  it('T-3543 · BUG-27: until the next document shows, the shell and the editor both hold the one on the screen', async () => {
+    const { shell, start, open, edit, editor, lockAnswer, clock, db } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const b = fileOf('b.ns.svg', savedFile('B'));
+    await start();
+    await open(a);
+    // Opening B waits for the other tabs' answer; A is still on the screen and can be edited.
+    lockAnswer.hold();
+    await open(b);
+    expect(editor.status().name).toBe('a.ns.svg');
+    edit();
+    const latest = editor.snapshot();
+    clock.advance(backupDelay);
+    await settle();
+    lockAnswer.release();
+    await settle();
+    expect(editor.status()).toMatchObject({ name: 'b.ns.svg', dirty: false });
+    const backups = await db.backups();
+    expect(backups.map(({ name, snapshot }) => ({ name, snapshot }))).toEqual([
+      { name: 'a.ns.svg', snapshot: latest },
+    ]);
+    expect(backups[0]?.handle).toBe(a.handle);
+    expect(shell.isDirty()).toBe(false);
+  });
+
+  it('T-3544 · BUG-27: a save that ends after leaving does not touch the backup of the document open now', async () => {
+    const { start, open, edit, editor, fonts, clock, db } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const b = fileOf('b.ns.svg', savedFile('B'));
+    await start();
+    await open(a);
+    edit();
+    fonts.hold();
+    const saving = editor.save();
+    await open(b);
+    edit();
+    const latest = editor.snapshot();
+    fonts.release();
+    await saving;
+    await settle();
+    clock.advance(backupDelay);
+    await settle();
+    const backups = await db.backups();
+    expect(backups.map(({ name, snapshot }) => ({ name, snapshot }))).toEqual([
+      { name: 'b.ns.svg', snapshot: latest },
+    ]);
+  });
+
+  it('T-3545 · BUG-27: edits made while the document that stays open is being saved get a backup again', async () => {
+    const { start, open, edit, editor, fonts, clock, db } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    await start();
+    await open(a);
+    edit();
+    fonts.hold();
+    const saving = editor.save();
+    edit();
+    const latest = editor.snapshot();
+    clock.advance(backupDelay);
+    fonts.release();
+    await saving;
+    clock.advance(backupDelay);
+    await settle();
+    expect(gist(a.state.text)).toBe('A while');
+    expect(editor.status().dirty).toBe(true);
+    expect((await db.backups()).map(({ snapshot }) => snapshot)).toEqual([latest]);
+  });
+
+  it('T-3546 · BUG-27: Save As that ends after leaving keeps its own later edits, and the open document keeps its tab lock', async () => {
+    const { shell, start, open, edit, editor, fonts, db, holdsLock } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const b = fileOf('b.ns.svg', savedFile('B'));
+    const copy = fileOf('copy.ns.svg', '');
+    Object.assign(window, { showSaveFilePicker: () => Promise.resolve(copy.handle) });
+    await start();
+    await open(a);
+    edit();
+    fonts.hold();
+    editor.commands.run('file.saveAs');
+    await settle();
+    edit();
+    const latest = editor.snapshot();
+    await open(b);
+    fonts.release();
+    await settle();
+    // The open · save modal, now about A: "Files on This Computer".
+    shell.places.answer({ kind: 'computer' });
+    await settle();
+    expect(gist(copy.state.text)).toBe('A while');
+    expect([a.state.writes, b.state.writes]).toEqual([0, 0]);
+    expect(editor.status()).toMatchObject({ name: 'b.ns.svg', dirty: false });
+    // The edit made after Save As began waits under the file it was saved as.
+    const [left, ...others] = await db.backups();
+    expect(others).toEqual([]);
+    expect(left).toMatchObject({ name: 'copy.ns.svg', snapshot: latest });
+    expect(left?.handle).toBe(copy.handle);
+    const recent = await db.recentFiles();
+    const keyOf = (name: string) => recent.find((entry) => entry.name === name)?.key;
+    expect(holdsLock(keyOf('b.ns.svg'))).toBe(true);
+    expect(holdsLock(keyOf('copy.ns.svg'))).toBe(false);
+  });
+
+  it('T-3547 · BUG-27: a save pressed on the new document just before a file shows never lands in that file', async () => {
+    // What T-0002 and T-0022 do on a busy computer: New, Open…, then Ctrl+S before the file shows.
+    const { shell, start, open, editor, lockAnswer, fonts } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    await start();
+    await shell.newDocument();
+    lockAnswer.hold();
+    await open(a);
+    expect(editor.status().name).toBe('Untitled.ns.svg');
+    fonts.hold();
+    void editor.save();
+    lockAnswer.release();
+    await settle();
+    expect(editor.status().name).toBe('a.ns.svg');
+    fonts.release();
+    await settle();
+    expect(a.state).toEqual({ text: savedFile('A'), writes: 0 });
+  });
+});
+
+describe('a share link’s document right after "Edit" (BUG-28)', () => {
+  const link = () =>
+    writeShareLink(serializeModelJson(headed('Shared')), 'Shared.ns.svg', browserDeflate());
+
+  it('T-3548 · BUG-28 · UX UM2: "Edit" makes it unsaved and backs it up at once, and leaving it asks first', async () => {
+    const { shell, start, editor, db } = setup(await link());
+    await start();
+    expect(editor.status().dirty).toBe(false);
+    expect(await db.backups()).toEqual([]);
+    shell.startEditing();
+    await settle();
+    expect(editor.status()).toMatchObject({
+      name: 'Shared.ns.svg',
+      dirty: true,
+      readOnly: false,
+    });
+    // What a reload right now restores.
+    expect((await db.backups()).map(({ name, snapshot }) => ({ name, snapshot }))).toEqual([
+      { name: 'Shared.ns.svg', snapshot: editor.snapshot() },
+    ]);
+    const leaving = shell.newDocument();
+    await settle();
+    const { dialog } = editor.chromeState();
+    expect(dialog?.message).toContain(
+      '“Shared.ns.svg” is a new document that has never been saved',
+    );
+    dialog?.answer(null);
+    await leaving;
+    expect(editor.status()).toMatchObject({ name: 'Shared.ns.svg', dirty: true });
+  });
+
+  it('T-3549 · BUG-28 · UX UM2: saved as a file while viewing, it is not unsaved after "Edit"', async () => {
+    const { shell, start, editor, db } = setup(await link());
+    const copy = fileOf('copy.ns.svg', '');
+    Object.assign(window, { showSaveFilePicker: () => Promise.resolve(copy.handle) });
+    await start();
+    editor.commands.run('file.saveAs');
+    await settle();
+    shell.places.answer({ kind: 'computer' });
+    await settle();
+    expect(gist(copy.state.text)).toBe('Shared process');
+    shell.startEditing();
+    await settle();
+    expect(editor.status()).toMatchObject({ name: 'copy.ns.svg', dirty: false, readOnly: false });
+    expect(await db.backups()).toEqual([]);
+  });
+});
