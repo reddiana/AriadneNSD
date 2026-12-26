@@ -17,7 +17,7 @@ import type { BrowserDb } from '../storage/browser-db';
 import { memoryDb } from '../storage/browser-db';
 import { svgToPng } from '../files/export-png';
 import { chooseFileWithInput, chooseFilesWithInput, download } from '../files/file-fallback';
-import { browserDeflate, toBase64Url, writeShareLink } from '../files/share-link';
+import { browserDeflate, readShareLink, toBase64Url, writeShareLink } from '../files/share-link';
 import { createSettingsStore } from '../storage/settings-store';
 import type { Channel, TabMessage } from './tab-lock';
 import type { Clock } from './timers';
@@ -55,6 +55,8 @@ type FakeEditor = EditorHandle & {
   opened: OpenedDocument[];
   /** The status bar messages the shell sent, oldest first. */
   notices: string[];
+  /** The level of each of `notices`. */
+  levels: ('info' | 'warn')[];
   /** The questions with three answers the shell asked, oldest first (UX US1). */
   asked: string[];
   /** What the next `choose` answers. Cancel when empty. */
@@ -96,6 +98,7 @@ function fakeEditor(answer: boolean): FakeEditor {
   };
   const opened: OpenedDocument[] = [];
   const notices: string[] = [];
+  const levels: ('info' | 'warn')[] = [];
   const asked: string[] = [];
   const choices: ('confirm' | 'other' | 'second' | 'cancel')[] = [];
   const prompts: (string | null)[] = [];
@@ -107,12 +110,14 @@ function fakeEditor(answer: boolean): FakeEditor {
     file: savedFile,
     opened,
     notices,
+    levels,
     asked,
     choices,
     prompts,
     confirmed,
     prompted,
-    notify: (message) => {
+    notify: (message, level) => {
+      levels.push(level);
       notices.push(typeof message === 'string' ? message : message.key);
     },
     confirm: (message, buttons) => {
@@ -441,6 +446,17 @@ describe('web shell', () => {
     expect(titles.at(-1)).toBe('Struktogramm online erstellen');
     editor.edit();
     expect(titles.at(-1)).toBe('● Untitled.ns.svg – AriadneNSD');
+    const changed = titles.length;
+    await editor.save();
+    expect(titles.at(-1)).toBe('Untitled.ns.svg – AriadneNSD');
+    await shell.newDocument();
+    await settle();
+    expect(titles.slice(changed)).not.toContain('Struktogramm online erstellen');
+    // Another document as the first change, without an edit.
+    const other = setup({ pageTitle: 'Struktogramm online erstellen' });
+    await other.shell.start(other.editor);
+    await other.shell.newDocument();
+    expect(other.titles.at(-1)).toBe('Untitled.ns.svg – AriadneNSD');
   });
 
   it('T-0346 · R-WEB-02: an SVG without a model does not replace the document, and says why', async () => {
@@ -452,6 +468,7 @@ describe('web shell', () => {
     expect(editor.notices.at(-1)).toBe(
       '“plain.svg” has no AriadneNSD model in it, so it cannot be edited.',
     );
+    expect(editor.levels.at(-1)).toBe('warn');
   });
 
   it('T-0347: R-WEB-02, R-EXP-04: opens a saved file and lists it as a browser copy', async () => {
@@ -511,6 +528,7 @@ describe('web shell', () => {
     expect(editor.asked).toEqual([]);
     expect(await db.backups()).toHaveLength(1);
     expect(editor.notices.at(-1)).toContain('were not saved to the file');
+    expect(editor.levels.at(-1)).toBe('info');
   });
 });
 
@@ -630,6 +648,7 @@ describe('web shell: opening', () => {
     expect(editor.notices.at(-1)).toBe(
       '“x.ns.svg” is damaged and cannot be edited. The file was not changed.',
     );
+    expect(editor.levels.at(-1)).toBe('warn');
   });
 
   it('T-0694 · R-WEB-02: says to reload for a file saved by a newer version', async () => {
@@ -639,6 +658,7 @@ describe('web shell: opening', () => {
     expect(editor.notices.at(-1)).toBe(
       '“new.ns.svg” was saved by a newer version of AriadneNSD. Reload the page and open it again.',
     );
+    expect(editor.levels.at(-1)).toBe('warn');
   });
 
   it('T-0695: says it could not read a file whose content cannot be read', async () => {
@@ -647,6 +667,7 @@ describe('web shell: opening', () => {
     const file = { name: 'gone.ns.svg', text: () => Promise.reject(new Error('gone')) };
     await shell.openFile(file as unknown as File);
     expect(editor.notices.at(-1)).toBe('Could not read “gone.ns.svg”.');
+    expect(editor.levels.at(-1)).toBe('warn');
     expect(logs.at(-1)).toContain('Reading gone.ns.svg failed');
   });
 
@@ -754,6 +775,7 @@ describe('web shell: opening', () => {
     await shell.start(editor);
     await shell.openFromPicker();
     expect(editor.notices.at(-1)).toBe('Could not read “bad.ns.svg”.');
+    expect(editor.levels.at(-1)).toBe('warn');
   });
 });
 
@@ -779,6 +801,7 @@ describe('web shell: dropping files', () => {
     await settle();
     expect(editor.opened.length).toBe(before);
     expect(editor.notices.at(-1)).toBe('Drop one file at a time.');
+    expect(editor.levels.at(-1)).toBe('info');
   });
 
   it('T-0707: ignores a drop without files and counts only file items', async () => {
@@ -845,6 +868,7 @@ describe('web shell: recent files', () => {
     expect(spec?.when({})).toBe(true);
     await spec?.run({}, undefined);
     expect(editor.notices.at(-1)).toBe('lost.ns.svg: The file was moved or deleted.');
+    expect(editor.levels.at(-1)).toBe('warn');
     expect(editor.commands.specs.get('file.recent.1')?.when({})).toBe(
       'The file was moved or deleted.',
     );
@@ -865,6 +889,7 @@ describe('web shell: recent files', () => {
     await editor.commands.specs.get('file.recent.1')?.run({}, undefined);
     expect(editor.opened.length).toBe(before);
     expect(editor.notices.at(-1)).toBe('Could not read “no.ns.svg”.');
+    expect(editor.levels.at(-1)).toBe('warn');
   });
 
   it('T-0713 · R-EXP-04: opens a recent file through its handle', async () => {
@@ -894,6 +919,7 @@ describe('web shell: saving', () => {
     const notice =
       'This browser cannot write to the original file, so saving downloads a copy to your Downloads folder.';
     expect(editor.notices.filter((item) => item === notice)).toHaveLength(1);
+    expect(editor.levels[editor.notices.indexOf(notice)]).toBe('warn');
   });
 
   it('T-0715: 06-web 1: "download as" asks for the name in the editor', async () => {
@@ -942,6 +968,7 @@ describe('web shell: saving', () => {
     const { handle } = fakeHandle('deny.ns.svg', savedFile, {
       writeError: new DOMException('no', 'NotAllowedError'),
     });
+    const attempts = vi.spyOn(handle, 'createWritable');
     const { shell, editor, clock } = setup({ canWriteInPlace: true });
     await shell.start(editor);
     shell.openDropped(dropOf([{ file: null, handle }]));
@@ -952,7 +979,15 @@ describe('web shell: saving', () => {
     expect(editor.notices.at(-1)).toBe(
       'Auto save stopped: no permission to write the file. Press Ctrl+S to save and allow it again.',
     );
+    expect(editor.levels.at(-1)).toBe('warn');
     expect(editor.status().dirty).toBe(true);
+    expect(attempts).toHaveBeenCalledTimes(1);
+    const notices = editor.notices.length;
+    editor.edit();
+    clock.advance(10_000);
+    await settle();
+    expect(attempts).toHaveBeenCalledTimes(1);
+    expect(editor.notices.length).toBe(notices);
   });
 
   it('T-0719: 06-web 2: a failed auto save is logged, not shown', async () => {
@@ -999,6 +1034,7 @@ describe('web shell: export, language, tabs', () => {
     await shell.start(editor);
     await editor.commands.specs.get('file.export.png')?.run({}, undefined);
     expect(editor.notices.at(-1)).toBe('Could not export the PNG.');
+    expect(editor.levels.at(-1)).toBe('warn');
     expect(logs.at(-1)).toContain('PNG export failed');
     expect(vi.mocked(download)).not.toHaveBeenCalled();
   });
@@ -1024,6 +1060,7 @@ describe('web shell: export, language, tabs', () => {
     await failing.shell.start(failing.editor);
     await failing.editor.commands.specs.get('file.print')?.run({}, undefined);
     expect(failing.editor.notices.at(-1)).toBe('Could not prepare the pages to print.');
+    expect(failing.editor.levels.at(-1)).toBe('warn');
   });
 
   it('T-0994: a PDF export without the font says it failed', async () => {
@@ -1033,6 +1070,7 @@ describe('web shell: export, language, tabs', () => {
     await shell.start(editor);
     await editor.commands.specs.get('file.export.pdf')?.run({}, undefined);
     expect(editor.notices.at(-1)).toBe('Could not export the PDF.');
+    expect(editor.levels.at(-1)).toBe('warn');
     expect(logs.at(-1)).toContain('PDF export failed');
     expect(vi.mocked(download)).not.toHaveBeenCalled();
   });
@@ -1084,11 +1122,13 @@ describe('web shell: export, language, tabs', () => {
     expect(second.editor.notices.at(-1)).toBe(
       'Another tab is editing this file. This tab is view only.',
     );
+    expect(second.editor.levels.at(-1)).toBe('warn');
     await first.shell.newDocument();
     await settle();
     expect(second.editor.status().readOnly).toBe(false);
     expect(second.editor.status().readOnlyReason).toBeUndefined();
     expect(second.editor.notices.at(-1)).toBe('The other tab closed. You can edit this file now.');
+    expect(second.editor.levels.at(-1)).toBe('info');
   });
 });
 
@@ -1106,6 +1146,12 @@ describe('web shell: share links and view mode (R-WEB-05, R-WEB-06)', () => {
     await spec?.run(undefined);
     expect(copied).toHaveLength(1);
     expect(copied[0]).toMatch(/^https:\/\/ariadnensd\.com\/#ns1\.d\./);
+    const fragment = copied[0]?.split('#')[1] ?? '';
+    expect(await readShareLink(fragment, browserDeflate())).toEqual({
+      ok: true,
+      name: 'Untitled.ns.svg',
+      model: JSON.parse(model) as unknown,
+    });
     expect(editor.notices.at(-1)).toBe(
       'Copied the share link. Anyone with the link can view this diagram.',
     );
@@ -1413,6 +1459,7 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     await db.deleteDocument('b1');
     await editor.commands.specs.get('file.recent.1')?.run(undefined);
     expect(editor.notices.at(-1)).toBe('“Merge Sort” is no longer in this browser.');
+    expect(editor.levels.at(-1)).toBe('warn');
     expect(editor.commands.specs.get('file.recent.1')?.when(undefined)).toBe(
       'The file was moved or deleted.',
     );
@@ -1435,6 +1482,7 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     editor.prompts.push('quick sort');
     await shell.places.rename('b1');
     expect(editor.notices.at(-1)).toBe('“Quick Sort” already exists in this browser.');
+    expect(editor.levels.at(-1)).toBe('warn');
     editor.prompts.push(null);
     await shell.places.rename('b2');
     expect((await db.document('b2'))?.name).toBe('Quick Sort');
@@ -1465,6 +1513,7 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     expect(reopened?.store.name).toBe('Merge Sort.ns.svg');
     expect(editor.status().dirty).toBe(true);
     expect(editor.notices.at(-1)).toContain('“Merge Sort” was deleted from this browser.');
+    expect(editor.levels.at(-1)).toBe('info');
     expect(editor.commands.specs.has('file.recent.empty')).toBe(true);
   });
 
@@ -1490,11 +1539,13 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
       'image/svg+xml',
     );
     expect(editor.notices.at(-1)).toBe('Exported “Merge Sort.ns.svg”.');
+    expect(editor.levels.at(-1)).toBe('info');
     vi.mocked(download).mockImplementation(() => {
       throw new Error('blocked');
     });
     await shell.places.exportDocument('b1');
     expect(editor.notices.at(-1)).toBe('Could not export “Merge Sort”.');
+    expect(editor.levels.at(-1)).toBe('warn');
     const downloads = vi.mocked(download).mock.calls.length;
     const notices = editor.notices.length;
     await shell.places.exportDocument('missing');
@@ -1522,6 +1573,7 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
       'Quick Sort.ns.svg',
     ]);
     expect(editor.notices.at(-1)).toBe('Exported 2 documents to “AriadneNSD-1970-01-01.zip”.');
+    expect(editor.levels.at(-1)).toBe('info');
     vi.mocked(chooseFilesWithInput).mockResolvedValue([
       new File([bytes], 'backup.zip'),
       new File(['<svg xmlns="http://www.w3.org/2000/svg"/>'], 'plain.svg'),
@@ -1538,6 +1590,7 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     expect(editor.notices.at(-1)).toBe(
       'Imported 3 documents into this browser. Not imported, as they cannot be edited: plain.svg',
     );
+    expect(editor.levels.at(-1)).toBe('warn');
   });
 
   it('T-0953 · UX BS4: nothing to export or import does nothing; a file that cannot be read is told', async () => {
@@ -1556,12 +1609,14 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     vi.mocked(chooseFilesWithInput).mockResolvedValue([broken]);
     await shell.places.importFiles();
     expect(editor.notices.at(-1)).toBe('Could not read “broken.zip”.');
+    expect(editor.levels.at(-1)).toBe('warn');
     control.result = 'full';
     vi.mocked(chooseFilesWithInput).mockResolvedValue([new File([savedFile], 'a.ns.svg')]);
     await shell.places.importFiles();
     expect(editor.notices.at(-1)).toBe(
       'The browser’s storage is full, so it could not be saved. Save it to a file instead.',
     );
+    expect(editor.levels.at(-1)).toBe('warn');
     control.result = 'ok';
     await db.putDocument(browserDocument('b1', 'A'));
     vi.mocked(download).mockImplementation(() => {
@@ -1569,6 +1624,7 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     });
     await shell.places.exportAll();
     expect(editor.notices.at(-1)).toBe('Could not export “AriadneNSD-1970-01-01.zip”.');
+    expect(editor.levels.at(-1)).toBe('warn');
   });
 
   it('T-0954 · UX US1: "Save in Browser" saves the new document without the modal, then opens the other', async () => {
@@ -1585,6 +1641,7 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
       'Untitled (2)',
     ]);
     expect(editor.notices.at(-1)).toBe('Saved “Untitled (2)” in this browser.');
+    expect(editor.levels.at(-1)).toBe('info');
     expect(editor.status().name).toBe('Untitled.ns.svg');
   });
 
@@ -1760,6 +1817,7 @@ describe('web shell: Structorizer files (R-EXP-05)', () => {
     expect(opened?.store.canWriteInPlace).toBe(false);
     expect(editor.status().name).toBe('과제.ns.svg');
     expect(editor.notices.at(-1)).toBe('Imported “과제.nsd”. Not imported: 1 comment, colors.');
+    expect(editor.levels.at(-1)).toBe('info');
     // It is a copy in the recent files, and opening that entry imports it again.
     expect((await db.recentFiles()).map((entry) => entry.name)).toEqual(['과제.nsd']);
     await editor.commands.specs.get('file.recent.1')?.run({}, undefined);
@@ -1786,7 +1844,9 @@ describe('web shell: Structorizer files (R-EXP-05)', () => {
     await shell.openFile(new File(['<root'], 'broken.nsd'));
     expect(editor.opened.length).toBe(before);
     expect(editor.notices.at(-2)).toBe('“과제.nsd” cannot be read as a Structorizer file.');
+    expect(editor.levels.at(-2)).toBe('warn');
     expect(editor.notices.at(-1)).toBe('“broken.nsd” cannot be read as a Structorizer file.');
+    expect(editor.levels.at(-1)).toBe('warn');
     expect(logs.at(-1)).toContain('Cannot import broken.nsd');
   });
 

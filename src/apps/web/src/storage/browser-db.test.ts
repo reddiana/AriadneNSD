@@ -166,7 +166,7 @@ async function openWith(fake: ReturnType<typeof fakeIndexedDb>, errors: string[]
 /** Whether `db` keeps what is written to it. */
 async function keepsWrites(db: BrowserDb): Promise<boolean> {
   await db.putBackup(backupOf('probe'));
-  return (await db.backup('probe')) !== undefined;
+  return JSON.stringify(await db.backup('probe')) === JSON.stringify(backupOf('probe'));
 }
 
 afterEach(() => {
@@ -343,18 +343,20 @@ describe('browser database fallback to memory', () => {
     const fake = fakeIndexedDb();
     fake.control.open = 'blocked';
     const errors: string[] = [];
-    await openWith(fake, errors);
+    const db = await openWith(fake, errors);
     expect(errors).toEqual([
       'IndexedDB is not available, using memory: Error: indexedDB.open is blocked by another tab',
     ]);
+    expect(await keepsWrites(db)).toBe(true);
   });
 
   it('T-0784: 06-web 2: uses memory when opening fails', async () => {
     const fake = fakeIndexedDb();
     fake.control.open = 'error';
     const errors: string[] = [];
-    await openWith(fake, errors);
+    const db = await openWith(fake, errors);
     expect(errors).toEqual(['IndexedDB is not available, using memory: Error: quota']);
+    expect(await keepsWrites(db)).toBe(true);
   });
 
   it('T-0785: 06-web 2: goes on with memory when opening does not answer in 3 s', async () => {
