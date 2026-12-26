@@ -326,7 +326,7 @@ describe('Save As, saving and reopening in the NS diagram tab (04-obsidian-plugi
       { timeout: 4000 },
     );
     view.handle?.chromeState().dialog?.answer(answer);
-    // The rest of the save and the tab's move to the new file.
+    // Time for what must not happen; what must happen is waited for by the test itself.
     await new Promise((resolve) => setTimeout(resolve, 20));
   }
 
@@ -339,6 +339,13 @@ describe('Save As, saving and reopening in the NS diagram tab (04-obsidian-plugi
       const { view, viewFile, vault, leaf } = await editedTab(path);
       const head = view.handle?.documentSetting(documentSettingIds.headStyle);
       await saveAs(view, ' copy ');
+      await vi.waitFor(
+        () => {
+          expect(leaf.opened).toHaveLength(1);
+          expect(view.handle?.status().dirty).toBe(false);
+        },
+        { timeout: 4000 },
+      );
       expect(vault.writes.map((write) => write.path)).toEqual([target]);
       const opened = openSvgFile(vault.texts.get(target) ?? '');
       expect(opened.ok && opened.value.doc.content.settings.headStyle).toBe(head);
@@ -374,7 +381,12 @@ describe('Save As, saving and reopening in the NS diagram tab (04-obsidian-plugi
     vault.add('d/taken.ns.svg', 'kept');
     expect(view.handle?.chromeState().notice?.level).not.toBe('warn');
     await saveAs(view, 'taken');
-    expect(view.handle?.chromeState().notice?.level).toBe('warn');
+    await vi.waitFor(
+      () => {
+        expect(view.handle?.chromeState().notice?.level).toBe('warn');
+      },
+      { timeout: 4000 },
+    );
     expect(vault.writes).toEqual([]);
     expect(vault.texts.get('d/taken.ns.svg')).toBe('kept');
     expect(leaf.opened).toEqual([]);

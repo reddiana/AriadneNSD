@@ -249,6 +249,7 @@ describe('Esc per state (interaction rules, state table)', () => {
       });
       expect(editor.handle.state().doc.content, handle).toBe(before);
       expect(editor.selected(), handle).toEqual(['b']);
+      closeEditors();
     }
   });
 });

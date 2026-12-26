@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // What `onStatus` tells the shell (03-editor 6.2): once for a change of `DocStatus`, and nothing
 // when it stays the same.
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { DocStatus, EditorHandle, SaveFonts } from './contracts';
 import { createEditor } from './create-editor';
@@ -83,13 +83,21 @@ describe('the status told to the shell', () => {
       readonly name?: string;
       readonly place?: 'browser';
     }): Promise<DocStatus[]> => {
+      let isWritten = false;
       store.writeAs = () => {
+        isWritten = true;
         Object.assign(store, change);
         return Promise.resolve({ ok: true, name: store.name });
       };
       return during(async () => {
         handle.commands.run('file.saveAs');
-        // The file is made after a few turns (the fonts).
+        // The file is made after a few turns (the fonts), and told right after it is written.
+        await vi.waitFor(
+          () => {
+            expect(isWritten).toBe(true);
+          },
+          { timeout: 4000 },
+        );
         await new Promise((resolve) => setTimeout(resolve, 30));
       });
     };
