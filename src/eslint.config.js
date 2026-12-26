@@ -113,7 +113,9 @@ export default tseslint.config(
     rules: { 'ariadne/block-kind-compare': 'error' },
   },
   {
-    files: ['**/*.test.{ts,tsx}', '**/*.bench.ts', '**/e2e/**', '**/scripts/**'],
+    // `doc-shots` prints what it took. Turned off here and not with disable comments, because
+    // Obsidian's community plugin review reads the whole repository and rejects those comments.
+    files: ['**/*.test.{ts,tsx}', '**/*.bench.ts', '**/e2e/**', '**/doc-shots/**', '**/scripts/**'],
     rules: { 'no-console': 'off' },
   },
   {

@@ -97,7 +97,6 @@ async function travel(
     stops.push({ box, ...sideOf });
     texts.push(`${await selectionText(page)}: ${await textIn(page, box)}`);
   }
-  // eslint-disable-next-line no-console -- the doc-shot run tells where the selection went
   console.log(`PATH ${texts.join(' | ')}`);
   return { stops, texts, ...(stay === undefined ? {} : { stay }) };
 }
@@ -415,7 +414,6 @@ test('insert below a header and above it', async ({ page }) => {
   await page.keyboard.press('Shift+o');
   await settle(page);
   const note = await statusText(page);
-  // eslint-disable-next-line no-console -- the doc-shot run tells the notice
   console.log(`NOTE head-above: ${note}`);
   expect(note).not.toBe('');
   const refused = await drawingPng(page);
@@ -508,7 +506,6 @@ test('Esc goes out one level at a time, then lets go of the selection', async ({
     await settle(page);
     if (press === 2) {
       note = await statusText(page);
-      // eslint-disable-next-line no-console -- the doc-shot run tells the notice
       console.log(`NOTE esc: ${note}`);
     }
     shots.push(await drawingPng(page));
@@ -632,7 +629,6 @@ test('the range stays inside one parent', async ({ page }) => {
   await settle(page);
   const three = await drawingPng(page);
   const note = await statusText(page);
-  // eslint-disable-next-line no-console -- the doc-shot run tells what stayed
   console.log(`RANGE ${await selectionText(page)} | ${note}`);
   await stepStrip(
     page,
