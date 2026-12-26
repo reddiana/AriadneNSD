@@ -425,6 +425,9 @@ describe('the kinds of document (11-documents-and-files)', () => {
     await settle();
     expect(dialog()).toBeNull();
     expect(editor.status()).toMatchObject({ name: 'Untitled.ns.svg', readOnly: false });
+    // "Edit" belongs to view mode only: later it leaves the document as it is.
+    shell.startEditing();
+    expect(editor.status().dirty).toBe(false);
   });
 
   it('T-3635 · R-WEB-02 · UX RO1: a file another tab edits is read only and says why, until that tab lets go', async () => {
@@ -527,7 +530,7 @@ describe('auto save and Save As (06-web 2)', () => {
     expect(file.state.writes).toBe(1);
   });
 
-  it('T-3639 · 06-web 2: without write permission auto save neither writes nor asks', async () => {
+  it('T-3639 · 06-web 2: without write permission auto save neither writes nor asks, and goes on after a save that has it', async () => {
     const { editor, start, open, edit, wait } = setup();
     const file = fileOf('a.ns.svg', savedFile('A'), 'prompt');
     await start();
@@ -537,6 +540,21 @@ describe('auto save and Save As (06-web 2)', () => {
     expect(file.state).toMatchObject({ text: savedFile('A'), writes: 0, asked: 0 });
     expect(editor.status().dirty).toBe(true);
     expect(editor.chromeState().notice?.level).not.toBe('warn');
+    // Stopped by a write the browser refuses, then saved by hand.
+    file.state.permission = 'granted';
+    const createWritable = file.handle.createWritable.bind(file.handle);
+    Object.assign(file.handle, {
+      createWritable: () => Promise.reject(new DOMException('lost', 'NotAllowedError')),
+    });
+    edit();
+    await wait();
+    expect(editor.chromeState().notice?.level).toBe('warn');
+    Object.assign(file.handle, { createWritable });
+    await editor.save();
+    expect(file.state.writes).toBe(1);
+    edit();
+    await wait();
+    expect(file.state.writes).toBe(2);
   });
 
   it('T-3640 · R-WEB-03 · BUG-18: Save As to another file drops the old backup and moves the tab lock', async () => {

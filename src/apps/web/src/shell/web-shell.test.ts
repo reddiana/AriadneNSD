@@ -457,6 +457,11 @@ describe('web shell', () => {
     await other.shell.start(other.editor);
     await other.shell.newDocument();
     expect(other.titles.at(-1)).toBe('Untitled.ns.svg – AriadneNSD');
+    // A save as the first change.
+    const saving = setup({ pageTitle: 'Struktogramm online erstellen' });
+    await saving.shell.start(saving.editor);
+    await saving.editor.save();
+    expect(saving.titles.at(-1)).toBe('Untitled.ns.svg – AriadneNSD');
   });
 
   it('T-0346 · R-WEB-02: an SVG without a model does not replace the document, and says why', async () => {
@@ -971,6 +976,11 @@ describe('web shell: the key of a file opened again (R-EXP-04, R-WEB-03)', () =>
     await copy('a.ns.svg');
     expect([first, second]).not.toContain(openKey());
     expect(await keys()).toHaveLength(3);
+    // Nor is the file on the computer the copy that was opened before it.
+    await copy('b.ns.svg');
+    const copied = openKey();
+    await drop(ownFile('b.ns.svg'));
+    expect(openKey()).not.toBe(copied);
   });
 });
 
@@ -1812,6 +1822,10 @@ describe('web shell: "Save in Browser" and its notice, once (UX US1)', () => {
     expect(editor.notices).toEqual(['Saved “Untitled (2)” in this browser.']);
     expect(editor.levels).toEqual(['info']);
     await shell.openDocument(newDoc, 'Quicksort.ns.svg');
+    expect(editor.notices).toHaveLength(1);
+    // Without a notice waiting, an unanswered question says nothing.
+    await shell.openFile(new File([savedFile], 'a.ns.svg'));
+    expect(editor.status().name).toBe('Quicksort.ns.svg');
     expect(editor.notices).toHaveLength(1);
   });
 });
