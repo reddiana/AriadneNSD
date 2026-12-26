@@ -35,9 +35,10 @@
   <p>
     In einen Block schreiben Sie, was Sie möchten: Code oder ganz normale Sätze. Die Bedingung einer
     Verzweigung, einer Fallauswahl oder einer Schleife steht in ihrer Bedingungszelle (oben, bei der
-    Do-While-Schleife unten). Text wird nicht von selbst umbrochen; lange Zeilen brechen Sie mit
-    <kbd>Shift</kbd>+<kbd>Enter</kbd> um. Das <code>∅</code> in einer leeren Zelle bedeutet „hier
-    steht nichts“. Eine Endlosschleife und ein Try haben keinen Text.
+    Do-While-Schleife unten). In einem Diagramm mit automatischer Breite wird Text nicht von selbst
+    umbrochen; lange Zeilen brechen Sie mit <kbd>Shift</kbd>+<kbd>Enter</kbd> um. In einem Diagramm
+    mit festgelegter Breite bricht der Text innerhalb dieser Breite um. Das <code>∅</code> in einer
+    leeren Zelle bedeutet „hier steht nichts“. Eine Endlosschleife und ein Try haben keinen Text.
   </p>
   <div class="pair">
     <figure>
@@ -123,7 +124,7 @@
       <tr>
         <td>Aufruf</td>
         <td>Ruft eine Methode desselben Dokuments auf</td>
-        <td><kbd>c</kbd></td>
+        <td><kbd>c</kbd> (nur beim Einfügen)</td>
       </tr>
       <tr>
         <td>Parallelverarbeitung (selten gebraucht)</td>
@@ -554,8 +555,11 @@
     Ein Dokument kann mehrere Diagramme enthalten. Mit einem Kopf wird ein Diagramm zu einem
     <b>Ereignis</b> (etwas, das von außen angestoßen wird, etwa durch einen Interrupt oder einen
     Timer) oder zu einer <b>Methode</b> (die über einen Aufruf ausgeführt wird). Die Anordnung ist
-    automatisch: Ereignisse links, Methoden rechts. Der Name eines Aufrufs folgt dem Methodenkopf;
-    jeder Aufruf hat eigene Argumente und ein eigenes Ergebnis.
+    zunächst automatisch: Ereignisse links, Methoden rechts. Am Griff links oben außerhalb eines
+    Diagramms ziehen Sie es an eine beliebige Stelle; Diagramm › Automatisch anordnen stellt die
+    automatische Anordnung wieder her. In einem selbst angeordneten Dokument verschieben Sie das
+    Diagramm mit ausgewähltem Kopf und <kbd>Alt</kbd>+Pfeiltasten um 8 px. Der Name eines Aufrufs
+    folgt dem Methodenkopf; jeder Aufruf hat eigene Argumente und ein eigenes Ergebnis.
   </p>
   <p>
     Wählen Sie Blöcke und drücken Sie <kbd>m</kbd>: Sie werden zu einer <b>neuen Methode</b>, und an
@@ -679,7 +683,7 @@
         <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd></td>
       </tr>
       <tr>
-        <td>Diagramme umordnen (Kopf ausgewählt)</td>
+        <td>Diagramme umordnen (Kopf ausgewählt, automatische Anordnung)</td>
         <td><kbd>Alt</kbd>+<kbd>h</kbd> <kbd>l</kbd></td>
         <td><kbd>Alt</kbd>+<kbd>←</kbd> <kbd>→</kbd></td>
       </tr>
@@ -715,8 +719,8 @@
   <p class="tip">
     „Ergebnissymbol“ in den Dokumenteinstellungen ist das Zeichen zwischen dem Ergebnis eines
     Aufrufs und dem Aufruf (<code>←</code> oder <code>=</code>). Es gilt je Dokument und wird in der
-    Datei gespeichert. Wie das Einklappen betrifft es nur die Darstellung des Dokuments und ist
-    daher kein Schritt für Rückgängig. Ein neues Dokument beginnt mit <code>←</code>.
+    Datei gespeichert. Eine Änderung können Sie rückgängig machen. Ein neues Dokument beginnt mit
+    <code>←</code>.
   </p>
 </section>
 
@@ -765,7 +769,7 @@
       <tr>
         <td>Zurück auf 100 %</td>
         <td></td>
-        <td>Das Menü Ansicht</td>
+        <td>Das Menü Ansicht, die Zoomstufe (<code>100 %</code>) in der Symbolleiste</td>
       </tr>
     </table>
   </div>
@@ -1076,9 +1080,10 @@
     <li>
       <b>Was die Web-App hat und das Plugin nicht:</b> Obsidian öffnet und verwahrt die Dateien,
       daher gibt es keine Wahl zwischen „Dateien auf diesem Computer“ und „Dieser Browser“ (keine
-      Dokumente im Browser), keine Beispiele, keine lokale Sicherung und keine zuletzt verwendeten
-      Dateien. Auch Exportieren (PNG, SVG, PDF, Structorizer), Freigabelink und Drucken gibt es
-      nicht; dafür öffnen Sie die Datei in der Web-App. Im Menü Hilfe fehlt „Neu in dieser Version“.
+      Dokumente im Browser), keine lokale Sicherung und keine zuletzt verwendeten Dateien. Ein
+      gewähltes Beispiel öffnet sich als neue Datei im selben Ordner wie die aktuelle Datei. Auch
+      Exportieren (PNG, SVG, PDF, Structorizer), Freigabelink und Drucken gibt es nicht; dafür
+      öffnen Sie die Datei in der Web-App. Im Menü Hilfe fehlt „Neu in dieser Version“.
     </li>
   </ul>
 </section>

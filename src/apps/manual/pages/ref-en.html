@@ -25,9 +25,11 @@
   <h2>Blocks</h2>
   <p>
     Write anything in a block: code or plain sentences. The condition of an If, a Case or a loop
-    goes in its condition cell (at the top; at the bottom for a Do-While). Text does not wrap by
-    itself; break long lines with <kbd>Shift</kbd>+<kbd>Enter</kbd>. The <code>∅</code> in an empty
-    cell means "nothing here". An Endless Loop and a Try have no text.
+    goes in its condition cell (at the top; at the bottom for a Do-While). In a diagram with
+    automatic width, text does not wrap by itself; break long lines with
+    <kbd>Shift</kbd>+<kbd>Enter</kbd>. In a diagram whose width you set, text wraps inside that
+    width. The <code>∅</code> in an empty cell means "nothing here". An Endless Loop and a Try have
+    no text.
   </p>
   <div class="pair">
     <figure>
@@ -102,7 +104,7 @@
       <tr>
         <td>Call</td>
         <td>Calls a Method of the same document</td>
-        <td><kbd>c</kbd></td>
+        <td><kbd>c</kbd> (insert only)</td>
       </tr>
       <tr>
         <td>Parallel (rarely used)</td>
@@ -499,8 +501,11 @@
   <p>
     A document can hold several diagrams. With a header a diagram becomes an <b>Event</b> (something
     started from outside, like an interrupt or a timer) or a <b>Method</b> (something a call block
-    calls). The layout is automatic: Events on the left, Methods on the right. A call block's name
-    follows the Method's header; each call block has its own arguments and result.
+    calls). At first the layout is automatic: Events on the left, Methods on the right. Drag the
+    handle just outside the top left of a diagram to put it where you like; Diagram › Auto Layout
+    goes back to automatic. In a document you arranged yourself, select a header and press
+    <kbd>Alt</kbd>+arrow keys to move the diagram 8 px. A call block's name follows the Method's
+    header; each call block has its own arguments and result.
   </p>
   <p>
     Select blocks and press <kbd>m</kbd>: they become a <b>new Method</b>, and a call block calling
@@ -614,7 +619,7 @@
         <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd></td>
       </tr>
       <tr>
-        <td>Reorder diagrams (header selected)</td>
+        <td>Reorder diagrams (header selected, automatic layout)</td>
         <td><kbd>Alt</kbd>+<kbd>h</kbd> <kbd>l</kbd></td>
         <td><kbd>Alt</kbd>+<kbd>←</kbd> <kbd>→</kbd></td>
       </tr>
@@ -648,8 +653,8 @@
     "Result symbol" in Document Settings is the symbol between a call's result and the call (<code
       >←</code
     >
-    or <code>=</code>). It is set per document and saved in the file. Like folding, it is about how
-    the document is shown, so it is not an undo step. A new document starts with <code>←</code>.
+    or <code>=</code>). It is set per document and saved in the file. You can undo a change of it. A
+    new document starts with <code>←</code>.
   </p>
 </section>
 
@@ -697,7 +702,7 @@
       <tr>
         <td>Back to 100%</td>
         <td></td>
-        <td>The View menu</td>
+        <td>The View menu, the zoom level (<code>100%</code>) button on the toolbar</td>
       </tr>
     </table>
   </div>
@@ -982,9 +987,9 @@
     <li>
       <b>What the web app has and the plugin does not:</b> Obsidian opens and keeps the files, so
       there is no "Files on This Computer" / "This Browser" choice (no documents in the browser), no
-      examples, no local backup and no recent files. There is also no export (PNG, SVG, PDF,
-      Structorizer), no share link and no printing; open the file in the web app for those. Help has
-      no "What's New in This Version".
+      local backup and no recent files. An example you choose opens as a new file in the same folder
+      as the current file. There is also no export (PNG, SVG, PDF, Structorizer), no share link and
+      no printing; open the file in the web app for those. Help has no "What's New in This Version".
     </li>
   </ul>
 </section>
