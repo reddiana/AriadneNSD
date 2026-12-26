@@ -56,7 +56,7 @@ type FakeEditor = EditorHandle & {
   /** The status bar messages the shell sent, oldest first. */
   notices: string[];
   /** The level of each of `notices`. */
-  levels: ('info' | 'warn')[];
+  levels: (Parameters<EditorHandle['notify']>[1] | undefined)[];
   /** The questions with three answers the shell asked, oldest first (UX US1). */
   asked: string[];
   /** What the next `choose` answers. Cancel when empty. */
@@ -98,7 +98,7 @@ function fakeEditor(answer: boolean): FakeEditor {
   };
   const opened: OpenedDocument[] = [];
   const notices: string[] = [];
-  const levels: ('info' | 'warn')[] = [];
+  const levels: FakeEditor['levels'] = [];
   const asked: string[] = [];
   const choices: ('confirm' | 'other' | 'second' | 'cancel')[] = [];
   const prompts: (string | null)[] = [];
