@@ -186,8 +186,13 @@ describe('gallery classroom shelf (M113)', () => {
         const heads = example.diagrams[locale].map((diagram) => diagram.head);
         expect(heads.every((head) => head.kind === 'method')).toBe(true);
         if (example.id === 'factorial') {
-          expect(heads.map((head) => head.text.replace(/\(.*$/u, '(n)'))).toEqual(
-            heads.map((head) => head.text),
+          // One Method with a loop, one that calls itself.
+          expect(heads.map((head) => head.text)).toEqual(
+            {
+              ko: ['팩토리얼(n)', '재귀팩토리얼(n)'],
+              en: ['factorial(n)', 'factorialRec(n)'],
+              de: ['fakultät(n)', 'fakultätRek(n)'],
+            }[locale],
           );
         } else {
           expect(heads.map((head) => head.text)).toEqual([example.name[locale]]);

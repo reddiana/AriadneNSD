@@ -1,9 +1,11 @@
 // The algorithm gallery's build (M70): every language page list every entry of gallery.json, and
 // every link and picture on them leads somewhere that exists.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 type Lang = 'en' | 'ko' | 'de';
 type Entry = {
@@ -43,6 +45,34 @@ const attributes = (page: string, name: string) =>
   [...page.matchAll(new RegExp(String.raw`\s${name}="([^"]*)"`, 'g'))].map((m) =>
     decode(m[1] ?? ''),
   );
+
+const temp: string[] = [];
+afterAll(() => {
+  for (const dir of temp) rmSync(dir, { recursive: true, force: true });
+});
+
+/**
+ * Builds a copy of the gallery that has `changed` as its entries, laid out as in the repository so
+ * that the build finds its files; returns the copy's dist/.
+ */
+function buildWith(changed: Entry[]): string {
+  const dir = mkdtempSync(join(tmpdir(), 'ariadne-gallery-'));
+  temp.push(dir);
+  const copy = join(dir, 'src', 'apps', 'gallery');
+  for (const name of ['build.mjs', 'pages', 'generated']) {
+    cpSync(fileURLToPath(new URL(name, here)), join(copy, name), { recursive: true });
+  }
+  const logos = readFileSync(new URL('build.mjs', here), 'utf8').matchAll(/'(2026-[^']+\.svg)'/gu);
+  for (const [, logo = ''] of logos) {
+    cpSync(
+      fileURLToPath(new URL(`../../../diary/assets/${logo}`, here)),
+      join(dir, 'diary', 'assets', logo),
+    );
+  }
+  writeFileSync(join(copy, 'generated', 'gallery.json'), JSON.stringify(changed));
+  execFileSync(process.execPath, [join(copy, 'build.mjs')]);
+  return join(copy, 'dist');
+}
 
 beforeAll(() => {
   execFileSync(process.execPath, [fileURLToPath(new URL('build.mjs', here))], {
@@ -371,16 +401,22 @@ describe('gallery build', () => {
   });
 
   it('T-3063: the JSON-LD cannot close its script tag: "<" in the text is escaped as \\u003c', () => {
-    for (const lang of langs) {
-      for (const source of [html[lang], entryHtml(lang, 'kmp')]) {
-        const raw =
-          /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(source)?.[1] ?? '';
-        expect(raw).not.toContain('<');
-        expect(raw.length).toBeGreaterThan(0);
-      }
+    // No text of the gallery has a "<", so a copy of the build is fed one.
+    const text = 'a < b && c </script> d';
+    const fed = buildWith(
+      entries.map((entry) =>
+        entry.id === 'kmp'
+          ? { ...entry, name: { ...entry.name, en: text }, what: { ...entry.what, en: text } }
+          : entry,
+      ),
+    );
+    for (const path of ['index.html', 'kmp/index.html']) {
+      const page = readFileSync(join(fed, path), 'utf8');
+      const raw = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(page)?.[1] ?? '';
+      expect(raw, path).not.toContain('<');
+      expect(raw, path).toContain('\\u003c/script>');
+      // The text reads back as it was written.
+      expect(JSON.stringify(JSON.parse(raw)), path).toContain(text);
     }
-    expect(
-      entries.some((entry) => Object.values(entry.what).some((text) => text.includes('<'))),
-    ).toBe(false);
   });
 });

@@ -143,6 +143,7 @@ describe('the text typed into a field opened by a command (C4)', () => {
     );
     engine.select({ kind: 'missingDefault', block: 'k1' });
     engine.keys('Enter');
+    expect(engine.session.state.editing).not.toBeNull();
     select(engine, 'b3');
     engine.session.commitEditing('other');
     expect(engine.session.state.selection).toMatchObject({ kind: 'blocks', anchor: 'b3' });

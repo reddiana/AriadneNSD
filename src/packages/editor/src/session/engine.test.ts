@@ -387,6 +387,16 @@ describe('keys and modes (08-keymap)', () => {
     expect(engine.session.chrome().notice?.message).toBe('reason.zoomLimit');
     engine.run('view.zoom.reset');
     expect(engine.session.state.zoom).toBe(1);
+
+    const low = testEngine(contentOf([proc('b1')]));
+    low.keys('-');
+    expect(low.session.state.zoom).toBe(0.9);
+    expect(low.session.chrome().notice).toBeNull();
+    for (let i = 0; i < 30; i += 1) {
+      low.keys('-');
+    }
+    expect(low.session.state.zoom).toBe(0.4);
+    expect(low.session.chrome().notice?.message).toBe('reason.zoomLimit');
   });
 });
 

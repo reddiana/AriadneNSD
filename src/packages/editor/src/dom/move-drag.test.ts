@@ -146,11 +146,15 @@ describe('the move grip (UX DG1)', () => {
     const grip = gripOf(made, 'd2');
     const top = boxOf(made, 'd1').y;
     // d2 is dragged to 3 px below d1's top edge: it snaps with no Alt, stays 3 px off with Alt.
+    const gripStart = boxOf(made, 'd2').y;
     pointer(made.canvas, 'pointerdown', grip.x, grip.y);
-    pointer(made.canvas, 'pointermove', grip.x, top + (grip.y - boxOf(made, 'd2').y) + 3);
+    pointer(made.canvas, 'pointermove', grip.x, top + grip.y - gripStart + 3);
     expect(boxOf(made, 'd2').y).toBe(top);
-    pointer(made.canvas, 'pointermove', grip.x, top + (grip.y - boxOf(made, 'd2').y) + 3, true);
-    pointer(made.canvas, 'pointerup', grip.x, top + 3);
+    // The pointer has not moved; only Alt is down now.
+    const aim = top + grip.y - gripStart + 3;
+    pointer(made.canvas, 'pointermove', grip.x, aim, true);
+    expect(boxOf(made, 'd2').y).toBe(top + 3);
+    pointer(made.canvas, 'pointerup', grip.x, aim, true);
   });
 
   it('T-3173 · UX DG1: the overlay draws the six dots, and the guide lines', () => {

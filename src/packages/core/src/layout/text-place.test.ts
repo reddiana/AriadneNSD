@@ -53,6 +53,7 @@ const expectAroundText = (kind: 'if' | 'case' | 'parallel'): void => {
     expect(place.box.x).toBeGreaterThan(place.cell.x);
     expect(place.box.x + place.box.width).toBeLessThan(place.cell.x + place.cell.width);
     expect(place.box.y).toBeGreaterThan(place.cell.y);
+    expect(place.box.y + place.box.height).toBeLessThan(place.cell.y + place.cell.height);
   }
 };
 

@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { contentOf, proc, testEngine } from '../engine-test-support';
 import { CanvasView } from './canvas-view';
-import { overlayContent } from './overlay';
+import { editColors, overlayContent } from './overlay';
 import { indexDoc } from '../model/doc-index';
 
 const LONG = 'a long text that wraps when its diagram is narrowed to a set width';
@@ -123,7 +123,9 @@ describe('the width handle (UX LT3)', () => {
     const resting = overlayContent({ ...base, widthHandle: { diagram: 'd1', isActive: false } });
     expect(resting).toContain('rx="2"');
     expect(resting).not.toContain('<line');
+    expect(resting).toContain(`rx="2" fill="${editColors['edit.toggle']}"`);
     const active = overlayContent({ ...base, widthHandle: { diagram: 'd1', isActive: true } });
-    expect(active).toContain('<line');
+    expect(active).toContain(`rx="2" fill="${editColors['edit.select']}"`);
+    expect(active).toContain(`stroke="${editColors['edit.select']}" stroke-width="2"`);
   });
 });

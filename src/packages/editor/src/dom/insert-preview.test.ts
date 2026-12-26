@@ -57,7 +57,7 @@ describe('previewMark (UX CM2)', () => {
     const engine = engineOf();
     expect(markOf(engine, on(engine, 'b2'), { kind: 'if', mode: 'wrap' })).toMatchObject({
       kind: 'outline',
-      box: { width: boxOf(engine, 'b2').width },
+      box: boxOf(engine, 'b2'),
     });
   });
 

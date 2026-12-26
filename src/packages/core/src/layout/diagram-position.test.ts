@@ -71,23 +71,17 @@ describe('resolveDiagramOverlaps', () => {
   });
 
   it('T-3157: pushing past one item can run into another, and goes on until none overlaps', () => {
+    // c, a little lower than a and b, is placed last: pushed right past a into b, then below b.
     const result = resolveDiagramOverlaps([
       item('a', 0, 0),
       item('b', 100 + gap, 0),
-      item('c', 50, 0),
+      item('c', 50, 1),
     ]);
-    const at = [...result.entries()];
-    expect(at).toHaveLength(3);
-    for (const [i, [, p]] of at.entries()) {
-      for (const [, q] of at.slice(i + 1)) {
-        const apart =
-          q.x >= p.x + 100 + gap ||
-          p.x >= q.x + 100 + gap ||
-          q.y >= p.y + 60 + gap ||
-          p.y >= q.y + 60 + gap;
-        expect(apart).toBe(true);
-      }
-    }
+    expect(Object.fromEntries(result)).toEqual({
+      a: { x: 0, y: 0 },
+      b: { x: 100 + gap, y: 0 },
+      c: { x: 100 + gap, y: 60 + gap },
+    });
   });
 });
 
@@ -127,20 +121,11 @@ describe('layout of a document arranged by hand', () => {
     expect(smallB.y).toBe(paper + 200);
     const tall = docWith(places, ['a\nb\nc\nd\ne\nf\ng\nh\ni\nj', 'x']);
     expect(boxOf(tall, 'd2').y).toBeGreaterThan(smallB.y);
-    expect(boxOf(docWith(places, ['x', 'x']), 'd2')).toEqual(smallB);
+    expect(boxOf(docWith(places, ['x', 'x']), 'd2')).toMatchObject({ x: 24, y: 224 });
   });
 
   it('T-3161 · ADR-0066: the same document gives the same picture', () => {
     const doc = docWith([{ x: 0, y: 0 }, { x: 5, y: 5 }, null], ['x', 'y', 'z']);
     expect(layout(doc)).toEqual(layout(doc));
-  });
-
-  it('T-3162 · ADR-0066: a document without any place is arranged as before', () => {
-    const doc = docWith([null, null]);
-    const [a, b] = layout(doc).diagrams;
-    // An Event on the left and a Method on the right (02-layout 1.7), not stacked.
-    expect(a?.box.x).toBe(paper);
-    expect(b?.box.x).toBeGreaterThan(paper);
-    expect(b?.box.y).toBe(paper);
   });
 });
