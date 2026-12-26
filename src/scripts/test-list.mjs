@@ -108,6 +108,7 @@ const areas = [
       'apps/web/e2e/examples.spec.ts',
       'apps/web/e2e/document-settings.spec.ts',
       'apps/web/scripts/example-thumbnails.test.ts',
+      'apps/web/scripts/arrange-gallery.test.ts',
       'apps/web/scripts/notice-levels.test.ts',
       'apps/web/scripts/dev-gallery.test.ts',
       'apps/web/scripts/site-privacy.test.ts',
