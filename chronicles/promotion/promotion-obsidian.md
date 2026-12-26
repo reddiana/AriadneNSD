@@ -37,7 +37,7 @@ draft: false
 자동 검토의 결과는 "Failed"이고 오류는 하나입니다: `src/apps/web/doc-shots/support.ts`의 `no-console`을 끄는 주석. 신청 전에 저장소 전체를 본 검사에 이 규칙을 넣지 않아 놓쳤습니다. 같은 주석을 저장소에서 모두 없애고 `src/eslint.config.js`에서 끄도록 고쳤습니다. 빌드 검증은 맨 위에 `package.json`이 없어 돌지 않았지만 추천(Recommendation)이라 막지 않습니다.
 
 1. (됨) `0.2.1`의 Release. 자동 검토가 오류 없이 끝났습니다("Completed").
-2. (됨) Edit listing: 긴 설명, 분류(Drawing · Visualization · Code), Free, 스크린숏 다섯 장, 아이콘. 아이콘은 그림을 올릴 수 없고 준비된 것(Lucide)에서 고르게 되어 있어, NS 차트와 닮은 `panels-top-left`로 했습니다.
+2. (됨) Edit listing: 긴 설명, 분류(Drawing · Visualization · Code), Free, 스크린숏 다섯 장, 아이콘. 아이콘은 그림을 올릴 수 없고 준비된 것(Lucide)에서 고르게 되어 있어, 메인테이너가 실을 감은 공처럼 보이는 `loader-pinwheel`로 골랐습니다. Lucide의 새 아이콘(`lambda`, `letter-a` 등)은 이 목록에 없습니다.
 3. 메인테이너가 공개를 허락하고, Publish를 누릅니다. id `ariadne-nsd`는 바꿀 수 없습니다.
 4. 등록되면 README와 사용법의 설치 설명을 커뮤니티 플러그인에서 설치하는 것으로 바꿉니다.
 
@@ -112,7 +112,7 @@ GitHub Release `0.1.0`의 `main.js`를 그대로 받아, Obsidian 대신 테스�
 | Owner | 본인(조직 아님) |
 | Payment type | Free |
 | Categories | Drawing(대표), Visualization, Code |
-| Icon | `panels-top-left`, 빨강 |
+| Icon | `loader-pinwheel`, 빨강 |
 | Screenshots | 데스크톱 1200×800, 5장까지. `chronicles/promotion/assets/`의 `obsidian-listing-1`부터 `5`까지(플러그인 0.2.1, Obsidian 1.16.2, 예시 볼트) |
 
 **짧은 설명** (`manifest.json`의 `description`, 168자)
