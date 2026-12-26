@@ -22,7 +22,7 @@ import type { ContextMenuRequest, InsertMode, ToolbarBlockKind } from './engine-
 import { blockKindUi } from './engine-api';
 import { BranchIcon, StrokeIcon } from './icons';
 import { displayKey, menuKey } from './keys';
-import { listKeyOf } from './list-keys';
+import { listKeyOf, moveKeyOf } from './list-keys';
 import { useChrome, useCommands } from './use-engine';
 
 /** How far the menu stays from the window's edge, and the strip from the list, in px. */
@@ -62,14 +62,6 @@ export function placeMenu(
 function kindOfLetter(letter: string): ToolbarBlockKind | undefined {
   return stripKinds.find((kind) => (kind === 'call' ? 'c' : blockKindUi[kind].letter) === letter);
 }
-
-/** Letters that move in the menu, like the arrow keys (08-keymap UX K2). */
-const vimArrows: Readonly<Record<string, string>> = {
-  j: 'ArrowDown',
-  k: 'ArrowUp',
-  h: 'ArrowLeft',
-  l: 'ArrowRight',
-};
 
 const wayArrows: Readonly<Record<string, string>> = {
   'edit.move.up': '↑',
@@ -208,8 +200,7 @@ export function ContextMenu({
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>): void {
     const all = cells(rootRef.current);
     const at = all.find((cell) => cell === document.activeElement);
-    const letter = listKeyOf(event);
-    const key = vimArrows[letter ?? ''] ?? event.key;
+    const key = moveKeyOf(event);
     if (event.key === 'Escape') {
       onClose();
     } else if (at === undefined) {

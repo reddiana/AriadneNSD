@@ -2,7 +2,6 @@
 // block icons of its strip, the buttons at its top and the lines of its list. The order of the
 // lines is one table for every kind of selection, so a command keeps its place among the others.
 
-import { toolbarBlockKinds } from './command-ids';
 import type { CommandView, MessageFormatter } from './command-view';
 import type { DropdownItem } from './dropdown';
 import type {
@@ -13,14 +12,11 @@ import type {
   SelectionKind,
   ToolbarBlockKind,
 } from './engine-api';
-import { blockKinds, toolbarKinds } from './engine-api';
+import { blockKindOrder } from './engine-api';
 import { menuEntries } from './menu-model';
 
 /** The block kinds of the strip: the toolbar's, then those with no toolbar icon (Try). */
-export const stripKinds: ReadonlyArray<ToolbarBlockKind> = [
-  ...toolbarBlockKinds,
-  ...blockKinds.filter((kind) => !toolbarKinds.includes(kind)),
-];
+export const stripKinds: ReadonlyArray<ToolbarBlockKind> = blockKindOrder;
 
 /** The command of a block icon in a mode. A kind that cannot wrap has none for `wrap`. */
 export function stripCommandId(kind: ToolbarBlockKind, mode: InsertMode): string {
