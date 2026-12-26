@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M119 팝업 메뉴의 블록 아이콘과 이동 키</title>
+<meta name="claude:search" content="AriadneNSD 편집기의 키 힌트와 팝업 메뉴에 블록 아이콘을 붙이는 시안. 아이콘 자리 세 안을 나란히 보고 j k h l과 화살표로 줄을 옮겨 본다. 팝업 메뉴 전체의 아이콘 · 이동 키 표와 물음 셋이 있다.">
+<style>
+:root { color-scheme: light; --text: #151a22; --muted: #5a6476; --line: #d5dae3; --panel: #f6f7f9; --accent: #c2410c; --soft: #fff1e8; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; color: var(--text); background: #fff; font: 16px/1.6 "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 40px 0 8px; }
+h3 { font-size: 16px; margin: 0 0 8px; }
+p { margin: 6px 0; max-width: 70ch; }
+.rec { color: var(--accent); font-size: 14px; font-weight: 600; }
+.note { color: var(--muted); font-size: 14px; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; margin: 16px 0; }
+.stage { padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: #eef1f6; cursor: pointer; }
+.stage:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+.stage.dark { background: #12151b; }
+.block { width: 200px; padding: 6px 10px; border: 1.5px solid #2c55c9; background: #edf0f5; color: #1c2230; font-size: 14px; margin-bottom: 4px; }
+.hint { display: inline-grid; gap: 1px; white-space: nowrap; padding: 5px 12px 6px 9px; background: #fff; border: 1px solid #d4dbe6; border-left: 3px solid #ad560f; border-radius: 4px; box-shadow: 0 4px 14px rgba(20,30,60,.18); font-size: 13px; line-height: 18px; color: #1c2230; }
+.hint .t { color: #5a6476; font-size: 12px; }
+.r { display: flex; align-items: center; gap: 10px; padding: 1px 4px; margin: 0 -4px; border-radius: 3px; }
+.r.on { background: #e4eafb; }
+.r svg { flex: none; }
+.hint kbd { min-width: 18px; color: #2c55c9; font: 600 13px D2Coding, Consolas, monospace; }
+.end kbd { margin-left: auto; padding-left: 16px; min-width: 0; }
+.dark .hint { background: #1a1e26; border-color: #2b313c; border-left-color: #f0a560; color: #e5e8ee; }
+.dark .hint .t { color: #9aa3b3; } .dark .hint kbd { color: #8ba7ff; } .dark .r.on { background: #232c45; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--panel); }
+.gap { background: var(--soft); }
+code, main > p kbd, td kbd, li kbd { font: 13px D2Coding, Consolas, monospace; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
+li { margin: 6px 0; max-width: 70ch; }
+</style>
+</head>
+<body>
+<main>
+<h1>M119 팝업 메뉴의 블록 아이콘과 이동 키</h1>
+<p>블록 종류를 고르는 줄마다 툴바와 같은 블록 아이콘을 붙이고, 모든 팝업 메뉴에서 <kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd>과 화살표가 같은 뜻으로 움직이게 합니다. 정할 것은 셋입니다.</p>
+
+<h2>Q1. 키 힌트에서 아이콘의 자리</h2>
+<p>아래 상자를 클릭하고 <kbd>j</kbd> <kbd>k</kbd> <kbd>↑</kbd> <kbd>↓</kbd>로 줄을 옮겨 보세요. <kbd>h</kbd> <kbd>l</kbd> <kbd>←</kbd> <kbd>→</kbd>는 Q2의 1번대로 아무 일도 하지 않습니다.</p>
+<div class="row" id="q1"></div>
+<p class="note">1번은 이어 누를 글자가 맨 앞에 남아 지금처럼 글자부터 읽힙니다. 3번은 다른 메뉴(감싸기 ▾)와 순서가 같지만 누를 글자가 오른쪽 끝으로 갑니다.</p>
+
+<h3>1번을 감싸기(s)와 어두운 화면에서</h3>
+<div class="row" id="more"></div>
+
+<h2>Q2. 키 힌트에서 h l ← →</h2>
+<p>키 힌트는 세로 한 줄이라 옆으로 갈 곳이 없습니다. 지금은 이 키를 누르면 힌트가 닫히고 "없는 키"라고 알립니다.</p>
+<ol>
+<li><b>아무 일도 하지 않고 힌트를 그대로 둔다</b> <span class="rec">추천</span><br>우클릭 메뉴에서 칸이 하나뿐인 줄과 같습니다. 이동 키를 잘못 눌러도 고르던 것을 잃지 않습니다. 둘째 키로 <kbd>h</kbd> <kbd>l</kbd>을 쓰는 명령은 지금 없습니다.</li>
+<li><b>h ←는 닫고, l →는 고른 줄을 실행한다</b><br>하위 메뉴를 열고 닫는 것과 비슷하지만, 이동 키가 블록을 넣게 됩니다.</li>
+<li><b>지금처럼 닫는다</b></li>
+</ol>
+
+<h2>Q3. 커맨드 팔레트에도 아이콘을 붙일까</h2>
+<ol>
+<li><b>붙인다</b> <span class="rec">추천</span><br>"모든 팝업 메뉴"에 예외가 없어집니다. 아이콘이 없는 명령은 그 자리를 비워 제목의 줄을 맞춥니다. 글자를 입력하는 칸이라 이동은 지금처럼 <kbd>↑</kbd> <kbd>↓</kbd>만입니다.</li>
+<li><b>붙이지 않는다</b><br>대부분의 줄이 블록과 상관없어 왼쪽에 빈 자리가 생기는 것을 피합니다.</li>
+</ol>
+<div class="row" id="pal"></div>
+
+<h2>지금의 팝업 메뉴 전부</h2>
+<p>색칠한 칸이 이번에 고칠 곳입니다.</p>
+<div class="scroll"><table>
+<thead><tr><th>메뉴</th><th>블록 종류의 줄</th><th>아이콘</th><th>이동 키</th></tr></thead>
+<tbody id="menus"></tbody>
+</table></div>
+<p class="note">아이콘은 블록 종류를 정해 삽입하거나 감싸는 줄에 붙입니다. 풀기 · 접기 · 잘라내기처럼 종류를 정하지 않는 명령과 Method의 이름을 고르는 목록에는 붙이지 않습니다.</p>
+</main>
+<script>
+{
+const P = '#edf0f5', B = '#f6ebdc', L = '#dce6f6', T = '#f6e3e6', s = '#5b77ad';
+const f = (c) => `<rect x=".5" y=".5" width="21" height="15" fill="${c}" stroke="${s}"/>`;
+const b = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="${s}"/>`;
+const d = (p) => `<path d="${p}" fill="none" stroke="${s}"/>`;
+const shapes = {
+  process: f(P),
+  if: f(P) + b(.5, .5, 21, 7, B) + d('M.5 .5 L11 7.5 L21.5 .5 M11 7.5 V15.5'),
+  case: f(P) + b(.5, .5, 21, 7, B) + d('M.5 .5 L15.8 7.5 L21.5 .5 M5.3 7.5 V15.5 M10.6 7.5 V15.5 M15.8 7.5 V15.5'),
+  while: f(L) + b(5.5, 5.5, 16, 10, P),
+  doWhile: f(L) + b(5.5, .5, 16, 10, P),
+  endless: f(L) + b(5.5, 4.5, 16, 7, P),
+  exit: f(P) + d('M6 .5 L.5 8 L6 15.5'),
+  call: f(P) + d('M4.5 .5 V15.5 M17.5 .5 V15.5'),
+  parallel: f(L) + b(.5, 4.5, 21, 7, P) + d('M11 4.5 V11.5 M4 .5 L.5 4.5 M18 .5 L21.5 4.5 M.5 11.5 L4 15.5 M21.5 11.5 L18 15.5'),
+  try: f(T) + d('M5.5 5.5 H21.5 M5.5 10.5 H21.5 M5.5 .5 V15.5'),
+};
+const icon = (k) => `<svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true">${shapes[k] ?? ''}</svg>`;
+const insert = [['c', 'call', '아래에 호출 삽입…'], ['d', 'doWhile', '아래에 Do-While 삽입'], ['e', 'endless', '아래에 무한 반복 삽입'], ['i', 'if', '아래에 If 삽입'], ['p', 'process', '아래에 처리 삽입'], ['s', 'case', '아래에 Case 삽입'], ['t', 'parallel', '아래에 병렬 처리 삽입'], ['w', 'while', '아래에 While 삽입'], ['x', 'exit', '아래에 탈출 삽입'], ['y', 'try', '아래에 Try 삽입']];
+const names = { d: 'Do-While로', e: '무한 반복으로', i: 'If로', s: 'Case로', t: '병렬 처리로', w: 'While로', y: 'Try로' };
+const wrap = insert.filter(([k]) => names[k]).map(([k, i]) => [k, i, `${names[k]} 감싸기`]);
+const order = {
+  1: ([k, i, t]) => `<kbd>${k}</kbd>${icon(i)}<span>${t}</span>`,
+  2: ([k, i, t]) => `${icon(i)}<kbd>${k}</kbd><span>${t}</span>`,
+  3: ([k, i, t]) => `${icon(i)}<span>${t}</span><kbd>${k}</kbd>`,
+};
+const stage = (n, key, title, rows, dark = '') => `<div class="stage ${dark}" tabindex="0" role="group" aria-label="키 힌트 시안"><div class="block">선택한 블록</div><div class="hint ${n === 3 ? 'end' : ''}"><span class="t"><b>${key}</b> ${title}</span>${rows.map((r) => `<div class="r">${order[n](r)}</div>`).join('')}</div></div>`;
+const card = (h, body) => `<section><h3>${h}</h3>${body}</section>`;
+const $ = (id) => document.getElementById(id);
+$('q1').innerHTML = card('1. 글자 · 아이콘 · 이름 <span class="rec">추천</span>', stage(1, 'a', '아래에 삽입', insert)) + card('2. 아이콘 · 글자 · 이름', stage(2, 'a', '아래에 삽입', insert)) + card('3. 아이콘 · 이름 · 글자', stage(3, 'a', '아래에 삽입', insert));
+$('more').innerHTML = card('감싸기', stage(1, 's', '감싸기', wrap)) + card('어두운 화면', stage(1, 'a', '아래에 삽입', insert, 'dark'));
+const pal = [['Ctrl+X', '', '잘라내기'], ['a i', 'if', '아래에 If 삽입'], ['s i', 'if', 'If로 감싸기'], ['d s', '', '풀기']];
+$('pal').innerHTML = card('1번의 모양', stage(3, '커맨드 팔레트', '', pal));
+$('menus').innerHTML = [
+  ['키 힌트 <kbd>a</kbd> <kbd>A</kbd> <kbd>s</kbd>', '삽입 10, 감싸기 7', '!없음', '!<kbd>j</kbd> <kbd>k</kbd> <kbd>↑</kbd> <kbd>↓</kbd>는 됨. 옆 이동 키는 힌트를 닫음. Shift를 누른 채 <kbd>J</kbd> <kbd>K</kbd>를 누르면 닫힘'],
+  ['키 힌트 <kbd>c</kbd> <kbd>d</kbd> <kbd>y</kbd> <kbd>g</kbd> <kbd>[</kbd> <kbd>]</kbd> <kbd>z</kbd>', '없음', '해당 없음', '!위와 같음'],
+  ['우클릭 메뉴의 블록 아이콘 줄', '10', '있음', '네 방향 모두 됨'],
+  ['우클릭 메뉴의 목록', '없음', '분기 삽입 단추에는 있음', '네 방향 모두 됨'],
+  ['분기 라벨 우클릭의 감싸기 ▸', '7', '!없음', '네 방향 모두 됨'],
+  ['메뉴 바의 다이어그램 › 아래에 삽입 ▸ · 위에 삽입 ▸ · 감싸기 ▸, 좁은 화면의 ☰', '10 · 10 · 7', '!없음', '!키보드로 열면 됨. 마우스로 열면 <kbd>↓</kbd>를 한 번 누르기 전까지 <kbd>j</kbd> <kbd>k</kbd>가 먹지 않음'],
+  ['툴바의 감싸기 ▾', '7', '있음', '!키보드로 열면 됨. 마우스로 열면 이동 키가 모두 먹지 않음'],
+  ['호출할 Method 목록, <kbd>m</kbd>의 목록', '없음', '해당 없음', '!<kbd>j</kbd> <kbd>k</kbd> <kbd>↑</kbd> <kbd>↓</kbd>는 됨. 옆 이동 키는 Q2와 같게'],
+  ['커맨드 팔레트', '삽입 20, 감싸기 7', '!없음(Q3)', '<kbd>↑</kbd> <kbd>↓</kbd>만(글자를 입력하는 칸)'],
+  ['열기 · 저장 창의 브라우저 문서 목록', '없음', '해당 없음', '<kbd>j</kbd> <kbd>k</kbd> <kbd>↑</kbd> <kbd>↓</kbd>'],
+].map((r) => `<tr>${r.map((c) => (c[0] === '!' ? `<td class="gap">${c.slice(1)}</td>` : `<td>${c}</td>`)).join('')}</tr>`).join('');
+const codes = { KeyJ: 1, ArrowDown: 1, KeyK: -1, ArrowUp: -1, KeyH: 0, KeyL: 0, ArrowLeft: 0, ArrowRight: 0 };
+for (const box of document.querySelectorAll('.stage')) {
+  const rows = [...box.querySelectorAll('.r')];
+  let at = -1;
+  const show = () => rows.forEach((r, i) => r.classList.toggle('on', i === at));
+  box.addEventListener('keydown', (e) => {
+    const step = codes[e.code];
+    if (step === undefined || e.ctrlKey || e.altKey || e.metaKey) return;
+    e.preventDefault();
+    if (step) at = at < 0 ? (step > 0 ? 0 : rows.length - 1) : (at + step + rows.length) % rows.length;
+    show();
+  });
+  rows.forEach((r, i) => r.addEventListener('pointerenter', () => { at = i; show(); }));
+}
+}
+</script>
+</body>
+</html>
