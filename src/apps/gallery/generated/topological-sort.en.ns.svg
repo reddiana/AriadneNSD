@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="354" height="686" viewBox="0 0 354 686">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="fcddcbb3b8990f39edd4e109d8409181daf17ff0c8a6f3d3a3aa4c73f202ed96"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="fcddcbb3b8990f39edd4e109d8409181daf17ff0c8a6f3d3a3aa4c73f202ed96"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 4,
+  "version": 5,
   "settings": {
     "textKind": "python",
     "theme": "default",
