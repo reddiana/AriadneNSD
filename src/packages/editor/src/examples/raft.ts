@@ -299,7 +299,7 @@ function enRaft(): ReadonlyArray<DiagramSpec> {
         'while',
         'While a peer is left to send to',
         [
-          'Pick the entries for that peer\n(from its next index to the end,\nor none for a heartbeat)',
+          'Pick the entries for that peer\n(from its next index to the end;\nif there are none, an empty heartbeat)',
           'Send a log replication request\n(term, previous index and term,\nentries, commit index)',
         ],
       ],
@@ -469,7 +469,7 @@ function deRaft(): ReadonlyArray<DiagramSpec> {
         'while',
         'Solange noch ein Peer übrig ist',
         [
-          'Einträge für diesen Peer auswählen\n(von seinem nächsten Index bis zum Ende,\nbeim Heartbeat keine)',
+          'Einträge für diesen Peer auswählen\n(von seinem nächsten Index bis zum Ende;\ngibt es keine, ein leerer Heartbeat)',
           'Log-Replikationsanfrage senden\n(Amtszeit, vorheriger Index und Amtszeit,\nEinträge, Commit-Index)',
         ],
       ],

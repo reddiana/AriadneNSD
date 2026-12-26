@@ -1,4 +1,4 @@
-// Grades: a Case on the tens digit of the points replaces a chain of nested branches.
+// Grades: a Case on the points in steps of ten replaces a chain of nested branches.
 import type { BlockSpec } from '../../examples/build-example';
 import { method } from '../../examples/build-example';
 import type { SchoolExample } from './school-example';
@@ -32,14 +32,14 @@ export const grades: SchoolExample = {
   id: 'grades',
   name: { ko: '성적 등급', en: 'Grades', de: 'Notenberechnung' },
   what: {
-    ko: '점수의 십의 자리로 고르는 Case',
-    en: 'A Case on the tens digit of the points',
-    de: 'Eine Fallauswahl über die Zehnerstelle der Punkte',
+    ko: '점수를 10점 단위로 나누어 고르는 Case',
+    en: 'A Case on the points in steps of ten',
+    de: 'Eine Fallauswahl über die Punkte in Zehnerschritten',
   },
   how: {
-    ko: '점수 div 10은 점수의 십의 자리입니다: 87 div 10 = 8. Case는 그 값의 분기로 가므로, 블록 하나가 겹친 If 다섯 개를 대신합니다. 100점과 90점대는 "10, 9" 분기를 함께 씁니다. 50점보다 낮은 점수는 모두 default 분기로 갑니다.',
-    en: 'points div 10 is the tens digit of the points: 87 div 10 = 8. The Case goes to the arm with that value, so one block replaces a chain of five nested branches. 100 and 90 to 99 share the arm "10, 9". Everything below 50 lands in the default arm.',
-    de: 'punkte div 10 ist die Zehnerstelle der Punkte: 87 div 10 = 8. Die Fallauswahl springt in den Zweig mit diesem Wert, ein Block ersetzt also fünf verschachtelte Verzweigungen. 100 und 90 bis 99 teilen sich den Zweig „10, 9“. Alles unter 50 landet im Sonst-Zweig.',
+    ko: '점수 div 10은 점수에서 일의 자리를 뗀 값입니다: 87 div 10 = 8, 100 div 10 = 10. Case는 그 값의 분기로 가므로, 블록 하나가 겹친 If 다섯 개를 대신합니다. 100점과 90점대는 "10, 9" 분기를 함께 씁니다. 50점보다 낮은 점수는 모두 default 분기로 갑니다.',
+    en: 'points div 10 drops the last digit: 87 div 10 = 8, 100 div 10 = 10. The Case goes to the arm with that value, so one block replaces a chain of five nested branches. 100 and 90 to 99 share the arm "10, 9". Everything below 50 lands in the default arm.',
+    de: 'punkte div 10 lässt die Einerstelle weg: 87 div 10 = 8, 100 div 10 = 10. Die Fallauswahl springt in den Zweig mit diesem Wert, ein Block ersetzt also fünf verschachtelte Verzweigungen. 100 und 90 bis 99 teilen sich den Zweig „10, 9“. Alles unter 50 landet im Sonst-Zweig.',
   },
   diagrams: {
     ko: [

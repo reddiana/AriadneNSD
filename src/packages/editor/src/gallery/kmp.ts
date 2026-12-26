@@ -51,7 +51,7 @@ export const kmp: LocalizedSpec = {
   ko: kmpWith({
     fallBack: '패턴 안에서 물러난다',
     found: '찾았다',
-    longestBorder: 'p[:i+1]의 접두사이자 접미사인 가장 긴 길이',
+    longestBorder: 'p[:i+1]의 접두사이자 접미사인 가장 긴 길이(자기 자신은 빼고)',
   }),
   en: kmpWith({
     fallBack: 'fall back in the pattern',

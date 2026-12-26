@@ -54,7 +54,7 @@ const expected: ReadonlyArray<{
   {
     id: 'dijkstra',
     heads: same([{ kind: 'method', text: 'dijkstra(graph, s)' }]),
-    blocks: 15,
+    blocks: 16,
     spec: same(dijkstra),
     textKind: 'python',
   },
@@ -106,7 +106,7 @@ const expected: ReadonlyArray<{
       { kind: 'event', text: 'main()' },
       { kind: 'method', text: 'solve(maze, p)' },
     ]),
-    blocks: 20,
+    blocks: 22,
     spec: maze,
     textKind: 'python',
   },

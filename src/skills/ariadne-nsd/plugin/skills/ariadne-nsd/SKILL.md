@@ -102,7 +102,7 @@ A body is an array of blocks, drawn top to bottom. The block kinds are `process`
 - If: both `yes` and `no` are required. A branch may have `"label"` to replace "True"/"False".
 - Case: every arm needs `label`. `otherwise` (the default branch) is optional.
 - Endless loop: a loop with **no `text`**, for `while (true)` / `for (;;)` / `loop { }`. The way out is an exit block in its body.
-- Exit: leaves a loop or the function early; `text` says how (`break`, `continue`, `return x`). It holds no blocks and usually stands in a branch of an If.
+- Exit: leaves a loop, one pass of it or the function early; `text` says how (`break`, `continue`, `return x`). It holds no blocks and usually stands in a branch of an If.
 - Parallel: steps that run at the same time and all end before the next block. Its branches have **no `label`**; give two or more. `text` is written in the top band (`""` for none).
 - Try: exception handling. `body` runs; each catch handles an exception. `catches` needs one or more, each with a `label` (the exception variable or declaration such as `e` or `IOException e`; `""` for none). `finally` (optional, leave it out for none) always runs last. A Try has **no `text`**; the words try, catch and finally are drawn by the block.
 - Call: a call block has **no `text`**. The callee goes in `target`, the arguments in `args` (a string), the variable that receives the result in `result` (`""` for none); it is drawn as `result ← name(args)`. `"target":{"kind":"local","diagram":"d2"}` calls the Method of diagram `d2` in the same document (a Method may call itself); `"target":{"kind":"named","name":"print"}` calls anything else.

@@ -58,7 +58,7 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.13.13 fixes ways a diagram could be lost, lets you change the width and position of a diagram with the keyboard, and extends a selection from a folded region.\n' +
+    '0.13.14 fixes ways a diagram could be lost, lets you change the width and position of a diagram with the keyboard, and extends a selection from a folded region.\n' +
     '- Opening another document while one was still being saved could write the old diagram into the newly opened file. Each document now always goes to its own file\n' +
     '- Local backups no longer get mixed up or removed when you open another document during a save\n' +
     '- After “Edit” on a share link, the diagram is kept in this browser right away, so reloading the page does not lose it\n' +
@@ -68,7 +68,8 @@ export const en = {
     '- New in the Diagram menu: Manual Layout keeps every diagram where it is now, and Alt+arrow keys then move them\n' +
     '- Shift+arrow keys, v and Shift+click now extend a selection from a folded region, and a range with a folded region in it can be dragged\n' +
     '- After you clear the selection, a move key goes back to where you were, also on a branch label, a fold region or inside an opened call\n' +
-    '- A call keeps the empty parentheses in its name when you delete its Method or remove the Method’s header',
+    '- A call keeps the empty parentheses in its name when you delete its Method or remove the Method’s header\n' +
+    '- Corrected examples: Dijkstra and Maze used variables they never created, and Raft described the heartbeat wrongly',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'contextMenu.insert': 'Insert block',
