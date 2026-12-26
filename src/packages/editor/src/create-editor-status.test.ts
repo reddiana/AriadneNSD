@@ -73,23 +73,33 @@ describe('the status told to the shell', () => {
       readOnlyReason: 'otherTab',
     });
 
-    // Saving a clean document changes only where it lives: nothing but the save tells it.
-    handle.open({ store, text });
-    const moved = await during(() => {
+    // A reason given for an editable document is not told.
+    const editable = await during(() => handle.open({ store, text, readOnlyReason: 'otherTab' }));
+    expect(editable).toEqual([handle.status()]);
+    expect(editable[0]).not.toHaveProperty('readOnlyReason');
+
+    // Saving a clean document changes only where it lives: the name alone, then the place alone.
+    const saveTo = async (change: {
+      readonly name?: string;
+      readonly place?: 'browser';
+    }): Promise<DocStatus[]> => {
       store.writeAs = () => {
-        Object.assign(store, { name: 'copy.ns.svg', place: 'browser' });
+        Object.assign(store, change);
         return Promise.resolve({ ok: true, name: store.name });
       };
-      return new Promise<void>((resolve) => {
-        const stop = handle.onStatus(() => {
-          stop();
-          resolve();
-        });
+      return during(async () => {
         handle.commands.run('file.saveAs');
+        // The file is made after a few turns (the fonts).
+        await new Promise((resolve) => setTimeout(resolve, 30));
       });
-    });
+    };
+    const renamed = await saveTo({ name: 'copy.ns.svg' });
+    expect(renamed).toEqual([handle.status()]);
+    expect(renamed[0]).toMatchObject({ name: 'copy.ns.svg', place: 'file' });
+    const moved = await saveTo({ place: 'browser' });
     expect(moved).toEqual([handle.status()]);
-    expect(moved[0]).toMatchObject({ name: 'copy.ns.svg', place: 'browser', dirty: false });
+    expect(moved[0]).toMatchObject({ name: 'copy.ns.svg', place: 'browser' });
+    expect(await saveTo({})).toEqual([]);
   });
 
   it('T-3667 · 03-editor 6.4: a change of read-only or of its reason is told once, the same value not at all', async () => {

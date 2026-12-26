@@ -48,6 +48,8 @@ afterEach(() => {
 describe('the level of a notice', () => {
   it('T-3663: 06-web 7: the result of Save As is told as info', async () => {
     const { handle } = make();
+    // Save itself tells nothing when it works.
+    await handle.save();
     expect(handle.chromeState().notice).toBeNull();
     handle.commands.run('file.saveAs');
     await vi.waitFor(() => {
