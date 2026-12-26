@@ -103,9 +103,11 @@ export class NsDiagramView extends FileView {
     const { services } = this;
     let handle: EditorHandle | null = null;
     const store = createVaultDocumentStore({
-      name: () => this.file?.name ?? file.name,
+      // Always this editor's own file, never `this.file`: a save that ends late would find the
+      // tab's next file there (BUG-27). A rename changes this same object, so it stays right.
+      name: () => file.name,
       read: () => this.app.vault.read(file),
-      write: (text) => this.app.vault.modify(this.file ?? file, text),
+      write: (text) => this.app.vault.modify(file, text),
       writeAs: async (text, suggestedName) => {
         if (handle === null) {
           return null;

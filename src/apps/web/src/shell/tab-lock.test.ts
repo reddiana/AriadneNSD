@@ -73,7 +73,7 @@ describe('tab lock', () => {
     const first = createTabLock(channel(), 'tab-1', { regained: () => undefined }, noWait);
     const second = createTabLock(channel(), 'tab-2', { regained: () => undefined }, noWait);
     await first.claim('file-a');
-    first.rename('file-b');
+    first.rename('file-a', 'file-b');
     expect(await second.claim('file-a')).toBe(true);
     const third = createTabLock(channel(), 'tab-3', { regained: () => undefined }, noWait);
     expect(await third.claim('file-b')).toBe(false);

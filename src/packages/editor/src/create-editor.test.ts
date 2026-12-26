@@ -22,6 +22,7 @@ function make(
   doc: Partial<OpenedDocument> = {},
   store = memoryStore(),
   settings = memorySettings(),
+  fonts = fakeFonts,
 ) {
   const host = document.createElement('div');
   document.body.append(host);
@@ -31,7 +32,7 @@ function make(
     settings,
     appearance: { scheme: 'light', uiFont: 'sans-serif' },
     doc: { store, text: null, ...doc },
-    fonts: fakeFonts,
+    fonts,
     clipboard: memoryClipboard(),
   });
   handles.push(handle);
@@ -341,11 +342,11 @@ describe('the shell asks through the editor (03-editor 6 additions)', () => {
     expect(await cancelled).toBeNull();
   });
 
-  it('T-0373: a second dialog cancels the first', async () => {
+  it('T-0373: a second dialog ends the first without an answer', async () => {
     const { handle } = make();
     const first = handle.confirm('First?');
     const second = handle.confirm('Second?');
-    expect(await first).toBe(false);
+    expect(await first).toBeNull();
     expect(handle.chromeState().dialog?.message).toBe('Second?');
     handle.chromeState().dialog?.answer('');
     expect(await second).toBe(true);
@@ -406,7 +407,7 @@ describe('a document pasted as text (R-WEB-11)', () => {
     return { handle, opened };
   }
 
-  it('T-1402 · UX JP2: pasting a document asks in a modal titled AriadneNSD; "Open as New Document" opens it', async () => {
+  it('T-1402 · UX JP2: pasting a document asks in a modal titled AriadneNSD; only "Open as New Document" opens it', async () => {
     const { handle, opened } = makePasting('{"format":"ariadne-nsd"}');
     handle.commands.run('edit.paste');
     await tick();
@@ -417,6 +418,22 @@ describe('a document pasted as text (R-WEB-11)', () => {
       second: 'choice.pasteAsText',
       cancel: 'choice.cancel',
     });
+    const before = JSON.stringify(handle.exportTarget().content);
+    // Cancel, Esc or the close button, and another question in its place: nothing happens.
+    const closings = [
+      () => handle.chromeState().dialog?.answer(null),
+      () => handle.chromeState().dialog?.dismiss(),
+      () => void handle.confirm('Another question'),
+    ];
+    for (const close of closings) {
+      close();
+      await tick();
+      expect(opened).toEqual([]);
+      expect(JSON.stringify(handle.exportTarget().content)).toBe(before);
+      handle.commands.run('edit.paste');
+      await tick();
+      expect(handle.chromeState().dialog?.message).toBe('question.pastedDocument');
+    }
     handle.chromeState().dialog?.answer('');
     await tick();
     expect(opened).toEqual(['{"format":"ariadne-nsd"}']);
@@ -947,5 +964,70 @@ describe('the drawing language in the document (ADR-0041)', () => {
     handle.commands.run('block.insert.case');
     handle.commands.run('select.clear');
     expect(await handle.serialize()).toContain('>sonst</text>');
+  });
+});
+
+describe('another document opens while one is being saved (BUG-27)', () => {
+  /** An editor whose first save waits for the fonts until `loaded` is called. */
+  function makeSlowToSave() {
+    let loaded = (): void => undefined;
+    const loading = new Promise<void>((resolve) => {
+      loaded = resolve;
+    });
+    const made = make({}, memoryStore('a.ns.svg'), memorySettings(), async () => {
+      await loading;
+      return fakeFonts();
+    });
+    return { ...made, loaded };
+  }
+
+  const contentOf = (svg: string | undefined) => {
+    const opened = openSvgFile(svg ?? '');
+    return opened.ok ? opened.value.doc.content : null;
+  };
+
+  it('T-3537 · BUG-27: a save writes to the place of the document it began with, and the new one stays as it was', async () => {
+    const { handle, store, loaded } = makeSlowToSave();
+    handle.commands.run('block.insert.if');
+    const edited = handle.state().doc.content;
+    const saving = handle.save();
+    const next = memoryStore('b.ns.svg');
+    handle.open({ store: next, text: null });
+    loaded();
+    expect(await saving).toEqual({ ok: true, name: 'a.ns.svg' });
+    expect(next.written).toEqual([]);
+    expect(store.written).toHaveLength(1);
+    expect(contentOf(store.written[0])).toEqual(edited);
+    // The new document is neither saved nor changed by it.
+    expect(handle.status()).toMatchObject({ name: 'b.ns.svg', dirty: false });
+    handle.commands.run('block.insert.while');
+    expect(handle.status().dirty).toBe(true);
+  });
+
+  it('T-3539 · BUG-27: when the same place shows another content by then, the older content is not written over it', async () => {
+    const { handle, store, loaded } = makeSlowToSave();
+    const saving = handle.save();
+    // As when the file changed outside and the shell shows it again.
+    handle.open({ store, text: null });
+    loaded();
+    expect(await saving).toMatchObject({ ok: false, reason: 'cancelled' });
+    expect(store.written).toEqual([]);
+    expect(handle.status().dirty).toBe(false);
+  });
+});
+
+describe('a document that is only on the screen (BUG-28)', () => {
+  it('T-3540 · BUG-28: markUnsaved makes an unedited document unsaved until it is saved; undo does not take it back', async () => {
+    const { handle } = make();
+    const seen: boolean[] = [];
+    handle.onStatus((status) => seen.push(status.dirty));
+    handle.markUnsaved();
+    expect(handle.status().dirty).toBe(true);
+    expect(seen).toEqual([true]);
+    handle.commands.run('block.insert.while');
+    handle.commands.run('edit.undo');
+    expect(handle.status().dirty).toBe(true);
+    await handle.save();
+    expect(handle.status().dirty).toBe(false);
   });
 });

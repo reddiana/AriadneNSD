@@ -3,7 +3,7 @@
 // (common candidate). File › Open…'s modal, the open dialog and drops below it are the web's.
 
 import type { Doc, OpenFailureReason } from '@ariadne-nsd/core';
-import { createDoc, openSvgFile } from '@ariadne-nsd/core';
+import { createDoc, openSvgFile, parseModelJson } from '@ariadne-nsd/core';
 import type * as NsdModule from '@ariadne-nsd/core/nsd';
 
 import type { DocStatus, PlaceSide } from '../editor-contract';
@@ -21,7 +21,7 @@ import type { AutosaveOutcome, Debounce } from './timers';
 import { autosaveDelay, createAutosave } from './timers';
 
 export type OpeningDeps = {
-  readonly lock: Pick<TabLock, 'claim' | 'release'>;
+  readonly lock: Pick<TabLock, 'claim'>;
   readonly backup: Debounce;
   readonly autosaveOnce: () => Promise<AutosaveOutcome>;
   readonly onStatus: (status: DocStatus) => void;
@@ -54,8 +54,11 @@ export type Opening = {
   ) => Promise<void>;
   /** UX US1: how to leave the current document, or `null` to stay. */
   readonly mayLeave: () => Promise<Leave | null>;
-  /** "Restore last time's changes?" in the editor's modal. */
-  readonly askRestore: (name: string) => Promise<boolean>;
+  /**
+   * "Restore last time's changes?" in the editor's modal. `null` without an answer (Esc, another
+   * modal in its place, or the page closed): the backup must stay (UX US2).
+   */
+  readonly askRestore: (name: string) => Promise<boolean | null>;
   readonly newDocument: () => Promise<void>;
   readonly openDocument: (doc: Doc, name: string) => Promise<void>;
   readonly openFromPicker: () => Promise<void>;
@@ -150,10 +153,26 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       return;
     }
     const key = knownKey ?? (await keyOf(origin, name));
+    // The file may be the open one: its last edits must be in the backup that is read now.
+    backup.flush();
     const saved = await db.backup(key);
-    const restored = saved !== undefined && (await askRestore(name)) ? saved.snapshot : undefined;
-    if (saved !== undefined && restored === undefined) {
-      await db.deleteBackup(key);
+    let restored: string | undefined;
+    if (saved !== undefined) {
+      const isRestoring = await askRestore(name);
+      if (isRestoring === null) {
+        // Not an answer, so nothing opens and the backup is asked about next time. What was done
+        // before the question (saved in this browser) is still told.
+        if (state.pendingNotice !== null) {
+          notices.show(state.pendingNotice, 'info');
+          state.pendingNotice = null;
+        }
+        return;
+      }
+      if (isRestoring) {
+        restored = saved.snapshot;
+      } else {
+        await db.deleteBackup(key);
+      }
     }
     await switchTo(deps.newStore(key, name, origin), fileText, restored, leave);
     await deps.remember({
@@ -181,9 +200,23 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     if (editor === null) {
       return;
     }
+    if (restored !== undefined) {
+      // The one thing not checked yet. A backup that cannot be read changes nothing: otherwise the
+      // shell would go on with `next` while the editor keeps the current document (BUG-27).
+      const read = parseModelJson(restored, { locale: state.locale });
+      if (!read.ok) {
+        options.log(`Cannot restore ${next.name}: ${read.reason}: ${read.detail}`);
+        state.pendingNotice = null;
+        notices.show(text(openFailureMessage(read.reason), { name: next.name }), 'warn');
+        return;
+      }
+    }
+    // The current document stays on the screen, and in `state.store`, while the other tabs are
+    // asked. From here to `editor.open` nothing waits: the store and the editor change together,
+    // so a backup or a save never pairs one document with the other's place (BUG-27).
+    const isOwner = await lock.claim(next.key);
     const leaving = leaveCurrent(leave);
     state.store = next;
-    const isOwner = await lock.claim(next.key);
     state.isReadOnly = !isOwner || isView;
     state.readOnlyReason = isOwner ? undefined : 'otherTab';
     deps.setViewing(isView);
@@ -227,7 +260,6 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     } else {
       backup.flush();
     }
-    lock.release();
     return status.dirty && !status.readOnly && leave === 'keep'
       ? text('notice.notSavedToFile', { name: status.name })
       : null;
@@ -273,9 +305,9 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     }
   }
 
-  async function askRestore(name: string): Promise<boolean> {
+  async function askRestore(name: string): Promise<boolean | null> {
     if (state.editor === null) {
-      return false;
+      return null;
     }
     return state.editor.confirm(text('notice.restore', { name }), {
       confirm: text('choice.restore'),

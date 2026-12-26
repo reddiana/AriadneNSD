@@ -50,6 +50,8 @@ export function createBrowserDocuments(
 ): BrowserDocuments {
   const { options, state, text, notices, untitledName } = ctx;
   const { db, settings } = options;
+  /** Documents deleted on this page: a save of one still running must not bring it back. */
+  const deletedKeys = new Set<string>();
   const places = createPlaces({
     documents: async () =>
       (await db.documents()).map(({ key, name, savedAt, size }) => ({ key, name, savedAt, size })),
@@ -133,6 +135,9 @@ export function createBrowserDocuments(
     readonly svg: string;
   }): Promise<WriteResult> {
     await askPersistOnce();
+    if (deletedKeys.has(entry.key)) {
+      return { ok: false, reason: 'cancelled', detail: 'the document was deleted' };
+    }
     const result = await db.putDocument({
       key: entry.key,
       name: entry.name,
@@ -205,17 +210,28 @@ export function createBrowserDocuments(
       notices.show(text('notice.nameTaken', { name: clash.name }), 'warn');
       return;
     }
-    if ((await db.putDocument({ ...document, name })) !== 'ok') {
-      notices.show(text('notice.browserFull'), 'warn');
+    // Only the name changes: the text may have been saved since `document` was read. The open
+    // document's store gets the name first, so a save from here on does not write the old one.
+    const { store } = state;
+    if (store.key === key) {
+      store.renameBrowser(name);
+    }
+    const result = await db.renameDocument(key, name);
+    if (result !== 'ok') {
+      if (store.key === key) {
+        store.renameBrowser(document.name);
+      }
+      if (result !== 'missing') {
+        notices.show(text('notice.browserFull'), 'warn');
+      }
       return;
+    }
+    if (state.store.key === key) {
+      refreshStatus();
     }
     const entry = state.recent.find((item) => item.key === key);
     if (entry !== undefined) {
       await deps.remember({ ...entry, name });
-    }
-    if (state.store.key === key) {
-      state.store.renameBrowser(name);
-      refreshStatus();
     }
   }
 
@@ -275,6 +291,7 @@ export function createBrowserDocuments(
     if (!isSure) {
       return;
     }
+    deletedKeys.add(key);
     await db.deleteDocument(key);
     await db.forgetRecent(key);
     state.recent = await db.recentFiles();

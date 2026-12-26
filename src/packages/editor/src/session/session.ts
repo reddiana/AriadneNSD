@@ -303,6 +303,12 @@ export class EditorSession {
     this.setState({ ...this.current, dirty: !this.isSaved(this.current.doc) });
   }
 
+  /** The document is nowhere but on the screen: unsaved until the next save, whatever is undone. */
+  markUnsaved(): void {
+    this.saved = null;
+    this.setState({ ...this.current, dirty: true });
+  }
+
   private isSaved(doc: Doc): boolean {
     return (
       this.saved !== null && this.saved.content === doc.content && this.saved.view === doc.view

@@ -114,15 +114,20 @@ export type EditorHandle = {
   /** The content and the diagram the Structorizer export writes: the selected one, or the first. */
   exportTarget(): { readonly content: Content; readonly diagramId: Id };
   save(): Promise<WriteResult>;
+  /** The document shown is kept nowhere (a share link's after "Edit"): unsaved until saved. */
+  markUnsaved(): void;
   setReadOnly(readOnly: boolean, reason?: ReadOnlyReason): void;
   setAppearance(appearance: Appearance): void;
   /** Shows a message in the editor's status bar (the one place for notices, 06-web 7). */
   notify(message: Message, level?: 'info' | 'warn'): void;
-  /** Asks a yes/no question in the editor's modal. */
+  /**
+   * Asks a yes/no question in the editor's modal. `null` without an answer: Esc or the
+   * close button (UX US2), another modal in its place, or the editor closed.
+   */
   confirm(
     message: Message,
     buttons?: { readonly confirm?: Message; readonly cancel?: Message; readonly title?: Message },
-  ): Promise<boolean>;
+  ): Promise<boolean | null>;
   /**
    * Asks a question with three answers in the editor's modal (US1: save, discard, cancel), or
    * four with `second` (US1: save in this browser).

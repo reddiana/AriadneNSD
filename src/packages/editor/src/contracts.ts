@@ -325,6 +325,11 @@ export type Dialog = {
   answerOther(): void;
   /** The user pressed the fourth button (`second`). */
   answerSecond?: () => void;
+  /**
+   * Esc or the close button: the modal closes without an answer (UX US2). Only `confirm` tells it
+   * apart from the cancel button; `choose` and `prompt` end as cancelled.
+   */
+  dismiss(): void;
 };
 
 /** Addition: how `prompt` looks (UX JP3). */
@@ -372,6 +377,11 @@ export interface EditorHandle {
   exportTarget(): { readonly content: Content; readonly diagramId: Id };
   /** "Save": serialize → `store.write` → on success the document is no longer dirty. */
   save(): Promise<WriteResult>;
+  /**
+   * Addition: the document shown is kept nowhere (a share link's after "Edit", UX UM2): it counts
+   * as unsaved without an edit, until it is saved.
+   */
+  markUnsaved(): void;
   /** `reason` tells the user why (the top-right label); it is dropped when `readOnly` is false. */
   setReadOnly(readOnly: boolean, reason?: ReadOnlyReason): void;
   setAppearance(appearance: Appearance): void;
@@ -402,13 +412,15 @@ export interface EditorHandle {
    */
   notify(message: Message, level?: Notice['level']): void;
   /**
-   * Addition: asks a yes/no question in a modal. Resolves `true` for the confirm button. `title`
-   * replaces "Question" in the title bar, for a modal that reports rather than asks (UX LG6).
+   * Addition: asks a yes/no question in a modal. Resolves `true` for the confirm button, `false`
+   * for the other one, and `null` without an answer: Esc or the close button (UX US2), another
+   * modal in its place, or the editor closed. `title` replaces "Question" in the title bar, for a modal
+   * that reports rather than asks (UX LG6).
    */
   confirm(
     message: Message,
     buttons?: { readonly confirm?: Message; readonly cancel?: Message; readonly title?: Message },
-  ): Promise<boolean>;
+  ): Promise<boolean | null>;
   /**
    * Addition: asks a question with three answers in a modal: the confirm button (the default),
    * a third button `other`, or cancel (Esc, the close button). With `second`, a fourth button

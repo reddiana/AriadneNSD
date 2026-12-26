@@ -59,7 +59,12 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.13.8 ändert Breite und Position eines Diagramms per Tastatur und erweitert die Auswahl auch von einem eingeklappten Bereich aus.\n' +
+    '0.13.11 behebt mehrere Fälle, in denen ein Diagramm verloren gehen konnte, ändert Breite und Position eines Diagramms per Tastatur und erweitert die Auswahl auch von einem eingeklappten Bereich aus.\n' +
+    '- Wurde während des Speicherns ein anderes Dokument geöffnet, konnte das alte Diagramm in die neu geöffnete Datei geschrieben werden. Jetzt landet jedes Dokument immer in seiner eigenen Datei\n' +
+    '- Lokale Sicherungen werden nicht mehr vertauscht oder gelöscht, wenn Sie während des Speicherns ein anderes Dokument öffnen\n' +
+    '- Nach „Bearbeiten“ bei einem Freigabelink wird das Diagramm sofort in diesem Browser gesichert und geht beim Neuladen der Seite nicht verloren\n' +
+    '- Beim Umbenennen eines Dokuments in diesem Browser gehen Änderungen, die während der Eingabe des Namens gespeichert wurden, nicht mehr verloren\n' +
+    '- Bei der Frage nach dem Wiederherstellen werden die aufbewahrten Änderungen nur noch mit „Verwerfen“ gelöscht. Schließen Sie die Frage mit Esc, bleiben sie bis zum nächsten Mal erhalten\n' +
     '- < und > machen das ausgewählte Diagramm um 8 px schmaler oder breiter\n' +
     '- Neu im Menü „Diagramm“: „Manuell anordnen“ lässt alle Diagramme dort, wo sie gerade sind; danach verschieben Alt+Pfeiltasten sie\n' +
     '- Umschalt+Pfeiltasten, v und Umschalt+Klick erweitern die Auswahl auch von einem eingeklappten Bereich aus, und eine Auswahl mit einem solchen Bereich lässt sich ziehen\n' +

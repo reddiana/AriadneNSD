@@ -156,6 +156,7 @@ export function createWebShell(options: WebShellOptions): WebShell {
     newStore,
     switchTo: opening.switchTo,
     mayLeave: opening.mayLeave,
+    backup: status.backup,
   });
   const pasteOpen = createPasteOpen(ctx, {
     readShared: shareView.readShared,
@@ -177,13 +178,13 @@ export function createWebShell(options: WebShellOptions): WebShell {
   const { places } = browserDocuments;
 
   function newStore(key: string, name: string, origin: StoreOrigin): WebDocumentStore {
-    return new WebDocumentStore(
+    const store: WebDocumentStore = new WebDocumentStore(
       {
         canWriteInPlace: options.canWriteInPlace,
         untitledName,
         newKey: options.newKey,
         written: (written) => {
-          void status.onWritten(written);
+          void status.onWritten(written, state.store === store);
         },
         downloading: noticeDownloadOnce,
         askDownloadName: (suggested) =>
@@ -198,6 +199,7 @@ export function createWebShell(options: WebShellOptions): WebShell {
       name,
       origin,
     );
+    return store;
   }
 
   function noticeDownloadOnce(): void {
@@ -245,8 +247,12 @@ export function createWebShell(options: WebShellOptions): WebShell {
     if (last === undefined) {
       return;
     }
-    if (!(await opening.askRestore(last.name))) {
-      await db.deleteBackup(last.key);
+    const isRestoring = await opening.askRestore(last.name);
+    if (isRestoring !== true) {
+      // Without an answer the backup stays, and is asked about next time.
+      if (isRestoring === false) {
+        await db.deleteBackup(last.key);
+      }
       return;
     }
     const copy = state.recent.find(

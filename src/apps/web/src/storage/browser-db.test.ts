@@ -77,7 +77,13 @@ function fakeIndexedDb() {
           };
         },
       };
-      later(() => {
+      // A transaction ends after its requests have answered.
+      const afterRequests = (work: () => void): void => {
+        later(() => {
+          later(work);
+        });
+      };
+      afterRequests(() => {
         if (control.failure === 'transactions') {
           transaction.error = new Error('write failed');
           transaction.onerror?.();
@@ -291,6 +297,26 @@ describe('browser database: documents in this browser (R-WEB-09)', () => {
     expect(await db.document('a')).toBeUndefined();
     expect(errors).toHaveLength(5);
     expect(errors[0]).toContain('IndexedDB write document failed: QuotaExceededError');
+  });
+
+  it('T-3599 · BUG-38: a rename changes only the name, and says when the document is gone or the storage is full', async () => {
+    const fake = fakeIndexedDb();
+    const errors: string[] = [];
+    for (const db of [await openWith(fake, errors), memoryDb()]) {
+      await db.putDocument(browserDocument('a', 1));
+      expect(await db.renameDocument('a', 'New name')).toBe('ok');
+      expect(await db.document('a')).toEqual({ ...browserDocument('a', 1), name: 'New name' });
+      expect(await db.renameDocument('gone', 'New name')).toBe('missing');
+      expect(await db.document('gone')).toBeUndefined();
+    }
+    const db = await openWith(fake, errors);
+    fake.control.failure = 'quota';
+    expect(await db.renameDocument('a', 'Other')).toBe('full');
+    fake.control.failure = 'transactions';
+    expect(await db.renameDocument('a', 'Other')).toBe('failed');
+    fake.control.failure = 'none';
+    expect((await db.document('a'))?.name).toBe('New name');
+    expect(errors).toHaveLength(2);
   });
 
   it('T-0966 · R-WEB-09: memory keeps documents for this page', async () => {

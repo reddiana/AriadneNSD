@@ -278,16 +278,20 @@ export class WebDocumentStore implements DocumentStore {
     if (writeBrowser === undefined) {
       throw new Error('This store has no browser documents');
     }
+    const nameBefore = this.#name;
     const result = await writeBrowser({ key, name, svg });
     if (!result.ok) {
       return result;
     }
     const previousKey = this.#key;
+    // Renamed in the list while this was written: the new name stays (BUG-38).
+    const isRenamed = key === previousKey && this.#name !== nameBefore;
+    const nameNow = isRenamed ? this.#name : name;
     this.#origin = { kind: 'browser', text: svg };
-    this.#name = name;
+    this.#name = nameNow;
     this.#key = key;
-    this.#host.written({ previousKey, key, name, svg, isBrowser: true });
-    return { ok: true, name };
+    this.#host.written({ previousKey, key, name: nameNow, svg, isBrowser: true });
+    return { ok: true, name: nameNow };
   }
 
   #download(name: string, svg: string): WriteResult {

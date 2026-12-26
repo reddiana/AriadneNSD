@@ -133,6 +133,8 @@ export function createEditor(options: EditorOptions): EditorHandle {
   const clipboard = options.clipboard ?? createSystemClipboard(log);
   const fonts = cachedFonts(options.fonts);
   let store: DocumentStore = options.doc.store;
+  /** Counts the documents shown: a save that waited knows whether its document was replaced. */
+  let shownCount = 0;
 
   const defaults = (): NewDocumentDefaults => ({
     headStyle: rememberedHeadStyle(settings),
@@ -232,11 +234,16 @@ export function createEditor(options: EditorOptions): EditorHandle {
     }
   });
 
-  // Dialogs a shell asks for (restore?, a file name). One at a time; a new one cancels the old.
+  // Dialogs a shell asks for (restore?, a file name). One at a time; a new one replaces the old,
+  // which then ends without an answer.
   let dialog: Dialog | null = null;
+  let endUnanswered = (): void => undefined;
   let nextDialogId = 1;
-  /** The answer of a dialog: the text (`''` for a question), the third button, or cancelled. */
-  type Answer = { readonly text: string } | 'other' | 'second' | null;
+  /**
+   * The answer of a dialog: the text (`''` for a question), the third or fourth button, cancelled
+   * (`null`), or `'unanswered'`: Esc, another dialog replaced it, or the editor closed.
+   */
+  type Answer = { readonly text: string } | 'other' | 'second' | 'unanswered' | null;
   const ask = (
     message: Message,
     input: string | null,
@@ -249,7 +256,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
       readonly isMultiline?: boolean;
     },
   ): Promise<Answer> => {
-    dialog?.answer(null);
+    endUnanswered();
     return new Promise((resolve) => {
       const id = nextDialogId++;
       const close = (answer: Answer): void => {
@@ -260,6 +267,9 @@ export function createEditor(options: EditorOptions): EditorHandle {
         emitChrome();
         view?.focus();
         resolve(answer);
+      };
+      endUnanswered = () => {
+        close('unanswered');
       };
       dialog = {
         id,
@@ -275,6 +285,9 @@ export function createEditor(options: EditorOptions): EditorHandle {
         },
         answerOther: () => {
           close('other');
+        },
+        dismiss: () => {
+          close('unanswered');
         },
         ...(buttons.second === undefined
           ? {}
@@ -357,29 +370,37 @@ export function createEditor(options: EditorOptions): EditorHandle {
         return;
     }
   };
+  /**
+   * Writes the document shown now to its own place. Making the file waits (the fonts), and the
+   * shell may open another document meanwhile, so the place is taken together with the content,
+   * before the wait (BUG-27). Only the document that was written becomes saved.
+   */
+  const writeShown = async (how: 'save' | 'saveAs'): Promise<WriteResult> => {
+    const target = store;
+    const shown = shownCount;
+    const saved = await serialize();
+    if (shown !== shownCount && target === store) {
+      // The same place shows a newer content (changed outside): the old one must not replace it.
+      return { ok: false, reason: 'cancelled', detail: 'the document was replaced' };
+    }
+    const result = await (how === 'save'
+      ? target.write(saved.svg)
+      : target.writeAs(saved.svg, target.name));
+    // A copy of a view-only document leaves its mark alone, unless it became editable meanwhile.
+    if (result.ok && shown === shownCount && (how === 'save' || !session.state.readOnly)) {
+      session.markSaved(saved.doc);
+    }
+    tellWrite(result, how === 'save');
+    emitStatus();
+    return result;
+  };
   const save = async (): Promise<WriteResult> => {
     if (session.state.readOnly) {
       return { ok: false, reason: 'denied', detail: 'view only' };
     }
-    const saved = await serialize();
-    const result = await store.write(saved.svg);
-    if (result.ok) {
-      session.markSaved(saved.doc);
-    }
-    tellWrite(result, true);
-    emitStatus();
-    return result;
+    return writeShown('save');
   };
-  const saveAs = async (): Promise<WriteResult> => {
-    const saved = await serialize();
-    const result = await store.writeAs(saved.svg, store.name);
-    if (result.ok && !session.state.readOnly) {
-      session.markSaved(saved.doc);
-    }
-    tellWrite(result, false);
-    emitStatus();
-    return result;
-  };
+  const saveAs = (): Promise<WriteResult> => writeShown('saveAs');
 
   for (const spec of editorCommands({
     session,
@@ -401,7 +422,10 @@ export function createEditor(options: EditorOptions): EditorHandle {
               second: 'choice.pasteAsText',
               title: productName,
             });
-            return answer === null ? 'cancel' : answer === 'second' ? 'text' : 'open';
+            if (answer === null || answer === 'unanswered') {
+              return 'cancel';
+            }
+            return answer === 'second' ? 'text' : 'open';
           },
         }),
   })) {
@@ -463,6 +487,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
         return false;
       }
       store = opened.store;
+      shownCount += 1;
       readOnlyReason = opened.readOnlyReason;
       session.load(read.doc, {
         kept: read.kept,
@@ -508,6 +533,9 @@ export function createEditor(options: EditorOptions): EditorHandle {
       return { content, diagramId: selected ?? content.diagrams[0]?.id ?? '' };
     },
     save,
+    markUnsaved: () => {
+      session.markUnsaved();
+    },
     setReadOnly: (readOnly, reason) => {
       readOnlyReason = readOnly ? reason : undefined;
       session.setReadOnly(readOnly);
@@ -586,11 +614,14 @@ export function createEditor(options: EditorOptions): EditorHandle {
     },
     confirm: async (value, buttons = {}) => {
       const answer = await ask(value, null, buttons);
-      return answer !== null && typeof answer !== 'string';
+      return answer === 'unanswered' ? null : answer !== null && typeof answer !== 'string';
     },
     choose: async (value, buttons) => {
       const answer = await ask(value, null, buttons);
-      return answer === null ? 'cancel' : typeof answer === 'string' ? answer : 'confirm';
+      if (answer === null || answer === 'unanswered') {
+        return 'cancel';
+      }
+      return typeof answer === 'string' ? answer : 'confirm';
     },
     prompt: async (value, initial, promptOptions = {}) => {
       const answer = await ask(value, initial, promptOptions);
@@ -607,7 +638,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
       };
     },
     dispose: () => {
-      dialog?.answer(null);
+      endUnanswered();
       picker?.choose(null);
       contextMenuListeners.clear();
       stopSettings();

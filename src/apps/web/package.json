@@ -1,6 +1,6 @@
 {
   "name": "@ariadne-nsd/web",
-  "version": "0.13.8",
+  "version": "0.13.11",
   "private": true,
   "type": "module",
   "exports": {
