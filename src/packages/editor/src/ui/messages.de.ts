@@ -59,11 +59,12 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.13.6 zeigt in allen Menüs die Blocksymbole und nutzt überall dieselben Tasten.\n' +
-    '- Jeder Befehl, der einen Block einfügt oder umschließt, hat jetzt das Symbol des Blocks: im Tastenhinweis, in der Menüleiste, im Kontextmenü und in der Befehlspalette\n' +
-    '- Tastenhinweis und Menüs führen die Blöcke in der Reihenfolge der Symbolleiste auf\n' +
-    '- Die Pfeiltasten und h j k l bewegen die Auswahl in jedem Menü, auch direkt nach dem Öffnen mit der Maus (in der Befehlspalette nur ↑ ↓)\n' +
-    '- Der Tastenhinweis schließt sich bei h, l, ← und → nicht mehr, und j / k wirken auch, wenn Umschalt nach A noch gedrückt ist',
+    '0.13.8 ändert Breite und Position eines Diagramms per Tastatur und erweitert die Auswahl auch von einem eingeklappten Bereich aus.\n' +
+    '- < und > machen das ausgewählte Diagramm um 8 px schmaler oder breiter\n' +
+    '- Neu im Menü „Diagramm“: „Manuell anordnen“ lässt alle Diagramme dort, wo sie gerade sind; danach verschieben Alt+Pfeiltasten sie\n' +
+    '- Umschalt+Pfeiltasten, v und Umschalt+Klick erweitern die Auswahl auch von einem eingeklappten Bereich aus, und eine Auswahl mit einem solchen Bereich lässt sich ziehen\n' +
+    '- Nach dem Aufheben der Auswahl führt eine Bewegungstaste wieder an dieselbe Stelle, auch bei einer Zweigbeschriftung, einem Faltbereich oder in einem aufgeklappten Aufruf\n' +
+    '- Ein Aufruf behält die leeren Klammern in seinem Namen, wenn seine Methode gelöscht oder ihr Kopf entfernt wird',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'contextMenu.insert': 'Block einfügen',
