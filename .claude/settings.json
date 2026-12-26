@@ -64,6 +64,18 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/stop-guard.mjs\"",
+            "timeout": 30,
+            "statusMessage": "붙들고 있는 일 검사"
+          }
+        ]
+      }
     ]
   }
 }
