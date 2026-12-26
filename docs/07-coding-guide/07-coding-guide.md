@@ -261,6 +261,7 @@ Co-change-skip: C2 — 명세에 링크만 더함
 | C9 | `CLAUDE.md`<br>`.claude/rules/**`<br>`.claude/skills/**` | [[how-we-work]] | CLAUDE.md · .claude/rules · .claude/skills의 일하는 규칙은 방문자에게 보이는 how-we-work가 원본이다. 규칙을 바꾸면 거기도 맞춘다 |
 | C10 | `src/apps/web/src/shell/messages*.ts`<br>`src/packages/editor/src/{i18n,ui}/messages*.ts`<br>`src/packages/core/src/i18n/messages.ts` | `docs/02-ux-design/{02-interaction-rules,03-block-rules,04-navigation-and-selection,05-editing-commands,06-folding,07-drag-and-drop}.md`<br>[[03-editor]]<br>[[06-web]]<br>`src/apps/manual/pages/**` | 설계 문서와 사용법이 화면의 문구를 그대로 인용한다. 언어마다의 키와 자리표시는 카탈로그 테스트가 검증하지만 인용은 사람이 검증한다 |
 | C11 | `src/apps/obsidian/src/**`<br>`src/apps/obsidian/{manifest.json,styles.css,vite.config.ts}` | [[04-obsidian-plugin]] | Obsidian 플러그인의 설계는 셸이 무엇을 어떻게 하는지(열기 · 삽입 · 저장 시점 · 외부 변경 · 배포)를 적는다. 테스트는 동작을 검증하지만 설계 문서가 같은 것을 말하는지는 사람이 검증한다 |
+| C12 | `src/packages/editor/src/commands/**`<br>`src/packages/editor/src/input/keys.ts`<br>`src/apps/web/src/shell/shell-commands.ts`<br>`src/packages/editor/src/{i18n,ui}/messages.ko.ts`<br>`src/apps/web/src/shell/messages.ko.ts` | [[99-command-and-notice-list]] | 명령의 진입점과 알림 문구의 목록은 코드에서 생성하므로, 명령 · 키 · 문구가 바뀌면 pnpm ux-lists로 다시 만든다 |
 
 <!-- co-change:end -->
 

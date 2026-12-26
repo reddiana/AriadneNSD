@@ -23,5 +23,6 @@
     "src/files/pasted-document.ts",
     "manual-shots",
     "scripts/*.ts"
-  ]
+  ],
+  "exclude": ["scripts/ux-lists.script.ts"]
 }

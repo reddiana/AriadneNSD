@@ -312,6 +312,9 @@ importers:
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
       monocart-coverage-reports:
         specifier: ^3.2.0
         version: 3.2.0
