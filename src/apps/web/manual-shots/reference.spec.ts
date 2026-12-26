@@ -219,7 +219,7 @@ test('blocks: one small example each', async ({ page }) => {
   await open(page, [
     step('score ← read()'),
     caseBlock(
-      'score / 10',
+      'score div 10',
       [
         ['10, 9', [step('print("A")')]],
         ['8', [step('print("B")')]],
@@ -268,7 +268,7 @@ test('insert a branch', async ({ page }) => {
   await open(page, [
     step('score ← read()'),
     caseBlock(
-      'score / 10',
+      'score div 10',
       [
         ['10, 9', [step('grade ← "A"')]],
         ['8', [step('grade ← "B"')]],

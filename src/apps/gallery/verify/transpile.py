@@ -19,15 +19,23 @@ def body(blocks, depth, out):
         out.append('    ' * depth + 'pass')
 
 
+def lines(text, pad, out, before='', after=''):
+    """Writes a block's text: the comment lines above the code as they are, the code after them,
+    each line at the block's depth. `before` and `after` go around the last line (`if …:`)."""
+    *above, last = text.split('\n')
+    out.extend(pad + line for line in above)
+    out.append(f'{pad}{before}{last}{after}')
+
+
 def block(b, depth, out):
     pad = '    ' * depth
     if isinstance(b, str):
         if b != '':
-            out.append(pad + b)
+            lines(b, pad, out)
         return
     kind = b[0]
     if kind == 'if':
-        out.append(f'{pad}if {b[1]}:')
+        lines(b[1], pad, out, 'if ', ':')
         body(b[2], depth + 1, out)
         if any(x != '' for x in b[3]):
             out.append(f'{pad}else:')
@@ -43,13 +51,12 @@ def block(b, depth, out):
             body(arm, depth + 1, out)
     elif kind in ('while', 'doWhile'):
         assert kind == 'while', 'doWhile not used in the gallery'
-        if b[1].startswith('for '):
+        if b[1].split('\n')[-1].startswith('for '):
             # A counting loop is a while block whose text starts with `for` (ADR-0057): the text
             # is already the Python header, so it is written as it is.
-            code, sep, note = b[1].partition('    #')
-            out.append(f'{pad}{code}:{sep}{note}')
+            lines(b[1], pad, out, '', ':')
         else:
-            out.append(f'{pad}while {b[1]}:')
+            lines(b[1], pad, out, 'while ', ':')
         body(b[2], depth + 1, out)
     elif kind == 'call':
         name = b[1].split('(')[0]
@@ -60,7 +67,7 @@ def block(b, depth, out):
         out.append(f'{pad}while True:')
         body(b[1], depth + 1, out)
     elif kind == 'exit':
-        out.append(pad + b[1])
+        lines(b[1], pad, out)
     elif kind == 'parallel':
         # Each branch runs in its own thread; the block ends when all of them have ended. The
         # branches see the enclosing names but do not assign them (the gallery's only call).
@@ -81,22 +88,17 @@ def block(b, depth, out):
         raise ValueError(kind)
 
 
-def transpile(diagrams, globals_by_func=None):
-    """Returns Python source for all diagrams of one locale. globals_by_func maps a function name
-    to the names it shares through module scope (the diagrams leave that implicit)."""
-    globals_by_func = globals_by_func or {}
+def transpile(diagrams):
+    """Returns Python source for all diagrams of one locale."""
     out = ['import threading', '']
     for d in diagrams:
         head = d['head']['text']
-        name = head.split('(')[0]
         out.append(f'def {head}:')
-        if name in globals_by_func:
-            out.append(f'    global {globals_by_func[name]}')
         body(d['body'], 1, out)
         out.append('')
     return '\n'.join(out)
 
 
 def strip_comments(src):
-    """Drops the diagram comments (`    # ...`), the part that differs between locales."""
-    return '\n'.join(re.sub(r'\s+#.*$', '', line) for line in src.split('\n'))
+    """Drops the diagram comments (`# ...`), the part that differs between locales."""
+    return '\n'.join(line for line in src.split('\n') if not re.match(r'\s*#', line))

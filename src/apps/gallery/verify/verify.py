@@ -17,18 +17,10 @@ from verify_school import (SchoolLocales, SchoolNumberGuessing, SchoolSimple,  #
 
 SPECS = transpile.load()
 INF = float('inf')
-# Names the diagrams share through module scope without saying so.
-SHARED = {
-    'dfs': {'dfs_all': 'visited, order'},
-    'union-find': {'make_sets': 'parent, rank'},
-    'segment-tree': {'main': 'a, n, tree'},
-    'n-queens': {'main': 'n, board, solutions, cols, diag1, diag2'},
-    'producer-consumer': {'main': 'buf, empty, full, mutex'},
-}
 
 
 def load(algo, locale='en', extra=None):
-    src = transpile.transpile(SPECS[algo][locale], SHARED.get(algo))
+    src = transpile.transpile(SPECS[algo][locale])
     ns = {'INF': INF, 'deque': deque, 'heappop': heappop, 'heappush': heappush}
     ns.update(extra or {})
     exec(compile(src, f'{algo}.{locale}.py', 'exec'), ns)

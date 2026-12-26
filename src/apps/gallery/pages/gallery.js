@@ -1,4 +1,4 @@
-/* global document, window, history, location, DOMParser, galleryText, snapCrispStrokes -- runs in the browser (the gallery page); build.mjs puts galleryText and crisp-lines.js before it */
+/* global document, window, history, location, DOMParser, galleryText, snapCrispStrokes, avoidPixelTies -- runs in the browser (the gallery page); build.mjs puts galleryText and crisp-lines.js before it */
 // The algorithm gallery (M70, option G3; one page per algorithm, M113): picks an entry from the
 // list, shows its diagram and links. Every entry has its own page (/gallery/kmp/) that works
 // without this script; a click or key here only swaps the picture and texts and puts the entry
@@ -85,6 +85,7 @@ function showInline(text, alt) {
   svg.setAttribute('role', 'img');
   svg.setAttribute('aria-label', alt);
   snapCrispStrokes(svg, window.devicePixelRatio);
+  avoidPixelTies(svg);
   if (inline === null) picture.after(svg);
   else inline.replaceWith(svg);
   inline = svg;

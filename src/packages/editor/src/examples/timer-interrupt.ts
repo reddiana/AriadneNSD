@@ -18,11 +18,13 @@ function timerInterruptWith(words: TimerWords): ReadonlyArray<DiagramSpec> {
         'if',
         'btn_read(BTN1) == PRESSED',
         [
-          'debounce_cnt++;',
           [
             'if',
-            'debounce_cnt >= 20',
-            [`// ${words.pressed}\nled_toggle(LED1);`, 'debounce_cnt = 0;'],
+            'debounce_cnt < 20',
+            [
+              'debounce_cnt++;',
+              ['if', 'debounce_cnt == 20', [`// ${words.pressed}\nled_toggle(LED1);`], ['']],
+            ],
             [''],
           ],
         ],
@@ -47,19 +49,19 @@ function timerInterruptWith(words: TimerWords): ReadonlyArray<DiagramSpec> {
 /** Timer interrupt: an Event header, two named fold regions and a Do-While. */
 export const timerInterrupt: LocalizedSpec = {
   ko: timerInterruptWith({
-    head: 'TIM2 인터럽트 (1ms)',
+    head: 'TIM2 인터럽트 (1 ms)',
     pressed: '누름 확정',
     readSensor: '센서 읽기',
     writeLog: '로그 남기기',
   }),
   en: timerInterruptWith({
-    head: 'TIM2 interrupt (1ms)',
+    head: 'TIM2 interrupt (1 ms)',
     pressed: 'press confirmed',
     readSensor: 'Read the sensor',
     writeLog: 'Log the reading',
   }),
   de: timerInterruptWith({
-    head: 'TIM2-Interrupt (1ms)',
+    head: 'TIM2-Interrupt (1 ms)',
     pressed: 'Tastendruck bestätigt',
     readSensor: 'Sensor auslesen',
     writeLog: 'Messwert protokollieren',

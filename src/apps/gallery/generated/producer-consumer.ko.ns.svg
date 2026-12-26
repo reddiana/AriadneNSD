@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="866" height="394" viewBox="0 0 866 394">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="883" height="394" viewBox="0 0 883 394">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="e761570900f9e5ce33e773ffa8099f6c127ac34b00746654e4f350fbc6891dd8"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="913ea3f9fecb4ce88990ed8bf92041621d57397994e6cfb0f0b1f7b551eda384"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 4,
+  "version": 5,
   "settings": {
     "textKind": "python",
     "theme": "default",
@@ -21,25 +21,30 @@
         {
           "id": "b1",
           "kind": "process",
-          "text": "buf = deque()"
+          "text": "global buf, empty, full, mutex"
         },
         {
           "id": "b2",
           "kind": "process",
-          "text": "# 빈 칸 수\nempty = Semaphore(N)"
+          "text": "buf = deque()"
         },
         {
           "id": "b3",
           "kind": "process",
-          "text": "# 찬 칸 수\nfull = Semaphore(0)"
+          "text": "# 빈 칸 수\nempty = Semaphore(N)"
         },
         {
           "id": "b4",
           "kind": "process",
-          "text": "mutex = Lock()"
+          "text": "# 찬 칸 수\nfull = Semaphore(0)"
         },
         {
           "id": "b5",
+          "kind": "process",
+          "text": "mutex = Lock()"
+        },
+        {
+          "id": "b6",
           "kind": "parallel",
           "text": "",
           "branches": [
@@ -47,7 +52,7 @@
               "id": "r1",
               "body": [
                 {
-                  "id": "b6",
+                  "id": "b7",
                   "kind": "call",
                   "target": {
                     "kind": "local",
@@ -62,7 +67,7 @@
               "id": "r2",
               "body": [
                 {
-                  "id": "b7",
+                  "id": "b8",
                   "kind": "call",
                   "target": {
                     "kind": "local",
@@ -76,7 +81,7 @@
           ]
         },
         {
-          "id": "b8",
+          "id": "b9",
           "kind": "process",
           "text": "print(\"둘 다 끝남\")"
         }
@@ -90,38 +95,38 @@
       },
       "body": [
         {
-          "id": "b9",
+          "id": "b10",
           "kind": "endless",
           "body": [
             {
-              "id": "b10",
+              "id": "b11",
               "kind": "process",
               "text": "# 다 만들면 None\nitem = produce()"
             },
             {
-              "id": "b11",
+              "id": "b12",
               "kind": "process",
               "text": "# 빈 칸이 날 때까지 기다린다\nempty.acquire()"
             },
             {
-              "id": "b12",
+              "id": "b13",
               "kind": "process",
               "text": "with mutex: buf.append(item)"
             },
             {
-              "id": "b13",
+              "id": "b14",
               "kind": "process",
               "text": "full.release()"
             },
             {
-              "id": "b14",
+              "id": "b15",
               "kind": "if",
               "text": "item is None",
               "yes": {
                 "id": "r3",
                 "body": [
                   {
-                    "id": "b15",
+                    "id": "b16",
                     "kind": "exit",
                     "text": "# 끝 표시까지 넣었다\nbreak"
                   }
@@ -131,7 +136,7 @@
                 "id": "r4",
                 "body": [
                   {
-                    "id": "b16",
+                    "id": "b17",
                     "kind": "process",
                     "text": ""
                   }
@@ -150,33 +155,33 @@
       },
       "body": [
         {
-          "id": "b17",
+          "id": "b18",
           "kind": "endless",
           "body": [
             {
-              "id": "b18",
+              "id": "b19",
               "kind": "process",
               "text": "# 찬 칸이 생길 때까지 기다린다\nfull.acquire()"
             },
             {
-              "id": "b19",
+              "id": "b20",
               "kind": "process",
               "text": "with mutex: item = buf.popleft()"
             },
             {
-              "id": "b20",
+              "id": "b21",
               "kind": "process",
               "text": "empty.release()"
             },
             {
-              "id": "b21",
+              "id": "b22",
               "kind": "if",
               "text": "item is None",
               "yes": {
                 "id": "r5",
                 "body": [
                   {
-                    "id": "b22",
+                    "id": "b23",
                     "kind": "exit",
                     "text": "# 끝 표시를 받았다\nbreak"
                   }
@@ -186,7 +191,7 @@
                 "id": "r6",
                 "body": [
                   {
-                    "id": "b23",
+                    "id": "b24",
                     "kind": "process",
                     "text": ""
                   }
@@ -194,7 +199,7 @@
               }
             },
             {
-              "id": "b24",
+              "id": "b25",
               "kind": "process",
               "text": "consume(item)"
             }
@@ -213,88 +218,90 @@
     ]]></ans:document>
   </metadata>
   <style>
-    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
 <text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">main()</tspan></text>
-<path d="M24 64 L222 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="64" width="198" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">buf = deque()</text>
-<rect x="24" y="96" width="198" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 빈 칸 수</tspan></text>
-<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve">empty = Semaphore(N)</text>
-<rect x="24" y="146" width="198" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="166" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 찬 칸 수</tspan></text>
-<text x="34" y="184" font-size="13" fill="#151a22" xml:space="preserve">full = Semaphore(<tspan fill="#8a5a00">0</tspan>)</text>
-<rect x="24" y="196" width="198" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="216" font-size="13" fill="#151a22" xml:space="preserve">mutex = Lock()</text>
-<rect x="24" y="228" width="198" height="68" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M42 228 L24 246" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M204 228 L222 246" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M24 278 L42 296" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M222 278 L204 296" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="24" y="246" width="99" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M31 246 L31 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M116 246 L116 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="41" y="266" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer</tspan>()</text>
-<rect x="123" y="246" width="99" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M130 246 L130 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M215 246 L215 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="140" y="266" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer</tspan>()</text>
-<rect x="24" y="296" width="198" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="316" font-size="13" fill="#151a22" xml:space="preserve">print(<tspan fill="#8a5a00">"둘 다 끝남"</tspan>)</text>
-<text x="310" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="310" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer()</tspan></text>
-<path d="M310 64 L548 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="310" y="64" width="238" height="306" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<rect x="332" y="86" width="216" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="342" y="106" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 다 만들면 None</tspan></text>
-<text x="342" y="124" font-size="13" fill="#151a22" xml:space="preserve">item = produce()</text>
-<rect x="332" y="136" width="216" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="342" y="156" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 빈 칸이 날 때까지 기다린다</tspan></text>
-<text x="342" y="174" font-size="13" fill="#151a22" xml:space="preserve">empty.acquire()</text>
-<rect x="332" y="186" width="216" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="342" y="206" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">with</tspan> mutex: buf.append(item)</text>
-<rect x="332" y="218" width="216" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="342" y="238" font-size="13" fill="#151a22" xml:space="preserve">full.release()</text>
-<rect x="332" y="250" width="216" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M332 250 L496 298 L548 250" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="496" y="268" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item <tspan fill="#1f45d6">is</tspan> <tspan fill="#1f45d6">None</tspan></text>
-<text x="338" y="293" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="542" y="293" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="332" y="298" width="164" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M346 298 L332 323 L346 348" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="356" y="318" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 끝 표시까지 넣었다</tspan></text>
-<text x="356" y="336" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">break</tspan></text>
-<rect x="496" y="298" width="52" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="522" cy="323" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M517.5 327.5 L526.5 318.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<text x="592" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="592" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer()</tspan></text>
-<path d="M592 64 L842 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="592" y="64" width="250" height="288" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<rect x="614" y="86" width="228" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="624" y="106" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 찬 칸이 생길 때까지 기다린다</tspan></text>
-<text x="624" y="124" font-size="13" fill="#151a22" xml:space="preserve">full.acquire()</text>
-<rect x="614" y="136" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="624" y="156" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">with</tspan> mutex: item = buf.popleft()</text>
-<rect x="614" y="168" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="624" y="188" font-size="13" fill="#151a22" xml:space="preserve">empty.release()</text>
-<rect x="614" y="200" width="228" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M614 200 L784 248 L842 200" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="784" y="218" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item <tspan fill="#1f45d6">is</tspan> <tspan fill="#1f45d6">None</tspan></text>
-<text x="620" y="243" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="836" y="243" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="614" y="248" width="170" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M628 248 L614 273 L628 298" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="638" y="268" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 끝 표시를 받았다</tspan></text>
-<text x="638" y="286" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">break</tspan></text>
-<rect x="784" y="248" width="58" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="813" cy="273" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M808.5 277.5 L817.5 268.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="614" y="298" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="624" y="318" font-size="13" fill="#151a22" xml:space="preserve">consume(item)</text>
+<path d="M24 64 L239 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="215" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">global</tspan> buf, empty, full, mutex</text>
+<rect x="24" y="96" width="215" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">buf = deque()</text>
+<rect x="24" y="128" width="215" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 빈 칸 수</tspan></text>
+<text x="34" y="166" font-size="13" fill="#151a22" xml:space="preserve">empty = Semaphore(N)</text>
+<rect x="24" y="178" width="215" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="198" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 찬 칸 수</tspan></text>
+<text x="34" y="216" font-size="13" fill="#151a22" xml:space="preserve">full = Semaphore(<tspan fill="#8a5a00">0</tspan>)</text>
+<rect x="24" y="228" width="215" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="248" font-size="13" fill="#151a22" xml:space="preserve">mutex = Lock()</text>
+<rect x="24" y="260" width="215" height="68" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M42 260 L24 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M221 260 L239 278" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M24 310 L42 328" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M239 310 L221 328" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="278" width="108" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 278 L31 310" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M125 278 L125 310" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="298" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer</tspan>()</text>
+<rect x="132" y="278" width="107" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M139 278 L139 310" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M232 278 L232 310" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="149" y="298" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer</tspan>()</text>
+<rect x="24" y="328" width="215" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="348" font-size="13" fill="#151a22" xml:space="preserve">print(<tspan fill="#8a5a00">"둘 다 끝남"</tspan>)</text>
+<text x="327" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="327" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">producer()</tspan></text>
+<path d="M327 64 L565 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="327" y="64" width="238" height="306" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="349" y="86" width="216" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="359" y="106" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 다 만들면 None</tspan></text>
+<text x="359" y="124" font-size="13" fill="#151a22" xml:space="preserve">item = produce()</text>
+<rect x="349" y="136" width="216" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="359" y="156" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 빈 칸이 날 때까지 기다린다</tspan></text>
+<text x="359" y="174" font-size="13" fill="#151a22" xml:space="preserve">empty.acquire()</text>
+<rect x="349" y="186" width="216" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="359" y="206" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">with</tspan> mutex: buf.append(item)</text>
+<rect x="349" y="218" width="216" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="359" y="238" font-size="13" fill="#151a22" xml:space="preserve">full.release()</text>
+<rect x="349" y="250" width="216" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M349 250 L513 298 L565 250" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="513" y="268" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item <tspan fill="#1f45d6">is</tspan> <tspan fill="#1f45d6">None</tspan></text>
+<text x="355" y="293" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="559" y="293" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="349" y="298" width="164" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M363 298 L349 323 L363 348" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="373" y="318" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 끝 표시까지 넣었다</tspan></text>
+<text x="373" y="336" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">break</tspan></text>
+<rect x="513" y="298" width="52" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="539" cy="323" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M534.5 327.5 L543.5 318.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<text x="609" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="609" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">consumer()</tspan></text>
+<path d="M609 64 L859 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="609" y="64" width="250" height="288" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<rect x="631" y="86" width="228" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="641" y="106" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 찬 칸이 생길 때까지 기다린다</tspan></text>
+<text x="641" y="124" font-size="13" fill="#151a22" xml:space="preserve">full.acquire()</text>
+<rect x="631" y="136" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="641" y="156" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">with</tspan> mutex: item = buf.popleft()</text>
+<rect x="631" y="168" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="641" y="188" font-size="13" fill="#151a22" xml:space="preserve">empty.release()</text>
+<rect x="631" y="200" width="228" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M631 200 L801 248 L859 200" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="801" y="218" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">item <tspan fill="#1f45d6">is</tspan> <tspan fill="#1f45d6">None</tspan></text>
+<text x="637" y="243" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="853" y="243" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="631" y="248" width="170" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M645 248 L631 273 L645 298" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="655" y="268" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 끝 표시를 받았다</tspan></text>
+<text x="655" y="286" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">break</tspan></text>
+<rect x="801" y="248" width="58" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="830" cy="273" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M825.5 277.5 L834.5 268.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="631" y="298" width="228" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="641" y="318" font-size="13" fill="#151a22" xml:space="preserve">consume(item)</text>
 </g>
 </svg>

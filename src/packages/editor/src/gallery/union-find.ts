@@ -24,7 +24,7 @@ function unionFindWith(words: UnionFindWords): ReadonlyArray<DiagramSpec> {
       ],
       'return mst',
     ]),
-    method('make_sets(n)', ['parent = list(range(n))', 'rank = [0] * n']),
+    method('make_sets(n)', ['global parent, rank', 'parent = list(range(n))', 'rank = [0] * n']),
     method('find(x)', [
       [
         'if',
@@ -56,13 +56,13 @@ export const unionFind: LocalizedSpec = {
   }),
   en: unionFindWith({
     pathCompression: 'path compression',
-    sameSet: 'already in one set',
+    sameSet: 'already in the same set',
     lowerUnderHigher: 'lower tree under the higher',
     lightestFirst: 'lightest edge first',
   }),
   de: unionFindWith({
     pathCompression: 'Pfadkompression',
-    sameSet: 'schon in einer Menge',
+    sameSet: 'bereits in derselben Menge',
     lowerUnderHigher: 'niedrigeren Baum unter den höheren',
     lightestFirst: 'leichteste Kante zuerst',
   }),

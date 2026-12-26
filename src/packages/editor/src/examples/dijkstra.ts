@@ -7,6 +7,7 @@ export const dijkstra: ReadonlyArray<DiagramSpec> = [
   method('dijkstra(graph, s)', [
     'dist = {v: INF for v in graph}',
     'dist[s] = 0',
+    'prev = {}',
     'pq = [(0, s)]',
     [
       'while',

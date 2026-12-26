@@ -13,12 +13,14 @@ type MazeWords = {
 function mazeWith(words: MazeWords): ReadonlyArray<DiagramSpec> {
   return [
     event('main()', [
+      'global path, visited',
+      'path, visited = [], set()',
       'maze = read_maze()',
       ['call', 'solve(maze, p)', 'maze, maze.entrance', 'found'],
       ['if', 'found', ['draw_thread(path)'], [`print("${words.noExit}")`]],
     ]),
     method('solve(maze, p)', [
-      ['if', 'p == maze.exit', [['exit', 'return True']], ['']],
+      ['if', 'p == maze.exit', ['path.append(p)', ['exit', 'return True']], ['']],
       ['if', 'maze.wall(p) or p in visited', [['exit', 'return False']], ['']],
       'visited.add(p)',
       `# ${words.unwind}\npath.append(p)`,

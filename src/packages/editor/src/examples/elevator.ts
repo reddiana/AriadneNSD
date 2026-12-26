@@ -8,7 +8,7 @@ const ko: ReadonlyArray<DiagramSpec> = [
     '버튼에 불을 켠다',
     ['if', '엘리베이터가 서 있는가?', [['call', '다음 행선지를 정한다']], ['']],
   ]),
-  event('제어 주기마다 (100ms)', [
+  event('제어 주기마다', [
     [
       'case',
       '상태',
@@ -61,7 +61,7 @@ const en: ReadonlyArray<DiagramSpec> = [
     'Light the button',
     ['if', 'Is the elevator idle?', [['call', 'Choose the next destination']], ['']],
   ]),
-  event('Every control cycle (100ms)', [
+  event('Every control cycle', [
     [
       'case',
       'state',
@@ -114,18 +114,32 @@ const de: ReadonlyArray<DiagramSpec> = [
     'Taste beleuchten',
     ['if', 'Steht der Aufzug still?', [['call', 'Nächstes Ziel bestimmen']], ['']],
   ]),
-  event('In jedem Steuerzyklus (100ms)', [
+  event('In jedem Steuerzyklus', [
     [
       'case',
       'Zustand',
       [
         [
-          'Fährt hoch',
-          [['if', 'Ziel erreicht?', ['Anhalten', 'Zustand = Türen offen'], ['Eine Etage hoch']]],
+          'Fährt aufwärts',
+          [
+            [
+              'if',
+              'Ziel erreicht?',
+              ['Anhalten', 'Zustand = Türen offen'],
+              ['Eine Etage nach oben'],
+            ],
+          ],
         ],
         [
-          'Fährt runter',
-          [['if', 'Ziel erreicht?', ['Anhalten', 'Zustand = Türen offen'], ['Eine Etage runter']]],
+          'Fährt abwärts',
+          [
+            [
+              'if',
+              'Ziel erreicht?',
+              ['Anhalten', 'Zustand = Türen offen'],
+              ['Eine Etage nach unten'],
+            ],
+          ],
         ],
         [
           'Türen offen',
@@ -155,7 +169,7 @@ const de: ReadonlyArray<DiagramSpec> = [
       ['Zustand = Steht'],
       [
         'Nächstgelegene Anforderung in Fahrtrichtung wählen',
-        ['if', 'Ziel > aktuelle Etage?', ['Zustand = Fährt hoch'], ['Zustand = Fährt runter']],
+        ['if', 'Ziel > aktuelle Etage?', ['Zustand = Fährt aufwärts'], ['Zustand = Fährt abwärts']],
       ],
     ],
   ]),

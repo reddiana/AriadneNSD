@@ -37,6 +37,25 @@ await cp(
   new URL('wordmark.svg', dist),
 );
 
+/** The pictures are taken at this scale (apps/web/playwright.manual.config.ts). */
+const pictureScale = 2;
+
+/** Gives every picture without a width the size it is shown at: a PNG's own size over its scale. */
+async function withPictureSizes(html) {
+  const sizes = new Map();
+  for (const [, src] of html.matchAll(/<img\b[^>]*?\ssrc="(?:\.\.\/)?(img\/[^"]+\.png)"/g)) {
+    // The width and height of a PNG are at bytes 16 and 20.
+    const png = await readFile(new URL(src, root));
+    sizes.set(src, [png.readUInt32BE(16) / pictureScale, png.readUInt32BE(20) / pictureScale]);
+  }
+  return html.replace(/<img\b[^>]*>/g, (tag) => {
+    const src = /\ssrc="(?:\.\.\/)?(img\/[^"]+\.png)"/.exec(tag)?.[1];
+    const size = src === undefined ? undefined : sizes.get(src);
+    if (size === undefined || /\swidth="/.test(tag)) return tag;
+    return tag.replace('<img', `<img width="${String(size[0])}" height="${String(size[1])}"`);
+  });
+}
+
 for (const { lang, out } of pages) {
   const page = await readFile(new URL(`pages/${lang}.html`, root), 'utf8');
   const keys = await readFile(new URL(`generated/keys-${lang}.html`, root), 'utf8');
@@ -46,7 +65,7 @@ for (const { lang, out } of pages) {
   }
   // The reference part lives in pages/ref-<lang>.html to keep each file short.
   const html = page.replace('<!-- reference -->', reference.trim()).replace('<!-- keys -->', keys);
-  await writeFile(new URL(out, dist), html);
+  await writeFile(new URL(out, dist), await withPictureSizes(html));
 }
 process.stdout.write(
   'manual: dist/index.html (en), dist/ko/index.html (ko), dist/de/index.html (de)\n',

@@ -12,6 +12,7 @@ type SegmentTreeWords = {
 function segmentTreeWith(words: SegmentTreeWords): ReadonlyArray<DiagramSpec> {
   return [
     event('main()', [
+      'global a, tree',
       'a = [5, 8, 6, 3, 2, 7, 2, 6]',
       'n = len(a)',
       `# ${words.children}\ntree = [0] * (4 * n)`,

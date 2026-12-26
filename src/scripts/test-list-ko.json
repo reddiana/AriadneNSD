@@ -2490,5 +2490,9 @@
   "zoom with keys, Ctrl+wheel and the zoom buttons": "키 · `Ctrl`+휠 · 확대 · 축소 버튼으로 줌",
   "zooming keeps the middle of the canvas in place when nothing is selected": "선택한 것이 없으면 줌해도 캔버스의 가운데가 제자리에 있다",
   "zooming keeps the middle of the selection in place": "줌해도 선택의 가운데가 제자리에 있다",
-  "zooming to the same step, or past the limits, does nothing more": "같은 단계나 한계 너머로의 줌은 더 아무 일도 하지 않는다"
+  "zooming to the same step, or past the limits, does nothing more": "같은 단계나 한계 너머로의 줌은 더 아무 일도 하지 않는다",
+  "moves the drawing off the ties between two device pixels, and leaves a file without the drawing group alone": "그림을 화면 픽셀 둘 사이에 딱 걸리는 자리에서 비켜 놓고, 그림 그룹이 없는 파일은 그대로 둔다",
+  "every page that shows a diagram has the script that evens out its lines, and only those": "다이어그램을 보이는 페이지에는 모두 선 굵기를 고르게 하는 스크립트가 있고, 다른 페이지에는 없다",
+  "every gallery picture fits its frame, so none scrolls sideways in a 1280px window": "갤러리의 그림은 모두 칸에 들어가, 창 너비 1280px에서 가로 스크롤이 생기지 않는다",
+  "a picture that fits stays as it is; a wide one keeps its order and puts diagrams side by side where they fit": "칸에 들어가는 그림은 그대로 두고, 넓은 그림은 순서를 지키며 들어가는 만큼 다이어그램을 나란히 놓는다"
 }

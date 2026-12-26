@@ -16,7 +16,7 @@ function uartCaseWith(head: string): ReadonlyArray<DiagramSpec> {
             ['motor_off();', ['if', 'brake_enabled', ['brake_on();'], ['']], 'state = IDLE;'],
           ],
           ['CMD_SPEED', ['speed = uart_read();', 'pwm_set(speed);']],
-          ['default', ['error_cnt++;']],
+          ['default', ['error_cnt++;', 'uart_write(NACK);', ['exit', 'return;']]],
         ],
       ],
       'uart_write(ACK);',

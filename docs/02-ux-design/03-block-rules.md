@@ -36,7 +36,7 @@ updated: 2026-12-26
 
 	*무한 반복의 띠를 클릭해 선택하고 텍스트 편집 키를 누른 모습. 텍스트가 없어 거절하고 알린다.*
 
-- **탈출**([[01-requirements#^r-blk|R-BLK-12]]): 반복이나 Method를 중간에 끝낸다. 텍스트 하나를 자유롭게 입력한다(`break`, `return x`, `exit`, `continue` …). 위치를 검사하지 않는다: 반복 · Method 어디에나 넣을 수 있고, 탈출 아래의 블록도 유지한다. 처리 블록처럼 감쌀 수 없다(블록 아이콘은 [[05-editing-commands#블록 아이콘으로 삽입 · 감싸기|삽입 · 감싸기]], [[07-drag-and-drop|드래그 앤 드롭]]) → [[ux-decisions#XB1. 탈출 블록|XB1]]
+- **탈출**([[01-requirements#^r-blk|R-BLK-12]]): 반복이나 그 한 바퀴, 또는 Method를 중간에 끝낸다. 텍스트 하나를 자유롭게 입력한다(`break`, `return x`, `exit`, `continue` …). 위치를 검사하지 않는다: 반복 · Method 어디에나 넣을 수 있고, 탈출 아래의 블록도 유지한다. 처리 블록처럼 감쌀 수 없다(블록 아이콘은 [[05-editing-commands#블록 아이콘으로 삽입 · 감싸기|삽입 · 감싸기]], [[07-drag-and-drop|드래그 앤 드롭]]) → [[ux-decisions#XB1. 탈출 블록|XB1]]
 
 	![[interaction-exit-insert.png|760]]
 

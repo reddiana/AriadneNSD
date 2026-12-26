@@ -17,13 +17,14 @@ type Crisp = {
     root: { querySelectorAll: (selector: string) => Shape[] },
     scale: number,
   ) => void;
+  avoidPixelTies: (svg: { querySelector: (selector: string) => unknown }) => void;
 };
 
 const code = readFileSync(new URL('pages/crisp-lines.js', import.meta.url), 'utf8');
 // The page script is plain JS with no exports: run it and take its functions.
 // eslint-disable-next-line @typescript-eslint/no-implied-eval -- see above
 const load = new Function(
-  `${code}\nreturn { crispStrokeWidth, isAxisAlignedPath, snapCrispStrokes };`,
+  `${code}\nreturn { crispStrokeWidth, isAxisAlignedPath, snapCrispStrokes, avoidPixelTies };`,
 ) as () => Crisp;
 const crisp = load();
 
@@ -71,6 +72,22 @@ describe('gallery crisp lines', () => {
     expect(bar.style.strokeWidth).toBe('');
     crisp.snapCrispStrokes(root, Number.NaN);
     expect(rect.style.strokeWidth).toBe('');
+  });
+
+  it('T-3713: moves the drawing off the ties between two device pixels, and leaves a file without the drawing group alone', () => {
+    const group = { transform: 'translate(.5 .5)' };
+    const element = {
+      setAttribute: (name: 'transform', value: string) => {
+        group[name] = value;
+      },
+    };
+    crisp.avoidPixelTies({
+      querySelector: (selector) => (selector === 'g.ans-render' ? element : null),
+    });
+    expect(group.transform).toBe('translate(.55 .55)');
+    expect(() => {
+      crisp.avoidPixelTies({ querySelector: () => null });
+    }).not.toThrow();
   });
 
   it('T-1633: picks its shapes with the real selector: crisp-edged elements and unfilled paths, not filled paths or shapes without a stroke width', () => {

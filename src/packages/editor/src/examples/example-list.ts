@@ -83,9 +83,9 @@ export const exampleList: ReadonlyArray<ExampleCard & { readonly id: ExampleId }
     id: 'quicksort',
     name: { ko: '퀵소트', en: 'Quicksort', de: 'Quicksort' },
     what: {
-      ko: 'Method 둘이 서로 부름',
-      en: 'Two Methods call each other',
-      de: 'Zwei Methoden rufen einander auf',
+      ko: 'Method 둘 · 하나는 자기를 부름',
+      en: 'Two Methods · one calls itself',
+      de: 'Zwei Methoden · eine ruft sich selbst auf',
     },
   },
   {

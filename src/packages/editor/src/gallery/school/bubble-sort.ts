@@ -6,12 +6,12 @@ export const bubbleSort: SchoolExample = {
   id: 'bubble-sort',
   name: { ko: '버블 정렬', en: 'Bubble sort', de: 'Bubblesort' },
   what: {
-    ko: '이웃한 두 원소를 견주어 바꾸기를 정렬될 때까지',
+    ko: '이웃한 두 원소를 비교해 바꾸기를 정렬될 때까지',
     en: 'Compare neighbours and swap them until the array is sorted',
     de: 'Benachbarte Elemente vergleichen und tauschen, bis das Feld sortiert ist',
   },
   how: {
-    ko: '바깥 반복은 n - 1번 돕니다. 한 번 돌 때마다 안쪽 반복이 아직 정렬되지 않은 부분의 이웃한 두 원소를 견주어 왼쪽이 크면 바꿉니다. 그러면 그 부분에서 가장 큰 원소가 끝으로 가고, 정렬할 부분이 하나 줄어듭니다. 시간은 O(n²)입니다.',
+    ko: '바깥 반복은 n - 1번 돕니다. 한 번 돌 때마다 안쪽 반복이 아직 정렬되지 않은 부분의 이웃한 두 원소를 비교해 왼쪽이 크면 바꿉니다. 그러면 그 부분에서 가장 큰 원소가 끝으로 가고, 정렬할 부분이 하나 줄어듭니다. 시간은 O(n²)입니다.',
     en: 'The outer loop runs n - 1 times. In each pass the inner loop compares neighbouring elements of the unsorted part and swaps them when the left one is larger. This carries the largest unsorted element to the end, so the unsorted part gets one shorter. The running time is O(n²).',
     de: 'Die äußere Schleife läuft n - 1 Mal. In jedem Durchlauf vergleicht die innere Schleife benachbarte Elemente des unsortierten Teils und tauscht sie, wenn das linke größer ist. Danach steht das größte unsortierte Element am Ende, und der unsortierte Teil ist um eins kürzer. Die Laufzeit ist O(n²).',
   },

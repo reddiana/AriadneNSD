@@ -115,17 +115,24 @@ function koRaft(): ReadonlyArray<DiagramSpec> {
         [
           [
             'if',
-            '성공인가?',
+            '나는 아직 리더이고\n이번 임기의 응답인가?',
             [
-              '그 피어의 맞춘 번호와 다음 번호를 올린다',
               [
                 'if',
-                '과반이 가진 이번 임기의 항목 가운데\n아직 커밋하지 않은 것이 있는가?',
-                ['커밋 번호를 거기까지 올린다', apply],
-                [''],
+                '성공인가?',
+                [
+                  '그 피어의 맞춘 번호와 다음 번호를 올린다',
+                  [
+                    'if',
+                    '과반이 가진 이번 임기의 항목 가운데\n아직 커밋하지 않은 것이 있는가?',
+                    ['커밋 번호를 거기까지 올린다', apply],
+                    [''],
+                  ],
+                ],
+                ['그 피어의 다음 번호를 하나 줄인다\n(다음 하트비트 때 다시 보낸다)'],
               ],
             ],
-            ['그 피어의 다음 번호를 하나 줄인다\n(다음 하트비트 때 다시 보낸다)'],
+            [''],
           ],
         ],
       ],
@@ -279,17 +286,24 @@ function enRaft(): ReadonlyArray<DiagramSpec> {
         [
           [
             'if',
-            'Success?',
+            'Still the leader, and\na reply from this term?',
             [
-              "Raise the peer's match index and next index",
               [
                 'if',
-                'Is an entry of this term held by a majority\nnot committed yet?',
-                ['Raise the commit index up to it', apply],
-                [''],
+                'Success?',
+                [
+                  "Raise the peer's match index and next index",
+                  [
+                    'if',
+                    'Is an entry of this term held by a majority\nnot committed yet?',
+                    ['Raise the commit index up to it', apply],
+                    [''],
+                  ],
+                ],
+                ["Lower the peer's next index by one\n(it is sent again at the next heartbeat)"],
               ],
             ],
-            ["Lower the peer's next index by one\n(it is sent again at the next heartbeat)"],
+            [''],
           ],
         ],
       ],
@@ -299,7 +313,7 @@ function enRaft(): ReadonlyArray<DiagramSpec> {
         'while',
         'While a peer is left to send to',
         [
-          'Pick the entries for that peer\n(from its next index to the end,\nor none for a heartbeat)',
+          'Pick the entries for that peer\n(from its next index to the end;\nif there are none, an empty heartbeat)',
           'Send a log replication request\n(term, previous index and term,\nentries, commit index)',
         ],
       ],
@@ -447,19 +461,26 @@ function deRaft(): ReadonlyArray<DiagramSpec> {
         [
           [
             'if',
-            'Erfolgreich?',
+            'Noch Leader und eine Antwort\naus dieser Amtszeit?',
             [
-              'Match-Index und nächsten Index des Peers erhöhen',
               [
                 'if',
-                'Hält eine Mehrheit einen noch nicht\nfestgeschriebenen Eintrag dieser Amtszeit?',
-                ['Commit-Index bis dorthin erhöhen', apply],
-                [''],
+                'Erfolgreich?',
+                [
+                  'Match-Index und nächsten Index des Peers erhöhen',
+                  [
+                    'if',
+                    'Hält eine Mehrheit einen noch nicht\nfestgeschriebenen Eintrag dieser Amtszeit?',
+                    ['Commit-Index bis dorthin erhöhen', apply],
+                    [''],
+                  ],
+                ],
+                [
+                  'Nächsten Index des Peers um eins verringern\n(beim nächsten Heartbeat wird erneut gesendet)',
+                ],
               ],
             ],
-            [
-              'Nächsten Index des Peers um eins verringern\n(beim nächsten Heartbeat wird erneut gesendet)',
-            ],
+            [''],
           ],
         ],
       ],
@@ -469,7 +490,7 @@ function deRaft(): ReadonlyArray<DiagramSpec> {
         'while',
         'Solange noch ein Peer übrig ist',
         [
-          'Einträge für diesen Peer auswählen\n(von seinem nächsten Index bis zum Ende,\nbeim Heartbeat keine)',
+          'Einträge für diesen Peer auswählen\n(von seinem nächsten Index bis zum Ende;\ngibt es keine, ein leerer Heartbeat)',
           'Log-Replikationsanfrage senden\n(Amtszeit, vorheriger Index und Amtszeit,\nEinträge, Commit-Index)',
         ],
       ],

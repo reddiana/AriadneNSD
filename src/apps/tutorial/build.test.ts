@@ -238,6 +238,16 @@ describe('tutorial build', () => {
     expect(english).toContain('Contents</p>');
   });
 
+  it('T-3714: every page that shows a diagram has the script that evens out its lines, and only those', () => {
+    const pages = [...langs.map(htmlOf), ...alternativeLangs.map(alternativeHtmlOf)];
+    for (const page of pages) {
+      const hasDiagram = attributes(page, 'src').some((src) => src.endsWith('.ns.svg'));
+      expect(page.includes('function snapCrispStrokes(')).toBe(hasDiagram);
+      expect(page.includes('function showCrisp(')).toBe(hasDiagram);
+    }
+    expect(htmlOf('en')).toContain('function showCrisp(');
+  });
+
   it('T-3038: an unknown placeholder, an unknown id, an h2 without an id or a leftover "{{" fails the build', () => {
     const bad = [
       '<h1>T</h1>\n<p>x</p>\n{{nope}}',

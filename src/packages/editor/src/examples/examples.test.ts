@@ -54,7 +54,7 @@ const expected: ReadonlyArray<{
   {
     id: 'dijkstra',
     heads: same([{ kind: 'method', text: 'dijkstra(graph, s)' }]),
-    blocks: 15,
+    blocks: 16,
     spec: same(dijkstra),
     textKind: 'python',
   },
@@ -65,18 +65,18 @@ const expected: ReadonlyArray<{
       en: [{ kind: 'event', text: 'UART receive interrupt' }],
       de: [{ kind: 'event', text: 'UART-Empfangsinterrupt' }],
     },
-    blocks: 13,
+    blocks: 15,
     spec: uartCase,
     textKind: 'c',
   },
   {
     id: 'timer-interrupt',
     heads: {
-      ko: [{ kind: 'event', text: 'TIM2 인터럽트 (1ms)' }],
-      en: [{ kind: 'event', text: 'TIM2 interrupt (1ms)' }],
-      de: [{ kind: 'event', text: 'TIM2-Interrupt (1ms)' }],
+      ko: [{ kind: 'event', text: 'TIM2 인터럽트 (1 ms)' }],
+      en: [{ kind: 'event', text: 'TIM2 interrupt (1 ms)' }],
+      de: [{ kind: 'event', text: 'TIM2-Interrupt (1 ms)' }],
     },
-    blocks: 17,
+    blocks: 18,
     spec: timerInterrupt,
     textKind: 'c',
   },
@@ -98,7 +98,7 @@ const expected: ReadonlyArray<{
     ]),
     blocks: 16,
     spec: same(quicksort),
-    textKind: 'python',
+    textKind: 'c',
   },
   {
     id: 'maze',
@@ -106,7 +106,7 @@ const expected: ReadonlyArray<{
       { kind: 'event', text: 'main()' },
       { kind: 'method', text: 'solve(maze, p)' },
     ]),
-    blocks: 20,
+    blocks: 23,
     spec: maze,
     textKind: 'python',
   },
@@ -126,10 +126,10 @@ const expected: ReadonlyArray<{
       de: [
         { kind: 'event', text: 'Wenn eine Münze eingeworfen wird' },
         { kind: 'event', text: 'Wenn eine Getränketaste gedrückt wird' },
-        { kind: 'method', text: 'Kaufbare Getränke beleuchten' },
+        { kind: 'method', text: 'Tasten der kaufbaren Getränke beleuchten' },
       ],
     },
-    blocks: 24,
+    blocks: 29,
     spec: vendingMachine,
   },
   {
@@ -137,17 +137,17 @@ const expected: ReadonlyArray<{
     heads: {
       ko: [
         { kind: 'event', text: '층 버튼이 눌리면' },
-        { kind: 'event', text: '제어 주기마다 (100ms)' },
+        { kind: 'event', text: '제어 주기마다' },
         { kind: 'method', text: '다음 행선지를 정한다' },
       ],
       en: [
         { kind: 'event', text: 'When a floor button is pressed' },
-        { kind: 'event', text: 'Every control cycle (100ms)' },
+        { kind: 'event', text: 'Every control cycle' },
         { kind: 'method', text: 'Choose the next destination' },
       ],
       de: [
         { kind: 'event', text: 'Wenn eine Etagentaste gedrückt wird' },
-        { kind: 'event', text: 'In jedem Steuerzyklus (100ms)' },
+        { kind: 'event', text: 'In jedem Steuerzyklus' },
         { kind: 'method', text: 'Nächstes Ziel bestimmen' },
       ],
     },
@@ -194,7 +194,7 @@ const expected: ReadonlyArray<{
         { kind: 'method', text: 'Zum Follower zurückstufen' },
       ],
     },
-    blocks: 74,
+    blocks: 76,
     spec: raft,
   },
 ];

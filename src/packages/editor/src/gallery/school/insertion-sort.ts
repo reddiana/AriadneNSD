@@ -13,7 +13,7 @@ export const insertionSort: SchoolExample = {
   how: {
     ko: 'i번 자리의 왼쪽은 이미 정렬되어 있습니다. a[i]를 키로 꺼내 두고, 정렬된 부분에서 키보다 큰 원소를 한 칸씩 오른쪽으로 옮깁니다. 키가 들어갈 빈자리가 나오면 거기에 키를 넣습니다. 거의 정렬된 배열은 빠르고, 가장 나쁜 경우의 시간은 O(n²)입니다.',
     en: 'The part to the left of position i is already sorted. The loop takes a[i] out as key and moves every larger element of the sorted part one place to the right, until it reaches the gap where key belongs. Then key goes into that gap. Nearly sorted arrays are fast; the worst case takes O(n²).',
-    de: 'Der Teil links von Position i ist schon sortiert. Die Schleife nimmt a[i] als wert heraus und schiebt jedes größere Element des sortierten Teils eine Stelle nach rechts, bis die Lücke erreicht ist, in die wert gehört. Dort wird wert eingesetzt. Fast sortierte Felder gehen schnell, im schlechtesten Fall braucht es O(n²).',
+    de: 'Der Teil links von Position i ist schon sortiert. Die Schleife nimmt a[i] als wert heraus und schiebt jedes größere Element des sortierten Teils eine Stelle nach rechts, bis die Lücke erreicht ist, in die wert gehört. Dort wird wert eingesetzt. Fast sortierte Felder sind schnell sortiert, im schlechtesten Fall ist die Laufzeit O(n²).',
   },
   diagrams: {
     ko: [

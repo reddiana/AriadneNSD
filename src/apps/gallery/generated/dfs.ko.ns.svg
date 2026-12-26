@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="524" height="300" viewBox="0 0 524 300">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="524" height="332" viewBox="0 0 524 332">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="d0856443295350347efa204c659eadacf39a48afe9cb84244d6175cbd8e5a128"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="6377cea73770abc453fe54ba5f0f6954e386825d89d4ee4007534b1766f75311"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 4,
+  "version": 5,
   "settings": {
     "textKind": "python",
     "theme": "default",
@@ -21,22 +21,27 @@
         {
           "id": "b1",
           "kind": "process",
-          "text": "visited, order = set(), []"
+          "text": "global visited, order"
         },
         {
           "id": "b2",
+          "kind": "process",
+          "text": "visited, order = set(), []"
+        },
+        {
+          "id": "b3",
           "kind": "while",
-          "text": "# 떨어진 조각마다\nfor v in graph",
+          "text": "# 아직 방문하지 않은 정점마다\nfor v in graph",
           "body": [
             {
-              "id": "b3",
+              "id": "b4",
               "kind": "if",
               "text": "v not in visited",
               "yes": {
                 "id": "r1",
                 "body": [
                   {
-                    "id": "b4",
+                    "id": "b5",
                     "kind": "call",
                     "target": {
                       "kind": "local",
@@ -51,7 +56,7 @@
                 "id": "r2",
                 "body": [
                   {
-                    "id": "b5",
+                    "id": "b6",
                     "kind": "process",
                     "text": ""
                   }
@@ -61,7 +66,7 @@
           ]
         },
         {
-          "id": "b6",
+          "id": "b7",
           "kind": "process",
           "text": "# DAG라면 위상 순서\nreturn order[::-1]"
         }
@@ -75,24 +80,24 @@
       },
       "body": [
         {
-          "id": "b7",
+          "id": "b8",
           "kind": "process",
           "text": "# 들어갈 때 (전위)\nvisited.add(u)"
         },
         {
-          "id": "b8",
+          "id": "b9",
           "kind": "while",
           "text": "for v in graph[u]",
           "body": [
             {
-              "id": "b9",
+              "id": "b10",
               "kind": "if",
               "text": "v not in visited",
               "yes": {
                 "id": "r3",
                 "body": [
                   {
-                    "id": "b10",
+                    "id": "b11",
                     "kind": "call",
                     "target": {
                       "kind": "local",
@@ -107,7 +112,7 @@
                 "id": "r4",
                 "body": [
                   {
-                    "id": "b11",
+                    "id": "b12",
                     "kind": "process",
                     "text": ""
                   }
@@ -117,7 +122,7 @@
           ]
         },
         {
-          "id": "b12",
+          "id": "b13",
           "kind": "process",
           "text": "# 나올 때 (후위)\norder.append(u)"
         }
@@ -134,7 +139,7 @@
     ]]></ans:document>
   </metadata>
   <style>
-    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,d09GRgABAAAAABVIAAsAAAAAHpAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABCAAAAFAAAABgavVEc2NtYXAAAAFYAAAA6wAAAXywLm48Z2FzcAAAAkQAAAAQAAAAEAAXAAlnbHlmAAACVAAADw8AABR64aiBkGhlYWQAABFkAAAANgAAADY67EFKaGhlYQAAEZwAAAAfAAAAJAblAuFobXR4AAARvAAAAHYAAAC4SgMMy2xvY2EAABI0AAAAdAAAAHR3JXycbWF4cAAAEqgAAAAcAAAAIABjAYBuYW1lAAASxAAAAmwAAAWisvBt9nBvc3QAABUwAAAAFgAAACD/ewA7eNpjYGb8wjiBgZWBA0h/YWD4PwdGMxgx/OJgYOJm42RiZAQiBgYGMAEDQZ4RbgwODArXjjAH/c9iWMDcDpTmYAArYeJj2gakFBgYAcd3EQp42mNgYGACYmYgFgGSjGCahTEDSIcxODCwMogxKDAoM2gy6DEYMlgx2DI4MrgwuDP4MkQzxDLEMyQyZDLkMBQwlK1hXMOxpmDDjE1PtjzZ6rN1xfaanSd2lRw4eFDmkMzRLcd0jrOcYDlRcPLIyctnLK4d+f8faD7IXA0GHRzmpgDNzWMoItXc/w//3/9/+//N/9f/n/9/9v+p/yf+H/t/8P+W/5v/b/q/8f/6/2v/r/m/OkQxRDp4i3+vr5O3s9cdr0aPdW7Jrjvsc+yF7IStaqxYLfUs9M2PmBWaJRv/1ywBhwoNAADTf3gwAAAAAAMACAACABAAAf//AAN42nVYC1Qb15meeyeWQIBAL/QCgRi9AQEaaUbYkowkhCQE4i2exgZjjJ9JiR/UOH5gJ9t03do+yYk32WXXZ7O107Ubu0nqtHaadZPUcc56U2+Trbt7TrpNsu1Js5uT9LTrtgka+t8RYJq06Fxm5mjm+1/f9/93RGGqgNKhD/FFykhVUJSKlbI8LCkjLoYXF8+SpYWvvhnTTGpaSifzt+g3SydMsfJJWKPSjYbR/A3rynYb8cUzZ840Xmu8DX9w4F55hULU4cV96Fn8GaUFfLUJazWMm/Z5Q5hnNXL6P8u5DjbuywTM5kDGF2c7uHIUDB7au9Ums2zZf6w5cnTPZovMNjE9C0gtgLQ3h4S8bmz3sSZao5ZjKeML0cj4Z6FmpycAavOeo5HmY/u3ANTWvYfgcWpocT9KUN+mSilK6wlhn9dmt9l8Xo71lBJIZqiSd2r1RQXKyirGZwul7QPKcqtaq87PUytLnY2B6oSvnOAEURF6EQ1SNFxozD70ovAIGmxrg2/OUyYUpa5Chil+CVfCVNnOuysr3WTtzB3cBKWPKkG38BVKCff6WAUjpyEmjuNZBav50l+hIqvTpSisG9RnjpQksaRAV6qWtqq9+uzTSQpq+C2qHDWhBbAEmVltS7Hq/Fuuiorq6ooK1/JxcukS7Vg6ASQLdQndRpcgGmkunjUkpttCL7oI61Jz80vNzcTiGvD3Y/BXShXCfSrGDkRRaaU0S6Pq14Y8b3sGrnvzOp5N4yvZoStX8LlOp/Am8pAnA/Dkv8OThZQe+MAoWDH5bkyTUxMmub+1lvc2OxUKZ5Q9+Xh8PGgsWz+Bd2U/rAhPxlsmwqbs0/icrfvw0OhclwVyV0XR6Dp+hTKDJzamSqJRl7IejvcxkEgJRO4G/BCGPGg16Jvh9r5UbEjlke+6zgzWtm7kNdrGTa22tBUn6x/96xMn5YU3W4RbZRXe0bl0+sgIq1D3kvrowOuf5uqDaIa2a2hGxaq0PPxjaB/amW5tlyl6jaOjMtnYJnWvHAnC71F+wJ5dwOeE73EcimeHMG0HpLnFA+gsvpvLL8SsMSvQ2Zs3hffw3XBWEqYPwj29cM/00j0KM+GDD00L7928ie8uHA/jT8Nwjwu08Mbi84R3Yo3eEMbag0GS4VrIx2VsgAw7Kcrqk0pyGQlhKzCK0EEB5SKJIXTneWA+JE2KxmYaWKerzGMtFT5xdLEDw2kaa9vdyb7W9N80sK42+51GtbSm1lGts3vfTeu0UxuEa1GXrT0W6yjSy9f7tOVg2w22X8A/oUqIbaLR5XpAkWmoAPCZWJfTy2VBYzJDtdkTZP06V4XqqD2uRD1dNJIYGYeSjzmKlc5mFCrjqg0bp7aNaOycGQWsZnRfdq2/2KCUuVNj3trRtnqw7ALLr2E9JaGspI/5ICgpTwilMWug6xBGsJp7dDj2oXRih3quIenWCi/LzZzT2l5VWJXiAhneYOC6USd97OGbVcHeBusaR8xr0hs6tKX2xOZAcLzZCtmPAR/+Bf+H2IlEzmlYKCZ8fGyuhwDXnne4bI4LF3oPHOjuNNRp8Ky+utYdE+LoezFfeyy/oIXka3Er5MtAqam1y/mSgwaIv2LGOJ9PIpXkXOY5yB90BNKdqmxi80NjxeXVZRqbSSEpdVqqag0FjyaiNd3+uLNYXRPz2EJqLOkoZXuDlk5jYb6JsaF1Zr9TC8pqMDVxVaZqt0L4zuZRWYLG9uiI1zsQtiFUxTQK+yPbWx0qRZu0uDCP8L8J4r0CdYV4rYyCMAbchHhZBaEUZBld6XF4ddUVyp4eRby2IcgUlSBvV5O+JmQV3sc3hLuVNZWN6TrCT4L1Ms5S+ZSG8BsUIDJ8dd9C7lPC3JP7+h1Go4MsLBfisRjaE7tQ5nCUwSI+TQDONfCpiKAAx6ACQGmiFVt+0eGn7I7d+CfZxwtksfpK3BC7F4Xui1FovxBF+32K5OfDQEJzpXs5CsL0G8A3FZmb/EqTyXUwOxROlBVw/9NAR51SVZcOrO2oU5NjmOfDEY6jXYkxv38s4XIlxnl+LOlq3ja6aWrr2Og2kqPFSUA35nTE5/grIoLDKig+Q1qHlg3RyxYfy9e6zJ4I59c5TcqD9khORlKj2abkW5wlqprYz1erSHjNav4lfkYUUU1qjKsbTUFUiNoKGXobooKpqNISdCAyY8vZBZPPSyRGp6/SHDYUapsqLbxd3YvlW5QOs6ZE0V2sqfA1W7NIAJx1kJ2r4D+A8qWkHa+er+IOQEwO7AZyE1wkdLy638xGw+2R2EifLc0UFjF2u8JeV2z2Wgxep77Kn3K4e+vnyoyMvdRjLo/5mloUqtb84gJJhUlh0OmKC4yW+gqHnylRlnWRaJopCbqEr4r1FrUv0oP18aJa1aQnoEvqgKGle9u23vPn07pqxXhTcVFLAvlixx0XY8JbHYX5gBMCnBewXNzBgP5y7UzsZEsNJfQF2gBjb+V4g8oFvMIbRBkgw+8AFsiKh/EBw4RVLRQcGnih/7uDD+10oz0ChuFxAvp6/+IM/QxdSClgUgLHENgC5z0eHjYHdo5bI3JAw9IwIWCG/CiwL5A53XIiLgntfGqMPfsD9MmpTObULwUlbsbzGLXi7icOj5ui9c8mfoaVH2R7EZ0SnqPAzsbFh1fsQO/8i3bADPlAPzWjt8DayBlirWnXk6P1j72KfkOsHcx+B70nmDAvmNBd/HcYJXHy+P0DZTHnSf4l9OaN7Ppf9STfHSb6GVicpaNgVUr2AQg6AKRTsSZE8yvmJViKK/8tk8nuGHhkg18WnAlsnQeL8pv/ijan0OjC/eiDX9Q8MHcyRYJ7U7i2C1BnAPUyoBaR3gIaB1goMuwz4Vy8QqEbg1/e8oyvPD0wimPzmcz8Q7hdoAyFqTx5gfRjoZg+LVwk/h1cQpKKPX75aYh9GZFh6Mvk+YVb6Jzw3MQSZu1lNCFoAeRpVJwUAoaCJMGFLIcB77w408VdmkrMo8ZMZrfqXmI1P8JRQYN+nX0R/3ThqRPoD4IUp2Ep8N3E12Md8Xj24//ujr/TGwfELYDYL8ZqpOxLDCeVIhsp7k+vRP/FCCAGThdm+n6wQ1/hQQpturrv+9u1tihie4a7uoZ7fpzIk+FoUujKl8VlReSss0i4iH4nVNIPCFdRJ3UfNQt8GQO7xVQ58KWB7GOWbWnEbcbqSw7mlNjeVavps986WN3zf2c0CrvdgpLOqUDrr+e17GDdmd7eqew/od8IRTgBS4peac2Topnk/2Bakp8syEf7ku8XtCauCp5b2dmP0q3vDkGlplcqRTbky5UinuTKRPQBCjHnypUtm/SO9SWMps6RMfdziBdeR6eFN9AGwQRFmxd+Ky0oksTz5DIp2n6tFQRCr3CK7ImLIc8ECowsMwrnCQ+gU33v458T+H3gOIKXgOTLWQEAvw/5mlv8mlinAnhaJbJdzIiCAS4Bm3yMFC4QnGnM2H4jk7khDKNvvP569wI+lH2uH/0OHzmR3Y3QBPqh8MGeO8gjvCnUoJIfAnJo8cEV5TopHpBLJdLSUq3UZoPORMRrR8vqFZssmVKkA0tX7cw4dBLJZK69vb7EA3bLg6l1Rw/n4Wmi5kesqfuTrbtT1sfhb0jHtnPbt2zZvmMz/v/aHlvHg66gdXu4ba+rMfnjJ4R3f4tdHwpr7JF6o7E+Yk+Pj3eW2spKAjU1gQDUyLuiduM9tSN7iLazq13G5lug94dDwakEkzeMCwssx4f9qf0u25fRV1KoceF+XCRc42umH/vulyL7uK0Xgk2+08PjT5IuFl58lD4PFvTwHgBqQCZaK3XTdtLDclZUTI5+S5k2aJKD4+66hg09ibLyZM+Ayx0/OOJFI7ioaFCYpCeFryGcfTIDyvtbc7CBkbbIrPWNlZb1HiYvKg/0bPaV+7NHX2tthfugFpiaWorQADsDqLAY4Kp9LpnTuazf299h/kom8wJtDfXUNfStt1jW9zXUdgQcHSorxzCcVbV8RDdQC4ROpabb7a7u2c7OA90uJjY54x+JWCyRET8crdbISC4L0GVoJcxvF8WBH2qJlAgOIifD98+7gVa1H9oydwx9ZeEp9PCRI7a26VRqus02qodXab6T1enYTh5esfWCdFVf2hntlybi8URef4QJ1ur1tQGHympUKIxWlbJSV1ysq8xal1oWMHYI/BuGLKmgBzopH/FwmZc558gbIWhYUiUOASJhILJqeS8FbMW74e2e43Jv+eLxo0xGmBjQuUu/fdkzM7u3ft3J1FAHvJWQhStcCa/J5CW7LPGY9dCnF44hJ0rREpkkkVd4H5rgYjGOJ++1NNW1pFUpdNVqkamiVFUiZ0ROLUnrTwaVBKf/IZPZnn2pH30kzKhY/1ojz++oXvv1NN91dHRtgX8Xv2G+aS6e70V32n6VHUAPZq+ggusY6etclqImUz8bHGWazJmNWxrILEs+BHxKUTQ9j6+DJwzpOVAh4sEqcS97YBY9oOcXnkWHBtGs8M9NXx3wdzwebb0w6Ov7+7lN2sbd/mtIGT7eohqmk2+/jeZskfLm8i4321MZNaR6Bxw0SuHmGYg+tRQ9DXtzoiEIXZuz+5cjh+wvBb5X7eH8Bt43Vb32VMdK4JknSOAeujA7cEd4Hq/R1TqriprKexpCGy33Qk7Mkuw3Lx6gj4H9CojZv6RhsJrT8Gqr8BbELHeNpW9ZCfovFcv7DX5uu4tpS6eqGmNHtqWK1001brsYPZhYw/5vJvN07Te2egb+0aePdgzW+Vr29HnoUYw+07tdFvn6yl6WCTRYC9fr2kamOOJVeO872bP18XFVi2osUbWu3iqLFTfEBv1u+P2jDfoN6b0GykTZQG1E9V8sTs5dsm24t41SmKWkDb06uJfz7XQHvhrl4zObmtX+Xf5tF8LH43kB4ReoRPgEv0V68KnsbVyfEQ6i4+jVSO16bZOtPqUNaIKxNgtGMewbR8aW9z/Ayp9lh1Gw7Rz8GABVPELP0xJxXhkhk2QuLP+S8zm1gfRB9DCcP9+ZzgrPoM+yY7ivsmlzJDreVFHRNB6FY2W2m+4WTgzcVjojDfURh1LpiNQ3RJxKWpJIHI7HFykja9NqbayxjLWVltpY4U48/umnqKDQoJHLNYZCmY4cddQfASiJhlcAAAEAAAABCj3Y3oOPXw889SALA+gAAAAA0ablrQAAAADm5g3p/4H/CQO/A4kAAAAIAAIAAAAAAAB42mNgZGBgDvovxRDA/OJ/4//dzPtBIihAGQCiLAbLAHjaNcixCcIAEEDRL2LlAmIpVoJWdmpQiDaxERQljY2itZWgIGQZq+yVATJAfnHheNy/69QQ+vppp1wr/XVSqbF6WmqkgQodNdFUs+ht9DrcYre/hxZKlWjYrThz5cKbLxvufHjZBQlz76dyDmROyp6sAZ9hMfQAAAAAAAAAAAAxAFYAfACgAK0AwwDiAQcBGwE4AWEBkwG4AcoB3AHpAicCZAKbAr8DEwM5A10DdgOcA8sEBwQrBG4EkgS4BM0FAQU8BWcFjAW0Bd0GGQZhBpEGsQbeBzMHZAekB+cINwiHCMwJBglGCZwJ6Qo9eNpjYGRgYLBk+MIgxdDFwAPmIQAzAyMALL0B5HjanVNLbhNBEH32mE8CRChSdhFqRSxACkNsIItkFTAoRglBOEIBsZn4hxXHtsYeAgu2LDgBV+AESMACNoYTcAgOwIoF79X0kA+WIKg1M6+rq6tevaoBcB4jBMgVJojfF+Y8zuFCoeBxHlPBD48DdILXHhcQBk88PoGlILt7EvP5zP8U+vlXHp/GXL7u8QQe5yc9nsQoV/b4DEq5aY/P4hK+e3wOb/DA4yksYtbwNOPMAh9nRm/fvcQy3JeLX2e+bRkafvr84SfRUwy5+hhgCVe5esQNdNEk6vKkgzZqZhnwHdIao4VN3mvT4nDH+zlUiZpEe4jo06Al9TgcoU5LQlwnjomHjCTfKipY43fD5z8Yee1QhHlaHtrtAe3ycSiSmZ6smrSWrIaYfs95WuM+xA73R6vesxXSO8Iziy3fmB7prV3yS7Bt+cVIlTqUUcIt4jrjd6mKYw8a/CasWRo4dmiVSAzbVnGPpzEtfTKQNtJpl1blrFtlXe6cqSvmadx9u+K+IEqMRZO3IqLE4gxw2Wzi7bBiVUeM2uXZPfIvs5ZHpkgLV8g0ohIO943pjmYCd41her5qfRRz3ZFVHlWz6XzduKk3Da5lZlhhV24zrjNNpJ3e4pd26U+10vmIvA4t2w9N/XRO1DlVII1Slpnyf88WjlVg3c56Vv/BTo2bp+t8Fqzqm/Rr01OcSrSV+IcV+V3AtbFZ3O88RyfieN7K/f/MjpNZGvY5WfJp2d+h2a3ZRCluETeoWYoW/1F/zWCHS93NomYzr/8o9lMvz/1/Xd1WtS3jqbq2yUseG8y6yYwVbHFf4XkN4S+gKOoheNpjYGYAg/8VDFZAihHCQwAAKAABtgAA); }
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
@@ -142,25 +147,27 @@
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs_all(graph)</tspan></text>
 <path d="M24 64 L240 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="216" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">visited, order = set(), []</text>
-<rect x="24" y="96" width="216" height="130" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 떨어진 조각마다</tspan></text>
-<text x="34" y="134" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> v <tspan fill="#1f45d6">in</tspan> graph</text>
-<rect x="46" y="146" width="194" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M46 146 L181 194 L240 146" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="178" y="164" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v <tspan fill="#1f45d6">not</tspan> <tspan fill="#1f45d6">in</tspan> visited</text>
-<text x="52" y="189" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
-<text x="234" y="189" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
-<rect x="46" y="194" width="135" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M53 194 L53 226" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M174 194 L174 226" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="63" y="214" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs</tspan>(graph, v)</text>
-<rect x="181" y="194" width="59" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="210.5" cy="210" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M206 214.5 L215 205.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="24" y="226" width="216" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="246" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># DAG라면 위상 순서</tspan></text>
-<text x="34" y="264" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> order[::-<tspan fill="#8a5a00">1</tspan>]</text>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">global</tspan> visited, order</text>
+<rect x="24" y="96" width="216" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">visited, order = set(), []</text>
+<rect x="24" y="128" width="216" height="130" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 아직 방문하지 않은 정점마다</tspan></text>
+<text x="34" y="166" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> v <tspan fill="#1f45d6">in</tspan> graph</text>
+<rect x="46" y="178" width="194" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M46 178 L181 226 L240 178" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="178" y="196" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">v <tspan fill="#1f45d6">not</tspan> <tspan fill="#1f45d6">in</tspan> visited</text>
+<text x="52" y="221" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="234" y="221" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="46" y="226" width="135" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M53 226 L53 258" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M174 226 L174 258" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="63" y="246" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs</tspan>(graph, v)</text>
+<rect x="181" y="226" width="59" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="210.5" cy="242" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M206 246.5 L215 237.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="258" width="216" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="278" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># DAG라면 위상 순서</tspan></text>
+<text x="34" y="296" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> order[::-<tspan fill="#8a5a00">1</tspan>]</text>
 <text x="284" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
 <text x="284" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">dfs(graph, u)</tspan></text>
 <path d="M284 64 L500 64" fill="none" stroke="#5b77ad" stroke-width="1"/>

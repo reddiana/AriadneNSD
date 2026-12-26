@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="683" height="556" viewBox="0 0 683 556">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="683" height="588" viewBox="0 0 683 588">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="4" drawing-sha256="ea7ca4e6e4dad57d55f25a848a5469df71fe091446efb87bb4e504c4d2e05531"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="1a65181b96aaeadc60a3ffd37bb521fafa3fb0af4485bdbfceb58d41086ef97d"><![CDATA[
 {
   "format": "ariadne-nsd",
-  "version": 4,
+  "version": 5,
   "settings": {
     "textKind": "python",
     "theme": "default",
@@ -21,10 +21,20 @@
         {
           "id": "b1",
           "kind": "process",
-          "text": "maze = read_maze()"
+          "text": "global path, visited"
         },
         {
           "id": "b2",
+          "kind": "process",
+          "text": "path, visited = [], set()"
+        },
+        {
+          "id": "b3",
+          "kind": "process",
+          "text": "maze = read_maze()"
+        },
+        {
+          "id": "b4",
           "kind": "call",
           "target": {
             "kind": "local",
@@ -34,14 +44,14 @@
           "result": "found"
         },
         {
-          "id": "b3",
+          "id": "b5",
           "kind": "if",
           "text": "found",
           "yes": {
             "id": "r1",
             "body": [
               {
-                "id": "b4",
+                "id": "b6",
                 "kind": "process",
                 "text": "draw_thread(path)"
               }
@@ -51,7 +61,7 @@
             "id": "r2",
             "body": [
               {
-                "id": "b5",
+                "id": "b7",
                 "kind": "process",
                 "text": "print(\"no way out\")"
               }
@@ -68,14 +78,19 @@
       },
       "body": [
         {
-          "id": "b6",
+          "id": "b8",
           "kind": "if",
           "text": "p == maze.exit",
           "yes": {
             "id": "r3",
             "body": [
               {
-                "id": "b7",
+                "id": "b9",
+                "kind": "process",
+                "text": "path.append(p)"
+              },
+              {
+                "id": "b10",
                 "kind": "exit",
                 "text": "return True"
               }
@@ -83,31 +98,6 @@
           },
           "no": {
             "id": "r4",
-            "body": [
-              {
-                "id": "b8",
-                "kind": "process",
-                "text": ""
-              }
-            ]
-          }
-        },
-        {
-          "id": "b9",
-          "kind": "if",
-          "text": "maze.wall(p) or p in visited",
-          "yes": {
-            "id": "r5",
-            "body": [
-              {
-                "id": "b10",
-                "kind": "exit",
-                "text": "return False"
-              }
-            ]
-          },
-          "no": {
-            "id": "r6",
             "body": [
               {
                 "id": "b11",
@@ -119,21 +109,46 @@
         },
         {
           "id": "b12",
+          "kind": "if",
+          "text": "maze.wall(p) or p in visited",
+          "yes": {
+            "id": "r5",
+            "body": [
+              {
+                "id": "b13",
+                "kind": "exit",
+                "text": "return False"
+              }
+            ]
+          },
+          "no": {
+            "id": "r6",
+            "body": [
+              {
+                "id": "b14",
+                "kind": "process",
+                "text": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "b15",
           "kind": "process",
           "text": "visited.add(p)"
         },
         {
-          "id": "b13",
+          "id": "b16",
           "kind": "process",
           "text": "# unwind the thread\npath.append(p)"
         },
         {
-          "id": "b14",
+          "id": "b17",
           "kind": "while",
           "text": "for d in (N, E, S, W)",
           "body": [
             {
-              "id": "b15",
+              "id": "b18",
               "kind": "call",
               "target": {
                 "kind": "local",
@@ -143,14 +158,14 @@
               "result": "ok"
             },
             {
-              "id": "b16",
+              "id": "b19",
               "kind": "if",
               "text": "ok",
               "yes": {
                 "id": "r7",
                 "body": [
                   {
-                    "id": "b17",
+                    "id": "b20",
                     "kind": "exit",
                     "text": "return True"
                   }
@@ -160,7 +175,7 @@
                 "id": "r8",
                 "body": [
                   {
-                    "id": "b18",
+                    "id": "b21",
                     "kind": "process",
                     "text": ""
                   }
@@ -170,12 +185,12 @@
           ]
         },
         {
-          "id": "b19",
+          "id": "b22",
           "kind": "process",
           "text": "# wind it back\npath.pop()"
         },
         {
-          "id": "b20",
+          "id": "b23",
           "kind": "process",
           "text": "return False"
         }
@@ -192,7 +207,7 @@
     ]]></ans:document>
   </metadata>
   <style>
-    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
   </style>
   <rect width="100%" height="100%" fill="#ffffff"/>
   <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
@@ -200,71 +215,77 @@
 <text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">main()</tspan></text>
 <path d="M24 64 L299 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="24" y="64" width="275" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">maze = read_maze()</text>
-<rect x="24" y="96" width="275" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M31 96 L31 128" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M292 96 L292 128" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="41" y="116" font-size="13" fill="#151a22" xml:space="preserve">found ← <tspan font-weight="600">solve</tspan>(maze, maze.entrance)</text>
-<rect x="24" y="128" width="275" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M24 128 L155 176 L299 128" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="155" y="146" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">found</text>
-<text x="30" y="171" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="293" y="171" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="24" y="176" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="34" y="196" font-size="13" fill="#151a22" xml:space="preserve">draw_thread(path)</text>
-<rect x="155" y="176" width="144" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="165" y="196" font-size="13" fill="#151a22" xml:space="preserve">print(<tspan fill="#8a5a00">"no way out"</tspan>)</text>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">global</tspan> path, visited</text>
+<rect x="24" y="96" width="275" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">path, visited = [], set()</text>
+<rect x="24" y="128" width="275" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">maze = read_maze()</text>
+<rect x="24" y="160" width="275" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 160 L31 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M292 160 L292 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="180" font-size="13" fill="#151a22" xml:space="preserve">found ← <tspan font-weight="600">solve</tspan>(maze, maze.entrance)</text>
+<rect x="24" y="192" width="275" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 192 L155 240 L299 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="155" y="210" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">found</text>
+<text x="30" y="235" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="293" y="235" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="240" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="260" font-size="13" fill="#151a22" xml:space="preserve">draw_thread(path)</text>
+<rect x="155" y="240" width="144" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="165" y="260" font-size="13" fill="#151a22" xml:space="preserve">print(<tspan fill="#8a5a00">"no way out"</tspan>)</text>
 <text x="387" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
 <text x="387" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">solve(maze, p)</tspan></text>
 <path d="M387 64 L659 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
 <rect x="387" y="64" width="272" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M387 64 L569 112 L659 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="569" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">p == maze.exit</text>
+<path d="M387 64 L572 112 L659 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="572" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">p == maze.exit</text>
 <text x="393" y="107" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
 <text x="653" y="107" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="387" y="112" width="182" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M401 112 L387 128 L401 144" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="411" y="132" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">True</tspan></text>
-<rect x="569" y="112" width="90" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="614" cy="128" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M609.5 132.5 L618.5 123.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="387" y="144" width="272" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M387 144 L573 192 L659 144" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="558" y="162" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">maze.wall(p) <tspan fill="#1f45d6">or</tspan> p <tspan fill="#1f45d6">in</tspan> visited</text>
-<text x="393" y="187" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="653" y="187" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="387" y="192" width="186" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M401 192 L387 208 L401 224" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="411" y="212" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">False</tspan></text>
-<rect x="573" y="192" width="86" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="616" cy="208" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M611.5 212.5 L620.5 203.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="387" y="224" width="272" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="397" y="244" font-size="13" fill="#151a22" xml:space="preserve">visited.add(p)</text>
-<rect x="387" y="256" width="272" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="397" y="276" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># unwind the thread</tspan></text>
-<text x="397" y="294" font-size="13" fill="#151a22" xml:space="preserve">path.append(p)</text>
-<rect x="387" y="306" width="272" height="144" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="397" y="326" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> d <tspan fill="#1f45d6">in</tspan> (N, E, S, W)</text>
-<rect x="409" y="338" width="250" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M416 338 L416 370" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M652 338 L652 370" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="426" y="358" font-size="13" fill="#151a22" xml:space="preserve">ok ← <tspan font-weight="600">solve</tspan>(maze, p + d)</text>
-<rect x="409" y="370" width="250" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M409 370 L577 418 L659 370" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="577" y="388" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">ok</text>
-<text x="415" y="413" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="653" y="413" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="409" y="418" width="168" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M423 418 L409 434 L423 450" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="433" y="438" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">True</tspan></text>
-<rect x="577" y="418" width="82" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="618" cy="434" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M613.5 438.5 L622.5 429.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="387" y="450" width="272" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="397" y="470" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># wind it back</tspan></text>
-<text x="397" y="488" font-size="13" fill="#151a22" xml:space="preserve">path.pop()</text>
-<rect x="387" y="500" width="272" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="397" y="520" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">False</tspan></text>
+<rect x="387" y="112" width="185" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="397" y="132" font-size="13" fill="#151a22" xml:space="preserve">path.append(p)</text>
+<rect x="387" y="144" width="185" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M401 144 L387 160 L401 176" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="411" y="164" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">True</tspan></text>
+<rect x="572" y="112" width="87" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="615.5" cy="144" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M611 148.5 L620 139.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="387" y="176" width="272" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M387 176 L573 224 L659 176" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="558" y="194" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">maze.wall(p) <tspan fill="#1f45d6">or</tspan> p <tspan fill="#1f45d6">in</tspan> visited</text>
+<text x="393" y="219" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="653" y="219" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="387" y="224" width="186" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M401 224 L387 240 L401 256" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="411" y="244" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">False</tspan></text>
+<rect x="573" y="224" width="86" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="616" cy="240" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M611.5 244.5 L620.5 235.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="387" y="256" width="272" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="397" y="276" font-size="13" fill="#151a22" xml:space="preserve">visited.add(p)</text>
+<rect x="387" y="288" width="272" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="397" y="308" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># unwind the thread</tspan></text>
+<text x="397" y="326" font-size="13" fill="#151a22" xml:space="preserve">path.append(p)</text>
+<rect x="387" y="338" width="272" height="144" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="397" y="358" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> d <tspan fill="#1f45d6">in</tspan> (N, E, S, W)</text>
+<rect x="409" y="370" width="250" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M416 370 L416 402" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M652 370 L652 402" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="426" y="390" font-size="13" fill="#151a22" xml:space="preserve">ok ← <tspan font-weight="600">solve</tspan>(maze, p + d)</text>
+<rect x="409" y="402" width="250" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M409 402 L577 450 L659 402" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="577" y="420" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">ok</text>
+<text x="415" y="445" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="653" y="445" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="409" y="450" width="168" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M423 450 L409 466 L423 482" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="433" y="470" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">True</tspan></text>
+<rect x="577" y="450" width="82" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="618" cy="466" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M613.5 470.5 L622.5 461.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="387" y="482" width="272" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="397" y="502" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># wind it back</tspan></text>
+<text x="397" y="520" font-size="13" fill="#151a22" xml:space="preserve">path.pop()</text>
+<rect x="387" y="532" width="272" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="397" y="552" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">False</tspan></text>
 </g>
 </svg>

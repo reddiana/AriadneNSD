@@ -24,17 +24,23 @@ const ko: ReadonlyArray<DiagramSpec> = [
         ['커피', ['값 = 1,200원']],
         ['녹차', ['값 = 1,000원']],
         ['생수', ['값 = 800원']],
-        ['default', ['알림음을 낸다', '끝낸다']],
+        ['default', ['알림음을 낸다', ['exit', '끝낸다']]],
       ],
     ],
+    ['if', '품절인가?', ['"품절"을 보인다', ['exit', '끝낸다']], ['']],
     [
       'if',
       '잔액 ≥ 값?',
       [
         '음료를 내보낸다',
         '잔액에서 값을 뺀다',
-        ['while', '잔액 > 0', ['가장 큰 동전으로 거스름을 낸다', '잔액에서 그 동전의 값을 뺀다']],
+        [
+          'while',
+          '잔액 > 0',
+          ['잔액 이하의 가장 큰 동전으로 거스름을 낸다', '잔액에서 그 동전의 값을 뺀다'],
+        ],
         '화면을 처음으로 되돌린다',
+        ['call', '살 수 있는 음료에 불을 켠다'],
       ],
       ['"잔액이 모자랍니다"를 보인다'],
     ],
@@ -70,9 +76,10 @@ const en: ReadonlyArray<DiagramSpec> = [
         ['Coffee', ['price = $1.20']],
         ['Green tea', ['price = $1.00']],
         ['Water', ['price = $0.80']],
-        ['default', ['Beep', 'Stop']],
+        ['default', ['Beep', ['exit', 'Stop']]],
       ],
     ],
+    ['if', 'Sold out?', ['Show "Sold out"', ['exit', 'Stop']], ['']],
     [
       'if',
       'balance ≥ price?',
@@ -82,9 +89,13 @@ const en: ReadonlyArray<DiagramSpec> = [
         [
           'while',
           'balance > 0',
-          ['Give change with the largest coin', "Subtract that coin's value from the balance"],
+          [
+            'Give change with the largest coin that fits the balance',
+            "Subtract that coin's value from the balance",
+          ],
         ],
         'Reset the display',
+        ['call', 'Light up the drinks you can buy'],
       ],
       ['Show "Not enough money"'],
     ],
@@ -103,11 +114,11 @@ const de: ReadonlyArray<DiagramSpec> = [
     'Münzart erkennen',
     [
       'if',
-      'Münze angenommen?',
+      'Gültige Münze?',
       [
         'Wert der Münze zum Guthaben addieren',
         'Guthaben auf dem Display anzeigen',
-        ['call', 'Kaufbare Getränke beleuchten'],
+        ['call', 'Tasten der kaufbaren Getränke beleuchten'],
       ],
       ['Münze in den Rückgabeschacht ausgeben'],
     ],
@@ -120,9 +131,10 @@ const de: ReadonlyArray<DiagramSpec> = [
         ['Kaffee', ['Preis = 1,20 €']],
         ['Grüner Tee', ['Preis = 1,00 €']],
         ['Wasser', ['Preis = 0,80 €']],
-        ['default', ['Signalton ausgeben', 'Beenden']],
+        ['default', ['Signalton ausgeben', ['exit', 'Beenden']]],
       ],
     ],
+    ['if', 'Ausverkauft?', ['„Ausverkauft“ anzeigen', ['exit', 'Beenden']], ['']],
     [
       'if',
       'Guthaben ≥ Preis?',
@@ -132,14 +144,18 @@ const de: ReadonlyArray<DiagramSpec> = [
         [
           'while',
           'Guthaben > 0',
-          ['Wechselgeld mit der größten Münze ausgeben', 'Wert dieser Münze vom Guthaben abziehen'],
+          [
+            'Größte passende Münze als Wechselgeld ausgeben',
+            'Wert dieser Münze vom Guthaben abziehen',
+          ],
         ],
         'Display zurücksetzen',
+        ['call', 'Tasten der kaufbaren Getränke beleuchten'],
       ],
       ['„Guthaben reicht nicht“ anzeigen'],
     ],
   ]),
-  method('Kaufbare Getränke beleuchten', [
+  method('Tasten der kaufbaren Getränke beleuchten', [
     [
       'while',
       'Für jede Taste',

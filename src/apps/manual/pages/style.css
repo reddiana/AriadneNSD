@@ -175,7 +175,9 @@ a {
 .pair img,
 .wide img {
   display: block;
-  max-width: 100%;
+  /* The width is the picture's own; the border (2px) comes on top. */
+  box-sizing: content-box;
+  max-width: calc(100% - 2px);
   height: auto;
   border: 1px solid var(--line);
   border-radius: 6px;

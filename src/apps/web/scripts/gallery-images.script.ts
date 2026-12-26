@@ -1,6 +1,6 @@
 // The algorithm gallery's pictures and links, for the gallery page to come: for each gallery entry
 // and screen language, the diagram saved as the web app saves it (.ns.svg, header shape "title")
-// and a share link that opens it on the site, made by the app's own share link code (R-WEB-05).
+// (a wide one arranged in rows, arrange-gallery.ts) and a share link that opens it on the site, made by the app's own share link code (R-WEB-05).
 // `gallery.json` lists them with the shelf, the names, the one-line summary and, for the classroom
 // examples, a few sentences on how they work. Run again when the gallery or the drawing changes,
 // then commit:
@@ -15,6 +15,7 @@ import { it } from 'vitest';
 
 import { siteAddress } from '../src/files/pasted-document';
 import { browserDeflate, shareLinkUrl, writeShareLink } from '../src/files/share-link';
+import { fitGalleryFrame } from './arrange-gallery';
 
 const outDir = new URL('../../gallery/generated/', import.meta.url);
 
@@ -32,7 +33,7 @@ it('writes the gallery images and links', { timeout: 120_000 }, async () => {
     const links: Record<string, string> = {};
     const sizes: Record<string, { width: number; height: number }> = {};
     for (const locale of locales) {
-      const doc = entry.build({ headStyle: 'title', locale });
+      const doc = fitGalleryFrame(entry.build({ headStyle: 'title', locale }));
       const rendering = renderDoc(doc);
       const file = assembleSvgFile({
         doc,

@@ -14,6 +14,7 @@ type NQueensWords = {
 function nQueensWith(words: NQueensWords): ReadonlyArray<DiagramSpec> {
   return [
     event('main()', [
+      'global n, board, solutions, cols, diag1, diag2',
       'n = 8',
       'board, solutions = [], []',
       'cols, diag1, diag2 = set(), set(), set()',
