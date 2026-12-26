@@ -201,10 +201,13 @@ describe('keys and focus around a drag', () => {
       const to = drag.start(made);
       const selection = made.engine.session.state.selection;
       const drawn = diagramBox(made);
+      const cursors = cursorsOf(made);
+      expect(cursors, drag.name).not.toEqual([]);
       for (const [name, code] of otherKeys) {
         key(made, name, code);
       }
       expect(diagramBox(made), drag.name).toEqual(drawn);
+      expect(cursorsOf(made), drag.name).toEqual(cursors);
       expect(made.engine.content(), drag.name).toBe(before);
       expect(made.engine.session.state.selection, drag.name).toBe(selection);
       expect(made.engine.session.chrome().pendingKeys, drag.name).toBeNull();

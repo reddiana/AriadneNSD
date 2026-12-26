@@ -4,7 +4,9 @@ import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { proc } from '../engine-test-support';
+import type { PlacesAnswer, PlacesHost } from './places-modal';
 import { closeEditors, found, openEditor } from './real-editor-support';
+import { fakeEngine, renderApp } from './test-support';
 
 afterEach(() => {
   closeEditors();
@@ -15,6 +17,33 @@ function onB() {
   editor.keys('j', 'j');
   expect(editor.selected()).toEqual(['b']);
   return editor;
+}
+
+/** A shell that is asking where to open. */
+function openPlaces() {
+  const answers: PlacesAnswer[] = [];
+  const done = () => Promise.resolve();
+  const host: PlacesHost = {
+    request: () => ({
+      id: 1,
+      mode: 'open',
+      side: 'computer',
+      name: '',
+      currentKey: null,
+      isDownload: false,
+    }),
+    onRequest: () => () => undefined,
+    answer: (value) => {
+      answers.push(value);
+    },
+    documents: () => Promise.resolve([]),
+    rename: done,
+    exportDocument: done,
+    remove: done,
+    exportAll: done,
+    importFiles: done,
+  };
+  return { host, answers };
 }
 
 /** A press inside keeps the popup, a press on the page outside closes it. */
@@ -83,5 +112,16 @@ describe('a press outside a popup', () => {
       fireEvent.pointerDown(found(backdrop()));
     });
     expect(screen.queryByRole('dialog')).not.toBeNull();
+
+    // The open · save modal closes by its backdrop too, not by a press inside.
+    closeEditors();
+    const { host, answers } = openPlaces();
+    renderApp(fakeEngine([]), { places: host });
+    fireEvent.pointerDown(screen.getByRole('dialog'));
+    expect(answers).toEqual([]);
+    act(() => {
+      fireEvent.pointerDown(found(backdrop()));
+    });
+    expect(answers).toEqual([null]);
   });
 });

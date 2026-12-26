@@ -4,9 +4,10 @@
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { proc, whileBlock } from '../engine-test-support';
+import { moveHandleZone } from '../dom/move-drag';
+import { branch, ifBlock, proc, whileBlock } from '../engine-test-support';
 import type { RealEditor } from './real-editor-support';
-import { closeEditors, openEditor } from './real-editor-support';
+import { closeEditors, found, openEditor } from './real-editor-support';
 
 afterEach(() => {
   closeEditors();
@@ -104,11 +105,39 @@ describe('Esc per state (interaction rules, state table)', () => {
     editor.press('F10', { shiftKey: true });
     closeByEsc('context menu', () => menu('Context menu'));
 
+    // Also when what had the focus is gone.
+    editor.press('F10', { shiftKey: true });
+    act(() => {
+      (document.activeElement as HTMLElement).blur();
+    });
+    closeByEsc('context menu without focus', () => menu('Context menu'));
+
     editor.press('p', { ctrlKey: true, shiftKey: true });
     closeByEsc('command palette', () => screen.queryByRole('combobox'));
 
     editor.run('block.insert.call');
     closeByEsc('picker menu', () => screen.queryByRole('menu'));
+
+    // A submenu of the context menu (a branch label has one): the submenu first.
+    closeEditors();
+    const labelled = openEditor([ifBlock('i', branch('t', [proc('b')]), branch('f', [proc('c')]))]);
+    labelled.keys('j', 'j', 'k');
+    const label = labelled.handle.state().selection;
+    expect(label?.kind).toBe('branchLabel');
+    labelled.press('F10', { shiftKey: true });
+    const opener = found(
+      menu('Context menu')?.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]'),
+    );
+    opener.focus();
+    labelled.press('ArrowRight');
+    expect(opener.getAttribute('aria-expanded')).toBe('true');
+    labelled.press('Escape');
+    expect(opener.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(opener);
+    labelled.press('Escape');
+    expect(menu('Context menu')).toBeNull();
+    expect(labelled.handle.state().selection).toBe(label);
+    expect(labelled.isOnCanvas()).toBe(true);
   });
 
   it('T-3605 · UX O5: one Esc cancels each modal and goes no further: the selection stays and the keys return', async () => {
@@ -143,5 +172,80 @@ describe('Esc per state (interaction rules, state table)', () => {
     // Esc is no answer, not "Cancel" (null, not false).
     await expect(answer).resolves.toBeNull();
     expect(editor.handle.state().doc.content).toBe(before);
+  });
+
+  it('T-3606 · R-EDIT-05: while blocks or a new block icon are dragged, Esc cancels the drag only', () => {
+    const drags: ReadonlyArray<
+      readonly [string, (editor: RealEditor, to: PointerEventInit) => void]
+    > = [
+      [
+        'blocks',
+        (editor, to) => {
+          const from = found(editor.handle.state().layout.boxes.get('b'));
+          const at = { clientX: from.x + from.width / 2, clientY: from.y + from.height / 2 };
+          fireEvent.pointerDown(editor.canvas, { ...at, button: 0, pointerId: 1 });
+          fireEvent.pointerMove(editor.canvas, { ...to, pointerId: 1 });
+        },
+      ],
+      [
+        'a new block icon',
+        (editor, to) => {
+          editor.handle.startBlockDrag('while', new PointerEvent('pointerdown', to));
+        },
+      ],
+    ];
+    for (const [name, start] of drags) {
+      const editor = onB();
+      const before = editor.handle.state().doc.content;
+      const z = found(editor.handle.state().layout.boxes.get('z'));
+      const to = { clientX: z.x + z.width / 2, clientY: z.y + z.height / 2 };
+      act(() => {
+        start(editor, to);
+      });
+      expect(editor.canvas.classList.contains('ans-is-dragging'), name).toBe(true);
+      editor.press('Escape');
+      expect(editor.canvas.classList.contains('ans-is-dragging'), name).toBe(false);
+      expect(editor.selected(), name).toEqual(['b']);
+      expect(editor.handle.state().doc.content, name).toBe(before);
+      expect(editor.isOnCanvas(), name).toBe(true);
+      closeEditors();
+    }
+  });
+
+  it('T-3607 · UX DG1 · UX LT3: while a diagram or its width is dragged, Esc cancels the drag only', () => {
+    for (const handle of ['grip', 'width'] as const) {
+      const editor = onB();
+      const before = editor.handle.state().doc.content;
+      const box = () => found(editor.handle.state().layout.diagrams[0]?.box);
+      const drawn = box();
+      const zone = moveHandleZone(drawn);
+      const from =
+        handle === 'grip'
+          ? { x: zone.x + zone.width / 2, y: zone.y + zone.height / 2 }
+          : { x: drawn.x + drawn.width, y: drawn.y + drawn.height / 2 };
+      const to = { clientX: from.x + 120, clientY: from.y + 80, pointerId: 1 };
+      act(() => {
+        fireEvent.pointerDown(editor.canvas, {
+          clientX: from.x,
+          clientY: from.y,
+          button: 0,
+          pointerId: 1,
+        });
+        fireEvent.pointerMove(editor.canvas, to);
+      });
+      // A lone diagram is drawn in the same place wherever it is put: ask the cursor.
+      const isHeld = (): boolean =>
+        handle === 'grip'
+          ? editor.canvas.classList.contains('ans-is-moving')
+          : box().width !== drawn.width;
+      expect(isHeld(), handle).toBe(true);
+      editor.press('Escape');
+      expect(isHeld(), handle).toBe(false);
+      act(() => {
+        fireEvent.pointerUp(editor.canvas, to);
+      });
+      expect(editor.handle.state().doc.content, handle).toBe(before);
+      expect(editor.selected(), handle).toEqual(['b']);
+    }
   });
 });

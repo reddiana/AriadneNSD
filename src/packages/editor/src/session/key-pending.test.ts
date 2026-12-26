@@ -21,7 +21,12 @@ describe('two-key wait and Esc', () => {
     const later = (ms: number): void => {
       vi.advanceTimersByTime(ms);
     };
-    const isShown = (): boolean => editor.handle.chromeState().isKeyHintShown;
+    // What the UI was last told, so a hint that appears without telling counts as not shown.
+    let shown = false;
+    editor.handle.onChromeState(() => {
+      shown = editor.handle.chromeState().isKeyHintShown;
+    });
+    const isShown = (): boolean => shown;
 
     // Ended by Esc, by the second key and by leaving the diagram.
     const endings = [
@@ -66,6 +71,9 @@ describe('two-key wait and Esc', () => {
     expect(editor.notice()).toBe('notice.escAgain');
     editor.press('Escape');
     expect(editor.handle.state().selection).toBeNull();
+    // After clearing, the count starts again too.
+    editor.keys('j', 'Escape');
+    expect(editor.selected()).toEqual(['w', 'z']);
   });
 
   it('T-3619 · R-EDIT-04: V starts and ends a range as v does', () => {
@@ -96,5 +104,19 @@ describe('two-key wait and Esc', () => {
     expect(editor.notice()).toBe('notice.escParentAgain');
     editor.press('Escape');
     expect(editor.selected()).toEqual(['w']);
+
+    // Another key in between: the next Esc goes out again.
+    editor.keys('j', 'Enter', 'Escape', 'j');
+    expect(editor.selected()).toEqual(['c']);
+    editor.press('Escape');
+    expect(editor.selected()).toEqual(['w']);
+    closeEditors();
+
+    // Ending an edit also starts "Esc twice" again (one block: nothing holds it).
+    const single = openEditor([proc('a')]);
+    single.keys('j', 'Escape');
+    expect(single.notice()).toBe('notice.escAgain');
+    single.keys('Enter', 'Escape', 'Escape');
+    expect(single.selected()).toEqual(['a']);
   });
 });
