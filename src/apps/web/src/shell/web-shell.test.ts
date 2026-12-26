@@ -1540,6 +1540,18 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     );
   });
 
+  it('T-3658 · UX BS1: Open… remembers "Files on This Computer" after this browser was used', async () => {
+    vi.mocked(chooseFileWithInput).mockResolvedValue(null);
+    const { shell, editor, settings, placeRequests } = setup();
+    await shell.start(editor);
+    settings.set(placeSideKey, 'browser');
+    await shell.openFromPicker();
+    expect(placeRequests[0]).toMatchObject({ side: 'browser' });
+    expect(chooseFileWithInput).toHaveBeenCalledTimes(1);
+    await shell.openFromPicker();
+    expect(placeRequests[1]).toMatchObject({ side: 'computer' });
+  });
+
   it('T-0948 · UX BS3: renames a document, also the open one and its recent entry', async () => {
     const db = memoryDb();
     await db.putDocument(browserDocument('b1', 'Merge Sort'));

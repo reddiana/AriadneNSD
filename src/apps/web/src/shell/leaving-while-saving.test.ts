@@ -142,7 +142,8 @@ function slowDb(): BrowserDb {
   return Object.fromEntries(later) as BrowserDb;
 }
 
-function setup(fragment?: string, db = memoryDb()) {
+/** `heldKey`: a document another tab answers that it is editing. */
+function setup(fragment?: string, db = memoryDb(), heldKey?: string) {
   const clock = manualClock();
   const fonts = gate();
   const lockAnswer = gate();
@@ -156,7 +157,12 @@ function setup(fragment?: string, db = memoryDb()) {
     locale: 'en',
     canWriteInPlace: true,
     channel: {
-      postMessage: (message) => posted.push(message),
+      postMessage: (message) => {
+        posted.push(message);
+        if (message.type === 'who' && message.key === heldKey) {
+          hear({ data: { type: 'mine', key: heldKey, from: 'other tab' } });
+        }
+      },
       addEventListener: (_type, listener) => {
         hear = listener;
       },
@@ -522,6 +528,149 @@ describe('another document opens while one is being saved (BUG-27)', () => {
     await settle();
     expect(editor.status()).toMatchObject({ name: 'a.ns.svg', dirty: true });
     expect(editor.snapshot()).toBe(latest);
+  });
+});
+
+describe('what a save leaves alone once its document is left, or Save As replaces another', () => {
+  /** A document "Mine" in this browser with a backup of its own, put in after the start. */
+  async function putMine(db: BrowserDb): Promise<void> {
+    const text = savedFile('Mine');
+    await db.putDocument({ key: 'mine', name: 'Mine', text, savedAt: 1, size: text.length });
+    const snapshot = serializeModelJson(headed('Stale'));
+    await db.putBackup({ key: 'mine', name: 'Mine', snapshot, savedAt: 1 });
+  }
+
+  /** Save As "Mine" in this browser, and yes to "Replace it?". */
+  async function replaceMine(context: ReturnType<typeof setup>): Promise<void> {
+    context.shell.places.answer({ kind: 'save', name: 'Mine' });
+    await settle();
+    expect(context.editor.chromeState().dialog?.message).toContain('“Mine” already exists');
+    context.editor.chromeState().dialog?.answer('');
+    await settle();
+  }
+
+  it('T-3653 · BUG-27: another document that opens while auto save asks for permission is not written', async () => {
+    const { start, open, edit, editor, clock } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const b = fileOf('b.ns.svg', savedFile('B'));
+    const permission = gate();
+    const asked = vi.fn(async () => {
+      await permission.wait();
+      return 'granted';
+    });
+    Object.assign(a.handle, { queryPermission: asked });
+    await start();
+    await open(a);
+    edit();
+    permission.hold();
+    clock.advance(autosaveDelay);
+    await settle();
+    expect(asked).toHaveBeenCalled();
+    await open(b);
+    permission.release();
+    await settle();
+    expect([a.state.writes, b.state.writes]).toEqual([0, 0]);
+    expect(editor.status()).toMatchObject({ name: 'b.ns.svg', dirty: false });
+  });
+
+  it('T-3654 · BUG-27: an auto save denied after its document was left says nothing about the open one', async () => {
+    const { start, open, edit, editor, clock, fonts } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const b = fileOf('b.ns.svg', savedFile('B'));
+    const createWritable = vi.fn(() => Promise.reject(new DOMException('lost', 'NotAllowedError')));
+    Object.assign(a.handle, { createWritable });
+    await start();
+    await open(a);
+    edit();
+    fonts.hold();
+    clock.advance(autosaveDelay);
+    await settle();
+    await open(b);
+    fonts.release();
+    await settle();
+    expect(createWritable).toHaveBeenCalledTimes(1);
+    // The shell's own notice: it would be read as being about b.
+    expect(editor.chromeState().notice?.message).not.toEqual(
+      expect.stringContaining('Auto save stopped'),
+    );
+    expect(editor.status().name).toBe('b.ns.svg');
+  });
+
+  it('T-3655 · R-WEB-09: Save As over a browser document drops the backup that document had', async () => {
+    const context = setup();
+    const { start, open, editor, db } = context;
+    await start();
+    await open(fileOf('a.ns.svg', savedFile('A')));
+    await putMine(db);
+    editor.commands.run('file.saveAs');
+    await settle();
+    await replaceMine(context);
+    expect(editor.status()).toMatchObject({ name: 'Mine', place: 'browser', dirty: false });
+    expect(gist((await db.document('mine'))?.text ?? '')).toBe('A process');
+    expect(await db.backups()).toEqual([]);
+  });
+
+  it('T-3656 · BUG-27: Save As that ends after leaving drops the replaced document’s old backup, not one in use', async () => {
+    // Left for another file: the backup of the replaced document is out of date.
+    const left = setup();
+    await left.start();
+    await left.open(fileOf('a.ns.svg', savedFile('A')));
+    await putMine(left.db);
+    left.fonts.hold();
+    left.editor.commands.run('file.saveAs');
+    await settle();
+    await left.open(fileOf('b.ns.svg', savedFile('B')));
+    left.fonts.release();
+    await settle();
+    await replaceMine(left);
+    expect(await left.db.backups()).toEqual([]);
+    expect((await left.db.recentFiles())[0]?.name).toBe('Mine');
+    // Left for the very document that gets replaced: its backup holds what is on the screen.
+    const opened = setup();
+    const { shell, editor, db, fonts, clock, edit } = opened;
+    await opened.start();
+    await opened.open(fileOf('a.ns.svg', savedFile('A')));
+    const text = savedFile('Mine');
+    await db.putDocument({ key: 'mine', name: 'Mine', text, savedAt: 1, size: text.length });
+    fonts.hold();
+    editor.commands.run('file.saveAs');
+    await settle();
+    const opening = shell.openFromPicker();
+    await settle();
+    shell.places.answer({ kind: 'open', key: 'mine' });
+    await opening;
+    await settle();
+    expect(editor.status().name).toBe('Mine');
+    edit();
+    const latest = editor.snapshot();
+    clock.advance(backupDelay);
+    fonts.release();
+    await settle();
+    await replaceMine(opened);
+    expect((await db.backups()).map(({ snapshot }) => snapshot)).toEqual([latest]);
+  });
+
+  it('T-3657 · UX RO1: leaving a read-only new document with restored changes asks and says nothing', async () => {
+    const db = memoryDb();
+    await db.putBackup({
+      key: 'held',
+      name: 'held.ns.svg',
+      snapshot: serializeModelJson(headed('Held')),
+      savedAt: 1,
+    });
+    // Another tab holds the document of that backup.
+    const second = setup(undefined, db, 'held');
+    const starting = second.start();
+    await settle();
+    second.editor.chromeState().dialog?.answer('');
+    await starting;
+    await settle();
+    expect(second.editor.status()).toMatchObject({ readOnly: true, dirty: true });
+    await second.shell.newDocument();
+    await settle();
+    expect(second.editor.chromeState().dialog).toBeNull();
+    expect(second.editor.status()).toMatchObject({ name: 'Untitled.ns.svg', readOnly: false });
+    expect(second.editor.chromeState().notice).toBeNull();
   });
 });
 
