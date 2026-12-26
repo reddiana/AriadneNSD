@@ -206,7 +206,7 @@ AriadneNSD의 앱 셋은 따로 설치하고 따로 실행하는 프로그램입
 | 폴더 | 뜻 | Java에 빗대면 |
 | --- | --- | --- |
 | `packages/` | **여러 앱이 함께 쓰는 라이브러리.** 혼자서는 실행되지 않고 `apps/` · `skills/`가 가져다 쓴다. npm 패키지 이름은 `@ariadne-nsd/…` | Maven 멀티 모듈의 공통 라이브러리 모듈 |
-| `apps/` | **배포하는 프로그램.** 배포 대상(셸)마다 하나. 사이트의 정적 페이지를 만드는 빌드 스크립트(`manual` · `gallery`)도 여기 | 실행 jar · war 모듈 |
+| `apps/` | **배포하는 프로그램.** 배포 대상(셸)마다 하나. 사이트의 정적 페이지를 만드는 빌드 스크립트(`manual` · `gallery` · `tutorial`)도 여기 | 실행 jar · war 모듈 |
 | `skills/` | **Claude skill.** 셸이 아니라 명령줄 스크립트 하나로 빌드되는 배포 단위 | 실행 jar 모듈(CLI) |
 
 `apps` · `packages`라는 폴더 이름은 JavaScript 모노레포의 관례입니다. 이 장의 `packages/…` · `apps/…`는 `src/`에서 본 경로입니다.
@@ -226,11 +226,12 @@ flowchart LR
     obsidian["obsidian/<br/>Obsidian 플러그인"]
     manual["manual/<br/>사용법 페이지"]
     gallery["gallery/<br/>알고리즘 갤러리 페이지"]
+    tutorial["tutorial/<br/>튜토리얼 · Structorizer 대안 페이지"]
     later["desktop/ · confluence/<br/>vscode/ · intellij/"]
     skill["ariadne-nsd/<br/>Claude skill (셸이 아님)"]
     src --> pkgs & apps & skills & scripts & lint
     pkgs --> fonts & core & editor
-    apps --> web & obsidian & manual & gallery & later
+    apps --> web & obsidian & manual & gallery & tutorial & later
     skills --> skill
 ```
 
@@ -241,6 +242,7 @@ flowchart LR
 - `core` 안: `src/`의 모듈 폴더(아래 4.1의 표), PDF 작성기의 따로 된 진입점 `pdf/`(`@ariadne-nsd/core/pdf`, 쓸 때 로드함 → [[0045-export-pipeline|ADR-0045]]), Structorizer `.nsd` 읽기 · 쓰기의 따로 된 진입점 `nsd/`(`@ariadne-nsd/core/nsd`, 같은 까닭 → [[0061-first-download-only-what-first-screen-needs|ADR-0061]]), 골든 파일 `golden/`(저장되는 SVG의 기대값), 모델 JSON의 스키마 `schema/`, 파일을 읽는 Node 전용 테스트(골든 파일 등) `node/`. 테스트는 소스 옆의 `*.test.ts`.
 - `fonts` 안: 순수 함수 `src/`, 브라우저에서 wasm을 받는 서브세터 `browser/`, 파일에서 글꼴을 읽는 Node용 `node/`, 글꼴 파일과 화면 글꼴 슬라이스 `assets/`.
 - `apps/manual` · `apps/gallery`는 셸이 아니라 사이트에 올리는 정적 페이지(`/manual/` · `/gallery/`)를 만드는 빌드 스크립트입니다. 다른 패키지를 import하지 않고, 웹 앱의 스크립트가 만들어 둔 그림 · 키 표(`generated/`)를 읽습니다.
+- `apps/tutorial`도 정적 페이지를 만드는 빌드 스크립트입니다. 구조도 튜토리얼(`/tutorial/`)과 Structorizer 대안 페이지(`/structorizer-alternative/`)를 만듭니다.
 
 `core`는 패키지 하나이고, 4.1 표의 모듈은 `core` 패키지 안의 폴더입니다(저장소에서는 `src/packages/core/src/model/` …). 나중의 대상(데스크톱, Confluence, IDE 플러그인)은 만들 때 `apps/` 아래에 폴더를 더합니다. 테스트 파일과 골든 파일의 위치는 [[02-test-architecture]], 빌드 도구는 [[0038-build-and-test-tools|ADR-0038]]에 있습니다.
 
@@ -417,6 +419,7 @@ UML 컴포넌트 · 인터페이스 그림입니다(Mermaid에 컴포넌트 다�
 
 - 의존은 4.1 그림의 화살표 방향으로만 흐른다(단방향, 순환 없음). `core`는 `editor`와 셸을 모른다. 패키지 사이의 방향은 CI의 import 검사(`src/.dependency-cruiser.cjs`)가 지킨다([[0036-code-layout|ADR-0036]]). `core` 안의 모듈 폴더 사이는 지금 순환만 차단한다(같은 설정의 `no-circular`).
 
+- 그 밖의 import 규칙(`core`의 Node 내장 모듈, 앱 사이의 import, 다른 패키지의 `index.ts`를 거치지 않는 import 금지 등)은 [[07-coding-guide#1.5 dependency-cruiser]]에 있다.
 - `skills/ariadne-nsd`는 `core` · `fonts`와 웹 셸의 공유 링크 모듈(`apps/web/src/files/share-link.ts`)만 가져온다. `editor`와 다른 셸 코드는 가져오지 않는다(dependency-cruiser `skill-is-not-a-shell` → [[07-claude-skill#4. 앱과 공유하는 코드]]).
 - `core`와 `fonts`는 **DOM과 브라우저 API에 의존하지 않는다.** Node에서 그대로 실행하고 테스트한다.
 - 텍스트 폭은 `core`가 `fonts`의 advance 폭 테이블로 직접 계산한다. 브라우저의 텍스트 측정 API(Canvas `measureText` 등)를 쓰지 않는다. → [[0026-bundled-font-metrics|ADR-0026]]
@@ -441,7 +444,10 @@ classDiagram
     Settings : locale 그림 문구의 언어
     Settings : theme 테마
     Settings : headStyle 헤더 모양
+    Settings : textOutlines? 텍스트를 외곽선으로 저장
     class Diagram["Diagram (다이어그램)"]
+    Diagram : width? 정한 폭
+    Diagram : position? 끌어 놓은 자리
     class Head["Head (헤더)"]
     Head : kind event | method
     Head : text
@@ -511,7 +517,7 @@ UML 클래스 다이어그램입니다. 채운 마름모(`*--`)는 **합성**(�
 
 | | 내용 (`Content`) | 뷰 상태 (`View`) |
 | --- | --- | --- |
-| 무엇 | 블록, 텍스트, 구조, 접기 영역과 그 이름, 헤더와 종류, 다이어그램의 순서, 문서 설정(블록 텍스트의 언어, 그림 문구의 언어, 테마, 헤더 모양) | 어느 접기 영역과 어느 분기가 접혀 있는지, 어느 호출 블록을 인라인으로 펴 보였는지, 이름 띠를 보이는지, 결과 기호(`←` / `=`, [[ux-decisions#Q9. 실행 취소의 대상 (R7)\|Q9]]) |
+| 무엇 | 블록, 텍스트, 구조, 접기 영역과 그 이름, 헤더와 종류, 다이어그램의 순서 · 위치 · 폭, 문서 설정(블록 텍스트의 언어, 그림 문구의 언어, 테마, 헤더 모양, 텍스트를 외곽선으로 저장) | 어느 접기 영역과 어느 분기가 접혀 있는지, 어느 호출 블록을 인라인으로 펴 보였는지, 이름 띠를 보이는지, 결과 기호(`←` / `=`, [[ux-decisions#Q9. 실행 취소의 대상 (R7)\|Q9]]) |
 | 바꾸면 | undo 대상이다 | undo 대상이다(접힘 · 펴 보기, 이름 띠, 결과 기호 → [[ux-decisions#UN2. 이름 띠 보기도 실행 취소의 대상\|UN2]]) |
 | 저장 | 파일에 저장 | 파일에 저장 (저장되는 렌더링 결과는 지금 화면 그대로) |
 | dirty 표시("저장 안 됨") | 뜬다 | 뜬다 |
@@ -828,7 +834,7 @@ sequenceDiagram
 
 | 대상 | 셸 | 코드의 위치 | 저장 확장자 | 결정 |
 | --- | --- | --- | --- | --- |
-| 웹 | 정적 호스팅: GitHub Pages `/app/` | `src/apps/web` | `.ns` | [[0006-file-extensions\|ADR-0006]] |
+| 웹 | 정적 호스팅: GitHub Pages `/` | `src/apps/web` | `.ns` | [[0006-file-extensions\|ADR-0006]] |
 | Google Drive | 웹에 통합 | `src/apps/web` 안 | `.ns.svg` | [[0012-google-drive-integration\|ADR-0012]], [[0014-drive-file-extension\|ADR-0014]] |
 | Obsidian 플러그인 | Obsidian 플러그인 API | `src/apps/obsidian` | `.ns.svg` | [[0006-file-extensions\|ADR-0006]] |
 | 데스크톱 | Electron 또는 Tauri | `src/apps/desktop` | `.ns` | [[0009-desktop-framework\|ADR-0009]] (제안됨) |
@@ -836,7 +842,7 @@ sequenceDiagram
 | IDE 플러그인 (`P2`) | VSCode 확장의 웹뷰, 그다음 IntelliJ | `src/apps/vscode`, `src/apps/intellij` | 소스 코드 (코드가 원본) | [[01-requirements#2.7 IDE 플러그인 (나중에)]] |
 | Claude skill (`P2`) | 셸이 아님. Claude가 모델 JSON을 쓰고, 스킬의 스크립트가 앱의 코드로 검증해 `.ns.svg`를 렌더링하고 공유 URL을 생성한다 → [[07-claude-skill]] | `src/skills/ariadne-nsd` | `.ns.svg`와 공유 URL | [[01-requirements#2.6 Claude skill]], [[0050-claude-skill-bundle-and-distribution\|ADR-0050]] |
 
-코드의 위치와 내보내는 곳은 [[0036-code-layout|ADR-0036]]에 있습니다. 웹은 배포한 사이트의 `/app/`으로, Obsidian 플러그인과 데스크톱은 GitHub Release로 내보냅니다. 빌드 결과(`dist/`)는 저장소에 넣지 않고, GitHub Actions가 빌드해 그곳으로 보냅니다. Claude skill은 GitHub Release의 zip(claude.ai)과 이 저장소의 플러그인 마켓플레이스(Claude Code)로 배포하고, 스킬의 스크립트 `nsd.mjs`는 설치되는 그대로 실행되도록 빌드 결과를 저장소에 넣습니다 → [[07-claude-skill#7. 배포]]
+코드의 위치와 내보내는 곳은 [[0036-code-layout|ADR-0036]]에 있습니다. 웹은 배포한 사이트의 맨 위(`/`, 독일어 `/de/`, 한국어 `/ko/`)로, Obsidian 플러그인과 데스크톱은 GitHub Release로 내보냅니다. 빌드 결과(`dist/`)는 저장소에 넣지 않고, GitHub Actions가 빌드해 그곳으로 보냅니다. Claude skill은 GitHub Release의 zip(claude.ai)과 이 저장소의 플러그인 마켓플레이스(Claude Code)로 배포하고, 스킬의 스크립트 `nsd.mjs`는 설치되는 그대로 실행되도록 빌드 결과를 저장소에 넣습니다 → [[07-claude-skill#7. 배포]]
 
 **버전의 단위:** 셸마다 자기 버전을 갖고, 셸이 번들하는 `core` · `editor` · `fonts`도 저마다 자기 버전을 가집니다("core 버전"은 `packages/core`의 것. 모두 SemVer, 파일 형식의 버전과는 따로) → [[0063-versions-per-shell-and-core|ADR-0063]] · [[0064-version-per-package|ADR-0064]]. 어느 단위가 어느 패키지를 번들하는지는 [[#4. 구성 요소]]의 "배포 단위와 패키지" 그림에 있습니다.
 
@@ -848,7 +854,7 @@ sequenceDiagram
 | Obsidian 플러그인 | `apps/obsidian`의 `package.json` · `manifest.json`, 맨 위 `manifest.json` · `versions.json` | Release | `0.1.0`(`v` 없음), 플러그인 파일을 붙임 |
 | 앞으로의 셸 | 그 앱의 `package.json` | 채널에 따라 | `desktop-v0.1.0`처럼 셸 이름을 앞에 |
 
-- 패키지의 번들되는 코드가 바뀌면 그 패키지의 버전만 오르고(다른 패키지를 쓰는 `editor`도 `core`가 오른다고 오르지 않음), 그 패키지를 번들하는 셸이 각자의 다음 배포 때 오릅니다. 웹 · Obsidian은 세 패키지를, Claude skill은 `core` · `fonts`를 번들합니다. 셸의 코드만 바뀌면 그 셸만 오릅니다. 도움말 › AriadneNSD에 대하여에는 셸 · core · editor의 버전이 보입니다. `apps/manual` · `apps/gallery`는 사이트의 일부라 버전이 없습니다. 이 규칙을 `pnpm versions`가 검사합니다(단위마다의 범위는 `src/scripts/versions.json`, 순서는 `src/README.md` "판을 낼 때").
+- 패키지의 번들되는 코드가 바뀌면 그 패키지의 버전만 오르고(다른 패키지를 쓰는 `editor`도 `core`가 오른다고 오르지 않음), 그 패키지를 번들하는 셸이 각자의 다음 배포 때 오릅니다. 웹 · Obsidian은 세 패키지를, Claude skill은 `core` · `fonts`를 번들합니다. 셸의 코드만 바뀌면 그 셸만 오릅니다. 도움말 › AriadneNSD에 대하여에는 셸 · core · editor의 버전이 보입니다. `apps/manual` · `apps/tutorial`은 사이트의 글이라 버전이 없고, `apps/gallery`의 코드(`pages` · `generated` · `build.mjs`)는 웹의 버전 범위에 듭니다. 이 규칙을 `pnpm versions`가 검사합니다(단위마다의 범위는 `src/scripts/versions.json`, 순서는 `src/README.md` "판을 낼 때").
 - 코드는 이 저장소 하나에 둡니다. "저장소의 최신 Release"를 읽는 배포 채널(BRAT의 자동 업데이트, 데스크톱의 자동 업데이트)이 요구할 때만 그 셸의 Release 전용 저장소를 둡니다. 그 저장소에는 코드를 두지 않고, 이 저장소의 워크플로가 빌드한 파일만 올립니다.
 
 **Google Drive**는 따로 된 셸이 아니라 웹 셸에 더하는 연동 모듈입니다(→ [[0012-google-drive-integration|ADR-0012]], [[0014-drive-file-extension|ADR-0014]]).
@@ -955,7 +961,7 @@ sequenceDiagram
 | 의존 방향 검사 | dependency-cruiser 18 | `src/` 맨 위 설정(`.dependency-cruiser.cjs`) | [[0038-build-and-test-tools\|ADR-0038]] |
 | 린트 · 포맷 | ESLint 10(typescript-eslint 8, `@eslint/js`, `globals`, React 코드의 `eslint-plugin-react-hooks`) + Prettier 3 | `src/` 맨 위 설정(`eslint.config.js`, `prettier.config.js`) | 〃 |
 | 커버리지 | `@vitest/coverage-v8`(단위 테스트, V8), `monocart-coverage-reports`(E2E에서 측정한 Chromium의 커버리지를 소스 파일에 매핑함) | `src/scripts/coverage.mjs`, `src/apps/web` | [[02-test-architecture#5. 도구와 CI]] |
-| CI · 배포 | GitHub Actions, GitHub Pages(웹 앱은 `/app/`), GitHub Release(Claude skill의 zip과 Obsidian 플러그인 파일은 `release.yml`), Claude Code 플러그인 마켓플레이스(`.claude-plugin/`) | `.github/workflows/` | [[0036-code-layout\|ADR-0036]], [[dr-0013-publish-docs-github-pages\|DR-0013]] |
+| CI · 배포 | GitHub Actions, GitHub Pages(웹 앱은 `/`), GitHub Release(Claude skill의 zip과 Obsidian 플러그인 파일은 `release.yml`), Claude Code 플러그인 마켓플레이스(`.claude-plugin/`) | `.github/workflows/` | [[0036-code-layout\|ADR-0036]], [[dr-0013-publish-docs-github-pages\|DR-0013]] |
 
 ## 10. 결정 목록
 

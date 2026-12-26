@@ -310,7 +310,7 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 | 첫 화면 전(화면 언어가 영어가 아니면, DB를 열며 함께) | 그 언어의 화면 문자열: `editor`의 엔진 · UI 카탈로그와 셸 카탈로그의 그 언어 표 셋. 언어를 바꾸면 그때 그 언어의 것 → [[0053-lazy-screen-language-catalogs\|ADR-0053]] |
 | 예제 모달을 열 때(첫 방문이면 바로) | 미리 렌더링해 둔 예제의 썸네일(화면 언어의 것, WebP 그림). 페이지가 렌더링하지 않고 브라우저가 이미지로 받아 렌더링한다 |
 | 화면에 그 문자가 나올 때 | 화면 글꼴의 다른 슬라이스(라틴 확장 · 그리스 · 키릴, 가나 · 자모, 한글) → [[0040-screen-font-slices\|ADR-0040]] |
-| 처음 저장 · 내보내기를 할 때(자동 저장이면 첫 편집 뒤) | 서브세팅 wasm(`hb-subset`)과 서브세터 · WOFF 코드(`fflate` 포함) |
+| 문서를 처음 바꿀 때(미리 받음. 그 전에 저장 · 내보내기를 하면 그때) | 서브세팅 wasm(`hb-subset`)과 서브세터 · WOFF 코드(`fflate` 포함) |
 | 〃 | 서브셋을 떠낼 번들 글꼴(TTF) |
 | 처음 PDF로 내보낼 때 | PDF 작성기와 글리프 읽기(번들 글꼴은 위의 것) |
 | `.nsd`를 처음 열거나 내보낼 때 | Structorizer `.nsd` 읽기 · 쓰기(`@ariadne-nsd/core/nsd`) |
@@ -346,7 +346,7 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 - **머리의 로고:** 알고리즘 갤러리 · 튜토리얼(5.5) · 개인정보 처리방침(5.3)의 머리와 사용법의 왼쪽 목차 맨 위는 같은 모양이다. 그림 로고 36px 옆에 문자 로고(149 × 19)가 있고, 누르면 편집기로 간다. 사용법은 그 아래에 페이지 이름("사용법")을 적는다. 그림 로고는 큰 판이다. 정보 창과 같이 좌표를 정수로 줄인 파일(`diary/assets/2026-12-12-logo-aegean-lady-rounded-min.svg`, gzip 9 KB)을 `logo-large.svg`로 둔다. 작은 판은 탭 아이콘(`logo.svg`)에만 쓴다. 개인정보 처리방침은 저장소에서 열어도 같게 보이도록 두 로고의 사본을 페이지 옆(`src/apps/web/privacy/`)에 둔다 → [[dr-0006-logo|DR-0006]], 시안 M114
 - **사이트의 아이콘:** 앱의 첫 화면과 `/about`(Quartz)의 머리는 탭용 작은 판(`site/icon.png` 96px, `favicon.ico`)과 큰 판의 `icon-512.png`(512px) · `apple-touch-icon.png`(180px)를 모두 선언하고 `sizes`를 적어, 브라우저가 탭에 큰 것을 고르지 않게 한다. 등록 사이트 · 홈 화면 추가는 큰 것을 가져간다. 세 PNG는 `site/make-icon.mjs`로 다시 만들고 `site/build.sh` · `pages.yml`이 `/static/`에 둔다. 갤러리 · 튜토리얼은 SVG 아이콘(작은 판)을 쓴다 → [[dr-0006-logo|DR-0006]]
 
-- **언어:** 사용법과 갤러리는 영어 · 한국어 · 독일어 세 판입니다(`/manual/` · `/manual/ko/` · `/manual/de/`, `/gallery/` · `/gallery/ko/` · `/gallery/de/`). 앱이 여는 주소는 화면 언어마다의 폴더 표(`app.tsx`의 `pageFolders`)에서 나옵니다. 페이지의 머리에는 다른 두 언어로 가는 링크가 있습니다 → [[01-requirements#^r-nfr|R-NFR-04]]
+- **언어:** 사용법과 갤러리는 영어 · 한국어 · 독일어 세 판입니다(`/manual/` · `/manual/ko/` · `/manual/de/`, `/gallery/` · `/gallery/ko/` · `/gallery/de/`). 앱이 여는 주소는 화면 언어마다의 폴더 표(`front-intro.ts`의 `pageFolders`)에서 나옵니다. 페이지의 머리에는 다른 두 언어로 가는 링크가 있습니다 → [[01-requirements#^r-nfr|R-NFR-04]]
 
 ### 5.2 방문 수
 
@@ -434,7 +434,7 @@ NS 차트를 그리는 법을 기호마다 그림으로 설명하는 정적 페�
 - 처음 온 사람에게 예제 모달을 한 번 띄웁니다([[10-screen-layout|화면 배치]]의 예제). 웹은 `ExamplesHost.welcomeIntro`로 첫 화면의 소개 글(5.4, `front-intro.ts`)을 화면 언어로 전달해, 환영 창이 그 글로 시작합니다(h1 · 두 문장 · 링크 셋은 새 탭으로 열림, 그 아래 h2 "예제로 시작하기"와 예제). 검색엔진은 저장된 설정이 없어 늘 첫 방문이라 이 창을 봅니다 → [[ux-decisions#SR2. 첫 화면의 소개 글|SR2]]. 그 브라우저에서 답했는지는 사용자 설정 `examples.welcomed`(localStorage)에 둡니다. 모달이 떠 있는 동안 키보드 포커스는 모달에 있어 `Esc`로 닫힙니다. 예제의 썸네일은 셸이 미리 렌더링해 둔 이미지(`src/apps/web/src/examples/thumbnails/`, 예제 · 화면 언어마다 하나)를 `ExamplesHost.thumbnailUrl`로 전달해, 모달이 예제 열 개를 레이아웃하지 않게 합니다. 첫 방문의 편집 화면이 CPU 6배 느림에서 0.5초 넘게 빨리 뜹니다. 이미지는 렌더러가 생성한 SVG(쓰인 문자의 서브셋 글꼴이 든)를 Chromium으로 WebP로 바꾼 것입니다(최대 440 × 248 픽셀, 노트북 화면의 썸네일 칸의 두 배). SVG를 그대로 두면 브라우저가 그 안의 문자를 메인 스레드에서 배치하고 그려, 썸네일 열 개가 채워지기까지 CPU 6배 느림에서 1.5초쯤 더 걸리고 그동안 글꼴 슬라이스도 늦게 왔습니다. WebP는 메인 스레드 밖에서 풀립니다. 크기는 같습니다(한 언어 열 개에 약 84 KB). 어느 SVG로 만들었는지는 `sources.json`에 해시로 남겨, 예제나 렌더러가 바뀌어 썸네일이 최신 상태가 아니면 테스트가 브라우저 없이 실패하고, `pnpm --filter @ariadne-nsd/web thumbnails`로 다시 만듭니다. 미리 렌더링한 이미지가 없는 셸에서는 모달이 직접 렌더링합니다.
 - 저장 안 된 채 브라우저 탭을 닫으려 하면 묻습니다(브라우저의 "나가시겠습니까?"). 로컬 백업이 있어 내용을 잃지는 않습니다.
 - 환경 설정은 그 브라우저의 저장소(`localStorage`)에 남습니다.
-- **툴바 아이콘**은 명령의 `toolbar.icon` id로 고릅니다: `file.new` · `file.open` · `file.save` · `file.export`, `edit.undo` · `edit.redo`, `edit.cut` · `edit.copy` · `edit.paste`, `block.process` · `block.if` · `block.case` · `block.while` · `block.doWhile`, 그리고 드롭다운의 `zoom`과 예제 모달을 여는 `examples`. 블록 아이콘은 블록의 모양과 색을 줄인 22 × 16 그림(`BlockIcon`, 밝은 테마의 색)이고, "감싸기 ▾"의 아이콘(`WrapIcon`)도 같은 방식으로 분기 색의 테두리 안에 처리 색의 블록을 그립니다 → [[ux-decisions#TB2. 감싸기 ▾의 아이콘|TB2]]. 그 목록의 줄도 `BlockIcon`을 씁니다. 나머지는 24 × 24 격자의 선 아이콘입니다(임시). 아이콘이 없는 id는 명령 이름을 텍스트로 보입니다. 툴팁은 명령 이름과 키이고, 지금 적용되지 않으면 그 이유입니다.
+- **툴바 아이콘**은 명령의 `toolbar.icon` id로 고릅니다: `file.new` · `file.open` · `file.save` · `file.export`, `edit.undo` · `edit.redo`, `edit.cut` · `edit.copy` · `edit.paste`, `block.process` · `block.if` · `block.case` · `block.while` · `block.doWhile` · `block.endless` · `block.exit` · `block.parallel` · `block.call`, 확대 · 축소 묶음의 `view.zoom.out` · `view.zoom.in`(가운데는 배율 텍스트), 예제 모달을 여는 `examples`. 블록 아이콘은 블록의 모양과 색을 줄인 22 × 16 그림(`BlockIcon`, 밝은 테마의 색)이고, "감싸기 ▾"의 아이콘(`WrapIcon`)도 같은 방식으로 분기 색의 테두리 안에 처리 색의 블록을 그립니다 → [[ux-decisions#TB2. 감싸기 ▾의 아이콘|TB2]]. 그 목록의 줄도 `BlockIcon`을 씁니다. 나머지는 24 × 24 격자의 선 아이콘입니다(임시). 아이콘이 없는 id는 명령 이름을 텍스트로 보입니다. 툴팁은 명령 이름과 키이고, 지금 적용되지 않으면 그 이유입니다.
 
 > [!info] 미완성: 툴바 아이콘(블록 아이콘과 감싸기 말고)의 디자인을 정하는 것. 지금 아이콘은 임시입니다.
 
@@ -465,10 +465,11 @@ NS 차트를 그리는 법을 기호마다 그림으로 설명하는 정적 페�
 | `main.tsx` | 시작 순서. 설정 · 데이터베이스 · 편집기 · 셸을 만들어 서로 연결한다 |
 | `web-version.ts` | 웹의 버전: 빌드 때 `package.json`에서 읽어 `editor`에 `shellVersion`으로 넘긴다(5장) |
 | `app.tsx` | 최상위 React 컴포넌트. `EditorApp`과 파일을 끌어 올 때의 안내를 렌더링한다 |
+| `front-intro.ts` | 첫 화면의 소개 글(5.4)과 화면 언어마다의 사이트 폴더(`pageFolders`) |
 | `editor-contract.ts` | 셸이 사용하는 `editor`의 좁은 계약. 셸의 모듈은 이 타입만 읽고, `main.tsx`가 실제 `editor`와 연결한다 |
-| `shell/` | 웹 셸. 아래 표의 부분들과 열기 · 저장 창(`places.ts`), 두 탭 잠금(`tab-lock.ts`), 자동 저장 · 로컬 백업의 타이머(`timers.ts`), 페이지 이벤트(`page-events.ts`), 화면 밝기(`appearance.ts`), 셸의 문구(`messages.ts`) |
+| `shell/` | 웹 셸. 아래 표의 부분들과 열기 · 저장 창(`places.ts`), 두 탭 잠금(`tab-lock.ts`), 자동 저장 · 로컬 백업의 타이머(`timers.ts`), 페이지 이벤트(`page-events.ts`), 화면 밝기(`appearance.ts`), 주소의 언어(`address-locale.ts`), 리스너 모음(`listeners.ts`), 셸의 문구(`messages.ts`) |
 | `storage/` | 브라우저 저장소: IndexedDB(`browser-db.ts`), 최근 파일 · 브라우저 문서의 규칙(`recent-files.ts` · `browser-documents.ts`), 설정(`settings-store.ts`) |
-| `files/` | 파일과 내보내기: `DocumentStore` 구현(`web-document-store.ts`), File System Access와 내려받기(`file-system-access.ts` · `file-fallback.ts`), PNG · PDF · `.nsd`의 내보내기(`export-command.ts`), `.nsd` 가져오기의 알림(`nsd-import.ts`), 공유 링크, 붙여넣은 문서의 인식(`pasted-document.ts`), zip |
+| `files/` | 파일과 내보내기: `DocumentStore` 구현(`web-document-store.ts`), File System Access와 내려받기(`file-system-access.ts` · `file-fallback.ts`), PNG · SVG · PDF · `.nsd`의 내보내기(`export-command.ts`), `.nsd` 가져오기의 알림(`nsd-import.ts`), 공유 링크, 붙여넣은 문서의 인식(`pasted-document.ts`), zip |
 | `print/` · `examples/` · `fonts/` · `perf/` | 인쇄 전용 보기(1.6), 예제와 썸네일, 글꼴의 로드, 점검 모드(9장) |
 
 웹 셸(`shell/`)은 `web-shell.ts`가 부분들이 함께 쓰는 상태(`ShellContext`)를 한 번 만들고, 부분들을 이어 시작합니다. `status.ts` · `opening.ts` · `shell-commands.ts`는 어느 셸에나 필요한 일이라 다른 셸을 만들 때 함께 쓸 후보이고, 나머지 부분은 웹에만 있는 일입니다.

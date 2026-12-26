@@ -197,7 +197,7 @@ type Extracted = { call: Id; count: number };        // 그 위치에 남은 호
 | 메서드 | 하는 일 |
 | --- | --- |
 | `commit(result, after = {}, isAmend?)` | 편집 명령의 결과를 반영합니다. `ok: false`면 이유를 알리고, 성공하면 `After`(생략하면 `touched`를 선택, 2.3)를 정한 뒤 `apply`합니다. `after`는 `ok` 결과를 받는 함수일 수도 있습니다. 결과의 `note`(If를 Case로 바꿨다는 알림, 조건을 확인하라는 알림)도 처리합니다 |
-| `apply(content, after, isAmend?)` | 내용을 undo 한 단계로 바꿉니다. `isAmend`이면 새 단계를 추가하지 않고 앞 단계에 합칩니다. 내용이 바뀌었으면 먼저 불변식을 검사하고(3장), 다음 선택 · 뷰 상태와 인라인 에디터(`After`)를 적용합니다. 인라인 에디터를 열 때 내용이 바뀌었으면 그 명령의 undo 단계를 `Editing.joins`로 기억시킵니다(3.4) |
+| `apply(content, after, isAmend?)` (`private`) | `commit`이 호출합니다. 내용을 undo 한 단계로 바꿉니다. `isAmend`이면 새 단계를 추가하지 않고 앞 단계에 합칩니다. 내용이 바뀌었으면 먼저 불변식을 검사하고(3장), 다음 선택 · 뷰 상태와 인라인 에디터(`After`)를 적용합니다. 인라인 에디터를 열 때 내용이 바뀌었으면 그 명령의 undo 단계를 `Editing.joins`로 기억시킵니다(3.4) |
 | `setView(view, selection?)` | 뷰 상태만 바꿉니다. 접힘 · 펴 보기(`folded` · `opened`), 이름 띠(`bands`), 결과 기호 가운데 하나라도 값으로 달라지면 undo 한 단계를 만들고 redo를 비웁니다. 읽기 전용이면 단계도 dirty도 없습니다 |
 | `select(selection)` | 선택을 바꿉니다. 없어진 id를 가리키는 선택은 버립니다(`validSelection`) |
 | `handleKey(stroke)` | 다이어그램 영역의 키 하나를 읽습니다. 처리했는지를 반환합니다(4장) |
@@ -206,7 +206,7 @@ type Extracted = { call: Id; count: number };        // 그 위치에 남은 호
 | `previewDiagramPositions` · `commitDiagramPositions` · `cancelDiagramPositions` · `moveDiagramBy` | 옮기기 손잡이를 끄는 동안 새 자리의 문서를 그리기만 하고, 놓으면 `setDiagramPositions` 한 번(undo 한 단계), 취소하면 문서를 다시 그립니다. `moveDiagramBy`는 키보드로 8px씩 옮깁니다(3.2) |
 | `history(direction)` | 실행 취소 · 다시 하기. 스냅숏의 내용과 뷰 상태로 돌아갑니다 |
 | `load(doc, options)` | 문서를 전체 교체합니다. undo를 비우고 선택은 옵션의 값으로 둡니다 |
-| `notify(message, level?)` · `refuse(reason)` · `ask(question, choices)` | 상태 표시줄의 알림, 명령이 거절한 이유, 버튼이 달린 물음 |
+| `notify(message, level?)` · `refuse(reason)` | 상태 표시줄의 알림, 명령이 거절한 이유 |
 | `index()` · `tree()` · `shown()` | 모델의 색인, 컨테이너 트리, 보이는 나무(2.2)를 계산합니다. 문서가 바뀔 때까지 재사용합니다 |
 
 세션의 부분 둘은 따로 된 모듈이고, 상태는 세션이 보유하며 부분은 세션을 통해 읽고 씁니다: 인라인 에디터의 텍스트 흐름(`TextEditing`, `session/text-editing.ts`: 칸을 열 때의 텍스트, 호출 블록의 칸 사이 이동, 닫을 때의 텍스트 편집 명령 하나 → 3.4)과 다이어그램 영역의 키 읽기(`KeyReader`, `session/key-reader.ts`: 두 키 대기, 키 힌트, 범위 선택 키, `Esc`, 상태 표시줄의 물음에 답하는 키 → 4장). 호출 블록의 칸과 이름을 내용의 색인에서 읽는 것은 `session/call-names.ts`입니다. 그 밖에 모듈 둘이 규칙을 한 곳에 둡니다: 필드의 표와 접근자(`session/fields.ts`, 3.4 · 3.5)와 명령이 끝난 뒤의 처리(`session/after.ts`: `After`의 타입, `created` · `keep`, `touchedSelection`, 2.3).
@@ -413,6 +413,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 | 모듈 (`commands/`) | 명령 |
 | --- | --- |
 | `insert-wrap-commands.ts` | 삽입, 감싸기 · 풀기 |
+| `fold-commands.ts` | 접기 · 펴기, 호출 블록 펴 보기, 접기 영역 만들기 · 풀기, 이름 띠 보기 |
 | `branch-commands.ts` | 분기의 삽입 · 삭제, If ↔ Case 바꾸기, finally 더하기 |
 | `clipboard-commands.ts` | 잘라내기 · 복사 · 붙여넣기 · 삭제 |
 | `cursor-commands.ts` | 블록 옮기기, 텍스트 편집, 실행 취소 · 다시 하기, 선택 · 이동, 줌 |
@@ -427,14 +428,14 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 
 ### 5.1 메뉴 구성
 
-웹과 데스크톱이 같은 메뉴를 씁니다(웹은 페이지 안의 메뉴 바, 데스크톱은 운영체제의 메뉴 바 → [[10-screen-layout|화면 배치]]). Obsidian은 메뉴 바 대신 명령 팔레트와 컨텍스트 메뉴에 올립니다.
+웹과 데스크톱이 같은 메뉴를 씁니다(웹은 페이지 안의 메뉴 바, 데스크톱은 운영체제의 메뉴 바 → [[10-screen-layout|화면 배치]]). Obsidian 플러그인의 편집 탭도 같은 메뉴 바를 보이고, 명령은 Obsidian의 명령 팔레트에도 올립니다.
 
 | 메뉴 | 묶음 (가로줄로 나눔) |
 | --- | --- |
 | 파일 | 새로 · 열기… · 붙여넣은 JSON으로 열기…(웹 → [[06-web#3.2 붙여넣은 문서]]) · 최근 파일 ▸ ／ 저장 · 다른 이름으로 저장… ／ 내보내기 ▸ (PNG · SVG(그림만) · PDF · Structorizer(.nsd) → [[06-web#1.7 Structorizer 파일]]) · 인쇄… · 공유 링크 복사(웹 → [[06-web#3. 공유 URL과 보기 모드]]) ／ 환경 설정… |
 | 편집 | 실행 취소 · 다시 하기 ／ 잘라내기 · 복사 · 위에 붙여넣기 · 아래에 붙여넣기 · 삭제 ／ 텍스트 편집 ／ 위로 · 아래로 · 왼쪽으로 · 오른쪽으로 이동 ／ 커맨드 팔레트… |
 | 다이어그램 | 위에 삽입 ▸ · 아래에 삽입 ▸ (둘 다 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · 호출… · Try) ／ 감싸기 ▸ (If · Case · While · Do-While · 무한 반복 · 병렬 처리 · Try) · 풀기 ／ 왼쪽에 분기 삽입 · 오른쪽에 분기 삽입 · 분기 삭제 · Case를 If로 바꾸기 · finally 더하기 ／ 호출할 Method 바꾸기… · 새 Method로 빼기 · 호출하는 Method로 가기 · Method 만들기 · Method 풀어 넣고 지우기 ／ Event 헤더 · Method 헤더 · 헤더 제거 ／ 새 Event 다이어그램 · 새 Method 다이어그램 · 다이어그램 삭제 · 자동 폭으로 · 자동 배치로 ／ 문서 설정… |
-| 보기 | 접기 · 펴기 · 모두 접기 · 모두 펴기 ／ 접기 영역 만들기 · 접기 영역 풀기 ／ 접기 영역 보기 ✓ ／ 확대 · 축소 · 100% |
+| 보기 | 접기 · 펴기 ／ 접기 영역 만들기 · 접기 영역 풀기 ／ 접기 영역 보기 ✓ ／ 확대 · 축소 · 100% |
 | 도움말 | 사용법 · 알고리즘 갤러리 · AI에게 그려 달라고 하기 · 단축키 목록 · 예제… ／ 이 버전에서 바뀐 것 · 개인정보 처리방침(웹) · AriadneNSD에 대하여 |
 
 - 짝이 되는 항목은 이름의 방향대로 놓습니다: "위에 …"가 "아래에 …"의 위, "왼쪽에 …"가 "오른쪽에 …"의 위입니다(메뉴 바, 하위 메뉴, 컨텍스트 메뉴). 명령 id(`block.insert.*` · `block.insertBefore.*` · `edit.paste` · `edit.pasteBefore` · `branch.insert` · `branch.insertBefore`)는 그대로입니다 → [[ux-decisions#NM1. 위에 · 아래에, 왼쪽에 · 오른쪽에|NM1]], [[ux-decisions#MO1. 메뉴에서 짝의 차례|MO1]]
@@ -452,7 +453,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 - "Method 풀어 넣고 지우기"(`diagram.inlineMethod`, [[01-requirements#^r-edit|R-EDIT-27]])는 같은 문서의 Method를 호출하는 호출 블록이나 Method 헤더를 선택했을 때 그 Method에 적용됩니다. `core`의 `inlineMethod`를 실행하고(실행 취소 한 단계), 자리마다 펴 보기 · 접힘(`view.opened` · `view.folded`)을 호출 블록 풀기처럼 사본으로 옮긴 뒤, 들어온 블록을 선택하고 "호출 n곳에 풀어 넣고 {이름}을(를) 지웠습니다."를 알립니다. `when`은 `core`와 같은 검사로 `recursiveMethod` · `noCallers`를 미리 돌려주어 메뉴에서 흐리게 합니다. 컨텍스트 메뉴(`context: ['blocks', 'head']`)에는 호출 블록 · Method 헤더에서만 보입니다(`inContext`). 키는 없습니다 → [[ux-decisions#CB16. Method 풀어 넣고 지우기|CB16]]
 - 보기 메뉴의 접기 명령: "접기 · 펴기"(`view.fold.toggle`), "접기 영역 만들기"(`fold.make`), "접기 영역 풀기"(`fold.remove`), "접기 영역 보기 ✓"(`view.bands`, 이름 띠 켜고 끄기). 키로만 실행하는 "펴기"(`view.fold.open`, `zo`)와 "접기"(`view.fold.close`, `zc`)는 커맨드 팔레트에도 있습니다. 모두 접기 · 모두 펴기([[01-requirements#^r-edit|R-EDIT-17]], `P2`)는 아직 없습니다.
 - 접기 · 펴기의 대상(`FoldTarget`)은 무엇인지(`of`: 블록의 안쪽, 분기, 접기 영역, 호출 블록)를 함께 가집니다. 선택한 것 자체가 아닌 대상에 적용하면 `foldNotice`가 그것을 말하는 알림을 만듭니다([[ux-decisions#FD13. 접기 · 펴기의 알림은 선택한 것이 아닐 때 대상을 말한다|FD13]]).
-- 뷰 상태를 바꾸는 명령(`edits: false`)은 세션의 `setView`로 뷰 상태만 바꿉니다. 접기 · 펴기 · 펴 보기와 이름 띠 켜고 끄기는 하나가 실행 취소 한 단계입니다([[0048-folding-is-undoable|ADR-0048]], [[ux-decisions#UN2. 이름 띠 보기도 실행 취소의 대상|UN2]]). 읽기 전용이 아니면 저장 안 됨(`dirty`)을 켭니다(읽기 전용이면 단계도 만들지 않음). 접기 영역을 만들면 내용을 바꾸는 명령 하나가 그 영역을 접은 뷰 상태까지 함께 정하고(`After.view`, 접힌 분기 · 본문에 만들면 그것은 폄), 이름 칸을 엽니다. 그 칸에서 적은 이름은 다른 새 요소처럼 만들기의 실행 취소 단계에 합칩니다(`Editing.joinsLast` → 3.4, [[ux-decisions#FD4. 만들 때 적은 이름은 만들기와 한 단계|FD4]]).
+- 뷰 상태를 바꾸는 명령(`edits: false`)은 세션의 `setView`로 뷰 상태만 바꿉니다. 접기 · 펴기 · 펴 보기와 이름 띠 켜고 끄기는 하나가 실행 취소 한 단계입니다([[0048-folding-is-undoable|ADR-0048]], [[ux-decisions#UN2. 이름 띠 보기도 실행 취소의 대상|UN2]]). 읽기 전용이 아니면 저장 안 됨(`dirty`)을 켭니다(읽기 전용이면 단계도 만들지 않음). 접기 영역을 만들면 내용을 바꾸는 명령 하나가 그 영역을 접은 뷰 상태까지 함께 정하고(`After.view`, 접힌 분기 · 본문에 만들면 그것은 폄), 이름 칸을 엽니다. 그 칸에서 적은 이름은 다른 새 요소처럼 만들기의 실행 취소 단계에 합칩니다(`Editing.joins` → 3.4, [[ux-decisions#FD4. 만들 때 적은 이름은 만들기와 한 단계|FD4]]).
 - 메뉴 항목 옆에는 키를 표시합니다. 키가 둘이면(`dd`와 `Ctrl`+`X`) 표준 키를 표시하고, Vim 키는 커맨드 팔레트와 단축키 목록에서 보입니다.
 
 ### 5.2 툴바
@@ -469,7 +470,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 | 편집 | `edit.undo` · `edit.redo`, `edit.cut` · `edit.copy` · `edit.paste` · `edit.pasteBefore` · `edit.delete`, `edit.text` · `edit.textStart` · `edit.textClear` · `edit.branchLabel`, `edit.move.up` · `edit.move.down` · `edit.move.left` · `edit.move.right`, `edit.commandPalette`, `edit.drop`(드롭. 목록에 보이지 않음) |
 | 선택 · 이동 | `select.up` · `select.down` · `select.left` · `select.right`, `select.unitUp` · `select.unitDown`, `select.branchLeft` · `select.branchRight`, `select.first` · `select.last`, `select.previousDiagram` · `select.nextDiagram`, `select.extendUp` · `select.extendDown`, `select.parent`, `select.visual`, `select.clear` |
 | 호출 | `call.setTarget` · `call.goTo` · `call.makeMethod` |
-| 다이어그램 | `diagram.event` · `diagram.method` · `diagram.removeHead`, `diagram.extractMethod` · `diagram.inlineMethod`, `diagram.newEvent` · `diagram.newMethod` · `diagram.delete` · `diagram.autoWidth`, `diagram.documentSettings` |
+| 다이어그램 | `diagram.event` · `diagram.method` · `diagram.removeHead`, `diagram.extractMethod` · `diagram.inlineMethod`, `diagram.newEvent` · `diagram.newMethod` · `diagram.delete` · `diagram.autoWidth` · `diagram.autoArrange`, `diagram.documentSettings` |
 | 접기 · 보기 | `view.fold.toggle` · `view.fold.open` · `view.fold.close`, `fold.make` · `fold.remove`, `view.bands`, `view.zoom.in` · `view.zoom.out` · `view.zoom.reset` |
 | 파일 | `file.save` · `file.saveAs`, `file.preferences`. 웹 셸이 더하는 것: `file.new` · `file.open` · `file.recent.<n>`, `file.export.png` · `file.export.svg` · `file.export.pdf` · `file.export.nsd`, `file.print`, `file.share`, `file.openPasted` |
 | 도움말 | `help.shortcuts` · `help.manual` · `help.gallery` · `help.askAi` · `help.whatsNew` · `help.privacy` · `help.about` · `help.examples`, `example.<id>`(예제 하나를 여는 명령. 커맨드 팔레트에 보임) |
@@ -722,6 +723,9 @@ type EditorAppProps = {
   settings: SettingsStore;          // 파일 › 환경 설정…이 읽고 쓰는 사용자 설정
   formatMessage?: MessageFormatter; // 메시지를 문자열로 바꾸는 함수. 없으면 기본
   manualUrl?: string;               // 도움말 › 사용법이 새 탭으로 여는 주소
+  galleryUrl?: string;              // 도움말 › 알고리즘 갤러리가 새 탭으로 여는 주소
+  privacyUrl?: string;              // 도움말 › 개인정보 처리방침의 주소. 없으면 그 항목이 없다
+  hasWhatsNew?: boolean;            // 도움말 › 이 버전에서 바뀐 것을 둘지 (기본: 둔다)
   examples?: ExamplesHost;          // 없으면 예제 모달이 없다
   viewMode?: { onEdit(): void };    // 있으면 보기 모드: 메뉴 바 · 툴바 · 상태 표시줄 대신 막대 하나
   places?: PlacesHost;              // 없으면 열기 · 저장 창이 없다
