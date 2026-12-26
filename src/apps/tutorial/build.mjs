@@ -341,6 +341,10 @@ function jsonLd(page, body, title, description, source) {
   return safeJson({ '@context': 'https://schema.org', '@graph': graph });
 }
 
+/** Whether a page shows a diagram: every such page needs the script that evens out its lines
+ * (.claude/rules/doc-pictures.md). */
+const hasDiagram = (body) => /<img[^>]*\.ns\.svg"/.test(body);
+
 function render(page, body, css, script, source) {
   const t = text[page.lang];
   const part = parts[page.part];
@@ -436,7 +440,7 @@ for (const symbol of symbols) checkEntry('symbols.json', symbol, ['files', 'link
 const examples = await readJson(new URL('gallery.json', galleryGenerated));
 for (const example of examples) checkEntry('gallery.json', example, ['name', 'files', 'links']);
 const css = await readFile(new URL('pages/style.css', root), 'utf8');
-// The tutorial's pictures get even lines at any display scale, by the gallery's rule.
+// The diagrams get even lines at any display scale, by the gallery's rule.
 const script = [
   await readFile(new URL('../gallery/pages/crisp-lines.js', root), 'utf8'),
   await readFile(new URL('pages/crisp-pictures.js', root), 'utf8'),
@@ -455,7 +459,7 @@ for (const [partName, part] of Object.entries(parts)) {
     }
     const filled = fill(fragment, page, source, symbols, examples, usedExamples);
     const body = partName === 'tutorial' ? withToc(filled, page, source) : filled;
-    const html = render(page, body, css, partName === 'tutorial' ? script : '', source);
+    const html = render(page, body, css, hasDiagram(body) ? script : '', source);
     if (html.includes('{{')) throw new Error(`${source}: a "{{" is left in the page`);
     pagesOut.push({ page, html });
   }

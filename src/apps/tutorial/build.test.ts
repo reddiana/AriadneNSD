@@ -238,14 +238,14 @@ describe('tutorial build', () => {
     expect(english).toContain('Contents</p>');
   });
 
-  it('T-3714: the tutorial has the script that evens out the lines of its pictures; the Structorizer alternative, which has none, does not', () => {
-    for (const lang of langs) {
-      expect(htmlOf(lang)).toContain('function snapCrispStrokes(');
-      expect(htmlOf(lang)).toContain('function showCrisp(');
+  it('T-3714: every page that shows a diagram has the script that evens out its lines, and only those', () => {
+    const pages = [...langs.map(htmlOf), ...alternativeLangs.map(alternativeHtmlOf)];
+    for (const page of pages) {
+      const hasDiagram = attributes(page, 'src').some((src) => src.endsWith('.ns.svg'));
+      expect(page.includes('function snapCrispStrokes(')).toBe(hasDiagram);
+      expect(page.includes('function showCrisp(')).toBe(hasDiagram);
     }
-    for (const lang of alternativeLangs) {
-      expect(alternativeHtmlOf(lang)).not.toContain('showCrisp');
-    }
+    expect(htmlOf('en')).toContain('function showCrisp(');
   });
 
   it('T-3038: an unknown placeholder, an unknown id, an h2 without an id or a leftover "{{" fails the build', () => {
