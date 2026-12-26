@@ -252,7 +252,7 @@ describe('the examples in the NS diagram tab (R-EDIT-25, 04-obsidian-plugin 2)',
     expect(vault.texts.get('d/flow.ns.svg')).toContain('merge');
   });
 
-  it('T-3522: the toolbar opens the examples modal in the tab, with the ten examples and no welcome', async () => {
+  it('T-3522: Help › Examples… opens the modal in the tab, with the ten examples and no welcome', async () => {
     const { view, viewFile, vault } = setUp('');
     await view.onLoadFile(viewFile);
     await vi.waitFor(() => {
