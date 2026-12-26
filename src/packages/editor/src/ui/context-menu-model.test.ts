@@ -200,6 +200,7 @@ describe('the strip of the context menu (UX CM2)', () => {
     const { strip } = menuOf(rulesEngine(), { kind: 'head', diagram: 'd1' });
     expect(strip?.hasModes).toBe(false);
     expect(strip?.commandOf('if', 'above', true)?.id).toBe('block.insert.if');
+    expect(strip?.commandOf('if', 'above', false)).toBeUndefined();
   });
 
   it('T-3194: UX CM2 · 03-editor 6.4: a read-only document has no strip, and only what it can do', () => {

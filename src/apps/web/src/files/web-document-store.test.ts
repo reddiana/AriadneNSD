@@ -425,6 +425,10 @@ describe('web document store: documents in this browser (R-WEB-09)', () => {
     });
     store.renameBrowser('Quick Sort');
     expect(store.name).toBe('Quick Sort');
+    // A file keeps its own name.
+    const file = new WebDocumentStore(value, 'k', 'a.ns.svg', { kind: 'copy', text: '' });
+    file.renameBrowser('Quick Sort');
+    expect(file.name).toBe('a.ns.svg');
   });
 
   it('T-0937 · UX BS1: Save As asks where; this browser moves the document there under the given key', async () => {
