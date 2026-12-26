@@ -35,8 +35,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 줄 끝의 날짜는 마지막으로 참임을 확인한 날입니다. 브랜치 · PR · worktree · push 상태는 적힌 대로 믿지 않고 `git branch -a` · `git worktree list` · `gh pr list`로 봅니다.
 
-- [ ] UX 문서를 조작의 개념으로 다시 세움([[ux-decisions]] UM1, 새 문서 11 · 99), main에 merge함. **순서는 동작을 바꾸는 일(UM2의 여섯 · WK1 · BUG-29 ~ 35는 BUG-27 · 28 · 38 · 39와 US2("복원할까요?"는 "버리기"만 백업을 지움)까지 모두 main에 merge함, 남은 드문 후보 셋은 backlog) → 테스트 정비(진단 끝, 재개해 목록을 고르는 창으로 여쭙는 중, `bureau/test-diagnosis.md`는 그 브랜치에) → 리팩토링.** 넘길 것은 [[backlog#조작 규칙과 설계의 추상화]]의 첫 항목(결함 후보 여덟, 표와 테스트 넷, ADR-0067 승인(코드는 리팩토링에서)), 메인테이너가 정한 물음 여덟은 [[ux-decisions]] UM2, 동작이 바뀌는 일곱의 구현은 같은 backlog (2026-12-26)
-- [ ] 팝업 메뉴의 블록 아이콘(툴바 순서)과 이동 키([[ux-decisions]] MI1 · MI2): 웹 0.13.6으로 main에 merge함, push는 마무리 때. Obsidian은 플러그인의 다음 판에 → [[2026-12-26-08-popup-menu-icons-keys]] (2026-12-26)
+- [ ] **테스트 정비가 진행 중**(회의실, 브랜치 `claude/blissful-mclaren-9529a3`, 목록은 그 브랜치의 `bureau/test-diagnosis.md`, 메인테이너가 모두 고름). "긴 작업 요청"이 오면 CI를 돌리고 merge. **그다음 리팩토링:** 후보를 뽑아 메인테이너께 여쭌 뒤 시작([[0067-interaction-concepts-as-types|ADR-0067]]의 후속 작업 포함) → [[backlog#리팩토링]] · [[backlog#조작 규칙과 설계의 추상화]] (2026-12-26)
 - [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-25)
 - [ ] 클라우드 첫 시험(BUG-26, PR #1 merge됨)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]] (2026-12-05)
 - [ ] 다음 클라우드 회의실 때: 앱의 PR 감시(`bind_pr` · `set_monitor`)가 CI 통과에도 상황실을 깨우는지, 클라우드가 연 PR에 걸리는지 시험해 [[how-we-work#8. 커밋과 push]]에 적음 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]] (2026-12-15)
@@ -45,9 +44,9 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 브랜치 `claude/wizardly-newton-3ikl2s`(원격에만 있음, 촬영 스크립트의 선택 테두리 수정, main에 없는 커밋 셋, PR 없음): 살펴보고 merge하거나 버림 → [[2026-12-05-10-docs-sync-ux]] (2026-12-25)
 - [ ] C&C 그림을 메인테이너가 고친 뒤 [[01-architecture#3. 실행 중의 모습]]의 카탈로그 표와 맞춤 (2026-12-15)
 - [ ] Stop 훅(`.claude/hooks/stop-guard.mjs`)이 쓸모없이 턴을 되돌리거나 멈춤을 놓치는지 며칠 지켜봄 → [[2026-12-26-07-stalled-handoffs-hub]] (2026-12-26)
-- [ ] CI에서 T-0022가 간헐 실패하는지 지켜봄(2026-12-17, 2026-12-26에도 한 번씩, 다시 돌면 통과) → [[backlog]] (2026-12-26)
+- [ ] CI에서 T-0002 · T-0022가 다시 간헐 실패하는지 지켜봄(원인으로 본 [[defects#BUG-27|BUG-27]]을 고친 뒤) → [[backlog]] (2026-12-26)
 - [ ] AT-05: 메인테이너가 기준 기기를 정하면 다시 재고, 남은 여섯 명령을 어떻게 할지 → [[backlog#리팩토링]] (2026-12-15)
-- [ ] Obsidian 플러그인의 예제(볼트의 새 파일로 열림, OB6)가 든 판을 내지 않음. 메인테이너께 낼지 여쭙고, 사용법의 "예제는 없습니다"는 그 판과 함께 고친다 → [[backlog#Obsidian 플러그인]] (2026-12-26)
+- [ ] Obsidian 플러그인의 다음 판을 내지 않음: 예제(볼트의 새 파일로 열림, OB6), 팝업 메뉴의 아이콘과 이동 키(MI1 · MI2), 그 뒤 editor의 바뀐 동작과 다이어그램을 잃는 결함의 고침이 들어감. 메인테이너께 낼지 여쭙고, 사용법의 "예제는 없습니다"는 그 판과 함께 고친다 → [[backlog#Obsidian 플러그인]] (2026-12-26)
 - [ ] 결함 후보: Claude 스킬이 locale "de"로 저장한 .ns.svg 그림의 머리 글자를 "Method"로 그림(사이트에서는 "Methode"). 재현해 보고 [[defects]]로 → [[2026-12-10-13-promo-check-and-worksheet-post]] (2026-12-10)
 - [ ] 새 회의실 후보: 사용법 세 언어(`src/apps/manual/pages/ref-*.html`)에 "수업에서 쓰기" 꼭지([[promotion-teachers#교사]]의 안 그대로) (2026-12-12)
 - [ ] Directory 가벼운 판 `ariadne-nsd-lite`: 0.9.6의 이의 신청 CASE-00418125는 skill 0.10.0(형식 버전 4, 0.11.0 릴리즈와 함께)을 내며 닫힘(메인테이너가 정함). 새 판이 포털에 잡히면 자동 심사 결과를 보고, 같은 까닭으로 거절되면 메인테이너가 새 판에 이의 신청을 다시 냄(글은 [[2026-12-13-01-skill-directory-lite]]). Verified 요청 CASE-44465F27은 거절로 닫힘(2026-12-15), 다시 요청은 2026-12-30 이후, 초안 [[2026-12-17-01-verified-rejection-and-uneed]]. NOTICE(맨 위와 skill 사본)의 D2Coding 문장 고치기가 남음 → [[2026-12-14-03-readme-license]] (2026-12-19)
