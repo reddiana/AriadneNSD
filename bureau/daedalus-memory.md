@@ -35,7 +35,8 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 줄 끝의 날짜는 마지막으로 참임을 확인한 날입니다. 브랜치 · PR · worktree · push 상태는 적힌 대로 믿지 않고 `git branch -a` · `git worktree list` · `gh pr list`로 봅니다.
 
-- [ ] UX 문서의 보완 · 추상화와 정합성 회의실(`claude/ux-docs-abstraction-00be62`)이 팝업 메뉴의 merge를 기다림. merge되면 깨우고, 끝나면 테스트 정비 → 리팩토링 → [[backlog#리팩토링]] (2026-12-26)
+- [ ] UX 문서의 보완 · 추상화와 정합성 회의실(`claude/ux-docs-abstraction-00be62`)이 진행 중. 끝나면 테스트 정비 → 리팩토링 → [[backlog#리팩토링]] (2026-12-26)
+- [ ] 팝업 메뉴의 블록 아이콘(툴바 순서)과 이동 키([[ux-decisions]] MI1 · MI2): 웹 0.13.6으로 main에 merge함, push는 마무리 때. Obsidian은 플러그인의 다음 판에 → [[2026-12-26-08-popup-menu-icons-keys]] (2026-12-26)
 - [ ] 동영상 음악 "Sand Castle" · "Magic Chime"을 `bureau/private/music/`에 받기(Chrome의 저장 창은 메인테이너가 누름) → `src/apps/web/promo/README.md` (2026-12-26)
 - [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-25)
 - [ ] 클라우드 첫 시험(BUG-26, PR #1 merge됨)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]] (2026-12-05)
