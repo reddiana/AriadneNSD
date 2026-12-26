@@ -36,12 +36,12 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 줄 끝의 날짜는 마지막으로 참임을 확인한 날입니다. 브랜치 · PR · worktree · push 상태는 적힌 대로 믿지 않고 `git branch -a` · `git worktree list` · `gh pr list`로 봅니다.
 
 - [ ] **다음 할 일을 메인테이너께 여쭘:** 정한 순서(동작을 바꾸는 일 → 테스트 정비 → 리팩토링)가 끝나고 배포함. 후보: 결함 후보([[backlog#조작 규칙과 설계의 추상화]]), 웹 1.0의 문턱([[backlog#웹 1.0의 문턱]]) → [[2026-12-27-02-refactoring-hub]] (2026-12-27)
-- [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-25)
+- [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-27)
 - [ ] 클라우드 첫 시험(BUG-26, PR #1 merge됨)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]] (2026-12-05)
 - [ ] 다음 클라우드 회의실 때: 앱의 PR 감시(`bind_pr` · `set_monitor`)가 CI 통과에도 상황실을 깨우는지, 클라우드가 연 PR에 걸리는지 시험해 [[how-we-work#8. 커밋과 push]]에 적음 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]] (2026-12-15)
 - [ ] 뒷정리: worktree `key-hint-arrows-e65c75`(브랜치는 main에 merge됨, 원격에도 있음)에 커밋하지 않은 변경 7개(사용법 6쪽 · `context-menu.tsx`)가 있어 남겨 둠. 살펴보고 버리거나 살림. 로컬 브랜치는 `git branch`로 (2026-12-27)
 - [ ] 뒷정리: merge된 에이전트 worktree(`.claude/worktrees/agent-*`)가 남음. 커밋하지 않은 변경은 없음, git이 무시하는 빌드 결과만 있음. 보관한 회의실의 worktree 셋(detached HEAD)도 남음 (2026-12-27)
-- [ ] 브랜치 `claude/wizardly-newton-3ikl2s`(원격에만 있음, 촬영 스크립트의 선택 테두리 수정, main에 없는 커밋 셋, PR 없음): 살펴보고 merge하거나 버림 → [[2026-12-05-10-docs-sync-ux]] (2026-12-25)
+- [ ] 브랜치 `claude/wizardly-newton-3ikl2s`(원격에만 있음, 촬영 스크립트의 선택 테두리 수정, main에 없는 커밋 셋, PR 없음): 살펴보고 merge하거나 버림 → [[2026-12-05-10-docs-sync-ux]] (2026-12-27)
 - [ ] C&C 그림을 메인테이너가 고친 뒤 [[01-architecture#3. 실행 중의 모습]]의 카탈로그 표와 맞춤 (2026-12-15)
 - [ ] Stop 훅(`.claude/hooks/stop-guard.mjs`)이 쓸모없이 턴을 되돌리거나 멈춤을 놓치는지 며칠 지켜봄 → [[2026-12-26-07-stalled-handoffs-hub]] (2026-12-26)
 - [ ] CI에서 T-0002 · T-0022가 다시 간헐 실패하는지 지켜봄(원인으로 본 [[defects#BUG-27|BUG-27]]을 고친 뒤) → [[backlog]] (2026-12-26)
