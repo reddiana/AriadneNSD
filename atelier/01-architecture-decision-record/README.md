@@ -35,6 +35,7 @@ updated: 2026-12-05
 | [[0064-version-per-package\|0064]] | `core` · `editor` · `fonts`는 저마다 자기 버전을 갖고(core 버전은 `packages/core`의 것), 셸은 번들하는 패키지의 버전이 오를 때 오른다(skill은 core · fonts만). About에 셸 · core · editor | 승인 |
 | [[0065-diagram-width-and-wrap\|0065]] | 다이어그램의 정한 폭은 내용(`Diagram.width`, 파일 형식 버전 4)에 두고, 레이아웃은 자연 폭 → 폭 나누기(넓은 갈래부터) → 그 폭으로 줄바꿈한 두 패스로 잰다 | 제안됨 |
 | [[0066-diagram-position\|0066]] | 다이어그램의 자리는 내용(`Diagram.position`, 파일 형식 버전 5)에 두고, 하나라도 있으면 문서 전체를 그 자리로 놓으며(자리 없는 것은 앞 다이어그램 아래), 겹침은 레이아웃이 오른쪽 · 아래로 밀어 푼다 | 제안됨 |
+| [[0067-interaction-concepts-as-types\|0067]] | UX의 조작 개념 넷을 코드의 타입으로 둔다: 조작 상태를 읽는 값 하나(`Interaction`), 알림의 종류는 문구 키의 접두어에서 `level`을 파생, 문서의 종류와 읽기 전용의 이유, 수식 키 → 삽입 방식의 함수 하나 | 제안됨 |
 | [[0050-claude-skill-bundle-and-distribution\|0050]] | Claude skill은 앱의 코드를 Node 스크립트 하나로 번들해 커밋하고, Release의 zip과 플러그인 마켓플레이스로 배포한다 | 승인 |
 | [[0051-cloudflare-web-analytics\|0051]] | 방문 수는 Cloudflare Web Analytics로 쿠키 없이 센다 | 승인 |
 
