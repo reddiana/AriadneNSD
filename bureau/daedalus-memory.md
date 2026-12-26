@@ -35,7 +35,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 줄 끝의 날짜는 마지막으로 참임을 확인한 날입니다. 브랜치 · PR · worktree · push 상태는 적힌 대로 믿지 않고 `git branch -a` · `git worktree list` · `gh pr list`로 봅니다.
 
-- [ ] UX 문서의 보완 · 추상화와 정합성 회의실(`claude/ux-docs-abstraction-00be62`)이 진행 중. 끝나면 테스트 정비 → 리팩토링 → [[backlog#리팩토링]] (2026-12-26)
+- [ ] UX 문서를 조작의 개념으로 다시 세움([[ux-decisions]] UM1, 새 문서 11 · 99), main에 merge함. **다음은 테스트 정비 → 리팩토링.** 넘길 것은 [[backlog#조작 규칙과 설계의 추상화]]의 첫 항목(결함 후보 여덟, 표와 테스트 넷, ADR-0067 승인(코드는 리팩토링에서)), 메인테이너가 정할 것 여덟은 [[02-interaction-rules#미결정 사항]] (2026-12-26)
 - [ ] 팝업 메뉴의 블록 아이콘(툴바 순서)과 이동 키([[ux-decisions]] MI1 · MI2): 웹 0.13.6으로 main에 merge함, push는 마무리 때. Obsidian은 플러그인의 다음 판에 → [[2026-12-26-08-popup-menu-icons-keys]] (2026-12-26)
 - [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-25)
 - [ ] 클라우드 첫 시험(BUG-26, PR #1 merge됨)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]] (2026-12-05)
