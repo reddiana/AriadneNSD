@@ -171,7 +171,7 @@ type CallTarget =
 
 - 같은 문서의 Method는 **id로만** 참조합니다. 표시할 이름은 그 Method의 헤더에서 조회합니다. → [[0022-call-name-follows-head|ADR-0022]]
 - `named`는 이름만 기록한 것입니다. 처음부터 이름을 적은 것(문서에 없는 라이브러리 함수, 아직 그리지 않은 서브루틴)과 Method를 잃은 것을 나누지 않습니다. 모양도 편집도 같기 때문입니다 → [[0049-call-without-method-is-named|ADR-0049]]
-- 참조하던 Method가 없어지면(다이어그램을 삭제함, 헤더를 제거함) 그 명령이 호출 블록을 보이던 이름의 `named`로 바꿉니다. 그래서 `local`은 언제나 존재하는 Method를 참조합니다(불변식 6). 상태 전이는 아래 그림과 같습니다.
+- 참조하던 Method가 없어지면(다이어그램을 삭제함, 헤더를 제거함) 그 명령이 호출 블록을 보이던 이름의 `named`로 바꿉니다. 헤더에 빈 괄호를 적었고 호출 블록에 인자가 없으면 이름에 `()`까지 남깁니다(`reset()`, `writtenName`). 다른 문서에 붙여 넣을 때도 같습니다. 그래서 `local`은 언제나 존재하는 Method를 참조합니다(불변식 6). 상태 전이는 아래 그림과 같습니다.
 - 예전 파일의 `lost`(Method를 잃음)와 `external`(다른 문서의 Method)은 읽을 때 `lastName`을 이름으로 한 `named`가 됩니다 → [[01-file-format#3.3 노드별 필드]]
 - 결과 기호(`←` / `=`)는 호출 블록마다가 아니라 문서마다 하나이고, 뷰 상태에 있습니다(2장).
 
@@ -323,7 +323,7 @@ type Place = { to: Id; side: 'after' | 'before'; inside?: Id | null };  // 블�
 | | 텍스트 편집 | 블록의 `text`, 호출 블록의 `args` · `result`, 헤더, 분기 라벨, 접기 영역 이름. If의 분기 라벨을 비우면 `label`을 지워 기본 라벨("참" · "거짓")로 돌아간다. Case의 분기 라벨은 비울 수 없고(`emptyLabel`), default의 라벨은 편집하지 않는다(`defaultLabelFixed`) |
 | | 좌우 이동 | [[05-editing-commands#이동\|이동]]. 왼쪽 · 오른쪽으로 옮기는 것은 분기이고, 어느 분기인지는 `editor`가 정해 `moveBranch`를 실행한다(아래 "분기"). 위 · 아래 이동도 `core`의 명령이 따로 없고, `editor`가 놓을 위치를 정해 `moveTo`로 실행한다 → [[03-editor#2.2 이동]] |
 | | 위치를 지정해 이동 (`moveTo`: 드래그 앤 드롭, 위 · 아래 이동 키) | 블록을 문서의 아무 블록 곁으로 옮긴다. id는 그대로이고 이웃 제어 블록 안으로도 들어간다. 빈 시퀀스에는 빈 블록을 남기고, 놓은 곳이 빈 블록이면 그것을 바꾼다. `besideEmpty`이면 빈 블록을 남기고 그 곁에 놓는다. 제자리에 놓으면(`inside`를 지정했으면 속하는 접기 영역까지 같으면) 바뀌는 것이 없고, 자기 안쪽에 놓으면 `intoItself`로 거절한다 |
-| | 붙여넣기 | [[05-editing-commands#붙여넣기]]. 새 id를 받는다. 클립이 Method의 이름(`names`)을 가지고 있으면 호출 블록은 이 문서에서 이름이 같은 Method를 호출하고, 없으면 그 이름의 `named`가 된다. 이름이 없으면 id가 같은 Method를 호출하고, 없으면 빈 이름의 `named`(불변식 6) |
+| | 붙여넣기 | [[05-editing-commands#붙여넣기]]. 새 id를 받는다. 클립이 Method의 헤더 텍스트(`names`)를 가지고 있으면 호출 블록은 이 문서에서 이름이 같은 Method를 호출하고, 없으면 그 이름의 `named`가 된다. 이름이 없으면 id가 같은 Method를 호출하고, 없으면 빈 이름의 `named`(불변식 6) |
 | | 다이어그램 붙여넣기 (`pasteDiagram`) | 복사한 다이어그램을 새 다이어그램으로 넣는다. `after`의 다이어그램이 같은 종류면 그 바로 뒤, 아니면 그 종류의 맨 뒤다. 헤더의 이름이 중복되면 이름 뒤에 번호를 붙인다(`sort 2`, 괄호 안은 그대로). 자기를 호출하던 호출 블록은 새 다이어그램을 호출하고, 다른 호출은 붙여넣기와 같다 → [[ux-decisions#HC1. 헤더에서 복사하면 다이어그램\|HC1]] |
 | | 감싸기 | [[05-editing-commands#감싸기 · 풀기]]. 블록은 반복 · 무한 반복의 본문, If의 참 분기, Case · 병렬 처리의 첫 분기, Try의 try 본문으로 들어간다(병렬 처리의 둘째 분기, Try의 catch는 빈 블록 하나). 새 블록의 텍스트는 비어 있고(`editor`가 바로 편집을 연다), 새 Case의 분기는 `1` · `2` · default다(새로 삽입한 Case도 같음). 처리 · 탈출 블록으로는 감싸지 않는다(`cannotWrapWithProcess`) |
 | | 풀기 (제어 블록) | 내용이 있는 분기를 순서대로 이어 붙인다. Try는 try 본문의 블록만 남기고 catch · finally는 버린다 |
@@ -339,8 +339,8 @@ type Place = { to: Id; side: 'after' | 'before'; inside?: Id | null };  // 블�
 | | 새 Method를 만들고 호출 (`newMethodAndCall`) | 빈 Method(놓는 위치는 새 다이어그램과 같고 `after`는 선택한 요소가 있는 다이어그램)와 그것을 호출하는 호출 블록을 undo 한 단계로 만든다. 이름을 전달하면 헤더 이름의 규칙으로 검사한다(`emptyHeadName` · `duplicateHeadName`). `touched`는 새 다이어그램, 새 호출 블록 |
 | | 호출할 것 바꾸기 (`setCallTarget`) | `target`을 바꾸고 `args` · `result`는 남긴다. 다만 `args`가 비어 있으면 새 Method의 괄호 안 텍스트로 채우고, 호출 위치의 접기 영역(`siteFolds`)은 비운다(이전 Method의 블록을 가리키므로). Method가 아니면 `wrongKind`, 이미 호출하는 Method면 바뀌는 것이 없다. 이름을 적어 호출하게 바꾸는 것은 `nameCallTarget`(이 자리의 접기 영역은 없어진다) |
 | | 이름을 입력하는 호출 블록 삽입 (`insertNamedCall`) | `named` 대상의 호출 블록을 삽입한다([[01-requirements#^r-blk\|R-BLK-08]]). 이름은 한 줄, 앞뒤 공백 없이. 보통 빈 이름으로 넣고 `editor`가 이름 칸을 연다 |
-| | 인자 · 결과 · 이름 편집 (`editCall`) | 이름(`name`)은 `named` 대상에만 기록한다(아니면 `wrongKind`). 한 번 적은 이름을 비우면 `emptyCallName` |
-| | Method 만들기 (`makeMethod`) | `named` 호출 블록에서 헤더가 `이름(인자)`(인자가 비면 `이름`)이고 본문이 빈 블록 하나인 Method를 만들고(놓는 위치는 새 다이어그램과 같고 `after`는 호출 블록의 다이어그램), 이름이 같은 `named` 호출 블록을 모두 그 Method의 `local`로 바꾼다(빈 `args`는 괄호 안 텍스트로 채우고 `siteFolds`는 비움). undo 한 단계([[01-requirements#^r-edit\|R-EDIT-26]]). 이름이 같은 Method가 이미 있으면 만들지 않고 그것에 잇는다. `named`가 아니면 `wrongKind`, 이름이 비거나 같은 이름의 Event가 있으면 `emptyHeadName` · `duplicateHeadName`. `touched`는 Method, 그다음 이은 호출 블록들 |
+| | 인자 · 결과 · 이름 편집 (`editCall`) | 이름(`name`)은 `named` 대상에만 기록한다(아니면 `wrongKind`). 한 번 적은 이름을 비우면 `emptyCallName`. 인자를 적으면 이름 끝의 빈 괄호는 뗀다(`reset()`에 `now` → `reset(now)`) |
+| | Method 만들기 (`makeMethod`) | `named` 호출 블록에서 헤더가 `이름(인자)`(인자가 비면 적은 이름 그대로, `reset()`이면 `reset()`)이고 본문이 빈 블록 하나인 Method를 만들고(놓는 위치는 새 다이어그램과 같고 `after`는 호출 블록의 다이어그램), 이름이 같은(끝의 빈 괄호는 견주지 않음) `named` 호출 블록을 모두 그 Method의 `local`로 바꾼다(빈 `args`는 괄호 안 텍스트로 채우고 `siteFolds`는 비움). undo 한 단계([[01-requirements#^r-edit\|R-EDIT-26]]). 이름이 같은 Method가 이미 있으면 만들지 않고 그것에 잇는다. `named`가 아니면 `wrongKind`, 이름이 비거나 같은 이름의 Event가 있으면 `emptyHeadName` · `duplicateHeadName`. `touched`는 Method, 그다음 이은 호출 블록들 |
 | 다이어그램 | 새 다이어그램 (Event · Method) | `after`(선택한 요소가 있는 다이어그램)가 같은 종류면 그 바로 뒤, 종류가 다르거나 없으면 그 종류의 맨 뒤다. 새 다이어그램을 만드는 명령은 모두 이 규칙(`insertDiagramAt`)을 쓴다([[ux-decisions#NP1. 새 다이어그램의 자리\|NP1]]) |
 | | 삭제 | 이 Method를 호출하던 호출 블록을 보이던 이름의 `named`로 바꾼다 |
 | | 헤더 달기 · 제거 · 종류 바꾸기 | 제거하면 호출하던 호출 블록이 보이던 이름의 `named`가 된다. 호출하는 호출 블록이 있는 Method는 Event로 바꿀 수 없다 |

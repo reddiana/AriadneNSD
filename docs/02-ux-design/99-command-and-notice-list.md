@@ -243,6 +243,7 @@ tags:
 | 같은 범위의 접기 영역이 이미 있습니다. | `reason.foldExists` |
 | 다른 접기 영역의 끝에 걸칩니다. 그 안쪽이나 그 전체를 선택하세요. | `reason.foldsCross` |
 | 이 문서에 없는 것을 호출하는 블록이라 펴 보거나 풀 수 없습니다. | `reason.notCallable` |
+| 호출할 이름이 비어 있어 Method를 만들 수 없습니다. 이름을 먼저 입력하세요. | `reason.noCallName` |
 | 호출할 이름은 비울 수 없어 원래 이름으로 되돌렸습니다. | `reason.emptyCallName` |
 | 접을 것이 없습니다. | `reason.nothingToFold` |
 | 펼 것이 없습니다. | `reason.nothingToUnfold` |

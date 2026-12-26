@@ -1,4 +1,4 @@
-// The words that say which files open (R-EXP-06, UX UM2).
+// The words that say which files open (R-EXP-05, UX UM2).
 import { describe, expect, it } from 'vitest';
 
 import { openableExtensions } from './examples-modal';
