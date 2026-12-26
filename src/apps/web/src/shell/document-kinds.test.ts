@@ -16,6 +16,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { download } from '../files/file-fallback';
 import { browserDeflate, writeShareLink } from '../files/share-link';
 import { memoryDb } from '../storage/browser-db';
+import type { PlacesAnswer } from '../editor-contract';
 import { createSettingsStore } from '../storage/settings-store';
 import type { Channel, TabMessage } from './tab-lock';
 import type { Clock } from './timers';
@@ -52,7 +53,14 @@ function manualClock(): Clock & { advance: (milliseconds: number) => void } {
   };
 }
 
+/** A fixed wait, only before a check that nothing happened. */
 const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
+
+/** Waits for a result, however slow the machine is. */
+const until = (check: () => unknown) => vi.waitFor(check, { timeout: 10_000, interval: 5 });
+
+// Above `until`'s limit: a slow machine must not fail on time either.
+vi.setConfig({ testTimeout: 60_000 });
 
 /** A file on the computer, as Chromium gives it. */
 function fileOf(name: string, text: string, permission: PermissionState = 'granted') {
@@ -218,6 +226,18 @@ function setup(options: SetupOptions = {}) {
   });
   editors.push(editor);
   const dialog = () => editor.chromeState().dialog;
+  /** Waits until the editor asks a question with `part` in it. */
+  const asked = (part: string) =>
+    until(() => {
+      expect(dialog()?.message).toContain(part);
+    });
+  /** Answers the open · save window once it asks. */
+  const answerPlaces = async (answer: PlacesAnswer): Promise<void> => {
+    await until(() => {
+      expect(shell.places.request()).not.toBeNull();
+    });
+    shell.places.answer(answer);
+  };
   return {
     shell,
     editor,
@@ -226,17 +246,19 @@ function setup(options: SetupOptions = {}) {
     settings,
     titles,
     dialog,
+    asked,
+    answerPlaces,
     /** Whether this tab answers another one that it is editing the document `key`. */
     holdsLock: (key: string | undefined): boolean => {
       posted.length = 0;
       hear({ data: { type: 'who', key, from: 'other tab' } });
       return posted.some((message) => message.type === 'mine');
     },
-    start: async (fragment?: string): Promise<void> => {
-      await shell.start(editor, fragment);
-      await settle();
-    },
-    /** Opens a file as a drop of one file does. */
+    start: (fragment?: string): Promise<void> => shell.start(editor, fragment),
+    /**
+     * Opens a file as a drop of one file does. Returns once the shell asks something or shows
+     * the file; a file that is already shown needs a wait of its own.
+     */
     open: async (file: { handle: FileSystemFileHandle }): Promise<void> => {
       const item = {
         kind: 'file',
@@ -244,7 +266,12 @@ function setup(options: SetupOptions = {}) {
         getAsFileSystemHandle: () => Promise.resolve(file.handle),
       };
       shell.openDropped({ items: [item] } as unknown as DataTransfer);
-      await settle();
+      await until(async () => {
+        if (dialog() === null) {
+          expect(editor.status().name).toBe(file.handle.name);
+          expect((await db.recentFiles())[0]?.name).toBe(file.handle.name);
+        }
+      });
     },
     /** An edit: the first makes the empty block of a new diagram a While, the next adds to it. */
     edit: () => {
@@ -255,7 +282,7 @@ function setup(options: SetupOptions = {}) {
       editor.commands.run('block.insert.while');
       expect(editor.status().revision).toBeGreaterThan(before);
     },
-    /** Lets auto save's time pass. */
+    /** Lets auto save's time pass. What it writes is waited for with `until`. */
     wait: async (): Promise<void> => {
       clock.advance(autosaveDelay);
       await settle();
@@ -281,11 +308,10 @@ describe('the kinds of document (11-documents-and-files)', () => {
     'T-3630 · R-ALL-03 · UX US1: a new document (%s): save asks where, ● after an edit, leaving asks, no auto save',
     async (_name, make) => {
       const context = setup();
-      const { shell, editor, clock, titles, dialog, start, edit, wait } = context;
+      const { shell, editor, clock, titles, dialog, start, edit, wait, asked } = context;
       const picker = savePicker(fileOf('new.ns.svg', ''));
       await start();
       await make(context);
-      await settle();
       expect(editor.status()).toMatchObject({ dirty: false, readOnly: false, place: 'file' });
       edit();
       expect(editor.status().dirty).toBe(true);
@@ -297,20 +323,20 @@ describe('the kinds of document (11-documents-and-files)', () => {
       expect(shell.places.request()).toBeNull();
       expect(editor.status().dirty).toBe(true);
       const saving = editor.save();
-      await settle();
-      expect(shell.places.request()).toMatchObject({ mode: 'save' });
+      await until(() => {
+        expect(shell.places.request()).toMatchObject({ mode: 'save' });
+      });
       shell.places.answer(null);
       await saving;
       const leaving = shell.newDocument();
-      await settle();
-      expect(dialog()?.message).toContain('is a new document that has never been saved');
+      await asked('is a new document that has never been saved');
       dialog()?.answer(null);
       await leaving;
     },
   );
 
   it('T-3631 · R-WEB-02: a file document: save writes the file, leaving does not ask, auto save writes', async () => {
-    const { shell, editor, db, titles, dialog, start, open, edit, wait } = setup();
+    const { shell, editor, db, titles, dialog, start, open, edit, wait, asked } = setup();
     const file = fileOf('a.ns.svg', savedFile('A'));
     const picker = savePicker(fileOf('other.ns.svg', ''));
     await start();
@@ -325,17 +351,20 @@ describe('the kinds of document (11-documents-and-files)', () => {
     expect(titles.at(-1)).toBe('a.ns.svg – AriadneNSD');
     edit();
     await wait();
-    expect(file.state.writes).toBe(2);
-    expect(editor.status().dirty).toBe(false);
+    await until(() => {
+      expect(file.state.writes).toBe(2);
+      expect(editor.status().dirty).toBe(false);
+    });
     edit();
     const latest = editor.snapshot();
     await shell.newDocument();
-    await settle();
+    await until(() => {
+      expect(editor.status().name).toBe('Untitled.ns.svg');
+    });
     expect(dialog()).toBeNull();
-    expect(editor.status().name).toBe('Untitled.ns.svg');
     expect((await db.backups()).map(({ snapshot }) => snapshot)).toEqual([latest]);
     await open(file);
-    expect(dialog()?.message).toContain('Restore them?');
+    await asked('Restore them?');
     dialog()?.answer(null);
   });
 
@@ -345,7 +374,9 @@ describe('the kinds of document (11-documents-and-files)', () => {
     });
     await start();
     await shell.openFile(new File([savedFile('A')], 'a.ns.svg'));
-    await settle();
+    await until(async () => {
+      expect((await db.recentFiles())[0]?.name).toBe('a.ns.svg');
+    });
     expect(editor.status()).toMatchObject({ dirty: false, place: 'file' });
     edit();
     await wait();
@@ -358,10 +389,11 @@ describe('the kinds of document (11-documents-and-files)', () => {
     edit();
     clock.advance(backupDelay);
     await shell.newDocument();
-    await settle();
+    await until(async () => {
+      expect(editor.status().name).toBe('Untitled.ns.svg');
+      expect(await db.backups()).toHaveLength(1);
+    });
     expect(dialog()).toBeNull();
-    expect(editor.status().name).toBe('Untitled.ns.svg');
-    expect(await db.backups()).toHaveLength(1);
   });
 
   it.each([true, false])(
@@ -370,17 +402,18 @@ describe('the kinds of document (11-documents-and-files)', () => {
       const db = memoryDb();
       const text = savedFile('A');
       await db.putDocument({ key: 'b1', name: 'Mine', text, savedAt: 1, size: text.length });
-      const { shell, editor, titles, dialog, start, edit, wait, clock } = setup({
+      const { shell, editor, titles, dialog, start, edit, wait, clock, answerPlaces } = setup({
         db,
         canWriteInPlace,
       });
       const stored = async () => gist((await db.document('b1'))?.text ?? '');
       await start();
       const opening = shell.openFromPicker();
-      await settle();
-      shell.places.answer({ kind: 'open', key: 'b1' });
+      await answerPlaces({ kind: 'open', key: 'b1' });
       await opening;
-      await settle();
+      await until(async () => {
+        expect((await db.recentFiles())[0]?.name).toBe('Mine');
+      });
       expect(editor.status()).toMatchObject({ dirty: false, place: 'browser' });
       edit();
       expect(titles.at(-1)).toBe('● Mine – AriadneNSD');
@@ -389,16 +422,19 @@ describe('the kinds of document (11-documents-and-files)', () => {
       expect(await stored()).toBe('A while');
       edit();
       await wait();
-      expect(await stored()).toBe('A while while');
-      expect(editor.status()).toMatchObject({ dirty: false, place: 'browser' });
+      await until(async () => {
+        expect(await stored()).toBe('A while while');
+        expect(editor.status()).toMatchObject({ dirty: false, place: 'browser' });
+      });
       expect(download).not.toHaveBeenCalled();
       edit();
       clock.advance(backupDelay);
       await shell.newDocument();
-      await settle();
+      await until(async () => {
+        expect(editor.status()).toMatchObject({ name: 'Untitled.ns.svg', place: 'file' });
+        expect(await db.backups()).toHaveLength(1);
+      });
       expect(dialog()).toBeNull();
-      expect(editor.status()).toMatchObject({ name: 'Untitled.ns.svg', place: 'file' });
-      expect(await db.backups()).toHaveLength(1);
     },
   );
 
@@ -422,9 +458,10 @@ describe('the kinds of document (11-documents-and-files)', () => {
     expect(await db.backups()).toEqual([]);
     expect(picker).not.toHaveBeenCalled();
     await shell.newDocument();
-    await settle();
+    await until(() => {
+      expect(editor.status()).toMatchObject({ name: 'Untitled.ns.svg', readOnly: false });
+    });
     expect(dialog()).toBeNull();
-    expect(editor.status()).toMatchObject({ name: 'Untitled.ns.svg', readOnly: false });
     // "Edit" belongs to view mode only: later it leaves the document as it is.
     shell.startEditing();
     expect(editor.status().dirty).toBe(false);
@@ -447,13 +484,16 @@ describe('the kinds of document (11-documents-and-files)', () => {
     });
     expect(second.editor.chromeState().notice?.level).toBe('warn');
     await first.shell.newDocument();
-    await settle();
-    expect(second.editor.status()).toMatchObject({ readOnly: false, dirty: false });
+    await until(() => {
+      expect(second.editor.status()).toMatchObject({ readOnly: false, dirty: false });
+    });
     expect(second.editor.status().readOnlyReason).toBeUndefined();
     expect(second.editor.chromeState().notice?.level).toBe('info');
     second.edit();
     await second.wait();
-    expect(gist(file.state.text)).toBe('A while');
+    await until(() => {
+      expect(gist(file.state.text)).toBe('A while');
+    });
   });
 
   it.each(['computer', 'browser'] as const)(
@@ -464,26 +504,28 @@ describe('the kinds of document (11-documents-and-files)', () => {
         'Shared.ns.svg',
         browserDeflate(),
       );
-      const { shell, editor, db, start, edit, wait } = setup();
+      const { shell, editor, db, start, edit, wait, answerPlaces } = setup();
       const file = fileOf('copy.ns.svg', '');
       savePicker(file);
       await start(link);
       shell.startEditing();
       edit();
       const saving = editor.save();
-      await settle();
-      shell.places.answer(
+      await answerPlaces(
         side === 'computer' ? { kind: 'computer' } : { kind: 'save', name: 'Copy' },
       );
       await saving;
-      await settle();
       const stored = async () =>
         gist(side === 'computer' ? file.state.text : ((await db.documents())[0]?.text ?? ''));
-      expect(await stored()).toBe('Shared while');
+      await until(async () => {
+        expect(await stored()).toBe('Shared while');
+      });
       edit();
       await wait();
-      expect(await stored()).toBe('Shared while while');
-      expect(editor.status().dirty).toBe(false);
+      await until(async () => {
+        expect(await stored()).toBe('Shared while while');
+        expect(editor.status().dirty).toBe(false);
+      });
     },
   );
 });
@@ -505,9 +547,11 @@ describe('auto save and Save As (06-web 2)', () => {
       savedAt: 1,
     });
     await second.open(file);
+    await second.asked('Restore them?');
     second.dialog()?.answer('confirm');
-    await settle();
-    expect(second.editor.status()).toMatchObject({ readOnly: true, dirty: true });
+    await until(() => {
+      expect(second.editor.status()).toMatchObject({ readOnly: true, dirty: true });
+    });
     await second.wait();
     expect(file.state.writes).toBe(0);
   });
@@ -527,7 +571,9 @@ describe('auto save and Save As (06-web 2)', () => {
     settings.set(autosaveSettingKey, true);
     edit();
     await wait();
-    expect(file.state.writes).toBe(1);
+    await until(() => {
+      expect(file.state.writes).toBe(1);
+    });
   });
 
   it('T-3639 · 06-web 2: without write permission auto save neither writes nor asks, and goes on after a save that has it', async () => {
@@ -548,32 +594,39 @@ describe('auto save and Save As (06-web 2)', () => {
     });
     edit();
     await wait();
-    expect(editor.chromeState().notice?.level).toBe('warn');
+    await until(() => {
+      expect(editor.chromeState().notice?.level).toBe('warn');
+    });
     Object.assign(file.handle, { createWritable });
     await editor.save();
     expect(file.state.writes).toBe(1);
     edit();
     await wait();
-    expect(file.state.writes).toBe(2);
+    await until(() => {
+      expect(file.state.writes).toBe(2);
+    });
   });
 
   it('T-3640 · R-WEB-03 · BUG-18: Save As to another file drops the old backup and moves the tab lock', async () => {
-    const { shell, editor, db, clock, start, open, edit, holdsLock } = setup();
+    const { editor, db, clock, start, open, edit, holdsLock, answerPlaces } = setup();
     await start();
     await open(fileOf('a.ns.svg', savedFile('A')));
     edit();
     clock.advance(backupDelay);
-    await settle();
+    await until(async () => {
+      expect(await db.backups()).toHaveLength(1);
+    });
     const [backup] = await db.backups();
     expect(backup?.name).toBe('a.ns.svg');
     expect(holdsLock(backup?.key)).toBe(true);
     savePicker(fileOf('copy.ns.svg', ''));
     editor.commands.run('file.saveAs');
-    await settle();
-    shell.places.answer({ kind: 'computer' });
-    await settle();
-    expect(editor.status()).toMatchObject({ name: 'copy.ns.svg', dirty: false });
-    expect(await db.backups()).toEqual([]);
+    await answerPlaces({ kind: 'computer' });
+    await until(async () => {
+      expect(editor.status()).toMatchObject({ name: 'copy.ns.svg', dirty: false });
+      expect(await db.backups()).toEqual([]);
+      expect((await db.recentFiles())[0]?.name).toBe('copy.ns.svg');
+    });
     const newKey = (await db.recentFiles())[0]?.key;
     expect(newKey).not.toBe(backup?.key);
     expect(holdsLock(newKey)).toBe(true);
