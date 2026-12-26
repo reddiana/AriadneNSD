@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1077" height="948" viewBox="0 0 1077 948">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="895" height="1114" viewBox="0 0 895 1114">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="c8897a4fb03cd62ff072c49f9aff80f158e2bc55aada41c21f34e045e639fd0c"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="4097d411d714abc47c860decd58ef539eaec8be92e23e9f1e2ffe4f96f635558"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 5,
@@ -16,6 +16,10 @@
       "head": {
         "kind": "event",
         "text": "main()"
+      },
+      "position": {
+        "x": 0,
+        "y": 0
       },
       "body": [
         {
@@ -91,6 +95,10 @@
         "kind": "method",
         "text": "build(node, lo, hi)"
       },
+      "position": {
+        "x": 0,
+        "y": 426
+      },
       "body": [
         {
           "id": "b10",
@@ -149,6 +157,10 @@
       "head": {
         "kind": "method",
         "text": "query(node, lo, hi, l, r)"
+      },
+      "position": {
+        "x": 513,
+        "y": 426
       },
       "body": [
         {
@@ -238,6 +250,10 @@
       "head": {
         "kind": "method",
         "text": "update(node, lo, hi, i, x)"
+      },
+      "position": {
+        "x": 0,
+        "y": 834
       },
       "body": [
         {
@@ -354,93 +370,93 @@
 <rect x="24" y="356" width="306" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <text x="34" y="376" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 25</tspan></text>
 <text x="34" y="394" font-size="13" fill="#151a22" xml:space="preserve">print(s)</text>
-<text x="418" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
-<text x="418" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build(node, lo, hi)</tspan></text>
-<path d="M418 64 L887 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="418" y="64" width="469" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M418 64 L555 112 L887 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="555" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">lo == hi</text>
-<text x="424" y="107" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
-<text x="881" y="107" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
-<rect x="418" y="112" width="137" height="128" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="428" y="132" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = a[lo]</text>
-<rect x="555" y="112" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="565" y="132" font-size="13" fill="#151a22" xml:space="preserve">mid = (lo + hi) // <tspan fill="#8a5a00">2</tspan></text>
-<rect x="555" y="144" width="332" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M562 144 L562 176" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M880 144 L880 176" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="572" y="164" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build</tspan>(2 * node, lo, mid)</text>
-<rect x="555" y="176" width="332" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M562 176 L562 208" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M880 176 L880 208" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="572" y="196" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build</tspan>(2 * node + 1, mid + 1, hi)</text>
-<rect x="555" y="208" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="565" y="228" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = tree[<tspan fill="#8a5a00">2</tspan> * node] + tree[<tspan fill="#8a5a00">2</tspan> * node + <tspan fill="#8a5a00">1</tspan>]</text>
-<text x="418" y="296" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
-<text x="418" y="313" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">query(node, lo, hi, l, r)</tspan></text>
-<path d="M418 324 L752 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="418" y="324" width="334" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M418 324 L669 372 L752 324" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="669" y="342" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r &lt; lo <tspan fill="#1f45d6">or</tspan> hi &lt; l</text>
-<text x="424" y="367" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
-<text x="746" y="367" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
-<rect x="418" y="372" width="251" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M432 372 L418 397 L432 422" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="442" y="392" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># keine Überlappung</tspan></text>
-<text x="442" y="410" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#8a5a00">0</tspan></text>
-<rect x="669" y="372" width="83" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="710.5" cy="397" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M706 401.5 L715 392.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="418" y="422" width="334" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M418 422 L664 470 L752 422" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="664" y="440" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">l &lt;= lo <tspan fill="#1f45d6">and</tspan> hi &lt;= r</text>
-<text x="424" y="465" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
-<text x="746" y="465" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
-<rect x="418" y="470" width="246" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M432 470 L418 495 L432 520" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="442" y="490" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># ganz im Bereich</tspan></text>
-<text x="442" y="508" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> tree[node]</text>
-<rect x="664" y="470" width="88" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="708" cy="495" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M703.5 499.5 L712.5 490.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="418" y="520" width="334" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="428" y="540" font-size="13" fill="#151a22" xml:space="preserve">mid = (lo + hi) // <tspan fill="#8a5a00">2</tspan></text>
-<rect x="418" y="552" width="334" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M425 552 L425 584" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M745 552 L745 584" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="435" y="572" font-size="13" fill="#151a22" xml:space="preserve">left ← <tspan font-weight="600">query</tspan>(2 * node, lo, mid, l, r)</text>
-<rect x="418" y="584" width="334" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M425 584 L425 616" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M745 584 L745 616" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="435" y="604" font-size="13" fill="#151a22" xml:space="preserve">right ← <tspan font-weight="600">query</tspan>(2 * node + 1, mid + 1, hi, l, r)</text>
-<rect x="418" y="616" width="334" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="428" y="636" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> left + right</text>
-<text x="418" y="704" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
-<text x="418" y="721" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">update(node, lo, hi, i, x)</tspan></text>
-<path d="M418 732 L1053 732" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="418" y="732" width="635" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M418 732 L529 780 L1053 732" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="529" y="750" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">lo == hi</text>
-<text x="424" y="775" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
-<text x="1047" y="775" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
-<rect x="418" y="780" width="111" height="144" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="428" y="800" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = x</text>
-<rect x="529" y="780" width="524" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="539" y="800" font-size="13" fill="#151a22" xml:space="preserve">mid = (lo + hi) // <tspan fill="#8a5a00">2</tspan></text>
-<rect x="529" y="812" width="524" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M529 812 L765 860 L1053 812" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="765" y="830" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i &lt;= mid</text>
-<text x="535" y="855" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
-<text x="1047" y="855" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
-<rect x="529" y="860" width="236" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M536 860 L536 892" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M758 860 L758 892" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="546" y="880" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">update</tspan>(2 * node, lo, mid, i, x)</text>
-<rect x="765" y="860" width="288" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M772 860 L772 892" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M1046 860 L1046 892" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="782" y="880" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">update</tspan>(2 * node + 1, mid + 1, hi, i, x)</text>
-<rect x="529" y="892" width="524" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="539" y="912" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = tree[<tspan fill="#8a5a00">2</tspan> * node] + tree[<tspan fill="#8a5a00">2</tspan> * node + <tspan fill="#8a5a00">1</tspan>]</text>
+<text x="24" y="462" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="24" y="479" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build(node, lo, hi)</tspan></text>
+<path d="M24 490 L493 490" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="490" width="469" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 490 L161 538 L493 490" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="161" y="508" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">lo == hi</text>
+<text x="30" y="533" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="487" y="533" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="24" y="538" width="137" height="128" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="558" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = a[lo]</text>
+<rect x="161" y="538" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="171" y="558" font-size="13" fill="#151a22" xml:space="preserve">mid = (lo + hi) // <tspan fill="#8a5a00">2</tspan></text>
+<rect x="161" y="570" width="332" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M168 570 L168 602" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M486 570 L486 602" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="178" y="590" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build</tspan>(2 * node, lo, mid)</text>
+<rect x="161" y="602" width="332" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M168 602 L168 634" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M486 602 L486 634" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="178" y="622" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">build</tspan>(2 * node + 1, mid + 1, hi)</text>
+<rect x="161" y="634" width="332" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="171" y="654" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = tree[<tspan fill="#8a5a00">2</tspan> * node] + tree[<tspan fill="#8a5a00">2</tspan> * node + <tspan fill="#8a5a00">1</tspan>]</text>
+<text x="537" y="462" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="537" y="479" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">query(node, lo, hi, l, r)</tspan></text>
+<path d="M537 490 L871 490" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="537" y="490" width="334" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M537 490 L788 538 L871 490" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="788" y="508" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">r &lt; lo <tspan fill="#1f45d6">or</tspan> hi &lt; l</text>
+<text x="543" y="533" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="865" y="533" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="537" y="538" width="251" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M551 538 L537 563 L551 588" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="561" y="558" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># keine Überlappung</tspan></text>
+<text x="561" y="576" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#8a5a00">0</tspan></text>
+<rect x="788" y="538" width="83" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="829.5" cy="563" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M825 567.5 L834 558.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="537" y="588" width="334" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M537 588 L783 636 L871 588" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="783" y="606" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">l &lt;= lo <tspan fill="#1f45d6">and</tspan> hi &lt;= r</text>
+<text x="543" y="631" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="865" y="631" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="537" y="636" width="246" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M551 636 L537 661 L551 686" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="561" y="656" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># ganz im Bereich</tspan></text>
+<text x="561" y="674" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> tree[node]</text>
+<rect x="783" y="636" width="88" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="827" cy="661" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M822.5 665.5 L831.5 656.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="537" y="686" width="334" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="547" y="706" font-size="13" fill="#151a22" xml:space="preserve">mid = (lo + hi) // <tspan fill="#8a5a00">2</tspan></text>
+<rect x="537" y="718" width="334" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M544 718 L544 750" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M864 718 L864 750" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="554" y="738" font-size="13" fill="#151a22" xml:space="preserve">left ← <tspan font-weight="600">query</tspan>(2 * node, lo, mid, l, r)</text>
+<rect x="537" y="750" width="334" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M544 750 L544 782" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M864 750 L864 782" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="554" y="770" font-size="13" fill="#151a22" xml:space="preserve">right ← <tspan font-weight="600">query</tspan>(2 * node + 1, mid + 1, hi, l, r)</text>
+<rect x="537" y="782" width="334" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="547" y="802" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> left + right</text>
+<text x="24" y="870" font-size="12" fill="#5a6476" xml:space="preserve">Methode</text>
+<text x="24" y="887" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">update(node, lo, hi, i, x)</tspan></text>
+<path d="M24 898 L659 898" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="898" width="635" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 898 L135 946 L659 898" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="135" y="916" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">lo == hi</text>
+<text x="30" y="941" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="653" y="941" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="24" y="946" width="111" height="144" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="966" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = x</text>
+<rect x="135" y="946" width="524" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="145" y="966" font-size="13" fill="#151a22" xml:space="preserve">mid = (lo + hi) // <tspan fill="#8a5a00">2</tspan></text>
+<rect x="135" y="978" width="524" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M135 978 L371 1026 L659 978" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="371" y="996" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">i &lt;= mid</text>
+<text x="141" y="1021" font-size="12" fill="#4b5567" xml:space="preserve">ja</text>
+<text x="653" y="1021" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">nein</text>
+<rect x="135" y="1026" width="236" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M142 1026 L142 1058" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M364 1026 L364 1058" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="152" y="1046" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">update</tspan>(2 * node, lo, mid, i, x)</text>
+<rect x="371" y="1026" width="288" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M378 1026 L378 1058" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M652 1026 L652 1058" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="388" y="1046" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">update</tspan>(2 * node + 1, mid + 1, hi, i, x)</text>
+<rect x="135" y="1058" width="524" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="145" y="1078" font-size="13" fill="#151a22" xml:space="preserve">tree[node] = tree[<tspan fill="#8a5a00">2</tspan> * node] + tree[<tspan fill="#8a5a00">2</tspan> * node + <tspan fill="#8a5a00">1</tspan>]</text>
 </g>
 </svg>

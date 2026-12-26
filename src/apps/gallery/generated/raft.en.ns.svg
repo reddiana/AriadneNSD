@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="1970" height="1278" viewBox="0 0 1970 1278">
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="871" height="2744" viewBox="0 0 871 2744">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="684093f3570f48faa2aaa63b4f8047a1cd1e127ec0e3a4d5e7d5ad15b96eb8bc"><![CDATA[
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="2e5d0239837e792e2757479690ab49623eb0940593a7fad9e3aa3555ff817b5c"><![CDATA[
 {
   "format": "ariadne-nsd",
   "version": 5,
@@ -16,6 +16,10 @@
       "head": {
         "kind": "event",
         "text": "When the election timer runs out"
+      },
+      "position": {
+        "x": 0,
+        "y": 0
       },
       "body": [
         {
@@ -70,6 +74,10 @@
       "head": {
         "kind": "event",
         "text": "When a vote request arrives"
+      },
+      "position": {
+        "x": 0,
+        "y": 328
       },
       "body": [
         {
@@ -185,6 +193,10 @@
         "kind": "event",
         "text": "When a vote reply arrives"
       },
+      "position": {
+        "x": 0,
+        "y": 750
+      },
       "body": [
         {
           "id": "b20",
@@ -284,6 +296,10 @@
         "kind": "event",
         "text": "When the heartbeat timer runs out"
       },
+      "position": {
+        "x": 0,
+        "y": 1142
+      },
       "body": [
         {
           "id": "b30",
@@ -322,6 +338,10 @@
       "head": {
         "kind": "event",
         "text": "When a client request arrives"
+      },
+      "position": {
+        "x": 299,
+        "y": 1142
       },
       "body": [
         {
@@ -366,6 +386,10 @@
       "head": {
         "kind": "event",
         "text": "When a log replication request arrives"
+      },
+      "position": {
+        "x": 0,
+        "y": 1356
       },
       "body": [
         {
@@ -501,6 +525,10 @@
         "kind": "event",
         "text": "When a log replication reply arrives"
       },
+      "position": {
+        "x": 0,
+        "y": 1910
+      },
       "body": [
         {
           "id": "b52",
@@ -595,6 +623,10 @@
         "kind": "method",
         "text": "Send the log to every peer"
       },
+      "position": {
+        "x": 0,
+        "y": 2252
+      },
       "body": [
         {
           "id": "b61",
@@ -620,6 +652,10 @@
       "head": {
         "kind": "method",
         "text": "Apply committed entries to the state machine"
+      },
+      "position": {
+        "x": 333,
+        "y": 2252
       },
       "body": [
         {
@@ -671,6 +707,10 @@
       "head": {
         "kind": "method",
         "text": "Step down to follower"
+      },
+      "position": {
+        "x": 0,
+        "y": 2512
       },
       "body": [
         {
@@ -831,178 +871,178 @@
 <rect x="474" y="928" width="52" height="194" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
 <circle cx="500" cy="1025" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
 <path d="M495.5 1029.5 L504.5 1020.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<text x="687" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
-<text x="687" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">When the heartbeat timer runs out</tspan></text>
-<path d="M687 64 L942 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="687" y="64" width="255" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M687 64 L890 112 L942 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="880" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Am I the leader?</text>
-<text x="693" y="107" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="936" y="107" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="687" y="112" width="203" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M694 112 L694 144" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M883 112 L883 144" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="704" y="132" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Send the log to every peer</tspan></text>
-<rect x="890" y="112" width="52" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="916" cy="128" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M911.5 132.5 L920.5 123.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<text x="687" y="200" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
-<text x="687" y="217" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">When a client request arrives</tspan></text>
-<path d="M687 228 L1150 228" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="687" y="228" width="463" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M687 228 L896 276 L1150 228" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="896" y="246" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Am I the leader?</text>
-<text x="693" y="271" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1144" y="271" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="687" y="276" width="209" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="697" y="296" font-size="13" fill="#151a22" xml:space="preserve">Append the command to the log</text>
-<text x="697" y="314" font-size="13" fill="#151a22" xml:space="preserve">as a new entry of this term</text>
-<rect x="687" y="326" width="209" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M694 326 L694 358" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M889 326 L889 358" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="704" y="346" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Send the log to every peer</tspan></text>
-<rect x="896" y="276" width="254" height="82" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="906" y="296" font-size="13" fill="#151a22" xml:space="preserve">Tell the client the leader's address</text>
-<text x="687" y="414" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
-<text x="687" y="431" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">When a log replication request arrives</tspan></text>
-<path d="M687 442 L1281 442" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="687" y="442" width="594" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M687 442 L798 490 L1281 442" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="798" y="460" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Request term &lt; my term?</text>
-<text x="693" y="485" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1275" y="485" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="687" y="490" width="111" height="422" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="697" y="510" font-size="13" fill="#151a22" xml:space="preserve">Reply: failure</text>
-<text x="697" y="528" font-size="13" fill="#151a22" xml:space="preserve">(with my term)</text>
-<rect x="798" y="490" width="483" height="66" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M798 490 L1168 556 L1281 490" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1168" y="508" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Request term &gt; my term,</text>
-<text x="1168" y="526" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">or am I a candidate?</text>
-<text x="804" y="551" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1275" y="551" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="798" y="556" width="370" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M805 556 L805 588" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M1161 556 L1161 588" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="815" y="576" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Step down to follower</tspan></text>
-<rect x="1168" y="556" width="113" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="1224.5" cy="572" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M1220 576.5 L1229 567.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="798" y="588" width="483" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="808" y="608" font-size="13" fill="#151a22" xml:space="preserve">Reset the election timer</text>
-<rect x="798" y="620" width="483" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M798 620 L1170 668 L1281 620" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1102" y="638" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Do the previous entry's index and term match my log?</text>
-<text x="804" y="663" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1275" y="663" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="798" y="668" width="372" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="808" y="688" font-size="13" fill="#151a22" xml:space="preserve">Delete my entries from the first conflict on</text>
-<rect x="798" y="700" width="372" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="808" y="720" font-size="13" fill="#151a22" xml:space="preserve">Append the new entries to the log</text>
-<rect x="798" y="732" width="372" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M798 732 L1118 780 L1170 732" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1065.5" y="750" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Leader's commit index &gt; mine?</text>
-<text x="804" y="775" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1164" y="775" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="798" y="780" width="320" height="68" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="808" y="800" font-size="13" fill="#151a22" xml:space="preserve">Raise my commit index</text>
-<text x="808" y="818" font-size="13" fill="#151a22" xml:space="preserve">(to the smaller of the leader's commit index</text>
-<text x="808" y="836" font-size="13" fill="#151a22" xml:space="preserve">and my last index)</text>
-<rect x="798" y="848" width="320" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M805 848 L805 880" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M1111 848 L1111 880" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="815" y="868" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Apply committed entries to the state machine</tspan></text>
-<rect x="1118" y="780" width="52" height="100" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="1144" cy="830" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M1139.5 834.5 L1148.5 825.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="798" y="880" width="372" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="808" y="900" font-size="13" fill="#151a22" xml:space="preserve">Reply: success</text>
-<rect x="1170" y="668" width="111" height="244" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1180" y="688" font-size="13" fill="#151a22" xml:space="preserve">Reply: failure</text>
-<text x="687" y="968" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
-<text x="687" y="985" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">When a log replication reply arrives</tspan></text>
-<path d="M687 996 L1510 996" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="687" y="996" width="823" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M687 996 L858 1044 L1510 996" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="858" y="1014" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Reply term &gt; my term?</text>
-<text x="693" y="1039" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1504" y="1039" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="687" y="1044" width="171" height="210" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M694 1044 L694 1254" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M851 1044 L851 1254" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="704" y="1064" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Step down to follower</tspan></text>
-<rect x="858" y="1044" width="652" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M858 1044 L1230 1092 L1510 1044" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1230" y="1062" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Success?</text>
-<text x="864" y="1087" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1504" y="1087" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="858" y="1092" width="372" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="868" y="1112" font-size="13" fill="#151a22" xml:space="preserve">Raise the peer's match index and next index</text>
-<rect x="858" y="1124" width="372" height="66" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M858 1124 L1178 1190 L1230 1124" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1080" y="1142" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Is an entry of this term held by a majority</text>
-<text x="1080" y="1160" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">not committed yet?</text>
-<text x="864" y="1185" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1224" y="1185" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="858" y="1190" width="320" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="868" y="1210" font-size="13" fill="#151a22" xml:space="preserve">Raise the commit index up to it</text>
-<rect x="858" y="1222" width="320" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M865 1222 L865 1254" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<path d="M1171 1222 L1171 1254" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="875" y="1242" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Apply committed entries to the state machine</tspan></text>
-<rect x="1178" y="1190" width="52" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="1204" cy="1222" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M1199.5 1226.5 L1208.5 1217.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="1230" y="1092" width="280" height="162" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1240" y="1112" font-size="13" fill="#151a22" xml:space="preserve">Lower the peer's next index by one</text>
-<text x="1240" y="1130" font-size="13" fill="#151a22" xml:space="preserve">(it is sent again at the next heartbeat)</text>
-<text x="1598" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="1598" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Send the log to every peer</tspan></text>
-<path d="M1598 64 L1887 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="1598" y="64" width="289" height="168" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1608" y="84" font-size="13" fill="#151a22" xml:space="preserve">While a peer is left to send to</text>
-<rect x="1620" y="96" width="267" height="68" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1630" y="116" font-size="13" fill="#151a22" xml:space="preserve">Pick the entries for that peer</text>
-<text x="1630" y="134" font-size="13" fill="#151a22" xml:space="preserve">(from its next index to the end;</text>
-<text x="1630" y="152" font-size="13" fill="#151a22" xml:space="preserve">if there are none, an empty heartbeat)</text>
-<rect x="1620" y="164" width="267" height="68" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1630" y="184" font-size="13" fill="#151a22" xml:space="preserve">Send a log replication request</text>
-<text x="1630" y="202" font-size="13" fill="#151a22" xml:space="preserve">(term, previous index and term,</text>
-<text x="1630" y="220" font-size="13" fill="#151a22" xml:space="preserve">entries, commit index)</text>
-<text x="1598" y="288" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="1598" y="305" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Apply committed entries to the state machine</tspan></text>
-<path d="M1598 316 L1946 316" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="1598" y="316" width="348" height="176" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1608" y="336" font-size="13" fill="#151a22" xml:space="preserve">applied index &lt; commit index</text>
-<rect x="1620" y="348" width="326" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1630" y="368" font-size="13" fill="#151a22" xml:space="preserve">Increase the applied index by one</text>
-<rect x="1620" y="380" width="326" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1630" y="400" font-size="13" fill="#151a22" xml:space="preserve">Apply that entry's command to the state machine</text>
-<rect x="1620" y="412" width="326" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1620 412 L1889 460 L1946 412" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1884" y="430" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Am I the leader?</text>
-<text x="1626" y="455" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1940" y="455" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="1620" y="460" width="269" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1630" y="480" font-size="13" fill="#151a22" xml:space="preserve">Reply to the client with the result</text>
-<rect x="1889" y="460" width="57" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="1917.5" cy="476" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M1913 480.5 L1922 471.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<text x="1598" y="548" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
-<text x="1598" y="565" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Step down to follower</tspan></text>
-<path d="M1598 576 L1917 576" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<rect x="1598" y="576" width="319" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<path d="M1598 576 L1865 624 L1917 576" fill="none" stroke="#5b77ad" stroke-width="1"/>
-<text x="1816" y="594" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Other side's term &gt; my term?</text>
-<text x="1604" y="619" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
-<text x="1911" y="619" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
-<rect x="1598" y="624" width="267" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1608" y="644" font-size="13" fill="#151a22" xml:space="preserve">Raise my term to the other side's term</text>
-<rect x="1598" y="656" width="267" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1608" y="676" font-size="13" fill="#151a22" xml:space="preserve">Clear my vote for this term</text>
-<rect x="1865" y="624" width="52" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<circle cx="1891" cy="656" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
-<path d="M1886.5 660.5 L1895.5 651.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
-<rect x="1598" y="688" width="319" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
-<text x="1608" y="708" font-size="13" fill="#151a22" xml:space="preserve">Become a follower</text>
+<text x="24" y="1178" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="1195" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">When the heartbeat timer runs out</tspan></text>
+<path d="M24 1206 L279 1206" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="1206" width="255" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 1206 L227 1254 L279 1206" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="217" y="1224" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Am I the leader?</text>
+<text x="30" y="1249" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="273" y="1249" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="1254" width="203" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 1254 L31 1286" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M220 1254 L220 1286" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="1274" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Send the log to every peer</tspan></text>
+<rect x="227" y="1254" width="52" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="253" cy="1270" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M248.5 1274.5 L257.5 1265.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<text x="323" y="1178" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="323" y="1195" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">When a client request arrives</tspan></text>
+<path d="M323 1206 L786 1206" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="323" y="1206" width="463" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M323 1206 L532 1254 L786 1206" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="532" y="1224" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Am I the leader?</text>
+<text x="329" y="1249" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="780" y="1249" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="323" y="1254" width="209" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="333" y="1274" font-size="13" fill="#151a22" xml:space="preserve">Append the command to the log</text>
+<text x="333" y="1292" font-size="13" fill="#151a22" xml:space="preserve">as a new entry of this term</text>
+<rect x="323" y="1304" width="209" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M330 1304 L330 1336" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M525 1304 L525 1336" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="340" y="1324" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Send the log to every peer</tspan></text>
+<rect x="532" y="1254" width="254" height="82" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="542" y="1274" font-size="13" fill="#151a22" xml:space="preserve">Tell the client the leader's address</text>
+<text x="24" y="1392" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="1409" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">When a log replication request arrives</tspan></text>
+<path d="M24 1420 L618 1420" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="1420" width="594" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 1420 L135 1468 L618 1420" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="135" y="1438" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Request term &lt; my term?</text>
+<text x="30" y="1463" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="612" y="1463" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="1468" width="111" height="422" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="1488" font-size="13" fill="#151a22" xml:space="preserve">Reply: failure</text>
+<text x="34" y="1506" font-size="13" fill="#151a22" xml:space="preserve">(with my term)</text>
+<rect x="135" y="1468" width="483" height="66" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M135 1468 L505 1534 L618 1468" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="505" y="1486" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Request term &gt; my term,</text>
+<text x="505" y="1504" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">or am I a candidate?</text>
+<text x="141" y="1529" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="612" y="1529" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="135" y="1534" width="370" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M142 1534 L142 1566" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M498 1534 L498 1566" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="152" y="1554" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Step down to follower</tspan></text>
+<rect x="505" y="1534" width="113" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="561.5" cy="1550" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M557 1554.5 L566 1545.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="135" y="1566" width="483" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="145" y="1586" font-size="13" fill="#151a22" xml:space="preserve">Reset the election timer</text>
+<rect x="135" y="1598" width="483" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M135 1598 L507 1646 L618 1598" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="439" y="1616" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Do the previous entry's index and term match my log?</text>
+<text x="141" y="1641" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="612" y="1641" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="135" y="1646" width="372" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="145" y="1666" font-size="13" fill="#151a22" xml:space="preserve">Delete my entries from the first conflict on</text>
+<rect x="135" y="1678" width="372" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="145" y="1698" font-size="13" fill="#151a22" xml:space="preserve">Append the new entries to the log</text>
+<rect x="135" y="1710" width="372" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M135 1710 L455 1758 L507 1710" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="402.5" y="1728" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Leader's commit index &gt; mine?</text>
+<text x="141" y="1753" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="501" y="1753" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="135" y="1758" width="320" height="68" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="145" y="1778" font-size="13" fill="#151a22" xml:space="preserve">Raise my commit index</text>
+<text x="145" y="1796" font-size="13" fill="#151a22" xml:space="preserve">(to the smaller of the leader's commit index</text>
+<text x="145" y="1814" font-size="13" fill="#151a22" xml:space="preserve">and my last index)</text>
+<rect x="135" y="1826" width="320" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M142 1826 L142 1858" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M448 1826 L448 1858" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="152" y="1846" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Apply committed entries to the state machine</tspan></text>
+<rect x="455" y="1758" width="52" height="100" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="481" cy="1808" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M476.5 1812.5 L485.5 1803.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="135" y="1858" width="372" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="145" y="1878" font-size="13" fill="#151a22" xml:space="preserve">Reply: success</text>
+<rect x="507" y="1646" width="111" height="244" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="517" y="1666" font-size="13" fill="#151a22" xml:space="preserve">Reply: failure</text>
+<text x="24" y="1946" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="1963" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">When a log replication reply arrives</tspan></text>
+<path d="M24 1974 L847 1974" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="1974" width="823" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 1974 L195 2022 L847 1974" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="195" y="1992" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Reply term &gt; my term?</text>
+<text x="30" y="2017" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="841" y="2017" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="2022" width="171" height="210" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 2022 L31 2232" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M188 2022 L188 2232" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="2042" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Step down to follower</tspan></text>
+<rect x="195" y="2022" width="652" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M195 2022 L567 2070 L847 2022" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="567" y="2040" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Success?</text>
+<text x="201" y="2065" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="841" y="2065" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="195" y="2070" width="372" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="205" y="2090" font-size="13" fill="#151a22" xml:space="preserve">Raise the peer's match index and next index</text>
+<rect x="195" y="2102" width="372" height="66" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M195 2102 L515 2168 L567 2102" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="417" y="2120" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Is an entry of this term held by a majority</text>
+<text x="417" y="2138" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">not committed yet?</text>
+<text x="201" y="2163" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="561" y="2163" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="195" y="2168" width="320" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="205" y="2188" font-size="13" fill="#151a22" xml:space="preserve">Raise the commit index up to it</text>
+<rect x="195" y="2200" width="320" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M202 2200 L202 2232" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M508 2200 L508 2232" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="212" y="2220" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Apply committed entries to the state machine</tspan></text>
+<rect x="515" y="2168" width="52" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="541" cy="2200" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M536.5 2204.5 L545.5 2195.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="567" y="2070" width="280" height="162" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="577" y="2090" font-size="13" fill="#151a22" xml:space="preserve">Lower the peer's next index by one</text>
+<text x="577" y="2108" font-size="13" fill="#151a22" xml:space="preserve">(it is sent again at the next heartbeat)</text>
+<text x="24" y="2288" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="2305" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Send the log to every peer</tspan></text>
+<path d="M24 2316 L313 2316" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="2316" width="289" height="168" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="2336" font-size="13" fill="#151a22" xml:space="preserve">While a peer is left to send to</text>
+<rect x="46" y="2348" width="267" height="68" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="2368" font-size="13" fill="#151a22" xml:space="preserve">Pick the entries for that peer</text>
+<text x="56" y="2386" font-size="13" fill="#151a22" xml:space="preserve">(from its next index to the end;</text>
+<text x="56" y="2404" font-size="13" fill="#151a22" xml:space="preserve">if there are none, an empty heartbeat)</text>
+<rect x="46" y="2416" width="267" height="68" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="56" y="2436" font-size="13" fill="#151a22" xml:space="preserve">Send a log replication request</text>
+<text x="56" y="2454" font-size="13" fill="#151a22" xml:space="preserve">(term, previous index and term,</text>
+<text x="56" y="2472" font-size="13" fill="#151a22" xml:space="preserve">entries, commit index)</text>
+<text x="357" y="2288" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="357" y="2305" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Apply committed entries to the state machine</tspan></text>
+<path d="M357 2316 L705 2316" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="357" y="2316" width="348" height="176" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="367" y="2336" font-size="13" fill="#151a22" xml:space="preserve">applied index &lt; commit index</text>
+<rect x="379" y="2348" width="326" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="389" y="2368" font-size="13" fill="#151a22" xml:space="preserve">Increase the applied index by one</text>
+<rect x="379" y="2380" width="326" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="389" y="2400" font-size="13" fill="#151a22" xml:space="preserve">Apply that entry's command to the state machine</text>
+<rect x="379" y="2412" width="326" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M379 2412 L648 2460 L705 2412" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="643" y="2430" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Am I the leader?</text>
+<text x="385" y="2455" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="699" y="2455" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="379" y="2460" width="269" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="389" y="2480" font-size="13" fill="#151a22" xml:space="preserve">Reply to the client with the result</text>
+<rect x="648" y="2460" width="57" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="676.5" cy="2476" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M672 2480.5 L681 2471.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<text x="24" y="2548" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="2565" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">Step down to follower</tspan></text>
+<path d="M24 2576 L343 2576" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="2576" width="319" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 2576 L291 2624 L343 2576" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="242" y="2594" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">Other side's term &gt; my term?</text>
+<text x="30" y="2619" font-size="12" fill="#4b5567" xml:space="preserve">true</text>
+<text x="337" y="2619" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">false</text>
+<rect x="24" y="2624" width="267" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="2644" font-size="13" fill="#151a22" xml:space="preserve">Raise my term to the other side's term</text>
+<rect x="24" y="2656" width="267" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="2676" font-size="13" fill="#151a22" xml:space="preserve">Clear my vote for this term</text>
+<rect x="291" y="2624" width="52" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="317" cy="2656" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M312.5 2660.5 L321.5 2651.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="24" y="2688" width="319" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="2708" font-size="13" fill="#151a22" xml:space="preserve">Become a follower</text>
 </g>
 </svg>

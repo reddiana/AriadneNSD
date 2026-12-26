@@ -230,7 +230,9 @@ h1 {
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 18px;
+  /* The drawing brings its own margin. A picture fits this frame in a 1280px window
+     (galleryFrameWidth in apps/web/scripts/arrange-gallery.ts). */
+  padding: 6px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
 }
@@ -289,8 +291,5 @@ h1 {
     border-radius: 6px;
     padding: 8px 10px;
     width: 100%;
-  }
-  .pic {
-    padding: 10px;
   }
 }
