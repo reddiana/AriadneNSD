@@ -122,6 +122,9 @@ describe('the modifier keys of a block icon (10-screen-layout E3)', () => {
       for (const [name, keys] of [
         ['Ctrl', { ctrlKey: true }],
         ['Cmd', { metaKey: true }],
+        // The wrap of Ctrl comes before the "above" of Shift, here as for the other kinds.
+        ['Ctrl+Shift', { ctrlKey: true, shiftKey: true }],
+        ['Cmd+Shift', { metaKey: true, shiftKey: true }],
       ] as const) {
         const id = commandOf(kind, 'below');
         expect(clicks(kind, keys), `${name} ${kind}`).toEqual({ toolbar: [id], strip: [id] });

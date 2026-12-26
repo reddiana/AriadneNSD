@@ -259,13 +259,13 @@ type DragKind = 'blocks' | 'diagram' | 'width';
 | 접두어 | 알림의 종류 | `level` |
 | --- | --- | --- |
 | `reason.*` | 거절 | `warn` |
-| `notice.*` | 결과, 다른 대상에 적용, 대신 한 작업, 의미의 변경, 다음 입력의 안내 | `info` |
-| `warning.*` | 경고 | `warn` |
+| `notice.*` | 결과, 다른 대상에 적용, 대신 한 작업, 다음 입력의 안내 | `info` |
+| `warning.*` | 의미의 변경, 경고 | `warn` |
 
 - 세션의 `notify`는 문구 키만 받습니다(`NoticeMessage`: 세 접두어의 키). 접두어와 다른 `level`이 필요한 문구는 키를 맞는 접두어로 옮깁니다.
 - 명령이 적용되지 않는 이유(`Applies`, 편집할 칸을 찾지 못한 이유 등)의 타입은 `RefusalMessage`라 `reason.*`의 키만 쓸 수 있습니다.
 - 셸은 번역한 문자열을 전달하므로 `EditorHandle.notify`는 종류(`NoticeKind`)를 인자로 받습니다. 웹 셸은 자기 문구 키의 접두어에서 종류를 정합니다(`shell/notices.ts` → [[06-web#10. 모듈과 시작 순서|웹 10]]).
-- `Notice`의 모양(`{ id, message, level }`)은 그대로입니다. `notice.*`의 다섯 종류는 화면에서 같게 보여 타입으로 구분하지 않습니다.
+- `Notice`의 모양(`{ id, message, level }`)은 그대로입니다. `notice.*`의 네 종류와 `warning.*`의 두 종류는 저마다 화면에서 같게 보여 타입으로 구분하지 않습니다.
 - 문구의 목록은 종류별로 [[99-command-and-notice-list]]에 생성합니다.
 
 ## 3. 입력에서 명령까지

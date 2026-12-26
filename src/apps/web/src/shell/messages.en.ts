@@ -23,7 +23,7 @@ export const english = {
   'warning.exportPdfFailed': 'Could not export the PDF.',
   'warning.printFailed': 'Could not prepare the pages to print.',
   'warning.readFailed': 'Could not read “{name}”.',
-  'notice.dropOne': 'Drop one file at a time.',
+  'reason.dropOne': 'Drop one file at a time.',
   'warning.openNoModel': '“{name}” has no AriadneNSD model in it, so it cannot be edited.',
   'warning.openPrototype':
     '“{name}” was made by the AriadneNSD prototype. Its format cannot be opened by this version.',

@@ -27,7 +27,7 @@ export const german: Record<ShellMessageKey, string> = {
   'warning.exportPdfFailed': 'PDF konnte nicht exportiert werden.',
   'warning.printFailed': 'Die Seiten konnten nicht für den Druck vorbereitet werden.',
   'warning.readFailed': '„{name}“ konnte nicht gelesen werden.',
-  'notice.dropOne': 'Legen Sie jeweils nur eine Datei ab.',
+  'reason.dropOne': 'Legen Sie jeweils nur eine Datei ab.',
   'warning.openNoModel':
     '„{name}“ enthält kein AriadneNSD-Modell und lässt sich daher nicht bearbeiten.',
   'warning.openPrototype':

@@ -24,7 +24,7 @@ export const korean: Record<ShellMessageKey, string> = {
   'warning.exportPdfFailed': 'PDF로 내보내지 못했습니다.',
   'warning.printFailed': '인쇄할 페이지를 만들지 못했습니다.',
   'warning.readFailed': '“{name}”을(를) 읽지 못했습니다.',
-  'notice.dropOne': '파일은 하나씩 놓아 주세요.',
+  'reason.dropOne': '파일은 하나씩 놓아 주세요.',
   'warning.openNoModel': '“{name}”에는 AriadneNSD 모델이 없어 편집할 수 없습니다.',
   'warning.openPrototype':
     '“{name}”은(는) AriadneNSD 프로토타입이 만든 파일입니다. 이 버전은 그 형식을 열 수 없습니다.',

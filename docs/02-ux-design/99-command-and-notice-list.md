@@ -256,6 +256,7 @@ tags:
 | 접기 영역으로 만들 블록을 선택하세요. | `reason.selectBlocksToFold` | 편집기 |
 | 펴 보인 블록은 편집할 수 없습니다. 고치려면 Method로 가세요(gd). | `reason.peekReadOnly` | 편집기 |
 | Method에 있는 접기 영역은 여기서 풀거나 이름을 바꿀 수 없습니다. | `reason.methodFoldHere` | 편집기 |
+| 파일은 하나씩 놓아 주세요. | `reason.dropOne` | 웹 셸 |
 | 이 다이어그램은 링크에 담기에 너무 큽니다({size} KB). 파일로 공유해 주세요(파일 › 저장). | `reason.shareTooLong` | 웹 셸 |
 | “{name}”이(가) 이 브라우저에 이미 있습니다. | `reason.nameTaken` | 웹 셸 |
 
@@ -363,7 +364,6 @@ tags:
 | “{name}”의 고친 내용은 파일에 저장되지 않았습니다. 이 브라우저에 보관되어 있습니다. | `notice.notSavedToFile` | 웹 셸 |
 | 다른 탭이 닫혔습니다. 이제 이 파일을 편집할 수 있습니다. | `notice.otherTabClosed` | 웹 셸 |
 | “{name}”(으)로 내보냈습니다. | `notice.exported` | 웹 셸 |
-| 파일은 하나씩 놓아 주세요. | `notice.dropOne` | 웹 셸 |
 | 공유 링크를 복사했습니다. 링크가 있으면 누구나 이 다이어그램을 볼 수 있습니다. | `notice.shareCopied` | 웹 셸 |
 | 이 공유 링크는 더 새 버전의 AriadneNSD가 만든 것입니다. 페이지를 새로 고친 뒤 여세요. | `link.newerVersion` | 웹 셸 |
 | 이 공유 링크는 너무 커서 열 수 없습니다. | `link.tooLarge` | 웹 셸 |

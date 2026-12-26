@@ -405,7 +405,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     const items = [...transfer.items].filter((item) => item.kind === 'file');
     if (items.length !== 1) {
       if (items.length > 1) {
-        notices.show('notice.dropOne');
+        notices.show('reason.dropOne');
       }
       return;
     }

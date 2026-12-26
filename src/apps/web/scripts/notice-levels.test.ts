@@ -104,7 +104,7 @@ const webNotices = [
   'file.recent.missing -> warn',
   'leaving (shell/opening.ts) -> info',
   'notice.deletedOpen -> info',
-  'notice.dropOne -> info',
+  'reason.dropOne -> warn',
   'notice.exported -> info',
   'notice.exportedAll -> info',
   'notice.imported -> info',

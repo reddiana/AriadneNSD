@@ -807,7 +807,7 @@ describe('web shell: dropping files', () => {
     await settle();
     expect(editor.opened.length).toBe(before);
     expect(editor.notices.at(-1)).toBe('Drop one file at a time.');
-    expect(editor.levels.at(-1)).toBe('info');
+    expect(editor.levels.at(-1)).toBe('warn');
   });
 
   it('T-0707: ignores a drop without files and counts only file items', async () => {
