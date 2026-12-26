@@ -23,17 +23,22 @@ export function fileNameOf(path: string): string {
   return slash < 0 ? path : path.slice(slash + 1);
 }
 
+/** The name of the `n`th file of an example: `Merge sort.ns.svg`, then `Merge sort-2.ns.svg`. */
+export function exampleFileName(exampleName: string, n: number): string {
+  return `${exampleName}${n === 1 ? '' : `-${String(n)}`}${nsSvgSuffix}`;
+}
+
 /**
- * The first free name for a new diagram (04-obsidian-plugin 2): `pathFor` gives the vault path
- * of a file name, or `null` when that name is taken there.
+ * The first free name for a new diagram (04-obsidian-plugin 2): `nameOf` gives the `n`th name to
+ * try, `pathFor` the vault path of a file name, or `null` when that name is taken there.
  */
 export async function freeDiagramPath(
-  noteBaseName: string | null,
+  nameOf: (n: number) => string,
   pathFor: (fileName: string) => Promise<string | null>,
   limit = 1000,
 ): Promise<string> {
   for (let n = 1; n <= limit; n += 1) {
-    const path = await pathFor(diagramFileName(noteBaseName, n));
+    const path = await pathFor(nameOf(n));
     if (path !== null) {
       return path;
     }

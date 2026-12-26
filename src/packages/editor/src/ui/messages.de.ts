@@ -107,6 +107,8 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'examples.menuTitle': 'Beispiel öffnen',
   'examples.menuLead':
     'Ein Beispiel öffnet sich als neues Dokument. Dieses Dokument wird geschlossen; ein aus einer Datei geöffnetes Dokument stellen Sie wieder her, indem Sie die Datei erneut öffnen.',
+  'examples.menuLeadNewFile':
+    'Ein Beispiel öffnet sich als neue Datei im selben Ordner. Ist dieses Diagramm noch leer, öffnet es sich hier.',
   'examples.blankWelcome': 'Mit einem leeren Dokument beginnen',
   'examples.blankWelcomeWhat': 'Danach wird nicht mehr gefragt',
   'examples.blank': 'Leeres Dokument',

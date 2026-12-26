@@ -26,3 +26,16 @@
   height: auto;
   box-shadow: none;
 }
+
+/* The cards of the examples modal are buttons with a picture and lines of text: Obsidian's button
+   layout would centre them on one line that does not wrap, on a grey background. */
+.ariadne-nsd-view .ans-app .ans-example-card:not(.clickable-icon) {
+  align-items: normal;
+  justify-content: normal;
+  white-space: normal;
+  background: none;
+}
+
+.ariadne-nsd-view .ans-app .ans-example-card:not(.clickable-icon):is(:hover, :focus-visible) {
+  box-shadow: 0 0 0 2px var(--ui-accent-soft);
+}

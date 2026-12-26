@@ -163,6 +163,15 @@ describe('the examples modal from the toolbar and Help (UX EX2 · EX3)', () => {
     expect(engine.ran.at(-1)).toBe(command);
   });
 
+  it('T-3515 · R-EDIT-25: where an example opens as a new file (Obsidian), the note says so and there are only the ten examples', () => {
+    openMenuMode({ ...host({ isFirstVisit: false }), opensNewFile: true });
+    expect(dialog().querySelector('.ans-note')?.textContent).toBe(
+      'An example opens as a new file in the same folder. If this diagram is still empty, it opens here.',
+    );
+    expect(dialog().querySelectorAll('.ans-example-card')).toHaveLength(10);
+    expect(dialog().querySelector('[data-example="blank"], [data-example="open"]')).toBeNull();
+  });
+
   it('T-3512 · R-EDIT-25: an example card closes the modal and asks the shell to open that example, once', () => {
     const open = vi.fn<(id: string) => void>();
     openMenuMode({ ...host({ isFirstVisit: false }), open });
