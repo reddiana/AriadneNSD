@@ -40,7 +40,6 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 다음 클라우드 회의실 때: 앱의 PR 감시(`bind_pr` · `set_monitor`)가 CI 통과에도 상황실을 깨우는지, 클라우드가 연 PR에 걸리는지 시험해 [[how-we-work#8. 커밋과 push]]에 적음 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]] (2026-12-15)
 - [ ] 뒷정리: worktree `key-hint-arrows-e65c75`(브랜치는 main에 merge됨, 원격에도 있음)에 커밋하지 않은 변경 7개(사용법 6쪽 · `context-menu.tsx`)가 있어 남겨 둠. 살펴보고 버리거나 살림. 로컬 브랜치는 `git branch`로 (2026-12-25)
 - [ ] 뒷정리: merge된 에이전트 worktree(`.claude/worktrees/agent-*`)와 `tutorial-license-e8ae43`이 남음. 커밋하지 않은 변경은 없음, git이 무시하는 빌드 결과만 있음 (2026-12-26)
-- [ ] Obsidian 커뮤니티 목록: 공개됨, 앱 안에서도 검색 · 설치됨. 남은 것은 목록의 짧은 설명 바꾸기 → [[promotion-obsidian]]의 "남은 순서", [[dr-0032-obsidian-community-listing-in-beta|DR-0032]] (2026-12-26)
 - [ ] 브랜치 `claude/wizardly-newton-3ikl2s`(원격에만 있음, 촬영 스크립트의 선택 테두리 수정, main에 없는 커밋 셋, PR 없음): 살펴보고 merge하거나 버림 → [[2026-12-05-10-docs-sync-ux]] (2026-12-25)
 - [ ] C&C 그림을 메인테이너가 고친 뒤 [[01-architecture#3. 실행 중의 모습]]의 카탈로그 표와 맞춤 (2026-12-15)
 - [ ] CI에서 T-0022가 간헐 실패하는지 지켜봄(2026-12-17, 2026-12-26에도 한 번씩, 다시 돌면 통과) → [[backlog]] (2026-12-26)
