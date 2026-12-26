@@ -342,11 +342,11 @@ describe('the shell asks through the editor (03-editor 6 additions)', () => {
     expect(await cancelled).toBeNull();
   });
 
-  it('T-0373: a second dialog cancels the first', async () => {
+  it('T-0373: a second dialog ends the first without an answer', async () => {
     const { handle } = make();
     const first = handle.confirm('First?');
     const second = handle.confirm('Second?');
-    expect(await first).toBe(false);
+    expect(await first).toBeNull();
     expect(handle.chromeState().dialog?.message).toBe('Second?');
     handle.chromeState().dialog?.answer('');
     expect(await second).toBe(true);

@@ -247,8 +247,12 @@ export function createWebShell(options: WebShellOptions): WebShell {
     if (last === undefined) {
       return;
     }
-    if (!(await opening.askRestore(last.name))) {
-      await db.deleteBackup(last.key);
+    const isRestoring = await opening.askRestore(last.name);
+    if (isRestoring !== true) {
+      // Without an answer the backup stays, and is asked about next time.
+      if (isRestoring === false) {
+        await db.deleteBackup(last.key);
+      }
       return;
     }
     const copy = state.recent.find(

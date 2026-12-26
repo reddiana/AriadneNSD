@@ -234,11 +234,16 @@ export function createEditor(options: EditorOptions): EditorHandle {
     }
   });
 
-  // Dialogs a shell asks for (restore?, a file name). One at a time; a new one cancels the old.
+  // Dialogs a shell asks for (restore?, a file name). One at a time; a new one replaces the old,
+  // which then ends without an answer.
   let dialog: Dialog | null = null;
+  let endUnanswered = (): void => undefined;
   let nextDialogId = 1;
-  /** The answer of a dialog: the text (`''` for a question), the third button, or cancelled. */
-  type Answer = { readonly text: string } | 'other' | 'second' | null;
+  /**
+   * The answer of a dialog: the text (`''` for a question), the third or fourth button, cancelled
+   * (`null`), or `'unanswered'` when another dialog replaced it or the editor closed.
+   */
+  type Answer = { readonly text: string } | 'other' | 'second' | 'unanswered' | null;
   const ask = (
     message: Message,
     input: string | null,
@@ -251,7 +256,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
       readonly isMultiline?: boolean;
     },
   ): Promise<Answer> => {
-    dialog?.answer(null);
+    endUnanswered();
     return new Promise((resolve) => {
       const id = nextDialogId++;
       const close = (answer: Answer): void => {
@@ -262,6 +267,9 @@ export function createEditor(options: EditorOptions): EditorHandle {
         emitChrome();
         view?.focus();
         resolve(answer);
+      };
+      endUnanswered = () => {
+        close('unanswered');
       };
       dialog = {
         id,
@@ -600,11 +608,14 @@ export function createEditor(options: EditorOptions): EditorHandle {
     },
     confirm: async (value, buttons = {}) => {
       const answer = await ask(value, null, buttons);
-      return answer !== null && typeof answer !== 'string';
+      return answer === 'unanswered' ? null : answer !== null && typeof answer !== 'string';
     },
     choose: async (value, buttons) => {
       const answer = await ask(value, null, buttons);
-      return answer === null ? 'cancel' : typeof answer === 'string' ? answer : 'confirm';
+      if (answer === null || answer === 'unanswered') {
+        return 'cancel';
+      }
+      return typeof answer === 'string' ? answer : 'confirm';
     },
     prompt: async (value, initial, promptOptions = {}) => {
       const answer = await ask(value, initial, promptOptions);
@@ -621,7 +632,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
       };
     },
     dispose: () => {
-      dialog?.answer(null);
+      endUnanswered();
       picker?.choose(null);
       contextMenuListeners.clear();
       stopSettings();

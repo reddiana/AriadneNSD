@@ -524,6 +524,85 @@ describe('another document opens while one is being saved (BUG-27)', () => {
   });
 });
 
+describe('a document or its backup changes while a question is open', () => {
+  it('T-3596 · BUG-N1: renaming a browser document keeps what was saved while the name was typed', async () => {
+    const { shell, start, edit, editor, clock, db } = setup(undefined, slowDb());
+    const text = savedFile('Doc');
+    await db.putDocument({ key: 'doc', name: 'Doc', text, savedAt: 1, size: text.length });
+    await start();
+    editor.commands.run('file.open');
+    await settle();
+    shell.places.answer({ kind: 'open', key: 'doc' });
+    await settle();
+    await settle();
+    edit();
+    const renaming = shell.places.rename('doc');
+    await settle();
+    clock.advance(autosaveDelay);
+    await settle();
+    expect(gist((await db.document('doc'))?.text ?? '')).toBe('Doc while');
+    editor.chromeState().dialog?.answer('Renamed');
+    await renaming;
+    const renamed = await db.document('doc');
+    expect(renamed?.name).toBe('Renamed');
+    expect(gist(renamed?.text ?? '')).toBe('Doc while');
+    expect(renamed?.savedAt).not.toBe(1);
+    expect(editor.status()).toMatchObject({ name: 'Renamed', dirty: false });
+  });
+
+  it('T-3597 · BUG-N2: "Restore them?" that another question replaces keeps the backup and opens nothing', async () => {
+    const { start, open, edit, editor, clock, db } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const b = fileOf('b.ns.svg', savedFile('B'));
+    await start();
+    await open(a);
+    edit();
+    const latest = editor.snapshot();
+    clock.advance(backupDelay);
+    await open(b);
+    await open(a);
+    expect(editor.chromeState().dialog?.message).toContain('a.ns.svg');
+    const other = editor.confirm('Another question');
+    await settle();
+    expect((await db.backups()).map(({ snapshot }) => snapshot)).toEqual([latest]);
+    expect(editor.status().name).toBe('b.ns.svg');
+    editor.chromeState().dialog?.answer(null);
+    expect(await other).toBe(false);
+    // Opening it again asks again, and "Discard" still removes the backup.
+    await open(a);
+    editor.chromeState().dialog?.answer(null);
+    await settle();
+    expect(editor.status()).toMatchObject({ name: 'a.ns.svg', dirty: false });
+    expect(await db.backups()).toEqual([]);
+  });
+
+  it('T-3598 · BUG-N2: "Restore them?" at the start keeps the backup when nobody answers it', async () => {
+    const db = memoryDb();
+    const backup = {
+      key: 'left',
+      name: 'left.ns.svg',
+      snapshot: serializeModelJson(headed('Left')),
+      savedAt: 1,
+    };
+    await db.putBackup(backup);
+    const replaced = setup(undefined, db);
+    const starting = replaced.start();
+    await settle();
+    expect(replaced.editor.chromeState().dialog?.message).toContain('left.ns.svg');
+    void replaced.editor.confirm('Another question');
+    await starting;
+    expect(await db.backups()).toEqual([backup]);
+    // The page closes with the question still open.
+    const closed = setup(undefined, db);
+    const closing = closed.start();
+    await settle();
+    expect(closed.editor.chromeState().dialog?.message).toContain('left.ns.svg');
+    closed.editor.dispose();
+    await closing;
+    expect(await db.backups()).toEqual([backup]);
+  });
+});
+
 describe('a share link’s document right after "Edit" (BUG-28)', () => {
   const link = () =>
     writeShareLink(serializeModelJson(headed('Shared')), 'Shared.ns.svg', browserDeflate());

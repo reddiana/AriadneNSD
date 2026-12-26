@@ -407,13 +407,15 @@ export interface EditorHandle {
    */
   notify(message: Message, level?: Notice['level']): void;
   /**
-   * Addition: asks a yes/no question in a modal. Resolves `true` for the confirm button. `title`
-   * replaces "Question" in the title bar, for a modal that reports rather than asks (UX LG6).
+   * Addition: asks a yes/no question in a modal. Resolves `true` for the confirm button, `false`
+   * for the other one (Esc, the close button), and `null` when nobody answered: another modal
+   * replaced it, or the editor closed. `title` replaces "Question" in the title bar, for a modal
+   * that reports rather than asks (UX LG6).
    */
   confirm(
     message: Message,
     buttons?: { readonly confirm?: Message; readonly cancel?: Message; readonly title?: Message },
-  ): Promise<boolean>;
+  ): Promise<boolean | null>;
   /**
    * Addition: asks a question with three answers in a modal: the confirm button (the default),
    * a third button `other`, or cancel (Esc, the close button). With `second`, a fourth button

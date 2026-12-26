@@ -54,8 +54,11 @@ export type Opening = {
   ) => Promise<void>;
   /** UX US1: how to leave the current document, or `null` to stay. */
   readonly mayLeave: () => Promise<Leave | null>;
-  /** "Restore last time's changes?" in the editor's modal. */
-  readonly askRestore: (name: string) => Promise<boolean>;
+  /**
+   * "Restore last time's changes?" in the editor's modal. `null` when nobody answered (another
+   * modal replaced it, or the page closed): the backup must stay.
+   */
+  readonly askRestore: (name: string) => Promise<boolean | null>;
   readonly newDocument: () => Promise<void>;
   readonly openDocument: (doc: Doc, name: string) => Promise<void>;
   readonly openFromPicker: () => Promise<void>;
@@ -153,9 +156,19 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     // The file may be the open one: its last edits must be in the backup that is read now.
     backup.flush();
     const saved = await db.backup(key);
-    const restored = saved !== undefined && (await askRestore(name)) ? saved.snapshot : undefined;
-    if (saved !== undefined && restored === undefined) {
-      await db.deleteBackup(key);
+    let restored: string | undefined;
+    if (saved !== undefined) {
+      const isRestoring = await askRestore(name);
+      if (isRestoring === null) {
+        // Not an answer, so nothing opens and the backup is asked about next time.
+        state.pendingNotice = null;
+        return;
+      }
+      if (isRestoring) {
+        restored = saved.snapshot;
+      } else {
+        await db.deleteBackup(key);
+      }
     }
     await switchTo(deps.newStore(key, name, origin), fileText, restored, leave);
     await deps.remember({
@@ -189,6 +202,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       const read = parseModelJson(restored, { locale: state.locale });
       if (!read.ok) {
         options.log(`Cannot restore ${next.name}: ${read.reason}: ${read.detail}`);
+        state.pendingNotice = null;
         notices.show(text(openFailureMessage(read.reason), { name: next.name }), 'warn');
         return;
       }
@@ -287,9 +301,9 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     }
   }
 
-  async function askRestore(name: string): Promise<boolean> {
+  async function askRestore(name: string): Promise<boolean | null> {
     if (state.editor === null) {
-      return false;
+      return null;
     }
     return state.editor.confirm(text('notice.restore', { name }), {
       confirm: text('choice.restore'),

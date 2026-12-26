@@ -20,13 +20,13 @@ status: 생성됨
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 503 | - | 555 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 364 | - | 401 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 69 | 197 | - | 289 |
-| [[#5. 파일\|파일]] | 16 | 176 | 335 | - | 527 |
+| [[#5. 파일\|파일]] | 16 | 176 | 339 | - | 531 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 14 | 30 | - | 44 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 23 | - | 23 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 206 | - | 208 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 330 | 1711 | 5 | 2134 |
+| 합계 | 88 | 330 | 1715 | 5 | 2138 |
 
 ## 읽는 법
 
@@ -2326,7 +2326,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 56개, 테스트 527개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 56개, 테스트 531개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2545,7 +2545,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0371 | 06-web 2: confirm은 대화 상자를 보이고 답으로 끝난다 | - |
 | T-1131 | `confirm`은 모달에 제목을 따로 줄 수 있다 | [[ux-decisions\|UX LG6]] |
 | T-0372 | 06-web 1: prompt는 입력한 텍스트로, 취소하면 null로 끝난다 | - |
-| T-0373 | 둘째 대화 상자가 첫째를 취소한다 | - |
+| T-0373 | 둘째 모달이 뜨면 첫째는 답 없이 끝난다 | - |
 | T-0834 | US1: choose는 누른 버튼을 반환한다: 확인, 셋째, 취소 | - |
 | T-1402 | 문서를 붙여넣으면 제목이 AriadneNSD인 모달로 묻고, "새 문서로 열기"는 그것을 연다 | [[ux-decisions\|UX JP2]] |
 | T-1403 | 선택한 것이 없어도 같은 물음이 나오고, "텍스트로 붙여넣기"가 그에 답한다 | [[ux-decisions\|UX JP2]], [[ux-decisions\|UX PS1]] |
@@ -2864,7 +2864,7 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 
 ### [단위] `apps/web/src/shell/leaving-while-saving.test.ts`
 
-실제 편집기를 붙인 웹 셸. Vitest + happy-dom · 테스트 15개. 파일 전체가 확인하는 것: [[defects#BUG-27|BUG-27]], [[defects#BUG-28|BUG-28]].
+실제 편집기를 붙인 웹 셸. Vitest + happy-dom · 테스트 18개. 파일 전체가 확인하는 것: [[defects#BUG-27|BUG-27]], [[defects#BUG-28|BUG-28]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2880,6 +2880,9 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 | T-3592 | 읽을 수 없는 로컬 백업은 아무것도 바꾸지 않는다. 지금 연 문서는 제 저장 위치를 지킨다 | [[defects#BUG-27\|BUG-27]] |
 | T-3593 | 같은 파일을 다시 연 뒤에 끝난 다른 이름으로 저장은 그 파일의 로컬 백업을 그대로 둔다 | [[defects#BUG-27\|BUG-27]] |
 | T-3594 | 편집한 직후 열려 있는 파일을 다시 열면 그 편집을 복원할지 묻는다 | [[defects#BUG-27\|BUG-27]] |
+| T-3596 | BUG-N1: renaming a browser document keeps what was saved while the name was typed | - |
+| T-3597 | BUG-N2: "Restore them?" that another question replaces keeps the backup and opens nothing | - |
+| T-3598 | BUG-N2: "Restore them?" at the start keeps the backup when nobody answers it | - |
 | T-3548 | "편집하기"는 문서를 저장 안 됨으로 만들고 곧바로 로컬 백업에 넣으며, 다른 문서로 가려면 먼저 묻는다 | [[defects#BUG-28\|BUG-28]], [[ux-decisions\|UX UM2]] |
 | T-3549 | 보기 모드에서 파일로 저장했으면 "편집하기" 뒤에도 저장 안 됨이 아니다 | [[defects#BUG-28\|BUG-28]], [[ux-decisions\|UX UM2]] |
 | T-3595 | 보기 모드의 다른 이름으로 저장이 끝나기 전에 "편집하기"를 눌러도, 끝나면 저장됨이 된다 | [[defects#BUG-28\|BUG-28]] |
@@ -2959,7 +2962,7 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 
 ### [단위] `apps/web/src/storage/browser-db.test.ts`
 
-브라우저 데이터베이스(06-web 1.1, 2). Vitest · 테스트 14개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]].
+브라우저 데이터베이스(06-web 1.1, 2). Vitest · 테스트 15개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2971,6 +2974,7 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 | T-0963 | 06-web 1.3: 버전 2는 브라우저 문서를 더하고 버전 1의 로컬 백업과 최근 파일을 지킨다 | - |
 | T-0964 | 페이지를 다시 열어도 문서가 남고, 최신순이며, 삭제할 수 있다 | [[ux-decisions\|UX BS3]] |
 | T-0965 | 저장 공간이 모자란 것을 다른 실패와 구분한다 | [[01-requirements#^r-web\|R-WEB-09]] |
+| T-3599 | BUG-N1: a rename changes only the name, and says when the document is gone or the storage is full | - |
 | T-0966 | 메모리는 이 페이지 동안 문서를 지킨다 | [[01-requirements#^r-web\|R-WEB-09]] |
 | T-0782 | 06-web 2: IndexedDB가 없으면 메모리를 쓴다 | - |
 | T-0783 | 06-web 2: 다른 탭이 데이터베이스를 막으면 메모리를 쓴다 | - |

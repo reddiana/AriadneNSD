@@ -120,11 +120,14 @@ export type EditorHandle = {
   setAppearance(appearance: Appearance): void;
   /** Shows a message in the editor's status bar (the one place for notices, 06-web 7). */
   notify(message: Message, level?: 'info' | 'warn'): void;
-  /** Asks a yes/no question in the editor's modal. */
+  /**
+   * Asks a yes/no question in the editor's modal. `null` when nobody answered: another modal
+   * replaced it, or the editor closed.
+   */
   confirm(
     message: Message,
     buttons?: { readonly confirm?: Message; readonly cancel?: Message; readonly title?: Message },
-  ): Promise<boolean>;
+  ): Promise<boolean | null>;
   /**
    * Asks a question with three answers in the editor's modal (US1: save, discard, cancel), or
    * four with `second` (US1: save in this browser).

@@ -59,10 +59,12 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.13.7 behebt zwei Fälle, in denen ein Diagramm verloren gehen konnte.\n' +
+    '0.13.7 behebt mehrere Fälle, in denen ein Diagramm verloren gehen konnte.\n' +
     '- Wurde während des Speicherns ein anderes Dokument geöffnet, konnte das alte Diagramm in die neu geöffnete Datei geschrieben werden. Jetzt landet jedes Dokument immer in seiner eigenen Datei\n' +
     '- Lokale Sicherungen werden nicht mehr vertauscht oder gelöscht, wenn Sie während des Speicherns ein anderes Dokument öffnen\n' +
-    '- Nach „Bearbeiten“ bei einem Freigabelink wird das Diagramm sofort in diesem Browser gesichert und geht beim Neuladen der Seite nicht verloren',
+    '- Nach „Bearbeiten“ bei einem Freigabelink wird das Diagramm sofort in diesem Browser gesichert und geht beim Neuladen der Seite nicht verloren\n' +
+    '- Beim Umbenennen eines Dokuments in diesem Browser gehen Änderungen, die während der Eingabe des Namens gespeichert wurden, nicht mehr verloren\n' +
+    '- Die aufbewahrten Änderungen werden nicht mehr gelöscht, wenn statt der Frage nach dem Wiederherstellen eine andere Frage erscheint oder die Seite geschlossen wird',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'contextMenu.insert': 'Block einfügen',
