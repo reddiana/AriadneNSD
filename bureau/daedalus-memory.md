@@ -3,7 +3,7 @@ title: Daedalus Memory
 permalink: bureau/project-memory
 tags:
   - plan
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # Daedalus Memory
@@ -35,7 +35,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 줄 끝의 날짜는 마지막으로 참임을 확인한 날입니다. 브랜치 · PR · worktree · push 상태는 적힌 대로 믿지 않고 `git branch -a` · `git worktree list` · `gh pr list`로 봅니다.
 
-- [ ] **테스트 정비가 진행 중**(회의실, 브랜치 `claude/blissful-mclaren-9529a3`, 목록은 그 브랜치의 `bureau/test-diagnosis.md`, 메인테이너가 모두 고름). "긴 작업 요청"이 오면 CI를 돌리고 merge. **그다음 리팩토링:** 후보를 뽑아 메인테이너께 여쭌 뒤 시작([[0067-interaction-concepts-as-types|ADR-0067]]의 후속 작업 포함) → [[backlog#리팩토링]] · [[backlog#조작 규칙과 설계의 추상화]] (2026-12-26)
+- [ ] **다음은 리팩토링:** 테스트 정비는 끝나 main에 merge함([[test-diagnosis]], [[0067-interaction-concepts-as-types|ADR-0067]] 네 묶음의 안전망). 후보를 메인테이너께 여쭌 뒤 회의실을 엶. 4B 전에 감싸지 못하는 블록의 `Ctrl`+`Shift`+클릭(위 · 아래)을 정해야 함 → [[backlog#리팩토링]] · [[backlog#조작 규칙과 설계의 추상화]] (2026-12-27)
 - [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-25)
 - [ ] 클라우드 첫 시험(BUG-26, PR #1 merge됨)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]] (2026-12-05)
 - [ ] 다음 클라우드 회의실 때: 앱의 PR 감시(`bind_pr` · `set_monitor`)가 CI 통과에도 상황실을 깨우는지, 클라우드가 연 PR에 걸리는지 시험해 [[how-we-work#8. 커밋과 push]]에 적음 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]] (2026-12-15)
