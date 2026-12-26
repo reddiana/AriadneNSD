@@ -41,7 +41,7 @@ See the [AI section of the manual](https://ariadnensd.com/manual/#claude-skill) 
 
 ## Obsidian plugin (beta)
 
-In [Obsidian](https://obsidian.md/), `.ns.svg` files in your vault open in an NS diagram tab with the same editor as the web, and changes are saved on their own. You can also insert a new diagram into a note. It works in desktop Obsidian 1.8.7 or later.
+In [Obsidian](https://obsidian.md/), `.ns.svg` files in your vault open in an NS diagram tab with the same editor as the web, and changes are saved on their own. You can also insert a new diagram into a note, or start from one of the examples, which opens as a new file. It works in desktop Obsidian 1.8.7 or later.
 
 The beta is in [Obsidian's community plugin list](https://community.obsidian.md/plugins/ariadne-nsd):
 
@@ -83,7 +83,7 @@ The web version gets polished first, then the same editor extends to an Obsidian
 | Web MVP | Done | Structural editing by selecting and wrapping blocks, Event · Method headers and call blocks, examples, PNG export (0.1). 0.2 already brought in the 1.0 features below. Tried by people who know the link |
 | **Web beta** | **In progress** (0.13) | Starts spreading the word. Adds a manual and a channel for reporting problems, and adds the 1.0 features below release by release |
 | **Claude skill beta** | **In progress** (0.11) | Out alongside the web beta. Claude draws diagrams, turns code into diagrams, and reads and edits diagrams it is given. Installed from this repository's Claude Code plugin marketplace, or as a zip from the release for claude.ai |
-| **Obsidian beta** | **In progress** (0.2) | Out alongside the web beta. Installed from Obsidian's community plugin list |
+| **Obsidian beta** | **In progress** (0.3) | Out alongside the web beta. Installed from Obsidian's community plugin list |
 | Web 1.0 | Planned | All web `P1` features, final file names and wording, a fixed key layout, and a manual covering every feature (folding, extract to Method, expanding call blocks, syntax highlighting, themes, share URLs, PDF and printing, and high-contrast display already arrived in 0.2) |
 | Obsidian 1.0 | Planned | The stable release, after web 1.0. The beta is already in Obsidian's community plugin list |
 | Desktop app | Planned | Opens and edits `.ns` and `.ns.svg` files on your computer directly |
