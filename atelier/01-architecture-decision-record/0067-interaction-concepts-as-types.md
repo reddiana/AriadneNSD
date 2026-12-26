@@ -2,7 +2,7 @@
 title: "ADR-0067: 조작의 개념(상태 · 알림의 종류 · 문서의 종류 · 삽입 방식)을 코드의 타입으로 둔다"
 tags:
   - adr
-status: 제안됨
+status: 승인
 date: 2026-12-26
 supersedes:
 superseded-by:
@@ -134,7 +134,7 @@ window의 `keydown` 하나가 `Interaction`의 스택을 보고 가장 안쪽 �
 
 ## 결정
 
-제안합니다. 메인테이너의 확인을 받지 않았습니다.
+메인테이너가 승인했습니다(2026-12-26: "ADR-0067 동의합니다. 설계문서에도 반영하세요."). 타입과 함수의 이름, 상태의 순서는 Claude가 정했고, 구현하면서 바뀌면 "이후 변경"에 기록합니다.
 
 - **1B**(상태를 읽는 값 하나), **2B**(종류를 접두어로, `level`은 파생), **3B**(문서의 종류와 읽기 전용의 이유를 타입으로), **4B**(수식 키 → 삽입 방식의 함수 하나).
 - 1C(키의 라우터 하나)는 하지 않습니다. 텍스트 입력과 접근성은 브라우저의 포커스에 맡기는 편이 안전합니다.
@@ -144,10 +144,10 @@ window의 `keydown` 하나가 `Interaction`의 스택을 보고 가장 안쪽 �
 
 - 좋아지는 점: 상태 · 알림 · 문서의 종류에도 대상과 명령처럼 "문서의 표 ↔ 코드"를 대조하는 테스트를 둘 수 있습니다. 새 팝업 · 새 알림 · 새 문서 종류를 더할 때 빠진 곳을 타입 검사가 알립니다.
 - 감수하는 점: 계약(`contracts.ts`)과 문구 키가 바뀌어 editor · web · obsidian의 판이 함께 올라갑니다. 1B의 파생 값이 실제 포커스와 어긋나지 않는지 보는 테스트가 필요합니다.
-- 후속 작업(승인되면 리팩토링에서. 순서는 작은 것부터 4B → 3B → 2B → 1B):
+- 후속 작업(리팩토링에서. 순서는 작은 것부터 4B → 3B → 2B → 1B):
 	- 4B: `E/ui/command-ids.ts`의 `blockIconCommand`, `E/ui/context-menu-model.ts`의 `heldMode` · `stripCommandId`, `E/ui/context-menu.tsx`의 `modeOfCommand`
 	- 3B: `W/files/web-document-store.ts`의 `StoreOrigin` · `isNew` · `place`, `E/contracts.ts`의 `ReadOnlyReason` · `DocumentPlace`, `W/shell/opening.ts`의 `mayLeave` · `leaveCurrent`, `W/shell/status.ts`의 자동 저장 조건, `W/shell/shell-context.ts`의 `isReadOnly` · `readOnlyReason` · `isViewing`, `E/ui/menu-bar.tsx`의 배지
 	- 2B: `E/contracts.ts`의 `Notice`, `E/session/session.ts`의 `notify` · `refuse`, `E/create-editor.ts`의 `notify`, `W/shell/shell-context.ts`의 `notices.show`, 세 언어의 카탈로그(`E/i18n/messages.*.ts`, `W/shell/messages.*.ts`), 접두어와 `level`이 다른 호출 열 곳 남짓(`reason.nothingToUndo`, `notice.internalError`, `notice.saveFailed`, `notice.otherTab` 등)
 	- 1B: `E/state/editor-state.ts`, `E/session/key-reader.ts`, `E/ui/editor-app.tsx`의 `Popup`, `E/create-editor.ts`의 `dialog` · `picker`, `E/dom/canvas-input.ts` · `canvas-drag.ts` · `move-drag.ts` · `width-drag.ts`, `E/ui/view-bar.tsx`의 안내 카드
 	- 테스트: 상태 표([[02-interaction-rules#상태]]) · 알림의 종류 · 문서의 종류의 표 테스트를 `E/rules/`의 방식으로 더합니다
-	- 문서: 승인되면 [[03-editor]](상태, 알림), [[06-web]](문서의 종류), [[01-architecture]]에 반영합니다
+	- 문서: 설계는 [[03-editor#2.6 조작 상태]] · [[03-editor#2.7 알림의 종류]] · [[03-editor#5.4 삽입 방식]] · [[03-editor#6.4 읽기 전용]], [[06-web#1.8 문서의 종류]], [[01-architecture#4.6 조작 규칙과 구성 요소의 대응]]에 반영했습니다. 코드가 따라올 때까지 그 절마다 "미완성" 콜아웃이 있고, 구현하면 콜아웃을 지우고 계약의 코드 블록(`ReadOnlyReason` · `DocStatus` · `notify`)을 맞춥니다

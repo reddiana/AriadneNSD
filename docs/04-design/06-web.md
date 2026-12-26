@@ -146,6 +146,27 @@ Structorizer의 `.nsd` 파일을 새 문서로 가져오고, 다이어그램 하
 - 이름: 다이어그램이 여럿이면 메뉴 이름이 "Structorizer(.nsd) — {다이어그램 이름}…"이고(명령의 `title`이 함수 → [[03-editor#5. 명령 목록과 메뉴]]), 파일 이름도 그 이름(`merge.nsd`)입니다. 다이어그램 이름은 헤더 이름을 한 줄로 편 것이고, 헤더가 없거나 이름이 비면 문서 이름입니다. 다이어그램이 하나면 메뉴는 "Structorizer(.nsd)…", 파일은 문서 이름(`예제.nsd`)입니다.
 - 흐름은 1.2의 다른 내보내기와 같습니다(저장 창 또는 내려받기, `application/xml`). "“{이름}”(으)로 내보냈습니다." 뒤에, `nestedTries`가 있으면 "catch가 여럿인 Try {n}개는 겹친 Try로 냈습니다."를 잇습니다. 실패하면 "Structorizer 파일로 내보내지 못했습니다."입니다.
 
+### 1.8 문서의 종류
+
+> [!info] 미완성: 지금은 `DocumentKind`가 없습니다. `WebDocumentStore`의 `isNew` · `place`와 비공개인 `StoreOrigin`의 조합으로 판단하고, 편집기의 계약에는 `DocumentPlace`(`'file' | 'browser'`)가 있습니다 → [[0067-interaction-concepts-as-types|ADR-0067]]
+
+셸은 문서의 종류([[11-documents-and-files#문서의 종류와 생애]])를 타입으로 제공합니다. `WebDocumentStore`가 문서의 원래 위치(`StoreOrigin`)에서 파생합니다.
+
+```ts
+type DocumentKind = 'new' | 'file' | 'browser';
+```
+
+| `StoreOrigin` | `DocumentKind` | 저장 명령 | 저장하지 않은 편집을 두고 다른 문서를 열 때 |
+| --- | --- | --- | --- |
+| `none` | `new` | 열기 · 저장 창을 띄워 위치를 선택하게 한다 | 확인을 요청한다(`shell/opening.ts`의 `mayLeave`) |
+| `handle` | `file` | 그 파일에 쓴다 | 확인 없이 연다. 편집은 로컬 백업에 남는다(2장) |
+| `copy` | `file` | 원래 파일을 모르므로, 원래 파일에 쓸 수 있는 브라우저에서는 저장할 위치를 선택하게 하고 아니면 내려받는다 | `handle`과 같다 |
+| `browser` | `browser` | 그 브라우저의 저장소에 쓴다(1.3) | `handle`과 같다 |
+
+- 종류로 정하는 곳: 다른 문서를 열 때의 확인(`mayLeave`), 자동 저장의 조건(`shell/status.ts`), 메뉴 바의 "브라우저" 배지(1.3).
+- 편집기의 계약(`DocumentStore` → [[03-editor#6. 셸과의 연결]])은 `place` 대신 이 종류를 받습니다. Obsidian의 문서는 언제나 `file`입니다.
+- 읽기 전용의 이유(`view` · `otherTab`)는 [[03-editor#6.4 읽기 전용]]에 있습니다.
+
 ## 2. 로컬 백업과 자동 저장
 
 둘은 다른 일입니다. 정한 과정 → [[ux-decisions#W3-b. 임시 보관과 자동 저장|W3-b]]. 두 타이머는 셸에 있고, `editor`는 바뀐 것을 알리고 저장 텍스트와 스냅숏을 제공합니다 → [[03-editor#6.3 자동 저장과 로컬 백업은 셸이 담당한다]]
