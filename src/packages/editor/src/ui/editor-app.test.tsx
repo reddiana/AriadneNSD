@@ -1388,6 +1388,18 @@ describe('popup list keys by their place on the keyboard', () => {
     }
   });
 
+  it('T-3534 · UX MI2: opening a menu with the mouse and pointing at an item do not scroll the page', () => {
+    renderApp(fakeEngine(editCommands));
+    const focus = vi.spyOn(HTMLElement.prototype, 'focus');
+    try {
+      fireEvent.click(screen.getByRole('button', { name: 'Edit' }), { detail: 1 });
+      fireEvent.mouseMove(at(itemsOf(screen.getByRole('menu', { name: 'Edit' })), 1));
+      expect(focus.mock.calls).toEqual([[{ preventScroll: true }], [{ preventScroll: true }]]);
+    } finally {
+      focus.mockRestore();
+    }
+  });
+
   it('T-3529 · UX MI2: a submenu the pointer opened: l goes in, h on its item closes it only, a move leaves it', () => {
     renderApp(fakeEngine(editCommands));
     fireEvent.click(screen.getByRole('button', { name: 'Diagram' }), { detail: 1 });

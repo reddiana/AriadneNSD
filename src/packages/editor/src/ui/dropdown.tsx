@@ -57,7 +57,8 @@ function menuItems(list: HTMLElement): HTMLElement[] {
  * the context menu. On a move, not on entering: a menu may open under a pointer that rests.
  */
 function focusUnderPointer(event: MouseEvent<HTMLElement>): void {
-  if (document.activeElement !== event.currentTarget) event.currentTarget.focus();
+  if (document.activeElement !== event.currentTarget)
+    event.currentTarget.focus({ preventScroll: true });
 }
 
 /** A list of commands and submenus that opens under (or beside) its button. */
@@ -84,7 +85,8 @@ export function Dropdown({
   useEffect(() => {
     const list = listRef.current;
     if (isFocusedOnOpen && list) menuItems(list)[0]?.focus();
-    else if (!isSubmenu) list?.focus();
+    // Without a scroll: in a low window the page would move, and the first item come under the pointer.
+    else if (!isSubmenu) list?.focus({ preventScroll: true });
   }, [isFocusedOnOpen, isSubmenu]);
 
   // A submenu that would stick out of the window opens to the left of its item when there is
