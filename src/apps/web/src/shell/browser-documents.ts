@@ -153,7 +153,7 @@ export function createBrowserDocuments(
           ok: false,
           reason: 'failed',
           detail: 'browser storage is full',
-          message: text('notice.browserFull'),
+          message: text('warning.browserFull'),
         };
       case 'failed':
         return { ok: false, reason: 'failed', detail: 'browser storage write failed' };
@@ -178,7 +178,7 @@ export function createBrowserDocuments(
     const document = await db.document(key);
     if (document === undefined) {
       state.missingKeys.add(key);
-      notices.show(text('notice.browserMissing', { name: fallbackName }), 'warn');
+      notices.show('warning.browserMissing', { name: fallbackName });
       deps.registerRecent();
       return;
     }
@@ -208,7 +208,7 @@ export function createBrowserDocuments(
     }
     const clash = findByName(await db.documents(), name);
     if (clash !== undefined && clash.key !== key) {
-      notices.show(text('notice.nameTaken', { name: clash.name }), 'warn');
+      notices.show('reason.nameTaken', { name: clash.name });
       return;
     }
     // Only the name changes: the text may have been saved since `document` was read. The open
@@ -223,7 +223,7 @@ export function createBrowserDocuments(
         store.renameBrowser(document.name);
       }
       if (result !== 'missing') {
-        notices.show(text('notice.browserFull'), 'warn');
+        notices.show('warning.browserFull');
       }
       return;
     }
@@ -250,11 +250,11 @@ export function createBrowserDocuments(
         pickDocumentToSave,
       );
       if (saved !== null) {
-        notices.show(text('notice.exported', { name: saved }), 'info');
+        notices.show('notice.exported', { name: saved });
       }
     } catch (error) {
       options.log(`Export of ${document.name} failed: ${String(error)}`);
-      notices.show(text('notice.exportDocumentFailed', { name: document.name }), 'warn');
+      notices.show('warning.exportDocumentFailed', { name: document.name });
     }
   }
 
@@ -308,7 +308,7 @@ export function createBrowserDocuments(
     });
     state.lastRevision = -1;
     editor.open({ store: state.store, text: null, restored: snapshot });
-    notices.show(text('notice.deletedOpen', { name: document.name }), 'info');
+    notices.show('notice.deletedOpen', { name: document.name });
   }
 
   async function exportAllBrowserDocuments(): Promise<void> {
@@ -331,14 +331,11 @@ export function createBrowserDocuments(
       const blob = new Blob([zip as Uint8Array<ArrayBuffer>], { type: 'application/zip' });
       const saved = await saveToComputer(name, blob, 'application/zip', pickZipToSave);
       if (saved !== null) {
-        notices.show(
-          text('notice.exportedAll', { count: String(documents.length), name: saved }),
-          'info',
-        );
+        notices.show('notice.exportedAll', { count: String(documents.length), name: saved });
       }
     } catch (error) {
       options.log(`Export of all browser documents failed: ${String(error)}`);
-      notices.show(text('notice.exportDocumentFailed', { name }), 'warn');
+      notices.show('warning.exportDocumentFailed', { name });
     }
   }
 
@@ -362,7 +359,7 @@ export function createBrowserDocuments(
         }
       } catch (error) {
         options.log(`Import of ${file.name} failed: ${String(error)}`);
-        notices.show(text('notice.readFailed', { name: file.name }), 'warn');
+        notices.show('warning.readFailed', { name: file.name });
         return;
       }
     }
@@ -383,19 +380,19 @@ export function createBrowserDocuments(
         size: byteSize(fileText),
       };
       if ((await db.putDocument(document)) !== 'ok') {
-        notices.show(text('notice.browserFull'), 'warn');
+        notices.show('warning.browserFull');
         return;
       }
       taken.push(documentName);
       imported += 1;
     }
     const message = text('notice.imported', { count: String(imported) });
-    notices.show(
-      skipped.length === 0
-        ? message
-        : `${message} ${text('notice.importSkipped', { names: skipped.join(', ') })}`,
-      skipped.length === 0 ? 'info' : 'warn',
-    );
+    if (skipped.length === 0) {
+      notices.tell(message, 'notice');
+    } else {
+      const left = text('warning.importSkipped', { names: skipped.join(', ') });
+      notices.tell(`${message} ${left}`, 'warning');
+    }
   }
 
   return {

@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { EditorHandle } from '../editor-contract';
 import type { ShellMessageKey } from '../shell/messages';
 import { shellMessage } from '../shell/messages';
+import { noticesInto } from '../shell/notices-test-support';
 import type { CopyText } from './share-command';
 import { browserCopyText, copyShareLink } from './share-command';
 import type { Deflate } from './share-link';
@@ -45,7 +46,7 @@ function run(options: {
       (async (text) => {
         copied.push(await text);
       }),
-    notify: (text, level) => notices.push(`${level}: ${text}`),
+    notices: noticesInto(notices),
     text: (key: ShellMessageKey, values?: Readonly<Record<string, string>>) =>
       shellMessage('en', key, values),
     log: (detail) => logs.push(detail),

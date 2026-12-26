@@ -208,7 +208,7 @@ type Extracted = { call: Id; count: number };        // 그 위치에 남은 호
 | `previewDiagramPositions` · `commitDiagramPositions` · `cancelDiagramPositions` · `moveDiagramBy` | 옮기기 손잡이를 끄는 동안 새 자리의 문서를 그리기만 하고, 놓으면 `setDiagramPositions` 한 번(undo 한 단계), 취소하면 문서를 다시 그립니다. `moveDiagramBy`는 키보드로 8px씩 옮깁니다(3.2) |
 | `history(direction)` | 실행 취소 · 다시 하기. 스냅숏의 내용과 뷰 상태로 돌아갑니다 |
 | `load(doc, options)` | 문서를 전체 교체합니다. undo를 비우고 선택은 옵션의 값으로 둡니다 |
-| `notify(message, level?)` · `refuse(reason)` | 상태 표시줄의 알림, 명령이 거절한 이유 |
+| `notify(message)` · `refuse(reason)` | 상태 표시줄의 알림, 명령이 거절한 이유(2.7) |
 | `index()` · `tree()` · `shown()` | 모델의 색인, 컨테이너 트리, 보이는 나무(2.2)를 계산합니다. 문서가 바뀔 때까지 재사용합니다 |
 
 세션의 부분 둘은 따로 된 모듈이고, 상태는 세션이 보유하며 부분은 세션을 통해 읽고 씁니다: 인라인 에디터의 텍스트 흐름(`TextEditing`, `session/text-editing.ts`: 칸을 열 때의 텍스트, 호출 블록의 칸 사이 이동, 닫을 때의 텍스트 편집 명령 하나 → 3.4)과 다이어그램 영역의 키 읽기(`KeyReader`, `session/key-reader.ts`: 두 키 대기, 키 힌트, 범위 선택 키, `Esc`, 상태 표시줄의 물음에 답하는 키 → 4장). 호출 블록의 칸과 이름을 내용의 색인에서 읽는 것은 `session/call-names.ts`입니다. 그 밖에 모듈 둘이 규칙을 한 곳에 둡니다: 필드의 표와 접근자(`session/fields.ts`, 3.4 · 3.5)와 명령이 끝난 뒤의 처리(`session/after.ts`: `After`의 타입, `created` · `keep`, `touchedSelection`, 2.3).
@@ -250,9 +250,7 @@ type Interaction =
 
 ### 2.7 알림의 종류
 
-> [!info] 미완성: 지금의 `notify(message, level?)`는 `level`을 호출하는 곳에서 받고, 접두어 `warning.*`은 없습니다. 접두어와 `level`이 다른 호출이 열 곳 남짓 있습니다 → [[0067-interaction-concepts-as-types|ADR-0067]]
-
-알림의 종류([[02-interaction-rules#피드백]])는 문구 키의 접두어가 정합니다. `notify`는 `level`을 받지 않고 접두어에서 파생하며, 그 대응은 함수 하나에 둡니다.
+알림의 종류([[02-interaction-rules#피드백]])는 문구 키의 접두어가 정합니다. 접두어를 종류로 읽는 것은 `noticeKindOf`, 종류에서 `level`을 정하는 것은 `noticeLevel` 하나입니다(`i18n/messages.ts`).
 
 | 접두어 | 알림의 종류 | `level` |
 | --- | --- | --- |
@@ -260,8 +258,9 @@ type Interaction =
 | `notice.*` | 결과, 다른 대상에 적용, 대신 한 작업, 의미의 변경, 다음 입력의 안내 | `info` |
 | `warning.*` | 경고 | `warn` |
 
-- 호출하는 곳은 문구 키만 전달합니다. 접두어와 다른 `level`이 필요한 문구는 키를 맞는 접두어로 옮깁니다.
-- 셸은 번역한 문자열을 전달하므로 셸의 `notify`는 문구 키 대신 종류를 인자로 받습니다.
+- 세션의 `notify`는 문구 키만 받습니다(`NoticeMessage`: 세 접두어의 키). 접두어와 다른 `level`이 필요한 문구는 키를 맞는 접두어로 옮깁니다.
+- 명령이 적용되지 않는 이유(`Applies`, 편집할 칸을 찾지 못한 이유 등)의 타입은 `RefusalMessage`라 `reason.*`의 키만 쓸 수 있습니다.
+- 셸은 번역한 문자열을 전달하므로 `EditorHandle.notify`는 종류(`NoticeKind`)를 인자로 받습니다. 웹 셸은 자기 문구 키의 접두어에서 종류를 정합니다(`shell/notices.ts` → [[06-web#10. 모듈과 시작 순서|웹 10]]).
 - `Notice`의 모양(`{ id, message, level }`)은 그대로입니다. `notice.*`의 다섯 종류는 화면에서 같게 보여 타입으로 구분하지 않습니다.
 - 문구의 목록은 종류별로 [[99-command-and-notice-list]]에 생성합니다.
 
@@ -643,7 +642,7 @@ interface EditorHandle {
   focus(): void;                                 // 키보드 포커스를 다이어그램에, 편집 중이면 인라인 에디터에 (모달을 닫은 뒤)
   hoverKeyHint(index: number | null): void;      // 포인터가 키 힌트의 줄 위에 있다: 그 줄을 고른다 (null은 벗어남, 고른 줄은 그대로 → K5)
   runKeyHint(index: number): void;               // 키 힌트의 줄을 클릭했다: 그 줄의 둘째 키를 누른 것과 같다
-  notify(message: Message, level?: 'info' | 'warn'): void;  // 셸의 알림을 상태 표시줄에 (알림은 이곳 하나 → 06-web 7)
+  notify(message: Message, kind?: 'reason' | 'notice' | 'warning'): void;  // 셸의 알림을 상태 표시줄에 (알림은 이곳 하나 → 06-web 7). kind는 알림의 종류이고 없으면 notice (2.7)
   confirm(message: Message, buttons?: { confirm?: Message; cancel?: Message; title?: Message }): Promise<boolean | null>;  // 모달로 예/아니오를 묻는다. 확인 버튼이면 true, 취소 버튼이면 false, 답이 없으면(Esc나 닫기 버튼, 다른 모달이 그 자리에 뜸, 편집기가 닫힘) null. title은 묻지 않고 알리는 모달의 제목 (LG6의 "AriadneNSD")
   choose(message: Message, buttons: { confirm: Message; other: Message; second?: Message; cancel?: Message }): Promise<'confirm' | 'other' | 'second' | 'cancel'>;  // 모달로 답이 셋(second가 있으면 넷)인 것을 묻는다 (US1의 저장 · 브라우저에 저장 · 버리고 열기 · 취소). 확인 버튼이 기본
   prompt(message: Message, value: string, options?: { title?: Message; confirm?: Message; isMultiline?: boolean }): Promise<string | null>;  // 모달로 텍스트를 묻는다 (value로 시작). 취소하면 null. options는 제목 · 확인 버튼의 이름 · 여러 줄 입력 칸 (JP3의 "붙여넣은 JSON으로 열기")

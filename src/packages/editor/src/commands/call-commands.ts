@@ -66,7 +66,7 @@ export function callPutting(ctx: CommandContext) {
     }
     // The document may have become view only while the list was open.
     if (session.state.readOnly) {
-      session.notify('reason.readOnly', 'warn');
+      session.notify('reason.readOnly');
       return null;
     }
     return { method: methods[chosen] ?? null, isNamed: chosen === methods.length + 1 };
@@ -139,7 +139,7 @@ export function callCommands(ctx: CommandContext) {
       selection === null ? currentDiagram(index(), { ...session.state, selection }) : null;
     const spot = spotOf(session.tree(), selection, side, current);
     if (spot.kind === 'nowhere') {
-      session.notify('reason.nothingSelected', 'warn');
+      session.notify('reason.nothingSelected');
       return;
     }
     putCall(picked, spot, side, diagramOf(index(), selection));

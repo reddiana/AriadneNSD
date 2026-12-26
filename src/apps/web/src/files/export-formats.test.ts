@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { EditorHandle } from '../editor-contract';
 import type { ShellMessageKey } from '../shell/messages';
 import { shellMessage } from '../shell/messages';
+import { noticesInto } from '../shell/notices-test-support';
 import { exportPdf, exportSvg } from './export-command';
 import { makePdf } from './export-pdf';
 import { download } from './file-fallback';
@@ -40,7 +41,7 @@ function host(options: { canWriteInPlace: boolean; fontFile?: () => Promise<Uint
     logs,
     host: {
       canWriteInPlace: options.canWriteInPlace,
-      notify: (text: string, level: 'info' | 'warn') => notices.push(`${level}: ${text}`),
+      notices: noticesInto(notices),
       text: (key: ShellMessageKey, values?: Readonly<Record<string, string>>) =>
         shellMessage('en', key, values),
       log: (detail: string) => logs.push(detail),

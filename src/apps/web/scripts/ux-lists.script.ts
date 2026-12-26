@@ -96,18 +96,19 @@ const askedKeys: ReadonlySet<string> = new Set([
   'paste.failed',
 ]);
 
-type Section = 'reason' | 'notice' | 'asked' | 'selection' | 'drag' | 'none';
+type Section = 'reason' | 'warning' | 'notice' | 'asked' | 'selection' | 'drag' | 'none';
 
 /** Where a catalog key is listed. A key of a new area fails, so that it gets a place. */
 function sectionOf(key: string): Section {
   if (askedKeys.has(key)) return 'asked';
-  if (key === 'file.recent.missing') return 'notice';
+  if (key === 'file.recent.missing') return 'warning';
   if (key === 'drop.hint') return 'drag';
   switch (key.split('.')[0] ?? '') {
     case 'reason':
       return 'reason';
+    case 'warning':
+      return 'warning';
     case 'notice':
-    case 'open':
     case 'link':
     case 'paste':
     case 'nsd':
@@ -403,7 +404,8 @@ function messageSections(): string {
     return `### ${title}\n\n${table(head, rows)}`;
   };
   return [
-    section('명령을 실행하지 않은 이유', 'reason', false),
+    section('명령을 실행하지 않은 이유', 'reason', true),
+    section('경고', 'warning', true),
     section('알림', 'notice', true),
     section('확인 요청과 선택', 'asked', true),
     section('선택 설명', 'selection', false),

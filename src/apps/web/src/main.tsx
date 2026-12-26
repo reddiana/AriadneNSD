@@ -168,7 +168,7 @@ const openExample = createExampleOpener({
   onFailed: (id, error) => {
     log(`Loading the example ${id} failed: ${describe(error)}`);
     const name = exampleList.find((item) => item.id === id)?.name[locale] ?? id;
-    editor.notify(shellMessage(locale, 'notice.readFailed', { name }), 'warn');
+    editor.notify(shellMessage(locale, 'warning.readFailed', { name }), 'warning');
   },
 });
 const examplesHost: ExamplesHost = {

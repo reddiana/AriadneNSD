@@ -19,6 +19,7 @@ import { svgToPng } from '../files/export-png';
 import { chooseFileWithInput, chooseFilesWithInput, download } from '../files/file-fallback';
 import { browserDeflate, readShareLink, toBase64Url, writeShareLink } from '../files/share-link';
 import { createSettingsStore } from '../storage/settings-store';
+import { shownLevels } from './notices-test-support';
 import type { Channel, TabMessage } from './tab-lock';
 import type { Clock } from './timers';
 import { autosaveDelay } from './timers';
@@ -56,7 +57,7 @@ type FakeEditor = EditorHandle & {
   /** The status bar messages the shell sent, oldest first. */
   notices: string[];
   /** The level of each of `notices`. */
-  levels: (Parameters<EditorHandle['notify']>[1] | undefined)[];
+  levels: ('info' | 'warn')[];
   /** The questions with three answers the shell asked, oldest first (UX US1). */
   asked: string[];
   /** What the next `choose` answers. Cancel when empty. */
@@ -116,8 +117,8 @@ function fakeEditor(answer: boolean): FakeEditor {
     prompts,
     confirmed,
     prompted,
-    notify: (message, level) => {
-      levels.push(level);
+    notify: (message, kind = 'notice') => {
+      levels.push(shownLevels[kind]);
       notices.push(typeof message === 'string' ? message : message.key);
     },
     confirm: (message, buttons) => {

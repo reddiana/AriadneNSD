@@ -213,7 +213,7 @@ export function testEngine(
     context: () => ({ state: session.state, store, settings }),
     keyBindings,
     refuse: (reason) => {
-      session.notifyMessage(reason, 'warn');
+      session.notifyMessage(reason, 'reason');
     },
     beforeRun: () => undefined,
     onError: (error) => {

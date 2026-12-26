@@ -61,8 +61,8 @@ describe('the level of a notice', () => {
   });
 
   const failures: [string, WriteResult, unknown][] = [
-    ['no permission', { ok: false, reason: 'denied' }, 'notice.saveDenied'],
-    ['a failed write', { ok: false, reason: 'failed' }, 'notice.saveFailed'],
+    ['no permission', { ok: false, reason: 'denied' }, 'warning.saveDenied'],
+    ['a failed write', { ok: false, reason: 'failed' }, 'warning.saveFailed'],
     [
       'a failed write the store explains',
       { ok: false, reason: 'failed', message: 'Disk full.' },

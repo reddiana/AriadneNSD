@@ -253,7 +253,7 @@ export const english = {
   'notice.copied': 'Copied {count} block(s).',
   'notice.copiedDiagram': 'Copied the diagram.',
   'notice.cut': 'Cut {count} block(s).',
-  'notice.checkCondition':
+  'warning.checkCondition':
     'The true and false branches were swapped but the condition was not. Fix the condition.',
   'notice.defaultStaysLast.case':
     'The default branch always stays rightmost, so the new branch went to its left.',
@@ -269,16 +269,16 @@ export const english = {
   'notice.unwrapped.try': 'Unwrapped the Try block.',
   'notice.unwrapped.parallel': 'Unwrapped the parallel block.',
   'notice.saved': 'Saved as {name}.',
-  'notice.saveDenied': 'Could not save: permission was denied.',
-  'notice.saveFailed': 'Could not save. The document is still here; try again.',
-  'notice.openNoModel': 'This file has no AriadneNSD model, so it cannot be edited.',
-  'notice.drawingEdited':
+  'warning.saveDenied': 'Could not save: permission was denied.',
+  'warning.saveFailed': 'Could not save. The document is still here; try again.',
+  'warning.openNoModel': 'This file has no AriadneNSD model, so it cannot be edited.',
+  'warning.drawingEdited':
     'The drawing in “{name}” was changed by another tool and may not match the model. The editor shows the model. Saving draws the picture again from the model, so the changes made only to the drawing are lost.',
-  'notice.openPrototype': 'This file was made by the prototype and cannot be opened.',
-  'notice.openDamaged': 'This file is damaged and cannot be edited. The file was not changed.',
-  'notice.openNewerVersion':
+  'warning.openPrototype': 'This file was made by the prototype and cannot be opened.',
+  'warning.openDamaged': 'This file is damaged and cannot be edited. The file was not changed.',
+  'warning.openNewerVersion':
     'This file was made by a newer version of AriadneNSD. Update the app to edit it.',
-  'notice.internalError': 'Something went wrong; the document was left as it was.',
+  'warning.internalError': 'Something went wrong; the document was left as it was.',
   'notice.clipboardLocal':
     'The system clipboard is not available, so the blocks were kept in this tab only.',
   'notice.diagramDeleted': 'Deleted the diagram. Undo brings it back.',
@@ -315,7 +315,7 @@ export const english = {
     'Made a fold region at this call only; the Method is unchanged. Type its name.',
   'notice.foldRemoved': 'Removed the fold region "{name}". The blocks stay.',
   'notice.opened': 'Opened the call block: only the view changed, not the content.',
-  'notice.openedAgain':
+  'warning.openedAgain':
     'Opened {name} for the {count}th time. A Method that calls itself opens without end.',
   'notice.closed': 'Closed the call block.',
   'notice.inlined': 'Replaced the call block with the blocks of {name}.',

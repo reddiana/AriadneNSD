@@ -98,7 +98,7 @@ export function methodCommands(ctx: CommandContext) {
       return;
     }
     if (session.state.readOnly) {
-      session.notify('reason.readOnly', 'warn');
+      session.notify('reason.readOnly');
       return;
     }
     if (chosen === 0) {

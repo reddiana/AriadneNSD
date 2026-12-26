@@ -4,6 +4,7 @@
 
 import type { EditorHandle } from '../editor-contract';
 import type { ShellMessageKey } from '../shell/messages';
+import type { Notices } from '../shell/notices';
 import type { Deflate } from './share-link';
 import {
   longShareLinkLength,
@@ -21,7 +22,7 @@ export type ShareHost = {
   readonly page: { readonly origin: string; readonly pathname: string };
   readonly deflate: Deflate | null;
   readonly copyText: CopyText;
-  readonly notify: (text: string, level: 'info' | 'warn') => void;
+  readonly notices: Notices;
   readonly text: (key: ShellMessageKey, values?: Readonly<Record<string, string>>) => string;
   readonly log: (detail: string) => void;
 };
@@ -62,10 +63,10 @@ export async function copyShareLink(
   const isCopied = await copied;
   switch (result.kind) {
     case 'failed':
-      host.notify(host.text('notice.shareFailed'), 'warn');
+      host.notices.show('warning.shareFailed');
       return;
     case 'tooLong':
-      host.notify(host.text('notice.shareTooLong', { size: kilobytes(result.length) }), 'warn');
+      host.notices.show('reason.shareTooLong', { size: kilobytes(result.length) });
       return;
     case 'ok':
       break;
@@ -76,10 +77,10 @@ export async function copyShareLink(
     return;
   }
   if (result.url.length > longShareLinkLength) {
-    host.notify(host.text('notice.shareLong', { size: kilobytes(result.url.length) }), 'warn');
+    host.notices.show('warning.shareLong', { size: kilobytes(result.url.length) });
     return;
   }
-  host.notify(host.text('notice.shareCopied'), 'info');
+  host.notices.show('notice.shareCopied');
 }
 
 async function makeLink(

@@ -131,10 +131,7 @@ export function createShareView(ctx: ShellContext, deps: ShareViewDeps): ShareVi
       await editor.prompt(text('link.copyReasonManually'), reasonText);
       return;
     }
-    notices.show(
-      text(subject === 'link' ? 'notice.reasonCopied' : 'notice.pasteReasonCopied'),
-      'info',
-    );
+    notices.show(subject === 'link' ? 'notice.reasonCopied' : 'notice.pasteReasonCopied');
   }
 
   async function openShared(shared: SharedDocument, leave: Leave): Promise<void> {

@@ -193,7 +193,7 @@ describe('a drawing changed by another tool (R-FMT-09)', () => {
     );
     const { handle } = make({ text: edited, store: memoryStore('drawn.ns.svg') });
     expect(handle.chromeState().notice).toMatchObject({
-      message: { key: 'notice.drawingEdited', params: { name: 'drawn.ns.svg' } },
+      message: { key: 'warning.drawingEdited', params: { name: 'drawn.ns.svg' } },
       level: 'warn',
     });
   });
@@ -203,7 +203,7 @@ describe('a drawing changed by another tool (R-FMT-09)', () => {
     const { handle } = make();
     expect(handle.open({ store: memoryStore('other.ns.svg'), text: edited })).toBe(true);
     expect(handle.chromeState().notice).toMatchObject({
-      message: { key: 'notice.drawingEdited', params: { name: 'other.ns.svg' } },
+      message: { key: 'warning.drawingEdited', params: { name: 'other.ns.svg' } },
     });
   });
 

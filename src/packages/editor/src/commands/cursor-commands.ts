@@ -19,7 +19,7 @@ import {
   moveDiagram,
   moveTo,
 } from '@ariadne-nsd/core';
-import type { EditorMessage } from '../i18n/messages';
+import type { NoticeMessage, RefusalMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import { moveStep } from '../model/tree-place';
 import type { CommandContext } from './command-helpers';
@@ -59,7 +59,7 @@ export function cursorCommands(ctx: CommandContext) {
   // Move.
 
   /** What a move to the side says when the branch it moved is not what was selected (C1). */
-  const movedBranchNotice = (branch: Id): EditorMessage => {
+  const movedBranchNotice = (branch: Id): NoticeMessage => {
     const holder = index().branches.get(branch)?.block;
     return holder !== undefined && hasUnlabeledBranches(holder)
       ? `notice.movedUnlabeledBranch.${holder.kind}`
@@ -84,7 +84,7 @@ export function cursorCommands(ctx: CommandContext) {
    * Why a stacked branch did not move, in the words of its kind (R-BLK-16): the last branch
    * stays last, and the ends of the list are its first and last branch.
    */
-  const stackRefusal = (branch: Id, code: string): EditorMessage | null => {
+  const stackRefusal = (branch: Id, code: string): RefusalMessage | null => {
     const stacked = stackBranchOf(branch);
     if (stacked === null) {
       return null;
@@ -101,7 +101,7 @@ export function cursorCommands(ctx: CommandContext) {
   };
 
   /** Whether a branch moves among its list: the last one, a default or a finally, never does. */
-  const sidewaysApplies = (selection: Selection | null): true | EditorMessage => {
+  const sidewaysApplies = (selection: Selection | null): true | RefusalMessage => {
     const found = take(rows.moveSideways, session.tree(), selection);
     if ('reason' in found) {
       return found.reason;
@@ -201,7 +201,7 @@ export function cursorCommands(ctx: CommandContext) {
           const moved = moveBranch(content(), { branch, direction: way });
           const refusal = moved.ok ? null : stackRefusal(branch, moved.reason.code);
           if (refusal !== null) {
-            session.notify(refusal, 'warn');
+            session.notify(refusal);
             return;
           }
           const isMoved = session.commit(moved, keep);
@@ -250,7 +250,7 @@ export function cursorCommands(ctx: CommandContext) {
         if ('value' in field) {
           const started = session.startEditing(field.value, caret);
           if (started !== true) {
-            session.notify(started, 'warn');
+            session.notify(started);
           }
         }
       },

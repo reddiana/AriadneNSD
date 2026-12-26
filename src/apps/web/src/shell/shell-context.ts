@@ -10,6 +10,7 @@ import type { StoreOrigin, WebDocumentStore } from '../files/web-document-store'
 import type { BrowserDb } from '../storage/browser-db';
 import type { RecentFile } from '../storage/recent-files';
 import type { ShellMessageKey } from './messages';
+import type { Notices } from './notices';
 import type { Channel } from './tab-lock';
 import type { Autosave, Clock } from './timers';
 
@@ -92,8 +93,8 @@ export type ShellContext = {
   readonly state: ShellState;
   /** The shell's message in the screen language. */
   readonly text: (key: ShellMessageKey, values?: Readonly<Record<string, string>>) => string;
-  /** Tells the user in the editor's status bar (06-web 7: one place for notices). */
-  readonly notices: { readonly show: (message: string, level: 'info' | 'warn') => void };
+  /** Tells the user in the editor's status bar. */
+  readonly notices: Notices;
   /** A new document's file name, in the screen language when the shell was made. */
   readonly untitledName: string;
 };

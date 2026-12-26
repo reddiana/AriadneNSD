@@ -12,7 +12,7 @@ import type {
 } from '@ariadne-nsd/core';
 import { headName } from '@ariadne-nsd/core';
 
-import type { EditorMessage } from '../i18n/messages';
+import type { NoticeMessage, RefusalMessage } from '../i18n/messages';
 import { message } from '../i18n/messages';
 import type { DocIndex } from '../model/doc-index';
 import type {
@@ -41,7 +41,7 @@ export type TextEditingHost = {
   commit(result: Result, after?: After | ((ok: OkResult) => After), isAmend?: boolean): boolean;
   refuse(reason: Reason): void;
   select(selection: Selection | null): void;
-  notify(value: EditorMessage): void;
+  notify(value: NoticeMessage): void;
   clearPending(): void;
 };
 
@@ -61,7 +61,7 @@ export class TextEditing {
     field: EditField,
     caret: Caret | 'clear',
     opened: { readonly extracted?: Extracted; readonly joins?: Doc } = {},
-  ): true | EditorMessage {
+  ): true | RefusalMessage {
     if (this.current.readOnly) {
       return 'reason.readOnly';
     }

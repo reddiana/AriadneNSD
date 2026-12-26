@@ -14,6 +14,7 @@ import type { StoreOrigin } from '../files/web-document-store';
 import { WebDocumentStore } from '../files/web-document-store';
 import { createBrowserDocuments } from './browser-documents';
 import { shellMessage } from './messages';
+import { createNotices } from './notices';
 import { createOpening } from './opening';
 import { createPasteOpen } from './paste-open';
 import type { Places } from './places';
@@ -94,15 +95,14 @@ export function createWebShell(options: WebShellOptions): WebShell {
     isNextSaveToBrowser: false,
     autosave: createAutosave(autosaveOnce, autosaveDelay, options.clock),
   };
+  const translate: ShellContext['text'] = (key, values) => shellMessage(state.locale, key, values);
   const ctx: ShellContext = {
     options,
     state,
-    text: (key, values) => shellMessage(state.locale, key, values),
-    notices: {
-      show: (message, level) => {
-        state.editor?.notify(message, level);
-      },
-    },
+    text: translate,
+    notices: createNotices(translate, (sentence, kind) => {
+      state.editor?.notify(sentence, kind);
+    }),
     untitledName,
   };
   const { text, notices } = ctx;
@@ -114,7 +114,7 @@ export function createWebShell(options: WebShellOptions): WebShell {
       regained: () => {
         shareView.setReadOnlyReason(null);
         state.editor?.setReadOnly(false);
-        notices.show(text('notice.otherTabClosed'), 'info');
+        notices.show('notice.otherTabClosed');
       },
     },
     options.wait,
@@ -204,7 +204,7 @@ export function createWebShell(options: WebShellOptions): WebShell {
       return;
     }
     settings.set(downloadNoticeKey, true);
-    notices.show(text('notice.downloadInstead'), 'warn');
+    notices.show('warning.downloadInstead');
   }
 
   function autosaveOnce(): Promise<AutosaveOutcome> {

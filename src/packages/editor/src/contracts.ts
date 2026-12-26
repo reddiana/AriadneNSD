@@ -3,7 +3,7 @@
 import type { Content, Doc, Id, NewBlockKind, Rendering, WrapKind } from '@ariadne-nsd/core';
 import type { Subsetter } from '@ariadne-nsd/fonts';
 
-import type { Message } from './i18n/messages';
+import type { Message, NoticeKind } from './i18n/messages';
 import type { EditorState } from './state/editor-state';
 import type { SelectionKind } from './state/selection';
 
@@ -411,9 +411,10 @@ export interface EditorHandle {
   runKeyHint(index: number): void;
   /**
    * Addition: shows a shell's message in the status bar (06-web 7: the status bar is the one
-   * place for notices). `warn` stays until the next notice or until closed.
+   * place for notices). The shell passes text, so it says which kind the notice is; without a
+   * kind it is a `notice`.
    */
-  notify(message: Message, level?: Notice['level']): void;
+  notify(message: Message, kind?: NoticeKind): void;
   /**
    * Addition: asks a yes/no question in a modal. Resolves `true` for the confirm button, `false`
    * for the other one, and `null` without an answer: Esc or the close button (UX US2), another

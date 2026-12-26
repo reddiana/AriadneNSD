@@ -38,7 +38,7 @@ export function insertWrapCommands(ctx: CommandContext) {
     const current = state.selection === null ? currentDiagram(index(), state) : null;
     const spot = spotOf(session.tree(), state.selection, side, current);
     if (spot.kind === 'nowhere') {
-      session.notify('reason.nothingSelected', 'warn');
+      session.notify('reason.nothingSelected');
       return;
     }
     // o / O put a new block even next to an empty one (UX KP2); a control block fills it. In a

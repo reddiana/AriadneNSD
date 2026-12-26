@@ -94,14 +94,14 @@ export function createRecentFiles(ctx: ShellContext, deps: RecentFilesDeps): Rec
         let fileText: string;
         try {
           if (!(await ensurePermission(handle, 'read', true))) {
-            notices.show(text('notice.readFailed', { name: entry.name }), 'warn');
+            notices.show('warning.readFailed', { name: entry.name });
             return;
           }
           fileText = await (await handle.getFile()).text();
         } catch (error) {
           options.log(`Recent file ${entry.name} cannot be read: ${String(error)}`);
           state.missingKeys.add(entry.key);
-          notices.show(`${entry.name}: ${text('file.recent.missing')}`, 'warn');
+          notices.tell(`${entry.name}: ${text('file.recent.missing')}`, 'warning');
           registerRecent();
           return;
         }

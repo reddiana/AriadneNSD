@@ -408,7 +408,7 @@ export class CanvasInput {
             return;
           }
           this.press = null;
-          this.session.notify('reason.readOnly', 'warn');
+          this.session.notify('reason.readOnly');
         } else if (press.block !== null) {
           this.press = null;
           drag.startBlocksDrag(press.block, event);
@@ -497,7 +497,7 @@ export class CanvasInput {
           return;
         }
         if (meaning?.kind === 'peek') {
-          this.session.notify('reason.peekReadOnly', 'warn');
+          this.session.notify('reason.peekReadOnly');
           return;
         }
         field =
@@ -526,7 +526,7 @@ export class CanvasInput {
     event.preventDefault();
     const started = this.session.startEditing(field, 'selectAll');
     if (started !== true) {
-      this.session.notify(started, 'warn');
+      this.session.notify(started);
     }
   }
 

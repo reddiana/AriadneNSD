@@ -41,7 +41,7 @@ function snapshotOf(svg: string): string | null {
 }
 
 export function createStatus(ctx: ShellContext, deps: StatusDeps): Status {
-  const { options, state, text, notices } = ctx;
+  const { options, state, notices } = ctx;
   const { db, settings } = options;
   const backup: Debounce = createDebounce(writeBackup, backupDelay, options.clock);
 
@@ -136,7 +136,7 @@ export function createStatus(ctx: ShellContext, deps: StatusDeps): Status {
     }
     if (result.reason === 'denied') {
       if (state.store === store) {
-        notices.show(text('notice.autosaveStopped'), 'warn');
+        notices.show('warning.autosaveStopped');
       }
       return 'stop';
     }

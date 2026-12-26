@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { EditorHandle } from '../editor-contract';
 import type { ShellMessageKey } from '../shell/messages';
 import { shellMessage } from '../shell/messages';
+import { noticesInto } from '../shell/notices-test-support';
 import { exportNsd, exportPng, nsdExportName, pngScaleOf } from './export-command';
 import { svgToPng } from './export-png';
 import { download } from './file-fallback';
@@ -22,7 +23,7 @@ function run(options: { canWriteInPlace: boolean; args?: unknown }) {
   const editor = { serialize: () => Promise.resolve('<svg/>') } as unknown as EditorHandle;
   const done = exportPng(editor, 'Sort.ns.svg', options.args, {
     canWriteInPlace: options.canWriteInPlace,
-    notify: (text, level) => notices.push(`${level}: ${text}`),
+    notices: noticesInto(notices),
     text: (key: ShellMessageKey, values?: Readonly<Record<string, string>>) =>
       shellMessage('en', key, values),
     log: (detail) => logs.push(detail),
@@ -149,7 +150,7 @@ describe('Structorizer export command (R-EXP-05)', () => {
     } as unknown as EditorHandle;
     const done = exportNsd(editor, 'Sort.ns.svg', {
       canWriteInPlace: options.canWriteInPlace,
-      notify: (text, level) => notices.push(`${level}: ${text}`),
+      notices: noticesInto(notices),
       text: (key: ShellMessageKey, values?: Readonly<Record<string, string>>) =>
         shellMessage('en', key, values),
       log: (detail) => logs.push(detail),
@@ -244,7 +245,7 @@ describe('Structorizer export notice for nested Try blocks (R-BLK-16, R-EXP-05)'
     } as unknown as EditorHandle;
     await exportNsd(editor, 'Sort.ns.svg', {
       canWriteInPlace: false,
-      notify: (text, level) => out.push(`${level}: ${text}`),
+      notices: noticesInto(out, locale),
       text: (key: ShellMessageKey, values?: Readonly<Record<string, string>>) =>
         shellMessage(locale, key, values),
       log: () => undefined,

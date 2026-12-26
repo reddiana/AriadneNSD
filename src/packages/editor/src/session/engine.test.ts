@@ -537,7 +537,7 @@ describe('the session itself (03-editor 3.4, coding guide 5)', () => {
     expect(session.state.doc.content).toBe(before);
     expect(logs).toEqual(['A command broke the model invariants']);
     expect(session.chrome().notice).toMatchObject({
-      message: 'notice.internalError',
+      message: 'warning.internalError',
       level: 'warn',
     });
   });

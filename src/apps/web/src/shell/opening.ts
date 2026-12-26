@@ -13,7 +13,7 @@ import { nsdImportNotice } from '../files/nsd-import';
 import { droppedHandle, isFileHandle, pickFileToOpen } from '../files/file-system-access';
 import type { StoreOrigin, WebDocumentStore } from '../files/web-document-store';
 import type { RecentFile } from '../storage/recent-files';
-import type { ShellMessageKey } from './messages';
+import type { NoticeKey } from './notices';
 import type { Places } from './places';
 import type { Leave, NewStore, ShellContext } from './shell-context';
 import type { TabLock } from './tab-lock';
@@ -99,13 +99,13 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       nsd = await import('@ariadne-nsd/core/nsd');
     } catch (error) {
       options.log(`Loading the .nsd reader for ${name} failed: ${String(error)}`);
-      notices.show(text('notice.readFailed', { name }), 'warn');
+      notices.show('warning.readFailed', { name });
       return false;
     }
     const read = nsd.readNsd(fileText, settings);
     if (!read.ok) {
       options.log(`Cannot import ${name}: ${read.reason}`);
-      notices.show(text('open.nsdUnreadable', { name }), 'warn');
+      notices.show('warning.nsdUnreadable', { name });
       return false;
     }
     const leave = await mayLeave();
@@ -145,7 +145,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     const opened = openSvgFile(fileText);
     if (!opened.ok) {
       options.log(`Cannot open ${name}: ${opened.reason}: ${opened.detail}`);
-      notices.show(text(openFailureMessage(opened.reason), { name }), 'warn');
+      notices.show(openFailureMessage(opened.reason), { name });
       return;
     }
     const leave = await mayLeave();
@@ -163,7 +163,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
         // Not an answer, so nothing opens and the backup is asked about next time. What was done
         // before the question (saved in this browser) is still told.
         if (state.pendingNotice !== null) {
-          notices.show(state.pendingNotice, 'info');
+          notices.tell(state.pendingNotice, 'notice');
           state.pendingNotice = null;
         }
         return;
@@ -207,7 +207,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       if (!read.ok) {
         options.log(`Cannot restore ${next.name}: ${read.reason}: ${read.detail}`);
         state.pendingNotice = null;
-        notices.show(text(openFailureMessage(read.reason), { name: next.name }), 'warn');
+        notices.show(openFailureMessage(read.reason), { name: next.name });
         return;
       }
     }
@@ -232,11 +232,11 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     });
     // Told after `open`, which empties the status bar.
     if (!isOwner) {
-      notices.show(text('notice.otherTab'), 'warn');
+      notices.show('warning.otherTab');
     } else if (leaving !== null) {
-      notices.show(leaving, 'info');
+      notices.tell(leaving, 'notice');
     } else if (state.pendingNotice !== null) {
-      notices.show(state.pendingNotice, 'info');
+      notices.tell(state.pendingNotice, 'notice');
     }
     state.pendingNotice = null;
     deps.onStatus(editor.status());
@@ -383,7 +383,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       fileText = await (await handle.getFile()).text();
     } catch (error) {
       options.log(`Reading ${handle.name} failed: ${String(error)}`);
-      notices.show(text('notice.readFailed', { name: handle.name }), 'warn');
+      notices.show('warning.readFailed', { name: handle.name });
       return;
     }
     await openText(fileText, null, handle.name, { kind: 'handle', handle });
@@ -395,7 +395,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       fileText = await file.text();
     } catch (error) {
       options.log(`Reading ${file.name} failed: ${String(error)}`);
-      notices.show(text('notice.readFailed', { name: file.name }), 'warn');
+      notices.show('warning.readFailed', { name: file.name });
       return;
     }
     await openText(fileText, null, file.name, { kind: 'copy', text: fileText });
@@ -405,7 +405,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     const items = [...transfer.items].filter((item) => item.kind === 'file');
     if (items.length !== 1) {
       if (items.length > 1) {
-        notices.show(text('notice.dropOne'), 'info');
+        notices.show('notice.dropOne');
       }
       return;
     }
@@ -453,15 +453,15 @@ function losesEditsWhenLeft(kind: DocumentKind): boolean {
   }
 }
 
-function openFailureMessage(reason: OpenFailureReason): ShellMessageKey {
+function openFailureMessage(reason: OpenFailureReason): NoticeKey {
   switch (reason) {
     case 'noModel':
-      return 'open.noModel';
+      return 'warning.openNoModel';
     case 'prototype':
-      return 'open.prototype';
+      return 'warning.openPrototype';
     case 'damaged':
-      return 'open.damaged';
+      return 'warning.openDamaged';
     case 'newerVersion':
-      return 'open.newerVersion';
+      return 'warning.openNewerVersion';
   }
 }
