@@ -252,7 +252,7 @@ type Path = Id[];      // [바깥 호출 블록 id, 그 안에서 편 호출 블
 
 - 7은 "헤더도 내용도 없는 다이어그램은 자동으로 사라진다"([[05-editing-commands#여러 다이어그램의 배치]])를 불변식으로 기술한 것입니다. 명령이 끝날 때 그런 다이어그램을 삭제해 정규화합니다.
 - **헤더 이름의 규칙**(유일함, 비지 않음)은 불변식이 아닙니다. 다른 도구나 손으로 수정한 파일에는 이름이 중복된 헤더가 있을 수 있고, 그런 파일도 열어야 하기 때문입니다([[03-block-rules#Event 헤더]]). 이름을 바꾸는 명령이 사전 조건 검증으로 중복되는 이름을 거부할 뿐이고, 중복된 헤더는 화면에 표시해 알립니다.
-- 파일을 열 때 1~7을 위반하면 "편집할 수 없다"고 알리고 원본은 건드리지 않습니다. 자동 복구하지 않습니다.
+- 파일을 열 때 1~9를 위반하면 "편집할 수 없다"고 알리고 원본은 건드리지 않습니다. 자동 복구하지 않습니다.
 
 ## 4. 편집 명령
 
@@ -352,7 +352,7 @@ type Place = { to: Id; side: 'after' | 'before'; inside?: Id | null };  // 블�
 | | 펴 보인 곳의 접기 영역 만들기 (`makeSiteFold`) | [[06-folding#펴 보인 곳의 접기 영역]]. 가장 바깥 호출 블록의 `siteFolds`에 `via` 경로와 함께 둔다. Method는 바뀌지 않는다. 두 끝이 Method의 다른 줄이면 `notContiguous`, 같은 자리의 접기 영역(Method에서 복사한 것 포함)과 같은 범위면 `foldExists`, 끝이 걸치면 `foldsCross`. Method의 접기 영역은 그 자리에 그려지지 않으므로 검사하지 않는다 |
 | | 풀기 (`removeFold`) | 접기 영역(펴 보인 곳의 것도)과 그 이름을 없앤다. 블록은 그대로다. `touched`는 그 영역의 처음과 끝 블록 |
 | | 이름 편집 (`renameFold`, 텍스트 편집 `editText`) | 이름을 바꾼다. 빈 이름은 이름을 지워 기본 이름이 다시 보이게 한다 |
-| 문서 설정 | 블록 텍스트의 언어, 그림 문구의 언어, 테마, 헤더 모양 | |
+| 문서 설정 | 블록 텍스트의 언어, 그림 문구의 언어, 테마, 헤더 모양, 텍스트를 외곽선으로 저장 | |
 | 문서 | 새 문서 | 헤더 없는 다이어그램 하나와 빈 블록 하나. 설정은 `textKind: 'plain'`, `theme: 'default'`, 헤더 모양은 사용자가 마지막에 고른 것(없으면 `'title'` → [[ux-decisions#HS1. 머리 모양을 기억하고 기본은 제목처럼\|HS1]]), 그림 문구의 언어는 만든 사람의 화면 언어([[0041-drawing-locale-in-document\|ADR-0041]]). 뷰 상태는 이름 띠 켬, 결과 기호 `←` |
 
 ### 4.2 보기 명령
@@ -362,7 +362,7 @@ type Place = { to: Id; side: 'after' | 'before'; inside?: Id | null };  // 블�
 | 명령 | 규칙 |
 | --- | --- |
 | 접기 · 펴기 | 적용되는 곳은 [[06-folding#접기 · 펼치기]] |
-| 모두 접기 · 모두 펴기 | 같은 곳 |
+| 모두 접기 · 모두 펴기([[01-requirements#^r-edit\|R-EDIT-17]], `P2`) | 아직 없습니다 |
 | 호출 블록 펴 보기 · 접기 | [[06-folding#호출 블록 펴 보기]] |
 | 이름 띠 켜고 끄기 | |
 | 결과 기호 바꾸기 | |
@@ -391,7 +391,7 @@ type Place = { to: Id; side: 'after' | 'before'; inside?: Id | null };  // 블�
 - 1장의 타입을 그대로 JSON으로 매핑합니다. `Doc.content`의 `settings` · `diagrams`가 맨 위에, `view`가 그 옆에 놓입니다.
 - 다른 곳은 시퀀스(`Seq`) 하나입니다. 시퀀스는 언제나 한 주인의 하나뿐인 본문이라 파일에서는 객체를 두지 않고, `blocks`를 주인의 `body`에, `folds`를 주인의 `folds`에 펼쳐 둡니다.
 - 객체 키의 순서는 이 문서의 타입에 기술한 순서로 고정합니다(결정적 출력).
-- 생략하는 필드: `Diagram.head`(헤더 없음), `FoldMark.name`(없음), `Branch.label`(없음), `Case.otherwise`(없음), `Try.finally`(없음), `Call.siteFolds`(빈 목록), `Seq.folds`(빈 목록). 그 밖에는 항상 기록합니다.
+- 생략하는 필드: `Diagram.head`(헤더 없음), `FoldMark.name`(없음), `Branch.label`(없음), `Case.otherwise`(없음), `Try.finally`(없음), `Call.siteFolds`(빈 목록), `Seq.folds`(빈 목록), `Settings.textOutlines`(끔), `Diagram.position`(자동 배치), `Diagram.width`(자동 폭). 그 밖에는 항상 기록합니다.
 - 노드별 필드의 표와 예는 [[01-file-format#3.3 노드별 필드]]에 있습니다.
 
 ## 미결정 사항

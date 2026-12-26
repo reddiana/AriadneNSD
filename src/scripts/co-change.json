@@ -100,6 +100,18 @@
       ],
       "then": ["docs/04-design/04-obsidian-plugin.md"],
       "why": "Obsidian 플러그인의 설계는 셸이 무엇을 어떻게 하는지(열기 · 삽입 · 저장 시점 · 외부 변경 · 배포)를 적는다. 테스트는 동작을 검증하지만 설계 문서가 같은 것을 말하는지는 사람이 검증한다"
+    },
+    {
+      "id": "C12",
+      "when": [
+        "src/packages/editor/src/commands/**",
+        "src/packages/editor/src/input/keys.ts",
+        "src/apps/web/src/shell/shell-commands.ts",
+        "src/packages/editor/src/{i18n,ui}/messages.ko.ts",
+        "src/apps/web/src/shell/messages.ko.ts"
+      ],
+      "then": ["docs/02-ux-design/99-command-and-notice-list.md"],
+      "why": "명령의 진입점과 알림 문구의 목록은 코드에서 생성하므로, 명령 · 키 · 문구가 바뀌면 pnpm ux-lists로 다시 만든다"
     }
   ]
 }

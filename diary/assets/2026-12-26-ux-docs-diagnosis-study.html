@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M120 UX 문서 다시 세우기</title>
+<meta name="claude:search" content="AriadneNSD 편집기의 UX 설계 문서를 다시 세우기 위한 진단과 방향의 시안. 조작의 개념 여섯(입력과 진입점, 상태, 명령, 대상, 피드백, 문서) 가운데 무엇이 서 있고 무엇이 흩어져 있는지, 상태와 Esc, 피드백, 진입점, 방향키, 저장되는 것의 층을 표로 다시 세운 전과 후, 문서 구성의 전과 후, 물음 셋을 담은 긴 표 중심의 페이지.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* M89 ~ M92와 같은 틀. 위에서 아래로: 진단 → 개념마다의 전과 후(표) → 문서의 구성 → 어긋남 → 물음 */
+:root {
+  --bg: #eef1f6; --panel: #ffffff; --fg: #1c2230; --muted: #5a6476; --line: #d4dbe6;
+  --accent: #2c55c9; --pick: #1d7a46; --pick-soft: #e3f3e8; --warn: #a8501a; --warn-soft: #fbece2; --box: #f5f7fb;
+  --hl: #dbe5fb;
+  --font: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  --mono: 'IBM Plex Mono', 'IBM Plex Sans KR', Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --warn-soft: #3a2a1e; --box: #20252f; --hl: #26355e; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #12151b; --panel: #1a1e26; --fg: #e5e8ee; --muted: #9aa3b3; --line: #2b313c; --accent: #8ba7ff; --pick: #6fd197; --pick-soft: #1b3326; --warn: #f0a46c; --warn-soft: #3a2a1e; --box: #20252f; --hl: #26355e; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.65; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 1240px; margin-inline: auto; display: grid; gap: 44px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 8px; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 19px; font-weight: 600; margin: 0 0 4px; text-wrap: balance; }
+h3 { font-size: 15px; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.lede, .q { color: var(--muted); max-width: 90ch; }
+.lede b, .q b { color: var(--fg); font-weight: 600; }
+section { display: grid; gap: 14px; min-width: 0; }
+.part { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card.pick { border-color: var(--pick); box-shadow: inset 0 0 0 1px var(--pick); }
+.card header { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--panel); font-family: var(--mono); font-weight: 600; font-size: 15px; line-height: 1; flex: none; }
+.badge { font-size: 11.5px; font-weight: 600; color: var(--pick); background: var(--pick-soft); border-radius: 999px; padding: 1px 9px; }
+.card ul, .sum ul, .rule ul { margin: 0; padding-left: 1.2em; font-size: 13.5px; color: var(--muted); display: grid; gap: 3px; }
+.card li b, .sum li b, .rule li b { color: var(--fg); font-weight: 600; }
+.sum { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 18px; display: grid; gap: 8px; max-width: 112ch; }
+.tw { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; font-size: 13.5px; background: var(--panel); min-width: 760px; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--box); font-weight: 600; white-space: nowrap; }
+td.k { font-family: var(--mono); font-weight: 600; color: var(--accent); white-space: nowrap; }
+td.r { font-weight: 600; white-space: nowrap; }
+.lv { font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; background: var(--box); color: var(--muted); border: 1px solid var(--line); }
+.lv.keep { background: var(--box); }
+.lv.new { background: var(--hl); color: var(--accent); border-color: transparent; }
+.lv.u { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.lv.chk { background: transparent; color: var(--muted); border-style: dashed; }
+td.cn, th.cn { background: var(--hl); }
+td.cu { background: var(--warn-soft); box-shadow: inset 0 0 0 2px var(--warn); }
+code { font-family: var(--mono); font-size: 12.5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); align-items: center; }
+/* 규칙의 전 · 후 */
+.ba { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 10px; }
+.ba > div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; font-size: 14px; min-width: 0; }
+.ba .t { font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: .03em; }
+.ba .after { border-color: var(--accent); }
+.ba .after .t { color: var(--accent); }
+.ba ins { text-decoration: none; background: var(--hl); border-radius: 3px; padding: 0 2px; }
+.ba del { color: var(--warn); }
+.rule { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 8px; }
+.rule p { font-size: 14px; max-width: 100ch; }
+.rule .id { font-family: var(--mono); font-weight: 600; color: var(--accent); margin-right: 6px; }
+.src { font-size: 12px; color: var(--muted); }
+/* 조작의 흐름: 개념 다섯을 화살표로 이은 줄 */
+.flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+.fb { flex: 1 1 180px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.fb.new { border-color: var(--accent); border-style: dashed; }
+.fb p { font-size: 13px; color: var(--muted); }
+.fb .lv { justify-self: start; }
+.fa { align-self: center; color: var(--muted); font-family: var(--mono); font-size: 18px; flex: none; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>M120 · UX 문서 다시 세우기: 진단과 방향</h1>
+    <p class="lede">UX 설계 문서 열 개(<code>docs/02-ux-design/</code>)를 UX 전문가의 눈으로 읽은 진단과, 추상화할 수 있는 곳의 전과 후입니다. 메인테이너: "UX 문서들을 UX 전문가의 관점으로 보완해주세요. 추상화할 수 있는 부분들은 적절하게 추상화하세요." <b>앱의 동작은 바꾸지 않습니다.</b> 지금의 규칙을 개념으로 묶어 다시 적는 일이고, 문서와 앱이 다른 곳은 따로 모아 여쭙니다. 맨 아래의 물음 셋(Q1 ~ Q3)에 답해 주시면 그 방향으로 문서를 고칩니다.</p>
+    <p class="legend" style="margin-top: 10px"><span class="lv keep">서 있음</span> 개념이 이름과 표로 서 있고 개별 규칙이 거기서 나옴 <span class="lv new">새로 세움</span> 지금의 동작인데 여러 문서에 흩어져 있어 한 곳에 세울 것 <span class="lv chk">확인</span> 문서에서 읽어 채운 초안. 코드 · 사례와 대조한 뒤 확정</p>
+  </div>
+
+  <section>
+    <p class="part">1 · 진단</p>
+    <h2>"대상과 명령"은 서 있고, "상태 · 입력 · 피드백 · 문서"는 규칙 속에 흩어져 있습니다</h2>
+    <p class="q">조작 하나는 언제나 같은 길을 지납니다. <b>입력</b>이 들어오면 지금의 <b>상태</b>가 그것을 받을 곳을 정하고, <b>명령</b>이 <b>대상</b>에 적용되고, 그 결과가 <b>피드백</b>으로 보이고 <b>문서</b>에 남습니다. 개별 규칙은 모두 "어떤 상태에서, 어떤 입력이, 어떤 대상에, 어떤 명령으로, 무엇을 남기고 무엇을 보이나"의 한 줄입니다. 지금 문서는 이 여섯 가운데 둘만 개념으로 세웠습니다.</p>
+    <div class="flow">
+      <div class="fb new"><span class="lv new">새로 세움</span><h3>입력과 진입점</h3><p>키 · 포인터 · 터치, 메뉴 바 · 툴바 · 컨텍스트 메뉴 · 커맨드 팔레트 · 키 힌트 · 드래그</p></div>
+      <div class="fa">→</div>
+      <div class="fb new"><span class="lv new">새로 세움</span><h3>상태</h3><p>선택 · 영역 선택 · 텍스트 편집 · 두 키 조합 대기 · 팝업 · 모달 · 드래그 · 보기 모드</p></div>
+      <div class="fa">→</div>
+      <div class="fb"><span class="lv keep">서 있음</span><h3>명령 × 대상</h3><p>요소와 컨테이너 T1 ~ T4, 명령의 규칙 C1 ~ C5, 받는 대상 · 삽입 위치 · 매트릭스</p></div>
+      <div class="fa">→</div>
+      <div class="fb new"><span class="lv new">새로 세움</span><h3>피드백</h3><p>알림 · 선택 설명 · 미리보기 · 툴팁 · 키 힌트 · 모달 · 저장 안 됨</p></div>
+      <div class="fa">→</div>
+      <div class="fb new"><span class="lv new">새로 세움</span><h3>문서</h3><p>저장되는 것의 층, 문서의 종류와 생애(열기 · 저장 · 공유)</p></div>
+    </div>
+    <div class="tw">
+      <table>
+        <tr><th>개념</th><th>지금 적힌 곳</th><th>지금의 모습</th><th>읽는 사람이 겪는 일</th></tr>
+        <tr><td class="r">대상</td><td>02 요소와 컨테이너 · 블록 종류 · 텍스트 필드</td><td><span class="lv keep">서 있음</span> 표 셋과 규칙 넷(2026-11-28, CR2)</td><td>—</td></tr>
+        <tr><td class="r">명령</td><td>02 모든 명령의 규칙 · 받는 대상 · 삽입 위치 · 매트릭스</td><td><span class="lv keep">서 있음</span> 표가 코드와 테스트로 대조됨</td><td>—</td></tr>
+        <tr><td class="r">상태</td><td>08의 표 하나(Vim 대응), 08 아래쪽 문단 여섯, 04 · 05 · 07 · 10의 문장들</td><td>상태는 셋이라고 적었지만 입력을 다르게 받는 상태는 여덟쯤. 상태마다의 규칙이 그 기능의 절에 따로</td><td>"편집 중에 <code>Ctrl</code>+<code>S</code>는?", "<code>Esc</code>는 여기서 무엇을 하나?"를 문서 다섯에서 찾아야 함</td></tr>
+        <tr><td class="r">입력과 진입점</td><td>08(키), 05(블록 아이콘 · 커맨드 팔레트 · 컨텍스트 메뉴), 10(메뉴 바 · 툴바), 07(드래그), 04(휠), 설계 문서 03-editor 5.1(메뉴 구성)</td><td>원칙 ③이 "명령은 하나, 진입점은 여럿"이라 했는데, 명령이 어느 진입점에 있는지는 명령마다 문장으로 되풀이. 메뉴 구성은 UX 문서 밖</td><td>"이 명령은 어디서 실행하나"의 표가 없음. 새 팝업을 만들 때 지킬 규칙(오늘의 MI1 · MI2)이 원칙과 08에 나뉨</td></tr>
+        <tr><td class="r">피드백</td><td>원칙 ⑤의 가이드라인, 10의 상태 표시줄, 09의 상태 표, 기능마다의 "…라고 알린다"</td><td>알리는 방법이 열 가지쯤인데 어느 때 어느 것을 쓰는지의 표가 없음. "알린다"가 문서 전체에 약 140곳, 인용한 문구가 57개, 문구 없이 "알린다"만 적은 곳이 20곳 넘음</td><td>새 명령의 알림을 정할 때 본보기가 없음. 문구는 코드(<code>messages.ko.ts</code>)가 원본인데 문서에도 적혀 따로 낡음</td></tr>
+        <tr><td class="r">문서</td><td>05(열기 · 저장 · 내보내기 · 공유 링크 · 실행 취소), 06(접힘의 저장), 10(설정 둘 · 보기 모드)</td><td>"편집 명령" 문서의 절반이 파일의 일. 무엇이 저장되고 실행 취소되는지는 세 문서에 나뉘어 있고 한 곳은 서로 다름(4장)</td><td>"이 값은 파일에 남나, 실행 취소되나"를 값마다 찾아야 함</td></tr>
+      </table>
+    </div>
+    <div class="sum">
+      <p><b>그 밖에 본 것</b></p>
+      <ul>
+        <li><b>한 항목이 여러 곳에:</b> 내용을 다시 풀어 적은 규칙이 45가지입니다. 실행 취소의 대상은 여섯 문서에, 삽입 위치 · 필수 필드의 복원 · 분기 라벨의 삽입과 붙여넣기 · 상위 컨테이너에 적용 · 읽기 전용에서 되는 것 · 호출 블록 펴 보기는 다섯 문서에 적혀 있고, 읽기 전용의 목록은 문서마다 다릅니다. 4장의 어긋남은 대부분 여기서 나왔습니다</li>
+        <li><b>사례의 나열:</b> 04의 방향키 규칙이 스무 개쯤의 글머리표(If · Case, 반복 본문, 병렬 처리, Try, 접기 영역, 펴 보인 호출 블록마다). 2장 ④</li>
+        <li><b>문서의 경계:</b> 05는 구조 편집 · 진입점 · 파일 · 다이어그램 배치 · 실행 취소를 모두 담고, 10은 화면 영역 · 모달 · 설정 항목 · 도움말 메뉴 · 예제가 긴 글머리표 하나씩에 들어 있음. 02의 "문제 알리기 보고서"는 조작 규칙이 아니라 기능 하나의 설계</li>
+        <li><b>UX 전문가가 찾을 빈 곳:</b> 사용자 · 과업 · 쓰는 맥락(01의 네 줄), 배우는 길(툴팁의 키 → 키 힌트 → 단축키 목록 → 사용법, 첫 방문의 예제), 포인터와 터치의 규칙, 스크린 리더(Q3)</li>
+      </ul>
+    </div>
+    <p class="q">읽은 범위: 01 · 02 · 04 · 10은 전부, 03 · 05 · 06 · 07 · 08은 줄마다 앞부분, 09는 상태 · 움직임 · 접근성의 절. 문서를 고치기 시작할 때 고칠 문서는 전부 다시 읽습니다.</p>
+  </section>
+
+  <section>
+    <p class="part">2 · 전과 후 ①</p>
+    <h2>상태와 <code>Esc</code> <span class="lv new">새로 세움</span></h2>
+    <p class="q">지금은 <code>Esc</code>가 무엇을 하는지가 상황마다 그 기능의 문서에 적혀 있습니다. 상태의 표 하나와 규칙 한 줄로 모을 수 있습니다.</p>
+    <div class="ba">
+      <div><span class="t">지금 (여섯 문서의 문장)</span>
+        <p>02 트레이드오프: "텍스트를 편집하다 누른 <code>Esc</code>는 입력한 대로 편집 완료다"</p>
+        <p>04: "<code>Esc</code>는 한 단계 바깥을 선택한다." "더 바깥이 없으면 … <code>Esc</code> 한 번은 알림만 띄우고, 이어서 한 번 더 누르면 선택을 해제한다"</p>
+        <p>05 커맨드 팔레트: "<code>Esc</code>로 닫는다."</p>
+        <p>07: "드래그하는 동안 <code>Esc</code>는 드래그를 취소한다." "<code>Esc</code>는 끌기를 취소한다."</p>
+        <p>08: 영역을 선택하는 중에서 나오는 법 "<code>v</code> <code>Esc</code>", "<code>Esc</code>는 목록을 닫습니다"</p>
+        <p>10 확인 모달: "<code>Esc</code>와 닫기 버튼은 취소입니다."</p>
+      </div>
+      <div class="after"><span class="t">다시 세우면 (02의 새 절 "상태")</span>
+        <p><b>규칙 S1.</b> <code>Esc</code>는 지금 상태에서 한 단계 물러난다. 아직 실행하지 않은 것은 실행하지 않고, 이미 입력한 텍스트는 버리지 않는다.</p>
+        <p><b>규칙 S2.</b> 상태는 화면에 보인다(선택 테두리, 상태 표시줄의 모드, 입력 필드, 키 힌트, 팝업). 보이지 않는 상태는 두지 않는다.</p>
+        <p><b>규칙 S3.</b> 키는 가장 안쪽 상태가 받는다. 그 상태가 받지 않는 키는 바깥으로 넘기지 않는다(예외는 표의 "넘기는 키").</p>
+      </div>
+    </div>
+    <div class="tw">
+      <table>
+        <tr><th>상태</th><th>화면의 표시</th><th>들어가는 법</th><th><code>Esc</code> (S1)</th><th><code>Enter</code></th><th>넘기는 키</th></tr>
+        <tr><td class="r">선택 없음</td><td>캔버스의 포커스 테두리(1초)</td><td>처음, 파일을 연 뒤</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td class="r">선택</td><td>선택 테두리, 상태 표시줄의 선택 설명</td><td>클릭, 이동 키</td><td>한 단계 바깥을 선택. 더 바깥이 없으면 알리고, 한 번 더 누르면 선택 해제</td><td>텍스트 편집을 시작</td><td>—</td></tr>
+        <tr><td class="r">영역 선택</td><td><code>-- 영역 --</code></td><td><code>v</code> <code>V</code></td><td>영역 선택을 끝냄</td><td class="cn"><span class="lv chk">확인</span></td><td>—</td></tr>
+        <tr><td class="r">텍스트 편집</td><td>입력 필드, <code>-- 편집 --</code></td><td><code>Enter</code> <code>i</code> <code>cc</code> <code>F2</code> 더블클릭, 삽입한 직후</td><td>입력한 대로 편집 완료</td><td>편집 완료(<code>Shift</code>+<code>Enter</code>는 줄 바꾸기)</td><td><code>Ctrl</code>+<code>S</code> · <code>Ctrl</code>+<code>Shift</code>+<code>S</code> · <code>Ctrl</code>+<code>Shift</code>+<code>P</code> · <code>F1</code></td></tr>
+        <tr><td class="r">두 키 조합 대기</td><td>0.4초 뒤 키 힌트</td><td><code>a</code> <code>A</code> <code>s</code> <code>c</code> <code>d</code> <code>y</code> <code>z</code> <code>g</code> <code>[</code> <code>]</code></td><td>그만둠</td><td>고른 줄을 실행</td><td>—</td></tr>
+        <tr><td class="r">팝업(메뉴 · 목록 · 커맨드 팔레트)</td><td>그 팝업</td><td>메뉴 바, 감싸기 ▾, 우클릭 · <code>Shift</code>+<code>F10</code>, <code>Ctrl</code>+<code>Shift</code>+<code>P</code>, 호출 블록 삽입</td><td>닫고 포커스를 다이어그램에</td><td>고른 줄을 실행</td><td>—</td></tr>
+        <tr><td class="r">모달</td><td>그 모달</td><td>열기 · 저장, 설정, 확인 요청, 단축키 목록, 예제</td><td>취소(닫음)</td><td>기본 버튼</td><td>—</td></tr>
+        <tr><td class="r">드래그 중</td><td>드롭 표시, 커서 곁의 텍스트</td><td>4px 넘게 끌기</td><td>드래그를 취소</td><td>—</td><td>그 밖의 키는 처리하지 않음</td></tr>
+        <tr><td class="r">읽기 전용(보기 모드, 다른 탭이 편집 중)</td><td>막대의 편집하기, "보기만 하는 중"</td><td>공유 링크를 엶, 다른 탭이 편집 중</td><td class="cn"><span class="lv chk">확인</span></td><td class="cn"><span class="lv chk">확인</span></td><td>내용을 바꾸지 않는 키만 실행(C5)</td></tr>
+      </table>
+    </div>
+    <p class="q">표의 칸은 지금 문서의 문장을 옮긴 것입니다. 지금 문서가 <code>Esc</code> · <code>Enter</code>를 적은 상황은 서른셋이고, 위의 규칙과 다른 곳은 둘입니다: 중복된 이름이라 다시 열린 이름 필드에서 <code>Esc</code>는 편집 전의 이름으로 복원하고, 붙여넣은 JSON을 입력하는 모달에서 <code>Enter</code>는 줄 바꾸기입니다(<code>Ctrl</code>+<code>Enter</code>가 열기). 선택이 없을 때와 보기 모드의 <code>Esc</code>는 문서에 적혀 있지 않습니다.</p>
+    <p class="q">이렇게 세우면 08에는 키 표만, 기능 문서에는 그 기능의 규칙만 남습니다. 원칙 ⑤의 "모드리스"는 "상태를 늘리지 않고, 있는 상태는 보이고(S2), <code>Esc</code>로 나온다(S1)"로 분명해집니다. 텍스트 편집의 <code>Esc</code>가 취소가 아닌 것(트레이드오프의 한 줄)도 S1의 "입력한 텍스트는 버리지 않는다"로 설명됩니다.</p>
+  </section>
+
+  <section>
+    <p class="part">2 · 전과 후 ②</p>
+    <h2>피드백 <span class="lv new">새로 세움</span></h2>
+    <p class="q">원칙 ⑤는 "실행한 결과와 실행할 수 없는 이유는 상태 표시줄에 알린다"까지만 말합니다. 실제로는 알리는 방법이 여럿이고, 알림에도 종류가 있습니다.</p>
+    <div class="tw">
+      <table>
+        <tr><th>알리는 방법</th><th>언제 쓰나</th><th>지금 적힌 곳</th></tr>
+        <tr><td class="r">상태 표시줄 왼쪽: 선택 설명</td><td>지금 무엇을 선택했나(<code>catch 라벨 "IOException e"</code>, "펴 보인 블록 n개 (보기만)")</td><td>04, 06, 10</td></tr>
+        <tr><td class="r">상태 표시줄: 알림</td><td>명령의 결과와 거절한 이유. <code>info</code>는 6초, <code>warn</code>은 닫을 때까지</td><td>10, 09의 9.4, 기능마다</td></tr>
+        <tr><td class="r">상태 표시줄 오른쪽: 모드</td><td>지금의 상태(<code>-- 편집 --</code> · <code>-- 영역 --</code>), 읽기 전용</td><td>10, 09의 7.1</td></tr>
+        <tr><td class="r">미리보기</td><td>실행하기 전에 결과를 보임: 드롭 표시, 컨텍스트 메뉴의 띠에서 삽입될 위치, 커서 곁의 텍스트</td><td>07, 05, 09의 7.1</td></tr>
+        <tr><td class="r">키 힌트 · 툴팁</td><td>다음에 누를 키, 같은 일을 하는 키, 비활성 항목의 이유</td><td>08, 05, 10</td></tr>
+        <tr><td class="r">커서 · 손잡이</td><td>여기서 끌 수 있음, 여기에 놓을 수 없음</td><td>07, 09의 7.1</td></tr>
+        <tr><td class="r">말풍선 · 반짝임</td><td>보기 모드에서 편집하려 할 때 편집하기 버튼을 가리킴</td><td>10</td></tr>
+        <tr><td class="r">모달</td><td>실행 취소할 수 없는 일의 확인, 열 수 없는 까닭</td><td>02 원칙 ⑤, 05, 10</td></tr>
+        <tr><td class="r">이름 곁의 표시</td><td>저장 안 됨 <code>●</code>, "브라우저" 배지, "보기만 하는 중"</td><td>10</td></tr>
+        <tr><td class="r">입력 필드의 오류 테두리</td><td>받아들일 수 없는 입력(중복된 헤더 이름)</td><td>09의 7.1, 03</td></tr>
+      </table>
+    </div>
+    <div class="tw">
+      <table>
+        <tr><th>알림의 종류</th><th>뜻</th><th>지금 문서의 예</th><th>방법</th></tr>
+        <tr><td class="r">결과</td><td>한 일을 말한다</td><td>"블록 n개를 복사했습니다."</td><td>알림 <code>info</code></td></tr>
+        <tr><td class="r">다른 대상에 적용함</td><td>선택한 것이 아닌 것에 적용했으면 그 대상을 말한다(C1)</td><td><code>접기 영역 "검사"을(를) 접었습니다</code>, 선택한 것 자체면 "접었습니다."</td><td>알림 <code>info</code></td></tr>
+        <tr><td class="r">대신 한 일</td><td>요청과 다르게 실행했으면 무엇을 했는지와 실행 취소를 말한다</td><td>"If를 Case로 바꾸고 분기를 삽입했습니다. 실행 취소로 되돌릴 수 있습니다.", "finally는 늘 맨 아래라 그 위에 catch를 삽입했습니다."</td><td>알림 <code>info</code></td></tr>
+        <tr><td class="r">거절</td><td>아무것도 바꾸지 않고 이유를 말한다. 할 수 있는 길이 있으면 그것도</td><td>"이미 빈 블록입니다.", "catch가 하나뿐이라 삭제할 수 없습니다. Try를 없애려면 삭제하거나 푸세요."</td><td class="cn">알림 <span class="lv chk">확인</span> 보기 모드는 말풍선</td></tr>
+        <tr><td class="r">뜻이 바뀜</td><td>구조는 유효하지만 텍스트의 뜻이 달라졌으니 사용자가 볼 것을 말한다</td><td>If의 참 · 거짓을 교환한 뒤 조건을 수정하라는 알림</td><td class="cn">알림 <span class="lv chk">확인</span></td></tr>
+        <tr><td class="r">경고</td><td>사용자가 닫을 때까지 남긴다</td><td>"“이름”의 그림이 다른 도구로 고쳐져 모델과 다를 수 있습니다. …"</td><td>알림 <code>warn</code></td></tr>
+        <tr><td class="r">확인 요청</td><td>실행 취소할 수 없는 일만</td><td>저장하지 않은 새 문서를 두고 다른 문서 열기, 브라우저 문서 삭제, 붙여넣은 텍스트를 새 문서로 열기</td><td>모달</td></tr>
+      </table>
+    </div>
+    <p class="q">이렇게 세우면 기능 문서는 "거절하고 알린다"처럼 종류만 말하고, 새 명령의 알림은 이 표에서 종류를 고릅니다. 문구 자체를 어디에 둘지는 Q2입니다.</p>
+  </section>
+
+  <section>
+    <p class="part">2 · 전과 후 ③</p>
+    <h2>진입점과 팝업 <span class="lv new">새로 세움</span></h2>
+    <p class="q">오늘 정한 MI1 · MI2("블록 종류는 어디서나 같은 그림, 같은 순서", "방향 키는 어디서나 같다")가 이 개념의 규칙입니다. 같은 식으로 세울 것이 더 있습니다.</p>
+    <div class="ba">
+      <div><span class="t">지금 (명령마다의 문장)</span>
+        <p>05: "실행 방법: 감싸기는 단축키, 메뉴, 컨텍스트 메뉴, 툴바로 실행한다. 풀기는 단축키(<code>ds</code>), 메뉴, 컨텍스트 메뉴로 실행하고 툴바에는 없다."</p>
+        <p>05: "단축키는 없다. 호출 블록 · Method 헤더의 컨텍스트 메뉴, 다이어그램 메뉴, 커맨드 팔레트로 실행한다."</p>
+        <p>05: "메뉴 다이어그램 › "새 Method로 빼기", 컨텍스트 메뉴, 커맨드 팔레트, 키 <code>m</code>으로 뺀다. 툴바에는 없다."</p>
+        <p>03: "<b>finally 더하기</b> 명령(키 없음, 다이어그램 메뉴 · 컨텍스트 메뉴 · 커맨드 팔레트)"</p>
+      </div>
+      <div class="after"><span class="t">다시 세우면 (명령 목록 한 장)</span>
+        <p>명령마다 한 줄: 이름, 키, 메뉴 바의 자리, 툴바, 컨텍스트 메뉴, 드래그. 커맨드 팔레트에는 모든 명령이 있으므로 칸을 두지 않는다.</p>
+        <p>기능 문서에서는 "어디서 실행하나"의 문장을 지운다.</p>
+        <p>메뉴 구성(지금은 설계 문서 03-editor 5.1)도 이 표가 원본이 된다.</p>
+      </div>
+    </div>
+    <div class="tw">
+      <table>
+        <tr><th>진입점</th><th>놓이는 명령</th><th>지금 적용되지 않는 명령</th><th>블록 종류의 줄</th><th>이동 키</th></tr>
+        <tr><td class="r">키</td><td>키 표의 명령</td><td>실행하지 않고 이유를 알림</td><td>종류 글자</td><td>—</td></tr>
+        <tr><td class="r">메뉴 바</td><td>모든 명령</td><td>비활성, 이유는 툴팁</td><td rowspan="5">블록 아이콘, 툴바의 순서(MI1)</td><td><code>h</code> <code>j</code> <code>k</code> <code>l</code>과 화살표(MI2)</td></tr>
+        <tr><td class="r">툴바</td><td>자주 쓰는 명령과 블록 아이콘 아홉</td><td>비활성, 클릭하면 이유를 알림</td><td class="cn"><span class="lv chk">확인</span></td></tr>
+        <tr><td class="r">컨텍스트 메뉴</td><td>선택한 요소에 지금 적용되는 명령(매트릭스에서 나옴)</td><td>숨김. 잘라내기 · 복사 · 붙여넣기만 비활성</td><td><code>h</code> <code>j</code> <code>k</code> <code>l</code>과 화살표</td></tr>
+        <tr><td class="r">커맨드 팔레트</td><td>모든 명령</td><td>비활성, 실행하면 이유를 알림</td><td><code>↑</code> <code>↓</code>만(글자를 입력하는 칸)</td></tr>
+        <tr><td class="r">키 힌트</td><td>두 키 조합의 둘째 키</td><td class="cn"><span class="lv chk">확인</span></td><td><code>j</code> <code>k</code> <code>↑</code> <code>↓</code>, 옆으로는 그대로</td></tr>
+        <tr><td class="r">드래그</td><td>삽입 · 이동 · 감싸기 · 새 Method로 빼기 · 폭 · 다이어그램 옮기기</td><td>드롭 표시를 그리지 않고 금지 커서</td><td>—</td><td><code>Esc</code>만</td></tr>
+      </table>
+    </div>
+    <div class="tw">
+      <table>
+        <tr><th>수식 키</th><th>뜻</th><th>지금 적힌 곳</th></tr>
+        <tr><td class="k">Shift</td><td>반대쪽(위 · 왼쪽)에, 또는 선택을 넓힘</td><td>삽입 <code>O</code> <code>A</code> <code>P</code>, 블록 아이콘 <code>Shift</code>+클릭, <code>Shift</code>+<code>↑</code> <code>↓</code>, <code>Shift</code>+클릭</td></tr>
+        <tr><td class="k">Ctrl</td><td>구조를 한 단위로: 감싸기, 제어 블록을 건너뛰는 이동, 확대 · 축소</td><td>블록 아이콘 <code>Ctrl</code>+클릭, <code>Ctrl</code>+방향키, <code>Ctrl</code>+휠</td></tr>
+        <tr><td class="k">Alt</td><td>선택한 것을 그 방향으로 옮김</td><td><code>Alt</code>+방향키 · <code>Alt</code>+<code>h</code> <code>j</code> <code>k</code> <code>l</code></td></tr>
+      </table>
+    </div>
+    <p class="q">세 표는 10(화면 배치)의 뼈대가 됩니다. 새 팝업이나 새 진입점을 만들 때 이 표의 줄 하나를 채우면 됩니다.</p>
+  </section>
+
+  <section>
+    <p class="part">2 · 전과 후 ④</p>
+    <h2>방향키의 축 <span class="lv chk">확인</span></h2>
+    <p class="q">04의 "키보드로 이동하고 삽입하기"는 블록 종류와 컨테이너마다 방향키가 어디로 가는지를 하나씩 적었습니다. 블록 종류의 표에 이미 있는 "분기의 배치"(나란히 · 세로로 쌓임)를 축으로 삼으면 규칙 몇 줄에서 나옵니다. 아래는 초안이고, 지금의 동작을 사례 하나하나와 대조한 뒤에 확정합니다(지금의 동작과 다르면 규칙의 문장을 고칩니다. 동작은 바꾸지 않습니다).</p>
+    <div class="ba">
+      <div><span class="t">지금 (04의 글머리표 가운데 셋)</span>
+        <p>"<code>↑</code> <code>↓</code>는 그림에 보이는 순서대로 움직인다. 다만 If · Case의 옆 분기로는 넘어가지 않는다: 분기의 마지막 블록에서 <code>↓</code>는 그 If · Case의 다음 블록으로, 분기의 첫 블록에서 <code>↑</code>는 그 분기의 라벨로 간다"</p>
+        <p>"병렬 처리의 분기도 이 절의 If · Case의 분기와 같이 움직인다. 다만 분기 라벨 대신 분기 칸 전체를 선택한다"</p>
+        <p>"Try의 본문(try 본문, catch마다의 본문, finally의 본문)은 옆으로 놓인 분기가 아니라 위아래로 쌓여 있어, 반복 블록의 본문처럼 <code>↑</code> <code>↓</code>로 지나고 띠(catch · finally의 분기 라벨)에도 멈춘다"</p>
+      </div>
+      <div class="after"><span class="t">다시 세우면 (규칙 넷과 예외의 표)</span>
+        <p><b>N1 축.</b> 방향키는 그림에서 그 방향에 놓인 다음 요소로 간다. 블록은 위아래로 쌓이고, 분기는 그 블록의 "분기의 배치"대로 나란히 놓이거나 쌓인다.</p>
+        <p><b>N2 안과 밖.</b> 컨테이너의 대표 요소는 한 칸이다(T3). 쌓이는 방향으로 들어가고 나온다.</p>
+        <p><b>N3 끝.</b> 그 방향에 더 없으면 한 단계 바깥에서 같은 방향의 다음 요소로, 그것도 없으면 상위 컨테이너로 간다.</p>
+        <p><b>N4 단위.</b> <code>Ctrl</code>은 컨테이너를 한 단위로 본다.</p>
+        <p>예외는 표로: 나란한 분기의 라벨은 올라갈 때만 멈춘다, 헤더에서 <code>←</code> <code>→</code>는 옆 다이어그램.</p>
+      </div>
+    </div>
+    <p class="q">이렇게 적으면 "Try의 catch는 옆이 위 · 아래다", "catch의 이동은 위 · 아래로 적용된다"가 따로 적을 규칙이 아니라 N1의 결과가 됩니다. 새 블록 종류는 분기의 배치만 정하면 방향키의 규칙이 따라옵니다.</p>
+  </section>
+
+  <section>
+    <p class="part">2 · 전과 후 ⑤</p>
+    <h2>저장되는 것의 층 <span class="lv new">새로 세움</span></h2>
+    <p class="q">값마다 "파일에 남나, 실행 취소되나, 저장 안 됨 표시가 뜨나, 저장되는 그림에 들어가나"가 05의 실행 취소 · 06 · 10의 설정에 나뉘어 있습니다. 층의 표 하나에서 나옵니다.</p>
+    <div class="tw">
+      <table>
+        <tr><th>층</th><th>무엇</th><th>남는 곳</th><th>실행 취소</th><th>저장 안 됨 <code>●</code></th><th>저장되는 그림</th></tr>
+        <tr><td class="r">내용</td><td>블록, 텍스트, 구조, 접기 영역과 이름, 헤더와 종류, 다이어그램의 순서 · 자리 · 폭</td><td>파일</td><td>대상</td><td>뜸</td><td>들어감</td></tr>
+        <tr><td class="r">문서 설정</td><td>블록 텍스트의 언어, 그림 문구의 언어, 헤더 모양, 텍스트를 외곽선으로 저장, 결과 기호, 테마</td><td>파일</td><td>대상</td><td>뜸</td><td>들어감</td></tr>
+        <tr><td class="r">뷰 상태</td><td>접힘, 호출 블록 펴 보기, 이름 띠 보기</td><td>파일</td><td>대상</td><td>뜸</td><td>들어감</td></tr>
+        <tr><td class="r">환경 설정</td><td>화면 언어, 키 힌트, 캔버스 포커스 테두리, 자동 저장, 마지막에 고른 것(헤더 모양, 열기 창의 탭)</td><td>브라우저 · 기기</td><td>대상 아님</td><td>뜨지 않음</td><td>들어가지 않음</td></tr>
+        <tr><td class="r">세션</td><td>선택, 상태(모드), 스크롤</td><td>남지 않음</td><td>대상 아님</td><td>뜨지 않음</td><td>들어가지 않음(편집 레이어)</td></tr>
+        <tr><td class="r cn">배율</td><td class="cn"><span class="lv chk">확인</span> 문서에서 찾지 못함</td><td class="cn"></td><td class="cn"></td><td class="cn"></td><td class="cn"></td></tr>
+      </table>
+    </div>
+    <p class="q">규칙은 한 줄이 됩니다: <b>파일에 남는 층은 모두 실행 취소의 대상이고, 바꾸면 저장 안 됨이 뜨고, 저장되는 그림에 그대로 들어간다</b>(원칙 ②의 WYSIWYG와 원칙 ⑤). 예외는 읽기 전용(보기 모드에서 접고 펴는 것은 실행 취소 단계도 저장 안 됨도 만들지 않음)뿐입니다.</p>
+  </section>
+
+  <section>
+    <p class="part">3 · 문서의 구성</p>
+    <h2>문서마다 담는 것의 전과 후 (Q1의 1번일 때)</h2>
+    <div class="tw">
+      <table>
+        <tr><th>문서</th><th>지금 담은 것</th><th>다시 세우면</th></tr>
+        <tr><td class="r">01 UX 개요</td><td>사용자 네 줄, 제품 정의, 문서 지도</td><td>+ 개념 지도(1장의 여섯 개념과 그것이 적힌 문서). 사용자 · 과업 · 배우는 길은 Q3</td></tr>
+        <tr><td class="r">02 조작 규칙</td><td>원칙 다섯, 공통 규칙(대상 · 명령), 문제 알리기 보고서, 미결정</td><td>원칙 다섯(그대로) + <b>조작의 모델</b>: 대상(그대로) · <span class="lv new">상태</span> · 명령(그대로) · <span class="lv new">피드백</span> · <span class="lv new">저장되는 것의 층</span>. 문제 알리기 보고서는 11로</td></tr>
+        <tr><td class="r">03 블록 규칙</td><td>블록 종류마다의 규칙</td><td>종류에만 있는 것만 남김. 공통 규칙을 다시 풀어 적은 문장은 링크로</td></tr>
+        <tr><td class="r">04 이동과 선택</td><td>방향키의 사례, 분기 라벨, 여러 블록 선택</td><td>축의 규칙(N1 ~ N4)과 예외의 표, 사례는 그림으로 남김. 명령 뒤의 선택은 02의 C3만</td></tr>
+        <tr><td class="r">05 편집 명령</td><td>텍스트 편집, 블록 아이콘, 커맨드 팔레트, 컨텍스트 메뉴, 복사 · 붙여넣기, 삭제, 이동, 감싸기 · 풀기, 새 Method로 빼기, <b>열기 · 저장, 내보내기, 공유 링크</b>, 다이어그램 배치, 실행 취소</td><td>구조를 바꾸는 명령과 실행 취소만. 블록 아이콘 · 커맨드 팔레트 · 컨텍스트 메뉴는 10으로, 파일의 일은 11로</td></tr>
+        <tr><td class="r">06 접기와 펴기</td><td>접기 · 펼치기, 펴 보기, 펴 보인 곳의 접기 영역</td><td>그대로(겹친 문장만 정리)</td></tr>
+        <tr><td class="r">07 드래그 앤 드롭</td><td>드롭의 구역, 다이어그램의 폭, 다이어그램 옮기기</td><td>머리에 포인터 입력의 표(클릭 · 더블클릭 · 우클릭 · 드래그 · 휠 · 터치가 요소마다 무엇을 하나). 나머지는 그대로</td></tr>
+        <tr><td class="r">08 단축키</td><td>키 표, 상태 셋, 팝업 안의 키, 상태마다의 예외</td><td>키 표와 Vim과 다른 곳만. 상태는 02로, 팝업 안의 키는 10으로</td></tr>
+        <tr><td class="r">09 시각 디자인</td><td>원칙 여섯, 토큰, 치수, 상태 표, 접근성</td><td>그대로. 7.1 상태 표의 이름을 02의 상태와 맞춤</td></tr>
+        <tr><td class="r">10 화면 배치</td><td>화면 영역, 열기 · 저장 창, 설정, 모달, 도움말, 예제, 보기 모드</td><td>화면 영역, <span class="lv new">진입점의 표 · 명령 목록 · 수식 키</span>, <span class="lv new">팝업과 모달의 공통 규칙</span>, 창 목록(설정 · 도움말 · 예제), 좁은 화면과 터치</td></tr>
+        <tr><td class="r">11 문서와 파일 <span class="lv new">새 문서</span></td><td>—</td><td>문서의 종류(새 문서 · 파일 · 브라우저 문서 · 공유 링크로 연 문서 · 읽기 전용)와 상태도, 열기 · 저장 · 자동 저장, 내보내기 · 인쇄, 공유 링크와 보기 모드, 확인을 요청하는 때의 표, 문제 알리기 보고서</td></tr>
+      </table>
+    </div>
+    <p class="q">파일 이름과 번호는 바꾸지 않아 사이트 주소가 그대로입니다. 새 문서는 다음 번호(11)입니다. 절이 다른 문서로 옮겨 가므로 그 절을 가리키는 위키링크(다른 문서 · 결정 기록 · 코드 주석)는 함께 고칩니다. 문서 검사 훅이 끊긴 링크를 검출합니다.</p>
+  </section>
+
+  <section>
+    <p class="part">4 · 어긋남</p>
+    <h2>문서 안과 문서 · 앱 사이의 어긋남</h2>
+    <p class="q">문서끼리 서로 다른 곳입니다(문서 열 개를 서로 대조해 찾은 스물아홉 곳 가운데 인용을 원문과 대조한 열넷). 어느 쪽이 지금의 앱인지 분명한 것은 문서를 고치고, 동작을 바꿔야 하는 것은 하나씩 여쭙니다. <span id="code-note">문서와 코드의 대조는 끝났습니다. 판정 70건(맞음 41, 부분 17, 틀림 12)의 목록은 저장소의 <code>diary/assets/2026-12-26-ux-docs-mismatch-list.md</code>에 있고, 그 가운데 코드의 결함 후보가 여덟, 메인테이너가 정할 것이 여덟입니다.</span></p>
+    <div class="tw">
+      <table id="mismatch">
+        <tr><th>#</th><th>어디</th><th>문서의 문장</th><th>다른 곳 · 코드</th><th>처리</th></tr>
+        <tr><td class="k">D1</td><td>10 설정 › 문서 설정</td><td>"결과 기호는 뷰 상태라 대상이 아닙니다"(실행 취소)</td><td>03 호출 블록: "바꾸면 실행 취소의 대상이다". 코드도 대상(<code>session.ts</code>: "The result symbol is undone like the header shape and the theme")</td><td>10의 문장을 고침</td></tr>
+        <tr><td class="k">D2</td><td>10 상태 표시줄</td><td>"If ↔ Case처럼 버튼이 달린 확인 요청도 여기에 뜹니다."</td><td>03 If 블록: "확인 없이 <b>Case로 바꾼 뒤</b> 분기를 삽입하고 … 알린다"</td><td>10의 예를 지금 쓰는 확인 요청으로 바꿈</td></tr>
+        <tr><td class="k">D3</td><td>10 문서 설정 › 그림 문구의 언어</td><td>"고르는 것은 언어마다 그 언어의 이름(English · 한국어)입니다."</td><td>01: "영어가 기본이고 한국어와 독일어를 지원한다". 코드는 화면 언어와 같은 목록(<code>en</code> · <code>ko</code> · <code>de</code>)</td><td>10의 문장을 고침</td></tr>
+        <tr><td class="k">D4</td><td>02 명령 × 대상 매트릭스, 텍스트 필드의 표</td><td>분기 라벨의 이동: "분기를 좌우로(위 · 아래는 거절)". Try · catch · finally의 열과 행이 없음</td><td>03 Try 블록: catch의 삽입과 이동은 위 · 아래. 코드도 쌓인 분기는 위 · 아래로 옮김</td><td>표에 Try를 더함(표와 코드를 대조하는 테스트가 있어 함께 봄)</td></tr>
+        <tr><td class="k">D5</td><td>05 이동 › 헤더</td><td>"헤더를 선택했으면 다이어그램의 순서를 바꾼다."</td><td>05 여러 다이어그램의 배치: 수동 배치에서는 "그 방향으로 8px 옮긴다(순서는 바꾸지 않음)"</td><td>조건(자동 배치일 때)을 적음</td></tr>
+        <tr><td class="k">D6</td><td>08 삽입의 키</td><td>"Try는 툴바에 없고 키 · 메뉴 · 커맨드 팔레트로만 넣습니다."</td><td>05: "키 · 메뉴 · 컨텍스트 메뉴 · 커맨드 팔레트로 넣는다"</td><td>명령 목록의 표로 대체(2장 ③)</td></tr>
+        <tr><td class="k">D7</td><td>05 블록 아이콘</td><td>삽입한 뒤 "바로 텍스트(조건)의 인라인 에디터를 연다"</td><td>02 블록 종류의 표: 무한 반복 · Try는 만든 직후 선택만</td><td>05의 문장을 표의 링크로 바꿈</td></tr>
+        <tr><td class="k">D8</td><td>05 여러 다이어그램의 배치</td><td>새 다이어그램은 만든 방법과 "관계없이 지금 다이어그램의 바로 뒤에 놓이고"</td><td>05 · 07: 블록 아이콘을 빈 곳에 놓으면 "새 Method가 Method의 맨 뒤에 생기고"</td><td>앱의 동작을 확인해 한쪽을 고침</td></tr>
+        <tr><td class="k">D9</td><td>04 선택 없음</td><td>"이동 키를 누르면 첫 블록(헤더가 있으면 헤더)을 선택한다"</td><td>04 <code>Esc</code>: "해제된 뒤 이동 키를 누르면 마지막에 선택했던 블록부터 다시 선택한다."</td><td>한 문장으로(마지막에 선택했던 것, 없으면 첫 블록)</td></tr>
+        <tr><td class="k">D10</td><td>02 원칙 ⑤</td><td>"확인을 요청하는 것은 실행 취소할 수 없는 작업뿐이다:" 뒤의 목록 셋</td><td>05: 이미 있는 이름으로 저장할 때, 브라우저 문서를 복원할 때도 확인을 요청</td><td>확인을 요청하는 때의 표 하나로(11 문서와 파일)</td></tr>
+        <tr><td class="k">D11</td><td>08 보기의 키</td><td>"100%로는 보기 메뉴에서"</td><td>10 툴바: "배율을 클릭하면 100%"</td><td>08의 말을 고침</td></tr>
+        <tr><td class="k">D12</td><td>10 환경 설정</td><td>"캔버스 포커스 테두리 항상 보이기"</td><td>04 · 09: "캔버스 포커스 테두리 늘 보이기"(화면의 문구도 "늘")</td><td>화면의 문구대로</td></tr>
+        <tr><td class="k">D13</td><td>02 문제 알리기 보고서</td><td>"실행 환경의 두 버전"</td><td>10 도움말: 번호 셋</td><td>앱을 확인해 고침</td></tr>
+        <tr><td class="k">D14</td><td>09 움직임</td><td>"움직임은 두지 않습니다."</td><td>10 보기 모드: 편집하기 버튼이 "한 번 반짝입니다". 09: 캔버스 포커스 테두리가 "0.3초에 걸쳐 사라짐"</td><td>규칙을 "입력을 기다리게 하는 움직임은 두지 않는다"로 좁히고 예외를 표로</td></tr>
+<!--CODE-ROWS-->
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <p class="part">Q1 · 범위</p>
+    <h2>Q1. 어디까지 다시 세울까요</h2>
+    <div class="cards">
+      <div class="card pick">
+        <header><span class="num">1</span><h3>모델을 세우고 문서의 경계를 맞춤</h3><span class="badge">추천</span></header>
+        <ul>
+          <li>02에 상태 · 피드백 · 저장되는 것의 층, 10에 진입점 · 팝업 · 모달, 04에 방향키의 축</li>
+          <li>새 문서 <b>11 문서와 파일</b> 하나. 05와 10에서 파일의 일을 옮김</li>
+          <li>겹쳐 적힌 규칙은 한 곳만 남기고 링크로(3장의 표)</li>
+          <li>절이 옮겨 가 위키링크를 많이 고침. 문서 열한 개를 모두 손댐</li>
+        </ul>
+      </div>
+      <div class="card">
+        <header><span class="num">2</span><h3>모델만 세움</h3></header>
+        <ul>
+          <li>1번의 새 절과 표는 같게 세움</li>
+          <li>문서의 경계는 그대로: 05에 파일의 일이 남고, 새 문서를 만들지 않음</li>
+          <li>기능 문서의 겹친 문장은 새 절의 링크로 바꿈</li>
+          <li>링크가 거의 끊기지 않음. "편집 명령"에 파일이 들어 있는 것은 그대로</li>
+        </ul>
+      </div>
+      <div class="card">
+        <header><span class="num">3</span><h3>개념마다 문서 하나로 전부 다시 나눔</h3></header>
+        <ul>
+          <li>대상 · 상태 · 입력 · 명령 · 피드백 · 문서를 각각 한 문서로</li>
+          <li>파일 이름과 번호가 바뀌어 사이트 주소에 <code>permalink</code>를 달아야 함</li>
+          <li>가장 깔끔하지만 가장 크고, 기능으로 찾아 읽던 길(접기, 드래그)이 흩어짐</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="part">Q2 · 표의 원본</p>
+    <h2>Q2. 명령 목록과 알림 문구의 표는 어디가 원본일까요</h2>
+    <p class="q">명령 목록(이름 · 키 · 메뉴의 자리)과 알림 문구는 코드에 이미 한 곳씩 있습니다(명령 레지스트리, <code>messages.ko.ts</code>). 문서에 손으로 다시 적으면 지금처럼 따로 낡습니다. 키 표는 지금도 테스트가 문서와 코드를 대조합니다.</p>
+    <div class="cards">
+      <div class="card pick">
+        <header><span class="num">1</span><h3>코드에서 만들어 문서에 넣음</h3><span class="badge">추천</span></header>
+        <ul>
+          <li>명령 목록과 알림 문구의 표를 스크립트가 코드에서 뽑아 문서의 정해진 자리에 넣음(테스트 목록 · 코딩 가이드 13장의 표와 같은 방식)</li>
+          <li>기능 문서는 알림의 종류만 말하고 문구는 그 표를 가리킴. 문구 자체가 결정인 곳만 본문에 인용</li>
+          <li>스크립트는 문서 도구라 이 일에서 만들고, 대조 테스트는 뒤의 테스트 정비에 넘김</li>
+        </ul>
+      </div>
+      <div class="card">
+        <header><span class="num">2</span><h3>손으로 적고 테스트로 대조</h3></header>
+        <ul>
+          <li>표를 문서에 손으로 적음. 코드와 같은지는 키 표처럼 테스트가 봄</li>
+          <li>표에 설명을 자유롭게 넣을 수 있음. 명령이나 문구가 바뀔 때마다 문서도 손으로 고침</li>
+        </ul>
+      </div>
+      <div class="card">
+        <header><span class="num">3</span><h3>표를 두지 않음</h3></header>
+        <ul>
+          <li>지금처럼 명령마다 문장으로. 진입점과 알림의 종류의 표(규칙)만 세움</li>
+          <li>일이 가장 적음. "이 명령은 어디서 실행하나"는 계속 흩어져 있음</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="part">Q3 · 보완</p>
+    <h2>Q3. 지금 문서에 없는 UX의 관점을 어디까지 더할까요</h2>
+    <p class="q"><code>docs/</code>는 지금의 앱과 같아야 하므로, 앱에 없는 것은 규칙으로 적지 않고 미완성 · 미결정으로만 적습니다.</p>
+    <div class="cards">
+      <div class="card pick">
+        <header><span class="num">1</span><h3>지금 앱이 하는 것을 관점으로 묶어 적음</h3><span class="badge">추천</span></header>
+        <ul>
+          <li>01에 <b>사용자와 과업</b>(유즈케이스를 가리키며 주 과업 넷쯤: 처음 그리기, 고치기, 읽고 검토하기, 나누기)과 원칙의 연결</li>
+          <li>01에 <b>배우는 길</b>: 툴팁의 키 → 키 힌트 → 단축키 목록 → 사용법, 첫 방문의 예제. 이미 있는 것들을 한 전략으로</li>
+          <li>07 · 10에 <b>포인터 · 터치 · 좁은 화면</b>의 표</li>
+          <li>스크린 리더처럼 확인하지 않은 것은 미결정 절에 물음으로</li>
+        </ul>
+      </div>
+      <div class="card">
+        <header><span class="num">2</span><h3>추상화와 정합성만</h3></header>
+        <ul>
+          <li>Q1의 범위만 하고 새 관점은 더하지 않음</li>
+          <li>문서가 덜 늘어남. 사용자 · 과업 · 배우는 길은 지금처럼 흩어져 있음</li>
+        </ul>
+      </div>
+    </div>
+    <p class="q">정해 주시면 02부터 고칩니다. 그 뒤에 나머지 문서(설계 · 아키텍처 · 명세 · 용어집 · 사용법)를 코드와 대조하고, 새로 세운 개념(상태, 알림의 종류, 팝업, 방향키의 축)에 맞춰 설계를 바꾸는 편이 나은 곳을 정리해 따로 보여 드립니다.</p>
+  </section>
+</main>
+
+<footer data-license-note style="max-width:1240px;margin:32px auto 0;padding:14px 20px 40px;font-size:13px;line-height:1.6;opacity:.8;border-top:1px solid currentColor">이 페이지는 <a href="https://github.com/reddiana/AriadneNSD" style="color:inherit">AriadneNSD</a>의 시안입니다. 글과 그림은 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" style="color:inherit">CC BY 4.0</a>으로 공개합니다. 출처를 "AriadneNSD (https://github.com/reddiana/AriadneNSD)"로 밝히면 옮기거나 고쳐 쓸 수 있습니다. <span lang="en">A design study from the AriadneNSD project. Text and figures are licensed under CC BY 4.0.</span></footer>
+</body>
+</html>

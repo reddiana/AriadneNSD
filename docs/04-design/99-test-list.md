@@ -2194,7 +2194,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [단위] `packages/editor/src/ui/context-menu-model.test.ts`
 
-선택한 요소의 종류마다 컨텍스트 메뉴에 있는 것 (05-editing-commands "컨텍스트 메뉴", UX CM2), 편집기의 실제 명령으로. Vitest · 테스트 14개. 파일 전체가 확인하는 것: [[ux-decisions|UX CM2]].
+선택한 요소의 종류마다 컨텍스트 메뉴에 있는 것 (10-screen-layout "컨텍스트 메뉴", UX CM2), 편집기의 실제 명령으로. Vitest · 테스트 14개. 파일 전체가 확인하는 것: [[ux-decisions|UX CM2]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2217,7 +2217,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [단위] `packages/editor/src/ui/context-menu.test.tsx`
 
-화면의 컨텍스트 메뉴 (05-editing-commands "컨텍스트 메뉴", UX CM2). Vitest + happy-dom · 테스트 21개. 파일 전체가 확인하는 것: [[ux-decisions|UX CM2]].
+화면의 컨텍스트 메뉴 (10-screen-layout "컨텍스트 메뉴", UX CM2). Vitest + happy-dom · 테스트 21개. 파일 전체가 확인하는 것: [[ux-decisions|UX CM2]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |

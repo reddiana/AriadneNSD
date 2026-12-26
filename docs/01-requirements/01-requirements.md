@@ -249,7 +249,7 @@ Claude와 대화하며 NS 다이어그램을 만들고 읽는다. 알고리즘�
 | R-EDIT-21 | 도움말: 사용법을 한 페이지로 안내하고, 단축키 목록을 볼 수 있게 한다(본보기: [SequenceDiagram.org의 Instructions](https://sequencediagram.org/instructions.html)) (모든 배포 대상) → [[10-screen-layout\|상세]] | P0   |
 | R-EDIT-22 | 여러 블록 선택은 언제나 **같은 부모 아래에서 연속으로 붙어 있는 블록 범위**다 → [[0008-contiguous-selection\|ADR-0008]] → [[04-navigation-and-selection#여러 블록 선택\|상세]] | P0   |
 | R-EDIT-23 | 접기 영역에 이름을 붙인다 → [[0017-fold-name-in-model\|ADR-0017]], [[06-folding#접기 · 펼치기\|상세]]                                                                                                        | P1   |
-| R-EDIT-24 | 커맨드 팔레트: 명령 이름의 일부를 쳐서 명령을 찾아 실행한다(VS Code의 Command Palette, IntelliJ의 Find Action). 찾은 명령마다 같은 일을 하는 키를 함께 보인다 → 상세 [[05-editing-commands#커맨드 팔레트\|커맨드 팔레트]] | P0  |
+| R-EDIT-24 | 커맨드 팔레트: 명령 이름의 일부를 쳐서 명령을 찾아 실행한다(VS Code의 Command Palette, IntelliJ의 Find Action). 찾은 명령마다 같은 일을 하는 키를 함께 보인다 → 상세 [[10-screen-layout#커맨드 팔레트\|커맨드 팔레트]] | P0  |
 | R-EDIT-25 | 예제: 만들어 둔 예제 다이어그램을 골라 연다. 처음 온 사람에게는 예제를 볼지 묻는다(웹) → [[10-screen-layout\|상세]] | P0  |
 | R-EDIT-26 | Method 만들기: 이름을 입력하는 호출 블록([[#^r-blk\|R-BLK-08]])에서 그 이름의 Method 다이어그램을 만들어 잇는다 → [[03-block-rules#호출 블록\|상세]] | P1  |
 | R-EDIT-27 | Method 풀어 넣고 지우기: Method를 호출하는 모든 호출 블록을 그 Method의 블록들로 바꾸고 Method를 지운다 → [[05-editing-commands#감싸기 · 풀기\|상세]] | P1  |
@@ -329,7 +329,7 @@ Claude와 대화하며 NS 다이어그램을 만들고 읽는다. 알고리즘�
 
 | ID | 요구사항 | 우선순위 |
 | --- | --- | --- |
-| R-REP-01 | 문제 알리기: 보고서를 만들어 보낸다. 착각이나 어설픈 보고가 이슈 목록에 누적되지 않게 한다 → [[02-interaction-rules#문제 알리기 보고서\|상세]] | P3  |
+| R-REP-01 | 문제 알리기: 보고서를 만들어 보낸다. 착각이나 어설픈 보고가 이슈 목록에 누적되지 않게 한다 → [[11-documents-and-files#문제 알리기 보고서\|상세]] | P3  |
 | R-REP-02 | 예상 못 한 오류가 나면 "이 문제를 알리시겠어요?"를 묻는다 | P3  |
 | R-REP-03 | 보고서를 자동으로 보내지 않는다(서버가 없다). 사용자가 보낼 내용을 보고 직접 보낸다 | P3  |
 | R-REP-04 | 사용자가 문제를 쉽게, 그리고 메인테이너가 재현할 수 있을 만큼 정확하게 알린다 | P3  |

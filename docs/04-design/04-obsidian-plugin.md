@@ -16,7 +16,7 @@ Obsidian 셸입니다. 셸은 `editor`를 감싸는 어댑터로, [[01-architect
 | --- | --- | --- |
 | `DocumentStore` | 필요 (셸이 구현) | 볼트 파일 I/O (4장) |
 | `SettingsStore` | 필요 (셸이 구현) | 플러그인 설정(`loadData` · `saveData`) |
-| `CommandRegistry` | 제공 (셸이 사용) | Obsidian 명령 팔레트, Obsidian 컨텍스트 메뉴 (+ 우리 툴바) |
+| `CommandRegistry` | 제공 (셸이 사용) | Obsidian 명령 팔레트, 탭의 메뉴 바 · 툴바 · 컨텍스트 메뉴(`EditorApp`). Obsidian의 파일 · 노트 컨텍스트 메뉴에는 플러그인의 항목(Edit NS diagram · New NS diagram · Insert new NS diagram)만 |
 | `SettingsSchema` | 제공 (셸이 사용) | 플러그인 설정 탭 |
 
 ## 관련 요구사항

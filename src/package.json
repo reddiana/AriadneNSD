@@ -7,7 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm deps && pnpm test && pnpm test-list:check && pnpm schema-doc:check && pnpm co-change:check && pnpm versions && pnpm versions:test",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm deps && pnpm test && pnpm test-list:check && pnpm schema-doc:check && pnpm ux-lists:check && pnpm co-change:check && pnpm versions && pnpm versions:test",
     "coverage": "node scripts/coverage.mjs",
     "coverage:check": "node scripts/coverage.mjs --check",
     "test-list": "node scripts/test-list.mjs",
@@ -15,6 +15,8 @@
     "test-list:strict": "node scripts/test-list.mjs --check --strict",
     "schema-doc": "node scripts/model-schema-doc.mjs",
     "schema-doc:check": "node scripts/model-schema-doc.mjs --check",
+    "ux-lists": "pnpm --filter @ariadne-nsd/web ux-lists",
+    "ux-lists:check": "pnpm --filter @ariadne-nsd/web ux-lists:check",
     "co-change": "node scripts/co-change.mjs",
     "co-change:write": "node scripts/co-change.mjs --write",
     "co-change:check": "node scripts/co-change.mjs --check",

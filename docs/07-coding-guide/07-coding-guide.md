@@ -78,7 +78,7 @@ Prettier가 손대지 않는 것(`.prettierignore`): Markdown(`*.md`, 저장소�
 | `@typescript-eslint/consistent-type-imports` | error | `verbatimModuleSyntax`와 쌍 |
 | `@typescript-eslint/no-non-null-assertion` | error | `x!` 대신 검사하고 좁힌다 |
 | `eqeqeq` | error | |
-| `no-console` | error (테스트 · 벤치마크 · E2E · `scripts/`는 끔) | 로그는 문제 알리기 보고서의 로그로 → [[02-interaction-rules#문제 알리기 보고서]] |
+| `no-console` | error (테스트 · 벤치마크 · E2E · `scripts/`는 끔) | 로그는 문제 알리기 보고서의 로그로 → [[11-documents-and-files#문제 알리기 보고서]] |
 | `no-restricted-syntax` | `export default` 금지. 도구의 설정 파일(`*.config.*`, `.dependency-cruiser.cjs`)만 허용 | 이름 있는 내보내기만(3.2). 설정 파일은 도구가 기본 내보내기를 요구한다 |
 | `react-hooks/rules-of-hooks` · `exhaustive-deps` | error · warn | `editor`와 앱의 React 코드만 |
 | `ariadne/block-kind-compare` | error (`packages/*/src` · `apps/*/src`의 제품 코드) | 블록 종류 비교 경계 검사(4장, QA-12 → [[0055-block-kind-descriptor\|ADR-0055]], [[0060-block-structure-facts\|ADR-0060]]) |
@@ -100,7 +100,7 @@ Prettier가 손대지 않는 것(`.prettierignore`): Markdown(`*.md`, 저장소�
 | `apps-independent` | 앱이 다른 앱을 가져오는 것 |
 | `skill-is-not-a-shell` | `skills/`가 `apps/*` · `packages/editor`를 가져오는 것. 예외는 웹 셸의 공유 링크(`apps/web/src/files/share-link.ts`) 하나로, 스킬이 만드는 링크가 앱의 링크와 같게 한다 → [[07-claude-skill#4. 앱과 공유하는 코드]] |
 | `no-circular` | 모든 순환 의존 |
-| `no-deep-import` | 다른 패키지의 `src/` 안쪽을 직접 가져오는 것(그 패키지의 `index.ts`로만) |
+| `no-deep-import` | 다른 패키지의 `src/` 안쪽을 직접 가져오는 것(그 패키지의 `index.ts`로만). 배포하지 않는 개발 도구 둘은 예외: 갤러리 검사(`apps/gallery/verify`), 코드에서 문서를 생성하는 스크립트(`apps/web/scripts`) |
 | `no-unresolvable` | 찾을 수 없는 모듈을 가져오는 것. 모든 가져오기가 실제 경로로 해석되어야 위 규칙들이 그 경로를 검증한다 |
 
 ### 1.6 테스트 도구
@@ -261,6 +261,7 @@ Co-change-skip: C2 — 명세에 링크만 더함
 | C9 | `CLAUDE.md`<br>`.claude/rules/**`<br>`.claude/skills/**` | [[how-we-work]] | CLAUDE.md · .claude/rules · .claude/skills의 일하는 규칙은 방문자에게 보이는 how-we-work가 원본이다. 규칙을 바꾸면 거기도 맞춘다 |
 | C10 | `src/apps/web/src/shell/messages*.ts`<br>`src/packages/editor/src/{i18n,ui}/messages*.ts`<br>`src/packages/core/src/i18n/messages.ts` | `docs/02-ux-design/{02-interaction-rules,03-block-rules,04-navigation-and-selection,05-editing-commands,06-folding,07-drag-and-drop}.md`<br>[[03-editor]]<br>[[06-web]]<br>`src/apps/manual/pages/**` | 설계 문서와 사용법이 화면의 문구를 그대로 인용한다. 언어마다의 키와 자리표시는 카탈로그 테스트가 검증하지만 인용은 사람이 검증한다 |
 | C11 | `src/apps/obsidian/src/**`<br>`src/apps/obsidian/{manifest.json,styles.css,vite.config.ts}` | [[04-obsidian-plugin]] | Obsidian 플러그인의 설계는 셸이 무엇을 어떻게 하는지(열기 · 삽입 · 저장 시점 · 외부 변경 · 배포)를 적는다. 테스트는 동작을 검증하지만 설계 문서가 같은 것을 말하는지는 사람이 검증한다 |
+| C12 | `src/packages/editor/src/commands/**`<br>`src/packages/editor/src/input/keys.ts`<br>`src/apps/web/src/shell/shell-commands.ts`<br>`src/packages/editor/src/{i18n,ui}/messages.ko.ts`<br>`src/apps/web/src/shell/messages.ko.ts` | [[99-command-and-notice-list]] | 명령의 진입점과 알림 문구의 목록은 코드에서 생성하므로, 명령 · 키 · 문구가 바뀌면 pnpm ux-lists로 다시 만든다 |
 
 <!-- co-change:end -->
 

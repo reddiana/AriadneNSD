@@ -1,4 +1,4 @@
-// What the context menu holds for a selection (05-editing-commands "컨텍스트 메뉴", UX CM2): the
+// What the context menu holds for a selection (10-screen-layout "컨텍스트 메뉴", UX CM2): the
 // block icons of its strip, the buttons at its top and the lines of its list. The order of the
 // lines is one table for every kind of selection, so a command keeps its place among the others.
 
