@@ -880,6 +880,17 @@ export class EditorSession {
   }
 
   /**
+   * Gives every diagram the place where it is drawn now, in one undo step: the document is
+   * arranged by hand from here on (UX UM2). Returns whether the content changed.
+   */
+  arrangeByHand(): boolean {
+    const boxes = drawnBoxes(this.current.layout);
+    return this.commitDiagramPositions(
+      new Map([...boxes].map(([id, { x, y }]) => [id, { x: Math.round(x), y: Math.round(y) }])),
+    );
+  }
+
+  /**
    * Moves a diagram by `dx`, `dy` drawing px from where it is drawn now, in one undo step: the
    * others stay where they are drawn and are pushed apart if it runs into them (the keyboard's
    * way, UX DG1). Returns whether the content changed.

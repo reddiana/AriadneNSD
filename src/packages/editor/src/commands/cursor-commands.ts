@@ -8,7 +8,7 @@ import { fieldOfSelection } from '../session/fields';
 import { keep } from '../session/session';
 import type { Caret } from '../state/editor-state';
 import { isRangeable, zoomRange } from '../state/editor-state';
-import { validSelection } from '../state/selection';
+import { diagramOf, selectedBlocks, validSelection } from '../state/selection';
 import { applies, blocksOf, contextOf, rows, take } from './command-table';
 import { always, spec } from './spec';
 import type { Id, StackBranchingKind } from '@ariadne-nsd/core';
@@ -25,7 +25,7 @@ import { moveStep } from '../model/tree-place';
 import type { CommandContext } from './command-helpers';
 import type { BranchPlace } from '../model/doc-index';
 import type { Selection } from '../state/selection';
-import { branchOfSelection } from './command-helpers';
+import { branchOfSelection, isArrangedByHand } from './command-helpers';
 
 /** How far a header's key moves a diagram placed by hand, in drawing px (UX DG1). */
 const diagramStepPx = 8;
@@ -114,6 +114,18 @@ export function cursorCommands(ctx: CommandContext) {
     return stackRefusal(branch, 'defaultBranchFixed') ?? 'reason.defaultBranchFixed';
   };
 
+  /** The diagram without a header whose whole body is selected, or `null`. */
+  const headlessOf = (selection: Selection | null): Id | null => {
+    const id = diagramOf(index(), selection);
+    const diagram = id === null ? undefined : index().diagrams.get(id);
+    if (diagram?.head !== null) {
+      return null;
+    }
+    const { blocks } = diagram.body;
+    const selected = selectedBlocks(index(), selection);
+    return selected.length === blocks.length && selected[0] === blocks[0]?.id ? id : null;
+  };
+
   const moveSpec = (direction: 'up' | 'down' | 'left' | 'right', order: number): CommandSpec => {
     // Up and down the selected blocks move; sideways it is the branch that moves, going up to
     // the nearest one (table 2). On a header the diagram moves among its kind either way.
@@ -121,11 +133,14 @@ export function cursorCommands(ctx: CommandContext) {
     // it as left and right move a branch of columns.
     const isVertical = direction === 'up' || direction === 'down';
     const row = isVertical ? rows.moveVertical : rows.moveSideways;
-    // In a document arranged by hand a selected header moves its diagram by 8 px (UX DG1).
-    const handMoved = (selection: Selection | null): Id | null =>
-      selection?.kind === 'head' && content().diagrams.some((each) => each.position !== undefined)
-        ? selection.diagram
-        : null;
+    // In a document arranged by hand a selected header moves its diagram by 8 px (UX DG1); a
+    // diagram without a header moves with its whole body selected (UX UM2).
+    const handMoved = (selection: Selection | null): Id | null => {
+      if (!isArrangedByHand(content())) {
+        return null;
+      }
+      return selection?.kind === 'head' ? selection.diagram : headlessOf(selection);
+    };
     const handStep = diagramStep[direction];
     return spec(`edit.move.${direction}`, {
       edits: true,

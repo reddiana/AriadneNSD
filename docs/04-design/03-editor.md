@@ -351,6 +351,7 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 - 손잡이에서 누르면(`pointerdown`) 블록 드래그 · 선택보다 먼저 폭 끌기가 시작됩니다. 누른 점과 오른쪽 선의 거리를 두고, 움직일 때마다 폭 = max(가장 좁은 폭, 포인터 x − 그 거리 − 다이어그램의 왼쪽 x)를 정수로 반올림해 세션의 `previewDiagramWidth`로 그립니다(`state.layout`만 바뀌고 `doc` · 실행 취소 · 저장 표시는 그대로). 커서 곁에 폭(`N px`)을 보입니다.
 - 놓으면(`pointerup`) 움직였을 때만 `commitDiagramWidth`(`core`의 `setDiagramWidth`, undo 한 단계, 선택은 그대로). 움직이지 않았거나 `Esc` · `pointercancel`이면 `cancelDiagramWidth`로 문서를 다시 그립니다.
 - 손잡이를 더블클릭하면 자동 폭으로 돌아갑니다(`setDiagramWidth`의 `null`). 다이어그램 메뉴와 헤더의 컨텍스트 메뉴의 "자동 폭으로"(`diagram.autoWidth`)도 같습니다. 폭을 정하지 않은 다이어그램이면 `reason.autoWidth`로 거절합니다.
+- 키 `<` `>`와 메뉴의 "폭 좁히기" · "폭 넓히기"(`diagram.narrower` · `diagram.wider`)는 `state.layout`에 그려진 폭을 반올림한 값에서 8px을 빼고 더해 `commitDiagramWidth`로 실행합니다. `smallestDiagramWidth`보다 좁아지지 않고, 이미 그 폭이면 `reason.narrowestWidth`로 거절합니다 → [[ux-decisions#WK1. 폭과 수동 배치를 키로|WK1]]
 - 끄는 동안 다이어그램의 넓이가 바뀌어 여러 다이어그램의 배치([[02-layout#1.7 여러 다이어그램의 배치]])가 다시 고를 수 있습니다(수동 배치에서는 오른쪽 · 아래 이웃이 밀림). 폭은 늘 지금 레이아웃의 다이어그램 왼쪽 x에서 셉니다.
 - 정한 폭의 다이어그램에서 입력하면(3.4의 `previewEditing`) 다이어그램이 넓어지지 않고 그 폭 안에서 줄을 바꿉니다.
 
@@ -360,7 +361,8 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 - 손잡이에서 누르면 블록 드래그 · 선택보다 먼저 옮기기가 시작됩니다. 그때 그려진 모든 다이어그램의 상자(종이 여백을 뺀 좌표, `drawnBoxes`)를 시작 자리로 두므로, 자동 배치였던 문서는 그 자리에서 수동 배치가 됩니다.
 - 움직일 때마다 잡은 다이어그램이 포인터를 따라가고(누른 점과의 거리를 둠), 다른 다이어그램의 시작 자리와 같은 가장자리(왼쪽 · 오른쪽 · 위 · 아래)가 화면에서 6px(`snapDistance` ÷ 줌) 안이면 거기에 붙이고 안내선을 오버레이에 그립니다(`snap`). `Alt`를 누르고 있으면 붙이지 않습니다. 그 자리로 `placesAfterMove`가 `core`의 `resolveDiagramOverlaps`를 잡은 다이어그램을 맨 먼저 놓게 해 돌리고, 세션의 `previewDiagramPositions`로 그립니다(`doc` · 실행 취소 · 저장 표시는 그대로).
 - 놓으면 시작 자리에서 움직였을 때만 `commitDiagramPositions`(`core`의 `setDiagramPositions`에 모든 다이어그램의 자리, undo 한 단계). `Esc` · `pointercancel`이면 `cancelDiagramPositions`로 문서를 다시 그립니다. 왼쪽 · 위로 0을 넘겨 끌면 `setDiagramPositions`가 모두를 옮겨 맞추므로, 화면에서는 다른 다이어그램이 오른쪽 · 아래로 밀려 보입니다.
-- 수동 배치에서 헤더를 선택하고 `Alt`+방향키(`h` `j` `k` `l`)를 누르면 세션의 `moveDiagramBy`가 그 다이어그램을 8px 옮깁니다(같은 겹침 풀기, undo 한 단계). 자동 배치에서는 지금처럼 순서를 바꿉니다.
+- 수동 배치에서 헤더를 선택하고 `Alt`+방향키(`h` `j` `k` `l`)를 누르면 세션의 `moveDiagramBy`가 그 다이어그램을 8px 옮깁니다(같은 겹침 풀기, undo 한 단계). 자동 배치에서는 순서를 바꿉니다. 헤더 없는 다이어그램은 본문의 블록을 모두 선택했을 때 같은 길로 갑니다(`cursor-commands.ts`의 `headlessOf`).
+- 다이어그램 메뉴와 헤더의 컨텍스트 메뉴의 "수동 배치로"(`diagram.manualArrange`)는 세션의 `arrangeByHand`로 지금 그려진 자리를 모든 다이어그램에 기록하고, 이미 수동 배치면 `reason.manualArrange`로 거절합니다 → [[ux-decisions#WK1. 폭과 수동 배치를 키로|WK1]]
 - 다이어그램 메뉴와 헤더의 컨텍스트 메뉴의 "자동 배치로"(`diagram.autoArrange`)는 `clearDiagramPositions`이고, 이미 자동 배치면 `reason.autoArrange`로 거절합니다.
 
 ### 3.3 클립보드
@@ -485,7 +487,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 | --- | --- |
 | 파일 | 새로 · 열기… · 붙여넣은 JSON으로 열기…(웹 → [[06-web#3.2 붙여넣은 문서]]) · 최근 파일 ▸ ／ 저장 · 다른 이름으로 저장… ／ 내보내기 ▸ (PNG · SVG(그림만) · PDF · Structorizer(.nsd) → [[06-web#1.7 Structorizer 파일]]) · 인쇄… · 공유 링크 복사(웹 → [[06-web#3. 공유 URL과 보기 모드]]) ／ 환경 설정… |
 | 편집 | 실행 취소 · 다시 하기 ／ 잘라내기 · 복사 · 위에 붙여넣기 · 아래에 붙여넣기 · 삭제 ／ 텍스트 편집 ／ 위로 · 아래로 · 왼쪽으로 · 오른쪽으로 이동 ／ 커맨드 팔레트… |
-| 다이어그램 | 위에 삽입 ▸ · 아래에 삽입 ▸ (둘 다 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · 호출… · Try) ／ 감싸기 ▸ (If · Case · While · Do-While · 무한 반복 · 병렬 처리 · Try) · 풀기 ／ 왼쪽에 분기 삽입 · 오른쪽에 분기 삽입 · 분기 삭제 · Case를 If로 바꾸기 · finally 더하기 ／ 호출할 Method 바꾸기… · 새 Method로 빼기 · 호출하는 Method로 가기 · Method 만들기 · Method 풀어 넣고 지우기 ／ Event 헤더 · Method 헤더 · 헤더 제거 ／ 새 Event 다이어그램 · 새 Method 다이어그램 · 다이어그램 삭제 · 자동 폭으로 · 자동 배치로 ／ 문서 설정… |
+| 다이어그램 | 위에 삽입 ▸ · 아래에 삽입 ▸ (둘 다 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · 호출… · Try) ／ 감싸기 ▸ (If · Case · While · Do-While · 무한 반복 · 병렬 처리 · Try) · 풀기 ／ 왼쪽에 분기 삽입 · 오른쪽에 분기 삽입 · 분기 삭제 · Case를 If로 바꾸기 · finally 더하기 ／ 호출할 Method 바꾸기… · 새 Method로 빼기 · 호출하는 Method로 가기 · Method 만들기 · Method 풀어 넣고 지우기 ／ Event 헤더 · Method 헤더 · 헤더 제거 ／ 새 Event 다이어그램 · 새 Method 다이어그램 · 다이어그램 삭제 · 폭 좁히기 · 폭 넓히기 · 자동 폭으로 · 수동 배치로 · 자동 배치로 ／ 문서 설정… |
 | 보기 | 접기 · 펴기 ／ 접기 영역 만들기 · 접기 영역 풀기 ／ 접기 영역 보기 ✓ ／ 확대 · 축소 · 100% |
 | 도움말 | 사용법 · 알고리즘 갤러리 · AI에게 그려 달라고 하기 · 단축키 목록 · 예제… ／ 이 버전에서 바뀐 것 · 개인정보 처리방침(웹) · AriadneNSD에 대하여 |
 

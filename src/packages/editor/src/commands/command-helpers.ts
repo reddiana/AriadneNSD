@@ -483,3 +483,8 @@ export function commandContext(deps: CommandDeps): CommandContext {
     pasting: { pending: Promise.resolve() },
   };
 }
+
+/** Whether the diagrams are arranged by hand (UX DG1): one with a place is enough. */
+export function isArrangedByHand(content: Content): boolean {
+  return content.diagrams.some((each) => each.position !== undefined);
+}

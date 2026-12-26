@@ -68,7 +68,10 @@ export const english = {
   'command.diagram.newEvent': 'New Event Diagram',
   'command.diagram.newMethod': 'New Method Diagram',
   'command.diagram.delete': 'Delete Diagram',
+  'command.diagram.narrower': 'Make Narrower',
+  'command.diagram.wider': 'Make Wider',
   'command.diagram.autoWidth': 'Automatic Width',
+  'command.diagram.manualArrange': 'Manual Layout',
   'command.diagram.autoArrange': 'Auto Layout',
   'command.block.wrap.if': 'Wrap in If',
   'command.block.wrap.case': 'Wrap in Case',
@@ -179,10 +182,14 @@ export const english = {
   'reason.duplicateHeadName': 'Another header already has this name. Write another name.',
   'reason.methodHasCallers': 'Call blocks call this Method, so it cannot become an Event.',
   'reason.lastDiagram': 'This is the only diagram, so it cannot be deleted.',
+  'reason.narrowestWidth':
+    'The diagram cannot be narrower: every cell needs room for six characters.',
+  'reason.manualArrange':
+    'The diagrams are already placed by hand. Select a header and move it with Alt+arrow keys.',
   'reason.autoWidth':
-    'This diagram already has the automatic width. Drag its right edge to set one.',
+    'This diagram already has the automatic width. Press < or >, or drag its right edge, to set one.',
   'reason.autoArrange':
-    'The diagrams are already arranged automatically. Drag a diagram by its grip to place it yourself.',
+    'The diagrams are already arranged automatically. Drag a diagram by its grip or choose “Manual Layout” to place it yourself.',
   // Refusals: the editor's own.
   'reason.readOnly': 'View only: this document cannot be changed here.',
   'reason.nothingSelected': 'Select a block first.',

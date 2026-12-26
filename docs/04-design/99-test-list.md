@@ -18,7 +18,7 @@ status: 생성됨
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 511 | - | 563 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 376 | - | 413 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 381 | - | 418 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 69 | 198 | - | 290 |
 | [[#5. 파일\|파일]] | 16 | 173 | 320 | - | 509 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 13 | 30 | - | 43 |
@@ -26,7 +26,7 @@ status: 생성됨
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 206 | - | 208 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 326 | 1717 | 5 | 2136 |
+| 합계 | 88 | 326 | 1722 | 5 | 2141 |
 
 ## 읽는 법
 
@@ -1024,7 +1024,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 40개, 테스트 413개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 41개, 테스트 418개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1667,6 +1667,20 @@ Widening a range over folded things and from a fold region (R-EDIT-05, UX T2, UM
 | T-2412 | 빈 default 칸의 필드를 닫아도 다른 곳으로 옮긴 선택은 유지된다 | [[03-quality-attribute-scenarios#1. 목록\|QA-22]] |
 
 ^t-packages-editor-src-session-after-test-ts
+
+### [단위] `packages/editor/src/session/diagram-keys.test.ts`
+
+The width and the place of a diagram without a pointer (UX UM2, study M121). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[ux-decisions|UX UM2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3571 | < and > set the width 8 px at a time from anything in the diagram | [[01-requirements#^r-nfr\|R-NFR-05]] |
+| T-3572 | < stops at the narrowest width and says so | [[01-requirements#^r-nfr\|R-NFR-05]] |
+| T-3573 | Manual Layout keeps every diagram where it is drawn, in one undo step | [[01-requirements#^r-nfr\|R-NFR-05]] |
+| T-3574 | Alt+arrows on the whole body move a diagram without a header, when arranged by hand | [[01-requirements#^r-nfr\|R-NFR-05]] |
+| T-3575 | the whole body of a diagram with a header is blocks, as before | [[01-requirements#^r-nfr\|R-NFR-05]] |
+
+^t-packages-editor-src-session-diagram-keys-test-ts
 
 ### [단위] `packages/editor/src/session/diagram-position.test.ts`
 

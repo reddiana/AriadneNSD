@@ -66,7 +66,10 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'command.diagram.newEvent': 'Neues Ereignisdiagramm',
   'command.diagram.newMethod': 'Neues Methodendiagramm',
   'command.diagram.delete': 'Diagramm löschen',
+  'command.diagram.narrower': 'Schmaler machen',
+  'command.diagram.wider': 'Breiter machen',
   'command.diagram.autoWidth': 'Automatische Breite',
+  'command.diagram.manualArrange': 'Manuell anordnen',
   'command.diagram.autoArrange': 'Automatisch anordnen',
   'command.block.wrap.if': 'Mit Verzweigung umschließen',
   'command.block.wrap.case': 'Mit Fallauswahl umschließen',
@@ -180,10 +183,14 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'reason.methodHasCallers':
     'Diese Methode wird noch aufgerufen und lässt sich daher nicht in ein Ereignis umwandeln.',
   'reason.lastDiagram': 'Das ist das einzige Diagramm und lässt sich nicht löschen.',
+  'reason.narrowestWidth':
+    'Das Diagramm kann nicht schmaler werden: Jede Zelle braucht Platz für sechs Zeichen.',
+  'reason.manualArrange':
+    'Die Diagramme sind schon von Hand angeordnet. Wählen Sie einen Kopf und verschieben Sie ihn mit Alt+Pfeiltasten.',
   'reason.autoWidth':
-    'Dieses Diagramm hat schon die automatische Breite. Ziehen Sie den rechten Rand, um eine festzulegen.',
+    'Dieses Diagramm hat schon die automatische Breite. Drücken Sie < oder > oder ziehen Sie den rechten Rand, um eine festzulegen.',
   'reason.autoArrange':
-    'Die Diagramme sind schon automatisch angeordnet. Ziehen Sie ein Diagramm am Griff, um es selbst zu platzieren.',
+    'Die Diagramme sind schon automatisch angeordnet. Ziehen Sie ein Diagramm am Griff oder wählen Sie „Manuell anordnen“, um es selbst zu platzieren.',
   'reason.readOnly': 'Nur ansehen: Dieses Dokument lässt sich hier nicht ändern.',
   'reason.nothingSelected': 'Wählen Sie zuerst einen Block.',
   'reason.selectOneBlock': 'Wählen Sie einen einzelnen Block.',
