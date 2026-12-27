@@ -586,8 +586,8 @@ id. Vitest · 테스트 7개.
 | T-0186 | 01-model 1.7: 새 id는 그 종류의 가장 큰 번호에 1을 더한 것이다 | - |
 | T-0187 | 01-model 1.7: 같은 문서는 같은 id를 준다 | - |
 | T-0188 | alsoAvoid로 전달한 id는 다시 쓰지 않는다 | - |
-| T-3719 | 01-model 1.7: after the largest number an id may have, the smallest free one is used | - |
-| T-3720 | 01-file-format 3.3: an id is its prefix and a number of at most 15 digits | - |
+| T-3719 | 01-model 1.7: id가 가질 수 있는 가장 큰 번호 다음에는 쓰지 않은 가장 작은 번호를 쓴다 | - |
+| T-3720 | 01-file-format 3.3: id는 접두사와 최대 15자리 번호로 되어 있다 | - |
 | T-0189 | id를 읽고 다른 꼴은 거절한다 | - |
 
 ^t-packages-core-src-model-id-test-ts
@@ -606,8 +606,8 @@ id. Vitest · 테스트 7개.
 | T-0195 | 01-model 3.4: 분기가 둘이 아닌 If(망가진 파일)를 알린다 | - |
 | T-0196 | 01-model 3.5: 접기의 양 끝은 그 줄의 블록이고 순서대로다 | - |
 | T-0197 | 01-model 3.5: 접기는 겹쳐 들어가거나 떨어져 있고, 같은 범위의 접기는 둘이 없다 | - |
-| T-3721 | 01-model 3.5: each region is compared with the ones around it, in any order | - |
-| T-3722 | 01-model 3.10: a diagram nests at most 200 deep, fold regions included | - |
+| T-3721 | 01-model 3.5: 접기 영역은 순서와 상관없이 저마다 자기를 둘러싼 영역과 비교한다 | - |
+| T-3722 | 01-model 3.10: 다이어그램은 접기 영역을 포함해 최대 200겹까지 중첩된다 | - |
 | T-0198 | 01-model 3.6: 로컬 호출은 있는 Method를 가리킨다 | - |
 | T-0199 | 01-model 3.7: 빈 다이어그램은 그것 하나뿐일 때만 있다 | - |
 
@@ -1988,7 +1988,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-0317 | 08-keymap: 숫자는 바로 고르고, `Esc`는 닫는다 | - |
 | T-1394 | 붙여넣은 문서에 대한 물음에는 취소와 "새 문서로 열기" 사이에 "텍스트로 붙여넣기"가 있다 | [[ux-decisions\|UX JP2]] |
 | T-1395 | 여러 줄 입력 칸은 Enter로 줄을 바꾸고 Ctrl+Enter로 답한다 | [[ux-decisions\|UX JP3]] |
-| T-3735 | checkboxes start as given, and the confirm button waits for a tick | [[ux-decisions\|UX BC1]] |
+| T-3735 | 체크박스는 받은 값으로 시작하고, 확인 버튼은 하나를 체크해야 쓸 수 있다 | [[ux-decisions\|UX BC1]] |
 | T-1447 | 06-web 2: 다른 탭이 파일을 편집하면 "보기만 하는 중" 라벨이 까닭을 보이고, 툴팁이 벗어나는 법을 알린다 | [[defects#BUG-18\|BUG-18]], [[ux-decisions\|UX RO1]] |
 | T-1510 | [축소] [NN%] [확대]가 이 차례로 있고, 한 번 누를 때마다 배율을 바꾼다 | - |
 | T-1511 | 배율을 누르면 100%로 돌아가고, 100%에서도 흐리지 않게 읽힌다 | - |
@@ -2000,7 +2000,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-2912 | 메뉴 바의 메뉴는 자판의 위치로 읽은 `j` / `k`로 옮기고 끝에서 순환한다. `Ctrl`+`j`는 옮기지 않고, 닫힌 메뉴 제목 줄은 `j`를 읽지 않는다 | [[ux-decisions\|UX K2]] |
 | T-2913 | 메뉴 바의 메뉴에서 자판의 위치로 읽은 `l`은 하위 메뉴를 열고 `h`는 닫는다(`→` · `←`와 같음) | [[ux-decisions\|UX K2]] |
 | T-2914 | 툴바의 감싸기 목록은 `j` / `k`로 옮기고 끝에서 순환한다 | [[ux-decisions\|UX K2]] |
-| T-3745 | a submenu draws a line before a command of another group | [[ux-decisions\|UX BC1]] |
+| T-3745 | 서브메뉴는 다른 그룹의 명령 앞에 선을 긋는다 | [[ux-decisions\|UX BC1]] |
 | T-2915 | ☰ 메뉴는 `j` / `k`로 옮기고 `l`로 메뉴를 열고 `h`로 닫는다 | [[ux-decisions\|UX K2]] |
 | T-3528 | 마우스로 연 메뉴도 `j` / `k`와 화살표를 바로 받는다: 아래는 첫 항목, 위는 마지막 항목 | [[ux-decisions\|UX MI2]] |
 | T-3534 | 마우스로 메뉴를 열거나 항목을 가리켜도 페이지가 스크롤되지 않는다 | [[ux-decisions\|UX MI2]] |
@@ -2586,7 +2586,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0334 | 모델이 없는 SVG는 열지 않고, 이유를 보인다 | [[01-requirements#^r-web\|R-WEB-02]] |
 | T-0338 | 06-web 2: 같은 파일을 연 둘째 탭은 보기만 한다 | - |
 | T-0971 | 브라우저에 저장하고, 새로 고친 뒤 열고, 편집을 저장하고, 모두 내보내고, 삭제한다 | [[01-requirements#^r-web\|R-WEB-09]], [[ux-decisions\|UX BS1]], [[ux-decisions\|UX BS2]], [[ux-decisions\|UX BS3]], [[ux-decisions\|UX BS4]] |
-| T-3746 | clears what is kept in this browser; nothing comes back after leaving | [[ux-decisions\|UX BC1]] |
+| T-3746 | 이 브라우저에 남은 것을 지우면, 페이지를 떠났다 와도 되살아나지 않는다 | [[ux-decisions\|UX BC1]] |
 
 ^t-apps-web-e2e-files-spec-ts
 
@@ -2765,8 +2765,8 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0897 | "편집하기"는 같은 문서를 편집할 수 있게 한다. 편집은 로컬 백업에 남고, 떠날 때 먼저 묻는다 | - |
 | T-0898 | 시작할 때의 손상된 링크는 이유를 말하고 평소처럼 시작한다 | - |
 | T-0899 | 모델이 파일의 검사를 통과하지 못하는 링크는 열지 않는다 | - |
-| T-3730 | a link or a pasted model that would draw too much is not opened, and says so | [[03-quality-attribute-scenarios#1. 목록\|QA-21]], [[01-requirements#^r-web\|R-WEB-11]] |
-| T-3731 | a link whose document cannot be drawn does not stop the start | [[03-quality-attribute-scenarios#1. 목록\|QA-21]] |
+| T-3730 | 그리기에 너무 큰 링크나 붙여넣은 모델은 열지 않고, 그렇다고 알린다 | [[03-quality-attribute-scenarios#1. 목록\|QA-21]], [[01-requirements#^r-web\|R-WEB-11]] |
+| T-3731 | 링크의 문서를 그릴 수 없어도 앱은 시작된다 | [[03-quality-attribute-scenarios#1. 목록\|QA-21]] |
 | T-0900 | 나중에 연 링크는 편집한 새 문서를 바꾸기 전에 묻고, 그 뒤 보기 모드로 보인다 | - |
 | T-0901 | 다른 문서를 열면 보기 모드가 끝난다. 쓸 만한 이름이 없는 링크는 제목 없음이다 | - |
 | T-1129 | 열리지 않는 링크는 파서의 이유를 보이고, 링크를 만든 AI에게 줄 수 있게 복사한다 | [[01-requirements#^r-web\|R-WEB-10]], [[ux-decisions\|UX LG6]] |
@@ -2782,11 +2782,11 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0948 | 문서의 이름을 바꾼다. 지금 연 문서와 그 최근 파일 항목도 | [[ux-decisions\|UX BS3]] |
 | T-0949 | 묻고 나서 삭제한다. 지금 연 문서는 저장하지 않은 새 문서로 남는다 | [[ux-decisions\|UX BS3]] |
 | T-0950 | 삭제를 확인하지 않으면 문서가 남는다 | [[ux-decisions\|UX BS3]] |
-| T-3740 | Clear Recent Files empties the list and keeps files, documents and backups | [[ux-decisions\|UX BC1]] |
-| T-3741 | Clear Data offers everything, the documents not ticked, and cancel removes nothing | [[ux-decisions\|UX BC1]] |
-| T-3742 | removes what is ticked; the open browser document stays as a new one and leaves no backup | [[ux-decisions\|UX BC1]] |
-| T-3743 | only the documents: their recent entries go, other recent files and backups stay | [[ux-decisions\|UX BC1]] |
-| T-3744 | says what could not be removed, and the documents can still be saved | [[ux-decisions\|UX BC1]] |
+| T-3740 | "최근 파일 목록 지우기"는 목록만 비우고 파일 · 문서 · 백업은 그대로 둔다 | [[ux-decisions\|UX BC1]] |
+| T-3741 | "이 브라우저에 남은 것 지우기"는 모든 종류를 보이되 문서는 체크하지 않은 채이고, 취소하면 아무것도 지우지 않는다 | [[ux-decisions\|UX BC1]] |
+| T-3742 | 체크한 것을 지운다. 열려 있던 브라우저 문서는 새 문서로 남고 백업을 남기지 않는다 | [[ux-decisions\|UX BC1]] |
+| T-3743 | 문서만 지우면 그 문서의 최근 파일 항목은 없어지고, 다른 최근 파일과 백업은 남는다 | [[ux-decisions\|UX BC1]] |
+| T-3744 | 지우지 못한 것을 알리고, 문서는 그 뒤에도 저장할 수 있다 | [[ux-decisions\|UX BC1]] |
 | T-0951 | 문서 하나를 그 이름의 파일로 내보낸다 | [[ux-decisions\|UX BS3]] |
 | T-0952 | 모두 zip 하나로 내보내고, 다시 가져오면 중복되는 이름에 번호를 붙인다 | [[ux-decisions\|UX BS4]] |
 | T-0953 | 내보내거나 가져올 것이 없으면 아무것도 하지 않고, 읽지 못한 파일은 알린다 | [[ux-decisions\|UX BS4]] |
@@ -2870,7 +2870,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-1402 | 문서를 붙여넣으면 제목이 AriadneNSD인 모달로 묻고, "새 문서로 열기"만 문서를 연다 | [[ux-decisions\|UX JP2]] |
 | T-1403 | 선택한 것이 없어도 같은 물음이 나오고, "텍스트로 붙여넣기"가 그에 답한다 | [[ux-decisions\|UX JP2]], [[ux-decisions\|UX PS1]] |
 | T-1404 | prompt는 제목, 확인 버튼, 여러 줄 입력 칸을 받을 수 있다 | [[ux-decisions\|UX JP3]] |
-| T-3734 | select resolves the ticked ids, or null when cancelled | [[ux-decisions\|UX BC1]] |
+| T-3734 | select는 체크한 id들을 돌려주고, 취소하면 null을 돌려준다 | [[ux-decisions\|UX BC1]] |
 | T-0374 | 마지막에 고른 모양을 기억하고 새 문서가 그 모양으로 시작한다 | [[ux-decisions\|UX HS1]] |
 | T-0375 | 파일을 열면 그 파일의 모양을 지키고, 기억해 둔 모양은 바꾸지 않는다 | [[ux-decisions\|UX HS1]] |
 | T-0376 | 호출 블록을 삽입할 때 화면 상태로 묻고, 답하면 삽입한다 | [[01-requirements#^r-blk\|R-BLK-07]] |
@@ -3087,7 +3087,7 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 | T-0902 | fragment에 문서를 담은 이 페이지의 링크를 복사하고 알린다 | - |
 | T-0903 | 긴 링크는 파일을 추천하는 경고와 함께 복사한다 | - |
 | T-0904 | 브라우저에 너무 긴 링크는 복사하지 않고 파일로 공유하라고 말한다 | - |
-| T-3732 | does not copy a link the app would not open for its many blocks | [[03-quality-attribute-scenarios#1. 목록\|QA-21]] |
+| T-3732 | 블록이 너무 많아 앱이 열지 않을 링크는 복사하지 않는다 | [[03-quality-attribute-scenarios#1. 목록\|QA-21]] |
 | T-0905 | 클립보드가 거절하면 손으로 복사하도록 링크를 모달에 보인다 | - |
 | T-0906 | 링크를 만들 수 없으면 실패했다고 말하고 이유를 로그에 남긴다 | - |
 | T-0907 | 클립보드 항목(ClipboardItem)으로 써서, 복사가 클릭 안에서 시작한다 | - |
@@ -3130,7 +3130,7 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 | --- | --- | :---: |
 | T-0958 | 텍스트를 묶고 같은 텍스트로 푼다 | [[ux-decisions\|UX BS4]] |
 | T-0959 | 받는 파일만 폴더 이름 없이 푼다 | [[ux-decisions\|UX BS4]] |
-| T-3729 | does not unpack more than the limit, whatever size a file says | [[03-quality-attribute-scenarios#1. 목록\|QA-21]] |
+| T-3729 | 파일에 적힌 크기가 얼마든 한도보다 많이 압축을 풀지 않는다 | [[03-quality-attribute-scenarios#1. 목록\|QA-21]] |
 | T-0960 | zip과 다른 바이트를 가린다 | - |
 
 ^t-apps-web-src-files-zip-test-ts
@@ -3283,8 +3283,8 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 | T-0965 | 저장 공간이 모자란 것을 다른 실패와 구분한다 | [[01-requirements#^r-web\|R-WEB-09]] |
 | T-3599 | 이름 바꾸기는 이름만 바꾸고, 문서가 없거나 저장 공간이 모자라면 그렇다고 알린다 | [[defects#BUG-38\|BUG-38]] |
 | T-0966 | 메모리는 이 페이지 동안 문서를 지킨다 | [[01-requirements#^r-web\|R-WEB-09]] |
-| T-3736 | clears one kind and keeps the others, in IndexedDB and in memory | [[ux-decisions\|UX BC1]] |
-| T-3737 | says when clearing failed | [[ux-decisions\|UX BC1]] |
+| T-3736 | 한 종류만 지우고 나머지는 그대로 둔다(IndexedDB와 메모리 모두) | [[ux-decisions\|UX BC1]] |
+| T-3737 | 지우기가 실패하면 알린다 | [[ux-decisions\|UX BC1]] |
 | T-0782 | 06-web 2: IndexedDB가 없으면 메모리를 쓴다 | - |
 | T-0783 | 06-web 2: 다른 탭이 데이터베이스를 막으면 메모리를 쓴다 | - |
 | T-0784 | 06-web 2: 열기에 실패하면 메모리를 쓴다 | - |
@@ -3334,8 +3334,8 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 | T-0792 | 리스너가 듣기를 멈출 때까지 변경을 알린다 | - |
 | T-0793 | 06-web 7: 다른 탭에서 바꾼 설정을 읽고 알린다 | - |
 | T-0794 | dispose 뒤에는 다른 탭을 따르지 않는다 | - |
-| T-3738 | removes every setting of the app, only its own, and tells listeners | [[ux-decisions\|UX BC1]] |
-| T-3739 | says when the browser refused | [[ux-decisions\|UX BC1]] |
+| T-3738 | 앱의 설정만 모두 지우고, 리스너에 알린다 | [[ux-decisions\|UX BC1]] |
+| T-3739 | 브라우저가 거부하면 알린다 | [[ux-decisions\|UX BC1]] |
 | T-0795 | localStorage를 반환한다 | - |
 | T-0796 | localStorage를 읽다가 예외가 나면(사이트 데이터 차단) null을 반환한다 | - |
 
@@ -3832,8 +3832,8 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-1464 | check는 크기와 다음 빈 id를 텍스트나 JSON으로 출력한다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
-| T-3717 | without -o, save writes a file name in the current folder, whatever the document is called | [[01-requirements#^r-skill\|R-SKILL-01]] |
-| T-3718 | without -o, save keeps a file that is already there; -o replaces it | [[01-requirements#^r-skill\|R-SKILL-01]] |
+| T-3717 | -o가 없으면 save는 문서의 이름이 무엇이든 현재 폴더에 파일 이름으로 쓴다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
+| T-3718 | -o가 없으면 save는 이미 있는 파일을 그대로 두고, -o가 있으면 바꾼다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
 | T-1465 | save는 -o · --name · 첫 Method로 이름 지은 파일을 쓰고, link와 read가 그것을 다시 읽는다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
 | T-1466 | link --json은 주소와 그 길이를 준다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
 | T-1467 | 잘못된 모델은 종료 코드 1과 파서의 오류 내용, 다음에 할 일을 내며 실패한다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
@@ -3852,7 +3852,7 @@ Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 �
 | T-1458 | 글자를 외곽선으로 그리는 문서는 외곽선으로 저장되고 열린다 | [[01-requirements#^r-skill\|R-SKILL-01]], [[01-requirements#^r-fmt\|R-FMT-10]] |
 | T-1459 | 앱의 d 링크이고, 웹 셸이 같은 모델로 읽는다 | [[01-requirements#^r-skill\|R-SKILL-01]], [[01-requirements#^r-web\|R-WEB-05]] |
 | T-1460 | 다른 기본 주소로 만든 링크는 그 페이지를 연다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
-| T-3733 | gets no link, and the reason | [[01-requirements#^r-skill\|R-SKILL-01]], [[03-quality-attribute-scenarios#1. 목록\|QA-21]] |
+| T-3733 | 링크 대신 그 이유를 받는다 | [[01-requirements#^r-skill\|R-SKILL-01]], [[03-quality-attribute-scenarios#1. 목록\|QA-21]] |
 | T-1461 | 모델 JSON, 봉투, 모든 링크 방식, 저장 파일을 같은 모델로 읽는다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
 | T-1462 | 무엇이 틀렸는지 파서의 말로 알린다: JSON은 괄호와 함께, 모델은 경로와 함께, 링크는 까닭과 함께 | [[01-requirements#^r-skill\|R-SKILL-01]] |
 | T-1463 | 문서 이름을 첫 Method에서 짓고 다음 빈 id를 센다 | [[01-requirements#^r-skill\|R-SKILL-01]] |
@@ -3988,16 +3988,16 @@ Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. V
 
 ### [단위] `packages/core/src/layout/drawn-size.test.ts`
 
-The limits on what a document may draw (01-model 3). Vitest · 테스트 6개.
+문서가 그릴 수 있는 양의 한도(01-model 3). Vitest · 테스트 6개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3723 | 01-model 3: counts blocks, regions and text, the called name in every call | - |
-| T-3724 | 01-model 3: opened calls count their Method each time it is shown | - |
-| T-3725 | 01-model 3: opened calls nest at most 200 deep, the regions of a call site included | - |
-| T-3726 | opened calls past the limit are read as closed, and the content is kept | [[03-quality-attribute-scenarios#1. 목록\|QA-21]] |
-| T-3727 | blocks nested past the limit are damaged, at any depth and version | [[03-quality-attribute-scenarios#1. 목록\|QA-21]] |
-| T-3728 | 01-file-format 3.3: ids, widths and positions past their largest value are damaged | - |
+| T-3723 | 01-model 3: 블록, 접기 영역, 텍스트를 세고, 호출한 이름은 호출마다 센다 | - |
+| T-3724 | 01-model 3: 펴 보인 호출은 그 Method를 보일 때마다 센다 | - |
+| T-3725 | 01-model 3: 펴 보인 호출은 호출 위치의 접기 영역을 포함해 최대 200겹까지 중첩된다 | - |
+| T-3726 | 한도를 넘게 펴 보인 호출은 접힌 채로 읽고, 내용은 지킨다 | [[03-quality-attribute-scenarios#1. 목록\|QA-21]] |
+| T-3727 | 한도를 넘게 중첩된 블록은 깊이와 버전에 상관없이 손상된 파일이다 | [[03-quality-attribute-scenarios#1. 목록\|QA-21]] |
+| T-3728 | 01-file-format 3.3: 최댓값을 넘은 id · 폭 · 위치는 손상된 파일이다 | - |
 
 ^t-packages-core-src-layout-drawn-size-test-ts
 

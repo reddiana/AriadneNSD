@@ -39,6 +39,8 @@ draft: false
 	- [ ] 열어 봄: 크게 벗어남(본 것을 아래에)
 	- [ ] 보지 않기로 함(항목을 지움)
 
+- 첫 보안 검토에서 정할 것(계정과 저장소의 설정, 개인정보 처리방침의 두 곳). 공개하지 않는 내용이라 이 PC의 `bureau/private/security/`에만 있음: `2026-12-27-review.md`의 S11, `2026-12-27-korea-privacy.md` → [[2026-12-27-06-security-review-web-0-13-16-hub]]
+
 ### 문서
 
 - DR-0028(문서를 옮기면 `permalink`로 옛 사이트 주소를 지킴) 승인? 지금은 제안됨, 규칙은 이미 넣음(2026-12-10) → [[dr-0028-keep-site-url-with-permalink|DR-0028]], [[quartz-v5-spike]], [[2026-12-10-08-quartz-v5-and-site-urls]]
@@ -54,6 +56,10 @@ draft: false
 - `pnpm --filter @ariadne-nsd/web doc-shots`를 PC에서 돌려, 클라우드에서 찍은 두 그림의 글꼴을 맞출지 → [[2026-12-05-10-docs-sync-ux]]
 
 ## 확인해 주세요
+
+### 2026-12-27, 웹 0.13.16 · skill 0.11.4를 낸 뒤
+
+- Release 노트는 여쭙지 않고 씀. 새 메뉴 둘이 새 기능이지만 `y`를 올리지 않고 0.13.16으로 냄 → [[2026-12-27-06-security-review-web-0-13-16-hub]]
 
 ### 2026-12-27, 웹 0.13.13을 낸 뒤
 
