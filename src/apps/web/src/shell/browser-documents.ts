@@ -4,7 +4,7 @@
 
 import { headName, openSvgFile } from '@ariadne-nsd/core';
 
-import type { PlaceSide, WriteResult } from '../editor-contract';
+import type { EditorHandle, PlaceSide, WriteResult } from '../editor-contract';
 import { chooseFilesWithInput, documentMediaType, download } from '../files/file-fallback';
 import { baseName, documentFileName, isOpenableName, openableExtensions } from '../files/file-name';
 import { pickDocumentToSave, pickZipToSave, writeToHandle } from '../files/file-system-access';
@@ -42,6 +42,14 @@ export type BrowserDocuments = {
     readonly svg: string;
   }) => Promise<WriteResult>;
   readonly openBrowserDocument: (key: string, fallbackName: string) => Promise<void>;
+  /**
+   * Deletes every document of this browser, without asking (the caller did, UX BC1).
+   * `isOpenDetached`: the open document was one, and stays on the screen as a new document.
+   */
+  readonly clearDocuments: () => Promise<{
+    readonly ok: boolean;
+    readonly isOpenDetached: boolean;
+  }>;
 };
 
 export function createBrowserDocuments(
@@ -301,14 +309,47 @@ export function createBrowserDocuments(
       await db.deleteBackup(key);
       return;
     }
-    // The open document stays on the screen as a new document that is not saved (06-web 1.3).
+    detachOpenDocument(editor);
+    notices.show('notice.deletedOpen', { name: document.name });
+  }
+
+  /** The open document stays on the screen as a new document that is not saved (06-web 1.3). */
+  function detachOpenDocument(editor: EditorHandle): void {
+    const { key, name } = state.store;
     const snapshot = editor.snapshot();
-    state.store = deps.newStore(key, documentFileName(document.name, untitledName), {
-      kind: 'none',
-    });
+    state.store = deps.newStore(key, documentFileName(name, untitledName), { kind: 'none' });
     state.lastRevision = -1;
     editor.open({ store: state.store, text: null, restored: snapshot });
-    notices.show('notice.deletedOpen', { name: document.name });
+  }
+
+  async function clearDocuments(): Promise<{ ok: boolean; isOpenDetached: boolean }> {
+    const keys = (await db.documents()).map((document) => document.key);
+    if (state.store.kind === 'browser') {
+      keys.push(state.store.key);
+    }
+    // First, so a save that is still running does not bring its document back.
+    for (const key of keys) {
+      deletedKeys.add(key);
+    }
+    if (!(await db.clear('documents'))) {
+      for (const key of keys) {
+        deletedKeys.delete(key);
+      }
+      return { ok: false, isOpenDetached: false };
+    }
+    for (const entry of await db.recentFiles()) {
+      if (entry.source.kind === 'browser') {
+        await db.forgetRecent(entry.key);
+      }
+    }
+    state.recent = await db.recentFiles();
+    deps.registerRecent();
+    const { editor, store } = state;
+    if (editor === null || store.kind !== 'browser') {
+      return { ok: true, isOpenDetached: false };
+    }
+    detachOpenDocument(editor);
+    return { ok: true, isOpenDetached: true };
   }
 
   async function exportAllBrowserDocuments(): Promise<void> {
@@ -402,6 +443,7 @@ export function createBrowserDocuments(
     chooseSavePlace,
     writeBrowser,
     openBrowserDocument,
+    clearDocuments,
   };
 }
 

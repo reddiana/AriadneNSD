@@ -12,6 +12,7 @@ const databaseVersion = 2;
 const recentStore = 'recent';
 const backupStore = 'backups';
 const documentStore = 'documents';
+const storeOf = { recent: recentStore, backups: backupStore, documents: documentStore } as const;
 
 /** How a write of a browser document ended. `full`: the browser's storage quota is used up. */
 export type PutResult = 'ok' | 'full' | 'failed';
@@ -48,6 +49,8 @@ export type BrowserDb = {
   /** Changes only the name, in one step, so a save at the same time keeps its text. */
   readonly renameDocument: (key: string, name: string) => Promise<PutResult | 'missing'>;
   readonly deleteDocument: (key: string) => Promise<void>;
+  /** Removes everything of one kind. Says whether it worked: the user is told (UX BC1). */
+  readonly clear: (what: 'recent' | 'backups' | 'documents') => Promise<boolean>;
 };
 
 /**
@@ -140,6 +143,11 @@ export async function openBrowserDb(onError: (detail: string) => void): Promise<
       }
     },
     deleteDocument: (key) => guard('delete document', undefined, () => remove(documentStore, key)),
+    clear: (what) =>
+      guard(`clear ${what}`, false, async () => {
+        await commit(database, storeOf[what], (objects) => objects.clear());
+        return true;
+      }),
   };
 }
 
@@ -199,6 +207,20 @@ export function memoryDb(): BrowserDb {
     deleteDocument: (key) => {
       documents.delete(key);
       return Promise.resolve();
+    },
+    clear: (what) => {
+      switch (what) {
+        case 'recent':
+          recent = [];
+          break;
+        case 'backups':
+          backups.clear();
+          break;
+        case 'documents':
+          documents.clear();
+          break;
+      }
+      return Promise.resolve(true);
     },
   };
 }

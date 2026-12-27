@@ -25,7 +25,12 @@ function dropdownItems(entries: ReadonlyArray<MenuEntry>, text: Chrome['text']):
           kind: 'submenu',
           group: entry.group,
           title: text(`submenu.${entry.submenu}`),
-          items: entry.commands.map((command) => ({ kind: 'command', group: 0, command })),
+          // A command of another group than the submenu's first gets a line above it.
+          items: entry.commands.map((command) => ({
+            kind: 'command',
+            group: command.menu?.group ?? 0,
+            command,
+          })),
         },
   );
 }

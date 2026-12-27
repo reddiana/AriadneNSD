@@ -71,6 +71,10 @@ type FakeEditor = EditorHandle & {
     cancel: string | undefined;
     title: string | undefined;
   }[];
+  /** The modals with checkboxes (`select`), oldest first: what each offered. */
+  selected: Parameters<EditorHandle['select']>[1][];
+  /** What the next `select` answers. Cancel when empty. */
+  ticks: string[][];
   /** The modals with a text box (`prompt`), oldest first, with their options. */
   prompted: { message: string; value: string; options?: unknown }[];
   /** The text `save` and `saveAs` write. */
@@ -105,6 +109,8 @@ function fakeEditor(answer: boolean): FakeEditor {
   const prompts: (string | null)[] = [];
   const confirmed: FakeEditor['confirmed'] = [];
   const prompted: FakeEditor['prompted'] = [];
+  const selected: FakeEditor['selected'] = [];
+  const ticks: string[][] = [];
   const say = (message: unknown): string =>
     typeof message === 'string' ? message : (message as { key: string }).key;
   const editor: FakeEditor = {
@@ -117,6 +123,12 @@ function fakeEditor(answer: boolean): FakeEditor {
     prompts,
     confirmed,
     prompted,
+    selected,
+    ticks,
+    select: (_message, checks) => {
+      selected.push(checks);
+      return Promise.resolve(ticks.shift() ?? null);
+    },
     notify: (message, kind = 'notice') => {
       levels.push(shownLevels[kind]);
       notices.push(typeof message === 'string' ? message : message.key);
@@ -1314,6 +1326,47 @@ describe('web shell: share links and view mode (R-WEB-05, R-WEB-06)', () => {
     expect(editor.opened.length).toBe(opened);
   });
 
+  it('T-3730 · QA-21 · R-WEB-11: a link or a pasted model that would draw too much is not opened, and says so', async () => {
+    const { shell, editor } = setup();
+    await shell.start(editor);
+    const opened = editor.opened.length;
+    const large = JSON.parse(model) as object;
+    const blocks = Array.from({ length: 20_001 }, (_, index) => ({
+      id: `b${String(index + 1)}`,
+      kind: 'process',
+      text: '',
+    }));
+    const value = { ...large, diagrams: [{ id: 'd1', body: blocks }] };
+    const packed = toBase64Url(
+      new TextEncoder().encode(JSON.stringify({ name: 'x', model: value })),
+    );
+    // Uncompressed it is longer than a link may be, so it is packed as the app packs it.
+    expect(packed.length).toBeGreaterThan(1024 * 1024);
+    await shell.openShareLink(
+      await writeShareLink(JSON.stringify(value), 'x.ns.svg', browserDeflate()),
+    );
+    expect(editor.confirmed.at(-1)?.message).toMatch(
+      /^This share link is too large to open\.\nReason: the diagram has more than 20000 blocks/,
+    );
+    await shell.pastedDocument.open(JSON.stringify(value));
+    expect(editor.confirmed.at(-1)?.message).toMatch(/^This model JSON is too large to open\./);
+    expect(editor.opened.length).toBe(opened);
+  });
+
+  it('T-3731 · QA-21: a link whose document cannot be drawn does not stop the start', async () => {
+    const { shell, editor } = setup();
+    const heard: boolean[] = [];
+    shell.onViewMode((isViewing) => heard.push(isViewing));
+    editor.open = () => {
+      throw new RangeError('Maximum call stack size exceeded');
+    };
+    await shell.start(editor, await link());
+    expect(editor.confirmed.at(-1)?.message).toMatch(/cannot be opened\.\nReason: RangeError/);
+    expect(shell.isViewing()).toBe(false);
+    expect(heard.at(-1)).toBe(false);
+    expect(editor.status().readOnly).toBe(false);
+  });
+
   it('T-0900: a link opened later asks before it replaces an edited new document, then shows view mode', async () => {
     const { shell, editor } = setup();
     await shell.start(editor);
@@ -1613,6 +1666,124 @@ describe('web shell: documents in this browser (R-WEB-09)', () => {
     await shell.places.remove('b1');
     await shell.places.remove('missing');
     expect(await db.documents()).toHaveLength(1);
+  });
+
+  it('T-3740 · UX BC1: Clear Recent Files empties the list and keeps files, documents and backups', async () => {
+    const db = memoryDb();
+    await db.putDocument(browserDocument('b1', 'Merge Sort'));
+    const { shell, editor, placeAnswers } = setup({ db, confirm: false });
+    await shell.start(editor);
+    const clear = () => editor.commands.specs.get('file.clearRecent');
+    expect(clear()?.when({})).toBe('No recent files');
+    placeAnswers.push({ kind: 'open', key: 'b1' });
+    await shell.openFromPicker();
+    await db.putBackup({ key: 'x', name: 'X', snapshot: '{}', savedAt: 1 });
+    expect(clear()?.when({})).toBe(true);
+    await clear()?.run({}, undefined);
+    expect(await db.recentFiles()).toEqual([]);
+    expect(editor.commands.specs.has('file.recent.1')).toBe(false);
+    expect(editor.commands.specs.has('file.recent.empty')).toBe(true);
+    expect(await db.documents()).toHaveLength(1);
+    expect(await db.backups()).toHaveLength(1);
+    expect(editor.notices.at(-1)).toBe('The list of recent files is empty now.');
+  });
+
+  it('T-3741 · UX BC1: Clear Data offers everything, the documents not ticked, and cancel removes nothing', async () => {
+    const db = memoryDb();
+    await db.putDocument(browserDocument('b1', 'Merge Sort'));
+    const { shell, editor, settings, clock } = setup({ db });
+    await shell.start(editor);
+    settings.set('web.placeSide', 'browser');
+    editor.edit();
+    await editor.commands.specs.get('file.clearData')?.run({}, undefined);
+    expect(editor.selected[0]?.map(({ id, detail, isChecked }) => [id, detail, isChecked])).toEqual(
+      [
+        ['recent', '0', true],
+        ['backups', '1', true],
+        ['settings', undefined, true],
+        ['documents', '1', false],
+      ],
+    );
+    clock.advance(1000);
+    expect(await db.backups()).toHaveLength(1);
+    expect(await db.documents()).toHaveLength(1);
+    expect(settings.get('web.placeSide')).toBe('browser');
+  });
+
+  it('T-3742 · UX BC1: removes what is ticked; the open browser document stays as a new one and leaves no backup', async () => {
+    const db = memoryDb();
+    await db.putDocument(browserDocument('b1', 'Merge Sort'));
+    await db.putDocument(browserDocument('b2', 'Quick Sort'));
+    const { shell, editor, settings, placeAnswers, clock } = setup({ db });
+    await shell.start(editor);
+    placeAnswers.push({ kind: 'open', key: 'b1' });
+    await shell.openFromPicker();
+    editor.edit();
+    editor.ticks.push(['recent', 'backups', 'settings', 'documents']);
+    await editor.commands.specs.get('file.clearData')?.run({}, undefined);
+    const last = editor.opened.at(-1);
+    expect(last?.restored).toBe('{"snapshot":true}');
+    expect(last?.store.kind).toBe('new');
+    // Leaving the page writes nothing back, and auto save does not either.
+    clock.advance(autosaveDelay * 2);
+    shell.suspend();
+    await settle();
+    expect(await db.documents()).toEqual([]);
+    expect(await db.recentFiles()).toEqual([]);
+    expect(await db.backups()).toEqual([]);
+    expect(settings.get(placeSideKey)).toBeUndefined();
+    expect(editor.notices.at(-1)).toBe(
+      'Removed from this browser: Recent files, Backups of work that is not saved, Preferences, Documents saved in this browser. The diagram on the screen is now a new document that is not saved.',
+    );
+    expect(editor.levels.at(-1)).toBe('info');
+    // The next edit is kept again.
+    editor.edit();
+    clock.advance(1000);
+    await settle();
+    expect(await db.backups()).toHaveLength(1);
+  });
+
+  it('T-3743 · UX BC1: only the documents: their recent entries go, other recent files and backups stay', async () => {
+    const db = memoryDb();
+    await db.putDocument(browserDocument('b1', 'Merge Sort'));
+    await db.touchRecent({ key: 'b1', name: 'Merge Sort', usedAt: 1, source: { kind: 'browser' } });
+    await db.touchRecent({
+      key: 'f1',
+      name: 'a.ns.svg',
+      usedAt: 2,
+      source: { kind: 'copy', text: savedFile },
+    });
+    const { shell, editor } = setup({ db });
+    await shell.start(editor);
+    await db.putBackup({ key: 'f1', name: 'a.ns.svg', snapshot: '{}', savedAt: 1 });
+    editor.ticks.push(['documents']);
+    await editor.commands.specs.get('file.clearData')?.run({}, undefined);
+    expect(await db.documents()).toEqual([]);
+    expect((await db.recentFiles()).map((entry) => entry.key)).toEqual(['f1']);
+    expect(await db.backups()).toHaveLength(1);
+    expect(editor.notices.at(-1)).toBe(
+      'Removed from this browser: Documents saved in this browser.',
+    );
+  });
+
+  it('T-3744 · UX BC1: says what could not be removed, and the documents can still be saved', async () => {
+    const base = memoryDb();
+    const db: BrowserDb = { ...base, clear: () => Promise.resolve(false) };
+    await db.putDocument(browserDocument('b1', 'Merge Sort'));
+    const { shell, editor, placeAnswers } = setup({ db });
+    await shell.start(editor);
+    placeAnswers.push({ kind: 'open', key: 'b1' });
+    await shell.openFromPicker();
+    editor.ticks.push(['settings', 'documents']);
+    await editor.commands.specs.get('file.clearData')?.run({}, undefined);
+    expect(editor.notices.at(-1)).toBe(
+      'Removed from this browser: Preferences. Could not remove: Documents saved in this browser. Clear this site’s data in the browser’s settings.',
+    );
+    expect(editor.levels.at(-1)).toBe('warn');
+    editor.edit();
+    expect(await editor.save()).toMatchObject({ ok: true });
+    await editor.commands.specs.get('file.clearRecent')?.run({}, undefined);
+    expect(editor.notices.at(-1)).toContain('Could not remove: Recent files.');
   });
 
   it('T-0951 · UX BS3: exports one document to a file of its name', async () => {

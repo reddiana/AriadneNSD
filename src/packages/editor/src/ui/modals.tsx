@@ -365,6 +365,11 @@ export function WhatsNewModal({ onClose }: { readonly onClose: () => void }): Re
 export function DialogModal({ dialog }: { readonly dialog: Dialog }): ReactElement {
   const { format, text } = useChrome();
   const [value, setValue] = useState(dialog.input ?? '');
+  const { checks } = dialog;
+  const [checked, setChecked] = useState<ReadonlyArray<string>>(
+    () => checks?.filter((check) => check.isChecked).map((check) => check.id) ?? [],
+  );
+  const firstCheckRef = useRef<HTMLInputElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
@@ -373,11 +378,18 @@ export function DialogModal({ dialog }: { readonly dialog: Dialog }): ReactEleme
     if (field) {
       field.focus();
       field.select();
+    } else if (firstCheckRef.current) {
+      firstCheckRef.current.focus();
     } else {
       confirmRef.current?.focus();
     }
   }, []);
   const accept = (): void => {
+    if (checks !== undefined) {
+      // Enter in a checkbox submits too: nothing ticked is not an answer.
+      if (checked.length > 0) dialog.answerChecks?.(checked);
+      return;
+    }
     dialog.answer(dialog.input === null ? '' : value);
   };
   const cancel = (): void => {
@@ -398,6 +410,28 @@ export function DialogModal({ dialog }: { readonly dialog: Dialog }): ReactEleme
         }}
       >
         <p>{format(dialog.message)}</p>
+        {checks !== undefined && (
+          <div className="ans-dialog-checks">
+            {checks.map((check, index) => (
+              <label key={check.id}>
+                <input
+                  type="checkbox"
+                  ref={index === 0 ? firstCheckRef : undefined}
+                  checked={checked.includes(check.id)}
+                  onChange={(event) => {
+                    const isTicked = event.target.checked;
+                    setChecked((ids) =>
+                      isTicked ? [...ids, check.id] : ids.filter((id) => id !== check.id),
+                    );
+                  }}
+                />
+                <span>{format(check.title)}</span>
+                {check.detail !== undefined && <span>{format(check.detail)}</span>}
+                {check.warning !== undefined && <small>{format(check.warning)}</small>}
+              </label>
+            ))}
+          </div>
+        )}
         {dialog.input !== null && dialog.isMultiline === true && (
           // Several lines (UX JP3): Enter adds a line, Ctrl+Enter answers.
           <textarea
@@ -452,7 +486,12 @@ export function DialogModal({ dialog }: { readonly dialog: Dialog }): ReactEleme
               {format(dialog.second)}
             </button>
           )}
-          <button type="submit" ref={confirmRef} data-default="true">
+          <button
+            type="submit"
+            ref={confirmRef}
+            data-default="true"
+            disabled={checks !== undefined && checked.length === 0}
+          >
             {format(dialog.confirm)}
           </button>
         </div>

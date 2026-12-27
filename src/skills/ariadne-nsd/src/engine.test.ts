@@ -69,6 +69,23 @@ describe('the share link', () => {
   });
 });
 
+describe('a diagram the app does not open from a link', () => {
+  it('T-3733 · R-SKILL-01 · QA-21: gets no link, and the reason', async () => {
+    const value = JSON.parse(maxModel) as object;
+    const body = Array.from({ length: 20_000 }, (_, index) => ({
+      id: `b${String(index + 1)}`,
+      kind: 'process',
+      text: '',
+    }));
+    const made = await makeLink(
+      loaded(JSON.stringify({ ...value, diagrams: [{ id: 'd1', body }] })),
+      'many.ns.svg',
+    );
+    expect(made).toMatchObject({ ok: false });
+    expect(!made.ok && made.detail).toContain('more than 20000 blocks');
+  });
+});
+
 describe('reading what the user gives', () => {
   it('T-1461 · R-SKILL-01: reads model JSON, an envelope, every link packing and a saved file to the same model', async () => {
     const expected = modelText(loaded(maxModel));

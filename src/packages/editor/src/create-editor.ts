@@ -17,6 +17,7 @@ import type {
   CommandContext,
   ContextMenuRequest,
   Dialog,
+  DialogCheck,
   DocStatus,
   DocumentStore,
   EditorHandle,
@@ -242,9 +243,15 @@ export function createEditor(options: EditorOptions): EditorHandle {
   let nextDialogId = 1;
   /**
    * The answer of a dialog: the text (`''` for a question), the third or fourth button, cancelled
-   * (`null`), or `'unanswered'`: Esc, another dialog replaced it, or the editor closed.
+   * (`null`), or `'unanswered'`: Esc, another dialog replaced it, or the editor closed. `checked`:
+   * the ticked checkboxes of a dialog that has them.
    */
-  type Answer = { readonly text: string } | 'other' | 'second' | 'unanswered' | null;
+  type Answer =
+    | { readonly text: string; readonly checked?: ReadonlyArray<string> }
+    | 'other'
+    | 'second'
+    | 'unanswered'
+    | null;
   const ask = (
     message: Message,
     input: string | null,
@@ -255,6 +262,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
       readonly cancel?: Message;
       readonly title?: Message;
       readonly isMultiline?: boolean;
+      readonly checks?: ReadonlyArray<DialogCheck>;
     },
   ): Promise<Answer> => {
     endUnanswered();
@@ -281,6 +289,14 @@ export function createEditor(options: EditorOptions): EditorHandle {
         other: buttons.other ?? null,
         ...(buttons.title === undefined ? {} : { title: buttons.title }),
         ...(buttons.isMultiline === true ? { isMultiline: true } : {}),
+        ...(buttons.checks === undefined
+          ? {}
+          : {
+              checks: buttons.checks,
+              answerChecks: (checked) => {
+                close({ text: '', checked });
+              },
+            }),
         answer: (value) => {
           close(value === null ? null : { text: value });
         },
@@ -656,6 +672,10 @@ export function createEditor(options: EditorOptions): EditorHandle {
     prompt: async (value, initial, promptOptions = {}) => {
       const answer = await ask(value, initial, promptOptions);
       return answer === null || typeof answer === 'string' ? null : answer.text;
+    },
+    select: async (value, checks, buttons = {}) => {
+      const answer = await ask(value, null, { ...buttons, checks });
+      return answer === null || typeof answer === 'string' ? null : (answer.checked ?? null);
     },
     interaction: () => view?.interaction() ?? { kind: 'select' },
     openOverlay: (overlay, close) => {

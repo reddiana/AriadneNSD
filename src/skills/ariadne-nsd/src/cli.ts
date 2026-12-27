@@ -11,6 +11,7 @@ import {
   modelText,
   readSource,
   saveFile,
+  saveName,
   summary,
 } from './engine';
 
@@ -19,6 +20,8 @@ export type Io = {
   readonly readFile: (path: string) => Promise<string>;
   readonly readStdin: () => Promise<string>;
   readonly writeFile: (path: string, text: string) => Promise<void>;
+  /** Writes a file that is not there yet. `false`, and nothing written, when the path is taken. */
+  readonly writeNewFile: (path: string, text: string) => Promise<boolean>;
   readonly out: (text: string) => void;
   readonly err: (text: string) => void;
   readonly fonts: () => Promise<SaveFonts>;
@@ -40,7 +43,8 @@ Commands:
   link [input]             Print the share link the app makes (File › Copy Share Link).
   save [input] [-o file]   Write the saved file (.ns.svg) the app writes (File › Save).
                            Without -o: the envelope's or --name's name, else the
-                           first Method's name + .ns.svg.
+                           first Method's name + .ns.svg, in this folder, and a
+                           file already there is kept (name it with -o to replace it).
   read [input]             Print the model JSON (as the app writes it).
                            --envelope prints {"name", "model"} instead.
 
@@ -134,6 +138,8 @@ const hints: Readonly<Record<string, string>> = {
     'This SVG holds no AriadneNSD model: it is a picture (for example File › Export › SVG), not a saved document.',
   prototype: 'This file was written by the prototype (format version 0) and cannot be opened.',
   newerVersion: 'This was written by a newer AriadneNSD; this script cannot read it.',
+  exists: 'Nothing was written. To replace that file, or to write another, name the file with -o.',
+  output: 'Nothing was saved. Check the path and run save again.',
   link: 'The share link does not read: it may be cut off or changed. Ask for the whole link, or for the saved file.',
 };
 
@@ -202,7 +208,7 @@ export async function run(args: ReadonlyArray<string>, io: Io): Promise<number> 
           io,
           options,
           'tooLong',
-          `the link would be ${String(made.length)} characters, longer than the app opens. Give the user the saved file instead (save).`,
+          `${made.detail}. Give the user the saved file instead (save).`,
         );
       }
       if (options.isJson) {
@@ -218,9 +224,17 @@ export async function run(args: ReadonlyArray<string>, io: Io): Promise<number> 
       return 0;
     }
     case 'save': {
-      const path = options.out ?? name;
+      const path = options.out ?? saveName(name);
       const text = saveFile(loaded, await io.fonts());
-      await io.writeFile(path, text);
+      try {
+        if (options.out !== null) {
+          await io.writeFile(path, text);
+        } else if (!(await io.writeNewFile(path, text))) {
+          return fail(io, options, 'exists', `${path} is already there`);
+        }
+      } catch (error) {
+        return fail(io, options, 'output', `cannot write ${path}: ${String(error)}`);
+      }
       const bytes = new TextEncoder().encode(text).length;
       if (options.isJson) {
         io.out(`${JSON.stringify({ ok: true, path, bytes })}\n`);

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M122 · 이 브라우저에 남은 것 지우기</title>
+<meta name="claude:search" content="NS 다이어그램 편집기가 브라우저에 남긴 것(최근 파일, 백업, 설정, 저장한 문서)을 지우는 메뉴와 창의 시안. 세 물음마다 두 안을 화면 그림으로 견주고, 지우기 창은 눌러 볼 수 있다. Clear browser data design study.">
+<style>
+:root{--ink:#222;--sub:#666;--line:#d5d5d0;--accent:#2f62c9;--soft:#e8effc;--warn:#b45309}
+*{box-sizing:border-box}
+body{font:15px/1.65 system-ui,"Malgun Gothic",sans-serif;margin:0 auto;max-width:1040px;padding:24px 16px 64px;background:#f7f7f5;color:var(--ink)}
+h1{font-size:22px;margin:0 0 8px}h2{font-size:18px;margin:40px 0 4px}h3{font-size:15px;margin:0 0 8px}
+p{margin:4px 0 12px}.sub{color:var(--sub)}
+.row{display:flex;gap:20px;flex-wrap:wrap}.opt{flex:1 1 440px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.opt.rec{border-color:var(--accent)}.tag{font-size:12px;color:#fff;background:var(--accent);border-radius:4px;padding:1px 6px;margin-left:6px}
+.app{position:relative;border:1px solid var(--line);border-radius:8px;height:372px;background:#fbfbfa;overflow:hidden;font-size:13px;line-height:18px}
+.bar{height:32px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;gap:14px;padding:0 12px}.bar b{background:var(--soft);padding:3px 8px;border-radius:4px;font-weight:400}
+.menu{position:absolute;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 4px 14px #0002;padding:4px 0;min-width:216px}
+.menu div{padding:4px 12px;display:flex;justify-content:space-between;gap:16px;white-space:nowrap}.menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.menu .new{background:var(--soft);outline:2px solid var(--accent);outline-offset:-2px}.menu .on{background:#eee}.key{color:var(--sub)}
+.modal{position:absolute;inset:0;background:#0003;display:grid;place-items:center}
+.box{background:#fff;border-radius:10px;box-shadow:0 8px 30px #0003;padding:16px;width:min(410px,94%)}.box h4{margin:0 0 8px;font-size:15px}
+.box label{display:grid;grid-template-columns:20px 1fr auto;gap:6px;padding:6px 0;border-top:1px solid #eee}.box label small{grid-column:2/4;font-size:12px}
+.box input{margin:2px 0 0}.btns{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+button{font:inherit;padding:4px 12px;border:1px solid #bbb;border-radius:6px;background:#fff;cursor:pointer}button.go{background:var(--accent);border-color:var(--accent);color:#fff}button:disabled{opacity:.45;cursor:default}
+.warn{color:var(--warn)}.status{position:absolute;bottom:0;left:0;right:0;border-top:1px solid var(--line);background:#fff;padding:4px 12px}
+ul{margin:8px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<h1>M122 · 이 브라우저에 남은 것 지우기</h1>
+<p>학교나 회사의 함께 쓰는 PC에서 다이어그램을 그린 뒤, 앱 안에서 흔적을 지우는 기능입니다. 지금은 브라우저의 "사이트 데이터 삭제"로만 지울 수 있습니다.</p>
+<p class="sub">이 브라우저에 남는 것은 네 가지입니다: 이 브라우저에 저장한 문서, 저장하지 않은 작업의 로컬 백업, 최근 파일(Firefox · Safari는 연 파일의 사본도), 환경 설정. 파란 테두리가 새로 생기는 곳입니다.</p>
+
+<h2>Q1. 최근 파일의 목록을 지우는 자리</h2>
+<div class="row">
+<div class="opt rec"><h3>1번. 최근 파일 ▸ 의 맨 아래<span class="tag">추천</span></h3>
+<div class="app"><div class="bar"><b>파일</b><span>편집</span><span>보기</span></div>
+<div class="menu" style="left:8px;top:34px"><div>새로</div><div>열기…</div><div>붙여넣은 JSON으로 열기…</div><div class="on"><span>최근 파일</span><span>▸</span></div><hr><div><span>저장</span><span class="key">Ctrl+S</span></div><div>다른 이름으로 저장…</div></div>
+<div class="menu" style="left:226px;top:106px"><div>병합 정렬.ns.svg</div><div>로그인 흐름.ns.svg (브라우저)</div><div>과제 3.ns.svg (브라우저 사본)</div><hr><div class="new">최근 파일 목록 지우기</div></div></div>
+<ul><li>VS Code · Office처럼 목록이 있는 그 자리에 있어 찾기 쉽습니다.</li><li>확인 없이 바로 지웁니다. 파일과 브라우저 문서는 그대로이고 목록만 비웁니다.</li></ul></div>
+<div class="opt"><h3>2번. 따로 두지 않음</h3>
+<div class="app"><div class="bar"><b>파일</b><span>편집</span><span>보기</span></div>
+<div class="menu" style="left:8px;top:34px"><div>새로</div><div>열기…</div><div>붙여넣은 JSON으로 열기…</div><div class="on"><span>최근 파일</span><span>▸</span></div><hr><div><span>저장</span><span class="key">Ctrl+S</span></div><div>다른 이름으로 저장…</div></div>
+<div class="menu" style="left:226px;top:106px"><div>병합 정렬.ns.svg</div><div>로그인 흐름.ns.svg (브라우저)</div><div>과제 3.ns.svg (브라우저 사본)</div></div></div>
+<ul><li>메뉴가 짧습니다. 목록은 Q2의 창에서만 지웁니다.</li></ul></div>
+</div>
+
+<h2>Q2. 모두 지우는 명령의 자리</h2>
+<div class="row">
+<div class="opt rec"><h3>1번. 파일 메뉴의 맨 아래<span class="tag">추천</span></h3>
+<div class="app"><div class="bar"><b>파일</b><span>편집</span><span>보기</span></div>
+<div class="menu" style="left:8px;top:34px"><div>새로</div><div>열기…</div><div><span>최근 파일</span><span>▸</span></div><hr><div><span>저장</span><span class="key">Ctrl+S</span></div><div>다른 이름으로 저장…</div><hr><div><span>내보내기</span><span>▸</span></div><div>공유 링크 복사</div><hr><div>환경 설정…</div><div class="new">이 브라우저에 남은 것 지우기…</div></div></div>
+<ul><li>자리를 뜨기 전에 메뉴에서 바로 보입니다. 커맨드 팔레트에서도 찾습니다.</li></ul></div>
+<div class="opt"><h3>2번. 환경 설정 창의 아래</h3>
+<div class="app"><div class="bar"><span>파일</span><span>편집</span><span>보기</span></div>
+<div class="modal"><div class="box"><h4>환경 설정</h4><p class="sub" style="margin:0 0 8px">나에게만, 이 브라우저에 남습니다.</p><label style="grid-template-columns:1fr auto"><span>자동 저장</span><span>켬</span></label><label style="grid-template-columns:1fr auto"><span>화면 테마</span><span>시스템과 같게</span></label><label style="grid-template-columns:1fr auto"><span>화면 언어</span><span>한국어</span></label>
+<div class="btns" style="justify-content:space-between"><button style="outline:2px solid var(--accent)">이 브라우저에 남은 것 지우기…</button><button>닫기</button></div></div></div></div>
+<ul><li>메뉴가 길어지지 않지만, 있는 줄 모르고 지나치기 쉽습니다.</li></ul></div>
+</div>
+
+<h2>Q3. 지우기 전에 묻는 창</h2>
+<p class="sub">직접 눌러 보세요. 창을 닫으면 잠시 뒤 다시 열립니다.</p>
+<div class="row">
+<div class="opt rec"><h3>1번. 무엇을 지울지 고르기<span class="tag">추천</span></h3>
+<div class="app" id="a"><div class="bar"><span>파일</span><span>편집</span><span>보기</span></div><div class="status"></div>
+<div class="modal"><div class="box"><h4>이 브라우저에 남은 것 지우기</h4>
+<label><input type="checkbox" checked><span>최근 파일</span><span>3개</span></label>
+<label><input type="checkbox" checked><span>저장하지 않은 작업의 백업</span><span>2개</span></label>
+<label><input type="checkbox" checked><span>환경 설정</span><span></span></label>
+<label><input type="checkbox" data-doc><span>이 브라우저에 저장한 문서</span><span>4개</span><small class="warn">다른 곳에 사본이 없으면 되돌릴 수 없습니다.</small></label>
+<div class="btns"><button data-x>취소</button><button class="go">지우기</button></div></div></div></div>
+<ul><li>저장한 문서만 처음에 꺼져 있습니다. 되돌릴 수 없는 것을 실수로 잃지 않게 합니다.</li><li>지금 화면의 다이어그램은 남습니다. 이 브라우저에 저장한 문서를 지우면 화면의 것은 저장하지 않은 새 문서가 됩니다.</li></ul></div>
+<div class="opt"><h3>2번. 한 번에 모두</h3>
+<div class="app" id="b"><div class="bar"><span>파일</span><span>편집</span><span>보기</span></div><div class="status"></div>
+<div class="modal"><div class="box"><h4>이 브라우저에 남은 것 지우기</h4><p>최근 파일 3개, 저장하지 않은 작업의 백업 2개, 이 브라우저에 저장한 문서 4개, 환경 설정을 모두 지울까요? <span class="warn">되돌릴 수 없습니다.</span></p>
+<div class="btns"><button data-x>취소</button><button class="go">모두 지우기</button></div></div></div></div>
+<ul><li>한 번에 끝납니다. 문서는 남기고 나머지만 지울 수는 없습니다.</li></ul></div>
+</div>
+<footer data-license-note style="max-width:1240px;margin:32px auto 0;padding:14px 20px 40px;font-size:13px;line-height:1.6;opacity:.8;border-top:1px solid currentColor">이 페이지는 <a href="https://github.com/reddiana/AriadneNSD" style="color:inherit">AriadneNSD</a>의 시안입니다. 글과 그림은 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" style="color:inherit">CC BY 4.0</a>으로 공개합니다. 출처를 "AriadneNSD (https://github.com/reddiana/AriadneNSD)"로 밝히면 옮기거나 고쳐 쓸 수 있습니다. <span lang="en">A design study from the AriadneNSD project. Text and figures are licensed under CC BY 4.0.</span></footer>
+<script>
+for (const id of ['a', 'b']) {
+  const app = document.getElementById(id), modal = app.querySelector('.modal'), go = app.querySelector('.go'), status = app.querySelector('.status');
+  const boxes = [...app.querySelectorAll('input')];
+  const close = (text) => { modal.style.display = 'none'; status.textContent = text; setTimeout(() => { modal.style.display = ''; status.textContent = ''; }, 1800); };
+  for (const box of boxes) box.addEventListener('change', () => { go.disabled = !boxes.some((each) => each.checked); });
+  app.querySelector('[data-x]').addEventListener('click', () => close(''));
+  go.addEventListener('click', () => close('이 브라우저에 남은 것을 지웠습니다.'));
+}
+</script>
+</body>
+</html>

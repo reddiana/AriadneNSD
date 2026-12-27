@@ -80,6 +80,7 @@ export const english = {
   'paste.notDocument': 'This text is not an AriadneNSD document (model JSON or share link).',
   'paste.newerVersion':
     'This document was made by a newer version of AriadneNSD. Reload the page to open it.',
+  'paste.tooLarge': 'This model JSON is too large to open.',
   'paste.damaged': 'This model JSON is damaged and cannot be opened.',
   'notice.pasteReasonCopied': 'Copied the reason. Paste it to the AI that wrote the text.',
   'paste.failed':
@@ -101,6 +102,22 @@ export const english = {
   'choice.replace': 'Replace',
   'choice.delete': 'Delete',
   'choice.saveInBrowser': 'Save in Browser',
+  'command.clearRecent': 'Clear Recent Files',
+  'command.clearData': 'Clear Data in This Browser…',
+  'clear.title': 'Clear Data in This Browser',
+  'clear.message': 'Choose what to remove from this browser. The diagram on the screen stays.',
+  'clear.recent': 'Recent files',
+  'clear.backups': 'Backups of work that is not saved',
+  'clear.settings': 'Preferences',
+  'clear.documents': 'Documents saved in this browser',
+  'clear.documentsWarning': 'They cannot be restored unless you have a copy elsewhere.',
+  'clear.count': '{count}',
+  'choice.clear': 'Clear',
+  'notice.recentCleared': 'The list of recent files is empty now.',
+  'notice.dataCleared': 'Removed from this browser: {items}.',
+  'notice.openIsNew': 'The diagram on the screen is now a new document that is not saved.',
+  'warning.clearFailed':
+    'Could not remove: {items}. Clear this site’s data in the browser’s settings.',
 } as const;
 
 /** The key of a shell screen string. */

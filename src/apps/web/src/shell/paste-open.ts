@@ -9,6 +9,7 @@ import { readPastedDocument, recognizePastedDocument } from '../files/pasted-doc
 import type { Opening } from './opening';
 import type { NewStore, ShellContext } from './shell-context';
 import type { ShareView, SharedDocument } from './share-view';
+import { isTooLargeToOpen, tooLargeDetail } from './share-view';
 
 export type PasteOpenDeps = Pick<ShareView, 'readShared' | 'explainLinkFailure'> &
   Pick<Opening, 'switchTo' | 'mayLeave'> & {
@@ -53,8 +54,13 @@ export function createPasteOpen(ctx: ShellContext, deps: PasteOpenDeps): PasteOp
       );
       return null;
     }
+    const { doc } = parsed.value;
+    if (isTooLargeToOpen(doc)) {
+      await deps.explainLinkFailure('paste.tooLarge', 'tooLarge', tooLargeDetail, 'paste');
+      return null;
+    }
     const name = read.pasted.kind === 'envelope' ? read.pasted.name : '';
-    return { doc: parsed.value.doc, name: documentFileName(name, text('file.untitled')) };
+    return { doc, name: documentFileName(name, text('file.untitled')) };
   }
 
   /**

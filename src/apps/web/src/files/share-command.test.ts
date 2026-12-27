@@ -1,7 +1,7 @@
 // The "Copy Share Link" command (R-WEB-05): what is copied and what the user is told, for a
 // short link, a long one, one too long for a link, and a clipboard that refuses.
 
-import { createDoc, serializeModelJson } from '@ariadne-nsd/core';
+import { createDoc, maxDrawnSize, serializeModelJson } from '@ariadne-nsd/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { EditorHandle } from '../editor-contract';
@@ -104,6 +104,21 @@ describe('copy share link command', () => {
     expect(copied).toEqual([]);
     expect(notices).toHaveLength(1);
     expect(notices[0]).toMatch(/^warn: This diagram is too large for a link \(\d+\.\d KB\)/);
+  });
+
+  it('T-3732 · QA-21: does not copy a link the app would not open for its many blocks', async () => {
+    const value = JSON.parse(model) as object;
+    const body = Array.from({ length: maxDrawnSize }, (_, index) => ({
+      id: `b${String(index + 1)}`,
+      kind: 'process',
+      text: '',
+    }));
+    const { done, notices, copied } = run({
+      snapshot: () => JSON.stringify({ ...value, diagrams: [{ id: 'd1', body }] }),
+    });
+    await done;
+    expect(copied).toEqual([]);
+    expect(notices[0]).toMatch(/^warn: This diagram is too large for a link/);
   });
 
   it('T-0905: shows the link in a modal to copy by hand when the clipboard refuses', async () => {

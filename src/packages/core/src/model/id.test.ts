@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { contentIds, createIdGenerator, parseId } from './id';
+import { contentIds, createIdGenerator, isIdOf, maxIdNumber, parseId } from './id';
 import type { Block, Content, Seq } from './types';
 
 const seq = (...blocks: Block[]): Seq => ({ blocks, folds: [] });
@@ -54,6 +54,22 @@ describe('ids', () => {
 
   it('T-0188: does not reuse ids passed in alsoAvoid', () => {
     expect(createIdGenerator(sample, ['b20']).next('block')).toBe('b21');
+  });
+
+  it('T-3719: 01-model 1.7: after the largest number an id may have, the smallest free one is used', () => {
+    const last = `b${String(maxIdNumber)}`;
+    const ids = createIdGenerator(sample, [last, 'b2']);
+    // The sample has b1, b3, b4 and b7.
+    expect([1, 2, 3, 4].map(() => ids.next('block'))).toEqual(['b5', 'b6', 'b8', 'b9']);
+    expect(ids.next('branch')).toBe('r5');
+    expect(createIdGenerator(sample, [`b${String(maxIdNumber - 1)}`]).next('block')).toBe(last);
+  });
+
+  it('T-3720: 01-file-format 3.3: an id is its prefix and a number of at most 15 digits', () => {
+    expect(isIdOf('b', `b${String(maxIdNumber)}`)).toBe(true);
+    for (const wrong of ['b0', 'b01', 'b', 'd1', 'b1\n', `b1${'0'.repeat(15)}`]) {
+      expect(isIdOf('b', wrong)).toBe(false);
+    }
   });
 
   it('T-0189: parses ids and rejects other forms', () => {

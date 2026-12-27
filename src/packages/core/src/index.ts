@@ -180,6 +180,7 @@ export { renderDoc, savedDrawing, untimed } from './render/render-doc';
 // Invariants and editing commands (01-model 3, 4).
 export type { Violation } from './model/invariants';
 export { assertInvariants, checkInvariants } from './model/invariants';
+export { contentSize, maxDrawnSize } from './layout/drawn-size';
 export type {
   Clip,
   Command,

@@ -484,6 +484,25 @@ describe('a document pasted as text (R-WEB-11)', () => {
     void handle.prompt('File name:', 'a.ns.svg');
     expect(handle.chromeState().dialog).not.toHaveProperty('isMultiline');
   });
+
+  it('T-3734 · UX BC1: select resolves the ticked ids, or null when cancelled', async () => {
+    const { handle } = make();
+    const checks = [
+      { id: 'a', title: 'A', detail: '3', isChecked: true },
+      { id: 'b', title: 'B', isChecked: false },
+    ];
+    const answer = handle.select('Which?', checks, { title: 'Clear', confirm: 'Do it' });
+    expect(handle.chromeState().dialog).toMatchObject({ title: 'Clear', confirm: 'Do it', checks });
+    handle.chromeState().dialog?.answerChecks?.(['b']);
+    expect(await answer).toEqual(['b']);
+    expect(handle.chromeState().dialog).toBeNull();
+    const cancelled = handle.select('Which?', checks);
+    handle.chromeState().dialog?.answer(null);
+    expect(await cancelled).toBeNull();
+    const closed = handle.select('Which?', checks);
+    handle.chromeState().dialog?.dismiss();
+    expect(await closed).toBeNull();
+  });
 });
 
 describe('the header shape (R-LAY-10, UX HS1)', () => {

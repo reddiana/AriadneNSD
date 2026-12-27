@@ -89,6 +89,7 @@ export const german: Record<ShellMessageKey, string> = {
   'paste.notDocument': 'Dieser Text ist kein AriadneNSD-Dokument (Modell-JSON oder Freigabelink).',
   'paste.newerVersion':
     'Dieses Dokument wurde mit einer neueren Version von AriadneNSD erstellt. Laden Sie die Seite neu, um es zu öffnen.',
+  'paste.tooLarge': 'Dieses Modell-JSON ist zu groß zum Öffnen.',
   'paste.damaged': 'Dieses Modell-JSON ist beschädigt und lässt sich nicht öffnen.',
   'notice.pasteReasonCopied':
     'Grund kopiert. Fügen Sie ihn bei der KI ein, die den Text geschrieben hat.',
@@ -112,4 +113,23 @@ export const german: Record<ShellMessageKey, string> = {
   'choice.replace': 'Ersetzen',
   'choice.delete': 'Löschen',
   'choice.saveInBrowser': 'Im Browser speichern',
+  'command.clearRecent': 'Liste der zuletzt verwendeten Dateien leeren',
+  'command.clearData': 'Daten in diesem Browser löschen…',
+  'clear.title': 'Daten in diesem Browser löschen',
+  'clear.message':
+    'Wählen Sie, was aus diesem Browser gelöscht werden soll. Das Diagramm auf dem Bildschirm bleibt.',
+  'clear.recent': 'Zuletzt verwendete Dateien',
+  'clear.backups': 'Sicherungen nicht gespeicherter Arbeit',
+  'clear.settings': 'Einstellungen',
+  'clear.documents': 'In diesem Browser gespeicherte Dokumente',
+  'clear.documentsWarning':
+    'Ohne Kopie an einem anderen Ort lassen sie sich nicht wiederherstellen.',
+  'clear.count': '{count}',
+  'choice.clear': 'Löschen',
+  'notice.recentCleared': 'Die Liste der zuletzt verwendeten Dateien ist jetzt leer.',
+  'notice.dataCleared': 'Aus diesem Browser gelöscht: {items}.',
+  'notice.openIsNew':
+    'Das Diagramm auf dem Bildschirm ist jetzt ein neues, nicht gespeichertes Dokument.',
+  'warning.clearFailed':
+    'Nicht gelöscht: {items}. Löschen Sie die Daten dieser Website in den Einstellungen des Browsers.',
 };

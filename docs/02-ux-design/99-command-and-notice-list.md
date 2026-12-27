@@ -24,6 +24,7 @@ tags:
 | 열기… | | 파일 | ● | 선택 없음 | `file.open` |
 | 붙여넣은 JSON으로 열기… | | 파일 | | 선택 없음 | `file.openPasted` |
 | 최근 파일의 이름 (없으면 최근 파일 없음) | | 파일 › 최근 파일 ▸ | | 선택 없음 | `file.recent.*` |
+| 최근 파일 목록 지우기 | | 파일 › 최근 파일 ▸ | | 선택 없음 | `file.clearRecent` |
 | 저장 / 내려받기 | `Ctrl`+`S` | 파일 | ● | 선택 없음 | `file.save` |
 | 다른 이름으로 저장… | `Ctrl`+`Shift`+`S` | 파일 | | 선택 없음 | `file.saveAs` |
 | PNG로 내보내기… | | 파일 › 내보내기 ▸ | ● | 선택 없음 | `file.export.png` |
@@ -33,6 +34,7 @@ tags:
 | 공유 링크 복사 | | 파일 | | 선택 없음 | `file.share` |
 | 인쇄… | `Ctrl`+`P` | 파일 | | 선택 없음 | `file.print` |
 | 환경 설정… | `Ctrl`+`,` | 파일 | | 선택 없음 | `file.preferences` |
+| 이 브라우저에 남은 것 지우기… | | 파일 | | 선택 없음 | `file.clearData` |
 
 ### 편집
 
@@ -295,6 +297,7 @@ tags:
 | “{name}”이(가) 이 브라우저에 더 이상 없습니다. | `warning.browserMissing` | 웹 셸 |
 | “{name}”을(를) 내보내지 못했습니다. | `warning.exportDocumentFailed` | 웹 셸 |
 | 편집할 수 없어 가져오지 않은 파일: {names} | `warning.importSkipped` | 웹 셸 |
+| 지우지 못했습니다: {items}. 브라우저의 설정에서 이 사이트의 데이터를 지워 주세요. | `warning.clearFailed` | 웹 셸 |
 
 ### 알림
 
@@ -383,12 +386,16 @@ tags:
 | 알 수 없는 요소 {count}개 | `nsd.loss.unknownElements.other` | 웹 셸 |
 | 이 텍스트는 AriadneNSD 문서(모델 JSON이나 공유 링크)가 아닙니다. | `paste.notDocument` | 웹 셸 |
 | 이 문서는 더 새 버전의 AriadneNSD가 만든 것입니다. 페이지를 새로 고친 뒤 여세요. | `paste.newerVersion` | 웹 셸 |
+| 이 모델 JSON은 너무 커서 열 수 없습니다. | `paste.tooLarge` | 웹 셸 |
 | 이 모델 JSON은 손상되어 열 수 없습니다. | `paste.damaged` | 웹 셸 |
 | 오류 내용을 복사했습니다. 그 텍스트를 쓴 AI에게 붙여 주세요. | `notice.pasteReasonCopied` | 웹 셸 |
 | “{name}”을(를) 이 브라우저에 저장했습니다. | `notice.savedInBrowser` | 웹 셸 |
 | “{name}”을(를) 이 브라우저에서 삭제했습니다. 화면의 다이어그램은 이제 저장하지 않은 새 문서입니다. | `notice.deletedOpen` | 웹 셸 |
 | 문서 {count}개를 “{name}”(으)로 내보냈습니다. | `notice.exportedAll` | 웹 셸 |
 | 문서 {count}개를 이 브라우저로 가져왔습니다. | `notice.imported` | 웹 셸 |
+| 최근 파일 목록을 지웠습니다. | `notice.recentCleared` | 웹 셸 |
+| 이 브라우저에서 지웠습니다: {items}. | `notice.dataCleared` | 웹 셸 |
+| 화면의 다이어그램은 이제 저장하지 않은 새 문서입니다. | `notice.openIsNew` | 웹 셸 |
 
 ### 확인 요청과 선택
 
@@ -421,6 +428,15 @@ tags:
 | 바꾸기 | `choice.replace` | 웹 셸 |
 | 삭제 | `choice.delete` | 웹 셸 |
 | 브라우저에 저장 | `choice.saveInBrowser` | 웹 셸 |
+| 이 브라우저에 남은 것 지우기 | `clear.title` | 웹 셸 |
+| 이 브라우저에서 지울 것을 고르세요. 지금 화면의 다이어그램은 남습니다. | `clear.message` | 웹 셸 |
+| 최근 파일 | `clear.recent` | 웹 셸 |
+| 저장하지 않은 작업의 백업 | `clear.backups` | 웹 셸 |
+| 환경 설정 | `clear.settings` | 웹 셸 |
+| 이 브라우저에 저장한 문서 | `clear.documents` | 웹 셸 |
+| 다른 곳에 사본이 없으면 되돌릴 수 없습니다. | `clear.documentsWarning` | 웹 셸 |
+| {count}개 | `clear.count` | 웹 셸 |
+| 지우기 | `choice.clear` | 웹 셸 |
 
 ### 선택 설명
 

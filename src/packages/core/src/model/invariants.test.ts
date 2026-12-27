@@ -109,6 +109,45 @@ describe('checkInvariants', () => {
     expect(numbers(apart)).toEqual([]);
   });
 
+  it('T-3721: 01-model 3.5: each region is compared with the ones around it, in any order', () => {
+    const blocks = [1, 2, 3, 4, 5, 6].map((number) => proc(`b${String(number)}`));
+    const folds = (...ranges: ReadonlyArray<readonly [number, number]>): Content =>
+      contentOf(
+        seq(
+          blocks,
+          ranges.map(([first, last], index) => ({
+            id: `f${String(index + 1)}`,
+            first: `b${String(first)}`,
+            last: `b${String(last)}`,
+          })),
+        ),
+      );
+    // Every pair of ranges: wrong exactly when they are the same or cross.
+    const all = blocks.flatMap((_, a) =>
+      blocks.flatMap((__, b) => (a <= b ? [[a + 1, b + 1] as const] : [])),
+    );
+    for (const one of all) {
+      for (const other of all) {
+        const isSame = one[0] === other[0] && one[1] === other[1];
+        const isCrossing =
+          (one[0] < other[0] && other[0] <= one[1] && one[1] < other[1]) ||
+          (other[0] < one[0] && one[0] <= other[1] && other[1] < one[1]);
+        expect(numbers(folds(one, other))).toEqual(isSame || isCrossing ? [5] : []);
+      }
+    }
+    expect(numbers(folds([2, 2], [1, 6], [4, 5], [1, 3], [5, 5]))).toEqual([]);
+    expect(numbers(folds([2, 2], [1, 6], [4, 5], [1, 4], [5, 5]))).toEqual([5]);
+  });
+
+  it('T-3722: 01-model 3.10: a diagram nests at most 200 deep, fold regions included', () => {
+    const nested = (depth: number): Block =>
+      depth === 0 ? proc('b1') : whileBlock(`b${String(depth + 1)}`, [nested(depth - 1)]);
+    expect(numbers(contentOf([nested(200)]))).toEqual([]);
+    expect(numbers(contentOf([nested(201)]))).toEqual([10]);
+    const folded = contentOf(seq([nested(200)], [{ id: 'f1', first: 'b201', last: 'b201' }]));
+    expect(numbers(folded)).toEqual([10]);
+  });
+
   it('T-0198: 01-model 3.6: a local call names an existing Method', () => {
     const call = (diagram: string): Block => ({
       id: 'b2',

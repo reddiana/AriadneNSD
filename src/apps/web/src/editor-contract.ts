@@ -160,6 +160,24 @@ export type EditorHandle = {
       readonly isMultiline?: boolean;
     },
   ): Promise<string | null>;
+  /**
+   * Asks which of several things in the editor's modal with checkboxes (UX BC1). Resolves the ids
+   * that are ticked, or `null` when cancelled.
+   */
+  select(
+    message: Message,
+    checks: ReadonlyArray<DialogCheck>,
+    buttons?: { readonly confirm?: Message; readonly title?: Message },
+  ): Promise<ReadonlyArray<string> | null>;
+};
+
+/** One checkbox of the editor's modal (`select`, UX BC1). */
+export type DialogCheck = {
+  readonly id: string;
+  readonly title: Message;
+  readonly detail?: Message;
+  readonly warning?: Message;
+  readonly isChecked: boolean;
 };
 
 /** The two sides of the open · save modal (UX BS1). */

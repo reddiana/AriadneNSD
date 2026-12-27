@@ -59,18 +59,12 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.13.15 behebt mehrere Fälle, in denen ein Diagramm verloren gehen konnte, ändert Breite und Position eines Diagramms per Tastatur und erweitert die Auswahl auch von einem eingeklappten Bereich aus.\n' +
-    '- Wurde während des Speicherns ein anderes Dokument geöffnet, konnte das alte Diagramm in die neu geöffnete Datei geschrieben werden. Jetzt landet jedes Dokument immer in seiner eigenen Datei\n' +
-    '- Lokale Sicherungen werden nicht mehr vertauscht oder gelöscht, wenn Sie während des Speicherns ein anderes Dokument öffnen\n' +
-    '- Nach „Bearbeiten“ bei einem Freigabelink wird das Diagramm sofort in diesem Browser gesichert und geht beim Neuladen der Seite nicht verloren\n' +
-    '- Beim Umbenennen eines Dokuments in diesem Browser gehen Änderungen, die während der Eingabe des Namens gespeichert wurden, nicht mehr verloren\n' +
-    '- Bei der Frage nach dem Wiederherstellen werden die aufbewahrten Änderungen nur noch mit „Verwerfen“ gelöscht. Schließen Sie die Frage mit Esc, bleiben sie bis zum nächsten Mal erhalten\n' +
-    '- < und > machen das ausgewählte Diagramm um 8 px schmaler oder breiter\n' +
-    '- Neu im Menü „Diagramm“: „Manuell anordnen“ lässt alle Diagramme dort, wo sie gerade sind; danach verschieben Alt+Pfeiltasten sie\n' +
-    '- Umschalt+Pfeiltasten, v und Umschalt+Klick erweitern die Auswahl auch von einem eingeklappten Bereich aus, und eine Auswahl mit einem solchen Bereich lässt sich ziehen\n' +
-    '- Nach dem Aufheben der Auswahl führt eine Bewegungstaste wieder an dieselbe Stelle, auch bei einer Zweigbeschriftung, einem Faltbereich oder in einem aufgeklappten Aufruf\n' +
-    '- Ein Aufruf behält die leeren Klammern in seinem Namen, wenn seine Methode gelöscht oder ihr Kopf entfernt wird\n' +
-    '- Beispiele korrigiert: nie angelegte Variablen bei Dijkstra und Labyrinth, die Fundstelle bei der binären Suche, Ausverkauf und Wechselgeld beim Getränkeautomaten, eine LED, die bei gedrückter Taste ständig umschaltete, sowie Heartbeats und Antworten bei Raft',
+    '0.13.16 löscht auf Wunsch, was die App in diesem Browser aufbewahrt, etwa an gemeinsam genutzten Computern. Zu große oder ungültige Dokumente bringen die App nicht mehr zum Stillstand; sie nennt den Grund.\n' +
+    '- Neu im Menü „Datei“: „Daten in diesem Browser löschen…“ löscht, was Sie ankreuzen: zuletzt verwendete Dateien, Sicherungen nicht gespeicherter Arbeit, Einstellungen und in diesem Browser gespeicherte Dokumente\n' +
+    '- Neu am Ende von „Zuletzt verwendete Dateien“: „Liste der zuletzt verwendeten Dateien leeren“\n' +
+    '- Ein Freigabelink oder eingefügtes JSON, das zum Zeichnen zu groß ist, wird nicht geöffnet, und die App nennt den Grund\n' +
+    '- Ein Dokument mit mehr als 200 verschachtelten Ebenen oder mit einer zu großen Nummer, Breite oder Position wird nicht geöffnet, und die App nennt den Grund\n' +
+    '- Ein Dokument mit zu vielen aufgeklappten Aufrufen öffnet sich mit allen zugeklappt',
   'modal.close': 'Schließen',
   'contextMenu.label': 'Kontextmenü',
   'contextMenu.insert': 'Block einfügen',

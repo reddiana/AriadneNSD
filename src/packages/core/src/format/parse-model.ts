@@ -2,7 +2,12 @@
 // The input comes from outside (a file), so it is `unknown` until checked (coding guide 5).
 import type { Locale } from '../i18n/messages';
 import { isLocale } from '../i18n/messages';
-import { checkInvariants, isDiagramPosition, isDiagramWidth } from '../model/invariants';
+import {
+  checkInvariants,
+  isDiagramPosition,
+  isDiagramWidth,
+  maxDiagramPx,
+} from '../model/invariants';
 import type {
   Arm,
   Block,
@@ -19,6 +24,9 @@ import type {
   SiteFold,
   View,
 } from '../model/types';
+import { isOpenedWithinLimits } from '../layout/drawn-size';
+import { isIdOf } from '../model/id';
+import { maxNesting } from '../model/nesting';
 import { isTextKind } from '../text/syntax';
 import { migrations } from './migrations';
 import { headKinds, headStyles, resultSymbols } from './model-values';
@@ -47,7 +55,7 @@ export type OpenResult =
 /** Checks a read content and returns what is wrong, or `null`. */
 export type ContentCheck = (content: Content) => string | null;
 
-/** The check used when opening files: the model invariants 1–7 (01-model 3). No repair. */
+/** The check used when opening files: the model invariants 1–10 (01-model 3). No repair. */
 export const invariantCheck: ContentCheck = (content) => {
   const violations = checkInvariants(content);
   return violations.length === 0
@@ -86,6 +94,8 @@ export function parseModelJson(text: string, options: ReadOptions = {}): OpenRes
  * Checks a parsed model JSON value and turns it into a document (01-file-format 5).
  * Older versions are migrated one step at a time; newer versions are refused. Unknown keys are
  * refused too, so that opening and saving never drops something silently (QA-04).
+ * Call blocks opened in so many places that the drawing would freeze the app are read as closed
+ * (01-file-format 3.3): what is opened is only how the document is shown.
  * `options.check` runs on the result; by default the model invariants (01-model 3). Tests of the
  * format alone may pass another.
  */
@@ -107,6 +117,9 @@ export function parseModel(value: unknown, options: ReadOptions = {}): OpenResul
       `version ${String(version)} is newer than ${String(currentFormatVersion)}`,
     );
   }
+  if (isNestedTooDeep(value)) {
+    return openFailure('damaged', `the blocks nest deeper than ${String(maxNesting)}`);
+  }
   let migrated: unknown = value;
   for (let from = version; from < currentFormatVersion; from += 1) {
     const migrate = migrations.get(from);
@@ -124,7 +137,42 @@ export function parseModel(value: unknown, options: ReadOptions = {}): OpenResul
   if (problem !== null) {
     return openFailure('damaged', `invariant: ${problem}`);
   }
+  const { doc } = loaded;
+  if (!isOpenedWithinLimits(doc.content, doc.view)) {
+    return {
+      ok: true,
+      value: { ...loaded, doc: { ...doc, view: { ...doc.view, opened: [] } } },
+    };
+  }
   return { ok: true, value: loaded };
+}
+
+/** The most objects and arrays around a value in a model JSON that nests `maxNesting` blocks. */
+const maxJsonNesting = 4 * maxNesting + 20;
+
+/**
+ * Whether the JSON nests deeper than any valid model does. Asked before anything walks the value
+ * recursively (the migrations and the reader), and without recursion itself.
+ */
+function isNestedTooDeep(value: unknown): boolean {
+  let level: unknown[] = [value];
+  for (let depth = 0; level.length > 0; depth += 1) {
+    if (depth > maxJsonNesting) {
+      return true;
+    }
+    const next: unknown[] = [];
+    for (const each of level) {
+      if (typeof each === 'object' && each !== null) {
+        for (const inner of Object.values(each)) {
+          if (typeof inner === 'object' && inner !== null) {
+            next.push(inner);
+          }
+        }
+      }
+    }
+    level = next;
+  }
+  return false;
 }
 
 // The reader functions return `null` on the first problem and note it in the reader.
@@ -183,7 +231,7 @@ function readOptionalString(
 
 /** Reads an id with the prefix of its kind (01-file-format 3.3): `d`, `b`, `r` or `f`. */
 function readId(reader: Reader, at: string, value: unknown, prefix: string): Id | null {
-  if (typeof value !== 'string' || !new RegExp(`^${prefix}[1-9]\\d*$`).test(value)) {
+  if (typeof value !== 'string' || !isIdOf(prefix, value)) {
     return fail(reader, at, `is not an id like "${prefix}1"`);
   }
   return value;
@@ -344,7 +392,7 @@ function readDiagram(reader: Reader, at: string, value: unknown): Diagram | null
   };
 }
 
-/** A diagram's position: `{ x, y }`, two non-negative integers and nothing else (ADR-0066). */
+/** A diagram's position: `{ x, y }`, two whole numbers of px and nothing else (ADR-0066). */
 function readDiagramPosition(
   reader: Reader,
   at: string,
@@ -356,15 +404,15 @@ function readDiagramPosition(
   }
   const { x, y } = fields;
   if (typeof x !== 'number' || typeof y !== 'number' || !isDiagramPosition({ x, y })) {
-    return fail(reader, at, 'is not two non-negative integers x and y');
+    return fail(reader, at, `is not two integers x and y from 0 to ${String(maxDiagramPx)}`);
   }
   return { x, y };
 }
 
-/** A diagram's set width: a positive integer (ADR-0065). */
+/** A diagram's set width: a whole number of px (ADR-0065). */
 function readDiagramWidth(reader: Reader, at: string, value: unknown): number | null {
   if (typeof value !== 'number' || !isDiagramWidth(value)) {
-    return fail(reader, at, 'is not a positive integer');
+    return fail(reader, at, `is not an integer from 1 to ${String(maxDiagramPx)}`);
   }
   return value;
 }
