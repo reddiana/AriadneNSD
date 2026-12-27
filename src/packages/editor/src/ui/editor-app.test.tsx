@@ -1093,6 +1093,43 @@ describe('the dialog modal', () => {
     expect(answers).toEqual(['{\n}']);
   });
 
+  it('T-3735 · UX BC1: checkboxes start as given, and the confirm button waits for a tick', () => {
+    const answers: unknown[] = [];
+    const engine = fakeEngine(editCommands);
+    renderApp(engine);
+    act(() => {
+      engine.setChrome({
+        dialog: dialogOf(
+          {
+            message: 'Which?',
+            confirm: 'Clear',
+            checks: [
+              { id: 'a', title: 'Files', detail: '3', isChecked: true },
+              { id: 'b', title: 'Documents', warning: 'No copy', isChecked: false },
+            ],
+            answerChecks: (ids) => answers.push(ids),
+          },
+          answers,
+        ),
+      });
+    });
+    const files = screen.getByRole<HTMLInputElement>('checkbox', { name: /Files/ });
+    const documents = screen.getByRole<HTMLInputElement>('checkbox', { name: /Documents/ });
+    const confirm = screen.getByRole<HTMLButtonElement>('button', { name: 'Clear' });
+    expect([files.checked, documents.checked]).toEqual([true, false]);
+    expect(document.activeElement).toBe(files);
+    expect(screen.getByText('No copy').tagName).toBe('SMALL');
+    fireEvent.click(files);
+    expect(confirm.disabled).toBe(true);
+    const form = confirm.closest('form');
+    if (form === null) throw new Error('no form');
+    fireEvent.submit(form);
+    expect(answers).toEqual([]);
+    fireEvent.click(documents);
+    fireEvent.click(confirm);
+    expect(answers).toEqual([['b']]);
+  });
+
   it('T-1447 · BUG-18 · UX RO1: 06-web 2: the view-only label tells why when another tab edits the file, and a tooltip says how to leave', () => {
     const engine = fakeEngine(editCommands);
     renderApp(engine);
@@ -1367,6 +1404,26 @@ describe('popup list keys by their place on the keyboard', () => {
     expect(document.activeElement).toBe(at(items, 1));
     fireEvent.keyDown(at(items, 1), j);
     expect(document.activeElement).toBe(at(items, 0));
+  });
+
+  it('T-3745 · UX BC1: a submenu draws a line before a command of another group', () => {
+    const recent = (id: string, group: number) =>
+      spec({
+        id,
+        title: 'command.block.wrap.if',
+        menu: { menu: 'file', group, order: 1, submenu: 'recent' },
+        when: () => true,
+      });
+    renderApp(fakeEngine([recent('r.1', 1), recent('r.2', 1), recent('r.clear', 2)]));
+    fireEvent.click(screen.getByRole('button', { name: 'File' }), { detail: 0 });
+    fireEvent.click(screen.getByRole('menuitem', { name: /Recent/ }));
+    const list = at(screen.getAllByRole('menu', { hidden: true }), 1);
+    expect([...list.children].map((item) => item.getAttribute('role') ?? 'item')).toEqual([
+      'item',
+      'item',
+      'separator',
+      'item',
+    ]);
   });
 
   it('T-2915 · UX K2: the ☰ menu moves with j / k, opens a menu with l and closes it with h', () => {

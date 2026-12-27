@@ -11,6 +11,7 @@ import { shellCommandIds } from './shell-commands';
 export type RecentFilesDeps = Pick<Opening, 'openText'> & {
   readonly registerCommand: (spec: CommandSpec) => () => void;
   readonly openBrowserDocument: (key: string, fallbackName: string) => Promise<void>;
+  readonly clearRecent: () => Promise<void>;
 };
 
 export type RecentFiles = {
@@ -46,6 +47,20 @@ export function createRecentFiles(ctx: ShellContext, deps: RecentFilesDeps): Rec
     entries.forEach((entry, index) => {
       unregisterRecent.push(deps.registerCommand(recentCommand(entry, index)));
     });
+    unregisterRecent.push(deps.registerCommand(clearCommand()));
+  }
+
+  /** The last line of the submenu, under a line of its own (UX BC1). */
+  function clearCommand(): CommandSpec {
+    return {
+      id: shellCommandIds.clearRecent,
+      title: text('command.clearRecent'),
+      keys: [],
+      menu: { menu: 'file', group: 2, order: 100, submenu: 'recent' },
+      edits: false,
+      when: () => (state.recent.length === 0 ? text('file.recent.empty') : true),
+      run: deps.clearRecent,
+    };
   }
 
   function recentCommand(entry: RecentFile | null, index: number): CommandSpec {

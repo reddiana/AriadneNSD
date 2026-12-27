@@ -27,6 +27,8 @@ export const shellCommandIds = {
   exportPdf: 'file.export.pdf',
   exportNsd: 'file.export.nsd',
   print: 'file.print',
+  clearData: 'file.clearData',
+  clearRecent: 'file.clearRecent',
   recentPrefix: 'file.recent.',
 } as const;
 
@@ -34,6 +36,7 @@ export type ShellCommandsDeps = {
   readonly newDocument: () => Promise<void>;
   readonly openFromPicker: () => Promise<void>;
   readonly openFromPastedText: () => Promise<void>;
+  readonly clearData: () => Promise<void>;
 };
 
 export type ShellCommands = {
@@ -187,6 +190,16 @@ export function createShellCommands(ctx: ShellContext, deps: ShellCommandsDeps):
             notices.show('warning.printFailed');
           }
         },
+      },
+      {
+        id: shellCommandIds.clearData,
+        title: text('command.clearData'),
+        keys: [],
+        // Under the editor's Preferences… (group 90, order 0).
+        menu: { menu: 'file', group: 90, order: 1 },
+        edits: false,
+        when: () => true,
+        run: deps.clearData,
       },
     ];
   }

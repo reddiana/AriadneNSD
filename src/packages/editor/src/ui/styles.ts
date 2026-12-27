@@ -377,6 +377,12 @@ export const chromeCss = `
   font: inherit; color: inherit; background: var(--ui-bg); border: 1px solid var(--ui-line);
   border-radius: 4px; padding: 4px 8px;
 }
+.ans-dialog-checks label {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 2px 8px; padding: 6px 0;
+  border-top: 1px solid var(--ui-line);
+}
+.ans-dialog-checks input { margin: 2px 0 0; accent-color: var(--ui-accent); }
+.ans-dialog-checks small { grid-column: 2 / -1; font-size: 12px; color: var(--ui-warn); }
 .ans-dialog-buttons { display: flex; justify-content: flex-end; gap: 8px; }
 .ans-dialog-buttons button {
   padding: 3px 12px; border: 1px solid var(--ui-line); border-radius: 4px; background: var(--ui-bg);

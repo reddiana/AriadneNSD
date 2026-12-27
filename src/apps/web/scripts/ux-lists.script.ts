@@ -115,6 +115,7 @@ function sectionOf(key: string): Section {
       return 'notice';
     case 'question':
     case 'choice':
+    case 'clear':
       return 'asked';
     case 'selection':
       return 'selection';

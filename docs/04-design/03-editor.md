@@ -491,7 +491,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 
 | 메뉴 | 묶음 (가로줄로 나눔) |
 | --- | --- |
-| 파일 | 새로 · 열기… · 붙여넣은 JSON으로 열기…(웹 → [[06-web#3.2 붙여넣은 문서]]) · 최근 파일 ▸ ／ 저장 · 다른 이름으로 저장… ／ 내보내기 ▸ (PNG · SVG(그림만) · PDF · Structorizer(.nsd) → [[06-web#1.7 Structorizer 파일]]) · 인쇄… · 공유 링크 복사(웹 → [[06-web#3. 공유 URL과 보기 모드]]) ／ 환경 설정… |
+| 파일 | 새로 · 열기… · 붙여넣은 JSON으로 열기…(웹 → [[06-web#3.2 붙여넣은 문서]]) · 최근 파일 ▸ ／ 저장 · 다른 이름으로 저장… ／ 내보내기 ▸ (PNG · SVG(그림만) · PDF · Structorizer(.nsd) → [[06-web#1.7 Structorizer 파일]]) · 인쇄… · 공유 링크 복사(웹 → [[06-web#3. 공유 URL과 보기 모드]]) ／ 환경 설정… · 이 브라우저에 남은 것 지우기…(웹 → [[06-web#1.9 이 브라우저에 남은 것 지우기]]) |
 | 편집 | 실행 취소 · 다시 하기 ／ 잘라내기 · 복사 · 위에 붙여넣기 · 아래에 붙여넣기 · 삭제 ／ 텍스트 편집 ／ 위로 · 아래로 · 왼쪽으로 · 오른쪽으로 이동 ／ 커맨드 팔레트… |
 | 다이어그램 | 위에 삽입 ▸ · 아래에 삽입 ▸ (둘 다 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · 호출… · Try) ／ 감싸기 ▸ (If · Case · While · Do-While · 무한 반복 · 병렬 처리 · Try) · 풀기 ／ 왼쪽에 분기 삽입 · 오른쪽에 분기 삽입 · 분기 삭제 · Case를 If로 바꾸기 · finally 더하기 ／ 호출할 Method 바꾸기… · 새 Method로 빼기 · 호출하는 Method로 가기 · Method 만들기 · Method 풀어 넣고 지우기 ／ Event 헤더 · Method 헤더 · 헤더 제거 ／ 새 Event 다이어그램 · 새 Method 다이어그램 · 다이어그램 삭제 · 폭 좁히기 · 폭 넓히기 · 자동 폭으로 · 수동 배치로 · 자동 배치로 ／ 문서 설정… |
 | 보기 | 접기 · 펴기 ／ 접기 영역 만들기 · 접기 영역 풀기 ／ 접기 영역 보기 ✓ ／ 확대 · 축소 · 100% |
@@ -531,7 +531,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 | 호출 | `call.setTarget` · `call.goTo` · `call.makeMethod` |
 | 다이어그램 | `diagram.event` · `diagram.method` · `diagram.removeHead`, `diagram.extractMethod` · `diagram.inlineMethod`, `diagram.newEvent` · `diagram.newMethod` · `diagram.delete` · `diagram.autoWidth` · `diagram.autoArrange`, `diagram.documentSettings` |
 | 접기 · 보기 | `view.fold.toggle` · `view.fold.open` · `view.fold.close`, `fold.make` · `fold.remove`, `view.bands`, `view.zoom.in` · `view.zoom.out` · `view.zoom.reset` |
-| 파일 | `file.save` · `file.saveAs`, `file.preferences`. 웹 셸이 더하는 것: `file.new` · `file.open` · `file.recent.<n>`, `file.export.png` · `file.export.svg` · `file.export.pdf` · `file.export.nsd`, `file.print`, `file.share`, `file.openPasted` |
+| 파일 | `file.save` · `file.saveAs`, `file.preferences`. 웹 셸이 더하는 것: `file.new` · `file.open` · `file.recent.<n>`, `file.export.png` · `file.export.svg` · `file.export.pdf` · `file.export.nsd`, `file.print`, `file.share`, `file.openPasted`, `file.clearRecent` · `file.clearData` |
 | 도움말 | `help.shortcuts` · `help.manual` · `help.gallery` · `help.askAi` · `help.whatsNew` · `help.privacy` · `help.about` · `help.examples`, `example.<id>`(예제 하나를 여는 명령. 커맨드 팔레트에 보임) |
 
 ### 5.4 삽입 방식
@@ -655,6 +655,7 @@ interface EditorHandle {
   confirm(message: Message, buttons?: { confirm?: Message; cancel?: Message; title?: Message }): Promise<boolean | null>;  // 모달로 예/아니오를 묻는다. 확인 버튼이면 true, 취소 버튼이면 false, 답이 없으면(Esc나 닫기 버튼, 다른 모달이 그 자리에 뜸, 편집기가 닫힘) null. title은 묻지 않고 알리는 모달의 제목 (LG6의 "AriadneNSD")
   choose(message: Message, buttons: { confirm: Message; other: Message; second?: Message; cancel?: Message }): Promise<'confirm' | 'other' | 'second' | 'cancel'>;  // 모달로 답이 셋(second가 있으면 넷)인 것을 묻는다 (US1의 저장 · 브라우저에 저장 · 버리고 열기 · 취소). 확인 버튼이 기본
   prompt(message: Message, value: string, options?: { title?: Message; confirm?: Message; isMultiline?: boolean }): Promise<string | null>;  // 모달로 텍스트를 묻는다 (value로 시작). 취소하면 null. options는 제목 · 확인 버튼의 이름 · 여러 줄 입력 칸 (JP3의 "붙여넣은 JSON으로 열기")
+  select(message: Message, checks: { id: string; title: Message; detail?: Message; warning?: Message; isChecked: boolean }[], buttons?: { confirm?: Message; title?: Message }): Promise<string[] | null>;  // 모달의 체크 상자로 여럿을 고르게 한다 (BC1). 켠 것의 id, 취소하면 null. 하나도 켜지 않으면 확인 버튼은 비활성
   onContextMenu(listener: (request: ContextMenuRequest) => void): () => void;  // 다이어그램이 컨텍스트 메뉴를 청했다 (오른쪽 클릭, Shift+F10 → 1장)
   popupAnchor(): { x: number; y: number; top: number };  // 키보드로 여는 팝업의 위치(페이지 좌표): 선택한 것의 바로 아래, 선택이 없으면 캔버스의 왼쪽 위. top은 선택의 위쪽 끝으로, 아래에 공간이 없는 팝업은 이 위로 뒤집는다
   dispose(): void;
@@ -672,7 +673,7 @@ type ChromeState = {
   keyHintIndex: number | null;                   // 고른 줄 (j k ↑ ↓ · 포인터 → K5). Enter · 클릭이 실행. 없으면 null
   keyHintTitle: Message | null;                  // 키 힌트의 제목 ("아래에 삽입")
   zoom: number;
-  dialog: Dialog | null;                         // 셸이 청한 모달(confirm · prompt). 주변 UI가 모달로 보인다
+  dialog: Dialog | null;                         // 셸이 청한 모달(confirm · choose · prompt · select). 주변 UI가 모달로 보인다
   picker: Picker | null;                         // 고르는 목록(호출할 Method). 주변 UI가 컨텍스트 메뉴처럼 보인다
 };
 type Picker = {

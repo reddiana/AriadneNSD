@@ -58,18 +58,12 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.13.15 fixes ways a diagram could be lost, lets you change the width and position of a diagram with the keyboard, and extends a selection from a folded region.\n' +
-    '- Opening another document while one was still being saved could write the old diagram into the newly opened file. Each document now always goes to its own file\n' +
-    '- Local backups no longer get mixed up or removed when you open another document during a save\n' +
-    '- After “Edit” on a share link, the diagram is kept in this browser right away, so reloading the page does not lose it\n' +
-    '- Renaming a document in this browser no longer undoes edits saved while you were typing the name\n' +
-    '- “Restore them?” removes the kept changes only when you choose “Discard”. Closing the question with Esc keeps them for next time\n' +
-    '- < and > make the selected diagram 8 px narrower or wider\n' +
-    '- New in the Diagram menu: Manual Layout keeps every diagram where it is now, and Alt+arrow keys then move them\n' +
-    '- Shift+arrow keys, v and Shift+click now extend a selection from a folded region, and a range with a folded region in it can be dragged\n' +
-    '- After you clear the selection, a move key goes back to where you were, also on a branch label, a fold region or inside an opened call\n' +
-    '- A call keeps the empty parentheses in its name when you delete its Method or remove the Method’s header\n' +
-    '- Corrected examples: variables that Dijkstra and Maze never created, sold-out drinks and change in the vending machine, an LED that kept toggling while the button was held, and heartbeats and replies in Raft',
+    '0.13.16 lets you clear what the app keeps in this browser, for shared computers, and says why a document that is too large or not valid does not open instead of hanging.\n' +
+    '- New in the File menu: Clear Data in This Browser… removes what you tick: recent files, backups of work that is not saved, preferences, and documents saved in this browser\n' +
+    '- New at the end of Recent Files: Clear Recent Files\n' +
+    '- A share link or pasted JSON that is too large to draw is not opened, and the app says so\n' +
+    '- A document with blocks nested more than 200 deep, or with an id, width or position that is too large, is not opened, and the app says why\n' +
+    '- A document with too many opened calls opens with all of them closed',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'contextMenu.insert': 'Insert block',

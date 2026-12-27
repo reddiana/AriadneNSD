@@ -323,6 +323,10 @@ export type Dialog = {
   readonly second?: Message;
   /** Addition: the text box has several lines (UX JP3: pasted JSON). Enter adds a line. */
   readonly isMultiline?: boolean;
+  /** Addition: checkboxes under the message (`select`, UX BC1). The answer is `answerChecks`. */
+  readonly checks?: ReadonlyArray<DialogCheck>;
+  /** The user confirmed a dialog with `checks`: the ids that are ticked. */
+  answerChecks?: (ids: ReadonlyArray<string>) => void;
   /** The user's answer: the text (or `''` for a yes/no question), or `null` when cancelled. */
   answer(value: string | null): void;
   /** The user pressed the third button (`other`). */
@@ -334,6 +338,18 @@ export type Dialog = {
    * apart from the cancel button; `choose` and `prompt` end as cancelled.
    */
   dismiss(): void;
+};
+
+/** Addition: one checkbox of a dialog (`select`, UX BC1). */
+export type DialogCheck = {
+  readonly id: string;
+  readonly title: Message;
+  /** Shown at the end of the line, such as how many there are. */
+  readonly detail?: Message;
+  /** A warning under the title. */
+  readonly warning?: Message;
+  /** Whether it is ticked when the dialog opens. */
+  readonly isChecked: boolean;
 };
 
 /** Addition: how `prompt` looks (UX JP3). */
@@ -457,6 +473,15 @@ export interface EditorHandle {
    * title and the confirm button, and asks for a box of several lines (UX JP3).
    */
   prompt(message: Message, value: string, options?: PromptOptions): Promise<string | null>;
+  /**
+   * Addition: asks which of several things in a modal with checkboxes (UX BC1). Resolves the ids
+   * that are ticked (at least one: the confirm button waits for it), or `null` when cancelled.
+   */
+  select(
+    message: Message,
+    checks: ReadonlyArray<DialogCheck>,
+    buttons?: { readonly confirm?: Message; readonly title?: Message },
+  ): Promise<ReadonlyArray<string> | null>;
   /** Addition: the diagram asks for the context menu (right click, Shift+F10). */
   onContextMenu(listener: (request: ContextMenuRequest) => void): () => void;
   /**

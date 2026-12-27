@@ -74,6 +74,11 @@ function fakeIndexedDb() {
                 objects.delete(key);
               }
             },
+            clear: () => {
+              if (control.failure !== 'transactions') {
+                objects.clear();
+              }
+            },
           };
         },
       };
@@ -327,6 +332,45 @@ describe('browser database: documents in this browser (R-WEB-09)', () => {
     expect(await db.document('a')).toEqual(browserDocument('a', 1));
     await db.deleteDocument('a');
     expect(await db.document('a')).toBeUndefined();
+  });
+});
+
+describe('browser database: clearing (UX BC1)', () => {
+  const fill = async (db: BrowserDb): Promise<void> => {
+    await db.touchRecent(recentFile('f', 1));
+    await db.putBackup(backupOf('f'));
+    await db.putDocument({ key: 'd', name: 'D', text: '', savedAt: 1, size: 0 });
+  };
+  const sizes = async (db: BrowserDb): Promise<number[]> => [
+    (await db.recentFiles()).length,
+    (await db.backups()).length,
+    (await db.documents()).length,
+  ];
+
+  it('T-3736 · UX BC1: clears one kind and keeps the others, in IndexedDB and in memory', async () => {
+    vi.stubGlobal('indexedDB', fakeIndexedDb().factory);
+    for (const db of [await openBrowserDb(() => undefined), memoryDb()]) {
+      await fill(db);
+      expect(await db.clear('recent')).toBe(true);
+      expect(await sizes(db)).toEqual([0, 1, 1]);
+      expect(await db.clear('backups')).toBe(true);
+      expect(await sizes(db)).toEqual([0, 0, 1]);
+      expect(await db.clear('documents')).toBe(true);
+      expect(await sizes(db)).toEqual([0, 0, 0]);
+    }
+  });
+
+  it('T-3737 · UX BC1: says when clearing failed', async () => {
+    const { factory, control } = fakeIndexedDb();
+    vi.stubGlobal('indexedDB', factory);
+    const errors: string[] = [];
+    const db = await openBrowserDb((detail) => errors.push(detail));
+    await fill(db);
+    control.failure = 'transactions';
+    expect(await db.clear('backups')).toBe(false);
+    expect(errors).toEqual(['IndexedDB clear backups failed: Error: write failed']);
+    control.failure = 'none';
+    expect(await sizes(db)).toEqual([1, 1, 1]);
   });
 });
 

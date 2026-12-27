@@ -11,6 +11,12 @@ export type KeyValueStorage = Pick<
   'getItem' | 'setItem' | 'removeItem' | 'key' | 'length'
 >;
 
+/** The web shell's settings: the editor's port, and clearing them all (UX BC1). */
+export type WebSettings = SettingsStore & {
+  /** Removes every setting, so each is at its default again. `false`: the browser refused. */
+  readonly clear: () => boolean;
+};
+
 /**
  * Creates the settings store. Values are JSON. Another tab changing a setting is reported through
  * `onChange` (the `storage` event), so both tabs show the same preferences.
@@ -19,7 +25,7 @@ export function createSettingsStore(
   storage: KeyValueStorage | null,
   onError: (detail: string) => void,
   target: Pick<Window, 'addEventListener' | 'removeEventListener'> | null = null,
-): SettingsStore & { readonly dispose: () => void } {
+): WebSettings & { readonly dispose: () => void } {
   const values = new Map<string, unknown>();
   if (storage !== null) {
     for (let index = 0; index < storage.length; index += 1) {
@@ -70,6 +76,25 @@ export function createSettingsStore(
       return () => {
         listeners.delete(listener);
       };
+    },
+    clear() {
+      const keys = [...values.keys()];
+      let isCleared = true;
+      values.clear();
+      for (const key of keys) {
+        try {
+          storage?.removeItem(prefix + key);
+        } catch (error) {
+          isCleared = false;
+          onError(`Could not remove setting ${key}: ${String(error)}`);
+        }
+      }
+      for (const key of keys) {
+        for (const listener of listeners) {
+          listener(key);
+        }
+      }
+      return isCleared;
     },
     dispose() {
       target?.removeEventListener('storage', onStorage);

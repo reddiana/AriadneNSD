@@ -161,4 +161,57 @@ test.describe('documents in this browser (R-WEB-09)', () => {
     await expect(open).toHaveCount(0);
     await expect(page).toHaveTitle('● Merge Sort.ns.svg – AriadneNSD');
   });
+
+  test('T-3746 · UX BC1: clears what is kept in this browser; nothing comes back after leaving', async ({
+    page,
+  }) => {
+    await openApp(page);
+    const kept = (): Promise<number[]> =>
+      page.evaluate(
+        () =>
+          new Promise<number[]>((resolve, reject) => {
+            const opening = indexedDB.open('ariadne-nsd-web');
+            opening.onerror = () => {
+              reject(new Error('no database'));
+            };
+            opening.onsuccess = () => {
+              const stores = ['recent', 'backups', 'documents'];
+              const reading = opening.result.transaction(stores);
+              const counts = stores.map((name) => reading.objectStore(name).count());
+              reading.oncomplete = () => {
+                opening.result.close();
+                resolve(counts.map((count) => count.result));
+              };
+            };
+          }),
+      );
+    await command(page, 'block.insert.process').click();
+    await page.keyboard.type('private');
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Control+Shift+S');
+    const save = page.getByRole('dialog', { name: 'Save As' });
+    await save.getByRole('tab', { name: 'This Browser' }).click();
+    await save.getByRole('textbox').fill('Merge Sort');
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveTitle('Merge Sort – AriadneNSD');
+    await expect.poll(kept).toEqual([1, 0, 1]);
+
+    await page.getByRole('button', { name: 'File', exact: true }).click();
+    await page.getByRole('menuitem', { name: 'Clear Data in This Browser…' }).click();
+    const modal = page.getByRole('dialog', { name: 'Clear Data in This Browser' });
+    const documents = modal.getByRole('checkbox', { name: /Documents saved in this browser/ });
+    await expect(documents).not.toBeChecked();
+    await documents.check();
+    await modal.getByRole('button', { name: 'Clear', exact: true }).click();
+    await expect(page.getByRole('status')).toContainText('Removed from this browser: Recent files');
+    await expect(page).toHaveTitle('● Merge Sort.ns.svg – AriadneNSD');
+    await expect.poll(kept).toEqual([0, 0, 0]);
+
+    page.on('dialog', (dialog) => {
+      void dialog.accept();
+    });
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
+    expect(await kept()).toEqual([0, 0, 0]);
+  });
 });

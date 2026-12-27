@@ -4,11 +4,12 @@
 
 import type { Locale } from '@ariadne-nsd/core';
 
-import type { EditorHandle, ReadOnlyReason, SettingsStore } from '../editor-contract';
+import type { EditorHandle, ReadOnlyReason } from '../editor-contract';
 import type { ShareHost } from '../files/share-command';
 import type { StoreOrigin, WebDocumentStore } from '../files/web-document-store';
 import type { BrowserDb } from '../storage/browser-db';
 import type { RecentFile } from '../storage/recent-files';
+import type { WebSettings } from '../storage/settings-store';
 import type { ShellMessageKey } from './messages';
 import type { Notices } from './notices';
 import type { Channel } from './tab-lock';
@@ -17,7 +18,7 @@ import type { Autosave, Clock } from './timers';
 /** What the shell is built from. Browser APIs are passed in where tests or the adapter need it. */
 export type WebShellOptions = {
   readonly db: BrowserDb;
-  readonly settings: SettingsStore;
+  readonly settings: WebSettings;
   readonly locale: Locale;
   readonly canWriteInPlace: boolean;
   /** Tabs of this site tell each other which file they edit (06-web 2). `null`: no such API. */

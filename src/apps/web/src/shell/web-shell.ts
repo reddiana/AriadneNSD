@@ -3,8 +3,8 @@
 // (03-editor 6.1).
 //
 // The parts are in their own files (M77 R1). Every shell needs `status`, `opening` and
-// `shell-commands`; `browser-documents`, `recent-files`, `share-view` and `paste-open` are the
-// web's. This file builds the shared state (`shell-context`) once, wires the parts and starts.
+// `shell-commands`; `browser-documents`, `recent-files`, `clear-data`, `share-view` and
+// `paste-open` are the web's. This file builds the shared state (`shell-context`) once, wires the parts and starts.
 
 import type { Doc, Locale } from '@ariadne-nsd/core';
 
@@ -13,6 +13,7 @@ import { documentFileName } from '../files/file-name';
 import type { StoreOrigin } from '../files/web-document-store';
 import { WebDocumentStore } from '../files/web-document-store';
 import { createBrowserDocuments } from './browser-documents';
+import { createClearData } from './clear-data';
 import { shellMessage } from './messages';
 import { createNotices } from './notices';
 import { createOpening } from './opening';
@@ -162,15 +163,24 @@ export function createWebShell(options: WebShellOptions): WebShell {
     switchTo: opening.switchTo,
     mayLeave: opening.mayLeave,
   });
+  const clearData = createClearData(ctx, {
+    backup: status.backup,
+    clearDocuments: browserDocuments.clearDocuments,
+    registerRecent: () => {
+      recentFiles.registerRecent();
+    },
+  });
   const commands = createShellCommands(ctx, {
     newDocument: opening.newDocument,
     openFromPicker: opening.openFromPicker,
     openFromPastedText: pasteOpen.openFromPastedText,
+    clearData: clearData.clearData,
   });
   const recentFiles = createRecentFiles(ctx, {
     registerCommand: commands.registerCommand,
     openText: opening.openText,
     openBrowserDocument: browserDocuments.openBrowserDocument,
+    clearRecent: clearData.clearRecent,
   });
   const { places } = browserDocuments;
 

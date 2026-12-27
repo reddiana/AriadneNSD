@@ -19,14 +19,14 @@ status: 생성됨
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 517 | - | 569 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 394 | - | 431 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 95 | 215 | - | 333 |
-| [[#5. 파일\|파일]] | 15 | 230 | 324 | - | 569 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 97 | 215 | - | 335 |
+| [[#5. 파일\|파일]] | 16 | 236 | 328 | - | 580 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 22 | 30 | - | 52 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 26 | - | 26 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 211 | - | 213 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 87 | 418 | 1770 | 5 | 2280 |
+| 합계 | 88 | 426 | 1774 | 5 | 2293 |
 
 ## 읽는 법
 
@@ -1870,7 +1870,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 39개, 테스트 333개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 39개, 테스트 335개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -1933,7 +1933,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [통합] `packages/editor/src/ui/editor-app.test.tsx`
 
-메뉴 바 · 툴바의 블록 아이콘 · 툴바의 호출 블록 아이콘 · 툴바의 감싸기 드롭다운 · 명령 팔레트 · 상태 표시줄 · 키 힌트 · 모달 · 캔버스 자리 · 컨텍스트 메뉴 · 셸의 대화상자와 알림 · 피커(조작 규칙 "호출 블록") · 대화상자 모달 · 확대 · 축소 버튼(M76 Z1) · 화면 언어(R-NFR-04) · 팝업 목록의 키를 자판의 위치로. Vitest + happy-dom · 테스트 70개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
+메뉴 바 · 툴바의 블록 아이콘 · 툴바의 호출 블록 아이콘 · 툴바의 감싸기 드롭다운 · 명령 팔레트 · 상태 표시줄 · 키 힌트 · 모달 · 캔버스 자리 · 컨텍스트 메뉴 · 셸의 대화상자와 알림 · 피커(조작 규칙 "호출 블록") · 대화상자 모달 · 확대 · 축소 버튼(M76 Z1) · 화면 언어(R-NFR-04) · 팝업 목록의 키를 자판의 위치로. Vitest + happy-dom · 테스트 72개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1988,6 +1988,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-0317 | 08-keymap: 숫자는 바로 고르고, `Esc`는 닫는다 | - |
 | T-1394 | 붙여넣은 문서에 대한 물음에는 취소와 "새 문서로 열기" 사이에 "텍스트로 붙여넣기"가 있다 | [[ux-decisions\|UX JP2]] |
 | T-1395 | 여러 줄 입력 칸은 Enter로 줄을 바꾸고 Ctrl+Enter로 답한다 | [[ux-decisions\|UX JP3]] |
+| T-3735 | checkboxes start as given, and the confirm button waits for a tick | [[ux-decisions\|UX BC1]] |
 | T-1447 | 06-web 2: 다른 탭이 파일을 편집하면 "보기만 하는 중" 라벨이 까닭을 보이고, 툴팁이 벗어나는 법을 알린다 | [[defects#BUG-18\|BUG-18]], [[ux-decisions\|UX RO1]] |
 | T-1510 | [축소] [NN%] [확대]가 이 차례로 있고, 한 번 누를 때마다 배율을 바꾼다 | - |
 | T-1511 | 배율을 누르면 100%로 돌아가고, 100%에서도 흐리지 않게 읽힌다 | - |
@@ -1999,6 +2000,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-2912 | 메뉴 바의 메뉴는 자판의 위치로 읽은 `j` / `k`로 옮기고 끝에서 순환한다. `Ctrl`+`j`는 옮기지 않고, 닫힌 메뉴 제목 줄은 `j`를 읽지 않는다 | [[ux-decisions\|UX K2]] |
 | T-2913 | 메뉴 바의 메뉴에서 자판의 위치로 읽은 `l`은 하위 메뉴를 열고 `h`는 닫는다(`→` · `←`와 같음) | [[ux-decisions\|UX K2]] |
 | T-2914 | 툴바의 감싸기 목록은 `j` / `k`로 옮기고 끝에서 순환한다 | [[ux-decisions\|UX K2]] |
+| T-3745 | a submenu draws a line before a command of another group | [[ux-decisions\|UX BC1]] |
 | T-2915 | ☰ 메뉴는 `j` / `k`로 옮기고 `l`로 메뉴를 열고 `h`로 닫는다 | [[ux-decisions\|UX K2]] |
 | T-3528 | 마우스로 연 메뉴도 `j` / `k`와 화살표를 바로 받는다: 아래는 첫 항목, 위는 마지막 항목 | [[ux-decisions\|UX MI2]] |
 | T-3534 | 마우스로 메뉴를 열거나 항목을 가리켜도 페이지가 스크롤되지 않는다 | [[ux-decisions\|UX MI2]] |
@@ -2558,7 +2560,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 59개, 테스트 569개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 59개, 테스트 580개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2577,13 +2579,14 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [E2E] `apps/web/e2e/files.spec.ts`
 
-인수 테스트가 다루지 않는 웹 셸의 브라우저 흐름(06-web 1, 2). Playwright · 테스트 3개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]].
+인수 테스트가 다루지 않는 웹 셸의 브라우저 흐름(06-web 1, 2). Playwright · 테스트 4개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0334 | 모델이 없는 SVG는 열지 않고, 이유를 보인다 | [[01-requirements#^r-web\|R-WEB-02]] |
 | T-0338 | 06-web 2: 같은 파일을 연 둘째 탭은 보기만 한다 | - |
 | T-0971 | 브라우저에 저장하고, 새로 고친 뒤 열고, 편집을 저장하고, 모두 내보내고, 삭제한다 | [[01-requirements#^r-web\|R-WEB-09]], [[ux-decisions\|UX BS1]], [[ux-decisions\|UX BS2]], [[ux-decisions\|UX BS3]], [[ux-decisions\|UX BS4]] |
+| T-3746 | clears what is kept in this browser; nothing comes back after leaving | [[ux-decisions\|UX BC1]] |
 
 ^t-apps-web-e2e-files-spec-ts
 
@@ -2696,7 +2699,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [통합] `apps/web/src/shell/web-shell.test.ts`
 
-웹 셸 · 웹 셸: 한 번도 저장하지 않은 새 문서를 떠날 때(UX US1) · 웹 셸: 열기 · 웹 셸: 파일 드롭 · 웹 셸: 최근 파일 · 웹 셸: 다시 연 파일의 키(R-EXP-04, R-WEB-03) · 웹 셸: 저장 · 웹 셸: 내보내기, 언어, 탭 · 웹 셸: 공유 링크와 보기 모드(R-WEB-05, R-WEB-06) · 웹 셸: 브라우저 문서(R-WEB-09) · 웹 셸: "브라우저에 저장"과 그 알림, 한 번만(UX US1) · 웹 셸: 텍스트로 붙여넣은 문서(R-WEB-11) · 웹 셸: Structorizer 파일(R-EXP-05). Vitest · 테스트 101개. 파일 전체가 확인하는 것: [[ux-decisions|UX US1]], [[01-requirements#^r-exp|R-EXP-04]], [[01-requirements#^r-web|R-WEB-03]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-09]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-exp|R-EXP-05]].
+웹 셸 · 웹 셸: 한 번도 저장하지 않은 새 문서를 떠날 때(UX US1) · 웹 셸: 열기 · 웹 셸: 파일 드롭 · 웹 셸: 최근 파일 · 웹 셸: 다시 연 파일의 키(R-EXP-04, R-WEB-03) · 웹 셸: 저장 · 웹 셸: 내보내기, 언어, 탭 · 웹 셸: 공유 링크와 보기 모드(R-WEB-05, R-WEB-06) · 웹 셸: 브라우저 문서(R-WEB-09) · 웹 셸: "브라우저에 저장"과 그 알림, 한 번만(UX US1) · 웹 셸: 텍스트로 붙여넣은 문서(R-WEB-11) · 웹 셸: Structorizer 파일(R-EXP-05). Vitest · 테스트 106개. 파일 전체가 확인하는 것: [[ux-decisions|UX US1]], [[01-requirements#^r-exp|R-EXP-04]], [[01-requirements#^r-web|R-WEB-03]], [[01-requirements#^r-web|R-WEB-05]], [[01-requirements#^r-web|R-WEB-06]], [[01-requirements#^r-web|R-WEB-09]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-exp|R-EXP-05]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2779,6 +2782,11 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0948 | 문서의 이름을 바꾼다. 지금 연 문서와 그 최근 파일 항목도 | [[ux-decisions\|UX BS3]] |
 | T-0949 | 묻고 나서 삭제한다. 지금 연 문서는 저장하지 않은 새 문서로 남는다 | [[ux-decisions\|UX BS3]] |
 | T-0950 | 삭제를 확인하지 않으면 문서가 남는다 | [[ux-decisions\|UX BS3]] |
+| T-3740 | Clear Recent Files empties the list and keeps files, documents and backups | [[ux-decisions\|UX BC1]] |
+| T-3741 | Clear Data offers everything, the documents not ticked, and cancel removes nothing | [[ux-decisions\|UX BC1]] |
+| T-3742 | removes what is ticked; the open browser document stays as a new one and leaves no backup | [[ux-decisions\|UX BC1]] |
+| T-3743 | only the documents: their recent entries go, other recent files and backups stay | [[ux-decisions\|UX BC1]] |
+| T-3744 | says what could not be removed, and the documents can still be saved | [[ux-decisions\|UX BC1]] |
 | T-0951 | 문서 하나를 그 이름의 파일로 내보낸다 | [[ux-decisions\|UX BS3]] |
 | T-0952 | 모두 zip 하나로 내보내고, 다시 가져오면 중복되는 이름에 번호를 붙인다 | [[ux-decisions\|UX BS4]] |
 | T-0953 | 내보내거나 가져올 것이 없으면 아무것도 하지 않고, 읽지 못한 파일은 알린다 | [[ux-decisions\|UX BS4]] |
@@ -2831,7 +2839,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [통합] `packages/editor/src/create-editor.test.ts`
 
-셸과의 약속(03-editor 6) · 셸이 편집기를 거쳐 묻기(03-editor 6에 더한 것) · 텍스트로 붙여넣은 문서(R-WEB-11) · 헤더 모양 · 고르는 창(조작 규칙 "호출 블록") · 헤더와 호출 블록의 인라인 편집(03-editor 3.4) · 셸과의 약속 가운데 드문 부분(03-editor 6) · 문서의 그림 문구의 언어(ADR-0041) · 저장하는 동안 다른 문서를 열 때(BUG-27) · 화면에만 있는 문서(BUG-28). Vitest + happy-dom · 테스트 57개. 파일 전체가 확인하는 것: [[03-quality-attribute-scenarios#1. 목록|QA-10]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-lay|R-LAY-10]], [[ux-decisions|UX HS1]], [[defects#BUG-27|BUG-27]], [[defects#BUG-28|BUG-28]].
+셸과의 약속(03-editor 6) · 셸이 편집기를 거쳐 묻기(03-editor 6에 더한 것) · 텍스트로 붙여넣은 문서(R-WEB-11) · 헤더 모양 · 고르는 창(조작 규칙 "호출 블록") · 헤더와 호출 블록의 인라인 편집(03-editor 3.4) · 셸과의 약속 가운데 드문 부분(03-editor 6) · 문서의 그림 문구의 언어(ADR-0041) · 저장하는 동안 다른 문서를 열 때(BUG-27) · 화면에만 있는 문서(BUG-28). Vitest + happy-dom · 테스트 58개. 파일 전체가 확인하는 것: [[03-quality-attribute-scenarios#1. 목록|QA-10]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-lay|R-LAY-10]], [[ux-decisions|UX HS1]], [[defects#BUG-27|BUG-27]], [[defects#BUG-28|BUG-28]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2862,6 +2870,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-1402 | 문서를 붙여넣으면 제목이 AriadneNSD인 모달로 묻고, "새 문서로 열기"만 문서를 연다 | [[ux-decisions\|UX JP2]] |
 | T-1403 | 선택한 것이 없어도 같은 물음이 나오고, "텍스트로 붙여넣기"가 그에 답한다 | [[ux-decisions\|UX JP2]], [[ux-decisions\|UX PS1]] |
 | T-1404 | prompt는 제목, 확인 버튼, 여러 줄 입력 칸을 받을 수 있다 | [[ux-decisions\|UX JP3]] |
+| T-3734 | select resolves the ticked ids, or null when cancelled | [[ux-decisions\|UX BC1]] |
 | T-0374 | 마지막에 고른 모양을 기억하고 새 문서가 그 모양으로 시작한다 | [[ux-decisions\|UX HS1]] |
 | T-0375 | 파일을 열면 그 파일의 모양을 지키고, 기억해 둔 모양은 바꾸지 않는다 | [[ux-decisions\|UX HS1]] |
 | T-0376 | 호출 블록을 삽입할 때 화면 상태로 묻고, 답하면 삽입한다 | [[01-requirements#^r-blk\|R-BLK-07]] |
@@ -3260,7 +3269,7 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 
 ### [단위] `apps/web/src/storage/browser-db.test.ts`
 
-브라우저 데이터베이스(06-web 1.1, 2). Vitest · 테스트 15개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]].
+브라우저 데이터베이스(06-web 1.1, 2). Vitest · 테스트 17개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-09]], [[ux-decisions|UX BC1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3274,6 +3283,8 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 | T-0965 | 저장 공간이 모자란 것을 다른 실패와 구분한다 | [[01-requirements#^r-web\|R-WEB-09]] |
 | T-3599 | 이름 바꾸기는 이름만 바꾸고, 문서가 없거나 저장 공간이 모자라면 그렇다고 알린다 | [[defects#BUG-38\|BUG-38]] |
 | T-0966 | 메모리는 이 페이지 동안 문서를 지킨다 | [[01-requirements#^r-web\|R-WEB-09]] |
+| T-3736 | clears one kind and keeps the others, in IndexedDB and in memory | [[ux-decisions\|UX BC1]] |
+| T-3737 | says when clearing failed | [[ux-decisions\|UX BC1]] |
 | T-0782 | 06-web 2: IndexedDB가 없으면 메모리를 쓴다 | - |
 | T-0783 | 06-web 2: 다른 탭이 데이터베이스를 막으면 메모리를 쓴다 | - |
 | T-0784 | 06-web 2: 열기에 실패하면 메모리를 쓴다 | - |
@@ -3311,7 +3322,7 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 
 ### [단위] `apps/web/src/storage/settings-store.test.ts`
 
-설정 저장소(03-editor 6, 06-web 7). Vitest · 테스트 10개.
+설정 저장소(03-editor 6, 06-web 7). Vitest · 테스트 12개. 파일 전체가 확인하는 것: [[ux-decisions|UX BC1]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3323,6 +3334,8 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 | T-0792 | 리스너가 듣기를 멈출 때까지 변경을 알린다 | - |
 | T-0793 | 06-web 7: 다른 탭에서 바꾼 설정을 읽고 알린다 | - |
 | T-0794 | dispose 뒤에는 다른 탭을 따르지 않는다 | - |
+| T-3738 | removes every setting of the app, only its own, and tells listeners | [[ux-decisions\|UX BC1]] |
+| T-3739 | says when the browser refused | [[ux-decisions\|UX BC1]] |
 | T-0795 | localStorage를 반환한다 | - |
 | T-0796 | localStorage를 읽다가 예외가 나면(사이트 데이터 차단) null을 반환한다 | - |
 

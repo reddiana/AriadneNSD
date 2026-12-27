@@ -127,6 +127,36 @@ describe('settings store', () => {
   });
 });
 
+describe('clearing the settings (UX BC1)', () => {
+  it('T-3738 · UX BC1: removes every setting of the app, only its own, and tells listeners', () => {
+    const { storage, items } = memoryStorage({
+      'ariadne-nsd.setting.a': '1',
+      'ariadne-nsd.setting.b': '2',
+      other: 'x',
+    });
+    const settings = createSettingsStore(storage, () => undefined);
+    const changed: string[] = [];
+    settings.onChange((key) => changed.push(key));
+    expect(settings.clear()).toBe(true);
+    expect([...items.keys()]).toEqual(['other']);
+    expect(settings.get('a')).toBeUndefined();
+    expect(changed.sort()).toEqual(['a', 'b']);
+  });
+
+  it('T-3739 · UX BC1: says when the browser refused', () => {
+    const { storage } = memoryStorage({ 'ariadne-nsd.setting.a': '1' });
+    const errors: string[] = [];
+    const refusing = Object.assign(Object.create(storage) as typeof storage, {
+      removeItem: () => {
+        throw new Error('blocked');
+      },
+    });
+    const settings = createSettingsStore(refusing, (detail) => errors.push(detail));
+    expect(settings.clear()).toBe(false);
+    expect(errors).toEqual(['Could not remove setting a: Error: blocked']);
+  });
+});
+
 describe('browser local storage', () => {
   it('T-0795: returns localStorage', () => {
     const { storage } = memoryStorage();
