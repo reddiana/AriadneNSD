@@ -2,7 +2,7 @@
 title: 스케치북
 tags:
   - plan
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 # 스케치북
@@ -145,6 +145,7 @@ updated: 2026-12-26
 | M74 | 흐린 메뉴와 정보 창의 로고 (2026-11-26) | 쓸 수 없는 메뉴 항목이 흐리다는 것이 한눈에 보이게(D1~D3: 더 옅은 글자색, 흐린 항목의 hover 배경, 까닭 툴팁, 고대비 기준), 도움말 › "AriadneNSD에 대하여" 창의 로고 자리(A1~A3). 라이트 · 다크 나란히 | https://claude.ai/artifact/JHosVr1MGzmc8ZkYfSegUU | `diary/assets/2026-11-26-disabled-and-about-study.html` |
 | M76 | 확대 · 축소 버튼 (2026-11-27) | 툴바의 "확대 ▾" 드롭다운 대신 바로 누르는 버튼: Z1 [−] 100% [+](숫자는 100%로), Z2 [−] [100% ▾] [+], Z3 [−] [+]만(숫자는 상태 표시줄) | https://claude.ai/artifact/Fz3ttWwSbTiwsjshA18ubn | `diary/assets/2026-11-27-zoom-buttons-study.html` |
 | M118 | If 조건을 입력하는 동안의 사선 (2026-12-26, 결정함: C → [[ux-decisions#IE2. 조건은 글자 둘레의 작은 칸에서 입력한다\|IE2]]) | 메인테이너: "입력하는 동안에도 그 사선이 보이면 좋겠어요". 지금은 인라인 에디터의 바탕이 머리 칸 전체를 덮어 사선 · 라벨 · 블록 색이 사라짐(Case · 병렬 처리도 같음). 직접 입력해 보는 네 안: A 지금, B 블록 색 그대로 + 사선 · 라벨, C 글자 둘레만 작은 입력 칸, D 종이 색 바탕 + 사선 · 라벨(추천). 상황 여덟(긴 글 · 여러 줄 · 빈 조건 · 좁은 칸 등)과 테마 넷. 뒤에 더한 비교(결정함: 안쪽 3px → [[ux-decisions#IE3. 입력 칸의 테두리는 블록의 선 안쪽에 가는 주황\|IE3]]): 블록 전체가 입력 칸일 때 주황 테두리의 자리와 굵기(선 위에 겹치기 1 · 2px(2px 추천), 1px로 안쪽 1 · 2 · 3px)와 배포된 2px 테두리 | https://claude.ai/artifact/CdVMboTc4SjUrkXWqxp7qU | `diary/assets/2026-12-26-if-input-diagonals-study.html` |
+| M122 | 이 브라우저에 남은 것 지우기 (2026-12-27, 답을 기다림) | 함께 쓰는 PC에서 최근 파일 · 로컬 백업 · 환경 설정 · 브라우저 문서를 앱 안에서 지우기. Q1 최근 파일 목록 지우기의 자리: 1번 최근 파일 ▸ 의 맨 아래(추천), 2번 따로 두지 않음. Q2 모두 지우는 명령의 자리: 1번 파일 메뉴의 맨 아래(추천), 2번 환경 설정 창. Q3 묻는 창: 1번 무엇을 지울지 고르기, 저장한 문서는 처음에 꺼짐(추천), 2번 한 번에 모두 | https://claude.ai/artifact/CCvFpmyj9bm7DdkrnuFcFq | `diary/assets/2026-12-27-clear-browser-data-study.html` |
 
 ## 로고와 아이콘
 
