@@ -13,11 +13,16 @@
 set -euo pipefail
 
 QUARTZ_TAG="v4.5.2"   # pages.yml의 QUARTZ_TAG와 같게 둔다
+QUARTZ_COMMIT="4923affa7722dfc751f1074348e6dad214fe0c08"   # 그 태그의 커밋. pages.yml의 QUARTZ_COMMIT과 같게 둔다
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 QUARTZ_DIR="${QUARTZ_DIR:-$REPO/site/.quartz}"
 
 if [ ! -d "$QUARTZ_DIR/.git" ]; then
   git clone --quiet --depth 1 --branch "$QUARTZ_TAG" https://github.com/jackyzha0/quartz.git "$QUARTZ_DIR"
+  if [ "$(git -C "$QUARTZ_DIR" rev-parse HEAD)" != "$QUARTZ_COMMIT" ]; then
+    echo "Quartz $QUARTZ_TAG 태그가 정해 둔 커밋($QUARTZ_COMMIT)이 아닙니다" >&2
+    exit 1
+  fi
 fi
 if [ ! -d "$QUARTZ_DIR/node_modules" ]; then
   (cd "$QUARTZ_DIR" && npm ci --no-audit --no-fund)
