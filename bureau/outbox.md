@@ -50,7 +50,7 @@ draft: false
 ### 홍보 · 측정 · 도구
 
 - 영어 페이스북 그룹 세 곳(2026-11-22 올림)의 승인 · 반응을 보고 더 올릴지. 12-10: 두 곳 승인 대기, DSA+LeetCode 반응 1. 한국어 그룹 · 브랜드 페이지는 하지 않음 → [[promotion-log#올린 기록]]
-- inf-schule 양식 보내기(초안 8)와 페이스북 대기 그룹 확인 → [[2026-12-12-02-promo-strategy]]
+- 페이스북 대기 그룹 확인 → [[2026-12-12-02-promo-strategy]]
 - AT-05: 기준 기기를 정하고(`https://ariadnensd.com/?perf`로 가진 기기에서 재기), 남은 여섯 명령(브라우저의 글자 재배치)을 어떻게 할지 → [[01-requirements#5.2 MVP의 인수 기준]] · [[backlog#리팩토링]]
 - Windows 알림 훅을 다시 켤지(`.claude/settings.local.json`의 `hooks`를 비워 둠)
 - `pnpm --filter @ariadne-nsd/web doc-shots`를 PC에서 돌려, 클라우드에서 찍은 두 그림의 글꼴을 맞출지 → [[2026-12-05-10-docs-sync-ux]]
