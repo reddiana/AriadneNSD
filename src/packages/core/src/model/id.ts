@@ -11,6 +11,17 @@ const prefixes: Readonly<Record<IdKind, string>> = {
   fold: 'f',
 };
 
+/**
+ * The largest number an id may have (01-file-format 3.3): 15 digits, which a JavaScript number
+ * still holds exactly and counts on from. A larger one would lose digits and give the same id twice.
+ */
+export const maxIdNumber = 999_999_999_999_999;
+
+/** Whether a text is an id with this prefix: a whole number from 1, at most `maxIdNumber`. */
+export function isIdOf(prefix: string, text: string): boolean {
+  return text.startsWith(prefix) && /^[1-9]\d{0,14}$/.test(text.slice(prefix.length));
+}
+
 /** Issues new ids. Created from a document, so the same document always gives the same ids. */
 export type IdGenerator = {
   /** Returns a new id of the given kind and remembers it, so the next call gives another. */
@@ -21,11 +32,14 @@ export type IdGenerator = {
  * Creates an id generator for a document. A new id is the largest number already used with that
  * prefix, plus one (01-model 1.7). No UUIDs, clocks, or random numbers, so commands stay
  * deterministic. `alsoAvoid` adds ids that must not be reused even though the content no longer
- * has them, for example ids still referred to by the view state.
+ * has them, for example ids still referred to by the view state. When the largest number is
+ * `maxIdNumber` already, the smallest number not used is taken instead.
  */
 export function createIdGenerator(content: Content, alsoAvoid: Iterable<Id> = []): IdGenerator {
   const largest = new Map<string, number>();
+  const used = new Set<Id>();
   const note = (id: Id): void => {
+    used.add(id);
     const parsed = parseId(id);
     if (parsed !== null && parsed.number > (largest.get(parsed.prefix) ?? 0)) {
       largest.set(parsed.prefix, parsed.number);
@@ -37,11 +51,21 @@ export function createIdGenerator(content: Content, alsoAvoid: Iterable<Id> = []
   for (const id of alsoAvoid) {
     note(id);
   }
+  /** The last number taken from below, once a prefix has reached `maxIdNumber`. */
+  const smallest = new Map<string, number>();
   return {
     next: (kind) => {
       const prefix = prefixes[kind];
-      const number = (largest.get(prefix) ?? 0) + 1;
-      largest.set(prefix, number);
+      let number = (largest.get(prefix) ?? 0) + 1;
+      if (number <= maxIdNumber) {
+        largest.set(prefix, number);
+      } else {
+        number = (smallest.get(prefix) ?? 0) + 1;
+        while (used.has(`${prefix}${String(number)}`)) {
+          number += 1;
+        }
+        smallest.set(prefix, number);
+      }
       return `${prefix}${String(number)}`;
     },
   };

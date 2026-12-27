@@ -18,6 +18,18 @@ export function nodeIo(version: string, loadFonts: () => Promise<SaveFonts>): Io
       return Buffer.concat(chunks).toString('utf8');
     },
     writeFile: async (path, text) => writeFile(path, text, 'utf8'),
+    writeNewFile: async (path, text) => {
+      try {
+        // `wx` checks and creates in one step, and does not follow a link that is in the way.
+        await writeFile(path, text, { encoding: 'utf8', flag: 'wx' });
+        return true;
+      } catch (error) {
+        if (error instanceof Error && 'code' in error && error.code === 'EEXIST') {
+          return false;
+        }
+        throw error;
+      }
+    },
     out: (text) => process.stdout.write(text),
     err: (text) => process.stderr.write(text),
     fonts: async () => (fonts ??= loadFonts()),

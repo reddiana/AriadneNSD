@@ -43,8 +43,8 @@ A JSON Schema of it: https://ariadnensd.com/model.schema.json (the shape only; t
 - `settings.locale`: {{locales|or}}. The language of the words the editor draws ("True"/"False", "default"). Use `ko` when the user writes Korean, otherwise `en`.
 - `view`: copy it exactly as above (`resultSymbol`, {{resultSymbols|or}}, is how a call's result is drawn).
 - `diagrams[].head` is optional; its `kind` is {{headKinds|or}}. `{"kind":"method","text":"name(params)"}` for a function, `{"kind":"event","text":"On click"}` for a handler. Leave `head` out for a plain diagram.
-- `diagrams[].position` is optional: `{"x":0,"y":0}`, whole numbers of px (not negative). Where the diagram is drawn on the paper. Leave it out (the usual case) and the diagrams are placed automatically; if any diagram has one, all are placed by hand (one without it goes below the one before it) and overlaps are pushed apart.
-- `diagrams[].width` is optional: a whole number of px. The diagram is drawn that wide and long text wraps inside it. Leave it out (the usual case) and the diagram is as wide as its longest line.
+- `diagrams[].position` is optional: `{"x":0,"y":0}`, whole numbers of px from 0 to 1000000. Where the diagram is drawn on the paper. Leave it out (the usual case) and the diagrams are placed automatically; if any diagram has one, all are placed by hand (one without it goes below the one before it) and overlaps are pushed apart.
+- `diagrams[].width` is optional: a whole number of px from 1 to 1000000. The diagram is drawn that wide and long text wraps inside it. Leave it out (the usual case) and the diagram is as wide as its longest line.
 
 ## Blocks
 
@@ -75,7 +75,7 @@ A body is an array of blocks, drawn top to bottom. The block kinds are {{blockKi
 
 ## Rules (a link that breaks one does not open)
 
-1. Ids: diagrams `d1, d2, …`, blocks `b1, b2, …`, branches and arms `r1, r2, …`. A prefix and a whole number from 1, no leading zeros. Every id is used once in the whole document.
+1. Ids: diagrams `d1, d2, …`, blocks `b1, b2, …`, branches and arms `r1, r2, …`. A prefix and a whole number from 1, no leading zeros, at most 15 digits. Every id is used once in the whole document.
 2. Every `body` holds at least one block. An empty branch holds an empty process block: `{"id":"b9","kind":"process","text":""}`.
 3. Only the keys shown here. No other keys, no comments, no trailing commas.
 4. Plain JSON strings: escape `"` and `\` as `\"` and `\\`.

@@ -439,16 +439,16 @@ AriadneNSD는 하나의 편집기를 여러 배포 대상에 제공합니다. �
 | 부분 | 내용 |
 | --- | --- |
 | 자극원 | 링크를 만든 누구나(꾸민 사람도) |
-| 자극 | 잘리거나 바뀐 공유 링크, 아주 긴 링크, 작게 꾸렸지만 풀면 아주 커지는 링크(zip bomb), 모델이 파일의 규칙을 어기는 링크를 연다 |
+| 자극 | 잘리거나 바뀐 공유 링크, 아주 긴 링크, 작게 꾸렸지만 풀면 아주 커지는 링크(zip bomb), 모델이 파일의 규칙을 어기는 링크, 아주 깊거나 아주 많이 그리게 하는 모델의 링크를 연다 |
 | 환경 | 웹. 페이지를 처음 열 때나, 열린 탭의 주소창에 붙여 넣을 때 |
 | 대상 | 웹 셸의 공유 링크 읽기(`apps/web/src/files/share-link.ts`)와 모델 파서 |
 | 응답 | 링크를 열지 않고 이유(손상 · 너무 큼 · 더 새 버전 · 이 브라우저가 풀 수 없음)를 알린 뒤 평소처럼 시작한다. 지금 문서는 바뀌지 않는다 |
-| 응답 측정 | 편집기가 죽는 경우 **0번**. 1 MB가 넘는 링크는 **풀지 않음**. 푼 크기가 16 MB를 넘는 순간 **멈춤** |
-| 목표의 근거 | 1 MB는 브라우저가 주소로 받는 한도(Chromium 2 MB, 다른 브라우저는 더 작은 경우가 있음)의 안쪽이다([[06-web#3. 공유 URL과 보기 모드]]). 16 MB는 근거 없음(제안값: 링크가 메모리를 다 쓰지 않게 하는 상한) |
+| 응답 측정 | 편집기가 죽는 경우 **0번**. 1 MB가 넘는 링크는 **풀지 않음**. 푼 크기가 16 MB를 넘는 순간 **멈춤**. 200겹이 넘거나 그릴 양이 20,000을 넘는 모델은 **그리지 않음** |
+| 목표의 근거 | 1 MB는 브라우저가 주소로 받는 한도(Chromium 2 MB, 다른 브라우저는 더 작은 경우가 있음)의 안쪽이다([[06-web#3. 공유 URL과 보기 모드]]). 16 MB는 근거 없음(제안값: 링크가 메모리를 다 쓰지 않게 하는 상한). 그릴 양의 20,000은 Chromium이 약 2초에 여는 양이다([[01-model#3. 불변식]]) |
 
 - **아키텍처:** 길이를 먼저 보고, 스트림으로 풀며 크기를 세고, 모델은 파일과 같은 검증 파서를 거친다 → [[0043-share-link-in-fragment|ADR-0043]], [[06-web#3. 공유 URL과 보기 모드]]
-- **테스트:** 단위 테스트(잘린 · 바뀐 · 긴 링크, zip bomb, 봉투가 틀린 JSON, 모델 검증 실패)와 E2E(손상된 링크로 페이지를 엶). **실행할 때:** 모든 커밋
-- **테스트 ID:** [[99-test-list#^t-apps-web-src-files-share-link-test-ts|T-1140]]
+- **테스트:** 단위 테스트(잘린 · 바뀐 · 긴 링크, zip bomb, 봉투가 틀린 JSON, 모델 검증 실패, 중첩과 그릴 양의 한도)와 E2E(손상된 링크로 페이지를 엶). **실행할 때:** 모든 커밋
+- **테스트 ID:** [[99-test-list#^t-apps-web-src-shell-web-shell-test-ts|T-3730]], [[99-test-list#^t-apps-web-src-shell-web-shell-test-ts|T-3731]], [[99-test-list#^t-apps-web-src-files-share-command-test-ts|T-3732]], [[99-test-list#^t-apps-web-src-files-share-link-test-ts|T-1140]], [[99-test-list#^t-apps-web-src-files-zip-test-ts|T-3729]], [[99-test-list#^t-skills-ariadne-nsd-src-engine-test-ts|T-3733]], [[99-test-list#^t-packages-core-src-layout-drawn-size-test-ts|T-3726]], [[99-test-list#^t-packages-core-src-layout-drawn-size-test-ts|T-3727]]
 
 ### QA-22 조작 규칙의 변경 (제안)
 

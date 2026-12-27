@@ -15,14 +15,32 @@ export async function zipTexts(entries: ReadonlyArray<ZipEntry>): Promise<Uint8A
   return zipSync(files, { level: 6 });
 }
 
-/** Unpacks the files whose names `accept` takes. Folders in the zip are left out of the names. */
+/** The most bytes the files of one zip may unpack to (the zip bomb guard). */
+export const maxUnzippedBytes = 256 * 1024 * 1024;
+
+/**
+ * Unpacks the files whose names `accept` takes. Folders in the zip are left out of the names.
+ * Throws before unpacking when the files say they are larger than `limit` together; fflate never
+ * writes more than the size a file says.
+ */
 export async function unzipTexts(
   bytes: Uint8Array,
   accept: (name: string) => boolean,
+  limit: number = maxUnzippedBytes,
 ): Promise<ReadonlyArray<ZipEntry>> {
   const { strFromU8, unzipSync } = await import('fflate');
+  let total = 0;
   const files = unzipSync(bytes, {
-    filter: (file) => !file.name.endsWith('/') && accept(baseOf(file.name)),
+    filter: (file) => {
+      if (file.name.endsWith('/') || !accept(baseOf(file.name))) {
+        return false;
+      }
+      total += file.originalSize;
+      if (total > limit) {
+        throw new Error(`the zip unpacks to more than ${String(limit)} bytes`);
+      }
+      return true;
+    },
   });
   return Object.entries(files).map(([name, data]) => ({
     name: baseOf(name),

@@ -514,16 +514,19 @@ function arrangeByHand(measures: ReadonlyArray<DiagramMeasure>): Stacked {
   const resolved = resolveDiagramOverlaps(wanted);
   const at = (measure: DiagramMeasure): { x: number; y: number } =>
     resolved.get(measure.diagram.id) ?? { x: 0, y: 0 };
-  const minX = Math.min(...measures.map((m) => at(m).x));
-  const minY = Math.min(...measures.map((m) => at(m).y));
+  const minX = measures.reduce((least, m) => Math.min(least, at(m).x), Infinity);
+  const minY = measures.reduce((least, m) => Math.min(least, at(m).y), Infinity);
   const placed: Placed[] = measures.map((measure) => ({
     measure,
     x: at(measure).x - minX,
     y: at(measure).y - minY,
   }));
   return {
-    width: Math.max(...placed.map((p) => p.x + p.measure.width)),
-    height: Math.max(...placed.map((p) => p.y + p.measure.headHeight + p.measure.bodyHeight)),
+    width: placed.reduce((most, p) => Math.max(most, p.x + p.measure.width), -Infinity),
+    height: placed.reduce(
+      (most, p) => Math.max(most, p.y + p.measure.headHeight + p.measure.bodyHeight),
+      -Infinity,
+    ),
     placed,
   };
 }

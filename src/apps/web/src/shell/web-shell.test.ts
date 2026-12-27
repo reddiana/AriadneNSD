@@ -1314,6 +1314,47 @@ describe('web shell: share links and view mode (R-WEB-05, R-WEB-06)', () => {
     expect(editor.opened.length).toBe(opened);
   });
 
+  it('T-3730 · QA-21 · R-WEB-11: a link or a pasted model that would draw too much is not opened, and says so', async () => {
+    const { shell, editor } = setup();
+    await shell.start(editor);
+    const opened = editor.opened.length;
+    const large = JSON.parse(model) as object;
+    const blocks = Array.from({ length: 20_001 }, (_, index) => ({
+      id: `b${String(index + 1)}`,
+      kind: 'process',
+      text: '',
+    }));
+    const value = { ...large, diagrams: [{ id: 'd1', body: blocks }] };
+    const packed = toBase64Url(
+      new TextEncoder().encode(JSON.stringify({ name: 'x', model: value })),
+    );
+    // Uncompressed it is longer than a link may be, so it is packed as the app packs it.
+    expect(packed.length).toBeGreaterThan(1024 * 1024);
+    await shell.openShareLink(
+      await writeShareLink(JSON.stringify(value), 'x.ns.svg', browserDeflate()),
+    );
+    expect(editor.confirmed.at(-1)?.message).toMatch(
+      /^This share link is too large to open\.\nReason: the diagram has more than 20000 blocks/,
+    );
+    await shell.pastedDocument.open(JSON.stringify(value));
+    expect(editor.confirmed.at(-1)?.message).toMatch(/^This model JSON is too large to open\./);
+    expect(editor.opened.length).toBe(opened);
+  });
+
+  it('T-3731 · QA-21: a link whose document cannot be drawn does not stop the start', async () => {
+    const { shell, editor } = setup();
+    const heard: boolean[] = [];
+    shell.onViewMode((isViewing) => heard.push(isViewing));
+    editor.open = () => {
+      throw new RangeError('Maximum call stack size exceeded');
+    };
+    await shell.start(editor, await link());
+    expect(editor.confirmed.at(-1)?.message).toMatch(/cannot be opened\.\nReason: RangeError/);
+    expect(shell.isViewing()).toBe(false);
+    expect(heard.at(-1)).toBe(false);
+    expect(editor.status().readOnly).toBe(false);
+  });
+
   it('T-0900: a link opened later asks before it replaces an edited new document, then shows view mode', async () => {
     const { shell, editor } = setup();
     await shell.start(editor);

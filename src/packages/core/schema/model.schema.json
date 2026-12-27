@@ -58,14 +58,15 @@
             "additionalProperties": false,
             "required": ["x", "y"],
             "properties": {
-              "x": { "type": "integer", "minimum": 0 },
-              "y": { "type": "integer", "minimum": 0 }
+              "x": { "type": "integer", "minimum": 0, "maximum": 1000000 },
+              "y": { "type": "integer", "minimum": 0, "maximum": 1000000 }
             }
           },
           "width": {
             "description": "The set width in drawing px; long text wraps inside it. Left out for the automatic width (as wide as the longest line).",
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "maximum": 1000000
           },
           "body": { "$ref": "#/$defs/body" },
           "folds": { "$ref": "#/$defs/folds" }
@@ -89,10 +90,10 @@
     }
   },
   "$defs": {
-    "diagramId": { "type": "string", "pattern": "^d[1-9][0-9]*$" },
-    "blockId": { "type": "string", "pattern": "^b[1-9][0-9]*$" },
-    "branchId": { "type": "string", "pattern": "^r[1-9][0-9]*$" },
-    "foldId": { "type": "string", "pattern": "^f[1-9][0-9]*$" },
+    "diagramId": { "type": "string", "pattern": "^d[1-9][0-9]{0,14}$" },
+    "blockId": { "type": "string", "pattern": "^b[1-9][0-9]{0,14}$" },
+    "branchId": { "type": "string", "pattern": "^r[1-9][0-9]{0,14}$" },
+    "foldId": { "type": "string", "pattern": "^f[1-9][0-9]{0,14}$" },
     "body": {
       "description": "Blocks drawn top to bottom. Never empty: an empty branch holds an empty process block.",
       "type": "array",

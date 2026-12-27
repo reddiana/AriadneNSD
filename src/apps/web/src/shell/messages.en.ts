@@ -80,6 +80,7 @@ export const english = {
   'paste.notDocument': 'This text is not an AriadneNSD document (model JSON or share link).',
   'paste.newerVersion':
     'This document was made by a newer version of AriadneNSD. Reload the page to open it.',
+  'paste.tooLarge': 'This model JSON is too large to open.',
   'paste.damaged': 'This model JSON is damaged and cannot be opened.',
   'notice.pasteReasonCopied': 'Copied the reason. Paste it to the AI that wrote the text.',
   'paste.failed':

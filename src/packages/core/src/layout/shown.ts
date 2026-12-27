@@ -141,7 +141,12 @@ export function placeSiteFolds(
       last !== undefined && first?.seq === last.seq
         ? { fold, lo: Math.min(first.index, last.index), hi: Math.max(first.index, last.index) }
         : { fold, lo: end.index, hi: end.index };
-    places.set(end.seq, [...(places.get(end.seq) ?? []), range]);
+    const ranges = places.get(end.seq);
+    if (ranges === undefined) {
+      places.set(end.seq, [range]);
+    } else {
+      ranges.push(range);
+    }
   }
   return places;
 }
@@ -238,7 +243,10 @@ function nest(
         ? isFoldedAt(view.folded, at.prefix, region.fold.id)
         : view.folded.has(region.fold.id);
     if (!isFolded && !view.bands) {
-      items.push(...inner);
+      // One by one: spreading a long list into a call overflows the call stack.
+      for (const item of inner) {
+        items.push(item);
+      }
     } else {
       items.push({
         kind: 'fold',

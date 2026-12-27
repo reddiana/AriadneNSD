@@ -2,6 +2,8 @@
 // copies it. Long links are copied with a warning, links too long for browsers are not made, and
 // where the clipboard refuses, the link is shown in the editor's modal to copy by hand (UX SH2).
 
+import { contentSize, maxDrawnSize, parseModelJson } from '@ariadne-nsd/core';
+
 import type { EditorHandle } from '../editor-contract';
 import type { ShellMessageKey } from '../shell/messages';
 import type { Notices } from '../shell/notices';
@@ -89,7 +91,13 @@ async function makeLink(
   host: ShareHost,
 ): Promise<Made> {
   try {
-    const fragment = await writeShareLink(editor.snapshot(), documentName, host.deflate);
+    const snapshot = editor.snapshot();
+    // A link that the app would not open is not made (QA-21).
+    const parsed = parseModelJson(snapshot);
+    if (parsed.ok && contentSize(parsed.value.doc.content) > maxDrawnSize) {
+      return { kind: 'tooLong', length: snapshot.length };
+    }
+    const fragment = await writeShareLink(snapshot, documentName, host.deflate);
     const url = shareLinkUrl(host.page, fragment);
     return url.length > maxShareLinkLength
       ? { kind: 'tooLong', length: url.length }

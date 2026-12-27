@@ -3,7 +3,7 @@
 // a share link opens in the browser.
 
 import type { Doc } from '@ariadne-nsd/core';
-import { parseModel } from '@ariadne-nsd/core';
+import { contentSize, maxDrawnSize, parseModel } from '@ariadne-nsd/core';
 
 import type { ReadOnlyReason } from '../editor-contract';
 import { documentFileName } from '../files/file-name';
@@ -89,7 +89,12 @@ export function createShareView(ctx: ShellContext, deps: ShareViewDeps): ShareVi
       );
       return null;
     }
-    return { doc: parsed.value.doc, name: documentFileName(read.name, text('file.untitled')) };
+    const { doc } = parsed.value;
+    if (isTooLargeToOpen(doc)) {
+      await explainLinkFailure('link.tooLarge', 'tooLarge', tooLargeDetail);
+      return null;
+    }
+    return { doc, name: documentFileName(read.name, text('file.untitled')) };
   }
 
   /**
@@ -136,7 +141,15 @@ export function createShareView(ctx: ShellContext, deps: ShareViewDeps): ShareVi
 
   async function openShared(shared: SharedDocument, leave: Leave): Promise<void> {
     const next = deps.newStore(options.newKey(), shared.name, { kind: 'none' });
-    await deps.switchTo(next, null, undefined, leave, shared.doc, true);
+    try {
+      await deps.switchTo(next, null, undefined, leave, shared.doc, true);
+    } catch (error) {
+      // A document that passed every check and still cannot be drawn: a bug of ours, but the link
+      // is anyone's, so it must not stop the app from starting.
+      setReadOnlyReason(null);
+      state.editor?.setReadOnly(false);
+      await explainLinkFailure('link.damaged', 'notDrawn', String(error));
+    }
   }
 
   async function openShareLink(fragment: string): Promise<void> {
@@ -180,6 +193,17 @@ export function createShareView(ctx: ShellContext, deps: ShareViewDeps): ShareVi
     startEditing,
   };
 }
+
+/**
+ * Whether a document from a link or a pasted text would draw more than the app stays usable with
+ * (QA-21). A file the user has is opened whatever its size: it may be their own work.
+ */
+export function isTooLargeToOpen(doc: Doc): boolean {
+  return contentSize(doc.content) > maxDrawnSize;
+}
+
+/** Why, in English, for the problem report and the AI that made the document (UX LG6). */
+export const tooLargeDetail = `the diagram has more than ${String(maxDrawnSize)} blocks (every 100 characters of text count as one)`;
 
 function linkFailureMessage(reason: Exclude<ShareLinkFailure, 'notShareLink'>): ShellMessageKey {
   switch (reason) {

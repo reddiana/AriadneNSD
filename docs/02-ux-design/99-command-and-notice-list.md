@@ -383,6 +383,7 @@ tags:
 | 알 수 없는 요소 {count}개 | `nsd.loss.unknownElements.other` | 웹 셸 |
 | 이 텍스트는 AriadneNSD 문서(모델 JSON이나 공유 링크)가 아닙니다. | `paste.notDocument` | 웹 셸 |
 | 이 문서는 더 새 버전의 AriadneNSD가 만든 것입니다. 페이지를 새로 고친 뒤 여세요. | `paste.newerVersion` | 웹 셸 |
+| 이 모델 JSON은 너무 커서 열 수 없습니다. | `paste.tooLarge` | 웹 셸 |
 | 이 모델 JSON은 손상되어 열 수 없습니다. | `paste.damaged` | 웹 셸 |
 | 오류 내용을 복사했습니다. 그 텍스트를 쓴 AI에게 붙여 주세요. | `notice.pasteReasonCopied` | 웹 셸 |
 | “{name}”을(를) 이 브라우저에 저장했습니다. | `notice.savedInBrowser` | 웹 셸 |

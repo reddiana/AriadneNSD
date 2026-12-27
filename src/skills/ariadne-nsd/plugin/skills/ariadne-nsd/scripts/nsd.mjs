@@ -1813,6 +1813,10 @@ function groupOfKind(kind) {
 function isControlKind(kind) {
 	return groupOfKind(kind) !== "leaf";
 }
+/** Whether a block has a text of its own. */
+function hasText(block) {
+	return blockDescriptors[block.kind].text !== null;
+}
 blockKinds.filter((kind) => blockDescriptors[kind].create !== null).filter((kind) => isControlKind(kind));
 var ofBranch = (branch, slot, armIndex = -1) => ({
 	seq: branch.body,
@@ -1887,24 +1891,38 @@ var prefixes = {
 	branch: "r",
 	fold: "f"
 };
+/** Whether a text is an id with this prefix: a whole number from 1, at most `maxIdNumber`. */
+function isIdOf(prefix, text) {
+	return text.startsWith(prefix) && /^[1-9]\d{0,14}$/.test(text.slice(prefix.length));
+}
 /**
 * Creates an id generator for a document. A new id is the largest number already used with that
 * prefix, plus one (01-model 1.7). No UUIDs, clocks, or random numbers, so commands stay
 * deterministic. `alsoAvoid` adds ids that must not be reused even though the content no longer
-* has them, for example ids still referred to by the view state.
+* has them, for example ids still referred to by the view state. When the largest number is
+* `maxIdNumber` already, the smallest number not used is taken instead.
 */
 function createIdGenerator(content, alsoAvoid = []) {
 	const largest = /* @__PURE__ */ new Map();
+	const used = /* @__PURE__ */ new Set();
 	const note = (id) => {
+		used.add(id);
 		const parsed = parseId(id);
 		if (parsed !== null && parsed.number > (largest.get(parsed.prefix) ?? 0)) largest.set(parsed.prefix, parsed.number);
 	};
 	for (const id of contentIds(content)) note(id);
 	for (const id of alsoAvoid) note(id);
+	/** The last number taken from below, once a prefix has reached `maxIdNumber`. */
+	const smallest = /* @__PURE__ */ new Map();
 	return { next: (kind) => {
 		const prefix = prefixes[kind];
-		const number = (largest.get(prefix) ?? 0) + 1;
-		largest.set(prefix, number);
+		let number = (largest.get(prefix) ?? 0) + 1;
+		if (number <= 999999999999999) largest.set(prefix, number);
+		else {
+			number = (smallest.get(prefix) ?? 0) + 1;
+			while (used.has(`${prefix}${String(number)}`)) number += 1;
+			smallest.set(prefix, number);
+		}
 		return `${prefix}${String(number)}`;
 	} };
 }
@@ -2487,7 +2505,7 @@ function regionsIn(seq) {
 	const found = [];
 	const visit = (inner) => {
 		for (const block of inner.blocks) for (const child of innerSeqs(block)) visit(child);
-		found.push(...inner.folds);
+		for (const fold of inner.folds) found.push(fold);
 	};
 	visit(seq);
 	return found;
@@ -2759,7 +2777,9 @@ function placeSiteFolds(body, folds) {
 			lo: end.index,
 			hi: end.index
 		};
-		places.set(end.seq, [...places.get(end.seq) ?? [], range]);
+		const ranges = places.get(end.seq);
+		if (ranges === void 0) places.set(end.seq, [range]);
+		else ranges.push(range);
 	}
 	return places;
 }
@@ -2825,7 +2845,7 @@ function nest(seq, ranges, from, to, around, view, at) {
 		}
 		const inner = nest(seq, ranges, region.lo, region.hi, region, view, at);
 		const isFolded = region.fold.site === null ? isFoldedAt(view.folded, at.prefix, region.fold.id) : view.folded.has(region.fold.id);
-		if (!isFolded && !view.bands) items.push(...inner);
+		if (!isFolded && !view.bands) for (const item of inner) items.push(item);
 		else items.push({
 			kind: "fold",
 			fold: {
@@ -3206,16 +3226,16 @@ function arrangeByHand(measures) {
 		x: 0,
 		y: 0
 	};
-	const minX = Math.min(...measures.map((m) => at(m).x));
-	const minY = Math.min(...measures.map((m) => at(m).y));
+	const minX = measures.reduce((least, m) => Math.min(least, at(m).x), Infinity);
+	const minY = measures.reduce((least, m) => Math.min(least, at(m).y), Infinity);
 	const placed = measures.map((measure) => ({
 		measure,
 		x: at(measure).x - minX,
 		y: at(measure).y - minY
 	}));
 	return {
-		width: Math.max(...placed.map((p) => p.x + p.measure.width)),
-		height: Math.max(...placed.map((p) => p.y + p.measure.headHeight + p.measure.bodyHeight)),
+		width: placed.reduce((most, p) => Math.max(most, p.x + p.measure.width), -Infinity),
+		height: placed.reduce((most, p) => Math.max(most, p.y + p.measure.headHeight + p.measure.bodyHeight), -Infinity),
 		placed
 	};
 }
@@ -5552,9 +5572,49 @@ function savedDrawing(rendering, outlines) {
 		codePoints: usedCodePoints(rendering.scene, outlines)
 	};
 }
-// ../../packages/core/src/model/invariants.ts
 /**
-* Checks invariants 1–9 of 01-model 3 and lists every violation (empty when the content is
+* How many of the ranges hold each index of a sequence of `length` blocks. Ranges with an end
+* outside the sequence are left out.
+*/
+function rangesAround(length, ranges) {
+	const steps = new Array(length + 1).fill(0);
+	for (const { lo, hi } of ranges) if (lo >= 0 && lo <= hi && hi < length) {
+		steps[lo] = (steps[lo] ?? 0) + 1;
+		steps[hi + 1] = (steps[hi + 1] ?? 0) - 1;
+	}
+	let around = 0;
+	return steps.slice(0, length).map((step) => {
+		around += step;
+		return around;
+	});
+}
+/**
+* The most control blocks and fold regions around one block of a sequence. Stops counting at
+* `limit + 1`, so a sequence nested deeper than the call stack is safe to ask about.
+*/
+function nestingOf(seq, limit = 200) {
+	const position = new Map(seq.blocks.map((block, index) => [block.id, index]));
+	const around = rangesAround(seq.blocks.length, seq.folds.map((fold) => ({
+		lo: position.get(fold.first) ?? -1,
+		hi: position.get(fold.last) ?? -1
+	})));
+	let deepest = 0;
+	for (const [index, block] of seq.blocks.entries()) {
+		const folds = around[index] ?? 0;
+		deepest = Math.max(deepest, folds);
+		if (shapeProblem(block) !== null) continue;
+		for (const child of childSeqs(block)) {
+			if (deepest > limit || folds + 1 > limit) return limit + 1;
+			deepest = Math.max(deepest, folds + 1 + nestingOf(child.seq, limit - folds - 1));
+		}
+	}
+	return Math.min(deepest, limit + 1);
+}
+// ../../packages/core/src/model/invariants.ts
+/** The largest set width and position of a diagram, in px. Far above any drawing. */
+var maxDiagramPx = 1e6;
+/**
+* Checks invariants 1–10 of 01-model 3 and lists every violation (empty when the content is
 * valid). Header name rules are not invariants and are not checked here.
 */
 function checkInvariants(content) {
@@ -5601,20 +5661,24 @@ function checkInvariants(content) {
 	};
 	for (const diagram of content.diagrams) {
 		note(diagram.id);
+		if (nestingOf(diagram.body) > 200) {
+			report(10, `diagram ${diagram.id} nests deeper than ${String(200)}`, diagram.id);
+			continue;
+		}
 		checkSeq(diagram.body, diagram.id);
 		if (content.diagrams.length > 1 && isBlank(diagram)) report(7, `diagram ${diagram.id} has neither a header nor content`, diagram.id);
 		if (diagram.width !== void 0 && !isDiagramWidth(diagram.width)) report(8, `diagram ${diagram.id} has the width ${String(diagram.width)}`, diagram.id);
-		if (diagram.position !== void 0 && !isDiagramPosition(diagram.position)) report(9, `diagram ${diagram.id} has a position that is not two non-negative integers`, diagram.id);
+		if (diagram.position !== void 0 && !isDiagramPosition(diagram.position)) report(9, `diagram ${diagram.id} has a position that is not two integers from 0 to ${String(maxDiagramPx)}`, diagram.id);
 	}
 	return found;
 }
-/** Whether a value can be a diagram's set width: a positive whole number of px (ADR-0065). */
+/** Whether a value can be a diagram's set width: whole px from 1 to `maxDiagramPx` (ADR-0065). */
 function isDiagramWidth(value) {
-	return Number.isInteger(value) && value > 0;
+	return Number.isInteger(value) && value > 0 && value <= 1e6;
 }
-/** Whether a value can be a diagram's position: x and y are non-negative whole px (ADR-0066). */
+/** Whether a value can be a diagram's position: whole px from 0 to `maxDiagramPx` (ADR-0066). */
 function isDiagramPosition(value) {
-	return Number.isInteger(value.x) && value.x >= 0 && Number.isInteger(value.y) && value.y >= 0;
+	return [value.x, value.y].every((at) => Number.isInteger(at) && at >= 0 && at <= 1e6);
 }
 /** Whether a diagram has neither a header nor content: no header and one empty block. */
 function isBlank(diagram) {
@@ -5624,7 +5688,7 @@ function isBlank(diagram) {
 function checkFolds(seq, owner, report) {
 	const position = new Map(seq.blocks.map((block, index) => [block.id, index]));
 	const ranges = [];
-	for (const fold of seq.folds) {
+	for (const [at, fold] of seq.folds.entries()) {
 		const a = position.get(fold.first);
 		const b = position.get(fold.last);
 		if (a === void 0 || b === void 0) {
@@ -5635,14 +5699,144 @@ function checkFolds(seq, owner, report) {
 			report(5, `fold ${fold.id} on ${owner} ends before it starts`, fold.id);
 			continue;
 		}
-		for (const other of ranges) if (other.a === a && other.b === b) report(5, `folds ${other.id} and ${fold.id} have the same range`, fold.id);
-		else if (other.a < a && a <= other.b && other.b < b || a < other.a && other.a <= b && b < other.b) report(5, `folds ${other.id} and ${fold.id} overlap without nesting`, fold.id);
 		ranges.push({
 			id: fold.id,
+			at,
 			a,
 			b
 		});
 	}
+	ranges.sort((left, right) => left.a - right.a || right.b - left.b || left.at - right.at);
+	const open = [];
+	for (const range of ranges) {
+		while ((open.at(-1)?.b ?? range.a) < range.a) open.pop();
+		const around = open.at(-1);
+		if (around !== void 0 && around.b <= range.b) {
+			const isSame = around.a === range.a && around.b === range.b;
+			if (isSame || around.b < range.b) {
+				const [first, second] = around.at < range.at ? [around, range] : [range, around];
+				const problem = isSame ? "have the same range" : "overlap without nesting";
+				report(5, `folds ${first.id} and ${second.id} ${problem}`, second.id);
+				continue;
+			}
+		}
+		open.push(range);
+	}
+}
+// ../../packages/core/src/layout/drawn-size.ts
+/**
+* The most a document from a link or a pasted text may draw, and the most any document draws with
+* its opened call blocks. One block or fold region counts 1, and so does every `textUnit`
+* characters of text.
+*/
+var maxDrawnSize = 2e4;
+/** This many characters of text count as much as one block. */
+var textUnit = 100;
+function textSize(text) {
+	return (text?.length ?? 0) / textUnit;
+}
+/** A block's own size: itself and the text drawn in it, without the blocks inside. */
+function ownSize(block, heads) {
+	if (block.kind === "call") {
+		const { target } = block;
+		return 1 + textSize(target.kind === "local" ? heads.get(target.diagram)?.head?.text : target.name) + textSize(block.args) + textSize(block.result);
+	}
+	return hasText(block) ? 1 + textSize(block.text) : 1;
+}
+function seqSize(seq, heads) {
+	let size = 0;
+	const own = /* @__PURE__ */ new Map();
+	for (const block of seq.blocks) {
+		const blockSize = ownSize(block, heads);
+		own.set(block.id, blockSize);
+		size += blockSize;
+		for (const child of childSeqs(block)) size += textSize(child.branch?.label) + seqSize(child.seq, heads);
+	}
+	for (const fold of seq.folds) size += 1 + (fold.name === void 0 ? own.get(fold.first) ?? 0 : textSize(fold.name));
+	return size;
+}
+function headsOf(content) {
+	return new Map(content.diagrams.map((diagram) => [diagram.id, diagram]));
+}
+/** What the content draws with every call block closed (see `maxDrawnSize` for the unit). */
+function contentSize(content) {
+	const heads = headsOf(content);
+	return content.diagrams.reduce((size, diagram) => size + 1 + textSize(diagram.head?.text) + seqSize(diagram.body, heads), 0);
+}
+/**
+* Whether the opened call blocks stay within the limits: all that is drawn with them within
+* `maxDrawnSize` more than the content itself, and no block deeper than `maxNesting`.
+*/
+function isOpenedWithinLimits(content, view) {
+	if (view.opened.length === 0) return true;
+	const heads = headsOf(content);
+	const calls = /* @__PURE__ */ new Map();
+	const noteCalls = (seq) => {
+		for (const block of seq.blocks) {
+			if (block.kind === "call") calls.set(block.id, block);
+			for (const child of childSeqs(block)) noteCalls(child.seq);
+		}
+	};
+	for (const diagram of content.diagrams) noteCalls(diagram.body);
+	const methods = /* @__PURE__ */ new Map();
+	const methodOf = (diagram) => {
+		let known = methods.get(diagram.id);
+		if (known === void 0) {
+			known = {
+				size: seqSize(diagram.body, heads),
+				nesting: nestingOf(diagram.body)
+			};
+			methods.set(diagram.id, known);
+		}
+		return known;
+	};
+	const outside = content.diagrams.reduce((deepest, diagram) => Math.max(deepest, methodOf(diagram).nesting), 0);
+	let size = 0;
+	/** How deep the deepest block inside each opened path is; `null` once a limit is passed. */
+	const insides = /* @__PURE__ */ new Map();
+	const insideOf = (path) => {
+		if (path.length === 0) return outside;
+		if (path.length > 200) return null;
+		const key = path.join("/");
+		const known = insides.get(key);
+		if (known !== void 0) return known;
+		const around = insideOf(path.slice(0, -1));
+		if (around === null) return null;
+		const target = calls.get(path.at(-1) ?? "")?.target;
+		const method = target?.kind === "local" ? heads.get(target.diagram) : void 0;
+		const outermost = calls.get(path[0] ?? "");
+		let inside = around;
+		size += 1;
+		if (method !== void 0 && outermost !== void 0) {
+			const { size: methodSize, nesting } = methodOf(method);
+			size += methodSize + outermost.siteFolds.length;
+			if (size > 2e4) return null;
+			const site = siteRegions(method, outermost, path.slice(1), heads);
+			size += site.size;
+			inside += 1 + nesting + site.nesting;
+		}
+		if (size > 2e4 || inside > 200) return null;
+		insides.set(key, inside);
+		return inside;
+	};
+	return view.opened.every((path) => insideOf(path) !== null);
+}
+/** How deep the call site's own fold regions nest on the Method, and how much their names draw. */
+function siteRegions(method, outermost, via, heads) {
+	const here = outermost.siteFolds.filter((fold) => fold.via.length === via.length && fold.via.every((id, at) => id === via[at]));
+	let deepest = 0;
+	let size = 0;
+	for (const [seq, ranges] of placeSiteFolds(method.body, here)) {
+		for (const { fold, lo } of ranges) {
+			const first = seq.blocks[lo];
+			size += fold.name === void 0 && first !== void 0 ? ownSize(first, heads) : textSize(fold.name);
+		}
+		for (const around of rangesAround(seq.blocks.length, ranges)) deepest = Math.max(deepest, around);
+	}
+	return {
+		nesting: deepest,
+		size
+	};
 }
 // ../../packages/core/src/format/model-json.ts
 /** The value of the `format` field. */
@@ -5870,7 +6064,7 @@ var headStyles = Object.keys(headStyleSet);
 var resultSymbols = Object.keys(resultSymbolSet);
 Object.keys(callTargetKindSet);
 // ../../packages/core/src/format/parse-model.ts
-/** The check used when opening files: the model invariants 1–7 (01-model 3). No repair. */
+/** The check used when opening files: the model invariants 1–10 (01-model 3). No repair. */
 var invariantCheck = (content) => {
 	const violations = checkInvariants(content);
 	return violations.length === 0 ? null : violations.map((v) => `${String(v.invariant)}: ${v.message}`).join("; ");
@@ -5887,6 +6081,8 @@ function openFailure(reason, detail) {
 * Checks a parsed model JSON value and turns it into a document (01-file-format 5).
 * Older versions are migrated one step at a time; newer versions are refused. Unknown keys are
 * refused too, so that opening and saving never drops something silently (QA-04).
+* Call blocks opened in so many places that the drawing would freeze the app are read as closed
+* (01-file-format 3.3): what is opened is only how the document is shown.
 * `options.check` runs on the result; by default the model invariants (01-model 3). Tests of the
 * format alone may pass another.
 */
@@ -5897,6 +6093,7 @@ function parseModel(value, options = {}) {
 	if (!Number.isInteger(version) || typeof version !== "number" || version < 0) return openFailure("damaged", "\"version\" is not a whole number");
 	if (version === 0) return openFailure("prototype", "version 0 is the prototype format (ADR-0035)");
 	if (version > 5) return openFailure("newerVersion", `version ${String(version)} is newer than ${String(5)}`);
+	if (isNestedTooDeep(value)) return openFailure("damaged", `the blocks nest deeper than ${String(200)}`);
 	let migrated = value;
 	for (let from = version; from < 5; from += 1) {
 		const migrate = migrations.get(from);
@@ -5911,10 +6108,42 @@ function parseModel(value, options = {}) {
 	if (loaded === null) return openFailure("damaged", reader.problem ?? "unknown problem");
 	const problem = check(loaded.doc.content);
 	if (problem !== null) return openFailure("damaged", `invariant: ${problem}`);
+	const { doc } = loaded;
+	if (!isOpenedWithinLimits(doc.content, doc.view)) return {
+		ok: true,
+		value: {
+			...loaded,
+			doc: {
+				...doc,
+				view: {
+					...doc.view,
+					opened: []
+				}
+			}
+		}
+	};
 	return {
 		ok: true,
 		value: loaded
 	};
+}
+/** The most objects and arrays around a value in a model JSON that nests `maxNesting` blocks. */
+var maxJsonNesting = 820;
+/**
+* Whether the JSON nests deeper than any valid model does. Asked before anything walks the value
+* recursively (the migrations and the reader), and without recursion itself.
+*/
+function isNestedTooDeep(value) {
+	let level = [value];
+	for (let depth = 0; level.length > 0; depth += 1) {
+		if (depth > maxJsonNesting) return true;
+		const next = [];
+		for (const each of level) if (typeof each === "object" && each !== null) {
+			for (const inner of Object.values(each)) if (typeof inner === "object" && inner !== null) next.push(inner);
+		}
+		level = next;
+	}
+	return false;
 }
 function fail$1(reader, at, message) {
 	reader.problem ??= `${at}: ${message}`;
@@ -5942,7 +6171,7 @@ function readOptionalString(reader, at, fields, key) {
 }
 /** Reads an id with the prefix of its kind (01-file-format 3.3): `d`, `b`, `r` or `f`. */
 function readId(reader, at, value, prefix) {
-	if (typeof value !== "string" || !new RegExp(`^${prefix}[1-9]\\d*$`).test(value)) return fail$1(reader, at, `is not an id like "${prefix}1"`);
+	if (typeof value !== "string" || !isIdOf(prefix, value)) return fail$1(reader, at, `is not an id like "${prefix}1"`);
 	return value;
 }
 /** Reads a reference to a block id. References may dangle, so only the form is checked. */
@@ -6053,7 +6282,7 @@ function readDiagram(reader, at, value) {
 		body
 	};
 }
-/** A diagram's position: `{ x, y }`, two non-negative integers and nothing else (ADR-0066). */
+/** A diagram's position: `{ x, y }`, two whole numbers of px and nothing else (ADR-0066). */
 function readDiagramPosition(reader, at, value) {
 	const fields = readObject(reader, at, value, ["x", "y"]);
 	if (fields === null) return null;
@@ -6061,15 +6290,15 @@ function readDiagramPosition(reader, at, value) {
 	if (typeof x !== "number" || typeof y !== "number" || !isDiagramPosition({
 		x,
 		y
-	})) return fail$1(reader, at, "is not two non-negative integers x and y");
+	})) return fail$1(reader, at, `is not two integers x and y from 0 to ${String(maxDiagramPx)}`);
 	return {
 		x,
 		y
 	};
 }
-/** A diagram's set width: a positive integer (ADR-0065). */
+/** A diagram's set width: a whole number of px (ADR-0065). */
 function readDiagramWidth(reader, at, value) {
-	if (typeof value !== "number" || !isDiagramWidth(value)) return fail$1(reader, at, "is not a positive integer");
+	if (typeof value !== "number" || !isDiagramWidth(value)) return fail$1(reader, at, `is not an integer from 1 to ${String(maxDiagramPx)}`);
 	return value;
 }
 function readHead(reader, at, value) {
@@ -7155,6 +7384,17 @@ function defaultName(content) {
 	const name = head === null ? "" : headName(head).replace(/[\\/:*?"<>|]/g, "").trim();
 	return `${name === "" ? "diagram" : name}.ns.svg`;
 }
+/**
+* The file `save` writes when the command line names none: the document's name as a file name in
+* the current folder. The name can come from a link or an envelope someone else made, so only its
+* last part counts, characters that file systems refuse become `_`, and it always ends in a
+* document's extension.
+*/
+function saveName(name) {
+	const cleaned = savedName(name).replaceAll(/[\u0000-\u001f\u007f-\u009f<>:"|?*]/g, "_").replace(/[. ]+$/, "").trim();
+	if (cleaned === "") return "diagram.ns.svg";
+	return /\.ns(\.svg)?$/i.test(cleaned) ? cleaned : `${cleaned.replace(/\.svg$/i, "")}.ns.svg`;
+}
 /** The model JSON as the app writes it (2-space indent, keys in the spec's order). */
 function modelText(loaded) {
 	return serializeModelJson(loaded.doc, loaded.kept);
@@ -7178,9 +7418,13 @@ function summary(content) {
 /**
 * The share link of a document, made as File › Copy Share Link makes it (06-web 3): the app's
 * model JSON and the name in an envelope, deflate-raw, base64url, after `#ns1.d.`.
-* Links longer than the app opens are not made.
+* Links the app would not open are not made: too long, or a diagram with too many blocks.
 */
 async function makeLink(loaded, name, base = defaultBase) {
+	if (contentSize(loaded.doc.content) > 2e4) return {
+		ok: false,
+		detail: `the diagram has more than ${String(maxDrawnSize)} blocks (every 100 characters of text count as one), more than the app opens from a link`
+	};
 	const fragment = await writeShareLink(modelText(loaded), name, browserDeflate());
 	const page = new URL(base);
 	const url = shareLinkUrl({
@@ -7189,7 +7433,7 @@ async function makeLink(loaded, name, base = defaultBase) {
 	}, fragment);
 	if (fragment.length > 1048576) return {
 		ok: false,
-		length: url.length
+		detail: `the link would be ${String(url.length)} characters, longer than the app opens`
 	};
 	return {
 		ok: true,
@@ -7231,7 +7475,8 @@ Commands:
   link [input]             Print the share link the app makes (File › Copy Share Link).
   save [input] [-o file]   Write the saved file (.ns.svg) the app writes (File › Save).
                            Without -o: the envelope's or --name's name, else the
-                           first Method's name + .ns.svg.
+                           first Method's name + .ns.svg, in this folder, and a
+                           file already there is kept (name it with -o to replace it).
   read [input]             Print the model JSON (as the app writes it).
                            --envelope prints {"name", "model"} instead.
 
@@ -7307,6 +7552,8 @@ var hints = {
 	noModel: "This SVG holds no AriadneNSD model: it is a picture (for example File › Export › SVG), not a saved document.",
 	prototype: "This file was written by the prototype (format version 0) and cannot be opened.",
 	newerVersion: "This was written by a newer AriadneNSD; this script cannot read it.",
+	exists: "Nothing was written. To replace that file, or to write another, name the file with -o.",
+	output: "Nothing was saved. Check the path and run save again.",
 	link: "The share link does not read: it may be cut off or changed. Ask for the whole link, or for the saved file."
 };
 /** Runs one command line. Returns the exit code. */
@@ -7368,7 +7615,7 @@ async function run(args, io) {
 		}
 		case "link": {
 			const made = await makeLink(loaded, name, options.base);
-			if (!made.ok) return fail(io, options, "tooLong", `the link would be ${String(made.length)} characters, longer than the app opens. Give the user the saved file instead (save).`);
+			if (!made.ok) return fail(io, options, "tooLong", `${made.detail}. Give the user the saved file instead (save).`);
 			if (options.isJson) io.out(`${JSON.stringify({
 				ok: true,
 				name,
@@ -7382,9 +7629,14 @@ async function run(args, io) {
 			return 0;
 		}
 		case "save": {
-			const path = options.out ?? name;
+			const path = options.out ?? saveName(name);
 			const text = saveFile(loaded, await io.fonts());
-			await io.writeFile(path, text);
+			try {
+				if (options.out !== null) await io.writeFile(path, text);
+				else if (!await io.writeNewFile(path, text)) return fail(io, options, "exists", `${path} is already there`);
+			} catch (error) {
+				return fail(io, options, "output", `cannot write ${path}: ${String(error)}`);
+			}
 			const bytes = new TextEncoder().encode(text).length;
 			if (options.isJson) io.out(`${JSON.stringify({
 				ok: true,
@@ -7431,6 +7683,18 @@ function nodeIo(version, loadFonts) {
 			return Buffer.concat(chunks).toString("utf8");
 		},
 		writeFile: async (path, text) => writeFile(path, text, "utf8"),
+		writeNewFile: async (path, text) => {
+			try {
+				await writeFile(path, text, {
+					encoding: "utf8",
+					flag: "wx"
+				});
+				return true;
+			} catch (error) {
+				if (error instanceof Error && "code" in error && error.code === "EEXIST") return false;
+				throw error;
+			}
+		},
 		out: (text) => process.stdout.write(text),
 		err: (text) => process.stderr.write(text),
 		fonts: async () => fonts ??= loadFonts()

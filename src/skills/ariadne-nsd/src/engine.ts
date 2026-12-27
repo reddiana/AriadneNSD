@@ -6,9 +6,11 @@
 import type { Content, LoadedDoc, OpenFailureReason } from '@ariadne-nsd/core';
 import {
   assembleSvgFile,
+  contentSize,
   contentIds,
   createIdGenerator,
   headName,
+  maxDrawnSize,
   openSvgFile,
   parseModel,
   renderDoc,
@@ -132,6 +134,24 @@ export function defaultName(content: Content): string {
   return `${name === '' ? 'diagram' : name}.ns.svg`;
 }
 
+/**
+ * The file `save` writes when the command line names none: the document's name as a file name in
+ * the current folder. The name can come from a link or an envelope someone else made, so only its
+ * last part counts, characters that file systems refuse become `_`, and it always ends in a
+ * document's extension.
+ */
+export function saveName(name: string): string {
+  const cleaned = savedName(name)
+    // eslint-disable-next-line no-control-regex -- control characters are not allowed in file names.
+    .replaceAll(/[\u0000-\u001f\u007f-\u009f<>:"|?*]/g, '_')
+    .replace(/[. ]+$/, '')
+    .trim();
+  if (cleaned === '') {
+    return 'diagram.ns.svg';
+  }
+  return /\.ns(\.svg)?$/i.test(cleaned) ? cleaned : `${cleaned.replace(/\.svg$/i, '')}.ns.svg`;
+}
+
 /** The model JSON as the app writes it (2-space indent, keys in the spec's order). */
 export function modelText(loaded: LoadedDoc): string {
   return serializeModelJson(loaded.doc, loaded.kept);
@@ -164,23 +184,32 @@ export function summary(content: Content): {
 
 export type MadeLink =
   | { readonly ok: true; readonly url: string; readonly isLong: boolean }
-  | { readonly ok: false; readonly length: number };
+  | { readonly ok: false; readonly detail: string };
 
 /**
  * The share link of a document, made as File › Copy Share Link makes it (06-web 3): the app's
  * model JSON and the name in an envelope, deflate-raw, base64url, after `#ns1.d.`.
- * Links longer than the app opens are not made.
+ * Links the app would not open are not made: too long, or a diagram with too many blocks.
  */
 export async function makeLink(
   loaded: LoadedDoc,
   name: string,
   base: string = defaultBase,
 ): Promise<MadeLink> {
+  if (contentSize(loaded.doc.content) > maxDrawnSize) {
+    return {
+      ok: false,
+      detail: `the diagram has more than ${String(maxDrawnSize)} blocks (every 100 characters of text count as one), more than the app opens from a link`,
+    };
+  }
   const fragment = await writeShareLink(modelText(loaded), name, browserDeflate());
   const page = new URL(base);
   const url = shareLinkUrl({ origin: page.origin, pathname: page.pathname }, fragment);
   if (fragment.length > maxShareLinkLength) {
-    return { ok: false, length: url.length };
+    return {
+      ok: false,
+      detail: `the link would be ${String(url.length)} characters, longer than the app opens`,
+    };
   }
   return { ok: true, url, isLong: url.length > longShareLinkLength };
 }

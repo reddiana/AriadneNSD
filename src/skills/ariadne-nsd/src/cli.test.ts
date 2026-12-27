@@ -38,6 +38,13 @@ async function runWith(
       written.set(path, text);
       return Promise.resolve();
     },
+    writeNewFile: async (path, text) => {
+      if (written.has(path)) {
+        return Promise.resolve(false);
+      }
+      written.set(path, text);
+      return Promise.resolve(true);
+    },
     out: (text) => {
       out += text;
     },
@@ -58,6 +65,37 @@ describe('the commands', () => {
     });
     const json = await runWith(['check', '--json'], {}, maxModel);
     expect(JSON.parse(json.out)).toMatchObject({ ok: true, name: 'max.ns.svg', blocks: 6 });
+  });
+
+  it('T-3717 · R-SKILL-01: without -o, save writes a file name in the current folder, whatever the document is called', async () => {
+    const saved = async (name: string): Promise<string[]> => {
+      const envelope = JSON.stringify({ name, model: JSON.parse(maxModel) as unknown });
+      return [...(await runWith(['save'], {}, envelope)).files.keys()];
+    };
+    expect(await saved('../notes.txt')).toEqual(['notes.txt.ns.svg']);
+    expect(await saved('/etc/max.ns.svg')).toEqual(['max.ns.svg']);
+    expect(await saved('C:\\docs\\max.ns')).toEqual(['max.ns']);
+    expect(await saved('C:max.svg')).toEqual(['C_max.ns.svg']);
+    expect(await saved('a\u001b[2J.ns.svg')).toEqual(['a_[2J.ns.svg']);
+    for (const empty of ['', '..', 'docs/', ' . ']) {
+      expect(await saved(empty)).toEqual(['diagram.ns.svg']);
+    }
+    const named = await runWith(['save', '--name', '../max.ns.svg'], {}, maxModel);
+    expect([...named.files.keys()]).toEqual(['max.ns.svg']);
+  });
+
+  it('T-3718 · R-SKILL-01: without -o, save keeps a file that is already there; -o replaces it', async () => {
+    const kept = await runWith(['save', '--json'], { 'max.ns.svg': 'mine' }, maxModel);
+    expect(kept.code).toBe(1);
+    expect(JSON.parse(kept.out)).toMatchObject({ ok: false, reason: 'exists' });
+    expect(kept.files.get('max.ns.svg')).toBe('mine');
+    const replaced = await runWith(
+      ['save', '-o', 'max.ns.svg'],
+      { 'max.ns.svg': 'mine' },
+      maxModel,
+    );
+    expect(replaced.code).toBe(0);
+    expect(replaced.files.get('max.ns.svg')).toContain('<svg');
   });
 
   it('T-1465 · R-SKILL-01: save writes the file named by -o, --name or the first Method, and link and read take it back', async () => {

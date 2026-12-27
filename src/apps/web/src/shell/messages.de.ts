@@ -89,6 +89,7 @@ export const german: Record<ShellMessageKey, string> = {
   'paste.notDocument': 'Dieser Text ist kein AriadneNSD-Dokument (Modell-JSON oder Freigabelink).',
   'paste.newerVersion':
     'Dieses Dokument wurde mit einer neueren Version von AriadneNSD erstellt. Laden Sie die Seite neu, um es zu öffnen.',
+  'paste.tooLarge': 'Dieses Modell-JSON ist zu groß zum Öffnen.',
   'paste.damaged': 'Dieses Modell-JSON ist beschädigt und lässt sich nicht öffnen.',
   'notice.pasteReasonCopied':
     'Grund kopiert. Fügen Sie ihn bei der KI ein, die den Text geschrieben hat.',

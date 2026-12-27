@@ -62,7 +62,9 @@ export function regionsIn(seq: Seq): FoldMark[] {
         visit(child);
       }
     }
-    found.push(...inner.folds);
+    for (const fold of inner.folds) {
+      found.push(fold);
+    }
   };
   visit(seq);
   return found;
