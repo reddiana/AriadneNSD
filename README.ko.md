@@ -123,6 +123,8 @@ claude plugin install ariadne-nsd@ariadne-nsd
 
 AriadneNSD는 개인 개발자 서세일(Seil Suh)이 만들고 관리합니다. 연락처: [report@ariadnensd.com](mailto:report@ariadnensd.com)
 
+**개인정보:** 웹 편집기에서 그린 다이어그램은 브라우저 밖으로 나가지 않습니다. 사이트는 쿠키 없이 방문 수를 셉니다. 자세한 것은 [개인정보 처리방침](https://ariadnensd.com/privacy/ko/)에 있습니다.
+
 ## 라이선스
 
 누구나 가져다 사용하고, 고치고, 팔 수 있습니다. 가져다 사용했다고 알려 주세요.

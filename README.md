@@ -123,6 +123,8 @@ The base image is a photo of Emile Gilliéron's reproduction, released under CC0
 
 AriadneNSD is made and maintained by Seil Suh, an individual developer. Contact: [report@ariadnensd.com](mailto:report@ariadnensd.com)
 
+**Privacy:** In the web editor, your diagrams stay in your browser. The site counts visits without cookies. Details are in the [Privacy Policy](https://ariadnensd.com/privacy/) (in German: [Datenschutz](https://ariadnensd.com/privacy/de/)).
+
 ## License
 
 Anyone may take it, use it, change it and sell it. Please let us know if you use it.
