@@ -281,3 +281,4 @@ updated: 2026-12-02
 - [[2026-12-27-06-security-review-web-0-13-16-hub|2026-12-27 상황실: 처리방침 링크, 보안 검토, 웹 0.13.16]]
 - [[2026-12-27-07-mail-and-team-room-check-hub|2026-12-27 상황실: 메일과 팀 방 확인]]
 - [[2026-12-28-01-obsidian-review-score|2026-12-28 회의실: Obsidian 커뮤니티 목록의 Review 등급 올리기]]
+- [[2026-12-28-02-obsidian-passed-hub|2026-12-28 ~ 29 상황실: Obsidian 0.3.1 · 0.3.2, Review가 Passed가 되기까지]]

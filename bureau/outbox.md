@@ -2,7 +2,7 @@
 title: Outbox
 tags:
   - plan
-updated: 2026-12-27
+updated: 2026-12-29
 draft: false
 ---
 
@@ -56,6 +56,10 @@ draft: false
 - `pnpm --filter @ariadne-nsd/web doc-shots`를 PC에서 돌려, 클라우드에서 찍은 두 그림의 글꼴을 맞출지 → [[2026-12-05-10-docs-sync-ux]]
 
 ## 확인해 주세요
+
+### 2026-12-29, 웹 0.13.18 · Obsidian 0.3.2를 낸 뒤
+
+- 도움말의 새 소식(세 언어)은 앞 판의 문구에서 번호만 바꿈. 동작이 달라진 것은 없음 → [[2026-12-28-02-obsidian-passed-hub]]
 
 ### 2026-12-27, 웹 0.13.16 · skill 0.11.4를 낸 뒤
 
