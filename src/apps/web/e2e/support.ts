@@ -9,7 +9,7 @@ import { expect } from '@playwright/test';
  */
 export async function skipWelcome(page: Page): Promise<void> {
   await page.addInitScript(() => {
-    localStorage.setItem('ariadne-nsd.setting.examples.welcomed', 'true');
+    window.localStorage.setItem('ariadne-nsd.setting.examples.welcomed', 'true');
   });
 }
 

@@ -105,7 +105,7 @@ export function installStyles(document: Document, screenFontUrl: string | null):
   if (styledDocuments.has(document)) {
     return;
   }
-  const sheet = new (document.defaultView ?? globalThis).CSSStyleSheet();
+  const sheet = new (document.defaultView ?? window).CSSStyleSheet();
   sheet.replaceSync(editorCss(screenFontUrl));
   document.adoptedStyleSheets.push(sheet);
   styledDocuments.add(document);

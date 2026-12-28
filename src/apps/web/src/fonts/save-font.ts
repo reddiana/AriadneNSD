@@ -30,7 +30,7 @@ async function load(): Promise<SaveFontParts> {
 }
 
 async function fetchBytes(url: string): Promise<Uint8Array> {
-  const response = await fetch(url);
+  const response = await window.fetch(url);
   if (!response.ok) {
     throw new Error(`Could not load ${url}: HTTP ${String(response.status)}`);
   }

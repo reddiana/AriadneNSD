@@ -234,12 +234,12 @@ const openTimeoutMs = 3000;
 
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => {
+    const timer = window.setTimeout(() => {
       reject(new Error(`indexedDB.open did not answer in ${String(openTimeoutMs)} ms`));
     }, openTimeoutMs);
     const opening = indexedDB.open(databaseName, databaseVersion);
     opening.onblocked = () => {
-      clearTimeout(timer);
+      window.clearTimeout(timer);
       reject(new Error('indexedDB.open is blocked by another tab'));
     };
     opening.onupgradeneeded = () => {
@@ -252,11 +252,11 @@ function openDatabase(): Promise<IDBDatabase> {
       }
     };
     opening.onsuccess = () => {
-      clearTimeout(timer);
+      window.clearTimeout(timer);
       resolve(opening.result);
     };
     opening.onerror = () => {
-      clearTimeout(timer);
+      window.clearTimeout(timer);
       reject(opening.error ?? new Error('indexedDB.open failed'));
     };
   });

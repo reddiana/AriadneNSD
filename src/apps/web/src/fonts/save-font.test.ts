@@ -22,6 +22,7 @@ beforeEach(() => {
     .mockReset()
     .mockResolvedValue(subsetter as never);
   fetchMock.mockReset();
+  vi.stubGlobal('window', globalThis);
   vi.stubGlobal('fetch', fetchMock);
 });
 

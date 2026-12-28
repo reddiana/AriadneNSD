@@ -94,7 +94,7 @@ const keys = {
 
 function nextFrame(): Promise<void> {
   return new Promise((resolve) => {
-    requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
       resolve();
     });
   });
@@ -137,10 +137,10 @@ export async function measureEdits(
   const canvas = (): HTMLElement => find('.ans-canvas[tabindex]');
   const inlineEditor = (): HTMLTextAreaElement => {
     const element = find('.ans-inline-editor');
-    if (!(element instanceof HTMLTextAreaElement)) {
+    if (element.localName !== 'textarea') {
       throw new Error('The inline editor is not a text area');
     }
-    return element;
+    return element as HTMLTextAreaElement;
   };
 
   const open = async (): Promise<string> => {

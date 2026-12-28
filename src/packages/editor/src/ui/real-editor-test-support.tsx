@@ -6,6 +6,7 @@ import { act, cleanup, fireEvent, render } from '@testing-library/react';
 import { createEditor } from '../create-editor';
 import { contentOf, docOf, memoryClipboard, memoryStore } from '../engine-test-support';
 import type { EditorHandle } from '../contracts';
+import { createHtmlElement } from '../dom/html-element';
 import { selectedBlocks } from '../state/selection';
 import { indexDoc } from '../model/doc-index';
 import { EditorApp } from './editor-app';
@@ -38,7 +39,7 @@ export type RealEditor = ReturnType<typeof openEditor>;
 
 /** An editor on one headless diagram with these blocks, nothing selected, the canvas focused. */
 export function openEditor(blocks: ReadonlyArray<Block>, places?: PlacesHost) {
-  const host = document.createElement('div');
+  const host = createHtmlElement(document, 'div');
   const handle = createEditor({
     host,
     shellVersion: '1.0.0',

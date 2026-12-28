@@ -3,7 +3,7 @@ import type { CommandContext, CommandSpec, SettingSpec } from '@ariadne-nsd/edit
 import { settingIds, settingSpecs } from '@ariadne-nsd/editor';
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { paletteCommands, settingRows, settingValue } from './host-lists';
+import { paletteCommands, settingDefinitions, settingRows, settingValue } from './host-lists';
 import { shellText } from './messages';
 import { createPluginSettings } from './plugin-settings';
 
@@ -46,6 +46,20 @@ describe("the editor's lists in Obsidian (ADR-0033)", () => {
     // Not set: the language in use (Obsidian's), here Korean.
     expect(locale).toMatchObject({ kind: 'dropdown', value: 'ko' });
     expect(locale?.name).not.toBe('setting.uiLocale');
+  });
+
+  it('T-3747: Obsidian 1.13 and later gets the same rows to draw and to search', () => {
+    const settings = createPluginSettings({ settings: {} }, () => undefined);
+    const rows = settingRows(settingSpecs, settings, 'en');
+    const definitions = settingDefinitions(rows);
+    expect(definitions.map((item) => [item.name, item.desc])).toEqual(
+      rows.map((row) => [row.name, row.description]),
+    );
+    const controls = definitions.map((item) => ('control' in item ? item.control : undefined));
+    expect(controls.map((control) => control?.key)).toEqual(rows.map((row) => row.id));
+    expect(controls.find((control) => control?.key === settingIds.autoSave)?.type).toBe('toggle');
+    const locale = controls.find((control) => control?.key === settingIds.locale);
+    expect(locale).toMatchObject({ type: 'dropdown', options: { ko: '한국어', de: 'Deutsch' } });
   });
 
   it('T-2575: a dropdown stores the value with its own type', () => {

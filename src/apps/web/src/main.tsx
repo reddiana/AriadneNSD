@@ -2,7 +2,13 @@
 
 import { loadLocale } from '@ariadne-nsd/core';
 import type { ExamplesHost } from '@ariadne-nsd/editor';
-import { createEditor, exampleList, loadExamples, rememberedHeadStyle } from '@ariadne-nsd/editor';
+import {
+  createEditor,
+  createHtmlElement,
+  exampleList,
+  loadExamples,
+  rememberedHeadStyle,
+} from '@ariadne-nsd/editor';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -103,7 +109,7 @@ const shell = createWebShell({
   canWriteInPlace: hasFileSystemAccess(),
   channel: 'BroadcastChannel' in window ? new BroadcastChannel('ariadne-nsd-documents') : null,
   tabId: crypto.randomUUID(),
-  wait: (milliseconds) => new Promise((resolve) => setTimeout(resolve, milliseconds)),
+  wait: (milliseconds) => new Promise((resolve) => window.setTimeout(resolve, milliseconds)),
   clock: browserClock,
   newKey: () => crypto.randomUUID(),
   now: () => Date.now(),
@@ -139,7 +145,7 @@ const appearance = watchAppearance(appearanceChanged.emit);
 const dragging = createListeners<(isDragging: boolean) => void>();
 
 const blockFontLoading = loadBlockFont();
-const canvas = document.createElement('div');
+const canvas = createHtmlElement(document, 'div');
 canvas.className = 'ans-web-canvas';
 const editor = createEditor({
   host: canvas,

@@ -2,6 +2,8 @@
 // one to the plugin at run time and the npm package has only types. It has what the NS diagram tab
 // (`ns-view.ts`) uses, and a vault in memory.
 
+import { createHtmlElement } from '@ariadne-nsd/editor';
+
 /** A file of the fake vault. */
 export class TFile {
   constructor(
@@ -65,7 +67,7 @@ export class FileView {
   file: TFile | null = null;
   constructor(readonly leaf: WorkspaceLeaf) {
     this.app = leaf.app;
-    this.contentEl = document.createElement('div');
+    this.contentEl = createHtmlElement(document, 'div');
     // Obsidian adds this to every element.
     this.contentEl.onWindowMigrated = (listener) => {
       this.migrated.add(listener);

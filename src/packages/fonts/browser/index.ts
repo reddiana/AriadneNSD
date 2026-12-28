@@ -12,7 +12,7 @@ import type { Subsetter } from '../src/subset';
  * needed, so it stays out of the first download of a page that only shows the screen font.
  */
 export async function createBrowserSubsetter(): Promise<Subsetter> {
-  const response = await fetch(subsetWasmUrl);
+  const response = await window.fetch(subsetWasmUrl);
   if (!response.ok) {
     throw new Error(`Could not load hb-subset wasm: HTTP ${String(response.status)}`);
   }

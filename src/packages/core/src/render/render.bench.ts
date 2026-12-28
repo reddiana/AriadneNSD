@@ -25,7 +25,7 @@ describe('02-layout 4: 500 blocks', () => {
     const renderResult = await bench('T-0519: scene + SVG text', () => {
       toSvg(buildScene(result, defaultTheme));
     }).run();
-    console.log(
+    console.debug(
       `layout p50 ${layoutResult.latency.p50.toFixed(3)}ms, scene + SVG p50 ${renderResult.latency.p50.toFixed(3)}ms`,
     );
     // The browser spike measured 0.2–0.4ms each (02-layout 4). Under Vitest's module runner it is
@@ -55,7 +55,7 @@ describe('opening a file of 500 blocks', () => {
       }
       renderDoc(opened.value.doc);
     }).run();
-    console.log(
+    console.debug(
       `file ${String(Math.round(saved.length / 1024))} KB, open to drawing p50 ${result.latency.p50.toFixed(3)}ms`,
     );
     // The budget is 1s on the reference device (QA-07), and the browser still draws after this.

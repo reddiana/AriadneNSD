@@ -451,7 +451,7 @@ export function report(
   width: number;
   height: number;
 } {
-  console.log(`SIZE ${name} ${String(Math.ceil(box.width))} x ${String(Math.ceil(box.height))}`);
+  console.debug(`SIZE ${name} ${String(Math.ceil(box.width))} x ${String(Math.ceil(box.height))}`);
   return { width: box.width, height: box.height };
 }
 

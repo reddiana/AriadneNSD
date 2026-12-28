@@ -1,6 +1,8 @@
 // Opening and saving in Firefox and Safari, which cannot write to the original file (06-web 1):
 // `<input type="file">` to open, a download to save.
 
+import { createHtmlElement } from '@ariadne-nsd/editor';
+
 import { importableExtensions } from './file-name';
 
 /**
@@ -9,7 +11,7 @@ import { importableExtensions } from './file-name';
  */
 export function chooseFileWithInput(): Promise<File | null> {
   return new Promise((resolve) => {
-    const input = document.createElement('input');
+    const input = createHtmlElement(document, 'input');
     input.type = 'file';
     input.accept = [...importableExtensions, 'image/svg+xml'].join(',');
     input.hidden = true;
@@ -34,7 +36,7 @@ export function chooseFileWithInput(): Promise<File | null> {
  */
 export function chooseFilesWithInput(accept: ReadonlyArray<string>): Promise<ReadonlyArray<File>> {
   return new Promise((resolve) => {
-    const input = document.createElement('input');
+    const input = createHtmlElement(document, 'input');
     input.type = 'file';
     input.multiple = true;
     input.accept = accept.join(',');
@@ -58,7 +60,7 @@ export function chooseFilesWithInput(accept: ReadonlyArray<string>): Promise<Rea
 export function download(name: string, data: string | Blob, type: string): void {
   const blob = typeof data === 'string' ? new Blob([data], { type }) : data;
   const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
+  const link = createHtmlElement(document, 'a');
   link.href = url;
   link.download = name;
   link.hidden = true;
@@ -66,7 +68,7 @@ export function download(name: string, data: string | Blob, type: string): void 
   link.click();
   link.remove();
   // Revoke later: some browsers start the download after the click handler returns.
-  setTimeout(() => {
+  window.setTimeout(() => {
     URL.revokeObjectURL(url);
   }, 60_000);
 }

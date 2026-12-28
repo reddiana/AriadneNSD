@@ -11,6 +11,7 @@ import type {
 } from '@ariadne-nsd/editor';
 import {
   createEditor,
+  createHtmlElement,
   examples,
   installStyles,
   rememberedHeadStyle,
@@ -27,6 +28,7 @@ import { createAutosave, windowClock } from './autosave';
 import { shellText } from './messages';
 import { withNsSuffix } from './paths';
 import { pluginVersion } from './plugin-version';
+import { keepInTopLayer } from './top-layer';
 import type { VaultDocumentStore } from './vault-document-store';
 import { createVaultDocumentStore } from './vault-document-store';
 import { ViewApp } from './view-app';
@@ -118,7 +120,7 @@ export class NsDiagramView extends FileView {
     const text = await store.read();
     const example = services.takeExample(file);
     const doc = this.contentEl.ownerDocument;
-    const canvas = doc.createElement('div');
+    const canvas = createHtmlElement(doc, 'div');
     canvas.className = 'ariadne-nsd-canvas';
     handle = createEditor({
       host: canvas,
@@ -140,11 +142,13 @@ export class NsDiagramView extends FileView {
         autosave.poke();
       }
     });
+    const topLayer = keepInTopLayer(this.contentEl);
     // A tab moved to a window of its own is in another document, without the editor's CSS.
     const stopMigrated = this.contentEl.onWindowMigrated((win) => {
       installStyles(win.document, null);
+      topLayer.raise();
     });
-    const rootEl = doc.createElement('div');
+    const rootEl = createHtmlElement(doc, 'div');
     rootEl.className = 'ariadne-nsd-root';
     this.contentEl.replaceChildren(rootEl);
     this.contentEl.classList.add('ariadne-nsd-view');
@@ -164,6 +168,7 @@ export class NsDiagramView extends FileView {
     const stop = (): void => {
       stopStatus();
       stopMigrated();
+      topLayer.stop();
     };
     const session: Session = {
       file,
