@@ -2,7 +2,7 @@
 title: 경쟁 도구
 tags:
   - promotion
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 # 경쟁 도구
@@ -32,6 +32,7 @@ NS 차트를 그리거나 만들어 주는 다른 도구를 한곳에 모은 목
 | RigVe | [Gumroad](https://raghavista2.gumroad.com/l/rigve) · [GitHub(VS Code 확장)](https://github.com/Raghava-Ch/RigVe) | 코드→그림 | Windows · macOS(x86_64), VS Code 확장 | 원하는 값(₩0+) | 앱은 확인 못 함, 확장은 MIT | 개발 일시 중단이라고 적음. 확장 저장소는 2025-11-02 보관 | 2026-12-15 | Java · C(제한) 코드에서 그림을 만들어 보여 줌. 그리고 고치는 편집기는 아님 |
 | rombik | [앱](https://rombik.app/en) · [GitHub](https://github.com/OlexiyOdarchuk/rombik) | 코드→그림(순서도 · NS 차트) | 웹, Telegram 봇, API · CLI · MCP | 보기 무료(워터마크), 계정이 있으면 깨끗한 내보내기 월 1회. Student 주 $1.99, Pro 주 $3.99부터 | 비공개(저장소에는 README만, 라이선스 없음) | API · CLI 1.4.5, 저장소 마지막 push 2026-11-28 | 2026-12-26 | 11개 언어의 코드에서 만들어 Word · Visio · draw.io 도형 등 12가지로 내보냄. 편집기(Pro)는 만들어진 그림을 손질. 순서도가 주이고 NS 차트는 같은 코드의 다른 보기. 자세한 것은 [[#rombik]] |
 | Eren Struktogrammer | [사이트](https://struktogrammer.dev) · [GitHub](https://github.com/EraldoReal/Eren-Struktogrammer) · [블로그](https://struktogrammer.dev/en/blog/was-ist-ein-struktogramm-din-66261) | 편집기 | 웹, Windows · macOS · Linux(Java 불필요) | 무료 | PolyForm Noncommercial | 4.1.0(2026-12-16) | 2026-12-17 | DIN 66261의 요소 7종을 툴바와 숫자 키 1~7로 넣음. Python · Java · JavaScript · C# 코드 생성, 변수 값을 보며 단계별로 따라가기, 시험 모드, Structorizer .nsd 가져오기 · 내보내기. 시험 기관(Cambridge · AQA · OCR) 의사코드 스타일 목록 내장. 위의 hus Struktogrammer(struktogrammer.ch)와는 다른 제품 |
+| NSD Diagrams | [플러그인](https://community.obsidian.md/plugins/nsd-diagrams) · [GitHub](https://github.com/tminnigaliev/obsidian-nsd-diagrams) | 코드→그림 | Obsidian(데스크톱 · 모바일) | 무료 | MIT | 0.1.3(2026-12-28), 첫 커밋도 같은 날 | 2026-12-28 | 노트의 `nsd` 코드 블록을 그림으로 보여 줌. 그리고 고치는 편집기는 아님. Structorizer 의사코드(7개 언어, 한국어 없음, 노트로 언어 추가) · Python · C 등의 코드 · `.nsd`를 읽음 |
 
 ## NS 차트가 주가 아닌 이웃
 
