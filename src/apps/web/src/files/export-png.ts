@@ -1,6 +1,8 @@
 // PNG export (R-EXP-01): the saved SVG — the same drawing, with its subset font inside — drawn as
 // an image onto a canvas at `scale` times its size.
 
+import { createHtmlElement } from '@ariadne-nsd/editor';
+
 /** The default scale: crisp on high-density screens and in documents. */
 export const defaultPngScale = 2;
 
@@ -52,7 +54,7 @@ export async function svgToPng(svg: string, scale: number = defaultPngScale): Pr
     image.src = url;
     // decode() waits for the image, including the @font-face data URI inside it.
     await image.decode();
-    const canvas = document.createElement('canvas');
+    const canvas = createHtmlElement(document, 'canvas');
     canvas.width = target.width;
     canvas.height = target.height;
     const context = canvas.getContext('2d');

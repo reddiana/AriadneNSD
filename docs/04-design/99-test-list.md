@@ -21,12 +21,12 @@ status: 생성됨
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 394 | - | 431 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 97 | 215 | - | 335 |
 | [[#5. 파일\|파일]] | 16 | 236 | 328 | - | 580 |
-| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 22 | 30 | - | 52 |
+| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 22 | 35 | - | 57 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 26 | - | 26 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 211 | - | 213 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 426 | 1774 | 5 | 2293 |
+| 합계 | 88 | 426 | 1779 | 5 | 2298 |
 
 ## 읽는 법
 
@@ -3675,7 +3675,7 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 
 ## 6. Obsidian 플러그인
 
-`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 9개, 테스트 52개.
+`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 10개, 테스트 57개.
 
 ### [통합] `apps/obsidian/src/ns-view.test.ts`
 
@@ -3754,12 +3754,13 @@ main.js에 실은 글꼴 (ADR-0062). Vitest · 테스트 2개.
 
 ### [단위] `apps/obsidian/src/host-lists.test.ts`
 
-Obsidian에 넣는 편집기의 목록 (ADR-0033). Vitest · 테스트 4개.
+Obsidian에 넣는 편집기의 목록 (ADR-0033). Vitest · 테스트 5개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-2573 | 명령은 화면 언어의 이름으로 명령 팔레트에 들어간다 | - |
 | T-2574 | 설정 탭에는 사용자 설정만 있고, 예/아니요는 토글이다 | - |
+| T-3747 | Obsidian 1.13 and later gets the same rows to draw and to search | - |
 | T-2575 | 드롭다운은 값을 제 타입으로 저장한다 | - |
 | T-2576 | 플러그인의 문구는 모든 언어에서 자리표시를 채운다 | - |
 
@@ -3809,6 +3810,19 @@ Obsidian에 넣는 편집기의 목록 (ADR-0033). Vitest · 테스트 4개.
 | T-2569 | 파일 탐색기에서 만든 새 다이어그램은 어디에도 넣지 않는다 (R-OBS-08) | - |
 
 ^t-apps-obsidian-src-stores-test-ts
+
+### [단위] `apps/obsidian/src/top-layer.test.ts`
+
+The editor's menus and dialogs in the browser's top layer (04-obsidian-plugin 7). Vitest + happy-dom · 테스트 4개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3748 | every element the editor places in the window is on the list | - |
+| T-3749 | a menu that comes is shown there once, other elements are not | - |
+| T-3750 | after the tab moved, a press in it shows them again | - |
+| T-3751 | a browser without popovers leaves the menus where they are | - |
+
+^t-apps-obsidian-src-top-layer-test-ts
 
 ## 7. Claude skill
 

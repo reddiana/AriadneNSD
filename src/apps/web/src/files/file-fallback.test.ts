@@ -18,6 +18,7 @@ let elements: FakeElement[] = [];
 let urls: { created: Blob[]; revoked: string[] };
 
 beforeEach(() => {
+  vi.stubGlobal('window', globalThis);
   elements = [];
   urls = { created: [], revoked: [] };
   const element = (tag: string): FakeElement => {
@@ -41,7 +42,7 @@ beforeEach(() => {
     return made;
   };
   vi.stubGlobal('document', {
-    createElement: element,
+    createElementNS: (_namespace: string, tag: string) => element(tag),
     body: {
       append: (child: FakeElement) => {
         child.isInPage = true;

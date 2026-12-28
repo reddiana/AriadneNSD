@@ -54,11 +54,11 @@ export function ViewBar({ onEdit }: ViewBarProps): ReactElement {
     setIntroShown(false);
     setTryHintId(notice.id);
     setPulse((count) => count + 1);
-    const timer = setTimeout(() => {
+    const timer = window.setTimeout(() => {
       setTryHintId((id) => (id === notice.id ? null : id));
     }, tryHintMilliseconds);
     return () => {
-      clearTimeout(timer);
+      window.clearTimeout(timer);
     };
   }, [isRefusal, notice]);
 

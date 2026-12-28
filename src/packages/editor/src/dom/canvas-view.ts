@@ -15,6 +15,7 @@ import { interactionOf } from '../state/interaction';
 import type { Selection } from '../state/selection';
 import { CanvasDrag } from './canvas-drag';
 import { CanvasInput } from './canvas-input';
+import { createHtmlElement } from './html-element';
 import { previewMark } from './insert-preview';
 import { MoveDrag } from './move-drag';
 import { WidthDrag } from './width-drag';
@@ -87,14 +88,14 @@ export class CanvasView {
 
   constructor(private readonly options: ViewOptions) {
     const document = options.host.ownerDocument;
-    this.canvas = document.createElement('div');
+    this.canvas = createHtmlElement(document, 'div');
     this.canvas.className = 'ans-canvas';
     this.canvas.tabIndex = 0;
-    this.sizer = document.createElement('div');
+    this.sizer = createHtmlElement(document, 'div');
     this.sizer.className = 'ans-sizer';
-    this.stage = document.createElement('div');
+    this.stage = createHtmlElement(document, 'div');
     this.stage.className = 'ans-stage';
-    this.documentLayer = document.createElement('div');
+    this.documentLayer = createHtmlElement(document, 'div');
     this.documentLayer.className = 'ans-document';
     this.layer = new DocumentLayer(this.documentLayer);
     this.overlay = document.createElementNS(svgNamespace, 'svg');
@@ -112,7 +113,7 @@ export class CanvasView {
       },
       scale: () => this.session.state.zoom * this.pixelRatio(),
     });
-    this.dragLabel = document.createElement('div');
+    this.dragLabel = createHtmlElement(document, 'div');
     this.dragLabel.className = 'ans-drag-label ans-is-hidden';
     this.stage.append(
       this.documentLayer,
@@ -290,7 +291,7 @@ export class CanvasView {
   }
 
   private schedule(): void {
-    this.frame ??= requestAnimationFrame(() => {
+    this.frame ??= window.requestAnimationFrame(() => {
       this.frame = null;
       this.draw();
     });
@@ -305,7 +306,7 @@ export class CanvasView {
 
   private drawNow(): void {
     if (this.frame !== null) {
-      cancelAnimationFrame(this.frame);
+      window.cancelAnimationFrame(this.frame);
       this.frame = null;
     }
     const state = this.session.state;
@@ -494,7 +495,7 @@ export class CanvasView {
     this.events.abort();
     this.unsubscribe();
     if (this.frame !== null) {
-      cancelAnimationFrame(this.frame);
+      window.cancelAnimationFrame(this.frame);
     }
     this.canvas.remove();
   }

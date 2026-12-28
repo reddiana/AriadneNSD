@@ -1,6 +1,6 @@
 // Browser database (06-web 1.1, 2): recent files and local backups in IndexedDB, or in memory.
 
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { Backup, BrowserDb } from './browser-db';
 import { memoryDb, openBrowserDb } from './browser-db';
@@ -173,6 +173,10 @@ async function keepsWrites(db: BrowserDb): Promise<boolean> {
   await db.putBackup(backupOf('probe'));
   return JSON.stringify(await db.backup('probe')) === JSON.stringify(backupOf('probe'));
 }
+
+beforeEach(() => {
+  vi.stubGlobal('window', globalThis);
+});
 
 afterEach(() => {
   vi.unstubAllGlobals();

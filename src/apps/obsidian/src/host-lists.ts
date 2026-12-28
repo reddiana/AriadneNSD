@@ -4,6 +4,7 @@
 import type { Locale } from '@ariadne-nsd/core';
 import type { CommandContext, CommandSpec, SettingSpec, SettingsStore } from '@ariadne-nsd/editor';
 import { formatMessage, settingIds } from '@ariadne-nsd/editor';
+import type { SettingDefinition } from 'obsidian';
 
 /** One command of Obsidian's palette (`Plugin.addCommand`); Obsidian adds the plugin's name. */
 export type PaletteCommand = { readonly id: string; readonly name: string };
@@ -79,6 +80,25 @@ export function settingRows(
         }),
       };
     });
+}
+
+/**
+ * The rows for Obsidian 1.13 and later, which draws the settings tab itself and finds them in its
+ * settings search. The tab gives and takes the values by `key`.
+ */
+export function settingDefinitions(rows: ReadonlyArray<SettingRow>): SettingDefinition[] {
+  return rows.map((row) => ({
+    name: row.name,
+    desc: row.description,
+    control:
+      row.kind === 'toggle'
+        ? { type: 'toggle', key: row.id }
+        : {
+            type: 'dropdown',
+            key: row.id,
+            options: Object.fromEntries(row.options.map(({ value, label }) => [value, label])),
+          },
+  }));
 }
 
 /** The stored value for a dropdown's text: the spec's value with its own type (number, string). */

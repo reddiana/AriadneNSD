@@ -131,11 +131,20 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: write
+      # Release 파일이 이 워크플로에서 나왔다는 증명(attestation)을 만든다
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: release-files
           path: files
+
+      # 받은 파일이 이 저장소의 빌드인지 누구나 확인할 수 있다: gh attestation verify main.js -R reddiana/AriadneNSD
+      - name: 파일의 증명 만들기
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: files/*
 
       - name: Release에 파일 올리기
         env:

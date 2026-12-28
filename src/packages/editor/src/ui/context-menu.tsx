@@ -147,7 +147,7 @@ export function ContextMenu({
 
   // Shift and Ctrl mean what they mean on the toolbar's icons, and the mode buttons show it.
   useEffect(() => {
-    function onKey(event: globalThis.KeyboardEvent): void {
+    function onKey(event: WindowEventMap['keydown']): void {
       setHeld(heldMode(event));
       // Esc closes the menu even when the focus was lost (what had it is gone from the menu), but
       // not under a modal: that one is the innermost (S3).

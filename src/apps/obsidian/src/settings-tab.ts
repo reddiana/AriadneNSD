@@ -3,11 +3,12 @@
 // tab, so a change on either side shows on the other.
 import type { Locale } from '@ariadne-nsd/core';
 import type { SettingsStore } from '@ariadne-nsd/editor';
-import { settingSpecs } from '@ariadne-nsd/editor';
-import type { App, Plugin } from 'obsidian';
+import { settingIds, settingSpecs } from '@ariadne-nsd/editor';
+import type { App, Plugin, SettingDefinitionItem } from 'obsidian';
 import { PluginSettingTab, Setting } from 'obsidian';
 
-import { settingRows, settingValue } from './host-lists';
+import type { SettingRow } from './host-lists';
+import { settingDefinitions, settingRows, settingValue } from './host-lists';
 import { shellText } from './messages';
 
 export class NsSettingTab extends PluginSettingTab {
@@ -20,7 +21,36 @@ export class NsSettingTab extends PluginSettingTab {
     super(app, plugin);
   }
 
-  // `display` is the stable hook across supported Obsidian versions; `getSettingDefinitions` needs 1.13.
+  // Obsidian 1.13 and later draws the tab from these three and finds the settings in its search;
+  // earlier versions call `display`.
+  override getSettingDefinitions(): SettingDefinitionItem[] {
+    const locale = this.locale();
+    return [
+      { name: '', desc: shellText(locale, 'settingsIntro'), searchable: false },
+      ...settingDefinitions(this.rows()),
+    ];
+  }
+
+  override getControlValue(key: string): unknown {
+    return this.rows().find((row) => row.id === key)?.value;
+  }
+
+  override setControlValue(key: string, value: unknown): void {
+    const spec = settingSpecs.find((item) => item.id === key);
+    if (spec === undefined) {
+      return;
+    }
+    this.settings.set(key, typeof value === 'boolean' ? value : settingValue(spec, String(value)));
+    if (key === settingIds.locale) {
+      // The screen language names the rows: make them again in it.
+      this.update();
+    }
+  }
+
+  private rows(): ReadonlyArray<SettingRow> {
+    return settingRows(settingSpecs, this.settings, this.locale());
+  }
+
   override display(): void {
     this.draw();
   }
@@ -30,7 +60,7 @@ export class NsSettingTab extends PluginSettingTab {
     containerEl.empty();
     const locale = this.locale();
     containerEl.createEl('p', { text: shellText(locale, 'settingsIntro') });
-    for (const row of settingRows(settingSpecs, this.settings, locale)) {
+    for (const row of this.rows()) {
       const spec = settingSpecs.find((item) => item.id === row.id);
       if (spec === undefined) {
         continue;

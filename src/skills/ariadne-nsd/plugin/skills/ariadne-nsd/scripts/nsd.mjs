@@ -1284,7 +1284,6 @@ var DROPPED_LAYOUT_TABLES = [
 * The caller loads the bytes: `@ariadne-nsd/fonts/node` in Node, `@ariadne-nsd/fonts/browser` in a browser.
 */
 async function createSubsetter(wasm) {
-	const { WebAssembly } = globalThis;
 	const { instance } = await WebAssembly.instantiate(wasm, {});
 	return subsetterFromExports(instance.exports);
 }

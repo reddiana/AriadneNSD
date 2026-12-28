@@ -50,6 +50,11 @@ export function snapCrispStrokes(root: ParentNode, scale: number): void {
 
 const crispSelector = '[shape-rendering="crispEdges"], path[fill="none"]';
 
+/** Told by its namespace: each window has an `SVGElement` of its own (a tab in a popout window). */
+function isSvgElement(element: Element): element is SVGElement {
+  return element.namespaceURI === 'http://www.w3.org/2000/svg';
+}
+
 /**
  * `snapCrispStrokes` for some elements only: the ones the document layer has just added or
  * changed (the others keep their snapped width while the scale stays).
@@ -59,7 +64,7 @@ export function snapCrispElements(elements: Iterable<Element>, scale: number): v
     return;
   }
   for (const element of elements) {
-    if (element instanceof SVGElement) {
+    if (isSvgElement(element)) {
       snapCrispStroke(element, scale);
     }
   }

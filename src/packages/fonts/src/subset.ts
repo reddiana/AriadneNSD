@@ -88,12 +88,14 @@ type WebAssemblyApi = {
   ) => Promise<{ readonly instance: { readonly exports: Record<string, unknown> } }>;
 };
 
+/** The global of every browser and of Node; this package's types have neither. */
+declare const WebAssembly: WebAssemblyApi;
+
 /**
  * Instantiates the hb-subset wasm (`harfbuzzjs/dist/harfbuzz-subset.wasm`) and returns a subsetter.
  * The caller loads the bytes: `@ariadne-nsd/fonts/node` in Node, `@ariadne-nsd/fonts/browser` in a browser.
  */
 export async function createSubsetter(wasm: Uint8Array): Promise<Subsetter> {
-  const { WebAssembly } = globalThis as unknown as { WebAssembly: WebAssemblyApi };
   const { instance } = await WebAssembly.instantiate(wasm, {});
   return subsetterFromExports(instance.exports);
 }

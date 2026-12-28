@@ -51,6 +51,9 @@ export type {
 // The editor area's CSS, for a shell whose tab moves to another window.
 export { installStyles } from './dom/styles';
 
+// Making an element in code the web and Obsidian share.
+export { createHtmlElement } from './dom/html-element';
+
 // State and selection (03-editor 2).
 export type { Caret, EditField, Editing, EditorState } from './state/editor-state';
 export { clampZoom, zoomRange } from './state/editor-state';

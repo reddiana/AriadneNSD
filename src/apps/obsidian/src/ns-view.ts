@@ -27,6 +27,7 @@ import { createAutosave, windowClock } from './autosave';
 import { shellText } from './messages';
 import { withNsSuffix } from './paths';
 import { pluginVersion } from './plugin-version';
+import { keepInTopLayer } from './top-layer';
 import type { VaultDocumentStore } from './vault-document-store';
 import { createVaultDocumentStore } from './vault-document-store';
 import { ViewApp } from './view-app';
@@ -140,9 +141,11 @@ export class NsDiagramView extends FileView {
         autosave.poke();
       }
     });
+    const topLayer = keepInTopLayer(this.contentEl);
     // A tab moved to a window of its own is in another document, without the editor's CSS.
     const stopMigrated = this.contentEl.onWindowMigrated((win) => {
       installStyles(win.document, null);
+      topLayer.raise();
     });
     const rootEl = doc.createElement('div');
     rootEl.className = 'ariadne-nsd-root';
@@ -164,6 +167,7 @@ export class NsDiagramView extends FileView {
     const stop = (): void => {
       stopStatus();
       stopMigrated();
+      topLayer.stop();
     };
     const session: Session = {
       file,

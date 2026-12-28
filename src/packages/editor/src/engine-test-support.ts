@@ -1,4 +1,6 @@
 // Builders and a DOM-free editor for the engine tests. Not part of the public API.
+import { setTimeout as wait } from 'node:timers/promises';
+
 import type { Arm, Block, Branch, Case, Content, Doc, Id, If, Seq } from '@ariadne-nsd/core';
 
 import type { ClipboardData } from './clipboard/clip-format';
@@ -268,7 +270,7 @@ export function testEngine(
     },
     settle: async () => {
       for (let i = 0; i < 5; i += 1) {
-        await new Promise((resolve) => setTimeout(resolve, 0));
+        await wait(0);
       }
     },
     content: () => session.state.doc.content,

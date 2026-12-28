@@ -21,11 +21,11 @@ export function useVisibleNotice(
   const [hiddenId, setHiddenId] = useState<number | null>(null);
   useEffect(() => {
     if (id === null || level !== 'info') return;
-    const timer = setTimeout(() => {
+    const timer = window.setTimeout(() => {
       setHiddenId(id);
     }, noticeMilliseconds);
     return () => {
-      clearTimeout(timer);
+      window.clearTimeout(timer);
     };
   }, [id, level]);
   const close = (): void => {

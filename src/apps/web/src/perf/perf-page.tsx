@@ -10,7 +10,7 @@
 import type { Locale } from '@ariadne-nsd/core';
 import { loadLocale } from '@ariadne-nsd/core';
 import type { Appearance, EditorHandle } from '@ariadne-nsd/editor';
-import { createEditor, EditorApp } from '@ariadne-nsd/editor';
+import { createEditor, createHtmlElement, EditorApp } from '@ariadne-nsd/editor';
 import type { ReactElement } from 'react';
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -329,7 +329,7 @@ export async function startPerfMode(root: HTMLElement): Promise<void> {
   await loadLocale(locale);
   const appearance = watchAppearance(() => undefined).current;
   const fontLoading = loadBlockFont();
-  const canvas = document.createElement('div');
+  const canvas = createHtmlElement(document, 'div');
   canvas.className = 'ans-web-canvas';
   // The editor times its parts only here, for the segments of QA-07 (06-web 9).
   const phases = createPhaseRecorder(() => performance.now());

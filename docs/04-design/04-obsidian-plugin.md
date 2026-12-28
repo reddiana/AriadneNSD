@@ -155,11 +155,11 @@ sequenceDiagram
 - `manifest.json`의 원본은 `src/apps/obsidian/`에 둔다. 저장소 맨 위에 그 사본과 `versions.json`(플러그인 버전 → 최소 Obsidian 버전)을 둔다. Obsidian 커뮤니티 플러그인 목록이 저장소 맨 위의 `manifest.json`을 읽기 때문이다. 원본 · 사본 · `versions.json` · `package.json`의 버전이 어긋나면 단위 테스트가 실패한다(CI의 `pnpm check`).
 - **빌드:** Vite의 라이브러리 모드로 CommonJS 한 파일 `main.js`를 만든다. `obsidian` · `electron` · `@codemirror/*` · `@lezer/*`는 Obsidian이 주므로 싣지 않는다. `pnpm --filter @ariadne-nsd/obsidian build`가 `src/apps/obsidian/dist/`에 세 파일을 만든다. Release에는 세 파일뿐이라, 번들한 소프트웨어(React · fflate · HarfBuzz)와 글꼴의 라이선스 전문은 `main.js` 맨 위의 주석에 넣는다(`scripts/licenses.mjs`). 써 보려면 `pnpm --filter @ariadne-nsd/obsidian dev "<볼트 폴더>"`가 빌드해 그 볼트의 `.obsidian/plugins/ariadne-nsd/`에 넣는다.
 - **버전:** 플러그인만의 번호(0.1.0부터, SemVer). 셸마다 자기 번호를 가지므로 웹 · skill의 번호, 번들하는 패키지(`core` · `editor` · `fonts`)의 버전과 따로 가고, 그 패키지의 버전이 오르면 다음 판에 오른다 → [[0063-versions-per-shell-and-core|ADR-0063]] · [[0064-version-per-package|ADR-0064]]. `pnpm --filter @ariadne-nsd/obsidian version-plugin 0.2.0`이 원본 · `package.json` · 맨 위 사본 · `versions.json`을 함께 고친다. 최소 Obsidian 버전은 1.8.7(`getLanguage()`가 이 판부터)이고, 첫 판은 데스크톱 전용(`isDesktopOnly`)이다.
-- **Release:** 태그는 버전 그대로(`0.1.0`, `v` 없음. Obsidian과 BRAT는 태그가 `manifest.json`의 버전과 같은 Release에서 파일을 받는다). Release를 펴내면 워크플로(`.github/workflows/release.yml`)가 `v`로 시작하지 않는 태그에 `main.js` · `manifest.json` · `styles.css`를 올린다. 플러그인의 Release는 "Set as the latest release"를 끄고 낸다.
+- **Release:** 태그는 버전 그대로(`0.1.0`, `v` 없음. Obsidian과 BRAT는 태그가 `manifest.json`의 버전과 같은 Release에서 파일을 받는다). Release를 펴내면 워크플로(`.github/workflows/release.yml`)가 `v`로 시작하지 않는 태그에 `main.js` · `manifest.json` · `styles.css`를 올리고, 그 파일이 이 저장소의 워크플로에서 나왔다는 GitHub 증명(artifact attestation)을 만든다. 플러그인의 Release는 "Set as the latest release"를 끄고 낸다.
 - **설치하는 곳:** Obsidian의 [커뮤니티 플러그인 목록](https://community.obsidian.md/plugins/ariadne-nsd)(2026-12-26부터). 새 판은 Release를 내면 자동 검토를 거쳐 Obsidian의 플러그인 업데이트로 간다. 앱 안의 검색은 이름 · 만든 사람 · 짧은 설명(`manifest.json`의 `description`)에서 찾는다.
 - **BRAT:** 목록에 오르기 전의 설치 방법이다. BRAT는 저장소의 Release 가운데 semver가 가장 높은 것(웹의 `v0.9.x`)을 고르므로, BRAT에 추가할 때 버전 칸에 플러그인의 태그(`0.1.0`)를 적어 판을 고정한다. 새 판은 자동으로 받지 않는다.
 
-- **커뮤니티 플러그인 목록의 자동 검토:** 목록은 Release마다 manifest · 소스 코드 · 빌드를 검사하고, 오류가 있으면 Obsidian 안에서 설치되지 않는다. Release를 이 저장소에 내므로(→ [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]) 웹과 갤러리의 코드도 검사에 들 수 있다. 그래서 저장소의 코드에는 `innerHTML` 대입 · `<style>` 요소 만들기 · 고정 인라인 스타일을 두지 않는다. 콘솔에는 `warn` · `error` · `debug`만 쓰고, ESLint 규칙을 주석으로 끄지 않고 설정(`src/eslint.config.js`)에서 허용한다.
+- **커뮤니티 플러그인 목록의 자동 검토:** 목록은 Release마다 manifest · 소스 코드 · 빌드를 검사하고, 오류가 있으면 Obsidian 안에서 설치되지 않는다. Release를 이 저장소에 내므로(→ [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]) 웹과 갤러리의 코드도 검사에 들 수 있다. 그래서 저장소의 코드에는 `innerHTML` 대입 · `<style>` 요소 만들기 · 고정 인라인 스타일을 두지 않는다. 콘솔에는 `warn` · `error` · `debug`만 쓰고, ESLint 규칙을 주석으로 끄지 않고 설정(`src/eslint.config.js`)에서 허용한다. 경고도 공개 페이지의 Review 등급을 낮추므로, 테스트 밖의 코드에서 요소는 `createHtmlElement`(`editor`)로 만들고, 타이머 · `fetch` · `localStorage`는 `window.`을 붙이며, `globalThis`와 CSS의 `!important` · `:has`는 쓰지 않는다(항목마다의 판단은 [[promotion-obsidian#Review 등급]]).
 
 ## 7. Obsidian 새 버전에서 확인할 것
 
@@ -168,7 +168,7 @@ sequenceDiagram
 - 파일 목록에서 `.ns.svg`를 열면 NS 다이어그램 탭으로, 일반 `.svg`는 그림으로 열린다(`setViewState` 래퍼). 다른 플러그인이 `svg` 확장자를 가져간 볼트(drawio-obsidian)에서도 `.ns.svg`는 NS 다이어그램 탭으로, 일반 `.svg`는 그 플러그인으로 열린다(`app.viewRegistry.typeByExtension`).
 - drawio-obsidian이 모든 `.svg`의 우클릭 메뉴에 넣는 "Edit diagram"을 골라도 `.ns.svg`는 NS 다이어그램 탭으로 열린다. 래퍼가 draw.io의 편집 화면(`drawio` 확장자에 등록된 뷰)도 돌린다. draw.io로 열면 "Not a diagram file" 오류만 나온다.
 - 노트에 넣은 `.ns.svg`를 탭에서 고쳐 저장하면, 그 노트를 다시 열지 않아도 그림이 바뀐다(`.internal-embed`의 `src`와 그 안의 `<img>`).
-- NS 다이어그램 탭에서 우클릭한 메뉴와 대화 상자가 마우스 자리 · 창 가운데에 뜬다. Obsidian은 탭(`.workspace-leaf`)에 `contain: strict`를 주어 `position: fixed`의 기준을 탭으로 바꾸므로, `styles.css`가 우리 탭에서만 그것을 푼다.
+- NS 다이어그램 탭에서 우클릭한 메뉴와 대화 상자가 마우스 자리 · 창 가운데에 뜬다. Obsidian은 탭(`.workspace-leaf`)에 `contain: strict`를 주어 `position: fixed`의 기준을 탭으로 바꾸므로, 플러그인이 메뉴 · 대화 상자를 브라우저의 top layer(popover)에 띄운다(`top-layer.ts`). 탭을 다른 pane이나 새 창으로 옮긴 뒤에도 마찬가지다.
 - 노트의 그림과 파일 목록의 `.ns.svg`를 우클릭하면 "Edit NS diagram"이, 노트의 빈 자리를 우클릭하면 "Insert new NS diagram"이 메뉴 아래쪽 삭제 항목 위(플러그인 항목의 자리)에 있다.
 
 ## 8. 모듈
@@ -181,7 +181,8 @@ sequenceDiagram
 | `ns-view.ts` · `view-app.tsx` | NS 다이어그램 탭(`FileView`)과 그 안의 `EditorApp`: 열기, 예제(2.1), 자동 저장, 외부 변경(4장) |
 | `internals.ts` | 비공개 내부 API: `setViewState` 래퍼, 노트의 그림 갱신(1장) |
 | `vault-document-store.ts` · `autosave.ts` | `DocumentStore`와 자동 저장 타이머(4장) |
-| `plugin-settings.ts` · `settings-tab.ts` · `host-lists.ts` | `SettingsStore`(플러그인 데이터), 설정 탭, 명령 팔레트와 설정 탭에 넣을 목록(ADR-0033) |
+| `plugin-settings.ts` · `settings-tab.ts` · `host-lists.ts` | `SettingsStore`(플러그인 데이터), 설정 탭(Obsidian 1.13부터는 Obsidian이 그리고 설정 검색에 나옴, 그 전에는 플러그인이 그림), 명령 팔레트와 설정 탭에 넣을 목록(ADR-0033) |
+| `top-layer.ts` | 메뉴 · 대화 상자를 창 전체의 top layer에 띄우기(7장) |
 | `pending-inserts.ts` · `paths.ts` | 넣을 자리의 기억, 파일 이름 · 삽입 텍스트(2장) |
 | `appearance.ts` · `fonts.ts` · `messages.ts` | 밝기와 UI 글꼴(5장), `main.js`에 실은 글꼴과 wasm, 플러그인의 문구(영어 · 한국어 · 독일어) |
 | `plugin-version.ts` | 플러그인의 버전: 빌드 때 `manifest.json`에서 읽어 `editor`에 `shellVersion`으로 넘긴다. 도움말 › "AriadneNSD에 대하여"(`help.about`)에 core · editor 버전과 함께 보인다(6장, [[0063-versions-per-shell-and-core\|ADR-0063]] · [[0064-version-per-package\|ADR-0064]]) |

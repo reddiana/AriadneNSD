@@ -3,6 +3,7 @@
 import type { Locale } from '@ariadne-nsd/core';
 import { render } from '@testing-library/react';
 
+import { createHtmlElement } from '../dom/html-element';
 import type { ExamplesHost } from './editor-app';
 import { EditorApp } from './editor-app';
 import type { PlacesHost } from './places-modal';
@@ -233,7 +234,7 @@ export function renderApp(
     readonly examples?: ExamplesHost;
   } = {},
 ) {
-  const canvas = document.createElement('div');
+  const canvas = createHtmlElement(document, 'div');
   canvas.dataset.testid = 'engine-canvas';
   canvas.tabIndex = 0;
   return render(

@@ -119,6 +119,33 @@ draft: false
 - **새 버전을 찾는 방법.** 문서에는 주기적으로 새 Release를 확인한다고만 있습니다. 웹 · skill의 Release가 섞인 저장소에서도 되는지는 적혀 있지 않습니다. 설치는 태그로 찾으므로 BRAT의 문제(가장 높은 버전을 고름)는 없습니다.
 - **`main.js`의 크기 한도.** 2.2MB입니다. 문서에서 한도를 찾지 못했습니다.
 
+## Review 등급
+
+공개 페이지의 Scorecard에 있는 Review는 자동 검토가 낸 경고의 수를 따릅니다. 2026-12-28에 `0.3.0`은 경고 55개로 Caution이었습니다. 메인테이너가 Passed까지 올리기로 정했습니다.
+
+**등급의 기준.** 공식 문서와 블로그에는 없습니다. 같은 날 플러그인 25개의 Scorecard에서 읽으면 경고 0개는 모두 Passed, 2 ~ 27개는 Satisfactory, 31개 이상은 Caution입니다. 오류가 많은 것은 Risks로 보입니다. 빌드 검증이나 파일 증명이 없어도 Passed인 플러그인이 있습니다.
+
+**검토기의 규칙.** Scorecard의 줄은 `eslint-plugin-obsidianmd` 0.4.2의 결과와 맞습니다(최신은 0.6.0). 저장소 전체의 TypeScript를 보고 `.spec.ts` · `.test.ts` · `.js` · `diary/`의 지적은 싣지 않습니다.
+
+| 지적 | 개수 | 판단 |
+| --- | --- | --- |
+| `document.createElement` 대신 `createEl` | 16 | 고침. `createEl`은 Obsidian에만 있어 웹과 함께 쓰는 코드에서는 쓸 수 없음. 같은 요소를 `createElementNS`로 만드는 `createHtmlElement`로 바꿈. 동작은 같고 지적을 없애려는 것 |
+| `globalThis` 대신 `window` | 9 | 고침. `packages/fonts`는 Node에서도 돌아 `window` 대신 전역 `WebAssembly`를 선언해 씀 |
+| `window.setTimeout` · `window.clearTimeout` · `window.requestAnimationFrame` | 19 | 고침. 동작은 같음 |
+| 콘솔 로그 | 3 | 고침. 벤치마크와 문서 촬영의 출력을 `console.debug`로 |
+| `fetch` 대신 `requestUrl` | 2 | `window.fetch`로. 웹에서 자기 사이트의 글꼴과 wasm을 받는 코드이고 플러그인의 `main.js`에는 들지 않음 |
+| `localStorage` | 1 | `window.localStorage`로. E2E 도우미이고 플러그인의 코드가 아님 |
+| `instanceof HTMLTextAreaElement` · `instanceof SVGElement` | 2 | 고침. 요소의 이름과 네임스페이스로 확인함. 새 창으로 옮긴 탭에서도 맞음 |
+| 설정 탭에 `getSettingDefinitions` 없음 | 1 | 고침. Obsidian 1.13부터 설정 검색에 나옴. 그 전 버전은 `display`를 그대로 씀 |
+| CSS의 `!important` · `:has` | 2 | 고침. 탭의 `contain`을 푸는 대신 메뉴 · 대화 상자를 브라우저의 top layer에 띄움. 플러그인에서만 하고 웹은 그대로 |
+| Release 파일에 GitHub 증명 없음 | 2(기타) | 고침. `release.yml`이 만듦. 다음 Release부터 |
+| 맨 위에 `package.json`이 없어 빌드 검증을 못 함 | 1(기타) | 그대로 둠(메인테이너가 정함). 코드가 `src/`의 pnpm 모노레포라 검증이 통과할지 알 수 없고, 의존성이 설치되면 타입이 필요한 규칙이 더 돌아 경고가 늘어남 |
+| 클립보드 접근 | 1(기타) | 그대로 둠. 복사 · 붙여넣기에 필요한 기능의 표시이고 Passed인 플러그인에도 있음 |
+
+고친 뒤 같은 규칙(0.4.2)으로 다시 실행하면 Scorecard에 있던 ESLint의 지적 53개가 하나도 남지 않습니다. CSS의 2개는 ESLint 밖의 검사라 파일에서 직접 확인했습니다. 실제 등급은 다음 Release 뒤에 봅니다.
+
+**남은 위험.** 검토기가 0.6.0으로 오르면 `document` 대신 `activeDocument`를 쓰라는 규칙이 켜져 있어 경고 50개쯤이 새로 나올 수 있습니다. 등급이 다시 내려갈 수 있다는 뜻입니다. 그 가운데 `packages/editor`의 메뉴가 `document`에 다는 이벤트는 새 창으로 옮긴 탭에서 실제로 틀릴 수 있어 백로그에 적었습니다.
+
 ## 0.1.0으로 파일 열기
 
 GitHub Release `0.1.0`의 `main.js`를 그대로 받아, Obsidian 대신 테스트 더블을 두고 실행했습니다(`diary/assets/2026-12-26-obsidian-release-open-check.cjs`). 실제 Obsidian에서 확인한 것은 아닙니다.

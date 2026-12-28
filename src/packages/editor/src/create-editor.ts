@@ -98,9 +98,9 @@ export type EditorOptions = {
 const productName = 'AriadneNSD';
 
 const browserTimers: Timers = {
-  set: (callback, milliseconds) => setTimeout(callback, milliseconds),
+  set: (callback, milliseconds) => window.setTimeout(callback, milliseconds),
   clear: (handle) => {
-    clearTimeout(handle as ReturnType<typeof setTimeout>);
+    window.clearTimeout(handle as number);
   },
 };
 

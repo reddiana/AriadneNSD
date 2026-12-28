@@ -265,7 +265,7 @@ export class CanvasDrag {
       return;
     }
     canvas.scrollBy(dx, dy);
-    drag.scrollFrame = requestAnimationFrame(() => {
+    drag.scrollFrame = window.requestAnimationFrame(() => {
       if (this.drag === drag) {
         drag.scrollFrame = null;
         this.moveDrag(drag.client.x, drag.client.y);
@@ -282,7 +282,7 @@ export class CanvasDrag {
     this.drag = null;
     drag.stop?.abort();
     if (drag.scrollFrame !== null) {
-      cancelAnimationFrame(drag.scrollFrame);
+      window.cancelAnimationFrame(drag.scrollFrame);
     }
     this.host.canvas.classList.remove('ans-is-dragging', 'ans-cannot-drop');
     this.host.dragLabel.classList.add('ans-is-hidden');

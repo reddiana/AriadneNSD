@@ -8,9 +8,9 @@ export type Clock = {
 
 /** The browser's clock. */
 export const browserClock: Clock = {
-  setTimeout: (callback, milliseconds) => globalThis.setTimeout(callback, milliseconds),
+  setTimeout: (callback, milliseconds) => window.setTimeout(callback, milliseconds),
   clearTimeout: (handle) => {
-    globalThis.clearTimeout(handle as ReturnType<typeof globalThis.setTimeout>);
+    window.clearTimeout(handle as number);
   },
 };
 

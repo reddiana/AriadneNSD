@@ -54,7 +54,7 @@ function fakeBrowser(options: { context?: boolean; blob?: boolean; decode?: bool
     },
   );
   vi.stubGlobal('document', {
-    createElement: () => ({
+    createElementNS: () => ({
       set width(value: number) {
         seen.canvas.width = value;
       },

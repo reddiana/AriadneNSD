@@ -9,6 +9,7 @@ import { fieldName, fieldRules } from '../session/fields';
 import type { EditorSession } from '../session/session';
 import type { Editing, EditField } from '../state/editor-state';
 import { fieldFrame } from './field-frame';
+import { createHtmlElement } from './html-element';
 import { fieldBox } from './overlay';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
@@ -60,7 +61,7 @@ export class InlineEditor {
     document: Document,
     private readonly host: InlineEditorHost,
   ) {
-    this.element = document.createElement('textarea');
+    this.element = createHtmlElement(document, 'textarea');
     this.element.className = 'ans-inline-editor ans-is-hidden';
     this.element.spellcheck = false;
     this.frame = document.createElementNS(svgNamespace, 'svg');

@@ -86,7 +86,7 @@ function regionInRange(
 
 /** The input of one canvas view. */
 export class CanvasInput {
-  private focusFlash: ReturnType<typeof setTimeout> | null = null;
+  private focusFlash: number | null = null;
   private press: Press | null = null;
   private wheelRest = 0;
 
@@ -193,7 +193,7 @@ export class CanvasInput {
   /** Stops the focus flash timer. */
   dispose(): void {
     if (this.focusFlash !== null) {
-      clearTimeout(this.focusFlash);
+      window.clearTimeout(this.focusFlash);
     }
   }
 
@@ -266,11 +266,11 @@ export class CanvasInput {
       return;
     }
     if (this.focusFlash !== null) {
-      clearTimeout(this.focusFlash);
+      window.clearTimeout(this.focusFlash);
     }
     const canvas = this.host.canvas;
     canvas.classList.add('ans-focus-flash');
-    this.focusFlash = setTimeout(() => {
+    this.focusFlash = window.setTimeout(() => {
       this.focusFlash = null;
       canvas.classList.remove('ans-focus-flash');
     }, focusFlashMs);
