@@ -2,7 +2,7 @@
 title: "홍보: Obsidian 커뮤니티 플러그인 목록"
 tags:
   - plan
-updated: 2026-12-26
+updated: 2026-12-29
 draft: false
 ---
 
@@ -122,6 +122,10 @@ draft: false
 ## Review 등급
 
 공개 페이지의 Scorecard에 있는 Review는 자동 검토가 낸 경고의 수를 따릅니다. 2026-12-28에 `0.3.0`은 경고 55개로 Caution이었습니다. 메인테이너가 Passed까지 올리기로 정했습니다.
+
+**0.3.1의 결과(2026-12-29).** Satisfactory입니다. 경고 하나가 남았습니다: `packages/editor/src/dom/document-layer.ts` 235번째 줄의 `prefer-create-el`(그 줄은 `createDocumentFragment`). 파일 증명은 통과했습니다.
+
+**새 판이 목록에 뜨지 않을 때.** 0.3.1은 Release 뒤 7시간 넘게 목록에 없었습니다. 그동안 다른 플러그인들은 늦어도 3시간 안에 떴습니다. 관리 화면의 Check for new releases를 누르니 바로 검토가 시작되어 몇 분 뒤 0.3.1로 바뀌었습니다. 자동으로 찾지 못한 까닭은 모릅니다. 다음 판도 Release 뒤에 이 버튼을 누릅니다.
 
 **등급의 기준.** 공식 문서와 블로그에는 없습니다. 같은 날 플러그인 25개의 Scorecard에서 읽으면 경고 0개는 모두 Passed, 2 ~ 27개는 Satisfactory, 31개 이상은 Caution입니다. 오류가 많은 것은 Risks로 보입니다. 빌드 검증이나 파일 증명이 없어도 Passed인 플러그인이 있습니다.
 
