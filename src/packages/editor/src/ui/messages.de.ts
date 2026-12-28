@@ -59,7 +59,7 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.13.17 ändert nur den Code im Inneren und funktioniert wie bisher. Seit 0.13.16 löscht die App auf Wunsch, was sie in diesem Browser aufbewahrt, etwa an gemeinsam genutzten Computern. Zu große oder ungültige Dokumente bringen sie nicht mehr zum Stillstand; sie nennt den Grund.\n' +
+    '0.13.18 ändert nur den Code im Inneren und funktioniert wie bisher. Seit 0.13.16 löscht die App auf Wunsch, was sie in diesem Browser aufbewahrt, etwa an gemeinsam genutzten Computern. Zu große oder ungültige Dokumente bringen sie nicht mehr zum Stillstand; sie nennt den Grund.\n' +
     '- Neu im Menü „Datei“: „Daten in diesem Browser löschen…“ löscht, was Sie ankreuzen: zuletzt verwendete Dateien, Sicherungen nicht gespeicherter Arbeit, Einstellungen und in diesem Browser gespeicherte Dokumente\n' +
     '- Neu am Ende von „Zuletzt verwendete Dateien“: „Liste der zuletzt verwendeten Dateien leeren“\n' +
     '- Ein Freigabelink oder eingefügtes JSON, das zum Zeichnen zu groß ist, wird nicht geöffnet, und die App nennt den Grund\n' +

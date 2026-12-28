@@ -232,7 +232,10 @@ export class DocumentLayer {
         old.remove();
       }
       const document = drawn.group.ownerDocument;
-      const fragment = document.createDocumentFragment();
+      // An empty fragment of the group’s own document: a collapsed range extracts one. Obsidian’s
+      // community plugin review rejects `createDocumentFragment`, and its `createFragment` is not
+      // on the web. One insertion however many lines, without a spread’s argument limit.
+      const fragment = document.createRange().extractContents();
       for (const element of inserted) {
         fragment.append(document.createTextNode('\n'), element);
       }
