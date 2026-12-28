@@ -172,7 +172,7 @@ MVP 뒤로 미뤄도 되는 것: 블록 글자의 종류 목록(MVP에서 미룬
 	- 파일을 연 뒤 키보드 포커스가 편집기에 없음. `ns-view.ts`가 `handle.focus()`를 부를 때 캔버스가 아직 화면에 붙기 전임(React의 effect가 나중에 붙임). 테스트의 DOM에서 확인
 	- 이미 있는 이름으로 다른 이름으로 저장하면 "이미 있습니다"라는 문구 대신 일반 저장 실패 알림이 뜸. `vault-document-store.ts`가 문구를 `message`가 아니라 `detail`(로그)에 넣음
 - [ ] 다음 판을 낸 뒤 공개 페이지의 Review가 Caution에서 Passed로 올랐는지 확인(경고 55개를 모두 고침, 2026-12-28) → [[promotion-obsidian#Review 등급]]
-- [ ] (정하지 않음) 결함 후보: 새 창으로 옮긴 NS 다이어그램 탭에서 메뉴 · 피커의 바깥을 눌러도 닫히지 않을 수 있음. `packages/editor`의 `context-menu.tsx` · `picker-menu.tsx` · `menu-bar.tsx` · `dropdown.tsx` · `toolbar.tsx`가 자기 창이 아니라 첫 창의 `document`에 이벤트를 붙임. 코드에서만 봤고 Obsidian에서 확인하지 않음. 요소의 `ownerDocument`로 바꾸면 검토기의 다음 규칙(`prefer-active-doc`)도 대비됨(2026-12-28)
+- [ ] (정하지 않음) 결함: 새 창으로 옮긴 NS 다이어그램 탭에서 우클릭 메뉴의 바깥을 눌러도 닫히지 않음(2026-12-28 Obsidian 1.16.2에서 확인, 전부터 있던 것). `packages/editor`의 `context-menu.tsx` · `picker-menu.tsx` · `menu-bar.tsx` · `dropdown.tsx` · `toolbar.tsx`가 자기 창이 아니라 첫 창의 `document`에 이벤트를 붙임. 피커와 메뉴 막대는 코드에서만 봄. 요소의 `ownerDocument`로 바꾸면 검토기의 다음 규칙(`prefer-active-doc`)도 대비됨(2026-12-28)
 - [ ] 어두운 테마의 다이어그램 탭에서 메뉴 이름(File · Edit …)과 툴바 아이콘 뒤에 회색 버튼 배경이 보임(밝은 테마에는 없음). Obsidian의 기본 `button` 스타일이 들어온 것으로 보이나 원인은 확인하지 않음(2026-12-26, 스크린숏을 찍다 발견)
 
 ## 뒤의 배포 대상을 설계할 때

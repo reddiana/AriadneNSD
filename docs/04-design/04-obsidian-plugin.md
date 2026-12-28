@@ -168,7 +168,7 @@ sequenceDiagram
 - 파일 목록에서 `.ns.svg`를 열면 NS 다이어그램 탭으로, 일반 `.svg`는 그림으로 열린다(`setViewState` 래퍼). 다른 플러그인이 `svg` 확장자를 가져간 볼트(drawio-obsidian)에서도 `.ns.svg`는 NS 다이어그램 탭으로, 일반 `.svg`는 그 플러그인으로 열린다(`app.viewRegistry.typeByExtension`).
 - drawio-obsidian이 모든 `.svg`의 우클릭 메뉴에 넣는 "Edit diagram"을 골라도 `.ns.svg`는 NS 다이어그램 탭으로 열린다. 래퍼가 draw.io의 편집 화면(`drawio` 확장자에 등록된 뷰)도 돌린다. draw.io로 열면 "Not a diagram file" 오류만 나온다.
 - 노트에 넣은 `.ns.svg`를 탭에서 고쳐 저장하면, 그 노트를 다시 열지 않아도 그림이 바뀐다(`.internal-embed`의 `src`와 그 안의 `<img>`).
-- NS 다이어그램 탭에서 우클릭한 메뉴와 대화 상자가 마우스 자리 · 창 가운데에 뜬다. Obsidian은 탭(`.workspace-leaf`)에 `contain: strict`를 주어 `position: fixed`의 기준을 탭으로 바꾸므로, 플러그인이 메뉴 · 대화 상자를 브라우저의 top layer(popover)에 띄운다(`top-layer.ts`). 탭을 다른 pane이나 새 창으로 옮긴 뒤에도 마찬가지다.
+- NS 다이어그램 탭에서 우클릭한 메뉴와 대화 상자가 마우스 자리 · 창 가운데에 뜬다. Obsidian은 탭(`.workspace-leaf`)에 `contain: strict`를 주어 `position: fixed`의 기준을 탭으로 바꾸므로, 플러그인이 메뉴 · 대화 상자를 브라우저의 top layer(popover)에 띄운다(`top-layer.ts`). 탭을 다른 pane이나 새 창으로 옮긴 뒤에도 마찬가지다. top layer 앞에는 다른 것이 설 수 없으므로, Obsidian 자신의 창(명령 팔레트 등, `body` 바로 아래의 `.modal-container`)이 열려 있는 동안은 내려서 그 아래에 둔다.
 - 노트의 그림과 파일 목록의 `.ns.svg`를 우클릭하면 "Edit NS diagram"이, 노트의 빈 자리를 우클릭하면 "Insert new NS diagram"이 메뉴 아래쪽 삭제 항목 위(플러그인 항목의 자리)에 있다.
 
 ## 8. 모듈

@@ -11,6 +11,9 @@ import type { SettingRow } from './host-lists';
 import { settingDefinitions, settingRows, settingValue } from './host-lists';
 import { shellText } from './messages';
 
+/** Not translated: the product name. */
+const productName = 'AriadneNSD';
+
 export class NsSettingTab extends PluginSettingTab {
   constructor(
     app: App,
@@ -26,7 +29,8 @@ export class NsSettingTab extends PluginSettingTab {
   override getSettingDefinitions(): SettingDefinitionItem[] {
     const locale = this.locale();
     return [
-      { name: '', desc: shellText(locale, 'settingsIntro'), searchable: false },
+      // Obsidian leaves out a row without a name.
+      { name: productName, desc: shellText(locale, 'settingsIntro'), searchable: false },
       ...settingDefinitions(this.rows()),
     ];
   }

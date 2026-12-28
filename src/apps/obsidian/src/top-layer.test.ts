@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // The editor's menus and dialogs in the browser's top layer (04-obsidian-plugin 7). The test's DOM
-// has no popovers, so `showPopover` is a stand-in that records what it was called on.
+// has no popovers, so stand-ins record what was shown.
 import { readFileSync } from 'node:fs';
 
 import { createHtmlElement } from '@ariadne-nsd/editor';
@@ -29,11 +29,22 @@ beforeEach(() => {
       shown.push(this.className);
     },
   });
+  Object.defineProperty(HTMLElement.prototype, 'togglePopover', {
+    configurable: true,
+    value(this: HTMLElement, force: boolean) {
+      if (force) {
+        this.showPopover();
+      } else {
+        open.delete(this);
+      }
+    },
+  });
 });
 
 afterEach(() => {
   vi.restoreAllMocks();
   Reflect.deleteProperty(HTMLElement.prototype, 'showPopover');
+  Reflect.deleteProperty(HTMLElement.prototype, 'togglePopover');
   document.body.replaceChildren();
   open.clear();
   shown.length = 0;
@@ -86,6 +97,21 @@ describe('the top layer (04-obsidian-plugin 7)', () => {
     open.delete(label);
     root.dispatchEvent(new Event('pointerdown'));
     expect(shown).toHaveLength(2);
+    layer.stop();
+  });
+
+  it("T-3752: a window of Obsidian's own stands in front of the editor's dialogs", async () => {
+    const root = add(document.body, 'root');
+    const layer = keepInTopLayer(root);
+    const dialog = add(root, 'ans-backdrop');
+    await settle();
+    expect(open.has(dialog)).toBe(true);
+    const palette = add(document.body, 'modal-container');
+    await settle();
+    expect(open.has(dialog)).toBe(false);
+    palette.remove();
+    await settle();
+    expect(open.has(dialog)).toBe(true);
     layer.stop();
   });
 

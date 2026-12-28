@@ -15,11 +15,16 @@ export const windowPlacedClasses = [
 
 const selector = windowPlacedClasses.map((name) => `.${name}`).join(', ');
 
-/** Shows what is not in the top layer yet, in the order of the document: the last is in front. */
+/**
+ * Shows what is not in the top layer yet, in the order of the document: the last is in front.
+ * While a window of Obsidian's own is open (its command palette, a question) everything goes back
+ * under it: nothing outside the top layer can stand in front of it.
+ */
 function raiseAll(root: HTMLElement): void {
   if (!root.isConnected) {
     return;
   }
+  const isUnderObsidian = root.ownerDocument.querySelector('body > .modal-container') !== null;
   for (const element of root.querySelectorAll<HTMLElement>(selector)) {
     // An old installer's browser (before Chrome 114) has no popovers: the menu stays in the tab.
     if (typeof element.showPopover !== 'function') {
@@ -27,8 +32,8 @@ function raiseAll(root: HTMLElement): void {
     }
     // `manual`: the editor itself closes its menus, on Esc and on a click outside.
     element.popover = 'manual';
-    if (!element.matches(':popover-open')) {
-      element.showPopover();
+    if (element.matches(':popover-open') === isUnderObsidian) {
+      element.togglePopover(!isUnderObsidian);
     }
   }
 }
@@ -41,7 +46,13 @@ export type TopLayer = {
 
 /** Keeps the editor's menus and dialogs under `root` in the top layer as they come. */
 export function keepInTopLayer(root: HTMLElement): TopLayer {
+  let body: HTMLElement | null = null;
   const raise = (): void => {
+    // Obsidian puts its own windows in the body of the window the tab is in now.
+    if (body !== root.ownerDocument.body) {
+      body = root.ownerDocument.body;
+      observer.observe(body, { childList: true });
+    }
     raiseAll(root);
   };
   // Runs before the browser draws, so a new menu is never seen in the wrong place.
