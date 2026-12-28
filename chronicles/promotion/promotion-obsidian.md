@@ -47,7 +47,7 @@ draft: false
 
 2026-12-26에 쟀습니다. 앱과 사이트 모두 긴 설명은 찾지 않습니다. 앱은 이름 · 만든 사람 · 짧은 설명에서 찾고, 긴 설명에만 있는 `apache`는 사이트에서 나오지 않았습니다. 그래서 검색어를 늘리려면 Edit listing의 짧은 설명을 고칩니다.
 
-"전"은 `0.2.1`까지의 짧은 설명, "지금"은 아래의 189자입니다. 숫자는 순위 / 찾은 수입니다. 앱은 찾은 것을 다운로드 순으로 보이므로 새 플러그인은 맨 뒤이고, 다운로드가 늘어야 오릅니다.
+"전"은 `0.2.1`까지의 짧은 설명, "지금"은 2026-12-26에 바꾼 189자입니다. 숫자는 순위 / 찾은 수입니다. 앱은 찾은 것을 다운로드 순으로 보이므로 새 플러그인은 맨 뒤이고, 다운로드가 늘어야 오릅니다.
 
 | 검색어 | 사이트(전) | 사이트(지금) | 앱(전) | 앱(지금) |
 | --- | --- | --- | --- | --- |
@@ -68,6 +68,8 @@ draft: false
 | `draw diagram` | 16 / 16 | 16 / 16 | 33 / 33 | 33 / 33 |
 | `svg diagram` | 19 / 19 | 19 / 19 | 24 / 24 | 24 / 24 |
 | `diagram` | 앞 54개에 없음 | 209 / 211 | 210 / 210 | 210 / 210 |
+
+사이트의 검색은 단어의 앞부분부터 맞춰 찾는 것으로 보입니다. 그래서 이름 뒤쪽에만 있는 `nsd`로는 나오지 않아(메인테이너가 알림), 2026-12-29에 짧은 설명에 `NSD`를 한 단어로 넣었습니다.
 
 `AriadneNSD`는 어디서나 1위입니다. 흔한 오타 `schneiderman`은 바꾸기 전에 어디에서도 나오지 않았고, 새 설명에도 없는 말입니다.
 
@@ -178,9 +180,9 @@ GitHub Release `0.1.0`의 `main.js`를 그대로 받아, Obsidian 대신 테스�
 | Icon | `drafting-compass`, 빨강 |
 | Screenshots | 데스크톱 1200×800, 5장까지. `chronicles/promotion/assets/`의 `obsidian-listing-1`부터 `5`까지(플러그인 0.2.1, Obsidian 1.16.2, 예시 볼트). 공개한 날 한 번 바꿈: 창을 840×560으로 줄여 내용을 크게, 왼쪽 리본은 보이게, 다섯 장을 병합 정렬 하나로 |
 
-**짧은 설명** (Edit listing의 Short description, 189자)
+**짧은 설명** (Edit listing의 Short description, 194자. 2026-12-29에 `NSD,`를 더함)
 
-> Draw NS diagrams (Nassi-Shneiderman diagrams, structograms, Struktogramme): structured flowcharts for algorithms, pseudocode and control flow. A visual editor that saves plain SVG pictures.
+> Draw NS diagrams (NSD, Nassi-Shneiderman diagrams, structograms, Struktogramme): structured flowcharts for algorithms, pseudocode and control flow. A visual editor that saves plain SVG pictures.
 
 **`manifest.json`의 `description`** (`0.2.2`부터, 249자)
 
