@@ -3760,7 +3760,7 @@ Obsidian에 넣는 편집기의 목록 (ADR-0033). Vitest · 테스트 5개.
 | --- | --- | :---: |
 | T-2573 | 명령은 화면 언어의 이름으로 명령 팔레트에 들어간다 | - |
 | T-2574 | 설정 탭에는 사용자 설정만 있고, 예/아니요는 토글이다 | - |
-| T-3747 | Obsidian 1.13 and later gets the same rows to draw and to search | - |
+| T-3747 | Obsidian 1.13부터는 같은 줄을 받아 그리고 검색한다 | - |
 | T-2575 | 드롭다운은 값을 제 타입으로 저장한다 | - |
 | T-2576 | 플러그인의 문구는 모든 언어에서 자리표시를 채운다 | - |
 
@@ -3813,16 +3813,16 @@ Obsidian에 넣는 편집기의 목록 (ADR-0033). Vitest · 테스트 5개.
 
 ### [단위] `apps/obsidian/src/top-layer.test.ts`
 
-The editor's menus and dialogs in the browser's top layer (04-obsidian-plugin 7). Vitest + happy-dom · 테스트 6개.
+브라우저의 top layer에 뜨는 편집기의 메뉴와 대화 상자 (04-obsidian-plugin 7). Vitest + happy-dom · 테스트 6개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3748 | every element the editor places in the window is on the list | - |
-| T-3749 | a menu that comes is shown there once, other elements are not | - |
-| T-3750 | after the tab moved, a press in it shows them again | - |
-| T-3752 | a window of Obsidian's own stands in front of the editor's dialogs | - |
-| T-3753 | in another window it follows the windows of Obsidian there, not in the first | - |
-| T-3751 | a browser without popovers leaves the menus where they are | - |
+| T-3748 | 편집기가 창을 기준으로 놓는 요소는 모두 목록에 있다 | - |
+| T-3749 | 새로 나온 메뉴는 top layer에 한 번 뜨고, 다른 요소는 뜨지 않는다 | - |
+| T-3750 | 탭을 옮긴 뒤 탭 안을 누르면 다시 top layer에 뜬다 | - |
+| T-3752 | Obsidian의 창은 편집기의 대화 상자보다 앞에 선다 | - |
+| T-3753 | 다른 창으로 옮기면 처음 창이 아니라 그 창에 뜬 Obsidian의 창을 따른다 | - |
+| T-3751 | popover가 없는 브라우저에서는 메뉴를 있던 자리에 그대로 둔다 | - |
 
 ^t-apps-obsidian-src-top-layer-test-ts
 
