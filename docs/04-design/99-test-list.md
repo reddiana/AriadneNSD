@@ -21,12 +21,12 @@ status: 생성됨
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 394 | - | 431 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 97 | 215 | - | 335 |
 | [[#5. 파일\|파일]] | 16 | 236 | 328 | - | 580 |
-| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 22 | 36 | - | 58 |
+| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 22 | 37 | - | 59 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 26 | - | 26 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 211 | - | 213 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 426 | 1780 | 5 | 2299 |
+| 합계 | 88 | 426 | 1781 | 5 | 2300 |
 
 ## 읽는 법
 
@@ -3675,7 +3675,7 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 
 ## 6. Obsidian 플러그인
 
-`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 10개, 테스트 58개.
+`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 10개, 테스트 59개.
 
 ### [통합] `apps/obsidian/src/ns-view.test.ts`
 
@@ -3813,7 +3813,7 @@ Obsidian에 넣는 편집기의 목록 (ADR-0033). Vitest · 테스트 5개.
 
 ### [단위] `apps/obsidian/src/top-layer.test.ts`
 
-The editor's menus and dialogs in the browser's top layer (04-obsidian-plugin 7). Vitest + happy-dom · 테스트 5개.
+The editor's menus and dialogs in the browser's top layer (04-obsidian-plugin 7). Vitest + happy-dom · 테스트 6개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3821,6 +3821,7 @@ The editor's menus and dialogs in the browser's top layer (04-obsidian-plugin 7)
 | T-3749 | a menu that comes is shown there once, other elements are not | - |
 | T-3750 | after the tab moved, a press in it shows them again | - |
 | T-3752 | a window of Obsidian's own stands in front of the editor's dialogs | - |
+| T-3753 | in another window it follows the windows of Obsidian there, not in the first | - |
 | T-3751 | a browser without popovers leaves the menus where they are | - |
 
 ^t-apps-obsidian-src-top-layer-test-ts

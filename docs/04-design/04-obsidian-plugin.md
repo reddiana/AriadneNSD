@@ -159,7 +159,7 @@ sequenceDiagram
 - **설치하는 곳:** Obsidian의 [커뮤니티 플러그인 목록](https://community.obsidian.md/plugins/ariadne-nsd)(2026-12-26부터). 새 판은 Release를 내면 자동 검토를 거쳐 Obsidian의 플러그인 업데이트로 간다. 앱 안의 검색은 이름 · 만든 사람 · 짧은 설명(`manifest.json`의 `description`)에서 찾는다.
 - **BRAT:** 목록에 오르기 전의 설치 방법이다. BRAT는 저장소의 Release 가운데 semver가 가장 높은 것(웹의 `v0.9.x`)을 고르므로, BRAT에 추가할 때 버전 칸에 플러그인의 태그(`0.1.0`)를 적어 판을 고정한다. 새 판은 자동으로 받지 않는다.
 
-- **커뮤니티 플러그인 목록의 자동 검토:** 목록은 Release마다 manifest · 소스 코드 · 빌드를 검사하고, 오류가 있으면 Obsidian 안에서 설치되지 않는다. Release를 이 저장소에 내므로(→ [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]) 웹과 갤러리의 코드도 검사에 들 수 있다. 그래서 저장소의 코드에는 `innerHTML` 대입 · `<style>` 요소 만들기 · 고정 인라인 스타일을 두지 않는다. 콘솔에는 `warn` · `error` · `debug`만 쓰고, ESLint 규칙을 주석으로 끄지 않고 설정(`src/eslint.config.js`)에서 허용한다. 경고도 공개 페이지의 Review 등급을 낮추므로, 테스트 밖의 코드에서 요소는 `createHtmlElement`(`editor`)로 만들고, 타이머 · `fetch` · `localStorage`는 `window.`을 붙이며, `globalThis`와 CSS의 `!important` · `:has`는 쓰지 않는다(항목마다의 판단은 [[promotion-obsidian#Review 등급]]).
+- **커뮤니티 플러그인 목록의 자동 검토:** 목록은 Release마다 manifest · 소스 코드 · 빌드를 검사하고, 오류가 있으면 Obsidian 안에서 설치되지 않는다. Release를 이 저장소에 내므로(→ [[dr-0032-obsidian-community-listing-in-beta|DR-0032]]) 웹과 갤러리의 코드도 검사에 들 수 있다. 그래서 저장소의 코드에는 `innerHTML` 대입 · `<style>` 요소 만들기 · 고정 인라인 스타일을 두지 않는다. 콘솔에는 `warn` · `error` · `debug`만 쓰고, ESLint 규칙을 주석으로 끄지 않고 설정(`src/eslint.config.js`)에서 허용한다. 경고도 공개 페이지의 Review 등급을 낮추므로, 테스트 밖의 코드에서 요소는 `createHtmlElement`(`editor`)로 만들고, 타이머 · `fetch` · `localStorage`는 `window.`을 붙이며, `globalThis`와 플러그인의 CSS(`styles.css`)의 `!important` · `:has`는 쓰지 않는다(항목마다의 판단은 [[promotion-obsidian#Review 등급]]).
 
 ## 7. Obsidian 새 버전에서 확인할 것
 

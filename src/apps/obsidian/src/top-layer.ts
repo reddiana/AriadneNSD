@@ -48,16 +48,18 @@ export type TopLayer = {
 export function keepInTopLayer(root: HTMLElement): TopLayer {
   let body: HTMLElement | null = null;
   const raise = (): void => {
-    // Obsidian puts its own windows in the body of the window the tab is in now.
+    // Obsidian puts its own windows in the body of the window the tab is in now. An observer only
+    // adds what it watches: it lets go of the window the tab left by starting over.
     if (body !== root.ownerDocument.body) {
       body = root.ownerDocument.body;
+      observer.disconnect();
+      observer.observe(root, { childList: true, subtree: true });
       observer.observe(body, { childList: true });
     }
     raiseAll(root);
   };
   // Runs before the browser draws, so a new menu is never seen in the wrong place.
   const observer = new MutationObserver(raise);
-  observer.observe(root, { childList: true, subtree: true });
   // A tab dragged to another pane keeps its elements but not their place in the top layer, and
   // nothing under `root` changes. The label of a drag is needed after the next press.
   root.addEventListener('pointerdown', raise, true);

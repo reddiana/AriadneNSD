@@ -11,6 +11,7 @@ import type {
 } from '@ariadne-nsd/editor';
 import {
   createEditor,
+  createHtmlElement,
   examples,
   installStyles,
   rememberedHeadStyle,
@@ -119,7 +120,7 @@ export class NsDiagramView extends FileView {
     const text = await store.read();
     const example = services.takeExample(file);
     const doc = this.contentEl.ownerDocument;
-    const canvas = doc.createElement('div');
+    const canvas = createHtmlElement(doc, 'div');
     canvas.className = 'ariadne-nsd-canvas';
     handle = createEditor({
       host: canvas,
@@ -147,7 +148,7 @@ export class NsDiagramView extends FileView {
       installStyles(win.document, null);
       topLayer.raise();
     });
-    const rootEl = doc.createElement('div');
+    const rootEl = createHtmlElement(doc, 'div');
     rootEl.className = 'ariadne-nsd-root';
     this.contentEl.replaceChildren(rootEl);
     this.contentEl.classList.add('ariadne-nsd-view');

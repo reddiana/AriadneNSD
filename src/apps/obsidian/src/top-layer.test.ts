@@ -115,6 +115,29 @@ describe('the top layer (04-obsidian-plugin 7)', () => {
     layer.stop();
   });
 
+  it('T-3753: in another window it follows the windows of Obsidian there, not in the first', async () => {
+    const root = add(document.body, 'root');
+    const layer = keepInTopLayer(root);
+    const other = document.implementation.createHTMLDocument();
+    other.body.append(root);
+    layer.raise();
+    const dialog = add(root, 'ans-backdrop');
+    await settle();
+    expect(open.has(dialog)).toBe(true);
+    const palette = add(other.body, 'modal-container');
+    await settle();
+    expect(open.has(dialog)).toBe(false);
+    palette.remove();
+    await settle();
+    expect(open.has(dialog)).toBe(true);
+    // Nothing answers to the window the tab left.
+    open.delete(dialog);
+    add(document.body, 'modal-container');
+    await settle();
+    expect(open.has(dialog)).toBe(false);
+    layer.stop();
+  });
+
   it('T-3751: a browser without popovers leaves the menus where they are', () => {
     Reflect.deleteProperty(HTMLElement.prototype, 'showPopover');
     const root = add(document.body, 'root');
