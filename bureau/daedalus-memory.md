@@ -30,13 +30,13 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 | 세션 | 할 일 | 대상 커밋 | 상태 | 순서 · 조건 |
 | --- | --- | --- | --- | --- |
-| Obsidian 예제 열기(`local_0304a53b-eeec-44e6-a86f-5ab5906fe7b0`) | 전체 검사 · E2E(PR 36의 CI) → 로컬 `main`에 merge | 37b555d | 도는 중 | `gh pr checks 36 --watch`가 백그라운드에서 깨움. 플러그인 0.3.3의 판은 `main`을 push한 뒤 바로 내고 그 회의실에 알림 |
 
 ## 이번과 다음 세션에 할 것
 
 줄 끝의 날짜는 마지막으로 참임을 확인한 날입니다. 브랜치 · PR · worktree · push 상태는 적힌 대로 믿지 않고 `git branch -a` · `git worktree list` · `gh pr list`로 봅니다.
 
-- [ ] **다음 회의실: 저장과 백업의 결함 후보 넷**([[backlog#MVP 개발]]의 "저장과 백업의 결함 후보"). 메인테이너가 2026-12-29에 정함. 실제 브라우저에서 재현부터. Obsidian 예제 열기 브랜치(`claude/obsidian-lines-and-examples-5e3736`)를 `main`에 merge한 뒤에 엶(저장 쪽 코드가 겹칠 수 있음). 열 때 모델 · effort를 여쭘(추천: PC, Opus, high) (2026-12-29)
+- [ ] **Obsidian 플러그인 0.3.3의 판:** 로컬 `main`에 merge함(`6f8dca5`, PR 36의 CI 통과). 맨 위 `manifest.json`이 0.3.3이라 `main`을 push한 뒤 Release 0.3.3을 바로 내고, 관리 화면의 Check for new releases를 누르고, "예제 열기" 회의실(`local_0304a53b-eeec-44e6-a86f-5ab5906fe7b0`)에 알림(그 회의실이 실제 Obsidian에서 확인한 뒤 닫음) (2026-12-29)
+- [ ] **다음 회의실: 저장과 백업의 결함 후보 넷**([[backlog#MVP 개발]]의 "저장과 백업의 결함 후보"). 메인테이너가 2026-12-29에 정함. 실제 브라우저에서 재현부터. 기다리던 예제 열기 브랜치는 merge함(`6f8dca5`). 열 때 모델 · effort를 여쭘(추천: PC, Opus, high) (2026-12-29)
 - [ ] **다음 할 일을 메인테이너께 여쭘:** 정한 순서(동작을 바꾸는 일 → 테스트 정비 → 리팩토링)가 끝나고 배포함. 후보: 결함 후보([[backlog#조작 규칙과 설계의 추상화]]), 웹 1.0의 문턱([[backlog#웹 1.0의 문턱]]) → [[2026-12-27-02-refactoring-hub]] (2026-12-27)
 - [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-29)
 - [ ] 클라우드 첫 시험(BUG-26, PR #1 merge됨)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]] (2026-12-05)
