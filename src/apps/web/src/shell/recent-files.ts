@@ -8,7 +8,7 @@ import type { Opening } from './opening';
 import type { ShellContext } from './shell-context';
 import { shellCommandIds } from './shell-commands';
 
-export type RecentFilesDeps = Pick<Opening, 'openText'> & {
+export type RecentFilesDeps = Pick<Opening, 'openText' | 'savesEnded'> & {
   readonly registerCommand: (spec: CommandSpec) => () => void;
   readonly openBrowserDocument: (key: string, fallbackName: string) => Promise<void>;
   readonly clearRecent: () => Promise<void>;
@@ -93,16 +93,29 @@ export function createRecentFiles(ctx: ShellContext, deps: RecentFilesDeps): Rec
     };
   }
 
-  async function openRecent(entry: RecentFile): Promise<void> {
+  async function openRecent(chosen: RecentFile): Promise<void> {
+    if (chosen.source.kind === 'browser') {
+      await deps.openBrowserDocument(chosen.key, chosen.name);
+      return;
+    }
+    // A save that ends puts its text in the entry of a copy (BUG-45).
+    if (!(await deps.savesEnded(chosen.key))) {
+      return;
+    }
+    const readAt = state.saves.now();
+    const entry = state.recent.find(({ key }) => key === chosen.key) ?? chosen;
     switch (entry.source.kind) {
       case 'browser':
         await deps.openBrowserDocument(entry.key, entry.name);
         return;
       case 'copy':
-        await deps.openText(entry.source.text, entry.key, entry.name, {
-          kind: 'copy',
-          text: entry.source.text,
-        });
+        await deps.openText(
+          entry.source.text,
+          entry.key,
+          entry.name,
+          { kind: 'copy', text: entry.source.text },
+          readAt,
+        );
         return;
       case 'handle': {
         const { handle } = entry.source;
@@ -120,7 +133,7 @@ export function createRecentFiles(ctx: ShellContext, deps: RecentFilesDeps): Rec
           registerRecent();
           return;
         }
-        await deps.openText(fileText, entry.key, entry.name, { kind: 'handle', handle });
+        await deps.openText(fileText, entry.key, entry.name, { kind: 'handle', handle }, readAt);
         return;
       }
     }

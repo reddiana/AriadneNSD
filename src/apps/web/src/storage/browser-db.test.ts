@@ -328,6 +328,25 @@ describe('browser database: documents in this browser (R-WEB-09)', () => {
     expect(errors).toHaveLength(2);
   });
 
+  it('T-3854 · BUG-47: an update keeps the name the document has now, and says when the storage is full', async () => {
+    const fake = fakeIndexedDb();
+    const errors: string[] = [];
+    const update = { ...browserDocument('a', 5), name: 'Old name', text: 'newer' };
+    for (const db of [await openWith(fake, errors), memoryDb()]) {
+      // Not there (deleted in another tab): added under the name it came with.
+      expect(await db.updateDocument(update)).toEqual({ result: 'ok', name: 'Old name' });
+      await db.renameDocument('a', 'New name');
+      expect(await db.updateDocument(update)).toEqual({ result: 'ok', name: 'New name' });
+      expect(await db.document('a')).toEqual({ ...update, name: 'New name' });
+    }
+    const db = await openWith(fake, errors);
+    fake.control.failure = 'quota';
+    expect((await db.updateDocument(update)).result).toBe('full');
+    fake.control.failure = 'transactions';
+    expect((await db.updateDocument(update)).result).toBe('failed');
+    expect(errors).toHaveLength(2);
+  });
+
   it('T-0966 · R-WEB-09: memory keeps documents for this page', async () => {
     const db = memoryDb();
     expect(await db.putDocument(browserDocument('a', 1))).toBe('ok');

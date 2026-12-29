@@ -36,14 +36,28 @@ export type OpeningDeps = {
 };
 
 export type Opening = {
-  /** Checks the text first, so a file that cannot be edited never replaces the open document. */
+  /**
+   * Checks the text first, so a file that cannot be edited never replaces the open document.
+   * `readAt`: `state.saves.now()` from before `fileText` was read from the document's own place.
+   * A save of this page that writes the document after that is shown instead (BUG-45). Absent for
+   * a text of its own, a file from `<input type="file">`.
+   */
   readonly openText: (
     fileText: string,
     knownKey: string | null,
     name: string,
     origin: StoreOrigin,
+    readAt?: number,
   ) => Promise<void>;
-  /** Shows the document of `next` in the editor, after leaving the current one. */
+  /**
+   * Waits for the saves of a document that is about to open (BUG-45). `false`: another one opened
+   * meanwhile, which the user asked for later, so this one must not replace it.
+   */
+  readonly savesEnded: (key: string) => Promise<boolean>;
+  /**
+   * Shows the document of `next` in the editor, after leaving the current one. `false`: it does
+   * not open, and the current one stays.
+   */
   readonly switchTo: (
     next: WebDocumentStore,
     fileText: string | null,
@@ -51,7 +65,8 @@ export type Opening = {
     leave: Leave,
     doc?: Doc,
     isView?: boolean,
-  ) => Promise<void>;
+    readAt?: number,
+  ) => Promise<boolean>;
   /** UX US1: how to leave the current document, or `null` to stay. */
   readonly mayLeave: () => Promise<Leave | null>;
   /**
@@ -71,8 +86,17 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
   const { db } = options;
   const { lock, backup } = deps;
 
-  /** The key of a file: the same as its recent entry, so its backup and tab lock match. */
+  /**
+   * The key of a file: the open document's or its recent entry's, so its backup, its running save
+   * and its tab lock match.
+   */
   async function keyOf(origin: StoreOrigin, name: string): Promise<string> {
+    const { store } = state;
+    if (origin.kind === 'handle' && store.handle !== null) {
+      if (await origin.handle.isSameEntry(store.handle)) {
+        return store.key;
+      }
+    }
     for (const entry of state.recent) {
       if (origin.kind === 'handle' && entry.source.kind === 'handle') {
         if (await origin.handle.isSameEntry(entry.source.handle)) {
@@ -128,6 +152,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     knownKey: string | null,
     name: string,
     origin: StoreOrigin,
+    readAt?: number,
   ): Promise<void> {
     if (isStructorizerName(name)) {
       // A recent `.nsd` entry is a copy: opening it imports it again.
@@ -148,15 +173,56 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       notices.show(openFailureMessage(opened.reason), { name });
       return;
     }
+    let key = knownKey ?? (await keyOf(origin, name));
+    // Its save may still be running: what it writes is what opens, with nothing to restore.
+    if (readAt !== undefined && !(await savesEnded(key))) {
+      return;
+    }
+    const writes = state.saves.now();
     const leave = await mayLeave();
     if (leave === null) {
       return;
     }
-    const key = knownKey ?? (await keyOf(origin, name));
+    if (knownKey === null && state.saves.now() !== writes) {
+      // The new document may have been saved over this very file, which is then the open one.
+      key = await keyOf(origin, name);
+    }
+    // No auto save of the open document while it opens again: "Discard" must find the file as it
+    // was (BUG-45). It goes on if the document stays.
+    const release = key === state.store.key ? state.autosave.hold() : () => undefined;
+    try {
+      await openKey(fileText, key, name, origin, leave, readAt);
+    } finally {
+      release();
+    }
+  }
+
+  async function savesEnded(key: string): Promise<boolean> {
+    const { store } = state;
+    while (state.saves.isRunning(key)) {
+      await state.saves.ended(key);
+      if (state.store !== store) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /** `openText`, once the document's key is known and none of its saves runs. */
+  async function openKey(
+    fileText: string,
+    key: string,
+    name: string,
+    origin: StoreOrigin,
+    leave: Leave,
+    readAt: number | undefined,
+  ): Promise<void> {
     // The file may be the open one: its last edits must be in the backup that is read now.
     backup.flush();
+    const isEdited = editWatch(key);
     const saved = await db.backup(key);
     let restored: string | undefined;
+    let leaving = leave;
     if (saved !== undefined) {
       const isRestoring = await askRestore(name);
       if (isRestoring === null) {
@@ -172,9 +238,20 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
         restored = saved.snapshot;
       } else {
         await db.deleteBackup(key);
+        if (key === state.store.key) {
+          // The discarded edits are the ones on the screen: not kept, and not said to be.
+          leaving = 'discard';
+        }
       }
     }
-    await switchTo(deps.newStore(key, name, origin), fileText, restored, leave);
+    if (leaving === 'keep' && isEdited()) {
+      state.pendingNotice = null;
+      return;
+    }
+    const next = deps.newStore(key, name, origin);
+    if (!(await switchTo(next, fileText, restored, leaving, undefined, false, readAt))) {
+      return;
+    }
     await deps.remember({
       key,
       name,
@@ -184,8 +261,24 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
           ? origin
           : origin.kind === 'browser'
             ? { kind: 'browser' }
-            : { kind: 'copy', text: fileText },
+            : { kind: 'copy', text: savedText(key, readAt) ?? fileText },
     });
+  }
+
+  /**
+   * Tells whether the open document, when it is the one of `key` that opens again, was edited since
+   * this call: then what is on the screen is the newest, and it stays (BUG-45).
+   */
+  function editWatch(key: string): () => boolean {
+    const { store } = state;
+    const revision = state.editor?.status().revision;
+    return () =>
+      key === store.key && state.store === store && state.editor?.status().revision !== revision;
+  }
+
+  /** What a save of this page wrote to the document after its text was read, or `undefined`. */
+  function savedText(key: string, readAt: number | undefined): string | undefined {
+    return readAt === undefined ? undefined : state.saves.writtenSince(key, readAt);
   }
 
   async function switchTo(
@@ -195,10 +288,11 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     leave: Leave,
     doc?: Doc,
     isView = false,
-  ): Promise<void> {
+    readAt?: number,
+  ): Promise<boolean> {
     const { editor } = state;
     if (editor === null) {
-      return;
+      return false;
     }
     if (restored !== undefined) {
       // The one thing not checked yet. A backup that cannot be read changes nothing: otherwise the
@@ -208,13 +302,22 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
         options.log(`Cannot restore ${next.name}: ${read.reason}: ${read.detail}`);
         state.pendingNotice = null;
         notices.show(openFailureMessage(read.reason), { name: next.name });
-        return;
+        return false;
       }
     }
     // The current document stays on the screen, and in `state.store`, while the other tabs are
     // asked. From here to `editor.open` nothing waits: the store and the editor change together,
     // so a backup or a save never pairs one document with the other's place (BUG-27).
+    const isEdited = editWatch(next.key);
     const isOwner = await lock.claim(next.key);
+    // A save may have begun while the user or the other tabs were asked.
+    if (readAt !== undefined && state.saves.isRunning(next.key) && !(await savesEnded(next.key))) {
+      return false;
+    }
+    if (leave === 'keep' && isEdited()) {
+      state.pendingNotice = null;
+      return false;
+    }
     const leaving = leaveCurrent(leave);
     state.store = next;
     // A share link's document has a key of its own, so no other tab holds it.
@@ -225,7 +328,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     state.lastRevision = -1;
     editor.open({
       store: next,
-      text: fileText,
+      text: savedText(next.key, readAt) ?? fileText,
       ...(readOnlyReason === null ? {} : { readOnly: true, readOnlyReason }),
       ...(restored === undefined ? {} : { restored }),
       ...(doc === undefined ? {} : { doc }),
@@ -240,6 +343,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     }
     state.pendingNotice = null;
     deps.onStatus(editor.status());
+    return true;
   }
 
   /**
@@ -378,6 +482,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
   }
 
   async function openHandle(handle: FileSystemFileHandle): Promise<void> {
+    const readAt = state.saves.now();
     let fileText: string;
     try {
       fileText = await (await handle.getFile()).text();
@@ -386,7 +491,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       notices.show('warning.readFailed', { name: handle.name });
       return;
     }
-    await openText(fileText, null, handle.name, { kind: 'handle', handle });
+    await openText(fileText, null, handle.name, { kind: 'handle', handle }, readAt);
   }
 
   async function openFile(file: File): Promise<void> {
@@ -428,6 +533,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
 
   return {
     openText,
+    savesEnded,
     switchTo,
     mayLeave,
     askRestore,

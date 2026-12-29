@@ -253,6 +253,7 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'notice.saved': '{name}(으)로 저장했습니다.',
   'warning.saveDenied': '저장하지 못했습니다: 권한이 없습니다.',
   'warning.saveFailed': '저장하지 못했습니다. 문서는 그대로 있으니 다시 해 보세요.',
+  'warning.saveFailedLeft': '“{name}”을(를) 저장하지 못했습니다.',
   'warning.openNoModel': '이 파일에는 AriadneNSD 모델이 없어 편집할 수 없습니다.',
   'warning.drawingEdited':
     '“{name}”의 그림이 다른 도구로 고쳐져 모델과 다를 수 있습니다. 편집기는 모델을 보여 줍니다. 저장하면 그림을 모델로 다시 그리므로, 그림에서만 고친 것은 사라집니다.',

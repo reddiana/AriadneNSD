@@ -269,6 +269,7 @@ tags:
 | 참 · 거짓 분기의 블록을 맞바꿨습니다. 조건은 그대로라 뜻이 바뀌었습니다. 조건을 수정하세요. | `warning.checkCondition` | 편집기 |
 | 저장하지 못했습니다: 권한이 없습니다. | `warning.saveDenied` | 편집기 |
 | 저장하지 못했습니다. 문서는 그대로 있으니 다시 해 보세요. | `warning.saveFailed` | 편집기 |
+| “{name}”을(를) 저장하지 못했습니다. | `warning.saveFailedLeft` | 편집기 |
 | 이 파일에는 AriadneNSD 모델이 없어 편집할 수 없습니다. | `warning.openNoModel` | 편집기 |
 | “{name}”의 그림이 다른 도구로 고쳐져 모델과 다를 수 있습니다. 편집기는 모델을 보여 줍니다. 저장하면 그림을 모델로 다시 그리므로, 그림에서만 고친 것은 사라집니다. | `warning.drawingEdited` | 편집기 |
 | 프로토타입이 만든 파일이라 열 수 없습니다. | `warning.openPrototype` | 편집기 |

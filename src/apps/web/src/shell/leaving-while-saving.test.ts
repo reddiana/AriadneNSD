@@ -160,7 +160,12 @@ function slowDb(): BrowserDb {
 }
 
 /** `heldKey`: a document another tab answers that it is editing. */
-function setup(fragment?: string, db = memoryDb(), heldKey?: string) {
+function setup(
+  fragment?: string,
+  db = memoryDb(),
+  heldKey?: string,
+  persistStorage?: () => Promise<boolean>,
+) {
   const clock = manualClock();
   const fonts = gate();
   const lockAnswer = gate();
@@ -203,6 +208,7 @@ function setup(fragment?: string, db = memoryDb(), heldKey?: string) {
     fontFile: () => Promise.resolve(new Uint8Array()),
     languageTag: 'en-US',
     print: () => true,
+    ...(persistStorage === undefined ? {} : { persistStorage }),
   });
   // The first save loads the fonts: the one step of a save that waits here.
   const saveFonts: SaveFonts = async () => {
@@ -805,8 +811,8 @@ describe('a document or its backup changes while a question is open', () => {
     const answer = gate();
     const { shell, start, edit, editor, clock, db, asked, answerPlaces } = setup(undefined, {
       ...base,
-      putDocument: async (document) => {
-        const result = await base.putDocument(document);
+      updateDocument: async (document) => {
+        const result = await base.updateDocument(document);
         await answer.wait();
         return result;
       },
@@ -933,6 +939,514 @@ describe('a document or its backup changes while a question is open', () => {
     closed.editor.dispose();
     await closing;
     expect(await db.backups()).toEqual([backup]);
+  });
+});
+
+describe('the same document opens again while it is being saved (BUG-45)', () => {
+  it('T-3840 · BUG-45: opened again while its save runs, it shows what the save wrote and asks nothing', async () => {
+    const { start, open, edit, editor, fonts, db } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    await start();
+    await open(a);
+    edit();
+    fonts.hold();
+    const saving = editor.save();
+    // The file is read before the save writes it.
+    const read = vi.fn(a.handle.getFile.bind(a.handle));
+    Object.assign(a.handle, { getFile: read });
+    const opening = open(a);
+    await until(() => {
+      expect(read).toHaveBeenCalled();
+    });
+    await settle();
+    fonts.release();
+    await saving;
+    await opening;
+    await until(() => {
+      expect(editor.state().selection).toBeNull();
+    });
+    expect(editor.chromeState().dialog).toBeNull();
+    expect(gist(a.state.text)).toBe('A while');
+    expect(gist(await editor.serialize())).toBe('A while');
+    expect(editor.status()).toMatchObject({ name: 'a.ns.svg', dirty: false });
+    expect(await db.backups()).toEqual([]);
+  });
+
+  it('T-3841 · BUG-45: no auto save runs while "Restore them?" is open, so "Discard" leaves the file as it was', async () => {
+    const { start, open, edit, editor, clock, asked, db } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    await start();
+    await open(a);
+    edit();
+    await open(a);
+    await asked('a.ns.svg');
+    clock.advance(autosaveDelay);
+    await settle();
+    editor.chromeState().dialog?.answer(null);
+    await until(() => {
+      expect(editor.status()).toMatchObject({ name: 'a.ns.svg', dirty: false });
+    });
+    await settle();
+    expect(a.state).toEqual({ text: savedFile('A'), writes: 0 });
+    expect(gist(await editor.serialize())).toBe('A process');
+    // Discarded, so nothing is said to be kept in this browser.
+    expect(await db.backups()).toEqual([]);
+    expect(editor.chromeState().notice).toBeNull();
+  });
+
+  it('T-3842 · BUG-45 · UX US2: auto save goes on when "Restore them?" ends without an answer', async () => {
+    const { start, open, edit, editor, clock, asked } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    await start();
+    await open(a);
+    edit();
+    await open(a);
+    await asked('a.ns.svg');
+    editor.chromeState().dialog?.dismiss();
+    await settle();
+    expect(a.state.writes).toBe(0);
+    clock.advance(autosaveDelay);
+    await until(() => {
+      expect(gist(a.state.text)).toBe('A while');
+    });
+    expect(gist(a.state.text)).toBe('A while');
+  });
+
+  it('T-3843 · BUG-45: a save that starts just before the document shows again is waited for', async () => {
+    const { start, open, edit, editor, fonts, lockAnswer, asked } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    await start();
+    await open(a);
+    edit();
+    await open(a);
+    await asked('a.ns.svg');
+    lockAnswer.hold();
+    editor.chromeState().dialog?.answer(null);
+    await until(() => {
+      expect(lockAnswer.waiting()).toBe(1);
+    });
+    // Ctrl+S on what is still on the screen, right after "Discard".
+    fonts.hold();
+    const saving = editor.save();
+    lockAnswer.release();
+    await settle();
+    fonts.release();
+    await saving;
+    await until(() => {
+      expect(editor.state().selection).toBeNull();
+    });
+    // The file holds it now, so the screen must too.
+    expect(gist(a.state.text)).toBe('A while');
+    expect(gist(await editor.serialize())).toBe('A while');
+    expect(editor.status()).toMatchObject({ name: 'a.ns.svg', dirty: false });
+  });
+
+  it('T-3844 · BUG-45: a document left while it was saved, opened again before the save ends, shows what was saved', async () => {
+    const { start, open, edit, editor, fonts, db } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const b = fileOf('b.ns.svg', savedFile('B'));
+    await start();
+    await open(a);
+    edit();
+    fonts.hold();
+    const saving = editor.save();
+    await open(b);
+    const opening = open(a);
+    await settle();
+    fonts.release();
+    await saving;
+    await opening;
+    await until(() => {
+      expect(editor.status().name).toBe('a.ns.svg');
+    });
+    expect(editor.chromeState().dialog).toBeNull();
+    expect(gist(a.state.text)).toBe('A while');
+    expect(gist(await editor.serialize())).toBe('A while');
+    expect(await db.backups()).toEqual([]);
+  });
+
+  it('T-3845 · BUG-45: a browser document opened again while its auto save writes shows what was saved', async () => {
+    const base = slowDb();
+    const writing = gate();
+    const { start, edit, editor, clock, db, answerPlaces } = setup(undefined, {
+      ...base,
+      updateDocument: async (document) => {
+        await writing.wait();
+        return base.updateDocument(document);
+      },
+    });
+    const text = savedFile('Doc');
+    await db.putDocument({ key: 'doc', name: 'Doc', text, savedAt: 1, size: text.length });
+    await start();
+    const openDoc = async (): Promise<void> => {
+      editor.commands.run('file.open');
+      await answerPlaces({ kind: 'open', key: 'doc' });
+    };
+    await openDoc();
+    await until(() => {
+      expect(editor.status().name).toBe('Doc');
+    });
+    edit();
+    writing.hold();
+    clock.advance(autosaveDelay);
+    await until(() => {
+      expect(writing.waiting()).toBe(1);
+    });
+    await openDoc();
+    await settle();
+    writing.release();
+    await until(() => {
+      expect(editor.state().selection).toBeNull();
+      expect(editor.status().dirty).toBe(false);
+    });
+    expect(gist((await db.document('doc'))?.text ?? '')).toBe('Doc while');
+    expect(gist(await editor.serialize())).toBe('Doc while');
+  });
+
+  it('T-3853 · BUG-45: a document that waits for its save does not replace one opened after it', async () => {
+    const { shell, start, open, edit, editor, fonts } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    await start();
+    await open(a);
+    edit();
+    fonts.hold();
+    const saving = editor.save();
+    const read = vi.fn(a.handle.getFile.bind(a.handle));
+    Object.assign(a.handle, { getFile: read });
+    void open(a);
+    await until(() => {
+      expect(read).toHaveBeenCalled();
+    });
+    await settle();
+    await shell.newDocument();
+    edit();
+    fonts.release();
+    await saving;
+    await settle();
+    expect(gist(a.state.text)).toBe('A while');
+    expect(editor.status()).toMatchObject({ kind: 'new', dirty: true });
+    expect(editor.chromeState().dialog).toBeNull();
+  });
+
+  it('T-3855 · BUG-45: a new document saved over the very file that opens: it opens with what was saved', async () => {
+    const { start, open, edit, editor, asked, answerPlaces } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    Object.assign(window, { showSaveFilePicker: () => Promise.resolve(a.handle) });
+    await start();
+    edit();
+    await open(a);
+    await asked('is a new document that has never been saved');
+    editor.chromeState().dialog?.answer('');
+    await answerPlaces({ kind: 'computer' });
+    await until(() => {
+      expect(a.state.writes).toBe(1);
+      expect(editor.state().selection).toBeNull();
+    });
+    expect(await editor.serialize()).toBe(a.state.text);
+    expect(gist(a.state.text)).toContain('while');
+    expect(editor.status()).toMatchObject({ name: 'a.ns.svg', dirty: false });
+  });
+
+  it('T-3856 · BUG-45: an auto save that was asking for permission does not write behind "Restore them?"', async () => {
+    const { start, open, edit, editor, clock, asked } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const permission = gate();
+    const query = vi.fn(async () => {
+      await permission.wait();
+      return 'granted';
+    });
+    Object.assign(a.handle, { queryPermission: query });
+    await start();
+    await open(a);
+    edit();
+    permission.hold();
+    clock.advance(autosaveDelay);
+    await until(() => {
+      expect(query).toHaveBeenCalled();
+    });
+    await open(a);
+    await asked('a.ns.svg');
+    permission.release();
+    await settle();
+    expect(a.state.writes).toBe(0);
+    // Not an answer: the auto save that was held back runs after all.
+    editor.chromeState().dialog?.dismiss();
+    await settle();
+    clock.advance(autosaveDelay);
+    await until(() => {
+      expect(gist(a.state.text)).toBe('A while');
+    });
+    expect(gist(a.state.text)).toBe('A while');
+  });
+
+  it('T-3857 · BUG-45: opened twice, the second question holds auto save back too', async () => {
+    const { start, open, edit, editor, clock, asked } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    await start();
+    await open(a);
+    edit();
+    await open(a);
+    await asked('a.ns.svg');
+    const first = editor.chromeState().dialog?.id;
+    void open(a);
+    await until(() => {
+      expect(editor.chromeState().dialog?.id).not.toBe(first);
+      expect(editor.chromeState().dialog).not.toBeNull();
+    });
+    await settle();
+    clock.advance(autosaveDelay);
+    await settle();
+    expect(a.state.writes).toBe(0);
+    editor.chromeState().dialog?.answer(null);
+    await until(() => {
+      expect(editor.status().dirty).toBe(false);
+    });
+    expect(a.state).toEqual({ text: savedFile('A'), writes: 0 });
+  });
+
+  it('T-3858 · BUG-45: a browser document deleted while it waits for its save does not open', async () => {
+    const { shell, start, edit, editor, fonts, db, asked, answerPlaces, open } = setup();
+    const text = savedFile('Doc');
+    await db.putDocument({ key: 'doc', name: 'Doc', text, savedAt: 1, size: text.length });
+    await start();
+    editor.commands.run('file.open');
+    await answerPlaces({ kind: 'open', key: 'doc' });
+    await until(() => {
+      expect(editor.status().name).toBe('Doc');
+    });
+    edit();
+    fonts.hold();
+    const saving = editor.save();
+    await open(fileOf('b.ns.svg', savedFile('B')));
+    editor.commands.run('file.open');
+    await answerPlaces({ kind: 'open', key: 'doc' });
+    await settle();
+    const removing = shell.places.remove('doc');
+    await asked('Delete “Doc”');
+    editor.chromeState().dialog?.answer('');
+    await removing;
+    fonts.release();
+    await saving;
+    await settle();
+    expect(editor.status()).toMatchObject({ name: 'b.ns.svg', kind: 'file' });
+    expect(await db.document('doc')).toBeUndefined();
+    expect((await db.recentFiles()).map(({ name }) => name)).not.toContain('Doc');
+  });
+
+  it('T-3859 · BUG-45: edits made just before the open document shows again are not lost', async () => {
+    const { start, open, edit, editor, lockAnswer, clock } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    await start();
+    await open(a);
+    lockAnswer.hold();
+    const held = lockAnswer.waiting();
+    void open(a);
+    await until(() => {
+      expect(lockAnswer.waiting()).toBe(held + 1);
+    });
+    edit();
+    const latest = editor.snapshot();
+    lockAnswer.release();
+    await settle();
+    expect(editor.snapshot()).toBe(latest);
+    expect(editor.status().dirty).toBe(true);
+    clock.advance(autosaveDelay);
+    await until(() => {
+      expect(gist(a.state.text)).toBe('A while');
+    });
+    expect(gist(a.state.text)).toBe('A while');
+  });
+});
+
+describe('undone to the last save while a save runs (BUG-46)', () => {
+  it('T-3846 · BUG-46: left like that, the undone state is in the backup and offered again', async () => {
+    const { start, open, edit, editor, fonts, db, asked } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const b = fileOf('b.ns.svg', savedFile('B'));
+    await start();
+    await open(a);
+    const before = editor.snapshot();
+    edit();
+    fonts.hold();
+    const saving = editor.save();
+    editor.commands.run('edit.undo');
+    expect(editor.snapshot()).toBe(before);
+    // The file is about to hold the edit, so what is on the screen is not saved.
+    expect(editor.status().dirty).toBe(true);
+    await open(b);
+    fonts.release();
+    await saving;
+    await settle();
+    expect(gist(a.state.text)).toBe('A while');
+    expect((await db.backups()).map(({ snapshot }) => snapshot)).toEqual([before]);
+    void open(a);
+    await asked('a.ns.svg');
+    expect(editor.chromeState().dialog?.message).toContain('a.ns.svg');
+  });
+
+  it('T-3847 · BUG-46: staying on it, auto save writes the undone state', async () => {
+    const { start, open, edit, editor, fonts, clock } = setup();
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    await start();
+    await open(a);
+    edit();
+    fonts.hold();
+    clock.advance(autosaveDelay);
+    await until(() => {
+      expect(fonts.waiting()).toBe(1);
+    });
+    editor.commands.run('edit.undo');
+    fonts.release();
+    await until(() => {
+      expect(a.state.writes).toBe(1);
+    });
+    await settle();
+    clock.advance(autosaveDelay);
+    await until(() => {
+      expect(a.state.writes).toBe(2);
+      expect(editor.status().dirty).toBe(false);
+    });
+    expect(gist(a.state.text)).toBe('A process');
+  });
+});
+
+describe('a browser document keeps its new name (BUG-47)', () => {
+  /** "Doc" in this browser, open in the editor. */
+  async function openedDoc(db = memoryDb(), persistStorage?: () => Promise<boolean>) {
+    const context = setup(undefined, db, undefined, persistStorage);
+    const text = savedFile('Doc');
+    await db.putDocument({ key: 'doc', name: 'Doc', text, savedAt: 1, size: text.length });
+    await context.start();
+    context.editor.commands.run('file.open');
+    await context.answerPlaces({ kind: 'open', key: 'doc' });
+    await until(() => {
+      expect(context.editor.status()).toMatchObject({ name: 'Doc', kind: 'browser' });
+    });
+    return context;
+  }
+
+  it('T-3848 · BUG-47: changes restored after a rename and a reload are saved under the new name', async () => {
+    const { shell, edit, clock, db, asked, editor } = await openedDoc();
+    edit();
+    clock.advance(backupDelay);
+    const renaming = shell.places.rename('doc');
+    await asked('New name:');
+    editor.chromeState().dialog?.answer('Renamed');
+    await renaming;
+    const reloaded = setup(undefined, db);
+    const starting = reloaded.start();
+    await reloaded.asked('“Renamed”');
+    reloaded.editor.chromeState().dialog?.answer('');
+    await starting;
+    expect(reloaded.editor.status()).toMatchObject({ name: 'Renamed', dirty: true });
+    await reloaded.editor.save();
+    expect(await db.document('doc')).toMatchObject({ name: 'Renamed' });
+    expect(gist((await db.document('doc'))?.text ?? '')).toBe('Doc while');
+  });
+
+  it('T-3849 · BUG-47: a save keeps the name another tab gave the document, and shows it', async () => {
+    const { edit, editor, db } = await openedDoc();
+    // Another tab renames it in its list.
+    await db.renameDocument('doc', 'Renamed');
+    edit();
+    expect(await editor.save()).toEqual({ ok: true, name: 'Renamed' });
+    expect(await db.document('doc')).toMatchObject({ name: 'Renamed' });
+    expect(gist((await db.document('doc'))?.text ?? '')).toBe('Doc while');
+    expect(editor.status()).toMatchObject({ name: 'Renamed', dirty: false });
+    await until(async () => {
+      expect((await db.recentFiles())[0]?.name).toBe('Renamed');
+    });
+  });
+
+  it('T-3850 · BUG-47: renamed while the first save asks for persistent storage, it keeps the new name', async () => {
+    const permission = gate();
+    permission.hold();
+    const { shell, edit, editor, db, asked } = await openedDoc(memoryDb(), async () => {
+      await permission.wait();
+      return true;
+    });
+    edit();
+    const saving = editor.save();
+    await until(() => {
+      expect(permission.waiting()).toBe(1);
+    });
+    const renaming = shell.places.rename('doc');
+    await asked('New name:');
+    editor.chromeState().dialog?.answer('Renamed');
+    await renaming;
+    permission.release();
+    await saving;
+    expect(await db.document('doc')).toMatchObject({ name: 'Renamed' });
+    expect(gist((await db.document('doc'))?.text ?? '')).toBe('Doc while');
+    expect(editor.status()).toMatchObject({ name: 'Renamed', dirty: false });
+  });
+});
+
+describe('a save that fails after its document was left (BUG-48)', () => {
+  /** `a` is left for `b` while `run` saves it; the write then fails. The notice before and after. */
+  async function failedAfterLeaving(command: 'file.save' | 'file.saveAs') {
+    const context = setup();
+    const { start, open, edit, editor, fonts } = context;
+    const a = fileOf('a.ns.svg', savedFile('A'));
+    const b = fileOf('b.ns.svg', savedFile('B'));
+    const copy = fileOf('copy.ns.svg', '');
+    const createWritable = vi.fn(() => Promise.reject(new Error('disk full')));
+    Object.assign(a.handle, { createWritable });
+    Object.assign(copy.handle, { createWritable });
+    Object.assign(window, { showSaveFilePicker: () => Promise.resolve(copy.handle) });
+    await start();
+    await open(a);
+    edit();
+    fonts.hold();
+    editor.commands.run(command);
+    await until(() => {
+      expect(fonts.waiting()).toBe(1);
+    });
+    await open(b);
+    const before = editor.chromeState().notice?.message;
+    fonts.release();
+    if (command === 'file.saveAs') {
+      await context.answerPlaces({ kind: 'computer' });
+    }
+    await until(() => {
+      expect(createWritable).toHaveBeenCalledTimes(1);
+    });
+    await settle();
+    return { before, after: editor.chromeState().notice?.message, editor };
+  }
+
+  it('T-3851 · BUG-48: says nothing over the document open now; what leaving said stays', async () => {
+    const { before, after, editor } = await failedAfterLeaving('file.save');
+    expect(before).toContain('“a.ns.svg”');
+    expect(after).toBe(before);
+    expect(editor.status()).toMatchObject({ name: 'b.ns.svg', dirty: false });
+  });
+
+  it('T-3852 · BUG-48: a failed Save As names the document it was about', async () => {
+    const { editor } = await failedAfterLeaving('file.saveAs');
+    expect(editor.chromeState().notice).toMatchObject({
+      message: { key: 'warning.saveFailedLeft', params: { name: 'a.ns.svg' } },
+      level: 'warn',
+    });
+  });
+
+  it('T-3860 · BUG-48: a failed first save of a new document names it, since leaving said nothing', async () => {
+    const { start, open, editor, fonts, answerPlaces } = setup();
+    const copy = fileOf('copy.ns.svg', '');
+    const createWritable = vi.fn(() => Promise.reject(new Error('disk full')));
+    Object.assign(copy.handle, { createWritable });
+    Object.assign(window, { showSaveFilePicker: () => Promise.resolve(copy.handle) });
+    await start();
+    fonts.hold();
+    const saving = editor.save();
+    await open(fileOf('b.ns.svg', savedFile('B')));
+    fonts.release();
+    await answerPlaces({ kind: 'computer' });
+    await saving;
+    expect(createWritable).toHaveBeenCalledTimes(1);
+    expect(editor.chromeState().notice).toMatchObject({
+      message: { key: 'warning.saveFailedLeft', params: { name: 'Untitled.ns.svg' } },
+    });
   });
 });
 

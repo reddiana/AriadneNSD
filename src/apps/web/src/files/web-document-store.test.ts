@@ -415,7 +415,7 @@ describe('web document store: documents in this browser (R-WEB-09)', () => {
     expect(await store.canAutosave()).toBe(true);
     expect(await store.read()).toBe('old');
     expect(await store.write('<svg/>')).toEqual({ ok: true, name: 'Merge Sort' });
-    expect(writes).toEqual([{ key: 'k', name: 'Merge Sort', svg: '<svg/>' }]);
+    expect(writes).toEqual([{ key: 'k', name: 'Merge Sort', svg: '<svg/>', isNameChosen: false }]);
     expect(written[0]).toEqual({
       previousKey: 'k',
       key: 'k',
