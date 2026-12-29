@@ -282,3 +282,8 @@ updated: 2026-12-02
 - [[2026-12-27-07-mail-and-team-room-check-hub|2026-12-27 상황실: 메일과 팀 방 확인]]
 - [[2026-12-28-01-obsidian-review-score|2026-12-28 회의실: Obsidian 커뮤니티 목록의 Review 등급 올리기]]
 - [[2026-12-28-02-obsidian-passed-hub|2026-12-28 ~ 29 상황실: Obsidian 0.3.1 · 0.3.2, Review가 Passed가 되기까지]]
+- [[2026-12-29-01-saves-still-running|2026-12-29 회의실: 저장이 끝나기 전에 생기던 결함 넷]]
+- [[2026-12-29-02-obsidian-menus-and-focus|2026-12-29 회의실: Obsidian 플러그인의 메뉴 · 테마 · 포커스 결함 넷]]
+- [[2026-12-29-03-example-asks-where|2026-12-29 회의실: Obsidian에서 예제를 어디에 열지 묻기]]
+- [[2026-12-30-01-notices-as-toasts|2026-12-29 ~ 30 회의실: 알림을 토스트로도 보이기]]
+- [[2026-12-30-02-three-fixes-toasts-release-hub|2026-12-29 ~ 30 상황실: 결함 아홉과 토스트, 웹 0.13.22 · Obsidian 0.3.5]]

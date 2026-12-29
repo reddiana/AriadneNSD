@@ -3,7 +3,7 @@ title: Daedalus Memory
 permalink: bureau/project-memory
 tags:
   - plan
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Daedalus Memory
@@ -13,7 +13,7 @@ updated: 2026-12-29
 
 ## 지금 단계
 
-**웹 베타 중(2026-11-21 시작), Obsidian 베타 0.1.0(2026-12-09) · 0.2.2(2026-12-26) · 0.3.0(2026-12-27) · 0.3.1(2026-12-28) · 0.3.2(2026-12-29)를 냄(커뮤니티 플러그인 목록에서 설치).** 베타 동안 웹의 `P1`을 다듬고, 그다음 웹 1.0 → [[backlog#웹 1.0의 문턱]], [[dr-0018-release-stages|DR-0018]]
+**웹 베타 중(2026-11-21 시작), Obsidian 베타 중(2026-12-09 시작, 커뮤니티 플러그인 목록에서 설치).** 베타 동안 웹의 `P1`을 다듬고, 그다음 웹 1.0 → [[backlog#웹 1.0의 문턱]], [[dr-0018-release-stages|DR-0018]]
 
 - 앱 https://ariadnensd.com/ (사용법 `/manual/`, 소개 `/about`). 지금의 판 번호는 적지 않고 `git tag --sort=-creatordate`로 본다(낡기 때문). 1.0 전 형식의 파일은 열 때만 불러오는 변환기로 연다(구현 전, backlog)
 
@@ -35,16 +35,14 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 줄 끝의 날짜는 마지막으로 참임을 확인한 날입니다. 브랜치 · PR · worktree · push 상태는 적힌 대로 믿지 않고 `git branch -a` · `git worktree list` · `gh pr list`로 봅니다.
 
-- [x] **플러그인 0.3.4 · 웹 0.13.21을 냄**(2026-12-29, `4aabe96`, 0.3.3은 내지 않고 건너뜀). BUG-40~44는 출시된 파일로 실제 Obsidian에서 확인해 끝남. Obsidian 목록도 0.3.4(Review Passed, 23:35 확인)
-- [x] 알림을 토스트로도 보임(NT2, BUG-49): 웹 0.13.22 · 플러그인 0.3.5를 내고 출시본에서 확인함 → [[2026-12-30-01-notices-as-toasts]]. Obsidian 목록도 0.3.5(Review Passed) (2026-12-30)
-- 저장이 끝나기 전에 생기던 결함 넷(BUG-45~48)을 고쳐 merge함(`df13cba`, 웹 · editor 0.13.20). 남은 후보(포커스 밖의 `Ctrl`+`S`, 권한 거부 뒤의 자동 저장, Obsidian 저장 둘)는 [[backlog]] (2026-12-29)
-- [ ] 마무리 때 세션 목록에 기록 2026-12-29-01~03 · 2026-12-30-01을 더함. 그 회의실 셋은 보관함 (2026-12-29)
-- [ ] **다음 할 일을 메인테이너께 여쭘:** 정한 순서(동작을 바꾸는 일 → 테스트 정비 → 리팩토링)가 끝나고 배포함. 후보: 결함 후보([[backlog#조작 규칙과 설계의 추상화]]), 웹 1.0의 문턱([[backlog#웹 1.0의 문턱]]) → [[2026-12-27-02-refactoring-hub]] (2026-12-27)
+- [ ] **다음 할 일을 메인테이너께 여쭘:** 살아 있는 회의실 없음. 후보: 저장 · 포커스의 남은 결함 후보와 [[backlog#조작 규칙과 설계의 추상화]], 웹 1.0의 문턱([[backlog#웹 1.0의 문턱]]) → [[2026-12-30-02-three-fixes-toasts-release-hub]] (2026-12-30)
+- [ ] 메인테이너의 Obsidian Git이 "vault backup"으로 `main`을 push한 적이 있음(2026-12-29). push · 출시 전에 `git fetch`로 `origin/main`에 모르는 커밋이 없는지 봄. 단축키를 빼거나 push를 껐는지는 듣지 못함 (2026-12-30)
+- [ ] 설계 문서의 화면 그림(`doc-shots`) 가운데 알림이 뜬 순간의 것에 토스트가 없음. 다시 찍음 → [[2026-12-30-01-notices-as-toasts]] (2026-12-30)
 - [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-29)
 - [ ] 클라우드 첫 시험(BUG-26, PR #1 merge됨)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]] (2026-12-05)
 - [ ] 다음 클라우드 회의실 때: 앱의 PR 감시(`bind_pr` · `set_monitor`)가 CI 통과에도 상황실을 깨우는지, 클라우드가 연 PR에 걸리는지 시험해 [[how-we-work#8. 커밋과 push]]에 적음. 2026-12-29의 클라우드 회의실에서는 감시를 걸지 않아 시험하지 못하고 PR #35를 놓침 → [[2026-12-15-02-competitor-room-placement-duplicate-hub]] (2026-12-29)
-- [ ] 뒷정리: worktree `key-hint-arrows-e65c75`(브랜치는 main에 merge됨, 원격에도 있음)에 커밋하지 않은 변경 7개(사용법 6쪽 · `context-menu.tsx`)가 있어 남겨 둠. 살펴보고 버리거나 살림. 로컬 브랜치는 `git branch`로 (2026-12-29)
-- [ ] 뒷정리: merge된 에이전트 worktree(`.claude/worktrees/agent-*`)가 남음. 커밋하지 않은 변경은 없음, git이 무시하는 빌드 결과만 있음. 보관한 회의실의 worktree(detached HEAD)도 남음 (2026-12-29)
+- [ ] 뒷정리: worktree `key-hint-arrows-e65c75`(브랜치는 main에 merge됨, 원격에도 있음)에 커밋하지 않은 변경 7개(사용법 6쪽 · `context-menu.tsx`)가 있어 남겨 둠. 살펴보고 버리거나 살림. 로컬 브랜치는 `git branch`로 (2026-12-30)
+- [ ] 뒷정리: merge된 에이전트 worktree(`.claude/worktrees/agent-*`)가 남음. 커밋하지 않은 변경은 없음, git이 무시하는 빌드 결과만 있음. 보관한 회의실의 worktree도 남음. 앱이 새 회의실에 다시 쓰는 폴더가 있으니 지우기 전에 쓰는 세션이 없는지 봄 (2026-12-30)
 - [ ] 브랜치 `claude/wizardly-newton-3ikl2s`(원격에만 있음, 촬영 스크립트의 선택 테두리 수정, main에 없는 커밋 셋, PR 없음): 살펴보고 merge하거나 버림 → [[2026-12-05-10-docs-sync-ux]] (2026-12-29)
 - [ ] C&C 그림을 메인테이너가 고친 뒤 [[01-architecture#3. 실행 중의 모습]]의 카탈로그 표와 맞춤 (2026-12-15)
 - [ ] Stop 훅(`.claude/hooks/stop-guard.mjs`)이 쓸모없이 턴을 되돌리거나 멈춤을 놓치는지 며칠 지켜봄 → [[2026-12-26-07-stalled-handoffs-hub]] (2026-12-26)

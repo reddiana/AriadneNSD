@@ -2,7 +2,7 @@
 title: Outbox
 tags:
   - plan
-updated: 2026-12-29
+updated: 2026-12-30
 draft: false
 ---
 
@@ -56,6 +56,12 @@ draft: false
 - `pnpm --filter @ariadne-nsd/web doc-shots`를 PC에서 돌려, 클라우드에서 찍은 두 그림의 글꼴을 맞출지 → [[2026-12-05-10-docs-sync-ux]]
 
 ## 확인해 주세요
+
+### 2026-12-30, 웹 0.13.22 · Obsidian 0.3.5를 낸 뒤
+
+- 토스트는 메인테이너가 써 보지 않고 냄. 휴대폰처럼 좁은 화면에서는 닫을 때까지 남는 경고가 다이어그램의 윗부분을 가림(시안 M123의 모습 그대로) → [[2026-12-30-01-notices-as-toasts]]
+- 웹 0.13.21 · 0.13.22와 Obsidian 0.3.4 · 0.3.5의 Release 노트, 도움말의 새 소식(세 언어)은 여쭙지 않고 씀
+- Confluence를 빼며: 배포 구성 그림에서 데스크톱과 IDE 플러그인의 자리를 옮김([[01-architecture#7. 배포 구성]]). backlog의 다른 유료 후보(Jira, Google Workspace Marketplace)도 함께 뺌 → [[dr-0033-free-targets-stay-free|DR-0033]]
 
 ### 2026-12-29, 웹 0.13.18 · Obsidian 0.3.2를 낸 뒤
 
