@@ -32,6 +32,15 @@ export type SaveSubject = {
   readonly isBrowser: boolean;
 };
 
+/** A write of a document to this browser. */
+export type BrowserWrite = {
+  readonly key: string;
+  readonly name: string;
+  readonly svg: string;
+  /** The user chose `name` now (Save As). Otherwise a document that is there keeps its own. */
+  readonly isNameChosen: boolean;
+};
+
 /** What the store needs from the shell. */
 export type StoreHost = {
   /** Whether this browser can write to the original file (06-web 1). */
@@ -40,6 +49,8 @@ export type StoreHost = {
   readonly untitledName: string;
   readonly newKey: () => string;
   readonly written: (written: Written) => void;
+  /** The editor began a save of the document `key`; `ended` resolves when it is over (BUG-45). */
+  readonly saving?: (key: string, ended: Promise<void>) => void;
   /** Firefox and Safari: called before every download; the shell tells the user once (06-web 1). */
   readonly downloading: () => void;
   /** Firefox and Safari "save as": asks for a name, or `null` when the user cancelled. */
@@ -49,12 +60,8 @@ export type StoreHost = {
    * modal. Absent: always this computer.
    */
   readonly chooseSavePlace?: (subject: SaveSubject) => Promise<SavePlace | null>;
-  /** Writes a document to this browser (R-WEB-09). */
-  readonly writeBrowser?: (entry: {
-    readonly key: string;
-    readonly name: string;
-    readonly svg: string;
-  }) => Promise<WriteResult>;
+  /** Writes a document to this browser (R-WEB-09). The result has the name it is kept under. */
+  readonly writeBrowser?: (entry: BrowserWrite) => Promise<WriteResult>;
   readonly log: (detail: string) => void;
 };
 
@@ -183,6 +190,10 @@ export class WebDocumentStore implements DocumentStore {
     return this.#download(this.#name, svg);
   }
 
+  saving(ended: Promise<void>): void {
+    this.#host.saving?.(this.#key, ended);
+  }
+
   async writeAs(svg: string, suggestedName: string): Promise<WriteResult> {
     return this.#saveAs(svg, suggestedName);
   }
@@ -282,14 +293,16 @@ export class WebDocumentStore implements DocumentStore {
       throw new Error('This store has no browser documents');
     }
     const nameBefore = this.#name;
-    const result = await writeBrowser({ key, name, svg });
+    // Not chosen, the name is only what this tab knows: another may have changed it (BUG-47).
+    const isNameChosen = key !== this.#key || name !== nameBefore;
+    const result = await writeBrowser({ key, name, svg, isNameChosen });
     if (!result.ok) {
       return result;
     }
     const previousKey = this.#key;
     // Renamed in the list while this was written: the new name stays (BUG-38).
     const isRenamed = key === previousKey && this.#name !== nameBefore;
-    const nameNow = isRenamed ? this.#name : name;
+    const nameNow = isRenamed ? this.#name : result.name;
     this.#origin = { kind: 'browser', text: svg };
     this.#name = nameNow;
     this.#key = key;

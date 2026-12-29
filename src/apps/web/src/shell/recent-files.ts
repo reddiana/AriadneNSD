@@ -94,15 +94,19 @@ export function createRecentFiles(ctx: ShellContext, deps: RecentFilesDeps): Rec
   }
 
   async function openRecent(entry: RecentFile): Promise<void> {
+    const readAt = state.saves.now();
     switch (entry.source.kind) {
       case 'browser':
         await deps.openBrowserDocument(entry.key, entry.name);
         return;
       case 'copy':
-        await deps.openText(entry.source.text, entry.key, entry.name, {
-          kind: 'copy',
-          text: entry.source.text,
-        });
+        await deps.openText(
+          entry.source.text,
+          entry.key,
+          entry.name,
+          { kind: 'copy', text: entry.source.text },
+          readAt,
+        );
         return;
       case 'handle': {
         const { handle } = entry.source;
@@ -120,7 +124,7 @@ export function createRecentFiles(ctx: ShellContext, deps: RecentFilesDeps): Rec
           registerRecent();
           return;
         }
-        await deps.openText(fileText, entry.key, entry.name, { kind: 'handle', handle });
+        await deps.openText(fileText, entry.key, entry.name, { kind: 'handle', handle }, readAt);
         return;
       }
     }

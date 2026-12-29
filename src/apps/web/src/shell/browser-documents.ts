@@ -8,7 +8,7 @@ import type { EditorHandle, PlaceSide, WriteResult } from '../editor-contract';
 import { chooseFilesWithInput, documentMediaType, download } from '../files/file-fallback';
 import { baseName, documentFileName, isOpenableName, openableExtensions } from '../files/file-name';
 import { pickDocumentToSave, pickZipToSave, writeToHandle } from '../files/file-system-access';
-import type { SavePlace, SaveSubject } from '../files/web-document-store';
+import type { BrowserWrite, SavePlace, SaveSubject } from '../files/web-document-store';
 import { isZip, unzipTexts, zipTexts } from '../files/zip';
 import type { BrowserDocument } from '../storage/browser-documents';
 import { byteSize, findByName, isSameName, uniqueName } from '../storage/browser-documents';
@@ -36,11 +36,7 @@ export type BrowserDocuments = {
   readonly placeSide: () => PlaceSide;
   readonly rememberSide: (side: PlaceSide) => void;
   readonly chooseSavePlace: (subject: SaveSubject) => Promise<SavePlace | null>;
-  readonly writeBrowser: (entry: {
-    readonly key: string;
-    readonly name: string;
-    readonly svg: string;
-  }) => Promise<WriteResult>;
+  readonly writeBrowser: (entry: BrowserWrite) => Promise<WriteResult>;
   readonly openBrowserDocument: (key: string, fallbackName: string) => Promise<void>;
   /**
    * Deletes every document of this browser, without asking (the caller did, UX BC1).
@@ -137,25 +133,24 @@ export function createBrowserDocuments(
   }
 
   /** Writes a document to this browser; a full storage is told in the shell's words (06-web 1.3). */
-  async function writeBrowser(entry: {
-    readonly key: string;
-    readonly name: string;
-    readonly svg: string;
-  }): Promise<WriteResult> {
+  async function writeBrowser(entry: BrowserWrite): Promise<WriteResult> {
     await askPersistOnce();
     if (deletedKeys.has(entry.key)) {
       return { ok: false, reason: 'cancelled', detail: 'the document was deleted' };
     }
-    const result = await db.putDocument({
+    const document: BrowserDocument = {
       key: entry.key,
       name: entry.name,
       text: entry.svg,
       savedAt: options.now(),
       size: byteSize(entry.svg),
-    });
+    };
+    const { result, name } = entry.isNameChosen
+      ? { result: await db.putDocument(document), name: entry.name }
+      : await db.updateDocument(document);
     switch (result) {
       case 'ok':
-        return { ok: true, name: entry.name };
+        return { ok: true, name };
       case 'full':
         return {
           ok: false,
@@ -183,6 +178,7 @@ export function createBrowserDocuments(
   }
 
   async function openBrowserDocument(key: string, fallbackName: string): Promise<void> {
+    const readAt = state.saves.now();
     const document = await db.document(key);
     if (document === undefined) {
       state.missingKeys.add(key);
@@ -190,10 +186,8 @@ export function createBrowserDocuments(
       deps.registerRecent();
       return;
     }
-    await deps.openText(document.text, key, document.name, {
-      kind: 'browser',
-      text: document.text,
-    });
+    const origin = { kind: 'browser', text: document.text } as const;
+    await deps.openText(document.text, key, document.name, origin, readAt);
   }
 
   /** Refreshes the name and chip in the editor after the store changed under it. */

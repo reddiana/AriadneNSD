@@ -149,6 +149,8 @@ export class EditorSession {
   private treeCache: ContainerTree | null = null;
   private shownCache: ShownIndex | null = null;
   private saved: Doc | null;
+  /** The documents that running saves are writing to this document's place. */
+  private saving: ReadonlyArray<{ readonly doc: Doc }> = [];
   private keptSettings: KeptSettings;
   private readonly listeners = new Set<(state: EditorState) => void>();
   private noticeValue: Notice | null = null;
@@ -285,6 +287,7 @@ export class EditorSession {
     this.noticeValue = null;
     this.keptSettings = load.kept;
     this.saved = load.isDirty ? null : doc;
+    this.saving = [];
     this.rendered = this.render(doc);
     this.indexed = indexDoc(doc.content);
     this.clearPending();
@@ -310,6 +313,26 @@ export class EditorSession {
     this.setState({ ...this.current, dirty: !this.isSaved(this.current.doc) });
   }
 
+  /**
+   * A save of `doc` to this document's own place began. Until the returned function ends it,
+   * anything else counts as unsaved, even what was saved last (undone meanwhile): the place is
+   * about to hold `doc` (BUG-46).
+   */
+  startSaving(doc: Doc): () => void {
+    const save = { doc };
+    this.saving = [...this.saving, save];
+    return () => {
+      if (!this.saving.includes(save)) {
+        return;
+      }
+      this.saving = this.saving.filter((one) => one !== save);
+      const dirty = this.isDirty(this.current.doc);
+      if (!this.current.readOnly && dirty !== this.current.dirty) {
+        this.setState({ ...this.current, dirty });
+      }
+    };
+  }
+
   /** The document is nowhere but on the screen: unsaved until the next save, whatever is undone. */
   markUnsaved(): void {
     this.saved = null;
@@ -317,8 +340,10 @@ export class EditorSession {
   }
 
   private isSaved(doc: Doc): boolean {
+    const isSame = (other: Doc): boolean =>
+      other.content === doc.content && other.view === doc.view;
     return (
-      this.saved !== null && this.saved.content === doc.content && this.saved.view === doc.view
+      this.saved !== null && isSame(this.saved) && this.saving.every((save) => isSame(save.doc))
     );
   }
 
