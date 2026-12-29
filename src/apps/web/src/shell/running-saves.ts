@@ -38,7 +38,7 @@ export function createRunningSaves(): RunningSaves {
     isRunning,
     async ended(key) {
       while (isRunning(key)) {
-        await Promise.allSettled(running.get(key) ?? []);
+        await Promise.allSettled([...(running.get(key) ?? [])]);
       }
     },
     wrote(key, text) {
