@@ -41,7 +41,7 @@ See the [AI section of the manual](https://ariadnensd.com/manual/#claude-skill) 
 
 ## Obsidian plugin (beta)
 
-In [Obsidian](https://obsidian.md/), `.ns.svg` files in your vault open in an NS diagram tab with the same editor as the web, and changes are saved on their own. You can also insert a new diagram into a note, or start from one of the examples, which opens as a new file. It works in desktop Obsidian 1.8.7 or later.
+In [Obsidian](https://obsidian.md/), `.ns.svg` files in your vault open in an NS diagram tab with the same editor as the web, and changes are saved on their own. You can also insert a new diagram into a note, or start from one of the examples. It works in desktop Obsidian 1.8.7 or later.
 
 The beta is in [Obsidian's community plugin list](https://community.obsidian.md/plugins/ariadne-nsd):
 

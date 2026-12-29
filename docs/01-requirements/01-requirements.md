@@ -6,7 +6,7 @@ aliases:
 tags:
   - requirements
 status: 초안
-updated: 2026-12-26
+updated: 2026-12-29
 ---
 
 # 요구사항
@@ -92,7 +92,7 @@ flowchart LR
 | R-OBS-07 | 노트에 삽입된 `![[이름.ns.svg]]`는 플러그인이 없어도 그림으로 보임 | P0  |
 | R-OBS-08 | 파일 탐색기 컨텍스트 메뉴에서 새 NS 다이어그램 만들기 (노트에 삽입하지 않음) | P1  |
 | R-OBS-09 | 이름 변경으로 `.ns`가 빠졌지만 모델이 들어 있는 `.svg` 파일은 내용으로 감지해서 "Edit NS diagram" 메뉴 제공 | P1  |
-| R-OBS-11 | 예제([[#^r-edit\|R-EDIT-25]])를 고르면 볼트의 새 파일로 열고, 그리던 파일은 바꾸지 않는다 → [[04-obsidian-plugin#2.1 예제\|상세]] | P1  |
+| R-OBS-11 | 예제([[#^r-edit\|R-EDIT-25]])를 고르면 지금 파일에 연다. 그린 것이 있으면 그 그림을 바꿀지, 볼트의 새 파일로 열지 묻는다 → [[04-obsidian-plugin#2.1 예제\|상세]] | P1  |
 
 ^r-obs-2
 

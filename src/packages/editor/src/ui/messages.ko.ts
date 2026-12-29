@@ -59,7 +59,7 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub 저장소',
   'whatsNew.title': '이 버전에서 바뀐 것',
   'whatsNew.body':
-    '0.13.18은 코드 안쪽만 바뀌어 전과 똑같이 동작합니다. 0.13.16부터 함께 쓰는 PC에서 앱이 브라우저에 남긴 것을 지울 수 있고, 너무 크거나 잘못된 문서를 열 때 멈추지 않고 이유를 알립니다.\n' +
+    '0.13.19는 Obsidian 플러그인의 예제 안내만 바뀌어, 웹 앱은 전과 똑같이 동작합니다. 0.13.16부터 함께 쓰는 PC에서 앱이 브라우저에 남긴 것을 지울 수 있고, 너무 크거나 잘못된 문서를 열 때 멈추지 않고 이유를 알립니다.\n' +
     '- 파일 메뉴에 "이 브라우저에 남은 것 지우기…"를 더함: 최근 파일, 저장하지 않은 작업의 백업, 환경 설정, 이 브라우저에 저장한 문서 가운데 골라 지움\n' +
     '- 최근 파일의 맨 아래에 "최근 파일 목록 지우기"를 더함\n' +
     '- 공유 링크나 붙여넣은 JSON이 그리기에 너무 크면 열지 않고 이유를 알림\n' +
@@ -105,7 +105,7 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'examples.menuLead':
     '예제는 새 문서로 열립니다. 지금 문서는 닫힙니다. 파일로 연 문서는 그 파일을 다시 열면 복원할 수 있습니다.',
   'examples.menuLeadNewFile':
-    '예제는 같은 폴더에 새 파일로 열립니다. 지금 다이어그램이 비어 있으면 여기에 열립니다.',
+    '지금 다이어그램이 비어 있으면 예제가 여기에 열립니다. 그린 것이 있으면 그 그림을 바꿀지, 같은 폴더에 새 파일로 열지 묻습니다.',
   'examples.blankWelcome': '빈 문서로 시작',
   'examples.blankWelcomeWhat': '다시 묻지 않습니다',
   'examples.blank': '빈 문서',

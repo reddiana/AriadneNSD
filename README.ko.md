@@ -41,7 +41,7 @@ claude plugin install ariadne-nsd@ariadne-nsd
 
 ## Obsidian 플러그인 (베타)
 
-[Obsidian](https://obsidian.md/) 볼트의 `.ns.svg` 파일을 웹과 같은 편집기가 든 NS 다이어그램 탭으로 열고, 고친 것은 알아서 저장합니다. 노트에 새 다이어그램을 넣거나, 예제를 골라 새 파일로 열고 시작할 수도 있습니다. 데스크톱 Obsidian 1.8.7 이상에서 동작합니다.
+[Obsidian](https://obsidian.md/) 볼트의 `.ns.svg` 파일을 웹과 같은 편집기가 든 NS 다이어그램 탭으로 열고, 고친 것은 알아서 저장합니다. 노트에 새 다이어그램을 넣거나, 예제를 골라 시작할 수도 있습니다. 데스크톱 Obsidian 1.8.7 이상에서 동작합니다.
 
 베타는 [Obsidian의 커뮤니티 플러그인 목록](https://community.obsidian.md/plugins/ariadne-nsd)에 있습니다.
 

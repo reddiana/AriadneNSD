@@ -185,10 +185,10 @@ describe('the examples modal from the toolbar and Help (UX EX2 · EX3)', () => {
     expect(engine.ran.at(-1)).toBe(command);
   });
 
-  it('T-3515 · R-EDIT-25: where an example opens as a new file (Obsidian), the note says so and there are only the ten examples', () => {
+  it('T-3515 · R-EDIT-25: where an example can open as a new file (Obsidian), the note says when and there are only the ten examples', () => {
     openMenuMode({ ...host({ isFirstVisit: false }), opensNewFile: true });
     expect(dialog().querySelector('.ans-note')?.textContent).toBe(
-      'An example opens as a new file in the same folder. If this diagram is still empty, it opens here.',
+      'An example opens here while this diagram is empty. If it has a drawing, you choose: replace it, or open a new file in the same folder.',
     );
     expect(dialog().querySelectorAll('.ans-example-card')).toHaveLength(10);
     expect(dialog().querySelector('[data-example="blank"], [data-example="open"]')).toBeNull();

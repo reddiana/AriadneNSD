@@ -58,7 +58,7 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.13.18 changes only the inside of the code and works as before. Since 0.13.16 you can clear what the app keeps in this browser, for shared computers, and the app says why a document that is too large or not valid does not open instead of hanging.\n' +
+    '0.13.19 changes only what the Obsidian plugin says about examples; the web app works as before. Since 0.13.16 you can clear what the app keeps in this browser, for shared computers, and the app says why a document that is too large or not valid does not open instead of hanging.\n' +
     '- New in the File menu: Clear Data in This Browser… removes what you tick: recent files, backups of work that is not saved, preferences, and documents saved in this browser\n' +
     '- New at the end of Recent Files: Clear Recent Files\n' +
     '- A share link or pasted JSON that is too large to draw is not opened, and the app says so\n' +
@@ -105,7 +105,7 @@ export const en = {
   'examples.menuLead':
     'An example opens as a new document. This document closes; a document opened from a file can be restored by opening that file again.',
   'examples.menuLeadNewFile':
-    'An example opens as a new file in the same folder. If this diagram is still empty, it opens here.',
+    'An example opens here while this diagram is empty. If it has a drawing, you choose: replace it, or open a new file in the same folder.',
   'examples.blankWelcome': 'Start with a blank document',
   'examples.blankWelcomeWhat': 'Will not ask again',
   'examples.blank': 'Blank document',
