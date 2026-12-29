@@ -68,7 +68,7 @@ export async function copyShareLink(
       host.notices.show('warning.shareFailed');
       return;
     case 'tooLong':
-      host.notices.show('reason.shareTooLong', { size: kilobytes(result.length) });
+      host.notices.show('warning.shareTooLong', { size: kilobytes(result.length) });
       return;
     case 'ok':
       break;

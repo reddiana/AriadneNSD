@@ -267,7 +267,10 @@ type DragKind = 'blocks' | 'diagram' | 'width';
 - 세션의 `notify`는 문구 키만 받습니다(`NoticeMessage`: 세 접두어의 키). 접두어와 다른 `level`이 필요한 문구는 키를 맞는 접두어로 옮깁니다.
 - 명령이 적용되지 않는 이유(`Applies`, 편집할 칸을 찾지 못한 이유 등)의 타입은 `RefusalMessage`라 `reason.*`의 키만 쓸 수 있습니다.
 - 셸은 번역한 문자열을 전달하므로 `EditorHandle.notify`는 종류(`NoticeKind`)를 인자로 받습니다. 웹 셸은 자기 문구 키의 접두어에서 종류를 정합니다(`shell/notices.ts` → [[06-web#10. 모듈과 시작 순서|웹 10]]).
-- `Notice`의 모양(`{ id, message, level }`)은 그대로입니다. `notice.*`의 네 종류와 `warning.*`의 두 종류는 저마다 화면에서 같게 보여 타입으로 구분하지 않습니다.
+- `Notice`는 `{ id, message, kind, level }`입니다. `notice.*`의 네 종류와 `warning.*`의 두 종류는 저마다 화면에서 같게 보여 타입으로 구분하지 않습니다.
+- 세션은 마지막 알림(`ChromeState.notice`)과 열린 경고의 목록(`ChromeState.warnings`, 새것이 앞)을 따로 가집니다. 새 알림과 명령은 `notice`만 바꾸므로 경고를 지우지 않습니다. 같은 문구의 경고는 하나만 둡니다.
+- 경고는 무엇에 관한 것인지(`WarningTopic`)를 함께 받을 수 있습니다. 같은 것에 관한 새 경고는 앞의 것을 대신하고, 풀리면 세션의 `endWarnings`가 지웁니다: `save` · `drawing` · `changedOutside`는 저장에 성공했을 때, `otherTab`은 `setReadOnly(false)`, `condition`은 분기의 맞바꿈을 실행 취소하거나 그 If의 조건을 고쳤을 때. 문서를 새로 열면(`load`) 모두 지웁니다.
+- 토스트(`ui/toasts.tsx`)는 `warnings` 전부와, 경고가 아닌 `notice` 하나를 그립니다. 경고는 `role="alert"`로, 나머지는 상태 표시줄의 `role="status"`로 한 번씩만 읽힙니다 → [[ux-decisions#NT2. 모든 알림을 토스트로도|NT2]]
 - 문구의 목록은 종류별로 [[99-command-and-notice-list]]에 생성합니다.
 
 ## 3. 입력에서 명령까지
@@ -652,7 +655,8 @@ interface EditorHandle {
   focus(): void;                                 // 키보드 포커스를 다이어그램에, 편집 중이면 인라인 에디터에 (모달을 닫은 뒤)
   hoverKeyHint(index: number | null): void;      // 포인터가 키 힌트의 줄 위에 있다: 그 줄을 고른다 (null은 벗어남, 고른 줄은 그대로 → K5)
   runKeyHint(index: number): void;               // 키 힌트의 줄을 클릭했다: 그 줄의 둘째 키를 누른 것과 같다
-  notify(message: Message, kind?: 'reason' | 'notice' | 'warning'): void;  // 셸의 알림을 상태 표시줄에 (알림은 이곳 하나 → 06-web 7). kind는 알림의 종류이고 없으면 notice (2.7)
+  notify(message: Message, kind?: 'reason' | 'notice' | 'warning', topic?: WarningTopic): void;  // 셸의 알림을 편집기의 알림(토스트와 상태 표시줄)으로. kind는 알림의 종류이고 없으면 notice, topic은 경고가 풀리는 때 (2.7)
+  closeWarning(id: number): void;                // 사용자가 경고의 토스트를 닫았다
   confirm(message: Message, buttons?: { confirm?: Message; cancel?: Message; title?: Message }): Promise<boolean | null>;  // 모달로 예/아니오를 묻는다. 확인 버튼이면 true, 취소 버튼이면 false, 답이 없으면(Esc나 닫기 버튼, 다른 모달이 그 자리에 뜸, 편집기가 닫힘) null. title은 묻지 않고 알리는 모달의 제목 (LG6의 "AriadneNSD")
   choose(message: Message, buttons: { confirm: Message; other: Message; second?: Message; cancel?: Message }): Promise<'confirm' | 'other' | 'second' | 'cancel'>;  // 모달로 답이 셋(second가 있으면 넷)인 것을 묻는다 (US1의 저장 · 브라우저에 저장 · 버리고 열기 · 취소). 확인 버튼이 기본
   prompt(message: Message, value: string, options?: { title?: Message; confirm?: Message; isMultiline?: boolean }): Promise<string | null>;  // 모달로 텍스트를 묻는다 (value로 시작). 취소하면 null. options는 제목 · 확인 버튼의 이름 · 여러 줄 입력 칸 (JP3의 "붙여넣은 JSON으로 열기")
@@ -666,7 +670,8 @@ type DocumentKind = 'new' | 'file' | 'browser';   // 한 번도 저장하지 않
 type ReadOnlyReason = 'view' | 'otherTab';      // 보기 모드(웹 → 06-web 3) · 다른 탭이 같은 문서를 편집하고 있음(웹 → 06-web 2)
 type ChromeState = {
   selection: Message | null;                     // 선택한 것 ("If 블록", "블록 3개")
-  notice: Notice | null;                         // 상태 표시줄의 알림 { id, message, level: 'info' | 'warn' }
+  notice: Notice | null;                         // 마지막 알림 { id, message, kind, level: 'info' | 'warn' }
+  warnings: Notice[];                            // 닫지 않았고 풀리지 않은 경고, 새것이 앞 (2.7)
   pendingKeys: string | null;                    // 둘째 키를 기다리는 첫 키
   mode: 'normal' | 'editing' | 'visual';
   isKeyHintShown: boolean;                       // 첫 키 뒤 0.4초가 지났고 설정이 켜져 있다 (K1)
@@ -719,7 +724,7 @@ type ToolbarBlockKind = NewBlockKind | 'call';   // 새로 만들 수 있는 블
 - `Message`는 카탈로그의 키(와 값)이거나, 셸이 자기 카탈로그로 만든 문자열입니다 → [[07-coding-guide#8. 화면의 문자열]]
 - 처음 문서(`doc`)를 열 수 없으면 `editor`는 새 문서를 **읽기 전용**으로 보이고 이유를 상태 표시줄에 알립니다. 열 수 없는 파일 위에 편집한 내용을 쓰지 않게 하려는 것입니다.
 - 저장이 성공해도 알리지 않습니다(자동 저장이 자주 하므로). 실패(`denied` · `failed`)와 "다른 이름으로 저장"의 성공만 상태 표시줄에 알립니다.
-- 알림 · 확인 · 입력은 셸도 `editor`의 것을 씁니다. 셸은 자기 토스트나 브라우저의 `window.confirm` · `window.prompt`를 두지 않고 `notify` · `confirm` · `choose` · `prompt`를 호출합니다. 그래서 알림은 상태 표시줄 한 곳에 모이고(`info`는 6초 뒤 사라지고 `warn`은 다음 알림이나 `✕`까지 남음 → [[10-screen-layout|화면 배치]]), 물음은 다른 모달과 같은 모습입니다. 웹 셸을 만드는 옵션에도 알림판 · `confirm` · `prompt`가 없습니다. 웹의 예: "지난번 내용을 복원할까요?"(복원 / 버리기), 내려받을 파일 이름 → [[06-web#2. 로컬 백업과 자동 저장]]
+- 알림 · 확인 · 입력은 셸도 `editor`의 것을 씁니다. 셸은 자기 토스트나 브라우저의 `window.confirm` · `window.prompt`를 두지 않고 `notify` · `confirm` · `choose` · `prompt`를 호출합니다. 그래서 모든 알림은 편집기의 토스트와 상태 표시줄에 같은 규칙으로 보이고(→ [[02-interaction-rules#피드백]]), 물음은 다른 모달과 같은 모습입니다. 웹 셸을 만드는 옵션에도 알림판 · `confirm` · `prompt`가 없습니다. 웹의 예: "지난번 내용을 복원할까요?"(복원 / 버리기), 내려받을 파일 이름 → [[06-web#2. 로컬 백업과 자동 저장]]
 - 화면 색의 밝기(라이트/다크)와 UI 글꼴은 호스트 플랫폼에서 받습니다(Obsidian이면 Obsidian의 테마 밝기) → [[09-visual-design#8. 테마]]. 설정이 아니라 호스트의 상황이라 `SettingsStore`에 넣지 않고, 시작할 때 `appearance`로 전달하고 바뀌면 `setAppearance`로 알립니다.
 
 ### 6.1 새로 · 열기 · 최근 파일

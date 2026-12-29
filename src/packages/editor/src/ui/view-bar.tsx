@@ -9,14 +9,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { StrokeIcon } from './icons';
 import { keyHintPlace } from './key-hint';
-import { useVisibleNotice } from './status-bar';
+import { readOnlyMessage, useVisibleNotice } from './status-bar';
 import { useChrome, useChromeState, useDocStatus } from './use-engine';
 
 /** Not translated: the product name. */
 const productName = 'AriadneNSD';
-
-/** The refusal of an editing key or gesture in view mode: it shows the try hint instead. */
-const readOnlyMessage = 'reason.readOnly';
 
 /** How long the try hint stays (it needs no reading beyond two words and a button). */
 const tryHintMilliseconds = 4000;
@@ -48,6 +45,7 @@ export function ViewBar({ onEdit }: ViewBarProps): ReactElement {
     button.setAttribute('data-pulse', 'true');
   }, [pulse]);
 
+  // The refusal shows the try hint instead.
   const isRefusal = notice?.message === readOnlyMessage;
   useEffect(() => {
     if (!isRefusal) return;
@@ -81,7 +79,13 @@ export function ViewBar({ onEdit }: ViewBarProps): ReactElement {
         </span>
         <span className="ans-view-notice" role="status">
           {notice && !isRefusal && isNoticeVisible && (
-            <span className="ans-notice" data-level={notice.level} key={notice.id}>
+            <span
+              className="ans-notice"
+              data-level={notice.level}
+              key={notice.id}
+              // Read out by the toasts already, at once.
+              aria-hidden={notice.kind === 'warning' || undefined}
+            >
               {format(notice.message)}
             </span>
           )}

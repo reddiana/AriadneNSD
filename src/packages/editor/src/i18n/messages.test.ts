@@ -85,7 +85,7 @@ describe('the editor catalogs (coding guide 8)', () => {
 describe('Korean particles in the engine notices (BUG-26)', () => {
   it('T-2638 · BUG-26: the recursive-open notice names the Method with the right particle: 재귀를, 합병정렬을', () => {
     const text = (name: string): string =>
-      formatMessage('ko', { key: 'warning.openedAgain', params: { name, count: 3 } });
+      formatMessage('ko', { key: 'notice.openedAgain', params: { name, count: 3 } });
     expect(text('재귀')).toBe(
       '재귀를 3번째 폈습니다. 자기를 호출하는 Method는 끝없이 펼 수 있습니다.',
     );

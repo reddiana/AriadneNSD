@@ -18,15 +18,15 @@ status: 생성됨
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 517 | - | 569 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 394 | - | 431 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 102 | 215 | - | 340 |
-| [[#5. 파일\|파일]] | 16 | 256 | 330 | - | 602 |
-| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 28 | 38 | - | 66 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 404 | - | 441 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 102 | 225 | - | 350 |
+| [[#5. 파일\|파일]] | 16 | 258 | 330 | - | 604 |
+| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 30 | 38 | - | 68 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 26 | - | 26 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 211 | - | 213 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 457 | 1784 | 5 | 2334 |
+| 합계 | 88 | 461 | 1804 | 5 | 2358 |
 
 ## 읽는 법
 
@@ -1030,7 +1030,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 45개, 테스트 431개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 46개, 테스트 441개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1817,6 +1817,25 @@ Esc는 누를 때마다 한 단계 바깥, 선택한 것을 담은 블록을 선
 
 ^t-packages-editor-src-session-preview-editing-test-ts
 
+### [단위] `packages/editor/src/session/warnings.test.ts`
+
+The warnings that stay until they are closed or over (UX NT2), with the real engine. Vitest + happy-dom · 테스트 10개. 파일 전체가 확인하는 것: [[ux-decisions|UX NT2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3900 | a later notice of any kind does not remove a warning | [[defects#BUG-49\|BUG-49]] |
+| T-3901 | a command takes the notice of the status bar away, not the warnings | - |
+| T-3902 | the newest is first, and the same words are there once | - |
+| T-3903 | a later warning about the same thing takes the place of the earlier | - |
+| T-3904 | closing one leaves the others | - |
+| T-3905 | a save that works ends the warnings about saving and the drawing, no others | - |
+| T-3906 | a document that can be edited again ends the warning about the other tab | - |
+| T-3907 | another document opens without the warnings of the last one | - |
+| T-3918 | undoing the swap of an If ends its warning, undoing a later edit does not | - |
+| T-3919 | editing the condition of the swapped If ends its warning | - |
+
+^t-packages-editor-src-session-warnings-test-ts
+
 ### [단위] `packages/editor/src/state/interaction.test.ts`
 
 조작 상태를 값 하나로 (조작 규칙 "상태", 03-editor 2.6). Vitest · 테스트 1개.
@@ -1870,7 +1889,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 40개, 테스트 340개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 41개, 테스트 350개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -2542,6 +2561,25 @@ commandViewSource. Vitest · 테스트 3개.
 
 ^t-packages-editor-src-ui-places-modal-test-tsx
 
+### [단위] `packages/editor/src/ui/toasts.test.tsx`
+
+The toasts at the top right of the diagram (UX NT2). Vitest + happy-dom · 테스트 10개. 파일 전체가 확인하는 것: [[ux-decisions|UX NT2]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3908 | a result shows in a toast and in the status bar, and the toast goes after 6 seconds | - |
+| T-3909 | a refusal goes after 6 seconds too, and stays in the status bar | - |
+| T-3910 | a warning stays, over a later result, until its toast is closed | - |
+| T-3911 | the pointer on a toast holds it | - |
+| T-3912 | three warnings show, the rest are counted, and closing one brings up the next | - |
+| T-3913 | with a modal open one toast shows, and closing it leaves the modal | - |
+| T-3914 | a narrow diagram area shows one toast | - |
+| T-3915 | a toast does not take the focus, and closing it from the keyboard gives the keys back | - |
+| T-3916 | a warning is an alert, and not read a second time in the status bar | - |
+| T-3917 | view mode shows toasts, but not for a refused edit, which has its own hint | - |
+
+^t-packages-editor-src-ui-toasts-test-tsx
+
 ### [단위] `packages/editor/src/ui/view-bar.test.tsx`
 
 보기 모드 (R-WEB-06). Vitest + happy-dom · 테스트 9개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-06]].
@@ -2574,7 +2612,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 59개, 테스트 602개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 59개, 테스트 604개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -2681,7 +2719,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [통합] `apps/web/src/shell/leaving-while-saving.test.ts`
 
-실제 편집기를 붙인 웹 셸. Vitest + happy-dom · 테스트 43개. 파일 전체가 확인하는 것: [[defects#BUG-27|BUG-27]], [[defects#BUG-45|BUG-45]], [[defects#BUG-46|BUG-46]], [[defects#BUG-47|BUG-47]], [[defects#BUG-48|BUG-48]], [[defects#BUG-28|BUG-28]].
+실제 편집기를 붙인 웹 셸. Vitest + happy-dom · 테스트 45개. 파일 전체가 확인하는 것: [[defects#BUG-27|BUG-27]], [[defects#BUG-45|BUG-45]], [[defects#BUG-46|BUG-46]], [[defects#BUG-47|BUG-47]], [[defects#BUG-48|BUG-48]], [[defects#BUG-28|BUG-28]], [[defects#BUG-49|BUG-49]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2728,6 +2766,8 @@ commandViewSource. Vitest · 테스트 3개.
 | T-3548 | "편집하기"는 문서를 저장 안 됨으로 만들고 곧바로 로컬 백업에 넣으며, 다른 문서로 가려면 먼저 묻는다 | [[defects#BUG-28\|BUG-28]], [[ux-decisions\|UX UM2]] |
 | T-3549 | 보기 모드에서 파일로 저장했으면 "편집하기" 뒤에도 저장 안 됨이 아니다 | [[defects#BUG-28\|BUG-28]], [[ux-decisions\|UX UM2]] |
 | T-3595 | 보기 모드의 다른 이름으로 저장이 끝나기 전에 "편집하기"를 눌러도, 끝나면 저장됨이 된다 | [[defects#BUG-28\|BUG-28]] |
+| T-3920 | leaving unsaved edits for a file drawn over by another tool tells both | [[defects#BUG-49\|BUG-49]] |
+| T-3921 | a file open in another tab and drawn over by another tool tells both | [[defects#BUG-49\|BUG-49]] |
 
 ^t-apps-web-src-shell-leaving-while-saving-test-ts
 
@@ -3711,11 +3751,11 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 
 ## 6. Obsidian 플러그인
 
-`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 11개, 테스트 66개.
+`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 11개, 테스트 68개.
 
 ### [통합] `apps/obsidian/src/ns-view.test.ts`
 
-가짜 Obsidian(src/testing/fake-obsidian.ts)과 진짜 편집기 · 글꼴로 본 NS 다이어그램 탭. Vitest + happy-dom · 테스트 28개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-25]].
+가짜 Obsidian(src/testing/fake-obsidian.ts)과 진짜 편집기 · 글꼴로 본 NS 다이어그램 탭. Vitest + happy-dom · 테스트 30개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-25]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3726,6 +3766,8 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 | T-2583 | 자동 저장을 꺼도 탭을 닫으면 저장한다 | - |
 | T-2584 | 제가 쓴 것은 바깥 변경이 아니고, 다른 변경은 깨끗한 탭을 다시 읽는다 | - |
 | T-2585 | 저장하지 않은 편집이 있을 때의 바깥 변경은 읽지 않고 사용자에게 알린다 | - |
+| T-3930 | a warning about a tab behind another one is Obsidian’s own notice too | - |
+| T-3931 | a save that fails while the tab closes is told by Obsidian’s notice | - |
 | T-3538 | 탭이 다른 파일을 보여 줄 때 아직 끝나지 않은 저장은 제 파일에 쓴다 | [[defects#BUG-27\|BUG-27]] |
 | T-2950 | ADR-0063: 편집기는 플러그인 자신의 버전(manifest.json의 것)을 받고, 도움말에 새 소식이 없다 | - |
 | T-3517 | 아무것도 그리지 않은 다이어그램에서는 예제가 그 파일을 채우고, 자동 저장을 꺼도 바로 저장된다 | - |

@@ -9,8 +9,11 @@ import type { Content, Doc, Id, Rendering } from '@ariadne-nsd/core';
 export type Message =
   string | { readonly key: string; readonly params?: Readonly<Record<string, string | number>> };
 
-/** What a notice is (03-editor 2.7): the editor shows a `reason` and a `warning` until closed. */
+/** What a notice is (03-editor 2.7): the toast of a `warning` stays until closed or over. */
 export type NoticeKind = 'reason' | 'notice' | 'warning';
+
+/** What a warning is about (03-editor 2.7): it goes away when that is over. */
+export type WarningTopic = 'save' | 'drawing' | 'changedOutside' | 'otherTab' | 'condition';
 
 /** The host's brightness and UI font (03-editor 6). */
 export type Appearance = { readonly scheme: 'light' | 'dark'; readonly uiFont: string };
@@ -124,8 +127,8 @@ export type EditorHandle = {
   markUnsaved(): void;
   setReadOnly(readOnly: boolean, reason?: ReadOnlyReason): void;
   setAppearance(appearance: Appearance): void;
-  /** Shows a message in the editor's status bar (the one place for notices, 06-web 7). */
-  notify(message: Message, kind?: NoticeKind): void;
+  /** Shows a message as the editor's own notices do: a toast and the status bar (06-web 7). */
+  notify(message: Message, kind?: NoticeKind, topic?: WarningTopic): void;
   /**
    * Asks a yes/no question in the editor's modal. `null` without an answer: Esc or the
    * close button (UX US2), another modal in its place, or the editor closed.

@@ -36,7 +36,7 @@ import {
 } from '@ariadne-nsd/core';
 
 import type { ClipboardData } from '../clipboard/clip-format';
-import type { ChromeState, Notice } from '../contracts';
+import type { ChromeState, Notice, WarningTopic } from '../contracts';
 import type {
   EditorMessage,
   Message,
@@ -154,6 +154,17 @@ export class EditorSession {
   private keptSettings: KeptSettings;
   private readonly listeners = new Set<(state: EditorState) => void>();
   private noticeValue: Notice | null = null;
+  /** Newest first. */
+  private openWarnings: ReadonlyArray<{
+    readonly notice: Notice;
+    readonly topic: WarningTopic | undefined;
+  }> = [];
+  /** The If whose branches were swapped, while its condition may be wrong (`checkCondition`). */
+  private swapped: {
+    readonly before: Content;
+    readonly node: Id;
+    readonly condition: string | undefined;
+  } | null = null;
   private nextId = 1;
   private readonly text: TextEditing;
   private readonly keys: KeyReader;
@@ -285,6 +296,8 @@ export class EditorSession {
   load(opened: Doc, load: LoadOptions): void {
     const doc = settled(opened);
     this.noticeValue = null;
+    this.openWarnings = [];
+    this.swapped = null;
     this.keptSettings = load.kept;
     this.saved = load.isDirty ? null : doc;
     this.saving = [];
@@ -355,20 +368,53 @@ export class EditorSession {
     this.setState({ ...this.current, layout: this.rendered.layout });
   }
 
-  // Notices (the status bar).
+  // Notices (the status bar and the toasts, UX NT2).
 
-  /** Shows a message of the editor's catalog in the status bar; its key says which kind it is. */
-  notify(value: NoticeMessage): void {
-    this.notifyMessage(value, noticeKindOf(value));
+  /** Shows a message of the editor's catalog; its key says which kind it is. */
+  notify(value: NoticeMessage, topic?: WarningTopic): void {
+    this.notifyMessage(value, noticeKindOf(value), topic);
   }
 
-  /** Shows any message in the status bar, also one from a shell's or the UI's catalog. */
-  notifyMessage(value: Message, kind: NoticeKind): void {
-    this.noticeValue = { id: this.nextId++, message: value, level: noticeLevel(kind) };
+  /** Shows any message, also one from a shell's or the UI's catalog. */
+  notifyMessage(value: Message, kind: NoticeKind, topic?: WarningTopic): void {
+    const notice = { id: this.nextId++, message: value, kind, level: noticeLevel(kind) };
+    this.noticeValue = notice;
+    if (kind === 'warning') {
+      const said = JSON.stringify(value);
+      const others = this.openWarnings.filter(
+        (one) =>
+          JSON.stringify(one.notice.message) !== said &&
+          (topic === undefined || one.topic !== topic),
+      );
+      this.openWarnings = [{ notice, topic }, ...others];
+    }
     this.touch();
   }
 
-  /** Removes the notice, if any. */
+  /** The user closed the toast of a warning. The status bar keeps it until the next notice. */
+  closeWarning(id: number): void {
+    this.keepWarnings((one) => one.notice.id !== id);
+  }
+
+  /** What these warnings are about is over: they go away, from the status bar too. */
+  endWarnings(...topics: ReadonlyArray<WarningTopic>): void {
+    const isOver = (one: { readonly topic: WarningTopic | undefined }): boolean =>
+      one.topic !== undefined && topics.includes(one.topic);
+    if (this.openWarnings.some((one) => isOver(one) && one.notice === this.noticeValue)) {
+      this.noticeValue = null;
+    }
+    this.keepWarnings((one) => !isOver(one));
+  }
+
+  private keepWarnings(keep: (one: (typeof this.openWarnings)[number]) => boolean): void {
+    const kept = this.openWarnings.filter(keep);
+    if (kept.length !== this.openWarnings.length) {
+      this.openWarnings = kept;
+      this.touch();
+    }
+  }
+
+  /** Removes the latest notice, if any. The toasts of warnings stay. */
   clearNotice(): void {
     if (this.noticeValue !== null) {
       this.noticeValue = null;
@@ -376,12 +422,13 @@ export class EditorSession {
     }
   }
 
-  /** The status bar's content. Dialogs and pickers are the editor's (`createEditor`). */
+  /** What the status bar and the toasts show. Dialogs and pickers are the editor's (`createEditor`). */
   chrome(): Omit<ChromeState, 'dialog' | 'picker'> {
     const { editing, mode, pendingKeys, zoom } = this.current;
     return {
       selection: this.describeSelection(),
       notice: this.noticeValue,
+      warnings: this.openWarnings.map((one) => one.notice),
       pendingKeys,
       mode: editing !== null ? 'editing' : mode,
       isKeyHintShown: this.keys.isHintShown,
@@ -583,10 +630,12 @@ export class EditorSession {
       return false;
     }
     const next = typeof after === 'function' ? after(result) : after;
+    const before = this.current.doc.content;
     const isApplied = this.apply(result.content, this.resolve(next, result), isAmend);
     if (isApplied && result.note !== undefined) {
-      this.handleNote(result.note);
+      this.handleNote(result.note, before);
     }
+    this.endSwapWarning();
     return isApplied;
   }
 
@@ -684,8 +733,26 @@ export class EditorSession {
   }
 
   /** A note of a command: the only one now is `checkCondition`. */
-  private handleNote(note: Note): void {
-    this.notify(`warning.${note.kind}`);
+  private handleNote(note: Note, before: Content): void {
+    this.swapped = { before, node: note.node, condition: this.conditionOf(note.node) };
+    this.notify(`warning.${note.kind}`, 'condition');
+  }
+
+  private conditionOf(node: Id): string | undefined {
+    const block = this.index().blocks.get(node)?.block;
+    return block?.kind === 'if' ? block.text : undefined;
+  }
+
+  /** The swap was undone, or the user has edited the condition: the warning is over. */
+  private endSwapWarning(): void {
+    if (
+      this.swapped !== null &&
+      (this.current.doc.content === this.swapped.before ||
+        this.conditionOf(this.swapped.node) !== this.swapped.condition)
+    ) {
+      this.swapped = null;
+      this.endWarnings('condition');
+    }
   }
 
   /** Undo or redo one step. The selection stays if what it names is still there (UX Q19). */
@@ -710,6 +777,7 @@ export class EditorSession {
       ...state,
       selection: validSelection(index, state.selection, this.shownOf(state.doc)),
     });
+    this.endSwapWarning();
     return true;
   }
 

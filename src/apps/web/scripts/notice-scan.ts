@@ -7,6 +7,9 @@ const tellers = new Set(['notify', 'notifyMessage', 'refuse']);
 /** The level of a kind of notice (03-editor 2.7), written out here to check the source with. */
 const levels: Record<string, string> = { reason: 'warn', notice: 'info', warning: 'warn' };
 
+/** What a warning is about (`WarningTopic`): the session's `notify` takes it as its second argument. */
+const topics = new Set(['save', 'drawing', 'changedOutside', 'otherTab', 'condition']);
+
 /** The level a message key says with its first part, or `null` for an expression. */
 const levelOfKey = (what: string): string | null =>
   /^`?(reason|notice|warning)\.(?!\w+\))/
@@ -92,7 +95,8 @@ export function scanNotices(fileName: string, sourceText: string): string[] {
       const [message, second] = node.arguments;
       if (message && name !== null && (isShow || tellers.has(name))) {
         // The second argument of `notices.show` is the values of the message, not a kind.
-        const kind = name === 'show' ? undefined : second;
+        const isTopic = second && ts.isStringLiteralLike(second) && topics.has(second.text);
+        const kind = name === 'show' || isTopic ? undefined : second;
         let given = name === 'refuse' ? 'warn' : null;
         if (kind) {
           if (ts.isStringLiteralLike(kind))

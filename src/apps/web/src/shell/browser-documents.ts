@@ -215,7 +215,7 @@ export function createBrowserDocuments(
     }
     const clash = findByName(await db.documents(), name);
     if (clash !== undefined && clash.key !== key) {
-      notices.show('reason.nameTaken', { name: clash.name });
+      notices.show('warning.nameTaken', { name: clash.name });
       return;
     }
     // Only the name changes: the text may have been saved since `document` was read. The open

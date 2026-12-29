@@ -142,7 +142,7 @@ describe('opening a call block in place (R-EDIT-15)', () => {
     expect(notice(engine)).toBe('notice.opened');
     engine.select({ kind: 'peek', path: ['c1', 'c2'], anchor: 'c2', focus: 'c2' });
     engine.keys('f');
-    expect(notice(engine)).toEqual({ key: 'warning.openedAgain', params: { name: 'm', count: 3 } });
+    expect(notice(engine)).toEqual({ key: 'notice.openedAgain', params: { name: 'm', count: 3 } });
   });
 
   it('T-1090: peek: gd on a call block goes to its Method; a call by a written name cannot be opened', () => {

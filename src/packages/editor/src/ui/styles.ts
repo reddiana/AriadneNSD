@@ -127,6 +127,7 @@ export const chromeCss = `
 
 /* The slot that holds the engine's element. Its own class: the engine's canvas is \`.ans-canvas\`
    and scrolls, so a rule here on that name would clip the diagram. */
+.ans-canvas-area { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .ans-canvas-slot { position: relative; flex: 1; min-height: 0; overflow: hidden; }
 .ans-canvas-slot > * { width: 100%; height: 100%; }
 
@@ -144,6 +145,45 @@ export const chromeCss = `
 .ans-notice-close:hover { background: var(--ui-accent-soft); }
 .ans-mode { margin-left: auto; color: var(--ui-accent); }
 .ans-mode + .ans-mode { margin-left: 0; }
+
+/* The toasts (toasts.tsx, UX NT2): at the diagram's top right, left of its scroll bar. Over the key
+   hint and under the menus. Under a modal's backdrop nothing could be read, so with a modal open
+   they go to the top of the window, over the backdrop and clear of the modal. */
+.ans-toasts {
+  position: absolute; z-index: 18; top: 12px; right: 20px; width: min(380px, calc(100% - 40px));
+  display: grid; gap: 8px; pointer-events: none;
+}
+.ans-toasts[data-narrow='true'] { left: 12px; right: 12px; width: auto; }
+.ans-canvas-area:has(> [data-over-modal]) { position: static; }
+[data-over-modal] > .ans-toasts { z-index: 40; top: 6px; }
+/* Under the card that view mode starts with. */
+.ans-app:has(> .ans-view-intro) .ans-toasts { top: 140px; }
+.ans-toast {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start;
+  padding: 9px 8px 9px 12px; pointer-events: auto; line-height: 19px;
+  background: var(--ui-panel); border: 1px solid var(--ui-line); border-radius: 6px;
+  box-shadow: 0 6px 18px var(--ui-shadow);
+}
+.ans-toast[data-level='warn'] {
+  grid-template-columns: auto minmax(0, 1fr) auto; padding-left: 9px;
+  border-color: var(--ui-warn); border-left-width: 4px;
+}
+.ans-toast > .ans-icon { margin-top: 1px; color: var(--ui-warn); }
+.ans-toast-text { overflow-wrap: anywhere; }
+.ans-toast-close {
+  width: 24px; height: 24px; margin: -2px 0; padding: 0; background: none; border: 0;
+  border-radius: 4px; color: var(--ui-muted) !important; cursor: default;
+}
+.ans-toast-close:hover { background: var(--ui-accent-soft); }
+.ans-toast-more {
+  justify-self: end; padding: 1px 10px; font-size: 12px; color: var(--ui-muted);
+  background: var(--ui-panel); border: 1px solid var(--ui-line); border-radius: 10px;
+}
+/* Only for screen readers. */
+.ans-toast-said {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .ans-narrow-only { display: none; }
 

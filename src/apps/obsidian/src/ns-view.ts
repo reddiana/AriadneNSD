@@ -328,7 +328,9 @@ export class NsDiagramView extends FileView {
       return;
     }
     if (session.handle.status().dirty) {
-      new Notice(shellText(this.services.locale(), 'changedOutside', { name: file.name }));
+      const said = shellText(this.services.locale(), 'changedOutside', { name: file.name });
+      session.handle.notify(said, 'warning', 'changedOutside');
+      this.tellIfUnseen(session, said);
       return;
     }
     session.handle.open({ store: session.store, text: text === '' ? null : text });
@@ -347,7 +349,18 @@ export class NsDiagramView extends FileView {
     }
     if (!result.ok && result.reason !== 'cancelled') {
       this.services.log('Saving failed', result);
-      new Notice(shellText(this.services.locale(), 'saveFailed', { name: status.name }));
+      // The editor has told it in its own tab (UX NT2).
+      this.tellIfUnseen(
+        session,
+        shellText(this.services.locale(), 'saveFailed', { name: status.name }),
+      );
+    }
+  }
+
+  /** Obsidian's own notice, when the toast in the tab cannot be seen: closed, or behind another. */
+  private tellIfUnseen(session: Session, said: string): void {
+    if (this.session !== session || this.contentEl.getClientRects().length === 0) {
+      new Notice(`AriadneNSD: ${said}`);
     }
   }
 

@@ -12,7 +12,7 @@ export const korean: Record<ShellMessageKey, string> = {
     '이 브라우저는 원래 파일에 쓸 수 없어 내려받습니다(브라우저의 내려받기 폴더).',
   'notice.askName': '내려받을 파일 이름:',
   'notice.restore': '“{name}”에 저장하지 않은 지난번 내용이 있습니다. 복원할까요?',
-  'notice.notSavedToFile':
+  'warning.notSavedToFile':
     '“{name}”의 고친 내용은 파일에 저장되지 않았습니다. 이 브라우저에 보관되어 있습니다.',
   'warning.otherTab': '다른 탭에서 이 파일을 편집하고 있습니다. 이 탭은 보기만 합니다.',
   'notice.otherTabClosed': '다른 탭이 닫혔습니다. 이제 이 파일을 편집할 수 있습니다.',
@@ -43,7 +43,7 @@ export const korean: Record<ShellMessageKey, string> = {
     '공유 링크를 복사했습니다. 링크가 있으면 누구나 이 다이어그램을 볼 수 있습니다.',
   'warning.shareLong':
     '공유 링크를 복사했지만 깁니다({size} KB). 긴 링크를 자르는 앱이 있어 파일로 공유하는 것을 추천합니다.',
-  'reason.shareTooLong':
+  'warning.shareTooLong':
     '이 다이어그램은 링크에 담기에 너무 큽니다({size} KB). 파일로 공유해 주세요(파일 › 저장).',
   'warning.shareFailed': '공유 링크를 만들지 못했습니다.',
   'share.copyManually': '클립보드를 쓸 수 없습니다. 이 공유 링크를 복사하세요:',
@@ -90,7 +90,7 @@ export const korean: Record<ShellMessageKey, string> = {
   'notice.replace': '“{name}”이(가) 이 브라우저에 이미 있습니다. 바꿀까요?',
   'notice.deleteBrowser': '“{name}”을(를) 이 브라우저에서 삭제할까요? 되돌릴 수 없습니다.',
   'notice.renamePrompt': '새 이름:',
-  'reason.nameTaken': '“{name}”이(가) 이 브라우저에 이미 있습니다.',
+  'warning.nameTaken': '“{name}”이(가) 이 브라우저에 이미 있습니다.',
   'warning.browserMissing': '“{name}”이(가) 이 브라우저에 더 이상 없습니다.',
   'notice.savedInBrowser': '“{name}”을(를) 이 브라우저에 저장했습니다.',
   'notice.deletedOpen':

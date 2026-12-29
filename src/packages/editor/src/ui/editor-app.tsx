@@ -41,6 +41,7 @@ import {
 } from './modals';
 import { StatusBar } from './status-bar';
 import { chromeCss } from './styles';
+import { Toasts } from './toasts';
 import { Toolbar } from './toolbar';
 import { ViewBar } from './view-bar';
 import type { Chrome } from './use-engine';
@@ -462,7 +463,13 @@ export function EditorApp({
             <Toolbar />
           </>
         )}
-        <div className="ans-canvas-slot" ref={slotRef} />
+        <div className="ans-canvas-area">
+          <div className="ans-canvas-slot" ref={slotRef} />
+          <Toasts
+            isUnderModal={dialog !== null || placesRequest !== null || shownOwn !== null}
+            isViewMode={viewMode !== undefined}
+          />
+        </div>
         <KeyHint />
         {viewMode ? null : <StatusBar />}
         {contextMenu && !viewMode && (

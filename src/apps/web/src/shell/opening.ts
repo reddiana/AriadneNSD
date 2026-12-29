@@ -136,7 +136,11 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
     if (leave === null) {
       return false;
     }
-    state.pendingNotice = nsdImportNotice(text, name, read.losses);
+    state.pendingNotice = {
+      sentence: nsdImportNotice(text, name, read.losses),
+      // What was left out is not on the screen: the user has to hear of it.
+      kind: Object.values(read.losses).some((count) => count > 0) ? 'warning' : 'notice',
+    };
     await switchTo(
       deps.newStore(options.newKey(), importedDocumentName(name, untitledName), { kind: 'none' }),
       null,
@@ -229,7 +233,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
         // Not an answer, so nothing opens and the backup is asked about next time. What was done
         // before the question (saved in this browser) is still told.
         if (state.pendingNotice !== null) {
-          notices.tell(state.pendingNotice, 'notice');
+          notices.tell(state.pendingNotice.sentence, state.pendingNotice.kind);
           state.pendingNotice = null;
         }
         return;
@@ -333,13 +337,16 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       ...(restored === undefined ? {} : { restored }),
       ...(doc === undefined ? {} : { doc }),
     });
-    // Told after `open`, which empties the status bar.
+    // Told after `open`, which takes the notices away. Each warning has its own toast (BUG-49);
+    // the last one told is on top and in the status bar.
+    if (state.pendingNotice !== null) {
+      notices.tell(state.pendingNotice.sentence, state.pendingNotice.kind);
+    }
+    if (leaving !== null) {
+      notices.tell(leaving, 'warning');
+    }
     if (!isOwner) {
       notices.show('warning.otherTab');
-    } else if (leaving !== null) {
-      notices.tell(leaving, 'notice');
-    } else if (state.pendingNotice !== null) {
-      notices.tell(state.pendingNotice, 'notice');
     }
     state.pendingNotice = null;
     deps.onStatus(editor.status());
@@ -363,7 +370,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       backup.flush();
     }
     return status.dirty && !status.readOnly && leave === 'keep'
-      ? text('notice.notSavedToFile', { name: status.name })
+      ? text('warning.notSavedToFile', { name: status.name })
       : null;
   }
 
@@ -401,7 +408,10 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
         if (!saved.ok) {
           return null;
         }
-        state.pendingNotice = text('notice.savedInBrowser', { name: saved.name });
+        state.pendingNotice = {
+          sentence: text('notice.savedInBrowser', { name: saved.name }),
+          kind: 'notice',
+        };
         return 'keep';
       }
     }

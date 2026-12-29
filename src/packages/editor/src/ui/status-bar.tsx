@@ -1,13 +1,17 @@
 // The status bar: what is selected and the latest notice, with a close button on a warning
-// (06-web 7: "선택한 것과 알림만", UX MD3). Questions are asked in a modal, never here.
+// (06-web 7: "선택한 것과 알림만", UX MD3). The same notice is in a toast (toasts.tsx, UX NT2).
+// Questions are asked in a modal, never here.
 
 import type { ReactElement } from 'react';
 import { useEffect, useState } from 'react';
 
 import { useChrome, useChromeState, useDocStatus } from './use-engine';
 
-/** How long an `info` notice stays before it fades from the status bar. */
-const noticeMilliseconds = 6000;
+/** How long an `info` notice stays in the status bar, and any notice but a warning in its toast. */
+export const noticeMilliseconds = 6000;
+
+/** The refusal of an editing key or gesture in a view only document. */
+export const readOnlyMessage = 'reason.readOnly';
 
 /**
  * Hides an `info` notice some seconds after it appeared; a `warn` notice stays until it is closed
@@ -57,6 +61,8 @@ export function StatusBar(): ReactElement {
             data-level={notice.level}
             key={notice.id}
             title={format(notice.message)}
+            // Read out by the toasts already, at once.
+            aria-hidden={notice.kind === 'warning' || undefined}
           >
             {format(notice.message)}
           </span>

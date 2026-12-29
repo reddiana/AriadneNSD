@@ -83,6 +83,7 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'contextMenu.wrapBranch': '분기 안을 감싸기',
   'dialog.label': '질문',
   'notice.close': '알림 닫기',
+  'notice.more': '{count}개 더',
   'value.on': '켬',
   'value.off': '끔',
   'cmd.commandPalette': '커맨드 팔레트…',

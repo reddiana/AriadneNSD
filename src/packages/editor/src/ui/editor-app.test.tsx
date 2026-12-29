@@ -480,7 +480,12 @@ describe('status bar', () => {
     act(() => {
       engine.setChrome({
         selection: 'selection.if',
-        notice: { id: 1, message: { key: 'notice.copied', params: { count: 2 } }, level: 'info' },
+        notice: {
+          id: 1,
+          message: { key: 'notice.copied', params: { count: 2 } },
+          kind: 'notice',
+          level: 'info',
+        },
       });
     });
     expect(screen.getByTestId('selection').textContent).toBe('If block');
@@ -975,14 +980,17 @@ describe('dialogs and notices from the shell', () => {
       const engine = fakeEngine(editCommands);
       renderApp(engine);
       act(() => {
-        engine.setChrome({ notice: { id: 7, message: 'Saved as a copy.', level: 'warn' } });
+        engine.setChrome({
+          notice: { id: 7, message: 'Saved as a copy.', kind: 'warning', level: 'warn' },
+        });
       });
       act(() => {
         vi.advanceTimersByTime(20_000);
       });
-      expect(screen.getByText('Saved as a copy.')).toBeTruthy();
-      fireEvent.click(screen.getByRole('button', { name: 'Close the message' }));
-      expect(screen.queryByText('Saved as a copy.')).toBeNull();
+      const statusBar = within(screen.getByRole('status'));
+      expect(statusBar.getByText('Saved as a copy.')).toBeTruthy();
+      fireEvent.click(statusBar.getByRole('button', { name: 'Close the message' }));
+      expect(statusBar.queryByText('Saved as a copy.')).toBeNull();
     } finally {
       vi.useRealTimers();
     }

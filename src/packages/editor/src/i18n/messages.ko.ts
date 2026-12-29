@@ -297,7 +297,7 @@ export const korean: Readonly<Record<MessageKey, string>> = {
     '이 호출 블록 자리에만 있는 접기 영역입니다. Method는 그대로입니다. 이름을 입력하세요.',
   'notice.foldRemoved': '접기 영역 "{name}"을(를) 풀었습니다. 블록은 그대로입니다.',
   'notice.opened': '펴 보였습니다. 보기만 바뀌고 내용은 그대로입니다.',
-  'warning.openedAgain':
+  'notice.openedAgain':
     '{name}을(를) {count}번째 폈습니다. 자기를 호출하는 Method는 끝없이 펼 수 있습니다.',
   'notice.closed': '호출 블록을 접었습니다.',
   'notice.inlined': '호출 블록을 {name}의 블록들로 바꿨습니다.',

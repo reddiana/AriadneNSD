@@ -1548,3 +1548,39 @@ describe('a share link’s document right after "Edit" (BUG-28)', () => {
     expect(await db.backups()).toEqual([]);
   });
 });
+
+describe('warnings told together (BUG-49)', () => {
+  const messages = (editor: EditorHandle) =>
+    editor.chromeState().warnings.map((warning) => JSON.stringify(warning.message));
+
+  it('T-3920 · BUG-49: leaving unsaved edits for a file drawn over by another tool tells both', async () => {
+    const { start, open, edit, editor } = setup();
+    await start();
+    await open(fileOf('a.ns.svg', savedFile('A')));
+    edit();
+    await open(fileOf('b.ns.svg', savedFile('B').replace('</svg>', '<circle r="2"/></svg>')));
+    const told = messages(editor);
+    expect(told).toHaveLength(2);
+    expect(told[0]).toContain('a.ns.svg');
+    expect(told[1]).toContain('warning.drawingEdited');
+  });
+
+  it('T-3921 · BUG-49: a file open in another tab and drawn over by another tool tells both', async () => {
+    const db = memoryDb();
+    const first = setup(undefined, db);
+    const file = fileOf('b.ns.svg', savedFile('B').replace('</svg>', '<circle r="2"/></svg>'));
+    await first.start();
+    await first.open(file);
+    const key = (await db.recentFiles())[0]?.key;
+    const { start, open, editor } = setup(undefined, db, key);
+    await start();
+    await open(file);
+    await until(() => {
+      expect(editor.status().readOnly).toBe(true);
+    });
+    const told = messages(editor);
+    expect(told).toHaveLength(2);
+    expect(told[0]).toContain('nother tab');
+    expect(told[1]).toContain('warning.drawingEdited');
+  });
+});

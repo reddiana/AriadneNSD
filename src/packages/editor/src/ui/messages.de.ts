@@ -83,6 +83,7 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'contextMenu.wrapBranch': 'Zweiginhalt umschließen mit',
   'dialog.label': 'Frage',
   'notice.close': 'Meldung schließen',
+  'notice.more': '{count} weitere',
   'value.on': 'Ein',
   'value.off': 'Aus',
   'cmd.commandPalette': 'Befehlspalette…',

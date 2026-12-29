@@ -166,7 +166,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
     log(`Could not open ${store.name}`, first.detail);
     session.notify(first.message);
   } else if (first.isDrawingEdited) {
-    session.notify({ key: 'warning.drawingEdited', params: { name: store.name } });
+    session.notify({ key: 'warning.drawingEdited', params: { name: store.name } }, 'drawing');
   }
 
   const context = (): CommandContext => ({ state: session.state, store, settings });
@@ -402,6 +402,9 @@ export function createEditor(options: EditorOptions): EditorHandle {
     isAsked: boolean,
   ): void => {
     if (result.ok) {
+      if (leftName === null) {
+        session.endWarnings('save', 'drawing', 'changedOutside');
+      }
       if (how === 'saveAs') {
         session.notify({ key: 'notice.saved', params: { name: result.name } });
       }
@@ -420,14 +423,14 @@ export function createEditor(options: EditorOptions): EditorHandle {
       case 'cancelled':
         return;
       case 'denied':
-        session.notify('warning.saveDenied');
+        session.notify('warning.saveDenied', 'save');
         return;
       case 'failed':
         log('Saving failed', result.detail);
         if (result.message === undefined) {
-          session.notify('warning.saveFailed');
+          session.notify('warning.saveFailed', 'save');
         } else {
-          session.notifyMessage(result.message, 'warning');
+          session.notifyMessage(result.message, 'warning', 'save');
         }
         return;
     }
@@ -572,7 +575,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
       });
       if (read.isDrawingEdited) {
         // After `load`, which empties the status bar (R-FMT-09).
-        session.notify({ key: 'warning.drawingEdited', params: { name: store.name } });
+        session.notify({ key: 'warning.drawingEdited', params: { name: store.name } }, 'drawing');
       }
       emitStatus();
       return true;
@@ -614,6 +617,9 @@ export function createEditor(options: EditorOptions): EditorHandle {
     setReadOnly: (readOnly, reason) => {
       readOnlyReason = readOnly ? reason : undefined;
       session.setReadOnly(readOnly);
+      if (!readOnly) {
+        session.endWarnings('otherTab');
+      }
       emitStatus();
     },
     setAppearance: (appearance) => {
@@ -684,8 +690,11 @@ export function createEditor(options: EditorOptions): EditorHandle {
     runKeyHint: (index) => {
       session.runKeyHint(index);
     },
-    notify: (value, kind = 'notice') => {
-      session.notifyMessage(value, kind);
+    notify: (value, kind = 'notice', topic) => {
+      session.notifyMessage(value, kind, topic);
+    },
+    closeWarning: (id) => {
+      session.closeWarning(id);
     },
     confirm: async (value, buttons = {}) => {
       const answer = await ask(value, null, buttons);

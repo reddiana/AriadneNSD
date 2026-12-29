@@ -82,6 +82,7 @@ export const en = {
   'contextMenu.wrapBranch': 'Wrap Branch Contents',
   'dialog.label': 'Question',
   'notice.close': 'Close the message',
+  'notice.more': '{count} more',
   'value.on': 'On',
   'value.off': 'Off',
   'cmd.commandPalette': 'Command Palette…',

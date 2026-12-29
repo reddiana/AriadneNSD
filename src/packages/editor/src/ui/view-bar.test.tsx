@@ -46,7 +46,9 @@ describe('view mode', () => {
     const engine = fakeEngine(commands);
     renderApp(engine, { onEdit: () => undefined, locale: 'ko' });
     act(() => {
-      engine.setChrome({ notice: { id: 3, message: 'notice.copied', level: 'info' } });
+      engine.setChrome({
+        notice: { id: 3, message: 'notice.copied', kind: 'notice', level: 'info' },
+      });
     });
     expect(screen.getByRole('toolbar').querySelector('.ans-view-notice')?.textContent).not.toBe('');
     expect(screen.getAllByRole('button', { name: '편집하기' }).length).toBeGreaterThan(0);
@@ -124,7 +126,9 @@ describe('view mode', () => {
       const onEdit = vi.fn();
       renderApp(engine, { onEdit });
       act(() => {
-        engine.setChrome({ notice: { id: 5, message: 'reason.readOnly', level: 'warn' } });
+        engine.setChrome({
+          notice: { id: 5, message: 'reason.readOnly', kind: 'reason', level: 'warn' },
+        });
       });
       expect(screen.queryByTestId('view-intro')).toBeNull();
       expect(screen.getByRole('toolbar').querySelector('.ans-view-notice')?.textContent).toBe('');

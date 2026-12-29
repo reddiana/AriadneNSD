@@ -42,6 +42,7 @@ export type EditorHandle = Pick<
   | 'onStatus'
   | 'chromeState'
   | 'onChromeState'
+  | 'closeWarning'
   | 'documentSetting'
   | 'setDocumentSetting'
   | 'startBlockDrag'

@@ -316,7 +316,7 @@ export const english = {
     'Made a fold region at this call only; the Method is unchanged. Type its name.',
   'notice.foldRemoved': 'Removed the fold region "{name}". The blocks stay.',
   'notice.opened': 'Opened the call block: only the view changed, not the content.',
-  'warning.openedAgain':
+  'notice.openedAgain':
     'Opened {name} for the {count}th time. A Method that calls itself opens without end.',
   'notice.closed': 'Closed the call block.',
   'notice.inlined': 'Replaced the call block with the blocks of {name}.',
