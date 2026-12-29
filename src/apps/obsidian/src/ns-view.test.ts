@@ -4,7 +4,7 @@
 import type { Doc } from '@ariadne-nsd/core';
 import { loadAllLocales, openSvgFile } from '@ariadne-nsd/core';
 import type { Appearance } from '@ariadne-nsd/editor';
-import { documentSettingIds, examples, settingIds } from '@ariadne-nsd/editor';
+import { createHtmlElement, documentSettingIds, examples, settingIds } from '@ariadne-nsd/editor';
 import type { TFile as ObsidianFile, WorkspaceLeaf as ObsidianLeaf } from 'obsidian';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -100,6 +100,38 @@ describe('the NS diagram tab (04-obsidian-plugin 1 · 4)', () => {
     expect(other.adoptedStyleSheets).toHaveLength(1);
     expect(document.adoptedStyleSheets).toHaveLength(styledHere);
     await view.onUnloadFile(viewFile);
+  });
+
+  it('T-3787 · BUG-43: the diagram takes the focus when Obsidian gives it to the tab, and only then', async () => {
+    const { view, viewFile } = setUp('');
+    const note = createHtmlElement(document, 'input');
+    document.body.append(note, view.contentEl);
+    note.focus();
+    await view.onLoadFile(viewFile);
+    // A tab opened behind another one leaves the focus where it is.
+    view.setEphemeralState({ scroll: 0 });
+    view.setEphemeralState(undefined);
+    expect(document.activeElement).toBe(note);
+    view.setEphemeralState({ focus: true });
+    const canvas = view.contentEl.querySelector('.ans-canvas');
+    expect(canvas).not.toBeNull();
+    expect(document.activeElement).toBe(canvas);
+    // Chosen again after another tab had the focus.
+    note.focus();
+    view.setEphemeralState({ focus: true });
+    expect(document.activeElement).toBe(canvas);
+    // A question of the editor keeps its own focus.
+    void view.handle?.confirm('choice.ok');
+    await vi.waitFor(() => {
+      expect(view.contentEl.querySelector('.ans-modal')?.contains(document.activeElement)).toBe(
+        true,
+      );
+    });
+    const asked = document.activeElement;
+    view.setEphemeralState({ focus: true });
+    expect(document.activeElement).toBe(asked);
+    await view.onUnloadFile(viewFile);
+    document.body.replaceChildren();
   });
 
   it('T-2582: an edit is saved 2 s later as an .ns.svg, and closing reports the file', async () => {
@@ -459,23 +491,29 @@ describe('Save As, saving and reopening in the NS diagram tab (04-obsidian-plugi
     },
   );
 
-  it('T-3697 · 04-obsidian-plugin 4: Save As with a name that is taken is a failure and leaves that file as it was', async () => {
-    const { view, viewFile, vault, leaf } = await editedTab('d/flow.ns.svg');
-    vault.add('d/taken.ns.svg', 'kept');
-    expect(view.handle?.chromeState().notice?.level).not.toBe('warn');
-    await saveAs(view, 'taken');
-    await vi.waitFor(
-      () => {
-        expect(view.handle?.chromeState().notice?.level).toBe('warn');
-      },
-      { timeout: 4000 },
-    );
-    expect(vault.writes).toEqual([]);
-    expect(vault.texts.get('d/taken.ns.svg')).toBe('kept');
-    expect(leaf.opened).toEqual([]);
-    expect(view.handle?.status().dirty).toBe(true);
-    await view.onUnloadFile(viewFile);
-  });
+  it.each(['taken', 'TAKEN'])(
+    'T-3697 · BUG-44 · 04-obsidian-plugin 4: Save As with a name that is taken (%s) says so and leaves that file as it was',
+    async (answer) => {
+      const { view, viewFile, vault, leaf } = await editedTab('d/flow.ns.svg');
+      vault.add('d/taken.ns.svg', 'kept');
+      expect(view.handle?.chromeState().notice?.level).not.toBe('warn');
+      await saveAs(view, answer);
+      await vi.waitFor(
+        () => {
+          expect(view.handle?.chromeState().notice?.level).toBe('warn');
+        },
+        { timeout: 4000 },
+      );
+      expect(view.handle?.chromeState().notice?.message).toBe(
+        `Not saved: ${answer}.ns.svg already exists. Choose another name.`,
+      );
+      expect(vault.writes).toEqual([]);
+      expect(vault.texts.get('d/taken.ns.svg')).toBe('kept');
+      expect(leaf.opened).toEqual([]);
+      expect(view.handle?.status().dirty).toBe(true);
+      await view.onUnloadFile(viewFile);
+    },
+  );
 
   it('T-3691 · UX OB3: with auto save off, an edit is not saved 2 s later', async () => {
     const { view, viewFile, vault } = setUp('', { [settingIds.autoSave]: false });

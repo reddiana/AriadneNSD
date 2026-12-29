@@ -61,6 +61,18 @@ describe('the document store on a vault file (04-obsidian-plugin 4)', () => {
     const saved = createVaultDocumentStore(port());
     expect(await saved.writeAs('y', 'a.ns.svg')).toEqual({ ok: true, name: 'b.ns.svg' });
   });
+
+  it('T-3786 · BUG-44: a refused Save As carries its reason to the user, and is not remembered as written', async () => {
+    const refusal = 'taken.ns.svg already exists.';
+    const store = createVaultDocumentStore(port({ writeAs: () => Promise.resolve({ refusal }) }));
+    expect(await store.writeAs('x', 'a.ns.svg')).toEqual({
+      ok: false,
+      reason: 'failed',
+      detail: refusal,
+      message: refusal,
+    });
+    expect(store.lastText()).toBeNull();
+  });
 });
 
 describe('new diagrams waiting to be inserted (R-OBS-01, 04-obsidian-plugin 2)', () => {

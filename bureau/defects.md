@@ -57,6 +57,8 @@ updated: 2026-12-29
 | [[#BUG-40\|BUG-40]] | 2026-12-29 | Obsidian에서 노트의 그림을 편집하다 예제를 열면 새 파일로 열려, 닫은 뒤 노트에 편집한 것이 없어 잃어버린 것처럼 보임 | 고침(새 판에서 확인 전) |
 | [[#BUG-41\|BUG-41]] | 2026-12-28 | Obsidian에서 새 창으로 옮긴 NS 다이어그램 탭의 우클릭 메뉴 · 메뉴 바 · 툴바의 목록 · 피커가 바깥을 눌러도 닫히지 않고 화살표 키도 듣지 않음 | 고침(새 판에서 확인 전) |
 | [[#BUG-42\|BUG-42]] | 2026-12-26 | Obsidian의 어두운 테마에서 메뉴 이름 · 메뉴 항목 · 툴바 아이콘 뒤에 회색 버튼 배경이 보임 | 고침(새 판에서 확인 전) |
+| [[#BUG-43\|BUG-43]] | 2026-12-27 | Obsidian에서 NS 다이어그램 탭을 열거나 그 탭으로 돌아오면 키보드 포커스가 편집기에 없어, 캔버스를 클릭하기 전에는 키가 듣지 않음 | 고침(새 판에서 확인 전) |
+| [[#BUG-44\|BUG-44]] | 2026-12-27 | Obsidian에서 이미 있는 이름으로 다른 이름으로 저장하면 까닭 없이 "저장하지 못했습니다"만 알림 | 고침(새 판에서 확인 전) |
 
 ## BUG-01
 
@@ -367,3 +369,17 @@ updated: 2026-12-29
 - **원인:** Obsidian의 `button:not(.clickable-icon)`이 편집기의 `.ans-menu-button { background: none }` 같은 규칙보다 명시도가 높아 배경색을 칠합니다. 밝은 테마에서도 칠하지만 흰 바탕에 흰색이라 보이지 않았습니다
 - **고친 곳:** 플러그인의 `styles.css`가 편집기 안에서 그 배경색의 CSS 변수(`--interactive-normal` · `--interactive-hover`)를 투명으로 바꿉니다. 배경을 직접 지우면 편집기의 호버 · 선택 배경까지 이기므로 변수를 바꿨습니다
 - **회귀 테스트:** T-3785 (단위, `apps/obsidian/src/styles.test.ts`)
+
+## BUG-43
+
+- **찾은 사람:** Claude(2026-12-27, 테스트 정비에서 결함 후보로 찾음). 2026-12-29에 Obsidian 1.16.2에서 재현했습니다
+- **원인:** Obsidian은 탭을 활성화할 때 전에 있던 포커스를 지우고 뷰의 `setEphemeralState({ focus: true })`로 포커스를 넘깁니다. 플러그인의 뷰는 이 메서드를 구현하지 않았고, 파일을 열 때 직접 준 포커스는 캔버스가 화면에 붙기 전이라 효과가 없었습니다. 이미 열린 그림을 노트에서 "Edit NS diagram"으로 열 때는 탭을 보이기만 하고 활성화하지 않았습니다
+- **고친 곳:** 뷰가 `setEphemeralState`에서 캔버스에 포커스를 주고, 편집기를 바로(`flushSync`) 그립니다(`apps/obsidian/src/ns-view.ts`). 이미 열린 탭은 보인 뒤 활성화합니다(`main.ts`의 `openDiagram`)
+- **회귀 테스트:** T-3787 (통합, `apps/obsidian/src/ns-view.test.ts`). 이미 열린 탭의 활성화는 `main.ts`가 Obsidian의 런타임에서만 돌아 테스트가 없고, 실제 Obsidian에서 확인했습니다
+
+## BUG-44
+
+- **찾은 사람:** Claude(2026-12-27, 테스트 정비에서 결함 후보로 찾음). 2026-12-29에 Obsidian 1.16.2에서 재현했습니다. 있던 파일을 덮어쓰지는 않았습니다
+- **원인:** 볼트의 `DocumentStore`가 까닭을 화면에 보이는 `message`가 아니라 로그에만 남는 `detail`에 넣었습니다. 대소문자만 다른 이름은 볼트의 목록에서 찾지 못해, Windows에서 파일을 만들다 실패했습니다
+- **고친 곳:** 까닭을 `message`로도 돌려줍니다(`apps/obsidian/src/vault-document-store.ts`). 이름이 있는지는 디스크에 묻습니다(`ns-view.ts`의 `saveAs`)
+- **회귀 테스트:** T-3697 (통합, `apps/obsidian/src/ns-view.test.ts`), T-3786 (단위, `apps/obsidian/src/stores.test.ts`)

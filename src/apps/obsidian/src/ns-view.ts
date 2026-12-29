@@ -20,6 +20,7 @@ import {
 import type { TFile, WorkspaceLeaf } from 'obsidian';
 import { FileView, Notice, normalizePath } from 'obsidian';
 import { createElement } from 'react';
+import { flushSync } from 'react-dom';
 import type { Root } from 'react-dom/client';
 import { createRoot } from 'react-dom/client';
 
@@ -29,7 +30,7 @@ import { shellText } from './messages';
 import { withNsSuffix } from './paths';
 import { pluginVersion } from './plugin-version';
 import { keepInTopLayer } from './top-layer';
-import type { VaultDocumentStore } from './vault-document-store';
+import type { SaveAsRefusal, VaultDocumentStore } from './vault-document-store';
 import { createVaultDocumentStore } from './vault-document-store';
 import { ViewApp } from './view-app';
 
@@ -166,18 +167,21 @@ export class NsDiagramView extends FileView {
     this.contentEl.replaceChildren(rootEl);
     this.contentEl.classList.add('ariadne-nsd-view');
     const root = createRoot(rootEl);
-    root.render(
-      createElement(ViewApp, {
-        handle,
-        canvas,
-        settings: services.settings,
-        locale: services.locale(),
-        onLocale: services.onLocale,
-        appearance: services.appearance(),
-        onAppearance: services.onAppearance,
-        examples: this.examplesHost(),
-      }),
-    );
+    const app = createElement(ViewApp, {
+      handle,
+      canvas,
+      settings: services.settings,
+      locale: services.locale(),
+      onLocale: services.onLocale,
+      appearance: services.appearance(),
+      onAppearance: services.onAppearance,
+      examples: this.examplesHost(),
+    });
+    // At once, not a tick later: Obsidian gives the tab the focus as soon as the file is loaded
+    // (`setEphemeralState`), and a canvas that is not on the page yet cannot take it (BUG-43).
+    flushSync(() => {
+      root.render(app);
+    });
     const stop = (): void => {
       stopStatus();
       stopMigrated();
@@ -196,9 +200,22 @@ export class NsDiagramView extends FileView {
     };
     this.session = session;
     services.editorStarted(handle);
-    handle.focus();
     if (session.unwrittenExample !== null) {
       void this.writeExample(session);
+    }
+  }
+
+  /**
+   * Obsidian gives this tab the keyboard focus: it was opened, or chosen again. It has taken the
+   * focus from where it was, so the diagram must take it (BUG-43). A tab opened behind another, or
+   * brought back when Obsidian starts, is not given it. A modal of the editor keeps its own focus.
+   */
+  override setEphemeralState(state: unknown): void {
+    super.setEphemeralState(state);
+    const handle = this.handle;
+    const isFocused = (state as { readonly focus?: unknown } | null | undefined)?.focus === true;
+    if (isFocused && handle !== null && handle.interaction().kind !== 'modal') {
+      handle.focus();
     }
   }
 
@@ -339,7 +356,7 @@ export class NsDiagramView extends FileView {
     handle: EditorHandle,
     text: string,
     suggestedName: string,
-  ): Promise<string | null> {
+  ): Promise<string | SaveAsRefusal | null> {
     const locale = this.services.locale();
     const answer = await handle.prompt(shellText(locale, 'saveAsName'), suggestedName, {
       title: shellText(locale, 'saveAsTitle'),
@@ -350,8 +367,9 @@ export class NsDiagramView extends FileView {
     const name = withNsSuffix(answer.trim());
     const folder = this.file?.parent?.path ?? '';
     const path = normalizePath(folder === '' || folder === '/' ? name : `${folder}/${name}`);
-    if (this.app.vault.getAbstractFileByPath(path) !== null) {
-      throw new Error(shellText(locale, 'nameTaken', { name }));
+    // Asked of the disk, not of the vault's list: on Windows and macOS `A` is taken by `a`.
+    if (await this.app.vault.adapter.exists(path)) {
+      return { refusal: shellText(locale, 'nameTaken', { name }) };
     }
     const created = await this.app.vault.create(path, text);
     // After the editor has taken the result: the tab moves to the new file.
