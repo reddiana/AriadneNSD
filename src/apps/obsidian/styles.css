@@ -39,6 +39,14 @@
   box-shadow: none;
 }
 
+/* The same rules paint a background, by these two variables: grey in the dark theme, and white on
+   white in the light one. Taking the variables back, not the background, leaves the editor's own
+   backgrounds (hover, chosen, default button) in charge. */
+.ariadne-nsd-view .ans-app {
+  --interactive-normal: transparent;
+  --interactive-hover: transparent;
+}
+
 /* The cards of the examples modal are buttons with a picture and lines of text: Obsidian's button
    layout would centre them on one line that does not wrap, on a grey background. */
 .ariadne-nsd-view .ans-app .ans-example-card:not(.clickable-icon) {

@@ -135,7 +135,7 @@ sequenceDiagram
 
 `DocumentStore`의 Obsidian 구현체(`src/vault-document-store.ts`)입니다. 문서의 종류(`kind`)는 언제나 `'file'`입니다. 이 문서를 볼트에서 읽고 씁니다 → [[0031-shell-interfaces|ADR-0031]]
 
-- **탭:** NS 다이어그램 탭은 Obsidian의 `FileView`(`src/ns-view.ts`)이고 파일 하나에 `editor` 하나다. 다른 파일을 보이면 앞 파일을 저장하고 `editor`를 버린 뒤 새로 만든다. 탭이 다른 창으로 옮겨 가면(`onWindowMigrated`) 그 창의 문서에도 캔버스의 CSS를 넣는다(`installStyles`).
+- **탭:** NS 다이어그램 탭은 Obsidian의 `FileView`(`src/ns-view.ts`)이고 파일 하나에 `editor` 하나다. 다른 파일을 보이면 앞 파일을 저장하고 `editor`를 버린 뒤 새로 만든다. 탭이 다른 창으로 옮겨 가면(`onWindowMigrated`) 그 창의 문서에도 캔버스의 CSS를 넣는다(`installStyles`). 코드는 첫 창에서 실행되므로 전역 `document` · `window`는 첫 창의 것이다. `editor`의 메뉴는 자기 요소의 `ownerDocument`에서 바깥 누름과 키를 듣고 포커스를 찾는다 → [[defects#BUG-41|BUG-41]]
 - **읽기 · 쓰기:** `vault.read` · `vault.modify`. 언제나 그 `editor`를 만든 파일에 쓴다. 탭이 이미 다른 파일을 보일 때 늦게 끝난 저장도 자기 파일에 들어간다 → [[defects#BUG-27|BUG-27]]. 볼트에는 늘 쓸 수 있다(`canWriteInPlace: true`). 실패는 값(`WriteResult`)으로 돌려주고 Notice로 알린다.
 - **저장 시점:** 편집이 멈추고 2초 뒤(웹의 자동 저장과 같은 값), 그리고 탭을 닫을 때 바로 저장한다. 저장은 겹치지 않는다(저장하는 동안의 편집은 그 저장이 끝난 뒤 다시). 환경 설정의 "자동 저장"을 끄면 탭을 닫을 때와 `Ctrl`+`S`로만 저장한다 → [[ux-decisions#OB3. 저장 시점|OB3]]
 - **다른 이름으로 저장:** 편집기의 입력 창으로 이름을 묻고 같은 폴더에 새 파일을 만든 뒤 탭이 그 파일로 옮겨 간다(옮길 때 다시 읽으므로 실행 취소 기록은 비워진다). 이름이 `.ns.svg`로 끝나지 않으면 붙인다. 같은 이름이 있으면 쓰지 않고 실패로 알린다.
@@ -147,6 +147,7 @@ sequenceDiagram
 정한 것: 편집 화면(화면 색, 오버레이 레이어 포함)은 Obsidian의 밝기를 따르고, 그림(문서의 테마)은 따르지 않는다 → [[09-visual-design#8. 테마]], [[01-requirements#^r-fmt|R-FMT-08]]
 
 - 밝기는 `<body>`의 `theme-dark` 클래스, UI 글꼴은 CSS 변수 `--font-interface`에서 읽는다(`src/appearance.ts`). Obsidian이 테마나 글꼴을 바꾸면 보내는 `css-change` 이벤트에서 열린 모든 탭에 `setAppearance`로 알린다([[01-requirements#^r-obs-3|R-OBS-10]]).
+- Obsidian은 모든 `button`에 배경색을 칠한다. `styles.css`가 편집기 안에서 그 색의 CSS 변수(`--interactive-normal` · `--interactive-hover`)를 투명으로 바꿔 편집기의 버튼 모양을 지킨다 → [[defects#BUG-42|BUG-42]]
 - 화면 언어는 환경 설정의 "화면 언어", 정하지 않았으면 Obsidian의 언어(`getLanguage()`)다.
 
 **글꼴과 wasm:** Obsidian은 Release에서 `main.js` · `manifest.json` · `styles.css`만 설치하므로, 블록 글꼴의 WOFF2(화면), 저장 파일의 서브셋 글꼴을 자를 TTF, hb-subset wasm을 `main.js`에 싣는다. TTF와 wasm은 빌드 때 raw deflate해 base64로 싣고 첫 저장 때 `DecompressionStream`으로 푼다. WOFF2는 이미 압축되어 있어 base64 그대로 싣고, 플러그인이 켜질 때 `FontFace`로 등록한다 → [[0062-obsidian-plugin-build-and-release|ADR-0062]]. 그래서 `main.js`는 몇 MB이고, 설치한 뒤에는 네트워크 없이 저장된다.

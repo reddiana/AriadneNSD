@@ -19,14 +19,14 @@ status: 생성됨
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 517 | - | 569 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 394 | - | 431 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 97 | 215 | - | 335 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 102 | 215 | - | 340 |
 | [[#5. 파일\|파일]] | 16 | 236 | 328 | - | 580 |
-| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 26 | 37 | - | 63 |
+| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 26 | 38 | - | 64 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 26 | - | 26 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 211 | - | 213 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 430 | 1781 | 5 | 2304 |
+| 합계 | 88 | 435 | 1782 | 5 | 2310 |
 
 ## 읽는 법
 
@@ -1870,7 +1870,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 39개, 테스트 335개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 40개, 테스트 340개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -2051,6 +2051,20 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-3611 | 10-screen-layout O1 · O6: 커맨드 팔레트는 바깥을 누르면 닫히고 안쪽을 누르면 닫히지 않으며, 확인 요청은 바깥을 눌러도 남는다 | - |
 
 ^t-packages-editor-src-ui-menus-close-test-tsx
+
+### [통합] `packages/editor/src/ui/popout-window.test.tsx`
+
+The popups of an editor whose tab stands in a window of its own, as in Obsidian. Vitest + happy-dom · 테스트 5개. 파일 전체가 확인하는 것: [[defects#BUG-41|BUG-41]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3780 | the context menu takes the arrow keys and closes on a press outside | [[defects#BUG-41\|BUG-41]] |
+| T-3781 | Esc closes the context menu after the focus left it | [[defects#BUG-41\|BUG-41]] |
+| T-3782 | a menu of the menu bar takes the arrow keys, and closes on a press outside and on Esc | [[defects#BUG-41\|BUG-41]] |
+| T-3783 | a list of the toolbar takes the arrow keys and closes on a press outside | [[defects#BUG-41\|BUG-41]] |
+| T-3784 | a picker takes the arrow keys and closes without choosing on a press outside | [[defects#BUG-41\|BUG-41]] |
+
+^t-packages-editor-src-ui-popout-window-test-tsx
 
 ### [통합] `packages/editor/src/ui/states-escape.test.tsx`
 
@@ -3675,7 +3689,7 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 
 ## 6. Obsidian 플러그인
 
-`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 10개, 테스트 63개.
+`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 11개, 테스트 64개.
 
 ### [통합] `apps/obsidian/src/ns-view.test.ts`
 
@@ -3814,6 +3828,16 @@ Obsidian에 넣는 편집기의 목록 (ADR-0033). Vitest · 테스트 5개.
 | T-2569 | 파일 탐색기에서 만든 새 다이어그램은 어디에도 넣지 않는다 (R-OBS-08) | - |
 
 ^t-apps-obsidian-src-stores-test-ts
+
+### [단위] `apps/obsidian/src/styles.test.ts`
+
+The plugin's CSS against Obsidian's own look of a button (04-obsidian-plugin 5). Vitest + happy-dom · 테스트 1개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3785 | Obsidian’s grey is not behind the editor’s buttons, and their own backgrounds stay | [[defects#BUG-42\|BUG-42]] |
+
+^t-apps-obsidian-src-styles-test-ts
 
 ### [단위] `apps/obsidian/src/top-layer.test.ts`
 

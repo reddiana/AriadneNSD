@@ -57,7 +57,7 @@ function menuItems(list: HTMLElement): HTMLElement[] {
  * the context menu. On a move, not on entering: a menu may open under a pointer that rests.
  */
 function focusUnderPointer(event: MouseEvent<HTMLElement>): void {
-  if (document.activeElement !== event.currentTarget)
+  if (event.currentTarget.ownerDocument.activeElement !== event.currentTarget)
     event.currentTarget.focus({ preventScroll: true });
 }
 
@@ -112,9 +112,10 @@ export function Dropdown({
     const list = listRef.current;
     if (!list) return;
     const buttons = menuItems(list);
-    const current = buttons.indexOf(document.activeElement as HTMLElement);
+    const focused = list.ownerDocument.activeElement;
+    const current = buttons.indexOf(focused as HTMLElement);
     // The key belongs to a submenu below, unless the list itself has the focus (no item chosen).
-    if (current === -1 && document.activeElement !== list) return;
+    if (current === -1 && focused !== list) return;
     const key = moveKeyOf(event) ?? event.key;
     switch (key) {
       case 'ArrowDown':

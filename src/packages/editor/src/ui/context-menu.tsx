@@ -24,6 +24,7 @@ import { blockKindUi } from './engine-api';
 import { BranchIcon, StrokeIcon } from './icons';
 import { displayKey, menuKey } from './keys';
 import { listKeyOf, moveKeyOf } from './list-keys';
+import { usePressOutside } from './press-outside';
 import { useChrome, useCommands } from './use-engine';
 
 /** How far the menu stays from the window's edge, and the strip from the list, in px. */
@@ -134,25 +135,18 @@ export function ContextMenu({
     (all.find((cell) => cell.matches('[data-kind], .ans-tile')) ?? all[0])?.focus();
   }, [isPlaced]);
 
-  useEffect(() => {
-    function onPointerDown(event: PointerEvent): void {
-      if (event.target instanceof Node && rootRef.current?.contains(event.target) === false)
-        onClose();
-    }
-    document.addEventListener('pointerdown', onPointerDown);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-    };
-  }, [onClose]);
+  usePressOutside(rootRef, true, onClose);
 
   // Shift and Ctrl mean what they mean on the toolbar's icons, and the mode buttons show it.
   useEffect(() => {
+    const view = rootRef.current?.ownerDocument.defaultView;
+    if (!view) return;
     function onKey(event: WindowEventMap['keydown']): void {
       setHeld(heldMode(event));
       // Esc closes the menu even when the focus was lost (what had it is gone from the menu), but
       // not under a modal: that one is the innermost (S3).
       const isOutside =
-        rootRef.current?.contains(document.activeElement) === false &&
+        rootRef.current?.contains(rootRef.current.ownerDocument.activeElement) === false &&
         handle.interaction().kind !== 'modal';
       if (event.type === 'keydown' && event.key === 'Escape' && isOutside) {
         event.preventDefault();
@@ -163,13 +157,13 @@ export function ContextMenu({
     function onBlur(): void {
       setHeld(null);
     }
-    window.addEventListener('keydown', onKey, true);
-    window.addEventListener('keyup', onKey, true);
-    window.addEventListener('blur', onBlur);
+    view.addEventListener('keydown', onKey, true);
+    view.addEventListener('keyup', onKey, true);
+    view.addEventListener('blur', onBlur);
     return () => {
-      window.removeEventListener('keydown', onKey, true);
-      window.removeEventListener('keyup', onKey, true);
-      window.removeEventListener('blur', onBlur);
+      view.removeEventListener('keydown', onKey, true);
+      view.removeEventListener('keyup', onKey, true);
+      view.removeEventListener('blur', onBlur);
     };
   }, [handle, onClose]);
 
@@ -209,7 +203,7 @@ export function ContextMenu({
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>): void {
     const all = cells(rootRef.current);
-    const at = all.find((cell) => cell === document.activeElement);
+    const at = all.find((cell) => cell === cell.ownerDocument.activeElement);
     const key = moveKeyOf(event);
     if (event.key === 'Escape') {
       onClose();
@@ -310,16 +304,14 @@ export function ContextMenu({
       }}
       // One thing is lit at a time: the pointer moves the focus, as in the menus of the system.
       onMouseOver={(event) => {
-        const cell =
-          event.target instanceof Element ? event.target.closest<HTMLElement>('[data-row]') : null;
+        const cell = (event.target as Element).closest<HTMLElement>('[data-row]');
         if (cell === null) return;
         onCell(cell);
         cell.focus();
       }}
       // A click between the buttons does not take the focus out of the menu.
       onMouseDown={(event) => {
-        if (event.target instanceof Element && event.target.closest('button') === null)
-          event.preventDefault();
+        if ((event.target as Element).closest('button') === null) event.preventDefault();
       }}
       onFocus={(event) => {
         if (event.target.dataset.row !== undefined) onCell(event.target);

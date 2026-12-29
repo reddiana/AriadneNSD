@@ -7,6 +7,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import type { Picker } from './engine-api';
 import { listKeyOf, moveKeyOf } from './list-keys';
+import { usePressOutside } from './press-outside';
 import { useChrome } from './use-engine';
 
 /** The list at the point the engine gives. Closing it any way answers `null`. */
@@ -31,19 +32,10 @@ export function PickerMenu({ picker }: { readonly picker: Picker }): ReactElemen
 
   useEffect(() => {
     buttons()[picker.active]?.focus();
-    function onPointerDown(event: PointerEvent): void {
-      if (
-        rootRef.current &&
-        event.target instanceof Node &&
-        !rootRef.current.contains(event.target)
-      )
-        picker.choose(null);
-    }
-    document.addEventListener('pointerdown', onPointerDown);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-    };
   }, [picker]);
+  usePressOutside(rootRef, true, () => {
+    picker.choose(null);
+  });
 
   function buttons(): HTMLElement[] {
     const list = listRef.current;
@@ -52,7 +44,7 @@ export function PickerMenu({ picker }: { readonly picker: Picker }): ReactElemen
 
   function onKeyDown(event: KeyboardEvent<HTMLUListElement>): void {
     const all = buttons();
-    const current = all.indexOf(document.activeElement as HTMLElement);
+    const current = all.findIndex((button) => button === button.ownerDocument.activeElement);
     const typed = listKeyOf(event);
     const move = moveKeyOf(event);
     if (move !== null) {
