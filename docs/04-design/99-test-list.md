@@ -2054,15 +2054,15 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [통합] `packages/editor/src/ui/popout-window.test.tsx`
 
-The popups of an editor whose tab stands in a window of its own, as in Obsidian. Vitest + happy-dom · 테스트 5개. 파일 전체가 확인하는 것: [[defects#BUG-41|BUG-41]].
+Obsidian처럼 탭이 새 창에 있는 편집기의 팝업. Vitest + happy-dom · 테스트 5개. 파일 전체가 확인하는 것: [[defects#BUG-41|BUG-41]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3780 | the context menu takes the arrow keys and closes on a press outside | [[defects#BUG-41\|BUG-41]] |
-| T-3781 | Esc closes the context menu after the focus left it | [[defects#BUG-41\|BUG-41]] |
-| T-3782 | a menu of the menu bar takes the arrow keys, and closes on a press outside and on Esc | [[defects#BUG-41\|BUG-41]] |
-| T-3783 | a list of the toolbar takes the arrow keys and closes on a press outside | [[defects#BUG-41\|BUG-41]] |
-| T-3784 | a picker takes the arrow keys and closes without choosing on a press outside | [[defects#BUG-41\|BUG-41]] |
+| T-3780 | 컨텍스트 메뉴는 화살표 키를 받고, 바깥을 누르면 닫힌다 | [[defects#BUG-41\|BUG-41]] |
+| T-3781 | 포커스가 컨텍스트 메뉴를 떠난 뒤에도 Esc가 메뉴를 닫는다 | [[defects#BUG-41\|BUG-41]] |
+| T-3782 | 메뉴 바의 메뉴는 화살표 키를 받고, 바깥을 누르거나 Esc를 누르면 닫힌다 | [[defects#BUG-41\|BUG-41]] |
+| T-3783 | 툴바의 목록은 화살표 키를 받고, 바깥을 누르면 닫힌다 | [[defects#BUG-41\|BUG-41]] |
+| T-3784 | 피커는 화살표 키를 받고, 바깥을 누르면 아무것도 고르지 않고 닫힌다 | [[defects#BUG-41\|BUG-41]] |
 
 ^t-packages-editor-src-ui-popout-window-test-tsx
 
@@ -3699,7 +3699,7 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 | --- | --- | :---: |
 | T-2581 | 빈 파일은 편집기 화면의 새 다이어그램으로 열리고 아무것도 쓰지 않는다 | - |
 | T-3502 | 새 창으로 옮긴 탭은 그 창에 편집기의 CSS를 한 번만 넣는다 | - |
-| T-3787 | the diagram takes the focus when Obsidian gives it to the tab, and only then | [[defects#BUG-43\|BUG-43]] |
+| T-3787 | 다이어그램은 Obsidian이 탭에 포커스를 넘길 때만 포커스를 받는다 | [[defects#BUG-43\|BUG-43]] |
 | T-2582 | 편집은 2초 뒤 .ns.svg로 저장되고, 닫으면 그 파일을 알린다 | - |
 | T-2583 | 자동 저장을 꺼도 탭을 닫으면 저장한다 | - |
 | T-2584 | 제가 쓴 것은 바깥 변경이 아니고, 다른 변경은 깨끗한 탭을 다시 읽는다 | - |
@@ -3718,8 +3718,8 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 | T-3522 | 도움말 › 예제…는 탭에서 모달을 열고, 예제 열 개만 있고 환영은 없다 | - |
 | T-3690 | 04-obsidian-plugin 4: 다른 이름으로 저장은 %s 옆에 새 파일을 만들고 탭이 그 파일을 연다. 옛 파일에는 쓰지 않는다 | - |
 | T-3696 | 04-obsidian-plugin 4: %s(으)로 끝난 다른 이름으로 저장은 아무것도 쓰지 않고 실패를 알리지 않는다 | - |
-| T-3697 | BUG-44 · 04-obsidian-plugin 4: Save As with a name that is taken (%s) asks again with the reason, and leaves that file as it was | - |
-| T-3786 | Cancel after a taken name writes nothing and reports no failure | [[defects#BUG-44\|BUG-44]] |
+| T-3697 | BUG-44 · 04-obsidian-plugin 4: 이미 있는 이름(%s)으로 다른 이름으로 저장하면 까닭을 보이며 다시 묻고, 있던 파일은 그대로다 | - |
+| T-3786 | 이미 있는 이름을 적은 뒤 취소하면 아무것도 쓰지 않고 실패를 알리지 않는다 | [[defects#BUG-44\|BUG-44]] |
 | T-3691 | 자동 저장을 끄면 편집한 지 2초가 지나도 저장하지 않는다 | [[ux-decisions\|UX OB3]] |
 | T-3692 | 같은 탭에서 연 두 번째 파일에는 그 파일의 편집만 저장되고, 닫은 탭은 창 이동을 따라가지 않는다 | - |
 | T-3693 | 첫 예제를 쓰는 동안 고른 다른 예제가 그 자리를 대신하고, 파일에는 그 예제가 남는다 | [[01-requirements#^r-edit\|R-EDIT-25]] |
@@ -3833,11 +3833,11 @@ Obsidian에 넣는 편집기의 목록 (ADR-0033). Vitest · 테스트 5개.
 
 ### [단위] `apps/obsidian/src/styles.test.ts`
 
-The plugin's CSS against Obsidian's own look of a button (04-obsidian-plugin 5). Vitest + happy-dom · 테스트 1개.
+Obsidian의 기본 버튼 모양과 플러그인의 CSS (04-obsidian-plugin 5). Vitest + happy-dom · 테스트 1개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3785 | Obsidian’s grey is not behind the editor’s buttons, and their own backgrounds stay | [[defects#BUG-42\|BUG-42]] |
+| T-3785 | 편집기의 버튼 뒤에 Obsidian의 회색 배경이 없고, 버튼 자신의 배경은 그대로다 | [[defects#BUG-42\|BUG-42]] |
 
 ^t-apps-obsidian-src-styles-test-ts
 
