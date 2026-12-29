@@ -150,6 +150,32 @@ describe('auto save timer', () => {
     expect(saver.count()).toBe(2);
   });
 
+  it('T-3861 · BUG-45: held, it saves nothing; a change that waited is saved after the last release', async () => {
+    const clock = manualClock();
+    const saver = countingSave(() => 'saved');
+    const autosave = createAutosave(saver.save, autosaveDelay, clock);
+    autosave.changed();
+    const first = autosave.hold();
+    const second = autosave.hold();
+    clock.advance(autosaveDelay);
+    first();
+    first();
+    expect(autosave.isHeld()).toBe(true);
+    clock.advance(autosaveDelay);
+    expect(saver.count()).toBe(0);
+    second();
+    clock.advance(autosaveDelay - 1);
+    expect(saver.count()).toBe(0);
+    clock.advance(1);
+    await settle();
+    expect(saver.count()).toBe(1);
+    // Nothing changed while it was held: nothing to save.
+    autosave.hold()();
+    clock.advance(autosaveDelay);
+    await settle();
+    expect(saver.count()).toBe(1);
+  });
+
   it('T-0400: does not save after dispose', () => {
     const clock = manualClock();
     const saver = countingSave(() => 'saved');

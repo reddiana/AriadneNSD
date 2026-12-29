@@ -20,6 +20,7 @@ import { createOpening } from './opening';
 import { createPasteOpen } from './paste-open';
 import type { Places } from './places';
 import { createRecentFiles } from './recent-files';
+import { createRunningSaves } from './running-saves';
 import { createShareView } from './share-view';
 import type { ShellContext, ShellState, WebShellOptions } from './shell-context';
 import { createShellCommands } from './shell-commands';
@@ -84,6 +85,7 @@ export type WebShell = {
 export function createWebShell(options: WebShellOptions): WebShell {
   const { db, settings } = options;
   const untitledName = documentFileName('', shellMessage(options.locale, 'file.untitled'));
+  const saves = createRunningSaves();
   const state: ShellState = {
     editor: null,
     store: newStore(options.newKey(), untitledName, { kind: 'none' }),
@@ -95,6 +97,7 @@ export function createWebShell(options: WebShellOptions): WebShell {
     pendingNotice: null,
     isNextSaveToBrowser: false,
     autosave: createAutosave(autosaveOnce, autosaveDelay, options.clock),
+    saves,
   };
   const translate: ShellContext['text'] = (key, values) => shellMessage(state.locale, key, values);
   const ctx: ShellContext = {
@@ -127,8 +130,8 @@ export function createWebShell(options: WebShellOptions): WebShell {
     remember: (entry) => recentFiles.remember(entry),
   });
   const browserDocuments = createBrowserDocuments(ctx, {
-    openText: (fileText, knownKey, name, origin) =>
-      opening.openText(fileText, knownKey, name, origin),
+    openText: (...args) => opening.openText(...args),
+    savesEnded: (key) => opening.savesEnded(key),
     newStore,
     remember: (entry) => recentFiles.remember(entry),
     registerRecent: () => {
@@ -179,6 +182,7 @@ export function createWebShell(options: WebShellOptions): WebShell {
   const recentFiles = createRecentFiles(ctx, {
     registerCommand: commands.registerCommand,
     openText: opening.openText,
+    savesEnded: opening.savesEnded,
     openBrowserDocument: browserDocuments.openBrowserDocument,
     clearRecent: clearData.clearRecent,
   });
@@ -191,8 +195,11 @@ export function createWebShell(options: WebShellOptions): WebShell {
         untitledName,
         newKey: options.newKey,
         written: (written) => {
-          void status.onWritten(written, state.store === store);
+          saves.wrote(written.key, written.svg);
+          // Opening the document waits for this too: until then its old backup is still there.
+          saves.started(written.key, status.onWritten(written, state.store === store));
         },
+        saving: saves.started,
         downloading: noticeDownloadOnce,
         askDownloadName: (suggested) =>
           state.editor === null
@@ -253,7 +260,10 @@ export function createWebShell(options: WebShellOptions): WebShell {
     if (last === undefined) {
       return;
     }
-    const isRestoring = await opening.askRestore(last.name);
+    const inBrowser = last.handle === undefined ? await db.document(last.key) : undefined;
+    // A browser document may have been renamed since the backup was written (BUG-47).
+    const name = inBrowser?.name ?? last.name;
+    const isRestoring = await opening.askRestore(name);
     if (isRestoring !== true) {
       // Without an answer the backup stays, and is asked about next time.
       if (isRestoring === false) {
@@ -264,7 +274,6 @@ export function createWebShell(options: WebShellOptions): WebShell {
     const copy = state.recent.find(
       (entry) => entry.key === last.key && entry.source.kind === 'copy',
     );
-    const inBrowser = await db.document(last.key);
     const origin: StoreOrigin =
       last.handle !== undefined
         ? { kind: 'handle', handle: last.handle }
@@ -273,7 +282,7 @@ export function createWebShell(options: WebShellOptions): WebShell {
           : copy?.source.kind === 'copy'
             ? { kind: 'copy', text: copy.source.text }
             : { kind: 'none' };
-    await opening.switchTo(newStore(last.key, last.name, origin), null, last.snapshot, 'keep');
+    await opening.switchTo(newStore(last.key, name, origin), null, last.snapshot, 'keep');
   }
 
   return {

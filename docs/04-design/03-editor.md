@@ -601,6 +601,7 @@ interface DocumentStore {
   read(): Promise<string>;                       // .ns.svg 문자열
   write(svg: string): Promise<WriteResult>;      // 원래 자리에. 못 쓰면 셸이 내려받기 등으로 대신한다
   writeAs(svg: string, suggestedName: string): Promise<WriteResult>;
+  saving?(ended: Promise<void>): void;                       // save()를 시작함. 끝나면 ended (6.3)
 }
 type WriteResult = { ok: true; name: string } | { ok: false; reason: 'cancelled' | 'denied' | 'failed'; detail?: string; message?: Message };  // message: 셸의 문장 (브라우저의 저장 공간이 모자람). 있으면 editor의 일반 알림 대신 보인다
 
@@ -783,6 +784,9 @@ sequenceDiagram
 - 웹의 자동 저장: `dirty`가 켜진 뒤 2초 동안 더 바뀌지 않으면 `save()`. 저장하는 사이에 또 바뀌면 끝난 뒤 다시 2초를 기다립니다 → [[06-web#2. 로컬 백업과 자동 저장]]
 - 웹의 로컬 백업: `revision`이 바뀌면 0.5초 안의 것을 모아 `snapshot()`을 IndexedDB에 씁니다. `save()`가 성공하면 그 칸을 삭제합니다.
 - 저장하는 사이에 다른 문서를 열 수 있습니다. 저장할 내용을 만드는 동안(처음에는 글꼴도 받음) 기다리기 때문입니다. 그래서 `save()` · 다른 이름으로 저장은 기다리기 전에 문서와 그 `DocumentStore`를 함께 잡아, 끝까지 그 문서를 그 자리에 씁니다. 저장됨이 되는 것도 그 문서뿐이고, 새로 연 문서의 상태는 그대로입니다. 같은 `DocumentStore`에 새 내용을 다시 열었으면(바깥에서 바뀐 파일) 앞의 내용은 쓰지 않습니다(`cancelled`) → [[defects#BUG-27|BUG-27]]
+- `save()`가 도는 동안에는 저장하고 있는 내용과 다른 것이 모두 `dirty`입니다. 실행 취소로 마지막에 저장한 상태까지 돌아가도 그렇습니다. 파일이 곧 취소한 편집을 담기 때문입니다 → [[defects#BUG-46|BUG-46]]
+- `save()`를 시작하면 `DocumentStore.saving(ended)`로 셸에 알립니다(다른 이름으로 저장은 아님). 셸은 같은 문서를 다시 열기 전에 그 저장이 끝나기를 기다립니다 → [[defects#BUG-45|BUG-45]]
+- 떠난 문서의 저장이 실패하면 새로 연 문서 위에 알리지 않고 로그만 남깁니다. 저장되지 않은 편집이 있다는 것은 떠날 때 셸이 이미 알렸습니다. 저장할 곳을 물은 저장(다른 이름으로 저장, 새 문서의 첫 저장)이면 그 문서의 이름을 넣어 알립니다("“이름”을(를) 저장하지 못했습니다.") → [[defects#BUG-48|BUG-48]]
 - 복원: 셸이 시작할 때 로컬 백업 칸을 찾으면 묻고, 복원하기로 하면 `open({ store, text, restored })`로 엽니다. 그 문서는 `dirty`로 열립니다. 답이 없으면(`confirm`이 `null`) 로컬 백업을 지우지 않습니다.
 - 로컬 백업이 `serialize()`가 아니라 `snapshot()`을 쓰는 이유: 저장 텍스트는 서브셋 글꼴을 만들어 넣어 무겁고([[02-layout#2.2 서브셋 글꼴의 크기]]), 로컬 백업은 편집할 때마다 씁니다.
 

@@ -73,6 +73,12 @@ export type Autosave = {
   readonly stop: () => void;
   readonly resume: () => void;
   readonly isStopped: () => boolean;
+  /**
+   * No save starts until the returned function is called, once for each `hold` (the document is
+   * being opened again, BUG-45). A change that waited or came meanwhile then waits `delay` ms anew.
+   */
+  readonly hold: () => () => void;
+  readonly isHeld: () => boolean;
   readonly dispose: () => void;
 };
 
@@ -90,6 +96,9 @@ export function createAutosave(
   let isSaving = false;
   let isChangedWhileSaving = false;
   let isDisposed = false;
+  let holds = 0;
+  let isChangedWhileHeld = false;
+  const isHeld = (): boolean => holds > 0;
   // Read after an `await`: `changed` or `stop` may have been called while saving.
   const shouldSaveAgain = (): boolean => isChangedWhileSaving && !isDisposed && !isStopped;
   const run = async (): Promise<void> => {
@@ -106,6 +115,10 @@ export function createAutosave(
       timer.cancel();
       return;
     }
+    if (isHeld() && (outcome === 'skipped' || shouldSaveAgain())) {
+      isChangedWhileHeld = true;
+      return;
+    }
     if (shouldSaveAgain()) {
       timer.poke();
     }
@@ -117,17 +130,42 @@ export function createAutosave(
     delay,
     clock,
   );
+  const changed = (): void => {
+    if (isStopped || isDisposed) {
+      return;
+    }
+    if (isSaving) {
+      isChangedWhileSaving = true;
+      return;
+    }
+    if (isHeld()) {
+      isChangedWhileHeld = true;
+      return;
+    }
+    timer.poke();
+  };
   return {
-    changed() {
-      if (isStopped || isDisposed) {
-        return;
+    changed,
+    hold() {
+      if (timer.isPending()) {
+        timer.cancel();
+        isChangedWhileHeld = true;
       }
-      if (isSaving) {
-        isChangedWhileSaving = true;
-        return;
-      }
-      timer.poke();
+      holds += 1;
+      let isReleased = false;
+      return () => {
+        if (isReleased) {
+          return;
+        }
+        isReleased = true;
+        holds -= 1;
+        if (holds === 0 && isChangedWhileHeld) {
+          isChangedWhileHeld = false;
+          changed();
+        }
+      };
     },
+    isHeld,
     stop() {
       isStopped = true;
       timer.cancel();

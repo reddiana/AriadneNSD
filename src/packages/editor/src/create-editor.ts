@@ -391,10 +391,28 @@ export function createEditor(options: EditorOptions): EditorHandle {
     const source = saveSource();
     return { svg: await serializeDocument(source, fonts), doc: source.doc };
   };
-  const tellWrite = (result: WriteResult, isQuiet: boolean): void => {
+  /**
+   * `leftName`: the document that was saved, when another one is on the screen now. `isAsked`: the
+   * user was asked where to save it.
+   */
+  const tellWrite = (
+    result: WriteResult,
+    how: 'save' | 'saveAs',
+    leftName: string | null,
+    isAsked: boolean,
+  ): void => {
     if (result.ok) {
-      if (!isQuiet) {
+      if (how === 'saveAs') {
         session.notify({ key: 'notice.saved', params: { name: result.name } });
+      }
+      return;
+    }
+    if (result.reason !== 'cancelled' && leftName !== null) {
+      // The general notice would be read as being about the document open now (BUG-48). The shell
+      // said on leaving that the edits are not in the file, so only an answer to "where" has news.
+      log(`Saving ${leftName} failed after it was left: ${result.reason}`, result.detail);
+      if (isAsked) {
+        session.notify({ key: 'warning.saveFailedLeft', params: { name: leftName } });
       }
       return;
     }
@@ -422,27 +440,38 @@ export function createEditor(options: EditorOptions): EditorHandle {
   const writeShown = async (how: 'save' | 'saveAs'): Promise<WriteResult> => {
     const target = store;
     const shown = shownCount;
-    const saved = await serialize();
-    if (shown !== shownCount && target === store) {
-      // The same place shows a newer content (changed outside): the old one must not replace it.
-      return { ok: false, reason: 'cancelled', detail: 'the document was replaced' };
+    const { name } = target;
+    const isAsked = how === 'saveAs' || target.kind === 'new';
+    const endSaving = how === 'save' ? session.startSaving(session.state.doc) : () => undefined;
+    try {
+      const saved = await serialize();
+      if (shown !== shownCount && target === store) {
+        // The same place shows a newer content (changed outside): the old one must not replace it.
+        return { ok: false, reason: 'cancelled', detail: 'the document was replaced' };
+      }
+      const result = await (how === 'save'
+        ? target.write(saved.svg)
+        : target.writeAs(saved.svg, name));
+      // A copy of a view-only document leaves its mark alone, unless it became editable meanwhile.
+      if (result.ok && shown === shownCount && (how === 'save' || !session.state.readOnly)) {
+        session.markSaved(saved.doc);
+      }
+      tellWrite(result, how, target === store ? null : name, isAsked);
+      emitStatus();
+      return result;
+    } finally {
+      endSaving();
     }
-    const result = await (how === 'save'
-      ? target.write(saved.svg)
-      : target.writeAs(saved.svg, target.name));
-    // A copy of a view-only document leaves its mark alone, unless it became editable meanwhile.
-    if (result.ok && shown === shownCount && (how === 'save' || !session.state.readOnly)) {
-      session.markSaved(saved.doc);
-    }
-    tellWrite(result, how === 'save');
-    emitStatus();
-    return result;
   };
   const save = async (): Promise<WriteResult> => {
     if (session.state.readOnly) {
       return { ok: false, reason: 'denied', detail: 'view only' };
     }
-    return writeShown('save');
+    const target = store;
+    const saving = writeShown('save');
+    const over = (): void => undefined;
+    target.saving?.(saving.then(over, over));
+    return saving;
   };
   const saveAs = (): Promise<WriteResult> => writeShown('saveAs');
 

@@ -276,6 +276,7 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'warning.saveDenied': 'Speichern nicht möglich: Zugriff verweigert.',
   'warning.saveFailed':
     'Speichern nicht möglich. Das Dokument ist noch da; versuchen Sie es erneut.',
+  'warning.saveFailedLeft': '„{name}“ konnte nicht gespeichert werden.',
   'warning.openNoModel':
     'Diese Datei enthält kein AriadneNSD-Modell und lässt sich daher nicht bearbeiten.',
   'warning.drawingEdited':

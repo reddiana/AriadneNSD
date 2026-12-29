@@ -1448,6 +1448,12 @@ function countingDb() {
       control.puts += 1;
       return control.result === 'ok' ? base.putDocument(document) : control.result;
     },
+    updateDocument: async (document) => {
+      control.puts += 1;
+      return control.result === 'ok'
+        ? base.updateDocument(document)
+        : { result: control.result, name: document.name };
+    },
   };
   return { db, control };
 }

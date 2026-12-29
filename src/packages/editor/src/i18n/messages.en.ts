@@ -271,6 +271,7 @@ export const english = {
   'notice.saved': 'Saved as {name}.',
   'warning.saveDenied': 'Could not save: permission was denied.',
   'warning.saveFailed': 'Could not save. The document is still here; try again.',
+  'warning.saveFailedLeft': 'Could not save “{name}”.',
   'warning.openNoModel': 'This file has no AriadneNSD model, so it cannot be edited.',
   'warning.drawingEdited':
     'The drawing in “{name}” was changed by another tool and may not match the model. The editor shows the model. Saving draws the picture again from the model, so the changes made only to the drawing are lost.',

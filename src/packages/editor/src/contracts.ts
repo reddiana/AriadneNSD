@@ -23,6 +23,12 @@ export interface DocumentStore {
   /** Writes to the original place. If it cannot, the shell does something else (download). */
   write(svg: string): Promise<WriteResult>;
   writeAs(svg: string, suggestedName: string): Promise<WriteResult>;
+  /**
+   * Addition: the editor began to save the document to its own place (not "Save As"). `ended`
+   * resolves when that save is over, however it went. Making the file takes a while before
+   * `write` is called, and the shell must not open the same document meanwhile (BUG-45).
+   */
+  saving?(ended: Promise<void>): void;
 }
 
 /** The result of a write. The user closing the save dialog (`cancelled`) is not an error. */

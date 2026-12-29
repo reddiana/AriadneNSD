@@ -46,6 +46,13 @@ export type BrowserDb = {
   readonly document: (key: string) => Promise<BrowserDocument | undefined>;
   /** Adds or replaces a document. Unlike the other writes it says how it went (a full quota). */
   readonly putDocument: (document: BrowserDocument) => Promise<PutResult>;
+  /**
+   * Adds a document, or replaces all of it but its name, in one step: another tab may have
+   * renamed it (BUG-47). `name`: the one it has now.
+   */
+  readonly updateDocument: (
+    document: BrowserDocument,
+  ) => Promise<{ readonly result: PutResult; readonly name: string }>;
   /** Changes only the name, in one step, so a save at the same time keeps its text. */
   readonly renameDocument: (key: string, name: string) => Promise<PutResult | 'missing'>;
   readonly deleteDocument: (key: string) => Promise<void>;
@@ -123,6 +130,23 @@ export async function openBrowserDb(onError: (detail: string) => void): Promise<
         return isQuotaError(error) ? 'full' : 'failed';
       }
     },
+    updateDocument: async (document) => {
+      let { name } = document;
+      try {
+        await commit(database, documentStore, (objects) => {
+          const reading = objects.get(document.key);
+          reading.onsuccess = () => {
+            const before = reading.result as BrowserDocument | undefined;
+            name = before?.name ?? name;
+            objects.put({ ...document, name });
+          };
+        });
+        return { result: 'ok', name };
+      } catch (error) {
+        onError(`IndexedDB write document failed: ${String(error)}`);
+        return { result: isQuotaError(error) ? 'full' : 'failed', name };
+      }
+    },
     renameDocument: async (key, name) => {
       let result = 'missing' as 'ok' | 'missing';
       try {
@@ -195,6 +219,11 @@ export function memoryDb(): BrowserDb {
     putDocument: (document) => {
       documents.set(document.key, document);
       return Promise.resolve('ok');
+    },
+    updateDocument: (document) => {
+      const name = documents.get(document.key)?.name ?? document.name;
+      documents.set(document.key, { ...document, name });
+      return Promise.resolve({ result: 'ok', name });
     },
     renameDocument: (key, name) => {
       const document = documents.get(key);

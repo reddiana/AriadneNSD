@@ -96,6 +96,7 @@ const editorNotices = [
   'warning.openedAgain -> warn',
   'warning.saveDenied -> warn',
   'warning.saveFailed -> warn',
+  'warning.saveFailedLeft -> warn',
   '{ code: step.reason } (commands/cursor-commands.ts) -> warn',
 ];
 

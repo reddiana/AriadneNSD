@@ -12,6 +12,7 @@ import type { RecentFile } from '../storage/recent-files';
 import type { WebSettings } from '../storage/settings-store';
 import type { ShellMessageKey } from './messages';
 import type { Notices } from './notices';
+import type { RunningSaves } from './running-saves';
 import type { Channel } from './tab-lock';
 import type { Autosave, Clock } from './timers';
 
@@ -87,6 +88,8 @@ export type ShellState = {
   /** US1 "Save in Browser": the next save goes to this browser without the modal. */
   isNextSaveToBrowser: boolean;
   autosave: Autosave;
+  /** The saves of every document of this page that are still running (BUG-45). */
+  readonly saves: RunningSaves;
 };
 
 export type ShellContext = {
