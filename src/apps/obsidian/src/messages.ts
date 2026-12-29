@@ -13,7 +13,7 @@ const english = {
     'AriadneNSD: {name} changed outside this tab while you were editing. Saving here will replace that change.',
   saveAsTitle: 'Save As',
   saveAsName: 'File name:',
-  nameTaken: 'Not saved: {name} already exists. Choose another name.',
+  nameTaken: '{name} already exists. Choose another name.',
   examplePlace:
     '{name} already has a drawing. Where should “{example}” open? Replacing removes the current drawing.',
   exampleReplace: 'Replace This Drawing',
@@ -37,7 +37,7 @@ const catalogs: Readonly<Record<Locale, Readonly<Record<ShellMessageKey, string>
       'AriadneNSD: 편집하는 동안 {name}이(가) 이 탭 밖에서 바뀌었습니다. 여기서 저장하면 그 변경을 덮어씁니다.',
     saveAsTitle: '다른 이름으로 저장',
     saveAsName: '파일 이름:',
-    nameTaken: '저장하지 않았습니다. 같은 이름의 파일이 이미 있습니다: {name}',
+    nameTaken: '같은 이름의 파일이 이미 있습니다: {name}',
     examplePlace:
       '{name}에 그린 것이 있습니다. "{example}"을(를) 어디에 열까요? 바꾸면 지금 그림은 없어집니다.',
     exampleReplace: '이 그림 바꾸기',
@@ -56,7 +56,7 @@ const catalogs: Readonly<Record<Locale, Readonly<Record<ShellMessageKey, string>
       'AriadneNSD: {name} wurde außerhalb dieses Tabs geändert, während du bearbeitet hast. Speichern hier überschreibt diese Änderung.',
     saveAsTitle: 'Speichern unter',
     saveAsName: 'Dateiname:',
-    nameTaken: 'Nicht gespeichert: {name} existiert bereits. Wähle einen anderen Namen.',
+    nameTaken: '{name} existiert bereits. Wähle einen anderen Namen.',
     examplePlace:
       '{name} enthält schon eine Zeichnung. Wo soll „{example}“ geöffnet werden? Beim Ersetzen geht die jetzige Zeichnung verloren.',
     exampleReplace: 'Diese Zeichnung ersetzen',

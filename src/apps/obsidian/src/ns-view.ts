@@ -30,7 +30,7 @@ import { shellText } from './messages';
 import { withNsSuffix } from './paths';
 import { pluginVersion } from './plugin-version';
 import { keepInTopLayer } from './top-layer';
-import type { SaveAsRefusal, VaultDocumentStore } from './vault-document-store';
+import type { VaultDocumentStore } from './vault-document-store';
 import { createVaultDocumentStore } from './vault-document-store';
 import { ViewApp } from './view-app';
 
@@ -351,25 +351,34 @@ export class NsDiagramView extends FileView {
     }
   }
 
-  /** File › Save As: a new file next to this one, then this tab shows it. */
+  /**
+   * File › Save As: a new file next to this one, then this tab shows it. A name that is taken is
+   * asked again, with the reason above the field and the name still in it (BUG-44).
+   */
   private async saveAs(
     handle: EditorHandle,
     text: string,
     suggestedName: string,
-  ): Promise<string | SaveAsRefusal | null> {
+  ): Promise<string | null> {
     const locale = this.services.locale();
-    const answer = await handle.prompt(shellText(locale, 'saveAsName'), suggestedName, {
-      title: shellText(locale, 'saveAsTitle'),
-    });
-    if (answer === null || answer.trim() === '') {
-      return null;
-    }
-    const name = withNsSuffix(answer.trim());
+    const title = shellText(locale, 'saveAsTitle');
     const folder = this.file?.parent?.path ?? '';
-    const path = normalizePath(folder === '' || folder === '/' ? name : `${folder}/${name}`);
-    // Asked of the disk, not of the vault's list: on Windows and macOS `A` is taken by `a`.
-    if (await this.app.vault.adapter.exists(path)) {
-      return { refusal: shellText(locale, 'nameTaken', { name }) };
+    let question = shellText(locale, 'saveAsName');
+    let typed = suggestedName;
+    let path: string;
+    for (;;) {
+      const answer = await handle.prompt(question, typed, { title });
+      if (answer === null || answer.trim() === '') {
+        return null;
+      }
+      typed = withNsSuffix(answer.trim());
+      path = normalizePath(folder === '' || folder === '/' ? typed : `${folder}/${typed}`);
+      // Asked of the disk, not of the vault's list: on Windows and macOS `A` is taken by `a`.
+      if (!(await this.app.vault.adapter.exists(path))) {
+        break;
+      }
+      const taken = shellText(locale, 'nameTaken', { name: typed });
+      question = `${taken}\n${shellText(locale, 'saveAsName')}`;
     }
     const created = await this.app.vault.create(path, text);
     // After the editor has taken the result: the tab moves to the new file.

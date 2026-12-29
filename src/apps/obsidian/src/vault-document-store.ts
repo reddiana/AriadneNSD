@@ -1,9 +1,6 @@
 // The editor's `DocumentStore` on a vault file (04-obsidian-plugin 4, ADR-0031).
 import type { DocumentStore, WriteResult } from '@ariadne-nsd/editor';
 
-/** Save As was not done, for a reason the user should read (the name is taken). */
-export type SaveAsRefusal = { readonly refusal: string };
-
 /** What the store needs from Obsidian for one file. Errors are thrown; the store turns them into values. */
 export type VaultFilePort = {
   /** The file's name as shown (`a.ns.svg`). Changes when the file is renamed. */
@@ -12,10 +9,9 @@ export type VaultFilePort = {
   readonly write: (text: string) => Promise<void>;
   /**
    * Save As: asks for a name (starting from `suggestedName`), writes a new file next to this one
-   * and moves the tab to it. Resolves the new file's name, `null` when the user cancels, or why
-   * nothing was written, in words for the user.
+   * and moves the tab to it. Resolves the new file's name, or `null` when the user cancels.
    */
-  readonly writeAs: (text: string, suggestedName: string) => Promise<string | SaveAsRefusal | null>;
+  readonly writeAs: (text: string, suggestedName: string) => Promise<string | null>;
 };
 
 /** A `DocumentStore` that also says what it wrote last, to tell its own writes from others'. */
@@ -57,10 +53,6 @@ export function createVaultDocumentStore(port: VaultFilePort): VaultDocumentStor
         const name = await port.writeAs(svg, suggestedName);
         if (name === null) {
           return { ok: false, reason: 'cancelled' };
-        }
-        if (typeof name !== 'string') {
-          // `message` is what the editor shows; `detail` goes only to the log (BUG-44).
-          return { ok: false, reason: 'failed', detail: name.refusal, message: name.refusal };
         }
         lastText = svg;
         return { ok: true, name };

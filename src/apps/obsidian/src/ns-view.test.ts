@@ -492,28 +492,46 @@ describe('Save As, saving and reopening in the NS diagram tab (04-obsidian-plugi
   );
 
   it.each(['taken', 'TAKEN'])(
-    'T-3697 · BUG-44 · 04-obsidian-plugin 4: Save As with a name that is taken (%s) says so and leaves that file as it was',
-    async (answer) => {
+    'T-3697 · BUG-44 · 04-obsidian-plugin 4: Save As with a name that is taken (%s) asks again with the reason, and leaves that file as it was',
+    async (taken) => {
       const { view, viewFile, vault, leaf } = await editedTab('d/flow.ns.svg');
       vault.add('d/taken.ns.svg', 'kept');
-      expect(view.handle?.chromeState().notice?.level).not.toBe('warn');
-      await saveAs(view, answer);
-      await vi.waitFor(
-        () => {
-          expect(view.handle?.chromeState().notice?.level).toBe('warn');
-        },
-        { timeout: 4000 },
-      );
-      expect(view.handle?.chromeState().notice?.message).toBe(
-        `Not saved: ${answer}.ns.svg already exists. Choose another name.`,
+      await saveAs(view, taken);
+      const dialog = () => view.handle?.chromeState().dialog;
+      await vi.waitFor(() => {
+        expect(dialog()?.input).toBe(`${taken}.ns.svg`);
+      });
+      expect(dialog()?.message).toBe(
+        `${taken}.ns.svg already exists. Choose another name.\nFile name:`,
       );
       expect(vault.writes).toEqual([]);
+      dialog()?.answer('free');
+      await vi.waitFor(() => {
+        expect(leaf.opened).toEqual([vault.files.get('d/free.ns.svg')]);
+      });
+      expect(vault.writes.map((write) => write.path)).toEqual(['d/free.ns.svg']);
       expect(vault.texts.get('d/taken.ns.svg')).toBe('kept');
-      expect(leaf.opened).toEqual([]);
-      expect(view.handle?.status().dirty).toBe(true);
       await view.onUnloadFile(viewFile);
     },
   );
+
+  it('T-3786 · BUG-44: Cancel after a taken name writes nothing and reports no failure', async () => {
+    const { view, viewFile, vault, leaf } = await editedTab('d/flow.ns.svg');
+    vault.add('d/taken.ns.svg', 'kept');
+    const notice = view.handle?.chromeState().notice;
+    await saveAs(view, 'taken');
+    await vi.waitFor(() => {
+      expect(view.handle?.chromeState().dialog?.input).toBe('taken.ns.svg');
+    });
+    view.handle?.chromeState().dialog?.answer(null);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(view.handle?.chromeState().dialog).toBeNull();
+    expect(view.handle?.chromeState().notice).toEqual(notice);
+    expect(vault.writes).toEqual([]);
+    expect(leaf.opened).toEqual([]);
+    expect(view.handle?.status().dirty).toBe(true);
+    await view.onUnloadFile(viewFile);
+  });
 
   it('T-3691 · UX OB3: with auto save off, an edit is not saved 2 s later', async () => {
     const { view, viewFile, vault } = setUp('', { [settingIds.autoSave]: false });

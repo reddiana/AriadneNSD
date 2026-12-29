@@ -381,5 +381,5 @@ updated: 2026-12-29
 
 - **찾은 사람:** Claude(2026-12-27, 테스트 정비에서 결함 후보로 찾음). 2026-12-29에 Obsidian 1.16.2에서 재현했습니다. 있던 파일을 덮어쓰지는 않았습니다
 - **원인:** 볼트의 `DocumentStore`가 까닭을 화면에 보이는 `message`가 아니라 로그에만 남는 `detail`에 넣었습니다. 대소문자만 다른 이름은 볼트의 목록에서 찾지 못해, Windows에서 파일을 만들다 실패했습니다
-- **고친 곳:** 까닭을 `message`로도 돌려줍니다(`apps/obsidian/src/vault-document-store.ts`). 이름이 있는지는 디스크에 묻습니다(`ns-view.ts`의 `saveAs`)
-- **회귀 테스트:** T-3697 (통합, `apps/obsidian/src/ns-view.test.ts`), T-3786 (단위, `apps/obsidian/src/stores.test.ts`)
+- **고친 곳:** 이름 창이 까닭을 보이고 적은 이름을 그대로 둔 채 다시 묻습니다. 이름이 있는지는 디스크에 묻습니다(`apps/obsidian/src/ns-view.ts`의 `saveAs`). 처음에는 까닭을 상태 표시줄에 알렸으나, 눈에 띄지 않아 메인테이너가 2026-12-29에 이름 창으로 정했습니다
+- **회귀 테스트:** T-3697, T-3786 (통합, `apps/obsidian/src/ns-view.test.ts`)

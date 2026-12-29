@@ -21,12 +21,12 @@ status: 생성됨
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 394 | - | 431 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 102 | 215 | - | 340 |
 | [[#5. 파일\|파일]] | 16 | 236 | 328 | - | 580 |
-| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 27 | 39 | - | 66 |
+| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 28 | 38 | - | 66 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 26 | - | 26 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 211 | - | 213 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 436 | 1783 | 5 | 2312 |
+| 합계 | 88 | 437 | 1782 | 5 | 2312 |
 
 ## 읽는 법
 
@@ -3693,7 +3693,7 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 
 ### [통합] `apps/obsidian/src/ns-view.test.ts`
 
-가짜 Obsidian(src/testing/fake-obsidian.ts)과 진짜 편집기 · 글꼴로 본 NS 다이어그램 탭. Vitest + happy-dom · 테스트 27개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-25]].
+가짜 Obsidian(src/testing/fake-obsidian.ts)과 진짜 편집기 · 글꼴로 본 NS 다이어그램 탭. Vitest + happy-dom · 테스트 28개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-25]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3718,7 +3718,8 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 | T-3522 | 도움말 › 예제…는 탭에서 모달을 열고, 예제 열 개만 있고 환영은 없다 | - |
 | T-3690 | 04-obsidian-plugin 4: 다른 이름으로 저장은 %s 옆에 새 파일을 만들고 탭이 그 파일을 연다. 옛 파일에는 쓰지 않는다 | - |
 | T-3696 | 04-obsidian-plugin 4: %s(으)로 끝난 다른 이름으로 저장은 아무것도 쓰지 않고 실패를 알리지 않는다 | - |
-| T-3697 | BUG-44 · 04-obsidian-plugin 4: Save As with a name that is taken (%s) says so and leaves that file as it was | - |
+| T-3697 | BUG-44 · 04-obsidian-plugin 4: Save As with a name that is taken (%s) asks again with the reason, and leaves that file as it was | - |
+| T-3786 | Cancel after a taken name writes nothing and reports no failure | [[defects#BUG-44\|BUG-44]] |
 | T-3691 | 자동 저장을 끄면 편집한 지 2초가 지나도 저장하지 않는다 | [[ux-decisions\|UX OB3]] |
 | T-3692 | 같은 탭에서 연 두 번째 파일에는 그 파일의 편집만 저장되고, 닫은 탭은 창 이동을 따라가지 않는다 | - |
 | T-3693 | 첫 예제를 쓰는 동안 고른 다른 예제가 그 자리를 대신하고, 파일에는 그 예제가 남는다 | [[01-requirements#^r-edit\|R-EDIT-25]] |
@@ -3817,7 +3818,7 @@ Obsidian에 넣는 편집기의 목록 (ADR-0033). Vitest · 테스트 5개.
 
 ### [단위] `apps/obsidian/src/stores.test.ts`
 
-플러그인 데이터의 설정 (ADR-0031) · 볼트 파일의 문서 저장소 (04-obsidian-plugin 4) · 넣기를 기다리는 새 다이어그램 (R-OBS-01, 04-obsidian-plugin 2). Vitest · 테스트 7개. 파일 전체가 확인하는 것: [[01-requirements#^r-obs|R-OBS-01]].
+플러그인 데이터의 설정 (ADR-0031) · 볼트 파일의 문서 저장소 (04-obsidian-plugin 4) · 넣기를 기다리는 새 다이어그램 (R-OBS-01, 04-obsidian-plugin 2). Vitest · 테스트 6개. 파일 전체가 확인하는 것: [[01-requirements#^r-obs|R-OBS-01]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3825,7 +3826,6 @@ Obsidian에 넣는 편집기의 목록 (ADR-0033). Vitest · 테스트 5개.
 | T-2565 | 바뀐 값은 저장되고 알려진다. 같은 값은 아니다 | - |
 | T-2566 | 제자리에 쓰고 제가 쓴 텍스트를 기억한다 | - |
 | T-2567 | 쓰기 실패는 값으로 돌려주고, 취소한 다른 이름으로 저장은 오류가 아니다 | - |
-| T-3786 | a refused Save As carries its reason to the user, and is not remembered as written | [[defects#BUG-44\|BUG-44]] |
 | T-2568 | 그린 다이어그램은 한 번 넣고, 빈 것은 지운다 | - |
 | T-2569 | 파일 탐색기에서 만든 새 다이어그램은 어디에도 넣지 않는다 (R-OBS-08) | - |
 
