@@ -1,0 +1,291 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="676" height="588" viewBox="0 0 676 588">
+  <metadata>
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="b33fb510881a5a27d0bd107060ac9db1c23064b51a0510b11c6c704cfda34637"><![CDATA[
+{
+  "format": "ariadne-nsd",
+  "version": 5,
+  "settings": {
+    "textKind": "python",
+    "theme": "default",
+    "headStyle": "title",
+    "locale": "ko"
+  },
+  "diagrams": [
+    {
+      "id": "d1",
+      "head": {
+        "kind": "event",
+        "text": "main()"
+      },
+      "body": [
+        {
+          "id": "b1",
+          "kind": "process",
+          "text": "global path, visited"
+        },
+        {
+          "id": "b2",
+          "kind": "process",
+          "text": "path, visited = [], set()"
+        },
+        {
+          "id": "b3",
+          "kind": "process",
+          "text": "maze = read_maze()"
+        },
+        {
+          "id": "b4",
+          "kind": "call",
+          "target": {
+            "kind": "local",
+            "diagram": "d2"
+          },
+          "args": "maze, maze.entrance",
+          "result": "found"
+        },
+        {
+          "id": "b5",
+          "kind": "if",
+          "text": "found",
+          "yes": {
+            "id": "r1",
+            "body": [
+              {
+                "id": "b6",
+                "kind": "process",
+                "text": "draw_thread(path)"
+              }
+            ]
+          },
+          "no": {
+            "id": "r2",
+            "body": [
+              {
+                "id": "b7",
+                "kind": "process",
+                "text": "print(\"출구 없음\")"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "head": {
+        "kind": "method",
+        "text": "solve(maze, p)"
+      },
+      "body": [
+        {
+          "id": "b8",
+          "kind": "if",
+          "text": "p == maze.exit",
+          "yes": {
+            "id": "r3",
+            "body": [
+              {
+                "id": "b9",
+                "kind": "process",
+                "text": "path.append(p)"
+              },
+              {
+                "id": "b10",
+                "kind": "exit",
+                "text": "return True"
+              }
+            ]
+          },
+          "no": {
+            "id": "r4",
+            "body": [
+              {
+                "id": "b11",
+                "kind": "process",
+                "text": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "b12",
+          "kind": "if",
+          "text": "maze.wall(p) or p in visited",
+          "yes": {
+            "id": "r5",
+            "body": [
+              {
+                "id": "b13",
+                "kind": "exit",
+                "text": "return False"
+              }
+            ]
+          },
+          "no": {
+            "id": "r6",
+            "body": [
+              {
+                "id": "b14",
+                "kind": "process",
+                "text": ""
+              }
+            ]
+          }
+        },
+        {
+          "id": "b15",
+          "kind": "process",
+          "text": "visited.add(p)"
+        },
+        {
+          "id": "b16",
+          "kind": "process",
+          "text": "# 실을 푼다\npath.append(p)"
+        },
+        {
+          "id": "b17",
+          "kind": "while",
+          "text": "for d in (N, E, S, W)",
+          "body": [
+            {
+              "id": "b18",
+              "kind": "call",
+              "target": {
+                "kind": "local",
+                "diagram": "d2"
+              },
+              "args": "maze, p + d",
+              "result": "ok"
+            },
+            {
+              "id": "b19",
+              "kind": "if",
+              "text": "ok",
+              "yes": {
+                "id": "r7",
+                "body": [
+                  {
+                    "id": "b20",
+                    "kind": "exit",
+                    "text": "return True"
+                  }
+                ]
+              },
+              "no": {
+                "id": "r8",
+                "body": [
+                  {
+                    "id": "b21",
+                    "kind": "process",
+                    "text": ""
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b22",
+          "kind": "process",
+          "text": "# 실을 감는다\npath.pop()"
+        },
+        {
+          "id": "b23",
+          "kind": "process",
+          "text": "return False"
+        }
+      ]
+    }
+  ],
+  "view": {
+    "folded": [],
+    "opened": [],
+    "bands": true,
+    "resultSymbol": "←"
+  }
+}
+    ]]></ans:document>
+  </metadata>
+  <style>
+    @font-face { font-family: "AriadneNSD Mono"; src: url(data:font/woff;base64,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); }
+  </style>
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">main()</tspan></text>
+<path d="M24 64 L292 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="24" y="64" width="268" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">global</tspan> path, visited</text>
+<rect x="24" y="96" width="268" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">path, visited = [], set()</text>
+<rect x="24" y="128" width="268" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">maze = read_maze()</text>
+<rect x="24" y="160" width="268" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M31 160 L31 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M285 160 L285 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="41" y="180" font-size="13" fill="#151a22" xml:space="preserve">found ← <tspan font-weight="600">solve</tspan>(maze, maze.entrance)</text>
+<rect x="24" y="192" width="268" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M24 192 L155 240 L292 192" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="155" y="210" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">found</text>
+<text x="30" y="235" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="286" y="235" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="24" y="240" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="34" y="260" font-size="13" fill="#151a22" xml:space="preserve">draw_thread(path)</text>
+<rect x="155" y="240" width="137" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="165" y="260" font-size="13" fill="#151a22" xml:space="preserve">print(<tspan fill="#8a5a00">"출구 없음"</tspan>)</text>
+<text x="380" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="380" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">solve(maze, p)</tspan></text>
+<path d="M380 64 L652 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<rect x="380" y="64" width="272" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M380 64 L565 112 L652 64" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="565" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">p == maze.exit</text>
+<text x="386" y="107" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="646" y="107" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="380" y="112" width="185" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="390" y="132" font-size="13" fill="#151a22" xml:space="preserve">path.append(p)</text>
+<rect x="380" y="144" width="185" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M394 144 L380 160 L394 176" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="404" y="164" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">True</tspan></text>
+<rect x="565" y="112" width="87" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="608.5" cy="144" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M604 148.5 L613 139.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="380" y="176" width="272" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M380 176 L566 224 L652 176" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="551" y="194" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">maze.wall(p) <tspan fill="#1f45d6">or</tspan> p <tspan fill="#1f45d6">in</tspan> visited</text>
+<text x="386" y="219" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="646" y="219" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="380" y="224" width="186" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M394 224 L380 240 L394 256" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="404" y="244" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">False</tspan></text>
+<rect x="566" y="224" width="86" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="609" cy="240" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M604.5 244.5 L613.5 235.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="380" y="256" width="272" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="390" y="276" font-size="13" fill="#151a22" xml:space="preserve">visited.add(p)</text>
+<rect x="380" y="288" width="272" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="390" y="308" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 실을 푼다</tspan></text>
+<text x="390" y="326" font-size="13" fill="#151a22" xml:space="preserve">path.append(p)</text>
+<rect x="380" y="338" width="272" height="144" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="390" y="358" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> d <tspan fill="#1f45d6">in</tspan> (N, E, S, W)</text>
+<rect x="402" y="370" width="250" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M409 370 L409 402" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<path d="M645 370 L645 402" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="419" y="390" font-size="13" fill="#151a22" xml:space="preserve">ok ← <tspan font-weight="600">solve</tspan>(maze, p + d)</text>
+<rect x="402" y="402" width="250" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M402 402 L570 450 L652 402" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="570" y="420" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">ok</text>
+<text x="408" y="445" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="646" y="445" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="402" y="450" width="168" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<path d="M416 450 L402 466 L416 482" fill="none" stroke="#5b77ad" stroke-width="1"/>
+<text x="426" y="470" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">True</tspan></text>
+<rect x="570" y="450" width="82" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<circle cx="611" cy="466" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"/>
+<path d="M606.5 470.5 L615.5 461.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"/>
+<rect x="380" y="482" width="272" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="390" y="502" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 실을 감는다</tspan></text>
+<text x="390" y="520" font-size="13" fill="#151a22" xml:space="preserve">path.pop()</text>
+<rect x="380" y="532" width="272" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"/>
+<text x="390" y="552" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">False</tspan></text>
+</g>
+</svg>
