@@ -42,6 +42,13 @@ export class FakeVault {
     this.writes.push({ path, text });
     return Promise.resolve(file);
   }
+  /** The disk under the vault. As on Windows and macOS, upper and lower case are the same name. */
+  readonly adapter = {
+    exists: (path: string): Promise<boolean> =>
+      Promise.resolve(
+        [...this.files.keys()].some((one) => one.toLowerCase() === path.toLowerCase()),
+      ),
+  };
   getAbstractFileByPath(path: string): TFile | null {
     return this.files.get(path) ?? null;
   }
@@ -78,6 +85,13 @@ export class FileView {
   }
 
   private readonly migrated = new Set<(win: Window) => unknown>();
+
+  /** What Obsidian last told the tab that is not kept, such as that it has the focus. */
+  ephemeralState: unknown = null;
+
+  setEphemeralState(state: unknown): void {
+    this.ephemeralState = state;
+  }
 
   /** Tells the tab that it is in another window now. */
   moveToWindow(win: Window): void {

@@ -11,6 +11,7 @@ import type { MenuId } from './engine-api';
 import { StrokeIcon } from './icons';
 import type { MenuEntry } from './menu-model';
 import { menuEntries, menuOrder } from './menu-model';
+import { usePressOutside } from './press-outside';
 import type { Chrome } from './use-engine';
 
 /** The product name on the menu bar. A name, so it is not translated. */
@@ -52,22 +53,18 @@ function useCloseMenu(
   close: () => void,
   closeByKey: () => void,
 ): void {
+  usePressOutside(root, isOpen, close);
   useEffect(() => {
-    if (!isOpen) return;
-    function onPointerDown(event: PointerEvent): void {
-      if (root.current && event.target instanceof Node && !root.current.contains(event.target))
-        close();
-    }
+    const doc = root.current?.ownerDocument;
+    if (!isOpen || !doc) return;
     function onKeyDown(event: KeyboardEvent): void {
       if (event.key === 'Escape') closeByKey();
     }
-    document.addEventListener('pointerdown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
+    doc.addEventListener('keydown', onKeyDown);
     return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
+      doc.removeEventListener('keydown', onKeyDown);
     };
-  }, [root, isOpen, close, closeByKey]);
+  }, [root, isOpen, closeByKey]);
 }
 
 type OpenMenu = { readonly menu: MenuId | 'all'; readonly byKeyboard: boolean };

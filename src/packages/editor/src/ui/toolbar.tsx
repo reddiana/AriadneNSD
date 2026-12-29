@@ -21,6 +21,7 @@ import { Dropdown } from './dropdown';
 import type { ToolbarBlockKind } from './engine-api';
 import { BlockIcon, hasStrokeIcon, StrokeIcon, WrapIcon } from './icons';
 import { displayKey, menuKey } from './keys';
+import { usePressOutside } from './press-outside';
 import { useChrome, useChromeState, useCommands, useOverlay } from './use-engine';
 
 /** How far the pointer must move before a press on a block icon becomes a drag (03-editor 3.2). */
@@ -131,24 +132,6 @@ export function CommandButton({
   );
 }
 
-function useOutsideClose(
-  root: RefObject<HTMLElement | null>,
-  isOpen: boolean,
-  close: () => void,
-): void {
-  useEffect(() => {
-    if (!isOpen) return;
-    function onPointerDown(event: PointerEvent): void {
-      if (root.current && event.target instanceof Node && !root.current.contains(event.target))
-        close();
-    }
-    document.addEventListener('pointerdown', onPointerDown);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-    };
-  }, [root, isOpen, close]);
-}
-
 /** A toolbar button with a ▾ that opens a list of commands (감싸기 ▾). */
 export function DropdownButton({
   icon,
@@ -174,7 +157,7 @@ export function DropdownButton({
   const close = useRef(() => {
     setOpen(null);
   }).current;
-  useOutsideClose(rootRef, open !== null, close);
+  usePressOutside(rootRef, open !== null, close);
   const isDimmed = isDimmedWhenNoneApply && commands.every((command) => !command.isEnabled);
   const isShown = open !== null && !isDimmed && commands.length > 0;
   useOverlay(handle, isShown ? 'toolbarList' : null, close);

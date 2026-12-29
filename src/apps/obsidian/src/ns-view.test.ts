@@ -4,7 +4,7 @@
 import type { Doc } from '@ariadne-nsd/core';
 import { loadAllLocales, openSvgFile } from '@ariadne-nsd/core';
 import type { Appearance } from '@ariadne-nsd/editor';
-import { documentSettingIds, examples, settingIds } from '@ariadne-nsd/editor';
+import { createHtmlElement, documentSettingIds, examples, settingIds } from '@ariadne-nsd/editor';
 import type { TFile as ObsidianFile, WorkspaceLeaf as ObsidianLeaf } from 'obsidian';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -100,6 +100,38 @@ describe('the NS diagram tab (04-obsidian-plugin 1 · 4)', () => {
     expect(other.adoptedStyleSheets).toHaveLength(1);
     expect(document.adoptedStyleSheets).toHaveLength(styledHere);
     await view.onUnloadFile(viewFile);
+  });
+
+  it('T-3787 · BUG-43: the diagram takes the focus when Obsidian gives it to the tab, and only then', async () => {
+    const { view, viewFile } = setUp('');
+    const note = createHtmlElement(document, 'input');
+    document.body.append(note, view.contentEl);
+    note.focus();
+    await view.onLoadFile(viewFile);
+    // A tab opened behind another one leaves the focus where it is.
+    view.setEphemeralState({ scroll: 0 });
+    view.setEphemeralState(undefined);
+    expect(document.activeElement).toBe(note);
+    view.setEphemeralState({ focus: true });
+    const canvas = view.contentEl.querySelector('.ans-canvas');
+    expect(canvas).not.toBeNull();
+    expect(document.activeElement).toBe(canvas);
+    // Chosen again after another tab had the focus.
+    note.focus();
+    view.setEphemeralState({ focus: true });
+    expect(document.activeElement).toBe(canvas);
+    // A question of the editor keeps its own focus.
+    void view.handle?.confirm('choice.ok');
+    await vi.waitFor(() => {
+      expect(view.contentEl.querySelector('.ans-modal')?.contains(document.activeElement)).toBe(
+        true,
+      );
+    });
+    const asked = document.activeElement;
+    view.setEphemeralState({ focus: true });
+    expect(document.activeElement).toBe(asked);
+    await view.onUnloadFile(viewFile);
+    document.body.replaceChildren();
   });
 
   it('T-2582: an edit is saved 2 s later as an .ns.svg, and closing reports the file', async () => {
@@ -459,19 +491,43 @@ describe('Save As, saving and reopening in the NS diagram tab (04-obsidian-plugi
     },
   );
 
-  it('T-3697 · 04-obsidian-plugin 4: Save As with a name that is taken is a failure and leaves that file as it was', async () => {
+  it.each(['taken', 'TAKEN'])(
+    'T-3697 · BUG-44 · 04-obsidian-plugin 4: Save As with a name that is taken (%s) asks again with the reason, and leaves that file as it was',
+    async (taken) => {
+      const { view, viewFile, vault, leaf } = await editedTab('d/flow.ns.svg');
+      vault.add('d/taken.ns.svg', 'kept');
+      await saveAs(view, taken);
+      const dialog = () => view.handle?.chromeState().dialog;
+      await vi.waitFor(() => {
+        expect(dialog()?.input).toBe(`${taken}.ns.svg`);
+      });
+      expect(dialog()?.message).toBe(
+        `${taken}.ns.svg already exists. Choose another name.\nFile name:`,
+      );
+      expect(vault.writes).toEqual([]);
+      dialog()?.answer('free');
+      await vi.waitFor(() => {
+        expect(leaf.opened).toEqual([vault.files.get('d/free.ns.svg')]);
+      });
+      expect(vault.writes.map((write) => write.path)).toEqual(['d/free.ns.svg']);
+      expect(vault.texts.get('d/taken.ns.svg')).toBe('kept');
+      await view.onUnloadFile(viewFile);
+    },
+  );
+
+  it('T-3786 · BUG-44: Cancel after a taken name writes nothing and reports no failure', async () => {
     const { view, viewFile, vault, leaf } = await editedTab('d/flow.ns.svg');
     vault.add('d/taken.ns.svg', 'kept');
-    expect(view.handle?.chromeState().notice?.level).not.toBe('warn');
+    const notice = view.handle?.chromeState().notice;
     await saveAs(view, 'taken');
-    await vi.waitFor(
-      () => {
-        expect(view.handle?.chromeState().notice?.level).toBe('warn');
-      },
-      { timeout: 4000 },
-    );
+    await vi.waitFor(() => {
+      expect(view.handle?.chromeState().dialog?.input).toBe('taken.ns.svg');
+    });
+    view.handle?.chromeState().dialog?.answer(null);
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(view.handle?.chromeState().dialog).toBeNull();
+    expect(view.handle?.chromeState().notice).toEqual(notice);
     expect(vault.writes).toEqual([]);
-    expect(vault.texts.get('d/taken.ns.svg')).toBe('kept');
     expect(leaf.opened).toEqual([]);
     expect(view.handle?.status().dirty).toBe(true);
     await view.onUnloadFile(viewFile);

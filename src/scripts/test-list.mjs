@@ -25,6 +25,7 @@ const integrationFiles = new Set([
   'packages/editor/src/create-editor-status.test.ts',
   'packages/editor/src/ui/states-escape.test.tsx',
   'packages/editor/src/ui/menus-close.test.tsx',
+  'packages/editor/src/ui/popout-window.test.tsx',
   'packages/editor/src/ui/focus-returns.test.tsx',
   'packages/editor/src/ui/insert-modifiers.test.tsx',
   'packages/editor/src/session/engine.test.ts',

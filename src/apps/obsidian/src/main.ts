@@ -284,6 +284,8 @@ export default class AriadneNsdPlugin extends Plugin {
       .find((leaf) => leaf.view instanceof NsDiagramView && leaf.view.file === file);
     if (open !== undefined) {
       await this.app.workspace.revealLeaf(open);
+      // Showing a tab does not choose it: the keys would stay with the note (BUG-43).
+      this.app.workspace.setActiveLeaf(open, { focus: true });
       return;
     }
     const leaf: WorkspaceLeaf = this.app.workspace.getLeaf('tab');
