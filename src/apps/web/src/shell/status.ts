@@ -126,8 +126,9 @@ export function createStatus(ctx: ShellContext, deps: StatusDeps): Status {
       // Not granted yet (opened, never saved) or lost: wait for Ctrl+S (06-web 2).
       return 'skipped';
     }
-    if (state.store !== store) {
-      // Another document opened meanwhile (BUG-27); the edits of this one are in its backup.
+    if (state.store !== store || state.autosave.isHeld()) {
+      // Another document opened meanwhile (BUG-27), or this one is being opened again (BUG-45);
+      // the edits are in its backup.
       return 'skipped';
     }
     const result = await store.quietly(() => editor.save());

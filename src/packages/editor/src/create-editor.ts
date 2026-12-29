@@ -391,11 +391,15 @@ export function createEditor(options: EditorOptions): EditorHandle {
     const source = saveSource();
     return { svg: await serializeDocument(source, fonts), doc: source.doc };
   };
-  /** `leftName`: the document that was saved, when another one is on the screen now. */
+  /**
+   * `leftName`: the document that was saved, when another one is on the screen now. `isAsked`: the
+   * user was asked where to save it.
+   */
   const tellWrite = (
     result: WriteResult,
     how: 'save' | 'saveAs',
     leftName: string | null,
+    isAsked: boolean,
   ): void => {
     if (result.ok) {
       if (how === 'saveAs') {
@@ -405,9 +409,9 @@ export function createEditor(options: EditorOptions): EditorHandle {
     }
     if (result.reason !== 'cancelled' && leftName !== null) {
       // The general notice would be read as being about the document open now (BUG-48). The shell
-      // said on leaving that the edits are not in the file, so only Save As has news.
+      // said on leaving that the edits are not in the file, so only an answer to "where" has news.
       log(`Saving ${leftName} failed after it was left: ${result.reason}`, result.detail);
-      if (how === 'saveAs') {
+      if (isAsked) {
         session.notify({ key: 'warning.saveFailedLeft', params: { name: leftName } });
       }
       return;
@@ -437,6 +441,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
     const target = store;
     const shown = shownCount;
     const { name } = target;
+    const isAsked = how === 'saveAs' || target.kind === 'new';
     const endSaving = how === 'save' ? session.startSaving(session.state.doc) : () => undefined;
     try {
       const saved = await serialize();
@@ -451,7 +456,7 @@ export function createEditor(options: EditorOptions): EditorHandle {
       if (result.ok && shown === shownCount && (how === 'save' || !session.state.readOnly)) {
         session.markSaved(saved.doc);
       }
-      tellWrite(result, how, target === store ? null : name);
+      tellWrite(result, how, target === store ? null : name, isAsked);
       emitStatus();
       return result;
     } finally {

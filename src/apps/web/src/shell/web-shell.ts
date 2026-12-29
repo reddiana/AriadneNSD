@@ -131,6 +131,7 @@ export function createWebShell(options: WebShellOptions): WebShell {
   });
   const browserDocuments = createBrowserDocuments(ctx, {
     openText: (...args) => opening.openText(...args),
+    savesEnded: (key) => opening.savesEnded(key),
     newStore,
     remember: (entry) => recentFiles.remember(entry),
     registerRecent: () => {
@@ -181,6 +182,7 @@ export function createWebShell(options: WebShellOptions): WebShell {
   const recentFiles = createRecentFiles(ctx, {
     registerCommand: commands.registerCommand,
     openText: opening.openText,
+    savesEnded: opening.savesEnded,
     openBrowserDocument: browserDocuments.openBrowserDocument,
     clearRecent: clearData.clearRecent,
   });

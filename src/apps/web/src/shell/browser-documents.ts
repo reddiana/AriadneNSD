@@ -24,7 +24,7 @@ export const placeSideKey = 'web.placeSide';
 /** Remembers that persistent storage was asked for once (06-web 1.3). */
 const persistAskedKey = 'web.persistAsked';
 
-export type BrowserDocumentsDeps = Pick<Opening, 'openText'> & {
+export type BrowserDocumentsDeps = Pick<Opening, 'openText' | 'savesEnded'> & {
   readonly newStore: NewStore;
   readonly remember: (entry: RecentFile) => Promise<void>;
   readonly registerRecent: () => void;
@@ -178,6 +178,11 @@ export function createBrowserDocuments(
   }
 
   async function openBrowserDocument(key: string, fallbackName: string): Promise<void> {
+    // Before it is read: a save that ends later changes its text, and a rename or a deletion
+    // meanwhile its name or whether it is there (BUG-45).
+    if (!(await deps.savesEnded(key))) {
+      return;
+    }
     const readAt = state.saves.now();
     const document = await db.document(key);
     if (document === undefined) {
