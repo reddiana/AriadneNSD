@@ -1819,20 +1819,20 @@ Esc는 누를 때마다 한 단계 바깥, 선택한 것을 담은 블록을 선
 
 ### [단위] `packages/editor/src/session/warnings.test.ts`
 
-The warnings that stay until they are closed or over (UX NT2), with the real engine. Vitest + happy-dom · 테스트 10개. 파일 전체가 확인하는 것: [[ux-decisions|UX NT2]].
+닫거나 풀릴 때까지 남는 경고 (UX NT2), 진짜 엔진으로. Vitest + happy-dom · 테스트 10개. 파일 전체가 확인하는 것: [[ux-decisions|UX NT2]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3900 | a later notice of any kind does not remove a warning | [[defects#BUG-49\|BUG-49]] |
-| T-3901 | a command takes the notice of the status bar away, not the warnings | - |
-| T-3902 | the newest is first, and the same words are there once | - |
-| T-3903 | a later warning about the same thing takes the place of the earlier | - |
-| T-3904 | closing one leaves the others | - |
-| T-3905 | a save that works ends the warnings about saving and the drawing, no others | - |
-| T-3906 | a document that can be edited again ends the warning about the other tab | - |
-| T-3907 | another document opens without the warnings of the last one | - |
-| T-3918 | undoing the swap of an If ends its warning, undoing a later edit does not | - |
-| T-3919 | editing the condition of the swapped If ends its warning | - |
+| T-3900 | 뒤에 온 알림은 종류와 관계없이 경고를 지우지 않는다 | [[defects#BUG-49\|BUG-49]] |
+| T-3901 | 명령은 상태 표시줄의 알림을 지우고 경고는 지우지 않는다 | - |
+| T-3902 | 새것이 맨 앞이고, 같은 문구는 하나만 있다 | - |
+| T-3903 | 같은 것에 관한 뒤의 경고가 앞의 경고를 대신한다 | - |
+| T-3904 | 하나를 닫아도 나머지는 남는다 | - |
+| T-3905 | 저장에 성공하면 저장과 그림에 관한 경고만 사라지고 다른 경고는 남는다 | - |
+| T-3906 | 문서를 다시 편집할 수 있게 되면 다른 탭에 관한 경고가 사라진다 | - |
+| T-3907 | 다른 문서를 열면 앞 문서의 경고가 사라진다 | - |
+| T-3918 | If의 맞바꿈을 실행 취소하면 그 경고가 사라지고, 뒤의 편집을 실행 취소하면 남는다 | - |
+| T-3919 | 분기를 맞바꾼 If의 조건을 고치면 그 경고가 사라진다 | - |
 
 ^t-packages-editor-src-session-warnings-test-ts
 
@@ -2563,20 +2563,20 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [단위] `packages/editor/src/ui/toasts.test.tsx`
 
-The toasts at the top right of the diagram (UX NT2). Vitest + happy-dom · 테스트 10개. 파일 전체가 확인하는 것: [[ux-decisions|UX NT2]].
+다이어그램 오른쪽 위의 토스트 (UX NT2). Vitest + happy-dom · 테스트 10개. 파일 전체가 확인하는 것: [[ux-decisions|UX NT2]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
-| T-3908 | a result shows in a toast and in the status bar, and the toast goes after 6 seconds | - |
-| T-3909 | a refusal goes after 6 seconds too, and stays in the status bar | - |
-| T-3910 | a warning stays, over a later result, until its toast is closed | - |
-| T-3911 | the pointer on a toast holds it | - |
-| T-3912 | three warnings show, the rest are counted, and closing one brings up the next | - |
-| T-3913 | with a modal open one toast shows, and closing it leaves the modal | - |
-| T-3914 | a narrow diagram area shows one toast | - |
-| T-3915 | a toast does not take the focus, and closing it from the keyboard gives the keys back | - |
-| T-3916 | a warning is an alert, and not read a second time in the status bar | - |
-| T-3917 | view mode shows toasts, but not for a refused edit, which has its own hint | - |
+| T-3908 | 결과는 토스트와 상태 표시줄에 보이고, 토스트는 6초 뒤 사라진다 | - |
+| T-3909 | 거절도 6초 뒤 사라지고 상태 표시줄에는 남는다 | - |
+| T-3910 | 경고는 뒤에 온 결과 위에, 토스트를 닫을 때까지 남는다 | - |
+| T-3911 | 포인터를 토스트에 올려 두면 사라지지 않는다 | - |
+| T-3912 | 경고는 셋까지 보이고 나머지는 세며, 하나를 닫으면 다음 것이 나온다 | - |
+| T-3913 | 모달이 열려 있으면 토스트 하나만 보이고, 닫아도 모달은 남는다 | - |
+| T-3914 | 다이어그램 영역이 좁으면 토스트 하나만 보인다 | - |
+| T-3915 | 토스트는 포커스를 가져가지 않고, 키보드로 닫으면 키 입력이 다이어그램으로 돌아간다 | - |
+| T-3916 | 경고는 alert로 읽히고 상태 표시줄에서 한 번 더 읽히지 않는다 | - |
+| T-3917 | 보기 모드에도 토스트가 보이지만, 따로 안내가 있는 편집 거절은 보이지 않는다 | - |
 
 ^t-packages-editor-src-ui-toasts-test-tsx
 
@@ -2766,8 +2766,8 @@ The toasts at the top right of the diagram (UX NT2). Vitest + happy-dom · 테�
 | T-3548 | "편집하기"는 문서를 저장 안 됨으로 만들고 곧바로 로컬 백업에 넣으며, 다른 문서로 가려면 먼저 묻는다 | [[defects#BUG-28\|BUG-28]], [[ux-decisions\|UX UM2]] |
 | T-3549 | 보기 모드에서 파일로 저장했으면 "편집하기" 뒤에도 저장 안 됨이 아니다 | [[defects#BUG-28\|BUG-28]], [[ux-decisions\|UX UM2]] |
 | T-3595 | 보기 모드의 다른 이름으로 저장이 끝나기 전에 "편집하기"를 눌러도, 끝나면 저장됨이 된다 | [[defects#BUG-28\|BUG-28]] |
-| T-3920 | leaving unsaved edits for a file drawn over by another tool tells both | [[defects#BUG-49\|BUG-49]] |
-| T-3921 | a file open in another tab and drawn over by another tool tells both | [[defects#BUG-49\|BUG-49]] |
+| T-3920 | 저장하지 않은 편집을 두고 다른 도구로 그림을 고친 파일을 열면 둘 다 알린다 | [[defects#BUG-49\|BUG-49]] |
+| T-3921 | 다른 탭에서 열려 있고 다른 도구로 그림을 고친 파일은 둘 다 알린다 | [[defects#BUG-49\|BUG-49]] |
 
 ^t-apps-web-src-shell-leaving-while-saving-test-ts
 
@@ -3766,9 +3766,9 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 | T-2583 | 자동 저장을 꺼도 탭을 닫으면 저장한다 | - |
 | T-2584 | 제가 쓴 것은 바깥 변경이 아니고, 다른 변경은 깨끗한 탭을 다시 읽는다 | - |
 | T-2585 | 저장하지 않은 편집이 있을 때의 바깥 변경은 읽지 않고 사용자에게 알린다 | - |
-| T-3930 | a warning about a tab behind another one is Obsidian’s own notice too | - |
-| T-3931 | a save that fails while the tab closes is told by Obsidian’s notice | - |
-| T-3932 | a closing tab whose auto save fails first tells a failed save once | - |
+| T-3930 | 다른 탭에 가려진 탭의 경고는 Obsidian의 Notice로도 알린다 | - |
+| T-3931 | 탭이 닫히는 동안 실패한 저장은 Obsidian의 Notice로 알린다 | - |
+| T-3932 | 자동 저장이 먼저 실패한 채 닫히는 탭은 저장 실패를 한 번만 알린다 | - |
 | T-3538 | 탭이 다른 파일을 보여 줄 때 아직 끝나지 않은 저장은 제 파일에 쓴다 | [[defects#BUG-27\|BUG-27]] |
 | T-2950 | ADR-0063: 편집기는 플러그인 자신의 버전(manifest.json의 것)을 받고, 도움말에 새 소식이 없다 | - |
 | T-3517 | 아무것도 그리지 않은 다이어그램에서는 예제가 그 파일을 채우고, 자동 저장을 꺼도 바로 저장된다 | - |
