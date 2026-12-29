@@ -5,7 +5,7 @@ aliases:
 tags:
   - architecture
 status: 초안
-updated: 2026-12-10
+updated: 2026-12-29
 ---
 
 # 아키텍처 개요
@@ -41,7 +41,7 @@ updated: 2026-12-10
 | 제약 | 근거 |
 | --- | --- |
 | 구현 언어는 TypeScript | [[0003-typescript\|ADR-0003]] |
-| 웹 · Obsidian 플러그인 · 데스크톱을 먼저 만든다. Google Drive는 웹에 통합하고, Confluence · IDE 플러그인 · Claude skill은 이후에 추가한다(→ 7장) | [[0002-three-targets-shared-core\|ADR-0002]], [[0012-google-drive-integration\|ADR-0012]], [[0036-code-layout\|ADR-0036]] |
+| 웹 · Obsidian 플러그인 · 데스크톱을 먼저 만든다. Google Drive는 웹에 통합하고, IDE 플러그인 · Claude skill은 이후에 추가한다(→ 7장) | [[0002-three-targets-shared-core\|ADR-0002]], [[0012-google-drive-integration\|ADR-0012]], [[0036-code-layout\|ADR-0036]] |
 | 개발 순서는 웹 → Obsidian → 데스크톱. Google Drive 연동은 이 셋을 모두 만든 뒤에 만든다 | [[dr-0002-development-order\|DR-0002]] |
 | 저장 형식은 모델을 내장한 SVG, 모델의 직렬화 형식은 JSON | [[0005-model-embedded-svg\|ADR-0005]], [[0007-json-serialization\|ADR-0007]] |
 | 웹은 백엔드 서버 없는 정적 사이트 | [[01-requirements#^r-web\|R-WEB-01]] |
@@ -227,7 +227,7 @@ flowchart LR
     manual["manual/<br/>사용법 페이지"]
     gallery["gallery/<br/>알고리즘 갤러리 페이지"]
     tutorial["tutorial/<br/>튜토리얼 · Structorizer 대안 페이지"]
-    later["desktop/ · confluence/<br/>vscode/ · intellij/"]
+    later["desktop/<br/>vscode/ · intellij/"]
     skill["ariadne-nsd/<br/>Claude skill (셸이 아님)"]
     src --> pkgs & apps & skills & scripts & lint
     pkgs --> fonts & core & editor
@@ -244,15 +244,15 @@ flowchart LR
 - `apps/manual` · `apps/gallery`는 셸이 아니라 사이트에 올리는 정적 페이지(`/manual/` · `/gallery/`)를 만드는 빌드 스크립트입니다. 다른 패키지를 import하지 않고, 웹 앱의 스크립트가 만들어 둔 그림 · 키 표(`generated/`)를 읽습니다.
 - `apps/tutorial`도 정적 페이지를 만드는 빌드 스크립트입니다. 구조도 튜토리얼(`/tutorial/`)과 Structorizer 대안 페이지(`/structorizer-alternative/`)를 만듭니다.
 
-`core`는 패키지 하나이고, 4.1 표의 모듈은 `core` 패키지 안의 폴더입니다(저장소에서는 `src/packages/core/src/model/` …). 나중의 대상(데스크톱, Confluence, IDE 플러그인)은 만들 때 `apps/` 아래에 폴더를 더합니다. 테스트 파일과 골든 파일의 위치는 [[02-test-architecture]], 빌드 도구는 [[0038-build-and-test-tools|ADR-0038]]에 있습니다.
+`core`는 패키지 하나이고, 4.1 표의 모듈은 `core` 패키지 안의 폴더입니다(저장소에서는 `src/packages/core/src/model/` …). 나중의 대상(데스크톱, IDE 플러그인)은 만들 때 `apps/` 아래에 폴더를 더합니다. 테스트 파일과 골든 파일의 위치는 [[02-test-architecture]], 빌드 도구는 [[0038-build-and-test-tools|ADR-0038]]에 있습니다.
 
 **배포 단위와 패키지.** 배포 단위는 셸(또는 Claude skill) 하나와 그것이 번들하는 패키지입니다. 아래는 어느 배포 단위가 어느 패키지를 번들하는지의 Euler 다이어그램입니다.
 
-![[deploy-units-packages.svg|619]]
+![[deploy-units-packages.svg|652]]
 
 범례: 둘러싼 선 하나가 배포 단위이고, 그 안의 것을 번들합니다. 가운데의 상자가 패키지(`packages/*`), 모서리가 접힌 상자가 파일이고, 각 배포 단위의 바깥쪽 끝에 그 셸의 코드를 표시했습니다.
 
-- 화면이 있는 배포 단위(웹, Obsidian 플러그인, 데스크톱, Confluence, IDE 플러그인)는 모두 `fonts` · `core` · `editor`를 번들합니다.
+- 화면이 있는 배포 단위(웹, Obsidian 플러그인, 데스크톱, IDE 플러그인)는 모두 `fonts` · `core` · `editor`를 번들합니다.
 - Claude skill은 `fonts` · `core`와 웹 셸의 공유 링크 모듈(`apps/web/src/files/share-link.ts`) 하나만 번들하고, `editor`는 번들하지 않습니다(→ 4.3).
 - 세 패키지와 배포 단위는 저마다 자기 버전을 가집니다. 배포 단위의 버전은 그 셸의 코드나 그것이 번들하는 패키지의 버전이 바뀔 때 오릅니다. 그래서 `editor`만 바뀌면 Claude skill은 오르지 않습니다(→ 7장, [[0063-versions-per-shell-and-core|ADR-0063]] · [[0064-version-per-package|ADR-0064]]). 단위마다 번들되는 소스의 범위는 `src/scripts/versions.json`에 있습니다.
 - `apps/gallery`의 코드는 웹 배포 단위에 듭니다(사이트의 `/gallery/`). `apps/manual`은 사이트의 사용법 문서라 배포 단위가 아니어서 그리지 않았습니다.
@@ -360,7 +360,7 @@ flowchart TB
 | `apps/web` | 정적 사이트, 브라우저 파일 I/O(File System Access API), 브라우저 문서, 로컬 백업 · 자동 저장 · 최근 파일, 공유 URL, Drive 연동 | [[06-web]] |
 | `skills/ariadne-nsd` | Claude skill. 셸이 아니다. 모델 JSON의 검증, `.ns.svg`와 공유 URL의 생성 · 읽기를 하는 Node 스크립트 하나(`core` · `fonts`와 웹 셸의 공유 링크 모듈을 번들) | [[07-claude-skill]] |
 
-나중의 대상: `apps/confluence` · `apps/vscode` · `apps/intellij`(→ `editor`) → [[0036-code-layout|ADR-0036]]
+나중의 대상: `apps/vscode` · `apps/intellij`(→ `editor`) → [[0036-code-layout|ADR-0036]]
 
 ### 4.2 editor와 셸의 인터페이스
 
@@ -842,9 +842,8 @@ sequenceDiagram
 | Google Drive | 웹에 통합 | `src/apps/web` 안 | `.ns.svg` | [[0012-google-drive-integration\|ADR-0012]], [[0014-drive-file-extension\|ADR-0014]] |
 | Obsidian 플러그인 | Obsidian 플러그인 API | `src/apps/obsidian` | `.ns.svg` | [[0006-file-extensions\|ADR-0006]] |
 | 데스크톱 | Electron 또는 Tauri | `src/apps/desktop` | `.ns` | [[0009-desktop-framework\|ADR-0009]] (제안됨) |
-| Confluence (`P2`) | Forge 앱의 iframe 안에 웹 화면 | `src/apps/confluence` | 페이지 안의 다이어그램(형식은 정하지 않음) | [[01-requirements#^r-cf\|R-CF-01]] |
-| IDE 플러그인 (`P2`) | VSCode 확장의 웹뷰, 그다음 IntelliJ | `src/apps/vscode`, `src/apps/intellij` | 소스 코드 (코드가 원본) | [[01-requirements#2.7 IDE 플러그인 (나중에)]] |
-| Claude skill (`P2`) | 셸이 아님. Claude가 모델 JSON을 쓰고, 스킬의 스크립트가 앱의 코드로 검증해 `.ns.svg`를 렌더링하고 공유 URL을 생성한다 → [[07-claude-skill]] | `src/skills/ariadne-nsd` | `.ns.svg`와 공유 URL | [[01-requirements#2.6 Claude skill]], [[0050-claude-skill-bundle-and-distribution\|ADR-0050]] |
+| IDE 플러그인 (`P2`) | VSCode 확장의 웹뷰, 그다음 IntelliJ | `src/apps/vscode`, `src/apps/intellij` | 소스 코드 (코드가 원본) | [[01-requirements#2.6 IDE 플러그인 (나중에)]] |
+| Claude skill (`P2`) | 셸이 아님. Claude가 모델 JSON을 쓰고, 스킬의 스크립트가 앱의 코드로 검증해 `.ns.svg`를 렌더링하고 공유 URL을 생성한다 → [[07-claude-skill]] | `src/skills/ariadne-nsd` | `.ns.svg`와 공유 URL | [[01-requirements#2.5 Claude skill]], [[0050-claude-skill-bundle-and-distribution\|ADR-0050]] |
 
 코드의 위치와 내보내는 곳은 [[0036-code-layout|ADR-0036]]에 있습니다. 웹은 배포한 사이트의 맨 위(`/`, 독일어 `/de/`, 한국어 `/ko/`)로, Obsidian 플러그인과 데스크톱은 GitHub Release로 내보냅니다. 빌드 결과(`dist/`)는 저장소에 넣지 않고, GitHub Actions가 빌드해 그곳으로 보냅니다. Claude skill은 GitHub Release의 zip(claude.ai)과 이 저장소의 플러그인 마켓플레이스(Claude Code)로 배포하고, 스킬의 스크립트 `nsd.mjs`는 설치되는 그대로 실행되도록 빌드 결과를 저장소에 넣습니다 → [[07-claude-skill#7. 배포]]
 

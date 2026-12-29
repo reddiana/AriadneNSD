@@ -112,7 +112,7 @@ date: 2026-10-10
 | 문서 링크는 위키링크 그대로 둠. 대신 `docs/README.md` 맨 위에 "Obsidian으로 보라"는 안내를 넣음 (GitHub에서도 보이는 `> [!NOTE]` 형식) | [[docs/README\|문서 색인]] |
 | 저장소 맨 위 `README.md`를 만듦: 소개, 설계 단계 안내, Obsidian으로 보는 법, 폴더 안내. 중복이라 `docs/README.md`의 안내는 뺌 | `README.md`, CLAUDE.md "저장소 구성" |
 | 처리를 마친 inbox 항목 삭제. 남은 항목: 수익 창출 버전, 웹 버전 참고 모델, Scratch의 장점 도입, 강조하기 | [[#inbox 원문 (지운 항목)]] |
-| 유료 버전: Confluence(Forge)를 요구사항 `P2`로. 다른 후보는 나중에 검토 | [[01-requirements#2.5 Confluence (유료, 나중에)]], [[daedalus-memory\|project-memory]] |
+| 유료 버전: Confluence(Forge)를 요구사항 `P2`로. 다른 후보는 나중에 검토 | [[requirement-changes#^r-withdrawn\|R-CF-01]], [[daedalus-memory\|project-memory]] |
 | 웹 참고 모델: 공유 URL, 보기 모드, 도움말 #P1 | [[01-requirements#^r-web\|R-WEB-05]], [[01-requirements#^r-web\|R-WEB-06]], [[01-requirements#^r-edit\|R-EDIT-21]] |
 | Scratch: 이벤트 머리 #P1, 여러 처리기·블록 묶음 #P2. 지난 세션 제안의 세부가 기록되지 않아 새로 제안함 | [[01-requirements#^r-blk\|R-BLK-10]], [[01-requirements#^r-edit\|R-EDIT-20]] |
 | 강조하기: 영역 강조 모양 A(EasyCODE식)/B(배경)/C(테두리)를 그려 비교하기로 함 | [[inbox]], [비교 시안](https://claude.ai/artifact/MGnGUbUZ2gRbfGLmfqvTy7) |

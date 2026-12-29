@@ -2,17 +2,20 @@
 title: "DR-0027: 가격 정책: 유료는 Confluence 앱 하나, 나머지는 1.0 뒤에도 무료"
 tags:
   - dr
-status: 승인
+status: 대체됨
 date: 2026-12-10
 supersedes:
-superseded-by:
+superseded-by: "[[dr-0033-free-targets-stay-free]]"
 ---
 
 # DR-0027: 가격 정책: 유료는 Confluence 앱 하나, 나머지는 1.0 뒤에도 무료
 
+> [!NOTE] 이후 변경
+> - 2026-12-29: 유료로 낼 대상을 두지 않기로 했다. 나머지 배포 대상이 1.0 뒤에도 무료라는 약속은 그대로다 → [[dr-0033-free-targets-stay-free|DR-0033]]
+
 ## 배경
 
-요구사항은 배포 대상마다 값을 적어 두었다(Confluence만 유료, 나머지 무료 → [[01-requirements#^r-tgt|R-TGT-01]] ~ [[01-requirements#^r-tgt|R-TGT-07]], [[01-requirements#^r-cf|R-CF-02]]). 그러나 1.0 뒤에도 이대로인지는 사용자에게 밝히지 않았다. 널리 알리는 웹 베타가 이미 시작되었고, 써 보는 사람은 "지금은 무료여도 나중에 유료가 되지 않을까"를 궁금해할 수 있다.
+요구사항은 배포 대상마다 값을 적어 두었다(Confluence만 유료, 나머지 무료 → [[01-requirements#^r-tgt|R-TGT-01]] ~ [[01-requirements#^r-tgt|R-TGT-07]], [[requirement-changes#^r-withdrawn|R-CF-02]]). 그러나 1.0 뒤에도 이대로인지는 사용자에게 밝히지 않았다. 널리 알리는 웹 베타가 이미 시작되었고, 써 보는 사람은 "지금은 무료여도 나중에 유료가 되지 않을까"를 궁금해할 수 있다.
 
 ## 결정 기준
 

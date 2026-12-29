@@ -87,7 +87,7 @@ The web version gets polished first, then the same editor extends to an Obsidian
 | Web 1.0 | Planned | All web `P1` features, final file names and wording, a fixed key layout, and a manual covering every feature (folding, extract to Method, expanding call blocks, syntax highlighting, themes, share URLs, PDF and printing, and high-contrast display already arrived in 0.2) |
 | Obsidian 1.0 | Planned | The stable release, after web 1.0. The beta is already in Obsidian's community plugin list |
 | Desktop app | Planned | Opens and edits `.ns` and `.ns.svg` files on your computer directly |
-| After that | Planned | Google Drive integration, a Confluence app, IDE plugins (VS Code, IntelliJ) |
+| After that | Planned | Google Drive integration, IDE plugins (VS Code, IntelliJ) |
 
 The number in parentheses is the current version. The web app, the Claude skill and the Obsidian plugin each have their own version number. The web app and the Obsidian plugin are built with the same editor, even though their numbers differ. The exact numbers are in [Releases](https://github.com/reddiana/AriadneNSD/releases).
 
@@ -95,7 +95,7 @@ Planned milestones have no dates. How the stages were decided is in [DR-0018](at
 
 ## Pricing
 
-Only the Confluence app is paid. Everything else is free, and it stays free after 1.0: the web app, the Obsidian plugin, the desktop app, the Claude skill, the Google Drive integration and the IDE plugins. Nothing that is free now will become paid later. Being free to use is separate from the licenses below, which say what you may do with the code and the writing.
+The web app, the Obsidian plugin, the desktop app, the Claude skill, the Google Drive integration and the IDE plugins are all free, and they stay free after 1.0. Nothing that is free now will become paid later. Being free to use is separate from the licenses below, which say what you may do with the code and the writing.
 
 ## How it's being made
 

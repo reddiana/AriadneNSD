@@ -32,7 +32,8 @@ updated: 2026-10-25
 | [[dr-0023-hub-and-side-sessions\|0023]] | 서브 세션은 허브 하나가 주제마다 열고, 긴 작업(push · E2E · 전체 검사)은 허브가 허락한다 | 승인 | |
 | [[dr-0026-cloud-for-settled-work\|0026]] | 정한 일과 긴 일만 클라우드 회의실에 맡기고, 판단하는 일은 PC에 둔다 (메모리를 저장소로 합친 뒤 작은 결함 하나로 시험) | 승인 | |
 | [[dr-0030-claude-runs-agy\|0030]] | 검토와 큰 읽기는 Claude가 agy를 직접 돌려(`agy -p`) Gemini에게 맡기고, 구현 묶음은 메인테이너가 띄운다 | 승인 | |
-| [[dr-0027-pricing-policy\|0027]] | 가격 정책: 유료는 Confluence 앱 하나, 나머지(웹 · Obsidian · 데스크톱 · Claude skill · Google Drive · IDE 플러그인)는 1.0 뒤에도 무료 | 승인 | |
+| [[dr-0027-pricing-policy\|0027]] | 가격 정책의 첫 결정: 유료로 낼 대상 하나를 정하고, 나머지는 1.0 뒤에도 무료 | 대체됨 → 0033 | |
+| [[dr-0033-free-targets-stay-free\|0033]] | 가격 정책: 웹 · Obsidian · 데스크톱 · Claude skill · Google Drive · IDE 플러그인은 1.0 뒤에도 무료 | 승인 | |
 | [[dr-0014-light-use-cases\|0014]] | 요구사항에 유즈케이스를 두고, 실패가 비싼 흐름(열기 · 저장 · 노트에 넣기)만 자세히 쓴다 | 승인 | |
 
 ### 펴내기 · 배포
@@ -68,6 +69,6 @@ updated: 2026-10-25
 | [[dr-0011-repo-name\|0011]] | GitHub 저장소 이름은 `AriadneNSD`로 한다 (패키지 · 플러그인 id는 `ariadne-nsd` 그대로) | 승인 | ADR-0028 |
 | [[dr-0019-bundled-font-name\|0019]] | 번들 글꼴의 이름은 `AriadneNSD Mono` (D2Coding은 OFL의 예약 이름, 비례폭은 `AriadneNSD Sans`) | 승인 | |
 
-새 결정은 [[dr-0000-template|DR 템플릿]]을 복사해서 다음 번호(0033부터)로 만들고, 위 목록의 맞는 묶음에 한 줄을 더합니다.
+새 결정은 [[dr-0000-template|DR 템플릿]]을 복사해서 다음 번호(0034부터)로 만들고, 위 목록의 맞는 묶음에 한 줄을 더합니다.
 
 상태(ADR · DR 같음): **제안됨**(검토 중) → **승인** → (필요하면) **대체됨** / **폐기**

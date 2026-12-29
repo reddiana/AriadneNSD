@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="619" height="751" viewBox="0 0 619 751">
+<svg xmlns="http://www.w3.org/2000/svg" width="652" height="734" viewBox="0 17 652 734">
 <style>
   text { font-family: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; text-anchor: middle; }
   .name { font-size: 14px; font-weight: 600; }
@@ -9,17 +9,15 @@
   .lg { font-size: 12px; fill: #3d4555; text-anchor: start; }
   .lgb { font-weight: 600; fill: #1b2130; }
 </style>
-<rect width="619" height="751" fill="#ffffff"/>
+<rect width="652" height="751" fill="#ffffff"/>
 <path d="M156.0 260.1 L29.3 455.4 A68.0 68.0 0 0 0 93.1 560.1 L324.7 537.1 A180.0 180.0 0 1 0 156.0 260.1 Z" fill="#2f6fd0" fill-opacity=".055"/>
-<path d="M270.4 448.9 L514.8 518.3 A70.0 70.0 0 0 0 582.6 400.8 L400.3 223.8 A134.0 134.0 0 1 0 270.4 448.9 Z" fill="#5c8a2e" fill-opacity=".055"/>
-<path d="M390.7 414.2 L576.0 249.6 A66.0 66.0 0 0 0 515.7 136.4 L275.7 198.0 A126.0 126.0 0 1 0 390.7 414.2 Z" fill="#c0603a" fill-opacity=".055"/>
-<path d="M422.0 293.4 L369.4 65.6 A64.0 64.0 0 0 0 244.6 65.6 L192.0 293.4 A118.0 118.0 0 1 0 422.0 293.4 Z" fill="#2f8a86" fill-opacity=".055"/>
+<path d="M321.4 453.2 L574.0 426.0 A70.0 70.0 0 0 0 592.8 291.7 L357.5 195.9 A134.0 134.0 0 1 0 321.4 453.2 Z" fill="#5c8a2e" fill-opacity=".055"/>
+<path d="M423.5 338.4 L460.1 107.5 A64.0 64.0 0 0 0 344.4 60.7 L210.3 252.2 A118.0 118.0 0 1 0 423.5 338.4 Z" fill="#2f8a86" fill-opacity=".055"/>
 <path d="M199.9 399.0 L246.6 599.1 A62.0 62.0 0 0 0 367.4 599.1 L414.1 399.0 A110.0 110.0 0 1 0 199.9 399.0 Z" fill="#b07800" fill-opacity=".055"/>
 <path d="M341.7 215.6 L106.0 137.2 A68.0 68.0 0 0 0 43.0 255.6 L239.9 407.2 A110.0 110.0 0 1 0 341.7 215.6 Z" fill="#7b4fc9" fill-opacity=".055"/>
 <path d="M156.0 260.1 L29.3 455.4 A68.0 68.0 0 0 0 93.1 560.1 L324.7 537.1 A180.0 180.0 0 1 0 156.0 260.1 Z" fill="none" stroke="#2f6fd0" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M270.4 448.9 L514.8 518.3 A70.0 70.0 0 0 0 582.6 400.8 L400.3 223.8 A134.0 134.0 0 1 0 270.4 448.9 Z" fill="none" stroke="#5c8a2e" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M390.7 414.2 L576.0 249.6 A66.0 66.0 0 0 0 515.7 136.4 L275.7 198.0 A126.0 126.0 0 1 0 390.7 414.2 Z" fill="none" stroke="#c0603a" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M422.0 293.4 L369.4 65.6 A64.0 64.0 0 0 0 244.6 65.6 L192.0 293.4 A118.0 118.0 0 1 0 422.0 293.4 Z" fill="none" stroke="#2f8a86" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M321.4 453.2 L574.0 426.0 A70.0 70.0 0 0 0 592.8 291.7 L357.5 195.9 A134.0 134.0 0 1 0 321.4 453.2 Z" fill="none" stroke="#5c8a2e" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M423.5 338.4 L460.1 107.5 A64.0 64.0 0 0 0 344.4 60.7 L210.3 252.2 A118.0 118.0 0 1 0 423.5 338.4 Z" fill="none" stroke="#2f8a86" stroke-width="1.8" stroke-linejoin="round"/>
 <path d="M199.9 399.0 L246.6 599.1 A62.0 62.0 0 0 0 367.4 599.1 L414.1 399.0 A110.0 110.0 0 1 0 199.9 399.0 Z" fill="none" stroke="#b07800" stroke-width="1.8" stroke-linejoin="round"/>
 <path d="M341.7 215.6 L106.0 137.2 A68.0 68.0 0 0 0 43.0 255.6 L239.9 407.2 A110.0 110.0 0 1 0 341.7 215.6 Z" fill="none" stroke="#7b4fc9" stroke-width="1.8" stroke-linejoin="round"/>
 <text class="name" x="306.99999999999994" y="563" fill="#b07800">Claude skill</text>
@@ -30,18 +28,14 @@
 <text class="path" x="84.49720659955045" y="194.69316617795545">apps/obsidian</text>
 <text class="shell" x="84.49720659955045" y="215.69316617795545">Obsidian 셸</text>
 <text class="shell" x="84.49720659955045" y="230.69316617795545">파일 뷰 · 볼트 I/O</text>
-<text class="name" x="307" y="58" fill="#2f8a86">데스크톱</text>
-<text class="path" x="307" y="73">apps/desktop</text>
-<text class="shell" x="307" y="94">데스크톱 셸</text>
-<text class="shell" x="307" y="109">창 · 파일 대화상자</text>
-<text class="name" x="532.1516361790264" y="178.28475148959785" fill="#c0603a">Confluence</text>
-<text class="path" x="532.1516361790264" y="193.28475148959785">apps/confluence</text>
-<text class="shell" x="532.1516361790264" y="214.28475148959785">Forge 앱</text>
-<text class="shell" x="532.1516361790264" y="229.28475148959785">iframe 안의 웹 화면</text>
-<text class="name" x="533.898655791523" y="429" fill="#5c8a2e">IDE 플러그인</text>
-<text class="path" x="533.898655791523" y="444">apps/vscode · intellij</text>
-<text class="shell" x="533.898655791523" y="465">VSCode · IntelliJ</text>
-<text class="shell" x="533.898655791523" y="480">코드 ↔ 모델 변환</text>
+<text class="name" x="396.9" y="75.5" fill="#2f8a86">데스크톱</text>
+<text class="path" x="396.9" y="90.5">apps/desktop</text>
+<text class="shell" x="396.9" y="111.5">데스크톱 셸</text>
+<text class="shell" x="396.9" y="126.5">창 · 파일 대화상자</text>
+<text class="name" x="566.4" y="334.5" fill="#5c8a2e">IDE 플러그인</text>
+<text class="path" x="566.4" y="349.5">apps/vscode · intellij</text>
+<text class="shell" x="566.4" y="370.5">VSCode · IntelliJ</text>
+<text class="shell" x="566.4" y="385.5">코드 ↔ 모델 변환</text>
 <text class="name" x="86.35698899011777" y="470.3852130911842" fill="#2f6fd0">웹</text>
 <text class="path" x="86.35698899011777" y="485.3852130911842">apps/web</text>
 <text class="shell" x="86.35698899011777" y="506.3852130911842">웹 셸</text>

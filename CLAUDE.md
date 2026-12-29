@@ -1,6 +1,6 @@
 # AriadneNSD
 
-NS 차트(Nassi-Shneiderman Diagram) 편집기. 제품 이름 `AriadneNSD`(글로는 언제나 이것, `Ariadne’s NSD`는 문자 로고 그림에서만 → [[dr-0005-product-name|DR-0005]] · [[dr-0006-logo|DR-0006]]), 패키지 · 플러그인 id `ariadne-nsd`. 옛 이름 `NSDrawing`(세션 기록 · 타임라인의 것은 그때의 기록이라 고치지 않음). 저장소 `https://github.com/reddiana/AriadneNSD`(→ [[dr-0011-repo-name|DR-0011]]), 로컬 폴더 `C:\myProject\AriadneNSD`. 배포 대상은 웹(정적 페이지) → Obsidian 플러그인 → 데스크톱(→ [[dr-0002-development-order|DR-0002]]), Google Drive · Confluence · IDE 플러그인 · Claude skill이 그 위에 얹히거나 뒤에 붙는다(→ [[01-requirements#2. 배포 대상]]). 첫 출시(MVP)는 웹이고(→ [[dr-0015-mvp-scope|DR-0015]]) 지금 개발 중이다. 코드는 `src/`의 pnpm 모노레포(→ [[0036-code-layout|ADR-0036]], 시작하는 법 `src/README.md`, 규칙 [[07-coding-guide]]).
+NS 차트(Nassi-Shneiderman Diagram) 편집기. 제품 이름 `AriadneNSD`(글로는 언제나 이것, `Ariadne’s NSD`는 문자 로고 그림에서만 → [[dr-0005-product-name|DR-0005]] · [[dr-0006-logo|DR-0006]]), 패키지 · 플러그인 id `ariadne-nsd`. 옛 이름 `NSDrawing`(세션 기록 · 타임라인의 것은 그때의 기록이라 고치지 않음). 저장소 `https://github.com/reddiana/AriadneNSD`(→ [[dr-0011-repo-name|DR-0011]]), 로컬 폴더 `C:\myProject\AriadneNSD`. 배포 대상은 웹(정적 페이지) → Obsidian 플러그인 → 데스크톱(→ [[dr-0002-development-order|DR-0002]]), Google Drive · IDE 플러그인 · Claude skill이 그 위에 얹히거나 뒤에 붙는다(→ [[01-requirements#2. 배포 대상]]). 첫 출시(MVP)는 웹이고(→ [[dr-0015-mvp-scope|DR-0015]]) 지금 개발 중이다. 코드는 `src/`의 pnpm 모노레포(→ [[0036-code-layout|ADR-0036]], 시작하는 법 `src/README.md`, 규칙 [[07-coding-guide]]).
 
 ## 저장소 구성
 

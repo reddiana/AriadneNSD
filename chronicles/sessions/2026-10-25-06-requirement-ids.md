@@ -41,7 +41,7 @@ date: 2026-10-25
 
 ## 한 일
 
-- [[01-requirements]]: 절마다 `| ID | 요구사항 | 우선순위 |` 표(핵심 원칙 `| ID | 원칙 |`, 비기능 `| ID | 품질 | 요구사항 |`, 배포 대상은 원래 표에 ID 칸). 체크박스는 없앰. 블록 종류 표를 블록 요구사항 표와 합쳐 `R-BLK-01~14`. 절 머리글 속의 요구사항 문장 아홉을 표로 옮김([[01-requirements#^r-all|R-ALL-02]], [[01-requirements#^r-gd|R-GD-05]], [[01-requirements#^r-cf|R-CF-02]], [[01-requirements#^r-ide|R-IDE-07]], [[01-requirements#^r-edit|R-EDIT-22]], [[01-requirements#^r-edit|R-EDIT-23]], [[01-requirements#^r-fmt|R-FMT-11]], [[01-requirements#^r-rep|R-REP-03]]; 핵심 원칙 넷 `R-CORE`, 배포 대상 일곱 `R-TGT`도 새로). "읽는 법"에 ID · 영역 · 철회 규칙.
+- [[01-requirements]]: 절마다 `| ID | 요구사항 | 우선순위 |` 표(핵심 원칙 `| ID | 원칙 |`, 비기능 `| ID | 품질 | 요구사항 |`, 배포 대상은 원래 표에 ID 칸). 체크박스는 없앰. 블록 종류 표를 블록 요구사항 표와 합쳐 `R-BLK-01~14`. 절 머리글 속의 요구사항 문장 아홉을 표로 옮김([[01-requirements#^r-all|R-ALL-02]], [[01-requirements#^r-gd|R-GD-05]], [[requirement-changes#^r-withdrawn|R-CF-02]], [[01-requirements#^r-ide|R-IDE-07]], [[01-requirements#^r-edit|R-EDIT-22]], [[01-requirements#^r-edit|R-EDIT-23]], [[01-requirements#^r-fmt|R-FMT-11]], [[01-requirements#^r-rep|R-REP-03]]; 핵심 원칙 넷 `R-CORE`, 배포 대상 일곱 `R-TGT`도 새로). "읽는 법"에 ID · 영역 · 철회 규칙.
 - `site/prepare-content.mjs`: 첫 칸이 ID인 표의 줄에 앵커를 달고, 요구사항 표로 가는 링크를 그 줄로 돌림. 로컬 빌드로 확인함.
 - 스크립트(한 번 쓰고 마는 것, 기록으로 둠): `site/tools/req-ids-to-table.py`, `site/tools/req-ids-to-r.py`, `site/tools/req-id-mentions-to-links.py`.
 - 링크 512개가 모두 맞는 표를 가리키는지 스크립트로 검사함. 바뀐 ID 뒤의 조사(이/가 등)도 검사해 셋을 고침.
