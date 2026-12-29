@@ -87,7 +87,7 @@ claude plugin install ariadne-nsd@ariadne-nsd
 | 웹 1.0 | 예정 | 웹의 `P1` 기능 모두, 파일에 남는 이름과 문구, 키 배치를 굳히고, 모든 기능을 다루는 사용법(접기 · Method로 빼기 · 호출 블록 펴 보기 · 구문 강조 · 테마 · 공유 URL · PDF · 인쇄 · 고대비 화면은 0.2에 이미 들어옴) |
 | Obsidian 1.0 | 예정 | 웹 1.0 뒤에 내는 안정판입니다. 커뮤니티 플러그인 목록에는 지금 베타가 올라 있습니다 |
 | 데스크톱 앱 | 예정 | 내 컴퓨터의 `.ns` · `.ns.svg` 파일을 바로 열어 편집 |
-| 그 뒤 | 예정 | Google Drive 연동, Confluence 앱, IDE 플러그인(VSCode · IntelliJ) |
+| 그 뒤 | 예정 | Google Drive 연동, IDE 플러그인(VSCode · IntelliJ) |
 
 괄호 안은 지금 버전입니다. 버전은 웹 · Claude 스킬 · Obsidian 플러그인마다 따로 매깁니다. 웹과 Obsidian 플러그인은 번호가 달라도 같은 편집기로 만듭니다. 정확한 번호는 [Releases](https://github.com/reddiana/AriadneNSD/releases)에 있습니다.
 
@@ -95,7 +95,7 @@ claude plugin install ariadne-nsd@ariadne-nsd
 
 ## 가격
 
-유료는 Confluence 앱 하나뿐입니다. 나머지는 모두 무료이고, 1.0 뒤에도 계속 무료입니다: 웹 앱 · Obsidian 플러그인 · 데스크톱 앱 · Claude 스킬 · Google Drive 연동 · IDE 플러그인. 지금 무료인 것이 나중에 유료로 바뀌지 않습니다. 무료로 쓸 수 있다는 것과 아래 라이선스(코드와 글을 어떻게 써도 되는지)는 별개입니다.
+웹 앱 · Obsidian 플러그인 · 데스크톱 앱 · Claude 스킬 · Google Drive 연동 · IDE 플러그인은 모두 무료이고, 1.0 뒤에도 계속 무료입니다. 지금 무료인 것이 나중에 유료로 바뀌지 않습니다. 무료로 쓸 수 있다는 것과 아래 라이선스(코드와 글을 어떻게 써도 되는지)는 별개입니다.
 
 ## 어떻게 만들고 있나
 

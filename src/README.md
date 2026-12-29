@@ -130,6 +130,8 @@ pnpm --filter @ariadne-nsd/web exec playwright install chromium   # E2E를 실�
 | skill | `git tag -a skill-v0.9.1 -m "skill 0.9.1"` | Latest를 끈다 | `ariadne-nsd.zip`을 그 Release에 올린다. Actions에서 끝났는지 확인한다 |
 | Obsidian | `git tag -a 0.1.0 -m "Obsidian 0.1.0"`(`pnpm --filter @ariadne-nsd/obsidian version-plugin 0.1.0`이 버전 파일을 한꺼번에 올린다) | Latest를 끈다 | `main.js` · `manifest.json` · `styles.css`를 올린다. Actions에서 끝났는지 확인한다 |
 
+Obsidian은 워크플로가 끝난 뒤 Claude가 묻지 않고 내장 브라우저로 [관리 화면](https://community.obsidian.md/account/plugins/ariadne-nsd)의 Check for new releases를 누르고, 공개 페이지의 Current version이 새 버전이고 Review가 Passed인지 봅니다(2026-12-29 메인테이너가 맡김). 로그인이 풀려 있으면 메인테이너께 로그인을 부탁합니다.
+
 ## 글꼴을 다시 만들 때
 
 `packages/fonts/assets/`의 글꼴과 `packages/fonts/src/generated/advance-widths.ts`는 스크립트가 만든 것이고 저장소에 넣어 둡니다. 원본 글꼴의 버전을 바꿀 때만 다시 만듭니다. Python 3와 fontTools · brotli가 필요합니다(`pip install fonttools brotli`).

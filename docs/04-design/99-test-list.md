@@ -3922,7 +3922,7 @@ Obsidian의 기본 버튼 모양과 플러그인의 CSS (04-obsidian-plugin 5). 
 
 ## 7. Claude skill
 
-Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 파일과 공유 링크를 만들고 읽는지, 빌드한 스크립트가 지금의 소스와 같고 Node만으로 실행되는지, SKILL.md의 예제가 열리는지 → [[01-requirements#2.6 Claude skill]]. 파일 6개, 테스트 26개.
+Claude skill(`ariadne-nsd`)의 스크립트 `nsd.mjs`가 앱과 같은 저장 파일과 공유 링크를 만들고 읽는지, 빌드한 스크립트가 지금의 소스와 같고 Node만으로 실행되는지, SKILL.md의 예제가 열리는지 → [[01-requirements#2.5 Claude skill]]. 파일 6개, 테스트 26개.
 
 ### [단위] `skills/ariadne-nsd/src/bundle.test.ts`
 

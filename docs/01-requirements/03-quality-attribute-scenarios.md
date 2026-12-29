@@ -7,7 +7,7 @@ tags:
   - requirements
   - architecture
 status: 초안
-updated: 2026-12-10
+updated: 2026-12-29
 ---
 
 # 품질 속성 시나리오
@@ -240,12 +240,12 @@ AriadneNSD는 하나의 편집기를 여러 배포 대상에 제공합니다. �
 | 부분 | 내용 |
 | --- | --- |
 | 자극원 | 개발자 |
-| 자극 | 새 배포 대상의 셸을 만든다(예: Confluence, VSCode) |
+| 자극 | 새 배포 대상의 셸을 만든다(예: 데스크톱, VSCode) |
 | 환경 | 설계 · 개발 중 |
 | 대상 | 패키지 구조, `editor`와 셸의 인터페이스 |
 | 응답 | 새 셸 패키지 안에서 필요 인터페이스 둘을 구현하고, 제공 인터페이스를 호스트에 등록하는 것으로 끝난다 |
 | 응답 측정 | `core` · `editor` · `fonts`의 변경 **0줄** |
-| 목표의 근거 | 0줄: 시나리오의 뜻 그대로다. 배포 대상이 일곱이라([[01-requirements#2. 배포 대상]]) 셸마다 공통 코드를 고치면 앞의 대상이 깨진다 |
+| 목표의 근거 | 0줄: 시나리오의 뜻 그대로다. 배포 대상이 여섯이라([[01-requirements#2. 배포 대상]]) 셸마다 공통 코드를 고치면 앞의 대상이 깨진다 |
 
 - **아키텍처:** 필요 인터페이스 `DocumentStore` · `SettingsStore`, 제공 인터페이스 `CommandRegistry` · `SettingsSchema`. 의존은 셸 → `editor` → `core` 한 방향 → [[01-architecture#4.2 editor와 셸의 인터페이스]], [[0031-shell-interfaces|ADR-0031]], [[0033-command-list-for-shells|ADR-0033]]
 - **테스트:** 정적 분석(의존 규칙 검사, 예: dependency-cruiser). `core`가 `editor`나 `apps/*`를 import하면, `editor`가 `apps/*`를 import하면 실패. 테스트 더블 셸(메모리 안의 `DocumentStore`)로 `editor`의 테스트를 실행한다. 새 셸을 붙인 PR에서 `packages/`의 변경을 검증한다. **실행할 때:** 모든 커밋
