@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M123 · 놓치면 안 되는 경고를 토스트로</title>
+<meta name="claude:search" content="NS 다이어그램 편집기에서 놓치면 안 되는 경고를 상태 표시줄 대신 토스트로 보이는 시안. 실제 편집기 화면에서 알림을 띄워 보며 무엇을 토스트로 할지, 자리, 모습, 머무는 시간을 고른다. Warning toast design study.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15181e);--ink:light-dark(#1c2230,#e5e8ee);--sub:light-dark(#566072,#a3acbb);--line:light-dark(#d4dbe6,#353c49);--soft:light-dark(#f2f5fb,#1e232c);--blue:light-dark(#2c55c9,#8ba7ff);--on:light-dark(#fff,#12151b);--amber:light-dark(#ad560f,#f0a560)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,"Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1160px;margin:0 auto;padding:32px 16px 24px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-size:23px;line-height:1.3;margin:56px 0 6px}h3{font-size:16px;line-height:1.45;margin:0 0 6px}
+p{margin:0 0 12px;max-width:104ch}.sub{color:var(--sub)}ul{margin:0 0 12px;padding-left:20px;max-width:104ch}li{margin:3px 0}
+.pick{font:inherit;font-size:14px;min-height:38px;padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.pick:hover{border-color:var(--blue)}.pick[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.pick:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.controls{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px;align-items:center;margin:16px 0}
+.controls b{font-size:14px;font-weight:600}.set{display:flex;flex-wrap:wrap;gap:6px}
+.fire{padding:12px;background:var(--soft);border-radius:8px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fire b{font-size:14px;margin-right:6px}
+/* A box that is the app's window. */
+.window{container:app/inline-size;position:relative;height:560px;border:1px solid var(--line);border-radius:8px;overflow:hidden;transform:translate(0);color-scheme:light}
+.window.narrow{max-width:390px;height:640px;margin:0 auto}
+.mini{zoom:.36;height:800px;pointer-events:none}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;margin:16px 0}
+.option{display:flex;flex-direction:column;gap:10px}.option ul{margin:0}.option .pick{align-self:start;margin-top:auto}
+.rec{color:var(--blue);font-weight:600;font-size:14px;margin-left:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--sub);font-weight:600}
+td:first-child{white-space:nowrap;font-weight:600}
+@media(max-width:700px){.controls{grid-template-columns:1fr}.controls b{margin-top:6px}td:first-child{white-space:normal}}
+.grounds{display:grid;gap:10px}.ground{container:app/inline-size;padding:14px;border-radius:6px;transform:translate(0);background:#eef1f6}.ground.dark{background:#12151b}
+.ground .ans-app{height:auto;background:none}
+/* Obsidian, drawn simply. */
+.obs{position:relative;height:300px;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:grid;grid-template-columns:34% 1fr;background:#fff;color:#1c2230;font-size:13px;line-height:18px;color-scheme:light}
+.obs>div{border-right:1px solid #d4dbe6;display:flex;flex-direction:column}.obs .tab{height:32px;background:#f3f3f5;border-bottom:1px solid #d4dbe6;padding:7px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obs .tool{height:26px;border-bottom:1px solid #d4dbe6;padding:4px 12px;color:#5a6476}.obs .area{flex:1;position:relative;background:#eef1f6}.obs .note{padding:12px;color:#5a6476}
+.obs .blocks{position:absolute;left:14px;top:14px;width:130px;border:1px solid #1c2230;background:#fff}.obs .blocks i{display:block;height:26px;border-bottom:1px solid #1c2230}.obs .blocks i:last-child{border:0;height:70px;border-left:18px solid #dbe5fb}
+.obs .mine{position:absolute;right:12px;top:12px;width:210px;background:#fff;border:1px solid #ad560f;border-left-width:4px;border-radius:6px;padding:8px 10px;box-shadow:0 6px 18px rgba(20,30,60,.18)}
+.obs .native{position:absolute;right:12px;top:12px;width:230px;background:#222;color:#fff;border-radius:6px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+
+
+.ans-app {
+  --ui-bg: #eef1f6; --ui-dots: #d3d9e4; --ui-panel: #ffffff; --ui-text: #1c2230;
+  --ui-muted: #5a6476; --ui-disabled: #9aa1ad; --ui-line: #d4dbe6; --ui-accent: #2c55c9;
+  --ui-accent-soft: #e4eafb; --ui-warn: #ad560f; --ui-shadow: rgba(20, 30, 60, 0.18); --ui-backdrop: rgba(20, 26, 34, 0.32);
+  position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0;
+  background: var(--ui-bg); color: var(--ui-text);
+  font-family: var(--ans-ui-font, system-ui, sans-serif); font-size: 13px; line-height: 18px;
+}
+.ans-app[data-scheme='dark'] {
+  --ui-bg: #12151b; --ui-dots: #262c37; --ui-panel: #1a1e26; --ui-text: #e5e8ee;
+  --ui-muted: #9aa3b3; --ui-disabled: #5f6676; --ui-line: #2b313c; --ui-accent: #8ba7ff;
+  --ui-accent-soft: #232c45; --ui-warn: #f0a560; --ui-shadow: rgba(0, 0, 0, 0.5); --ui-backdrop: rgba(0, 0, 0, 0.5);
+}
+/* High contrast screen colors (R-NFR-07, 09-visual-design 3.4): when the OS asks for more
+   contrast, texts reach 7:1 and the dividers 3:1. The drawing has its own high contrast theme. */
+.hc {
+  .ans-app {
+    --ui-text: #000000; --ui-muted: #3d4554; --ui-disabled: #6b7486; --ui-line: #6b7486;
+    --ui-accent: #1f3fb8; --ui-warn: #7f3c06;
+  }
+  .ans-app[data-scheme='dark'] {
+    --ui-text: #ffffff; --ui-muted: #c5ccd8; --ui-disabled: #8790a0; --ui-line: #8790a0;
+    --ui-accent: #a8bdff; --ui-warn: #f5b97a;
+  }
+}
+.ans-app *, .ans-app *::before, .ans-app *::after { box-sizing: border-box; }
+.ans-app button { font: inherit; color: inherit; }
+.ans-app kbd { font-family: inherit; font-size: 12px; color: var(--ui-muted); }
+/* The diagram shows its own focus (the selection, or an inner ring when nothing is selected,
+   09-visual-design 7.1), and the inline editor has its border: no outline on those two. */
+.ans-app :where(:focus-visible:not(.ans-canvas, .ans-inline-editor)) {
+  outline: 2px solid var(--ui-accent); outline-offset: -2px;
+}
+
+.ans-menubar {
+  display: flex; align-items: center; gap: 2px; height: 30px; padding: 0 8px;
+  background: var(--ui-panel); border-bottom: 1px solid var(--ui-line); flex: none;
+}
+.ans-brand { font-weight: 600; margin-right: 10px; white-space: nowrap; }
+.ans-menus { display: flex; gap: 2px; }
+.ans-menu-root { position: relative; }
+.ans-menu-button {
+  background: none; border: 0; border-radius: 4px; padding: 3px 8px; cursor: default;
+}
+.ans-menu-button:hover, .ans-menu-button[aria-expanded='true'] {
+  background: var(--ui-accent-soft); color: var(--ui-accent);
+}
+.ans-hamburger { display: none; }
+.ans-file-name {
+  margin-left: auto; color: var(--ui-muted); white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; min-width: 0;
+}
+.ans-file-name .ans-dirty { color: var(--ui-text); margin-left: 4px; }
+.ans-file-name .ans-read-only { margin-left: 8px; font-size: 12px; }
+
+.ans-dropdown {
+  position: absolute; top: 100%; left: 0; z-index: 20; min-width: 220px; padding: 4px;
+  background: var(--ui-panel); border: 1px solid var(--ui-line); border-radius: 6px;
+  box-shadow: 0 6px 18px var(--ui-shadow); list-style: none; margin: 2px 0 0;
+}
+.ans-dropdown .ans-dropdown { top: -5px; left: 100%; margin: 0 0 0 2px; }
+.ans-dropdown .ans-dropdown.ans-flipped { left: auto; right: 100%; margin-left: 0; margin-right: 2px; }
+.ans-dropdown:focus { outline: none; }
+.ans-dropdown li { position: relative; }
+.ans-dropdown hr { border: 0; border-top: 1px solid var(--ui-line); margin: 4px 2px; }
+.ans-item {
+  display: flex; align-items: center; gap: 16px; width: 100%; padding: 4px 8px;
+  background: none; border: 0; border-radius: 4px; text-align: left; cursor: default;
+}
+/* The pointer moves the focus (dropdown.tsx, context-menu.tsx), so one item is lit at a time. */
+.ans-item:focus, .ans-item[aria-expanded='true'], .ans-picker .ans-item:hover {
+  background: var(--ui-accent-soft); outline: none;
+}
+.ans-item[aria-disabled='true'], .ans-item[aria-disabled='true'] kbd { color: var(--ui-disabled); }
+/* A dimmed item takes no background from the pointer; the keyboard's focus still shows where it is (M74 D3). */
+.ans-by-pointer > li > .ans-item[aria-disabled='true']:focus { background: none; }
+/* Why a dimmed item does not apply, at once under its title while the mouse is on it (M74 D3).
+   Always in the page, so the item's aria-describedby reads it to keyboard users too. */
+.ans-tip {
+  display: none; position: absolute; left: 36px; top: calc(100% - 2px); z-index: 1;
+  width: max-content; max-width: 280px; padding: 3px 8px; border-radius: 4px;
+  font-size: 12px; line-height: 16px; background: var(--ui-text); color: var(--ui-panel);
+  box-shadow: 0 4px 12px var(--ui-shadow); pointer-events: none;
+}
+@media (hover: hover) {
+  .ans-item[aria-disabled='true']:hover + .ans-tip { display: block; }
+}
+.ans-item .ans-check { width: 12px; flex: none; }
+.ans-item .ans-title { flex: 1; white-space: nowrap; }
+/* A block's picture in place of the check mark (UX TB5); the title keeps its place near it. */
+.ans-item > .ans-block-icon { flex: none; margin-right: -8px; }
+.ans-item[aria-disabled='true'] > .ans-block-icon { opacity: 0.45; }
+.ans-item kbd, .ans-item .ans-more { margin-left: auto; white-space: nowrap; }
+
+.ans-toolbar {
+  display: flex; align-items: center; gap: 2px; min-height: 36px; padding: 3px 8px;
+  background: var(--ui-panel); border-bottom: 1px solid var(--ui-line); flex: none;
+  flex-wrap: wrap;
+}
+.ans-sep { width: 1px; height: 20px; margin: 0 6px; background: var(--ui-line); flex: none; }
+/* A separator the wrapping left at a row's start or end (toolbar.tsx). */
+.ans-sep[data-wrap='start'] { display: none; }
+.ans-sep[data-wrap='end'] { visibility: hidden; }
+.ans-tool {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  min-width: 28px; height: 28px; padding: 0 5px; background: none; border: 1px solid transparent;
+  border-radius: 4px; color: var(--ui-text); flex: none; cursor: default; touch-action: none;
+}
+.ans-tool:hover { background: var(--ui-accent-soft); }
+.ans-tool[aria-disabled='true'] { color: var(--ui-disabled); }
+.ans-tool[aria-disabled='true'] .ans-block-icon, .ans-tool[aria-disabled='true'] .ans-icon { opacity: 0.45; }
+.ans-tool-label { font-size: 12px; }
+.ans-tool-root { position: relative; }
+/* [−] [NN%] [+] as one tight control that never wraps apart (M76 Z1). The level's width just fits
+   the digits of "100%" in tabular digits, so it does not jump as the digits change. */
+.ans-zoom-group { display: inline-flex; align-items: center; gap: 0; flex: none; flex-wrap: nowrap; white-space: nowrap; }
+.ans-zoom-group .ans-tool { min-width: 20px; padding: 0; }
+.ans-zoom-group .ans-zoom-level { min-width: 3.6ch; font-variant-numeric: tabular-nums; }
+
+/* The slot that holds the engine's element. Its own class: the engine's canvas is `.ans-canvas`
+   and scrolls, so a rule here on that name would clip the diagram. */
+.ans-canvas-slot { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.ans-canvas-slot > * { width: 100%; height: 100%; }
+
+.ans-statusbar {
+  display: flex; align-items: center; gap: 12px; height: 26px; padding: 0 10px; flex: none;
+  background: var(--ui-panel); border-top: 1px solid var(--ui-line); white-space: nowrap;
+  overflow: hidden;
+}
+.ans-selection { color: var(--ui-muted); }
+.ans-notice { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ans-notice[data-level='warn'] { color: var(--ui-warn); }
+.ans-notice-close {
+  background: none; border: 0; border-radius: 4px; padding: 0 4px; color: var(--ui-muted);
+}
+.ans-notice-close:hover { background: var(--ui-accent-soft); }
+.ans-mode { margin-left: auto; color: var(--ui-accent); }
+.ans-mode + .ans-mode { margin-left: 0; }
+
+.ans-narrow-only { display: none; }
+
+/* View mode (R-WEB-06, 10-screen-layout): one slim bar above the diagram. */
+.ans-viewbar {
+  display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px 0 10px; flex: none;
+  background: var(--ui-panel); border-bottom: 1px solid var(--ui-line); white-space: nowrap;
+}
+.ans-viewbar .ans-brand { margin-right: 0; }
+.ans-view-name { color: var(--ui-muted); overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ans-view-notice { flex: 1; min-width: 0; overflow: hidden; display: flex; justify-content: flex-end; }
+.ans-view-mode { color: var(--ui-text); font-size: 12px; }
+.ans-view-edit {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 14px 3px 9px; flex: none;
+  border: 1px solid var(--ui-accent); border-radius: 4px; font-size: 14px; line-height: 20px;
+  background: var(--ui-accent); color: var(--ui-panel) !important; font-weight: 600;
+}
+.ans-view-edit:hover { filter: brightness(1.1); }
+/* Played once when the card closes or an edit is refused: here is the way to edit (UX SH6). */
+.ans-view-edit[data-pulse='true'] { animation: ans-view-pulse 1.2s ease-out 2; }
+@keyframes ans-view-pulse {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ui-accent) 60%, transparent); }
+  to { box-shadow: 0 0 0 12px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ans-view-edit[data-pulse='true'] { animation: none; }
+}
+/* Just under the bar, in the middle: near the bar's "Edit" in any window shape (UX SH7, M112). */
+.ans-view-intro {
+  position: absolute; z-index: 12; left: 50%; top: 10px; transform: translateX(-50%);
+  width: min(400px, calc(100% - 24px)); padding: 12px 14px;
+  background: var(--ui-panel); border: 1px solid var(--ui-line); border-radius: 8px;
+  box-shadow: 0 6px 20px var(--ui-shadow);
+}
+.ans-view-intro-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.ans-view-intro p { margin: 0 0 10px; line-height: 19px; }
+.ans-view-intro-buttons { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.ans-view-intro-close {
+  padding: 3px 12px; border: 1px solid var(--ui-line); border-radius: 4px; background: var(--ui-bg);
+}
+.ans-view-try {
+  position: fixed; z-index: 15; display: flex; align-items: center; gap: 10px; white-space: nowrap;
+  padding: 5px 6px 5px 10px; background: var(--ui-panel); border: 1px solid var(--ui-line);
+  border-left: 3px solid var(--ui-accent); border-radius: 4px; box-shadow: 0 4px 14px var(--ui-shadow);
+}
+
+.ans-keyhint {
+  position: fixed; z-index: 15; display: grid; gap: 1px; white-space: nowrap;
+  padding: 5px 12px 6px 9px; background: var(--ui-panel); border: 1px solid var(--ui-line);
+  border-left: 3px solid var(--ui-warn); border-radius: 4px; box-shadow: 0 4px 14px var(--ui-shadow);
+}
+.ans-keyhint-title { color: var(--ui-muted); font-size: 12px; }
+.ans-keyhint-row { display: flex; align-items: center; gap: 10px; padding: 0 4px; margin: 0 -4px; border-radius: 3px; cursor: default; }
+.ans-keyhint-row[aria-selected='true'] { background: var(--ui-accent-soft); }
+.ans-keyhint-row kbd { min-width: 18px; color: var(--ui-accent); font-weight: 600; }
+
+.ans-backdrop {
+  position: fixed; inset: 0; z-index: 30; background: var(--ui-backdrop);
+  display: flex; justify-content: center; align-items: flex-start; padding: 64px 16px 16px;
+}
+.ans-backdrop[data-kind='palette'] { background: transparent; padding-top: 72px; }
+.ans-modal {
+  width: min(640px, 100%); max-height: calc(100vh - 96px); display: flex; flex-direction: column;
+  background: var(--ui-panel); color: var(--ui-text); border: 1px solid var(--ui-line);
+  border-radius: 8px; box-shadow: 0 12px 32px var(--ui-shadow);
+}
+.ans-modal:focus-visible { outline: none; }
+.ans-modal header {
+  display: flex; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--ui-line);
+}
+.ans-modal h2 { margin: 0; font-size: 13px; font-weight: 600; flex: 1; }
+.ans-modal .ans-close { background: none; border: 0; border-radius: 4px; padding: 2px 8px; }
+.ans-modal .ans-close:hover { background: var(--ui-accent-soft); }
+.ans-modal-body { padding: 12px 14px; overflow: auto; display: grid; gap: 10px; }
+.ans-note { color: var(--ui-muted); margin: 0; }
+.ans-about-head {
+  display: grid; justify-items: center; gap: 4px; text-align: center; padding: 4px 0 2px;
+}
+.ans-modal[data-size='narrow'] { width: min(440px, 100%); }
+.ans-about-logo { display: block; width: 128px; height: 128px; margin-bottom: 8px; }
+.ans-about-wordmark { display: block; width: 176px; height: 22px; margin-bottom: 2px; }
+.ans-about-links { display: grid; gap: 6px; margin: 0; }
+.ans-about-links dt { color: var(--ui-muted); font-size: 12px; }
+.ans-about-links dd { margin: 0; overflow-wrap: anywhere; }
+.ans-about-links a { color: var(--ui-accent); }
+.ans-field { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ans-field-title { display: grid; gap: 2px; }
+.ans-field-hint { color: var(--ui-muted); font-size: 12px; }
+.ans-field select {
+  font: inherit; color: inherit; background: var(--ui-bg); border: 1px solid var(--ui-line);
+  border-radius: 4px; padding: 2px 6px;
+}
+.ans-keytable { width: 100%; border-collapse: collapse; }
+.ans-keytable th, .ans-keytable td {
+  text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--ui-line); vertical-align: top;
+}
+.ans-keytable th { color: var(--ui-muted); font-weight: 400; font-size: 12px; }
+.ans-keytable kbd { color: var(--ui-text); }
+.ans-keytable .ans-group th { padding-top: 10px; color: var(--ui-text); font-weight: 600; }
+
+.ans-palette { width: min(560px, 100%); }
+.ans-palette input {
+  width: 100%; font: inherit; color: inherit; background: var(--ui-bg);
+  border: 0; border-bottom: 1px solid var(--ui-line); border-radius: 8px 8px 0 0; padding: 10px 14px;
+}
+.ans-palette input:focus-visible { outline: none; }
+.ans-palette ul { list-style: none; margin: 0; padding: 4px; max-height: 360px; overflow: auto; }
+.ans-palette li {
+  display: flex; gap: 12px; align-items: center; padding: 5px 10px; border-radius: 4px; cursor: default;
+}
+.ans-palette li[aria-selected='true'] { background: var(--ui-accent-soft); }
+.ans-palette li[aria-disabled='true'] .ans-title,
+.ans-palette li[aria-disabled='true'] kbd { color: var(--ui-disabled); }
+.ans-palette-icon { display: flex; flex: none; width: 22px; }
+.ans-palette li[aria-disabled='true'] .ans-block-icon { opacity: 0.45; }
+.ans-palette .ans-title { flex: 1; }
+.ans-palette .ans-reason { color: var(--ui-muted); font-size: 12px; }
+.ans-palette kbd { margin-left: 6px; }
+.ans-palette .ans-empty { color: var(--ui-muted); padding: 10px 14px; }
+
+.ans-context-menu { position: fixed; z-index: 25; }
+.ans-context-menu > .ans-dropdown { top: 0; left: 0; margin: 0; }
+/* The strip of block icons and the list of the context menu, one on each side of the pointer. Both
+   are in one grid cell, so the menu's box goes round them; what is between them is the diagram's. */
+.ans-context-menu[role='menu'] {
+  display: grid; justify-items: start; align-items: start; pointer-events: none;
+}
+.ans-context-menu > :is(.ans-strip, .ans-context-list) {
+  position: relative; grid-area: 1 / 1; pointer-events: auto;
+}
+.ans-context-menu > .ans-context-list { width: max-content; min-width: 300px; max-width: calc(100vw - 8px); }
+.ans-context-menu > .ans-strip { width: min(372px, 100vw - 8px); min-width: 0; }
+.ans-context-group { list-style: none; margin: 0; padding: 0; }
+.ans-context-list .ans-item { min-height: 26px; }
+.ans-context-list .ans-item:focus { background: var(--ui-accent-soft); outline: none; }
+.ans-strip-icons { display: grid; gap: 2px; }
+.ans-context-menu .ans-strip-icon {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  height: 34px; min-width: 0; padding: 2px; background: none; border: 0; border-radius: 4px;
+  font-size: 12px; line-height: 14px; cursor: default; touch-action: none;
+}
+/* A long German name goes on in a second line. */
+.ans-strip-icon span { max-width: 100%; hyphens: auto; overflow-wrap: anywhere; }
+/* The pointer moves the focus, so what has it is lit however it got there. */
+.ans-context-menu :is(.ans-strip-icon, .ans-tile):focus {
+  background: var(--ui-accent-soft); outline: 1px solid var(--ui-accent); outline-offset: -1px;
+}
+.ans-strip-icon[aria-disabled='true'] { opacity: 0.35; }
+.ans-strip-foot { display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 2px; }
+.ans-strip-hint {
+  display: flex; gap: 8px; margin-left: auto; padding-right: 6px; min-width: 0;
+  color: var(--ui-muted); font-size: 12px; white-space: nowrap;
+}
+.ans-strip-note { padding-left: 6px; color: var(--ui-muted); font-size: 12px; }
+.ans-switch {
+  display: inline-flex; flex: none; border: 1px solid var(--ui-line); border-radius: 5px; overflow: hidden;
+}
+.ans-switch button {
+  height: 24px; padding: 0 9px; background: none; border: 0; font-size: 12px; white-space: nowrap; cursor: default;
+}
+.ans-switch button + button { border-left: 1px solid var(--ui-line); }
+.ans-switch button:hover { background: var(--ui-accent-soft); }
+.ans-switch button:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: -2px; }
+.ans-switch button[aria-checked='true'] { background: var(--ui-accent); color: var(--ui-panel); }
+.ans-move { display: flex; align-items: center; gap: 4px; min-height: 26px; padding: 0 8px; }
+.ans-move .ans-title { flex: 1; }
+.ans-move > div { display: flex; gap: 4px; }
+.ans-way {
+  width: 32px; height: 24px; padding: 0; background: none; border: 1px solid var(--ui-line);
+  border-radius: 4px; cursor: default;
+}
+.ans-way:focus {
+  background: var(--ui-accent-soft); border-color: var(--ui-accent); outline: none;
+}
+.ans-way[aria-disabled='true'] { opacity: 0.35; }
+.ans-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.ans-context-menu .ans-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px;
+  background: none; border: 0; border-radius: 4px; font-size: 12px; line-height: 16px; cursor: default;
+}
+@media (pointer: coarse) {
+  .ans-context-menu .ans-strip-icon { height: auto; min-height: 46px; justify-content: start; padding: 6px 0 2px; font-size: 11px; }
+  .ans-context-list .ans-item { min-height: 36px; }
+  .ans-switch button { height: 32px; padding: 0 12px; }
+  .ans-way { width: 40px; height: 32px; }
+}
+.ans-picker-title { padding: 4px 8px 6px; color: var(--ui-muted); font-size: 12px; }
+
+.ans-backdrop[data-kind='dialog'] .ans-modal { width: min(460px, 100%); }
+.ans-backdrop[data-kind='examples'] .ans-modal { width: min(1000px, 100%); }
+.ans-example-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ans-example-card {
+  display: grid; gap: 4px; align-content: start; text-align: left; font: inherit; color: inherit;
+  background: none; border: 1px solid var(--ui-line); border-radius: 8px; padding: 6px; min-width: 0;
+  cursor: pointer;
+}
+.ans-example-card:hover, .ans-example-card:focus-visible {
+  border-color: var(--ui-accent); outline: none; box-shadow: 0 0 0 2px var(--ui-accent-soft);
+}
+.ans-example-thumb {
+  aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: #ffffff; border: 1px solid var(--ui-line); border-radius: 4px;
+}
+.ans-example-thumb svg, .ans-example-thumb img { width: 92%; height: 92%; object-fit: contain; }
+.ans-example-plain { background: var(--ui-accent-soft); color: var(--ui-accent); font-size: 30px; }
+.ans-example-name { font-weight: 600; display: flex; gap: 6px; align-items: baseline; }
+.ans-example-no { color: var(--ui-muted); font-weight: 400; font-size: 12px; }
+.ans-example-what { color: var(--ui-muted); font-size: 12px; }
+/* The web's welcome starts with the front page introduction (UX SR2, layout W1): the title is the
+   page's h1, then two sentences, links to the site's pages and the examples under an h2. */
+.ans-modal header h1 { margin: 0; font-size: 20px; line-height: 26px; font-weight: 600; flex: 1; }
+.ans-intro-text { margin: 0; font-size: 14px; line-height: 20px; max-width: 75ch; }
+.ans-intro-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
+.ans-intro-links a { color: var(--ui-accent); font-weight: 600; border-radius: 2px; }
+.ans-intro-links a:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+.ans-modal h2.ans-intro-examples {
+  flex: none; font-size: 14px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--ui-line);
+}
+@container app (max-width: 760px) {
+  .ans-example-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ans-modal header h1 { font-size: 17px; line-height: 22px; }
+}
+.ans-dialog { display: grid; gap: 10px; margin: 0; }
+.ans-dialog p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.ans-dialog textarea {
+  font: inherit; color: inherit; background: var(--ui-bg);
+  border: 1px solid var(--ui-line); border-radius: 4px; padding: 4px 8px; resize: vertical;
+  width: min(560px, 80vw); box-sizing: border-box;
+}
+.ans-dialog input {
+  font: inherit; color: inherit; background: var(--ui-bg); border: 1px solid var(--ui-line);
+  border-radius: 4px; padding: 4px 8px;
+}
+.ans-dialog-checks label {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 2px 8px; padding: 6px 0;
+  border-top: 1px solid var(--ui-line);
+}
+.ans-dialog-checks input { margin: 2px 0 0; accent-color: var(--ui-accent); }
+.ans-dialog-checks small { grid-column: 2 / -1; font-size: 12px; color: var(--ui-warn); }
+.ans-dialog-buttons { display: flex; justify-content: flex-end; gap: 8px; }
+.ans-dialog-buttons button {
+  padding: 3px 12px; border: 1px solid var(--ui-line); border-radius: 4px; background: var(--ui-bg);
+}
+.ans-dialog-buttons button[data-default='true'] {
+  border-color: var(--ui-accent); background: var(--ui-accent); color: var(--ui-panel);
+}
+
+.ans-file-name .ans-place-chip {
+  display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; font-size: 11px;
+  line-height: 16px; vertical-align: 1px; background: var(--ui-accent-soft); color: var(--ui-accent);
+}
+/* The open · save modal (R-WEB-09, UX BS1 · BS3 · BS4). */
+.ans-backdrop[data-kind='places'] .ans-modal { width: min(620px, 100%); }
+.ans-places-sides {
+  display: flex; width: fit-content; border: 1px solid var(--ui-line); border-radius: 6px;
+  overflow: hidden;
+}
+.ans-places-sides button { background: none; border: 0; padding: 4px 14px; cursor: default; }
+.ans-places-sides button[aria-selected='true'] {
+  background: var(--ui-accent-soft); color: var(--ui-accent); font-weight: 600;
+}
+.ans-places-panel { display: grid; gap: 10px; }
+.ans-places-name { display: flex; align-items: center; gap: 8px; margin: 0; }
+.ans-places-name input {
+  flex: 1; min-width: 0; font: inherit; color: inherit; background: var(--ui-bg);
+  border: 1px solid var(--ui-line); border-radius: 4px; padding: 4px 8px;
+}
+.ans-places-list {
+  max-height: 260px; overflow: auto; border: 1px solid var(--ui-line); border-radius: 4px;
+}
+.ans-places-list table { width: 100%; border-collapse: collapse; }
+.ans-places-list th, .ans-places-list td {
+  text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--ui-line); white-space: nowrap;
+}
+.ans-places-list td:first-child { white-space: normal; overflow-wrap: anywhere; }
+.ans-places-list th {
+  position: sticky; top: 0; background: var(--ui-panel); color: var(--ui-muted); font-weight: 400;
+  font-size: 12px;
+}
+.ans-places-list .ans-places-size { text-align: right; }
+.ans-places-list tr[aria-selected='true'] td { background: var(--ui-accent-soft); }
+.ans-places-list tr[data-current='true'] td:first-child { font-weight: 600; }
+.ans-places-empty { padding: 14px; color: var(--ui-muted); }
+.ans-places-warning {
+  display: flex; gap: 6px; align-items: flex-start; margin: 0; color: var(--ui-warn); font-size: 12px;
+}
+.ans-places-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-right: auto; }
+.ans-dialog-buttons { flex-wrap: wrap; }
+.ans-dialog-buttons button:disabled { opacity: 0.5; }
+.ans-places-delete:not(:disabled) { color: var(--ui-warn); }
+.ans-places-backup { justify-content: flex-start; }
+@container app (max-width: 600px) {
+  .ans-places-list .ans-places-size { display: none; }
+}
+
+/* Narrow screens (06-web 7, UX MB1 · MB2): the menus fold into one button, the toolbar keeps all
+   its buttons on more rows (labels hidden where an icon says it) and gains a help button. */
+@container app (max-width: 860px) {
+  .ans-menus { display: none; }
+  .ans-hamburger { display: block; }
+  .ans-brand { display: none; }
+  .ans-view-mode { display: none; }
+  .ans-toolbar { flex-wrap: wrap; }
+  .ans-toolbar .ans-narrow-only { display: inline-flex; }
+  .ans-icon-on-narrow .ans-tool-label { display: none; }
+}
+
+.ans-canvas {
+  --ans-ui-bg: #eef1f6; --ans-ui-dots: #d3d9e4; --ans-ui-accent: #2c55c9;
+  --ans-ui-panel: #ffffff; --ans-ui-text: #1c2230; --ans-ui-line: #d4dbe6;
+  position: relative; overflow: auto; outline: none; box-sizing: border-box;
+  width: 100%; height: 100%;
+  /* Dragging blocks must not select the drawn text (BUG-09). The inline editor still can. */
+  user-select: none; -webkit-user-select: none;
+  background-color: var(--ans-ui-bg);
+  background-image: radial-gradient(var(--ans-ui-dots) 1px, transparent 1px);
+  background-size: 18px 18px;
+  transition: box-shadow .3s ease-out;
+}
+/* The focus outline while nothing is selected: for a moment, or kept by the preference (UX CF2). */
+.ans-canvas.ans-focus-flash:not(.ans-has-selection),
+.ans-canvas.ans-focus-kept:focus:not(.ans-has-selection) { box-shadow: inset 0 0 0 2px var(--ans-ui-accent); }
+@media (prefers-reduced-motion: reduce) { .ans-canvas { transition: none; } }
+.ans-canvas[data-scheme="dark"] {
+  --ans-ui-bg: #12151b; --ans-ui-dots: #262c37; --ans-ui-accent: #8ba7ff;
+  --ans-ui-panel: #1a1e26; --ans-ui-text: #e5e8ee; --ans-ui-line: #2b313c;
+}
+/* High contrast screen colors when the OS asks for more contrast (R-NFR-07, visual design 3.4). */
+.hc {
+  .ans-canvas { --ans-ui-accent: #1f3fb8; --ans-ui-text: #000000; --ans-ui-line: #6b7486; }
+  .ans-canvas[data-scheme="dark"] { --ans-ui-accent: #a8bdff; --ans-ui-text: #ffffff; --ans-ui-line: #8790a0; }
+}
+.ans-canvas.ans-is-dragging, .ans-canvas.ans-is-dragging * { cursor: grabbing; }
+.ans-canvas.ans-cannot-drop, .ans-canvas.ans-cannot-drop * { cursor: not-allowed; }
+.ans-canvas.ans-on-width-handle, .ans-canvas.ans-on-width-handle * { cursor: ew-resize; }
+.ans-canvas.ans-on-move-handle, .ans-canvas.ans-on-move-handle * { cursor: grab; }
+.ans-canvas.ans-is-moving, .ans-canvas.ans-is-moving * { cursor: grabbing; }
+.ans-sizer { position: relative; }
+.ans-stage { position: absolute; left: 24px; top: 24px; transform-origin: 0 0; }
+.ans-document, .ans-overlay { position: absolute; left: 0; top: 0; }
+/* "The document is paper" (09-visual-design principle 4): a shadow round the paper on screen. */
+.ans-document {
+  border-radius: 4px; overflow: hidden;
+  box-shadow: 0 1px 3px rgba(20, 30, 60, 0.12), 0 6px 20px rgba(20, 30, 60, 0.06);
+}
+.ans-document svg { display: block; }
+.ans-overlay { pointer-events: none; overflow: visible; }
+.ans-inline-editor, .ans-field-frame { position: absolute; z-index: 1; }
+.ans-inline-editor {
+  box-sizing: border-box; margin: 0; border: 0; border-radius: 0; outline: none;
+  user-select: text; -webkit-user-select: text;
+  background: transparent; color: var(--ans-field-text, #151a22);
+  resize: none; overflow: hidden; white-space: pre;
+  font: 13px/18px "AriadneNSD Mono", D2Coding, Consolas, "Malgun Gothic", monospace;
+  padding: 7px 10px;
+}
+/* The paper and the border behind the text (field-frame.ts). */
+.ans-field-frame {
+  left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; overflow: visible;
+}
+.ans-field-frame rect {
+  fill: var(--ans-field-paper, #ffffff); stroke: var(--ans-edit-field, #d0500b);
+}
+.ans-field-frame.ans-is-rejected rect { stroke: var(--ans-edit-error, #b42318); }
+/* Only around the text, so the lines that show the block's kind stay in sight (UX IE2). */
+.ans-inline-editor.ans-is-around-text {
+  padding: 3px 7px;
+}
+/* 1px of slack on each side, so a line as wide as the box does not wrap for a rounded pixel. */
+.ans-inline-editor.ans-is-wrapped {
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  padding-left: 6px; padding-right: 6px;
+}
+.ans-inline-editor::placeholder { color: var(--ans-field-muted, #5a6476); }
+.ans-drag-label {
+  position: fixed; z-index: 10; pointer-events: none; padding: 2px 6px; border-radius: 4px;
+  background: var(--ans-ui-panel); color: var(--ans-ui-text); border: 1px solid var(--ans-ui-line);
+  font-size: 12px; white-space: nowrap;
+}
+/* The inline editor, its frame and the drag label while they are not in use. */
+.ans-canvas .ans-is-hidden { display: none; }
+
+
+/* What this study adds to the app. */
+.toasts:not([data-place='3']){position:absolute;z-index:40;width:min(380px,calc(100% - 40px));height:auto;right:20px;display:grid;gap:8px;pointer-events:none}
+.toasts[data-place='2']{bottom:20px}.toasts[data-place='1']{top:12px}.toasts[data-over]{top:6px}
+.toast{pointer-events:auto;display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:start;padding:10px 8px 10px 10px;border-radius:6px;background:var(--ui-panel);color:var(--ui-text);border:1px solid var(--ui-line);box-shadow:0 6px 18px var(--ui-shadow);font-size:13px;line-height:19px;overflow-wrap:anywhere}
+.toast[data-kind=warn]{border:1px solid var(--ui-warn);border-left-width:4px}.toast .mark{color:var(--ui-warn);display:flex;padding-top:1px}
+.toast[data-kind=info]{grid-template-columns:minmax(0,1fr) auto}
+.toast button{border:0;background:none;border-radius:4px;width:24px;height:24px;margin:-2px 0;padding:0;color:var(--ui-muted);cursor:pointer}.toast button:hover{background:var(--ui-accent-soft)}
+[data-look='2'] .toast[data-kind=warn]{background:var(--ui-warn);color:var(--ui-panel)}[data-look='2'] .toast[data-kind=warn] :is(.mark,button){color:var(--ui-panel)}
+[data-look='2'] .toast[data-kind=warn] button:hover{background:color-mix(in srgb,var(--ui-panel) 22%,transparent)}
+.more{justify-self:end;padding:2px 10px;border-radius:10px;font-size:12px;background:var(--ui-panel);border:1px solid var(--ui-line);color:var(--ui-muted)}
+.toasts[data-place='3']{flex:none;display:grid;pointer-events:auto;position:relative;z-index:40}
+.toasts[data-place='3'] .toast{border-radius:0;border-width:0 0 1px 4px;box-shadow:none;padding-left:12px}.toasts[data-place='3'] .more{justify-self:stretch;border-radius:0;border-width:0 0 1px;text-align:right}
+@container app (max-width:480px){.toasts:not([data-place='3']){left:12px;right:12px;width:auto}}
+.demo-modal{position:absolute;inset:0;z-index:30;background:var(--ui-backdrop);display:flex;justify-content:center;align-items:flex-start;padding:72px 16px}
+.demo-modal .ans-modal{width:min(440px,100%)}
+</style>
+</head>
+<body>
+<main>
+<h1>M123 · 놓치면 안 되는 경고를 토스트로</h1>
+<p>지금은 모든 알림이 맨 아래 상태 표시줄 한 줄에 뜹니다. 저장에 실패해도 "블록 3개를 복사했습니다"와 같은 자리, 같은 크기이고 글자색만 다릅니다. 코드를 보니 눈에 안 띄는 것 말고도 문제가 둘 있습니다.</p>
+<ul>
+<li><b>경고가 바로 덮입니다.</b> 자리가 하나라서 다음 알림이 오면 경고도 지워집니다. 다른 도구로 고친 파일을 열 때의 경고는, 앞 문서에 저장하지 않은 것이 있으면 뒤따르는 안내에 덮여 한 번도 보이지 않습니다.</li>
+<li><b>긴 경고는 잘립니다.</b> 한 줄이라 창이 좁으면 뒤쪽이 "…"이 됩니다.</li>
+</ul>
+
+<h2 id="try">써 보기</h2>
+<p>실제 편집기에서 뽑은 화면입니다. 메뉴와 툴바는 눌리지 않고, 아래 버튼으로 알림을 띄웁니다. 처음에는 추천하는 안으로 맞춰 두었습니다.</p>
+<div class="controls" id="choices"></div>
+<div class="fire" id="fire"><b>띄우기</b></div>
+<div class="window" id="play"></div>
+<div class="controls" id="views"></div>
+
+<h2 id="q1">Q1. 어떤 알림을 토스트로</h2>
+<p>기준을 "모르고 지나치면 작업을 잃거나 잘못된 것을 믿게 되는가"로 잡고 지금의 알림을 모두 나눠 보았습니다.</p>
+<div class="scroll"><table>
+<tr><th>묶음</th><th>예</th><th>얼마나 자주</th><th>1번에서</th></tr>
+<tr><td>저장 · 자동 저장 실패</td><td>자동 저장을 멈췄습니다: 파일에 쓸 권한이 없습니다. / 브라우저의 저장 공간이 모자라 저장하지 못했습니다.</td><td>드묾</td><td>토스트</td></tr>
+<tr><td>열기 · 내보내기 · 인쇄 · 공유 실패</td><td>“과제 3”이(가) 손상되어 편집할 수 없습니다. / PNG로 내보내지 못했습니다.</td><td>드묾</td><td>토스트</td></tr>
+<tr><td>문서가 생각과 다름</td><td>그림이 다른 도구로 고쳐져 모델과 다를 수 있습니다. / 다른 탭에서 이 파일을 편집하고 있습니다.</td><td>드묾</td><td>토스트</td></tr>
+<tr><td>뜻이 바뀜</td><td>참 · 거짓 분기의 블록을 맞바꿨습니다. 조건은 그대로라 뜻이 바뀌었습니다.</td><td>가끔</td><td>토스트</td></tr>
+<tr><td>지금은 경고가 아니지만 같은 기준에 드는 것</td><td>“과제 3”의 고친 내용은 파일에 저장되지 않았습니다. / 이 다이어그램은 링크에 담기에 너무 큽니다. / “과제 3”이(가) 이 브라우저에 이미 있습니다(이름 바꾸기 실패). / 주석 3개는 가져오지 않았습니다.</td><td>드묾</td><td>토스트로 올림</td></tr>
+<tr><td>거절</td><td>다이어그램의 맨 위입니다. / 먼저 블록을 선택하세요. / 실행 취소할 것이 없습니다.</td><td>아주 자주</td><td>상태 표시줄</td></tr>
+<tr><td>안내</td><td>블록 3개를 복사했습니다. / 한 번 더 Esc를 누르면 선택한 것을 풉니다.</td><td>아주 자주</td><td>상태 표시줄</td></tr>
+</table></div>
+<p class="sub" style="margin-top:12px">경고 가운데 하나는 거꾸로 상태 표시줄에 남깁니다: "{이름}을(를) 3번째 폈습니다. 자기를 호출하는 Method는 끝없이 펼 수 있습니다." 모르고 지나쳐도 잃는 것이 없습니다.</p>
+<div class="options" data-q="what">
+<div class="option"><h3>1번. 놓치면 안 되는 경고만<span class="rec">추천</span></h3><ul><li>토스트가 뜨면 정말 볼 일이 있다는 뜻이 됩니다.</li><li>거절과 안내는 지금처럼 상태 표시줄에 뜹니다.</li></ul></div>
+<div class="option"><h3>2번. 경고와 거절</h3><ul><li>왜 안 되는지도 눈에 띕니다.</li><li>키로 움직이다 끝에 닿을 때마다 떠서 금방 성가십니다.</li></ul></div>
+<div class="option"><h3>3번. 모든 알림</h3><ul><li>알림의 자리가 하나로 같습니다.</li><li>복사할 때마다 떠서, 정작 경고가 묻힙니다.</li></ul></div>
+</div>
+
+<h2 id="q2">Q2. 자리</h2>
+<p>다이어그램은 캔버스의 왼쪽 위에서 시작합니다. 아래 그림은 넓은 다이어그램을 100%로 연, 가장 많이 가리는 경우입니다.</p>
+<div class="options" data-q="place">
+<div class="option"><h3>1번. 캔버스의 오른쪽 위<span class="rec">추천</span></h3><div class="window mini" data-mini="1"></div><ul><li>대개 비어 있는 자리이고, 문서 이름과 가까워 저장 · 파일의 경고와 어울립니다.</li><li>휴대폰에서 키보드가 올라와도 가려지지 않습니다.</li></ul></div>
+<div class="option"><h3>2번. 캔버스의 오른쪽 아래</h3><div class="window mini" data-mini="2"></div><ul><li>VS Code와 같은 자리입니다. 상태 표시줄 바로 위라 지금 보던 곳과 가깝습니다.</li><li>휴대폰에서는 키보드 뒤로 들어갈 수 있습니다.</li></ul></div>
+<div class="option"><h3>3번. 툴바 아래의 띠</h3><div class="window mini" data-mini="3"></div><ul><li>다이어그램을 가리지 않습니다.</li><li>뜨고 닫힐 때마다 다이어그램이 위아래로 밀려, 누르려던 블록이 달아납니다.</li></ul></div>
+</div>
+
+<h2 id="q3">Q3. 모습</h2>
+<p>밝은 화면, 어두운 화면, 고대비(밝은) 화면입니다. 글자의 대비는 두 안 모두 기준을 넘습니다(보통 4.5:1, 고대비 7:1).</p>
+<div class="options" data-q="look">
+<div class="option"><h3>1번. 흰 바탕에 주황 테두리<span class="rec">추천</span></h3><div class="grounds" data-look-demo="1"></div><ul><li>긴 문장을 읽기 편하고 메뉴 · 모달과 같은 바탕입니다. 색을 구별하기 어려워도 ⚠ 표시로 압니다.</li></ul></div>
+<div class="option"><h3>2번. 주황으로 채움</h3><div class="grounds" data-look-demo="2"></div><ul><li>가장 눈에 띕니다. 닫을 때까지 남는다면 작업하는 동안 계속 눈길을 끕니다.</li></ul></div>
+</div>
+
+<h2 id="q4">Q4. 머무는 시간</h2>
+<div class="options" data-q="stay">
+<div class="option"><h3>1번. 닫거나 풀릴 때까지<span class="rec">추천</span></h3><ul><li>자리를 비운 사이에 자동 저장이 멈춰도 돌아와서 봅니다.</li><li>문제가 풀리면 저절로 사라집니다. 저장에 성공하면 저장 실패가, 다른 탭이 닫히면 "보기만 합니다"가 없어집니다.</li></ul></div>
+<div class="option"><h3>2번. 10초 뒤 사라짐</h3><ul><li>닫지 않아도 됩니다. 마우스를 올리면 멈춥니다.</li><li>그 10초에 다른 곳을 보고 있으면 놓칩니다.</li></ul></div>
+</div>
+
+<h2 id="q5">Q5. 상태 표시줄에도 남길까</h2>
+<div class="options" data-q="both">
+<div class="option"><h3>1번. 토스트에만<span class="rec">추천</span></h3><ul><li>같은 말이 두 곳에 뜨지 않고, 스크린 리더도 한 번만 읽습니다.</li></ul></div>
+<div class="option"><h3>2번. 두 곳 모두</h3><ul><li>토스트를 닫은 뒤에도 다음 알림이 올 때까지 아래에서 다시 볼 수 있습니다.</li></ul></div>
+</div>
+
+<h2 id="q6">Q6. Obsidian에서는</h2>
+<div class="options">
+<div class="option"><h3>1번. 편집기의 토스트<span class="rec">추천</span></h3>
+<div class="obs"><div><div class="tab">회의 노트</div><div class="note">노트의 글</div></div><div><div class="tab">과제 3.ns.svg</div><div class="tool">파일 &nbsp; 편집 &nbsp; 보기</div><div class="area"><div class="blocks"><i></i><i></i><i></i></div><div class="mine">저장하지 못했습니다. 문서는 그대로 있으니 다시 해 보세요.</div></div></div></div>
+<ul><li>그 다이어그램의 탭 안에 떠서 어느 문서의 경고인지 압니다. 웹과 모습도 규칙도 같습니다.</li><li>탭이 이미 닫혔을 때의 저장 실패처럼 편집기가 없는 때만 지금처럼 Obsidian의 알림을 씁니다.</li></ul></div>
+<div class="option"><h3>2번. Obsidian의 기본 알림(Notice)</h3>
+<div class="obs"><div><div class="tab">회의 노트</div><div class="note">노트의 글</div></div><div><div class="tab">과제 3.ns.svg</div><div class="tool">파일 &nbsp; 편집 &nbsp; 보기</div><div class="area"><div class="blocks"><i></i><i></i><i></i></div></div></div><div class="native" style="border:0;display:block">저장하지 못했습니다. 문서는 그대로 있으니 다시 해 보세요.</div></div>
+<ul><li>다른 플러그인의 알림과 같은 모습이고, 사용자의 테마를 따릅니다.</li><li>창 하나에 함께 떠서 탭이 여럿이면 어느 문서의 것인지 문구에 이름이 있어야 압니다. 알림의 길이 셋(웹 토스트 · Notice · 상태 표시줄)으로 늘어납니다.</li></ul></div>
+</div>
+
+<h2 id="rest">나머지는 이렇게 하려고 합니다</h2>
+<p>다른 생각이 있으시면 말씀해 주세요. 위의 "써 보기"도 이대로 움직입니다.</p>
+<ul>
+<li><b>겹칠 때:</b> 새것이 위로, 셋까지 보이고 나머지는 "2개 더"로 줄입니다. 하나를 닫으면 다음 것이 나옵니다. 같은 문구는 두 번 쌓지 않습니다. 휴대폰처럼 좁은 창에서는 다이어그램을 덜 가리게 하나만 보입니다.</li>
+<li><b>모달이 떠 있을 때:</b> 어두워진 배경 위에 새것 하나만 뜹니다. 모달의 버튼을 가리지 않게 창의 맨 위로 올립니다. 토스트를 닫아도 모달은 그대로입니다.</li>
+<li><b>키보드:</b> 포커스를 가져가지 않습니다. <code>Tab</code>으로 ✕에 갈 수 있고, 닫으면 포커스는 다이어그램으로 돌아갑니다. <code>Esc</code>는 지금처럼 선택을 푸는 데만 씁니다.</li>
+<li><b>스크린 리더:</b> 토스트는 바로 읽고(<code>alert</code>), 상태 표시줄은 지금처럼 하던 말이 끝난 뒤 읽습니다(<code>status</code>).</li>
+<li><b>움직임:</b> 없습니다. 바로 나타나고 바로 사라집니다.</li>
+<li><b>좁은 창과 휴대폰:</b> 양옆 12px만 남기고 폭을 채웁니다.</li>
+<li><b>보기 모드(공유 링크):</b> 같은 자리에 뜨고, 안내 카드가 떠 있으면 그 아래로 내립니다.</li>
+<li><b>다른 문서를 열면:</b> 앞 문서의 토스트는 지웁니다.</li>
+<li><b>상태 표시줄의 알림은 그대로:</b> 나타날 때 색을 바꾸지 않기로 한 것(NT1, 시안 M64)도 거절과 안내에는 그대로 둡니다.</li>
+<li><b>이번에 넣지 않는 것:</b> 토스트 안의 "다시 저장" 같은 버튼, 지난 알림의 목록.</li>
+</ul>
+<p>번호로 답해 주시면 됩니다. 예: "모두 1번", "Q2만 2번, 나머지는 추천대로".</p>
+</main>
+<footer data-license-note style="max-width:1160px;margin:32px auto 0;padding:14px 16px 40px;font-size:13px;line-height:1.6;opacity:.8;border-top:1px solid currentColor">이 페이지는 <a href="https://github.com/reddiana/AriadneNSD" style="color:inherit">AriadneNSD</a>의 시안입니다. 글과 그림은 <a href="https://creativecommons.org/licenses/by/4.0/deed.ko" style="color:inherit">CC BY 4.0</a>으로 공개합니다. 출처를 "AriadneNSD (https://github.com/reddiana/AriadneNSD)"로 밝히면 옮기거나 고쳐 쓸 수 있습니다. <span lang="en">A design study from the AriadneNSD project. Text and figures are licensed under CC BY 4.0.</span></footer>
+<template id="screen-maze"><div class="ans-app" data-scheme="light" data-mode="edit" lang="ko" style="--ans-ui-font: system-ui, 'Malgun Gothic', sans-serif;"><div class="ans-menubar"><span class="ans-brand">AriadneNSD</span><div class="ans-menu-root"><button type="button" class="ans-menu-button ans-hamburger" aria-haspopup="menu" aria-expanded="false" aria-label="메뉴"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16 M4 12h16 M4 17h16"></path></svg></button></div><nav class="ans-menus" role="menubar"><div class="ans-menu-root"><button type="button" class="ans-menu-button" aria-haspopup="menu" aria-expanded="false">파일</button></div><div class="ans-menu-root"><button type="button" class="ans-menu-button" aria-haspopup="menu" aria-expanded="false">편집</button></div><div class="ans-menu-root"><button type="button" class="ans-menu-button" aria-haspopup="menu" aria-expanded="false">다이어그램</button></div><div class="ans-menu-root"><button type="button" class="ans-menu-button" aria-haspopup="menu" aria-expanded="false">보기</button></div></nav><span class="ans-file-name" data-testid="file-name">미로 찾기.ns.svg</span></div><div class="ans-toolbar" role="toolbar" aria-label="툴바"><span style="display: contents;"><button type="button" class="ans-tool" aria-label="저장" aria-disabled="false" title="저장 (Ctrl+S)" data-command="file.save"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6"></path></svg></button></span><span style="display: contents;"><span class="ans-sep" aria-hidden="true" data-wrap="start"></span><button type="button" class="ans-tool" aria-label="실행 취소" aria-disabled="true" title="실행 취소할 것이 없습니다." data-command="edit.undo"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8H5V4 M5 8a8 8 0 1 1 1.8 8.5"></path></svg></button><button type="button" class="ans-tool" aria-label="다시 하기" aria-disabled="true" title="다시 할 것이 없습니다." data-command="edit.redo"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8h4V4 M19 8a8 8 0 1 0 -1.8 8.5"></path></svg></button></span><span style="display: contents;"><span class="ans-sep" aria-hidden="true" data-wrap="start"></span><button type="button" class="ans-tool" aria-label="잘라내기" aria-disabled="true" title="먼저 블록을 선택하세요." data-command="edit.cut"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20a2.5 2.5 0 1 0 0-.1 M18 20a2.5 2.5 0 1 0 0-.1 M7.5 18L17 4 M16.5 18L7 4"></path></svg></button><button type="button" class="ans-tool" aria-label="복사" aria-disabled="true" title="먼저 블록을 선택하세요." data-command="edit.copy"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9z M5 15H4V4h11v1"></path></svg></button><button type="button" class="ans-tool" aria-label="아래에 붙여넣기" aria-disabled="false" title="아래에 붙여넣기 (Ctrl+V)" data-command="edit.paste"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5v16h14V5h-3 M9 3h6v4H9z"></path></svg></button></span><span style="display: contents;"><span class="ans-sep" aria-hidden="true" data-wrap="start"></span><button type="button" class="ans-tool" aria-label="처리" aria-disabled="false" title="처리: 아래에 삽입 (o) · Shift+클릭: 위에 (O) · 다이어그램에 드래그" data-command="block.insert.process"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#edf0f5" stroke="#5b77ad"></rect></svg></button><button type="button" class="ans-tool" aria-label="If" aria-disabled="false" title="If: 아래에 삽입 (ai) · Shift+클릭: 위에 (Ai) · Ctrl+클릭: 감싸기 (si) · 다이어그램에 드래그" data-command="block.insert.if"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#edf0f5" stroke="#5b77ad"></rect><rect x=".5" y=".5" width="21" height="7" fill="#f6ebdc" stroke="#5b77ad"></rect><path d="M.5 .5 L11 7.5 L21.5 .5 M11 7.5 V15.5" fill="none" stroke="#5b77ad"></path></svg></button><button type="button" class="ans-tool" aria-label="Case" aria-disabled="false" title="Case: 아래에 삽입 (as) · Shift+클릭: 위에 (As) · Ctrl+클릭: 감싸기 (ss) · 다이어그램에 드래그" data-command="block.insert.case"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#edf0f5" stroke="#5b77ad"></rect><rect x=".5" y=".5" width="21" height="7" fill="#f6ebdc" stroke="#5b77ad"></rect><path d="M.5 .5 L15.8 7.5 L21.5 .5 M5.3 7.5 V15.5 M10.6 7.5 V15.5 M15.8 7.5 V15.5" fill="none" stroke="#5b77ad"></path></svg></button><button type="button" class="ans-tool" aria-label="While" aria-disabled="false" title="While: 아래에 삽입 (aw) · Shift+클릭: 위에 (Aw) · Ctrl+클릭: 감싸기 (sw) · 다이어그램에 드래그" data-command="block.insert.while"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#dce6f6" stroke="#5b77ad"></rect><rect x="5.5" y="5.5" width="16" height="10" fill="#edf0f5" stroke="#5b77ad"></rect></svg></button><button type="button" class="ans-tool" aria-label="Do-While" aria-disabled="false" title="Do-While: 아래에 삽입 (ad) · Shift+클릭: 위에 (Ad) · Ctrl+클릭: 감싸기 (sd) · 다이어그램에 드래그" data-command="block.insert.doWhile"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#dce6f6" stroke="#5b77ad"></rect><rect x="5.5" y=".5" width="16" height="10" fill="#edf0f5" stroke="#5b77ad"></rect></svg></button><button type="button" class="ans-tool" aria-label="무한 반복" aria-disabled="false" title="무한 반복: 아래에 삽입 (ae) · Shift+클릭: 위에 (Ae) · Ctrl+클릭: 감싸기 (se) · 다이어그램에 드래그" data-command="block.insert.endless"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#dce6f6" stroke="#5b77ad"></rect><rect x="5.5" y="4.5" width="16" height="7" fill="#edf0f5" stroke="#5b77ad"></rect></svg></button><button type="button" class="ans-tool" aria-label="탈출" aria-disabled="false" title="탈출: 아래에 삽입 (ax) · Shift+클릭: 위에 (Ax) · 다이어그램에 드래그" data-command="block.insert.exit"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#edf0f5" stroke="#5b77ad"></rect><path d="M6 .5 L.5 8 L6 15.5" fill="none" stroke="#5b77ad"></path></svg></button><button type="button" class="ans-tool" aria-label="병렬 처리" aria-disabled="false" title="병렬 처리: 아래에 삽입 (at) · Shift+클릭: 위에 (At) · Ctrl+클릭: 감싸기 (st) · 다이어그램에 드래그" data-command="block.insert.parallel"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#dce6f6" stroke="#5b77ad"></rect><rect x=".5" y="4.5" width="21" height="7" fill="#edf0f5" stroke="#5b77ad"></rect><path d="M11 4.5 V11.5 M4 .5 L.5 4.5 M18 .5 L21.5 4.5 M.5 11.5 L4 15.5 M21.5 11.5 L18 15.5" fill="none" stroke="#5b77ad"></path></svg></button><button type="button" class="ans-tool" aria-label="호출" aria-disabled="false" title="호출: 아래에 삽입 (ac) · Shift+클릭: 위에 (Ac) · 다이어그램에 드래그" data-command="block.insert.call"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#edf0f5" stroke="#5b77ad"></rect><path d="M4.5 .5 V15.5 M17.5 .5 V15.5" fill="none" stroke="#5b77ad"></path></svg></button></span><span class="ans-sep" aria-hidden="true" data-wrap="start"></span><div class="ans-tool-root ans-icon-on-narrow"><button type="button" class="ans-tool" aria-haspopup="menu" aria-expanded="false" aria-disabled="true" aria-label="감싸기" title="먼저 블록을 선택하세요."><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#f6ebdc" stroke="#5b77ad"></rect><rect x="5.5" y="4.5" width="11" height="7" fill="#edf0f5" stroke="#5b77ad"></rect></svg><span class="ans-tool-label">감싸기</span><svg class="ans-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"></path></svg></button></div><span class="ans-zoom-group" role="group" aria-label="확대 · 축소"><button type="button" class="ans-tool" aria-label="축소" aria-disabled="false" title="축소 (-)" data-command="view.zoom.out"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13 M15.5 15.5L20 20 M8 10.5h5"></path></svg></button><button type="button" class="ans-tool ans-zoom-level" aria-label="100%로" title="100%로" data-command="view.zoom.reset"><span class="ans-tool-label">100%</span></button><button type="button" class="ans-tool" aria-label="확대" aria-disabled="false" title="확대 (+)" data-command="view.zoom.in"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13 M15.5 15.5L20 20 M8 10.5h5 M10.5 8v5"></path></svg></button></span></div><div class="ans-canvas-slot"><div><div class="ans-canvas " tabindex="0" data-scheme="light" style="--ans-edit-field: #d0500b; --ans-edit-error: #b42318; --ans-field-paper: #ffffff; --ans-field-text: #151a22; --ans-field-muted: #5a6476;" data-theme="default"><div class="ans-sizer" style="width: 724px; height: 636px;"><div class="ans-stage" style="width: 676px; height: 588px; transform: scale(1);"><div class="ans-document"><svg xmlns="http://www.w3.org/2000/svg" width="676" height="588" viewBox="0 0 676 588"><rect width="100%" height="100%" fill="#ffffff"></rect><g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">main()</tspan></text>
+<path d="M24 64 L292 64" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<rect x="24" y="64" width="268" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">global</tspan> path, visited</text>
+<rect x="24" y="96" width="268" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="116" font-size="13" fill="#151a22" xml:space="preserve">path, visited = [], set()</text>
+<rect x="24" y="128" width="268" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="148" font-size="13" fill="#151a22" xml:space="preserve">maze = read_maze()</text>
+<rect x="24" y="160" width="268" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M31 160 L31 192" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<path d="M285 160 L285 192" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<text x="41" y="180" font-size="13" fill="#151a22" xml:space="preserve">found ← <tspan font-weight="600">solve</tspan>(maze, maze.entrance)</text>
+<rect x="24" y="192" width="268" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M24 192 L155 240 L292 192" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="155" y="210" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">found</text>
+<text x="30" y="235" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="286" y="235" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="24" y="240" width="131" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="260" font-size="13" fill="#151a22" xml:space="preserve">draw_thread(path)</text>
+<rect x="155" y="240" width="137" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="165" y="260" font-size="13" fill="#151a22" xml:space="preserve">print(<tspan fill="#8a5a00">"출구 없음"</tspan>)</text>
+<text x="380" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="380" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">solve(maze, p)</tspan></text>
+<path d="M380 64 L652 64" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<rect x="380" y="64" width="272" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M380 64 L565 112 L652 64" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="565" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">p == maze.exit</text>
+<text x="386" y="107" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="646" y="107" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="380" y="112" width="185" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="390" y="132" font-size="13" fill="#151a22" xml:space="preserve">path.append(p)</text>
+<rect x="380" y="144" width="185" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M394 144 L380 160 L394 176" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="404" y="164" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">True</tspan></text>
+<rect x="565" y="112" width="87" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<circle cx="608.5" cy="144" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"></circle>
+<path d="M604 148.5 L613 139.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"></path>
+<rect x="380" y="176" width="272" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M380 176 L566 224 L652 176" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="551" y="194" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">maze.wall(p) <tspan fill="#1f45d6">or</tspan> p <tspan fill="#1f45d6">in</tspan> visited</text>
+<text x="386" y="219" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="646" y="219" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="380" y="224" width="186" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M394 224 L380 240 L394 256" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="404" y="244" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">False</tspan></text>
+<rect x="566" y="224" width="86" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<circle cx="609" cy="240" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"></circle>
+<path d="M604.5 244.5 L613.5 235.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"></path>
+<rect x="380" y="256" width="272" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="390" y="276" font-size="13" fill="#151a22" xml:space="preserve">visited.add(p)</text>
+<rect x="380" y="288" width="272" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="390" y="308" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 실을 푼다</tspan></text>
+<text x="390" y="326" font-size="13" fill="#151a22" xml:space="preserve">path.append(p)</text>
+<rect x="380" y="338" width="272" height="144" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="390" y="358" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">for</tspan> d <tspan fill="#1f45d6">in</tspan> (N, E, S, W)</text>
+<rect x="402" y="370" width="250" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M409 370 L409 402" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<path d="M645 370 L645 402" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<text x="419" y="390" font-size="13" fill="#151a22" xml:space="preserve">ok ← <tspan font-weight="600">solve</tspan>(maze, p + d)</text>
+<rect x="402" y="402" width="250" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M402 402 L570 450 L652 402" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="570" y="420" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">ok</text>
+<text x="408" y="445" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="646" y="445" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="402" y="450" width="168" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M416 450 L402 466 L416 482" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="426" y="470" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">True</tspan></text>
+<rect x="570" y="450" width="82" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<circle cx="611" cy="466" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"></circle>
+<path d="M606.5 470.5 L615.5 461.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"></path>
+<rect x="380" y="482" width="272" height="50" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="390" y="502" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#22702a"># 실을 감는다</tspan></text>
+<text x="390" y="520" font-size="13" fill="#151a22" xml:space="preserve">path.pop()</text>
+<rect x="380" y="532" width="272" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="390" y="552" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan> <tspan fill="#1f45d6">False</tspan></text>
+</g></svg></div><svg class="ans-overlay" aria-hidden="true" width="676" height="588" viewBox="0 0 676 588"></svg><svg class="ans-field-frame ans-is-hidden" aria-hidden="true"><rect shape-rendering="crispEdges"></rect></svg><textarea class="ans-inline-editor ans-is-hidden"></textarea></div></div><div class="ans-drag-label ans-is-hidden" style="font-family: sans-serif;"></div></div></div></div><div class="ans-statusbar" role="status" aria-label="상태"><span class="ans-selection" data-testid="selection">선택한 것 없음</span></div></div></template>
+<template id="screen-merge-sort"><div class="ans-app" data-scheme="light" data-mode="edit" lang="ko" style="--ans-ui-font: system-ui, 'Malgun Gothic', sans-serif;"><div class="ans-menubar"><span class="ans-brand">AriadneNSD</span><div class="ans-menu-root"><button type="button" class="ans-menu-button ans-hamburger" aria-haspopup="menu" aria-expanded="false" aria-label="메뉴"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16 M4 12h16 M4 17h16"></path></svg></button></div><nav class="ans-menus" role="menubar"><div class="ans-menu-root"><button type="button" class="ans-menu-button" aria-haspopup="menu" aria-expanded="false">파일</button></div><div class="ans-menu-root"><button type="button" class="ans-menu-button" aria-haspopup="menu" aria-expanded="false">편집</button></div><div class="ans-menu-root"><button type="button" class="ans-menu-button" aria-haspopup="menu" aria-expanded="false">다이어그램</button></div><div class="ans-menu-root"><button type="button" class="ans-menu-button" aria-haspopup="menu" aria-expanded="false">보기</button></div></nav><span class="ans-file-name" data-testid="file-name">병합 정렬.ns.svg</span></div><div class="ans-toolbar" role="toolbar" aria-label="툴바"><span style="display: contents;"><button type="button" class="ans-tool" aria-label="저장" aria-disabled="false" title="저장 (Ctrl+S)" data-command="file.save"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6"></path></svg></button></span><span style="display: contents;"><span class="ans-sep" aria-hidden="true" data-wrap="start"></span><button type="button" class="ans-tool" aria-label="실행 취소" aria-disabled="true" title="실행 취소할 것이 없습니다." data-command="edit.undo"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8H5V4 M5 8a8 8 0 1 1 1.8 8.5"></path></svg></button><button type="button" class="ans-tool" aria-label="다시 하기" aria-disabled="true" title="다시 할 것이 없습니다." data-command="edit.redo"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8h4V4 M19 8a8 8 0 1 0 -1.8 8.5"></path></svg></button></span><span style="display: contents;"><span class="ans-sep" aria-hidden="true" data-wrap="start"></span><button type="button" class="ans-tool" aria-label="잘라내기" aria-disabled="true" title="먼저 블록을 선택하세요." data-command="edit.cut"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20a2.5 2.5 0 1 0 0-.1 M18 20a2.5 2.5 0 1 0 0-.1 M7.5 18L17 4 M16.5 18L7 4"></path></svg></button><button type="button" class="ans-tool" aria-label="복사" aria-disabled="true" title="먼저 블록을 선택하세요." data-command="edit.copy"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9z M5 15H4V4h11v1"></path></svg></button><button type="button" class="ans-tool" aria-label="아래에 붙여넣기" aria-disabled="false" title="아래에 붙여넣기 (Ctrl+V)" data-command="edit.paste"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5v16h14V5h-3 M9 3h6v4H9z"></path></svg></button></span><span style="display: contents;"><span class="ans-sep" aria-hidden="true" data-wrap="start"></span><button type="button" class="ans-tool" aria-label="처리" aria-disabled="false" title="처리: 아래에 삽입 (o) · Shift+클릭: 위에 (O) · 다이어그램에 드래그" data-command="block.insert.process"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#edf0f5" stroke="#5b77ad"></rect></svg></button><button type="button" class="ans-tool" aria-label="If" aria-disabled="false" title="If: 아래에 삽입 (ai) · Shift+클릭: 위에 (Ai) · Ctrl+클릭: 감싸기 (si) · 다이어그램에 드래그" data-command="block.insert.if"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#edf0f5" stroke="#5b77ad"></rect><rect x=".5" y=".5" width="21" height="7" fill="#f6ebdc" stroke="#5b77ad"></rect><path d="M.5 .5 L11 7.5 L21.5 .5 M11 7.5 V15.5" fill="none" stroke="#5b77ad"></path></svg></button><button type="button" class="ans-tool" aria-label="Case" aria-disabled="false" title="Case: 아래에 삽입 (as) · Shift+클릭: 위에 (As) · Ctrl+클릭: 감싸기 (ss) · 다이어그램에 드래그" data-command="block.insert.case"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#edf0f5" stroke="#5b77ad"></rect><rect x=".5" y=".5" width="21" height="7" fill="#f6ebdc" stroke="#5b77ad"></rect><path d="M.5 .5 L15.8 7.5 L21.5 .5 M5.3 7.5 V15.5 M10.6 7.5 V15.5 M15.8 7.5 V15.5" fill="none" stroke="#5b77ad"></path></svg></button><button type="button" class="ans-tool" aria-label="While" aria-disabled="false" title="While: 아래에 삽입 (aw) · Shift+클릭: 위에 (Aw) · Ctrl+클릭: 감싸기 (sw) · 다이어그램에 드래그" data-command="block.insert.while"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#dce6f6" stroke="#5b77ad"></rect><rect x="5.5" y="5.5" width="16" height="10" fill="#edf0f5" stroke="#5b77ad"></rect></svg></button><button type="button" class="ans-tool" aria-label="Do-While" aria-disabled="false" title="Do-While: 아래에 삽입 (ad) · Shift+클릭: 위에 (Ad) · Ctrl+클릭: 감싸기 (sd) · 다이어그램에 드래그" data-command="block.insert.doWhile"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#dce6f6" stroke="#5b77ad"></rect><rect x="5.5" y=".5" width="16" height="10" fill="#edf0f5" stroke="#5b77ad"></rect></svg></button><button type="button" class="ans-tool" aria-label="무한 반복" aria-disabled="false" title="무한 반복: 아래에 삽입 (ae) · Shift+클릭: 위에 (Ae) · Ctrl+클릭: 감싸기 (se) · 다이어그램에 드래그" data-command="block.insert.endless"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#dce6f6" stroke="#5b77ad"></rect><rect x="5.5" y="4.5" width="16" height="7" fill="#edf0f5" stroke="#5b77ad"></rect></svg></button><button type="button" class="ans-tool" aria-label="탈출" aria-disabled="false" title="탈출: 아래에 삽입 (ax) · Shift+클릭: 위에 (Ax) · 다이어그램에 드래그" data-command="block.insert.exit"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#edf0f5" stroke="#5b77ad"></rect><path d="M6 .5 L.5 8 L6 15.5" fill="none" stroke="#5b77ad"></path></svg></button><button type="button" class="ans-tool" aria-label="병렬 처리" aria-disabled="false" title="병렬 처리: 아래에 삽입 (at) · Shift+클릭: 위에 (At) · Ctrl+클릭: 감싸기 (st) · 다이어그램에 드래그" data-command="block.insert.parallel"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#dce6f6" stroke="#5b77ad"></rect><rect x=".5" y="4.5" width="21" height="7" fill="#edf0f5" stroke="#5b77ad"></rect><path d="M11 4.5 V11.5 M4 .5 L.5 4.5 M18 .5 L21.5 4.5 M.5 11.5 L4 15.5 M21.5 11.5 L18 15.5" fill="none" stroke="#5b77ad"></path></svg></button><button type="button" class="ans-tool" aria-label="호출" aria-disabled="false" title="호출: 아래에 삽입 (ac) · Shift+클릭: 위에 (Ac) · 다이어그램에 드래그" data-command="block.insert.call"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#edf0f5" stroke="#5b77ad"></rect><path d="M4.5 .5 V15.5 M17.5 .5 V15.5" fill="none" stroke="#5b77ad"></path></svg></button></span><span class="ans-sep" aria-hidden="true" data-wrap="start"></span><div class="ans-tool-root ans-icon-on-narrow"><button type="button" class="ans-tool" aria-haspopup="menu" aria-expanded="false" aria-disabled="true" aria-label="감싸기" title="먼저 블록을 선택하세요."><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#f6ebdc" stroke="#5b77ad"></rect><rect x="5.5" y="4.5" width="11" height="7" fill="#edf0f5" stroke="#5b77ad"></rect></svg><span class="ans-tool-label">감싸기</span><svg class="ans-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"></path></svg></button></div><span class="ans-zoom-group" role="group" aria-label="확대 · 축소"><button type="button" class="ans-tool" aria-label="축소" aria-disabled="false" title="축소 (-)" data-command="view.zoom.out"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13 M15.5 15.5L20 20 M8 10.5h5"></path></svg></button><button type="button" class="ans-tool ans-zoom-level" aria-label="100%로" title="100%로" data-command="view.zoom.reset"><span class="ans-tool-label">100%</span></button><button type="button" class="ans-tool" aria-label="확대" aria-disabled="false" title="확대 (+)" data-command="view.zoom.in"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13 M15.5 15.5L20 20 M8 10.5h5 M10.5 8v5"></path></svg></button></span></div><div class="ans-canvas-slot"><div><div class="ans-canvas " tabindex="0" data-scheme="light" style="--ans-edit-field: #d0500b; --ans-edit-error: #b42318; --ans-field-paper: #ffffff; --ans-field-text: #151a22; --ans-field-muted: #5a6476;" data-theme="default"><div class="ans-sizer" style="width: 366px; height: 552px;"><div class="ans-stage" style="width: 318px; height: 504px; transform: scale(1);"><div class="ans-document"><svg xmlns="http://www.w3.org/2000/svg" width="318" height="504" viewBox="0 0 318 504"><rect width="100%" height="100%" fill="#ffffff"></rect><g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">merge_sort(a, lo, hi)</tspan></text>
+<path d="M24 64 L294 64" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<rect x="24" y="64" width="270" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M24 64 L182 112 L294 64" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="182" y="82" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">hi - lo &lt; <tspan fill="#8a5a00">2</tspan></text>
+<text x="30" y="107" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="288" y="107" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="24" y="112" width="158" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M38 112 L24 128 L38 144" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="48" y="132" font-size="13" fill="#151a22" xml:space="preserve"><tspan fill="#1f45d6">return</tspan></text>
+<rect x="182" y="112" width="112" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<circle cx="238" cy="128" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"></circle>
+<path d="M233.5 132.5 L242.5 123.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"></path>
+<rect x="24" y="144" width="270" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="164" font-size="13" fill="#151a22" xml:space="preserve">mid = (lo + hi) &gt;&gt; <tspan fill="#8a5a00">1</tspan></text>
+<rect x="24" y="176" width="270" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M31 176 L31 208" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<path d="M287 176 L287 208" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<text x="41" y="196" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">merge_sort</tspan>(a, lo, mid)</text>
+<rect x="24" y="208" width="270" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M31 208 L31 240" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<path d="M287 208 L287 240" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<text x="41" y="228" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">merge_sort</tspan>(a, mid, hi)</text>
+<rect x="24" y="240" width="270" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="260" font-size="13" fill="#151a22" xml:space="preserve">i, j, tmp = lo, mid, []</text>
+<rect x="24" y="272" width="270" height="144" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="292" font-size="13" fill="#151a22" xml:space="preserve">i &lt; mid <tspan fill="#1f45d6">and</tspan> j &lt; hi</text>
+<rect x="46" y="304" width="248" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M46 304 L170 352 L294 304" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="170" y="322" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">a[i] &lt;= a[j]</text>
+<text x="52" y="347" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="288" y="347" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="46" y="352" width="124" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="56" y="372" font-size="13" fill="#151a22" xml:space="preserve">tmp.append(a[i])</text>
+<rect x="46" y="384" width="124" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="56" y="404" font-size="13" fill="#151a22" xml:space="preserve">i += <tspan fill="#8a5a00">1</tspan></text>
+<rect x="170" y="352" width="124" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="180" y="372" font-size="13" fill="#151a22" xml:space="preserve">tmp.append(a[j])</text>
+<rect x="170" y="384" width="124" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="180" y="404" font-size="13" fill="#151a22" xml:space="preserve">j += <tspan fill="#8a5a00">1</tspan></text>
+<rect x="24" y="416" width="270" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="436" font-size="13" fill="#151a22" xml:space="preserve">tmp += a[i:mid] + a[j:hi]</text>
+<rect x="24" y="448" width="270" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="468" font-size="13" fill="#151a22" xml:space="preserve">a[lo:hi] = tmp</text>
+</g></svg></div><svg class="ans-overlay" aria-hidden="true" width="318" height="504" viewBox="0 0 318 504"></svg><svg class="ans-field-frame ans-is-hidden" aria-hidden="true"><rect shape-rendering="crispEdges"></rect></svg><textarea class="ans-inline-editor ans-is-hidden"></textarea></div></div><div class="ans-drag-label ans-is-hidden" style="font-family: sans-serif;"></div></div></div></div><div class="ans-statusbar" role="status" aria-label="상태"><span class="ans-selection" data-testid="selection">선택한 것 없음</span></div></div></template>
+<template id="screen-vending-machine"><div class="ans-app" data-scheme="light" data-mode="edit" lang="ko" style="--ans-ui-font: system-ui, 'Malgun Gothic', sans-serif;"><div class="ans-menubar"><span class="ans-brand">AriadneNSD</span><div class="ans-menu-root"><button type="button" class="ans-menu-button ans-hamburger" aria-haspopup="menu" aria-expanded="false" aria-label="메뉴"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16 M4 12h16 M4 17h16"></path></svg></button></div><nav class="ans-menus" role="menubar"><div class="ans-menu-root"><button type="button" class="ans-menu-button" aria-haspopup="menu" aria-expanded="false">파일</button></div><div class="ans-menu-root"><button type="button" class="ans-menu-button" aria-haspopup="menu" aria-expanded="false">편집</button></div><div class="ans-menu-root"><button type="button" class="ans-menu-button" aria-haspopup="menu" aria-expanded="false">다이어그램</button></div><div class="ans-menu-root"><button type="button" class="ans-menu-button" aria-haspopup="menu" aria-expanded="false">보기</button></div></nav><span class="ans-file-name" data-testid="file-name">자판기.ns.svg</span></div><div class="ans-toolbar" role="toolbar" aria-label="툴바"><span style="display: contents;"><button type="button" class="ans-tool" aria-label="저장" aria-disabled="false" title="저장 (Ctrl+S)" data-command="file.save"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6"></path></svg></button></span><span style="display: contents;"><span class="ans-sep" aria-hidden="true" data-wrap="start"></span><button type="button" class="ans-tool" aria-label="실행 취소" aria-disabled="true" title="실행 취소할 것이 없습니다." data-command="edit.undo"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 8H5V4 M5 8a8 8 0 1 1 1.8 8.5"></path></svg></button><button type="button" class="ans-tool" aria-label="다시 하기" aria-disabled="true" title="다시 할 것이 없습니다." data-command="edit.redo"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8h4V4 M19 8a8 8 0 1 0 -1.8 8.5"></path></svg></button></span><span style="display: contents;"><span class="ans-sep" aria-hidden="true" data-wrap="start"></span><button type="button" class="ans-tool" aria-label="잘라내기" aria-disabled="true" title="먼저 블록을 선택하세요." data-command="edit.cut"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20a2.5 2.5 0 1 0 0-.1 M18 20a2.5 2.5 0 1 0 0-.1 M7.5 18L17 4 M16.5 18L7 4"></path></svg></button><button type="button" class="ans-tool" aria-label="복사" aria-disabled="true" title="먼저 블록을 선택하세요." data-command="edit.copy"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9z M5 15H4V4h11v1"></path></svg></button><button type="button" class="ans-tool" aria-label="아래에 붙여넣기" aria-disabled="false" title="아래에 붙여넣기 (Ctrl+V)" data-command="edit.paste"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5v16h14V5h-3 M9 3h6v4H9z"></path></svg></button></span><span style="display: contents;"><span class="ans-sep" aria-hidden="true" data-wrap="start"></span><button type="button" class="ans-tool" aria-label="처리" aria-disabled="false" title="처리: 아래에 삽입 (o) · Shift+클릭: 위에 (O) · 다이어그램에 드래그" data-command="block.insert.process"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#edf0f5" stroke="#5b77ad"></rect></svg></button><button type="button" class="ans-tool" aria-label="If" aria-disabled="false" title="If: 아래에 삽입 (ai) · Shift+클릭: 위에 (Ai) · Ctrl+클릭: 감싸기 (si) · 다이어그램에 드래그" data-command="block.insert.if"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#edf0f5" stroke="#5b77ad"></rect><rect x=".5" y=".5" width="21" height="7" fill="#f6ebdc" stroke="#5b77ad"></rect><path d="M.5 .5 L11 7.5 L21.5 .5 M11 7.5 V15.5" fill="none" stroke="#5b77ad"></path></svg></button><button type="button" class="ans-tool" aria-label="Case" aria-disabled="false" title="Case: 아래에 삽입 (as) · Shift+클릭: 위에 (As) · Ctrl+클릭: 감싸기 (ss) · 다이어그램에 드래그" data-command="block.insert.case"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#edf0f5" stroke="#5b77ad"></rect><rect x=".5" y=".5" width="21" height="7" fill="#f6ebdc" stroke="#5b77ad"></rect><path d="M.5 .5 L15.8 7.5 L21.5 .5 M5.3 7.5 V15.5 M10.6 7.5 V15.5 M15.8 7.5 V15.5" fill="none" stroke="#5b77ad"></path></svg></button><button type="button" class="ans-tool" aria-label="While" aria-disabled="false" title="While: 아래에 삽입 (aw) · Shift+클릭: 위에 (Aw) · Ctrl+클릭: 감싸기 (sw) · 다이어그램에 드래그" data-command="block.insert.while"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#dce6f6" stroke="#5b77ad"></rect><rect x="5.5" y="5.5" width="16" height="10" fill="#edf0f5" stroke="#5b77ad"></rect></svg></button><button type="button" class="ans-tool" aria-label="Do-While" aria-disabled="false" title="Do-While: 아래에 삽입 (ad) · Shift+클릭: 위에 (Ad) · Ctrl+클릭: 감싸기 (sd) · 다이어그램에 드래그" data-command="block.insert.doWhile"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#dce6f6" stroke="#5b77ad"></rect><rect x="5.5" y=".5" width="16" height="10" fill="#edf0f5" stroke="#5b77ad"></rect></svg></button><button type="button" class="ans-tool" aria-label="무한 반복" aria-disabled="false" title="무한 반복: 아래에 삽입 (ae) · Shift+클릭: 위에 (Ae) · Ctrl+클릭: 감싸기 (se) · 다이어그램에 드래그" data-command="block.insert.endless"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#dce6f6" stroke="#5b77ad"></rect><rect x="5.5" y="4.5" width="16" height="7" fill="#edf0f5" stroke="#5b77ad"></rect></svg></button><button type="button" class="ans-tool" aria-label="탈출" aria-disabled="false" title="탈출: 아래에 삽입 (ax) · Shift+클릭: 위에 (Ax) · 다이어그램에 드래그" data-command="block.insert.exit"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#edf0f5" stroke="#5b77ad"></rect><path d="M6 .5 L.5 8 L6 15.5" fill="none" stroke="#5b77ad"></path></svg></button><button type="button" class="ans-tool" aria-label="병렬 처리" aria-disabled="false" title="병렬 처리: 아래에 삽입 (at) · Shift+클릭: 위에 (At) · Ctrl+클릭: 감싸기 (st) · 다이어그램에 드래그" data-command="block.insert.parallel"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#dce6f6" stroke="#5b77ad"></rect><rect x=".5" y="4.5" width="21" height="7" fill="#edf0f5" stroke="#5b77ad"></rect><path d="M11 4.5 V11.5 M4 .5 L.5 4.5 M18 .5 L21.5 4.5 M.5 11.5 L4 15.5 M21.5 11.5 L18 15.5" fill="none" stroke="#5b77ad"></path></svg></button><button type="button" class="ans-tool" aria-label="호출" aria-disabled="false" title="호출: 아래에 삽입 (ac) · Shift+클릭: 위에 (Ac) · 다이어그램에 드래그" data-command="block.insert.call"><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#edf0f5" stroke="#5b77ad"></rect><path d="M4.5 .5 V15.5 M17.5 .5 V15.5" fill="none" stroke="#5b77ad"></path></svg></button></span><span class="ans-sep" aria-hidden="true" data-wrap="start"></span><div class="ans-tool-root ans-icon-on-narrow"><button type="button" class="ans-tool" aria-haspopup="menu" aria-expanded="false" aria-disabled="true" aria-label="감싸기" title="먼저 블록을 선택하세요."><svg class="ans-block-icon" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" fill="#f6ebdc" stroke="#5b77ad"></rect><rect x="5.5" y="4.5" width="11" height="7" fill="#edf0f5" stroke="#5b77ad"></rect></svg><span class="ans-tool-label">감싸기</span><svg class="ans-icon" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"></path></svg></button></div><span class="ans-zoom-group" role="group" aria-label="확대 · 축소"><button type="button" class="ans-tool" aria-label="축소" aria-disabled="false" title="축소 (-)" data-command="view.zoom.out"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13 M15.5 15.5L20 20 M8 10.5h5"></path></svg></button><button type="button" class="ans-tool ans-zoom-level" aria-label="100%로" title="100%로" data-command="view.zoom.reset"><span class="ans-tool-label">100%</span></button><button type="button" class="ans-tool" aria-label="확대" aria-disabled="false" title="확대 (+)" data-command="view.zoom.in"><svg class="ans-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13 M15.5 15.5L20 20 M8 10.5h5 M10.5 8v5"></path></svg></button></span></div><div class="ans-canvas-slot"><div><div class="ans-canvas " tabindex="0" data-scheme="light" style="--ans-edit-field: #d0500b; --ans-edit-error: #b42318; --ans-field-paper: #ffffff; --ans-field-text: #151a22; --ans-field-muted: #5a6476;" data-theme="default"><div class="ans-sizer" style="width: 995px; height: 904px;"><div class="ans-stage" style="width: 947px; height: 856px; transform: scale(1);"><div class="ans-document"><svg xmlns="http://www.w3.org/2000/svg" width="947" height="856" viewBox="0 0 947 856"><rect width="100%" height="100%" fill="#ffffff"></rect><g class="ans-render" transform="translate(.5 .5)" font-family="'AriadneNSD Mono', D2Coding, Consolas, 'Malgun Gothic', 'Apple SD Gothic Neo', monospace" style="font-kerning:none">
+<text x="24" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">동전이 들어오면</tspan></text>
+<path d="M24 64 L423 64" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<rect x="24" y="64" width="399" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="84" font-size="13" fill="#151a22" xml:space="preserve">동전의 종류를 알아본다</text>
+<rect x="24" y="96" width="399" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M24 96 L234 144 L423 96" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="234" y="114" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">받는 동전인가?</text>
+<text x="30" y="139" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="417" y="139" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="24" y="144" width="210" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="164" font-size="13" fill="#151a22" xml:space="preserve">잔액에 동전의 값을 더한다</text>
+<rect x="24" y="176" width="210" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="196" font-size="13" fill="#151a22" xml:space="preserve">잔액을 화면에 보인다</text>
+<rect x="24" y="208" width="210" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M31 208 L31 240" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<path d="M227 208 L227 240" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<text x="41" y="228" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">살 수 있는 음료에 불을 켠다</tspan></text>
+<rect x="234" y="144" width="189" height="96" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="244" y="164" font-size="13" fill="#151a22" xml:space="preserve">동전을 반환구로 돌려보낸다</text>
+<text x="24" y="296" font-size="12" fill="#5a6476" xml:space="preserve">Event</text>
+<text x="24" y="313" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">음료 버튼을 누르면</tspan></text>
+<path d="M24 324 L541 324" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<rect x="24" y="324" width="517" height="60" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M24 324 L400 384 L541 324" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<path d="M155 344.9 L155 384" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<path d="M286 365.81 L286 384" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<text x="400" y="342" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">고른 음료</text>
+<text x="30" y="379" font-size="12" fill="#4b5567" xml:space="preserve">커피</text>
+<text x="161" y="379" font-size="12" fill="#4b5567" xml:space="preserve">녹차</text>
+<text x="292" y="379" font-size="12" fill="#4b5567" xml:space="preserve">생수</text>
+<text x="535" y="379" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">default</text>
+<rect x="24" y="384" width="131" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="404" font-size="13" fill="#151a22" xml:space="preserve">값 = 1,200원</text>
+<rect x="155" y="384" width="131" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="165" y="404" font-size="13" fill="#151a22" xml:space="preserve">값 = 1,000원</text>
+<rect x="286" y="384" width="114" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="296" y="404" font-size="13" fill="#151a22" xml:space="preserve">값 = 800원</text>
+<rect x="400" y="384" width="141" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="410" y="404" font-size="13" fill="#151a22" xml:space="preserve">알림음을 낸다</text>
+<rect x="400" y="416" width="141" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M414 416 L400 432 L414 448" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="424" y="436" font-size="13" fill="#151a22" xml:space="preserve">끝낸다</text>
+<rect x="24" y="448" width="517" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M24 448 L383 496 L541 448" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="383" y="466" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">품절인가?</text>
+<text x="30" y="491" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="535" y="491" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="24" y="496" width="359" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="516" font-size="13" fill="#151a22" xml:space="preserve">"품절"을 보인다</text>
+<rect x="24" y="528" width="359" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M38 528 L24 544 L38 560" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="48" y="548" font-size="13" fill="#151a22" xml:space="preserve">끝낸다</text>
+<rect x="383" y="496" width="158" height="64" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<circle cx="462" cy="528" r="3.5" fill="none" stroke="#5a6476" stroke-width="1.1"></circle>
+<path d="M457.5 532.5 L466.5 523.5" fill="none" stroke="#5a6476" stroke-width="1.1" stroke-linecap="round"></path>
+<rect x="24" y="560" width="517" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M24 560 L339 608 L541 560" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="339" y="578" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">잔액 ≥ 값?</text>
+<text x="30" y="603" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="535" y="603" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="24" y="608" width="315" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="628" font-size="13" fill="#151a22" xml:space="preserve">음료를 내보낸다</text>
+<rect x="24" y="640" width="315" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="660" font-size="13" fill="#151a22" xml:space="preserve">잔액에서 값을 뺀다</text>
+<rect x="24" y="672" width="315" height="96" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="692" font-size="13" fill="#151a22" xml:space="preserve">잔액 &gt; 0</text>
+<rect x="46" y="704" width="293" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="56" y="724" font-size="13" fill="#151a22" xml:space="preserve">잔액 이하의 가장 큰 동전으로 거스름을 낸다</text>
+<rect x="46" y="736" width="293" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="56" y="756" font-size="13" fill="#151a22" xml:space="preserve">잔액에서 그 동전의 값을 뺀다</text>
+<rect x="24" y="768" width="315" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="34" y="788" font-size="13" fill="#151a22" xml:space="preserve">화면을 처음으로 되돌린다</text>
+<rect x="24" y="800" width="315" height="32" fill="#ebe7f4" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M31 800 L31 832" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<path d="M332 800 L332 832" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<text x="41" y="820" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">살 수 있는 음료에 불을 켠다</tspan></text>
+<rect x="339" y="608" width="202" height="224" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="349" y="628" font-size="13" fill="#151a22" xml:space="preserve">"잔액이 모자랍니다"를 보인다</text>
+<text x="629" y="36" font-size="12" fill="#5a6476" xml:space="preserve">Method</text>
+<text x="629" y="53" font-size="13" fill="#151a22" xml:space="preserve"><tspan font-weight="600">살 수 있는 음료에 불을 켠다</tspan></text>
+<path d="M629 64 L923 64" fill="none" stroke="#5b77ad" stroke-width="1" style="shape-rendering: crispEdges;"></path>
+<rect x="629" y="64" width="294" height="112" fill="#dce6f6" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="639" y="84" font-size="13" fill="#151a22" xml:space="preserve">버튼마다</text>
+<rect x="651" y="96" width="272" height="48" fill="#f6ebdc" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<path d="M651 96 L787 144 L923 96" fill="none" stroke="#5b77ad" stroke-width="1"></path>
+<text x="787" y="114" text-anchor="middle" font-size="13" fill="#151a22" stroke="#f6ebdc" stroke-width="6" stroke-linejoin="round" paint-order="stroke" xml:space="preserve">값 ≤ 잔액이고 재고가 있는가?</text>
+<text x="657" y="139" font-size="12" fill="#4b5567" xml:space="preserve">참</text>
+<text x="917" y="139" text-anchor="end" font-size="12" fill="#4b5567" xml:space="preserve">거짓</text>
+<rect x="651" y="144" width="136" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="661" y="164" font-size="13" fill="#151a22" xml:space="preserve">버튼의 불을 켠다</text>
+<rect x="787" y="144" width="136" height="32" fill="#edf0f5" stroke="#5b77ad" stroke-width="1" shape-rendering="crispEdges"></rect>
+<text x="797" y="164" font-size="13" fill="#151a22" xml:space="preserve">버튼의 불을 끈다</text>
+</g></svg></div><svg class="ans-overlay" aria-hidden="true" width="947" height="856" viewBox="0 0 947 856"></svg><svg class="ans-field-frame ans-is-hidden" aria-hidden="true"><rect shape-rendering="crispEdges"></rect></svg><textarea class="ans-inline-editor ans-is-hidden"></textarea></div></div><div class="ans-drag-label ans-is-hidden" style="font-family: sans-serif;"></div></div></div></div><div class="ans-statusbar" role="status" aria-label="상태"><span class="ans-selection" data-testid="selection">선택한 것 없음</span></div></div></template>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const markSvg = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 2 14.5 13.5H1.5ZM8 6.5V9.5M8 11.5V11.6"/></svg>';
+const text = {
+  autosave: '자동 저장을 멈췄습니다: 파일에 쓸 권한이 없습니다. Ctrl+S로 저장하면 다시 묻습니다.',
+  drawing: '“미로 찾기”의 그림이 다른 도구로 고쳐져 모델과 다를 수 있습니다. 편집기는 모델을 보여 줍니다. 저장하면 그림을 모델로 다시 그리므로, 그림에서만 고친 것은 사라집니다.',
+  left: '“과제 3”의 고친 내용은 파일에 저장되지 않았습니다. 이 브라우저에 보관되어 있습니다.',
+  swap: '참 · 거짓 분기의 블록을 맞바꿨습니다. 조건은 그대로라 뜻이 바뀌었습니다. 조건을 수정하세요.',
+  png: 'PNG로 내보내지 못했습니다.', top: '다이어그램의 맨 위입니다.', copied: '블록 3개를 복사했습니다.',
+};
+
+function toastEl(t, close) {
+  const e = el('div', { className: 'toast' });
+  e.dataset.kind = t.kind === 'info' ? 'info' : 'warn';
+  if (t.kind !== 'info') { const m = el('span', { className: 'mark' }); m.innerHTML = markSvg; e.append(m); }
+  const x = el('button', { type: 'button', textContent: '✕' }); x.setAttribute('aria-label', '알림 닫기'); x.addEventListener('click', () => close(t));
+  e.append(el('span', { textContent: t.text }), x);
+  e.addEventListener('mouseenter', () => { t.held = true; }); e.addEventListener('mouseleave', () => { t.held = false; t.left = 10; });
+  return e;
+}
+/** Fills a window with the app's screen and puts the toasts in it. */
+function screen(box, doc) {
+  box.replaceChildren($('#screen-' + doc).content.cloneNode(true));
+  $$('[tabindex]', box).forEach((e) => { e.tabIndex = -1; }); $$('.ans-app button', box).forEach((b) => { b.tabIndex = -1; });
+}
+function placeToasts(box, toasts, { place, look }, close, isModal = false) {
+  $$('.toasts', box).forEach((e) => e.remove());
+  if (!toasts.length) return;
+  const list = el('div', { className: 'toasts' }); list.dataset.place = place; list.dataset.look = look; list.setAttribute('role', 'alert');
+  // One at a time where three would cover the modal or a phone's diagram.
+  const most = isModal || box.classList.contains('narrow') ? 1 : 3;
+  toasts.slice(0, most).forEach((t) => list.append(toastEl(t, close)));
+  if (toasts.length > most) list.append(el('div', { className: 'more', textContent: `${toasts.length - most}개 더` }));
+  const slot = $('.ans-canvas-slot', box);
+  if (place === 3) slot.before(list);
+  else if (place === 1 && isModal) { list.dataset.over = 'modal'; $('.ans-app', box).append(list); }
+  else slot.append(list);
+}
+
+const set = { what: 1, place: 1, look: 1, stay: 1, both: 1, doc: 'maze', scheme: 'light', hc: 0, narrow: 0 };
+let toasts = [], status = null, modal = false;
+const play = $('#play');
+const close = (t) => { toasts = toasts.filter((o) => o !== t); draw(); };
+function draw() {
+  play.classList.toggle('hc', !!set.hc); play.classList.toggle('narrow', !!set.narrow);
+  $$('[data-scheme]', play).forEach((e) => { e.dataset.scheme = set.scheme; });
+  placeToasts(play, toasts, set, close, modal);
+  const bar = $('.ans-statusbar', play);
+  $$('.ans-notice,.ans-notice-close', bar).forEach((e) => e.remove());
+  if (status) {
+    const n = el('span', { className: 'ans-notice', textContent: status.text, title: status.text }); n.dataset.level = status.kind === 'info' ? 'info' : 'warn';
+    bar.append(n);
+    if (status.kind !== 'info') { const x = el('button', { type: 'button', className: 'ans-notice-close', textContent: '✕' }); x.setAttribute('aria-label', '알림 닫기'); x.addEventListener('click', () => { status = null; draw(); }); bar.append(x); }
+  }
+  $('.demo-modal', play)?.remove();
+  if (modal) {
+    const m = el('div', { className: 'demo-modal' });
+    m.innerHTML = '<div class="ans-modal"><header><h2>내려받을 파일 이름</h2></header><div class="ans-modal-body"><div class="ans-dialog"><input value="미로 찾기.ns.svg" aria-label="파일 이름"><div class="ans-dialog-buttons"><button type="button" data-x>취소</button><button type="button" data-x data-default="true">확인</button></div></div></div></div>';
+    $$('[data-x]', m).forEach((b) => b.addEventListener('click', () => { modal = false; draw(); }));
+    $('.ans-app', play).append(m);
+  }
+  $$('[data-set]').forEach((b) => b.setAttribute('aria-pressed', String(String(set[b.dataset.set]) === b.dataset.value)));
+}
+function fire(kind, message, topic) {
+  const t = { kind, text: message, topic, left: kind === 'info' ? 6 : 10 };
+  const isToast = set.what === 3 || (set.what === 2 && kind !== 'info') || (set.what === 1 && kind === 'warn');
+  if (isToast) toasts = [t, ...toasts.filter((o) => o.text !== message)];
+  if (!isToast || set.both === 2) status = { ...t, left: 6 };
+}
+setInterval(() => {
+  let changed = false;
+  for (const t of [...toasts]) if ((set.stay === 2 || t.kind === 'info') && !t.held && --t.left <= 0) { toasts = toasts.filter((o) => o !== t); changed = true; }
+  if (status?.kind === 'info' && --status.left <= 0) { status = null; changed = true; }
+  if (changed) draw();
+}, 1000);
+
+const events = [
+  ['자동 저장 멈춤', () => fire('warn', text.autosave, 'save')],
+  ['그림이 고쳐진 파일 열기', () => { fire('warn', text.drawing, 'save'); fire(set.what === 0 ? 'info' : 'warn', text.left); }],
+  ['참 · 거짓 맞바꾸기', () => fire('warn', text.swap)],
+  ['내보내기 실패', () => fire('warn', text.png)],
+  ['거절', () => fire('refusal', text.top)],
+  ['안내', () => fire('info', text.copied)],
+  ['저장 성공(풀림)', () => { toasts = toasts.filter((t) => t.topic !== 'save'); if (status?.topic === 'save') status = null; }],
+  ['모달 열기 · 닫기', () => { modal = !modal; }],
+  ['모두 지우기', () => { toasts = []; status = null; modal = false; }],
+];
+events.forEach(([label, run]) => { const b = el('button', { type: 'button', className: 'pick', textContent: label }); b.addEventListener('click', () => { run(); draw(); }); $('#fire').append(b); });
+
+function rows(host, list) {
+  for (const [name, key, options] of list) {
+    host.append(el('b', { textContent: name }), el('div', { className: 'set' }, ...options.map(([value, label]) => {
+      const b = el('button', { type: 'button', className: 'pick', textContent: label }); b.dataset.set = key; b.dataset.value = value;
+      b.addEventListener('click', () => choose(key, value)); return b;
+    })));
+  }
+}
+function choose(key, value) {
+  set[key] = value;
+  if (key === 'doc') screen(play, value);
+  if (key === 'what') { toasts = []; status = null; }
+  draw();
+}
+rows($('#choices'), [
+  ['Q1 토스트로', 'what', [[0, '지금(없음)'], [1, '1 경고만'], [2, '2 경고와 거절'], [3, '3 모두']]],
+  ['Q2 자리', 'place', [[1, '1 오른쪽 위'], [2, '2 오른쪽 아래'], [3, '3 띠']]],
+  ['Q3 모습', 'look', [[1, '1 테두리'], [2, '2 채움']]],
+  ['Q4 시간', 'stay', [[1, '1 닫거나 풀릴 때까지'], [2, '2 10초']]],
+  ['Q5 상태 표시줄에도', 'both', [[1, '1 토스트에만'], [2, '2 두 곳 모두']]],
+]);
+rows($('#views'), [
+  ['다이어그램', 'doc', [['maze', '보통'], ['merge-sort', '작은 것'], ['vending-machine', '큰 것']]],
+  ['화면', 'scheme', [['light', '밝게'], ['dark', '어둡게']]],
+  ['대비', 'hc', [[0, '보통'], [1, '고대비']]],
+  ['창', 'narrow', [[0, '넓게'], [1, '휴대폰 폭']]],
+]);
+$$('[data-q]').forEach((q) => $$('.option', q).forEach((o, i) => {
+  const b = el('button', { type: 'button', className: 'pick', textContent: '써 보기에 적용' }); b.dataset.set = q.dataset.q; b.dataset.value = i + 1;
+  b.addEventListener('click', () => choose(q.dataset.q, i + 1)); o.append(b);
+}));
+$$('[data-mini]').forEach((box) => { box.inert = true; screen(box, 'vending-machine'); placeToasts(box, [{ kind: 'warn', text: text.autosave }], { place: +box.dataset.mini, look: 1 }, () => {}); });
+$$('[data-look-demo]').forEach((g) => {
+  for (const [scheme, hc] of [['light', 0], ['dark', 0], ['light', 1]]) {
+    const app = el('div', { className: 'ans-app' }, toastEl({ kind: 'warn', text: text.autosave }, () => {})); app.dataset.scheme = scheme; app.dataset.look = g.dataset.lookDemo;
+    const ground = el('div', { className: `ground ${scheme} ${hc ? 'hc' : ''}` }, app); ground.inert = true; g.append(ground);
+  }
+});
+screen(play, set.doc);
+fire('warn', text.autosave, 'save');
+draw();
+}
+</script>
+</body>
+</html>
