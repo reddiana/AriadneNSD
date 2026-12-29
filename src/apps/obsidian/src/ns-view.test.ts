@@ -202,6 +202,21 @@ describe('the NS diagram tab (04-obsidian-plugin 1 · 4)', () => {
   });
 });
 
+/** Answers the question where an example goes (UX OB7), once it is asked. */
+async function answerPlace(
+  view: NsDiagramView,
+  answer: 'replace' | 'newFile' | 'cancel',
+): Promise<void> {
+  const dialog = await vi.waitFor(() => {
+    const asked = view.handle?.chromeState().dialog ?? null;
+    if (asked === null) throw new Error('no question');
+    return asked;
+  });
+  if (answer === 'replace') dialog.answer('');
+  else if (answer === 'newFile') dialog.answerOther();
+  else dialog.answer(null);
+}
+
 describe('the examples in the NS diagram tab (R-EDIT-25, 04-obsidian-plugin 2)', () => {
   const mergeSort = (): Doc => {
     const example = examples.find((item) => item.id === 'merge-sort');
@@ -231,12 +246,19 @@ describe('the examples in the NS diagram tab (R-EDIT-25, 04-obsidian-plugin 2)',
     expect(vault.writes).toHaveLength(1);
   });
 
-  it('T-3518: in a file with a drawing, the example becomes a new file beside it, and this one is neither shown differently nor written', async () => {
+  it('T-3518 · BUG-40: in a file with a drawing the user is asked, and “new file” opens the example beside it, with this one neither shown differently nor written', async () => {
     const text = await savedText();
     const { view, viewFile, vault, newFiles } = setUp(text);
     await view.onLoadFile(viewFile);
     const before = view.handle?.status();
-    await view.openExample('quicksort');
+    const opening = view.openExample('quicksort');
+    await vi.waitFor(() => {
+      expect(view.handle?.chromeState().dialog).not.toBeNull();
+    });
+    expect(JSON.stringify(view.handle?.chromeState().dialog)).toContain('flow.ns.svg');
+    expect(newFiles).toEqual([]);
+    await answerPlace(view, 'newFile');
+    await opening;
     expect(newFiles).toEqual([{ name: 'Quicksort', beside: 'd/flow.ns.svg' }]);
     expect(view.handle?.status()).toEqual(before);
     await view.onUnloadFile(viewFile);
@@ -244,16 +266,77 @@ describe('the examples in the NS diagram tab (R-EDIT-25, 04-obsidian-plugin 2)',
     expect(vault.texts.get('d/flow.ns.svg')).toBe(text);
   });
 
-  it('T-3519: edits not saved yet count as a drawing: the example goes to a new file and the edits are saved', async () => {
+  it('T-3519: edits not saved yet count as a drawing: the user is asked, and with a new file the edits are saved', async () => {
     const { view, viewFile, vault, newFiles } = setUp('', { [settingIds.autoSave]: false });
     await view.onLoadFile(viewFile);
     edit(view);
-    await view.openExample('merge-sort');
+    const opening = view.openExample('merge-sort');
+    await answerPlace(view, 'newFile');
+    await opening;
     expect(newFiles).toHaveLength(1);
     expect(view.handle?.status().dirty).toBe(true);
     await view.onUnloadFile(viewFile);
     expect(vault.writes).toHaveLength(1);
     expect(vault.writes[0]?.text).not.toContain('merge');
+  });
+
+  it('T-3754 · BUG-40: “replace” puts the example in this very file, the one the note shows, and writes it at once', async () => {
+    const { view, viewFile, vault, newFiles } = setUp(await savedText(), {
+      [settingIds.autoSave]: false,
+    });
+    await view.onLoadFile(viewFile);
+    const opening = view.openExample('quicksort');
+    await answerPlace(view, 'replace');
+    await opening;
+    expect(newFiles).toEqual([]);
+    expect(vault.writes.map((write) => write.path)).toEqual(['d/flow.ns.svg']);
+    expect(vault.writes[0]?.text).toContain('quicksort');
+    expect(view.handle?.status().dirty).toBe(false);
+    await view.onUnloadFile(viewFile);
+    expect(vault.writes).toHaveLength(1);
+  });
+
+  it('T-3755 · BUG-40: cancelling, or closing the tab at the question, leaves the drawing and makes no file', async () => {
+    const text = await savedText();
+    const { view, viewFile, vault, newFiles } = setUp(text);
+    await view.onLoadFile(viewFile);
+    const cancelled = view.openExample('quicksort');
+    await answerPlace(view, 'cancel');
+    await cancelled;
+    const left = view.openExample('quicksort');
+    await view.onUnloadFile(viewFile);
+    await left;
+    expect(newFiles).toEqual([]);
+    expect(vault.writes).toEqual([]);
+    expect(vault.texts.get('d/flow.ns.svg')).toBe(text);
+  });
+
+  it('T-3756 · BUG-40: an example nobody edited gives way to the next one in the same file without a question; an edited one asks', async () => {
+    const { view, viewFile, vault, newFiles } = setUp('', {}, mergeSort());
+    await view.onLoadFile(viewFile);
+    await view.openExample('quicksort');
+    expect(view.handle?.chromeState().dialog).toBeNull();
+    expect(vault.texts.get('d/flow.ns.svg')).toContain('quicksort');
+    edit(view);
+    await view.handle?.save();
+    expect(view.handle?.status().dirty).toBe(false);
+    const edited = vault.texts.get('d/flow.ns.svg');
+    const opening = view.openExample('merge-sort');
+    await answerPlace(view, 'cancel');
+    await opening;
+    expect(newFiles).toEqual([]);
+    expect(vault.texts.get('d/flow.ns.svg')).toBe(edited);
+    await view.onUnloadFile(viewFile);
+  });
+
+  it('T-3757: a view-only drawing is never replaced: the example opens as a new file without a question', async () => {
+    const { view, viewFile, vault, newFiles } = setUp(await savedText());
+    await view.onLoadFile(viewFile);
+    view.handle?.setReadOnly(true);
+    await view.openExample('quicksort');
+    expect(newFiles).toHaveLength(1);
+    await view.onUnloadFile(viewFile);
+    expect(vault.writes).toEqual([]);
   });
 
   it('T-3520: a new file made for an example opens with it and is written without an edit, before its tab reports that it closed', async () => {
@@ -438,7 +521,7 @@ describe('Save As, saving and reopening in the NS diagram tab (04-obsidian-plugi
     await view.onUnloadFile(next as unknown as ObsidianFile);
   });
 
-  it('T-3693 · R-EDIT-25: while the first example is still being written, another example goes to a new file', async () => {
+  it('T-3693 · R-EDIT-25: another example picked while the first is still being written takes its place, and that one is what the file keeps', async () => {
     let loaded = (): void => undefined;
     const loading = new Promise<void>((resolve) => {
       loaded = resolve;
@@ -453,9 +536,9 @@ describe('Save As, saving and reopening in the NS diagram tab (04-obsidian-plugi
     const second = view.openExample('quicksort');
     loaded();
     await Promise.all([first, second]);
-    expect(newFiles).toEqual([{ name: 'Quicksort', beside: 'd/flow.ns.svg' }]);
-    expect(vault.writes).toHaveLength(1);
-    expect(vault.writes[0]?.text).toContain('merge');
+    expect(newFiles).toEqual([]);
+    expect(vault.texts.get('d/flow.ns.svg')).toContain('quicksort');
+    expect(view.handle?.status().dirty).toBe(false);
     await view.onUnloadFile(viewFile);
   });
 

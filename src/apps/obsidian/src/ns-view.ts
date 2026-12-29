@@ -1,7 +1,7 @@
 // The NS diagram tab (04-obsidian-plugin 1 · 4): an Obsidian `FileView` that holds one editor for
 // one `.ns.svg` file of the vault, saves it as the user edits (2 s after the last edit, and when
 // the tab closes) and follows changes made outside the tab.
-import type { Doc, Locale } from '@ariadne-nsd/core';
+import type { Content, Doc, Locale } from '@ariadne-nsd/core';
 import type {
   Appearance,
   EditorHandle,
@@ -64,11 +64,24 @@ type Session = {
   readonly autosave: Autosave;
   readonly stop: () => void;
   /**
-   * An example fills the file but is not written yet. The editor calls it clean (nothing was
-   * edited), so without this it would never be saved and the file would stay empty.
+   * The content of the example this tab opened last, or `null`. While the editor still shows this
+   * very content, nothing was drawn and another example may take its place without asking.
    */
-  hasUnwrittenExample: boolean;
+  example: Content | null;
+  /**
+   * The example that fills the file but is not written yet, or `null`. The editor calls it clean
+   * (nothing was edited), so without this it would never be saved and the file would stay as it was.
+   */
+  unwrittenExample: Content | null;
 };
+
+/** Whether the tab shows something of the user's: not an empty file, nor an example as it came. */
+function hasDrawing({ handle, store, example }: Session): boolean {
+  if (handle.state().doc.content === example) {
+    return false;
+  }
+  return store.lastText() !== '' || handle.status().dirty;
+}
 
 export class NsDiagramView extends FileView {
   private session: Session | null = null;
@@ -170,6 +183,7 @@ export class NsDiagramView extends FileView {
       stopMigrated();
       topLayer.stop();
     };
+    const opened = text === '' && example !== null ? handle.state().doc.content : null;
     const session: Session = {
       file,
       handle,
@@ -177,12 +191,13 @@ export class NsDiagramView extends FileView {
       root,
       autosave,
       stop,
-      hasUnwrittenExample: text === '' && example !== null,
+      example: opened,
+      unwrittenExample: opened,
     };
     this.session = session;
     services.editorStarted(handle);
     handle.focus();
-    if (session.hasUnwrittenExample) {
+    if (session.unwrittenExample !== null) {
       void this.writeExample(session);
     }
   }
@@ -200,9 +215,10 @@ export class NsDiagramView extends FileView {
   }
 
   /**
-   * Opens an example (04-obsidian-plugin 2). A tab is one file of the vault and saves itself, so
-   * the example never replaces a drawing: it fills this file only while nothing was drawn in it,
-   * and otherwise becomes a new file in its own tab.
+   * Opens an example (04-obsidian-plugin 2.1). A tab is one file of the vault and saves itself, so
+   * a drawing is never replaced without asking: the user picks between replacing it and a new file
+   * in its own tab (UX OB7). A file with nothing of the user's in it, empty or showing an example
+   * as it came, takes the example at once.
    */
   async openExample(id: string): Promise<void> {
     const session = this.session;
@@ -212,18 +228,50 @@ export class NsDiagramView extends FileView {
     }
     const { services } = this;
     const locale = services.locale();
-    const doc = example.build({ headStyle: rememberedHeadStyle(services.settings), locale });
-    const isEmpty =
-      session.store.lastText() === '' &&
-      !session.handle.status().dirty &&
-      !session.hasUnwrittenExample;
-    if (!isEmpty) {
-      await services.openExample(doc, example.name[locale], session.file);
+    const name = example.name[locale];
+    const place = hasDrawing(session) ? await this.askExamplePlace(session, name) : 'here';
+    if (place === 'cancel' || this.session !== session) {
       return;
     }
-    session.hasUnwrittenExample = true;
-    session.handle.open({ store: session.store, text: null, doc });
+    const doc = example.build({ headStyle: rememberedHeadStyle(services.settings), locale });
+    if (place === 'newFile') {
+      await services.openExample(doc, name, session.file);
+      return;
+    }
+    if (!session.handle.open({ store: session.store, text: null, doc })) {
+      return;
+    }
+    const { content } = session.handle.state().doc;
+    session.example = content;
+    session.unwrittenExample = content;
     await this.writeExample(session);
+  }
+
+  /** Where an example goes when this file has a drawing. A view-only file is never written. */
+  private async askExamplePlace(
+    { handle, file }: Session,
+    example: string,
+  ): Promise<'here' | 'newFile' | 'cancel'> {
+    if (handle.status().readOnly) {
+      return 'newFile';
+    }
+    const locale = this.services.locale();
+    const answer = await handle.choose(
+      shellText(locale, 'examplePlace', { name: file.name, example }),
+      {
+        confirm: shellText(locale, 'exampleReplace'),
+        other: shellText(locale, 'exampleNewFile'),
+      },
+    );
+    switch (answer) {
+      case 'confirm':
+        return 'here';
+      case 'other':
+        return 'newFile';
+      case 'second':
+      case 'cancel':
+        return 'cancel';
+    }
   }
 
   /** Writes the example now, in line with the auto saves, which closing the tab waits for. */
@@ -270,14 +318,15 @@ export class NsDiagramView extends FileView {
   }
 
   private async saveNow(session: Session): Promise<void> {
-    const { handle } = session;
+    const { handle, unwrittenExample } = session;
     const status = handle.status();
-    if ((!status.dirty && !session.hasUnwrittenExample) || status.readOnly) {
+    if ((!status.dirty && unwrittenExample === null) || status.readOnly) {
       return;
     }
     const result = await handle.save();
-    if (result.ok) {
-      session.hasUnwrittenExample = false;
+    // Another example may have taken its place during the save: that one still waits.
+    if (result.ok && session.unwrittenExample === unwrittenExample) {
+      session.unwrittenExample = null;
     }
     if (!result.ok && result.reason !== 'cancelled') {
       this.services.log('Saving failed', result);

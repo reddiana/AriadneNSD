@@ -105,7 +105,7 @@ export const en = {
   'examples.menuLead':
     'An example opens as a new document. This document closes; a document opened from a file can be restored by opening that file again.',
   'examples.menuLeadNewFile':
-    'An example opens as a new file in the same folder. If this diagram is still empty, it opens here.',
+    'An example opens here while this diagram is empty. If it has a drawing, you choose: replace it, or open a new file in the same folder.',
   'examples.blankWelcome': 'Start with a blank document',
   'examples.blankWelcomeWhat': 'Will not ask again',
   'examples.blank': 'Blank document',

@@ -14,6 +14,10 @@ const english = {
   saveAsTitle: 'Save As',
   saveAsName: 'File name:',
   nameTaken: 'AriadneNSD: {name} already exists.',
+  examplePlace:
+    '{name} already has a drawing. Where should “{example}” open? Replacing removes the current drawing.',
+  exampleReplace: 'Replace This Drawing',
+  exampleNewFile: 'Open as New File',
   settingsIntro:
     'These settings apply to every NS diagram tab. Document settings (drawing theme, header style …) are under Document Settings… in the menu of each tab.',
 } as const;
@@ -34,6 +38,10 @@ const catalogs: Readonly<Record<Locale, Readonly<Record<ShellMessageKey, string>
     saveAsTitle: '다른 이름으로 저장',
     saveAsName: '파일 이름:',
     nameTaken: 'AriadneNSD: {name}이(가) 이미 있습니다.',
+    examplePlace:
+      '{name}에 그린 것이 있습니다. "{example}"을(를) 어디에 열까요? 바꾸면 지금 그림은 없어집니다.',
+    exampleReplace: '이 그림 바꾸기',
+    exampleNewFile: '새 파일로 열기',
     settingsIntro:
       '모든 NS 다이어그램 탭에 듣는 설정입니다. 문서 설정(그림 테마, 머리 모양 …)은 각 탭 메뉴의 문서 설정…에 있습니다.',
   },
@@ -49,6 +57,10 @@ const catalogs: Readonly<Record<Locale, Readonly<Record<ShellMessageKey, string>
     saveAsTitle: 'Speichern unter',
     saveAsName: 'Dateiname:',
     nameTaken: 'AriadneNSD: {name} existiert bereits.',
+    examplePlace:
+      '{name} enthält schon eine Zeichnung. Wo soll „{example}“ geöffnet werden? Beim Ersetzen geht die jetzige Zeichnung verloren.',
+    exampleReplace: 'Diese Zeichnung ersetzen',
+    exampleNewFile: 'Als neue Datei öffnen',
     settingsIntro:
       'Diese Einstellungen gelten für alle NS-Diagramm-Tabs. Dokumenteinstellungen (Zeichnungsthema, Kopfform …) findest du im Menü jedes Tabs.',
   },

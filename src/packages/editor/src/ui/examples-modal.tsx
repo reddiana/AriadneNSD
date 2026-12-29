@@ -122,7 +122,7 @@ export function ExamplesModal({
   readonly intro?: WelcomeIntro | undefined;
   readonly examples: ReadonlyArray<ExampleCard>;
   readonly thumbnailUrl?: ((id: string, locale: Locale) => string | undefined) | undefined;
-  /** An example opens as a new file: another note, and no blank · open file cards. */
+  /** An example can open as a new file: another note, and no blank · open file cards. */
   readonly opensNewFile?: boolean;
   readonly onExample: (id: string) => void;
   readonly onBlank: () => void;

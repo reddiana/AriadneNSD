@@ -105,7 +105,7 @@ export const ko: Readonly<Record<UiMessageKey, string>> = {
   'examples.menuLead':
     '예제는 새 문서로 열립니다. 지금 문서는 닫힙니다. 파일로 연 문서는 그 파일을 다시 열면 복원할 수 있습니다.',
   'examples.menuLeadNewFile':
-    '예제는 같은 폴더에 새 파일로 열립니다. 지금 다이어그램이 비어 있으면 여기에 열립니다.',
+    '지금 다이어그램이 비어 있으면 예제가 여기에 열립니다. 그린 것이 있으면 그 그림을 바꿀지, 같은 폴더에 새 파일로 열지 묻습니다.',
   'examples.blankWelcome': '빈 문서로 시작',
   'examples.blankWelcomeWhat': '다시 묻지 않습니다',
   'examples.blank': '빈 문서',
