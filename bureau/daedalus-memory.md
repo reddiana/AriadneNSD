@@ -35,6 +35,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 줄 끝의 날짜는 마지막으로 참임을 확인한 날입니다. 브랜치 · PR · worktree · push 상태는 적힌 대로 믿지 않고 `git branch -a` · `git worktree list` · `gh pr list`로 봅니다.
 
+- [ ] **다음 회의실: 저장과 백업의 결함 후보 넷**([[backlog#MVP 개발]]의 "저장과 백업의 결함 후보"). 메인테이너가 2026-12-29에 정함. 실제 브라우저에서 재현부터. Obsidian 예제 열기 브랜치(`claude/obsidian-lines-and-examples-5e3736`)를 `main`에 merge한 뒤에 엶(저장 쪽 코드가 겹칠 수 있음). 열 때 모델 · effort를 여쭘(추천: PC, Opus, high) (2026-12-29)
 - [ ] **다음 할 일을 메인테이너께 여쭘:** 정한 순서(동작을 바꾸는 일 → 테스트 정비 → 리팩토링)가 끝나고 배포함. 후보: 결함 후보([[backlog#조작 규칙과 설계의 추상화]]), 웹 1.0의 문턱([[backlog#웹 1.0의 문턱]]) → [[2026-12-27-02-refactoring-hub]] (2026-12-27)
 - [ ] 사용법(`src/apps/manual/pages/*.html`)에 탭 아이콘이 없음(사이트 머리 M114의 남은 것) → [[2026-12-12-07-site-header-logo]] (2026-12-29)
 - [ ] 클라우드 첫 시험(BUG-26, PR #1 merge됨)의 결과 비교 정리. 커넥터 deny(Google Docs · Drive …)가 다음 클라우드 회의실의 `/context`에서 빠졌는지 확인 → [[dr-0026-cloud-for-settled-work|DR-0026]] (2026-12-05)
