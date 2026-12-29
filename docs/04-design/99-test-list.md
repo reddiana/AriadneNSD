@@ -21,12 +21,12 @@ status: 생성됨
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 404 | - | 441 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 102 | 225 | - | 350 |
 | [[#5. 파일\|파일]] | 16 | 258 | 330 | - | 604 |
-| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 30 | 38 | - | 68 |
+| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 31 | 38 | - | 69 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 26 | - | 26 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 211 | - | 213 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 461 | 1804 | 5 | 2358 |
+| 합계 | 88 | 462 | 1804 | 5 | 2359 |
 
 ## 읽는 법
 
@@ -3751,11 +3751,11 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 
 ## 6. Obsidian 플러그인
 
-`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 11개, 테스트 68개.
+`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 11개, 테스트 69개.
 
 ### [통합] `apps/obsidian/src/ns-view.test.ts`
 
-가짜 Obsidian(src/testing/fake-obsidian.ts)과 진짜 편집기 · 글꼴로 본 NS 다이어그램 탭. Vitest + happy-dom · 테스트 30개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-25]].
+가짜 Obsidian(src/testing/fake-obsidian.ts)과 진짜 편집기 · 글꼴로 본 NS 다이어그램 탭. Vitest + happy-dom · 테스트 31개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-25]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3768,6 +3768,7 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 | T-2585 | 저장하지 않은 편집이 있을 때의 바깥 변경은 읽지 않고 사용자에게 알린다 | - |
 | T-3930 | a warning about a tab behind another one is Obsidian’s own notice too | - |
 | T-3931 | a save that fails while the tab closes is told by Obsidian’s notice | - |
+| T-3932 | a closing tab whose auto save fails first tells a failed save once | - |
 | T-3538 | 탭이 다른 파일을 보여 줄 때 아직 끝나지 않은 저장은 제 파일에 쓴다 | [[defects#BUG-27\|BUG-27]] |
 | T-2950 | ADR-0063: 편집기는 플러그인 자신의 버전(manifest.json의 것)을 받고, 도움말에 새 소식이 없다 | - |
 | T-3517 | 아무것도 그리지 않은 다이어그램에서는 예제가 그 파일을 채우고, 자동 저장을 꺼도 바로 저장된다 | - |

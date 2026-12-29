@@ -223,6 +223,16 @@ describe('the NS diagram tab (04-obsidian-plugin 1 · 4)', () => {
     expect(notices).toEqual(['AriadneNSD: Could not save flow.ns.svg.']);
   });
 
+  it('T-3932: a closing tab whose auto save fails first tells a failed save once', async () => {
+    const { view, viewFile, vault } = setUp('');
+    await view.onLoadFile(viewFile);
+    edit(view);
+    const modify = vi.spyOn(vault, 'modify').mockRejectedValue(new Error('disk full'));
+    await view.onUnloadFile(viewFile);
+    expect(modify).toHaveBeenCalledTimes(2);
+    expect(notices).toEqual(['AriadneNSD: Could not save flow.ns.svg.']);
+  });
+
   it('T-3538 · BUG-27: a save still running when the tab shows another file writes its own file', async () => {
     let loaded = (): void => undefined;
     const loading = new Promise<void>((resolve) => {
