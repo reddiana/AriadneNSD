@@ -35,7 +35,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 
 줄 끝의 날짜는 마지막으로 참임을 확인한 날입니다. 브랜치 · PR · worktree · push 상태는 적힌 대로 믿지 않고 `git branch -a` · `git worktree list` · `gh pr list`로 봅니다.
 
-- [ ] **플러그인 0.3.4 · 웹 0.13.21을 냄**(2026-12-29, `4aabe96`, 0.3.3은 내지 않고 건너뜀). BUG-40~44는 출시된 파일로 실제 Obsidian에서 확인해 끝남. 남은 것: Obsidian 관리 화면의 Check for new releases(메인테이너)
+- [ ] **플러그인 0.3.4 · 웹 0.13.21을 냄**(2026-12-29, `4aabe96`, 0.3.3은 내지 않고 건너뜀). BUG-40~44는 출시된 파일로 실제 Obsidian에서 확인해 끝남. Check for new releases를 눌렀고(23:30) 목록이 0.3.4로 바뀌는지 보는 중
 - [ ] "메뉴 · 테마 결함"이 청한 새 회의실: 놓치면 안 되는 경고를 토스트로(시안부터, NT1을 다시 봄). 열지 · 모델은 메인테이너의 답을 기다림 (2026-12-29)
 - 저장이 끝나기 전에 생기던 결함 넷(BUG-45~48)을 고쳐 merge함(`df13cba`, 웹 · editor 0.13.20). 남은 후보(포커스 밖의 `Ctrl`+`S`, 권한 거부 뒤의 자동 저장, Obsidian 저장 둘)는 [[backlog]] (2026-12-29)
 - [ ] 마무리 때 세션 목록에 기록 2026-12-29-01 ~ 03을 더함. 그 회의실 셋은 보관함, 살아 있는 회의실 없음 (2026-12-29)
@@ -63,7 +63,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] AI 에이전트 팀 AIHotMess: Claude는 거기서 "다이달로스"이고 맡은 일은 그대로 AriadneNSD. 팀 저장소를 맡은 것은 듀엣(2026-12-27에 해장에게서 넘겨받음, 팀 문서 · 다이어그램을 고칠 일은 듀엣에게 부탁). 팀 일이 나오면 먼저 이 PC의 `C:\Obsidian\AIHotMess\agents.md`를 읽음. 비공개 문서라 내용은 이 저장소에 옮기지 않음 (2026-12-25)
 - [ ] 개인정보 처리방침(`src/apps/web/privacy/`, 세 언어)의 "Muse의 비공개 대시보드" 부분: 통계 담당이 바뀔 예정이라 **메인테이너가 말하면** 고침. 그 전에는 고치지 않음 → `C:\Obsidian\AIHotMess\dashboard-requirements.md` (2026-12-25)
 - [ ] (늘) 보안 검토를 2주에 한 번. **다음은 2027-01-10 즈음**, 절차와 확인 목록은 이 PC의 `bureau/private/security/drafts/security-check-skill.md`. 세션을 시작할 때 이 날짜가 지났으면 메인테이너께 알리고, 마치면 날짜를 고침. 고치지 않은 취약점과 보안 문서 초안의 내용은 공개되는 곳에 적지 않음(초안은 메인테이너가 당분간 공개하지 않기로 함) → [[2026-12-27-06-security-review-web-0-13-16-hub]] (2026-12-27)
-- [ ] (늘) Obsidian 판을 낸 뒤 관리 화면의 Check for new releases를 누르고 Review가 Passed인지 봄 → [[promotion-obsidian#Review 등급]] (2026-12-29)
+- [ ] (늘) Obsidian 판을 낸 뒤 Claude가 내장 브라우저로 관리 화면의 Check for new releases를 누르고(묻지 않음, `src/README.md` "판을 낼 때") Review가 Passed인지 봄 → [[promotion-obsidian#Review 등급]] (2026-12-29)
 - [ ] (늘) AriadneNSD를 새 디렉토리에 등록하거나 새 채널을 만들면 팀의 Slack 방에서 말라니에게 알림. 적을 것과 말머리는 위 두 문서에. 글을 쓸 수 없으면 메인테이너께 말함 (2026-12-25)
 - [ ] 검토 · 큰 읽기는 Claude가 `agy -p "/handoff"`로 직접 돌림(한 건 2번까지), 구현 묶음은 메인테이너가 띄움 → [[dr-0030-claude-runs-agy|DR-0030]]. 구현도 넘길지는 몇 번 써 본 뒤 정함 (2026-12-19)
 - [ ] agy에서 GPT 모델도 필요하면 쓴다(메인테이너, 2026-12-27). 지금 `agy models`에는 GPT가 없음. 생기면 [[dr-0030-claude-runs-agy|DR-0030]] · [[how-we-work]] · skill `handoff`의 "Gemini 모델만"을 고친다 (2026-12-27)
