@@ -259,8 +259,6 @@ tags:
 | 펴 보인 블록은 편집할 수 없습니다. 고치려면 Method로 가세요(gd). | `reason.peekReadOnly` | 편집기 |
 | Method에 있는 접기 영역은 여기서 풀거나 이름을 바꿀 수 없습니다. | `reason.methodFoldHere` | 편집기 |
 | 파일은 하나씩 놓아 주세요. | `reason.dropOne` | 웹 셸 |
-| 이 다이어그램은 링크에 담기에 너무 큽니다({size} KB). 파일로 공유해 주세요(파일 › 저장). | `reason.shareTooLong` | 웹 셸 |
-| “{name}”이(가) 이 브라우저에 이미 있습니다. | `reason.nameTaken` | 웹 셸 |
 
 ### 경고
 
@@ -276,9 +274,9 @@ tags:
 | 파일이 깨져 편집할 수 없습니다. 파일은 바꾸지 않았습니다. | `warning.openDamaged` | 편집기 |
 | 더 새 버전의 AriadneNSD가 만든 파일입니다. 편집하려면 앱을 업데이트하세요. | `warning.openNewerVersion` | 편집기 |
 | 문제가 생겨 문서를 그대로 두었습니다. | `warning.internalError` | 편집기 |
-| {name}을(를) {count}번째 폈습니다. 자기를 호출하는 Method는 끝없이 펼 수 있습니다. | `warning.openedAgain` | 편집기 |
 | 파일이 이동되었거나 삭제되었습니다. | `file.recent.missing` | 웹 셸 |
 | 이 브라우저는 원래 파일에 쓸 수 없어 내려받습니다(브라우저의 내려받기 폴더). | `warning.downloadInstead` | 웹 셸 |
+| “{name}”의 고친 내용은 파일에 저장되지 않았습니다. 이 브라우저에 보관되어 있습니다. | `warning.notSavedToFile` | 웹 셸 |
 | 다른 탭에서 이 파일을 편집하고 있습니다. 이 탭은 보기만 합니다. | `warning.otherTab` | 웹 셸 |
 | 자동 저장을 멈췄습니다: 파일에 쓸 권한이 없습니다. Ctrl+S로 저장하면 다시 묻습니다. | `warning.autosaveStopped` | 웹 셸 |
 | PNG로 내보내지 못했습니다. | `warning.exportFailed` | 웹 셸 |
@@ -291,10 +289,12 @@ tags:
 | “{name}”이(가) 손상되어 편집할 수 없습니다. 파일은 바꾸지 않았습니다. | `warning.openDamaged` | 웹 셸 |
 | “{name}”은(는) 더 새 버전의 AriadneNSD가 저장한 파일입니다. 페이지를 새로 고친 뒤 다시 여세요. | `warning.openNewerVersion` | 웹 셸 |
 | 공유 링크를 복사했지만 깁니다({size} KB). 긴 링크를 자르는 앱이 있어 파일로 공유하는 것을 추천합니다. | `warning.shareLong` | 웹 셸 |
+| 이 다이어그램은 링크에 담기에 너무 큽니다({size} KB). 파일로 공유해 주세요(파일 › 저장). | `warning.shareTooLong` | 웹 셸 |
 | 공유 링크를 만들지 못했습니다. | `warning.shareFailed` | 웹 셸 |
 | Structorizer 파일로 내보내지 못했습니다. | `warning.exportNsdFailed` | 웹 셸 |
 | “{name}”은(는) Structorizer 파일로 읽을 수 없습니다. | `warning.nsdUnreadable` | 웹 셸 |
 | 브라우저의 저장 공간이 모자라 저장하지 못했습니다. 파일로 저장해 주세요. | `warning.browserFull` | 웹 셸 |
+| “{name}”이(가) 이 브라우저에 이미 있습니다. | `warning.nameTaken` | 웹 셸 |
 | “{name}”이(가) 이 브라우저에 더 이상 없습니다. | `warning.browserMissing` | 웹 셸 |
 | “{name}”을(를) 내보내지 못했습니다. | `warning.exportDocumentFailed` | 웹 셸 |
 | 편집할 수 없어 가져오지 않은 파일: {names} | `warning.importSkipped` | 웹 셸 |
@@ -362,10 +362,10 @@ tags:
 | 이 호출 블록 자리에만 있는 접기 영역입니다. Method는 그대로입니다. 이름을 입력하세요. | `notice.siteFoldMade` | 편집기 |
 | 접기 영역 "{name}"을(를) 풀었습니다. 블록은 그대로입니다. | `notice.foldRemoved` | 편집기 |
 | 펴 보였습니다. 보기만 바뀌고 내용은 그대로입니다. | `notice.opened` | 편집기 |
+| {name}을(를) {count}번째 폈습니다. 자기를 호출하는 Method는 끝없이 펼 수 있습니다. | `notice.openedAgain` | 편집기 |
 | 호출 블록을 접었습니다. | `notice.closed` | 편집기 |
 | 호출 블록을 {name}의 블록들로 바꿨습니다. | `notice.inlined` | 편집기 |
 | 호출 {count}곳에 풀어 넣고 {name}을(를) 지웠습니다. | `notice.methodInlined` | 편집기 |
-| “{name}”의 고친 내용은 파일에 저장되지 않았습니다. 이 브라우저에 보관되어 있습니다. | `notice.notSavedToFile` | 웹 셸 |
 | 다른 탭이 닫혔습니다. 이제 이 파일을 편집할 수 있습니다. | `notice.otherTabClosed` | 웹 셸 |
 | “{name}”(으)로 내보냈습니다. | `notice.exported` | 웹 셸 |
 | 공유 링크를 복사했습니다. 링크가 있으면 누구나 이 다이어그램을 볼 수 있습니다. | `notice.shareCopied` | 웹 셸 |

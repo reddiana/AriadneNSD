@@ -250,18 +250,31 @@ export type DocStatus = {
   readonly kind: DocumentKind;
 };
 
-/** A short message in the status bar (03-editor 3: "막지 않고 알린다"). */
+/** A short message in the status bar and a toast (03-editor 3: "막지 않고 알린다", UX NT2). */
 export type Notice = {
   readonly id: number;
   readonly message: Message;
+  /** A `warning` stays in its toast until it is closed or over; the others go away on their own. */
+  readonly kind: NoticeKind;
   readonly level: 'info' | 'warn';
 };
 
-/** What the status bar and the key hint show, besides `DocStatus`. */
+/**
+ * What a warning is about (UX NT2). A later warning about the same thing takes its place, and it
+ * goes away when that is over: `otherTab` when the document can be edited again, `condition` when
+ * the swap of the branches is undone or the condition is edited, the others when the document is
+ * saved.
+ */
+export type WarningTopic = 'save' | 'drawing' | 'changedOutside' | 'otherTab' | 'condition';
+
+/** What the status bar, the toasts and the key hint show, besides `DocStatus`. */
 export type ChromeState = {
   /** What is selected ("If block", "3 blocks"); `null` when nothing is. */
   readonly selection: Message | null;
+  /** The latest notice, of any kind. */
   readonly notice: Notice | null;
+  /** The warnings not closed yet and not over, the newest first. No other notice removes one. */
+  readonly warnings: ReadonlyArray<Notice>;
   /** The first key of a two-key sequence waiting for the second (`'d'`), or `null`. */
   readonly pendingKeys: string | null;
   /** `editing` while the inline editor is open, `visual` while selecting a range. */
@@ -445,11 +458,13 @@ export interface EditorHandle {
   /** A click on a row of the key hint: runs it like Enter on the chosen row. */
   runKeyHint(index: number): void;
   /**
-   * Addition: shows a shell's message in the status bar (06-web 7: the status bar is the one
-   * place for notices). The shell passes text, so it says which kind the notice is; without a
-   * kind it is a `notice`.
+   * Addition: shows a shell's message as the editor's own notices (06-web 7: a toast and the
+   * status bar). The shell passes text, so it says which kind the notice is; without a kind it is
+   * a `notice`. A `warning` may say what it is about, to go away when that is over.
    */
-  notify(message: Message, kind?: NoticeKind): void;
+  notify(message: Message, kind?: NoticeKind, topic?: WarningTopic): void;
+  /** Takes a warning out of `ChromeState.warnings`: the user closed its toast. */
+  closeWarning(id: number): void;
   /**
    * Addition: asks a yes/no question in a modal. Resolves `true` for the confirm button, `false`
    * for the other one, and `null` without an answer: Esc or the close button (UX US2), another

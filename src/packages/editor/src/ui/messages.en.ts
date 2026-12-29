@@ -58,7 +58,7 @@ export const en = {
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
   'whatsNew.body':
-    '0.13.21 fixes only the Obsidian plugin. Since 0.13.20, opening a document again, undoing or renaming before its save ended no longer leaves the screen and the saved document different. Since 0.13.16 you can clear what the app keeps in this browser, for shared computers, and the app says why a document that is too large or not valid does not open instead of hanging.\n' +
+    '0.13.22 also shows messages at the top right of the canvas. A warning, such as a failed save, stays until you close it or the problem is solved, and no other message replaces it. Since 0.13.20, opening a document again, undoing or renaming before its save ended no longer leaves the screen and the saved document different. Since 0.13.16 you can clear what the app keeps in this browser, for shared computers, and the app says why a document that is too large or not valid does not open instead of hanging.\n' +
     '- New in the File menu: Clear Data in This Browser… removes what you tick: recent files, backups of work that is not saved, preferences, and documents saved in this browser\n' +
     '- New at the end of Recent Files: Clear Recent Files\n' +
     '- A share link or pasted JSON that is too large to draw is not opened, and the app says so\n' +
@@ -82,6 +82,7 @@ export const en = {
   'contextMenu.wrapBranch': 'Wrap Branch Contents',
   'dialog.label': 'Question',
   'notice.close': 'Close the message',
+  'notice.more': '{count} more',
   'value.on': 'On',
   'value.off': 'Off',
   'cmd.commandPalette': 'Command Palette…',

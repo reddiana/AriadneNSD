@@ -326,7 +326,7 @@ export const german: Readonly<Record<MessageKey, string>> = {
     'Faltbereich nur an diesem Aufruf erstellt; die Methode bleibt unverändert. Geben Sie seinen Namen ein.',
   'notice.foldRemoved': 'Faltbereich „{name}“ entfernt. Die Blöcke bleiben.',
   'notice.opened': 'Aufruf geöffnet: Nur die Ansicht hat sich geändert, nicht der Inhalt.',
-  'warning.openedAgain':
+  'notice.openedAgain':
     '{name} zum {count}. Mal geöffnet. Eine Methode, die sich selbst aufruft, lässt sich endlos öffnen.',
   'notice.closed': 'Aufruf geschlossen.',
   'notice.inlined': 'Aufruf durch die Blöcke von {name} ersetzt.',

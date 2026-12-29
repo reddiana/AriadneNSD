@@ -87,6 +87,7 @@ export function fakeEngine(
   let chrome: ChromeState = {
     selection: null,
     notice: null,
+    warnings: [],
     pendingKeys: null,
     mode: 'normal',
     isKeyHintShown: false,
@@ -144,6 +145,10 @@ export function fakeEngine(
     onChromeState: (listener) => {
       chromeListeners.add(listener);
       return () => chromeListeners.delete(listener);
+    },
+    closeWarning: (id) => {
+      chrome = { ...chrome, warnings: chrome.warnings.filter((one) => one.id !== id) };
+      for (const listener of chromeListeners) listener();
     },
     documentSetting: (id) => documentSettings.get(id),
     setDocumentSetting: (id, value) => {

@@ -516,7 +516,7 @@ NS 차트를 그리는 법을 기호마다 그림으로 설명하는 정적 페�
 | 모듈 (`shell/`) | 담당 | 범위 |
 | --- | --- | --- |
 | `web-shell.ts` | 조립과 시작(`createWebShell`, `start`): 처음 문서를 열고 `editor`와 잇는다 | 웹 |
-| `notices.ts` | 상태 표시줄 알림: 문구 키의 접두어(`reason.*` · `notice.*` · `warning.*`)에서 알림의 종류를 정해 `EditorHandle.notify`에 전달한다(→ [[03-editor#2.7 알림의 종류]]) | 웹 |
+| `notices.ts` | 알림(토스트와 상태 표시줄): 문구 키의 접두어(`reason.*` · `notice.*` · `warning.*`)에서 알림의 종류를, 키마다의 표에서 경고가 풀리는 때(`WarningTopic`)를 정해 `EditorHandle.notify`에 전달한다(→ [[03-editor#2.7 알림의 종류]]) | 웹 |
 | `shell-context.ts` | 부분들이 함께 쓰는 것: 셸의 옵션, 읽고 바꾸는 상태, 화면 언어의 문구, 상태 표시줄 알림. `web-shell.ts`를 가져오지 않고 타입을 쓰게 따로 둔다(순환 없음) | 웹 |
 | `status.ts` | 창 제목, 로컬 백업, 자동 저장 → [[03-editor#6.2 editor가 셸에 알리는 것]] | 공통 후보 |
 | `running-saves.ts` | 이 페이지에서 아직 도는 저장과, 문서마다 마지막으로 저장한 내용(2장) | 공통 후보 |

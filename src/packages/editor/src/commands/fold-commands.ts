@@ -243,7 +243,7 @@ export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
     const depth = depthOf(index(), path);
     const head = depth === null ? null : (index().diagrams.get(depth.method)?.head ?? null);
     if (depth !== null && head !== null && depth.count >= 3) {
-      session.notify(message('warning.openedAgain', { name: headName(head), count: depth.count }));
+      session.notify(message('notice.openedAgain', { name: headName(head), count: depth.count }));
       return;
     }
     session.notify('notice.opened');

@@ -59,7 +59,7 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'about.repository': 'GitHub-Repository',
   'whatsNew.title': 'Neu in dieser Version',
   'whatsNew.body':
-    '0.13.21 behebt nur Fehler im Obsidian-Plugin. Seit 0.13.20 stimmen Bildschirm und gespeichertes Dokument auch dann überein, wenn ein Dokument vor dem Ende des Speicherns erneut geöffnet, umbenannt oder etwas rückgängig gemacht wird. Seit 0.13.16 löscht die App auf Wunsch, was sie in diesem Browser aufbewahrt, etwa an gemeinsam genutzten Computern. Zu große oder ungültige Dokumente bringen sie nicht mehr zum Stillstand; sie nennt den Grund.\n' +
+    '0.13.22 zeigt Meldungen auch oben rechts auf der Zeichenfläche. Eine Warnung, etwa wenn das Speichern fehlschlägt, bleibt stehen, bis Sie sie schließen oder das Problem gelöst ist, und keine andere Meldung ersetzt sie. Seit 0.13.20 stimmen Bildschirm und gespeichertes Dokument auch dann überein, wenn ein Dokument vor dem Ende des Speicherns erneut geöffnet, umbenannt oder etwas rückgängig gemacht wird. Seit 0.13.16 löscht die App auf Wunsch, was sie in diesem Browser aufbewahrt, etwa an gemeinsam genutzten Computern. Zu große oder ungültige Dokumente bringen sie nicht mehr zum Stillstand; sie nennt den Grund.\n' +
     '- Neu im Menü „Datei“: „Daten in diesem Browser löschen…“ löscht, was Sie ankreuzen: zuletzt verwendete Dateien, Sicherungen nicht gespeicherter Arbeit, Einstellungen und in diesem Browser gespeicherte Dokumente\n' +
     '- Neu am Ende von „Zuletzt verwendete Dateien“: „Liste der zuletzt verwendeten Dateien leeren“\n' +
     '- Ein Freigabelink oder eingefügtes JSON, das zum Zeichnen zu groß ist, wird nicht geöffnet, und die App nennt den Grund\n' +
@@ -83,6 +83,7 @@ export const de: Readonly<Record<UiMessageKey, string>> = {
   'contextMenu.wrapBranch': 'Zweiginhalt umschließen mit',
   'dialog.label': 'Frage',
   'notice.close': 'Meldung schließen',
+  'notice.more': '{count} weitere',
   'value.on': 'Ein',
   'value.off': 'Aus',
   'cmd.commandPalette': 'Befehlspalette…',

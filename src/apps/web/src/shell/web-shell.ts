@@ -104,8 +104,8 @@ export function createWebShell(options: WebShellOptions): WebShell {
     options,
     state,
     text: translate,
-    notices: createNotices(translate, (sentence, kind) => {
-      state.editor?.notify(sentence, kind);
+    notices: createNotices(translate, (sentence, kind, topic) => {
+      state.editor?.notify(sentence, kind, topic);
     }),
     untitledName,
   };

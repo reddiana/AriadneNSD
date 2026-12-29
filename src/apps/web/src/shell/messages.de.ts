@@ -13,7 +13,7 @@ export const german: Record<ShellMessageKey, string> = {
   'notice.askName': 'Dateiname für den Download:',
   'notice.restore':
     'In „{name}“ gibt es nicht gespeicherte Änderungen vom letzten Mal. Wiederherstellen?',
-  'notice.notSavedToFile':
+  'warning.notSavedToFile':
     'Die Änderungen an „{name}“ wurden nicht in der Datei gespeichert. Sie bleiben in diesem Browser erhalten.',
   'warning.otherTab':
     'Ein anderer Tab bearbeitet diese Datei. In diesem Tab können Sie sie nur ansehen.',
@@ -47,7 +47,7 @@ export const german: Record<ShellMessageKey, string> = {
   'notice.shareCopied': 'Freigabelink kopiert. Jeder mit dem Link kann dieses Diagramm ansehen.',
   'warning.shareLong':
     'Freigabelink kopiert, aber er ist lang ({size} KB): Manche Apps kürzen lange Links. Die Datei zu teilen ist sicherer.',
-  'reason.shareTooLong':
+  'warning.shareTooLong':
     'Dieses Diagramm ist zu groß für einen Link ({size} KB). Teilen Sie stattdessen die Datei (Datei › Speichern).',
   'warning.shareFailed': 'Der Freigabelink konnte nicht erstellt werden.',
   'share.copyManually': 'Die Zwischenablage ist nicht verfügbar. Kopieren Sie diesen Freigabelink:',
@@ -101,7 +101,7 @@ export const german: Record<ShellMessageKey, string> = {
   'notice.deleteBrowser':
     '„{name}“ aus diesem Browser löschen? Das lässt sich nicht rückgängig machen.',
   'notice.renamePrompt': 'Neuer Name:',
-  'reason.nameTaken': '„{name}“ existiert bereits in diesem Browser.',
+  'warning.nameTaken': '„{name}“ existiert bereits in diesem Browser.',
   'warning.browserMissing': '„{name}“ ist nicht mehr in diesem Browser.',
   'notice.savedInBrowser': '„{name}“ in diesem Browser gespeichert.',
   'notice.deletedOpen':

@@ -58,7 +58,7 @@ test('T-0987: exports the drawing as an SVG without the model', async ({ page })
   expect(svg).toContain('<g class="ans-render"');
   expect(svg).toContain('@font-face');
   expect(svg).not.toContain('<metadata>');
-  await expect(page.getByText('Exported “Untitled.svg”')).toBeVisible();
+  await expect(page.getByTestId('toast').getByText('Exported “Untitled.svg”')).toBeVisible();
 });
 
 test('T-0988: exports a PDF cut into pages', async ({ page }) => {
@@ -70,7 +70,7 @@ test('T-0988: exports a PDF cut into pages', async ({ page }) => {
   const pdf = (await readFile(path ?? '')).toString('latin1');
   expect(pdf.startsWith('%PDF-1.4')).toBe(true);
   expect(pdf).toMatch(/\/Type \/Pages \/Kids \[[^\]]*\] \/Count 1/);
-  await expect(page.getByText('Exported “Untitled.pdf”')).toBeVisible();
+  await expect(page.getByTestId('toast').getByText('Exported “Untitled.pdf”')).toBeVisible();
 });
 
 test('T-0989: prints through the print view, from the menu and with Ctrl+P', async ({ page }) => {
@@ -108,7 +108,9 @@ test('T-0990: tells that a drawing changed by another tool differs from the mode
   const text = await savedText(page);
   await openText(page, 'drawn.ns.svg', text.replace('</svg>', '<circle r="3"/></svg>'));
   await expect(
-    page.getByText('The drawing in “drawn.ns.svg” was changed by another tool'),
+    page
+      .getByTestId('toast')
+      .getByText('The drawing in “drawn.ns.svg” was changed by another tool'),
   ).toBeVisible();
 
   await openText(page, 'same.ns.svg', text);
@@ -154,7 +156,9 @@ test('T-2715 · R-EXP-05: opens a Structorizer file as a new unsaved document, a
     await choosing
   ).setFiles({ name: 'x.nsd', mimeType: 'application/xml', buffer: Buffer.from(structorizerFile) });
   await expect(page).toHaveTitle(/x.ns.svg/);
-  await expect(page.getByText('Imported “x.nsd”. Not imported: 1 comment.')).toBeVisible();
+  await expect(
+    page.getByTestId('toast').getByText('Imported “x.nsd”. Not imported: 1 comment.'),
+  ).toBeVisible();
   const [name, path] = (await exportAs(page, 'Structorizer (.nsd)…')).split('\n');
   expect(name).toBe('x.nsd');
   expect(await readFile(path ?? '', 'utf8')).toContain('<root');

@@ -546,7 +546,7 @@ describe('web shell', () => {
     expect(editor.asked).toEqual([]);
     expect(await db.backups()).toHaveLength(1);
     expect(editor.notices.at(-1)).toContain('were not saved to the file');
-    expect(editor.levels.at(-1)).toBe('info');
+    expect(editor.levels.at(-1)).toBe('warn');
   });
 });
 
@@ -2149,7 +2149,7 @@ describe('web shell: Structorizer files (R-EXP-05)', () => {
     expect(opened?.store.canWriteInPlace).toBe(false);
     expect(editor.status().name).toBe('과제.ns.svg');
     expect(editor.notices.at(-1)).toBe('Imported “과제.nsd”. Not imported: 1 comment, colors.');
-    expect(editor.levels.at(-1)).toBe('info');
+    expect(editor.levels.at(-1)).toBe('warn');
     // It is a copy in the recent files, and opening that entry imports it again.
     expect((await db.recentFiles()).map((entry) => entry.name)).toEqual(['과제.nsd']);
     await editor.commands.specs.get('file.recent.1')?.run({}, undefined);

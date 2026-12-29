@@ -46,6 +46,7 @@ export type {
   ToolbarBlockKind,
   ToolbarPlace,
   WriteResult,
+  WarningTopic,
 } from './contracts';
 
 // The editor area's CSS, for a shell whose tab moves to another window.

@@ -73,6 +73,11 @@ function edit(view: NsDiagramView): void {
   handle.setDocumentSetting(documentSettingIds.headStyle, next);
 }
 
+/** The messages of the warnings whose toasts are open in the tab. */
+function warningsOf(view: NsDiagramView): ReadonlyArray<unknown> {
+  return view.handle?.chromeState().warnings.map((warning) => warning.message) ?? [];
+}
+
 describe('the NS diagram tab (04-obsidian-plugin 1 · 4)', () => {
   it('T-2581: an empty file opens as a new diagram with the editor UI, nothing written', async () => {
     const { view, viewFile, vault, started } = setUp('');
@@ -192,8 +197,40 @@ describe('the NS diagram tab (04-obsidian-plugin 1 · 4)', () => {
     vault.texts.set(file.path, '<svg xmlns="http://www.w3.org/2000/svg"/>');
     await view.fileModified(viewFile);
     expect(view.handle?.status().dirty).toBe(true);
-    expect(notices.join('\n')).toContain('flow.ns.svg');
+    expect(warningsOf(view)).toEqual([expect.stringContaining('flow.ns.svg changed outside')]);
+    expect(notices).toEqual([]);
     await view.onUnloadFile(viewFile);
+  });
+
+  it('T-3930: a warning about a tab behind another one is Obsidian’s own notice too', async () => {
+    const { view, viewFile, vault, file } = setUp('', { [settingIds.autoSave]: false });
+    await view.onLoadFile(viewFile);
+    edit(view);
+    vault.texts.set(file.path, '<svg xmlns="http://www.w3.org/2000/svg"/>');
+    vi.spyOn(view.contentEl, 'getClientRects').mockReturnValue([] as unknown as DOMRectList);
+    await view.fileModified(viewFile);
+    expect(warningsOf(view)).toHaveLength(1);
+    expect(notices).toEqual([expect.stringMatching(/^AriadneNSD: flow\.ns\.svg changed outside/)]);
+    await view.onUnloadFile(viewFile);
+  });
+
+  it('T-3931: a save that fails while the tab closes is told by Obsidian’s notice', async () => {
+    const { view, viewFile, vault } = setUp('', { [settingIds.autoSave]: false });
+    await view.onLoadFile(viewFile);
+    edit(view);
+    vi.spyOn(vault, 'modify').mockRejectedValue(new Error('disk full'));
+    await view.onUnloadFile(viewFile);
+    expect(notices).toEqual(['AriadneNSD: Could not save flow.ns.svg.']);
+  });
+
+  it('T-3932: a closing tab whose auto save fails first tells a failed save once', async () => {
+    const { view, viewFile, vault } = setUp('');
+    await view.onLoadFile(viewFile);
+    edit(view);
+    const modify = vi.spyOn(vault, 'modify').mockRejectedValue(new Error('disk full'));
+    await view.onUnloadFile(viewFile);
+    expect(modify).toHaveBeenCalledTimes(2);
+    expect(notices).toEqual(['AriadneNSD: Could not save flow.ns.svg.']);
   });
 
   it('T-3538 · BUG-27: a save still running when the tab shows another file writes its own file', async () => {
@@ -388,7 +425,9 @@ describe('the examples in the NS diagram tab (R-EDIT-25, 04-obsidian-plugin 2)',
     await view.onLoadFile(viewFile);
     const modify = vi.spyOn(vault, 'modify').mockRejectedValueOnce(new Error('disk full'));
     await view.openExample('merge-sort');
-    expect(notices.join('\n')).toContain('flow.ns.svg');
+    // Told once, by the editor in the tab (UX NT2).
+    expect(warningsOf(view)).toHaveLength(1);
+    expect(notices).toEqual([]);
     expect(vault.writes).toEqual([]);
     await view.onUnloadFile(viewFile);
     expect(modify).toHaveBeenCalledTimes(2);

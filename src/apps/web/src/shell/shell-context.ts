@@ -4,7 +4,7 @@
 
 import type { Locale } from '@ariadne-nsd/core';
 
-import type { EditorHandle, ReadOnlyReason } from '../editor-contract';
+import type { EditorHandle, NoticeKind, ReadOnlyReason } from '../editor-contract';
 import type { ShareHost } from '../files/share-command';
 import type { StoreOrigin, WebDocumentStore } from '../files/web-document-store';
 import type { BrowserDb } from '../storage/browser-db';
@@ -83,8 +83,8 @@ export type ShellState = {
    * document in view mode, without the editing UI (R-WEB-06).
    */
   readOnlyReason: ReadOnlyReason | null;
-  /** A notice to show after the next document opens (it empties the status bar). */
-  pendingNotice: string | null;
+  /** A notice to show after the next document opens (opening takes the notices away). */
+  pendingNotice: { readonly sentence: string; readonly kind: NoticeKind } | null;
   /** US1 "Save in Browser": the next save goes to this browser without the modal. */
   isNextSaveToBrowser: boolean;
   autosave: Autosave;

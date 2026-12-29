@@ -35,7 +35,9 @@ test.describe('download flow (no File System Access)', () => {
       mimeType: 'image/svg+xml',
       buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>'),
     });
-    await expect(page.getByText('“plain.svg” has no AriadneNSD model in it')).toBeVisible();
+    await expect(
+      page.getByTestId('toast').getByText('“plain.svg” has no AriadneNSD model in it'),
+    ).toBeVisible();
     await expect(page).toHaveTitle(pageTitle);
   });
 });
@@ -65,7 +67,9 @@ test.describe('two tabs', () => {
     await second.getByRole('button', { name: 'File', exact: true }).click();
     await second.getByRole('menuitem', { name: 'Recent Files' }).hover();
     await second.getByRole('menuitem', { name: /shared\.ns\.svg/ }).click();
-    await expect(second.getByText('Another tab is editing this file')).toBeVisible();
+    await expect(
+      second.getByTestId('toast').getByText('Another tab is editing this file'),
+    ).toBeVisible();
   });
 });
 

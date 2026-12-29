@@ -439,7 +439,9 @@ try {
   await wait(300);
   if ((await page.locator('.ans-statusbar .ans-notice').count()) > 0) {
     process.stdout.write('a status notice was showing: hidden for the final hold\n');
-    await page.addStyleTag({ content: '.ans-statusbar .ans-notice { visibility: hidden; }' });
+    await page.addStyleTag({
+      content: '.ans-statusbar .ans-notice, .ans-toasts { visibility: hidden; }',
+    });
   }
   // A short hold on the finished drawing: the video is not looped and shows it before it plays
   // (the maintainer: the still end ran too long, 2026-12-05).

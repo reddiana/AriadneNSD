@@ -306,7 +306,7 @@ export class NsDiagramView extends FileView {
     session.stop();
     await session.autosave.flush();
     // With auto save off, closing the tab still saves (04-obsidian-plugin 4).
-    await this.saveNow(session);
+    await this.saveNow(session, true);
     session.root.unmount();
     session.handle.dispose();
     this.contentEl.replaceChildren();
@@ -328,13 +328,16 @@ export class NsDiagramView extends FileView {
       return;
     }
     if (session.handle.status().dirty) {
-      new Notice(shellText(this.services.locale(), 'changedOutside', { name: file.name }));
+      const said = shellText(this.services.locale(), 'changedOutside', { name: file.name });
+      session.handle.notify(said, 'warning', 'changedOutside');
+      this.tellIfUnseen(session, said);
       return;
     }
     session.handle.open({ store: session.store, text: text === '' ? null : text });
   }
 
-  private async saveNow(session: Session): Promise<void> {
+  /** `isLast`: the tab lets go of the file after this try. */
+  private async saveNow(session: Session, isLast = false): Promise<void> {
     const { handle, unwrittenExample } = session;
     const status = handle.status();
     if ((!status.dirty && unwrittenExample === null) || status.readOnly) {
@@ -347,7 +350,21 @@ export class NsDiagramView extends FileView {
     }
     if (!result.ok && result.reason !== 'cancelled') {
       this.services.log('Saving failed', result);
-      new Notice(shellText(this.services.locale(), 'saveFailed', { name: status.name }));
+      // The editor has told it in its own tab (UX NT2). A closing tab tries once more: only the
+      // last try tells.
+      if (this.session === session || isLast) {
+        this.tellIfUnseen(
+          session,
+          shellText(this.services.locale(), 'saveFailed', { name: status.name }),
+        );
+      }
+    }
+  }
+
+  /** Obsidian's own notice, when the toast in the tab cannot be seen: closed, or behind another. */
+  private tellIfUnseen(session: Session, said: string): void {
+    if (this.session !== session || this.contentEl.getClientRects().length === 0) {
+      new Notice(`AriadneNSD: ${said}`);
     }
   }
 

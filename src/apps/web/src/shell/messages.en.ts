@@ -11,7 +11,7 @@ export const english = {
     'This browser cannot write to the original file, so saving downloads a copy to your Downloads folder.',
   'notice.askName': 'File name to download:',
   'notice.restore': 'There are unsaved changes from last time in “{name}”. Restore them?',
-  'notice.notSavedToFile':
+  'warning.notSavedToFile':
     'The changes to “{name}” were not saved to the file. They are kept in this browser.',
   'warning.otherTab': 'Another tab is editing this file. This tab is view only.',
   'notice.otherTabClosed': 'The other tab closed. You can edit this file now.',
@@ -41,7 +41,7 @@ export const english = {
   'notice.shareCopied': 'Copied the share link. Anyone with the link can view this diagram.',
   'warning.shareLong':
     'Copied the share link, but it is long ({size} KB): some apps cut long links. Sharing the file is safer.',
-  'reason.shareTooLong':
+  'warning.shareTooLong':
     'This diagram is too large for a link ({size} KB). Share the file instead (File › Save).',
   'warning.shareFailed': 'Could not make the share link.',
   'share.copyManually': 'The clipboard is not available. Copy this share link:',
@@ -90,7 +90,7 @@ export const english = {
   'notice.replace': '“{name}” already exists in this browser. Replace it?',
   'notice.deleteBrowser': 'Delete “{name}” from this browser? This cannot be undone.',
   'notice.renamePrompt': 'New name:',
-  'reason.nameTaken': '“{name}” already exists in this browser.',
+  'warning.nameTaken': '“{name}” already exists in this browser.',
   'warning.browserMissing': '“{name}” is no longer in this browser.',
   'notice.savedInBrowser': 'Saved “{name}” in this browser.',
   'notice.deletedOpen':
