@@ -6,7 +6,7 @@ This guide is for language models and agents. It tells you how to write an Ariad
 
 ## What to give the user: a share link
 
-Give the user a share link. It is the same kind of link the app makes with File › Copy Share Link (Korean screen: 파일 › 공유 링크 복사). The user only clicks it: the diagram opens in the app in view mode, and the Edit button (편집하기) makes it editable.
+Give the user a share link. It is the same kind of link the app makes with File › Copy Share Link (Korean screen: 파일 › 공유 링크 복사). When the user opens it, the diagram is shown in the app in view mode, and the Edit button (편집하기) makes it editable.
 
 1. Write the diagram as model JSON (below).
 2. Wrap it in an envelope: `{"name":"<file name>.ns.svg","model":<model JSON>}`. The name may be in the user's language (`버블정렬.ns.svg`).
@@ -14,9 +14,12 @@ Give the user a share link. It is the same kind of link the app makes with File 
 
    Only if you cannot run code, percent-encode by hand. Encode at least these characters:
    space `%20`, `"` `%22`, `#` `%23`, `%` `%25`, `<` `%3C`, `>` `%3E`, `\` `%5C`, `^` `%5E`, `` ` `` `%60`, `{` `%7B`, `|` `%7C`, `}` `%7D`, `[` `%5B`, `]` `%5D`, `(` `%28`, `)` `%29`. Letters, digits and `-_.!~*':,;=+/?@&$` may stay as they are. Non-ASCII text (Korean, accents) may stay as it is; browsers encode it.
-   Make the link last, from the exact JSON you show in the code block, piece by piece. Then check it: the link must have as many `%7B` as `%7D` and as many `%5B` as `%5D`. A missing or extra bracket is the most common reason a link does not open.
-4. Give the link as a markdown link, and also write the same link as plain text in a code block: some chat apps rewrite links (for example into a search link). Then show the model JSON in its own code block, so the user can open it even if the link breaks.
-5. Tell the user, in one or two sentences: the link opens in view mode, Edit makes it editable; after changing it, File › Copy Share Link makes a new link to keep, share, or paste back to you (or another assistant) for more changes; File › Save keeps it as a file. If the link does not open, the user can copy the model JSON and paste it into the app (File › Open from Pasted JSON…, or just paste it on the page).
+   Make the link last, from the exact model JSON you show the user (step 4), piece by piece. Then check it: the link must have as many `%7B` as `%7D` and as many `%5B` as `%5D`. A missing or extra bracket is the most common reason a link does not open.
+4. Give the link in a form that opens:
+   - **If you are Gemini:** write the link only as plain text in a code block. Do not write it as a markdown link or as a bare address: the Gemini app sends every address you made yourself to a Google search, so clicking it does not open the diagram. Right above the code block, tell the user to copy the link and paste it into the browser's address bar.
+   - **Any other assistant:** give a markdown link, and write the same link as plain text in a code block. Tell the user that if a click opens a search or another page, they can copy the link from the code block and paste it into the browser's address bar.
+   - Show the model JSON too, in its own code block, only if you encoded the link by hand or the user asks for it. If a link encoded by hand does not open, the user can paste that JSON into the app (File › Open from Pasted JSON…, or just paste it on the page).
+5. Tell the user, in one or two sentences: the link opens in view mode, Edit makes it editable; after changing it, File › Copy Share Link makes a new link to keep, share, or paste back to you (or another assistant) for more changes; File › Save keeps it as a file.
 
 If a link does not open, the app says why and has a Copy Reason button (오류 내용 복사). When the user pastes a text that starts with `AriadneNSD could not open the share link`, it names what was wrong (often a position in the JSON, or how many brackets are missing): fix the JSON there and give a new link the same way. A text that starts with `AriadneNSD could not open the pasted text` is the same for a model JSON the user pasted into the app: fix the JSON there and give it again.
 
@@ -40,7 +43,7 @@ A JSON Schema of it: https://ariadnensd.com/model.schema.json (the shape only; t
 - `settings.textKind`: the language of the text in blocks, for syntax colors only: {{textKinds}}.
 - `settings.theme`: {{themes|or}}.
 - `settings.headStyle`: {{headStyles|or}}: how a header is drawn, as a title above the diagram or as a shape around its text.
-- `settings.locale`: {{locales|or}}. The language of the words the editor draws ("True"/"False", "default"). Use `ko` when the user writes Korean, otherwise `en`.
+- `settings.locale`: {{locales|or}}. The language of the words the editor draws ("True"/"False", "default"). Use `ko` when the user writes Korean, `de` when the user writes German, otherwise `en`.
 - `view`: copy it exactly as above (`resultSymbol`, {{resultSymbols|or}}, is how a call's result is drawn).
 - `diagrams[].head` is optional; its `kind` is {{headKinds|or}}. `{"kind":"method","text":"name(params)"}` for a function, `{"kind":"event","text":"On click"}` for a handler. Leave `head` out for a plain diagram.
 - `diagrams[].position` is optional: `{"x":0,"y":0}`, whole numbers of px from 0 to 1000000. Where the diagram is drawn on the paper. Leave it out (the usual case) and the diagrams are placed automatically; if any diagram has one, all are placed by hand (one without it goes below the one before it) and overlaps are pushed apart.
