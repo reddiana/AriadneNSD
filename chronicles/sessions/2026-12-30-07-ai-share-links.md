@@ -28,7 +28,7 @@ updated: 2026-12-30
 
 ## 결과
 
-- 답이 시키는 대로 해서 열린 횟수: Gemini 고치기 전 2번 가운데 0번, 고친 뒤 9번 가운데 9번. 다른 AI의 결과까지 → `diary/assets/2026-12-30-ai-chat-tests.md`
+- Gemini: 클릭하면 열리지 않음(2번 가운데 0번). 우회인 복사해서 붙이기로는 9번 가운데 9번 열림. 클릭으로 열리는 것이 정답이라, 점검할 때마다 클릭을 다시 봄. 다른 AI의 결과까지 → `diary/assets/2026-12-30-ai-chat-tests.md`
 - 무료 Copilot과 Perplexity는 주소만 주면 안내서를 읽지 못함. 안내서의 내용을 붙여넣으면 됨.
 - 하지 않은 것: 마지막으로 고친 안내서(v11)를 Gemini · Copilot · claude.ai · 피클 · 뮤즈에서, 코드 도구로 하는 시험 → [[ai-share-link-check#아직 확인하지 못한 것]]
 
