@@ -3,7 +3,7 @@ title: 편집기
 tags:
   - design
 status: 초안
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # 편집기
@@ -41,7 +41,7 @@ updated: 2026-12-29
 
 **컨텍스트 메뉴**(팝업 레이어)는 블록 위의 오른쪽 클릭, `Shift`+`F10`, 메뉴 키(`ContextMenu`)로 엽니다. 규칙 → [[10-screen-layout#컨텍스트 메뉴]]
 
-- 두 부분입니다: 블록 아이콘의 띠(`ui/block-strip.tsx`)와 명령의 목록(`ui/context-menu.tsx`). 무엇을 보일지는 `ui/context-menu-model.ts`의 `contextMenuModel` 하나가 정합니다 → [[ux-decisions#CM2. 컨텍스트 메뉴에 블록 아이콘의 띠|CM2]]
+- 두 부분입니다: 블록 아이콘의 띠(`ui/block-strip.tsx`)와 명령의 목록(`ui/context-menu.tsx`). 둘의 자리는 `placeMenu`가 겹치지 않게 정하고, 창보다 높은 목록은 스크롤합니다. 스크롤되는 목록은 넘친 것을 자르므로 그 하위 메뉴는 창을 기준으로(`position: fixed`) 항목 옆에 놓고 스크롤을 따라 옮깁니다(`ui/dropdown.tsx`) → [[defects#BUG-51|BUG-51]]. 무엇을 보일지는 `ui/context-menu-model.ts`의 `contextMenuModel` 하나가 정합니다 → [[ux-decisions#CM2. 컨텍스트 메뉴에 블록 아이콘의 띠|CM2]]
 	- 항목은 명령 목록에서 `CommandSpec.context`에 지금 선택의 종류(`Selection.kind`)가 있고 `when`이 `true`인 명령입니다(5장). 잘라내기 · 복사 · 붙여넣기는 `when`이 이유를 반환해도 비활성으로 보입니다.
 	- 순서와 묶음은 메뉴 바(5.1)가 아니라 이 모듈의 표(`lineTable`)를 따릅니다. `context`가 있는데 표에 없는 명령은 구조 묶음의 끝에 옵니다. 그래서 새 명령이 표에서 빠져도 메뉴에는 나옵니다.
 	- 띠의 아이콘은 삽입 · 감싸기 명령(`block.insert.*` · `block.insertBefore.*` · `block.wrap.*`)을 실행합니다. 띠를 두는 것은 선택한 것의 아래에 블록을 삽입할 수 있을 때입니다(분기 라벨은 제외).
@@ -393,6 +393,7 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 
 - 인라인 에디터는 `<textarea>` 하나를 다시 씁니다. 편집할 상자의 위치(`LayoutResult`)에 배율을 곱해 놓고, 블록 글꼴과 같은 글꼴 · 크기로 둡니다.
 - 가운데 정렬 텍스트(If · Case · 병렬 처리)의 상자는 머리 칸이 아니라 글자 둘레입니다. `core`의 `blockTextPlace`가 상자(`box`)와 머리 칸(`cell`)을 주고, 그리기(`buildScene`)와 같은 함수(`centeredTextAt`)로 글자의 자리를 정해 입력 중의 글자와 그린 글자가 겹칩니다. 글이 상자보다 넓으면 인라인 에디터는 양쪽으로 넓어지되 머리 칸의 왼쪽을 넘지 않습니다. 다이어그램의 정한 폭 때문에 그린 글의 줄이 바뀌면(`lineCount`) 인라인 에디터도 줄을 바꿉니다 → [[ux-decisions#IE2. 조건은 글자 둘레의 작은 칸에서 입력한다|IE2]]
+- 필드마다의 상자 · 글자의 정렬 · 모양은 `dom/field-place.ts`의 `fieldPlace` 하나가 정합니다. 모양은 넷입니다: `cell`(칸을 채움), `aroundText`(가운데 정렬 텍스트의 둘레), `row`(칸의 텍스트보다 낮은 분기 라벨 줄과 이름 띠: 12px 글자, 높이 16px), `title`(제목 헤더의 이름 줄). `cell`만 테두리가 블록의 선 안쪽에 있고 나머지는 상자의 가장자리가 테두리입니다 → [[defects#BUG-52|BUG-52]], [[defects#BUG-53|BUG-53]]
 - 인라인 에디터의 바탕과 테두리는 CSS가 아니라 `<textarea>` 뒤의 SVG 사각형 하나입니다(`dom/field-frame.ts`). 정수가 아닌 배율에서 CSS 테두리는 블록의 선과 따로 반올림되어 선과 테두리의 간격이 변마다 한 픽셀씩 달라지기 때문입니다. 블록의 선에서 화면 픽셀의 정수만큼 떨어지게 자리를 정하고 `crispEdges`로 그려서, 네 변의 간격이 어느 배율에서나 같습니다. 배율이 바뀌면 다시 그립니다 → [[ux-decisions#IE3. 입력 칸의 테두리는 블록의 선 안쪽에 가는 주황|IE3]]
 - 칸을 열고 닫을 때까지가 명령 하나입니다. 닫을 때 세션이 텍스트 편집 명령을 한 번 실행합니다(명령 목록의 `run`을 거치지 않습니다). 어느 명령인지는 필드의 모듈의 `writeField`가 정하고(블록의 텍스트 · 분기 라벨 · 접기 영역의 이름은 `editText`, 헤더는 `editHead`, 호출 블록은 `editCall`, 빈 default 칸은 `andThen`으로 default 분기를 만든 뒤 `editText`), 처음과 같으면 실행하지 않습니다 → [[01-model#4.4 텍스트 편집과 undo]]
 - 필드의 사실은 `session/fields.ts` 하나에 있습니다. 값의 표 `fieldRules`(필드마다 만든 직후의 커서 위치와 빈 칸의 문구)와 접근자 다섯입니다: `fieldOfSelection` · `blockField`(선택에서 필드), `createdField`(만든 것의 필드와 커서), `fieldText`(여는 텍스트 또는 거절 사유), `writeField`. 필드의 종류로 분기하는 코드는 이 모듈과 인라인 에디터의 상자 위치(`dom/overlay`)뿐입니다.
