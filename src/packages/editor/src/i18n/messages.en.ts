@@ -282,6 +282,8 @@ export const english = {
   'warning.sameHeadName': 'Some headers have the same name: “{name}”. Give each its own name.',
   'warning.sameHeadNames':
     'Some headers have the same name: “{name}” and {count} more. Give each its own name.',
+  'warning.windowNotLoaded':
+    'The window could not be opened. Check the internet connection and try again.',
   'warning.internalError': 'Something went wrong; the document was left as it was.',
   'notice.clipboardLocal':
     'The system clipboard is not available, so the blocks were kept in this tab only.',
