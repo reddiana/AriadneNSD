@@ -216,7 +216,7 @@ M91 · M92에서 정함(2026-11-28, 메인테이너: 규칙과 설계를 함께,
 - [ ] 드롭 · 키보드 대조 probe(`diary/assets/2026-12-03-drop-parity-probe.test.ts`)를 상시 테스트로 넣을지(지금은 `src/packages/editor/src/input/`에 손으로 복사해 돌림, 약 20초) → [[ux-decisions#DP1. 키보드로 되는 자리는 드롭으로도|DP1]]
 - [ ] 조작 규칙의 드래그 그림(`interaction-drag-*.png`)에 분기 라벨 가장자리의 세로 줄 · 접힌 줄에 놓기 장면을 더하고, 바뀐 장면(`interaction-drag-fold-edge.png` 등)을 다시 찍기 → [[07-drag-and-drop]]
 - [ ] 2-5 검토에서 나온 것(2026-11-29 → [[2026-11-29-10-stage2-5-review]]): ① `withBranchList`는 `edit`이 같은 배열을 돌려줘도 새 객체를 만들고, `case`의 `make`를 두 번 부르면 라벨이 겹침(지금 호출은 `insertBranch` 한 번뿐이라 결함 아님) ② lint 규칙 `block-kind-compare`가 `BlockKind | null` · `Block['kind']` 매개변수와 이름이 `kind`가 아닌 프로퍼티는 검출 못 함(정의 밖, 낮음)
-- [ ] 결함 후보(그림 회의실, 2026-11-29. 메인테이너가 상황실에 넘기라고 함): 병렬 처리의 맨 오른쪽 분기 칸을 선택하고 `→`를 누르면 움직이지 않음. 조작 규칙 "키보드로 이동하고 삽입하기"로는 다음 블록으로 가야 함(분기 안의 블록에서는 감). 고치면 `interaction-move.spec.ts`의 `interaction-move-parallel.png` 장면을 다시 찍음
+- [ ] 병렬 처리의 맨 오른쪽 분기 칸에서 `→`: 결함이 아니었음(2026-12-30 재현). 분기 라벨처럼 "맨 오른쪽 분기입니다."라고 알리고 머묾. 다음 블록으로 가게 바꿀지 메인테이너께 여쭸으나 답을 받지 못해 지금대로 두고 문서만 분명히 함 → [[04-navigation-and-selection]]
 
 ## 웹 1.0의 문턱
 
