@@ -262,10 +262,12 @@ export type Notice = {
 /**
  * What a warning is about (UX NT2). A later warning about the same thing takes its place, and it
  * goes away when that is over: `otherTab` when the document can be edited again, `condition` when
- * the swap of the branches is undone or the condition is edited, the others when the document is
+ * the swap of the branches is undone or the condition is edited, `sameName` when no two headers have
+ * the same name, the others when the document is
  * saved.
  */
-export type WarningTopic = 'save' | 'drawing' | 'changedOutside' | 'otherTab' | 'condition';
+export type WarningTopic =
+  'save' | 'drawing' | 'changedOutside' | 'otherTab' | 'condition' | 'sameName';
 
 /** What the status bar, the toasts and the key hint show, besides `DocStatus`. */
 export type ChromeState = {

@@ -28,7 +28,7 @@ updated: 2026-12-30
 | 레이어 | 무엇 | 누가 렌더링하나 | 언제 다시 렌더링하나 |
 | --- | --- | --- | --- |
 | 문서 레이어 | 저장되는 렌더링 결과와 같은 SVG(블록, 텍스트, 접기 영역의 테두리와 이름 띠) | `core`의 렌더러(`layout` → `buildScene` → `toSvg`) → 렌더링 백엔드 → [[0030-swappable-drawing\|ADR-0030]] | 내용이나 뷰 상태가 바뀔 때 |
-| 오버레이 레이어 | 선택 하이라이트, 키보드 포커스, 드롭 위치, 펼침 삼각형(`▸` `▾`), 이름이 중복된 헤더의 표시 | `editor`가 `LayoutResult`의 상자로 렌더링하는 SVG 하나 | 선택 · 드래그 · 포커스가 바뀔 때, 인라인 에디터가 열리거나 닫힐 때 |
+| 오버레이 레이어 | 선택 하이라이트, 키보드 포커스, 드롭 위치, 펼침 삼각형(`▸` `▾`), 이름이 중복된 헤더의 표시(`dom/name-mark.ts`) | `editor`가 `LayoutResult`의 상자로 렌더링하는 SVG 하나 | 선택 · 드래그 · 포커스가 바뀔 때, 인라인 에디터가 열리거나 닫힐 때 |
 | 인라인 에디터 | 텍스트를 편집하는 동안의 `<textarea>` 하나 | `editor` | 편집을 시작 · 끝낼 때 |
 | 팝업 레이어 | 컨텍스트 메뉴, 키 힌트, 커맨드 팔레트, 모달 | React | 열고 닫을 때 |
 
@@ -269,7 +269,8 @@ type DragKind = 'blocks' | 'diagram' | 'width';
 - 셸은 번역한 문자열을 전달하므로 `EditorHandle.notify`는 종류(`NoticeKind`)를 인자로 받습니다. 웹 셸은 자기 문구 키의 접두어에서 종류를 정합니다(`shell/notices.ts` → [[06-web#10. 모듈과 시작 순서|웹 10]]).
 - `Notice`는 `{ id, message, kind, level }`입니다. `notice.*`의 네 종류와 `warning.*`의 두 종류는 저마다 화면에서 같게 보여 타입으로 구분하지 않습니다.
 - 세션은 마지막 알림(`ChromeState.notice`)과 열린 경고의 목록(`ChromeState.warnings`, 새것이 앞)을 따로 가집니다. 새 알림과 명령은 `notice`만 바꾸므로 경고를 지우지 않습니다. 같은 문구의 경고는 하나만 둡니다.
-- 경고는 무엇에 관한 것인지(`WarningTopic`)를 함께 받을 수 있습니다. 같은 것에 관한 새 경고는 앞의 것을 대신하고, 풀리면 세션의 `endWarnings`가 지웁니다: `save` · `drawing` · `changedOutside`는 저장에 성공했을 때, `otherTab`은 `setReadOnly(false)`, `condition`은 분기의 맞바꿈을 실행 취소하거나 그 If의 조건을 고쳤을 때. 문서를 새로 열면(`load`) 모두 지웁니다.
+- 경고는 무엇에 관한 것인지(`WarningTopic`)를 함께 받을 수 있습니다. 같은 것에 관한 새 경고는 앞의 것을 대신하고, 풀리면 세션의 `endWarnings`가 지웁니다: `save` · `drawing` · `changedOutside`는 저장에 성공했을 때, `otherTab`은 `setReadOnly(false)`, `condition`은 분기의 맞바꿈을 실행 취소하거나 그 If의 조건을 고쳤을 때, `sameName`은 이름이 중복된 헤더가 없어졌을 때. 문서를 새로 열면(`load`) 모두 지웁니다.
+- 이름이 중복된 헤더는 셸이 알리지 않고 세션이 찾습니다(`checkNames`). 내용이나 보기 전용이 바뀔 때마다 `core`의 `nameClashes`로 다시 찾고, 전에 없던 이름이 중복되면 `sameName`의 경고를 냅니다. 오버레이는 같은 결과(`clashingHeads`)로 표시를 그립니다. 보기 전용이면 비어 있습니다.
 - 토스트(`ui/toasts.tsx`)는 `warnings` 전부와, 경고가 아닌 `notice` 하나를 그립니다. 경고는 `role="alert"`로, 나머지는 상태 표시줄의 `role="status"`로 한 번씩만 읽힙니다 → [[ux-decisions#NT2. 모든 알림을 토스트로도|NT2]]
 - 문구의 목록은 종류별로 [[99-command-and-notice-list]]에 생성합니다.
 

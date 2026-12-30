@@ -492,6 +492,7 @@ flowchart LR
 | 텍스트를 편집하는 중 | 블록 위치에 종이 색(테마의 `paper`) 입력 필드 + 1px 테두리 + 커서. 상태 표시줄 오른쪽에 `-- 편집 --` | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.field` | 있음 |
 | 영역을 선택하는 중 (`v` `V`) | 선택 테두리는 여러 블록을 선택한 것과 같음. 상태 표시줄 오른쪽에 `-- 영역 --` | 편집 (UI) | `edit.select` | 있음 |
 | 받아들일 수 없는 입력 | 입력 필드의 테두리가 2px <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#b42318;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.error`로 바뀌고, 상태 표시줄에 이유를 적음. 색에만 기대지 않음 | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#b42318;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.error` | 있음 (헤더 이름이 중복될 때만 → [[03-block-rules#Event 헤더]]) |
+| 이름이 중복된 헤더 | 경고 세모(11 × 10px, 1.3px 선)와 "이름 중복"(12px). "제목처럼"은 종류 글자의 오른쪽 8px, "도형"은 이름의 오른쪽 8px. 글이 헤더의 오른쪽 끝을 넘으면 세모만 둔다. 이름이 같은 헤더 모두에 붙이고, 이름을 편집하는 헤더에는 붙이지 않는다. 저장 · 내보내기 · 보기 모드에는 없다 → [[ux-decisions#DN1. 이름이 중복된 헤더의 표시\|DN1]] | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#b42318;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.error` | 있음 ([[03-block-rules#Event 헤더]]) |
 | 선택한 것이 없음 | 그림에는 표시가 없음. 캔버스 안쪽의 2px 포커스 테두리는 포커스가 올 때 · 빈 곳을 클릭할 때 · 아무 일도 하지 않은 키를 누를 때 1초 보이고 0.3초에 걸쳐 사라짐. 환경 설정으로 항상 보이게 할 수 있음 → [[ux-decisions#CF2. 캔버스의 포커스는 잠깐 보인다\|CF2]] | 편집 (UI) | `ui.accent` | 있음 |
 | 드래그 중 | 선택 하이라이트를 그리지 않는다(놓거나 취소하면 다시 그림 → [[ux-decisions#DI1. 드롭 표시와 선택\|DI1]]). 드래그하고 있는 블록은 제자리에서 불투명도 40%(툴바의 블록 아이콘을 드래그할 때는 제자리 표시 없음). 커서 곁에 블록의 텍스트 첫 줄(12px, `ui.panel` 배경, 1px `ui.line` 테두리, 반지름 4px) | 편집 | | 있음 |
 | 드롭 위치 | 블록 사이(본문의 맨 앞 · 맨 끝은 본문의 윗선 · 다이어그램의 아랫선)에 4px 가로줄. 밑에 위아래 2px씩의 테두리(8px 줄, 밝은 종이는 흰색, 어두운 종이는 종이 색)를 깐다. 줄은 블록의 양 끝보다 7px 바깥까지 가고, 양 끝에 꼭짓점이 안쪽을 향하는 채운 화살촉(테두리 1.5px) → [[ux-decisions#DI1. 드롭 표시와 선택\|DI1]] | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.drop` | 있음 |
@@ -642,7 +643,6 @@ flowchart LR
 
 - 비례폭 글꼴(분기 라벨 등의 자리, 그리고 블록 텍스트를 문장으로 쓰는 문서). 아직 없다. 들인다면 블록 텍스트의 언어가 아닌 다른 문서 설정으로 고르게 한다. 그래야 이미 저장한 파일이 다시 배치되지 않는다 ([[0034-default-block-font|ADR-0034]], [[0042-text-kind-keeps-block-font|ADR-0042]])
 - 화면의 나머지(툴바, 메뉴, 모달, 설정 화면, 아이콘)의 모습. 배포 대상마다 그 앱의 모습을 따를지, 공통 모습을 둘지. 웹의 배치는 [[10-screen-layout|화면 배치]]에서 정했고, 아이콘의 그림과 색이 남았습니다
-- 이름이 중복된 헤더에 붙이는 표시의 모양 ([[01-requirements#^r-blk|R-BLK-10]])
 - 어두운 화면 색에서 종이를 화면에서만 조금 어둡게 할지 (저장되는 색은 그대로)
 - 화면에서만 그림을 고대비로 보는 "보기 전용" 선택(저장되는 그림과 다른 사람의 화면은 문서의 테마 그대로)을 둘지. 지금은 고대비가 필요하면 문서의 테마를 고대비로 바꾼다 → [[ux-decisions#TM5. 고대비는 화면 색과 테마로 나눈다|TM5]]
 - 운영체제의 강제 색 모드(`forced-colors: active`, Windows의 대비 테마)에서 그림을 그대로 유지할지, 운영체제의 색으로 바꿀지. 지금은 따로 다루지 않는다(테스트하지 않음)

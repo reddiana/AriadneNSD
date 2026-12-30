@@ -8,6 +8,7 @@ import type {
   Id,
   IdGenerator,
   KeptSettings,
+  NameClash,
   Note,
   OkResult,
   PhaseTimer,
@@ -25,6 +26,7 @@ import {
   hasBranchStack,
   hasUnlabeledBranches,
   headName,
+  nameClashes,
   pathSeparator,
   renderDoc,
   setDiagramPositions,
@@ -165,6 +167,10 @@ export class EditorSession {
     readonly node: Id;
     readonly condition: string | undefined;
   } | null = null;
+  /** The names more than one header has; none while the document cannot be edited. */
+  private clashes: ReadonlyArray<NameClash> = [];
+  /** What `clashes` was worked out from. */
+  private clashesOf: { readonly content: Content; readonly readOnly: boolean } | null = null;
   private nextId = 1;
   private readonly text: TextEditing;
   private readonly keys: KeyReader;
@@ -204,6 +210,7 @@ export class EditorSession {
       mode: 'normal',
       pendingKeys: null,
     };
+    this.checkNames();
   }
 
   /** The current state. */
@@ -275,11 +282,50 @@ export class EditorSession {
       this.previewed = null;
     }
     this.current = state;
+    this.checkNames();
     this.time('notify', () => {
       for (const listener of [...this.listeners]) {
         listener(state);
       }
     });
+  }
+
+  /**
+   * Looks for headers of the same name (BUG-20): the editor makes none, but a file can hold them
+   * and another language of the block text can turn overloads into them (ADR-0068). A name that
+   * was not doubled before is told as a warning, which goes away with the last of them.
+   */
+  private checkNames(): void {
+    const { readOnly, doc } = this.current;
+    const { content } = doc;
+    const seen = this.clashesOf;
+    if (seen !== null && seen.content === content && seen.readOnly === readOnly) {
+      return;
+    }
+    this.clashesOf = { content, readOnly };
+    const before = this.clashes;
+    this.clashes = readOnly ? [] : nameClashes(content);
+    const [first] = this.clashes;
+    if (first === undefined) {
+      if (before.length > 0) {
+        this.dropWarnings(['sameName']);
+      }
+      return;
+    }
+    const isTold = (clash: NameClash): boolean => before.some((one) => one.name === clash.name);
+    const isOpen = this.openWarnings.some((one) => one.topic === 'sameName');
+    if (!this.clashes.every(isTold) || (isOpen && this.clashes.length < before.length)) {
+      const warning =
+        this.clashes.length === 1
+          ? message('warning.sameHeadName', { name: first.name })
+          : message('warning.sameHeadNames', { name: first.name, count: this.clashes.length - 1 });
+      this.post(warning, 'warning', 'sameName');
+    }
+  }
+
+  /** The diagrams whose header is marked: it has the name of another header (BUG-20). */
+  get clashingHeads(): ReadonlyArray<Id> {
+    return this.clashes.flatMap((clash) => clash.diagrams);
   }
 
   /** Lays out and draws a document (timed in the check mode). */
@@ -377,6 +423,12 @@ export class EditorSession {
 
   /** Shows any message, also one from a shell's or the UI's catalog. */
   notifyMessage(value: Message, kind: NoticeKind, topic?: WarningTopic): void {
+    this.post(value, kind, topic);
+    this.touch();
+  }
+
+  /** Takes a message in without telling the listeners. */
+  private post(value: Message, kind: NoticeKind, topic?: WarningTopic): void {
     const notice = { id: this.nextId++, message: value, kind, level: noticeLevel(kind) };
     this.noticeValue = notice;
     if (kind === 'warning') {
@@ -388,30 +440,34 @@ export class EditorSession {
       );
       this.openWarnings = [{ notice, topic }, ...others];
     }
-    this.touch();
   }
 
   /** The user closed the toast of a warning. The status bar keeps it until the next notice. */
   closeWarning(id: number): void {
-    this.keepWarnings((one) => one.notice.id !== id);
-  }
-
-  /** What these warnings are about is over: they go away, from the status bar too. */
-  endWarnings(...topics: ReadonlyArray<WarningTopic>): void {
-    const isOver = (one: { readonly topic: WarningTopic | undefined }): boolean =>
-      one.topic !== undefined && topics.includes(one.topic);
-    if (this.openWarnings.some((one) => isOver(one) && one.notice === this.noticeValue)) {
-      this.noticeValue = null;
-    }
-    this.keepWarnings((one) => !isOver(one));
-  }
-
-  private keepWarnings(keep: (one: (typeof this.openWarnings)[number]) => boolean): void {
-    const kept = this.openWarnings.filter(keep);
+    const kept = this.openWarnings.filter((one) => one.notice.id !== id);
     if (kept.length !== this.openWarnings.length) {
       this.openWarnings = kept;
       this.touch();
     }
+  }
+
+  /** What these warnings are about is over: they go away, from the status bar too. */
+  endWarnings(...topics: ReadonlyArray<WarningTopic>): void {
+    if (this.dropWarnings(topics)) {
+      this.touch();
+    }
+  }
+
+  /** Takes the warnings about these out without telling the listeners; whether there were any. */
+  private dropWarnings(topics: ReadonlyArray<WarningTopic>): boolean {
+    const isOver = (one: { readonly topic: WarningTopic | undefined }): boolean =>
+      one.topic !== undefined && topics.includes(one.topic);
+    const over = this.openWarnings.filter(isOver);
+    if (over.some((one) => one.notice === this.noticeValue)) {
+      this.noticeValue = null;
+    }
+    this.openWarnings = this.openWarnings.filter((one) => !isOver(one));
+    return over.length > 0;
   }
 
   /** Removes the latest notice, if any. The toasts of warnings stay. */

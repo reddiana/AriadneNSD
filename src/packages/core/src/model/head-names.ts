@@ -35,17 +35,32 @@ function squeezed(text: string): string {
   return text.replace(/\s+/g, ' ').replace(/ ?([^\p{L}\p{N}_ ]) ?/gu, '$1');
 }
 
-/** The diagrams whose header has the same name as another header, in document order. */
-export function clashingHeads(content: Content): ReadonlyArray<Id> {
-  const byKey = new Map<string, Id[]>();
+/** Headers of one name in a document whose language does not allow it. */
+export type NameClash = {
+  /** The name as it is written, with what a Method receives where that counts. */
+  readonly name: string;
+  /** All of them, in document order. */
+  readonly diagrams: ReadonlyArray<Id>;
+};
+
+/** The names more than one header has, in document order. */
+export function nameClashes(content: Content): ReadonlyArray<NameClash> {
+  const { textKind } = content.settings;
+  const byKey = new Map<string, { name: string; diagrams: Id[] }>();
   for (const { id, head } of content.diagrams) {
-    if (head !== null && headName(head) !== '') {
-      const key = headKey(head, content.settings.textKind);
-      byKey.set(key, [...(byKey.get(key) ?? []), id]);
+    if (head === null || headName(head) === '') {
+      continue;
+    }
+    const key = headKey(head, textKind);
+    const same = byKey.get(key);
+    if (same === undefined) {
+      const name = overloads[textKind] ? head.text.trim() : headName(head);
+      byKey.set(key, { name, diagrams: [id] });
+    } else {
+      same.diagrams.push(id);
     }
   }
-  const clashing = new Set([...byKey.values()].filter((ids) => ids.length > 1).flat());
-  return content.diagrams.filter((d) => clashing.has(d.id)).map((d) => d.id);
+  return [...byKey.values()].filter((each) => each.diagrams.length > 1);
 }
 
 /** The Methods of this name, whatever they receive, in document order. */

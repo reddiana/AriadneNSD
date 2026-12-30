@@ -84,7 +84,8 @@ export {
 export type { IdGenerator, IdKind } from './model/id';
 export { contentIds, createIdGenerator, parseId } from './model/id';
 export { headName, headParams, writtenName } from './model/head';
-export { clashingHeads } from './model/head-names';
+export type { NameClash } from './model/head-names';
+export { nameClashes } from './model/head-names';
 
 // Text, layout and rendering (02-layout).
 export type {

@@ -17,7 +17,7 @@ import {
   proc,
   runOk,
 } from '../commands/test-support';
-import { clashingHeads, headKey } from './head-names';
+import { headKey, nameClashes } from './head-names';
 import type { TextKind } from './types';
 
 const withOverloads: ReadonlyArray<TextKind> = ['plain', 'java', 'cpp'];
@@ -59,15 +59,20 @@ describe('the name of a header depends on the language of the document (ADR-0068
   });
 
   it('T-3977 · BUG-20 · R-BLK-11: the headers whose names clash follow the language, and all of them count', () => {
-    expect(clashingHeads(sorts)).toEqual([]);
-    expect(clashingHeads(inLanguage(sorts, 'python'))).toEqual(['d2', 'd3']);
+    expect(nameClashes(sorts)).toEqual([]);
+    expect(nameClashes(inLanguage(sorts, 'python'))).toEqual([
+      { name: 'sort', diagrams: ['d2', 'd3'] },
+    ]);
     const twice = contentWith(
       ...sorts.diagrams,
       diagram('d4', method('sort(a,lo,hi)'), [proc('b4')]),
       diagram('d5', event('Main'), [proc('b5')]),
       diagram('d6', null, [proc('b6')]),
     );
-    expect(clashingHeads(twice)).toEqual(['d1', 'd3', 'd4', 'd5']);
+    expect(nameClashes(twice)).toEqual([
+      { name: 'Main', diagrams: ['d1', 'd5'] },
+      { name: 'sort(a, lo, hi)', diagrams: ['d3', 'd4'] },
+    ]);
   });
 });
 

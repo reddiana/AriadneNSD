@@ -12,6 +12,8 @@ import type { EditField } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { selectedBlocks, selectedScreenIds } from '../state/selection';
 import { fieldBox } from './field-place';
+import type { NameClashInput } from './name-mark';
+import { nameMarks } from './name-mark';
 import type { MoveHandle, SnapGuide } from './move-drag';
 import { moveHandleZone } from './move-drag';
 import type { WidthHandle } from './width-drag';
@@ -85,6 +87,8 @@ export type OverlayInput = {
   readonly moveHandle?: MoveHandle | null;
   /** The guide lines of a diagram snapping to another while it is moved. Default: none. */
   readonly guides?: ReadonlyArray<SnapGuide>;
+  /** The headers to mark because another header has their name (BUG-20). Default: none. */
+  readonly sameNames?: NameClashInput;
 };
 
 /** The box a selection is drawn around, or `null`. */
@@ -385,6 +389,9 @@ export function overlayContent(input: OverlayInput): string {
   // The inline editor has its own outline: two are not drawn in one place (visual design 7.1).
   if (box !== null && input.isDragging !== true && (field === null || !overlaps(box, field))) {
     parts.push(insetRect(box, 0, 3, colors['edit.select']));
+  }
+  if (input.sameNames !== undefined) {
+    parts.push(nameMarks(layout, input.sameNames, editing, colors['edit.error']));
   }
   const handle = input.widthHandle ?? null;
   const handleBox =
