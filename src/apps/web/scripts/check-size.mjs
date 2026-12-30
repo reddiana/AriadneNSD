@@ -14,8 +14,10 @@
 // took it to 249.6 KB; instead of raising the budget, code the first screen does not use left the
 // first download (ADR-0061: the gallery, the subsetter, the .nsd reader and writer): 231.3 KB,
 // about 7.5% under the budget. On 2026-12-26 it was 250.1 KB, and the examples' diagrams left it the
-// same way (only their names are in it): 242.6 KB, about 3% under. It was 540 KB before (450 KB at the first
-// build, 2026-11-01). The design has no number for the web bundle yet; raise it on purpose, in
+// same way (only their names are in it): 242.6 KB, about 3% under. On 2026-12-30 it was 252.1 KB:
+// the modals of the menus and the open and save modal left it, and what stays is one chunk
+// (`firstScreenChunk` in vite.config.ts): 248.0 KB, about 1% under. It was 540 KB before (450 KB at
+// the first build, 2026-11-01). The design has no number for the web bundle yet; raise it on purpose, in
 // the commit that needs more.
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
@@ -55,6 +57,24 @@ while (queue.length > 0) {
 for (const name of readdirSync(join(dist, 'assets'))) {
   if (/\.00-[\w-]+\.woff2$/.test(name)) {
     firstDownload.add(join(dist, 'assets', name));
+  }
+}
+
+// The entry script waits at its top level (main.tsx: the check mode, `?perf`), so a script that
+// imports it statically would wait for it while it waits for that script, and nothing would open.
+const page = readFileSync(join(dist, 'index.html'), 'utf8');
+const entries = [...page.matchAll(/<script\b[^>]*\bsrc="(\.\/[^"]+)"/g)].map((match) =>
+  resolve(dist, match[1]),
+);
+if (entries.length === 0) {
+  console.error('index.html has no script.');
+  process.exit(1);
+}
+const scripts = readdirSync(join(dist, 'assets')).filter((name) => name.endsWith('.js'));
+for (const name of scripts) {
+  if (linkedFiles(join(dist, 'assets', name)).some((linked) => entries.includes(linked))) {
+    console.error(`assets/${name} imports the entry script, which may be waiting for it.`);
+    process.exit(1);
   }
 }
 

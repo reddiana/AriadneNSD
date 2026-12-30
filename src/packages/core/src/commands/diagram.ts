@@ -1,6 +1,7 @@
 // Commands on diagrams, headers and document settings (01-model 4.1 "다이어그램", "문서 설정").
 import { drawingMessage } from '../i18n/messages';
 import { headName, headParams, writtenName } from '../model/head';
+import { headKey } from '../model/head-names';
 import { isDiagramWidth } from '../model/invariants';
 import type { IdGenerator } from '../model/id';
 import type { Call, Content, Diagram, Head, Id, Settings } from '../model/types';
@@ -361,7 +362,8 @@ export function insertDiagramAt(content: Content, diagram: Diagram, after: Id | 
 
 /**
  * Why a header cannot have this name, or `null` when it can: the name is empty, or another
- * header (not `self`) already has it. Names compare without surrounding spaces, case sensitive.
+ * header (not `self`) already has it. Names compare case sensitive, without surrounding spaces, and
+ * by the rule of the document's language (`headKey`, ADR-0068).
  */
 export function checkHeadName(content: Content, head: Head, self: Id | null): Reason | null {
   const name = headName(head);
@@ -369,8 +371,10 @@ export function checkHeadName(content: Content, head: Head, self: Id | null): Re
   if (name === '') {
     return node === undefined ? { code: 'emptyHeadName' } : { code: 'emptyHeadName', node };
   }
+  const { textKind } = content.settings;
+  const key = headKey(head, textKind);
   const clashes = content.diagrams.some(
-    (d) => d.id !== self && d.head !== null && headName(d.head) === name,
+    (d) => d.id !== self && d.head !== null && headKey(d.head, textKind) === key,
   );
   if (clashes) {
     return node === undefined ? { code: 'duplicateHeadName' } : { code: 'duplicateHeadName', node };

@@ -17,16 +17,16 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 517 | - | 569 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 404 | - | 441 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 102 | 225 | - | 350 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 524 | - | 576 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 419 | - | 456 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 102 | 235 | - | 360 |
 | [[#5. 파일\|파일]] | 16 | 258 | 330 | - | 604 |
-| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 31 | 38 | - | 69 |
+| [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 34 | 38 | - | 72 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 26 | - | 26 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 211 | - | 213 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 462 | 1804 | 5 | 2359 |
+| 합계 | 88 | 465 | 1836 | 5 | 2394 |
 
 ## 읽는 법
 
@@ -79,7 +79,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 42개, 테스트 569개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 43개, 테스트 576개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -576,6 +576,22 @@ Try 블록의 명령(R-BLK-16). Vitest · 테스트 11개. 파일 전체가 확�
 
 ^t-packages-core-src-model-block-kinds-test-ts
 
+### [단위] `packages/core/src/model/head-names.test.ts`
+
+헤더 이름의 중복은 문서의 언어에 따른다(ADR-0068) · 호출이 가리키는 Method 찾기(ADR-0068). Vitest · 테스트 7개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3975 | 오버로딩이 있는 언어에서는 받는 것이 다르면 다른 Method와 같은 이름을 쓸 수 있다 | [[01-requirements#^r-blk\|R-BLK-11]] |
+| T-3976 | 낱말을 나누지 않는 공백은 세지 않고, 빈 괄호는 괄호가 없는 것과 같다 | [[01-requirements#^r-blk\|R-BLK-11]] |
+| T-3977 | 중복된 헤더는 문서의 언어를 따르고, 이름이 같은 헤더를 모두 센다 | [[defects#BUG-20\|BUG-20]], [[01-requirements#^r-blk\|R-BLK-11]] |
+| T-3978 | "Method 만들기"는 받는 것의 수가 같은 Method에 잇거나, 없으면 새로 만든다 | [[01-requirements#^r-edit\|R-EDIT-26]] |
+| T-3979 | 같은 이름의 다른 호출은 인자의 수가 같을 때만 함께 이어진다 | [[01-requirements#^r-edit\|R-EDIT-26]] |
+| T-3980 | 붙여넣은 호출은 받는 것이 같은 Method에, 없으면 그 이름의 하나뿐인 Method에 이어진다 | [[ux-decisions\|UX CB11]] |
+| T-3981 | 오버로딩이 있는 언어에서는 붙여넣은 다이어그램의 이름이 그대로다 | [[ux-decisions\|UX HC1]] |
+
+^t-packages-core-src-model-head-names-test-ts
+
 ### [단위] `packages/core/src/model/id.test.ts`
 
 id. Vitest · 테스트 7개.
@@ -1030,7 +1046,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 46개, 테스트 441개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 50개, 테스트 456개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1255,15 +1271,26 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [단위] `packages/editor/src/dom/field-frame.test.ts`
 
-입력 칸의 테두리와 바탕 (fieldFrame). Vitest · 테스트 3개.
+입력 칸의 테두리와 바탕 (fieldFrame). Vitest · 테스트 2개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-3306 | 테두리는 네 변 모두 블록의 선에서 같은 수의 화면 픽셀만큼 안쪽에 있다 | [[ux-decisions\|UX IE3]] |
 | T-3307 | 글자 둘레의 칸은 상자의 가장자리가 테두리이고, 거절된 칸의 테두리는 더 굵다 | - |
-| T-3309 | 위에 선이 없는 줄에서는 테두리의 위쪽만 줄의 끝까지 올라가고 나머지 세 변은 그대로다 | [[ux-decisions\|UX IE3]] |
 
 ^t-packages-editor-src-dom-field-frame-test-ts
+
+### [단위] `packages/editor/src/dom/field-place.test.ts`
+
+fieldPlace: 블록 텍스트 한 줄보다 낮은 줄. Vitest · 테스트 3개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3964 | 분기 라벨의 입력 칸은 자기 열 안에서 아래 블록 위에 끝난다 | [[defects#BUG-52\|BUG-52]] |
+| T-3965 | 입력 칸의 글자는 그려진 라벨 위에, 라벨이 그려진 쪽에 맞춰 놓인다 | [[defects#BUG-52\|BUG-52]] |
+| T-3966 | 제목 헤더의 입력 칸은 종류 글자의 아래에서 시작한다 | [[defects#BUG-53\|BUG-53]] |
+
+^t-packages-editor-src-dom-field-place-test-ts
 
 ### [단위] `packages/editor/src/dom/insert-preview.test.ts`
 
@@ -1294,6 +1321,18 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ^t-packages-editor-src-dom-move-drag-test-ts
 
+### [단위] `packages/editor/src/dom/name-mark.test.ts`
+
+이름이 같은 헤더의 표시(BUG-20, 시안 M127). Vitest · 테스트 3개. 파일 전체가 확인하는 것: [[defects#BUG-20|BUG-20]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3987 | 이름이 같은 헤더마다 세모와 글이 붙는다(두 가지 헤더 모양 모두) | [[defects#BUG-20\|BUG-20]] |
+| T-3988 | 글이 들어갈 자리가 없으면 세모만 두고, 이름이 헤더를 채워도 세모는 헤더 안에 있다 | [[defects#BUG-20\|BUG-20]] |
+| T-3989 | 이름을 입력하고 있는 헤더에는 표시가 없다 | [[defects#BUG-20\|BUG-20]] |
+
+^t-packages-editor-src-dom-name-mark-test-ts
+
 ### [단위] `packages/editor/src/dom/overlay.test.ts`
 
 선택 테두리 렌더링(overlayContent) · overlayContent: 펼침 삼각형의 위치(UX FD11) · overlayContent: 편집 레이어가 렌더링하는 것 · selectionBox · fieldBox: 인라인 편집기가 열리는 위치 · 모든 테마에서의 편집 색(시각 디자인 3.4, UX TM4). Vitest · 테스트 26개. 파일 전체가 확인하는 것: [[ux-decisions|UX FD11]], [[ux-decisions|UX TM4]].
@@ -1320,7 +1359,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-0656 | "제목처럼" 헤더는 그 바깥 4px에 테두리를 두르고(아래는 빼고), 모양이 있는 헤더는 그 상자에 두른다 | - |
 | T-0657 | 헤더 없는 다이어그램, 접기, 선택 없음에는 테두리가 없다 | - |
 | T-0658 | 처리 블록은 그 상자 전체를, If는 조건의 글자 둘레만 덮는다 | - |
-| T-0659 | 분기 라벨과 빈 default 칸은 클릭 영역을 쓴다 | - |
+| T-0659 | 분기 라벨의 입력 칸은 라벨의 줄 안에 있고, 빈 default 칸은 클릭 영역을 그대로 쓴다 | - |
 | T-0660 | "제목처럼" 헤더의 이름 줄은 라벨 아래에, 모양이 있는 헤더의 이름 줄은 모자 아래에 놓인다 | - |
 | T-0661 | 호출 블록의 입력란은 이중 막대의 안쪽을 덮는다 | - |
 | T-0973 | 편집 레이어의 색을 종이의 종류(밝음 · 어두움)로 고른다 | - |
@@ -1817,6 +1856,34 @@ Esc는 누를 때마다 한 단계 바깥, 선택한 것을 담은 블록을 선
 
 ^t-packages-editor-src-session-preview-editing-test-ts
 
+### [단위] `packages/editor/src/session/same-names.test.ts`
+
+이름이 같은 헤더(BUG-20, ADR-0068). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[defects#BUG-20|BUG-20]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3982 | 이름이 중복된 파일을 열면 경고하고 그 헤더 모두에 표시하며, 파일은 바꾸지 않는다 | [[defects#BUG-20\|BUG-20]], [[01-requirements#^r-blk\|R-BLK-11]] |
+| T-3983 | 이름을 바꾸면 경고와 표시가 사라지고, 실행 취소하면 다시 나온다 | [[defects#BUG-20\|BUG-20]] |
+| T-3984 | 오버로딩이 없는 언어로 바꾸면 이름이 중복되고, 바꾸는 것은 거절하지 않는다 | [[defects#BUG-20\|BUG-20]], [[01-requirements#^r-lay\|R-LAY-06]] |
+| T-3985 | 편집할 수 없는 문서에는 경고도 표시도 없고, 편집할 수 있게 되면 나온다 | [[defects#BUG-20\|BUG-20]] |
+| T-3986 | 닫은 경고는 다른 이름이 새로 중복되지 않는 한 다시 나오지 않고, 열려 있는 경고는 남은 이름만 센다 | [[defects#BUG-20\|BUG-20]], [[ux-decisions\|UX NT2]] |
+
+^t-packages-editor-src-session-same-names-test-ts
+
+### [단위] `packages/editor/src/session/undo-selection.test.ts`
+
+선택한 것을 다시 접는 실행 취소 · 다시 하기 뒤에 선택되는 것(BUG-54). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[defects#BUG-54|BUG-54]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3967 | 다시 접힌 접기 영역 안의 블록 선택은 접힌 칸 선택으로 바뀐다 | [[defects#BUG-54\|BUG-54]] |
+| T-3968 | 접기를 다시 실행해도 같다 | [[defects#BUG-54\|BUG-54]] |
+| T-3969 | 접힌 영역 안에서 끝나는 선택 범위는 그 영역 전체를 담는다 | [[defects#BUG-54\|BUG-54]] |
+| T-3970 | 접힌 반복 본문 안의 블록이나 분기 라벨 선택은 본문의 접힌 줄 선택으로 바뀐다 | [[defects#BUG-54\|BUG-54]] |
+| T-3971 | 화면에 그대로 보이는 선택은 바뀌지 않는다 | [[ux-decisions\|UX Q19]] |
+
+^t-packages-editor-src-session-undo-selection-test-ts
+
 ### [단위] `packages/editor/src/session/warnings.test.ts`
 
 닫거나 풀릴 때까지 남는 경고 (UX NT2), 진짜 엔진으로. Vitest + happy-dom · 테스트 10개. 파일 전체가 확인하는 것: [[ux-decisions|UX NT2]].
@@ -1889,7 +1956,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 41개, 테스트 350개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 43개, 테스트 360개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -2456,7 +2523,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [단위] `packages/editor/src/ui/context-menu.test.tsx`
 
-화면의 컨텍스트 메뉴 (10-screen-layout "컨텍스트 메뉴", UX CM2). Vitest + happy-dom · 테스트 22개. 파일 전체가 확인하는 것: [[ux-decisions|UX CM2]].
+화면의 컨텍스트 메뉴 (10-screen-layout "컨텍스트 메뉴", UX CM2). Vitest + happy-dom · 테스트 24개. 파일 전체가 확인하는 것: [[ux-decisions|UX CM2]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2482,8 +2549,21 @@ commandViewSource. Vitest · 테스트 3개.
 | T-3204 | 띠는 포인터 위에, 목록은 포인터 아래에 있다 | [[ux-decisions\|UX CM2]] |
 | T-3205 | 창의 아래쪽에서는 목록이 위로, 띠가 포인터 아래로 가고 둘이 겹치지 않는다 | [[ux-decisions\|UX CM2]] |
 | T-3206 | 창의 위쪽과 오른쪽 끝에서도 띠와 목록이 창 안에 있다 | [[ux-decisions\|UX CM2]] |
+| T-3961 | 목록이 포인터 위에 들어가지 않으면 블록 아이콘의 띠 아래에 놓이고, 띠를 덮지 않는다 | [[defects#BUG-51\|BUG-51]] |
+| T-3962 | 창의 남은 자리보다 높은 목록은 그 자리에 맞춰 줄고 스크롤된다 | [[defects#BUG-51\|BUG-51]] |
 
 ^t-packages-editor-src-ui-context-menu-test-tsx
+
+### [단위] `packages/editor/src/ui/dropdown.test.tsx`
+
+작은 창에서 메뉴가 놓이는 자리. Vitest + happy-dom · 테스트 2개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3960 | 창의 오른쪽으로 나갈 툴바 메뉴는 왼쪽으로 옮겨 창 안에 놓인다 | [[defects#BUG-50\|BUG-50]] |
+| T-3963 | 스크롤되는 목록의 하위 메뉴는 창 안에 놓이고 자기 줄을 따라간다 | [[defects#BUG-51\|BUG-51]] |
+
+^t-packages-editor-src-ui-dropdown-test-tsx
 
 ### [단위] `packages/editor/src/ui/examples-modal.test.tsx`
 
@@ -2501,6 +2581,21 @@ commandViewSource. Vitest · 테스트 3개.
 | T-3512 | 예제 카드는 모달을 닫고 셸에 그 예제를 한 번 열게 한다 | [[01-requirements#^r-edit\|R-EDIT-25]] |
 
 ^t-packages-editor-src-ui-examples-modal-test-tsx
+
+### [단위] `packages/editor/src/ui/fetched-modals.test.tsx`
+
+열 때 코드를 받는 모달(ADR-0061). Vitest + happy-dom · 테스트 6개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3990 | 한 번만 받아 두고, 받지 못했으면 다음에 다시 받는다 | [[03-quality-attribute-scenarios#1. 목록\|QA-09]] |
+| T-3991 | 코드가 오면 모달이 열리고, 열기 전에는 아무것도 받지 않는다 | [[03-quality-attribute-scenarios#1. 목록\|QA-09]] |
+| T-3992 | 코드를 받지 못하면 모달을 닫고 알린다 | [[03-quality-attribute-scenarios#1. 목록\|QA-09]] |
+| T-3993 | 받는 동안 다이어그램에서 `Esc`를 누르면 그만두고, 모달이 나중에 열리지 않는다 | [[03-quality-attribute-scenarios#1. 목록\|QA-09]] |
+| T-3994 | 문서를 편집할 수 있게 되면 바로 받고, 보기만 할 때는 받지 않는다 | [[03-quality-attribute-scenarios#1. 목록\|QA-09]], [[01-requirements#^r-web\|R-WEB-09]] |
+| T-3995 | 코드를 받지 못하면 "닫음"으로 답하고 알린다 | [[03-quality-attribute-scenarios#1. 목록\|QA-09]], [[01-requirements#^r-web\|R-WEB-09]] |
+
+^t-packages-editor-src-ui-fetched-modals-test-tsx
 
 ### [단위] `packages/editor/src/ui/menu-model.test.ts`
 
@@ -2831,7 +2926,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0994 | 글꼴이 없는 PDF 내보내기는 실패했다고 알린다 | - |
 | T-0723 | 화면 언어를 바꾸면 셸 명령의 이름이 바뀐다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-0724 | 언어를 바꾼 뒤의 알림은 새 언어로 나온다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
-| T-0725 | 제목 없는 문서의 이름은 셸이 시작할 때의 언어를 지킨다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
+| T-0725 | 화면 언어를 바꾼 뒤 만든 새 문서의 이름은 새 언어다 | [[01-requirements#^r-nfr\|R-NFR-04]], [[defects#BUG-55\|BUG-55]] |
 | T-0726 | dispose는 셸 명령을 없앤다 | - |
 | T-0727 | 06-web 2: 다른 탭에서 연 파일은 그 탭이 놓을 때까지 보기 전용이다 | [[defects#BUG-18\|BUG-18]] |
 | T-0895 | 파일 메뉴에 "공유 링크 복사"를 더하고, 그 문서를 여는 링크를 복사한다 | - |
@@ -3751,11 +3846,11 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 
 ## 6. Obsidian 플러그인
 
-`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 11개, 테스트 69개.
+`.ns.svg`를 NS 다이어그램 탭으로 열기, 노트의 그림 갱신, 새 다이어그램 삽입, 볼트 입출력과 자동 저장, 설정 탭과 명령 팔레트, main.js에 실은 글꼴, 릴리스 파일 → [[04-obsidian-plugin]]. 파일 11개, 테스트 72개.
 
 ### [통합] `apps/obsidian/src/ns-view.test.ts`
 
-가짜 Obsidian(src/testing/fake-obsidian.ts)과 진짜 편집기 · 글꼴로 본 NS 다이어그램 탭. Vitest + happy-dom · 테스트 31개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-25]].
+가짜 Obsidian(src/testing/fake-obsidian.ts)과 진짜 편집기 · 글꼴로 본 NS 다이어그램 탭. Vitest + happy-dom · 테스트 34개. 파일 전체가 확인하는 것: [[01-requirements#^r-edit|R-EDIT-25]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3770,6 +3865,9 @@ editor가 셸의 내보내기에 주는 것과 열 때 알리는 것. Vitest + h
 | T-3931 | 탭이 닫히는 동안 실패한 저장은 Obsidian의 Notice로 알린다 | - |
 | T-3932 | 자동 저장이 먼저 실패한 채 닫히는 탭은 저장 실패를 한 번만 알린다 | - |
 | T-3538 | 탭이 다른 파일을 보여 줄 때 아직 끝나지 않은 저장은 제 파일에 쓴다 | [[defects#BUG-27\|BUG-27]] |
+| T-3972 | 바깥의 변경을 읽는 사이에 끝난 저장이 옛 그림을 되돌리지 않는다 | [[defects#BUG-56\|BUG-56]] |
+| T-3973 | 다른 도구가 바꿨다가 되돌린 파일은 그때마다 지금 내용대로 보인다 | [[defects#BUG-56\|BUG-56]] |
+| T-3974 | 느린 자동 저장 중의 저장은 그 뒤에 써서, 파일에 마지막 편집이 남는다 | [[defects#BUG-57\|BUG-57]] |
 | T-2950 | ADR-0063: 편집기는 플러그인 자신의 버전(manifest.json의 것)을 받고, 도움말에 새 소식이 없다 | - |
 | T-3517 | 아무것도 그리지 않은 다이어그램에서는 예제가 그 파일을 채우고, 자동 저장을 꺼도 바로 저장된다 | - |
 | T-3518 | 그린 것이 있는 파일에서는 묻고, “새 파일로 열기”는 예제를 같은 폴더의 새 파일로 열며, 지금 파일은 화면도 내용도 그대로다 | [[defects#BUG-40\|BUG-40]] |
@@ -4638,5 +4736,4 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 | [[03-quality-attribute-scenarios#1. 목록\|QA-17]] | 인수 테스트: [[01-requirements#^at\|AT-07]] |
 | [[defects#BUG-06\|BUG-06]] | 없음 |
 | [[defects#BUG-19\|BUG-19]] | 없음 |
-| [[defects#BUG-20\|BUG-20]] | 없음 |
 | [[defects#BUG-24\|BUG-24]] | 파일: `packages/editor/src/input/drop-empty-end.test.ts` |

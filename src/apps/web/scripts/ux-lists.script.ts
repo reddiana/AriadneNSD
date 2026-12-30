@@ -125,6 +125,7 @@ function sectionOf(key: string): Section {
     case 'field':
     case 'file':
     case 'keyHint':
+    case 'mark':
     case 'mode':
     case 'picker':
     case 'setting':

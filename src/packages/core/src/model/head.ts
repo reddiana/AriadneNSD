@@ -4,8 +4,8 @@ import type { Head } from './types';
 
 /**
  * The name of a header, without surrounding spaces. An Event's name is its whole text; a Method's
- * name is the text before the first '(' (ADR-0022). Names are compared in this form, case
- * sensitive (interaction rules "Event 헤더").
+ * name is the text before the first '(' (ADR-0022). Whether two headers have
+ * the same name depends on the document's language: `headKey` in `head-names.ts`.
  */
 export function headName(head: Head): string {
   if (head.kind === 'event') {

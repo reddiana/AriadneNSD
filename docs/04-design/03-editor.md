@@ -3,7 +3,7 @@ title: 편집기
 tags:
   - design
 status: 초안
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # 편집기
@@ -28,7 +28,7 @@ updated: 2026-12-29
 | 레이어 | 무엇 | 누가 렌더링하나 | 언제 다시 렌더링하나 |
 | --- | --- | --- | --- |
 | 문서 레이어 | 저장되는 렌더링 결과와 같은 SVG(블록, 텍스트, 접기 영역의 테두리와 이름 띠) | `core`의 렌더러(`layout` → `buildScene` → `toSvg`) → 렌더링 백엔드 → [[0030-swappable-drawing\|ADR-0030]] | 내용이나 뷰 상태가 바뀔 때 |
-| 오버레이 레이어 | 선택 하이라이트, 키보드 포커스, 드롭 위치, 펼침 삼각형(`▸` `▾`), 이름이 중복된 헤더의 표시 | `editor`가 `LayoutResult`의 상자로 렌더링하는 SVG 하나 | 선택 · 드래그 · 포커스가 바뀔 때, 인라인 에디터가 열리거나 닫힐 때 |
+| 오버레이 레이어 | 선택 하이라이트, 키보드 포커스, 드롭 위치, 펼침 삼각형(`▸` `▾`), 이름이 중복된 헤더의 표시(`dom/name-mark.ts`) | `editor`가 `LayoutResult`의 상자로 렌더링하는 SVG 하나 | 선택 · 드래그 · 포커스가 바뀔 때, 인라인 에디터가 열리거나 닫힐 때 |
 | 인라인 에디터 | 텍스트를 편집하는 동안의 `<textarea>` 하나 | `editor` | 편집을 시작 · 끝낼 때 |
 | 팝업 레이어 | 컨텍스트 메뉴, 키 힌트, 커맨드 팔레트, 모달 | React | 열고 닫을 때 |
 
@@ -41,7 +41,7 @@ updated: 2026-12-29
 
 **컨텍스트 메뉴**(팝업 레이어)는 블록 위의 오른쪽 클릭, `Shift`+`F10`, 메뉴 키(`ContextMenu`)로 엽니다. 규칙 → [[10-screen-layout#컨텍스트 메뉴]]
 
-- 두 부분입니다: 블록 아이콘의 띠(`ui/block-strip.tsx`)와 명령의 목록(`ui/context-menu.tsx`). 무엇을 보일지는 `ui/context-menu-model.ts`의 `contextMenuModel` 하나가 정합니다 → [[ux-decisions#CM2. 컨텍스트 메뉴에 블록 아이콘의 띠|CM2]]
+- 두 부분입니다: 블록 아이콘의 띠(`ui/block-strip.tsx`)와 명령의 목록(`ui/context-menu.tsx`). 둘의 자리는 `placeMenu`가 겹치지 않게 정하고, 창보다 높은 목록은 스크롤합니다. 스크롤되는 목록은 넘친 것을 자르므로 그 하위 메뉴는 창을 기준으로(`position: fixed`) 항목 옆에 놓고 스크롤을 따라 옮깁니다(`ui/dropdown.tsx`) → [[defects#BUG-51|BUG-51]]. 무엇을 보일지는 `ui/context-menu-model.ts`의 `contextMenuModel` 하나가 정합니다 → [[ux-decisions#CM2. 컨텍스트 메뉴에 블록 아이콘의 띠|CM2]]
 	- 항목은 명령 목록에서 `CommandSpec.context`에 지금 선택의 종류(`Selection.kind`)가 있고 `when`이 `true`인 명령입니다(5장). 잘라내기 · 복사 · 붙여넣기는 `when`이 이유를 반환해도 비활성으로 보입니다.
 	- 순서와 묶음은 메뉴 바(5.1)가 아니라 이 모듈의 표(`lineTable`)를 따릅니다. `context`가 있는데 표에 없는 명령은 구조 묶음의 끝에 옵니다. 그래서 새 명령이 표에서 빠져도 메뉴에는 나옵니다.
 	- 띠의 아이콘은 삽입 · 감싸기 명령(`block.insert.*` · `block.insertBefore.*` · `block.wrap.*`)을 실행합니다. 띠를 두는 것은 선택한 것의 아래에 블록을 삽입할 수 있을 때입니다(분기 라벨은 제외).
@@ -269,7 +269,8 @@ type DragKind = 'blocks' | 'diagram' | 'width';
 - 셸은 번역한 문자열을 전달하므로 `EditorHandle.notify`는 종류(`NoticeKind`)를 인자로 받습니다. 웹 셸은 자기 문구 키의 접두어에서 종류를 정합니다(`shell/notices.ts` → [[06-web#10. 모듈과 시작 순서|웹 10]]).
 - `Notice`는 `{ id, message, kind, level }`입니다. `notice.*`의 네 종류와 `warning.*`의 두 종류는 저마다 화면에서 같게 보여 타입으로 구분하지 않습니다.
 - 세션은 마지막 알림(`ChromeState.notice`)과 열린 경고의 목록(`ChromeState.warnings`, 새것이 앞)을 따로 가집니다. 새 알림과 명령은 `notice`만 바꾸므로 경고를 지우지 않습니다. 같은 문구의 경고는 하나만 둡니다.
-- 경고는 무엇에 관한 것인지(`WarningTopic`)를 함께 받을 수 있습니다. 같은 것에 관한 새 경고는 앞의 것을 대신하고, 풀리면 세션의 `endWarnings`가 지웁니다: `save` · `drawing` · `changedOutside`는 저장에 성공했을 때, `otherTab`은 `setReadOnly(false)`, `condition`은 분기의 맞바꿈을 실행 취소하거나 그 If의 조건을 고쳤을 때. 문서를 새로 열면(`load`) 모두 지웁니다.
+- 경고는 무엇에 관한 것인지(`WarningTopic`)를 함께 받을 수 있습니다. 같은 것에 관한 새 경고는 앞의 것을 대신하고, 풀리면 세션의 `endWarnings`가 지웁니다: `save` · `drawing` · `changedOutside`는 저장에 성공했을 때, `otherTab`은 `setReadOnly(false)`, `condition`은 분기의 맞바꿈을 실행 취소하거나 그 If의 조건을 고쳤을 때, `sameName`은 이름이 중복된 헤더가 없어졌을 때. 문서를 새로 열면(`load`) 모두 지웁니다.
+- 이름이 중복된 헤더는 셸이 알리지 않고 세션이 찾습니다(`checkNames`). 내용이나 보기 전용이 바뀔 때마다 `core`의 `nameClashes`로 다시 찾고, 전에 없던 이름이 중복되면 `sameName`의 경고를 냅니다. 오버레이는 같은 결과(`clashingHeads`)로 표시를 그립니다. 보기 전용이면 비어 있습니다.
 - 토스트(`ui/toasts.tsx`)는 `warnings` 전부와, 경고가 아닌 `notice` 하나를 그립니다. 경고는 `role="alert"`로, 나머지는 상태 표시줄의 `role="status"`로 한 번씩만 읽힙니다 → [[ux-decisions#NT2. 모든 알림을 토스트로도|NT2]]
 - 문구의 목록은 종류별로 [[99-command-and-notice-list]]에 생성합니다.
 
@@ -393,6 +394,7 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 
 - 인라인 에디터는 `<textarea>` 하나를 다시 씁니다. 편집할 상자의 위치(`LayoutResult`)에 배율을 곱해 놓고, 블록 글꼴과 같은 글꼴 · 크기로 둡니다.
 - 가운데 정렬 텍스트(If · Case · 병렬 처리)의 상자는 머리 칸이 아니라 글자 둘레입니다. `core`의 `blockTextPlace`가 상자(`box`)와 머리 칸(`cell`)을 주고, 그리기(`buildScene`)와 같은 함수(`centeredTextAt`)로 글자의 자리를 정해 입력 중의 글자와 그린 글자가 겹칩니다. 글이 상자보다 넓으면 인라인 에디터는 양쪽으로 넓어지되 머리 칸의 왼쪽을 넘지 않습니다. 다이어그램의 정한 폭 때문에 그린 글의 줄이 바뀌면(`lineCount`) 인라인 에디터도 줄을 바꿉니다 → [[ux-decisions#IE2. 조건은 글자 둘레의 작은 칸에서 입력한다|IE2]]
+- 필드마다의 상자 · 글자의 정렬 · 모양은 `dom/field-place.ts`의 `fieldPlace` 하나가 정합니다. 모양은 넷입니다: `cell`(칸을 채움), `aroundText`(가운데 정렬 텍스트의 둘레), `row`(칸의 텍스트보다 낮은 분기 라벨 줄과 이름 띠: 12px 글자, 높이 16px), `title`(제목 헤더의 이름 줄). `cell`만 테두리가 블록의 선 안쪽에 있고 나머지는 상자의 가장자리가 테두리입니다 → [[defects#BUG-52|BUG-52]], [[defects#BUG-53|BUG-53]]
 - 인라인 에디터의 바탕과 테두리는 CSS가 아니라 `<textarea>` 뒤의 SVG 사각형 하나입니다(`dom/field-frame.ts`). 정수가 아닌 배율에서 CSS 테두리는 블록의 선과 따로 반올림되어 선과 테두리의 간격이 변마다 한 픽셀씩 달라지기 때문입니다. 블록의 선에서 화면 픽셀의 정수만큼 떨어지게 자리를 정하고 `crispEdges`로 그려서, 네 변의 간격이 어느 배율에서나 같습니다. 배율이 바뀌면 다시 그립니다 → [[ux-decisions#IE3. 입력 칸의 테두리는 블록의 선 안쪽에 가는 주황|IE3]]
 - 칸을 열고 닫을 때까지가 명령 하나입니다. 닫을 때 세션이 텍스트 편집 명령을 한 번 실행합니다(명령 목록의 `run`을 거치지 않습니다). 어느 명령인지는 필드의 모듈의 `writeField`가 정하고(블록의 텍스트 · 분기 라벨 · 접기 영역의 이름은 `editText`, 헤더는 `editHead`, 호출 블록은 `editCall`, 빈 default 칸은 `andThen`으로 default 분기를 만든 뒤 `editText`), 처음과 같으면 실행하지 않습니다 → [[01-model#4.4 텍스트 편집과 undo]]
 - 필드의 사실은 `session/fields.ts` 하나에 있습니다. 값의 표 `fieldRules`(필드마다 만든 직후의 커서 위치와 빈 칸의 문구)와 접근자 다섯입니다: `fieldOfSelection` · `blockField`(선택에서 필드), `createdField`(만든 것의 필드와 커서), `fieldText`(여는 텍스트 또는 거절 사유), `writeField`. 필드의 종류로 분기하는 코드는 이 모듈과 인라인 에디터의 상자 위치(`dom/overlay`)뿐입니다.
@@ -464,6 +466,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 ```
 
 - 메뉴 · 커맨드 팔레트의 흐린 항목(`when`이 이유를 반환함)도 누를 수 있습니다. 누르면 실행하지 않고 그 이유를 상태 표시줄에 알립니다. 메뉴(컨텍스트 메뉴에 비활성으로 보이는 잘라내기 · 복사 · 붙여넣기 포함)의 흐린 항목은 마우스를 올리면 같은 이유를 툴팁으로 바로 보이고(`@media (hover: hover)`일 때만, 브라우저의 `title`이 아니라 `aria-describedby`로 연결한 요소), 제목과 키를 `ui.disabled`로 칠하며 hover 배경은 없습니다(키보드 포커스의 배경은 유지). 커맨드 팔레트는 글자 색만, 툴바 버튼은 글자 색만 흐립니다("막지 않고 알린다" → [[02-interaction-rules#디자인 원칙]]).
+- 메뉴의 모달(`ui/info-modals.tsx`)과 열기 · 저장 모달(`ui/places-modal.tsx`)의 코드는 첫 다운로드에 없고 `ui/fetched-modals.ts`가 받습니다(웹에서 받는 때 → [[06-web#5. 배포]]). 받는 동안에는 뒤의 화면만 흐려지고 `Esc`로 그만둘 수 있습니다. 받지 못하면(오프라인) 모달을 닫고 `warning.windowNotLoaded`로 알리며, 다시 열면 다시 받습니다 → [[0061-first-download-only-what-first-screen-needs|ADR-0061]]
 - `Modal`의 `size="narrow"`는 짧은 안내를 위한 좁은 창(폭 440px)이고 정보 창이 씁니다. 정보 창의 로고(그림 · 문자)는 `ui/about-logo.ts`의 별도 모듈이라 창을 열 때 동적 `import`로 받고(첫 다운로드에 들지 않음), 오기 전에는 같은 크기의 빈 상자가 자리를 지킵니다. 그림 로고는 장식(`alt=""`), 문자 로고의 대체 글자가 "AriadneNSD"입니다 → [[ux-decisions#AL1. 정보 창의 로고|AL1]]
 - UI의 한 부분을 여는 명령(환경 설정 · 커맨드 팔레트 · 문서 설정 · 사용법 · 알고리즘 갤러리 · AI에게 그려 달라고 하기 · 단축키 목록 · 이 버전에서 바뀐 것 · 개인정보 처리방침 · AriadneNSD에 대하여)은 그 UI(`editor`의 React 주변 UI)가 직접 등록합니다. 메뉴의 `group`을 90으로 두어 같은 메뉴의 다른 묶음 뒤에 옵니다. 키(`Ctrl`+`,` · `Ctrl`+`Shift`+`P` · `F1` · `?`)는 4장의 키 표가 이 명령 id로 보냅니다.
 

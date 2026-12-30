@@ -35,6 +35,7 @@ updated: 2026-12-05
 | [[0064-version-per-package\|0064]] | `core` · `editor` · `fonts`는 저마다 자기 버전을 갖고(core 버전은 `packages/core`의 것), 셸은 번들하는 패키지의 버전이 오를 때 오른다(skill은 core · fonts만). About에 셸 · core · editor | 승인 |
 | [[0065-diagram-width-and-wrap\|0065]] | 다이어그램의 정한 폭은 내용(`Diagram.width`, 파일 형식 버전 4)에 두고, 레이아웃은 자연 폭 → 폭 나누기(넓은 갈래부터) → 그 폭으로 줄바꿈한 두 패스로 잰다 | 제안됨 |
 | [[0066-diagram-position\|0066]] | 다이어그램의 자리는 내용(`Diagram.position`, 파일 형식 버전 5)에 두고, 하나라도 있으면 문서 전체를 그 자리로 놓으며(자리 없는 것은 앞 다이어그램 아래), 겹침은 레이아웃이 오른쪽 · 아래로 밀어 푼다 | 제안됨 |
+| [[0069-block-comments\|0069]] | 주석은 블록과 다이어그램의 선택 필드(`comment`, 파일 형식 버전 6)로 두고, 보일지는 뷰 상태(`view.comments`)에 둔다. Structorizer와 코드의 주석도 여기에 담는다 | 제안됨 |
 | [[0067-interaction-concepts-as-types\|0067]] | UX의 조작 개념 넷을 코드의 타입으로 둔다: 조작 상태를 읽는 값 하나(`Interaction`), 알림의 종류는 문구 키의 접두어에서 `level`을 파생, 문서의 종류와 읽기 전용의 이유, 수식 키 → 삽입 방식의 함수 하나 | 승인 |
 | [[0050-claude-skill-bundle-and-distribution\|0050]] | Claude skill은 앱의 코드를 Node 스크립트 하나로 번들해 커밋하고, Release의 zip과 플러그인 마켓플레이스로 배포한다 | 승인 |
 | [[0051-cloudflare-web-analytics\|0051]] | 방문 수는 Cloudflare Web Analytics로 쿠키 없이 센다 | 승인 |
@@ -51,6 +52,7 @@ updated: 2026-12-05
 | [[0052-endless-exit-parallel-blocks\|0052]] | 무한 반복 · 탈출 · 병렬 처리를 블록 종류로 더한다 (`endless` · `exit` · `parallel`, 형식 버전은 그대로) | 승인 |
 | [[0057-merge-for-into-while\|0057]] | For 블록을 While에 합친다 (`for` 종류를 빼고 형식 버전 2, v1→v2 마이그레이션이 `"for"`를 `"while"`로) | 승인 |
 | [[0058-try-block\|0058]] | 예외 처리(Try) 블록을 더한다 (`try`: try 본문 · catch 하나 이상 · finally 없어도 됨, 형식 버전 3) | 승인 |
+| [[0068-duplicate-name-by-language\|0068]] | 헤더 이름의 중복은 문서의 언어(`textKind`)에 따라 판단한다: 일반 텍스트 · Java · C++는 괄호 안까지, 그 밖은 이름만 비교 | 제안됨 |
 
 ### 파일 형식과 저장
 
@@ -93,7 +95,7 @@ updated: 2026-12-05
 | [[0056-field-table-and-commit-defaults\|0056]] | 필드의 사실은 editor의 표 하나에, 명령 뒤의 선택과 실행 취소 묶음은 commit의 기본 규칙으로(`commit(result)`는 명령이 바꾼 것을 선택, 명령이 연 인라인 에디터의 입력은 그 명령의 단계에 합침) | 승인 |
 | [[0060-block-structure-facts\|0060]] | 블록 종류의 구조는 독립된 사실(본문 · 분기 · 배치)로 기술한다(기술자 표의 분류는 본문의 유무와 분기의 규칙에서 파생, 분기의 규칙에 배치와 마지막 분기의 규칙, 컨테이너 트리의 블록 노드는 본문의 항목과 분기를 따로 보유, 블록 종류와의 비교는 고유 기능의 파일에서만. Try를 추가한 결과의 검토에서 정함) | 승인 |
 
-새 결정은 [[0000-template|ADR 템플릿]]을 복사해서 다음 번호(0067부터)로 만들고, 위 목록의 맞는 묶음에 한 줄을 더합니다.
+새 결정은 [[0000-template|ADR 템플릿]]을 복사해서 다음 번호(0069부터)로 만들고, 위 목록의 맞는 묶음에 한 줄을 더합니다.
 
 상태(ADR · DR 같음): **제안됨**(검토 중) → **승인** → (필요하면) **대체됨** / **폐기**. 메인테이너가 결정을 맡겨 Claude가 대신 승인한 것은 **승인(위임)**: 메인테이너가 확인하면 **승인**으로 고친다
 

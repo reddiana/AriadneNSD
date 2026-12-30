@@ -603,7 +603,7 @@ describe('the inline editor on headers and call blocks (03-editor 3.4)', () => {
     await tick();
     const textarea = host.querySelector('textarea');
     if (textarea === null) throw new Error('no inline editor');
-    textarea.value = 'b';
+    textarea.value = 'b(x)';
     key(textarea, { key: 'Enter' });
     await tick();
     expect(handle.state().editing?.isRejected).toBe(true);

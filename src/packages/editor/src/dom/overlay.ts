@@ -1,7 +1,7 @@
 // The overlay layer (03-editor 1): the selection, the hover, the drop place and the dragged
 // blocks, drawn as one SVG over the document layer. Never saved (ADR-0018). Pure: a string.
 import type { Box, Id, LayoutResult, ThemeKind } from '@ariadne-nsd/core';
-import { blockTextPlace, branchLabelBox, geometry, primitiveColors } from '@ariadne-nsd/core';
+import { geometry, primitiveColors } from '@ariadne-nsd/core';
 
 import type { Drop } from '../input/drop';
 import { union } from '../input/drop';
@@ -11,6 +11,9 @@ import { screenIdIn } from '../model/shown-index';
 import type { EditField } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { selectedBlocks, selectedScreenIds } from '../state/selection';
+import { fieldBox } from './field-place';
+import type { NameClashInput } from './name-mark';
+import { nameMarks } from './name-mark';
 import type { MoveHandle, SnapGuide } from './move-drag';
 import { moveHandleZone } from './move-drag';
 import type { WidthHandle } from './width-drag';
@@ -84,6 +87,8 @@ export type OverlayInput = {
   readonly moveHandle?: MoveHandle | null;
   /** The guide lines of a diagram snapping to another while it is moved. Default: none. */
   readonly guides?: ReadonlyArray<SnapGuide>;
+  /** The headers to mark because another header has their name (BUG-20). Default: none. */
+  readonly sameNames?: NameClashInput;
 };
 
 /** The box a selection is drawn around, or `null`. */
@@ -177,85 +182,6 @@ const titleHeadOutset = 4;
 
 function grow(box: Box, by: number): Box {
   return { x: box.x - by, y: box.y - by, width: box.width + 2 * by, height: box.height + by };
-}
-
-/**
- * The box the inline editor covers for a field: a process block's box, a loop's header, the room
- * around the text in the header of an If, a Case or a parallel block, a branch label row, the
- * empty default cell, the name line of a diagram's header, the inside of a call block's bars.
- */
-export function fieldBox(layout: LayoutResult, field: EditField): Box | null {
-  switch (field.kind) {
-    case 'block': {
-      const node = layout.nodes.find((n) => n.kind !== 'missingDefault' && n.id === field.block);
-      if (node === undefined || node.kind === 'missingDefault') {
-        return null;
-      }
-      // Where the text is follows from the kind's shape: the layout says (`blockTextPlace`).
-      return blockTextPlace(node)?.box ?? node.box;
-    }
-    case 'branchLabel':
-      // Where a branch's label is follows from the kind's shape: the layout says.
-      return branchLabelBox(layout, field.branch);
-    case 'missingDefault':
-      return (
-        layout.regions.find(
-          (region) => region.kind === 'missingDefault' && region.blockId === field.block,
-        )?.box ?? null
-      );
-    case 'head': {
-      const node = layout.nodes.find((n) => n.kind === 'diagramHead' && n.id === field.diagram);
-      return node?.kind === 'diagramHead' ? headTextBox(node.box, node.style) : null;
-    }
-    case 'call': {
-      const node = layout.nodes.find(
-        (n) => (n.kind === 'call' || n.kind === 'peek') && n.id === field.block,
-      );
-      if (node?.kind === 'peek') {
-        return node.band;
-      }
-      if (node?.kind !== 'call') {
-        return null;
-      }
-      const bar = geometry['size.call-bar'];
-      return { ...node.box, x: node.box.x + bar, width: node.box.width - 2 * bar };
-    }
-    case 'fold': {
-      const id =
-        (field.path ?? []).length === 0
-          ? field.fold
-          : [...(field.path ?? []), field.fold].join('/');
-      const node = layout.nodes.find(
-        (n) => (n.kind === 'foldCell' || n.kind === 'foldFrame') && n.id === id,
-      );
-      if (node?.kind === 'foldFrame') {
-        return node.band;
-      }
-      return node?.kind === 'foldCell' ? node.box : null;
-    }
-  }
-}
-
-/**
- * Where a header's text is, as an inline editor box (whose padding is `space.pad-*`). A title
- * header writes its name at the diagram's left edge under the label; a hat or arch writes it
- * under the curve (02-layout 1.5).
- */
-function headTextBox(head: Box, style: 'shape' | 'title'): Box {
-  if (style === 'title') {
-    const padX = geometry['space.pad-x'];
-    const padY = geometry['space.pad-y'];
-    const tag = geometry['size.title-tag'];
-    const textHeight = head.height - tag - geometry['size.title-gap'];
-    return {
-      x: head.x - padX,
-      y: head.y + tag - padY,
-      width: head.width + padX,
-      height: textHeight + 2 * padY,
-    };
-  }
-  const hat = geometry['size.hat'];
-  return { ...head, y: head.y + hat, height: head.height - hat };
 }
 
 /**
@@ -463,6 +389,9 @@ export function overlayContent(input: OverlayInput): string {
   // The inline editor has its own outline: two are not drawn in one place (visual design 7.1).
   if (box !== null && input.isDragging !== true && (field === null || !overlaps(box, field))) {
     parts.push(insetRect(box, 0, 3, colors['edit.select']));
+  }
+  if (input.sameNames !== undefined) {
+    parts.push(nameMarks(layout, input.sameNames, editing, colors['edit.error']));
   }
   const handle = input.widthHandle ?? null;
   const handleBox =

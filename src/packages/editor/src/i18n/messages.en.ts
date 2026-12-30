@@ -279,6 +279,11 @@ export const english = {
   'warning.openDamaged': 'This file is damaged and cannot be edited. The file was not changed.',
   'warning.openNewerVersion':
     'This file was made by a newer version of AriadneNSD. Update the app to edit it.',
+  'warning.sameHeadName': 'Some headers have the same name: “{name}”. Give each its own name.',
+  'warning.sameHeadNames':
+    'Some headers have the same name: “{name}” and {count} more. Give each its own name.',
+  'warning.windowNotLoaded':
+    'The window could not be opened. Check the internet connection and try again.',
   'warning.internalError': 'Something went wrong; the document was left as it was.',
   'notice.clipboardLocal':
     'The system clipboard is not available, so the blocks were kept in this tab only.',
@@ -363,6 +368,7 @@ export const english = {
   // The two fields of a call block, shown in the empty inline editor.
   'field.callArgs': 'Arguments',
   'field.callResult': 'Result',
+  'mark.sameName': 'Same name',
   'field.callName': 'Name',
 
   // Modes in the status bar (visual design 7.1).
@@ -402,7 +408,7 @@ export const english = {
   'setting.autoSave': 'Save automatically',
   // Document settings: the language of block text (R-LAY-06), then of the drawn words (ADR-0041).
   'setting.textKind': 'Block text language',
-  'setting.textKind.hint': 'Syntax highlighting',
+  'setting.textKind.hint': 'Syntax highlighting, and which header names clash',
   'setting.textKind.plain': 'Plain text',
   'setting.textKind.c': 'C',
   'setting.textKind.cpp': 'C++',

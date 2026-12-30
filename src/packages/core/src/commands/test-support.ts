@@ -17,6 +17,7 @@ import type {
   If,
   Seq,
   Try,
+  TextKind,
 } from '../model/types';
 import { indexContent } from './tree';
 import type { OkResult, Result } from './types';
@@ -203,4 +204,9 @@ export function expectRefused<A>(
 ): void {
   const result = run(command, content, args);
   expect(result.ok ? 'ok' : result.reason.code).toBe(code);
+}
+
+/** The same content in a document whose block text is in this language. */
+export function inLanguage(content: Content, textKind: TextKind): Content {
+  return { ...content, settings: { ...content.settings, textKind } };
 }

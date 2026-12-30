@@ -11,6 +11,57 @@ import { languageOfPath, languagePage, pageLanguages } from './site-languages';
 
 const here = (path: string): string => fileURLToPath(new URL(path, import.meta.url));
 
+type ModuleGraph = {
+  getModuleInfo(id: string): {
+    readonly importedIds: ReadonlyArray<string>;
+    readonly dynamicImporters: ReadonlyArray<string>;
+  } | null;
+};
+
+/**
+ * Modules the bundler divides better on its own: a package's index names code that is only fetched
+ * later (the subsetter, the examples' diagrams) next to code the first screen draws with.
+ */
+const mixedModules = /\/(packages\/fonts\/src\/|fflate\/|editor\/src\/examples\/build-example)/;
+
+const firstScreens = new WeakMap<ModuleGraph, ReadonlySet<string>>();
+
+/** What the entry script imports statically, itself and `mixedModules` left out. Once per build. */
+function firstScreenOf(graph: ModuleGraph): ReadonlySet<string> {
+  const known = firstScreens.get(graph);
+  if (known !== undefined) {
+    return known;
+  }
+  const found = new Set<string>();
+  const queue = [here('src/main.tsx').replaceAll('\\', '/')];
+  for (let id = queue.pop(); id !== undefined; id = queue.pop()) {
+    for (const imported of graph.getModuleInfo(id)?.importedIds ?? []) {
+      // A package's index also names modules that are fetched later.
+      const isFetchedLater = (graph.getModuleInfo(imported)?.dynamicImporters.length ?? 0) > 0;
+      const isMixed = mixedModules.test(imported.replaceAll('\\', '/'));
+      if (!found.has(imported) && !isFetchedLater && !isMixed) {
+        found.add(imported);
+        queue.push(imported);
+      }
+    }
+  }
+  firstScreens.set(graph, found);
+  return found;
+}
+
+/**
+ * Puts what the first screen loads into one chunk (ADR-0061). Left alone, the bundler makes a
+ * small chunk of whatever the first screen shares with code that is fetched later, and many small
+ * files are larger, gzipped, than one: each modal taken out would win almost nothing.
+ *
+ * A module left out here that only this chunk uses would land in the entry script, and this chunk
+ * would import the entry, which waits for the check mode (`?perf`) at its top level: neither would
+ * end. scripts/check-size.mjs refuses such a build.
+ */
+function firstScreenChunk(id: string, graph: ModuleGraph): string | null {
+  return firstScreenOf(graph).has(id) ? 'first-screen' : null;
+}
+
 /**
  * The files for AI assistants at the site's root (R-WEB-10, 06-web 3.1): `/llms.txt`, filled from
  * guide/llms.txt with core's lists of values, and `/model.schema.json`, core's JSON Schema of the
@@ -189,5 +240,14 @@ export default defineConfig({
     outDir: 'dist',
     // Source maps only for measuring the browser tests' coverage (`pnpm e2e:coverage`).
     sourcemap: process.env.E2E_COVERAGE !== undefined,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          // Only what `firstScreenChunk` names, not what those modules import (the subsetter).
+          includeDependenciesRecursively: false,
+          groups: [{ name: firstScreenChunk, debugName: 'first screen' }],
+        },
+      },
+    },
   },
 });

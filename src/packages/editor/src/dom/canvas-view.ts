@@ -5,6 +5,8 @@
 import type { Box, Id, Locale } from '@ariadne-nsd/core';
 import { themeFor } from '@ariadne-nsd/core';
 
+import { formatMessage } from '../i18n/messages';
+
 import type { Appearance, ContextMenuRequest, InsertPreview } from '../contracts';
 import type { DragSource } from '../input/drop';
 import type { Point } from '../input/hit-test';
@@ -364,6 +366,10 @@ export class CanvasView {
       widthHandle: this.widthDrag.handle,
       moveHandle: this.moveDrag.handle,
       guides: this.moveDrag.guides,
+      sameNames: {
+        diagrams: this.session.clashingHeads,
+        label: formatMessage(this.options.locale(), 'mark.sameName'),
+      },
     });
     if (overlayMarkup !== this.overlayMarkup) {
       this.overlay.replaceChildren(...parseSvgParts(this.overlay.ownerDocument, overlayMarkup));

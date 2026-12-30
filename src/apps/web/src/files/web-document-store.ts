@@ -46,7 +46,7 @@ export type StoreHost = {
   /** Whether this browser can write to the original file (06-web 1). */
   readonly canWriteInPlace: boolean;
   /** The name of a document that has none yet (with `.ns.svg`). */
-  readonly untitledName: string;
+  readonly untitledName: () => string;
   readonly newKey: () => string;
   readonly written: (written: Written) => void;
   /** The editor began a save of the document `key`; `ended` resolves when it is over (BUG-45). */
@@ -222,13 +222,13 @@ export class WebDocumentStore implements DocumentStore {
   }
 
   async #writeAsFile(svg: string, suggestedName: string): Promise<WriteResult> {
-    const name = documentFileName(suggestedName, this.#host.untitledName);
+    const name = documentFileName(suggestedName, this.#host.untitledName());
     if (!this.canWriteInPlace) {
       const chosen = await this.#host.askDownloadName(name);
       if (chosen === null) {
         return { ok: false, reason: 'cancelled' };
       }
-      return this.#download(documentFileName(chosen, this.#host.untitledName), svg);
+      return this.#download(documentFileName(chosen, this.#host.untitledName()), svg);
     }
     let handle: FileSystemFileHandle | null;
     try {

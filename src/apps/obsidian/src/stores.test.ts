@@ -56,7 +56,10 @@ describe('the document store on a vault file (04-obsidian-plugin 4)', () => {
         writeAs: () => Promise.resolve(null),
       }),
     );
+    await store.read();
     expect(await store.write('x')).toEqual({ ok: false, reason: 'failed', detail: 'disk full' });
+    // The file still holds what was read.
+    expect(store.lastText()).toBe('<svg/>');
     expect(await store.writeAs('x', 'a.ns.svg')).toEqual({ ok: false, reason: 'cancelled' });
     const saved = createVaultDocumentStore(port());
     expect(await saved.writeAs('y', 'a.ns.svg')).toEqual({ ok: true, name: 'b.ns.svg' });

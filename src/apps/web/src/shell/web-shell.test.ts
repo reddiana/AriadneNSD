@@ -1180,12 +1180,12 @@ describe('web shell: export, language, tabs', () => {
     expect(editor.notices.at(-1)).toBe('파일은 하나씩 놓아 주세요.');
   });
 
-  it('T-0725 · R-NFR-04: the untitled name keeps the language the shell started with', async () => {
+  it('T-0725 · R-NFR-04 · BUG-55: a new document after a language switch is named in the new language', async () => {
     const { shell, editor } = setup();
     await shell.start(editor);
     shell.setLocale('ko');
     await shell.newDocument();
-    expect(editor.status().name).toBe('Untitled.ns.svg');
+    expect(editor.status().name).toBe('제목 없음.ns.svg');
   });
 
   it('T-0726: dispose removes the shell commands', async () => {

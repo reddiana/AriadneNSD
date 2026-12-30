@@ -12,6 +12,7 @@ superseded-by:
 
 > [!NOTE] 이후 변경
 > - 2026-12-06: `readNsd` · `writeNsd`를 `core`의 주 진입점에서 빼고 따로 된 진입점 `@ariadne-nsd/core/nsd`에 두었다. 웹 셸은 `.nsd`를 열 때와 내보낼 때 그것을 받는다 → [[0061-first-download-only-what-first-screen-needs|ADR-0061]]
+> - 2026-12-30: 가져오지 않던 주석을 블록의 주석으로 주고받기로 정했다(아직 구현하지 않음) → [[0069-block-comments|ADR-0069]]
 
 ## 배경
 
