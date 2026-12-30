@@ -63,8 +63,6 @@ export const english = {
   'warning.nsdUnreadable': '“{name}” cannot be read as a Structorizer file.',
   'nsd.imported': 'Imported “{name}”.',
   'nsd.notImported': 'Not imported: {items}.',
-  'nsd.loss.comments.one': '{count} comment',
-  'nsd.loss.comments.other': '{count} comments',
   'nsd.loss.colors': 'colors',
   'nsd.loss.disabled.one': 'the disabled state of {count} element',
   'nsd.loss.disabled.other': 'the disabled state of {count} elements',

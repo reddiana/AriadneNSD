@@ -50,7 +50,7 @@ const program = (): Content =>
 
 const docOf = (content: Content): Doc => ({
   content,
-  view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+  view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' },
 });
 
 const blocks = (...ids: ReadonlyArray<string>): DragSource => {

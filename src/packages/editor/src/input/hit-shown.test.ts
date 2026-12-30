@@ -49,7 +49,7 @@ const base = (): Content => {
 
 const docWith = (view: Partial<View>): Doc => ({
   content: base(),
-  view: { folded: [], opened: [], bands: true, resultSymbol: '←', ...view },
+  view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←', ...view },
 });
 
 describe('hitting folded things and opened calls (03-editor 3.1)', () => {
@@ -131,7 +131,7 @@ describe('hitting folded things and opened calls (03-editor 3.1)', () => {
           },
         ],
       },
-      view: { folded: [], opened: [['c1']], bands: true, resultSymbol: '←' },
+      view: { folded: [], opened: [['c1']], bands: true, comments: true, resultSymbol: '←' },
     };
     const result = layout(doc);
     const shown = shownIndexOf(containerTreeOf(doc));

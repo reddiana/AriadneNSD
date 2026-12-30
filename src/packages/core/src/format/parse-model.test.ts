@@ -7,10 +7,10 @@ import { parseModel, parseModelJson } from './parse-model';
 
 const minimal = (): Record<string, unknown> => ({
   format: 'ariadne-nsd',
-  version: 5,
+  version: 6,
   settings: { textKind: 'plain', theme: 'default', headStyle: 'shape', locale: 'en' },
   diagrams: [{ id: 'd1', body: [{ id: 'b1', kind: 'process', text: '' }] }],
-  view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+  view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' },
 });
 
 const fullDoc: Doc = {
@@ -101,6 +101,7 @@ const fullDoc: Doc = {
     folded: ['r1', 'b6', 'f1', 'f2', 'f3'],
     opened: [['b12']],
     bands: false,
+    comments: true,
     resultSymbol: '=',
   },
 };
@@ -211,7 +212,7 @@ describe('model JSON parsing', () => {
   });
 
   it('T-0418: 01-file-format 5: a newer version cannot be edited and asks for an update', () => {
-    expect(parseModel({ ...minimal(), version: 6 })).toMatchObject({
+    expect(parseModel({ ...minimal(), version: 7 })).toMatchObject({
       ok: false,
       reason: 'newerVersion',
     });
@@ -237,9 +238,18 @@ describe('model JSON parsing', () => {
         ...minimal(),
         diagrams: [{ id: 'd1', body: [{ id: 'b1', kind: 'process', text: '', label: 'x' }] }],
       },
-      { ...minimal(), view: { folded: [], opened: [], bands: 'yes', resultSymbol: '←' } },
-      { ...minimal(), view: { folded: [], opened: [], bands: true, resultSymbol: ':=' } },
-      { ...minimal(), view: { folded: [], opened: ['b1'], bands: true, resultSymbol: '←' } },
+      {
+        ...minimal(),
+        view: { folded: [], opened: [], bands: 'yes', comments: true, resultSymbol: '←' },
+      },
+      {
+        ...minimal(),
+        view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: ':=' },
+      },
+      {
+        ...minimal(),
+        view: { folded: [], opened: ['b1'], bands: true, comments: true, resultSymbol: '←' },
+      },
     ];
     for (const value of broken) {
       expect(parseModel(value)).toMatchObject({ ok: false, reason: 'damaged' });
@@ -290,7 +300,13 @@ describe('model JSON parsing', () => {
 
   it('T-0420: 01-model 2: keeps dangling view ids when reading (weak references)', () => {
     const value = minimal();
-    value.view = { folded: ['r9'], opened: [['b9']], bands: true, resultSymbol: '←' };
+    value.view = {
+      folded: ['r9'],
+      opened: [['b9']],
+      bands: true,
+      comments: true,
+      resultSymbol: '←',
+    };
     const result = parseModel(value);
     expect(result.ok && result.value.doc.view.folded).toEqual(['r9']);
   });

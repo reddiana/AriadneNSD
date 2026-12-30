@@ -10,7 +10,13 @@ const file = (diagrams: unknown[], version = currentFormatVersion): unknown => (
   version,
   settings: { textKind: 'plain', theme: 'default', headStyle: 'shape', locale: 'en' },
   diagrams,
-  view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+  view: {
+    folded: [],
+    opened: [],
+    bands: true,
+    ...(version < 6 ? {} : { comments: true }),
+    resultSymbol: '←',
+  },
 });
 
 const body = [{ id: 'b1', kind: 'process', text: 'x' }];
@@ -64,7 +70,7 @@ describe('diagram position in the model file', () => {
   });
 
   it('T-3153: 01-file-format 5: the migration from version 4 to 5 changes only the version, and a version 4 file opens', () => {
-    expect(currentFormatVersion).toBe(5);
+    expect(currentFormatVersion).toBeGreaterThanOrEqual(5);
     const input = file([{ id: 'd1', body }], 4);
     expect(migrations.get(4)?.(input)).toEqual({ ...(input as object), version: 5 });
     const read = parseModel(input);

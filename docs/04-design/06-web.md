@@ -137,7 +137,7 @@ Structorizer의 `.nsd` 파일을 새 문서로 가져오고, 다이어그램 하
 1. `readNsd(텍스트, { locale: 화면 언어, headStyle: 마지막에 고른 헤더 모양 })`. 실패하면(`notNsd` · `damaged`) 로그에 이유를 남기고 "“{이름}”은(는) Structorizer 파일로 읽을 수 없습니다."를 `warn`으로 알리며 문서를 바꾸지 않습니다.
 2. 지금 문서를 떠나도 되는지 묻습니다(2장의 US1, 다른 파일을 열 때와 같음).
 3. 새 문서 키와 원래 파일이 없는(`{ kind: 'none' }`) `DocumentStore`로 엽니다. 이름은 `.nsd`를 뗀 이름에 `.ns.svg`(`과제.nsd` → `과제.ns.svg`)이고, 문서는 읽은 내용을 담은 새 `Doc`입니다. 그래서 한 번도 저장하지 않은 새 문서와 같습니다: 첫 저장은 열기 · 저장 창을 띄우고, `.nsd` 파일에는 쓰지 않으며, 실행 취소의 단계도 없습니다.
-4. 상태 표시줄에 한 번 알립니다(`nsdImportNotice`, `files/nsd-import.ts`): "“{이름}”을(를) 가져왔습니다."에, `readNsd`가 센 것(`losses`)이 있으면 "주석 n개, 색, 비활성 표시 n개, 알 수 없는 요소 n개은(는) 가져오지 않았습니다."를 잇습니다(있는 것만, 이 차례. 색은 세지 않음).
+4. 상태 표시줄에 한 번 알립니다(`nsdImportNotice`, `files/nsd-import.ts`): "“{이름}”을(를) 가져왔습니다."에, `readNsd`가 센 것(`losses`)이 있으면 "색, 비활성 표시 n개, 알 수 없는 요소 n개은(는) 가져오지 않았습니다."를 잇습니다(있는 것만, 이 차례. 색은 세지 않음).
 5. 최근 파일에는 사본(`{ kind: 'copy', text }`)으로 기억합니다. 다시 열면 그 텍스트를 다시 가져옵니다.
 
 **내보내기.** 파일 › 내보내기 ▸ "Structorizer(.nsd)…"(`file.export.nsd`, `files/export-command.ts`의 `exportNsd`)입니다.

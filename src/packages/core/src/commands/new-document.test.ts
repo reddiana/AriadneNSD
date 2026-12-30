@@ -27,6 +27,12 @@ describe('new document', () => {
   });
 
   it('T-0170 · R-ALL-03: a new doc starts with nothing folded and the result symbol ←', () => {
-    expect(createDoc().view).toEqual({ folded: [], opened: [], bands: true, resultSymbol: '←' });
+    expect(createDoc().view).toEqual({
+      folded: [],
+      opened: [],
+      bands: true,
+      comments: true,
+      resultSymbol: '←',
+    });
   });
 });

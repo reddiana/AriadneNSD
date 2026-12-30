@@ -378,8 +378,6 @@ tags:
 | 오류 내용을 복사했습니다. 링크를 만든 AI에게 붙여 주세요. | `notice.reasonCopied` | 웹 셸 |
 | “{name}”을(를) 가져왔습니다. | `nsd.imported` | 웹 셸 |
 | {items}은(는) 가져오지 않았습니다. | `nsd.notImported` | 웹 셸 |
-| 주석 {count}개 | `nsd.loss.comments.one` | 웹 셸 |
-| 주석 {count}개 | `nsd.loss.comments.other` | 웹 셸 |
 | 색 | `nsd.loss.colors` | 웹 셸 |
 | 비활성 표시 {count}개 | `nsd.loss.disabled.one` | 웹 셸 |
 | 비활성 표시 {count}개 | `nsd.loss.disabled.other` | 웹 셸 |

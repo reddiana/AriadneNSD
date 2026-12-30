@@ -6,7 +6,7 @@ import type { Block, Content, Diagram, View } from '../model/types';
 import { contentSize, isOpenedWithinLimits, maxDrawnSize } from './drawn-size';
 
 const settings = { textKind: 'plain', theme: 'default', headStyle: 'shape', locale: 'en' } as const;
-const closed: View = { folded: [], opened: [], bands: true, resultSymbol: '←' };
+const closed: View = { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' };
 const process = (id: string, text = ''): Block => ({ id, kind: 'process', text });
 const call = (id: string, diagram: string): Extract<Block, { kind: 'call' }> => ({
   id,
@@ -116,7 +116,7 @@ describe('the drawn size', () => {
 describe('reading a model past the limits', () => {
   const json = (diagrams: unknown, opened: unknown = []): unknown => ({
     format: 'ariadne-nsd',
-    version: 5,
+    version: 6,
     settings,
     diagrams,
     view: { ...closed, opened },

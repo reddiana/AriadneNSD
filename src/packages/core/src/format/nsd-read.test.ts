@@ -192,7 +192,6 @@ describe('reading a Structorizer .nsd file', () => {
     ).replace('comment="" color="ffffff" type', 'comment="&#34;doc&#34;" color="0000ff" type');
     const { content, losses } = read(xml);
     expect(losses).toEqual({
-      comments: 2,
       colors: 2,
       disabled: 1,
       unknownElements: 1,

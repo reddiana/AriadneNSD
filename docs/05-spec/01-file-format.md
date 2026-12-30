@@ -5,7 +5,7 @@ aliases:
 tags:
   - spec
 status: 초안
-format-version: 5
+format-version: 6
 updated: 2026-12-30
 ---
 
@@ -19,7 +19,7 @@ updated: 2026-12-30
 - 모델의 구조는 [[01-architecture#4.4 문서 모델]]과 [[01-architecture#4.5 내용과 뷰 상태]]를 따릅니다. 필드 이름과 스키마는 [[01-model]] 설계에서 굳혔습니다(v1, 3장).
 
 > [!warning] 지금 상태
-> 이 명세(현재 버전 5)는 MVP의 코드(`src/packages/core/src/format/`)에 구현되어 있습니다. 웹 1.0 전까지는 형식을 고칠 수 있습니다([[dr-0018-release-stages|DR-0018]]). 버전 2는 For를 While에 합치며([[0057-merge-for-into-while|ADR-0057]]), 버전 3은 예외 처리(Try) 블록을 더하며([[0058-try-block|ADR-0058]]), 버전 4는 다이어그램의 정한 폭(`width`)을 더하며([[0065-diagram-width-and-wrap|ADR-0065]]), 버전 5는 다이어그램의 자리(`position`)를 더하며([[0066-diagram-position|ADR-0066]]) 올렸습니다. 프로토타입이 쓰는 파일(`version: 0`)은 이 형식과 다릅니다(7장).
+> 이 명세(현재 버전 6)는 MVP의 코드(`src/packages/core/src/format/`)에 구현되어 있습니다. 웹 1.0 전까지는 형식을 고칠 수 있습니다([[dr-0018-release-stages|DR-0018]]). 버전 2는 For를 While에 합치며([[0057-merge-for-into-while|ADR-0057]]), 버전 3은 예외 처리(Try) 블록을 더하며([[0058-try-block|ADR-0058]]), 버전 4는 다이어그램의 정한 폭(`width`)을 더하며([[0065-diagram-width-and-wrap|ADR-0065]]), 버전 5는 다이어그램의 자리(`position`)를 더하며([[0066-diagram-position|ADR-0066]]), 버전 6은 블록과 다이어그램의 주석(`comment`)과 주석 보기(`view.comments`)를 더하며([[0069-block-comments|ADR-0069]]) 올렸습니다. 프로토타입이 쓰는 파일(`version: 0`)은 이 형식과 다릅니다(7장).
 
 ## 1. 확장자와 판별
 
@@ -72,8 +72,8 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="…" height="…" viewBox="…">
   <metadata>
-    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="5" drawing-sha256="…"><![CDATA[
-{ "format": "ariadne-nsd", "version": 5, … }
+    <ans:document xmlns:ans="https://github.com/reddiana/AriadneNSD" version="6" drawing-sha256="…"><![CDATA[
+{ "format": "ariadne-nsd", "version": 6, … }
     ]]></ans:document>
   </metadata>
   <style>
@@ -102,7 +102,7 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
 ```json
 {
   "format": "ariadne-nsd",
-  "version": 5,
+  "version": 6,
   "settings": { "textKind": "plain", "theme": "default", "headStyle": "shape", "locale": "ko", "textOutlines": true },
   "diagrams": [
     {
@@ -115,6 +115,7 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
     "folded": [ … 접힌 접기 영역 · 분기의 id, 펴 보인 곳의 접힘 … ],
     "opened": [ … 인라인으로 펴 보인 호출 블록의 경로 … ],
     "bands": true,
+    "comments": true,
     "resultSymbol": "←"
   }
 }
@@ -126,8 +127,9 @@ UML 클래스 다이어그램으로 나타낸 XML 요소의 포함 관계입니�
 | `diagrams` | 다이어그램의 목록(순서가 있음). 헤더(없음 / Event / Method, [[0021-event-and-method\|ADR-0021]])와 본문 | 대상 |
 | 블록 | 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · Try · 호출(`kind`로 판별하는 유니온 → [[0052-endless-exit-parallel-blocks\|ADR-0052]], [[0058-try-block\|ADR-0058]]). 제어 블록은 분기나 본문으로 블록의 시퀀스(`Seq`)을 합성한다. 시퀀스는 비지 않는다 | 대상 |
 | 호출 블록 | 호출 대상 Method의 **id**(참조), 인자, 결과. 이름을 입력하는 호출 블록은 id 대신 적은 이름을 가진다(필드는 [[01-model#1.5 호출 블록\|모델 1.5]] → [[01-requirements#^r-blk\|R-BLK-08]]). 이름 문자열을 복사해 갖지 않는다. 참조하던 Method가 없어지면 마지막에 보이던 이름을 입력한 호출 블록이 된다 → [[0022-call-name-follows-head\|ADR-0022]], [[0049-call-without-method-is-named\|ADR-0049]] | 대상 |
+| 주석 | 블록과 다이어그램마다 하나(없을 수 있음). 블록 · 다이어그램의 필드라 함께 이동하고 복사된다. 분기와 접기 영역에는 없다 → [[01-requirements#^r-blk\|R-BLK-17]], [[0069-block-comments\|ADR-0069]] | 대상 |
 | 접기 영역 | 한 시퀀스 안의 연속된 블록 범위(처음 · 끝 블록의 id)와 이름(없을 수 있음) → [[0017-fold-name-in-model\|ADR-0017]]. 펴 보인 곳의 접기 영역은 그 호출 블록에 속한다([[01-requirements#^r-edit\|R-EDIT-16]]) | 대상 |
-| `view` | 뷰 상태: 접힘, 펴 보기, 이름 띠 보기, 결과 기호 → [[0018-save-as-shown\|ADR-0018]], [[05-editing-commands#실행 취소]] | 대상 |
+| `view` | 뷰 상태: 접힘, 펴 보기, 이름 띠 보기, 주석 보기, 결과 기호 → [[0018-save-as-shown\|ADR-0018]], [[05-editing-commands#실행 취소]] | 대상 |
 
 - 블록, 다이어그램, 접기 영역은 모두 **안정 id**(문서가 바뀌어도 유지되는 식별자)를 갖는다. 뷰 상태와 호출 블록은 id로 참조한다.
 - 화면의 줌과 스크롤 위치, 선택은 저장하지 않는다.
@@ -166,11 +168,13 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 
 필드는 표의 순서대로 기록한다(3.1의 키 순서). "생략"은 그 값일 때 키를 기록하지 않는다는 뜻이다. 타입은 [[01-model#1. 타입]]과 같고, 다른 곳은 시퀀스(`Seq`) 하나다(아래 표 뒤).
 
+**`comment`** 는 모든 종류의 블록에서 `kind` 바로 다음에 기록하고, 없으면 생략한다. 종류마다 같으므로 아래 표의 블록 행에는 적지 않았다.
+
 | 노드 | 필드 (순서대로) | 생략 |
 | --- | --- | --- |
 | 문서 | `format`(항상 `"ariadne-nsd"`) · `version` · `settings` · `diagrams` · `view` | 없음 |
 | `settings` | `textKind` · `theme` · `headStyle`(`"shape"` \| `"title"`) · `locale`(`"en"` \| `"ko"` \| `"de"`) · `textOutlines`(`true`) | `textOutlines`는 끔(`false`)이면 (읽을 때는 `locale`이 없어도 받고, `textOutlines: false`도 받는다) |
-| 다이어그램 | `id` · `head` · `position` · `width` · `body` · `folds` | `head`는 헤더가 없으면, `position`은 자리가 없으면, `width`는 자동 폭이면, `folds`는 비면 |
+| 다이어그램 | `id` · `head` · `comment` · `position` · `width` · `body` · `folds` | `head`는 헤더가 없으면, `comment`는 주석이 없으면, `position`은 자리가 없으면, `width`는 자동 폭이면, `folds`는 비면 |
 | `position` | `x` · `y` | 없음 |
 | `head` | `kind`(`"event"` \| `"method"`) · `text` | 없음 |
 | 처리 | `id` · `kind: "process"` · `text` | 없음 (빈 블록은 `text: ""`) |
@@ -189,7 +193,7 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 | `target` | `kind` 다음에 그 종류의 필드 ([[01-model#1.5 호출 블록]]): `local`은 `diagram`, `named`는 `name`. 예전 파일의 `lost`(`lastName`, 선택 `file`)와 `external`(`file` · `diagram` · `lastName`)은 `lastName`을 `name`으로 한 `named`로 읽고, 저장할 때는 `named`로 쓴다 → [[0049-call-without-method-is-named\|ADR-0049]] | 없음 |
 | 접기 영역 (`folds`의 원소) | `id` · `first` · `last` · `name` | `name`은 없으면 |
 | 펴 보인 곳의 접기 영역 | `id` · `via` · `first` · `last` · `name` | `name`은 없으면 |
-| `view` | `folded` · `opened` · `bands` · `resultSymbol`(`"←"` \| `"="`) | 없음 (빈 목록도 적음) |
+| `view` | `folded` · `opened` · `bands` · `comments` · `resultSymbol`(`"←"` \| `"="`) | 없음 (빈 목록도 적음) |
 
 - **시퀀스(`Seq`)는 따로 객체를 두지 않는다.** 시퀀스는 언제나 한 주인(다이어그램 · 분기 · 반복 블록 · 무한 반복 · Try의 try 본문)의 하나뿐인 본문이라, 블록의 배열을 주인의 `body`에, 그 시퀀스의 접기 영역을 주인의 `folds`에 둔다. 그래서 파일이 한 겹 얕고, 접기 영역이 없는 문서에는 `folds`가 보이지 않는다.
 - **id**는 종류마다의 접두사와 1 이상의 정수(앞에 0 없음, 15자리까지)다: 다이어그램 `d`, 블록 `b`, 분기 `r`, 접기 영역 `f`(펴 보인 곳의 것도) → [[01-model#1.7 id]]. 이 형식이 아니면 깨진 파일이다. 블록을 가리키는 참조(접기 영역의 `first` · `last` 등)도 형식만 검사한다.
@@ -202,18 +206,20 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 	- 문자열이 아니면 깨진 파일이다.
 - **`textOutlines`**: 텍스트를 외곽선으로 저장(4.3). `true`일 때만 기록한다. `true` · `false`가 아니면 깨진 파일이다.
 - **`width`**(다이어그램): 정한 폭. 그림 좌표의 px로 1 이상 1,000,000 이하의 정수다(아니면 깨진 파일). 없으면 자동 폭(가장 긴 줄만큼 넓음)이다. 있으면 다이어그램을 그 폭으로 그리고 긴 텍스트는 그 안에서 줄을 바꾼다. 다이어그램의 가장 좁은 폭보다 작으면 가장 좁은 폭으로 그리고 값은 그대로 둔다 → [[02-layout#1.2 텍스트의 크기]], [[0065-diagram-width-and-wrap|ADR-0065]]
+- **`comment`**(블록 · 다이어그램): 주석. 비지 않는 문자열이고 여러 줄일 수 있다(줄 바꿈은 `\n`). 주석 기호(`//` · `#`)는 렌더링할 때도 붙이지 않는다. 주석이 없으면 키를 생략한다. 빈 문자열이거나 문자열이 아니면 깨진 파일이다. 분기 · 접기 영역 · `head`에 있으면 정의되지 않은 키라 깨진 파일이다 → [[03-block-rules#주석]], [[0069-block-comments|ADR-0069]]
+- **`view.comments`**: 주석 보기. `true`면 주석을 렌더링하고 `false`면 렌더링 결과에서 뺀다. 주석은 어느 쪽이든 모델에 남는다. 항상 기록하고, 버전 6 파일에 없거나 `true` · `false`가 아니면 깨진 파일이다. 새 문서는 `true`다.
 - **`position`**(다이어그램): 끌어 놓은 자리. 종이 여백 안쪽의 그림 좌표 px로 `x` · `y`가 0 이상 1,000,000 이하의 정수다(아니면, 또는 다른 키가 있으면 깨진 파일). 하나라도 있으면 문서는 수동 배치이고 레이아웃이 그 자리에 놓는다(자리 없는 다이어그램은 앞 다이어그램 아래, 겹치면 밀어 놓음) → [[02-layout#1.7 여러 다이어그램의 배치]], [[0066-diagram-position|ADR-0066]]
 - **중첩**은 200겹까지다. 블록을 품은 제어 블록과 접기 영역을 하나씩 한 겹으로 세고, 넘으면 깨진 파일이다 → [[01-model#3. 불변식]]
 - **`view.opened`** 때문에 그릴 양이 한도를 넘으면 모두 접은 채로 읽는다. 깨진 파일로 보지 않는다 → [[01-model#3. 불변식]]
 - 헤더 · 호출 블록 · 여러 다이어그램 · 접기 영역도 이 형식에 들어 있다. 이것들의 뜻이 바뀌면 버전을 올리고 마이그레이션을 둔다(5장).
 - 무한 반복 · 탈출 · 병렬 처리는 버전을 올리지 않고 v1에 더했다. 예전 파일은 그대로 열리고, 새 블록이 든 파일은 그 전의 앱에서 모르는 `kind`라 깨진 파일이다 → [[0052-endless-exit-parallel-blocks|ADR-0052]]
 
-작은 예입니다. 처리 블록 하나와 If 하나가 든, 헤더 없는 다이어그램입니다.
+작은 예입니다. 처리 블록 하나와 주석이 있는 If 하나가 든, 헤더 없는 다이어그램입니다.
 
 ```json
 {
   "format": "ariadne-nsd",
-  "version": 5,
+  "version": 6,
   "settings": { "textKind": "plain", "theme": "default", "headStyle": "shape", "locale": "ko" },
   "diagrams": [
     {
@@ -221,14 +227,14 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
       "body": [
         { "id": "b1", "kind": "process", "text": "x = read()" },
         {
-          "id": "b2", "kind": "if", "text": "x > 0",
+          "id": "b2", "kind": "if", "comment": "음수와 0은 출력하지 않는다", "text": "x > 0",
           "yes": { "id": "r1", "body": [ { "id": "b3", "kind": "process", "text": "print(x)" } ] },
           "no": { "id": "r2", "body": [ { "id": "b4", "kind": "process", "text": "" } ] }
         }
       ]
     }
   ],
-  "view": { "folded": [], "opened": [], "bands": true, "resultSymbol": "←" }
+  "view": { "folded": [], "opened": [], "bands": true, "comments": true, "resultSymbol": "←" }
 }
 ```
 
@@ -266,11 +272,12 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 - 읽기: 이전 버전 파일은 버전별 마이그레이션 함수(v1→v2→…)를 차례로 적용해 현재 버전의 모델로 바꾼다.
 - 쓰기: 항상 현재 버전으로 직렬화한다.
 - 현재보다 **새 버전** 파일을 만나면(전방 호환 없음) 편집 불가로 처리하고, 앱 업데이트를 안내한다.
-- **현재 버전은 5다.** 마이그레이션은 다음과 같다.
+- **현재 버전은 6이다.** 마이그레이션은 다음과 같다.
 	- v1→v2: 모든 블록의 `"kind": "for"`를 `"while"`로 바꾼다. 다른 필드는 그대로다. 횟수 반복(For)을 While에 합쳤고, 세는 반복은 While의 텍스트에 `for i ← 0 to n − 1`처럼 적는다 → [[0057-merge-for-into-while|ADR-0057]]. 버전 2의 스키마 · 파서는 `"for"`를 받지 않는다.
 	- v2→v3: 바꿀 것이 없다(`version`만 3이 된다). 버전 3은 예외 처리 블록(`"try"`)을 더했다. 새 앱이 쓴 파일을 이전 판이 모르는 `kind`로 "손상"이라 하지 않고 "앱 업데이트"로 안내하도록 버전을 올렸다 → [[0058-try-block|ADR-0058]]
 	- v3→v4: 바꿀 것이 없다(`version`만 4가 된다). 버전 4는 다이어그램의 `width`를 더했다. 이전 판이 `width`를 모르는 키로 "손상"이라 하지 않고 "앱 업데이트"로 안내하도록 버전을 올렸다 → [[0065-diagram-width-and-wrap|ADR-0065]]
 	- v4→v5: 바꿀 것이 없다(`version`만 5가 된다). 버전 5는 다이어그램의 `position`을 더했다. 같은 까닭으로 버전을 올렸다 → [[0066-diagram-position|ADR-0066]]
+	- v5→v6: `view`에 `"comments": true`를 더한다. 다른 필드는 그대로다. 버전 6은 블록과 다이어그램의 `comment`와 주석 보기 `view.comments`를 더했다. 이전 파일에는 주석이 없으므로 렌더링 결과는 같다 → [[0069-block-comments|ADR-0069]]
 - 클립보드의 모델 JSON도 버전이 든 같은 형식이라, 옛 판에서 복사한 `"for"`도 같은 마이그레이션으로 `"while"`이 된다.
 - 공유 링크가 담는 모델 JSON도 같은 버전을 따른다(옛 링크는 같은 마이그레이션으로 열린다).
 
@@ -323,7 +330,8 @@ Structorizer의 파일은 가져오고 내보내기만 한다([[01-requirements#
 
 - UTF-8 XML, 파일 하나에 다이어그램 하나(`<root>`). 블록마다 `text` · `comment` · `color` · `disabled` 속성이 있다.
 - 여러 줄 글은 속성 하나에 `"줄1","줄2"`로 넣는다. 줄마다 큰따옴표로 감싸고 안의 `"`는 `""`로 쓰며 쉼표로 잇는다. 속성의 `&` `<` `>` `"`는 `&amp;` `&#60;` `&#62;` `&#34;`이다. 빈 값과 `""`는 줄이 없는 것이다.
-- 대입 기호 `<-`는 가져올 때 `←`로, 내보낼 때 `<-`로 바꾼다.
+- 대입 기호 `<-`는 가져올 때 `←`로, 내보낼 때 `<-`로 바꾼다. `text`에만 적용하고 `comment`는 바꾸지 않는다.
+- 요소의 `comment`는 블록의 `comment`로, `root`의 `comment`는 다이어그램의 `comment`로 가져오고, 내보낼 때는 반대로 기록한다. 줄마다 한 항목인 것은 `text`와 같다. 줄이 없거나 빈 줄뿐이면 주석이 없는 것이다. 다른 종류의 블록이 되는 요소(이름과 인자로 읽지 못해 처리 블록이 되는 `call` 등)도 주석을 유지한다. catch가 여럿인 Try를 겹친 Try로 내보낼 때는 맨 바깥 Try에 기록한다 → [[0069-block-comments|ADR-0069]]
 
 | `.nsd` | AriadneNSD | 가져올 때 | 내보낼 때 |
 | --- | --- | --- | --- |
@@ -341,6 +349,6 @@ Structorizer의 파일은 가져오고 내보내기만 한다([[01-requirements#
 | `try` (`qTry` · `qCatch` · `qFinally`) | Try | 글이 catch 하나의 라벨. 빈 `qFinally`는 finally 없음 | catch 하나면 그대로. 여럿이면 겹친 Try: 안쪽부터 try 본문과 첫 catch, 바깥마다 다음 catch, finally는 맨 바깥 |
 
 - 빈 하위 목록(`qTrue` 등)은 빈 블록 하나로 읽는다.
-- 가져오지 않는 것: 주석, 흰색이 아닌 색, 비활성 표시, 모르는 요소(그 아래 통째로). 셸은 그 수를 알린다([[06-web#1.7 Structorizer 파일]]).
-- 내보내지 않는 것: 다른 다이어그램, 접기 영역, 뷰 상태. 주석은 `""`, 색은 `ffffff`, `disabled="0"`이다. `version` 속성은 맞춘 Structorizer의 판 `3.32-35`다.
+- 가져오지 않는 것: 흰색이 아닌 색, 비활성 표시, 모르는 요소(그 아래 통째로). 셸은 그 수를 알린다([[06-web#1.7 Structorizer 파일]]).
+- 내보내지 않는 것: 다른 다이어그램, 접기 영역, 뷰 상태. 색은 `ffffff`, `disabled="0"`이다. `version` 속성은 맞춘 Structorizer의 판 `3.32-35`다.
 - 루트 요소가 `root`가 아니면 `notNsd`, XML이 깨졌으면 `damaged`다.

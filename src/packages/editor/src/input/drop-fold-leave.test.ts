@@ -38,7 +38,7 @@ const headed = (blocks: ReadonlyArray<Block>, folds: ReadonlyArray<FoldMark>): C
 };
 const docWith = (content: Content, bands = true): Doc => ({
   content,
-  view: { folded: [], opened: [], bands, resultSymbol: '←' },
+  view: { folded: [], opened: [], bands, comments: true, resultSymbol: '←' },
 });
 
 const ids = ['pa', 'p0', 'p1', 'p2', 'pz'].map((id) => proc(id));

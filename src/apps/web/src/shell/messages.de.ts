@@ -70,8 +70,6 @@ export const german: Record<ShellMessageKey, string> = {
   'warning.nsdUnreadable': '„{name}“ lässt sich nicht als Structorizer-Datei lesen.',
   'nsd.imported': '„{name}“ importiert.',
   'nsd.notImported': 'Nicht übernommen: {items}.',
-  'nsd.loss.comments.one': '{count} Kommentar',
-  'nsd.loss.comments.other': '{count} Kommentare',
   'nsd.loss.colors': 'Farben',
   'nsd.loss.disabled.one': '{count} deaktiviertes Element',
   'nsd.loss.disabled.other': '{count} deaktivierte Elemente',

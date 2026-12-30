@@ -27,7 +27,7 @@ const newProcess: DragSource = { kind: 'new', blockKind: 'process' };
 
 const docOf = (blocks: ReadonlyArray<Block>): Doc => ({
   content: contentOf(blocks),
-  view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+  view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' },
 });
 
 function placesOf(doc: Doc) {

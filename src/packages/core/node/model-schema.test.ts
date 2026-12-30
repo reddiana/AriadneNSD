@@ -115,7 +115,7 @@ describe('model JSON Schema', () => {
         ];
       },
       (model) => {
-        model.view = { folded: [], opened: [], bands: 'yes', resultSymbol: '←' };
+        model.view = { folded: [], opened: [], bands: 'yes', comments: true, resultSymbol: '←' };
       },
     ];
     for (const [index, change] of changes.entries()) {
@@ -130,10 +130,10 @@ describe('model JSON Schema', () => {
     const process = (id: string, text = 'x') => ({ id, kind: 'process', text });
     const model = (diagrams: unknown[]) => ({
       format: 'ariadne-nsd',
-      version: 5,
+      version: 6,
       settings: { textKind: 'plain', theme: 'default', headStyle: 'title', locale: 'en' },
       diagrams,
-      view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+      view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' },
     });
     const withFolds = (folds: unknown[]) =>
       model([{ id: 'd1', body: [process('b1'), process('b2'), process('b3')], folds }]);

@@ -50,7 +50,7 @@ function save(doc: Doc, kept: KeptSettings | undefined): string {
 const seq = (...blocks: Block[]): Seq => ({ blocks, folds: [] });
 const process = (id: string, text: string): Block => ({ id, kind: 'process', text });
 const settings = { textKind: 'plain', theme: 'default', headStyle: 'shape', locale: 'en' } as const;
-const view = { folded: [], opened: [], bands: true, resultSymbol: '←' } as const;
+const view = { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' } as const;
 const inLocale = (doc: Doc, locale: Locale): Doc => ({
   ...doc,
   content: { ...doc.content, settings: { ...doc.content.settings, locale } },
@@ -94,7 +94,7 @@ const diagramsAndCalls: Doc = {
       },
     ],
   },
-  view: { folded: ['f1'], opened: [['b1']], bands: true, resultSymbol: '←' },
+  view: { folded: ['f1'], opened: [['b1']], bands: true, comments: true, resultSymbol: '←' },
 };
 
 const inTheme = (doc: Doc, theme: string): Doc => ({
@@ -209,7 +209,13 @@ const cases: ReadonlyArray<{
         ],
       },
       // Written in the order of the document, whatever order they were folded in.
-      view: { folded: ['f2', 'b2', 'f1'], opened: [], bands: false, resultSymbol: '=' },
+      view: {
+        folded: ['f2', 'b2', 'f1'],
+        opened: [],
+        bands: false,
+        comments: true,
+        resultSymbol: '=',
+      },
     },
   },
   { name: 'diagrams-and-calls', doc: diagramsAndCalls },

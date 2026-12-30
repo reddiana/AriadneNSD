@@ -382,7 +382,7 @@ describe('opened call blocks (R-EDIT-15, R-EDIT-16)', () => {
     const items = shownItems(
       body,
       { prefix: 'b1/', siteRanges: ranges, site: { call: 'b1', via: [] } },
-      shownView({ folded: [], opened: [], bands: true, resultSymbol: '←' }),
+      shownView({ folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' }),
     );
     // f5 (the Method's) stays; f2 would cross it and is left out; f1 holds b12 alone.
     expect(
@@ -393,7 +393,7 @@ describe('opened call blocks (R-EDIT-15, R-EDIT-16)', () => {
       shownItems(
         body,
         topLevel,
-        shownView({ folded: ['f5'], opened: [], bands: false, resultSymbol: '←' }),
+        shownView({ folded: ['f5'], opened: [], bands: false, comments: true, resultSymbol: '←' }),
       )[0]?.kind,
     ).toBe('fold');
   });

@@ -6,7 +6,7 @@ import { serializeModelJson } from './model-json';
 const seq = (...blocks: Block[]): Seq => ({ blocks, folds: [] });
 const process = (id: string, text = ''): Block => ({ id, kind: 'process', text });
 
-const view = { folded: [], opened: [], bands: true, resultSymbol: '←' } as const;
+const view = { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' } as const;
 
 const ifDoc: Doc = {
   content: {
@@ -34,7 +34,7 @@ describe('model JSON serialization', () => {
       [
         '{',
         '  "format": "ariadne-nsd",',
-        '  "version": 5,',
+        '  "version": 6,',
         '  "settings": {',
         '    "textKind": "plain",',
         '    "theme": "default",',
@@ -82,6 +82,7 @@ describe('model JSON serialization', () => {
         '    "folded": [],',
         '    "opened": [],',
         '    "bands": true,',
+        '    "comments": true,',
         '    "resultSymbol": "←"',
         '  }',
         '}',
@@ -91,7 +92,7 @@ describe('model JSON serialization', () => {
 
   it('T-0409 · R-FMT-03: the same document gives the same text, whatever order the objects were built in', () => {
     const shuffled: Doc = {
-      view: { resultSymbol: '←', bands: true, opened: [], folded: [] },
+      view: { resultSymbol: '←', comments: true, bands: true, opened: [], folded: [] },
       content: {
         diagrams: ifDoc.content.diagrams,
         settings: { locale: 'en', headStyle: 'shape', theme: 'default', textKind: 'plain' },
