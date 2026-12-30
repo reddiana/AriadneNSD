@@ -27,7 +27,7 @@ const documentOf = (body: Seq): Content => ({
 });
 const docOf = (content: Content, view: Partial<View> = {}): Doc => ({
   content,
-  view: { folded: [], opened: [], bands: true, resultSymbol: '←', ...view },
+  view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←', ...view },
 });
 
 const idsOf = (content: Content): ReadonlyArray<Id> =>

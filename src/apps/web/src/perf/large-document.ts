@@ -21,10 +21,10 @@ export function largeDocumentFile(count: number): string {
   }));
   const model = {
     format: 'ariadne-nsd',
-    version: 5,
+    version: 6,
     settings: { textKind: 'plain', theme: 'default', headStyle: 'shape' },
     diagrams: [{ id: 'd1', body }],
-    view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+    view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' },
   };
   return [
     '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">',

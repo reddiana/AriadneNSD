@@ -596,11 +596,11 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
     expect(first?.kind === 'process' ? first.text : null).toBe('y');
   });
 
-  it('T-0618: Tab stays in the editor of a block that is not a call', () => {
+  it('T-0618: Tab stays in the editor: it goes to the comment of the block', () => {
     const made = make(three());
     const textarea = editing(made);
     expect(key(textarea, { key: 'Tab', code: 'Tab' }).defaultPrevented).toBe(true);
-    expect(made.engine.session.state.editing?.field).toEqual({ kind: 'block', block: 'b1' });
+    expect(made.engine.session.state.editing?.field).toEqual({ kind: 'comment', node: 'b1' });
   });
 
   it('T-0619: a press inside the editor stays in the editor', () => {

@@ -480,7 +480,7 @@ describe('the folding of an opened call block is its own (UX CB13, ADR-0046)', (
     const engine = testEngine(twoCalls());
     const old: Doc = {
       content: twoCalls(),
-      view: { folded: ['f1'], opened: [['c1']], bands: true, resultSymbol: '←' },
+      view: { folded: ['f1'], opened: [['c1']], bands: true, comments: true, resultSymbol: '←' },
     };
     engine.session.load(old, { kept: {}, selection: null, isDirty: false, readOnly: false });
     // The opened c1 had no marker: it takes the Method's region now, folded as the Method's.
@@ -798,8 +798,8 @@ describe('calls by a written name (R-BLK-08)', () => {
     expect(made).toMatchObject({ kind: 'call', target: { kind: 'named', name: 'printf' } });
     engine.keys('Enter');
     expect(engine.session.state.editing?.field).toMatchObject({ part: 'args' });
-    expect(engine.session.switchCallPart('"%d", n')).toBe(true);
-    expect(engine.session.switchCallPart('r')).toBe(true);
+    expect(engine.session.switchField('"%d", n')).toBe(true);
+    expect(engine.session.switchField('r')).toBe(true);
     expect(engine.session.state.editing?.field).toMatchObject({ part: 'name' });
     engine.session.commitEditing('');
     expect(notice(engine)).toBe('reason.emptyCallName');

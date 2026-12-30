@@ -38,7 +38,7 @@ const bandsOn: Shown = { bands: true, folded: [] };
 
 /** The move command: the reason it is refused, or the content after the step. */
 function move(content: Content, args: Move, shown: Shown): OkResult | string {
-  const doc: Doc = { content, view: { ...shown, opened: [], resultSymbol: '←' } };
+  const doc: Doc = { content, view: { ...shown, opened: [], comments: true, resultSymbol: '←' } };
   const step = moveStep(containerTreeOf(doc), args.target, args.direction);
   if ('reason' in step) {
     return step.reason;

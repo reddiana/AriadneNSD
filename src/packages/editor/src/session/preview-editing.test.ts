@@ -12,7 +12,7 @@ const LONG = 'a very long text that is typed into one block of the diagram '.rep
 
 const widthOf = (layout: LayoutResult, id: string): number => {
   const node = layout.nodes.find((n) => n.kind !== 'missingDefault' && n.id === id);
-  if (node === undefined) throw new Error(`no node ${id}`);
+  if (node === undefined || node.kind === 'diagramComment') throw new Error(`no node ${id}`);
   return node.box.width;
 };
 

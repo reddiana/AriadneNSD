@@ -65,8 +65,6 @@ export const korean: Record<ShellMessageKey, string> = {
   'warning.nsdUnreadable': '“{name}”은(는) Structorizer 파일로 읽을 수 없습니다.',
   'nsd.imported': '“{name}”을(를) 가져왔습니다.',
   'nsd.notImported': '{items}은(는) 가져오지 않았습니다.',
-  'nsd.loss.comments.one': '주석 {count}개',
-  'nsd.loss.comments.other': '주석 {count}개',
   'nsd.loss.colors': '색',
   'nsd.loss.disabled.one': '비활성 표시 {count}개',
   'nsd.loss.disabled.other': '비활성 표시 {count}개',

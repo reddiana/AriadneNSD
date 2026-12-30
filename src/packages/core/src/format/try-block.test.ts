@@ -12,7 +12,13 @@ const file = (body: unknown[], version = currentFormatVersion): Record<string, u
   version,
   settings: { textKind: 'plain', theme: 'default', headStyle: 'shape', locale: 'en' },
   diagrams: [{ id: 'd1', body }],
-  view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+  view: {
+    folded: [],
+    opened: [],
+    bands: true,
+    ...(version < 6 ? {} : { comments: true }),
+    resultSymbol: '←',
+  },
 });
 
 const full = {
@@ -74,10 +80,7 @@ describe('Try in the model file', () => {
     const read = parseModel(input);
     expect(read.ok).toBe(true);
     if (read.ok) {
-      expect(JSON.parse(serializeModelJson(read.value.doc))).toEqual({
-        ...input,
-        version: currentFormatVersion,
-      });
+      expect(JSON.parse(serializeModelJson(read.value.doc))).toEqual(file([process('b1', 'x')]));
     }
   });
 });

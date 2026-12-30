@@ -1,7 +1,7 @@
 // The overlay layer (03-editor 1): the selection, the hover, the drop place and the dragged
 // blocks, drawn as one SVG over the document layer. Never saved (ADR-0018). Pure: a string.
 import type { Box, Id, LayoutResult, ThemeKind } from '@ariadne-nsd/core';
-import { geometry, primitiveColors } from '@ariadne-nsd/core';
+import { geometry, primitiveColors, themeFor } from '@ariadne-nsd/core';
 
 import type { Drop } from '../input/drop';
 import { union } from '../input/drop';
@@ -12,6 +12,7 @@ import type { EditField } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { selectedBlocks, selectedScreenIds } from '../state/selection';
 import { fieldBox } from './field-place';
+import { commentMarks } from './comment-mark';
 import type { NameClashInput } from './name-mark';
 import { nameMarks } from './name-mark';
 import type { MoveHandle, SnapGuide } from './move-drag';
@@ -59,6 +60,8 @@ export function editColorsFor(kind: ThemeKind): EditColors {
   return kind === 'dark' ? editColorsOnDark : editColors;
 }
 
+const lightCommentColor = themeFor('default').colors['syntax.comment'];
+
 /** What the overlay shows. */
 export type OverlayInput = {
   readonly layout: LayoutResult;
@@ -66,6 +69,8 @@ export type OverlayInput = {
   readonly selection: Selection | null;
   /** The field the inline editor is open on. Default: none. */
   readonly editing?: EditField | null;
+  /** The color of the marks of comments that are not drawn. Default: the light paper's. */
+  readonly commentColor?: string;
   /** The block under the pointer, or the unlabeled branch whose part of the top band is, or `null`. */
   readonly hover: Id | null;
   /** The drop place of a drag, or the place an icon of the context menu points at (UX CM2). */
@@ -383,6 +388,7 @@ export function overlayContent(input: OverlayInput): string {
       parts.push(triangle(region.box, region.isOpen, colors['edit.toggle']));
     }
   }
+  parts.push(commentMarks(layout, input.commentColor ?? lightCommentColor, input.paper));
   const box = selectionBox(layout, index, input.selection);
   const editing = input.editing ?? null;
   const field = editing === null ? null : fieldBox(layout, editing);

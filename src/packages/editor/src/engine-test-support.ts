@@ -65,7 +65,7 @@ export const contentOf = (...bodies: ReadonlyArray<ReadonlyArray<Block>>): Conte
 
 export const docOf = (content: Content): Doc => ({
   content,
-  view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+  view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' },
 });
 
 /** A clipboard in memory. */

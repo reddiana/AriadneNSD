@@ -98,6 +98,7 @@ function docOf(diagrams: ReadonlyArray<Diagram>, options: DocOptions = {}): Doc 
       folded: options.folded ?? [],
       opened: options.opened ?? [],
       bands: true,
+      comments: true,
       resultSymbol: '←',
     },
   };

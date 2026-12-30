@@ -5,10 +5,12 @@ import type {
   Doc,
   Id,
   IdGenerator,
+  LayoutResult,
   OkResult,
   PhaseTimer,
   Reason,
   Result,
+  View,
 } from '@ariadne-nsd/core';
 import { headName } from '@ariadne-nsd/core';
 
@@ -27,7 +29,7 @@ import type { Selection } from '../state/selection';
 import { selectBlock } from '../state/selection';
 import type { After } from './after';
 import { keep } from './after';
-import { fieldText, partOf, withPart, writeField } from './fields';
+import { fieldText, pairedField, partOf, withPart, writeField } from './fields';
 
 /** What the text flow reads from and calls on the session. */
 export type TextEditingHost = {
@@ -43,6 +45,9 @@ export type TextEditingHost = {
   select(selection: Selection | null): void;
   notify(value: NoticeMessage): void;
   clearPending(): void;
+  setView(view: View): void;
+  /** Draws the document as if `text` were taken; the layout, or `null` when it would not be. */
+  drawTyped(editing: Editing, text: string): LayoutResult | null;
 };
 
 /** The inline editor's part of the session. The session owns the state; this writes it back. */
@@ -70,29 +75,67 @@ export class TextEditing {
       return found.reason;
     }
     this.session.clearPending();
+    const { view } = this.current.doc;
+    let joins = opened.joins;
+    if (field.kind === 'comment' && !view.comments) {
+      // A comment cannot be edited unseen: comments are shown again, in the same undo step.
+      this.session.setView({ ...view, comments: true });
+      this.session.notify('notice.commentsShown');
+      joins = this.current.undo.at(-1);
+    }
     const call =
       field.kind === 'call' ? this.session.index().blocks.get(field.block)?.block : undefined;
+    const editing: Editing = {
+      field,
+      initial: found.text,
+      text: caret === 'clear' ? '' : found.text,
+      caret: caret === 'clear' ? 'end' : caret,
+      ...(call?.kind === 'call' ? { call: callFields(call) } : {}),
+      ...(opened.extracted === undefined ? {} : { extracted: opened.extracted }),
+      ...(joins === undefined ? {} : { joins }),
+    };
+    // A new comment gets its line at once, so the field has a place in the drawing.
+    const layout = field.kind === 'comment' ? this.session.drawTyped(editing, editing.text) : null;
     this.setState({
       ...this.current,
       mode: 'normal',
-      editing: {
-        field,
-        initial: found.text,
-        text: caret === 'clear' ? '' : found.text,
-        caret: caret === 'clear' ? 'end' : caret,
-        ...(call?.kind === 'call' ? { call: callFields(call) } : {}),
-        ...(opened.extracted === undefined ? {} : { extracted: opened.extracted }),
-        ...(opened.joins === undefined ? {} : { joins: opened.joins }),
-      },
+      editing,
+      ...(layout === null ? {} : { layout }),
     });
     return true;
   }
 
   /**
-   * `Tab` in a call block: keeps what was typed and moves to the other field (interaction rules
-   * "호출 블록"). Returns `false` when there is no other field (a Method receiving nothing).
+   * `Tab`: keeps what was typed and moves on to the next field of the same thing: the fields of a
+   * call block one by one (interaction rules "호출 블록"), then the comment, then back to the text
+   * (M128 Q2). Returns `false` when there is no other field.
    */
-  switchCallPart(text: string): boolean {
+  switchField(text: string): boolean {
+    return this.switchCallPart(text) || this.switchComment(text);
+  }
+
+  /** From a text to its comment and back. What was typed in both is one undo step. */
+  private switchComment(text: string): boolean {
+    const editing = this.current.editing;
+    // The name of a Method just extracted is not done yet: closing it goes back to the call.
+    if (editing === null || editing.extracted !== undefined) {
+      return false;
+    }
+    const other = pairedField(this.session.index(), editing.field);
+    if (other === null || 'reason' in fieldText(this.session, other)) {
+      return false;
+    }
+    const { undo } = this.current;
+    this.commitEditing(text);
+    if (this.current.editing !== null) {
+      // The name was refused: its field stays open.
+      return true;
+    }
+    const joins = this.current.undo === undo ? editing.joins : this.current.undo.at(-1);
+    return this.startEditing(other, 'end', joins === undefined ? {} : { joins }) === true;
+  }
+
+  private switchCallPart(text: string): boolean {
     const editing = this.current.editing;
     if (editing?.field.kind !== 'call' || editing.call === undefined) {
       return false;
@@ -100,8 +143,8 @@ export class TextEditing {
     const field = editing.field;
     const block = this.session.index().blocks.get(field.block)?.block;
     const parts = block === undefined ? [] : this.session.callParts(block);
-    const other = parts[(parts.indexOf(field.part) + 1) % parts.length];
-    if (other === undefined || other === field.part) {
+    const other = parts[parts.indexOf(field.part) + 1];
+    if (other === undefined) {
       return false;
     }
     const call = withPart(editing.call, field.part, text);

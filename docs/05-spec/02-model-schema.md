@@ -5,7 +5,7 @@ aliases:
 tags:
   - spec
 status: 생성됨
-format-version: 5
+format-version: 6
 ---
 
 # 모델 JSON 스키마
@@ -34,10 +34,12 @@ classDiagram
     theme
     headStyle
     locale
+    ifLabels
     textOutlines
   }
   class Diagram {
     id
+    comment
     width
   }
   class Head {
@@ -52,12 +54,14 @@ classDiagram
     folded
     opened
     bands
+    comments
     resultSymbol
   }
   class Block {
     <<oneOf>>
     id
     kind
+    comment
   }
   class ProcessBlock {
     text
@@ -175,7 +179,7 @@ classDiagram
 | 필드 | 타입 | 필수 | 허용 값 | 설명 |
 | --- | --- | :---: | --- | --- |
 | `format` | string | 필수 | `"ariadne-nsd"`만 | 형식의 이름. 항상 `"ariadne-nsd"` |
-| `version` | integer | 필수 | `5`만 | 형식 버전. 이 버전은 5이다. 더 높으면 앱이 새 버전을 받으라고 알리고, 0은 프로토타입의 파일이라 열지 않는다 |
+| `version` | integer | 필수 | `6`만 | 형식 버전. 이 버전은 6이다. 더 높으면 앱이 새 버전을 받으라고 알리고, 0은 프로토타입의 파일이라 열지 않는다 |
 | `settings` | [[#2.2 settings (문서 설정)\|settings]] | 필수 | - | 문서 설정 |
 | `diagrams` | [[#2.3 다이어그램\|다이어그램]]의 배열, 1개 이상 | 필수 | - | 다이어그램의 목록. 렌더링하는 순서다 |
 | `view` | [[#2.6 view (뷰 상태)\|view]] | 필수 | - | 뷰 상태. 모두 실행 취소의 대상이다 |
@@ -190,6 +194,7 @@ classDiagram
 | `theme` | string | 필수 | `"default"` · `"dark"` · `"high-contrast"` · `"print"` | 테마의 이름. 색 값은 기록하지 않는다 |
 | `headStyle` | string | 필수 | `"title"` · `"shape"` | 헤더를 렌더링하는 모양: 다이어그램 위의 제목처럼(`title`), 또는 모양으로(`shape`) |
 | `locale` | string | 생략 가능 | `"en"` · `"ko"` · `"de"` | 편집기가 렌더링 결과에 표시하는 문구(참 · 거짓, default 등)의 언어. 없으면 연 사람의 화면 언어로 읽는다 |
+| `ifLabels` | string | 생략 가능 | `"wahr-falsch"` | 분기 라벨을 편집하지 않은 If에 적는 문구. `wahr-falsch`면 wahr · falsch로 적는다. 없으면 `locale`의 문구다 |
 | `textOutlines` | boolean | 생략 가능 | - | 텍스트를 외곽선으로 저장한다. `true`일 때만 기록한다 |
 
 ### 2.3 다이어그램
@@ -200,6 +205,7 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `^d[1-9][0-9]{0,14}$` | 다이어그램의 id |
 | `head` | [[#2.4 head (헤더)\|head]] | 생략 가능 | - | 헤더. 헤더가 없는 다이어그램은 이 키를 기록하지 않는다 |
+| `comment` | string | 생략 가능 | 빈 문자열은 안 됨 | 다이어그램의 주석. 헤더의 이름 아래, 헤더가 없으면 본문 위에 보인다. 여러 줄일 수 있고, 없으면 기록하지 않는다 |
 | `position` | [[#2.5 position (자리)\|position]] | 생략 가능 | - | 다이어그램을 그리는 자리(종이 여백 안쪽의 그림 px, 0 이상의 정수 `x` · `y`). 자동 배치의 자리면 기록하지 않는다. 하나라도 있으면 문서 전체가 손으로 배치한 것이다 |
 | `width` | integer | 생략 가능 | - | 정한 폭(그림의 px, 양의 정수). 긴 텍스트는 이 폭 안에서 줄을 바꾼다. 자동 폭(가장 긴 줄만큼)이면 기록하지 않는다 |
 | `body` | [[#2.7 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 본문의 블록들. 위에서 아래로 렌더링한다 |
@@ -225,13 +231,14 @@ classDiagram
 
 ### 2.6 view (뷰 상태)
 
-문서를 어떻게 보고 있었는지입니다. 문서의 id를 약하게 가리켜, 없는 id가 있어도 깨진 파일이 아닙니다. 새 문서는 `{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}`입니다.
+문서를 어떻게 보고 있었는지입니다. 문서의 id를 약하게 가리켜, 없는 id가 있어도 깨진 파일이 아닙니다. 새 문서는 `{"folded":[],"opened":[],"bands":true,"comments":true,"resultSymbol":"←"}`입니다.
 
 | 필드 | 타입 | 필수 | 허용 값 | 설명 |
 | --- | --- | :---: | --- | --- |
 | `folded` | string의 배열 | 필수 | - | 접힌 것(접기 영역, 펴 보인 곳의 접기 영역, If · Case의 분기, 반복 블록)의 id. 펴 보인 호출 블록 자리의 접힘은 호출 경로를 앞에 붙여 적는다(`b4/`는 그 자리가 자기 접힘과 접기 영역을 갖는다는 표시, `b4/r3`은 그 자리에서 접힌 분기 · 반복 블록) |
 | `opened` | string의 배열의 배열 | 필수 | `^b[1-9][0-9]{0,14}$` | 그 위치에서 펴 보인 호출 블록의 경로. 바깥 호출 블록부터 안쪽으로 기록한다 |
 | `bands` | boolean | 필수 | - | 접기 영역 · 펴 보기의 이름 띠를 보이는가 |
+| `comments` | boolean | 필수 | - | 블록과 다이어그램의 주석을 렌더링하는가 |
 | `resultSymbol` | string | 필수 | `"←"` · `"="` | 호출 블록에서 결과와 호출 사이에 렌더링하는 기호 |
 
 ### 2.7 블록
@@ -248,6 +255,7 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `^b[1-9][0-9]{0,14}$` | 블록의 id |
 | `kind` | string | 필수 | `"process"`만 | 블록의 종류 |
+| `comment` | string | 생략 가능 | 빈 문자열은 안 됨 | 블록의 주석. 블록의 맨 윗줄에 보인다. 여러 줄일 수 있고, 없으면 기록하지 않는다 |
 | `text` | string | 필수 | - | 블록의 텍스트. 빈 블록은 `""` |
 
 ### 2.9 If 블록
@@ -258,6 +266,7 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `^b[1-9][0-9]{0,14}$` | 블록의 id |
 | `kind` | string | 필수 | `"if"`만 | 블록의 종류 |
+| `comment` | string | 생략 가능 | 빈 문자열은 안 됨 | 블록의 주석. 블록의 맨 윗줄에 보인다. 여러 줄일 수 있고, 없으면 기록하지 않는다 |
 | `text` | string | 필수 | - | 조건 |
 | `yes` | [[#2.17 분기 (yes · no · otherwise)\|분기]] | 필수 | - | 조건이 참일 때의 분기 |
 | `no` | [[#2.17 분기 (yes · no · otherwise)\|분기]] | 필수 | - | 조건이 거짓일 때의 분기 |
@@ -270,6 +279,7 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `^b[1-9][0-9]{0,14}$` | 블록의 id |
 | `kind` | string | 필수 | `"case"`만 | 블록의 종류 |
+| `comment` | string | 생략 가능 | 빈 문자열은 안 됨 | 블록의 주석. 블록의 맨 윗줄에 보인다. 여러 줄일 수 있고, 없으면 기록하지 않는다 |
 | `text` | string | 필수 | - | 가를 값 |
 | `arms` | [[#2.18 Case의 분기 (arms의 원소)\|Case의 분기]]의 배열 | 필수 | - | 값마다의 분기. 왼쪽부터 렌더링한다 |
 | `otherwise` | [[#2.17 분기 (yes · no · otherwise)\|분기]] | 생략 가능 | - | default 분기. 없으면 기록하지 않는다 |
@@ -282,6 +292,7 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `^b[1-9][0-9]{0,14}$` | 블록의 id |
 | `kind` | string | 필수 | `"while"` · `"doWhile"` | 블록의 종류 |
+| `comment` | string | 생략 가능 | 빈 문자열은 안 됨 | 블록의 주석. 블록의 맨 윗줄에 보인다. 여러 줄일 수 있고, 없으면 기록하지 않는다 |
 | `text` | string | 필수 | - | 반복 조건 |
 | `body` | [[#2.7 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 반복할 블록들 |
 | `folds` | [[#2.21 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 본문 시퀀스의 접기 영역. 비면 기록하지 않는다 |
@@ -294,6 +305,7 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `^b[1-9][0-9]{0,14}$` | 블록의 id |
 | `kind` | string | 필수 | `"endless"`만 | 블록의 종류 |
+| `comment` | string | 생략 가능 | 빈 문자열은 안 됨 | 블록의 주석. 블록의 맨 윗줄에 보인다. 여러 줄일 수 있고, 없으면 기록하지 않는다 |
 | `body` | [[#2.7 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 반복할 블록들 |
 | `folds` | [[#2.21 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 본문 시퀀스의 접기 영역. 비면 기록하지 않는다 |
 
@@ -305,6 +317,7 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `^b[1-9][0-9]{0,14}$` | 블록의 id |
 | `kind` | string | 필수 | `"exit"`만 | 블록의 종류 |
+| `comment` | string | 생략 가능 | 빈 문자열은 안 됨 | 블록의 주석. 블록의 맨 윗줄에 보인다. 여러 줄일 수 있고, 없으면 기록하지 않는다 |
 | `text` | string | 필수 | - | 탈출의 텍스트(`break`, `return x` …) |
 
 ### 2.14 병렬 처리 블록
@@ -315,6 +328,7 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `^b[1-9][0-9]{0,14}$` | 블록의 id |
 | `kind` | string | 필수 | `"parallel"`만 | 블록의 종류 |
+| `comment` | string | 생략 가능 | 빈 문자열은 안 됨 | 블록의 주석. 블록의 맨 윗줄에 보인다. 여러 줄일 수 있고, 없으면 기록하지 않는다 |
 | `text` | string | 필수 | - | 위 띠의 텍스트. 비울 수 있다 |
 | `branches` | [[#2.20 병렬 처리의 분기 (branches의 원소)\|병렬 처리의 분기]]의 배열, 1개 이상 | 필수 | - | 분기들. 왼쪽부터 렌더링한다 |
 
@@ -326,6 +340,7 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `^b[1-9][0-9]{0,14}$` | 블록의 id |
 | `kind` | string | 필수 | `"try"`만 | 블록의 종류 |
+| `comment` | string | 생략 가능 | 빈 문자열은 안 됨 | 블록의 주석. 블록의 맨 윗줄에 보인다. 여러 줄일 수 있고, 없으면 기록하지 않는다 |
 | `body` | [[#2.7 블록\|블록]]의 배열, 1개 이상 | 필수 | - | try 본문의 블록들 |
 | `folds` | [[#2.21 접기 영역 (folds의 원소)\|접기 영역]]의 배열 | 생략 가능 | - | 본문 시퀀스의 접기 영역. 비면 기록하지 않는다 |
 | `catches` | [[#2.19 Try의 catch (catches의 원소)\|Try의 catch]]의 배열, 1개 이상 | 필수 | - | catch들. 위부터 렌더링한다. 하나 이상 |
@@ -339,6 +354,7 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `^b[1-9][0-9]{0,14}$` | 블록의 id |
 | `kind` | string | 필수 | `"call"`만 | 블록의 종류 |
+| `comment` | string | 생략 가능 | 빈 문자열은 안 됨 | 블록의 주석. 블록의 맨 윗줄에 보인다. 여러 줄일 수 있고, 없으면 기록하지 않는다 |
 | `target` | [[#2.23 호출 대상\|호출 대상]] | 필수 | - | 호출 대상 |
 | `args` | string | 필수 | - | 인자 |
 | `result` | string | 필수 | - | 반환값을 받는 곳. 없으면 `""` |
@@ -445,14 +461,14 @@ Case에서 값 하나의 분기입니다.
 | 접기 영역의 `first`와 `last`는 그 접기 영역이 속한 시퀀스(같은 `body`)의 블록이고, `first`가 `last`보다 앞이거나 같다 | 5 |
 | 한 시퀀스의 접기 영역들은 서로 떨어져 있거나 하나가 다른 하나를 온전히 품는다(부분 중첩되지 않음). 범위가 똑같은 접기 영역은 둘이 없다 | 5 |
 | `local` 호출 대상의 `diagram`은 이 문서의 다이어그램이고, 그 헤더는 Method다 | 6 |
-| 헤더도 내용도 없는 다이어그램(`head`가 없고 본문이 빈 처리 블록 하나)은 다이어그램이 그것 하나일 때만 있다 | 7 |
+| 헤더도 주석도 내용도 없는 다이어그램(`head`와 `comment`가 없고 본문이 주석 없는 빈 처리 블록 하나)은 다이어그램이 그것 하나일 때만 있다 | 7 |
 
 스키마가 이미 보는 불변식도 있습니다: 다이어그램이 적어도 하나(1, `diagrams`의 `minItems`), 비지 않는 시퀀스(2, `body`의 `minItems`), If의 두 분기(4, `yes` · `no`가 필수).
 
 거꾸로 파서가 스키마보다 너그러운 곳도 있습니다. 뒤의 버전이 쓴 파일을 이 버전이 열 수 있게 하려는 것입니다 → [[01-file-format#3.3 노드별 필드]]
 
 - `textKind` · `locale`이 이 버전이 지원하지 않는 문자열이면 파서는 일반 텍스트 · 연 사람의 화면 언어로 그리고, 받은 값은 저장할 때 그대로 기록한다. `theme`이 지원하지 않는 이름이면 기본 테마로 그리고 값은 그대로 둔다. 스키마는 이 버전이 지원하는 값만 받는다.
-- `version`이 5보다 낮으면 파서는 마이그레이션해 읽는다(0은 프로토타입이라 열지 않음). 스키마는 지금 판(5)만 받는다.
+- `version`이 6보다 낮으면 파서는 마이그레이션해 읽는다(0은 프로토타입이라 열지 않음). 스키마는 지금 판(6)만 받는다.
 - 블록을 가리키는 id(접기 영역의 `first` · `last`, `via`, `view`의 목록)는 꼴만 본다. `view`와 펴 보인 곳의 접기 영역은 없는 id를 가리켜도 된다(약한 참조).
 
 ## 4. 스키마 원문
@@ -462,14 +478,14 @@ Case에서 값 하나의 분기입니다.
 > {
 >   "$schema": "https://json-schema.org/draft/2020-12/schema",
 >   "$id": "https://ariadnensd.com/model.schema.json",
->   "title": "AriadneNSD model JSON, format version 5",
->   "description": "The shape of an AriadneNSD document's model JSON: the JSON inside a saved .ns.svg file and inside a share link. Spec: https://github.com/reddiana/AriadneNSD/blob/main/docs/05-spec/01-file-format.md (section 3). How to make a share link from it: https://ariadnensd.com/llms.txt. This schema checks the shape only, with the values this version knows; the app also checks the invariants: every id is used once in the whole document, a local call names a Method diagram, a fold's first and last blocks are in its sequence in that order, and a diagram with neither a header nor blocks is the only diagram.",
+>   "title": "AriadneNSD model JSON, format version 6",
+>   "description": "The shape of an AriadneNSD document's model JSON: the JSON inside a saved .ns.svg file and inside a share link. Spec: https://github.com/reddiana/AriadneNSD/blob/main/docs/05-spec/01-file-format.md (section 3). How to make a share link from it: https://ariadnensd.com/llms.txt. This schema checks the shape only, with the values this version knows; the app also checks the invariants: every id is used once in the whole document, a local call names a Method diagram, a fold's first and last blocks are in its sequence in that order, and a diagram with no header, no comment and only an empty block without a comment is the only diagram.",
 >   "type": "object",
 >   "additionalProperties": false,
 >   "required": ["format", "version", "settings", "diagrams", "view"],
 >   "properties": {
 >     "format": { "const": "ariadne-nsd" },
->     "version": { "const": 5 },
+>     "version": { "const": 6 },
 >     "settings": {
 >       "type": "object",
 >       "additionalProperties": false,
@@ -487,6 +503,10 @@ Case에서 값 하나의 분기입니다.
 >         "locale": {
 >           "description": "The language of the words the editor draws (True/False, default). Left out: the opener's screen language.",
 >           "enum": ["en", "ko", "de"]
+>         },
+>         "ifLabels": {
+>           "description": "The words on the branches of an If without labels of their own: wahr-falsch draws wahr and falsch. Left out: the words of the locale.",
+>           "enum": ["wahr-falsch"]
 >         },
 >         "textOutlines": {
 >           "description": "Save the text as outlines. Written only when true.",
@@ -513,6 +533,7 @@ Case에서 값 하나의 분기입니다.
 >               "text": { "type": "string" }
 >             }
 >           },
+>           "comment": { "$ref": "#/$defs/comment" },
 >           "position": {
 >             "description": "Where the diagram is drawn, in drawing px inside the paper margin. Left out for the automatic place. When any diagram has one, the document is arranged by hand.",
 >             "type": "object",
@@ -535,10 +556,10 @@ Case에서 값 하나의 분기입니다.
 >       }
 >     },
 >     "view": {
->       "description": "How the document was being viewed. For a new document: {\"folded\":[],\"opened\":[],\"bands\":true,\"resultSymbol\":\"←\"}.",
+>       "description": "How the document was being viewed. For a new document: {\"folded\":[],\"opened\":[],\"bands\":true,\"comments\":true,\"resultSymbol\":\"←\"}.",
 >       "type": "object",
 >       "additionalProperties": false,
->       "required": ["folded", "opened", "bands", "resultSymbol"],
+>       "required": ["folded", "opened", "bands", "comments", "resultSymbol"],
 >       "properties": {
 >         "folded": { "type": "array", "items": { "type": "string" } },
 >         "opened": {
@@ -546,6 +567,10 @@ Case에서 값 하나의 분기입니다.
 >           "items": { "type": "array", "items": { "$ref": "#/$defs/blockId" } }
 >         },
 >         "bands": { "type": "boolean" },
+>         "comments": {
+>           "description": "Whether the comments of blocks and diagrams are drawn.",
+>           "type": "boolean"
+>         },
 >         "resultSymbol": { "enum": ["←", "="] }
 >       }
 >     }
@@ -555,6 +580,11 @@ Case에서 값 하나의 분기입니다.
 >     "blockId": { "type": "string", "pattern": "^b[1-9][0-9]{0,14}$" },
 >     "branchId": { "type": "string", "pattern": "^r[1-9][0-9]{0,14}$" },
 >     "foldId": { "type": "string", "pattern": "^f[1-9][0-9]{0,14}$" },
+>     "comment": {
+>       "description": "A comment on a block or a diagram: plain text, one line or more, drawn at the top of the block or under the header. No comment sign such as // or #. Left out when there is none, never empty.",
+>       "type": "string",
+>       "minLength": 1
+>     },
 >     "body": {
 >       "description": "Blocks drawn top to bottom. Never empty: an empty branch holds an empty process block.",
 >       "type": "array",
@@ -667,6 +697,7 @@ Case에서 값 하나의 분기입니다.
 >           "properties": {
 >             "id": { "$ref": "#/$defs/blockId" },
 >             "kind": { "const": "process" },
+>             "comment": { "$ref": "#/$defs/comment" },
 >             "text": { "type": "string" }
 >           }
 >         },
@@ -677,6 +708,7 @@ Case에서 값 하나의 분기입니다.
 >           "properties": {
 >             "id": { "$ref": "#/$defs/blockId" },
 >             "kind": { "const": "if" },
+>             "comment": { "$ref": "#/$defs/comment" },
 >             "text": { "type": "string" },
 >             "yes": { "$ref": "#/$defs/branch" },
 >             "no": { "$ref": "#/$defs/branch" }
@@ -689,6 +721,7 @@ Case에서 값 하나의 분기입니다.
 >           "properties": {
 >             "id": { "$ref": "#/$defs/blockId" },
 >             "kind": { "const": "case" },
+>             "comment": { "$ref": "#/$defs/comment" },
 >             "text": { "type": "string" },
 >             "arms": { "type": "array", "items": { "$ref": "#/$defs/arm" } },
 >             "otherwise": { "$ref": "#/$defs/branch" }
@@ -701,6 +734,7 @@ Case에서 값 하나의 분기입니다.
 >           "properties": {
 >             "id": { "$ref": "#/$defs/blockId" },
 >             "kind": { "enum": ["while", "doWhile"] },
+>             "comment": { "$ref": "#/$defs/comment" },
 >             "text": { "type": "string" },
 >             "body": { "$ref": "#/$defs/body" },
 >             "folds": { "$ref": "#/$defs/folds" }
@@ -714,6 +748,7 @@ Case에서 값 하나의 분기입니다.
 >           "properties": {
 >             "id": { "$ref": "#/$defs/blockId" },
 >             "kind": { "const": "endless" },
+>             "comment": { "$ref": "#/$defs/comment" },
 >             "body": { "$ref": "#/$defs/body" },
 >             "folds": { "$ref": "#/$defs/folds" }
 >           }
@@ -726,6 +761,7 @@ Case에서 값 하나의 분기입니다.
 >           "properties": {
 >             "id": { "$ref": "#/$defs/blockId" },
 >             "kind": { "const": "exit" },
+>             "comment": { "$ref": "#/$defs/comment" },
 >             "text": { "type": "string" }
 >           }
 >         },
@@ -737,6 +773,7 @@ Case에서 값 하나의 분기입니다.
 >           "properties": {
 >             "id": { "$ref": "#/$defs/blockId" },
 >             "kind": { "const": "parallel" },
+>             "comment": { "$ref": "#/$defs/comment" },
 >             "text": { "type": "string" },
 >             "branches": {
 >               "type": "array",
@@ -753,6 +790,7 @@ Case에서 값 하나의 분기입니다.
 >           "properties": {
 >             "id": { "$ref": "#/$defs/blockId" },
 >             "kind": { "const": "try" },
+>             "comment": { "$ref": "#/$defs/comment" },
 >             "body": { "$ref": "#/$defs/body" },
 >             "folds": { "$ref": "#/$defs/folds" },
 >             "catches": {
@@ -770,6 +808,7 @@ Case에서 값 하나의 분기입니다.
 >           "properties": {
 >             "id": { "$ref": "#/$defs/blockId" },
 >             "kind": { "const": "call" },
+>             "comment": { "$ref": "#/$defs/comment" },
 >             "target": { "$ref": "#/$defs/callTarget" },
 >             "args": { "type": "string" },
 >             "result": {

@@ -8,6 +8,7 @@ import {
   andThen,
   canHaveLastBranch,
   editCall,
+  editComment,
   editHead,
   editText,
   hasText,
@@ -52,6 +53,7 @@ export const fieldRules = {
   missingDefault: { created: 'end', placeholder: null },
   head: { created: 'selectAll', placeholder: null },
   fold: { created: 'selectAll', placeholder: null },
+  comment: { created: 'end', placeholder: 'field.comment' },
   // A call's arguments start as the Method's parameters, to be changed where they differ.
   'call.args': { created: 'end', placeholder: 'field.callArgs' },
   'call.result': { created: 'end', placeholder: 'field.callResult' },
@@ -135,6 +137,70 @@ export function fieldOfSelection(index: DocIndex, selection: Selection | null): 
       };
     case 'peek':
       return { reason: 'reason.peekReadOnly' };
+  }
+}
+
+/**
+ * The comment field of the selection, or why there is none (R-BLK-17): one block's, a header's
+ * diagram's. A diagram without a header has nothing of its own to select: all its blocks stand
+ * for it, unless it is one block, whose comment is its own.
+ */
+export function commentOfSelection(index: DocIndex, selection: Selection | null): FoundField {
+  if (selection === null) {
+    return { reason: 'reason.nothingSelected' };
+  }
+  switch (selection.kind) {
+    case 'blocks': {
+      const ids = selectedBlocks(index, selection);
+      const [only] = ids;
+      if (only === undefined) {
+        return { reason: 'reason.nothingSelected' };
+      }
+      if (ids.length === 1) {
+        return { value: { kind: 'comment', node: only } };
+      }
+      const whole = [...index.diagrams.values()].find(
+        ({ head, body }) =>
+          head === null && body.blocks.length === ids.length && body.blocks[0]?.id === ids[0],
+      );
+      return whole === undefined
+        ? { reason: 'reason.selectOneBlock' }
+        : { value: { kind: 'comment', node: whole.id } };
+    }
+    case 'head':
+      return { value: { kind: 'comment', node: selection.diagram } };
+    case 'branchLabel':
+    case 'missingDefault':
+      return { reason: 'reason.noComment.branch' };
+    case 'fold':
+      return { reason: 'reason.noComment.fold' };
+    case 'peek':
+      return { reason: 'reason.peekReadOnly' };
+  }
+}
+
+/** What `Tab` goes to from a field: a comment's text, or the comment of a text; or `null`. */
+export function pairedField(index: DocIndex, field: EditField): EditField | null {
+  switch (field.kind) {
+    case 'comment':
+      return index.blocks.has(field.node)
+        ? blockField(index, field.node)
+        : { kind: 'head', diagram: field.node };
+    case 'block':
+    case 'call':
+      return { kind: 'comment', node: field.block };
+    case 'head':
+      return { kind: 'comment', node: field.diagram };
+    case 'branchLabel': {
+      // Only the label that stands for the text of its block (a Try's first catch).
+      const block = index.branches.get(field.branch)?.block;
+      return block !== undefined && firstLabelOf(block) === field.branch
+        ? { kind: 'comment', node: block.id }
+        : null;
+    }
+    case 'missingDefault':
+    case 'fold':
+      return null;
   }
 }
 
@@ -273,6 +339,10 @@ export function fieldText(
       }
       return { text: field.part === 'args' ? block.args : block.result };
     }
+    case 'comment': {
+      const node = index.blocks.get(field.node)?.block ?? index.diagrams.get(field.node);
+      return node === undefined ? { reason: 'reason.notFound' } : { text: node.comment ?? '' };
+    }
     case 'fold': {
       const isSite = index.siteFolds.has(field.fold);
       if (!index.folds.has(field.fold) && !isSite) {
@@ -343,6 +413,9 @@ export function writeField(
       return editText(content, { node: field.block, text });
     case 'branchLabel':
       return editText(content, { node: field.branch, text });
+    case 'comment':
+      // An empty comment goes away.
+      return editComment(content, { node: field.node, text });
     case 'fold':
       // An empty name brings the default name back (UX Q4); the region keeps no name.
       return editText(content, { node: field.fold, text });

@@ -1,4 +1,5 @@
 import { withChildSeqs } from '../model/block-kinds';
+import { commentField } from '../model/comment';
 import type { IdGenerator } from '../model/id';
 import { headName, writtenName } from '../model/head';
 import { headKey, methodLike } from '../model/head-names';
@@ -105,8 +106,8 @@ export type PasteDiagramArgs = WithIds & {
 /**
  * Pastes a copied diagram as a new one (R-EDIT-10, UX HC1), placed by `insertDiagramAt` after
  * the diagram holding the selection (UX NP1). A name another header already has gets a number after it (`sort 2`). Calls of the copied diagram to
- * itself call the new one; its other calls are linked as `paste` links them. The set width goes
- * with it (ADR-0065).
+ * itself call the new one; its other calls are linked as `paste` links them. The set width and
+ * the comment go with it (ADR-0065, ADR-0069).
  * Touched: the new diagram.
  */
 export function pasteDiagram(content: Content, args: PasteDiagramArgs): Result {
@@ -120,10 +121,11 @@ export function pasteDiagram(content: Content, args: PasteDiagramArgs): Result {
   const methods: Methods = (called, callArgs) =>
     called === source.id ? { kind: 'local', diagram: id } : others(called, callArgs);
   const head = freeHead(content, source.head);
-  // The set width is content and goes with the copy (ADR-0065).
+  // The set width and the comment are content and go with the copy (ADR-0065, ADR-0069).
   const diagram: Diagram = {
     id,
     head,
+    ...commentField(source),
     ...(source.width === undefined ? {} : { width: source.width }),
     body: renewSeq(source.body, ids, methods),
   };

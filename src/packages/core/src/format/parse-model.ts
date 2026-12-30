@@ -2,6 +2,7 @@
 // The input comes from outside (a file), so it is `unknown` until checked (coding guide 5).
 import type { Locale } from '../i18n/messages';
 import { isLocale } from '../i18n/messages';
+import { commentField } from '../model/comment';
 import {
   checkInvariants,
   isDiagramPosition,
@@ -13,6 +14,7 @@ import type {
   Block,
   Branch,
   CallTarget,
+  Comment,
   Content,
   Diagram,
   FoldMark,
@@ -29,7 +31,7 @@ import { isIdOf } from '../model/id';
 import { maxNesting } from '../model/nesting';
 import { isTextKind } from '../text/syntax';
 import { migrations } from './migrations';
-import { headKinds, headStyles, resultSymbols } from './model-values';
+import { headKinds, headStyles, ifLabelSets, resultSymbols } from './model-values';
 import type { KeptSettings, LoadedDoc } from './model-json';
 import { currentFormatVersion, formatName } from './model-json';
 
@@ -304,6 +306,7 @@ function readSettings(
     'theme',
     'headStyle',
     'locale',
+    'ifLabels',
     'textOutlines',
   ]);
   if (fields === null) {
@@ -319,6 +322,10 @@ function readSettings(
   const headStyle = headStyles.find((style) => style === fields.headStyle);
   if (headStyle === undefined) {
     return fail(reader, 'settings.headStyle', 'is not "shape" or "title"');
+  }
+  const ifLabels = ifLabelSets.find((labels) => labels === fields.ifLabels);
+  if (fields.ifLabels !== undefined && ifLabels === undefined) {
+    return fail(reader, 'settings.ifLabels', 'is not "wahr-falsch"');
   }
   // A file without a locale (written before ADR-0041) is drawn in the opener's language.
   const written =
@@ -336,6 +343,7 @@ function readSettings(
       theme,
       headStyle,
       locale,
+      ...(ifLabels === undefined ? {} : { ifLabels }),
       ...(textOutlines === true ? { textOutlines } : {}),
     },
     kept: {
@@ -353,6 +361,7 @@ function readDiagram(reader: Reader, at: string, value: unknown): Diagram | null
   const fields = readObject(reader, at, value, [
     'id',
     'head',
+    'comment',
     'position',
     'width',
     'body',
@@ -365,6 +374,7 @@ function readDiagram(reader: Reader, at: string, value: unknown): Diagram | null
   // A diagram without a header leaves `head` out (3.3).
   const hasHead = 'head' in fields;
   const head = hasHead ? readHead(reader, `${at}.head`, fields.head) : null;
+  const comment = readComment(reader, at, fields);
   // The automatic width leaves `width` out (ADR-0065).
   const hasWidth = 'width' in fields;
   const width = hasWidth ? readDiagramWidth(reader, `${at}.width`, fields.width) : null;
@@ -377,6 +387,7 @@ function readDiagram(reader: Reader, at: string, value: unknown): Diagram | null
   if (
     id === null ||
     (hasHead && head === null) ||
+    !comment.ok ||
     (hasWidth && width === null) ||
     (hasPosition && position === null) ||
     body === null
@@ -386,6 +397,7 @@ function readDiagram(reader: Reader, at: string, value: unknown): Diagram | null
   return {
     id,
     head,
+    ...commentField(comment),
     ...(position === null ? {} : { position }),
     ...(width === null ? {} : { width }),
     body,
@@ -519,10 +531,33 @@ function readArm(reader: Reader, at: string, value: unknown): Arm | null {
   return { id, label, body };
 }
 
+/** Reads a block: its comment, which every kind may have (ADR-0069), and the rest by its kind. */
 function readBlock(reader: Reader, at: string, value: unknown): Block | null {
   if (!isRecord(value)) {
     return fail(reader, at, 'is not an object');
   }
+  const comment = readComment(reader, at, value);
+  const rest = { ...value };
+  delete rest.comment;
+  const block = readBlockOfKind(reader, at, rest);
+  return !comment.ok || block === null ? null : { ...block, ...commentField(comment) };
+}
+
+/** Reads the optional `comment` of a block or diagram. An empty one is never written (3.3). */
+function readComment(
+  reader: Reader,
+  at: string,
+  fields: Fields,
+): { readonly ok: boolean; readonly comment?: Comment } {
+  const { ok, value } = readOptionalString(reader, at, fields, 'comment');
+  if (value === '') {
+    fail(reader, `${at}.comment`, 'is empty');
+    return { ok: false };
+  }
+  return value === undefined ? { ok } : { ok, comment: value };
+}
+
+function readBlockOfKind(reader: Reader, at: string, value: Fields): Block | null {
   switch (value.kind) {
     case 'process':
     case 'exit': {
@@ -706,7 +741,13 @@ function readTarget(reader: Reader, at: string, value: unknown): CallTarget | nu
 
 /** Reads the view state. Ids may dangle (weak references, 01-model 2); only the form is checked. */
 function readView(reader: Reader, value: unknown): View | null {
-  const fields = readObject(reader, 'view', value, ['folded', 'opened', 'bands', 'resultSymbol']);
+  const fields = readObject(reader, 'view', value, [
+    'folded',
+    'opened',
+    'bands',
+    'comments',
+    'resultSymbol',
+  ]);
   if (fields === null) {
     return null;
   }
@@ -716,10 +757,13 @@ function readView(reader: Reader, value: unknown): View | null {
   const opened = readArray(reader, 'view.opened', fields.opened, (item, at) =>
     readArray(reader, at, item, (id, idAt) => readBlockRef(reader, idAt, id)),
   );
-  const { bands } = fields;
+  const { bands, comments } = fields;
   const resultSymbol = resultSymbols.find((symbol) => symbol === fields.resultSymbol);
   if (typeof bands !== 'boolean') {
     return fail(reader, 'view.bands', 'is not true or false');
+  }
+  if (typeof comments !== 'boolean') {
+    return fail(reader, 'view.comments', 'is not true or false');
   }
   if (resultSymbol === undefined) {
     return fail(reader, 'view.resultSymbol', 'is not "←" or "="');
@@ -728,5 +772,5 @@ function readView(reader: Reader, value: unknown): View | null {
     return null;
   }
   const paths: Path[] = opened;
-  return { folded, opened: paths, bands, resultSymbol };
+  return { folded, opened: paths, bands, comments, resultSymbol };
 }

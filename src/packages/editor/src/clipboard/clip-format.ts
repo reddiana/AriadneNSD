@@ -27,15 +27,22 @@ const indentUnit = '    ';
 /** The line before each branch of a parallel block in copied text: the branches have no label. */
 const parallelMark = '∥';
 
+/** What copied text depends on besides the blocks. */
+export type ClipTextContext = CallTextContext & {
+  /** What starts a comment line in the document's language. Default: `//`. */
+  readonly commentMark?: string;
+};
+
 /**
  * The blocks as indented lines, so they read like pseudocode elsewhere. Control blocks put their
  * text on one line and their blocks below, one level in; If and Case branches get a label line,
  * a parallel block's branches a line `∥`, an endless loop the line "(endless loop)".
  * A Do-While writes its condition after its blocks, as it is drawn. A call block is its line as
  * drawn, `ys ← MergeSort(xs)`, so it needs the document's diagrams and result symbol (`drawn`).
- * Empty blocks are left out.
+ * Empty blocks are left out. A comment is the lines above its block, behind the comment mark of
+ * the document's language (M128).
  */
-export function clipToText(clip: Clip, drawn: CallTextContext): string {
+export function clipToText(clip: Clip, drawn: ClipTextContext): string {
   const locale = drawn.locale;
   const lines: string[] = [];
   const textLines = (text: string, depth: number): void => {
@@ -44,6 +51,9 @@ export function clipToText(clip: Clip, drawn: CallTextContext): string {
     }
   };
   const visit = (block: Block, depth: number): void => {
+    if (block.comment !== undefined) {
+      textLines(commentLines(block.comment, drawn), depth);
+    }
     switch (block.kind) {
       case 'process':
         if (block.text !== '') {
@@ -141,6 +151,15 @@ export function clipToText(clip: Clip, drawn: CallTextContext): string {
   return lines.join('\n');
 }
 
+/** The lines of a comment as code: each behind the comment mark. */
+function commentLines(comment: string, drawn: ClipTextContext): string {
+  const mark = drawn.commentMark ?? '//';
+  return comment
+    .split('\n')
+    .map((line) => (line === '' ? mark : `${mark} ${line}`))
+    .join('\n');
+}
+
 /**
  * The blocks as model JSON: a document whose first diagram, without a header, holds them, in the
  * file format (01-file-format 3), so reading it back goes through the same checks as opening a
@@ -160,14 +179,16 @@ export function clipToJson(clip: Clip, diagrams: ReadonlyMap<Id, Diagram> = new 
 }
 
 /**
- * A copied diagram as indented lines: its header text, then its blocks one level in (UX HC1).
+ * A copied diagram as indented lines: its comment, its header text, then its blocks one level in
+ * (UX HC1).
  */
-export function diagramToText(diagram: Diagram, drawn: CallTextContext): string {
+export function diagramToText(diagram: Diagram, drawn: ClipTextContext): string {
   const body = clipToText(diagram.body, drawn)
     .split('\n')
     .filter((line) => line !== '')
     .map((line) => indentUnit + line);
-  return [diagram.head?.text ?? '', ...body].join('\n');
+  const comment = diagram.comment === undefined ? [] : [commentLines(diagram.comment, drawn)];
+  return [...comment, diagram.head?.text ?? '', ...body].join('\n');
 }
 
 /**

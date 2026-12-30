@@ -137,11 +137,12 @@ export function isDiagramPosition(value: { readonly x: number; readonly y: numbe
   return [value.x, value.y].every((at) => Number.isInteger(at) && at >= 0 && at <= maxDiagramPx);
 }
 
-/** Whether a diagram has neither a header nor content: no header and one empty block. */
-function isBlank(diagram: Diagram): boolean {
+/** Whether a diagram has nothing: no header, no comment and one empty block (invariant 7). */
+export function isBlank(diagram: Diagram): boolean {
   const [only] = diagram.body.blocks;
   return (
     diagram.head === null &&
+    diagram.comment === undefined &&
     diagram.body.blocks.length === 1 &&
     only !== undefined &&
     isEmptyBlock(only)

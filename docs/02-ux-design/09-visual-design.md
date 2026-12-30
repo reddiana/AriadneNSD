@@ -329,6 +329,7 @@ flowchart LR
 | 역할 | 단계 | 글꼴 | 굵기 · 모양 | 색 |
 | --- | --- | --- | --- | --- |
 | 블록 텍스트 | 본문 | 블록 글꼴 | 보통 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#151a22;border:1px solid #8888;vertical-align:-0.1em"></span> `text.primary`, 구문 강조는 `syntax.*` |
+| 주석 | 본문 | 블록 글꼴 | 보통, 기울임, 구문 강조 없음 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#22702a;border:1px solid #8888;vertical-align:-0.1em"></span> `syntax.comment` |
 | 호출 블록 | 본문 | 블록 글꼴 | Method 이름만 굵게(600) | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#151a22;border:1px solid #8888;vertical-align:-0.1em"></span> `text.primary` |
 | 접힌 접기 영역의 이름 | 본문 | 블록 글꼴 | 보통. 이름이 없으면 기울임 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#151a22;border:1px solid #8888;vertical-align:-0.1em"></span> `text.primary` |
 | 분기 라벨 ("참" · "거짓", Case 분기) | 보조 | 블록 글꼴 | 보통 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#4b5567;border:1px solid #8888;vertical-align:-0.1em"></span> `text.secondary` |
@@ -377,6 +378,7 @@ flowchart LR
 | `size.diagram-min-w` | 160px | 다이어그램의 가장 좁은 폭 |
 | `size.title-tag` | 16px | 헤더 모양 "제목처럼"에서 라벨 줄의 높이. 그 아래 이름 줄은 `space.line` |
 | `size.title-gap` | 6px | "제목처럼" 헤더에서 이름 줄과 아랫줄 사이. 헤더의 높이는 16 + 18 + 6 = 40px. 텍스트는 다이어그램의 왼쪽 선에 맞춥니다(`space.pad-x` 없음) |
+| `size.comment-top` | 5px | 블록의 위 끝에서 주석의 첫 줄까지 |
 | `size.call-bar` | 7px | 호출 블록 세로 이중선의 안쪽 거리 |
 | `size.exit-wedge` | 14px | 탈출 블록의 쐐기의 깊이(꼭짓점은 왼쪽 선의 가운데) → [[ux-decisions#XB1. 탈출 블록\|XB1]] |
 | `size.parallel-band` | 18px | 병렬 처리 블록의 아래 띠와 텍스트가 없는 위 띠의 두께, 띠 끝 빗금의 가로 폭 → [[ux-decisions#PB1. 병렬 처리 블록\|PB1]] |
@@ -493,6 +495,7 @@ flowchart LR
 | 영역을 선택하는 중 (`v` `V`) | 선택 테두리는 여러 블록을 선택한 것과 같음. 상태 표시줄 오른쪽에 `-- 영역 --` | 편집 (UI) | `edit.select` | 있음 |
 | 받아들일 수 없는 입력 | 입력 필드의 테두리가 2px <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#b42318;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.error`로 바뀌고, 상태 표시줄에 이유를 적음. 색에만 기대지 않음 | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#b42318;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.error` | 있음 (헤더 이름이 중복될 때만 → [[03-block-rules#Event 헤더]]) |
 | 이름이 중복된 헤더 | 경고 세모(11 × 10px, 1.3px 선)와 "이름 중복"(12px). "제목처럼"은 종류 글자의 오른쪽 8px, "도형"은 이름의 오른쪽 8px. 글이 헤더의 오른쪽 끝을 넘으면 세모만 둔다. 이름이 같은 헤더 모두에 붙이고, 이름을 편집하는 헤더에는 붙이지 않는다. 저장 · 내보내기 · 보기 모드에는 없다 → [[ux-decisions#DN1. 이름이 중복된 헤더의 표시\|DN1]] | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#b42318;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.error` | 있음 ([[03-block-rules#Event 헤더]]) |
+| 주석 보기를 껐을 때 주석이 있는 블록 | 오른쪽 위 18 × 16px 안에 말풍선(11 × 8px, 1px 선, 안은 종이의 색). 헤더에서는 이름 줄과 같은 높이, 헤더 없는 다이어그램은 본문 위. 포인터를 올리면 주석을 곁에 띄운다 | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#22702a;border:1px solid #8888;vertical-align:-0.1em"></span> `syntax.comment` | 있음 ([[03-block-rules#주석]]) |
 | 선택한 것이 없음 | 그림에는 표시가 없음. 캔버스 안쪽의 2px 포커스 테두리는 포커스가 올 때 · 빈 곳을 클릭할 때 · 아무 일도 하지 않은 키를 누를 때 1초 보이고 0.3초에 걸쳐 사라짐. 환경 설정으로 항상 보이게 할 수 있음 → [[ux-decisions#CF2. 캔버스의 포커스는 잠깐 보인다\|CF2]] | 편집 (UI) | `ui.accent` | 있음 |
 | 드래그 중 | 선택 하이라이트를 그리지 않는다(놓거나 취소하면 다시 그림 → [[ux-decisions#DI1. 드롭 표시와 선택\|DI1]]). 드래그하고 있는 블록은 제자리에서 불투명도 40%(툴바의 블록 아이콘을 드래그할 때는 제자리 표시 없음). 커서 곁에 블록의 텍스트 첫 줄(12px, `ui.panel` 배경, 1px `ui.line` 테두리, 반지름 4px) | 편집 | | 있음 |
 | 드롭 위치 | 블록 사이(본문의 맨 앞 · 맨 끝은 본문의 윗선 · 다이어그램의 아랫선)에 4px 가로줄. 밑에 위아래 2px씩의 테두리(8px 줄, 밝은 종이는 흰색, 어두운 종이는 종이 색)를 깐다. 줄은 블록의 양 끝보다 7px 바깥까지 가고, 양 끝에 꼭짓점이 안쪽을 향하는 채운 화살촉(테두리 1.5px) → [[ux-decisions#DI1. 드롭 표시와 선택\|DI1]] | 편집 | <span class="color-chip" style="display:inline-block;width:0.9em;height:0.9em;background:#d0500b;border:1px solid #8888;vertical-align:-0.1em"></span> `edit.drop` | 있음 |

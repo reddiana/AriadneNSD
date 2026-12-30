@@ -123,6 +123,17 @@ export function hitTest(layout: LayoutResult, index: DocIndex, point: Point): Hi
   return inner === null ? null : { kind: 'block', block: inner.id, box: inner.box, isHead: false };
 }
 
+/**
+ * The diagram without a header whose comment, on the paper above its body, holds a point, or
+ * `null`. In a header the comment is the header's (`hitTest`).
+ */
+export function bareCommentAt(layout: LayoutResult, point: Point): Id | null {
+  const node = layout.nodes.find(
+    (each) => each.kind === 'diagramComment' && contains(each.comment.box, point),
+  );
+  return node?.kind === 'diagramComment' ? node.id : null;
+}
+
 /** The selection a click on a hit makes, in the model (`real`). */
 export function selectionOfHit(shown: ShownIndex, real: DocIndex, hit: Hit): Selection | null {
   switch (hit.kind) {

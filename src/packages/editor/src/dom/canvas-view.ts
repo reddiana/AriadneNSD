@@ -60,6 +60,8 @@ export class CanvasView {
   private readonly overlay: SVGSVGElement;
   private readonly inlineEditor: InlineEditor;
   private readonly dragLabel: HTMLDivElement;
+  /** The comment of the balloon mark under the pointer. */
+  private readonly commentTip: HTMLDivElement;
   private readonly drag: CanvasDrag;
   private readonly widthDrag: WidthDrag;
   private readonly moveDrag: MoveDrag;
@@ -87,6 +89,7 @@ export class CanvasView {
   /** The block icon of the context menu that is pointed at (UX CM2). */
   private preview: InsertPreview | null = null;
   private editColors: EditColors = editColorsFor('light');
+  private commentColor = '';
 
   constructor(private readonly options: ViewOptions) {
     const document = options.host.ownerDocument;
@@ -117,6 +120,8 @@ export class CanvasView {
     });
     this.dragLabel = createHtmlElement(document, 'div');
     this.dragLabel.className = 'ans-drag-label ans-is-hidden';
+    this.commentTip = createHtmlElement(document, 'div');
+    this.commentTip.className = 'ans-drag-label ans-comment-tip ans-is-hidden';
     this.stage.append(
       this.documentLayer,
       this.overlay,
@@ -124,7 +129,7 @@ export class CanvasView {
       this.inlineEditor.element,
     );
     this.sizer.append(this.stage);
-    this.canvas.append(this.sizer, this.dragLabel);
+    this.canvas.append(this.sizer, this.dragLabel, this.commentTip);
     options.host.append(this.canvas);
     this.drag = new CanvasDrag({
       canvas: this.canvas,
@@ -185,6 +190,9 @@ export class CanvasView {
       hover: () => this.hover,
       setHover: (block) => {
         this.hover = block;
+      },
+      showComment: (of, clientX, clientY) => {
+        this.showComment(of, clientX, clientY);
       },
     });
     this.setAppearance(options.appearance);
@@ -257,6 +265,8 @@ export class CanvasView {
     style.setProperty('--ans-field-paper', theme.colors.paper);
     style.setProperty('--ans-field-text', theme.colors['text.primary']);
     style.setProperty('--ans-field-muted', theme.colors['text.muted']);
+    this.commentColor = theme.colors['syntax.comment'];
+    style.setProperty('--ans-field-comment', this.commentColor);
     this.canvas.dataset.theme = theme.id;
   }
 
@@ -264,6 +274,7 @@ export class CanvasView {
   setAppearance(appearance: Appearance): void {
     this.canvas.dataset.scheme = appearance.scheme;
     this.dragLabel.style.fontFamily = appearance.uiFont;
+    this.commentTip.style.fontFamily = appearance.uiFont;
   }
 
   /** Device pixels per CSS pixel: browser zoom and display scaling. */
@@ -290,6 +301,22 @@ export class CanvasView {
       },
       { once: true, signal: this.events.signal },
     );
+  }
+
+  /** The comment of a block or diagram beside the pointer, while its mark is under it. */
+  private showComment(of: Id | null, clientX: number, clientY: number): void {
+    const tip = this.commentTip;
+    const node =
+      of === null
+        ? undefined
+        : (this.session.shown().index.blocks.get(of)?.block ??
+          this.session.index().diagrams.get(of));
+    tip.classList.toggle('ans-is-hidden', node?.comment === undefined);
+    if (node?.comment !== undefined) {
+      tip.textContent = node.comment;
+      tip.style.left = `${String(clientX + 14)}px`;
+      tip.style.top = `${String(clientY + 14)}px`;
+    }
   }
 
   private schedule(): void {
@@ -357,6 +384,7 @@ export class CanvasView {
       index: this.session.index(),
       selection: state.selection,
       editing: state.editing?.field ?? null,
+      commentColor: this.commentColor,
       hover: this.hover,
       drop: drag === null ? (mark === null ? null : { mark }) : drag.drop,
       dragged: drag?.source.kind === 'blocks' ? drag.source.blocks : [],
@@ -371,6 +399,9 @@ export class CanvasView {
         label: formatMessage(this.options.locale(), 'mark.sameName'),
       },
     });
+    if (state.layout.hiddenComments.length === 0) {
+      this.showComment(null, 0, 0);
+    }
     if (overlayMarkup !== this.overlayMarkup) {
       this.overlay.replaceChildren(...parseSvgParts(this.overlay.ownerDocument, overlayMarkup));
       this.overlayMarkup = overlayMarkup;

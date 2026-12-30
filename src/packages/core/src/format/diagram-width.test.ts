@@ -10,7 +10,13 @@ const file = (diagram: Record<string, unknown>, version = currentFormatVersion):
   version,
   settings: { textKind: 'plain', theme: 'default', headStyle: 'shape', locale: 'en' },
   diagrams: [diagram],
-  view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+  view: {
+    folded: [],
+    opened: [],
+    bands: true,
+    ...(version < 6 ? {} : { comments: true }),
+    resultSymbol: '←',
+  },
 });
 
 const body = [{ id: 'b1', kind: 'process', text: 'x' }];

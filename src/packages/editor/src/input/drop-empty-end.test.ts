@@ -17,7 +17,7 @@ import { insertDrop, placeAt } from './drop-test-support';
 
 const docOf = (...bodies: ReadonlyArray<ReadonlyArray<Block>>): Doc => ({
   content: contentOf(...bodies),
-  view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+  view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' },
 });
 const newProcess: DragSource = { kind: 'new', blockKind: 'process' };
 const newIf: DragSource = { kind: 'new', blockKind: 'if' };
@@ -117,7 +117,7 @@ describe('the start of a body whose first block is empty (M101 C3)', () => {
   it('T-2490: below the header the empty first block stays and the drop goes before it, unless it is alone', () => {
     const doc: Doc = {
       content: headed(empty('e1'), proc('p1')),
-      view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+      view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' },
     };
     const result = layout(doc);
     const diagram = result.diagrams.find((d) => d.id === 'd1');

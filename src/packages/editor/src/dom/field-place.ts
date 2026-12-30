@@ -1,6 +1,6 @@
 // Where the inline editor stands for each field, and how its text lies in it (03-editor 3.4). The
 // layout says where a text is drawn; the text area covers that text and as little else as it can.
-import type { Box, Id, LayoutResult } from '@ariadne-nsd/core';
+import type { Box, Id, LayoutResult, PlacedComment } from '@ariadne-nsd/core';
 import {
   blockTextPlace,
   branchLabelBox,
@@ -15,9 +15,10 @@ import type { EditField } from '../state/editor-state';
  * How a field is drawn. `cell`: it fills a cell of the block. `aroundText`: a small box around a
  * centered text (UX IE2). `row`: a branch label or the name in a band, lower than a cell's text,
  * so the box is around the text and the row below stays in sight (BUG-52). `title`: the name line
- * of a title header, whose label above stays in sight (BUG-53).
+ * of a title header, whose label above stays in sight (BUG-53). `comment`: the lines of a comment,
+ * above a block's shape or under a header's name.
  */
-export type FieldShape = 'cell' | 'aroundText' | 'row' | 'title';
+export type FieldShape = 'cell' | 'aroundText' | 'row' | 'title' | 'comment';
 
 export type FieldPlace = {
   readonly box: Box;
@@ -33,6 +34,8 @@ export type FieldPlace = {
 export const rowText = { size: fontSizes.secondary, lineHeight: 16, insetX: 4 } as const;
 /** The room around the name in a `title` field. */
 export const titleInset = { x: 4, top: 2, bottom: 4 } as const;
+/** The room around a comment. */
+export const commentInset = { x: 4, y: 2 } as const;
 
 /** The narrowest field of a label, so an empty one still shows where to type. */
 const labelMinWidth = 60;
@@ -59,7 +62,7 @@ export function fieldPlace(layout: LayoutResult, field: EditField): FieldPlace |
   switch (field.kind) {
     case 'block': {
       const node = layout.nodes.find((n) => n.kind !== 'missingDefault' && n.id === field.block);
-      if (node === undefined || node.kind === 'missingDefault') {
+      if (node === undefined || node.kind === 'missingDefault' || node.kind === 'diagramComment') {
         return null;
       }
       // Where the text is follows from the kind's shape: the layout says (`blockTextPlace`).
@@ -85,7 +88,13 @@ export function fieldPlace(layout: LayoutResult, field: EditField): FieldPlace |
     }
     case 'head': {
       const node = layout.nodes.find((n) => n.kind === 'diagramHead' && n.id === field.diagram);
-      return node?.kind === 'diagramHead' ? headPlace(node.box, node.style) : null;
+      return node?.kind === 'diagramHead'
+        ? headPlace(node.box, node.style, node.comment?.box.height ?? 0)
+        : null;
+    }
+    case 'comment': {
+      const comment = layout.comments.get(field.node);
+      return comment === undefined ? null : commentPlace(comment);
     }
     case 'call': {
       const node = layout.nodes.find(
@@ -173,14 +182,32 @@ function bandPlace(band: Box): FieldPlace {
   };
 }
 
+/** The lines of a comment, to the end of its block or header. */
+function commentPlace({ box, at }: PlacedComment): FieldPlace {
+  const x = at.x - commentInset.x;
+  const height = box.y + box.height - at.y;
+  return {
+    box: {
+      x,
+      y: at.y - commentInset.y,
+      width: Math.max(0, box.x + box.width - labelMargin - x),
+      height: height + 2 * commentInset.y,
+    },
+    shape: 'comment',
+    align: 'left',
+    cell: null,
+    lineCount: null,
+  };
+}
+
 /**
- * Where a header's text is. A title header writes its name at the diagram's left edge under the
+ * Where a header's text is, above its comment. A title header writes its name at the diagram's left edge under the
  * label; a hat or arch writes it under the curve (02-layout 1.5).
  */
-function headPlace(head: Box, style: 'shape' | 'title'): FieldPlace {
+function headPlace(head: Box, style: 'shape' | 'title', commentHeight: number): FieldPlace {
   if (style === 'title') {
     const tag = geometry['size.title-tag'];
-    const textHeight = head.height - tag - geometry['size.title-gap'];
+    const textHeight = head.height - tag - geometry['size.title-gap'] - commentHeight;
     return {
       box: {
         x: head.x - titleInset.x,
@@ -195,5 +222,23 @@ function headPlace(head: Box, style: 'shape' | 'title'): FieldPlace {
     };
   }
   const hat = geometry['size.hat'];
+  if (commentHeight > 0) {
+    // Only around the name, so the comment under it stays in sight.
+    const padX = geometry['space.pad-x'];
+    const padY = geometry['space.pad-y'];
+    const x = head.x + padX - titleInset.x;
+    return {
+      box: {
+        x,
+        y: head.y + hat + padY - titleInset.top,
+        width: Math.max(0, head.x + head.width - labelMargin - x),
+        height: head.height - hat - 2 * padY - commentHeight + titleInset.top + titleInset.bottom,
+      },
+      shape: 'title',
+      align: 'left',
+      cell: null,
+      lineCount: null,
+    };
+  }
   return cellPlace({ ...head, y: head.y + hat, height: head.height - hat });
 }

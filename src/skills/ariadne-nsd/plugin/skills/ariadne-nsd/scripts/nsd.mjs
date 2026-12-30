@@ -1636,9 +1636,12 @@ function emptyBlock(ids) {
 		text: ""
 	};
 }
-/** Whether a block is an empty block: a process block with no text (01-model 1.4). */
+/**
+* Whether a block is an empty block: a process block with no text and no comment (01-model 1.4).
+* An empty block gives way to what is put on it, so one with a comment is not empty.
+*/
 function isEmptyBlock(block) {
-	return block.kind === "process" && block.text === "";
+	return block.kind === "process" && block.text === "" && block.comment === void 0;
 }
 /** A sequence of one new empty block. */
 function emptySeq(ids) {
@@ -1811,6 +1814,10 @@ function groupOfKind(kind) {
 /** Whether a kind's blocks hold other blocks: a loop or branching kind. */
 function isControlKind(kind) {
 	return groupOfKind(kind) !== "leaf";
+}
+/** Whether a block holds other blocks. */
+function isControlBlock(block) {
+	return isControlKind(block.kind);
 }
 /** Whether a block has a text of its own. */
 function hasText(block) {
@@ -2643,6 +2650,7 @@ var geometry = {
 	"size.label-room": 18,
 	"size.label-inset": 6,
 	"size.call-bar": 7,
+	"size.comment-top": 5,
 	"size.hat": 16,
 	"size.hat-w": 110,
 	"size.hat-room": 24,
@@ -2888,6 +2896,26 @@ var foldExtraHeight = geometry["size.fold-extra-h"];
 var nestGap = geometry["size.nest-gap"];
 var nestInset = geometry["size.nest-inset"];
 var peekInset = geometry["size.peek-inset"];
+var commentTop = geometry["size.comment-top"];
+/**
+* The height of a comment's strip. Below the text comes the padding of the shape, except where
+* the shape starts with a line right away: a Do-While's body, an opened call's frame.
+*/
+function commentHeight(block, shape, text) {
+	const height = commentTop + text.height;
+	switch (block.kind) {
+		case "call": return shape.kind === "peek" ? height + commentTop : height;
+		case "while":
+		case "doWhile": return conditionSide[block.kind] === "bottom" ? height + commentTop : height;
+		case "process":
+		case "exit":
+		case "if":
+		case "case":
+		case "endless":
+		case "parallel":
+		case "try": return height;
+	}
+}
 var noInsets = {
 	left: 0,
 	right: 0,
@@ -2976,7 +3004,7 @@ function layout(doc) {
 	const arrangement = doc.content.diagrams.some((d) => d.position !== void 0) ? arrangeByHand(measuredDiagrams) : arrange(measuredDiagrams);
 	const placed = [];
 	for (const { measure, x, y } of arrangement.placed) {
-		const { diagram, width, headHeight, bodyHeight, headText } = measure;
+		const { diagram, width, headHeight, bodyHeight, headText, commentText } = measure;
 		const box = {
 			x: paper + x,
 			y: paper + y,
@@ -2984,6 +3012,13 @@ function layout(doc) {
 			height: headHeight + bodyHeight
 		};
 		let head = null;
+		const comment = placeDiagramComment(context, measure, box, headStyle);
+		if (diagram.comment !== void 0 && commentText === null) context.hiddenComments.push(diagram.id);
+		if (diagram.head === null && comment !== null) context.nodes.push({
+			kind: "diagramComment",
+			id: diagram.id,
+			comment
+		});
 		if (diagram.head !== null && headText !== null) {
 			head = {
 				x: box.x,
@@ -2998,7 +3033,8 @@ function layout(doc) {
 				label: headLabel(context.locale, diagram.head.kind),
 				style: headStyle,
 				box: head,
-				text: placedText(headText)
+				text: placedText(headText),
+				...comment === null ? {} : { comment }
 			});
 			context.regions.push({
 				kind: "diagramHead",
@@ -3027,8 +3063,37 @@ function layout(doc) {
 		diagrams: placed,
 		boxes: context.boxes,
 		regions: context.regions,
+		comments: context.comments,
+		hiddenComments: context.hiddenComments,
 		nodes: context.nodes
 	};
+}
+/**
+* Places the comment of a diagram (ADR-0069): at the bottom of the header, under the name, or
+* above the body when there is no header. A header like a title and a diagram without one have it
+* on the paper, in line with the diagram's left edge.
+*/
+function placeDiagramComment(context, measure, box, headStyle) {
+	const { diagram, commentText, headHeight } = measure;
+	if (commentText === null) return null;
+	const isOnPaper = diagram.head === null || headStyle === "title";
+	const below = isOnPaper ? geometry["size.title-gap"] : padY$1;
+	const y = box.y + headHeight - below - commentText.height;
+	const comment = {
+		box: {
+			x: box.x,
+			y,
+			width: box.width,
+			height: commentText.height
+		},
+		at: {
+			x: isOnPaper ? box.x : box.x + padX$1,
+			y
+		},
+		text: placedText(commentText)
+	};
+	context.comments.set(diagram.id, comment);
+	return comment;
 }
 function contextOf(doc) {
 	const diagrams = new Map(doc.content.diagrams.map((diagram) => [diagram.id, diagram]));
@@ -3047,7 +3112,11 @@ function contextOf(doc) {
 		boxes: /* @__PURE__ */ new Map(),
 		regions: [],
 		nodes: [],
-		probes: /* @__PURE__ */ new Map()
+		probes: /* @__PURE__ */ new Map(),
+		isCommentShown: doc.view.comments,
+		commentTexts: /* @__PURE__ */ new Map(),
+		comments: /* @__PURE__ */ new Map(),
+		hiddenComments: []
 	};
 }
 function callsOf(diagrams) {
@@ -3078,32 +3147,41 @@ function measureDiagram(context, diagram, headStyle) {
 function measureDiagramAt(context, diagram, headStyle, cap) {
 	const body = measureSeq(context, diagram.body, topLevel, noInsets, cap);
 	let width = Math.max(body.width, diagramMinWidth);
-	if (diagram.head === null) return {
-		diagram,
-		width,
-		headHeight: 0,
-		bodyHeight: body.height,
-		headText: null
-	};
+	const commentRoom = diagram.head === null || headStyle === "title" ? 0 : 2 * padX$1;
+	const commentText = diagram.comment === void 0 || !context.isCommentShown ? null : measureText(diagram.comment, fontSizes.body, cap - commentRoom);
+	const commentLines = commentText?.height ?? 0;
+	if (commentText !== null) width = Math.max(width, commentText.width + commentRoom);
+	if (diagram.head === null) {
+		const headHeight = commentText === null ? 0 : commentLines + geometry["size.title-gap"];
+		return {
+			diagram,
+			width,
+			headHeight,
+			bodyHeight: body.height,
+			headText: null,
+			commentText
+		};
+	}
 	let headHeight;
 	let text;
 	if (headStyle === "title") {
 		text = measureText(diagram.head.text, fontSizes.body, cap);
 		const label = measureLine(headLabel(context.locale, diagram.head.kind), fontSizes.secondary);
 		width = Math.max(width, text.width, label);
-		headHeight = geometry["size.title-tag"] + text.height + geometry["size.title-gap"];
+		headHeight = geometry["size.title-tag"] + text.height + commentLines + geometry["size.title-gap"];
 	} else {
 		const room = 2 * padX$1 + geometry["size.hat-room"];
 		text = measureText(diagram.head.text, fontSizes.body, cap - room);
 		width = Math.max(width, text.width + room);
-		headHeight = geometry["size.hat"] + text.height + 2 * padY$1;
+		headHeight = geometry["size.hat"] + text.height + commentLines + 2 * padY$1;
 	}
 	return {
 		diagram,
 		width,
 		headHeight,
 		bodyHeight: body.height,
-		headText: text
+		headText: text,
+		commentText
 	};
 }
 /** The small label above a header drawn like a title, in the drawing language (ADR-0041). */
@@ -3422,8 +3500,24 @@ function oneLine(text) {
 	return text.replace(/\r\n|\r|\n/g, " ");
 }
 function measureBlock(context, block, at, insets, cap) {
-	const measure = measureBlockOnce(context, block, at, insets, cap);
-	context.measures.set(screenId(at.prefix, block.id), measure);
+	const id = screenId(at.prefix, block.id);
+	const shape = measureBlockOnce(context, block, at, insets, cap);
+	let measure = shape;
+	if (block.comment !== void 0 && context.isCommentShown) {
+		const room = 2 * padX$1 + (block.kind === "call" ? 2 * callBar$1 : 0);
+		const text = measureText(block.comment, fontSizes.body, cap - room);
+		const height = commentHeight(block, shape, text);
+		context.commentTexts.set(id, {
+			text,
+			height
+		});
+		measure = {
+			...shape,
+			width: Math.max(shape.width, text.width + room),
+			height: height + shape.height
+		};
+	}
+	context.measures.set(id, measure);
 	return measure;
 }
 function measureBlockOnce(context, block, at, insets, cap) {
@@ -3911,6 +4005,44 @@ function innerOwners(block) {
 function placeBlock(context, block, box, at, isEmptyBranch, insets) {
 	const id = screenId(at.prefix, block.id);
 	context.boxes.set(id, box);
+	const measuredComment = context.commentTexts.get(id);
+	if (measuredComment === void 0) {
+		if (block.comment !== void 0) context.hiddenComments.push(id);
+		placeShape(context, block, box, at, isEmptyBranch, insets);
+		return;
+	}
+	const strip = {
+		...box,
+		height: measuredComment.height
+	};
+	const textX = padX$1 + (measured(context, id).kind === "call" ? callBar$1 : 0);
+	context.comments.set(id, {
+		box: strip,
+		at: {
+			x: box.x + textX,
+			y: box.y + commentTop
+		},
+		text: placedText(measuredComment.text)
+	});
+	placeShape(context, block, {
+		...box,
+		y: box.y + strip.height,
+		height: box.height - strip.height
+	}, at, isEmptyBranch, insets);
+	context.regions.push({
+		kind: isControlBlock(block) ? "head" : "block",
+		blockId: id,
+		box: strip
+	});
+}
+/** The comment part of a block's node, when its comment is drawn. */
+function commentOf(context, id) {
+	const comment = context.comments.get(id);
+	return comment === void 0 ? {} : { comment };
+}
+/** Places a block's own shape: the whole block, or what is below its comment. */
+function placeShape(context, block, box, at, isEmptyBranch, insets) {
+	const id = screenId(at.prefix, block.id);
 	const measure = measured(context, id);
 	switch (block.kind) {
 		case "process":
@@ -3920,7 +4052,8 @@ function placeBlock(context, block, box, at, isEmptyBranch, insets) {
 					id,
 					box,
 					text: placedText(measure.text),
-					isEmptyBranch
+					isEmptyBranch,
+					...commentOf(context, id)
 				});
 				context.regions.push({
 					kind: "block",
@@ -3938,7 +4071,8 @@ function placeBlock(context, block, box, at, isEmptyBranch, insets) {
 					before: measure.before,
 					name: measure.name,
 					after: measure.after,
-					...measure.lines === void 0 ? {} : { lines: measure.lines }
+					...measure.lines === void 0 ? {} : { lines: measure.lines },
+					...commentOf(context, id)
 				});
 				context.regions.push({
 					kind: "block",
@@ -3957,7 +4091,8 @@ function placeBlock(context, block, box, at, isEmptyBranch, insets) {
 					kind: "exit",
 					id,
 					box,
-					text: placedText(measure.text)
+					text: placedText(measure.text),
+					...commentOf(context, id)
 				});
 				context.regions.push({
 					kind: "block",
@@ -4009,7 +4144,8 @@ function placePeek(context, id, box, measure) {
 		band: bandBox,
 		before: measure.before,
 		name: measure.name,
-		after: measure.after
+		after: measure.after,
+		...commentOf(context, id)
 	});
 }
 function placedText(text) {
@@ -4057,7 +4193,8 @@ function placeLoop(context, block, box, measure, at, insets) {
 		loop: block.kind,
 		box,
 		head,
-		text: placedText(measure.text)
+		text: placedText(measure.text),
+		...commentOf(context, id)
 	});
 	context.regions.push({
 		kind: "head",
@@ -4080,7 +4217,8 @@ function placeEndless(context, block, box, at, insets) {
 	context.nodes.push({
 		kind: "endless",
 		id,
-		box
+		box,
+		...commentOf(context, id)
 	});
 	const bottom = box.y + box.height - loopStrip;
 	context.regions.push({
@@ -4146,14 +4284,15 @@ function placeTry(context, block, box, measure, at, insets) {
 			key: "f"
 		}]
 	];
-	const extra = box.height - measure.height;
+	const extra = box.height - sum(measure.bandHeights) - sum(measure.bodyHeights);
 	const bands = [];
 	context.nodes.push({
 		kind: "try",
 		id,
 		box,
 		strip,
-		bands
+		bands,
+		...commentOf(context, id)
 	});
 	let y = box.y;
 	bodies.forEach((body, index) => {
@@ -4252,7 +4391,8 @@ function placeParallel(context, block, box, measure, at, insets) {
 		top,
 		bottom,
 		text: placedText(measure.text),
-		columns
+		columns,
+		...commentOf(context, id)
 	});
 	columns.forEach((column, index) => {
 		const above = {
@@ -4351,7 +4491,8 @@ function placeIf(context, block, box, measure, at, insets) {
 		text: placedText(measure.text),
 		splitX: noBox.x,
 		yes,
-		no
+		no,
+		...commentOf(context, id)
 	});
 	context.regions.push({
 		kind: "head",
@@ -4414,7 +4555,8 @@ function placeCase(context, block, box, measure, at, insets) {
 		box,
 		head,
 		text: placedText(measure.text),
-		columns
+		columns,
+		...commentOf(context, id)
 	});
 	context.regions.push({
 		kind: "head",
@@ -4553,12 +4695,15 @@ function paint(ctx, node) {
 	const colors = ctx.colors;
 	switch (node.kind) {
 		case "process":
-			rect(ctx, node.id, node.box, colors["block.process"]);
+			blockRect(ctx, node, node.box, colors["block.process"]);
 			blockText(ctx, node.id, node.text, node.box.x + padX, node.box.y + padY, ctx.colors["text.primary"]);
 			if (node.isEmptyBranch) emptyMark(ctx, node.id, node.box);
 			return;
 		case "diagramHead":
 			diagramHead(ctx, node);
+			return;
+		case "diagramComment":
+			commentText(ctx, node.id, node.comment);
 			return;
 		case "missingDefault":
 			rect(ctx, node.caseId, node.box, colors["block.process"]);
@@ -4568,11 +4713,11 @@ function paint(ctx, node) {
 			call(ctx, node);
 			return;
 		case "loop":
-			rect(ctx, node.id, node.box, colors["block.loop"]);
+			blockRect(ctx, node, node.box, colors["block.loop"]);
 			blockText(ctx, node.id, node.text, node.head.x + padX, node.head.y + padY, ctx.colors["text.primary"]);
 			return;
 		case "endless":
-			rect(ctx, node.id, node.box, colors["block.loop"]);
+			blockRect(ctx, node, node.box, colors["block.loop"]);
 			return;
 		case "try":
 			tryBlock(ctx, node);
@@ -4609,7 +4754,7 @@ function paint(ctx, node) {
 * words `try`, `catch` and `finally` are bold and always English; a catch's label is regular.
 */
 function tryBlock(ctx, node) {
-	rect(ctx, node.id, node.box, ctx.colors["block.try"]);
+	blockRect(ctx, node, node.box, ctx.colors["block.try"]);
 	for (const item of node.bands) {
 		const label = item.label.lines[0] ?? "";
 		const runs = [{
@@ -4754,6 +4899,10 @@ function foldFrame(ctx, node) {
 function peek(ctx, node) {
 	const colors = ctx.colors;
 	const { box, band: bandBox } = node;
+	if (node.comment !== void 0) {
+		rect(ctx, node.id, node.comment.box, colors["block.call"]);
+		commentText(ctx, node.id, node.comment);
+	}
 	ctx.elements.push({
 		kind: "rect",
 		blockId: node.id,
@@ -4844,6 +4993,7 @@ function diagramHead(ctx, node) {
 				halo: null
 			});
 		});
+		if (node.comment !== void 0) commentText(ctx, node.id, node.comment);
 		polyline(ctx, node.id, [[x, y + h], [x + w, y + h]]);
 		return;
 	}
@@ -4880,6 +5030,7 @@ function diagramHead(ctx, node) {
 		...ctx,
 		textKind: "plain"
 	}, node.id, node.text, x + padX, top + padY, colors["text.primary"]);
+	if (node.comment !== void 0) commentText(ctx, node.id, node.comment);
 }
 /** The Event hat: a bump `min(size.hat-w, 45%)` wide on the left, then the flat top. */
 function hatSegments(x, y, w, h, top) {
@@ -4912,11 +5063,12 @@ function hatSegments(x, y, w, h, top) {
 function call(ctx, node) {
 	const colors = ctx.colors;
 	const { box } = node;
-	rect(ctx, node.id, box, colors["block.call"]);
+	blockRect(ctx, node, box, colors["block.call"]);
+	const top = node.comment?.box.y ?? box.y;
 	for (const x of [box.x + callBar, box.x + box.width - callBar]) ctx.elements.push({
 		kind: "polyline",
 		blockId: node.id,
-		points: [[x, box.y], [x, box.y + box.height]],
+		points: [[x, top], [x, box.y + box.height]],
 		stroke: colors["line.structure"],
 		strokeWidth: structureWidth,
 		dash: null,
@@ -4954,7 +5106,7 @@ function call(ctx, node) {
 /** An exit block (UX XB1): the box, a wedge whose tip is on the left edge, the text after it. */
 function exit(ctx, node) {
 	const { box } = node;
-	rect(ctx, node.id, box, ctx.colors["block.process"]);
+	blockRect(ctx, node, box, ctx.colors["block.process"]);
 	const wedge = Math.min(exitWedge, box.width);
 	polyline(ctx, node.id, [
 		[box.x + wedge, box.y],
@@ -4969,7 +5121,7 @@ function exit(ctx, node) {
 */
 function parallel(ctx, node) {
 	const { box, top, bottom } = node;
-	rect(ctx, node.id, box, ctx.colors["block.loop"]);
+	blockRect(ctx, node, box, ctx.colors["block.loop"]);
 	const cut = Math.min(parallelBand, box.width / 2);
 	const right = box.x + box.width;
 	const end = box.y + box.height;
@@ -4996,7 +5148,7 @@ function parallel(ctx, node) {
 function ifHead(ctx, node) {
 	const colors = ctx.colors;
 	const { head } = node;
-	rect(ctx, node.id, head, colors["block.branch"]);
+	blockRect(ctx, node, head, colors["block.branch"]);
 	polyline(ctx, node.id, [
 		[head.x, head.y],
 		[node.splitX, head.y + head.height],
@@ -5011,7 +5163,7 @@ function caseHead(ctx, node) {
 	const { head, columns } = node;
 	const defaultX = columns[columns.length - 1]?.label.column.x ?? head.x;
 	const bottom = head.y + head.height;
-	rect(ctx, node.id, head, colors["block.branch"]);
+	blockRect(ctx, node, head, colors["block.branch"]);
 	if (defaultX === head.x) polyline(ctx, node.id, [[head.x + head.width, head.y], [head.x, bottom]]);
 	else {
 		polyline(ctx, node.id, [
@@ -5109,6 +5261,46 @@ function emptyMark(ctx, blockId, box) {
 		strokeWidth: emptyStrokeWidth,
 		dash: null,
 		isRoundCap: true
+	});
+}
+/**
+* The filled box of a block's shape, or of its header. With a comment the box starts at the
+* comment's top, so no line runs between the comment and the shape below it (ADR-0069).
+*/
+function blockRect(ctx, node, box, fill) {
+	const { comment } = node;
+	if (comment === void 0) {
+		rect(ctx, node.id, box, fill);
+		return;
+	}
+	const top = comment.box.y;
+	rect(ctx, node.id, {
+		...box,
+		y: top,
+		height: box.y + box.height - top
+	}, fill);
+	commentText(ctx, node.id, comment);
+}
+/** The lines of a comment: slanted, in the color of comments, not highlighted (ADR-0069). */
+function commentText(ctx, blockId, comment) {
+	const { x, y } = comment.at;
+	comment.text.lines.forEach((text, index) => {
+		if (text === "") return;
+		ctx.elements.push({
+			kind: "text",
+			blockId,
+			x,
+			y: baseline(y, index),
+			anchor: "start",
+			fontSize: fontSizes.body,
+			fill: ctx.colors["syntax.comment"],
+			runs: [{
+				text,
+				weight: 400,
+				isItalic: true
+			}],
+			halo: null
+		});
 	});
 }
 function rect(ctx, blockId, box, fill) {
@@ -5679,10 +5871,10 @@ function isDiagramWidth(value) {
 function isDiagramPosition(value) {
 	return [value.x, value.y].every((at) => Number.isInteger(at) && at >= 0 && at <= 1e6);
 }
-/** Whether a diagram has neither a header nor content: no header and one empty block. */
+/** Whether a diagram has nothing: no header, no comment and one empty block (invariant 7). */
 function isBlank(diagram) {
 	const [only] = diagram.body.blocks;
-	return diagram.head === null && diagram.body.blocks.length === 1 && only !== void 0 && isEmptyBlock(only);
+	return diagram.head === null && diagram.comment === void 0 && diagram.body.blocks.length === 1 && only !== void 0 && isEmptyBlock(only);
 }
 function checkFolds(seq, owner, report) {
 	const position = new Map(seq.blocks.map((block, index) => [block.id, index]));
@@ -5736,6 +5928,9 @@ function textSize(text) {
 }
 /** A block's own size: itself and the text drawn in it, without the blocks inside. */
 function ownSize(block, heads) {
+	return shapeSize(block, heads) + textSize(block.comment);
+}
+function shapeSize(block, heads) {
 	if (block.kind === "call") {
 		const { target } = block;
 		return 1 + textSize(target.kind === "local" ? heads.get(target.diagram)?.head?.text : target.name) + textSize(block.args) + textSize(block.result);
@@ -5760,7 +5955,7 @@ function headsOf(content) {
 /** What the content draws with every call block closed (see `maxDrawnSize` for the unit). */
 function contentSize(content) {
 	const heads = headsOf(content);
-	return content.diagrams.reduce((size, diagram) => size + 1 + textSize(diagram.head?.text) + seqSize(diagram.body, heads), 0);
+	return content.diagrams.reduce((size, diagram) => size + 1 + textSize(diagram.head?.text) + textSize(diagram.comment) + seqSize(diagram.body, heads), 0);
 }
 /**
 * Whether the opened call blocks stay within the limits: all that is drawn with them within
@@ -5837,6 +6032,14 @@ function siteRegions(method, outermost, via, heads) {
 		size
 	};
 }
+// ../../packages/core/src/model/comment.ts
+/**
+* The comment of a block or diagram as a field to spread into another object, nothing when it has
+* none: a block that turns into another kind keeps its comment.
+*/
+function commentField(of) {
+	return of.comment === void 0 ? {} : { comment: of.comment };
+}
 // ../../packages/core/src/format/model-json.ts
 /** The value of the `format` field. */
 var formatName = "ariadne-nsd";
@@ -5855,12 +6058,13 @@ function modelJson(doc, kept) {
 	const locale = kept.locale?.drawnIn === settings.locale ? kept.locale.written : settings.locale;
 	return {
 		format: formatName,
-		version: 5,
+		version: 6,
 		settings: {
 			textKind,
 			theme: settings.theme,
 			headStyle: settings.headStyle,
 			locale,
+			...settings.ifLabels === void 0 ? {} : { ifLabels: settings.ifLabels },
 			...settings.textOutlines === true ? { textOutlines: true } : {}
 		},
 		diagrams: doc.content.diagrams.map(diagramJson),
@@ -5874,6 +6078,7 @@ function diagramJson(diagram) {
 			kind: diagram.head.kind,
 			text: diagram.head.text
 		} },
+		...commentField(diagram),
 		...diagram.position === void 0 ? {} : { position: {
 			x: diagram.position.x,
 			y: diagram.position.y
@@ -5920,29 +6125,27 @@ function armJson(arm) {
 		...seqJson(arm.body)
 	};
 }
+/** Every kind starts with `id`, `kind` and its comment, left out without one (ADR-0069). */
 function blockJson(block) {
+	return {
+		id: block.id,
+		kind: block.kind,
+		...commentField(block),
+		...blockFields(block)
+	};
+}
+/** The fields of a block's own kind. */
+function blockFields(block) {
 	switch (block.kind) {
 		case "process":
-		case "exit": return {
-			id: block.id,
-			kind: block.kind,
-			text: block.text
-		};
-		case "endless": return {
-			id: block.id,
-			kind: block.kind,
-			...seqJson(block.body)
-		};
+		case "exit": return { text: block.text };
+		case "endless": return seqJson(block.body);
 		case "try": return {
-			id: block.id,
-			kind: block.kind,
 			...seqJson(block.body),
 			catches: block.catches.map(armJson),
 			...block.finally === null ? {} : { finally: branchJson(block.finally) }
 		};
 		case "parallel": return {
-			id: block.id,
-			kind: block.kind,
 			text: block.text,
 			branches: block.branches.map((branch) => ({
 				id: branch.id,
@@ -5950,33 +6153,25 @@ function blockJson(block) {
 			}))
 		};
 		case "if": return {
-			id: block.id,
-			kind: block.kind,
 			text: block.text,
 			yes: branchJson(block.yes),
 			no: branchJson(block.no)
 		};
 		case "case": return {
-			id: block.id,
-			kind: block.kind,
 			text: block.text,
 			arms: block.arms.map(armJson),
 			...block.otherwise === null ? {} : { otherwise: branchJson(block.otherwise) }
 		};
 		case "while":
 		case "doWhile": return {
-			id: block.id,
-			kind: block.kind,
 			text: block.text,
 			...seqJson(block.body)
 		};
-		case "call": return callJson(block);
+		case "call": return callFields(block);
 	}
 }
-function callJson(call) {
+function callFields(call) {
 	return {
-		id: call.id,
-		kind: call.kind,
 		target: targetJson(call.target),
 		args: call.args,
 		result: call.result,
@@ -6002,6 +6197,7 @@ function viewJson(doc) {
 		folded: [...content.diagrams.flatMap((diagram) => [...seqFoldableIds(diagram.body, true)]).filter((id) => folded.has(id)), ...siteFoldedEntries(doc)],
 		opened: existingPaths(content, view.opened),
 		bands: view.bands,
+		comments: view.comments,
 		resultSymbol: view.resultSymbol
 	};
 }
@@ -6028,6 +6224,21 @@ function withVersion(json, version) {
 	} : json;
 }
 /**
+* Sets `view.comments` to `true` (version 6, ADR-0069): what a file shows does not change, as none
+* of its blocks has a comment. A view that is not an object is left for the reader to refuse.
+*/
+function withCommentsShown(json) {
+	if (typeof json !== "object" || json === null || !("view" in json)) return json;
+	const { view } = json;
+	return typeof view === "object" && view !== null && !Array.isArray(view) ? {
+		...json,
+		view: {
+			comments: true,
+			...view
+		}
+	} : json;
+}
+/**
 * Migrations by the version they read: the entry for `n` turns version `n` into `n + 1`.
 * Opening applies them in order up to the current version. Version 1 is the first version.
 * Version 0 (the prototype) is never migrated (ADR-0035).
@@ -6036,7 +6247,8 @@ var migrations = /* @__PURE__ */ new Map([
 	[1, (json) => withVersion(forToWhile(json), 2)],
 	[2, (json) => withVersion(json, 3)],
 	[3, (json) => withVersion(json, 4)],
-	[4, (json) => withVersion(json, 5)]
+	[4, (json) => withVersion(json, 5)],
+	[5, (json) => withVersion(withCommentsShown(json), 6)]
 ]);
 // ../../packages/core/src/format/model-values.ts
 var headKindSet = {
@@ -6047,6 +6259,7 @@ var headStyleSet = {
 	title: true,
 	shape: true
 };
+var ifLabelsSet = { "wahr-falsch": true };
 var resultSymbolSet = {
 	"←": true,
 	"=": true
@@ -6059,6 +6272,8 @@ var callTargetKindSet = {
 var headKinds = Object.keys(headKindSet);
 /** How headers are drawn (`settings.headStyle`). */
 var headStyles = Object.keys(headStyleSet);
+/** The words on the branches of an If other than those of the locale (`settings.ifLabels`). */
+var ifLabelSets = Object.keys(ifLabelsSet);
 /** The symbol between a call's result and the call (`view.resultSymbol`). */
 var resultSymbols = Object.keys(resultSymbolSet);
 Object.keys(callTargetKindSet);
@@ -6091,10 +6306,10 @@ function parseModel(value, options = {}) {
 	const { version } = value;
 	if (!Number.isInteger(version) || typeof version !== "number" || version < 0) return openFailure("damaged", "\"version\" is not a whole number");
 	if (version === 0) return openFailure("prototype", "version 0 is the prototype format (ADR-0035)");
-	if (version > 5) return openFailure("newerVersion", `version ${String(version)} is newer than ${String(5)}`);
+	if (version > 6) return openFailure("newerVersion", `version ${String(version)} is newer than ${String(6)}`);
 	if (isNestedTooDeep(value)) return openFailure("damaged", `the blocks nest deeper than ${String(200)}`);
 	let migrated = value;
-	for (let from = version; from < 5; from += 1) {
+	for (let from = version; from < 6; from += 1) {
 		const migrate = migrations.get(from);
 		if (migrate === void 0) return openFailure("damaged", `no migration from version ${String(from)}`);
 		migrated = migrate(migrated);
@@ -6221,6 +6436,7 @@ function readSettings(reader, value) {
 		"theme",
 		"headStyle",
 		"locale",
+		"ifLabels",
 		"textOutlines"
 	]);
 	if (fields === null) return null;
@@ -6230,6 +6446,8 @@ function readSettings(reader, value) {
 	const theme = readString(reader, "settings.theme", fields.theme);
 	const headStyle = headStyles.find((style) => style === fields.headStyle);
 	if (headStyle === void 0) return fail$1(reader, "settings.headStyle", "is not \"shape\" or \"title\"");
+	const ifLabels = ifLabelSets.find((labels) => labels === fields.ifLabels);
+	if (fields.ifLabels !== void 0 && ifLabels === void 0) return fail$1(reader, "settings.ifLabels", "is not \"wahr-falsch\"");
 	const written = "locale" in fields ? readString(reader, "settings.locale", fields.locale) : reader.locale;
 	if (textKind === null || theme === null || written === null) return null;
 	const locale = knownLocale(written) ?? reader.locale;
@@ -6240,6 +6458,7 @@ function readSettings(reader, value) {
 			theme,
 			headStyle,
 			locale,
+			...ifLabels === void 0 ? {} : { ifLabels },
 			...textOutlines === true ? { textOutlines } : {}
 		},
 		kept: {
@@ -6258,6 +6477,7 @@ function readDiagram(reader, at, value) {
 	const fields = readObject(reader, at, value, [
 		"id",
 		"head",
+		"comment",
 		"position",
 		"width",
 		"body",
@@ -6267,15 +6487,17 @@ function readDiagram(reader, at, value) {
 	const id = readId(reader, `${at}.id`, fields.id, "d");
 	const hasHead = "head" in fields;
 	const head = hasHead ? readHead(reader, `${at}.head`, fields.head) : null;
+	const comment = readComment(reader, at, fields);
 	const hasWidth = "width" in fields;
 	const width = hasWidth ? readDiagramWidth(reader, `${at}.width`, fields.width) : null;
 	const hasPosition = "position" in fields;
 	const position = hasPosition ? readDiagramPosition(reader, `${at}.position`, fields.position) : null;
 	const body = readSeq(reader, at, fields);
-	if (id === null || hasHead && head === null || hasWidth && width === null || hasPosition && position === null || body === null) return null;
+	if (id === null || hasHead && head === null || !comment.ok || hasWidth && width === null || hasPosition && position === null || body === null) return null;
 	return {
 		id,
 		head,
+		...commentField(comment),
 		...position === null ? {} : { position },
 		...width === null ? {} : { width },
 		body
@@ -6416,8 +6638,31 @@ function readArm(reader, at, value) {
 		body
 	};
 }
+/** Reads a block: its comment, which every kind may have (ADR-0069), and the rest by its kind. */
 function readBlock(reader, at, value) {
 	if (!isRecord(value)) return fail$1(reader, at, "is not an object");
+	const comment = readComment(reader, at, value);
+	const rest = { ...value };
+	delete rest.comment;
+	const block = readBlockOfKind(reader, at, rest);
+	return !comment.ok || block === null ? null : {
+		...block,
+		...commentField(comment)
+	};
+}
+/** Reads the optional `comment` of a block or diagram. An empty one is never written (3.3). */
+function readComment(reader, at, fields) {
+	const { ok, value } = readOptionalString(reader, at, fields, "comment");
+	if (value === "") {
+		fail$1(reader, `${at}.comment`, "is empty");
+		return { ok: false };
+	}
+	return value === void 0 ? { ok } : {
+		ok,
+		comment: value
+	};
+}
+function readBlockOfKind(reader, at, value) {
 	switch (value.kind) {
 		case "process":
 		case "exit": {
@@ -6642,20 +6887,23 @@ function readView(reader, value) {
 		"folded",
 		"opened",
 		"bands",
+		"comments",
 		"resultSymbol"
 	]);
 	if (fields === null) return null;
 	const folded = readArray(reader, "view.folded", fields.folded, (item, at) => readString(reader, at, item));
 	const opened = readArray(reader, "view.opened", fields.opened, (item, at) => readArray(reader, at, item, (id, idAt) => readBlockRef(reader, idAt, id)));
-	const { bands } = fields;
+	const { bands, comments } = fields;
 	const resultSymbol = resultSymbols.find((symbol) => symbol === fields.resultSymbol);
 	if (typeof bands !== "boolean") return fail$1(reader, "view.bands", "is not true or false");
+	if (typeof comments !== "boolean") return fail$1(reader, "view.comments", "is not true or false");
 	if (resultSymbol === void 0) return fail$1(reader, "view.resultSymbol", "is not \"←\" or \"=\"");
 	if (folded === null || opened === null) return null;
 	return {
 		folded,
 		opened,
 		bands,
+		comments,
 		resultSymbol
 	};
 }
@@ -7065,7 +7313,7 @@ function assembleSvgFile(parts) {
 	const fingerprint = sha256Hex(assembleImageSvg(parts.drawing, parts.fonts));
 	return assemble(parts.drawing, parts.fonts, [
 		"  <metadata>",
-		`    <ans:document xmlns:ans="${modelNamespace}" version="${String(5)}" drawing-sha256="${fingerprint}"><![CDATA[`,
+		`    <ans:document xmlns:ans="${modelNamespace}" version="${String(6)}" drawing-sha256="${fingerprint}"><![CDATA[`,
 		escapeCdata(serializeModelJson(parts.doc, parts.kept)),
 		"    ]]></ans:document>",
 		"  </metadata>"

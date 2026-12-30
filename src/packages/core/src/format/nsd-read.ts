@@ -1,19 +1,29 @@
 // Reads a Structorizer `.nsd` file into a document (R-EXP-05). The mapping is the maintainer's:
-// a `<root>` becomes one diagram with a Method head, `for` becomes a While, and what the model
-// cannot hold (comments, colors, disabled elements) is counted in `losses`, never
-// kept. Structorizer's own text uses `<-` for the assignment arrow; the model uses `←`.
+// a `<root>` becomes one diagram with a Method head, `for` becomes a While, the comment of an
+// element becomes its block's (ADR-0069), and what the model cannot hold (colors, disabled
+// elements) is counted in `losses`, never kept. Structorizer's own text uses `<-` for the
+// assignment arrow; the model uses `←`.
 import { createContent } from '../commands/new-document';
+import { commentOfText } from '../model/comment';
 import { createIdGenerator } from '../model/id';
 import type { IdGenerator } from '../model/id';
-import type { Arm, Block, Branch, Content, Diagram, Head, Seq, Settings } from '../model/types';
+import type {
+  Arm,
+  Block,
+  Branch,
+  Comment,
+  Content,
+  Diagram,
+  Head,
+  Seq,
+  Settings,
+} from '../model/types';
 import { decodeCommaText } from './comma-text';
 import type { XmlElement } from './xml-read';
 import { parseXml } from './xml-read';
 
 /** What the file held that the model cannot, as counts. The editor shows one line from them. */
 export type NsdLosses = {
-  /** Non-empty comments, on any element including the root. */
-  readonly comments: number;
   /** Colors other than white. */
   readonly colors: number;
   /** Disabled elements (kept, but no longer disabled). */
@@ -47,7 +57,6 @@ export function readNsd(text: string, settings: Partial<Settings> = {}): NsdRead
 }
 
 type Counts = {
-  comments: number;
   colors: number;
   disabled: number;
   unknownElements: number;
@@ -61,14 +70,19 @@ type Reader = {
 function readRoot(root: XmlElement, settings: Partial<Settings>): NsdReadResult {
   const base = createContent(settings);
   const ids = createIdGenerator({ settings: base.settings, diagrams: [] });
-  const counts: Counts = { comments: 0, colors: 0, disabled: 0, unknownElements: 0 };
+  const counts: Counts = { colors: 0, disabled: 0, unknownElements: 0 };
   const reader: Reader = { ids, counts };
   const diagramId = ids.next('diagram');
   noteLosses(reader, root);
   const headText = convertArrow(textLines(root).join(' '));
   const head: Head | null = headText.trim() === '' ? null : { kind: 'method', text: headText };
   const children = root.children.find((child) => child.name === 'children');
-  const diagram: Diagram = { id: diagramId, head, body: readSeq(reader, children) };
+  const diagram: Diagram = {
+    id: diagramId,
+    head,
+    ...commentOf(root),
+    body: readSeq(reader, children),
+  };
   return {
     ok: true,
     content: { settings: base.settings, diagrams: [diagram] },
@@ -84,12 +98,15 @@ const textLines = (element: XmlElement): ReadonlyArray<string> =>
 /** The text of an element: its lines joined with a line break, `<-` turned into `←`. */
 const textOf = (element: XmlElement): string => convertArrow(textLines(element).join('\n'));
 
-/** Counts what the model cannot keep of an element: comment, color, disabled. */
+/** The comment of an element, as written: its lines joined, none when all of them are blank. */
+function commentOf(element: XmlElement): { readonly comment?: Comment } {
+  const lines = decodeCommaText(element.attrs.get('comment') ?? '');
+  const comment = commentOfText(lines.join('\n'));
+  return comment === null ? {} : { comment };
+}
+
+/** Counts what the model cannot keep of an element: color, disabled. */
 function noteLosses(reader: Reader, element: XmlElement): void {
-  const comment = element.attrs.get('comment');
-  if (comment !== undefined && decodeCommaText(comment).length > 0) {
-    reader.counts.comments += 1;
-  }
   const color = element.attrs.get('color')?.trim().toLowerCase();
   if (color !== undefined && color !== '' && color !== 'ffffff') {
     reader.counts.colors += 1;
@@ -124,7 +141,13 @@ const branchOf = (reader: Reader, queue: XmlElement | undefined): Branch => ({
   body: readSeq(reader, queue),
 });
 
+/** The block of an element with its comment, or `null` for an element this reader does not know. */
 function readElement(reader: Reader, element: XmlElement): Block | null {
+  const block = readElementOfName(reader, element);
+  return block === null ? null : { ...block, ...commentOf(element) };
+}
+
+function readElementOfName(reader: Reader, element: XmlElement): Block | null {
   const { ids } = reader;
   switch (element.name) {
     case 'instruction':

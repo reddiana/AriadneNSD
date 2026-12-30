@@ -269,12 +269,29 @@
         <td><kbd>Enter</kbd></td>
       </tr>
       <tr>
-        <td>Call block: result field ↔ argument field</td>
+        <td>Edit the comment</td>
+        <td><kbd>gc</kbd></td>
+        <td><kbd>Shift</kbd>+<kbd>F2</kbd>, double-click the comment</td>
+      </tr>
+      <tr>
+        <td>Text field ↔ comment field (in a call block: arguments → result → comment)</td>
         <td></td>
         <td><kbd>Tab</kbd></td>
       </tr>
     </table>
   </div>
+  <p>
+    A <b>comment</b> is a note on a block or a diagram, one each, shown in italics at the top of the
+    block. Select a block and press <kbd>gc</kbd> or <kbd>Shift</kbd>+<kbd>F2</kbd> (or choose Edit
+    Comment in the Edit menu or the context menu), and a field opens. Leave out <code>//</code> and
+    <code>#</code>. With a header selected, it is the comment of the diagram and shows under the
+    name. Empty the field to remove the comment.
+  </p>
+  <p>
+    Turn View › Show Comments off and a small speech balloon is left in place of each comment; point
+    at it to read the comment. The saved drawing, PNG, PDF and print follow this setting too. The
+    balloons are never part of them.
+  </p>
 </section>
 
 <section id="move">
@@ -789,13 +806,13 @@
       <b>Structorizer files:</b> open Structorizer's <code>.nsd</code> with Open, by drag and drop,
       or from Recent Files. It comes in as a new, unsaved document (<code>name.ns.svg</code>); the
       original file is never written, so the first save asks where to save. The status bar shows
-      "Imported “task.nsd”.", followed, when the file held what AriadneNSD cannot keep (comments,
-      colors, the disabled state, unknown elements), by a line such as "Not imported: 3 comments,
-      colors." The other way, File › Export ▸ "Structorizer (.nsd)…" saves one diagram (the one with
-      the selection, or the first one when nothing is selected) as a <code>.nsd</code> file. When
-      the document has several diagrams, the menu shows that diagram's name. Comments, colors, fold
-      regions and the other diagrams are not written, and a Try with several catches is written as
-      nested Try blocks (you are told when that happens).
+      "Imported “task.nsd”.", followed, when the file held what AriadneNSD cannot keep (colors, the
+      disabled state, unknown elements), by a line such as "Not imported: colors." The other way,
+      File › Export ▸ "Structorizer (.nsd)…" saves one diagram (the one with the selection, or the
+      first one when nothing is selected) as a <code>.nsd</code> file. When the document has several
+      diagrams, the menu shows that diagram's name. Comments go both ways. Colors, fold regions and
+      the other diagrams are not written, and a Try with several catches is written as nested Try
+      blocks (you are told when that happens).
     </li>
     <li>
       <b>Print:</b> File › Print… or <kbd>Ctrl</kbd>+<kbd>P</kbd>. The same pages as the PDF go to

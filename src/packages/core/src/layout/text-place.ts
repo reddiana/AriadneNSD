@@ -110,6 +110,7 @@ export function blockTextPlace(node: LayoutNode): TextPlace | null {
     case 'foldCell':
     case 'foldFrame':
     case 'diagramHead':
+    case 'diagramComment':
     case 'missingDefault':
       return null;
   }

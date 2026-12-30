@@ -34,6 +34,20 @@ function withVersion(json: unknown, version: number): unknown {
 }
 
 /**
+ * Sets `view.comments` to `true` (version 6, ADR-0069): what a file shows does not change, as none
+ * of its blocks has a comment. A view that is not an object is left for the reader to refuse.
+ */
+function withCommentsShown(json: unknown): unknown {
+  if (typeof json !== 'object' || json === null || !('view' in json)) {
+    return json;
+  }
+  const { view } = json;
+  return typeof view === 'object' && view !== null && !Array.isArray(view)
+    ? { ...json, view: { comments: true, ...view } }
+    : json;
+}
+
+/**
  * Migrations by the version they read: the entry for `n` turns version `n` into `n + 1`.
  * Opening applies them in order up to the current version. Version 1 is the first version.
  * Version 0 (the prototype) is never migrated (ADR-0035).
@@ -47,4 +61,7 @@ export const migrations: ReadonlyMap<number, Migration> = new Map<number, Migrat
   [3, (json) => withVersion(json, 4)],
   // Version 4 → 5: a diagram may have a position (ADR-0066). Nothing in a version 4 file changes.
   [4, (json) => withVersion(json, 5)],
+  // Version 5 → 6: blocks and diagrams may have a comment, and the view says whether they are
+  // drawn (ADR-0069). Nothing but the view changes.
+  [5, (json) => withVersion(withCommentsShown(json), 6)],
 ]);

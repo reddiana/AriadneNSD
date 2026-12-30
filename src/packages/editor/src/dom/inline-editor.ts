@@ -145,7 +145,7 @@ export class InlineEditor {
     this.frame.classList.toggle('ans-is-hidden', isHidden);
   }
 
-  /** A call block's field says which one it is while empty: "Arguments", "Result". */
+  /** Some fields say what they are while empty: "Arguments", "Result", "Comment". */
   private placeholderOf(field: EditField): string {
     const key = fieldRules[fieldName(field)].placeholder;
     return key === null ? '' : formatMessage(this.host.locale(), key);
@@ -161,6 +161,7 @@ export class InlineEditor {
     classList.toggle('ans-is-around-text', at.shape === 'aroundText');
     classList.toggle('ans-is-row', at.shape === 'row');
     classList.toggle('ans-is-title', at.shape === 'title');
+    classList.toggle('ans-is-comment', at.shape === 'comment');
     // Where a set width wraps the text, it wraps in the text area too and stays in the header.
     classList.toggle(
       'ans-is-wrapped',
@@ -261,9 +262,9 @@ export class InlineEditor {
           }
         } else if (event.key === 'Tab') {
           event.preventDefault();
-          // Tab goes to the other field of a call block (08-keymap).
+          // Tab goes to the next field: a call block's fields, the comment (08-keymap).
           if (!isComposing) {
-            session.switchCallPart(editor.value);
+            session.switchField(editor.value);
           }
         } else {
           // Save, the palette and help keys still work while typing: accept the text, then run.

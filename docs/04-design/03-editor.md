@@ -403,6 +403,8 @@ UML 시퀀스 다이어그램입니다. 실선 화살표는 호출, 점선 화�
 - 새 Method로 빼기가 연 이름 칸(`Editing.extracted`)도 같은 `joins` 규칙으로 닫을 때의 `editHead`를 빼기의 실행 취소 단계에 합칩니다(새 단계를 추가하지 않음). 그래서 빼기와 이름이 실행 취소 한 단계입니다. 칸을 닫으면(`Enter` · `Esc` · 다른 곳 클릭) 남은 호출 블록을 선택하고, 중복되는 이름이면 다른 헤더처럼 칸을 다시 엽니다 → [[05-editing-commands#새 Method로 빼기와 새 다이어그램]]
 - 입력할 때마다(`input`) 세션의 `previewEditing`이 `writeField`로 입력 중의 글을 넣은 문서를 만들어 레이아웃과 그림만 다시 계산합니다(`state.layout`이 바뀌고 `doc` · 실행 취소 · 저장 표시는 그대로). 같은 칸이 열린 채 레이아웃이 바뀌면 인라인 에디터는 값과 커서를 두고 자리와 크기만 새 칸에 맞춥니다. 칸이 닫히면(`editing`이 `null`) 세션이 문서를 다시 그립니다. 빈 default 칸은 닫을 때 새 id로 분기를 만들어서, 거절되는 글(중복되는 헤더 이름)은 반영할 수 없어서 미리 그리지 않고, 인라인 에디터가 글의 폭 · 높이(`scrollWidth` · `scrollHeight`)만큼 스스로 넓어집니다 → [[ux-decisions#LT2. 입력하는 동안 다이어그램이 글을 따라 넓어진다|LT2]]
 - 호출 블록의 칸(인자 · 결과)도 같은 `<textarea>`를 씁니다. 위치는 세로 이중선의 안쪽이고, 빈 칸에는 칸의 이름("인자" · "결과")을 흐리게 보입니다. `Tab`으로 칸을 바꾸면 적은 것을 기억해 두고, 닫을 때 두 칸을 `editCall` 한 번으로 실행합니다. 그래서 두 칸을 고쳐도 실행 취소 한 단계입니다 → [[03-block-rules#호출 블록]]
+- 주석의 칸(`EditField`의 `comment`)도 같은 `<textarea>`입니다. 자리는 레이아웃의 `comments`(`PlacedComment`: 띠의 상자와 글자의 시작점)에서 옵니다. 주석이 없는 블록에서 열 때와 비운 동안에는 폭이 없는 문자 하나를 적은 것으로 미리 그려 줄을 만들어 두고(`EditorSession.drawTyped`), 비운 채 닫으면 그 줄이 없어집니다. `Tab`(`switchField`)은 지금 칸을 확정하고 짝이 되는 칸(`pairedField`)을 엽니다. 앞 칸이 만든 undo 단계를 `joins`로 넘겨 둘이 한 단계가 됩니다. 주석 보기가 꺼져 있으면 `view.comments`를 켜고 그 단계에 합칩니다 → [[03-block-rules#주석]]
+- 주석 보기를 껐을 때의 말풍선은 오버레이가 레이아웃의 `hiddenComments`로 그립니다(`dom/comment-mark.ts`). 포인터가 그 위에 오면 `CanvasView`가 주석을 곁에 띄웁니다.
 - 한글 입력(IME) 조합 중의 `Enter`(`isComposing`)는 편집 완료로 보지 않습니다.
 - 편집하는 중에도 처리하는 키가 넷 있습니다: `Ctrl`+`S`(저장), `Ctrl`+`Shift`+`S`(다른 이름으로 저장), `Ctrl`+`Shift`+`P` · `F1`(커맨드 팔레트). 문자를 넣지 않는 키라서, 다른 곳을 클릭한 것처럼 편집을 완료한 뒤 그 명령을 실행합니다. IME 조합 중에는 듣지 않습니다. 그 밖의 키는 인라인 에디터가 받습니다(4장) → [[08-keymap]]
 
@@ -498,9 +500,9 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 | 메뉴 | 묶음 (가로줄로 나눔) |
 | --- | --- |
 | 파일 | 새로 · 열기… · 붙여넣은 JSON으로 열기…(웹 → [[06-web#3.2 붙여넣은 문서]]) · 최근 파일 ▸ ／ 저장 · 다른 이름으로 저장… ／ 내보내기 ▸ (PNG · SVG(그림만) · PDF · Structorizer(.nsd) → [[06-web#1.7 Structorizer 파일]]) · 인쇄… · 공유 링크 복사(웹 → [[06-web#3. 공유 URL과 보기 모드]]) ／ 환경 설정… · 이 브라우저에 남은 것 지우기…(웹 → [[06-web#1.9 이 브라우저에 남은 것 지우기]]) |
-| 편집 | 실행 취소 · 다시 하기 ／ 잘라내기 · 복사 · 위에 붙여넣기 · 아래에 붙여넣기 · 삭제 ／ 텍스트 편집 ／ 위로 · 아래로 · 왼쪽으로 · 오른쪽으로 이동 ／ 커맨드 팔레트… |
+| 편집 | 실행 취소 · 다시 하기 ／ 잘라내기 · 복사 · 위에 붙여넣기 · 아래에 붙여넣기 · 삭제 ／ 텍스트 편집 · 주석 편집 ／ 위로 · 아래로 · 왼쪽으로 · 오른쪽으로 이동 ／ 커맨드 팔레트… |
 | 다이어그램 | 위에 삽입 ▸ · 아래에 삽입 ▸ (둘 다 처리 · If · Case · While · Do-While · 무한 반복 · 탈출 · 병렬 처리 · 호출… · Try) ／ 감싸기 ▸ (If · Case · While · Do-While · 무한 반복 · 병렬 처리 · Try) · 풀기 ／ 왼쪽에 분기 삽입 · 오른쪽에 분기 삽입 · 분기 삭제 · Case를 If로 바꾸기 · finally 더하기 ／ 호출할 Method 바꾸기… · 새 Method로 빼기 · 호출하는 Method로 가기 · Method 만들기 · Method 풀어 넣고 지우기 ／ Event 헤더 · Method 헤더 · 헤더 제거 ／ 새 Event 다이어그램 · 새 Method 다이어그램 · 다이어그램 삭제 · 폭 좁히기 · 폭 넓히기 · 자동 폭으로 · 수동 배치로 · 자동 배치로 ／ 문서 설정… |
-| 보기 | 접기 · 펴기 ／ 접기 영역 만들기 · 접기 영역 풀기 ／ 접기 영역 보기 ✓ ／ 확대 · 축소 · 100% |
+| 보기 | 접기 · 펴기 ／ 접기 영역 만들기 · 접기 영역 풀기 ／ 접기 영역 보기 ✓ · 주석 보기 ✓ ／ 확대 · 축소 · 100% |
 | 도움말 | 사용법 · 알고리즘 갤러리 · AI에게 그려 달라고 하기 · 단축키 목록 · 예제… ／ 이 버전에서 바뀐 것 · 개인정보 처리방침(웹) · AriadneNSD에 대하여 |
 
 - 짝이 되는 항목은 이름의 방향대로 놓습니다: "위에 …"가 "아래에 …"의 위, "왼쪽에 …"가 "오른쪽에 …"의 위입니다(메뉴 바, 하위 메뉴, 컨텍스트 메뉴). 명령 id(`block.insert.*` · `block.insertBefore.*` · `edit.paste` · `edit.pasteBefore` · `branch.insert` · `branch.insertBefore`)는 그대로입니다 → [[ux-decisions#NM1. 위에 · 아래에, 왼쪽에 · 오른쪽에|NM1]], [[ux-decisions#MO1. 메뉴에서 짝의 차례|MO1]]
@@ -532,11 +534,11 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 | 삽입 | `block.insert.<kind>` · `block.insertBefore.<kind>` (`process` `if` `case` `while` `doWhile` `endless` `exit` `parallel` `try`), `block.insert.call` · `block.insertBefore.call` |
 | 감싸기 · 풀기 | `block.wrap.<kind>` (`if` `case` `while` `doWhile` `endless` `parallel` `try`. 탈출은 감쌀 수 없음), `block.unwrap` |
 | 분기 | `branch.insert` · `branch.insertBefore` · `branch.delete`, `branch.convertIfToCase` · `branch.convertCaseToIf`, `branch.addFinally` |
-| 편집 | `edit.undo` · `edit.redo`, `edit.cut` · `edit.copy` · `edit.paste` · `edit.pasteBefore` · `edit.delete`, `edit.text` · `edit.textStart` · `edit.textClear` · `edit.branchLabel`, `edit.move.up` · `edit.move.down` · `edit.move.left` · `edit.move.right`, `edit.commandPalette`, `edit.drop`(드롭. 목록에 보이지 않음) |
+| 편집 | `edit.undo` · `edit.redo`, `edit.cut` · `edit.copy` · `edit.paste` · `edit.pasteBefore` · `edit.delete`, `edit.text` · `edit.textStart` · `edit.textClear` · `edit.comment` · `edit.branchLabel`, `edit.move.up` · `edit.move.down` · `edit.move.left` · `edit.move.right`, `edit.commandPalette`, `edit.drop`(드롭. 목록에 보이지 않음) |
 | 선택 · 이동 | `select.up` · `select.down` · `select.left` · `select.right`, `select.unitUp` · `select.unitDown`, `select.branchLeft` · `select.branchRight`, `select.first` · `select.last`, `select.previousDiagram` · `select.nextDiagram`, `select.extendUp` · `select.extendDown`, `select.parent`, `select.visual`, `select.clear` |
 | 호출 | `call.setTarget` · `call.goTo` · `call.makeMethod` |
 | 다이어그램 | `diagram.event` · `diagram.method` · `diagram.removeHead`, `diagram.extractMethod` · `diagram.inlineMethod`, `diagram.newEvent` · `diagram.newMethod` · `diagram.delete` · `diagram.autoWidth` · `diagram.autoArrange`, `diagram.documentSettings` |
-| 접기 · 보기 | `view.fold.toggle` · `view.fold.open` · `view.fold.close`, `fold.make` · `fold.remove`, `view.bands`, `view.zoom.in` · `view.zoom.out` · `view.zoom.reset` |
+| 접기 · 보기 | `view.fold.toggle` · `view.fold.open` · `view.fold.close`, `fold.make` · `fold.remove`, `view.bands`, `view.comments`, `view.zoom.in` · `view.zoom.out` · `view.zoom.reset` |
 | 파일 | `file.save` · `file.saveAs`, `file.preferences`. 웹 셸이 더하는 것: `file.new` · `file.open` · `file.recent.<n>`, `file.export.png` · `file.export.svg` · `file.export.pdf` · `file.export.nsd`, `file.print`, `file.share`, `file.openPasted`, `file.clearRecent` · `file.clearData` |
 | 도움말 | `help.shortcuts` · `help.manual` · `help.gallery` · `help.askAi` · `help.whatsNew` · `help.privacy` · `help.about` · `help.examples`, `example.<id>`(예제 하나를 여는 명령. 커맨드 팔레트에 보임) |
 

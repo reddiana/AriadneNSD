@@ -4,7 +4,7 @@ import type { Navigation } from '../navigation/navigate';
 import { extendBy } from '../navigation/extend-selection';
 import { navigate } from '../navigation/navigate';
 import { drawnSelection, fromShown, toShown } from '../navigation/shown-selection';
-import { fieldOfSelection } from '../session/fields';
+import { commentOfSelection, fieldOfSelection } from '../session/fields';
 import { keep } from '../session/session';
 import type { Caret } from '../state/editor-state';
 import { isRangeable, zoomRange } from '../state/editor-state';
@@ -261,6 +261,22 @@ export function cursorCommands(ctx: CommandContext) {
       onPeek: true,
     });
 
+  const commentSpec = spec('edit.comment', {
+    edits: true,
+    when: (state) => {
+      const field = commentOfSelection(index(), state.selection);
+      return 'reason' in field ? field.reason : true;
+    },
+    run: (state) => {
+      const field = commentOfSelection(index(), state.selection);
+      if ('value' in field) {
+        session.startEditing(field.value, 'selectAll');
+      }
+    },
+    menu: { menu: 'edit', group: 3, order: 2 },
+    context: ['blocks', 'head'],
+  });
+
   const branchLabelSpec = spec('edit.branchLabel', {
     edits: true,
     when: (state) => {
@@ -411,5 +427,14 @@ export function cursorCommands(ctx: CommandContext) {
       menu: { menu: 'view', group: 4, order },
     });
 
-  return { undoSpec, redoSpec, textSpec, branchLabelSpec, moveSpec, selectionSpecs, zoomSpec };
+  return {
+    undoSpec,
+    redoSpec,
+    textSpec,
+    commentSpec,
+    branchLabelSpec,
+    moveSpec,
+    selectionSpecs,
+    zoomSpec,
+  };
 }
