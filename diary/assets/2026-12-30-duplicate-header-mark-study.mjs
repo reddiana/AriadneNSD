@@ -25,8 +25,13 @@ const model = (headStyle, theme = "default") => ({
     },
     {
       id: "d2",
-      head: { kind: "method", text: "정렬(a, lo, hi)" },
+      head: { kind: "method", text: "정렬(a)" },
       body: [process_("b3", "가운데 값을 고른다")],
+    },
+    {
+      id: "d4",
+      head: { kind: "method", text: "정렬(a, lo, hi)" },
+      body: [process_("b5", "구간을 정렬한다")],
     },
     {
       id: "d3",
@@ -41,7 +46,7 @@ const model = (headStyle, theme = "default") => ({
 function mark({ kind, style, dark }) {
   const red = dark ? "#ff8a80" : "#b42318";
   const texts = [...document.querySelectorAll(".ans-document text")];
-  const names = texts.filter((t) => t.textContent.startsWith("정렬("));
+  const names = texts.filter((t) => t.textContent === "정렬(a)");
   const parts = names.map((name) => {
     const x = Number(name.getAttribute("x"));
     const y = Number(name.getAttribute("y"));
@@ -87,7 +92,7 @@ function toast(text) {
 const browser = await chromium.launch();
 const context = await browser.newContext({
   locale: "ko-KR",
-  viewport: { width: 860, height: 420 },
+  viewport: { width: 860, height: 560 },
   deviceScaleFactor: 2,
 });
 await context.addInitScript(() =>
@@ -136,9 +141,9 @@ for (const style of ["title", "shape"]) {
     await page.evaluate(mark, { kind: "label", style, dark: false });
     await page.evaluate(
       toast,
-      "이름이 같은 헤더가 있습니다: “정렬”. 어느 하나의 이름을 바꿔 주세요.",
+      "이름이 같은 헤더가 있습니다: “정렬(a)”. 어느 하나의 이름을 바꿔 주세요.",
     );
-    shots.toast = await png(page, { x: 0, y: 0, width: 860, height: 380 });
+    shots.toast = await png(page, { x: 0, y: 0, width: 860, height: 500 });
   }
 }
 await browser.close();
