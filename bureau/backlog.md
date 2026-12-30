@@ -228,7 +228,12 @@ M91 · M92에서 정함(2026-11-28, 메인테이너: 규칙과 설계를 함께,
 - [ ] 사용법을 0.2.0의 기능까지 채운다(접기 · Method로 빼기 · 테마 · 공유 링크 · 브라우저 안의 문서 · 내보내기) → [[dr-0020-user-guide|DR-0020]]
 - [ ] `P2`(예: [[01-requirements#^r-edit|R-EDIT-17]])는 1.0 뒤
 - [ ] 블록 셋을 1.0 전에(2026-11-28 `P2` → `P1`, 메인테이너): 탈출 R-BLK-12(M80) · 병렬 처리 R-BLK-13(M81) · 무한 반복 R-BLK-15(M79). 모양 · 키는 정함 → [[01-requirements#^r-blk|R-BLK-12 ~ 15]], [[ux-decisions]] EL1 · XB1 · PB1. 코어 · 편집기는 구현함(2026-11-28 `c35a824` `c51c252`, 세부는 M84). 남은 일은 [[daedalus-memory#이번과 다음 세션에 할 것]]. 주석 블록 R-BLK-14는 철회 → [[requirement-changes#^r-withdrawn|R-BLK-14]]
-- [ ] 블록마다 주석을 어떻게 다룰지 정한다(2026-11-28 메인테이너, R-BLK-14 철회와 함께): 주석을 둘지, 둔다면 블록마다의 주석 칸(Structorizer 방식) · 흐름 안의 블록 · 그림에는 표시만 가운데 어느 것인지, 저장되는 그림 · PNG에 넣을지, 코드에서 가져올 때(스킬 · 리버스 엔지니어링) 코드의 주석을 어떻게 옮길지. 견준 그림은 M82(N1 ~ N3)
+- [ ] 블록마다의 주석을 구현한다([[01-requirements#^r-blk|R-BLK-17]] · [[01-requirements#^r-lay|R-LAY-12]], 2026-12-30 메인테이너가 시안 M124에서 정함 → [[ux-decisions#CN1. 블록마다의 주석|CN1]], [[0069-block-comments|ADR-0069]]). **파일 형식이 버전 6으로 바뀌므로 위의 "파일 형식을 굳힌다"보다 먼저 한다.** 대규모라 시작 전에 순서를 상의한다
+	- 먼저 시안으로 정할 것: 주석을 입력하는 키(`/`는 찾기의 후보라 겹침)와 메뉴의 자리, 주석과 텍스트를 함께 고치는 인라인 에디터, 모자 · 아치 헤더에서의 다이어그램 주석, 접힌 것과 펴 보인 호출 블록의 주석, "주석 보기"를 껐을 때의 표시
+	- `core`: 타입 · 불변식, 파서 · 직렬화 · JSON Schema, v5→v6 마이그레이션, 주석을 바꾸는 명령, 모든 블록 종류의 측정과 렌더링, `.nsd` 읽기 · 쓰기
+	- `editor` · 웹 · Obsidian: 입력 · 메뉴 · 키, "주석 보기", 표시(오버레이), `.nsd` 가져오기 알림에서 주석을 뺌, 텍스트로 복사할 때의 주석
+	- skill(기본 · lite)과 `llms.txt`: 모델 안내에 `comment`, `code-to-blocks.md`의 주석 줄을 CN1의 Q3대로
+	- 문서: 파일 형식 명세 · 모델 · 레이아웃 · 시각 디자인 · 키 표 · 사용법, [[03-block-rules#주석]]의 미완성 표시를 뺌
 
 ## 저장소 손질
 
@@ -257,7 +262,7 @@ M91 · M92에서 정함(2026-11-28, 메인테이너: 규칙과 설계를 함께,
 - [ ] C1 다이어그램 → 코드 변환(코드 생성, [[01-requirements#^r-code|R-CODE-02]]): 생성한 코드를 읽기 전용 패널로 보여 주는 것부터, 언어는 문서의 블록 텍스트 언어([[01-requirements#^r-lay|R-LAY-06]])를 따르고 Python 하나로 시작. 블록 텍스트를 그대로 옮긴 skeleton(If → `if <조건>:`, Method → `def`). 변환은 `core`의 모델 트리 순회로 두어 IDE 플러그인([[01-requirements#^r-ide|R-IDE-04]])이 재사용. 포럼에서 Structorizer를 추천하는 첫째 이유. R-CODE-02의 우선순위(지금 P2)는 아직 정하지 않음
 - [ ] C3 의사코드 → 다이어그램 변환([[01-requirements#^r-code|R-CODE-01]]): 붙여넣기 때의 한 방향 변환부터. 들여쓰기 기반 `if` · `else` · `while` · `repeat` · `case`를 파싱해 블록 트리로(지금은 줄마다 처리 블록). 텍스트 패널의 양방향 동기화는 그 뒤. 문법은 `nschart` 코드 블록([[01-requirements#^r-fmt|R-FMT-12]]) · AI 대화창의 형식(위 "뒤따르는 문서에 반영"의 R-WEB-07 ADR)과 하나로 정하고, 키워드의 언어(영어 · 독일어 · 한국어)도 함께. StruktoLab · ZAP-Hosting · VisuStruct가 내세우는 기능, StruktoLab #5
 - [ ] C4 임베드: 다른 웹 페이지(LMS · 학교 홈페이지 · 블로그)에 iframe으로 다이어그램을 넣는다. 다이어그램만 폭에 맞춰 보이고 접기 · 펴 보기가 되며 "AriadneNSD에서 열기" 링크가 있는 임베드용 뷰, 공유 메뉴의 "임베드 코드 복사". 보기 모드 · 공유 링크([[06-web#3. 공유 URL과 보기 모드]])를 재사용. 임베드된 페이지의 방문 수 집계는 [[06-web#5.3 개인정보 처리방침]]과 함께 정함. Struktog #22, StruktoLab의 Web Component
-- [ ] C5 Abitur 표기법 비교 검토: 독일 각 주의 Abitur 공식 자료(바이에른 2024 · 바덴뷔르템베르크 · 베를린 등, [[promotion-teachers#어디의 교사가 NS 차트를 쓰나]])와 우리 렌더링을 블록마다 비교한다(If 대각선의 끝 위치, Case의 `sonst`, 반복의 문구 `solange` · `wiederhole bis` · `für i von … bis`, 탈출 · 호출 블록의 모양). 1단계는 비교표와 차이 목록(에이전트), 2단계로 차이를 문서 설정의 옵션으로 넣을지는 그 결과를 보고 정함. 독일어권 교사 홍보 전에. StruktoLab #20, logsi의 BW Abitur 표기
+- [ ] C5 Abitur 표기 2단계: If 분기 라벨을 문서 설정에서 `ja` · `nein` / `wahr` · `falsch` 가운데 고르게 한다(기본값은 `ja` · `nein`). 독일어권 교사 홍보 전에. 1단계의 비교에서 정한 것이고, 나머지 차이(빈 분기의 `∅`, 머리의 `Methode` 라벨, default 없는 Case)는 지금대로 둔다 → [[abitur-notation-comparison]]
 - [ ] C6 iPad Safari 지원: 1단계 CI에서 Playwright WebKit의 iPad 프로필(화면 크기 · 터치)로 E2E 몇 개, 2단계 실제 iPad로 수동 점검(블록 삽입 · 끌어 놓기 · 텍스트 편집 · 저장 · 내보내기), 나온 문제 수정. [[01-requirements#^r-nfr|R-NFR-08]](지금 Android Chrome만)에 iPad Safari를 더할지와 그 우선순위는 아직 정하지 않음. 교사가 도구를 고르는 기준 가운데 가장 자주 나온 "설치 없음 · 태블릿", logsi의 태블릿 터치, Struktog #11
 
 ## 출시 무렵과 그 뒤

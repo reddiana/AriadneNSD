@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M124 블록마다의 주석</title>
+<meta name="claude:search" content="NS 차트 편집기에서 블록마다 주석을 둘지, 둔다면 어떻게 보일지 견주는 시안. 주석이 블록의 맨 윗줄에 보이는 안, 표시만 보이는 안, 흐름 안의 주석 블록, 따로 두지 않는 안을 같은 다이어그램으로 나란히 본다. 저장되는 그림, 코드에서 가져오기, Structorizer 파일을 다루는 방법도 고른다.">
+<style>
+@font-face { font-family: "AriadneNSD Mono"; src: url("data:font/woff2;base64,@@FONT@@") format("woff2"); }
+:root { color-scheme: light; --text:#151a22; --muted:#5a6476; --line:#d5dae3; --panel:#f3f5f8; --pick:#d0500b; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin:0; color:var(--text); background:#fff; font:16px/1.6 "Pretendard","Malgun Gothic",system-ui,sans-serif; overflow-x:clip; }
+main { max-width:1500px; margin:0 auto; padding:28px max(16px, 2vw) 64px; }
+h1 { font-size:28px; line-height:1.2; margin:0 0 4px; } h2 { font-size:21px; margin:48px 0 6px; padding-top:20px; border-top:1px solid var(--line); } h3 { font-size:16px; margin:24px 0 6px; }
+p { margin:6px 0; max-width:900px; } ul { margin:6px 0; padding-left:20px; max-width:900px; } li { margin:3px 0; }
+.sub, figcaption { color:var(--muted); } code { font-family:"AriadneNSD Mono",Consolas,monospace; font-size:.92em; background:var(--panel); padding:0 3px; border-radius:3px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:16px; margin:14px 0; }
+.card { border:1px solid var(--line); border-radius:8px; padding:14px; } .card.pick { border:2px solid var(--pick); padding:13px; }
+.card h3 { margin:0 0 8px; } .card ul { font-size:15px; margin-top:10px; } .bad { color:#9a3a10; }
+.scroll { overflow-x:auto; }
+.cells { display:flex; flex-wrap:wrap; gap:12px; margin:12px 0; }
+figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px; max-width:100%; }
+figure.night { background:#2b303a; } figure.night figcaption { color:#d7dce6; }
+figcaption { font-size:14px; margin-bottom:4px; }
+.stage { position:relative; } .stage > div > svg { display:block; }
+.mark { position:absolute; width:18px; height:16px; padding:0; border:0; background:none; cursor:pointer; }
+.mark > svg { display:block; } .mark::before { content:""; position:absolute; inset:-8px; }
+.tip { display:none; position:absolute; right:0; top:20px; z-index:5; width:max-content; max-width:220px; padding:5px 9px; border-radius:5px; background:#151a22; color:#fff; font:13px/1.45 "Malgun Gothic",sans-serif; text-align:left; white-space:pre-line; }
+.mark:hover .tip, .mark:focus-visible .tip, .mark.open .tip { display:block; }
+.row { display:flex; flex-wrap:wrap; gap:2px 16px; margin:4px 0; align-items:baseline; } .row b { width:44px; } .row > div { display:flex; flex-wrap:wrap; gap:2px 16px; flex:1; }
+label { cursor:pointer; padding:5px 0; }
+#play { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; min-height:420px; overflow:auto; }
+pre { overflow-x:auto; margin:0; padding:12px; background:var(--panel); border-radius:6px; font:13px/1.6 "AriadneNSD Mono",Consolas,monospace; } pre i { color:#22702a; }
+table { border-collapse:collapse; margin:10px 0; } th,td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; font-size:15px; } th { background:var(--panel); }
+tr.pick td { background:#fff4ec; }
+</style>
+</head>
+<body>
+<main>
+<h1>M124 블록마다의 주석</h1>
+<p class="sub">2026-12-30 · M82의 장면을 이어받아, 앱의 그리기 코드로 다시 그렸습니다. M82는 "주석 블록"을 추천했지만 그 요구사항을 철회하신 뒤라 처음부터 다시 견주었습니다.</p>
+<p><b>추천: 주석을 두고, 블록의 맨 윗줄에 보입니다(1번).</b> 지금은 호출 · 무한 반복에 주석을 적을 곳이 없고, 조건에 적으면 조건의 일부로 보이며, Structorizer 파일을 열면 주석이 사라지기 때문입니다. 고를 것은 넷이고, 물음마다 ★가 추천입니다.</p>
+
+<h2>Q1. 주석을 어디에 두나</h2>
+<p>넷 모두 같은 다이어그램, 같은 주석입니다.</p>
+<div class="cards">
+  <div class="card pick"><h3>1번 ★ 블록마다 주석 칸, 맨 윗줄에 보임</h3><div class="scroll" id="q1-field"></div>
+    <ul><li>주석이 블록의 일부입니다. 블록을 옮기고 복사하면 따라갑니다.</li><li>모든 블록과 Method의 이름에 답니다. If의 사선이나 조건은 그대로입니다.</li><li>여러 줄도 됩니다.</li><li class="bad">주석이 있는 블록은 한 줄만큼 높아집니다.</li><li class="bad">파일 형식이 버전 6이 되고, 모델 · 레이아웃 · 편집을 모두 고칩니다.</li></ul></div>
+  <div class="card"><h3>2번 블록마다 주석 칸, 표시만 보임</h3><div class="scroll" id="q1-mark"></div>
+    <ul><li>표시에 마우스를 올리거나 누르면 글이 보입니다(위 그림에서 해 보세요).</li><li>그림의 크기가 바뀌지 않습니다.</li><li class="bad">좁은 블록이나 If에서는 표시가 글자와 겹칩니다.</li><li class="bad">PNG나 인쇄물에서는 주석을 읽을 수 없습니다.</li><li class="bad">파일 형식은 1번과 똑같이 바뀝니다.</li></ul></div>
+  <div class="card"><h3>3번 흐름 안의 주석 블록</h3><div class="scroll" id="q1-flow"></div>
+    <ul><li>코드의 주석 줄처럼 따로 선 블록입니다. 어느 블록에도 딸리지 않는 설명을 적기 좋습니다.</li><li class="bad">아래 블록을 옮기면 주석은 남습니다.</li><li class="bad">실행하지 않는 것이 실행 순서 안에 섞입니다. NS 차트 표준에 없는 블록입니다(철회하신 R-BLK-14).</li><li class="bad">새 블록 종류라 파일 형식이 바뀝니다.</li></ul></div>
+  <div class="card"><h3>4번 두지 않음(지금처럼 블록 글자 안에)</h3><div class="scroll" id="q1-text"></div>
+    <ul><li>만들 것이 없습니다. 갤러리의 Python 다이어그램이 이미 이렇게 적습니다.</li><li>나중에 1번으로 바꿀 수 있습니다. 다만 1.0 뒤라면 형식 버전을 한 번 더 올립니다.</li><li class="bad">호출 · 무한 반복 · Try에는 적을 곳이 없어 빈 처리 블록을 하나 더 둡니다.</li><li class="bad">일반 텍스트 문서에서는 주석이 글과 같은 색이고, 조건에 적으면 조건의 일부로 보입니다.</li></ul></div>
+</div>
+
+<h3>바꿔 보기</h3>
+<div class="row"><b>안</b><div id="options"></div></div>
+<div class="row"><b>장면</b><div id="samples"></div></div>
+<div class="row"><b>테마</b><div id="themes"></div></div>
+<p class="sub" id="size"></p>
+<div id="play"></div>
+
+<h3>1번이면: 블록 종류마다의 모습</h3>
+<div class="cells" id="kinds"></div>
+<h3>1번이면: 테마마다의 모습</h3>
+<p>글자는 구문 강조의 주석 색에 기울임입니다. 흑백 인쇄에서는 기울임으로 구분합니다.</p>
+<div class="cells" id="themes-row"></div>
+
+<h2>Q2. 저장되는 그림과 PNG에 넣나 <span class="sub">(Q1이 1번일 때)</span></h2>
+<p>저장되는 그림은 언제나 "지금 화면 그대로"라는 규칙이 있습니다(ADR-0018). 이름 띠 보기가 그렇게 동작합니다.</p>
+<div class="cards">
+  <div class="card pick"><h3>1번 ★ "주석 보기"를 켠 대로</h3>
+    <ul><li>보기 메뉴의 "주석 보기"가 문서마다 저장됩니다. 처음에는 켜져 있습니다.</li><li>켜면 화면 · 저장되는 그림 · PNG · 인쇄에 모두 보이고, 끄면 모두에서 빠집니다.</li><li>끈 화면에는 주석이 있다는 작은 표시만 남고, 표시는 그림에 넣지 않습니다.</li><li>끄고 저장해도 주석은 파일 안에 남습니다.</li></ul></div>
+  <div class="card"><h3>2번 언제나 넣음</h3><ul><li>끄고 켜는 것이 없어 가장 단순합니다.</li><li class="bad">주석 없는 깨끗한 그림이 필요하면 주석을 지워야 합니다.</li></ul></div>
+  <div class="card"><h3>3번 화면에만, 그림에는 넣지 않음</h3><ul><li>주석이 만드는 사람의 메모가 됩니다.</li><li class="bad">"화면 그대로 저장"의 예외가 됩니다. 교재나 문서에 붙인 그림에서 설명이 빠집니다.</li></ul></div>
+</div>
+<h3>1번의 켬과 끔</h3>
+<div class="cells">
+  <figure><figcaption>켬: 화면</figcaption><div class="scroll" id="on-screen"></div></figure>
+  <figure><figcaption>켬: 저장되는 그림 · PNG</figcaption><div class="scroll" id="on-saved"></div></figure>
+  <figure><figcaption>끔: 화면(표시만)</figcaption><div class="scroll" id="off-screen"></div></figure>
+  <figure><figcaption>끔: 저장되는 그림 · PNG</figcaption><div class="scroll" id="off-saved"></div></figure>
+</div>
+
+<h2>Q3. 코드에서 가져올 때 코드의 주석</h2>
+<p>Claude skill이 지금 하는 일이고, 나중의 코드 변환 · IDE 플러그인도 같은 규칙을 씁니다.</p>
+<div class="cards">
+  <div class="card"><h3>가져올 코드</h3>
+<pre>def withdraw(account, amount):
+    <i>"""계좌에서 돈을 찾는다."""</i>
+    <i># 잔액보다 많이는 찾을 수 없다</i>
+    if amount &gt; account.balance:
+        raise NotEnough()
+    <i># 다른 거래가 끼어들지 못하게</i>
+    lock(account)
+    account.balance -= amount
+    unlock(account)
+    return account.balance  <i># 새 잔액</i></pre></div>
+  <div class="card pick"><h3>1번 ★ 딸린 블록의 주석으로</h3><div class="scroll" id="code-result"></div>
+    <ul><li>문장 위의 주석과 줄 끝의 주석은 그 문장의 블록으로, 함수의 설명은 Method로 갑니다.</li><li>문장 여럿을 묶는 제목 같은 주석은 지금처럼 접기 영역의 이름이 됩니다.</li><li>주석 처리한 코드, 라이선스, 린트 지시는 빼고, 긴 설명은 첫 문장만 옮깁니다.</li></ul></div>
+  <div class="card"><h3>2번 지금처럼 뺌</h3><div class="scroll" id="code-drop"></div>
+    <ul><li>그림이 작습니다. 블록이 말해 주지 않는 것만 골라 옮깁니다.</li><li class="bad">코드에 "왜"를 적어 둔 주석이 사라집니다. 다이어그램에서 코드로 되돌릴 때도 남지 않습니다.</li></ul></div>
+</div>
+
+<h2>Q4. Structorizer(.nsd) 파일의 주석</h2>
+<p>Structorizer는 모든 요소에 주석 칸이 있습니다. 지금은 열 때 버리고 "주석 n개는 가져오지 않았습니다"라고 알리며, 저장할 때는 빈 주석을 씁니다.</p>
+<div class="scroll"><table>
+<tr><th>안</th><th>열 때</th><th>저장할 때</th><th>따져 볼 것</th></tr>
+<tr class="pick"><td><b>1번 ★ 그대로 주고받음</b></td><td>요소의 주석 → 그 블록의 주석. 다이어그램의 주석 → Method의 주석</td><td>블록의 주석 → 요소의 주석</td><td>열고 다시 저장해도 주석이 남습니다. Q1이 1번이나 2번이어야 합니다.</td></tr>
+<tr><td>2번 지금처럼 버리고 알림</td><td>버리고 수를 알림</td><td>빈 주석</td><td>만들 것이 없습니다. Structorizer에서 옮겨 오는 사람은 주석을 잃습니다.</td></tr>
+<tr><td>3번 블록 글자에 합침</td><td>처리 블록이면 글 위에 <code>// 주석</code></td><td>빈 주석. 글자에 섞인 채로 나감</td><td>Q1이 4번이어도 할 수 있습니다. 열고 저장하면 주석이 글자로 바뀌어 원래 파일과 달라집니다.</td></tr>
+</table></div>
+
+<h2>1번으로 정하시면 Claude가 정해 두려는 것</h2>
+<ul>
+<li>주석은 블록과 다이어그램(Method · Event)에만 답니다. 분기와 접기 영역에는 라벨과 이름이 이미 있어 두지 않습니다.</li>
+<li>주석 표시(<code>//</code>, <code>#</code>)는 붙이지 않습니다. 언어마다 달라서 색과 기울임으로 구분합니다.</li>
+<li>비우면 주석이 없는 것이고, 파일에는 주석이 있는 블록에만 <code>comment</code>가 적힙니다. 옛 파일은 그대로 열립니다.</li>
+<li>블록 글자 안에 <code>#</code>로 적은 주석은 지금처럼 둘 수 있습니다. 갤러리는 바꾸지 않습니다.</li>
+<li>주석을 입력하는 키와 메뉴의 자리는 구현할 때 따로 여쭙니다(M82가 추천한 <code>/</code>는 찾기의 후보라 겹칩니다).</li>
+</ul>
+<p class="sub">이 그림은 앱의 레이아웃에 주석 줄을 끼워 흉내 낸 것이라 실제 구현과 몇 px 다를 수 있습니다.</p>
+</main>
+<script>@@SCRIPT@@</script>
+</body>
+</html>
