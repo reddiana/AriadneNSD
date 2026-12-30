@@ -98,6 +98,7 @@ const editorNotices = [
   'warning.saveDenied -> warn',
   'warning.saveFailed -> warn',
   'warning.saveFailedLeft -> warn',
+  'warning.windowNotLoaded -> warn',
   '{ code: step.reason } (commands/cursor-commands.ts) -> warn',
 ];
 

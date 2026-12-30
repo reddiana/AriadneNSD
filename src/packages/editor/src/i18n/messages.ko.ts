@@ -268,6 +268,7 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'warning.sameHeadName': '이름이 같은 헤더가 있습니다: “{name}”. 이름을 서로 다르게 바꿔 주세요.',
   'warning.sameHeadNames':
     '이름이 같은 헤더가 있습니다: “{name}” 외 {count}개. 이름을 서로 다르게 바꿔 주세요.',
+  'warning.windowNotLoaded': '창을 열지 못했습니다. 인터넷 연결을 확인하고 다시 해 보세요.',
   'warning.internalError': '문제가 생겨 문서를 그대로 두었습니다.',
   'notice.clipboardLocal': '시스템 클립보드를 쓸 수 없어 이 탭 안에만 복사했습니다.',
   'notice.diagramDeleted': '다이어그램을 삭제했습니다. 실행 취소로 되돌릴 수 있습니다.',

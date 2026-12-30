@@ -297,6 +297,8 @@ export const german: Readonly<Record<MessageKey, string>> = {
     'Mehrere Köpfe haben denselben Namen: „{name}“. Geben Sie jedem einen eigenen Namen.',
   'warning.sameHeadNames':
     'Mehrere Köpfe haben denselben Namen: „{name}“ und {count} weitere. Geben Sie jedem einen eigenen Namen.',
+  'warning.windowNotLoaded':
+    'Das Fenster konnte nicht geöffnet werden. Prüfen Sie die Internetverbindung und versuchen Sie es erneut.',
   'warning.internalError': 'Etwas ist schiefgegangen; das Dokument blieb unverändert.',
   'notice.clipboardLocal':
     'Die Systemzwischenablage ist nicht verfügbar, daher wurden die Blöcke nur in diesem Tab abgelegt.',

@@ -279,6 +279,7 @@ tags:
 | 더 새 버전의 AriadneNSD가 만든 파일입니다. 편집하려면 앱을 업데이트하세요. | `warning.openNewerVersion` | 편집기 |
 | 이름이 같은 헤더가 있습니다: “{name}”. 이름을 서로 다르게 바꿔 주세요. | `warning.sameHeadName` | 편집기 |
 | 이름이 같은 헤더가 있습니다: “{name}” 외 {count}개. 이름을 서로 다르게 바꿔 주세요. | `warning.sameHeadNames` | 편집기 |
+| 창을 열지 못했습니다. 인터넷 연결을 확인하고 다시 해 보세요. | `warning.windowNotLoaded` | 편집기 |
 | 문제가 생겨 문서를 그대로 두었습니다. | `warning.internalError` | 편집기 |
 | 파일이 이동되었거나 삭제되었습니다. | `file.recent.missing` | 웹 셸 |
 | 이 브라우저는 원래 파일에 쓸 수 없어 내려받습니다(브라우저의 내려받기 폴더). | `warning.downloadInstead` | 웹 셸 |

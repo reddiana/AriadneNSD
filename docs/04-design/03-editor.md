@@ -468,6 +468,7 @@ type CommandContext = { state: EditorState; store: DocumentStore; settings: Sett
 ```
 
 - 메뉴 · 커맨드 팔레트의 흐린 항목(`when`이 이유를 반환함)도 누를 수 있습니다. 누르면 실행하지 않고 그 이유를 상태 표시줄에 알립니다. 메뉴(컨텍스트 메뉴에 비활성으로 보이는 잘라내기 · 복사 · 붙여넣기 포함)의 흐린 항목은 마우스를 올리면 같은 이유를 툴팁으로 바로 보이고(`@media (hover: hover)`일 때만, 브라우저의 `title`이 아니라 `aria-describedby`로 연결한 요소), 제목과 키를 `ui.disabled`로 칠하며 hover 배경은 없습니다(키보드 포커스의 배경은 유지). 커맨드 팔레트는 글자 색만, 툴바 버튼은 글자 색만 흐립니다("막지 않고 알린다" → [[02-interaction-rules#디자인 원칙]]).
+- 메뉴의 모달(`ui/info-modals.tsx`)과 열기 · 저장 모달(`ui/places-modal.tsx`)의 코드는 첫 다운로드에 없고 `ui/fetched-modals.ts`가 받습니다(웹에서 받는 때 → [[06-web#5. 배포]]). 받는 동안에는 뒤의 화면만 흐려지고 `Esc`로 그만둘 수 있습니다. 받지 못하면(오프라인) 모달을 닫고 `warning.windowNotLoaded`로 알리며, 다시 열면 다시 받습니다 → [[0061-first-download-only-what-first-screen-needs|ADR-0061]]
 - `Modal`의 `size="narrow"`는 짧은 안내를 위한 좁은 창(폭 440px)이고 정보 창이 씁니다. 정보 창의 로고(그림 · 문자)는 `ui/about-logo.ts`의 별도 모듈이라 창을 열 때 동적 `import`로 받고(첫 다운로드에 들지 않음), 오기 전에는 같은 크기의 빈 상자가 자리를 지킵니다. 그림 로고는 장식(`alt=""`), 문자 로고의 대체 글자가 "AriadneNSD"입니다 → [[ux-decisions#AL1. 정보 창의 로고|AL1]]
 - UI의 한 부분을 여는 명령(환경 설정 · 커맨드 팔레트 · 문서 설정 · 사용법 · 알고리즘 갤러리 · AI에게 그려 달라고 하기 · 단축키 목록 · 이 버전에서 바뀐 것 · 개인정보 처리방침 · AriadneNSD에 대하여)은 그 UI(`editor`의 React 주변 UI)가 직접 등록합니다. 메뉴의 `group`을 90으로 두어 같은 메뉴의 다른 묶음 뒤에 옵니다. 키(`Ctrl`+`,` · `Ctrl`+`Shift`+`P` · `F1` · `?`)는 4장의 키 표가 이 명령 id로 보냅니다.
 

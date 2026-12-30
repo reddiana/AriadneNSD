@@ -343,13 +343,15 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 
 | 언제 | 무엇 |
 | --- | --- |
-| 페이지를 열 때 | JS(React와 `core` · `editor` · 셸, 그리고 나중에 받는 코드와 함께 쓰는 모듈의 작은 청크들). 첫 화면이 쓰지 않는 코드는 들지 않는다: 알고리즘 갤러리는 웹 앱에 들지 않고, 아래의 것은 쓸 때 받는다 → [[0061-first-download-only-what-first-screen-needs\|ADR-0061]] |
+| 페이지를 열 때 | JS(React와 `core` · `editor` · 셸, 글꼴의 작은 청크들). 첫 화면이 쓰는 모듈은 한 청크로 묶는다(`vite.config.ts`의 `firstScreenChunk`): 번들러에 맡기면 나중에 받는 코드와 함께 쓰는 모듈마다 작은 청크가 생겨 gzip한 합이 커진다. 첫 화면이 쓰지 않는 코드는 들지 않는다: 알고리즘 갤러리는 웹 앱에 들지 않고, 아래의 것은 쓸 때 받는다 → [[0061-first-download-only-what-first-screen-needs\|ADR-0061]] |
 | 〃 | 화면 글꼴의 슬라이스 0(라틴 · 문장 부호 · 기호, woff2) |
 | 첫 화면 전(화면 언어가 영어가 아니면, DB를 열며 함께) | 그 언어의 화면 문자열: `editor`의 엔진 · UI 카탈로그와 셸 카탈로그의 그 언어 표 셋. 언어를 바꾸면 그때 그 언어의 것 → [[0053-lazy-screen-language-catalogs\|ADR-0053]] |
 | 예제 모달을 열 때(첫 방문이면 바로) | 미리 렌더링해 둔 예제의 썸네일(화면 언어의 것, WebP 그림). 페이지가 렌더링하지 않고 브라우저가 이미지로 받아 렌더링한다. 예제의 다이어그램 내용(`editor`의 `examples/examples.ts`)도 이때 `loadExamples`로 받기 시작해, 고를 때 기다리지 않게 한다. 첫 다운로드에는 이름과 한 줄 설명(`exampleList`)만 든다. 받지 못하면(오프라인) 예제를 골랐을 때 다시 받아 보고, 그래도 안 되면 파일을 읽지 못했을 때와 같은 문장으로 알리고 문서를 바꾸지 않는다(`src/examples/open-example.ts`) |
 | 화면에 그 문자가 나올 때 | 화면 글꼴의 다른 슬라이스(라틴 확장 · 그리스 · 키릴, 가나 · 자모, 한글) → [[0040-screen-font-slices\|ADR-0040]] |
 | 문서를 처음 바꿀 때(미리 받음. 그 전에 저장 · 내보내기를 하면 그때) | 서브세팅 wasm(`hb-subset`)과 서브세터 · WOFF 코드(`fflate` 포함) |
 | 〃 | 서브셋을 떠낼 번들 글꼴(TTF) |
+| 편집 화면이 뜬 뒤(미리 받음. 공유 링크를 보기만 하면 받지 않음) | 열기 · 저장 모달(`editor`의 `ui/places-modal.tsx`). 연결이 끊긴 뒤에도 저장할 수 있게 부르기 전에 받는다 |
+| 메뉴의 모달을 처음 열 때 | 단축키 · 환경 설정 · 문서 설정 · 정보 · 이 버전에서 바뀐 것(`editor`의 `ui/info-modals.tsx`) |
 | 처음 PDF로 내보낼 때 | PDF 작성기와 글리프 읽기(번들 글꼴은 위의 것) |
 | `.nsd`를 처음 열거나 내보낼 때 | Structorizer `.nsd` 읽기 · 쓰기(`@ariadne-nsd/core/nsd`) |
 | 브라우저 문서를 처음 zip으로 내보내거나 zip에서 가져올 때 | zip(`fflate`) |
@@ -357,9 +359,9 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 
 크기는 코드가 바뀔 때마다 달라지므로 이 문서에 기록하지 않습니다. 청크마다의 크기(원래 크기와 gzip)는 웹 빌드(`src/`에서 `pnpm --filter @ariadne-nsd/web build`)가 출력하고, 첫 방문에 내려받는 파일과 그 합은 번들 사이즈 체크(`node apps/web/scripts/check-size.mjs`, CI `check` job의 "번들 사이즈 체크" 단계)가 출력합니다.
 
-CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 것(HTML · JS · CSS · 화면 글꼴의 슬라이스 0, gzip)이 250 KB 안인지 검증합니다(`src/apps/web/scripts/check-size.mjs`, QA-09). 한도는 그것이 필요한 커밋에서 일부러 올리고, 올린 경과는 그 스크립트의 머리 주석에 기록합니다.
+CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 것(HTML · JS · CSS · 화면 글꼴의 슬라이스 0, gzip)이 250 KB 안인지 검증합니다(`src/apps/web/scripts/check-size.mjs`, QA-09). 같은 스크립트가 다른 청크가 시작 스크립트를 정적으로 가져오지 않는지도 봅니다: 시작 스크립트는 점검 모드(9장)를 맨 위에서 기다리므로, 그런 청크가 있으면 서로 기다려 아무것도 열리지 않습니다. 한도는 그것이 필요한 커밋에서 일부러 올리고, 올린 경과는 그 스크립트의 머리 주석에 기록합니다.
 
-**웹의 버전.** 웹은 자기 버전을 가지며 원본은 `src/apps/web/package.json`의 `version`입니다(→ [[0063-versions-per-shell-and-core|ADR-0063]], [[01-architecture#7. 배포 구성]]). `src/web-version.ts`가 빌드 때 그 값을 읽고, 시작(`main.tsx`)과 점검 모드(`perf/perf-page.tsx`)가 `editor`에 `shellVersion`으로 넘깁니다. 도움말 › "AriadneNSD에 대하여"(`help.about`)는 이 버전과 core · editor 버전을 함께 보입니다(→ [[0064-version-per-package|ADR-0064]]). 도움말 › "이 버전에서 바뀐 것"의 글은 `editor`의 UI 카탈로그(`whatsNew.body`)에 있고, 모든 화면 언어에서 웹 버전으로 시작해야 합니다(T-1161). 그래서 웹 버전을 올리면 그 글도 새로 써야 테스트가 통과합니다.
+**웹의 버전.** 웹은 자기 버전을 가지며 원본은 `src/apps/web/package.json`의 `version`입니다(→ [[0063-versions-per-shell-and-core|ADR-0063]], [[01-architecture#7. 배포 구성]]). `src/web-version.ts`가 빌드 때 그 값을 읽고, 시작(`main.tsx`)과 점검 모드(`perf/perf-page.tsx`)가 `editor`에 `shellVersion`으로 넘깁니다. 도움말 › "AriadneNSD에 대하여"(`help.about`)는 이 버전과 core · editor 버전을 함께 보입니다(→ [[0064-version-per-package|ADR-0064]]). 도움말 › "이 버전에서 바뀐 것"의 글은 `editor`의 `ui/whats-new.ts`에 있고, 모든 화면 언어에서 웹 버전으로 시작해야 합니다(T-1161). 그래서 웹 버전을 올리면 그 글도 새로 써야 테스트가 통과합니다.
 
 > [!info] 미완성: 캐시 전략
 
