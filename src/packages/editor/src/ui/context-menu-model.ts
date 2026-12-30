@@ -74,7 +74,7 @@ const wrapLine = 'wrap';
  */
 const lineTable = {
   call: ['call.goTo', 'call.makeMethod', 'call.setTarget'],
-  edit: ['edit.text', 'edit.cut', 'edit.copy', pasteLine, 'edit.delete', moveLine],
+  edit: ['edit.text', 'edit.comment', 'edit.cut', 'edit.copy', pasteLine, 'edit.delete', moveLine],
   structure: [
     wrapLine,
     'block.unwrap',

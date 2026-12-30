@@ -1,5 +1,6 @@
 // Helpers shared by the commands: resolving a target, making blocks, finishing a result.
 import { createBlock } from '../model/block-kinds';
+import { isBlank } from '../model/invariants';
 import { createIdGenerator } from '../model/id';
 import type { IdGenerator } from '../model/id';
 import type { Block, Content, Id, Seq } from '../model/types';
@@ -134,14 +135,7 @@ function dropBlankDiagrams(content: Content): Content {
   if (content.diagrams.length < 2) {
     return content;
   }
-  const kept = content.diagrams.filter(
-    (diagram) =>
-      !(
-        diagram.head === null &&
-        diagram.body.blocks.length === 1 &&
-        diagram.body.blocks.every(isEmptyBlock)
-      ),
-  );
+  const kept = content.diagrams.filter((diagram) => !isBlank(diagram));
   if (kept.length === content.diagrams.length) {
     return content;
   }

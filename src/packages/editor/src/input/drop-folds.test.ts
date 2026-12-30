@@ -39,7 +39,7 @@ const headed = (blocks: ReadonlyArray<Block>, folds: ReadonlyArray<FoldMark>): C
 };
 const docWith = (content: Content, view: Partial<View> = {}): Doc => ({
   content,
-  view: { folded: [], opened: [], bands: true, resultSymbol: '←', ...view },
+  view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←', ...view },
 });
 
 /** `pa`, then the fold region `f` over `p0..p2`, then `pz`. */

@@ -5,7 +5,7 @@ import type { Id } from '@ariadne-nsd/core';
 
 import type { ContextMenuRequest } from '../contracts';
 import type { Hit, Point } from '../input/hit-test';
-import { hitTest, selectionOfHit } from '../input/hit-test';
+import { bareCommentAt, contains, hitTest, selectionOfHit } from '../input/hit-test';
 import { strokeOf } from '../input/keys';
 import type { DocIndex } from '../model/doc-index';
 import { ancestorsOf, isUnlabeledBranch } from '../model/doc-index';
@@ -16,9 +16,10 @@ import type { EditorSession } from '../session/session';
 import type { EditField } from '../state/editor-state';
 import type { DragKind, Interaction } from '../state/interaction';
 import type { Selection } from '../state/selection';
-import { foldBlocks, foldPath, selectedBlocks } from '../state/selection';
+import { foldBlocks, foldPath, selectBlock, selectedBlocks } from '../state/selection';
 import type { CanvasDrag } from './canvas-drag';
 import { dragThreshold } from './canvas-drag';
+import { commentMarkAt } from './comment-mark';
 import type { InlineEditor } from './inline-editor';
 import type { MoveDrag } from './move-drag';
 import type { WidthDrag } from './width-drag';
@@ -68,6 +69,8 @@ export type InputHost = {
   /** The block (or unlabeled branch) under the pointer, drawn by the edit layer. */
   readonly hover: () => Id | null;
   readonly setHover: (block: Id | null) => void;
+  /** Shows the comment of a balloon mark beside the pointer; `null` hides it (M128 Q5). */
+  readonly showComment: (of: Id | null, clientX: number, clientY: number) => void;
 };
 
 /** The first block of a fold region that lies in the selected range of blocks, or `null`. */
@@ -154,7 +157,8 @@ export class CanvasInput {
     );
     canvas.addEventListener(
       'pointerleave',
-      () => {
+      (event) => {
+        this.host.showComment(null, event.clientX, event.clientY);
         const isLeft = !this.host.widthDrag.isDragging && !this.host.moveDrag.isDragging;
         // Both leave, so neither is skipped.
         const isHandleChanged =
@@ -352,6 +356,12 @@ export class CanvasInput {
       shown.index,
       this.host.toDrawing(event.clientX, event.clientY),
     );
+    const bare = hit === null ? this.bareDiagramAt(event) : null;
+    if (bare !== null) {
+      // The comment of a diagram without a header selects what it is about: the whole body.
+      this.session.select(bare.body);
+      return;
+    }
     if (hit === null) {
       // The empty canvas clears the selection (interaction rules 2) and shows the focus (CF2).
       this.session.select(null);
@@ -441,11 +451,9 @@ export class CanvasInput {
       return;
     }
     const state = this.session.state;
-    const hit = hitTest(
-      state.layout,
-      this.session.shown().index,
-      this.host.toDrawing(event.clientX, event.clientY),
-    );
+    const point = this.host.toDrawing(event.clientX, event.clientY);
+    const hit = hitTest(state.layout, this.session.shown().index, point);
+    this.host.showComment(commentMarkAt(state.layout, point), event.clientX, event.clientY);
     const hover = this.hoverOf(hit);
     const isWidthChanged = this.host.widthDrag.hover(event.clientX, event.clientY);
     const isMoveChanged = this.host.moveDrag.hover(event.clientX, event.clientY);
@@ -454,6 +462,40 @@ export class CanvasInput {
       this.host.setHover(hover);
       this.host.schedule();
     }
+  }
+
+  /** The diagram without a header whose comment the pointer is on, with its whole body. */
+  private bareDiagramAt(
+    event: MouseEvent,
+  ): { readonly id: Id; readonly body: Selection | null } | null {
+    const point = this.host.toDrawing(event.clientX, event.clientY);
+    const id = bareCommentAt(this.session.state.layout, point);
+    if (id === null) {
+      return null;
+    }
+    const blocks = this.session.index().diagrams.get(id)?.body.blocks ?? [];
+    const first = blocks[0];
+    const last = blocks.at(-1);
+    const start = first === undefined ? null : selectBlock(this.session.index(), first.id);
+    const body: Selection | null =
+      start?.kind === 'blocks' && last !== undefined ? { ...start, focus: last.id } : start;
+    return { id, body };
+  }
+
+  /** The comment field the pointer is on: a drawn comment, or the mark of one that is not drawn. */
+  private commentAt(
+    event: MouseEvent,
+    hit: Hit | null,
+  ): Extract<EditField, { kind: 'comment' }> | null {
+    const { layout } = this.session.state;
+    const point = this.host.toDrawing(event.clientX, event.clientY);
+    const marked = commentMarkAt(layout, point) ?? bareCommentAt(layout, point);
+    if (marked !== null) {
+      return { kind: 'comment', node: marked };
+    }
+    const node = hit?.kind === 'block' ? hit.block : hit?.kind === 'diagramHead' ? hit.diagram : '';
+    const comment = layout.comments.get(node);
+    return comment !== undefined && contains(comment.box, point) ? { kind: 'comment', node } : null;
   }
 
   /**
@@ -501,6 +543,16 @@ export class CanvasInput {
       shown.index,
       this.host.toDrawing(event.clientX, event.clientY),
     );
+    const comment = this.commentAt(event, hit);
+    if (comment !== null) {
+      event.preventDefault();
+      if (shown.meanings.get(comment.node)?.kind === 'peek') {
+        this.session.notify('reason.peekReadOnly');
+        return;
+      }
+      this.startField(comment);
+      return;
+    }
     if (hit === null || hit.kind === 'toggle') {
       return;
     }
@@ -542,6 +594,10 @@ export class CanvasInput {
         break;
     }
     event.preventDefault();
+    this.startField(field);
+  }
+
+  private startField(field: EditField): void {
     const started = this.session.startEditing(field, 'selectAll');
     if (started !== true) {
       this.session.notify(started);

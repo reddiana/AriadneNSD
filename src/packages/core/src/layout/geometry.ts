@@ -20,6 +20,8 @@ export const geometry = {
   'size.label-room': 18,
   'size.label-inset': 6,
   'size.call-bar': 7,
+  // The room above a block's comment; its text sits a little closer to the top (UX CN1).
+  'size.comment-top': 5,
   'size.hat': 16,
   // The Event hat is min(size.hat-w, 45% of the diagram width) wide (visual design 5).
   'size.hat-w': 110,

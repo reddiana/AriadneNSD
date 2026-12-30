@@ -20,6 +20,8 @@ export type EditField =
    * goes to the next one.
    */
   | { readonly kind: 'call'; readonly block: Id; readonly part: CallPart }
+  /** The comment of a block or a diagram (R-BLK-17). `Tab` goes to its text and back. */
+  | { readonly kind: 'comment'; readonly node: Id }
   /** The name of a fold region (R-EDIT-23). `path` is the opened call path of a site region. */
   | { readonly kind: 'fold'; readonly fold: Id; readonly path?: Path };
 
@@ -131,13 +133,14 @@ export function withSelection(state: EditorState, selection: Selection | null): 
 }
 
 /**
- * Whether two views show the same: what is folded and opened, the name bands and the result
- * symbol. A change of any of these is an undo step (ADR-0048, M87 F5, UX UN2).
+ * Whether two views show the same: what is folded and opened, the name bands, the comments and
+ * the result symbol. A change of any of these is an undo step (ADR-0048, M87 F5, UX UN2).
  */
 export function isSameView(a: View, b: View): boolean {
   return (
     a === b ||
     (a.bands === b.bands &&
+      a.comments === b.comments &&
       a.resultSymbol === b.resultSymbol &&
       sameItems(a.folded, b.folded) &&
       a.opened.length === b.opened.length &&

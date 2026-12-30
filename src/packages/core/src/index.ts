@@ -9,6 +9,7 @@ export type {
   CallTarget,
   Case,
   Catch,
+  Comment,
   Content,
   Diagram,
   Doc,
@@ -113,7 +114,7 @@ export {
 export type { TextSize } from './text/measure-text';
 export { fontSizes, lineHeight, measureLine, measureText, splitLines } from './text/measure-text';
 export type { Token, TokenKind } from './text/syntax';
-export { isTextKind, textKinds, tokenize, tokenLines } from './text/syntax';
+export { isTextKind, lineCommentMark, textKinds, tokenize, tokenLines } from './text/syntax';
 export {
   foldedAfterInline,
   forgetRetargeted,
@@ -159,6 +160,7 @@ export type {
   LayoutNode,
   LayoutResult,
   ParallelColumn,
+  PlacedComment,
   PlacedText,
   TryBand,
 } from './layout/types';
@@ -206,6 +208,8 @@ export type { DeleteBlocksArgs } from './commands/delete';
 export { deleteBlocks } from './commands/delete';
 export type { EditTextArgs } from './commands/edit-text';
 export { editText } from './commands/edit-text';
+export type { EditCommentArgs } from './commands/edit-comment';
+export { editComment } from './commands/edit-comment';
 export type { MoveBranchArgs } from './commands/move';
 export { moveBranch } from './commands/move';
 export type { MoveToArgs } from './commands/move-to';
@@ -312,6 +316,7 @@ export {
   callTargetKinds,
   headKinds,
   headStyles,
+  ifLabelSets,
   resultSymbols,
 } from './format/model-values';
 export type { Drawing, EmbeddedFont, SvgFileParts } from './format/svg-file';

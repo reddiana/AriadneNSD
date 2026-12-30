@@ -68,12 +68,12 @@ The outline of a model (full field list and more examples: [references/model.md]
 ```json
 {
   "format": "ariadne-nsd",
-  "version": 5,
+  "version": 6,
   "settings": { "textKind": "plain", "theme": "default", "headStyle": "title", "locale": "en" },
   "diagrams": [
     { "id": "d1", "head": { "kind": "method", "text": "max(a, n)" }, "body": [ ...blocks... ] }
   ],
-  "view": { "folded": [], "opened": [], "bands": true, "resultSymbol": "←" }
+  "view": { "folded": [], "opened": [], "bands": true, "comments": true, "resultSymbol": "←" }
 }
 ```
 
@@ -100,6 +100,7 @@ A body is an array of blocks, drawn top to bottom. The block kinds are `process`
 | Call | `{"id":"b10","kind":"call","target":{"kind":"named","name":"swap"},"args":"a[i], a[j]","result":""}` |
 
 - `text` is what is written in the block: one statement per process block. Use `\n` only to break one long statement or condition into lines.
+- `comment` (optional, on any block and on a diagram): a note about it, drawn at its top. Write it after `kind` (in a diagram, after `head`), without `//` or `#`; `\n` starts a new line. Leave the key out when there is none: `"comment": ""` does not open. Branches, arms and catches have none.
 - A loop that counts is a `while` block whose text starts with `for`, for example `{"id":"b6","kind":"while","text":"for i = 0 to n - 1","body":[...]}`. There is no `for` kind.
 - If: both `yes` and `no` are required. A branch may have `"label"` to replace "True"/"False".
 - Case: every arm needs `label`. `otherwise` (the default branch) is optional.
@@ -113,13 +114,13 @@ A body is an array of blocks, drawn top to bottom. The block kinds are `process`
 
 1. Ids: diagrams `d1, d2, …`, blocks `b1, b2, …`, branches and arms `r1, r2, …`, fold regions `f1, f2, …`. A prefix and a whole number from 1, no leading zeros, at most 15 digits. Every id is used once in the whole document.
 2. Every `body` holds at least one block. An empty branch holds an empty process block: `{"id":"b9","kind":"process","text":""}`.
-3. Only the keys shown here and in the reference. No other keys, no comments, no trailing commas.
+3. Only the keys shown here and in the reference. No other keys, no JSON comments (`//`), no trailing commas.
 4. Plain JSON strings: escape `"` and `\` as `\"` and `\\`.
 
 ### Example: find the largest value
 
 ```json
-{"format":"ariadne-nsd","version":5,"settings":{"textKind":"plain","theme":"default","headStyle":"title","locale":"en"},"diagrams":[{"id":"d1","head":{"kind":"method","text":"max(a, n)"},"body":[{"id":"b1","kind":"process","text":"m = a[0]"},{"id":"b2","kind":"while","text":"for i = 1 to n - 1","body":[{"id":"b3","kind":"if","text":"a[i] > m","yes":{"id":"r1","body":[{"id":"b4","kind":"process","text":"m = a[i]"}]},"no":{"id":"r2","body":[{"id":"b5","kind":"process","text":""}]}}]},{"id":"b6","kind":"process","text":"return m"}]}],"view":{"folded":[],"opened":[],"bands":true,"resultSymbol":"←"}}
+{"format":"ariadne-nsd","version":6,"settings":{"textKind":"plain","theme":"default","headStyle":"title","locale":"en"},"diagrams":[{"id":"d1","head":{"kind":"method","text":"max(a, n)"},"body":[{"id":"b1","kind":"process","text":"m = a[0]"},{"id":"b2","kind":"while","text":"for i = 1 to n - 1","body":[{"id":"b3","kind":"if","text":"a[i] > m","yes":{"id":"r1","body":[{"id":"b4","kind":"process","text":"m = a[i]"}]},"no":{"id":"r2","body":[{"id":"b5","kind":"process","text":""}]}}]},{"id":"b6","kind":"process","text":"return m"}]}],"view":{"folded":[],"opened":[],"bands":true,"comments":true,"resultSymbol":"←"}}
 ```
 
 ### Example: a Case

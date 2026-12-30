@@ -30,7 +30,7 @@ const headed = (blocks: ReadonlyArray<Block>, folds: ReadonlyArray<FoldMark>): C
 };
 const docWith = (content: Content, view: Partial<View> = {}): Doc => ({
   content,
-  view: { folded: [], opened: [], bands: true, resultSymbol: '←', ...view },
+  view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←', ...view },
 });
 
 function placesOf(doc: Doc) {

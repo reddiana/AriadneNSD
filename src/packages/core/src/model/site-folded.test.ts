@@ -54,6 +54,7 @@ const viewOf = (view: Partial<View>): View => ({
   folded: [],
   opened: [],
   bands: true,
+  comments: true,
   resultSymbol: '←',
   ...view,
 });

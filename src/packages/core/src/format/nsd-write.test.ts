@@ -267,7 +267,6 @@ describe('writing then reading a .nsd file', () => {
       expect(checkInvariants(read.content)).toEqual([]);
       expect(bare(read.content)).toEqual(bare(original));
       expect(read.losses).toEqual({
-        comments: 0,
         colors: 0,
         disabled: 0,
         unknownElements: 0,

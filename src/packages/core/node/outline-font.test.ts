@@ -43,7 +43,7 @@ const doc: Doc = {
       },
     ],
   },
-  view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+  view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' },
 };
 
 describe('outlined text with the bundled font', () => {

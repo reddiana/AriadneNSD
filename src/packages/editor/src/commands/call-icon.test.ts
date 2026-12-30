@@ -170,7 +170,7 @@ describe('the call block icon of the toolbar', () => {
     const content = sample();
     const doc = {
       content,
-      view: { folded: [], opened: [], bands: true, resultSymbol: '←' as const },
+      view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' as const },
     };
     const result = layout(doc);
     const index = indexDoc(content);

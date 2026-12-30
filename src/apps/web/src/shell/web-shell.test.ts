@@ -1,5 +1,11 @@
 import type { Doc } from '@ariadne-nsd/core';
-import { assembleSvgFile, createDoc, renderDoc, serializeModelJson } from '@ariadne-nsd/core';
+import {
+  assembleSvgFile,
+  createDoc,
+  currentFormatVersion,
+  renderDoc,
+  serializeModelJson,
+} from '@ariadne-nsd/core';
 import { examples } from '@ariadne-nsd/editor';
 import { unzipSync } from 'fflate';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -420,11 +426,13 @@ function hub(): () => Channel {
   };
 }
 
+const current = String(currentFormatVersion);
+
 /** The saved file with its model version changed to `version` (attribute and JSON). */
 function withVersion(version: number): string {
   return savedFile
-    .replace(/ version="5" /, ` version="${String(version)}" `)
-    .replace(/"version": 5/, `"version": ${String(version)}`);
+    .replace(` version="${current}" `, ` version="${String(version)}" `)
+    .replace(`"version": ${current}`, `"version": ${String(version)}`);
 }
 
 afterEach(() => {
@@ -661,7 +669,8 @@ describe('web shell: opening', () => {
     const { shell, editor } = setup();
     await shell.start(editor);
     const before = editor.opened.length;
-    await shell.openFile(new File([savedFile.replace('"version": 5', '"version": 6')], 'x.ns.svg'));
+    const mixed = savedFile.replace(`"version": ${current}`, '"version": 7');
+    await shell.openFile(new File([mixed], 'x.ns.svg'));
     expect(editor.opened.length).toBe(before);
     expect(editor.notices.at(-1)).toBe(
       '“x.ns.svg” is damaged and cannot be edited. The file was not changed.',
@@ -2128,12 +2137,12 @@ describe('web shell: documents pasted as text (R-WEB-11)', () => {
 });
 
 describe('web shell: Structorizer files (R-EXP-05)', () => {
-  // A small file of our own: one instruction with a comment and a color.
+  // A small file of our own: one instruction with a comment, a color and the disabled state.
   const nsd = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<root xmlns:nsd="https://structorizer.fisch.lu" version="3.32-35" text="&#34;sort&#34;" comment="" color="ffffff" type="program" style="nice">',
     '\t<children>',
-    '\t\t<instruction text="&#34;a &lt;- 1&#34;" comment="&#34;note&#34;" color="ffff80" rotated="0" disabled="0"></instruction>',
+    '\t\t<instruction text="&#34;a &lt;- 1&#34;" comment="&#34;note&#34;" color="ffff80" rotated="0" disabled="1"></instruction>',
     '\t</children>',
     '</root>',
   ].join('\n');
@@ -2144,11 +2153,14 @@ describe('web shell: Structorizer files (R-EXP-05)', () => {
     await shell.openFile(new File([nsd], '과제.nsd'));
     const opened = editor.opened.at(-1);
     expect(opened?.doc?.content.diagrams).toHaveLength(1);
+    expect(opened?.doc?.content.diagrams[0]?.body.blocks[0]?.comment).toBe('note');
     expect(opened?.text).toBeNull();
     expect(opened?.store.name).toBe('과제.ns.svg');
     expect(opened?.store.canWriteInPlace).toBe(false);
     expect(editor.status().name).toBe('과제.ns.svg');
-    expect(editor.notices.at(-1)).toBe('Imported “과제.nsd”. Not imported: 1 comment, colors.');
+    expect(editor.notices.at(-1)).toBe(
+      'Imported “과제.nsd”. Not imported: colors, the disabled state of 1 element.',
+    );
     expect(editor.levels.at(-1)).toBe('warn');
     // It is a copy in the recent files, and opening that entry imports it again.
     expect((await db.recentFiles()).map((entry) => entry.name)).toEqual(['과제.nsd']);
@@ -2164,7 +2176,7 @@ describe('web shell: Structorizer files (R-EXP-05)', () => {
     await settle();
     expect(editor.status().name).toBe('task.ns.svg');
     expect(editor.notices.at(-1)).toBe(
-      '“task.nsd”를 가져왔습니다. 주석 1개는 가져오지 않았습니다.',
+      '“task.nsd”를 가져왔습니다. 비활성 표시 1개는 가져오지 않았습니다.',
     );
   });
 

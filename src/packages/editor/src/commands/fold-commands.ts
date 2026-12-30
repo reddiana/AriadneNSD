@@ -414,5 +414,16 @@ export function foldCommands(deps: FoldDeps): ReadonlyArray<CommandSpec> {
     menu: { menu: 'view', group: 3, order: 1 },
   });
 
-  return [toggleSpec, openSpec, closeSpec, makeSpec, removeSpec, bandsSpec];
+  const commentsSpec = spec('view.comments', {
+    edits: false,
+    when: always,
+    run: (state) => {
+      const view = state.doc.view;
+      session.setView({ ...view, comments: !view.comments });
+    },
+    checked: (state) => state.doc.view.comments,
+    menu: { menu: 'view', group: 3, order: 2 },
+  });
+
+  return [toggleSpec, openSpec, closeSpec, makeSpec, removeSpec, bandsSpec, commentsSpec];
 }

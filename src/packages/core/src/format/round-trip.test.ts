@@ -23,7 +23,8 @@ import { assembleSvgFile, openSvgFile } from './svg-file';
 // are unique and fold ranges point at blocks of their own sequence.
 
 type RawFold = { readonly from: number; readonly to: number; readonly name: string | undefined };
-type RawSeq = { readonly blocks: ReadonlyArray<RawBlock>; readonly folds: ReadonlyArray<RawFold> };
+type RawItem = { readonly raw: RawBlock; readonly comment: string | undefined };
+type RawSeq = { readonly blocks: ReadonlyArray<RawItem>; readonly folds: ReadonlyArray<RawFold> };
 type RawBranch = { readonly label: string | undefined; readonly body: RawSeq };
 type RawBlock =
   | { readonly kind: 'process'; readonly text: string }
@@ -64,6 +65,11 @@ const text = fc.oneof(
   ),
 );
 const optionalText = fc.option(text, { nil: undefined });
+// Never empty: a block or diagram without a comment has no field (ADR-0069).
+const optionalComment = fc.option(
+  text.filter((value) => value !== ''),
+  { nil: undefined },
+);
 const blockRef = fc.nat(40).map((number) => `b${String(number + 1)}`);
 const diagramRef = fc.nat(5).map((number) => `d${String(number + 1)}`);
 const rawFold = fc.record({ from: fc.nat(), to: fc.nat(), name: optionalText });
@@ -75,7 +81,10 @@ const target: fc.Arbitrary<CallTarget> = fc.oneof(
 
 function rawSeq(depth: number): fc.Arbitrary<RawSeq> {
   return fc.record({
-    blocks: fc.array(rawBlock(depth), { minLength: 1, maxLength: 3 }),
+    blocks: fc.array(fc.record({ raw: rawBlock(depth), comment: optionalComment }), {
+      minLength: 1,
+      maxLength: 3,
+    }),
     folds: fc.array(rawFold, { maxLength: 2 }),
   });
 }
@@ -129,7 +138,11 @@ function rawBlock(depth: number): fc.Arbitrary<RawBlock> {
 }
 
 function numberDoc(
-  diagrams: ReadonlyArray<{ readonly head: Diagram['head']; readonly body: RawSeq }>,
+  diagrams: ReadonlyArray<{
+    readonly head: Diagram['head'];
+    readonly comment: string | undefined;
+    readonly body: RawSeq;
+  }>,
 ): Content['diagrams'] {
   const counters = { b: 0, r: 0, f: 0 };
   const next = (prefix: keyof typeof counters): string => {
@@ -139,7 +152,7 @@ function numberDoc(
   const pick = <T>(items: ReadonlyArray<T>, index: number): T => items[index % items.length] as T;
 
   const seq = (raw: RawSeq): Seq => {
-    const blocks = raw.blocks.map(block);
+    const blocks = raw.blocks.map((item) => ({ ...block(item.raw), ...commentField(item) }));
     const ids = blocks.map((item) => item.id);
     const folds = raw.folds.map((fold): FoldMark => ({
       id: next('f'),
@@ -201,9 +214,13 @@ function numberDoc(
   return diagrams.map((diagram, index) => ({
     id: `d${String(index + 1)}`,
     head: diagram.head,
+    ...commentField(diagram),
     body: seq(diagram.body),
   }));
 }
+
+const commentField = (of: { readonly comment: string | undefined }): { comment?: string } =>
+  of.comment === undefined ? {} : { comment: of.comment };
 
 const head = fc.option(
   fc.record({ kind: fc.constantFrom('event' as const, 'method' as const), text }),
@@ -218,7 +235,10 @@ const someId = fc.oneof(
 
 const docAndKept: fc.Arbitrary<{ readonly doc: Doc; readonly kept: KeptSettings }> = fc
   .record({
-    diagrams: fc.array(fc.record({ head, body: rawSeq(2) }), { minLength: 1, maxLength: 3 }),
+    diagrams: fc.array(fc.record({ head, comment: optionalComment, body: rawSeq(2) }), {
+      minLength: 1,
+      maxLength: 3,
+    }),
     theme: text,
     headStyle: fc.constantFrom('shape' as const, 'title' as const),
     locale: fc.constantFrom(...locales),
@@ -231,6 +251,7 @@ const docAndKept: fc.Arbitrary<{ readonly doc: Doc; readonly kept: KeptSettings 
     folded: fc.array(someId, { maxLength: 8 }),
     opened: fc.array(fc.array(blockRef, { minLength: 1, maxLength: 3 }), { maxLength: 4 }),
     bands: fc.boolean(),
+    comments: fc.boolean(),
     resultSymbol: fc.constantFrom('←' as const, '=' as const),
   })
   .map((raw) => ({
@@ -248,6 +269,7 @@ const docAndKept: fc.Arbitrary<{ readonly doc: Doc; readonly kept: KeptSettings 
         folded: raw.folded,
         opened: raw.opened,
         bands: raw.bands,
+        comments: raw.comments,
         resultSymbol: raw.resultSymbol,
       },
     },

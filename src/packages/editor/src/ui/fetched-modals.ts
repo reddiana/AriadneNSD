@@ -1,5 +1,5 @@
-// Modals that are not in the first download (ADR-0061): their code is fetched when one is needed,
-// and kept.
+// Modals and menus that are not in the first download (ADR-0061): their code is fetched when one
+// is needed, and kept.
 
 import { useEffect, useReducer, useRef } from 'react';
 
@@ -38,6 +38,9 @@ export const infoModals = fetchedOnce(() => import('./info-modals'));
 /** The open · save modal. */
 export const placesModal = fetchedOnce(() => import('./places-modal'));
 
+/** The context menu, with its strip of block icons. */
+export const contextMenuCode = fetchedOnce(() => import('./context-menu'));
+
 /**
  * The code while it is needed and here, else `null`. Draws again when it has come. `onFailed` is
  * called when it cannot be fetched and is still needed.
@@ -46,8 +49,11 @@ export function useFetched<T>(code: Fetched<T>, isNeeded: boolean, onFailed: () 
   const [, redraw] = useReducer((count: number) => count + 1, 0);
   const failed = useRef(onFailed);
   failed.current = onFailed;
+  const drawn = isNeeded ? code.now() : null;
+  const isMissing = isNeeded && drawn === null;
   useEffect(() => {
-    if (!isNeeded || code.now() !== null) return;
+    // Also when the code came after this was drawn: `load` is done at once, and it is drawn again.
+    if (!isMissing) return;
     let isWaiting = true;
     code.load().then(
       () => {
@@ -60,6 +66,6 @@ export function useFetched<T>(code: Fetched<T>, isNeeded: boolean, onFailed: () 
     return () => {
       isWaiting = false;
     };
-  }, [code, isNeeded]);
-  return isNeeded ? code.now() : null;
+  }, [code, isMissing]);
+  return drawn;
 }

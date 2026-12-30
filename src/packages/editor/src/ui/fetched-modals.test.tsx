@@ -1,12 +1,19 @@
 // @vitest-environment happy-dom
 // The modals whose code is fetched when one opens (ADR-0061): while it is on its way, when it
-// cannot be had, and the open · save modal, which is fetched ahead.
-import { act, cleanup, screen } from '@testing-library/react';
+// cannot be had, and the open · save modal and the context menu, which are fetched ahead.
+import { act, cleanup, render, screen } from '@testing-library/react';
+import type { ReactElement } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { proc } from '../engine-test-support';
 import type { Fetched } from './fetched-modals';
-import { fetchedOnce, infoModals, placesModal } from './fetched-modals';
+import {
+  contextMenuCode,
+  fetchedOnce,
+  infoModals,
+  placesModal,
+  useFetched,
+} from './fetched-modals';
 import type { PlacesAnswer, PlacesHost } from './places-modal';
 import { closeEditors, openEditor } from './real-editor-test-support';
 import { fakeEngine, renderApp } from './test-support';
@@ -91,6 +98,23 @@ describe('fetchedOnce', () => {
   });
 });
 
+describe('useFetched', () => {
+  it('T-4070 · QA-09: draws again when the code came between drawing and the effect', async () => {
+    let calls = 0;
+    // Not here when it is drawn, here from then on.
+    const code: Fetched<string> = {
+      now: () => {
+        calls += 1;
+        return calls === 1 ? null : 'code';
+      },
+      load: () => Promise.resolve('code'),
+    };
+    const Shown = (): ReactElement => <p>{useFetched(code, true, () => undefined) ?? 'nothing'}</p>;
+    render(<Shown />);
+    expect(await screen.findByText('code')).toBeTruthy();
+  });
+});
+
 describe('a modal whose code is not here yet', () => {
   it('T-3991 · QA-09: opens when the code comes; nothing is fetched before it is asked for', async () => {
     const code = notHere(infoModals);
@@ -154,5 +178,36 @@ describe('the open · save modal', () => {
     await code.fail();
     expect(answers).toEqual([null]);
     expect(engine.told).toEqual([notLoaded]);
+  });
+});
+
+describe('the context menu', () => {
+  it('T-4063 · QA-09: is fetched as soon as the document can be edited, not for a viewer; asked for before that, it opens when it comes', async () => {
+    const code = notHere(contextMenuCode);
+    const viewer = renderApp(fakeEngine([]), { onEdit: () => undefined });
+    expect(code.load).not.toHaveBeenCalled();
+    viewer.unmount();
+    const editor = openEditor([proc('a')]);
+    expect(code.load).toHaveBeenCalled();
+    editor.keys('j');
+    editor.press('F10', { shiftKey: true });
+    expect(editor.interaction()).toBe('popup contextMenu');
+    expect(document.querySelector('.ans-context-menu')).toBeNull();
+    await code.arrive();
+    expect(document.querySelector('.ans-context-menu')).not.toBeNull();
+  });
+
+  it('T-4064 · QA-09: gives the keys back and says so when it cannot be fetched', async () => {
+    const code = notHere(contextMenuCode);
+    const engine = fakeEngine([]);
+    renderApp(engine);
+    act(() => {
+      engine.openContextMenu({ x: 10, y: 10 });
+    });
+    expect(engine.overlays).toEqual(['contextMenu']);
+    await code.fail();
+    expect(engine.overlays).toEqual([]);
+    expect(engine.told).toEqual([notLoaded]);
+    expect(engine.focused()).toBeGreaterThan(0);
   });
 });

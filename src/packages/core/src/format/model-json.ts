@@ -1,5 +1,6 @@
 // Model JSON serialization: docs/05-spec/01-file-format.md, section 3.
 import type { Locale } from '../i18n/messages';
+import { commentField } from '../model/comment';
 import { existingPaths, seqFoldableIds, siteFoldedEntries } from '../model/site-folded';
 import type {
   Arm,
@@ -18,7 +19,7 @@ import type {
 export const formatName = 'ariadne-nsd';
 
 /** The file format version this code writes (01-file-format 5). */
-export const currentFormatVersion = 5;
+export const currentFormatVersion = 6;
 
 /**
  * Setting values read from a file that this version does not know, kept so that saving writes
@@ -66,6 +67,7 @@ function modelJson(doc: Doc, kept: KeptSettings): unknown {
       theme: settings.theme,
       headStyle: settings.headStyle,
       locale,
+      ...(settings.ifLabels === undefined ? {} : { ifLabels: settings.ifLabels }),
       // Omitted when off, so files without outlines stay as they were (01-file-format 3.3).
       ...(settings.textOutlines === true ? { textOutlines: true } : {}),
     },
@@ -80,6 +82,7 @@ function diagramJson(diagram: Diagram): unknown {
     ...(diagram.head === null
       ? {}
       : { head: { kind: diagram.head.kind, text: diagram.head.text } }),
+    ...commentField(diagram),
     // Left out for the automatic place, so such diagrams are written as before (ADR-0066).
     ...(diagram.position === undefined
       ? {}
@@ -129,56 +132,52 @@ function armJson(arm: Arm): unknown {
   return { id: arm.id, label: arm.label, ...seqJson(arm.body) };
 }
 
+/** Every kind starts with `id`, `kind` and its comment, left out without one (ADR-0069). */
 function blockJson(block: Block): unknown {
+  return { id: block.id, kind: block.kind, ...commentField(block), ...blockFields(block) };
+}
+
+/** The fields of a block's own kind. */
+function blockFields(block: Block): object {
   switch (block.kind) {
     case 'process':
     case 'exit':
-      return { id: block.id, kind: block.kind, text: block.text };
+      return { text: block.text };
     case 'endless':
-      return { id: block.id, kind: block.kind, ...seqJson(block.body) };
+      return seqJson(block.body);
     case 'try':
       return {
-        id: block.id,
-        kind: block.kind,
         ...seqJson(block.body),
         catches: block.catches.map(armJson),
         ...(block.finally === null ? {} : { finally: branchJson(block.finally) }),
       };
     case 'parallel':
       return {
-        id: block.id,
-        kind: block.kind,
         text: block.text,
         branches: block.branches.map((branch) => ({ id: branch.id, ...seqJson(branch.body) })),
       };
     case 'if':
       return {
-        id: block.id,
-        kind: block.kind,
         text: block.text,
         yes: branchJson(block.yes),
         no: branchJson(block.no),
       };
     case 'case':
       return {
-        id: block.id,
-        kind: block.kind,
         text: block.text,
         arms: block.arms.map(armJson),
         ...(block.otherwise === null ? {} : { otherwise: branchJson(block.otherwise) }),
       };
     case 'while':
     case 'doWhile':
-      return { id: block.id, kind: block.kind, text: block.text, ...seqJson(block.body) };
+      return { text: block.text, ...seqJson(block.body) };
     case 'call':
-      return callJson(block);
+      return callFields(block);
   }
 }
 
-function callJson(call: Call): unknown {
+function callFields(call: Call): object {
   return {
-    id: call.id,
-    kind: call.kind,
     target: targetJson(call.target),
     args: call.args,
     result: call.result,
@@ -205,6 +204,7 @@ function viewJson(doc: Doc): unknown {
     folded: [...foldable.filter((id) => folded.has(id)), ...siteFoldedEntries(doc)],
     opened: existingPaths(content, view.opened),
     bands: view.bands,
+    comments: view.comments,
     resultSymbol: view.resultSymbol,
   };
 }

@@ -14,6 +14,11 @@ const headStyleSet = { title: true, shape: true } as const satisfies Record<
   true
 >;
 
+const ifLabelsSet = { 'wahr-falsch': true } as const satisfies Record<
+  NonNullable<Settings['ifLabels']>,
+  true
+>;
+
 const resultSymbolSet = { '←': true, '=': true } as const satisfies Record<
   View['resultSymbol'],
   true
@@ -32,6 +37,11 @@ export const headKinds = Object.keys(headKindSet) as ReadonlyArray<Head['kind']>
 
 /** How headers are drawn (`settings.headStyle`). */
 export const headStyles = Object.keys(headStyleSet) as ReadonlyArray<Settings['headStyle']>;
+
+/** The words on the branches of an If other than those of the locale (`settings.ifLabels`). */
+export const ifLabelSets = Object.keys(ifLabelsSet) as ReadonlyArray<
+  NonNullable<Settings['ifLabels']>
+>;
 
 /** The symbol between a call's result and the call (`view.resultSymbol`). */
 export const resultSymbols = Object.keys(resultSymbolSet) as ReadonlyArray<View['resultSymbol']>;

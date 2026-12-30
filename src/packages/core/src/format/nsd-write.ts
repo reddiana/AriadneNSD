@@ -3,7 +3,8 @@
 // as Structorizer's `<-`.
 import { isEmptyBlock } from '../model/block-kinds';
 import { bareCallName, headName } from '../model/head';
-import type { Block, Branch, Content, Seq, Try } from '../model/types';
+import { commentOfText } from '../model/comment';
+import type { Block, Branch, Comment, Content, Seq, Try } from '../model/types';
 import { encodeCommaText, escapeAttribute } from './comma-text';
 
 /** The format version written, in Structorizer's own naming (`version` of `<root>`). */
@@ -44,7 +45,7 @@ export function writeNsd(
   const stats: Stats = { nestedTries: 0 };
   const out: string[] = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    `<root xmlns:nsd="https://structorizer.fisch.lu" version="${structorizerVersion}" text="${textAttribute(text)}" comment="" color="ffffff" type="${type}" style="nice">`,
+    `<root xmlns:nsd="https://structorizer.fisch.lu" version="${structorizerVersion}" text="${textAttribute(text)}" comment="${commentAttribute(diagram.comment)}" color="ffffff" type="${type}" style="nice">`,
   ];
   writeSeq(content, diagram.body, 'children', 1, out, stats);
   out.push('</root>');
@@ -61,6 +62,13 @@ function textAttribute(text: string): string {
   // A single blank line cannot be told from no lines in a comma text.
   const lines = converted.trim() === '' && !converted.includes('\n') ? [] : converted.split('\n');
   return escapeAttribute(encodeCommaText(lines));
+}
+
+/** The attribute text of a comment: its lines as comma text. Nothing else is converted. */
+function commentAttribute(comment: Comment | undefined): string {
+  return comment === undefined || commentOfText(comment) === null
+    ? ''
+    : escapeAttribute(encodeCommaText(comment.split('\n')));
 }
 
 function writeSeq(
@@ -92,9 +100,10 @@ function writeBlock(
   stats: Stats,
 ): void {
   const pad = '\t'.repeat(depth);
+  const comment = commentAttribute(block.comment);
   // Attribute order as Structorizer writes it: `before` goes ahead of the color, `after` behind it.
   const open = (tag: string, text: string, before = '', after = '', close = ''): string =>
-    `${pad}<${tag} text="${textAttribute(text)}" comment=""${before} color="ffffff"${after} disabled="0"${close}>`;
+    `${pad}<${tag} text="${textAttribute(text)}" comment="${comment}"${before} color="ffffff"${after} disabled="0"${close}>`;
   const leaf = (tag: string, text: string, after = '', close = ''): void => {
     out.push(`${open(tag, text, '', after, close)}</${tag}>`);
   };
@@ -146,7 +155,7 @@ function writeBlock(
         'forever',
         'qForever',
         block.body,
-        `${pad}<forever comment="" color="ffffff" disabled="0">`,
+        `${pad}<forever comment="${comment}" color="ffffff" disabled="0">`,
       );
       return;
     case 'try':
@@ -168,7 +177,7 @@ const emptySeq: Seq = { blocks: [{ id: '', kind: 'process', text: '' }], folds: 
  * A Try: Structorizer's has one catch whose text is the exception variable, so a Try with n
  * catches is written as n Trys inside each other. The innermost holds the body and the first
  * catch; each outer one holds the one before in its `qTry` and the next catch. The finally
- * branch goes to the outermost; the others get an empty `qFinally`.
+ * branch and the comment go to the outermost; the others get an empty `qFinally` and none.
  */
 function writeTry(content: Content, block: Try, depth: number, out: string[], stats: Stats): void {
   const last = block.catches.length - 1;
@@ -179,8 +188,9 @@ function writeTry(content: Content, block: Try, depth: number, out: string[], st
     if (catches === undefined) {
       return;
     }
+    const comment = commentAttribute(level === last ? block.comment : undefined);
     out.push(
-      `${pad}<try text="${textAttribute(catches.label)}" comment="" color="ffffff" disabled="0">`,
+      `${pad}<try text="${textAttribute(catches.label)}" comment="${comment}" color="ffffff" disabled="0">`,
     );
     if (level === 0) {
       writeSeq(content, block.body, 'qTry', at + 1, out, stats);

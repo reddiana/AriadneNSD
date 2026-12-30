@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M128 주석을 달고 고치기</title>
+<meta name="claude:search" content="NS 차트 편집기에서 블록의 주석을 여는 키, 주석과 텍스트를 함께 고치는 방법, 헤더와 펴 보인 호출 블록에서 주석의 자리, 주석 보기를 껐을 때의 표시를 견주는 시안. 다이어그램에 직접 주석을 달아 볼 수 있다.">
+<style>
+@font-face { font-family: "AriadneNSD Mono"; src: url("data:font/woff2;base64,@@FONT@@") format("woff2"); }
+:root { color-scheme: light; --text:#151a22; --muted:#5a6476; --line:#d5dae3; --panel:#f3f5f8; --pick:#d0500b; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin:0; color:var(--text); background:#fff; font:16px/1.6 "Pretendard","Malgun Gothic",system-ui,sans-serif; overflow-x:clip; }
+main { max-width:1500px; margin:0 auto; padding:28px max(16px, 2vw) 64px; }
+h1 { font-size:28px; line-height:1.2; margin:0 0 4px; } h2 { font-size:21px; margin:48px 0 6px; padding-top:20px; border-top:1px solid var(--line); } h3 { font-size:16px; margin:24px 0 6px; }
+p { margin:6px 0; max-width:900px; } ul { margin:6px 0; padding-left:20px; max-width:900px; } li { margin:3px 0; }
+.sub, figcaption { color:var(--muted); } code { font-family:"AriadneNSD Mono",Consolas,monospace; font-size:.92em; background:var(--panel); padding:0 3px; border-radius:3px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:16px; margin:14px 0; }
+.card { border:1px solid var(--line); border-radius:8px; padding:14px; } .card.pick { border:2px solid var(--pick); padding:13px; }
+.card h3 { margin:0 0 8px; } .card ul { font-size:15px; margin-top:10px; } .bad { color:#9a3a10; }
+.scroll { overflow-x:auto; }
+.cells { display:flex; flex-wrap:wrap; gap:12px; margin:12px 0; }
+figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px; max-width:100%; }
+figure.night { background:#2b303a; } figure.night figcaption { color:#d7dce6; }
+figcaption { font-size:14px; margin-bottom:4px; }
+.stage { position:relative; } .stage > div > svg { display:block; }
+.mark { position:absolute; width:18px; height:16px; padding:0; border:0; background:none; cursor:pointer; }
+.mark > svg { display:block; } .mark::before { content:""; position:absolute; inset:-8px; }
+.tip { display:none; position:absolute; right:0; top:20px; z-index:5; width:max-content; max-width:220px; padding:5px 9px; border-radius:5px; background:#151a22; color:#fff; font:13px/1.45 "Malgun Gothic",sans-serif; text-align:left; white-space:pre-line; }
+.mark:hover .tip, .mark:focus-visible .tip, .mark.open .tip { display:block; }
+.row { display:flex; flex-wrap:wrap; gap:2px 16px; margin:4px 0; align-items:baseline; } .row b { width:44px; } .row > div { display:flex; flex-wrap:wrap; gap:2px 16px; flex:1; }
+label { cursor:pointer; padding:5px 0; }
+#play { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; min-height:420px; overflow:auto; }
+pre { overflow-x:auto; margin:0; padding:12px; background:var(--panel); border-radius:6px; font:13px/1.6 "AriadneNSD Mono",Consolas,monospace; } pre i { color:#22702a; }
+table { border-collapse:collapse; margin:10px 0; } th,td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; font-size:15px; } th { background:var(--panel); }
+tr.pick td { background:#fff4ec; }
+.field { position:absolute; background:#fff; border:2px solid #d0500b; padding:3px 8px; font:13px/18px "AriadneNSD Mono",Consolas,"Malgun Gothic",monospace; white-space:pre; overflow:hidden; }
+.field.note, #lab textarea.note { color:#22702a; font-style:italic; } .field.static { position:static; white-space:pre-wrap; } .field hr { border:0; border-top:1px dashed #9aa3b2; margin:4px -8px; } .field .plain { color:var(--text); font-style:normal; }
+.selected { position:absolute; outline:2px solid #d0500b; outline-offset:-1px; pointer-events:none; } .faint { position:absolute; outline:1px dashed #d0500b; outline-offset:-3px; }
+.panel { position:absolute; border:1px solid var(--line); border-radius:6px; background:#fff; padding:8px 10px; font-size:14px; }
+.mark.corner { width:18px; height:16px; } .stack { display:flex; flex-wrap:wrap; gap:4px; }
+#lab { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; min-height:360px; } #lab:focus { outline:2px solid #d0500b; }
+#lab textarea { position:absolute; margin:0; padding:4px 9px; border:0; outline:2px solid #d0500b; outline-offset:-1px; border-radius:0; resize:none; overflow:hidden; background:#fff; white-space:pre; font:13px/18px "AriadneNSD Mono",Consolas,"Malgun Gothic",monospace; }
+.tools { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; margin:8px 0; } .tools button, .tools select { font:inherit; font-size:15px; padding:4px 10px; min-height:36px; }
+.hint, .menu { display:inline-block; border:1px solid var(--line); border-radius:6px; background:#fff; box-shadow:0 4px 14px #0002; padding:6px 0; font-size:14px; min-width:250px; }
+.hint div, .menu div { display:flex; justify-content:space-between; gap:24px; padding:3px 14px; } .menu .new, .hint .new { background:#fff4ec; font-weight:600; } .menu hr { border:0; border-top:1px solid var(--line); margin:5px 0; } .menu span, .hint span { color:var(--muted); font-weight:400; }
+kbd { font:13px "AriadneNSD Mono",Consolas,monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; background:#fff; }
+[hidden] { display:none !important; }
+#lab-said { color:var(--muted); min-height:1.6em; }
+</style>
+</head>
+<body>
+<main>
+<h1>M128 주석을 달고 고치기</h1>
+<p class="sub">2026-12-30 · M124에서 "블록마다 주석, 맨 윗줄에 보임"으로 정한 것의 다음 물음입니다. 그림은 앱에 막 넣은 주석 그리기 코드가 그립니다.</p>
+<p>고를 것은 다섯이고 ★가 추천입니다. 먼저 아래에서 한번 달아 보세요.</p>
+
+<h2>해 보기</h2>
+<p>블록이나 Method 이름을 누른 뒤 <kbd>g</kbd> <kbd>c</kbd>를 누르거나, 주석 줄을 더블클릭합니다. 견주어 보시도록 <kbd>Shift</kbd>+<kbd>F2</kbd>, <kbd>n</kbd>, <kbd>Ctrl</kbd>+<kbd>/</kbd>도 모두 됩니다. 편집 중의 <kbd>Tab</kbd>은 주석 칸과 텍스트 칸을 오갑니다.</p>
+<div class="tools">
+<button type="button" id="lab-edit">고른 것의 주석 편집</button>
+<label><input type="checkbox" id="lab-comments" checked> 주석 보기</label>
+<label><input type="checkbox" id="lab-title"> 제목 모양 헤더</label>
+<label>껐을 때의 표시 <select id="lab-mark"><option value="corner">1번 모서리 세모</option><option value="bubble">2번 말풍선</option><option value="none">3번 없음</option></select></label>
+<button type="button" id="lab-reset">처음으로</button>
+</div>
+<div id="lab" tabindex="0" role="group" aria-label="주석을 달아 보는 다이어그램"></div>
+<p id="lab-said" role="status"></p>
+<div class="hint" id="lab-hint" hidden><div>c <span>주석 편집</span></div><div>d <span>호출한 Method로</span></div><div>g <span>처음으로</span></div></div>
+
+<h2>Q1. 주석을 여는 키</h2>
+<div class="cards">
+  <div class="card pick"><h3>1번 ★ <kbd>g</kbd> <kbd>c</kbd>, 그리고 <kbd>Shift</kbd>+<kbd>F2</kbd></h3>
+    <div class="hint"><div><b>g</b><span>누르고 기다리면</span></div><div class="new">c <span>주석 편집</span></div><div>d <span>호출한 Method로</span></div><div>g <span>처음으로</span></div></div>
+    <ul><li><code>gc</code>는 Neovim에 기본으로 든 주석 키입니다(Vim은 vim-commentary).</li><li><code>Shift</code>+<code>F2</code>는 Excel에서 셀에 메모를 다는 키입니다. 지금의 <code>F2</code>(텍스트 편집)와 짝이 됩니다.</li><li>둘 다 비어 있는 키이고, <code>g</code>를 누르고 기다리면 키 힌트에 보입니다.</li><li class="bad"><code>gc</code>는 두 번 누릅니다.</li></ul></div>
+  <div class="card"><h3>2번 <kbd>n</kbd> 하나</h3>
+    <ul><li>note의 n. 한 번만 누르면 됩니다.</li><li class="bad">Vim의 <code>n</code>은 "다음 찾은 곳"입니다. 찾기(<code>/</code>)를 넣으면 겹칩니다.</li></ul></div>
+  <div class="card"><h3>3번 <kbd>Ctrl</kbd>+<kbd>/</kbd></h3>
+    <ul><li>VS Code에서 줄을 주석으로 바꾸는 키입니다.</li><li class="bad">독일어 자판에서는 <code>/</code>가 <code>Shift</code>+<code>7</code>이라 세 키를 함께 누릅니다.</li><li class="bad">Obsidian에서도 같은 키가 줄을 주석으로 바꾸는 키라, 캔버스 안과 밖에서 뜻이 달라집니다.</li></ul></div>
+</div>
+
+<h2>Q2. 주석과 텍스트를 함께 고칠 때</h2>
+<div class="cards">
+  <div class="card pick"><h3>1번 ★ 칸 둘, <kbd>Tab</kbd>으로 오감</h3><div class="scroll" id="q2-tab"></div>
+    <ul><li>호출 블록의 결과 칸과 인자 칸을 오가는 방법과 같습니다.</li><li>적는 자리가 보이는 자리입니다.</li><li>주석이 없던 블록에서도 텍스트를 적다가 <code>Tab</code>을 누르면 빈 주석 칸이 열립니다. 비운 채 나가면 아무것도 생기지 않습니다.</li></ul></div>
+  <div class="card"><h3>2번 한 칸에 이어서</h3><div class="scroll" id="q2-one"></div>
+    <ul><li>둘을 한눈에 보며 고칩니다.</li><li class="bad">칸 안에서 어디까지가 주석인지 정하는 표시가 필요합니다.</li><li class="bad">조건이 가운데 있는 If · Case, 칸이 둘인 호출 블록에는 맞지 않습니다.</li></ul></div>
+  <div class="card"><h3>3번 옆에 뜨는 패널</h3><div class="scroll" id="q2-side"></div>
+    <ul><li>긴 주석을 넓게 적습니다.</li><li class="bad">편집기에 없던 화면이 하나 생기고, 좁은 화면에서는 다이어그램을 가립니다.</li></ul></div>
+</div>
+
+<h2>Q3. 다이어그램의 주석, 모자와 아치 헤더에서</h2>
+<div class="cards">
+  <div class="card pick"><h3>1번 ★ 헤더 안, 이름 아래</h3><div class="stack" id="q3-in"></div>
+    <ul><li>세 모양 모두 "이름 다음에 주석"으로 같습니다.</li><li>헤더의 색이 그대로 이어져 흐름의 블록과 섞이지 않습니다.</li></ul></div>
+  <div class="card"><h3>2번 헤더와 본문 사이의 칸</h3><div class="stack" id="q3-cell"></div>
+    <ul><li class="bad">첫 처리 블록과 똑같은 칸이라 실행되는 블록처럼 보입니다.</li><li class="bad">제목 모양에서도 칸이 하나 생깁니다.</li></ul></div>
+</div>
+
+<h2>Q4. 펴 보인 호출 블록의 주석</h2>
+<p>호출 블록에 단 주석 "안정 정렬이어야 함"입니다. 안쪽 블록의 주석("같으면 그대로")은 어느 쪽이든 그 블록에 보입니다.</p>
+<div class="cards">
+  <div class="card pick"><h3>1번 ★ 띠 위, 맨 윗줄</h3><div class="scroll" id="q4-above"></div>
+    <ul><li>닫았을 때와 자리가 같습니다. 펴고 닫아도 주석은 움직이지 않습니다.</li><li>부르는 쪽의 주석이 테두리 밖에 있어 Method의 내용과 나뉩니다.</li></ul></div>
+  <div class="card"><h3>2번 띠 아래, 테두리 안</h3><div class="scroll" id="q4-inside"></div>
+    <ul><li>테두리 하나로 묶여 보입니다.</li><li class="bad">Method 안의 첫 블록처럼 보입니다.</li></ul></div>
+</div>
+
+<h2>Q5. "주석 보기"를 껐을 때의 표시</h2>
+<p>표시에 마우스를 올리거나 누르면 주석이 보입니다. 표시는 화면에만 있고 저장되는 그림과 PNG에는 들어가지 않습니다.</p>
+<div class="cards">
+  <div class="card pick"><h3>1번 ★ 오른쪽 위 모서리의 세모</h3><div class="scroll" id="q5-corner"></div>
+    <ul><li>Excel에서 메모가 있는 셀의 표시와 같은 자리입니다.</li><li>작아서 좁은 블록과 If의 사선에서도 글자를 가리지 않습니다.</li></ul></div>
+  <div class="card"><h3>2번 말풍선 아이콘</h3><div class="scroll" id="q5-bubble"></div>
+    <ul><li>처음 보는 사람도 주석임을 압니다.</li><li class="bad">좁은 블록에서 글자와 겹칩니다.</li></ul></div>
+  <div class="card"><h3>3번 표시 없음</h3><div class="scroll" id="q5-none"></div>
+    <ul><li>화면이 가장 깨끗합니다.</li><li class="bad">주석이 있는지 알 수 없어, 모르고 지우거나 옮깁니다.</li></ul></div>
+</div>
+
+<h2>따로 여쭙지 않고 Claude가 정해 두려는 것</h2>
+<div class="cells">
+<figure><figcaption>편집 메뉴 · 컨텍스트 메뉴</figcaption><div class="menu"><div>텍스트 편집 <span>Enter</span></div><div class="new">주석 편집 <span>Shift+F2</span></div><hr><div>잘라내기 <span>Ctrl+X</span></div><div>복사 <span>Ctrl+C</span></div></div></figure>
+<figure><figcaption>보기 메뉴</figcaption><div class="menu"><div>접기 영역 만들기 <span>Shift+F</span></div><div>✓ 접기 영역 보기</div><div class="new">✓ 주석 보기</div></div></figure>
+<figure><figcaption>반복 블록을 폈을 때</figcaption><div class="scroll" id="fold-open"></div></figure>
+<figure><figcaption>본문을 접었을 때</figcaption><div class="scroll" id="fold-closed"></div></figure>
+</div>
+<ul>
+<li>주석 줄을 누르면 그 블록이 선택되고, 더블클릭하면 주석을 편집합니다.</li>
+<li><code>Enter</code>와 <code>Esc</code>는 편집 완료, <code>Shift</code>+<code>Enter</code>는 줄 바꾸기로 텍스트 편집과 같습니다. 비우면 주석이 없어집니다.</li>
+<li>접힌 것 안의 주석은 블록과 함께 감춰집니다. 접힌 블록 자체의 주석은 그대로 보입니다.</li>
+<li>"주석 보기"를 끈 채로 주석 편집을 하면 보기를 켜고 알립니다.</li>
+<li>헤더 없는 다이어그램의 주석은 본문 위에 보입니다. 새로 달려면 본문 전체를 선택합니다.</li>
+<li>블록을 텍스트로 복사하면 주석은 그 블록의 윗줄에 문서 언어의 주석 기호(<code>//</code> 또는 <code>#</code>)를 붙여 적습니다.</li>
+</ul>
+</main>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

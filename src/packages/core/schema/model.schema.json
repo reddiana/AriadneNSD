@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ariadnensd.com/model.schema.json",
-  "title": "AriadneNSD model JSON, format version 5",
-  "description": "The shape of an AriadneNSD document's model JSON: the JSON inside a saved .ns.svg file and inside a share link. Spec: https://github.com/reddiana/AriadneNSD/blob/main/docs/05-spec/01-file-format.md (section 3). How to make a share link from it: https://ariadnensd.com/llms.txt. This schema checks the shape only, with the values this version knows; the app also checks the invariants: every id is used once in the whole document, a local call names a Method diagram, a fold's first and last blocks are in its sequence in that order, and a diagram with neither a header nor blocks is the only diagram.",
+  "title": "AriadneNSD model JSON, format version 6",
+  "description": "The shape of an AriadneNSD document's model JSON: the JSON inside a saved .ns.svg file and inside a share link. Spec: https://github.com/reddiana/AriadneNSD/blob/main/docs/05-spec/01-file-format.md (section 3). How to make a share link from it: https://ariadnensd.com/llms.txt. This schema checks the shape only, with the values this version knows; the app also checks the invariants: every id is used once in the whole document, a local call names a Method diagram, a fold's first and last blocks are in its sequence in that order, and a diagram with no header, no comment and only an empty block without a comment is the only diagram.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "version", "settings", "diagrams", "view"],
   "properties": {
     "format": { "const": "ariadne-nsd" },
-    "version": { "const": 5 },
+    "version": { "const": 6 },
     "settings": {
       "type": "object",
       "additionalProperties": false,
@@ -26,6 +26,10 @@
         "locale": {
           "description": "The language of the words the editor draws (True/False, default). Left out: the opener's screen language.",
           "enum": ["en", "ko", "de"]
+        },
+        "ifLabels": {
+          "description": "The words on the branches of an If without labels of their own: wahr-falsch draws wahr and falsch. Left out: the words of the locale.",
+          "enum": ["wahr-falsch"]
         },
         "textOutlines": {
           "description": "Save the text as outlines. Written only when true.",
@@ -52,6 +56,7 @@
               "text": { "type": "string" }
             }
           },
+          "comment": { "$ref": "#/$defs/comment" },
           "position": {
             "description": "Where the diagram is drawn, in drawing px inside the paper margin. Left out for the automatic place. When any diagram has one, the document is arranged by hand.",
             "type": "object",
@@ -74,10 +79,10 @@
       }
     },
     "view": {
-      "description": "How the document was being viewed. For a new document: {\"folded\":[],\"opened\":[],\"bands\":true,\"resultSymbol\":\"←\"}.",
+      "description": "How the document was being viewed. For a new document: {\"folded\":[],\"opened\":[],\"bands\":true,\"comments\":true,\"resultSymbol\":\"←\"}.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["folded", "opened", "bands", "resultSymbol"],
+      "required": ["folded", "opened", "bands", "comments", "resultSymbol"],
       "properties": {
         "folded": { "type": "array", "items": { "type": "string" } },
         "opened": {
@@ -85,6 +90,10 @@
           "items": { "type": "array", "items": { "$ref": "#/$defs/blockId" } }
         },
         "bands": { "type": "boolean" },
+        "comments": {
+          "description": "Whether the comments of blocks and diagrams are drawn.",
+          "type": "boolean"
+        },
         "resultSymbol": { "enum": ["←", "="] }
       }
     }
@@ -94,6 +103,11 @@
     "blockId": { "type": "string", "pattern": "^b[1-9][0-9]{0,14}$" },
     "branchId": { "type": "string", "pattern": "^r[1-9][0-9]{0,14}$" },
     "foldId": { "type": "string", "pattern": "^f[1-9][0-9]{0,14}$" },
+    "comment": {
+      "description": "A comment on a block or a diagram: plain text, one line or more, drawn at the top of the block or under the header. No comment sign such as // or #. Left out when there is none, never empty.",
+      "type": "string",
+      "minLength": 1
+    },
     "body": {
       "description": "Blocks drawn top to bottom. Never empty: an empty branch holds an empty process block.",
       "type": "array",
@@ -206,6 +220,7 @@
           "properties": {
             "id": { "$ref": "#/$defs/blockId" },
             "kind": { "const": "process" },
+            "comment": { "$ref": "#/$defs/comment" },
             "text": { "type": "string" }
           }
         },
@@ -216,6 +231,7 @@
           "properties": {
             "id": { "$ref": "#/$defs/blockId" },
             "kind": { "const": "if" },
+            "comment": { "$ref": "#/$defs/comment" },
             "text": { "type": "string" },
             "yes": { "$ref": "#/$defs/branch" },
             "no": { "$ref": "#/$defs/branch" }
@@ -228,6 +244,7 @@
           "properties": {
             "id": { "$ref": "#/$defs/blockId" },
             "kind": { "const": "case" },
+            "comment": { "$ref": "#/$defs/comment" },
             "text": { "type": "string" },
             "arms": { "type": "array", "items": { "$ref": "#/$defs/arm" } },
             "otherwise": { "$ref": "#/$defs/branch" }
@@ -240,6 +257,7 @@
           "properties": {
             "id": { "$ref": "#/$defs/blockId" },
             "kind": { "enum": ["while", "doWhile"] },
+            "comment": { "$ref": "#/$defs/comment" },
             "text": { "type": "string" },
             "body": { "$ref": "#/$defs/body" },
             "folds": { "$ref": "#/$defs/folds" }
@@ -253,6 +271,7 @@
           "properties": {
             "id": { "$ref": "#/$defs/blockId" },
             "kind": { "const": "endless" },
+            "comment": { "$ref": "#/$defs/comment" },
             "body": { "$ref": "#/$defs/body" },
             "folds": { "$ref": "#/$defs/folds" }
           }
@@ -265,6 +284,7 @@
           "properties": {
             "id": { "$ref": "#/$defs/blockId" },
             "kind": { "const": "exit" },
+            "comment": { "$ref": "#/$defs/comment" },
             "text": { "type": "string" }
           }
         },
@@ -276,6 +296,7 @@
           "properties": {
             "id": { "$ref": "#/$defs/blockId" },
             "kind": { "const": "parallel" },
+            "comment": { "$ref": "#/$defs/comment" },
             "text": { "type": "string" },
             "branches": {
               "type": "array",
@@ -292,6 +313,7 @@
           "properties": {
             "id": { "$ref": "#/$defs/blockId" },
             "kind": { "const": "try" },
+            "comment": { "$ref": "#/$defs/comment" },
             "body": { "$ref": "#/$defs/body" },
             "folds": { "$ref": "#/$defs/folds" },
             "catches": {
@@ -309,6 +331,7 @@
           "properties": {
             "id": { "$ref": "#/$defs/blockId" },
             "kind": { "const": "call" },
+            "comment": { "$ref": "#/$defs/comment" },
             "target": { "$ref": "#/$defs/callTarget" },
             "args": { "type": "string" },
             "result": {

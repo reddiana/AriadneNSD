@@ -37,6 +37,11 @@ export type Settings = {
    */
   readonly locale: Locale;
   /**
+   * The words on the branches of an If that has no labels of its own: `wahr-falsch` writes
+   * "wahr" / "falsch", whatever `locale` is. Absent: the words of `locale`.
+   */
+  readonly ifLabels?: 'wahr-falsch';
+  /**
    * Text as outlines (R-FMT-10): the saved file draws text with the bundled font's glyph
    * outlines (paths) instead of the subset font, so every viewer shows the same glyphs. The
    * model keeps the text. Absent means off.
@@ -63,6 +68,7 @@ export type Diagram = {
   readonly id: Id;
   /** `null` means no header: the diagram has no kind and cannot be called. */
   readonly head: Head | null;
+  readonly comment?: Comment;
   /**
    * The set width in drawing px, a positive integer; left out for the automatic width (the
    * widest line). A diagram is never drawn narrower than its smallest width (ADR-0065, UX LT3).
@@ -113,6 +119,13 @@ export type FoldMark = {
 
 // 1.4 Blocks
 
+/**
+ * A comment on a block or a diagram (R-BLK-17, ADR-0069): plain text, one line or more. Never
+ * empty: without a comment the field is left out. It moves, is copied and is deleted with what it
+ * is on. Branches and fold regions have none (they have a label and a name).
+ */
+export type Comment = string;
+
 /** A block. Discriminated by `kind`. */
 export type Block = Process | If | Case | While | DoWhile | Endless | Exit | Parallel | Try | Call;
 
@@ -123,6 +136,7 @@ export type BlockKind = Block['kind'];
 export type Process = {
   readonly id: Id;
   readonly kind: 'process';
+  readonly comment?: Comment;
   readonly text: string;
 };
 
@@ -130,6 +144,7 @@ export type Process = {
 export type If = {
   readonly id: Id;
   readonly kind: 'if';
+  readonly comment?: Comment;
   /** The condition. */
   readonly text: string;
   readonly yes: Branch;
@@ -143,6 +158,7 @@ export type If = {
 export type Case = {
   readonly id: Id;
   readonly kind: 'case';
+  readonly comment?: Comment;
   /** The value to compare. */
   readonly text: string;
   /** The non-default branches, in order. */
@@ -173,6 +189,7 @@ export type Arm = {
 export type While = {
   readonly id: Id;
   readonly kind: 'while';
+  readonly comment?: Comment;
   readonly text: string;
   readonly body: Seq;
 };
@@ -181,6 +198,7 @@ export type While = {
 export type DoWhile = {
   readonly id: Id;
   readonly kind: 'doWhile';
+  readonly comment?: Comment;
   readonly text: string;
   readonly body: Seq;
 };
@@ -192,6 +210,7 @@ export type DoWhile = {
 export type Endless = {
   readonly id: Id;
   readonly kind: 'endless';
+  readonly comment?: Comment;
   readonly body: Seq;
 };
 
@@ -202,6 +221,7 @@ export type Endless = {
 export type Exit = {
   readonly id: Id;
   readonly kind: 'exit';
+  readonly comment?: Comment;
   readonly text: string;
 };
 
@@ -212,6 +232,7 @@ export type Exit = {
 export type Parallel = {
   readonly id: Id;
   readonly kind: 'parallel';
+  readonly comment?: Comment;
   /** The text of the top band; may be empty. */
   readonly text: string;
   /** The branches, left to right. Never empty (invariant 4). Their `label` is never set. */
@@ -236,6 +257,7 @@ export type Catch = {
 export type Try = {
   readonly id: Id;
   readonly kind: 'try';
+  readonly comment?: Comment;
   /** The protected blocks. Its owner id is the block's own, as a loop body's is. */
   readonly body: Seq;
   /** The catches, in order. At least one (invariant 4). */
@@ -250,6 +272,7 @@ export type Try = {
 export type Call = {
   readonly id: Id;
   readonly kind: 'call';
+  readonly comment?: Comment;
   readonly target: CallTarget;
   /** The arguments. One line. */
   readonly args: string;
@@ -300,6 +323,8 @@ export type View = {
   readonly opened: ReadonlyArray<Path>;
   /** Whether name bands are shown. */
   readonly bands: boolean;
+  /** Whether comments are drawn: on the screen, in the saved picture and in print (R-LAY-12). */
+  readonly comments: boolean;
   readonly resultSymbol: '←' | '=';
 };
 

@@ -11,7 +11,6 @@ import type { MessageFormatter } from './command-view';
 import { defaultFormatter } from './command-view';
 import { CommandPalette } from './command-palette';
 import { exampleList } from '../examples/example-list';
-import { ContextMenu } from './context-menu';
 import type {
   Appearance,
   CommandSpec,
@@ -24,7 +23,7 @@ import type {
 } from './engine-api';
 import type { ExamplesMode, WelcomeIntro } from './examples-modal';
 import { ExamplesModal } from './examples-modal';
-import { infoModals, placesModal, useFetched } from './fetched-modals';
+import { contextMenuCode, infoModals, placesModal, useFetched } from './fetched-modals';
 import { KeyHint } from './key-hint';
 import { MenuBar } from './menu-bar';
 import { PickerMenu } from './picker-menu';
@@ -407,12 +406,21 @@ export function EditorApp({
     places?.answer(null);
     tellNotFetched();
   });
-  // Saving must not wait for the network: the open · save modal is fetched as soon as the
-  // document can be edited. A failure is told when the modal is asked for.
+  const isContextMenuShown = contextMenu !== null && viewMode === undefined;
+  const menuCode = useFetched(contextMenuCode, isContextMenuShown, () => {
+    closeContextMenu();
+    tellNotFetched();
+  });
+  // Neither a right click nor saving must wait for the network: the context menu and the open · save
+  // modal are fetched as soon as the document can be edited. A failure is told when one is asked for.
   const canSaveToPlaces = places !== undefined && viewMode === undefined;
   useEffect(() => {
     if (canSaveToPlaces) placesModal.load().catch(() => undefined);
   }, [canSaveToPlaces]);
+  const canEdit = viewMode === undefined;
+  useEffect(() => {
+    if (canEdit) contextMenuCode.load().catch(() => undefined);
+  }, [canEdit]);
 
   function ownContent(): ReactElement | null {
     switch (shownOwn) {
@@ -487,8 +495,12 @@ export function EditorApp({
         </div>
         <KeyHint />
         {viewMode ? null : <StatusBar />}
-        {contextMenu && !viewMode && (
-          <ContextMenu key={contextMenu.key} request={contextMenu} onClose={closeContextMenu} />
+        {contextMenu && menuCode && (
+          <menuCode.ContextMenu
+            key={contextMenu.key}
+            request={contextMenu}
+            onClose={closeContextMenu}
+          />
         )}
         {picker && <PickerMenu key={picker.id} picker={picker} />}
         {places && placesRequest && (

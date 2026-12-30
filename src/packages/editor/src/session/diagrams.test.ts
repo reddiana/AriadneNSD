@@ -473,7 +473,7 @@ describe('call blocks (interaction rules "호출 블록")', () => {
       text: 'xs',
     });
     // Tab goes to the result; both fields go in at once, in the step of the new block (UX UN3).
-    expect(engine.session.switchCallPart('list')).toBe(true);
+    expect(engine.session.switchField('list')).toBe(true);
     expect(engine.session.state.editing).toMatchObject({
       field: { kind: 'call', part: 'result' },
       text: '',
@@ -521,7 +521,10 @@ describe('call blocks (interaction rules "호출 블록")', () => {
       block: 'k1',
       part: 'result',
     });
-    expect(engine.session.switchCallPart('x')).toBe(false);
+    // The next field is the comment: there is no field for arguments.
+    expect(engine.session.switchField('x')).toBe(true);
+    expect(engine.session.state.editing?.field).toEqual({ kind: 'comment', node: 'k1' });
+    expect(engine.session.switchField('')).toBe(true);
     engine.session.commitEditing('ok');
     expect(blockOf(engine, 'k1')).toMatchObject({ args: '', result: 'ok' });
   });

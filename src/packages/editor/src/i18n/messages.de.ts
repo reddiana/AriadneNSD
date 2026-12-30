@@ -29,6 +29,7 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'command.edit.text.default': 'In den sonst-Zweig schreiben',
   'command.edit.textStart': 'Text am Anfang bearbeiten',
   'command.edit.textClear': 'Text leeren und neu schreiben',
+  'command.edit.comment': 'Kommentar bearbeiten',
   'command.edit.branchLabel': 'Zweigbeschriftung bearbeiten',
   'command.edit.move.up': 'Nach oben verschieben',
   'command.edit.move.down': 'Nach unten verschieben',
@@ -126,6 +127,7 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'command.view.fold.close.outerRegion': 'Äußeren Faltbereich einklappen',
   'command.view.fold.close.call': 'Angezeigte Methode schließen',
   'command.view.bands': 'Faltbereiche anzeigen',
+  'command.view.comments': 'Kommentare anzeigen',
   'command.fold.make': 'Faltbereich erstellen',
   'command.fold.remove': 'Faltbereich entfernen',
   'command.call.goTo': 'Zur aufgerufenen Methode',
@@ -161,6 +163,10 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'reason.noText.endless': 'Eine Endlosschleife hat keinen Text.',
   'reason.branchHasNoLabel.parallel':
     'Ein Zweig der Parallelverarbeitung hat keine Beschriftung. Wählen Sie die Parallelverarbeitung, um ihren Text zu bearbeiten.',
+  'reason.noComment.branch':
+    'Ein Zweig kann keinen Kommentar haben. Wählen Sie einen Block oder einen Kopf.',
+  'reason.noComment.fold':
+    'Ein Faltbereich kann keinen Kommentar haben. Wählen Sie einen Block darin.',
   'reason.ifBranchesFixed':
     'Eine Verzweigung hat genau zwei Zweige. Um sie zu entfernen, löschen Sie sie oder heben Sie die Umschließung auf.',
   'reason.askConvertIfToCase': 'Eine Verzweigung kann keine weiteren Zweige haben.',
@@ -331,6 +337,7 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'notice.siteFoldMade':
     'Faltbereich nur an diesem Aufruf erstellt; die Methode bleibt unverändert. Geben Sie seinen Namen ein.',
   'notice.foldRemoved': 'Faltbereich „{name}“ entfernt. Die Blöcke bleiben.',
+  'notice.commentsShown': 'Kommentare werden wieder angezeigt.',
   'notice.opened': 'Aufruf geöffnet: Nur die Ansicht hat sich geändert, nicht der Inhalt.',
   'notice.openedAgain':
     '{name} zum {count}. Mal geöffnet. Eine Methode, die sich selbst aufruft, lässt sich endlos öffnen.',
@@ -368,6 +375,7 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'picker.newMethod': 'Neue Methode erstellen und aufrufen',
   'picker.methodKey': 'Methode',
   'picker.namedCall': 'Mit frei eingegebenem Namen aufrufen',
+  'field.comment': 'Kommentar',
   'field.callArgs': 'Argumente',
   'field.callResult': 'Ergebnis',
   'mark.sameName': 'Name doppelt',

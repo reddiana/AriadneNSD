@@ -63,7 +63,7 @@ describe('the lines of the context menu (UX CM2)', () => {
   it('T-3182 · UX CM2: a block in a loop: only what applies, and the names say what they act on', () => {
     const engine = rulesEngine();
     expect(linesOf(menuOf(engine, block(engine, 'w1')))).toEqual([
-      '텍스트 편집 | 잘라내기 | 복사 | 아래에 붙여넣기 | 삭제 | up down',
+      '텍스트 편집 | 주석 편집 | 잘라내기 | 복사 | 아래에 붙여넣기 | 삭제 | up down',
       '바깥 While 풀기 | 바깥 While 접기 | 접기 영역 만들기 | 새 Method로 빼기',
     ]);
   });
@@ -99,7 +99,7 @@ describe('the lines of the context menu (UX CM2)', () => {
   it('T-3186 · UX CM2: a header speaks of the diagram; the kind it already has is left out', () => {
     const engine = rulesEngine();
     const lines = linesOf(menuOf(engine, { kind: 'head', diagram: 'd1' }));
-    expect(lines[0]).toMatch(/^이름 편집 \| 다이어그램 복사 \| 붙여넣기 \| 헤더/);
+    expect(lines[0]).toMatch(/^이름 편집 \| 주석 편집 \| 다이어그램 복사 \| 붙여넣기 \| 헤더/);
     expect(lines.join()).toContain('Event');
     expect(lines.join()).not.toContain('Method로 바꾸기');
     expect(lines.at(-1)).toBe('다이어그램 삭제');

@@ -94,6 +94,9 @@ export const keyBindings: ReadonlyArray<KeyBinding> = [
   { keys: 'Enter', command: 'edit.text' },
   { keys: 'F2', command: 'edit.text' },
   { keys: 'L', command: 'edit.branchLabel' },
+  // The comment (M128 Q1): `gc` as in Vim, Shift+F2 as the notes of Excel.
+  { keys: 'g c', command: 'edit.comment' },
+  { keys: 'Shift+F2', command: 'edit.comment' },
   // Insert. On a branch label, o / O / x act on branches (interaction rules "분기 라벨 선택").
   { keys: 'o', command: 'branch.insert', selection: 'branchLabel' },
   { keys: 'O', command: 'branch.insertBefore', selection: 'branchLabel' },

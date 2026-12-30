@@ -588,7 +588,7 @@ describe('the inline editor on headers and call blocks (03-editor 3.4)', () => {
         },
       ],
     },
-    view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+    view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' },
   });
   const key = (target: Element | null, init: KeyboardEventInit): void => {
     target?.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, ...init }));

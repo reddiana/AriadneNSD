@@ -48,6 +48,7 @@ tags:
 | 아래에 붙여넣기 | `p` · `Ctrl`+`V` | 편집 | ● | 블록 · 분기 라벨 · 헤더 · 접기 영역 · 빈 default 칸 · 선택 없음 | `edit.paste` |
 | 삭제 | `x` · `Delete` · `Backspace` | 편집 | | 블록 · 분기 라벨 · 헤더 · 접기 영역 | `edit.delete` |
 | 텍스트 편집 | `Enter` · `F2` | 편집 | | 블록 · 분기 라벨 · 헤더 · 접기 영역 · 빈 default 칸 | `edit.text` |
+| 주석 편집 | `g` `c` · `Shift`+`F2` | 편집 | | 블록 · 헤더 | `edit.comment` |
 | 위로 이동 | `Alt`+`k` · `Alt`+`↑` | 편집 | | 블록 · 분기 라벨 · 헤더 · 접기 영역 | `edit.move.up` |
 | 아래로 이동 | `Alt`+`j` · `Alt`+`↓` | 편집 | | 블록 · 분기 라벨 · 헤더 · 접기 영역 | `edit.move.down` |
 | 왼쪽으로 이동 | `Alt`+`h` · `Alt`+`←` | 편집 | | 블록 · 분기 라벨 · 헤더 · 접기 영역 · 빈 default 칸 | `edit.move.left` |
@@ -117,6 +118,7 @@ tags:
 | 접기 영역 만들기 | `z` `f` · `F` | 보기 | | 블록 · 분기 라벨 · 펴 보인 블록 | `fold.make` |
 | 접기 영역 풀기 | `z` `d` · `Ctrl`+`Shift`+`F` | 보기 | | 블록 · 분기 라벨 · 접기 영역 · 빈 default 칸 · 펴 보인 블록 | `fold.remove` |
 | 접기 영역 보기 | | 보기 | | | `view.bands` |
+| 주석 보기 | | 보기 | | | `view.comments` |
 | 확대 | `+` | 보기 | ● | | `view.zoom.in` |
 | 축소 | `-` | 보기 | ● | | `view.zoom.out` |
 | 100% | | 보기 | ● | | `view.zoom.reset` |
@@ -200,6 +202,8 @@ tags:
 | finally는 늘 맨 아래라 옮길 수 없습니다. | `reason.defaultBranchFixed.try` | 편집기 |
 | 무한 반복에는 텍스트가 없습니다. | `reason.noText.endless` | 편집기 |
 | 병렬 처리의 분기에는 라벨이 없습니다. 텍스트는 병렬 처리 블록을 골라 고칩니다. | `reason.branchHasNoLabel.parallel` | 편집기 |
+| 분기에는 주석을 달 수 없습니다. 블록이나 헤더를 선택하세요. | `reason.noComment.branch` | 편집기 |
+| 접기 영역에는 주석을 달 수 없습니다. 안의 블록을 선택하세요. | `reason.noComment.fold` | 편집기 |
 | If의 분기는 둘입니다. If를 없애려면 삭제하거나 푸세요. | `reason.ifBranchesFixed` | 편집기 |
 | If에는 분기를 더할 수 없습니다. | `reason.askConvertIfToCase` | 편집기 |
 | 처리 블록은 다른 블록을 담을 수 없습니다. | `reason.cannotWrapWithProcess` | 편집기 |
@@ -364,6 +368,7 @@ tags:
 | 접기 영역을 만들었습니다. 이름을 입력하세요(Enter는 기본 이름). | `notice.foldMade` | 편집기 |
 | 이 호출 블록 자리에만 있는 접기 영역입니다. Method는 그대로입니다. 이름을 입력하세요. | `notice.siteFoldMade` | 편집기 |
 | 접기 영역 "{name}"을(를) 풀었습니다. 블록은 그대로입니다. | `notice.foldRemoved` | 편집기 |
+| 주석이 보이도록 주석 보기를 켰습니다. | `notice.commentsShown` | 편집기 |
 | 펴 보였습니다. 보기만 바뀌고 내용은 그대로입니다. | `notice.opened` | 편집기 |
 | {name}을(를) {count}번째 폈습니다. 자기를 호출하는 Method는 끝없이 펼 수 있습니다. | `notice.openedAgain` | 편집기 |
 | 호출 블록을 접었습니다. | `notice.closed` | 편집기 |
@@ -379,8 +384,6 @@ tags:
 | 오류 내용을 복사했습니다. 링크를 만든 AI에게 붙여 주세요. | `notice.reasonCopied` | 웹 셸 |
 | “{name}”을(를) 가져왔습니다. | `nsd.imported` | 웹 셸 |
 | {items}은(는) 가져오지 않았습니다. | `nsd.notImported` | 웹 셸 |
-| 주석 {count}개 | `nsd.loss.comments.one` | 웹 셸 |
-| 주석 {count}개 | `nsd.loss.comments.other` | 웹 셸 |
 | 색 | `nsd.loss.colors` | 웹 셸 |
 | 비활성 표시 {count}개 | `nsd.loss.disabled.one` | 웹 셸 |
 | 비활성 표시 {count}개 | `nsd.loss.disabled.other` | 웹 셸 |

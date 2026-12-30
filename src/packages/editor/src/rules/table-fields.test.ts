@@ -495,6 +495,28 @@ const rows: Readonly<Record<string, Row>> = {
       expect(createdField(engine.session.index(), onMissing(engine))).toBeNull();
     }),
   ],
+  '모든 블록 · 다이어그램 · 주석': [
+    cell('주석 편집 명령과 주석 줄의 더블클릭으로 한다(03-block-rules#주석)', async () => {
+      // The double click: `dom/comment-editing.test.ts`.
+      for (const block of Object.values(blockOf)) {
+        const engine = engineOn(block);
+        await perform(engine, onBlock(block.id), 'edit.comment');
+        expect(open(engine), block.kind).toEqual({ kind: 'comment', node: block.id });
+      }
+      const engine = engineOn(blockOf.process);
+      await perform(engine, onHead, 'edit.comment');
+      expect(open(engine)).toEqual({ kind: 'comment', node: 'd1' });
+    }),
+    cell('주석이 없어진다', () => {
+      const engine = engineOn({ ...blockOf.process, comment: 'c' });
+      engine.session.startEditing({ kind: 'comment', node: 'x' }, 'selectAll');
+      engine.session.commitEditing('');
+      expect(blockIn(engine).comment).toBeUndefined();
+    }),
+    cell('없다(주석 편집 명령으로 단다)', () => {
+      expect(open(engineOn(blockOf.process))).toBeUndefined();
+    }),
+  ],
   '펴 보인 블록 · 없다': [
     cell('편집할 수 없다고 알리고 거절한다(C5)', async () => {
       const { engine, peek } = opened();

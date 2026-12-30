@@ -28,10 +28,11 @@ export function createContent(settings: Partial<Settings> = {}): Content {
   };
 }
 
-/** A new document: `createContent` with a fresh view state (bands on, result symbol `←`). */
+/** A new document: `createContent` with a fresh view state (bands and comments on, result symbol
+ * `←`). */
 export function createDoc(settings: Partial<Settings> = {}): Doc {
   return {
     content: createContent(settings),
-    view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+    view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' },
   };
 }

@@ -120,7 +120,7 @@ function describeType(field, fieldPointer) {
         : `\`${example[1]}1\`, \`${example[1]}2\` … (\`${node.pattern}\`)`;
     return { type: node.type, allowed };
   }
-  return { type: node.type ?? '', allowed: '' };
+  return { type: node.type ?? '', allowed: node.minLength === 1 ? '빈 문자열은 안 됨' : '' };
 }
 
 /** The Korean of a key, or a problem. */
@@ -286,7 +286,7 @@ const lines = [
   '| 접기 영역의 `first`와 `last`는 그 접기 영역이 속한 시퀀스(같은 `body`)의 블록이고, `first`가 `last`보다 앞이거나 같다 | 5 |',
   '| 한 시퀀스의 접기 영역들은 서로 떨어져 있거나 하나가 다른 하나를 온전히 품는다(부분 중첩되지 않음). 범위가 똑같은 접기 영역은 둘이 없다 | 5 |',
   '| `local` 호출 대상의 `diagram`은 이 문서의 다이어그램이고, 그 헤더는 Method다 | 6 |',
-  '| 헤더도 내용도 없는 다이어그램(`head`가 없고 본문이 빈 처리 블록 하나)은 다이어그램이 그것 하나일 때만 있다 | 7 |',
+  '| 헤더도 주석도 내용도 없는 다이어그램(`head`와 `comment`가 없고 본문이 주석 없는 빈 처리 블록 하나)은 다이어그램이 그것 하나일 때만 있다 | 7 |',
   '',
   '스키마가 이미 보는 불변식도 있습니다: 다이어그램이 적어도 하나(1, `diagrams`의 `minItems`), 비지 않는 시퀀스(2, `body`의 `minItems`), If의 두 분기(4, `yes` · `no`가 필수).',
   '',

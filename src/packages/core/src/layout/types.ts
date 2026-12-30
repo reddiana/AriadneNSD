@@ -15,6 +15,19 @@ export type PlacedText = {
   readonly width: number;
 };
 
+/**
+ * The comment of a block or diagram as drawn (R-BLK-17, ADR-0069): a strip across the top of the
+ * block, above its own shape and in the same fill. In a diagram's header it is under the name.
+ */
+export type PlacedComment = {
+  readonly box: Box;
+  /** The mark before every line, that of the block text's language (UX CN3), and its left edge. */
+  readonly mark: { readonly text: string; readonly x: number };
+  /** The top left of the text in it, right of the marks. */
+  readonly at: { readonly x: number; readonly y: number };
+  readonly text: PlacedText;
+};
+
 /** A branch label of an If or Case, placed in the label row of the header. */
 export type BranchLabel = {
   readonly text: string;
@@ -64,12 +77,14 @@ export type CallWords = {
 /**
  * One drawn thing, in paint order (outer before inner, frames after what they frame). The scene
  * builder turns these into display list elements; it does not measure text or look at the model.
+ * The `box` of a block with a `comment` is its own shape, below the comment.
  * Inside an opened call block the ids are screen ids (`b4/b17`, `shown.ts`).
  */
 export type LayoutNode =
   | {
       readonly kind: 'process';
       readonly id: Id;
+      readonly comment?: PlacedComment;
       readonly box: Box;
       readonly text: PlacedText;
       /** The only, empty block of an If or Case branch: drawn with `∅` (UX E1, R-LAY-09). */
@@ -77,6 +92,7 @@ export type LayoutNode =
     }
   | (CallWords & {
       readonly kind: 'call';
+      readonly comment?: PlacedComment;
       readonly id: Id;
       readonly box: Box;
       /**
@@ -88,6 +104,7 @@ export type LayoutNode =
   | {
       readonly kind: 'loop';
       readonly id: Id;
+      readonly comment?: PlacedComment;
       readonly loop: 'while' | 'doWhile';
       readonly box: Box;
       /** The header: on top for While, at the bottom for Do-While (02-layout 1.4). */
@@ -97,6 +114,7 @@ export type LayoutNode =
   | {
       readonly kind: 'if';
       readonly id: Id;
+      readonly comment?: PlacedComment;
       readonly box: Box;
       readonly head: Box;
       readonly text: PlacedText;
@@ -108,6 +126,7 @@ export type LayoutNode =
   | {
       readonly kind: 'case';
       readonly id: Id;
+      readonly comment?: PlacedComment;
       readonly box: Box;
       readonly head: Box;
       readonly text: PlacedText;
@@ -121,6 +140,7 @@ export type LayoutNode =
        */
       readonly kind: 'endless';
       readonly id: Id;
+      readonly comment?: PlacedComment;
       readonly box: Box;
     }
   | {
@@ -131,6 +151,7 @@ export type LayoutNode =
        */
       readonly kind: 'try';
       readonly id: Id;
+      readonly comment?: PlacedComment;
       readonly box: Box;
       readonly strip: Box;
       /** `try`, the catches in order, then `finally` when there is one. */
@@ -140,6 +161,7 @@ export type LayoutNode =
       /** An exit block (UX XB1): a wedge pointing left, its text right of it. */
       readonly kind: 'exit';
       readonly id: Id;
+      readonly comment?: PlacedComment;
       readonly box: Box;
       readonly text: PlacedText;
     }
@@ -150,6 +172,7 @@ export type LayoutNode =
        */
       readonly kind: 'parallel';
       readonly id: Id;
+      readonly comment?: PlacedComment;
       readonly box: Box;
       readonly top: Box;
       readonly bottom: Box;
@@ -189,6 +212,7 @@ export type LayoutNode =
       readonly isNamed: boolean;
     }
   | (CallWords & {
+      readonly comment?: PlacedComment;
       /**
        * An opened call block (R-EDIT-15): a 3px border and a band with the call's
        * text; the called Method's blocks are drawn inside. Painted after them.
@@ -211,6 +235,13 @@ export type LayoutNode =
       readonly style: 'shape' | 'title';
       readonly box: Box;
       readonly text: PlacedText;
+      readonly comment?: PlacedComment;
+    }
+  | {
+      /** The comment of a diagram without a header: on the paper, above the body. */
+      readonly kind: 'diagramComment';
+      readonly id: Id;
+      readonly comment: PlacedComment;
     }
   | {
       /** The empty default cell drawn for a Case without a default branch (UX CD1). */
@@ -291,6 +322,13 @@ export type LayoutResult = {
    */
   readonly boxes: ReadonlyMap<Id, Box>;
   readonly regions: ReadonlyArray<HitRegion>;
+  /** Where the comments are drawn, by the id of their block (a screen id) or diagram. */
+  readonly comments: ReadonlyMap<Id, PlacedComment>;
+  /**
+   * The drawn blocks and diagrams whose comment is not drawn because comments are off
+   * (`view.comments`): the editor marks them on its own layer (R-LAY-12).
+   */
+  readonly hiddenComments: ReadonlyArray<Id>;
   /** What to draw, in paint order. */
   readonly nodes: ReadonlyArray<LayoutNode>;
 };

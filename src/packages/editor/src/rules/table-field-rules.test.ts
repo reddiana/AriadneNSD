@@ -50,6 +50,7 @@ const fieldOf: Readonly<Record<string, FieldName | null>> = {
   '같은 문서의 Method를 호출하는 호출 블록 · 이름': null,
   '접기 영역(이름 띠 · 접힌 칸) · 이름': 'fold',
   '빈 default 칸 · 입력한 텍스트': 'missingDefault',
+  '모든 블록 · 다이어그램 · 주석': 'comment',
   '펴 보인 블록 · 없다': null,
 };
 
@@ -72,11 +73,12 @@ const cases: ReadonlyArray<CellCase & { field: FieldName | null; caret: Caret | 
 
 /**
  * The rows with a field whose cell opens nothing: an If has no branch made by itself, and the
- * empty default cell is only selected. Any other row with a field names a caret.
+ * empty default cell is only selected. A comment is added by its own command. Any other row with a field names a caret.
  */
 const openNothing: ReadonlyArray<string> = [
   'If의 분기 라벨 · 라벨',
   '빈 default 칸 · 입력한 텍스트',
+  '모든 블록 · 다이어그램 · 주석',
 ];
 
 /**

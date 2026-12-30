@@ -7,6 +7,7 @@
 /** What the editor places in the window (`position: fixed` in its CSS; a test compares them). */
 export const windowPlacedClasses = [
   'ans-drag-label',
+  'ans-comment-tip',
   'ans-view-try',
   'ans-keyhint',
   'ans-context-menu',

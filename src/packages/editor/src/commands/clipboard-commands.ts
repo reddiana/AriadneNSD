@@ -1,4 +1,5 @@
 // The clipboard commands: copy, cut, paste and delete.
+import type { ClipTextContext } from '../clipboard/clip-format';
 import {
   clipFromJson,
   clipFromText,
@@ -20,8 +21,16 @@ import { diagramOf } from '../state/selection';
 import type { Row, Taken } from './command-table';
 import { applies, blockIdsOf, blocksOf, rows, take } from './command-table';
 import { always, spec } from './spec';
-import type { CallTextContext, Clip, Diagram, Id, Side } from '@ariadne-nsd/core';
-import { copy, cut, deleteBlocks, deleteBranch, paste, pasteDiagram } from '@ariadne-nsd/core';
+import type { Clip, Diagram, Id, Side } from '@ariadne-nsd/core';
+import {
+  copy,
+  cut,
+  deleteBlocks,
+  deleteBranch,
+  lineCommentMark,
+  paste,
+  pasteDiagram,
+} from '@ariadne-nsd/core';
 import type { CommandContext } from './command-helpers';
 import { afterDelete, currentDiagram } from './command-helpers';
 
@@ -52,11 +61,12 @@ export function clipboardCommands(ctx: CommandContext) {
 
   // Clipboard and delete.
   /** How copied blocks are drawn as text: as in the diagram. */
-  const drawn = (): CallTextContext => ({
+  const drawn = (): ClipTextContext => ({
     // The fixed words as drawn: in the document's drawing language (ADR-0041).
     locale: content().settings.locale,
     resultSymbol: session.state.doc.view.resultSymbol,
     diagrams: new Map(content().diagrams.map((diagram) => [diagram.id, diagram])),
+    commentMark: lineCommentMark(content().settings.textKind),
   });
   const write = async (text: string, json: string, notice: NoticeMessage): Promise<void> => {
     const where = await deps.clipboard.write({ text, json });

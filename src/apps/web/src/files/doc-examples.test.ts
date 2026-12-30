@@ -58,10 +58,10 @@ function linksIn(text: string): string[] {
 function modelAround(block: unknown): unknown {
   return {
     format: 'ariadne-nsd',
-    version: 5,
+    version: 6,
     settings: { textKind: 'plain', theme: 'default', headStyle: 'title', locale: 'en' },
     diagrams: [{ id: 'd1', body: [block] }],
-    view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+    view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' },
   };
 }
 

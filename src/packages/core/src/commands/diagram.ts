@@ -1,5 +1,6 @@
 // Commands on diagrams, headers and document settings (01-model 4.1 "다이어그램", "문서 설정").
 import { drawingMessage } from '../i18n/messages';
+import { commentField } from '../model/comment';
 import { headName, headParams, writtenName } from '../model/head';
 import { headKey } from '../model/head-names';
 import { isDiagramWidth } from '../model/invariants';
@@ -229,6 +230,7 @@ function withoutWidth(diagram: Diagram): Diagram {
   return {
     id: diagram.id,
     head: diagram.head,
+    ...commentField(diagram),
     ...(diagram.position === undefined ? {} : { position: diagram.position }),
     body: diagram.body,
   };
@@ -290,6 +292,7 @@ export function clearDiagramPositions(content: Content): Result {
   const diagrams = content.diagrams.map((d): Diagram => ({
     id: d.id,
     head: d.head,
+    ...commentField(d),
     ...(d.width === undefined ? {} : { width: d.width }),
     body: d.body,
   }));
