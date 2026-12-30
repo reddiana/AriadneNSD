@@ -287,6 +287,10 @@ export const german: Readonly<Record<MessageKey, string>> = {
     'Diese Datei ist beschädigt und lässt sich nicht bearbeiten. Die Datei wurde nicht verändert.',
   'warning.openNewerVersion':
     'Diese Datei wurde mit einer neueren Version von AriadneNSD erstellt. Aktualisieren Sie die App, um sie zu bearbeiten.',
+  'warning.sameHeadName':
+    'Mehrere Köpfe haben denselben Namen: „{name}“. Geben Sie jedem einen eigenen Namen.',
+  'warning.sameHeadNames':
+    'Mehrere Köpfe haben denselben Namen: „{name}“ und {count} weitere. Geben Sie jedem einen eigenen Namen.',
   'warning.internalError': 'Etwas ist schiefgegangen; das Dokument blieb unverändert.',
   'notice.clipboardLocal':
     'Die Systemzwischenablage ist nicht verfügbar, daher wurden die Blöcke nur in diesem Tab abgelegt.',
@@ -364,6 +368,7 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'picker.namedCall': 'Mit frei eingegebenem Namen aufrufen',
   'field.callArgs': 'Argumente',
   'field.callResult': 'Ergebnis',
+  'mark.sameName': 'Name doppelt',
   'field.callName': 'Name',
   'mode.editing': '-- BEARBEITEN --',
   'mode.visual': '-- BEREICH --',
@@ -394,7 +399,7 @@ export const german: Readonly<Record<MessageKey, string>> = {
   'setting.focusOutline': 'Fokusrahmen der Zeichenfläche immer anzeigen',
   'setting.autoSave': 'Automatisch speichern',
   'setting.textKind': 'Sprache des Blocktexts',
-  'setting.textKind.hint': 'Syntaxhervorhebung',
+  'setting.textKind.hint': 'Syntaxhervorhebung und welche Kopfnamen als gleich gelten',
   'setting.textKind.plain': 'Nur Text',
   'setting.textKind.c': 'C',
   'setting.textKind.cpp': 'C++',

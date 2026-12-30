@@ -3,6 +3,7 @@
 import { centeredTextInset, geometry } from '@ariadne-nsd/core';
 import { blockFont } from '@ariadne-nsd/fonts';
 
+import { rowText, titleInset } from './field-place';
 import { editColors } from './overlay';
 
 /** The space around the paper inside the canvas (px, unzoomed). */
@@ -85,6 +86,15 @@ export function editorCss(screenFontUrl: string | null): string {
 .ans-inline-editor.ans-is-wrapped {
   white-space: pre-wrap; overflow-wrap: anywhere;
   padding-left: ${String(centeredTextInset.x - 1)}px; padding-right: ${String(centeredTextInset.x - 1)}px;
+}
+/* A branch label or a name in a band: the drawn size, no higher than its row (BUG-52). */
+.ans-inline-editor.ans-is-row {
+  font-size: ${String(rowText.size)}px; line-height: ${String(rowText.lineHeight)}px;
+  padding: 0 ${String(rowText.insetX)}px;
+}
+/* The name of a title header, under its label (BUG-53). */
+.ans-inline-editor.ans-is-title {
+  padding: ${String(titleInset.top)}px ${String(titleInset.x)}px ${String(titleInset.bottom)}px;
 }
 .ans-inline-editor::placeholder { color: var(--ans-field-muted, #5a6476); }
 .ans-drag-label {

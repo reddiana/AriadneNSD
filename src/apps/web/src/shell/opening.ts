@@ -142,7 +142,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       kind: Object.values(read.losses).some((count) => count > 0) ? 'warning' : 'notice',
     };
     await switchTo(
-      deps.newStore(options.newKey(), importedDocumentName(name, untitledName), { kind: 'none' }),
+      deps.newStore(options.newKey(), importedDocumentName(name, untitledName()), { kind: 'none' }),
       null,
       undefined,
       leave,
@@ -433,7 +433,7 @@ export function createOpening(ctx: ShellContext, deps: OpeningDeps): Opening {
       return;
     }
     await switchTo(
-      deps.newStore(options.newKey(), ctx.untitledName, { kind: 'none' }),
+      deps.newStore(options.newKey(), ctx.untitledName(), { kind: 'none' }),
       null,
       undefined,
       leave,

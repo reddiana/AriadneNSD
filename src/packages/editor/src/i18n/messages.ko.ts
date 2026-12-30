@@ -261,6 +261,9 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'warning.openDamaged': '파일이 깨져 편집할 수 없습니다. 파일은 바꾸지 않았습니다.',
   'warning.openNewerVersion':
     '더 새 버전의 AriadneNSD가 만든 파일입니다. 편집하려면 앱을 업데이트하세요.',
+  'warning.sameHeadName': '이름이 같은 헤더가 있습니다: “{name}”. 이름을 서로 다르게 바꿔 주세요.',
+  'warning.sameHeadNames':
+    '이름이 같은 헤더가 있습니다: “{name}” 외 {count}개. 이름을 서로 다르게 바꿔 주세요.',
   'warning.internalError': '문제가 생겨 문서를 그대로 두었습니다.',
   'notice.clipboardLocal': '시스템 클립보드를 쓸 수 없어 이 탭 안에만 복사했습니다.',
   'notice.diagramDeleted': '다이어그램을 삭제했습니다. 실행 취소로 되돌릴 수 있습니다.',
@@ -334,6 +337,7 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'picker.namedCall': '이름을 입력해 호출하기',
   'field.callArgs': '인자',
   'field.callResult': '결과',
+  'mark.sameName': '이름 중복',
   'field.callName': '이름',
   'mode.editing': '-- 편집 --',
   'mode.visual': '-- 영역 --',
@@ -364,7 +368,7 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'setting.focusOutline': '캔버스 포커스 테두리 늘 보이기',
   'setting.autoSave': '자동 저장',
   'setting.textKind': '블록 텍스트의 언어',
-  'setting.textKind.hint': '구문 강조',
+  'setting.textKind.hint': '구문 강조와 헤더 이름이 중복되는 기준',
   'setting.textKind.plain': '일반 텍스트',
   'setting.textKind.c': 'C',
   'setting.textKind.cpp': 'C++',

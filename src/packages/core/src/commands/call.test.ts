@@ -15,6 +15,7 @@ import {
   expectRefused,
   foldsIn,
   idsIn,
+  inLanguage,
   method,
   proc,
   runOk,
@@ -250,7 +251,9 @@ describe('newMethodAndCall', () => {
     const at = { to: 'b1', side: 'after' } as const;
     expectRefused(newMethodAndCall, content, { ...at, text: '(x)' }, 'emptyHeadName');
     expectRefused(newMethodAndCall, content, { ...at, text: 'Main' }, 'duplicateHeadName');
-    expectRefused(newMethodAndCall, content, { ...at, text: 'sort()' }, 'duplicateHeadName');
+    expectRefused(newMethodAndCall, content, { ...at, text: 'reset()' }, 'duplicateHeadName');
+    const inC = inLanguage(content, 'c');
+    expectRefused(newMethodAndCall, inC, { ...at, text: 'sort()' }, 'duplicateHeadName');
     expectRefused(newMethodAndCall, content, { to: 'b9', side: 'after' }, 'notFound');
   });
 });
@@ -286,10 +289,13 @@ describe('makeMethod', () => {
   });
 
   it('T-1435 · R-EDIT-26: every call block calling the same name calls the new Method', () => {
-    const content = program(
-      call('b1', named('scan'), 'port'),
-      call('b2', named('scan')),
-      call('b3', named('other'), 'x'),
+    const content = inLanguage(
+      program(
+        call('b1', named('scan'), 'port'),
+        call('b2', named('scan')),
+        call('b3', named('other'), 'x'),
+      ),
+      'python',
     );
     const result = runOk(makeMethod, content, { block: 'b2' });
     expect(diagramOf(result.content, 'd4').head).toEqual(method('scan'));

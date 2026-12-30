@@ -18,6 +18,7 @@ import {
   selectFold,
   selectRange,
 } from '../state/selection';
+import { extendTo } from './extend-selection';
 import { navigate } from './navigate';
 
 /** The shown id drawn for a model or screen id: itself, or what it is folded into. */
@@ -227,6 +228,43 @@ export function drawnSelection(
       ? selectRange(real, first, last)
       : { kind: 'peek', path, anchor: first, focus: last };
   return fromShown(shown, real, toShown(shown, real, range));
+}
+
+/**
+ * A selection after what is folded has changed under it (undo, redo; BUG-54). One with an end
+ * inside something folded becomes what is drawn there: the folded cell or row, or for a range
+ * that also holds something beside it, the range with all of the cell. Any other stays as it is.
+ */
+export function selectionOnScreen(
+  shown: ShownIndex,
+  real: DocIndex,
+  tree: ContainerTree,
+  selection: Selection,
+): Selection | null {
+  if (selection.kind !== 'blocks' && selection.kind !== 'peek') {
+    return drawnSelection(shown, real, tree, selection);
+  }
+  const path = selection.kind === 'peek' ? selection.path : [];
+  const ends = [selection.anchor, selection.focus].map((id) => screenIdIn(path, id));
+  if (!ends.some((id) => shown.hiddenBy.has(id))) {
+    return selection;
+  }
+  const [anchor, focus] = ends.map((id) => visibleId(shown, id));
+  const ownerOfShown = (id: Id | null | undefined): Id | undefined =>
+    id === null || id === undefined ? undefined : shown.index.blocks.get(id)?.owner;
+  if (
+    anchor === null ||
+    anchor === undefined ||
+    focus === null ||
+    focus === undefined ||
+    anchor === focus ||
+    ownerOfShown(anchor) !== ownerOfShown(focus)
+  ) {
+    return drawnSelection(shown, real, tree, selection);
+  }
+  const from = selectionOfScreenId(shown, real, anchor);
+  const to = selectionOfScreenId(shown, real, focus);
+  return from === null || to === null ? (to ?? from) : extendTo(tree, from, to);
 }
 
 /** The focus end of a range as it is drawn: a block inside a folded region is the region. */

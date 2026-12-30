@@ -352,4 +352,36 @@ describe('where the context menu stands (UX CM2)', () => {
       isUp: false,
     });
   });
+
+  it('T-3961 · BUG-51: where the list does not fit above the pointer, it goes under the strip and never over it', () => {
+    const low = { innerWidth: 900, innerHeight: 500 };
+    for (const y of [260, 330, 400, 499]) {
+      const place = placeMenu({ x: 71, y }, list, strip, low);
+      const isApart = place.isUp
+        ? place.listTop + list.height <= place.stripTop
+        : place.stripTop + strip.height <= place.listTop;
+      expect(isApart, String(y)).toBe(true);
+      expect(place.listTop, String(y)).toBeGreaterThanOrEqual(4);
+      expect(place.listTop + list.height, String(y)).toBeLessThanOrEqual(496);
+      expect(place.maxHeight, String(y)).toBeUndefined();
+    }
+  });
+
+  it('T-3962 · BUG-51: a list higher than the window has room for is cut to that room, and scrolls', () => {
+    const phone = { innerWidth: 900, innerHeight: 240 };
+    expect(placeMenu({ x: 71, y: 154 }, list, strip, phone)).toEqual({
+      left: 71,
+      listTop: 82,
+      stripTop: 4,
+      isUp: false,
+      maxHeight: 154,
+    });
+    expect(placeMenu({ x: 71, y: 154 }, list, null, phone)).toEqual({
+      left: 71,
+      listTop: 4,
+      stripTop: 4,
+      isUp: false,
+      maxHeight: 232,
+    });
+  });
 });

@@ -24,6 +24,7 @@ import {
   empty,
   event,
   expectRefused,
+  inLanguage,
   method,
   proc,
   runOk,
@@ -69,13 +70,14 @@ describe('editHead', () => {
       diagram('d2', method('sort(a)'), [proc('b2')]),
       diagram('d3', method('swap'), [proc('b3')]),
     );
-    // Only the name counts, without surrounding spaces.
+    // In Python only the name counts, without surrounding spaces (ADR-0068).
     expectRefused(
       editHead,
-      content,
+      inLanguage(content, 'python'),
       { diagram: 'd3', text: ' sort (a, lo, hi)' },
       'duplicateHeadName',
     );
+    expectRefused(editHead, content, { diagram: 'd3', text: ' sort ( a )' }, 'duplicateHeadName');
     expectRefused(editHead, content, { diagram: 'd3', text: 'Tick' }, 'duplicateHeadName');
     expectRefused(editHead, content, { diagram: 'd1', text: 'swap ' }, 'duplicateHeadName');
   });
@@ -168,7 +170,7 @@ describe('setHead', () => {
 
   it('T-0116 · R-BLK-11: changing the kind refuses a text that reads as a clashing or empty name', () => {
     const content = contentWith(
-      diagram('d1', event('sort(x)'), [proc('b1')]),
+      diagram('d1', event('sort()'), [proc('b1')]),
       diagram('d2', method('sort'), [proc('b2')]),
       diagram('d3', event('(x)'), [proc('b3')]),
     );

@@ -18,11 +18,22 @@ export type VaultFilePort = {
 export type VaultDocumentStore = DocumentStore & {
   /** The text this store wrote or read last, `null` before the first. */
   readonly lastText: () => string | null;
+  /**
+   * The file as it is while none of this store's own writes runs. Read during one, it could be
+   * the old text, taken for a change from outside once the write is over (BUG-56).
+   */
+  readonly readSettled: () => Promise<string>;
+  /** The tab shows this text of the file now, though this store neither read nor wrote it. */
+  readonly shows: (text: string) => void;
 };
 
 /** Makes the store. Obsidian can always write the file in place. */
 export function createVaultDocumentStore(port: VaultFilePort): VaultDocumentStore {
   let lastText: string | null = null;
+  // Writes go one after another, in the order they were asked for: the user's save and the auto
+  // save may overlap, and the file must end with the newer text (BUG-57).
+  let line: Promise<unknown> = Promise.resolve();
+  let writes = 0;
   const failed = (error: unknown): WriteResult => ({
     ok: false,
     reason: 'failed',
@@ -39,14 +50,19 @@ export function createVaultDocumentStore(port: VaultFilePort): VaultDocumentStor
       lastText = text;
       return text;
     },
-    async write(svg) {
-      try {
-        lastText = svg;
-        await port.write(svg);
-        return { ok: true, name: port.name() };
-      } catch (error) {
-        return failed(error);
-      }
+    write(svg) {
+      writes += 1;
+      const written = line.then(async (): Promise<WriteResult> => {
+        try {
+          await port.write(svg);
+          lastText = svg;
+          return { ok: true, name: port.name() };
+        } catch (error) {
+          return failed(error);
+        }
+      });
+      line = written;
+      return written;
     },
     async writeAs(svg, suggestedName) {
       try {
@@ -61,5 +77,18 @@ export function createVaultDocumentStore(port: VaultFilePort): VaultDocumentStor
       }
     },
     lastText: () => lastText,
+    async readSettled() {
+      for (;;) {
+        await line;
+        const before = writes;
+        const text = await port.read();
+        if (writes === before) {
+          return text;
+        }
+      }
+    },
+    shows(text) {
+      lastText = text;
+    },
   };
 }

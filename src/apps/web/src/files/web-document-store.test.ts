@@ -43,7 +43,7 @@ function fakeHandle(name: string, permission: PermissionState) {
 function host(canWriteInPlace: boolean, written: Written[]): StoreHost {
   return {
     canWriteInPlace,
-    untitledName: 'Untitled.ns.svg',
+    untitledName: () => 'Untitled.ns.svg',
     newKey: () => 'new-key',
     written: (item) => written.push(item),
     downloading: () => undefined,

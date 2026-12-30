@@ -37,9 +37,14 @@ type MenuPlace = {
   readonly listTop: number;
   readonly stripTop: number;
   readonly isUp: boolean;
+  /** The list is higher than the window has room for, and scrolls. */
+  readonly maxHeight?: number;
 };
 
-/** The place of the list and the strip beside a point, both in the window. */
+/**
+ * The place of the list and the strip beside a point, both in the window and never one over the
+ * other (BUG-51). The list goes up from a point low in the window only when it fits there whole.
+ */
 export function placeMenu(
   at: ContextMenuRequest,
   list: { readonly width: number; readonly height: number },
@@ -50,14 +55,22 @@ export function placeMenu(
   const left = Math.max(windowMargin, Math.min(at.x, view.innerWidth - width - windowMargin));
   const bottom = view.innerHeight - windowMargin;
   const stripRoom = strip === null ? 0 : strip.height + stripGap;
-  const isUp = at.y + list.height > bottom && at.y > view.innerHeight / 2;
-  if (isUp) {
-    const stripTop = Math.min(at.y + stripGap, bottom - (strip?.height ?? 0));
-    const listBottom = strip === null ? at.y : stripTop - stripGap;
-    return { left, listTop: Math.max(windowMargin, listBottom - list.height), stripTop, isUp };
+  const isLow = at.y + list.height > bottom && at.y > view.innerHeight / 2;
+  const underTop = Math.min(at.y + stripGap, bottom - (strip?.height ?? 0));
+  const upTop = (strip === null ? at.y : underTop - stripGap) - list.height;
+  if (isLow && upTop >= windowMargin) {
+    return { left, listTop: upTop, stripTop: underTop, isUp: true };
   }
-  const listTop = Math.max(windowMargin + stripRoom, Math.min(at.y, bottom - list.height));
-  return { left, listTop, stripTop: listTop - stripRoom, isUp };
+  const highest = windowMargin + stripRoom;
+  const listTop = Math.max(highest, Math.min(at.y, bottom - list.height));
+  const room = bottom - highest;
+  return {
+    left,
+    listTop,
+    stripTop: listTop - stripRoom,
+    isUp: false,
+    ...(list.height > room ? { maxHeight: room } : {}),
+  };
 }
 
 /** The kind whose letter a key is (`i` If, `w` While …), as after `a` on the diagram. */
@@ -116,10 +129,13 @@ export function ContextMenu({
     const list = listRef.current;
     const view = list?.ownerDocument.defaultView;
     if (!list || !view) return;
+    const { width, height } = list.getBoundingClientRect();
+    // Its height without the scrolling of an earlier place.
+    const whole = height + list.scrollHeight - list.clientHeight;
     setPlace(
       placeMenu(
         request,
-        list.getBoundingClientRect(),
+        { width, height: whole },
         stripRef.current?.getBoundingClientRect() ?? null,
         view,
       ),
@@ -256,6 +272,7 @@ export function ContextMenu({
         ))}
       </div>
     );
+  const isScrolling = place?.maxHeight !== undefined;
   const lists = groups.map((lines, index) => (
     <ul className="ans-context-group" role="group" key={lines.map(lineKey).join(' ')}>
       {lines.map((line) => {
@@ -279,6 +296,7 @@ export function ContextMenu({
             onRun={finish}
             onMove={run}
             onDone={onClose}
+            isInScroll={isScrolling}
           />
         );
       })}
@@ -351,7 +369,10 @@ export function ContextMenu({
         className="ans-dropdown ans-context-list"
         role="presentation"
         ref={listRef}
-        style={{ marginTop: (place?.listTop ?? 0) - top }}
+        style={{
+          marginTop: (place?.listTop ?? 0) - top,
+          ...(isScrolling ? { maxHeight: place.maxHeight, overflowY: 'auto' } : {}),
+        }}
       >
         {parts.map((part, index) => (
           <div role="presentation" key={part.key}>
@@ -441,6 +462,7 @@ function Line({
   onRun,
   onMove,
   onDone,
+  isInScroll,
 }: {
   readonly line: ContextLine;
   readonly row: string;
@@ -450,6 +472,7 @@ function Line({
   readonly onRun: (id: string) => void;
   readonly onMove: (id: string) => void;
   readonly onDone: () => void;
+  readonly isInScroll: boolean;
 }): ReactElement {
   const openerRef = useRef<HTMLButtonElement>(null);
   switch (line.kind) {
@@ -551,6 +574,7 @@ function Line({
               items={line.items}
               label={line.title}
               isSubmenu
+              isInScroll={isInScroll}
               isFocusedOnOpen={submenu.isFocused}
               onClose={() => {
                 onSubmenu(null);

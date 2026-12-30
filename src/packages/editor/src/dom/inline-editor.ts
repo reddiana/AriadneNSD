@@ -1,7 +1,6 @@
 // The inline editor (03-editor 3.4): the text area over a field of the diagram while its text is
 // edited, kept in step with the session's `editing`, and its keys.
-import type { Box, LayoutResult, Locale, TextPlace } from '@ariadne-nsd/core';
-import { blockTextPlace, lineHeight } from '@ariadne-nsd/core';
+import type { Box, LayoutResult, Locale } from '@ariadne-nsd/core';
 
 import { formatMessage } from '../i18n/messages';
 import { strokeOf } from '../input/keys';
@@ -9,8 +8,9 @@ import { fieldName, fieldRules } from '../session/fields';
 import type { EditorSession } from '../session/session';
 import type { Editing, EditField } from '../state/editor-state';
 import { fieldFrame } from './field-frame';
+import type { FieldPlace } from './field-place';
+import { fieldPlace } from './field-place';
 import { createHtmlElement } from './html-element';
-import { fieldBox } from './overlay';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
 /** The least width of a field that shows its hint ("Arguments"). */
@@ -26,6 +26,15 @@ const editingKeys: ReadonlyMap<string, string> = new Map([
   ['Ctrl+Shift+P', 'edit.commandPalette'],
   ['F1', 'edit.commandPalette'],
 ]);
+
+/** The place of a field the layout does not draw. */
+const nowhere: FieldPlace = {
+  box: { x: 0, y: 0, width: 120, height: 32 },
+  shape: 'cell',
+  align: 'left',
+  cell: null,
+  lineCount: null,
+};
 
 /** What the inline editor needs from the canvas view. */
 export type InlineEditorHost = {
@@ -50,12 +59,10 @@ export class InlineEditor {
   private shownLayout: LayoutResult | null = null;
   /** The scale the frame was drawn for. */
   private shownScale = 0;
-  /** The field's box in that layout: the smallest size of the text area. */
-  private box: Box = { x: 0, y: 0, width: 120, height: 32 };
-  /** For a centered text, the header it is in: the text area grows both ways inside it. */
-  private cell: Box | null = null;
+  /** Where the field is in that layout; its box is the smallest size of the text area. */
+  private at: FieldPlace = nowhere;
   /** The text area's place and size now. */
-  private area: Box = this.box;
+  private area: Box = nowhere.box;
 
   constructor(
     document: Document,
@@ -113,7 +120,6 @@ export class InlineEditor {
     }
     editor.value = editing.text;
     const box = this.place(editing.field);
-    editor.style.textAlign = this.cell === null ? 'left' : 'center';
     this.setHidden(false);
     // A refused header name is drawn as an input that cannot be accepted (visual design 7.1).
     this.frame.classList.toggle('ans-is-rejected', editing.isRejected === true);
@@ -145,33 +151,24 @@ export class InlineEditor {
     return key === null ? '' : formatMessage(this.host.locale(), key);
   }
 
-  /** Where the layout places a block's own text; `null` for the other fields. */
-  private textPlace(field: EditField): TextPlace | null {
-    if (field.kind !== 'block') {
-      return null;
-    }
-    const node = this.host.session.state.layout.nodes.find(
-      (n) => n.kind !== 'missingDefault' && n.id === field.block,
-    );
-    return node === undefined ? null : blockTextPlace(node);
-  }
-
   /** Puts the text area over the field's box in the session's layout now. */
   private place(field: EditField): Box {
     const layout = this.host.session.state.layout;
     this.shownLayout = layout;
-    const place = this.textPlace(field);
-    const box = fieldBox(layout, field) ?? { x: 0, y: 0, width: 120, height: 32 };
-    this.cell = place?.align === 'center' ? place.cell : null;
-    this.box = box;
-    this.element.classList.toggle('ans-is-around-text', this.cell !== null);
+    const at = fieldPlace(layout, field) ?? nowhere;
+    this.at = at;
+    const { classList, style, value } = this.element;
+    classList.toggle('ans-is-around-text', at.shape === 'aroundText');
+    classList.toggle('ans-is-row', at.shape === 'row');
+    classList.toggle('ans-is-title', at.shape === 'title');
     // Where a set width wraps the text, it wraps in the text area too and stays in the header.
-    this.element.classList.toggle(
+    classList.toggle(
       'ans-is-wrapped',
-      place?.align === 'center' && place.lineCount > this.element.value.split('\n').length,
+      at.lineCount !== null && at.lineCount > value.split('\n').length,
     );
-    this.element.style.top = `${String(this.box.y)}px`;
-    return this.box;
+    style.textAlign = at.align;
+    style.top = `${String(at.box.y)}px`;
+    return at.box;
   }
 
   /**
@@ -180,7 +177,7 @@ export class InlineEditor {
    */
   private fit(): void {
     const editor = this.element;
-    const { box, cell } = this;
+    const { box } = this.at;
     // An empty field's hint is not in `scrollWidth`, so a narrow field makes room for it.
     const isHintShown = editor.value === '' && editor.placeholder !== '';
     const minWidth = isHintShown ? Math.max(box.width, hintMinWidth) : box.width;
@@ -190,12 +187,23 @@ export class InlineEditor {
     const height = Math.max(box.height, editor.scrollHeight);
     editor.style.width = `${String(width)}px`;
     editor.style.height = `${String(height)}px`;
-    // A centered text keeps its middle, but the text area does not leave the header on the left.
-    const left =
-      cell === null ? box.x : Math.max(box.x - (width - minWidth) / 2, Math.min(box.x, cell.x));
+    const left = this.leftOf(width, minWidth);
     editor.style.left = `${String(left)}px`;
     this.area = { x: left, y: box.y, width, height };
     this.drawFrame();
+  }
+
+  /**
+   * The left edge of the text area when it is `width` wide. A centered text keeps its middle and
+   * a right-aligned one its right edge, but the text area does not leave the cell on the left.
+   */
+  private leftOf(width: number, minWidth: number): number {
+    const { box, cell, align } = this.at;
+    if (cell === null || align === 'left') {
+      return box.x;
+    }
+    const grown = (width - minWidth) / (align === 'center' ? 2 : 1);
+    return Math.max(box.x - grown, Math.min(box.x, cell.x));
   }
 
   /** Draws the paper and the border for the text area's size and the scale now. */
@@ -203,9 +211,7 @@ export class InlineEditor {
     const scale = this.host.scale();
     this.shownScale = scale;
     const frame = fieldFrame(this.area, scale, {
-      isInCell: this.cell === null,
-      // Only the row of a branch label is lower than a line of text.
-      isTopOpen: this.cell === null && this.box.height < lineHeight,
+      isInCell: this.at.shape === 'cell',
       isRejected: this.shownEditing?.isRejected === true,
     });
     for (const name of ['x', 'y', 'width', 'height'] as const) {
