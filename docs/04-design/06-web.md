@@ -350,7 +350,7 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 | 화면에 그 문자가 나올 때 | 화면 글꼴의 다른 슬라이스(라틴 확장 · 그리스 · 키릴, 가나 · 자모, 한글) → [[0040-screen-font-slices\|ADR-0040]] |
 | 문서를 처음 바꿀 때(미리 받음. 그 전에 저장 · 내보내기를 하면 그때) | 서브세팅 wasm(`hb-subset`)과 서브세터 · WOFF 코드(`fflate` 포함) |
 | 〃 | 서브셋을 떠낼 번들 글꼴(TTF) |
-| 편집 화면이 뜬 뒤(미리 받음. 공유 링크를 보기만 하면 받지 않음) | 열기 · 저장 모달(`editor`의 `ui/places-modal.tsx`). 연결이 끊긴 뒤에도 저장할 수 있게 부르기 전에 받는다 |
+| 편집 화면이 뜬 뒤(미리 받음. 공유 링크를 보기만 하면 받지 않음) | 열기 · 저장 모달(`editor`의 `ui/places-modal.tsx`)과 컨텍스트 메뉴(`ui/context-menu.tsx`). 연결이 끊긴 뒤에도 저장할 수 있고 오른쪽 클릭이 기다리지 않게, 부르기 전에 받는다 |
 | 메뉴의 모달을 처음 열 때 | 단축키 · 환경 설정 · 문서 설정 · 정보 · 이 버전에서 바뀐 것(`editor`의 `ui/info-modals.tsx`) |
 | 처음 PDF로 내보낼 때 | PDF 작성기와 글리프 읽기(번들 글꼴은 위의 것) |
 | `.nsd`를 처음 열거나 내보낼 때 | Structorizer `.nsd` 읽기 · 쓰기(`@ariadne-nsd/core/nsd`) |

@@ -1,5 +1,5 @@
-// Modals that are not in the first download (ADR-0061): their code is fetched when one is needed,
-// and kept.
+// Modals and menus that are not in the first download (ADR-0061): their code is fetched when one
+// is needed, and kept.
 
 import { useEffect, useReducer, useRef } from 'react';
 
@@ -37,6 +37,9 @@ export const infoModals = fetchedOnce(() => import('./info-modals'));
 
 /** The open · save modal. */
 export const placesModal = fetchedOnce(() => import('./places-modal'));
+
+/** The context menu, with its strip of block icons. */
+export const contextMenuCode = fetchedOnce(() => import('./context-menu'));
 
 /**
  * The code while it is needed and here, else `null`. Draws again when it has come. `onFailed` is

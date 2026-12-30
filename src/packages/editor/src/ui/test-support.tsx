@@ -7,7 +7,7 @@ import { createHtmlElement } from '../dom/html-element';
 import type { NoticeKind } from '../i18n/messages';
 import type { ExamplesHost } from './editor-app';
 import { EditorApp } from './editor-app';
-import { infoModals, placesModal } from './fetched-modals';
+import { contextMenuCode, infoModals, placesModal } from './fetched-modals';
 import type { PlacesHost } from './places-modal';
 import type {
   ChromeState,
@@ -24,8 +24,8 @@ import type {
   SettingsStore,
 } from './engine-api';
 
-// The modals fetched when they open are here before the tests start, so they open at once.
-await Promise.all([infoModals.load(), placesModal.load()]);
+// The modals and the context menu, fetched when they open, are here before the tests start, so they open at once.
+await Promise.all([infoModals.load(), placesModal.load(), contextMenuCode.load()]);
 
 type Listener = () => void;
 
