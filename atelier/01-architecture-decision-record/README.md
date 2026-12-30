@@ -52,7 +52,7 @@ updated: 2026-12-05
 | [[0052-endless-exit-parallel-blocks\|0052]] | 무한 반복 · 탈출 · 병렬 처리를 블록 종류로 더한다 (`endless` · `exit` · `parallel`, 형식 버전은 그대로) | 승인 |
 | [[0057-merge-for-into-while\|0057]] | For 블록을 While에 합친다 (`for` 종류를 빼고 형식 버전 2, v1→v2 마이그레이션이 `"for"`를 `"while"`로) | 승인 |
 | [[0058-try-block\|0058]] | 예외 처리(Try) 블록을 더한다 (`try`: try 본문 · catch 하나 이상 · finally 없어도 됨, 형식 버전 3) | 승인 |
-| [[0068-duplicate-name-by-language\|0068]] | 헤더 이름의 중복은 문서의 언어(`textKind`)에 따라 판단한다: 일반 텍스트 · Java · C++는 괄호 안까지, 그 밖은 이름만 비교 | 제안됨 |
+| [[0068-duplicate-name-by-language\|0068]] | 헤더 이름의 중복은 문서의 언어(`textKind`)에 따라 판단한다: 일반 텍스트 · Java · C++는 괄호 안까지, 그 밖은 이름만 비교 | 승인 |
 
 ### 파일 형식과 저장
 
