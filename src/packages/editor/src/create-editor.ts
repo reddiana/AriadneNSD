@@ -632,6 +632,8 @@ export function createEditor(options: EditorOptions): EditorHandle {
           return current.headStyle;
         case documentSettingIds.locale:
           return current.locale;
+        case documentSettingIds.ifLabels:
+          return current.ifLabels ?? 'ja-nein';
         case documentSettingIds.textKind:
           return current.textKind;
         case documentSettingIds.theme:

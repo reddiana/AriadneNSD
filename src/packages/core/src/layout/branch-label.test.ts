@@ -48,26 +48,30 @@ describe('branch labels in the drawing and layout', () => {
     );
 
     for (const locale of locales) {
-      expect(drawnBranchLabel(unlabeledIf, 'y1', locale)).toBe(drawingMessage(locale, 'if.yes'));
-      expect(drawnBranchLabel(unlabeledIf, 'n1', locale)).toBe(drawingMessage(locale, 'if.no'));
-      expect(drawnBranchLabel(labeledIf, 'y2', locale)).toBe('yes!');
-      expect(drawnBranchLabel(labeledIf, 'n2', locale)).toBe('no!');
+      expect(drawnBranchLabel(unlabeledIf, 'y1', { locale: locale })).toBe(
+        drawingMessage(locale, 'if.yes'),
+      );
+      expect(drawnBranchLabel(unlabeledIf, 'n1', { locale: locale })).toBe(
+        drawingMessage(locale, 'if.no'),
+      );
+      expect(drawnBranchLabel(labeledIf, 'y2', { locale: locale })).toBe('yes!');
+      expect(drawnBranchLabel(labeledIf, 'n2', { locale: locale })).toBe('no!');
 
-      expect(drawnBranchLabel(caseSample, 'a1', locale)).toBe('1');
-      expect(drawnBranchLabel(caseSample, 'a2', locale)).toBe('two');
-      expect(drawnBranchLabel(caseSample, 'o1', locale)).toBe(
+      expect(drawnBranchLabel(caseSample, 'a1', { locale: locale })).toBe('1');
+      expect(drawnBranchLabel(caseSample, 'a2', { locale: locale })).toBe('two');
+      expect(drawnBranchLabel(caseSample, 'o1', { locale: locale })).toBe(
         drawingMessage(locale, 'case.default'),
       );
 
-      expect(drawnBranchLabel(parallelSample, 'p1', locale)).toBe('');
-      expect(drawnBranchLabel(parallelSample, 'p2', locale)).toBe('');
+      expect(drawnBranchLabel(parallelSample, 'p1', { locale: locale })).toBe('');
+      expect(drawnBranchLabel(parallelSample, 'p2', { locale: locale })).toBe('');
 
-      expect(drawnBranchLabel(trySample, 'k1', locale)).toBe('IOException e');
-      expect(drawnBranchLabel(trySample, 'k2', locale)).toBe('');
-      expect(drawnBranchLabel(trySample, 'f1', locale)).toBe('finally');
+      expect(drawnBranchLabel(trySample, 'k1', { locale: locale })).toBe('IOException e');
+      expect(drawnBranchLabel(trySample, 'k2', { locale: locale })).toBe('');
+      expect(drawnBranchLabel(trySample, 'f1', { locale: locale })).toBe('finally');
 
       for (const sample of [unlabeledIf, caseSample, parallelSample, trySample]) {
-        expect(drawnBranchLabel(sample, 'missing', locale)).toBe('');
+        expect(drawnBranchLabel(sample, 'missing', { locale: locale })).toBe('');
       }
     }
   });

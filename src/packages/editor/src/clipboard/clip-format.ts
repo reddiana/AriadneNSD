@@ -1,12 +1,13 @@
 // What copied blocks look like on the system clipboard (03-editor 3.3): indented text for other
 // programs, and the model JSON for AriadneNSD itself.
-import type { Block, CallTextContext, Clip, Diagram, Id, Seq } from '@ariadne-nsd/core';
+import type { Block, CallTextContext, Clip, Diagram, Id, Seq, Settings } from '@ariadne-nsd/core';
 import {
   callText,
   childSeqs,
   contentIds,
   createDoc,
   drawingMessage,
+  ifBranchWord,
   parseId,
   parseModelJson,
   serializeModelJson,
@@ -31,6 +32,8 @@ const parallelMark = '∥';
 export type ClipTextContext = CallTextContext & {
   /** What starts a comment line in the document's language. Default: `//`. */
   readonly commentMark?: string;
+  /** The document's words for the branches of an If (`settings.ifLabels`). */
+  readonly ifLabels?: Settings['ifLabels'] | undefined;
 };
 
 /**
@@ -118,11 +121,11 @@ export function clipToText(clip: Clip, drawn: ClipTextContext): string {
         return;
       case 'if':
         textLines(block.text, depth);
-        textLines(`${block.yes.label ?? drawingMessage(locale, 'if.yes')}:`, depth + 1);
+        textLines(`${block.yes.label ?? ifBranchWord(locale, drawn.ifLabels, 'yes')}:`, depth + 1);
         block.yes.body.blocks.forEach((inner) => {
           visit(inner, depth + 2);
         });
-        textLines(`${block.no.label ?? drawingMessage(locale, 'if.no')}:`, depth + 1);
+        textLines(`${block.no.label ?? ifBranchWord(locale, drawn.ifLabels, 'no')}:`, depth + 1);
         block.no.body.blocks.forEach((inner) => {
           visit(inner, depth + 2);
         });

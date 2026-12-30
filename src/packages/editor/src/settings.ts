@@ -1,6 +1,7 @@
 // The settings the editor knows: their ids, specs and the checked change of a document setting.
 import type { Locale, Settings } from '@ariadne-nsd/core';
 import {
+  ifLabelSets,
   isKnownTheme,
   isLocale,
   isTextKind,
@@ -32,6 +33,7 @@ export const settingIds = {
 export const documentSettingIds = {
   headStyle: 'document.headStyle',
   locale: 'document.locale',
+  ifLabels: 'document.ifLabels',
   textKind: 'document.textKind',
   theme: 'document.theme',
   textOutlines: 'document.textOutlines',
@@ -88,6 +90,17 @@ export const settingSpecs: ReadonlyArray<SettingSpec> = [
     valueTitles: locales.map((locale) => `setting.uiLocale.${locale}` as const),
     defaultValue: 'en',
     scope: 'document',
+  },
+  {
+    // Only German has two usual pairs of words; `ja-nein` is the model's absent key.
+    id: documentSettingIds.ifLabels,
+    title: 'setting.ifLabels',
+    hint: 'setting.ifLabels.hint',
+    values: ['ja-nein', ...ifLabelSets],
+    valueTitles: ['setting.ifLabels.ja-nein', 'setting.ifLabels.wahr-falsch'],
+    defaultValue: 'ja-nein',
+    scope: 'document',
+    shownWhen: { id: documentSettingIds.locale, value: 'de' },
   },
   {
     id: documentSettingIds.headStyle,
@@ -150,6 +163,18 @@ export function changedSettings(settings: Settings, id: string, value: unknown):
       return value === 'shape' || value === 'title' ? { ...settings, headStyle: value } : null;
     case documentSettingIds.locale:
       return isLocale(value) ? { ...settings, locale: value } : null;
+    case documentSettingIds.ifLabels: {
+      // Absent is the locale's own words; the file leaves the key out then (01-file-format 3.3).
+      const { ifLabels, ...rest } = settings;
+      if (value === 'ja-nein') {
+        return ifLabels === undefined ? settings : rest;
+      }
+      const chosen = ifLabelSets.find((item) => item === value);
+      if (chosen === undefined) {
+        return null;
+      }
+      return chosen === ifLabels ? settings : { ...rest, ifLabels: chosen };
+    }
     case documentSettingIds.theme:
       return typeof value === 'string' && isKnownTheme(value)
         ? { ...settings, theme: value }

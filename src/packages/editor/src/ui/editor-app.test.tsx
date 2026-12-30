@@ -812,6 +812,40 @@ describe('modals', () => {
     fireEvent.change(select, { target: { value: '1' } });
     expect(engine.handle.documentSetting('document.locale')).toBe('ko');
   });
+
+  it('T-4082: the words of If branches are offered in a German document only', () => {
+    const engine = fakeEngine(editCommands, [
+      {
+        id: 'document.locale',
+        title: 'setting.documentLocale',
+        values: ['en', 'de'],
+        defaultValue: 'en',
+        scope: 'document',
+      },
+      {
+        id: 'document.ifLabels',
+        title: 'setting.ifLabels',
+        values: ['ja-nein', 'wahr-falsch'],
+        valueTitles: ['setting.ifLabels.ja-nein', 'setting.ifLabels.wahr-falsch'],
+        defaultValue: 'ja-nein',
+        scope: 'document',
+        shownWhen: { id: 'document.locale', value: 'de' },
+      },
+    ]);
+    renderApp(engine);
+    act(() => {
+      engine.handle.commands.run('diagram.documentSettings');
+    });
+    expect(screen.queryByLabelText('Labels of If branches')).toBeNull();
+    act(() => {
+      engine.handle.setDocumentSetting('document.locale', 'de');
+    });
+    const select = screen.getByLabelText<HTMLSelectElement>('Labels of If branches');
+    expect([...select.options].map((option) => option.textContent)).toEqual([
+      'ja · nein',
+      'wahr · falsch',
+    ]);
+  });
 });
 
 describe('canvas slot', () => {

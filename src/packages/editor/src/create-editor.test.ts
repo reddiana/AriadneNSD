@@ -967,6 +967,7 @@ describe('the drawing language in the document (ADR-0041)', () => {
     expect(specs.map((spec) => spec.id)).toEqual([
       'document.textKind',
       'document.locale',
+      'document.ifLabels',
       'document.headStyle',
       'document.textOutlines',
       'document.resultSymbol',
@@ -989,6 +990,25 @@ describe('the drawing language in the document (ADR-0041)', () => {
     handle.commands.run('block.insert.case');
     handle.commands.run('select.clear');
     expect(await handle.serialize()).toContain('>sonst</text>');
+  });
+
+  it('T-4081 · R-NFR-04: a German document writes wahr · falsch on its Ifs once asked, as one undo step', async () => {
+    const handle = makeIn('de');
+    handle.commands.run('block.insert.if');
+    expect(handle.documentSetting('document.ifLabels')).toBe('ja-nein');
+    handle.setDocumentSetting('document.ifLabels', 'wahr-falsch');
+    expect(handle.documentSetting('document.ifLabels')).toBe('wahr-falsch');
+    const truth = await handle.serialize();
+    expect(truth).toContain('"ifLabels": "wahr-falsch"');
+    expect(truth).toContain('>wahr</text>');
+    expect(truth).toContain('>falsch</text>');
+    expect(truth).not.toContain('>nein</text>');
+    handle.commands.run('edit.undo');
+    const answer = await handle.serialize();
+    expect(answer).not.toContain('ifLabels');
+    expect(answer).toContain('>nein</text>');
+    handle.setDocumentSetting('document.ifLabels', 'yes-no');
+    expect(handle.documentSetting('document.ifLabels')).toBe('ja-nein');
   });
 });
 

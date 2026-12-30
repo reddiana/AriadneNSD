@@ -5,7 +5,7 @@ import { drawingMessage } from '../i18n/messages';
 import type { Locale } from '../i18n/messages';
 import { childSeqs } from '../model/block-kinds';
 import type { BranchingBlock } from '../model/block-kinds';
-import type { Id } from '../model/types';
+import type { Id, Settings } from '../model/types';
 
 /**
  * The fixed word of an If's branch without a label of its own. German Abitur materials write
@@ -14,7 +14,7 @@ import type { Id } from '../model/types';
  */
 export function ifBranchWord(
   locale: Locale,
-  ifLabels: 'wahr-falsch' | undefined,
+  ifLabels: Settings['ifLabels'],
   slot: 'yes' | 'no',
 ): string {
   if (ifLabels === undefined) {
@@ -29,7 +29,12 @@ export function ifBranchWord(
  * (ADR-0041); a Try's finally is the word `finally`, and a catch's label may be empty (R-BLK-16).
  * A parallel block's branches have no label. `''` when the block has no such branch.
  */
-export function drawnBranchLabel(block: BranchingBlock, branch: Id, locale: Locale): string {
+export function drawnBranchLabel(
+  block: BranchingBlock,
+  branch: Id,
+  settings: Pick<Settings, 'locale' | 'ifLabels'>,
+): string {
+  const { locale, ifLabels } = settings;
   const child = childSeqs(block).find((item) => item.branch?.id === branch);
   if (child === undefined) {
     return '';
@@ -38,7 +43,7 @@ export function drawnBranchLabel(block: BranchingBlock, branch: Id, locale: Loca
   switch (block.kind) {
     case 'if':
       return label === ''
-        ? drawingMessage(locale, child.slot === 'yes' ? 'if.yes' : 'if.no')
+        ? ifBranchWord(locale, ifLabels, child.slot === 'yes' ? 'yes' : 'no')
         : label;
     case 'case':
       return label === '' && child.slot === 'otherwise'

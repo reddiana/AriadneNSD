@@ -64,6 +64,7 @@ export function clipboardCommands(ctx: CommandContext) {
   const drawn = (): ClipTextContext => ({
     // The fixed words as drawn: in the document's drawing language (ADR-0041).
     locale: content().settings.locale,
+    ifLabels: content().settings.ifLabels,
     resultSymbol: session.state.doc.view.resultSymbol,
     diagrams: new Map(content().diagrams.map((diagram) => [diagram.id, diagram])),
     commentMark: lineCommentMark(content().settings.textKind),
