@@ -49,6 +49,7 @@ const editorNotices = [
   'notice (commands/fold-commands.ts) -> by its key',
   'notice.clipboardLocal -> info',
   'notice.closed -> info',
+  'notice.commentsShown -> info',
   'notice.convertedIfToCase -> info',
   'notice.diagramDeleted -> info',
   'notice.escAgain -> info',

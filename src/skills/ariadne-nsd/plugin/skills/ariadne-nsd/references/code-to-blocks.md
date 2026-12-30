@@ -31,7 +31,8 @@ How the statements of a function become blocks. The aim is a diagram a reader fo
 | `await`, `yield`, `async` | Keep the word in the text (`await save(doc)`) |
 | Ternary `a = c ? x : y` | `process` as it is; an `if` only when the branches do more than pick a value |
 | Lambdas, local functions, nested classes | A `process` naming them; draw a long one as its own diagram |
-| Comments, logging, asserts | Leave out, unless they explain a step the blocks do not. A comment that names a group of statements can name a fold region over them |
+| Comments | The `comment` of the block they belong to, without `//` or `#`: a comment above a statement or at its end goes to that statement's block, one above the function to the diagram. A comment that names a group of statements can name a fold region over them instead. Leave out what only repeats the code, code that is commented out, and license texts |
+| Logging, asserts | Leave out, unless they are a step of the algorithm |
 | Declarations without a value (`int i;`) | Leave out |
 
 ## Size

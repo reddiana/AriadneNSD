@@ -82,6 +82,26 @@ describe('share link format', () => {
     }
   });
 
+  it('T-4062 · R-WEB-05 · R-FMT-02: a link made by any earlier version of the format still opens, with comments shown', async () => {
+    for (const version of [1, 2, 3, 4, 5]) {
+      const oldModel = {
+        format: 'ariadne-nsd',
+        version,
+        settings: { textKind: 'plain', theme: 'default', headStyle: 'title', locale: 'en' },
+        diagrams: [{ id: 'd1', body: [{ id: 'b1', kind: 'process', text: 'x' }] }],
+        view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+      };
+      const fragment = await writeShareLink(JSON.stringify(oldModel), 'old.ns.svg', deflate);
+      const read = await readShareLink(fragment, deflate);
+      const parsed = read.ok ? parseModel(read.model) : null;
+      const opened = parsed?.ok === true ? parsed.value.doc : null;
+      expect(opened?.view.comments, `version ${String(version)}`).toBe(true);
+      expect(opened?.content.diagrams[0]?.body.blocks).toEqual([
+        { id: 'b1', kind: 'process', text: 'x' },
+      ]);
+    }
+  });
+
   it('T-0911: without CompressionStream, writes the JSON unpacked and still reads it back', async () => {
     const fragment = await writeShareLink(model, 'Plain.ns.svg', null);
     expect(fragment.startsWith('ns1.j.')).toBe(true);
