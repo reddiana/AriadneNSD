@@ -962,6 +962,23 @@
     </p>
     <button type="button" data-copy="ai-request" data-copied="Kopiert">Anfrage kopieren</button>
   </div>
+  <div class="with-guide">
+    <p>
+      <b>Wenn die KI die Anleitung nicht lesen kann</b> (Perplexity, kostenloses Copilot): Kopieren
+      Sie die Anfrage mit der ganzen Anleitung und fügen Sie sie ein. Ersetzen Sie nur ○○ ganz am
+      Ende des eingefügten Textes.
+    </p>
+    <button
+      type="button"
+      data-copy="ai-request"
+      data-guide="../../llms.txt"
+      data-guide-request="Zeichne nach der Anleitung oben ○○ als Struktogramm (Nassi-Shneiderman-Diagramm). Gib mir den Freigabelink."
+      data-copied="Kopiert"
+      data-failed="Kopieren nicht möglich"
+    >
+      Mit Anleitung kopieren
+    </button>
+  </div>
   <p>
     Die KI kann diesen Editor nicht bedienen, aber sie liest die Anleitung der Website für
     KI-Assistenten (<a href="../../llms.txt">llms.txt</a>) und erstellt einen Freigabelink, der das

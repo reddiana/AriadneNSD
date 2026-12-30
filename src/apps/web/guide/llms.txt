@@ -10,7 +10,17 @@ Give the user a share link. It is the same kind of link the app makes with File 
 
 1. Write the diagram as model JSON (below).
 2. Wrap it in an envelope: `{"name":"<file name>.ns.svg","model":<model JSON>}`. The name may be in the user's language (`버블정렬.ns.svg`).
-3. Make the link. If you can run code, run it: make the compressed `d` link (see "If you can run code" below), or `https://ariadnensd.com/#ns1.u.` + encodeURIComponent(envelope JSON without line breaks). Code does not drop brackets; hand encoding does.
+3. Make the link. If you can run code, run this Python (or the same in another language, see "If you can run code" below) with your model. It makes the compressed `d` link:
+
+   ```python
+   import base64, json, zlib
+   envelope = {"name": "quicksort.ns.svg", "model": model}
+   packer = zlib.compressobj(9, zlib.DEFLATED, -15)
+   packed = packer.compress(json.dumps(envelope, ensure_ascii=False, separators=(",", ":")).encode()) + packer.flush()
+   print("https://ariadnensd.com/#ns1.d." + base64.urlsafe_b64encode(packed).decode().rstrip("="))
+   ```
+
+   Keep the last line as it is: it prints the whole link. Then copy the printed link into your answer, all of it. Printing only a part of it to check (`link[:100]`) and giving that part is the most common reason such a link does not open. Never write a `d` link that you have not seen printed.
 
    Only if you cannot run code, percent-encode by hand. Encode at least these characters:
    space `%20`, `"` `%22`, `#` `%23`, `%` `%25`, `<` `%3C`, `>` `%3E`, `\` `%5C`, `^` `%5E`, `` ` `` `%60`, `{` `%7B`, `|` `%7C`, `}` `%7D`, `[` `%5B`, `]` `%5D`, `(` `%28`, `)` `%29`. Letters, digits and `-_.!~*':,;=+/?@&$` may stay as they are. Non-ASCII text (Korean, accents) may stay as it is; browsers encode it.

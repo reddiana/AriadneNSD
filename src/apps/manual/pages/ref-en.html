@@ -879,6 +879,22 @@
     </p>
     <button type="button" data-copy="ai-request" data-copied="Copied">Copy Request</button>
   </div>
+  <div class="with-guide">
+    <p>
+      <b>If the AI says it cannot read the guide</b> (Perplexity, free Copilot): copy the request
+      with the whole guide and paste that. Only change ○○ at the very end of the pasted text.
+    </p>
+    <button
+      type="button"
+      data-copy="ai-request"
+      data-guide="../llms.txt"
+      data-guide-request="Following the guide above, draw ○○ as a Nassi–Shneiderman diagram and give me the share link."
+      data-copied="Copied"
+      data-failed="Could not copy"
+    >
+      Copy with Guide
+    </button>
+  </div>
   <p>
     The AI cannot operate this editor, but it reads the site's guide for AI assistants (<a
       href="../llms.txt"
