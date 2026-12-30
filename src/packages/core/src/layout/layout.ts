@@ -6,6 +6,7 @@
 // text wraps inside it (ADR-0065); without one every cap is infinite and nothing wraps.
 import type { Locale } from '../i18n/messages';
 import { drawingMessage } from '../i18n/messages';
+import { ifBranchWord } from './branch-label';
 import type {
   Block,
   Branch,
@@ -19,6 +20,7 @@ import type {
   If,
   Parallel,
   Seq,
+  Settings,
   Try,
   While,
 } from '../model/types';
@@ -233,6 +235,7 @@ type FoldMeasure =
 /** What both passes need besides the tree. */
 type Context = {
   readonly locale: Locale;
+  readonly ifLabels: Settings['ifLabels'];
   readonly shown: ShownView;
   readonly words: CallTextContext;
   /** Every call block of the document by id: the outermost call of an opened path. */
@@ -360,6 +363,7 @@ function contextOf(doc: Doc): Context {
   const diagrams = new Map(doc.content.diagrams.map((diagram) => [diagram.id, diagram]));
   return {
     locale: doc.content.settings.locale,
+    ifLabels: doc.content.settings.ifLabels,
     shown: shownView(doc.view),
     words: { locale: doc.content.settings.locale, resultSymbol: doc.view.resultSymbol, diagrams },
     calls: callsOf(doc.content.diagrams),
@@ -1242,13 +1246,13 @@ function measureIf(context: Context, block: If, at: ShownAt, insets: Insets, cap
       owner: block.yes.id,
       seq: block.yes.body,
       insets: insetsOfColumn(insets, 0, 2),
-      label: block.yes.label ?? drawingMessage(context.locale, 'if.yes'),
+      label: block.yes.label ?? ifBranchWord(context.locale, context.ifLabels, 'yes'),
     },
     {
       owner: block.no.id,
       seq: block.no.body,
       insets: insetsOfColumn(insets, 1, 2),
-      label: block.no.label ?? drawingMessage(context.locale, 'if.no'),
+      label: block.no.label ?? ifBranchWord(context.locale, context.ifLabels, 'no'),
     },
   ];
   const measured = measureColumns(context, columns, at, cap);

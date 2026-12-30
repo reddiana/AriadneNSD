@@ -229,6 +229,8 @@ export type SettingSpec = {
   readonly defaultValue: string | number | boolean;
   /** `user`: the preferences (`SettingsStore`); `document`: the model's settings. */
   readonly scope: 'user' | 'document';
+  /** Listed on the screen only while the setting `id` has this value. */
+  readonly shownWhen?: { readonly id: string; readonly value: string | number | boolean };
 };
 
 /** The settings the editor knows (03-editor 6). */

@@ -12,7 +12,7 @@ import {
   process,
   tryBlock,
 } from '../render/testing';
-import { drawnBranchLabel } from './branch-label';
+import { drawnBranchLabel, ifBranchWord } from './branch-label';
 import { layout } from './layout';
 import { branchLabelBox } from './text-place';
 
@@ -48,26 +48,30 @@ describe('branch labels in the drawing and layout', () => {
     );
 
     for (const locale of locales) {
-      expect(drawnBranchLabel(unlabeledIf, 'y1', locale)).toBe(drawingMessage(locale, 'if.yes'));
-      expect(drawnBranchLabel(unlabeledIf, 'n1', locale)).toBe(drawingMessage(locale, 'if.no'));
-      expect(drawnBranchLabel(labeledIf, 'y2', locale)).toBe('yes!');
-      expect(drawnBranchLabel(labeledIf, 'n2', locale)).toBe('no!');
+      expect(drawnBranchLabel(unlabeledIf, 'y1', { locale: locale })).toBe(
+        drawingMessage(locale, 'if.yes'),
+      );
+      expect(drawnBranchLabel(unlabeledIf, 'n1', { locale: locale })).toBe(
+        drawingMessage(locale, 'if.no'),
+      );
+      expect(drawnBranchLabel(labeledIf, 'y2', { locale: locale })).toBe('yes!');
+      expect(drawnBranchLabel(labeledIf, 'n2', { locale: locale })).toBe('no!');
 
-      expect(drawnBranchLabel(caseSample, 'a1', locale)).toBe('1');
-      expect(drawnBranchLabel(caseSample, 'a2', locale)).toBe('two');
-      expect(drawnBranchLabel(caseSample, 'o1', locale)).toBe(
+      expect(drawnBranchLabel(caseSample, 'a1', { locale: locale })).toBe('1');
+      expect(drawnBranchLabel(caseSample, 'a2', { locale: locale })).toBe('two');
+      expect(drawnBranchLabel(caseSample, 'o1', { locale: locale })).toBe(
         drawingMessage(locale, 'case.default'),
       );
 
-      expect(drawnBranchLabel(parallelSample, 'p1', locale)).toBe('');
-      expect(drawnBranchLabel(parallelSample, 'p2', locale)).toBe('');
+      expect(drawnBranchLabel(parallelSample, 'p1', { locale: locale })).toBe('');
+      expect(drawnBranchLabel(parallelSample, 'p2', { locale: locale })).toBe('');
 
-      expect(drawnBranchLabel(trySample, 'k1', locale)).toBe('IOException e');
-      expect(drawnBranchLabel(trySample, 'k2', locale)).toBe('');
-      expect(drawnBranchLabel(trySample, 'f1', locale)).toBe('finally');
+      expect(drawnBranchLabel(trySample, 'k1', { locale: locale })).toBe('IOException e');
+      expect(drawnBranchLabel(trySample, 'k2', { locale: locale })).toBe('');
+      expect(drawnBranchLabel(trySample, 'f1', { locale: locale })).toBe('finally');
 
       for (const sample of [unlabeledIf, caseSample, parallelSample, trySample]) {
-        expect(drawnBranchLabel(sample, 'missing', locale)).toBe('');
+        expect(drawnBranchLabel(sample, 'missing', { locale: locale })).toBe('');
       }
     }
   });
@@ -120,5 +124,24 @@ describe('branch labels in the drawing and layout', () => {
       });
     }
     expect(branchLabelBox(result, 'missing')).toBeNull();
+  });
+});
+
+describe('ifBranchWord', () => {
+  it('T-4080 · R-NFR-04: says wahr and falsch in German only where the document asks', () => {
+    expect([ifBranchWord('de', undefined, 'yes'), ifBranchWord('de', undefined, 'no')]).toEqual([
+      'ja',
+      'nein',
+    ]);
+    expect([
+      ifBranchWord('de', 'wahr-falsch', 'yes'),
+      ifBranchWord('de', 'wahr-falsch', 'no'),
+    ]).toEqual(['wahr', 'falsch']);
+    for (const locale of ['en', 'ko'] as const) {
+      expect(ifBranchWord(locale, 'wahr-falsch', 'yes')).toBe(
+        ifBranchWord(locale, undefined, 'yes'),
+      );
+      expect(ifBranchWord(locale, 'wahr-falsch', 'no')).toBe(ifBranchWord(locale, undefined, 'no'));
+    }
   });
 });

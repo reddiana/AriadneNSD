@@ -606,7 +606,7 @@ export class EditorSession {
     // The fixed words are the drawing's, in the document's drawing language (ADR-0041).
     return place === undefined
       ? ''
-      : drawnBranchLabel(place.block, branch, this.current.doc.content.settings.locale);
+      : drawnBranchLabel(place.block, branch, this.current.doc.content.settings);
   }
 
   // Selection and view.

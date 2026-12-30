@@ -885,6 +885,7 @@ type SettingSpec = {
 | `file.autoSave` (자동 저장) | `user` | 켬 · 끔 | 켬 |
 | `document.textKind` (블록 텍스트의 언어) | `document` | `core`의 `textKinds` | `plain` |
 | `document.locale` (그림 문구의 언어) | `document` | `core`의 `locales` (`en` · `ko` · `de`) | 화면 언어 |
+| `document.ifLabels` (If 분기 라벨) | `document` | `ja-nein` · `wahr-falsch`. `ja-nein`이면 모델의 `settings.ifLabels`를 생략. `document.locale`이 `de`일 때만 화면에 보임(`shownWhen`) | `ja-nein` |
 | `document.headStyle` (헤더 모양) | `document` | `title` · `shape` | `title` |
 | `document.textOutlines` (텍스트를 외곽선으로 저장) | `document` | 켬 · 끔 | 끔 |
 | `document.resultSymbol` (결과 기호) | `document` | `core`의 `resultSymbols` (`←` · `=`) | `←` |

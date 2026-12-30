@@ -149,7 +149,7 @@ export type { CallParts, CallTextContext } from './layout/call-text';
 export { callParts, callText } from './layout/call-text';
 export type { TextPlace } from './layout/text-place';
 export { blockTextPlace, branchLabelBox, centeredTextInset } from './layout/text-place';
-export { drawnBranchLabel } from './layout/branch-label';
+export { drawnBranchLabel, ifBranchWord } from './layout/branch-label';
 export type {
   Box,
   BranchLabel,

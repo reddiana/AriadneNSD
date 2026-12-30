@@ -145,7 +145,12 @@ function SettingsForm({
   const { handle, text } = useChrome();
   const [, refresh] = useReducer((count: number) => count + 1, 0);
   useEffect(() => values.subscribe(refresh), [values]);
-  const specs = handle.settingsSchema.list().filter((spec) => spec.scope === scope);
+  const all = handle.settingsSchema.list().filter((spec) => spec.scope === scope);
+  const specs = all.filter(({ shownWhen }) => {
+    if (shownWhen === undefined) return true;
+    const other = all.find((spec) => spec.id === shownWhen.id);
+    return other !== undefined && values.get(other) === shownWhen.value;
+  });
   if (specs.length === 0) return <p className="ans-note">{text('preferences.empty')}</p>;
   return (
     <>

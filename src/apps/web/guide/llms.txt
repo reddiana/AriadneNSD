@@ -48,6 +48,7 @@ A JSON Schema of it: https://ariadnensd.com/model.schema.json (the shape only; t
 - `settings.theme`: {{themes|or}}.
 - `settings.headStyle`: {{headStyles|or}}: how a header is drawn, as a title above the diagram or as a shape around its text.
 - `settings.locale`: {{locales|or}}. The language of the words the editor draws ("True"/"False", "default"). Use `ko` when the user writes Korean, `de` when the user writes German, otherwise `en`.
+- `settings.ifLabels` (optional): `"wahr-falsch"`: an If branch without a `label` says wahr / falsch instead of the words of `locale`. Leave the key out unless the user wants the German Abitur notation; when you change a document that has it, keep it.
 - `view`: copy it exactly as above (`resultSymbol`, {{resultSymbols|or}}, is how a call's result is drawn; `comments: false` leaves the comments out of the drawing).
 - `diagrams[].head` is optional; its `kind` is {{headKinds|or}}. `{"kind":"method","text":"name(params)"}` for a function, `{"kind":"event","text":"On click"}` for a handler. Leave `head` out for a plain diagram.
 - Header names must be unique. With `textKind` `plain`, `java` or `cpp`, two methods may share a name when the text in their parentheses differs; with the other languages the name alone must be unique. A diagram with clashing names still opens, and the editor marks those headers.

@@ -19,14 +19,14 @@ status: 생성됨
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 532 | - | 584 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 445 | - | 482 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 102 | 238 | - | 363 |
-| [[#5. 파일\|파일]] | 16 | 258 | 344 | - | 618 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 103 | 238 | - | 364 |
+| [[#5. 파일\|파일]] | 16 | 259 | 344 | - | 619 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 34 | 38 | - | 72 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 26 | - | 26 |
-| [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 219 | - | 221 |
+| [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 220 | - | 222 |
 | [[#9. 성능\|성능]] | 2 | - | 16 | 5 | 23 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 465 | 1896 | 5 | 2454 |
+| 합계 | 88 | 467 | 1897 | 5 | 2457 |
 
 ## 읽는 법
 
@@ -2026,7 +2026,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 43개, 테스트 363개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 43개, 테스트 364개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -2089,7 +2089,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ### [통합] `packages/editor/src/ui/editor-app.test.tsx`
 
-메뉴 바 · 툴바의 블록 아이콘 · 툴바의 호출 블록 아이콘 · 툴바의 감싸기 드롭다운 · 명령 팔레트 · 상태 표시줄 · 키 힌트 · 모달 · 캔버스 자리 · 컨텍스트 메뉴 · 셸의 대화상자와 알림 · 피커(조작 규칙 "호출 블록") · 대화상자 모달 · 확대 · 축소 버튼(M76 Z1) · 화면 언어(R-NFR-04) · 팝업 목록의 키를 자판의 위치로. Vitest + happy-dom · 테스트 72개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
+메뉴 바 · 툴바의 블록 아이콘 · 툴바의 호출 블록 아이콘 · 툴바의 감싸기 드롭다운 · 명령 팔레트 · 상태 표시줄 · 키 힌트 · 모달 · 캔버스 자리 · 컨텍스트 메뉴 · 셸의 대화상자와 알림 · 피커(조작 규칙 "호출 블록") · 대화상자 모달 · 확대 · 축소 버튼(M76 Z1) · 화면 언어(R-NFR-04) · 팝업 목록의 키를 자판의 위치로. Vitest + happy-dom · 테스트 73개. 파일 전체가 확인하는 것: [[01-requirements#^r-nfr|R-NFR-04]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -2132,6 +2132,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 | T-0308 | 환경 설정은 사용자 설정을 보이고, 바꾼 것을 설정 저장소에 쓴다 | [[ux-decisions\|UX W5]] |
 | T-0309 | 문서 설정은 엔진을 거쳐 쓴다 | [[ux-decisions\|UX W5]] |
 | T-0813 | ADR-0041: 그림 문구의 언어는 흐린 한 줄 설명을 보이고, 언어마다 그 언어의 이름으로 고른다 | - |
+| T-4082 | the words of If branches are offered in a German document only | - |
 | T-0310 | ADR-0010: 엔진 요소를 툴바와 상태 표시줄 사이에 둔다 | - |
 | T-0311 | 03-editor 5: 선택에 맞는 명령을 보인다 | - |
 | T-0312 | `Esc`로 닫힌다 | - |
@@ -2780,7 +2781,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 61개, 테스트 618개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 61개, 테스트 619개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -3081,7 +3082,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [통합] `packages/editor/src/create-editor.test.ts`
 
-셸과의 약속(03-editor 6) · 셸이 편집기를 거쳐 묻기(03-editor 6에 더한 것) · 텍스트로 붙여넣은 문서(R-WEB-11) · 헤더 모양 · 고르는 창(조작 규칙 "호출 블록") · 헤더와 호출 블록의 인라인 편집(03-editor 3.4) · 셸과의 약속 가운데 드문 부분(03-editor 6) · 문서의 그림 문구의 언어(ADR-0041) · 저장하는 동안 다른 문서를 열 때(BUG-27) · 화면에만 있는 문서(BUG-28). Vitest + happy-dom · 테스트 58개. 파일 전체가 확인하는 것: [[03-quality-attribute-scenarios#1. 목록|QA-10]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-lay|R-LAY-10]], [[ux-decisions|UX HS1]], [[defects#BUG-27|BUG-27]], [[defects#BUG-28|BUG-28]].
+셸과의 약속(03-editor 6) · 셸이 편집기를 거쳐 묻기(03-editor 6에 더한 것) · 텍스트로 붙여넣은 문서(R-WEB-11) · 헤더 모양 · 고르는 창(조작 규칙 "호출 블록") · 헤더와 호출 블록의 인라인 편집(03-editor 3.4) · 셸과의 약속 가운데 드문 부분(03-editor 6) · 문서의 그림 문구의 언어(ADR-0041) · 저장하는 동안 다른 문서를 열 때(BUG-27) · 화면에만 있는 문서(BUG-28). Vitest + happy-dom · 테스트 59개. 파일 전체가 확인하는 것: [[03-quality-attribute-scenarios#1. 목록|QA-10]], [[01-requirements#^r-web|R-WEB-11]], [[01-requirements#^r-lay|R-LAY-10]], [[ux-decisions|UX HS1]], [[defects#BUG-27|BUG-27]], [[defects#BUG-28|BUG-28]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3140,6 +3141,7 @@ commandViewSource. Vitest · 테스트 3개.
 | T-0819 | 편집한 분기 라벨은 적은 그대로이고, 비어 있는 라벨은 문서의 언어로 된 고정 문구다 | - |
 | T-0820 | 이 설정은 문서 설정의 목록에 블록 텍스트의 언어 바로 뒤에 있다 | - |
 | T-1562 | 독일어 화면은 독일어 문서로 시작하고, DIN 66261처럼 ja · nein과 sonst를 렌더링한다 | [[01-requirements#^r-nfr\|R-NFR-04]] |
+| T-4081 | a German document writes wahr · falsch on its Ifs once asked, as one undo step | [[01-requirements#^r-nfr\|R-NFR-04]] |
 | T-3537 | 저장은 시작할 때의 문서의 위치에 쓰고, 새 문서는 그대로 남는다 | [[defects#BUG-27\|BUG-27]] |
 | T-3539 | 그사이 같은 위치의 문서가 다른 내용을 보여 주면 옛 내용을 그 위에 쓰지 않는다 | [[defects#BUG-27\|BUG-27]] |
 | T-3540 | markUnsaved는 편집하지 않은 문서를 저장할 때까지 저장 안 됨으로 만든다. 실행 취소로 되돌아가지 않는다 | [[defects#BUG-28\|BUG-28]] |
@@ -4210,7 +4212,7 @@ Anthropic Directory용 가벼운 skill(lite/, 플러그인 ariadne-nsd-lite). Di
 
 ## 8. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 23개, 테스트 221개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 23개, 테스트 222개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -4252,12 +4254,13 @@ Anthropic Directory용 가벼운 skill(lite/, 플러그인 ariadne-nsd-lite). Di
 
 ### [단위] `packages/core/src/layout/branch-label.test.ts`
 
-Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. Vitest · 테스트 2개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
+Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. Vitest · 테스트 3개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-2895 | 렌더링한 분기 라벨과 레이아웃에서 분기 라벨을 편집하는 곳(ADR-0060, R-BLK-16) | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-2896 | branchLabelBox는 catch 띠의 labelBox, If나 Case의 라벨 줄, 라벨 없는 분기의 띠 부분, 또는 null을 돌려준다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-4080 | says wahr and falsch in German only where the document asks | [[01-requirements#^r-nfr\|R-NFR-04]] |
 
 ^t-packages-core-src-layout-branch-label-test-ts
 
