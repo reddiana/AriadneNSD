@@ -6064,6 +6064,7 @@ function modelJson(doc, kept) {
 			theme: settings.theme,
 			headStyle: settings.headStyle,
 			locale,
+			...settings.ifLabels === void 0 ? {} : { ifLabels: settings.ifLabels },
 			...settings.textOutlines === true ? { textOutlines: true } : {}
 		},
 		diagrams: doc.content.diagrams.map(diagramJson),
@@ -6258,6 +6259,7 @@ var headStyleSet = {
 	title: true,
 	shape: true
 };
+var ifLabelsSet = { "wahr-falsch": true };
 var resultSymbolSet = {
 	"←": true,
 	"=": true
@@ -6270,6 +6272,8 @@ var callTargetKindSet = {
 var headKinds = Object.keys(headKindSet);
 /** How headers are drawn (`settings.headStyle`). */
 var headStyles = Object.keys(headStyleSet);
+/** The words on the branches of an If other than those of the locale (`settings.ifLabels`). */
+var ifLabelSets = Object.keys(ifLabelsSet);
 /** The symbol between a call's result and the call (`view.resultSymbol`). */
 var resultSymbols = Object.keys(resultSymbolSet);
 Object.keys(callTargetKindSet);
@@ -6432,6 +6436,7 @@ function readSettings(reader, value) {
 		"theme",
 		"headStyle",
 		"locale",
+		"ifLabels",
 		"textOutlines"
 	]);
 	if (fields === null) return null;
@@ -6441,6 +6446,8 @@ function readSettings(reader, value) {
 	const theme = readString(reader, "settings.theme", fields.theme);
 	const headStyle = headStyles.find((style) => style === fields.headStyle);
 	if (headStyle === void 0) return fail$1(reader, "settings.headStyle", "is not \"shape\" or \"title\"");
+	const ifLabels = ifLabelSets.find((labels) => labels === fields.ifLabels);
+	if (fields.ifLabels !== void 0 && ifLabels === void 0) return fail$1(reader, "settings.ifLabels", "is not \"wahr-falsch\"");
 	const written = "locale" in fields ? readString(reader, "settings.locale", fields.locale) : reader.locale;
 	if (textKind === null || theme === null || written === null) return null;
 	const locale = knownLocale(written) ?? reader.locale;
@@ -6451,6 +6458,7 @@ function readSettings(reader, value) {
 			theme,
 			headStyle,
 			locale,
+			...ifLabels === void 0 ? {} : { ifLabels },
 			...textOutlines === true ? { textOutlines } : {}
 		},
 		kept: {

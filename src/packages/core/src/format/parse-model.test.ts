@@ -390,6 +390,35 @@ describe('the drawing language in the settings (ADR-0041)', () => {
   });
 });
 
+describe('the words on the branches of an If (settings.ifLabels)', () => {
+  const withLabels = (settings: object): Record<string, unknown> => ({
+    ...minimal(),
+    settings: { textKind: 'plain', theme: 'default', headStyle: 'shape', ...settings },
+  });
+
+  it('T-4065: reads "wahr-falsch" and writes it back after the drawing language; without it the key is left out', () => {
+    const on = parseModel(
+      withLabels({ locale: 'en', ifLabels: 'wahr-falsch', textOutlines: true }),
+    );
+    expect(on.ok && on.value.doc.content.settings.ifLabels).toBe('wahr-falsch');
+    expect(on.ok && serializeModelJson(on.value.doc)).toContain(
+      '"locale": "en",\n    "ifLabels": "wahr-falsch",\n    "textOutlines": true\n',
+    );
+    const absent = parseModel(withLabels({ locale: 'de' }));
+    expect(absent.ok && 'ifLabels' in absent.value.doc.content.settings).toBe(false);
+    expect(absent.ok && serializeModelJson(absent.value.doc)).not.toContain('ifLabels');
+  });
+
+  it('T-4066: any other value is a damaged file', () => {
+    for (const ifLabels of ['yes-no', '', true, null, 1]) {
+      expect(parseModel(withLabels({ locale: 'de', ifLabels })), String(ifLabels)).toMatchObject({
+        ok: false,
+        reason: 'damaged',
+      });
+    }
+  });
+});
+
 describe('text as outlines setting (R-FMT-10)', () => {
   const withOutlines = (value: unknown): Record<string, unknown> => ({
     ...minimal(),

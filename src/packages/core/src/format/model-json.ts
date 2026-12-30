@@ -67,6 +67,7 @@ function modelJson(doc: Doc, kept: KeptSettings): unknown {
       theme: settings.theme,
       headStyle: settings.headStyle,
       locale,
+      ...(settings.ifLabels === undefined ? {} : { ifLabels: settings.ifLabels }),
       // Omitted when off, so files without outlines stay as they were (01-file-format 3.3).
       ...(settings.textOutlines === true ? { textOutlines: true } : {}),
     },

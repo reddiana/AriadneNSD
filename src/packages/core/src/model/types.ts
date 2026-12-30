@@ -37,6 +37,11 @@ export type Settings = {
    */
   readonly locale: Locale;
   /**
+   * The words on the branches of an If that has no labels of its own: `wahr-falsch` writes
+   * "wahr" / "falsch", whatever `locale` is. Absent: the words of `locale`.
+   */
+  readonly ifLabels?: 'wahr-falsch';
+  /**
    * Text as outlines (R-FMT-10): the saved file draws text with the bundled font's glyph
    * outlines (paths) instead of the subset font, so every viewer shows the same glyphs. The
    * model keeps the text. Absent means off.

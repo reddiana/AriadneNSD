@@ -48,6 +48,7 @@ type Settings = {
   theme: ThemeId;        // 그림의 색 묶음 → [[09-visual-design#8. 테마]]
   headStyle: 'shape' | 'title';  // 헤더 모양: 모자 · 아치 그대로, 또는 제목처럼 → [[01-requirements#^r-lay|R-LAY-10]]
   locale: Locale;        // 그림 문구의 언어: 그림에 적는 고정 문구("참" · "거짓" 등)의 언어 → [[0041-drawing-locale-in-document|ADR-0041]]
+  ifLabels?: 'wahr-falsch'; // 분기 라벨을 편집하지 않은 If에 적는 문구. 없으면 locale의 문구
   textOutlines?: boolean; // 저장 파일의 텍스트를 번들 글꼴의 외곽선으로 기록한다. 없으면 끔 → [[01-requirements#^r-fmt|R-FMT-10]]
 };
 type TextKind = 'plain' | 'c' | 'cpp' | 'java' | 'javascript' | 'python' | 'bash';  // 일반 텍스트, C, C++, Java, JavaScript · TypeScript, Python, Bash

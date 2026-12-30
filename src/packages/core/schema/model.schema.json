@@ -27,6 +27,10 @@
           "description": "The language of the words the editor draws (True/False, default). Left out: the opener's screen language.",
           "enum": ["en", "ko", "de"]
         },
+        "ifLabels": {
+          "description": "The words on the branches of an If without labels of their own: wahr-falsch draws wahr and falsch. Left out: the words of the locale.",
+          "enum": ["wahr-falsch"]
+        },
         "textOutlines": {
           "description": "Save the text as outlines. Written only when true.",
           "type": "boolean"

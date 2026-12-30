@@ -31,7 +31,7 @@ import { isIdOf } from '../model/id';
 import { maxNesting } from '../model/nesting';
 import { isTextKind } from '../text/syntax';
 import { migrations } from './migrations';
-import { headKinds, headStyles, resultSymbols } from './model-values';
+import { headKinds, headStyles, ifLabelSets, resultSymbols } from './model-values';
 import type { KeptSettings, LoadedDoc } from './model-json';
 import { currentFormatVersion, formatName } from './model-json';
 
@@ -306,6 +306,7 @@ function readSettings(
     'theme',
     'headStyle',
     'locale',
+    'ifLabels',
     'textOutlines',
   ]);
   if (fields === null) {
@@ -321,6 +322,10 @@ function readSettings(
   const headStyle = headStyles.find((style) => style === fields.headStyle);
   if (headStyle === undefined) {
     return fail(reader, 'settings.headStyle', 'is not "shape" or "title"');
+  }
+  const ifLabels = ifLabelSets.find((labels) => labels === fields.ifLabels);
+  if (fields.ifLabels !== undefined && ifLabels === undefined) {
+    return fail(reader, 'settings.ifLabels', 'is not "wahr-falsch"');
   }
   // A file without a locale (written before ADR-0041) is drawn in the opener's language.
   const written =
@@ -338,6 +343,7 @@ function readSettings(
       theme,
       headStyle,
       locale,
+      ...(ifLabels === undefined ? {} : { ifLabels }),
       ...(textOutlines === true ? { textOutlines } : {}),
     },
     kept: {

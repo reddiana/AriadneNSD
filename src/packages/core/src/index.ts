@@ -316,6 +316,7 @@ export {
   callTargetKinds,
   headKinds,
   headStyles,
+  ifLabelSets,
   resultSymbols,
 } from './format/model-values';
 export type { Drawing, EmbeddedFont, SvgFileParts } from './format/svg-file';

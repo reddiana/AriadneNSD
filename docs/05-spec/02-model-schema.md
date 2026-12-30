@@ -34,6 +34,7 @@ classDiagram
     theme
     headStyle
     locale
+    ifLabels
     textOutlines
   }
   class Diagram {
@@ -193,6 +194,7 @@ classDiagram
 | `theme` | string | 필수 | `"default"` · `"dark"` · `"high-contrast"` · `"print"` | 테마의 이름. 색 값은 기록하지 않는다 |
 | `headStyle` | string | 필수 | `"title"` · `"shape"` | 헤더를 렌더링하는 모양: 다이어그램 위의 제목처럼(`title`), 또는 모양으로(`shape`) |
 | `locale` | string | 생략 가능 | `"en"` · `"ko"` · `"de"` | 편집기가 렌더링 결과에 표시하는 문구(참 · 거짓, default 등)의 언어. 없으면 연 사람의 화면 언어로 읽는다 |
+| `ifLabels` | string | 생략 가능 | `"wahr-falsch"` | 분기 라벨을 편집하지 않은 If에 적는 문구. `wahr-falsch`면 wahr · falsch로 적는다. 없으면 `locale`의 문구다 |
 | `textOutlines` | boolean | 생략 가능 | - | 텍스트를 외곽선으로 저장한다. `true`일 때만 기록한다 |
 
 ### 2.3 다이어그램
@@ -203,7 +205,7 @@ classDiagram
 | --- | --- | :---: | --- | --- |
 | `id` | string | 필수 | `^d[1-9][0-9]{0,14}$` | 다이어그램의 id |
 | `head` | [[#2.4 head (헤더)\|head]] | 생략 가능 | - | 헤더. 헤더가 없는 다이어그램은 이 키를 기록하지 않는다 |
-| `comment` | string | 생략 가능 | 빈 문자열은 안 됨 | 다이어그램의 주석. 헤더와 본문 사이에 보인다. 여러 줄일 수 있고, 없으면 기록하지 않는다 |
+| `comment` | string | 생략 가능 | 빈 문자열은 안 됨 | 다이어그램의 주석. 헤더의 이름 아래, 헤더가 없으면 본문 위에 보인다. 여러 줄일 수 있고, 없으면 기록하지 않는다 |
 | `position` | [[#2.5 position (자리)\|position]] | 생략 가능 | - | 다이어그램을 그리는 자리(종이 여백 안쪽의 그림 px, 0 이상의 정수 `x` · `y`). 자동 배치의 자리면 기록하지 않는다. 하나라도 있으면 문서 전체가 손으로 배치한 것이다 |
 | `width` | integer | 생략 가능 | - | 정한 폭(그림의 px, 양의 정수). 긴 텍스트는 이 폭 안에서 줄을 바꾼다. 자동 폭(가장 긴 줄만큼)이면 기록하지 않는다 |
 | `body` | [[#2.7 블록\|블록]]의 배열, 1개 이상 | 필수 | - | 본문의 블록들. 위에서 아래로 렌더링한다 |
@@ -501,6 +503,10 @@ Case에서 값 하나의 분기입니다.
 >         "locale": {
 >           "description": "The language of the words the editor draws (True/False, default). Left out: the opener's screen language.",
 >           "enum": ["en", "ko", "de"]
+>         },
+>         "ifLabels": {
+>           "description": "The words on the branches of an If without labels of their own: wahr-falsch draws wahr and falsch. Left out: the words of the locale.",
+>           "enum": ["wahr-falsch"]
 >         },
 >         "textOutlines": {
 >           "description": "Save the text as outlines. Written only when true.",

@@ -173,7 +173,7 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 | 노드 | 필드 (순서대로) | 생략 |
 | --- | --- | --- |
 | 문서 | `format`(항상 `"ariadne-nsd"`) · `version` · `settings` · `diagrams` · `view` | 없음 |
-| `settings` | `textKind` · `theme` · `headStyle`(`"shape"` \| `"title"`) · `locale`(`"en"` \| `"ko"` \| `"de"`) · `textOutlines`(`true`) | `textOutlines`는 끔(`false`)이면 (읽을 때는 `locale`이 없어도 받고, `textOutlines: false`도 받는다) |
+| `settings` | `textKind` · `theme` · `headStyle`(`"shape"` \| `"title"`) · `locale`(`"en"` \| `"ko"` \| `"de"`) · `ifLabels`(`"wahr-falsch"`) · `textOutlines`(`true`) | `ifLabels`는 그림 문구의 언어를 따르면, `textOutlines`는 끔(`false`)이면 (읽을 때는 `locale`이 없어도 받고, `textOutlines: false`도 받는다) |
 | 다이어그램 | `id` · `head` · `comment` · `position` · `width` · `body` · `folds` | `head`는 헤더가 없으면, `comment`는 주석이 없으면, `position`은 자리가 없으면, `width`는 자동 폭이면, `folds`는 비면 |
 | `position` | `x` · `y` | 없음 |
 | `head` | `kind`(`"event"` \| `"method"`) · `text` | 없음 |
@@ -204,6 +204,7 @@ U+FFFE와 U+FFFF는 XML에 쓸 수 없는 문자다. 이 둘은 JSON의 문자�
 	- 없으면(이 필드가 생기기 전에 저장한 파일) 연 사람의 화면 언어로 읽는다. 마이그레이션은 두지 않고, 다음에 저장할 때 그 값을 기록한다. 그래서 이런 파일은 처음 저장하는 사람의 화면 언어에 따라 바이트가 다르다. 한 번 저장한 뒤로는 같다.
 	- 지원하지 않는 값(뒤의 버전이 더한 언어)은 연 사람의 화면 언어로 그리고, 받은 값은 `textKind`처럼 모델 밖에 따로 보존한다. 사용자가 그 문서의 그림 문구의 언어를 바꾸지 않았으면 저장할 때 보존한 값을 그대로 기록한다.
 	- 문자열이 아니면 깨진 파일이다.
+- **`ifLabels`**: 분기 라벨을 편집하지 않은 If에 적는 문구. `"wahr-falsch"`면 `locale`과 상관없이 "wahr" · "falsch"다. 없으면 `locale`의 문구다. 다른 값이면 깨진 파일이다.
 - **`textOutlines`**: 텍스트를 외곽선으로 저장(4.3). `true`일 때만 기록한다. `true` · `false`가 아니면 깨진 파일이다.
 - **`width`**(다이어그램): 정한 폭. 그림 좌표의 px로 1 이상 1,000,000 이하의 정수다(아니면 깨진 파일). 없으면 자동 폭(가장 긴 줄만큼 넓음)이다. 있으면 다이어그램을 그 폭으로 그리고 긴 텍스트는 그 안에서 줄을 바꾼다. 다이어그램의 가장 좁은 폭보다 작으면 가장 좁은 폭으로 그리고 값은 그대로 둔다 → [[02-layout#1.2 텍스트의 크기]], [[0065-diagram-width-and-wrap|ADR-0065]]
 - **`comment`**(블록 · 다이어그램): 주석. 비지 않는 문자열이고 여러 줄일 수 있다(줄 바꿈은 `\n`). 주석 기호(`//` · `#`)는 렌더링할 때도 붙이지 않는다. 주석이 없으면 키를 생략한다. 빈 문자열이거나 문자열이 아니면 깨진 파일이다. 분기 · 접기 영역 · `head`에 있으면 정의되지 않은 키라 깨진 파일이다 → [[03-block-rules#주석]], [[0069-block-comments|ADR-0069]]
