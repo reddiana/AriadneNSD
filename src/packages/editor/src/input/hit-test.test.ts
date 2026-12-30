@@ -19,7 +19,8 @@ import { shownIndexOf } from '../model/shown-index';
 import { selectBlock, selectRange } from '../state/selection';
 import { findDrop, zoneOf } from './drop';
 import { insertDrop, placeAt, putDrop } from './drop-test-support';
-import { fieldBox, selectionBox } from '../dom/overlay';
+import { fieldBox } from '../dom/field-place';
+import { selectionBox } from '../dom/overlay';
 import { hitTest, selectionOfHit } from './hit-test';
 
 const content = contentOf([

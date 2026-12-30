@@ -65,7 +65,7 @@ import {
 import type { Selection } from '../state/selection';
 import { peekBlocks, selectedBlocks, validSelection } from '../state/selection';
 import type { After, Opening } from './after';
-import { drawnFocus, parentSelection } from '../navigation/shown-selection';
+import { drawnFocus, parentSelection, selectionOnScreen } from '../navigation/shown-selection';
 import { touchedSelection } from './after';
 import { callName, callParts } from './call-names';
 import { blockField, createdBodyCell, createdField, fieldText, writeField } from './fields';
@@ -755,7 +755,10 @@ export class EditorSession {
     }
   }
 
-  /** Undo or redo one step. The selection stays if what it names is still there (UX Q19). */
+  /**
+   * Undo or redo one step. The selection stays if what it names is still there (UX Q19); what is
+   * folded away by the step is selected as what is drawn in its place.
+   */
   history(direction: 'undo' | 'redo'): boolean {
     const before = this.current.doc.content;
     const stepped = stepHistory(
@@ -773,10 +776,12 @@ export class EditorSession {
     }
     const state = this.withStepView(stepped.state, before);
     const index = indexDoc(state.doc.content);
-    this.setState({
-      ...state,
-      selection: validSelection(index, state.selection, this.shownOf(state.doc)),
-    });
+    const shown = this.shownOf(state.doc);
+    const valid = validSelection(index, state.selection, shown);
+    // The step may have folded something over what is selected (BUG-54).
+    const selection =
+      valid === null ? null : selectionOnScreen(shown, index, this.treeOf(state.doc), valid);
+    this.setState({ ...state, selection });
     this.endSwapWarning();
     return true;
   }

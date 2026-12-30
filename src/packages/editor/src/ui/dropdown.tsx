@@ -2,7 +2,7 @@
 // the narrow screen's ☰. Items that do not apply are dimmed but still run, so the registry can
 // tell why in the status bar (03-editor 3: "막지 않고 알린다").
 
-import type { KeyboardEvent, MouseEvent, ReactElement } from 'react';
+import type { CSSProperties, KeyboardEvent, MouseEvent, ReactElement } from 'react';
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 
 import type { CommandView } from './command-view';
@@ -39,10 +39,46 @@ type DropdownProps = {
   readonly isFocusedOnOpen?: boolean;
   /** A submenu beside its item: it turns to the left or moves up to stay in the window. */
   readonly isSubmenu?: boolean;
+  /** A submenu of a list that scrolls: placed in the window, or the list would cut it off. */
+  readonly isInScroll?: boolean;
 };
 
-/** How far a submenu stays from the window's edge, in px. */
+/** How far a list stays from the window's edge, in px. */
 const windowMargin = 4;
+/** The space between an item and its submenu, and how far up the submenu starts (styles.ts). */
+const submenuGap = 2;
+const submenuRise = 5;
+
+/** The size of the window. A phone's `innerWidth` grows with what sticks out of the page (BUG-50). */
+function windowSize(view: Window): { readonly width: number; readonly height: number } {
+  const pageWidth = view.document.documentElement.clientWidth;
+  return {
+    width: pageWidth > 0 ? Math.min(view.innerWidth, pageWidth) : view.innerWidth,
+    height: view.innerHeight,
+  };
+}
+
+/** Where a submenu of a scrolling list stands in the window, beside its item. */
+function besideItem(
+  item: DOMRect,
+  list: DOMRect,
+  view: { readonly width: number; readonly height: number },
+): { readonly left: number; readonly top: number } {
+  const right = item.right + submenuGap;
+  const left = item.left - submenuGap - list.width;
+  const isRight = right + list.width <= view.width - windowMargin;
+  return {
+    left: isRight
+      ? right
+      : left >= windowMargin
+        ? left
+        : Math.max(windowMargin, view.width - windowMargin - list.width),
+    top: Math.max(
+      windowMargin,
+      Math.min(item.top - submenuRise, view.height - windowMargin - list.height),
+    ),
+  };
+}
 
 function menuItems(list: HTMLElement): HTMLElement[] {
   return [
@@ -69,6 +105,7 @@ export function Dropdown({
   onDone,
   isFocusedOnOpen = false,
   isSubmenu = false,
+  isInScroll = false,
 }: DropdownProps): ReactElement {
   const { run } = useChrome();
   const tipId = useId();
@@ -83,6 +120,7 @@ export function Dropdown({
     shift: 0,
     lift: 0,
   });
+  const [spot, setSpot] = useState({ left: 0, top: 0 });
 
   useEffect(() => {
     const list = listRef.current;
@@ -91,21 +129,60 @@ export function Dropdown({
     else if (!isSubmenu) list?.focus({ preventScroll: true });
   }, [isFocusedOnOpen, isSubmenu]);
 
-  // A submenu that would stick out of the window opens to the left of its item when there is
-  // room there, otherwise moves left over its menu; one that would stick out below moves up.
+  // A list that would stick out of the window moves left into it (BUG-50). A submenu opens to the
+  // left of its item when there is room there; one that would stick out below moves up.
   useLayoutEffect(() => {
     const list = listRef.current;
     const view = list?.ownerDocument.defaultView;
     const item = list?.parentElement;
-    if (!isSubmenu || !list || !view || !item) return;
+    if (isInScroll || !list || !view || !item) return;
     const box = list.getBoundingClientRect();
-    const right = view.innerWidth - windowMargin;
-    const flip = box.right > right && item.getBoundingClientRect().left - box.width >= windowMargin;
-    const shift = box.right > right && !flip ? box.right - right : 0;
-    const below = box.bottom - (view.innerHeight - windowMargin);
+    const size = windowSize(view);
+    const over = box.right - (size.width - windowMargin);
+    const flip =
+      isSubmenu && over > 0 && item.getBoundingClientRect().left - box.width >= windowMargin;
+    const shift = flip ? 0 : Math.max(0, Math.min(over, box.left - windowMargin));
+    const below = isSubmenu ? box.bottom - (size.height - windowMargin) : 0;
     const lift = below > 0 ? Math.min(below, box.top - windowMargin) : 0;
     setPlace({ flip, shift, lift });
-  }, [isSubmenu]);
+  }, [isSubmenu, isInScroll]);
+
+  // In a list that scrolls, the submenu follows its item.
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const view = list?.ownerDocument.defaultView;
+    const item = list?.parentElement;
+    if (!isInScroll || !list || !view || !item) return;
+    function follow(): void {
+      if (!list || !view || !item) return;
+      setSpot(
+        besideItem(item.getBoundingClientRect(), list.getBoundingClientRect(), windowSize(view)),
+      );
+    }
+    follow();
+    const { ownerDocument } = list;
+    ownerDocument.addEventListener('scroll', follow, true);
+    return () => {
+      ownerDocument.removeEventListener('scroll', follow, true);
+    };
+  }, [isInScroll]);
+
+  function styleOf(): CSSProperties | undefined {
+    if (isInScroll) {
+      return {
+        position: 'fixed',
+        ...spot,
+        margin: 0,
+        maxHeight: `calc(100vh - ${String(2 * windowMargin)}px)`,
+        overflowY: 'auto',
+      };
+    }
+    if (place.shift === 0 && place.lift === 0) return undefined;
+    return {
+      ...(place.shift > 0 ? { marginLeft: (isSubmenu ? submenuGap : 0) - place.shift } : {}),
+      ...(place.lift > 0 ? { marginTop: -place.lift } : {}),
+    };
+  }
 
   function onKeyDown(event: KeyboardEvent<HTMLUListElement>): void {
     setIsByPointer(false);
@@ -149,14 +226,7 @@ export function Dropdown({
       tabIndex={-1}
       aria-label={label}
       ref={listRef}
-      style={
-        place.shift > 0 || place.lift > 0
-          ? {
-              ...(place.shift > 0 ? { marginLeft: 2 - place.shift } : {}),
-              ...(place.lift > 0 ? { marginTop: -place.lift } : {}),
-            }
-          : undefined
-      }
+      style={styleOf()}
       onKeyDown={onKeyDown}
       onMouseMove={() => {
         setIsByPointer(true);
@@ -260,6 +330,7 @@ export function Dropdown({
                   label={item.title}
                   isFocusedOnOpen={isSubmenuFocused}
                   isSubmenu
+                  isInScroll={isInScroll}
                   onClose={() => {
                     setOpenSubmenu(null);
                     if (listRef.current) menuItems(listRef.current)[index]?.focus();
