@@ -21,6 +21,8 @@ import {
   tryBlock,
   whileBlock,
 } from '../render/testing';
+import { fontSizes, measureLine } from '../text/measure-text';
+import { textKinds } from '../text/syntax';
 import { geometry } from './geometry';
 import { layout } from './layout';
 import type { Box, LayoutNode, LayoutResult, PlacedComment } from './types';
@@ -123,8 +125,8 @@ describe('comments in the layout', () => {
   it('T-4038 · R-BLK-17: the box of a block of every kind includes the comment, and its own shape is below it as it would be without', () => {
     expect(new Set(samples.map((block) => block.kind))).toEqual(new Set(blockKinds));
     for (const sample of samples) {
-      const plain = layout(docOf(sample, process('b9', note)));
-      const result = layout(docOf(noted(sample), process('b9', note)));
+      const plain = layout(docOf(sample, process('b9', `// ${note}`)));
+      const result = layout(docOf(noted(sample), process('b9', `// ${note}`)));
       expectStrip(result, 'b1');
       const { height } = commentOf(result, 'b1').box;
       // The last block is as wide as the comment, so only the heights differ.
@@ -244,6 +246,70 @@ describe('comments in the layout', () => {
     expect(layout(off(opened)).hiddenComments).toEqual(
       expect.arrayContaining(['b1', 'b1/b2', 'd2', 'b2']),
     );
+  });
+
+  it('T-4077 · R-BLK-17: every drawn line starts with the comment mark of the language of block text', () => {
+    const marks = {
+      plain: '//',
+      c: '//',
+      cpp: '//',
+      java: '//',
+      javascript: '//',
+      python: '#',
+      bash: '#',
+    } satisfies Record<Settings['textKind'], string>;
+    for (const textKind of textKinds) {
+      const mark = marks[textKind];
+      const plain = withDiagram(docOf(noted(process('b1', 'a'), 'one\n\ntwo words')), {
+        head: { kind: 'method', text: 'f(x)' },
+        comment: 'about',
+      });
+      const { content } = plain;
+      const doc = {
+        ...plain,
+        content: { ...content, settings: { ...content.settings, textKind } },
+      };
+      const { layout: result, scene } = renderDoc(doc);
+      const drawn = scene.elements.flatMap((each) =>
+        each.kind === 'text' && each.runs[0]?.isItalic === true
+          ? [{ x: each.x, text: each.runs.map((run) => run.text).join('') }]
+          : [],
+      );
+      const block = commentOf(result, 'b1');
+      const head = commentOf(result, 'd1');
+      expect(drawn, textKind).toHaveLength(4);
+      expect(drawn, textKind).toEqual(
+        expect.arrayContaining([
+          { x: head.mark.x, text: `${mark} about` },
+          { x: block.mark.x, text: `${mark} one` },
+          { x: block.mark.x, text: mark },
+          { x: block.mark.x, text: `${mark} two words` },
+        ]),
+      );
+      // The text itself has no mark: the field of the comment stands on it.
+      expect(block.text.lines).toEqual(['one', '', 'two words']);
+      expect(block.at.x - block.mark.x).toBeCloseTo(measureLine(`${mark} `, fontSizes.body));
+    }
+  });
+
+  it('T-4071 · R-BLK-17: a comment wider than an opened call leaves the same room on both sides', () => {
+    const call = { ...callOf('b1', { kind: 'local', diagram: 'd2' }), comment: note.repeat(5) };
+    const base = docOf(call);
+    const doc: Doc = {
+      content: {
+        ...base.content,
+        diagrams: [
+          { id: 'd1', head: null, body: seq(call) },
+          { id: 'd2', head: { kind: 'method', text: 'f(x)' }, body: seq(process('b2', 'a')) },
+        ],
+      },
+      view: { ...base.view, opened: [['b1']] },
+    };
+    const result = layout(doc);
+    expect(nodeOf(result, 'b1').kind).toBe('peek');
+    const { mark, at, text } = commentOf(result, 'b1');
+    const box = boxOf(result, 'b1');
+    expect(box.x + box.width - (at.x + text.width)).toBeCloseTo(mark.x - box.x);
   });
 
   it('T-4042 · R-BLK-17 · R-LAY-10: the comment of a diagram is under its header in both styles, and above the body without a header', () => {

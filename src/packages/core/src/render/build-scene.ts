@@ -747,18 +747,20 @@ function blockRect(
   commentText(ctx, node.id, comment);
 }
 
-/** The lines of a comment: slanted, in the color of comments, not highlighted (ADR-0069). */
+/**
+ * The lines of a comment, each behind the mark: slanted, in the color of comments, not
+ * highlighted (ADR-0069).
+ */
 function commentText(ctx: Painter, blockId: Id, comment: PlacedComment): void {
-  const { x, y } = comment.at;
-  comment.text.lines.forEach((text, index) => {
-    if (text === '') {
-      return;
-    }
+  const { mark, at } = comment;
+  comment.text.lines.forEach((line, index) => {
+    // One text with the mark, so a line copied from the picture is a comment in the code too.
+    const text = line === '' ? mark.text : `${mark.text} ${line}`;
     ctx.elements.push({
       kind: 'text',
       blockId,
-      x,
-      y: baseline(y, index),
+      x: mark.x,
+      y: baseline(at.y, index),
       anchor: 'start',
       fontSize: fontSizes.body,
       fill: ctx.colors['syntax.comment'],

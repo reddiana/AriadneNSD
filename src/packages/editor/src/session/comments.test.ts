@@ -186,6 +186,24 @@ describe('Show Comments (R-LAY-12, M128)', () => {
     expect(commentOf(engine, 'a')).toBeUndefined();
   });
 
+  it('T-4067 · M128 Q2: Tab from a text to its comment while they are off is one undo step too', () => {
+    const engine = testEngine(two());
+    engine.run('view.comments');
+    select(engine, 'a');
+    engine.keys('F2');
+    engine.session.switchField('text');
+    expect(engine.session.state.doc.view.comments).toBe(true);
+    engine.session.commitEditing('note');
+    expect(engine.session.index().blocks.get('a')?.block).toMatchObject({
+      text: 'text',
+      comment: 'note',
+    });
+    expect(engine.session.state.undo).toHaveLength(2);
+    engine.session.history('undo');
+    expect(engine.session.state.doc.view.comments).toBe(false);
+    expect(engine.session.index().blocks.get('a')?.block).toEqual(proc('a'));
+  });
+
   it('T-4054 · R-LAY-12: comments go on and off while view only, and are not edited', () => {
     const engine = testEngine(contentOf([noted(proc('a'), 'note'), proc('b')]));
     engine.session.setReadOnly(true);
@@ -195,6 +213,81 @@ describe('Show Comments (R-LAY-12, M128)', () => {
     engine.keys('Shift+F2');
     expect(engine.session.state.editing).toBeNull();
     expect(engine.session.state.doc.view.comments).toBe(false);
+  });
+});
+
+describe('comment lines typed on top of a text (R-BLK-17)', () => {
+  const typed = (content: Content, text: string): TestEngine => {
+    const engine = testEngine(content);
+    select(engine, 'a');
+    engine.keys('F2');
+    engine.session.previewEditing(text);
+    engine.session.commitEditing(text);
+    return engine;
+  };
+  const inPython = (content: Content): Content => ({
+    ...content,
+    settings: { ...content.settings, textKind: 'python' },
+  });
+  const blockOf = (engine: TestEngine): Block | undefined =>
+    engine.session.index().blocks.get('a')?.block;
+
+  it('T-4073 · R-BLK-17: they become the comment of the block when the field closes, in one undo step', () => {
+    const engine = typed(two(), '// why\n//  more\nx = 1\n// stays');
+    expect(blockOf(engine)).toMatchObject({ text: 'x = 1\n// stays', comment: 'why\n more' });
+    expect(engine.session.state.layout.comments.has('a')).toBe(true);
+    expect(engine.session.state.undo).toHaveLength(1);
+    engine.session.history('undo');
+    expect(blockOf(engine)).toEqual(proc('a'));
+    // Only a comment, on a condition, and below the comment the block has.
+    expect(blockOf(typed(two(), '//why'))).toMatchObject({ text: '', comment: 'why' });
+    const loop = contentOf([noted(whileBlock('a', [proc('b')], 'x'), 'old')]);
+    expect(blockOf(typed(loop, '// new\nx < 3'))).toMatchObject({
+      text: 'x < 3',
+      comment: 'old\nnew',
+    });
+  });
+
+  it('T-4074 · R-BLK-17: the mark of the language works like //, and a mark alone or in a line does not', () => {
+    expect(blockOf(typed(inPython(two()), '# why\nx = 1'))).toMatchObject({
+      text: 'x = 1',
+      comment: 'why',
+    });
+    expect(blockOf(typed(inPython(two()), '// why'))).toMatchObject({ comment: 'why' });
+    for (const text of ['# why', '//', 'x = 1 // why']) {
+      expect(blockOf(typed(two(), text))).toEqual({ ...proc('a'), text });
+    }
+  });
+
+  it('T-4075 · R-BLK-17: comment lines that were in the text already stay there when other lines change', () => {
+    const old = inPython(contentOf([proc('a', '# why\nx = 1')]));
+    expect(blockOf(typed(old, '# why\nx = 2'))).toEqual(proc('a', '# why\nx = 2'));
+    expect(blockOf(typed(old, '# because\nx = 1'))).toEqual({
+      ...proc('a', 'x = 1'),
+      comment: 'because',
+    });
+  });
+
+  it('T-4076 · R-BLK-17: while typing nothing moves; with comments off they are shown again in the same step', () => {
+    const engine = testEngine(two());
+    engine.run('view.comments');
+    select(engine, 'a');
+    engine.keys('F2');
+    engine.session.previewEditing('// why\nx');
+    expect(engine.session.state.layout.hiddenComments).toEqual([]);
+    engine.session.switchField('// why\nx');
+    expect(engine.session.state.editing).toMatchObject({
+      field: { kind: 'comment', node: 'a' },
+      text: 'why',
+    });
+    expect(engine.session.state.doc.view.comments).toBe(true);
+    expect(noticeOf(engine)).toBe('notice.commentsShown');
+    engine.session.commitEditing('why not');
+    expect(blockOf(engine)).toMatchObject({ text: 'x', comment: 'why not' });
+    expect(engine.session.state.undo).toHaveLength(2);
+    engine.session.history('undo');
+    expect(engine.session.state.doc.view.comments).toBe(false);
+    expect(blockOf(engine)).toEqual(proc('a'));
   });
 });
 

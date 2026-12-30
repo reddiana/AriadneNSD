@@ -116,7 +116,13 @@ export function shownIndexOf(tree: ContainerTree): ShownIndex {
       }
       opened.add(id);
       // An opened call block holds the Method's blocks, like a loop its body.
-      return { id, kind: 'while', text: '', body: { blocks: items(node.items), folds: [] } };
+      return {
+        id,
+        kind: 'while',
+        ...(block.comment === undefined ? {} : { comment: block.comment }),
+        text: '',
+        body: { blocks: items(node.items), folds: [] },
+      };
     }
     let at = 0;
     const shown = withChildSeqs(block, (child) => {

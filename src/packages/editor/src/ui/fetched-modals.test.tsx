@@ -1,12 +1,19 @@
 // @vitest-environment happy-dom
 // The modals whose code is fetched when one opens (ADR-0061): while it is on its way, when it
 // cannot be had, and the open · save modal and the context menu, which are fetched ahead.
-import { act, cleanup, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
+import type { ReactElement } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { proc } from '../engine-test-support';
 import type { Fetched } from './fetched-modals';
-import { contextMenuCode, fetchedOnce, infoModals, placesModal } from './fetched-modals';
+import {
+  contextMenuCode,
+  fetchedOnce,
+  infoModals,
+  placesModal,
+  useFetched,
+} from './fetched-modals';
 import type { PlacesAnswer, PlacesHost } from './places-modal';
 import { closeEditors, openEditor } from './real-editor-test-support';
 import { fakeEngine, renderApp } from './test-support';
@@ -88,6 +95,23 @@ describe('fetchedOnce', () => {
     await code.load();
     expect(code.now()).toBe('code');
     expect(fetch).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('useFetched', () => {
+  it('T-4070 · QA-09: draws again when the code came between drawing and the effect', async () => {
+    let calls = 0;
+    // Not here when it is drawn, here from then on.
+    const code: Fetched<string> = {
+      now: () => {
+        calls += 1;
+        return calls === 1 ? null : 'code';
+      },
+      load: () => Promise.resolve('code'),
+    };
+    const Shown = (): ReactElement => <p>{useFetched(code, true, () => undefined) ?? 'nothing'}</p>;
+    render(<Shown />);
+    expect(await screen.findByText('code')).toBeTruthy();
   });
 });
 

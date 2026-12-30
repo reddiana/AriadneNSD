@@ -24,7 +24,8 @@ updated: 2026-12-30
 
 ## MVP 개발
 
-- [ ] 새 안내서(`llms.txt`, 2026-11-21의 GD1)로 AI 넷(ChatGPT · Gemini · Grok · claude.ai)에게 다시 그려 달라고 해 보기. M56 검사기(`diary/assets/2026-11-09-llm-guide-check.mjs`)는 새 답이 있어야 돈다 → 시안 M57
+- [x] 새 안내서(`llms.txt`, 2026-11-21의 GD1)로 AI 넷(ChatGPT · Gemini · Grok · claude.ai)에게 다시 그려 달라고 해 보기 → 시안 M57 (2026-12-30 함. Perplexity · 피클 · 뮤즈도 더해 시험하고 안내서를 고침 → [[ux-decisions#GD2. AI가 링크를 주는 모양|GD2]], `diary/assets/2026-12-30-ai-chat-tests.md`)
+- [ ] 고친 안내서가 사이트에 올라간 뒤, 주소만 주는 요청문으로 Gemini 앱과 Copilot에서 링크가 열리는지 보기(Copilot 무료는 파일을 첨부할 수 없어 아직 못 봄)
 - [ ] [[10-screen-layout]]의 MVP 스크린숏을 다시 찍기: 감싸기 아이콘이 바뀜(TB2)
 - [ ] T-0287(느린 휴대폰에서 편집기 3초)이 `.nsd` · Try를 더한 뒤 3025ms로 넘음: main과 견주어 그 때문이면 `.nsd` 읽기 · 쓰기를 지연 로드로 뺀다(core의 서브패스 export) → [[2026-12-05-17-nsd-import-export]]
 - [ ] 브라우저 문서의 "파일에서 가져오기…"도 `.nsd`를 받게 할지(지금은 받지 않음, [[0059-structorizer-nsd-import-export|ADR-0059]]의 감수하는 점)
@@ -228,7 +229,7 @@ M91 · M92에서 정함(2026-11-28, 메인테이너: 규칙과 설계를 함께,
 - [ ] 사용법을 0.2.0의 기능까지 채운다(접기 · Method로 빼기 · 테마 · 공유 링크 · 브라우저 안의 문서 · 내보내기) → [[dr-0020-user-guide|DR-0020]]
 - [ ] `P2`(예: [[01-requirements#^r-edit|R-EDIT-17]])는 1.0 뒤
 - [ ] 블록 셋을 1.0 전에(2026-11-28 `P2` → `P1`, 메인테이너): 탈출 R-BLK-12(M80) · 병렬 처리 R-BLK-13(M81) · 무한 반복 R-BLK-15(M79). 모양 · 키는 정함 → [[01-requirements#^r-blk|R-BLK-12 ~ 15]], [[ux-decisions]] EL1 · XB1 · PB1. 코어 · 편집기는 구현함(2026-11-28 `c35a824` `c51c252`, 세부는 M84). 남은 일은 [[daedalus-memory#이번과 다음 세션에 할 것]]. 주석 블록 R-BLK-14는 철회 → [[requirement-changes#^r-withdrawn|R-BLK-14]]
-- [ ] 블록마다의 주석([[01-requirements#^r-blk|R-BLK-17]] · [[01-requirements#^r-lay|R-LAY-12]]): 구현함(2026-12-30, 파일 형식 버전 6 → [[ux-decisions#CN2. 주석을 달고 고치기|CN2]], [[0069-block-comments|ADR-0069]]). 남은 것: 메인테이너가 써 보기, `llms.txt`에 주석과 버전 6, 사용법의 그림과 키 표 다시 만들기
+- [x] 블록마다의 주석([[01-requirements#^r-blk|R-BLK-17]] · [[01-requirements#^r-lay|R-LAY-12]]): 구현함(2026-12-30, 파일 형식 버전 6 → [[ux-decisions#CN2. 주석을 달고 고치기|CN2]], [[0069-block-comments|ADR-0069]]). 메인테이너가 보고 좋다고 함, 주석 앞의 기호는 [[ux-decisions#CN3. 주석 앞의 기호|CN3]] → [[2026-12-30-06-block-comments-built]]
 
 ## 저장소 손질
 

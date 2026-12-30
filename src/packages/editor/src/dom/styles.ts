@@ -98,7 +98,7 @@ export function editorCss(screenFontUrl: string | null): string {
 }
 /* A comment, slanted in the comment color as it is drawn (ADR-0069). */
 .ans-inline-editor.ans-is-comment {
-  padding: ${String(commentInset.y)}px ${String(commentInset.x)}px;
+  padding: 0 ${String(commentInset.x)}px ${String(commentInset.bottom)}px;
   color: var(--ans-field-comment, #22702a); font-style: italic;
 }
 .ans-inline-editor::placeholder { color: var(--ans-field-muted, #5a6476); }

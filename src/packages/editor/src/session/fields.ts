@@ -2,7 +2,7 @@
 // opens with or why it cannot be edited, where the caret starts on something just made, and the
 // one text edit that closing a field runs. The table and the functions here are the only code
 // that tells the kinds of field apart, besides the box the inline editor covers (`dom/overlay`).
-import type { Block, Content, Id, IdGenerator, Result } from '@ariadne-nsd/core';
+import type { Block, Content, Id, IdGenerator, Result, TextKind } from '@ariadne-nsd/core';
 import {
   addDefaultBranch,
   andThen,
@@ -15,12 +15,13 @@ import {
   hasUnlabeledBranches,
   isBranching,
   isEmptyBlock,
+  lineCommentMark,
   ownBody,
 } from '@ariadne-nsd/core';
 
 import type { MessageKey, RefusalMessage } from '../i18n/messages';
 import type { DocIndex } from '../model/doc-index';
-import { branchesOf } from '../model/doc-index';
+import { branchesOf, indexDoc } from '../model/doc-index';
 import type { CallPart, Caret, EditField, Editing } from '../state/editor-state';
 import type { Selection } from '../state/selection';
 import { foldPath, selectBlock, selectedBlocks } from '../state/selection';
@@ -386,6 +387,49 @@ export function partOf(call: CallTexts, part: CallPart): string {
     case 'name':
       return call.name ?? '';
   }
+}
+
+/** The comment lines a text starts with, without their marks, and the text below them. */
+function leadingComment(
+  text: string,
+  kind: TextKind,
+): { readonly comment: string; readonly rest: string } {
+  // `//` in every language: no line of code starts with it where the mark is `#`.
+  const marks = ['//', lineCommentMark(kind)];
+  const lines = text.replace(/\r\n?/g, '\n').split('\n');
+  const comment: string[] = [];
+  for (const line of lines) {
+    const start = line.trimStart();
+    const mark = marks.find((each) => start.startsWith(each));
+    if (mark === undefined) {
+      break;
+    }
+    comment.push(start.slice(mark.length).replace(/^ /, ''));
+  }
+  return { comment: comment.join('\n'), rest: lines.slice(comment.length).join('\n') };
+}
+
+/**
+ * The text of a block just typed with comment lines on top: those lines become the comment of the
+ * block, below the one it has (R-BLK-17). `null` when there are none, or when they were there
+ * already when the field opened: a comment kept in the text stays there while other lines change.
+ */
+export function writeTypedComment(content: Content, editing: Editing, text: string): Result | null {
+  const { field } = editing;
+  if (field.kind !== 'block') {
+    return null;
+  }
+  const kind = content.settings.textKind;
+  const { comment, rest } = leadingComment(text, kind);
+  if (comment.trim() === '' || comment === leadingComment(editing.initial, kind).comment) {
+    return null;
+  }
+  const node = field.block;
+  return andThen(editText(content, { node, text: rest }), (made) => {
+    const before = indexDoc(made.content).blocks.get(node)?.block.comment;
+    const whole = before === undefined ? comment : `${before}\n${comment}`;
+    return editComment(made.content, { node, text: whole });
+  });
 }
 
 /**

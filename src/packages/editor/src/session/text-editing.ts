@@ -29,7 +29,7 @@ import type { Selection } from '../state/selection';
 import { selectBlock } from '../state/selection';
 import type { After } from './after';
 import { keep } from './after';
-import { fieldText, pairedField, partOf, withPart, writeField } from './fields';
+import { fieldText, pairedField, partOf, withPart, writeField, writeTypedComment } from './fields';
 
 /** What the text flow reads from and calls on the session. */
 export type TextEditingHost = {
@@ -79,9 +79,16 @@ export class TextEditing {
     let joins = opened.joins;
     if (field.kind === 'comment' && !view.comments) {
       // A comment cannot be edited unseen: comments are shown again, in the same undo step.
+      const { undo } = this.current;
+      const isJoined = joins !== undefined && undo.at(-1) === joins;
       this.session.setView({ ...view, comments: true });
       this.session.notify('notice.commentsShown');
-      joins = this.current.undo.at(-1);
+      if (isJoined) {
+        // `Tab` from a text: what was typed there, this and the comment are one step.
+        this.setState({ ...this.current, undo });
+      } else {
+        joins = this.current.undo.at(-1);
+      }
     }
     const call =
       field.kind === 'call' ? this.session.index().blocks.get(field.block)?.block : undefined;
@@ -183,7 +190,10 @@ export class TextEditing {
       return;
     }
     const session = this.session;
-    const result = writeField(this.current.doc.content, editing, text, () => session.ids());
+    const { content, view } = this.current.doc;
+    // Only when the field closes: while typing, the lines stay where they are typed.
+    const typedComment = writeTypedComment(content, editing, text);
+    const result = typedComment ?? writeField(content, editing, text, () => session.ids());
     if (result === null) {
       // The text is as it opened: no command.
       this.closed(editing, true);
@@ -201,7 +211,13 @@ export class TextEditing {
     }
     // What is typed into a field a command opened joins that command's undo step (C4, UX UN3).
     const isAmend = editing.joins !== undefined && this.current.undo.at(-1) === editing.joins;
-    this.closed(editing, session.commit(result, keep, isAmend));
+    // A comment is not taken out of sight: comments are shown again, in the same undo step.
+    const isShown = typedComment !== null && !view.comments;
+    const after = isShown ? { ...keep, view: { ...view, comments: true } } : keep;
+    this.closed(editing, session.commit(result, after, isAmend));
+    if (isShown) {
+      session.notify('notice.commentsShown');
+    }
   }
 
   /**

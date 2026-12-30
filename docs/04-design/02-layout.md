@@ -204,7 +204,7 @@ AriadneNSD로 그린 NS 차트입니다. 흐름만 보이려고 접기 영역 ·
 
 **주석** ([[01-requirements#^r-blk|R-BLK-17]], [[0069-block-comments|ADR-0069]])
 
-- 블록의 주석은 종류와 상관없이 `measureBlock` · `placeBlock`의 입구에서 더하는 위쪽 띠입니다. 띠의 높이는 `size.comment-top` + 주석의 높이이고, 블록의 원래 모양은 그 아래에 그대로 놓습니다. 그래서 종류마다의 측정과 배치는 주석을 모릅니다. 모양이 선으로 시작하는 Do-While과 펴 보인 호출 블록은 띠 아래에 `size.comment-top`을 한 번 더 둡니다. 폭은 max(모양의 폭, 주석의 폭 + 2·`space.pad-x`)이고 호출 블록은 이중선만큼 더 넓습니다.
+- 블록의 주석은 종류와 상관없이 `measureBlock` · `placeBlock`의 입구에서 더하는 위쪽 띠입니다. 띠의 높이는 `size.comment-top` + 주석의 높이이고, 블록의 원래 모양은 그 아래에 그대로 놓습니다. 그래서 종류마다의 측정과 배치는 주석을 모릅니다. 모양이 선으로 시작하는 Do-While과 펴 보인 호출 블록은 띠 아래에 `size.comment-top`을 한 번 더 둡니다. 주석의 줄마다 앞에 `textKind`의 주석 기호(`lineCommentMark`)와 공백 하나를 둡니다. 기호는 `PlacedComment.mark`에, 글자는 그 오른쪽의 `at`에 따로 있어 편집 칸은 글자만 덮습니다. 폭은 max(모양의 폭, 기호의 폭 + 주석의 폭 + 2·`space.pad-x`)이고 호출 블록은 이중선만큼 더 넓습니다.
 - `boxes`의 상자는 띠를 포함한 블록 전체이고, 렌더링 노드의 `box`는 띠 아래의 모양입니다. 띠도 블록(제어 블록은 헤더)의 클릭 영역입니다.
 - 다이어그램의 주석은 헤더의 높이에 더해 이름 바로 아래에 놓습니다. 헤더가 없으면 본문 위에 주석의 높이 + `size.title-gap`을 두고, 노드는 `diagramComment`입니다.
 - `view.comments`가 꺼져 있으면 띠 없이 측정하고, 그려진 블록과 다이어그램 가운데 주석이 있는 것의 id를 `hiddenComments`에 적습니다. 편집기가 그 위에 말풍선을 그립니다.

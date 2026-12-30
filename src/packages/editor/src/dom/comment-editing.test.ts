@@ -2,10 +2,11 @@
 // Comments on the canvas (R-BLK-17, R-LAY-12, study M128): double clicks, the field over a
 // comment, and the balloon marks while comments are off.
 import type { Block, Box, Content, Diagram, Head } from '@ariadne-nsd/core';
+import { geometry } from '@ariadne-nsd/core';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import type { TestEngine } from '../engine-test-support';
-import { contentOf, proc, testEngine } from '../engine-test-support';
+import { branch, contentOf, proc, testEngine } from '../engine-test-support';
 import { selectBlock, selectedBlocks } from '../state/selection';
 import { CanvasView } from './canvas-view';
 import { fieldBox } from './field-place';
@@ -167,6 +168,90 @@ describe('comments on the canvas (M128)', () => {
     expect(fieldOf(made)).toEqual({ kind: 'comment', node: 'a' });
     expect(made.engine.session.state.doc.view.comments).toBe(true);
     expect(tipOf(made).classList.contains('ans-is-hidden')).toBe(true);
+  });
+
+  it('T-4068 · R-LAY-12: the balloon of an opened call shows its comment, and one inside it is not edited there', () => {
+    const inside: Block = {
+      id: 'p',
+      kind: 'parallel',
+      comment: 'inner',
+      text: '',
+      branches: [branch('r1', [proc('c')]), branch('r2', [proc('e')])],
+    };
+    const call: Block = {
+      id: 'k',
+      kind: 'call',
+      comment: 'outer',
+      target: { kind: 'local', diagram: 'd2' },
+      args: '',
+      result: '',
+      siteFolds: [],
+    };
+    const made = make(withHeads(contentOf([call], [inside]), { d2: ['method', 'Sort(xs)'] }));
+    const { session } = made.engine;
+    session.setView({ ...session.state.doc.view, opened: [['k']], comments: false });
+    const { hiddenComments } = session.state.layout;
+    const shown = hiddenComments.map((id) => {
+      const at = middle(markOf(made, id));
+      made.canvas.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, ...at }));
+      return tipOf(made).textContent;
+    });
+    expect(shown).toEqual(['outer', 'inner', 'inner']);
+    const [, peeked = ''] = hiddenComments;
+    doubleClick(made, markOf(made, peeked));
+    expect(fieldOf(made)).toBeUndefined();
+    expect(session.chrome().notice?.message).toBe('reason.peekReadOnly');
+  });
+
+  it('T-4069 · R-LAY-12: a Do-While and its first block have a balloon each, side by side', () => {
+    const loop: Block = {
+      id: 'l',
+      kind: 'doWhile',
+      comment: 'loop',
+      text: 'while x',
+      body: { blocks: [noted(proc('a'), 'first')], folds: [] },
+    };
+    const made = make(contentOf([loop]));
+    made.engine.run('view.comments');
+    const corner = markOf(made, 'l');
+    expect(corner).toEqual(markOf(made, 'a'));
+    doubleClick(made, corner);
+    expect(fieldOf(made)).toEqual({ kind: 'comment', node: 'l' });
+    made.engine.session.cancelEditing();
+    made.engine.run('view.comments');
+    doubleClick(made, { ...corner, x: corner.x - corner.width });
+    expect(fieldOf(made)).toEqual({ kind: 'comment', node: 'a' });
+  });
+
+  it('T-4072 · R-LAY-12: the balloon of a diagram is in its header, right of the name, or above the body', () => {
+    const heads = [
+      ['shape', { d1: ['event', 'Start'] }],
+      ['title', { d1: ['event', 'Start'] }],
+      ['title', {}],
+    ] as const;
+    for (const [headStyle, head] of heads) {
+      const plain = withHeads(contentOf([noted(proc('a'), 'first')]), head);
+      const made = make(
+        withComment({ ...plain, settings: { ...plain.settings, headStyle } }, 'd1', 'about'),
+      );
+      made.engine.run('view.comments');
+      const { boxes, diagrams } = made.engine.session.state.layout;
+      const box = diagrams[0]?.box;
+      const body = boxes.get('a');
+      if (box === undefined || body === undefined) throw new Error('not drawn');
+      const hasHead = 'd1' in head;
+      const top = !hasHead
+        ? body.y - 16
+        : headStyle === 'shape'
+          ? box.y + geometry['size.hat']
+          : box.y;
+      expect(top + 16).toBeLessThanOrEqual(body.y);
+      doubleClick(made, { x: box.x + box.width - 18, y: top, width: 18, height: 16 });
+      expect(fieldOf(made), `${headStyle} ${String(hasHead)}`).toEqual({
+        kind: 'comment',
+        node: 'd1',
+      });
+    }
   });
 
   it('T-4061 · R-BLK-17: the field of an empty comment says what it is', () => {
