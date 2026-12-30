@@ -21,7 +21,9 @@ export type PlacedText = {
  */
 export type PlacedComment = {
   readonly box: Box;
-  /** The top left of the text in it. */
+  /** The mark before every line, that of the block text's language (UX CN3), and its left edge. */
+  readonly mark: { readonly text: string; readonly x: number };
+  /** The top left of the text in it, right of the marks. */
   readonly at: { readonly x: number; readonly y: number };
   readonly text: PlacedText;
 };

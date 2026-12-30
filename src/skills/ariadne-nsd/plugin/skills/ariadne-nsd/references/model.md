@@ -12,7 +12,7 @@ Keys go in this order (the app writes them so; it reads any order). "May be left
 | `settings` | `textKind`, `theme`, `headStyle` (`"title"` or `"shape"`), `locale` (`"en"`, `"ko"` or `"de"`), `ifLabels` (`"wahr-falsch"`: a German class writes wahr and falsch on the branches of an If), `textOutlines` (`true`: text drawn as outlines in the saved file) | `ifLabels` for the words of the `locale`, `textOutlines` when off |
 | Diagram | `id`, `head`, `comment`, `position`, `width`, `body`, `folds` | `head` when there is no header, `comment` when there is none, `position` (`{"x":0,"y":0}`, whole px, not negative: where the diagram is drawn; if any diagram has one, all are placed by hand) for the automatic place, `width` (a set width in drawing px; long text wraps inside it) for the automatic width, `folds` when empty |
 | `head` | `kind` (`"method"` or `"event"`), `text` | nothing |
-| Every block | `comment`, after `kind`: a note drawn at the top of the block (`\n` for more lines; no `//` or `#`) | `comment` when there is none (never `""`) |
+| Every block | `comment`, after `kind`: a note drawn at the top of the block (`\n` for more lines; no `//` or `#`: the drawing adds the mark of `textKind`) | `comment` when there is none (never `""`) |
 | Process | `id`, `kind: "process"`, `text` | nothing (an empty block has `"text": ""`) |
 | If | `id`, `kind: "if"`, `text`, `yes`, `no` | nothing |
 | Case | `id`, `kind: "case"`, `text`, `arms`, `otherwise` | `otherwise` when there is no default branch |

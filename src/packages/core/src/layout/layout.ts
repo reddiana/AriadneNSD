@@ -33,6 +33,7 @@ import {
   wrapLine,
 } from '../text/measure-text';
 import type { TextSize } from '../text/measure-text';
+import { lineCommentMark } from '../text/syntax';
 import type { CallTextContext } from './call-text';
 import { callParts, callText } from './call-text';
 import { geometry } from './geometry';
@@ -249,6 +250,8 @@ type Context = {
   readonly probes: Map<string, number>;
   /** Whether comments are drawn (`view.comments`, ADR-0069). */
   readonly isCommentShown: boolean;
+  /** What stands before every line of a comment, and its width with the space after it. */
+  readonly commentMark: { readonly text: string; readonly width: number };
   /** The measured comments that are drawn, by screen id, with the heights of their strips. */
   readonly commentTexts: Map<Id, { readonly text: TextSize; readonly height: number }>;
   /** The placed comments, by screen id or diagram id. */
@@ -340,9 +343,12 @@ function placeDiagramComment(
   const isOnPaper = diagram.head === null || headStyle === 'title';
   const below = isOnPaper ? geometry['size.title-gap'] : padY;
   const y = box.y + headHeight - below - commentText.height;
+  const x = isOnPaper ? box.x : box.x + padX;
+  const { text: mark, width: markWidth } = context.commentMark;
   const comment: PlacedComment = {
     box: { x: box.x, y, width: box.width, height: commentText.height },
-    at: { x: isOnPaper ? box.x : box.x + padX, y },
+    mark: { text: mark, x },
+    at: { x: x + markWidth, y },
     text: placedText(commentText),
   };
   context.comments.set(diagram.id, comment);
@@ -350,6 +356,7 @@ function placeDiagramComment(
 }
 
 function contextOf(doc: Doc): Context {
+  const mark = lineCommentMark(doc.content.settings.textKind);
   const diagrams = new Map(doc.content.diagrams.map((diagram) => [diagram.id, diagram]));
   return {
     locale: doc.content.settings.locale,
@@ -364,6 +371,7 @@ function contextOf(doc: Doc): Context {
     nodes: [],
     probes: new Map(),
     isCommentShown: doc.view.comments,
+    commentMark: { text: mark, width: measureLine(`${mark} `, fontSizes.body) },
     commentTexts: new Map(),
     comments: new Map(),
     hiddenComments: [],
@@ -442,7 +450,8 @@ function measureDiagramAt(
   let width = Math.max(body.width, diagramMinWidth);
   // On the paper the comment lines up with the diagram's left edge; in a hat or an arch it has
   // the padding of the name.
-  const commentRoom = diagram.head === null || headStyle === 'title' ? 0 : 2 * padX;
+  const commentRoom =
+    context.commentMark.width + (diagram.head === null || headStyle === 'title' ? 0 : 2 * padX);
   const commentText =
     diagram.comment === undefined || !context.isCommentShown
       ? null
@@ -864,7 +873,7 @@ function measureBlock(
   let measure = shape;
   if (block.comment !== undefined && context.isCommentShown) {
     // The comment is a strip above the block's own shape, whatever the kind (ADR-0069).
-    const room = 2 * padX + (shape.kind === 'call' ? 2 * callBar : 0);
+    const room = context.commentMark.width + 2 * padX + (shape.kind === 'call' ? 2 * callBar : 0);
     const text = measureText(block.comment, fontSizes.body, cap - room);
     const height = commentHeight(block, shape, text);
     context.commentTexts.set(id, { text, height });
@@ -1570,10 +1579,12 @@ function placeBlock(
   }
   const strip: Box = { ...box, height: measuredComment.height };
   // A closed call block's comment starts right of its double bar, like its text.
-  const textX = padX + (measured(context, id).kind === 'call' ? callBar : 0);
+  const x = box.x + padX + (measured(context, id).kind === 'call' ? callBar : 0);
+  const { text: mark, width: markWidth } = context.commentMark;
   context.comments.set(id, {
     box: strip,
-    at: { x: box.x + textX, y: box.y + commentTop },
+    mark: { text: mark, x },
+    at: { x: x + markWidth, y: box.y + commentTop },
     text: placedText(measuredComment.text),
   });
   const shape: Box = { ...box, y: box.y + strip.height, height: box.height - strip.height };

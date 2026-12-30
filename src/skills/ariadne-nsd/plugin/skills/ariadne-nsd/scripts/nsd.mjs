@@ -2337,6 +2337,10 @@ Object.keys(languages);
 function isTextKind(value) {
 	return typeof value === "string" && Object.hasOwn(languages, value);
 }
+/** What starts a comment to the end of the line in a language, `//` where it has none. */
+function lineCommentMark(kind) {
+	return (isTextKind(kind) ? languages[kind] : null)?.lineComments[0] ?? "//";
+}
 /** Letters (any script), digits, `_`: the characters of a word. */
 var wordPart = /[\p{L}\p{M}\p{N}_]/u;
 var wordStart = /[\p{L}\p{Nl}_]/u;
@@ -3079,6 +3083,8 @@ function placeDiagramComment(context, measure, box, headStyle) {
 	const isOnPaper = diagram.head === null || headStyle === "title";
 	const below = isOnPaper ? geometry["size.title-gap"] : padY$1;
 	const y = box.y + headHeight - below - commentText.height;
+	const x = isOnPaper ? box.x : box.x + padX$1;
+	const { text: mark, width: markWidth } = context.commentMark;
 	const comment = {
 		box: {
 			x: box.x,
@@ -3086,8 +3092,12 @@ function placeDiagramComment(context, measure, box, headStyle) {
 			width: box.width,
 			height: commentText.height
 		},
+		mark: {
+			text: mark,
+			x
+		},
 		at: {
-			x: isOnPaper ? box.x : box.x + padX$1,
+			x: x + markWidth,
 			y
 		},
 		text: placedText(commentText)
@@ -3096,6 +3106,7 @@ function placeDiagramComment(context, measure, box, headStyle) {
 	return comment;
 }
 function contextOf(doc) {
+	const mark = lineCommentMark(doc.content.settings.textKind);
 	const diagrams = new Map(doc.content.diagrams.map((diagram) => [diagram.id, diagram]));
 	return {
 		locale: doc.content.settings.locale,
@@ -3114,6 +3125,10 @@ function contextOf(doc) {
 		nodes: [],
 		probes: /* @__PURE__ */ new Map(),
 		isCommentShown: doc.view.comments,
+		commentMark: {
+			text: mark,
+			width: measureLine(`${mark} `, fontSizes.body)
+		},
 		commentTexts: /* @__PURE__ */ new Map(),
 		comments: /* @__PURE__ */ new Map(),
 		hiddenComments: []
@@ -3147,7 +3162,7 @@ function measureDiagram(context, diagram, headStyle) {
 function measureDiagramAt(context, diagram, headStyle, cap) {
 	const body = measureSeq(context, diagram.body, topLevel, noInsets, cap);
 	let width = Math.max(body.width, diagramMinWidth);
-	const commentRoom = diagram.head === null || headStyle === "title" ? 0 : 2 * padX$1;
+	const commentRoom = context.commentMark.width + (diagram.head === null || headStyle === "title" ? 0 : 2 * padX$1);
 	const commentText = diagram.comment === void 0 || !context.isCommentShown ? null : measureText(diagram.comment, fontSizes.body, cap - commentRoom);
 	const commentLines = commentText?.height ?? 0;
 	if (commentText !== null) width = Math.max(width, commentText.width + commentRoom);
@@ -3504,7 +3519,7 @@ function measureBlock(context, block, at, insets, cap) {
 	const shape = measureBlockOnce(context, block, at, insets, cap);
 	let measure = shape;
 	if (block.comment !== void 0 && context.isCommentShown) {
-		const room = 2 * padX$1 + (shape.kind === "call" ? 2 * callBar$1 : 0);
+		const room = context.commentMark.width + 2 * padX$1 + (shape.kind === "call" ? 2 * callBar$1 : 0);
 		const text = measureText(block.comment, fontSizes.body, cap - room);
 		const height = commentHeight(block, shape, text);
 		context.commentTexts.set(id, {
@@ -4015,11 +4030,16 @@ function placeBlock(context, block, box, at, isEmptyBranch, insets) {
 		...box,
 		height: measuredComment.height
 	};
-	const textX = padX$1 + (measured(context, id).kind === "call" ? callBar$1 : 0);
+	const x = box.x + padX$1 + (measured(context, id).kind === "call" ? callBar$1 : 0);
+	const { text: mark, width: markWidth } = context.commentMark;
 	context.comments.set(id, {
 		box: strip,
+		mark: {
+			text: mark,
+			x
+		},
 		at: {
-			x: box.x + textX,
+			x: x + markWidth,
 			y: box.y + commentTop
 		},
 		text: placedText(measuredComment.text)
@@ -5281,16 +5301,19 @@ function blockRect(ctx, node, box, fill) {
 	}, fill);
 	commentText(ctx, node.id, comment);
 }
-/** The lines of a comment: slanted, in the color of comments, not highlighted (ADR-0069). */
+/**
+* The lines of a comment, each behind the mark: slanted, in the color of comments, not
+* highlighted (ADR-0069).
+*/
 function commentText(ctx, blockId, comment) {
-	const { x, y } = comment.at;
-	comment.text.lines.forEach((text, index) => {
-		if (text === "") return;
+	const { mark, at } = comment;
+	comment.text.lines.forEach((line, index) => {
+		const text = line === "" ? mark.text : `${mark.text} ${line}`;
 		ctx.elements.push({
 			kind: "text",
 			blockId,
-			x,
-			y: baseline(y, index),
+			x: mark.x,
+			y: baseline(at.y, index),
 			anchor: "start",
 			fontSize: fontSizes.body,
 			fill: ctx.colors["syntax.comment"],

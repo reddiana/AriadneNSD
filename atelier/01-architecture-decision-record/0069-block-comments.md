@@ -65,7 +65,7 @@ superseded-by:
 
 - 모델: 모든 블록과 `Diagram`에 선택 필드 `comment?: string`을 더한다. 여러 줄일 수 있다. 빈 문자열은 두지 않는다(비우면 필드를 뺀다). 분기와 접기 영역에는 두지 않는다(라벨과 이름이 있음).
 - 뷰 상태: `view.comments: boolean`을 더한다. 새 문서는 `true`다.
-- 레이아웃과 렌더링: `view.comments`가 `true`면 주석을 블록의 맨 위에 그 블록의 바탕색으로 놓고, 블록의 원래 모양은 그 아래에 그대로 그린다. 다이어그램의 주석은 헤더 안의 이름 아래이고, 헤더가 없으면 본문 위다([[ux-decisions#CN2. 주석을 달고 고치기|CN2]]). 정한 폭([[0065-diagram-width-and-wrap|ADR-0065]])에서는 주석도 줄을 바꾼다. 글자는 `syntax.comment` 색의 기울임이고, 주석 기호(`//` · `#`)는 붙이지 않는다.
+- 레이아웃과 렌더링: `view.comments`가 `true`면 주석을 블록의 맨 위에 그 블록의 바탕색으로 놓고, 블록의 원래 모양은 그 아래에 그대로 그린다. 다이어그램의 주석은 헤더 안의 이름 아래이고, 헤더가 없으면 본문 위다([[ux-decisions#CN2. 주석을 달고 고치기|CN2]]). 정한 폭([[0065-diagram-width-and-wrap|ADR-0065]])에서는 주석도 줄을 바꾼다. 글자는 `syntax.comment` 색의 기울임이고, 줄마다 앞에 블록 텍스트의 언어의 주석 기호(`//` · `#`)를 붙여 그린다. 기호는 모델에 저장하지 않는다([[ux-decisions#CN3. 주석 앞의 기호|CN3]]).
 - `false`면 그림에 아무것도 그리지 않는다. 주석이 있다는 표시는 오버레이 레이어에만 두어 저장되는 그림에 들어가지 않는다.
 - 파일 형식: 버전을 6으로 올린다. v5→v6 마이그레이션은 `view.comments: true`를 더한다. 필드 순서는 블록이 `id` · `kind` · `comment` · 나머지, 다이어그램이 `id` · `head` · `comment` · `position` · `width` · `body` · `folds`, `view`가 `folded` · `opened` · `bands` · `comments` · `resultSymbol`이다. `comment`는 없으면 생략한다.
 - `.nsd`: 가져올 때 요소의 `comment`를 블록의 `comment`로, `root`의 `comment`를 다이어그램의 `comment`로 읽는다. 내보낼 때는 반대로 쓴다. 여러 줄은 `text`처럼 줄마다 한 항목이다. 가져오지 못한 것의 수에서 주석을 뺀다.
