@@ -9,6 +9,7 @@ import {
   withLastBranch,
 } from '../model/block-kinds';
 import type { BranchingBlock } from '../model/block-kinds';
+import { commentField } from '../model/comment';
 import type { Arm, Branch, Case, Content, Id, If } from '../model/types';
 import { done, fail, idsFor } from './common';
 import { indexContent, replaceBlock } from './tree';
@@ -120,7 +121,7 @@ export type ConvertArgs = WithIds & {
 /**
  * Turns a Case with one branch and a default into an If (UX MD3): the condition is the Case's
  * text, the true branch is that branch (its label too), and the false branch is the default.
- * The block and branch ids stay. How to rewrite the text is undecided (01-model, open questions),
+ * The block and branch ids and the comment stay. How to rewrite the text is undecided (01-model, open questions),
  * so the text is kept as it is. Touched: the block.
  */
 export function convertCaseToIf(content: Content, args: ConvertArgs): Result {
@@ -141,7 +142,14 @@ export function convertCaseToIf(content: Content, args: ConvertArgs): Result {
       ? { id: arm.id, body: arm.body }
       : { id: arm.id, label: arm.label, body: arm.body };
   const no: Branch = { id: block.otherwise.id, body: block.otherwise.body };
-  const converted: If = { id: block.id, kind: 'if', text: block.text, yes, no };
+  const converted: If = {
+    id: block.id,
+    kind: 'if',
+    ...commentField(block),
+    text: block.text,
+    yes,
+    no,
+  };
   return done(
     replaceBlock(content, entry, () => converted),
     [block.id],
@@ -151,7 +159,7 @@ export function convertCaseToIf(content: Content, args: ConvertArgs): Result {
 /**
  * Turns an If into a Case and inserts one branch, as inserting a branch on an If does (M87 F6): the true branch becomes the first branch (labelled `1` if it had no label), a new
  * empty branch comes second, and the false branch becomes the default (its label is dropped,
- * since the default's label is fixed). The block and branch ids stay. Touched: the new branch.
+ * since the default's label is fixed). The block and branch ids and the comment stay. Touched: the new branch.
  */
 export function convertIfToCase(content: Content, args: ConvertArgs): Result {
   const entry = indexContent(content).blocks.get(args.block);
@@ -168,6 +176,7 @@ export function convertIfToCase(content: Content, args: ConvertArgs): Result {
   const converted: Case = {
     id: block.id,
     kind: 'case',
+    ...commentField(block),
     text: block.text,
     arms: [first, added],
     otherwise: { id: block.no.id, body: block.no.body },

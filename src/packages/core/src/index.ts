@@ -9,6 +9,7 @@ export type {
   CallTarget,
   Case,
   Catch,
+  Comment,
   Content,
   Diagram,
   Doc,
@@ -159,6 +160,7 @@ export type {
   LayoutNode,
   LayoutResult,
   ParallelColumn,
+  PlacedComment,
   PlacedText,
   TryBand,
 } from './layout/types';
@@ -206,6 +208,8 @@ export type { DeleteBlocksArgs } from './commands/delete';
 export { deleteBlocks } from './commands/delete';
 export type { EditTextArgs } from './commands/edit-text';
 export { editText } from './commands/edit-text';
+export type { EditCommentArgs } from './commands/edit-comment';
+export { editComment } from './commands/edit-comment';
 export type { MoveBranchArgs } from './commands/move';
 export { moveBranch } from './commands/move';
 export type { MoveToArgs } from './commands/move-to';
