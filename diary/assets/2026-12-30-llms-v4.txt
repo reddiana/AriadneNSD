@@ -40,12 +40,13 @@ A JSON Schema of it: https://ariadnensd.com/model.schema.json (the shape only; t
 }
 ```
 
-- `settings.textKind`: the language of the text in blocks, for syntax colors only: `plain`, `c`, `cpp`, `java`, `javascript`, `python`, `bash`.
+- `settings.textKind`: the language of the text in blocks, for syntax colors and for which header names clash (see `diagrams[].head`): `plain`, `c`, `cpp`, `java`, `javascript`, `python`, `bash`.
 - `settings.theme`: `default`, `dark`, `high-contrast` or `print`.
 - `settings.headStyle`: `title` or `shape`: how a header is drawn, as a title above the diagram or as a shape around its text.
 - `settings.locale`: `en`, `ko` or `de`. The language of the words the editor draws ("True"/"False", "default"). Use `ko` when the user writes Korean, `de` when the user writes German, otherwise `en`.
 - `view`: copy it exactly as above (`resultSymbol`, `←` or `=`, is how a call's result is drawn).
 - `diagrams[].head` is optional; its `kind` is `method` or `event`. `{"kind":"method","text":"name(params)"}` for a function, `{"kind":"event","text":"On click"}` for a handler. Leave `head` out for a plain diagram.
+- Header names must be unique. With `textKind` `plain`, `java` or `cpp`, two methods may share a name when the text in their parentheses differs; with the other languages the name alone must be unique. A diagram with clashing names still opens, and the editor marks those headers.
 - `diagrams[].position` is optional: `{"x":0,"y":0}`, whole numbers of px from 0 to 1000000. Where the diagram is drawn on the paper. Leave it out (the usual case) and the diagrams are placed automatically; if any diagram has one, all are placed by hand (one without it goes below the one before it) and overlaps are pushed apart.
 - `diagrams[].width` is optional: a whole number of px from 1 to 1000000. The diagram is drawn that wide and long text wraps inside it. Leave it out (the usual case) and the diagram is as wide as its longest line.
 
