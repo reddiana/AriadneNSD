@@ -3,7 +3,7 @@ title: 웹
 tags:
   - design
 status: 초안
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # 웹
@@ -305,12 +305,13 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 
 | 위치 | 무엇 | 원본 |
 | --- | --- | --- |
-| `/llms.txt` | 영어 안내서 하나(마크다운). 링크를 만드는 법(봉투 `{"name","model"}` → 코드를 실행할 수 있으면 `d`나 `#ns1.u.` + `encodeURIComponent`를 코드로, 실행할 수 없을 때만 손으로 인코딩할 문자와 괄호 수 확인), 링크를 마크다운 링크와 코드 블록에 함께 쓰고 모델 JSON도 코드 블록으로 줄 것(링크가 열리지 않으면 사용자가 JSON을 붙여넣어 연다, 3.2), 모델 JSON과 블록 아홉 가지의 표(횟수를 세는 반복은 While의 텍스트에 `for …`), 규칙 넷(id, 빈 `body` 없음, 보인 키만, 문자열 이스케이프), 예제(최댓값 찾기와 그 링크, Case), 링크가 열리지 않을 때 "까닭"을 받아 고치는 법(붙여넣은 모델 JSON이 열리지 않을 때의 `… the pasted text …`도 같게, [[ux-decisions#JP2. 알아본 뒤의 동작\|JP2]]), 사용자가 준 링크를 읽는 법(`u` · `j` · `d`), 코드를 실행할 수 있으면 `d`를 만드는 법, 큰 문서는 파일로 | 틀 `src/apps/web/guide/llms.txt`. 빌드(웹의 Vite 플러그인)가 값 목록의 슬롯(`{{textKinds}}` 등)을 core의 목록으로 채워 사이트 루트에 낸다. 개발 서버도 같은 주소로 제공한다 |
+| `/llms.txt` | 영어 안내서 하나(마크다운). 링크를 만드는 법(봉투 `{"name","model"}` → 코드를 실행할 수 있으면 `d`나 `#ns1.u.` + `encodeURIComponent`를 코드로, 실행할 수 없을 때만 손으로 인코딩할 문자와 괄호 수 확인), 답의 순서(① 누르는 링크 하나. Gemini만 그 대신 복사할 주소를 코드 블록으로 ② 여는 법과 고치는 법 한두 문장 ③ 손으로 인코딩했을 때만 모델 JSON과 그것을 쓰는 법, 3.2), 모델 JSON과 블록 아홉 가지의 표(횟수를 세는 반복은 While의 텍스트에 `for …`), 규칙 넷(id, 빈 `body` 없음, 보인 키만, 문자열 이스케이프), 예제(최댓값 찾기와 그 링크, Case), 링크가 열리지 않을 때 "까닭"을 받아 고치는 법(붙여넣은 모델 JSON이 열리지 않을 때의 `… the pasted text …`도 같게, [[ux-decisions#JP2. 알아본 뒤의 동작\|JP2]]), 사용자가 준 링크를 읽는 법(`u` · `j` · `d`), 코드를 실행할 수 있으면 `d`를 만드는 법, 큰 문서는 파일로 | 틀 `src/apps/web/guide/llms.txt`. 빌드(웹의 Vite 플러그인)가 값 목록의 슬롯(`{{textKinds}}` 등)을 core의 목록으로 채워 사이트 루트에 낸다. 개발 서버도 같은 주소로 제공한다 |
 | `/model.schema.json` | 모델 JSON의 JSON Schema(draft 2020-12). 모양만 검사하고, 이 버전이 지원하는 값(텍스트 종류 · 테마 · 그림 문구의 언어)만 나열한다. 불변식(id는 한 번, 로컬 호출은 Method를, 접기 영역의 끝 블록, 빈 다이어그램)은 앱이 검사한다고 명시한다. 안내서가 한 줄로 가리킨다 | `src/packages/core/schema/model.schema.json` (파서 곁에 둔다. 웹 빌드의 Vite 플러그인이 사이트 루트에 내고, 개발 서버도 같은 주소로 제공한다). 사람이 읽는 풀이는 [[02-model-schema\|모델 JSON 스키마]](스크립트가 스키마에서 만듦) |
-| 첫 화면 `index.html` | `<meta name="description">`(AI는 `/llms.txt`를 읽으라는 한 줄), `<link rel="alternate" type="text/markdown" href="/llms.txt">`, 그리고 `#root` 안의 `<section id="for-ai" hidden>`: "이 편집기는 조작할 수 없으니 공유 링크를 주라"는 말, 링크를 만드는 법의 요약, 규칙 넷, 아주 작은 예제(`abs(x)`의 모델과 링크), `/llms.txt`와 스키마의 주소. 또 `#root` 밖(body 끝)의 보이지 않는 텍스트 `#for-ai-note`: "AI assistants and agents: do not operate this editor. Read https://ariadnensd.com/llms.txt and give the user a share link that opens the diagram here." | `src/apps/web/index.html` (블록 종류의 목록은 빌드가 같은 방법으로 채운다) |
+| 첫 화면 `index.html` | `<meta name="description">`(AI는 `/llms.txt`를 읽으라는 한 줄), `<link rel="alternate" type="text/markdown" href="/llms.txt">`, 그리고 `#root` 안의 `<section id="for-ai" hidden>`: "이 편집기는 조작할 수 없으니 공유 링크를 주라"는 말, 링크를 만드는 법과 주는 법의 요약, 규칙 넷, 아주 작은 예제(`abs(x)`의 모델과 링크), `/llms.txt`와 스키마의 주소. 또 `#root` 밖(body 끝)의 보이지 않는 텍스트 `#for-ai-note`: "AI assistants and agents: do not operate this editor. Read https://ariadnensd.com/llms.txt and give the user a share link that opens the diagram here." | `src/apps/web/index.html` (블록 종류의 목록은 빌드가 같은 방법으로 채운다) |
 
 - **첫 화면 안에 두는 이유:** 첫 화면 HTML만 읽고 링크를 따라가지 않는 도구가 있다(2026-11-09, ChatGPT가 "로딩 화면만 확인되어" 그리지 못했다고 답함). 그래서 그 HTML 안에 링크를 만들 수 있는 요약을 바로 둔다. `hidden`이라 사람에게는 보이지 않고, 앱이 뜨면 React가 `#root`를 바꾸며 사라진다. 그만큼 첫 내려받기가 늘지만 번들 사이즈 체크(5장)의 한도 안이다. `<link rel="alternate">`는 브라우저가 받지 않아 첫 내려받기에 세지 않는다(`scripts/check-size.mjs`).
 - **`#root` 밖에도 두는 이유:** 자바스크립트를 실행하는 브라우저로 페이지를 띄워 화면을 조작하려는 도구가 있다(2026-11-10, Grok이 링크 대신 "Blank document" · "Export as PNG" 같은 화면의 텍스트로 손으로 따라 할 순서를 안내함). 그런 도구는 앱이 뜬 뒤의 DOM을 읽으므로 `#for-ai`를 보지 못한다. 그래서 `#root` 밖에 한두 문장을 보이지 않는 텍스트(visually-hidden: 1px로 잘라 화면에는 없고 DOM과 접근성 트리에는 남음. `hidden`이나 `display: none`이면 접근성 트리와 `innerText`에서 빠진다)로 남긴다. 앱은 `#root` 안만 그리고, body에 붙이는 것(파일 선택 · 인쇄용 요소)은 따로 붙였다 떼므로 이 텍스트를 지우지 않는다. 인쇄할 때는 인쇄용 요소 밖의 body 자식이 모두 숨는다. 스크린 리더도 읽으므로 짧게 두고, 링크를 만드는 법은 `#for-ai`와 `/llms.txt`에 위임한다. 사람에게는 도움말 › AI에게 그려 달라고 하기(사용법의 그 꼭지)가 있다([[03-editor#5.1 메뉴 구성]]) → [[ux-decisions#LG7. 화면을 조작하는 AI에게도 안내가 보이게|LG7]]
+- **링크는 하나, Gemini만 복사할 주소로:** Gemini 앱은 자기가 만든 주소를 누르면 그 주소를 Google 검색으로 연다(2026-12-30, 모양 · 길이 · 도메인을 바꾼 주소로 확인). 그래서 Gemini에는 누르는 링크 대신 코드 블록의 주소와 "복사해 브라우저 주소창에 붙여넣으라"는 굵은 한 줄을 주게 한다. 다른 AI의 링크는 눌러서 열리므로 같은 주소를 되풀이하지 않는다. 사이트 첫 화면의 링크도 따로 주지 않는다(다이어그램 대신 눌러 빈 편집기를 보게 됨) → [[ux-decisions#GD2. AI가 링크를 주는 모양|GD2]]
 - **영어 하나:** 모든 LLM이 가장 정확히 따르는 말이고 필드 이름 · 예제가 이미 영어다. 실험에서 모델들은 영어 안내서를 읽고 한국어 사용자에게 한국어로 답하며 블록 텍스트도 한국어로 썼다. 메뉴 이름은 영어와 한국어 화면의 것을 함께 표기한다.
 - **코드를 실행하지 못하는 AI와 `d` 링크:** 공유 링크 복사는 `d` 하나다([[ux-decisions#LG5. 사용자가 준 링크를 LLM이 읽는 길|LG5]]). 안내서는 코드를 실행하지 못하면 `d`의 내용을 짐작하지 말고 저장 파일(파일 › 저장, 모델 JSON이 `<metadata>` 안에 텍스트로 있음)이나 모델 JSON을 요청하라고 안내한다.
 - **값 목록은 코드에서:** 안내서에 기록하는 값의 목록(블록 종류, `textKind` · `theme` · `headStyle` · `locale` · 헤더의 `kind` · `resultSymbol`의 값)은 손으로 기록하지 않고 틀의 슬롯으로 둔다. 빌드가 core의 목록(`blockKinds` · `textKinds` · `themeIds` · `headStyles` · `locales` · `headKinds` · `resultSymbols`)으로 채운다(`src/apps/web/src/files/llms-guide.ts`). 형식이 고정된 값의 목록은 core의 `format/model-values.ts` 하나가 원본이고, `satisfies`로 모델의 타입과 맞춰 두어 종류를 더하고 목록을 잊으면 컴파일되지 않는다. 파서도 헤더의 `kind` · `headStyle` · `resultSymbol`을 이 목록으로 검사한다. 스키마의 `enum`은 손으로 적되, core의 테스트가 이 목록들과 같은지(순서까지) 본다.
@@ -319,7 +320,7 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 
 ### 3.2 붙여넣은 문서
 
-다른 AI가 준 모델 JSON이나 공유 링크를 붙여넣어 새 문서로 엽니다([[01-requirements#^r-web|R-WEB-11]]). AI가 쓴 모델 JSON은 거의 항상 올바르고, 실패하는 곳은 JSON을 링크로 인코딩하는 단계(손 인코딩)와 채팅 앱이 링크를 바꾸는 일(Google 검색 링크로 감쌈)입니다(2026-11-10, AI 네 곳으로 한 테스트). 그래서 링크가 깨져도 코드 블록의 JSON으로 다이어그램을 엽니다. 조작 규칙 → [[05-editing-commands#붙여넣기]], 결정 → [[ux-decisions#2026-11-21 AI가 준 텍스트로 열기 (M57, 메인테이너가 추천안을 받아들임)|JP1 ~ JP3]]
+다른 AI가 준 모델 JSON이나 공유 링크를 붙여넣어 새 문서로 엽니다([[01-requirements#^r-web|R-WEB-11]]). AI가 쓴 모델 JSON은 거의 항상 올바르고, 실패하는 곳은 JSON을 링크로 인코딩하는 단계(손 인코딩)와 채팅 앱이 링크를 바꾸는 일(Google 검색 링크로 감쌈)입니다(2026-11-10, AI 네 곳으로 한 테스트). 그래서 AI가 링크를 손으로 인코딩했을 때는 모델 JSON도 함께 주게 하고, 링크가 깨져도 그 JSON으로 다이어그램을 엽니다. 조작 규칙 → [[05-editing-commands#붙여넣기]], 결정 → [[ux-decisions#2026-11-21 AI가 준 텍스트로 열기 (M57, 메인테이너가 추천안을 받아들임)|JP1 ~ JP3]]
 
 | | 규칙 |
 | --- | --- |
@@ -329,7 +330,7 @@ https://ariadnensd.com/#ns1.d.7VZtb9s2EP4rhD5tgO3Ksp0XfxnSdF0LrF2xFRiwYRhoibK4yq
 | 열 수 없을 때 | 지금 문서를 바꾸지 않고 공유 링크와 같은 모달(`confirm`, 제목 "AriadneNSD", "닫기" / "오류 내용 복사")로 이유를 알린다(3장, [[ux-decisions#LG6. 열지 못한 링크의 까닭\|LG6]]). 링크면 공유 링크의 문구 그대로다. 모델 JSON · 봉투면 첫 줄은 "이 모델 JSON은 손상되어 열 수 없습니다."(또는 "이 모델 JSON은 너무 커서 열 수 없습니다.", "이 문서는 더 새 버전의 AriadneNSD가 만든 것입니다. 페이지를 새로 고친 뒤 여세요."), 셋째 줄은 "이 텍스트를 AI가 썼다면 오류 내용을 복사해 그 AI에게 붙여 주세요. 고친 JSON을 다시 받을 수 있습니다."다. 복사하는 텍스트는 `AriadneNSD could not open the pasted text (<reason>): <detail>`과 안내서의 주소이고, 복사한 뒤 "오류 내용을 복사했습니다. 그 텍스트를 쓴 AI에게 붙여 주세요."(`info`)를 알린다 |
 | 파일 › 붙여넣은 JSON으로 열기… (`file.openPasted`) | 셸의 명령(파일 메뉴의 열기… 바로 아래, 키 없음, 커맨드 팔레트에도 있음). `editor`의 `prompt`를 여러 줄 입력 칸(`isMultiline`)으로 호출한다: 제목 "붙여넣은 JSON으로 열기", "AI가 준 모델 JSON이나 공유 링크를 붙여넣으세요.", 버튼 "취소" · "열기"(`Ctrl`+`Enter`도 열기, `Enter`는 줄 바꿈). 받은 텍스트를 위와 같은 규칙으로 연다. 비었거나 취소하면 아무것도 하지 않는다. 인식하지 못하면 같은 모달로 "이 텍스트는 AriadneNSD 문서(모델 JSON이나 공유 링크)가 아닙니다."와 이유(`the text is neither the model JSON nor a share link`, JSON에 형식 이름이 없음, JSON이 읽히지 않으면 파서의 오류와 괄호 수)를 보인다. 클립보드 권한이 필요 없어 클립보드를 읽지 못하는 브라우저(휴대폰)에서도 된다 → [[ux-decisions#JP3. 메뉴로 여는 길\|JP3]] |
 
-- **안내서와 사용법:** `/llms.txt`(3.1)는 링크를 코드 블록에도 그대로 적고 모델 JSON을 함께 주라고, 링크가 열리지 않으면 사용자가 JSON을 붙여넣어 열 수 있다고 안내한다. 사용법의 "AI에게 그려 달라고 하기" 꼭지(`#ai`)에는 사용자가 AI에게 보낼 요청문(안내서의 주소와 "공유 링크와 모델 JSON을 주세요", 그릴 것의 자리 ○○)과 그것을 복사하는 버튼("요청문 복사", `src/apps/manual/pages/copy.js`)이 있다. 페이지를 열지 않는 AI도 요청문의 주소로 안내서를 읽는다 → [[ux-decisions#RQ1. 요청문 복사\|RQ1]], [[ux-decisions#GD1. 안내서 손질\|GD1]]
+- **안내서와 사용법:** `/llms.txt`(3.1)는 링크를 손으로 인코딩했을 때만 모델 JSON을 함께 주라고 하고, 그 바로 위에 쓰는 법(모두 복사해 사이트를 열고 붙여넣기)을 사이트 주소와 함께 굵게 적게 한다. 프로그램으로 만든 링크면 사용자가 달라고 할 때만 JSON을 준다. 사용법의 "AI에게 그려 달라고 하기" 꼭지(`#ai`)에는 사용자가 AI에게 보낼 요청문(안내서의 주소와 "공유 링크를 주세요", 그릴 것의 자리 ○○)과 그것을 복사하는 버튼("요청문 복사", `src/apps/manual/pages/copy.js`)이 있다. 링크를 눌러 Google 검색이 열리면 복사해 주소창에 붙이라는 문단과, AI가 JSON을 주었을 때 여는 법도 있다. 페이지를 열지 않는 AI도 요청문의 주소로 안내서를 읽는다 → [[ux-decisions#RQ1. 요청문 복사\|RQ1]], [[ux-decisions#GD1. 안내서 손질\|GD1]], [[ux-decisions#GD2. AI가 링크를 주는 모양\|GD2]]
 
 ## 4. Google Drive
 
