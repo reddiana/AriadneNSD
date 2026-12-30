@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import { blockKinds, toolbarKinds } from './block-kind-ui';
 import { viewCommands } from './ui/command-view';
-import { fieldBox } from './dom/overlay';
+import { fieldBox } from './dom/field-place';
 import { findDrop } from './input/drop';
 import { hitTest, selectionOfHit } from './input/hit-test';
 import { containerTreeOf } from './model/container-tree';

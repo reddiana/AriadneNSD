@@ -445,7 +445,7 @@ test('a duplicate header name is not accepted', async ({ page }) => {
   await deselect(page);
   await select(page, '출력(a)');
   await page.keyboard.press('Enter');
-  await page.keyboard.type('정렬(a, lo, hi)');
+  await page.keyboard.type('정렬(a)');
   await settle(page);
   const typing = await drawingPng(page, await editorBoxes(page));
   await page.keyboard.press('Enter');
@@ -458,11 +458,48 @@ test('a duplicate header name is not accepted', async ({ page }) => {
     page,
     'interaction-head-duplicate.png',
     [
-      { ...typing, caption: '「출력(a)」를 「정렬(a, lo, hi)」로 고치는 중' },
+      { ...typing, caption: '「출력(a)」를 「정렬(a)」로 고치는 중' },
       { ...refused, caption: '받아들이지 않고 인라인 에디터를 다시 연다', note },
     ],
     [{ keys: ['Enter'], label: '편집 완료' }],
   );
+});
+
+test('a file with headers of the same name', async ({ page }) => {
+  const doc = (textKind: string): Model => {
+    resetBlockIds();
+    return model(
+      [
+        {
+          id: 'd1',
+          head: { kind: 'method', text: '정렬(a)' },
+          body: [proc('배열 전체를 정렬한다')],
+        },
+        {
+          id: 'd2',
+          head: { kind: 'method', text: '정렬(a)' },
+          body: [proc('사본을 만들어 정렬한다')],
+        },
+        {
+          id: 'd3',
+          head: { kind: 'method', text: '정렬(a, lo, hi)' },
+          body: [proc('lo에서 hi까지 정렬한다')],
+        },
+      ],
+      { textKind },
+    );
+  };
+  const panels = [];
+  for (const [textKind, caption] of [
+    ['java', 'Java 문서: 괄호 안까지 같은 둘'],
+    ['python', 'Python 문서: 이름이 같은 셋'],
+  ] as const) {
+    await openModel(page, doc(textKind), '이름 중복.ns.svg');
+    await expect(page.locator('.ans-toast')).toContainText('이름이 같은 헤더가 있습니다');
+    await deselect(page);
+    panels.push({ ...(await drawingPng(page)), caption });
+  }
+  await stepStrip(page, 'interaction-head-duplicate-file.png', panels, [null]);
 });
 
 test('head shapes side by side', async ({ page }) => {

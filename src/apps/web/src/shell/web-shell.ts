@@ -84,11 +84,14 @@ export type WebShell = {
 /** Creates the web shell. */
 export function createWebShell(options: WebShellOptions): WebShell {
   const { db, settings } = options;
-  const untitledName = documentFileName('', shellMessage(options.locale, 'file.untitled'));
+  // In the language of the screen now: the user may change it while the app is open (BUG-55).
+  const untitledIn = (locale: Locale): string =>
+    documentFileName('', shellMessage(locale, 'file.untitled'));
+  const untitledName = (): string => untitledIn(state.locale);
   const saves = createRunningSaves();
   const state: ShellState = {
     editor: null,
-    store: newStore(options.newKey(), untitledName, { kind: 'none' }),
+    store: newStore(options.newKey(), untitledIn(options.locale), { kind: 'none' }),
     locale: options.locale,
     recent: [],
     missingKeys: new Set<string>(),

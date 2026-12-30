@@ -711,6 +711,7 @@ describe('CanvasView: the inline editor (03-editor 3.4)', () => {
     key(textarea, { key: 'Enter' });
     made.engine.session.startEditing({ kind: 'branchLabel', branch: 'y' }, 'end');
     expect(Number(rect?.getAttribute('y'))).toBe(parseFloat(textarea.style.top) + 0.5);
+    expect(textarea.classList.contains('ans-is-row')).toBe(true);
   });
 
   it('T-3311 · UX IE3: a narrow empty field keeps room for its hint, and is as wide as its box once typed in', () => {

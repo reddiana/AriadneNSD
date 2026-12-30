@@ -16,12 +16,12 @@ import {
 import type { DocIndex } from '../model/doc-index';
 import { indexDoc } from '../model/doc-index';
 import { selectBlock, selectRange } from '../state/selection';
+import { fieldBox, titleInset } from './field-place';
 import type { OverlayInput } from './overlay';
 import {
   editColors,
   editColorsFor,
   editColorsOnDark,
-  fieldBox,
   overlayContent,
   selectionBox,
 } from './overlay';
@@ -422,11 +422,15 @@ describe('fieldBox: where the inline editor opens', () => {
     expect(fieldBox(layout, { kind: 'block', block: 'nope' })).toBeNull();
   });
 
-  it('T-0659: a branch label and the missing default use their hit regions', () => {
+  it("T-0659: a branch label's field lies in its row, the missing default's is its hit region", () => {
     const { layout } = overlayOf(content());
     const label = layout.regions.find((r) => r.kind === 'branchLabel' && r.branchId === 'n');
     const missing = layout.regions.find((r) => r.kind === 'missingDefault' && r.blockId === 'c1');
-    expect(fieldBox(layout, { kind: 'branchLabel', branch: 'n' })).toEqual(label?.box);
+    const field = fieldBox(layout, { kind: 'branchLabel', branch: 'n' });
+    if (field === null || label === undefined) throw new Error('no label');
+    expect(field.x).toBeGreaterThan(label.box.x);
+    expect(field.x + field.width).toBeLessThan(label.box.x + label.box.width);
+    expect(field.y + field.height).toBeLessThan(label.box.y + label.box.height);
     expect(fieldBox(layout, { kind: 'missingDefault', block: 'c1' })).toEqual(missing?.box);
     expect(fieldBox(layout, { kind: 'branchLabel', branch: 'nope' })).toBeNull();
     expect(fieldBox(layout, { kind: 'missingDefault', block: 'nope' })).toBeNull();
@@ -442,11 +446,15 @@ describe('fieldBox: where the inline editor opens', () => {
       expect(box).toEqual(
         style === 'title'
           ? {
-              x: node.box.x - g['space.pad-x'],
-              y: node.box.y + g['size.title-tag'] - g['space.pad-y'],
-              width: node.box.width + g['space.pad-x'],
+              x: node.box.x - titleInset.x,
+              y: node.box.y + g['size.title-tag'] - titleInset.top,
+              width: node.box.width + titleInset.x,
               height:
-                node.box.height - g['size.title-tag'] - g['size.title-gap'] + 2 * g['space.pad-y'],
+                node.box.height -
+                g['size.title-tag'] -
+                g['size.title-gap'] +
+                titleInset.top +
+                titleInset.bottom,
             }
           : { ...node.box, y: node.box.y + g['size.hat'], height: node.box.height - g['size.hat'] },
       );

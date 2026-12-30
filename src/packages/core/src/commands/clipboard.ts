@@ -1,6 +1,7 @@
 import { withChildSeqs } from '../model/block-kinds';
 import type { IdGenerator } from '../model/id';
 import { headName, writtenName } from '../model/head';
+import { headKey, methodLike } from '../model/head-names';
 import type {
   Block,
   Call,
@@ -131,37 +132,30 @@ export function pasteDiagram(content: Content, args: PasteDiagramArgs): Result {
 
 /** The header with a name no other header has: the same text, or its name followed by a number. */
 function freeHead(content: Content, head: Head): Head {
+  const { textKind } = content.settings;
   const used = new Set(
-    content.diagrams.flatMap((d) => (d.head === null ? [] : [headName(d.head)])),
+    content.diagrams.flatMap((d) => (d.head === null ? [] : [headKey(d.head, textKind)])),
   );
   const name = headName(head);
-  if (!used.has(name)) {
-    return head;
-  }
-  let n = 2;
-  while (used.has(`${name} ${String(n)}`)) {
-    n += 1;
-  }
   // A Method keeps what it receives: the text from its first parenthesis.
   const open = head.kind === 'method' ? head.text.indexOf('(') : -1;
   const rest = open < 0 ? '' : head.text.slice(open);
-  return { kind: head.kind, text: `${name} ${String(n)}${rest}` };
+  let free = head;
+  for (let n = 2; used.has(headKey(free, textKind)); n += 1) {
+    free = { kind: head.kind, text: `${name} ${String(n)}${rest}` };
+  }
+  return free;
 }
 
 /**
  * Where pasted call blocks go: copied Method id → the target here. With the clip's names, a
- * call goes to the Method of the same name in this document (whatever its id), or calls by that
- * name (ADR-0049); without names, to the Method with the same id.
+ * call goes to the Method of the same name in this document (`methodLike`, whatever its id), or
+ * calls by that name (ADR-0049); without names, to the Method with the same id.
  */
 type Methods = (id: Id, args: string) => CallTarget;
 
 function methodsOf(content: Content, names: ReadonlyMap<Id, string> | undefined): Methods {
   const methods = content.diagrams.filter((diagram) => diagram.head?.kind === 'method');
-  const byName = new Map(
-    methods.flatMap((diagram) =>
-      diagram.head === null ? [] : [[headName(diagram.head), diagram.id]],
-    ),
-  );
   const ids = new Set(methods.map((diagram) => diagram.id));
   return (id, args) => {
     const text = names?.get(id);
@@ -169,10 +163,10 @@ function methodsOf(content: Content, names: ReadonlyMap<Id, string> | undefined)
       return ids.has(id) ? { kind: 'local', diagram: id } : { kind: 'named', name: '' };
     }
     const head = { kind: 'method', text } as const;
-    const found = byName.get(headName(head));
-    return found === undefined
+    const found = methodLike(content, head);
+    return found === null
       ? { kind: 'named', name: writtenName(head, args) }
-      : { kind: 'local', diagram: found };
+      : { kind: 'local', diagram: found.id };
   };
 }
 

@@ -73,6 +73,20 @@ function edit(view: NsDiagramView): void {
   handle.setDocumentSetting(documentSettingIds.headStyle, next);
 }
 
+/** Something a test lets happen later. */
+function gate(): { readonly opened: Promise<void>; readonly open: () => void } {
+  let open = (): void => undefined;
+  const opened = new Promise<void>((resolve) => {
+    open = resolve;
+  });
+  return {
+    opened,
+    open: () => {
+      open();
+    },
+  };
+}
+
 /** The messages of the warnings whose toasts are open in the tab. */
 function warningsOf(view: NsDiagramView): ReadonlyArray<unknown> {
   return view.handle?.chromeState().warnings.map((warning) => warning.message) ?? [];
@@ -254,6 +268,69 @@ describe('the NS diagram tab (04-obsidian-plugin 1 · 4)', () => {
     expect(vault.writes.map((write) => write.path)).toEqual([file.path]);
     expect(vault.texts.get(next.path)).toBe('');
     await view.onUnloadFile(next as unknown as ObsidianFile);
+  });
+
+  it('T-3972 · BUG-56: a save that ends while a change is being read does not bring the old drawing back', async () => {
+    const { view, file, viewFile, vault } = setUp('');
+    await view.onLoadFile(viewFile);
+    // The first read of the change starts before the save and ends after it, with the old text.
+    const old = gate();
+    const read = vi.spyOn(vault, 'read').mockImplementationOnce(async () => {
+      await old.opened;
+      return '';
+    });
+    const modified = view.fileModified(file as unknown as ObsidianFile);
+    edit(view);
+    expect((await view.handle?.save())?.ok).toBe(true);
+    const saved = view.handle?.state().doc.content;
+    old.open();
+    await modified;
+    expect(read).toHaveBeenCalled();
+    expect(view.handle?.state().doc.content).toBe(saved);
+    await view.onUnloadFile(viewFile);
+  });
+
+  it('T-3973 · BUG-56: a file that another tool changes and then puts back is shown as it is each time', async () => {
+    const { view, file, viewFile, vault } = setUp('');
+    await view.onLoadFile(viewFile);
+    const theme = (): unknown => view.handle?.documentSetting(documentSettingIds.theme);
+    view.handle?.setDocumentSetting(documentSettingIds.theme, 'dark');
+    await view.handle?.save();
+    const own = vault.texts.get(file.path) ?? '';
+    vault.texts.set(file.path, '');
+    await view.fileModified(file as unknown as ObsidianFile);
+    expect(theme()).toBe('default');
+    vault.texts.set(file.path, own);
+    await view.fileModified(file as unknown as ObsidianFile);
+    expect(theme()).toBe('dark');
+    await view.onUnloadFile(viewFile);
+  });
+
+  it('T-3974 · BUG-57: Save during a slow auto save writes after it, so the file keeps the last edit', async () => {
+    const { view, file, viewFile, vault } = setUp('');
+    await view.onLoadFile(viewFile);
+    const slow = gate();
+    const modify = vault.modify.bind(vault);
+    const writes = vi.spyOn(vault, 'modify').mockImplementationOnce(async (to, text) => {
+      await slow.opened;
+      await modify(to, text);
+    });
+    edit(view);
+    const first = view.handle?.save();
+    await vi.waitFor(
+      () => {
+        expect(writes).toHaveBeenCalledTimes(1);
+      },
+      { timeout: 4000 },
+    );
+    view.handle?.setDocumentSetting(documentSettingIds.theme, 'dark');
+    const second = view.handle?.save();
+    const last = (await view.handle?.serialize()) ?? '';
+    slow.open();
+    await Promise.all([first, second]);
+    expect(vault.texts.get(file.path)).toBe(last);
+    expect(view.handle?.status().dirty).toBe(false);
+    await view.onUnloadFile(viewFile);
   });
 
   it('T-2950 · ADR-0063: the editor gets the plugin’s own version, the one in manifest.json, and Help has no What’s New', async () => {
