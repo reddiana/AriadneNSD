@@ -1,5 +1,6 @@
 // Commands on call blocks (01-model 1.5, 4.1 "호출", interaction rules "호출 블록").
-import { bareCallName, headName, headParams } from '../model/head';
+import { bareCallName, headParams } from '../model/head';
+import { methodForCall } from '../model/head-names';
 import type { Call, Content, Diagram, Id } from '../model/types';
 import { done, fail, failWith, idsFor, unchanged } from './common';
 import { addDiagram, calls, checkHeadName, filledArgs } from './diagram';
@@ -256,9 +257,10 @@ export type MakeMethodArgs = WithIds & {
  * Makes the Method a call by a written name calls, in one undo step (R-EDIT-26, "Method
  * 만들기"). The new Method's header is `name(args)` with the call block's arguments, or `name`
  * when it has none, and its body one empty block; it goes right after the call block's diagram
- * when that is a Method, otherwise after the last Method (UX NP1). Every call block of the document calling the same name then calls it, with the
- * arguments refilled like `setCallTarget`. When a Method of that name is already there (a file
- * written by hand), the call blocks call it and nothing is made. Refused: not a call by name
+ * when that is a Method, otherwise after the last Method (UX NP1). Every call block of the
+ * document that means this Method (`methodForCall`: the same name, and with overloads as many
+ * arguments) then calls it, with the arguments refilled like `setCallTarget`. When such a Method
+ * is already there, the call blocks call it and nothing is made. Refused: not a call by name
  * (`wrongKind`), an empty name (`emptyHeadName`), an Event of that name (`duplicateHeadName`).
  * Touched: the Method, then the call blocks that now call it.
  */
@@ -275,12 +277,10 @@ export function makeMethod(content: Content, args: MakeMethodArgs): Result {
   const name = bareCallName(written);
   const text = call.args.trim() === '' ? written : `${name}(${call.args})`;
   const head = { kind: 'method', text } as const;
-  const existing = content.diagrams.find(
-    (d) => d.head?.kind === 'method' && headName(d.head) === headName(head),
-  );
+  const existing = methodForCall(content, written, call.args);
   let next = content;
   let method: Diagram;
-  if (existing === undefined) {
+  if (existing === null) {
     const clash = checkHeadName(content, head, null);
     if (clash !== null) {
       return failWith({ ...clash, node: call.id });
@@ -297,8 +297,13 @@ export function makeMethod(content: Content, args: MakeMethodArgs): Result {
   }
   const params = paramsOf(method);
   const linked: Id[] = [];
+  const document = next;
   next = mapCalls(next, (other) => {
-    if (other.target.kind !== 'named' || bareCallName(other.target.name) !== name) {
+    if (
+      other.target.kind !== 'named' ||
+      (other.id !== call.id &&
+        methodForCall(document, other.target.name, other.args)?.id !== method.id)
+    ) {
       return other;
     }
     linked.push(other.id);

@@ -4,8 +4,10 @@ import type { Locale } from '@ariadne-nsd/core';
 import { render } from '@testing-library/react';
 
 import { createHtmlElement } from '../dom/html-element';
+import type { NoticeKind } from '../i18n/messages';
 import type { ExamplesHost } from './editor-app';
 import { EditorApp } from './editor-app';
+import { infoModals, placesModal } from './fetched-modals';
 import type { PlacesHost } from './places-modal';
 import type {
   ChromeState,
@@ -16,10 +18,14 @@ import type {
   DocStatus,
   EditorHandle,
   InsertPreview,
+  Message,
   OverlayKind,
   SettingSpec,
   SettingsStore,
 } from './engine-api';
+
+// The modals fetched when they open are here before the tests start, so they open at once.
+await Promise.all([infoModals.load(), placesModal.load()]);
 
 type Listener = () => void;
 
@@ -51,6 +57,8 @@ export type FakeEngine = {
   readonly hintRuns: number[];
   /** The popups and modals the UI says are open (`handle.openOverlay`). */
   readonly overlays: OverlayKind[];
+  /** What the UI told the user (`handle.notify`), in order. */
+  readonly told: (readonly [Message, NoticeKind | undefined])[];
   /** How many times the UI gave the keys back to the diagram (`handle.focus`). */
   readonly focused: () => number;
   setStatus(status: Partial<DocStatus>): void;
@@ -76,6 +84,7 @@ export function fakeEngine(
   const hovered: (number | null)[] = [];
   const hintRuns: number[] = [];
   const overlays: OverlayKind[] = [];
+  const told: FakeEngine['told'] = [];
   let focusCount = 0;
   let status: DocStatus = {
     name: 'example.ns.svg',
@@ -146,6 +155,9 @@ export function fakeEngine(
       chromeListeners.add(listener);
       return () => chromeListeners.delete(listener);
     },
+    notify: (message, kind) => {
+      told.push([message, kind]);
+    },
     closeWarning: (id) => {
       chrome = { ...chrome, warnings: chrome.warnings.filter((one) => one.id !== id) };
       for (const listener of chromeListeners) listener();
@@ -185,6 +197,7 @@ export function fakeEngine(
     hovered,
     hintRuns,
     overlays,
+    told,
     focused: () => focusCount,
     setStatus: (next) => {
       status = { ...status, ...next };

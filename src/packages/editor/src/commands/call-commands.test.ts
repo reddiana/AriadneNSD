@@ -932,7 +932,9 @@ describe('Method 만들기 (R-EDIT-26, UX CB15)', () => {
     select(engine, 'n2');
     engine.run('call.makeMethod');
     expect(engine.content().diagrams.at(-1)?.head).toEqual({ kind: 'method', text: 'scan' });
-    expect(blockOf(engine, 'n1')).toMatchObject({ target: { kind: 'local' }, args: 'port' });
+    expect(blockOf(engine, 'n2')).toMatchObject({ target: { kind: 'local' }, args: '' });
+    // `scan(port)` passes something, so it means another Method of that name (ADR-0068).
+    expect(blockOf(engine, 'n1')).toMatchObject({ target: { kind: 'named' }, args: 'port' });
     const readOnly = testEngine(withNamed());
     readOnly.session.setReadOnly(true);
     select(readOnly, 'n1');

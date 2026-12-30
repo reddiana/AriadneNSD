@@ -57,13 +57,6 @@ export const en = {
   'about.docsUrl': 'https://ariadnensd.com/about',
   'about.repository': 'GitHub repository',
   'whatsNew.title': "What's New in This Version",
-  'whatsNew.body':
-    '0.13.22 also shows messages at the top right of the canvas. A warning, such as a failed save, stays until you close it or the problem is solved, and no other message replaces it. Since 0.13.20, opening a document again, undoing or renaming before its save ended no longer leaves the screen and the saved document different. Since 0.13.16 you can clear what the app keeps in this browser, for shared computers, and the app says why a document that is too large or not valid does not open instead of hanging.\n' +
-    '- New in the File menu: Clear Data in This Browser… removes what you tick: recent files, backups of work that is not saved, preferences, and documents saved in this browser\n' +
-    '- New at the end of Recent Files: Clear Recent Files\n' +
-    '- A share link or pasted JSON that is too large to draw is not opened, and the app says so\n' +
-    '- A document with blocks nested more than 200 deep, or with an id, width or position that is too large, is not opened, and the app says why\n' +
-    '- A document with too many opened calls opens with all of them closed',
   'modal.close': 'Close',
   'contextMenu.label': 'Context menu',
   'contextMenu.insert': 'Insert block',

@@ -42,6 +42,7 @@ export type EditorHandle = Pick<
   | 'onStatus'
   | 'chromeState'
   | 'onChromeState'
+  | 'notify'
   | 'closeWarning'
   | 'documentSetting'
   | 'setDocumentSetting'

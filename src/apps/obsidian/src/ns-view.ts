@@ -323,7 +323,7 @@ export class NsDiagramView extends FileView {
     if (session?.file !== file) {
       return;
     }
-    const text = await this.app.vault.read(file);
+    const text = await session.store.readSettled();
     if (this.session !== session || text === session.store.lastText()) {
       return;
     }
@@ -333,7 +333,9 @@ export class NsDiagramView extends FileView {
       this.tellIfUnseen(session, said);
       return;
     }
-    session.handle.open({ store: session.store, text: text === '' ? null : text });
+    if (session.handle.open({ store: session.store, text: text === '' ? null : text })) {
+      session.store.shows(text);
+    }
   }
 
   /** `isLast`: the tab lets go of the file after this try. */

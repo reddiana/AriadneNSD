@@ -248,7 +248,7 @@ export function createBrowserDocuments(
     if (document === undefined) {
       return;
     }
-    const name = documentFileName(document.name, untitledName);
+    const name = documentFileName(document.name, untitledName());
     try {
       const saved = await saveToComputer(
         name,
@@ -316,7 +316,7 @@ export function createBrowserDocuments(
   function detachOpenDocument(editor: EditorHandle): void {
     const { key, name } = state.store;
     const snapshot = editor.snapshot();
-    state.store = deps.newStore(key, documentFileName(name, untitledName), { kind: 'none' });
+    state.store = deps.newStore(key, documentFileName(name, untitledName()), { kind: 'none' });
     state.lastRevision = -1;
     editor.open({ store: state.store, text: null, restored: snapshot });
   }
@@ -360,7 +360,7 @@ export function createBrowserDocuments(
     const entries = documents.map((document) => {
       const fileName = documentFileName(
         uniqueName(document.name, taken.map(baseName)),
-        untitledName,
+        untitledName(),
       );
       taken.push(fileName);
       return { name: fileName, text: document.text };

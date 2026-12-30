@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { coreVersion, locales } from '@ariadne-nsd/core';
 import { describe, expect, it } from 'vitest';
 
-import { uiMessage } from './ui/messages';
+import { whatsNewBody } from './ui/whats-new';
 import { editorVersion } from './version';
 
 const packageVersion = (path: string): string =>
@@ -23,7 +23,7 @@ describe('versions (ADR-0064)', () => {
     // A new web version must come with its own notes: the old text no longer names the version.
     const webVersion = packageVersion('../../../apps/web/package.json');
     for (const locale of locales) {
-      expect(uiMessage(locale, 'whatsNew.body').startsWith(webVersion), locale).toBe(true);
+      expect(whatsNewBody[locale].startsWith(webVersion), locale).toBe(true);
     }
   });
 });

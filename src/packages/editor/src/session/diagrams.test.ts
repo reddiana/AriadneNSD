@@ -138,12 +138,12 @@ describe('editing a header name (interaction rules "Event 헤더", "Method 헤�
     const engine = testEngine(sample());
     engine.select({ kind: 'head', diagram: 'd1' });
     engine.keys('Enter');
-    engine.session.commitEditing('sort');
+    engine.session.commitEditing('sort(xs)');
     expect(notice(engine)).toBe('reason.duplicateHeadName');
     expect(engine.session.state.editing).toMatchObject({
       field: { kind: 'head', diagram: 'd1' },
       initial: 'tick',
-      text: 'sort',
+      text: 'sort(xs)',
       isRejected: true,
     });
     expect(headText(engine, 'd1')).toBe('tick');
