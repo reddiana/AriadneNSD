@@ -4,6 +4,7 @@
 //   --open  아직 merge하지 않은 브랜치
 //   --name  merge한 브랜치. <커밋>은 merge 커밋
 //   --state "<회의실>=<상태>"  회의실의 이름 뒤에 붙인다(끝 · 답 기다림 · 진행)
+//   --skip  줄로 그리지 않고 "앞의 N커밋"에 접을 merge 커밋(답에 접었다고 적는다)
 //   --sync yes  브랜치가 도중에 main을 받은 곳도 그린다(길어져서 보통은 뺀다)
 // <이름>은 "회의실|한 일"("결함 묶음|BUG-58 · CI 도는 중"). 줄(색)은 회의실마다 하나이고, 한 일은 커밋에 적는다.
 import { execFileSync } from 'node:child_process';
@@ -26,6 +27,7 @@ let isSyncShown = false;
 const open = [];
 const names = new Map();
 const states = new Map();
+const skips = new Set();
 const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i += 2) {
   const [key, value] = [argv[i], argv[i + 1]];
@@ -33,6 +35,7 @@ for (let i = 0; i < argv.length; i += 2) {
   if (key === '--from') from = sha(value);
   else if (key === '--open') open.push(pair(value));
   else if (key === '--name') names.set(...pair(value));
+  else if (key === '--skip') skips.add(sha(value));
   else if (key === '--state') states.set(...value.split('='));
   else if (key === '--sync') isSyncShown = value === 'yes';
   else fail(`모르는 옵션 ${key}`);
@@ -100,7 +103,7 @@ const addBranch = (tip, before, label, isOpen) => {
 const merges = new Map();
 for (const id of main.slice(1)) {
   const { parents, subject } = commits.get(id);
-  if (parents.length < 2) continue;
+  if (parents.length < 2 || skips.has(id)) continue;
   const label = names.get(id);
   if (label === undefined) fail(`${id.slice(0, 7)} "${subject}"이 어느 회의실의 것인지 --name으로`);
   const branch = addBranch(parents[1], parents[0], label, false);
