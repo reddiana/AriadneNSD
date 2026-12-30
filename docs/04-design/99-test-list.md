@@ -18,15 +18,15 @@ status: 생성됨
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
 | [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 532 | - | 584 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 444 | - | 481 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 445 | - | 482 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 103 | 238 | - | 364 |
 | [[#5. 파일\|파일]] | 16 | 259 | 344 | - | 619 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 34 | 38 | - | 72 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 26 | - | 26 |
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 220 | - | 222 |
-| [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
+| [[#9. 성능\|성능]] | 2 | - | 16 | 5 | 23 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 467 | 1895 | 5 | 2455 |
+| 합계 | 88 | 467 | 1897 | 5 | 2457 |
 
 ## 읽는 법
 
@@ -1072,7 +1072,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 52개, 테스트 481개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 52개, 테스트 482개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1257,7 +1257,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ### [단위] `packages/editor/src/dom/comment-editing.test.ts`
 
-Comments on the canvas (R-BLK-17, R-LAY-12, study M128). Vitest + happy-dom · 테스트 9개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-17]], [[01-requirements#^r-lay|R-LAY-12]].
+Comments on the canvas (R-BLK-17, R-LAY-12, study M128). Vitest + happy-dom · 테스트 10개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-17]], [[01-requirements#^r-lay|R-LAY-12]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -1266,6 +1266,7 @@ Comments on the canvas (R-BLK-17, R-LAY-12, study M128). Vitest + happy-dom · �
 | T-4058 | the name and the comment of a header have a field each, one below the other | [[01-requirements#^r-blk\|R-BLK-17]] |
 | T-4059 | the comment of a diagram without a header selects the whole body, and a double click edits it | [[01-requirements#^r-blk\|R-BLK-17]] |
 | T-4060 | with comments off a balloon marks the block; under the pointer it shows the comment | [[01-requirements#^r-lay\|R-LAY-12]] |
+| T-4079 | the canvas has one drag label; the comment tip is not another | [[01-requirements#^r-lay\|R-LAY-12]] |
 | T-4068 | the balloon of an opened call shows its comment, and one inside it is not edited there | [[01-requirements#^r-lay\|R-LAY-12]] |
 | T-4069 | a Do-While and its first block have a balloon each, side by side | [[01-requirements#^r-lay\|R-LAY-12]] |
 | T-4072 | the balloon of a diagram is in its header, right of the name, or above the body | [[01-requirements#^r-lay\|R-LAY-12]] |
@@ -4644,7 +4645,7 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 
 ## 9. 성능
 
-렌더링과 파일 열기의 시간 예산(벤치마크), 기준 기기에서 사람이 AT-05를 측정하는 점검 모드(`?perf`) → [[03-quality-attribute-scenarios]]. 파일 5개, 테스트 22개.
+렌더링과 파일 열기의 시간 예산(벤치마크), 기준 기기에서 사람이 AT-05를 측정하는 점검 모드(`?perf`) → [[03-quality-attribute-scenarios]]. 파일 6개, 테스트 23개.
 
 ### [E2E] `apps/web/e2e/perf.spec.ts`
 
@@ -4656,6 +4657,16 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 | T-1148 | 점검 모드는 T-0007이 측정하는 것을 측정하고, 여기서는 100ms 안이다 | [[01-requirements#^at\|AT-05]] |
 
 ^t-apps-web-e2e-perf-spec-ts
+
+### [단위] `apps/web/src/perf/large-document.test.ts`
+
+. Vitest · 테스트 1개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-4078 | the large document that the time is measured with opens, in the current file format | [[01-requirements#^at\|AT-05]] |
+
+^t-apps-web-src-perf-large-document-test-ts
 
 ### [단위] `apps/web/src/perf/perf-ports.test.ts`
 

@@ -170,6 +170,12 @@ describe('comments on the canvas (M128)', () => {
     expect(tipOf(made).classList.contains('ans-is-hidden')).toBe(true);
   });
 
+  it('T-4079 · R-LAY-12: the canvas has one drag label; the comment tip is not another', () => {
+    const { canvas } = make(contentOf([noted(proc('a'), 'note')]));
+    expect(canvas.querySelectorAll('.ans-drag-label')).toHaveLength(1);
+    expect(canvas.querySelectorAll('.ans-comment-tip')).toHaveLength(1);
+  });
+
   it('T-4068 · R-LAY-12: the balloon of an opened call shows its comment, and one inside it is not edited there', () => {
     const inside: Block = {
       id: 'p',

@@ -121,7 +121,7 @@ export class CanvasView {
     this.dragLabel = createHtmlElement(document, 'div');
     this.dragLabel.className = 'ans-drag-label ans-is-hidden';
     this.commentTip = createHtmlElement(document, 'div');
-    this.commentTip.className = 'ans-drag-label ans-comment-tip ans-is-hidden';
+    this.commentTip.className = 'ans-comment-tip ans-is-hidden';
     this.stage.append(
       this.documentLayer,
       this.overlay,
