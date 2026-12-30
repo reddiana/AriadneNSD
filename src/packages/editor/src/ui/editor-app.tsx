@@ -24,21 +24,14 @@ import type {
 } from './engine-api';
 import type { ExamplesMode, WelcomeIntro } from './examples-modal';
 import { ExamplesModal } from './examples-modal';
+import { infoModals, placesModal, useFetched } from './fetched-modals';
 import { KeyHint } from './key-hint';
 import { MenuBar } from './menu-bar';
 import { PickerMenu } from './picker-menu';
 import type { PlacesHost, PlacesRequest } from './places-modal';
-import { PlacesModal } from './places-modal';
 import type { UiMessageKey } from './messages';
 import { uiMessage } from './messages';
-import {
-  AboutModal,
-  DialogModal,
-  DocumentSettingsModal,
-  PreferencesModal,
-  ShortcutsModal,
-  WhatsNewModal,
-} from './modals';
+import { DialogModal } from './modals';
 import { StatusBar } from './status-bar';
 import { chromeCss } from './styles';
 import { Toasts } from './toasts';
@@ -397,22 +390,46 @@ export function EditorApp({
     [handle, locale, formatMessage],
   );
 
+  // A question or the open · save window hides them until it is answered.
+  const shownOwn = dialog === null && placesRequest === null ? overlay : null;
+
+  /** The code of a modal could not be fetched (offline): it closes, and the user is told. */
+  const tellNotFetched = (): void => {
+    handle.notify('warning.windowNotLoaded', 'warning');
+  };
+  const isInfoShown = shownOwn !== null && shownOwn !== 'palette' && shownOwn !== 'examples';
+  const info = useFetched(infoModals, isInfoShown, () => {
+    closeOwn();
+    tellNotFetched();
+  });
+  const isPlacesShown = places !== undefined && placesRequest !== null;
+  const placesCode = useFetched(placesModal, isPlacesShown, () => {
+    places?.answer(null);
+    tellNotFetched();
+  });
+  // Saving must not wait for the network: the open · save modal is fetched as soon as the
+  // document can be edited. A failure is told when the modal is asked for.
+  const canSaveToPlaces = places !== undefined && viewMode === undefined;
+  useEffect(() => {
+    if (canSaveToPlaces) placesModal.load().catch(() => undefined);
+  }, [canSaveToPlaces]);
+
   function ownContent(): ReactElement | null {
-    switch (overlay) {
+    switch (shownOwn) {
       case null:
         return null;
       case 'palette':
         return <CommandPalette recent={recent} onClose={closeOwn} />;
       case 'shortcuts':
-        return <ShortcutsModal onClose={closeOwn} />;
+        return info && <info.ShortcutsModal onClose={closeOwn} />;
       case 'preferences':
-        return <PreferencesModal settings={settings} onClose={closeOwn} />;
+        return info && <info.PreferencesModal settings={settings} onClose={closeOwn} />;
       case 'documentSettings':
-        return <DocumentSettingsModal onClose={closeOwn} />;
+        return info && <info.DocumentSettingsModal onClose={closeOwn} />;
       case 'about':
-        return <AboutModal onClose={closeOwn} />;
+        return info && <info.AboutModal onClose={closeOwn} />;
       case 'whatsNew':
-        return <WhatsNewModal onClose={closeOwn} />;
+        return info && <info.WhatsNewModal onClose={closeOwn} />;
       case 'examples':
         return (
           <ExamplesModal
@@ -439,8 +456,6 @@ export function EditorApp({
     }
   }
 
-  // A question or the open · save window hides them until it is answered.
-  const shownOwn = dialog === null && placesRequest === null ? overlay : null;
   useOverlay(handle, shownOwn, shownOwn === 'examples' ? closeExamples : closeOwn);
   useOverlay(handle, places && placesRequest ? 'places' : null, () => places?.answer(null));
   useOverlay(handle, contextMenu && !viewMode ? 'contextMenu' : null, closeContextMenu);
@@ -484,7 +499,13 @@ export function EditorApp({
               if (event.target === event.currentTarget && !dialog) places.answer(null);
             }}
           >
-            <PlacesModal key={placesRequest.id} host={places} request={placesRequest} />
+            {placesCode && (
+              <placesCode.PlacesModal
+                key={placesRequest.id}
+                host={places}
+                request={placesRequest}
+              />
+            )}
           </div>
         )}
         {dialog && (
