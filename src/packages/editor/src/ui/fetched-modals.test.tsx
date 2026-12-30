@@ -165,6 +165,7 @@ describe('the context menu', () => {
     viewer.unmount();
     const editor = openEditor([proc('a')]);
     expect(code.load).toHaveBeenCalled();
+    editor.keys('j');
     editor.press('F10', { shiftKey: true });
     expect(editor.interaction()).toBe('popup contextMenu');
     expect(document.querySelector('.ans-context-menu')).toBeNull();
