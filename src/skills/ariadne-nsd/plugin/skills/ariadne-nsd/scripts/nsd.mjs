@@ -2057,6 +2057,8 @@ var catalog = {
 	en: {
 		"if.yes": "true",
 		"if.no": "false",
+		"if.yesTruth": "true",
+		"if.noTruth": "false",
 		"case.default": "default",
 		"head.event": "Event",
 		"head.method": "Method",
@@ -2071,6 +2073,8 @@ var catalog = {
 	ko: {
 		"if.yes": "참",
 		"if.no": "거짓",
+		"if.yesTruth": "참",
+		"if.noTruth": "거짓",
 		"case.default": "default",
 		"head.event": "Event",
 		"head.method": "Method",
@@ -2085,6 +2089,8 @@ var catalog = {
 	de: {
 		"if.yes": "ja",
 		"if.no": "nein",
+		"if.yesTruth": "wahr",
+		"if.noTruth": "falsch",
 		"case.default": "sonst",
 		"head.event": "Ereignis",
 		"head.method": "Methode",
@@ -2672,6 +2678,16 @@ var geometry = {
 	"space.kind-gap": 88,
 	"space.paper": 24
 };
+// ../../packages/core/src/layout/branch-label.ts
+/**
+* The fixed word of an If's branch without a label of its own. German Abitur materials write
+* `wahr` / `falsch` where the default is `ja` / `nein`, so a document may ask for the truth
+* values; in English and Korean the default already is the truth values.
+*/
+function ifBranchWord(locale, ifLabels, slot) {
+	if (ifLabels === void 0) return drawingMessage(locale, slot === "yes" ? "if.yes" : "if.no");
+	return drawingMessage(locale, slot === "yes" ? "if.yesTruth" : "if.noTruth");
+}
 // ../../packages/core/src/layout/call-text.ts
 /**
 * The parts of a call block's text. A local target's name is its Method header's text before the
@@ -3099,6 +3115,7 @@ function contextOf(doc) {
 	const diagrams = new Map(doc.content.diagrams.map((diagram) => [diagram.id, diagram]));
 	return {
 		locale: doc.content.settings.locale,
+		ifLabels: doc.content.settings.ifLabels,
 		shown: shownView(doc.view),
 		words: {
 			locale: doc.content.settings.locale,
@@ -3748,12 +3765,12 @@ function measureIf(context, block, at, insets, cap) {
 		owner: block.yes.id,
 		seq: block.yes.body,
 		insets: insetsOfColumn(insets, 0, 2),
-		label: block.yes.label ?? drawingMessage(context.locale, "if.yes")
+		label: block.yes.label ?? ifBranchWord(context.locale, context.ifLabels, "yes")
 	}, {
 		owner: block.no.id,
 		seq: block.no.body,
 		insets: insetsOfColumn(insets, 1, 2),
-		label: block.no.label ?? drawingMessage(context.locale, "if.no")
+		label: block.no.label ?? ifBranchWord(context.locale, context.ifLabels, "no")
 	}], at, cap);
 	const labels = [measured.labels[0] ?? "", measured.labels[1] ?? ""];
 	const branchWidths = [measured.widths[0] ?? 0, measured.widths[1] ?? 0];

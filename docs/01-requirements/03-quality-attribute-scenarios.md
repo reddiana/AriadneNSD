@@ -231,7 +231,7 @@ QA-03이 실행 환경 사이의 동일성이라면, 이 시나리오는 열기�
 
 - **아키텍처:** 편집기에는 기본 블록 글꼴 D2Coding 보통 굵기 하나를 번들한다. 한자를 뺀 문자(라틴 · 유럽 확장, 한글, 그리스, 키릴, 가나)를 포함하고, woff2로 약 328 KB다 → [[0034-default-block-font|ADR-0034]]. 웹은 이것을 문자 범위의 슬라이스 38개로 나눠 화면에 나온 문자의 슬라이스만 받는다 → [[0040-screen-font-slices|ADR-0040]]. 저장 파일에는 쓰인 문자만 추린 서브셋 글꼴을 포함한다. 서브셋이 300 KB 안에 드는지는 정하지 않음 → [[01-architecture#8. 위험과 검증이 필요한 사항]], [[02-layout]]
 - **테스트:** 번들 사이즈 체크(bundle size budget, 빌드 산출물과 골든 문서의 저장 결과 크기를 측정하고, 넘으면 실패). **실행할 때:** 모든 커밋
-- **테스트 ID:** [[99-test-list#^t-packages-editor-src-ui-fetched-modals-test-tsx|T-3990]], [[99-test-list#^t-packages-editor-src-ui-fetched-modals-test-tsx|T-3991]], [[99-test-list#^t-packages-editor-src-ui-fetched-modals-test-tsx|T-3992]], [[99-test-list#^t-packages-editor-src-ui-fetched-modals-test-tsx|T-3993]], [[99-test-list#^t-packages-editor-src-ui-fetched-modals-test-tsx|T-3994]], [[99-test-list#^t-packages-editor-src-ui-fetched-modals-test-tsx|T-3995]], [[99-test-list#^t-packages-core-node-golden-test-ts|T-0355]]. 테스트가 아닌 검사: 번들 사이즈 체크 `apps/web/scripts/check-size.mjs` (CI의 웹 빌드 뒤)
+- **테스트 ID:** [[99-test-list#^t-packages-editor-src-ui-fetched-modals-test-tsx|T-3990]], [[99-test-list#^t-packages-editor-src-ui-fetched-modals-test-tsx|T-3991]], [[99-test-list#^t-packages-editor-src-ui-fetched-modals-test-tsx|T-3992]], [[99-test-list#^t-packages-editor-src-ui-fetched-modals-test-tsx|T-3993]], [[99-test-list#^t-packages-editor-src-ui-fetched-modals-test-tsx|T-3994]], [[99-test-list#^t-packages-editor-src-ui-fetched-modals-test-tsx|T-3995]], [[99-test-list#^t-packages-editor-src-ui-fetched-modals-test-tsx|T-4063]], [[99-test-list#^t-packages-editor-src-ui-fetched-modals-test-tsx|T-4064]], [[99-test-list#^t-packages-core-node-golden-test-ts|T-0355]]. 테스트가 아닌 검사: 번들 사이즈 체크 `apps/web/scripts/check-size.mjs` (CI의 웹 빌드 뒤)
 
 ### QA-10 셸 확장성
 
@@ -249,7 +249,7 @@ AriadneNSD는 하나의 편집기를 여러 배포 대상에 제공합니다. �
 
 - **아키텍처:** 필요 인터페이스 `DocumentStore` · `SettingsStore`, 제공 인터페이스 `CommandRegistry` · `SettingsSchema`. 의존은 셸 → `editor` → `core` 한 방향 → [[01-architecture#4.2 editor와 셸의 인터페이스]], [[0031-shell-interfaces|ADR-0031]], [[0033-command-list-for-shells|ADR-0033]]
 - **테스트:** 정적 분석(의존 규칙 검사, 예: dependency-cruiser). `core`가 `editor`나 `apps/*`를 import하면, `editor`가 `apps/*`를 import하면 실패. 테스트 더블 셸(메모리 안의 `DocumentStore`)로 `editor`의 테스트를 실행한다. 새 셸을 붙인 PR에서 `packages/`의 변경을 검증한다. **실행할 때:** 모든 커밋
-- **테스트 ID:** `packages/editor/src/create-editor.test.ts`의 테스트 58개([[99-test-list#^t-packages-editor-src-create-editor-test-ts|T-1175]] ~ T-3540). 테스트가 아닌 검사: 의존 방향 검사 dependency-cruiser (`pnpm deps`)
+- **테스트 ID:** `packages/editor/src/create-editor.test.ts`의 테스트 59개([[99-test-list#^t-packages-editor-src-create-editor-test-ts|T-1175]] ~ T-3540). 테스트가 아닌 검사: 의존 방향 검사 dependency-cruiser (`pnpm deps`)
 - **알아 둘 것:** IDE 플러그인은 원본이 소스 코드라 예외일 수 있다 → [[01-architecture#7. 배포 구성]]
 
 ### QA-11 렌더링 백엔드 교체 용이성
