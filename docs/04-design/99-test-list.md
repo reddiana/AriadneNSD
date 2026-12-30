@@ -17,16 +17,16 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 524 | - | 576 |
-| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 419 | - | 456 |
-| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 102 | 235 | - | 360 |
-| [[#5. 파일\|파일]] | 16 | 258 | 330 | - | 604 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 532 | - | 584 |
+| [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 444 | - | 481 |
+| [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 102 | 238 | - | 363 |
+| [[#5. 파일\|파일]] | 16 | 258 | 344 | - | 618 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 34 | 38 | - | 72 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 26 | - | 26 |
-| [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 211 | - | 213 |
+| [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 219 | - | 221 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 465 | 1836 | 5 | 2394 |
+| 합계 | 88 | 465 | 1894 | 5 | 2452 |
 
 ## 읽는 법
 
@@ -79,7 +79,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 43개, 테스트 576개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 45개, 테스트 584개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -269,6 +269,20 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 
 ^t-packages-core-src-commands-clipboard-test-ts
 
+### [단위] `packages/core/src/commands/comment-survives.test.ts`
+
+A comment stays with its block or diagram through every command that rebuilds it (R-BLK-17, ADR-0069), and goes only with the block itself. Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-17]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-4033 | through Case to If and back, and through changes of its branches | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4034 | through every change of what a call calls | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4035 | a diagram keeps its comment through header, width and place, and pasted as a diagram; with only a comment it is not blank | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4036 | copied, moved, wrapped, unwrapped, extracted and inlined blocks keep theirs; the block that goes takes its own | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4037 | a block with only a comment is not an empty block: an insert goes beside it, and unwrapping keeps it | [[01-requirements#^r-blk\|R-BLK-17]], [[01-requirements#^r-edit\|R-EDIT-02]] |
+
+^t-packages-core-src-commands-comment-survives-test-ts
+
 ### [단위] `packages/core/src/commands/delete.test.ts`
 
 블록 삭제(deleteBlocks). Vitest · 테스트 6개.
@@ -360,6 +374,18 @@ editCall · setCallTarget · insertCall · newMethodAndCall · makeMethod. Vites
 | T-3582 | 처음 적은 인자만 빈 괄호의 자리를 대신하고, 이름이 비는 일은 없다 | [[defects#BUG-34\|BUG-34]], [[01-requirements#^r-blk\|R-BLK-08]] |
 
 ^t-packages-core-src-commands-diagram-test-ts
+
+### [단위] `packages/core/src/commands/edit-comment.test.ts`
+
+The command that edits a comment (R-BLK-17, 01-model 4.1). Vitest · 테스트 3개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-17]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-4030 | sets, changes and removes the comment of a block of any kind, nested ones too, and nothing else | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4031 | sets and removes the comment of a diagram; line breaks become \\n | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4032 | the same comment changes nothing, and a branch, a fold region or no node is refused | [[01-requirements#^r-blk\|R-BLK-17]] |
+
+^t-packages-core-src-commands-edit-comment-test-ts
 
 ### [단위] `packages/core/src/commands/edit-text.test.ts`
 
@@ -1046,7 +1072,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 
 ## 3. 키 · 마우스 · 선택
 
-키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 50개, 테스트 456개.
+키가 어느 명령으로 가는지, 이동과 선택, 두 키 조합의 힌트, 클릭 · 드래그가 어느 블록을 가리키는지, 선택 테두리와 캔버스의 포커스 → [[08-keymap]], [[02-interaction-rules]]. 파일 52개, 테스트 481개.
 
 ### [E2E] `apps/web/e2e/canvas.spec.ts`
 
@@ -1177,7 +1203,7 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-0615 | `Shift`+`Enter`는 줄바꿈이고, IME 조합을 끝내는 `Enter`는 편집 완료가 아니다 | - |
 | T-0616 | 편집기에서 친 키는 캔버스로 전달되지 않는다 | - |
 | T-0617 | 텍스트를 입력하는 중의 `F1`은 편집을 완료하고 커맨드 팔레트를 연다 | - |
-| T-0618 | 호출 블록이 아닌 블록의 편집기에서 `Tab`은 편집기에 머문다 | - |
+| T-0618 | Tab stays in the editor: it goes to the comment of the block | - |
 | T-0619 | 편집기 안의 누름은 편집기 안에 머문다 | - |
 | T-0620 | 텍스트를 입력하는 동안 편집기는 적어도 그 입력란만큼 높다 | - |
 | T-0621 | IME 조합 중의 `Tab`은 입력란을 바꾸지 않는다 | - |
@@ -1228,6 +1254,24 @@ For 블록은 없다(ADR-0057). Vitest + happy-dom · 테스트 1개.
 | T-0647 | 보기 전용에서는 툴바의 드래그가 시작되지 않고, 상태 표시줄이 이유를 알린다 | - |
 
 ^t-packages-editor-src-dom-canvas-view-test-ts
+
+### [단위] `packages/editor/src/dom/comment-editing.test.ts`
+
+Comments on the canvas (R-BLK-17, R-LAY-12, study M128). Vitest + happy-dom · 테스트 9개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-17]], [[01-requirements#^r-lay|R-LAY-12]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-4056 | a double click on the comment edits it, below it the text | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4057 | the field of a comment lies over its lines, and the field of the text below them | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4058 | the name and the comment of a header have a field each, one below the other | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4059 | the comment of a diagram without a header selects the whole body, and a double click edits it | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4060 | with comments off a balloon marks the block; under the pointer it shows the comment | [[01-requirements#^r-lay\|R-LAY-12]] |
+| T-4068 | the balloon of an opened call shows its comment, and one inside it is not edited there | [[01-requirements#^r-lay\|R-LAY-12]] |
+| T-4069 | a Do-While and its first block have a balloon each, side by side | [[01-requirements#^r-lay\|R-LAY-12]] |
+| T-4072 | the balloon of a diagram is in its header, right of the name, or above the body | [[01-requirements#^r-lay\|R-LAY-12]] |
+| T-4061 | the field of an empty comment says what it is | [[01-requirements#^r-blk\|R-BLK-17]] |
+
+^t-packages-editor-src-dom-comment-editing-test-ts
 
 ### [단위] `packages/editor/src/dom/crisp-lines.test.ts`
 
@@ -1738,6 +1782,31 @@ fieldPlace: 블록 텍스트 한 줄보다 낮은 줄. Vitest · 테스트 3개.
 
 ^t-packages-editor-src-session-after-test-ts
 
+### [단위] `packages/editor/src/session/comments.test.ts`
+
+Comments in the editor (R-BLK-17, R-LAY-12, study M128). Vitest · 테스트 16개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-17]], [[01-requirements#^r-lay|R-LAY-12]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-4045 | gc and Shift+F2 open the comment of the block; typing sets it in one undo step | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4046 | an empty comment goes away, and one left empty changes nothing | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4047 | a comment being added has its line at once, and gives it back when left empty | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4048 | M128 Q2: Tab goes from the text to the comment and back, and both are one undo step | - |
+| T-4049 | M128 Q2: Tab goes through the fields of a call block, then to its comment | - |
+| T-4050 | a header gives its diagram the comment; without a header the whole body does | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4051 | branches, fold regions and a part of the blocks refuse with their own words | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4052 | the command takes comments out of the drawing and back, each an undo step | [[01-requirements#^r-lay\|R-LAY-12]] |
+| T-4053 | M128: editing a comment while they are off shows them again and says so, in one undo step | - |
+| T-4067 | M128 Q2: Tab from a text to its comment while they are off is one undo step too | - |
+| T-4054 | comments go on and off while view only, and are not edited | [[01-requirements#^r-lay\|R-LAY-12]] |
+| T-4073 | they become the comment of the block when the field closes, in one undo step | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4074 | the mark of the language works like //, and a mark alone or in a line does not | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4075 | comment lines that were in the text already stay there when other lines change | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4076 | while typing nothing moves; with comments off they are shown again in the same step | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4055 | copied text has the comment above its block, behind the mark of the language | [[01-requirements#^r-blk\|R-BLK-17]] |
+
+^t-packages-editor-src-session-comments-test-ts
+
 ### [단위] `packages/editor/src/session/diagram-keys.test.ts`
 
 포인터 없이 바꾸는 다이어그램의 폭과 위치(UX UM2, 시안 M121). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[ux-decisions|UX UM2]].
@@ -1956,7 +2025,7 @@ UX K3: 키 힌트는 선택 바로 아래에 간다. Vitest · 테스트 4개. �
 
 ## 4. 메뉴 · 화면 · 시작
 
-메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 43개, 테스트 360개.
+메뉴와 툴바, 화면 언어와 메시지 카탈로그, 예제와 알고리즘 갤러리, 튜토리얼, 개인정보 처리방침, 버전 번호, 페이지가 뜨는 과정, 휴대폰 화면 → [[10-screen-layout]], [[06-web]]. 파일 43개, 테스트 363개.
 
 ### [E2E] `apps/web/e2e/boot.spec.ts`
 
@@ -2584,16 +2653,19 @@ commandViewSource. Vitest · 테스트 3개.
 
 ### [단위] `packages/editor/src/ui/fetched-modals.test.tsx`
 
-열 때 코드를 받는 모달(ADR-0061). Vitest + happy-dom · 테스트 6개.
+열 때 코드를 받는 모달(ADR-0061). Vitest + happy-dom · 테스트 9개.
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-3990 | 한 번만 받아 두고, 받지 못했으면 다음에 다시 받는다 | [[03-quality-attribute-scenarios#1. 목록\|QA-09]] |
+| T-4070 | draws again when the code came between drawing and the effect | [[03-quality-attribute-scenarios#1. 목록\|QA-09]] |
 | T-3991 | 코드가 오면 모달이 열리고, 열기 전에는 아무것도 받지 않는다 | [[03-quality-attribute-scenarios#1. 목록\|QA-09]] |
 | T-3992 | 코드를 받지 못하면 모달을 닫고 알린다 | [[03-quality-attribute-scenarios#1. 목록\|QA-09]] |
 | T-3993 | 받는 동안 다이어그램에서 `Esc`를 누르면 그만두고, 모달이 나중에 열리지 않는다 | [[03-quality-attribute-scenarios#1. 목록\|QA-09]] |
 | T-3994 | 문서를 편집할 수 있게 되면 바로 받고, 보기만 할 때는 받지 않는다 | [[03-quality-attribute-scenarios#1. 목록\|QA-09]], [[01-requirements#^r-web\|R-WEB-09]] |
 | T-3995 | 코드를 받지 못하면 "닫음"으로 답하고 알린다 | [[03-quality-attribute-scenarios#1. 목록\|QA-09]], [[01-requirements#^r-web\|R-WEB-09]] |
+| T-4063 | is fetched as soon as the document can be edited, not for a viewer; asked for before that, it opens when it comes | [[03-quality-attribute-scenarios#1. 목록\|QA-09]] |
+| T-4064 | gives the keys back and says so when it cannot be fetched | [[03-quality-attribute-scenarios#1. 목록\|QA-09]] |
 
 ^t-packages-editor-src-ui-fetched-modals-test-tsx
 
@@ -2707,7 +2779,7 @@ commandViewSource. Vitest · 테스트 3개.
 
 ## 5. 파일
 
-파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 59개, 테스트 604개.
+파일 형식(모델이 든 SVG)의 쓰기 · 읽기 · 왕복, 손상된 파일, 편집기와 셸의 약속, 웹의 저장 · 열기 · 내려받기, 로컬 백업, 탭 잠금, 최근 파일, PNG · SVG · PDF 내보내기와 인쇄, 공유 링크와 보기 모드, 다른 AI를 위한 안내서와 모델의 JSON Schema → [[01-file-format]], [[06-web]]. 파일 61개, 테스트 618개.
 
 ### [E2E] `apps/web/e2e/export.spec.ts`
 
@@ -3267,12 +3339,13 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 
 ### [단위] `apps/web/src/files/share-link.test.ts`
 
-공유 링크의 형식 (R-WEB-05, ADR-0043). Vitest · 테스트 17개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-05]].
+공유 링크의 형식 (R-WEB-05, ADR-0043). Vitest · 테스트 18개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-05]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-0910 | deflate-raw로 꾸린 링크에서 적은 이름과 모델을 그대로 읽어 낸다 | - |
 | T-2554 | ADR-0057: 형식 버전 1로 만든 링크(For 블록이 든)도 열리며, While이 된다 | - |
+| T-4062 | a link made by any earlier version of the format still opens, with comments shown | [[01-requirements#^r-web\|R-WEB-05]], [[01-requirements#^r-fmt\|R-FMT-02]] |
 | T-0911 | CompressionStream이 없으면 JSON을 압축하지 않고 기록하고, 그것도 다시 읽는다 | - |
 | T-0912 | 압축한 링크가 압축하지 않은 것보다 짧고, 라틴 문자가 아닌 문자도 지킨다 | - |
 | T-0913 | 다른 버전의 공유 링크와 공유 링크가 아닌 fragment를 가린다 | - |
@@ -3536,13 +3609,14 @@ Structorizer 파일을 가져온 뒤의 안내(R-EXP-05). Vitest · 테스트 3�
 
 ### [단위] `packages/core/node/model-schema.test.ts`
 
-다른 AI와 에이전트를 위해 `/model.schema.json`에 두는 모델 JSON의 JSON Schema(R-WEB-10, UX LG3). Vitest · 테스트 4개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-10]], [[ux-decisions|UX LG3]].
+다른 AI와 에이전트를 위해 `/model.schema.json`에 두는 모델 JSON의 JSON Schema(R-WEB-10, UX LG3). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[01-requirements#^r-web|R-WEB-10]], [[ux-decisions|UX LG3]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-1141 | 골든 파일의 모델은 모두 파서를 통과하듯 스키마도 통과한다 | [[01-requirements#^r-web\|R-WEB-10]], [[ux-decisions\|UX LG3]] |
 | T-1142 | 스키마의 값 목록은 core의 목록과 같고 순서도 같다 | [[01-requirements#^r-web\|R-WEB-10]], [[ux-decisions\|UX LG3]] |
 | T-1143 | 파서가 거절하는 모양은 스키마도 거절한다 | [[01-requirements#^r-web\|R-WEB-10]], [[ux-decisions\|UX LG3]] |
+| T-4044 | takes a comment on a block of every kind and on a diagram, and refuses an empty one or one elsewhere, as the parser does | [[01-requirements#^r-web\|R-WEB-10]], [[01-requirements#^r-blk\|R-BLK-17]] |
 | T-1171 | 스키마가 보지 못하는 규칙(02-model-schema 3장)을 어긴 모델은 스키마를 통과하고 파서는 거절한다. 거꾸로 뒤의 판의 테마 이름은 파서가 받고 스키마는 거절한다 | [[01-requirements#^r-web\|R-WEB-10]], [[ux-decisions\|UX LG3]] |
 
 ^t-packages-core-node-model-schema-test-ts
@@ -3607,6 +3681,20 @@ Structorizer의 쉼표 텍스트. 속성 기반 (fast-check) · 테스트 7개.
 
 ^t-packages-core-src-format-comma-text-test-ts
 
+### [단위] `packages/core/src/format/comment.test.ts`
+
+Comments of blocks and diagrams in the model file. Vitest · 테스트 5개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-4020 | a file of every older version opens with comments shown and none written | [[01-requirements#^r-fmt\|R-FMT-02]], [[01-requirements#^r-lay\|R-LAY-12]] |
+| T-4021 | opening and saving a version 5 file changes the version and adds view.comments, nothing else | [[01-requirements#^r-fmt\|R-FMT-02]] |
+| T-4022 | the migration from version 5 to 6 leaves a broken view for the reader to refuse | [[01-requirements#^r-fmt\|R-FMT-06]] |
+| T-4023 | a comment of every block kind and of a diagram is read, and written after the kind and the header | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4024 | an empty comment, a comment of another type or in another place, and a view without comments are refused as damaged | [[01-requirements#^r-fmt\|R-FMT-06]] |
+
+^t-packages-core-src-format-comment-test-ts
+
 ### [단위] `packages/core/src/format/diagram-position.test.ts`
 
 모델 파일의 다이어그램 자리. Vitest · 테스트 4개.
@@ -3659,6 +3747,20 @@ Structorizer의 쉼표 텍스트. 속성 기반 (fast-check) · 테스트 7개.
 | T-0413 | 01-file-format 3.3: 파일에서 지켜 둔 지원하지 않는 textKind를 다시 쓴다 | - |
 
 ^t-packages-core-src-format-model-json-test-ts
+
+### [단위] `packages/core/src/format/nsd-comment.test.ts`
+
+Comments in Structorizer `.nsd` files (R-EXP-05, R-BLK-17, ADR-0069). Vitest · 테스트 5개. 파일 전체가 확인하는 것: [[01-requirements#^r-exp|R-EXP-05]], [[01-requirements#^r-blk|R-BLK-17]].
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-4025 | reads a comment as the text is read: one line, several lines, commas and quotes | [[01-requirements#^r-exp\|R-EXP-05]], [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4026 | a comment of every kind of block comes back from the file it is written to | [[01-requirements#^r-exp\|R-EXP-05]], [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4027 | the comment of the root is the comment of the diagram, both ways | [[01-requirements#^r-exp\|R-EXP-05]], [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4028 | a Try with several catches is nested, and its comment is on the outermost | [[01-requirements#^r-exp\|R-EXP-05]], [[01-requirements#^r-blk\|R-BLK-16]] |
+| T-4029 | an element that becomes another kind of block, or has no text, keeps its comment | [[01-requirements#^r-exp\|R-EXP-05]], [[01-requirements#^r-blk\|R-BLK-17]] |
+
+^t-packages-core-src-format-nsd-comment-test-ts
 
 ### [단위] `packages/core/src/format/nsd-read.test.ts`
 
@@ -3718,7 +3820,7 @@ Structorizer .nsd 파일 쓰기 · .nsd 파일을 쓰고 다시 읽기. Vitest �
 
 ### [단위] `packages/core/src/format/parse-model.test.ts`
 
-모델 JSON 읽기 · 문서 설정의 그림 문구의 언어(ADR-0041) · 텍스트를 외곽선으로 저장하는 설정(R-FMT-10). Vitest · 테스트 18개. 파일 전체가 확인하는 것: [[01-requirements#^r-fmt|R-FMT-10]].
+model JSON parsing · the drawing language in the settings (ADR-0041) · the words on the branches of an If (settings.ifLabels) · text as outlines setting (R-FMT-10). Vitest · 테스트 20개. 파일 전체가 확인하는 것: [[01-requirements#^r-fmt|R-FMT-10]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
@@ -3737,6 +3839,8 @@ Structorizer .nsd 파일 쓰기 · .nsd 파일을 쓰고 다시 읽기. Vitest �
 | T-0822 | 그림 문구의 언어가 없는 파일은 연 사람의 화면 언어로 읽고, 다음에 저장할 때 그 값을 기록한다 | - |
 | T-0823 | 01-file-format 3.3: 지원하지 않는 그림 문구의 언어는 연 사람의 화면 언어로 그리고, 받은 값을 그대로 다시 기록한다 | - |
 | T-0824 | 그림 문구의 언어가 문자열이 아니면 깨진 파일이다 | - |
+| T-4065 | reads "wahr-falsch" and writes it back after the drawing language; without it the key is left out | - |
+| T-4066 | any other value is a damaged file | - |
 | T-1022 | true는 켬, false나 키 없음은 끔으로 읽는다 | - |
 | T-1023 | true · false가 아닌 값은 받지 않는다 | - |
 | T-1024 | 켰을 때만 그림 문구의 언어 다음에 키를 기록한다 | - |
@@ -4105,7 +4209,7 @@ Anthropic Directory용 가벼운 skill(lite/, 플러그인 ariadne-nsd-lite). Di
 
 ## 8. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 22개, 테스트 213개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 23개, 테스트 221개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -4155,6 +4259,23 @@ Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. V
 | T-2896 | branchLabelBox는 catch 띠의 labelBox, If나 Case의 라벨 줄, 라벨 없는 분기의 띠 부분, 또는 null을 돌려준다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-core-src-layout-branch-label-test-ts
+
+### [단위] `packages/core/src/layout/comment.test.ts`
+
+Layout and drawing of comments. Vitest · 테스트 8개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-4038 | the box of a block of every kind includes the comment, and its own shape is below it as it would be without | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4039 | with comments off the picture is the same as without comments, and the layout says whose are not drawn | [[01-requirements#^r-lay\|R-LAY-12]] |
+| T-4040 | in a diagram with a set width the comments wrap inside their block | [[01-requirements#^r-lay\|R-LAY-11]] |
+| T-4041 | a Do-While, a Try stretched by the branch beside it, and an opened call have the comment on top | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4077 | every drawn line starts with the comment mark of the language of block text | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4071 | a comment wider than an opened call leaves the same room on both sides | [[01-requirements#^r-blk\|R-BLK-17]] |
+| T-4042 | the comment of a diagram is under its header in both styles, and above the body without a header | [[01-requirements#^r-blk\|R-BLK-17]], [[01-requirements#^r-lay\|R-LAY-10]] |
+| T-4043 | a page break never comes between a comment and its block, nor through a comment | [[01-requirements#^r-exp\|R-EXP-03]], [[01-requirements#^r-blk\|R-BLK-17]] |
+
+^t-packages-core-src-layout-comment-test-ts
 
 ### [단위] `packages/core/src/layout/diagram-position.test.ts`
 
