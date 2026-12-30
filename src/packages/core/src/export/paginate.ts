@@ -97,7 +97,7 @@ function paginateAs(
     orientation === 'portrait' ? [paper.width, paper.height] : [paper.height, paper.width];
   const areaWidth = (pageWidth - 2 * pageMargin) / pointsPerPixel;
   const areaHeight = (pageHeight - 2 * pageMargin) / pointsPerPixel;
-  const leaves = layout.nodes.map(leafBox);
+  const leaves = layout.nodes.flatMap(leafBoxes);
   const columns = cuts(
     layout.width,
     areaWidth,
@@ -150,11 +150,31 @@ function paginateAs(
 }
 
 /**
- * The box a cut must not go through: a block that holds text (a process or call block, the
+ * The boxes a cut must not go through: the part of a node that holds its text (`leafBox`), with
+ * the comment above it. A Do-While's comment is at its top and its condition at the bottom, so
+ * they are two.
+ */
+function leafBoxes(node: LayoutNode): ReadonlyArray<Box> {
+  if (node.kind === 'diagramComment') {
+    return [node.comment.box];
+  }
+  const leaf = leafBox(node);
+  // The header's box holds the comment of a diagram.
+  const comment = node.kind !== 'diagramHead' && 'comment' in node ? node.comment?.box : undefined;
+  if (comment === undefined) {
+    return [leaf];
+  }
+  return comment.y + comment.height === leaf.y
+    ? [{ ...leaf, y: comment.y, height: comment.height + leaf.height }]
+    : [comment, leaf];
+}
+
+/**
+ * The box of a node that holds its text: a block that holds text (a process or call block, the
  * header of a control block, a diagram header, a folded row or fold region, the band of a fold
  * region or an opened call). A control block's sides may be cut.
  */
-function leafBox(node: LayoutNode): Box {
+function leafBox(node: Exclude<LayoutNode, { kind: 'diagramComment' }>): Box {
   switch (node.kind) {
     case 'process':
     case 'exit':

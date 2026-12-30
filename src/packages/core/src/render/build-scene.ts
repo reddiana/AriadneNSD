@@ -5,7 +5,14 @@ import { blockFont } from '@ariadne-nsd/fonts';
 import { geometry } from '../layout/geometry';
 import { foldedDotsRoom } from '../layout/layout';
 import { centeredTextAt } from '../layout/text-place';
-import type { Box, BranchLabel, LayoutNode, LayoutResult, PlacedText } from '../layout/types';
+import type {
+  Box,
+  BranchLabel,
+  LayoutNode,
+  LayoutResult,
+  PlacedComment,
+  PlacedText,
+} from '../layout/types';
 import type { Id, TextKind } from '../model/types';
 import { fontSizes, lineHeight } from '../text/measure-text';
 import type { TokenKind } from '../text/syntax';
@@ -43,6 +50,7 @@ const foldEdge = geometry['size.fold-edge'];
 const foldIconRoom = geometry['size.fold-icon-room'];
 const exitWedge = geometry['size.exit-wedge'];
 const parallelBand = geometry['size.parallel-band'];
+const commentTop = geometry['size.comment-top'];
 
 /**
  * Builds the scene of a laid-out document with a theme. All color and shape decisions are made
@@ -108,7 +116,7 @@ function paint(ctx: Painter, node: LayoutNode): void {
   const colors = ctx.colors;
   switch (node.kind) {
     case 'process':
-      rect(ctx, node.id, node.box, colors['block.process']);
+      blockRect(ctx, node, node.box, colors['block.process']);
       blockText(
         ctx,
         node.id,
@@ -124,6 +132,9 @@ function paint(ctx: Painter, node: LayoutNode): void {
     case 'diagramHead':
       diagramHead(ctx, node);
       return;
+    case 'diagramComment':
+      commentText(ctx, node.id, node.comment, node.comment.box.x, node.comment.box.y);
+      return;
     case 'missingDefault':
       rect(ctx, node.caseId, node.box, colors['block.process']);
       emptyMark(ctx, node.caseId, node.box);
@@ -132,7 +143,7 @@ function paint(ctx: Painter, node: LayoutNode): void {
       call(ctx, node);
       return;
     case 'loop':
-      rect(ctx, node.id, node.box, colors['block.loop']);
+      blockRect(ctx, node, node.box, colors['block.loop']);
       blockText(
         ctx,
         node.id,
@@ -144,7 +155,7 @@ function paint(ctx: Painter, node: LayoutNode): void {
       return;
     case 'endless':
       // The body is painted over the inside; the strips stay (UX EL1).
-      rect(ctx, node.id, node.box, colors['block.loop']);
+      blockRect(ctx, node, node.box, colors['block.loop']);
       return;
     case 'try':
       tryBlock(ctx, node);
@@ -182,7 +193,7 @@ function paint(ctx: Painter, node: LayoutNode): void {
  * words `try`, `catch` and `finally` are bold and always English; a catch's label is regular.
  */
 function tryBlock(ctx: Painter, node: Extract<LayoutNode, { kind: 'try' }>): void {
-  rect(ctx, node.id, node.box, ctx.colors['block.try']);
+  blockRect(ctx, node, node.box, ctx.colors['block.try']);
   for (const item of node.bands) {
     const label = item.label.lines[0] ?? '';
     const runs: TextRun[] = [
@@ -321,6 +332,11 @@ function foldFrame(ctx: Painter, node: Extract<LayoutNode, { kind: 'foldFrame' }
 function peek(ctx: Painter, node: Extract<LayoutNode, { kind: 'peek' }>): void {
   const colors = ctx.colors;
   const { box, band: bandBox } = node;
+  if (node.comment !== undefined) {
+    // The comment is the call block's, so it stays above the frame, in the call's own color.
+    rect(ctx, node.id, node.comment.box, colors['block.call']);
+    commentText(ctx, node.id, node.comment, box.x + padX, node.comment.box.y + commentTop);
+  }
   ctx.elements.push({
     kind: 'rect',
     blockId: node.id,
@@ -401,6 +417,9 @@ function diagramHead(ctx: Painter, node: Extract<LayoutNode, { kind: 'diagramHea
         halo: null,
       });
     });
+    if (node.comment !== undefined) {
+      commentText(ctx, node.id, node.comment, x, node.comment.box.y);
+    }
     polyline(ctx, node.id, [
       [x, y + h],
       [x + w, y + h],
@@ -434,6 +453,9 @@ function diagramHead(ctx: Painter, node: Extract<LayoutNode, { kind: 'diagramHea
     top + padY,
     colors['text.primary'],
   );
+  if (node.comment !== undefined) {
+    commentText(ctx, node.id, node.comment, x + padX, node.comment.box.y);
+  }
 }
 
 /** The Event hat: a bump `min(size.hat-w, 45%)` wide on the left, then the flat top. */
@@ -451,14 +473,15 @@ function hatSegments(x: number, y: number, w: number, h: number, top: number): P
 function call(ctx: Painter, node: Extract<LayoutNode, { kind: 'call' }>): void {
   const colors = ctx.colors;
   const { box } = node;
-  rect(ctx, node.id, box, colors['block.call']);
+  blockRect(ctx, node, box, colors['block.call'], padX + callBar);
+  const top = node.comment?.box.y ?? box.y;
   // The double bars of the NS diagram call symbol.
   for (const x of [box.x + callBar, box.x + box.width - callBar]) {
     ctx.elements.push({
       kind: 'polyline',
       blockId: node.id,
       points: [
-        [x, box.y],
+        [x, top],
         [x, box.y + box.height],
       ],
       stroke: colors['line.structure'],
@@ -495,7 +518,7 @@ function call(ctx: Painter, node: Extract<LayoutNode, { kind: 'call' }>): void {
 /** An exit block (UX XB1): the box, a wedge whose tip is on the left edge, the text after it. */
 function exit(ctx: Painter, node: Extract<LayoutNode, { kind: 'exit' }>): void {
   const { box } = node;
-  rect(ctx, node.id, box, ctx.colors['block.process']);
+  blockRect(ctx, node, box, ctx.colors['block.process']);
   const wedge = Math.min(exitWedge, box.width);
   polyline(ctx, node.id, [
     [box.x + wedge, box.y],
@@ -518,7 +541,7 @@ function exit(ctx: Painter, node: Extract<LayoutNode, { kind: 'exit' }>): void {
  */
 function parallel(ctx: Painter, node: Extract<LayoutNode, { kind: 'parallel' }>): void {
   const { box, top, bottom } = node;
-  rect(ctx, node.id, box, ctx.colors['block.loop']);
+  blockRect(ctx, node, box, ctx.colors['block.loop']);
   const cut = Math.min(parallelBand, box.width / 2);
   const right = box.x + box.width;
   const end = box.y + box.height;
@@ -560,7 +583,7 @@ function parallel(ctx: Painter, node: Extract<LayoutNode, { kind: 'parallel' }>)
 function ifHead(ctx: Painter, node: Extract<LayoutNode, { kind: 'if' }>): void {
   const colors = ctx.colors;
   const { head } = node;
-  rect(ctx, node.id, head, colors['block.branch']);
+  blockRect(ctx, node, head, colors['block.branch']);
   polyline(ctx, node.id, [
     [head.x, head.y],
     [node.splitX, head.y + head.height],
@@ -576,7 +599,7 @@ function caseHead(ctx: Painter, node: Extract<LayoutNode, { kind: 'case' }>): vo
   const { head, columns } = node;
   const defaultX = columns[columns.length - 1]?.label.column.x ?? head.x;
   const bottom = head.y + head.height;
-  rect(ctx, node.id, head, colors['block.branch']);
+  blockRect(ctx, node, head, colors['block.branch']);
   if (defaultX === head.x) {
     // Only a default: the long diagonal has no length, so only the short one is drawn (UX CD2).
     polyline(ctx, node.id, [
@@ -702,6 +725,54 @@ function emptyMark(ctx: Painter, blockId: Id, box: Box): void {
       isRoundCap: true,
     },
   );
+}
+
+/**
+ * The filled box of a block's shape, or of its header. With a comment the box starts at the
+ * comment's top, so no line runs between the comment and the shape below it (ADR-0069).
+ */
+function blockRect(
+  ctx: Painter,
+  node: { readonly id: Id; readonly comment?: PlacedComment },
+  box: Box,
+  fill: string,
+  textX: number = padX,
+): void {
+  const { comment } = node;
+  if (comment === undefined) {
+    rect(ctx, node.id, box, fill);
+    return;
+  }
+  const top = comment.box.y;
+  // A Do-While's header is at the bottom, but its box is the whole block, so this holds for it too.
+  rect(ctx, node.id, { ...box, y: top, height: box.y + box.height - top }, fill);
+  commentText(ctx, node.id, comment, box.x + textX, top + commentTop);
+}
+
+/** The lines of a comment: slanted, in the color of comments, not highlighted (ADR-0069). */
+function commentText(
+  ctx: Painter,
+  blockId: Id,
+  comment: PlacedComment,
+  x: number,
+  top: number,
+): void {
+  comment.text.lines.forEach((text, index) => {
+    if (text === '') {
+      return;
+    }
+    ctx.elements.push({
+      kind: 'text',
+      blockId,
+      x,
+      y: baseline(top, index),
+      anchor: 'start',
+      fontSize: fontSizes.body,
+      fill: ctx.colors['syntax.comment'],
+      runs: [{ text, weight: 400, isItalic: true }],
+      halo: null,
+    });
+  });
 }
 
 function rect(ctx: Painter, blockId: Id, box: Box, fill: string): void {

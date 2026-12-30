@@ -25,6 +25,10 @@ function textSize(text: string | undefined): number {
 
 /** A block's own size: itself and the text drawn in it, without the blocks inside. */
 function ownSize(block: Block, heads: Heads): number {
+  return shapeSize(block, heads) + textSize(block.comment);
+}
+
+function shapeSize(block: Block, heads: Heads): number {
   if (block.kind === 'call') {
     const { target } = block;
     const name = target.kind === 'local' ? heads.get(target.diagram)?.head?.text : target.name;
@@ -59,7 +63,12 @@ function headsOf(content: Content): Heads {
 export function contentSize(content: Content): number {
   const heads = headsOf(content);
   return content.diagrams.reduce(
-    (size, diagram) => size + 1 + textSize(diagram.head?.text) + seqSize(diagram.body, heads),
+    (size, diagram) =>
+      size +
+      1 +
+      textSize(diagram.head?.text) +
+      textSize(diagram.comment) +
+      seqSize(diagram.body, heads),
     0,
   );
 }

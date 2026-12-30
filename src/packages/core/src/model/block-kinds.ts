@@ -101,9 +101,12 @@ export function emptyBlock(ids: BlockIds): Process {
   return { id: ids.next('block'), kind: 'process', text: '' };
 }
 
-/** Whether a block is an empty block: a process block with no text (01-model 1.4). */
+/**
+ * Whether a block is an empty block: a process block with no text and no comment (01-model 1.4).
+ * An empty block gives way to what is put on it, so one with a comment is not empty.
+ */
 export function isEmptyBlock(block: Block): boolean {
-  return block.kind === 'process' && block.text === '';
+  return block.kind === 'process' && block.text === '' && block.comment === undefined;
 }
 
 /** A sequence of one new empty block. */

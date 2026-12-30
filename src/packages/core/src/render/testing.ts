@@ -88,7 +88,7 @@ export const docOf = (...blocks: Block[]): Doc => ({
     settings: { textKind: 'plain', theme: 'default', headStyle: 'shape', locale: 'en' },
     diagrams: [{ id: 'd1', head: null, body: seq(...blocks) }],
   },
-  view: { folded: [], opened: [], bands: true, resultSymbol: '←' },
+  view: { folded: [], opened: [], bands: true, comments: true, resultSymbol: '←' },
 });
 
 /** The document with its drawing language `settings.locale` set to `locale` (ADR-0041). */

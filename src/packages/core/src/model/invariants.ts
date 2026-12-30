@@ -142,6 +142,7 @@ function isBlank(diagram: Diagram): boolean {
   const [only] = diagram.body.blocks;
   return (
     diagram.head === null &&
+    diagram.comment === undefined &&
     diagram.body.blocks.length === 1 &&
     only !== undefined &&
     isEmptyBlock(only)

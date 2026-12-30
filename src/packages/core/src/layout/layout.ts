@@ -58,6 +58,7 @@ import type {
   LayoutNode,
   LayoutResult,
   ParallelColumn,
+  PlacedComment,
   PlacedText,
   TryBand,
 } from './types';
@@ -82,6 +83,8 @@ const foldExtraHeight = geometry['size.fold-extra-h'];
 const nestGap = geometry['size.nest-gap'];
 const nestInset = geometry['size.nest-inset'];
 const peekInset = geometry['size.peek-inset'];
+/** The room above a comment's text; below it comes the padding of the block's own shape. */
+const commentTop = geometry['size.comment-top'];
 
 /**
  * How far framed items of a sequence sit in from the frame around it (02-layout 1.6). A side is 0
@@ -222,6 +225,14 @@ type Context = {
   readonly nodes: LayoutNode[];
   /** Natural and smallest widths of branch bodies, by mode and screen id (ADR-0065). */
   readonly probes: Map<string, number>;
+  /** Whether comments are drawn (`view.comments`, ADR-0069). */
+  readonly isCommentShown: boolean;
+  /** The measured comments that are drawn, by screen id. */
+  readonly commentTexts: Map<Id, TextSize>;
+  /** The placed comments, by screen id or diagram id. */
+  readonly comments: Map<Id, PlacedComment>;
+  /** What is drawn without its comment, as comments are off. */
+  readonly hiddenComments: Id[];
 };
 
 /** No width cap: the text breaks at `\n` only (UX LT1). */
@@ -247,9 +258,16 @@ export function layout(doc: Doc): LayoutResult {
 
   const placed: DiagramLayout[] = [];
   for (const { measure, x, y } of arrangement.placed) {
-    const { diagram, width, headHeight, bodyHeight, headText } = measure;
+    const { diagram, width, headHeight, bodyHeight, headText, commentText } = measure;
     const box: Box = { x: paper + x, y: paper + y, width, height: headHeight + bodyHeight };
     let head: Box | null = null;
+    const comment = placeDiagramComment(context, measure, box, headStyle);
+    if (diagram.comment !== undefined && commentText === null) {
+      context.hiddenComments.push(diagram.id);
+    }
+    if (diagram.head === null && comment !== null) {
+      context.nodes.push({ kind: 'diagramComment', id: diagram.id, comment });
+    }
     if (diagram.head !== null && headText !== null) {
       head = { x: box.x, y: box.y, width, height: headHeight };
       context.nodes.push({
@@ -260,6 +278,7 @@ export function layout(doc: Doc): LayoutResult {
         style: headStyle,
         box: head,
         text: placedText(headText),
+        ...(comment === null ? {} : { comment }),
       });
       context.regions.push({ kind: 'diagramHead', diagramId: diagram.id, box: head });
     }
@@ -275,8 +294,40 @@ export function layout(doc: Doc): LayoutResult {
     diagrams: placed,
     boxes: context.boxes,
     regions: context.regions,
+    comments: new Map([...context.comments].map(([id, comment]) => [id, comment.box])),
+    hiddenComments: context.hiddenComments,
     nodes: context.nodes,
   };
+}
+
+/**
+ * Places the comment of a diagram (ADR-0069): at the bottom of the header, under the name, or
+ * above the body when there is no header. A header like a title and a diagram without one have it
+ * on the paper, in line with the diagram's left edge.
+ */
+function placeDiagramComment(
+  context: Context,
+  measure: DiagramMeasure,
+  box: Box,
+  headStyle: 'shape' | 'title',
+): PlacedComment | null {
+  const { diagram, commentText, headHeight } = measure;
+  if (commentText === null) {
+    return null;
+  }
+  const isOnPaper = diagram.head === null || headStyle === 'title';
+  const below = isOnPaper ? geometry['size.title-gap'] : padY;
+  const comment: PlacedComment = {
+    box: {
+      x: box.x,
+      y: box.y + headHeight - below - commentText.height,
+      width: box.width,
+      height: commentText.height,
+    },
+    text: placedText(commentText),
+  };
+  context.comments.set(diagram.id, comment);
+  return comment;
 }
 
 function contextOf(doc: Doc): Context {
@@ -293,6 +344,10 @@ function contextOf(doc: Doc): Context {
     regions: [],
     nodes: [],
     probes: new Map(),
+    isCommentShown: doc.view.comments,
+    commentTexts: new Map(),
+    comments: new Map(),
+    hiddenComments: [],
   };
 }
 
@@ -331,10 +386,13 @@ function callsOf(diagrams: ReadonlyArray<Diagram>): ReadonlyMap<Id, Call> {
 type DiagramMeasure = {
   readonly diagram: Diagram;
   readonly width: number;
+  /** The height above the body: the header and the comment. */
   readonly headHeight: number;
   readonly bodyHeight: number;
   /** The measured header text, or `null` without a header. */
   readonly headText: TextSize | null;
+  /** The measured comment, or `null` when there is none to draw. */
+  readonly commentText: TextSize | null;
 };
 
 /**
@@ -363,8 +421,20 @@ function measureDiagramAt(
 ): DiagramMeasure {
   const body = measureSeq(context, diagram.body, topLevel, noInsets, cap);
   let width = Math.max(body.width, diagramMinWidth);
+  // On the paper the comment lines up with the diagram's left edge; in a hat or an arch it has
+  // the padding of the name.
+  const commentRoom = diagram.head === null || headStyle === 'title' ? 0 : 2 * padX;
+  const commentText =
+    diagram.comment === undefined || !context.isCommentShown
+      ? null
+      : measureText(diagram.comment, fontSizes.body, cap - commentRoom);
+  const commentHeight = commentText?.height ?? 0;
+  if (commentText !== null) {
+    width = Math.max(width, commentText.width + commentRoom);
+  }
   if (diagram.head === null) {
-    return { diagram, width, headHeight: 0, bodyHeight: body.height, headText: null };
+    const headHeight = commentText === null ? 0 : commentHeight + geometry['size.title-gap'];
+    return { diagram, width, headHeight, bodyHeight: body.height, headText: null, commentText };
   }
   let headHeight: number;
   let text: TextSize;
@@ -374,14 +444,15 @@ function measureDiagramAt(
     text = measureText(diagram.head.text, fontSizes.body, cap);
     const label = measureLine(headLabel(context.locale, diagram.head.kind), fontSizes.secondary);
     width = Math.max(width, text.width, label);
-    headHeight = geometry['size.title-tag'] + text.height + geometry['size.title-gap'];
+    headHeight =
+      geometry['size.title-tag'] + text.height + commentHeight + geometry['size.title-gap'];
   } else {
     const room = 2 * padX + geometry['size.hat-room'];
     text = measureText(diagram.head.text, fontSizes.body, cap - room);
     width = Math.max(width, text.width + room);
-    headHeight = geometry['size.hat'] + text.height + 2 * padY;
+    headHeight = geometry['size.hat'] + text.height + commentHeight + 2 * padY;
   }
-  return { diagram, width, headHeight, bodyHeight: body.height, headText: text };
+  return { diagram, width, headHeight, bodyHeight: body.height, headText: text, commentText };
 }
 
 /** The small label above a header drawn like a title, in the drawing language (ADR-0041). */
@@ -769,8 +840,21 @@ function measureBlock(
   insets: Insets,
   cap: number,
 ): Measure {
-  const measure = measureBlockOnce(context, block, at, insets, cap);
-  context.measures.set(screenId(at.prefix, block.id), measure);
+  const id = screenId(at.prefix, block.id);
+  const shape = measureBlockOnce(context, block, at, insets, cap);
+  let measure = shape;
+  if (block.comment !== undefined && context.isCommentShown) {
+    // The comment is a strip above the block's own shape, whatever the kind (ADR-0069).
+    const room = 2 * padX + (block.kind === 'call' ? 2 * callBar : 0);
+    const text = measureText(block.comment, fontSizes.body, cap - room);
+    context.commentTexts.set(id, text);
+    measure = {
+      ...shape,
+      width: Math.max(shape.width, text.width + room),
+      height: commentTop + text.height + shape.height,
+    };
+  }
+  context.measures.set(id, measure);
   return measure;
 }
 
@@ -1456,6 +1540,39 @@ function placeBlock(
 ): void {
   const id = screenId(at.prefix, block.id);
   context.boxes.set(id, box);
+  const text = context.commentTexts.get(id);
+  if (text === undefined) {
+    if (block.comment !== undefined) {
+      context.hiddenComments.push(id);
+    }
+    placeShape(context, block, box, at, isEmptyBranch, insets);
+    return;
+  }
+  const strip: Box = { ...box, height: commentTop + text.height };
+  context.comments.set(id, { box: strip, text: placedText(text) });
+  const shape: Box = { ...box, y: box.y + strip.height, height: box.height - strip.height };
+  placeShape(context, block, shape, at, isEmptyBranch, insets);
+  // The comment selects its block, as the block's own shape or header does.
+  const isWhole = block.kind === 'process' || block.kind === 'call' || block.kind === 'exit';
+  context.regions.push({ kind: isWhole ? 'block' : 'head', blockId: id, box: strip });
+}
+
+/** The comment part of a block's node, when its comment is drawn. */
+function commentOf(context: Context, id: Id): { readonly comment?: PlacedComment } {
+  const comment = context.comments.get(id);
+  return comment === undefined ? {} : { comment };
+}
+
+/** Places a block's own shape: the whole block, or what is below its comment. */
+function placeShape(
+  context: Context,
+  block: Block,
+  box: Box,
+  at: ShownAt,
+  isEmptyBranch: boolean,
+  insets: Insets,
+): void {
+  const id = screenId(at.prefix, block.id);
   const measure = measured(context, id);
   switch (block.kind) {
     case 'process':
@@ -1466,6 +1583,7 @@ function placeBlock(
           box,
           text: placedText(measure.text),
           isEmptyBranch,
+          ...commentOf(context, id),
         });
         context.regions.push({ kind: 'block', blockId: id, box });
       }
@@ -1480,6 +1598,7 @@ function placeBlock(
           name: measure.name,
           after: measure.after,
           ...(measure.lines === undefined ? {} : { lines: measure.lines }),
+          ...commentOf(context, id),
         });
         context.regions.push({ kind: 'block', blockId: id, box });
       } else if (measure.kind === 'peek') {
@@ -1494,7 +1613,13 @@ function placeBlock(
       return;
     case 'exit':
       if (measure.kind === 'exit') {
-        context.nodes.push({ kind: 'exit', id, box, text: placedText(measure.text) });
+        context.nodes.push({
+          kind: 'exit',
+          id,
+          box,
+          text: placedText(measure.text),
+          ...commentOf(context, id),
+        });
         context.regions.push({ kind: 'block', blockId: id, box });
       }
       return;
@@ -1552,6 +1677,7 @@ function placePeek(
     before: measure.before,
     name: measure.name,
     after: measure.after,
+    ...commentOf(context, id),
   });
 }
 
@@ -1613,6 +1739,7 @@ function placeLoop(
     box,
     head,
     text: placedText(measure.text),
+    ...commentOf(context, id),
   });
   context.regions.push({ kind: 'head', blockId: id, box: head });
   // Extra height goes to the body, not the header (02-layout 1.3).
@@ -1644,7 +1771,7 @@ function placeEndless(
   insets: Insets,
 ): void {
   const id = screenId(at.prefix, block.id);
-  context.nodes.push({ kind: 'endless', id, box });
+  context.nodes.push({ kind: 'endless', id, box, ...commentOf(context, id) });
   const bottom = box.y + box.height - loopStrip;
   context.regions.push(
     { kind: 'head', blockId: id, box: { ...box, height: loopStrip } },
@@ -1694,10 +1821,10 @@ function placeTry(
       ? []
       : [{ owner: block.finally.id, seq: block.finally.body, branch: block.finally, key: 'f' }]),
   ];
-  const extra = box.height - measure.height;
+  const extra = box.height - sum(measure.bandHeights) - sum(measure.bodyHeights);
   const bands: TryBand[] = [];
   // Pushed before the bodies so the filled box is painted under them; `bands` fills in below.
-  context.nodes.push({ kind: 'try', id, box, strip, bands });
+  context.nodes.push({ kind: 'try', id, box, strip, bands, ...commentOf(context, id) });
   let y = box.y;
   bodies.forEach((body, index) => {
     const bandHeight = measure.bandHeights[index] ?? 0;
@@ -1782,6 +1909,7 @@ function placeParallel(
     bottom,
     text: placedText(measure.text),
     columns,
+    ...commentOf(context, id),
   });
   columns.forEach((column, index) => {
     const above: Box = { ...column.column, y: top.y, height: top.height };
@@ -1862,6 +1990,7 @@ function placeIf(
     splitX: noBox.x,
     yes,
     no,
+    ...commentOf(context, id),
   });
   context.regions.push({ kind: 'head', blockId: id, box: head });
   const rowHeight = geometry['size.if-label'];
@@ -1922,6 +2051,7 @@ function placeCase(
     head,
     text: placedText(measure.text),
     columns,
+    ...commentOf(context, id),
   });
   context.regions.push({ kind: 'head', blockId: id, box: head });
   const rowHeight = geometry['size.case-label'];
