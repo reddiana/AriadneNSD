@@ -3,7 +3,7 @@
 import { centeredTextInset, geometry } from '@ariadne-nsd/core';
 import { blockFont } from '@ariadne-nsd/fonts';
 
-import { rowText, titleInset } from './field-place';
+import { commentInset, rowText, titleInset } from './field-place';
 import { editColors } from './overlay';
 
 /** The space around the paper inside the canvas (px, unzoomed). */
@@ -96,13 +96,19 @@ export function editorCss(screenFontUrl: string | null): string {
 .ans-inline-editor.ans-is-title {
   padding: ${String(titleInset.top)}px ${String(titleInset.x)}px ${String(titleInset.bottom)}px;
 }
+/* A comment, slanted in the comment color as it is drawn (ADR-0069). */
+.ans-inline-editor.ans-is-comment {
+  padding: ${String(commentInset.y)}px ${String(commentInset.x)}px;
+  color: var(--ans-field-comment, #22702a); font-style: italic;
+}
 .ans-inline-editor::placeholder { color: var(--ans-field-muted, #5a6476); }
 .ans-drag-label {
   position: fixed; z-index: 10; pointer-events: none; padding: 2px 6px; border-radius: 4px;
   background: var(--ans-ui-panel); color: var(--ans-ui-text); border: 1px solid var(--ans-ui-line);
   font-size: 12px; white-space: nowrap;
 }
-/* The inline editor, its frame and the drag label while they are not in use. */
+.ans-comment-tip { max-width: 320px; white-space: pre-wrap; overflow-wrap: anywhere; }
+/* The inline editor, its frame, the drag label and the comment tip while they are not in use. */
 .ans-canvas .ans-is-hidden { display: none; }
 `;
 }

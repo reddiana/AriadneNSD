@@ -50,7 +50,6 @@ const foldEdge = geometry['size.fold-edge'];
 const foldIconRoom = geometry['size.fold-icon-room'];
 const exitWedge = geometry['size.exit-wedge'];
 const parallelBand = geometry['size.parallel-band'];
-const commentTop = geometry['size.comment-top'];
 
 /**
  * Builds the scene of a laid-out document with a theme. All color and shape decisions are made
@@ -133,7 +132,7 @@ function paint(ctx: Painter, node: LayoutNode): void {
       diagramHead(ctx, node);
       return;
     case 'diagramComment':
-      commentText(ctx, node.id, node.comment, node.comment.box.x, node.comment.box.y);
+      commentText(ctx, node.id, node.comment);
       return;
     case 'missingDefault':
       rect(ctx, node.caseId, node.box, colors['block.process']);
@@ -335,7 +334,7 @@ function peek(ctx: Painter, node: Extract<LayoutNode, { kind: 'peek' }>): void {
   if (node.comment !== undefined) {
     // The comment is the call block's, so it stays above the frame, in the call's own color.
     rect(ctx, node.id, node.comment.box, colors['block.call']);
-    commentText(ctx, node.id, node.comment, box.x + padX, node.comment.box.y + commentTop);
+    commentText(ctx, node.id, node.comment);
   }
   ctx.elements.push({
     kind: 'rect',
@@ -418,7 +417,7 @@ function diagramHead(ctx: Painter, node: Extract<LayoutNode, { kind: 'diagramHea
       });
     });
     if (node.comment !== undefined) {
-      commentText(ctx, node.id, node.comment, x, node.comment.box.y);
+      commentText(ctx, node.id, node.comment);
     }
     polyline(ctx, node.id, [
       [x, y + h],
@@ -454,7 +453,7 @@ function diagramHead(ctx: Painter, node: Extract<LayoutNode, { kind: 'diagramHea
     colors['text.primary'],
   );
   if (node.comment !== undefined) {
-    commentText(ctx, node.id, node.comment, x + padX, node.comment.box.y);
+    commentText(ctx, node.id, node.comment);
   }
 }
 
@@ -473,7 +472,7 @@ function hatSegments(x: number, y: number, w: number, h: number, top: number): P
 function call(ctx: Painter, node: Extract<LayoutNode, { kind: 'call' }>): void {
   const colors = ctx.colors;
   const { box } = node;
-  blockRect(ctx, node, box, colors['block.call'], padX + callBar);
+  blockRect(ctx, node, box, colors['block.call']);
   const top = node.comment?.box.y ?? box.y;
   // The double bars of the NS diagram call symbol.
   for (const x of [box.x + callBar, box.x + box.width - callBar]) {
@@ -736,7 +735,6 @@ function blockRect(
   node: { readonly id: Id; readonly comment?: PlacedComment },
   box: Box,
   fill: string,
-  textX: number = padX,
 ): void {
   const { comment } = node;
   if (comment === undefined) {
@@ -746,17 +744,12 @@ function blockRect(
   const top = comment.box.y;
   // A Do-While's header is at the bottom, but its box is the whole block, so this holds for it too.
   rect(ctx, node.id, { ...box, y: top, height: box.y + box.height - top }, fill);
-  commentText(ctx, node.id, comment, box.x + textX, top + commentTop);
+  commentText(ctx, node.id, comment);
 }
 
 /** The lines of a comment: slanted, in the color of comments, not highlighted (ADR-0069). */
-function commentText(
-  ctx: Painter,
-  blockId: Id,
-  comment: PlacedComment,
-  x: number,
-  top: number,
-): void {
+function commentText(ctx: Painter, blockId: Id, comment: PlacedComment): void {
+  const { x, y } = comment.at;
   comment.text.lines.forEach((text, index) => {
     if (text === '') {
       return;
@@ -765,7 +758,7 @@ function commentText(
       kind: 'text',
       blockId,
       x,
-      y: baseline(top, index),
+      y: baseline(y, index),
       anchor: 'start',
       fontSize: fontSizes.body,
       fill: ctx.colors['syntax.comment'],

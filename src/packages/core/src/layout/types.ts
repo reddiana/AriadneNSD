@@ -21,6 +21,8 @@ export type PlacedText = {
  */
 export type PlacedComment = {
   readonly box: Box;
+  /** The top left of the text in it. */
+  readonly at: { readonly x: number; readonly y: number };
   readonly text: PlacedText;
 };
 
@@ -319,7 +321,7 @@ export type LayoutResult = {
   readonly boxes: ReadonlyMap<Id, Box>;
   readonly regions: ReadonlyArray<HitRegion>;
   /** Where the comments are drawn, by the id of their block (a screen id) or diagram. */
-  readonly comments: ReadonlyMap<Id, Box>;
+  readonly comments: ReadonlyMap<Id, PlacedComment>;
   /**
    * The drawn blocks and diagrams whose comment is not drawn because comments are off
    * (`view.comments`): the editor marks them on its own layer (R-LAY-12).

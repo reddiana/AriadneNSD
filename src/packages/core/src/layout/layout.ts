@@ -316,7 +316,7 @@ export function layout(doc: Doc): LayoutResult {
     diagrams: placed,
     boxes: context.boxes,
     regions: context.regions,
-    comments: new Map([...context.comments].map(([id, comment]) => [id, comment.box])),
+    comments: context.comments,
     hiddenComments: context.hiddenComments,
     nodes: context.nodes,
   };
@@ -339,13 +339,10 @@ function placeDiagramComment(
   }
   const isOnPaper = diagram.head === null || headStyle === 'title';
   const below = isOnPaper ? geometry['size.title-gap'] : padY;
+  const y = box.y + headHeight - below - commentText.height;
   const comment: PlacedComment = {
-    box: {
-      x: box.x,
-      y: box.y + headHeight - below - commentText.height,
-      width: box.width,
-      height: commentText.height,
-    },
+    box: { x: box.x, y, width: box.width, height: commentText.height },
+    at: { x: isOnPaper ? box.x : box.x + padX, y },
     text: placedText(commentText),
   };
   context.comments.set(diagram.id, comment);
@@ -1572,7 +1569,13 @@ function placeBlock(
     return;
   }
   const strip: Box = { ...box, height: measuredComment.height };
-  context.comments.set(id, { box: strip, text: placedText(measuredComment.text) });
+  // A closed call block's comment starts right of its double bar, like its text.
+  const textX = padX + (measured(context, id).kind === 'call' ? callBar : 0);
+  context.comments.set(id, {
+    box: strip,
+    at: { x: box.x + textX, y: box.y + commentTop },
+    text: placedText(measuredComment.text),
+  });
   const shape: Box = { ...box, y: box.y + strip.height, height: box.height - strip.height };
   placeShape(context, block, shape, at, isEmptyBranch, insets);
   // The comment selects its block, as the block's own shape or header does.

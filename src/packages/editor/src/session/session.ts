@@ -8,6 +8,7 @@ import type {
   Id,
   IdGenerator,
   KeptSettings,
+  LayoutResult,
   NameClash,
   Note,
   OkResult,
@@ -55,7 +56,14 @@ import type { ContainerTree } from '../model/container-tree';
 import { containerTreeOf } from '../model/container-tree';
 import type { ShownIndex } from '../model/shown-index';
 import { shownIndexOf } from '../model/shown-index';
-import type { CallPart, Caret, EditField, EditorState, Extracted } from '../state/editor-state';
+import type {
+  CallPart,
+  Caret,
+  EditField,
+  Editing,
+  EditorState,
+  Extracted,
+} from '../state/editor-state';
 import {
   clampZoom,
   isSameView,
@@ -898,11 +906,11 @@ export class EditorSession {
   }
 
   /**
-   * `Tab` in a call block: keeps what was typed and moves to the other field (interaction rules
-   * "호출 블록"). Returns `false` when there is no other field (a Method receiving nothing).
+   * `Tab`: keeps what was typed and moves on to the next field of the same thing, a call block's
+   * fields and the comment. Returns `false` when there is no other field.
    */
-  switchCallPart(text: string): boolean {
-    return this.text.switchCallPart(text);
+  switchField(text: string): boolean {
+    return this.text.switchField(text);
   }
 
   /**
@@ -929,15 +937,29 @@ export class EditorSession {
     if (editing === null || this.current.readOnly || editing.field.kind === 'missingDefault') {
       return;
     }
-    const result = writeField(this.current.doc.content, editing, text, () => this.ids());
+    const layout = this.drawTyped(editing, text);
+    if (layout !== null) {
+      this.setState({ ...this.current, layout });
+    }
+  }
+
+  /**
+   * Draws the document as if the inline editor `editing` closed with `text`: the layout, or `null`
+   * when the text would be refused. The state is the caller's to set.
+   */
+  drawTyped(editing: Editing, text: string): LayoutResult | null {
+    // An empty comment keeps its line while it is typed: a character without a width holds it.
+    const isBlank = editing.field.kind === 'comment' && text.trim() === '';
+    const drawnText = isBlank ? `${text}\u200b` : text;
+    const result = writeField(this.current.doc.content, editing, drawnText, () => this.ids());
     if (result !== null && !result.ok) {
-      return;
+      return null;
     }
     const doc =
       result === null ? this.current.doc : { ...this.current.doc, content: result.content };
     this.previewed = this.render(doc);
     this.rendered = this.previewed;
-    this.setState({ ...this.current, layout: this.rendered.layout });
+    return this.rendered.layout;
   }
 
   // The width of a diagram (UX LT3, ADR-0065).

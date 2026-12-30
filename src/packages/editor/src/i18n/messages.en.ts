@@ -30,6 +30,7 @@ export const english = {
   'command.edit.text.default': 'Type into Default Branch',
   'command.edit.textStart': 'Edit Text from the Start',
   'command.edit.textClear': 'Clear and Edit Text',
+  'command.edit.comment': 'Edit Comment',
   'command.edit.branchLabel': 'Edit Branch Label',
   'command.edit.move.up': 'Move Up',
   'command.edit.move.down': 'Move Down',
@@ -130,6 +131,7 @@ export const english = {
   'command.view.fold.close.outerRegion': 'Fold Outer Region',
   'command.view.fold.close.call': 'Close Shown Method',
   'command.view.bands': 'Show Fold Regions',
+  'command.view.comments': 'Show Comments',
   'command.fold.make': 'Make Fold Region',
   'command.fold.remove': 'Remove Fold Region',
   'command.call.goTo': 'Go to Called Method',
@@ -165,6 +167,8 @@ export const english = {
   'reason.noText.endless': 'An endless loop has no text.',
   'reason.branchHasNoLabel.parallel':
     'A parallel branch has no label. Select the parallel block to edit its text.',
+  'reason.noComment.branch': 'A branch cannot have a comment. Select a block or a header.',
+  'reason.noComment.fold': 'A fold region cannot have a comment. Select a block in it.',
   'reason.ifBranchesFixed':
     'An If has exactly two branches. To remove the If, delete or unwrap it.',
   'reason.askConvertIfToCase': 'An If cannot have more branches.',
@@ -318,6 +322,7 @@ export const english = {
   'notice.siteFoldMade':
     'Made a fold region at this call only; the Method is unchanged. Type its name.',
   'notice.foldRemoved': 'Removed the fold region "{name}". The blocks stay.',
+  'notice.commentsShown': 'Comments are shown again.',
   'notice.opened': 'Opened the call block: only the view changed, not the content.',
   'notice.openedAgain':
     'Opened {name} for the {count}th time. A Method that calls itself opens without end.',
@@ -364,6 +369,7 @@ export const english = {
   'picker.namedCall': 'Call by a written name',
 
   // The two fields of a call block, shown in the empty inline editor.
+  'field.comment': 'Comment',
   'field.callArgs': 'Arguments',
   'field.callResult': 'Result',
   'mark.sameName': 'Same name',

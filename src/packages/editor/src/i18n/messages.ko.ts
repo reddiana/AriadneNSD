@@ -29,6 +29,7 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'command.edit.text.default': 'default 분기에 입력',
   'command.edit.textStart': '텍스트 편집 (맨 앞부터)',
   'command.edit.textClear': '텍스트를 비우고 새로 적기',
+  'command.edit.comment': '주석 편집',
   'command.edit.branchLabel': '분기 라벨 편집',
   'command.edit.move.up': '위로 이동',
   'command.edit.move.down': '아래로 이동',
@@ -126,6 +127,7 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'command.view.fold.close.outerRegion': '바깥 접기 영역 접기',
   'command.view.fold.close.call': '펴 보인 Method 닫기',
   'command.view.bands': '접기 영역 보기',
+  'command.view.comments': '주석 보기',
   'command.fold.make': '접기 영역 만들기',
   'command.fold.remove': '접기 영역 풀기',
   'command.call.goTo': '호출하는 Method로 가기',
@@ -159,6 +161,8 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'reason.noText.endless': '무한 반복에는 텍스트가 없습니다.',
   'reason.branchHasNoLabel.parallel':
     '병렬 처리의 분기에는 라벨이 없습니다. 텍스트는 병렬 처리 블록을 골라 고칩니다.',
+  'reason.noComment.branch': '분기에는 주석을 달 수 없습니다. 블록이나 헤더를 선택하세요.',
+  'reason.noComment.fold': '접기 영역에는 주석을 달 수 없습니다. 안의 블록을 선택하세요.',
   'reason.ifBranchesFixed': 'If의 분기는 둘입니다. If를 없애려면 삭제하거나 푸세요.',
   'reason.askConvertIfToCase': 'If에는 분기를 더할 수 없습니다.',
   'reason.cannotWrapWithProcess': '처리 블록은 다른 블록을 담을 수 없습니다.',
@@ -299,6 +303,7 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'notice.siteFoldMade':
     '이 호출 블록 자리에만 있는 접기 영역입니다. Method는 그대로입니다. 이름을 입력하세요.',
   'notice.foldRemoved': '접기 영역 "{name}"을(를) 풀었습니다. 블록은 그대로입니다.',
+  'notice.commentsShown': '주석이 보이도록 주석 보기를 켰습니다.',
   'notice.opened': '펴 보였습니다. 보기만 바뀌고 내용은 그대로입니다.',
   'notice.openedAgain':
     '{name}을(를) {count}번째 폈습니다. 자기를 호출하는 Method는 끝없이 펼 수 있습니다.',
@@ -335,6 +340,7 @@ export const korean: Readonly<Record<MessageKey, string>> = {
   'picker.newMethod': '새 Method를 만들고 호출',
   'picker.methodKey': 'Method',
   'picker.namedCall': '이름을 입력해 호출하기',
+  'field.comment': '주석',
   'field.callArgs': '인자',
   'field.callResult': '결과',
   'mark.sameName': '이름 중복',

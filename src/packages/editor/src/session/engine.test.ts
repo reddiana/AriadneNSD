@@ -575,7 +575,6 @@ describe('the session itself (03-editor 3.4, coding guide 5)', () => {
     const session = sessionOf();
     expect(session.startEditing({ kind: 'block', block: 'b2' }, 'end')).toBe(true);
     expect(session.handleKey('j')).toBe(false);
-    expect(session.switchCallPart('x')).toBe(false);
   });
 
   it('T-0555: an unknown branch has no label text', () => {

@@ -1254,6 +1254,7 @@ describe('a call to a Method with empty parentheses (UX CB18)', () => {
     engine.picker()?.choose(0);
     await engine.settle();
     expect(engine.session.state.editing?.field).toMatchObject({ kind: 'call', part: 'result' });
-    expect(engine.session.switchCallPart('r')).toBe(false);
+    engine.session.switchField('r');
+    expect(engine.session.state.editing?.field.kind).toBe('comment');
   });
 });

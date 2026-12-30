@@ -26,8 +26,16 @@ export function editorCommands(deps: CommandDeps): ReadonlyArray<CommandSpec> {
   const { branchInsertSpec, branchDeleteSpec, convertIfSpec, convertCaseSpec, addFinallySpec } =
     branchCommands(ctx);
   const { cutSpec, copySpec, pasteSpec, deleteSpec } = clipboardCommands(ctx);
-  const { undoSpec, redoSpec, textSpec, branchLabelSpec, moveSpec, selectionSpecs, zoomSpec } =
-    cursorCommands(ctx);
+  const {
+    undoSpec,
+    redoSpec,
+    textSpec,
+    commentSpec,
+    branchLabelSpec,
+    moveSpec,
+    selectionSpecs,
+    zoomSpec,
+  } = cursorCommands(ctx);
   const { insertCallSpecs, setTargetSpec, makeMethodSpec, inlineMethodSpec, goToSpec } =
     callCommands(ctx);
   const { diagramSpecs } = methodCommands(ctx);
@@ -46,6 +54,7 @@ export function editorCommands(deps: CommandDeps): ReadonlyArray<CommandSpec> {
     textSpec('edit.text', 'selectAll', { menu: 'edit', group: 3, order: 1 }),
     textSpec('edit.textStart', 'start'),
     textSpec('edit.textClear', 'clear'),
+    commentSpec,
     branchLabelSpec,
     moveSpec('up', 1),
     moveSpec('down', 2),

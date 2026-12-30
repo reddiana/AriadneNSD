@@ -168,6 +168,13 @@ export function isTextKind(value: unknown): value is TextKind {
   return typeof value === 'string' && Object.hasOwn(languages, value);
 }
 
+/** What starts a comment to the end of the line in a language, `//` where it has none. */
+export function lineCommentMark(kind: TextKind): string {
+  // `plain` has no language, and a file may hold a kind this version does not know.
+  const language: Language | null = isTextKind(kind) ? languages[kind] : null;
+  return language?.lineComments[0] ?? '//';
+}
+
 /** Letters (any script), digits, `_`: the characters of a word. */
 const wordPart = /[\p{L}\p{M}\p{N}_]/u;
 const wordStart = /[\p{L}\p{Nl}_]/u;

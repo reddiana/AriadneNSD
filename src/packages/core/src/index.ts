@@ -114,7 +114,7 @@ export {
 export type { TextSize } from './text/measure-text';
 export { fontSizes, lineHeight, measureLine, measureText, splitLines } from './text/measure-text';
 export type { Token, TokenKind } from './text/syntax';
-export { isTextKind, textKinds, tokenize, tokenLines } from './text/syntax';
+export { isTextKind, lineCommentMark, textKinds, tokenize, tokenLines } from './text/syntax';
 export {
   foldedAfterInline,
   forgetRetargeted,

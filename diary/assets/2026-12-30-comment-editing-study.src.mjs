@@ -249,7 +249,7 @@ function labDraw() {
 }
 function editBox(layout, { owner, part }) {
   if (part === 'comment') {
-    const box = layout.comments.get(owner);
+    const box = layout.comments.get(owner)?.box;
     return isHead(owner) ? { x: box.x - 4, y: box.y - 2, width: Math.max(box.width, 120), height: box.height + 4 } : box;
   }
   const node = layout.nodes.find((n) => n.id === owner);
@@ -279,7 +279,7 @@ function hit(event) {
   const inside = (b) => x >= b.x && x < b.x + b.width && y >= b.y && y < b.y + b.height;
   const region = lab.layout.regions.filter((r) => inside(r.box)).at(-1);
   const owner = region?.blockId ?? region?.diagramId ?? null;
-  const strip = owner && lab.layout.comments.get(owner);
+  const strip = owner && lab.layout.comments.get(owner)?.box;
   return { owner, isComment: Boolean(strip && inside(strip)) };
 }
 function press(event) {
