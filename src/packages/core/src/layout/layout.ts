@@ -36,7 +36,7 @@ import type { TextSize } from '../text/measure-text';
 import type { CallTextContext } from './call-text';
 import { callParts, callText } from './call-text';
 import { geometry } from './geometry';
-import { childSeqs, isEmptyBlock } from '../model/block-kinds';
+import { childSeqs, isControlBlock, isEmptyBlock } from '../model/block-kinds';
 import { isFoldedAt } from '../model/site-folded';
 import type { ShownAt, ShownFold, ShownItem, ShownView } from './shown';
 import {
@@ -83,8 +83,30 @@ const foldExtraHeight = geometry['size.fold-extra-h'];
 const nestGap = geometry['size.nest-gap'];
 const nestInset = geometry['size.nest-inset'];
 const peekInset = geometry['size.peek-inset'];
-/** The room above a comment's text; below it comes the padding of the block's own shape. */
 const commentTop = geometry['size.comment-top'];
+
+/**
+ * The height of a comment's strip. Below the text comes the padding of the shape, except where
+ * the shape starts with a line right away: a Do-While's body, an opened call's frame.
+ */
+function commentHeight(block: Block, shape: Measure, text: TextSize): number {
+  const height = commentTop + text.height;
+  switch (block.kind) {
+    case 'call':
+      return shape.kind === 'peek' ? height + commentTop : height;
+    case 'while':
+    case 'doWhile':
+      return conditionSide[block.kind] === 'bottom' ? height + commentTop : height;
+    case 'process':
+    case 'exit':
+    case 'if':
+    case 'case':
+    case 'endless':
+    case 'parallel':
+    case 'try':
+      return height;
+  }
+}
 
 /**
  * How far framed items of a sequence sit in from the frame around it (02-layout 1.6). A side is 0
@@ -227,8 +249,8 @@ type Context = {
   readonly probes: Map<string, number>;
   /** Whether comments are drawn (`view.comments`, ADR-0069). */
   readonly isCommentShown: boolean;
-  /** The measured comments that are drawn, by screen id. */
-  readonly commentTexts: Map<Id, TextSize>;
+  /** The measured comments that are drawn, by screen id, with the heights of their strips. */
+  readonly commentTexts: Map<Id, { readonly text: TextSize; readonly height: number }>;
   /** The placed comments, by screen id or diagram id. */
   readonly comments: Map<Id, PlacedComment>;
   /** What is drawn without its comment, as comments are off. */
@@ -428,12 +450,12 @@ function measureDiagramAt(
     diagram.comment === undefined || !context.isCommentShown
       ? null
       : measureText(diagram.comment, fontSizes.body, cap - commentRoom);
-  const commentHeight = commentText?.height ?? 0;
+  const commentLines = commentText?.height ?? 0;
   if (commentText !== null) {
     width = Math.max(width, commentText.width + commentRoom);
   }
   if (diagram.head === null) {
-    const headHeight = commentText === null ? 0 : commentHeight + geometry['size.title-gap'];
+    const headHeight = commentText === null ? 0 : commentLines + geometry['size.title-gap'];
     return { diagram, width, headHeight, bodyHeight: body.height, headText: null, commentText };
   }
   let headHeight: number;
@@ -445,12 +467,12 @@ function measureDiagramAt(
     const label = measureLine(headLabel(context.locale, diagram.head.kind), fontSizes.secondary);
     width = Math.max(width, text.width, label);
     headHeight =
-      geometry['size.title-tag'] + text.height + commentHeight + geometry['size.title-gap'];
+      geometry['size.title-tag'] + text.height + commentLines + geometry['size.title-gap'];
   } else {
     const room = 2 * padX + geometry['size.hat-room'];
     text = measureText(diagram.head.text, fontSizes.body, cap - room);
     width = Math.max(width, text.width + room);
-    headHeight = geometry['size.hat'] + text.height + commentHeight + 2 * padY;
+    headHeight = geometry['size.hat'] + text.height + commentLines + 2 * padY;
   }
   return { diagram, width, headHeight, bodyHeight: body.height, headText: text, commentText };
 }
@@ -847,11 +869,12 @@ function measureBlock(
     // The comment is a strip above the block's own shape, whatever the kind (ADR-0069).
     const room = 2 * padX + (block.kind === 'call' ? 2 * callBar : 0);
     const text = measureText(block.comment, fontSizes.body, cap - room);
-    context.commentTexts.set(id, text);
+    const height = commentHeight(block, shape, text);
+    context.commentTexts.set(id, { text, height });
     measure = {
       ...shape,
       width: Math.max(shape.width, text.width + room),
-      height: commentTop + text.height + shape.height,
+      height: height + shape.height,
     };
   }
   context.measures.set(id, measure);
@@ -1540,21 +1563,20 @@ function placeBlock(
 ): void {
   const id = screenId(at.prefix, block.id);
   context.boxes.set(id, box);
-  const text = context.commentTexts.get(id);
-  if (text === undefined) {
+  const measuredComment = context.commentTexts.get(id);
+  if (measuredComment === undefined) {
     if (block.comment !== undefined) {
       context.hiddenComments.push(id);
     }
     placeShape(context, block, box, at, isEmptyBranch, insets);
     return;
   }
-  const strip: Box = { ...box, height: commentTop + text.height };
-  context.comments.set(id, { box: strip, text: placedText(text) });
+  const strip: Box = { ...box, height: measuredComment.height };
+  context.comments.set(id, { box: strip, text: placedText(measuredComment.text) });
   const shape: Box = { ...box, y: box.y + strip.height, height: box.height - strip.height };
   placeShape(context, block, shape, at, isEmptyBranch, insets);
   // The comment selects its block, as the block's own shape or header does.
-  const isWhole = block.kind === 'process' || block.kind === 'call' || block.kind === 'exit';
-  context.regions.push({ kind: isWhole ? 'block' : 'head', blockId: id, box: strip });
+  context.regions.push({ kind: isControlBlock(block) ? 'head' : 'block', blockId: id, box: strip });
 }
 
 /** The comment part of a block's node, when its comment is drawn. */

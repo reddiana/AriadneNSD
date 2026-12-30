@@ -160,7 +160,7 @@ function leafBoxes(node: LayoutNode): ReadonlyArray<Box> {
   }
   const leaf = leafBox(node);
   // The header's box holds the comment of a diagram.
-  const comment = node.kind !== 'diagramHead' && 'comment' in node ? node.comment?.box : undefined;
+  const comment = node.kind !== 'diagramHead' && 'comment' in node ? node.comment.box : undefined;
   if (comment === undefined) {
     return [leaf];
   }
