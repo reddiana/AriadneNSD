@@ -33,5 +33,5 @@ updated: 2026-12-30
 
 ## 남은 일
 
-- 확인하다 찾은 [[defects#BUG-58|BUG-58]](Obsidian이 `Ctrl`+`S`를 먼저 받음)을 고칠지 정하기
+- [[defects#BUG-58|BUG-58]](Obsidian이 `Ctrl`+`S`를 먼저 받음): 확인하다 찾아 메인테이너가 "고쳐 주세요"라고 해서 고침. Obsidian의 다음 판에 나감
 - ADR-0068이 승인되면 ADR-0022 · ADR-0042에 "이후 변경"

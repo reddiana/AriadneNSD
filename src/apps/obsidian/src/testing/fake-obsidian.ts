@@ -54,8 +54,24 @@ export class FakeVault {
   }
 }
 
+/** What a key does in a scope: `false` ends it there, nothing gives it to the parent scope. */
+type KeyListener = () => unknown;
+
+/** The keys of a tab, asked before those of the app. */
+export class Scope {
+  private readonly listeners = new Map<string, KeyListener>();
+  constructor(readonly parent?: Scope) {}
+  register(modifiers: ReadonlyArray<string>, key: string, listener: KeyListener): void {
+    this.listeners.set([...modifiers, key].join('+'), listener);
+  }
+  /** What the first scope that has an answer for the key says. */
+  press(keys: string): unknown {
+    return this.listeners.get(keys)?.() ?? this.parent?.press(keys);
+  }
+}
+
 /** The app as the tab sees it. */
-export type FakeApp = { readonly vault: FakeVault };
+export type FakeApp = { readonly vault: FakeVault; readonly scope: Scope };
 
 /** A tab's place in the workspace. */
 export class WorkspaceLeaf {
@@ -72,6 +88,7 @@ export class FileView {
   readonly app: FakeApp;
   readonly contentEl: HTMLElement;
   file: TFile | null = null;
+  scope: Scope | null = null;
   constructor(readonly leaf: WorkspaceLeaf) {
     this.app = leaf.app;
     this.contentEl = createHtmlElement(document, 'div');

@@ -18,7 +18,7 @@ import {
   settingIds,
 } from '@ariadne-nsd/editor';
 import type { TFile, WorkspaceLeaf } from 'obsidian';
-import { FileView, Notice, normalizePath } from 'obsidian';
+import { FileView, Notice, Scope, normalizePath } from 'obsidian';
 import { createElement } from 'react';
 import { flushSync } from 'react-dom';
 import type { Root } from 'react-dom/client';
@@ -60,6 +60,8 @@ export type ViewServices = {
 type Session = {
   readonly file: TFile;
   readonly handle: EditorHandle;
+  /** The element that holds the diagram and its text field. */
+  readonly canvas: HTMLElement;
   readonly store: VaultDocumentStore;
   readonly root: Root;
   readonly autosave: Autosave;
@@ -92,6 +94,27 @@ export class NsDiagramView extends FileView {
     private readonly services: ViewServices,
   ) {
     super(leaf);
+    this.scope = new Scope(this.app.scope);
+    this.scope.register(['Mod'], 'S', () => this.saveKey());
+  }
+
+  /**
+   * Ctrl+S while this tab is the active one. Obsidian's own command "Save current file" takes the
+   * key before the page gets it, and does nothing for this kind of tab (BUG-58). `true` lets the
+   * key go on to the page, `false` ends it here, and nothing leaves it to Obsidian.
+   */
+  private saveKey(): boolean | undefined {
+    const session = this.session;
+    if (session === null || session.handle.interaction().kind === 'modal') {
+      return undefined;
+    }
+    const { canvas, handle } = session;
+    if (canvas.contains(canvas.ownerDocument.activeElement)) {
+      // The editor has the key too, and first takes over the text being typed.
+      return true;
+    }
+    handle.commands.run('file.save');
+    return false;
   }
 
   override getViewType(): string {
@@ -191,6 +214,7 @@ export class NsDiagramView extends FileView {
     const session: Session = {
       file,
       handle,
+      canvas,
       store,
       root,
       autosave,
