@@ -314,8 +314,15 @@ export class CanvasView {
     tip.classList.toggle('ans-is-hidden', node?.comment === undefined);
     if (node?.comment !== undefined) {
       tip.textContent = node.comment;
-      tip.style.left = `${String(clientX + 14)}px`;
-      tip.style.top = `${String(clientY + 14)}px`;
+      // On the side of the pointer with more room: at the edge of the window the text would be
+      // squeezed into a narrow column or cut (BUG-60).
+      const { innerWidth, innerHeight } = this.canvas.ownerDocument.defaultView ?? window;
+      const isRight = clientX > innerWidth / 2;
+      const isLow = clientY > innerHeight / 2;
+      tip.style.left = isRight ? 'auto' : `${String(clientX + 14)}px`;
+      tip.style.right = isRight ? `${String(innerWidth - clientX + 14)}px` : 'auto';
+      tip.style.top = isLow ? 'auto' : `${String(clientY + 14)}px`;
+      tip.style.bottom = isLow ? `${String(innerHeight - clientY + 14)}px` : 'auto';
     }
   }
 
