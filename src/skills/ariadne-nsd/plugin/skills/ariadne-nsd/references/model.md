@@ -9,7 +9,7 @@ Keys go in this order (the app writes them so; it reads any order). "May be left
 | Node | Fields | May be left out |
 | --- | --- | --- |
 | Document | `format` (always `"ariadne-nsd"`), `version` (`5`), `settings`, `diagrams`, `view` | nothing |
-| `settings` | `textKind`, `theme`, `headStyle` (`"title"` or `"shape"`), `locale` (`"en"` or `"ko"`), `textOutlines` (`true`: text drawn as outlines in the saved file) | `textOutlines` when off |
+| `settings` | `textKind`, `theme`, `headStyle` (`"title"` or `"shape"`), `locale` (`"en"`, `"ko"` or `"de"`), `textOutlines` (`true`: text drawn as outlines in the saved file) | `textOutlines` when off |
 | Diagram | `id`, `head`, `position`, `width`, `body`, `folds` | `head` when there is no header, `position` (`{"x":0,"y":0}`, whole px, not negative: where the diagram is drawn; if any diagram has one, all are placed by hand) for the automatic place, `width` (a set width in drawing px; long text wraps inside it) for the automatic width, `folds` when empty |
 | `head` | `kind` (`"method"` or `"event"`), `text` | nothing |
 | Process | `id`, `kind: "process"`, `text` | nothing (an empty block has `"text": ""`) |
