@@ -126,6 +126,48 @@ describe('model JSON Schema', () => {
     }
   });
 
+  it('T-4044 · R-WEB-10 · R-BLK-17: takes a comment on a block of every kind and on a diagram, and refuses an empty one or one elsewhere, as the parser does', async () => {
+    const json = modelJsonOf(
+      await readFile(new URL('diagrams-and-calls.ns.svg', goldenDirectory), 'utf8'),
+    );
+    const good = JSON.parse(json) as Record<string, unknown>;
+    const inner = (at: number) => [{ id: `b${String(at)}`, kind: 'process', text: '' }];
+    const kinds: Readonly<Record<string, object>> = {
+      process: { text: '' },
+      if: { text: '', yes: { id: 'r1', body: inner(2) }, no: { id: 'r2', body: inner(3) } },
+      case: { text: '', arms: [], otherwise: { id: 'r1', body: inner(2) } },
+      while: { text: '', body: inner(2) },
+      doWhile: { text: '', body: inner(2) },
+      endless: { body: inner(2) },
+      exit: { text: '' },
+      parallel: { text: '', branches: [{ id: 'r1', body: inner(2) }] },
+      try: { body: inner(2), catches: [{ id: 'r1', label: '', body: inner(3) }] },
+      call: { target: { kind: 'named', name: 'f' }, args: '', result: '' },
+    };
+    expect(Object.keys(kinds).sort()).toEqual([...blockKinds].sort());
+    const both = (diagram: object): readonly [boolean, boolean] => {
+      const model = { ...good, diagrams: [{ id: 'd1', ...diagram }] };
+      return [validate(model), parseModelJson(JSON.stringify(model)).ok];
+    };
+    for (const [kind, fields] of Object.entries(kinds)) {
+      const block = (comment: unknown) => ({ body: [{ id: 'b1', kind, comment, ...fields }] });
+      expect(both(block('a\nb')), kind).toEqual([true, true]);
+      expect(both(block('')), kind).toEqual([false, false]);
+      expect(both(block(null)), kind).toEqual([false, false]);
+    }
+    expect(both({ comment: 'a', body: inner(1) })).toEqual([true, true]);
+    expect(both({ comment: '', body: inner(1) })).toEqual([false, false]);
+    expect(both({ head: { kind: 'event', text: 'e', comment: 'a' }, body: inner(1) })).toEqual([
+      false,
+      false,
+    ]);
+    const arm = { id: 'r1', label: '1', comment: 'a', body: inner(2) };
+    expect(both({ body: [{ id: 'b1', kind: 'case', text: '', arms: [arm] }] })).toEqual([
+      false,
+      false,
+    ]);
+  });
+
   it('T-1171 · R-WEB-10 · UX LG3: passes the models whose rules it cannot see, which the parser refuses (02-model-schema 3)', () => {
     const process = (id: string, text = 'x') => ({ id, kind: 'process', text });
     const model = (diagrams: unknown[]) => ({
