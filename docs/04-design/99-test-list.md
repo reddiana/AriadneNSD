@@ -4872,3 +4872,4 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 | [[defects#BUG-06\|BUG-06]] | 없음 |
 | [[defects#BUG-19\|BUG-19]] | 없음 |
 | [[defects#BUG-24\|BUG-24]] | 파일: `packages/editor/src/input/drop-empty-end.test.ts` |
+| [[defects#BUG-58\|BUG-58]] | 없음 |
