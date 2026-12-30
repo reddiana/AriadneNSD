@@ -40,6 +40,9 @@ export type DrawingMessageKey =
   | 'if.yes'
   /** The label of an If's false branch when the user has not written one (UX Q24). */
   | 'if.no'
+  /** The same two labels as truth values, where a document asks for them (`settings.ifLabels`). */
+  | 'if.yesTruth'
+  | 'if.noTruth'
   /** The label of a Case's default branch when the user has not written one. */
   | 'case.default'
   /**
@@ -70,6 +73,8 @@ const catalog: Readonly<Record<Locale, Readonly<Record<DrawingMessageKey, string
   en: {
     'if.yes': 'true',
     'if.no': 'false',
+    'if.yesTruth': 'true',
+    'if.noTruth': 'false',
     'case.default': 'default',
     'head.event': 'Event',
     'head.method': 'Method',
@@ -84,6 +89,8 @@ const catalog: Readonly<Record<Locale, Readonly<Record<DrawingMessageKey, string
   ko: {
     'if.yes': '참',
     'if.no': '거짓',
+    'if.yesTruth': '참',
+    'if.noTruth': '거짓',
     'case.default': 'default',
     'head.event': 'Event',
     'head.method': 'Method',
@@ -98,6 +105,8 @@ const catalog: Readonly<Record<Locale, Readonly<Record<DrawingMessageKey, string
   de: {
     'if.yes': 'ja',
     'if.no': 'nein',
+    'if.yesTruth': 'wahr',
+    'if.noTruth': 'falsch',
     'case.default': 'sonst',
     'head.event': 'Ereignis',
     'head.method': 'Methode',

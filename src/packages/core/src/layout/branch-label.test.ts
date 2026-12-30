@@ -12,7 +12,7 @@ import {
   process,
   tryBlock,
 } from '../render/testing';
-import { drawnBranchLabel } from './branch-label';
+import { drawnBranchLabel, ifBranchWord } from './branch-label';
 import { layout } from './layout';
 import { branchLabelBox } from './text-place';
 
@@ -120,5 +120,24 @@ describe('branch labels in the drawing and layout', () => {
       });
     }
     expect(branchLabelBox(result, 'missing')).toBeNull();
+  });
+});
+
+describe('ifBranchWord', () => {
+  it('T-4080 · R-NFR-04: says wahr and falsch in German only where the document asks', () => {
+    expect([ifBranchWord('de', undefined, 'yes'), ifBranchWord('de', undefined, 'no')]).toEqual([
+      'ja',
+      'nein',
+    ]);
+    expect([
+      ifBranchWord('de', 'wahr-falsch', 'yes'),
+      ifBranchWord('de', 'wahr-falsch', 'no'),
+    ]).toEqual(['wahr', 'falsch']);
+    for (const locale of ['en', 'ko'] as const) {
+      expect(ifBranchWord(locale, 'wahr-falsch', 'yes')).toBe(
+        ifBranchWord(locale, undefined, 'yes'),
+      );
+      expect(ifBranchWord(locale, 'wahr-falsch', 'no')).toBe(ifBranchWord(locale, undefined, 'no'));
+    }
   });
 });

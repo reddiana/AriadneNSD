@@ -8,6 +8,22 @@ import type { BranchingBlock } from '../model/block-kinds';
 import type { Id } from '../model/types';
 
 /**
+ * The fixed word of an If's branch without a label of its own. German Abitur materials write
+ * `wahr` / `falsch` where the default is `ja` / `nein`, so a document may ask for the truth
+ * values; in English and Korean the default already is the truth values.
+ */
+export function ifBranchWord(
+  locale: Locale,
+  ifLabels: 'wahr-falsch' | undefined,
+  slot: 'yes' | 'no',
+): string {
+  if (ifLabels === undefined) {
+    return drawingMessage(locale, slot === 'yes' ? 'if.yes' : 'if.no');
+  }
+  return drawingMessage(locale, slot === 'yes' ? 'if.yesTruth' : 'if.noTruth');
+}
+
+/**
  * The label of a branch as drawn: its own label, or the kind's fixed word. An If's branch without
  * a label says "true" or "false" and a Case's default "default", in the drawing language
  * (ADR-0041); a Try's finally is the word `finally`, and a catch's label may be empty (R-BLK-16).

@@ -23,10 +23,10 @@ status: 생성됨
 | [[#5. 파일\|파일]] | 16 | 258 | 330 | - | 604 |
 | [[#6. Obsidian 플러그인\|Obsidian 플러그인]] | - | 34 | 38 | - | 72 |
 | [[#7. Claude skill\|Claude skill]] | - | - | 26 | - | 26 |
-| [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 211 | - | 213 |
+| [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 212 | - | 214 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 465 | 1836 | 5 | 2394 |
+| 합계 | 88 | 465 | 1837 | 5 | 2395 |
 
 ## 읽는 법
 
@@ -4105,7 +4105,7 @@ Anthropic Directory용 가벼운 skill(lite/, 플러그인 ariadne-nsd-lite). Di
 
 ## 8. 레이아웃 · 그리기 · 글자
 
-블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 22개, 테스트 213개.
+블록의 크기와 위치, SVG로 렌더링, 테마 색의 대비, 문자 폭 측정, 번들 글꼴과 그 서브셋, 텍스트 외곽선, 웹 화면 글꼴의 슬라이스 → [[02-layout]], [[0040-screen-font-slices|ADR-0040]]. 파일 22개, 테스트 214개.
 
 ### [E2E] `apps/web/e2e/fonts.spec.ts`
 
@@ -4147,12 +4147,13 @@ Anthropic Directory용 가벼운 skill(lite/, 플러그인 ariadne-nsd-lite). Di
 
 ### [단위] `packages/core/src/layout/branch-label.test.ts`
 
-Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. Vitest · 테스트 2개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
+Try의 본문 블록에 드롭하면 다른 분기에 드롭할 때와 같다. Vitest · 테스트 3개. 파일 전체가 확인하는 것: [[01-requirements#^r-blk|R-BLK-16]].
 
 | ID | 테스트 | 확인하는 것 |
 | --- | --- | :---: |
 | T-2895 | 렌더링한 분기 라벨과 레이아웃에서 분기 라벨을 편집하는 곳(ADR-0060, R-BLK-16) | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 | T-2896 | branchLabelBox는 catch 띠의 labelBox, If나 Case의 라벨 줄, 라벨 없는 분기의 띠 부분, 또는 null을 돌려준다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
+| T-4080 | says wahr and falsch in German only where the document asks | [[01-requirements#^r-nfr\|R-NFR-04]] |
 
 ^t-packages-core-src-layout-branch-label-test-ts
 

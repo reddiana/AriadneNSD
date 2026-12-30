@@ -1942,6 +1942,7 @@
   "says nothing over the document open now; what leaving said stays": "지금 연 문서 위에 아무것도 알리지 않고, 떠날 때의 알림이 남는다",
   "says only that the file was imported when nothing was left out": "빠진 것이 없으면 파일을 가져왔다고만 말한다",
   "says to reload for a file saved by a newer version": "더 새 버전이 저장한 파일은 다시 읽으라고 알린다",
+  "says wahr and falsch in German only where the document asks": "",
   "says what could not be removed, and the documents can still be saved": "지우지 못한 것을 알리고, 문서는 그 뒤에도 저장할 수 있다",
   "says what is wrong in the parser’s words: the JSON with its brackets, the model with its path, the link with its reason": "무엇이 틀렸는지 파서의 말로 알린다: JSON은 괄호와 함께, 모델은 경로와 함께, 링크는 까닭과 함께",
   "says when clearing failed": "지우기가 실패하면 알린다",
