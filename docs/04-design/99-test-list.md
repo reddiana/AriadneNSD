@@ -17,7 +17,7 @@ status: 생성됨
 | 영역 | E2E | 통합 | 단위 | 성능 | 합계 |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | [[#1. 인수 테스트\|인수 테스트]] | 27 | - | - | - | 27 |
-| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 517 | - | 569 |
+| [[#2. 편집 명령과 모델\|편집 명령과 모델]] | 11 | 41 | 524 | - | 576 |
 | [[#3. 키 · 마우스 · 선택\|키 · 마우스 · 선택]] | 7 | 30 | 411 | - | 448 |
 | [[#4. 메뉴 · 화면 · 시작\|메뉴 · 화면 · 시작]] | 23 | 102 | 229 | - | 354 |
 | [[#5. 파일\|파일]] | 16 | 258 | 330 | - | 604 |
@@ -26,7 +26,7 @@ status: 생성됨
 | [[#8. 레이아웃 · 그리기 · 글자\|레이아웃 · 그리기 · 글자]] | 2 | - | 211 | - | 213 |
 | [[#9. 성능\|성능]] | 2 | - | 15 | 5 | 22 |
 | [[#10. 문서와 코드의 정합성\|문서와 코드의 정합성]] | - | - | 38 | - | 38 |
-| 합계 | 88 | 465 | 1815 | 5 | 2373 |
+| 합계 | 88 | 465 | 1822 | 5 | 2380 |
 
 ## 읽는 법
 
@@ -79,7 +79,7 @@ MVP의 인수 테스트 AT-01 ~ AT-17(01-requirements 5.2)을 브라우저에서
 
 ## 2. 편집 명령과 모델
 
-블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 42개, 테스트 569개.
+블록 삽입 · 삭제 · 이동 · 감싸기, 분기, 호출과 펴 보기, 접기, 다이어그램과 헤더, 복사 · 붙여넣기가 문서를 바르게 바꾸는지, 어떤 명령을 이어도 모델의 불변식이 지켜지는지 → [[01-model]]. 파일 43개, 테스트 576개.
 
 ### [E2E] `apps/web/e2e/editing.spec.ts`
 
@@ -575,6 +575,22 @@ Try 블록의 명령(R-BLK-16). Vitest · 테스트 11개. 파일 전체가 확�
 | T-2892 | hasBranchColumns와 hasBranchStack은 표의 분기 배치를 따른다 | [[03-quality-attribute-scenarios#1. 목록\|QA-12]] |
 
 ^t-packages-core-src-model-block-kinds-test-ts
+
+### [단위] `packages/core/src/model/head-names.test.ts`
+
+the name of a header depends on the language of the document (ADR-0068) · finding the Method a call means (ADR-0068). Vitest · 테스트 7개.
+
+| ID | 테스트 | 확인하는 것 |
+| --- | --- | :---: |
+| T-3975 | a Method may take the name of another that receives something else, in the languages with overloads | [[01-requirements#^r-blk\|R-BLK-11]] |
+| T-3976 | spaces that separate no words do not count, and empty parentheses are none | [[01-requirements#^r-blk\|R-BLK-11]] |
+| T-3977 | the headers whose names clash follow the language, and all of them count | [[defects#BUG-20\|BUG-20]], [[01-requirements#^r-blk\|R-BLK-11]] |
+| T-3978 | "Make the Method" links the one that receives as many things, or makes a new one | [[01-requirements#^r-edit\|R-EDIT-26]] |
+| T-3979 | other calls of the name follow only when they pass as many things | [[01-requirements#^r-edit\|R-EDIT-26]] |
+| T-3980 | a pasted call goes to the Method that receives the same, or to the only one of its name | [[ux-decisions\|UX CB11]] |
+| T-3981 | a pasted diagram keeps its name where its language has overloads | [[ux-decisions\|UX HC1]] |
+
+^t-packages-core-src-model-head-names-test-ts
 
 ### [단위] `packages/core/src/model/id.test.ts`
 
@@ -4679,5 +4695,4 @@ Try 블록의 레이아웃과 렌더링(R-BLK-16). Vitest · 테스트 9개. 파
 | [[03-quality-attribute-scenarios#1. 목록\|QA-17]] | 인수 테스트: [[01-requirements#^at\|AT-07]] |
 | [[defects#BUG-06\|BUG-06]] | 없음 |
 | [[defects#BUG-19\|BUG-19]] | 없음 |
-| [[defects#BUG-20\|BUG-20]] | 없음 |
 | [[defects#BUG-24\|BUG-24]] | 파일: `packages/editor/src/input/drop-empty-end.test.ts` |

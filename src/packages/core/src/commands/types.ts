@@ -48,7 +48,7 @@ export type Reason = {
  * - `noHead`: the diagram has no header, so it has no name to edit (`editHead`).
  * - `emptyHeadName`: a header name would be empty (interaction rules "Event 헤더").
  * - `duplicateHeadName`: a header name would equal another header's name, Events and Methods
- *   together, case sensitive, ignoring surrounding spaces (R-BLK-11).
+ *   together, by the rule of the document's language (R-BLK-11, ADR-0068).
  * - `methodHasCallers`: a Method that call blocks call cannot become an Event (R-BLK-11).
  * - `lastDiagram`: the only diagram of the document cannot be deleted (invariant 1).
  * - `foldExists`: a fold region with the same range is already there (invariant 5).
