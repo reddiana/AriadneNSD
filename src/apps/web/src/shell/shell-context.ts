@@ -99,6 +99,6 @@ export type ShellContext = {
   readonly text: (key: ShellMessageKey, values?: Readonly<Record<string, string>>) => string;
   /** Tells the user in the editor's status bar. */
   readonly notices: Notices;
-  /** A new document's file name, in the screen language when the shell was made. */
-  readonly untitledName: string;
+  /** A new document's file name, in the screen language now (BUG-55). */
+  readonly untitledName: () => string;
 };
