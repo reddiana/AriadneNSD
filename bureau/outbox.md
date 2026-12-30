@@ -53,7 +53,6 @@ draft: false
 - 페이스북 대기 그룹 확인 → [[2026-12-12-02-promo-strategy]]
 - AT-05: 기준 기기를 정하고(`https://ariadnensd.com/?perf`로 가진 기기에서 재기), 남은 여섯 명령(브라우저의 글자 재배치)을 어떻게 할지 → [[01-requirements#5.2 MVP의 인수 기준]] · [[backlog#리팩토링]]
 - Windows 알림 훅을 다시 켤지(`.claude/settings.local.json`의 `hooks`를 비워 둠)
-- `pnpm --filter @ariadne-nsd/web doc-shots`를 PC에서 돌려, 클라우드에서 찍은 두 그림의 글꼴을 맞출지 → [[2026-12-05-10-docs-sync-ux]]
 
 ## 확인해 주세요
 
