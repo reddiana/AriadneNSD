@@ -81,7 +81,7 @@ The web version gets polished first, then the same editor extends to an Obsidian
 | Milestone | Status | What |
 | --- | --- | --- |
 | Web MVP | Done | Structural editing by selecting and wrapping blocks, Event · Method headers and call blocks, examples, PNG export (0.1). 0.2 already brought in the 1.0 features below. Tried by people who know the link |
-| **Web beta** | **In progress** (0.13) | Starts spreading the word. Adds a manual and a channel for reporting problems, and adds the 1.0 features below release by release |
+| **Web beta** | **In progress** (0.14) | Starts spreading the word. Adds a manual and a channel for reporting problems, and adds the 1.0 features below release by release |
 | **Claude skill beta** | **In progress** (0.11) | Out alongside the web beta. Claude draws diagrams, turns code into diagrams, and reads and edits diagrams it is given. Installed from this repository's Claude Code plugin marketplace, or as a zip from the release for claude.ai |
 | **Obsidian beta** | **In progress** (0.3) | Out alongside the web beta. Installed from Obsidian's community plugin list |
 | Web 1.0 | Planned | All web `P1` features, final file names and wording, a fixed key layout, and a manual covering every feature (folding, extract to Method, expanding call blocks, syntax highlighting, themes, share URLs, PDF and printing, and high-contrast display already arrived in 0.2) |
