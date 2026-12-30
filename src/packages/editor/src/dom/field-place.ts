@@ -32,10 +32,10 @@ export type FieldPlace = {
 
 /** The text in a `row` field: its line, and the room beside it. */
 export const rowText = { size: fontSizes.secondary, lineHeight: 16, insetX: 4 } as const;
-/** The room around the name in a `title` field. */
+/** The room around the name in a `title` field. Under a name with a comment there is none. */
 export const titleInset = { x: 4, top: 2, bottom: 4 } as const;
-/** The room around a comment. */
-export const commentInset = { x: 4, y: 2 } as const;
+/** The room around a comment. None above it: a header's name stands there. */
+export const commentInset = { x: 4, bottom: 2 } as const;
 
 /** The narrowest field of a label, so an empty one still shows where to type. */
 const labelMinWidth = 60;
@@ -189,9 +189,9 @@ function commentPlace({ box, at }: PlacedComment): FieldPlace {
   return {
     box: {
       x,
-      y: at.y - commentInset.y,
+      y: at.y,
       width: Math.max(0, box.x + box.width - labelMargin - x),
-      height: height + 2 * commentInset.y,
+      height: height + commentInset.bottom,
     },
     shape: 'comment',
     align: 'left',
@@ -201,10 +201,12 @@ function commentPlace({ box, at }: PlacedComment): FieldPlace {
 }
 
 /**
- * Where a header's text is, above its comment. A title header writes its name at the diagram's left edge under the
- * label; a hat or arch writes it under the curve (02-layout 1.5).
+ * Where a header's text is, above its comment, which stays in sight. A title header writes its
+ * name at the diagram's left edge under the label; a hat or arch writes it under the curve
+ * (02-layout 1.5).
  */
 function headPlace(head: Box, style: 'shape' | 'title', commentHeight: number): FieldPlace {
+  const bottom = commentHeight > 0 ? 0 : titleInset.bottom;
   if (style === 'title') {
     const tag = geometry['size.title-tag'];
     const textHeight = head.height - tag - geometry['size.title-gap'] - commentHeight;
@@ -213,7 +215,7 @@ function headPlace(head: Box, style: 'shape' | 'title', commentHeight: number): 
         x: head.x - titleInset.x,
         y: head.y + tag - titleInset.top,
         width: head.width + titleInset.x,
-        height: textHeight + titleInset.top + titleInset.bottom,
+        height: textHeight + titleInset.top + bottom,
       },
       shape: 'title',
       align: 'left',
@@ -232,7 +234,7 @@ function headPlace(head: Box, style: 'shape' | 'title', commentHeight: number): 
         x,
         y: head.y + hat + padY - titleInset.top,
         width: Math.max(0, head.x + head.width - labelMargin - x),
-        height: head.height - hat - 2 * padY - commentHeight + titleInset.top + titleInset.bottom,
+        height: head.height - hat - 2 * padY - commentHeight + titleInset.top + bottom,
       },
       shape: 'title',
       align: 'left',
