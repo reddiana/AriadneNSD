@@ -107,7 +107,11 @@ export function editorCss(screenFontUrl: string | null): string {
   background: var(--ans-ui-panel); color: var(--ans-ui-text); border: 1px solid var(--ans-ui-line);
   font-size: 12px; white-space: nowrap;
 }
-.ans-comment-tip { max-width: 320px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ans-comment-tip {
+  position: fixed; z-index: 10; pointer-events: none; padding: 2px 6px; border-radius: 4px;
+  background: var(--ans-ui-panel); color: var(--ans-ui-text); border: 1px solid var(--ans-ui-line);
+  font-size: 12px; max-width: 320px; white-space: pre-wrap; overflow-wrap: anywhere;
+}
 /* The inline editor, its frame, the drag label and the comment tip while they are not in use. */
 .ans-canvas .ans-is-hidden { display: none; }
 `;
