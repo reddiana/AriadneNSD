@@ -6,7 +6,7 @@ This guide is for language models and agents. It tells you how to write an Ariad
 
 ## What to give the user: a share link
 
-Give the user a share link. It is the same kind of link the app makes with File › Copy Share Link (Korean screen: 파일 › 공유 링크 복사). The user only clicks it: the diagram opens in the app in view mode, and the Edit button (편집하기) makes it editable.
+Give the user a share link. It is the same kind of link the app makes with File › Copy Share Link (Korean screen: 파일 › 공유 링크 복사). When the user opens it, the diagram is shown in the app in view mode, and the Edit button (편집하기) makes it editable.
 
 1. Write the diagram as model JSON (below).
 2. Wrap it in an envelope: `{"name":"<file name>.ns.svg","model":<model JSON>}`. The name may be in the user's language (`버블정렬.ns.svg`).
@@ -14,9 +14,16 @@ Give the user a share link. It is the same kind of link the app makes with File 
 
    Only if you cannot run code, percent-encode by hand. Encode at least these characters:
    space `%20`, `"` `%22`, `#` `%23`, `%` `%25`, `<` `%3C`, `>` `%3E`, `\` `%5C`, `^` `%5E`, `` ` `` `%60`, `{` `%7B`, `|` `%7C`, `}` `%7D`, `[` `%5B`, `]` `%5D`, `(` `%28`, `)` `%29`. Letters, digits and `-_.!~*':,;=+/?@&$` may stay as they are. Non-ASCII text (Korean, accents) may stay as it is; browsers encode it.
-   Make the link last, from the exact JSON you show in the code block, piece by piece. Then check it: the link must have as many `%7B` as `%7D` and as many `%5B` as `%5D`. A missing or extra bracket is the most common reason a link does not open.
-4. Give the link as a markdown link, and also write the same link as plain text in a code block: some chat apps rewrite links (for example into a search link). Then show the model JSON in its own code block, so the user can open it even if the link breaks.
-5. Tell the user, in one or two sentences: the link opens in view mode, Edit makes it editable; after changing it, File › Copy Share Link makes a new link to keep, share, or paste back to you (or another assistant) for more changes; File › Save keeps it as a file. If the link does not open, the user can copy the model JSON and paste it into the app (File › Open from Pasted JSON…, or just paste it on the page).
+   Make the link last, from the exact model JSON you show the user (step 4), piece by piece. Then check it: the link must have as many `%7B` as `%7D` and as many `%5B` as `%5D`. A missing or extra bracket is the most common reason a link does not open.
+4. Answer in this order and in the user's language, starting with the link:
+
+   1. The link to click, alone on its line, named after the diagram: `[Open the quicksort diagram](<link>)`. Give it only once: do not repeat the address as text or in a code block, and do not explain how to copy it. A second copy only confuses the user.
+
+      **Only if you are Gemini**, give the address to copy instead, because the Gemini app sends every address you made yourself to a Google search, so clicking it does not open the diagram. Write no markdown link and no bare address. Write one line in bold, "**Copy the address below and paste it into the browser's address bar.**" (Korean: "**아래 주소를 복사해 브라우저 주소창에 붙여넣으세요.**"), and directly below it the address as plain text in a code block.
+   2. One or two sentences: the link opens in view mode, Edit makes it editable; after changing it, File › Copy Share Link makes a new link to keep, share, or paste back to you (or another assistant) for more changes; File › Save keeps it as a file.
+   3. Only if you encoded the link by hand, because it may be broken: the model JSON in its own code block, as a spare. Right above it, in bold, say what to do with it: "**If the diagram does not open, copy all of the text below (the copy button of the box does it), open https://ariadnensd.com/ and paste it there (Ctrl+V).**" The app then asks whether to open it as a new document. The menu does the same: File › Open from Pasted JSON… (Korean screen: 파일 › 붙여넣은 JSON으로 열기…). If a program made the link, do not show or mention the JSON unless the user asks for it: it means nothing to most users.
+
+   Give no other link. A link to the app itself (https://ariadnensd.com/) belongs only in the sentence of part 3: anywhere else, users click it instead of the diagram and see an empty editor.
 
 If a link does not open, the app says why and has a Copy Reason button (오류 내용 복사). When the user pastes a text that starts with `AriadneNSD could not open the share link`, it names what was wrong (often a position in the JSON, or how many brackets are missing): fix the JSON there and give a new link the same way. A text that starts with `AriadneNSD could not open the pasted text` is the same for a model JSON the user pasted into the app: fix the JSON there and give it again.
 
@@ -37,12 +44,13 @@ A JSON Schema of it: https://ariadnensd.com/model.schema.json (the shape only; t
 }
 ```
 
-- `settings.textKind`: the language of the text in blocks, for syntax colors only: {{textKinds}}.
+- `settings.textKind`: the language of the text in blocks, for syntax colors and for which header names clash (see `diagrams[].head`): {{textKinds}}.
 - `settings.theme`: {{themes|or}}.
 - `settings.headStyle`: {{headStyles|or}}: how a header is drawn, as a title above the diagram or as a shape around its text.
-- `settings.locale`: {{locales|or}}. The language of the words the editor draws ("True"/"False", "default"). Use `ko` when the user writes Korean, otherwise `en`.
+- `settings.locale`: {{locales|or}}. The language of the words the editor draws ("True"/"False", "default"). Use `ko` when the user writes Korean, `de` when the user writes German, otherwise `en`.
 - `view`: copy it exactly as above (`resultSymbol`, {{resultSymbols|or}}, is how a call's result is drawn; `comments: false` leaves the comments out of the drawing).
 - `diagrams[].head` is optional; its `kind` is {{headKinds|or}}. `{"kind":"method","text":"name(params)"}` for a function, `{"kind":"event","text":"On click"}` for a handler. Leave `head` out for a plain diagram.
+- Header names must be unique. With `textKind` `plain`, `java` or `cpp`, two methods may share a name when the text in their parentheses differs; with the other languages the name alone must be unique. A diagram with clashing names still opens, and the editor marks those headers.
 - `diagrams[].comment` is optional: a note about the whole diagram, drawn under its header. Write it after `head`.
 - `diagrams[].position` is optional: `{"x":0,"y":0}`, whole numbers of px from 0 to 1000000. Where the diagram is drawn on the paper. Leave it out (the usual case) and the diagrams are placed automatically; if any diagram has one, all are placed by hand (one without it goes below the one before it) and overlaps are pushed apart.
 - `diagrams[].width` is optional: a whole number of px from 1 to 1000000. The diagram is drawn that wide and long text wraps inside it. Leave it out (the usual case) and the diagram is as wide as its longest line.
