@@ -88,15 +88,19 @@ test('kinds of what folds', async ({ page }) => {
   const boxes = [] as Awaited<ReturnType<typeof selectedBox>>[];
   // 1 the folded cell of the fold region, 2 the folded body of a loop, 3 a folded branch, 4 the name band.
   await select(page, '준비');
+  await settle(page); // the outline follows the click a moment later
   boxes.push(await selectedBox(page));
   await deselect(page);
   await page.locator('.ans-document text').filter({ hasText: '블록 3개' }).first().click();
+  await settle(page);
   boxes.push(await selectedBox(page));
   await deselect(page);
   await page.locator('.ans-document text').filter({ hasText: '블록 2개' }).first().click();
+  await settle(page);
   boxes.push(await selectedBox(page));
   await deselect(page);
   await page.locator('.ans-document text').filter({ hasText: '마무리' }).first().click();
+  await settle(page);
   boxes.push(await selectedBox(page));
   await deselect(page);
   const shot = await drawingPng(page);

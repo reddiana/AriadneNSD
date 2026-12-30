@@ -890,7 +890,9 @@ test('file menu: export and share link', async ({ page, context }) => {
   await page.getByRole('button', { name: '파일' }).click();
   await page.getByRole('menuitem', { name: '내보내기' }).hover();
   await settle(page);
-  const clip = { x: 0, y: 0, width: 600, height: 340 };
+  // As tall as the open menu, so an item added to it later is not cut off.
+  const open = await boxOf(page, '[role="menu"]');
+  const clip = { x: 0, y: 0, width: 600, height: Math.ceil(open.y + open.height + 12) };
   const menu = {
     png: await page.screenshot({ clip }),
     width: clip.width,
