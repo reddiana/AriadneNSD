@@ -49,8 +49,11 @@ export function useFetched<T>(code: Fetched<T>, isNeeded: boolean, onFailed: () 
   const [, redraw] = useReducer((count: number) => count + 1, 0);
   const failed = useRef(onFailed);
   failed.current = onFailed;
+  const drawn = isNeeded ? code.now() : null;
+  const isMissing = isNeeded && drawn === null;
   useEffect(() => {
-    if (!isNeeded || code.now() !== null) return;
+    // Also when the code came after this was drawn: `load` is done at once, and it is drawn again.
+    if (!isMissing) return;
     let isWaiting = true;
     code.load().then(
       () => {
@@ -63,6 +66,6 @@ export function useFetched<T>(code: Fetched<T>, isNeeded: boolean, onFailed: () 
     return () => {
       isWaiting = false;
     };
-  }, [code, isNeeded]);
-  return isNeeded ? code.now() : null;
+  }, [code, isMissing]);
+  return drawn;
 }

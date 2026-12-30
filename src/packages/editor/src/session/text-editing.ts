@@ -79,9 +79,16 @@ export class TextEditing {
     let joins = opened.joins;
     if (field.kind === 'comment' && !view.comments) {
       // A comment cannot be edited unseen: comments are shown again, in the same undo step.
+      const { undo } = this.current;
+      const isJoined = joins !== undefined && undo.at(-1) === joins;
       this.session.setView({ ...view, comments: true });
       this.session.notify('notice.commentsShown');
-      joins = this.current.undo.at(-1);
+      if (isJoined) {
+        // `Tab` from a text: what was typed there, this and the comment are one step.
+        this.setState({ ...this.current, undo });
+      } else {
+        joins = this.current.undo.at(-1);
+      }
     }
     const call =
       field.kind === 'call' ? this.session.index().blocks.get(field.block)?.block : undefined;

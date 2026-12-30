@@ -483,7 +483,10 @@ export class CanvasInput {
   }
 
   /** The comment field the pointer is on: a drawn comment, or the mark of one that is not drawn. */
-  private commentAt(event: MouseEvent, hit: Hit | null): EditField | null {
+  private commentAt(
+    event: MouseEvent,
+    hit: Hit | null,
+  ): Extract<EditField, { kind: 'comment' }> | null {
     const { layout } = this.session.state;
     const point = this.host.toDrawing(event.clientX, event.clientY);
     const marked = commentMarkAt(layout, point) ?? bareCommentAt(layout, point);
@@ -541,8 +544,12 @@ export class CanvasInput {
       this.host.toDrawing(event.clientX, event.clientY),
     );
     const comment = this.commentAt(event, hit);
-    if (comment !== null && !(hit?.kind === 'block' && shown.meanings.has(hit.block))) {
+    if (comment !== null) {
       event.preventDefault();
+      if (shown.meanings.get(comment.node)?.kind === 'peek') {
+        this.session.notify('reason.peekReadOnly');
+        return;
+      }
       this.startField(comment);
       return;
     }

@@ -3504,7 +3504,7 @@ function measureBlock(context, block, at, insets, cap) {
 	const shape = measureBlockOnce(context, block, at, insets, cap);
 	let measure = shape;
 	if (block.comment !== void 0 && context.isCommentShown) {
-		const room = 2 * padX$1 + (block.kind === "call" ? 2 * callBar$1 : 0);
+		const room = 2 * padX$1 + (shape.kind === "call" ? 2 * callBar$1 : 0);
 		const text = measureText(block.comment, fontSizes.body, cap - room);
 		const height = commentHeight(block, shape, text);
 		context.commentTexts.set(id, {

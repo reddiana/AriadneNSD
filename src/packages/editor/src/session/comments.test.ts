@@ -186,6 +186,24 @@ describe('Show Comments (R-LAY-12, M128)', () => {
     expect(commentOf(engine, 'a')).toBeUndefined();
   });
 
+  it('T-4067 · M128 Q2: Tab from a text to its comment while they are off is one undo step too', () => {
+    const engine = testEngine(two());
+    engine.run('view.comments');
+    select(engine, 'a');
+    engine.keys('F2');
+    engine.session.switchField('text');
+    expect(engine.session.state.doc.view.comments).toBe(true);
+    engine.session.commitEditing('note');
+    expect(engine.session.index().blocks.get('a')?.block).toMatchObject({
+      text: 'text',
+      comment: 'note',
+    });
+    expect(engine.session.state.undo).toHaveLength(2);
+    engine.session.history('undo');
+    expect(engine.session.state.doc.view.comments).toBe(false);
+    expect(engine.session.index().blocks.get('a')?.block).toEqual(proc('a'));
+  });
+
   it('T-4054 · R-LAY-12: comments go on and off while view only, and are not edited', () => {
     const engine = testEngine(contentOf([noted(proc('a'), 'note'), proc('b')]));
     engine.session.setReadOnly(true);

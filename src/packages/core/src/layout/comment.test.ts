@@ -246,6 +246,26 @@ describe('comments in the layout', () => {
     );
   });
 
+  it('T-4071 · R-BLK-17: a comment wider than an opened call leaves the same room on both sides', () => {
+    const call = { ...callOf('b1', { kind: 'local', diagram: 'd2' }), comment: note.repeat(5) };
+    const base = docOf(call);
+    const doc: Doc = {
+      content: {
+        ...base.content,
+        diagrams: [
+          { id: 'd1', head: null, body: seq(call) },
+          { id: 'd2', head: { kind: 'method', text: 'f(x)' }, body: seq(process('b2', 'a')) },
+        ],
+      },
+      view: { ...base.view, opened: [['b1']] },
+    };
+    const result = layout(doc);
+    expect(nodeOf(result, 'b1').kind).toBe('peek');
+    const { at, text } = commentOf(result, 'b1');
+    const box = boxOf(result, 'b1');
+    expect(box.x + box.width - (at.x + text.width)).toBeCloseTo(at.x - box.x);
+  });
+
   it('T-4042 · R-BLK-17 · R-LAY-10: the comment of a diagram is under its header in both styles, and above the body without a header', () => {
     const comment = `${note}\nsecond line`;
     const heads: ReadonlyArray<Head | null> = [

@@ -28,24 +28,35 @@ function markBox(layout: LayoutResult, id: Id): Box | null {
   return { x, y: diagram.y + (head.style === 'shape' ? geometry['size.hat'] : 0), ...mark };
 }
 
-/** The marks of everything whose comment is not drawn. */
+/**
+ * The marks of everything whose comment is not drawn. A block that starts with its body (Do-While,
+ * Try) has its first block's corner: the outer one's mark takes it, the inner one's is left of it.
+ */
+function marksOf(layout: LayoutResult): ReadonlyArray<{ readonly id: Id; readonly box: Box }> {
+  const placed = new Set<string>();
+  return layout.hiddenComments.flatMap((id) => {
+    let box = markBox(layout, id);
+    if (box === null) {
+      return [];
+    }
+    while (placed.has(`${String(box.x)} ${String(box.y)}`)) {
+      box = { ...box, x: box.x - mark.width };
+    }
+    placed.add(`${String(box.x)} ${String(box.y)}`);
+    return [{ id, box }];
+  });
+}
+
+/** The marks, drawn. */
 export function commentMarks(layout: LayoutResult, color: string, paper: string): string {
-  return layout.hiddenComments
-    .map((id) => {
-      const box = markBox(layout, id);
-      return box === null ? '' : balloon(box, color, paper);
-    })
+  return marksOf(layout)
+    .map(({ box }) => balloon(box, color, paper))
     .join('');
 }
 
 /** The block (a screen id) or diagram whose mark is at a point, or `null`. */
 export function commentMarkAt(layout: LayoutResult, point: Point): Id | null {
-  return (
-    layout.hiddenComments.find((id) => {
-      const box = markBox(layout, id);
-      return box !== null && contains(box, point);
-    }) ?? null
-  );
+  return marksOf(layout).find(({ box }) => contains(box, point))?.id ?? null;
 }
 
 function balloon({ x, y }: Box, color: string, paper: string): string {

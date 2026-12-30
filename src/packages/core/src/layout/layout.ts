@@ -864,7 +864,7 @@ function measureBlock(
   let measure = shape;
   if (block.comment !== undefined && context.isCommentShown) {
     // The comment is a strip above the block's own shape, whatever the kind (ADR-0069).
-    const room = 2 * padX + (block.kind === 'call' ? 2 * callBar : 0);
+    const room = 2 * padX + (shape.kind === 'call' ? 2 * callBar : 0);
     const text = measureText(block.comment, fontSizes.body, cap - room);
     const height = commentHeight(block, shape, text);
     context.commentTexts.set(id, { text, height });
