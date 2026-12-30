@@ -229,7 +229,7 @@ M91 · M92에서 정함(2026-11-28, 메인테이너: 규칙과 설계를 함께,
 - [ ] 사용법을 0.2.0의 기능까지 채운다(접기 · Method로 빼기 · 테마 · 공유 링크 · 브라우저 안의 문서 · 내보내기) → [[dr-0020-user-guide|DR-0020]]
 - [ ] `P2`(예: [[01-requirements#^r-edit|R-EDIT-17]])는 1.0 뒤
 - [ ] 블록 셋을 1.0 전에(2026-11-28 `P2` → `P1`, 메인테이너): 탈출 R-BLK-12(M80) · 병렬 처리 R-BLK-13(M81) · 무한 반복 R-BLK-15(M79). 모양 · 키는 정함 → [[01-requirements#^r-blk|R-BLK-12 ~ 15]], [[ux-decisions]] EL1 · XB1 · PB1. 코어 · 편집기는 구현함(2026-11-28 `c35a824` `c51c252`, 세부는 M84). 남은 일은 [[daedalus-memory#이번과 다음 세션에 할 것]]. 주석 블록 R-BLK-14는 철회 → [[requirement-changes#^r-withdrawn|R-BLK-14]]
-- [ ] 블록마다의 주석([[01-requirements#^r-blk|R-BLK-17]] · [[01-requirements#^r-lay|R-LAY-12]]): 구현함(2026-12-30, 파일 형식 버전 6 → [[ux-decisions#CN2. 주석을 달고 고치기|CN2]], [[0069-block-comments|ADR-0069]]). 남은 것: 메인테이너가 써 보기, `llms.txt`에 주석과 버전 6, 사용법의 그림과 키 표 다시 만들기
+- [x] 블록마다의 주석([[01-requirements#^r-blk|R-BLK-17]] · [[01-requirements#^r-lay|R-LAY-12]]): 구현함(2026-12-30, 파일 형식 버전 6 → [[ux-decisions#CN2. 주석을 달고 고치기|CN2]], [[0069-block-comments|ADR-0069]]). 메인테이너가 보고 좋다고 함, 주석 앞의 기호는 [[ux-decisions#CN3. 주석 앞의 기호|CN3]] → [[2026-12-30-06-block-comments-built]]
 
 ## 저장소 손질
 
