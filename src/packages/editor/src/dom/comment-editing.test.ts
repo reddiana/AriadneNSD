@@ -2,6 +2,7 @@
 // Comments on the canvas (R-BLK-17, R-LAY-12, study M128): double clicks, the field over a
 // comment, and the balloon marks while comments are off.
 import type { Block, Box, Content, Diagram, Head } from '@ariadne-nsd/core';
+import { geometry } from '@ariadne-nsd/core';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import type { TestEngine } from '../engine-test-support';
@@ -220,6 +221,37 @@ describe('comments on the canvas (M128)', () => {
     made.engine.run('view.comments');
     doubleClick(made, { ...corner, x: corner.x - corner.width });
     expect(fieldOf(made)).toEqual({ kind: 'comment', node: 'a' });
+  });
+
+  it('T-4072 · R-LAY-12: the balloon of a diagram is in its header, right of the name, or above the body', () => {
+    const heads = [
+      ['shape', { d1: ['event', 'Start'] }],
+      ['title', { d1: ['event', 'Start'] }],
+      ['title', {}],
+    ] as const;
+    for (const [headStyle, head] of heads) {
+      const plain = withHeads(contentOf([noted(proc('a'), 'first')]), head);
+      const made = make(
+        withComment({ ...plain, settings: { ...plain.settings, headStyle } }, 'd1', 'about'),
+      );
+      made.engine.run('view.comments');
+      const { boxes, diagrams } = made.engine.session.state.layout;
+      const box = diagrams[0]?.box;
+      const body = boxes.get('a');
+      if (box === undefined || body === undefined) throw new Error('not drawn');
+      const hasHead = 'd1' in head;
+      const top = !hasHead
+        ? body.y - 16
+        : headStyle === 'shape'
+          ? box.y + geometry['size.hat']
+          : box.y;
+      expect(top + 16).toBeLessThanOrEqual(body.y);
+      doubleClick(made, { x: box.x + box.width - 18, y: top, width: 18, height: 16 });
+      expect(fieldOf(made), `${headStyle} ${String(hasHead)}`).toEqual({
+        kind: 'comment',
+        node: 'd1',
+      });
+    }
   });
 
   it('T-4061 · R-BLK-17: the field of an empty comment says what it is', () => {

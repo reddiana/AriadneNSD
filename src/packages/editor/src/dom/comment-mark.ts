@@ -11,13 +11,12 @@ const mark = { width: 18, height: 16 } as const;
 
 /** Where the mark of a block or diagram is; `null` when it is not drawn. */
 function markBox(layout: LayoutResult, id: Id): Box | null {
-  const block = layout.boxes.get(id);
-  if (block !== undefined) {
-    return { x: block.x + block.width - mark.width, y: block.y, ...mark };
-  }
   const diagram = layout.diagrams.find((each) => each.id === id)?.box;
   if (diagram === undefined) {
-    return null;
+    const block = layout.boxes.get(id);
+    return block === undefined
+      ? null
+      : { x: block.x + block.width - mark.width, y: block.y, ...mark };
   }
   const head = layout.nodes.find((node) => node.kind === 'diagramHead' && node.id === id);
   const x = diagram.x + diagram.width - mark.width;
