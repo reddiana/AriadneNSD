@@ -27,7 +27,8 @@ await cp(new URL('video/', root), new URL('video/', dist), {
 });
 await cp(new URL('pages/style.css', root), new URL('style.css', dist));
 await cp(new URL('pages/copy.js', root), new URL('copy.js', dist));
-// The header's logos, as in the gallery and the tutorial (DR-0006).
+// The tab's icon (the small drawing) and the header's logos, as in the gallery and the tutorial (DR-0006).
+await cp(new URL('2026-10-10-logo-aegean-lady-tiny.svg', diaryAssets), new URL('logo.svg', dist));
 await cp(
   new URL('2026-12-12-logo-aegean-lady-rounded-min.svg', diaryAssets),
   new URL('logo-large.svg', dist),
