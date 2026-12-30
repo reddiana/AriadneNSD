@@ -12,8 +12,8 @@ import { version as manifestVersion } from '../manifest.json';
 import { createSaveFonts } from './fonts';
 import { NsDiagramView } from './ns-view';
 import { createPluginSettings } from './plugin-settings';
-import type { TFile } from './testing/fake-obsidian';
-import { FakeVault, WorkspaceLeaf, notices } from './testing/fake-obsidian';
+import type { FakeApp, TFile } from './testing/fake-obsidian';
+import { FakeVault, Scope, WorkspaceLeaf, notices } from './testing/fake-obsidian';
 
 const appearance: Appearance = { scheme: 'light', uiFont: 'sans-serif' };
 const fonts = createSaveFonts();
@@ -35,7 +35,10 @@ function setUp(
 ) {
   const vault = new FakeVault();
   const file = vault.add('d/flow.ns.svg', text);
-  const leaf = new WorkspaceLeaf({ vault });
+  // Obsidian's own Ctrl+S, which does nothing for this kind of tab.
+  const scope = new Scope();
+  scope.register(['Mod'], 'S', () => false);
+  const leaf = new WorkspaceLeaf({ vault, scope });
   const closed: string[] = [];
   const started: unknown[] = [];
   const newFiles: { readonly name: string; readonly beside: string }[] = [];
@@ -330,6 +333,45 @@ describe('the NS diagram tab (04-obsidian-plugin 1 · 4)', () => {
     await Promise.all([first, second]);
     expect(vault.texts.get(file.path)).toBe(last);
     expect(view.handle?.status().dirty).toBe(false);
+    await view.onUnloadFile(viewFile);
+  });
+
+  it('T-3996 · BUG-58: Ctrl+S saves the file, with the focus on the diagram or elsewhere in the tab', async () => {
+    const { view, viewFile, vault } = setUp('', { [settingIds.autoSave]: false });
+    document.body.append(view.contentEl);
+    await view.onLoadFile(viewFile);
+    const press = (): unknown => (view as unknown as { scope: Scope }).scope.press('Mod+S');
+    edit(view);
+    // On the diagram the key goes on to the editor, which has it too.
+    view.handle?.focus();
+    expect(press()).toBe(true);
+    expect(vault.writes).toEqual([]);
+    // Elsewhere the editor does not get it, so the tab saves.
+    (document.activeElement as HTMLElement).blur();
+    expect(press()).toBe(false);
+    await vi.waitFor(
+      () => {
+        expect(view.handle?.status().dirty).toBe(false);
+      },
+      { timeout: 4000 },
+    );
+    expect(vault.writes).toHaveLength(1);
+    await view.onUnloadFile(viewFile);
+    view.contentEl.remove();
+  });
+
+  it('T-3997 · BUG-58: with a modal of the editor open, or no file, Ctrl+S stays with Obsidian', async () => {
+    const { view, viewFile, vault } = setUp('', { [settingIds.autoSave]: false });
+    const press = (): unknown => (view as unknown as { scope: Scope }).scope.press('Mod+S');
+    const ofObsidian = vi.spyOn((view as unknown as { app: FakeApp }).app.scope, 'press');
+    press();
+    expect(ofObsidian).toHaveBeenCalledTimes(1);
+    await view.onLoadFile(viewFile);
+    edit(view);
+    view.handle?.openOverlay('about', () => undefined);
+    press();
+    expect(ofObsidian).toHaveBeenCalledTimes(2);
+    expect(vault.writes).toEqual([]);
     await view.onUnloadFile(viewFile);
   });
 
