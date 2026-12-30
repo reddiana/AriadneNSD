@@ -170,6 +170,29 @@ describe('comments on the canvas (M128)', () => {
     expect(tipOf(made).classList.contains('ans-is-hidden')).toBe(true);
   });
 
+  it('T-4083 · BUG-60: the comment beside a balloon goes to the side of the pointer with more room', () => {
+    const made = make(contentOf([noted(proc('a'), 'note'), proc('b')]));
+    made.engine.run('view.comments');
+    const mark = middle(markOf(made, 'a'));
+    const { innerWidth, innerHeight } = window;
+    const placeIn = (width: number, height: number): string[] => {
+      Object.assign(window, { innerWidth: width, innerHeight: height });
+      made.canvas.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, ...mark }));
+      const { left, right, top, bottom } = tipOf(made).style;
+      return [left, right, top, bottom];
+    };
+    const { clientX: x, clientY: y } = mark;
+    expect(placeIn(x * 4, y * 4)).toEqual([
+      `${String(x + 14)}px`,
+      'auto',
+      `${String(y + 14)}px`,
+      'auto',
+    ]);
+    // The balloon is 20 px from the right and the bottom edge of the window.
+    expect(placeIn(x + 20, y + 20)).toEqual(['auto', '34px', 'auto', '34px']);
+    Object.assign(window, { innerWidth, innerHeight });
+  });
+
   it('T-4079 · R-LAY-12: the canvas has one drag label; the comment tip is not another', () => {
     const { canvas } = make(contentOf([noted(proc('a'), 'note')]));
     expect(canvas.querySelectorAll('.ans-drag-label')).toHaveLength(1);
