@@ -306,6 +306,29 @@ a {
   padding: 4px 12px;
   cursor: pointer;
 }
+/* Below it, for an AI that cannot open the guide's address: a second, quieter copy button. */
+.with-guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 0 14px;
+  max-width: 66ch;
+}
+.with-guide p {
+  flex: 1 1 30ch;
+  font-size: 14px;
+}
+.with-guide button {
+  font: inherit;
+  font-size: 14px;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 3px 11px;
+  cursor: pointer;
+}
 mark {
   background: #ffe58a;
   color: #1b2129;

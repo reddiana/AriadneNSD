@@ -26,6 +26,8 @@ updated: 2026-12-30
 
 - [x] 새 안내서(`llms.txt`, 2026-11-21의 GD1)로 AI 넷(ChatGPT · Gemini · Grok · claude.ai)에게 다시 그려 달라고 해 보기 → 시안 M57 (2026-12-30 함. Perplexity · 피클 · 뮤즈도 더해 시험하고 안내서를 고침 → [[ux-decisions#GD2. AI가 링크를 주는 모양|GD2]], `diary/assets/2026-12-30-ai-chat-tests.md`)
 - [x] 고친 안내서가 사이트에 올라간 뒤, 주소만 주는 요청문으로 Gemini 앱과 Copilot에서 링크가 열리는지 보기 (2026-12-30 함. Gemini는 열림. 무료 Copilot은 주소를 열지 못해 안내서를 읽지 못함 → `diary/assets/2026-12-30-ai-chat-tests.md`)
+- [ ] 되풀이(한 달에 한 번, 다음은 2027-01-30 무렵): AI가 주는 공유 링크 점검 → [[ai-share-link-check]]
+- [ ] 새 안내서(v11)와 짧은 요청문이 사이트에 올라간 뒤 ChatGPT · Gemini에서 주소로 한 번 보기 → [[ai-share-link-check#아직 확인하지 못한 것]]
 - [ ] [[10-screen-layout]]의 MVP 스크린숏을 다시 찍기: 감싸기 아이콘이 바뀜(TB2)
 - [ ] T-0287(느린 휴대폰에서 편집기 3초)이 `.nsd` · Try를 더한 뒤 3025ms로 넘음: main과 견주어 그 때문이면 `.nsd` 읽기 · 쓰기를 지연 로드로 뺀다(core의 서브패스 export) → [[2026-12-05-17-nsd-import-export]]
 - [ ] 브라우저 문서의 "파일에서 가져오기…"도 `.nsd`를 받게 할지(지금은 받지 않음, [[0059-structorizer-nsd-import-export|ADR-0059]]의 감수하는 점)

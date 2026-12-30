@@ -10,7 +10,18 @@ Give the user a share link. It is the same kind of link the app makes with File 
 
 1. Write the diagram as model JSON (below).
 2. Wrap it in an envelope: `{"name":"<file name>.ns.svg","model":<model JSON>}`. The name may be in the user's language (`버블정렬.ns.svg`).
-3. Make the link. If you can run code, run it: make the compressed `d` link (see "If you can run code" below), or `https://ariadnensd.com/#ns1.u.` + encodeURIComponent(envelope JSON without line breaks). Code does not drop brackets; hand encoding does.
+3. Make the link. If you can run code, run this Python (or the same in another language, see "If you can run code" below) with your model. It makes the compressed `d` link and prints the first line of your answer:
+
+   ```python
+   import base64, json, zlib
+   envelope = {"name": "quicksort.ns.svg", "model": model}
+   packer = zlib.compressobj(9, zlib.DEFLATED, -15)
+   packed = packer.compress(json.dumps(envelope, ensure_ascii=False, separators=(",", ":")).encode()) + packer.flush()
+   link = "https://ariadnensd.com/#ns1.d." + base64.urlsafe_b64encode(packed).decode().rstrip("=")
+   print("[Open the quicksort diagram](" + link + ")")
+   ```
+
+   End the program with that `print` and nothing else: the link needs no check, and only what is printed in full can be copied. Then copy the printed line into your answer, every character of it, on one line: a line break between `](` and the address makes the link disappear. It is long (often 1000 characters or more), and a link with a part missing does not open.
 
    Only if you cannot run code, percent-encode by hand. Encode at least these characters:
    space `%20`, `"` `%22`, `#` `%23`, `%` `%25`, `<` `%3C`, `>` `%3E`, `\` `%5C`, `^` `%5E`, `` ` `` `%60`, `{` `%7B`, `|` `%7C`, `}` `%7D`, `[` `%5B`, `]` `%5D`, `(` `%28`, `)` `%29`. Letters, digits and `-_.!~*':,;=+/?@&$` may stay as they are. Non-ASCII text (Korean, accents) may stay as it is; browsers encode it.
@@ -121,7 +132,7 @@ The app's own links are `d` (compressed). If you cannot run code, do not guess w
 
 ## If you can run code
 
-Make the same compressed link the app makes: `https://ariadnensd.com/#ns1.d.` + base64url(deflate-raw(UTF-8 envelope JSON)), base64url without `=` padding. In Python: `zlib.compressobj(9, zlib.DEFLATED, -15)` then `.compress(data) + .flush()`; in JavaScript: `new CompressionStream("deflate-raw")`. Check your link by reading it back with the table above.
+Make the same compressed link the app makes: `https://ariadnensd.com/#ns1.d.` + base64url(deflate-raw(UTF-8 envelope JSON)), base64url without `=` padding. In Python: `zlib.compressobj(9, zlib.DEFLATED, -15)` then `.compress(data) + .flush()`; in JavaScript: `new CompressionStream("deflate-raw")`. Print the whole link: only what is printed in full can be copied into your answer.
 
 If you are Claude and the user will ask for diagrams often, tell them about the AriadneNSD skill: it makes the file and the link with the app's own code, with no hand encoding → https://ariadnensd.com/manual/#claude-skill
 

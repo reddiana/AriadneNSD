@@ -833,9 +833,25 @@
   </p>
   <div class="request">
     <p id="ai-request">
-      https://ariadnensd.com/llms.txt 를 읽고, <mark>○○</mark>을 NS 차트로 그려 공유 링크를 주세요.
+      https://ariadnensd.com/llms.txt 를 읽고, <mark>○○</mark>을 NS 차트로 그려 주세요.
     </p>
     <button type="button" data-copy="ai-request" data-copied="복사했습니다">요청문 복사</button>
+  </div>
+  <div class="with-guide">
+    <p>
+      <b>AI가 안내서를 읽지 못한다고 하면</b>(Perplexity, 무료 Copilot 등): 안내서 내용까지 함께
+      복사해 붙여넣으세요. 붙여넣은 글의 맨 끝에 있는 ○○만 바꾸면 됩니다.
+    </p>
+    <button
+      type="button"
+      data-copy="ai-request"
+      data-guide="../../llms.txt"
+      data-guide-request="위 안내대로 ○○을 NS 차트로 그려 주세요."
+      data-copied="복사했습니다"
+      data-failed="복사하지 못했습니다"
+    >
+      안내서까지 복사
+    </button>
   </div>
   <p>
     AI는 이 편집기를 직접 조작하지 못하지만, 사이트에 있는 AI용 안내서(<a href="../../llms.txt"
