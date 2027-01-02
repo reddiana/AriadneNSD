@@ -3,7 +3,7 @@ title: 웹
 tags:
   - design
 status: 초안
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # 웹
@@ -437,7 +437,8 @@ CI의 번들 사이즈 체크(bundle size budget)는 첫 방문에 내려받는 
 | 탭 제목 | 앱이 뜬 뒤에도, 앱이 시작할 때 만든 새 문서를 아직 바꾸지 않은 동안은 탭 제목이 그 주소의 제목 그대로다(셸 옵션 `pageTitle`, `main.tsx`가 시작할 때의 `document.title`을 넘김, `shell/status.ts`). 검색엔진은 스크립트를 돌린 뒤의 제목을 읽기 때문이다. 고치거나 저장하거나 다른 문서(파일 · 예제 · 공유 링크)를 열면 문서 이름이 나오고([[ux-decisions#W3. 파일 이름과 저장 상태\|W3]]), 그 뒤로는 주소의 제목으로 돌아가지 않는다 |
 | 화면 언어 | 환경 설정에서 고른 언어 → 주소의 언어(`/de/` · `/ko/`) → 브라우저 언어 → 영어 순서다(`shell/address-locale.ts`의 `startLocale`). 화면 언어를 바꿔도 주소는 그대로다. 공유 링크는 연 주소를 따른다(`/de/`에서 만들면 `/de/#ns1…`) |
 | 사이트 주소 | 사이트의 맨 위를 가리키는 주소(`/llms.txt` 등)는 `siteRootPath`로 만들어 `/de/` · `/ko/`에서도 맨 위를 가리킨다 |
-| sitemap · robots | 사이트 빌드(`pages.yml`, `site/build.sh`)가 모두 모은 뒤 `site/make-sitemap.mjs`를 돌린다. Quartz의 `sitemap.xml`(설계 문서)에 앱 세 주소, 사용법, 개인정보 처리방침, 갤러리 목록 페이지와 알고리즘마다의 페이지, 튜토리얼, Structorizer 대안 페이지(영어 · 독일어)를 더하고(묶음마다 세 언어와 `x-default`의 `xhtml:link`), `robots.txt`(모두 허용, sitemap 주소)를 쓴다. 주소 `https://ariadnensd.com/sitemap.xml`은 Google Search Console에 올라 있다 |
+| sitemap · robots | 사이트 빌드(`pages.yml`, `site/build.sh`)가 모두 모은 뒤 `site/make-sitemap.mjs`를 돌린다. Quartz의 `sitemap.xml`(설계 문서)에 앱 세 주소, 사용법, 개인정보 처리방침, 갤러리 목록 페이지와 알고리즘마다의 페이지, 튜토리얼, Structorizer 대안 페이지(영어 · 독일어)를 더하고(묶음마다 세 언어와 `x-default`의 `xhtml:link`), `robots.txt`(모두 허용, sitemap 주소)를 쓴다. 주소 `https://ariadnensd.com/sitemap.xml`은 Google Search Console에 올라 있다. 아래 줄의 작업 기록은 싣지 않는다 |
+| 검색에서 빼는 곳 | 문서 사이트의 작업 기록(`/atelier/` · `/bureau/` · `/chronicles/`)과 태그 페이지(`/tags/`)는 `<meta name="robots" content="noindex">`를 달고 sitemap에 싣지 않는다. 사이트에서 읽기 · 링크는 그대로다. 설계 문서(`/docs/`) · TIL(`/til/`) · 소개(`/about`)와 앱 · 사용법 · 갤러리 · 튜토리얼 · 대안 페이지는 검색에 남는다. 목록은 `site/noindex.mjs` 하나를 Quartz의 head(`patch-quartz.mjs`)와 `make-sitemap.mjs`가 함께 읽고, `make-sitemap.mjs`는 빌드한 HTML과 sitemap이 어긋나면 빌드를 멈춘다. `robots.txt`로는 막지 않는다(크롤링을 막으면 `noindex`를 읽지 못함) → [[ux-decisions#SR4. 작업 기록은 검색에서 뺀다\|SR4]] |
 
 ### 5.5 튜토리얼
 

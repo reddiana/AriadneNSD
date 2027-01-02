@@ -2,7 +2,7 @@
 title: "홍보: 올린 기록"
 tags:
   - plan
-updated: 2026-12-27
+updated: 2027-01-02
 draft: false
 ---
 
@@ -67,3 +67,5 @@ draft: false
 | 2026-12-20 05:38 무렵 | AI Lounge (AI 개발자 커뮤니티, 초대 메일을 받고 뮤즈가 GitHub 계정으로 가입) | 영어 | [프로필](https://ai.lounge.ai/@reddiana) | 무료 프로필만 만듦. 올린 글은 확인하지 않음 | 2026-12-21 환영 메일이 옴 |
 | 2026-12-22 13:06 | OER Commons (공개 교육 자료 사이트, 메인테이너의 확인을 받고 뮤즈가 가입 · 제출) | 영어 | [How to draw a structogram (Nassi–Shneiderman diagram)](https://oercommons.org/courses/how-to-draw-a-structogram-nassi-shneiderman-diagram) | 튜토리얼을 교육 자료로 제출. 이용 조건은 [[dr-0031-user-diagrams-and-tutorial-license|DR-0031]]로 사이트에 적은 것 | 공개. 큐레이션 심사를 거쳐 2026-12-23 01:13 게재 · 목록에 오름(메일로 확인) |
 | 2026-12-23 | Claude Skills Hunt (독립 디렉터리, Anthropic 공식 아님. 뮤즈가 부탁하고 메인테이너의 확인을 받아 Claude가 GitHub 계정으로 가입 · 제출) | 영어 | [내 런치](https://claudeskillshunt.com/my/launches) | 무료 런치. 저장소 폴더 `src/skills/ariadne-nsd/plugin`, 이름 AriadneNSD, 분류 Software Development, 한 줄 소개 "Turn a function into a Nassi–Shneiderman diagram you can edit", 설명 · 할 수 있는 일 셋 · 태그 · 만든 사람 이야기. 유료(Express $29 · Featured $79)와 README 배지는 하지 않음. GitHub 앱은 만든 지 5일, 쓰는 사람 10명 미만이었음 | 2026-12-25 공개([페이지](https://claudeskillshunt.com/skills/ariadnensd), UTC 자정부터 24시간). 같은 날 메인테이너의 승인을 받아 Claude가 제작자 댓글 하나를 올림: Two Sum Shorts(https://youtube.com/shorts/56j7dgqo-N8) 소개, 추천을 부탁하는 말 없음 |
+
+| 2027-01-02 | Google Search Console (보낸 것 없음, 사이트를 고침) | — | 작업 기록의 `noindex` | `/atelier/` · `/bureau/` · `/chronicles/` · `/tags/`에 `noindex`를 달고 sitemap에서 뺌(619쪽에서 약 200쪽으로). `/docs/` · `/til/` · 제품 페이지는 그대로([[ux-decisions#SR4. 작업 기록은 검색에서 뺀다\|SR4]]). 색인 수가 줄어드는 것은 의도한 결과 | 배포 기다림. 2027-01-16 · 01-30에 다시 봄(볼 숫자 → [[promotion#확인할 것]]) |

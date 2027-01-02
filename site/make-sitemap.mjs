@@ -2,15 +2,19 @@
 //
 // - 모든 것을 _site/에 모은 뒤(pages.yml의 "웹 앱, 사용법, 갤러리 넣기" 다음, build.sh도 같은 자리)에 돈다.
 // - Quartz가 쓴 sitemap.xml(설계 문서 쪽)을 읽어 다시 쓴다: 앱의 첫 화면과 겹치는 항목은 빼고,
-//   앱(/ · /de/ · /ko/), 사용법, 개인정보 처리방침, 갤러리 목록, 튜토리얼, Structorizer 대안 페이지(en · de뿐),
+//   작업 기록(noindex.mjs의 목록)은 빼고, 앱(/ · /de/ · /ko/), 사용법, 개인정보 처리방침, 갤러리 목록, 튜토리얼, Structorizer 대안 페이지(en · de뿐),
 //   알고리즘별 갤러리 페이지를 더한다.
 //   더한 묶음은 그 언어들(대개 en · ko · de)과 x-default(영어 주소)의 <xhtml:link rel="alternate" hreflang>을 단다.
+// - 마지막에 빌드한 HTML을 검사한다: sitemap의 페이지에 noindex가 있거나, 작업 기록 폴더의 HTML에 noindex가
+//   없으면 멈춘다(Quartz의 패치가 빠진 채 올라가지 않게).
 // - 주소는 그대로 https://ariadnensd.com/sitemap.xml (Search Console에 올라 있음).
 // - 알고리즘별 페이지는 _site/gallery/<id>/index.html과 gallery/ko/<id> · gallery/de/<id>가 모두 있을 때만 넣는다.
 //   없으면 목록만 들어간다.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { isNoindex, NOINDEX_SECTIONS } from "./noindex.mjs";
 
 const site = "https://ariadnensd.com";
 const languages = ["en", "ko", "de"];
@@ -91,12 +95,15 @@ function quartzEntries(xml) {
   }));
 }
 
-/** The text of sitemap.xml: Quartz's entries (minus the ones the added pages cover), then the added ones. */
+/** The text of sitemap.xml: Quartz's entries (minus work records and the ones the added pages cover), then the added ones. */
 export function buildSitemap(quartzXml, added) {
   const covered = new Set(added.flat().map((page) => site + page.path));
   const normal = (address) => (address.endsWith("/") ? address : `${address}/`);
   const kept = quartzEntries(quartzXml).filter(
-    (entry) => entry.loc !== "" && !covered.has(normal(entry.loc)),
+    (entry) =>
+      entry.loc !== "" &&
+      !covered.has(normal(entry.loc)) &&
+      !isNoindex(new URL(entry.loc).pathname),
   );
   const own = kept.map((entry) =>
     [
@@ -123,11 +130,51 @@ export function buildSitemap(quartzXml, added) {
 
 export const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`;
 
+const noindexMeta = /<meta\s+name="robots"\s+content="noindex"/;
+
+const hasNoindex = (file) => noindexMeta.test(readFileSync(file, "utf8"));
+
+/** The HTML files a sitemap address can be served from: folder/index.html or page.html. */
+function filesOf(siteDir, address) {
+  const path = decodeURI(new URL(address).pathname).replace(/^\/|\/$/g, "");
+  return [join(siteDir, path, "index.html"), join(siteDir, `${path}.html`)].filter(
+    (file) => existsSync(file),
+  );
+}
+
+/** Where the built pages and the sitemap disagree about search, one line each. */
+export function robotsProblems(siteDir, sitemapXml) {
+  const problems = [];
+  for (const match of sitemapXml.matchAll(/<loc>([^<]*)<\/loc>/g)) {
+    const address = unescapeXml(match[1]);
+    if (filesOf(siteDir, address).some(hasNoindex)) {
+      problems.push(`in sitemap.xml but noindex: ${address}`);
+    }
+  }
+  for (const section of NOINDEX_SECTIONS) {
+    const folder = join(siteDir, section);
+    if (!existsSync(folder)) {
+      continue;
+    }
+    for (const name of readdirSync(folder, { recursive: true })) {
+      if (name.endsWith(".html") && !hasNoindex(join(folder, name))) {
+        problems.push(`work record without noindex: ${section}/${name}`);
+      }
+    }
+  }
+  return problems;
+}
+
 export function makeSitemap(siteDir) {
   const file = join(siteDir, "sitemap.xml");
   const quartz = existsSync(file) ? readFileSync(file, "utf8") : "";
   const added = groups(siteDir);
-  writeFileSync(file, buildSitemap(quartz, added));
+  const sitemap = buildSitemap(quartz, added);
+  const problems = robotsProblems(siteDir, sitemap);
+  if (problems.length > 0) {
+    throw new Error(problems.slice(0, 20).join("\n"));
+  }
+  writeFileSync(file, sitemap);
   writeFileSync(join(siteDir, "robots.txt"), robotsTxt);
   return added.flat().length;
 }
