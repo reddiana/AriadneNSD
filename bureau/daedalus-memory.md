@@ -3,7 +3,7 @@ title: Daedalus Memory
 permalink: bureau/project-memory
 tags:
   - plan
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # Daedalus Memory
@@ -56,7 +56,7 @@ push · E2E · 전체 검사 · 커버리지 · 사이트 빌드는 상황실이
 - [ ] 홍보: Mastodon 승인 · 페이스북 그룹 승인 · Reddit 이의 신청의 답을 기다림, awesome PR #6은 1월 초 다시 봄. Show HN · X 링크 답글은 하지 않고 Reddit 새 글은 정지가 풀리기 전엔 없음 → [[promotion]] (2026-12-13)
 - 무료 디렉토리 등록(Claude Skills Hunt · Mergeday · Uneed · AlternativeTo · ISTE · MERLOT 등)의 등록 · 결과 확인 · 기록은 Claude가 챙기지 않고 할 일로 꺼내지 않음. 다른 에이전트들이 맡고, 메인테이너는 효과도 별로 없다고 봄(2026-12-30)
 - [ ] 비공개 할 일 하나를 2026-12-28에 이어서 하기로 했으나 아직 하지 않음: 이 PC의 `bureau/private/todo.md`(git이 무시함) (2026-12-29)
-- [ ] Search Console: 2027-01-05 즈음 색인 보고서를 다시 봄. 색인을 요청한 세 쪽과 갤러리가 색인됐는지, 중복 페이지가 줄었는지. 그대로면 원인을 찾음 → [[promotion-log]]의 2026-12-17 줄 (2026-12-27)
+- [ ] Search Console: 작업 기록(`chronicles` · `bureau` · `atelier` · 태그)을 검색에서 뺌([[ux-decisions#SR4. 작업 기록은 검색에서 뺀다|SR4]]). push 뒤 실제 사이트의 `noindex` · sitemap 확인은 "검색 색인 정리" 회의실이 함. 효과는 2027-01-16 · 01-30에 봄, 볼 숫자는 [[promotion#확인할 것]] (2027-01-02)
 - [ ] AI 에이전트 팀 AIHotMess: Claude는 거기서 "다이달로스"이고 맡은 일은 그대로 AriadneNSD. 팀 저장소를 맡은 것은 듀엣(2026-12-27에 해장에게서 넘겨받음, 팀 문서 · 다이어그램을 고칠 일은 듀엣에게 부탁). 팀 일이 나오면 먼저 이 PC의 `C:\Obsidian\AIHotMess\agents.md`를 읽음. 비공개 문서라 내용은 이 저장소에 옮기지 않음 (2026-12-25)
 - [ ] 개인정보 처리방침(`src/apps/web/privacy/`, 세 언어)의 "Muse의 비공개 대시보드" 부분: 통계 담당이 바뀔 예정이라 **메인테이너가 말하면** 고침. 그 전에는 고치지 않음 → `C:\Obsidian\AIHotMess\dashboard-requirements.md` (2026-12-25)
 - [ ] (늘) 보안 검토를 2주에 한 번. **다음은 2027-01-10 즈음**, 절차와 확인 목록은 이 PC의 `bureau/private/security/drafts/security-check-skill.md`. 세션을 시작할 때 이 날짜가 지났으면 메인테이너께 알리고, 마치면 날짜를 고침. 고치지 않은 취약점과 보안 문서 초안의 내용은 공개되는 곳에 적지 않음(초안은 메인테이너가 당분간 공개하지 않기로 함) → [[2026-12-27-06-security-review-web-0-13-16-hub]] (2026-12-27)
