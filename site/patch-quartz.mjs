@@ -35,6 +35,8 @@
 //   preconnect도 뺀다. 방문자의 IP가 Google · cdnjs로 가지 않게(Datenschutz, 2026-11-30, 메인테이너 → 06-web 5.3)
 // - 모든 문서 페이지의 <link rel="canonical">(Quartz v4.5.2 Head.tsx, 없다). sitemap.xml의 주소 형식(https://ariadnensd.com/<slug>,
 //   폴더 첫 페이지는 끝 / 없이, 맨 위는 /)과 같게 자기 주소를 단다. Search Console의 "사용자가 선택한 표준이 없는 중복 페이지" 대응
+// - 작업 기록 페이지(site/noindex.mjs의 목록)의 <meta name="robots" content="noindex">(Head.tsx). 사이트에서는 읽히고 검색에만
+//   안 나온다. 목록은 sitemap(make-sitemap.mjs)과 같은 파일이라 Quartz의 util로 복사해 부른다(2027-01-02, 메인테이너)
 // - 옛 주소(permalink · alias)의 리디렉트 페이지(Quartz v4.5.2 aliases.ts)의 canonical을 상대 주소 대신 대상 페이지의 절대 주소로
 //
 // 고칠 글이 없으면(Quartz를 올려 소스가 달라졌으면) 멈춘다. 그때 이 패치가 아직 필요한지 다시 본다.
@@ -46,6 +48,9 @@ if (!quartz) {
   console.error("쓰는 법: node site/patch-quartz.mjs <Quartz 폴더>")
   process.exit(1)
 }
+
+// The Head patch below calls it: the same list make-sitemap.mjs reads
+fs.copyFileSync(new URL("./noindex.mjs", import.meta.url), path.join(quartz, "quartz/util/noindex.mjs"))
 
 const patches = [
   {
@@ -93,12 +98,16 @@ const patches = [
       '            rel="canonical"\n' +
       '            href={`https://${cfg.baseUrl}/${simplifySlug(fileData.slug!) === "/" ? "" : encodeURI(simplifySlug(fileData.slug!))}`}\n' +
       "          />\n" +
-      "        )}\n",
+      "        )}\n" +
+      "        {/* AriadneNSD: work records stay out of search (site/noindex.mjs) */}\n" +
+      '        {isNoindex(fileData.slug!) && <meta name="robots" content="noindex" />}\n',
   },
   {
     file: "quartz/components/Head.tsx",
     from: "import { FullSlug, getFileExtension, joinSegments, pathToRoot }",
-    to: "import { FullSlug, getFileExtension, joinSegments, pathToRoot, simplifySlug }",
+    to:
+      'import { isNoindex } from "../util/noindex.mjs"\n' +
+      "import { FullSlug, getFileExtension, joinSegments, pathToRoot, simplifySlug }",
   },
   {
     file: "quartz/plugins/emitters/aliases.ts",
